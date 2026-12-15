@@ -1,0 +1,401 @@
+{
+ "id": "rl-4-3-1",
+ "tag": "READING · CHARACTERS",
+ "title": "Show it with details",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.4.3-1",
+  "name": "Describe a character, setting, or event in depth using specific details (thoughts, words, actions)",
+  "slip": "Gives general descriptions"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Priya",
+  "problem": "Describe the main character using her thoughts, words, and actions. Which is more specific: \"she is nice\" or \"she shared her lunch with a new student\"?",
+  "kid_answer": "",
+  "answer": "Priya is kind: she sat with a girl eating alone, offered half her sandwich, and hoped the girl would smile. The second is more specific.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Don't stop at nice. Look at what the character says, does and thinks. Those details show who they really are.",
+ "end": "Says, does, thinks!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's part of a story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "text",
+         "at": "full",
+         "text": "Priya saw a new girl eating alone. She walked over and sat down. \"Want half my sandwich?\" she asked. Priya hoped the girl would smile.",
+         "size": "big",
+         "wide": 640
+        }
+       ]
+      },
+      "What is Priya like? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which is more specific: she is nice, or she shared her lunch with a new girl?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "More specific",
+      "options": [
+       {
+        "id": "nice",
+        "t": "she is nice",
+        "hear": "she is nice"
+       },
+       {
+        "id": "lunch",
+        "t": "she shared her lunch",
+        "hear": "she shared her lunch"
+       }
+      ],
+      "right": "lunch",
+      "hint": "Which one could you picture?",
+      "reply": {
+       "nice": [
+        "Lots of kids stop at a general word like nice.",
+        "Nice could mean anything. Sharing her lunch shows exactly what she did."
+       ],
+       "lunch": "Yes! Details show it. Let's find more."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "What she does: she walks over and sits with the girl.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "She walked over and sat down.",
+         "style": "hl",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "What she says: want half my sandwich?",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "\"Want half my sandwich?\"",
+         "style": "under",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "What she thinks: she hopes the girl will smile.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "t",
+         "match": "Priya hoped the girl would smile.",
+         "style": "hl",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Sort the details into says, does and thinks.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "t"
+        },
+        {
+         "op": "put",
+         "id": "cm",
+         "piece": "charactermap",
+         "at": "full",
+         "name": "Priya",
+         "boxes": [
+          "Says",
+          "Does",
+          "Thinks"
+         ],
+         "cards": [
+          "Want half?",
+          "sat with her",
+          "hoped for a smile"
+         ],
+         "big": true,
+         "trait": "?"
+        },
+        {
+         "op": "drop",
+         "id": "cm",
+         "card": "Want half?",
+         "bin": 0,
+         "when": 0.3
+        },
+        {
+         "op": "drop",
+         "id": "cm",
+         "card": "sat with her",
+         "bin": 1,
+         "when": 0.5
+        },
+        {
+         "op": "drop",
+         "id": "cm",
+         "card": "hoped for a smile",
+         "bin": 2,
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Together they show Priya is kind.",
+       "do": [
+        {
+         "op": "trait",
+         "id": "cm",
+         "text": "kind",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "cm"
+      },
+      {
+       "op": "put",
+       "id": "cm2",
+       "piece": "charactermap",
+       "at": "full",
+       "name": "Marco",
+       "boxes": [
+        "Says",
+        "Does",
+        "Thinks"
+       ],
+       "cards": [
+        "stomped in",
+        "Nobody listens!",
+        "wished to hide"
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Marco stomped into the kitchen. Nobody listens to me, he shouted. He wished he could hide. Sort the details."
+    },
+    {
+     "turn": {
+      "type": "sort",
+      "ask": "Sort them",
+      "on": "cm2",
+      "right": {
+       "Nobody listens!": 0,
+       "stomped in": 1,
+       "wished to hide": 2
+      },
+      "hint": "Words he says, things he does, things he thinks.",
+      "not_yet": "Not quite yet. Nobody listens is what he says. Stomping is what he does. Wishing is what he thinks.",
+      "after": "Says, does, thinks. Marco is upset!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Don't stop at nice. Look at what the character says, does and thinks. Those details show who they really are!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "cm2"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "text",
+       "at": "full",
+       "text": "Priya saw a new girl eating alone. She walked over and sat down. \"Want half my sandwich?\" she asked. Priya hoped the girl would smile.",
+       "size": "big",
+       "wide": 640
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which describes Priya with a detail?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Show it",
+      "must": true,
+      "options": [
+       {
+        "id": "lunch",
+        "t": "she shared her sandwich",
+        "hear": "she shared her sandwich"
+       },
+       {
+        "id": "nice",
+        "t": "she is nice",
+        "hear": "she is nice"
+       }
+      ],
+      "right": "lunch",
+      "hint": "Which one is a detail from the story?",
+      "not_yet": "Not quite yet. Nice is general. Sharing her sandwich is a detail that shows she's kind.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "t3",
+        "match": "\"Want half my sandwich?\"",
+        "style": "hl"
+       }
+      ],
+      "after": [
+       {
+        "t": "Says, does, thinks!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Says, does, thinks: show it."
+    }
+   ]
+  }
+ ]
+}

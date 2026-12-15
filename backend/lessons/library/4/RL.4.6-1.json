@@ -1,0 +1,380 @@
+{
+ "id": "rl-4-6-1",
+ "tag": "READING · WHO TELLS IT?",
+ "title": "First or third person",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.4.6-1",
+  "name": "Compare first- and third-person narrations",
+  "slip": "Thinks \"I\" always means the author"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Down the stairs",
+  "problem": "\"I crept down the stairs.\" First person or third person? \"She crept down the stairs.\" Which?",
+  "kid_answer": "",
+  "answer": "First person; third person.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Look outside the speech marks. I, me and my mean first person: a character tells it. He, she and they mean third person: a narrator outside the story tells it.",
+ "end": "I is a character!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's part of a story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "pv",
+         "piece": "pointofview",
+         "at": "full",
+         "text": "I crept down the stairs. The floor creaked under my feet.",
+         "big": true
+        }
+       ]
+      },
+      "Who is telling this? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "I crept down the stairs. Is the I always the author?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Always the author?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Could a character tell the story?",
+      "reply": {
+       "yes": [
+        "Lots of kids think I means the author.",
+        "The I is the narrator, a character in the story. The author made them up."
+       ],
+       "no": "Right! Let's find the clue words."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Look for I, me and my.",
+       "do": [
+        {
+         "op": "scan",
+         "id": "pv",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "A character tells it. That's first person.",
+       "do": [
+        {
+         "op": "verdict",
+         "id": "pv",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Now: she crept down the stairs.",
+       "do": [
+        {
+         "op": "set",
+         "id": "pv",
+         "text": "She crept down the stairs. The floor creaked under her feet.",
+         "when": 0.3
+        },
+        {
+         "op": "scan",
+         "id": "pv",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "A narrator outside the story tells it. That's third person.",
+       "do": [
+        {
+         "op": "verdict",
+         "id": "pv",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Careful: an I inside speech marks doesn't count.",
+       "do": [
+        {
+         "op": "set",
+         "id": "pv",
+         "text": "\"I see you!\" yelled Max. He ran across the yard.",
+         "when": 0.3
+        },
+        {
+         "op": "scan",
+         "id": "pv",
+         "when": 0.7
+        },
+        {
+         "op": "verdict",
+         "id": "pv",
+         "when": 0.9
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "pv"
+      },
+      {
+       "op": "put",
+       "id": "pv2",
+       "piece": "pointofview",
+       "at": "full",
+       "text": "Kai grabbed his bag. \"I'm late!\" he cried.",
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! First person or third person?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Told in",
+      "must": true,
+      "options": [
+       {
+        "id": "first",
+        "t": "first person",
+        "hear": "first person"
+       },
+       {
+        "id": "third",
+        "t": "third person",
+        "hear": "third person"
+       }
+      ],
+      "right": "third",
+      "hint": "Look outside the speech marks.",
+      "not_yet": "Not quite yet. The I is inside speech marks. Outside them, it says Kai and he.",
+      "then": [
+       {
+        "op": "scan",
+        "id": "pv2"
+       },
+       {
+        "op": "verdict",
+        "id": "pv2"
+       }
+      ],
+      "after": "Third person! The I was inside speech marks."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Look outside the speech marks. I, me and my mean first person: a character tells it. He, she and they mean third person: a narrator outside the story tells it!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "pv2"
+      },
+      {
+       "op": "put",
+       "id": "pv3",
+       "piece": "pointofview",
+       "at": "full",
+       "text": "I crept down the stairs. The floor creaked under my feet.",
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "I crept down the stairs. First or third person?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Told in",
+      "must": true,
+      "options": [
+       {
+        "id": "first",
+        "t": "first person",
+        "hear": "first person"
+       },
+       {
+        "id": "third",
+        "t": "third person",
+        "hear": "third person"
+       }
+      ],
+      "right": "first",
+      "hint": "Look for I, me and my.",
+      "not_yet": "Not quite yet. I and my are outside speech marks, so a character tells it: first person.",
+      "then": [
+       {
+        "op": "scan",
+        "id": "pv3"
+       },
+       {
+        "op": "verdict",
+        "id": "pv3"
+       }
+      ],
+      "after": [
+       {
+        "t": "I is a character!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Check outside the speech marks."
+    }
+   ]
+  }
+ ]
+}

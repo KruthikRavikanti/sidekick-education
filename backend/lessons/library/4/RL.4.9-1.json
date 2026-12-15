@@ -1,0 +1,401 @@
+{
+ "id": "rl-4-9-1",
+ "tag": "READING · TALES FROM AROUND THE WORLD",
+ "title": "Same theme, new place",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.4.9-1",
+  "name": "Compare similar themes and patterns of events in stories, myths, and traditional literature from different cultures",
+  "slip": "Lists plots without comparing themes"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Two slipper tales",
+  "problem": "Compare the theme of these two folktales from different cultures. Do both stories have a magic helper?",
+  "kid_answer": "",
+  "answer": "Both share a theme: kindness is rewarded. Yes, both have a magic helper.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Don't just retell each tale. Look for the same pattern of events, then ask what message both share.",
+ "end": "Kindness is rewarded, in both!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two folktales.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "tt",
+         "piece": "twotexts",
+         "at": "full",
+         "left": {
+          "title": "Cinderella (France)",
+          "text": "A kind girl is treated badly. A fairy godmother helps her. She loses a glass slipper, and a prince finds her."
+         },
+         "right": {
+          "title": "Yeh-Shen (China)",
+          "text": "A kind girl is treated badly. A magic fish helps her. She loses a golden slipper, and a king finds her."
+         },
+         "big": true
+        }
+       ]
+      },
+      "Two tales from far apart. Let's compare them together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Do both stories have a magic helper?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Both?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Who helps each girl?",
+      "reply": {
+       "no": [
+        "Lots of kids see different names and miss the pattern.",
+        "A fairy godmother and a magic fish are both magic helpers."
+       ],
+       "yes": "Yes! Let's find more of the pattern."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Both girls are kind and treated badly.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "tt",
+         "side": 0,
+         "match": "A kind girl",
+         "style": "hl",
+         "when": 0.3
+        },
+        {
+         "op": "highlight",
+         "id": "tt",
+         "side": 1,
+         "match": "A kind girl",
+         "style": "hl",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Both get a magic helper.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "tt",
+         "side": 0,
+         "match": "A fairy godmother",
+         "style": "lime",
+         "when": 0.3
+        },
+        {
+         "op": "highlight",
+         "id": "tt",
+         "side": 1,
+         "match": "A magic fish",
+         "style": "lime",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Both lose a slipper and are found.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "tt",
+         "side": 0,
+         "match": "She loses",
+         "style": "hl",
+         "when": 0.3
+        },
+        {
+         "op": "highlight",
+         "id": "tt",
+         "side": 1,
+         "match": "She loses",
+         "style": "hl",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Same pattern, same message: kindness is rewarded.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "tt"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Both tales:",
+          "kindness is rewarded."
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "vn",
+       "piece": "venn",
+       "at": "full",
+       "left": "Cinderella",
+       "right": "Yeh-Shen",
+       "cards": [
+        "magic fish",
+        "lost slipper"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Sort them: only one tale, or both?"
+    },
+    {
+     "turn": {
+      "type": "sort",
+      "ask": "Sort them",
+      "on": "vn",
+      "right": {
+       "magic fish": 2,
+       "lost slipper": 1
+      },
+      "hint": "Which girl had the fish? Which girls lost a slipper?",
+      "not_yet": "Not quite yet. Only Yeh-Shen has a magic fish. Both girls lose a slipper.",
+      "after": "The fish is only Yeh-Shen's. Both lost a slipper!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Don't just retell each tale. Look for the same pattern of events, then ask what message both share!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "vn"
+      },
+      {
+       "op": "put",
+       "id": "tt3",
+       "piece": "twotexts",
+       "at": "full",
+       "left": {
+        "title": "Cinderella (France)",
+        "text": "A kind girl is treated badly. A fairy godmother helps her. She loses a glass slipper, and a prince finds her."
+       },
+       "right": {
+        "title": "Yeh-Shen (China)",
+        "text": "A kind girl is treated badly. A magic fish helps her. She loses a golden slipper, and a king finds her."
+       },
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What theme do both tales share?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Shared theme",
+      "must": true,
+      "options": [
+       {
+        "id": "kind",
+        "t": "kindness is rewarded",
+        "hear": "kindness is rewarded"
+       },
+       {
+        "id": "shoes",
+        "t": "slippers are special",
+        "hear": "slippers are special"
+       }
+      ],
+      "right": "kind",
+      "hint": "What message do both tales share?",
+      "not_yet": "Not quite yet. Slippers are part of the plot. The message in both is that kindness is rewarded.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "tt3",
+        "side": 0,
+        "match": "A kind girl",
+        "style": "hl"
+       },
+       {
+        "op": "highlight",
+        "id": "tt3",
+        "side": 1,
+        "match": "A kind girl",
+        "style": "hl"
+       }
+      ],
+      "after": [
+       {
+        "t": "Kindness is rewarded, in both!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Same pattern, same message."
+    }
+   ]
+  }
+ ]
+}

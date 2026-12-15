@@ -307,3 +307,11 @@
 - KINDS pieces (accounts, fixup, factopinion and others) show a tip under each box. When a turn's card repeats a tip's words ("who was there"), the tip answers it; pass `tips: false` on that turn.
 - The checker bans "wrong" even in idioms ("when things go wrong"). Use "fall apart" or "get in the way".
 - A finish that speaks a sentence must also show it on the board.
+
+## Grade 4 literature 2 and opinion writing 1 (RL.4.3-1 to W.4.1-3)
+
+- Ten lessons: character in depth (says, does, thinks), words from myths (Herculean, Midas touch), poem vs play vs story, naming parts (stanza, stage directions), first vs third person, book vs movie, tales from two cultures (Cinderella, Yeh-Shen), opinion opener, reasons with proof, linking words.
+- `charactermap` boxes grow to fit their longest card, so long cards shrink the whole piece. Keep cards to about 15 letters.
+- `poem` line numbers skip the blank lines between stanzas.
+- `twotexts` with big print wants short sentences; at three longer sentences a side, the columns wrap narrow.
+- A write board's `line` op adds a line under the others. To show a fixed sentence, put away the board and put a new one; otherwise the blank and the fixed version show together.

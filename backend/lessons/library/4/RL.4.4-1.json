@@ -1,0 +1,379 @@
+{
+ "id": "rl-4-4-1",
+ "tag": "READING · WORDS FROM MYTHS",
+ "title": "Meet the story behind it",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.4.4-1",
+  "name": "Determine meanings of words, including those that allude to mythology (Herculean)",
+  "slip": "Does not see the allusion"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Herculean",
+  "problem": "\"Cleaning the whole garage was a Herculean task.\" What does Herculean mean, and where does it come from?",
+  "kid_answer": "",
+  "answer": "Very hard, needing huge strength or effort. It comes from Hercules, the super strong hero of Greek myths.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Some words come from famous stories. Ask who the word comes from and what they were known for. Then the meaning clicks.",
+ "end": "Hercules: super strong!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence with a word from a myth.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "text",
+         "at": "full",
+         "text": "Cleaning the whole garage was a Herculean task.",
+         "size": "big",
+         "wide": 640
+        }
+       ]
+      },
+      "What does Herculean mean? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Where do you think Herculean comes from?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "It comes from",
+      "options": [
+       {
+        "id": "herc",
+        "t": "Hercules, a hero from myths",
+        "hear": "Hercules, a hero from myths"
+       },
+       {
+        "id": "tool",
+        "t": "a kind of cleaning tool",
+        "hear": "a kind of cleaning tool"
+       }
+      ],
+      "right": "herc",
+      "hint": "Hear the name inside the word.",
+      "reply": {
+       "tool": [
+        "Lots of kids miss the story inside the word.",
+        "Herculean comes from Hercules, a hero from Greek myths."
+       ],
+       "herc": "Yes! Let's see what he was known for."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "al",
+       "piece": "allusion",
+       "at": "full",
+       "big": true,
+       "word": "Herculean",
+       "from": "?",
+       "known": "?",
+       "means": "?"
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Herculean comes from Hercules, a hero in Greek myths.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "al",
+         "slot": "from",
+         "value": "Hercules, Greek myths",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "He was known for super strength and huge, hard jobs.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "al",
+         "slot": "known",
+         "value": "super strength",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "So a Herculean task needs huge strength or effort.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "al",
+         "slot": "means",
+         "value": "very, very hard",
+         "when": 0.4
+        }
+       ]
+      },
+      "Cleaning the whole garage: a very hard job!"
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "al"
+      },
+      {
+       "op": "put",
+       "id": "al2",
+       "piece": "allusion",
+       "at": "full",
+       "big": true,
+       "word": "Midas touch",
+       "from": "King Midas",
+       "known": "all he touched turned to gold",
+       "means": "?"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! She has the Midas touch. What does that mean?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Midas touch",
+      "must": true,
+      "options": [
+       {
+        "id": "win",
+        "t": "everything she tries works",
+        "hear": "everything she tries works"
+       },
+       {
+        "id": "gold",
+        "t": "she likes jewelry",
+        "hear": "she likes jewelry"
+       }
+      ],
+      "right": "win",
+      "hint": "Everything Midas touched turned to gold.",
+      "not_yet": "Not quite yet. It isn't about jewelry. Like gold from a touch, everything she tries turns out great.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "al2",
+        "slot": "means",
+        "value": "everything works out"
+       }
+      ],
+      "after": "Everything she tries works out!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Some words come from famous stories. Ask who the word comes from and what they were known for. Then the meaning clicks!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "al2"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "text",
+       "at": "full",
+       "text": "Cleaning the whole garage was a Herculean task.",
+       "size": "big",
+       "wide": 640
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does Herculean mean?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Herculean means",
+      "must": true,
+      "options": [
+       {
+        "id": "hard",
+        "t": "very hard, huge effort",
+        "hear": "very hard, huge effort"
+       },
+       {
+        "id": "quick",
+        "t": "quick and small",
+        "hear": "quick and small"
+       }
+      ],
+      "right": "hard",
+      "hint": "What was Hercules known for?",
+      "not_yet": "Not quite yet. Hercules did huge, hard jobs. Herculean means very hard.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "t3"
+       },
+       {
+        "op": "put",
+        "id": "al3",
+        "piece": "allusion",
+        "at": "full",
+        "big": true,
+        "word": "Herculean",
+        "from": "Hercules, Greek myths",
+        "known": "super strength",
+        "means": "very, very hard"
+       }
+      ],
+      "after": [
+       {
+        "t": "Hercules: super strong!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Find the story behind the word."
+    }
+   ]
+  }
+ ]
+}

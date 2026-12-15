@@ -1,0 +1,416 @@
+{
+ "id": "w-4-1-3",
+ "tag": "WRITING · LINKING WORDS",
+ "title": "Glue your reasons",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.4.1-3",
+  "name": "Link opinion and reasons with words (for instance, in addition)",
+  "slip": "No transitions"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "In addition",
+  "problem": "Add a linking phrase: \"Uniforms save time. ___, they cost less.\" Use \"for instance\" in a sentence.",
+  "kid_answer": "",
+  "answer": "In addition",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Linking words glue your ideas. In addition adds another reason. For instance brings an example. However shows the other side.",
+ "end": "In addition!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two reasons.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Uniforms save time.",
+          "___, they cost less."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Which words glue these together? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "These two sentences give two reasons. Should a linking word join them?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Link them?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Does the second one add another reason?",
+      "reply": {
+       "no": [
+        "Lots of kids stack reasons with no glue.",
+        "A linking word tells the reader another reason is coming."
+       ],
+       "yes": "Yes! Let's pick the right one."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "tr",
+       "piece": "transitions",
+       "at": "full",
+       "kinds": [
+        "add",
+        "example",
+        "contrast"
+       ],
+       "cards": [
+        "in addition",
+        "for instance",
+        "however"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "In addition adds another idea.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "tr",
+         "card": "in addition",
+         "bin": 0,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "For instance brings an example.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "tr",
+         "card": "for instance",
+         "bin": 1,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "However shows the other side.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "tr",
+         "card": "however",
+         "bin": 2,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Cost less is another reason, so: in addition.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "tr"
+        },
+        {
+         "op": "put",
+         "id": "w1",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Uniforms save time.",
+          "In addition, they cost less."
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w1"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Uniforms are simple.",
+        "___, every shirt is plain blue."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! The second sentence is an example. Which words fit?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Fits",
+      "must": true,
+      "options": [
+       {
+        "id": "fi",
+        "t": "For instance",
+        "hear": "For instance"
+       },
+       {
+        "id": "how",
+        "t": "However",
+        "hear": "However"
+       }
+      ],
+      "right": "fi",
+      "hint": "Is it an example, or the other side?",
+      "not_yet": "Not quite yet. However shows the other side. This sentence is an example, so: for instance.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w2"
+       },
+       {
+        "op": "put",
+        "id": "w2b",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "Uniforms are simple.",
+         "For instance, every shirt is plain blue."
+        ],
+        "size": "big"
+       }
+      ],
+      "after": "For instance! It brings an example."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Linking words glue your ideas. In addition adds another reason. For instance brings an example. However shows the other side!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2b"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Uniforms save time.",
+        "___, they cost less."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Uniforms save time. Which words come next?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Fits",
+      "must": true,
+      "options": [
+       {
+        "id": "add",
+        "t": "In addition",
+        "hear": "In addition"
+       },
+       {
+        "id": "how",
+        "t": "However",
+        "hear": "However"
+       }
+      ],
+      "right": "add",
+      "hint": "Is cost less another reason, or the other side?",
+      "not_yet": "Not quite yet. However would show the other side. Cost less is another reason, so: in addition.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w3"
+       },
+       {
+        "op": "put",
+        "id": "w3b",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "Uniforms save time.",
+         "In addition, they cost less."
+        ],
+        "size": "big"
+       }
+      ],
+      "after": [
+       {
+        "t": "In addition!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Glue your reasons with linking words."
+    }
+   ]
+  }
+ ]
+}

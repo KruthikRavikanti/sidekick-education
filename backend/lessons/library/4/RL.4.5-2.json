@@ -1,0 +1,422 @@
+{
+ "id": "rl-4-5-2",
+ "tag": "READING · NAME THE PARTS",
+ "title": "Use the right word",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.4.5-2",
+  "name": "Refer to structural elements when writing or speaking about a text",
+  "slip": "Uses incorrect terms"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Stanzas and stage directions",
+  "problem": "Use the words \"stanza\" or \"stage directions\" to describe the text. In a play, what are the words in parentheses?",
+  "kid_answer": "",
+  "answer": "Stage directions. A group of lines in a poem is a stanza.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Talk about a text with its real part names. A group of lines in a poem is a stanza. Words in parentheses in a play are stage directions.",
+ "end": "Stanza, stage directions!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a short poem.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "pm",
+         "piece": "poem",
+         "at": "full",
+         "lines": [
+          "Rain taps lightly on the roof,",
+          "a hundred tiny drums.",
+          "",
+          "I listen from my cozy bed",
+          "until the morning comes."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "What do we call the parts? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "In a play, what are the words in parentheses called?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "They are",
+      "options": [
+       {
+        "id": "sd",
+        "t": "stage directions",
+        "hear": "stage directions"
+       },
+       {
+        "id": "st",
+        "t": "stanzas",
+        "hear": "stanzas"
+       }
+      ],
+      "right": "sd",
+      "hint": "They tell actors what to do.",
+      "reply": {
+       "st": [
+        "Lots of kids mix up the part names.",
+        "Stanzas are in poems. In a play, words in parentheses are stage directions."
+       ],
+       "sd": "Yes! Let's name more parts."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "A group of lines in a poem is a stanza.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "pm",
+         "line": 0,
+         "style": "hl",
+         "when": 0.3
+        },
+        {
+         "op": "highlight",
+         "id": "pm",
+         "line": 1,
+         "style": "hl",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "A blank line starts the next stanza. This poem has two stanzas.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "pm",
+         "line": 2,
+         "style": "under",
+         "when": 0.3
+        },
+        {
+         "op": "highlight",
+         "id": "pm",
+         "line": 3,
+         "style": "under",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "In a play, the words in parentheses are stage directions.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "pm"
+        },
+        {
+         "op": "put",
+         "id": "sc",
+         "piece": "script",
+         "at": "full",
+         "title": "The storm",
+         "lines": [
+          {
+           "who": "LILY",
+           "t": "Shh! I hear something.",
+           "note": "tiptoeing to the door"
+          },
+          {
+           "who": "DAD",
+           "t": "It's only the rain."
+          }
+         ],
+         "big": true
+        },
+        {
+         "op": "highlight",
+         "id": "sc",
+         "line": 0,
+         "part": "note",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "So we can say: in the first stage direction, Lily tiptoes to the door.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "sc",
+         "line": 0,
+         "part": "all",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "sc"
+      },
+      {
+       "op": "put",
+       "id": "pm2",
+       "piece": "poem",
+       "at": "full",
+       "lines": [
+        "Rain taps lightly on the roof,",
+        "a hundred tiny drums.",
+        "",
+        "I listen from my cozy bed",
+        "until the morning comes."
+       ],
+       "size": "big"
+      },
+      {
+       "op": "highlight",
+       "id": "pm2",
+       "line": 2,
+       "style": "hl"
+      },
+      {
+       "op": "highlight",
+       "id": "pm2",
+       "line": 3,
+       "style": "hl"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What do we call this group of lines?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "These lines",
+      "must": true,
+      "options": [
+       {
+        "id": "st",
+        "t": "a stanza",
+        "hear": "a stanza"
+       },
+       {
+        "id": "para",
+        "t": "a paragraph",
+        "hear": "a paragraph"
+       }
+      ],
+      "right": "st",
+      "hint": "It's part of a poem.",
+      "not_yet": "Not quite yet. Paragraphs are in stories. A group of lines in a poem is a stanza.",
+      "then": [],
+      "after": "A stanza! The second stanza."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Talk about a text with its real part names. A group of lines in a poem is a stanza. Words in parentheses in a play are stage directions!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "pm2"
+      },
+      {
+       "op": "put",
+       "id": "sc3",
+       "piece": "script",
+       "at": "full",
+       "title": "The storm",
+       "lines": [
+        {
+         "who": "LILY",
+         "t": "Shh! I hear something.",
+         "note": "tiptoeing to the door"
+        },
+        {
+         "who": "DAD",
+         "t": "It's only the rain."
+        }
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What are the words in parentheses called?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "In parentheses",
+      "must": true,
+      "options": [
+       {
+        "id": "sd",
+        "t": "stage directions",
+        "hear": "stage directions"
+       },
+       {
+        "id": "st",
+        "t": "a stanza",
+        "hear": "a stanza"
+       }
+      ],
+      "right": "sd",
+      "hint": "It's a play, not a poem.",
+      "not_yet": "Not quite yet. Stanzas are in poems. In a play, words in parentheses are stage directions.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "sc3",
+        "line": 0,
+        "part": "note"
+       }
+      ],
+      "after": [
+       {
+        "t": "Stanza, stage directions!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Use the real part names."
+    }
+   ]
+  }
+ ]
+}

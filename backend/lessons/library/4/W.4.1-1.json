@@ -1,0 +1,375 @@
+{
+ "id": "w-4-1-1",
+ "tag": "WRITING · OPINION OPENER",
+ "title": "Pick a side up front",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.4.1-1",
+  "name": "Introduce the topic, state an opinion, and organize ideas",
+  "slip": "Has no clear structure"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "School uniforms",
+  "problem": "Write an introduction that states your opinion on school uniforms and previews your reasons. Does it say which side you are on?",
+  "kid_answer": "",
+  "answer": "Many schools are deciding about uniforms. I think our school should have them, because they save time and cost less.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A strong opener does three jobs. Name the topic, say which side you're on, and give a peek at your reasons.",
+ "end": "Topic, side, reasons!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's how one opener starts.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Many schools have uniforms."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Here's how one opener starts. Let's make it stronger together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does this sentence say which side you're on?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Says your side?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Can you tell if the writer likes uniforms?",
+      "reply": {
+       "yes": [
+        "Lots of kids name the topic and forget their side.",
+        "That sentence only names the topic. It never says yes or no."
+       ],
+       "no": "Right! Let's add a side."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "o",
+       "piece": "outline",
+       "at": "full",
+       "layers": [
+        {
+         "label": "Topic",
+         "t": "?"
+        },
+        {
+         "label": "My side",
+         "t": "?"
+        },
+        {
+         "label": "Reasons",
+         "t": "?"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "First, name the topic.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "o",
+         "slot": "l0",
+         "value": "Many schools are deciding about uniforms.",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Then say your side, clearly.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "o",
+         "slot": "l1",
+         "value": "I think our school should have them.",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Then give a peek at your reasons.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "o",
+         "slot": "l2",
+         "value": "They save time and cost less.",
+         "when": 0.4
+        }
+       ]
+      },
+      "Now the reader knows the topic, your side, and what's coming."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "o"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A: Recess is part of the school day.",
+        "B: Recess should be longer, because",
+        "kids need to move and rest."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which opener says a side and gives a reason?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Strong opener",
+      "must": true,
+      "options": [
+       {
+        "id": "a",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "b",
+        "t": "B",
+        "hear": "B"
+       }
+      ],
+      "right": "b",
+      "hint": "Which one tells you what the writer thinks?",
+      "not_yet": "Not quite yet. A only names the topic. B says a side and gives a reason.",
+      "then": [],
+      "after": "B! A side and a reason."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A strong opener does three jobs. Name the topic, say which side you're on, and give a peek at your reasons!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Uniforms are clothes that",
+        "some students wear."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Does this opener say which side you are on?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Says your side?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Can you tell what the writer thinks?",
+      "not_yet": "Not quite yet. It only says what uniforms are. It never says yes or no.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w3",
+        "text": "Add: I think uniforms are a good idea."
+       }
+      ],
+      "after": [
+       {
+        "t": "Topic, side, reasons!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Topic, side, reasons."
+    }
+   ]
+  }
+ ]
+}

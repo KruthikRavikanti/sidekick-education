@@ -1,0 +1,396 @@
+{
+ "id": "w-4-1-2",
+ "tag": "WRITING · BACK UP YOUR REASONS",
+ "title": "A reason needs proof",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.4.1-2",
+  "name": "Provide reasons supported by facts and details",
+  "slip": "Gives reasons without support"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Uniforms save time",
+  "problem": "Give two reasons, each with a fact or detail. Which supports \"uniforms save time\": \"I like blue\" or \"no choosing outfits each morning\"?",
+  "kid_answer": "",
+  "answer": "No choosing outfits each morning.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Each reason needs a fact or detail under it. Ask: does this detail show my reason is true?",
+ "end": "Reason, then proof!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an opinion plan.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "a",
+         "piece": "argument",
+         "at": "full",
+         "claim": "We should have uniforms",
+         "reasons": [
+          {
+           "t": "save time",
+           "ev": [
+            "?"
+           ]
+          },
+          {
+           "t": "cost less",
+           "ev": [
+            "?"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "Let's back up the reasons together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does I like blue show that uniforms save time?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Shows it?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Is it about time at all?",
+      "reply": {
+       "yes": [
+        "Lots of kids add any sentence they like.",
+        "Liking blue doesn't show time is saved. The proof must match the reason."
+       ],
+       "no": "Right! Let's find details that match."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Reason one: uniforms save time.",
+       "do": [
+        {
+         "op": "color",
+         "id": "a",
+         "slot": "r0",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "A matching detail: no choosing outfits each morning.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "a",
+         "slot": "e0_0",
+         "value": "no choosing outfits",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Reason two: uniforms cost less.",
+       "do": [
+        {
+         "op": "color",
+         "id": "a",
+         "slot": "r0",
+         "style": "none",
+         "when": 0.2
+        },
+        {
+         "op": "color",
+         "id": "a",
+         "slot": "r1",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "A matching detail: families buy fewer clothes.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "a",
+         "slot": "e1_0",
+         "value": "families buy fewer clothes",
+         "when": 0.4
+        }
+       ]
+      },
+      "Each detail proves the reason above it."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "a"
+      },
+      {
+       "op": "put",
+       "id": "a2",
+       "piece": "argument",
+       "at": "full",
+       "claim": "We should have longer recess",
+       "reasons": [
+        {
+         "t": "kids focus better",
+         "ev": [
+          "?"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which detail backs up kids focus better?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Backs it up",
+      "must": true,
+      "options": [
+       {
+        "id": "calm",
+        "t": "kids are calmer after play",
+        "hear": "kids are calmer after play"
+       },
+       {
+        "id": "fun",
+        "t": "recess is fun",
+        "hear": "recess is fun"
+       }
+      ],
+      "right": "calm",
+      "hint": "Which one is about focus?",
+      "not_yet": "Not quite yet. Fun is nice, but it doesn't show focus. Being calmer after play does.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "a2",
+        "slot": "e0_0",
+        "value": "kids are calmer after play"
+       }
+      ],
+      "after": "Calmer after play! That backs it up."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Each reason needs a fact or detail under it. Ask: does this detail show my reason is true!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "a2"
+      },
+      {
+       "op": "put",
+       "id": "a3",
+       "piece": "argument",
+       "at": "full",
+       "claim": "We should have uniforms",
+       "reasons": [
+        {
+         "t": "save time",
+         "ev": [
+          "?"
+         ]
+        },
+        {
+         "t": "cost less",
+         "ev": [
+          "families buy fewer clothes"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which supports uniforms save time?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Backs up save time",
+      "must": true,
+      "options": [
+       {
+        "id": "morn",
+        "t": "no choosing outfits",
+        "hear": "no choosing outfits"
+       },
+       {
+        "id": "blue",
+        "t": "I like blue",
+        "hear": "I like blue"
+       }
+      ],
+      "right": "morn",
+      "hint": "Which one is about time?",
+      "not_yet": "Not quite yet. Liking blue isn't about time. Not choosing outfits each morning saves time.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "a3",
+        "slot": "e0_0",
+        "value": "no choosing outfits"
+       }
+      ],
+      "after": [
+       {
+        "t": "Reason, then proof!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Every reason needs proof."
+    }
+   ]
+  }
+ ]
+}

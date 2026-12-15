@@ -1,0 +1,405 @@
+{
+ "id": "rl-4-7-1",
+ "tag": "READING · BOOK AND MOVIE",
+ "title": "Same story, new way",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.4.7-1",
+  "name": "Connect the text of a story to a visual or oral presentation of it",
+  "slip": "Treats them as unrelated"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The storm scene",
+  "problem": "How is this scene in the movie the same as in the book? How is it different?",
+  "kid_answer": "",
+  "answer": "Same: Max hides in the barn. Different: the book tells his feelings; the movie adds lightning and music.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A movie retells the book its own way. Ask what both show, what only the book tells, and what only the movie adds.",
+ "end": "Both, book only, movie only!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's one scene, two ways.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "tt",
+         "piece": "twotexts",
+         "at": "full",
+         "left": {
+          "title": "The book",
+          "text": "Max hides in the barn. Thunder booms. Inside, he feels scared but brave."
+         },
+         "right": {
+          "title": "The movie",
+          "text": "Max hides in the barn. Lightning flashes and loud music plays. We see his face."
+         },
+         "big": true
+        }
+       ]
+      },
+      "Same scene, two ways. Let's compare together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Are the book and the movie totally different stories?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Totally different?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Who hides, and where?",
+      "reply": {
+       "yes": [
+        "Lots of kids treat them as unrelated.",
+        "It's the same scene: Max hides in the barn in both."
+       ],
+       "no": "Right! Let's find what's the same."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Both: Max hides in the barn.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "tt",
+         "side": 0,
+         "match": "Max hides",
+         "style": "hl",
+         "when": 0.3
+        },
+        {
+         "op": "highlight",
+         "id": "tt",
+         "side": 1,
+         "match": "Max hides",
+         "style": "hl",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Only the book tells what he feels inside.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "tt",
+         "side": 0,
+         "match": "Inside, he feels",
+         "style": "lime",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Only the movie adds lightning and loud music.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "tt",
+         "side": 1,
+         "match": "Lightning flashes",
+         "style": "lime",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Sort it out.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "tt"
+        },
+        {
+         "op": "put",
+         "id": "tv",
+         "piece": "twoversions",
+         "at": "full",
+         "big": true,
+         "text": "his feelings",
+         "other": "lightning, music",
+         "both": "hiding in the barn"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "tv"
+      },
+      {
+       "op": "put",
+       "id": "tt2",
+       "piece": "twotexts",
+       "at": "full",
+       "left": {
+        "title": "The book",
+        "text": "Max hides in the barn. Thunder booms. Inside, he feels scared but brave."
+       },
+       "right": {
+        "title": "The movie",
+        "text": "Max hides in the barn. Lightning flashes and loud music plays. We see his face."
+       },
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What did the movie add?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Movie added",
+      "must": true,
+      "options": [
+       {
+        "id": "music",
+        "t": "loud music",
+        "hear": "loud music"
+       },
+       {
+        "id": "barn",
+        "t": "the barn",
+        "hear": "the barn"
+       }
+      ],
+      "right": "music",
+      "hint": "What's in the movie but not the book?",
+      "not_yet": "Not quite yet. The barn is in both. The loud music is only in the movie.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "tt2",
+        "side": 1,
+        "match": "Lightning flashes",
+        "style": "lime"
+       }
+      ],
+      "after": "Loud music! The book didn't have that."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A movie retells the book its own way. Ask what both show, what only the book tells, and what only the movie adds!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "tt2"
+      },
+      {
+       "op": "put",
+       "id": "tt3",
+       "piece": "twotexts",
+       "at": "full",
+       "left": {
+        "title": "The book",
+        "text": "Max hides in the barn. Thunder booms. Inside, he feels scared but brave."
+       },
+       "right": {
+        "title": "The movie",
+        "text": "Max hides in the barn. Lightning flashes and loud music plays. We see his face."
+       },
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How is the movie the same as the book?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same in both",
+      "must": true,
+      "options": [
+       {
+        "id": "barn",
+        "t": "Max hides in the barn",
+        "hear": "Max hides in the barn"
+       },
+       {
+        "id": "music",
+        "t": "loud music plays",
+        "hear": "loud music plays"
+       }
+      ],
+      "right": "barn",
+      "hint": "What happens in both versions?",
+      "not_yet": "Not quite yet. Music is only in the movie. In both, Max hides in the barn.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "tt3",
+        "side": 0,
+        "match": "Max hides",
+        "style": "hl"
+       },
+       {
+        "op": "highlight",
+        "id": "tt3",
+        "side": 1,
+        "match": "Max hides",
+        "style": "hl"
+       }
+      ],
+      "after": [
+       {
+        "t": "Both, book only, movie only!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Both, book only, movie only."
+    }
+   ]
+  }
+ ]
+}

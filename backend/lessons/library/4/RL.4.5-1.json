@@ -1,0 +1,415 @@
+{
+ "id": "rl-4-5-1",
+ "tag": "READING · POEM, PLAY OR STORY",
+ "title": "Each kind has its parts",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.4.5-1",
+  "name": "Explain differences between poems, drama, and prose",
+  "slip": "Cannot name parts like verse, stage directions, cast"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Three kinds",
+  "problem": "Which has stage directions and a cast of characters: a poem, a play, or a story? Which has verses and rhythm?",
+  "kid_answer": "",
+  "answer": "A play. A poem has verses and rhythm.",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A play has a cast and stage directions. A poem has lines, verses and rhythm. A story has sentences, paragraphs and a narrator.",
+ "end": "Play, poem, story!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a piece of text.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "sc",
+         "piece": "script",
+         "at": "full",
+         "title": "The storm",
+         "lines": [
+          {
+           "who": "LILY",
+           "t": "Shh! I hear something.",
+           "note": "tiptoeing to the door"
+          },
+          {
+           "who": "DAD",
+           "t": "It's only the rain."
+          }
+         ],
+         "big": true
+        }
+       ]
+      },
+      "What kind of text is this? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "This has a cast and stage directions. What is it?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "It's a...",
+      "options": [
+       {
+        "id": "play",
+        "t": "play",
+        "hear": "play"
+       },
+       {
+        "id": "poem",
+        "t": "poem",
+        "hear": "poem"
+       },
+       {
+        "id": "story",
+        "t": "story",
+        "hear": "story"
+       }
+      ],
+      "right": "play",
+      "hint": "Who uses stage directions?",
+      "reply": {
+       "poem": [
+        "Lots of kids mix up the kinds.",
+        "Stage directions tell actors what to do. That's a play."
+       ],
+       "story": [
+        "Lots of kids mix up the kinds.",
+        "Stage directions tell actors what to do. That's a play."
+       ],
+       "play": "Yes! Let's look at each kind."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "A play has a cast: the names of who speaks.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "sc",
+         "line": 0,
+         "part": "who",
+         "when": 0.4
+        },
+        {
+         "op": "highlight",
+         "id": "sc",
+         "line": 1,
+         "part": "who",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "And stage directions, telling actors what to do.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "sc",
+         "line": 0,
+         "part": "note",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "A poem has lines and verses, with rhythm and often rhyme.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "sc"
+        },
+        {
+         "op": "put",
+         "id": "pm",
+         "piece": "poem",
+         "at": "full",
+         "lines": [
+          "Rain taps lightly on the roof,",
+          "a hundred tiny drums.",
+          "",
+          "I listen from my cozy bed",
+          "until the morning comes."
+         ],
+         "size": "big"
+        },
+        {
+         "op": "rhyme",
+         "id": "pm",
+         "labels": [
+          "A",
+          "B",
+          "C",
+          "B"
+         ],
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "A story is told in sentences and paragraphs, by a narrator.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "pm"
+        },
+        {
+         "op": "put",
+         "id": "tx",
+         "piece": "text",
+         "at": "full",
+         "text": "Lily heard a noise. She tiptoed to the door, but it was only the rain.",
+         "size": "big",
+         "wide": 640
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "tx"
+      },
+      {
+       "op": "put",
+       "id": "b",
+       "piece": "bins",
+       "at": "full",
+       "bins": [
+        "poem",
+        "play",
+        "story"
+       ],
+       "cards": [
+        "verses",
+        "stage directions",
+        "paragraphs"
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Sort each part to its kind of text."
+    },
+    {
+     "turn": {
+      "type": "sort",
+      "ask": "Sort them",
+      "on": "b",
+      "right": {
+       "verses": 0,
+       "stage directions": 1,
+       "paragraphs": 2
+      },
+      "hint": "Who uses stage directions? Who uses verses?",
+      "not_yet": "Not quite yet. Poems have verses. Plays have stage directions. Stories have paragraphs.",
+      "after": "Verses, stage directions, paragraphs. Each in its place!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A play has a cast and stage directions. A poem has lines, verses and rhythm. A story has sentences, paragraphs and a narrator!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "b"
+      },
+      {
+       "op": "put",
+       "id": "pm3",
+       "piece": "poem",
+       "at": "full",
+       "lines": [
+        "Rain taps lightly on the roof,",
+        "a hundred tiny drums.",
+        "",
+        "I listen from my cozy bed",
+        "until the morning comes."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which kind has verses and rhythm?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Verses and rhythm",
+      "must": true,
+      "options": [
+       {
+        "id": "poem",
+        "t": "a poem",
+        "hear": "a poem"
+       },
+       {
+        "id": "play",
+        "t": "a play",
+        "hear": "a play"
+       }
+      ],
+      "right": "poem",
+      "hint": "Which kind is written in lines with a beat?",
+      "not_yet": "Not quite yet. Plays have stage directions. Verses and rhythm belong to a poem.",
+      "then": [
+       {
+        "op": "rhyme",
+        "id": "pm3",
+        "labels": [
+         "A",
+         "B",
+         "C",
+         "B"
+        ]
+       }
+      ],
+      "after": [
+       {
+        "t": "Play, poem, story!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Play, poem, story: each has its parts."
+    }
+   ]
+  }
+ ]
+}
