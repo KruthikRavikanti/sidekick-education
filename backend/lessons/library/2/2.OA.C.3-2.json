@@ -1,0 +1,346 @@
+{
+ "id": "2-oa-c-3-2",
+ "tag": "MATH · EQUAL PARTS",
+ "title": "Same number twice",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "2.OA.C.3-2",
+  "name": "Write an even number as a sum of two equal addends",
+  "slip": "Writes two numbers that are not equal"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "14 counters",
+  "problem": "Write 14 as the sum of two equal numbers.",
+  "kid_answer": "",
+  "answer": "7 + 7",
+  "open": true
+ },
+ "facts": [
+  "7 + 7 = 14",
+  "14 - 7 = 7",
+  "8 + 6 = 14",
+  "5 + 5 = 10",
+  "4 + 6 = 10"
+ ],
+ "trick": "Equal means the same number twice. Split the pairs into two rows.",
+ "end": "7 + 7!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are 14 counters.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "o",
+         "piece": "oddeven",
+         "at": "full",
+         "n": 14,
+         "big": true
+        }
+       ]
+      },
+      "14 as two equal numbers. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which shows 14 as two equal numbers?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Equal parts?",
+      "options": [
+       {
+        "id": "86",
+        "t": "8 + 6",
+        "hear": "8 + 6"
+       },
+       {
+        "id": "77",
+        "t": "7 + 7",
+        "hear": "7 + 7"
+       }
+      ],
+      "right": "77",
+      "hint": "Equal means the same.",
+      "reply": {
+       "86": [
+        "Lots of kids pick any two numbers that make 14.",
+        "8 + 6 is 14, but 8 and 6 are not the same. Equal means the same number twice."
+       ],
+       "77": "Yes! Let's see it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Pair up the 14 dots.",
+       "do": [
+        {
+         "op": "pair",
+         "id": "o",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Count the top row: 7. Count the bottom row: 7.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "o",
+         "part": "d0",
+         "when": 0.2
+        }
+       ]
+      },
+      {
+       "t": "Two equal rows. 14 = 7 + 7.",
+       "do": [
+        {
+         "op": "verdict",
+         "id": "o",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "o"
+      },
+      {
+       "op": "put",
+       "id": "o2",
+       "piece": "oddeven",
+       "at": "full",
+       "n": 10,
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which shows 10 as two equal numbers?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Equal parts?",
+      "must": true,
+      "options": [
+       {
+        "id": "46",
+        "t": "4 + 6",
+        "hear": "4 + 6"
+       },
+       {
+        "id": "55",
+        "t": "5 + 5",
+        "hear": "5 + 5"
+       }
+      ],
+      "right": "55",
+      "hint": "Same number twice.",
+      "not_yet": "Not quite yet. 4 and 6 are not the same. Split the dots into two equal rows.",
+      "then": [
+       {
+        "op": "pair",
+        "id": "o2"
+       },
+       {
+        "op": "verdict",
+        "id": "o2"
+       }
+      ]
+     }
+    },
+    {
+     "say": "5 + 5! Same number twice."
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Equal means the same number twice. Split the pairs into two rows!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "o2"
+      },
+      {
+       "op": "put",
+       "id": "o3",
+       "piece": "oddeven",
+       "at": "full",
+       "n": 14,
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What number twice makes 14?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "14 = ? + ?",
+      "right": 7,
+      "proof": "14 - 7 = 7",
+      "tiles": [
+       6,
+       7,
+       8
+      ],
+      "slip": 8,
+      "then": [
+       {
+        "op": "pair",
+        "id": "o3"
+       },
+       {
+        "op": "verdict",
+        "id": "o3"
+       }
+      ],
+      "hint": "Count one row.",
+      "not_yet": "Not quite yet. Pair the dots. How many in one row?",
+      "after": [
+       {
+        "t": "7 + 7!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Equal means the same number twice."
+    }
+   ]
+  }
+ ]
+}

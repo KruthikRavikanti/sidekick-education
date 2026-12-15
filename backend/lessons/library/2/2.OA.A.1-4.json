@@ -1,0 +1,378 @@
+{
+ "id": "2-oa-a-1-4",
+ "tag": "MATH · NUMBER SENTENCES",
+ "title": "Find the missing number",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "2.OA.A.1-4",
+  "name": "Write equations with a symbol for the unknown",
+  "slip": "Puts the unknown in the wrong place"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The apple shop",
+  "problem": "Write a number sentence: 45 apples, some sold, 27 left.",
+  "kid_answer": "",
+  "answer": "45 - ? = 27",
+  "open": true
+ },
+ "facts": [
+  "45 - 18 = 27",
+  "45 - 27 = 18",
+  "38 + 15 = 53",
+  "45 + 27 = 72"
+ ],
+ "trick": "Write the story in order. Put a question mark where the story doesn't tell you.",
+ "end": "45 - ? = 27!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "wordproblem",
+         "at": "full",
+         "text": "A shop had 45 apples. It sold some. 27 are left.",
+         "big": true
+        }
+       ]
+      },
+      "Let's write this story as a number sentence. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which number sentence tells the story?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which one?",
+      "options": [
+       {
+        "id": "add",
+        "t": "45 + 27 = ?",
+        "hear": "45 plus 27 equals what"
+       },
+       {
+        "id": "sub",
+        "t": "45 - ? = 27",
+        "hear": "45 minus what equals 27"
+       }
+      ],
+      "right": "sub",
+      "hint": "What don't we know?",
+      "reply": {
+       "add": [
+        "Lots of kids put the question mark at the end.",
+        "But we know 27 are left. What we don't know is how many were sold."
+       ],
+       "sub": "Yes! Let's build it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "It starts with 45 apples.",
+       "do": [
+        {
+         "op": "light",
+         "id": "w",
+         "word": "45",
+         "style": "sun",
+         "when": 0.3
+        },
+        {
+         "op": "plan",
+         "id": "w",
+         "steps": [
+          "45"
+         ],
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "It sold some. We don't know how many. That's the question mark",
+       "do": [
+        {
+         "op": "light",
+         "id": "w",
+         "word": "some",
+         "style": "sun",
+         "when": 0.3
+        },
+        {
+         "op": "plan",
+         "id": "w",
+         "steps": [
+          "45 - ?"
+         ],
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "27 are left. So 45 take away the missing number leaves 27.",
+       "do": [
+        {
+         "op": "light",
+         "id": "w",
+         "word": "27",
+         "style": "sun",
+         "when": 0.3
+        },
+        {
+         "op": "plan",
+         "id": "w",
+         "steps": [
+          "45 - ? = 27"
+         ],
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "wordproblem",
+       "at": "full",
+       "text": "Jo has 38 cards. Max has 15 more than Jo. How many cards does Max have?",
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which number sentence tells this story?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which one?",
+      "must": true,
+      "options": [
+       {
+        "id": "a",
+        "t": "38 + 15 = ?",
+        "hear": "38 plus 15 equals what"
+       },
+       {
+        "id": "b",
+        "t": "38 + ? = 15",
+        "hear": "38 plus what equals 15"
+       }
+      ],
+      "right": "a",
+      "hint": "What don't we know?",
+      "not_yet": "Not quite yet. We know Jo's 38 and the 15 more. Max's total is the question mark",
+      "then": [
+       {
+        "op": "plan",
+        "id": "w2",
+        "steps": [
+         "38 + 15 = ?"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "say": "Yes! Max's total is the question mark"
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Write the story in order. Put a question mark where the story doesn't tell you!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "wordproblem",
+       "at": "full",
+       "text": "A shop had 45 apples. It sold some. 27 are left.",
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which number sentence tells the apple story?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which one?",
+      "must": true,
+      "options": [
+       {
+        "id": "add",
+        "t": "45 + 27 = ?",
+        "hear": "45 plus 27 equals what"
+       },
+       {
+        "id": "sub",
+        "t": "45 - ? = 27",
+        "hear": "45 minus what equals 27"
+       }
+      ],
+      "right": "sub",
+      "hint": "The sold apples are the question mark",
+      "not_yet": "Not quite yet. We know 27 are left. The sold part is the question mark",
+      "then": [
+       {
+        "op": "plan",
+        "id": "w3",
+        "steps": [
+         "45 - ? = 27"
+        ]
+       }
+      ],
+      "after": [
+       {
+        "t": "45 - ? = 27!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Put the question mark where the story doesn't tell you."
+    }
+   ]
+  }
+ ]
+}

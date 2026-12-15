@@ -1,0 +1,338 @@
+{
+ "id": "2-oa-c-4-1",
+ "tag": "MATH · ARRAYS",
+ "title": "Count every dot",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "2.OA.C.4-1",
+  "name": "Find the total in an array up to 5 by 5",
+  "slip": "Counts the rows instead of the dots"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "3 rows of 4",
+  "problem": "An array has 3 rows with 4 dots in each row. How many dots?",
+  "kid_answer": "",
+  "answer": "12",
+  "open": true
+ },
+ "facts": [
+  "4 + 4 + 4 = 12",
+  "4 + 4 = 8",
+  "8 + 4 = 12",
+  "2 + 2 + 2 + 2 + 2 = 10"
+ ],
+ "trick": "Add the same number once for every row.",
+ "end": "12 dots!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the array.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "g",
+         "piece": "grid",
+         "at": "full",
+         "rows": 3,
+         "cols": 4,
+         "style": "dots"
+        }
+       ]
+      },
+      "How many dots in all? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "How many dots in all?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "How many dots?",
+      "options": [
+       {
+        "id": "3",
+        "t": "3",
+        "hear": "3"
+       },
+       {
+        "id": "12",
+        "t": "12",
+        "hear": "12"
+       }
+      ],
+      "right": "12",
+      "hint": "Count dots, not rows.",
+      "reply": {
+       "3": [
+        "Lots of kids count the rows.",
+        "But we want all the dots. Each row has 4."
+       ],
+       "12": "Yes! Let's add the rows."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Row 1: 4 dots.",
+       "do": [
+        {
+         "op": "shade",
+         "id": "g",
+         "rows": 1,
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Row 2: 4 more. 4 + 4 = 8.",
+       "do": [
+        {
+         "op": "shade",
+         "id": "g",
+         "rows": 2,
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Row 3: 4 more. 8 + 4 = 12.",
+       "do": [
+        {
+         "op": "shade",
+         "id": "g",
+         "rows": 3,
+         "when": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g"
+      },
+      {
+       "op": "put",
+       "id": "g2",
+       "piece": "grid",
+       "at": "full",
+       "rows": 5,
+       "cols": 2,
+       "style": "dots"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 5 rows of 2. How many dots?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "How many?",
+      "right": 10,
+      "proof": "2 + 2 + 2 + 2 + 2 = 10",
+      "tiles": [
+       5,
+       10,
+       7
+      ],
+      "slip": 5,
+      "then": [
+       {
+        "op": "shade",
+        "id": "g2",
+        "all": true
+       }
+      ],
+      "hint": "Add 2 for every row.",
+      "not_yet": "Not quite yet. Count all the dots, not the rows."
+     }
+    },
+    {
+     "say": "10 dots!"
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Add the same number once for every row!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g2"
+      },
+      {
+       "op": "put",
+       "id": "g3",
+       "piece": "grid",
+       "at": "full",
+       "rows": 3,
+       "cols": 4,
+       "style": "dots"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How many dots in 3 rows of 4?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "How many?",
+      "right": 12,
+      "proof": "4 + 4 + 4 = 12",
+      "tiles": [
+       3,
+       12,
+       7
+      ],
+      "slip": 3,
+      "then": [
+       {
+        "op": "shade",
+        "id": "g3",
+        "all": true
+       }
+      ],
+      "hint": "4 + 4 + 4.",
+      "not_yet": "Not quite yet. Each row has 4 dots. Add a 4 for each row.",
+      "after": [
+       {
+        "t": "12 dots!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Add the same number for every row."
+    }
+   ]
+  }
+ ]
+}

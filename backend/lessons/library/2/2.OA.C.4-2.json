@@ -1,0 +1,356 @@
+{
+ "id": "2-oa-c-4-2",
+ "tag": "MATH · ARRAYS",
+ "title": "A plus sign for every row",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "2.OA.C.4-2",
+  "name": "Write the total as a sum of equal addends",
+  "slip": "Adds the row count and the column count"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "3 rows of 4",
+  "problem": "Write an addition sentence for 3 rows of 4.",
+  "kid_answer": "",
+  "answer": "4 + 4 + 4 = 12",
+  "open": true
+ },
+ "facts": [
+  "4 + 4 + 4 = 12",
+  "3 + 4 = 7",
+  "5 + 5 = 10",
+  "2 + 5 = 7"
+ ],
+ "trick": "Write one number for each row. Every row has the same number.",
+ "end": "4 + 4 + 4 = 12!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the array.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "g",
+         "piece": "grid",
+         "at": "full",
+         "rows": 3,
+         "cols": 4,
+         "style": "dots"
+        }
+       ]
+      },
+      "Let's write an adding sentence for this array. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which sentence matches the array?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which one?",
+      "options": [
+       {
+        "id": "34",
+        "t": "3 + 4 = 7",
+        "hear": "3 plus 4 equals 7"
+       },
+       {
+        "id": "444",
+        "t": "4 + 4 + 4 = 12",
+        "hear": "4 plus 4 plus 4 equals 12"
+       }
+      ],
+      "right": "444",
+      "hint": "How many in each row?",
+      "reply": {
+       "34": [
+        "Lots of kids add the rows and the columns.",
+        "But 7 dots is not right. Count them: there are more than 7!"
+       ],
+       "444": "Yes! Let's see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Each row has 4 dots. Write a 4 for row 1.",
+       "do": [
+        {
+         "op": "shade",
+         "id": "g",
+         "rows": 1,
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Row 2: 4 + 4.",
+       "do": [
+        {
+         "op": "shade",
+         "id": "g",
+         "rows": 2,
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Row 3: 4 + 4 + 4 = 12.",
+       "do": [
+        {
+         "op": "shade",
+         "id": "g",
+         "rows": 3,
+         "when": 0.3
+        }
+       ]
+      },
+      "3 rows, so three 4s."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g"
+      },
+      {
+       "op": "put",
+       "id": "g2",
+       "piece": "grid",
+       "at": "full",
+       "rows": 2,
+       "cols": 5,
+       "style": "dots"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which sentence matches 2 rows of 5?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which one?",
+      "must": true,
+      "options": [
+       {
+        "id": "25",
+        "t": "2 + 5 = 7",
+        "hear": "2 plus 5 equals 7"
+       },
+       {
+        "id": "55",
+        "t": "5 + 5 = 10",
+        "hear": "5 plus 5 equals 10"
+       }
+      ],
+      "right": "55",
+      "hint": "How many in each row?",
+      "not_yet": "Not quite yet. Each row has 5. Write a 5 for each row.",
+      "then": [
+       {
+        "op": "shade",
+        "id": "g2",
+        "all": true
+       }
+      ]
+     }
+    },
+    {
+     "say": "5 + 5 = 10! Two rows, two 5s."
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Write one number for each row. Every row has the same number!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g2"
+      },
+      {
+       "op": "put",
+       "id": "g3",
+       "piece": "grid",
+       "at": "full",
+       "rows": 3,
+       "cols": 4,
+       "style": "dots"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which sentence matches 3 rows of 4?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which one?",
+      "must": true,
+      "options": [
+       {
+        "id": "34",
+        "t": "3 + 4",
+        "hear": "3 + 4"
+       },
+       {
+        "id": "444",
+        "t": "4 + 4 + 4",
+        "hear": "4 + 4 + 4"
+       },
+       {
+        "id": "333",
+        "t": "3 + 3 + 3",
+        "hear": "3 + 3 + 3"
+       }
+      ],
+      "right": "444",
+      "hint": "Each row has 4.",
+      "not_yet": "Not quite yet. Each row has 4 dots, and there are 3 rows.",
+      "then": [
+       {
+        "op": "shade",
+        "id": "g3",
+        "all": true
+       }
+      ],
+      "after": [
+       {
+        "t": "4 + 4 + 4 = 12!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Write how many are in a row, once for every row."
+    }
+   ]
+  }
+ ]
+}

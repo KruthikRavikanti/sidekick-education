@@ -1,0 +1,340 @@
+{
+ "id": "2-oa-c-3-1",
+ "tag": "MATH · ODD OR EVEN",
+ "title": "Does everyone have a partner?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "2.OA.C.3-1",
+  "name": "Pair objects to decide odd or even",
+  "slip": "Thinks big numbers are even"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "13 counters",
+  "problem": "Is 13 odd or even?",
+  "kid_answer": "",
+  "answer": "Odd",
+  "open": true
+ },
+ "facts": [
+  "6 + 6 = 12",
+  "12 + 1 = 13",
+  "9 + 9 = 18"
+ ],
+ "trick": "Pair them up. One left over? Odd. Everyone has a partner? Even.",
+ "end": "Odd! One is left over.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are 13 counters.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "o",
+         "piece": "oddeven",
+         "at": "full",
+         "n": 13,
+         "big": true
+        }
+       ]
+      },
+      "Is 13 odd or even? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is 13 odd or even?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "13 is...",
+      "options": [
+       {
+        "id": "even",
+        "t": "even",
+        "hear": "even"
+       },
+       {
+        "id": "odd",
+        "t": "odd",
+        "hear": "odd"
+       }
+      ],
+      "right": "odd",
+      "hint": "Pair them up.",
+      "reply": {
+       "even": [
+        "Lots of kids think big numbers are even.",
+        "Size doesn't matter. Let's pair them up."
+       ],
+       "odd": "Yes! Let's pair them up."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Make pairs, two by two.",
+       "do": [
+        {
+         "op": "pair",
+         "id": "o",
+         "when": 0.4
+        }
+       ]
+      },
+      "6 pairs, and 1 dot is left over. It has no partner!",
+      {
+       "t": "One left over means 13 is odd.",
+       "do": [
+        {
+         "op": "verdict",
+         "id": "o",
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "o"
+      },
+      {
+       "op": "put",
+       "id": "o2",
+       "piece": "oddeven",
+       "at": "full",
+       "n": 18,
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Is 18 odd or even?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "18 is...",
+      "must": true,
+      "options": [
+       {
+        "id": "odd",
+        "t": "odd",
+        "hear": "odd"
+       },
+       {
+        "id": "even",
+        "t": "even",
+        "hear": "even"
+       }
+      ],
+      "right": "even",
+      "hint": "Look for a dot with no partner.",
+      "not_yet": "Not quite yet. Pair them up. Is any dot alone?",
+      "then": [
+       {
+        "op": "pair",
+        "id": "o2"
+       },
+       {
+        "op": "verdict",
+        "id": "o2"
+       }
+      ]
+     }
+    },
+    {
+     "say": "Even! Every dot has a partner."
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Pair them up. One left over? Odd. Everyone has a partner? Even!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "o2"
+      },
+      {
+       "op": "put",
+       "id": "o3",
+       "piece": "oddeven",
+       "at": "full",
+       "n": 13,
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Is 13 odd or even?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "13 is...",
+      "must": true,
+      "options": [
+       {
+        "id": "even",
+        "t": "even",
+        "hear": "even"
+       },
+       {
+        "id": "odd",
+        "t": "odd",
+        "hear": "odd"
+       }
+      ],
+      "right": "odd",
+      "hint": "Pair them up.",
+      "not_yet": "Not quite yet. Pair the dots. One has no partner.",
+      "then": [
+       {
+        "op": "pair",
+        "id": "o3"
+       },
+       {
+        "op": "verdict",
+        "id": "o3"
+       }
+      ],
+      "after": [
+       {
+        "t": "Odd! One is left over.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "One left over means odd."
+    }
+   ]
+  }
+ ]
+}

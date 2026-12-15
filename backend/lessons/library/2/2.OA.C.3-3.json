@@ -1,0 +1,360 @@
+{
+ "id": "2-oa-c-3-3",
+ "tag": "MATH · ODD OR EVEN",
+ "title": "Look at the ones",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "2.OA.C.3-3",
+  "name": "Use the ones digit to tell odd or even",
+  "slip": "Looks at the tens digit"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "16",
+  "problem": "Is 16 odd or even? Which digit tells you?",
+  "kid_answer": "",
+  "answer": "Even, the 6",
+  "open": true
+ },
+ "facts": [
+  "10 + 6 = 16",
+  "5 + 5 = 10",
+  "8 + 8 = 16",
+  "3 + 3 = 6",
+  "10 + 7 = 17",
+  "30 + 5 = 35"
+ ],
+ "trick": "Only the ones digit matters. 0, 2, 4, 6, 8 are even.",
+ "end": "Even! The 6 tells you.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the number.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "16"
+         ],
+         "size": "small"
+        }
+       ]
+      },
+      "Is 16 odd or even? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which digit tells you odd or even?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which digit?",
+      "options": [
+       {
+        "id": "1",
+        "t": "the 1",
+        "hear": "the 1"
+       },
+       {
+        "id": "6",
+        "t": "the 6",
+        "hear": "the 6"
+       }
+      ],
+      "right": "6",
+      "hint": "Tens always pair up.",
+      "reply": {
+       "1": [
+        "Lots of kids look at the 1.",
+        "But a ten always pairs up. Only the ones can leave one over."
+       ],
+       "6": "Yes! Let's see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "o",
+       "piece": "oddeven",
+       "at": "full",
+       "n": 16,
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "10 makes 5 pairs. No leftover. Tens always pair up.",
+       "do": [
+        {
+         "op": "pair",
+         "id": "o",
+         "when": 0.3
+        }
+       ]
+      },
+      "So only the ones can leave one over. Look at the 6.",
+      {
+       "t": "6 is even, so 16 is even.",
+       "do": [
+        {
+         "op": "verdict",
+         "id": "o",
+         "when": 0.4
+        }
+       ]
+      },
+      "It works for big numbers too. 35 ends in 5, so it's odd."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "o"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "17"
+       ],
+       "size": "small"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Look at the ones digit. Is 17 odd or even?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "17 is...",
+      "must": true,
+      "options": [
+       {
+        "id": "even",
+        "t": "even",
+        "hear": "even"
+       },
+       {
+        "id": "odd",
+        "t": "odd",
+        "hear": "odd"
+       }
+      ],
+      "right": "odd",
+      "hint": "Look at the 7.",
+      "not_yet": "Not quite yet. The ones digit is 7. Is 7 odd or even?",
+      "then": [
+       {
+        "op": "line",
+        "id": "w2",
+        "text": "7 is odd"
+       }
+      ]
+     }
+    },
+    {
+     "say": "Odd! The 7 tells you."
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Only the ones digit matters. 0, 2, 4, 6, 8 are even!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "16"
+       ],
+       "size": "small"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Is 16 odd or even?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "16 is...",
+      "must": true,
+      "options": [
+       {
+        "id": "odd",
+        "t": "odd",
+        "hear": "odd"
+       },
+       {
+        "id": "even",
+        "t": "even",
+        "hear": "even"
+       }
+      ],
+      "right": "even",
+      "hint": "Look at the ones digit.",
+      "not_yet": "Not quite yet. The ones digit is 6. 6 is even.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w3",
+        "text": "6 is even"
+       }
+      ],
+      "after": [
+       {
+        "t": "Even! The 6 tells you.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Look at the ones digit."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,397 @@
+{
+ "id": "2-oa-b-2-2",
+ "tag": "MATH · SUBTRACT SMART",
+ "title": "Count up to subtract",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "2.OA.B.2-2",
+  "name": "Use mental strategies to subtract within 20",
+  "slip": "Counts back one at a time and loses track"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "16 - 9",
+  "problem": "16 - 9 = ?",
+  "kid_answer": "",
+  "answer": "7",
+  "open": true
+ },
+ "facts": [
+  "16 - 9 = 7",
+  "9 + 1 = 10",
+  "10 + 6 = 16",
+  "1 + 6 = 7",
+  "14 - 6 = 8",
+  "6 + 4 = 10",
+  "10 + 4 = 14",
+  "4 + 4 = 8",
+  "9 + 7 = 16"
+ ],
+ "trick": "Count up from the small number to 10, then to the big number.",
+ "end": "7!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the problem.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "16 - 9"
+         ],
+         "size": "small"
+        }
+       ]
+      },
+      "16 take away 9. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What is 16 - 9?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "16 - 9?",
+      "options": [
+       {
+        "id": "8",
+        "t": "8",
+        "hear": "8"
+       },
+       {
+        "id": "7",
+        "t": "7",
+        "hear": "7"
+       }
+      ],
+      "right": "7",
+      "hint": "Count up from 9 to 16.",
+      "reply": {
+       "8": [
+        "Lots of kids count back one at a time and lose track.",
+        "Let's count up instead. It's faster."
+       ],
+       "7": "Yes! Let's count up."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "s",
+       "piece": "strategy",
+       "at": "full",
+       "a": 16,
+       "b": 9,
+       "how": "countup",
+       "sign": "-"
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Start at 9. 1 more makes 10.",
+       "do": [
+        {
+         "op": "next",
+         "id": "s",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "From 10, 6 more makes 16.",
+       "do": [
+        {
+         "op": "next",
+         "id": "s",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "We counted up 1, then 6. 1 + 6 = 7.",
+       "do": [
+        {
+         "op": "next",
+         "id": "s",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "So 16 - 9 = 7.",
+       "do": [
+        {
+         "op": "next",
+         "id": "s",
+         "when": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "14 - 6"
+       ],
+       "size": "small"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Count up. What is 14 - 6?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "14 - 6",
+      "right": 8,
+      "proof": "14 - 6 = 8",
+      "tiles": [
+       7,
+       8,
+       9
+      ],
+      "slip": 9,
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w2"
+       },
+       {
+        "op": "put",
+        "id": "s2",
+        "piece": "strategy",
+        "at": "full",
+        "a": 14,
+        "b": 6,
+        "how": "countup",
+        "sign": "-"
+       },
+       {
+        "op": "all",
+        "id": "s2"
+       }
+      ],
+      "hint": "6 + 4 = 10. 10 + 4 = 14.",
+      "not_yet": "Not quite yet. Count up from 6 to 10, then to 14."
+     }
+    },
+    {
+     "say": "8! 4 + 4."
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Count up from the small number to 10, then to the big number!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "16 - 9"
+       ],
+       "size": "small"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is 16 - 9?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "16 - 9",
+      "right": 7,
+      "proof": "16 - 9 = 7",
+      "tiles": [
+       8,
+       7,
+       6
+      ],
+      "slip": 8,
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w3"
+       },
+       {
+        "op": "put",
+        "id": "s3",
+        "piece": "strategy",
+        "at": "full",
+        "a": 16,
+        "b": 9,
+        "how": "countup",
+        "sign": "-"
+       },
+       {
+        "op": "all",
+        "id": "s3"
+       }
+      ],
+      "hint": "9 to 10 is 1. 10 to 16 is 6.",
+      "not_yet": "Not quite yet. Count up from 9 to 16.",
+      "after": [
+       {
+        "t": "7!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Count up to subtract."
+    }
+   ]
+  }
+ ]
+}

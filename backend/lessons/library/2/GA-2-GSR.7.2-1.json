@@ -1,0 +1,497 @@
+{
+ "id": "ga-2-gsr-7-2-1",
+ "tag": "MATH · SYMMETRY",
+ "title": "Fold and match",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "GA-2-GSR.7.2-1",
+  "name": "Find a line that splits an object into matching halves",
+  "slip": "Thinks any line through the middle splits it into matching halves"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The letter F",
+  "problem": "A capital F is folded top to bottom. Do the two halves match?",
+  "kid_answer": "",
+  "answer": "No",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Fold it in your mind. Every square has to land on a square.",
+ "end": "No! The halves don't match.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an F with a line across the middle.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "m",
+         "piece": "mirror",
+         "at": "full",
+         "rows": 6,
+         "cols": 5,
+         "line": "horizontal",
+         "cells": [
+          [
+           0,
+           1
+          ],
+          [
+           1,
+           1
+          ],
+          [
+           2,
+           1
+          ],
+          [
+           3,
+           1
+          ],
+          [
+           4,
+           1
+          ],
+          [
+           5,
+           1
+          ],
+          [
+           0,
+           2
+          ],
+          [
+           0,
+           3
+          ],
+          [
+           2,
+           2
+          ],
+          [
+           2,
+           3
+          ]
+         ]
+        }
+       ]
+      },
+      "Do the top and bottom of the F match? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the dashed line a line of symmetry?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Symmetry line?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Do the top and bottom match?",
+      "reply": {
+       "yes": [
+        "Lots of kids think any line through the middle works.",
+        "But the top of the F has two arms, and the bottom has none."
+       ],
+       "no": "Yes! Let's fold it and see."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Fold the top of the F down over the line.",
+       "do": [
+        {
+         "op": "reflect",
+         "id": "m",
+         "when": 0.4
+        }
+       ]
+      },
+      "Lime squares pop up where the F has nothing. The halves don't match.",
+      {
+       "t": "Now a heart. Let's hide its right side.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "m"
+        },
+        {
+         "op": "put",
+         "id": "m2",
+         "piece": "mirror",
+         "at": "full",
+         "rows": 6,
+         "cols": 8,
+         "cells": [
+          [
+           0,
+           1
+          ],
+          [
+           0,
+           2
+          ],
+          [
+           1,
+           0
+          ],
+          [
+           1,
+           1
+          ],
+          [
+           1,
+           2
+          ],
+          [
+           1,
+           3
+          ],
+          [
+           2,
+           0
+          ],
+          [
+           2,
+           1
+          ],
+          [
+           2,
+           2
+          ],
+          [
+           2,
+           3
+          ],
+          [
+           3,
+           1
+          ],
+          [
+           3,
+           2
+          ],
+          [
+           3,
+           3
+          ],
+          [
+           4,
+           2
+          ],
+          [
+           4,
+           3
+          ],
+          [
+           5,
+           3
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "t": "Fold the left side over the line.",
+       "do": [
+        {
+         "op": "reflect",
+         "id": "m2",
+         "when": 0.4
+        }
+       ]
+      },
+      "It makes the heart's other side, square for square. That's a line of symmetry!"
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "m2"
+      },
+      {
+       "op": "put",
+       "id": "p",
+       "piece": "polygon",
+       "at": "full",
+       "shapes": [
+        {
+         "kind": "arrow",
+         "fold": "v"
+        },
+        {
+         "kind": "arrow",
+         "fold": "h"
+        }
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Tap the arrow whose fold line makes two matching halves."
+    },
+    {
+     "turn": {
+      "type": "tap",
+      "ask": "Tap the matching fold",
+      "on": "p",
+      "right": [
+       1
+      ],
+      "hint": "Fold each one in your mind.",
+      "not_yet": "Not quite yet. Fold that arrow on its line. The point lands on nothing.",
+      "then": [
+       {
+        "op": "color",
+        "id": "p",
+        "i": 1,
+        "style": "sun"
+       }
+      ],
+      "after": "That one! The top and bottom match."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Fold it in your mind. Every square has to land on a square!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "m3",
+       "piece": "mirror",
+       "at": "full",
+       "rows": 6,
+       "cols": 5,
+       "line": "horizontal",
+       "cells": [
+        [
+         0,
+         1
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         2,
+         1
+        ],
+        [
+         3,
+         1
+        ],
+        [
+         4,
+         1
+        ],
+        [
+         5,
+         1
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         0,
+         3
+        ],
+        [
+         2,
+         2
+        ],
+        [
+         2,
+         3
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Do the two halves of the F match?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Do they match?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Look at the arms.",
+      "not_yet": "Not quite yet. Fold the top down. The arms land where the bottom has nothing.",
+      "then": [
+       {
+        "op": "reflect",
+        "id": "m3"
+       }
+      ],
+      "after": [
+       {
+        "t": "No! The halves don't match.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "A line of symmetry makes halves that match."
+    }
+   ]
+  }
+ ]
+}

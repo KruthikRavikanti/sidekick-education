@@ -1,0 +1,425 @@
+{
+ "id": "2-oa-a-1-1",
+ "tag": "MATH · STORY PROBLEMS",
+ "title": "Whole or part?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "2.OA.A.1-1",
+  "name": "Solve one-step problems with all unknown positions",
+  "slip": "Adds the two numbers without thinking about the story"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The apple shop",
+  "problem": "45 apples. Some sold, 27 left. How many sold?",
+  "kid_answer": "",
+  "answer": "18",
+  "open": true
+ },
+ "facts": [
+  "45 - 27 = 18",
+  "27 + 18 = 45",
+  "45 + 27 = 72",
+  "53 - 15 = 38",
+  "38 + 15 = 53",
+  "53 + 15 = 68"
+ ],
+ "trick": "Find the whole. Is the missing number the whole or a part?",
+ "end": "18 apples!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "wordproblem",
+         "at": "full",
+         "text": "A shop had 45 apples. It sold some and has 27 left. How many did it sell?",
+         "big": true
+        },
+        {
+         "op": "numbers",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      },
+      "How many apples did it sell? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "How many apples did it sell?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "How many sold?",
+      "options": [
+       {
+        "id": "72",
+        "t": "72",
+        "hear": "72"
+       },
+       {
+        "id": "18",
+        "t": "18",
+        "hear": "18"
+       }
+      ],
+      "right": "18",
+      "hint": "45 is all the apples.",
+      "reply": {
+       "72": [
+        "Lots of kids just add the two numbers.",
+        "But 45 is all the apples. Sold and left are the two parts of 45."
+       ],
+       "18": "Yes! Let's see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "t",
+       "piece": "tape",
+       "at": "full",
+       "bars": [
+        {
+         "label": "",
+         "segs": [
+          {
+           "w": 18,
+           "t": "? sold"
+          },
+          {
+           "w": 27,
+           "t": "27 left"
+          }
+         ],
+         "total": "45 apples"
+        }
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "45 is all the apples at the start. That's the whole bar.",
+       "do": [
+        {
+         "op": "total",
+         "id": "t",
+         "bar": 0,
+         "text": "45 apples",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "27 are left. That's one part.",
+       "do": [
+        {
+         "op": "seg",
+         "id": "t",
+         "bar": 0,
+         "i": 1,
+         "color": "lime",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "The sold part is missing. Whole take away part: 45 - 27 = 18.",
+       "do": [
+        {
+         "op": "seg",
+         "id": "t",
+         "bar": 0,
+         "i": 0,
+         "t": "18 sold",
+         "color": "sun",
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "tape",
+       "at": "full",
+       "bars": [
+        {
+         "label": "Max",
+         "segs": [
+          {
+           "w": 38,
+           "t": "Jo's"
+          },
+          {
+           "w": 15,
+           "t": "15 more"
+          }
+         ],
+         "total": "53"
+        },
+        {
+         "label": "Jo",
+         "segs": [
+          {
+           "w": 38,
+           "t": "?"
+          }
+         ],
+         "total": ""
+        }
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Max has 53 cards. That's 15 more than Jo. How many does Jo have?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Jo's cards",
+      "right": 38,
+      "proof": "53 - 15 = 38",
+      "tiles": [
+       68,
+       38,
+       48
+      ],
+      "slip": 68,
+      "then": [
+       {
+        "op": "seg",
+        "id": "t2",
+        "bar": 1,
+        "i": 0,
+        "t": "38",
+        "color": "sun"
+       }
+      ],
+      "hint": "Jo has the shorter bar.",
+      "not_yet": "Not quite yet. Jo has fewer than Max. Take the 15 more away from 53."
+     }
+    },
+    {
+     "say": "38! Here, more meant take away."
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Find the whole. Is the missing number the whole or a part!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "tape",
+       "at": "full",
+       "bars": [
+        {
+         "label": "",
+         "segs": [
+          {
+           "w": 18,
+           "t": "? sold"
+          },
+          {
+           "w": 27,
+           "t": "27 left"
+          }
+         ],
+         "total": "45 apples"
+        }
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How many did it sell?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "How many sold?",
+      "right": 18,
+      "proof": "45 - 27 = 18",
+      "tiles": [
+       72,
+       18,
+       28
+      ],
+      "slip": 72,
+      "then": [
+       {
+        "op": "seg",
+        "id": "t3",
+        "bar": 0,
+        "i": 0,
+        "t": "18 sold",
+        "color": "sun"
+       }
+      ],
+      "hint": "Whole take away part.",
+      "not_yet": "Not quite yet. 45 is the whole. Take away the 27 left.",
+      "after": [
+       {
+        "t": "18 apples!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Find the whole first."
+    }
+   ]
+  }
+ ]
+}

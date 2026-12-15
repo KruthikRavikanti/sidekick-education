@@ -1,0 +1,478 @@
+{
+ "id": "2-oa-a-1-3",
+ "tag": "MATH · BAR MODELS",
+ "title": "Draw the story",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "2.OA.A.1-3",
+  "name": "Draw a bar or tape diagram to show the story",
+  "slip": "Draws the whole as one of the parts"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The class trip",
+  "problem": "62 kids. 35 are girls. How many boys?",
+  "kid_answer": "",
+  "answer": "27 boys",
+  "open": true
+ },
+ "facts": [
+  "62 - 35 = 27",
+  "35 + 27 = 62",
+  "62 + 35 = 97",
+  "51 - 28 = 23",
+  "28 + 23 = 51",
+  "28 + 51 = 79"
+ ],
+ "trick": "The whole goes on top of the bar. The parts go inside.",
+ "end": "27 boys!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "wordproblem",
+         "at": "full",
+         "text": "62 kids in all. 35 are girls. The rest are boys. How many boys?",
+         "big": true
+        },
+        {
+         "op": "numbers",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      },
+      "Let's draw a bar for this story. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Where does 62 go in the bar?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "62 is...",
+      "options": [
+       {
+        "id": "part",
+        "t": "one part",
+        "hear": "one part"
+       },
+       {
+        "id": "whole",
+        "t": "the whole",
+        "hear": "the whole"
+       }
+      ],
+      "right": "whole",
+      "hint": "62 is all the kids.",
+      "reply": {
+       "part": [
+        "Lots of kids draw 62 as a part.",
+        "But 62 is all the kids. It's the whole bar."
+       ],
+       "whole": "Yes! Let's draw it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "t",
+       "piece": "tape",
+       "at": "full",
+       "bars": [
+        {
+         "label": "",
+         "segs": [
+          {
+           "w": 35,
+           "t": ""
+          },
+          {
+           "w": 27,
+           "t": ""
+          }
+         ],
+         "total": "62 kids"
+        }
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "62 is all the kids. It's the whole bar.",
+       "do": [
+        {
+         "op": "total",
+         "id": "t",
+         "bar": 0,
+         "text": "62 kids",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "35 are girls. That's one part.",
+       "do": [
+        {
+         "op": "seg",
+         "id": "t",
+         "bar": 0,
+         "i": 0,
+         "t": "35 girls",
+         "color": "lime",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "The rest are boys. That's the other part.",
+       "do": [
+        {
+         "op": "seg",
+         "id": "t",
+         "bar": 0,
+         "i": 1,
+         "t": "?",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Whole take away part: 62 - 35 = 27 boys.",
+       "do": [
+        {
+         "op": "seg",
+         "id": "t",
+         "bar": 0,
+         "i": 1,
+         "t": "27 boys",
+         "color": "sun",
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "t2",
+       "piece": "tape",
+       "at": "full",
+       "bars": [
+        {
+         "label": "A",
+         "segs": [
+          {
+           "w": 28,
+           "t": "28"
+          },
+          {
+           "w": 51,
+           "t": "51"
+          }
+         ],
+         "total": "?"
+        },
+        {
+         "label": "B",
+         "segs": [
+          {
+           "w": 28,
+           "t": "28"
+          },
+          {
+           "w": 23,
+           "t": "?"
+          }
+         ],
+         "total": "51"
+        }
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 28 and a missing part make 51. Which bar shows that?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which bar?",
+      "must": true,
+      "options": [
+       {
+        "id": "a",
+        "t": "bar A",
+        "hear": "bar A"
+       },
+       {
+        "id": "b",
+        "t": "bar B",
+        "hear": "bar B"
+       }
+      ],
+      "right": "b",
+      "hint": "51 is the whole.",
+      "not_yet": "Not quite yet. 51 is the total, so 51 goes on top.",
+      "then": [
+       {
+        "op": "seg",
+        "id": "t2",
+        "bar": 1,
+        "i": 0,
+        "color": "lime"
+       }
+      ]
+     }
+    },
+    {
+     "say": "Bar B! What's the missing part?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Missing part",
+      "right": 23,
+      "proof": "51 - 28 = 23",
+      "tiles": [
+       79,
+       23,
+       33
+      ],
+      "slip": 79,
+      "then": [
+       {
+        "op": "seg",
+        "id": "t2",
+        "bar": 1,
+        "i": 1,
+        "t": "23",
+        "color": "sun"
+       }
+      ],
+      "hint": "Whole take away part.",
+      "not_yet": "Not quite yet. 51 take away 28."
+     }
+    },
+    {
+     "say": "23!"
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The whole goes on top of the bar. The parts go inside!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "tape",
+       "at": "full",
+       "bars": [
+        {
+         "label": "",
+         "segs": [
+          {
+           "w": 35,
+           "t": "35 girls",
+           "color": "lime"
+          },
+          {
+           "w": 27,
+           "t": "?"
+          }
+         ],
+         "total": "62 kids"
+        }
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How many boys?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "How many boys?",
+      "right": 27,
+      "proof": "62 - 35 = 27",
+      "tiles": [
+       97,
+       27,
+       37
+      ],
+      "slip": 97,
+      "then": [
+       {
+        "op": "seg",
+        "id": "t3",
+        "bar": 0,
+        "i": 1,
+        "t": "27 boys",
+        "color": "sun"
+       }
+      ],
+      "hint": "62 is the whole.",
+      "not_yet": "Not quite yet. Take the girls away from the whole.",
+      "after": [
+       {
+        "t": "27 boys!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "The whole goes on top. The parts go inside."
+    }
+   ]
+  }
+ ]
+}

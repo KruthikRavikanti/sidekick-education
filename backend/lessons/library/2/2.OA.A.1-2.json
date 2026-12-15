@@ -1,0 +1,410 @@
+{
+ "id": "2-oa-a-1-2",
+ "tag": "MATH · TWO STEPS",
+ "title": "Don't stop halfway",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "2.OA.A.1-2",
+  "name": "Solve two-step problems",
+  "slip": "Stops after the first step"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Tia's beads",
+  "problem": "Tia: 24 beads, got 18 more, gave away 10. How many now?",
+  "kid_answer": "",
+  "answer": "32",
+  "open": true
+ },
+ "facts": [
+  "24 + 18 = 42",
+  "42 - 10 = 32",
+  "50 - 20 = 30",
+  "30 + 13 = 43",
+  "42 + 10 = 52"
+ ],
+ "trick": "Two things happen? Do two steps. Check that you used every number.",
+ "end": "32 beads!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "wordproblem",
+         "at": "full",
+         "text": "Tia had 24 beads. She got 18 more, then gave away 10. How many does she have now?",
+         "big": true
+        },
+        {
+         "op": "numbers",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      },
+      "Two things happen in this story. Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "How many beads does Tia have now?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "How many now?",
+      "options": [
+       {
+        "id": "42",
+        "t": "42",
+        "hear": "42"
+       },
+       {
+        "id": "32",
+        "t": "32",
+        "hear": "32"
+       }
+      ],
+      "right": "32",
+      "hint": "She also gave some away.",
+      "reply": {
+       "42": [
+        "Lots of kids stop after the first step.",
+        "24 + 18 is 42. But then she gave away 10!"
+       ],
+       "32": "Yes! Let's see both steps."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "n",
+       "piece": "numberline",
+       "at": "full",
+       "min": 20,
+       "max": 45,
+       "step": 5,
+       "labels": "auto"
+      },
+      {
+       "op": "point",
+       "id": "n",
+       "v": 24,
+       "k": "a",
+       "label": "24"
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "Step 1: she got 18 more. 24 + 18 = 42.",
+       "do": [
+        {
+         "op": "hop",
+         "id": "n",
+         "from": 24,
+         "to": 42,
+         "label": "+ 18",
+         "when": 0.3
+        },
+        {
+         "op": "point",
+         "id": "n",
+         "v": 42,
+         "k": "b",
+         "label": "42",
+         "when": 0.8
+        }
+       ]
+      },
+      {
+       "t": "Step 2: she gave away 10. 42 - 10 = 32.",
+       "do": [
+        {
+         "op": "hop",
+         "id": "n",
+         "from": 42,
+         "to": 32,
+         "label": "- 10",
+         "when": 0.3
+        },
+        {
+         "op": "point",
+         "id": "n",
+         "v": 32,
+         "k": "c",
+         "label": "32",
+         "color": "lime",
+         "when": 0.8
+        }
+       ]
+      },
+      "Two things happened, so two jumps. 32 beads."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "n"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "wordproblem",
+       "at": "full",
+       "text": "50 kids were at the park. 20 left, then 13 more came. How many kids are there now?",
+       "big": true
+      },
+      {
+       "op": "numbers",
+       "id": "w2"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! How many kids are at the park now?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "How many now?",
+      "right": 43,
+      "proof": "30 + 13 = 43",
+      "tiles": [
+       30,
+       43,
+       63
+      ],
+      "slip": 30,
+      "then": [
+       {
+        "op": "plan",
+        "id": "w2",
+        "steps": [
+         "50 - 20 = 30",
+         "30 + 13 = 43"
+        ]
+       }
+      ],
+      "hint": "50 - 20 first. Then add 13.",
+      "not_yet": "Not quite yet. Do both steps: 20 left, then 13 came."
+     }
+    },
+    {
+     "say": "43! Two steps."
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Two things happen? Do two steps. Check that you used every number!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "n2",
+       "piece": "numberline",
+       "at": "full",
+       "min": 20,
+       "max": 45,
+       "step": 5,
+       "labels": "auto"
+      },
+      {
+       "op": "point",
+       "id": "n2",
+       "v": 24,
+       "k": "a",
+       "label": "24"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How many beads does Tia have now?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "How many now?",
+      "right": 32,
+      "proof": "42 - 10 = 32",
+      "tiles": [
+       42,
+       32,
+       52
+      ],
+      "slip": 42,
+      "then": [
+       {
+        "op": "hop",
+        "id": "n2",
+        "from": 24,
+        "to": 42,
+        "label": "+ 18"
+       },
+       {
+        "op": "hop",
+        "id": "n2",
+        "from": 42,
+        "to": 32,
+        "label": "- 10"
+       },
+       {
+        "op": "point",
+        "id": "n2",
+        "v": 32,
+        "k": "c",
+        "label": "32",
+        "color": "lime"
+       }
+      ],
+      "hint": "24 + 18, then take away 10.",
+      "not_yet": "Not quite yet. Do both steps.",
+      "after": [
+       {
+        "t": "32 beads!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Two things happen, so do two steps."
+    }
+   ]
+  }
+ ]
+}

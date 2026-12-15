@@ -1,0 +1,380 @@
+{
+ "id": "ga-2-par-4-1-1",
+ "tag": "MATH · NUMBER PATTERNS",
+ "title": "Keep the rule going",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "GA-2-PAR.4.1-1",
+  "name": "Create number patterns that add or subtract the same amount",
+  "slip": "Changes the step partway"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "3, 7, 11, 15",
+  "problem": "3, 7, 11, 15, __, __",
+  "kid_answer": "",
+  "answer": "19 and 23",
+  "open": true
+ },
+ "facts": [
+  "3 + 4 = 7",
+  "7 + 4 = 11",
+  "11 + 4 = 15",
+  "15 + 4 = 19",
+  "19 + 4 = 23",
+  "20 - 3 = 17",
+  "17 - 3 = 14",
+  "14 - 3 = 11",
+  "11 - 3 = 8",
+  "15 + 1 = 16",
+  "16 + 1 = 17"
+ ],
+ "trick": "Find the jump. Use the same jump every time.",
+ "end": "19 and 23!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the pattern.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "pattern",
+         "at": "full",
+         "items": [
+          3,
+          7,
+          11,
+          15,
+          "?",
+          "?"
+         ]
+        }
+       ]
+      },
+      "What comes next? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What are the next two numbers?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Next two?",
+      "options": [
+       {
+        "id": "ones",
+        "t": "16, 17",
+        "hear": "16 and 17"
+       },
+       {
+        "id": "fours",
+        "t": "19, 23",
+        "hear": "19 and 23"
+       }
+      ],
+      "right": "fours",
+      "hint": "How big is each jump?",
+      "reply": {
+       "ones": [
+        "Lots of kids switch to counting by 1.",
+        "But this pattern jumps by 4 every time."
+       ],
+       "fours": "Yes! Let's check the jumps."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "3 to 7 is a jump of 4. 7 to 11: 4 again. 11 to 15: 4 again.",
+       "do": [
+        {
+         "op": "jumps",
+         "id": "p",
+         "text": "+ 4",
+         "when": 0.4
+        }
+       ]
+      },
+      "The rule is add 4. Keep using it!",
+      {
+       "t": "15 + 4 = 19.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "p",
+         "slot": "p4",
+         "value": 19,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "19 + 4 = 23.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "p",
+         "slot": "p5",
+         "value": 23,
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "p2",
+       "piece": "pattern",
+       "at": "full",
+       "items": [
+        20,
+        17,
+        14,
+        11,
+        "?"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What comes next?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Next number",
+      "right": 8,
+      "proof": "11 - 3 = 8",
+      "tiles": [
+       10,
+       8,
+       9
+      ],
+      "slip": 10,
+      "then": [
+       {
+        "op": "jumps",
+        "id": "p2",
+        "text": "- 3"
+       },
+       {
+        "op": "fill",
+        "id": "p2",
+        "slot": "p4",
+        "value": 8
+       }
+      ],
+      "hint": "Each jump takes away 3.",
+      "not_yet": "Not quite yet. The pattern takes away 3 each time. Keep the same jump."
+     }
+    },
+    {
+     "say": "8! Take away 3 every time."
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Find the jump. Use the same jump every time!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p2"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "pattern",
+       "at": "full",
+       "items": [
+        3,
+        7,
+        11,
+        15,
+        "?",
+        "?"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What comes after 15?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Next number",
+      "right": 19,
+      "proof": "15 + 4 = 19",
+      "tiles": [
+       16,
+       19,
+       17
+      ],
+      "slip": 16,
+      "then": [
+       {
+        "op": "jumps",
+        "id": "p3",
+        "text": "+ 4"
+       },
+       {
+        "op": "fill",
+        "id": "p3",
+        "slot": "p4",
+        "value": 19
+       },
+       {
+        "op": "fill",
+        "id": "p3",
+        "slot": "p5",
+        "value": 23
+       }
+      ],
+      "hint": "Add 4.",
+      "not_yet": "Not quite yet. The jump is 4, not 1.",
+      "after": [
+       {
+        "t": "19 and 23!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Keep the same jump the whole way."
+    }
+   ]
+  }
+ ]
+}

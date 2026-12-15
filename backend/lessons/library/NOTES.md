@@ -107,3 +107,10 @@
 - A slip tile has to be the number the slip really makes. Writing each place's total without carrying: 358 + 276 gives 5|12|14 = 51214.
 - The strategy piece sizes itself for all its lines, so at one line it looks small and empty. Show the problem with a write piece first, then swap in the strategy piece when the lines start coming.
 - Don't use "easy" anywhere. "A friendly number" works instead.
+
+## Grade 2 story problems, facts, odd and even, arrays, symmetry, patterns (2.OA, GA-2)
+- New `big` options: tape (470 wide, 58 tall bars, 28px text), wordproblem (500 wide, 29px words), oddeven (dots 1.45x, verdict 28px). Use them for K to 2.
+- Never put a "?" in the middle of a spoken line ("Which bar shows 28 + ? = 51?"). The sentence splitter cuts there. Say "the missing number" or "the question mark" out loud; "?" is fine inside options, tiles and piece text.
+- Grid dots: unshaded dots were nearly invisible (dark on dark). Player CSS now draws unshaded dots sand and shaded dots orange.
+- Mirror piece: reflect shows lime squares only where the flip lands on an empty square. That makes "do the halves match?" visible: lime squares mean no match. To show a real line of symmetry, hide one half and reflect the other.
+- Symmetry on everyday shapes: the polygon arrow with fold h is symmetric, fold v is not. Good "any line through the middle" contrast.

@@ -1,0 +1,357 @@
+{
+ "id": "ga-2-par-4-1-2",
+ "tag": "MATH · NUMBER PATTERNS",
+ "title": "Say the whole rule",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "GA-2-PAR.4.1-2",
+  "name": "Explain the rule of a pattern",
+  "slip": "Only says \"it goes up\""
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "3, 7, 11, 15",
+  "problem": "3, 7, 11, 15. What is the rule?",
+  "kid_answer": "",
+  "answer": "Add 4 each time",
+  "open": true
+ },
+ "facts": [
+  "3 + 4 = 7",
+  "7 + 4 = 11",
+  "11 + 4 = 15",
+  "15 + 4 = 19",
+  "19 + 4 = 23",
+  "20 - 3 = 17",
+  "17 - 3 = 14",
+  "14 - 3 = 11",
+  "11 - 3 = 8",
+  "15 + 1 = 16",
+  "16 + 1 = 17"
+ ],
+ "trick": "A rule says what to do and how much, every time.",
+ "end": "Add 4 each time!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the pattern.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "pattern",
+         "at": "full",
+         "items": [
+          3,
+          7,
+          11,
+          15
+         ]
+        }
+       ]
+      },
+      "What's the rule for this pattern? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What is the rule?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The rule?",
+      "options": [
+       {
+        "id": "up",
+        "t": "it goes up",
+        "hear": "it goes up"
+       },
+       {
+        "id": "add4",
+        "t": "add 4 each time",
+        "hear": "add 4 each time"
+       }
+      ],
+      "right": "add4",
+      "hint": "By how much?",
+      "reply": {
+       "up": [
+        "Lots of kids say it goes up.",
+        "That's true, but by how much? A rule tells you exactly what to do."
+       ],
+       "add4": "Yes! Let's check it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Check every jump: 3 to 7, 7 to 11, 11 to 15. Each one is 4.",
+       "do": [
+        {
+         "op": "jumps",
+         "id": "p",
+         "text": "+ 4",
+         "when": 0.4
+        }
+       ]
+      },
+      "So the rule is add 4 each time.",
+      {
+       "t": "A good rule makes the next number too: 15 + 4 = 19.",
+       "do": [
+        {
+         "op": "extend",
+         "id": "p",
+         "items": [
+          19
+         ],
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "p2",
+       "piece": "pattern",
+       "at": "full",
+       "items": [
+        20,
+        17,
+        14
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What is the rule for 20, 17, 14?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The rule?",
+      "must": true,
+      "options": [
+       {
+        "id": "down",
+        "t": "goes down",
+        "hear": "goes down"
+       },
+       {
+        "id": "minus3",
+        "t": "take away 3",
+        "hear": "take away 3"
+       }
+      ],
+      "right": "minus3",
+      "hint": "By how much?",
+      "not_yet": "Not quite yet. It does go down. By how much each time?",
+      "then": [
+       {
+        "op": "jumps",
+        "id": "p2",
+        "text": "- 3"
+       }
+      ]
+     }
+    },
+    {
+     "say": "Take away 3 each time!"
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A rule says what to do and how much, every time!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p2"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "pattern",
+       "at": "full",
+       "items": [
+        3,
+        7,
+        11,
+        15
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the rule for 3, 7, 11, 15?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The rule?",
+      "must": true,
+      "options": [
+       {
+        "id": "up",
+        "t": "it goes up",
+        "hear": "it goes up"
+       },
+       {
+        "id": "add4",
+        "t": "add 4 each time",
+        "hear": "add 4 each time"
+       }
+      ],
+      "right": "add4",
+      "hint": "By how much each time?",
+      "not_yet": "Not quite yet. Say how much it goes up each time.",
+      "then": [
+       {
+        "op": "jumps",
+        "id": "p3",
+        "text": "+ 4"
+       }
+      ],
+      "after": [
+       {
+        "t": "Add 4 each time!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Say what to do and how much."
+    }
+   ]
+  }
+ ]
+}

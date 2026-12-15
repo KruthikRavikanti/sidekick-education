@@ -1,0 +1,385 @@
+{
+ "id": "2-oa-b-2-1",
+ "tag": "MATH · FAST FACTS",
+ "title": "Make a ten",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "2.OA.B.2-1",
+  "name": "Recall sums of two one-digit numbers",
+  "slip": "Counts on fingers for every fact"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "8 + 7",
+  "problem": "8 + 7 = ?",
+  "kid_answer": "",
+  "answer": "15",
+  "open": true
+ },
+ "facts": [
+  "8 + 7 = 15",
+  "8 + 2 = 10",
+  "10 + 5 = 15",
+  "9 + 1 = 10",
+  "9 + 6 = 15",
+  "7 + 7 = 14",
+  "14 + 1 = 15"
+ ],
+ "trick": "Make a ten first. 8 + 7 is 10 + 5.",
+ "end": "15!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the problem.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "8 + 7"
+         ],
+         "size": "small"
+        }
+       ]
+      },
+      "8 + 7. Is there a faster way than counting? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Which way is faster for 8 + 7?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Faster way?",
+      "options": [
+       {
+        "id": "count",
+        "t": "count on 7",
+        "hear": "count on 7"
+       },
+       {
+        "id": "ten",
+        "t": "make a ten",
+        "hear": "make a ten"
+       }
+      ],
+      "right": "ten",
+      "hint": "8 is close to 10.",
+      "reply": {
+       "count": [
+        "Lots of kids count every time.",
+        "It works, but it's slow, and counts can slip. Let's make a ten."
+       ],
+       "ten": "Yes! Let's make a ten."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "s",
+       "piece": "strategy",
+       "at": "full",
+       "a": 8,
+       "b": 7,
+       "how": "maketen",
+       "sign": "+"
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "8 needs 2 more to make 10. Take 2 from the 7.",
+       "do": [
+        {
+         "op": "next",
+         "id": "s",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Now it's 10 + 5.",
+       "do": [
+        {
+         "op": "next",
+         "id": "s",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "10 + 5 = 15. No counting needed!",
+       "do": [
+        {
+         "op": "next",
+         "id": "s",
+         "when": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "9 + 6"
+       ],
+       "size": "small"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Make a ten. What is 9 + 6?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "9 + 6",
+      "right": 15,
+      "proof": "9 + 6 = 15",
+      "tiles": [
+       14,
+       15,
+       16
+      ],
+      "slip": 14,
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w2"
+       },
+       {
+        "op": "put",
+        "id": "s2",
+        "piece": "strategy",
+        "at": "full",
+        "a": 9,
+        "b": 6,
+        "how": "maketen",
+        "sign": "+"
+       },
+       {
+        "op": "all",
+        "id": "s2"
+       }
+      ],
+      "hint": "9 needs 1 to make 10.",
+      "not_yet": "Not quite yet. Take 1 from the 6 to make 10. Then add the rest."
+     }
+    },
+    {
+     "say": "15! 10 + 5."
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Make a ten first. 8 + 7 is 10 + 5!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "8 + 7"
+       ],
+       "size": "small"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is 8 + 7?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "8 + 7",
+      "right": 15,
+      "proof": "8 + 7 = 15",
+      "tiles": [
+       14,
+       15,
+       16
+      ],
+      "slip": 14,
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w3"
+       },
+       {
+        "op": "put",
+        "id": "s3",
+        "piece": "strategy",
+        "at": "full",
+        "a": 8,
+        "b": 7,
+        "how": "maketen",
+        "sign": "+"
+       },
+       {
+        "op": "all",
+        "id": "s3"
+       }
+      ],
+      "hint": "8 + 2 = 10. 5 left.",
+      "not_yet": "Not quite yet. Make 10 first, then add what's left.",
+      "after": [
+       {
+        "t": "15!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Make a ten first."
+    }
+   ]
+  }
+ ]
+}
