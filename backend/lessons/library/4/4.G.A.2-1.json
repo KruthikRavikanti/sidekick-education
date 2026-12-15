@@ -1,0 +1,779 @@
+{
+ "id": "4-g-a-2-1",
+ "tag": "MATH · PARALLEL SIDES",
+ "title": "Tilted still counts",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "4.G.A.2-1",
+  "name": "Classify 2D figures by parallel or perpendicular lines",
+  "slip": "Misses lines that are not horizontal"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "A tilted trapezoid",
+  "problem": "A trapezoid is tilted on the page. Does it still have a pair of parallel sides?",
+  "kid_answer": "",
+  "answer": "Yes",
+  "open": true
+ },
+ "facts": [
+  "1 + 1 = 2"
+ ],
+ "trick": "Parallel sides go the same way, even when a shape is turned. Turning a shape never changes its sides.",
+ "end": "Yes! Still parallel.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a shape on a grid.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "g",
+         "piece": "coordgrid",
+         "at": "full",
+         "xmin": 0,
+         "xmax": 8,
+         "ymin": 0,
+         "ymax": 7
+        },
+        {
+         "op": "segment",
+         "id": "g",
+         "from": [
+          1,
+          2
+         ],
+         "to": [
+          7,
+          5
+         ],
+         "name": "e0",
+         "color": "cream",
+         "when": 0.05
+        },
+        {
+         "op": "segment",
+         "id": "g",
+         "from": [
+          7,
+          5
+         ],
+         "to": [
+          5,
+          7
+         ],
+         "name": "e1",
+         "color": "cream",
+         "when": 0.05
+        },
+        {
+         "op": "segment",
+         "id": "g",
+         "from": [
+          5,
+          7
+         ],
+         "to": [
+          3,
+          6
+         ],
+         "name": "e2",
+         "color": "cream",
+         "when": 0.05
+        },
+        {
+         "op": "segment",
+         "id": "g",
+         "from": [
+          3,
+          6
+         ],
+         "to": [
+          1,
+          2
+         ],
+         "name": "e3",
+         "color": "cream",
+         "when": 0.05
+        }
+       ]
+      },
+      "Does this tilted trapezoid have parallel sides? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "This trapezoid is tilted. Does it still have parallel sides?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Still parallel?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Turning doesn't change the sides.",
+      "reply": {
+       "no": [
+        "Lots of kids only look for flat, level sides.",
+        "Parallel sides can slant. These two still go the same way."
+       ],
+       "yes": "Yes! Let's find them."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "This side goes up 1 for every 2 across.",
+       "do": [
+        {
+         "op": "segment",
+         "id": "g",
+         "from": [
+          1,
+          2
+         ],
+         "to": [
+          7,
+          5
+         ],
+         "name": "a",
+         "color": "sun",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "So does this side. They go the same way and never meet. Parallel!",
+       "do": [
+        {
+         "op": "segment",
+         "id": "g",
+         "from": [
+          3,
+          6
+         ],
+         "to": [
+          5,
+          7
+         ],
+         "name": "b",
+         "color": "sun",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "The other two sides lean toward each other. They're not parallel.",
+       "do": [
+        {
+         "op": "segment",
+         "id": "g",
+         "from": [
+          7,
+          5
+         ],
+         "to": [
+          5,
+          7
+         ],
+         "name": "c",
+         "color": "orange",
+         "when": 0.3
+        },
+        {
+         "op": "segment",
+         "id": "g",
+         "from": [
+          3,
+          6
+         ],
+         "to": [
+          1,
+          2
+         ],
+         "name": "d",
+         "color": "orange",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "A rectangle has 2 pairs of parallel sides.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "g"
+        },
+        {
+         "op": "put",
+         "id": "g1",
+         "piece": "coordgrid",
+         "at": "full",
+         "xmin": 0,
+         "xmax": 8,
+         "ymin": 0,
+         "ymax": 7
+        },
+        {
+         "op": "segment",
+         "id": "g1",
+         "from": [
+          2,
+          2
+         ],
+         "to": [
+          7,
+          2
+         ],
+         "name": "e0",
+         "color": "cream",
+         "when": 0.1
+        },
+        {
+         "op": "segment",
+         "id": "g1",
+         "from": [
+          7,
+          2
+         ],
+         "to": [
+          7,
+          6
+         ],
+         "name": "e1",
+         "color": "cream",
+         "when": 0.1
+        },
+        {
+         "op": "segment",
+         "id": "g1",
+         "from": [
+          7,
+          6
+         ],
+         "to": [
+          2,
+          6
+         ],
+         "name": "e2",
+         "color": "cream",
+         "when": 0.1
+        },
+        {
+         "op": "segment",
+         "id": "g1",
+         "from": [
+          2,
+          6
+         ],
+         "to": [
+          2,
+          2
+         ],
+         "name": "e3",
+         "color": "cream",
+         "when": 0.1
+        },
+        {
+         "op": "segment",
+         "id": "g1",
+         "from": [
+          2,
+          2
+         ],
+         "to": [
+          7,
+          2
+         ],
+         "name": "a",
+         "color": "sun",
+         "when": 0.3
+        },
+        {
+         "op": "segment",
+         "id": "g1",
+         "from": [
+          2,
+          6
+         ],
+         "to": [
+          7,
+          6
+         ],
+         "name": "b",
+         "color": "sun",
+         "when": 0.4
+        },
+        {
+         "op": "segment",
+         "id": "g1",
+         "from": [
+          2,
+          2
+         ],
+         "to": [
+          2,
+          6
+         ],
+         "name": "c",
+         "color": "lime",
+         "when": 0.6
+        },
+        {
+         "op": "segment",
+         "id": "g1",
+         "from": [
+          7,
+          2
+         ],
+         "to": [
+          7,
+          6
+         ],
+         "name": "d",
+         "color": "lime",
+         "when": 0.7
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g1"
+      },
+      {
+       "op": "put",
+       "id": "g2",
+       "piece": "coordgrid",
+       "at": "full",
+       "xmin": 0,
+       "xmax": 8,
+       "ymin": 0,
+       "ymax": 7
+      },
+      {
+       "op": "segment",
+       "id": "g2",
+       "from": [
+        1,
+        1
+       ],
+       "to": [
+        5,
+        1
+       ],
+       "name": "e0",
+       "color": "cream"
+      },
+      {
+       "op": "segment",
+       "id": "g2",
+       "from": [
+        5,
+        1
+       ],
+       "to": [
+        7,
+        5
+       ],
+       "name": "e1",
+       "color": "cream"
+      },
+      {
+       "op": "segment",
+       "id": "g2",
+       "from": [
+        7,
+        5
+       ],
+       "to": [
+        3,
+        5
+       ],
+       "name": "e2",
+       "color": "cream"
+      },
+      {
+       "op": "segment",
+       "id": "g2",
+       "from": [
+        3,
+        5
+       ],
+       "to": [
+        1,
+        1
+       ],
+       "name": "e3",
+       "color": "cream"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! This is a parallelogram. How many pairs of parallel sides does it have?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Pairs",
+      "must": true,
+      "options": [
+       {
+        "id": "1",
+        "t": "1",
+        "hear": "1"
+       },
+       {
+        "id": "2",
+        "t": "2",
+        "hear": "2"
+       }
+      ],
+      "right": "2",
+      "hint": "Check the slanted sides too.",
+      "not_yet": "Not quite yet. Top and bottom are parallel, and the slanted sides are parallel too.",
+      "then": [
+       {
+        "op": "segment",
+        "id": "g2",
+        "from": [
+         1,
+         1
+        ],
+        "to": [
+         5,
+         1
+        ],
+        "name": "a",
+        "color": "sun"
+       },
+       {
+        "op": "segment",
+        "id": "g2",
+        "from": [
+         3,
+         5
+        ],
+        "to": [
+         7,
+         5
+        ],
+        "name": "b",
+        "color": "sun"
+       },
+       {
+        "op": "segment",
+        "id": "g2",
+        "from": [
+         1,
+         1
+        ],
+        "to": [
+         3,
+         5
+        ],
+        "name": "c",
+        "color": "lime"
+       },
+       {
+        "op": "segment",
+        "id": "g2",
+        "from": [
+         5,
+         1
+        ],
+        "to": [
+         7,
+         5
+        ],
+        "name": "d",
+        "color": "lime"
+       }
+      ],
+      "after": "2 pairs! Even the slanted ones."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Parallel sides go the same way, even when a shape is turned. Turning a shape never changes its sides!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "g2"
+      },
+      {
+       "op": "put",
+       "id": "g3",
+       "piece": "coordgrid",
+       "at": "full",
+       "xmin": 0,
+       "xmax": 8,
+       "ymin": 0,
+       "ymax": 7
+      },
+      {
+       "op": "segment",
+       "id": "g3",
+       "from": [
+        1,
+        2
+       ],
+       "to": [
+        7,
+        5
+       ],
+       "name": "e0",
+       "color": "cream",
+       "when": 0.05
+      },
+      {
+       "op": "segment",
+       "id": "g3",
+       "from": [
+        7,
+        5
+       ],
+       "to": [
+        5,
+        7
+       ],
+       "name": "e1",
+       "color": "cream",
+       "when": 0.05
+      },
+      {
+       "op": "segment",
+       "id": "g3",
+       "from": [
+        5,
+        7
+       ],
+       "to": [
+        3,
+        6
+       ],
+       "name": "e2",
+       "color": "cream",
+       "when": 0.05
+      },
+      {
+       "op": "segment",
+       "id": "g3",
+       "from": [
+        3,
+        6
+       ],
+       "to": [
+        1,
+        2
+       ],
+       "name": "e3",
+       "color": "cream",
+       "when": 0.05
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Does the tilted trapezoid still have parallel sides?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Still parallel?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Turning doesn't change the sides.",
+      "not_yet": "Not quite yet. The long side and the short side still go the same way.",
+      "then": [
+       {
+        "op": "segment",
+        "id": "g3",
+        "from": [
+         1,
+         2
+        ],
+        "to": [
+         7,
+         5
+        ],
+        "name": "a",
+        "color": "sun"
+       },
+       {
+        "op": "segment",
+        "id": "g3",
+        "from": [
+         3,
+         6
+        ],
+        "to": [
+         5,
+         7
+        ],
+        "name": "b",
+        "color": "sun"
+       }
+      ],
+      "after": [
+       {
+        "t": "Yes! Still parallel.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Tilted still counts."
+    }
+   ]
+  }
+ ]
+}

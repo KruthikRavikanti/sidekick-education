@@ -103,3 +103,11 @@ r = run('symlines', { kind: 'rectangle', lines: ['v', 'd1'] }, [{ op: 'fold', at
 r = run('symlines', { kind: 'square' }, [{ op: 'fold', at: 'd1' }]); ok('symlines square diagonal fits', r.text.indexOf('the halves match') >= 0);
 r = run('symlines', { kind: 'square' }, [{ op: 'all' }]); ok('symlines all writes the count', r.text.indexOf('4 lines of symmetry') >= 0);
 refuses('symlines bad kind', () => run('symlines', { kind: 'blob' }));
+// linekinds
+r = run('linekinds', { figures: ['point', 'segment', 'ray', 'line'] }, [{ op: 'name' }]); ok('linekinds names', r.text.indexOf('line segment') >= 0 && r.text.indexOf('ray') >= 0 && r.text.indexOf('point') >= 0);
+r = run('linekinds', { figures: ['segment', 'ray'] }, [{ op: 'symbol' }]); ok('linekinds letters run on', r.text.indexOf('segment AB') >= 0 && r.text.indexOf('ray CD') >= 0);
+r = run('linekinds', { figures: [{ kind: 'ray', ends: ['P', 'Q'] }] }, [{ op: 'symbol', i: 0 }]); ok('linekinds own letters', r.text.indexOf('ray PQ') >= 0);
+{ const s = run('linekinds', { figures: ['point', 'segment', 'ray', 'line'] }).s; ok('linekinds letter counts', s.figs[0].ends.length === 1 && s.figs[1].ends.length === 2 && s.figs[3].ends.length === 2); }
+refuses('linekinds bad kind', () => run('linekinds', { figures: ['circle'] }));
+refuses('linekinds too many', () => run('linekinds', { figures: ['point', 'point', 'point', 'point', 'point'] }));
+refuses('linekinds point needs one letter', () => run('linekinds', { figures: [{ kind: 'point', ends: ['A', 'B'] }] }));

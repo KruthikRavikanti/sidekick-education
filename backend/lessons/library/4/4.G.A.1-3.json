@@ -1,0 +1,457 @@
+{
+ "id": "4-g-a-1-3",
+ "tag": "MATH · PARALLEL LINES",
+ "title": "Never meet, any length",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "4.G.A.1-3",
+  "name": "Draw perpendicular and parallel lines",
+  "slip": "Thinks lines must be the same length to be parallel"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Two lines",
+  "problem": "Two lines never meet but one is longer than the other. Are they parallel?",
+  "kid_answer": "",
+  "answer": "Yes",
+  "open": true
+ },
+ "facts": [
+  "6 - 2 = 4"
+ ],
+ "trick": "Parallel lines stay the same distance apart and never meet. Length doesn't matter. Perpendicular lines cross at square corners.",
+ "end": "Yes! Parallel.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two lines.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "g",
+         "piece": "coordgrid",
+         "at": "full",
+         "xmin": 0,
+         "xmax": 8,
+         "ymin": 0,
+         "ymax": 7
+        },
+        {
+         "op": "segment",
+         "id": "g",
+         "from": [
+          0,
+          6
+         ],
+         "to": [
+          8,
+          6
+         ],
+         "name": "p",
+         "color": "cream",
+         "when": 0.05
+        },
+        {
+         "op": "segment",
+         "id": "g",
+         "from": [
+          3,
+          2
+         ],
+         "to": [
+          6,
+          2
+         ],
+         "name": "q",
+         "color": "cream",
+         "when": 0.05
+        }
+       ]
+      },
+      "Are these lines parallel? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Do parallel lines have to be the same length?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same length?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What matters: do they ever meet?",
+      "reply": {
+       "yes": [
+        "Lots of kids think parallel lines must match in length.",
+        "Length doesn't matter. Parallel lines stay the same distance apart and never meet."
+       ],
+       "no": "Yes! Let's check these two."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "At this end, they're 4 squares apart.",
+       "do": [
+        {
+         "op": "segment",
+         "id": "g",
+         "from": [
+          3,
+          2
+         ],
+         "to": [
+          3,
+          6
+         ],
+         "name": "d1",
+         "color": "sun",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "At that end, 4 squares apart too.",
+       "do": [
+        {
+         "op": "segment",
+         "id": "g",
+         "from": [
+          6,
+          2
+         ],
+         "to": [
+          6,
+          6
+         ],
+         "name": "d2",
+         "color": "sun",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "Stretch the short one forever. They still never meet. They're parallel.",
+       "do": [
+        {
+         "op": "line",
+         "id": "g",
+         "through": [
+          [
+           0,
+           2
+          ],
+          [
+           8,
+           2
+          ]
+         ],
+         "name": "ext",
+         "color": "sun",
+         "dashed": true,
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Lines that cross at square corners are perpendicular.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "g"
+        },
+        {
+         "op": "put",
+         "id": "ln",
+         "piece": "lines",
+         "at": "full",
+         "kind": "perpendicular"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "ln"
+      },
+      {
+       "op": "put",
+       "id": "ln2",
+       "piece": "lines",
+       "at": "full",
+       "kind": "perpendicular"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! These lines cross at square corners. What are they called?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "They are...",
+      "must": true,
+      "options": [
+       {
+        "id": "perp",
+        "t": "perpendicular",
+        "hear": "perpendicular"
+       },
+       {
+        "id": "par",
+        "t": "parallel",
+        "hear": "parallel"
+       }
+      ],
+      "right": "perp",
+      "hint": "Do they cross?",
+      "not_yet": "Not quite yet. Parallel lines never cross. These cross at square corners.",
+      "then": [],
+      "after": "Perpendicular! Square corners."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Parallel lines stay the same distance apart and never meet. Length doesn't matter. Perpendicular lines cross at square corners!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "ln2"
+      },
+      {
+       "op": "put",
+       "id": "g3",
+       "piece": "coordgrid",
+       "at": "full",
+       "xmin": 0,
+       "xmax": 8,
+       "ymin": 0,
+       "ymax": 7
+      },
+      {
+       "op": "segment",
+       "id": "g3",
+       "from": [
+        0,
+        6
+       ],
+       "to": [
+        8,
+        6
+       ],
+       "name": "p",
+       "color": "cream",
+       "when": 0.05
+      },
+      {
+       "op": "segment",
+       "id": "g3",
+       "from": [
+        3,
+        2
+       ],
+       "to": [
+        6,
+        2
+       ],
+       "name": "q",
+       "color": "cream",
+       "when": 0.05
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "One line is longer. Are they parallel?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Parallel?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Do they ever meet?",
+      "not_yet": "Not quite yet. They stay 4 apart. Length doesn't matter.",
+      "then": [
+       {
+        "op": "line",
+        "id": "g3",
+        "through": [
+         [
+          0,
+          2
+         ],
+         [
+          8,
+          2
+         ]
+        ],
+        "name": "ext",
+        "color": "sun",
+        "dashed": true
+       }
+      ],
+      "after": [
+       {
+        "t": "Yes! Parallel.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Never meet, any length."
+    }
+   ]
+  }
+ ]
+}

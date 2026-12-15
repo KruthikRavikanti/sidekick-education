@@ -1,0 +1,427 @@
+{
+ "id": "4-g-a-1-1",
+ "tag": "MATH · LINES AND RAYS",
+ "title": "Endpoints and arrows",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "4.G.A.1-1",
+  "name": "Draw points, lines, segments, rays",
+  "slip": "Confuses a ray with a segment"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "A ray",
+  "problem": "A figure starts at a point and goes on forever in one direction. Is it a line, a ray, or a segment?",
+  "kid_answer": "",
+  "answer": "a ray",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Count the endpoints. A segment has two. A ray has one, and an arrow that goes on forever. A line has arrows both ways.",
+ "end": "A ray!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a figure.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "k",
+         "piece": "linekinds",
+         "at": "full",
+         "figures": [
+          {
+           "kind": "ray",
+           "ends": [
+            "A",
+            "B"
+           ]
+          }
+         ],
+         "big": true
+        }
+       ]
+      },
+      "What kind of figure is this? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does this figure stop at both ends?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Stops at both ends?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Look at the right end.",
+      "reply": {
+       "yes": [
+        "Lots of kids mix up a ray and a segment.",
+        "Look at the right end: an arrow. It keeps going forever."
+       ],
+       "no": "Yes! Let's compare all four."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "k"
+      },
+      {
+       "op": "put",
+       "id": "k1",
+       "piece": "linekinds",
+       "at": "full",
+       "figures": [
+        "point",
+        "segment",
+        "ray",
+        "line"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      {
+       "t": "A point is one exact spot.",
+       "do": [
+        {
+         "op": "name",
+         "id": "k1",
+         "i": 0,
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "A line segment stops at two endpoints.",
+       "do": [
+        {
+         "op": "name",
+         "id": "k1",
+         "i": 1,
+         "when": 0.2
+        },
+        {
+         "op": "ends",
+         "id": "k1",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "A ray has one endpoint, and an arrow. It goes on forever one way.",
+       "do": [
+        {
+         "op": "name",
+         "id": "k1",
+         "i": 2,
+         "when": 0.2
+        },
+        {
+         "op": "color",
+         "id": "k1",
+         "i": 2,
+         "style": "sun",
+         "when": 0.3
+        },
+        {
+         "op": "arrows",
+         "id": "k1",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "A line has arrows both ways. It goes on forever both ways.",
+       "do": [
+        {
+         "op": "name",
+         "id": "k1",
+         "i": 3,
+         "when": 0.2
+        },
+        {
+         "op": "forever",
+         "id": "k1",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Name a ray from its endpoint: ray D E.",
+       "do": [
+        {
+         "op": "symbol",
+         "id": "k1",
+         "i": 2,
+         "when": 0.3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "k1"
+      },
+      {
+       "op": "put",
+       "id": "k2",
+       "piece": "linekinds",
+       "at": "full",
+       "figures": [
+        "ray",
+        "line",
+        "segment",
+        "point"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Tap the line segment."
+    },
+    {
+     "turn": {
+      "type": "tap",
+      "ask": "Tap the line segment",
+      "on": "k2",
+      "right": [
+       2
+      ],
+      "hint": "It stops at both ends.",
+      "not_yet": "Not quite yet. A segment has two endpoints and no arrows.",
+      "then": [
+       {
+        "op": "name",
+        "id": "k2",
+        "i": 2
+       },
+       {
+        "op": "ends",
+        "id": "k2"
+       }
+      ],
+      "after": "The segment! Two endpoints."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Count the endpoints. A segment has two. A ray has one, and an arrow that goes on forever. A line has arrows both ways!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "k2"
+      },
+      {
+       "op": "put",
+       "id": "k3",
+       "piece": "linekinds",
+       "at": "full",
+       "figures": [
+        {
+         "kind": "ray",
+         "ends": [
+          "A",
+          "B"
+         ]
+        }
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Starts at a point, goes on forever one way. What is it?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "It's a...",
+      "must": true,
+      "options": [
+       {
+        "id": "line",
+        "t": "line",
+        "hear": "line"
+       },
+       {
+        "id": "ray",
+        "t": "ray",
+        "hear": "ray"
+       },
+       {
+        "id": "seg",
+        "t": "segment",
+        "hear": "segment"
+       }
+      ],
+      "right": "ray",
+      "hint": "One endpoint, one arrow.",
+      "not_yet": "Not quite yet. It starts at a point and goes forever one way. That's a ray.",
+      "then": [
+       {
+        "op": "name",
+        "id": "k3",
+        "i": 0
+       },
+       {
+        "op": "forever",
+        "id": "k3"
+       }
+      ],
+      "after": [
+       {
+        "t": "A ray!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Count endpoints and arrows."
+    }
+   ]
+  }
+ ]
+}

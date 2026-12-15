@@ -217,3 +217,9 @@
 - A step that only changes the board, with no words, flashes past in Watch. Put the change inside a spoken step.
 - Chip text and the text filled in after the answer must match word for word.
 - Facts checked: emperor penguins live in Antarctica, eat fish and squid, and raise chicks on the ice; owls cannot move their eyes; bees fan nectar dry into honey.
+
+## Grade 4 geometry (4.G)
+- New piece: linekinds draws a point, a line segment, a ray and a line side by side with their letters, and can name them, ring endpoints, light arrows, draw the forever part, and write a name like ray DE. It sits low and wide so it scales up on the board.
+- On a coordgrid, overlays in sun on top of an orange shape outline are hard to tell apart. Draw a shape as cream sides, then light the sides that matter in sun, lime or orange.
+- coordgrid cells are at most 44 px, and the grid is sized to fit 520 by 270. Keep the range small (0 to 8 by 0 to 7) so each cell is big.
+- A sentence of 23 words fails the checker; split it into two spoken steps.

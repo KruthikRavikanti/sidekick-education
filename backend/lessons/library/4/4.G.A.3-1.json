@@ -1,0 +1,362 @@
+{
+ "id": "4-g-a-3-1",
+ "tag": "MATH · SYMMETRY",
+ "title": "Fold to check",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "4.G.A.3-1",
+  "name": "Identify lines of symmetry",
+  "slip": "Thinks diagonals of a rectangle are lines of symmetry"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Rectangle diagonal",
+  "problem": "Is the diagonal of a rectangle that is not a square a line of symmetry?",
+  "kid_answer": "",
+  "answer": "No",
+  "open": true
+ },
+ "facts": [
+  "1 + 1 = 2"
+ ],
+ "trick": "A line of symmetry folds a shape so the halves land exactly on each other. Fold it in your head and check.",
+ "end": "No! The halves don't match.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a rectangle with a line.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "symlines",
+         "at": "full",
+         "kind": "rectangle",
+         "lines": [
+          "d1"
+         ],
+         "big": true
+        }
+       ]
+      },
+      "Is this diagonal a line of symmetry? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "If you fold the rectangle on this diagonal, do the halves match?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Match?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Picture the corners after the fold.",
+      "reply": {
+       "yes": [
+        "Lots of kids think the diagonal splits it evenly, so it must be a line of symmetry.",
+        "It cuts the rectangle in two equal pieces, but folding shows the corners stick out."
+       ],
+       "no": "Yes! Let's fold it and see."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Fold on the diagonal. The corners stick out. The halves don't match.",
+       "do": [
+        {
+         "op": "fold",
+         "id": "s",
+         "at": "d1",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Fold up and down the middle. The halves match!",
+       "do": [
+        {
+         "op": "fold",
+         "id": "s",
+         "at": "v",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "Fold across the middle. They match too.",
+       "do": [
+        {
+         "op": "fold",
+         "id": "s",
+         "at": "h",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "So a rectangle has 2 lines of symmetry, and neither is a diagonal.",
+       "do": [
+        {
+         "op": "all",
+         "id": "s",
+         "show": true,
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s"
+      },
+      {
+       "op": "put",
+       "id": "s2",
+       "piece": "symlines",
+       "at": "full",
+       "kind": "rhombus",
+       "lines": [
+        "d1"
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! This is a rhombus. Is this diagonal a line of symmetry?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Line of symmetry?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Picture the fold.",
+      "not_yet": "Not quite yet. Fold a rhombus on its diagonal, and the halves land on each other.",
+      "then": [
+       {
+        "op": "fold",
+        "id": "s2",
+        "at": "d1"
+       }
+      ],
+      "after": "Yes! For a rhombus, the diagonal works."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A line of symmetry folds a shape so the halves land exactly on each other. Fold it in your head and check!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s2"
+      },
+      {
+       "op": "put",
+       "id": "s3",
+       "piece": "symlines",
+       "at": "full",
+       "kind": "rectangle",
+       "lines": [
+        "d1"
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Is the diagonal of this rectangle a line of symmetry?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Line of symmetry?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Picture the corners after the fold.",
+      "not_yet": "Not quite yet. Folding a rectangle on its diagonal leaves corners sticking out.",
+      "then": [
+       {
+        "op": "fold",
+        "id": "s3",
+        "at": "d1"
+       }
+      ],
+      "after": [
+       {
+        "t": "No! The halves don't match.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Fold to check."
+    }
+   ]
+  }
+ ]
+}

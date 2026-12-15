@@ -1,0 +1,424 @@
+{
+ "id": "4-g-a-2-2",
+ "tag": "MATH · RIGHT TRIANGLES",
+ "title": "Find the 90",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "4.G.A.2-2",
+  "name": "Classify by angle size; identify right triangles",
+  "slip": "Thinks right triangles must face one way"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "A turned right triangle",
+  "problem": "A triangle has angles 90, 60 and 30 degrees, and its right angle is at the top. Is it a right triangle?",
+  "kid_answer": "",
+  "answer": "Yes",
+  "open": true
+ },
+ "facts": [
+  "60 + 30 + 90 = 180",
+  "100 > 90",
+  "100 + 50 + 30 = 180"
+ ],
+ "trick": "A right triangle has one 90 degree angle. It can point any way. Look for the 90, not for which way it faces.",
+ "end": "Yes! It has a 90.",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a triangle.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "t",
+         "piece": "triangle",
+         "at": "full",
+         "angles": [
+          60,
+          30,
+          90
+         ],
+         "labels": {
+          "A": "deg",
+          "B": "deg",
+          "C": "deg"
+         }
+        }
+       ]
+      },
+      "Is this a right triangle? Let's work it out together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does a right triangle need its square corner at the bottom?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "At the bottom?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What makes it a right triangle?",
+      "reply": {
+       "yes": [
+        "Lots of kids only spot right triangles that sit one way.",
+        "A right triangle just needs one 90 degree angle. It can face any way."
+       ],
+       "no": "Yes! Let's find the 90."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Look for a 90 degree angle. Here it is, at the top.",
+       "do": [
+        {
+         "op": "arcs",
+         "id": "t",
+         "angles": {
+          "C": 1
+         },
+         "when": 0.4
+        }
+       ]
+      },
+      "So this is a right triangle, just turned.",
+      {
+       "t": "Here's the same kind sitting the usual way. Still one 90.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "t"
+        },
+        {
+         "op": "put",
+         "id": "t1",
+         "piece": "triangle",
+         "at": "full",
+         "angles": [
+          90,
+          60,
+          30
+         ],
+         "labels": {
+          "A": "deg",
+          "B": "deg",
+          "C": "deg"
+         }
+        },
+        {
+         "op": "arcs",
+         "id": "t1",
+         "angles": {
+          "A": 1
+         },
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "This one has 100, 50 and 30. No 90, so it's not a right triangle.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "t1"
+        },
+        {
+         "op": "put",
+         "id": "t2",
+         "piece": "triangle",
+         "at": "full",
+         "angles": [
+          100,
+          50,
+          30
+         ],
+         "labels": {
+          "A": "deg",
+          "B": "deg",
+          "C": "deg"
+         }
+        }
+       ]
+      },
+      {
+       "t": "100 is more than 90, so it's an obtuse triangle.",
+       "do": [
+        {
+         "op": "arcs",
+         "id": "t2",
+         "angles": {
+          "A": 1
+         },
+         "when": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t2"
+      },
+      {
+       "op": "put",
+       "id": "t3",
+       "piece": "triangle",
+       "at": "full",
+       "angles": [
+        100,
+        50,
+        30
+       ],
+       "labels": {
+        "A": "deg",
+        "B": "deg",
+        "C": "deg"
+       }
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Angles of 100, 50 and 30. Is it a right triangle?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Right triangle?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Is any angle exactly 90?",
+      "not_yet": "Not quite yet. None of the angles is 90. The biggest is 100.",
+      "then": [
+       {
+        "op": "arcs",
+        "id": "t3",
+        "angles": {
+         "A": 1
+        }
+       }
+      ],
+      "after": "No! There's no 90 degree angle."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A right triangle has one 90 degree angle. It can point any way. Look for the 90, not for which way it faces!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t3"
+      },
+      {
+       "op": "put",
+       "id": "t4",
+       "piece": "triangle",
+       "at": "full",
+       "angles": [
+        60,
+        30,
+        90
+       ],
+       "labels": {
+        "A": "deg",
+        "B": "deg",
+        "C": "deg"
+       }
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Right angle at the top. Is it a right triangle?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Right triangle?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Find the 90.",
+      "not_yet": "Not quite yet. The top angle is 90. It's a right triangle, just turned.",
+      "then": [
+       {
+        "op": "arcs",
+        "id": "t4",
+        "angles": {
+         "C": 1
+        }
+       }
+      ],
+      "after": [
+       {
+        "t": "Yes! It has a 90.",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Find the 90."
+    }
+   ]
+  }
+ ]
+}
