@@ -1,0 +1,357 @@
+{
+ "id": "l-5-4-3",
+ "tag": "WORDS · USING A DICTIONARY",
+ "title": "How to say it, and which meaning fits",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.5.4-3",
+  "name": "Use references for meaning and pronunciation",
+  "slip": "Picks the wrong definition"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Debris",
+  "problem": "Use a dictionary to find how to say \"debris\" and what it means. Which definition fits \"The bat flew\"?",
+  "kid_answer": "",
+  "answer": "duh-BREE; scattered pieces; the animal",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A dictionary shows how to say a word, cut into beats. When a word has more than one meaning, test each one in your sentence.",
+ "end": "Test each meaning!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a dictionary entry.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "d",
+         "piece": "dictionary",
+         "at": "full",
+         "word": "debris",
+         "say": "duh-BREE",
+         "kind": "noun",
+         "meanings": [
+          "scattered pieces left after something breaks"
+         ],
+         "guides": [
+          "deal",
+          "debt"
+         ],
+         "big": true
+        }
+       ]
+      },
+      "How do you say this word? Let's check the dictionary."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "The dictionary says duh-BREE. Do you say the s at the end?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Say the s?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Look at how it's cut into beats.",
+      "reply": {
+       "yes": [
+        "Lots of kids say it the way it's spelled.",
+        "The dictionary shows duh-BREE. The s is silent."
+       ],
+       "no": "Right! The s is silent."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Guide words at the top show debris is on this page.",
+       "do": [
+        {
+         "op": "guides",
+         "id": "d",
+         "when": 0.5
+        }
+       ]
+      },
+      "The beats show how to say it: duh-BREE. The s is silent.",
+      {
+       "t": "It means scattered pieces left after something breaks.",
+       "do": [
+        {
+         "op": "color",
+         "id": "d",
+         "meaning": 1,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d"
+      },
+      {
+       "op": "put",
+       "id": "d2",
+       "piece": "dictionary",
+       "at": "full",
+       "word": "bat",
+       "say": "bat",
+       "kind": "noun",
+       "meanings": [
+        "a stick for hitting a ball",
+        "a small animal that flies at night"
+       ],
+       "guides": [
+        "base",
+        "bath"
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! In the bat flew, which meaning fits?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The bat flew",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "the animal",
+        "hear": "the animal"
+       },
+       {
+        "id": "no",
+        "t": "the stick",
+        "hear": "the stick"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which kind of bat can fly?",
+      "not_yet": "Not quite yet. A stick can't fly. The animal flies at night.",
+      "then": [
+       {
+        "op": "color",
+        "id": "d2",
+        "meaning": 2
+       }
+      ],
+      "after": "The animal! It flies."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A dictionary shows how to say a word, cut into beats. When a word has more than one meaning, test each one in your sentence!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "d2"
+      },
+      {
+       "op": "put",
+       "id": "d3",
+       "piece": "dictionary",
+       "at": "full",
+       "word": "debris",
+       "say": "duh-BREE",
+       "kind": "noun",
+       "meanings": [
+        "scattered pieces left after something breaks"
+       ],
+       "guides": [
+        "deal",
+        "debt"
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does debris mean?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Debris means",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "scattered pieces",
+        "hear": "scattered pieces"
+       },
+       {
+        "id": "no",
+        "t": "a kind of bird",
+        "hear": "a kind of bird"
+       }
+      ],
+      "right": "ok",
+      "hint": "Read the meaning.",
+      "not_yet": "Not quite yet. The dictionary says debris is scattered pieces left after something breaks.",
+      "then": [
+       {
+        "op": "color",
+        "id": "d3",
+        "meaning": 1
+       }
+      ],
+      "after": [
+       {
+        "t": "Test each meaning!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Test each meaning."
+    }
+   ]
+  }
+ ]
+}

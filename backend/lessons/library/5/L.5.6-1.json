@@ -1,0 +1,327 @@
+{
+ "id": "l-5-6-1",
+ "tag": "WORDS · LINKING IDEAS",
+ "title": "Although pushes back, moreover adds on",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.5.6-1",
+  "name": "Use grade-appropriate academic words, including words for contrast and addition (however, although, moreover)",
+  "slip": "Uses only 'and' and 'but'"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Although I studied",
+  "problem": "Join with a contrast word: \"I studied hard. I still missed some questions.\" Use \"moreover\" in a sentence.",
+  "kid_answer": "",
+  "answer": "Although I studied hard, I still missed some questions; a correct sentence",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Some words show ideas pushing against each other: although, however. Some add another idea: moreover, also. Pick the one that fits.",
+ "end": "Push back or add on?",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two ideas.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "cb",
+         "piece": "combine",
+         "at": "full",
+         "a": "I still missed some questions.",
+         "b": "I studied hard.",
+         "joiners": [
+          "although",
+          "and"
+         ],
+         "big": true
+        }
+       ]
+      },
+      "These two ideas don't quite fit together. Let's join them."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Studying hard, but still missing some. Which word shows those ideas push against each other?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which word?",
+      "options": [
+       {
+        "id": "ok",
+        "t": "although",
+        "hear": "although"
+       },
+       {
+        "id": "no",
+        "t": "and",
+        "hear": "and"
+       }
+      ],
+      "right": "ok",
+      "hint": "You'd expect the opposite.",
+      "reply": {
+       "no": [
+        "Lots of kids use and for everything.",
+        "And just adds. Although shows the second idea is a surprise."
+       ],
+       "ok": "Yes! Although."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Although shows a surprise: you studied, but still missed some.",
+       "do": [
+        {
+         "op": "join",
+         "id": "cb",
+         "with": "although",
+         "front": true,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Moreover adds another idea on top.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "cb"
+        },
+        {
+         "op": "put",
+         "id": "w1",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "The park is big.",
+          "Moreover, it has a lake."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "However pushes back, like although."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w1"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Dogs are loyal.",
+        "[a], they are fun."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! This adds another good thing about dogs. Which word fits?"
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "___, they are fun",
+      "tiles": [
+       "Moreover",
+       "However"
+      ],
+      "right": "Moreover",
+      "into": {
+       "id": "w2",
+       "slot": "a"
+      },
+      "hint": "It adds another idea.",
+      "not_yet": "Not quite yet. However pushes back. This adds another good thing: moreover.",
+      "after": "Moreover! It adds on."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Some words show ideas pushing against each other: although, however. Some add another idea: moreover, also. Pick the one that fits!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "[a] I studied hard,",
+        "I still missed some questions."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which word joins the two ideas best?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "word",
+      "ask": "___ I studied hard",
+      "tiles": [
+       "Although",
+       "And"
+      ],
+      "right": "Although",
+      "into": {
+       "id": "w3",
+       "slot": "a"
+      },
+      "hint": "The ideas push against each other.",
+      "not_yet": "Not quite yet. And just adds. The second idea is a surprise: although.",
+      "after": [
+       {
+        "t": "Push back or add on?",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Push back or add on?"
+    }
+   ]
+  }
+ ]
+}

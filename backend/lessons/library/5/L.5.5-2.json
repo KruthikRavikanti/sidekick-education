@@ -1,0 +1,358 @@
+{
+ "id": "l-5-5-2",
+ "tag": "WORDS · SAYINGS",
+ "title": "The words hide a lesson",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.5.5-2",
+  "name": "Explain idioms, adages, proverbs",
+  "slip": "Literal reading"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Counting chickens",
+  "problem": "What does \"don't count your chickens before they hatch\" mean? \"Actions speak louder than words\"?",
+  "kid_answer": "",
+  "answer": "Do not count on something before it happens; what you do matters more than what you say",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A saying is about more than its words. Picture what it says, then ask what lesson that picture teaches about people.",
+ "end": "Find the lesson!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a saying.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "f",
+         "piece": "figure",
+         "at": "full",
+         "text": "Don't count your chickens before they hatch.",
+         "says": "don't count eggs as chicks",
+         "means": "don't count on something before it happens",
+         "kind": "idiom",
+         "big": true
+        }
+       ]
+      },
+      "Is this really about chickens? Let's find out."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is this saying really about chickens?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "About chickens?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Some eggs might not hatch.",
+      "reply": {
+       "yes": [
+        "Lots of kids read sayings exactly.",
+        "It's about anything you're hoping for. Some eggs don't hatch, so don't count on them yet."
+       ],
+       "no": "Right! There's a lesson inside."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The picture: counting chicks while they're still eggs.",
+       "do": [
+        {
+         "op": "says",
+         "id": "f",
+         "when": 0.5
+        }
+       ]
+      },
+      "Some eggs might not hatch. Then your count is off.",
+      {
+       "t": "The lesson: don't count on something before it happens.",
+       "do": [
+        {
+         "op": "means",
+         "id": "f",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "f"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Actions speak",
+        "louder than words."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What does actions speak louder than words mean?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "It means",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "what you do matters more",
+        "hear": "what you do matters more"
+       },
+       {
+        "id": "no",
+        "t": "actions are noisy",
+        "hear": "actions are noisy"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which shows more about a person: promises or what they do?",
+      "not_yet": "Not quite yet. Actions aren't noisy. It means what you do shows more than what you say.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w2"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "figure",
+        "at": "full",
+        "text": "Actions speak louder than words.",
+        "says": "actions make more noise",
+        "means": "what you do matters more than what you say",
+        "kind": "idiom",
+        "big": true
+       },
+       {
+        "op": "says",
+        "id": "f2"
+       },
+       {
+        "op": "means",
+        "id": "f2"
+       }
+      ],
+      "after": "Yes! What you do matters more."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A saying is about more than its words. Picture what it says, then ask what lesson that picture teaches about people!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "f2"
+      },
+      {
+       "op": "put",
+       "id": "f3",
+       "piece": "figure",
+       "at": "full",
+       "text": "Don't count your chickens before they hatch.",
+       "says": "don't count eggs as chicks",
+       "means": "don't count on something before it happens",
+       "kind": "idiom",
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does don't count your chickens before they hatch mean?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "It means",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "don't count on it yet",
+        "hear": "don't count on it yet"
+       },
+       {
+        "id": "no",
+        "t": "count your chickens",
+        "hear": "count your chickens"
+       }
+      ],
+      "right": "ok",
+      "hint": "Some eggs might not hatch.",
+      "not_yet": "Not quite yet. It's not about chickens. It means don't count on something before it happens.",
+      "then": [
+       {
+        "op": "says",
+        "id": "f3"
+       },
+       {
+        "op": "means",
+        "id": "f3"
+       }
+      ],
+      "after": [
+       {
+        "t": "Find the lesson!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Find the lesson."
+    }
+   ]
+  }
+ ]
+}

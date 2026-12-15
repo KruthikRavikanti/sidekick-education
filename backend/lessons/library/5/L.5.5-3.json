@@ -1,0 +1,361 @@
+{
+ "id": "l-5-5-3",
+ "tag": "WORDS · SAME SPELLING, DIFFERENT WORD",
+ "title": "Homographs, synonyms, antonyms",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.5.5-3",
+  "name": "Use synonyms, antonyms, homographs to understand words",
+  "slip": "Confuses homographs"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Bass and bass",
+  "problem": "\"Bass\" can be a fish or a low sound. What are words like this called? Give a synonym and antonym for \"generous.\"",
+  "kid_answer": "",
+  "answer": "Homographs; giving; selfish",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Homographs are spelled the same but mean different things, and some sound different too. Synonyms mean the same. Antonyms mean the opposite.",
+ "end": "Same spelling, different word!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's one spelling with two meanings.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "bass, like class: a fish",
+          "bass, like face: a low sound"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Same spelling, two meanings. Let's sort it out."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "These two words are spelled the same but mean different things. What are they called?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Called",
+      "options": [
+       {
+        "id": "ok",
+        "t": "homographs",
+        "hear": "homographs"
+       },
+       {
+        "id": "no",
+        "t": "synonyms",
+        "hear": "synonyms"
+       }
+      ],
+      "right": "ok",
+      "hint": "Homo means same, graph means writing.",
+      "reply": {
+       "no": [
+        "Lots of kids mix up these names.",
+        "Synonyms are different words that mean the same. These are the same word with different meanings: homographs."
+       ],
+       "ok": "Yes! Homographs."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "Homographs: same spelling, different meaning. Bass the fish rhymes with class.",
+      "Bass the low sound rhymes with face.",
+      {
+       "t": "Synonyms mean the same: generous and giving.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "w1",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "generous = giving"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      {
+       "t": "Antonyms mean the opposite: generous and selfish.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w1"
+        },
+        {
+         "op": "put",
+         "id": "o",
+         "piece": "opposites",
+         "at": "full",
+         "pairs": [
+          [
+           "generous",
+           "selfish"
+          ]
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "o"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "generous"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which word is a synonym for generous?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Synonym",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "giving",
+        "hear": "giving"
+       },
+       {
+        "id": "no",
+        "t": "selfish",
+        "hear": "selfish"
+       }
+      ],
+      "right": "ok",
+      "hint": "A synonym means the same.",
+      "not_yet": "Not quite yet. Selfish is the opposite, an antonym. Giving means the same: a synonym.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w2"
+       },
+       {
+        "op": "put",
+        "id": "w2b",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "generous = giving",
+         "generous / selfish"
+        ],
+        "size": "big"
+       }
+      ],
+      "after": "Giving! Same meaning."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Homographs are spelled the same but mean different things, and some sound different too. Synonyms mean the same. Antonyms mean the opposite!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2b"
+      },
+      {
+       "op": "put",
+       "id": "w3",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "bass, like class: a fish",
+        "bass, like face: a low sound"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What are words like bass and bass called?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Bass and bass are",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "homographs",
+        "hear": "homographs"
+       },
+       {
+        "id": "no",
+        "t": "antonyms",
+        "hear": "antonyms"
+       }
+      ],
+      "right": "ok",
+      "hint": "Same spelling, different meaning.",
+      "not_yet": "Not quite yet. Antonyms are opposites. These are spelled the same with different meanings: homographs.",
+      "then": [],
+      "after": [
+       {
+        "t": "Same spelling, different word!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Same spelling, different word."
+    }
+   ]
+  }
+ ]
+}

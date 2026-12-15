@@ -1,0 +1,372 @@
+{
+ "id": "l-5-4-1",
+ "tag": "WORDS · CONTEXT CLUES",
+ "title": "The sentence holds a hint",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.5.4-1",
+  "name": "Use context (cause/effect, comparisons) as a clue",
+  "slip": "Ignores context"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Unlike her brother",
+  "problem": "\"Unlike her gregarious brother, Ana was shy.\" What does gregarious mean? \"The drought was so severe that crops died.\" Severe means?",
+  "kid_answer": "",
+  "answer": "Outgoing, sociable; very bad",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Look around a hard word for a hint. Unlike means the opposite comes next. So and because show a cause and what it led to.",
+ "end": "Hunt for the hint!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence with a hard word.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "c",
+         "piece": "contextclue",
+         "at": "full",
+         "text": "Unlike her gregarious brother, Ana was shy.",
+         "word": "gregarious",
+         "clues": [
+          "Unlike",
+          "shy"
+         ],
+         "kind": "opposite",
+         "meaning": "?",
+         "big": true
+        }
+       ]
+      },
+      "What could gregarious mean? Let's look for a hint."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Unlike means the opposite. Ana was shy. So her brother was what?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Gregarious means",
+      "options": [
+       {
+        "id": "ok",
+        "t": "outgoing",
+        "hear": "outgoing"
+       },
+       {
+        "id": "no",
+        "t": "shy",
+        "hear": "shy"
+       }
+      ],
+      "right": "ok",
+      "hint": "He's unlike Ana.",
+      "reply": {
+       "no": [
+        "Lots of kids skip the clue.",
+        "Unlike tells you he's the opposite of shy. So gregarious means outgoing."
+       ],
+       "ok": "Yes! Let's see the clue."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Here's the hard word: gregarious.",
+       "do": [
+        {
+         "op": "word",
+         "id": "c",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Unlike says the opposite is coming. Ana was shy.",
+       "do": [
+        {
+         "op": "clue",
+         "id": "c",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "So gregarious is the opposite of shy: outgoing.",
+       "do": [
+        {
+         "op": "kind",
+         "id": "c",
+         "when": 0.3
+        },
+        {
+         "op": "fill",
+         "id": "c",
+         "value": "outgoing",
+         "when": 0.7
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c"
+      },
+      {
+       "op": "put",
+       "id": "c2",
+       "piece": "contextclue",
+       "at": "full",
+       "text": "The drought was so severe that crops died.",
+       "word": "severe",
+       "clues": [
+        "crops",
+        "died"
+       ],
+       "kind": "hint",
+       "meaning": "?",
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Crops died. What could severe mean?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Severe means",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "very bad",
+        "hear": "very bad"
+       },
+       {
+        "id": "no",
+        "t": "very small",
+        "hear": "very small"
+       }
+      ],
+      "right": "ok",
+      "hint": "What happened because of it?",
+      "not_yet": "Not quite yet. The drought made crops die, so it must have been very bad.",
+      "then": [
+       {
+        "op": "clue",
+        "id": "c2"
+       },
+       {
+        "op": "fill",
+        "id": "c2",
+        "value": "very bad"
+       }
+      ],
+      "after": "Very bad! The crops died."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Look around a hard word for a hint. Unlike means the opposite comes next. So and because show a cause and what it led to!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "c2"
+      },
+      {
+       "op": "put",
+       "id": "c3",
+       "piece": "contextclue",
+       "at": "full",
+       "text": "Unlike her gregarious brother, Ana was shy.",
+       "word": "gregarious",
+       "clues": [
+        "Unlike",
+        "shy"
+       ],
+       "kind": "opposite",
+       "meaning": "?",
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does gregarious mean?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Gregarious means",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "outgoing",
+        "hear": "outgoing"
+       },
+       {
+        "id": "no",
+        "t": "quiet",
+        "hear": "quiet"
+       }
+      ],
+      "right": "ok",
+      "hint": "Unlike means the opposite of shy.",
+      "not_yet": "Not quite yet. Quiet is like shy. Unlike means the opposite: outgoing.",
+      "then": [
+       {
+        "op": "clue",
+        "id": "c3"
+       },
+       {
+        "op": "fill",
+        "id": "c3",
+        "value": "outgoing"
+       }
+      ],
+      "after": [
+       {
+        "t": "Hunt for the hint!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Hunt for the hint."
+    }
+   ]
+  }
+ ]
+}

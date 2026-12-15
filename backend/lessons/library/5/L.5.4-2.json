@@ -1,0 +1,381 @@
+{
+ "id": "l-5-4-2",
+ "tag": "WORDS · GREEK AND LATIN ROOTS",
+ "title": "The root carries the meaning",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.5.4-2",
+  "name": "Use Greek and Latin affixes and roots (photograph, photosynthesis)",
+  "slip": "Does not use roots"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Photo means light",
+  "problem": "\"Photo\" means light. What do photograph and photosynthesis have in common? \"Bio\" means life. What is biology?",
+  "kid_answer": "",
+  "answer": "Both involve light; the study of life",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Many long words are built from old Greek and Latin roots. Know the root, and you know part of every word in its family.",
+ "end": "Know the root!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two long words.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "photograph",
+          "photosynthesis"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "What do these two words share? Let's look."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Both words start with photo. Photo means light. What do they share?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "They both",
+      "options": [
+       {
+        "id": "ok",
+        "t": "have to do with light",
+        "hear": "have to do with light"
+       },
+       {
+        "id": "no",
+        "t": "are about cameras",
+        "hear": "are about cameras"
+       }
+      ],
+      "right": "ok",
+      "hint": "Photo means light.",
+      "reply": {
+       "no": [
+        "Lots of kids don't use the root.",
+        "Photo means light. Both words have to do with light."
+       ],
+       "ok": "Yes! Let's meet the family."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The root photo means light.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "r",
+         "piece": "rootfamily",
+         "at": "full",
+         "root": "photo",
+         "means": "light",
+         "words": [
+          {
+           "w": "photograph",
+           "means": "a picture made with light"
+          },
+          {
+           "w": "photosynthesis",
+           "means": "plants make food from light"
+          }
+         ]
+        },
+        {
+         "op": "root",
+         "id": "r",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "A photograph is a picture made with light.",
+       "do": [
+        {
+         "op": "means",
+         "id": "r",
+         "i": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "In photosynthesis, plants make food from light.",
+       "do": [
+        {
+         "op": "means",
+         "id": "r",
+         "i": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      "The root is the key to the whole family."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "r"
+      },
+      {
+       "op": "put",
+       "id": "r2",
+       "piece": "rootfamily",
+       "at": "full",
+       "root": "bio",
+       "means": "life",
+       "words": [
+        "biology",
+        "biography"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Bio means life. What is biology?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Biology is",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "the study of life",
+        "hear": "the study of life"
+       },
+       {
+        "id": "no",
+        "t": "the study of rocks",
+        "hear": "the study of rocks"
+       }
+      ],
+      "right": "ok",
+      "hint": "Bio means life.",
+      "not_yet": "Not quite yet. Bio means life, so biology is the study of living things.",
+      "then": [
+       {
+        "op": "root",
+        "id": "r2"
+       }
+      ],
+      "after": "The study of life!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Many long words are built from old Greek and Latin roots. Know the root, and you know part of every word in its family!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "r2"
+      },
+      {
+       "op": "put",
+       "id": "r3",
+       "piece": "rootfamily",
+       "at": "full",
+       "root": "photo",
+       "means": "light",
+       "words": [
+        {
+         "w": "photograph",
+         "means": "a picture made with light"
+        },
+        {
+         "w": "photosynthesis",
+         "means": "plants make food from light"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What do photograph and photosynthesis have in common?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Both words have to do with",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "light",
+        "hear": "light"
+       },
+       {
+        "id": "no",
+        "t": "pictures",
+        "hear": "pictures"
+       }
+      ],
+      "right": "ok",
+      "hint": "Photo means light.",
+      "not_yet": "Not quite yet. Only photograph is about pictures. Both have photo, which means light.",
+      "then": [
+       {
+        "op": "root",
+        "id": "r3"
+       },
+       {
+        "op": "means",
+        "id": "r3"
+       }
+      ],
+      "after": [
+       {
+        "t": "Know the root!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Know the root."
+    }
+   ]
+  }
+ ]
+}

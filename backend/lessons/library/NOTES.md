@@ -400,3 +400,10 @@
 - bins `drop` (card, bin) sorts cards during Watch, so the board shows what the speech says.
 - When two choice cards would hold two full sentences, write the sentences on the board as A and B and make the cards A and B.
 - wordjobs takes punctuation glued to a word ("Wow!", "hill.").
+
+## Grade 5 language 2: word meaning and long words (L.5.4-1 to RF.5.3-1)
+
+- Eight lessons: gregarious from unlike...shy; photo and bio roots on rootfamily; debris (duh-BREE) and which bat flew on dictionary; a beehive of activity (metaphor) on figure, plus figuretypes drop; don't count your chickens; bass and bass, synonym and antonym of generous; although and moreover; photosynthesis in beats and un + comfort + able.
+- combine `join` with `front: true` puts the joining word and the SECOND sentence (b) first. To get "Although I studied hard, I still missed some questions", a must be "I still missed some questions." and b "I studied hard." Getting this backwards flips the meaning. A scan of every front join in the library found the only other one (W.3.1-3) reads right.
+- The brief for L.5.6-1 said "I failed the quiz"; failed is banned, so the lesson uses "I still missed some questions".
+- When speech gives a pronunciation (bass rhymes with class / face), put it on the board too.

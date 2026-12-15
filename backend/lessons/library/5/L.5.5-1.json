@@ -1,0 +1,374 @@
+{
+ "id": "l-5-5-1",
+ "tag": "WORDS · FIGURES OF SPEECH",
+ "title": "Not what the words say exactly",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.5.5-1",
+  "name": "Interpret figurative language, including similes and metaphors, in context",
+  "slip": "Reads literally"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "A beehive of activity",
+  "problem": "\"The classroom was a beehive of activity.\" What does it mean? Is \"time is a thief\" a simile or a metaphor?",
+  "kid_answer": "",
+  "answer": "It was very busy; a metaphor",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A metaphor says one thing is another. A simile says it is like another, using like or as. Ask what the two things share.",
+ "end": "What do they share?",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence with a picture in it.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "The classroom was",
+          "a beehive of activity."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Was the classroom really a beehive? Let's think."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Were there really bees in the classroom?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Real bees?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Think about what a beehive is like.",
+      "reply": {
+       "yes": [
+        "Lots of kids read it exactly.",
+        "No bees! A beehive is full of busy bees. The classroom was busy like that."
+       ],
+       "no": "Right! Let's see what it means."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Taken exactly, it says the room was a bees' nest.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "f",
+         "piece": "figure",
+         "at": "full",
+         "text": "The classroom was a beehive of activity.",
+         "says": "the room was a bees' nest",
+         "means": "it was very busy",
+         "kind": "metaphor",
+         "big": true
+        },
+        {
+         "op": "says",
+         "id": "f",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "What it means: everyone was busy, like bees in a hive.",
+       "do": [
+        {
+         "op": "means",
+         "id": "f",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "It says the room was a beehive, with no like or as. That's a metaphor.",
+       "do": [
+        {
+         "op": "kind",
+         "id": "f",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "f"
+      },
+      {
+       "op": "put",
+       "id": "t",
+       "piece": "figuretypes",
+       "at": "full",
+       "kinds": [
+        "simile",
+        "metaphor"
+       ],
+       "cards": [
+        "time is a thief",
+        "as busy as a bee"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Is time is a thief a simile or a metaphor?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Time is a thief",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "a metaphor",
+        "hear": "a metaphor"
+       },
+       {
+        "id": "no",
+        "t": "a simile",
+        "hear": "a simile"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does it use like or as?",
+      "not_yet": "Not quite yet. It says time is a thief, with no like or as. That's a metaphor.",
+      "then": [
+       {
+        "op": "drop",
+        "id": "t",
+        "card": "time is a thief",
+        "bin": 1
+       },
+       {
+        "op": "drop",
+        "id": "t",
+        "card": "as busy as a bee",
+        "bin": 0
+       }
+      ],
+      "after": "A metaphor!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A metaphor says one thing is another. A simile says it is like another, using like or as. Ask what the two things share!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "t"
+      },
+      {
+       "op": "put",
+       "id": "f3",
+       "piece": "figure",
+       "at": "full",
+       "text": "The classroom was a beehive of activity.",
+       "says": "the room was a bees' nest",
+       "means": "it was very busy",
+       "kind": "metaphor",
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does the classroom was a beehive of activity mean?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "It means",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "it was very busy",
+        "hear": "it was very busy"
+       },
+       {
+        "id": "no",
+        "t": "it had bees in it",
+        "hear": "it had bees in it"
+       }
+      ],
+      "right": "ok",
+      "hint": "What are beehives like?",
+      "not_yet": "Not quite yet. There were no bees. A beehive is busy, so the classroom was very busy.",
+      "then": [
+       {
+        "op": "says",
+        "id": "f3"
+       },
+       {
+        "op": "means",
+        "id": "f3"
+       }
+      ],
+      "after": [
+       {
+        "t": "What do they share?",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "What do they share?"
+    }
+   ]
+  }
+ ]
+}

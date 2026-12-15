@@ -1,0 +1,416 @@
+{
+ "id": "rf-5-3-1",
+ "tag": "READING · LONG WORDS",
+ "title": "Break it into parts",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RF.5.3-1",
+  "name": "Use letter-sound patterns, syllables, and morphology to read unfamiliar multisyllable words",
+  "slip": "Skips long words"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Photosynthesis",
+  "problem": "Read: photosynthesis, international, uncomfortable, responsibility. Read: disappointment, communication.",
+  "kid_answer": "",
+  "answer": "Reads all of them",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Don't skip a long word. Find the prefix and suffix, then break the rest into beats. Say each beat, then put them together.",
+ "end": "Beat by beat!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a long word.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "photosynthesis"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "This word looks long. Let's read it together."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "A long word shows up. What should you do?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Long word",
+      "options": [
+       {
+        "id": "ok",
+        "t": "break it into parts",
+        "hear": "break it into parts"
+       },
+       {
+        "id": "no",
+        "t": "skip it",
+        "hear": "skip it"
+       }
+      ],
+      "right": "ok",
+      "hint": "Every long word is made of short parts.",
+      "reply": {
+       "no": [
+        "Lots of kids skip long words.",
+        "Skipping loses the meaning. Every long word is just short parts in a row."
+       ],
+       "ok": "Yes! Let's break it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Cut it into beats: pho, to, syn, the, sis.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "s",
+         "piece": "syllables",
+         "at": "full",
+         "word": "photosynthesis",
+         "parts": [
+          "pho",
+          "to",
+          "syn",
+          "the",
+          "sis"
+         ]
+        },
+        {
+         "op": "split",
+         "id": "s",
+         "when": 0.4
+        },
+        {
+         "op": "clap",
+         "id": "s",
+         "when": 0.8
+        }
+       ]
+      },
+      {
+       "t": "Now push them together: photosynthesis.",
+       "do": [
+        {
+         "op": "split",
+         "id": "s",
+         "show": false,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Prefixes and suffixes help too: un, comfort, able.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "s"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "wordparts",
+         "at": "full",
+         "parts": [
+          {
+           "t": "un",
+           "kind": "prefix"
+          },
+          {
+           "t": "comfort",
+           "kind": "base"
+          },
+          {
+           "t": "able",
+           "kind": "suffix"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "w2",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "communication"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which way breaks communication into beats?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Beats",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "com mu ni ca tion",
+        "hear": "com mu ni ca tion"
+       },
+       {
+        "id": "no",
+        "t": "comm uni cat ion",
+        "hear": "comm uni cat ion"
+       }
+      ],
+      "right": "ok",
+      "hint": "Say it slowly and clap.",
+      "not_yet": "Not quite yet. Clap it slowly: com, mu, ni, ca, tion. Tion is one beat.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "w2"
+       },
+       {
+        "op": "put",
+        "id": "s2",
+        "piece": "syllables",
+        "at": "full",
+        "word": "communication",
+        "parts": [
+         "com",
+         "mu",
+         "ni",
+         "ca",
+         "tion"
+        ]
+       },
+       {
+        "op": "split",
+        "id": "s2"
+       },
+       {
+        "op": "clap",
+        "id": "s2"
+       }
+      ],
+      "after": "Com mu ni ca tion!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Don't skip a long word. Find the prefix and suffix, then break the rest into beats. Say each beat, then put them together!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "s2"
+      },
+      {
+       "op": "put",
+       "id": "p3",
+       "piece": "wordparts",
+       "at": "full",
+       "parts": [
+        {
+         "t": "un",
+         "kind": "prefix"
+        },
+        {
+         "t": "comfort",
+         "kind": "base"
+        },
+        {
+         "t": "able",
+         "kind": "suffix"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which shows the parts of uncomfortable?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Its parts",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "un comfort able",
+        "hear": "un comfort able"
+       },
+       {
+        "id": "no",
+        "t": "unc omfor table",
+        "hear": "unc omfor table"
+       }
+      ],
+      "right": "ok",
+      "hint": "Look for a prefix and a suffix.",
+      "not_yet": "Not quite yet. Un is a prefix, able is a suffix, and comfort is the base.",
+      "then": [
+       {
+        "op": "split",
+        "id": "p3"
+       }
+      ],
+      "after": [
+       {
+        "t": "Beat by beat!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Beat by beat."
+    }
+   ]
+  }
+ ]
+}
