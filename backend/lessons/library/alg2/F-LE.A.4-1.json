@@ -1,0 +1,436 @@
+{
+ "id": "alg2-le4-1",
+ "tag": "LOGARITHMS · SOLVING",
+ "title": "Take the log of both sides",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "F-LE.A.4-1",
+  "name": "Express solutions of ab^(ct) = d as logarithms",
+  "slip": "Takes the log of only one side"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Find the power",
+  "problem": "Solve 2^x = 10 using logarithms.",
+  "kid_answer": "",
+  "answer": "x = log(10)/log(2), about 3.32",
+  "open": true
+ },
+ "facts": [
+  "3.32 × 0.30103 = 0.9994196",
+  "2 × 2 × 2 = 8",
+  "8 × 2 = 16",
+  "45 ÷ 5 = 9",
+  "3 × 3 = 9"
+ ],
+ "trick": "Get the power alone, then take the log of both sides. The power comes down in front: x · log 2 = log 10.",
+ "end": "Take the log of both sides!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's 2^x.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "coordgrid",
+         "at": "full",
+         "big": true,
+         "xmin": -1,
+         "xmax": 5,
+         "ymin": -1,
+         "ymax": 12
+        },
+        {
+         "op": "graph",
+         "id": "p",
+         "rule": "2^x"
+        },
+        {
+         "op": "line",
+         "id": "p",
+         "m": 0,
+         "b": 10,
+         "color": "orange"
+        }
+       ]
+      },
+      "The graph of y = 2^x and the line y = 10."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is x a whole number here?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Whole number?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "2³ is 8 and 2⁴ is 16.",
+      "reply": {
+       "yes": [
+        "It's in between.",
+        "8 is too small and 16 too big. x is between 3 and 4."
+       ],
+       "no": "Right! Between 3 and 4."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Take the log of both sides: log of 2^x equals log 10.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "log(2^x) = log 10",
+          "x · log 2 = log 10"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      {
+       "t": "Divide: x = log 10 over log 2.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "x = log 10 ÷ log 2",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "That's about 3.32, right where the graphs cross.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "w2",
+         "piece": "coordgrid",
+         "at": "full",
+         "big": true,
+         "xmin": -1,
+         "xmax": 5,
+         "ymin": -1,
+         "ymax": 12
+        },
+        {
+         "op": "graph",
+         "id": "w2",
+         "rule": "2^x"
+        },
+        {
+         "op": "line",
+         "id": "w2",
+         "m": 0,
+         "b": 10,
+         "color": "orange"
+        },
+        {
+         "op": "point",
+         "id": "w2",
+         "x": 3.32,
+         "y": 10,
+         "label": "x ≈ 3.32",
+         "color": "sun",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "equation",
+       "at": "full",
+       "left": "5(3)^t",
+       "right": "45",
+       "sign": "="
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Solve 5 times 3 to the t equals 45."
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "t",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "t = 2",
+        "hear": "t = 2"
+       },
+       {
+        "id": "no",
+        "t": "t = 9",
+        "hear": "t = 9"
+       }
+      ],
+      "right": "ok",
+      "hint": "Divide by 5 first.",
+      "not_yet": "Not quite yet. 9 is 3^t, not t. 3² = 9, so t = 2.",
+      "then": [
+       {
+        "op": "both",
+        "id": "y",
+        "text": "÷ 5"
+       },
+       {
+        "op": "step",
+        "id": "y",
+        "left": "3^t",
+        "right": "9"
+       },
+       {
+        "op": "both",
+        "id": "y",
+        "text": "3² = 9"
+       },
+       {
+        "op": "step",
+        "id": "y",
+        "left": "t",
+        "right": "2"
+       }
+      ],
+      "after": "t = 2!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Get the power alone, then take the log of both sides. The power comes down in front: x · log 2 = log 10!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "coordgrid",
+       "at": "full",
+       "big": true,
+       "xmin": -1,
+       "xmax": 5,
+       "ymin": -1,
+       "ymax": 12
+      },
+      {
+       "op": "graph",
+       "id": "f",
+       "rule": "2^x"
+      },
+      {
+       "op": "line",
+       "id": "f",
+       "m": 0,
+       "b": 10,
+       "color": "orange"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is x?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "x",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "log 10 ÷ log 2",
+        "hear": "log 10 ÷ log 2"
+       },
+       {
+        "id": "no",
+        "t": "10 ÷ 2",
+        "hear": "10 ÷ 2"
+       }
+      ],
+      "right": "ok",
+      "hint": "Take the log of both sides.",
+      "not_yet": "Not quite yet. 10 ÷ 2 = 5, and 2⁵ is 32. Logs give log 10 ÷ log 2 ≈ 3.32.",
+      "then": [
+       {
+        "op": "point",
+        "id": "f",
+        "x": 3.32,
+        "y": 10,
+        "label": "x ≈ 3.32",
+        "color": "sun"
+       }
+      ],
+      "after": [
+       {
+        "t": "Take the log of both sides!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "log 10 ÷ log 2, about 3.32."
+    }
+   ]
+  }
+ ]
+}

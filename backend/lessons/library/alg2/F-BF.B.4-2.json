@@ -1,0 +1,363 @@
+{
+ "id": "alg2-bf4-2",
+ "tag": "INVERSES · CHECK BOTH WAYS",
+ "title": "Both orders must give x",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "F-BF.B.4-2",
+  "name": "Verify inverses by composition",
+  "slip": "Checks only one direction"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Are they inverses?",
+  "problem": "Show that f(x) = 2x + 3 and g(x) = (x − 3)/2 are inverses.",
+  "kid_answer": "",
+  "answer": "f(g(x)) = x and g(f(x)) = x",
+  "open": true
+ },
+ "facts": [
+  "2 × 2 + 3 = 7",
+  "7 − 3 = 4",
+  "4 ÷ 2 = 2",
+  "3 + 5 = 8",
+  "8 − 5 = 3"
+ ],
+ "trick": "Inverses undo each other in both orders. Put g into f and f into g: both must come back to plain x.",
+ "end": "Both orders must give x!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two functions.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "f(x) = 2x + 3",
+          "g(x) = (x − 3)/2"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Two functions to test."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is checking one order enough?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "One order?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Undoing has to work both ways.",
+      "reply": {
+       "yes": [
+        "Check both.",
+        "Both orders must return x."
+       ],
+       "no": "Right! Both orders."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Put g into f: 2 times (x − 3)/2, plus 3. That's x.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "f(g(x)) = 2 · (x − 3)/2 + 3 = x"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      {
+       "t": "Put f into g: take away 3 from 2x + 3, then halve. That's x too.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "g(f(x)) = ((2x + 3) − 3)/2 = x",
+         "when": 0.5
+        }
+       ]
+      },
+      "Both orders give x, so they're inverses."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "f(x) = x + 5",
+        "g(x) = x − 5"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Are f(x) = x + 5 and g(x) = x − 5 inverses?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Inverses?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Add 5, then take 5 away.",
+      "not_yet": "Not quite yet. Adding 5 and taking 5 away undo each other in both orders. Inverses.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "f(g(x)) = x, g(f(x)) = x"
+       }
+      ],
+      "after": "Yes!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Inverses undo each other in both orders. Put g into f and f into g: both must come back to plain x!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "f(x) = 2x + 3",
+        "g(x) = (x − 3)/2"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How do you check inverses?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "To check, compose",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "in both orders",
+        "hear": "in both orders"
+       },
+       {
+        "id": "no",
+        "t": "in one order",
+        "hear": "in one order"
+       }
+      ],
+      "right": "ok",
+      "hint": "Must undoing work both ways?",
+      "not_yet": "Not quite yet. Check f(g(x)) and g(f(x)). Both must give x.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "f(g(x)) = 2 · (x − 3)/2 + 3 = x",
+         "g(f(x)) = ((2x + 3) − 3)/2 = x"
+        ],
+        "size": "big"
+       }
+      ],
+      "after": [
+       {
+        "t": "Both orders must give x!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Compose both ways. Both orders must give x."
+    }
+   ]
+  }
+ ]
+}

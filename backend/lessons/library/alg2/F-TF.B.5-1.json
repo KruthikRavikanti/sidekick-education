@@ -1,0 +1,390 @@
+{
+ "id": "alg2-tf5-1",
+ "tag": "TRIG · MODELING WAVES",
+ "title": "Period is time for one turn",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "F-TF.B.5-1",
+  "name": "Choose amplitude, frequency, and midline from context",
+  "slip": "Mixes up period and frequency"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Ferris wheel",
+  "problem": "A Ferris wheel has radius 20 m, its center is 25 m high, and it turns once every 60 seconds. Give the amplitude, midline, and period.",
+  "kid_answer": "",
+  "answer": "Amplitude 20, midline 25, period 60",
+  "open": true
+ },
+ "facts": [
+  "25 − 20 = 5",
+  "25 + 20 = 45",
+  "1 ÷ 60 = 1/60"
+ ],
+ "trick": "Amplitude is how far above and below the middle you go: the radius. The midline is the center height. The period is the time for one full turn.",
+ "end": "Period is time for one turn!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a Ferris wheel ride.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "coordgrid",
+         "at": "full",
+         "big": true,
+         "xmin": 0,
+         "xmax": 60,
+         "ymin": 0,
+         "ymax": 50,
+         "step": 10
+        },
+        {
+         "op": "graph",
+         "id": "p",
+         "rule": "25-20*cos(2*pi*x/60)"
+        }
+       ]
+      },
+      "A rider's height on a Ferris wheel over 60 seconds."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the period 1/60?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "1/60?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "How long does one full turn take?",
+      "reply": {
+       "yes": [
+        "That's the frequency.",
+        "1/60 turns per second is the frequency. The period is 60 seconds."
+       ],
+       "no": "Right! It's a time."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The center is 25 meters up. That's the midline.",
+       "do": [
+        {
+         "op": "line",
+         "id": "p",
+         "m": 0,
+         "b": 25,
+         "color": "orange",
+         "dashed": true,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "The rider goes 20 above and 20 below it: amplitude 20.",
+       "do": [
+        {
+         "op": "segment",
+         "id": "p",
+         "from": [
+          30,
+          25
+         ],
+         "to": [
+          30,
+          45
+         ],
+         "color": "lime",
+         "label": "20",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "One full turn takes 60 seconds: the period.",
+       "do": [
+        {
+         "op": "segment",
+         "id": "p",
+         "from": [
+          0,
+          5
+         ],
+         "to": [
+          60,
+          5
+         ],
+         "color": "sun",
+         "label": "60",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Starting at the bottom, which rule gives the height?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "h(t)",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "25 − 20 cos(2πt/60)",
+        "hear": "25 − 20 cos(2πt/60)"
+       },
+       {
+        "id": "no",
+        "t": "25 + 20 cos(2πt/60)",
+        "hear": "25 + 20 cos(2πt/60)"
+       }
+      ],
+      "right": "ok",
+      "hint": "At t = 0 the rider is at 5.",
+      "not_yet": "Not quite yet. At t = 0 that gives 45, the top. The minus sign starts at the bottom: 5.",
+      "then": [
+       {
+        "op": "point",
+        "id": "p",
+        "x": 0,
+        "y": 5,
+        "label": "(0, 5)",
+        "color": "sun"
+       }
+      ],
+      "after": "That one!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Amplitude is how far above and below the middle you go: the radius. The midline is the center height. The period is the time for one full turn!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "coordgrid",
+       "at": "full",
+       "big": true,
+       "xmin": 0,
+       "xmax": 60,
+       "ymin": 0,
+       "ymax": 50,
+       "step": 10
+      },
+      {
+       "op": "graph",
+       "id": "f",
+       "rule": "25-20*cos(2*pi*x/60)"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What are the amplitude, midline and period?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Amplitude, midline, period",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "20, 25, 60",
+        "hear": "20, 25, 60"
+       },
+       {
+        "id": "no",
+        "t": "25, 20, 1/60",
+        "hear": "25, 20, 1/60"
+       }
+      ],
+      "right": "ok",
+      "hint": "Amplitude is the radius.",
+      "not_yet": "Not quite yet. The radius 20 is the amplitude, the center 25 is the midline, and one turn takes 60.",
+      "then": [
+       {
+        "op": "line",
+        "id": "f",
+        "m": 0,
+        "b": 25,
+        "color": "orange",
+        "dashed": true
+       },
+       {
+        "op": "segment",
+        "id": "f",
+        "from": [
+         30,
+         25
+        ],
+        "to": [
+         30,
+         45
+        ],
+        "color": "lime",
+        "label": "20"
+       }
+      ],
+      "after": [
+       {
+        "t": "Period is time for one turn!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "20, 25 and 60."
+    }
+   ]
+  }
+ ]
+}

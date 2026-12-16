@@ -1,0 +1,357 @@
+{
+ "id": "alg2-tf8-1",
+ "tag": "TRIG · THE BIG IDENTITY",
+ "title": "The radius is always 1",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "F-TF.C.8-1",
+  "name": "Prove sin² + cos² = 1",
+  "slip": "Reads sin²x as sin(x²)"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Why is it 1?",
+  "problem": "Why is sin²(x) + cos²(x) = 1?",
+  "kid_answer": "",
+  "answer": "On the unit circle the point is (cos x, sin x) at distance 1 from the origin, so by the Pythagorean Theorem the squares add to 1",
+  "open": true
+ },
+ "facts": [
+  "1 × 1 = 1",
+  "0.6 × 0.6 = 0.36",
+  "0.8 × 0.8 = 0.64",
+  "0.36 + 0.64 = 1"
+ ],
+ "trick": "The point (cos x, sin x) sits on a circle of radius 1. Its across and up sides make a right triangle with hypotenuse 1, so Pythagoras gives cos² + sin² = 1.",
+ "end": "The radius is always 1!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the unit circle.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "unitcircle",
+         "at": "full",
+         "deg": 60,
+         "triangle": true,
+         "coords": true
+        }
+       ]
+      },
+      "The unit circle with its triangle at 60 degrees."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the longest side of this triangle always 1?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Always 1?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "It's the radius.",
+      "reply": {
+       "no": [
+        "It's the radius.",
+        "The slanted side is the radius of the unit circle: 1."
+       ],
+       "yes": "Right! It's the radius."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "The across side is cos x and the up side is sin x.",
+      {
+       "t": "The slanted side is the radius: 1. Pythagoras says the squares add up.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "(cos x)² + (sin x)² = 1²"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      {
+       "t": "So cos squared plus sin squared is 1, for every angle.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "cos²x + sin²x = 1",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "sin²(x)  or  sin(x²) ?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Is sin squared of x the same as sine of x squared?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Which gets squared: the sine, or the x?",
+      "not_yet": "Not quite yet. sin²x squares the sine: (sin x)². sin(x²) squares x first.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "sin²x = (sin x)²"
+       }
+      ],
+      "after": "No!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The point (cos x, sin x) sits on a circle of radius 1. Its across and up sides make a right triangle with hypotenuse 1, so Pythagoras gives cos² + sin² = 1!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "unitcircle",
+       "at": "full",
+       "deg": 60,
+       "triangle": true,
+       "coords": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Why does it equal 1?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Because",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "the radius is 1",
+        "hear": "the radius is 1"
+       },
+       {
+        "id": "no",
+        "t": "sin equals cos",
+        "hear": "sin equals cos"
+       }
+      ],
+      "right": "ok",
+      "hint": "Use Pythagoras on the triangle.",
+      "not_yet": "Not quite yet. sin and cos usually differ. The slanted side is always 1, so the squares add to 1.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "(cos x)² + (sin x)² = 1²",
+         "cos²x + sin²x = 1"
+        ],
+        "size": "big"
+       }
+      ],
+      "after": [
+       {
+        "t": "The radius is always 1!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "The radius is always 1."
+    }
+   ]
+  }
+ ]
+}

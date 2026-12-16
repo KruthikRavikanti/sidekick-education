@@ -1,0 +1,336 @@
+{
+ "id": "alg2-tf2-2",
+ "tag": "TRIG · SIGNS",
+ "title": "Follow the signs of x and y",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "F-TF.A.2-2",
+  "name": "Find signs of trig values by quadrant",
+  "slip": "Says cos 120° is positive"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Plus or minus?",
+  "problem": "In which quadrants is sine positive? Is cos 120° positive or negative?",
+  "kid_answer": "",
+  "answer": "Quadrants I and II; negative",
+  "open": true
+ },
+ "facts": [
+  "180 − 120 = 60",
+  "360 − 300 = 60",
+  "120 − 90 = 30"
+ ],
+ "trick": "Sine is the y, so it's positive wherever the point is above the x-axis: quadrants I and II. Cosine is the x, positive on the right: I and IV.",
+ "end": "Follow the signs of x and y!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are the quadrants.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "quadrants",
+         "at": "full"
+        },
+        {
+         "op": "signs",
+         "id": "p"
+        }
+       ]
+      },
+      "The four quadrants with the signs of x and y."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is cos 120° positive?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Positive?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Where is 120° on the circle?",
+      "reply": {
+       "yes": [
+        "It's on the left.",
+        "120° is in quadrant II, where x is negative."
+       ],
+       "no": "Right! It's on the left."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Sine is the y. It's positive above the x-axis: quadrants I and II.",
+       "do": [
+        {
+         "op": "trig",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "120 degrees lands in quadrant II, left of the y-axis.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "unitcircle",
+         "at": "full",
+         "deg": 120,
+         "coords": true
+        }
+       ]
+      },
+      "There x is negative, so cos 120° is negative."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "unitcircle",
+       "at": "full",
+       "deg": 300,
+       "coords": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Is sin 300° positive or negative?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "sin 300°",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "negative",
+        "hear": "negative"
+       },
+       {
+        "id": "no",
+        "t": "positive",
+        "hear": "positive"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is the point above or below the x-axis?",
+      "not_yet": "Not quite yet. 300° is in quadrant IV, below the x-axis, so sin is negative.",
+      "then": [],
+      "after": "Negative!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Sine is the y, so it's positive wherever the point is above the x-axis: quadrants I and II. Cosine is the x, positive on the right: I and IV!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "quadrants",
+       "at": "full"
+      },
+      {
+       "op": "signs",
+       "id": "f"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Is cos 120° positive or negative?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "cos 120°",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "negative",
+        "hear": "negative"
+       },
+       {
+        "id": "no",
+        "t": "positive",
+        "hear": "positive"
+       }
+      ],
+      "right": "ok",
+      "hint": "Cos is x. Where is 120°?",
+      "not_yet": "Not quite yet. 120° is in quadrant II, where x is negative.",
+      "then": [
+       {
+        "op": "trig",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Follow the signs of x and y!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Negative. Follow the signs of x and y."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,371 @@
+{
+ "id": "alg2-bf4-1",
+ "tag": "INVERSES · UNDO IT",
+ "title": "Undo the steps in reverse",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "F-BF.B.4-1",
+  "name": "Solve f(x) = c to find an inverse",
+  "slip": "Thinks the inverse is 1 over f"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Undo it",
+  "problem": "Find the inverse of f(x) = 2x + 3.",
+  "kid_answer": "",
+  "answer": "f⁻¹(x) = (x − 3)/2",
+  "open": true
+ },
+ "facts": [
+  "2 × 2 + 3 = 7",
+  "7 − 3 = 4",
+  "4 ÷ 2 = 2",
+  "2 × 2 × 2 = 8"
+ ],
+ "trick": "An inverse undoes f: it takes outputs back to inputs. f doubles then adds 3, so the inverse takes away 3 then halves. It's not 1 over f.",
+ "end": "Undo the steps in reverse!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a machine.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "machine",
+         "at": "full",
+         "rule": "× 2, then + 3",
+         "rows": []
+        }
+       ]
+      },
+      "A machine that doubles, then adds 3."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the inverse 1 over 2x + 3?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "1 over f?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "An inverse undoes the steps.",
+      "reply": {
+       "yes": [
+        "That's a flip, not an undo.",
+        "The inverse takes 7 back to 2. 1 over f doesn't."
+       ],
+       "no": "Right! It undoes f."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "f sends 2 to 7: double, then add 3.",
+       "do": [
+        {
+         "op": "feed",
+         "id": "p",
+         "input": "2",
+         "out": "7",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "To undo it, go backwards: take away 3, then halve.",
+       "do": [
+        {
+         "op": "rule",
+         "id": "p",
+         "text": "− 3, then ÷ 2",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "So the inverse is (x − 3) ÷ 2. It sends 7 back to 2.",
+       "do": [
+        {
+         "op": "feed",
+         "id": "p",
+         "input": "7",
+         "out": "2",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "machine",
+       "at": "full",
+       "rule": "cube it",
+       "rows": []
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What undoes cubing a number?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Inverse",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "cube root",
+        "hear": "cube root"
+       },
+       {
+        "id": "no",
+        "t": "1 over x³",
+        "hear": "1 over x³"
+       }
+      ],
+      "right": "ok",
+      "hint": "What takes 8 back to 2?",
+      "not_yet": "Not quite yet. 1 over x³ doesn't take 8 back to 2. The cube root does.",
+      "then": [
+       {
+        "op": "feed",
+        "id": "y",
+        "input": "2",
+        "out": "8"
+       },
+       {
+        "op": "rule",
+        "id": "y",
+        "text": "cube root"
+       },
+       {
+        "op": "feed",
+        "id": "y",
+        "input": "8",
+        "out": "2"
+       }
+      ],
+      "after": "Cube root!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "An inverse undoes f: it takes outputs back to inputs. f doubles then adds 3, so the inverse takes away 3 then halves. It's not 1 over f!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "machine",
+       "at": "full",
+       "rule": "× 2, then + 3",
+       "rows": []
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the inverse?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "f⁻¹(x)",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "(x − 3)/2",
+        "hear": "(x − 3)/2"
+       },
+       {
+        "id": "no",
+        "t": "1/(2x + 3)",
+        "hear": "1/(2x + 3)"
+       }
+      ],
+      "right": "ok",
+      "hint": "Undo the steps in reverse.",
+      "not_yet": "Not quite yet. 1/(2x + 3) is a flip, not an undo. Take away 3, then halve: (x − 3)/2.",
+      "then": [
+       {
+        "op": "feed",
+        "id": "f",
+        "input": "2",
+        "out": "7"
+       },
+       {
+        "op": "rule",
+        "id": "f",
+        "text": "− 3, then ÷ 2"
+       },
+       {
+        "op": "feed",
+        "id": "f",
+        "input": "7",
+        "out": "2"
+       }
+      ],
+      "after": [
+       {
+        "t": "Undo the steps in reverse!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "(x − 3)/2. Undo the steps in reverse."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,344 @@
+{
+ "id": "alg2-tf1-1",
+ "tag": "TRIG · RADIANS",
+ "title": "Radians count radii",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "F-TF.A.1-1",
+  "name": "Know a radian as arc length over radius",
+  "slip": "Thinks radians and degrees are the same number"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Arc and radius",
+  "problem": "On a circle of radius 5, an arc is 10 long. What is the angle in radians?",
+  "kid_answer": "",
+  "answer": "2",
+  "open": true
+ },
+ "facts": [
+  "10 ÷ 5 = 2",
+  "2 × 3.14 = 6.28"
+ ],
+ "trick": "A radian is the angle whose arc is one radius long. So radians = arc ÷ radius. It's a different unit from degrees.",
+ "end": "Radians count radii!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a circle.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "radians",
+         "at": "full",
+         "deg": 90
+        }
+       ]
+      },
+      "A circle with a quarter turn marked."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is 2 radians the same as 2 degrees?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "A radian is a much bigger angle.",
+      "reply": {
+       "yes": [
+        "Different units.",
+        "One radian is a much bigger angle than one degree."
+       ],
+       "no": "Right! Different units."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Lay one radius along the edge. That arc makes 1 radian.",
+       "do": [
+        {
+         "op": "one",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      "An arc 10 long is 2 radii long, since the radius is 5.",
+      {
+       "t": "So the angle is 10 divided by 5: 2 radians.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "radians = arc ÷ radius",
+          "10 ÷ 5 = 2"
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "radians",
+       "at": "full",
+       "deg": 360
+      }
+     ]
+    },
+    {
+     "say": "Your turn! On a unit circle, how long is the arc for a full turn?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Full turn",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "2π",
+        "hear": "2π"
+       },
+       {
+        "id": "no",
+        "t": "360",
+        "hear": "360"
+       }
+      ],
+      "right": "ok",
+      "hint": "How many radii go around a circle?",
+      "not_yet": "Not quite yet. 360 is degrees. The edge of a unit circle is 2π long.",
+      "then": [
+       {
+        "op": "arc",
+        "id": "y"
+       }
+      ],
+      "after": "2π!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A radian is the angle whose arc is one radius long. So radians = arc ÷ radius. It's a different unit from degrees!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "radians",
+       "at": "full",
+       "deg": 90
+      },
+      {
+       "op": "one",
+       "id": "f"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the angle?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Radians",
+      "right": 2,
+      "proof": "10 ÷ 5 = 2",
+      "tiles": [
+       2,
+       50,
+       15
+      ],
+      "slip": 50,
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "10 ÷ 5 = 2"
+        ],
+        "size": "big"
+       }
+      ],
+      "hint": "Arc divided by radius.",
+      "not_yet": "Not quite yet. 50 multiplies. Radians are arc ÷ radius: 10 ÷ 5 = 2.",
+      "after": [
+       {
+        "t": "Radians count radii!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "2 radians. Radians count radii."
+    }
+   ]
+  }
+ ]
+}

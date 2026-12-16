@@ -844,3 +844,12 @@
 - `coordgrid` `graph` takes products like "(x-1)(x+2)(x-4)" and "sqrt(x+2)". Keep the grid near square (about 9 by 10 units) or it draws tall and thin, and keep dot labels to one short word when two dots sit close.
 - `diffsquares` now brackets a compound label in its working, so "a + b" and "a − b" give (a + b − (a − b)), not a + b − a − b.
 - Geometric series use the double-and-subtract board; the savings problem names a, r and n before the formula. A fact must use plain digits ("21.384 × 100 = 2138.4"), not a comma inside a decimal product.
+
+## Algebra 2, part 2: inverses, logarithms and trig functions (F-BF, F-LE, F-TF)
+
+- Inverses: `machine` runs forward and then with the undo rule; `mapping` arrows run backwards for f⁻¹; the graph of f and f⁻¹ with a dashed y = x shows the flip.
+- "sqrt(x)^4" draws x² for x ≥ 0 only (the root breaks the line for negative x), which shows a restricted domain.
+- `logform` carries log questions (hide the value, then show both forms); `radians` lays one radius along the edge; `unitcircle` and `quadrants` carry cos-is-x, sin-is-y and the signs.
+- A Ferris wheel is graphed on `coordgrid` with step 10 and the rule "25-20*cos(2*pi*x/60)"; `wave` only goes to amplitude 4 and midline 3.
+- `quadrants` points must stay within −6 to 6.
+- A choice card is cleaner than a number turn when the honest proof doesn't end in the answer (3² = 9 so t = 2).

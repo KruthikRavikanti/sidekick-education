@@ -1,0 +1,322 @@
+{
+ "id": "alg2-tf1-2",
+ "tag": "TRIG · CONVERTING",
+ "title": "180° is π",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "F-TF.A.1-2",
+  "name": "Convert radians and degrees",
+  "slip": "Multiplies by the wrong fraction"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Convert it",
+  "problem": "Convert 180 degrees to radians. Convert π/3 radians to degrees.",
+  "kid_answer": "",
+  "answer": "π; 60 degrees",
+  "open": true
+ },
+ "facts": [
+  "180 ÷ 3 = 60",
+  "180 ÷ 4 = 45",
+  "45 ÷ 180 = 0.25"
+ ],
+ "trick": "Half a turn is 180° and also π radians. Use that pair: to go to radians multiply by π/180, to go to degrees multiply by 180/π.",
+ "end": "180° is π!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a half turn.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "radians",
+         "at": "full",
+         "deg": 180
+        }
+       ]
+      },
+      "A half turn: 180 degrees."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is a half turn π radians?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "π radians?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "A full turn is 2π.",
+      "reply": {
+       "no": [
+        "It is!",
+        "A full turn is 2π, so half is π."
+       ],
+       "yes": "Right! 180° is π."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "A half turn is 180 degrees, which is π radians.",
+       "do": [
+        {
+         "op": "arc",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "π/3 is a third of that: 180 divided by 3 is 60 degrees.",
+       "do": [
+        {
+         "op": "turn",
+         "id": "p",
+         "deg": 60,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "radians",
+       "at": "full",
+       "deg": 45
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Convert 45 degrees to radians."
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "45°",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "π/4",
+        "hear": "π/4"
+       },
+       {
+        "id": "no",
+        "t": "π/3",
+        "hear": "π/3"
+       }
+      ],
+      "right": "ok",
+      "hint": "45 is what part of 180?",
+      "not_yet": "Not quite yet. 45 is a quarter of 180, so it's π/4.",
+      "then": [
+       {
+        "op": "arc",
+        "id": "y"
+       }
+      ],
+      "after": "π/4!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Half a turn is 180° and also π radians. Use that pair: to go to radians multiply by π/180, to go to degrees multiply by 180/π!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "radians",
+       "at": "full",
+       "deg": 180
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is π/3 in degrees?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Degrees",
+      "right": 60,
+      "proof": "180 ÷ 3 = 60",
+      "tiles": [
+       60,
+       30,
+       540
+      ],
+      "slip": 540,
+      "then": [
+       {
+        "op": "turn",
+        "id": "f",
+        "deg": 60
+       }
+      ],
+      "hint": "π is 180°. Take a third.",
+      "not_yet": "Not quite yet. 540 multiplies by 3. π/3 is a third of 180: 60.",
+      "after": [
+       {
+        "t": "180° is π!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "60°. 180° is π."
+    }
+   ]
+  }
+ ]
+}

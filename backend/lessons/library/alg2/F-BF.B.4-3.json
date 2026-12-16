@@ -1,0 +1,397 @@
+{
+ "id": "alg2-bf4-3",
+ "tag": "INVERSES · READING VALUES",
+ "title": "Swap input and output",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "F-BF.B.4-3",
+  "name": "Read inverse values from graphs and tables",
+  "slip": "Gives back the same number"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Turn it around",
+  "problem": "f(2) = 7. What is f⁻¹(7)?",
+  "kid_answer": "",
+  "answer": "2",
+  "open": true
+ },
+ "facts": [
+  "2 × 2 + 3 = 7",
+  "7 − 3 = 4",
+  "4 ÷ 2 = 2"
+ ],
+ "trick": "An inverse swaps inputs and outputs. If f takes 2 to 7, then f⁻¹ takes 7 back to 2. On a graph, it's a flip over the line y = x.",
+ "end": "Swap input and output!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's what f does.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "mapping",
+         "at": "full",
+         "left": [
+          "2",
+          "4"
+         ],
+         "right": [
+          "7",
+          "10"
+         ],
+         "pairs": [
+          [
+           "2",
+           "7"
+          ],
+          [
+           "4",
+           "10"
+          ]
+         ],
+         "names": [
+          "x",
+          "f(x)"
+         ]
+        }
+       ]
+      },
+      "f sends 2 to 7 and 4 to 10."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is f⁻¹(7) equal to 7?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Is it 7?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "f⁻¹ goes from outputs back to inputs.",
+      "reply": {
+       "yes": [
+        "Go backwards.",
+        "7 is the output of f. f⁻¹ takes it back to the input."
+       ],
+       "no": "Right! Go backwards."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "f sends 2 to 7.",
+       "do": [
+        {
+         "op": "color",
+         "id": "p",
+         "from": "2",
+         "style": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      "f⁻¹ runs the arrow backwards: 7 goes back to 2.",
+      {
+       "t": "On a graph, f and f⁻¹ are flips of each other over y = x.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "coordgrid",
+         "at": "full",
+         "big": true,
+         "xmin": -2,
+         "xmax": 8,
+         "ymin": -2,
+         "ymax": 8
+        },
+        {
+         "op": "line",
+         "id": "w",
+         "m": 2,
+         "b": 3,
+         "color": "sun"
+        },
+        {
+         "op": "line",
+         "id": "w",
+         "m": 0.5,
+         "b": -1.5,
+         "color": "orange"
+        },
+        {
+         "op": "line",
+         "id": "w",
+         "m": 1,
+         "b": 0,
+         "color": "cream",
+         "dashed": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "table",
+       "at": "full",
+       "head": [
+        "x",
+        "4"
+       ],
+       "rows": [
+        [
+         "f(x)",
+         "10"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! The table shows f(4) = 10. What is f⁻¹(10)?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "f⁻¹(10)",
+      "right": 4,
+      "proof": "10 − 6 = 4",
+      "tiles": [
+       4,
+       10,
+       6
+      ],
+      "slip": 10,
+      "then": [],
+      "hint": "Swap input and output.",
+      "not_yet": "Not quite yet. 10 is the output. f⁻¹ takes it back to 4.",
+      "after": "4!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "An inverse swaps inputs and outputs. If f takes 2 to 7, then f⁻¹ takes 7 back to 2. On a graph, it's a flip over the line y = x!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "mapping",
+       "at": "full",
+       "left": [
+        "2",
+        "4"
+       ],
+       "right": [
+        "7",
+        "10"
+       ],
+       "pairs": [
+        [
+         "2",
+         "7"
+        ],
+        [
+         "4",
+         "10"
+        ]
+       ],
+       "names": [
+        "x",
+        "f(x)"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is f⁻¹(7)?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "f⁻¹(7)",
+      "right": 2,
+      "proof": "7 − 5 = 2",
+      "tiles": [
+       2,
+       7,
+       5
+      ],
+      "slip": 7,
+      "then": [
+       {
+        "op": "color",
+        "id": "f",
+        "from": "2",
+        "style": "sun"
+       }
+      ],
+      "hint": "Run the arrow backwards.",
+      "not_yet": "Not quite yet. 7 is the output. f⁻¹(7) is the input that made it: 2.",
+      "after": [
+       {
+        "t": "Swap input and output!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "2. Swap input and output."
+    }
+   ]
+  }
+ ]
+}

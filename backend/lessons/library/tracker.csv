@@ -1396,20 +1396,20 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 1395,A-REI.D.11-2,Algebra 2,Math,Reasoning with Equations & Inequalities,Solve f(x) = g(x) with graphs and tables,Find approximate solutions with technology or tables,done,alg2/A-REI.D.11-2.json,pass,pass,2026-12-15 21:25,"alg2 part 1: polynomials, equations, series"
 1396,A-SSE.B.4-1,Algebra 2,Math,Seeing Structure in Expressions,Finite geometric series,Derive the sum formula for a finite geometric series,done,alg2/A-SSE.B.4-1.json,pass,pass,2026-12-15 21:24,"alg2 part 1: polynomials, equations, series"
 1397,A-SSE.B.4-2,Algebra 2,Math,Seeing Structure in Expressions,Finite geometric series,Use the formula to solve problems (mortgage payments),done,alg2/A-SSE.B.4-2.json,pass,pass,2026-12-15 21:25,"alg2 part 1: polynomials, equations, series"
-1398,F-BF.B.4-1,Algebra 2,Math,Building Functions,Inverse functions,Solve f(x) = c to find an inverse,todo,alg2/F-BF.B.4-1.json,,,,
-1399,F-BF.B.4-2,Algebra 2,Math,Building Functions,Inverse functions,Verify inverses by composition,todo,alg2/F-BF.B.4-2.json,,,,
-1400,F-BF.B.4-3,Algebra 2,Math,Building Functions,Inverse functions,Read inverse values from graphs and tables,todo,alg2/F-BF.B.4-3.json,,,,
-1401,F-BF.B.4-4,Algebra 2,Math,Building Functions,Inverse functions,Restrict a domain to make a function invertible,todo,alg2/F-BF.B.4-4.json,,,,
-1402,F-BF.B.5-1,Algebra 2,Math,Building Functions,Exponents and logarithms as inverses,Use the inverse relationship to solve problems,todo,alg2/F-BF.B.5-1.json,,,,
-1403,F-LE.A.4-1,Algebra 2,Math,"Linear, Quadratic & Exponential Models",Solve exponentials with logarithms,Express solutions of ab^(ct) = d as logarithms,todo,alg2/F-LE.A.4-1.json,,,,
-1404,F-LE.A.4-2,Algebra 2,Math,"Linear, Quadratic & Exponential Models",Solve exponentials with logarithms,Evaluate logs with technology,todo,alg2/F-LE.A.4-2.json,,,,
-1405,F-TF.A.1-1,Algebra 2,Math,Trigonometric Functions,Radian measure,Know a radian as arc length over radius,todo,alg2/F-TF.A.1-1.json,,,,
-1406,F-TF.A.1-2,Algebra 2,Math,Trigonometric Functions,Radian measure,Convert radians and degrees,todo,alg2/F-TF.A.1-2.json,,,,
-1407,F-TF.A.2-1,Algebra 2,Math,Trigonometric Functions,Unit circle and trig of all angles,Use the unit circle to define sine and cosine for any angle,todo,alg2/F-TF.A.2-1.json,,,,
-1408,F-TF.A.2-2,Algebra 2,Math,Trigonometric Functions,Unit circle and trig of all angles,Find signs of trig values by quadrant,todo,alg2/F-TF.A.2-2.json,,,,
-1409,F-TF.B.5-1,Algebra 2,Math,Trigonometric Functions,Model periodic phenomena,"Choose amplitude, frequency, and midline from context",todo,alg2/F-TF.B.5-1.json,,,,
-1410,F-TF.C.8-1,Algebra 2,Math,Trigonometric Functions,Pythagorean identity,Prove sin^2 + cos^2 = 1,todo,alg2/F-TF.C.8-1.json,,,,
-1411,F-TF.C.8-2,Algebra 2,Math,Trigonometric Functions,Pythagorean identity,Find one trig value from another and the quadrant,todo,alg2/F-TF.C.8-2.json,,,,
+1398,F-BF.B.4-1,Algebra 2,Math,Building Functions,Inverse functions,Solve f(x) = c to find an inverse,done,alg2/F-BF.B.4-1.json,pass,pass,2026-12-15 21:30,"alg2 part 2: inverses, logs, trig"
+1399,F-BF.B.4-2,Algebra 2,Math,Building Functions,Inverse functions,Verify inverses by composition,done,alg2/F-BF.B.4-2.json,pass,pass,2026-12-15 21:30,"alg2 part 2: inverses, logs, trig"
+1400,F-BF.B.4-3,Algebra 2,Math,Building Functions,Inverse functions,Read inverse values from graphs and tables,done,alg2/F-BF.B.4-3.json,pass,pass,2026-12-15 21:31,"alg2 part 2: inverses, logs, trig"
+1401,F-BF.B.4-4,Algebra 2,Math,Building Functions,Inverse functions,Restrict a domain to make a function invertible,done,alg2/F-BF.B.4-4.json,pass,pass,2026-12-15 21:31,"alg2 part 2: inverses, logs, trig"
+1402,F-BF.B.5-1,Algebra 2,Math,Building Functions,Exponents and logarithms as inverses,Use the inverse relationship to solve problems,done,alg2/F-BF.B.5-1.json,pass,pass,2026-12-15 21:33,"alg2 part 2: inverses, logs, trig"
+1403,F-LE.A.4-1,Algebra 2,Math,"Linear, Quadratic & Exponential Models",Solve exponentials with logarithms,Express solutions of ab^(ct) = d as logarithms,done,alg2/F-LE.A.4-1.json,pass,pass,2026-12-15 21:35,"alg2 part 2: inverses, logs, trig"
+1404,F-LE.A.4-2,Algebra 2,Math,"Linear, Quadratic & Exponential Models",Solve exponentials with logarithms,Evaluate logs with technology,done,alg2/F-LE.A.4-2.json,pass,pass,2026-12-15 21:34,"alg2 part 2: inverses, logs, trig"
+1405,F-TF.A.1-1,Algebra 2,Math,Trigonometric Functions,Radian measure,Know a radian as arc length over radius,done,alg2/F-TF.A.1-1.json,pass,pass,2026-12-15 21:34,"alg2 part 2: inverses, logs, trig"
+1406,F-TF.A.1-2,Algebra 2,Math,Trigonometric Functions,Radian measure,Convert radians and degrees,done,alg2/F-TF.A.1-2.json,pass,pass,2026-12-15 21:31,"alg2 part 2: inverses, logs, trig"
+1407,F-TF.A.2-1,Algebra 2,Math,Trigonometric Functions,Unit circle and trig of all angles,Use the unit circle to define sine and cosine for any angle,done,alg2/F-TF.A.2-1.json,pass,pass,2026-12-15 21:32,"alg2 part 2: inverses, logs, trig"
+1408,F-TF.A.2-2,Algebra 2,Math,Trigonometric Functions,Unit circle and trig of all angles,Find signs of trig values by quadrant,done,alg2/F-TF.A.2-2.json,pass,pass,2026-12-15 21:32,"alg2 part 2: inverses, logs, trig"
+1409,F-TF.B.5-1,Algebra 2,Math,Trigonometric Functions,Model periodic phenomena,"Choose amplitude, frequency, and midline from context",done,alg2/F-TF.B.5-1.json,pass,pass,2026-12-15 21:32,"alg2 part 2: inverses, logs, trig"
+1410,F-TF.C.8-1,Algebra 2,Math,Trigonometric Functions,Pythagorean identity,Prove sin^2 + cos^2 = 1,done,alg2/F-TF.C.8-1.json,pass,pass,2026-12-15 21:33,"alg2 part 2: inverses, logs, trig"
+1411,F-TF.C.8-2,Algebra 2,Math,Trigonometric Functions,Pythagorean identity,Find one trig value from another and the quadrant,done,alg2/F-TF.C.8-2.json,pass,pass,2026-12-15 21:33,"alg2 part 2: inverses, logs, trig"
 1412,N-CN.A.1-1,Algebra 2,Math,Complex Numbers,Complex numbers a + bi,Know i^2 = -1,todo,alg2/N-CN.A.1-1.json,,,,
 1413,N-CN.A.1-2,Algebra 2,Math,Complex Numbers,Complex numbers a + bi,Write complex numbers as a + bi,todo,alg2/N-CN.A.1-2.json,,,,
 1414,N-CN.A.2-1,Algebra 2,Math,Complex Numbers,Operate with complex numbers,Add and subtract complex numbers,todo,alg2/N-CN.A.2-1.json,,,,

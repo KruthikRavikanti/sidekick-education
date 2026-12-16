@@ -1,0 +1,319 @@
+{
+ "id": "alg2-tf2-1",
+ "tag": "TRIG · THE UNIT CIRCLE",
+ "title": "Cos is x, sin is y",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "F-TF.A.2-1",
+  "name": "Use the unit circle to define sine and cosine for any angle",
+  "slip": "Thinks you need a triangle"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Any angle",
+  "problem": "On the unit circle the point at 90 degrees is (0, 1). What are cos 90° and sin 90°?",
+  "kid_answer": "",
+  "answer": "0 and 1",
+  "open": true
+ },
+ "facts": [
+  "0 + 1 = 1",
+  "0 − 1 = −1"
+ ],
+ "trick": "Walk around a circle of radius 1. At any angle, the point is (cos, sin): cos is the x and sin is the y. No triangle needed.",
+ "end": "Cos is x, sin is y!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the unit circle.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "unitcircle",
+         "at": "full",
+         "deg": 30,
+         "triangle": true,
+         "coords": true
+        }
+       ]
+      },
+      "The unit circle at 30 degrees."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Do you need a triangle to find sin 90°?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Need one?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Read the point on the circle.",
+      "reply": {
+       "yes": [
+        "Just read the point.",
+        "On the unit circle, sin is the y of the point. No triangle needed."
+       ],
+       "no": "Right! Read the point."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "At any angle, the point is cos across and sin up.",
+      {
+       "t": "At 90 degrees the point is straight up: (0, 1).",
+       "do": [
+        {
+         "op": "set",
+         "id": "p",
+         "deg": 90,
+         "when": 0.5
+        }
+       ]
+      },
+      "So cos 90° is 0 and sin 90° is 1."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "unitcircle",
+       "at": "full",
+       "deg": 180,
+       "coords": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What are cos 180° and sin 180°?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "cos, sin",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "−1 and 0",
+        "hear": "−1 and 0"
+       },
+       {
+        "id": "no",
+        "t": "0 and −1",
+        "hear": "0 and −1"
+       }
+      ],
+      "right": "ok",
+      "hint": "The point is (−1, 0).",
+      "not_yet": "Not quite yet. The point is (−1, 0): cos is the x, −1, and sin is the y, 0.",
+      "then": [],
+      "after": "−1 and 0!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Walk around a circle of radius 1. At any angle, the point is (cos, sin): cos is the x and sin is the y. No triangle needed!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "unitcircle",
+       "at": "full",
+       "deg": 30,
+       "triangle": true,
+       "coords": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What are cos 90° and sin 90°?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "cos 90°, sin 90°",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "0 and 1",
+        "hear": "0 and 1"
+       },
+       {
+        "id": "no",
+        "t": "1 and 0",
+        "hear": "1 and 0"
+       }
+      ],
+      "right": "ok",
+      "hint": "cos is x, sin is y.",
+      "not_yet": "Not quite yet. The point is (0, 1). cos is the x: 0. sin is the y: 1.",
+      "then": [
+       {
+        "op": "set",
+        "id": "f",
+        "deg": 90
+       }
+      ],
+      "after": [
+       {
+        "t": "Cos is x, sin is y!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "0 and 1. Cos is x, sin is y."
+    }
+   ]
+  }
+ ]
+}

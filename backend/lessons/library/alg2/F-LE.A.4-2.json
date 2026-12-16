@@ -1,0 +1,362 @@
+{
+ "id": "alg2-le4-2",
+ "tag": "LOGARITHMS · LOG AND LN",
+ "title": "log is base 10, ln is base e",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "F-LE.A.4-2",
+  "name": "Evaluate logs with technology",
+  "slip": "Mixes up log and ln"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Two log keys",
+  "problem": "Use a calculator: log(1000) = ? and ln(e²) = ?",
+  "kid_answer": "",
+  "answer": "3 and 2",
+  "open": true
+ },
+ "facts": [
+  "10 × 10 × 10 = 1,000",
+  "1 ÷ 100 = 0.01",
+  "0 − 2 = −2",
+  "2 + 0.7 = 2.7",
+  "2 − 1 = 1"
+ ],
+ "trick": "The log key is base 10: what power of 10? The ln key is base e: what power of e? Pick the key that matches the base.",
+ "end": "log is base 10, ln is base e!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a power of 10.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "logform",
+         "at": "full",
+         "base": 10,
+         "exp": 3
+        },
+        {
+         "op": "form",
+         "id": "p",
+         "which": "both"
+        }
+       ]
+      },
+      "10 to the 3rd is 1,000."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does the ln key use base 10?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Base 10?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "ln is the natural log.",
+      "reply": {
+       "yes": [
+        "ln is base e.",
+        "log is base 10. ln is base e, a special number near 2.7."
+       ],
+       "no": "Right! ln is base e."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "log 1000 asks: 10 to what power is 1,000? 10 cubed, so 3.",
+       "do": [
+        {
+         "op": "words",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "ln of e squared asks: e to what power is e squared? 2.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "log 1000 = 3",
+          "ln(e²) = 2"
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "logform",
+       "at": "full",
+       "base": 10,
+       "exp": -2
+      },
+      {
+       "op": "form",
+       "id": "y",
+       "which": "power"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What is log base 10 of 0.01?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "log 0.01",
+      "right": -2,
+      "proof": "0 − 2 = −2",
+      "tiles": [
+       -2,
+       2,
+       -1
+      ],
+      "slip": 2,
+      "then": [
+       {
+        "op": "form",
+        "id": "y",
+        "which": "both"
+       }
+      ],
+      "hint": "0.01 is 1/100.",
+      "not_yet": "Not quite yet. 10² is 100. 0.01 is 1/100, so it's 10 to the −2.",
+      "after": "−2!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The log key is base 10: what power of 10? The ln key is base e: what power of e? Pick the key that matches the base!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "logform",
+       "at": "full",
+       "base": 10,
+       "exp": 3
+      },
+      {
+       "op": "form",
+       "id": "f",
+       "which": "both"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is ln(e²)?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "ln(e²)",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "2",
+        "hear": "2"
+       },
+       {
+        "id": "no",
+        "t": "1",
+        "hear": "1"
+       }
+      ],
+      "right": "ok",
+      "hint": "ln undoes e.",
+      "not_yet": "Not quite yet. 1 is ln(e). ln asks what power of e, and e² has power 2.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "log 1000 = 3",
+         "ln(e²) = 2"
+        ],
+        "size": "big"
+       }
+      ],
+      "after": [
+       {
+        "t": "log is base 10, ln is base e!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "2. log is base 10, ln is base e."
+    }
+   ]
+  }
+ ]
+}
