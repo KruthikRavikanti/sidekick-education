@@ -1,0 +1,363 @@
+{
+ "id": "alg2-apr2-2",
+ "tag": "POLYNOMIALS · FACTORS",
+ "title": "Zero left over means a factor",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "A-APR.B.2-2",
+  "name": "Use the remainder theorem to test factors",
+  "slip": "Thinks a remainder of 0 rules out a factor"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Is it a factor?",
+  "problem": "Is (x − 3) a factor of x² − 5x + 6?",
+  "kid_answer": "",
+  "answer": "Yes, p(3) = 0",
+  "open": true
+ },
+ "facts": [
+  "3 × 3 = 9",
+  "5 × 3 = 15",
+  "9 − 15 + 6 = 0",
+  "1 + 1 = 2",
+  "12 ÷ 3 = 4"
+ ],
+ "trick": "A factor divides in with nothing left over. So x − a is a factor exactly when p(a) = 0.",
+ "end": "Zero left over means a factor!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a polynomial.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "p(x) = x² − 5x + 6",
+          "is x − 3 a factor?"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "A polynomial and a possible factor."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "If the remainder is 0, is x − 3 a factor?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A factor?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Like 12 ÷ 3: nothing left over.",
+      "reply": {
+       "no": [
+        "Zero left over means it divides in.",
+        "Like 3 into 12, nothing left over means it's a factor."
+       ],
+       "yes": "Right! Nothing left over."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Plug in 3: 9 minus 15 plus 6 is 0.",
+       "do": [
+        {
+         "op": "line",
+         "id": "p",
+         "text": "p(3) = 9 − 15 + 6 = 0",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Divide to see it: x² − 5x + 6 ÷ (x − 3) is x − 2, with nothing left over.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "polydivide",
+         "at": "full",
+         "top": [
+          1,
+          -5,
+          6
+         ],
+         "by": [
+          1,
+          -3
+         ]
+        },
+        {
+         "op": "answer",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      },
+      "So x² − 5x + 6 = (x − 3)(x − 2). x − 3 is a factor."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "p(x) = x³ + 1",
+        "is x − 1 a factor?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Is x − 1 a factor of x³ + 1?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A factor?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Find p(1).",
+      "not_yet": "Not quite yet. p(1) = 2, so there's a remainder of 2. Not a factor.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "p(1) = 1 + 1 = 2, not 0"
+       }
+      ],
+      "after": "No!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A factor divides in with nothing left over. So x − a is a factor exactly when p(a) = 0!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "p(x) = x² − 5x + 6",
+        "is x − 3 a factor?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Is x − 3 a factor?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "x − 3 is",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "a factor",
+        "hear": "a factor"
+       },
+       {
+        "id": "no",
+        "t": "not a factor",
+        "hear": "not a factor"
+       }
+      ],
+      "right": "ok",
+      "hint": "What is p(3)?",
+      "not_yet": "Not quite yet. p(3) = 0 means nothing is left over, so x − 3 is a factor.",
+      "then": [
+       {
+        "op": "line",
+        "id": "f",
+        "text": "p(3) = 0: a factor"
+       }
+      ],
+      "after": [
+       {
+        "t": "Zero left over means a factor!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Yes. Zero left over means a factor."
+    }
+   ]
+  }
+ ]
+}

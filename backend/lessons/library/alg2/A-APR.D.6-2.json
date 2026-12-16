@@ -1,0 +1,383 @@
+{
+ "id": "alg2-apr6-2",
+ "tag": "POLYNOMIALS · LONG DIVISION",
+ "title": "Hold every place with a zero",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "A-APR.D.6-2",
+  "name": "Use long division for polynomials",
+  "slip": "Leaves out the zero terms"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Divide it",
+  "problem": "Divide (x³ − 1) by (x − 1).",
+  "kid_answer": "",
+  "answer": "x² + x + 1",
+  "open": true
+ },
+ "facts": [
+  "1 + 1 = 2",
+  "3 − 1 = 2",
+  "5 − 2 = 3"
+ ],
+ "trick": "Write x³ − 1 as x³ + 0x² + 0x − 1 so every power has a place. Then divide the first terms, multiply back and subtract, again and again.",
+ "end": "Hold every place with a zero!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's x³ − 1.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "x³ − 1 = x³ + 0x² + 0x − 1"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "x³ − 1 with every power written in."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should x³ − 1 keep places for x² and x?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Keep places?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Without them, the columns slip.",
+      "reply": {
+       "no": [
+        "Keep the places.",
+        "0x² and 0x keep the columns lined up."
+       ],
+       "yes": "Right! Zeros hold the places."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "x³ divided by x is x². Multiply back and take away.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "polydivide",
+         "at": "full",
+         "top": [
+          1,
+          0,
+          0,
+          -1
+         ],
+         "by": [
+          1,
+          -1
+         ]
+        },
+        {
+         "op": "step",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "x² divided by x is x. Again.",
+       "do": [
+        {
+         "op": "step",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "x divided by x is 1. Nothing is left: x² + x + 1.",
+       "do": [
+        {
+         "op": "step",
+         "id": "w",
+         "when": 0.4
+        },
+        {
+         "op": "answer",
+         "id": "w",
+         "when": 0.7
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "polydivide",
+       "at": "full",
+       "top": [
+        1,
+        3,
+        5
+       ],
+       "by": [
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Divide x² + 3x + 5 by x + 1. What's the remainder?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Remainder",
+      "right": 3,
+      "proof": "5 − 2 = 3",
+      "tiles": [
+       3,
+       5,
+       2
+      ],
+      "slip": 5,
+      "then": [
+       {
+        "op": "all",
+        "id": "y"
+       },
+       {
+        "op": "answer",
+        "id": "y"
+       }
+      ],
+      "hint": "Divide, multiply back, subtract.",
+      "not_yet": "Not quite yet. After x and then 2, 5 − 2 leaves 3. So x + 2 + 3/(x + 1).",
+      "after": "3!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Write x³ − 1 as x³ + 0x² + 0x − 1 so every power has a place. Then divide the first terms, multiply back and subtract, again and again!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "polydivide",
+       "at": "full",
+       "top": [
+        1,
+        0,
+        0,
+        -1
+       ],
+       "by": [
+        1,
+        -1
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the quotient?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Quotient",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "x² + x + 1",
+        "hear": "x² + x + 1"
+       },
+       {
+        "id": "no",
+        "t": "x² + 1",
+        "hear": "x² + 1"
+       }
+      ],
+      "right": "ok",
+      "hint": "Keep the 0x² and 0x places.",
+      "not_yet": "Not quite yet. Without the zero places, a term gets lost. It's x² + x + 1.",
+      "then": [
+       {
+        "op": "all",
+        "id": "f"
+       },
+       {
+        "op": "answer",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Hold every place with a zero!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "x² + x + 1. Hold every place with a zero."
+    }
+   ]
+  }
+ ]
+}

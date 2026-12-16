@@ -1,0 +1,380 @@
+{
+ "id": "alg2-apr3-2",
+ "tag": "POLYNOMIALS · SKETCHING",
+ "title": "Squared brackets bounce",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "A-APR.B.3-2",
+  "name": "Sketch a rough graph from the zeros",
+  "slip": "Draws the graph crossing at a squared zero"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Cross or touch?",
+  "problem": "Sketch y = (x + 1)(x − 2)². Where does it cross and where does it touch the x-axis?",
+  "kid_answer": "",
+  "answer": "Crosses at −1, touches and turns at 2; rises to the right",
+  "open": true
+ },
+ "facts": [
+  "−1 + 1 = 0",
+  "2 − 2 = 0",
+  "1 + 2 = 3",
+  "3 × 3 = 9",
+  "1 × 1 × 1 = 1"
+ ],
+ "trick": "A bracket to the first power crosses the axis. A squared bracket stays the same sign on both sides, so the graph touches and turns back.",
+ "end": "Squared brackets bounce!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a graph.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "coordgrid",
+         "at": "full",
+         "big": true,
+         "xmin": -4,
+         "xmax": 5,
+         "ymin": -5,
+         "ymax": 5
+        },
+        {
+         "op": "graph",
+         "id": "p",
+         "rule": "(x+1)(x-2)^2"
+        }
+       ]
+      },
+      "The graph of y = (x + 1)(x − 2)²."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does the graph cross the x-axis at 2?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Cross at 2?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "(x − 2)² is never below zero.",
+      "reply": {
+       "yes": [
+        "It bounces there.",
+        "(x − 2)² stays positive on both sides, so the graph touches and turns."
+       ],
+       "no": "Right! It bounces."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "x + 1 is zero at −1. The graph crosses there.",
+       "do": [
+        {
+         "op": "point",
+         "id": "p",
+         "x": -1,
+         "y": 0,
+         "label": "cross",
+         "color": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "(x − 2)² is zero at 2, but it's squared, so the graph touches and turns.",
+       "do": [
+        {
+         "op": "point",
+         "id": "p",
+         "x": 2,
+         "y": 0,
+         "label": "touch",
+         "color": "orange",
+         "when": 0.5
+        }
+       ]
+      },
+      "Far to the right, all three brackets are positive, so the graph rises."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "coordgrid",
+       "at": "full",
+       "big": true,
+       "xmin": -4,
+       "xmax": 4,
+       "ymin": -5,
+       "ymax": 5
+      },
+      {
+       "op": "graph",
+       "id": "y",
+       "rule": "-x^3"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Does y = −x³ rise or fall to the right?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "To the right",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "falls",
+        "hear": "falls"
+       },
+       {
+        "id": "no",
+        "t": "rises",
+        "hear": "rises"
+       }
+      ],
+      "right": "ok",
+      "hint": "Try x = 1.",
+      "not_yet": "Not quite yet. At x = 1, −x³ is −1, and it keeps falling to the right.",
+      "then": [
+       {
+        "op": "point",
+        "id": "y",
+        "x": 1,
+        "y": -1,
+        "label": "(1, −1)",
+        "color": "sun"
+       }
+      ],
+      "after": "Falls!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A bracket to the first power crosses the axis. A squared bracket stays the same sign on both sides, so the graph touches and turns back!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "coordgrid",
+       "at": "full",
+       "big": true,
+       "xmin": -4,
+       "xmax": 5,
+       "ymin": -5,
+       "ymax": 5
+      },
+      {
+       "op": "graph",
+       "id": "f",
+       "rule": "(x+1)(x-2)^2"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What happens at 2?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "At 2 the graph",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "touches and turns",
+        "hear": "touches and turns"
+       },
+       {
+        "id": "no",
+        "t": "crosses",
+        "hear": "crosses"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is (x − 2) squared?",
+      "not_yet": "Not quite yet. A squared bracket bounces. The graph touches at 2 and turns.",
+      "then": [
+       {
+        "op": "point",
+        "id": "f",
+        "x": -1,
+        "y": 0,
+        "label": "cross",
+        "color": "sun"
+       },
+       {
+        "op": "point",
+        "id": "f",
+        "x": 2,
+        "y": 0,
+        "label": "touch",
+        "color": "orange"
+       }
+      ],
+      "after": [
+       {
+        "t": "Squared brackets bounce!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "It touches and turns. Squared brackets bounce."
+    }
+   ]
+  }
+ ]
+}

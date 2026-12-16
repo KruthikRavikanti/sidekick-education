@@ -1,0 +1,468 @@
+{
+ "id": "alg2-rei7-1",
+ "tag": "SYSTEMS · LINE AND PARABOLA",
+ "title": "Look for two crossings",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "A-REI.C.7-1",
+  "name": "Solve a system of a line and a quadratic algebraically",
+  "slip": "Finds only one crossing"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Where do they meet?",
+  "problem": "Solve y = x² and y = x + 2.",
+  "kid_answer": "",
+  "answer": "(2, 4) and (−1, 1)",
+  "open": true
+ },
+ "facts": [
+  "2 × 2 = 4",
+  "2 + 2 = 4",
+  "−1 + 2 = 1",
+  "1 × 1 = 1",
+  "2 × 2 − 1 = 3",
+  "4 − 1 = 3"
+ ],
+ "trick": "Set the two equal and solve the quadratic. A quadratic can have two answers, so a line can cross a parabola twice.",
+ "end": "Look for two crossings!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a line and a parabola.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "coordgrid",
+         "at": "full",
+         "big": true,
+         "xmin": -4,
+         "xmax": 4,
+         "ymin": -2,
+         "ymax": 6
+        },
+        {
+         "op": "graph",
+         "id": "p",
+         "rule": "x^2"
+        },
+        {
+         "op": "line",
+         "id": "p",
+         "m": 1,
+         "b": 2,
+         "color": "orange"
+        }
+       ]
+      },
+      "The parabola y = x² and the line y = x + 2."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can a line cross a parabola twice?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Twice?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Look at the picture.",
+      "reply": {
+       "no": [
+        "It can!",
+        "A line can go in one side of the U and out the other."
+       ],
+       "yes": "Right! Let's find both."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Set them equal: x² = x + 2, so x² − x − 2 = 0.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "x² = x + 2",
+          "x² − x − 2 = 0",
+          "(x − 2)(x + 1) = 0"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      {
+       "t": "So x = 2 or x = −1.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "x = 2 or x = −1",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Their y-values: 4 and 1. The points are (2, 4) and (−1, 1).",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "w2",
+         "piece": "coordgrid",
+         "at": "full",
+         "big": true,
+         "xmin": -4,
+         "xmax": 4,
+         "ymin": -2,
+         "ymax": 6
+        },
+        {
+         "op": "graph",
+         "id": "w2",
+         "rule": "x^2"
+        },
+        {
+         "op": "line",
+         "id": "w2",
+         "m": 1,
+         "b": 2,
+         "color": "orange"
+        },
+        {
+         "op": "point",
+         "id": "w2",
+         "x": 2,
+         "y": 4,
+         "label": "(2, 4)",
+         "color": "sun",
+         "when": 0.4
+        },
+        {
+         "op": "point",
+         "id": "w2",
+         "x": -1,
+         "y": 1,
+         "label": "(−1, 1)",
+         "color": "sun",
+         "when": 0.7
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "coordgrid",
+       "at": "full",
+       "big": true,
+       "xmin": -4,
+       "xmax": 4,
+       "ymin": -2,
+       "ymax": 6
+      },
+      {
+       "op": "graph",
+       "id": "y",
+       "rule": "x^2"
+      },
+      {
+       "op": "graph",
+       "id": "y",
+       "rule": "x^2-1"
+      },
+      {
+       "op": "line",
+       "id": "y",
+       "m": 0,
+       "b": 3,
+       "color": "orange"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Solve y = x² − 1 and y = 3."
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Points",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "(2, 3) and (−2, 3)",
+        "hear": "(2, 3) and (−2, 3)"
+       },
+       {
+        "id": "no",
+        "t": "(2, 3) only",
+        "hear": "(2, 3) only"
+       }
+      ],
+      "right": "ok",
+      "hint": "x² = 4 has two answers.",
+      "not_yet": "Not quite yet. x² = 4 gives x = 2 and x = −2. Two points.",
+      "then": [
+       {
+        "op": "point",
+        "id": "y",
+        "x": 2,
+        "y": 3,
+        "label": "(2, 3)",
+        "color": "sun"
+       },
+       {
+        "op": "point",
+        "id": "y",
+        "x": -2,
+        "y": 3,
+        "label": "(−2, 3)",
+        "color": "sun"
+       }
+      ],
+      "after": "Both!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Set the two equal and solve the quadratic. A quadratic can have two answers, so a line can cross a parabola twice!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "coordgrid",
+       "at": "full",
+       "big": true,
+       "xmin": -4,
+       "xmax": 4,
+       "ymin": -2,
+       "ymax": 6
+      },
+      {
+       "op": "graph",
+       "id": "f",
+       "rule": "x^2"
+      },
+      {
+       "op": "line",
+       "id": "f",
+       "m": 1,
+       "b": 2,
+       "color": "orange"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Where do they meet?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Answer",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "(2, 4) and (−1, 1)",
+        "hear": "(2, 4) and (−1, 1)"
+       },
+       {
+        "id": "no",
+        "t": "(2, 4) only",
+        "hear": "(2, 4) only"
+       }
+      ],
+      "right": "ok",
+      "hint": "The quadratic has two answers.",
+      "not_yet": "Not quite yet. x = −1 works too, giving (−1, 1).",
+      "then": [
+       {
+        "op": "point",
+        "id": "f",
+        "x": 2,
+        "y": 4,
+        "label": "(2, 4)",
+        "color": "sun"
+       },
+       {
+        "op": "point",
+        "id": "f",
+        "x": -1,
+        "y": 1,
+        "label": "(−1, 1)",
+        "color": "sun"
+       }
+      ],
+      "after": [
+       {
+        "t": "Look for two crossings!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "(2, 4) and (−1, 1). Look for two crossings."
+    }
+   ]
+  }
+ ]
+}

@@ -836,3 +836,11 @@
 - Ordered counts with more than 30 ways don't fit `arrange`; a `table` with blank places ("[a]", "[b]", "[c]") filled one at a time shows 5 × 4 × 3.
 - Spoken "100" or "1,000" for a table total needs a fact like "50 + 50 = 100" even when the table shows it after the step.
 - The medical-testing skill (S-MD.B.7-1) is framed as "a rare condition", with no illness named.
+
+## Algebra 2, part 1: polynomials, equations and series (A-APR, A-REI, A-SSE)
+
+- New folder `alg2/`.
+- `polydivide` shows the remainder theorem and factor test; the write board then shows p(a) giving the same number.
+- `coordgrid` `graph` takes products like "(x-1)(x+2)(x-4)" and "sqrt(x+2)". Keep the grid near square (about 9 by 10 units) or it draws tall and thin, and keep dot labels to one short word when two dots sit close.
+- `diffsquares` now brackets a compound label in its working, so "a + b" and "a − b" give (a + b − (a − b)), not a + b − a − b.
+- Geometric series use the double-and-subtract board; the savings problem names a, r and n before the formula. A fact must use plain digits ("21.384 × 100 = 2138.4"), not a comma inside a decimal product.

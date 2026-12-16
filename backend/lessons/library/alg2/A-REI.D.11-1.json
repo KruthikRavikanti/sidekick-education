@@ -1,0 +1,399 @@
+{
+ "id": "alg2-rei11-1",
+ "tag": "EQUATIONS · WHERE GRAPHS CROSS",
+ "title": "The answer is the x",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "A-REI.D.11-1",
+  "name": "Explain intersection x-values as solutions of f(x) = g(x)",
+  "slip": "Gives the y-value as the answer"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Read the crossing",
+  "problem": "The graphs of f and g cross at (3, 8). What is the solution of f(x) = g(x)?",
+  "kid_answer": "",
+  "answer": "x = 3",
+  "open": true
+ },
+ "facts": [
+  "2 × 3 + 2 = 8",
+  "3 + 5 = 8",
+  "2 × 4 = 8",
+  "4 + 4 = 8"
+ ],
+ "trick": "f(x) = g(x) asks for an x where both give the same output. Where the graphs cross, that x is the answer; the y is the shared output.",
+ "end": "The answer is the x!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two graphs.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "coordgrid",
+         "at": "full",
+         "big": true,
+         "xmin": -1,
+         "xmax": 6,
+         "ymin": -1,
+         "ymax": 12
+        },
+        {
+         "op": "line",
+         "id": "p",
+         "m": 2,
+         "b": 2,
+         "color": "sun"
+        },
+        {
+         "op": "line",
+         "id": "p",
+         "m": 1,
+         "b": 5,
+         "color": "orange"
+        },
+        {
+         "op": "point",
+         "id": "p",
+         "x": 3,
+         "y": 8,
+         "label": "(3, 8)",
+         "color": "sun"
+        }
+       ]
+      },
+      "Two graphs crossing at (3, 8)."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the answer to f(x) = g(x) the 8?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Is it 8?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "The equation asks for x.",
+      "reply": {
+       "yes": [
+        "8 is the shared output.",
+        "The question asks for x. The x is 3."
+       ],
+       "no": "Right! It's the x."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "At x = 3, f gives 8.",
+       "do": [
+        {
+         "op": "segment",
+         "id": "p",
+         "from": [
+          3,
+          0
+         ],
+         "to": [
+          3,
+          8
+         ],
+         "color": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      "At x = 3, g gives 8 too. They match.",
+      "So x = 3 solves f(x) = g(x). The 8 is the output they share."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "coordgrid",
+       "at": "full",
+       "big": true,
+       "xmin": -1,
+       "xmax": 6,
+       "ymin": -1,
+       "ymax": 10
+      },
+      {
+       "op": "line",
+       "id": "y",
+       "m": 2,
+       "b": 0,
+       "color": "sun"
+      },
+      {
+       "op": "line",
+       "id": "y",
+       "m": 1,
+       "b": 4,
+       "color": "orange"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! f(x) = 2x and g(x) = x + 4. Solve 2x = x + 4."
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "x",
+      "right": 4,
+      "proof": "8 − 4 = 4",
+      "tiles": [
+       4,
+       8,
+       2
+      ],
+      "slip": 8,
+      "then": [
+       {
+        "op": "point",
+        "id": "y",
+        "x": 4,
+        "y": 8,
+        "label": "(4, 8)",
+        "color": "sun"
+       }
+      ],
+      "hint": "Where do the lines cross?",
+      "not_yet": "Not quite yet. 8 is the output. They cross at (4, 8), so x = 4.",
+      "after": "4!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "f(x) = g(x) asks for an x where both give the same output. Where the graphs cross, that x is the answer; the y is the shared output!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "coordgrid",
+       "at": "full",
+       "big": true,
+       "xmin": -1,
+       "xmax": 6,
+       "ymin": -1,
+       "ymax": 12
+      },
+      {
+       "op": "line",
+       "id": "f",
+       "m": 2,
+       "b": 2,
+       "color": "sun"
+      },
+      {
+       "op": "line",
+       "id": "f",
+       "m": 1,
+       "b": 5,
+       "color": "orange"
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "x": 3,
+       "y": 8,
+       "label": "(3, 8)",
+       "color": "sun"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What solves f(x) = g(x)?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "x",
+      "right": 3,
+      "proof": "8 − 5 = 3",
+      "tiles": [
+       3,
+       8,
+       5
+      ],
+      "slip": 8,
+      "then": [
+       {
+        "op": "segment",
+        "id": "f",
+        "from": [
+         3,
+         0
+        ],
+        "to": [
+         3,
+         8
+        ],
+        "color": "sun"
+       }
+      ],
+      "hint": "Read the x of the crossing.",
+      "not_yet": "Not quite yet. 8 is the y. The solution is the x: 3.",
+      "after": [
+       {
+        "t": "The answer is the x!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "x = 3. The answer is the x."
+    }
+   ]
+  }
+ ]
+}

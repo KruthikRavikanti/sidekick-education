@@ -1,0 +1,386 @@
+{
+ "id": "alg2-sse4-2",
+ "tag": "SERIES · SAVING UP",
+ "title": "Count the terms carefully",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "A-SSE.B.4-2",
+  "name": "Use the formula to solve problems",
+  "slip": "Uses the wrong number of terms"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Saving each month",
+  "problem": "You save 100 dollars the first month and 10% more each month. Total after 12 months (nearest dollar)?",
+  "kid_answer": "",
+  "answer": "About 2,138 dollars",
+  "open": true
+ },
+ "facts": [
+  "100 × 1.1 = 110",
+  "110 × 1.1 = 121",
+  "1.1 − 1 = 0.1",
+  "3.1384 − 1 = 2.1384",
+  "2.1384 ÷ 0.1 = 21.384",
+  "21.384 × 100 = 2138.4",
+  "12 × 100 = 1,200",
+  "12 − 1 = 11"
+ ],
+ "trick": "Each month multiplies by 1.1, so it's a geometric series. Month 1 is the first term, so 12 months means n = 12.",
+ "end": "Count the terms carefully!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the savings.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "sequence",
+         "at": "full",
+         "terms": [
+          100,
+          110,
+          121
+         ]
+        },
+        {
+         "op": "gaps",
+         "id": "p"
+        }
+       ]
+      },
+      "Savings of 100, 110, 121 dollars: each month is 1.1 times the last."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Twelve months of saving. Is that 12 terms?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "12 terms?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "One amount saved each month.",
+      "reply": {
+       "no": [
+        "One term a month.",
+        "Month 1 is the first term, so 12 months is 12 terms."
+       ],
+       "yes": "Right! 12 terms."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Each month is 1.1 times the last. So a = 100, r = 1.1 and n = 12.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "sum = a(1 − rⁿ) ÷ (1 − r)",
+          "a = 100, r = 1.1, n = 12"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      {
+       "t": "1.1 to the 12th is about 3.1384.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "1.1¹² ≈ 3.1384",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "100 times 2.1384, divided by 0.1, is about 2,138 dollars.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "100 × 2.1384 ÷ 0.1 ≈ 2,138",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "first term a, ratio r, n terms"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which formula adds a geometric series?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Sum",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "a(1 − rⁿ) ÷ (1 − r)",
+        "hear": "a(1 − rⁿ) ÷ (1 − r)"
+       },
+       {
+        "id": "no",
+        "t": "n(a + last) ÷ 2",
+        "hear": "n(a + last) ÷ 2"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one uses the ratio r?",
+      "not_yet": "Not quite yet. n(a + last) ÷ 2 is for adding the same amount. Multiplying uses a(1 − rⁿ) ÷ (1 − r).",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "sum = a(1 − rⁿ) ÷ (1 − r)"
+       }
+      ],
+      "after": "That one!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Each month multiplies by 1.1, so it's a geometric series. Month 1 is the first term, so 12 months means n = 12!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "sequence",
+       "at": "full",
+       "terms": [
+        100,
+        110,
+        121
+       ]
+      },
+      {
+       "op": "gaps",
+       "id": "f"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How much is saved?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Total",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "about 2,138 dollars",
+        "hear": "about 2,138 dollars"
+       },
+       {
+        "id": "no",
+        "t": "about 1,200 dollars",
+        "hear": "about 1,200 dollars"
+       }
+      ],
+      "right": "ok",
+      "hint": "The amount grows each month.",
+      "not_yet": "Not quite yet. 1,200 is 12 × 100 with no growth. The series gives about 2,138.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "sum = a(1 − rⁿ) ÷ (1 − r)",
+         "a = 100, r = 1.1, n = 12",
+         "1.1¹² ≈ 3.1384",
+         "100 × 2.1384 ÷ 0.1 ≈ 2,138"
+        ],
+        "size": "big"
+       }
+      ],
+      "after": [
+       {
+        "t": "Count the terms carefully!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "About 2,138 dollars. Count the terms carefully."
+    }
+   ]
+  }
+ ]
+}

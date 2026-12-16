@@ -1,0 +1,367 @@
+{
+ "id": "alg2-apr6-1",
+ "tag": "RATIONAL EXPRESSIONS · SIMPLIFY",
+ "title": "Cancel factors, never terms",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "A-APR.D.6-1",
+  "name": "Rewrite a(x)/b(x) as q(x) + r(x)/b(x)",
+  "slip": "Cancels terms instead of factors"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Simplify",
+  "problem": "Simplify (x² − 9)/(x + 3).",
+  "kid_answer": "",
+  "answer": "x − 3",
+  "open": true
+ },
+ "facts": [
+  "3 × 3 = 9",
+  "5 ÷ 1 = 5"
+ ],
+ "trick": "Only whole factors cancel. Factor the top first: x² − 9 = (x + 3)(x − 3). Then the (x + 3) cancels, leaving x − 3.",
+ "end": "Cancel factors, never terms!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a fraction.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "(x² − 9) ÷ (x + 3)"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "A fraction with polynomials."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "In (x + 5)/x, can you cancel the x's?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Cancel them?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "The x on top is only part of x + 5.",
+      "reply": {
+       "yes": [
+        "Only whole factors cancel.",
+        "The top is x + 5 together, so its x can't cancel alone."
+       ],
+       "no": "Right! Only whole factors."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Factor the top: x² − 9 is (x + 3)(x − 3).",
+       "do": [
+        {
+         "op": "line",
+         "id": "p",
+         "text": "= (x + 3)(x − 3) ÷ (x + 3)",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Now (x + 3) is a whole factor on top and bottom. It cancels.",
+       "do": [
+        {
+         "op": "line",
+         "id": "p",
+         "text": "= x − 3",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Dividing the long way gives the same: x − 3, nothing left over.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "polydivide",
+         "at": "full",
+         "top": [
+          1,
+          0,
+          -9
+         ],
+         "by": [
+          1,
+          3
+         ]
+        },
+        {
+         "op": "answer",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "(x + 5) ÷ x"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Can you cancel the x's in (x + 5) over x?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Cancel?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Is x a factor of the whole top?",
+      "not_yet": "Not quite yet. x is a term, not a factor of x + 5. It splits into 1 + 5/x.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "= 1 + 5/x"
+       }
+      ],
+      "after": "No!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Only whole factors cancel. Factor the top first: x² − 9 = (x + 3)(x − 3). Then the (x + 3) cancels, leaving x − 3!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "(x² − 9) ÷ (x + 3)"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does it simplify to?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Simplified",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "x − 3",
+        "hear": "x − 3"
+       },
+       {
+        "id": "no",
+        "t": "x² − 3",
+        "hear": "x² − 3"
+       }
+      ],
+      "right": "ok",
+      "hint": "Factor the top first.",
+      "not_yet": "Not quite yet. x² − 3 cancels terms. Factor: (x + 3)(x − 3), then cancel x + 3.",
+      "then": [
+       {
+        "op": "line",
+        "id": "f",
+        "text": "= (x + 3)(x − 3) ÷ (x + 3) = x − 3"
+       }
+      ],
+      "after": [
+       {
+        "t": "Cancel factors, never terms!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "x − 3. Cancel factors, never terms."
+    }
+   ]
+  }
+ ]
+}

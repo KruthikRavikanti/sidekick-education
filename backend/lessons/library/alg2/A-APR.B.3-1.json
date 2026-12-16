@@ -1,0 +1,409 @@
+{
+ "id": "alg2-apr3-1",
+ "tag": "POLYNOMIALS · ZEROS",
+ "title": "Each bracket makes its own zero",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "A-APR.B.3-1",
+  "name": "Find zeros from factored form",
+  "slip": "Uses the wrong sign for a zero"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Where is it zero?",
+  "problem": "Find the zeros of (x − 1)(x + 2)(x − 4).",
+  "kid_answer": "",
+  "answer": "1, −2, 4",
+  "open": true
+ },
+ "facts": [
+  "1 − 1 = 0",
+  "−2 + 2 = 0",
+  "4 − 4 = 0",
+  "0 + 5 = 5",
+  "−5 + 5 = 0"
+ ],
+ "trick": "A product is zero when one bracket is zero. Set each bracket to zero: x − 1 = 0 gives 1, and x + 2 = 0 gives −2. The sign flips.",
+ "end": "Each bracket makes its own zero!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a graph.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "coordgrid",
+         "at": "full",
+         "big": true,
+         "xmin": -4,
+         "xmax": 6,
+         "ymin": -12,
+         "ymax": 12
+        },
+        {
+         "op": "graph",
+         "id": "p",
+         "rule": "(x-1)(x+2)(x-4)"
+        }
+       ]
+      },
+      "The graph of y = (x − 1)(x + 2)(x − 4)."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does x + 2 give a zero at x = 2?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "At 2?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What makes x + 2 equal 0?",
+      "reply": {
+       "yes": [
+        "The sign flips.",
+        "x + 2 is zero when x is −2."
+       ],
+       "no": "Right! It's −2."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "x − 1 is zero at 1.",
+       "do": [
+        {
+         "op": "point",
+         "id": "p",
+         "x": 1,
+         "y": 0,
+         "label": "1",
+         "color": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "x + 2 is zero at −2.",
+       "do": [
+        {
+         "op": "point",
+         "id": "p",
+         "x": -2,
+         "y": 0,
+         "label": "−2",
+         "color": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "x − 4 is zero at 4. The graph crosses the x-axis at all three.",
+       "do": [
+        {
+         "op": "point",
+         "id": "p",
+         "x": 4,
+         "y": 0,
+         "label": "4",
+         "color": "sun",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "coordgrid",
+       "at": "full",
+       "big": true,
+       "xmin": -7,
+       "xmax": 3,
+       "ymin": -12,
+       "ymax": 12
+      },
+      {
+       "op": "graph",
+       "id": "y",
+       "rule": "x(x+5)^2"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Find the zeros of x(x + 5)²."
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Zeros",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "0 and −5",
+        "hear": "0 and −5"
+       },
+       {
+        "id": "no",
+        "t": "0 and 5",
+        "hear": "0 and 5"
+       }
+      ],
+      "right": "ok",
+      "hint": "x + 5 is zero when x is what?",
+      "not_yet": "Not quite yet. x + 5 is zero at −5, and x alone is zero at 0.",
+      "then": [
+       {
+        "op": "point",
+        "id": "y",
+        "x": 0,
+        "y": 0,
+        "label": "0",
+        "color": "sun"
+       },
+       {
+        "op": "point",
+        "id": "y",
+        "x": -5,
+        "y": 0,
+        "label": "−5",
+        "color": "sun"
+       }
+      ],
+      "after": "0 and −5!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A product is zero when one bracket is zero. Set each bracket to zero: x − 1 = 0 gives 1, and x + 2 = 0 gives −2. The sign flips!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "coordgrid",
+       "at": "full",
+       "big": true,
+       "xmin": -4,
+       "xmax": 6,
+       "ymin": -12,
+       "ymax": 12
+      },
+      {
+       "op": "graph",
+       "id": "f",
+       "rule": "(x-1)(x+2)(x-4)"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What are the zeros?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Zeros",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "1, −2, 4",
+        "hear": "1, −2, 4"
+       },
+       {
+        "id": "no",
+        "t": "−1, 2, −4",
+        "hear": "−1, 2, −4"
+       }
+      ],
+      "right": "ok",
+      "hint": "Set each bracket to zero.",
+      "not_yet": "Not quite yet. x − 1 = 0 gives 1, x + 2 = 0 gives −2, x − 4 = 0 gives 4.",
+      "then": [
+       {
+        "op": "point",
+        "id": "f",
+        "x": 1,
+        "y": 0,
+        "label": "1",
+        "color": "sun"
+       },
+       {
+        "op": "point",
+        "id": "f",
+        "x": -2,
+        "y": 0,
+        "label": "−2",
+        "color": "sun"
+       },
+       {
+        "op": "point",
+        "id": "f",
+        "x": 4,
+        "y": 0,
+        "label": "4",
+        "color": "sun"
+       }
+      ],
+      "after": [
+       {
+        "t": "Each bracket makes its own zero!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "1, −2 and 4. Each bracket makes its own zero."
+    }
+   ]
+  }
+ ]
+}

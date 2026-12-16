@@ -1,0 +1,375 @@
+{
+ "id": "alg2-apr4-1",
+ "tag": "POLYNOMIALS · IDENTITIES",
+ "title": "Expand, don't test",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "A-APR.C.4-1",
+  "name": "Prove polynomial identities",
+  "slip": "Tests one pair of numbers and calls it proven"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Prove it",
+  "problem": "Show that (a + b)² − (a − b)² = 4ab.",
+  "kid_answer": "",
+  "answer": "Expand both: a² + 2ab + b² − a² + 2ab − b² = 4ab",
+  "open": true
+ },
+ "facts": [
+  "2 + 2 = 4",
+  "1 + 2 = 3",
+  "3 × 3 = 9",
+  "9 − 1 = 8",
+  "4 × 1 × 2 = 8"
+ ],
+ "trick": "One example can't prove a rule for every number. Expand both sides with letters and show they match, step by step.",
+ "end": "Expand, don't test!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a picture of it.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "diffsquares",
+         "at": "full",
+         "a": 5,
+         "b": 2,
+         "la": "a + b",
+         "lb": "a − b"
+        },
+        {
+         "op": "cut",
+         "id": "p"
+        }
+       ]
+      },
+      "A square of side a + b with a square of side a − b in its corner."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does testing a = 1 and b = 2 prove it for every number?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Proves it?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What about all the numbers you didn't test?",
+      "reply": {
+       "yes": [
+        "One example isn't proof.",
+        "It shows one case. A proof has to cover every a and b."
+       ],
+       "no": "Right! We need letters."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Expand the first square: a² + 2ab + b².",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "(a + b)² = a² + 2ab + b²"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      {
+       "t": "Expand the second: a² − 2ab + b².",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "(a − b)² = a² − 2ab + b²",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Subtract. The a² and b² cancel, leaving 2ab + 2ab, which is 4ab.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "subtract: 2ab + 2ab = 4ab",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "a = 1, b = 2:",
+        "3² − 1² = 8",
+        "4 × 1 × 2 = 8"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! This one example works. Is it enough to prove the identity?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Enough?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Does it cover every a and b?",
+      "not_yet": "Not quite yet. It checks one case. The algebra covers every a and b.",
+      "then": [],
+      "after": "No!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "One example can't prove a rule for every number. Expand both sides with letters and show they match, step by step!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "diffsquares",
+       "at": "full",
+       "a": 5,
+       "b": 2,
+       "la": "a + b",
+       "lb": "a − b"
+      },
+      {
+       "op": "cut",
+       "id": "f"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How do you prove it?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A proof should",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "expand with letters",
+        "hear": "expand with letters"
+       },
+       {
+        "id": "no",
+        "t": "test one example",
+        "hear": "test one example"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which works for every number?",
+      "not_yet": "Not quite yet. One example checks one case. Expanding with letters proves it for all.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "(a + b)² = a² + 2ab + b²",
+         "(a − b)² = a² − 2ab + b²",
+         "subtract: 2ab + 2ab = 4ab"
+        ],
+        "size": "big"
+       }
+      ],
+      "after": [
+       {
+        "t": "Expand, don't test!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Expand both sides. Expand, don't test."
+    }
+   ]
+  }
+ ]
+}

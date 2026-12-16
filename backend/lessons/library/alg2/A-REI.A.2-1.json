@@ -1,0 +1,398 @@
+{
+ "id": "alg2-rei2-1",
+ "tag": "EQUATIONS · FRACTIONS WITH X",
+ "title": "Never divide by zero",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "A-REI.A.2-1",
+  "name": "Solve rational equations",
+  "slip": "Keeps an answer that makes a bottom zero"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Solve it",
+  "problem": "Solve 2/(x − 1) = 4.",
+  "kid_answer": "",
+  "answer": "x = 1.5",
+  "open": true
+ },
+ "facts": [
+  "4 × 1 = 4",
+  "2 + 4 = 6",
+  "6 ÷ 4 = 1.5",
+  "1.5 − 1 = 0.5",
+  "2 ÷ 0.5 = 4",
+  "3 − 3 = 0"
+ ],
+ "trick": "Multiply both sides by the bottom to clear it. At the end, check that no answer makes a bottom zero: those don't count.",
+ "end": "Never divide by zero!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an equation.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "equation",
+         "at": "full",
+         "left": "2/(x − 1)",
+         "right": "4",
+         "sign": "="
+        }
+       ]
+      },
+      "An equation with x on the bottom of a fraction."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Could an answer that makes the bottom zero still count?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Still count?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Can you divide by zero?",
+      "reply": {
+       "yes": [
+        "Dividing by zero isn't allowed.",
+        "If the bottom is zero, the fraction has no value. Throw that answer out."
+       ],
+       "no": "Right! Throw it out."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Multiply both sides by x − 1: 2 = 4(x − 1).",
+       "do": [
+        {
+         "op": "both",
+         "id": "p",
+         "text": "× (x − 1)",
+         "when": 0.5
+        },
+        {
+         "op": "step",
+         "id": "p",
+         "left": "2",
+         "right": "4x − 4",
+         "when": 0.8
+        }
+       ]
+      },
+      {
+       "t": "Add 4: 6 = 4x. Divide by 4: x = 1.5.",
+       "do": [
+        {
+         "op": "both",
+         "id": "p",
+         "text": "+ 4",
+         "when": 0.3
+        },
+        {
+         "op": "step",
+         "id": "p",
+         "left": "6",
+         "right": "4x",
+         "when": 0.6
+        },
+        {
+         "op": "both",
+         "id": "p",
+         "text": "÷ 4",
+         "when": 0.7
+        },
+        {
+         "op": "step",
+         "id": "p",
+         "left": "1.5",
+         "right": "x",
+         "when": 1.0
+        }
+       ]
+      },
+      {
+       "t": "Check: 1.5 − 1 is 0.5, not zero. 2 ÷ 0.5 = 4. It works.",
+       "do": []
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "equation",
+       "at": "full",
+       "left": "x/(x − 3)",
+       "right": "3/(x − 3)",
+       "sign": "="
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Solve x over x − 3 equals 3 over x − 3."
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Answer",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no solution",
+        "hear": "no solution"
+       },
+       {
+        "id": "no",
+        "t": "x = 3",
+        "hear": "x = 3"
+       }
+      ],
+      "right": "ok",
+      "hint": "What happens to the bottom when x = 3?",
+      "not_yet": "Not quite yet. x = 3 makes the bottom 3 − 3 = 0. It's thrown out, so there's no solution.",
+      "then": [
+       {
+        "op": "both",
+        "id": "y",
+        "text": "× (x − 3)"
+       },
+       {
+        "op": "step",
+        "id": "y",
+        "left": "x",
+        "right": "3"
+       }
+      ],
+      "after": "No solution!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Multiply both sides by the bottom to clear it. At the end, check that no answer makes a bottom zero: those don't count!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "equation",
+       "at": "full",
+       "left": "2/(x − 1)",
+       "right": "4",
+       "sign": "="
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is x?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "x",
+      "right": 1.5,
+      "proof": "6 ÷ 4 = 1.5",
+      "tiles": [
+       1.5,
+       3,
+       0.5
+      ],
+      "slip": 3,
+      "then": [
+       {
+        "op": "both",
+        "id": "f",
+        "text": "× (x − 1)"
+       },
+       {
+        "op": "step",
+        "id": "f",
+        "left": "2",
+        "right": "4x − 4"
+       },
+       {
+        "op": "both",
+        "id": "f",
+        "text": "+ 4"
+       },
+       {
+        "op": "step",
+        "id": "f",
+        "left": "6",
+        "right": "4x"
+       },
+       {
+        "op": "both",
+        "id": "f",
+        "text": "÷ 4"
+       },
+       {
+        "op": "step",
+        "id": "f",
+        "left": "1.5",
+        "right": "x"
+       }
+      ],
+      "hint": "Clear the bottom first.",
+      "not_yet": "Not quite yet. 2 = 4(x − 1) gives 6 = 4x, so x = 1.5.",
+      "after": [
+       {
+        "t": "Never divide by zero!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "1.5. Never divide by zero."
+    }
+   ]
+  }
+ ]
+}

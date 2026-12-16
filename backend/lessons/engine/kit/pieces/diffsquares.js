@@ -9,7 +9,7 @@ KIT.piece('diffsquares', {
   draw(s) {
     const a = s.a, b = s.b, d = a - b, u = Math.min(380 / (a + b), 206 / a), ox = +((560 - (a + b) * u) / 2).toFixed(1), oy = 40, X = (x) => +(ox + x * u).toFixed(1), Y = (y) => +(oy + y * u).toFixed(1);
     const R = (x, y, w, h, fill, more) => `<rect x="${X(x)}" y="${Y(y)}" width="${(w * u).toFixed(1)}" height="${(h * u).toFixed(1)}" fill="${fill}" ${more || ''}/>`;
-    const amb = s.la + ' − ' + s.lb, apb = s.la + ' + ' + s.lb;
+    const wrap = (t) => /[+−-]/.test(t) ? '(' + t + ')' : t, amb = s.la + ' − ' + wrap(s.lb), apb = s.la + ' + ' + wrap(s.lb);
     let h = '<g data-part="shape">';
     if (!s.mv) {
       if (!s.ct) h += R(0, 0, a, a, C.orange);

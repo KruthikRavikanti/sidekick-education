@@ -1381,21 +1381,21 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 1380,S-CP.B.9-2,Geometry,Math,Conditional Probability & Rules of Probability,Permutations and combinations,Use combinations to compute probabilities,done,geo/S-CP.B.9-2.json,pass,pass,2026-12-15 21:15,geo part 6: probability and counting
 1381,S-MD.B.6-1,Geometry,Math,Using Probability to Make Decisions,Fair decisions with probability,Use random devices to make fair decisions,done,geo/S-MD.B.6-1.json,pass,pass,2026-12-15 21:15,geo part 6: probability and counting
 1382,S-MD.B.7-1,Geometry,Math,Using Probability to Make Decisions,Analyze decisions with probability,Analyze decisions like medical testing and game strategy,done,geo/S-MD.B.7-1.json,pass,pass,2026-12-15 21:15,geo part 6: probability and counting
-1383,A-APR.B.2-1,Algebra 2,Math,Polynomials & Rational Expressions,Remainder Theorem,Know p(a) is the remainder when dividing by (x - a),todo,alg2/A-APR.B.2-1.json,,,,
-1384,A-APR.B.2-2,Algebra 2,Math,Polynomials & Rational Expressions,Remainder Theorem,Use it to test factors,todo,alg2/A-APR.B.2-2.json,,,,
-1385,A-APR.B.3-1,Algebra 2,Math,Polynomials & Rational Expressions,Zeros of polynomials,Find zeros from factored form,todo,alg2/A-APR.B.3-1.json,,,,
-1386,A-APR.B.3-2,Algebra 2,Math,Polynomials & Rational Expressions,Zeros of polynomials,Sketch a rough graph from the zeros,todo,alg2/A-APR.B.3-2.json,,,,
-1387,A-APR.C.4-1,Algebra 2,Math,Polynomials & Rational Expressions,Polynomial identities,Prove identities like (x^2 + y^2)^2 = (x^2 - y^2)^2 + (2xy)^2,todo,alg2/A-APR.C.4-1.json,,,,
-1388,A-APR.D.6-1,Algebra 2,Math,Polynomials & Rational Expressions,Rewrite rational expressions,Rewrite a(x)/b(x) as q(x) + r(x)/b(x),todo,alg2/A-APR.D.6-1.json,,,,
-1389,A-APR.D.6-2,Algebra 2,Math,Polynomials & Rational Expressions,Rewrite rational expressions,Use long division for polynomials,todo,alg2/A-APR.D.6-2.json,,,,
-1390,A-REI.A.2-1,Algebra 2,Math,Reasoning with Equations & Inequalities,Rational and radical equations,Solve rational equations,todo,alg2/A-REI.A.2-1.json,,,,
-1391,A-REI.A.2-2,Algebra 2,Math,Reasoning with Equations & Inequalities,Rational and radical equations,Solve radical equations and check for extraneous solutions,todo,alg2/A-REI.A.2-2.json,,,,
-1392,A-REI.C.7-1,Algebra 2,Math,Reasoning with Equations & Inequalities,Linear-quadratic systems,Solve a system of a line and a quadratic algebraically,todo,alg2/A-REI.C.7-1.json,,,,
-1393,A-REI.C.7-2,Algebra 2,Math,Reasoning with Equations & Inequalities,Linear-quadratic systems,Solve graphically,todo,alg2/A-REI.C.7-2.json,,,,
-1394,A-REI.D.11-1,Algebra 2,Math,Reasoning with Equations & Inequalities,Solve f(x) = g(x) with graphs and tables,Explain intersection x-values as solutions of f(x) = g(x),todo,alg2/A-REI.D.11-1.json,,,,
-1395,A-REI.D.11-2,Algebra 2,Math,Reasoning with Equations & Inequalities,Solve f(x) = g(x) with graphs and tables,Find approximate solutions with technology or tables,todo,alg2/A-REI.D.11-2.json,,,,
-1396,A-SSE.B.4-1,Algebra 2,Math,Seeing Structure in Expressions,Finite geometric series,Derive the sum formula for a finite geometric series,todo,alg2/A-SSE.B.4-1.json,,,,
-1397,A-SSE.B.4-2,Algebra 2,Math,Seeing Structure in Expressions,Finite geometric series,Use the formula to solve problems (mortgage payments),todo,alg2/A-SSE.B.4-2.json,,,,
+1383,A-APR.B.2-1,Algebra 2,Math,Polynomials & Rational Expressions,Remainder Theorem,Know p(a) is the remainder when dividing by (x - a),done,alg2/A-APR.B.2-1.json,pass,pass,2026-12-15 21:20,"alg2 part 1: polynomials, equations, series"
+1384,A-APR.B.2-2,Algebra 2,Math,Polynomials & Rational Expressions,Remainder Theorem,Use it to test factors,done,alg2/A-APR.B.2-2.json,pass,pass,2026-12-15 21:24,"alg2 part 1: polynomials, equations, series"
+1385,A-APR.B.3-1,Algebra 2,Math,Polynomials & Rational Expressions,Zeros of polynomials,Find zeros from factored form,done,alg2/A-APR.B.3-1.json,pass,pass,2026-12-15 21:21,"alg2 part 1: polynomials, equations, series"
+1386,A-APR.B.3-2,Algebra 2,Math,Polynomials & Rational Expressions,Zeros of polynomials,Sketch a rough graph from the zeros,done,alg2/A-APR.B.3-2.json,pass,pass,2026-12-15 21:27,"alg2 part 1: polynomials, equations, series"
+1387,A-APR.C.4-1,Algebra 2,Math,Polynomials & Rational Expressions,Polynomial identities,Prove identities like (x^2 + y^2)^2 = (x^2 - y^2)^2 + (2xy)^2,done,alg2/A-APR.C.4-1.json,pass,pass,2026-12-15 21:27,"alg2 part 1: polynomials, equations, series"
+1388,A-APR.D.6-1,Algebra 2,Math,Polynomials & Rational Expressions,Rewrite rational expressions,Rewrite a(x)/b(x) as q(x) + r(x)/b(x),done,alg2/A-APR.D.6-1.json,pass,pass,2026-12-15 21:22,"alg2 part 1: polynomials, equations, series"
+1389,A-APR.D.6-2,Algebra 2,Math,Polynomials & Rational Expressions,Rewrite rational expressions,Use long division for polynomials,done,alg2/A-APR.D.6-2.json,pass,pass,2026-12-15 21:22,"alg2 part 1: polynomials, equations, series"
+1390,A-REI.A.2-1,Algebra 2,Math,Reasoning with Equations & Inequalities,Rational and radical equations,Solve rational equations,done,alg2/A-REI.A.2-1.json,pass,pass,2026-12-15 21:22,"alg2 part 1: polynomials, equations, series"
+1391,A-REI.A.2-2,Algebra 2,Math,Reasoning with Equations & Inequalities,Rational and radical equations,Solve radical equations and check for extraneous solutions,done,alg2/A-REI.A.2-2.json,pass,pass,2026-12-15 21:22,"alg2 part 1: polynomials, equations, series"
+1392,A-REI.C.7-1,Algebra 2,Math,Reasoning with Equations & Inequalities,Linear-quadratic systems,Solve a system of a line and a quadratic algebraically,done,alg2/A-REI.C.7-1.json,pass,pass,2026-12-15 21:23,"alg2 part 1: polynomials, equations, series"
+1393,A-REI.C.7-2,Algebra 2,Math,Reasoning with Equations & Inequalities,Linear-quadratic systems,Solve graphically,done,alg2/A-REI.C.7-2.json,pass,pass,2026-12-15 21:23,"alg2 part 1: polynomials, equations, series"
+1394,A-REI.D.11-1,Algebra 2,Math,Reasoning with Equations & Inequalities,Solve f(x) = g(x) with graphs and tables,Explain intersection x-values as solutions of f(x) = g(x),done,alg2/A-REI.D.11-1.json,pass,pass,2026-12-15 21:23,"alg2 part 1: polynomials, equations, series"
+1395,A-REI.D.11-2,Algebra 2,Math,Reasoning with Equations & Inequalities,Solve f(x) = g(x) with graphs and tables,Find approximate solutions with technology or tables,done,alg2/A-REI.D.11-2.json,pass,pass,2026-12-15 21:25,"alg2 part 1: polynomials, equations, series"
+1396,A-SSE.B.4-1,Algebra 2,Math,Seeing Structure in Expressions,Finite geometric series,Derive the sum formula for a finite geometric series,done,alg2/A-SSE.B.4-1.json,pass,pass,2026-12-15 21:24,"alg2 part 1: polynomials, equations, series"
+1397,A-SSE.B.4-2,Algebra 2,Math,Seeing Structure in Expressions,Finite geometric series,Use the formula to solve problems (mortgage payments),done,alg2/A-SSE.B.4-2.json,pass,pass,2026-12-15 21:25,"alg2 part 1: polynomials, equations, series"
 1398,F-BF.B.4-1,Algebra 2,Math,Building Functions,Inverse functions,Solve f(x) = c to find an inverse,todo,alg2/F-BF.B.4-1.json,,,,
 1399,F-BF.B.4-2,Algebra 2,Math,Building Functions,Inverse functions,Verify inverses by composition,todo,alg2/F-BF.B.4-2.json,,,,
 1400,F-BF.B.4-3,Algebra 2,Math,Building Functions,Inverse functions,Read inverse values from graphs and tables,todo,alg2/F-BF.B.4-3.json,,,,

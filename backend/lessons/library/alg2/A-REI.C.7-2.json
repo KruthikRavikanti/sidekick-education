@@ -1,0 +1,408 @@
+{
+ "id": "alg2-rei7-2",
+ "tag": "SYSTEMS · ON THE GRAPH",
+ "title": "Zero, one or two",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "A-REI.C.7-2",
+  "name": "Solve a line and a quadratic graphically",
+  "slip": "Reports one point and misses the other"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "How many?",
+  "problem": "A line and a parabola are graphed. How many intersection points are possible?",
+  "kid_answer": "",
+  "answer": "0, 1, or 2",
+  "open": true
+ },
+ "facts": [
+  "2 × 2 = 4",
+  "0 + 1 = 1",
+  "1 + 1 = 2"
+ ],
+ "trick": "A line can miss the U, just touch it, or pass through it. So a line and a parabola meet 0, 1 or 2 times. Read every crossing.",
+ "end": "Zero, one or two!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a parabola.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "coordgrid",
+         "at": "full",
+         "big": true,
+         "xmin": -4,
+         "xmax": 4,
+         "ymin": -2,
+         "ymax": 6
+        },
+        {
+         "op": "graph",
+         "id": "p",
+         "rule": "x^2"
+        }
+       ]
+      },
+      "The parabola y = x²."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can a line miss a parabola completely?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Miss it?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Picture a line below the U.",
+      "reply": {
+       "no": [
+        "It can.",
+        "A line below the bottom of the U never touches it."
+       ],
+       "yes": "Right! It can miss."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "This line is below the U. 0 crossings.",
+       "do": [
+        {
+         "op": "line",
+         "id": "p",
+         "m": 0,
+         "b": -1,
+         "color": "orange",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "This one just touches the bottom. 1 crossing.",
+       "do": [
+        {
+         "op": "line",
+         "id": "p",
+         "m": 0,
+         "b": 0,
+         "color": "lime",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "This one cuts through. 2 crossings.",
+       "do": [
+        {
+         "op": "line",
+         "id": "p",
+         "m": 1,
+         "b": 2,
+         "color": "cream",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "coordgrid",
+       "at": "full",
+       "big": true,
+       "xmin": -4,
+       "xmax": 4,
+       "ymin": -2,
+       "ymax": 6
+      },
+      {
+       "op": "graph",
+       "id": "y",
+       "rule": "x^2"
+      },
+      {
+       "op": "line",
+       "id": "y",
+       "m": 0,
+       "b": 4,
+       "color": "orange"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Read the solutions of y = x² and y = 4."
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Solutions",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "(−2, 4) and (2, 4)",
+        "hear": "(−2, 4) and (2, 4)"
+       },
+       {
+        "id": "no",
+        "t": "(2, 4) only",
+        "hear": "(2, 4) only"
+       }
+      ],
+      "right": "ok",
+      "hint": "Look on both sides of the U.",
+      "not_yet": "Not quite yet. The line crosses on the left too, at (−2, 4).",
+      "then": [
+       {
+        "op": "point",
+        "id": "y",
+        "x": -2,
+        "y": 4,
+        "label": "(−2, 4)",
+        "color": "sun"
+       },
+       {
+        "op": "point",
+        "id": "y",
+        "x": 2,
+        "y": 4,
+        "label": "(2, 4)",
+        "color": "sun"
+       }
+      ],
+      "after": "Both!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A line can miss the U, just touch it, or pass through it. So a line and a parabola meet 0, 1 or 2 times. Read every crossing!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "coordgrid",
+       "at": "full",
+       "big": true,
+       "xmin": -4,
+       "xmax": 4,
+       "ymin": -2,
+       "ymax": 6
+      },
+      {
+       "op": "graph",
+       "id": "f",
+       "rule": "x^2"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How many crossings are possible?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Possible crossings",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "0, 1 or 2",
+        "hear": "0, 1 or 2"
+       },
+       {
+        "id": "no",
+        "t": "always 2",
+        "hear": "always 2"
+       }
+      ],
+      "right": "ok",
+      "hint": "Can a line miss?",
+      "not_yet": "Not quite yet. A line can miss, touch or cut through: 0, 1 or 2.",
+      "then": [
+       {
+        "op": "line",
+        "id": "f",
+        "m": 0,
+        "b": -1,
+        "color": "orange"
+       },
+       {
+        "op": "line",
+        "id": "f",
+        "m": 0,
+        "b": 0,
+        "color": "lime"
+       },
+       {
+        "op": "line",
+        "id": "f",
+        "m": 1,
+        "b": 2,
+        "color": "cream"
+       }
+      ],
+      "after": [
+       {
+        "t": "Zero, one or two!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "0, 1 or 2."
+    }
+   ]
+  }
+ ]
+}

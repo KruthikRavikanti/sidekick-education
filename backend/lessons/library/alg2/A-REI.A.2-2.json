@@ -1,0 +1,444 @@
+{
+ "id": "alg2-rei2-2",
+ "tag": "EQUATIONS · SQUARE ROOTS",
+ "title": "Squaring can add fakes: check",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "A-REI.A.2-2",
+  "name": "Solve radical equations and check for extraneous solutions",
+  "slip": "Keeps every answer without checking"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Solve the root",
+  "problem": "Solve √(x + 2) = x.",
+  "kid_answer": "",
+  "answer": "x = 2 (x = −1 does not check)",
+  "open": true
+ },
+ "facts": [
+  "2 + 2 = 4",
+  "2 × 2 = 4",
+  "−1 + 2 = 1",
+  "1 × 1 = 1",
+  "2 × 5 = 10",
+  "10 − 1 = 9",
+  "3 × 3 = 9"
+ ],
+ "trick": "Squaring both sides can bring in answers that don't fit the original. A square root is never negative, so check every answer.",
+ "end": "Squaring can add fakes: check!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two graphs.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "coordgrid",
+         "at": "full",
+         "big": true,
+         "xmin": -3,
+         "xmax": 4,
+         "ymin": -2,
+         "ymax": 5
+        },
+        {
+         "op": "graph",
+         "id": "p",
+         "rule": "sqrt(x+2)"
+        },
+        {
+         "op": "line",
+         "id": "p",
+         "m": 1,
+         "b": 0,
+         "color": "orange"
+        }
+       ]
+      },
+      "The graphs of y = √(x + 2) and y = x."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "After squaring, do all the answers work in the original?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "All work?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "A square root can't be negative.",
+      "reply": {
+       "yes": [
+        "Some can be fakes.",
+        "Squaring can add an answer that doesn't fit. Always check."
+       ],
+       "no": "Right! Check them."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Square both sides: x + 2 = x². So x² − x − 2 = 0.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "x + 2 = x²",
+          "x² − x − 2 = 0",
+          "(x − 2)(x + 1) = 0"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      {
+       "t": "That gives x = 2 or x = −1.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "x = 2 or x = −1",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Check: √4 = 2 works. √1 = 1, not −1. So only x = 2.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "w2",
+         "piece": "coordgrid",
+         "at": "full",
+         "big": true,
+         "xmin": -3,
+         "xmax": 4,
+         "ymin": -2,
+         "ymax": 5
+        },
+        {
+         "op": "graph",
+         "id": "w2",
+         "rule": "sqrt(x+2)"
+        },
+        {
+         "op": "line",
+         "id": "w2",
+         "m": 1,
+         "b": 0,
+         "color": "orange"
+        },
+        {
+         "op": "point",
+         "id": "w2",
+         "x": 2,
+         "y": 2,
+         "label": "(2, 2)",
+         "color": "sun",
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "equation",
+       "at": "full",
+       "left": "√(2x − 1)",
+       "right": "3",
+       "sign": "="
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Solve the square root of 2x − 1 equals 3."
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "x",
+      "right": 5,
+      "proof": "10 ÷ 2 = 5",
+      "tiles": [
+       5,
+       2,
+       4
+      ],
+      "slip": 2,
+      "then": [
+       {
+        "op": "both",
+        "id": "y",
+        "text": "square"
+       },
+       {
+        "op": "step",
+        "id": "y",
+        "left": "2x − 1",
+        "right": "9"
+       },
+       {
+        "op": "both",
+        "id": "y",
+        "text": "+ 1"
+       },
+       {
+        "op": "step",
+        "id": "y",
+        "left": "2x",
+        "right": "10"
+       },
+       {
+        "op": "both",
+        "id": "y",
+        "text": "÷ 2"
+       },
+       {
+        "op": "step",
+        "id": "y",
+        "left": "x",
+        "right": "5"
+       }
+      ],
+      "hint": "Square both sides: 2x − 1 = 9.",
+      "not_yet": "Not quite yet. Squaring gives 2x − 1 = 9, so 2x = 10 and x = 5. √9 = 3 checks.",
+      "after": "5!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Squaring both sides can bring in answers that don't fit the original. A square root is never negative, so check every answer!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "coordgrid",
+       "at": "full",
+       "big": true,
+       "xmin": -3,
+       "xmax": 4,
+       "ymin": -2,
+       "ymax": 5
+      },
+      {
+       "op": "graph",
+       "id": "f",
+       "rule": "sqrt(x+2)"
+      },
+      {
+       "op": "line",
+       "id": "f",
+       "m": 1,
+       "b": 0,
+       "color": "orange"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the answer?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Answer",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "x = 2 only",
+        "hear": "x = 2 only"
+       },
+       {
+        "id": "no",
+        "t": "x = 2 and x = −1",
+        "hear": "x = 2 and x = −1"
+       }
+      ],
+      "right": "ok",
+      "hint": "Check −1 in the original.",
+      "not_yet": "Not quite yet. √1 = 1, not −1, so −1 is a fake. Only x = 2.",
+      "then": [
+       {
+        "op": "point",
+        "id": "f",
+        "x": 2,
+        "y": 2,
+        "label": "(2, 2)",
+        "color": "sun"
+       }
+      ],
+      "after": [
+       {
+        "t": "Squaring can add fakes: check!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "x = 2. Squaring can add fakes: check."
+    }
+   ]
+  }
+ ]
+}

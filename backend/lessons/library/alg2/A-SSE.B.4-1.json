@@ -1,0 +1,393 @@
+{
+ "id": "alg2-sse4-1",
+ "tag": "SERIES · DOUBLING SUMS",
+ "title": "Double it and subtract",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "A-SSE.B.4-1",
+  "name": "Derive the sum formula for a finite geometric series",
+  "slip": "Uses the formula for adding the same amount"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Add the doubles",
+  "problem": "Find 1 + 2 + 4 + 8 + ... + 512 (10 terms).",
+  "kid_answer": "",
+  "answer": "1,023",
+  "open": true
+ },
+ "facts": [
+  "512 × 2 = 1,024",
+  "1,024 − 1 = 1,023",
+  "3 × 2 = 6",
+  "48 × 2 = 96",
+  "96 − 3 = 93",
+  "1 + 512 = 513",
+  "513 × 5 = 2,565",
+  "2 − 1 = 1"
+ ],
+ "trick": "These terms multiply by 2, so the add-the-ends trick doesn't work. Instead, double the whole sum and subtract: almost everything cancels.",
+ "end": "Double it and subtract!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a doubling list.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "sequence",
+         "at": "full",
+         "terms": [
+          1,
+          2,
+          4,
+          8
+         ]
+        },
+        {
+         "op": "gaps",
+         "id": "p"
+        }
+       ]
+      },
+      "1, 2, 4, 8: each term doubles."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can you add first and last and multiply by half the terms here?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "That trick?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "That trick needs the same jump each time.",
+      "reply": {
+       "yes": [
+        "Not for doubling.",
+        "That works when you add the same amount. These terms multiply."
+       ],
+       "no": "Right! A new trick."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Call the sum S. Double it: every term moves up one, and 1,024 joins the end.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "S = 1 + 2 + 4 + … + 512",
+          "2S = 2 + 4 + … + 512 + 1,024"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      {
+       "t": "Subtract S from 2S. Everything cancels except 1,024 and 1.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "2S − S = 1,024 − 1",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "So S = 1,023.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "S = 1,023",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "sequence",
+       "at": "full",
+       "terms": [
+        3,
+        6,
+        12,
+        24,
+        48
+       ]
+      },
+      {
+       "op": "gaps",
+       "id": "y"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Find 3 + 6 + 12 + 24 + 48."
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Sum",
+      "right": 93,
+      "proof": "96 − 3 = 93",
+      "tiles": [
+       93,
+       96,
+       75
+      ],
+      "slip": 96,
+      "then": [
+       {
+        "op": "putaway",
+        "id": "y"
+       },
+       {
+        "op": "put",
+        "id": "y2",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "2S − S = 96 − 3",
+         "S = 93"
+        ],
+        "size": "big"
+       }
+      ],
+      "hint": "Double it: the 96 joins, and 3 drops out.",
+      "not_yet": "Not quite yet. 96 forgets to take away the 3. 2S − S = 96 − 3 = 93.",
+      "after": "93!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "These terms multiply by 2, so the add-the-ends trick doesn't work. Instead, double the whole sum and subtract: almost everything cancels!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y2"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "sequence",
+       "at": "full",
+       "terms": [
+        1,
+        2,
+        4,
+        8
+       ]
+      },
+      {
+       "op": "gaps",
+       "id": "f"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the sum?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Sum",
+      "right": 1023,
+      "proof": "1,024 − 1 = 1,023",
+      "tiles": [
+       1023,
+       1024,
+       2565
+      ],
+      "slip": 2565,
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "S = 1 + 2 + 4 + … + 512",
+         "2S = 2 + 4 + … + 512 + 1,024",
+         "2S − S = 1,024 − 1",
+         "S = 1,023"
+        ],
+        "size": "big"
+       }
+      ],
+      "hint": "Double it and subtract.",
+      "not_yet": "Not quite yet. 2,565 adds the same amount each time. Doubling and subtracting gives 1,023.",
+      "after": [
+       {
+        "t": "Double it and subtract!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "1,023. Double it and subtract."
+    }
+   ]
+  }
+ ]
+}
