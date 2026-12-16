@@ -1,0 +1,442 @@
+{
+ "id": "geo-srt5-1",
+ "tag": "SIMILARITY · SHADOWS",
+ "title": "Height with height, shadow with shadow",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "G-SRT.B.5-1",
+  "name": "Find unknown lengths with similar triangles",
+  "slip": "Matches sides that don't correspond"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "How tall?",
+  "problem": "A 6-foot person casts a 4-foot shadow. A tree casts a 20-foot shadow at the same time. How tall is the tree?",
+  "kid_answer": "",
+  "answer": "30 feet",
+  "open": true
+ },
+ "facts": [
+  "6 × 20 = 120",
+  "120 ÷ 4 = 30",
+  "20 ÷ 4 = 5",
+  "6 × 5 = 30",
+  "8 × 15 = 120",
+  "120 ÷ 5 = 24",
+  "15 ÷ 5 = 3",
+  "8 × 3 = 24"
+ ],
+ "trick": "The sun hits both at the same angle, so the triangles are similar. Match height with height and shadow with shadow in your proportion.",
+ "end": "Height with height, shadow with shadow!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a person and a tree.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "shadows",
+         "at": "full",
+         "items": [
+          {
+           "kind": "person",
+           "h": 6,
+           "s": 4
+          },
+          {
+           "kind": "tree",
+           "h": 30,
+           "s": 20,
+           "ht": "?"
+          }
+         ]
+        }
+       ]
+      },
+      "A 6-foot person and a tree, with their shadows."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should the person's height go with the tree's height?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Height with height?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Match the same kind of side.",
+      "reply": {
+       "no": [
+        "Match the same kind of side.",
+        "Height goes with height, and shadow with shadow."
+       ],
+       "yes": "Right! Height with height."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The sun's rays make two right triangles with the same angles.",
+       "do": [
+        {
+         "op": "rays",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Height goes with height: 6 and the tree's height.",
+       "do": [
+        {
+         "op": "match",
+         "id": "p",
+         "which": "height",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Shadow goes with shadow: 4 and 20.",
+       "do": [
+        {
+         "op": "match",
+         "id": "p",
+         "which": "shadow",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "So 6/4 = x/20. Cross multiply: 4x is 120, and x is 30.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "proportion",
+         "at": "full",
+         "a": 6,
+         "b": 4,
+         "c": "x",
+         "d": 20
+        },
+        {
+         "op": "cross",
+         "id": "w",
+         "when": 0.3
+        },
+        {
+         "op": "products",
+         "id": "w",
+         "when": 0.5
+        },
+        {
+         "op": "solve",
+         "id": "w",
+         "when": 0.8
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "similar",
+       "at": "full",
+       "sides": [
+        5,
+        8,
+        10
+       ],
+       "k": 3
+      },
+      {
+       "op": "sides",
+       "id": "y",
+       "show": "both"
+      },
+      {
+       "op": "hide",
+       "id": "y",
+       "which": "big",
+       "side": 1
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Similar triangles have sides 5 and 8, matching 15 and x. Find x."
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "x",
+      "right": 24,
+      "proof": "8 × 3 = 24",
+      "tiles": [
+       24,
+       18,
+       40
+      ],
+      "slip": 18,
+      "then": [
+       {
+        "op": "putaway",
+        "id": "y"
+       },
+       {
+        "op": "put",
+        "id": "y2",
+        "piece": "similar",
+        "at": "full",
+        "sides": [
+         5,
+         8,
+         10
+        ],
+        "k": 3
+       },
+       {
+        "op": "sides",
+        "id": "y2",
+        "show": "both"
+       },
+       {
+        "op": "match",
+        "id": "y2",
+        "side": 1
+       },
+       {
+        "op": "scale",
+        "id": "y2"
+       }
+      ],
+      "hint": "15 is 3 times 5.",
+      "not_yet": "Not quite yet. 18 adds 10. The factor is 3, so x = 8 × 3 = 24.",
+      "after": "24!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The sun hits both at the same angle, so the triangles are similar. Match height with height and shadow with shadow in your proportion!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y2"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "shadows",
+       "at": "full",
+       "items": [
+        {
+         "kind": "person",
+         "h": 6,
+         "s": 4
+        },
+        {
+         "kind": "tree",
+         "h": 30,
+         "s": 20,
+         "ht": "?"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How tall is the tree?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Tree height",
+      "right": 30,
+      "proof": "120 ÷ 4 = 30",
+      "tiles": [
+       30,
+       120,
+       13
+      ],
+      "slip": 120,
+      "then": [
+       {
+        "op": "rays",
+        "id": "f"
+       },
+       {
+        "op": "match",
+        "id": "f",
+        "which": "height"
+       },
+       {
+        "op": "label",
+        "id": "f",
+        "item": 1,
+        "ht": "30"
+       }
+      ],
+      "hint": "6/4 = x/20.",
+      "not_yet": "Not quite yet. 120 is 6 × 20. Divide by 4: 30.",
+      "after": [
+       {
+        "t": "Height with height, shadow with shadow!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "30 feet. Height with height."
+    }
+   ]
+  }
+ ]
+}

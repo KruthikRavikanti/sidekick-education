@@ -574,3 +574,21 @@ refuses('revolve big half circle', () => run('revolve', { shape: 'half circle', 
 // anglepair: numbered crossing angles for proofs
 r = run('anglepair', { kind: 'cross', known: 70, nums: true }, []); ok('anglepair nums', ['1', '2', '3', '4'].every((n) => r.text.includes(n)));
 refuses('anglepair nums only cross', () => run('anglepair', { kind: 'straight', known: 70, nums: true }));
+// trigratio: exact legs
+r = run('trigratio', { legs: [3, 4], label: 'x' }, [{ op: 'lengths' }, { op: 'ratio', which: 'sin' }]); ok('trig legs sin', r.text.includes('3 ÷ 5 = 0.6') && r.text.includes('sin x'));
+r = run('trigratio', { legs: [3, 4] }, [{ op: 'ratio', which: 'tan' }]); ok('trig legs tan', r.text.includes('3 ÷ 4 = 0.75'));
+r = run('trigratio', { legs: [5, 5] }, [{ op: 'ratio', which: 'tan' }]); ok('trig legs 45', r.text.includes('45°') && r.text.includes('5 ÷ 5 = 1'));
+r = run('trigratio', { angle: 30, hyp: 10 }, [{ op: 'ratio', which: 'sin' }]); ok('trig angle sin', r.text.includes('5 ÷ 10'));
+refuses('trig legs flat', () => run('trigratio', { legs: [1, 20] }));
+// sidesplit: parallel cut and proportion
+r = run('sidesplit', { left: [3, 6], right: [4, 'x'] }, [{ op: 'cut' }, { op: 'ratio' }]); ok('sidesplit ratio', r.text.includes('3/6 = 4/x'));
+refuses('sidesplit mismatch', () => run('sidesplit', { left: [3, 6], right: [4, 5] }));
+// shadows: two items to scale, rays and matching sides
+r = run('shadows', { items: [{ kind: 'person', h: 6, s: 4 }, { kind: 'tree', h: 30, s: 20, ht: '?' }] }, [{ op: 'rays' }, { op: 'match', which: 'height' }]); ok('shadows two', r.text.includes('?') && r.text.includes('20') && r.html.includes('ray1'));
+r = run('shadows', { items: [{ kind: 'tree', h: 50, s: 50, ht: '?' }], angle: '45°' }, [{ op: 'angle' }]); ok('shadows angle', r.text.includes('45°'));
+refuses('shadows three', () => run('shadows', { items: [{ h: 1, s: 1 }, { h: 1, s: 1 }, { h: 1, s: 1 }] }));
+// altitude: three similar right triangles
+r = run('altitude', {}, [{ op: 'pull' }, { op: 'angles' }]); ok('altitude pull', r.text.includes('same shape, three sizes') && r.html.includes('data-part="whole"'));
+// similar: angle labels at the corners
+r = run('similar', { sides: [9.4, 7.66, 8.66], k: 1.5, angles: { small: ['50°', '60°', '?'], big: ['50°', '?', '70°'] } }, [{ op: 'angle', which: 'small', i: 2, text: '70°' }]); ok('similar angles', r.text.includes('70°') && r.text.includes('60°') && (r.text.match(/\?/g) || []).length === 1);
+refuses('similar angles rect', () => run('similar', { shape: 'rectangle', sides: [2, 3], k: 2, angles: { small: ['a', 'b', 'c'] } }));

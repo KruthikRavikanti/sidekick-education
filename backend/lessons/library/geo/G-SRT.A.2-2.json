@@ -1,0 +1,374 @@
+{
+ "id": "geo-srt2-2",
+ "tag": "SIMILARITY · WHAT IT MEANS",
+ "title": "Same angles, sides in ratio",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "G-SRT.A.2-2",
+  "name": "Know similar means equal angles and proportional sides",
+  "slip": "Thinks similar figures need equal sides"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "What makes them similar?",
+  "problem": "Do similar figures need equal sides or equal angles?",
+  "kid_answer": "",
+  "answer": "Equal angles and proportional sides",
+  "open": true
+ },
+ "facts": [
+  "3 × 1.5 = 4.5",
+  "4 × 1.5 = 6",
+  "5 × 1.5 = 7.5",
+  "3 ÷ 2 = 1.5",
+  "5 ÷ 4 = 1.25",
+  "2 × 1.5 = 3"
+ ],
+ "trick": "Similar figures have the same angles, and every side is multiplied by the same scale factor. The sides themselves can be any size.",
+ "end": "Same angles, sides in ratio!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two triangles.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "similar",
+         "at": "full",
+         "sides": [
+          3,
+          4,
+          5
+         ],
+         "k": 1.5
+        },
+        {
+         "op": "sides",
+         "id": "p",
+         "show": "both"
+        }
+       ]
+      },
+      "Two triangles of the same shape."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Do similar figures need equal sides?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Equal sides?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "A photo and its enlargement are similar.",
+      "reply": {
+       "yes": [
+        "Then they'd be the same size.",
+        "Similar shapes can be different sizes. Their sides are in proportion."
+       ],
+       "no": "Right! Sizes can differ."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The big triangle's sides are each 1.5 times the small one's.",
+       "do": [
+        {
+         "op": "match",
+         "id": "p",
+         "side": 0,
+         "when": 0.3
+        },
+        {
+         "op": "scale",
+         "id": "p",
+         "when": 0.6
+        }
+       ]
+      },
+      "The angles stay the same. Same shape, new size.",
+      "So similar means equal angles and sides in the same ratio."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "similar",
+       "at": "full",
+       "sides": [
+        2,
+        4
+       ],
+       "k": 1.5,
+       "shape": "rectangle"
+      },
+      {
+       "op": "sides",
+       "id": "y",
+       "show": "small"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Is a 2 by 4 rectangle similar to a 3 by 5 rectangle?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Similar?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Divide each side by its matching side.",
+      "not_yet": "Not quite yet. 3 ÷ 2 = 1.5 but 5 ÷ 4 = 1.25. The factors differ, so they're not similar.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "y"
+       },
+       {
+        "op": "put",
+        "id": "y2",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "3 ÷ 2 = 1.5",
+         "5 ÷ 4 = 1.25",
+         "different: not similar"
+        ],
+        "size": "big"
+       }
+      ],
+      "after": "No! The factors differ."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Similar figures have the same angles, and every side is multiplied by the same scale factor. The sides themselves can be any size!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y2"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "similar",
+       "at": "full",
+       "sides": [
+        3,
+        4,
+        5
+       ],
+       "k": 1.5
+      },
+      {
+       "op": "sides",
+       "id": "f",
+       "show": "both"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What do similar figures need?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Similar figures need",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "equal angles",
+        "hear": "equal angles"
+       },
+       {
+        "id": "no",
+        "t": "equal sides",
+        "hear": "equal sides"
+       }
+      ],
+      "right": "ok",
+      "hint": "Can a photo and its enlargement be similar?",
+      "not_yet": "Not quite yet. Sides can differ. Similar needs equal angles, with sides in the same ratio.",
+      "then": [
+       {
+        "op": "match",
+        "id": "f",
+        "side": 0
+       },
+       {
+        "op": "scale",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Same angles, sides in ratio!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Same angles, and sides in ratio."
+    }
+   ]
+  }
+ ]
+}

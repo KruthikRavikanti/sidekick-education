@@ -1,0 +1,383 @@
+{
+ "id": "geo-srt6-2",
+ "tag": "TRIG · SIN, COS, TAN",
+ "title": "Name the sides from the angle",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "G-SRT.C.6-2",
+  "name": "Define sine, cosine, tangent for acute angles",
+  "slip": "Swaps opposite and adjacent"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Three ratios",
+  "problem": "In a right triangle with legs 3 and 4 and hypotenuse 5, find sin, cos, and tan of the angle opposite the side 3.",
+  "kid_answer": "",
+  "answer": "3/5, 4/5, 3/4",
+  "open": true
+ },
+ "facts": [
+  "3 ÷ 5 = 0.6",
+  "4 ÷ 5 = 0.8",
+  "3 ÷ 4 = 0.75"
+ ],
+ "trick": "Stand at the angle. Opposite is across from it, adjacent touches it, and the hypotenuse is the longest side. Sine is opposite over hypotenuse, cosine adjacent over hypotenuse, tangent opposite over adjacent.",
+ "end": "Name the sides from the angle!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a right triangle.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "trigratio",
+         "at": "full",
+         "legs": [
+          3,
+          4
+         ],
+         "label": "x"
+        },
+        {
+         "op": "lengths",
+         "id": "p"
+        }
+       ]
+      },
+      "A right triangle with sides 3, 4 and 5, and angle x."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "For angle x, is the side 3 opposite it?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "3 is opposite?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Opposite means across from the angle.",
+      "reply": {
+       "no": [
+        "Look across from x.",
+        "3 is the side across from x, so it's opposite."
+       ],
+       "yes": "Right! 3 is opposite."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "From angle x: 3 is opposite, 4 is adjacent, and 5 is the hypotenuse.",
+       "do": [
+        {
+         "op": "names",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Sine is opposite over hypotenuse: 3/5.",
+       "do": [
+        {
+         "op": "ratio",
+         "id": "p",
+         "which": "sin",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Cosine is adjacent over hypotenuse: 4/5.",
+       "do": [
+        {
+         "op": "ratio",
+         "id": "p",
+         "which": "cos",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Tangent is opposite over adjacent: 3/4.",
+       "do": [
+        {
+         "op": "ratio",
+         "id": "p",
+         "which": "tan",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "trigratio",
+       "at": "full",
+       "legs": [
+        4,
+        3
+       ],
+       "label": "y"
+      },
+      {
+       "op": "lengths",
+       "id": "y"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Now stand at the other angle, y. What is sin y?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "sin y",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "4/5",
+        "hear": "4/5"
+       },
+       {
+        "id": "no",
+        "t": "3/5",
+        "hear": "3/5"
+       }
+      ],
+      "right": "ok",
+      "hint": "What's across from y?",
+      "not_yet": "Not quite yet. From y, the side across is 4. sin y = 4/5.",
+      "then": [
+       {
+        "op": "names",
+        "id": "y"
+       },
+       {
+        "op": "ratio",
+        "id": "y",
+        "which": "sin"
+       }
+      ],
+      "after": "4/5!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Stand at the angle. Opposite is across from it, adjacent touches it, and the hypotenuse is the longest side. Sine is opposite over hypotenuse, cosine adjacent over hypotenuse, tangent opposite over adjacent!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "trigratio",
+       "at": "full",
+       "legs": [
+        3,
+        4
+       ],
+       "label": "x"
+      },
+      {
+       "op": "lengths",
+       "id": "f"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is sin x?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "sin x",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "3/5",
+        "hear": "3/5"
+       },
+       {
+        "id": "no",
+        "t": "4/5",
+        "hear": "4/5"
+       }
+      ],
+      "right": "ok",
+      "hint": "Opposite over hypotenuse.",
+      "not_yet": "Not quite yet. 4/5 uses the adjacent side. Opposite over hypotenuse is 3/5.",
+      "then": [
+       {
+        "op": "names",
+        "id": "f"
+       },
+       {
+        "op": "ratio",
+        "id": "f",
+        "which": "sin"
+       }
+      ],
+      "after": [
+       {
+        "t": "Name the sides from the angle!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "3/5. Name the sides from the angle."
+    }
+   ]
+  }
+ ]
+}

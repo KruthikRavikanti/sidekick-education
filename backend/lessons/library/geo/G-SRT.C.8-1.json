@@ -1,0 +1,345 @@
+{
+ "id": "geo-srt8-1",
+ "tag": "TRIG · MISSING SIDES",
+ "title": "Pick the ratio, then multiply",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "G-SRT.C.8-1",
+  "name": "Find missing sides with trig ratios",
+  "slip": "Uses the calculator in the wrong mode"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Find the side",
+  "problem": "A right triangle has a 30° angle and a hypotenuse of 10. How long is the side opposite the 30° angle?",
+  "kid_answer": "",
+  "answer": "5",
+  "open": true
+ },
+ "facts": [
+  "10 × 0.5 = 5",
+  "10 × 0.866 = 8.66",
+  "7 × 1 = 7",
+  "7 × 2 = 14"
+ ],
+ "trick": "Name the sides you have and want, then pick sin, cos or tan. Keep the calculator in degree mode for angles in degrees.",
+ "end": "Pick the ratio, then multiply!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a right triangle.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "trigratio",
+         "at": "full",
+         "angle": 30,
+         "hyp": 10
+        },
+        {
+         "op": "names",
+         "id": "p"
+        }
+       ]
+      },
+      "A right triangle: a 30° angle and a hypotenuse of 10."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should your calculator be in degree mode for this angle?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Degree mode?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "The angle is given in degrees.",
+      "reply": {
+       "no": [
+        "Use degrees here.",
+        "The angle is 30 degrees, so the calculator must be in degree mode."
+       ],
+       "yes": "Right! Degree mode."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "We have the hypotenuse and want the opposite side. That's sine.",
+      {
+       "t": "sin 30° is opposite over 10.",
+       "do": [
+        {
+         "op": "ratio",
+         "id": "p",
+         "which": "sin",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "sin 30° is 0.5, so the opposite side is 10 times 0.5: 5.",
+       "do": [
+        {
+         "op": "lengths",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "trigratio",
+       "at": "full",
+       "legs": [
+        7,
+        7
+       ],
+       "label": "45°"
+      },
+      {
+       "op": "names",
+       "id": "y"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! The angle is 45 degrees and the adjacent side is 7. How long is the opposite side?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Opposite",
+      "right": 7,
+      "proof": "7 × 1 = 7",
+      "tiles": [
+       7,
+       14,
+       10
+      ],
+      "slip": 14,
+      "then": [
+       {
+        "op": "lengths",
+        "id": "y"
+       },
+       {
+        "op": "ratio",
+        "id": "y",
+        "which": "tan"
+       }
+      ],
+      "hint": "Opposite and adjacent: tangent. tan 45° = 1.",
+      "not_yet": "Not quite yet. 14 doubles it. tan 45° = 1, so the opposite side is 7 × 1 = 7.",
+      "after": "7!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Name the sides you have and want, then pick sin, cos or tan. Keep the calculator in degree mode for angles in degrees!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "trigratio",
+       "at": "full",
+       "angle": 30,
+       "hyp": 10
+      },
+      {
+       "op": "names",
+       "id": "f"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How long is the opposite side?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Opposite side",
+      "right": 5,
+      "proof": "10 × 0.5 = 5",
+      "tiles": [
+       5,
+       8.66,
+       20
+      ],
+      "slip": 8.66,
+      "then": [
+       {
+        "op": "ratio",
+        "id": "f",
+        "which": "sin"
+       },
+       {
+        "op": "lengths",
+        "id": "f"
+       }
+      ],
+      "hint": "Opposite and hypotenuse: sine.",
+      "not_yet": "Not quite yet. 8.66 is the adjacent side. Opposite uses sine: 10 × 0.5 = 5.",
+      "after": [
+       {
+        "t": "Pick the ratio, then multiply!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "5. Pick the ratio, then multiply."
+    }
+   ]
+  }
+ ]
+}

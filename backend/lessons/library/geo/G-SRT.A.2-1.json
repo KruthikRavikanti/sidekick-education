@@ -1,0 +1,373 @@
+{
+ "id": "geo-srt2-1",
+ "tag": "SIMILARITY · CHECK EVERY PAIR",
+ "title": "Every pair, same factor",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "G-SRT.A.2-1",
+  "name": "Decide if figures are similar using transformations",
+  "slip": "Checks only one pair of sides"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Same shape?",
+  "problem": "Triangle A has sides 3, 4, 5. Triangle B has sides 6, 8, 10. Similar? What is the scale factor?",
+  "kid_answer": "",
+  "answer": "Yes; 2",
+  "open": true
+ },
+ "facts": [
+  "3 × 2 = 6",
+  "4 × 2 = 8",
+  "5 × 2 = 10",
+  "6 ÷ 3 = 2",
+  "8 ÷ 4 = 2",
+  "10 ÷ 5 = 2",
+  "11 ÷ 5 = 2.2"
+ ],
+ "trick": "Similar shapes grow by one scale factor on every side. Check all three pairs. One pair matching isn't enough.",
+ "end": "Every pair, same factor!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two triangles.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "similar",
+         "at": "full",
+         "sides": [
+          3,
+          4,
+          5
+         ],
+         "k": 2
+        },
+        {
+         "op": "sides",
+         "id": "p",
+         "show": "both"
+        }
+       ]
+      },
+      "Two triangles: 3, 4, 5 and 6, 8, 10."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is one matching pair of sides enough to check?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "One pair?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "The other sides could grow by a different amount.",
+      "reply": {
+       "yes": [
+        "Check them all.",
+        "The other sides might not grow the same way. Check every pair."
+       ],
+       "no": "Right! Check every pair."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "6 is 2 times 3.",
+       "do": [
+        {
+         "op": "match",
+         "id": "p",
+         "side": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "8 is 2 times 4.",
+       "do": [
+        {
+         "op": "match",
+         "id": "p",
+         "side": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "10 is 2 times 5. Every pair has the same scale factor: 2.",
+       "do": [
+        {
+         "op": "match",
+         "id": "p",
+         "side": 2,
+         "when": 0.4
+        },
+        {
+         "op": "scale",
+         "id": "p",
+         "when": 0.7
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "6 ÷ 3 = 2",
+        "8 ÷ 4 = 2",
+        "11 ÷ 5 = 2.2"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Sides 3, 4, 5 and 6, 8, 11. Are these triangles similar?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Similar?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Check all three pairs.",
+      "not_yet": "Not quite yet. The last pair gives 2.2, not 2. One factor must fit every pair.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "2.2 isn't 2: not similar"
+       }
+      ],
+      "after": "No! Not similar."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Similar shapes grow by one scale factor on every side. Check all three pairs. One pair matching isn't enough!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "similar",
+       "at": "full",
+       "sides": [
+        3,
+        4,
+        5
+       ],
+       "k": 2
+      },
+      {
+       "op": "sides",
+       "id": "f",
+       "show": "both"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the scale factor?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Scale factor",
+      "right": 2,
+      "proof": "6 ÷ 3 = 2",
+      "tiles": [
+       2,
+       3,
+       6
+      ],
+      "slip": 3,
+      "then": [
+       {
+        "op": "match",
+        "id": "f",
+        "side": -1
+       },
+       {
+        "op": "scale",
+        "id": "f"
+       }
+      ],
+      "hint": "Divide a big side by its small side.",
+      "not_yet": "Not quite yet. 3 is a side, not the factor. 6 ÷ 3 = 2.",
+      "after": [
+       {
+        "t": "Every pair, same factor!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "2. Every pair, same factor."
+    }
+   ]
+  }
+ ]
+}

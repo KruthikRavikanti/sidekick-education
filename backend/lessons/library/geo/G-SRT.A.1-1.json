@@ -1,0 +1,464 @@
+{
+ "id": "geo-srt1-1",
+ "tag": "DILATIONS · LINES",
+ "title": "Points move straight out",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "G-SRT.A.1-1",
+  "name": "Know a dilation maps a line to a parallel line",
+  "slip": "Thinks a line through the center moves"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Grow the line",
+  "problem": "A line not through the center of dilation is dilated by a scale factor of 2. How is the image related to the original?",
+  "kid_answer": "",
+  "answer": "It is parallel to it",
+  "open": true
+ },
+ "facts": [
+  "0 × 2 = 0",
+  "1 × 2 = 2",
+  "2 × 2 = 4"
+ ],
+ "trick": "A dilation pushes every point straight out from the center. A line keeps its slope, so it lands parallel. A line through the center slides along itself and stays put.",
+ "end": "Points move straight out!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a line and a center.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "coordgrid",
+         "at": "full",
+         "big": true,
+         "xmin": -1,
+         "xmax": 6,
+         "ymin": -1,
+         "ymax": 7
+        },
+        {
+         "op": "line",
+         "id": "p",
+         "m": 1,
+         "b": 1,
+         "color": "sun"
+        },
+        {
+         "op": "point",
+         "id": "p",
+         "x": 0,
+         "y": 0,
+         "label": "center",
+         "color": "lime"
+        }
+       ]
+      },
+      "The line y = x + 1 and a center at (0, 0)."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does a dilation tilt the line?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Tilt it?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Every point moves straight out from the center.",
+      "reply": {
+       "yes": [
+        "It doesn't tilt.",
+        "Each point moves straight out from the center, so the line keeps its slope."
+       ],
+       "no": "Right! It keeps its slope."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Take two points on the line: (0, 1) and (1, 2).",
+       "do": [
+        {
+         "op": "point",
+         "id": "p",
+         "x": 0,
+         "y": 1,
+         "label": "(0, 1)",
+         "color": "sun",
+         "when": 0.3
+        },
+        {
+         "op": "point",
+         "id": "p",
+         "x": 1,
+         "y": 2,
+         "label": "(1, 2)",
+         "color": "sun",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Dilate by 2 from the center. They move straight out to (0, 2) and (2, 4).",
+       "do": [
+        {
+         "op": "vector",
+         "id": "p",
+         "from": [
+          0,
+          0
+         ],
+         "to": [
+          2,
+          4
+         ],
+         "color": "lime",
+         "when": 0.3
+        },
+        {
+         "op": "point",
+         "id": "p",
+         "x": 0,
+         "y": 2,
+         "label": "(0, 2)",
+         "color": "orange",
+         "when": 0.6
+        },
+        {
+         "op": "point",
+         "id": "p",
+         "x": 2,
+         "y": 4,
+         "label": "(2, 4)",
+         "color": "orange",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "The new line runs through them: y = x + 2. Same slope, so it's parallel.",
+       "do": [
+        {
+         "op": "line",
+         "id": "p",
+         "m": 1,
+         "b": 2,
+         "color": "orange",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "coordgrid",
+       "at": "full",
+       "big": true,
+       "xmin": -1,
+       "xmax": 6,
+       "ymin": -1,
+       "ymax": 7
+      },
+      {
+       "op": "line",
+       "id": "y",
+       "m": 2,
+       "b": 0,
+       "color": "sun"
+      },
+      {
+       "op": "point",
+       "id": "y",
+       "x": 0,
+       "y": 0,
+       "label": "center",
+       "color": "lime"
+      },
+      {
+       "op": "point",
+       "id": "y",
+       "x": 1,
+       "y": 2,
+       "label": "(1, 2)",
+       "color": "sun"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! This line goes through the center. Dilate it by 2. What happens?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The line",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "stays the same line",
+        "hear": "stays the same line"
+       },
+       {
+        "id": "no",
+        "t": "moves out",
+        "hear": "moves out"
+       }
+      ],
+      "right": "ok",
+      "hint": "Where does (1, 2) land?",
+      "not_yet": "Not quite yet. (1, 2) moves out to (2, 4), still on the same line. It stays put.",
+      "then": [
+       {
+        "op": "vector",
+        "id": "y",
+        "from": [
+         0,
+         0
+        ],
+        "to": [
+         2,
+         4
+        ],
+        "color": "lime"
+       },
+       {
+        "op": "point",
+        "id": "y",
+        "x": 2,
+        "y": 4,
+        "label": "(2, 4)",
+        "color": "orange"
+       }
+      ],
+      "after": "The same line!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A dilation pushes every point straight out from the center. A line keeps its slope, so it lands parallel. A line through the center slides along itself and stays put!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "coordgrid",
+       "at": "full",
+       "big": true,
+       "xmin": -1,
+       "xmax": 6,
+       "ymin": -1,
+       "ymax": 7
+      },
+      {
+       "op": "line",
+       "id": "f",
+       "m": 1,
+       "b": 1,
+       "color": "sun"
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "x": 0,
+       "y": 0,
+       "label": "center",
+       "color": "lime"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How is the image related to the line?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Image line is",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "parallel",
+        "hear": "parallel"
+       },
+       {
+        "id": "no",
+        "t": "perpendicular",
+        "hear": "perpendicular"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does the slope change?",
+      "not_yet": "Not quite yet. A dilation keeps the slope, so the image is parallel.",
+      "then": [
+       {
+        "op": "line",
+        "id": "f",
+        "m": 1,
+        "b": 2,
+        "color": "orange"
+       }
+      ],
+      "after": [
+       {
+        "t": "Points move straight out!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "It's parallel. Points move straight out."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,420 @@
+{
+ "id": "geo-srt4-1",
+ "tag": "SIMILARITY · SIDE SPLITTER",
+ "title": "Top over bottom, both sides",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "G-SRT.B.4-1",
+  "name": "Prove the side-splitter theorem",
+  "slip": "Mixes up the parts in the proportion"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Split the sides",
+  "problem": "A line parallel to one side of a triangle cuts the other sides into 3 and 6 on one side and 4 and x on the other. Find x.",
+  "kid_answer": "",
+  "answer": "8",
+  "open": true
+ },
+ "facts": [
+  "6 × 4 = 24",
+  "24 ÷ 3 = 8",
+  "3 × 6 = 18",
+  "18 ÷ 4 = 4.5",
+  "5 × 4 = 20",
+  "20 ÷ 2 = 10",
+  "3 + 6 = 9",
+  "4 + 8 = 12"
+ ],
+ "trick": "A cut parallel to one side splits the other two sides in the same ratio. Top over bottom on the left equals top over bottom on the right.",
+ "end": "Top over bottom, both sides!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a triangle with a cut.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "sidesplit",
+         "at": "full",
+         "left": [
+          3,
+          6
+         ],
+         "right": [
+          4,
+          "x"
+         ]
+        },
+        {
+         "op": "cut",
+         "id": "p"
+        }
+       ]
+      },
+      "A triangle cut by a line parallel to its bottom."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should you compare top to bottom on each side?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Top to bottom?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Match parts in the same order on both sides.",
+      "reply": {
+       "no": [
+        "Keep the same order.",
+        "Top over bottom on the left, top over bottom on the right."
+       ],
+       "yes": "Right! Same order."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "On the left, 3 on top and 6 below.",
+       "do": [
+        {
+         "op": "color",
+         "id": "p",
+         "side": "left",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "On the right, 4 on top and x below.",
+       "do": [
+        {
+         "op": "color",
+         "id": "p",
+         "side": "right",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Top over bottom on each side: 3/6 = 4/x.",
+       "do": [
+        {
+         "op": "ratio",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Cross multiply: 3x is 24, so x is 8.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "proportion",
+         "at": "full",
+         "a": 3,
+         "b": 6,
+         "c": 4,
+         "d": "x"
+        },
+        {
+         "op": "cross",
+         "id": "w",
+         "when": 0.3
+        },
+        {
+         "op": "products",
+         "id": "w",
+         "when": 0.5
+        },
+        {
+         "op": "solve",
+         "id": "w",
+         "when": 0.8
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "sidesplit",
+       "at": "full",
+       "left": [
+        2,
+        5
+       ],
+       "right": [
+        4,
+        "x"
+       ]
+      },
+      {
+       "op": "cut",
+       "id": "y"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Parts 2 and 5 on one side, 4 and x on the other. Find x."
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "x",
+      "right": 10,
+      "proof": "20 ÷ 2 = 10",
+      "tiles": [
+       10,
+       7,
+       1.6
+      ],
+      "slip": 7,
+      "then": [
+       {
+        "op": "putaway",
+        "id": "y"
+       },
+       {
+        "op": "put",
+        "id": "y2",
+        "piece": "proportion",
+        "at": "full",
+        "a": 2,
+        "b": 5,
+        "c": 4,
+        "d": "x"
+       },
+       {
+        "op": "cross",
+        "id": "y2"
+       },
+       {
+        "op": "products",
+        "id": "y2"
+       },
+       {
+        "op": "solve",
+        "id": "y2"
+       }
+      ],
+      "hint": "2/5 = 4/x.",
+      "not_yet": "Not quite yet. 7 adds instead. 2/5 = 4/x gives 2x = 20, so x = 10.",
+      "after": "10!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A cut parallel to one side splits the other two sides in the same ratio. Top over bottom on the left equals top over bottom on the right!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y2"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "sidesplit",
+       "at": "full",
+       "left": [
+        3,
+        6
+       ],
+       "right": [
+        4,
+        "x"
+       ]
+      },
+      {
+       "op": "cut",
+       "id": "f"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is x?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "x",
+      "right": 8,
+      "proof": "24 ÷ 3 = 8",
+      "tiles": [
+       8,
+       4.5,
+       5
+      ],
+      "slip": 4.5,
+      "then": [
+       {
+        "op": "ratio",
+        "id": "f"
+       }
+      ],
+      "hint": "3/6 = 4/x.",
+      "not_yet": "Not quite yet. 4.5 mixes up the parts. Top over bottom: 3/6 = 4/x, so x = 8.",
+      "after": [
+       {
+        "t": "Top over bottom, both sides!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "8. Top over bottom, both sides."
+    }
+   ]
+  }
+ ]
+}

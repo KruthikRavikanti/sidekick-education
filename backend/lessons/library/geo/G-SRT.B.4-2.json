@@ -1,0 +1,342 @@
+{
+ "id": "geo-srt4-2",
+ "tag": "SIMILARITY · INSIDE A RIGHT TRIANGLE",
+ "title": "Same shape, three sizes",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "G-SRT.B.4-2",
+  "name": "Prove the Pythagorean Theorem with similarity",
+  "slip": "Can't spot which triangles are similar"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Three triangles",
+  "problem": "In a right triangle, the altitude to the hypotenuse makes two smaller triangles. How are all three triangles related?",
+  "kid_answer": "",
+  "answer": "All three are similar (each shares an angle and has a right angle)",
+  "open": true
+ },
+ "facts": [
+  "3 × 3 = 9",
+  "4 × 4 = 16",
+  "9 + 16 = 25",
+  "5 × 5 = 25"
+ ],
+ "trick": "Each small triangle has a right angle and shares one angle with the big triangle. Two matching angles make them similar, so all three are the same shape.",
+ "end": "Same shape, three sizes!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a right triangle.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "altitude",
+         "at": "full"
+        }
+       ]
+      },
+      "A right triangle with sides 3, 4 and 5."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does a line from the square corner to the long side make two smaller right triangles?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Two right triangles?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "It meets the long side at a right angle.",
+      "reply": {
+       "no": [
+        "It does!",
+        "It meets the long side square on, so both pieces have a right angle."
+       ],
+       "yes": "Right! Let's look at them."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Draw a line from the square corner, meeting the long side at a right angle.",
+       "do": [
+        {
+         "op": "altitude",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Pull the three triangles apart and turn them the same way.",
+       "do": [
+        {
+         "op": "pull",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Each has a right angle and shares an angle with the big one. So all three are similar.",
+       "do": [
+        {
+         "op": "angles",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Can these similar triangles prove that a squared plus b squared equals c squared?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Prove it?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Similar triangles give equal ratios of sides.",
+      "not_yet": "Not quite yet. Their side ratios lead straight to a² + b² = c². Here 9 + 16 = 25.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "p"
+       },
+       {
+        "op": "put",
+        "id": "y",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "3² + 4² = 9 + 16 = 25",
+         "5² = 25"
+        ],
+        "size": "big"
+       }
+      ],
+      "after": "Yes!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Each small triangle has a right angle and shares one angle with the big triangle. Two matching angles make them similar, so all three are the same shape!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "altitude",
+       "at": "full"
+      },
+      {
+       "op": "altitude",
+       "id": "f"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How are the three triangles related?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The three triangles",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "all similar",
+        "hear": "all similar"
+       },
+       {
+        "id": "no",
+        "t": "all different",
+        "hear": "all different"
+       }
+      ],
+      "right": "ok",
+      "hint": "Look at their angles.",
+      "not_yet": "Not quite yet. Each has a right angle and one shared angle, so all three are similar.",
+      "then": [
+       {
+        "op": "pull",
+        "id": "f"
+       },
+       {
+        "op": "angles",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Same shape, three sizes!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "All similar. Same shape, three sizes."
+    }
+   ]
+  }
+ ]
+}

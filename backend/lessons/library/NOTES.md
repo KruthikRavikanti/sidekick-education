@@ -816,3 +816,14 @@
 - A NUM proof must end in the answer: write "25 ÷ 5 = 5" or "100 ÷ 10 = 10", not "5 × 5 = 25".
 - A slip answer with repeating decimals ((6.67, 3.33)) can't be backed by an exact fact; write it as mixed numbers, (6 2/3, 3 1/3), with facts "20 ÷ 3 = 6 2/3".
 - Density uses `tape` with the total split into equal "?" pieces that fill one by one.
+
+## Geometry, part 5: similarity and right-triangle trig (G-SRT)
+
+- New piece `sidesplit`: a triangle cut parallel to its base, with top and bottom parts on each side; `cut`, `color` a side, `small` shades the top triangle, `ratio` writes top/bottom = top/bottom. It refuses two sides whose numbers don't split in the same ratio.
+- New piece `shadows`: a person, tree, pole or building to the same scale with its shadow; `rays` closes the right triangles, `match` lights heights or shadows, `angle` marks the angle at the shadow tip (angle of elevation). One item is enough for looking-up problems.
+- New piece `altitude`: a 3-4-5 right triangle, the line from the square corner to the long side, and `pull` sets the three triangles side by side facing the same way.
+- `similar` takes `angles` {small, big} with three corner labels each (bottom left, bottom right, top) and an `angle` op to change one. For a 50-60-70 triangle use sides [9.4, 7.66, 8.66] (each side matches the sine of the angle across from it).
+- `trigratio` takes exact `legs` [opposite, adjacent], so 3-4-5 gives 3 ÷ 5 = 0.6 with no rounding, and a `label` for the angle ("x", "?"). `set` with label null shows the angle's size. Exact ratios now print "=", rounded ones "≈".
+- `triangle`, `congruent` and `trigratio` are too wide for the left zone; two triangles side by side belong in one `similar` piece.
+- A piece's "fill" for a blank isn't an op; to show an answered blank, put the piece again with the number showing.
+- Pass alignment as the classes "l" or "r" in TX, not as a text-anchor attribute: TX already writes one, and a second is dropped.

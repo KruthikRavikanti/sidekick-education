@@ -1,0 +1,386 @@
+{
+ "id": "geo-srt3-1",
+ "tag": "SIMILARITY · ANGLE ANGLE",
+ "title": "Two angles fix the third",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "G-SRT.A.3-1",
+  "name": "Establish AA similarity from transformations",
+  "slip": "Thinks one angle is enough"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Two angles",
+  "problem": "Triangle 1 has angles 50° and 60°. Triangle 2 has angles 50° and 70°. Similar?",
+  "kid_answer": "",
+  "answer": "Yes (both are 50°, 60°, 70°)",
+  "open": true
+ },
+ "facts": [
+  "180 − 50 − 60 = 70",
+  "180 − 50 − 70 = 60",
+  "50 + 60 = 110",
+  "180 − 110 = 70",
+  "50 + 60 + 70 = 180",
+  "50 + 30 + 100 = 180",
+  "50 + 80 + 50 = 180"
+ ],
+ "trick": "A triangle's angles add to 180°, so two matching angles force the third to match too. Two pairs of equal angles: similar.",
+ "end": "Two angles fix the third!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two triangles.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "similar",
+         "at": "full",
+         "sides": [
+          9.4,
+          7.66,
+          8.66
+         ],
+         "k": 1.5,
+         "angles": {
+          "small": [
+           "50°",
+           "60°",
+           "?"
+          ],
+          "big": [
+           "50°",
+           "?",
+           "70°"
+          ]
+         }
+        }
+       ]
+      },
+      "Two triangles with two angles each."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "What is the third angle of the small triangle?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Third angle",
+      "options": [
+       {
+        "id": "a70",
+        "t": "70°",
+        "hear": "70°"
+       },
+       {
+        "id": "a60",
+        "t": "60°",
+        "hear": "60°"
+       }
+      ],
+      "right": "a70",
+      "hint": "The three angles add to 180°.",
+      "reply": {
+       "a60": [
+        "Add them up.",
+        "50 and 60 make 110. 180 minus 110 is 70."
+       ],
+       "a70": "Right! 70°."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Small triangle: 180 minus 50 minus 60 is 70.",
+       "do": [
+        {
+         "op": "angle",
+         "id": "p",
+         "which": "small",
+         "i": 2,
+         "text": "70°",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Big triangle: 180 minus 50 minus 70 is 60.",
+       "do": [
+        {
+         "op": "angle",
+         "id": "p",
+         "which": "big",
+         "i": 1,
+         "text": "60°",
+         "when": 0.5
+        }
+       ]
+      },
+      "Both have 50, 60 and 70. Two matching angles force the third, so they're similar."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "triangle 1: 50°, 30°, 100°",
+        "triangle 2: 50°, 80°, 50°"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! These two triangles both have a 50 degree angle. Is one pair of equal angles enough?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "One pair enough?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Look at their other angles.",
+      "not_yet": "Not quite yet. Both have 50°, but their other angles differ. You need two pairs.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "only one angle matches"
+       }
+      ],
+      "after": "No! You need two."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A triangle's angles add to 180°, so two matching angles force the third to match too. Two pairs of equal angles: similar!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "similar",
+       "at": "full",
+       "sides": [
+        9.4,
+        7.66,
+        8.66
+       ],
+       "k": 1.5,
+       "angles": {
+        "small": [
+         "50°",
+         "60°",
+         "?"
+        ],
+        "big": [
+         "50°",
+         "?",
+         "70°"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Are the triangles similar?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Similar?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "yes, two pairs match",
+        "hear": "yes, two pairs match"
+       },
+       {
+        "id": "no",
+        "t": "no, can't tell",
+        "hear": "no, can't tell"
+       }
+      ],
+      "right": "ok",
+      "hint": "Find each third angle.",
+      "not_yet": "Not quite yet. The third angles are 70° and 60°, so both are 50°, 60°, 70°. Similar.",
+      "then": [
+       {
+        "op": "angle",
+        "id": "f",
+        "which": "small",
+        "i": 2,
+        "text": "70°"
+       },
+       {
+        "op": "angle",
+        "id": "f",
+        "which": "big",
+        "i": 1,
+        "text": "60°"
+       }
+      ],
+      "after": [
+       {
+        "t": "Two angles fix the third!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Yes. Two angles fix the third."
+    }
+   ]
+  }
+ ]
+}

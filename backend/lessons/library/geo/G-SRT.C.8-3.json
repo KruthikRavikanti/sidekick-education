@@ -1,0 +1,366 @@
+{
+ "id": "geo-srt8-3",
+ "tag": "TRIG · LOOKING UP",
+ "title": "The angle sits where you stand",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "G-SRT.C.8-3",
+  "name": "Solve applied problems (angle of elevation)",
+  "slip": "Puts the angle at the top of the tree"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "How tall is the tree?",
+  "problem": "From 50 feet away, the angle up to the top of a tree is 45°. How tall is the tree?",
+  "kid_answer": "",
+  "answer": "50 feet",
+  "open": true
+ },
+ "facts": [
+  "50 × 1 = 50",
+  "20 × 0.866 = 17.32",
+  "20 × 0.5 = 10",
+  "50 × 2 = 100"
+ ],
+ "trick": "The angle of elevation is at your eyes on the ground, looking up. The height is opposite it and the ground distance is adjacent, so use tangent.",
+ "end": "The angle sits where you stand!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a tree.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "shadows",
+         "at": "full",
+         "items": [
+          {
+           "kind": "tree",
+           "h": 50,
+           "s": 50,
+           "ht": "?",
+           "st": "50 ft"
+          }
+         ],
+         "angle": "45°"
+        },
+        {
+         "op": "rays",
+         "id": "p"
+        }
+       ]
+      },
+      "A tree, 50 feet of ground, and a line looking up."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the 45 degree angle at the top of the tree?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "At the top?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "You look up from where you stand.",
+      "reply": {
+       "yes": [
+        "It's down where you stand.",
+        "You look up from the ground, so the angle sits there."
+       ],
+       "no": "Right! It's where you stand."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "You stand 50 feet away and look up at 45 degrees.",
+       "do": [
+        {
+         "op": "angle",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      "The height is opposite the angle. The 50 feet is adjacent. That's tangent.",
+      {
+       "t": "tan 45° is 1, so the height is 50 times 1: 50 feet.",
+       "do": [
+        {
+         "op": "label",
+         "id": "p",
+         "item": 0,
+         "ht": "50 ft",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "trigratio",
+       "at": "full",
+       "angle": 60,
+       "hyp": 20
+      },
+      {
+       "op": "names",
+       "id": "y"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A 20-foot ladder leans at 60 degrees to the ground. How high does it reach?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Height",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "about 17.3 feet",
+        "hear": "about 17.3 feet"
+       },
+       {
+        "id": "no",
+        "t": "10 feet",
+        "hear": "10 feet"
+       }
+      ],
+      "right": "ok",
+      "hint": "Height is opposite. The ladder is the hypotenuse.",
+      "not_yet": "Not quite yet. 10 feet uses the side next to the angle. Opposite over hypotenuse: 20 × 0.866 ≈ 17.3.",
+      "then": [
+       {
+        "op": "lengths",
+        "id": "y"
+       },
+       {
+        "op": "ratio",
+        "id": "y",
+        "which": "sin"
+       }
+      ],
+      "after": "About 17.3 feet!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The angle of elevation is at your eyes on the ground, looking up. The height is opposite it and the ground distance is adjacent, so use tangent!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "shadows",
+       "at": "full",
+       "items": [
+        {
+         "kind": "tree",
+         "h": 50,
+         "s": 50,
+         "ht": "?",
+         "st": "50 ft"
+        }
+       ],
+       "angle": "45°"
+      },
+      {
+       "op": "rays",
+       "id": "f"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How tall is the tree?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Tree height",
+      "right": 50,
+      "proof": "50 × 1 = 50",
+      "tiles": [
+       50,
+       100,
+       25
+      ],
+      "slip": 100,
+      "then": [
+       {
+        "op": "angle",
+        "id": "f"
+       },
+       {
+        "op": "label",
+        "id": "f",
+        "item": 0,
+        "ht": "50 ft"
+       }
+      ],
+      "hint": "tan 45° is 1.",
+      "not_yet": "Not quite yet. 100 doubles it. tan 45° = 1, so 50 × 1 = 50.",
+      "after": [
+       {
+        "t": "The angle sits where you stand!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "50 feet. The angle sits where you stand."
+    }
+   ]
+  }
+ ]
+}

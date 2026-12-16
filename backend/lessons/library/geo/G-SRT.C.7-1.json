@@ -1,0 +1,369 @@
+{
+ "id": "geo-srt7-1",
+ "tag": "TRIG · CO-FUNCTIONS",
+ "title": "The two angles share 90",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "G-SRT.C.7-1",
+  "name": "Use sin(x) = cos(90° − x)",
+  "slip": "Thinks sin x equals cos x for every x"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Sine meets cosine",
+  "problem": "sin 30° = cos of what angle?",
+  "kid_answer": "",
+  "answer": "60°",
+  "open": true
+ },
+ "facts": [
+  "90 − 30 = 60",
+  "90 − 25 = 65",
+  "30 + 60 = 90",
+  "5 ÷ 10 = 0.5",
+  "90 + 25 = 115"
+ ],
+ "trick": "The two small angles of a right triangle add to 90°. The side opposite one is adjacent to the other, so sin x = cos (90° − x).",
+ "end": "The two angles share 90!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a right triangle.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "trigratio",
+         "at": "full",
+         "angle": 30,
+         "hyp": 10
+        },
+        {
+         "op": "lengths",
+         "id": "p"
+        }
+       ]
+      },
+      "A right triangle with a 30° angle."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is sin x equal to cos x for every angle?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Always equal?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Try sin 30° and cos 30°.",
+      "reply": {
+       "yes": [
+        "Not for every angle.",
+        "sin 30° is 0.5, but cos 30° is bigger."
+       ],
+       "no": "Right! Let's see when they match."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "sin 30 degrees is opposite over hypotenuse: 5 over 10.",
+       "do": [
+        {
+         "op": "ratio",
+         "id": "p",
+         "which": "sin",
+         "when": 0.5
+        }
+       ]
+      },
+      "The other small angle is 60 degrees, since the two add to 90.",
+      {
+       "t": "From 60 degrees, that same side is adjacent. So cos 60 degrees is 5 over 10 too.",
+       "do": [
+        {
+         "op": "set",
+         "id": "p",
+         "angle": 60,
+         "when": 0.4
+        },
+        {
+         "op": "ratio",
+         "id": "p",
+         "which": "cos",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "So sin 30° = cos 60°: sin x = cos (90° − x).",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "sin 30° = cos 60°",
+          "sin x = cos (90° − x)"
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "sin x = cos 25°"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! If sin x equals cos 25 degrees, what is x?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "x",
+      "right": 65,
+      "proof": "90 − 25 = 65",
+      "tiles": [
+       65,
+       25,
+       115
+      ],
+      "slip": 25,
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "x = 90° − 25° = 65°"
+       }
+      ],
+      "hint": "The two angles add to 90.",
+      "not_yet": "Not quite yet. 25 makes sin x = cos x. Use 90 − 25 = 65.",
+      "after": "65°!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The two small angles of a right triangle add to 90°. The side opposite one is adjacent to the other, so sin x = cos (90° − x)!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "trigratio",
+       "at": "full",
+       "angle": 30,
+       "hyp": 10
+      },
+      {
+       "op": "lengths",
+       "id": "f"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "sin 30° = cos of what angle?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Angle",
+      "right": 60,
+      "proof": "90 − 30 = 60",
+      "tiles": [
+       60,
+       30,
+       120
+      ],
+      "slip": 30,
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "sin 30° = cos 60°"
+        ],
+        "size": "big"
+       }
+      ],
+      "hint": "The two angles add to 90.",
+      "not_yet": "Not quite yet. cos 30° isn't sin 30°. Use 90 − 30 = 60.",
+      "after": [
+       {
+        "t": "The two angles share 90!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "60°. The two angles share 90."
+    }
+   ]
+  }
+ ]
+}

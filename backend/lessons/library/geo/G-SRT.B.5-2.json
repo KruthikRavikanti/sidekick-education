@@ -1,0 +1,388 @@
+{
+ "id": "geo-srt5-2",
+ "tag": "PROOF · CONGRUENCE",
+ "title": "Every step needs a reason",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "G-SRT.B.5-2",
+  "name": "Prove relationships in figures",
+  "slip": "Skips the reasons"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Which rule?",
+  "problem": "Two triangles have two pairs of equal sides, and the angles between those sides are equal. Which criterion proves them congruent?",
+  "kid_answer": "",
+  "answer": "SAS",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A proof is a chain of reasons. Name what matches, then name the rule: two sides and the angle between them is SAS.",
+ "end": "Every step needs a reason!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two triangles.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "congruent",
+         "at": "full",
+         "angles": [
+          50,
+          60,
+          70
+         ]
+        }
+       ]
+      },
+      "Two matching triangles."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can a proof skip the reasons?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Skip reasons?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "How would a reader know each step is true?",
+      "reply": {
+       "yes": [
+        "Every step needs one.",
+        "Without reasons, nobody can check the steps."
+       ],
+       "no": "Right! Every step needs one."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "One pair of matching sides.",
+       "do": [
+        {
+         "op": "side",
+         "id": "p",
+         "which": "b",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "A second pair of matching sides.",
+       "do": [
+        {
+         "op": "side",
+         "id": "p",
+         "which": "c",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "And the angle between them matches.",
+       "do": [
+        {
+         "op": "angle",
+         "id": "p",
+         "which": "A",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Side, angle, side: SAS.",
+       "do": [
+        {
+         "op": "verdict",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "proof",
+       "at": "full",
+       "given": "AB = DE, ∠A = ∠D, AC = DF",
+       "prove": "△ABC ≅ △DEF",
+       "rows": [
+        [
+         "AB = DE",
+         "given"
+        ],
+        [
+         "∠A = ∠D",
+         "given"
+        ],
+        [
+         "AC = DF",
+         "given"
+        ],
+        [
+         "△ABC ≅ △DEF",
+         "SAS"
+        ]
+       ],
+       "shown": 3
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Must each step in a proof have a reason?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Each step needs",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "a reason",
+        "hear": "a reason"
+       },
+       {
+        "id": "no",
+        "t": "nothing more",
+        "hear": "nothing more"
+       }
+      ],
+      "right": "ok",
+      "hint": "How would someone check it?",
+      "not_yet": "Not quite yet. Every statement needs a reason, like given or SAS.",
+      "then": [
+       {
+        "op": "next",
+        "id": "y"
+       }
+      ],
+      "after": "A reason!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A proof is a chain of reasons. Name what matches, then name the rule: two sides and the angle between them is SAS!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "congruent",
+       "at": "full",
+       "angles": [
+        50,
+        60,
+        70
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which criterion proves them congruent?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Criterion",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "SAS",
+        "hear": "SAS"
+       },
+       {
+        "id": "no",
+        "t": "SSA",
+        "hear": "SSA"
+       }
+      ],
+      "right": "ok",
+      "hint": "Where is the angle?",
+      "not_yet": "Not quite yet. The angle sits between the two sides, so it's SAS.",
+      "then": [
+       {
+        "op": "side",
+        "id": "f",
+        "which": "b"
+       },
+       {
+        "op": "side",
+        "id": "f",
+        "which": "c"
+       },
+       {
+        "op": "angle",
+        "id": "f",
+        "which": "A"
+       },
+       {
+        "op": "verdict",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Every step needs a reason!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "SAS. Every step needs a reason."
+    }
+   ]
+  }
+ ]
+}

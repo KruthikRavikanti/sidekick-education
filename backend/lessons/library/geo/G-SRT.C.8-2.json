@@ -1,0 +1,358 @@
+{
+ "id": "geo-srt8-2",
+ "tag": "TRIG · MISSING ANGLES",
+ "title": "Undo the ratio to get the angle",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "G-SRT.C.8-2",
+  "name": "Find missing angles with inverse trig",
+  "slip": "Uses tan where the inverse is needed"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Find the angle",
+  "problem": "A right triangle has legs 5 and 5. What is each acute angle?",
+  "kid_answer": "",
+  "answer": "45°",
+  "open": true
+ },
+ "facts": [
+  "5 ÷ 5 = 1",
+  "90 ÷ 2 = 45",
+  "45 + 45 = 90"
+ ],
+ "trick": "A ratio of sides gives sin, cos or tan of the angle. To get the angle back, undo it with the inverse: tan⁻¹, sin⁻¹ or cos⁻¹.",
+ "end": "Undo the ratio to get the angle!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a right triangle.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "trigratio",
+         "at": "full",
+         "legs": [
+          5,
+          5
+         ],
+         "label": "?"
+        },
+        {
+         "op": "lengths",
+         "id": "p"
+        }
+       ]
+      },
+      "A right triangle with legs 5 and 5."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "To find an angle from a ratio, do you use the inverse key?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Use the inverse?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "tan takes an angle in. We need an angle out.",
+      "reply": {
+       "no": [
+        "Use the inverse.",
+        "tan turns an angle into a ratio. The inverse turns a ratio back into an angle."
+       ],
+       "yes": "Right! Undo it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The legs are opposite and adjacent: that's tangent.",
+       "do": [
+        {
+         "op": "names",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "tan of the angle is 5 over 5, which is 1.",
+       "do": [
+        {
+         "op": "ratio",
+         "id": "p",
+         "which": "tan",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Undo it: the inverse tangent of 1 is 45 degrees.",
+       "do": [
+        {
+         "op": "set",
+         "id": "p",
+         "label": null,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "tan x = 1"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! tan x = 1. Which key finds x?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Key",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "tan⁻¹",
+        "hear": "tan⁻¹"
+       },
+       {
+        "id": "no",
+        "t": "tan",
+        "hear": "tan"
+       }
+      ],
+      "right": "ok",
+      "hint": "We need the angle back.",
+      "not_yet": "Not quite yet. tan turns an angle into a ratio. tan⁻¹ turns 1 back into 45°.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "x = tan⁻¹(1) = 45°"
+       }
+      ],
+      "after": "tan⁻¹!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A ratio of sides gives sin, cos or tan of the angle. To get the angle back, undo it with the inverse: tan⁻¹, sin⁻¹ or cos⁻¹!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "trigratio",
+       "at": "full",
+       "legs": [
+        5,
+        5
+       ],
+       "label": "?"
+      },
+      {
+       "op": "lengths",
+       "id": "f"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is each acute angle?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Each angle",
+      "right": 45,
+      "proof": "90 ÷ 2 = 45",
+      "tiles": [
+       45,
+       1,
+       90
+      ],
+      "slip": 1,
+      "then": [
+       {
+        "op": "ratio",
+        "id": "f",
+        "which": "tan"
+       },
+       {
+        "op": "set",
+        "id": "f",
+        "label": null
+       }
+      ],
+      "hint": "Undo tan with tan⁻¹.",
+      "not_yet": "Not quite yet. 1 is the tangent, not the angle. tan⁻¹ of 1 is 45°.",
+      "after": [
+       {
+        "t": "Undo the ratio to get the angle!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "45°. Undo the ratio to get the angle."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,386 @@
+{
+ "id": "geo-srt6-1",
+ "tag": "TRIG · SAME ANGLE, SAME RATIO",
+ "title": "The angle sets the ratio",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "G-SRT.C.6-1",
+  "name": "Know trig ratios depend only on the angle",
+  "slip": "Thinks a bigger triangle has a bigger sine"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Bigger triangle",
+  "problem": "Two right triangles each have a 30° angle, but one is twice as big. Is sin 30° different for them?",
+  "kid_answer": "",
+  "answer": "No, both are 1/2",
+  "open": true
+ },
+ "facts": [
+  "5 ÷ 10 = 0.5",
+  "10 ÷ 20 = 0.5",
+  "5 × 2 = 10",
+  "10 × 2 = 20",
+  "8.66 × 2 = 17.32"
+ ],
+ "trick": "Growing a triangle multiplies every side by the same number, so each ratio of sides stays the same. Only the angle changes a trig ratio.",
+ "end": "The angle sets the ratio!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two triangles.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "similar",
+         "at": "full",
+         "sides": [
+          5,
+          8.66,
+          10
+         ],
+         "k": 2
+        },
+        {
+         "op": "sides",
+         "id": "p",
+         "show": "both"
+        }
+       ]
+      },
+      "Two right triangles with a 30° angle, one twice as big."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does the bigger triangle have a bigger sine?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Bigger sine?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Sine is a ratio of two sides.",
+      "reply": {
+       "yes": [
+        "Both sides grow.",
+        "Opposite and hypotenuse both double, so their ratio stays."
+       ],
+       "no": "Right! It stays the same."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The sides across from 30 degrees are 5 and 10.",
+       "do": [
+        {
+         "op": "match",
+         "id": "p",
+         "side": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "The longest sides are 10 and 20.",
+       "do": [
+        {
+         "op": "match",
+         "id": "p",
+         "side": 2,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "5 over 10 is 0.5. 10 over 20 is 0.5 too. Same sine.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "small: 5 ÷ 10 = 0.5",
+          "big: 10 ÷ 20 = 0.5"
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "trigratio",
+       "at": "full",
+       "angle": 30,
+       "hyp": 20
+      },
+      {
+       "op": "lengths",
+       "id": "y"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Does the sine of an angle depend on the size of the triangle?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Depends on size?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Did the ratio change when the triangle doubled?",
+      "not_yet": "Not quite yet. Both sides grow together, so the ratio stays. Only the angle matters.",
+      "then": [
+       {
+        "op": "ratio",
+        "id": "y",
+        "which": "sin"
+       }
+      ],
+      "after": "No! Only the angle."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Growing a triangle multiplies every side by the same number, so each ratio of sides stays the same. Only the angle changes a trig ratio!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "similar",
+       "at": "full",
+       "sides": [
+        5,
+        8.66,
+        10
+       ],
+       "k": 2
+      },
+      {
+       "op": "sides",
+       "id": "f",
+       "show": "both"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is sin 30° in the big triangle?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "sin 30° in the big one",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "0.5",
+        "hear": "0.5"
+       },
+       {
+        "id": "no",
+        "t": "1",
+        "hear": "1"
+       }
+      ],
+      "right": "ok",
+      "hint": "Opposite over hypotenuse.",
+      "not_yet": "Not quite yet. 10 ÷ 20 = 0.5, the same as the small one.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "10 ÷ 20 = 0.5"
+        ],
+        "size": "big"
+       }
+      ],
+      "after": [
+       {
+        "t": "The angle sets the ratio!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "0.5. The angle sets the ratio."
+    }
+   ]
+  }
+ ]
+}

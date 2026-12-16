@@ -1,0 +1,416 @@
+{
+ "id": "geo-srt1-2",
+ "tag": "DILATIONS · LENGTHS",
+ "title": "Multiply, don't add",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "G-SRT.A.1-2",
+  "name": "Know segments scale by the scale factor",
+  "slip": "Adds the scale factor to the length"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "How long now?",
+  "problem": "A segment of length 4 is dilated by a scale factor of 3. How long is the image?",
+  "kid_answer": "",
+  "answer": "12",
+  "open": true
+ },
+ "facts": [
+  "4 × 3 = 12",
+  "4 + 3 = 7",
+  "1 × 3 = 3",
+  "10 ÷ 2 = 5",
+  "10 × 2 = 20"
+ ],
+ "trick": "A scale factor multiplies every length. A factor of 3 makes each segment 3 times as long, not 3 units longer.",
+ "end": "Multiply, don't add!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a segment.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "coordgrid",
+         "at": "full",
+         "big": true,
+         "xmin": 0,
+         "xmax": 13,
+         "ymin": 0,
+         "ymax": 4
+        },
+        {
+         "op": "point",
+         "id": "p",
+         "x": 0,
+         "y": 0,
+         "label": "center",
+         "color": "lime"
+        },
+        {
+         "op": "segment",
+         "id": "p",
+         "from": [
+          0,
+          1
+         ],
+         "to": [
+          4,
+          1
+         ],
+         "color": "sun",
+         "label": "4"
+        }
+       ]
+      },
+      "A segment 4 long and a center at (0, 0)."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does a scale factor of 3 add 3 to the length?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Add 3?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Scale factor means times.",
+      "reply": {
+       "yes": [
+        "It multiplies.",
+        "A factor of 3 makes it 3 times as long."
+       ],
+       "no": "Right! It multiplies."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Dilate by 3. Each end moves 3 times as far from the center.",
+       "do": [
+        {
+         "op": "vector",
+         "id": "p",
+         "from": [
+          0,
+          0
+         ],
+         "to": [
+          12,
+          3
+         ],
+         "color": "lime",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "The new segment runs from (0, 3) to (12, 3).",
+       "do": [
+        {
+         "op": "segment",
+         "id": "p",
+         "from": [
+          0,
+          3
+         ],
+         "to": [
+          12,
+          3
+         ],
+         "color": "orange",
+         "label": "12",
+         "when": 0.5
+        }
+       ]
+      },
+      "4 times 3 is 12. Multiply, don't add."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "length 10",
+        "scale factor 1/2"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A segment 10 long is dilated by a scale factor of one half. How long is the image?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "New length",
+      "right": 5,
+      "proof": "10 ÷ 2 = 5",
+      "tiles": [
+       5,
+       20,
+       10
+      ],
+      "slip": 20,
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "10 × 1/2 = 5"
+       }
+      ],
+      "hint": "Half of 10.",
+      "not_yet": "Not quite yet. 20 doubles it. A factor of 1/2 halves it: 5.",
+      "after": "5!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A scale factor multiplies every length. A factor of 3 makes each segment 3 times as long, not 3 units longer!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "coordgrid",
+       "at": "full",
+       "big": true,
+       "xmin": 0,
+       "xmax": 13,
+       "ymin": 0,
+       "ymax": 4
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "x": 0,
+       "y": 0,
+       "label": "center",
+       "color": "lime"
+      },
+      {
+       "op": "segment",
+       "id": "f",
+       "from": [
+        0,
+        1
+       ],
+       "to": [
+        4,
+        1
+       ],
+       "color": "sun",
+       "label": "4"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How long is the image?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "New length",
+      "right": 12,
+      "proof": "4 × 3 = 12",
+      "tiles": [
+       12,
+       7,
+       43
+      ],
+      "slip": 7,
+      "then": [
+       {
+        "op": "vector",
+        "id": "f",
+        "from": [
+         0,
+         0
+        ],
+        "to": [
+         12,
+         3
+        ],
+        "color": "lime"
+       },
+       {
+        "op": "segment",
+        "id": "f",
+        "from": [
+         0,
+         3
+        ],
+        "to": [
+         12,
+         3
+        ],
+        "color": "orange",
+        "label": "12"
+       }
+      ],
+      "hint": "Multiply by 3.",
+      "not_yet": "Not quite yet. 7 adds 3. A factor of 3 multiplies: 4 × 3 = 12.",
+      "after": [
+       {
+        "t": "Multiply, don't add!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "12. Multiply, don't add."
+    }
+   ]
+  }
+ ]
+}
