@@ -783,3 +783,12 @@
 - `sharedoc` with `comment`, `add`, `reply` and `resolve` covers feedback and source links.
 - `paraphrase` with `compare` and `count` checks that a paraphrase is in new words, and the lesson still cites it.
 - A card like "That idea is totally dumb" breaks the banned-word rule even as an example of what not to write; use "ridiculous".
+
+## Geometry, part 1: circles (G-C.A.1-1 to G-C.B.5-3), folder geo/
+
+- New piece `tricenters`: a triangle with its three perpendicular bisectors meeting at the circumcenter (circle through the corners) or its three angle bisectors meeting at the incenter (circle touching the sides). It works out the center and radius itself; tests check the equal distances.
+- `circle` now allows four chords (an inscribed quadrilateral), and a tangent gets a right-angle mark where it meets the radius.
+- Giving `circle` an `r` draws a labelled radius at once. Leave `r` out for angle lessons, or the extra line distracts.
+- `circle` `angle` with kind inscribed needs `from`, the third point on the edge, and writes the angle itself (100° central, 50° inscribed).
+- Arc length and sector area are worked on a `write` board as "angle/360 × whole"; the answers stay in π (2π, 4π) and are chosen from cards, since number tiles can't hold π.
+- New scan /tmp/tools/crowd.py (kept in NOTES as an idea): walk every put and putaway and list moments when two pieces share the board. Most are planned side-by-side pictures; a finish that forgets to put away the last piece shows up here (three were fixed).

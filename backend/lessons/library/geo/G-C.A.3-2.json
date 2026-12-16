@@ -1,0 +1,365 @@
+{
+ "id": "geo-c3-2",
+ "tag": "CIRCLES · INSCRIBED QUADRILATERALS",
+ "title": "Opposite angles make 180",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "G-C.A.3-2",
+  "name": "Prove opposite angles of an inscribed quadrilateral are supplementary",
+  "slip": "Thinks opposite angles are equal"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Four corners on a circle",
+  "problem": "A quadrilateral is inscribed in a circle. One angle is 80°. What is the opposite angle? Opposite angle to 115°?",
+  "kid_answer": "",
+  "answer": "100°; 65°",
+  "open": true
+ },
+ "facts": [
+  "180 − 80 = 100",
+  "180 − 115 = 65",
+  "360 ÷ 2 = 180",
+  "90 + 90 = 180"
+ ],
+ "trick": "Opposite angles of an inscribed quadrilateral look at arcs that make the whole circle, 360°. Half of 360 is 180, so the angles add to 180°.",
+ "end": "Opposite angles make 180!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a quadrilateral.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "circle",
+         "at": "full"
+        },
+        {
+         "op": "chord",
+         "id": "p",
+         "a": 200,
+         "b": 300
+        },
+        {
+         "op": "chord",
+         "id": "p",
+         "a": 300,
+         "b": 20
+        },
+        {
+         "op": "chord",
+         "id": "p",
+         "a": 20,
+         "b": 100
+        },
+        {
+         "op": "chord",
+         "id": "p",
+         "a": 100,
+         "b": 200
+        }
+       ]
+      },
+      "A quadrilateral with every corner on a circle."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Are opposite angles of this quadrilateral always equal?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Equal?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Their arcs fill the circle together.",
+      "reply": {
+       "yes": [
+        "Not always.",
+        "They add to 180 degrees. They're only equal when both are 90."
+       ],
+       "no": "Right! They add to 180."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "This corner is 80 degrees.",
+       "do": [
+        {
+         "op": "angle",
+         "id": "p",
+         "kind": "inscribed",
+         "a": 300,
+         "b": 100,
+         "from": 200,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "The opposite corner looks at the rest of the circle. It is 100 degrees.",
+       "do": [
+        {
+         "op": "angle",
+         "id": "p",
+         "kind": "inscribed",
+         "a": 100,
+         "b": 300,
+         "from": 20,
+         "when": 0.5
+        }
+       ]
+      },
+      "Their arcs make 360 degrees. Half of 360 is 180, so 80 plus 100 is 180."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! One angle of an inscribed quadrilateral is 115 degrees. What is the opposite angle?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Opposite angle",
+      "right": 65,
+      "proof": "180 − 115 = 65",
+      "tiles": [
+       65,
+       115,
+       245
+      ],
+      "slip": 115,
+      "then": [],
+      "hint": "Opposite angles add to 180.",
+      "not_yet": "Not quite yet. Opposite angles add to 180, not match: 180 − 115 = 65.",
+      "after": "65°!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Opposite angles of an inscribed quadrilateral look at arcs that make the whole circle, 360°. Half of 360 is 180, so the angles add to 180°!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "circle",
+       "at": "full"
+      },
+      {
+       "op": "chord",
+       "id": "f",
+       "a": 200,
+       "b": 300
+      },
+      {
+       "op": "chord",
+       "id": "f",
+       "a": 300,
+       "b": 20
+      },
+      {
+       "op": "chord",
+       "id": "f",
+       "a": 20,
+       "b": 100
+      },
+      {
+       "op": "chord",
+       "id": "f",
+       "a": 100,
+       "b": 200
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the angle opposite 80°?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Opposite angle",
+      "right": 100,
+      "proof": "180 − 80 = 100",
+      "tiles": [
+       100,
+       80,
+       280
+      ],
+      "slip": 80,
+      "then": [
+       {
+        "op": "angle",
+        "id": "f",
+        "kind": "inscribed",
+        "a": 300,
+        "b": 100,
+        "from": 200
+       },
+       {
+        "op": "angle",
+        "id": "f",
+        "kind": "inscribed",
+        "a": 100,
+        "b": 300,
+        "from": 20
+       }
+      ],
+      "hint": "Opposite angles add to 180.",
+      "not_yet": "Not quite yet. Opposite angles aren't equal; they add to 180: 180 − 80 = 100.",
+      "after": [
+       {
+        "t": "Opposite angles make 180!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "100°. Opposite angles make 180."
+    }
+   ]
+  }
+ ]
+}

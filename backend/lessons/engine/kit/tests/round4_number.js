@@ -562,3 +562,7 @@ r = run('proofread', { text: 'Bring three things a pen, paper, and water.' }, [{
 // fallacies: sort a claim into its flaw
 r = run('fallacies', { kinds: ['bandwagon', 'hasty generalization'], cards: ['Everyone believes it, so it is true'] }, [{ op: 'drop', card: 'Everyone believes it, so it is true', bin: 0 }, { op: 'tips' }]); ok('fallacies bandwagon', r.text.includes('bandwagon') && r.text.includes('true because lots of people believe it'));
 refuses('fallacies unknown kind', () => run('fallacies', { kinds: ['red herring', 'bandwagon'] }));
+// tricenters: circumcenter is the same distance from every corner, incenter from every side
+r = run('tricenters', { kind: 'circum', pts: [[2, 1], [9, 1], [5, 6]] }, [{ op: 'center' }, { op: 'circle' }, { op: 'check' }]); { const g = P.tricenters.geo([[2, 1], [9, 1], [5, 6]], 'circum'); const d = (q) => Math.hypot(q[0] - g.O[0], q[1] - g.O[1]); ok('circumcenter equal to corners', Math.abs(d([2, 1]) - d([9, 1])) < 1e-9 && Math.abs(d([2, 1]) - d([5, 6])) < 1e-9 && Math.abs(g.O[0] - 5.5) < 1e-9 && Math.abs(g.O[1] - 2.3) < 1e-9); }
+r = run('tricenters', { kind: 'in' }, [{ op: 'center' }, { op: 'circle' }]); { const g = P.tricenters.geo([[2, 1], [9, 1], [5, 6]], 'in'); ok('incenter radius = distance to base', Math.abs(g.R - (g.O[1] - 1)) < 1e-9 && r.text.includes('incenter')); }
+refuses('tricenters sliver', () => run('tricenters', { pts: [[0, 0], [12, 0], [6, 0.2]] }));

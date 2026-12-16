@@ -1,0 +1,363 @@
+{
+ "id": "geo-c3-1",
+ "tag": "CIRCLES · TRIANGLE CENTERS",
+ "title": "Corners: perpendicular, sides: angle",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "G-C.A.3-1",
+  "name": "Construct inscribed and circumscribed circles of a triangle",
+  "slip": "Swaps the two kinds of bisector"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Two centers",
+  "problem": "The center of the circle through a triangle's three corners is where which lines meet: perpendicular bisectors or angle bisectors? The center of the circle inside a triangle touching all sides is where which lines meet?",
+  "kid_answer": "",
+  "answer": "Perpendicular bisectors; angle bisectors",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A point on a perpendicular bisector is the same distance from two corners. A point on an angle bisector is the same distance from two sides.",
+ "end": "Corners: perpendicular, sides: angle!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a triangle.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "tricenters",
+         "at": "full",
+         "kind": "circum"
+        }
+       ]
+      },
+      "A triangle."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the circle through all three corners centered where the angle bisectors meet?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Angle bisectors?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Which lines keep equal distance from corners?",
+      "reply": {
+       "yes": [
+        "Not for the corners.",
+        "Angle bisectors keep equal distance from sides. For corners, use perpendicular bisectors."
+       ],
+       "no": "Right! Let's see which."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Each perpendicular bisector is the same distance from two corners.",
+       "do": [
+        {
+         "op": "lines",
+         "id": "p",
+         "n": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "All three meet at one point, the circumcenter.",
+       "do": [
+        {
+         "op": "lines",
+         "id": "p",
+         "when": 0.3
+        },
+        {
+         "op": "center",
+         "id": "p",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "It's the same distance from every corner, so a circle passes through all three.",
+       "do": [
+        {
+         "op": "check",
+         "id": "p",
+         "when": 0.4
+        },
+        {
+         "op": "circle",
+         "id": "p",
+         "when": 0.7
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "tricenters",
+       "at": "full",
+       "kind": "in"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! The circle inside, touching all three sides: which lines meet at its center?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Center inside",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "angle bisectors",
+        "hear": "angle bisectors"
+       },
+       {
+        "id": "no",
+        "t": "perpendicular bisectors",
+        "hear": "perpendicular bisectors"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which lines keep equal distance from the sides?",
+      "not_yet": "Not quite yet. Perpendicular bisectors balance the corners. Angle bisectors balance the sides, so they meet at the incenter.",
+      "then": [
+       {
+        "op": "lines",
+        "id": "y"
+       },
+       {
+        "op": "center",
+        "id": "y"
+       },
+       {
+        "op": "circle",
+        "id": "y"
+       },
+       {
+        "op": "check",
+        "id": "y"
+       }
+      ],
+      "after": "Angle bisectors!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A point on a perpendicular bisector is the same distance from two corners. A point on an angle bisector is the same distance from two sides!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "tricenters",
+       "at": "full",
+       "kind": "circum"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which lines meet at the center of the circle through the corners?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Circle through corners",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "perpendicular bisectors",
+        "hear": "perpendicular bisectors"
+       },
+       {
+        "id": "no",
+        "t": "angle bisectors",
+        "hear": "angle bisectors"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which lines balance two corners?",
+      "not_yet": "Not quite yet. Angle bisectors balance sides. Perpendicular bisectors balance corners.",
+      "then": [
+       {
+        "op": "lines",
+        "id": "f"
+       },
+       {
+        "op": "center",
+        "id": "f"
+       },
+       {
+        "op": "circle",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Corners: perpendicular, sides: angle!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Perpendicular bisectors."
+    }
+   ]
+  }
+ ]
+}

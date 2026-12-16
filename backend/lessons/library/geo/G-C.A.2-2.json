@@ -1,0 +1,318 @@
+{
+ "id": "geo-c2-2",
+ "tag": "CIRCLES · TANGENTS",
+ "title": "Tangent meets radius square on",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "G-C.A.2-2",
+  "name": "Know a tangent is perpendicular to the radius",
+  "slip": "Calls any line touching the circle a tangent"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Just touching",
+  "problem": "A tangent line meets a radius at the point of tangency. What is the angle between them? Does a tangent line cross through the inside of the circle?",
+  "kid_answer": "",
+  "answer": "90°; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A tangent touches the circle at exactly one point and stays outside. At that point, it meets the radius at a right angle.",
+ "end": "Tangent meets radius square on!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a circle.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "circle",
+         "at": "full"
+        }
+       ]
+      },
+      "A circle."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does a tangent line go through the inside of the circle?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Goes inside?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "It just touches, once.",
+      "reply": {
+       "yes": [
+        "That's a different line.",
+        "A line that cuts through the inside crosses twice. A tangent only touches once."
+       ],
+       "no": "Right! It only touches."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Here's a tangent. It touches the circle at one point.",
+       "do": [
+        {
+         "op": "tangent",
+         "id": "p",
+         "deg": 45,
+         "when": 0.5
+        }
+       ]
+      },
+      "Draw the radius to that point. They meet at a right angle: 90 degrees.",
+      {
+       "t": "A line through two points of the circle is not a tangent. It cuts inside.",
+       "do": [
+        {
+         "op": "chord",
+         "id": "p",
+         "a": 150,
+         "b": 260,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "circle",
+       "at": "full"
+      },
+      {
+       "op": "tangent",
+       "id": "y",
+       "deg": 120
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What angle does the tangent make with the radius?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Angle",
+      "right": 90,
+      "proof": "90 = 90",
+      "tiles": [
+       90,
+       45,
+       180
+      ],
+      "slip": 45,
+      "then": [],
+      "hint": "Look at the corner where they meet.",
+      "not_yet": "Not quite yet. A tangent always meets the radius at a right angle: 90°.",
+      "after": "90°!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A tangent touches the circle at exactly one point and stays outside. At that point, it meets the radius at a right angle!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "circle",
+       "at": "full"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Does a tangent cross inside the circle?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A tangent",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "touches once",
+        "hear": "touches once"
+       },
+       {
+        "id": "no",
+        "t": "cuts inside",
+        "hear": "cuts inside"
+       }
+      ],
+      "right": "ok",
+      "hint": "How many times does a tangent touch?",
+      "not_yet": "Not quite yet. A line that cuts inside meets the circle twice. A tangent touches once and stays outside.",
+      "then": [
+       {
+        "op": "tangent",
+        "id": "f",
+        "deg": 45
+       }
+      ],
+      "after": [
+       {
+        "t": "Tangent meets radius square on!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "No. It touches once, square to the radius."
+    }
+   ]
+  }
+ ]
+}

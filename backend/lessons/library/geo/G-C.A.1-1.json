@@ -1,0 +1,390 @@
+{
+ "id": "geo-c1-1",
+ "tag": "CIRCLES · SIMILARITY",
+ "title": "Slide, then scale",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "G-C.A.1-1",
+  "name": "Prove all circles are similar with transformations",
+  "slip": "Thinks circles of different sizes aren't similar"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Big and small circles",
+  "problem": "Circle A has radius 2 and circle B has radius 6. Are they similar? What is the scale factor? Can a slide and a resize map any circle onto any other?",
+  "kid_answer": "",
+  "answer": "Yes, 3; yes",
+  "open": true
+ },
+ "facts": [
+  "6 ÷ 2 = 3",
+  "2 × 3 = 6"
+ ],
+ "trick": "Every circle is the same shape. Slide one center onto the other, then scale by the ratio of the radii.",
+ "end": "Slide, then scale!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two circles.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "coordgrid",
+         "at": "full",
+         "big": true,
+         "xmin": -8,
+         "xmax": 8,
+         "ymin": -8,
+         "ymax": 8,
+         "step": 2
+        },
+        {
+         "op": "ring",
+         "id": "p",
+         "center": [
+          5,
+          5
+         ],
+         "r": 2,
+         "color": "orange",
+         "name": "A"
+        },
+        {
+         "op": "ring",
+         "id": "p",
+         "center": [
+          -2,
+          -2
+         ],
+         "r": 6,
+         "color": "sun",
+         "name": "B"
+        }
+       ]
+      },
+      "Circle A, radius 2, and circle B, radius 6."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Are two circles of different sizes similar?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Similar?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Is a circle ever a different shape?",
+      "reply": {
+       "no": [
+        "They are!",
+        "Size and position change, but every circle is the same shape."
+       ],
+       "yes": "Right! Let's show it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Slide circle A so its center lands on circle B's center.",
+       "do": [
+        {
+         "op": "vector",
+         "id": "p",
+         "from": [
+          5,
+          5
+         ],
+         "to": [
+          -2,
+          -2
+         ],
+         "color": "orange",
+         "when": 0.3
+        },
+        {
+         "op": "remove",
+         "id": "p",
+         "name": "A",
+         "when": 0.6
+        },
+        {
+         "op": "ring",
+         "id": "p",
+         "center": [
+          -2,
+          -2
+         ],
+         "r": 2,
+         "color": "orange",
+         "name": "A2",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Now scale it by 6 divided by 2, which is 3.",
+       "do": [
+        {
+         "op": "remove",
+         "id": "p",
+         "name": "A2",
+         "when": 0.4
+        },
+        {
+         "op": "ring",
+         "id": "p",
+         "center": [
+          -2,
+          -2
+         ],
+         "r": 6,
+         "color": "orange",
+         "name": "A3",
+         "when": 0.6
+        }
+       ]
+      },
+      "It fits exactly on circle B. So the circles are similar, with scale factor 3."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Can a slide and a resize map any circle onto any other?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Any circle?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Do all circles have the same shape?",
+      "not_yet": "Not quite yet. Slide the centers together, then scale by the ratio of the radii. It works for every pair of circles.",
+      "then": [],
+      "after": "Yes! Every time."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Every circle is the same shape. Slide one center onto the other, then scale by the ratio of the radii!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "coordgrid",
+       "at": "full",
+       "big": true,
+       "xmin": -8,
+       "xmax": 8,
+       "ymin": -8,
+       "ymax": 8,
+       "step": 2
+      },
+      {
+       "op": "ring",
+       "id": "f",
+       "center": [
+        5,
+        5
+       ],
+       "r": 2,
+       "color": "orange"
+      },
+      {
+       "op": "ring",
+       "id": "f",
+       "center": [
+        -2,
+        -2
+       ],
+       "r": 6,
+       "color": "sun"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the scale factor from A to B?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Scale factor",
+      "right": 3,
+      "proof": "6 ÷ 2 = 3",
+      "tiles": [
+       3,
+       4,
+       12
+      ],
+      "slip": 4,
+      "then": [],
+      "hint": "Divide the big radius by the small one.",
+      "not_yet": "Not quite yet. 4 is 6 − 2. A scale factor multiplies: 6 ÷ 2 = 3.",
+      "after": [
+       {
+        "t": "Slide, then scale!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "3. Slide, then scale."
+    }
+   ]
+  }
+ ]
+}

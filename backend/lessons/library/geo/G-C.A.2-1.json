@@ -1,0 +1,338 @@
+{
+ "id": "geo-c2-1",
+ "tag": "CIRCLES · INSCRIBED ANGLES",
+ "title": "Inscribed is half",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "G-C.A.2-1",
+  "name": "Relate inscribed and central angles",
+  "slip": "Says the inscribed angle equals the arc"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Two angles, one arc",
+  "problem": "A central angle cuts off a 100° arc. What is the inscribed angle on the same arc? An inscribed angle is 35°. What is its arc?",
+  "kid_answer": "",
+  "answer": "50°; 70°",
+  "open": true
+ },
+ "facts": [
+  "100 ÷ 2 = 50",
+  "35 × 2 = 70"
+ ],
+ "trick": "A central angle equals its arc. An inscribed angle on the same arc is half as big.",
+ "end": "Inscribed is half!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a circle.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "circle",
+         "at": "full"
+        },
+        {
+         "op": "angle",
+         "id": "p",
+         "kind": "central",
+         "a": 20,
+         "b": 120
+        }
+       ]
+      },
+      "A central angle on a 100° arc."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the inscribed angle the same size as the central angle?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same size?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "The inscribed angle sits farther away, on the edge.",
+      "reply": {
+       "yes": [
+        "It's smaller.",
+        "An inscribed angle is half the central angle on the same arc."
+       ],
+       "no": "Right! It's half."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The central angle sits at the center. It equals its arc: 100 degrees.",
+       "do": []
+      },
+      {
+       "t": "The inscribed angle sits on the edge, looking at the same arc.",
+       "do": [
+        {
+         "op": "angle",
+         "id": "p",
+         "kind": "inscribed",
+         "a": 20,
+         "b": 120,
+         "from": 250,
+         "when": 0.5
+        }
+       ]
+      },
+      "It's half the arc: 100 divided by 2 is 50 degrees."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "circle",
+       "at": "full"
+      },
+      {
+       "op": "angle",
+       "id": "y",
+       "kind": "inscribed",
+       "a": 20,
+       "b": 90,
+       "from": 250
+      }
+     ]
+    },
+    {
+     "say": "Your turn! This inscribed angle is 35 degrees. What is its arc?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Arc",
+      "right": 70,
+      "proof": "35 × 2 = 70",
+      "tiles": [
+       70,
+       35,
+       17.5
+      ],
+      "slip": 35,
+      "then": [
+       {
+        "op": "angle",
+        "id": "y",
+        "kind": "central",
+        "a": 20,
+        "b": 90
+       }
+      ],
+      "hint": "The arc is double the inscribed angle.",
+      "not_yet": "Not quite yet. The arc is twice the inscribed angle: 35 × 2 = 70.",
+      "after": "70°!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A central angle equals its arc. An inscribed angle on the same arc is half as big!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "circle",
+       "at": "full"
+      },
+      {
+       "op": "angle",
+       "id": "f",
+       "kind": "central",
+       "a": 20,
+       "b": 120
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the inscribed angle on a 100° arc?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Inscribed angle",
+      "right": 50,
+      "proof": "100 ÷ 2 = 50",
+      "tiles": [
+       50,
+       100,
+       200
+      ],
+      "slip": 100,
+      "then": [
+       {
+        "op": "angle",
+        "id": "f",
+        "kind": "inscribed",
+        "a": 20,
+        "b": 120,
+        "from": 250
+       }
+      ],
+      "hint": "Half the arc.",
+      "not_yet": "Not quite yet. 100 is the central angle. The inscribed angle is half: 50.",
+      "after": [
+       {
+        "t": "Inscribed is half!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "50°. Inscribed is half."
+    }
+   ]
+  }
+ ]
+}

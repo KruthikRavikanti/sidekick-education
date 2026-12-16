@@ -1,0 +1,378 @@
+{
+ "id": "geo-c5-1",
+ "tag": "CIRCLES · ARC LENGTH",
+ "title": "Fraction of the circle, times the edge",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "G-C.B.5-1",
+  "name": "Derive arc length proportional to radius",
+  "slip": "Uses the diameter where the radius goes"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "How long is the arc?",
+  "problem": "Find the arc length for a 60° angle in a circle of radius 6. Arc length for 90° with radius 10?",
+  "kid_answer": "",
+  "answer": "2π; 5π",
+  "open": true
+ },
+ "facts": [
+  "60 ÷ 360 = 1/6",
+  "2 × 6 = 12",
+  "12 ÷ 6 = 2",
+  "90 ÷ 360 = 1/4",
+  "2 × 10 = 20",
+  "20 ÷ 4 = 5",
+  "2 × 12 = 24",
+  "24 ÷ 6 = 4"
+ ],
+ "trick": "An arc is a fraction of the whole edge. Find the fraction, angle over 360, then multiply by the circumference, 2πr.",
+ "end": "Fraction of the circle, times the edge!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a slice.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "circle",
+         "at": "full",
+         "r": "6"
+        },
+        {
+         "op": "radius",
+         "id": "p",
+         "label": "6"
+        },
+        {
+         "op": "sector",
+         "id": "p",
+         "deg": 60,
+         "label": "60°"
+        }
+       ]
+      },
+      "A 60° slice of a circle with radius 6."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the radius here 6?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Radius 6?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "The radius goes from the center to the edge.",
+      "reply": {
+       "no": [
+        "Check the label.",
+        "The radius, center to edge, is 6. The diameter would be 12."
+       ],
+       "yes": "Right! Radius 6."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The whole edge is 2 times pi times 6: 12 pi.",
+       "do": [
+        {
+         "op": "edge",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "60 degrees is 60 out of 360: one sixth of the circle.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "arc = 60/360 × 2π × 6"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      {
+       "t": "One sixth of 12 pi is 2 pi.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "= 1/6 × 12π = 2π",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "90°, radius 10",
+        "arc = ?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Find the arc length for 90 degrees with radius 10."
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Arc length",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "5π",
+        "hear": "5π"
+       },
+       {
+        "id": "no",
+        "t": "10π",
+        "hear": "10π"
+       }
+      ],
+      "right": "ok",
+      "hint": "90° is a quarter of the circle.",
+      "not_yet": "Not quite yet. The whole edge is 20π, and 90° is a quarter of it: 5π.",
+      "then": [
+       {
+        "op": "set",
+        "id": "y",
+        "lines": [
+         "arc = 90/360 × 2π × 10",
+         "= 1/4 × 20π = 5π"
+        ]
+       }
+      ],
+      "after": "5π!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "An arc is a fraction of the whole edge. Find the fraction, angle over 360, then multiply by the circumference, 2πr!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "60°, radius 6",
+        "arc = ?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the arc length?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Arc length",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "2π",
+        "hear": "2π"
+       },
+       {
+        "id": "no",
+        "t": "4π",
+        "hear": "4π"
+       }
+      ],
+      "right": "ok",
+      "hint": "Use the radius, 6, not the diameter.",
+      "not_yet": "Not quite yet. 4π uses 12 as the radius. With radius 6, the edge is 12π, and one sixth is 2π.",
+      "then": [
+       {
+        "op": "set",
+        "id": "f",
+        "lines": [
+         "arc = 60/360 × 2π × 6",
+         "= 1/6 × 12π = 2π"
+        ]
+       }
+      ],
+      "after": [
+       {
+        "t": "Fraction of the circle, times the edge!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "2π. Fraction of the circle, times the edge."
+    }
+   ]
+  }
+ ]
+}

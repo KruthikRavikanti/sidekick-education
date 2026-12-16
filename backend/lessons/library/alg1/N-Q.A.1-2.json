@@ -251,6 +251,10 @@
     {
      "do": [
       {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
        "op": "put",
        "id": "f",
        "piece": "write",

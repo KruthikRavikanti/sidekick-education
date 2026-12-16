@@ -305,7 +305,7 @@
     {
      "do": [
       {
-       "op": "clear",
+       "op": "putaway",
        "id": "p"
       },
       {

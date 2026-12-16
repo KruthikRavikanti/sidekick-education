@@ -1,0 +1,330 @@
+{
+ "id": "geo-c2-3",
+ "tag": "CIRCLES · SEMICIRCLES",
+ "title": "Half a circle, right angle",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "G-C.A.2-3",
+  "name": "Know angles inscribed in a semicircle are right",
+  "slip": "Can't use the fact in a diagram"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "On the diameter",
+  "problem": "An angle is inscribed in a semicircle. What is its measure? A triangle is inscribed with one side a diameter. What kind of triangle?",
+  "kid_answer": "",
+  "answer": "90°; a right triangle",
+  "open": true
+ },
+ "facts": [
+  "180 ÷ 2 = 90"
+ ],
+ "trick": "An angle that stands on a diameter looks at a 180° arc. Half of that is 90°, so it's a right angle.",
+ "end": "Half a circle, right angle!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a circle.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "circle",
+         "at": "full"
+        },
+        {
+         "op": "diameter",
+         "id": "p"
+        }
+       ]
+      },
+      "A circle with its diameter."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does a diameter cut off an arc of 180 degrees?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "180°?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "A diameter splits the circle in half.",
+      "reply": {
+       "no": [
+        "It does!",
+        "A diameter cuts the circle into two halves, each 180 degrees."
+       ],
+       "yes": "Right! Half the circle."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Pick any point on the edge and join it to both ends of the diameter.",
+       "do": [
+        {
+         "op": "angle",
+         "id": "p",
+         "kind": "inscribed",
+         "a": 0,
+         "b": 180,
+         "from": 110,
+         "when": 0.5
+        }
+       ]
+      },
+      "The angle looks at a 180 degree arc.",
+      "An inscribed angle is half its arc: 180 divided by 2 is 90 degrees."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "circle",
+       "at": "full"
+      },
+      {
+       "op": "diameter",
+       "id": "y"
+      },
+      {
+       "op": "angle",
+       "id": "y",
+       "kind": "inscribed",
+       "a": 0,
+       "b": 180,
+       "from": 240
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A triangle has one side on a diameter. What kind of triangle is it?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Kind",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "right triangle",
+        "hear": "right triangle"
+       },
+       {
+        "id": "no",
+        "t": "equilateral",
+        "hear": "equilateral"
+       }
+      ],
+      "right": "ok",
+      "hint": "What is the angle opposite the diameter?",
+      "not_yet": "Not quite yet. The angle opposite the diameter is 90°, so it's a right triangle.",
+      "then": [],
+      "after": "A right triangle!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "An angle that stands on a diameter looks at a 180° arc. Half of that is 90°, so it's a right angle!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "circle",
+       "at": "full"
+      },
+      {
+       "op": "diameter",
+       "id": "f"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is an angle inscribed in a semicircle?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Angle",
+      "right": 90,
+      "proof": "180 ÷ 2 = 90",
+      "tiles": [
+       90,
+       180,
+       45
+      ],
+      "slip": 180,
+      "then": [
+       {
+        "op": "angle",
+        "id": "f",
+        "kind": "inscribed",
+        "a": 0,
+        "b": 180,
+        "from": 110
+       }
+      ],
+      "hint": "Half of the 180° arc.",
+      "not_yet": "Not quite yet. 180 is the arc. The inscribed angle is half: 90.",
+      "after": [
+       {
+        "t": "Half a circle, right angle!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "90°. Half a circle, right angle."
+    }
+   ]
+  }
+ ]
+}
