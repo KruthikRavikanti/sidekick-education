@@ -1,0 +1,327 @@
+{
+ "id": "geo-co12-1",
+ "tag": "CONSTRUCTIONS · BISECT A SEGMENT",
+ "title": "Wide arcs, then join the crossings",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "G-CO.D.12-1",
+  "name": "Make formal constructions with compass and straightedge",
+  "slip": "Measures with a ruler instead of constructing"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Cut it in half",
+  "problem": "To bisect a segment with a compass, should the compass opening be more or less than half the segment? What does the perpendicular bisector of a segment do?",
+  "kid_answer": "",
+  "answer": "More than half; it cuts it in half at a right angle",
+  "open": true
+ },
+ "facts": [
+  "90 + 90 = 180"
+ ],
+ "trick": "Open the compass wider than half the segment. Swing arcs from both ends, then join the two places where they cross.",
+ "end": "Wide arcs, then join the crossings!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a segment.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "construct",
+         "at": "full",
+         "kind": "bisector"
+        }
+       ]
+      },
+      "Segment AB."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can arcs smaller than half the segment ever meet?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Meet?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Each arc must reach past the middle.",
+      "reply": {
+       "yes": [
+        "They'd fall short.",
+        "Arcs that don't reach the middle never cross. Open the compass wider."
+       ],
+       "no": "Right! Go wider than half."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Open the compass more than half of AB. Swing an arc from A.",
+       "do": [
+        {
+         "op": "step",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Keep the same width and swing one from B.",
+       "do": [
+        {
+         "op": "step",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "The arcs cross above and below.",
+       "do": [
+        {
+         "op": "step",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Join the crossings. That line cuts AB in half, at a right angle.",
+       "do": [
+        {
+         "op": "step",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! What does the perpendicular bisector of a segment do?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "It",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "halves it at 90°",
+        "hear": "halves it at 90°"
+       },
+       {
+        "id": "no",
+        "t": "copies it",
+        "hear": "copies it"
+       }
+      ],
+      "right": "ok",
+      "hint": "Look at where the line crosses AB.",
+      "not_yet": "Not quite yet. It meets AB at its middle, at a right angle: it cuts it in half at 90°.",
+      "then": [],
+      "after": "Halves it at 90°!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Open the compass wider than half the segment. Swing arcs from both ends, then join the two places where they cross!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "construct",
+       "at": "full",
+       "kind": "bisector"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How wide should the compass be?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Compass opening",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "more than half",
+        "hear": "more than half"
+       },
+       {
+        "id": "no",
+        "t": "less than half",
+        "hear": "less than half"
+       }
+      ],
+      "right": "ok",
+      "hint": "Must the arcs reach past the middle?",
+      "not_yet": "Not quite yet. Less than half and the arcs never cross. Open it more than half.",
+      "then": [
+       {
+        "op": "all",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Wide arcs, then join the crossings!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "More than half the segment."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,400 @@
+{
+ "id": "geo-co9-2",
+ "tag": "PROOF · PARALLEL LINES",
+ "title": "It works both ways",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "G-CO.C.9-2",
+  "name": "Prove theorems about lines and angles",
+  "slip": "Mixes up a statement and its converse"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Across the line",
+  "problem": "Parallel lines are cut by a transversal. Alternate interior angles are 2x + 10 and 80. Find x. If alternate interior angles are congruent, what can you conclude about the lines?",
+  "kid_answer": "",
+  "answer": "35; they are parallel",
+  "open": true
+ },
+ "facts": [
+  "80 − 10 = 70",
+  "70 ÷ 2 = 35",
+  "2 × 35 = 70",
+  "70 + 10 = 80"
+ ],
+ "trick": "If lines are parallel, alternate interior angles are equal. The converse is true too: if those angles are equal, the lines are parallel.",
+ "end": "It works both ways!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are parallel lines.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "transversal",
+         "at": "full",
+         "deg": 80
+        }
+       ]
+      },
+      "Parallel lines cut by a transversal."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Are alternate interior angles equal when the lines are parallel?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Equal?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "They make a Z shape.",
+      "reply": {
+       "no": [
+        "They are!",
+        "With parallel lines, alternate interior angles are equal."
+       ],
+       "yes": "Right! Let's find x."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Angles 4 and 5 are alternate interior: inside the lines, on opposite sides.",
+       "do": [
+        {
+         "op": "pair",
+         "id": "p",
+         "kind": "alternate",
+         "n": 4,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "They're equal, so 2x plus 10 equals 80.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "equation",
+         "at": "full",
+         "left": "2x + 10",
+         "right": "80",
+         "sign": "="
+        }
+       ]
+      },
+      {
+       "t": "Take away 10: 2x is 70. Divide by 2: x is 35.",
+       "do": [
+        {
+         "op": "both",
+         "id": "w",
+         "text": "− 10",
+         "when": 0.3
+        },
+        {
+         "op": "step",
+         "id": "w",
+         "left": "2x",
+         "right": "70",
+         "when": 0.6
+        },
+        {
+         "op": "both",
+         "id": "w",
+         "text": "÷ 2",
+         "when": 0.7
+        },
+        {
+         "op": "step",
+         "id": "w",
+         "left": "x",
+         "right": "35",
+         "when": 1.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "transversal",
+       "at": "full",
+       "deg": 70
+      },
+      {
+       "op": "pair",
+       "id": "y",
+       "kind": "alternate",
+       "n": 4
+      }
+     ]
+    },
+    {
+     "say": "Your turn! If alternate interior angles are equal, what can you conclude about the lines?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The lines are",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "parallel",
+        "hear": "parallel"
+       },
+       {
+        "id": "no",
+        "t": "perpendicular",
+        "hear": "perpendicular"
+       }
+      ],
+      "right": "ok",
+      "hint": "This is the converse of the rule.",
+      "not_yet": "Not quite yet. The converse works too: equal alternate interior angles mean the lines are parallel.",
+      "then": [],
+      "after": "Parallel!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "If lines are parallel, alternate interior angles are equal. The converse is true too: if those angles are equal, the lines are parallel!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "transversal",
+       "at": "full",
+       "deg": 80
+      },
+      {
+       "op": "pair",
+       "id": "f",
+       "kind": "alternate",
+       "n": 4
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is x?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "x",
+      "right": 35,
+      "proof": "70 ÷ 2 = 35",
+      "tiles": [
+       35,
+       45,
+       70
+      ],
+      "slip": 45,
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "equation",
+        "at": "full",
+        "left": "2x + 10",
+        "right": "80",
+        "sign": "="
+       },
+       {
+        "op": "both",
+        "id": "f2",
+        "text": "− 10"
+       },
+       {
+        "op": "step",
+        "id": "f2",
+        "left": "2x",
+        "right": "70"
+       },
+       {
+        "op": "both",
+        "id": "f2",
+        "text": "÷ 2"
+       },
+       {
+        "op": "step",
+        "id": "f2",
+        "left": "x",
+        "right": "35"
+       }
+      ],
+      "hint": "Set 2x + 10 equal to 80.",
+      "not_yet": "Not quite yet. 45 skips taking away the 10. 80 − 10 = 70, and 70 ÷ 2 = 35.",
+      "after": [
+       {
+        "t": "It works both ways!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "35. It works both ways."
+    }
+   ]
+  }
+ ]
+}

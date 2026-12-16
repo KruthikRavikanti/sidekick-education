@@ -1,0 +1,427 @@
+{
+ "id": "geo-co10-1",
+ "tag": "PROOF · TRIANGLE ANGLES",
+ "title": "One parallel line proves it",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "G-CO.C.10-1",
+  "name": "Prove theorems about triangles",
+  "slip": "Measures one triangle and calls it a proof"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Why 180?",
+  "problem": "Prove the angles of a triangle add to 180°. An isosceles triangle has a top angle of 40°. Find each base angle.",
+  "kid_answer": "",
+  "answer": "A line through one corner parallel to the opposite side shows the three angles form a straight line; 70°",
+  "open": true
+ },
+ "facts": [
+  "180 − 40 = 140",
+  "140 ÷ 2 = 70",
+  "50 + 60 + 70 = 180"
+ ],
+ "trick": "Measuring one triangle proves only that triangle. Draw a line through the top, parallel to the base: alternate interior angles move the three angles onto one straight line.",
+ "end": "One parallel line proves it!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a triangle.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "triangle",
+         "at": "full",
+         "angles": [
+          50,
+          60,
+          70
+         ],
+         "labels": {
+          "A": "deg",
+          "B": "deg",
+          "C": "deg"
+         }
+        }
+       ]
+      },
+      "Triangle ABC."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does measuring one triangle prove that every triangle adds to 180?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Proves it?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What about all the triangles you didn't measure?",
+      "reply": {
+       "yes": [
+        "Only that one.",
+        "A measurement shows one triangle. A proof has to work for all of them."
+       ],
+       "no": "Right! We need a proof."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Draw a line through C, parallel to AB.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "proof",
+         "at": "full",
+         "given": "Triangle ABC",
+         "prove": "∠A + ∠B + ∠C = 180°",
+         "rows": [
+          [
+           "Draw a line through C, parallel to AB",
+           "through a point, one parallel line"
+          ],
+          [
+           "The angle left of C equals ∠A",
+           "alternate interior angles"
+          ],
+          [
+           "The angle right of C equals ∠B",
+           "alternate interior angles"
+          ],
+          [
+           "∠A + ∠C + ∠B = 180°",
+           "they make a straight line at C"
+          ]
+         ],
+         "shown": 0
+        },
+        {
+         "op": "next",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "The angle beside C on the left matches angle A: alternate interior angles.",
+       "do": [
+        {
+         "op": "next",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "The angle on the right matches angle B the same way.",
+       "do": [
+        {
+         "op": "next",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Those three angles at C make a straight line: 180 degrees.",
+       "do": [
+        {
+         "op": "next",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "triangle",
+       "at": "full",
+       "angles": [
+        70,
+        70,
+        40
+       ],
+       "labels": {
+        "A": "?",
+        "B": "?",
+        "C": "40°"
+       }
+      }
+     ]
+    },
+    {
+     "say": "Your turn! An isosceles triangle has a top angle of 40 degrees. Find each base angle."
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Base angle",
+      "right": 70,
+      "proof": "140 ÷ 2 = 70",
+      "tiles": [
+       70,
+       140,
+       40
+      ],
+      "slip": 140,
+      "then": [
+       {
+        "op": "label",
+        "id": "y",
+        "A": "70°",
+        "B": "70°"
+       }
+      ],
+      "hint": "Take 40 from 180, then share it between two equal angles.",
+      "not_yet": "Not quite yet. 140 is both base angles together. Each one is 140 ÷ 2 = 70.",
+      "after": "70°!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Measuring one triangle proves only that triangle. Draw a line through the top, parallel to the base: alternate interior angles move the three angles onto one straight line!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "triangle",
+       "at": "full",
+       "angles": [
+        50,
+        60,
+        70
+       ],
+       "labels": {
+        "A": "deg",
+        "B": "deg",
+        "C": "deg"
+       }
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How do you prove a triangle's angles add to 180°?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A proof uses",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "a parallel line",
+        "hear": "a parallel line"
+       },
+       {
+        "id": "no",
+        "t": "a protractor",
+        "hear": "a protractor"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one works for every triangle?",
+      "not_yet": "Not quite yet. A protractor checks one triangle. A parallel line through C proves it for all.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "proof",
+        "at": "full",
+        "given": "Triangle ABC",
+        "prove": "∠A + ∠B + ∠C = 180°",
+        "rows": [
+         [
+          "Draw a line through C, parallel to AB",
+          "through a point, one parallel line"
+         ],
+         [
+          "The angle left of C equals ∠A",
+          "alternate interior angles"
+         ],
+         [
+          "The angle right of C equals ∠B",
+          "alternate interior angles"
+         ],
+         [
+          "∠A + ∠C + ∠B = 180°",
+          "they make a straight line at C"
+         ]
+        ],
+        "shown": 4
+       }
+      ],
+      "after": [
+       {
+        "t": "One parallel line proves it!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Draw one parallel line through the top."
+    }
+   ]
+  }
+ ]
+}

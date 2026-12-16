@@ -1,0 +1,422 @@
+{
+ "id": "geo-co9-1",
+ "tag": "PROOF · VERTICAL ANGLES",
+ "title": "Both are 180 minus the same angle",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "G-CO.C.9-1",
+  "name": "Prove theorems about lines and angles",
+  "slip": "Uses the fact as its own reason"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Prove it",
+  "problem": "Prove that vertical angles are congruent. Vertical angles are 3x + 10 and 70. Find x.",
+  "kid_answer": "",
+  "answer": "Each is supplementary to the same angle beside it, so they are equal; 20",
+  "open": true
+ },
+ "facts": [
+  "70 − 10 = 60",
+  "60 ÷ 3 = 20",
+  "3 × 20 = 60",
+  "60 + 10 = 70"
+ ],
+ "trick": "Don't use the thing you're proving as a reason. Show each vertical angle makes a straight line with the same neighbor, so both equal 180° minus that neighbor.",
+ "end": "Both are 180 minus the same angle!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two crossing lines.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "anglepair",
+         "at": "full",
+         "kind": "cross",
+         "known": 70,
+         "nums": true
+        }
+       ]
+      },
+      "Two lines crossing, with the angles numbered."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can you prove vertical angles are equal by saying they're vertical angles?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Use the fact itself?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "That's what we're trying to show.",
+      "reply": {
+       "yes": [
+        "That's going in a circle.",
+        "You can't use the fact as its own reason. Use straight lines instead."
+       ],
+       "no": "Right! Use straight lines."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "The angles are numbered going round. Angle 2 sits between angle 1 and angle 3.",
+      {
+       "t": "Angle 1 and angle 2 sit on a straight line, so they add to 180.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "proof",
+         "at": "full",
+         "given": "Two lines cross, making angles 1, 2 and 3",
+         "prove": "∠1 = ∠3",
+         "rows": [
+          [
+           "∠1 + ∠2 = 180°",
+           "they make a straight line"
+          ],
+          [
+           "∠2 + ∠3 = 180°",
+           "they make a straight line"
+          ],
+          [
+           "∠1 = ∠3",
+           "both are 180° − ∠2"
+          ]
+         ],
+         "shown": 0
+        },
+        {
+         "op": "next",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Angle 2 and angle 3 also sit on a straight line. They add to 180 too.",
+       "do": [
+        {
+         "op": "next",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "So angle 1 and angle 3 are both 180 minus angle 2. They're equal.",
+       "do": [
+        {
+         "op": "next",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "anglepair",
+       "at": "full",
+       "kind": "cross",
+       "known": 70,
+       "names": {
+        "known": "70°",
+        "missing": "3x + 10"
+       }
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Vertical angles are 3x plus 10 and 70. Find x."
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "x",
+      "right": 20,
+      "proof": "60 ÷ 3 = 20",
+      "tiles": [
+       20,
+       60,
+       25
+      ],
+      "slip": 60,
+      "then": [
+       {
+        "op": "putaway",
+        "id": "y"
+       },
+       {
+        "op": "put",
+        "id": "y2",
+        "piece": "equation",
+        "at": "full",
+        "left": "3x + 10",
+        "right": "70",
+        "sign": "="
+       },
+       {
+        "op": "both",
+        "id": "y2",
+        "text": "− 10"
+       },
+       {
+        "op": "step",
+        "id": "y2",
+        "left": "3x",
+        "right": "60"
+       },
+       {
+        "op": "both",
+        "id": "y2",
+        "text": "÷ 3"
+       },
+       {
+        "op": "step",
+        "id": "y2",
+        "left": "x",
+        "right": "20"
+       }
+      ],
+      "hint": "Set them equal: 3x + 10 = 70.",
+      "not_yet": "Not quite yet. 60 is 3x. Divide by 3: x = 20.",
+      "after": "20!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Don't use the thing you're proving as a reason. Show each vertical angle makes a straight line with the same neighbor, so both equal 180° minus that neighbor!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y2"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "anglepair",
+       "at": "full",
+       "kind": "cross",
+       "known": 70,
+       "nums": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Why are vertical angles equal?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Best reason",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "both are 180° − ∠2",
+        "hear": "both are 180° − ∠2"
+       },
+       {
+        "id": "no",
+        "t": "they're vertical",
+        "hear": "they're vertical"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which reason doesn't assume the answer?",
+      "not_yet": "Not quite yet. They're vertical is the thing we're proving. Both being 180° − ∠2 proves it.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "proof",
+        "at": "full",
+        "given": "Two lines cross, making angles 1, 2 and 3",
+        "prove": "∠1 = ∠3",
+        "rows": [
+         [
+          "∠1 + ∠2 = 180°",
+          "they make a straight line"
+         ],
+         [
+          "∠2 + ∠3 = 180°",
+          "they make a straight line"
+         ],
+         [
+          "∠1 = ∠3",
+          "both are 180° − ∠2"
+         ]
+        ],
+        "shown": 3
+       }
+      ],
+      "after": [
+       {
+        "t": "Both are 180 minus the same angle!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Both are 180° minus the same angle."
+    }
+   ]
+  }
+ ]
+}

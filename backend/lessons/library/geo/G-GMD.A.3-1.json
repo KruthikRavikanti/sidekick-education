@@ -1,0 +1,372 @@
+{
+ "id": "geo-gmd3-1",
+ "tag": "VOLUME AND AREA · POINTED SOLIDS",
+ "title": "Pointed solids get a third",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "G-GMD.A.3-1",
+  "name": "Use volume formulas for cylinders, pyramids, cones, spheres",
+  "slip": "Forgets the one third"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Pyramid volume",
+  "problem": "A square pyramid has a base 6 by 6 and height 10. Volume? A cone has radius 3 and height 4. Volume in terms of π?",
+  "kid_answer": "",
+  "answer": "120; 12π",
+  "open": true
+ },
+ "facts": [
+  "6 × 6 = 36",
+  "36 × 10 = 360",
+  "360 ÷ 3 = 120"
+ ],
+ "trick": "A pyramid or cone comes to a point, so it holds one third of the matching box or cylinder. Volume = 1/3 × base area × height.",
+ "end": "Pointed solids get a third!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a pyramid.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "solid",
+         "at": "full",
+         "kind": "pyramid",
+         "labels": {
+          "l": "6",
+          "w": "6",
+          "h": "10"
+         }
+        }
+       ]
+      },
+      "A square pyramid: base 6 by 6, height 10."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does a pyramid hold as much as a box with the same base and height?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "As much?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "It narrows to a point.",
+      "reply": {
+       "yes": [
+        "It holds less.",
+        "It narrows to a point, so it holds one third as much."
+       ],
+       "no": "Right! One third."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Base area: 6 times 6 is 36.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "V = ⅓ × base × height"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      {
+       "t": "Times the height: 36 times 10 is 360.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "= ⅓ × 36 × 10",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Then one third of 360 is 120.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "= ⅓ × 360 = 120",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "roundsolid",
+       "at": "full",
+       "shape": "cone",
+       "r": 3,
+       "h": 4
+      },
+      {
+       "op": "formula",
+       "id": "y"
+      },
+      {
+       "op": "plug",
+       "id": "y"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A cone has radius 3 and height 4. What is its volume?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Volume",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "12π",
+        "hear": "12π"
+       },
+       {
+        "id": "no",
+        "t": "36π",
+        "hear": "36π"
+       }
+      ],
+      "right": "ok",
+      "hint": "Don't forget the one third.",
+      "not_yet": "Not quite yet. 36π is the cylinder. A cone gets one third: 12π.",
+      "then": [
+       {
+        "op": "answer",
+        "id": "y"
+       }
+      ],
+      "after": "12π!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A pyramid or cone comes to a point, so it holds one third of the matching box or cylinder. Volume = 1/3 × base area × height!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "solid",
+       "at": "full",
+       "kind": "pyramid",
+       "labels": {
+        "l": "6",
+        "w": "6",
+        "h": "10"
+       }
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the pyramid's volume?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Volume",
+      "right": 120,
+      "proof": "360 ÷ 3 = 120",
+      "tiles": [
+       120,
+       360,
+       60
+      ],
+      "slip": 360,
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "V = ⅓ × 36 × 10",
+         "= ⅓ × 360 = 120"
+        ],
+        "size": "big"
+       }
+      ],
+      "hint": "Base times height, then one third.",
+      "not_yet": "Not quite yet. 360 forgets the one third. 360 ÷ 3 = 120.",
+      "after": [
+       {
+        "t": "Pointed solids get a third!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "120. Pointed solids get a third."
+    }
+   ]
+  }
+ ]
+}

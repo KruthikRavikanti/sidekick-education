@@ -566,3 +566,11 @@ refuses('fallacies unknown kind', () => run('fallacies', { kinds: ['red herring'
 r = run('tricenters', { kind: 'circum', pts: [[2, 1], [9, 1], [5, 6]] }, [{ op: 'center' }, { op: 'circle' }, { op: 'check' }]); { const g = P.tricenters.geo([[2, 1], [9, 1], [5, 6]], 'circum'); const d = (q) => Math.hypot(q[0] - g.O[0], q[1] - g.O[1]); ok('circumcenter equal to corners', Math.abs(d([2, 1]) - d([9, 1])) < 1e-9 && Math.abs(d([2, 1]) - d([5, 6])) < 1e-9 && Math.abs(g.O[0] - 5.5) < 1e-9 && Math.abs(g.O[1] - 2.3) < 1e-9); }
 r = run('tricenters', { kind: 'in' }, [{ op: 'center' }, { op: 'circle' }]); { const g = P.tricenters.geo([[2, 1], [9, 1], [5, 6]], 'in'); ok('incenter radius = distance to base', Math.abs(g.R - (g.O[1] - 1)) < 1e-9 && r.text.includes('incenter')); }
 refuses('tricenters sliver', () => run('tricenters', { pts: [[0, 0], [12, 0], [6, 0.2]] }));
+// construct: copy an angle in four steps
+r = run('construct', { kind: 'copyangle' }, [{ op: 'all' }]); ok('copyangle steps', r.s.step === 4 && r.html.includes('copy it here'));
+// revolve: the solid each flat shape sweeps out
+['rectangle', 'triangle', 'half circle'].forEach((sh, i) => { r = run('revolve', { shape: sh, w: 2 }, [{ op: 'name' }]); ok('revolve ' + sh, r.text.includes(['cylinder', 'cone', 'sphere'][i])); });
+refuses('revolve big half circle', () => run('revolve', { shape: 'half circle', w: 4 }));
+// anglepair: numbered crossing angles for proofs
+r = run('anglepair', { kind: 'cross', known: 70, nums: true }, []); ok('anglepair nums', ['1', '2', '3', '4'].every((n) => r.text.includes(n)));
+refuses('anglepair nums only cross', () => run('anglepair', { kind: 'straight', known: 70, nums: true }));

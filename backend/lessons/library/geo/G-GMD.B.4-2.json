@@ -1,0 +1,330 @@
+{
+ "id": "geo-gmd4-2",
+ "tag": "SOLIDS · SPINNING SHAPES",
+ "title": "Spin it, see the solid",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "G-GMD.B.4-2",
+  "name": "Identify cross-sections and solids of rotation",
+  "slip": "Names the wrong solid"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Spin it",
+  "problem": "A rectangle is spun around one of its sides. What solid is formed? A right triangle is spun around one leg. Solid?",
+  "kid_answer": "",
+  "answer": "A cylinder; a cone",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Picture the shape sweeping all the way around the line. The edge farthest from the line traces the outside of the solid.",
+ "end": "Spin it, see the solid!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a rectangle.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "revolve",
+         "at": "full",
+         "shape": "rectangle"
+        }
+       ]
+      },
+      "A rectangle against a line."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Will a spinning rectangle make a pointed solid?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Pointed?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Its far side stays the same distance from the line.",
+      "reply": {
+       "yes": [
+        "Not a rectangle.",
+        "Its far side stays the same distance all the way up, so the solid has straight sides."
+       ],
+       "no": "Right! Straight sides."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Spin the rectangle all the way around the line.",
+       "do": [
+        {
+         "op": "spin",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "The far side sweeps a tube, and the ends sweep circles: a cylinder.",
+       "do": [
+        {
+         "op": "name",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "revolve",
+       "at": "full",
+       "shape": "triangle"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Spin this right triangle around its upright leg. What solid forms?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Solid",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "cone",
+        "hear": "cone"
+       },
+       {
+        "id": "no",
+        "t": "cylinder",
+        "hear": "cylinder"
+       }
+      ],
+      "right": "ok",
+      "hint": "The slanted side meets the line at the top.",
+      "not_yet": "Not quite yet. The slanted side comes to a point on the line, so it sweeps a cone.",
+      "then": [
+       {
+        "op": "spin",
+        "id": "y"
+       },
+       {
+        "op": "name",
+        "id": "y"
+       }
+      ],
+      "after": "A cone!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Picture the shape sweeping all the way around the line. The edge farthest from the line traces the outside of the solid!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "revolve",
+       "at": "full",
+       "shape": "rectangle"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does a spinning rectangle make?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Rectangle makes",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "cylinder",
+        "hear": "cylinder"
+       },
+       {
+        "id": "no",
+        "t": "sphere",
+        "hear": "sphere"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does the rectangle have any curved edge?",
+      "not_yet": "Not quite yet. A half circle makes a sphere. A rectangle sweeps a cylinder.",
+      "then": [
+       {
+        "op": "spin",
+        "id": "f"
+       },
+       {
+        "op": "name",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Spin it, see the solid!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "A cylinder. Spin it, see the solid."
+    }
+   ]
+  }
+ ]
+}

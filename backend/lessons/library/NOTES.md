@@ -799,3 +799,11 @@
 - `congruent` reads its own marks: three sides gives SSS, three angles gives "same shape, maybe not the same size", two sides and a non-included angle gives SSA's warning. Use `clear` between examples.
 - `table` blanks are named in square brackets, like "[bc]", and filled with `fill` slot "bc".
 - `symlines` `fold` on v, h, d1 and d2, then `all`, counts a square's 4 lines; a hexagon gives 6.
+
+## Geometry, part 3: proofs, constructions, volume and solids (G-CO.C.9-1 to G-GMD.B.4-2)
+
+- `proof` carries the two-column proofs. A proof about numbered angles needs a picture with the same numbers first: `anglepair` cross now takes `nums: true`, which numbers the four angles going round (1 and 3 across, 2 between) and lights angle 2.
+- `construct` has a new kind `copyangle` in four steps (arc on both, measure the opening, mark it, draw the ray). It is also how a parallel line through a point is built.
+- New piece `revolve`: a rectangle, right triangle or half circle beside a dashed line; `spin` sweeps the solid (cylinder, cone, sphere) and `name` writes it.
+- Midsegments and parallelogram angles are drawn on `coordgrid` with exact corners: the triangle (0, 0), (10, 0), (4, 6) has side midpoints (2, 3) and (7, 3), so the midsegment is 5 against a base of 10.
+- Spoken right angles need a fact: "90 + 90 = 180" backs every 90 in a lesson.

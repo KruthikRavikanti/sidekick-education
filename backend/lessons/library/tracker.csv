@@ -1328,20 +1328,20 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 1327,G-CO.B.6-2,Geometry,Math,Congruence,Congruence through rigid motions,Decide if two figures are congruent with rigid motions,done,geo/G-CO.B.6-2.json,pass,pass,2026-12-15 20:27,"Geometry transformations and congruence: checked, robot passed, sheet viewed"
 1328,G-CO.B.7-1,Geometry,Math,Congruence,Congruent triangles: corresponding parts,Show triangles are congruent iff corresponding parts are congruent,done,geo/G-CO.B.7-1.json,pass,pass,2026-12-15 20:27,"Geometry transformations and congruence: checked, robot passed, sheet viewed"
 1329,G-CO.B.8-1,Geometry,Math,Congruence,Triangle congruence criteria,"Explain ASA, SAS, SSS from rigid motions",done,geo/G-CO.B.8-1.json,pass,pass,2026-12-15 20:28,"Geometry transformations and congruence: checked, robot passed, sheet viewed"
-1330,G-CO.C.10-1,Geometry,Math,Congruence,Prove theorems about triangles,Prove the triangle angle sum and base angle theorems,todo,geo/G-CO.C.10-1.json,,,,
-1331,G-CO.C.10-2,Geometry,Math,Congruence,Prove theorems about triangles,Prove midsegment and median facts,todo,geo/G-CO.C.10-2.json,,,,
-1332,G-CO.C.11-1,Geometry,Math,Congruence,Prove theorems about parallelograms,Prove opposite sides and angles are congruent,todo,geo/G-CO.C.11-1.json,,,,
-1333,G-CO.C.11-2,Geometry,Math,Congruence,Prove theorems about parallelograms,Prove diagonals bisect each other,todo,geo/G-CO.C.11-2.json,,,,
-1334,G-CO.C.9-1,Geometry,Math,Congruence,Prove theorems about lines and angles,Prove vertical angles are congruent,todo,geo/G-CO.C.9-1.json,,,,
-1335,G-CO.C.9-2,Geometry,Math,Congruence,Prove theorems about lines and angles,Prove angle relationships with parallel lines,todo,geo/G-CO.C.9-2.json,,,,
-1336,G-CO.D.12-1,Geometry,Math,Congruence,Formal constructions,Copy segments and angles; bisect segments and angles,todo,geo/G-CO.D.12-1.json,,,,
-1337,G-CO.D.12-2,Geometry,Math,Congruence,Formal constructions,Construct perpendicular and parallel lines,todo,geo/G-CO.D.12-2.json,,,,
-1338,G-CO.D.13-1,Geometry,Math,Congruence,Inscribed polygons,"Construct an equilateral triangle, square, and hexagon in a circle",todo,geo/G-CO.D.13-1.json,,,,
-1339,G-GMD.A.1-1,Geometry,Math,Geometric Measurement & Dimension,Informal arguments for formulas,Explain circumference and area of a circle formulas,todo,geo/G-GMD.A.1-1.json,,,,
-1340,G-GMD.A.1-2,Geometry,Math,Geometric Measurement & Dimension,Informal arguments for formulas,Explain volume formulas with dissection and Cavalieri's principle,todo,geo/G-GMD.A.1-2.json,,,,
-1341,G-GMD.A.3-1,Geometry,Math,Geometric Measurement & Dimension,Volume problems,"Use volume formulas for cylinders, pyramids, cones, spheres",todo,geo/G-GMD.A.3-1.json,,,,
-1342,G-GMD.B.4-1,Geometry,Math,Geometric Measurement & Dimension,Cross sections and solids of revolution,Identify cross sections of 3D objects,todo,geo/G-GMD.B.4-1.json,,,,
-1343,G-GMD.B.4-2,Geometry,Math,Geometric Measurement & Dimension,Cross sections and solids of revolution,Identify solids made by rotating 2D shapes,todo,geo/G-GMD.B.4-2.json,,,,
+1330,G-CO.C.10-1,Geometry,Math,Congruence,Prove theorems about triangles,Prove the triangle angle sum and base angle theorems,done,geo/G-CO.C.10-1.json,pass,pass,2026-12-15 20:32,"geo part 3: proofs, constructions, volume and solids"
+1331,G-CO.C.10-2,Geometry,Math,Congruence,Prove theorems about triangles,Prove midsegment and median facts,done,geo/G-CO.C.10-2.json,pass,pass,2026-12-15 20:37,"geo part 3: proofs, constructions, volume and solids"
+1332,G-CO.C.11-1,Geometry,Math,Congruence,Prove theorems about parallelograms,Prove opposite sides and angles are congruent,done,geo/G-CO.C.11-1.json,pass,pass,2026-12-15 20:38,"geo part 3: proofs, constructions, volume and solids"
+1333,G-CO.C.11-2,Geometry,Math,Congruence,Prove theorems about parallelograms,Prove diagonals bisect each other,done,geo/G-CO.C.11-2.json,pass,pass,2026-12-15 20:32,"geo part 3: proofs, constructions, volume and solids"
+1334,G-CO.C.9-1,Geometry,Math,Congruence,Prove theorems about lines and angles,Prove vertical angles are congruent,done,geo/G-CO.C.9-1.json,pass,pass,2026-12-15 20:37,"geo part 3: proofs, constructions, volume and solids"
+1335,G-CO.C.9-2,Geometry,Math,Congruence,Prove theorems about lines and angles,Prove angle relationships with parallel lines,done,geo/G-CO.C.9-2.json,pass,pass,2026-12-15 20:33,"geo part 3: proofs, constructions, volume and solids"
+1336,G-CO.D.12-1,Geometry,Math,Congruence,Formal constructions,Copy segments and angles; bisect segments and angles,done,geo/G-CO.D.12-1.json,pass,pass,2026-12-15 20:38,"geo part 3: proofs, constructions, volume and solids"
+1337,G-CO.D.12-2,Geometry,Math,Congruence,Formal constructions,Construct perpendicular and parallel lines,done,geo/G-CO.D.12-2.json,pass,pass,2026-12-15 20:33,"geo part 3: proofs, constructions, volume and solids"
+1338,G-CO.D.13-1,Geometry,Math,Congruence,Inscribed polygons,"Construct an equilateral triangle, square, and hexagon in a circle",done,geo/G-CO.D.13-1.json,pass,pass,2026-12-15 20:34,"geo part 3: proofs, constructions, volume and solids"
+1339,G-GMD.A.1-1,Geometry,Math,Geometric Measurement & Dimension,Informal arguments for formulas,Explain circumference and area of a circle formulas,done,geo/G-GMD.A.1-1.json,pass,pass,2026-12-15 20:34,"geo part 3: proofs, constructions, volume and solids"
+1340,G-GMD.A.1-2,Geometry,Math,Geometric Measurement & Dimension,Informal arguments for formulas,Explain volume formulas with dissection and Cavalieri's principle,done,geo/G-GMD.A.1-2.json,pass,pass,2026-12-15 20:34,"geo part 3: proofs, constructions, volume and solids"
+1341,G-GMD.A.3-1,Geometry,Math,Geometric Measurement & Dimension,Volume problems,"Use volume formulas for cylinders, pyramids, cones, spheres",done,geo/G-GMD.A.3-1.json,pass,pass,2026-12-15 20:34,"geo part 3: proofs, constructions, volume and solids"
+1342,G-GMD.B.4-1,Geometry,Math,Geometric Measurement & Dimension,Cross sections and solids of revolution,Identify cross sections of 3D objects,done,geo/G-GMD.B.4-1.json,pass,pass,2026-12-15 20:38,"geo part 3: proofs, constructions, volume and solids"
+1343,G-GMD.B.4-2,Geometry,Math,Geometric Measurement & Dimension,Cross sections and solids of revolution,Identify solids made by rotating 2D shapes,done,geo/G-GMD.B.4-2.json,pass,pass,2026-12-15 20:38,"geo part 3: proofs, constructions, volume and solids"
 1344,G-GPE.A.1-1,Geometry,Math,Expressing Geometric Properties with Equations,Equation of a circle,Derive the circle equation from the Pythagorean Theorem,todo,geo/G-GPE.A.1-1.json,,,,
 1345,G-GPE.A.1-2,Geometry,Math,Expressing Geometric Properties with Equations,Equation of a circle,Complete the square to find center and radius,todo,geo/G-GPE.A.1-2.json,,,,
 1346,G-GPE.B.4-1,Geometry,Math,Expressing Geometric Properties with Equations,Coordinate proofs,Prove properties of figures with coordinates,todo,geo/G-GPE.B.4-1.json,,,,

@@ -1,0 +1,325 @@
+{
+ "id": "geo-co12-2",
+ "tag": "CONSTRUCTIONS · COPY AN ANGLE",
+ "title": "Same width, every arc",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "G-CO.D.12-2",
+  "name": "Make formal constructions with compass and straightedge",
+  "slip": "Changes the compass width partway"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Copy the angle",
+  "problem": "When copying an angle, must the compass keep the same width for matching arcs? Name a tool for constructing a line parallel to a given line through a point.",
+  "kid_answer": "",
+  "answer": "Yes; compass and straightedge, by copying an angle",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Each arc on the copy must match its arc on the original, so keep the compass width the same for each pair.",
+ "end": "Same width, every arc!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an angle.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "construct",
+         "at": "full",
+         "kind": "copyangle"
+        }
+       ]
+      },
+      "An angle and a ray to copy it onto."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can you change the compass width between matching arcs?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Change it?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "The copy has to match the original.",
+      "reply": {
+       "yes": [
+        "Then it won't match.",
+        "A different width makes a different angle. Keep it the same."
+       ],
+       "no": "Right! Keep it the same."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Swing an arc across the given angle, and the same arc from the new ray's end.",
+       "do": [
+        {
+         "op": "step",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Measure the opening of the given angle with the compass.",
+       "do": [
+        {
+         "op": "step",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Keep that width and mark it on the new arc.",
+       "do": [
+        {
+         "op": "step",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Draw the ray through the mark. The angle is copied exactly.",
+       "do": [
+        {
+         "op": "step",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Which tools construct a parallel line through a point?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Tools",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "compass and straightedge",
+        "hear": "compass and straightedge"
+       },
+       {
+        "id": "no",
+        "t": "ruler and protractor",
+        "hear": "ruler and protractor"
+       }
+      ],
+      "right": "ok",
+      "hint": "Constructions use two tools only.",
+      "not_yet": "Not quite yet. Constructions use a compass and straightedge. Copy an angle to make the parallel line.",
+      "then": [],
+      "after": "Compass and straightedge!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Each arc on the copy must match its arc on the original, so keep the compass width the same for each pair!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "construct",
+       "at": "full",
+       "kind": "copyangle"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Must the compass keep the same width?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same width?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "yes, every pair",
+        "hear": "yes, every pair"
+       },
+       {
+        "id": "no",
+        "t": "no, change it",
+        "hear": "no, change it"
+       }
+      ],
+      "right": "ok",
+      "hint": "Should the copy match the original?",
+      "not_yet": "Not quite yet. Changing the width changes the angle. Keep it the same for each pair of arcs.",
+      "then": [
+       {
+        "op": "all",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Same width, every arc!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Yes. Same width, every arc."
+    }
+   ]
+  }
+ ]
+}

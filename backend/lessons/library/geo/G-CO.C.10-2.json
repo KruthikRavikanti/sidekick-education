@@ -1,0 +1,403 @@
+{
+ "id": "geo-co10-2",
+ "tag": "PROOF · MIDSEGMENTS",
+ "title": "Half as long, and parallel",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "G-CO.C.10-2",
+  "name": "Prove theorems about triangles",
+  "slip": "Says the midsegment equals the third side"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The middle line",
+  "problem": "A midsegment joins the midpoints of two sides of a triangle. The third side is 10. How long is the midsegment? Is the midsegment parallel to the third side?",
+  "kid_answer": "",
+  "answer": "5; yes",
+  "open": true
+ },
+ "facts": [
+  "10 ÷ 2 = 5",
+  "0 + 4 = 4",
+  "4 ÷ 2 = 2",
+  "10 + 4 = 14",
+  "14 ÷ 2 = 7",
+  "7 − 2 = 5"
+ ],
+ "trick": "A midsegment joins the middles of two sides. It runs parallel to the third side and is exactly half as long.",
+ "end": "Half as long, and parallel!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a triangle.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "coordgrid",
+         "at": "full",
+         "big": true,
+         "xmin": 0,
+         "xmax": 10,
+         "ymin": 0,
+         "ymax": 7
+        },
+        {
+         "op": "shape",
+         "id": "p",
+         "points": [
+          [
+           0,
+           0
+          ],
+          [
+           10,
+           0
+          ],
+          [
+           4,
+           6
+          ]
+         ],
+         "color": "orange",
+         "name": "T"
+        }
+       ]
+      },
+      "A triangle with a base of 10."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the midsegment as long as the base?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "As long?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "It's halfway up the triangle.",
+      "reply": {
+       "yes": [
+        "It's shorter.",
+        "Halfway up, the triangle is half as wide. So the midsegment is half the base."
+       ],
+       "no": "Right! It's shorter."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Mark the middle of each slanted side: (2, 3) and (7, 3).",
+       "do": [
+        {
+         "op": "point",
+         "id": "p",
+         "x": 2,
+         "y": 3,
+         "label": "(2, 3)",
+         "color": "sun",
+         "when": 0.3
+        },
+        {
+         "op": "point",
+         "id": "p",
+         "x": 7,
+         "y": 3,
+         "label": "(7, 3)",
+         "color": "sun",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Join them. That's the midsegment.",
+       "do": [
+        {
+         "op": "segment",
+         "id": "p",
+         "from": [
+          2,
+          3
+         ],
+         "to": [
+          7,
+          3
+         ],
+         "color": "sun",
+         "label": "5",
+         "when": 0.5
+        }
+       ]
+      },
+      "It runs level, parallel to the base. And 7 minus 2 is 5: half of 10."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Is the midsegment parallel to the third side?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Parallel?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Do the base and the midsegment ever meet?",
+      "not_yet": "Not quite yet. Both lines are level, so they never meet. The midsegment is parallel to the base.",
+      "then": [
+       {
+        "op": "segment",
+        "id": "p",
+        "from": [
+         0,
+         0
+        ],
+        "to": [
+         10,
+         0
+        ],
+        "color": "lime",
+        "label": "10"
+       }
+      ],
+      "after": "Yes! Parallel."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A midsegment joins the middles of two sides. It runs parallel to the third side and is exactly half as long!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "coordgrid",
+       "at": "full",
+       "big": true,
+       "xmin": 0,
+       "xmax": 10,
+       "ymin": 0,
+       "ymax": 7
+      },
+      {
+       "op": "shape",
+       "id": "f",
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         10,
+         0
+        ],
+        [
+         4,
+         6
+        ]
+       ],
+       "color": "orange",
+       "name": "T"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How long is the midsegment?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Midsegment",
+      "right": 5,
+      "proof": "10 ÷ 2 = 5",
+      "tiles": [
+       5,
+       10,
+       20
+      ],
+      "slip": 10,
+      "then": [
+       {
+        "op": "segment",
+        "id": "f",
+        "from": [
+         2,
+         3
+        ],
+        "to": [
+         7,
+         3
+        ],
+        "color": "sun",
+        "label": "5"
+       }
+      ],
+      "hint": "It's half the third side.",
+      "not_yet": "Not quite yet. 10 is the base itself. The midsegment is half: 5.",
+      "after": [
+       {
+        "t": "Half as long, and parallel!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "5. Half as long, and parallel."
+    }
+   ]
+  }
+ ]
+}

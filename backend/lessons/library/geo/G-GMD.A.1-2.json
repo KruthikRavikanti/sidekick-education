@@ -1,0 +1,816 @@
+{
+ "id": "geo-gmd1-2",
+ "tag": "VOLUME AND AREA · SLANTED STACKS",
+ "title": "Same slices, same volume",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "G-GMD.A.1-2",
+  "name": "Give informal arguments for circumference, area and volume formulas",
+  "slip": "Thinks a slanted stack holds more"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Push the stack",
+  "problem": "A stack of coins is pushed into a slanted stack. Does the volume change? A cone and a cylinder have the same base and height. The cone's volume is what fraction of the cylinder's?",
+  "kid_answer": "",
+  "answer": "No; 1/3",
+  "open": true
+ },
+ "facts": [
+  "36 ÷ 3 = 12"
+ ],
+ "trick": "If two solids have the same slices at every height, they have the same volume. Slanting a stack doesn't change a single coin.",
+ "end": "Same slices, same volume!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a stack.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "coordgrid",
+         "at": "full",
+         "big": true,
+         "xmin": 0,
+         "xmax": 12,
+         "ymin": 0,
+         "ymax": 6
+        },
+        {
+         "op": "shape",
+         "id": "p",
+         "points": [
+          [
+           1,
+           0
+          ],
+          [
+           4,
+           0
+          ],
+          [
+           4,
+           1
+          ],
+          [
+           1,
+           1
+          ]
+         ],
+         "color": "sun"
+        },
+        {
+         "op": "shape",
+         "id": "p",
+         "points": [
+          [
+           1,
+           1
+          ],
+          [
+           4,
+           1
+          ],
+          [
+           4,
+           2
+          ],
+          [
+           1,
+           2
+          ]
+         ],
+         "color": "sun"
+        },
+        {
+         "op": "shape",
+         "id": "p",
+         "points": [
+          [
+           1,
+           2
+          ],
+          [
+           4,
+           2
+          ],
+          [
+           4,
+           3
+          ],
+          [
+           1,
+           3
+          ]
+         ],
+         "color": "sun"
+        },
+        {
+         "op": "shape",
+         "id": "p",
+         "points": [
+          [
+           1,
+           3
+          ],
+          [
+           4,
+           3
+          ],
+          [
+           4,
+           4
+          ],
+          [
+           1,
+           4
+          ]
+         ],
+         "color": "sun"
+        },
+        {
+         "op": "shape",
+         "id": "p",
+         "points": [
+          [
+           1,
+           4
+          ],
+          [
+           4,
+           4
+          ],
+          [
+           4,
+           5
+          ],
+          [
+           1,
+           5
+          ]
+         ],
+         "color": "sun"
+        }
+       ]
+      },
+      "A straight stack of 5 coins."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "If you slant the stack, do you add any coins?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "More coins?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Count them.",
+      "reply": {
+       "yes": [
+        "Count again.",
+        "It's still 5 coins, just shifted."
+       ],
+       "no": "Right! Still 5 coins."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Push the stack so it slants. Each coin just slides over.",
+       "do": [
+        {
+         "op": "clear",
+         "id": "p",
+         "when": 0.2
+        },
+        {
+         "op": "shape",
+         "id": "p",
+         "points": [
+          [
+           1.0,
+           0
+          ],
+          [
+           4.0,
+           0
+          ],
+          [
+           4.0,
+           1
+          ],
+          [
+           1.0,
+           1
+          ]
+         ],
+         "color": "sun",
+         "when": 0.5
+        },
+        {
+         "op": "shape",
+         "id": "p",
+         "points": [
+          [
+           1.6,
+           1
+          ],
+          [
+           4.6,
+           1
+          ],
+          [
+           4.6,
+           2
+          ],
+          [
+           1.6,
+           2
+          ]
+         ],
+         "color": "sun",
+         "when": 0.5
+        },
+        {
+         "op": "shape",
+         "id": "p",
+         "points": [
+          [
+           2.2,
+           2
+          ],
+          [
+           5.2,
+           2
+          ],
+          [
+           5.2,
+           3
+          ],
+          [
+           2.2,
+           3
+          ]
+         ],
+         "color": "sun",
+         "when": 0.5
+        },
+        {
+         "op": "shape",
+         "id": "p",
+         "points": [
+          [
+           2.8,
+           3
+          ],
+          [
+           5.8,
+           3
+          ],
+          [
+           5.8,
+           4
+          ],
+          [
+           2.8,
+           4
+          ]
+         ],
+         "color": "sun",
+         "when": 0.5
+        },
+        {
+         "op": "shape",
+         "id": "p",
+         "points": [
+          [
+           3.4,
+           4
+          ],
+          [
+           6.4,
+           4
+          ],
+          [
+           6.4,
+           5
+          ],
+          [
+           3.4,
+           5
+          ]
+         ],
+         "color": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      "Every coin is the same size as before, and there are still 5.",
+      "Same slices at every height, so the volume doesn't change."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "roundsolid",
+       "at": "full",
+       "shape": "cylinder",
+       "r": 3,
+       "h": 4
+      },
+      {
+       "op": "formula",
+       "id": "y"
+      },
+      {
+       "op": "answer",
+       "id": "y"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A cone has the same base and height as this cylinder. What fraction of its volume does the cone hold?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Cone holds",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "one third",
+        "hear": "one third"
+       },
+       {
+        "id": "no",
+        "t": "one half",
+        "hear": "one half"
+       }
+      ],
+      "right": "ok",
+      "hint": "Compare 12π with 36π.",
+      "not_yet": "Not quite yet. The cone's formula has a third in it: 12π is one third of 36π.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "y"
+       },
+       {
+        "op": "put",
+        "id": "y2",
+        "piece": "roundsolid",
+        "at": "full",
+        "shape": "cone",
+        "r": 3,
+        "h": 4
+       },
+       {
+        "op": "formula",
+        "id": "y2"
+       },
+       {
+        "op": "answer",
+        "id": "y2"
+       }
+      ],
+      "after": "One third!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "If two solids have the same slices at every height, they have the same volume. Slanting a stack doesn't change a single coin!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y2"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "coordgrid",
+       "at": "full",
+       "big": true,
+       "xmin": 0,
+       "xmax": 12,
+       "ymin": 0,
+       "ymax": 6
+      },
+      {
+       "op": "shape",
+       "id": "f",
+       "points": [
+        [
+         1,
+         0
+        ],
+        [
+         4,
+         0
+        ],
+        [
+         4,
+         1
+        ],
+        [
+         1,
+         1
+        ]
+       ],
+       "color": "sun"
+      },
+      {
+       "op": "shape",
+       "id": "f",
+       "points": [
+        [
+         1,
+         1
+        ],
+        [
+         4,
+         1
+        ],
+        [
+         4,
+         2
+        ],
+        [
+         1,
+         2
+        ]
+       ],
+       "color": "sun"
+      },
+      {
+       "op": "shape",
+       "id": "f",
+       "points": [
+        [
+         1,
+         2
+        ],
+        [
+         4,
+         2
+        ],
+        [
+         4,
+         3
+        ],
+        [
+         1,
+         3
+        ]
+       ],
+       "color": "sun"
+      },
+      {
+       "op": "shape",
+       "id": "f",
+       "points": [
+        [
+         1,
+         3
+        ],
+        [
+         4,
+         3
+        ],
+        [
+         4,
+         4
+        ],
+        [
+         1,
+         4
+        ]
+       ],
+       "color": "sun"
+      },
+      {
+       "op": "shape",
+       "id": "f",
+       "points": [
+        [
+         1,
+         4
+        ],
+        [
+         4,
+         4
+        ],
+        [
+         4,
+         5
+        ],
+        [
+         1,
+         5
+        ]
+       ],
+       "color": "sun"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Does slanting the stack change its volume?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Volume after slanting",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "stays the same",
+        "hear": "stays the same"
+       },
+       {
+        "id": "no",
+        "t": "gets bigger",
+        "hear": "gets bigger"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does any coin change?",
+      "not_yet": "Not quite yet. Slanting only slides the coins. Same coins, same volume.",
+      "then": [
+       {
+        "op": "clear",
+        "id": "f"
+       },
+       {
+        "op": "shape",
+        "id": "f",
+        "points": [
+         [
+          1.0,
+          0
+         ],
+         [
+          4.0,
+          0
+         ],
+         [
+          4.0,
+          1
+         ],
+         [
+          1.0,
+          1
+         ]
+        ],
+        "color": "sun"
+       },
+       {
+        "op": "shape",
+        "id": "f",
+        "points": [
+         [
+          1.6,
+          1
+         ],
+         [
+          4.6,
+          1
+         ],
+         [
+          4.6,
+          2
+         ],
+         [
+          1.6,
+          2
+         ]
+        ],
+        "color": "sun"
+       },
+       {
+        "op": "shape",
+        "id": "f",
+        "points": [
+         [
+          2.2,
+          2
+         ],
+         [
+          5.2,
+          2
+         ],
+         [
+          5.2,
+          3
+         ],
+         [
+          2.2,
+          3
+         ]
+        ],
+        "color": "sun"
+       },
+       {
+        "op": "shape",
+        "id": "f",
+        "points": [
+         [
+          2.8,
+          3
+         ],
+         [
+          5.8,
+          3
+         ],
+         [
+          5.8,
+          4
+         ],
+         [
+          2.8,
+          4
+         ]
+        ],
+        "color": "sun"
+       },
+       {
+        "op": "shape",
+        "id": "f",
+        "points": [
+         [
+          3.4,
+          4
+         ],
+         [
+          6.4,
+          4
+         ],
+         [
+          6.4,
+          5
+         ],
+         [
+          3.4,
+          5
+         ]
+        ],
+        "color": "sun"
+       }
+      ],
+      "after": [
+       {
+        "t": "Same slices, same volume!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "No. Same slices, same volume."
+    }
+   ]
+  }
+ ]
+}

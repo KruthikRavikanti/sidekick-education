@@ -1,0 +1,346 @@
+{
+ "id": "geo-gmd4-1",
+ "tag": "SOLIDS · CROSS-SECTIONS",
+ "title": "Picture the cut face",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "G-GMD.B.4-1",
+  "name": "Identify cross-sections and solids of rotation",
+  "slip": "Can't picture a slanted slice"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Slice it",
+  "problem": "A cone is sliced parallel to its base. What shape is the cross-section? A cube is sliced diagonally through opposite edges. Shape?",
+  "kid_answer": "",
+  "answer": "A circle; a rectangle",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Imagine the flat face the cut leaves. A cut level with the base copies the base's shape, only smaller or bigger.",
+ "end": "Picture the cut face!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a cone.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "slice",
+         "at": "full",
+         "solid": "cone"
+        }
+       ]
+      },
+      "A cone."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is a cone's base a circle?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Circle base?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Look at the bottom.",
+      "reply": {
+       "no": [
+        "Look at the bottom.",
+        "A cone's base is a circle."
+       ],
+       "yes": "Right! Keep that in mind."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Cut the cone level with its base.",
+       "do": [
+        {
+         "op": "cut",
+         "id": "p",
+         "how": "across",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "The cut face is a circle, a smaller copy of the base.",
+       "do": [
+        {
+         "op": "show",
+         "id": "p",
+         "when": 0.4
+        },
+        {
+         "op": "name",
+         "id": "p",
+         "when": 0.7
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "slice",
+       "at": "full",
+       "solid": "cube"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Slice a cube on a slant, through two opposite edges. What shape is the cut?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Cut face",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "rectangle",
+        "hear": "rectangle"
+       },
+       {
+        "id": "no",
+        "t": "square",
+        "hear": "square"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is the slanted cut wider than the cube's side?",
+      "not_yet": "Not quite yet. The slanted cut is as wide as the cube but longer across, like a diagonal: a rectangle.",
+      "then": [
+       {
+        "op": "cut",
+        "id": "y",
+        "how": "slant"
+       },
+       {
+        "op": "show",
+        "id": "y"
+       },
+       {
+        "op": "name",
+        "id": "y"
+       }
+      ],
+      "after": "A rectangle!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Imagine the flat face the cut leaves. A cut level with the base copies the base's shape, only smaller or bigger!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "slice",
+       "at": "full",
+       "solid": "cone"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does a level cut through a cone make?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Cone, level cut",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "circle",
+        "hear": "circle"
+       },
+       {
+        "id": "no",
+        "t": "triangle",
+        "hear": "triangle"
+       }
+      ],
+      "right": "ok",
+      "hint": "What shape is the cone's base?",
+      "not_yet": "Not quite yet. A triangle comes from a cut straight down through the tip. A level cut makes a circle.",
+      "then": [
+       {
+        "op": "cut",
+        "id": "f",
+        "how": "across"
+       },
+       {
+        "op": "show",
+        "id": "f"
+       },
+       {
+        "op": "name",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Picture the cut face!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "A circle. Picture the cut face."
+    }
+   ]
+  }
+ ]
+}

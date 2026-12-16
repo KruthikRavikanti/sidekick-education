@@ -1,0 +1,344 @@
+{
+ "id": "geo-gmd1-1",
+ "tag": "VOLUME AND AREA · CIRCLE AREA",
+ "title": "Wedges make a rectangle",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "G-GMD.A.1-1",
+  "name": "Give informal arguments for circumference, area and volume formulas",
+  "slip": "Recites the formula without a reason"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Why πr²?",
+  "problem": "Explain why the area of a circle is πr² using thin wedges. Is the circumference formula 2πr or πr²?",
+  "kid_answer": "",
+  "answer": "Rearranged wedges make a near-rectangle with base πr and height r; 2πr",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Cut the circle into thin wedges and lay them head to tail. They make a near-rectangle: half the edge, πr, long and r tall.",
+ "end": "Wedges make a rectangle!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a circle.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "circlewedges",
+         "at": "full",
+         "n": 16
+        }
+       ]
+      },
+      "A circle cut into 16 wedges."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can you rearrange wedges of a circle into a shape you know?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Rearrange?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Point them up and down, side by side.",
+      "reply": {
+       "no": [
+        "You can!",
+        "Laid head to tail, they make a bumpy rectangle."
+       ],
+       "yes": "Right! Let's lay them out."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Lay the wedges in a row, pointing up and down in turn.",
+       "do": [
+        {
+         "op": "arrange",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "It's almost a rectangle. The long side is half the edge: pi times r. The height is r.",
+       "do": [
+        {
+         "op": "label",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Area is long side times height: pi r times r, or pi r squared.",
+       "do": [
+        {
+         "op": "area",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "2πr  or  πr² ?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which formula gives the circumference?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Circumference",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "2πr",
+        "hear": "2πr"
+       },
+       {
+        "id": "no",
+        "t": "πr²",
+        "hear": "πr²"
+       }
+      ],
+      "right": "ok",
+      "hint": "The edge is a length, not an area.",
+      "not_yet": "Not quite yet. πr² is the area. The distance around is 2πr.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "edge = 2πr;  area = πr²"
+       }
+      ],
+      "after": "2πr!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Cut the circle into thin wedges and lay them head to tail. They make a near-rectangle: half the edge, πr, long and r tall!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "circlewedges",
+       "at": "full",
+       "n": 16
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Why is the area πr²?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Area is",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "πr × r",
+        "hear": "πr × r"
+       },
+       {
+        "id": "no",
+        "t": "2πr × r",
+        "hear": "2πr × r"
+       }
+      ],
+      "right": "ok",
+      "hint": "The long side is half the edge.",
+      "not_yet": "Not quite yet. The long side is half the edge, πr, not the whole edge. So the area is πr × r.",
+      "then": [
+       {
+        "op": "arrange",
+        "id": "f"
+       },
+       {
+        "op": "label",
+        "id": "f"
+       },
+       {
+        "op": "area",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Wedges make a rectangle!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Wedges make a rectangle πr long and r tall."
+    }
+   ]
+  }
+ ]
+}

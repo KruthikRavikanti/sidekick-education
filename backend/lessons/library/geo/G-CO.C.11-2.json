@@ -1,0 +1,411 @@
+{
+ "id": "geo-co11-2",
+ "tag": "PROOF · DIAGONALS",
+ "title": "They cut each other in half",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "G-CO.C.11-2",
+  "name": "Prove theorems about parallelograms",
+  "slip": "Thinks the diagonals are always equal"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Crossing diagonals",
+  "problem": "The diagonals of a parallelogram meet at a point. One diagonal is 12 long. How long is each half? Are the diagonals of every parallelogram equal in length?",
+  "kid_answer": "",
+  "answer": "6; no, only in rectangles",
+  "open": true
+ },
+ "facts": [
+  "12 ÷ 2 = 6"
+ ],
+ "trick": "A parallelogram's diagonals cut each other exactly in half. They're only the same length when it's a rectangle.",
+ "end": "They cut each other in half!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a parallelogram.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "coordgrid",
+         "at": "full",
+         "big": true,
+         "xmin": 0,
+         "xmax": 8,
+         "ymin": 0,
+         "ymax": 5
+        },
+        {
+         "op": "shape",
+         "id": "p",
+         "points": [
+          [
+           0,
+           0
+          ],
+          [
+           6,
+           0
+          ],
+          [
+           8,
+           4
+          ],
+          [
+           2,
+           4
+          ]
+         ],
+         "color": "orange",
+         "name": "Q"
+        }
+       ]
+      },
+      "A parallelogram."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Do a parallelogram's diagonals cut each other in half?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "In half?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Where do they cross?",
+      "reply": {
+       "no": [
+        "They do!",
+        "They meet exactly at the middle of each one."
+       ],
+       "yes": "Right! Let's see it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Draw both diagonals. They cross at (4, 2).",
+       "do": [
+        {
+         "op": "segment",
+         "id": "p",
+         "from": [
+          0,
+          0
+         ],
+         "to": [
+          8,
+          4
+         ],
+         "color": "sun",
+         "when": 0.3
+        },
+        {
+         "op": "segment",
+         "id": "p",
+         "from": [
+          6,
+          0
+         ],
+         "to": [
+          2,
+          4
+         ],
+         "color": "lime",
+         "when": 0.5
+        },
+        {
+         "op": "point",
+         "id": "p",
+         "x": 4,
+         "y": 2,
+         "label": "(4, 2)",
+         "color": "sun",
+         "when": 0.7
+        }
+       ]
+      },
+      "That point is the middle of each diagonal.",
+      "So if one diagonal is 12 long, each half is 12 divided by 2: 6."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Look at the two diagonals. Are they the same length?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same length?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no, only in rectangles",
+        "hear": "no, only in rectangles"
+       },
+       {
+        "id": "no",
+        "t": "yes, always",
+        "hear": "yes, always"
+       }
+      ],
+      "right": "ok",
+      "hint": "Compare the yellow one with the green one.",
+      "not_yet": "Not quite yet. Here one diagonal is clearly longer. They're equal only in a rectangle.",
+      "then": [],
+      "after": "No! Only in rectangles."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A parallelogram's diagonals cut each other exactly in half. They're only the same length when it's a rectangle!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "coordgrid",
+       "at": "full",
+       "big": true,
+       "xmin": 0,
+       "xmax": 8,
+       "ymin": 0,
+       "ymax": 5
+      },
+      {
+       "op": "shape",
+       "id": "f",
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         6,
+         0
+        ],
+        [
+         8,
+         4
+        ],
+        [
+         2,
+         4
+        ]
+       ],
+       "color": "orange",
+       "name": "Q"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How long is each half of a 12-long diagonal?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Each half",
+      "right": 6,
+      "proof": "12 ÷ 2 = 6",
+      "tiles": [
+       6,
+       12,
+       24
+      ],
+      "slip": 12,
+      "then": [
+       {
+        "op": "segment",
+        "id": "f",
+        "from": [
+         0,
+         0
+        ],
+        "to": [
+         8,
+         4
+        ],
+        "color": "sun"
+       },
+       {
+        "op": "segment",
+        "id": "f",
+        "from": [
+         6,
+         0
+        ],
+        "to": [
+         2,
+         4
+        ],
+        "color": "lime"
+       },
+       {
+        "op": "point",
+        "id": "f",
+        "x": 4,
+        "y": 2,
+        "label": "(4, 2)",
+        "color": "sun"
+       }
+      ],
+      "hint": "The diagonals cut each other in half.",
+      "not_yet": "Not quite yet. 12 is the whole diagonal. Each half is 12 ÷ 2 = 6.",
+      "after": [
+       {
+        "t": "They cut each other in half!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "6. They cut each other in half."
+    }
+   ]
+  }
+ ]
+}
