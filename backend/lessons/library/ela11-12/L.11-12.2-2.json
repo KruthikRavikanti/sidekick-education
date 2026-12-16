@@ -1,0 +1,401 @@
+{
+ "id": "ela1112-l2-2",
+ "tag": "LANGUAGE · SPELLING",
+ "title": "Chunk it, then check it",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.11-12.2-2",
+  "name": "Spell correctly",
+  "slip": "Trusts spell check alone"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Tricky words",
+  "problem": "Spell: conscientious, liaison, questionnaire, supersede.",
+  "kid_answer": "",
+  "answer": "All four correct",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Break a long word into beats and watch for the tricky letters. Then proofread: spell check can miss a real word that doesn't fit the sentence.",
+ "end": "Chunk it, then check it!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a tricky word.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "syllables",
+         "at": "full",
+         "word": "supersede",
+         "parts": [
+          "su",
+          "per",
+          "sede"
+         ]
+        }
+       ]
+      },
+      "The word supersede."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does supersede end in -cede, like precede?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Ends in -cede?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "It's the odd one out.",
+      "reply": {
+       "yes": [
+        "It's the odd one.",
+        "Supersede is the one common word that ends in -sede."
+       ],
+       "no": "Right! It ends in -sede."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Su, per, sede. It ends in -sede, not -cede.",
+       "do": [
+        {
+         "op": "split",
+         "id": "p",
+         "when": 0.4
+        },
+        {
+         "op": "clap",
+         "id": "p",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Questionnaire has a double n: ques, tion, naire.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "syllables",
+         "at": "full",
+         "word": "questionnaire",
+         "parts": [
+          "ques",
+          "tion",
+          "naire"
+         ]
+        },
+        {
+         "op": "split",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Liaison has i, a, i: li, ai, son.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "w2",
+         "piece": "syllables",
+         "at": "full",
+         "word": "liaison",
+         "parts": [
+          "li",
+          "ai",
+          "son"
+         ]
+        },
+        {
+         "op": "split",
+         "id": "w2",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Their going too the game.",
+        "spell check: no errors!"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Spell check found nothing. Should you still proofread?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Proofread?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Are their and too the right words here?",
+      "not_yet": "Not quite yet. Their and too are real words, so spell check missed them. Proofread.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "They're going to the game."
+       }
+      ],
+      "after": "Yes!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Break a long word into beats and watch for the tricky letters. Then proofread: spell check can miss a real word that doesn't fit the sentence!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "syllables",
+       "at": "full",
+       "word": "supersede",
+       "parts": [
+        "su",
+        "per",
+        "sede"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which is spelled right?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Spelled right",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "conscientious",
+        "hear": "conscientious"
+       },
+       {
+        "id": "no",
+        "t": "consientious",
+        "hear": "consientious"
+       }
+      ],
+      "right": "ok",
+      "hint": "Listen for the sci in the middle.",
+      "not_yet": "Not quite yet. It keeps the sci: con, sci, en, tious.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "syllables",
+        "at": "full",
+        "word": "conscientious",
+        "parts": [
+         "con",
+         "sci",
+         "en",
+         "tious"
+        ]
+       },
+       {
+        "op": "split",
+        "id": "f2"
+       }
+      ],
+      "after": [
+       {
+        "t": "Chunk it, then check it!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Conscientious. Chunk it, then check it."
+    }
+   ]
+  }
+ ]
+}

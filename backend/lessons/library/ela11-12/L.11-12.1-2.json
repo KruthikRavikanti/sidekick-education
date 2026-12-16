@@ -1,0 +1,351 @@
+{
+ "id": "ela1112-l1-2",
+ "tag": "LANGUAGE · SETTLE IT",
+ "title": "Check a guide, then swap in him",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.11-12.1-2",
+  "name": "Resolve contested usage with references",
+  "slip": "Guesses instead of checking"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Who or whom?",
+  "problem": "Use a usage guide or dictionary to settle \"who\" vs \"whom\" in a sentence.",
+  "kid_answer": "",
+  "answer": "A resolved answer with a source",
+  "open": true
+ },
+ "facts": [],
+ "trick": "When usage is disputed, check a usage guide such as a dictionary's usage notes. For who and whom, guides give a test: if him fits, use whom.",
+ "end": "Check a guide, then swap in him!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a question.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "swapword",
+         "at": "full",
+         "text": "Who did you invite to the party?",
+         "spot": 0,
+         "options": [
+          "Whom",
+          "What"
+         ],
+         "big": true,
+         "notes": [
+          "the subject form, like he",
+          "the object form, like him",
+          "asks about a thing"
+         ]
+        }
+       ]
+      },
+      "A question that starts with Who."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should you guess when a usage is disputed?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Just guess?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Where could you look it up?",
+      "reply": {
+       "yes": [
+        "Look it up.",
+        "A usage guide settles it, and you can name it as your source."
+       ],
+       "no": "Right! Check a guide."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "A usage guide gives a test: answer the question with he or him.",
+      "You invited him, not he. Him is the object form.",
+      {
+       "t": "So the guide says whom: Whom did you invite?",
+       "do": [
+        {
+         "op": "pick",
+         "id": "p",
+         "i": 1,
+         "when": 0.4
+        },
+        {
+         "op": "note",
+         "id": "p",
+         "when": 0.7
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "where to check a disputed usage?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Where can you check a disputed usage?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Check in",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "a usage guide",
+        "hear": "a usage guide"
+       },
+       {
+        "id": "no",
+        "t": "a friend's guess",
+        "hear": "a friend's guess"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one is a real reference?",
+      "not_yet": "Not quite yet. A guess isn't a source. A usage guide is.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "a usage guide or a dictionary's usage note"
+       }
+      ],
+      "after": "A usage guide!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "When usage is disputed, check a usage guide such as a dictionary's usage notes. For who and whom, guides give a test: if him fits, use whom!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "swapword",
+       "at": "full",
+       "text": "Who did you invite to the party?",
+       "spot": 0,
+       "options": [
+        "Whom",
+        "What"
+       ],
+       "big": true,
+       "notes": [
+        "the subject form, like he",
+        "the object form, like him",
+        "asks about a thing"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Who or whom?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Who or whom?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "Whom did you invite?",
+        "hear": "Whom did you invite?"
+       },
+       {
+        "id": "no",
+        "t": "Who did you invite?",
+        "hear": "Who did you invite?"
+       }
+      ],
+      "right": "ok",
+      "hint": "Answer with he or him.",
+      "not_yet": "Not quite yet. You invited him, the object form, so the guide says whom.",
+      "then": [
+       {
+        "op": "pick",
+        "id": "f",
+        "i": 1
+       },
+       {
+        "op": "note",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Check a guide, then swap in him!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Whom. Check a guide, then swap in him."
+    }
+   ]
+  }
+ ]
+}

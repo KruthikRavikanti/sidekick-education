@@ -1430,17 +1430,17 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 1429,S-IC.B.6-1,Algebra 2,Math,Making Inferences & Justifying Conclusions,Evaluate reports based on data,Critique study design and conclusions in reports,done,alg2/S-IC.B.6-1.json,pass,pass,2026-12-15 21:43,"alg2 part 3: complex numbers, exponents, statistics"
 1430,S-ID.A.4-1,Algebra 2,Math,Interpreting Categorical & Quantitative Data,Normal distributions,Use mean and SD to fit a normal distribution,done,alg2/S-ID.A.4-1.json,pass,pass,2026-12-15 21:43,"alg2 part 3: complex numbers, exponents, statistics"
 1431,S-ID.A.4-2,Algebra 2,Math,Interpreting Categorical & Quantitative Data,Normal distributions,Estimate percents with the Empirical Rule and z-scores,done,alg2/S-ID.A.4-2.json,pass,pass,2026-12-15 21:45,"alg2 part 3: complex numbers, exponents, statistics"
-1432,L.11-12.1-1,11-12,Reading/ELA,Language,Usage conventions,Know usage is a matter of convention that changes over time,todo,ela11-12/L.11-12.1-1.json,,,,
-1433,L.11-12.1-2,11-12,Reading/ELA,Language,Usage conventions,"Resolve contested usage with references (Merriam-Webster's, Garner's)",todo,ela11-12/L.11-12.1-2.json,,,,
-1434,L.11-12.2-1,11-12,Reading/ELA,Language,Hyphenation and spelling,Observe hyphenation conventions,todo,ela11-12/L.11-12.2-1.json,,,,
-1435,L.11-12.2-2,11-12,Reading/ELA,Language,Hyphenation and spelling,Spell correctly,todo,ela11-12/L.11-12.2-2.json,,,,
-1436,L.11-12.3-1,11-12,Reading/ELA,Language,Varied syntax and style guides,"Vary syntax for effect, consulting references for guidance",todo,ela11-12/L.11-12.3-1.json,,,,
-1437,L.11-12.4-1,11-12,Reading/ELA,Language,Figure out word meanings,Use context as a clue,todo,ela11-12/L.11-12.4-1.json,,,,
-1438,L.11-12.4-2,11-12,Reading/ELA,Language,Figure out word meanings,"Use patterns of word changes (conceive, conception, conceivable)",todo,ela11-12/L.11-12.4-2.json,,,,
-1439,L.11-12.4-3,11-12,Reading/ELA,Language,Figure out word meanings,"Use references for meaning, part of speech, etymology, usage",todo,ela11-12/L.11-12.4-3.json,,,,
-1440,L.11-12.5-1,11-12,Reading/ELA,Language,Figurative language and nuance,"Interpret figures of speech (hyperbole, paradox)",todo,ela11-12/L.11-12.5-1.json,,,,
-1441,L.11-12.5-2,11-12,Reading/ELA,Language,Figurative language and nuance,Analyze nuances of words with similar denotations,todo,ela11-12/L.11-12.5-2.json,,,,
-1442,L.11-12.6-1,11-12,Reading/ELA,Language,Academic and domain words,Acquire and use general academic and domain-specific words,todo,ela11-12/L.11-12.6-1.json,,,,
+1432,L.11-12.1-1,11-12,Reading/ELA,Language,Usage conventions,Know usage is a matter of convention that changes over time,done,ela11-12/L.11-12.1-1.json,pass,pass,2026-12-15 21:48,11-12 language
+1433,L.11-12.1-2,11-12,Reading/ELA,Language,Usage conventions,"Resolve contested usage with references (Merriam-Webster's, Garner's)",done,ela11-12/L.11-12.1-2.json,pass,pass,2026-12-15 21:48,11-12 language
+1434,L.11-12.2-1,11-12,Reading/ELA,Language,Hyphenation and spelling,Observe hyphenation conventions,done,ela11-12/L.11-12.2-1.json,pass,pass,2026-12-15 21:48,11-12 language
+1435,L.11-12.2-2,11-12,Reading/ELA,Language,Hyphenation and spelling,Spell correctly,done,ela11-12/L.11-12.2-2.json,pass,pass,2026-12-15 21:51,11-12 language
+1436,L.11-12.3-1,11-12,Reading/ELA,Language,Varied syntax and style guides,"Vary syntax for effect, consulting references for guidance",done,ela11-12/L.11-12.3-1.json,pass,pass,2026-12-15 21:51,11-12 language
+1437,L.11-12.4-1,11-12,Reading/ELA,Language,Figure out word meanings,Use context as a clue,done,ela11-12/L.11-12.4-1.json,pass,pass,2026-12-15 21:49,11-12 language
+1438,L.11-12.4-2,11-12,Reading/ELA,Language,Figure out word meanings,"Use patterns of word changes (conceive, conception, conceivable)",done,ela11-12/L.11-12.4-2.json,pass,pass,2026-12-15 21:49,11-12 language
+1439,L.11-12.4-3,11-12,Reading/ELA,Language,Figure out word meanings,"Use references for meaning, part of speech, etymology, usage",done,ela11-12/L.11-12.4-3.json,pass,pass,2026-12-15 21:49,11-12 language
+1440,L.11-12.5-1,11-12,Reading/ELA,Language,Figurative language and nuance,"Interpret figures of speech (hyperbole, paradox)",done,ela11-12/L.11-12.5-1.json,pass,pass,2026-12-15 21:50,11-12 language
+1441,L.11-12.5-2,11-12,Reading/ELA,Language,Figurative language and nuance,Analyze nuances of words with similar denotations,done,ela11-12/L.11-12.5-2.json,pass,pass,2026-12-15 21:50,11-12 language
+1442,L.11-12.6-1,11-12,Reading/ELA,Language,Academic and domain words,Acquire and use general academic and domain-specific words,done,ela11-12/L.11-12.6-1.json,pass,pass,2026-12-15 21:50,11-12 language
 1443,RI.11-12.1-1,11-12,Reading/ELA,Reading: Informational Text,Strong evidence and uncertainty,"Cite strong and thorough evidence, including where the text is uncertain",todo,ela11-12/RI.11-12.1-1.json,,,,
 1444,RI.11-12.10-1,11-12,Reading/ELA,Reading: Informational Text,Read grades 11-12 literary nonfiction,Read literary nonfiction in the grades 11-CCR band proficiently,todo,ela11-12/RI.11-12.10-1.json,,,,
 1445,RI.11-12.2-1,11-12,Reading/ELA,Reading: Informational Text,Two or more central ideas,Determine two or more central ideas and analyze how they interact,todo,ela11-12/RI.11-12.2-1.json,,,,

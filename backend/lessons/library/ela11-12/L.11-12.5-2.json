@@ -1,0 +1,377 @@
+{
+ "id": "ela1112-l5-2",
+ "tag": "LANGUAGE · SHADES OF MEANING",
+ "title": "Same idea, different feeling",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.11-12.5-2",
+  "name": "Analyze nuances of words with similar denotations",
+  "slip": "Treats near-synonyms as the same"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Nice or not?",
+  "problem": "What is the nuance between \"frugal\" and \"miserly\"?",
+  "kid_answer": "",
+  "answer": "Frugal is positive (careful); miserly is negative",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Words can share a meaning but carry different feelings. Frugal praises careful spending; miserly blames greedy hoarding.",
+ "end": "Same idea, different feeling!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are four words.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "connotation",
+         "at": "full",
+         "cards": [
+          "frugal",
+          "miserly",
+          "thrifty",
+          "stingy"
+         ]
+        },
+        {
+         "op": "tips",
+         "id": "p"
+        }
+       ]
+      },
+      "Four words about not spending much."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Do frugal and miserly feel the same?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same feeling?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Which would you want to be called?",
+      "reply": {
+       "yes": [
+        "They differ.",
+        "Frugal is a compliment. Miserly is an insult."
+       ],
+       "no": "Right! They differ."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Frugal and thrifty praise careful spending: positive.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "p",
+         "card": "frugal",
+         "bin": 2,
+         "when": 0.3
+        },
+        {
+         "op": "drop",
+         "id": "p",
+         "card": "thrifty",
+         "bin": 2,
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Miserly and stingy blame someone for hoarding: negative.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "p",
+         "card": "miserly",
+         "bin": 0,
+         "when": 0.3
+        },
+        {
+         "op": "drop",
+         "id": "p",
+         "card": "stingy",
+         "bin": 0,
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "connotation",
+       "at": "full",
+       "cards": [
+        "assertive",
+        "aggressive"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which word has the positive feeling?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Positive",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "assertive",
+        "hear": "assertive"
+       },
+       {
+        "id": "no",
+        "t": "aggressive",
+        "hear": "aggressive"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which would a coach praise?",
+      "not_yet": "Not quite yet. Aggressive suggests pushing too hard. Assertive is confident and fair.",
+      "then": [
+       {
+        "op": "drop",
+        "id": "y",
+        "card": "assertive",
+        "bin": 2
+       },
+       {
+        "op": "drop",
+        "id": "y",
+        "card": "aggressive",
+        "bin": 0
+       }
+      ],
+      "after": "Assertive!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Words can share a meaning but carry different feelings. Frugal praises careful spending; miserly blames greedy hoarding!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "connotation",
+       "at": "full",
+       "cards": [
+        "frugal",
+        "miserly",
+        "thrifty",
+        "stingy"
+       ]
+      },
+      {
+       "op": "tips",
+       "id": "f"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How do frugal and miserly differ?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Frugal is",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "positive",
+        "hear": "positive"
+       },
+       {
+        "id": "no",
+        "t": "negative",
+        "hear": "negative"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is it a compliment?",
+      "not_yet": "Not quite yet. Frugal praises careful spending. Miserly is the negative one.",
+      "then": [
+       {
+        "op": "drop",
+        "id": "f",
+        "card": "frugal",
+        "bin": 2
+       },
+       {
+        "op": "drop",
+        "id": "f",
+        "card": "miserly",
+        "bin": 0
+       }
+      ],
+      "after": [
+       {
+        "t": "Same idea, different feeling!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Frugal is positive, miserly negative."
+    }
+   ]
+  }
+ ]
+}

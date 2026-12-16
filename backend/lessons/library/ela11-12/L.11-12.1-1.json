@@ -1,0 +1,337 @@
+{
+ "id": "ela1112-l1-1",
+ "tag": "LANGUAGE · USAGE CHANGES",
+ "title": "Rules follow how people talk",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.11-12.1-1",
+  "name": "Know usage is a matter of convention that changes over time",
+  "slip": "Treats every rule as fixed forever"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Fixed or changing?",
+  "problem": "Is English usage fixed forever, or does it change over time?",
+  "kid_answer": "",
+  "answer": "It changes",
+  "open": true
+ },
+ "facts": [
+  "2019 − 1700 = 319"
+ ],
+ "trick": "Grammar rules are agreements, and agreements shift as people use words in new ways. Dictionaries record those shifts.",
+ "end": "Rules follow how people talk!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a timeline.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "timeline",
+         "at": "full",
+         "start": 1700,
+         "end": 2020,
+         "step": 50,
+         "events": [
+          {
+           "v": 1700,
+           "t": "awful = full of awe"
+          }
+         ]
+        }
+       ]
+      },
+      "A timeline of English words."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Have English words always meant what they mean today?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Always the same?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Think about how slang changes.",
+      "reply": {
+       "yes": [
+        "Words drift.",
+        "Awful once meant full of awe. Today it means very bad."
+       ],
+       "no": "Right! Words drift."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Around 1700, awful meant full of awe, like something wonderful.",
+       "do": [
+        {
+         "op": "color",
+         "id": "p",
+         "i": 0,
+         "style": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      "Today it means very bad. Same word, new meaning.",
+      {
+       "t": "In 2019, a major dictionary added they for one person whose gender isn't given.",
+       "do": [
+        {
+         "op": "add",
+         "id": "p",
+         "v": 2019,
+         "t": "dictionary adds singular they",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Has they for one person become more accepted?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "More accepted?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Look at the timeline.",
+      "not_yet": "Not quite yet. Dictionaries now list it, so it has become more accepted.",
+      "then": [
+       {
+        "op": "color",
+        "id": "p",
+        "i": 1,
+        "style": "sun"
+       }
+      ],
+      "after": "Yes!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Grammar rules are agreements, and agreements shift as people use words in new ways. Dictionaries record those shifts!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "timeline",
+       "at": "full",
+       "start": 1700,
+       "end": 2020,
+       "step": 50,
+       "events": [
+        {
+         "v": 1700,
+         "t": "awful = full of awe"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Is English usage fixed?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "English usage",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "changes over time",
+        "hear": "changes over time"
+       },
+       {
+        "id": "no",
+        "t": "is fixed forever",
+        "hear": "is fixed forever"
+       }
+      ],
+      "right": "ok",
+      "hint": "Did awful keep its meaning?",
+      "not_yet": "Not quite yet. Awful changed meaning, and they gained a new use. Usage changes.",
+      "then": [
+       {
+        "op": "add",
+        "id": "f",
+        "v": 2019,
+        "t": "dictionary adds singular they"
+       }
+      ],
+      "after": [
+       {
+        "t": "Rules follow how people talk!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "No. Rules follow how people talk."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,367 @@
+{
+ "id": "ela1112-l4-2",
+ "tag": "LANGUAGE · WORD FAMILIES",
+ "title": "Same root, new job",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.11-12.4-2",
+  "name": "Use patterns of word changes",
+  "slip": "Misses how the spelling shifts"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Change its form",
+  "problem": "Give two related forms of \"conceive.\"",
+  "kid_answer": "",
+  "answer": "conception; conceivable",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A word changes its ending to change its job. Watch the spelling shift too: conceive becomes concept- in conception.",
+ "end": "Same root, new job!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a word family.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "table",
+         "at": "full",
+         "head": [
+          "verb",
+          "noun",
+          "adjective"
+         ],
+         "rows": [
+          [
+           "conceive",
+           "[n]",
+           "[a]"
+          ]
+         ]
+        }
+       ]
+      },
+      "The verb conceive, with room for its noun and adjective."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does conceive keep the same spelling in its noun form?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same spelling?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Think of concept.",
+      "reply": {
+       "yes": [
+        "It shifts.",
+        "The noun is conception: ceive becomes cept."
+       ],
+       "no": "Right! It shifts."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The noun: conception. Ceive shifts to cept.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "p",
+         "slot": "n",
+         "value": "conception",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "The adjective: conceivable, able to be imagined.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "p",
+         "slot": "a",
+         "value": "conceivable",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "table",
+       "at": "full",
+       "head": [
+        "noun",
+        "adjective"
+       ],
+       "rows": [
+        [
+         "ambiguity",
+         "[a]"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What is the adjective form of ambiguity?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Adjective",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "ambiguous",
+        "hear": "ambiguous"
+       },
+       {
+        "id": "no",
+        "t": "ambiguate",
+        "hear": "ambiguate"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which word describes something?",
+      "not_yet": "Not quite yet. Ambiguous describes something unclear: an ambiguous answer.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "y",
+        "slot": "a",
+        "value": "ambiguous"
+       }
+      ],
+      "after": "Ambiguous!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A word changes its ending to change its job. Watch the spelling shift too: conceive becomes concept- in conception!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "table",
+       "at": "full",
+       "head": [
+        "verb",
+        "noun",
+        "adjective"
+       ],
+       "rows": [
+        [
+         "conceive",
+         "[n]",
+         "[a]"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What are two forms of conceive?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Noun of conceive",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "conception",
+        "hear": "conception"
+       },
+       {
+        "id": "no",
+        "t": "conceivement",
+        "hear": "conceivement"
+       }
+      ],
+      "right": "ok",
+      "hint": "Ceive shifts to cept.",
+      "not_yet": "Not quite yet. The noun is conception: ceive becomes cept.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "n",
+        "value": "conception"
+       },
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "a",
+        "value": "conceivable"
+       }
+      ],
+      "after": [
+       {
+        "t": "Same root, new job!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Conception and conceivable."
+    }
+   ]
+  }
+ ]
+}

@@ -595,3 +595,7 @@ refuses('similar angles rect', () => run('similar', { shape: 'rectangle', sides:
 // figuretypes and figure: paradox
 r = run('figuretypes', { kinds: ['hyperbole', 'paradox'], cards: ['less is more'] }, [{ op: 'drop', card: 'less is more', bin: 1 }]); ok('paradox box', r.text.includes('paradox') && r.text.includes('less is more'));
 r = run('figure', { text: 'less is more', says: 'less equals more', means: 'simple is often better', kind: 'paradox' }, [{ op: 'kind' }]); ok('paradox figure', r.text.includes('paradox'));
+// proofread: join with a hyphen
+r = run('proofread', { text: 'She is a well known author.' }, [{ op: 'fix', i: 3, kind: 'join' }, { op: 'clean' }]); ok('proofread join', r.text.includes('She is a well-known author.'));
+r = run('proofread', { text: 'a ten year old boy' }, [{ op: 'fix', i: 1, kind: 'join' }, { op: 'fix', i: 2, kind: 'join' }, { op: 'clean' }]); ok('proofread join chain', r.text.includes('a ten-year-old boy'));
+refuses('proofread join last', () => run('proofread', { text: 'a well known' }, [{ op: 'fix', i: 2, kind: 'join' }]));

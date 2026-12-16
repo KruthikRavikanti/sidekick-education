@@ -1,0 +1,419 @@
+{
+ "id": "ela1112-l3-1",
+ "tag": "LANGUAGE · SENTENCE VARIETY",
+ "title": "Short hits, long flows",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.11-12.3-1",
+  "name": "Vary syntax for effect",
+  "slip": "Writes every sentence the same length"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Mix them up",
+  "problem": "Rewrite three same-length sentences with varied structure for effect.",
+  "kid_answer": "",
+  "answer": "Varied sentences",
+  "open": true
+ },
+ "facts": [
+  "4 + 4 + 4 = 12",
+  "3 + 11 + 1 = 15"
+ ],
+ "trick": "Sentences of the same length thud along. Mix long ones that flow with short ones that hit. A one-word sentence lands hard.",
+ "end": "Short hits, long flows!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are three sentences.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "lengths",
+         "at": "full",
+         "items": [
+          {
+           "name": "sentence 1",
+           "len": 4,
+           "color": "orange"
+          },
+          {
+           "name": "sentence 2",
+           "len": 4,
+           "color": "sun"
+          },
+          {
+           "name": "sentence 3",
+           "len": 4,
+           "color": "lime"
+          }
+         ]
+        },
+        {
+         "op": "label",
+         "id": "p"
+        }
+       ]
+      },
+      "Three sentences, each 4 words long."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Do three sentences of the same length sound lively?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Lively?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Read them out loud.",
+      "reply": {
+       "yes": [
+        "They thud.",
+        "Same length, same rhythm: they plod along."
+       ],
+       "no": "Right! They plod."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The storm came fast. The power went out. We found some candles.",
+       "do": []
+      },
+      {
+       "t": "Now mix them. A short one, a long one, and one word.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "lengths",
+         "at": "full",
+         "items": [
+          {
+           "name": "sentence 1",
+           "len": 3,
+           "color": "orange"
+          },
+          {
+           "name": "sentence 2",
+           "len": 11,
+           "color": "sun"
+          },
+          {
+           "name": "sentence 3",
+           "len": 1,
+           "color": "lime"
+          }
+         ]
+        },
+        {
+         "op": "label",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "The storm hit. Lights flickered and died, and we groped through the dark kitchen. Silence.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "w2",
+         "piece": "revise",
+         "at": "full",
+         "before": "The storm came fast. The power went out. We found some candles.",
+         "after": "The storm hit. Lights flickered and died, and we groped through the dark kitchen. Silence."
+        },
+        {
+         "op": "show",
+         "id": "w2",
+         "what": "after",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Can a very short sentence add emphasis?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Emphasis?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "How does Silence feel after the long sentence?",
+      "not_yet": "Not quite yet. After a long sentence, a short one stops you cold. That's emphasis.",
+      "then": [],
+      "after": "Yes!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Sentences of the same length thud along. Mix long ones that flow with short ones that hit. A one-word sentence lands hard!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "lengths",
+       "at": "full",
+       "items": [
+        {
+         "name": "sentence 1",
+         "len": 4,
+         "color": "orange"
+        },
+        {
+         "name": "sentence 2",
+         "len": 4,
+         "color": "sun"
+        },
+        {
+         "name": "sentence 3",
+         "len": 4,
+         "color": "lime"
+        }
+       ]
+      },
+      {
+       "op": "label",
+       "id": "f"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What makes the rhythm better?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Better rhythm",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "mixed lengths",
+        "hear": "mixed lengths"
+       },
+       {
+        "id": "no",
+        "t": "all the same length",
+        "hear": "all the same length"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which sounds alive?",
+      "not_yet": "Not quite yet. Same lengths plod. Mixing short and long gives rhythm.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "lengths",
+        "at": "full",
+        "items": [
+         {
+          "name": "sentence 1",
+          "len": 3,
+          "color": "orange"
+         },
+         {
+          "name": "sentence 2",
+          "len": 11,
+          "color": "sun"
+         },
+         {
+          "name": "sentence 3",
+          "len": 1,
+          "color": "lime"
+         }
+        ]
+       },
+       {
+        "op": "label",
+        "id": "f2"
+       }
+      ],
+      "after": [
+       {
+        "t": "Short hits, long flows!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Mixed lengths. Short hits, long flows."
+    }
+   ]
+  }
+ ]
+}

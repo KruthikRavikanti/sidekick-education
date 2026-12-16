@@ -1,0 +1,338 @@
+{
+ "id": "ela1112-l6-1",
+ "tag": "LANGUAGE · ACADEMIC WORDS",
+ "title": "Pick the precise word",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.11-12.6-1",
+  "name": "Acquire and use general academic and domain-specific words",
+  "slip": "Avoids academic words"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Use them right",
+  "problem": "Use \"nuance\" and \"substantiate\" correctly.",
+  "kid_answer": "",
+  "answer": "Correct sentences",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Academic words are precise. Substantiate means support with evidence; nuance means a small but real difference.",
+ "end": "Pick the precise word!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a word card.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "wordcard",
+         "at": "full",
+         "word": "substantiate",
+         "beats": "sub·stan·ti·ate",
+         "kind": "verb",
+         "meaning": "to support with evidence",
+         "sentence": "Data substantiate her claim."
+        }
+       ]
+      },
+      "A word card for substantiate."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does substantiate just mean say?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Just say?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "It's about evidence.",
+      "reply": {
+       "yes": [
+        "It needs evidence.",
+        "To substantiate a claim is to back it up with evidence."
+       ],
+       "no": "Right! It needs evidence."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "Substantiate means support with evidence.",
+      "The data substantiate her claim: the numbers back it up.",
+      {
+       "t": "Nuance means a small but real difference: the nuance between frugal and cheap.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "wordcard",
+         "at": "full",
+         "word": "nuance",
+         "beats": "nu·ance",
+         "kind": "noun",
+         "meaning": "a small but real difference",
+         "sentence": "She caught the nuance in his tone."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "register",
+       "at": "full",
+       "cards": [
+        "prove",
+        "substantiate"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which word is more academic?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Academic",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "substantiate",
+        "hear": "substantiate"
+       },
+       {
+        "id": "no",
+        "t": "prove",
+        "hear": "prove"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which sounds like a research paper?",
+      "not_yet": "Not quite yet. Prove is everyday. Substantiate is the academic word.",
+      "then": [
+       {
+        "op": "drop",
+        "id": "y",
+        "card": "substantiate",
+        "bin": 0
+       },
+       {
+        "op": "drop",
+        "id": "y",
+        "card": "prove",
+        "bin": 1
+       }
+      ],
+      "after": "Substantiate!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Academic words are precise. Substantiate means support with evidence; nuance means a small but real difference!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "wordcard",
+       "at": "full",
+       "word": "substantiate",
+       "beats": "sub·stan·ti·ate",
+       "kind": "verb",
+       "meaning": "to support with evidence",
+       "sentence": "Data substantiate her claim."
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does substantiate mean?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Correct use",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "data substantiate it",
+        "hear": "data substantiate it"
+       },
+       {
+        "id": "no",
+        "t": "she substantiated hello",
+        "hear": "she substantiated hello"
+       }
+      ],
+      "right": "ok",
+      "hint": "Substantiate needs evidence.",
+      "not_yet": "Not quite yet. You substantiate a claim with evidence, like data.",
+      "then": [],
+      "after": [
+       {
+        "t": "Pick the precise word!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "To support with evidence. Pick the precise word."
+    }
+   ]
+  }
+ ]
+}

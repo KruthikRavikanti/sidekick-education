@@ -1,0 +1,381 @@
+{
+ "id": "ela1112-l4-1",
+ "tag": "LANGUAGE · CONTEXT CLUES",
+ "title": "Let the sentence explain",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.11-12.4-1",
+  "name": "Use context as a clue",
+  "slip": "Skips the clues around the word"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "What does it mean?",
+  "problem": "\"Her explanation was lucid; everyone understood.\" What does lucid mean?",
+  "kid_answer": "",
+  "answer": "Clear",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Read past the hard word. The rest of the sentence often explains it: everyone understood, so the explanation must have been clear.",
+ "end": "Let the sentence explain!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "contextclue",
+         "at": "full",
+         "text": "Her explanation was lucid; everyone understood.",
+         "word": "lucid",
+         "clues": [
+          "everyone",
+          "understood."
+         ],
+         "kind": "hint",
+         "meaning": "?",
+         "big": true
+        }
+       ]
+      },
+      "A sentence with the word lucid."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can the rest of the sentence help with lucid?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Help?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "What happened after the explanation?",
+      "reply": {
+       "no": [
+        "It can.",
+        "Everyone understood. That's a big clue."
+       ],
+       "yes": "Right! Read on."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Light up lucid.",
+       "do": [
+        {
+         "op": "word",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "The clue: everyone understood.",
+       "do": [
+        {
+         "op": "clue",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "An explanation everyone understands is clear. Lucid means clear.",
+       "do": [
+        {
+         "op": "kind",
+         "id": "p",
+         "when": 0.3
+        },
+        {
+         "op": "fill",
+         "id": "p",
+         "value": "clear",
+         "when": 0.7
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "contextclue",
+       "at": "full",
+       "text": "The ephemeral bloom lasted one day.",
+       "word": "ephemeral",
+       "clues": [
+        "lasted",
+        "one",
+        "day."
+       ],
+       "kind": "hint",
+       "meaning": "?",
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What does ephemeral mean here?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Ephemeral",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "short-lived",
+        "hear": "short-lived"
+       },
+       {
+        "id": "no",
+        "t": "colorful",
+        "hear": "colorful"
+       }
+      ],
+      "right": "ok",
+      "hint": "How long did the bloom last?",
+      "not_yet": "Not quite yet. It lasted one day: ephemeral means short-lived.",
+      "then": [
+       {
+        "op": "word",
+        "id": "y"
+       },
+       {
+        "op": "clue",
+        "id": "y"
+       },
+       {
+        "op": "fill",
+        "id": "y",
+        "value": "short-lived"
+       }
+      ],
+      "after": "Short-lived!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Read past the hard word. The rest of the sentence often explains it: everyone understood, so the explanation must have been clear!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "contextclue",
+       "at": "full",
+       "text": "Her explanation was lucid; everyone understood.",
+       "word": "lucid",
+       "clues": [
+        "everyone",
+        "understood."
+       ],
+       "kind": "hint",
+       "meaning": "?",
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does lucid mean?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Lucid",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "clear",
+        "hear": "clear"
+       },
+       {
+        "id": "no",
+        "t": "long",
+        "hear": "long"
+       }
+      ],
+      "right": "ok",
+      "hint": "Everyone understood it.",
+      "not_yet": "Not quite yet. Everyone understood, so lucid means clear.",
+      "then": [
+       {
+        "op": "word",
+        "id": "f"
+       },
+       {
+        "op": "clue",
+        "id": "f"
+       },
+       {
+        "op": "fill",
+        "id": "f",
+        "value": "clear"
+       }
+      ],
+      "after": [
+       {
+        "t": "Let the sentence explain!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Clear. Let the sentence explain."
+    }
+   ]
+  }
+ ]
+}

@@ -863,3 +863,12 @@
 - `trials`, `histogram` (shuffle results), `bell` with `shade` and a number line with `ray` carry the statistics lessons.
 - Slip tiles must be backed too: a slip like 2.67 needs an exact fact, so use a slip whose fact is exact (8 × 3 = 24).
 - `figuretypes` and `figure` now have a "paradox" kind ("seems to contradict itself but holds a truth").
+
+## Grades 11-12 language (L.11-12)
+
+- New folder `ela11-12/`.
+- `proofread` has a new fix kind `join`: it hyphens word i to the next word ("join with -"); two joins in a row give ten-year-old.
+- `timeline` shows usage drifting (awful, singular they). Keep events far apart on the line or their labels overlap.
+- `lengths` shows sentence lengths in words for syntax variety; count every word of the sample sentences so the bars are true (11 means 11).
+- `swapword` needs 2 to 5 options.
+- In a Python single-quoted string an apostrophe needs a backslash: doesn\'t.

@@ -1,0 +1,353 @@
+{
+ "id": "ela1112-l2-1",
+ "tag": "LANGUAGE · HYPHENS",
+ "title": "Hyphen before the noun",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.11-12.2-1",
+  "name": "Observe hyphenation conventions",
+  "slip": "Hyphenates in the wrong spot"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Add a hyphen?",
+  "problem": "Add a hyphen if needed: \"a well known author\"; \"the author is well known.\"",
+  "kid_answer": "",
+  "answer": "well-known author; no hyphen in the second",
+  "open": true
+ },
+ "facts": [],
+ "trick": "When two words work together as one describer before a noun, join them with a hyphen. After the noun, leave them apart.",
+ "end": "Hyphen before the noun!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "proofread",
+         "at": "full",
+         "text": "She is a well known author."
+        }
+       ]
+      },
+      "A sentence with well known before author."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Do well and known work together to describe the author?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Together?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Is she well, and also known?",
+      "reply": {
+       "no": [
+        "They team up.",
+        "She isn't just well. Well known is one idea."
+       ],
+       "yes": "Right! One idea."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Well known comes before author, so it gets a hyphen: well-known.",
+       "do": [
+        {
+         "op": "fix",
+         "id": "p",
+         "i": 3,
+         "kind": "join",
+         "when": 0.5
+        },
+        {
+         "op": "clean",
+         "id": "p",
+         "when": 0.8
+        }
+       ]
+      },
+      {
+       "t": "But in the author is well known, it comes after. No hyphen.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "proofread",
+         "at": "full",
+         "text": "The author is well known."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "proofread",
+       "at": "full",
+       "text": "He is a ten year old boy."
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Where do the hyphens go in a ten year old boy?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Hyphens",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "ten-year-old",
+        "hear": "ten-year-old"
+       },
+       {
+        "id": "no",
+        "t": "ten year-old",
+        "hear": "ten year-old"
+       }
+      ],
+      "right": "ok",
+      "hint": "All three words make one describer.",
+      "not_yet": "Not quite yet. Ten, year and old work as one describer before boy: ten-year-old.",
+      "then": [
+       {
+        "op": "fix",
+        "id": "y",
+        "i": 3,
+        "kind": "join"
+       },
+       {
+        "op": "fix",
+        "id": "y",
+        "i": 4,
+        "kind": "join"
+       },
+       {
+        "op": "clean",
+        "id": "y"
+       }
+      ],
+      "after": "Ten-year-old!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "When two words work together as one describer before a noun, join them with a hyphen. After the noun, leave them apart!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "proofread",
+       "at": "full",
+       "text": "She is a well known author."
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Where does the hyphen go?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Before the noun",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "well-known author",
+        "hear": "well-known author"
+       },
+       {
+        "id": "no",
+        "t": "well known author",
+        "hear": "well known author"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does it come before author?",
+      "not_yet": "Not quite yet. Before the noun, the two words join: well-known author.",
+      "then": [
+       {
+        "op": "fix",
+        "id": "f",
+        "i": 3,
+        "kind": "join"
+       },
+       {
+        "op": "clean",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Hyphen before the noun!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Before the noun: well-known author."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,364 @@
+{
+ "id": "ela1112-l5-1",
+ "tag": "LANGUAGE · FIGURES OF SPEECH",
+ "title": "Stretch it, or twist it",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.11-12.5-1",
+  "name": "Interpret figures of speech",
+  "slip": "Takes them literally"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Name the figure",
+  "problem": "\"I have told you a million times.\" What figure of speech is this? \"Less is more\"?",
+  "kid_answer": "",
+  "answer": "Hyperbole; paradox",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Hyperbole stretches the truth on purpose. A paradox sounds like it contradicts itself but hides a real truth.",
+ "end": "Stretch it, or twist it!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two figures of speech.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "figuretypes",
+         "at": "full",
+         "kinds": [
+          "hyperbole",
+          "paradox"
+         ],
+         "cards": [
+          "told you a million times",
+          "less is more"
+         ]
+        },
+        {
+         "op": "tips",
+         "id": "p"
+        }
+       ]
+      },
+      "Two kinds of figures, and two sayings."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Did they really say it a million times?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Really?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "It's stretched for effect.",
+      "reply": {
+       "yes": [
+        "It's stretched.",
+        "Nobody says anything a million times. It's hyperbole."
+       ],
+       "no": "Right! It's stretched."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "A million times stretches the truth: hyperbole.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "p",
+         "card": "told you a million times",
+         "bin": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Less is more sounds impossible, but simple can be better: a paradox.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "p",
+         "card": "less is more",
+         "bin": 1,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "figure",
+       "at": "full",
+       "text": "less is more",
+       "says": "less is the same as more",
+       "means": "simple is often better",
+       "kind": "paradox",
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Is a paradox a statement that seems to contradict itself?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Paradox?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Can less really be more?",
+      "not_yet": "Not quite yet. It seems impossible, yet holds a truth. That's a paradox.",
+      "then": [
+       {
+        "op": "means",
+        "id": "y"
+       },
+       {
+        "op": "kind",
+        "id": "y"
+       }
+      ],
+      "after": "Yes!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Hyperbole stretches the truth on purpose. A paradox sounds like it contradicts itself but hides a real truth!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "figuretypes",
+       "at": "full",
+       "kinds": [
+        "hyperbole",
+        "paradox"
+       ],
+       "cards": [
+        "told you a million times",
+        "less is more"
+       ]
+      },
+      {
+       "op": "tips",
+       "id": "f"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What figure is less is more?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Less is more",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "paradox",
+        "hear": "paradox"
+       },
+       {
+        "id": "no",
+        "t": "hyperbole",
+        "hear": "hyperbole"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is it stretched, or self-contradicting?",
+      "not_yet": "Not quite yet. It isn't stretched. It seems to contradict itself: a paradox.",
+      "then": [
+       {
+        "op": "drop",
+        "id": "f",
+        "card": "told you a million times",
+        "bin": 0
+       },
+       {
+        "op": "drop",
+        "id": "f",
+        "card": "less is more",
+        "bin": 1
+       }
+      ],
+      "after": [
+       {
+        "t": "Stretch it, or twist it!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "A paradox. Stretch it, or twist it."
+    }
+   ]
+  }
+ ]
+}

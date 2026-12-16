@@ -1,0 +1,362 @@
+{
+ "id": "ela1112-l4-3",
+ "tag": "LANGUAGE · DICTIONARIES",
+ "title": "Read the usage note too",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.11-12.4-3",
+  "name": "Use references for meaning, part of speech, etymology, usage",
+  "slip": "Stops at the first meaning"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Look it up",
+  "problem": "Look up the usage note for \"comprise.\"",
+  "kid_answer": "",
+  "answer": "Finds and explains it",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A full entry gives more than one meaning: part of speech, history and usage notes. The usage note says how careful writers use the word.",
+ "end": "Read the usage note too!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a dictionary entry.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "dictionary",
+         "at": "full",
+         "word": "comprise",
+         "say": "kum-PRIZE",
+         "kind": "verb",
+         "meanings": [
+          "to be made up of",
+          "to make up (disputed)"
+         ],
+         "guides": [
+          "compound",
+          "compute"
+         ],
+         "big": true
+        }
+       ]
+      },
+      "A dictionary entry for comprise."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the first meaning always all you need?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "First only?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Entries can have notes on usage.",
+      "reply": {
+       "yes": [
+        "Read on.",
+        "The usage note can matter just as much."
+       ],
+       "no": "Right! Read on."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "First meaning: to be made up of. The team comprises five players.",
+       "do": [
+        {
+         "op": "color",
+         "id": "p",
+         "meaning": 1,
+         "style": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Second: to make up. Many guides call that use disputed.",
+       "do": [
+        {
+         "op": "color",
+         "id": "p",
+         "meaning": 2,
+         "style": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      "So careful writers say the whole comprises the parts, not comprised of."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "multimeaning",
+       "at": "full",
+       "word": "temper",
+       "meanings": [
+        "a mood",
+        "to make metal hard",
+        "to soften"
+       ],
+       "sentence": "The smith tempered the steel."
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which meaning of temper fits this sentence?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Meaning",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "to make metal hard",
+        "hear": "to make metal hard"
+       },
+       {
+        "id": "no",
+        "t": "a mood",
+        "hear": "a mood"
+       }
+      ],
+      "right": "ok",
+      "hint": "Who is doing it, and to what?",
+      "not_yet": "Not quite yet. A smith working steel is hardening it, not in a mood.",
+      "then": [
+       {
+        "op": "sentence",
+        "id": "y"
+       },
+       {
+        "op": "pick",
+        "id": "y",
+        "i": 1
+       }
+      ],
+      "after": "To make metal hard!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A full entry gives more than one meaning: part of speech, history and usage notes. The usage note says how careful writers use the word!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "dictionary",
+       "at": "full",
+       "word": "comprise",
+       "say": "kum-PRIZE",
+       "kind": "verb",
+       "meanings": [
+        "to be made up of",
+        "to make up (disputed)"
+       ],
+       "guides": [
+        "compound",
+        "compute"
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does the usage note say?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Careful use",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "comprises five players",
+        "hear": "comprises five players"
+       },
+       {
+        "id": "no",
+        "t": "is comprised of five",
+        "hear": "is comprised of five"
+       }
+      ],
+      "right": "ok",
+      "hint": "What does the usage note say?",
+      "not_yet": "Not quite yet. Guides call comprised of disputed. The whole comprises the parts.",
+      "then": [
+       {
+        "op": "color",
+        "id": "f",
+        "meaning": 1,
+        "style": "sun"
+       }
+      ],
+      "after": [
+       {
+        "t": "Read the usage note too!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "The whole comprises the parts."
+    }
+   ]
+  }
+ ]
+}
