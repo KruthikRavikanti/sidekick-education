@@ -1,0 +1,346 @@
+{
+ "id": "w1112-5-1",
+ "tag": "WRITING · REVISING",
+ "title": "Fix the biggest thing first",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.11-12.5-1",
+  "name": "Strengthen writing through planning, revising, editing and rewriting",
+  "slip": "Only fixes commas"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Revise it",
+  "problem": "Revise a draft to address what is most significant for the purpose and audience.",
+  "kid_answer": "",
+  "answer": "Purposeful revision",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Before polishing commas, ask the big questions: is the claim exact, is the evidence strong, does it answer the reader? Fix the biggest weak spot first.",
+ "end": "Fix the biggest thing first!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a checklist.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "checklist",
+         "at": "full",
+         "items": [
+          "Is the claim exact?",
+          "Is the best evidence there?",
+          "Does it answer the reader?"
+         ]
+        }
+       ]
+      },
+      "Big questions to ask a draft."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is fixing commas the most important revision?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Commas first?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What would change the reader's mind?",
+      "reply": {
+       "yes": [
+        "Bigger things first.",
+        "A clear claim and strong evidence matter more than commas."
+       ],
+       "no": "Right! Bigger things first."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Is the claim exact? Yes.",
+       "do": [
+        {
+         "op": "tick",
+         "id": "p",
+         "i": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Is the best evidence there? No: the draft just says money matters.",
+       "do": [
+        {
+         "op": "color",
+         "id": "p",
+         "i": 1,
+         "style": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "So the big fix is evidence.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "revise",
+         "at": "full",
+         "before": "Money matters a lot.",
+         "after": "Many graduates sign a lease within a few years."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "show",
+       "id": "w",
+       "what": "marks"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Is one draft enough for important writing?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "One draft?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Did our draft need a big fix?",
+      "not_yet": "Not quite yet. Our first draft had no evidence. Important writing needs revising.",
+      "then": [],
+      "after": "No!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Before polishing commas, ask the big questions: is the claim exact, is the evidence strong, does it answer the reader? Fix the biggest weak spot first!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "checklist",
+       "at": "full",
+       "items": [
+        "Is the claim exact?",
+        "Is the best evidence there?",
+        "Does it answer the reader?"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What should you fix first?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Biggest fix",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "add strong evidence",
+        "hear": "add strong evidence"
+       },
+       {
+        "id": "no",
+        "t": "change a comma",
+        "hear": "change a comma"
+       }
+      ],
+      "right": "ok",
+      "hint": "What was missing?",
+      "not_yet": "Not quite yet. A comma is small. The draft lacked evidence, the biggest weak spot.",
+      "then": [
+       {
+        "op": "tick",
+        "id": "f",
+        "i": 0
+       },
+       {
+        "op": "color",
+        "id": "f",
+        "i": 1,
+        "style": "sun"
+       }
+      ],
+      "after": [
+       {
+        "t": "Fix the biggest thing first!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "The biggest weak spot. Fix the biggest thing first."
+    }
+   ]
+  }
+ ]
+}

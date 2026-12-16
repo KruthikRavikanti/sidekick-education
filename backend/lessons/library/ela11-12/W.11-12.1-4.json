@@ -1,0 +1,333 @@
+{
+ "id": "w1112-1-4",
+ "tag": "ARGUMENT · CONCLUSIONS",
+ "title": "Land it, don't repeat it",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.11-12.1-4",
+  "name": "Provide a conclusion that supports the argument",
+  "slip": "Copies the introduction"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "End strong",
+  "problem": "Write a conclusion that supports the argument.",
+  "kid_answer": "",
+  "answer": "A fitting conclusion",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A conclusion pulls the argument together and points forward: why it matters now, or what the reader should do. Copying the opening adds nothing.",
+ "end": "Land it, don't repeat it!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are ways to end.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "endings",
+         "at": "full",
+         "kinds": [
+          "restate",
+          "final thought",
+          "call to action"
+         ],
+         "cards": [
+          "So give every student one semester."
+         ]
+        },
+        {
+         "op": "tips",
+         "id": "p"
+        }
+       ]
+      },
+      "Ways to end an argument."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is copying the introduction a conclusion?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A conclusion?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What does the reader know by now?",
+      "reply": {
+       "yes": [
+        "It adds nothing.",
+        "The reader has already read it. Pull it together and point forward."
+       ],
+       "no": "Right! Point forward."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "So give every student one semester: a call to act.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "p",
+         "card": "So give every student one semester.",
+         "bin": 2,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Add a final thought: the first lease will come sooner than they think.",
+       "do": [
+        {
+         "op": "write",
+         "id": "p",
+         "bin": 1,
+         "text": "The first lease comes soon.",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Which line would make a weak ending?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Weak ending",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "Money is a topic.",
+        "hear": "Money is a topic."
+       },
+       {
+        "id": "no",
+        "t": "So give every student one.",
+        "hear": "So give every student one."
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one goes nowhere?",
+      "not_yet": "Not quite yet. So give every student one semester calls for action. Money is a topic goes nowhere.",
+      "then": [],
+      "after": "That one!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A conclusion pulls the argument together and points forward: why it matters now, or what the reader should do. Copying the opening adds nothing!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "endings",
+       "at": "full",
+       "kinds": [
+        "restate",
+        "final thought",
+        "call to action"
+       ],
+       "cards": [
+        "So give every student one semester."
+       ]
+      },
+      {
+       "op": "tips",
+       "id": "f"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What makes a strong ending?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Strong ending",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "give every student one",
+        "hear": "give every student one"
+       },
+       {
+        "id": "no",
+        "t": "copy the first line",
+        "hear": "copy the first line"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one points forward?",
+      "not_yet": "Not quite yet. Copying adds nothing. A call to act lands the argument.",
+      "then": [
+       {
+        "op": "drop",
+        "id": "f",
+        "card": "So give every student one semester.",
+        "bin": 2
+       }
+      ],
+      "after": [
+       {
+        "t": "Land it, don't repeat it!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "It lands the point. Don't repeat it."
+    }
+   ]
+  }
+ ]
+}

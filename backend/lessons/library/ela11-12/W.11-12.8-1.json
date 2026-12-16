@@ -1,0 +1,339 @@
+{
+ "id": "w1112-8-1",
+ "tag": "RESEARCH · WEIGHING SOURCES",
+ "title": "Know each source's angle",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.11-12.8-1",
+  "name": "Assess sources, integrate information selectively and cite properly",
+  "slip": "Leans on one source"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Weigh the sources",
+  "problem": "Assess the strengths and limits of two sources and integrate both with citations.",
+  "kid_answer": "",
+  "answer": "Assessment and cited integration",
+  "open": true
+ },
+ "facts": [
+  "40 − 30 = 10"
+ ],
+ "trick": "Every source has strengths and limits. Ask who made it, when, and why. Use more than one, and name each source when you use it.",
+ "end": "Know each source's angle!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a source check.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "sourcecheck",
+         "at": "full",
+         "big": true,
+         "who": "a bank's website",
+         "date": "?",
+         "why": "?",
+         "check": "?"
+        }
+       ]
+      },
+      "Checking a source about saving money."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Could a bank's website have a reason to slant its advice?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A slant?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "What does a bank want?",
+      "reply": {
+       "no": [
+        "Check the angle.",
+        "A bank wants customers, so its advice may lean that way."
+       ],
+       "yes": "Right! It wants customers."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Strength: banks know their own rates and fees.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "p",
+         "slot": "date",
+         "value": "updated this year",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Limit: it wants your business, so it may slant.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "p",
+         "slot": "why",
+         "value": "to win customers",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "So pair it with another source, like a survey of 40 teachers, and name both.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "p",
+         "slot": "check",
+         "value": "pair with a teacher survey",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Is leaning on just one source a problem?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A problem?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "What if that source is slanted?",
+      "not_yet": "Not quite yet. One source can be slanted or incomplete. Use several.",
+      "then": [],
+      "after": "Yes!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Every source has strengths and limits. Ask who made it, when, and why. Use more than one, and name each source when you use it!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "sourcecheck",
+       "at": "full",
+       "big": true,
+       "who": "a bank's website",
+       "date": "?",
+       "why": "?",
+       "check": "?"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How should you use sources?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Cite it",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "name the source",
+        "hear": "name the source"
+       },
+       {
+        "id": "no",
+        "t": "copy without credit",
+        "hear": "copy without credit"
+       }
+      ],
+      "right": "ok",
+      "hint": "How does the reader know where it came from?",
+      "not_yet": "Not quite yet. Copying without credit is plagiarism. Name the source.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "why",
+        "value": "to win customers"
+       },
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "check",
+        "value": "pair with a teacher survey"
+       }
+      ],
+      "after": [
+       {
+        "t": "Know each source's angle!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Weigh each one and name it."
+    }
+   ]
+  }
+ ]
+}

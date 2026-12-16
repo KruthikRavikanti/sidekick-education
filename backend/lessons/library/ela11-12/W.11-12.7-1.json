@@ -1,0 +1,331 @@
+{
+ "id": "w1112-7-1",
+ "tag": "RESEARCH · SYNTHESIS",
+ "title": "Join sources around one idea",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.11-12.7-1",
+  "name": "Conduct sustained research and synthesize multiple sources",
+  "slip": "Lists sources one by one"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Pull it together",
+  "problem": "Research a problem and synthesize several sources into a short report.",
+  "kid_answer": "",
+  "answer": "A synthesis",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A synthesis organizes by idea, not by source. Say what sources agree or disagree on, and build your point from them together.",
+ "end": "Join sources around one idea!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two ways to use sources.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "twotexts",
+         "at": "full",
+         "left": {
+          "title": "A list",
+          "text": "Source 1 says loans are confusing. Source 2 says teens want money lessons."
+         },
+         "right": {
+          "title": "A synthesis",
+          "text": "Two sources agree: teens find loans confusing and want lessons."
+         },
+         "big": true
+        }
+       ]
+      },
+      "Two ways to use the same sources."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is a list of what each source says a synthesis?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A synthesis?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "A synthesis connects them.",
+      "reply": {
+       "yes": [
+        "It's a list.",
+        "A synthesis connects the sources around one idea."
+       ],
+       "no": "Right! Connect them."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The list goes source by source.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "side": 0,
+         "match": "Source 1 says",
+         "style": "hl",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "The synthesis starts from the idea they share.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "side": 1,
+         "match": "Two sources agree",
+         "style": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      "That's the move: find where sources meet, and build your point there."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Which one organizes by idea?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "By idea",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "the synthesis",
+        "hear": "the synthesis"
+       },
+       {
+        "id": "no",
+        "t": "the list",
+        "hear": "the list"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one starts with what they share?",
+      "not_yet": "Not quite yet. The list goes source by source. The synthesis starts with the shared idea.",
+      "then": [],
+      "after": "The synthesis!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A synthesis organizes by idea, not by source. Say what sources agree or disagree on, and build your point from them together!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "twotexts",
+       "at": "full",
+       "left": {
+        "title": "A list",
+        "text": "Source 1 says loans are confusing. Source 2 says teens want money lessons."
+       },
+       "right": {
+        "title": "A synthesis",
+        "text": "Two sources agree: teens find loans confusing and want lessons."
+       },
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does a synthesis do?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A synthesis",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "connects the sources",
+        "hear": "connects the sources"
+       },
+       {
+        "id": "no",
+        "t": "lists each source",
+        "hear": "lists each source"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does it join them?",
+      "not_yet": "Not quite yet. Listing keeps them apart. A synthesis connects them.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "f",
+        "side": 1,
+        "match": "Two sources agree",
+        "style": "sun"
+       }
+      ],
+      "after": [
+       {
+        "t": "Join sources around one idea!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Joins sources around one idea."
+    }
+   ]
+  }
+ ]
+}

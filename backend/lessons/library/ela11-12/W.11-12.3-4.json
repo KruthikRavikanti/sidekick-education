@@ -1,0 +1,340 @@
+{
+ "id": "w1112-3-4",
+ "tag": "STORY · ENDINGS",
+ "title": "End with what it meant",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.11-12.3-4",
+  "name": "Provide a conclusion that reflects on the narrative",
+  "slip": "Stops abruptly"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Reflect",
+  "problem": "Write a conclusion that reflects on the narrative.",
+  "kid_answer": "",
+  "answer": "A reflective ending",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A reflective ending looks back on what happened and what it meant. A small image can carry the feeling: the tape left on all year.",
+ "end": "End with what it meant!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are ways to end.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "endings",
+         "at": "full",
+         "kinds": [
+          "feeling",
+          "lesson",
+          "circle back"
+         ],
+         "cards": [
+          "The tape stayed on all year."
+         ]
+        },
+        {
+         "op": "tips",
+         "id": "p"
+        }
+       ]
+      },
+      "Ways to end the robot story."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does The end reflect on the story?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Reflects?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What did the day mean?",
+      "reply": {
+       "yes": [
+        "It just stops.",
+        "The end says nothing about what it meant."
+       ],
+       "no": "Right! It just stops."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The tape stayed on all year: a small image that circles back.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "p",
+         "card": "The tape stayed on all year.",
+         "bin": 2,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "It shows we kept that day with us: proof we could fix anything together.",
+       "do": [
+        {
+         "op": "write",
+         "id": "p",
+         "bin": 1,
+         "text": "We could fix it together.",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Does the tape line resolve the story, or reflect on it?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "It",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "reflects",
+        "hear": "reflects"
+       },
+       {
+        "id": "no",
+        "t": "just resolves",
+        "hear": "just resolves"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does it say what the day meant?",
+      "not_yet": "Not quite yet. Keeping the tape shows what the day meant to them. It reflects.",
+      "then": [
+       {
+        "op": "color",
+        "id": "p",
+        "bin": 2,
+        "style": "sun"
+       }
+      ],
+      "after": "Reflects!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A reflective ending looks back on what happened and what it meant. A small image can carry the feeling: the tape left on all year!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "endings",
+       "at": "full",
+       "kinds": [
+        "feeling",
+        "lesson",
+        "circle back"
+       ],
+       "cards": [
+        "The tape stayed on all year."
+       ]
+      },
+      {
+       "op": "tips",
+       "id": "f"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which ending reflects?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Best ending",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "the tape stayed on",
+        "hear": "the tape stayed on"
+       },
+       {
+        "id": "no",
+        "t": "The end.",
+        "hear": "The end."
+       }
+      ],
+      "right": "ok",
+      "hint": "Which shows what it meant?",
+      "not_yet": "Not quite yet. The end just stops. The tape staying on reflects.",
+      "then": [
+       {
+        "op": "drop",
+        "id": "f",
+        "card": "The tape stayed on all year.",
+        "bin": 2
+       }
+      ],
+      "after": [
+       {
+        "t": "End with what it meant!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "The tape stayed on. End with what it meant."
+    }
+   ]
+  }
+ ]
+}

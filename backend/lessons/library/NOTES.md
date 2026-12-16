@@ -886,3 +886,10 @@
 - One original story carries most lessons: "The Last Shift" (a repairman's last day; he winds a watch that never worked; the hands stay still; later his daughter swears she hears ticking). It is 62 words in 3 paragraphs and is built for an open question (did it tick?), two themes (letting go, love passed on) and a double-meaning word (still).
 - Satire uses an original cheerful news item (ban all travel so nobody is late); two stagings of the ending compare interpretations; Emerson (1841) and Thoreau (1854) are quoted from the public domain.
 - Every "is this analysis?" turn pits a description or feeling against a line that says what a choice does.
+
+## Grades 11-12 writing (W.11-12); grades 11-12 reading 50/50
+
+- Topics chosen so they don't repeat 9-10: argument for a required personal finance semester (counterclaim: the schedule is full; answer: it replaces an elective), an explanation of how city water is cleaned (screen, settle, filter and disinfect), and a narrative about a robot whose arm snaps ten minutes before the finals.
+- `sharedoc` carries the feedback lesson: `edit` a line to add a source, `reply`, then `resolve`.
+- `sourcecheck` weighs a bank's website (knows its rates, wants customers); `paragraph` with layers Claim, Evidence, Reasoning builds the literary analysis of "The Last Shift".
+- "gap" and "behind" are banned, so the revising lesson says "weak spot" and the filter lesson says the grounds "stay put".

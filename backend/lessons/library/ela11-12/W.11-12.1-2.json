@@ -1,0 +1,342 @@
+{
+ "id": "w1112-1-2",
+ "tag": "ARGUMENT · YOUR READER",
+ "title": "Answer the doubt before they raise it",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.11-12.1-2",
+  "name": "Develop claims and counterclaims thoroughly, anticipating the audience",
+  "slip": "Argues one side only"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Know your reader",
+  "problem": "Develop the claim and counterclaims thoroughly, anticipating the audience's concerns.",
+  "kid_answer": "",
+  "answer": "Thorough, audience-aware development",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Picture your reader. What do they already believe, and what will worry them? Raise that concern fairly, then answer it.",
+ "end": "Answer the doubt before they raise it!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an argument.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "argument",
+         "at": "full",
+         "claim": "Every high school should require a semester of personal finance.",
+         "reasons": [
+          {
+           "t": "Graduates soon face loans and leases",
+           "ev": [
+            "Many sign a lease within a few years"
+           ]
+          },
+          {
+           "t": "Money habits start young",
+           "ev": [
+            "Saving early adds up over time"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "An argument for a finance class, written for the school board."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should you think about what your reader already believes?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Think about it?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "A school board worries about time and cost.",
+      "reply": {
+       "no": [
+        "Know your reader.",
+        "Arguments land better when they answer the reader's worries."
+       ],
+       "yes": "Right! Know your reader."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "The reader here is the school board. Their worry: the day is already full.",
+      {
+       "t": "Say it fairly: the schedule is already full.",
+       "do": [
+        {
+         "op": "counter",
+         "id": "p",
+         "t": "The schedule is already full",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Then answer it: the class can replace an elective, not add a period.",
+       "do": [
+        {
+         "op": "rebut",
+         "id": "p",
+         "t": "It can replace an elective",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Which answer fits a board worried about cost?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Best answer",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no new teachers needed",
+        "hear": "no new teachers needed"
+       },
+       {
+        "id": "no",
+        "t": "money is fun",
+        "hear": "money is fun"
+       }
+      ],
+      "right": "ok",
+      "hint": "What is the board worried about?",
+      "not_yet": "Not quite yet. Money is fun ignores their worry. No new teachers needed answers the cost.",
+      "then": [],
+      "after": "That one!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Picture your reader. What do they already believe, and what will worry them? Raise that concern fairly, then answer it!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "argument",
+       "at": "full",
+       "claim": "Every high school should require a semester of personal finance.",
+       "reasons": [
+        {
+         "t": "Graduates soon face loans and leases",
+         "ev": [
+          "Many sign a lease within a few years"
+         ]
+        },
+        {
+         "t": "Money habits start young",
+         "ev": [
+          "Saving early adds up over time"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What makes it thorough?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A thorough argument",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "raises and answers doubts",
+        "hear": "raises and answers doubts"
+       },
+       {
+        "id": "no",
+        "t": "ignores the other side",
+        "hear": "ignores the other side"
+       }
+      ],
+      "right": "ok",
+      "hint": "What will the board ask?",
+      "not_yet": "Not quite yet. Ignoring the other side leaves doubts. Raise them and answer them.",
+      "then": [
+       {
+        "op": "counter",
+        "id": "f",
+        "t": "The schedule is already full"
+       },
+       {
+        "op": "rebut",
+        "id": "f",
+        "t": "It can replace an elective"
+       }
+      ],
+      "after": [
+       {
+        "t": "Answer the doubt before they raise it!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Raise and answer the reader's doubts."
+    }
+   ]
+  }
+ ]
+}

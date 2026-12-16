@@ -1,0 +1,338 @@
+{
+ "id": "w1112-2-3",
+ "tag": "EXPLAINING · ANALOGIES",
+ "title": "Compare it to something known",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.11-12.2-3",
+  "name": "Use precise language, domain vocabulary and analogy",
+  "slip": "Picks a comparison that confuses"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Make it click",
+  "problem": "Use an analogy or precise term to explain a hard idea.",
+  "kid_answer": "",
+  "answer": "A fitting analogy or term",
+  "open": true
+ },
+ "facts": [],
+ "trick": "An analogy links a new idea to something the reader already knows. It works only if the two really behave alike.",
+ "end": "Compare it to something known!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a comparison.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "figure",
+         "at": "full",
+         "text": "Sand filters work like a coffee filter.",
+         "says": "sand is a coffee filter",
+         "means": "it lets water through but holds back bits",
+         "kind": "simile",
+         "big": true
+        }
+       ]
+      },
+      "A comparison about water filters."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does a coffee filter let liquid through but catch grounds?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Catch grounds?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Picture making coffee.",
+      "reply": {
+       "no": [
+        "It does.",
+        "Liquid passes and the grounds stay put, just like a sand filter."
+       ],
+       "yes": "Right! Same job."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "A sand filter lets water pass but holds back tiny bits.",
+       "do": [
+        {
+         "op": "says",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "A coffee filter does the same with grounds. That's why the analogy works.",
+       "do": [
+        {
+         "op": "means",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Filtering is like a sad song."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Does this analogy clarify filtering?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Clarifies?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Do a song and a filter behave alike?",
+      "not_yet": "Not quite yet. A sad song doesn't hold anything back. It doesn't explain filtering.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "A song doesn't filter anything."
+       }
+      ],
+      "after": "No!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "An analogy links a new idea to something the reader already knows. It works only if the two really behave alike!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "figure",
+       "at": "full",
+       "text": "Sand filters work like a coffee filter.",
+       "says": "sand is a coffee filter",
+       "means": "it lets water through but holds back bits",
+       "kind": "simile",
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which analogy works?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Best analogy",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "like a coffee filter",
+        "hear": "like a coffee filter"
+       },
+       {
+        "id": "no",
+        "t": "like a sad song",
+        "hear": "like a sad song"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one behaves like a filter?",
+      "not_yet": "Not quite yet. A song doesn't filter. A coffee filter really does.",
+      "then": [
+       {
+        "op": "says",
+        "id": "f"
+       },
+       {
+        "op": "means",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Compare it to something known!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Like a coffee filter. Compare it to something known."
+    }
+   ]
+  }
+ ]
+}

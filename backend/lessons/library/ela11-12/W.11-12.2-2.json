@@ -1,0 +1,354 @@
+{
+ "id": "w1112-2-2",
+ "tag": "EXPLAINING · CHOOSE FACTS",
+ "title": "Keep the facts that explain",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.11-12.2-2",
+  "name": "Develop the topic with the most significant and relevant facts",
+  "slip": "Piles in every fact"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Pick the best facts",
+  "problem": "Develop with the most significant and relevant facts.",
+  "kid_answer": "",
+  "answer": "Selective, strong development",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A strong explanation keeps only facts that help the reader understand. Cut true facts that don't explain anything.",
+ "end": "Keep the facts that explain!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are some facts.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "tchart",
+         "at": "full",
+         "boxes": [
+          "Keep",
+          "Cut"
+         ],
+         "cards": [
+          "filters catch tiny bits",
+          "chlorine kills germs",
+          "the walls are gray",
+          "it opened on a Tuesday"
+         ]
+        }
+       ]
+      },
+      "Facts about a water plant."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is every true fact worth including?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Every fact?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Does it help explain how water gets clean?",
+      "reply": {
+       "yes": [
+        "Not every fact.",
+        "Keep only facts that help explain the topic."
+       ],
+       "no": "Right! Choose."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Filters catch tiny bits: that explains the cleaning. Keep it.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "p",
+         "card": "filters catch tiny bits",
+         "bin": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Chlorine kills germs: also key. Keep it.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "p",
+         "card": "chlorine kills germs",
+         "bin": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "The walls are gray: true, but it explains nothing. Cut it.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "p",
+         "card": "the walls are gray",
+         "bin": 1,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Keep or cut: it opened on a Tuesday?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Keep or cut",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "cut",
+        "hear": "cut"
+       },
+       {
+        "id": "no",
+        "t": "keep",
+        "hear": "keep"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does the day it opened explain the cleaning?",
+      "not_yet": "Not quite yet. The opening day doesn't explain how water gets clean. Cut it.",
+      "then": [
+       {
+        "op": "drop",
+        "id": "p",
+        "card": "it opened on a Tuesday",
+        "bin": 1
+       }
+      ],
+      "after": "Cut!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A strong explanation keeps only facts that help the reader understand. Cut true facts that don't explain anything!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "tchart",
+       "at": "full",
+       "boxes": [
+        "Keep",
+        "Cut"
+       ],
+       "cards": [
+        "filters catch tiny bits",
+        "chlorine kills germs",
+        "the walls are gray",
+        "it opened on a Tuesday"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which fact should you keep?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Keep",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "chlorine kills germs",
+        "hear": "chlorine kills germs"
+       },
+       {
+        "id": "no",
+        "t": "the walls are gray",
+        "hear": "the walls are gray"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which helps explain?",
+      "not_yet": "Not quite yet. Gray walls explain nothing. Chlorine killing germs is key.",
+      "then": [
+       {
+        "op": "drop",
+        "id": "f",
+        "card": "chlorine kills germs",
+        "bin": 0
+       },
+       {
+        "op": "drop",
+        "id": "f",
+        "card": "the walls are gray",
+        "bin": 1
+       }
+      ],
+      "after": [
+       {
+        "t": "Keep the facts that explain!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Chlorine kills germs. Keep facts that explain."
+    }
+   ]
+  }
+ ]
+}

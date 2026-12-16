@@ -1,0 +1,337 @@
+{
+ "id": "w1112-1-1",
+ "tag": "ARGUMENT · CLAIM AND STAKES",
+ "title": "Exact claim, real stakes",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.11-12.1-1",
+  "name": "Introduce precise, knowledgeable claims and establish their significance",
+  "slip": "Writes a vague claim"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Sharpen it",
+  "problem": "Write an introduction with a precise, knowledgeable claim and say why it matters.",
+  "kid_answer": "",
+  "answer": "A precise claim and its significance",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A precise claim says exactly what should happen. Then show the stakes: who is affected, and what happens if nothing changes.",
+ "end": "Exact claim, real stakes!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a first try.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "revise",
+         "at": "full",
+         "before": "Money class is important.",
+         "after": "Every high school should require a semester of personal finance."
+        }
+       ]
+      },
+      "A first try at a claim."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does saying this is important show why it matters?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Shows why?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Who is affected, and how?",
+      "reply": {
+       "yes": [
+        "Show the stakes.",
+        "Say who is affected and what could happen."
+       ],
+       "no": "Right! Show the stakes."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Sharpen the claim: say who, what and how much.",
+       "do": [
+        {
+         "op": "show",
+         "id": "p",
+         "what": "marks",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Then the stakes: many graduates sign a lease or a loan within a few years.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Many graduates soon sign",
+          "a lease or a loan."
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Which line shows why the claim matters?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Shows the stakes",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "many soon sign leases",
+        "hear": "many soon sign leases"
+       },
+       {
+        "id": "no",
+        "t": "this is important",
+        "hear": "this is important"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one says who is affected?",
+      "not_yet": "Not quite yet. This is important tells us nothing. Many soon sign leases shows the stakes.",
+      "then": [
+       {
+        "op": "line",
+        "id": "w",
+        "text": "So they need to know how."
+       }
+      ],
+      "after": "That one!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A precise claim says exactly what should happen. Then show the stakes: who is affected, and what happens if nothing changes!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "revise",
+       "at": "full",
+       "before": "Money class is important.",
+       "after": "Every high school should require a semester of personal finance."
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which claim is precise?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Precise claim",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "require a finance semester",
+        "hear": "require a finance semester"
+       },
+       {
+        "id": "no",
+        "t": "money class is good",
+        "hear": "money class is good"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which says exactly what should happen?",
+      "not_yet": "Not quite yet. Good is vague. Require a semester says exactly what.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "revise",
+        "at": "full",
+        "before": "Money class is important.",
+        "after": "Every high school should require a semester of personal finance."
+       },
+       {
+        "op": "show",
+        "id": "f2",
+        "what": "after"
+       }
+      ],
+      "after": [
+       {
+        "t": "Exact claim, real stakes!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Require a finance semester. Exact claim, real stakes."
+    }
+   ]
+  }
+ ]
+}

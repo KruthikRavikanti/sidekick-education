@@ -1,0 +1,361 @@
+{
+ "id": "w1112-2-1",
+ "tag": "EXPLAINING · BUILDING ORDER",
+ "title": "Each part stands on the last",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.11-12.2-1",
+  "name": "Introduce a topic and organize complex ideas so each builds on the last",
+  "slip": "Puts ideas in any order"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Build it up",
+  "problem": "Introduce a topic and organize it so each idea builds on the one before.",
+  "kid_answer": "",
+  "answer": "A building structure",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Order ideas so each one needs the one before it. For a process, follow the real order: you can't filter water before the big things are screened out.",
+ "end": "Each part stands on the last!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an essay plan.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "essay",
+         "at": "full",
+         "hook": "Where does tap water come from?",
+         "thesis": "City water is cleaned in steps, each building on the last.",
+         "points": [
+          "?",
+          "?",
+          "?"
+         ],
+         "close": "?"
+        }
+       ]
+      },
+      "An essay plan about how city water gets clean."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Could you explain filtering before screening out big things?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Filter first?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Big things would clog the filter.",
+      "reply": {
+       "yes": [
+        "Order matters.",
+        "Big things would clog the filters. Screening comes first."
+       ],
+       "no": "Right! Order matters."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "First: screen out big things like sticks and leaves.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "p",
+         "slot": "p0",
+         "value": "screen out big things",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Next: let the dirt clump and settle.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "p",
+         "slot": "p1",
+         "value": "settle out the dirt",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Last: filter and disinfect. Each step needs the one before.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "p",
+         "slot": "p2",
+         "value": "filter and disinfect",
+         "when": 0.4
+        },
+        {
+         "op": "link",
+         "id": "p",
+         "when": 0.7
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Does each section depend on the last?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Depends on the last?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Could you filter before settling?",
+      "not_yet": "Not quite yet. Filters work only after the dirt settles. Each step needs the last.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "p",
+        "slot": "close",
+        "value": "Clean water needs every step."
+       }
+      ],
+      "after": "Yes!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Order ideas so each one needs the one before it. For a process, follow the real order: you can't filter water before the big things are screened out!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "essay",
+       "at": "full",
+       "hook": "Where does tap water come from?",
+       "thesis": "City water is cleaned in steps, each building on the last.",
+       "points": [
+        "?",
+        "?",
+        "?"
+       ],
+       "close": "?"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What order builds best?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Best order",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "screen, settle, filter",
+        "hear": "screen, settle, filter"
+       },
+       {
+        "id": "no",
+        "t": "filter, screen, settle",
+        "hear": "filter, screen, settle"
+       }
+      ],
+      "right": "ok",
+      "hint": "What must happen first?",
+      "not_yet": "Not quite yet. Filtering first would clog. Screen, settle, then filter.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "p0",
+        "value": "screen out big things"
+       },
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "p1",
+        "value": "settle out the dirt"
+       },
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "p2",
+        "value": "filter and disinfect"
+       }
+      ],
+      "after": [
+       {
+        "t": "Each part stands on the last!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Screen, settle, filter."
+    }
+   ]
+  }
+ ]
+}

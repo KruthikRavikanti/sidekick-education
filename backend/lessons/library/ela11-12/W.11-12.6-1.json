@@ -1,0 +1,348 @@
+{
+ "id": "w1112-6-1",
+ "tag": "WRITING · SHARED DOCUMENTS",
+ "title": "Answer the comment in the writing",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.11-12.6-1",
+  "name": "Use technology to produce, publish and update writing in response to feedback",
+  "slip": "Ignores comments"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Update the doc",
+  "problem": "Update a shared document in response to feedback.",
+  "kid_answer": "",
+  "answer": "An updated document",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A comment is a reader telling you what they need. Make the change in the document, reply to say what you did, then resolve it.",
+ "end": "Answer the comment in the writing!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a shared document.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "sharedoc",
+         "at": "full",
+         "title": "Finance Class Proposal",
+         "lines": [
+          "Many graduates sign a lease within a few years.",
+          "A semester of finance can replace an elective."
+         ],
+         "big": true,
+         "comment": {
+          "who": "Ms. Rivera",
+          "t": "Can you add a source for the first line?",
+          "line": 0
+         }
+        }
+       ]
+      },
+      "A shared document with a comment."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should you delete a comment without changing anything?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Just delete it?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "The reader asked for something.",
+      "reply": {
+       "yes": [
+        "Answer it first.",
+        "Make the change, then resolve the comment."
+       ],
+       "no": "Right! Answer it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Ms. Rivera asks for a source on the first line.",
+       "do": []
+      },
+      {
+       "t": "Add it: according to our city's housing office.",
+       "do": [
+        {
+         "op": "edit",
+         "id": "p",
+         "i": 0,
+         "text": "Many graduates sign a lease within a few years (city housing office).",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Reply to say what changed, then resolve the comment.",
+       "do": [
+        {
+         "op": "reply",
+         "id": "p",
+         "text": "Added the source.",
+         "when": 0.4
+        },
+        {
+         "op": "resolve",
+         "id": "p",
+         "when": 0.7
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! A comment asks for a new source. What should you do?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Do this",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "add the source",
+        "hear": "add the source"
+       },
+       {
+        "id": "no",
+        "t": "delete the comment",
+        "hear": "delete the comment"
+       }
+      ],
+      "right": "ok",
+      "hint": "What did the reader need?",
+      "not_yet": "Not quite yet. Deleting hides the question. Add the source, then resolve it.",
+      "then": [],
+      "after": "Add it!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A comment is a reader telling you what they need. Make the change in the document, reply to say what you did, then resolve it!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "sharedoc",
+       "at": "full",
+       "title": "Finance Class Proposal",
+       "lines": [
+        "Many graduates sign a lease within a few years.",
+        "A semester of finance can replace an elective."
+       ],
+       "big": true,
+       "comment": {
+        "who": "Ms. Rivera",
+        "t": "Can you add a source for the first line?",
+        "line": 0
+       }
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What do you do with a comment?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "After the change",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "reply and resolve",
+        "hear": "reply and resolve"
+       },
+       {
+        "id": "no",
+        "t": "ignore it",
+        "hear": "ignore it"
+       }
+      ],
+      "right": "ok",
+      "hint": "How does the reader know it's done?",
+      "not_yet": "Not quite yet. Reply and resolve, so the reader knows you made the change.",
+      "then": [
+       {
+        "op": "edit",
+        "id": "f",
+        "i": 0,
+        "text": "Many graduates sign a lease within a few years (city housing office)."
+       },
+       {
+        "op": "reply",
+        "id": "f",
+        "text": "Added the source."
+       },
+       {
+        "op": "resolve",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Answer the comment in the writing!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Make the change, reply and resolve."
+    }
+   ]
+  }
+ ]
+}

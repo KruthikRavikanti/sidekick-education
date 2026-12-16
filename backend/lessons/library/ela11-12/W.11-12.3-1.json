@@ -1,0 +1,311 @@
+{
+ "id": "w1112-3-1",
+ "tag": "STORY · OPENING",
+ "title": "Start in trouble",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.11-12.3-1",
+  "name": "Engage the reader with a problem and establish point of view",
+  "slip": "Opens flat, with no problem"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Open with trouble",
+  "problem": "Open a narrative with a problem and a clear point of view.",
+  "kid_answer": "",
+  "answer": "An engaging opening",
+  "open": true
+ },
+ "facts": [
+  "10 − 1 = 9"
+ ],
+ "trick": "Drop the reader into the problem fast, and make it clear who is telling the story. Stakes plus a voice pull readers in.",
+ "end": "Start in trouble!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an opening.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "pointofview",
+         "at": "full",
+         "text": "Ten minutes before the finals, our robot's arm snapped off in my hands. Imani stared at me. We had one roll of tape."
+        }
+       ]
+      },
+      "The first lines of a story about a robot."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does this opening start with a problem?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A problem?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "What snapped?",
+      "reply": {
+       "no": [
+        "Look again.",
+        "The robot's arm snapped ten minutes before the finals."
+       ],
+       "yes": "Right! Trouble from line one."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The problem: the robot's arm snapped, ten minutes before the finals.",
+       "do": []
+      },
+      {
+       "t": "The point of view: our and my show someone inside the story telling it.",
+       "do": [
+        {
+         "op": "scan",
+         "id": "p",
+         "when": 0.4
+        },
+        {
+         "op": "verdict",
+         "id": "p",
+         "when": 0.7
+        }
+       ]
+      },
+      "One roll of tape raises the stakes. Readers want to know what happens."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Does this opening set the stakes?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Stakes?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "yes: finals, ten minutes",
+        "hear": "yes: finals, ten minutes"
+       },
+       {
+        "id": "no",
+        "t": "no stakes",
+        "hear": "no stakes"
+       }
+      ],
+      "right": "ok",
+      "hint": "What could they lose?",
+      "not_yet": "Not quite yet. The finals start in ten minutes and the robot is broken. Those are stakes.",
+      "then": [],
+      "after": "Yes!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Drop the reader into the problem fast, and make it clear who is telling the story. Stakes plus a voice pull readers in!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "pointofview",
+       "at": "full",
+       "text": "Ten minutes before the finals, our robot's arm snapped off in my hands. Imani stared at me. We had one roll of tape."
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What makes the opening strong?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Stronger opening",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "the arm snapped",
+        "hear": "the arm snapped"
+       },
+       {
+        "id": "no",
+        "t": "it was a nice day",
+        "hear": "it was a nice day"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one starts in trouble?",
+      "not_yet": "Not quite yet. A nice day has no problem. A snapped arm starts in trouble.",
+      "then": [
+       {
+        "op": "scan",
+        "id": "f"
+       },
+       {
+        "op": "verdict",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Start in trouble!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "It starts in trouble, with a clear voice."
+    }
+   ]
+  }
+ ]
+}

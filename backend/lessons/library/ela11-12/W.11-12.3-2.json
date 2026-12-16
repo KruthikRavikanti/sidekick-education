@@ -1,0 +1,332 @@
+{
+ "id": "w1112-3-2",
+ "tag": "STORY · TECHNIQUES",
+ "title": "Show it, slow it, think about it",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.11-12.3-2",
+  "name": "Use techniques like dialogue, pacing and reflection",
+  "slip": "Summarizes instead of showing"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Bring it to life",
+  "problem": "Use dialogue, pacing, reflection, or multiple plot lines.",
+  "kid_answer": "",
+  "answer": "Technique in use",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Dialogue lets readers hear the moment. Short lines speed it up, and reflection shows what it meant.",
+ "end": "Show it, slow it, think about it!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "revise",
+         "at": "full",
+         "before": "We fixed the robot and went on.",
+         "after": "\"Tape,\" Imani said. \"Now.\" My hands shook as I wrapped the arm."
+        }
+       ]
+      },
+      "A plain sentence and a livelier version."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does We fixed the robot let us hear the moment?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Hear it?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Who said what?",
+      "reply": {
+       "yes": [
+        "It's a summary.",
+        "It tells us what happened but doesn't let us hear it."
+       ],
+       "no": "Right! It summarizes."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Dialogue: Tape, Imani said. Now. We hear her.",
+       "do": [
+        {
+         "op": "show",
+         "id": "p",
+         "what": "after",
+         "when": 0.5
+        }
+       ]
+      },
+      "Short lines speed up the pace, like a heartbeat.",
+      {
+       "t": "Reflection adds what it meant: I learned we work best under pressure.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "I learned we work",
+          "best under pressure."
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Which line is reflection?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Reflection",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "we're best under pressure",
+        "hear": "we're best under pressure"
+       },
+       {
+        "id": "no",
+        "t": "we used tape",
+        "hear": "we used tape"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one shows what it meant?",
+      "not_yet": "Not quite yet. We used tape tells what happened. Reflection shows what it meant.",
+      "then": [],
+      "after": "That one!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Dialogue lets readers hear the moment. Short lines speed it up, and reflection shows what it meant!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "revise",
+       "at": "full",
+       "before": "We fixed the robot and went on.",
+       "after": "\"Tape,\" Imani said. \"Now.\" My hands shook as I wrapped the arm."
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which version is livelier?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Livelier",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "\"Tape,\" Imani said.",
+        "hear": "\"Tape,\" Imani said."
+       },
+       {
+        "id": "no",
+        "t": "We fixed it.",
+        "hear": "We fixed it."
+       }
+      ],
+      "right": "ok",
+      "hint": "Which lets us hear the moment?",
+      "not_yet": "Not quite yet. We fixed it summarizes. Dialogue lets us hear it.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "revise",
+        "at": "full",
+        "before": "We fixed the robot and went on.",
+        "after": "\"Tape,\" Imani said. \"Now.\" My hands shook as I wrapped the arm."
+       },
+       {
+        "op": "show",
+        "id": "f2",
+        "what": "after"
+       }
+      ],
+      "after": [
+       {
+        "t": "Show it, slow it, think about it!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "The one with dialogue. Show it, slow it, think about it."
+    }
+   ]
+  }
+ ]
+}

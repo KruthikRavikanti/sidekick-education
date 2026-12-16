@@ -1,0 +1,380 @@
+{
+ "id": "w1112-3-3",
+ "tag": "STORY · BUILDING TENSION",
+ "title": "Every step raises the stakes",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.11-12.3-3",
+  "name": "Sequence events to build toward a particular tone and outcome",
+  "slip": "Lines up events that don't build"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Build the tension",
+  "problem": "Sequence events to build toward a particular tone or outcome.",
+  "kid_answer": "",
+  "answer": "A deliberate build",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Order events so each one raises the stakes, then release them at the end. Every step should push toward the outcome.",
+ "end": "Every step raises the stakes!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a story plan.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "flow",
+         "at": "full",
+         "steps": [
+          "?",
+          "?",
+          "?",
+          "?",
+          "?"
+         ]
+        }
+       ]
+      },
+      "Five events for the robot story."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should the robot score before the arm snaps?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Score first?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Where is the tension?",
+      "reply": {
+       "yes": [
+        "That kills the tension.",
+        "If it scores first, nothing is at stake."
+       ],
+       "no": "Right! Trouble first."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The arm snaps, and we panic. Tension rises.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "p",
+         "slot": "f0",
+         "value": "arm snaps",
+         "when": 0.3
+        },
+        {
+         "op": "fill",
+         "id": "p",
+         "slot": "f1",
+         "value": "we panic",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "A tape fix, but the robot wobbles. Will it hold?",
+       "do": [
+        {
+         "op": "fill",
+         "id": "p",
+         "slot": "f2",
+         "value": "tape fix",
+         "when": 0.3
+        },
+        {
+         "op": "fill",
+         "id": "p",
+         "slot": "f3",
+         "value": "robot wobbles",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "It scores. The tension breaks.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "p",
+         "slot": "f4",
+         "value": "it scores",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Do these events build toward something?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Build?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Does each step raise the stakes?",
+      "not_yet": "Not quite yet. Each step makes us more nervous, until it scores. They build.",
+      "then": [
+       {
+        "op": "color",
+        "id": "p",
+        "i": 4,
+        "style": "sun"
+       }
+      ],
+      "after": "Yes!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Order events so each one raises the stakes, then release them at the end. Every step should push toward the outcome!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "flow",
+       "at": "full",
+       "steps": [
+        "?",
+        "?",
+        "?",
+        "?",
+        "?"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How should the events build?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Best last event",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "it scores",
+        "hear": "it scores"
+       },
+       {
+        "id": "no",
+        "t": "we pack the tape",
+        "hear": "we pack the tape"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one releases the tension?",
+      "not_yet": "Not quite yet. Packing tape is flat. It scores releases the tension.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "f0",
+        "value": "arm snaps"
+       },
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "f1",
+        "value": "we panic"
+       },
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "f2",
+        "value": "tape fix"
+       },
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "f3",
+        "value": "robot wobbles"
+       },
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "f4",
+        "value": "it scores"
+       }
+      ],
+      "after": [
+       {
+        "t": "Every step raises the stakes!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Each step raises the stakes."
+    }
+   ]
+  }
+ ]
+}

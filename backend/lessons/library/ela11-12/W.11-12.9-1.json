@@ -1,0 +1,360 @@
+{
+ "id": "w1112-9-1",
+ "tag": "WRITING · LITERARY ANALYSIS",
+ "title": "Claim, proof, then the why",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.11-12.9-1",
+  "name": "Draw evidence from texts to support analysis",
+  "slip": "States a claim with no support"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Build the analysis",
+  "problem": "Write an analysis of \"The Last Shift\" with a claim, evidence, and reasoning.",
+  "kid_answer": "",
+  "answer": "All three",
+  "open": true
+ },
+ "facts": [],
+ "trick": "An analysis needs three parts: a claim, evidence from the text, and reasoning that explains how the evidence proves the claim.",
+ "end": "Claim, proof, then the why!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are three sentences.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "paragraph",
+         "at": "full",
+         "layers": [
+          "Claim",
+          "Evidence",
+          "Reasoning"
+         ],
+         "cards": [
+          "Mr. Okafor can't let go.",
+          "He polishes a watch on his last day.",
+          "Fixing something as you leave shows you still care."
+         ]
+        }
+       ]
+      },
+      "Three sentences for an analysis of The Last Shift."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is a claim alone an analysis?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Claim alone?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "How would a reader know it's true?",
+      "reply": {
+       "yes": [
+        "It needs support.",
+        "Add evidence and explain how it proves the claim."
+       ],
+       "no": "Right! It needs support."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Claim: Mr. Okafor can't let go.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "p",
+         "card": "Mr. Okafor can't let go.",
+         "bin": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Evidence: he polishes a watch on his last day.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "p",
+         "card": "He polishes a watch on his last day.",
+         "bin": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Reasoning: fixing something as you leave shows you still care.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "p",
+         "card": "Fixing something as you leave shows you still care.",
+         "bin": 2,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Which part explains how the evidence proves the claim?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "That part",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "reasoning",
+        "hear": "reasoning"
+       },
+       {
+        "id": "no",
+        "t": "evidence",
+        "hear": "evidence"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which part says why?",
+      "not_yet": "Not quite yet. Evidence is the line from the story. Reasoning explains why it proves the claim.",
+      "then": [
+       {
+        "op": "color",
+        "id": "p",
+        "bin": 2,
+        "style": "ring"
+       }
+      ],
+      "after": "Reasoning!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "An analysis needs three parts: a claim, evidence from the text, and reasoning that explains how the evidence proves the claim!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "paragraph",
+       "at": "full",
+       "layers": [
+        "Claim",
+        "Evidence",
+        "Reasoning"
+       ],
+       "cards": [
+        "Mr. Okafor can't let go.",
+        "He polishes a watch on his last day.",
+        "Fixing something as you leave shows you still care."
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does an analysis need?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A full analysis has",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "claim, evidence, reasoning",
+        "hear": "claim, evidence, reasoning"
+       },
+       {
+        "id": "no",
+        "t": "just a claim",
+        "hear": "just a claim"
+       }
+      ],
+      "right": "ok",
+      "hint": "What else does a claim need?",
+      "not_yet": "Not quite yet. A claim needs evidence and reasoning too.",
+      "then": [
+       {
+        "op": "drop",
+        "id": "f",
+        "card": "Mr. Okafor can't let go.",
+        "bin": 0
+       },
+       {
+        "op": "drop",
+        "id": "f",
+        "card": "He polishes a watch on his last day.",
+        "bin": 1
+       },
+       {
+        "op": "drop",
+        "id": "f",
+        "card": "Fixing something as you leave shows you still care.",
+        "bin": 2
+       }
+      ],
+      "after": [
+       {
+        "t": "Claim, proof, then the why!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Claim, evidence and reasoning."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,346 @@
+{
+ "id": "w1112-2-4",
+ "tag": "EXPLAINING · SO WHAT?",
+ "title": "End with what it means",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.11-12.2-4",
+  "name": "Provide a conclusion that articulates implications",
+  "slip": "Only restates"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "So what?",
+  "problem": "Write a conclusion that explains the implications.",
+  "kid_answer": "",
+  "answer": "Implications stated",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A strong ending answers so what? Say what the topic means for the reader or the future, not just what was said.",
+ "end": "End with what it means!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two endings.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "endings",
+         "at": "full",
+         "kinds": [
+          "restate",
+          "final thought"
+         ],
+         "cards": [
+          "Water gets cleaned in steps.",
+          "Protecting rivers makes every step cheaper."
+         ]
+        },
+        {
+         "op": "tips",
+         "id": "p"
+        }
+       ]
+      },
+      "Two ways to end an essay about clean water."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is restating the main idea enough for a strong ending?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Enough?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Answer: so what?",
+      "reply": {
+       "yes": [
+        "Go one step further.",
+        "Say what it means for the reader or the future."
+       ],
+       "no": "Right! Say what it means."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Water gets cleaned in steps: that only restates.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "p",
+         "card": "Water gets cleaned in steps.",
+         "bin": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Protecting rivers makes every step cheaper: that's an implication.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "p",
+         "card": "Protecting rivers makes every step cheaper.",
+         "bin": 1,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Which ending explains an implication?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Implication",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "protect rivers, save money",
+        "hear": "protect rivers, save money"
+       },
+       {
+        "id": "no",
+        "t": "water gets cleaned",
+        "hear": "water gets cleaned"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one says what it means?",
+      "not_yet": "Not quite yet. Water gets cleaned only restates. Protecting rivers says what it means.",
+      "then": [
+       {
+        "op": "color",
+        "id": "p",
+        "bin": 1,
+        "style": "sun"
+       }
+      ],
+      "after": "That one!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A strong ending answers so what? Say what the topic means for the reader or the future, not just what was said!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "endings",
+       "at": "full",
+       "kinds": [
+        "restate",
+        "final thought"
+       ],
+       "cards": [
+        "Water gets cleaned in steps.",
+        "Protecting rivers makes every step cheaper."
+       ]
+      },
+      {
+       "op": "tips",
+       "id": "f"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Is restating enough?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Is restating enough?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no, add what it means",
+        "hear": "no, add what it means"
+       },
+       {
+        "id": "no",
+        "t": "yes, it's enough",
+        "hear": "yes, it's enough"
+       }
+      ],
+      "right": "ok",
+      "hint": "What does so what ask?",
+      "not_yet": "Not quite yet. Restating repeats. Add what it means.",
+      "then": [
+       {
+        "op": "drop",
+        "id": "f",
+        "card": "Water gets cleaned in steps.",
+        "bin": 0
+       },
+       {
+        "op": "drop",
+        "id": "f",
+        "card": "Protecting rivers makes every step cheaper.",
+        "bin": 1
+       }
+      ],
+      "after": [
+       {
+        "t": "End with what it means!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "No. End with what it means."
+    }
+   ]
+  }
+ ]
+}

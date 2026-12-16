@@ -1,0 +1,377 @@
+{
+ "id": "w1112-4-1",
+ "tag": "WRITING · FIT THE TASK",
+ "title": "Who reads it shapes how it sounds",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.11-12.4-1",
+  "name": "Produce writing suited to task, purpose and audience",
+  "slip": "Writes everything the same way"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Same style?",
+  "problem": "A scholarship essay and a lab report: same style?",
+  "kid_answer": "",
+  "answer": "No",
+  "open": true
+ },
+ "facts": [
+  "50 + 50 = 100"
+ ],
+ "trick": "Match the writing to its job. A scholarship essay is personal and shows who you are; a lab report is exact and impersonal.",
+ "end": "Who reads it shapes how it sounds!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are parts to sort.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "tchart",
+         "at": "full",
+         "boxes": [
+          "Scholarship essay",
+          "Lab report"
+         ],
+         "cards": [
+          "a personal story",
+          "measured results",
+          "why it matters to me",
+          "the steps of the method"
+         ]
+        }
+       ]
+      },
+      "Parts that belong in each kind of writing."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should a lab report sound like a scholarship essay?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same sound?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Who reads each one?",
+      "reply": {
+       "yes": [
+        "Different readers.",
+        "A judge wants to know you; a scientist wants exact results."
+       ],
+       "no": "Right! Different readers."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "A personal story fits the scholarship essay.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "p",
+         "card": "a personal story",
+         "bin": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Measured results fit the lab report.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "p",
+         "card": "measured results",
+         "bin": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Why it matters to me: scholarship. The steps of the method: lab report.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "p",
+         "card": "why it matters to me",
+         "bin": 0,
+         "when": 0.3
+        },
+        {
+         "op": "drop",
+         "id": "p",
+         "card": "the steps of the method",
+         "bin": 1,
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "for a lab report:"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which sentence fits a lab report?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Lab report",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "Water boiled at 100 °C.",
+        "hear": "Water boiled at 100 °C."
+       },
+       {
+        "id": "no",
+        "t": "I was so excited!",
+        "hear": "I was so excited!"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one is exact and impersonal?",
+      "not_yet": "Not quite yet. Excitement belongs in a personal essay. A lab report gives exact results.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "Water boiled at 100 °C."
+       }
+      ],
+      "after": "That one!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Match the writing to its job. A scholarship essay is personal and shows who you are; a lab report is exact and impersonal!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "tchart",
+       "at": "full",
+       "boxes": [
+        "Scholarship essay",
+        "Lab report"
+       ],
+       "cards": [
+        "a personal story",
+        "measured results",
+        "why it matters to me",
+        "the steps of the method"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Should they sound the same?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same style?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no, match the reader",
+        "hear": "no, match the reader"
+       },
+       {
+        "id": "no",
+        "t": "yes, always",
+        "hear": "yes, always"
+       }
+      ],
+      "right": "ok",
+      "hint": "Who reads each one?",
+      "not_yet": "Not quite yet. Different readers want different things. Match the style to the task.",
+      "then": [
+       {
+        "op": "drop",
+        "id": "f",
+        "card": "a personal story",
+        "bin": 0
+       },
+       {
+        "op": "drop",
+        "id": "f",
+        "card": "measured results",
+        "bin": 1
+       }
+      ],
+      "after": [
+       {
+        "t": "Who reads it shapes how it sounds!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "No. Who reads it shapes how it sounds."
+    }
+   ]
+  }
+ ]
+}
