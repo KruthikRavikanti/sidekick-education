@@ -1,0 +1,543 @@
+{
+ "id": "alg1-id6-3",
+ "tag": "STATISTICS · CHOOSE A FIT",
+ "title": "Match the shape",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "S-ID.B.6-3",
+  "name": "Fit a linear function to linear-looking data",
+  "slip": "Forces a line through curved data"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Line or curve?",
+  "problem": "A scatter plot curves upward like a bowl. Should you fit a line? Points fall roughly along a straight band. Fit a line?",
+  "kid_answer": "",
+  "answer": "No, use a curve such as a quadratic; yes",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Look at the shape before you fit. A bowl needs a curve, like a quadratic. A straight band gets a line.",
+ "end": "Match the shape!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's some data.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "coordgrid",
+         "at": "full",
+         "big": true,
+         "xmin": 0,
+         "xmax": 10,
+         "ymin": 0,
+         "ymax": 12,
+         "ystep": 2
+        },
+        {
+         "op": "point",
+         "id": "p",
+         "x": 0,
+         "y": 10.8,
+         "color": "sun"
+        },
+        {
+         "op": "point",
+         "id": "p",
+         "x": 1,
+         "y": 7.6,
+         "color": "sun"
+        },
+        {
+         "op": "point",
+         "id": "p",
+         "x": 2,
+         "y": 4.4,
+         "color": "sun"
+        },
+        {
+         "op": "point",
+         "id": "p",
+         "x": 3,
+         "y": 2.8,
+         "color": "sun"
+        },
+        {
+         "op": "point",
+         "id": "p",
+         "x": 4,
+         "y": 1.2,
+         "color": "sun"
+        },
+        {
+         "op": "point",
+         "id": "p",
+         "x": 5,
+         "y": 1.2,
+         "color": "sun"
+        },
+        {
+         "op": "point",
+         "id": "p",
+         "x": 6,
+         "y": 1.6,
+         "color": "sun"
+        },
+        {
+         "op": "point",
+         "id": "p",
+         "x": 7,
+         "y": 2.4,
+         "color": "sun"
+        },
+        {
+         "op": "point",
+         "id": "p",
+         "x": 8,
+         "y": 4.8,
+         "color": "sun"
+        },
+        {
+         "op": "point",
+         "id": "p",
+         "x": 9,
+         "y": 7.2,
+         "color": "sun"
+        },
+        {
+         "op": "point",
+         "id": "p",
+         "x": 10,
+         "y": 11,
+         "color": "sun"
+        }
+       ]
+      },
+      "Points shaped like a bowl."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should a straight line go through data shaped like a bowl?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A line?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Can a straight line bend?",
+      "reply": {
+       "yes": [
+        "Not here.",
+        "A straight line can't bend, so it misses a bowl."
+       ],
+       "no": "Right! It needs to bend."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "These points go down, then up, like a bowl.",
+      {
+       "t": "A straight line misses the ends and the middle.",
+       "do": [
+        {
+         "op": "line",
+         "id": "p",
+         "through": [
+          [
+           0,
+           5
+          ],
+          [
+           10,
+           5
+          ]
+         ],
+         "color": "orange",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "A curve, like a quadratic, follows the points.",
+       "do": [
+        {
+         "op": "graph",
+         "id": "p",
+         "rule": "0.4*(x-5)^2+1",
+         "color": "lime",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "scatter",
+       "at": "full",
+       "points": [
+        [
+         1,
+         2
+        ],
+        [
+         2,
+         2
+        ],
+        [
+         3,
+         1
+        ],
+        [
+         4,
+         4
+        ],
+        [
+         5,
+         5
+        ],
+        [
+         6,
+         7
+        ],
+        [
+         7,
+         5
+        ],
+        [
+         8,
+         7
+        ],
+        [
+         9,
+         7
+        ],
+        [
+         10,
+         10
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! These points fall along a straight band. Fit a line?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Fit a line?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Do the points bend?",
+      "not_yet": "Not quite yet. The points rise in a straight band, so a line fits well.",
+      "then": [
+       {
+        "op": "trend",
+        "id": "y"
+       }
+      ],
+      "after": "Yes! A line fits."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Look at the shape before you fit. A bowl needs a curve, like a quadratic. A straight band gets a line!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "coordgrid",
+       "at": "full",
+       "big": true,
+       "xmin": 0,
+       "xmax": 10,
+       "ymin": 0,
+       "ymax": 12,
+       "ystep": 2
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "x": 0,
+       "y": 10.8,
+       "color": "sun"
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "x": 1,
+       "y": 7.6,
+       "color": "sun"
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "x": 2,
+       "y": 4.4,
+       "color": "sun"
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "x": 3,
+       "y": 2.8,
+       "color": "sun"
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "x": 4,
+       "y": 1.2,
+       "color": "sun"
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "x": 5,
+       "y": 1.2,
+       "color": "sun"
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "x": 6,
+       "y": 1.6,
+       "color": "sun"
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "x": 7,
+       "y": 2.4,
+       "color": "sun"
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "x": 8,
+       "y": 4.8,
+       "color": "sun"
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "x": 9,
+       "y": 7.2,
+       "color": "sun"
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "x": 10,
+       "y": 11,
+       "color": "sun"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What should you fit to bowl-shaped data?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Bowl shape",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "fit a curve",
+        "hear": "fit a curve"
+       },
+       {
+        "id": "no",
+        "t": "fit a line",
+        "hear": "fit a line"
+       }
+      ],
+      "right": "ok",
+      "hint": "Can a line follow a bowl?",
+      "not_yet": "Not quite yet. A line can't bend to follow a bowl. Fit a curve, like a quadratic.",
+      "then": [
+       {
+        "op": "graph",
+        "id": "f",
+        "rule": "0.4*(x-5)^2+1",
+        "color": "lime"
+       }
+      ],
+      "after": [
+       {
+        "t": "Match the shape!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "A curve. Match the shape."
+    }
+   ]
+  }
+ ]
+}

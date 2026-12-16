@@ -1,0 +1,335 @@
+{
+ "id": "alg1-id2-1",
+ "tag": "STATISTICS · CENTER AND SPREAD",
+ "title": "Skewed data? Use the median",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "S-ID.A.2-1",
+  "name": "Use statistics suited to the shape (median/IQR vs mean/SD)",
+  "slip": "Uses the mean for skewed data"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Pick the center",
+  "problem": "Data set: 20, 22, 23, 25, 90. Which describes the center better: mean or median? Which spread measure goes with the median?",
+  "kid_answer": "",
+  "answer": "Median; IQR",
+  "open": true
+ },
+ "facts": [
+  "20 + 22 + 23 + 25 + 90 = 180",
+  "180 ÷ 5 = 36"
+ ],
+ "trick": "One extreme value drags the mean toward it. The median only cares about the middle, so use it for skewed data.",
+ "end": "Skewed data? Use the median!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's some data.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "datacards",
+         "at": "full",
+         "data": [
+          20,
+          22,
+          23,
+          25,
+          90
+         ]
+        }
+       ]
+      },
+      "Five values, one far away."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does the mean, 36, sit near most of the data?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Near most?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "How many values are below 36?",
+      "reply": {
+       "yes": [
+        "Look again!",
+        "Four of the five values are 25 or less. The 90 pulls the mean up."
+       ],
+       "no": "Right! The 90 pulls it up."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Put them in order. The middle one is 23.",
+       "do": [
+        {
+         "op": "sort",
+         "id": "p",
+         "when": 0.3
+        },
+        {
+         "op": "median",
+         "id": "p",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "The mean is 180 divided by 5: 36.",
+       "do": [
+        {
+         "op": "mean",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      "36 is bigger than four of the five values. The 90 dragged it up.",
+      "The median, 23, sits right with most of the data."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Which spread measure goes with the median?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Goes with median",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "IQR",
+        "hear": "IQR"
+       },
+       {
+        "id": "no",
+        "t": "standard deviation",
+        "hear": "standard deviation"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which spread uses the middle half?",
+      "not_yet": "Not quite yet. Standard deviation is built from the mean. The IQR uses quartiles, like the median does.",
+      "then": [],
+      "after": "IQR!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "One extreme value drags the mean toward it. The median only cares about the middle, so use it for skewed data!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "datacards",
+       "at": "full",
+       "data": [
+        20,
+        22,
+        23,
+        25,
+        90
+       ]
+      },
+      {
+       "op": "sort",
+       "id": "f"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which describes the center better?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Center",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "median",
+        "hear": "median"
+       },
+       {
+        "id": "no",
+        "t": "mean",
+        "hear": "mean"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one ignores the 90's pull?",
+      "not_yet": "Not quite yet. The 90 drags the mean up to 36. The median, 23, shows a typical value.",
+      "then": [
+       {
+        "op": "median",
+        "id": "f"
+       },
+       {
+        "op": "mean",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Skewed data? Use the median!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "The median. Skewed data? Use the median."
+    }
+   ]
+  }
+ ]
+}

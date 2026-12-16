@@ -1,0 +1,539 @@
+{
+ "id": "alg1-id6-2",
+ "tag": "STATISTICS · RESIDUALS",
+ "title": "No pattern is good news",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "S-ID.B.6-2",
+  "name": "Assess fit with residuals",
+  "slip": "Thinks a U-shaped pattern means a good fit"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Check the leftovers",
+  "problem": "A residual plot shows a clear U-shaped pattern. Is the linear model a good fit? Residuals scattered randomly around 0 mean what?",
+  "kid_answer": "",
+  "answer": "No; the model fits well",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A good model leaves residuals scattered randomly above and below 0. A pattern, like a U, means the model missed a curve.",
+ "end": "No pattern is good news!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a residual plot.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "coordgrid",
+         "at": "full",
+         "big": true,
+         "xmin": 0,
+         "xmax": 9,
+         "ymin": -3,
+         "ymax": 3,
+         "ylabel": "residual"
+        },
+        {
+         "op": "line",
+         "id": "p",
+         "through": [
+          [
+           0,
+           0
+          ],
+          [
+           9,
+           0
+          ]
+         ],
+         "dashed": true,
+         "color": "orange"
+        }
+       ]
+      },
+      "A residual plot."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does a U-shaped residual plot mean the line fits well?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Fits well?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "A pattern means something was missed.",
+      "reply": {
+       "yes": [
+        "Not here.",
+        "A pattern in the residuals means the line keeps missing the same way."
+       ],
+       "no": "Right! A pattern is a warning."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "A residual is the actual value minus the predicted one.",
+      {
+       "t": "Here the residuals make a U: high, then low, then high again.",
+       "do": [
+        {
+         "op": "point",
+         "id": "p",
+         "x": 1,
+         "y": 2,
+         "color": "sun",
+         "when": 0.2
+        },
+        {
+         "op": "point",
+         "id": "p",
+         "x": 2,
+         "y": 0.5,
+         "color": "sun",
+         "when": 0.28
+        },
+        {
+         "op": "point",
+         "id": "p",
+         "x": 3,
+         "y": -0.5,
+         "color": "sun",
+         "when": 0.36
+        },
+        {
+         "op": "point",
+         "id": "p",
+         "x": 4,
+         "y": -1,
+         "color": "sun",
+         "when": 0.44
+        },
+        {
+         "op": "point",
+         "id": "p",
+         "x": 5,
+         "y": -1,
+         "color": "sun",
+         "when": 0.52
+        },
+        {
+         "op": "point",
+         "id": "p",
+         "x": 6,
+         "y": -0.5,
+         "color": "sun",
+         "when": 0.6000000000000001
+        },
+        {
+         "op": "point",
+         "id": "p",
+         "x": 7,
+         "y": 0.5,
+         "color": "sun",
+         "when": 0.6799999999999999
+        },
+        {
+         "op": "point",
+         "id": "p",
+         "x": 8,
+         "y": 2,
+         "color": "sun",
+         "when": 0.76
+        }
+       ]
+      },
+      "The line misses in a pattern. The data curve, so a curve would fit better."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "coordgrid",
+       "at": "full",
+       "big": true,
+       "xmin": 0,
+       "xmax": 9,
+       "ymin": -3,
+       "ymax": 3,
+       "ylabel": "residual"
+      },
+      {
+       "op": "line",
+       "id": "y",
+       "through": [
+        [
+         0,
+         0
+        ],
+        [
+         9,
+         0
+        ]
+       ],
+       "dashed": true,
+       "color": "orange"
+      },
+      {
+       "op": "point",
+       "id": "y",
+       "x": 1,
+       "y": 0.5,
+       "color": "lime"
+      },
+      {
+       "op": "point",
+       "id": "y",
+       "x": 2,
+       "y": -1,
+       "color": "lime"
+      },
+      {
+       "op": "point",
+       "id": "y",
+       "x": 3,
+       "y": 1,
+       "color": "lime"
+      },
+      {
+       "op": "point",
+       "id": "y",
+       "x": 4,
+       "y": -0.5,
+       "color": "lime"
+      },
+      {
+       "op": "point",
+       "id": "y",
+       "x": 5,
+       "y": 0.8,
+       "color": "lime"
+      },
+      {
+       "op": "point",
+       "id": "y",
+       "x": 6,
+       "y": -1.2,
+       "color": "lime"
+      },
+      {
+       "op": "point",
+       "id": "y",
+       "x": 7,
+       "y": 0.3,
+       "color": "lime"
+      },
+      {
+       "op": "point",
+       "id": "y",
+       "x": 8,
+       "y": -0.6,
+       "color": "lime"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! These residuals are scattered randomly around 0. What does that mean?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Random scatter",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "good fit",
+        "hear": "good fit"
+       },
+       {
+        "id": "no",
+        "t": "bad fit",
+        "hear": "bad fit"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is there any pattern?",
+      "not_yet": "Not quite yet. No pattern means the model isn't missing anything in a steady way. That's a good fit.",
+      "then": [],
+      "after": "A good fit!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A good model leaves residuals scattered randomly above and below 0. A pattern, like a U, means the model missed a curve!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "coordgrid",
+       "at": "full",
+       "big": true,
+       "xmin": 0,
+       "xmax": 9,
+       "ymin": -3,
+       "ymax": 3,
+       "ylabel": "residual"
+      },
+      {
+       "op": "line",
+       "id": "f",
+       "through": [
+        [
+         0,
+         0
+        ],
+        [
+         9,
+         0
+        ]
+       ],
+       "dashed": true,
+       "color": "orange"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Is the linear model a good fit when residuals make a U?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "U shape",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "not a good fit",
+        "hear": "not a good fit"
+       },
+       {
+        "id": "no",
+        "t": "a good fit",
+        "hear": "a good fit"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is there a pattern?",
+      "not_yet": "Not quite yet. The U shows the line missing in a pattern. A curve would fit better.",
+      "then": [
+       {
+        "op": "point",
+        "id": "f",
+        "x": 1,
+        "y": 2,
+        "color": "sun"
+       },
+       {
+        "op": "point",
+        "id": "f",
+        "x": 2,
+        "y": 0.5,
+        "color": "sun"
+       },
+       {
+        "op": "point",
+        "id": "f",
+        "x": 3,
+        "y": -0.5,
+        "color": "sun"
+       },
+       {
+        "op": "point",
+        "id": "f",
+        "x": 4,
+        "y": -1,
+        "color": "sun"
+       },
+       {
+        "op": "point",
+        "id": "f",
+        "x": 5,
+        "y": -1,
+        "color": "sun"
+       },
+       {
+        "op": "point",
+        "id": "f",
+        "x": 6,
+        "y": -0.5,
+        "color": "sun"
+       },
+       {
+        "op": "point",
+        "id": "f",
+        "x": 7,
+        "y": 0.5,
+        "color": "sun"
+       },
+       {
+        "op": "point",
+        "id": "f",
+        "x": 8,
+        "y": 2,
+        "color": "sun"
+       }
+      ],
+      "after": [
+       {
+        "t": "No pattern is good news!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "No. No pattern is good news."
+    }
+   ]
+  }
+ ]
+}

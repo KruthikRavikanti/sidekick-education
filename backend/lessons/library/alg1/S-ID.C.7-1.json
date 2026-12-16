@@ -1,0 +1,384 @@
+{
+ "id": "alg1-id7-1",
+ "tag": "STATISTICS · READING A MODEL",
+ "title": "Check that x = 0 makes sense",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "S-ID.C.7-1",
+  "name": "Interpret slope and intercept in context",
+  "slip": "Trusts the intercept even when x = 0 is outside the data"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Weight and age",
+  "problem": "Model: weight = 5(age) + 20 for children aged 2 to 10. What does 5 mean? Does the intercept 20 have meaning? Model: cost = 0.5(miles) + 3. What does 3 mean?",
+  "kid_answer": "",
+  "answer": "About 5 pounds gained per year; 20 would be the weight at age 0, outside the data, so use caution; a 3 dollar starting fee",
+  "open": true
+ },
+ "facts": [
+  "50 − 40 = 10",
+  "6 − 4 = 2",
+  "10 ÷ 2 = 5",
+  "5 × 4 + 20 = 40",
+  "5 × 6 + 20 = 50",
+  "0.5 × 0 = 0"
+ ],
+ "trick": "Slope is the change in y for each 1 of x. The intercept is y when x is 0. It only means something if x = 0 fits the data.",
+ "end": "Check that x = 0 makes sense!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a model.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "coordgrid",
+         "at": "full",
+         "big": true,
+         "xmin": 0,
+         "xmax": 10,
+         "ymin": 0,
+         "ymax": 80,
+         "ystep": 10,
+         "xlabel": "age",
+         "ylabel": "pounds"
+        },
+        {
+         "op": "graph",
+         "id": "p",
+         "rule": "5x+20+0*sqrt((x-2)*(10-x))",
+         "color": "sun"
+        }
+       ]
+      },
+      "weight = 5(age) + 20, for ages 2 to 10."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does this model tell us the weight of a newborn baby?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Newborn weight?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Which ages were measured?",
+      "reply": {
+       "yes": [
+        "Careful!",
+        "The data only go from age 2 to 10. Age 0 is outside them."
+       ],
+       "no": "Right! Age 0 is outside the data."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "5 is the slope: 10 pounds over 2 years, about 5 pounds a year.",
+       "do": [
+        {
+         "op": "rise",
+         "id": "p",
+         "from": [
+          4,
+          40
+         ],
+         "to": [
+          6,
+          50
+         ],
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "20 is the intercept: the weight at age 0.",
+       "do": [
+        {
+         "op": "graph",
+         "id": "p",
+         "rule": "5x+20+0*sqrt(x*(2-x))",
+         "color": "orange",
+         "when": 0.4
+        },
+        {
+         "op": "point",
+         "id": "p",
+         "x": 0,
+         "y": 20,
+         "label": "age 0?",
+         "color": "orange",
+         "when": 0.7
+        }
+       ]
+      },
+      "But the data start at age 2. Age 0 is outside them, so use caution."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "exprparts",
+       "at": "full",
+       "expr": "0.5m + 3"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! cost equals 0.5 times miles, plus 3. What does the 3 mean?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "3 means",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "starting fee",
+        "hear": "starting fee"
+       },
+       {
+        "id": "no",
+        "t": "cost per mile",
+        "hear": "cost per mile"
+       }
+      ],
+      "right": "ok",
+      "hint": "What does a ride cost at 0 miles?",
+      "not_yet": "Not quite yet. 0.5 is the cost per mile. The 3 is charged even at 0 miles: a starting fee.",
+      "then": [
+       {
+        "op": "name",
+        "id": "y",
+        "kind": "constant"
+       }
+      ],
+      "after": "A $3 starting fee!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Slope is the change in y for each 1 of x. The intercept is y when x is 0. It only means something if x = 0 fits the data!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "coordgrid",
+       "at": "full",
+       "big": true,
+       "xmin": 0,
+       "xmax": 10,
+       "ymin": 0,
+       "ymax": 80,
+       "ystep": 10,
+       "xlabel": "age",
+       "ylabel": "pounds"
+      },
+      {
+       "op": "graph",
+       "id": "f",
+       "rule": "5x+20+0*sqrt((x-2)*(10-x))",
+       "color": "sun"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does the 5 mean?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The 5 means",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "about 5 lb a year",
+        "hear": "about 5 lb a year"
+       },
+       {
+        "id": "no",
+        "t": "weight at age 0",
+        "hear": "weight at age 0"
+       }
+      ],
+      "right": "ok",
+      "hint": "What changes for each year of age?",
+      "not_yet": "Not quite yet. The weight at age 0 would be the intercept. The 5 is the slope: about 5 pounds a year.",
+      "then": [
+       {
+        "op": "rise",
+        "id": "f",
+        "from": [
+         4,
+         40
+        ],
+        "to": [
+         6,
+         50
+        ]
+       }
+      ],
+      "after": [
+       {
+        "t": "Check that x = 0 makes sense!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "About 5 pounds a year. Check that x = 0 makes sense."
+    }
+   ]
+  }
+ ]
+}

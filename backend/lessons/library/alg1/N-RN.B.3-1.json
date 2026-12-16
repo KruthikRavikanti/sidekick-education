@@ -1,0 +1,334 @@
+{
+ "id": "alg1-rn3-1",
+ "tag": "NUMBER SYSTEM · RATIONAL SUMS",
+ "title": "Letters prove it for all",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "N-RN.B.3-1",
+  "name": "Explain why rational + rational is rational",
+  "slip": "Gives one example and calls it proof"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Always rational?",
+  "problem": "Explain why the sum of two fractions is always rational. Is 2/3 + 5/7 rational?",
+  "kid_answer": "",
+  "answer": "a/b + c/d = (ad + bc)/bd, a ratio of integers; yes",
+  "open": true
+ },
+ "facts": [
+  "2 × 7 = 14",
+  "5 × 3 = 15",
+  "14 + 15 = 29",
+  "3 × 7 = 21"
+ ],
+ "trick": "One example isn't a proof. Use letters for any two fractions and add them. The answer is still an integer over an integer.",
+ "end": "Letters prove it for all!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two fractions.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "a/b + c/d"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Any two fractions, a/b and c/d."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does one example, like 1/2 plus 1/4, prove it for every fraction?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "One example enough?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "There are endless fractions to check.",
+      "reply": {
+       "yes": [
+        "One example isn't enough.",
+        "There are endless fractions. Letters let us show it for all of them."
+       ],
+       "no": "Right! Use letters."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Use letters, so it works for any fractions. Give them a common bottom.",
+       "do": [
+        {
+         "op": "line",
+         "id": "p",
+         "text": "= (ad + bc) / bd",
+         "when": 0.5
+        }
+       ]
+      },
+      "a, b, c and d are integers, so ad plus bc is an integer, and so is bd.",
+      "An integer over a nonzero integer is rational. So the sum is always rational."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "2/3 + 5/7"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Is 2/3 plus 5/7 rational?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Rational?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Use the common bottom 21.",
+      "not_yet": "Not quite yet. 2/3 + 5/7 = 29/21, an integer over an integer. So it's rational.",
+      "then": [
+       {
+        "op": "set",
+        "id": "y",
+        "lines": [
+         "2/3 + 5/7",
+         "= (14 + 15)/21 = 29/21"
+        ]
+       }
+      ],
+      "after": "Yes! 29/21."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "One example isn't a proof. Use letters for any two fractions and add them. The answer is still an integer over an integer!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "a/b + c/d"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Why is a sum of fractions always rational?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Why always?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "(ad + bc)/bd works",
+        "hear": "(ad + bc)/bd works"
+       },
+       {
+        "id": "no",
+        "t": "1/2 + 1/4 works",
+        "hear": "1/2 + 1/4 works"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does one example cover every fraction?",
+      "not_yet": "Not quite yet. One example shows one case. (ad + bc)/bd shows every sum is an integer over an integer.",
+      "then": [
+       {
+        "op": "line",
+        "id": "f",
+        "text": "= (ad + bc) / bd"
+       }
+      ],
+      "after": [
+       {
+        "t": "Letters prove it for all!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "(ad + bc)/bd is an integer over an integer."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,406 @@
+{
+ "id": "alg1-id3-1",
+ "tag": "STATISTICS · IN CONTEXT",
+ "title": "Say it in context",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "S-ID.A.3-1",
+  "name": "Interpret differences in context",
+  "slip": "Says \"85 is bigger than 70\" with no context"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "What it means",
+  "problem": "Class A's median score is 85 and Class B's is 70. Say what that means in context. A distribution has a long tail to the right. Is it skewed left or right?",
+  "kid_answer": "",
+  "answer": "A typical student in Class A scored about 15 points higher; right",
+  "open": true
+ },
+ "facts": [
+  "85 − 70 = 15"
+ ],
+ "trick": "Say what the numbers mean for the people in the data, with units. \"Bigger\" alone doesn't tell the story.",
+ "end": "Say it in context!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two classes.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "twodots",
+         "at": "full",
+         "a": {
+          "label": "Class A",
+          "data": [
+           78,
+           80,
+           82,
+           84,
+           85,
+           85,
+           86,
+           88,
+           90,
+           92
+          ]
+         },
+         "b": {
+          "label": "Class B",
+          "data": [
+           60,
+           63,
+           66,
+           68,
+           70,
+           70,
+           72,
+           75,
+           77,
+           80
+          ]
+         },
+         "min": 50,
+         "max": 100,
+         "step": 5
+        }
+       ]
+      },
+      "Scores for two classes."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is 85 is bigger than 70 a full answer?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Full answer?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Who scored what?",
+      "reply": {
+       "yes": [
+        "It's a start.",
+        "Say what it means for the students: who scored higher, and by how much."
+       ],
+       "no": "Right! Tell the story."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Class A's median is 85. Class B's is 70.",
+       "do": [
+        {
+         "op": "median",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "That's 15 points apart.",
+       "do": [
+        {
+         "op": "gap",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      "So a typical student in Class A scored about 15 points higher than one in Class B."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "dotplot",
+       "at": "full",
+       "big": true,
+       "min": 0,
+       "max": 10,
+       "step": 1,
+       "counts": {
+        "1": 2,
+        "2": 4,
+        "3": 3,
+        "4": 2,
+        "5": 1,
+        "7": 1,
+        "10": 1
+       },
+       "title": "hours of homework"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! This plot has a long tail to the right. Is it skewed left or right?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Skewed",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "right",
+        "hear": "right"
+       },
+       {
+        "id": "no",
+        "t": "left",
+        "hear": "left"
+       }
+      ],
+      "right": "ok",
+      "hint": "Skew is named for the long tail.",
+      "not_yet": "Not quite yet. The long tail points right, toward the big values. That's skewed right.",
+      "then": [
+       {
+        "op": "range",
+        "id": "y"
+       }
+      ],
+      "after": "Skewed right!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Say what the numbers mean for the people in the data, with units. \"Bigger\" alone doesn't tell the story!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "twodots",
+       "at": "full",
+       "a": {
+        "label": "Class A",
+        "data": [
+         78,
+         80,
+         82,
+         84,
+         85,
+         85,
+         86,
+         88,
+         90,
+         92
+        ]
+       },
+       "b": {
+        "label": "Class B",
+        "data": [
+         60,
+         63,
+         66,
+         68,
+         70,
+         70,
+         72,
+         75,
+         77,
+         80
+        ]
+       },
+       "min": 50,
+       "max": 100,
+       "step": 5
+      },
+      {
+       "op": "median",
+       "id": "f"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What do the medians 85 and 70 mean?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "In context",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "A scored about 15 more",
+        "hear": "A scored about 15 more"
+       },
+       {
+        "id": "no",
+        "t": "85 is bigger",
+        "hear": "85 is bigger"
+       }
+      ],
+      "right": "ok",
+      "hint": "Who scored more, and by how much?",
+      "not_yet": "Not quite yet. That's true, but say what it means: a typical Class A student scored about 15 points higher.",
+      "then": [
+       {
+        "op": "gap",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Say it in context!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "A typical Class A student scored about 15 points higher."
+    }
+   ]
+  }
+ ]
+}

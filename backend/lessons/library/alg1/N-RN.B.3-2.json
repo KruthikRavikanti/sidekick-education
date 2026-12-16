@@ -1,0 +1,356 @@
+{
+ "id": "alg1-rn3-2",
+ "tag": "NUMBER SYSTEM · IRRATIONAL SUMS",
+ "title": "Irrational stays irrational",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "N-RN.B.3-2",
+  "name": "Explain why rational + irrational is irrational",
+  "slip": "Says √2 + √2 = √4 = 2"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Add a root",
+  "problem": "Is 3 + √2 rational or irrational? Does √2 + √2 equal √4?",
+  "kid_answer": "",
+  "answer": "Irrational; no, it is 2√2",
+  "open": true
+ },
+ "facts": [
+  "1.415 × 2 = 2.83",
+  "2 × 2 = 4"
+ ],
+ "trick": "Suppose 3 + √2 were rational. Take away 3, and √2 would be rational too, but it isn't. So the sum is irrational.",
+ "end": "Irrational stays irrational!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are the number families.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "numbersets",
+         "at": "full",
+         "numbers": []
+        }
+       ]
+      },
+      "The families of numbers."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can adding 3 make the decimal of root 2 stop or repeat?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Stop or repeat?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Adding 3 only changes the part before the point.",
+      "reply": {
+       "yes": [
+        "It can't.",
+        "Root 2's decimal never stops or repeats. Adding 3 only changes the part before the point."
+       ],
+       "no": "Right! The tail stays wild."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "3 is rational, and root 2 is irrational.",
+       "do": [
+        {
+         "op": "place",
+         "id": "p",
+         "n": "3",
+         "when": 0.3
+        },
+        {
+         "op": "place",
+         "id": "p",
+         "n": "√2",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Suppose 3 plus root 2 were rational. Take away 3, and root 2 would be rational.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "if 3 + √2 were rational,",
+          "then (3 + √2) − 3 = √2 would be too"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "But root 2 is irrational. So 3 plus root 2 must be irrational."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "√2 + √2 = √4 ?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Does root 2 plus root 2 equal root 4?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "√2 + √2",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no, it's 2√2",
+        "hear": "no, it's 2√2"
+       },
+       {
+        "id": "no",
+        "t": "yes, √4 = 2",
+        "hear": "yes, √4 = 2"
+       }
+      ],
+      "right": "ok",
+      "hint": "One apple plus one apple is two apples.",
+      "not_yet": "Not quite yet. √2 + √2 is two lots of √2: 2√2, about 2.83. √4 is only 2.",
+      "then": [
+       {
+        "op": "set",
+        "id": "y",
+        "lines": [
+         "√2 + √2 = 2√2 ≈ 2.83",
+         "√4 = 2"
+        ]
+       }
+      ],
+      "after": "No! It's 2√2."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Suppose 3 + √2 were rational. Take away 3, and √2 would be rational too, but it isn't. So the sum is irrational!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "numbersets",
+       "at": "full",
+       "numbers": []
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Is 3 + √2 rational or irrational?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "3 + √2",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "irrational",
+        "hear": "irrational"
+       },
+       {
+        "id": "no",
+        "t": "rational",
+        "hear": "rational"
+       }
+      ],
+      "right": "ok",
+      "hint": "Could you take away 3 to make √2 rational?",
+      "not_yet": "Not quite yet. If 3 + √2 were rational, √2 would be too. It isn't, so 3 + √2 is irrational.",
+      "then": [
+       {
+        "op": "place",
+        "id": "f",
+        "n": "3"
+       },
+       {
+        "op": "place",
+        "id": "f",
+        "n": "√2"
+       }
+      ],
+      "after": [
+       {
+        "t": "Irrational stays irrational!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Irrational. Irrational stays irrational."
+    }
+   ]
+  }
+ ]
+}

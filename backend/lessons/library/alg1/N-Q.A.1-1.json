@@ -1,0 +1,340 @@
+{
+ "id": "alg1-nq1-1",
+ "tag": "QUANTITIES · UNITS",
+ "title": "Units ride along",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "N-Q.A.1-1",
+  "name": "Use units to check that an answer makes sense",
+  "slip": "Drops the units or flips them"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Miles and gallons",
+  "problem": "A car uses 3 gallons to go 96 miles. What is the rate with units? Speed in miles per hour times time in hours gives what unit?",
+  "kid_answer": "",
+  "answer": "32 miles per gallon; miles",
+  "open": true
+ },
+ "facts": [
+  "96 ÷ 3 = 32",
+  "32 × 3 = 96"
+ ],
+ "trick": "Keep the units in every step. Miles divided by gallons gives miles per gallon.",
+ "end": "Units ride along!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a trip.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "96 miles",
+          "3 gallons"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "A car trip: 96 miles on 3 gallons."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the answer just 32, with no units?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Just 32?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "32 of what?",
+      "reply": {
+       "yes": [
+        "32 what? Units tell the story.",
+        "It's 32 miles for each gallon."
+       ],
+       "no": "Right! Units tell the story."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Divide miles by gallons: 96 divided by 3 is 32.",
+       "do": [
+        {
+         "op": "set",
+         "id": "p",
+         "lines": [
+          "96 miles ÷ 3 gallons",
+          "= 32 miles per gallon"
+         ],
+         "when": 0.5
+        }
+       ]
+      },
+      "The units come along: miles over gallons means miles per gallon.",
+      "Check it: 32 miles on each gallon, times 3 gallons, is 96 miles."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "miles per hour × hours = ?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Miles per hour times hours gives what unit?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Unit",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "miles",
+        "hear": "miles"
+       },
+       {
+        "id": "no",
+        "t": "miles per hour",
+        "hear": "miles per hour"
+       }
+      ],
+      "right": "ok",
+      "hint": "The hours cancel out.",
+      "not_yet": "Not quite yet. Miles per hour times hours: the hours cancel and leave miles.",
+      "then": [
+       {
+        "op": "set",
+        "id": "y",
+        "lines": [
+         "miles per hour × hours",
+         "= miles"
+        ]
+       }
+      ],
+      "after": "Miles!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Keep the units in every step. Miles divided by gallons gives miles per gallon!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "96 miles",
+        "3 gallons"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the rate, with units?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Rate",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "32 miles per gallon",
+        "hear": "32 miles per gallon"
+       },
+       {
+        "id": "no",
+        "t": "32 gallons per mile",
+        "hear": "32 gallons per mile"
+       }
+      ],
+      "right": "ok",
+      "hint": "Miles went on top.",
+      "not_yet": "Not quite yet. We divided miles by gallons, so it's 32 miles per gallon.",
+      "then": [
+       {
+        "op": "set",
+        "id": "f",
+        "lines": [
+         "96 miles ÷ 3 gallons",
+         "= 32 miles per gallon"
+        ]
+       }
+      ],
+      "after": [
+       {
+        "t": "Units ride along!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "32 miles per gallon. Units ride along."
+    }
+   ]
+  }
+ ]
+}

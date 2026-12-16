@@ -1,0 +1,390 @@
+{
+ "id": "alg1-id2-2",
+ "tag": "STATISTICS · COMPARE GROUPS",
+ "title": "Center and spread",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "S-ID.A.2-2",
+  "name": "Compare two or more data sets",
+  "slip": "Says matching medians make the groups the same"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Two classes",
+  "problem": "Class A: median 80, IQR 5. Class B: median 80, IQR 20. Which class is more consistent? Same center, different spread: are the classes \"the same\"?",
+  "kid_answer": "",
+  "answer": "Class A; no",
+  "open": true
+ },
+ "facts": [
+  "83 − 78 = 5",
+  "90 − 70 = 20"
+ ],
+ "trick": "Compare the center and the spread. Two groups can share a median but spread out very differently.",
+ "end": "Center and spread!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two classes.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "twodots",
+         "at": "full",
+         "a": {
+          "label": "Class A",
+          "data": [
+           74,
+           76,
+           78,
+           78,
+           79,
+           80,
+           80,
+           81,
+           83,
+           83,
+           84,
+           85
+          ]
+         },
+         "b": {
+          "label": "Class B",
+          "data": [
+           55,
+           60,
+           70,
+           70,
+           75,
+           80,
+           80,
+           85,
+           90,
+           90,
+           95,
+           100
+          ]
+         },
+         "min": 50,
+         "max": 100,
+         "step": 5
+        }
+       ]
+      },
+      "Test scores for two classes."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "If two classes have the same median, are they the same?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The same?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Look at how spread out each one is.",
+      "reply": {
+       "yes": [
+        "Not quite.",
+        "They can share a middle and still spread out very differently."
+       ],
+       "no": "Right! Check the spread too."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Both medians are 80.",
+       "do": [
+        {
+         "op": "median",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "But Class A's middle half spans 5 points, and Class B's spans 20.",
+       "do": [
+        {
+         "op": "iqr",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      "Class A's scores bunch together. So Class A is more consistent."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Same center, different spread. Are the classes the same?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The same?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Does Class B spread out more?",
+      "not_yet": "Not quite yet. They share a center, but Class B is much more spread out. They're not the same.",
+      "then": [
+       {
+        "op": "range",
+        "id": "p"
+       }
+      ],
+      "after": "No! The spreads differ."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Compare the center and the spread. Two groups can share a median but spread out very differently!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "twodots",
+       "at": "full",
+       "a": {
+        "label": "Class A",
+        "data": [
+         74,
+         76,
+         78,
+         78,
+         79,
+         80,
+         80,
+         81,
+         83,
+         83,
+         84,
+         85
+        ]
+       },
+       "b": {
+        "label": "Class B",
+        "data": [
+         55,
+         60,
+         70,
+         70,
+         75,
+         80,
+         80,
+         85,
+         90,
+         90,
+         95,
+         100
+        ]
+       },
+       "min": 50,
+       "max": 100,
+       "step": 5
+      },
+      {
+       "op": "median",
+       "id": "f"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which class is more consistent?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "More consistent",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "Class A",
+        "hear": "Class A"
+       },
+       {
+        "id": "no",
+        "t": "Class B",
+        "hear": "Class B"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which class has the smaller IQR?",
+      "not_yet": "Not quite yet. Class B's IQR is 20, much wider. Class A's IQR is 5, so A is more consistent.",
+      "then": [
+       {
+        "op": "iqr",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Center and spread!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Class A. Center and spread."
+    }
+   ]
+  }
+ ]
+}

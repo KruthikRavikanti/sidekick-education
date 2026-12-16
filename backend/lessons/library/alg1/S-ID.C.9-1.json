@@ -1,0 +1,335 @@
+{
+ "id": "alg1-id9-1",
+ "tag": "STATISTICS · CAUSATION",
+ "title": "Look for the hidden cause",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "S-ID.C.9-1",
+  "name": "Tell correlation from causation",
+  "slip": "Treats a strong correlation as proof"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Ice cream and swimming",
+  "problem": "Ice cream sales and drownings both rise in summer. Does ice cream cause drowning? Does a strong correlation prove causation?",
+  "kid_answer": "",
+  "answer": "No, hot weather drives both; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Two things can rise together because a third thing drives both. Correlation alone never proves that one causes the other.",
+ "end": "Look for the hidden cause!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two facts.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "summer: ice cream sales ↑",
+          "summer: drownings ↑"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Two things that rise in summer."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does ice cream cause drowning?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Ice cream causes it?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What else happens in summer?",
+      "reply": {
+       "yes": [
+        "Think about the weather.",
+        "Something else drives both of them. Let's find it."
+       ],
+       "no": "Right! Let's find the real cause."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "Both go up in summer, so they are correlated.",
+      {
+       "t": "But hot weather drives both: more ice cream, and more swimming.",
+       "do": [
+        {
+         "op": "set",
+         "id": "p",
+         "lines": [
+          "hot weather → more ice cream",
+          "hot weather → more swimming",
+          "more swimming → more drownings"
+         ],
+         "when": 0.5
+        }
+       ]
+      },
+      "Hot weather is the hidden cause. Ice cream doesn't cause drowning."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "strong correlation = proof?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Does a strong correlation prove causation?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Proof?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no",
+        "hear": "no"
+       },
+       {
+        "id": "no",
+        "t": "yes",
+        "hear": "yes"
+       }
+      ],
+      "right": "ok",
+      "hint": "Could a third thing drive both?",
+      "not_yet": "Not quite yet. A hidden cause, like hot weather, can make two things rise together. Correlation isn't proof.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "look for a hidden cause"
+       }
+      ],
+      "after": "No!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Two things can rise together because a third thing drives both. Correlation alone never proves that one causes the other!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "summer: ice cream sales ↑",
+        "summer: drownings ↑"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Does ice cream cause drowning?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Ice cream → drowning?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no, heat drives both",
+        "hear": "no, heat drives both"
+       },
+       {
+        "id": "no",
+        "t": "yes, they match",
+        "hear": "yes, they match"
+       }
+      ],
+      "right": "ok",
+      "hint": "What happens in hot weather?",
+      "not_yet": "Not quite yet. They rise together because hot weather drives both. Ice cream doesn't cause drowning.",
+      "then": [
+       {
+        "op": "set",
+        "id": "f",
+        "lines": [
+         "hot weather → more ice cream",
+         "hot weather → more swimming"
+        ]
+       }
+      ],
+      "after": [
+       {
+        "t": "Look for the hidden cause!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "No. Look for the hidden cause."
+    }
+   ]
+  }
+ ]
+}

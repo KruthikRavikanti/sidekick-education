@@ -1,0 +1,348 @@
+{
+ "id": "alg1-nq1-2",
+ "tag": "QUANTITIES · SCALES",
+ "title": "Fit the data, label the units",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "N-Q.A.1-2",
+  "name": "Choose scales and origins for graphs",
+  "slip": "Picks a scale that squashes the data"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Pick a scale",
+  "problem": "Data go from 0 to 50,000. Which y-axis scale is sensible: by 1s or by 5,000s? Should every axis be labeled with units?",
+  "kid_answer": "",
+  "answer": "By 5,000s; yes",
+  "open": true
+ },
+ "facts": [
+  "50,000 ÷ 5,000 = 10"
+ ],
+ "trick": "Pick a step so the whole range fits in about 10 marks. Then label each axis with its units.",
+ "end": "Fit the data, label the units!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's some data.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "data from 0 to 50,000"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Data from 0 to 50,000."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Could an axis counting by 1s fit 50,000?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "By 1s?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "How many marks would that be?",
+      "reply": {
+       "yes": [
+        "It would need 50,000 marks!",
+        "No graph has room for that many."
+       ],
+       "no": "Right! Far too many marks."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "Counting by 1s needs 50,000 marks. That's far too many.",
+      {
+       "t": "Counting by 5,000s needs only 10 marks, and every bar fits.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "graph",
+         "at": "full",
+         "big": true,
+         "bars": [
+          {
+           "label": "2022",
+           "v": 12000
+          },
+          {
+           "label": "2023",
+           "v": 30000
+          },
+          {
+           "label": "2024",
+           "v": 45000
+          }
+         ],
+         "max": 50000,
+         "step": 5000,
+         "title": "visitors"
+        }
+       ]
+      },
+      "Then name the units, like visitors, so readers know what the numbers mean."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Should every axis be labeled with its units?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Label units?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Would a reader know what 30,000 means?",
+      "not_yet": "Not quite yet. 30,000 could be dollars, people or miles. The units tell the reader.",
+      "then": [],
+      "after": "Yes! Always."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Pick a step so the whole range fits in about 10 marks. Then label each axis with its units!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "data from 0 to 50,000"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which scale fits 0 to 50,000?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Scale",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "by 5,000s",
+        "hear": "by 5,000s"
+       },
+       {
+        "id": "no",
+        "t": "by 1s",
+        "hear": "by 1s"
+       }
+      ],
+      "right": "ok",
+      "hint": "How many marks fit on a graph?",
+      "not_yet": "Not quite yet. By 1s needs 50,000 marks. By 5,000s needs just 10.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "graph",
+        "at": "full",
+        "big": true,
+        "bars": [
+         {
+          "label": "2022",
+          "v": 12000
+         },
+         {
+          "label": "2023",
+          "v": 30000
+         },
+         {
+          "label": "2024",
+          "v": 45000
+         }
+        ],
+        "max": 50000,
+        "step": 5000,
+        "title": "visitors"
+       }
+      ],
+      "after": [
+       {
+        "t": "Fit the data, label the units!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "By 5,000s. Fit the data, label the units."
+    }
+   ]
+  }
+ ]
+}

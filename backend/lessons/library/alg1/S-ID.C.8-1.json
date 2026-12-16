@@ -1,0 +1,479 @@
+{
+ "id": "alg1-id8-1",
+ "tag": "STATISTICS · CORRELATION",
+ "title": "r only measures lines",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "S-ID.C.8-1",
+  "name": "Compute r with technology and interpret it",
+  "slip": "Thinks r near 0 means no relationship at all"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "What r tells you",
+  "problem": "r = 0.92. Describe the relationship. And r = 0.05? Can r = 0 data still have a curved relationship?",
+  "kid_answer": "",
+  "answer": "Strong positive linear; almost no linear relationship; yes",
+  "open": true
+ },
+ "facts": [],
+ "trick": "r measures how close the points are to a straight line, from −1 to 1. Near 0 means no straight-line pattern, but there could still be a curve.",
+ "end": "r only measures lines!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's some data.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "scatter",
+         "at": "full",
+         "points": [
+          [
+           1,
+           2
+          ],
+          [
+           2,
+           2
+          ],
+          [
+           3,
+           1
+          ],
+          [
+           4,
+           4
+          ],
+          [
+           5,
+           5
+          ],
+          [
+           6,
+           7
+          ],
+          [
+           7,
+           5
+          ],
+          [
+           8,
+           7
+          ],
+          [
+           9,
+           7
+          ],
+          [
+           10,
+           10
+          ]
+         ]
+        }
+       ]
+      },
+      "Data with r = 0.92."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "If r is near 0, can there still be a pattern?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Still a pattern?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "r only checks for straight lines.",
+      "reply": {
+       "no": [
+        "There can!",
+        "r only measures straight-line patterns. A curve can have r near 0."
+       ],
+       "yes": "Right! Let's see how."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "r equals 0.92: the points hug a rising line. Strong, positive and linear.",
+       "do": [
+        {
+         "op": "trend",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "r equals 0.05: the points are scattered all over. Almost no linear relationship.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "scatter",
+         "at": "full",
+         "points": [
+          [
+           1,
+           8
+          ],
+          [
+           2,
+           2
+          ],
+          [
+           3,
+           2
+          ],
+          [
+           4,
+           9
+          ],
+          [
+           5,
+           3
+          ],
+          [
+           6,
+           6
+          ],
+          [
+           7,
+           7
+          ],
+          [
+           8,
+           9
+          ],
+          [
+           9,
+           5
+          ],
+          [
+           10,
+           3
+          ]
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "scatter",
+       "at": "full",
+       "points": [
+        [
+         1,
+         8
+        ],
+        [
+         2,
+         5
+        ],
+        [
+         3,
+         3
+        ],
+        [
+         4,
+         2
+        ],
+        [
+         5,
+         2
+        ],
+        [
+         6,
+         3
+        ],
+        [
+         7,
+         5
+        ],
+        [
+         8,
+         8
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! These points have r equals 0. Is there still a relationship?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "r = 0, a pattern?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Look at the shape.",
+      "not_yet": "Not quite yet. These points make a clear U, but r is 0. r only checks for straight lines.",
+      "then": [],
+      "after": "Yes! A curve can hide from r."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "r measures how close the points are to a straight line, from −1 to 1. Near 0 means no straight-line pattern, but there could still be a curve!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "scatter",
+       "at": "full",
+       "points": [
+        [
+         1,
+         2
+        ],
+        [
+         2,
+         2
+        ],
+        [
+         3,
+         1
+        ],
+        [
+         4,
+         4
+        ],
+        [
+         5,
+         5
+        ],
+        [
+         6,
+         7
+        ],
+        [
+         7,
+         5
+        ],
+        [
+         8,
+         7
+        ],
+        [
+         9,
+         7
+        ],
+        [
+         10,
+         10
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does r = 0.92 mean?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "r = 0.92",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "strong positive",
+        "hear": "strong positive"
+       },
+       {
+        "id": "no",
+        "t": "weak positive",
+        "hear": "weak positive"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is 0.92 close to 1?",
+      "not_yet": "Not quite yet. 0.92 is close to 1, so the points sit close to a rising line: strong positive.",
+      "then": [
+       {
+        "op": "trend",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "r only measures lines!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "A strong positive linear relationship."
+    }
+   ]
+  }
+ ]
+}

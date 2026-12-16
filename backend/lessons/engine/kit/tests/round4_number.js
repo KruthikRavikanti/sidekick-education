@@ -551,3 +551,6 @@ refuses('diffsquares b too big', () => run('diffsquares', { a: 4, b: 4 }));
 // coordgrid graph breaks at an asymptote instead of joining the two branches
 r = run('coordgrid', { xmin: -4, xmax: 8, ymin: -4, ymax: 4 }, [{ op: 'graph', rule: '1/(x-2)' }]); ok('graph splits at x = 2', (r.html.match(/<polyline/g) || []).length === 2 && r.html.includes('<g data-part="g0">'));
 r = run('coordgrid', { xmin: -4, xmax: 4, ymin: -4, ymax: 4 }, [{ op: 'graph', rule: 'x^2' }]); ok('smooth graph stays one line', (r.html.match(/<polyline data-part="g0"/g) || []).length === 1);
+// twoway: one decimal place when asked
+r = run('twoway', { rows: ['Boys', 'Girls'], cols: ['Sports', 'No sports'], counts: [[25, 15], [30, 30]], places: 1 }, [{ op: 'share', of: 'row' }]); ok('twoway 62.5%', r.text.includes('62.5%') && r.text.includes('37.5%'));
+r = run('twoway', { rows: ['Boys', 'Girls'], cols: ['Sports', 'No sports'], counts: [[25, 15], [30, 30]] }, [{ op: 'share', of: 'row' }]); ok('twoway whole percents by default', r.text.includes('63%'));

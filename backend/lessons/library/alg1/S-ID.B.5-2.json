@@ -1,0 +1,388 @@
+{
+ "id": "alg1-id5-2",
+ "tag": "STATISTICS · PERCENTS IN TABLES",
+ "title": "Divide by the group asked about",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "S-ID.B.5-2",
+  "name": "Interpret joint, marginal, and conditional relative frequencies",
+  "slip": "Divides by the grand total for \"percent of boys\""
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Percent of whom?",
+  "problem": "Using that table, what percent of boys play sports? What percent of all students are boys who play sports? What percent of girls play sports?",
+  "kid_answer": "",
+  "answer": "62.5%; 25%; 50%",
+  "open": true
+ },
+ "facts": [
+  "25 ÷ 40 = 0.625",
+  "0.625 × 100 = 62.5",
+  "25 ÷ 100 = 0.25",
+  "30 ÷ 60 = 0.5",
+  "30 ÷ 100 = 0.3"
+ ],
+ "trick": "Read the question for its group. \"Percent of boys\" divides by the boys total. \"Percent of all students\" divides by everyone.",
+ "end": "Divide by the group asked about!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a table.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "twoway",
+         "at": "full",
+         "rows": [
+          "Boys",
+          "Girls"
+         ],
+         "cols": [
+          "Sports",
+          "No sports"
+         ],
+         "counts": [
+          [
+           25,
+           15
+          ],
+          [
+           30,
+           30
+          ]
+         ],
+         "places": 1
+        },
+        {
+         "op": "totals",
+         "id": "p"
+        }
+       ]
+      },
+      "40 boys and 60 girls, and who plays sports."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "For percent of boys who play sports, do you divide by all 100 students?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Divide by 100?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "The question is only about boys.",
+      "reply": {
+       "yes": [
+        "Only the boys count here.",
+        "Divide by the 40 boys, not all 100 students."
+       ],
+       "no": "Right! Just the boys."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Percent of boys: look only at the boys row. 25 out of 40.",
+       "do": [
+        {
+         "op": "color",
+         "id": "p",
+         "r": 0,
+         "style": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "25 divided by 40 is 62.5%.",
+       "do": [
+        {
+         "op": "share",
+         "id": "p",
+         "of": "row",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Percent of all students who are boys playing sports: 25 out of 100, or 25%.",
+       "do": [
+        {
+         "op": "color",
+         "id": "p",
+         "r": 0,
+         "style": "none",
+         "when": 0.2
+        },
+        {
+         "op": "share",
+         "id": "p",
+         "of": "all",
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "share",
+       "id": "p",
+       "of": "none"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What percent of girls play sports?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "% of girls",
+      "right": 50,
+      "proof": "30 ÷ 60 × 100 = 50",
+      "tiles": [
+       50,
+       30,
+       55
+      ],
+      "slip": 30,
+      "then": [
+       {
+        "op": "share",
+        "id": "p",
+        "of": "row"
+       }
+      ],
+      "hint": "Use the girls total, 60.",
+      "not_yet": "Not quite yet. 30% would divide by all 100 students. Out of the 60 girls, 30 is 50%.",
+      "after": "50%!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Read the question for its group. \"Percent of boys\" divides by the boys total. \"Percent of all students\" divides by everyone!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "share",
+       "id": "p",
+       "of": "none"
+      },
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "twoway",
+       "at": "full",
+       "rows": [
+        "Boys",
+        "Girls"
+       ],
+       "cols": [
+        "Sports",
+        "No sports"
+       ],
+       "counts": [
+        [
+         25,
+         15
+        ],
+        [
+         30,
+         30
+        ]
+       ],
+       "places": 1
+      },
+      {
+       "op": "totals",
+       "id": "f"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What percent of boys play sports?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "% of boys",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "62.5%",
+        "hear": "62.5%"
+       },
+       {
+        "id": "no",
+        "t": "25%",
+        "hear": "25%"
+       }
+      ],
+      "right": "ok",
+      "hint": "Divide by the boys total, 40.",
+      "not_yet": "Not quite yet. 25% divides by all 100 students. Out of 40 boys, 25 is 62.5%.",
+      "then": [
+       {
+        "op": "share",
+        "id": "f",
+        "of": "row"
+       }
+      ],
+      "after": [
+       {
+        "t": "Divide by the group asked about!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "62.5%. Divide by the group asked about."
+    }
+   ]
+  }
+ ]
+}

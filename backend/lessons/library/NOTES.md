@@ -736,3 +736,13 @@
 - `growth` with start 1,000, add 50 and times 1.05 shows a percent change pulling away from a fixed amount.
 - `write` collapses repeated spaces, so a table typed as spaced text reads as one run of numbers. Use the `table` piece (head, rows) instead, and a comma to separate two functions on one line.
 - Facts must be plain arithmetic: "2^15 = 32,768" is refused, "1,024 × 32 = 32,768" works.
+
+## Algebra 1, part 5: quantities, number system, statistics (N-Q to S-ID); Algebra 1 complete
+
+- `twoway` takes `places: 1` to show 62.5% instead of rounding to 63%. Whole percents stay the default, so older lessons that say "67%" still match.
+- Correlation lessons use data with checked r values: STRONG (x 1 to 10, y 2,2,1,4,5,7,5,7,7,10) has r = 0.921, WEAK (y 8,2,2,9,3,6,7,9,5,3) has r = 0.052, and the U (1,8) to (8,8) has r = 0. Don't claim an r for data you haven't computed.
+- `scatter` with pairs at the same x, one above and one below the line by the same amount, fits the line exactly (y = 2x + 5 from FIT).
+- `twodots` quartiles are medians of the halves; A = 74 ... 85 gives IQR 5 and B = 55 ... 100 gives IQR 20, both with median 80.
+- A residual plot is a `coordgrid` from −3 to 3 with a dashed orange line at 0 and dots; no new piece needed.
+- `radical` with n 2 shows √2 × √2 = 2 as the area of a square, the clearest picture of two irrationals making a rational.
+- "wrong" is banned even in "the wrong model"; say "a curve would fit better".

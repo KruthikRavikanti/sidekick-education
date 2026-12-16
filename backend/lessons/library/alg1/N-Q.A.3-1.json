@@ -1,0 +1,330 @@
+{
+ "id": "alg1-nq3-1",
+ "tag": "QUANTITIES · ACCURACY",
+ "title": "Match the tool",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "N-Q.A.3-1",
+  "name": "Choose a sensible level of accuracy for measurements",
+  "slip": "Thinks more decimals means more accurate"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "How exact?",
+  "problem": "A ruler marked in millimeters measures a table. Which report is sensible: 152.4 cm or 152.38291 cm? A bathroom scale shows whole pounds. Report 142 or 142.37?",
+  "kid_answer": "",
+  "answer": "152.4 cm; 142",
+  "open": true
+ },
+ "facts": [
+  "10 × 0.1 = 1"
+ ],
+ "trick": "A measurement can only be as exact as the tool. Report just the digits the tool can really show.",
+ "end": "Match the tool!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a ruler.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "ruler marks: every millimeter",
+          "1 mm = 0.1 cm"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "A ruler marked in millimeters."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the number with more decimals always more accurate?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "More decimals?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Can the ruler see those digits?",
+      "reply": {
+       "yes": [
+        "Not always!",
+        "Extra digits the tool can't measure are just made up."
+       ],
+       "no": "Right! Match the tool."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "This ruler is marked every millimeter, a tenth of a centimeter.",
+      {
+       "t": "So it can show 152.4 cm, but not 152.38291 cm.",
+       "do": [
+        {
+         "op": "line",
+         "id": "p",
+         "text": "152.4 cm ✓",
+         "when": 0.5
+        }
+       ]
+      },
+      "Those extra digits are made up. The ruler can't see them."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "scale shows whole pounds"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! The scale shows whole pounds. Report 142 or 142.37?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Report",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "142",
+        "hear": "142"
+       },
+       {
+        "id": "no",
+        "t": "142.37",
+        "hear": "142.37"
+       }
+      ],
+      "right": "ok",
+      "hint": "Can the scale show hundredths?",
+      "not_yet": "Not quite yet. The scale only shows whole pounds, so 142.37 claims more than it can measure.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "142 pounds ✓"
+       }
+      ],
+      "after": "142!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A measurement can only be as exact as the tool. Report just the digits the tool can really show!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "ruler marks: every millimeter",
+        "1 mm = 0.1 cm"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which report fits a millimeter ruler?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Report",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "152.4 cm",
+        "hear": "152.4 cm"
+       },
+       {
+        "id": "no",
+        "t": "152.38291 cm",
+        "hear": "152.38291 cm"
+       }
+      ],
+      "right": "ok",
+      "hint": "What is the smallest mark on the ruler?",
+      "not_yet": "Not quite yet. The ruler only shows tenths of a centimeter, so report 152.4 cm.",
+      "then": [
+       {
+        "op": "line",
+        "id": "f",
+        "text": "152.4 cm ✓"
+       }
+      ],
+      "after": [
+       {
+        "t": "Match the tool!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "152.4 cm. Match the tool."
+    }
+   ]
+  }
+ ]
+}

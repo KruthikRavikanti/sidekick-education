@@ -1,0 +1,410 @@
+{
+ "id": "alg1-id6-1",
+ "tag": "STATISTICS · PREDICTING",
+ "title": "Stay near the data",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "S-ID.B.6-1",
+  "name": "Fit a function to data and use it to predict",
+  "slip": "Trusts a prediction far outside the data"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Use the line",
+  "problem": "A fitted line is y = 2x + 5 from data with x between 0 and 10. Predict y for x = 6. Is a prediction at x = 100 trustworthy? Predict y at x = 3.",
+  "kid_answer": "",
+  "answer": "17, and no, x = 100 is far outside the data; 11",
+  "open": true
+ },
+ "facts": [
+  "2 × 6 = 12",
+  "12 + 5 = 17",
+  "2 × 3 = 6",
+  "6 + 5 = 11",
+  "3 + 5 = 8"
+ ],
+ "trick": "Use the line inside the range of the data. Far outside it, the pattern may not hold.",
+ "end": "Stay near the data!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's some data.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "scatter",
+         "at": "full",
+         "points": [
+          [
+           1,
+           6
+          ],
+          [
+           1,
+           8
+          ],
+          [
+           3,
+           10
+          ],
+          [
+           3,
+           12
+          ],
+          [
+           5,
+           14
+          ],
+          [
+           5,
+           16
+          ],
+          [
+           7,
+           18
+          ],
+          [
+           7,
+           20
+          ],
+          [
+           9,
+           22
+          ],
+          [
+           9,
+           24
+          ]
+         ]
+        }
+       ]
+      },
+      "Data with x from 0 to 10."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can you trust the line at x equals 100 when the data stop at 10?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Trust x = 100?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Has anyone measured near 100?",
+      "reply": {
+       "yes": [
+        "Careful!",
+        "No data are anywhere near 100. The pattern might change out there."
+       ],
+       "no": "Right! Stay near the data."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The fitted line is y equals 2x plus 5.",
+       "do": [
+        {
+         "op": "trend",
+         "id": "p",
+         "when": 0.3
+        },
+        {
+         "op": "rule",
+         "id": "p",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "At x equals 6: 2 times 6 plus 5 is 17.",
+       "do": [
+        {
+         "op": "predict",
+         "id": "p",
+         "x": 6,
+         "when": 0.5
+        }
+       ]
+      },
+      "But x equals 100 is far past the data. The pattern might not hold there."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "predict",
+       "id": "p"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Predict y at x equals 3."
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "y at x = 3",
+      "right": 11,
+      "proof": "2 × 3 + 5 = 11",
+      "tiles": [
+       11,
+       8,
+       13
+      ],
+      "slip": 8,
+      "then": [
+       {
+        "op": "predict",
+        "id": "p",
+        "x": 3
+       }
+      ],
+      "hint": "Put 3 into y = 2x + 5.",
+      "not_yet": "Not quite yet. First 2 × 3 = 6, then add 5: 11.",
+      "after": "11!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Use the line inside the range of the data. Far outside it, the pattern may not hold!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "scatter",
+       "at": "full",
+       "points": [
+        [
+         1,
+         6
+        ],
+        [
+         1,
+         8
+        ],
+        [
+         3,
+         10
+        ],
+        [
+         3,
+         12
+        ],
+        [
+         5,
+         14
+        ],
+        [
+         5,
+         16
+        ],
+        [
+         7,
+         18
+        ],
+        [
+         7,
+         20
+        ],
+        [
+         9,
+         22
+        ],
+        [
+         9,
+         24
+        ]
+       ]
+      },
+      {
+       "op": "trend",
+       "id": "f"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Is a prediction at x = 100 trustworthy?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "At x = 100",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "not trustworthy",
+        "hear": "not trustworthy"
+       },
+       {
+        "id": "no",
+        "t": "trustworthy",
+        "hear": "trustworthy"
+       }
+      ],
+      "right": "ok",
+      "hint": "Where do the data stop?",
+      "not_yet": "Not quite yet. The data only go to 10. At 100 the pattern may be very different.",
+      "then": [
+       {
+        "op": "predict",
+        "id": "f",
+        "x": 6
+       }
+      ],
+      "after": [
+       {
+        "t": "Stay near the data!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "No. Stay near the data."
+    }
+   ]
+  }
+ ]
+}

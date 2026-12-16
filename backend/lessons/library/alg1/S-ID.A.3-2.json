@@ -1,0 +1,391 @@
+{
+ "id": "alg1-id3-2",
+ "tag": "STATISTICS · OUTLIERS",
+ "title": "Explain before you delete",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "S-ID.A.3-2",
+  "name": "Account for the effect of outliers",
+  "slip": "Deletes an outlier without a reason"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "One big salary",
+  "problem": "Salaries: 40, 42, 45, 48, 300 (thousands). What does 300 do to the mean and to the median? Should an outlier be deleted just because it is unusual?",
+  "kid_answer": "",
+  "answer": "Raises the mean a lot, the median barely changes; no, not without a reason",
+  "open": true
+ },
+ "facts": [
+  "40 + 42 + 45 + 48 + 300 = 475",
+  "475 ÷ 5 = 95",
+  "40 + 42 + 45 + 48 = 175",
+  "175 ÷ 4 = 43.75",
+  "42 + 45 = 87",
+  "87 ÷ 2 = 43.5",
+  "95 − 43.75 = 51.25"
+ ],
+ "trick": "An outlier pulls the mean hard but barely moves the median. Keep it unless there's a real reason, like a typing mistake.",
+ "end": "Explain before you delete!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are some salaries.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "datacards",
+         "at": "full",
+         "data": [
+          40,
+          42,
+          45,
+          48,
+          300
+         ]
+        }
+       ]
+      },
+      "Five salaries, in thousands."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does the 300 change the median much?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Median moves much?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "The median only looks at the middle.",
+      "reply": {
+       "yes": [
+        "Not much!",
+        "The median is the middle value. The 300 barely moves it."
+       ],
+       "no": "Right! Let's compare."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "With 300, the mean is 475 divided by 5: 95. The median is 45.",
+       "do": [
+        {
+         "op": "sort",
+         "id": "p",
+         "when": 0.3
+        },
+        {
+         "op": "median",
+         "id": "p",
+         "when": 0.5
+        },
+        {
+         "op": "mean",
+         "id": "p",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Without it, the mean drops to 43.75. The median is 43.5.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "datacards",
+         "at": "full",
+         "data": [
+          40,
+          42,
+          45,
+          48
+         ]
+        },
+        {
+         "op": "sort",
+         "id": "w",
+         "when": 0.3
+        },
+        {
+         "op": "median",
+         "id": "w",
+         "when": 0.5
+        },
+        {
+         "op": "mean",
+         "id": "w",
+         "when": 0.7
+        }
+       ]
+      },
+      "The mean fell by 51.25. The median barely moved."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "300: a mistake, or a real salary?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Should an outlier be deleted just because it is unusual?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Delete it?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Could the 300 be a real salary?",
+      "not_yet": "Not quite yet. An unusual value can be real, like a boss's salary. Only remove it with a reason, and say so.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "keep it unless there's a reason"
+       }
+      ],
+      "after": "No! Not without a reason."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "An outlier pulls the mean hard but barely moves the median. Keep it unless there's a real reason, like a typing mistake!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "datacards",
+       "at": "full",
+       "data": [
+        40,
+        42,
+        45,
+        48,
+        300
+       ]
+      },
+      {
+       "op": "sort",
+       "id": "f"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does the 300 do?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The 300",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "mean jumps up",
+        "hear": "mean jumps up"
+       },
+       {
+        "id": "no",
+        "t": "median jumps up",
+        "hear": "median jumps up"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one uses every value's size?",
+      "not_yet": "Not quite yet. The median barely moves, from 43.5 to 45. The mean jumps from 43.75 to 95.",
+      "then": [
+       {
+        "op": "mean",
+        "id": "f"
+       },
+       {
+        "op": "median",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Explain before you delete!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "It pulls the mean up a lot. Explain before you delete."
+    }
+   ]
+  }
+ ]
+}

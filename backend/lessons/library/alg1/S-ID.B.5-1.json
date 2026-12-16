@@ -1,0 +1,386 @@
+{
+ "id": "alg1-id5-1",
+ "tag": "STATISTICS · TWO-WAY TABLES",
+ "title": "Across for rows, down for columns",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "S-ID.B.5-1",
+  "name": "Summarize categorical data in two-way tables",
+  "slip": "Mixes up row and column totals"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Fill the totals",
+  "problem": "40 boys: 25 play sports. 60 girls: 30 play sports. Fill in the row totals and the grand total. How many students in all do not play sports?",
+  "kid_answer": "",
+  "answer": "Boys 40, girls 60, total 100, with 55 playing sports and 45 not; 45",
+  "open": true
+ },
+ "facts": [
+  "25 + 15 = 40",
+  "30 + 30 = 60",
+  "25 + 30 = 55",
+  "15 + 30 = 45",
+  "40 + 60 = 100",
+  "55 + 45 = 100",
+  "40 − 25 = 15",
+  "60 − 30 = 30"
+ ],
+ "trick": "A row total adds across a row. A column total adds down a column. The grand total sits in the corner.",
+ "end": "Across for rows, down for columns!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a table.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "twoway",
+         "at": "full",
+         "rows": [
+          "Boys",
+          "Girls"
+         ],
+         "cols": [
+          "Sports",
+          "No sports"
+         ],
+         "counts": [
+          [
+           25,
+           15
+          ],
+          [
+           30,
+           30
+          ]
+         ]
+        }
+       ]
+      },
+      "Boys and girls, and whether they play sports."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the boys' total found by adding down a column?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Add down?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "The boys are one row.",
+      "reply": {
+       "yes": [
+        "Not for a row.",
+        "The boys are a row, so add across it."
+       ],
+       "no": "Right! Add across."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Across the boys row: 25 plus 15 is 40.",
+       "do": [
+        {
+         "op": "color",
+         "id": "p",
+         "r": 0,
+         "style": "sun",
+         "when": 0.4
+        }
+       ]
+      },
+      "Across the girls row: 30 plus 30 is 60.",
+      {
+       "t": "Down each column, then the corner: 55 play sports, 45 don't, 100 in all.",
+       "do": [
+        {
+         "op": "color",
+         "id": "p",
+         "r": 0,
+         "style": "none",
+         "when": 0.2
+        },
+        {
+         "op": "totals",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "twoway",
+       "at": "full",
+       "rows": [
+        "Boys",
+        "Girls"
+       ],
+       "cols": [
+        "Sports",
+        "No sports"
+       ],
+       "counts": [
+        [
+         25,
+         15
+        ],
+        [
+         30,
+         30
+        ]
+       ]
+      },
+      {
+       "op": "color",
+       "id": "y",
+       "c": 1,
+       "style": "sun"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! How many students in all do not play sports?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "No sports",
+      "right": 45,
+      "proof": "15 + 30 = 45",
+      "tiles": [
+       45,
+       15,
+       55
+      ],
+      "slip": 55,
+      "then": [
+       {
+        "op": "totals",
+        "id": "y"
+       }
+      ],
+      "hint": "Add down the No sports column.",
+      "not_yet": "Not quite yet. 55 is the sports total. Down the No sports column: 15 + 30 = 45.",
+      "after": "45!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A row total adds across a row. A column total adds down a column. The grand total sits in the corner!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "twoway",
+       "at": "full",
+       "rows": [
+        "Boys",
+        "Girls"
+       ],
+       "cols": [
+        "Sports",
+        "No sports"
+       ],
+       "counts": [
+        [
+         25,
+         15
+        ],
+        [
+         30,
+         30
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How many students in all?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Grand total",
+      "right": 100,
+      "proof": "40 + 60 = 100",
+      "tiles": [
+       100,
+       55,
+       40
+      ],
+      "slip": 55,
+      "then": [
+       {
+        "op": "totals",
+        "id": "f"
+       }
+      ],
+      "hint": "Add the boys total and the girls total.",
+      "not_yet": "Not quite yet. 55 is just the sports column. Everyone: 40 + 60 = 100.",
+      "after": [
+       {
+        "t": "Across for rows, down for columns!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "100. Across for rows, down for columns."
+    }
+   ]
+  }
+ ]
+}

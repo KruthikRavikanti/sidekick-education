@@ -1,0 +1,345 @@
+{
+ "id": "alg1-rn3-3",
+ "tag": "NUMBER SYSTEM · IRRATIONAL PRODUCTS",
+ "title": "Check, don't assume",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "N-RN.B.3-3",
+  "name": "Know nonzero rational x irrational is irrational",
+  "slip": "Thinks irrational times irrational is always irrational"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Multiply a root",
+  "problem": "Is 5 × √3 rational or irrational? Is √2 × √2 rational or irrational?",
+  "kid_answer": "",
+  "answer": "Irrational; rational (2)",
+  "open": true
+ },
+ "facts": [
+  "1 × 1 = 1",
+  "2 × 2 = 4"
+ ],
+ "trick": "A nonzero rational times an irrational is always irrational. But two irrationals can multiply to a rational, like √2 × √2 = 2.",
+ "end": "Check, don't assume!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a product.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "5 × √3"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "The product 5 × √3."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is an irrational times an irrational always irrational?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Always?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Try root 2 times root 2.",
+      "reply": {
+       "yes": [
+        "Not always!",
+        "Root 2 times root 2 is exactly 2. Let's see why."
+       ],
+       "no": "Right! Let's see an example."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "Suppose 5 times root 3 were rational. Divide by 5, and root 3 would be rational.",
+      {
+       "t": "Root 3 isn't rational, so 5 times root 3 is irrational.",
+       "do": [
+        {
+         "op": "line",
+         "id": "p",
+         "text": "irrational",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Now root 2 times root 2. That's a square with side root 2.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "radical",
+         "at": "full",
+         "n": 2
+        }
+       ]
+      },
+      "Its area is exactly 2. Two irrationals made a rational!"
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "√2 × √2"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Is root 2 times root 2 rational or irrational?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "√2 × √2",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "rational: 2",
+        "hear": "rational: 2"
+       },
+       {
+        "id": "no",
+        "t": "irrational",
+        "hear": "irrational"
+       }
+      ],
+      "right": "ok",
+      "hint": "What is the area of a square with side √2?",
+      "not_yet": "Not quite yet. √2 × √2 is exactly 2, and 2 is rational.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "= 2, rational"
+       }
+      ],
+      "after": "Rational! It's 2."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A nonzero rational times an irrational is always irrational. But two irrationals can multiply to a rational, like √2 × √2 = 2!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "5 × √3"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Is 5 × √3 rational or irrational?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "5 × √3",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "irrational",
+        "hear": "irrational"
+       },
+       {
+        "id": "no",
+        "t": "rational",
+        "hear": "rational"
+       }
+      ],
+      "right": "ok",
+      "hint": "Could you divide by 5 to make √3 rational?",
+      "not_yet": "Not quite yet. If 5√3 were rational, dividing by 5 would make √3 rational. It isn't.",
+      "then": [
+       {
+        "op": "line",
+        "id": "f",
+        "text": "irrational"
+       }
+      ],
+      "after": [
+       {
+        "t": "Check, don't assume!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Irrational. Check, don't assume."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,340 @@
+{
+ "id": "alg1-nq2-1",
+ "tag": "QUANTITIES · WHAT TO MEASURE",
+ "title": "Measure what matters",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "N-Q.A.2-1",
+  "name": "Choose which quantities to model",
+  "slip": "Picks something that does not affect the answer"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "What matters?",
+  "problem": "To compare the fuel cost of two cars, which matters most: miles per gallon, or the car's color? To measure how crowded a city is, what quantity would you compute?",
+  "kid_answer": "",
+  "answer": "Miles per gallon; people per square mile",
+  "open": true
+ },
+ "facts": [
+  "40 ÷ 2 = 20"
+ ],
+ "trick": "Ask which quantity really changes the answer, and can be measured. Build a rate from it if you need one.",
+ "end": "Measure what matters!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a question.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "fuel cost of two cars",
+          "miles per gallon?",
+          "color?"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Comparing the fuel cost of two cars."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does a car's color change how much fuel it uses?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Color matters?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Does paint burn gas?",
+      "reply": {
+       "yes": [
+        "It doesn't.",
+        "A red car and a blue car can use exactly the same fuel."
+       ],
+       "no": "Right! Color doesn't matter."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "Fuel cost depends on how far each gallon takes you.",
+      {
+       "t": "So compare miles per gallon. A car getting 40 uses less fuel than one getting 20.",
+       "do": [
+        {
+         "op": "set",
+         "id": "p",
+         "lines": [
+          "fuel cost of two cars",
+          "miles per gallon ✓",
+          "color ✗"
+         ],
+         "when": 0.5
+        }
+       ]
+      },
+      "Color doesn't change the cost, so leave it out."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "how crowded is a city?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! To measure how crowded a city is, what would you compute?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Crowded",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "people per square mile",
+        "hear": "people per square mile"
+       },
+       {
+        "id": "no",
+        "t": "number of parks",
+        "hear": "number of parks"
+       }
+      ],
+      "right": "ok",
+      "hint": "Crowded means many people in a small space.",
+      "not_yet": "Not quite yet. Parks don't measure crowding. People per square mile does.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "people ÷ square miles"
+       }
+      ],
+      "after": "People per square mile!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Ask which quantity really changes the answer, and can be measured. Build a rate from it if you need one!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "fuel cost of two cars",
+        "miles per gallon?",
+        "color?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which matters most for fuel cost?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Matters most",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "miles per gallon",
+        "hear": "miles per gallon"
+       },
+       {
+        "id": "no",
+        "t": "the car's color",
+        "hear": "the car's color"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one changes the fuel used?",
+      "not_yet": "Not quite yet. Color doesn't change the fuel used. Miles per gallon does.",
+      "then": [
+       {
+        "op": "set",
+        "id": "f",
+        "lines": [
+         "fuel cost of two cars",
+         "miles per gallon ✓",
+         "color ✗"
+        ]
+       }
+      ],
+      "after": [
+       {
+        "t": "Measure what matters!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Miles per gallon. Measure what matters."
+    }
+   ]
+  }
+ ]
+}
