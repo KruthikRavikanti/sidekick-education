@@ -1,0 +1,337 @@
+{
+ "id": "ri1112-9-1",
+ "tag": "READING · FOUNDING DOCUMENTS",
+ "title": "Purpose plus the moves that serve it",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.11-12.9-1",
+  "name": "Analyze foundational US documents for themes, purposes, rhetorical features",
+  "slip": "Lists facts instead of analyzing"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Why write it this way?",
+  "problem": "Analyze the purpose and rhetorical features of the Preamble to the Constitution.",
+  "kid_answer": "",
+  "answer": "It states the goals of the new government; \"We the People\" and a parallel list of goals stress unity and shared purpose",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Analysis asks why: what the document is for, and which word choices serve that purpose. Listing facts about it isn't analysis.",
+ "end": "Purpose plus the moves that serve it!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the Preamble.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "text",
+         "at": "full",
+         "text": "We the People of the United States, in Order to form a more perfect Union, establish Justice, insure domestic Tranquility, provide for the common defence, promote the general Welfare, and secure the Blessings of Liberty to ourselves and our Posterity, do ordain and establish this Constitution.",
+         "size": "big",
+         "wide": 880
+        }
+       ]
+      },
+      "The Preamble to the Constitution."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is listing the year it was written an analysis?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "An analysis?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Analysis explains choices.",
+      "reply": {
+       "yes": [
+        "That's a fact.",
+        "Analysis explains why the words were chosen."
+       ],
+       "no": "Right! Explain the choices."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "It opens with We the People: the power comes from the people, all together.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "We the People",
+         "style": "hl",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Then a list of goals, each a verb and a noun: establish Justice, insure Tranquility.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "establish Justice",
+         "style": "under",
+         "when": 0.3
+        },
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "insure domestic Tranquility",
+         "style": "under",
+         "when": 0.5
+        },
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "provide for the common defence",
+         "style": "under",
+         "when": 0.7
+        }
+       ]
+      },
+      "The matching pattern makes the goals feel like one shared plan. Its purpose: to say what the new government is for."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Why start with We the People?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Why",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "power comes from people",
+        "hear": "power comes from people"
+       },
+       {
+        "id": "no",
+        "t": "it was the custom",
+        "hear": "it was the custom"
+       }
+      ],
+      "right": "ok",
+      "hint": "Who is speaking in those words?",
+      "not_yet": "Not quite yet. Starting with the people says they, not a king, give the government its power.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "p",
+        "match": "We the People",
+        "style": "circle"
+       }
+      ],
+      "after": "Power from the people!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Analysis asks why: what the document is for, and which word choices serve that purpose. Listing facts about it isn't analysis!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "text",
+       "at": "full",
+       "text": "We the People of the United States, in Order to form a more perfect Union, establish Justice, insure domestic Tranquility, provide for the common defence, promote the general Welfare, and secure the Blessings of Liberty to ourselves and our Posterity, do ordain and establish this Constitution.",
+       "size": "big",
+       "wide": 880
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the Preamble's purpose?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Purpose",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "states the goals",
+        "hear": "states the goals"
+       },
+       {
+        "id": "no",
+        "t": "lists the laws",
+        "hear": "lists the laws"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does it list laws, or goals?",
+      "not_yet": "Not quite yet. The Preamble lists the goals the Constitution serves.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "f",
+        "match": "We the People",
+        "style": "hl"
+       }
+      ],
+      "after": [
+       {
+        "t": "Purpose plus the moves that serve it!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "To state the goals of the government."
+    }
+   ]
+  }
+ ]
+}

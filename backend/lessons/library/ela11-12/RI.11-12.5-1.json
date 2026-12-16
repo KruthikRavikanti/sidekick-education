@@ -1,0 +1,297 @@
+{
+ "id": "ri1112-5-1",
+ "tag": "READING · JUDGING STRUCTURE",
+ "title": "Name it, then say if it works",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.11-12.5-1",
+  "name": "Evaluate the effectiveness of an author's structure",
+  "slip": "Describes the structure without judging it"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Does it work?",
+  "problem": "Is the structure of \"Darkness Worth Saving\" effective? Does it make the points clear and convincing?",
+  "kid_answer": "",
+  "answer": "Yes: the harm builds urgency, so the fix lands",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Describing the structure is step one. Evaluating means saying whether it works, and why, for this reader and this purpose.",
+ "end": "Name it, then say if it works!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are ways texts are built.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "structures",
+         "at": "full",
+         "on": "problem"
+        }
+       ]
+      },
+      "Ways texts are built."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is saying it's problem and solution an evaluation?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "An evaluation?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "An evaluation judges.",
+      "reply": {
+       "yes": [
+        "That only names it.",
+        "Evaluating says whether the structure works and why."
+       ],
+       "no": "Right! Judge it too."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Name it: the essay is problem, then solution.",
+       "do": [
+        {
+         "op": "signals",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      "Judge it: the harms come first, so we care before we hear the fix.",
+      "Then the short, simple fix feels like relief. The structure works."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Pick the evaluation, not just the description."
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Evaluation",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "harm first makes us care",
+        "hear": "harm first makes us care"
+       },
+       {
+        "id": "no",
+        "t": "it's problem-solution",
+        "hear": "it's problem-solution"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one says whether it works?",
+      "not_yet": "Not quite yet. Problem-solution only names it. Harm first makes us care judges whether it works.",
+      "then": [],
+      "after": "That's an evaluation!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Describing the structure is step one. Evaluating means saying whether it works, and why, for this reader and this purpose!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "structures",
+       "at": "full",
+       "on": "problem"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Is the structure effective?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Effective?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "yes: harm, then fix",
+        "hear": "yes: harm, then fix"
+       },
+       {
+        "id": "no",
+        "t": "no reason needed",
+        "hear": "no reason needed"
+       }
+      ],
+      "right": "ok",
+      "hint": "An evaluation gives a reason.",
+      "not_yet": "Not quite yet. Give a reason: the harm builds urgency, so the fix lands.",
+      "then": [
+       {
+        "op": "signals",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Name it, then say if it works!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Yes. Name it, then say if it works."
+    }
+   ]
+  }
+ ]
+}

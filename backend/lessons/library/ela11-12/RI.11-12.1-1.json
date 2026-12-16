@@ -1,0 +1,348 @@
+{
+ "id": "ri1112-1-1",
+ "tag": "READING · STRONG EVIDENCE",
+ "title": "Cite the sure, flag the unsure",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.11-12.1-1",
+  "name": "Cite strong and thorough evidence, including where the text is uncertain",
+  "slip": "Claims more certainty than the text gives"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "How sure is it?",
+  "problem": "Support a claim about \"Darkness Worth Saving\" and note where the text leaves matters uncertain.",
+  "kid_answer": "",
+  "answer": "Evidence and acknowledged limits",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Quote the lines that clearly support your claim. Then say honestly where the author hedges, with words like suspect or still studying.",
+ "end": "Cite the sure, flag the unsure!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an essay.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "Darkness Worth Saving",
+         "paragraphs": [
+          "We think of darkness as something to chase away. Yet most North Americans can no longer see the Milky Way from home.",
+          "Night light does more than hide stars. Beach lights lead turtle hatchlings inland, and birds fly toward lit towers. Scientists suspect it disturbs our sleep, though they are still studying it.",
+          "The fix is simple: lights that point down. Darkness is worth protecting."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "An essay about light at night."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should you claim more certainty than the text gives?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Claim more?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Look for words like suspect.",
+      "reply": {
+       "yes": [
+        "Match the text.",
+        "If the author hedges, your claim should hedge too."
+       ],
+       "no": "Right! Match the text."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Claim: light at night harms animals. The hatchlings line supports it clearly.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "evidence",
+         "at": "full",
+         "question": "Does light at night cause harm?",
+         "sentences": [
+          "Beach lights lead turtle hatchlings inland.",
+          "Birds fly toward lit towers.",
+          "Scientists suspect it disturbs our sleep."
+         ],
+         "big": false
+        },
+        {
+         "op": "light",
+         "id": "w",
+         "i": 0,
+         "style": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "So does the line about birds drawn to towers.",
+       "do": [
+        {
+         "op": "light",
+         "id": "w",
+         "i": 1,
+         "style": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      "But sleep? The author says scientists suspect it, and research is ongoing. That part is uncertain."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! How sure is the essay that bright nights disturb our sleep?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The sleep claim",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "still uncertain",
+        "hear": "still uncertain"
+       },
+       {
+        "id": "no",
+        "t": "proven",
+        "hear": "proven"
+       }
+      ],
+      "right": "ok",
+      "hint": "Look at the words suspect and still studying.",
+      "not_yet": "Not quite yet. Suspect and still studying mean the author isn't sure yet.",
+      "then": [
+       {
+        "op": "quote",
+        "id": "w",
+        "i": 2,
+        "who": "The author"
+       }
+      ],
+      "after": "Uncertain!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Quote the lines that clearly support your claim. Then say honestly where the author hedges, with words like suspect or still studying!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "evidence",
+       "at": "full",
+       "question": "Does light at night cause harm?",
+       "sentences": [
+        "Beach lights lead turtle hatchlings inland.",
+        "Birds fly toward lit towers.",
+        "Scientists suspect it disturbs our sleep."
+       ],
+       "big": false
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which evidence is strongest?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Strongest evidence",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "hatchlings go inland",
+        "hear": "hatchlings go inland"
+       },
+       {
+        "id": "no",
+        "t": "sleep may suffer",
+        "hear": "sleep may suffer"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one does the author state firmly?",
+      "not_yet": "Not quite yet. The sleep line is hedged. The hatchlings line is stated firmly.",
+      "then": [
+       {
+        "op": "light",
+        "id": "f",
+        "i": 0,
+        "style": "sun"
+       }
+      ],
+      "after": [
+       {
+        "t": "Cite the sure, flag the unsure!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "The hatchlings line. Cite the sure, flag the unsure."
+    }
+   ]
+  }
+ ]
+}

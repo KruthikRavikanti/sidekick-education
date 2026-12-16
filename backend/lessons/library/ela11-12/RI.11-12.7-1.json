@@ -1,0 +1,398 @@
+{
+ "id": "ri1112-7-1",
+ "tag": "READING · MANY SOURCES",
+ "title": "Each source adds a piece",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.11-12.7-1",
+  "name": "Integrate and evaluate multiple sources in different media",
+  "slip": "Leans on one source"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Three sources",
+  "problem": "Use sources in three formats to answer a question, and evaluate each.",
+  "kid_answer": "",
+  "answer": "Integrated and evaluated sources",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Different formats add different pieces: an essay gives reasons, a video gives a firsthand view, a chart gives numbers. Check each one's limits.",
+ "end": "Each source adds a piece!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are three sources.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "table",
+         "at": "full",
+         "head": [
+          "source",
+          "adds",
+          "check"
+         ],
+         "rows": [
+          [
+           "essay",
+           "[a1]",
+           "[c1]"
+          ],
+          [
+           "ranger video",
+           "[a2]",
+           "[c2]"
+          ],
+          [
+           "city chart",
+           "[a3]",
+           "[c3]"
+          ]
+         ]
+        }
+       ]
+      },
+      "Three sources on one question: should our town dim its streetlights?"
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is one source enough for a big question?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "One enough?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Each source sees part of the picture.",
+      "reply": {
+       "yes": [
+        "Use several.",
+        "Each source shows only part of the picture."
+       ],
+       "no": "Right! Use several."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The essay adds reasons. But it's one writer's view.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "p",
+         "slot": "a1",
+         "value": "reasons",
+         "when": 0.3
+        },
+        {
+         "op": "fill",
+         "id": "p",
+         "slot": "c1",
+         "value": "one view",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "A park ranger's video adds a firsthand story. But it's one person.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "p",
+         "slot": "a2",
+         "value": "firsthand story",
+         "when": 0.3
+        },
+        {
+         "op": "fill",
+         "id": "p",
+         "slot": "c2",
+         "value": "one person",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "A city chart adds costs. Check who made it.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "p",
+         "slot": "a3",
+         "value": "costs",
+         "when": 0.3
+        },
+        {
+         "op": "fill",
+         "id": "p",
+         "slot": "c3",
+         "value": "who made it?",
+         "when": 0.7
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Which source gives numbers?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Numbers",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "the city chart",
+        "hear": "the city chart"
+       },
+       {
+        "id": "no",
+        "t": "the ranger video",
+        "hear": "the ranger video"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one shows costs?",
+      "not_yet": "Not quite yet. The video gives a story. The chart gives numbers.",
+      "then": [],
+      "after": "The chart!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Different formats add different pieces: an essay gives reasons, a video gives a firsthand view, a chart gives numbers. Check each one's limits!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "table",
+       "at": "full",
+       "head": [
+        "source",
+        "adds",
+        "check"
+       ],
+       "rows": [
+        [
+         "essay",
+         "[a1]",
+         "[c1]"
+        ],
+        [
+         "ranger video",
+         "[a2]",
+         "[c2]"
+        ],
+        [
+         "city chart",
+         "[a3]",
+         "[c3]"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How should you use the sources?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Best answer uses",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "all three, checked",
+        "hear": "all three, checked"
+       },
+       {
+        "id": "no",
+        "t": "just the essay",
+        "hear": "just the essay"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does one source see everything?",
+      "not_yet": "Not quite yet. Each source adds a piece. Use all three, and check each one.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "a1",
+        "value": "reasons"
+       },
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "a2",
+        "value": "firsthand story"
+       },
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "a3",
+        "value": "costs"
+       }
+      ],
+      "after": [
+       {
+        "t": "Each source adds a piece!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "All three, each checked."
+    }
+   ]
+  }
+ ]
+}

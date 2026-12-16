@@ -1,0 +1,369 @@
+{
+ "id": "ri1112-2-2",
+ "tag": "READING · OBJECTIVE SUMMARY",
+ "title": "Report, don't argue",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.11-12.2-2",
+  "name": "Write an objective summary",
+  "slip": "Adds opinions"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Sum it up fairly",
+  "problem": "Write an objective summary of \"Darkness Worth Saving.\" Does a summary argue?",
+  "kid_answer": "",
+  "answer": "The author shows night light harms animals and possibly sleep, and that simple fixes exist; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "An objective summary reports the author's main points in your own words. It doesn't praise, argue or add your view.",
+ "end": "Report, don't argue!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an essay.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "Darkness Worth Saving",
+         "paragraphs": [
+          "We think of darkness as something to chase away. Yet most North Americans can no longer see the Milky Way from home.",
+          "Night light does more than hide stars. Beach lights lead turtle hatchlings inland, and birds fly toward lit towers. Scientists suspect it disturbs our sleep, though they are still studying it.",
+          "The fix is simple: lights that point down. Darkness is worth protecting."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "An essay about light at night."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should a summary say whether the author is right?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Judge it?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Whose ideas does a summary report?",
+      "reply": {
+       "yes": [
+        "Not in a summary.",
+        "A summary reports. Judging belongs in a response."
+       ],
+       "no": "Right! Just report."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Night light harms animals: the author's point. It goes in.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "tchart",
+         "at": "full",
+         "boxes": [
+          "In a summary",
+          "Leave out"
+         ],
+         "cards": [
+          "night light harms animals",
+          "the fixes are simple",
+          "I love stargazing",
+          "the author exaggerates"
+         ]
+        },
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "night light harms animals",
+         "bin": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "The fixes are simple: another of the author's points.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "the fixes are simple",
+         "bin": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "I love stargazing is my feeling. Leave it out.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "I love stargazing",
+         "bin": 1,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Where does the author exaggerates go?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Goes in",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "leave out",
+        "hear": "leave out"
+       },
+       {
+        "id": "no",
+        "t": "in a summary",
+        "hear": "in a summary"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is it the author's point, or a judgment?",
+      "not_yet": "Not quite yet. That's a judgment about the author. A summary leaves it out.",
+      "then": [
+       {
+        "op": "drop",
+        "id": "w",
+        "card": "the author exaggerates",
+        "bin": 1
+       }
+      ],
+      "after": "Leave it out!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "An objective summary reports the author's main points in your own words. It doesn't praise, argue or add your view!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "tchart",
+       "at": "full",
+       "boxes": [
+        "In a summary",
+        "Leave out"
+       ],
+       "cards": [
+        "night light harms animals",
+        "I love stargazing"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Does a summary argue?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Does a summary argue?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no, it reports",
+        "hear": "no, it reports"
+       },
+       {
+        "id": "no",
+        "t": "yes, it argues",
+        "hear": "yes, it argues"
+       }
+      ],
+      "right": "ok",
+      "hint": "What does a summary do?",
+      "not_yet": "Not quite yet. A summary reports the author's points. It doesn't argue.",
+      "then": [
+       {
+        "op": "drop",
+        "id": "f",
+        "card": "night light harms animals",
+        "bin": 0
+       },
+       {
+        "op": "drop",
+        "id": "f",
+        "card": "I love stargazing",
+        "bin": 1
+       }
+      ],
+      "after": [
+       {
+        "t": "Report, don't argue!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "No. Report, don't argue."
+    }
+   ]
+  }
+ ]
+}

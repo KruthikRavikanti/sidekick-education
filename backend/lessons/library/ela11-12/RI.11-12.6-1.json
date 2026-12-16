@@ -1,0 +1,354 @@
+{
+ "id": "ri1112-6-1",
+ "tag": "READING · STYLE AND CONTENT",
+ "title": "How it's said matters too",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.11-12.6-1",
+  "name": "Determine point of view or purpose where style and content work together",
+  "slip": "Looks only at what is said"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Why does it persuade?",
+  "problem": "How do style and content together make \"Darkness Worth Saving\" persuasive?",
+  "kid_answer": "",
+  "answer": "Facts give reasons; vivid images and short sentences make readers care",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Content is what the author says: facts and reasons. Style is how: images, word choice, sentence length. Strong writing uses both.",
+ "end": "How it's said matters too!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are lines to sort.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "tchart",
+         "at": "full",
+         "boxes": [
+          "Style",
+          "Content"
+         ],
+         "cards": [
+          "The fix is simple.",
+          "hatchlings crawl inland",
+          "most can't see the Milky Way",
+          "lights that point down"
+         ]
+        }
+       ]
+      },
+      "Lines from the essay to sort."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can the way something is written make it more persuasive?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Style helps?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Compare a list of facts with a picture you can see.",
+      "reply": {
+       "no": [
+        "It can.",
+        "A vivid image or a punchy line makes readers care."
+       ],
+       "yes": "Right! Let's sort."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Most can't see the Milky Way is a fact: content.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "p",
+         "card": "most can't see the Milky Way",
+         "bin": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Hatchlings crawling inland is a picture we can see: style that stirs feeling.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "p",
+         "card": "hatchlings crawl inland",
+         "bin": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "The fix is simple: a short, punchy sentence. That's style too.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "p",
+         "card": "The fix is simple.",
+         "bin": 0,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Where does lights that point down go?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Goes in",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "Content",
+        "hear": "Content"
+       },
+       {
+        "id": "no",
+        "t": "Style",
+        "hear": "Style"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is it a fact about the fix, or a way of saying it?",
+      "not_yet": "Not quite yet. It's part of what the fix is: content.",
+      "then": [
+       {
+        "op": "drop",
+        "id": "p",
+        "card": "lights that point down",
+        "bin": 1
+       }
+      ],
+      "after": "Content!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Content is what the author says: facts and reasons. Style is how: images, word choice, sentence length. Strong writing uses both!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "tchart",
+       "at": "full",
+       "boxes": [
+        "Style",
+        "Content"
+       ],
+       "cards": [
+        "The fix is simple.",
+        "hatchlings crawl inland",
+        "most can't see the Milky Way",
+        "lights that point down"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What makes it persuasive?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Why it persuades",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "style and content",
+        "hear": "style and content"
+       },
+       {
+        "id": "no",
+        "t": "content only",
+        "hear": "content only"
+       }
+      ],
+      "right": "ok",
+      "hint": "Do the images help?",
+      "not_yet": "Not quite yet. The facts give reasons, and the images make us care. Both.",
+      "then": [
+       {
+        "op": "drop",
+        "id": "f",
+        "card": "hatchlings crawl inland",
+        "bin": 0
+       },
+       {
+        "op": "drop",
+        "id": "f",
+        "card": "most can't see the Milky Way",
+        "bin": 1
+       }
+      ],
+      "after": [
+       {
+        "t": "How it's said matters too!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Style and content together."
+    }
+   ]
+  }
+ ]
+}

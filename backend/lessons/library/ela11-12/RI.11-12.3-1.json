@@ -1,0 +1,366 @@
+{
+ "id": "ri1112-3-1",
+ "tag": "READING · HOW IDEAS CONNECT",
+ "title": "Show the because",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.11-12.3-1",
+  "name": "Analyze how ideas or events interact and develop",
+  "slip": "Lists events instead of linking them"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Link the ideas",
+  "problem": "Explain how the ideas in \"Darkness Worth Saving\" interact and develop over the text.",
+  "kid_answer": "",
+  "answer": "Spilled light causes several harms, which leads to the call for simple fixes",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Analysis explains how one thing leads to another. A list of events in order is only a timeline; show the because.",
+ "end": "Show the because!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an essay.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "Darkness Worth Saving",
+         "paragraphs": [
+          "We think of darkness as something to chase away. Yet most North Americans can no longer see the Milky Way from home.",
+          "Night light does more than hide stars. Beach lights lead turtle hatchlings inland, and birds fly toward lit towers. Scientists suspect it disturbs our sleep, though they are still studying it.",
+          "The fix is simple: lights that point down. Darkness is worth protecting."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "An essay about light at night."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is listing what the essay says in order an analysis?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "An analysis?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Analysis explains how ideas connect.",
+      "reply": {
+       "yes": [
+        "That's a list.",
+        "Analysis shows how one idea causes or leads to another."
+       ],
+       "no": "Right! Show the links."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Light spills into the sky.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "causeeffect",
+         "at": "full",
+         "causes": [
+          "light spills into the sky"
+         ],
+         "effects": [
+          "?",
+          "?",
+          "?"
+         ],
+         "signal": "so",
+         "big": true
+        }
+       ]
+      },
+      {
+       "t": "So stars disappear, hatchlings head inland, and birds fly toward towers.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "e0",
+         "value": "stars disappear",
+         "when": 0.3
+        },
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "e1",
+         "value": "hatchlings head inland",
+         "when": 0.5
+        },
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "e2",
+         "value": "birds go to towers",
+         "when": 0.7
+        }
+       ]
+      },
+      "Those harms build up, which is why the essay ends with a call for simple fixes."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Is a timeline of the essay's points an analysis?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Analysis?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Does a timeline say why?",
+      "not_yet": "Not quite yet. A timeline shows order. Analysis shows how the ideas cause and build on each other.",
+      "then": [],
+      "after": "No!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Analysis explains how one thing leads to another. A list of events in order is only a timeline; show the because!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "causeeffect",
+       "at": "full",
+       "causes": [
+        "light spills into the sky"
+       ],
+       "effects": [
+        "?",
+        "?",
+        "?"
+       ],
+       "signal": "so",
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How do the ideas connect?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Best analysis",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "light spills, so harm",
+        "hear": "light spills, so harm"
+       },
+       {
+        "id": "no",
+        "t": "first stars, then turtles",
+        "hear": "first stars, then turtles"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one shows the because?",
+      "not_yet": "Not quite yet. First and then only gives order. So shows how one idea causes the next.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "e0",
+        "value": "stars disappear"
+       },
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "e1",
+        "value": "hatchlings head inland"
+       },
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "e2",
+        "value": "birds go to towers"
+       }
+      ],
+      "after": [
+       {
+        "t": "Show the because!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Spilled light causes harm. Show the because."
+    }
+   ]
+  }
+ ]
+}

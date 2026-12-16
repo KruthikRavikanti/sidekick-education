@@ -1,0 +1,352 @@
+{
+ "id": "ri1112-2-1",
+ "tag": "READING · IDEAS THAT WORK TOGETHER",
+ "title": "One idea sets up the next",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.11-12.2-1",
+  "name": "Determine two or more central ideas and analyze how they interact",
+  "slip": "Finds only one idea"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Two ideas",
+  "problem": "Identify two central ideas in \"Darkness Worth Saving\" and how they interact.",
+  "kid_answer": "",
+  "answer": "Light pollution does harm; simple fixes exist; together they make action worth it",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Look for two big ideas, then ask how they connect. Here the harm makes us care, and the simple fix makes acting seem possible.",
+ "end": "One idea sets up the next!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an essay.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "Darkness Worth Saving",
+         "paragraphs": [
+          "We think of darkness as something to chase away. Yet most North Americans can no longer see the Milky Way from home.",
+          "Night light does more than hide stars. Beach lights lead turtle hatchlings inland, and birds fly toward lit towers. Scientists suspect it disturbs our sleep, though they are still studying it.",
+          "The fix is simple: lights that point down. Darkness is worth protecting."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "An essay about light at night."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can an essay have more than one central idea?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "More than one?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Look for a problem and a fix.",
+      "reply": {
+       "no": [
+        "It can.",
+        "Longer essays often build two or more ideas."
+       ],
+       "yes": "Right! Let's find two."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "First idea: light at night harms animals, and maybe people.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "reasoning",
+         "at": "full",
+         "big": true,
+         "first": "night light does harm",
+         "second": "?",
+         "so": "?"
+        }
+       ]
+      },
+      {
+       "t": "Second idea: the fix is simple.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "second",
+         "value": "the fix is simple",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Together: the harm is real and the fix is simple, so we should act.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "so",
+         "value": "so we should act",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Can central ideas build on each other?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Build on each other?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Does the harm make the fix matter?",
+      "not_yet": "Not quite yet. The harm makes us care, and the fix shows we can act. They build.",
+      "then": [
+       {
+        "op": "color",
+        "id": "w",
+        "slot": "so",
+        "style": "sun"
+       }
+      ],
+      "after": "Yes!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Look for two big ideas, then ask how they connect. Here the harm makes us care, and the simple fix makes acting seem possible!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "reasoning",
+       "at": "full",
+       "big": true,
+       "first": "night light does harm",
+       "second": "?",
+       "so": "?"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How do the ideas connect?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "How they connect",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "harm, so act",
+        "hear": "harm, so act"
+       },
+       {
+        "id": "no",
+        "t": "they don't connect",
+        "hear": "they don't connect"
+       }
+      ],
+      "right": "ok",
+      "hint": "What does the harm make us want?",
+      "not_yet": "Not quite yet. The harm shows why, and the simple fix shows how. Together: act.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "second",
+        "value": "the fix is simple"
+       },
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "so",
+        "value": "so we should act"
+       }
+      ],
+      "after": [
+       {
+        "t": "One idea sets up the next!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "The harm makes the fix matter."
+    }
+   ]
+  }
+ ]
+}

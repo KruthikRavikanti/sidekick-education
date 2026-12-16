@@ -1,0 +1,358 @@
+{
+ "id": "ri1112-8-1",
+ "tag": "READING · FOUNDING REASONING",
+ "title": "Rule, facts, conclusion",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.11-12.8-1",
+  "name": "Evaluate reasoning in seminal US texts",
+  "slip": "Summarizes instead of evaluating"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Does it hold up?",
+  "problem": "Evaluate the reasoning in the Declaration of Independence.",
+  "kid_answer": "",
+  "answer": "A general rule about government, a list of grievances as evidence, and independence as the conclusion; it follows if you accept the rule",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Map the argument: the rule it starts from, the facts it offers, and the conclusion. Then judge: do the facts fit the rule, and does the conclusion follow?",
+ "end": "Rule, facts, conclusion!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the argument.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "argument",
+         "at": "full",
+         "claim": "The colonies should break from Britain",
+         "reasons": [
+          {
+           "t": "People may change a government that harms their rights",
+           "ev": [
+            "power comes from the consent of the governed"
+           ]
+          },
+          {
+           "t": "The king harmed their rights",
+           "ev": [
+            "a long list of grievances"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "The argument of the Declaration of Independence."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is a summary of the Declaration an evaluation of its reasoning?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "An evaluation?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Evaluating judges whether it holds up.",
+      "reply": {
+       "yes": [
+        "That only retells.",
+        "Evaluating asks whether the reasons support the conclusion."
+       ],
+       "no": "Right! Judge it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The rule: governments get their power from the consent of the governed, and people may change one that harms their rights.",
+       "do": [
+        {
+         "op": "color",
+         "id": "p",
+         "slot": "r0",
+         "style": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "The facts: a long list of grievances against the king.",
+       "do": [
+        {
+         "op": "color",
+         "id": "p",
+         "slot": "r1",
+         "style": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "The conclusion: the colonies should break away. If you accept the rule and the facts, it follows.",
+       "do": [
+        {
+         "op": "color",
+         "id": "p",
+         "slot": "claim",
+         "style": "sun",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! What does the long list of grievances do in the argument?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The list",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "gives the evidence",
+        "hear": "gives the evidence"
+       },
+       {
+        "id": "no",
+        "t": "states the rule",
+        "hear": "states the rule"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is it a general rule, or specific facts?",
+      "not_yet": "Not quite yet. The rule is about all governments. The list is the specific evidence.",
+      "then": [
+       {
+        "op": "color",
+        "id": "p",
+        "slot": "r1",
+        "style": "sun"
+       }
+      ],
+      "after": "The evidence!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Map the argument: the rule it starts from, the facts it offers, and the conclusion. Then judge: do the facts fit the rule, and does the conclusion follow!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "argument",
+       "at": "full",
+       "claim": "The colonies should break from Britain",
+       "reasons": [
+        {
+         "t": "People may change a government that harms their rights",
+         "ev": [
+          "power comes from the consent of the governed"
+         ]
+        },
+        {
+         "t": "The king harmed their rights",
+         "ev": [
+          "a long list of grievances"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Does the reasoning hold up?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The conclusion",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "follows from the reasons",
+        "hear": "follows from the reasons"
+       },
+       {
+        "id": "no",
+        "t": "has no reasons",
+        "hear": "has no reasons"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does it give a rule and facts?",
+      "not_yet": "Not quite yet. It gives a rule and many facts, and the conclusion follows from them.",
+      "then": [
+       {
+        "op": "color",
+        "id": "f",
+        "slot": "claim",
+        "style": "sun"
+       }
+      ],
+      "after": [
+       {
+        "t": "Rule, facts, conclusion!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "It follows from its rule and facts."
+    }
+   ]
+  }
+ ]
+}

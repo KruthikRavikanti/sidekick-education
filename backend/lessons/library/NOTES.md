@@ -872,3 +872,11 @@
 - `lengths` shows sentence lengths in words for syntax variety; count every word of the sample sentences so the bars are true (11 means 11).
 - `swapword` needs 2 to 5 options.
 - In a Python single-quoted string an apostrophe needs a backslash: doesn\'t.
+
+## Grades 11-12 informational reading (RI.11-12)
+
+- One original essay carries most lessons: "Darkness Worth Saving" (light at night hides stars, misleads turtle hatchlings and birds, may disturb sleep; the fix is lights that point down). The sleep claim is hedged on purpose, for the lesson on uncertainty.
+- A `passage` at full holds about 64 words in 3 paragraphs at a readable size; 74 words in 4 paragraphs came out at 11px.
+- `evidence` sentences are 90 letters at most; `ideatrack` stop labels are 16 letters at most.
+- Founding documents are quoted from the public domain: the Declaration's argument as an `argument` (rule, grievances, conclusion) and the Preamble as `text` with highlights.
+- "easy" is banned in any form, so the essay's fix is "simple".

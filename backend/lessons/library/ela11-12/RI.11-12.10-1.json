@@ -1,0 +1,330 @@
+{
+ "id": "ri1112-10-1",
+ "tag": "READING · READ AND JUDGE",
+ "title": "Find the ideas, then judge the case",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.11-12.10-1",
+  "name": "Read literary nonfiction in the grades 11-CCR band proficiently",
+  "slip": "Retells instead of naming central ideas"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "What's it saying?",
+  "problem": "Read \"Darkness Worth Saving\" and state its central ideas. Was it persuasive? Why?",
+  "kid_answer": "",
+  "answer": "Light pollution causes real harm, and simple fixes exist; a judgment with reasons",
+  "open": true
+ },
+ "facts": [],
+ "trick": "First find the central ideas, the points everything else supports. Then judge whether the author proved them, and say why.",
+ "end": "Find the ideas, then judge the case!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an essay.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "Darkness Worth Saving",
+         "paragraphs": [
+          "We think of darkness as something to chase away. Yet most North Americans can no longer see the Milky Way from home.",
+          "Night light does more than hide stars. Beach lights lead turtle hatchlings inland, and birds fly toward lit towers. Scientists suspect it disturbs our sleep, though they are still studying it.",
+          "The fix is simple: lights that point down. Darkness is worth protecting."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "An essay about light at night."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is a central idea the same as one small detail?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "One detail?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Central ideas are bigger.",
+      "reply": {
+       "yes": [
+        "It's bigger.",
+        "Details support a central idea. The idea covers the whole essay."
+       ],
+       "no": "Right! It's bigger."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "First central idea: light at night does real harm.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "Night light does more",
+         "style": "hl",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Second: the fix is simple.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "The fix is simple",
+         "style": "hl",
+         "when": 0.5
+        }
+       ]
+      },
+      "Everything else in the essay supports one of those two."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Was the essay persuasive? Pick the answer with a reason."
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Persuasive?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "yes: harm, then a fix",
+        "hear": "yes: harm, then a fix"
+       },
+       {
+        "id": "no",
+        "t": "yes: it's long",
+        "hear": "yes: it's long"
+       }
+      ],
+      "right": "ok",
+      "hint": "A judgment needs a reason about the argument.",
+      "not_yet": "Not quite yet. Length isn't a reason. Clear harm plus a simple fix makes it persuasive.",
+      "then": [],
+      "after": "That's a judgment!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "First find the central ideas, the points everything else supports. Then judge whether the author proved them, and say why!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "passage",
+       "at": "full",
+       "title": "Darkness Worth Saving",
+       "paragraphs": [
+        "We think of darkness as something to chase away. Yet most North Americans can no longer see the Milky Way from home.",
+        "Night light does more than hide stars. Beach lights lead turtle hatchlings inland, and birds fly toward lit towers. Scientists suspect it disturbs our sleep, though they are still studying it.",
+        "The fix is simple: lights that point down. Darkness is worth protecting."
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is one central idea?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A central idea",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "night light does harm",
+        "hear": "night light does harm"
+       },
+       {
+        "id": "no",
+        "t": "turtles crawl",
+        "hear": "turtles crawl"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which covers the whole essay?",
+      "not_yet": "Not quite yet. Turtles crawling is a detail. The harm of night light is a central idea.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "f",
+        "match": "Night light does more",
+        "style": "hl"
+       },
+       {
+        "op": "highlight",
+        "id": "f",
+        "match": "The fix is simple",
+        "style": "hl"
+       }
+      ],
+      "after": [
+       {
+        "t": "Find the ideas, then judge the case!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Night light does harm. Then judge the case."
+    }
+   ]
+  }
+ ]
+}

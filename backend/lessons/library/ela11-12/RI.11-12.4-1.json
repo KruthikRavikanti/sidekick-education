@@ -1,0 +1,370 @@
+{
+ "id": "ri1112-4-1",
+ "tag": "READING · A KEY WORD GROWS",
+ "title": "Track the word as it changes",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.11-12.4-1",
+  "name": "Analyze how an author uses and refines the meaning of a key term",
+  "slip": "Keeps one fixed meaning"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Watch the word",
+  "problem": "How does the author use and refine the meaning of \"darkness\" across \"Darkness Worth Saving\"?",
+  "kid_answer": "",
+  "answer": "It shifts from something to chase away to something worth protecting",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Authors can reshape a word as they go. Note what the word means at the start, and watch for the spot where it turns.",
+ "end": "Track the word as it changes!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an essay.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "Darkness Worth Saving",
+         "paragraphs": [
+          "We think of darkness as something to chase away. Yet most North Americans can no longer see the Milky Way from home.",
+          "Night light does more than hide stars. Beach lights lead turtle hatchlings inland, and birds fly toward lit towers. Scientists suspect it disturbs our sleep, though they are still studying it.",
+          "The fix is simple: lights that point down. Darkness is worth protecting."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "An essay about light at night."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can a word's meaning grow within one essay?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Grow?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Compare the first and last lines.",
+      "reply": {
+       "no": [
+        "It can.",
+        "The first line and the last line use darkness very differently."
+       ],
+       "yes": "Right! Let's track it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "At the start, darkness is something to chase away.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "ideatrack",
+         "at": "full",
+         "idea": "darkness",
+         "stops": [
+          {
+           "where": "start",
+           "how": "chase it away"
+          },
+          {
+           "where": "middle",
+           "how": "animals need it"
+          },
+          {
+           "where": "end",
+           "how": "worth protecting"
+          }
+         ]
+        },
+        {
+         "op": "stop",
+         "id": "w",
+         "n": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "In the middle, it's what turtles and birds need to find their way.",
+       "do": [
+        {
+         "op": "stop",
+         "id": "w",
+         "n": 2,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "By the end, darkness is worth protecting.",
+       "do": [
+        {
+         "op": "stop",
+         "id": "w",
+         "n": 3,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! At the end, how does the author see darkness?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "At the end",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "worth protecting",
+        "hear": "worth protecting"
+       },
+       {
+        "id": "no",
+        "t": "something to fear",
+        "hear": "something to fear"
+       }
+      ],
+      "right": "ok",
+      "hint": "Read the last sentence.",
+      "not_yet": "Not quite yet. The last line calls darkness something worth protecting.",
+      "then": [
+       {
+        "op": "color",
+        "id": "w",
+        "i": 2,
+        "style": "sun"
+       }
+      ],
+      "after": "Worth protecting!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Authors can reshape a word as they go. Note what the word means at the start, and watch for the spot where it turns!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "ideatrack",
+       "at": "full",
+       "idea": "darkness",
+       "stops": [
+        {
+         "where": "start",
+         "how": "chase it away"
+        },
+        {
+         "where": "middle",
+         "how": "animals need it"
+        },
+        {
+         "where": "end",
+         "how": "worth protecting"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How does darkness change?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The word darkness",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "grows more valuable",
+        "hear": "grows more valuable"
+       },
+       {
+        "id": "no",
+        "t": "never changes",
+        "hear": "never changes"
+       }
+      ],
+      "right": "ok",
+      "hint": "Compare the start and end.",
+      "not_yet": "Not quite yet. It starts as something to chase away and ends as something worth protecting.",
+      "then": [
+       {
+        "op": "all",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Track the word as it changes!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "From something to chase away to worth protecting."
+    }
+   ]
+  }
+ ]
+}
