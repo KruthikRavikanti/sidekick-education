@@ -1,0 +1,393 @@
+{
+ "id": "rl910-4-1",
+ "tag": "LITERATURE · WORD CHOICE AND TONE",
+ "title": "Words add up to a tone",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.9-10.4-1",
+  "name": "Analyze the cumulative impact of word choices on meaning and tone (formal vs informal, sense of time and place)",
+  "slip": "Names words without their effect"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Feel the tone",
+  "problem": "How do the author's word choices build the tone across \"The Recital\"? Does formal vs informal diction change tone?",
+  "kid_answer": "",
+  "answer": "Shook, whispered and wobbled build a tense tone that shifts to calm triumph with silent and smiling; yes",
+  "open": true
+ },
+ "facts": [],
+ "trick": "One word can hint at a tone. Many words together build it. Track how the words change from start to end.",
+ "end": "Words add up to a tone!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "The Recital",
+         "paragraphs": [
+          "Lena had practiced the sonata for months. Backstage, her hands shook. \"I'm not going out there,\" she whispered.",
+          "Then she remembered her grandmother, who taught her the first notes on an old kitchen piano.",
+          "Lena walked onstage. Her first note wobbled. By the last one, the hall was silent, and she was smiling."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "A short story called The Recital."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does one word decide the whole tone of a story?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "One word?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Tone builds up across many words.",
+      "reply": {
+       "yes": [
+        "Not usually.",
+        "Tone builds as many words pile up together."
+       ],
+       "no": "Right! They add up."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Shook, whispered, wobbled: small, shaky words. They build a tense tone.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "tchart",
+         "at": "full",
+         "boxes": [
+          "Tense",
+          "Triumphant"
+         ],
+         "cards": [
+          "shook",
+          "whispered",
+          "wobbled",
+          "silent",
+          "smiling"
+         ]
+        },
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "shook",
+         "bin": 0,
+         "when": 0.3
+        },
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "whispered",
+         "bin": 0,
+         "when": 0.5
+        },
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "wobbled",
+         "bin": 0,
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Then silent and smiling: the tone turns calm and proud.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "silent",
+         "bin": 1,
+         "when": 0.4
+        },
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "smiling",
+         "bin": 1,
+         "when": 0.7
+        }
+       ]
+      },
+      "The words add up to a shift: from tense to triumphant."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "twotexts",
+       "at": "full",
+       "left": {
+        "title": "Informal",
+        "text": "\"I'm not going out there.\""
+       },
+       "right": {
+        "title": "Formal",
+        "text": "\"I shall not proceed to the stage.\""
+       },
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Does formal or informal wording change the tone?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Changes tone?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Do the two lines sound like the same person?",
+      "not_yet": "Not quite yet. The informal line sounds scared and real. The formal one sounds stiff and distant.",
+      "then": [],
+      "after": "Yes! It changes the tone."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "One word can hint at a tone. Many words together build it. Track how the words change from start to end!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "tchart",
+       "at": "full",
+       "boxes": [
+        "Tense",
+        "Triumphant"
+       ],
+       "cards": [
+        "silent",
+        "smiling"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What tone do the last words build?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Tone at the end",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "calm and proud",
+        "hear": "calm and proud"
+       },
+       {
+        "id": "no",
+        "t": "tense and shaky",
+        "hear": "tense and shaky"
+       }
+      ],
+      "right": "ok",
+      "hint": "What do silent and smiling suggest?",
+      "not_yet": "Not quite yet. Tense fits the start. By the end, silent and smiling make it calm and proud.",
+      "then": [
+       {
+        "op": "drop",
+        "id": "f",
+        "card": "silent",
+        "bin": 1
+       },
+       {
+        "op": "drop",
+        "id": "f",
+        "card": "smiling",
+        "bin": 1
+       }
+      ],
+      "after": [
+       {
+        "t": "Words add up to a tone!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Calm and proud. Words add up to a tone."
+    }
+   ]
+  }
+ ]
+}

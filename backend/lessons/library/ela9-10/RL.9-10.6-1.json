@@ -1,0 +1,326 @@
+{
+ "id": "rl910-6-1",
+ "tag": "LITERATURE · CULTURE AND POINT OF VIEW",
+ "title": "Read it on its own terms",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.9-10.6-1",
+  "name": "Analyze a point of view or cultural experience reflected in literature from outside the US",
+  "slip": "Judges a story only by their own culture"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Half-Moons",
+  "problem": "What cultural experience does this story set in Korea reflect? Cite the text. Should you judge it only by your own culture?",
+  "kid_answer": "",
+  "answer": "The Chuseok harvest holiday, when families gather and make songpyeon together; \"the hands working together\" shows togetherness matters most; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Look for what the story's culture values, and quote the words that show it. Judge it by its own world, not only yours.",
+ "end": "Read it on its own terms!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "Half-Moons",
+         "paragraphs": [
+          "At Chuseok, the harvest holiday, Jiho's family crowded into Grandmother's kitchen in Busan to shape songpyeon, half-moon rice cakes.",
+          "Jiho's were lumpy. \"The shape matters less than the hands working together,\" Grandmother said."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "A story set in Busan, Korea."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should you judge this family only by how your own family does holidays?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Only your way?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What does this story's world value?",
+      "reply": {
+       "yes": [
+        "Try their view.",
+        "Read it on its own terms first. Ask what this family values."
+       ],
+       "no": "Right! Read it on its terms."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Chuseok is a harvest holiday in Korea. The whole family gathers.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "At Chuseok",
+         "style": "hl",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "They make songpyeon together, half-moon rice cakes.",
+       "do": []
+      },
+      {
+       "t": "Grandmother says the hands working together matter more than the shape.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "\"The shape matters",
+         "style": "hl",
+         "when": 0.5
+        }
+       ]
+      },
+      "So the story shows a culture that values family togetherness over perfect results."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Should you judge the story only by your own culture?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Only yours?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no, its own terms",
+        "hear": "no, its own terms"
+       },
+       {
+        "id": "no",
+        "t": "yes, compare to mine",
+        "hear": "yes, compare to mine"
+       }
+      ],
+      "right": "ok",
+      "hint": "What does Grandmother say matters most?",
+      "not_yet": "Not quite yet. Judging only by your culture misses what this family values. Read it on its own terms.",
+      "then": [],
+      "after": "No! Its own terms."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Look for what the story's culture values, and quote the words that show it. Judge it by its own world, not only yours!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "passage",
+       "at": "full",
+       "title": "Half-Moons",
+       "paragraphs": [
+        "At Chuseok, the harvest holiday, Jiho's family crowded into Grandmother's kitchen in Busan to shape songpyeon, half-moon rice cakes.",
+        "Jiho's were lumpy. \"The shape matters less than the hands working together,\" Grandmother said."
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does the family value most?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "They value",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "working together",
+        "hear": "working together"
+       },
+       {
+        "id": "no",
+        "t": "perfect shapes",
+        "hear": "perfect shapes"
+       }
+      ],
+      "right": "ok",
+      "hint": "What does Grandmother say?",
+      "not_yet": "Not quite yet. Grandmother says the shape matters less than hands working together.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "f",
+        "match": "\"The shape matters",
+        "style": "hl"
+       }
+      ],
+      "after": [
+       {
+        "t": "Read it on its own terms!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Working together. Read it on its own terms."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,369 @@
+{
+ "id": "rl910-2-2",
+ "tag": "LITERATURE · OBJECTIVE SUMMARY",
+ "title": "What happened, not how you felt",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.9-10.2-2",
+  "name": "Write an objective summary",
+  "slip": "Mixes reactions into a summary"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Sum it up fairly",
+  "problem": "Write an objective summary of \"The Recital.\" Does a summary include your reaction?",
+  "kid_answer": "",
+  "answer": "Lena gets stage fright, remembers her grandmother, and plays her sonata; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "An objective summary tells what happens in the story, in your own words. Your reactions belong somewhere else.",
+ "end": "What happened, not how you felt!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "The Recital",
+         "paragraphs": [
+          "Lena had practiced the sonata for months. Backstage, her hands shook. \"I'm not going out there,\" she whispered.",
+          "Then she remembered her grandmother, who taught her the first notes on an old kitchen piano.",
+          "Lena walked onstage. Her first note wobbled. By the last one, the hall was silent, and she was smiling."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "A short story called The Recital."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does I'd be scared too belong in a summary?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Belongs?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Is it about the story, or about you?",
+      "reply": {
+       "yes": [
+        "Not in a summary.",
+        "That's your reaction. A summary tells what happens."
+       ],
+       "no": "Right! That's a reaction."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Lena was afraid backstage: that happened. In it goes.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "tchart",
+         "at": "full",
+         "boxes": [
+          "In a summary",
+          "Leave out"
+         ],
+         "cards": [
+          "Lena was afraid backstage",
+          "She played the whole piece",
+          "I'd be scared too",
+          "The story is so moving"
+         ]
+        },
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "Lena was afraid backstage",
+         "bin": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "She played the whole piece: that happened too.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "She played the whole piece",
+         "bin": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "I'd be scared too is my reaction. Leave it out.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "I'd be scared too",
+         "bin": 1,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Does a summary include your reaction, like the story is so moving?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Include it?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no, leave it out",
+        "hear": "no, leave it out"
+       },
+       {
+        "id": "no",
+        "t": "yes, add it",
+        "hear": "yes, add it"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is it about the story's events?",
+      "not_yet": "Not quite yet. The story is so moving is how you felt. A summary sticks to what happens.",
+      "then": [
+       {
+        "op": "drop",
+        "id": "w",
+        "card": "The story is so moving",
+        "bin": 1
+       }
+      ],
+      "after": "No! Leave it out."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "An objective summary tells what happens in the story, in your own words. Your reactions belong somewhere else!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "tchart",
+       "at": "full",
+       "boxes": [
+        "In a summary",
+        "Leave out"
+       ],
+       "cards": [
+        "Lena was afraid backstage",
+        "I'd be scared too"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which line belongs in the summary?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Belongs",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "Lena was afraid",
+        "hear": "Lena was afraid"
+       },
+       {
+        "id": "no",
+        "t": "I'd be scared too",
+        "hear": "I'd be scared too"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one tells what happened?",
+      "not_yet": "Not quite yet. I'd be scared too is a reaction. Lena was afraid backstage is what happened.",
+      "then": [
+       {
+        "op": "drop",
+        "id": "f",
+        "card": "Lena was afraid backstage",
+        "bin": 0
+       },
+       {
+        "op": "drop",
+        "id": "f",
+        "card": "I'd be scared too",
+        "bin": 1
+       }
+      ],
+      "after": [
+       {
+        "t": "What happened, not how you felt!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Lena was afraid. What happened, not how you felt."
+    }
+   ]
+  }
+ ]
+}

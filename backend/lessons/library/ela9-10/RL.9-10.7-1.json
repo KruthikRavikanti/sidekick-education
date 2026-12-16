@@ -1,0 +1,362 @@
+{
+ "id": "rl910-7-1",
+ "tag": "LITERATURE · TWO ART FORMS",
+ "title": "What does each one stress?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.9-10.7-1",
+  "name": "Analyze the representation of a subject in two different artistic mediums",
+  "slip": "Lists differences without analyzing them"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "One wave, two ways",
+  "problem": "A short poem and Hokusai's print \"The Great Wave\" show the same kind of wave. Compare what each emphasizes. Is \"they are different\" analysis?",
+  "kid_answer": "",
+  "answer": "The poem stresses sound and fear over time; the print stresses the wave's huge size in one frozen moment, with tiny boats and a tiny Mount Fuji; both show nature's power; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Ask what each art form can do best. A poem has sound and time. A picture has size, color and one frozen moment.",
+ "end": "What does each one stress?",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a poem.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "poem",
+         "at": "full",
+         "lines": [
+          "The wave climbs, roaring,",
+          "a mountain made of water,",
+          "and the small boats hold their breath."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "A short poem about a wave."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can a poem show what a sound is like?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Show sound?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Look for the word roaring.",
+      "reply": {
+       "no": [
+        "It can!",
+        "Words like roaring let you hear the wave."
+       ],
+       "yes": "Right! Let's compare."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The poem gives sound and feeling: roaring, and boats that hold their breath.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "twoversions",
+         "at": "full",
+         "big": true,
+         "labels": {
+          "text": "Poem",
+          "other": "Print",
+          "both": "Both"
+         },
+         "text": "?",
+         "other": "?",
+         "both": "?"
+        },
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "text",
+         "value": "sound, fear, time",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Hokusai's print freezes one moment. The wave towers over tiny boats and a tiny Mount Fuji.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "other",
+         "value": "huge size, one moment",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Both show how powerful nature is.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "both",
+         "value": "nature's power",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Is saying they are different an analysis?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Analysis?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no, say what each stresses",
+        "hear": "no, say what each stresses"
+       },
+       {
+        "id": "no",
+        "t": "yes, that's enough",
+        "hear": "yes, that's enough"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does it say what each one makes you notice?",
+      "not_yet": "Not quite yet. Saying they differ is a start. Analysis says what each one stresses, and why.",
+      "then": [
+       {
+        "op": "color",
+        "id": "w",
+        "slot": "other",
+        "style": "sun"
+       }
+      ],
+      "after": "No! Say what each stresses."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Ask what each art form can do best. A poem has sound and time. A picture has size, color and one frozen moment!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "twoversions",
+       "at": "full",
+       "big": true,
+       "labels": {
+        "text": "Poem",
+        "other": "Print",
+        "both": "Both"
+       },
+       "text": "sound, fear, time",
+       "other": "?",
+       "both": "nature's power"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does the print stress?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The print stresses",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "the wave's huge size",
+        "hear": "the wave's huge size"
+       },
+       {
+        "id": "no",
+        "t": "the roaring sound",
+        "hear": "the roaring sound"
+       }
+      ],
+      "right": "ok",
+      "hint": "Can a picture make a sound?",
+      "not_yet": "Not quite yet. Sound is the poem's strength. The print stresses the wave's huge size.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "other",
+        "value": "huge size, one moment"
+       }
+      ],
+      "after": [
+       {
+        "t": "What does each one stress?",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "The wave's huge size."
+    }
+   ]
+  }
+ ]
+}

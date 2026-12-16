@@ -1,0 +1,359 @@
+{
+ "id": "rl910-1-1",
+ "tag": "LITERATURE · THOROUGH EVIDENCE",
+ "title": "Quote, then explain each one",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.9-10.1-1",
+  "name": "Cite strong and thorough evidence for explicit and inferred meaning",
+  "slip": "Drops in a quote with no explanation"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Back up a claim",
+  "problem": "In \"The Recital,\" make a claim about Lena and support it with two quotes, explaining each. Is a quote without explanation thorough evidence?",
+  "kid_answer": "",
+  "answer": "Lena is brave though afraid: \"her hands shook\" shows fear, and \"Lena walked onstage\" shows she acts anyway; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Thorough evidence means a quote plus your explanation. Say what each quote shows and how it backs your claim.",
+ "end": "Quote, then explain each one!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "The Recital",
+         "paragraphs": [
+          "Lena had practiced the sonata for months. Backstage, her hands shook. \"I'm not going out there,\" she whispered.",
+          "Then she remembered her grandmother, who taught her the first notes on an old kitchen piano.",
+          "Lena walked onstage. Her first note wobbled. By the last one, the hall was silent, and she was smiling."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "A short story called The Recital."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is a quote on its own enough to prove a claim?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Quote alone?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Does the reader know why you chose it?",
+      "reply": {
+       "yes": [
+        "Not quite.",
+        "A quote needs your explanation, or the reader has to guess what it proves."
+       ],
+       "no": "Right! Explain it too."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "My claim: Lena is brave, even though she is afraid.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "e",
+         "piece": "evidence",
+         "at": "full",
+         "question": "Claim: Lena is brave, even though she is afraid.",
+         "sentences": [
+          "Lena had practiced the sonata for months.",
+          "Backstage, her hands shook.",
+          "She remembered her grandmother.",
+          "Lena walked onstage."
+         ],
+         "big": false
+        }
+       ]
+      },
+      {
+       "t": "Backstage, her hands shook. That shows she is afraid.",
+       "do": [
+        {
+         "op": "light",
+         "id": "e",
+         "i": 1,
+         "style": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Lena walked onstage. That shows she acts anyway, which is bravery.",
+       "do": [
+        {
+         "op": "light",
+         "id": "e",
+         "i": 3,
+         "style": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Two quotes, and each one explained.",
+       "do": [
+        {
+         "op": "quote",
+         "id": "e",
+         "i": 3,
+         "who": "The story",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Is a quote without an explanation thorough evidence?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Thorough?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no, explain it",
+        "hear": "no, explain it"
+       },
+       {
+        "id": "no",
+        "t": "yes, it's enough",
+        "hear": "yes, it's enough"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does the quote say why it proves the claim?",
+      "not_yet": "Not quite yet. Without an explanation, the reader can't see how the quote proves your claim.",
+      "then": [],
+      "after": "No! Explain it."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Thorough evidence means a quote plus your explanation. Say what each quote shows and how it backs your claim!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "evidence",
+       "at": "full",
+       "question": "Claim: Lena is brave, even though she is afraid.",
+       "sentences": [
+        "Lena had practiced the sonata for months.",
+        "Backstage, her hands shook.",
+        "She remembered her grandmother.",
+        "Lena walked onstage."
+       ],
+       "big": false
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which quote shows Lena acting bravely?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Shows she's brave",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "she walked onstage",
+        "hear": "she walked onstage"
+       },
+       {
+        "id": "no",
+        "t": "she practiced a lot",
+        "hear": "she practiced a lot"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which quote shows her facing her fear?",
+      "not_yet": "Not quite yet. Practicing shows hard work. Walking onstage while afraid shows bravery.",
+      "then": [
+       {
+        "op": "light",
+        "id": "f",
+        "i": 3,
+        "style": "sun"
+       }
+      ],
+      "after": [
+       {
+        "t": "Quote, then explain each one!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Lena walked onstage. Quote, then explain."
+    }
+   ]
+  }
+ ]
+}

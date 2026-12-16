@@ -1,0 +1,387 @@
+{
+ "id": "rl910-9-1",
+ "tag": "LITERATURE · TRANSFORMING A SOURCE",
+ "title": "Find the source, then the changes",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.9-10.9-1",
+  "name": "Analyze how an author draws on and transforms source material (Shakespeare and Ovid)",
+  "slip": "Misses the source behind a work"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Old story, new play",
+  "problem": "Shakespeare's Romeo and Juliet draws on Ovid's tale of Pyramus and Thisbe. How does Shakespeare transform the source? Is noticing the source the first step?",
+  "kid_answer": "",
+  "answer": "He keeps two young lovers kept apart and a tragic misunderstanding, but moves it to Verona, turns forbidding parents into feuding families, and swaps the crack in the wall for a balcony; yes",
+  "open": true
+ },
+ "facts": [],
+ "trick": "First find the source. Then sort what the new work keeps and what it changes, and ask why it changes it.",
+ "end": "Find the source, then the changes!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two stories.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Ovid: Pyramus and Thisbe",
+          "Shakespeare: Romeo and Juliet"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Two stories, centuries apart."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is noticing the source the first step?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "First step?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Can you compare without knowing the original?",
+      "reply": {
+       "no": [
+        "It is!",
+        "You can't see the changes until you know the original."
+       ],
+       "yes": "Right! Then compare."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "Both are about two young lovers kept apart, and a tragic misunderstanding.",
+      {
+       "t": "Ovid's lovers live in Babylon and whisper through a crack in a wall. Their parents forbid them.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "tchart",
+         "at": "full",
+         "boxes": [
+          "Ovid",
+          "Shakespeare"
+         ],
+         "cards": [
+          "Babylon",
+          "a crack in a wall",
+          "parents forbid",
+          "Verona",
+          "a balcony",
+          "families feud"
+         ]
+        },
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "Babylon",
+         "bin": 0,
+         "when": 0.3
+        },
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "a crack in a wall",
+         "bin": 0,
+         "when": 0.5
+        },
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "parents forbid",
+         "bin": 0,
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Shakespeare moves it to Verona, uses a balcony, and makes the families feud.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "Verona",
+         "bin": 1,
+         "when": 0.3
+        },
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "a balcony",
+         "bin": 1,
+         "when": 0.5
+        },
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "families feud",
+         "bin": 1,
+         "when": 0.7
+        }
+       ]
+      },
+      "The feud makes the whole city part of the conflict, not just two families."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! What does Shakespeare change the parents' rule into?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Shakespeare's change",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "a family feud",
+        "hear": "a family feud"
+       },
+       {
+        "id": "no",
+        "t": "a crack in a wall",
+        "hear": "a crack in a wall"
+       }
+      ],
+      "right": "ok",
+      "hint": "What divides Romeo and Juliet?",
+      "not_yet": "Not quite yet. The crack in the wall is from Ovid. Shakespeare turns the parents' rule into a feud between families.",
+      "then": [
+       {
+        "op": "color",
+        "id": "w",
+        "bin": 1,
+        "style": "sun"
+       }
+      ],
+      "after": "A family feud!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "First find the source. Then sort what the new work keeps and what it changes, and ask why it changes it!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "tchart",
+       "at": "full",
+       "boxes": [
+        "Ovid",
+        "Shakespeare"
+       ],
+       "cards": [
+        "a crack in a wall",
+        "a balcony"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does Shakespeare keep from Ovid?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Kept from Ovid",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "lovers kept apart",
+        "hear": "lovers kept apart"
+       },
+       {
+        "id": "no",
+        "t": "the balcony",
+        "hear": "the balcony"
+       }
+      ],
+      "right": "ok",
+      "hint": "What do both stories share?",
+      "not_yet": "Not quite yet. The balcony is Shakespeare's change. Both keep two lovers kept apart.",
+      "then": [
+       {
+        "op": "drop",
+        "id": "f",
+        "card": "a crack in a wall",
+        "bin": 0
+       },
+       {
+        "op": "drop",
+        "id": "f",
+        "card": "a balcony",
+        "bin": 1
+       }
+      ],
+      "after": [
+       {
+        "t": "Find the source, then the changes!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Two lovers kept apart. Find the source, then the changes."
+    }
+   ]
+  }
+ ]
+}

@@ -765,3 +765,11 @@
 - The court-versus-news lesson uses a skateboard ban, a low-stakes ruling with no side to take.
 - The founding-document lesson quotes the Declaration's opening (public domain) and names equality, rights that can't be taken away, and consent of the governed. It describes the ideas and takes no position.
 - The brief's 'Is "the author is wrong" objective?' became "the author is mistaken": "wrong" is banned in kid-facing text, problem line included.
+
+## Grades 9-10 literature (RL.9-10.1-1 to RL.9-10.9-1)
+
+- One original story, "The Recital" (Lena, stage fright, a memory of her grandmother at the piano; about 55 words), carries evidence, summary, theme, character, tone and flashback.
+- The culture lesson uses an original story, "Half-Moons", about Chuseok in Busan: a family making songpyeon together. Keep cultural details plain and accurate, and frame the question as reading the story on its own terms.
+- The two-mediums lesson pairs a short original poem with Hokusai's "The Great Wave", described in words (it is a woodblock print, so the box says Print).
+- The Ovid and Shakespeare lesson names the shared shape (two lovers kept apart, a tragic misunderstanding) and the changes (Babylon to Verona, wall crack to balcony, forbidding parents to a feud) without describing the deaths.
+- Avoid round-number dates unless they are backed: "about 1,600 years apart" was refused; "centuries apart" is enough.

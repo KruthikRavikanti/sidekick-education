@@ -1,0 +1,374 @@
+{
+ "id": "rl910-10-1",
+ "tag": "LITERATURE · GRADES 9-10 STORIES",
+ "title": "Who, wanted, but, so, then",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.9-10.10-1",
+  "name": "Read literature in the grades 9-10 band proficiently",
+  "slip": "Skips harder stories"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The Recital",
+  "problem": "Read \"The Recital\" and summarize it. What is a developing theme?",
+  "kid_answer": "",
+  "answer": "Lena wanted to play her sonata, but stage fright hit, so she remembered her grandmother and played, smiling at the end; courage can come from the people who believed in you",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Sum up a story in five parts: who, wanted, but, so and then. Then ask what idea keeps growing.",
+ "end": "Who, wanted, but, so, then!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "The Recital",
+         "paragraphs": [
+          "Lena had practiced the sonata for months. Backstage, her hands shook. \"I'm not going out there,\" she whispered.",
+          "Then she remembered her grandmother, who taught her the first notes on an old kitchen piano.",
+          "Lena walked onstage. Her first note wobbled. By the last one, the hall was silent, and she was smiling."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "A short story called The Recital."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does the story's ending matter for the summary?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Ending matters?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "How does Lena feel at the end?",
+      "reply": {
+       "no": [
+        "It does!",
+        "The ending shows how the problem worked out."
+       ],
+       "yes": "Right! Let's sum it up."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Lena wanted to play her sonata, but stage fright hit.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "summary",
+         "at": "full",
+         "big": true,
+         "somebody": "Lena",
+         "wanted": "to play her sonata",
+         "but": "stage fright hit",
+         "so": "?",
+         "then": "?"
+        }
+       ]
+      },
+      {
+       "t": "So she remembered her grandmother, and then she played and smiled.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "so",
+         "value": "she remembered Grandma",
+         "when": 0.4
+        },
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "then",
+         "value": "she played and smiled",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Put it together.",
+       "do": [
+        {
+         "op": "join",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "theme",
+       "at": "full",
+       "big": true,
+       "topic": "courage",
+       "learns": "?",
+       "message": "?"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What theme is developing in the story?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Theme",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "love can give courage",
+        "hear": "love can give courage"
+       },
+       {
+        "id": "no",
+        "t": "pianos are old",
+        "hear": "pianos are old"
+       }
+      ],
+      "right": "ok",
+      "hint": "What helps Lena walk onstage?",
+      "not_yet": "Not quite yet. That's a detail, not a message. Remembering her grandmother gives Lena courage.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "y",
+        "slot": "learns",
+        "value": "Grandma's love steadies her"
+       },
+       {
+        "op": "fill",
+        "id": "y",
+        "slot": "message",
+        "value": "love can give us courage"
+       }
+      ],
+      "after": "Love can give courage!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Sum up a story in five parts: who, wanted, but, so and then. Then ask what idea keeps growing!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "summary",
+       "at": "full",
+       "big": true,
+       "somebody": "Lena",
+       "wanted": "to play her sonata",
+       "but": "stage fright hit",
+       "so": "she remembered Grandma",
+       "then": "she played and smiled"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What was Lena's problem?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Lena's problem",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "stage fright",
+        "hear": "stage fright"
+       },
+       {
+        "id": "no",
+        "t": "a broken piano",
+        "hear": "a broken piano"
+       }
+      ],
+      "right": "ok",
+      "hint": "What happens backstage?",
+      "not_yet": "Not quite yet. Her hands shook and she didn't want to go out. Her problem was stage fright.",
+      "then": [
+       {
+        "op": "join",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Who, wanted, but, so, then!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Stage fright. Who, wanted, but, so, then."
+    }
+   ]
+  }
+ ]
+}

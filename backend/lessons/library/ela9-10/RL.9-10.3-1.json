@@ -1,0 +1,372 @@
+{
+ "id": "rl910-3-1",
+ "tag": "LITERATURE · COMPLEX CHARACTERS",
+ "title": "Two pulls drive the plot",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.9-10.3-1",
+  "name": "Analyze how complex characters develop, interact, and advance plot or theme",
+  "slip": "Lists traits instead of analyzing"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Torn in two",
+  "problem": "How does Lena's conflicting motivation advance the plot and theme of \"The Recital\"? Is a list of traits an analysis?",
+  "kid_answer": "",
+  "answer": "She wants to play but fears the stage, which creates the tension, and choosing to play shows the theme that love can give courage; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A complex character wants two things that pull against each other. Show how that pull creates the plot, and what the choice reveals.",
+ "end": "Two pulls drive the plot!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "The Recital",
+         "paragraphs": [
+          "Lena had practiced the sonata for months. Backstage, her hands shook. \"I'm not going out there,\" she whispered.",
+          "Then she remembered her grandmother, who taught her the first notes on an old kitchen piano.",
+          "Lena walked onstage. Her first note wobbled. By the last one, the hall was silent, and she was smiling."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "A short story called The Recital."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does Lena want only one thing?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "One thing?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "She practiced for months, but backstage...",
+      "reply": {
+       "yes": [
+        "Look again.",
+        "She wants to play, but she also wants to run from the stage."
+       ],
+       "no": "Right! She's pulled two ways."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "One pull: she practiced for months and wants to play.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "tchart",
+         "at": "full",
+         "boxes": [
+          "Wants to play",
+          "Wants to hide"
+         ],
+         "cards": [
+          "practiced for months",
+          "wants to play",
+          "hands shook",
+          "\"I'm not going out\""
+         ]
+        },
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "practiced for months",
+         "bin": 0,
+         "when": 0.3
+        },
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "wants to play",
+         "bin": 0,
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "The other pull: her hands shook. I'm not going out there.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "hands shook",
+         "bin": 1,
+         "when": 0.3
+        },
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "\"I'm not going out\"",
+         "bin": 1,
+         "when": 0.6
+        }
+       ]
+      },
+      "That tug of war is the story's tension. Her choice to play shows the theme: love gave her courage."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Is a list of Lena's traits an analysis?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Analysis?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no, link it to the plot",
+        "hear": "no, link it to the plot"
+       },
+       {
+        "id": "no",
+        "t": "yes, list them",
+        "hear": "yes, list them"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does a list show how her choices move the story?",
+      "not_yet": "Not quite yet. A list names traits. Analysis shows how her conflict drives the plot and the theme.",
+      "then": [
+       {
+        "op": "color",
+        "id": "w",
+        "bin": 1,
+        "style": "sun"
+       }
+      ],
+      "after": "No! Link it to the plot."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A complex character wants two things that pull against each other. Show how that pull creates the plot, and what the choice reveals!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "tchart",
+       "at": "full",
+       "boxes": [
+        "Wants to play",
+        "Wants to hide"
+       ],
+       "cards": [
+        "wants to play",
+        "hands shook"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Where does the story's tension come from?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The tension comes from",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "wanting two things",
+        "hear": "wanting two things"
+       },
+       {
+        "id": "no",
+        "t": "the old piano",
+        "hear": "the old piano"
+       }
+      ],
+      "right": "ok",
+      "hint": "What two things pull against each other?",
+      "not_yet": "Not quite yet. The piano is a detail. The tension comes from wanting to play and wanting to hide.",
+      "then": [
+       {
+        "op": "drop",
+        "id": "f",
+        "card": "wants to play",
+        "bin": 0
+       },
+       {
+        "op": "drop",
+        "id": "f",
+        "card": "hands shook",
+        "bin": 1
+       }
+      ],
+      "after": [
+       {
+        "t": "Two pulls drive the plot!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Lena wanting two things. Two pulls drive the plot."
+    }
+   ]
+  }
+ ]
+}

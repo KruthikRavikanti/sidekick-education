@@ -1,0 +1,348 @@
+{
+ "id": "rl910-5-1",
+ "tag": "LITERATURE · STRUCTURE AND TIME",
+ "title": "Name the choice, then its effect",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.9-10.5-1",
+  "name": "Analyze how choices about structure, order, and time (pacing, flashbacks) create mystery, tension, surprise",
+  "slip": "Names the structure with no effect"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "A step back in time",
+  "problem": "How does the flashback in \"The Recital\" create tension or surprise? Is \"it has a flashback\" analysis?",
+  "kid_answer": "",
+  "answer": "It pauses the action right when Lena might quit, which builds tension and explains what gives her courage; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "When a story jumps back in time, ask why it jumps there. A flashback can pause the action, build suspense, or explain a choice.",
+ "end": "Name the choice, then its effect!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "The Recital",
+         "paragraphs": [
+          "Lena had practiced the sonata for months. Backstage, her hands shook. \"I'm not going out there,\" she whispered.",
+          "Then she remembered her grandmother, who taught her the first notes on an old kitchen piano.",
+          "Lena walked onstage. Her first note wobbled. By the last one, the hall was silent, and she was smiling."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "A short story called The Recital."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does paragraph 2 happen backstage, right now?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Right now?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "When did her grandmother teach her?",
+      "reply": {
+       "yes": [
+        "Look again.",
+        "Paragraph 2 jumps back to when her grandmother taught her. That's a flashback."
+       ],
+       "no": "Right! It jumps back."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Backstage, Lena says she won't go out. We wait to see what she'll do.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "flow",
+         "at": "full",
+         "steps": [
+          "backstage: hands shake",
+          "flashback: Grandma's piano",
+          "onstage: she plays"
+         ]
+        },
+        {
+         "op": "color",
+         "id": "w",
+         "i": 0,
+         "style": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Right then, the story jumps back to Grandma's piano. The action pauses.",
+       "do": [
+        {
+         "op": "color",
+         "id": "w",
+         "i": 1,
+         "style": "orange",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "That pause builds tension, and it explains where her courage comes from.",
+       "do": [
+        {
+         "op": "color",
+         "id": "w",
+         "i": 2,
+         "style": "lime",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Is saying it has a flashback enough analysis?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Enough?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no, say its effect",
+        "hear": "no, say its effect"
+       },
+       {
+        "id": "no",
+        "t": "yes, that's enough",
+        "hear": "yes, that's enough"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does it say what the flashback does?",
+      "not_yet": "Not quite yet. Naming the flashback is a start. Analysis says what it does: it pauses the action and explains her courage.",
+      "then": [],
+      "after": "No! Say its effect."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "When a story jumps back in time, ask why it jumps there. A flashback can pause the action, build suspense, or explain a choice!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "flow",
+       "at": "full",
+       "steps": [
+        "backstage: hands shake",
+        "flashback: Grandma's piano",
+        "onstage: she plays"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does the flashback do?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The flashback",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "pauses and builds tension",
+        "hear": "pauses and builds tension"
+       },
+       {
+        "id": "no",
+        "t": "ends the story",
+        "hear": "ends the story"
+       }
+      ],
+      "right": "ok",
+      "hint": "Where does it come in the story?",
+      "not_yet": "Not quite yet. The flashback comes in the middle, right when Lena might quit. It pauses the action and builds tension.",
+      "then": [
+       {
+        "op": "color",
+        "id": "f",
+        "i": 1,
+        "style": "orange"
+       }
+      ],
+      "after": [
+       {
+        "t": "Name the choice, then its effect!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "It pauses the action and builds tension."
+    }
+   ]
+  }
+ ]
+}

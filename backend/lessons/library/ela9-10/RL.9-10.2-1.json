@@ -1,0 +1,374 @@
+{
+ "id": "rl910-2-1",
+ "tag": "LITERATURE · HOW A THEME GROWS",
+ "title": "A theme is a sentence, traced",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.9-10.2-1",
+  "name": "Analyze how a theme emerges and is shaped by specific details",
+  "slip": "Names a topic without tracing it"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Trace the theme",
+  "problem": "Trace how a theme emerges and is refined across \"The Recital,\" citing details. Is \"the theme is courage\" a full analysis?",
+  "kid_answer": "",
+  "answer": "Love can give us courage: her hands shake, she remembers her grandmother, then she plays and smiles; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A theme is a full sentence, not one word. Trace it: show the detail where it starts, where it turns, and where it lands.",
+ "end": "A theme is a sentence, traced!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "The Recital",
+         "paragraphs": [
+          "Lena had practiced the sonata for months. Backstage, her hands shook. \"I'm not going out there,\" she whispered.",
+          "Then she remembered her grandmother, who taught her the first notes on an old kitchen piano.",
+          "Lena walked onstage. Her first note wobbled. By the last one, the hall was silent, and she was smiling."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "A short story called The Recital."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the single word courage a theme?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "One word?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What does the story say about courage?",
+      "reply": {
+       "yes": [
+        "It's a topic.",
+        "A theme says something about the topic: love can give us courage."
+       ],
+       "no": "Right! It needs a full sentence."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Paragraph 1: her hands shook. Fear takes over.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "ideatrack",
+         "at": "full",
+         "idea": "love can give us courage",
+         "stops": [
+          {
+           "where": "Paragraph 1",
+           "how": "fear takes over"
+          },
+          {
+           "where": "Paragraph 2",
+           "how": "love steps in"
+          },
+          {
+           "where": "Paragraph 3",
+           "how": "courage wins"
+          }
+         ]
+        },
+        {
+         "op": "stop",
+         "id": "w",
+         "n": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Paragraph 2: she remembers her grandmother. Love steps in.",
+       "do": [
+        {
+         "op": "stop",
+         "id": "w",
+         "n": 2,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Paragraph 3: she plays and smiles. Courage wins.",
+       "do": [
+        {
+         "op": "stop",
+         "id": "w",
+         "n": 3,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Is the theme is courage a full analysis?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Full analysis?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no, trace a sentence",
+        "hear": "no, trace a sentence"
+       },
+       {
+        "id": "no",
+        "t": "yes, it's enough",
+        "hear": "yes, it's enough"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does it say what the story shows about courage?",
+      "not_yet": "Not quite yet. Courage is only a topic. Say the theme as a sentence and trace the details.",
+      "then": [
+       {
+        "op": "all",
+        "id": "w"
+       }
+      ],
+      "after": "No! Trace a full sentence."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A theme is a full sentence, not one word. Trace it: show the detail where it starts, where it turns, and where it lands!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "ideatrack",
+       "at": "full",
+       "idea": "love can give us courage",
+       "stops": [
+        {
+         "where": "Paragraph 1",
+         "how": "fear takes over"
+        },
+        {
+         "where": "Paragraph 2",
+         "how": "love steps in"
+        },
+        {
+         "where": "Paragraph 3",
+         "how": "courage wins"
+        }
+       ]
+      },
+      {
+       "op": "stop",
+       "id": "f",
+       "n": 1
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Where does the theme turn?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Where it turns",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "she remembers Grandma",
+        "hear": "she remembers Grandma"
+       },
+       {
+        "id": "no",
+        "t": "her first note wobbled",
+        "hear": "her first note wobbled"
+       }
+      ],
+      "right": "ok",
+      "hint": "When does Lena's fear start to change?",
+      "not_yet": "Not quite yet. The wobble comes after she's onstage. The turn is the memory of her grandmother.",
+      "then": [
+       {
+        "op": "stop",
+        "id": "f",
+        "n": 2
+       }
+      ],
+      "after": [
+       {
+        "t": "A theme is a sentence, traced!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "When Lena remembers her grandmother."
+    }
+   ]
+  }
+ ]
+}
