@@ -1,0 +1,352 @@
+{
+ "id": "rl1112-3-1",
+ "tag": "LITERATURE · AUTHOR'S CHOICES",
+ "title": "Ask why it was set up this way",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.11-12.3-1",
+  "name": "Analyze the impact of an author's choices about story elements",
+  "slip": "Describes the setting without asking why"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Why there, why then?",
+  "problem": "How does the author's choice of setting or order of events affect \"The Last Shift\"?",
+  "kid_answer": "",
+  "answer": "Setting it on his last day makes every small act feel like goodbye",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Describing the setting says what. Analysis asks why the author chose it, and what it does to the story.",
+ "end": "Ask why it was set up this way!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "The Last Shift",
+         "paragraphs": [
+          "For forty years, Mr. Okafor opened his repair shop at seven. On his last day, his daughter found him polishing a pocket watch that had never worked.",
+          "\"Why fix it now?\" she asked. He only smiled and wound it once. The hands stayed still.",
+          "She locked the door behind them. Later she swore she heard ticking in her coat pocket."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "A short story called The Last Shift."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is saying the story takes place in a repair shop an analysis?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "An analysis?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Analysis asks why.",
+      "reply": {
+       "yes": [
+        "That only describes.",
+        "Analysis says what the choice does to the story."
+       ],
+       "no": "Right! Ask why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The choice: the story happens on his last day.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "reasoning",
+         "at": "full",
+         "big": true,
+         "first": "set on his last day",
+         "second": "?",
+         "so": "?"
+        }
+       ]
+      },
+      {
+       "t": "So the small act of winding a watch carries extra weight.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "second",
+         "value": "he winds one watch",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "It feels like a goodbye.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "so",
+         "value": "it feels like goodbye",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Is describing the setting an analysis of the choice?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Analysis?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Does describing say what the choice does?",
+      "not_yet": "Not quite yet. Describing names it. Analysis explains its effect: every act feels like goodbye.",
+      "then": [
+       {
+        "op": "color",
+        "id": "w",
+        "slot": "so",
+        "style": "sun"
+       }
+      ],
+      "after": "No!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Describing the setting says what. Analysis asks why the author chose it, and what it does to the story!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "reasoning",
+       "at": "full",
+       "big": true,
+       "first": "set on his last day",
+       "second": "?",
+       "so": "?"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Why set it on his last day?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Effect of the last day",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "acts feel like goodbye",
+        "hear": "acts feel like goodbye"
+       },
+       {
+        "id": "no",
+        "t": "it's in a shop",
+        "hear": "it's in a shop"
+       }
+      ],
+      "right": "ok",
+      "hint": "What does the last day do to small moments?",
+      "not_yet": "Not quite yet. In a shop only describes. On his last day, every act feels like goodbye.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "second",
+        "value": "he winds one watch"
+       },
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "so",
+        "value": "it feels like goodbye"
+       }
+      ],
+      "after": [
+       {
+        "t": "Ask why it was set up this way!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Every act feels like goodbye."
+    }
+   ]
+  }
+ ]
+}

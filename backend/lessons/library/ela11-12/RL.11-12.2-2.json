@@ -1,0 +1,369 @@
+{
+ "id": "rl1112-2-2",
+ "tag": "LITERATURE · OBJECTIVE SUMMARY",
+ "title": "Events, not praise",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.11-12.2-2",
+  "name": "Write an objective summary",
+  "slip": "Adds praise or opinions"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Sum it up fairly",
+  "problem": "Write an objective summary of \"The Last Shift.\" Is praise objective?",
+  "kid_answer": "",
+  "answer": "On his last day a repairman winds a broken watch; later his daughter seems to hear it tick; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "An objective summary tells what happens, in your own words. Praise, like a beautiful ending, is your opinion, so it stays out.",
+ "end": "Events, not praise!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "The Last Shift",
+         "paragraphs": [
+          "For forty years, Mr. Okafor opened his repair shop at seven. On his last day, his daughter found him polishing a pocket watch that had never worked.",
+          "\"Why fix it now?\" she asked. He only smiled and wound it once. The hands stayed still.",
+          "She locked the door behind them. Later she swore she heard ticking in her coat pocket."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "A short story called The Last Shift."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does saying the story is beautiful belong in an objective summary?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Belongs?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Is beautiful an event or an opinion?",
+      "reply": {
+       "yes": [
+        "That's an opinion.",
+        "Beautiful is your judgment. A summary sticks to what happens."
+       ],
+       "no": "Right! It's an opinion."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "His last day at the shop: an event. In it goes.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "tchart",
+         "at": "full",
+         "boxes": [
+          "In a summary",
+          "Leave out"
+         ],
+         "cards": [
+          "his last day at the shop",
+          "he winds a broken watch",
+          "a beautiful ending",
+          "the best story ever"
+         ]
+        },
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "his last day at the shop",
+         "bin": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "He winds a broken watch: another event.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "he winds a broken watch",
+         "bin": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "A beautiful ending is praise. Leave it out.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "a beautiful ending",
+         "bin": 1,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Where does the best story ever go?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Goes in",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "leave out",
+        "hear": "leave out"
+       },
+       {
+        "id": "no",
+        "t": "in a summary",
+        "hear": "in a summary"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is it an event or an opinion?",
+      "not_yet": "Not quite yet. Best story ever is praise, an opinion. Leave it out.",
+      "then": [
+       {
+        "op": "drop",
+        "id": "w",
+        "card": "the best story ever",
+        "bin": 1
+       }
+      ],
+      "after": "Leave it out!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "An objective summary tells what happens, in your own words. Praise, like a beautiful ending, is your opinion, so it stays out!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "tchart",
+       "at": "full",
+       "boxes": [
+        "In a summary",
+        "Leave out"
+       ],
+       "cards": [
+        "his last day at the shop",
+        "a beautiful ending"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Is praise objective?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Is praise objective?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no, it's opinion",
+        "hear": "no, it's opinion"
+       },
+       {
+        "id": "no",
+        "t": "yes, if true",
+        "hear": "yes, if true"
+       }
+      ],
+      "right": "ok",
+      "hint": "Whose view is praise?",
+      "not_yet": "Not quite yet. Praise is the reader's view, not an event. It isn't objective.",
+      "then": [
+       {
+        "op": "drop",
+        "id": "f",
+        "card": "his last day at the shop",
+        "bin": 0
+       },
+       {
+        "op": "drop",
+        "id": "f",
+        "card": "a beautiful ending",
+        "bin": 1
+       }
+      ],
+      "after": [
+       {
+        "t": "Events, not praise!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "No. Events, not praise."
+    }
+   ]
+  }
+ ]
+}

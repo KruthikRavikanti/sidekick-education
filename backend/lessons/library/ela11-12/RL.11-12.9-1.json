@@ -1,0 +1,351 @@
+{
+ "id": "rl1112-9-1",
+ "tag": "LITERATURE · AMERICAN CLASSICS",
+ "title": "Same theme, different moves",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.11-12.9-1",
+  "name": "Show knowledge of foundational American works and how they treat similar themes",
+  "slip": "Summarizes plots instead of comparing themes"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Two classics",
+  "problem": "How do two foundational American works from the same period treat a similar theme?",
+  "kid_answer": "",
+  "answer": "Emerson urges self-trust in an essay of advice; Thoreau shows it by living it at Walden",
+  "open": true
+ },
+ "facts": [
+  "1854 − 1841 = 13"
+ ],
+ "trick": "Find the shared theme. Then compare how each writer treats it: the form they use, and what they ask of the reader.",
+ "end": "Same theme, different moves!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two classics.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "twotexts",
+         "at": "full",
+         "left": {
+          "title": "Emerson, 1841",
+          "text": "Trust thyself: every heart vibrates to that iron string."
+         },
+         "right": {
+          "title": "Thoreau, 1854",
+          "text": "I went to the woods because I wished to live deliberately."
+         },
+         "big": true
+        }
+       ]
+      },
+      "Lines from Emerson and Thoreau."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is a plot summary of each book a comparison of themes?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A comparison?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Compare how each handles the idea.",
+      "reply": {
+       "yes": [
+        "Compare the treatment.",
+        "Say how each writer handles the shared idea."
+       ],
+       "no": "Right! Compare the treatment."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Shared theme: trust yourself and live on your own terms.",
+       "do": []
+      },
+      {
+       "t": "Emerson tells us directly: Trust thyself. It's advice, in an essay.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "side": 0,
+         "match": "Trust thyself",
+         "style": "hl",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Thoreau shows it: he went to the woods to live deliberately. It's his own experiment.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "side": 1,
+         "match": "live deliberately",
+         "style": "hl",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! How does Thoreau treat the theme?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Thoreau",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "shows it by living it",
+        "hear": "shows it by living it"
+       },
+       {
+        "id": "no",
+        "t": "only gives advice",
+        "hear": "only gives advice"
+       }
+      ],
+      "right": "ok",
+      "hint": "Did he tell, or go and do?",
+      "not_yet": "Not quite yet. Emerson gives advice. Thoreau went to the woods and lived it.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "p",
+        "side": 1,
+        "match": "I went to the woods",
+        "style": "sun"
+       }
+      ],
+      "after": "He lives it!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Find the shared theme. Then compare how each writer treats it: the form they use, and what they ask of the reader!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "twotexts",
+       "at": "full",
+       "left": {
+        "title": "Emerson, 1841",
+        "text": "Trust thyself: every heart vibrates to that iron string."
+       },
+       "right": {
+        "title": "Thoreau, 1854",
+        "text": "I went to the woods because I wished to live deliberately."
+       },
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How do they differ?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The comparison",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "advice vs. experiment",
+        "hear": "advice vs. experiment"
+       },
+       {
+        "id": "no",
+        "t": "both are long",
+        "hear": "both are long"
+       }
+      ],
+      "right": "ok",
+      "hint": "How does each handle self-trust?",
+      "not_yet": "Not quite yet. Length isn't a theme. Emerson advises; Thoreau experiments.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "f",
+        "side": 0,
+        "match": "Trust thyself",
+        "style": "hl"
+       },
+       {
+        "op": "highlight",
+        "id": "f",
+        "side": 1,
+        "match": "live deliberately",
+        "style": "hl"
+       }
+      ],
+      "after": [
+       {
+        "t": "Same theme, different moves!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Emerson advises; Thoreau lives it."
+    }
+   ]
+  }
+ ]
+}

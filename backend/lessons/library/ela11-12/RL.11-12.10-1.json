@@ -1,0 +1,371 @@
+{
+ "id": "rl1112-10-1",
+ "tag": "LITERATURE · READ CLOSELY",
+ "title": "Sum it up, then find the pull",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.11-12.10-1",
+  "name": "Read literature in the grades 11-CCR band proficiently",
+  "slip": "Retells every detail"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Sum it up",
+  "problem": "Read \"The Last Shift\" and summarize it. What themes are in tension?",
+  "kid_answer": "",
+  "answer": "On his last day, a repairman winds a broken watch; his daughter later hears ticking. Letting go pulls against holding on",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Summarize the story in a few lines. Then look for two ideas pulling against each other; that pull is often where the meaning lives.",
+ "end": "Sum it up, then find the pull!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "The Last Shift",
+         "paragraphs": [
+          "For forty years, Mr. Okafor opened his repair shop at seven. On his last day, his daughter found him polishing a pocket watch that had never worked.",
+          "\"Why fix it now?\" she asked. He only smiled and wound it once. The hands stayed still.",
+          "She locked the door behind them. Later she swore she heard ticking in her coat pocket."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "A short story called The Last Shift."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should a summary retell every detail?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Every detail?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Keep only what matters most.",
+      "reply": {
+       "yes": [
+        "Keep it short.",
+        "A summary keeps the main events, not every detail."
+       ],
+       "no": "Right! Keep it short."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Mr. Okafor wanted to finish his last day.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "summary",
+         "at": "full",
+         "big": true,
+         "somebody": "Mr. Okafor",
+         "wanted": "to finish his last day",
+         "but": "?",
+         "so": "?",
+         "then": "?"
+        }
+       ]
+      },
+      {
+       "t": "But a watch had never worked. So he wound it once.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "but",
+         "value": "a watch never worked",
+         "when": 0.3
+        },
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "so",
+         "value": "he wound it once",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Then his daughter heard ticking.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "then",
+         "value": "she heard ticking",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Which two themes pull against each other?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Themes in tension",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "letting go, holding on",
+        "hear": "letting go, holding on"
+       },
+       {
+        "id": "no",
+        "t": "sports, weather",
+        "hear": "sports, weather"
+       }
+      ],
+      "right": "ok",
+      "hint": "He's leaving, yet he fixes the watch.",
+      "not_yet": "Not quite yet. He is leaving the shop, but he keeps tending the watch: letting go against holding on.",
+      "then": [
+       {
+        "op": "join",
+        "id": "w"
+       }
+      ],
+      "after": "That's the pull!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Summarize the story in a few lines. Then look for two ideas pulling against each other; that pull is often where the meaning lives!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "summary",
+       "at": "full",
+       "big": true,
+       "somebody": "Mr. Okafor",
+       "wanted": "to finish his last day",
+       "but": "?",
+       "so": "?",
+       "then": "?"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the story about?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Summary",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "his last day, a watch",
+        "hear": "his last day, a watch"
+       },
+       {
+        "id": "no",
+        "t": "every word he said",
+        "hear": "every word he said"
+       }
+      ],
+      "right": "ok",
+      "hint": "Keep only the main events.",
+      "not_yet": "Not quite yet. A summary keeps the main events: his last day, the watch and the ticking.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "but",
+        "value": "a watch never worked"
+       },
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "so",
+        "value": "he wound it once"
+       },
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "then",
+        "value": "she heard ticking"
+       },
+       {
+        "op": "join",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Sum it up, then find the pull!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "His last day and a watch. Find the pull."
+    }
+   ]
+  }
+ ]
+}

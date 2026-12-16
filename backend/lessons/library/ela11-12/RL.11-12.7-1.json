@@ -1,0 +1,339 @@
+{
+ "id": "rl1112-7-1",
+ "tag": "LITERATURE · TWO STAGINGS",
+ "title": "Compare the choices, judge the effect",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.11-12.7-1",
+  "name": "Analyze multiple interpretations of a story or drama",
+  "slip": "Says which one they liked without reasons"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Two productions",
+  "problem": "Compare how two productions interpret the ending of \"The Last Shift\" and evaluate each.",
+  "kid_answer": "",
+  "answer": "A makes the ticking real and magical; B keeps it uncertain, closer to the text; B fits the story's open ending better",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Each production makes choices the text left open. Compare what each one chose, then judge which fits the text better, and why.",
+ "end": "Compare the choices, judge the effect!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two stagings.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "twotexts",
+         "at": "full",
+         "left": {
+          "title": "Production A",
+          "text": "A clear tick plays as the lights fade. The watch has come back to life."
+         },
+         "right": {
+          "title": "Production B",
+          "text": "The stage stays silent. She touches her pocket and smiles, unsure."
+         },
+         "big": true
+        }
+       ]
+      },
+      "Two stagings of the ending."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is I liked the second one an evaluation?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "An evaluation?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "An evaluation gives a reason.",
+      "reply": {
+       "yes": [
+        "Give a reason.",
+        "Say why one works better, based on the text."
+       ],
+       "no": "Right! Give a reason."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Production A plays a clear tick. The watch is alive: a magical answer.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "side": 0,
+         "match": "A clear tick plays",
+         "style": "hl",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Production B stays silent. She smiles, unsure: the question stays open.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "side": 1,
+         "match": "The stage stays silent",
+         "style": "hl",
+         "when": 0.5
+        }
+       ]
+      },
+      "The story never settles the ticking, so B stays closer to the text. A is clearer but loses the mystery."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Which production keeps the story's question open?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Keeps it open",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "Production B",
+        "hear": "Production B"
+       },
+       {
+        "id": "no",
+        "t": "Production A",
+        "hear": "Production A"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one answers the question for us?",
+      "not_yet": "Not quite yet. A answers it with a clear tick. B leaves it open.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "p",
+        "side": 1,
+        "match": "unsure",
+        "style": "sun"
+       }
+      ],
+      "after": "Production B!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Each production makes choices the text left open. Compare what each one chose, then judge which fits the text better, and why!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "twotexts",
+       "at": "full",
+       "left": {
+        "title": "Production A",
+        "text": "A clear tick plays as the lights fade. The watch has come back to life."
+       },
+       "right": {
+        "title": "Production B",
+        "text": "The stage stays silent. She touches her pocket and smiles, unsure."
+       },
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which is an evaluation?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Evaluation",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "B fits the open ending",
+        "hear": "B fits the open ending"
+       },
+       {
+        "id": "no",
+        "t": "I liked B",
+        "hear": "I liked B"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one gives a reason?",
+      "not_yet": "Not quite yet. I liked B is a preference. B fits the open ending gives a reason.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "f",
+        "side": 1,
+        "match": "The stage stays silent",
+        "style": "hl"
+       }
+      ],
+      "after": [
+       {
+        "t": "Compare the choices, judge the effect!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "B fits the open ending. Judge the effect."
+    }
+   ]
+  }
+ ]
+}

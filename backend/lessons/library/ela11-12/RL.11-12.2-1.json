@@ -1,0 +1,352 @@
+{
+ "id": "rl1112-2-1",
+ "tag": "LITERATURE · THEMES TOGETHER",
+ "title": "One theme feeds the other",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.11-12.2-1",
+  "name": "Determine two or more themes and analyze how they interact",
+  "slip": "Stops at one theme"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Two themes",
+  "problem": "Identify two themes in \"The Last Shift\" and analyze how they interact and build on each other.",
+  "kid_answer": "",
+  "answer": "Letting go is hard; love passes between generations; he lets go of the shop by handing something on",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Name two themes as sentences. Then ask how one shapes the other. Here, giving something to his daughter is how he lets go.",
+ "end": "One theme feeds the other!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "The Last Shift",
+         "paragraphs": [
+          "For forty years, Mr. Okafor opened his repair shop at seven. On his last day, his daughter found him polishing a pocket watch that had never worked.",
+          "\"Why fix it now?\" she asked. He only smiled and wound it once. The hands stayed still.",
+          "She locked the door behind them. Later she swore she heard ticking in her coat pocket."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "A short story called The Last Shift."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can a story have more than one theme?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "More than one?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Think about the shop and the daughter.",
+      "reply": {
+       "no": [
+        "It can.",
+        "This story has at least two."
+       ],
+       "yes": "Right! Let's find two."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Theme one: letting go of your life's work is hard.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "reasoning",
+         "at": "full",
+         "big": true,
+         "first": "letting go is hard",
+         "second": "?",
+         "so": "?"
+        }
+       ]
+      },
+      {
+       "t": "Theme two: love passes from parent to child.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "second",
+         "value": "love passes on",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Together: he lets go by handing something on.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "so",
+         "value": "he lets go by giving",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Do these two themes build on each other?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Build on each other?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "How does he manage to let go?",
+      "not_yet": "Not quite yet. Passing the watch on is how he lets go. The themes build.",
+      "then": [
+       {
+        "op": "color",
+        "id": "w",
+        "slot": "so",
+        "style": "sun"
+       }
+      ],
+      "after": "Yes!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Name two themes as sentences. Then ask how one shapes the other. Here, giving something to his daughter is how he lets go!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "reasoning",
+       "at": "full",
+       "big": true,
+       "first": "letting go is hard",
+       "second": "?",
+       "so": "?"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How do the themes connect?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "How they connect",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "he lets go by giving",
+        "hear": "he lets go by giving"
+       },
+       {
+        "id": "no",
+        "t": "they don't connect",
+        "hear": "they don't connect"
+       }
+      ],
+      "right": "ok",
+      "hint": "What helps him let go?",
+      "not_yet": "Not quite yet. Handing on the watch is how he lets go. The themes connect.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "second",
+        "value": "love passes on"
+       },
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "so",
+        "value": "he lets go by giving"
+       }
+      ],
+      "after": [
+       {
+        "t": "One theme feeds the other!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "He lets go by giving. One theme feeds the other."
+    }
+   ]
+  }
+ ]
+}

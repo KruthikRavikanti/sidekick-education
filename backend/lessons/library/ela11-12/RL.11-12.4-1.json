@@ -1,0 +1,333 @@
+{
+ "id": "rl1112-4-1",
+ "tag": "LITERATURE · DOUBLE MEANINGS",
+ "title": "Both meanings can be at work",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.11-12.4-1",
+  "name": "Analyze the impact of word choices with multiple meanings",
+  "slip": "Names the word without showing its effect"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "One word, two jobs",
+  "problem": "How does the word \"still\" add to the meaning and tone of \"The Last Shift\"?",
+  "kid_answer": "",
+  "answer": "It means not moving, and also even now: the watch stops, yet his care goes on",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A word with two meanings can do two jobs at once. Say both meanings, then say what the pair adds to the story.",
+ "end": "Both meanings can be at work!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a word.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "multimeaning",
+         "at": "full",
+         "word": "still",
+         "meanings": [
+          "not moving",
+          "even now"
+         ],
+         "sentence": "The hands stayed still."
+        },
+        {
+         "op": "sentence",
+         "id": "p"
+        }
+       ]
+      },
+      "The word still, in the line The hands stayed still."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is naming the word still enough for an analysis?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Enough?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Say what it adds.",
+      "reply": {
+       "yes": [
+        "Say what it adds.",
+        "Name both meanings and their effect."
+       ],
+       "no": "Right! Say what it adds."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Still can mean not moving: the hands didn't turn.",
+       "do": [
+        {
+         "op": "pick",
+         "id": "p",
+         "i": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "It can also mean even now.",
+       "do": [
+        {
+         "op": "pick",
+         "id": "p",
+         "i": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      "Both fit. The watch stopped, yet something of him goes on. The word adds a quiet hope to a sad moment."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Which meaning of still shows the watch didn't move?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Meaning",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "not moving",
+        "hear": "not moving"
+       },
+       {
+        "id": "no",
+        "t": "even now",
+        "hear": "even now"
+       }
+      ],
+      "right": "ok",
+      "hint": "The hands stayed what?",
+      "not_yet": "Not quite yet. Not moving describes the hands. Even now is the second layer.",
+      "then": [
+       {
+        "op": "pick",
+        "id": "p",
+        "i": 0
+       }
+      ],
+      "after": "Not moving!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A word with two meanings can do two jobs at once. Say both meanings, then say what the pair adds to the story!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "multimeaning",
+       "at": "full",
+       "word": "still",
+       "meanings": [
+        "not moving",
+        "even now"
+       ],
+       "sentence": "The hands stayed still."
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does still add?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "What still adds",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "loss and hope at once",
+        "hear": "loss and hope at once"
+       },
+       {
+        "id": "no",
+        "t": "nothing extra",
+        "hear": "nothing extra"
+       }
+      ],
+      "right": "ok",
+      "hint": "Do both meanings fit?",
+      "not_yet": "Not quite yet. Not moving shows loss; even now hints that his care goes on. Both at once.",
+      "then": [
+       {
+        "op": "sentence",
+        "id": "f"
+       },
+       {
+        "op": "pick",
+        "id": "f",
+        "i": 1
+       }
+      ],
+      "after": [
+       {
+        "t": "Both meanings can be at work!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Loss and hope at once."
+    }
+   ]
+  }
+ ]
+}

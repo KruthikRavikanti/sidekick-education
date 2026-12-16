@@ -1,0 +1,324 @@
+{
+ "id": "rl1112-5-1",
+ "tag": "LITERATURE · WHERE IT ENDS",
+ "title": "The last image stays with you",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.11-12.5-1",
+  "name": "Analyze how choices about where to begin or end contribute to meaning",
+  "slip": "Calls the ending sad without saying why it works"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Why end there?",
+  "problem": "How does the author's choice of where to end \"The Last Shift\" contribute to meaning and impact?",
+  "kid_answer": "",
+  "answer": "It ends on a maybe: the ticking leaves us unsure, so his presence lingers",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Ask what the last image leaves in your mind. Ending on a question keeps the story going after the words stop.",
+ "end": "The last image stays with you!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "The Last Shift",
+         "paragraphs": [
+          "For forty years, Mr. Okafor opened his repair shop at seven. On his last day, his daughter found him polishing a pocket watch that had never worked.",
+          "\"Why fix it now?\" she asked. He only smiled and wound it once. The hands stayed still.",
+          "She locked the door behind them. Later she swore she heard ticking in her coat pocket."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "A short story called The Last Shift."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is it has a sad ending an analysis?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "An analysis?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Analysis says how the ending works.",
+      "reply": {
+       "yes": [
+        "That's a feeling.",
+        "Say why the ending works the way it does."
+       ],
+       "no": "Right! Say how it works."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The story could have ended when she locked the door.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "She locked the door",
+         "style": "dim",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Instead, it ends on the ticking she swore she heard.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "Later she swore",
+         "style": "hl",
+         "when": 0.5
+        }
+       ]
+      },
+      "Ending on a maybe keeps us wondering, so her father's presence lingers past the last line."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Pick the analysis of the ending."
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Analysis",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "the maybe makes him linger",
+        "hear": "the maybe makes him linger"
+       },
+       {
+        "id": "no",
+        "t": "it's sad",
+        "hear": "it's sad"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one says how it works?",
+      "not_yet": "Not quite yet. It's sad names a feeling. The maybe makes him linger explains the effect.",
+      "then": [],
+      "after": "That's analysis!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Ask what the last image leaves in your mind. Ending on a question keeps the story going after the words stop!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "passage",
+       "at": "full",
+       "title": "The Last Shift",
+       "paragraphs": [
+        "For forty years, Mr. Okafor opened his repair shop at seven. On his last day, his daughter found him polishing a pocket watch that had never worked.",
+        "\"Why fix it now?\" she asked. He only smiled and wound it once. The hands stayed still.",
+        "She locked the door behind them. Later she swore she heard ticking in her coat pocket."
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Why end on the ticking?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Ending on the ticking",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "leaves us wondering",
+        "hear": "leaves us wondering"
+       },
+       {
+        "id": "no",
+        "t": "explains everything",
+        "hear": "explains everything"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does the last line settle it?",
+      "not_yet": "Not quite yet. The last line raises a question. It leaves us wondering.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "f",
+        "match": "Later she swore",
+        "style": "hl"
+       }
+      ],
+      "after": [
+       {
+        "t": "The last image stays with you!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "It leaves us wondering. The last image stays."
+    }
+   ]
+  }
+ ]
+}

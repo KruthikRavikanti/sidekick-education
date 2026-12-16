@@ -1,0 +1,354 @@
+{
+ "id": "rl1112-6-1",
+ "tag": "LITERATURE · SATIRE",
+ "title": "Said versus meant",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.11-12.6-1",
+  "name": "Analyze a case where point of view requires distinguishing what is stated from what is meant",
+  "slip": "Reads satire literally"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Is it serious?",
+  "problem": "What is directly stated in this satire, and what is really meant?",
+  "kid_answer": "",
+  "answer": "Stated: a cheerful plan to ban all travel; meant: mocking extreme fixes that cause bigger problems",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Satire says something absurd with a straight face to mock it. Ask: what do the words say, and what is the writer really poking fun at?",
+ "end": "Said versus meant!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a news story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "twotexts",
+         "at": "full",
+         "left": {
+          "title": "City News",
+          "text": "Great news! To end traffic jams, the city will ban cars, buses and bikes. Now nobody will be late, because nobody will go anywhere."
+         },
+         "right": {
+          "title": "Really meant",
+          "text": "?"
+         },
+         "big": true
+        }
+       ]
+      },
+      "A news story that sounds very cheerful."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does the writer really think banning all travel is great news?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Really?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Would anyone want to go nowhere?",
+      "reply": {
+       "yes": [
+        "Read between the lines.",
+        "Nobody going anywhere isn't a real fix. The writer is mocking it."
+       ],
+       "no": "Right! It's a joke with a point."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Stated: great news, the city will ban cars, buses and bikes.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "side": 0,
+         "match": "the city will ban",
+         "style": "hl",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Then: nobody will be late, because nobody will go anywhere.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "side": 0,
+         "match": "nobody will go anywhere",
+         "style": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Meant: some fixes are so extreme they cause bigger problems.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "twotexts",
+         "at": "full",
+         "left": {
+          "title": "City News",
+          "text": "Great news! To end traffic jams, the city will ban cars, buses and bikes. Now nobody will be late, because nobody will go anywhere."
+         },
+         "right": {
+          "title": "Really meant",
+          "text": "Some fixes are so extreme they make things worse."
+         },
+         "big": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Does satire mean what it literally says?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Literally?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Is the ban really great news?",
+      "not_yet": "Not quite yet. Satire says one thing to mock it. The real meaning is the opposite.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "w",
+        "side": 1,
+        "match": "Some fixes",
+        "style": "hl"
+       }
+      ],
+      "after": "No!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Satire says something absurd with a straight face to mock it. Ask: what do the words say, and what is the writer really poking fun at!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "twotexts",
+       "at": "full",
+       "left": {
+        "title": "City News",
+        "text": "Great news! To end traffic jams, the city will ban cars, buses and bikes. Now nobody will be late, because nobody will go anywhere."
+       },
+       "right": {
+        "title": "Really meant",
+        "text": "?"
+       },
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is really meant?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Really meant",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "mocks extreme fixes",
+        "hear": "mocks extreme fixes"
+       },
+       {
+        "id": "no",
+        "t": "praises the ban",
+        "hear": "praises the ban"
+       }
+      ],
+      "right": "ok",
+      "hint": "Would banning all travel help?",
+      "not_yet": "Not quite yet. The cheerful tone is the joke. It mocks fixes that make things worse.",
+      "then": [],
+      "after": [
+       {
+        "t": "Said versus meant!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Extreme fixes can backfire. Said versus meant."
+    }
+   ]
+  }
+ ]
+}

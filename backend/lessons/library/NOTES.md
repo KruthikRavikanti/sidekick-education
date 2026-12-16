@@ -880,3 +880,9 @@
 - `evidence` sentences are 90 letters at most; `ideatrack` stop labels are 16 letters at most.
 - Founding documents are quoted from the public domain: the Declaration's argument as an `argument` (rule, grievances, conclusion) and the Preamble as `text` with highlights.
 - "easy" is banned in any form, so the essay's fix is "simple".
+
+## Grades 11-12 literature (RL.11-12)
+
+- One original story carries most lessons: "The Last Shift" (a repairman's last day; he winds a watch that never worked; the hands stay still; later his daughter swears she hears ticking). It is 62 words in 3 paragraphs and is built for an open question (did it tick?), two themes (letting go, love passed on) and a double-meaning word (still).
+- Satire uses an original cheerful news item (ban all travel so nobody is late); two stagings of the ending compare interpretations; Emerson (1841) and Thoreau (1854) are quoted from the public domain.
+- Every "is this analysis?" turn pits a description or feeling against a line that says what a choice does.

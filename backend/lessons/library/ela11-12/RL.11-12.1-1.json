@@ -1,0 +1,355 @@
+{
+ "id": "rl1112-1-1",
+ "tag": "LITERATURE · WHAT STAYS OPEN",
+ "title": "Prove what you can, name what's open",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RL.11-12.1-1",
+  "name": "Cite strong evidence, including where the text leaves matters uncertain",
+  "slip": "Pretends every question has one clear answer"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Sure or open?",
+  "problem": "Support a claim about \"The Last Shift\" with evidence and identify one thing the text leaves uncertain.",
+  "kid_answer": "",
+  "answer": "Evidence and an acknowledged ambiguity",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Back your claim with exact lines. Then be honest about what the story never settles. Naming the open question is part of reading closely.",
+ "end": "Prove what you can, name what's open!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a story.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "The Last Shift",
+         "paragraphs": [
+          "For forty years, Mr. Okafor opened his repair shop at seven. On his last day, his daughter found him polishing a pocket watch that had never worked.",
+          "\"Why fix it now?\" she asked. He only smiled and wound it once. The hands stayed still.",
+          "She locked the door behind them. Later she swore she heard ticking in her coat pocket."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "A short story called The Last Shift."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Must every question about a story have one clear answer?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Always one answer?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Did the watch really tick?",
+      "reply": {
+       "yes": [
+        "Some stay open.",
+        "The story never says if the watch really ticked."
+       ],
+       "no": "Right! Some stay open."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Claim: Mr. Okafor finds it hard to let go. He polishes a watch on his very last day.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "evidence",
+         "at": "full",
+         "question": "What does the story leave open?",
+         "sentences": [
+          "He only smiled and wound it once.",
+          "The hands stayed still.",
+          "Later she swore she heard ticking in her coat pocket."
+         ],
+         "big": false
+        },
+        {
+         "op": "light",
+         "id": "w",
+         "i": 0,
+         "style": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "But the hands stayed still, and later she swore she heard ticking.",
+       "do": [
+        {
+         "op": "light",
+         "id": "w",
+         "i": 1,
+         "style": "sun",
+         "when": 0.3
+        },
+        {
+         "op": "light",
+         "id": "w",
+         "i": 2,
+         "style": "sun",
+         "when": 0.6
+        }
+       ]
+      },
+      "Did he slip it into her pocket? Did it start? The story leaves that open."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Which question does the story leave open?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Left open",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "did the watch tick?",
+        "hear": "did the watch tick?"
+       },
+       {
+        "id": "no",
+        "t": "when did he open?",
+        "hear": "when did he open?"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one does the text never settle?",
+      "not_yet": "Not quite yet. The text says he opened at seven. It never settles whether the watch ticked.",
+      "then": [
+       {
+        "op": "quote",
+        "id": "w",
+        "i": 2,
+        "who": "The story"
+       }
+      ],
+      "after": "Did it tick?"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Back your claim with exact lines. Then be honest about what the story never settles. Naming the open question is part of reading closely!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "evidence",
+       "at": "full",
+       "question": "What does the story leave open?",
+       "sentences": [
+        "He only smiled and wound it once.",
+        "The hands stayed still.",
+        "Later she swore she heard ticking in her coat pocket."
+       ],
+       "big": false
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What should a close reader do?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Honest reading",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "name what's uncertain",
+        "hear": "name what's uncertain"
+       },
+       {
+        "id": "no",
+        "t": "pick one answer",
+        "hear": "pick one answer"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does the story say for sure?",
+      "not_yet": "Not quite yet. The story leaves the ticking open. Say so.",
+      "then": [
+       {
+        "op": "light",
+        "id": "f",
+        "i": 2,
+        "style": "sun"
+       }
+      ],
+      "after": [
+       {
+        "t": "Prove what you can, name what's open!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Prove what you can, name what's open."
+    }
+   ]
+  }
+ ]
+}
