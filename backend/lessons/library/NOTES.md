@@ -903,3 +903,9 @@
 - `vector`: the list of lines now starts clear of long arrow labels such as "current".
 - The quiz-guessing tree says "right" and "missed": "wrong" is banned even on branches.
 - `matrixmath` with no second matrix still draws a default one, so determinants go through `determinant`, never `matrixmath` `det`.
+
+## Final recheck (Dec 15, 2026)
+
+- All 1,533 lessons replay with no refusals.
+- The 176 older lessons that use a piece changed during the library work (coordgrid, figure, twoway, circle, complexplane, proofread, similar, vector, trigratio, anglepair, figuretypes, construct, diffsquares) were run again through the checker and the robot: 176 of 176 passed, 0 errors.
+- Kit tests: 1,559 passed.
