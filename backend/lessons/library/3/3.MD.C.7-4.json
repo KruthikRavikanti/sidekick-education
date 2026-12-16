@@ -147,7 +147,7 @@
        ]
       },
       {
-       "t": "The tall one: 3 × 4 = 12. The long one: 2 × 5 = 10.",
+       "t": "The tall one: 3 times 4 is 12.",
        "do": [
         {
          "op": "areas",
@@ -157,6 +157,7 @@
         }
        ]
       },
+      "The long one: 2 times 5 is 10.",
       {
        "t": "Add them: 12 + 10 = 22 square units.",
        "do": [
@@ -241,7 +242,7 @@
        }
       ],
       "hint": "6 × 2, then 3 × 3. Add.",
-      "not_yet": "Not quite yet. Find each part: 6 × 2 = 12 and 3 × 3 = 9.",
+      "not_yet": "Not quite yet. Find each part: 6 times 2 is 12, and 3 times 3 is 9.",
       "after": "21 square units!"
      }
     },
@@ -365,7 +366,7 @@
        }
       ],
       "hint": "Split it into two rectangles.",
-      "not_yet": "Not quite yet. 3 × 4 = 12 and 2 × 5 = 10. Add them.",
+      "not_yet": "Not quite yet. 3 times 4 is 12, and 2 times 5 is 10. Add them.",
       "after": [
        {
         "t": "22 square units!",

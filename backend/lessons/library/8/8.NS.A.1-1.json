@@ -127,7 +127,7 @@
        ]
       },
       {
-       "t": "Pi never stops and never repeats. Zoom in near 3.14.",
+       "t": "Pi never stops and never repeats.",
        "do": [
         {
          "op": "putaway",
@@ -153,8 +153,9 @@
         }
        ]
       },
+      "Zoom in near 3.14.",
       {
-       "t": "3.14 sits here. Pi is a little past it, so they're not equal.",
+       "t": "3.14 sits here.",
        "do": [
         {
          "op": "point",
@@ -172,8 +173,9 @@
         }
        ]
       },
+      "Pi is a little past it, so they're not equal.",
       {
-       "t": "Pi and the square root of 2 never stop or repeat. They're irrational.",
+       "t": "Pi and the square root of 2 never stop or repeat.",
        "do": [
         {
          "op": "putaway",
@@ -201,7 +203,8 @@
          "when": 0.6
         }
        ]
-      }
+      },
+      "They're irrational."
      ]
     },
     {
@@ -254,7 +257,7 @@
       ],
       "right": "ok",
       "hint": "What times itself is 9?",
-      "not_yet": "Not quite yet. 3 × 3 = 9, so √9 is just 3. That's a whole number, so it's rational.",
+      "not_yet": "Not quite yet. 3 times 3 is 9, so the root of 9 is just 3. That's a whole number, so it's rational.",
       "then": [
        {
         "op": "place",
@@ -267,7 +270,7 @@
         "n": "√9"
        }
       ],
-      "after": "Rational! √9 is 3."
+      "after": "Rational! The root of 9 is 3."
      }
     },
     {

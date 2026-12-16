@@ -356,7 +356,7 @@
       ],
       "right": "ok",
       "hint": "Subtract 2x, then add 3 to both sides.",
-      "not_yet": "Not quite yet. To undo − 3, add 3 to both sides: 3x = 12, so x = 4.",
+      "not_yet": "Not quite yet. To undo the minus 3, add 3 to both sides. 3x is 12, so x is 4.",
       "then": [
        {
         "op": "both",

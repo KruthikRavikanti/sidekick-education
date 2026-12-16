@@ -122,7 +122,7 @@
     {
      "say": [
       {
-       "t": "Multiply both sides by x − 1: 2 = 4(x − 1).",
+       "t": "Multiply both sides by x minus 1.",
        "do": [
         {
          "op": "both",
@@ -139,8 +139,9 @@
         }
        ]
       },
+      "Now 2 equals 4 times x minus 1.",
       {
-       "t": "Add 4: 6 = 4x. Divide by 4: x = 1.5.",
+       "t": "Add 4 to both sides: 6 equals 4x.",
        "do": [
         {
          "op": "both",
@@ -170,10 +171,13 @@
         }
        ]
       },
+      "Divide by 4: x is 1.5.",
       {
-       "t": "Check: 1.5 − 1 is 0.5, not zero. 2 ÷ 0.5 = 4. It works.",
+       "t": "Check it: 1.5 minus 1 is 0.5, not zero.",
        "do": []
-      }
+      },
+      "And 2 divided by 0.5 is 4.",
+      "It works."
      ]
     },
     {
@@ -203,7 +207,7 @@
      ]
     },
     {
-     "say": "Your turn! Solve x over x − 3 equals 3 over x − 3."
+     "say": "Your turn! Solve x over x minus 3 equals 3 over x minus 3."
     },
     {
      "turn": {
@@ -223,8 +227,8 @@
        }
       ],
       "right": "ok",
-      "hint": "What happens to the bottom when x = 3?",
-      "not_yet": "Not quite yet. x = 3 makes the bottom 3 − 3 = 0. It's thrown out, so there's no solution.",
+      "hint": "What happens to the bottom when x is 3?",
+      "not_yet": "Not quite yet. x equals 3 makes the bottom 3 minus 3, which is 0. It's thrown out, so there's no solution.",
       "then": [
        {
         "op": "both",
@@ -367,7 +371,7 @@
        }
       ],
       "hint": "Clear the bottom first.",
-      "not_yet": "Not quite yet. 2 = 4(x − 1) gives 6 = 4x, so x = 1.5.",
+      "not_yet": "Not quite yet. 2 equals 4 times x minus 1 gives 6 equals 4x. So x is 1.5.",
       "after": [
        {
         "t": "Never divide by zero!",

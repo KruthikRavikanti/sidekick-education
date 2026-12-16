@@ -132,7 +132,7 @@
     {
      "say": [
       {
-       "t": "Use c² = a² + b² − 2ab cos C.",
+       "t": "Use the Law of Cosines.",
        "do": [
         {
          "op": "putaway",
@@ -150,8 +150,9 @@
         }
        ]
       },
+      "The third side squared is a squared plus b squared, minus 2ab cos C.",
       {
-       "t": "25 + 49 is 74. 2 × 5 × 7 × 0.5 is 35.",
+       "t": "5 squared plus 7 squared is 25 plus 49, which is 74.",
        "do": [
         {
          "op": "line",
@@ -161,8 +162,9 @@
         }
        ]
       },
+      "Then 2 times 5 times 7 times cos 60, which is one half, makes 35.",
       {
-       "t": "74 − 35 = 39, so c is √39, about 6.24.",
+       "t": "74 minus 35 is 39.",
        "do": [
         {
          "op": "line",
@@ -171,7 +173,8 @@
          "when": 0.5
         }
        ]
-      }
+      },
+      "So the third side is the square root of 39, about 6.24."
      ]
     },
     {
@@ -266,7 +269,7 @@
       "who": "l",
       "s": [
        "Hey! Here's a trick you can keep.",
-       "Pythagoras works only with a 90° angle. The Law of Cosines adds a fix: subtract 2ab cos C. At 90°, cos is 0 and it turns back into Pythagoras!"
+       "Pythagoras works only with a 90° angle. The Law of Cosines adds a fix: subtract 2ab cos C. At 90 degrees, cos is 0, so it turns back into Pythagoras!"
       ]
      }
     },
@@ -342,7 +345,7 @@
       ],
       "right": "ok",
       "hint": "Subtract 2ab cos C.",
-      "not_yet": "Not quite yet. √74 is Pythagoras, which needs 90°. Subtract 35: √39.",
+      "not_yet": "Not quite yet. The square root of 74 is Pythagoras, which needs a 90 degree angle. Subtract 35 to get the square root of 39.",
       "then": [
        {
         "op": "putaway",
@@ -383,7 +386,7 @@
      "wait": 400
     },
     {
-     "say": "√39, about 6.24."
+     "say": "The square root of 39, about 6.24."
     }
    ]
   }

@@ -85,7 +85,7 @@
         }
        ]
       },
-      "The pairs (1, 4), (2, 5) and (3, 5)."
+      "The pairs 1, 4, then 2, 5, then 3, 5."
      ]
     },
     {
@@ -139,7 +139,7 @@
     {
      "say": [
       {
-       "t": "The inputs are 1, 2 and 3. That's the domain.",
+       "t": "The inputs are 1, 2 and 3.",
        "do": [
         {
          "op": "color",
@@ -164,6 +164,7 @@
         }
        ]
       },
+      "That's the domain.",
       "The outputs are 4 and 5. That's the range.",
       "5 comes up twice, but you list it just once."
      ]
@@ -224,7 +225,7 @@
       ],
       "right": "ok",
       "hint": "Can you take the square root of a negative number?",
-      "not_yet": "Not quite yet. A negative number has no real square root. The graph starts at 0, so x ≥ 0.",
+      "not_yet": "Not quite yet. A negative number has no real square root. The graph starts at 0, so x must be 0 or more.",
       "then": [
        {
         "op": "point",
@@ -235,7 +236,7 @@
         "color": "sun"
        }
       ],
-      "after": "x ≥ 0!"
+      "after": "x is 0 or more!"
      }
     },
     {
@@ -337,7 +338,7 @@
     {
      "say": [
       "Now back to the problem.",
-      "What is the domain of {(1, 4), (2, 5), (3, 5)}?"
+      "What is the domain of these pairs?"
      ]
     },
     {
@@ -359,7 +360,7 @@
       ],
       "right": "ok",
       "hint": "The domain is the inputs.",
-      "not_yet": "Not quite yet. {4, 5} is the range, the outputs. The domain is the inputs: {1, 2, 3}.",
+      "not_yet": "Not quite yet. 4 and 5 are the range, the outputs. The domain is the inputs: 1, 2 and 3.",
       "then": [
        {
         "op": "color",
@@ -402,7 +403,7 @@
      "wait": 400
     },
     {
-     "say": "{1, 2, 3}. Domain in, range out."
+     "say": "1, 2 and 3. Domain in, range out."
     }
    ]
   }

@@ -83,7 +83,7 @@
         }
        ]
       },
-      "The graphs of y = √(x + 2) and y = x."
+      "The graphs of y equals the root of x plus 2, and y equals x."
      ]
     },
     {
@@ -137,7 +137,7 @@
     {
      "say": [
       {
-       "t": "Square both sides: x + 2 = x². So x² − x − 2 = 0.",
+       "t": "Square both sides: x plus 2 equals x squared.",
        "do": [
         {
          "op": "putaway",
@@ -157,8 +157,9 @@
         }
        ]
       },
+      "Move everything over: x squared minus x minus 2 is 0.",
       {
-       "t": "That gives x = 2 or x = −1.",
+       "t": "That gives x equals 2, or x equals negative 1.",
        "do": [
         {
          "op": "line",
@@ -169,7 +170,7 @@
        ]
       },
       {
-       "t": "Check: √4 = 2 works. √1 = 1, not −1. So only x = 2.",
+       "t": "Check each one.",
        "do": [
         {
          "op": "putaway",
@@ -208,7 +209,10 @@
          "when": 0.6
         }
        ]
-      }
+      },
+      "The root of 4 is 2, so 2 works.",
+      "The root of 1 is 1, not negative 1.",
+      "So only x equals 2."
      ]
     },
     {
@@ -287,8 +291,8 @@
         "right": "5"
        }
       ],
-      "hint": "Square both sides: 2x − 1 = 9.",
-      "not_yet": "Not quite yet. Squaring gives 2x − 1 = 9, so 2x = 10 and x = 5. √9 = 3 checks.",
+      "hint": "Square both sides: 2x minus 1 equals 9.",
+      "not_yet": "Not quite yet. Squaring gives 2x minus 1 equals 9. So 2x is 10, and x is 5. The root of 9 is 3, so it checks.",
       "after": "5!"
      }
     },
@@ -402,8 +406,8 @@
        }
       ],
       "right": "ok",
-      "hint": "Check −1 in the original.",
-      "not_yet": "Not quite yet. √1 = 1, not −1, so −1 is a fake. Only x = 2.",
+      "hint": "Check negative 1 in the original.",
+      "not_yet": "Not quite yet. The root of 1 is 1, not negative 1. So negative 1 is a fake. Only x equals 2.",
       "then": [
        {
         "op": "point",
@@ -436,7 +440,7 @@
      "wait": 400
     },
     {
-     "say": "x = 2. Squaring can add fakes: check."
+     "say": "x equals 2. Squaring can add fakes: check."
     }
    ]
   }

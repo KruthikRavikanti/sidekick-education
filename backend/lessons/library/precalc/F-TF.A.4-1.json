@@ -19,7 +19,7 @@
  "facts": [
   "360 − 30 = 330"
  ],
- "trick": "A negative angle turns clockwise: the mirror below the x-axis. The height flips sign, so sin(−x) = −sin x. The across stays: cos(−x) = cos x.",
+ "trick": "A negative angle turns clockwise: the mirror below the x-axis. The height flips its sign, so the sine of negative x is negative sine x. The across stays: The cosine of negative x is cosine x.",
  "end": "Going clockwise flips the height!",
  "parts": [
   {
@@ -76,7 +76,7 @@
    "kid": true,
    "steps": [
     {
-     "say": "Is sin of −30° the same as sin of 30°?"
+     "say": "Is the sine of negative 30 degrees the same as the sine of 30 degrees?"
     },
     {
      "turn": {
@@ -95,11 +95,11 @@
        }
       ],
       "right": "no",
-      "hint": "−30° points below the x-axis.",
+      "hint": "Negative 30 degrees points below the x-axis.",
       "reply": {
        "yes": [
         "It flips.",
-        "−30° points down, so the height is negative."
+        "Negative 30 degrees points down, so the height is negative."
        ],
        "no": "Right! It flips."
       }
@@ -116,9 +116,9 @@
    "steps": [
     {
      "say": [
-      "At 30°, sin is 1/2 and cos is √3/2.",
+      "At 30 degrees, the sine is one half and the cosine is root 3 over 2.",
       {
-       "t": "−30° turns clockwise, the same as 330°. Now the point is below.",
+       "t": "Negative 30 degrees turns clockwise, the same as 330 degrees.",
        "do": [
         {
          "op": "set",
@@ -128,7 +128,8 @@
         }
        ]
       },
-      "sin is −1/2: flipped. cos is still √3/2: unchanged."
+      "Now the point is below.",
+      "The sine is negative one half: flipped. The cosine is still root 3 over 2: unchanged."
      ]
     },
     {
@@ -164,8 +165,8 @@
        }
       ],
       "right": "ok",
-      "hint": "Does sin(−x) flip sign?",
-      "not_yet": "Not quite yet. sin(−x) = −sin x flips the sign. That makes sine odd.",
+      "hint": "Does the sine of negative x flip its sign?",
+      "not_yet": "Not quite yet. The sine of negative x is negative sine x. The sign flips. That makes sine odd.",
       "then": [],
       "after": "Odd!"
      }
@@ -201,7 +202,7 @@
       "who": "l",
       "s": [
        "Hey! Here's a trick you can keep.",
-       "A negative angle turns clockwise: the mirror below the x-axis. The height flips sign, so sin(−x) = −sin x. The across stays: cos(−x) = cos x!"
+       "A negative angle turns clockwise: the mirror below the x-axis. The height flips its sign, so the sine of negative x is negative sine x. The across stays the same, so the cosine of negative x is cosine x!"
       ]
      }
     },
@@ -245,7 +246,7 @@
     {
      "say": [
       "Now back to the problem.",
-      "What is cos(−x)?"
+      "What is the cosine of negative x?"
      ]
     },
     {
@@ -267,7 +268,7 @@
       ],
       "right": "ok",
       "hint": "Does the across change?",
-      "not_yet": "Not quite yet. Flipping below the axis keeps the across. cos(−x) = cos x.",
+      "not_yet": "Not quite yet. Flipping below the axis keeps the across. The cosine of negative x is cosine x.",
       "then": [
        {
         "op": "set",

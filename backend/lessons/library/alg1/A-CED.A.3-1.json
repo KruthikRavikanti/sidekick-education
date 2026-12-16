@@ -125,7 +125,7 @@
     {
      "say": [
       {
-       "t": "Pizzas cost 10 each, drinks 2 each, and you have 50: 10p plus 2d is at most 50.",
+       "t": "Pizzas cost 10 each, and drinks 2 each.",
        "do": [
         {
          "op": "region",
@@ -137,8 +137,9 @@
         }
        ]
       },
+      "You have 50, so 10p plus 2d is at most 50.",
       {
-       "t": "All pizzas: 5. All drinks: 25. The line joins those.",
+       "t": "All pizzas: 5.",
        "do": [
         {
          "op": "point",
@@ -156,6 +157,8 @@
         }
        ]
       },
+      "All drinks: 25.",
+      "The line joins those.",
       "And the hidden limits: p is at least 0, and d is at least 0.",
       {
        "t": "So the answers sit in the shaded corner, where p and d are 0 or more.",
@@ -212,8 +215,8 @@
        }
       ],
       "right": "ok",
-      "hint": "At most means ≤. At least means ≥.",
-      "not_yet": "Not quite yet. At most 40 is ≤ 40, and at least 2 adults is a ≥ 2.",
+      "hint": "At most means less than or equal to. At least means greater than or equal to.",
+      "not_yet": "Not quite yet. At most 40 means s plus a is 40 or less. At least 2 adults means a is 2 or more.",
       "then": [
        {
         "op": "set",
@@ -224,7 +227,7 @@
         ]
        }
       ],
-      "after": "s + a ≤ 40, a ≥ 2!"
+      "after": "s plus a is at most 40, and a is at least 2!"
      }
     },
     {
@@ -303,7 +306,7 @@
     {
      "say": [
       "Now back to the problem.",
-      "Besides 10p + 2d ≤ 50, what constraints are needed?"
+      "Besides the budget, what other limits are needed?"
      ]
     },
     {
@@ -325,7 +328,7 @@
       ],
       "right": "ok",
       "hint": "Can you buy negative pizzas?",
-      "not_yet": "Not quite yet. You can't buy a negative number, so p ≥ 0 and d ≥ 0 are constraints too.",
+      "not_yet": "Not quite yet. You can't buy a negative number. So p and d must each be 0 or more.",
       "then": [
        {
         "op": "line",
@@ -355,7 +358,7 @@
      "wait": 400
     },
     {
-     "say": "p ≥ 0 and d ≥ 0. Don't forget zero."
+     "say": "p and d are each 0 or more. Don't forget zero."
     }
    ]
   }

@@ -909,3 +909,14 @@
 - All 1,533 lessons replay with no refusals.
 - The 176 older lessons that use a piece changed during the library work (coordgrid, figure, twoway, circle, complexplane, proofread, similar, vector, trigratio, anglepair, figuretypes, construct, diffsquares) were run again through the checker and the robot: 176 of 176 passed, 0 errors.
 - Kit tests: 1,559 passed.
+
+## Script pass for listening (Dec 16, 2026)
+
+Deesha found the harder scripts hard to follow by ear. Every spoken line was audited (`notation` read aloud, two equals signs, five or more numbers, 17 or more words, dense math), and 160 lessons were rewritten. Most were in Precalculus, Algebra 1 and 2, Geometry and grades 4 to 8. The rules for spoken lines from now on:
+
+- The board shows the symbols; the voice says them the way a teacher talks. "2 times 4 is 8", not "2 × 4 = 8". "The square root of 50", "x squared", "x to the two thirds", "f of 3", "negative 2", "three fourths", "the point 4, 2", "the vector 3, negative 1", "6, 2 on top and 4, 5 below".
+- One step per sentence, at most one calculation in a sentence, and signposts: first, then, so.
+- Name what to look at: "the orange diagonal", "the top row".
+- A spoken item that carries board moves is one sentence; more sentences go in plain lines after it.
+- Answer chips keep their symbols (they are read as written when tapped).
+- The problem chip, skill, facts and titles were left as they were.

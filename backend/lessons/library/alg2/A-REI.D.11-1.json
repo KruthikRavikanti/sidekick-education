@@ -22,7 +22,7 @@
   "2 × 4 = 8",
   "4 + 4 = 8"
  ],
- "trick": "f(x) = g(x) asks for an x where both give the same output. Where the graphs cross, that x is the answer; the y is the shared output.",
+ "trick": "f of x equals g of x asks for an x where both give the same output. Where the graphs cross, that x is the answer; the y is the shared output.",
  "end": "The answer is the x!",
  "parts": [
   {
@@ -90,7 +90,7 @@
         }
        ]
       },
-      "Two graphs crossing at (3, 8)."
+      "Two graphs crossing at the point 3, 8."
      ]
     },
     {
@@ -103,7 +103,7 @@
    "kid": true,
    "steps": [
     {
-     "say": "Is the answer to f(x) = g(x) the 8?"
+     "say": "Is the answer to f of x equals g of x the 8?"
     },
     {
      "turn": {
@@ -144,7 +144,7 @@
     {
      "say": [
       {
-       "t": "At x = 3, f gives 8.",
+       "t": "At x equals 3, f gives 8.",
        "do": [
         {
          "op": "segment",
@@ -162,8 +162,8 @@
         }
        ]
       },
-      "At x = 3, g gives 8 too. They match.",
-      "So x = 3 solves f(x) = g(x). The 8 is the output they share."
+      "At x equals 3, g gives 8 too. They match.",
+      "So x equals 3 makes f and g equal. The 8 is the output they share."
      ]
     },
     {
@@ -209,7 +209,7 @@
      ]
     },
     {
-     "say": "Your turn! f(x) = 2x and g(x) = x + 4. Solve 2x = x + 4."
+     "say": "Your turn! f of x is 2x, and g of x is x plus 4. Solve 2x equals x plus 4."
     },
     {
      "turn": {
@@ -234,7 +234,7 @@
        }
       ],
       "hint": "Where do the lines cross?",
-      "not_yet": "Not quite yet. 8 is the output. They cross at (4, 8), so x = 4.",
+      "not_yet": "Not quite yet. 8 is the output. They cross at the point 4, 8, so x is 4.",
       "after": "4!"
      }
     },
@@ -269,7 +269,7 @@
       "who": "l",
       "s": [
        "Hey! Here's a trick you can keep.",
-       "f(x) = g(x) asks for an x where both give the same output. Where the graphs cross, that x is the answer; the y is the shared output!"
+       "f of x equals g of x asks for an x where both give the same output. Where the graphs cross, that x is the answer. The y is just the shared output!"
       ]
      }
     },
@@ -337,7 +337,7 @@
     {
      "say": [
       "Now back to the problem.",
-      "What solves f(x) = g(x)?"
+      "What solves f of x equals g of x?"
      ]
     },
     {
@@ -391,7 +391,7 @@
      "wait": 400
     },
     {
-     "say": "x = 3. The answer is the x."
+     "say": "x equals 3. The answer is the x."
     }
    ]
   }

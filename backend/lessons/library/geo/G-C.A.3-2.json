@@ -22,7 +22,7 @@
   "360 ÷ 2 = 180",
   "90 + 90 = 180"
  ],
- "trick": "Opposite angles of an inscribed quadrilateral look at arcs that make the whole circle, 360°. Half of 360 is 180, so the angles add to 180°.",
+ "trick": "Opposite angles of an inscribed quadrilateral look at arcs that make the whole circle: 360 degrees. Half of 360 is 180, so the angles add to 180°.",
  "end": "Opposite angles make 180!",
  "parts": [
   {
@@ -155,7 +155,7 @@
        ]
       },
       {
-       "t": "The opposite corner looks at the rest of the circle. It is 100 degrees.",
+       "t": "The opposite corner looks at the rest of the circle.",
        "do": [
         {
          "op": "angle",
@@ -168,6 +168,7 @@
         }
        ]
       },
+      "It is 100 degrees.",
       "Their arcs make 360 degrees. Half of 360 is 180, so 80 plus 100 is 180."
      ]
     },
@@ -200,8 +201,8 @@
       "slip": 115,
       "then": [],
       "hint": "Opposite angles add to 180.",
-      "not_yet": "Not quite yet. Opposite angles add to 180, not match: 180 − 115 = 65.",
-      "after": "65°!"
+      "not_yet": "Not quite yet. Opposite angles add to 180. They don't match. 180 minus 115 is 65.",
+      "after": "65 degrees!"
      }
     },
     {
@@ -235,7 +236,7 @@
       "who": "l",
       "s": [
        "Hey! Here's a trick you can keep.",
-       "Opposite angles of an inscribed quadrilateral look at arcs that make the whole circle, 360°. Half of 360 is 180, so the angles add to 180°!"
+       "Opposite angles of an inscribed quadrilateral look at arcs that make the whole circle: 360 degrees. Half of 360 is 180, so the angles add to 180 degrees!"
       ]
      }
     },
@@ -300,7 +301,7 @@
     {
      "say": [
       "Now back to the problem.",
-      "What is the angle opposite 80°?"
+      "What is the angle opposite 80 degrees?"
      ]
     },
     {
@@ -334,7 +335,7 @@
        }
       ],
       "hint": "Opposite angles add to 180.",
-      "not_yet": "Not quite yet. Opposite angles aren't equal; they add to 180: 180 − 80 = 100.",
+      "not_yet": "Not quite yet. Opposite angles aren't equal. They add to 180, so 180 minus 80 is 100.",
       "after": [
        {
         "t": "Opposite angles make 180!",
@@ -357,7 +358,7 @@
      "wait": 400
     },
     {
-     "say": "100°. Opposite angles make 180."
+     "say": "100 degrees. Opposite angles make 180."
     }
    ]
   }

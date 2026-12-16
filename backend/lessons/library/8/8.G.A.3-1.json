@@ -278,7 +278,7 @@
       "who": "l",
       "s": [
        "Hey! Here's a trick you can keep.",
-       "Left and right change x. Up and down change y. Flipping over the y-axis changes the sign of x; over the x-axis, the sign of y!"
+       "Left and right change x. Up and down change y. Flipping over the y-axis changes the sign of x. Flipping over the x-axis changes the sign of y!"
       ]
      }
     },
@@ -353,7 +353,7 @@
       ],
       "right": "ok",
       "hint": "Left changes x. Up changes y.",
-      "not_yet": "Not quite yet. (7, −7) mixes up x and y. Left 5 makes x = −2; up 4 makes y = 2.",
+      "not_yet": "Not quite yet. (7, −7) mixes up x and y. Left 5 makes x negative 2. Up 4 makes y 2.",
       "then": [
        {
         "op": "vector",

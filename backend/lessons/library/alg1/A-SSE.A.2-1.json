@@ -20,7 +20,7 @@
   "3 × 3 = 9",
   "4 × 4 = 16"
  ],
- "trick": "A square minus a square always factors: a² − b² = (a + b)(a − b). Look for hidden squares, like x⁴ = (x²)² and 9a² = (3a)².",
+ "trick": "A square minus a square always factors: a plus b, times a minus b. Look for hidden squares, like x⁴ = (x²)² and 9a² = (3a)².",
  "end": "Spot the two squares!",
  "parts": [
   {
@@ -119,7 +119,7 @@
     {
      "say": [
       {
-       "t": "Cut a small square, b by b, from the corner. What's left is a squared minus b squared.",
+       "t": "Cut a small square, b by b, from the corner.",
        "do": [
         {
          "op": "cut",
@@ -128,6 +128,7 @@
         }
        ]
       },
+      "What's left is a squared minus b squared.",
       {
        "t": "Split the L-shape into two strips.",
        "do": [
@@ -139,7 +140,7 @@
        ]
       },
       {
-       "t": "Slide one strip round. Now it's a rectangle: a plus b long, a minus b tall.",
+       "t": "Slide one strip round.",
        "do": [
         {
          "op": "move",
@@ -148,8 +149,9 @@
         }
        ]
       },
+      "Now it's a rectangle: a plus b long, a minus b tall.",
       {
-       "t": "So a squared minus b squared is (a + b) times (a − b).",
+       "t": "So a squared minus b squared is a plus b, times a minus b.",
        "do": [
         {
          "op": "write",
@@ -208,8 +210,8 @@
        }
       ],
       "right": "ok",
-      "hint": "Use a² − b² = (a + b)(a − b).",
-      "not_yet": "Not quite yet. (3a − 4)² gives a middle term. A difference of squares gives (3a + 4)(3a − 4).",
+      "hint": "A squared minus b squared is a plus b, times a minus b.",
+      "not_yet": "Not quite yet. 3a minus 4, squared, gives a middle term. A difference of squares gives 3a plus 4, times 3a minus 4.",
       "then": [
        {
         "op": "move",
@@ -220,7 +222,7 @@
         "id": "y"
        }
       ],
-      "after": "(3a + 4)(3a − 4)!"
+      "after": "3a plus 4, times 3a minus 4!"
      }
     },
     {
@@ -254,7 +256,7 @@
       "who": "l",
       "s": [
        "Hey! Here's a trick you can keep.",
-       "A square minus a square always factors: a² − b² = (a + b)(a − b). Look for hidden squares, like x⁴ = (x²)² and 9a² = (3a)²!"
+       "A square minus a square always factors: a plus b, times a minus b. Look for hidden squares. x to the fourth is x squared, squared!"
       ]
      }
     },
@@ -303,7 +305,7 @@
     {
      "say": [
       "Now back to the problem.",
-      "What is x⁴ − y⁴ factored completely?"
+      "What is x to the fourth minus y to the fourth, factored completely?"
      ]
     },
     {
@@ -324,8 +326,8 @@
        }
       ],
       "right": "ok",
-      "hint": "Is x² − y² still a difference of squares?",
-      "not_yet": "Not quite yet. x² − y² is another difference of squares, so factor it again: (x + y)(x − y).",
+      "hint": "Is x squared minus y squared still a difference of squares?",
+      "not_yet": "Not quite yet. x squared minus y squared is another difference of squares. Factor it again: x plus y, times x minus y.",
       "then": [
        {
         "op": "putaway",
@@ -365,7 +367,7 @@
      "wait": 400
     },
     {
-     "say": "(x² + y²)(x + y)(x − y)."
+     "say": "x squared plus y squared, times x plus y, times x minus y."
     }
    ]
   }

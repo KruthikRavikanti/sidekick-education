@@ -181,7 +181,7 @@
        ]
       },
       {
-       "t": "Top and bottom: 12 each. Front and back: 8 each. The ends: 6 each.",
+       "t": "Top and bottom: 12 each.",
        "do": [
         {
          "op": "areas",
@@ -190,6 +190,8 @@
         }
        ]
       },
+      "Front and back: 8 each.",
+      "The ends: 6 each.",
       {
        "t": "Add all 6: 12 + 12 + 8 + 8 + 6 + 6 = 52.",
        "do": [
@@ -253,7 +255,7 @@
        }
       ],
       "hint": "Six faces, each 4 by 4.",
-      "not_yet": "Not quite yet. Each face is 4 × 4 = 16, and there are 6: 6 × 16 = 96.",
+      "not_yet": "Not quite yet. Each face is 4 times 4, which is 16. There are 6 faces, and 6 times 16 is 96.",
       "after": "96!"
      }
     },

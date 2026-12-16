@@ -121,7 +121,7 @@
     {
      "say": [
       {
-       "t": "Top row: 1 × 1 + 2 × 1 = 3.",
+       "t": "Start with the top row: 1 and 2.",
        "do": [
         {
          "op": "putaway",
@@ -161,8 +161,10 @@
         }
        ]
       },
+      "Multiply each one by 1, then add.",
+      "1 plus 2 is 3.",
       {
-       "t": "Bottom row: 3 × 1 + 4 × 1 = 7.",
+       "t": "Now the bottom row: 3 and 4.",
        "do": [
         {
          "op": "cell",
@@ -173,8 +175,9 @@
         }
        ]
       },
+      "Same move: 3 plus 4 is 7.",
       {
-       "t": "So the answer is ⟨3, 7⟩.",
+       "t": "So the answer is the vector 3, 7.",
        "do": [
         {
          "op": "all",
@@ -228,7 +231,7 @@
      ]
     },
     {
-     "say": "Your turn! [2 0; 0 2] times ⟨3, −1⟩ = ?"
+     "say": "Your turn! Multiply this matrix by the vector 3, negative 1."
     },
     {
      "turn": {
@@ -248,15 +251,15 @@
        }
       ],
       "right": "ok",
-      "hint": "Bottom row: 0 × 3 + 2 × −1.",
-      "not_yet": "Not quite yet. The bottom row gives 2 × −1 = −2, so ⟨6, −2⟩. This matrix doubles the vector.",
+      "hint": "Try the bottom row: 0 times 3, plus 2 times negative 1.",
+      "not_yet": "Not quite yet. The bottom row gives 2 times negative 1, which is negative 2. So it's 6, negative 2. This matrix doubles the vector.",
       "then": [
        {
         "op": "all",
         "id": "y"
        }
       ],
-      "after": "⟨6, −2⟩!"
+      "after": "6, negative 2!"
      }
     },
     {
@@ -357,7 +360,7 @@
       ],
       "right": "ok",
       "hint": "Each row meets the vector.",
-      "not_yet": "Not quite yet. ⟨4, 6⟩ adds columns. Rows times the vector: ⟨3, 7⟩.",
+      "not_yet": "Not quite yet. 4, 6 adds down the columns. Each row times the vector gives 3, then 7.",
       "then": [
        {
         "op": "putaway",
@@ -415,7 +418,7 @@
      "wait": 400
     },
     {
-     "say": "⟨3, 7⟩."
+     "say": "The vector 3, 7."
     }
    ]
   }

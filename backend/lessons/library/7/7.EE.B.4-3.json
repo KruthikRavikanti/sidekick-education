@@ -170,9 +170,10 @@
        ]
       },
       {
-       "t": "-2 times -5 is 10, plus 3 makes 13. That's more than 11, so it works.",
+       "t": "-2 times -5 is 10, plus 3 makes 13.",
        "do": []
-      }
+      },
+      "That's more than 11, so it works."
      ]
     },
     {
@@ -223,7 +224,7 @@
       ],
       "right": "ok",
       "hint": "Is 5 positive or negative?",
-      "not_yet": "Not quite yet. You divide by positive 5 here, so the sign stays the same: x ≤ 5.",
+      "not_yet": "Not quite yet. You divide by positive 5 here, so the sign stays the same. x is at most 5.",
       "then": [
        {
         "op": "both",
@@ -248,7 +249,7 @@
         "right": "5"
        }
       ],
-      "after": "x ≤ 5! No flip for a positive."
+      "after": "x is at most 5! No flip for a positive."
      }
     },
     {

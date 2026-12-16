@@ -82,7 +82,7 @@
         }
        ]
       },
-      "The graph of f(x) = √x."
+      "The graph of f of x equals root x."
      ]
     },
     {
@@ -136,7 +136,7 @@
     {
      "say": [
       {
-       "t": "2 times f of x doubles every height. (4, 2) goes up to (4, 4).",
+       "t": "2 times f of x doubles every height.",
        "do": [
         {
          "op": "graph",
@@ -156,8 +156,9 @@
         }
        ]
       },
+      "The point 4, 2 goes up to 4, 4.",
       {
-       "t": "f of 2x gets to each height twice as fast. (4, 2) moves in to (2, 2).",
+       "t": "f of 2x gets to each height twice as fast.",
        "do": [
         {
          "op": "graph",
@@ -177,6 +178,7 @@
         }
        ]
       },
+      "The point 4, 2 moves in to 2, 2.",
       "That's a squeeze sideways, to half the width."
      ]
     },
@@ -234,7 +236,7 @@
       ],
       "right": "ok",
       "hint": "Every height becomes its opposite.",
-      "not_yet": "Not quite yet. −f(x) makes each height its opposite, so up becomes down. That's a flip over the x-axis.",
+      "not_yet": "Not quite yet. Negative f of x makes each height its opposite, so up becomes down. That's a flip over the x-axis.",
       "then": [
        {
         "op": "flip",
@@ -335,7 +337,7 @@
     {
      "say": [
       "Now back to the problem.",
-      "How does f(2x) change the graph?"
+      "How does f of 2x change the graph?"
      ]
     },
     {
@@ -357,7 +359,7 @@
       ],
       "right": "ok",
       "hint": "Is the 2 inside or outside?",
-      "not_yet": "Not quite yet. 2f(x) stretches up. In f(2x) the 2 is inside, so it squeezes sideways to half the width.",
+      "not_yet": "Not quite yet. 2 times f of x stretches up. In f of 2x the 2 is inside, so it squeezes sideways to half the width.",
       "then": [
        {
         "op": "graph",

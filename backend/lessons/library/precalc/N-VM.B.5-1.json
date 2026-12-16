@@ -70,7 +70,7 @@
         }
        ]
       },
-      "The vector v = ⟨2, −1⟩."
+      "The vector v goes 2 across and 1 down."
      ]
     },
     {
@@ -124,7 +124,7 @@
     {
      "say": [
       {
-       "t": "3v is three copies of v, tip to tail.",
+       "t": "3 times v is three copies of v, tip to tail.",
        "do": [
         {
          "op": "putaway",
@@ -150,8 +150,8 @@
         }
        ]
       },
-      "Multiply each part by 3: 3 × 2 = 6 and 3 × −1 = −3.",
-      "So 3v = ⟨6, −3⟩: three times as long, same direction."
+      "Multiply each part by 3. 3 times 2 is 6. 3 times negative 1 is negative 3.",
+      "So 3 v is 6, negative 3. It's three times as long and points the same way."
      ]
     },
     {
@@ -295,7 +295,7 @@
     {
      "say": [
       "Now back to the problem.",
-      "What is 3⟨2, −1⟩?"
+      "What is 3 times the vector 2, negative 1?"
      ]
     },
     {
@@ -317,7 +317,7 @@
       ],
       "right": "ok",
       "hint": "Multiply both parts.",
-      "not_yet": "Not quite yet. ⟨6, −1⟩ only multiplied one part, and that turns the arrow. Both: ⟨6, −3⟩.",
+      "not_yet": "Not quite yet. 6, negative 1 only multiplied one part, and that turns the arrow. Multiply both: 6, negative 3.",
       "then": [
        {
         "op": "putaway",
@@ -364,7 +364,7 @@
      "wait": 400
     },
     {
-     "say": "⟨6, −3⟩."
+     "say": "6, negative 3."
     }
    ]
   }

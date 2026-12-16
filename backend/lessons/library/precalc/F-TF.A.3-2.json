@@ -20,7 +20,7 @@
   "180 − 150 = 30",
   "240 − 180 = 60"
  ],
- "trick": "150° is the mirror of 30° across the y-axis. Mirror angles share their sizes; the quadrant decides the sign.",
+ "trick": "150 degrees is the mirror of 30 degrees across the y-axis. Mirror angles share their sizes; the quadrant decides the sign.",
  "end": "Same size from the mirror, sign from the side!",
  "parts": [
   {
@@ -96,11 +96,11 @@
        }
       ],
       "right": "yes",
-      "hint": "180 − 150 = 30.",
+      "hint": "180 minus 150 is 30.",
       "reply": {
        "no": [
         "It is.",
-        "150° is 30° short of 180°, a mirror of 30° across the y-axis."
+        "150 degrees is 30 short of 180. It's a mirror of 30 degrees across the y-axis."
        ],
        "yes": "Right! Let's use it."
       }
@@ -118,11 +118,11 @@
     {
      "say": [
       {
-       "t": "At 30°, sin is 1/2.",
+       "t": "At 30 degrees, the sine is one half.",
        "do": []
       },
       {
-       "t": "Flip to 150°: same height, just on the left.",
+       "t": "Flip to 150 degrees: same height, just on the left.",
        "do": [
         {
          "op": "set",
@@ -132,7 +132,7 @@
         }
        ]
       },
-      "Height above the axis is still positive, so sin 150° = 1/2."
+      "The height is still above the axis, so the sine of 150 degrees is one half."
      ]
     },
     {
@@ -181,15 +181,15 @@
        }
       ],
       "right": "ok",
-      "hint": "240° is 60° past 180°. Which side is it on?",
-      "not_yet": "Not quite yet. 240° is on the left, so cos is negative: −1/2.",
+      "hint": "240 degrees is 60 past 180. Which side is it on?",
+      "not_yet": "Not quite yet. 240 degrees is on the left, so the cosine is negative: negative one half.",
       "then": [
        {
         "op": "coords",
         "id": "y"
        }
       ],
-      "after": "−1/2!"
+      "after": "Negative one half!"
      }
     },
     {
@@ -223,7 +223,7 @@
       "who": "l",
       "s": [
        "Hey! Here's a trick you can keep.",
-       "150° is the mirror of 30° across the y-axis. Mirror angles share their sizes; the quadrant decides the sign!"
+       "150 degrees is the mirror of 30 degrees across the y-axis. Mirror angles share their sizes. The side they're on decides the sign!"
       ]
      }
     },
@@ -267,7 +267,7 @@
     {
      "say": [
       "Now back to the problem.",
-      "What is sin 150°?"
+      "What is the sine of 150 degrees?"
      ]
     },
     {
@@ -293,8 +293,8 @@
         "id": "f"
        }
       ],
-      "hint": "150° is above the x-axis.",
-      "not_yet": "Not quite yet. 150° is still above the axis, so sin is positive: 0.5.",
+      "hint": "150 degrees is above the x-axis.",
+      "not_yet": "Not quite yet. 150 degrees is still above the axis, so the sine is positive: one half.",
       "after": [
        {
         "t": "Same size from the mirror, sign from the side!",
@@ -317,7 +317,7 @@
      "wait": 400
     },
     {
-     "say": "1/2. Same size, sign from the side."
+     "say": "One half. Same size, sign from the side."
     }
    ]
   }

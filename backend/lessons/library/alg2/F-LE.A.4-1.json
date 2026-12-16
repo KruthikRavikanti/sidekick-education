@@ -50,7 +50,7 @@
     {
      "say": [
       {
-       "t": "Here's 2^x.",
+       "t": "Here's 2 to the x.",
        "do": [
         {
          "op": "slip",
@@ -81,7 +81,7 @@
         }
        ]
       },
-      "The graph of y = 2^x and the line y = 10."
+      "The graph of y equals 2 to the x, and the line y equals 10."
      ]
     },
     {
@@ -113,7 +113,7 @@
        }
       ],
       "right": "no",
-      "hint": "2³ is 8 and 2⁴ is 16.",
+      "hint": "2 cubed is 8, and 2 to the fourth is 16.",
       "reply": {
        "yes": [
         "It's in between.",
@@ -135,7 +135,7 @@
     {
      "say": [
       {
-       "t": "Take the log of both sides: log of 2^x equals log 10.",
+       "t": "Take the log of both sides.",
        "do": [
         {
          "op": "putaway",
@@ -154,8 +154,9 @@
         }
        ]
       },
+      "The log of 2 to the x equals the log of 10.",
       {
-       "t": "Divide: x = log 10 over log 2.",
+       "t": "The x comes down in front, so x is log 10 divided by log 2.",
        "do": [
         {
          "op": "line",
@@ -256,7 +257,7 @@
       ],
       "right": "ok",
       "hint": "Divide by 5 first.",
-      "not_yet": "Not quite yet. 9 is 3^t, not t. 3² = 9, so t = 2.",
+      "not_yet": "Not quite yet. 9 is 3 to the t, not t. 3 squared is 9, so t is 2.",
       "then": [
        {
         "op": "both",
@@ -281,7 +282,7 @@
         "right": "2"
        }
       ],
-      "after": "t = 2!"
+      "after": "t is 2!"
      }
     },
     {
@@ -315,7 +316,7 @@
       "who": "l",
       "s": [
        "Hey! Here's a trick you can keep.",
-       "Get the power alone, then take the log of both sides. The power comes down in front: x · log 2 = log 10!"
+       "Get the power alone, then take the log of both sides. The power comes down in front: x times log 2 equals log 10!"
       ]
      }
     },
@@ -395,7 +396,7 @@
       ],
       "right": "ok",
       "hint": "Take the log of both sides.",
-      "not_yet": "Not quite yet. 10 ÷ 2 = 5, and 2⁵ is 32. Logs give log 10 ÷ log 2 ≈ 3.32.",
+      "not_yet": "Not quite yet. 10 divided by 2 is 5, and 2 to the fifth is 32. Logs give log 10 divided by log 2, about 3.32.",
       "then": [
        {
         "op": "point",
@@ -428,7 +429,7 @@
      "wait": 400
     },
     {
-     "say": "log 10 ÷ log 2, about 3.32."
+     "say": "Log 10 divided by log 2, about 3.32."
     }
    ]
   }

@@ -65,7 +65,7 @@
         }
        ]
       },
-      "The product 5 × √3."
+      "The product 5 times root 3."
      ]
     },
     {
@@ -131,7 +131,7 @@
        ]
       },
       {
-       "t": "Now root 2 times root 2. That's a square with side root 2.",
+       "t": "Now root 2 times root 2.",
        "do": [
         {
          "op": "putaway",
@@ -146,6 +146,7 @@
         }
        ]
       },
+      "That's a square with side root 2.",
       "Its area is exactly 2. Two irrationals made a rational!"
      ]
     },
@@ -197,8 +198,8 @@
        }
       ],
       "right": "ok",
-      "hint": "What is the area of a square with side √2?",
-      "not_yet": "Not quite yet. √2 × √2 is exactly 2, and 2 is rational.",
+      "hint": "What is the area of a square with side root 2?",
+      "not_yet": "Not quite yet. Root 2 times root 2 is exactly 2, and 2 is rational.",
       "then": [
        {
         "op": "line",
@@ -240,7 +241,7 @@
       "who": "l",
       "s": [
        "Hey! Here's a trick you can keep.",
-       "A nonzero rational times an irrational is always irrational. But two irrationals can multiply to a rational, like √2 × √2 = 2!"
+       "A nonzero rational times an irrational is always irrational. But two irrationals can multiply to a rational. Root 2 times root 2 is 2!"
       ]
      }
     },
@@ -285,7 +286,7 @@
     {
      "say": [
       "Now back to the problem.",
-      "Is 5 × √3 rational or irrational?"
+      "Is 5 times root 3 rational or irrational?"
      ]
     },
     {
@@ -306,8 +307,8 @@
        }
       ],
       "right": "ok",
-      "hint": "Could you divide by 5 to make √3 rational?",
-      "not_yet": "Not quite yet. If 5√3 were rational, dividing by 5 would make √3 rational. It isn't.",
+      "hint": "Could you divide by 5 to make root 3 rational?",
+      "not_yet": "Not quite yet. If 5 root 3 were rational, dividing by 5 would make root 3 rational. It isn't.",
       "then": [
        {
         "op": "line",

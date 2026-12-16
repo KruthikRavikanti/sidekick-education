@@ -23,7 +23,7 @@
   "89 − 40 = 49",
   "49 ÷ 7 = 7"
  ],
- "trick": "Draw it: the dock is the corner, and the 60° sits between the two trips. Two sides and the angle between them means the Law of Cosines.",
+ "trick": "Draw it. The dock is the corner, and the 60 degree angle sits between the two trips. Two sides and the angle between them means the Law of Cosines.",
  "end": "Two sides and the angle between: cosines!",
  "parts": [
   {
@@ -131,7 +131,7 @@
     {
      "say": [
       {
-       "t": "c² = 25 + 64 − 2 × 5 × 8 × 0.5.",
+       "t": "Use the Law of Cosines.",
        "do": [
         {
          "op": "putaway",
@@ -149,8 +149,9 @@
         }
        ]
       },
+      "5 squared plus 8 squared is 25 plus 64, which is 89.",
       {
-       "t": "That's 89 − 40 = 49.",
+       "t": "Take away 2 times 5 times 8 times one half, which is 40.",
        "do": [
         {
          "op": "line",
@@ -160,8 +161,9 @@
         }
        ]
       },
+      "89 minus 40 is 49.",
       {
-       "t": "So the boats are 7 miles apart.",
+       "t": "The square root of 49 is 7, so the boats are 7 miles apart.",
        "do": [
         {
          "op": "line",
@@ -259,7 +261,7 @@
       "who": "l",
       "s": [
        "Hey! Here's a trick you can keep.",
-       "Draw it: the dock is the corner, and the 60° sits between the two trips. Two sides and the angle between them means the Law of Cosines!"
+       "Draw it. The dock is the corner, and the 60 degree angle sits between the two trips. Two sides and the angle between them means the Law of Cosines!"
       ]
      }
     },
@@ -345,8 +347,8 @@
         "size": "big"
        }
       ],
-      "hint": "Subtract 2ab cos 60°.",
-      "not_yet": "Not quite yet. 9.4 is about √89, skipping the cos part. 89 − 40 = 49, so 7.",
+      "hint": "Subtract 2 times 5 times 8 times cos 60.",
+      "not_yet": "Not quite yet. 9.4 is about the square root of 89. It skips the cos part. 89 minus 40 is 49, and its square root is 7.",
       "after": [
        {
         "t": "Two sides and the angle between: cosines!",

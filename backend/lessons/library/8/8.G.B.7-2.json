@@ -129,7 +129,7 @@
     {
      "say": [
       {
-       "t": "First the floor. Its diagonal makes a right triangle with 4 and 3.",
+       "t": "First the floor.",
        "do": [
         {
          "op": "floor",
@@ -137,6 +137,7 @@
         }
        ]
       },
+      "Its diagonal makes a right triangle with 4 and 3.",
       {
        "t": "16 plus 9 is 25, so the floor diagonal is 5.",
        "do": [
@@ -165,7 +166,7 @@
        ]
       },
       {
-       "t": "25 plus 144 is 169, and 13 times 13 is 169. The diagonal is 13.",
+       "t": "25 plus 144 is 169, and 13 times 13 is 169.",
        "do": [
         {
          "op": "work",
@@ -180,7 +181,8 @@
          "when": 0.8
         }
        ]
-      }
+      },
+      "The diagonal is 13."
      ]
     },
     {
@@ -236,7 +238,7 @@
        }
       ],
       "hint": "The ladder is the longest side, so subtract.",
-      "not_yet": "Not quite yet. The ladder is the long side, so subtract. 100 − 64 = 36, and 6 × 6 = 36.",
+      "not_yet": "Not quite yet. The ladder is the long side, so subtract. 100 minus 64 is 36, and 6 times 6 is 36.",
       "after": "6 feet!"
      }
     },
@@ -337,7 +339,7 @@
       ],
       "right": "ok",
       "hint": "Find the floor diagonal first.",
-      "not_yet": "Not quite yet. 19 is 3 + 4 + 12, along the edges. Straight through: 25 + 144 = 169, and 13 × 13 = 169.",
+      "not_yet": "Not quite yet. 19 is 3 + 4 + 12, along the edges. Straight through: 25 plus 144 is 169, and 13 times 13 is 169.",
       "then": [
        {
         "op": "space",

@@ -153,7 +153,7 @@
        ]
       },
       {
-       "t": "12 minus 2 is 10, and 10 divided by 5 is 2. So y is 2.",
+       "t": "12 minus 2 is 10, and 10 divided by 5 is 2.",
        "do": [
         {
          "op": "line",
@@ -163,8 +163,9 @@
         }
        ]
       },
+      "So y is 2.",
       {
-       "t": "Then x is 2 plus 1: 3. The answer is (3, 2).",
+       "t": "Then x is 2 plus 1, which is 3.",
        "do": [
         {
          "op": "line",
@@ -173,7 +174,8 @@
          "when": 0.5
         }
        ]
-      }
+      },
+      "The answer is x equals 3, y equals 2."
      ]
     },
     {
@@ -226,7 +228,7 @@
       ],
       "right": "ok",
       "hint": "y and negative y cancel. Then find x, then y.",
-      "not_yet": "Not quite yet. Adding gives 5x = 10, so x = 2. Then 3(2) + y = 7, so y = 1.",
+      "not_yet": "Not quite yet. Adding gives 5x equals 10, so x is 2. Then 3 times 2, plus y, is 7. So y is 1.",
       "then": [
        {
         "op": "line",
@@ -234,7 +236,7 @@
         "text": "5x = 10  →  x = 2,  y = 1"
        }
       ],
-      "after": "(2, 1)!"
+      "after": "x is 2 and y is 1!"
      }
     },
     {
@@ -314,7 +316,7 @@
     {
      "say": [
       "Now back to the problem.",
-      "What is the solution of 2x + 3y = 12 and x − y = 1?"
+      "What is the solution of the first system?"
      ]
     },
     {
@@ -335,8 +337,8 @@
        }
       ],
       "right": "ok",
-      "hint": "Check it in x − y = 1.",
-      "not_yet": "Not quite yet. With y = −2, x − y would be 5, not 1. The answer is (3, 2).",
+      "hint": "Check it in x minus y equals 1.",
+      "not_yet": "Not quite yet. With y as negative 2, x minus y would be 5, not 1. The answer is x equals 3, y equals 2.",
       "then": [
        {
         "op": "set",
@@ -369,7 +371,7 @@
      "wait": 400
     },
     {
-     "say": "(3, 2). Swap in, or cancel out."
+     "say": "x is 3 and y is 2. Swap in, or cancel out."
     }
    ]
   }

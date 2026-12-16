@@ -86,7 +86,7 @@
    "kid": true,
    "steps": [
     {
-     "say": "Should you put y = 2x back into y = 2x?"
+     "say": "Should you put y equals 2x back into the same equation?"
     },
     {
      "turn": {
@@ -142,7 +142,7 @@
        ]
       },
       {
-       "t": "3x = 12, so x = 4.",
+       "t": "3x is 12, so x is 4.",
        "do": [
         {
          "op": "line",
@@ -153,7 +153,7 @@
        ]
       },
       {
-       "t": "Then y = 2 times 4, which is 8. The answer is (4, 8).",
+       "t": "Then y is 2 times 4, which is 8.",
        "do": [
         {
          "op": "line",
@@ -162,7 +162,8 @@
          "when": 0.5
         }
        ]
-      }
+      },
+      "So x is 4 and y is 8."
      ]
     },
     {
@@ -298,7 +299,7 @@
     {
      "say": [
       "Now back to the problem.",
-      "Solve y = 2x and x + y = 12."
+      "Solve y equals 2x, and x plus y equals 12."
      ]
     },
     {
@@ -320,7 +321,7 @@
       ],
       "right": "ok",
       "hint": "Does it work in both equations?",
-      "not_yet": "Not quite yet. (6, 6) adds to 12, but 6 isn't 2 times 6. (4, 8) works in both.",
+      "not_yet": "Not quite yet. 6 and 6 add to 12, but 6 isn't 2 times 6. (4, 8) works in both.",
       "then": [
        {
         "op": "set",

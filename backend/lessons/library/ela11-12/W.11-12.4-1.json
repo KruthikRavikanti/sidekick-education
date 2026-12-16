@@ -106,7 +106,7 @@
       "reply": {
        "yes": [
         "Different readers.",
-        "A judge wants to know you; a scientist wants exact results."
+        "A judge wants to know you. A scientist wants exact results."
        ],
        "no": "Right! Different readers."
       }
@@ -148,7 +148,7 @@
        ]
       },
       {
-       "t": "Why it matters to me: scholarship. The steps of the method: lab report.",
+       "t": "Why it matters to me: scholarship.",
        "do": [
         {
          "op": "drop",
@@ -165,7 +165,8 @@
          "when": 0.6
         }
        ]
-      }
+      },
+      "The steps of the method: lab report."
      ]
     },
     {
@@ -259,7 +260,7 @@
       "who": "l",
       "s": [
        "Hey! Here's a trick you can keep.",
-       "Match the writing to its job. A scholarship essay is personal and shows who you are; a lab report is exact and impersonal!"
+       "Match the writing to its job. A scholarship essay is personal and shows who you are. A lab report is exact and impersonal!"
       ]
      }
     },

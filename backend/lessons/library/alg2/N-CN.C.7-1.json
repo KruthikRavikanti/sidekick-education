@@ -76,7 +76,7 @@
         }
        ]
       },
-      "The graph of y = x² + 4."
+      "The graph of y equals x squared plus 4."
      ]
     },
     {
@@ -130,7 +130,7 @@
     {
      "say": [
       {
-       "t": "x² + 4 = 0, so x² = −4.",
+       "t": "x squared plus 4 is 0, so x squared is negative 4.",
        "do": [
         {
          "op": "putaway",
@@ -153,7 +153,7 @@
        ]
       },
       {
-       "t": "No real number works. But √−4 is 2i.",
+       "t": "No real number works.",
        "do": [
         {
          "op": "putaway",
@@ -172,7 +172,8 @@
          "size": "big"
         }
        ]
-      }
+      },
+      "But the square root of negative 4 is 2i."
      ]
     },
     {
@@ -206,7 +207,7 @@
      ]
     },
     {
-     "say": "Your turn! Solve x² − 2x + 5 = 0."
+     "say": "Your turn! Solve x squared minus 2x plus 5 equals 0."
     },
     {
      "turn": {
@@ -226,8 +227,8 @@
        }
       ],
       "right": "ok",
-      "hint": "√−16 is 4i.",
-      "not_yet": "Not quite yet. √−16 = 4i, so x = (2 ± 4i) ÷ 2 = 1 ± 2i.",
+      "hint": "The square root of negative 16 is 4i.",
+      "not_yet": "Not quite yet. The root of negative 16 is 4i. So x is 2 plus or minus 4i, all over 2. That's 1 plus or minus 2i.",
       "then": [
        {
         "op": "putaway",
@@ -246,7 +247,7 @@
         "size": "big"
        }
       ],
-      "after": "1 ± 2i!"
+      "after": "1 plus or minus 2i!"
      }
     },
     {
@@ -280,7 +281,7 @@
       "who": "l",
       "s": [
        "Hey! Here's a trick you can keep.",
-       "A parabola that never crosses the x-axis has no real answers, but it still has two complex ones. Use √−1 = i!"
+       "A parabola that never crosses the x-axis has no real answers, but it still has two complex ones. Use the square root of negative 1, which is i!"
       ]
      }
     },
@@ -352,8 +353,8 @@
        }
       ],
       "right": "ok",
-      "hint": "√−4 is 2i.",
-      "not_yet": "Not quite yet. There's no real answer, but 2i and −2i both square to −4.",
+      "hint": "The square root of negative 4 is 2i.",
+      "not_yet": "Not quite yet. There's no real answer, but 2i and negative 2i both square to negative 4.",
       "then": [
        {
         "op": "putaway",
@@ -393,7 +394,7 @@
      "wait": 400
     },
     {
-     "say": "2i and −2i."
+     "say": "2i and negative 2i."
     }
    ]
   }

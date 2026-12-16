@@ -67,7 +67,7 @@
         }
        ]
       },
-      "x² + 6x + 5 as a picture."
+      "x squared plus 6x plus 5, as a picture."
      ]
     },
     {
@@ -121,7 +121,7 @@
     {
      "say": [
       {
-       "t": "Half of 6 is 3, and 3 squared is 9. Add 9 and take 9 away.",
+       "t": "Half of 6 is 3, and 3 squared is 9.",
        "do": [
         {
          "op": "next",
@@ -135,8 +135,9 @@
         }
        ]
       },
+      "Add 9 and take 9 away.",
       {
-       "t": "So it's (x + 3) squared, minus 9, plus 5: (x + 3) squared minus 4.",
+       "t": "So it's x plus 3, squared, minus 9, plus 5.",
        "do": [
         {
          "op": "all",
@@ -145,6 +146,7 @@
         }
        ]
       },
+      "That's x plus 3, squared, minus 4.",
       {
        "t": "A square is never below 0, so the lowest value is negative 4, when x is negative 3.",
        "do": [
@@ -204,14 +206,14 @@
       ],
       "right": "ok",
       "hint": "Add 4, then take 4 away.",
-      "not_yet": "Not quite yet. (x − 2)² + 1 forgets to take the 4 back. 1 − 4 = −3.",
+      "not_yet": "Not quite yet. Plus 1 at the end forgets to take the 4 back. 1 minus 4 is negative 3.",
       "then": [
        {
         "op": "all",
         "id": "y"
        }
       ],
-      "after": "(x − 2)² − 3!"
+      "after": "x minus 2, squared, minus 3!"
      }
     },
     {
@@ -288,7 +290,7 @@
     {
      "say": [
       "Now back to the problem.",
-      "What is x² + 6x + 5 with the square completed?"
+      "What is the first one, with the square completed?"
      ]
     },
     {
@@ -310,7 +312,7 @@
       ],
       "right": "ok",
       "hint": "Did the 9 get taken back out?",
-      "not_yet": "Not quite yet. (x + 3)² + 5 adds 9 without taking it back. 5 − 9 = −4.",
+      "not_yet": "Not quite yet. Plus 5 at the end adds 9 without taking it back. 5 minus 9 is negative 4.",
       "then": [
        {
         "op": "all",
@@ -343,7 +345,7 @@
      "wait": 400
     },
     {
-     "say": "(x + 3)² − 4. Add it, then take it back."
+     "say": "x plus 3, squared, minus 4. Add it, then take it back."
     }
    ]
   }

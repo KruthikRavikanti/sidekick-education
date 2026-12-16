@@ -27,7 +27,7 @@
   "16 − 4 = 12"
  ],
  "trick": "Write down a, b and c with their signs. The formula starts with negative b, so if b is 3, start with negative 3.",
- "end": "Careful with −b!",
+ "end": "Careful with negative b!",
  "parts": [
   {
    "name": "Your page",
@@ -70,7 +70,7 @@
         }
        ]
       },
-      "Solve 2x² + 3x − 2 = 0."
+      "Solve 2x squared plus 3x minus 2 equals 0."
      ]
     },
     {
@@ -139,7 +139,7 @@
        ]
       },
       {
-       "t": "Under the root: 3 squared minus 4 times 2 times negative 2. That's 9 plus 16: 25.",
+       "t": "Under the root: 3 squared minus 4 times 2 times negative 2.",
        "do": [
         {
          "op": "next",
@@ -148,8 +148,9 @@
         }
        ]
       },
+      "That's 9 plus 16: 25.",
       {
-       "t": "The root of 25 is 5. Negative 3 plus 5, over 4, is one half.",
+       "t": "The root of 25 is 5.",
        "do": [
         {
          "op": "all",
@@ -158,6 +159,7 @@
         }
        ]
       },
+      "Negative 3 plus 5, over 4, is one half.",
       "And negative 3 minus 5, over 4, is negative 2."
      ]
     },
@@ -209,14 +211,14 @@
       ],
       "right": "ok",
       "hint": "b is negative 4, so negative b is 4.",
-      "not_yet": "Not quite yet. b is −4, so −b is +4. Then 4 ± √12 over 2 is 2 ± √3.",
+      "not_yet": "Not quite yet. b is negative 4, so negative b is positive 4. Then 4 plus or minus root 12, over 2, is 2 plus or minus root 3.",
       "then": [
        {
         "op": "all",
         "id": "y"
        }
       ],
-      "after": "2 ± √3!"
+      "after": "2 plus or minus root 3!"
      }
     },
     {
@@ -294,7 +296,7 @@
     {
      "say": [
       "Now back to the problem.",
-      "What are the solutions of 2x² + 3x − 2 = 0?"
+      "What are the solutions of the first equation?"
      ]
     },
     {
@@ -316,7 +318,7 @@
       ],
       "right": "ok",
       "hint": "Start with negative b: negative 3.",
-      "not_yet": "Not quite yet. −1/2 and 2 come from using +3. Start with −3: (−3 ± 5) ÷ 4 gives 1/2 and −2.",
+      "not_yet": "Not quite yet. Negative one half and 2 come from starting with positive 3. Start with negative 3. Negative 3 plus or minus 5, over 4, gives one half and negative 2.",
       "then": [
        {
         "op": "all",
@@ -325,7 +327,7 @@
       ],
       "after": [
        {
-        "t": "Careful with −b!",
+        "t": "Careful with negative b!",
         "do": [
          {
           "op": "slip",
@@ -345,7 +347,7 @@
      "wait": 400
     },
     {
-     "say": "1/2 and −2. Careful with −b."
+     "say": "One half and negative 2. Careful with −b."
     }
    ]
   }

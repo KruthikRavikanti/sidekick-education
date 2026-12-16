@@ -94,7 +94,7 @@
    "kid": true,
    "steps": [
     {
-     "say": "Is the boat's real speed 4 + 3?"
+     "say": "Is the boat's real speed 4 plus 3?"
     },
     {
      "turn": {
@@ -117,7 +117,7 @@
       "reply": {
        "yes": [
         "They point different ways.",
-        "4 + 3 = 7 only if both push the same way. These are at right angles."
+        "4 plus 3 is 7 only if both push the same way. These are at right angles."
        ],
        "no": "Right! Different directions."
       }
@@ -155,7 +155,7 @@
        ]
       },
       {
-       "t": "9 + 16 = 25, so the speed is 5 m/s.",
+       "t": "3 squared plus 4 squared is 25, so the speed is 5 meters a second.",
        "do": [
         {
          "op": "length",
@@ -196,7 +196,7 @@
      ]
     },
     {
-     "say": "Your turn! Forces of 5 N east and 12 N north combine. What size is the total?"
+     "say": "Your turn! A 5 newton push east and a 12 newton push north combine. What size is the total?"
     },
     {
      "turn": {
@@ -218,8 +218,8 @@
        }
       ],
       "hint": "They push at right angles.",
-      "not_yet": "Not quite yet. 17 adds them. 25 + 144 = 169, and its root is 13.",
-      "after": "13 N!"
+      "not_yet": "Not quite yet. 17 adds them. 25 plus 144 is 169, and its square root is 13.",
+      "after": "13 newtons!"
      }
     },
     {
@@ -253,7 +253,7 @@
       "who": "l",
       "s": [
        "Hey! Here's a trick you can keep.",
-       "The boat's real path is the sum of both arrows. When they push at right angles, the speed is the long side of the triangle, not the two added!"
+       "The boat's real path is the sum of both arrows. When they push at right angles, the speed is the long side of the triangle. Don't just add them!"
       ]
      }
     },
@@ -337,7 +337,7 @@
        }
       ],
       "hint": "Draw the real path.",
-      "not_yet": "Not quite yet. 7 adds them as if they pointed the same way. The path is √25 = 5.",
+      "not_yet": "Not quite yet. 7 adds them as if they pointed the same way. The path is the square root of 25, which is 5.",
       "after": [
        {
         "t": "Push at right angles: use Pythagoras!",
@@ -360,7 +360,7 @@
      "wait": 400
     },
     {
-     "say": "5 m/s."
+     "say": "5 meters a second."
     }
    ]
   }

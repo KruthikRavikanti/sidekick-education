@@ -27,7 +27,7 @@
   "6 × 6 = 36",
   "36 − 1 = 35"
  ],
- "trick": "f(3) means put 3 in for every x, then work it out. It isn't f times 3.",
+ "trick": "f of 3 means put 3 in for every x, then work it out. It isn't f times 3.",
  "end": "Swap in the number!",
  "parts": [
   {
@@ -73,7 +73,7 @@
         }
        ]
       },
-      "The function f(x) = 2x² − 1."
+      "The function f of x equals 2x squared, minus 1."
      ]
     },
     {
@@ -152,7 +152,7 @@
        ]
       },
       {
-       "t": "18 minus 1 is 17. So f of 3 is 17.",
+       "t": "18 minus 1 is 17.",
        "do": [
         {
          "op": "line",
@@ -161,7 +161,8 @@
          "when": 0.5
         }
        ]
-      }
+      },
+      "So f of 3 is 17."
      ]
     },
     {
@@ -218,7 +219,7 @@
        }
       ],
       "hint": "3 times negative 2 is negative 6.",
-      "not_yet": "Not quite yet. 5 − 3(−2) is 5 + 6, because taking away a negative adds. That's 11.",
+      "not_yet": "Not quite yet. 5 minus 3 times negative 2 is 5 plus 6, because taking away a negative adds. That's 11.",
       "after": "11!"
      }
     },
@@ -253,7 +254,7 @@
       "who": "l",
       "s": [
        "Hey! Here's a trick you can keep.",
-       "f(3) means put 3 in for every x, then work it out. It isn't f times 3!"
+       "f of 3 means put 3 in for every x, then work it out. It isn't f times 3!"
       ]
      }
     },
@@ -299,7 +300,7 @@
     {
      "say": [
       "Now back to the problem.",
-      "What is f(3)?"
+      "What is f of 3?"
      ]
     },
     {
@@ -331,7 +332,7 @@
        }
       ],
       "hint": "Square the 3 first.",
-      "not_yet": "Not quite yet. 35 squares 2 times 3. Square the 3 first: 2 × 9 − 1 = 17.",
+      "not_yet": "Not quite yet. 35 squares 2 times 3. Square the 3 first: 2 times 9, minus 1, is 17.",
       "after": [
        {
         "t": "Swap in the number!",

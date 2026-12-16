@@ -123,7 +123,7 @@
     {
      "say": [
       {
-       "t": "Same spots add: 1 + 5 = 6.",
+       "t": "Numbers in the same spot add: 1 plus 5 is 6.",
        "do": [
         {
          "op": "putaway",
@@ -165,7 +165,7 @@
        ]
       },
       {
-       "t": "2 + 0 = 2, 3 + 1 = 4, 4 + 1 = 5.",
+       "t": "2 plus 0 is 2, 3 plus 1 is 4, and 4 plus 1 is 5.",
        "do": [
         {
          "op": "all",
@@ -174,7 +174,7 @@
         }
        ]
       },
-      "So the sum is [6 2; 4 5]."
+      "So the sum has 6, 2 on top and 4, 5 below."
      ]
     },
     {
@@ -336,7 +336,7 @@
       ],
       "right": "ok",
       "hint": "Add every spot.",
-      "not_yet": "Not quite yet. That doesn't add every spot. 2 + 0 = 2, 3 + 1 = 4, 4 + 1 = 5.",
+      "not_yet": "Not quite yet. That doesn't add every spot. 2 plus 0 is 2, 3 plus 1 is 4, and 4 plus 1 is 5.",
       "then": [
        {
         "op": "putaway",
@@ -395,7 +395,7 @@
      "wait": 400
     },
     {
-     "say": "[6 2; 4 5]. Match spot to spot."
+     "say": "6, 2 on top. 4, 5 below. Match spot to spot."
     }
    ]
   }

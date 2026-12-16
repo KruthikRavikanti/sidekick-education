@@ -98,7 +98,7 @@
        }
       ],
       "right": "no",
-      "hint": "2 to the 3 is 2 × 2 × 2.",
+      "hint": "2 to the 3 is 2 times 2 times 2.",
       "reply": {
        "yes": [
         "Lots of kids multiply the base.",
@@ -120,11 +120,12 @@
     {
      "say": [
       {
-       "t": "2 to the 3t is 2 cubed, to the t. Powers of powers multiply.",
+       "t": "2 to the 3t is 2 cubed, to the t.",
        "do": []
       },
+      "Powers of powers multiply.",
       {
-       "t": "2 cubed is 2 times 2 times 2: 8. So it's 8 to the t.",
+       "t": "2 cubed is 2 times 2 times 2: 8.",
        "do": [
         {
          "op": "line",
@@ -134,8 +135,9 @@
         }
        ]
       },
+      "So it's 8 to the t.",
       {
-       "t": "Now yearly growth: 1.15 to the t. Split t into one twelfth, times 12t.",
+       "t": "Now yearly growth: 1.15 to the t.",
        "do": [
         {
          "op": "putaway",
@@ -153,6 +155,7 @@
         }
        ]
       },
+      "Split t into one twelfth, times 12t.",
       {
        "t": "The twelfth root of 1.15 is about 1.0117: about 1.2 percent a month.",
        "do": [
@@ -218,7 +221,7 @@
        }
       ],
       "hint": "Work out 2 to the 3.",
-      "not_yet": "Not quite yet. 6 is 2 × 3. The base is 2 to the 3: 2 × 2 × 2 = 8.",
+      "not_yet": "Not quite yet. 6 is 2 times 3. The base is 2 to the 3: 2 times 2 times 2 is 8.",
       "after": "8!"
      }
     },
@@ -253,7 +256,7 @@
       "who": "l",
       "s": [
        "Hey! Here's a trick you can keep.",
-       "A power of a power multiplies the exponents. So you can split one exponent into two parts, like 3t into 3 times t, or t into 1/12 times 12t!"
+       "A power of a power multiplies the exponents. So you can split one exponent into two parts. 3t is 3 times t, and t is one twelfth of 12t!"
       ]
      }
     },
@@ -320,7 +323,7 @@
       ],
       "right": "ok",
       "hint": "Split the exponent, don't multiply the base.",
-      "not_yet": "Not quite yet. Multiplying the base by 12 makes it grow far too fast. Split the exponent instead: t is 1/12 of 12t.",
+      "not_yet": "Not quite yet. Multiplying the base by 12 makes it grow far too fast. Split the exponent instead: t is one twelfth of 12t.",
       "then": [
        {
         "op": "line",

@@ -19,7 +19,7 @@
  "facts": [
   "0 × 0 + 3 = 3"
  ],
- "trick": "With ≤ or ≥, points on the line count, so draw it solid. With < or >, they don't count, so draw it dashed.",
+ "trick": "With an equals bar, points on the line count, so draw it solid. With < or >, they don't count, so draw it dashed.",
  "end": "Equal means solid!",
  "parts": [
   {
@@ -69,7 +69,7 @@
         }
        ]
       },
-      "The inequality y ≤ −x + 4."
+      "y is less than or equal to negative x plus 4."
      ]
     },
     {
@@ -82,7 +82,7 @@
    "kid": true,
    "steps": [
     {
-     "say": "Does ≤ include points where the two sides are equal?"
+     "say": "Does less than or equal include points where the two sides are equal?"
     },
     {
      "turn": {
@@ -101,11 +101,11 @@
        }
       ],
       "right": "yes",
-      "hint": "≤ means less than or equal to.",
+      "hint": "The bar under the sign means or equal to.",
       "reply": {
        "no": [
         "It does!",
-        "≤ means less than or equal, so points on the line count."
+        "Less than or equal means points on the line count."
        ],
        "yes": "Right! So the line counts."
       }
@@ -123,7 +123,7 @@
     {
      "say": [
       {
-       "t": "y ≤ −x + 4 has an equals bar. Points on the line count, so it's solid.",
+       "t": "The first one has an equals bar under its sign.",
        "do": [
         {
          "op": "shade",
@@ -132,8 +132,9 @@
         }
        ]
       },
+      "Points on the line count, so the line is solid.",
       {
-       "t": "y < 3 has no equals bar. Points on the line don't count, so it's dashed.",
+       "t": "y less than 3 has no equals bar.",
        "do": [
         {
          "op": "putaway",
@@ -164,7 +165,8 @@
          "when": 0.5
         }
        ]
-      }
+      },
+      "Points on the line don't count, so it's dashed."
      ]
     },
     {
@@ -186,7 +188,7 @@
      ]
     },
     {
-     "say": "Your turn! Is a point on the line y = 3 a solution of y < 3?"
+     "say": "Your turn! Is a point on the line y equals 3 a solution of y less than 3?"
     },
     {
      "turn": {
@@ -249,7 +251,7 @@
       "who": "l",
       "s": [
        "Hey! Here's a trick you can keep.",
-       "With ≤ or ≥, points on the line count, so draw it solid. With < or >, they don't count, so draw it dashed!"
+       "With an equals bar, points on the line count, so draw it solid. Without the bar, they don't count, so draw it dashed!"
       ]
      }
     },
@@ -299,7 +301,7 @@
     {
      "say": [
       "Now back to the problem.",
-      "Is the boundary of y < 3 solid or dashed?"
+      "Is the boundary of y less than 3 solid or dashed?"
      ]
     },
     {
@@ -320,8 +322,8 @@
        }
       ],
       "right": "ok",
-      "hint": "Does < include equal?",
-      "not_yet": "Not quite yet. < has no equals bar, so points on the line don't count. Draw it dashed.",
+      "hint": "Does less than include equal?",
+      "not_yet": "Not quite yet. Less than has no equals bar, so points on the line don't count. Draw it dashed.",
       "then": [
        {
         "op": "shade",

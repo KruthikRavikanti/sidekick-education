@@ -20,7 +20,7 @@
   "1 + 2 + 3 = 6",
   "4 + 5 + 6 = 15"
  ],
- "trick": "\"A or B\" takes everything in either circle, the middle included. \"A and B\" takes only the middle, where both are true. \"Not A\" is everything outside A.",
+ "trick": "A or B takes everything in either circle, the middle included. A and B takes only the middle, where both are true. \"Not A\" is everything outside A.",
  "end": "Or means either; and means both!",
  "parts": [
   {
@@ -157,7 +157,7 @@
        ]
       },
       {
-       "t": "5 is more than 4 but odd. 1 and 3 are neither.",
+       "t": "5 is more than 4 but odd.",
        "do": [
         {
          "op": "drop",
@@ -182,6 +182,7 @@
         }
        ]
       },
+      "1 and 3 are neither.",
       "A or B is everything in a circle: 2, 4, 5 and 6. A and B is just the middle: 6."
      ]
     },
@@ -255,7 +256,7 @@
       "who": "l",
       "s": [
        "Hey! Here's a trick you can keep.",
-       "\"A or B\" takes everything in either circle, the middle included. \"A and B\" takes only the middle, where both are true. \"Not A\" is everything outside A!"
+       "A or B takes everything in either circle, the middle included. A and B takes only the middle, where both are true. Not A is everything outside A!"
       ]
      }
     },

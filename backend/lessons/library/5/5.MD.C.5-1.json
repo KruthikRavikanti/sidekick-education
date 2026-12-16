@@ -244,7 +244,7 @@
        }
       ],
       "hint": "4 × 4 first, then times 3.",
-      "not_yet": "Not quite yet. Don't add. 4 × 4 = 16, and 16 × 3 = 48.",
+      "not_yet": "Not quite yet. Don't add. 4 times 4 is 16, and 16 times 3 is 48.",
       "after": "48 cubic units!"
      }
     },
@@ -353,7 +353,7 @@
        }
       ],
       "hint": "5 × 3 first, then times 2.",
-      "not_yet": "Not quite yet. Multiply: 5 × 3 = 15, and 15 × 2 = 30.",
+      "not_yet": "Not quite yet. Multiply: 5 times 3 is 15, and 15 times 2 is 30.",
       "after": [
        {
         "t": "V = l × w × h!",

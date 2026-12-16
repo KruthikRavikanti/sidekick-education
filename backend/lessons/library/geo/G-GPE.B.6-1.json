@@ -31,7 +31,7 @@
   "20 ÷ 3 = 6 2/3",
   "10 ÷ 3 = 3 1/3"
  ],
- "trick": "A 2:3 split makes 2 + 3 = 5 equal parts. The point is 2 of the 5 parts along, so 2/5 of the way, not 2/3.",
+ "trick": "A 2 to 3 split makes 2 plus 3, which is 5 equal parts. The point is 2 of the 5 parts along, so 2/5 of the way, not 2/3.",
  "end": "Add the parts first!",
  "parts": [
   {
@@ -106,7 +106,7 @@
         }
        ]
       },
-      "A segment from (0, 0) to (10, 5)."
+      "A segment from 0, 0 to 10, 5."
      ]
     },
     {
@@ -119,7 +119,7 @@
    "kid": true,
    "steps": [
     {
-     "say": "Is the point 2/3 of the way along?"
+     "say": "Is the point two thirds of the way along?"
     },
     {
      "turn": {
@@ -198,7 +198,7 @@
       },
       "Each part is 2 across and 1 up.",
       {
-       "t": "Count 2 parts from the start: (4, 2).",
+       "t": "Count 2 parts from the start.",
        "do": [
         {
          "op": "point",
@@ -210,7 +210,8 @@
          "when": 0.5
         }
        ]
-      }
+      },
+      "That's 4 across and 2 up: the point 4, 2."
      ]
     },
     {
@@ -271,7 +272,7 @@
      ]
     },
     {
-     "say": "Your turn! Find the point that splits this segment in the ratio 1:2."
+     "say": "Your turn! Find the point that splits this segment in the ratio 1 to 2."
     },
     {
      "turn": {
@@ -292,7 +293,7 @@
       ],
       "right": "ok",
       "hint": "1 part and 2 parts make 3. Go 1 of the 3.",
-      "not_yet": "Not quite yet. 1:2 makes 3 parts, and each is 2 across and 1 up. One part along is (3, 2).",
+      "not_yet": "Not quite yet. 1 to 2 makes 3 parts, and each is 2 across and 1 up. One part along is the point 3, 2.",
       "then": [
        {
         "op": "point",
@@ -303,7 +304,7 @@
         "color": "sun"
        }
       ],
-      "after": "(3, 2)!"
+      "after": "3, 2!"
      }
     },
     {
@@ -337,7 +338,7 @@
       "who": "l",
       "s": [
        "Hey! Here's a trick you can keep.",
-       "A 2:3 split makes 2 + 3 = 5 equal parts. The point is 2 of the 5 parts along, so 2/5 of the way, not 2/3!"
+       "A 2 to 3 split makes 2 plus 3, which is 5 equal parts. The point is 2 of the 5 parts along. That's two fifths of the way, not two thirds!"
       ]
      }
     },
@@ -412,7 +413,7 @@
     {
      "say": [
       "Now back to the problem.",
-      "Which point splits it 2:3?"
+      "Which point splits it 2 to 3?"
      ]
     },
     {
@@ -433,8 +434,8 @@
        }
       ],
       "right": "ok",
-      "hint": "2:3 makes how many parts?",
-      "not_yet": "Not quite yet. (6 2/3, 3 1/3) is 2/3 of the way. 2:3 makes 5 parts, so go 2/5: (4, 2).",
+      "hint": "2 to 3 makes how many parts?",
+      "not_yet": "Not quite yet. That one is two thirds of the way. 2 to 3 makes 5 parts, so go two fifths of the way: the point 4, 2.",
       "then": [
        {
         "op": "point",
@@ -467,7 +468,7 @@
      "wait": 400
     },
     {
-     "say": "(4, 2). Add the parts first."
+     "say": "4, 2. Add the parts first."
     }
    ]
   }

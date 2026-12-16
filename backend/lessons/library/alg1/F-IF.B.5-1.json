@@ -76,7 +76,7 @@
         }
        ]
       },
-      "A ball's height: h(t) = 64t − 16t²."
+      "A ball's height, h of t, over time."
      ]
     },
     {
@@ -314,7 +314,7 @@
     {
      "say": [
       "Now back to the problem.",
-      "What is a sensible domain for h(t)?"
+      "What is a sensible domain for h of t?"
      ]
     },
     {
@@ -367,7 +367,7 @@
      "wait": 400
     },
     {
-     "say": "0 ≤ t ≤ 4. The story sets the domain."
+     "say": "t from 0 to 4. The story sets the domain."
     }
    ]
   }

@@ -85,7 +85,7 @@
    "kid": true,
    "steps": [
     {
-     "say": "Is the straight distance from 0 to the point 3 + 4?"
+     "say": "Is the straight distance from 0 to the point equal to 3 plus 4?"
     },
     {
      "turn": {
@@ -108,7 +108,7 @@
       "reply": {
        "yes": [
         "The straight line is shorter.",
-        "3 + 4 = 7 walks the two legs. The straight line cuts across."
+        "3 plus 4 is 7, but that walks the two legs. The straight line cuts across."
        ],
        "no": "Right! The straight line is shorter."
       }
@@ -138,7 +138,7 @@
       },
       "Across 3, up 4. Those are the legs of a right triangle.",
       {
-       "t": "9 + 16 = 25, and the square root of 25 is 5.",
+       "t": "3 squared plus 4 squared is 9 plus 16, which is 25.",
        "do": [
         {
          "op": "putaway",
@@ -155,7 +155,8 @@
          "size": "big"
         }
        ]
-      }
+      },
+      "The square root of 25 is 5."
      ]
     },
     {
@@ -186,7 +187,7 @@
      ]
     },
     {
-     "say": "Your turn! What is the modulus of 5 − 12i?"
+     "say": "Your turn! What is the modulus of 5 minus 12i?"
     },
     {
      "turn": {
@@ -208,7 +209,7 @@
        }
       ],
       "hint": "Square each part, add, then take the root.",
-      "not_yet": "Not quite yet. 5 + 12 = 17 walks the legs. 25 + 144 = 169, and its root is 13.",
+      "not_yet": "Not quite yet. 5 plus 12 is 17, but that walks the legs. 25 plus 144 is 169, and its square root is 13.",
       "after": "13!"
      }
     },
@@ -243,7 +244,7 @@
       "who": "l",
       "s": [
        "Hey! Here's a trick you can keep.",
-       "The modulus is the straight distance from 0 to the point. The parts are the legs of a right triangle, so use the Pythagorean Theorem: √(a² + b²)!"
+       "The modulus is the straight distance from 0 to the point. The parts are the legs of a right triangle. Square them, add, and take the square root!"
       ]
      }
     },
@@ -314,7 +315,7 @@
        }
       ],
       "hint": "Use the straight line from 0.",
-      "not_yet": "Not quite yet. 7 adds the parts. The straight line is √25 = 5.",
+      "not_yet": "Not quite yet. 7 adds the parts. The straight line is the square root of 25, which is 5.",
       "after": [
        {
         "t": "Size is the distance from 0!",

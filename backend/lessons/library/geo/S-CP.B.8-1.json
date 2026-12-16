@@ -140,7 +140,7 @@
        ]
       },
       {
-       "t": "Keep it out. Now 2 orange are left out of 4.",
+       "t": "Keep it out.",
        "do": [
         {
          "op": "draw",
@@ -150,8 +150,9 @@
         }
        ]
       },
+      "Now 2 orange are left out of 4.",
       {
-       "t": "Multiply along the path: 3/5 × 2/4 = 6/20, which is 3/10.",
+       "t": "Multiply along the path: three fifths times two fourths is 6 twentieths.",
        "do": [
         {
          "op": "putaway",
@@ -203,7 +204,8 @@
          "when": 0.5
         }
        ]
-      }
+      },
+      "That's 3 tenths."
      ]
     },
     {
@@ -235,7 +237,7 @@
      ]
     },
     {
-     "say": "Your turn! Draw two cards without putting back. What is P(both aces)?"
+     "say": "Your turn! Draw two cards without putting back. What's the chance both are aces?"
     },
     {
      "turn": {
@@ -256,7 +258,7 @@
       ],
       "right": "ok",
       "hint": "After one ace, how many aces and cards are left?",
-      "not_yet": "Not quite yet. 16/2704 puts the first card back. Without it: 4/52 × 3/51 = 12/2652.",
+      "not_yet": "Not quite yet. 16 over 2704 puts the first card back. Without putting it back: 4 over 52, times 3 over 51. That's 12 over 2652.",
       "then": [
        {
         "op": "line",
@@ -264,7 +266,7 @@
         "text": "4/52 × 3/51 = 12/2652"
        }
       ],
-      "after": "12/2652!"
+      "after": "12 over 2652!"
      }
     },
     {
@@ -371,7 +373,7 @@
     {
      "say": [
       "Now back to the problem.",
-      "What is P(both orange)?"
+      "What's the chance both are orange?"
      ]
     },
     {
@@ -393,7 +395,7 @@
       ],
       "right": "ok",
       "hint": "Is the second draw still out of 5?",
-      "not_yet": "Not quite yet. 9/25 puts the marble back. Without it: 3/5 × 2/4 = 3/10.",
+      "not_yet": "Not quite yet. 9 over 25 puts the marble back. Without putting it back: three fifths times two fourths is 3 tenths.",
       "then": [
        {
         "op": "path",
@@ -424,7 +426,7 @@
      "wait": 400
     },
     {
-     "say": "3/10. The bag changes after each draw."
+     "say": "3 tenths. The bag changes after each draw."
     }
    ]
   }

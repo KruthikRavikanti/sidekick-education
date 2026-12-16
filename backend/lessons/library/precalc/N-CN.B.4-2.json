@@ -135,7 +135,7 @@
       },
       "It turns halfway up from the positive real axis: 45 degrees.",
       {
-       "t": "So 1 + i is √2 times cos 45° + i sin 45°.",
+       "t": "So 1 plus i is root 2, times cos 45 degrees plus i sine 45 degrees.",
        "do": [
         {
          "op": "putaway",
@@ -186,7 +186,7 @@
      ]
     },
     {
-     "say": "Your turn! −2 points straight left. What is it in polar form?"
+     "say": "Your turn! Negative 2 points straight left. What is it in polar form?"
     },
     {
      "turn": {
@@ -206,10 +206,10 @@
        }
       ],
       "right": "ok",
-      "hint": "Which way does −2 point?",
-      "not_yet": "Not quite yet. 0° points right, at +2. −2 points left: 180°.",
+      "hint": "Which way does negative 2 point?",
+      "not_yet": "Not quite yet. 0 degrees points right, toward positive 2. Negative 2 points left: 180 degrees.",
       "then": [],
-      "after": "180°!"
+      "after": "180 degrees!"
      }
     },
     {
@@ -313,7 +313,7 @@
       ],
       "right": "ok",
       "hint": "Find the distance from 0 first.",
-      "not_yet": "Not quite yet. The distance is √(1 + 1) = √2, not 2.",
+      "not_yet": "Not quite yet. The distance is the square root of 1 plus 1. That's root 2, not 2.",
       "then": [
        {
         "op": "size",
@@ -343,7 +343,7 @@
      "wait": 400
     },
     {
-     "say": "√2(cos 45° + i sin 45°)."
+     "say": "Root 2, times cos 45 degrees plus i sine 45 degrees."
     }
    ]
   }

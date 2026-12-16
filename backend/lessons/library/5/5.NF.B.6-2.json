@@ -339,7 +339,7 @@
       ],
       "right": "ok",
       "hint": "Take 2/3 of the shaded 3/4.",
-      "not_yet": "Not quite yet. 2/3 is part of the whole. 2/3 of 3/4 is 6/12, which is 1/2.",
+      "not_yet": "Not quite yet. 2/3 is part of the whole. Two thirds of three fourths is 6 twelfths, which is one half.",
       "then": [
        {
         "op": "show",

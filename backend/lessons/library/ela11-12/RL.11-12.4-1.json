@@ -291,7 +291,7 @@
       ],
       "right": "ok",
       "hint": "Do both meanings fit?",
-      "not_yet": "Not quite yet. Not moving shows loss; even now hints that his care goes on. Both at once.",
+      "not_yet": "Not quite yet. Not moving shows loss. Even now hints that his care goes on. Both at once.",
       "then": [
        {
         "op": "sentence",

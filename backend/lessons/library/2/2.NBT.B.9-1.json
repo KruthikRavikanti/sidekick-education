@@ -143,7 +143,7 @@
     {
      "say": [
       {
-       "t": "Split them. 46 is 40 and 6. 37 is 30 and 7.",
+       "t": "Split them. 46 is 40 and 6.",
        "do": [
         {
          "op": "next",
@@ -152,8 +152,9 @@
         }
        ]
       },
+      "37 is 30 and 7.",
       {
-       "t": "Tens with tens: 40 + 30 = 70. Ones with ones: 6 + 7 = 13.",
+       "t": "Tens with tens: 40 plus 30 is 70.",
        "do": [
         {
          "op": "next",
@@ -162,6 +163,7 @@
         }
        ]
       },
+      "Ones with ones: 6 plus 7 is 13.",
       {
        "t": "Put them back together: 70 + 13 = 83.",
        "do": [

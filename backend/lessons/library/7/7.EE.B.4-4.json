@@ -118,7 +118,7 @@
     {
      "say": [
       {
-       "t": "Put an open circle at -4. -4 itself is not included.",
+       "t": "Put an open circle at -4.",
        "do": [
         {
          "op": "putaway",
@@ -143,6 +143,7 @@
         }
        ]
       },
+      "-4 itself is not included.",
       {
        "t": "Less than points left, toward smaller numbers.",
        "do": [
@@ -188,7 +189,7 @@
      ]
     },
     {
-     "say": "Your turn! At the gym, c is the number of classes, and c ≤ 8. What does it mean?"
+     "say": "Your turn! At the gym, c is the number of classes, and c is at most 8. What does it mean?"
     },
     {
      "turn": {
@@ -209,7 +210,7 @@
       ],
       "right": "ok",
       "hint": "Can c be bigger than 8?",
-      "not_yet": "Not quite yet. c ≤ 8 means 8 or fewer. You can take at most 8 classes.",
+      "not_yet": "Not quite yet. At most 8 means 8 or fewer. You can take at most 8 classes.",
       "then": [
        {
         "op": "putaway",

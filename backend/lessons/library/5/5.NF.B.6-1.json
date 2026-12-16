@@ -163,7 +163,7 @@
        ]
       },
       {
-       "t": "Half of 5/2: 1 times 5 is 5, and 2 times 2 is 4. 5/4 cups.",
+       "t": "Half of 5/2: 1 times 5 is 5, and 2 times 2 is 4.",
        "do": [
         {
          "op": "putaway",
@@ -182,6 +182,7 @@
         }
        ]
       },
+      "5/4 cups.",
       "That's 1 and 1/4 cups of flour."
      ]
     },
@@ -234,7 +235,7 @@
       ],
       "right": "ok",
       "hint": "3 1/3 is 10 thirds.",
-      "not_yet": "Not quite yet. 1 mile uses 4/3 for 3 1/3. It's 10/3, and 3/4 × 10/3 = 30/12, which is 2 1/2.",
+      "not_yet": "Not quite yet. 1 mile uses 4/3 for 3 1/3. It's 10 thirds. Three fourths times 10 thirds is 30 twelfths, which is 2 and a half.",
       "then": [
        {
         "op": "putaway",
@@ -354,7 +355,7 @@
       ],
       "right": "ok",
       "hint": "2 1/2 is 5/2.",
-      "not_yet": "Not quite yet. 3/4 uses 3/2 for 2 1/2. It's 5/2, and half of 5/2 is 5/4, or 1 1/4 cups.",
+      "not_yet": "Not quite yet. 3/4 uses 3/2 for 2 1/2. It's 5 halves, and half of 5 halves is 5 fourths. That's 1 and a quarter cups.",
       "then": [
        {
         "op": "putaway",

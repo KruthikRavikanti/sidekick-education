@@ -141,7 +141,7 @@
     {
      "say": [
       {
-       "t": "Both right: 1/4 × 1/4 = 1/16.",
+       "t": "Both right: one fourth times one fourth is 1 sixteenth.",
        "do": [
         {
          "op": "path",
@@ -153,7 +153,7 @@
        ]
       },
       {
-       "t": "Exactly 1 right: two paths of 3/16 make 6/16, which is 3/8.",
+       "t": "Exactly 1 right: two paths, 3 sixteenths each, make 6 sixteenths, which is 3 eighths.",
        "do": [
         {
          "op": "sum",
@@ -173,7 +173,7 @@
        ]
       },
       {
-       "t": "Both missed: 3/4 × 3/4 = 9/16.",
+       "t": "Both missed: three fourths times three fourths is 9 sixteenths.",
        "do": [
         {
          "op": "path",
@@ -184,7 +184,7 @@
         }
        ]
       },
-      "Check: 9 + 6 + 1 = 16, so they add to 1."
+      "Check: 9 plus 6 plus 1 is 16 sixteenths, so they add to 1."
      ]
     },
     {
@@ -253,7 +253,7 @@
        }
       ],
       "hint": "Weigh 1 and 2 by their chances.",
-      "not_yet": "Not quite yet. 1 right is the middle value, not the average. 6/16 + 2/16 = 8/16 = 0.5.",
+      "not_yet": "Not quite yet. 1 right is the middle value, not the average. 6 sixteenths plus 2 sixteenths is 8 sixteenths. That's one half.",
       "after": "0.5!"
      }
     },
@@ -371,7 +371,7 @@
       ],
       "right": "ok",
       "hint": "Do your chances add to 1?",
-      "not_yet": "Not quite yet. 9 + 3 + 1 = 13, so a path is missing. Exactly 1 right has two paths: 6/16.",
+      "not_yet": "Not quite yet. 9 plus 3 plus 1 is only 13, so a path is missing. Exactly 1 right has two paths: 6 sixteenths.",
       "then": [
        {
         "op": "putaway",
@@ -430,7 +430,7 @@
      "wait": 400
     },
     {
-     "say": "9/16, 6/16, 1/16. They add to 1."
+     "say": "9 sixteenths, 6 sixteenths and 1 sixteenth. They add to 1."
     }
    ]
   }

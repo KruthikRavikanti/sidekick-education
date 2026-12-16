@@ -120,7 +120,7 @@
     {
      "say": [
       {
-       "t": "The power inside is 2. It goes on top.",
+       "t": "The power inside is 2.",
        "do": [
         {
          "op": "line",
@@ -130,8 +130,9 @@
         }
        ]
       },
+      "It goes on top.",
       {
-       "t": "The root is a cube root: 3. It goes on the bottom.",
+       "t": "The root is a cube root: 3.",
        "do": [
         {
          "op": "line",
@@ -141,8 +142,9 @@
         }
        ]
       },
+      "It goes on the bottom.",
       {
-       "t": "So the cube root of x² is x^(2/3).",
+       "t": "So the cube root of x squared is x to the two thirds.",
        "do": [
         {
          "op": "line",
@@ -203,7 +205,7 @@
       ],
       "right": "ok",
       "hint": "The bottom number is the root.",
-      "not_yet": "Not quite yet. The 4 on the bottom is the root, and the 3 on top is the power: ⁴√(x³).",
+      "not_yet": "Not quite yet. The 4 on the bottom is the root, and the 3 on top is the power. So it's the fourth root of x cubed.",
       "then": [
        {
         "op": "line",
@@ -211,7 +213,7 @@
         "text": "= ⁴√(x³)"
        }
       ],
-      "after": "⁴√(x³)!"
+      "after": "The fourth root of x cubed!"
      }
     },
     {
@@ -245,7 +247,7 @@
       "who": "l",
       "s": [
        "Hey! Here's a trick you can keep.",
-       "A fraction exponent is power over root. The cube root goes on the bottom, the power 2 goes on top: x^(2/3)!"
+       "A fraction exponent is power over root. The cube root's 3 goes on the bottom, and the power 2 goes on top: x to the two thirds!"
       ]
      }
     },
@@ -290,7 +292,7 @@
     {
      "say": [
       "Now back to the problem.",
-      "How do you write ∛(x²)?"
+      "How do you write the cube root of x squared?"
      ]
     },
     {
@@ -312,7 +314,7 @@
       ],
       "right": "ok",
       "hint": "Power over root.",
-      "not_yet": "Not quite yet. x^(3/2) puts the root on top. Power over root: x^(2/3).",
+      "not_yet": "Not quite yet. x to the three halves puts the root on top. Power over root: x to the two thirds.",
       "then": [
        {
         "op": "line",
@@ -342,7 +344,7 @@
      "wait": 400
     },
     {
-     "say": "x^(2/3). Power over root."
+     "say": "x to the two thirds. Power over root."
     }
    ]
   }

@@ -325,7 +325,7 @@
       ],
       "right": "ok",
       "hint": "Who reads each one?",
-      "not_yet": "Not quite yet. A college essay is personal; a lab report reports results. The reader decides the style.",
+      "not_yet": "Not quite yet. A college essay is personal. A lab report reports results. The reader decides the style.",
       "then": [
        {
         "op": "drop",

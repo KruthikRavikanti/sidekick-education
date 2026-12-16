@@ -141,7 +141,7 @@
     {
      "say": [
       {
-       "t": "Shade fourths: 1/4, 2/4, 3/4, 4/4.",
+       "t": "Shade fourths: one fourth, two fourths, three fourths, four fourths.",
        "do": [
         {
          "op": "shade",
@@ -174,7 +174,7 @@
        ]
       },
       {
-       "t": "4/4 fills the whole bar. 4/4 = 1.",
+       "t": "4/4 fills the whole bar.",
        "do": [
         {
          "op": "label",
@@ -185,6 +185,7 @@
         }
        ]
       },
+      "4/4 = 1.",
       {
        "t": "And 3 wholes, each in 1 piece, is 3/1 = 3.",
        "do": [

@@ -134,7 +134,7 @@
        ]
       },
       {
-       "t": "They cross at 2 across, 3 up: (2, 3).",
+       "t": "They cross at 2 across, 3 up: the point 2, 3.",
        "do": [
         {
          "op": "meet",
@@ -192,7 +192,7 @@
      ]
     },
     {
-     "say": "Your turn! y = x + 2 and y = x − 3. How many solutions?"
+     "say": "Your turn! y equals x plus 2, and y equals x minus 3. How many solutions?"
     },
     {
      "turn": {
@@ -254,7 +254,7 @@
       "who": "l",
       "s": [
        "Hey! Here's a trick you can keep.",
-       "Graph both lines. The point where they cross works in both equations. Read it across first, then up: (x, y)!"
+       "Graph both lines. The point where they cross works in both equations. Read it across first, then up!"
       ]
      }
     },
@@ -308,7 +308,7 @@
     {
      "say": [
       "Now back to the problem.",
-      "Where do y = 2x − 1 and y = −x + 5 cross?"
+      "Where do the first two lines cross?"
      ]
     },
     {
@@ -330,7 +330,7 @@
       ],
       "right": "ok",
       "hint": "Read across first.",
-      "not_yet": "Not quite yet. (3, 2) reads it backwards. It's 2 across and 3 up: (2, 3).",
+      "not_yet": "Not quite yet. 3, 2 reads it backwards. It's 2 across and 3 up: the point 2, 3.",
       "then": [
        {
         "op": "meet",
@@ -363,7 +363,7 @@
      "wait": 400
     },
     {
-     "say": "(2, 3). Where they cross is the answer."
+     "say": "2, 3. Where they cross is the answer."
     }
    ]
   }

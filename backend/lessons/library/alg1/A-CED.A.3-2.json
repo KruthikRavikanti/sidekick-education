@@ -148,7 +148,7 @@
       },
       "54 is more than 50, so it's over budget. Not possible.",
       {
-       "t": "Try 1 pizza and 10 drinks: 10 plus 20 is 30. That fits.",
+       "t": "Try 1 pizza and 10 drinks: 10 plus 20 is 30.",
        "do": [
         {
          "op": "point",
@@ -160,6 +160,7 @@
         }
        ]
       },
+      "That fits.",
       "And negative 1 pizza? It might fit the math, but you can't buy negative pizzas."
      ]
     },
@@ -325,8 +326,8 @@
        }
       ],
       "right": "ok",
-      "hint": "Find 10 × 3 + 2 × 12.",
-      "not_yet": "Not quite yet. 10 × 3 + 2 × 12 = 54, which is over the 50 dollars.",
+      "hint": "Find 10 times 3, plus 2 times 12.",
+      "not_yet": "Not quite yet. 10 times 3, plus 2 times 12, is 54. That's over the 50 dollars.",
       "then": [
        {
         "op": "point",

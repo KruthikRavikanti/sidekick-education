@@ -97,11 +97,11 @@
        }
       ],
       "right": "no",
-      "hint": "i is a set number: the square root of −1.",
+      "hint": "i is a set number: the square root of negative 1.",
       "reply": {
        "yes": [
         "i is a number.",
-        "i always means √−1. There's nothing to solve."
+        "i always means the square root of negative 1. There's nothing to solve."
        ],
        "no": "Right! It's a number."
       }
@@ -119,7 +119,7 @@
     {
      "say": [
       {
-       "t": "√−25 is √25 times i: 5i.",
+       "t": "The root of negative 25 is the root of 25 times i.",
        "do": [
         {
          "op": "line",
@@ -129,6 +129,7 @@
         }
        ]
       },
+      "That's 5i.",
       {
        "t": "Plot it: 4 across for the real part, 5 up for the imaginary part.",
        "do": [
@@ -181,7 +182,7 @@
      ]
     },
     {
-     "say": "Your turn! In 7 − 2i, what are the real and imaginary parts?"
+     "say": "Your turn! In 7 minus 2i, what are the real and imaginary parts?"
     },
     {
      "turn": {
@@ -202,9 +203,9 @@
       ],
       "right": "ok",
       "hint": "Keep the minus sign.",
-      "not_yet": "Not quite yet. 7 − 2i has real part 7 and imaginary part −2.",
+      "not_yet": "Not quite yet. 7 minus 2i has real part 7 and imaginary part negative 2.",
       "then": [],
-      "after": "7 and −2!"
+      "after": "7 and negative 2!"
      }
     },
     {
@@ -283,7 +284,7 @@
     {
      "say": [
       "Now back to the problem.",
-      "What is 4 + √−25?"
+      "What is 4 plus the root of negative 25?"
      ]
     },
     {
@@ -305,7 +306,7 @@
       ],
       "right": "ok",
       "hint": "Real and imaginary parts stay apart.",
-      "not_yet": "Not quite yet. 4 is real and 5i is imaginary. They don't combine: 4 + 5i.",
+      "not_yet": "Not quite yet. 4 is real and 5i is imaginary. They don't combine: 4 plus 5i.",
       "then": [
        {
         "op": "putaway",
@@ -344,7 +345,7 @@
      "wait": 400
     },
     {
-     "say": "4 + 5i. Real across, imaginary up."
+     "say": "4 plus 5i. Real across, imaginary up."
     }
    ]
   }

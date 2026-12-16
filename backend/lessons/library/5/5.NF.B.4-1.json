@@ -123,7 +123,7 @@
     {
      "say": [
       {
-       "t": "The 3 says: make 3 equal groups. That's 4 in each.",
+       "t": "The 3 says: make 3 equal groups.",
        "do": [
         {
          "op": "split",
@@ -132,8 +132,9 @@
         }
        ]
       },
+      "That's 4 in each.",
       {
-       "t": "The 2 says: take 2 of the groups. 4 plus 4 is 8.",
+       "t": "The 2 says: take 2 of the groups.",
        "do": [
         {
          "op": "shade",
@@ -142,6 +143,7 @@
         }
        ]
       },
+      "4 plus 4 is 8.",
       {
        "t": "So 2/3 of 12 is 8.",
        "do": [
@@ -321,7 +323,7 @@
        }
       ],
       "hint": "3 groups of 4. Take 2.",
-      "not_yet": "Not quite yet. 24 multiplies by the top only. 12 ÷ 3 = 4, then 4 × 2 = 8.",
+      "not_yet": "Not quite yet. 24 multiplies by the top only. 12 divided by 3 is 4. Then 4 times 2 is 8.",
       "after": [
        {
         "t": "Share, then take some!",

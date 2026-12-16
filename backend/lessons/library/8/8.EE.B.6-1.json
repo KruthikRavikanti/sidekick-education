@@ -163,7 +163,7 @@
     {
      "say": [
       {
-       "t": "From (1, 2) to (3, 6): run 2, rise 4. Slope 4 ÷ 2 is 2.",
+       "t": "From 1, 2 to 3, 6: run 2, rise 4.",
        "do": [
         {
          "op": "rise",
@@ -180,8 +180,9 @@
         }
        ]
       },
+      "The slope is 4 divided by 2, which is 2.",
       {
-       "t": "From (4, 8) one step right to (5, 10): run 1, rise 2. Still 2.",
+       "t": "From 4, 8, one step right to 5, 10: run 1, rise 2.",
        "do": [
         {
          "op": "rise",
@@ -199,6 +200,7 @@
         }
        ]
       },
+      "Still 2.",
       "The triangles have the same shape. Only their size changes."
      ]
     },
@@ -272,7 +274,7 @@
      ]
     },
     {
-     "say": "Your turn! From (3, 6) to (7, 14): run 4, rise 8. What is the slope?"
+     "say": "Your turn! From 3, 6 to 7, 14: run 4, rise 8. What is the slope?"
     },
     {
      "turn": {
@@ -337,7 +339,7 @@
       "who": "l",
       "s": [
        "Hey! Here's a trick you can keep.",
-       "Any two points on a straight line make a slope triangle. The triangles have the same shape, just bigger or smaller, so rise over run is always the same!"
+       "Any two points on a straight line make a slope triangle. The triangles have the same shape, just bigger or smaller. So rise over run is always the same!"
       ]
      }
     },

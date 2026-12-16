@@ -139,7 +139,7 @@
        ]
       },
       {
-       "t": "Second row: 347 times 20 is 6,940. The zero holds the ones place.",
+       "t": "Second row: 347 times 20 is 6,940.",
        "do": [
         {
          "op": "row",
@@ -150,6 +150,7 @@
         }
        ]
       },
+      "The zero holds the ones place.",
       {
        "t": "Add the rows: 9,022.",
        "do": [
@@ -234,7 +235,7 @@
        }
       ],
       "hint": "The second row is 508 × 40, so it ends in a zero.",
-      "not_yet": "Not quite yet. 3,556 forgets the zero. 508 × 40 = 20,320, then 1,524 + 20,320 = 21,844.",
+      "not_yet": "Not quite yet. 3,556 forgets the zero. 508 times 40 is 20,320. Then 1,524 plus 20,320 is 21,844.",
       "after": "21,844!",
       "commas": true
      }

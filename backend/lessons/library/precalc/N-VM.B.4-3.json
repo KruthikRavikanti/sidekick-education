@@ -22,7 +22,7 @@
   "0 − 2 = −2",
   "3 + 1 = 4"
  ],
- "trick": "a − b is a + (−b). Flip only the second arrow, then add. Or subtract part by part, first minus second.",
+ "trick": "Subtracting a vector means adding its opposite. Flip only the second arrow, then add. Or subtract part by part, first minus second.",
  "end": "Subtracting adds the opposite!",
  "parts": [
   {
@@ -80,7 +80,7 @@
    "kid": true,
    "steps": [
     {
-     "say": "Is a − b the same as a + (−b)?"
+     "say": "Is subtracting a vector the same as adding its opposite?"
     },
     {
      "turn": {
@@ -99,13 +99,13 @@
        }
       ],
       "right": "yes",
-      "hint": "Like 5 − 1 = 5 + (−1).",
+      "hint": "Think of numbers: 5 minus 1 is the same as 5 plus negative 1.",
       "reply": {
        "no": [
         "It is.",
-        "Just like numbers, subtracting b is adding its opposite."
+        "Just like with numbers, subtracting means adding the opposite."
        ],
-       "yes": "Right! Flip b, then add."
+       "yes": "Right! Flip the second one, then add."
       }
      }
     },
@@ -121,7 +121,7 @@
     {
      "say": [
       {
-       "t": "Flip ⟨1, 4⟩ to point the other way: ⟨−1, −4⟩.",
+       "t": "First, flip the second arrow so it points the other way.",
        "do": [
         {
          "op": "putaway",
@@ -147,8 +147,9 @@
         }
        ]
       },
+      "Now it's negative 1, negative 4.",
       {
-       "t": "Add it to ⟨5, 2⟩, tip to tail.",
+       "t": "Then add it to 5, 2, tip to tail.",
        "do": [
         {
          "op": "tail",
@@ -162,7 +163,7 @@
         }
        ]
       },
-      "Part by part: 5 − 1 = 4 and 2 − 4 = −2. So ⟨4, −2⟩."
+      "Part by part: 5 minus 1 is 4. And 2 minus 4 is negative 2. So the answer is 4, negative 2."
      ]
     },
     {
@@ -193,7 +194,7 @@
      ]
     },
     {
-     "say": "Your turn! ⟨0, 3⟩ − ⟨2, −1⟩ = ?"
+     "say": "Your turn! Take 0, 3 and subtract 2, negative 1."
     },
     {
      "turn": {
@@ -214,7 +215,7 @@
       ],
       "right": "ok",
       "hint": "First minus second, part by part.",
-      "not_yet": "Not quite yet. ⟨2, −4⟩ is second minus first. 0 − 2 = −2 and 3 − (−1) = 4.",
+      "not_yet": "Not quite yet. 2, negative 4 is second minus first. First minus second: 0 minus 2 is negative 2. And 3 minus negative 1 is 4.",
       "then": [
        {
         "op": "line",
@@ -222,7 +223,7 @@
         "text": "= ⟨0 − 2, 3 + 1⟩ = ⟨−2, 4⟩"
        }
       ],
-      "after": "⟨−2, 4⟩!"
+      "after": "Negative 2, 4!"
      }
     },
     {
@@ -256,7 +257,7 @@
       "who": "l",
       "s": [
        "Hey! Here's a trick you can keep.",
-       "a − b is a + (−b). Flip only the second arrow, then add. Or subtract part by part, first minus second!"
+       "Subtracting a vector means adding its opposite. Flip only the second arrow, then add. Or subtract part by part, first minus second!"
       ]
      }
     },
@@ -323,7 +324,7 @@
       ],
       "right": "ok",
       "hint": "Flip only the second one.",
-      "not_yet": "Not quite yet. ⟨−4, 2⟩ flips the first vector. Flip ⟨1, 4⟩ and add: ⟨4, −2⟩.",
+      "not_yet": "Not quite yet. Negative 4, 2 flips the first vector. Flip 1, 4 and add: you get 4, negative 2.",
       "then": [
        {
         "op": "putaway",
@@ -378,7 +379,7 @@
      "wait": 400
     },
     {
-     "say": "⟨4, −2⟩. Subtracting adds the opposite."
+     "say": "4, negative 2. Subtracting adds the opposite."
     }
    ]
   }

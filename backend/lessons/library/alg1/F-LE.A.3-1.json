@@ -69,7 +69,7 @@
         }
        ]
       },
-      "Two functions: 100x and 2ˣ."
+      "Two functions: 100x, and 2 to the x."
      ]
     },
     {
@@ -230,7 +230,7 @@
       ],
       "right": "ok",
       "hint": "Which one multiplies each step?",
-      "not_yet": "Not quite yet. x² grows fast at first, but 1.1ˣ multiplies each step. In the long run it wins.",
+      "not_yet": "Not quite yet. x squared grows fast at first, but 1.1 to the x multiplies each step. In the long run it wins.",
       "then": [
        {
         "op": "line",
@@ -238,7 +238,7 @@
         "text": "growth factor above 1 wins in the end"
        }
       ],
-      "after": "1.1ˣ!"
+      "after": "1.1 to the x!"
      }
     },
     {
@@ -317,7 +317,7 @@
     {
      "say": [
       "Now back to the problem.",
-      "Which is larger at x = 15?"
+      "Which is larger at x equals 15?"
      ]
     },
     {
@@ -339,7 +339,7 @@
       ],
       "right": "ok",
       "hint": "Work out 2 to the 15th.",
-      "not_yet": "Not quite yet. 100x is only 1,500 at x = 15, but 2 to the 15th is 32,768.",
+      "not_yet": "Not quite yet. 100x is only 1,500 at x equals 15, but 2 to the 15th is 32,768.",
       "then": [
        {
         "op": "line",
@@ -369,7 +369,7 @@
      "wait": 400
     },
     {
-     "say": "2ˣ. Doubling always wins in the end."
+     "say": "2 to the x. Doubling always wins in the end."
     }
    ]
   }

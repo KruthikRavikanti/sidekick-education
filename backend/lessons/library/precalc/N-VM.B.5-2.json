@@ -23,7 +23,7 @@
   "36 + 64 = 100",
   "10 × 10 = 100"
  ],
- "trick": "|cv| = |c| × |v|. The minus sign flips the direction, but a length is never negative.",
+ "trick": "Multiplying by a number multiplies the length by that number's size. The minus sign flips the direction, but a length is never negative.",
  "end": "Length is never negative!",
  "parts": [
   {
@@ -76,7 +76,7 @@
         }
        ]
       },
-      "v = ⟨3, 4⟩, with length 5."
+      "v goes 3 across and 4 up. Its length is 5."
      ]
     },
     {
@@ -130,7 +130,7 @@
     {
      "say": [
       {
-       "t": "−2v is twice as long and points the other way.",
+       "t": "Negative 2 v is twice as long and points the other way.",
        "do": [
         {
          "op": "putaway",
@@ -168,7 +168,7 @@
         }
        ]
       },
-      "Its length is 2 × 5 = 10.",
+      "Its length is 2 times 5, which is 10.",
       "The minus flips the arrow, not the length."
      ]
     },
@@ -185,7 +185,7 @@
      "do": []
     },
     {
-     "say": "Your turn! Which way does −2v point compared with v?"
+     "say": "Your turn! Which way does negative 2 v point, compared with v?"
     },
     {
      "turn": {
@@ -206,7 +206,7 @@
       ],
       "right": "ok",
       "hint": "Look at the two arrows.",
-      "not_yet": "Not quite yet. The minus sign flips it. −2v points the opposite way.",
+      "not_yet": "Not quite yet. The minus sign flips it. Negative 2 v points the opposite way.",
       "then": [],
       "after": "Opposite!"
      }
@@ -242,7 +242,7 @@
       "who": "l",
       "s": [
        "Hey! Here's a trick you can keep.",
-       "|cv| = |c| × |v|. The minus sign flips the direction, but a length is never negative!"
+       "Multiplying by a number multiplies the length by that number's size. The minus sign flips the direction, but a length is never negative!"
       ]
      }
     },
@@ -295,7 +295,7 @@
     {
      "say": [
       "Now back to the problem.",
-      "What is |−2v|?"
+      "How long is negative 2 v?"
      ]
     },
     {
@@ -340,7 +340,7 @@
        }
       ],
       "hint": "Can a length be negative?",
-      "not_yet": "Not quite yet. −10 keeps the minus, but a length can't be negative. It's 10.",
+      "not_yet": "Not quite yet. Negative 10 keeps the minus, but a length can't be negative. It's 10.",
       "after": [
        {
         "t": "Length is never negative!",

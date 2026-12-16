@@ -204,7 +204,7 @@
       ],
       "right": "ok",
       "hint": "Which perfect squares are near 20?",
-      "not_yet": "Not quite yet. 4 × 4 = 16 and 5 × 5 = 25. 20 is between them, so its root is between 4 and 5.",
+      "not_yet": "Not quite yet. 4 times 4 is 16. 5 times 5 is 25. 20 is between them, so its root is between 4 and 5.",
       "then": [
        {
         "op": "lower",
@@ -249,7 +249,7 @@
       "who": "l",
       "s": [
        "Hey! Here's a trick you can keep.",
-       "Find the perfect squares on each side. √50 sits between √49 and √64, so it's between 7 and 8!"
+       "Find the perfect squares on each side. The root of 50 sits between the roots of 49 and 64. So it's between 7 and 8!"
       ]
      }
     },
@@ -312,8 +312,8 @@
        }
       ],
       "right": "ok",
-      "hint": "7 × 7 = 49 and 8 × 8 = 64.",
-      "not_yet": "Not quite yet. 25 is half of 50, not the root. 7 × 7 = 49 and 8 × 8 = 64, so √50 is between 7 and 8.",
+      "hint": "7 times 7 is 49. 8 times 8 is 64.",
+      "not_yet": "Not quite yet. 25 is half of 50, not the root. 7 times 7 is 49, and 8 times 8 is 64. So the root of 50 is between 7 and 8.",
       "then": [
        {
         "op": "lower",

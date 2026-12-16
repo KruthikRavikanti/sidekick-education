@@ -24,7 +24,7 @@
   "1/4 + 1/4 + 1/4 = 3/4"
  ],
  "trick": "A fraction breaks into parts many ways. The tops must add up, and the bottom stays the same.",
- "end": "1/6 + 4/6, and 2/6 + 3/6!",
+ "end": "One sixth plus four sixths, and two sixths plus three sixths!",
  "parts": [
   {
    "name": "Your page",
@@ -388,7 +388,7 @@
       ],
       "after": [
        {
-        "t": "1/6 + 4/6, and 2/6 + 3/6!",
+        "t": "One sixth plus four sixths, and two sixths plus three sixths!",
         "do": [
          {
           "op": "slip",

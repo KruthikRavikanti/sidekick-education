@@ -329,7 +329,7 @@
         "value": "56"
        }
       ],
-      "hint": "7 × 5 = 35 and 7 × 3 = 21.",
+      "hint": "7 times 5 is 35. 7 times 3 is 21.",
       "not_yet": "Not quite yet. Break it: 35 + 21.",
       "after": [
        {

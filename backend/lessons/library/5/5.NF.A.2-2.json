@@ -171,7 +171,7 @@
        ]
       },
       {
-       "t": "But 2/5 sits before 1/2. So 2/5 can't be the sum.",
+       "t": "But 2/5 sits before 1/2.",
        "do": [
         {
          "op": "point",
@@ -184,6 +184,7 @@
         }
        ]
       },
+      "So 2/5 can't be the sum.",
       "Check the answer against 1/2 and 1 first."
      ]
     },
@@ -237,7 +238,7 @@
       ],
       "right": "less",
       "hint": "Is each one more or less than 1?",
-      "not_yet": "Not quite yet. 7/8 is less than 1 and 5/6 is less than 1, so together they're less than 2.",
+      "not_yet": "Not quite yet. Seven eighths is less than 1, and five sixths is less than 1. So together they're less than 2.",
       "then": [
        {
         "op": "putaway",

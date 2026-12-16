@@ -146,7 +146,7 @@
        ]
       },
       {
-       "t": "(1, 1) goes to (3, 3). (2, 1) goes to (6, 3).",
+       "t": "The point 1, 1 goes to 3, 3.",
        "do": [
         {
          "op": "table",
@@ -155,6 +155,7 @@
         }
        ]
       },
+      "The point 2, 1 goes to 6, 3.",
       "Same shape, 3 times as big."
      ]
     },
@@ -263,7 +264,7 @@
       "who": "l",
       "s": [
        "Hey! Here's a trick you can keep.",
-       "A dilation from the origin multiplies both coordinates by the scale factor. Bigger than 1 grows the figure; between 0 and 1 shrinks it!"
+       "A dilation from the origin multiplies both coordinates by the scale factor. A scale bigger than 1 grows the figure. Between 0 and 1 shrinks it!"
       ]
      }
     },
@@ -330,7 +331,7 @@
       ],
       "right": "ok",
       "hint": "Multiply each coordinate by 3.",
-      "not_yet": "Not quite yet. (5, 8) adds 3. Multiply: 2 × 3 = 6 and 5 × 3 = 15.",
+      "not_yet": "Not quite yet. (5, 8) adds 3. Multiply each by 3: 2 times 3 is 6, and 5 times 3 is 15.",
       "then": [],
       "after": [
        {

@@ -20,7 +20,7 @@
   "0 + 8 = 8",
   "6 > 4"
  ],
- "trick": "Absolute value is how far a number is from 0. Distance is never negative, so |−8| is 8. To see which is farther from 0, compare the distances, not the signs.",
+ "trick": "Absolute value is how far a number is from 0. Distance is never negative, so the absolute value of negative 8 is 8. To see which is farther from 0, compare the distances, not the signs.",
  "end": "How far from zero?",
  "parts": [
   {
@@ -127,9 +127,10 @@
        ]
       },
       {
-       "t": "It's 8 steps away. So the absolute value of negative 8 is 8.",
+       "t": "It's 8 steps away.",
        "do": []
       },
+      "So the absolute value of negative 8 is 8.",
       "Absolute value tells how far, not which way."
      ]
     },
@@ -231,7 +232,7 @@
       "who": "l",
       "s": [
        "Hey! Here's a trick you can keep.",
-       "Absolute value is how far a number is from 0. Distance is never negative, so |−8| is 8. To see which is farther from 0, compare the distances, not the signs!"
+       "Absolute value is how far a number is from 0. Distance is never negative, so the absolute value of negative 8 is 8. To see which is farther from 0, compare the distances, not the signs!"
       ]
      }
     },
@@ -273,7 +274,7 @@
     {
      "say": [
       "Now back to the problem.",
-      "What is |−8|?"
+      "What is the absolute value of negative 8?"
      ]
     },
     {

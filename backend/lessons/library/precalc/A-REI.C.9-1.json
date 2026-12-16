@@ -22,7 +22,7 @@
   "2 × 2 + 1 = 5",
   "2 + 1 = 3"
  ],
- "trick": "AX = B. Multiply both sides on the left by A⁻¹: X = A⁻¹B. Matrix order matters, so the inverse stays on the left.",
+ "trick": "A times X equals B. Multiply both sides on the left by the inverse of A. Then X is the inverse of A, times B. Matrix order matters, so the inverse stays on the left.",
  "end": "Inverse goes on the left!",
  "parts": [
   {
@@ -100,11 +100,11 @@
        }
       ],
       "right": "no",
-      "hint": "AB and BA can differ.",
+      "hint": "A times B and B times A can differ.",
       "reply": {
        "yes": [
         "Order matters.",
-        "With matrices, AB and BA can be different."
+        "With matrices, A times B and B times A can be different."
        ],
        "no": "Right! Order matters."
       }
@@ -122,7 +122,7 @@
     {
      "say": [
       {
-       "t": "X = A⁻¹ times B. Inverse on the left.",
+       "t": "To find x and y, multiply B by the inverse of A.",
        "do": [
         {
          "op": "putaway",
@@ -155,8 +155,9 @@
         }
        ]
       },
+      "The inverse goes on the left.",
       {
-       "t": "Top: 5 − 3 = 2. That's x.",
+       "t": "Top row: 5 minus 3 is 2.",
        "do": [
         {
          "op": "cell",
@@ -167,8 +168,9 @@
         }
        ]
       },
+      "That's x.",
       {
-       "t": "Bottom: −5 + 6 = 1. That's y. Check: 2(2) + 1 = 5.",
+       "t": "Bottom row: negative 5 plus 6 is 1.",
        "do": [
         {
          "op": "cell",
@@ -178,7 +180,8 @@
          "when": 0.5
         }
        ]
-      }
+      },
+      "That's y. Check it: 2 times 2, plus 1, is 5."
      ]
     },
     {
@@ -210,7 +213,7 @@
      ]
     },
     {
-     "say": "Your turn! To solve AX = B, do you compute A⁻¹B or BA⁻¹?"
+     "say": "Your turn! A times X equals B. Does the inverse of A go on the left of B, or the right?"
     },
     {
      "turn": {
@@ -231,7 +234,7 @@
       ],
       "right": "ok",
       "hint": "A sits on the left of X.",
-      "not_yet": "Not quite yet. A is on the left, so undo it on the left: A⁻¹B.",
+      "not_yet": "Not quite yet. A is on the left, so undo it on the left: the inverse of A, times B.",
       "then": [
        {
         "op": "line",
@@ -239,7 +242,7 @@
         "text": "X = A⁻¹B"
        }
       ],
-      "after": "A⁻¹B!"
+      "after": "On the left!"
      }
     },
     {
@@ -273,7 +276,7 @@
       "who": "l",
       "s": [
        "Hey! Here's a trick you can keep.",
-       "AX = B. Multiply both sides on the left by A⁻¹: X = A⁻¹B. Matrix order matters, so the inverse stays on the left!"
+       "A times X equals B. Multiply both sides on the left by the inverse of A. Then X is the inverse of A, times B. Matrix order matters, so the inverse stays on the left!"
       ]
      }
     },
@@ -341,7 +344,7 @@
       ],
       "right": "ok",
       "hint": "Top row is x.",
-      "not_yet": "Not quite yet. A⁻¹B gives 2 on top and 1 below: x = 2, y = 1.",
+      "not_yet": "Not quite yet. The inverse times B gives 2 on top and 1 below. So x is 2 and y is 1.",
       "then": [
        {
         "op": "putaway",
@@ -399,7 +402,7 @@
      "wait": 400
     },
     {
-     "say": "x = 2, y = 1. Inverse goes on the left."
+     "say": "x is 2 and y is 1. Inverse goes on the left."
     }
    ]
   }

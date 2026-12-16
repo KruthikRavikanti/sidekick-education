@@ -121,7 +121,7 @@
       "reply": {
        "no": [
         "Lots of kids mix up the steps.",
-        "12 is from step 3. Step 2 has A = 3 and B = 6: (3, 6)."
+        "12 is from step 3. Step 2 has A as 3 and B as 6: the point 3, 6."
        ],
        "ok": "Yes! Same row, same pair."
       }
@@ -463,7 +463,7 @@
       ],
       "right": "ok",
       "hint": "Read across the step 3 row.",
-      "not_yet": "Not quite yet. Step 3 has A = 6 and B = 12: (6, 12).",
+      "not_yet": "Not quite yet. Step 3 has A as 6 and B as 12: the point 6, 12.",
       "then": [
        {
         "op": "point",

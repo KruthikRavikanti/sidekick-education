@@ -129,7 +129,7 @@
        ]
       },
       {
-       "t": "10 times 10 is 100. Times 10 again is 1,000.",
+       "t": "10 times 10 is 100.",
        "do": [
         {
          "op": "value",
@@ -138,9 +138,10 @@
         }
        ]
       },
+      "Times 10 again is 1,000.",
       "1 with 3 zeros. The exponent counts the zeros.",
       {
-       "t": "Now 6 times 10 squared. 10 squared is 100.",
+       "t": "Now 6 times 10 squared.",
        "do": [
         {
          "op": "set",
@@ -161,6 +162,7 @@
         }
        ]
       },
+      "10 squared is 100.",
       {
        "t": "6 times 100 is 600.",
        "do": [
@@ -347,7 +349,7 @@
        }
       ],
       "hint": "Multiply three 10s.",
-      "not_yet": "Not quite yet. 10 × 3 = 30, but 10³ means 10 × 10 × 10 = 1,000.",
+      "not_yet": "Not quite yet. 10 times 3 is 30. But 10 cubed means 10 times 10 times 10, which is 1,000.",
       "commas": true,
       "after": [
        {

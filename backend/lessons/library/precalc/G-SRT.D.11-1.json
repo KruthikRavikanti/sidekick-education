@@ -75,7 +75,7 @@
         }
        ]
       },
-      "A triangle with angles 30° and 45°, and side a = 10."
+      "A triangle with angles of 30 and 45 degrees. Side a is 10."
      ]
     },
     {
@@ -129,7 +129,7 @@
     {
      "say": [
       {
-       "t": "a over sin A equals b over sin B.",
+       "t": "Side a over the sine of A equals side b over the sine of B.",
        "do": [
         {
          "op": "putaway",
@@ -148,7 +148,7 @@
        ]
       },
       {
-       "t": "10 over sin 30° equals b over sin 45°.",
+       "t": "So 10 over sine 30 equals b over sine 45.",
        "do": [
         {
          "op": "line",
@@ -159,7 +159,7 @@
        ]
       },
       {
-       "t": "So b = 10 × 0.7071 ÷ 0.5, about 14.1.",
+       "t": "Sine 45 is about 0.7071, and sine 30 is 0.5.",
        "do": [
         {
          "op": "line",
@@ -168,7 +168,9 @@
          "when": 0.5
         }
        ]
-      }
+      },
+      "So b is 10 times 0.7071, divided by 0.5.",
+      "That's about 14.1."
      ]
     },
     {
@@ -338,8 +340,8 @@
        }
       ],
       "right": "ok",
-      "hint": "Divide by sin 30°, which is 0.5.",
-      "not_yet": "Not quite yet. Dividing by 0.5 doubles: 10 × 0.7071 ÷ 0.5 ≈ 14.1.",
+      "hint": "Divide by sine 30, which is 0.5.",
+      "not_yet": "Not quite yet. Dividing by 0.5 doubles it. 10 times 0.7071, doubled, is about 14.1.",
       "then": [
        {
         "op": "putaway",

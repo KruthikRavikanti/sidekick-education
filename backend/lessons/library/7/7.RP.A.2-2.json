@@ -123,7 +123,7 @@
     {
      "say": [
       {
-       "t": "Let's try y = 12 when x = 3.",
+       "t": "Let's try y is 12 when x is 3.",
        "do": [
         {
          "op": "putaway",
@@ -154,7 +154,7 @@
        ]
       },
       {
-       "t": "Find y for 1 x. Divide 12 by 3: 4.",
+       "t": "Find y for 1 x.",
        "do": [
         {
          "op": "hop",
@@ -173,8 +173,9 @@
         }
        ]
       },
+      "Divide 12 by 3: 4.",
       {
-       "t": "So k = y ÷ x = 12 ÷ 3 = 4.",
+       "t": "So k is y divided by x: 12 divided by 3 is 4.",
        "do": [
         {
          "op": "putaway",
@@ -389,7 +390,7 @@
        }
       ],
       "hint": "y divided by x.",
-      "not_yet": "Not quite yet. k = y ÷ x = 15 ÷ 6 = 2.5.",
+      "not_yet": "Not quite yet. k is y divided by x: 15 divided by 6 is 2.5.",
       "after": [
        {
         "t": "y over x, for one x!",

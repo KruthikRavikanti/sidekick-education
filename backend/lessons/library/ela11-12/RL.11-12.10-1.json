@@ -140,7 +140,7 @@
        ]
       },
       {
-       "t": "But a watch had never worked. So he wound it once.",
+       "t": "But a watch had never worked.",
        "do": [
         {
          "op": "fill",
@@ -158,6 +158,7 @@
         }
        ]
       },
+      "So he wound it once.",
       {
        "t": "Then his daughter heard ticking.",
        "do": [
@@ -247,7 +248,7 @@
       "who": "l",
       "s": [
        "Hey! Here's a trick you can keep.",
-       "Summarize the story in a few lines. Then look for two ideas pulling against each other; that pull is often where the meaning lives!"
+       "Summarize the story in a few lines. Then look for two ideas pulling against each other. That pull is often where the meaning lives!"
       ]
      }
     },

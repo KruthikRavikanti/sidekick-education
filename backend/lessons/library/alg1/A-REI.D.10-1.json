@@ -75,7 +75,7 @@
         }
        ]
       },
-      "The line y = 3x + 1."
+      "The line y equals 3x plus 1."
      ]
     },
     {
@@ -129,7 +129,7 @@
     {
      "say": [
       {
-       "t": "Try (2, 7). 3 times 2 plus 1 is 7. True, and it's on the line.",
+       "t": "Try the point 2, 7.",
        "do": [
         {
          "op": "point",
@@ -141,8 +141,10 @@
         }
        ]
       },
+      "3 times 2 plus 1 is 7.",
+      "True, and it's on the line.",
       {
-       "t": "Try (1, 5). 3 times 1 plus 1 is 4, not 5. Off the line.",
+       "t": "Try the point 1, 5.",
        "do": [
         {
          "op": "point",
@@ -154,6 +156,8 @@
         }
        ]
       },
+      "3 times 1 plus 1 is 4, not 5.",
+      "It's off the line.",
       "Every point on the line makes the equation true. There are infinitely many."
      ]
     },
@@ -170,7 +174,7 @@
      "do": []
     },
     {
-     "say": "Your turn! How many points on the line y = 3x + 1 are solutions?"
+     "say": "Your turn! How many points on this line are solutions?"
     },
     {
      "turn": {
@@ -190,8 +194,8 @@
        }
       ],
       "right": "ok",
-      "hint": "Try (3, 10).",
-      "not_yet": "Not quite yet. (3, 10) works too: 3 × 3 + 1 = 10. Every point on the line is a solution.",
+      "hint": "Try the point 3, 10.",
+      "not_yet": "Not quite yet. 3, 10 works too: 3 times 3, plus 1, is 10. Every point on the line is a solution.",
       "then": [
        {
         "op": "point",
@@ -290,7 +294,7 @@
     {
      "say": [
       "Now back to the problem.",
-      "Is (1, 5) a solution of y = 3x + 1?"
+      "Is the point 1, 5 a solution?"
      ]
     },
     {
@@ -311,8 +315,8 @@
        }
       ],
       "right": "ok",
-      "hint": "Find 3 × 1 + 1.",
-      "not_yet": "Not quite yet. 3 × 1 + 1 = 4, not 5, so (1, 5) is off the line.",
+      "hint": "Find 3 times 1, plus 1.",
+      "not_yet": "Not quite yet. 3 times 1, plus 1, is 4, not 5. So 1, 5 is off the line.",
       "then": [
        {
         "op": "point",

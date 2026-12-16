@@ -93,7 +93,7 @@
    "kid": true,
    "steps": [
     {
-     "say": "Is the top left answer just 1 × 5?"
+     "say": "Is the top left answer just 1 times 5?"
     },
     {
      "turn": {
@@ -116,7 +116,7 @@
       "reply": {
        "yes": [
         "It uses a whole row.",
-        "Top row 1, 2 meets first column 5, 7: 1 × 5 + 2 × 7."
+        "The top row, 1 and 2, meets the first column, 5 and 7. So it's 1 times 5, plus 2 times 7."
        ],
        "no": "Right! A whole row and column."
       }
@@ -134,7 +134,7 @@
     {
      "say": [
       {
-       "t": "Top row times first column: 1 × 5 + 2 × 7 = 19.",
+       "t": "Top row times first column: 1 times 5, plus 2 times 7.",
        "do": [
         {
          "op": "putaway",
@@ -176,8 +176,9 @@
         }
        ]
       },
+      "That's 5 plus 14, which is 19.",
       {
-       "t": "Top row times second column: 6 + 16 = 22.",
+       "t": "Top row times second column: 1 times 6, plus 2 times 8, is 22.",
        "do": [
         {
          "op": "cell",
@@ -278,7 +279,7 @@
        }
       ],
       "hint": "Row 2 is 1, 3. Column 1 is 1, 2.",
-      "not_yet": "Not quite yet. 2 multiplies one pair. Row times column: 1 × 1 + 3 × 2 = 7.",
+      "not_yet": "Not quite yet. 2 multiplies one pair. Row times column: 1 times 1, plus 3 times 2, is 7.",
       "after": "7!"
      }
     },
@@ -380,7 +381,7 @@
       ],
       "right": "ok",
       "hint": "Row times column, then add.",
-      "not_yet": "Not quite yet. [5 12; 21 32] multiplies spot by spot. Use row times column: [19 22; 43 50].",
+      "not_yet": "Not quite yet. 5, 12, 21, 32 multiplies spot by spot. Row times column gives 19, 22 on top and 43, 50 below.",
       "then": [
        {
         "op": "putaway",
@@ -440,7 +441,7 @@
      "wait": 400
     },
     {
-     "say": "[19 22; 43 50]."
+     "say": "19, 22 on top. 43, 50 below."
     }
    ]
   }

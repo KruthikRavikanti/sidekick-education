@@ -85,7 +85,7 @@
    "kid": true,
    "steps": [
     {
-     "say": "From x = 1 to x = 4, you pass 4 grid lines. Is the across leg 4 long?"
+     "say": "From x of 1 to x of 4, you pass 4 grid lines. Is the across leg 4 long?"
     },
     {
      "turn": {
@@ -330,7 +330,7 @@
       ],
       "right": "ok",
       "hint": "Count spaces, not lines.",
-      "not_yet": "Not quite yet. 4 and 5 counts the lines. Count the spaces: 4 − 1 = 3 across and 6 − 2 = 4 up.",
+      "not_yet": "Not quite yet. 4 and 5 counts the lines. Count the spaces: 4 minus 1 is 3 across. 6 minus 2 is 4 up.",
       "then": [
        {
         "op": "legs",

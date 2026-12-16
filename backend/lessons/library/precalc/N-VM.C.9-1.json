@@ -21,7 +21,7 @@
   "1 + 6 = 7",
   "6 + 1 = 7"
  ],
- "trick": "With numbers, 2 × 3 = 3 × 2. With matrices, AB uses rows of A with columns of B, and BA does the opposite, so the answers can differ.",
+ "trick": "With numbers, 2 times 3 is the same as 3 times 2. With matrices, AB uses rows of A with columns of B, and BA does the opposite, so the answers can differ.",
  "end": "Swap the order, change the answer!",
  "parts": [
   {
@@ -99,11 +99,11 @@
        }
       ],
       "right": "no",
-      "hint": "Think of 2 × 3 and 3 × 2.",
+      "hint": "Think of 2 times 3, and 3 times 2.",
       "reply": {
        "yes": [
         "Not for numbers.",
-        "2 × 3 = 3 × 2. Numbers don't care about order. Matrices can."
+        "2 times 3 is the same as 3 times 2. Numbers don't care about order. Matrices can."
        ],
        "no": "Right! But matrices can."
       }
@@ -121,7 +121,7 @@
     {
      "say": [
       {
-       "t": "Work out AB.",
+       "t": "Work out A times B.",
        "do": [
         {
          "op": "putaway",
@@ -162,7 +162,7 @@
        ]
       },
       {
-       "t": "Now BA. The 7 moved.",
+       "t": "Now B times A.",
        "do": [
         {
          "op": "putaway",
@@ -202,7 +202,8 @@
         }
        ]
       },
-      "AB and BA are different, so order matters."
+      "Look: the 7 moved.",
+      "A times B and B times A are different, so order matters."
      ]
     },
     {
@@ -234,7 +235,7 @@
      ]
     },
     {
-     "say": "Your turn! Is AB always equal to BA?"
+     "say": "Your turn! Is A times B always equal to B times A?"
     },
     {
      "turn": {
@@ -255,7 +256,7 @@
       ],
       "right": "no",
       "hint": "You just saw a pair where it wasn't.",
-      "not_yet": "Not quite yet. We just found AB and BA that differ, so it's not always true.",
+      "not_yet": "Not quite yet. We just found a pair where they differ, so it's not always true.",
       "then": [
        {
         "op": "line",
@@ -297,7 +298,7 @@
       "who": "l",
       "s": [
        "Hey! Here's a trick you can keep.",
-       "With numbers, 2 × 3 = 3 × 2. With matrices, AB uses rows of A with columns of B, and BA does the opposite, so the answers can differ!"
+       "With numbers, 2 times 3 is the same as 3 times 2. With matrices, A times B uses rows of A with columns of B. B times A does the opposite, so the answers can differ!"
       ]
      }
     },
@@ -343,7 +344,7 @@
     {
      "say": [
       "Now back to the problem.",
-      "Does AB = BA?"
+      "Does A times B equal B times A?"
      ]
     },
     {
@@ -365,7 +366,7 @@
       ],
       "right": "ok",
       "hint": "Compare where the 7 lands.",
-      "not_yet": "Not quite yet. AB has 7 at top left; BA has 7 at bottom right. They differ.",
+      "not_yet": "Not quite yet. A times B has 7 at the top left. B times A has 7 at the bottom right. They differ.",
       "then": [
        {
         "op": "putaway",

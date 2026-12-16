@@ -153,7 +153,7 @@
        ]
       },
       {
-       "t": "Row 2: 1 and −1. x − y means 1x and −1y.",
+       "t": "Row 2: 1 and negative 1.",
        "do": [
         {
          "op": "color",
@@ -164,8 +164,9 @@
         }
        ]
       },
+      "That's because x minus y means 1 x and negative 1 y.",
       {
-       "t": "Then A times ⟨x, y⟩ equals ⟨7, 1⟩.",
+       "t": "Then the matrix times x, y equals 7, 1.",
        "do": [
         {
          "op": "putaway",
@@ -234,8 +235,8 @@
        }
       ],
       "right": "ok",
-      "hint": "3x = 9 has no y. What number is in front of y?",
-      "not_yet": "Not quite yet. 9 is an answer. 3x has 0y, so row 2 is 3, 0.",
+      "hint": "3x equals 9 has no y. What number is in front of y?",
+      "not_yet": "Not quite yet. 9 is an answer. 3x has no y at all, so row 2 is 3, 0.",
       "then": [
        {
         "op": "line",
@@ -243,7 +244,7 @@
         "text": "[1 2; 3 0] ⟨x, y⟩ = ⟨4, 9⟩"
        }
       ],
-      "after": "[1 2; 3 0]!"
+      "after": "Top row 1, 2. Bottom row 3, 0!"
      }
     },
     {
@@ -345,7 +346,7 @@
       ],
       "right": "ok",
       "hint": "Only the numbers in front.",
-      "not_yet": "Not quite yet. 7 and 1 are answers. The matrix holds 2, 3, 1 and −1.",
+      "not_yet": "Not quite yet. 7 and 1 are answers. The matrix holds 2, 3, 1 and negative 1.",
       "then": [
        {
         "op": "putaway",

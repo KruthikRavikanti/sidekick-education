@@ -20,7 +20,7 @@
   "1.415 × 2 = 2.83",
   "2 × 2 = 4"
  ],
- "trick": "Suppose 3 + √2 were rational. Take away 3, and √2 would be rational too, but it isn't. So the sum is irrational.",
+ "trick": "Suppose 3 plus root 2 were rational. Take away 3, and root 2 would be rational too. But it isn't. So the sum is irrational.",
  "end": "Irrational stays irrational!",
  "parts": [
   {
@@ -133,7 +133,7 @@
        ]
       },
       {
-       "t": "Suppose 3 plus root 2 were rational. Take away 3, and root 2 would be rational.",
+       "t": "Suppose 3 plus root 2 were rational.",
        "do": [
         {
          "op": "putaway",
@@ -152,6 +152,7 @@
         }
        ]
       },
+      "Take away 3, and root 2 would be rational.",
       "But root 2 is irrational. So 3 plus root 2 must be irrational."
      ]
     },
@@ -204,7 +205,7 @@
       ],
       "right": "ok",
       "hint": "One apple plus one apple is two apples.",
-      "not_yet": "Not quite yet. √2 + √2 is two lots of √2: 2√2, about 2.83. √4 is only 2.",
+      "not_yet": "Not quite yet. Root 2 plus root 2 is two lots of root 2. That's 2 root 2, about 2.83. Root 4 is only 2.",
       "then": [
        {
         "op": "set",
@@ -215,7 +216,7 @@
         ]
        }
       ],
-      "after": "No! It's 2√2."
+      "after": "No! It's 2 root 2."
      }
     },
     {
@@ -249,7 +250,7 @@
       "who": "l",
       "s": [
        "Hey! Here's a trick you can keep.",
-       "Suppose 3 + √2 were rational. Take away 3, and √2 would be rational too, but it isn't. So the sum is irrational!"
+       "Suppose 3 plus root 2 were rational. Take away 3, and root 2 would be rational too. But it isn't. So the sum is irrational!"
       ]
      }
     },
@@ -291,7 +292,7 @@
     {
      "say": [
       "Now back to the problem.",
-      "Is 3 + √2 rational or irrational?"
+      "Is 3 plus root 2 rational or irrational?"
      ]
     },
     {
@@ -312,8 +313,8 @@
        }
       ],
       "right": "ok",
-      "hint": "Could you take away 3 to make √2 rational?",
-      "not_yet": "Not quite yet. If 3 + √2 were rational, √2 would be too. It isn't, so 3 + √2 is irrational.",
+      "hint": "Could you take away 3 to make root 2 rational?",
+      "not_yet": "Not quite yet. If 3 plus root 2 were rational, root 2 would be too. It isn't, so 3 plus root 2 is irrational.",
       "then": [
        {
         "op": "place",

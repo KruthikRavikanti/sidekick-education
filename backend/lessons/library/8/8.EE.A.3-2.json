@@ -178,7 +178,7 @@
        ]
       },
       {
-       "t": "Then 10 to the 8th over 10 to the 5th is 10 cubed, 1,000. So 3,000 times.",
+       "t": "Then 10 to the 8th over 10 to the 5th is 10 cubed, which is 1,000.",
        "do": [
         {
          "op": "line",
@@ -193,7 +193,8 @@
          "when": 0.7
         }
        ]
-      }
+      },
+      "So it's 3,000 times as big."
      ]
     },
     {
@@ -248,7 +249,7 @@
        }
       ],
       "hint": "Multiply 4 by 1,000.",
-      "not_yet": "Not quite yet. 4 is only 8 ÷ 2. The powers of 10 add 1,000 more: 4 × 1,000 = 4,000.",
+      "not_yet": "Not quite yet. 4 is only 8 ÷ 2. The powers of 10 add 1,000 more: 4 times 1,000 is 4,000.",
       "after": "4,000 times!",
       "commas": true
      }

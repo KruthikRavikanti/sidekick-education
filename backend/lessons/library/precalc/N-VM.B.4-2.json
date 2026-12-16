@@ -78,7 +78,7 @@
         }
        ]
       },
-      "A 3 N push and a 4 N push at right angles."
+      "A 3 newton push and a 4 newton push, at right angles."
      ]
     },
     {
@@ -114,7 +114,7 @@
       "reply": {
        "no": [
         "It would.",
-        "Pushing the same way, 3 + 4 = 7. These push at right angles, though."
+        "Pushing the same way, 3 plus 4 is 7. These push at right angles, though."
        ],
        "yes": "Right! But these are at right angles."
       }
@@ -152,7 +152,7 @@
        ]
       },
       {
-       "t": "9 + 16 = 25, so the total is 5 N. It points between the two pushes.",
+       "t": "3 squared plus 4 squared is 25, so the total is 5 newtons.",
        "do": [
         {
          "op": "length",
@@ -161,7 +161,8 @@
          "when": 0.5
         }
        ]
-      }
+      },
+      "It points between the two pushes."
      ]
     },
     {
@@ -200,7 +201,7 @@
      ]
     },
     {
-     "say": "Your turn! Two 5 N forces push in opposite directions. What is the total?"
+     "say": "Your turn! Two 5 newton forces push in opposite directions. What is the total?"
     },
     {
      "turn": {
@@ -221,7 +222,7 @@
        }
       ],
       "hint": "They cancel.",
-      "not_yet": "Not quite yet. 10 adds them, but they pull against each other: 5 − 5 = 0.",
+      "not_yet": "Not quite yet. 10 adds them, but they pull against each other. 5 minus 5 is 0.",
       "after": "0!"
      }
     },
@@ -340,7 +341,7 @@
        }
       ],
       "hint": "They're at right angles.",
-      "not_yet": "Not quite yet. 7 is only for the same direction. At right angles, √25 = 5.",
+      "not_yet": "Not quite yet. 7 is only for the same direction. At right angles, it's the square root of 25, which is 5.",
       "after": [
        {
         "t": "The total depends on the directions!",
@@ -363,7 +364,7 @@
      "wait": 400
     },
     {
-     "say": "5 N."
+     "say": "5 newtons."
     }
    ]
   }

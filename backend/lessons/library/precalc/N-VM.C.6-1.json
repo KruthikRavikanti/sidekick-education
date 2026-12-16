@@ -370,7 +370,7 @@
       ],
       "right": "ok",
       "hint": "Each store gets a row.",
-      "not_yet": "Not quite yet. [5 2; 3 7] puts stores in columns. Stores as rows: [5 3; 2 7].",
+      "not_yet": "Not quite yet. That one puts the stores in columns. Stores as rows gives 5, 3 on top and 2, 7 below.",
       "then": [
        {
         "op": "putaway",
@@ -416,7 +416,7 @@
      "wait": 400
     },
     {
-     "say": "[5 3; 2 7]. Rows across, columns down."
+     "say": "5, 3 on top. 2, 7 below. Rows across, columns down."
     }
    ]
   }

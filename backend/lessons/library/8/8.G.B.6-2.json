@@ -126,7 +126,7 @@
     {
      "say": [
       {
-       "t": "Test 5, 12 and 13. Square the two short sides: 25 and 144.",
+       "t": "Test 5, 12 and 13.",
        "do": [
         {
          "op": "put",
@@ -140,8 +140,9 @@
         }
        ]
       },
+      "Square the two short sides: 25 and 144.",
       {
-       "t": "25 plus 144 is 169. And 13 squared is also 169.",
+       "t": "25 plus 144 is 169.",
        "do": [
         {
          "op": "line",
@@ -151,8 +152,9 @@
         }
        ]
       },
+      "And 13 squared is also 169.",
       {
-       "t": "They match, so there's a square corner. It's a right triangle.",
+       "t": "They match, so there's a square corner.",
        "do": [
         {
          "op": "angles",
@@ -160,7 +162,8 @@
          "when": 0.5
         }
        ]
-      }
+      },
+      "It's a right triangle."
      ]
     },
     {
@@ -226,7 +229,7 @@
       ],
       "right": "ok",
       "hint": "Add 16 and 25. Is it 36?",
-      "not_yet": "Not quite yet. 16 + 25 = 41, and 6 squared is 36. They don't match, so it's not a right triangle.",
+      "not_yet": "Not quite yet. 16 plus 25 is 41, and 6 squared is 36. They don't match, so it's not a right triangle.",
       "then": [
        {
         "op": "line",
@@ -342,7 +345,7 @@
       ],
       "right": "ok",
       "hint": "Does 25 + 144 make 169?",
-      "not_yet": "Not quite yet. 25 + 144 = 169, and 13 squared is 169. They match, so it's a right triangle.",
+      "not_yet": "Not quite yet. 25 plus 144 is 169, and 13 squared is 169. They match, so it's a right triangle.",
       "then": [
        {
         "op": "angles",

@@ -116,7 +116,7 @@
     {
      "say": [
       {
-       "t": "Mark the line in eighths: 1/8, 1/4, 3/8, 1/2.",
+       "t": "Mark the line in eighths: one eighth, one fourth, three eighths, one half.",
        "do": [
         {
          "op": "putaway",
@@ -150,7 +150,7 @@
        ]
       },
       {
-       "t": "1/4 is 2/8. Two people used 1/4 cup: two dots.",
+       "t": "1/4 is 2/8.",
        "do": [
         {
          "op": "add",
@@ -161,8 +161,9 @@
         }
        ]
       },
+      "Two people used 1/4 cup: two dots.",
       {
-       "t": "3/8 cup: one dot. 1/2 is 4/8: one dot.",
+       "t": "3/8 cup: one dot.",
        "do": [
         {
          "op": "add",
@@ -179,7 +180,8 @@
          "when": 0.6
         }
        ]
-      }
+      },
+      "1/2 is 4/8: one dot."
      ]
     },
     {
@@ -281,7 +283,7 @@
       "who": "l",
       "s": [
        "Hey! Here's a trick you can keep.",
-       "Mark the line in the smallest piece, eighths. Write each amount in eighths so you can see where it goes: 1/4 is 2/8, 1/2 is 4/8!"
+       "Mark the line in the smallest piece, eighths. Write each amount in eighths so you can see where it goes. One fourth is 2 eighths, and one half is 4 eighths!"
       ]
      }
     },
@@ -356,7 +358,7 @@
       ],
       "right": "r",
       "hint": "Write them in eighths: 2/8 and 4/8.",
-      "not_yet": "Not quite yet. 1/4 is 2/8 and 1/2 is 4/8. 3/8 sits between them.",
+      "not_yet": "Not quite yet. One fourth is 2 eighths, and one half is 4 eighths. 3/8 sits between them.",
       "then": [
        {
         "op": "color",

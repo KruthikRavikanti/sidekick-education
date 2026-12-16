@@ -20,7 +20,7 @@
   "30 > 20",
   "-30 < -20"
  ],
- "trick": "Absolute value tells the size of a debt: |−30| is 30, more than 20. But as numbers, −30 is farther left, so −30 is less than −20.",
+ "trick": "Absolute value tells the size of a debt. The absolute value of negative 30 is 30, more than 20. But as numbers, −30 is farther left, so −30 is less than −20.",
  "end": "Size, or order?",
  "parts": [
   {
@@ -130,7 +130,7 @@
        "do": []
       },
       {
-       "t": "Negative 20 is a debt of 20. So the debt of 30 is bigger.",
+       "t": "Negative 20 is a debt of 20.",
        "do": [
         {
          "op": "point",
@@ -143,8 +143,9 @@
         }
        ]
       },
+      "So the debt of 30 is bigger.",
       {
-       "t": "But as numbers, negative 30 is farther left. So negative 30 is less than negative 20.",
+       "t": "But as numbers, negative 30 is farther left.",
        "do": [
         {
          "op": "putaway",
@@ -162,7 +163,8 @@
          "size": "big"
         }
        ]
-      }
+      },
+      "So negative 30 is less than negative 20."
      ]
     },
     {
@@ -256,7 +258,7 @@
       "who": "l",
       "s": [
        "Hey! Here's a trick you can keep.",
-       "Absolute value tells the size of a debt: |−30| is 30, more than 20. But as numbers, −30 is farther left, so −30 is less than −20!"
+       "Absolute value tells the size of a debt. The absolute value of negative 30 is 30, more than 20. But as numbers, −30 is farther left, so −30 is less than −20!"
       ]
      }
     },

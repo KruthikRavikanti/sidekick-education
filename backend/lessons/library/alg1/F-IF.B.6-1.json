@@ -72,7 +72,7 @@
         }
        ]
       },
-      "The graph of f(x) = x²."
+      "The graph of f of x equals x squared."
      ]
     },
     {
@@ -126,7 +126,7 @@
     {
      "say": [
       {
-       "t": "Mark x equals 1 and x equals 3: (1, 1) and (3, 9).",
+       "t": "Mark x equals 1 and x equals 3.",
        "do": [
         {
          "op": "points",
@@ -135,6 +135,7 @@
         }
        ]
       },
+      "That's the points 1, 1 and 3, 9.",
       {
        "t": "Join them with a straight line.",
        "do": [
@@ -146,7 +147,7 @@
        ]
       },
       {
-       "t": "The rise is 9 minus 1: 8. The run is 3 minus 1: 2.",
+       "t": "The rise is 9 minus 1: 8.",
        "do": [
         {
          "op": "triangle",
@@ -155,8 +156,9 @@
         }
        ]
       },
+      "The run is 3 minus 1: 2.",
       {
-       "t": "8 divided by 2 is 4. The average rate of change is 4.",
+       "t": "8 divided by 2 is 4.",
        "do": [
         {
          "op": "rate",
@@ -164,7 +166,8 @@
          "when": 0.5
         }
        ]
-      }
+      },
+      "The average rate of change is 4."
      ]
     },
     {
@@ -310,7 +313,7 @@
     {
      "say": [
       "Now back to the problem.",
-      "What is the average rate of change from x = 1 to x = 3?"
+      "What is the average rate of change from x equals 1 to x equals 3?"
      ]
     },
     {
@@ -332,7 +335,7 @@
       ],
       "right": "ok",
       "hint": "Rise over run.",
-      "not_yet": "Not quite yet. 1/4 is run over rise. Rise over run is 8 ÷ 2 = 4.",
+      "not_yet": "Not quite yet. One fourth is run over rise. Rise over run is 8 divided by 2, which is 4.",
       "then": [
        {
         "op": "rate",

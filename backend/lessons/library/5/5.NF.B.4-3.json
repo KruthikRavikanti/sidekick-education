@@ -125,7 +125,7 @@
     {
      "say": [
       {
-       "t": "Here's a square foot. Mark 1/2 foot one way.",
+       "t": "Here's a square foot.",
        "do": [
         {
          "op": "putaway",
@@ -147,6 +147,7 @@
         }
        ]
       },
+      "Mark 1/2 foot one way.",
       {
        "t": "And 3/4 foot the other way.",
        "do": [
@@ -218,7 +219,7 @@
       ],
       "right": "ok",
       "hint": "Multiply the sides.",
-      "not_yet": "Not quite yet. 16/15 adds the sides. Multiply: 2 × 2 = 4 and 3 × 5 = 15, so 4/15.",
+      "not_yet": "Not quite yet. 16/15 adds the sides. Multiply: 2 times 2 is 4, and 3 times 5 is 15. So it's 4 fifteenths.",
       "then": [
        {
         "op": "show",
@@ -329,7 +330,7 @@
       ],
       "right": "ok",
       "hint": "Length times width.",
-      "not_yet": "Not quite yet. 5/4 adds the sides. Multiply: 1/2 × 3/4 = 3/8.",
+      "not_yet": "Not quite yet. 5/4 adds the sides. Multiply: one half times three fourths is 3 eighths.",
       "then": [
        {
         "op": "show",

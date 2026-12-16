@@ -209,8 +209,8 @@
        }
       ],
       "right": "ok",
-      "hint": "2 × 2 = 4 and 3 × 3 = 9.",
-      "not_yet": "Not quite yet. 2 × 2 = 4, so √5 is just past 2. In fact 2.2 × 2.2 = 4.84, a little under 5.",
+      "hint": "2 times 2 is 4. 3 times 3 is 9.",
+      "not_yet": "Not quite yet. 2 times 2 is 4, so the root of 5 is just past 2. In fact 2.2 × 2.2 = 4.84, a little under 5.",
       "then": [
        {
         "op": "point",
@@ -254,7 +254,7 @@
       "who": "l",
       "s": [
        "Hey! Here's a trick you can keep.",
-       "Square your guess and compare. If the square is too small, the root is bigger. A root of 10 is just past 3, because 3 × 3 = 9!"
+       "Square your guess and compare. If the square is too small, the root is bigger. The root of 10 is just past 3, because 3 times 3 is 9!"
       ]
      }
     },
@@ -327,7 +327,7 @@
       ],
       "right": "ok",
       "hint": "Which is just past 3.15?",
-      "not_yet": "Not quite yet. 3 × 3 = 9, so √10 is more than 3. It's even past 3.15, so it comes after pi.",
+      "not_yet": "Not quite yet. 3 times 3 is 9, so the root of 10 is more than 3. It's even past 3.15, so it comes after pi.",
       "then": [
        {
         "op": "point",

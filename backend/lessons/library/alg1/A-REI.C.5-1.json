@@ -71,7 +71,7 @@
         }
        ]
       },
-      "The equation x + y = 5."
+      "The equation x plus y equals 5."
      ]
     },
     {
@@ -84,7 +84,7 @@
    "kid": true,
    "steps": [
     {
-     "say": "If you multiply x + y = 5 by 2, does the 5 get doubled too?"
+     "say": "If you multiply x plus y equals 5 by 2, does the 5 get doubled too?"
     },
     {
      "turn": {
@@ -107,7 +107,7 @@
       "reply": {
        "no": [
         "Lots of kids double one side.",
-        "Both whole sides get doubled, or the balance breaks: 2x + 2y = 10."
+        "Both whole sides get doubled, or the balance breaks. So 2x plus 2y equals 10."
        ],
        "yes": "Right! Both whole sides."
       }
@@ -125,7 +125,7 @@
     {
      "say": [
       {
-       "t": "The point (3, 2) works here: 3 plus 2 is 5.",
+       "t": "The point 3, 2 works here: 3 plus 2 is 5.",
        "do": []
       },
       {
@@ -151,7 +151,7 @@
        "do": []
       },
       {
-       "t": "Now add x minus y equals 1, where (3, 2) also works: 3x plus y equals 11.",
+       "t": "Now add x minus y equals 1, where 3, 2 also works.",
        "do": [
         {
          "op": "putaway",
@@ -171,6 +171,7 @@
         }
        ]
       },
+      "You get 3x plus y equals 11.",
       "Check: 9 plus 2 is 11. Adding equal amounts to both sides keeps the solution."
      ]
     },
@@ -222,7 +223,7 @@
       ],
       "right": "ok",
       "hint": "Double both whole sides.",
-      "not_yet": "Not quite yet. 2x + 2y = 5 only doubles the left side. Double the 5 too: 10.",
+      "not_yet": "Not quite yet. 2x plus 2y equals 5 only doubles the left side. Double the 5 too: 10.",
       "then": [
        {
         "op": "both",
@@ -236,7 +237,7 @@
         "right": "10"
        }
       ],
-      "after": "2x + 2y = 10!"
+      "after": "2x plus 2y equals 10!"
      }
     },
     {

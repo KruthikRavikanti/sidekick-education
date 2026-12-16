@@ -135,7 +135,7 @@
        ]
       },
       {
-       "t": "For B, the table has x = 0 with y = 2.",
+       "t": "For B, the table has x of 0 with y of 2.",
        "do": [
         {
          "op": "set",
@@ -201,7 +201,7 @@
        }
       ],
       "hint": "Put in x = 0.",
-      "not_yet": "Not quite yet. 2 is the rate. When x is 0, y = 2 × 0 + 9 = 9.",
+      "not_yet": "Not quite yet. 2 is the rate. When x is 0, y is 2 times 0, plus 9. That's 9.",
       "after": "9!"
      }
     },

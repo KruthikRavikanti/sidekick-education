@@ -75,7 +75,7 @@
         }
        ]
       },
-      "f(x) = x for x < 0, and 2 for x ≥ 0."
+      "f of x is x when x is below 0, and 2 from 0 on."
      ]
     },
     {
@@ -88,7 +88,7 @@
    "kid": true,
    "steps": [
     {
-     "say": "Should you draw a line joining (0, 0) up to (0, 2)?"
+     "say": "Should you draw a line joining the two pieces at 0?"
     },
     {
      "turn": {
@@ -139,9 +139,9 @@
         }
        ]
       },
-      "It stops just before 0, so (0, 0) gets an open dot.",
+      "It stops just before 0, so the point 0, 0 gets an open dot.",
       {
-       "t": "From 0 on, use y equals 2. The dot at (0, 2) is filled.",
+       "t": "From 0 on, use y equals 2.",
        "do": [
         {
          "op": "find",
@@ -151,6 +151,7 @@
         }
        ]
       },
+      "The dot at 0, 2 is filled.",
       "Two separate pieces, with nothing joining them."
      ]
     },
@@ -207,8 +208,8 @@
        }
       ],
       "right": "ok",
-      "hint": "When is x − 3 equal to 0?",
-      "not_yet": "Not quite yet. The root starts where x − 3 is 0. That's x = 3: the point (3, 0).",
+      "hint": "When is x minus 3 equal to 0?",
+      "not_yet": "Not quite yet. The root starts where x minus 3 is 0. That's x equals 3: the point 3, 0.",
       "then": [
        {
         "op": "shift",
@@ -217,7 +218,7 @@
         "k": 0
        }
       ],
-      "after": "(3, 0)!"
+      "after": "3, 0!"
      }
     },
     {
@@ -307,7 +308,7 @@
     {
      "say": [
       "Now back to the problem.",
-      "What does the graph show at x = 0?"
+      "What does the graph show at x equals 0?"
      ]
     },
     {
@@ -328,8 +329,8 @@
        }
       ],
       "right": "ok",
-      "hint": "Which piece owns x = 0?",
-      "not_yet": "Not quite yet. The pieces aren't joined. x = 0 belongs to y = 2, so the dot at (0, 2) is filled.",
+      "hint": "Which piece owns x equals 0?",
+      "not_yet": "Not quite yet. The pieces aren't joined. x equals 0 belongs to y equals 2, so the dot at 0, 2 is filled.",
       "then": [
        {
         "op": "find",
@@ -359,7 +360,7 @@
      "wait": 400
     },
     {
-     "say": "A filled dot at (0, 2). Each piece stays in its lane."
+     "say": "A filled dot at 0, 2. Each piece stays in its lane."
     }
    ]
   }

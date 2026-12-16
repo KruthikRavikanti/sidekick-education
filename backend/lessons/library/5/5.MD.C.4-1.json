@@ -208,7 +208,7 @@
        }
       ],
       "hint": "Find the bottom layer first: 4 × 2.",
-      "not_yet": "Not quite yet. Don't add 4 + 2 + 3. The bottom layer is 4 × 2 = 8, and 3 layers is 8 × 3 = 24.",
+      "not_yet": "Not quite yet. Don't add 4 + 2 + 3. The bottom layer is 4 times 2, which is 8. Three layers is 8 times 3, which is 24.",
       "after": "24 cubes!"
      }
     },
@@ -320,7 +320,7 @@
        }
       ],
       "hint": "Bottom layer: 3 × 2. Then 2 layers.",
-      "not_yet": "Not quite yet. The bottom layer is 3 × 2 = 6, and 2 layers is 6 × 2 = 12.",
+      "not_yet": "Not quite yet. The bottom layer is 3 times 2, which is 6. Two layers is 6 times 2, which is 12.",
       "after": [
        {
         "t": "Bottom layer, then stack!",

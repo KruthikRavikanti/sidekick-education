@@ -124,7 +124,7 @@
     {
      "say": [
       {
-       "t": "Powers come first. 3 squared is 3 × 3, which is 9.",
+       "t": "Powers come first.",
        "do": [
         {
          "op": "hint",
@@ -138,6 +138,7 @@
         }
        ]
       },
+      "3 squared is 3 × 3, which is 9.",
       {
        "t": "Then multiply: 9 × 4 is 36.",
        "do": [
@@ -208,7 +209,7 @@
       ],
       "right": "ok",
       "hint": "Cubed means three halves multiplied together.",
-      "not_yet": "Not quite yet. 3/2 is 1/2 times 3. Cubed means 1/2 × 1/2 × 1/2, which is 1/8.",
+      "not_yet": "Not quite yet. 3/2 is 1/2 times 3. Cubed means one half times one half times one half. That's one eighth.",
       "then": [
        {
         "op": "open",

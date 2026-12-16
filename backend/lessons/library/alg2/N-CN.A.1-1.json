@@ -21,8 +21,8 @@
   "3 × 3 = 9",
   "1 × 1 = 1"
  ],
- "trick": "i is the number whose square is −1. No real number does that, so i lives off the number line, a quarter turn up.",
- "end": "i times i is −1!",
+ "trick": "i is the number whose square is negative 1. No real number does that, so i lives off the number line, a quarter turn up.",
+ "end": "i times i is negative 1!",
  "parts": [
   {
    "name": "Your page",
@@ -104,10 +104,10 @@
       "hint": "i was invented so its square is negative.",
       "reply": {
        "yes": [
-        "It's −1.",
-        "i is made so that i times i is −1."
+        "It's negative 1.",
+        "i is made so that i times i is negative 1."
        ],
-       "no": "Right! It's −1."
+       "no": "Right! It's negative 1."
       }
      }
     },
@@ -124,7 +124,7 @@
      "say": [
       "Multiplying by i turns a number a quarter turn.",
       {
-       "t": "Turn i a quarter turn more: it lands on −1. So i times i is −1.",
+       "t": "Turn i a quarter turn more: it lands on negative 1.",
        "do": [
         {
          "op": "turn",
@@ -133,7 +133,8 @@
          "when": 0.5
         }
        ]
-      }
+      },
+      "So i times i is negative 1."
      ]
     },
     {
@@ -164,7 +165,7 @@
      ]
     },
     {
-     "say": "Your turn! What is the square root of −9?"
+     "say": "Your turn! What is the square root of negative 9?"
     },
     {
      "turn": {
@@ -184,8 +185,8 @@
        }
       ],
       "right": "ok",
-      "hint": "−3 squared is 9, not −9.",
-      "not_yet": "Not quite yet. (−3)² is 9. √−9 = √9 · i = 3i.",
+      "hint": "Negative 3 squared is 9, not negative 9.",
+      "not_yet": "Not quite yet. Negative 3 squared is 9. The root of negative 9 is the root of 9, times i. That's 3i.",
       "then": [
        {
         "op": "line",
@@ -227,7 +228,7 @@
       "who": "l",
       "s": [
        "Hey! Here's a trick you can keep.",
-       "i is the number whose square is −1. No real number does that, so i lives off the number line, a quarter turn up!"
+       "i is the number whose square is negative 1. No real number does that, so i lives off the number line, a quarter turn up!"
       ]
      }
     },
@@ -275,7 +276,7 @@
     {
      "say": [
       "Now back to the problem.",
-      "What is i²?"
+      "What is i squared?"
      ]
     },
     {
@@ -297,7 +298,7 @@
       ],
       "right": "ok",
       "hint": "A quarter turn from i.",
-      "not_yet": "Not quite yet. i turns a quarter turn more and lands on −1.",
+      "not_yet": "Not quite yet. i turns a quarter turn more and lands on negative 1.",
       "then": [
        {
         "op": "turn",
@@ -307,7 +308,7 @@
       ],
       "after": [
        {
-        "t": "i times i is −1!",
+        "t": "i times i is negative 1!",
         "do": [
          {
           "op": "slip",
@@ -327,7 +328,7 @@
      "wait": 400
     },
     {
-     "say": "−1. i times i is −1."
+     "say": "Negative 1. i times i is negative 1."
     }
    ]
   }

@@ -68,7 +68,7 @@
         }
        ]
       },
-      "Solve −3x + 4 ≥ 13."
+      "Solve negative 3x plus 4 is at least 13."
      ]
     },
     {
@@ -154,7 +154,7 @@
        ]
       },
       {
-       "t": "Times negative 1: negative 2 and negative 5. Now negative 2 is more.",
+       "t": "Times negative 1: negative 2 and negative 5.",
        "do": [
         {
          "op": "point",
@@ -172,6 +172,7 @@
         }
        ]
       },
+      "Now negative 2 is more.",
       {
        "t": "Now solve. Subtract 4: negative 3x is at least 9.",
        "do": [
@@ -272,7 +273,7 @@
       ],
       "right": "ok",
       "hint": "Do you divide by a negative here?",
-      "not_yet": "Not quite yet. We divide by positive 2, so the sign stays: x < 7.",
+      "not_yet": "Not quite yet. We divide by positive 2, so the sign stays. x is less than 7.",
       "then": [
        {
         "op": "both",
@@ -299,7 +300,7 @@
         "sign": "<"
        }
       ],
-      "after": "x < 7!"
+      "after": "x is less than 7!"
      }
     },
     {
@@ -377,7 +378,7 @@
     {
      "say": [
       "Now back to the problem.",
-      "What is the solution of −3x + 4 ≥ 13?"
+      "Now the first one. What do you get for x?"
      ]
     },
     {
@@ -399,7 +400,7 @@
       ],
       "right": "ok",
       "hint": "You divided by negative 3.",
-      "not_yet": "Not quite yet. Dividing by negative 3 flips the sign: x ≤ −3.",
+      "not_yet": "Not quite yet. Dividing by negative 3 flips the sign. So x is at most negative 3.",
       "then": [
        {
         "op": "both",
@@ -447,7 +448,7 @@
      "wait": 400
     },
     {
-     "say": "x ≤ −3. Negative flips the sign."
+     "say": "x is at most negative 3. Negative flips the sign."
     }
    ]
   }

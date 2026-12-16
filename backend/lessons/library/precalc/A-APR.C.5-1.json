@@ -23,7 +23,7 @@
   "1 + 3 = 4",
   "3 + 1 = 4"
  ],
- "trick": "Row 3 of Pascal's triangle, 1 3 3 1, gives the numbers in front. The powers of x count down while the powers of y count up.",
+ "trick": "Row 3 of Pascal's triangle, 1, 3, 3, 1, gives the numbers in front. The powers of x count down while the powers of y count up.",
  "end": "Pascal gives the numbers in front!",
  "parts": [
   {
@@ -83,7 +83,7 @@
    "kid": true,
    "steps": [
     {
-     "say": "Is (x + y)³ just x³ + y³?"
+     "say": "Is x plus y, cubed, just x cubed plus y cubed?"
     },
     {
      "turn": {
@@ -102,11 +102,11 @@
        }
       ],
       "right": "no",
-      "hint": "Try x = 1, y = 1: 2³ is 8, but 1 + 1 is 2.",
+      "hint": "Try x and y both equal to 1. 2 cubed is 8, but 1 plus 1 is only 2.",
       "reply": {
        "yes": [
         "Middle terms are missing.",
-        "Multiplying out gives middle terms too: 3x²y and 3xy²."
+        "Multiplying it out gives middle terms too."
        ],
        "no": "Right! There are middle terms."
       }
@@ -124,7 +124,7 @@
     {
      "say": [
       {
-       "t": "Row 3 of Pascal's triangle is 1, 3, 3, 1. Each number is the two above added.",
+       "t": "Row 3 of Pascal's triangle is 1, 3, 3, 1.",
        "do": [
         {
          "op": "from",
@@ -135,8 +135,9 @@
         }
        ]
       },
+      "Each number is the two above it, added.",
       {
-       "t": "Those are the numbers in front. The powers of x go 3, 2, 1, 0; y goes 0, 1, 2, 3.",
+       "t": "Those are the numbers in front.",
        "do": [
         {
          "op": "putaway",
@@ -154,8 +155,10 @@
         }
        ]
       },
+      "The powers of x count down: 3, 2, 1, 0.",
+      "The powers of y count up: 0, 1, 2, 3.",
       {
-       "t": "So (x + y)³ = x³ + 3x²y + 3xy² + y³.",
+       "t": "So x plus y, cubed, is x cubed, plus 3 x squared y, plus 3 x y squared, plus y cubed.",
        "do": [
         {
          "op": "line",
@@ -203,7 +206,7 @@
      ]
     },
     {
-     "say": "Your turn! What number goes in front of x² in (x + 1)⁴?"
+     "say": "Your turn! In x plus 1, to the fourth power, what number goes in front of x squared?"
     },
     {
      "turn": {
@@ -223,8 +226,8 @@
         "id": "y"
        }
       ],
-      "hint": "Row 4: 1, 4, ?, 4, 1.",
-      "not_yet": "Not quite yet. 4 is the next number over. The middle of row 4 is 3 + 3 = 6.",
+      "hint": "Row 4 starts 1, 4, then a mystery number, then 4, 1.",
+      "not_yet": "Not quite yet. 4 is the next number over. The middle of row 4 is 3 plus 3, which is 6.",
       "after": "6!"
      }
     },
@@ -259,7 +262,7 @@
       "who": "l",
       "s": [
        "Hey! Here's a trick you can keep.",
-       "Row 3 of Pascal's triangle, 1 3 3 1, gives the numbers in front. The powers of x count down while the powers of y count up!"
+       "Row 3 of Pascal's triangle, 1, 3, 3, 1, gives the numbers in front. The powers of x count down while the powers of y count up!"
       ]
      }
     },
@@ -306,7 +309,7 @@
     {
      "say": [
       "Now back to the problem.",
-      "What is (x + y)³?"
+      "What is x plus y, cubed?"
      ]
     },
     {
@@ -328,7 +331,7 @@
       ],
       "right": "ok",
       "hint": "Don't drop the middle terms.",
-      "not_yet": "Not quite yet. x³ + y³ drops the middle. Row 3, 1 3 3 1, gives all four terms.",
+      "not_yet": "Not quite yet. x cubed plus y cubed drops the middle. Row 3, 1, 3, 3, 1, gives all four terms.",
       "then": [
        {
         "op": "putaway",
@@ -367,7 +370,7 @@
      "wait": 400
     },
     {
-     "say": "x³ + 3x²y + 3xy² + y³."
+     "say": "x cubed, plus 3 x squared y, plus 3 x y squared, plus y cubed."
     }
    ]
   }

@@ -168,7 +168,7 @@
        ]
       },
       {
-       "t": "3/8 stops before half. Half of 8 is 4, and 3 is less.",
+       "t": "3/8 stops before half.",
        "do": [
         {
          "op": "color",
@@ -179,6 +179,7 @@
         }
        ]
       },
+      "Half of 8 is 4, and 3 is less.",
       "More than half beats less than half. So 4/7 is greater."
      ]
     },
@@ -286,7 +287,7 @@
       "who": "l",
       "s": [
        "Hey! Here's a trick you can keep.",
-       "Half of the bottom number is the halfway mark. A top above it is more than 1/2; below it is less than 1/2!"
+       "Half of the bottom number is the halfway mark. A top above it is more than one half. A top below it is less than one half!"
       ]
      }
     },

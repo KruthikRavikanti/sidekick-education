@@ -80,7 +80,7 @@
         }
        ]
       },
-      "a = 1 + 2i and b = 4 + 6i."
+      "a is 1 plus 2i, and b is 4 plus 6i."
      ]
     },
     {
@@ -116,7 +116,7 @@
       "reply": {
        "yes": [
         "Subtract instead.",
-        "Adding lands somewhere new. How far apart they are comes from b − a."
+        "Adding lands somewhere new. How far apart they are comes from b minus a."
        ],
        "no": "Right! Subtract."
       }
@@ -134,7 +134,7 @@
     {
      "say": [
       {
-       "t": "b − a = 3 + 4i: 3 across and 4 up from a to b.",
+       "t": "b minus a is 3 plus 4i: 3 across and 4 up, from a to b.",
        "do": [
         {
          "op": "point",
@@ -147,7 +147,7 @@
        ]
       },
       {
-       "t": "Its size is the distance: 9 + 16 = 25, and the root is 5.",
+       "t": "Its size is the distance.",
        "do": [
         {
          "op": "size",
@@ -157,6 +157,7 @@
         }
        ]
       },
+      "9 plus 16 is 25, and the square root is 5.",
       "So the points are 5 apart."
      ]
     },
@@ -189,7 +190,7 @@
      ]
     },
     {
-     "say": "Your turn! The midpoint averages the parts. What is the midpoint of 1 + 2i and 5 + 8i?"
+     "say": "Your turn! The midpoint averages the parts. What is the midpoint of 1 plus 2i and 5 plus 8i?"
     },
     {
      "turn": {
@@ -210,7 +211,7 @@
       ],
       "right": "ok",
       "hint": "Add, then halve.",
-      "not_yet": "Not quite yet. 6 + 10i is the sum. Halve it: 3 + 5i.",
+      "not_yet": "Not quite yet. 6 plus 10i is the sum. Halve it: 3 plus 5i.",
       "then": [
        {
         "op": "line",
@@ -218,7 +219,7 @@
         "text": "(6 + 10i) ÷ 2 = 3 + 5i"
        }
       ],
-      "after": "3 + 5i!"
+      "after": "3 plus 5i!"
      }
     },
     {
@@ -252,7 +253,7 @@
       "who": "l",
       "s": [
        "Hey! Here's a trick you can keep.",
-       "The distance between two points is the size of their difference. Subtract them, then use √(a² + b²)!"
+       "The distance between two points is the size of their difference. Subtract them, then find the size of the difference!"
       ]
      }
     },
@@ -334,8 +335,8 @@
         "of": "b − a"
        }
       ],
-      "hint": "Subtract first: 3 + 4i.",
-      "not_yet": "Not quite yet. 7 adds the parts. The size of 3 + 4i is √25 = 5.",
+      "hint": "Subtract first: that gives 3 plus 4i.",
+      "not_yet": "Not quite yet. 7 adds the parts. The size of 3 plus 4i is the square root of 25, which is 5.",
       "after": [
        {
         "t": "Subtract, then find the size!",

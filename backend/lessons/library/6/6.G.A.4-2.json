@@ -323,7 +323,7 @@
        }
       ],
       "hint": "Find each face, then add all six.",
-      "not_yet": "Not quite yet. 24 is the volume. Add the six faces: 12 + 12 + 8 + 8 + 6 + 6 = 52.",
+      "not_yet": "Not quite yet. 24 is the volume. Add the six faces: 12 and 12, 8 and 8, 6 and 6. That's 52.",
       "after": [
        {
         "t": "Unfold, then add!",

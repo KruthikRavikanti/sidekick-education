@@ -148,7 +148,7 @@
     {
      "say": [
       {
-       "t": "Cut each third into 4. 2/3 becomes 8/12.",
+       "t": "Cut each third into 4.",
        "do": [
         {
          "op": "split",
@@ -166,8 +166,9 @@
         }
        ]
       },
+      "2/3 becomes 8/12.",
       {
-       "t": "Cut each fourth into 3. 3/4 becomes 9/12.",
+       "t": "Cut each fourth into 3.",
        "do": [
         {
          "op": "split",
@@ -185,6 +186,7 @@
         }
        ]
       },
+      "3/4 becomes 9/12.",
       "Now the pieces match. 9 twelfths is more than 8 twelfths.",
       "So 3/4 is greater."
      ]
@@ -352,7 +354,7 @@
       ],
       "right": "lt",
       "hint": "Change both to twelfths.",
-      "not_yet": "Not quite yet. In twelfths, 2/3 is 8/12 and 3/4 is 9/12. So 2/3 is less.",
+      "not_yet": "Not quite yet. In twelfths, two thirds is 8 twelfths, and three fourths is 9 twelfths. So 2/3 is less.",
       "then": [
        {
         "op": "sign",

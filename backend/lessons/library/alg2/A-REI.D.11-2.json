@@ -95,7 +95,7 @@
         }
        ]
       },
-      "A table of 2^x and x + 2."
+      "A table of 2 to the x, and x plus 2."
      ]
     },
     {
@@ -149,17 +149,21 @@
     {
      "say": [
       {
-       "t": "At x = 1: 2 and 3. The right side is bigger.",
+       "t": "At x equals 1, the sides are 2 and 3.",
        "do": []
       },
+      "The right side is bigger.",
       {
-       "t": "At x = 2: 4 and 4. They match!",
+       "t": "At x equals 2, they're 4 and 4.",
        "do": []
       },
+      "They match!",
       {
-       "t": "At x = 3: 8 and 5. Now the left is bigger. So the answer is x = 2.",
+       "t": "At x equals 3, they're 8 and 5.",
        "do": []
-      }
+      },
+      "Now the left is bigger.",
+      "So the answer is x equals 2."
      ]
     },
     {
@@ -203,7 +207,7 @@
      ]
     },
     {
-     "say": "Your turn! Between which whole numbers does x² = 2x + 1 have a positive solution?"
+     "say": "Your turn! x squared equals 2x plus 1. Between which whole numbers is the positive answer?"
     },
     {
      "turn": {
@@ -328,7 +332,7 @@
     {
      "say": [
       "Now back to the problem.",
-      "What solves 2^x = x + 2?"
+      "What solves 2 to the x equals x plus 2?"
      ]
     },
     {
@@ -345,7 +349,7 @@
       "slip": 1,
       "then": [],
       "hint": "Where do both sides match?",
-      "not_yet": "Not quite yet. At x = 1 it's 2 and 3: close, not equal. At x = 2 both are 4.",
+      "not_yet": "Not quite yet. At x equals 1 it's 2 and 3: close, not equal. At x equals 2, both are 4.",
       "after": [
        {
         "t": "Look where the sides swap!",
@@ -368,7 +372,7 @@
      "wait": 400
     },
     {
-     "say": "x = 2. Look where the sides swap."
+     "say": "x equals 2. Look where the sides swap."
     }
    ]
   }

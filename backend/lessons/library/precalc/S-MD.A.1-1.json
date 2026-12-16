@@ -86,7 +86,7 @@
    "kid": true,
    "steps": [
     {
-     "say": "Is X one of these outcomes, like HT?"
+     "say": "Is X one of these outcomes, like heads then tails?"
     },
     {
      "turn": {
@@ -109,7 +109,7 @@
       "reply": {
        "yes": [
         "X is a number.",
-        "X counts the heads. HT gives X = 1."
+        "X counts the heads. Heads then tails gives X equals 1."
        ],
        "no": "Right! X is a count."
       }
@@ -127,7 +127,7 @@
     {
      "say": [
       {
-       "t": "HH has 2 heads. That's one way out of 4.",
+       "t": "Heads, heads has 2 heads.",
        "do": [
         {
          "op": "color",
@@ -143,8 +143,9 @@
         }
        ]
       },
+      "That's one way out of 4.",
       {
-       "t": "HT and TH have 1 head. That's two ways.",
+       "t": "Heads then tails, and tails then heads, have 1 head.",
        "do": [
         {
          "op": "color",
@@ -164,8 +165,9 @@
         }
        ]
       },
+      "That's two ways.",
       {
-       "t": "TT has 0 heads: one way.",
+       "t": "Tails, tails has 0 heads: one way.",
        "do": [
         {
          "op": "color",
@@ -182,7 +184,7 @@
        ]
       },
       {
-       "t": "So the chances of 0, 1 and 2 heads are 1/4, 1/2 and 1/4.",
+       "t": "So the chances of 0, 1 and 2 heads are one fourth, one half and one fourth.",
        "do": [
         {
          "op": "putaway",
@@ -249,7 +251,7 @@
       ],
       "right": "ok",
       "hint": "Add the chances for 1 and 2 heads.",
-      "not_yet": "Not quite yet. 1/2 counts only 1 head. Add 2 heads too: 1/2 + 1/4 = 3/4.",
+      "not_yet": "Not quite yet. One half counts only 1 head. Add 2 heads too: one half plus one fourth is three fourths.",
       "then": [
        {
         "op": "point",
@@ -262,7 +264,7 @@
         "label": "2 heads"
        }
       ],
-      "after": "3/4!"
+      "after": "Three fourths!"
      }
     },
     {
@@ -367,7 +369,7 @@
       ],
       "right": "ok",
       "hint": "Give a chance for each number of heads.",
-      "not_yet": "Not quite yet. Those are outcomes. X is 0, 1 or 2, with chances 1/4, 1/2, 1/4.",
+      "not_yet": "Not quite yet. Those are outcomes. X is 0, 1 or 2, with chances one fourth, one half and one fourth.",
       "then": [
        {
         "op": "putaway",
@@ -419,7 +421,7 @@
      "wait": 400
     },
     {
-     "say": "P(0) = 1/4, P(1) = 1/2, P(2) = 1/4."
+     "say": "0 heads, one fourth. 1 head, one half. 2 heads, one fourth."
     }
    ]
   }

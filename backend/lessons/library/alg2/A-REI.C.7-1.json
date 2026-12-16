@@ -82,7 +82,7 @@
         }
        ]
       },
-      "The parabola y = x² and the line y = x + 2."
+      "The parabola y equals x squared, and the line y equals x plus 2."
      ]
     },
     {
@@ -136,7 +136,7 @@
     {
      "say": [
       {
-       "t": "Set them equal: x² = x + 2, so x² − x − 2 = 0.",
+       "t": "Set them equal: x squared equals x plus 2.",
        "do": [
         {
          "op": "putaway",
@@ -156,8 +156,9 @@
         }
        ]
       },
+      "So x squared minus x minus 2 is 0.",
       {
-       "t": "So x = 2 or x = −1.",
+       "t": "That factors, so x is 2 or negative 1.",
        "do": [
         {
          "op": "line",
@@ -168,7 +169,7 @@
        ]
       },
       {
-       "t": "Their y-values: 4 and 1. The points are (2, 4) and (−1, 1).",
+       "t": "Their y-values are 4 and 1.",
        "do": [
         {
          "op": "putaway",
@@ -216,7 +217,8 @@
          "when": 0.7
         }
        ]
-      }
+      },
+      "So the points are 2, 4 and negative 1, 1."
      ]
     },
     {
@@ -265,7 +267,7 @@
      ]
     },
     {
-     "say": "Your turn! Solve y = x² − 1 and y = 3."
+     "say": "Your turn! Solve y equals x squared minus 1, and y equals 3."
     },
     {
      "turn": {
@@ -285,8 +287,8 @@
        }
       ],
       "right": "ok",
-      "hint": "x² = 4 has two answers.",
-      "not_yet": "Not quite yet. x² = 4 gives x = 2 and x = −2. Two points.",
+      "hint": "x squared equals 4 has two answers.",
+      "not_yet": "Not quite yet. x squared equals 4 gives x equals 2 and x equals negative 2. Two points.",
       "then": [
        {
         "op": "point",
@@ -419,7 +421,7 @@
       ],
       "right": "ok",
       "hint": "The quadratic has two answers.",
-      "not_yet": "Not quite yet. x = −1 works too, giving (−1, 1).",
+      "not_yet": "Not quite yet. x equals negative 1 works too, giving the point negative 1, 1.",
       "then": [
        {
         "op": "point",
@@ -460,7 +462,7 @@
      "wait": 400
     },
     {
-     "say": "(2, 4) and (−1, 1). Look for two crossings."
+     "say": "The points 2, 4 and negative 1, 1. Look for two crossings."
     }
    ]
   }

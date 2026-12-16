@@ -98,7 +98,7 @@
         }
        ]
       },
-      "A triangle with corners (0, 0), (3, 0) and (3, 4)."
+      "A triangle with corners at 0, 0, then 3, 0, then 3, 4."
      ]
     },
     {
@@ -152,7 +152,7 @@
     {
      "say": [
       {
-       "t": "The flat side is 3. The upright side is 4.",
+       "t": "The flat side is 3.",
        "do": [
         {
          "op": "putaway",
@@ -179,8 +179,9 @@
         }
        ]
       },
+      "The upright side is 4.",
       {
-       "t": "The slant: 3 squared plus 4 squared is 25. So it's 5.",
+       "t": "The slant: 3 squared plus 4 squared is 25.",
        "do": [
         {
          "op": "distance",
@@ -189,6 +190,7 @@
         }
        ]
       },
+      "So it's 5.",
       {
        "t": "Perimeter: 3 plus 4 plus 5 is 12.",
        "do": [
@@ -280,7 +282,7 @@
      ]
     },
     {
-     "say": "Your turn! How far is it from (1, 2) to (7, 10)?"
+     "say": "Your turn! How far is it from the point 1, 2 to the point 7, 10?"
     },
     {
      "turn": {
@@ -312,7 +314,7 @@
        }
       ],
       "hint": "Across 6, up 8. Square, add, then take the root.",
-      "not_yet": "Not quite yet. 14 adds 6 and 8. 36 + 64 = 100, and √100 = 10.",
+      "not_yet": "Not quite yet. 14 adds 6 and 8. 6 squared plus 8 squared is 36 plus 64, which is 100. The square root of 100 is 10.",
       "after": "10!"
      }
     },
@@ -347,7 +349,7 @@
       "who": "l",
       "s": [
        "Hey! Here's a trick you can keep.",
-       "Flat and upright sides are counts. A slanted side is shorter than across plus up: use across² + up², then the square root!"
+       "Flat and upright sides are counts. A slanted side is shorter than across plus up. Square both, add, then take the square root!"
       ]
      }
     },
@@ -446,7 +448,7 @@
        }
       ],
       "hint": "Add all three sides.",
-      "not_yet": "Not quite yet. 14 uses 7 for the slant. The slant is 5, so 3 + 4 + 5 = 12.",
+      "not_yet": "Not quite yet. 14 uses 7 for the slant. The slant is 5, so 3 plus 4 plus 5 is 12.",
       "after": [
        {
         "t": "Slants need Pythagoras!",

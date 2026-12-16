@@ -206,7 +206,7 @@
        ]
       },
       {
-       "t": "x + x + 40 = 180, so 2x + 40 = 180.",
+       "t": "x plus x plus 40 is 180.",
        "do": [
         {
          "op": "putaway",
@@ -223,6 +223,7 @@
         }
        ]
       },
+      "So 2x plus 40 is 180.",
       {
        "t": "Take away 40, then divide by 2: x = 70.",
        "do": [
@@ -338,7 +339,7 @@
        }
       ],
       "hint": "Add them up and set the sum to 180.",
-      "not_yet": "Not quite yet. 2x + x + 30 = 180, so 3x = 150 and x = 50.",
+      "not_yet": "Not quite yet. 2x plus x plus 30 is 180. So 3x is 150, and x is 50.",
       "after": "x = 50!"
      }
     },
@@ -461,7 +462,7 @@
        }
       ],
       "hint": "Vertical angles are equal: 3x = 75.",
-      "not_yet": "Not quite yet. Vertical angles are equal, so 3x = 75 and x = 25.",
+      "not_yet": "Not quite yet. Vertical angles are equal, so 3x is 75 and x is 25.",
       "after": [
        {
         "t": "Across: equal. Line: 180!",

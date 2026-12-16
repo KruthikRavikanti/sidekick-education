@@ -28,7 +28,7 @@
   "10 × 10 = 100",
   "100 ÷ 10 = 10"
  ],
- "trick": "⟨3, 4⟩ means 3 across and 4 up. Its magnitude, written |v|, is the length of the arrow: √(3² + 4²).",
+ "trick": "The vector 3, 4 means 3 across and 4 up. Its magnitude, written |v|, is the length of the arrow: √(3² + 4²).",
  "end": "Length is the straight arrow, not a part!",
  "parts": [
   {
@@ -76,7 +76,7 @@
         }
        ]
       },
-      "The vector v = ⟨3, 4⟩."
+      "The vector v goes 3 across and 4 up."
      ]
     },
     {
@@ -130,7 +130,7 @@
     {
      "say": [
       {
-       "t": "⟨3, 4⟩ means 3 right and 4 up.",
+       "t": "It goes 3 right and 4 up.",
        "do": [
         {
          "op": "parts",
@@ -142,7 +142,7 @@
       },
       "The arrow is the long side of a right triangle.",
       {
-       "t": "9 + 16 = 25, and the square root is 5. So |v| = 5.",
+       "t": "3 squared plus 4 squared is 9 plus 16, which is 25.",
        "do": [
         {
          "op": "length",
@@ -151,7 +151,8 @@
          "when": 0.5
         }
        ]
-      }
+      },
+      "The square root of 25 is 5, so the length is 5."
      ]
     },
     {
@@ -185,7 +186,7 @@
      ]
     },
     {
-     "say": "Your turn! What is the magnitude of ⟨−6, 8⟩?"
+     "say": "Your turn! How long is the arrow negative 6, 8?"
     },
     {
      "turn": {
@@ -207,7 +208,7 @@
        }
       ],
       "hint": "Square both parts, even the negative one.",
-      "not_yet": "Not quite yet. 8 is just the up part. 36 + 64 = 100, so the length is 10.",
+      "not_yet": "Not quite yet. 8 is just the up part. 36 plus 64 is 100, so the length is 10.",
       "after": "10!"
      }
     },
@@ -242,7 +243,7 @@
       "who": "l",
       "s": [
        "Hey! Here's a trick you can keep.",
-       "⟨3, 4⟩ means 3 across and 4 up. Its magnitude, written |v|, is the length of the arrow: √(3² + 4²)!"
+       "The vector 3, 4 means 3 across and 4 up. Its magnitude is the length of the arrow. Square each part, add them, then take the square root!"
       ]
      }
     },
@@ -290,7 +291,7 @@
     {
      "say": [
       "Now back to the problem.",
-      "What is the magnitude of ⟨3, 4⟩?"
+      "What is the magnitude of the vector 3, 4?"
      ]
     },
     {
@@ -313,7 +314,7 @@
        }
       ],
       "hint": "Use the whole arrow.",
-      "not_yet": "Not quite yet. 4 is only the up part. The arrow is √25 = 5.",
+      "not_yet": "Not quite yet. 4 is only the up part. The arrow is the square root of 25, which is 5.",
       "after": [
        {
         "t": "Length is the straight arrow, not a part!",

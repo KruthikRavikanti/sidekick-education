@@ -20,7 +20,7 @@
   "1 ÷ 2 = 0.5",
   "1 ÷ 1 = 1"
  ],
- "trick": "π/6 is 30°. At 30° the point is low and far right, so its height, sin, is the small one: 1/2. Its across, cos, is √3/2.",
+ "trick": "Pi over 6 is 30 degrees. At 30 degrees the point is low and far to the right. So its height, the sine, is the small one: one half. Its across, cos, is √3/2.",
  "end": "At 30°, the point is low: sin is 1/2!",
  "parts": [
   {
@@ -117,7 +117,7 @@
     {
      "say": [
       {
-       "t": "Show the point: cos is √3/2 across, sin is 1/2 up.",
+       "t": "Look at the point.",
        "do": [
         {
          "op": "coords",
@@ -126,8 +126,9 @@
         }
        ]
       },
-      "The height, sin, is the short side: 1/2.",
-      "The across, cos, is the longer side: √3/2."
+      "It's root 3 over 2 across, and one half up.",
+      "The height is the sine: the short side, one half.",
+      "The across is the cosine: the longer side, root 3 over 2."
      ]
     },
     {
@@ -157,7 +158,7 @@
      ]
     },
     {
-     "say": "Your turn! What is tan of π/4?"
+     "say": "Your turn! What is the tangent of pi over 4? That's 45 degrees."
     },
     {
      "turn": {
@@ -172,8 +173,8 @@
       ],
       "slip": 0.5,
       "then": [],
-      "hint": "tan is sin ÷ cos, and they're equal here.",
-      "not_yet": "Not quite yet. At 45° sin and cos are equal, so tan = 1.",
+      "hint": "Tangent is sine divided by cosine, and they're equal here.",
+      "not_yet": "Not quite yet. At 45 degrees, sine and cosine are equal, so the tangent is 1.",
       "after": "1!"
      }
     },
@@ -208,7 +209,7 @@
       "who": "l",
       "s": [
        "Hey! Here's a trick you can keep.",
-       "π/6 is 30°. At 30° the point is low and far right, so its height, sin, is the small one: 1/2. Its across, cos, is √3/2!"
+       "Pi over 6 is 30 degrees. At 30 degrees the point is low and far to the right. So its height, the sine, is the small one: one half. Its across, the cosine, is root 3 over 2!"
       ]
      }
     },
@@ -251,7 +252,7 @@
     {
      "say": [
       "Now back to the problem.",
-      "What is sin(π/6)?"
+      "What is the sine of pi over 6?"
      ]
     },
     {
@@ -273,7 +274,7 @@
       ],
       "right": "ok",
       "hint": "Is the point high or low?",
-      "not_yet": "Not quite yet. √3/2 is the across. The height, sin, is 1/2.",
+      "not_yet": "Not quite yet. Root 3 over 2 is the across. The height, the sine, is one half.",
       "then": [
        {
         "op": "coords",
@@ -302,7 +303,7 @@
      "wait": 400
     },
     {
-     "say": "1/2. At 30°, the point is low."
+     "say": "One half. At 30 degrees, the point is low."
     }
    ]
   }

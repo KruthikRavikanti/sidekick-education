@@ -48,7 +48,7 @@
     {
      "say": [
       {
-       "t": "Here's y = x⁴ + 1.",
+       "t": "Here's a graph.",
        "do": [
         {
          "op": "slip",
@@ -72,7 +72,7 @@
         }
        ]
       },
-      "The graph of y = x⁴ + 1."
+      "The graph of y equals x to the fourth, plus 1."
      ]
     },
     {
@@ -125,7 +125,7 @@
    "steps": [
     {
      "say": [
-      "x⁴ + 1 has degree 4, so it has 4 roots.",
+      "x to the fourth plus 1 has degree 4, so it has 4 roots.",
       "The graph shows no real ones, so all 4 are complex.",
       {
        "t": "They come in conjugate pairs: two pairs make 4.",
@@ -177,7 +177,7 @@
      ]
     },
     {
-     "say": "Your turn! How many roots, counting repeats, does x³ − 2x + 1 have?"
+     "say": "Your turn! How many roots, counting repeats, does x cubed minus 2x plus 1 have?"
     },
     {
      "turn": {
@@ -199,7 +199,7 @@
        }
       ],
       "hint": "Look at the highest power.",
-      "not_yet": "Not quite yet. The highest power is x³, so there are 3 roots.",
+      "not_yet": "Not quite yet. The highest power is x cubed, so there are 3 roots.",
       "after": "3!"
      }
     },
@@ -234,7 +234,7 @@
       "who": "l",
       "s": [
        "Hey! Here's a trick you can keep.",
-       "A polynomial of degree n has exactly n complex roots, counting repeats. The graph only shows the real ones; the rest come in conjugate pairs off the x-axis!"
+       "A polynomial of degree n has exactly n complex roots, counting repeats. The graph only shows the real ones. The rest come in conjugate pairs, off the x-axis!"
       ]
      }
     },
@@ -285,7 +285,7 @@
     {
      "say": [
       "Now back to the problem.",
-      "How many roots does x⁴ + 1 have?"
+      "How many roots does x to the fourth plus 1 have?"
      ]
     },
     {
@@ -317,7 +317,7 @@
        }
       ],
       "hint": "Look at the highest power.",
-      "not_yet": "Not quite yet. 0 counts only crossings. Degree 4 means 4 complex roots.",
+      "not_yet": "Not quite yet. 0 counts only where the graph crosses. Degree 4 means 4 complex roots.",
       "after": [
        {
         "t": "Degree n means n roots!",

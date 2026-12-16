@@ -76,7 +76,7 @@
         }
        ]
       },
-      "z = 1 + 2i and w = 2 + i."
+      "z is 1 plus 2i, and w is 2 plus i."
      ]
     },
     {
@@ -89,7 +89,7 @@
    "kid": true,
    "steps": [
     {
-     "say": "Does adding 2 + i move every point the same way?"
+     "say": "Does adding 2 plus i move every point the same way?"
     },
     {
      "turn": {
@@ -112,7 +112,7 @@
       "reply": {
        "no": [
         "It does.",
-        "Adding 2 + i always adds 2 across and 1 up."
+        "Adding 2 plus i always moves 2 across and 1 up."
        ],
        "yes": "Right! It slides everything."
       }
@@ -130,7 +130,7 @@
     {
      "say": [
       {
-       "t": "Add w to z: z slides 2 right and 1 up, to 3 + 3i.",
+       "t": "Add w to z.",
        "do": [
         {
          "op": "add",
@@ -141,8 +141,9 @@
         }
        ]
       },
+      "z slides 2 right and 1 up, to 3 plus 3i.",
       {
-       "t": "Multiplying by 2 stretches: 2z is twice as far from 0.",
+       "t": "Multiplying by 2 stretches: 2 times z is twice as far from 0.",
        "do": [
         {
          "op": "add",
@@ -201,7 +202,7 @@
      ]
     },
     {
-     "say": "Your turn! 3 + 4i is 5 from 0. How far from 0 is 2 times it?"
+     "say": "Your turn! 3 plus 4i is 5 away from 0. How far from 0 is 2 times it?"
     },
     {
      "turn": {
@@ -223,7 +224,7 @@
        }
       ],
       "hint": "Multiplying by 2 stretches.",
-      "not_yet": "Not quite yet. Multiplying by 2 doubles the distance: 5 × 2 = 10.",
+      "not_yet": "Not quite yet. Multiplying by 2 doubles the distance: 5 times 2 is 10.",
       "after": "10!"
      }
     },
@@ -258,7 +259,7 @@
       "who": "l",
       "s": [
        "Hey! Here's a trick you can keep.",
-       "Adding a complex number slides every point the same way. Multiplying stretches the distance from 0 and turns the angle, unless the number is a plain positive number!"
+       "Adding a complex number slides every point the same way. Multiplying stretches the distance from 0 and turns the angle. A plain positive number only stretches!"
       ]
      }
     },
@@ -311,7 +312,7 @@
     {
      "say": [
       "Now back to the problem.",
-      "What does adding 2 + i do?"
+      "What does adding 2 plus i do?"
      ]
     },
     {

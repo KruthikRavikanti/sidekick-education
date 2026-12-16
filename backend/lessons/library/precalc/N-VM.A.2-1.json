@@ -81,7 +81,7 @@
         }
        ]
       },
-      "An arrow from (1, 2) to (4, 6)."
+      "An arrow from the point 1, 2 to the point 4, 6."
      ]
     },
     {
@@ -117,7 +117,7 @@
       "reply": {
        "no": [
         "It does.",
-        "From (1, 2) it heads right and up to (4, 6), so both parts are positive."
+        "It heads right and up, so both parts are positive."
        ],
        "yes": "Right! Both parts are positive."
       }
@@ -152,9 +152,9 @@
         }
        ]
       },
-      "Across: 4 − 1 = 3. Up: 6 − 2 = 4.",
+      "Across: 4 minus 1 is 3. Up: 6 minus 2 is 4.",
       {
-       "t": "So the components are ⟨3, 4⟩. End minus start.",
+       "t": "So the components are 3, 4.",
        "do": [
         {
          "op": "point",
@@ -175,7 +175,8 @@
          "when": 0.5
         }
        ]
-      }
+      },
+      "End minus start."
      ]
     },
     {
@@ -220,7 +221,7 @@
      ]
     },
     {
-     "say": "Your turn! From (5, 1) to (2, 7). What are the components?"
+     "say": "Your turn! This arrow goes from 5, 1 to 2, 7. What are the components?"
     },
     {
      "turn": {
@@ -240,8 +241,8 @@
        }
       ],
       "right": "ok",
-      "hint": "End minus start: 2 − 5 and 7 − 1.",
-      "not_yet": "Not quite yet. That's start minus end. The arrow goes left, so 2 − 5 = −3, and up 6.",
+      "hint": "End minus start: 2 minus 5, and 7 minus 1.",
+      "not_yet": "Not quite yet. That's start minus end. The arrow goes left: 2 minus 5 is negative 3. And it goes up 6.",
       "then": [
        {
         "op": "rise",
@@ -256,7 +257,7 @@
         ]
        }
       ],
-      "after": "⟨−3, 6⟩!"
+      "after": "Negative 3, 6!"
      }
     },
     {
@@ -371,7 +372,7 @@
       ],
       "right": "ok",
       "hint": "Which way does the arrow point?",
-      "not_yet": "Not quite yet. ⟨−3, −4⟩ points left and down. End minus start gives ⟨3, 4⟩.",
+      "not_yet": "Not quite yet. Negative 3, negative 4 points left and down. End minus start gives 3, 4.",
       "then": [
        {
         "op": "rise",
@@ -408,7 +409,7 @@
      "wait": 400
     },
     {
-     "say": "⟨3, 4⟩. End minus start."
+     "say": "3, 4. End minus start."
     }
    ]
   }

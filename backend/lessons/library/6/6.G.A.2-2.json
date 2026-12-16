@@ -126,7 +126,7 @@
     {
      "say": [
       {
-       "t": "Put in the lengths. 2 and a half is 5/2.",
+       "t": "Put in the lengths.",
        "do": [
         {
          "op": "sub",
@@ -135,6 +135,7 @@
         }
        ]
       },
+      "2 and a half is 5/2.",
       {
        "t": "Multiply 4 × 1/2 first: that's 2, a whole number.",
        "do": [
@@ -334,7 +335,7 @@
        }
       ],
       "hint": "4 × 1/2 first.",
-      "not_yet": "Not quite yet. Keep the 1/2. 4 × 1/2 = 2, and 5/2 × 2 = 5.",
+      "not_yet": "Not quite yet. Keep the 1/2. 4 times one half is 2. And 5 halves times 2 is 5.",
       "after": [
        {
         "t": "Make a whole number first!",

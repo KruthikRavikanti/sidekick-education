@@ -67,7 +67,7 @@
         }
        ]
       },
-      "The function f(x) = 1/(x − 2)."
+      "The function f of x equals 1 over x minus 2."
      ]
     },
     {
@@ -99,7 +99,7 @@
        }
       ],
       "right": "no",
-      "hint": "What is the bottom at x = 2?",
+      "hint": "What is the bottom at x equals 2?",
       "reply": {
        "yes": [
         "It can't.",
@@ -121,7 +121,7 @@
     {
      "say": [
       {
-       "t": "At x equals 2, the bottom is 2 minus 2, which is 0. You can't divide by 0.",
+       "t": "At x equals 2, the bottom is 2 minus 2, which is 0.",
        "do": [
         {
          "op": "line",
@@ -142,8 +142,9 @@
         }
        ]
       },
+      "You can't divide by 0.",
       {
-       "t": "So x equals 2 is a vertical asymptote. The graph hugs it on both sides.",
+       "t": "So x equals 2 is a vertical asymptote.",
        "do": [
         {
          "op": "graph",
@@ -154,8 +155,9 @@
         }
        ]
       },
+      "The graph hugs it on both sides.",
       {
-       "t": "Far away, 1 over a huge number is almost 0. So y equals 0 is an asymptote too.",
+       "t": "Far away, 1 over a huge number is almost 0.",
        "do": [
         {
          "op": "line",
@@ -175,7 +177,8 @@
          "when": 0.5
         }
        ]
-      }
+      },
+      "So y equals 0 is an asymptote too."
      ]
     },
     {
@@ -227,7 +230,7 @@
       ],
       "right": "ok",
       "hint": "A fraction is 0 when its top is 0.",
-      "not_yet": "Not quite yet. x = −3 makes the bottom 0: that's an asymptote. The top is 0 at x = 1.",
+      "not_yet": "Not quite yet. x equals negative 3 makes the bottom 0. That's an asymptote. The top is 0 at x equals 1.",
       "then": [
        {
         "op": "line",
@@ -235,7 +238,7 @@
         "text": "top: x − 1 = 0, so x = 1"
        }
       ],
-      "after": "x = 1!"
+      "after": "x equals 1!"
      }
     },
     {
@@ -321,7 +324,7 @@
     {
      "say": [
       "Now back to the problem.",
-      "What are the asymptotes of 1/(x − 2)?"
+      "What are the asymptotes of 1 over x minus 2?"
      ]
     },
     {
@@ -343,7 +346,7 @@
       ],
       "right": "ok",
       "hint": "Where is the bottom 0?",
-      "not_yet": "Not quite yet. The bottom x − 2 is 0 at x = 2. Far away, the graph gets close to y = 0.",
+      "not_yet": "Not quite yet. The bottom, x minus 2, is 0 at x equals 2. Far away, the graph gets close to y equals 0.",
       "then": [
        {
         "op": "line",
@@ -400,7 +403,7 @@
      "wait": 400
     },
     {
-     "say": "x = 2 and y = 0. Close, but never touching."
+     "say": "x equals 2 and y equals 0. Close, but never touching."
     }
    ]
   }

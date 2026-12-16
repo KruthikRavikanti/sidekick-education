@@ -124,7 +124,7 @@
     {
      "say": [
       {
-       "t": "Smallest is 2, biggest is 12. The middle value, the median, is 7.",
+       "t": "Smallest is 2, biggest is 12.",
        "do": [
         {
          "op": "sort",
@@ -137,16 +137,19 @@
         }
        ]
       },
+      "The middle value, the median, is 7.",
       {
-       "t": "The lower half is 2, 4 and 5. Its middle, Q1, is 4.",
+       "t": "The lower half is 2, 4 and 5.",
        "do": []
       },
+      "Its middle, Q1, is 4.",
       {
-       "t": "The upper half is 8, 10 and 12. Its middle, Q3, is 10.",
+       "t": "The upper half is 8, 10 and 12.",
        "do": []
       },
+      "Its middle, Q3, is 10.",
       {
-       "t": "The box goes from 4 to 10, with a line at 7. Whiskers reach to 2 and 12.",
+       "t": "The box goes from 4 to 10, with a line at 7.",
        "do": [
         {
          "op": "putaway",
@@ -174,7 +177,8 @@
          "when": 0.5
         }
        ]
-      }
+      },
+      "The whiskers reach out to 2 and 12."
      ]
     },
     {

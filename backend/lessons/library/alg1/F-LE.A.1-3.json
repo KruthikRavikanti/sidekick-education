@@ -70,7 +70,7 @@
         }
        ]
       },
-      "A town of 1,000 that grows 5% a year."
+      "A town of 1,000 that grows 5 percent a year."
      ]
     },
     {
@@ -83,7 +83,7 @@
    "kid": true,
    "steps": [
     {
-     "say": "If a town of 1,000 grows 5% a year, does it add the same 50 every year?"
+     "say": "If a town of 1,000 grows 5 percent a year, does it add the same 50 every year?"
     },
     {
      "turn": {
@@ -102,11 +102,11 @@
        }
       ],
       "right": "no",
-      "hint": "5% of a bigger town is bigger.",
+      "hint": "5 percent of a bigger town is bigger.",
       "reply": {
        "yes": [
         "Only the first year!",
-        "5% of a bigger town is more than 50, so each jump gets bigger."
+        "5 percent of a bigger town is more than 50, so each jump gets bigger."
        ],
        "no": "Right! The jumps grow."
       }
@@ -124,7 +124,18 @@
     {
      "say": [
       {
-       "t": "Year 1: 5% of 1,000 is 50, so 1,050. Both plans match.",
+       "t": "Year 1: 5 percent of 1,000 is 50, so 1,050.",
+       "do": [
+        {
+         "op": "step",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      "Both plans match.",
+      {
+       "t": "Year 2: 5 percent of 1,050 is 52.5, a bit more than 50.",
        "do": [
         {
          "op": "step",
@@ -134,17 +145,7 @@
        ]
       },
       {
-       "t": "Year 2: 5% of 1,050 is 52.5, a bit more than 50.",
-       "do": [
-        {
-         "op": "step",
-         "id": "p",
-         "when": 0.5
-        }
-       ]
-      },
-      {
-       "t": "Each jump is 5% of a bigger amount, so the jumps keep growing. That's exponential.",
+       "t": "Each jump is 5 percent of a bigger amount, so the jumps keep growing.",
        "do": [
         {
          "op": "to",
@@ -153,7 +154,8 @@
          "when": 0.5
         }
        ]
-      }
+      },
+      "That's exponential."
      ]
     },
     {
@@ -184,7 +186,7 @@
      ]
     },
     {
-     "say": "Your turn! A car loses 10% of its value each year. Linear or exponential?"
+     "say": "Your turn! A car loses 10 percent of its value each year. Linear or exponential?"
     },
     {
      "turn": {
@@ -205,7 +207,7 @@
       ],
       "right": "ok",
       "hint": "Is it the same dollar amount each year?",
-      "not_yet": "Not quite yet. It loses $2,000, then $1,800. Losing 10% a year means multiplying by 0.9: exponential.",
+      "not_yet": "Not quite yet. It loses $2,000, then $1,800. Losing 10 percent a year means multiplying by 0.9. That's exponential.",
       "then": [
        {
         "op": "line",
@@ -292,7 +294,7 @@
     {
      "say": [
       "Now back to the problem.",
-      "Is 5% growth each year linear or exponential?"
+      "Is 5 percent growth each year linear or exponential?"
      ]
     },
     {
@@ -314,7 +316,7 @@
       ],
       "right": "ok",
       "hint": "Does each jump stay 50?",
-      "not_yet": "Not quite yet. 5% of a growing town gets bigger each year. The same percent means multiply: exponential.",
+      "not_yet": "Not quite yet. 5 percent of a growing town gets bigger each year. The same percent means multiply: exponential.",
       "then": [
        {
         "op": "to",

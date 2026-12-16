@@ -140,7 +140,7 @@
     {
      "say": [
       {
-       "t": "4 cups of rice is 2 × 2. So water is 2 × 3 = 6.",
+       "t": "4 cups of rice is 2 × 2.",
        "do": [
         {
          "op": "fill",
@@ -151,8 +151,9 @@
         }
        ]
       },
+      "So water is 2 × 3 = 6.",
       {
-       "t": "6 cups of rice is 3 × 2. So water is 3 × 3 = 9.",
+       "t": "6 cups of rice is 3 × 2.",
        "do": [
         {
          "op": "fill",
@@ -163,6 +164,7 @@
         }
        ]
       },
+      "So water is 3 × 3 = 9.",
       "Every row is the first row times the same number."
      ]
     },
@@ -342,7 +344,7 @@
       ],
       "right": "ok",
       "hint": "4 cups of rice is double 2. Double the water too.",
-      "not_yet": "Not quite yet. 5 and 7 add 2 each time. Multiply instead: 2 × 3 = 6 and 3 × 3 = 9.",
+      "not_yet": "Not quite yet. 5 and 7 add 2 each time. Multiply instead: 2 times 3 is 6, and 3 times 3 is 9.",
       "then": [
        {
         "op": "fill",

@@ -150,7 +150,7 @@
        ]
       },
       {
-       "t": "Term 6 has 5 doublings. 2 to the 5th is 32, and 3 times 32 is 96.",
+       "t": "Term 6 has 5 doublings.",
        "do": [
         {
          "op": "term",
@@ -159,7 +159,8 @@
          "when": 0.5
         }
        ]
-      }
+      },
+      "2 to the 5th is 32, and 3 times 32 is 96."
      ]
     },
     {
@@ -222,7 +223,7 @@
         ]
        }
       ],
-      "after": "a(n) = 2 × a(n − 1)!"
+      "after": "Each term is 2 times the one before!"
      }
     },
     {

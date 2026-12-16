@@ -122,7 +122,7 @@
     {
      "say": [
       {
-       "t": "30 dollars plus 5 dollars per GB: 30 plus 5g. At most 60: less than or equal.",
+       "t": "30 dollars plus 5 dollars per GB: 30 plus 5g.",
        "do": [
         {
          "op": "putaway",
@@ -139,6 +139,7 @@
         }
        ]
       },
+      "At most 60: less than or equal.",
       {
        "t": "Take 30 from both sides: 5g is at most 30.",
        "do": [
@@ -244,7 +245,7 @@
        }
       ],
       "hint": "Take away the fee first.",
-      "not_yet": "Not quite yet. Take away the 4 dollar fee: 64 − 4 = 60. Then 60 ÷ 12 = 5 tickets.",
+      "not_yet": "Not quite yet. Take away the 4 dollar fee: 64 minus 4 is 60. Then 60 divided by 12 is 5 tickets.",
       "after": "5 tickets!"
      }
     },
@@ -279,7 +280,7 @@
       "who": "l",
       "s": [
        "Hey! Here's a trick you can keep.",
-       "Turn the words into math: per means times, plus means add. At most means less than or equal to; at least means greater than or equal to!"
+       "Turn the words into math: per means times, plus means add. At most means less than or equal to. At least means greater than or equal to!"
       ]
      }
     },
@@ -347,7 +348,7 @@
       ],
       "right": "ok",
       "hint": "At most 60 means 60 or less.",
-      "not_yet": "Not quite yet. ≥ would mean at least 60. At most means less than or equal: ≤.",
+      "not_yet": "Not quite yet. Greater than or equal would mean at least 60. At most means less than or equal to.",
       "then": [
        {
         "op": "putaway",

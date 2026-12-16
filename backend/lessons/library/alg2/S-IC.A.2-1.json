@@ -139,7 +139,7 @@
         }
        ]
       },
-      "A fair coin does that 1 time in 32: about 3%.",
+      "A fair coin does that 1 time in 32. That's about 3 percent.",
       "Unusual, but not rare enough to prove anything from one run. Flip it more."
      ]
     },
@@ -191,8 +191,8 @@
        }
       ],
       "right": "yes",
-      "hint": "Is 96% heads likely for a fair coin?",
-      "not_yet": "Not quite yet. 48 of 50 is 96% heads. A fair coin almost never does that over so many flips.",
+      "hint": "Is 96 percent heads likely for a fair coin?",
+      "not_yet": "Not quite yet. 48 of 50 is 96 percent heads. A fair coin almost never does that over so many flips.",
       "then": [
        {
         "op": "line",
@@ -305,7 +305,7 @@
       ],
       "right": "ok",
       "hint": "How often does a fair coin do it?",
-      "not_yet": "Not quite yet. It happens about 3% of the time with a fair coin. More flips are needed.",
+      "not_yet": "Not quite yet. A fair coin does it about 3 percent of the time. More flips are needed.",
       "then": [
        {
         "op": "all",

@@ -105,7 +105,7 @@
    "kid": true,
    "steps": [
     {
-     "say": "Does [2 0; 0 3] stretch the square 2 across and 3 up?"
+     "say": "Does this matrix stretch the square 2 across and 3 up?"
     },
     {
      "turn": {
@@ -175,7 +175,7 @@
        ]
       },
       {
-       "t": "The determinant is 2 × 3 − 0 × 0 = 6.",
+       "t": "The determinant is 2 times 3, minus 0 times 0.",
        "do": [
         {
          "op": "putaway",
@@ -204,6 +204,7 @@
         }
        ]
       },
+      "That's 6.",
       "So every area grows 6 times. The square's image has area 6."
      ]
     },
@@ -405,7 +406,7 @@
        }
       ],
       "hint": "2 across times 3 up.",
-      "not_yet": "Not quite yet. 5 adds the stretches. Area multiplies: 2 × 3 = 6.",
+      "not_yet": "Not quite yet. 5 adds the stretches. Area multiplies: 2 times 3 is 6.",
       "after": [
        {
         "t": "The determinant is how much area grows!",

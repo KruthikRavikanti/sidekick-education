@@ -26,7 +26,7 @@
   "200 ÷ 100 = 2",
   "2 − 5 = −3"
  ],
- "trick": "Net gain is what you win minus what you paid. A win nets the prize minus the cost; a loss nets minus the cost. Weigh those by their chances.",
+ "trick": "Net gain is what you win minus what you paid. A win nets the prize minus the cost. A loss just costs you. Weigh those by their chances.",
  "end": "Count what you pay, too!",
  "parts": [
   {
@@ -108,7 +108,7 @@
       "reply": {
        "yes": [
         "You paid $2.",
-        "You paid $2 to play, so a win nets 10 − 2 = 8."
+        "You paid $2 to play, so a win nets 10 minus 2, which is 8."
        ],
        "no": "Right! You paid $2."
       }
@@ -126,7 +126,7 @@
     {
      "say": [
       {
-       "t": "A win nets 10 − 2 = $8. A loss nets −$2.",
+       "t": "A win nets 10 minus 2, which is 8 dollars.",
        "do": [
         {
          "op": "putaway",
@@ -153,6 +153,7 @@
         }
        ]
       },
+      "A loss nets minus 2 dollars.",
       {
        "t": "Weigh each by its chance.",
        "do": [
@@ -226,8 +227,8 @@
        }
       ],
       "hint": "Expected winnings, minus the cost.",
-      "not_yet": "Not quite yet. $2 forgets the $5 ticket. 2 − 5 = −3.",
-      "after": "−$3!"
+      "not_yet": "Not quite yet. $2 forgets the $5 ticket. 2 minus 5 is negative 3.",
+      "after": "Minus 3 dollars!"
      }
     },
     {
@@ -261,7 +262,7 @@
       "who": "l",
       "s": [
        "Hey! Here's a trick you can keep.",
-       "Net gain is what you win minus what you paid. A win nets the prize minus the cost; a loss nets minus the cost. Weigh those by their chances!"
+       "Net gain is what you win minus what you paid. A win nets the prize minus the cost. A loss just costs you. Weigh those by their chances!"
       ]
      }
     },
@@ -352,7 +353,7 @@
        }
       ],
       "hint": "Don't forget the $2 cost.",
-      "not_yet": "Not quite yet. $1 ignores the cost to play. 1 − 2 = −1.",
+      "not_yet": "Not quite yet. $1 ignores the cost to play. 1 minus 2 is negative 1.",
       "after": [
        {
         "t": "Count what you pay, too!",
@@ -375,7 +376,7 @@
      "wait": 400
     },
     {
-     "say": "−$1 a play."
+     "say": "Minus 1 dollar a play."
     }
    ]
   }

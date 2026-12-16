@@ -22,7 +22,7 @@
   "1 × 1 = 1",
   "2 + 3 = 5"
  ],
- "trick": "The identity matrix I acts like the number 1: AI = A. It has 1s down the diagonal and 0s everywhere else. The zero matrix acts like 0: A + 0 = A.",
+ "trick": "The identity matrix acts like the number 1: A times I is A. It has 1s down the diagonal and 0s everywhere else. The zero matrix acts like 0: A + 0 = A.",
  "end": "1s on the diagonal, 0s elsewhere!",
  "parts": [
   {
@@ -121,7 +121,7 @@
     {
      "say": [
       {
-       "t": "Try I = [1 0; 0 1] with A = [2 3; 1 4].",
+       "t": "Try the identity matrix I with A.",
        "do": [
         {
          "op": "putaway",
@@ -156,8 +156,9 @@
         }
        ]
       },
+      "I has 1s down the diagonal and 0s everywhere else.",
       {
-       "t": "Each 0 wipes out one entry; each 1 keeps one.",
+       "t": "Each 0 wipes out a number, and each 1 keeps one.",
        "do": [
         {
          "op": "cell",
@@ -169,7 +170,7 @@
        ]
       },
       {
-       "t": "So AI = A. Nothing changes.",
+       "t": "So A times I is just A.",
        "do": [
         {
          "op": "all",
@@ -177,7 +178,8 @@
          "when": 0.5
         }
        ]
-      }
+      },
+      "Nothing changes."
      ]
     },
     {
@@ -229,7 +231,7 @@
       ],
       "right": "ok",
       "hint": "The identity acts like the number 1.",
-      "not_yet": "Not quite yet. The identity keeps A as it is, so A × I = A.",
+      "not_yet": "Not quite yet. The identity keeps A as it is, so A times I is A.",
       "then": [
        {
         "op": "line",
@@ -271,7 +273,7 @@
       "who": "l",
       "s": [
        "Hey! Here's a trick you can keep.",
-       "The identity matrix I acts like the number 1: AI = A. It has 1s down the diagonal and 0s everywhere else. The zero matrix acts like 0: A + 0 = A!"
+       "The identity matrix acts like the number 1: A times I is A. It has 1s down the diagonal and 0s everywhere else. And the zero matrix acts like 0: A plus zero is A!"
       ]
      }
     },
@@ -338,7 +340,7 @@
       ],
       "right": "ok",
       "hint": "1s down the diagonal only.",
-      "not_yet": "Not quite yet. All 1s would mix entries. The identity is [1 0; 0 1].",
+      "not_yet": "Not quite yet. All 1s would mix entries. The identity has 1, 0 on top and 0, 1 below.",
       "then": [
        {
         "op": "putaway",
@@ -384,7 +386,7 @@
      "wait": 400
     },
     {
-     "say": "[1 0; 0 1]."
+     "say": "1, 0 on top. 0, 1 below."
     }
    ]
   }

@@ -144,7 +144,7 @@
        ]
       },
       {
-       "t": "27 times 4 is 108, and 108 divided by 3 is 36. So 36 pi.",
+       "t": "27 times 4 is 108, and 108 divided by 3 is 36.",
        "do": [
         {
          "op": "answer",
@@ -152,7 +152,8 @@
          "when": 0.6
         }
        ]
-      }
+      },
+      "So 36 pi."
      ]
     },
     {
@@ -210,7 +211,7 @@
        }
       ],
       "hint": "Cube the 6 first.",
-      "not_yet": "Not quite yet. 48 squares the 6. Cube it: 6 × 6 × 6 = 216, then 216 × 4 ÷ 3 = 288.",
+      "not_yet": "Not quite yet. 48 squares the 6. Cube it: 6 times 6 times 6 is 216. Then 216 times 4, divided by 3, is 288.",
       "after": "288 pi!"
      }
     },
@@ -314,7 +315,7 @@
       ],
       "right": "ok",
       "hint": "Cube the radius: 3 × 3 × 3.",
-      "not_yet": "Not quite yet. 12π squares the 3. Cube it: 3 × 3 × 3 = 27, and 27 × 4 ÷ 3 = 36.",
+      "not_yet": "Not quite yet. 12π squares the 3. Cube it: 3 times 3 times 3 is 27. Then 27 times 4, divided by 3, is 36.",
       "then": [
        {
         "op": "plug",

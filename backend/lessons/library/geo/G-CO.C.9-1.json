@@ -158,7 +158,7 @@
        ]
       },
       {
-       "t": "Angle 2 and angle 3 also sit on a straight line. They add to 180 too.",
+       "t": "Angle 2 and angle 3 also sit on a straight line.",
        "do": [
         {
          "op": "next",
@@ -167,8 +167,9 @@
         }
        ]
       },
+      "They add to 180 too.",
       {
-       "t": "So angle 1 and angle 3 are both 180 minus angle 2. They're equal.",
+       "t": "So angle 1 and angle 3 are both 180 minus angle 2.",
        "do": [
         {
          "op": "next",
@@ -176,7 +177,8 @@
          "when": 0.5
         }
        ]
-      }
+      },
+      "They're equal."
      ]
     },
     {
@@ -260,8 +262,8 @@
         "right": "20"
        }
       ],
-      "hint": "Set them equal: 3x + 10 = 70.",
-      "not_yet": "Not quite yet. 60 is 3x. Divide by 3: x = 20.",
+      "hint": "Set them equal: 3x plus 10 equals 70.",
+      "not_yet": "Not quite yet. Take away 10: 3x is 60. Divide by 3: x is 20.",
       "after": "20!"
      }
     },
@@ -296,7 +298,7 @@
       "who": "l",
       "s": [
        "Hey! Here's a trick you can keep.",
-       "Don't use the thing you're proving as a reason. Show each vertical angle makes a straight line with the same neighbor, so both equal 180° minus that neighbor!"
+       "Don't use the thing you're proving as a reason. Show each one makes a straight line with the same neighbor. Then both equal 180 minus that neighbor!"
       ]
      }
     },
@@ -362,7 +364,7 @@
       ],
       "right": "ok",
       "hint": "Which reason doesn't assume the answer?",
-      "not_yet": "Not quite yet. They're vertical is the thing we're proving. Both being 180° − ∠2 proves it.",
+      "not_yet": "Not quite yet. They're vertical is the thing we're proving. Both being 180 minus angle 2 proves it.",
       "then": [
        {
         "op": "putaway",
@@ -414,7 +416,7 @@
      "wait": 400
     },
     {
-     "say": "Both are 180° minus the same angle."
+     "say": "Both are 180 minus the same angle."
     }
    ]
   }

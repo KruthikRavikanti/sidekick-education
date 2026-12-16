@@ -214,8 +214,8 @@
         ]
        }
       ],
-      "hint": "a(2) is 6. Keep going to a(4).",
-      "not_yet": "Not quite yet. 162 goes one term too far. a(2) is 6, a(3) is 18, and a(4) is 54.",
+      "hint": "a of 2 is 6. Keep going to a of 4.",
+      "not_yet": "Not quite yet. 162 goes one term too far. a of 2 is 6, a of 3 is 18, and a of 4 is 54.",
       "after": "54!"
      }
     },
@@ -296,7 +296,7 @@
     {
      "say": [
       "Now back to the problem.",
-      "What is f(5)?"
+      "What is f of 5?"
      ]
     },
     {
@@ -318,8 +318,8 @@
         "text": "f(3) = 2,  f(4) = 3,  f(5) = 5"
        }
       ],
-      "hint": "Write f(3), then f(4), then f(5).",
-      "not_yet": "Not quite yet. 8 is f(6), one term too far. f(5) = 3 + 2 = 5.",
+      "hint": "Write f of 3, then f of 4, then f of 5.",
+      "not_yet": "Not quite yet. 8 is f of 6, one term too far. f of 5 is 3 plus 2, which is 5.",
       "after": [
        {
         "t": "Count the terms as you go!",

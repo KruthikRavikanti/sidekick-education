@@ -21,7 +21,7 @@
   "50 > 48",
   "19 < 20"
  ],
- "trick": "At least means that number or more: ≥. At most means that number or less: ≤. More than and less than leave the number out: > and <.",
+ "trick": "At least means that number or more. At most means that number or less. More than and less than leave the number out: > and <.",
  "end": "Does the number itself count?",
  "parts": [
   {
@@ -191,7 +191,7 @@
        ]
       },
       {
-       "t": "So at least 48 is h ≥ 48.",
+       "t": "So at least 48 means h is 48 or more.",
        "do": [
         {
          "op": "putaway",
@@ -303,7 +303,7 @@
       "who": "l",
       "s": [
        "Hey! Here's a trick you can keep.",
-       "At least means that number or more: ≥. At most means that number or less: ≤. More than and less than leave the number out: > and <!"
+       "At least means that number or more. At most means that number or less. More than and less than leave the number out: > and <!"
       ]
      }
     },
@@ -370,7 +370,7 @@
       ],
       "right": "ok",
       "hint": "Does 48 itself count?",
-      "not_yet": "Not quite yet. h > 48 would leave out someone exactly 48. At least includes 48: h ≥ 48.",
+      "not_yet": "Not quite yet. h > 48 would leave out someone exactly 48. At least includes 48 itself: h is 48 or more.",
       "then": [
        {
         "op": "line",

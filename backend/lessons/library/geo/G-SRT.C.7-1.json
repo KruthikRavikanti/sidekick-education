@@ -23,7 +23,7 @@
   "5 ÷ 10 = 0.5",
   "90 + 25 = 115"
  ],
- "trick": "The two small angles of a right triangle add to 90°. The side opposite one is adjacent to the other, so sin x = cos (90° − x).",
+ "trick": "The two small angles of a right triangle add to 90 degrees. The side opposite one is adjacent to the other, so sin x = cos (90° − x).",
  "end": "The two angles share 90!",
  "parts": [
   {
@@ -83,7 +83,7 @@
    "kid": true,
    "steps": [
     {
-     "say": "Is sin x equal to cos x for every angle?"
+     "say": "Is the sine of an angle always equal to its cosine?"
     },
     {
      "turn": {
@@ -102,11 +102,11 @@
        }
       ],
       "right": "no",
-      "hint": "Try sin 30° and cos 30°.",
+      "hint": "Try sine 30 and cosine 30.",
       "reply": {
        "yes": [
         "Not for every angle.",
-        "sin 30° is 0.5, but cos 30° is bigger."
+        "Sine 30 is 0.5, but cosine 30 is bigger."
        ],
        "no": "Right! Let's see when they match."
       }
@@ -124,7 +124,7 @@
     {
      "say": [
       {
-       "t": "sin 30 degrees is opposite over hypotenuse: 5 over 10.",
+       "t": "Sine of 30 degrees is opposite over hypotenuse: 5 over 10.",
        "do": [
         {
          "op": "ratio",
@@ -136,7 +136,7 @@
       },
       "The other small angle is 60 degrees, since the two add to 90.",
       {
-       "t": "From 60 degrees, that same side is adjacent. So cos 60 degrees is 5 over 10 too.",
+       "t": "From 60 degrees, that same side is adjacent.",
        "do": [
         {
          "op": "set",
@@ -152,8 +152,9 @@
         }
        ]
       },
+      "So cosine of 60 degrees is 5 over 10 too.",
       {
-       "t": "So sin 30° = cos 60°: sin x = cos (90° − x).",
+       "t": "So sine 30 equals cosine 60.",
        "do": [
         {
          "op": "putaway",
@@ -171,7 +172,8 @@
          "size": "big"
         }
        ]
-      }
+      },
+      "The sine of an angle is the cosine of 90 minus it."
      ]
     },
     {
@@ -224,8 +226,8 @@
        }
       ],
       "hint": "The two angles add to 90.",
-      "not_yet": "Not quite yet. 25 makes sin x = cos x. Use 90 − 25 = 65.",
-      "after": "65°!"
+      "not_yet": "Not quite yet. 25 would make the sine equal its own cosine. Use 90 minus 25, which is 65.",
+      "after": "65 degrees!"
      }
     },
     {
@@ -259,7 +261,7 @@
       "who": "l",
       "s": [
        "Hey! Here's a trick you can keep.",
-       "The two small angles of a right triangle add to 90°. The side opposite one is adjacent to the other, so sin x = cos (90° − x)!"
+       "The two small angles of a right triangle add to 90 degrees. The side opposite one is adjacent to the other. So the sine of one is the cosine of the other!"
       ]
      }
     },
@@ -306,7 +308,7 @@
     {
      "say": [
       "Now back to the problem.",
-      "sin 30° = cos of what angle?"
+      "Sine 30 equals the cosine of what angle?"
      ]
     },
     {
@@ -338,7 +340,7 @@
        }
       ],
       "hint": "The two angles add to 90.",
-      "not_yet": "Not quite yet. cos 30° isn't sin 30°. Use 90 − 30 = 60.",
+      "not_yet": "Not quite yet. Cosine 30 isn't sine 30. Use 90 minus 30, which is 60.",
       "after": [
        {
         "t": "The two angles share 90!",
@@ -361,7 +363,7 @@
      "wait": 400
     },
     {
-     "say": "60°. The two angles share 90."
+     "say": "60 degrees. The two angles share 90."
     }
    ]
   }

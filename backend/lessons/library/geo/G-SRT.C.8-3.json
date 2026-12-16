@@ -142,7 +142,7 @@
       },
       "The height is opposite the angle. The 50 feet is adjacent. That's tangent.",
       {
-       "t": "tan 45° is 1, so the height is 50 times 1: 50 feet.",
+       "t": "Tangent of 45 degrees is 1, so the height is 50 times 1: 50 feet.",
        "do": [
         {
          "op": "label",
@@ -206,7 +206,7 @@
       ],
       "right": "ok",
       "hint": "Height is opposite. The ladder is the hypotenuse.",
-      "not_yet": "Not quite yet. 10 feet uses the side next to the angle. Opposite over hypotenuse: 20 × 0.866 ≈ 17.3.",
+      "not_yet": "Not quite yet. 10 feet uses the side next to the angle. Opposite over hypotenuse is sine. 20 times 0.866 is about 17.3.",
       "then": [
        {
         "op": "lengths",
@@ -334,8 +334,8 @@
         "ht": "50 ft"
        }
       ],
-      "hint": "tan 45° is 1.",
-      "not_yet": "Not quite yet. 100 doubles it. tan 45° = 1, so 50 × 1 = 50.",
+      "hint": "Tangent of 45 degrees is 1.",
+      "not_yet": "Not quite yet. 100 doubles it. Tangent of 45 degrees is 1, so 50 times 1 is 50.",
       "after": [
        {
         "t": "The angle sits where you stand!",

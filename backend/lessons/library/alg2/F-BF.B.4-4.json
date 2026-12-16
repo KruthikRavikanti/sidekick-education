@@ -21,7 +21,7 @@
   "−2 × −2 = 4",
   "0 + 0 = 0"
  ],
- "trick": "x² sends 2 and −2 both to 4, so no inverse knows which to return. Keep one side, like x ≥ 0, and the inverse is √x.",
+ "trick": "Squaring sends 2 and negative 2 both to 4. So an inverse wouldn't know which to give back. Keep one side, like x ≥ 0, and the inverse is √x.",
  "end": "Keep one side of the U!",
  "parts": [
   {
@@ -48,7 +48,7 @@
     {
      "say": [
       {
-       "t": "Here's y = x².",
+       "t": "Here's a graph.",
        "do": [
         {
          "op": "slip",
@@ -72,7 +72,7 @@
         }
        ]
       },
-      "The graph of y = x²."
+      "The graph of y equals x squared."
      ]
     },
     {
@@ -126,7 +126,7 @@
     {
      "say": [
       {
-       "t": "x² sends 2 to 4, and −2 to 4 as well.",
+       "t": "Squaring sends 2 to 4, and negative 2 to 4 as well.",
        "do": [
         {
          "op": "point",
@@ -149,7 +149,7 @@
        ]
       },
       {
-       "t": "Keep only x ≥ 0: the right half of the U.",
+       "t": "Keep only x of 0 or more: the right half of the U.",
        "do": [
         {
          "op": "putaway",
@@ -198,7 +198,7 @@
      "do": []
     },
     {
-     "say": "Your turn! With x ≥ 0, what is the inverse of x²?"
+     "say": "Your turn! Keeping x at 0 or more, what undoes x squared?"
     },
     {
      "turn": {
@@ -219,7 +219,7 @@
       ],
       "right": "ok",
       "hint": "Only the positive side is left.",
-      "not_yet": "Not quite yet. ±√x gives two answers. With x ≥ 0, the inverse is √x.",
+      "not_yet": "Not quite yet. Plus or minus root x gives two answers. With x at 0 or more, the inverse is root x.",
       "then": [
        {
         "op": "graph",
@@ -236,7 +236,7 @@
         "dashed": true
        }
       ],
-      "after": "√x!"
+      "after": "Root x!"
      }
     },
     {
@@ -270,7 +270,7 @@
       "who": "l",
       "s": [
        "Hey! Here's a trick you can keep.",
-       "x² sends 2 and −2 both to 4, so no inverse knows which to return. Keep one side, like x ≥ 0, and the inverse is √x!"
+       "Squaring sends 2 and negative 2 both to 4. So an inverse wouldn't know which to give back. Keep one side, like x at 0 or more, and the inverse is root x!"
       ]
      }
     },
@@ -343,7 +343,7 @@
       ],
       "right": "ok",
       "hint": "Keep one side of the U.",
-      "not_yet": "Not quite yet. Without one, 4 comes from 2 and −2. Keep x ≥ 0.",
+      "not_yet": "Not quite yet. Without one, 4 comes from both 2 and negative 2. Keep x at 0 or more.",
       "then": [
        {
         "op": "putaway",
@@ -388,7 +388,7 @@
      "wait": 400
     },
     {
-     "say": "x ≥ 0. Keep one side of the U."
+     "say": "x at 0 or more. Keep one side of the U."
     }
    ]
   }

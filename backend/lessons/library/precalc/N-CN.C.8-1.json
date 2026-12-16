@@ -20,7 +20,7 @@
   "2 × 2 = 4",
   "3 × 3 = 9"
  ],
- "trick": "x² + 4 has no real factors, but (2i)² = −4. So x² + 4 = x² − (2i)², a difference of squares.",
+ "trick": "x squared plus 4 has no real factors, but 2i squared is negative 4. So x² + 4 = x² − (2i)², a difference of squares.",
  "end": "A plus becomes a minus with i!",
  "parts": [
   {
@@ -47,7 +47,7 @@
     {
      "say": [
       {
-       "t": "Here's y = x² + 4.",
+       "t": "Here's a graph.",
        "do": [
         {
          "op": "slip",
@@ -64,7 +64,7 @@
         }
        ]
       },
-      "The graph of y = x² + 4."
+      "The graph of y equals x squared plus 4."
      ]
     },
     {
@@ -77,7 +77,7 @@
    "kid": true,
    "steps": [
     {
-     "say": "Does (x + 2)(x − 2) equal x² + 4?"
+     "say": "Does x plus 2, times x minus 2, equal x squared plus 4?"
     },
     {
      "turn": {
@@ -96,13 +96,13 @@
        }
       ],
       "right": "no",
-      "hint": "Multiply it out: the middle cancels, then 2 × −2.",
+      "hint": "Multiply it out. The middle cancels, and 2 times negative 2 is negative 4.",
       "reply": {
        "yes": [
-        "It gives x² − 4.",
-        "(x + 2)(x − 2) multiplies to x² − 4, not x² + 4."
+        "It gives x squared minus 4.",
+        "Multiplied out, it's x squared minus 4, not plus 4."
        ],
-       "no": "Right! That's x² − 4."
+       "no": "Right! That's x squared minus 4."
       }
      }
     },
@@ -119,7 +119,7 @@
      "say": [
       "The graph never touches the x-axis, so there are no real factors.",
       {
-       "t": "But 2i squared is −4.",
+       "t": "But 2i squared is negative 4.",
        "do": [
         {
          "op": "putaway",
@@ -138,7 +138,7 @@
        ]
       },
       {
-       "t": "So x² + 4 is x² − (2i)², which factors as (x + 2i)(x − 2i).",
+       "t": "So x squared plus 4 is x squared minus 2i squared.",
        "do": [
         {
          "op": "line",
@@ -153,7 +153,8 @@
          "when": 0.5
         }
        ]
-      }
+      },
+      "That factors as x plus 2i, times x minus 2i."
      ]
     },
     {
@@ -184,7 +185,7 @@
      ]
     },
     {
-     "say": "Your turn! Factor x² + 9."
+     "say": "Your turn! Factor x squared plus 9."
     },
     {
      "turn": {
@@ -204,8 +205,8 @@
        }
       ],
       "right": "ok",
-      "hint": "(3i)² = −9.",
-      "not_yet": "Not quite yet. (x + 3)(x − 3) is x² − 9. Use 3i: (x + 3i)(x − 3i).",
+      "hint": "3i squared is negative 9.",
+      "not_yet": "Not quite yet. x plus 3, times x minus 3, is x squared minus 9. Use 3i: x plus 3i, times x minus 3i.",
       "then": [
        {
         "op": "line",
@@ -213,7 +214,7 @@
         "text": "= (x + 3i)(x − 3i)"
        }
       ],
-      "after": "(x + 3i)(x − 3i)!"
+      "after": "x plus 3i, times x minus 3i!"
      }
     },
     {
@@ -247,7 +248,7 @@
       "who": "l",
       "s": [
        "Hey! Here's a trick you can keep.",
-       "x² + 4 has no real factors, but (2i)² = −4. So x² + 4 = x² − (2i)², a difference of squares!"
+       "x squared plus 4 has no real factors, but 2i squared is negative 4. So it's x squared minus 2i squared: a difference of squares!"
       ]
      }
     },
@@ -291,7 +292,7 @@
     {
      "say": [
       "Now back to the problem.",
-      "How does x² + 4 factor?"
+      "How does x squared plus 4 factor?"
      ]
     },
     {
@@ -313,7 +314,7 @@
       ],
       "right": "ok",
       "hint": "Try 2i.",
-      "not_yet": "Not quite yet. With complex numbers it does factor: (x + 2i)(x − 2i).",
+      "not_yet": "Not quite yet. With complex numbers it does factor: x plus 2i, times x minus 2i.",
       "then": [
        {
         "op": "putaway",
@@ -354,7 +355,7 @@
      "wait": 400
     },
     {
-     "say": "(x + 2i)(x − 2i)."
+     "say": "x plus 2i, times x minus 2i."
     }
    ]
   }

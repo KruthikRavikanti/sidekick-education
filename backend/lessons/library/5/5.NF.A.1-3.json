@@ -128,7 +128,7 @@
     {
      "say": [
       {
-       "t": "Same size first: 3 1/4 is 3 3/12, and 1 2/3 is 1 8/12.",
+       "t": "Same size pieces first.",
        "do": [
         {
          "op": "putaway",
@@ -147,8 +147,10 @@
         }
        ]
       },
+      "3 and one fourth is 3 and 3 twelfths.",
+      "1 and two thirds is 1 and 8 twelfths.",
       {
-       "t": "Only 3 twelfths, and we need to take 8. Break a whole: 2 15/12.",
+       "t": "Only 3 twelfths, and we need to take 8.",
        "do": [
         {
          "op": "putaway",
@@ -176,8 +178,9 @@
         }
        ]
       },
+      "Break a whole: 2 15/12.",
       {
-       "t": "Take away 1 8/12. That leaves 1 7/12.",
+       "t": "Take away 1 8/12.",
        "do": [
         {
          "op": "putaway",
@@ -191,6 +194,7 @@
         }
        ]
       },
+      "That leaves 1 7/12.",
       "A whole is always all its pieces."
      ]
     },
@@ -222,7 +226,7 @@
      ]
     },
     {
-     "say": "Your turn! 1/2 is 3/6 and 2/3 is 4/6. What is 2 1/2 plus 1 2/3?"
+     "say": "Your turn! One half is 3 sixths, and two thirds is 4 sixths. What is 2 1/2 plus 1 2/3?"
     },
     {
      "turn": {
@@ -243,7 +247,7 @@
       ],
       "right": "ok",
       "hint": "7/6 is more than 1 whole.",
-      "not_yet": "Not quite yet. 3/6 + 4/6 = 7/6, which is 1 1/6. Add it to 3 wholes: 4 1/6.",
+      "not_yet": "Not quite yet. 3 sixths plus 4 sixths is 7 sixths. That's 1 and one sixth. Add it to 3 wholes: 4 1/6.",
       "then": [
        {
         "op": "putaway",
@@ -363,7 +367,7 @@
       ],
       "right": "ok",
       "hint": "A whole is 12 twelfths.",
-      "not_yet": "Not quite yet. 1 5/12 trades the whole for 10. Use 12: 15/12 − 8/12 = 7/12, so 1 7/12.",
+      "not_yet": "Not quite yet. 1 5/12 trades the whole for 10. Use twelfths: 15 twelfths minus 8 twelfths is 7 twelfths. So it's 1 and 7 twelfths.",
       "then": [
        {
         "op": "take",

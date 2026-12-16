@@ -23,8 +23,8 @@
   "1 − 3 + 1 = −1",
   "−8 + 4 + 5 = 1"
  ],
- "trick": "Dividing by x − a leaves the same remainder as p(a). Use the number that makes x − a zero: for x − 2, that's 2, not −2.",
- "end": "Plug in the number that makes x − a zero!",
+ "trick": "Dividing by x minus a leaves the same remainder as p of a. Use the number that makes x − a zero: for x − 2, that's 2, not −2.",
+ "end": "Plug in the number that makes the divisor zero!",
  "parts": [
   {
    "name": "Your page",
@@ -69,7 +69,7 @@
         }
        ]
       },
-      "A polynomial to divide by x − 2."
+      "A polynomial to divide by x minus 2."
      ]
     },
     {
@@ -101,11 +101,11 @@
        }
       ],
       "right": "no",
-      "hint": "What makes x − 2 equal zero?",
+      "hint": "What makes x minus 2 equal zero?",
       "reply": {
        "yes": [
         "Use 2.",
-        "x − 2 is zero when x is 2, so plug in 2."
+        "x minus 2 is zero when x is 2, so plug in 2."
        ],
        "no": "Right! Plug in 2."
       }
@@ -123,7 +123,7 @@
     {
      "say": [
       {
-       "t": "Divide the long way. The remainder comes out to 9.",
+       "t": "Divide the long way.",
        "do": [
         {
          "op": "putaway",
@@ -157,8 +157,9 @@
         }
        ]
       },
+      "The remainder comes out to 9.",
       {
-       "t": "Now the shortcut: put 2 into p. 8 minus 4 plus 5 is 9.",
+       "t": "Now the shortcut: put 2 into p.",
        "do": [
         {
          "op": "putaway",
@@ -177,7 +178,8 @@
         }
        ]
       },
-      "Same answer. The remainder is p(2)."
+      "8 minus 4 plus 5 is 9.",
+      "Same answer. The remainder is p of 2."
      ]
     },
     {
@@ -209,7 +211,7 @@
      ]
     },
     {
-     "say": "Your turn! What is the remainder when x² + 3x + 1 is divided by x + 1?"
+     "say": "Your turn! Divide x squared plus 3x plus 1 by x plus 1. What's the remainder?"
     },
     {
      "turn": {
@@ -230,9 +232,9 @@
         "text": "p(−1) = 1 − 3 + 1 = −1"
        }
       ],
-      "hint": "x + 1 is zero when x is −1.",
-      "not_yet": "Not quite yet. 5 plugs in 1. x + 1 is zero at −1: 1 − 3 + 1 = −1.",
-      "after": "−1!"
+      "hint": "x plus 1 is zero when x is negative 1.",
+      "not_yet": "Not quite yet. 5 plugs in 1. x plus 1 is zero at negative 1. Plug it in: 1 minus 3 plus 1 is negative 1.",
+      "after": "Negative 1!"
      }
     },
     {
@@ -266,7 +268,7 @@
       "who": "l",
       "s": [
        "Hey! Here's a trick you can keep.",
-       "Dividing by x − a leaves the same remainder as p(a). Use the number that makes x − a zero: for x − 2, that's 2, not −2!"
+       "Dividing by x minus a leaves the same remainder as p of a. Use the number that makes it zero. For x minus 2, that's 2, not negative 2!"
       ]
      }
     },
@@ -344,10 +346,10 @@
        }
       ],
       "hint": "Plug in 2.",
-      "not_yet": "Not quite yet. 1 comes from plugging in −2. For x − 2, use 2: 8 − 4 + 5 = 9.",
+      "not_yet": "Not quite yet. 1 comes from plugging in negative 2. For x minus 2, use 2: 8 minus 4 plus 5 is 9.",
       "after": [
        {
-        "t": "Plug in the number that makes x − a zero!",
+        "t": "Plug in the number that makes the divisor zero!",
         "do": [
          {
           "op": "slip",
@@ -367,7 +369,7 @@
      "wait": 400
     },
     {
-     "say": "9. Plug in the number that makes x − 2 zero."
+     "say": "9. Plug in the number that makes x minus 2 zero."
     }
    ]
   }

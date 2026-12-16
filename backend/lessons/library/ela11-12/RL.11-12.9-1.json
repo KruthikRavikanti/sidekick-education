@@ -127,7 +127,7 @@
        "do": []
       },
       {
-       "t": "Emerson tells us directly: Trust thyself. It's advice, in an essay.",
+       "t": "Emerson tells us directly: Trust thyself.",
        "do": [
         {
          "op": "highlight",
@@ -139,8 +139,9 @@
         }
        ]
       },
+      "It's advice, in an essay.",
       {
-       "t": "Thoreau shows it: he went to the woods to live deliberately. It's his own experiment.",
+       "t": "Thoreau shows it: he went to the woods to live deliberately.",
        "do": [
         {
          "op": "highlight",
@@ -151,7 +152,8 @@
          "when": 0.5
         }
        ]
-      }
+      },
+      "It's his own experiment."
      ]
     },
     {
@@ -232,7 +234,7 @@
       "who": "l",
       "s": [
        "Hey! Here's a trick you can keep.",
-       "Find the shared theme. Then compare how each writer treats it: the form they use, and what they ask of the reader!"
+       "Find the shared theme. Then compare how each writer treats it. Look at the form they use, and what they ask of the reader!"
       ]
      }
     },
@@ -304,7 +306,7 @@
       ],
       "right": "ok",
       "hint": "How does each handle self-trust?",
-      "not_yet": "Not quite yet. Length isn't a theme. Emerson advises; Thoreau experiments.",
+      "not_yet": "Not quite yet. Length isn't a theme. Emerson gives advice. Thoreau runs an experiment.",
       "then": [
        {
         "op": "highlight",
@@ -343,7 +345,7 @@
      "wait": 400
     },
     {
-     "say": "Emerson advises; Thoreau lives it."
+     "say": "Emerson gives advice. Thoreau lives it."
     }
    ]
   }

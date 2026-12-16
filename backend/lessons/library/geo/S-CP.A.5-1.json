@@ -26,7 +26,7 @@
   "10 × 8 = 80",
   "200 × 0.04 = 8"
  ],
- "trick": "P(A given B) looks inside B; P(B given A) looks inside A. Same overlap, different groups, so the answers can be far apart.",
+ "trick": "The chance of A given B looks inside B. The chance of B given A looks inside A. Same overlap, different groups, so the answers can be far apart.",
  "end": "Given which group?",
  "parts": [
   {
@@ -144,7 +144,7 @@
     {
      "say": [
       {
-       "t": "Look at the winners: 8 of the 10 bought many tickets. That's 80%.",
+       "t": "Look at the winners: 8 of the 10 bought many tickets.",
        "do": [
         {
          "op": "color",
@@ -155,8 +155,9 @@
         }
        ]
       },
+      "That's 80 percent.",
       {
-       "t": "Now look at everyone with many tickets: only 8 of 200 won. That's 4%.",
+       "t": "Now look at everyone with many tickets: only 8 of 200 won.",
        "do": [
         {
          "op": "color",
@@ -180,6 +181,7 @@
         }
        ]
       },
+      "That's 4 percent.",
       "Same 8 people, different groups. Flipping the condition changes the answer."
      ]
     },
@@ -275,7 +277,7 @@
       "who": "l",
       "s": [
        "Hey! Here's a trick you can keep.",
-       "P(A given B) looks inside B; P(B given A) looks inside A. Same overlap, different groups, so the answers can be far apart!"
+       "The chance of A given B looks inside B. The chance of B given A looks inside A. Same overlap, different groups, so the answers can be far apart!"
       ]
      }
     },
@@ -361,7 +363,7 @@
       ],
       "right": "ok",
       "hint": "Look inside the many-tickets row.",
-      "not_yet": "Not quite yet. 80% is about the winners. Of the 200 with many tickets, only 8 won: 4%.",
+      "not_yet": "Not quite yet. 80 percent is about the winners. Of the 200 with many tickets, only 8 won: 4 percent.",
       "then": [
        {
         "op": "color",

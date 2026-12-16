@@ -156,7 +156,7 @@
        ]
       },
       {
-       "t": "And 2 + 6 is 8. Same.",
+       "t": "And 2 + 6 is 8.",
        "do": [
         {
          "op": "fill",
@@ -167,6 +167,7 @@
         }
        ]
       },
+      "Same.",
       {
        "t": "x = 5: 2 times 8 is 16.",
        "do": [
@@ -180,7 +181,7 @@
        ]
       },
       {
-       "t": "And 10 + 6 is 16. Same again.",
+       "t": "And 10 + 6 is 16.",
        "do": [
         {
          "op": "fill",
@@ -191,6 +192,7 @@
         }
        ]
       },
+      "Same again.",
       "They match every time, because the 2 multiplies both the x and the 3."
      ]
     },
@@ -384,8 +386,8 @@
        }
       ],
       "right": "yes",
-      "hint": "Test x = 1 and x = 5.",
-      "not_yet": "Not quite yet. Both give 8 at x = 1 and 16 at x = 5. The 2 multiplies both the x and the 3: 2x + 6.",
+      "hint": "Test x as 1, then x as 5.",
+      "not_yet": "Not quite yet. Both give 8 when x is 1, and 16 when x is 5. The 2 multiplies both the x and the 3: 2x + 6.",
       "then": [
        {
         "op": "fill",
