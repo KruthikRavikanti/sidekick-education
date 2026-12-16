@@ -1317,17 +1317,17 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 1316,G-C.B.5-1,Geometry,Math,Circles,Arc length and sector area,Derive arc length proportional to radius,done,geo/G-C.B.5-1.json,pass,pass,2026-12-15 20:21,"Geometry circles: checked, robot passed, sheet viewed"
 1317,G-C.B.5-2,Geometry,Math,Circles,Arc length and sector area,Find sector area as a fraction of the circle,done,geo/G-C.B.5-2.json,pass,pass,2026-12-15 20:21,"Geometry circles: checked, robot passed, sheet viewed"
 1318,G-C.B.5-3,Geometry,Math,Circles,Arc length and sector area,Define radian measure from arcs,done,geo/G-C.B.5-3.json,pass,pass,2026-12-15 20:21,"Geometry circles: checked, robot passed, sheet viewed"
-1319,G-CO.A.1-1,Geometry,Math,Congruence,Precise definitions,"Define angle, circle, perpendicular, parallel, segment from undefined terms",todo,geo/G-CO.A.1-1.json,,,,
-1320,G-CO.A.2-1,Geometry,Math,Congruence,Transformations as functions,Represent transformations as functions on points,todo,geo/G-CO.A.2-1.json,,,,
-1321,G-CO.A.2-2,Geometry,Math,Congruence,Transformations as functions,Tell rigid motions from stretches,todo,geo/G-CO.A.2-2.json,,,,
-1322,G-CO.A.3-1,Geometry,Math,Congruence,Symmetries of polygons,Describe rotations and reflections that map a polygon onto itself,todo,geo/G-CO.A.3-1.json,,,,
-1323,G-CO.A.4-1,Geometry,Math,Congruence,"Define rotations, reflections, translations","Define each rigid motion with angles, circles, perpendicular and parallel lines",todo,geo/G-CO.A.4-1.json,,,,
-1324,G-CO.A.5-1,Geometry,Math,Congruence,Draw transformed figures,Draw a figure after a given transformation,todo,geo/G-CO.A.5-1.json,,,,
-1325,G-CO.A.5-2,Geometry,Math,Congruence,Draw transformed figures,Specify a sequence that maps one figure to another,todo,geo/G-CO.A.5-2.json,,,,
-1326,G-CO.B.6-1,Geometry,Math,Congruence,Congruence through rigid motions,Predict the effect of a rigid motion,todo,geo/G-CO.B.6-1.json,,,,
-1327,G-CO.B.6-2,Geometry,Math,Congruence,Congruence through rigid motions,Decide if two figures are congruent with rigid motions,todo,geo/G-CO.B.6-2.json,,,,
-1328,G-CO.B.7-1,Geometry,Math,Congruence,Congruent triangles: corresponding parts,Show triangles are congruent iff corresponding parts are congruent,todo,geo/G-CO.B.7-1.json,,,,
-1329,G-CO.B.8-1,Geometry,Math,Congruence,Triangle congruence criteria,"Explain ASA, SAS, SSS from rigid motions",todo,geo/G-CO.B.8-1.json,,,,
+1319,G-CO.A.1-1,Geometry,Math,Congruence,Precise definitions,"Define angle, circle, perpendicular, parallel, segment from undefined terms",done,geo/G-CO.A.1-1.json,pass,pass,2026-12-15 20:24,"Geometry transformations and congruence: checked, robot passed, sheet viewed"
+1320,G-CO.A.2-1,Geometry,Math,Congruence,Transformations as functions,Represent transformations as functions on points,done,geo/G-CO.A.2-1.json,pass,pass,2026-12-15 20:24,"Geometry transformations and congruence: checked, robot passed, sheet viewed"
+1321,G-CO.A.2-2,Geometry,Math,Congruence,Transformations as functions,Tell rigid motions from stretches,done,geo/G-CO.A.2-2.json,pass,pass,2026-12-15 20:25,"Geometry transformations and congruence: checked, robot passed, sheet viewed"
+1322,G-CO.A.3-1,Geometry,Math,Congruence,Symmetries of polygons,Describe rotations and reflections that map a polygon onto itself,done,geo/G-CO.A.3-1.json,pass,pass,2026-12-15 20:25,"Geometry transformations and congruence: checked, robot passed, sheet viewed"
+1323,G-CO.A.4-1,Geometry,Math,Congruence,"Define rotations, reflections, translations","Define each rigid motion with angles, circles, perpendicular and parallel lines",done,geo/G-CO.A.4-1.json,pass,pass,2026-12-15 20:25,"Geometry transformations and congruence: checked, robot passed, sheet viewed"
+1324,G-CO.A.5-1,Geometry,Math,Congruence,Draw transformed figures,Draw a figure after a given transformation,done,geo/G-CO.A.5-1.json,pass,pass,2026-12-15 20:26,"Geometry transformations and congruence: checked, robot passed, sheet viewed"
+1325,G-CO.A.5-2,Geometry,Math,Congruence,Draw transformed figures,Specify a sequence that maps one figure to another,done,geo/G-CO.A.5-2.json,pass,pass,2026-12-15 20:26,"Geometry transformations and congruence: checked, robot passed, sheet viewed"
+1326,G-CO.B.6-1,Geometry,Math,Congruence,Congruence through rigid motions,Predict the effect of a rigid motion,done,geo/G-CO.B.6-1.json,pass,pass,2026-12-15 20:26,"Geometry transformations and congruence: checked, robot passed, sheet viewed"
+1327,G-CO.B.6-2,Geometry,Math,Congruence,Congruence through rigid motions,Decide if two figures are congruent with rigid motions,done,geo/G-CO.B.6-2.json,pass,pass,2026-12-15 20:27,"Geometry transformations and congruence: checked, robot passed, sheet viewed"
+1328,G-CO.B.7-1,Geometry,Math,Congruence,Congruent triangles: corresponding parts,Show triangles are congruent iff corresponding parts are congruent,done,geo/G-CO.B.7-1.json,pass,pass,2026-12-15 20:27,"Geometry transformations and congruence: checked, robot passed, sheet viewed"
+1329,G-CO.B.8-1,Geometry,Math,Congruence,Triangle congruence criteria,"Explain ASA, SAS, SSS from rigid motions",done,geo/G-CO.B.8-1.json,pass,pass,2026-12-15 20:28,"Geometry transformations and congruence: checked, robot passed, sheet viewed"
 1330,G-CO.C.10-1,Geometry,Math,Congruence,Prove theorems about triangles,Prove the triangle angle sum and base angle theorems,todo,geo/G-CO.C.10-1.json,,,,
 1331,G-CO.C.10-2,Geometry,Math,Congruence,Prove theorems about triangles,Prove midsegment and median facts,todo,geo/G-CO.C.10-2.json,,,,
 1332,G-CO.C.11-1,Geometry,Math,Congruence,Prove theorems about parallelograms,Prove opposite sides and angles are congruent,todo,geo/G-CO.C.11-1.json,,,,

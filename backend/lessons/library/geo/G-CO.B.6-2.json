@@ -1,0 +1,353 @@
+{
+ "id": "geo-co6-2",
+ "tag": "CONGRUENCE · RIGID MOTIONS",
+ "title": "Congruent means a rigid motion fits it",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "G-CO.B.6-2",
+  "name": "Decide if two figures are congruent with rigid motions",
+  "slip": "Decides by how the shapes look"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Same or not?",
+  "problem": "Two triangles have the same side lengths but one is a mirror image. Are they congruent? Two rectangles are 2 by 3 and 2 by 4. Congruent?",
+  "kid_answer": "",
+  "answer": "Yes, a reflection maps one onto the other; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Two figures are congruent if a slide, flip or turn can land one exactly on the other. Mirror images count.",
+ "end": "Congruent means a rigid motion fits it!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a triangle.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "transform",
+         "at": "full",
+         "points": [
+          [
+           1,
+           1
+          ],
+          [
+           4,
+           1
+          ],
+          [
+           1,
+           3
+          ]
+         ]
+        }
+       ]
+      },
+      "A triangle and its mirror image."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can a mirror image be congruent?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Congruent?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "A flip is a rigid motion.",
+      "reply": {
+       "no": [
+        "It can!",
+        "A flip is a rigid motion. If a flip lands it exactly, they're congruent."
+       ],
+       "yes": "Right! Let's check."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Flip the triangle over the y-axis.",
+       "do": [
+        {
+         "op": "flip",
+         "id": "p",
+         "over": "y",
+         "when": 0.5
+        }
+       ]
+      },
+      "It lands exactly on its mirror image. Same sides, same angles.",
+      "A rigid motion maps one onto the other, so they're congruent."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "polygon",
+       "at": "full",
+       "shapes": [
+        {
+         "kind": "rectangle",
+         "sides": [
+          "2",
+          "3"
+         ]
+        },
+        {
+         "kind": "rectangle",
+         "sides": [
+          "2",
+          "4"
+         ]
+        }
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A 2 by 3 rectangle and a 2 by 4 rectangle. Are they congruent?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Congruent?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no, sizes differ",
+        "hear": "no, sizes differ"
+       },
+       {
+        "id": "no",
+        "t": "yes, both rectangles",
+        "hear": "yes, both rectangles"
+       }
+      ],
+      "right": "ok",
+      "hint": "Could any slide, flip or turn make 3 into 4?",
+      "not_yet": "Not quite yet. Rigid motions can't change a length, and 3 isn't 4. They aren't congruent.",
+      "then": [],
+      "after": "No! The sizes differ."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Two figures are congruent if a slide, flip or turn can land one exactly on the other. Mirror images count!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "transform",
+       "at": "full",
+       "points": [
+        [
+         1,
+         1
+        ],
+        [
+         4,
+         1
+        ],
+        [
+         1,
+         3
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Is a mirror-image triangle congruent?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Mirror image",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "congruent",
+        "hear": "congruent"
+       },
+       {
+        "id": "no",
+        "t": "not congruent",
+        "hear": "not congruent"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is a flip a rigid motion?",
+      "not_yet": "Not quite yet. A reflection is a rigid motion, and it maps one onto the other. They're congruent.",
+      "then": [
+       {
+        "op": "flip",
+        "id": "f",
+        "over": "y"
+       }
+      ],
+      "after": [
+       {
+        "t": "Congruent means a rigid motion fits it!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Yes. A rigid motion fits it."
+    }
+   ]
+  }
+ ]
+}

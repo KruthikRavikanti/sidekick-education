@@ -1,0 +1,359 @@
+{
+ "id": "geo-co1-1",
+ "tag": "GEOMETRY · DEFINITIONS",
+ "title": "Say it so only one thing fits",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "G-CO.A.1-1",
+  "name": "Define angle, circle, perpendicular, parallel, segment from undefined terms",
+  "slip": "Gives a loose description"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Say it exactly",
+  "problem": "Define a circle precisely. Define parallel lines.",
+  "kid_answer": "",
+  "answer": "All points in a plane that are the same distance from a center point; lines in the same plane that never intersect",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A precise definition fits that thing and nothing else. Use exact words like all points, the same distance, in a plane, never meet.",
+ "end": "Say it so only one thing fits!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a circle.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "circle",
+         "at": "full"
+        }
+       ]
+      },
+      "A circle."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is a round shape a precise definition of a circle?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Precise?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Is an oval round too?",
+      "reply": {
+       "yes": [
+        "An oval is round too.",
+        "A precise definition has to rule out ovals and every other round shape."
+       ],
+       "no": "Right! An oval is round too."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Mark a center. Every point on the circle is the same distance from it.",
+       "do": [
+        {
+         "op": "point",
+         "id": "p",
+         "deg": 30,
+         "when": 0.3
+        },
+        {
+         "op": "point",
+         "id": "p",
+         "deg": 150,
+         "when": 0.5
+        },
+        {
+         "op": "point",
+         "id": "p",
+         "deg": 260,
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "That distance is the radius.",
+       "do": [
+        {
+         "op": "radius",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "So: a circle is all points in a plane the same distance from a center.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "circle: all points in a plane",
+          "the same distance from a center"
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "lines",
+       "at": "full",
+       "kind": "parallel"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which is the precise definition of parallel lines?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Parallel lines",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "same plane, never meet",
+        "hear": "same plane, never meet"
+       },
+       {
+        "id": "no",
+        "t": "go the same way",
+        "hear": "go the same way"
+       }
+      ],
+      "right": "ok",
+      "hint": "Could two lines go the same way and still meet?",
+      "not_yet": "Not quite yet. Go the same way is loose. Parallel lines are in the same plane and never meet.",
+      "then": [],
+      "after": "Same plane, never meet!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A precise definition fits that thing and nothing else. Use exact words like all points, the same distance, in a plane, never meet!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "circle",
+       "at": "full"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is a precise definition of a circle?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A circle is",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "points equally far",
+        "hear": "points equally far"
+       },
+       {
+        "id": "no",
+        "t": "a round shape",
+        "hear": "a round shape"
+       }
+      ],
+      "right": "ok",
+      "hint": "Would your words also fit an oval?",
+      "not_yet": "Not quite yet. A round shape could be an oval. A circle is all points the same distance from a center.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "circle: all points in a plane",
+         "the same distance from a center"
+        ],
+        "size": "big"
+       }
+      ],
+      "after": [
+       {
+        "t": "Say it so only one thing fits!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "All points in a plane the same distance from a center."
+    }
+   ]
+  }
+ ]
+}

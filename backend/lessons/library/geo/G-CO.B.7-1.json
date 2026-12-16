@@ -1,0 +1,389 @@
+{
+ "id": "geo-co7-1",
+ "tag": "CONGRUENCE · MATCHING PARTS",
+ "title": "Follow the letter order",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "G-CO.B.7-1",
+  "name": "Show triangles are congruent iff corresponding parts are congruent",
+  "slip": "Matches parts out of order"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Which part matches?",
+  "problem": "Triangle ABC is congruent to triangle DEF. Which side matches BC? Which angle matches angle A? If all three pairs of sides and angles match, are the triangles congruent?",
+  "kid_answer": "",
+  "answer": "EF; angle D; yes",
+  "open": true
+ },
+ "facts": [],
+ "trick": "The order of the letters tells you the matches. First with first, second with second, third with third.",
+ "end": "Follow the letter order!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two triangles.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "△ABC ≅ △DEF"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Triangle ABC is congruent to triangle DEF."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does the order of the letters matter?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Order matters?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "A goes with the first letter of DEF.",
+      "reply": {
+       "no": [
+        "It does!",
+        "The order tells you which corner matches which."
+       ],
+       "yes": "Right! Let's match them."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "First letters match: A with D. Then B with E, and C with F.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "table",
+         "at": "full",
+         "head": [
+          "△ABC",
+          "A",
+          "B",
+          "C",
+          "BC"
+         ],
+         "rows": [
+          [
+           "△DEF",
+           "D",
+           "E",
+           "F",
+           "[bc]"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "t": "So side BC matches side EF, the second and third letters.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "bc",
+         "value": "EF",
+         "when": 0.5
+        }
+       ]
+      },
+      "And angle A matches angle D."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "congruent",
+       "at": "full",
+       "angles": [
+        50,
+        60,
+        70
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! If all three pairs of sides and angles match, are the triangles congruent?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Congruent?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "If every part matches, can one land on the other?",
+      "not_yet": "Not quite yet. If all sides and angles match, a rigid motion lands one on the other. They're congruent.",
+      "then": [
+       {
+        "op": "side",
+        "id": "y",
+        "which": "a"
+       },
+       {
+        "op": "side",
+        "id": "y",
+        "which": "b"
+       },
+       {
+        "op": "side",
+        "id": "y",
+        "which": "c"
+       },
+       {
+        "op": "verdict",
+        "id": "y"
+       }
+      ],
+      "after": "Yes! Congruent."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The order of the letters tells you the matches. First with first, second with second, third with third!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "△ABC ≅ △DEF"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which side matches BC?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Matches BC",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "EF",
+        "hear": "EF"
+       },
+       {
+        "id": "no",
+        "t": "DE",
+        "hear": "DE"
+       }
+      ],
+      "right": "ok",
+      "hint": "B is second, C is third. Which letters are second and third in DEF?",
+      "not_yet": "Not quite yet. DE matches AB. BC is second and third, so it matches EF.",
+      "then": [
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "table",
+        "at": "full",
+        "head": [
+         "△ABC",
+         "A",
+         "B",
+         "C",
+         "BC"
+        ],
+        "rows": [
+         [
+          "△DEF",
+          "D",
+          "E",
+          "F",
+          "EF"
+         ]
+        ]
+       }
+      ],
+      "after": [
+       {
+        "t": "Follow the letter order!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "EF. Follow the letter order."
+    }
+   ]
+  }
+ ]
+}

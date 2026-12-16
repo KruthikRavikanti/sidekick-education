@@ -1,0 +1,433 @@
+{
+ "id": "geo-co8-1",
+ "tag": "CONGRUENCE · SHORTCUTS",
+ "title": "SSS, SAS, ASA work; AAA and SSA don't",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "G-CO.B.8-1",
+  "name": "Explain ASA, SAS, SSS from rigid motions",
+  "slip": "Thinks AAA or SSA proves congruence"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Which shortcuts work?",
+  "problem": "Which of these prove triangles congruent: SSS, SAS, ASA, AAA, SSA? Two triangles have the same three angles. Must they be congruent?",
+  "kid_answer": "",
+  "answer": "SSS, SAS, ASA; no, they may be different sizes",
+  "open": true
+ },
+ "facts": [
+  "3 × 2 = 6",
+  "4 × 2 = 8",
+  "5 × 2 = 10"
+ ],
+ "trick": "Three matching sides lock a triangle. So do two sides with the angle between, or two angles with the side between. Angles alone don't fix its size.",
+ "end": "SSS, SAS, ASA work!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two triangles.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "congruent",
+         "at": "full",
+         "angles": [
+          50,
+          60,
+          70
+         ]
+        }
+       ]
+      },
+      "Two triangles to compare."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "If all three angles match, must the triangles be the same size?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same size?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Could one be a bigger copy?",
+      "reply": {
+       "yes": [
+        "Not always.",
+        "A bigger copy has the same angles. So angles alone can't prove congruence."
+       ],
+       "no": "Right! One could be bigger."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Mark all three sides. Side, side, side: that locks the triangle.",
+       "do": [
+        {
+         "op": "side",
+         "id": "p",
+         "which": "a",
+         "when": 0.3
+        },
+        {
+         "op": "side",
+         "id": "p",
+         "which": "b",
+         "when": 0.5
+        },
+        {
+         "op": "side",
+         "id": "p",
+         "which": "c",
+         "when": 0.7
+        },
+        {
+         "op": "verdict",
+         "id": "p",
+         "when": 0.9
+        }
+       ]
+      },
+      {
+       "t": "Only angles? Same shape, but maybe not the same size.",
+       "do": [
+        {
+         "op": "clear",
+         "id": "p",
+         "when": 0.2
+        },
+        {
+         "op": "angle",
+         "id": "p",
+         "which": "A",
+         "when": 0.4
+        },
+        {
+         "op": "angle",
+         "id": "p",
+         "which": "B",
+         "when": 0.5
+        },
+        {
+         "op": "angle",
+         "id": "p",
+         "which": "C",
+         "when": 0.6
+        },
+        {
+         "op": "verdict",
+         "id": "p",
+         "when": 0.9
+        }
+       ]
+      },
+      {
+       "t": "Two sides and an angle not between them can make two different triangles.",
+       "do": [
+        {
+         "op": "clear",
+         "id": "p",
+         "when": 0.2
+        },
+        {
+         "op": "side",
+         "id": "p",
+         "which": "a",
+         "when": 0.4
+        },
+        {
+         "op": "side",
+         "id": "p",
+         "which": "b",
+         "when": 0.5
+        },
+        {
+         "op": "angle",
+         "id": "p",
+         "which": "A",
+         "when": 0.6
+        },
+        {
+         "op": "verdict",
+         "id": "p",
+         "when": 0.9
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "similar",
+       "at": "full",
+       "sides": [
+        3,
+        4,
+        5
+       ],
+       "k": 2
+      },
+      {
+       "op": "sides",
+       "id": "y",
+       "show": "both"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! These triangles have the same three angles. Must they be congruent?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Congruent?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no, sizes differ",
+        "hear": "no, sizes differ"
+       },
+       {
+        "id": "no",
+        "t": "yes, same angles",
+        "hear": "yes, same angles"
+       }
+      ],
+      "right": "ok",
+      "hint": "Are the sides the same length?",
+      "not_yet": "Not quite yet. Same angles, but one is twice as big. They're similar, not congruent.",
+      "then": [
+       {
+        "op": "scale",
+        "id": "y"
+       }
+      ],
+      "after": "No! Sizes differ."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Three matching sides lock a triangle. So do two sides with the angle between, or two angles with the side between. Angles alone don't fix its size!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "congruent",
+       "at": "full",
+       "angles": [
+        50,
+        60,
+        70
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which shortcuts prove congruence?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Proves it",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "SSS, SAS, ASA",
+        "hear": "SSS, SAS, ASA"
+       },
+       {
+        "id": "no",
+        "t": "AAA and SSA",
+        "hear": "AAA and SSA"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which ones lock the size?",
+      "not_yet": "Not quite yet. AAA allows a bigger copy, and SSA can make two triangles. SSS, SAS and ASA work.",
+      "then": [
+       {
+        "op": "side",
+        "id": "f",
+        "which": "a"
+       },
+       {
+        "op": "side",
+        "id": "f",
+        "which": "b"
+       },
+       {
+        "op": "side",
+        "id": "f",
+        "which": "c"
+       },
+       {
+        "op": "verdict",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "SSS, SAS, ASA work!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "SSS, SAS and ASA."
+    }
+   ]
+  }
+ ]
+}

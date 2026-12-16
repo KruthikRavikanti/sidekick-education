@@ -1,0 +1,444 @@
+{
+ "id": "geo-co4-1",
+ "tag": "TRANSFORMATIONS · DEFINITIONS",
+ "title": "Center, angle, direction",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "G-CO.A.4-1",
+  "name": "Define each rigid motion with angles, circles, perpendicular and parallel lines",
+  "slip": "Says \"you just turn it\""
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Define the moves",
+  "problem": "What three things define a rotation? In a reflection, how is the mirror line related to the segment joining a point and its image?",
+  "kid_answer": "",
+  "answer": "A center, an angle and a direction; it is the perpendicular bisector",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A rotation needs a center, an angle and a direction. A reflection's mirror line cuts each point-to-image segment in half at a right angle.",
+ "end": "Center, angle, direction!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a triangle.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "transform",
+         "at": "full",
+         "points": [
+          [
+           1,
+           1
+          ],
+          [
+           4,
+           1
+          ],
+          [
+           1,
+           3
+          ]
+         ]
+        }
+       ]
+      },
+      "A triangle."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is just turn it enough to describe a rotation?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Enough?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Turn around what point, how far, which way?",
+      "reply": {
+       "yes": [
+        "Not quite.",
+        "Turn around which point, how far, and which way? All three are needed."
+       ],
+       "no": "Right! It needs three things."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Center: the point it turns around, here the origin.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "center: (0, 0)"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      {
+       "t": "Angle: how far, here 90 degrees.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "angle: 90°",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Direction: which way, here counterclockwise.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "direction: counterclockwise",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "With all three, every point has exactly one place to go.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "w2",
+         "piece": "transform",
+         "at": "full",
+         "points": [
+          [
+           1,
+           1
+          ],
+          [
+           4,
+           1
+          ],
+          [
+           1,
+           3
+          ]
+         ]
+        },
+        {
+         "op": "turn",
+         "id": "w2",
+         "deg": 90,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "coordgrid",
+       "at": "full",
+       "big": true,
+       "xmin": -4,
+       "xmax": 4,
+       "ymin": 0,
+       "ymax": 6
+      },
+      {
+       "op": "point",
+       "id": "y",
+       "x": 2,
+       "y": 3,
+       "label": "P",
+       "color": "sun"
+      },
+      {
+       "op": "point",
+       "id": "y",
+       "x": -2,
+       "y": 3,
+       "label": "P′",
+       "color": "orange"
+      },
+      {
+       "op": "segment",
+       "id": "y",
+       "from": [
+        2,
+        3
+       ],
+       "to": [
+        -2,
+        3
+       ],
+       "color": "lime"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! P flips over the y-axis to P prime. How is the mirror line related to segment P P prime?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Mirror line",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "perpendicular bisector",
+        "hear": "perpendicular bisector"
+       },
+       {
+        "id": "no",
+        "t": "parallel to it",
+        "hear": "parallel to it"
+       }
+      ],
+      "right": "ok",
+      "hint": "Where does the y-axis cross the segment, and at what angle?",
+      "not_yet": "Not quite yet. The y-axis cuts PP′ exactly in half, at a right angle. That's a perpendicular bisector.",
+      "then": [],
+      "after": "The perpendicular bisector!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A rotation needs a center, an angle and a direction. A reflection's mirror line cuts each point-to-image segment in half at a right angle!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "transform",
+       "at": "full",
+       "points": [
+        [
+         1,
+         1
+        ],
+        [
+         4,
+         1
+        ],
+        [
+         1,
+         3
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What defines a rotation?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Defines a rotation",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "center, angle, direction",
+        "hear": "center, angle, direction"
+       },
+       {
+        "id": "no",
+        "t": "just turning it",
+        "hear": "just turning it"
+       }
+      ],
+      "right": "ok",
+      "hint": "Turn around what, how far, which way?",
+      "not_yet": "Not quite yet. Just turning it leaves out where, how far and which way. A rotation needs all three.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "center: (0, 0)",
+         "angle: 90°",
+         "direction: counterclockwise"
+        ],
+        "size": "big"
+       }
+      ],
+      "after": [
+       {
+        "t": "Center, angle, direction!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "A center, an angle and a direction."
+    }
+   ]
+  }
+ ]
+}

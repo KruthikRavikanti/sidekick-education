@@ -791,4 +791,11 @@
 - Giving `circle` an `r` draws a labelled radius at once. Leave `r` out for angle lessons, or the extra line distracts.
 - `circle` `angle` with kind inscribed needs `from`, the third point on the edge, and writes the angle itself (100° central, 50° inscribed).
 - Arc length and sector area are worked on a `write` board as "angle/360 × whole"; the answers stay in π (2π, 4π) and are chosen from cards, since number tiles can't hold π.
-- New scan /tmp/tools/crowd.py (kept in NOTES as an idea): walk every put and putaway and list moments when two pieces share the board. Most are planned side-by-side pictures; a finish that forgets to put away the last piece shows up here (three were fixed).
+- New scan `python3 backend/lessons/library/crowd.py <files>`: walk every put and putaway and list moments when two pieces share the board. Most are planned side-by-side pictures; a finish that forgets to put away the last piece shows up here (three were fixed).
+
+## Geometry, part 2: transformations and congruence (G-CO.A.1-1 to G-CO.B.8-1)
+
+- `transform` does slides, flips (x, y, y=x), turns about the origin and dilations, with `table` for before-and-after corners and `rule` for the coordinate rule. Its grid runs to ±8, so small triangles like (1, 1), (4, 1), (1, 3) draw small; they stay readable.
+- `congruent` reads its own marks: three sides gives SSS, three angles gives "same shape, maybe not the same size", two sides and a non-included angle gives SSA's warning. Use `clear` between examples.
+- `table` blanks are named in square brackets, like "[bc]", and filled with `fill` slot "bc".
+- `symlines` `fold` on v, h, d1 and d2, then `all`, counts a square's 4 lines; a hexagon gives 6.
