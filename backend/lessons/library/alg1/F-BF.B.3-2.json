@@ -1,0 +1,404 @@
+{
+ "id": "alg1-bf3-2",
+ "tag": "TRANSFORMATIONS · STRETCHES",
+ "title": "Outside stretches, inside squeezes",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "F-BF.B.3-2",
+  "name": "Find the effect of k f(x) and f(kx)",
+  "slip": "Says both stretch the graph up"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Stretch or squeeze",
+  "problem": "How does 2f(x) change the graph? How does f(2x)? What does −f(x) do?",
+  "kid_answer": "",
+  "answer": "Vertical stretch by 2; horizontal shrink by 1/2; flips over the x-axis",
+  "open": true
+ },
+ "facts": [
+  "2 × 2 = 4",
+  "2 × 2 = 4",
+  "4 ÷ 2 = 2",
+  "1 ÷ 2 = 0.5"
+ ],
+ "trick": "A number outside multiplies every height: a stretch up and down. A number inside squeezes the graph sideways.",
+ "end": "Outside stretches, inside squeezes!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a graph.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "coordgrid",
+         "at": "full",
+         "big": true,
+         "xmin": 0,
+         "xmax": 8,
+         "ymin": 0,
+         "ymax": 6
+        },
+        {
+         "op": "graph",
+         "id": "p",
+         "rule": "sqrt(x)",
+         "color": "cream"
+        },
+        {
+         "op": "point",
+         "id": "p",
+         "x": 4,
+         "y": 2,
+         "label": "(4, 2)",
+         "color": "cream"
+        }
+       ]
+      },
+      "The graph of f(x) = √x."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Do 2 times f of x and f of 2x make the same graph?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same graph?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Is the 2 outside or inside?",
+      "reply": {
+       "yes": [
+        "Lots of kids think both stretch it up.",
+        "One stretches up. The other squeezes sideways."
+       ],
+       "no": "Right! Let's see the difference."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "2 times f of x doubles every height. (4, 2) goes up to (4, 4).",
+       "do": [
+        {
+         "op": "graph",
+         "id": "p",
+         "rule": "2*sqrt(x)",
+         "color": "orange",
+         "when": 0.5
+        },
+        {
+         "op": "point",
+         "id": "p",
+         "x": 4,
+         "y": 4,
+         "label": "(4, 4)",
+         "color": "orange",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "f of 2x gets to each height twice as fast. (4, 2) moves in to (2, 2).",
+       "do": [
+        {
+         "op": "graph",
+         "id": "p",
+         "rule": "sqrt(2*x)",
+         "color": "lime",
+         "when": 0.5
+        },
+        {
+         "op": "point",
+         "id": "p",
+         "x": 2,
+         "y": 2,
+         "label": "(2, 2)",
+         "color": "lime",
+         "when": 0.6
+        }
+       ]
+      },
+      "That's a squeeze sideways, to half the width."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "shiftgraph",
+       "at": "full",
+       "fn": "square"
+      },
+      {
+       "op": "parent",
+       "id": "y"
+      },
+      {
+       "op": "rule",
+       "id": "y"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What does negative f of x do to the graph?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "−f(x)",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "flips over the x-axis",
+        "hear": "flips over the x-axis"
+       },
+       {
+        "id": "no",
+        "t": "flips over the y-axis",
+        "hear": "flips over the y-axis"
+       }
+      ],
+      "right": "ok",
+      "hint": "Every height becomes its opposite.",
+      "not_yet": "Not quite yet. −f(x) makes each height its opposite, so up becomes down. That's a flip over the x-axis.",
+      "then": [
+       {
+        "op": "flip",
+        "id": "y"
+       }
+      ],
+      "after": "Flipped over the x-axis!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A number outside multiplies every height: a stretch up and down. A number inside squeezes the graph sideways!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "coordgrid",
+       "at": "full",
+       "big": true,
+       "xmin": 0,
+       "xmax": 8,
+       "ymin": 0,
+       "ymax": 6
+      },
+      {
+       "op": "graph",
+       "id": "f",
+       "rule": "sqrt(x)",
+       "color": "cream"
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "x": 4,
+       "y": 2,
+       "label": "(4, 2)",
+       "color": "cream"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How does f(2x) change the graph?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "f(2x)",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "squeezes sideways",
+        "hear": "squeezes sideways"
+       },
+       {
+        "id": "no",
+        "t": "stretches up",
+        "hear": "stretches up"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is the 2 inside or outside?",
+      "not_yet": "Not quite yet. 2f(x) stretches up. In f(2x) the 2 is inside, so it squeezes sideways to half the width.",
+      "then": [
+       {
+        "op": "graph",
+        "id": "f",
+        "rule": "sqrt(2*x)",
+        "color": "lime"
+       },
+       {
+        "op": "point",
+        "id": "f",
+        "x": 2,
+        "y": 2,
+        "label": "(2, 2)",
+        "color": "lime"
+       }
+      ],
+      "after": [
+       {
+        "t": "Outside stretches, inside squeezes!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "It squeezes sideways. Outside stretches, inside squeezes."
+    }
+   ]
+  }
+ ]
+}

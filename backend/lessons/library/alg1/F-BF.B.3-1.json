@@ -1,0 +1,360 @@
+{
+ "id": "alg1-bf3-1",
+ "tag": "TRANSFORMATIONS · SHIFTS",
+ "title": "Inside goes opposite",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "F-BF.B.3-1",
+  "name": "Find the effect of f(x) + k and f(x + k)",
+  "slip": "Says f(x + 3) moves right"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Slide the graph",
+  "problem": "How does the graph of f(x + 3) compare with f(x)? And f(x) + 3? y = (x − 4)² is y = x² moved which way?",
+  "kid_answer": "",
+  "answer": "3 units left; 3 units up; 4 units right",
+  "open": true
+ },
+ "facts": [
+  "−3 + 3 = 0",
+  "4 − 4 = 0",
+  "0 + 3 = 3"
+ ],
+ "trick": "A change inside the brackets slides the graph sideways, the opposite way to its sign. A change outside slides it up or down.",
+ "end": "Inside goes opposite!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a graph.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "shiftgraph",
+         "at": "full",
+         "fn": "square"
+        },
+        {
+         "op": "rule",
+         "id": "p"
+        }
+       ]
+      },
+      "The graph of y = x²."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does y equal x plus 3, squared, slide the graph right?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Slide right?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Where is it 0 now?",
+      "reply": {
+       "yes": [
+        "Lots of kids think plus means right.",
+        "Inside the bracket, plus 3 slides it left."
+       ],
+       "no": "Right! Let's see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "x plus 3, squared, is 0 when x is negative 3.",
+       "do": [
+        {
+         "op": "parent",
+         "id": "p",
+         "when": 0.3
+        },
+        {
+         "op": "shift",
+         "id": "p",
+         "h": -3,
+         "k": 0,
+         "when": 0.6
+        }
+       ]
+      },
+      "So the lowest point moved from 0 to negative 3. That's 3 units left.",
+      {
+       "t": "Now x squared, plus 3. Every point just goes up 3.",
+       "do": [
+        {
+         "op": "shift",
+         "id": "p",
+         "h": 0,
+         "k": 3,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "shiftgraph",
+       "at": "full",
+       "fn": "square"
+      },
+      {
+       "op": "parent",
+       "id": "y"
+      },
+      {
+       "op": "rule",
+       "id": "y"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! y equals x minus 4, squared. Which way did x squared move?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "(x − 4)²",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "4 units right",
+        "hear": "4 units right"
+       },
+       {
+        "id": "no",
+        "t": "4 units left",
+        "hear": "4 units left"
+       }
+      ],
+      "right": "ok",
+      "hint": "When is x − 4 equal to 0?",
+      "not_yet": "Not quite yet. x − 4 is 0 when x is 4, so the low point moves to 4: right.",
+      "then": [
+       {
+        "op": "shift",
+        "id": "y",
+        "h": 4,
+        "k": 0
+       }
+      ],
+      "after": "4 units right!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A change inside the brackets slides the graph sideways, the opposite way to its sign. A change outside slides it up or down!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "shiftgraph",
+       "at": "full",
+       "fn": "square"
+      },
+      {
+       "op": "parent",
+       "id": "f"
+      },
+      {
+       "op": "rule",
+       "id": "f"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How does f(x + 3) compare with f(x)?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "f(x + 3)",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "3 units left",
+        "hear": "3 units left"
+       },
+       {
+        "id": "no",
+        "t": "3 units right",
+        "hear": "3 units right"
+       }
+      ],
+      "right": "ok",
+      "hint": "When is x + 3 equal to 0?",
+      "not_yet": "Not quite yet. x + 3 is 0 when x is −3, so the graph moves left.",
+      "then": [
+       {
+        "op": "shift",
+        "id": "f",
+        "h": -3,
+        "k": 0
+       }
+      ],
+      "after": [
+       {
+        "t": "Inside goes opposite!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "3 units left. Inside goes opposite."
+    }
+   ]
+  }
+ ]
+}

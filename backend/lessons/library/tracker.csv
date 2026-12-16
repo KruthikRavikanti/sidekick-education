@@ -1204,22 +1204,22 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 1203,A-SSE.B.3-3,Algebra 1,Math,Seeing Structure in Expressions,Choose a form that reveals properties,Rewrite exponential expressions (1.15^t = (1.15^(1/12))^(12t)),done,alg1/A-SSE.B.3-3.json,pass,pass,2026-12-15 18:55,"Algebra 1 part 2: checked, robot passed, sheet viewed"
 1204,F-BF.A.1-1,Algebra 1,Math,Building Functions,Build functions from relationships,Write explicit and recursive rules from context,done,alg1/F-BF.A.1-1.json,pass,pass,2026-12-15 18:48,"Algebra 1 part 2: checked, robot passed, sheet viewed"
 1205,F-BF.A.1-2,Algebra 1,Math,Building Functions,Build functions from relationships,Combine functions with arithmetic operations,done,alg1/F-BF.A.1-2.json,pass,pass,2026-12-15 18:48,"Algebra 1 part 2: checked, robot passed, sheet viewed"
-1206,F-BF.A.1-3,Algebra 1,Math,Building Functions,Build functions from relationships,Compose functions,todo,alg1/F-BF.A.1-3.json,,,,
-1207,F-BF.A.2-1,Algebra 1,Math,Building Functions,Arithmetic and geometric sequences,Write arithmetic sequences recursively and explicitly,todo,alg1/F-BF.A.2-1.json,,,,
-1208,F-BF.A.2-2,Algebra 1,Math,Building Functions,Arithmetic and geometric sequences,Write geometric sequences recursively and explicitly,todo,alg1/F-BF.A.2-2.json,,,,
-1209,F-BF.B.3-1,Algebra 1,Math,Building Functions,Transformations of functions,Find the effect of f(x) + k and f(x + k),todo,alg1/F-BF.B.3-1.json,,,,
-1210,F-BF.B.3-2,Algebra 1,Math,Building Functions,Transformations of functions,Find the effect of k f(x) and f(kx),todo,alg1/F-BF.B.3-2.json,,,,
-1211,F-BF.B.3-3,Algebra 1,Math,Building Functions,Transformations of functions,Recognize even and odd functions,todo,alg1/F-BF.B.3-3.json,,,,
-1212,F-IF.A.1-1,Algebra 1,Math,Interpreting Functions,"Domain, range, and function definition",Know each input has exactly one output,todo,alg1/F-IF.A.1-1.json,,,,
-1213,F-IF.A.1-2,Algebra 1,Math,Interpreting Functions,"Domain, range, and function definition",Identify domain and range,todo,alg1/F-IF.A.1-2.json,,,,
-1214,F-IF.A.2-1,Algebra 1,Math,Interpreting Functions,Function notation,Evaluate f(3),todo,alg1/F-IF.A.2-1.json,,,,
-1215,F-IF.A.2-2,Algebra 1,Math,Interpreting Functions,Function notation,Interpret f(x) statements in context,todo,alg1/F-IF.A.2-2.json,,,,
-1216,F-IF.A.3-1,Algebra 1,Math,Interpreting Functions,Sequences as functions,Know a sequence is a function on the integers,todo,alg1/F-IF.A.3-1.json,,,,
-1217,F-IF.A.3-2,Algebra 1,Math,Interpreting Functions,Sequences as functions,Use recursive definitions,todo,alg1/F-IF.A.3-2.json,,,,
-1218,F-IF.B.4-1,Algebra 1,Math,Interpreting Functions,Key features from graphs and tables,"Find intercepts, intervals of increase or decrease, max and min",todo,alg1/F-IF.B.4-1.json,,,,
-1219,F-IF.B.4-2,Algebra 1,Math,Interpreting Functions,Key features from graphs and tables,Describe end behavior and symmetry,todo,alg1/F-IF.B.4-2.json,,,,
-1220,F-IF.B.5-1,Algebra 1,Math,Interpreting Functions,Domain in context,Relate the domain to the graph and the situation,todo,alg1/F-IF.B.5-1.json,,,,
-1221,F-IF.B.6-1,Algebra 1,Math,Interpreting Functions,Average rate of change,Calculate average rate of change over an interval,todo,alg1/F-IF.B.6-1.json,,,,
+1206,F-BF.A.1-3,Algebra 1,Math,Building Functions,Build functions from relationships,Compose functions,done,alg1/F-BF.A.1-3.json,pass,pass,2026-12-15 19:01,"Algebra 1 part 3: checked, robot passed, sheet viewed"
+1207,F-BF.A.2-1,Algebra 1,Math,Building Functions,Arithmetic and geometric sequences,Write arithmetic sequences recursively and explicitly,done,alg1/F-BF.A.2-1.json,pass,pass,2026-12-15 19:01,"Algebra 1 part 3: checked, robot passed, sheet viewed"
+1208,F-BF.A.2-2,Algebra 1,Math,Building Functions,Arithmetic and geometric sequences,Write geometric sequences recursively and explicitly,done,alg1/F-BF.A.2-2.json,pass,pass,2026-12-15 19:01,"Algebra 1 part 3: checked, robot passed, sheet viewed"
+1209,F-BF.B.3-1,Algebra 1,Math,Building Functions,Transformations of functions,Find the effect of f(x) + k and f(x + k),done,alg1/F-BF.B.3-1.json,pass,pass,2026-12-15 19:09,"Algebra 1 part 3: checked, robot passed, sheet viewed"
+1210,F-BF.B.3-2,Algebra 1,Math,Building Functions,Transformations of functions,Find the effect of k f(x) and f(kx),done,alg1/F-BF.B.3-2.json,pass,pass,2026-12-15 19:06,"Algebra 1 part 3: checked, robot passed, sheet viewed"
+1211,F-BF.B.3-3,Algebra 1,Math,Building Functions,Transformations of functions,Recognize even and odd functions,done,alg1/F-BF.B.3-3.json,pass,pass,2026-12-15 19:08,"Algebra 1 part 3: checked, robot passed, sheet viewed"
+1212,F-IF.A.1-1,Algebra 1,Math,Interpreting Functions,"Domain, range, and function definition",Know each input has exactly one output,done,alg1/F-IF.A.1-1.json,pass,pass,2026-12-15 19:03,"Algebra 1 part 3: checked, robot passed, sheet viewed"
+1213,F-IF.A.1-2,Algebra 1,Math,Interpreting Functions,"Domain, range, and function definition",Identify domain and range,done,alg1/F-IF.A.1-2.json,pass,pass,2026-12-15 19:09,"Algebra 1 part 3: checked, robot passed, sheet viewed"
+1214,F-IF.A.2-1,Algebra 1,Math,Interpreting Functions,Function notation,Evaluate f(3),done,alg1/F-IF.A.2-1.json,pass,pass,2026-12-15 19:03,"Algebra 1 part 3: checked, robot passed, sheet viewed"
+1215,F-IF.A.2-2,Algebra 1,Math,Interpreting Functions,Function notation,Interpret f(x) statements in context,done,alg1/F-IF.A.2-2.json,pass,pass,2026-12-15 19:03,"Algebra 1 part 3: checked, robot passed, sheet viewed"
+1216,F-IF.A.3-1,Algebra 1,Math,Interpreting Functions,Sequences as functions,Know a sequence is a function on the integers,done,alg1/F-IF.A.3-1.json,pass,pass,2026-12-15 19:09,"Algebra 1 part 3: checked, robot passed, sheet viewed"
+1217,F-IF.A.3-2,Algebra 1,Math,Interpreting Functions,Sequences as functions,Use recursive definitions,done,alg1/F-IF.A.3-2.json,pass,pass,2026-12-15 19:09,"Algebra 1 part 3: checked, robot passed, sheet viewed"
+1218,F-IF.B.4-1,Algebra 1,Math,Interpreting Functions,Key features from graphs and tables,"Find intercepts, intervals of increase or decrease, max and min",done,alg1/F-IF.B.4-1.json,pass,pass,2026-12-15 19:04,"Algebra 1 part 3: checked, robot passed, sheet viewed"
+1219,F-IF.B.4-2,Algebra 1,Math,Interpreting Functions,Key features from graphs and tables,Describe end behavior and symmetry,done,alg1/F-IF.B.4-2.json,pass,pass,2026-12-15 19:10,"Algebra 1 part 3: checked, robot passed, sheet viewed"
+1220,F-IF.B.5-1,Algebra 1,Math,Interpreting Functions,Domain in context,Relate the domain to the graph and the situation,done,alg1/F-IF.B.5-1.json,pass,pass,2026-12-15 19:08,"Algebra 1 part 3: checked, robot passed, sheet viewed"
+1221,F-IF.B.6-1,Algebra 1,Math,Interpreting Functions,Average rate of change,Calculate average rate of change over an interval,done,alg1/F-IF.B.6-1.json,pass,pass,2026-12-15 19:10,"Algebra 1 part 3: checked, robot passed, sheet viewed"
 1222,F-IF.B.6-2,Algebra 1,Math,Interpreting Functions,Average rate of change,Estimate it from a graph,todo,alg1/F-IF.B.6-2.json,,,,
 1223,F-IF.C.7-1,Algebra 1,Math,Interpreting Functions,Graph functions and show key features,Graph linear and quadratic functions with intercepts and vertex,todo,alg1/F-IF.C.7-1.json,,,,
 1224,F-IF.C.7-2,Algebra 1,Math,Interpreting Functions,Graph functions and show key features,"Graph square root, cube root, piecewise, step, and absolute value functions",todo,alg1/F-IF.C.7-2.json,,,,

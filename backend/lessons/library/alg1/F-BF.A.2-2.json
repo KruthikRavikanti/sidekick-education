@@ -1,0 +1,364 @@
+{
+ "id": "alg1-bf2-2",
+ "tag": "SEQUENCES · GEOMETRIC",
+ "title": "Times, not plus",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "F-BF.A.2-2",
+  "name": "Write geometric sequences recursively and explicitly",
+  "slip": "Adds the ratio instead of multiplying"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Doubling sequence",
+  "problem": "Geometric sequence 3, 6, 12, ... Write an explicit rule and find the 6th term. Recursive rule for 3, 6, 12?",
+  "kid_answer": "",
+  "answer": "a(n) = 3(2)ⁿ⁻¹, 96; a(1) = 3, a(n) = 2a(n − 1)",
+  "open": true
+ },
+ "facts": [
+  "3 × 2 = 6",
+  "6 × 2 = 12",
+  "12 × 2 = 24",
+  "24 × 2 = 48",
+  "48 × 2 = 96",
+  "6 − 1 = 5",
+  "2 × 2 × 2 × 2 × 2 = 32",
+  "3 × 32 = 96",
+  "2 × 5 = 10",
+  "3 + 10 = 13",
+  "3 + 3 = 6",
+  "6 + 6 = 12"
+ ],
+ "trick": "Check the step. If it adds the same amount, it's arithmetic. If it multiplies by the same amount, it's geometric.",
+ "end": "Times, not plus!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sequence.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "sequence",
+         "at": "full",
+         "terms": [
+          3,
+          6,
+          12
+         ]
+        }
+       ]
+      },
+      "The sequence 3, 6, 12."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does 3, 6, 12 add the same amount each time?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same amount?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Compare 3 to 6, and 6 to 12.",
+      "reply": {
+       "yes": [
+        "Lots of kids see plus 3 at first.",
+        "3 to 6 adds 3, but 6 to 12 adds 6. It doubles each time."
+       ],
+       "no": "Right! It doubles."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Each step multiplies by 2.",
+       "do": [
+        {
+         "op": "gaps",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "So a of n equals 3 times 2 to the power n minus 1.",
+       "do": [
+        {
+         "op": "rule",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Term 6 has 5 doublings. 2 to the 5th is 32, and 3 times 32 is 96.",
+       "do": [
+        {
+         "op": "term",
+         "id": "p",
+         "n": 6,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "3, 6, 12, ..."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Write a recursive rule: how do you get each term from the one before?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Recursive rule",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "a(n) = 2 × a(n − 1)",
+        "hear": "a(n) = 2 × a(n − 1)"
+       },
+       {
+        "id": "no",
+        "t": "a(n) = a(n − 1) + 2",
+        "hear": "a(n) = a(n − 1) + 2"
+       }
+      ],
+      "right": "ok",
+      "hint": "Each term is double the one before.",
+      "not_yet": "Not quite yet. Adding 2 would give 3, 5, 7. Each term is the one before, times 2.",
+      "then": [
+       {
+        "op": "set",
+        "id": "y",
+        "lines": [
+         "a(1) = 3",
+         "a(n) = 2 × a(n − 1)"
+        ]
+       }
+      ],
+      "after": "a(n) = 2 × a(n − 1)!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Check the step. If it adds the same amount, it's arithmetic. If it multiplies by the same amount, it's geometric!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "sequence",
+       "at": "full",
+       "terms": [
+        3,
+        6,
+        12
+       ]
+      },
+      {
+       "op": "gaps",
+       "id": "f"
+      },
+      {
+       "op": "rule",
+       "id": "f"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the 6th term?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "6th term",
+      "right": 96,
+      "proof": "3 × 32 = 96",
+      "tiles": [
+       96,
+       13,
+       48
+      ],
+      "slip": 13,
+      "then": [
+       {
+        "op": "term",
+        "id": "f",
+        "n": 6
+       }
+      ],
+      "hint": "Keep doubling: 3, 6, 12, 24, ...",
+      "not_yet": "Not quite yet. 13 adds 2 each step. Double each step: 3, 6, 12, 24, 48, 96.",
+      "after": [
+       {
+        "t": "Times, not plus!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "96. Times, not plus."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,341 @@
+{
+ "id": "alg1-if2-2",
+ "tag": "FUNCTIONS · WHAT IT MEANS",
+ "title": "Input inside, output after",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "F-IF.A.2-2",
+  "name": "Interpret f(x) statements in context",
+  "slip": "Reads h(2) = 48 as h times 2"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "What it says",
+  "problem": "h(t) is a ball's height in feet after t seconds. What does h(2) = 48 mean? C(n) is the cost of n shirts. What does C(4) = 60 mean?",
+  "kid_answer": "",
+  "answer": "After 2 seconds the ball is 48 feet high; 4 shirts cost 60 dollars",
+  "open": true
+ },
+ "facts": [],
+ "trick": "In h(2) = 48, the 2 inside is the input. The 48 is the output. Say both with their units.",
+ "end": "Input inside, output after!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a statement.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "h(2) = 48"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "A ball's height: h(t) feet after t seconds."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does h of 2 mean h times 2?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "h times 2?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "h is the height rule.",
+      "reply": {
+       "yes": [
+        "Lots of kids read it as times.",
+        "h is the name of the rule. h of 2 means the height when t is 2."
+       ],
+       "no": "Right! It's the height at t = 2."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "h is the height rule. The 2 inside is the input: 2 seconds.",
+       "do": [
+        {
+         "op": "line",
+         "id": "p",
+         "text": "input: t = 2 seconds",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "The 48 is the output: a height of 48 feet.",
+       "do": [
+        {
+         "op": "line",
+         "id": "p",
+         "text": "output: 48 feet high",
+         "when": 0.5
+        }
+       ]
+      },
+      "So after 2 seconds, the ball is 48 feet high."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "C(4) = 60"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! C of n is the cost of n shirts. What does C of 4 equals 60 mean?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "C(4) = 60",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "4 shirts cost $60",
+        "hear": "4 shirts cost $60"
+       },
+       {
+        "id": "no",
+        "t": "60 shirts cost $4",
+        "hear": "60 shirts cost $4"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which number is the input?",
+      "not_yet": "Not quite yet. The 4 inside is the input, the number of shirts. The output 60 is the cost.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "input: 4 shirts"
+       },
+       {
+        "op": "line",
+        "id": "y",
+        "text": "output: $60"
+       }
+      ],
+      "after": "4 shirts cost $60!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "In h(2) = 48, the 2 inside is the input. The 48 is the output. Say both with their units!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "h(2) = 48"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does h(2) = 48 mean?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "h(2) = 48",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "48 ft high at 2 s",
+        "hear": "48 ft high at 2 s"
+       },
+       {
+        "id": "no",
+        "t": "h times 2 is 48",
+        "hear": "h times 2 is 48"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which number is the time?",
+      "not_yet": "Not quite yet. h(2) isn't times. It's the height after 2 seconds: 48 feet.",
+      "then": [
+       {
+        "op": "line",
+        "id": "f",
+        "text": "after 2 seconds: 48 feet high"
+       }
+      ],
+      "after": [
+       {
+        "t": "Input inside, output after!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "After 2 seconds, the ball is 48 feet high."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,362 @@
+{
+ "id": "alg1-if2-1",
+ "tag": "FUNCTIONS · EVALUATE",
+ "title": "Swap in the number",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "F-IF.A.2-1",
+  "name": "Evaluate f(3)",
+  "slip": "Treats f(3) as f times 3"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Find f(3)",
+  "problem": "f(x) = 2x² − 1. Find f(3). g(x) = 5 − 3x. Find g(−2).",
+  "kid_answer": "",
+  "answer": "17; 11",
+  "open": true
+ },
+ "facts": [
+  "3 × 3 = 9",
+  "2 × 9 = 18",
+  "18 − 1 = 17",
+  "3 × 2 = 6",
+  "5 + 6 = 11",
+  "5 − 6 = −1",
+  "2 × 3 = 6",
+  "6 × 6 = 36",
+  "36 − 1 = 35"
+ ],
+ "trick": "f(3) means put 3 in for every x, then work it out. It isn't f times 3.",
+ "end": "Swap in the number!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a function.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "f(x) = 2x² − 1",
+          "f(3) = ?"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "The function f(x) = 2x² − 1."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does f of 3 mean f times 3?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "f times 3?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "f is the name of the rule.",
+      "reply": {
+       "yes": [
+        "Lots of kids read it as times.",
+        "f is the rule's name. f of 3 means put 3 in for x."
+       ],
+       "no": "Right! Put 3 in for x."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Put 3 in for x: 2 times 3 squared, minus 1.",
+       "do": [
+        {
+         "op": "set",
+         "id": "p",
+         "lines": [
+          "f(x) = 2x² − 1",
+          "f(3) = 2(3)² − 1"
+         ],
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Square first: 3 squared is 9, and 2 times 9 is 18.",
+       "do": [
+        {
+         "op": "line",
+         "id": "p",
+         "text": "= 2(9) − 1 = 18 − 1",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "18 minus 1 is 17. So f of 3 is 17.",
+       "do": [
+        {
+         "op": "line",
+         "id": "p",
+         "text": "= 17",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "g(x) = 5 − 3x",
+        "g(−2) = ?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! g of x is 5 minus 3x. Find g of negative 2."
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "g(−2)",
+      "right": 11,
+      "proof": "5 + 6 = 11",
+      "tiles": [
+       11,
+       -1,
+       1
+      ],
+      "slip": -1,
+      "then": [
+       {
+        "op": "set",
+        "id": "y",
+        "lines": [
+         "g(−2) = 5 − 3(−2)",
+         "= 5 + 6 = 11"
+        ]
+       }
+      ],
+      "hint": "3 times negative 2 is negative 6.",
+      "not_yet": "Not quite yet. 5 − 3(−2) is 5 + 6, because taking away a negative adds. That's 11.",
+      "after": "11!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "f(3) means put 3 in for every x, then work it out. It isn't f times 3!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "f(x) = 2x² − 1",
+        "f(3) = ?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is f(3)?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "f(3)",
+      "right": 17,
+      "proof": "2 × 9 − 1 = 17",
+      "tiles": [
+       17,
+       35,
+       15
+      ],
+      "slip": 35,
+      "then": [
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "machine",
+        "at": "full",
+        "rule": "f(x) = 2x² − 1",
+        "rows": []
+       },
+       {
+        "op": "feed",
+        "id": "f2",
+        "input": 3,
+        "out": 17
+       }
+      ],
+      "hint": "Square the 3 first.",
+      "not_yet": "Not quite yet. 35 squares 2 times 3. Square the 3 first: 2 × 9 − 1 = 17.",
+      "after": [
+       {
+        "t": "Swap in the number!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "17. Swap in the number."
+    }
+   ]
+  }
+ ]
+}

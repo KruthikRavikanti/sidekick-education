@@ -1,0 +1,385 @@
+{
+ "id": "alg1-bf1-3",
+ "tag": "FUNCTIONS · COMPOSE",
+ "title": "Inside first, then outside",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "F-BF.A.1-3",
+  "name": "Compose functions",
+  "slip": "Multiplies f(3) by g(3)"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Function inside a function",
+  "problem": "f(x) = 2x + 1 and g(x) = x². Find f(g(3)). Find g(f(3)).",
+  "kid_answer": "",
+  "answer": "19; 49",
+  "open": true
+ },
+ "facts": [
+  "3 × 3 = 9",
+  "2 × 9 = 18",
+  "18 + 1 = 19",
+  "2 × 3 = 6",
+  "6 + 1 = 7",
+  "7 × 7 = 49",
+  "7 × 9 = 63"
+ ],
+ "trick": "f(g(3)) means do g first, then put its answer into f. Work from the inside out.",
+ "end": "Inside first, then outside!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two functions.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "f(x) = 2x + 1",
+          "g(x) = x²",
+          "f(g(3)) = ?"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Two functions."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is f of g of 3 the same as f of 3 times g of 3?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Multiply them?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Which one happens first?",
+      "reply": {
+       "yes": [
+        "Lots of kids multiply them.",
+        "g's answer goes into f. Nothing gets multiplied together."
+       ],
+       "no": "Right! One goes inside the other."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Start inside: g of 3. 3 squared is 9.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "m",
+         "piece": "machine",
+         "at": "full",
+         "rule": "g(x) = x²",
+         "rows": []
+        },
+        {
+         "op": "feed",
+         "id": "m",
+         "input": 3,
+         "out": 9,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Now that 9 goes into f.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "m"
+        },
+        {
+         "op": "put",
+         "id": "m2",
+         "piece": "machine",
+         "at": "full",
+         "rule": "f(x) = 2x + 1",
+         "rows": []
+        },
+        {
+         "op": "feed",
+         "id": "m2",
+         "input": 9,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "2 times 9 is 18, plus 1 is 19. So f of g of 3 is 19.",
+       "do": [
+        {
+         "op": "out",
+         "id": "m2",
+         "value": 19,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "m2"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "f(x) = 2x + 1",
+        "g(x) = x²",
+        "g(f(3)) = ?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Find g of f of 3. Inside first: f of 3 is 7."
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "g(f(3))",
+      "right": 49,
+      "proof": "7 × 7 = 49",
+      "tiles": [
+       49,
+       63,
+       19
+      ],
+      "slip": 63,
+      "then": [
+       {
+        "op": "set",
+        "id": "y",
+        "lines": [
+         "f(3) = 2(3) + 1 = 7",
+         "g(7) = 7² = 49"
+        ]
+       }
+      ],
+      "hint": "Square the 7.",
+      "not_yet": "Not quite yet. 63 is 7 times 9. Put 7 into g: 7 squared is 49.",
+      "after": "49!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "f(g(3)) means do g first, then put its answer into f. Work from the inside out!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "f(x) = 2x + 1",
+        "g(x) = x²",
+        "f(g(3)) = ?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is f(g(3))?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "f(g(3))",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "19",
+        "hear": "19"
+       },
+       {
+        "id": "no",
+        "t": "63",
+        "hear": "63"
+       }
+      ],
+      "right": "ok",
+      "hint": "Do g first, then f.",
+      "not_yet": "Not quite yet. 63 is f(3) times g(3). Put g(3) = 9 into f: 19.",
+      "then": [
+       {
+        "op": "set",
+        "id": "f",
+        "lines": [
+         "g(3) = 3² = 9",
+         "f(9) = 2(9) + 1 = 19"
+        ]
+       }
+      ],
+      "after": [
+       {
+        "t": "Inside first, then outside!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "19. Inside first, then outside."
+    }
+   ]
+  }
+ ]
+}

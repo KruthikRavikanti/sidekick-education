@@ -1,0 +1,360 @@
+{
+ "id": "alg1-bf2-1",
+ "tag": "SEQUENCES · ARITHMETIC",
+ "title": "Count the steps, not the terms",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "F-BF.A.2-1",
+  "name": "Write arithmetic sequences recursively and explicitly",
+  "slip": "Writes 5 + 3n and gets 65"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Adding sequence",
+  "problem": "Arithmetic sequence 5, 8, 11, ... Write an explicit rule and find the 20th term. Recursive rule for 5, 8, 11?",
+  "kid_answer": "",
+  "answer": "a(n) = 5 + 3(n − 1), 62; a(1) = 5, a(n) = a(n − 1) + 3",
+  "open": true
+ },
+ "facts": [
+  "5 + 3 = 8",
+  "8 + 3 = 11",
+  "20 − 1 = 19",
+  "3 × 19 = 57",
+  "5 + 57 = 62",
+  "3 × 20 = 60",
+  "5 + 60 = 65"
+ ],
+ "trick": "The first term has no steps yet. So term n is the start plus n minus 1 steps.",
+ "end": "Count the steps, not the terms!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sequence.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "sequence",
+         "at": "full",
+         "terms": [
+          5,
+          8,
+          11
+         ]
+        }
+       ]
+      },
+      "The sequence 5, 8, 11."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the first term 5 plus one step of 3?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "One step already?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What is the first term?",
+      "reply": {
+       "yes": [
+        "Lots of kids add a step right away.",
+        "The first term is just 5. No steps yet."
+       ],
+       "no": "Right! The first term is just 5."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Each step adds 3.",
+       "do": [
+        {
+         "op": "gaps",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      "Term 1 has no steps. Term 2 has one step. Term n has n minus 1 steps.",
+      {
+       "t": "So a of n equals 5 plus 3 times n minus 1.",
+       "do": [
+        {
+         "op": "rule",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Term 20 has 19 steps. 3 times 19 is 57, and 5 plus 57 is 62.",
+       "do": [
+        {
+         "op": "term",
+         "id": "p",
+         "n": 20,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "5, 8, 11, ..."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Write a recursive rule: how do you get each term from the one before?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Recursive rule",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "a(n) = a(n − 1) + 3",
+        "hear": "a(n) = a(n − 1) + 3"
+       },
+       {
+        "id": "no",
+        "t": "a(n) = 5 + 3n",
+        "hear": "a(n) = 5 + 3n"
+       }
+      ],
+      "right": "ok",
+      "hint": "Each term is the one before, plus 3.",
+      "not_yet": "Not quite yet. 5 + 3n is an explicit rule, and it's one step off. Start at 5, then add 3 to the term before.",
+      "then": [
+       {
+        "op": "set",
+        "id": "y",
+        "lines": [
+         "a(1) = 5",
+         "a(n) = a(n − 1) + 3"
+        ]
+       }
+      ],
+      "after": "a(n) = a(n − 1) + 3!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The first term has no steps yet. So term n is the start plus n minus 1 steps!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "sequence",
+       "at": "full",
+       "terms": [
+        5,
+        8,
+        11
+       ]
+      },
+      {
+       "op": "gaps",
+       "id": "f"
+      },
+      {
+       "op": "rule",
+       "id": "f"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the 20th term?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "20th term",
+      "right": 62,
+      "proof": "5 + 3 × 19 = 62",
+      "tiles": [
+       62,
+       65,
+       60
+      ],
+      "slip": 65,
+      "then": [
+       {
+        "op": "term",
+        "id": "f",
+        "n": 20
+       }
+      ],
+      "hint": "Term 20 has 19 steps of 3.",
+      "not_yet": "Not quite yet. 65 adds 20 steps. Term 20 has only 19 steps: 5 + 57 = 62.",
+      "after": [
+       {
+        "t": "Count the steps, not the terms!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "62. Count the steps, not the terms."
+    }
+   ]
+  }
+ ]
+}

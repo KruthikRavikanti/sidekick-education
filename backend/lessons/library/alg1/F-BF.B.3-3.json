@@ -1,0 +1,441 @@
+{
+ "id": "alg1-bf3-3",
+ "tag": "FUNCTIONS · EVEN AND ODD",
+ "title": "Test both sides",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "F-BF.B.3-3",
+  "name": "Recognize even and odd functions",
+  "slip": "Calls any balanced-looking graph even"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Even or odd?",
+  "problem": "Is f(x) = x² even, odd, or neither? Is f(x) = x³? Is f(x) = x² + x even, odd, or neither?",
+  "kid_answer": "",
+  "answer": "Even; odd; neither",
+  "open": true
+ },
+ "facts": [
+  "2 × 2 = 4",
+  "2 × 2 × 2 = 8",
+  "1 × 1 = 1",
+  "1 + 1 = 2",
+  "1 − 1 = 0"
+ ],
+ "trick": "Put in a number and its opposite. Same answer: even. Opposite answers: odd. Anything else: neither.",
+ "end": "Test both sides!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a graph.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "coordgrid",
+         "at": "full",
+         "big": true,
+         "xmin": -4,
+         "xmax": 4,
+         "ymin": -8,
+         "ymax": 8,
+         "ystep": 2
+        },
+        {
+         "op": "graph",
+         "id": "p",
+         "rule": "x^2",
+         "color": "sun"
+        }
+       ]
+      },
+      "The graph of y = x²."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is x cubed even?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Even?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Even means a mirror in the y-axis.",
+      "reply": {
+       "yes": [
+        "Lots of kids call any balanced graph even.",
+        "x cubed is balanced a different way. Let's test it."
+       ],
+       "no": "Right! Let's test both."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "x squared: 2 squared is 4, and negative 2 squared is also 4.",
+       "do": [
+        {
+         "op": "point",
+         "id": "p",
+         "x": 2,
+         "y": 4,
+         "label": "(2, 4)",
+         "color": "sun",
+         "when": 0.4
+        },
+        {
+         "op": "point",
+         "id": "p",
+         "x": -2,
+         "y": 4,
+         "label": "(−2, 4)",
+         "color": "sun",
+         "when": 0.7
+        }
+       ]
+      },
+      "Same height on both sides: a mirror in the y-axis. So x squared is even.",
+      {
+       "t": "x cubed: 2 cubed is 8, but negative 2 cubed is negative 8.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "q",
+         "piece": "coordgrid",
+         "at": "full",
+         "big": true,
+         "xmin": -3,
+         "xmax": 3,
+         "ymin": -12,
+         "ymax": 12,
+         "ystep": 3
+        },
+        {
+         "op": "graph",
+         "id": "q",
+         "rule": "x^3",
+         "color": "orange",
+         "when": 0.3
+        },
+        {
+         "op": "point",
+         "id": "q",
+         "x": 2,
+         "y": 8,
+         "label": "(2, 8)",
+         "color": "orange",
+         "when": 0.5
+        },
+        {
+         "op": "point",
+         "id": "q",
+         "x": -2,
+         "y": -8,
+         "label": "(−2, −8)",
+         "color": "orange",
+         "when": 0.7
+        }
+       ]
+      },
+      "Opposite heights: it looks the same after a half turn. So x cubed is odd."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "q"
+      },
+      {
+       "op": "put",
+       "id": "p2",
+       "piece": "coordgrid",
+       "at": "full",
+       "big": true,
+       "xmin": -4,
+       "xmax": 4,
+       "ymin": -8,
+       "ymax": 8,
+       "ystep": 2
+      },
+      {
+       "op": "graph",
+       "id": "p2",
+       "rule": "x^2+x",
+       "color": "lime"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Is x squared plus x even, odd, or neither?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "x² + x",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "neither",
+        "hear": "neither"
+       },
+       {
+        "id": "no",
+        "t": "even",
+        "hear": "even"
+       },
+       {
+        "id": "no2",
+        "t": "odd",
+        "hear": "odd"
+       }
+      ],
+      "right": "ok",
+      "hint": "Try x = 1 and x = −1.",
+      "not_yet": "Not quite yet. f(1) is 2 but f(−1) is 0. Not the same, not opposite: neither.",
+      "then": [
+       {
+        "op": "point",
+        "id": "p2",
+        "x": 1,
+        "y": 2,
+        "label": "(1, 2)",
+        "color": "lime"
+       },
+       {
+        "op": "point",
+        "id": "p2",
+        "x": -1,
+        "y": 0,
+        "label": "(−1, 0)",
+        "color": "lime"
+       }
+      ],
+      "after": "Neither!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Put in a number and its opposite. Same answer: even. Opposite answers: odd. Anything else: neither!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p2"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "coordgrid",
+       "at": "full",
+       "big": true,
+       "xmin": -3,
+       "xmax": 3,
+       "ymin": -12,
+       "ymax": 12,
+       "ystep": 3
+      },
+      {
+       "op": "graph",
+       "id": "f",
+       "rule": "x^3",
+       "color": "orange"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Is f(x) = x³ even or odd?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "x³",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "odd",
+        "hear": "odd"
+       },
+       {
+        "id": "no",
+        "t": "even",
+        "hear": "even"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is f(−2) the same as f(2), or the opposite?",
+      "not_yet": "Not quite yet. f(−2) is −8, the opposite of f(2). That makes x³ odd.",
+      "then": [
+       {
+        "op": "point",
+        "id": "f",
+        "x": 2,
+        "y": 8,
+        "label": "(2, 8)",
+        "color": "orange"
+       },
+       {
+        "op": "point",
+        "id": "f",
+        "x": -2,
+        "y": -8,
+        "label": "(−2, −8)",
+        "color": "orange"
+       }
+      ],
+      "after": [
+       {
+        "t": "Test both sides!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Odd. Test both sides."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,410 @@
+{
+ "id": "alg1-if1-2",
+ "tag": "FUNCTIONS · DOMAIN AND RANGE",
+ "title": "Domain in, range out",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "F-IF.A.1-2",
+  "name": "Identify domain and range",
+  "slip": "Swaps domain and range"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Ins and outs",
+  "problem": "Give the domain and range of {(1, 4), (2, 5), (3, 5)}. Domain of f(x) = √x?",
+  "kid_answer": "",
+  "answer": "Domain {1, 2, 3}, range {4, 5}; x ≥ 0",
+  "open": true
+ },
+ "facts": [],
+ "trick": "The domain is every input, the x-values. The range is every output, the y-values.",
+ "end": "Domain in, range out!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are some pairs.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "mapping",
+         "at": "full",
+         "left": [
+          1,
+          2,
+          3
+         ],
+         "right": [
+          4,
+          5
+         ],
+         "pairs": [
+          [
+           1,
+           4
+          ],
+          [
+           2,
+           5
+          ],
+          [
+           3,
+           5
+          ]
+         ],
+         "names": [
+          "domain",
+          "range"
+         ]
+        }
+       ]
+      },
+      "The pairs (1, 4), (2, 5) and (3, 5)."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the domain the list of outputs?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Outputs?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Domain comes first, like x.",
+      "reply": {
+       "yes": [
+        "Lots of kids swap them.",
+        "The domain is the inputs. The range is the outputs."
+       ],
+       "no": "Right! The domain is the inputs."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The inputs are 1, 2 and 3. That's the domain.",
+       "do": [
+        {
+         "op": "color",
+         "id": "p",
+         "from": 1,
+         "style": "sun",
+         "when": 0.3
+        },
+        {
+         "op": "color",
+         "id": "p",
+         "from": 2,
+         "style": "sun",
+         "when": 0.5
+        },
+        {
+         "op": "color",
+         "id": "p",
+         "from": 3,
+         "style": "sun",
+         "when": 0.7
+        }
+       ]
+      },
+      "The outputs are 4 and 5. That's the range.",
+      "5 comes up twice, but you list it just once."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "coordgrid",
+       "at": "full",
+       "big": true,
+       "xmin": -4,
+       "xmax": 8,
+       "ymin": -2,
+       "ymax": 4
+      },
+      {
+       "op": "graph",
+       "id": "y",
+       "rule": "sqrt(x)",
+       "color": "sun"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! f of x is the square root of x. Which inputs work?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Domain",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "x ≥ 0",
+        "hear": "x ≥ 0"
+       },
+       {
+        "id": "no",
+        "t": "all numbers",
+        "hear": "all numbers"
+       }
+      ],
+      "right": "ok",
+      "hint": "Can you take the square root of a negative number?",
+      "not_yet": "Not quite yet. A negative number has no real square root. The graph starts at 0, so x ≥ 0.",
+      "then": [
+       {
+        "op": "point",
+        "id": "y",
+        "x": 0,
+        "y": 0,
+        "label": "starts here",
+        "color": "sun"
+       }
+      ],
+      "after": "x ≥ 0!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The domain is every input, the x-values. The range is every output, the y-values!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "mapping",
+       "at": "full",
+       "left": [
+        1,
+        2,
+        3
+       ],
+       "right": [
+        4,
+        5
+       ],
+       "pairs": [
+        [
+         1,
+         4
+        ],
+        [
+         2,
+         5
+        ],
+        [
+         3,
+         5
+        ]
+       ],
+       "names": [
+        "domain",
+        "range"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the domain of {(1, 4), (2, 5), (3, 5)}?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Domain",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "{1, 2, 3}",
+        "hear": "{1, 2, 3}"
+       },
+       {
+        "id": "no",
+        "t": "{4, 5}",
+        "hear": "{4, 5}"
+       }
+      ],
+      "right": "ok",
+      "hint": "The domain is the inputs.",
+      "not_yet": "Not quite yet. {4, 5} is the range, the outputs. The domain is the inputs: {1, 2, 3}.",
+      "then": [
+       {
+        "op": "color",
+        "id": "f",
+        "from": 1,
+        "style": "sun"
+       },
+       {
+        "op": "color",
+        "id": "f",
+        "from": 2,
+        "style": "sun"
+       },
+       {
+        "op": "color",
+        "id": "f",
+        "from": 3,
+        "style": "sun"
+       }
+      ],
+      "after": [
+       {
+        "t": "Domain in, range out!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "{1, 2, 3}. Domain in, range out."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,420 @@
+{
+ "id": "alg1-if4-2",
+ "tag": "GRAPHS · END BEHAVIOR",
+ "title": "Look past the window",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "F-IF.B.4-2",
+  "name": "Describe end behavior and symmetry",
+  "slip": "Describes only what fits in the window"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Far, far away",
+  "problem": "As x gets very large, what happens to y = −x²? Is y = x² symmetric about the y-axis?",
+  "kid_answer": "",
+  "answer": "It goes down without bound; yes",
+  "open": true
+ },
+ "facts": [
+  "2 × 2 = 4",
+  "3 × 3 = 9",
+  "8 × 8 = 64"
+ ],
+ "trick": "End behavior is what the graph does far past the window. Ask what the rule does when x gets huge.",
+ "end": "Look past the window!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a graph.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "coordgrid",
+         "at": "full",
+         "big": true,
+         "xmin": -3,
+         "xmax": 3,
+         "ymin": -9,
+         "ymax": 1
+        },
+        {
+         "op": "graph",
+         "id": "p",
+         "rule": "-x^2",
+         "color": "sun"
+        }
+       ]
+      },
+      "The graph of y = −x²."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does the graph stop at the edge of the picture?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Stop there?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "The rule keeps working for bigger x.",
+      "reply": {
+       "yes": [
+        "Lots of kids think so.",
+        "The rule keeps going. The picture just shows a small window."
+       ],
+       "no": "Right! Let's zoom out."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "At x equals 2, y is negative 4.",
+       "do": [
+        {
+         "op": "point",
+         "id": "p",
+         "x": 2,
+         "y": -4,
+         "label": "(2, −4)",
+         "color": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Zoom out. At x equals 8, y is negative 64.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "coordgrid",
+         "at": "full",
+         "big": true,
+         "xmin": -10,
+         "xmax": 10,
+         "ymin": -100,
+         "ymax": 10,
+         "step": 2,
+         "ystep": 10
+        },
+        {
+         "op": "graph",
+         "id": "w",
+         "rule": "-x^2",
+         "color": "sun",
+         "when": 0.4
+        },
+        {
+         "op": "point",
+         "id": "w",
+         "x": 8,
+         "y": -64,
+         "label": "(8, −64)",
+         "color": "sun",
+         "when": 0.7
+        }
+       ]
+      },
+      "As x grows, y keeps going down and down. It never stops."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "coordgrid",
+       "at": "full",
+       "big": true,
+       "xmin": -4,
+       "xmax": 4,
+       "ymin": -1,
+       "ymax": 10
+      },
+      {
+       "op": "graph",
+       "id": "y",
+       "rule": "x^2",
+       "color": "sun"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Is y equals x squared symmetric about the y-axis?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Symmetric?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Compare x = 2 and x = −2.",
+      "not_yet": "Not quite yet. 2 squared and −2 squared are both 4. Each side mirrors the other.",
+      "then": [
+       {
+        "op": "point",
+        "id": "y",
+        "x": 2,
+        "y": 4,
+        "label": "(2, 4)",
+        "color": "sun"
+       },
+       {
+        "op": "point",
+        "id": "y",
+        "x": -2,
+        "y": 4,
+        "label": "(−2, 4)",
+        "color": "sun"
+       }
+      ],
+      "after": "Yes! A mirror in the y-axis."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "End behavior is what the graph does far past the window. Ask what the rule does when x gets huge!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "coordgrid",
+       "at": "full",
+       "big": true,
+       "xmin": -3,
+       "xmax": 3,
+       "ymin": -9,
+       "ymax": 1
+      },
+      {
+       "op": "graph",
+       "id": "f",
+       "rule": "-x^2",
+       "color": "sun"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does y = −x² do as x gets very large?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "As x grows",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "y keeps going down",
+        "hear": "y keeps going down"
+       },
+       {
+        "id": "no",
+        "t": "y stops at −9",
+        "hear": "y stops at −9"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does the rule stop anywhere?",
+      "not_yet": "Not quite yet. −9 is just the edge of the picture. −x² keeps going down without end.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "coordgrid",
+        "at": "full",
+        "big": true,
+        "xmin": -10,
+        "xmax": 10,
+        "ymin": -100,
+        "ymax": 10,
+        "step": 2,
+        "ystep": 10
+       },
+       {
+        "op": "graph",
+        "id": "f2",
+        "rule": "-x^2",
+        "color": "sun"
+       }
+      ],
+      "after": [
+       {
+        "t": "Look past the window!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "It keeps going down. Look past the window."
+    }
+   ]
+  }
+ ]
+}

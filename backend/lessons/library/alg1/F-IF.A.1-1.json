@@ -1,0 +1,473 @@
+{
+ "id": "alg1-if1-1",
+ "tag": "FUNCTIONS · WHAT IS A FUNCTION",
+ "title": "One input, one output",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "F-IF.A.1-1",
+  "name": "Know each input has exactly one output",
+  "slip": "Thinks a shared output breaks the rule"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Function or not?",
+  "problem": "Is {(1, 2), (2, 2), (3, 5)} a function? Is {(1, 2), (1, 3)}? Can two inputs share the same output in a function?",
+  "kid_answer": "",
+  "answer": "Yes; no; yes",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A function gives each input exactly one output. Two inputs can share an output, but one input can't have two.",
+ "end": "One input, one output!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are some pairs.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "mapping",
+         "at": "full",
+         "left": [
+          1,
+          2,
+          3
+         ],
+         "right": [
+          2,
+          5
+         ],
+         "pairs": [
+          [
+           1,
+           2
+          ],
+          [
+           2,
+           2
+          ],
+          [
+           3,
+           5
+          ]
+         ],
+         "names": [
+          "input",
+          "output"
+         ]
+        }
+       ]
+      },
+      "The pairs (1, 2), (2, 2) and (3, 5)."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "In a function, can one input go to two outputs?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Two outputs?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Think of a machine: one number in.",
+      "reply": {
+       "yes": [
+        "Lots of kids mix up the rule.",
+        "Each input gets exactly one output. One input can't go two places."
+       ],
+       "no": "Right! Just one output each."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Each input has one arrow: 1 goes to 2, 2 goes to 2, 3 goes to 5.",
+       "do": [
+        {
+         "op": "color",
+         "id": "p",
+         "from": 1,
+         "style": "sun",
+         "when": 0.3
+        },
+        {
+         "op": "color",
+         "id": "p",
+         "from": 2,
+         "style": "sun",
+         "when": 0.5
+        },
+        {
+         "op": "color",
+         "id": "p",
+         "from": 3,
+         "style": "sun",
+         "when": 0.7
+        }
+       ]
+      },
+      "1 and 2 share the output 2. That's fine: it's a function.",
+      {
+       "t": "Now (1, 2) and (1, 3). Input 1 has two arrows.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "mapping",
+         "at": "full",
+         "left": [
+          1
+         ],
+         "right": [
+          2,
+          3
+         ],
+         "pairs": [
+          [
+           1,
+           2
+          ],
+          [
+           1,
+           3
+          ]
+         ],
+         "names": [
+          "input",
+          "output"
+         ]
+        },
+        {
+         "op": "color",
+         "id": "w",
+         "from": 1,
+         "style": "orange",
+         "when": 0.6
+        }
+       ]
+      },
+      "One input with two outputs: not a function."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "mapping",
+       "at": "full",
+       "left": [
+        1,
+        2,
+        3
+       ],
+       "right": [
+        2,
+        5
+       ],
+       "pairs": [
+        [
+         1,
+         2
+        ],
+        [
+         2,
+         2
+        ],
+        [
+         3,
+         5
+        ]
+       ],
+       "names": [
+        "input",
+        "output"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Can two inputs share the same output in a function?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Share an output?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Look at inputs 1 and 2.",
+      "not_yet": "Not quite yet. 1 and 2 both go to 2, and each still has just one arrow. Sharing is fine.",
+      "then": [
+       {
+        "op": "color",
+        "id": "y",
+        "from": 1,
+        "style": "sun"
+       },
+       {
+        "op": "color",
+        "id": "y",
+        "from": 2,
+        "style": "sun"
+       }
+      ],
+      "after": "Yes! Sharing is fine."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A function gives each input exactly one output. Two inputs can share an output, but one input can't have two!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "mapping",
+       "at": "full",
+       "left": [
+        1,
+        2,
+        3
+       ],
+       "right": [
+        2,
+        5
+       ],
+       "pairs": [
+        [
+         1,
+         2
+        ],
+        [
+         2,
+         2
+        ],
+        [
+         3,
+         5
+        ]
+       ],
+       "names": [
+        "input",
+        "output"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Is {(1, 2), (2, 2), (3, 5)} a function?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A function?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no, 2 repeats",
+        "hear": "no, 2 repeats"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does any input have two arrows?",
+      "not_yet": "Not quite yet. 2 is an output twice, and that's allowed. Every input has one arrow, so it's a function.",
+      "then": [
+       {
+        "op": "color",
+        "id": "f",
+        "from": 1,
+        "style": "sun"
+       },
+       {
+        "op": "color",
+        "id": "f",
+        "from": 2,
+        "style": "sun"
+       },
+       {
+        "op": "color",
+        "id": "f",
+        "from": 3,
+        "style": "sun"
+       }
+      ],
+      "after": [
+       {
+        "t": "One input, one output!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Yes. One input, one output."
+    }
+   ]
+  }
+ ]
+}

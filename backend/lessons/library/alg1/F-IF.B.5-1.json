@@ -1,0 +1,375 @@
+{
+ "id": "alg1-if5-1",
+ "tag": "FUNCTIONS · SENSIBLE DOMAIN",
+ "title": "The story sets the domain",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "F-IF.B.5-1",
+  "name": "Relate the domain to the graph and the situation",
+  "slip": "Says all real numbers, even negative time"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "What makes sense?",
+  "problem": "h(t) is a ball's height from when it is thrown until it lands at t = 4. What is a sensible domain? C(n) is the cost of n tickets. Can n be 2.5?",
+  "kid_answer": "",
+  "answer": "0 ≤ t ≤ 4; no, whole numbers only",
+  "open": true
+ },
+ "facts": [
+  "64 × 4 = 256",
+  "16 × 16 = 256",
+  "256 − 256 = 0"
+ ],
+ "trick": "Ask what makes sense in the story. Time can't go below 0, and the flight ends when the ball lands.",
+ "end": "The story sets the domain!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a graph.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "coordgrid",
+         "at": "full",
+         "big": true,
+         "xmin": -1,
+         "xmax": 5,
+         "ymin": -20,
+         "ymax": 80,
+         "ystep": 20,
+         "xlabel": "seconds",
+         "ylabel": "feet"
+        },
+        {
+         "op": "graph",
+         "id": "p",
+         "rule": "64x - 16x^2",
+         "color": "orange"
+        }
+       ]
+      },
+      "A ball's height: h(t) = 64t − 16t²."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "In this story, can t be negative 1?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "t = −1?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What was happening before the throw?",
+      "reply": {
+       "yes": [
+        "The rule allows it, but the story doesn't.",
+        "Before the throw, there's no flight to measure."
+       ],
+       "no": "Right! Time starts at the throw."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "The rule works for any t, even negative t.",
+      {
+       "t": "But the ball is thrown at 0 seconds and lands at 4 seconds.",
+       "do": [
+        {
+         "op": "point",
+         "id": "p",
+         "x": 0,
+         "y": 0,
+         "label": "thrown",
+         "color": "sun",
+         "when": 0.3
+        },
+        {
+         "op": "point",
+         "id": "p",
+         "x": 4,
+         "y": 0,
+         "label": "lands",
+         "color": "sun",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "So the sensible domain is t from 0 to 4.",
+       "do": [
+        {
+         "op": "graph",
+         "id": "p",
+         "rule": "64x - 16x^2 + 0*sqrt(x*(4-x))",
+         "color": "sun",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "C(n): cost of n tickets",
+        "n = 2.5 ?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! C of n is the cost of n tickets. Can n be 2.5?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "n = 2.5?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no, whole tickets",
+        "hear": "no, whole tickets"
+       },
+       {
+        "id": "no",
+        "t": "yes",
+        "hear": "yes"
+       }
+      ],
+      "right": "ok",
+      "hint": "Can you buy half a ticket?",
+      "not_yet": "Not quite yet. You can't buy half a ticket, so n must be a whole number.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "n = 0, 1, 2, 3, ..."
+       }
+      ],
+      "after": "No! Whole tickets only."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Ask what makes sense in the story. Time can't go below 0, and the flight ends when the ball lands!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "coordgrid",
+       "at": "full",
+       "big": true,
+       "xmin": -1,
+       "xmax": 5,
+       "ymin": -20,
+       "ymax": 80,
+       "ystep": 20,
+       "xlabel": "seconds",
+       "ylabel": "feet"
+      },
+      {
+       "op": "graph",
+       "id": "f",
+       "rule": "64x - 16x^2",
+       "color": "orange"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is a sensible domain for h(t)?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Domain",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "0 ≤ t ≤ 4",
+        "hear": "0 ≤ t ≤ 4"
+       },
+       {
+        "id": "no",
+        "t": "all real numbers",
+        "hear": "all real numbers"
+       }
+      ],
+      "right": "ok",
+      "hint": "Can time be negative here?",
+      "not_yet": "Not quite yet. The rule works for every t, but the ball only flies from 0 to 4 seconds.",
+      "then": [
+       {
+        "op": "graph",
+        "id": "f",
+        "rule": "64x - 16x^2 + 0*sqrt(x*(4-x))",
+        "color": "sun"
+       }
+      ],
+      "after": [
+       {
+        "t": "The story sets the domain!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "0 ≤ t ≤ 4. The story sets the domain."
+    }
+   ]
+  }
+ ]
+}

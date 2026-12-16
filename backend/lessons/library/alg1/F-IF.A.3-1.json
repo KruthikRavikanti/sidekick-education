@@ -1,0 +1,405 @@
+{
+ "id": "alg1-if3-1",
+ "tag": "FUNCTIONS · SEQUENCES",
+ "title": "Term number in, term out",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "F-IF.A.3-1",
+  "name": "Know a sequence is a function on the integers",
+  "slip": "Sees only a list and can't name the input"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "A list as a function",
+  "problem": "The sequence 3, 5, 7, 9 can be written f(1) = 3, f(2) = 5. What is f(4)? What is the domain? For f(n) = 4n − 1, find f(5).",
+  "kid_answer": "",
+  "answer": "9, positive whole numbers; 19",
+  "open": true
+ },
+ "facts": [
+  "4 × 5 = 20",
+  "20 − 1 = 19",
+  "20 + 1 = 21"
+ ],
+ "trick": "A sequence is a function. The input is the term number: 1, 2, 3 and so on. The output is the term.",
+ "end": "Term number in, term out!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sequence.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "3, 5, 7, 9"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "The sequence 3, 5, 7, 9."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the term number the input?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Term number?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "f(1) = 3: what went in?",
+      "reply": {
+       "no": [
+        "It is!",
+        "The input is which term: 1st, 2nd, 3rd. The output is the term itself."
+       ],
+       "yes": "Right! Let's map it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Number the terms. Term 1 is 3, and term 2 is 5.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "mapping",
+         "at": "full",
+         "left": [
+          1,
+          2,
+          3,
+          4
+         ],
+         "right": [
+          3,
+          5,
+          7,
+          9
+         ],
+         "pairs": [
+          [
+           1,
+           3
+          ],
+          [
+           2,
+           5
+          ]
+         ],
+         "names": [
+          "n",
+          "f(n)"
+         ]
+        }
+       ]
+      },
+      {
+       "t": "Each term number goes to one term. That's a function.",
+       "do": [
+        {
+         "op": "arrow",
+         "id": "w",
+         "from": 3,
+         "to": 7,
+         "when": 0.4
+        },
+        {
+         "op": "arrow",
+         "id": "w",
+         "from": 4,
+         "to": 9,
+         "when": 0.7
+        }
+       ]
+      },
+      "So f of 4 is 9. The inputs are 1, 2, 3 and so on: positive whole numbers."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "f(n) = 4n − 1",
+        "f(5) = ?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! f of n is 4n minus 1. Find f of 5."
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "f(5)",
+      "right": 19,
+      "proof": "4 × 5 − 1 = 19",
+      "tiles": [
+       19,
+       21,
+       20
+      ],
+      "slip": 21,
+      "then": [
+       {
+        "op": "set",
+        "id": "y",
+        "lines": [
+         "f(5) = 4(5) − 1",
+         "= 20 − 1 = 19"
+        ]
+       }
+      ],
+      "hint": "Put 5 in for n.",
+      "not_yet": "Not quite yet. 21 adds the 1. It's 4 × 5 = 20, minus 1: 19.",
+      "after": "19!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A sequence is a function. The input is the term number: 1, 2, 3 and so on. The output is the term!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "mapping",
+       "at": "full",
+       "left": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "right": [
+        3,
+        5,
+        7,
+        9
+       ],
+       "pairs": [
+        [
+         1,
+         3
+        ],
+        [
+         2,
+         5
+        ]
+       ],
+       "names": [
+        "n",
+        "f(n)"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the domain of the sequence?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Domain",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "positive whole numbers",
+        "hear": "positive whole numbers"
+       },
+       {
+        "id": "no",
+        "t": "3, 5, 7, 9",
+        "hear": "3, 5, 7, 9"
+       }
+      ],
+      "right": "ok",
+      "hint": "What goes in?",
+      "not_yet": "Not quite yet. 3, 5, 7, 9 are the outputs. The inputs are the term numbers: 1, 2, 3 and so on.",
+      "then": [
+       {
+        "op": "arrow",
+        "id": "f",
+        "from": 3,
+        "to": 7
+       },
+       {
+        "op": "arrow",
+        "id": "f",
+        "from": 4,
+        "to": 9
+       }
+      ],
+      "after": [
+       {
+        "t": "Term number in, term out!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Positive whole numbers. Term number in, term out."
+    }
+   ]
+  }
+ ]
+}

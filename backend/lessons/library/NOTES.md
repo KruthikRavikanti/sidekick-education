@@ -718,3 +718,12 @@
 - `write` raises superscript digits (¹²) and the font raises ᵗ, so "(¹²√1.15)¹²ᵗ" and "1.0117¹²ᵗ" look right. Avoid caret notation like 1.15^(1/12) on the board.
 - `halfplane` draws the boundary solid or dashed from the sign, and its `test` op prints the substituted check, so test, then shade, is the whole picture.
 - `coordgrid` `graph` with a rule like "70+110*0.9^x" plus a dashed `line` at 70 shows a function as a sum of a decaying part and a constant.
+
+## Algebra 1, part 3: building and reading functions (F-BF.A.1-3 to F-IF.B.6-1)
+
+- `machine` with one rule at a time shows composition best: feed 3 into g, put it away, then feed 9 into f. Two machines on one board crowd it.
+- `mapping` with names ["input", "output"] or ["domain", "range"] carries the function and domain lessons; color an input's arrows with `color` and "from".
+- On dark boards, sun and lime curves look alike. For three graphs at once, use cream for the parent, orange and lime for the changes.
+- `coordgrid` `graph` skips points where the rule is not a number, so "rule + 0*sqrt(x*(4-x))" draws only 0 ≤ x ≤ 4. Good for a domain that the story sets.
+- Keep labelled points about two squares inside the grid edge, or the label is clipped (x³ needs y to ±12 for the point (2, 8)).
+- `shiftgraph` with `parent` and `rule` rewrites the rule after each shift, so "inside goes opposite" needs no extra board text.
