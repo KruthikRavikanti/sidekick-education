@@ -1,0 +1,357 @@
+{
+ "id": "alg2-ic3-1",
+ "tag": "STATISTICS · KINDS OF STUDY",
+ "title": "Who chose the treatment?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "S-IC.B.3-1",
+  "name": "Tell the three study types apart",
+  "slip": "Calls an experiment a survey"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "What kind of study?",
+  "problem": "Researchers randomly assign 50 people to a new drug and 50 to a placebo. Survey, experiment, or observational study?",
+  "kid_answer": "",
+  "answer": "Experiment",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A survey asks questions. An observational study watches what people already do. An experiment has the researchers assign the treatment.",
+ "end": "Who chose the treatment?",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are three kinds of study.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "bins",
+         "at": "full",
+         "bins": [
+          "survey",
+          "experiment",
+          "observational"
+         ],
+         "cards": [
+          "ask opinions",
+          "assign drug or placebo",
+          "record what people do"
+         ]
+        }
+       ]
+      },
+      "Three kinds of study, and three things researchers might do."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "In this study, did the researchers choose who gets the drug?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "They chose?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "They randomly assigned people.",
+      "reply": {
+       "no": [
+        "They did.",
+        "They randomly assigned the drug and the placebo."
+       ],
+       "yes": "Right! They chose."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Asking people's opinions is a survey.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "p",
+         "card": "ask opinions",
+         "bin": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Assigning a drug or a placebo is an experiment.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "p",
+         "card": "assign drug or placebo",
+         "bin": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Recording what people already do is observational.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "p",
+         "card": "record what people do",
+         "bin": 2,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "record coffee people drink",
+        "and their health"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Researchers record how much coffee people already drink, and their health. What kind of study?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Kind",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "observational",
+        "hear": "observational"
+       },
+       {
+        "id": "no",
+        "t": "experiment",
+        "hear": "experiment"
+       }
+      ],
+      "right": "ok",
+      "hint": "Did the researchers choose who drinks coffee?",
+      "not_yet": "Not quite yet. They only watched what people already do: observational.",
+      "then": [],
+      "after": "Observational!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A survey asks questions. An observational study watches what people already do. An experiment has the researchers assign the treatment!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "bins",
+       "at": "full",
+       "bins": [
+        "survey",
+        "experiment",
+        "observational"
+       ],
+       "cards": [
+        "ask opinions",
+        "assign drug or placebo",
+        "record what people do"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What kind of study is it?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Drug and placebo",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "experiment",
+        "hear": "experiment"
+       },
+       {
+        "id": "no",
+        "t": "survey",
+        "hear": "survey"
+       }
+      ],
+      "right": "ok",
+      "hint": "Who chose the treatment?",
+      "not_yet": "Not quite yet. Nobody was just asked questions. The researchers assigned the treatment: an experiment.",
+      "then": [
+       {
+        "op": "drop",
+        "id": "f",
+        "card": "assign drug or placebo",
+        "bin": 1
+       }
+      ],
+      "after": [
+       {
+        "t": "Who chose the treatment?",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "An experiment. Ask who chose the treatment."
+    }
+   ]
+  }
+ ]
+}

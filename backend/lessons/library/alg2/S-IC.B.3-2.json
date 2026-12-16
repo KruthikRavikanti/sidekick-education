@@ -1,0 +1,332 @@
+{
+ "id": "alg2-ic3-2",
+ "tag": "STATISTICS · RANDOM WHAT?",
+ "title": "Sample to generalize, assign to show cause",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "S-IC.B.3-2",
+  "name": "Explain how randomization relates to each study type",
+  "slip": "Thinks a random sample shows cause"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Cause or not?",
+  "problem": "A random sample survey finds coffee drinkers live longer. Can you conclude coffee causes longer life?",
+  "kid_answer": "",
+  "answer": "No, only an experiment with random assignment supports cause",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Random sampling lets results fit the whole population. Only random assignment, in an experiment, can show cause and effect.",
+ "end": "Sample to generalize, assign to show cause!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two kinds of random.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "bins",
+         "at": "full",
+         "bins": [
+          "random sample",
+          "random assignment"
+         ],
+         "cards": [
+          "fits the population",
+          "shows cause and effect"
+         ]
+        }
+       ]
+      },
+      "Two kinds of random, and what each one lets you say."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does a random sample prove that coffee causes longer life?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Proves cause?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Coffee drinkers might differ in other ways.",
+      "reply": {
+       "yes": [
+        "Not cause.",
+        "Coffee drinkers might also exercise more, or eat differently."
+       ],
+       "no": "Right! Not cause."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "A random sample lets the results fit the whole population.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "p",
+         "card": "fits the population",
+         "bin": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Random assignment balances out other differences, so it can show cause.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "p",
+         "card": "shows cause and effect",
+         "bin": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      "This coffee study only sampled. It can't show cause."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! What does random assignment let you conclude?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Random assignment",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "cause and effect",
+        "hear": "cause and effect"
+       },
+       {
+        "id": "no",
+        "t": "fits the population",
+        "hear": "fits the population"
+       }
+      ],
+      "right": "ok",
+      "hint": "It balances the groups.",
+      "not_yet": "Not quite yet. Fitting the population comes from random sampling. Random assignment shows cause.",
+      "then": [],
+      "after": "Cause and effect!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Random sampling lets results fit the whole population. Only random assignment, in an experiment, can show cause and effect!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "bins",
+       "at": "full",
+       "bins": [
+        "random sample",
+        "random assignment"
+       ],
+       "cards": [
+        "fits the population",
+        "shows cause and effect"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Does coffee cause longer life?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Coffee causes long life?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "can't conclude",
+        "hear": "can't conclude"
+       },
+       {
+        "id": "no",
+        "t": "yes, proven",
+        "hear": "yes, proven"
+       }
+      ],
+      "right": "ok",
+      "hint": "Was anyone assigned to drink coffee?",
+      "not_yet": "Not quite yet. It was a sample, not an experiment, so it can't show cause.",
+      "then": [
+       {
+        "op": "drop",
+        "id": "f",
+        "card": "fits the population",
+        "bin": 0
+       },
+       {
+        "op": "drop",
+        "id": "f",
+        "card": "shows cause and effect",
+        "bin": 1
+       }
+      ],
+      "after": [
+       {
+        "t": "Sample to generalize, assign to show cause!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Can't tell. Assign to show cause."
+    }
+   ]
+  }
+ ]
+}

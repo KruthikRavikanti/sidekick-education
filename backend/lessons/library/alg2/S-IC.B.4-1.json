@@ -1,0 +1,463 @@
+{
+ "id": "alg2-ic4-1",
+ "tag": "STATISTICS · ESTIMATING",
+ "title": "About, not exactly",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "S-IC.B.4-1",
+  "name": "Estimate a population mean or proportion from a sample",
+  "slip": "States the estimate as exact"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Estimate it",
+  "problem": "In a random sample of 400 people, 240 support a plan. Estimate the percent of the population that supports it.",
+  "kid_answer": "",
+  "answer": "About 60%",
+  "open": true
+ },
+ "facts": [
+  "240 ÷ 400 = 0.6",
+  "0.6 × 100 = 60",
+  "12 ÷ 20 = 0.6",
+  "11 ÷ 20 = 0.55",
+  "0.55 × 100 = 55"
+ ],
+ "trick": "The sample percent is the best estimate for everyone. But another sample would land a little differently, so say \"about\".",
+ "end": "About, not exactly!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a crowd.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "sample",
+         "at": "full",
+         "rows": 10,
+         "cols": 10,
+         "marked": [
+          1,
+          2,
+          4,
+          7,
+          8,
+          10,
+          11,
+          12,
+          14,
+          18,
+          20,
+          25,
+          26,
+          28,
+          29,
+          30,
+          31,
+          33,
+          34,
+          35,
+          36,
+          39,
+          40,
+          41,
+          43,
+          44,
+          45,
+          46,
+          47,
+          49,
+          50,
+          51,
+          53,
+          58,
+          59,
+          62,
+          64,
+          65,
+          66,
+          67,
+          68,
+          70,
+          72,
+          73,
+          77,
+          78,
+          79,
+          80,
+          82,
+          83,
+          87,
+          88,
+          89,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99
+         ],
+         "trait": "yes"
+        }
+       ]
+      },
+      "A crowd of 100 with hidden answers."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Would a second sample give exactly the same percent?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Exactly the same?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Different people get picked.",
+      "reply": {
+       "yes": [
+        "It wobbles.",
+        "Different people get picked, so the percent shifts a little."
+       ],
+       "no": "Right! It wobbles."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "240 out of 400 is 0.6: about 60%.",
+       "do": [
+        {
+         "op": "pick",
+         "id": "p",
+         "every": 5,
+         "from": 0,
+         "when": 0.4
+        },
+        {
+         "op": "estimate",
+         "id": "p",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Try another sample of the same crowd: 11 of 20, about 55%.",
+       "do": [
+        {
+         "op": "clear",
+         "id": "p",
+         "when": 0.2
+        },
+        {
+         "op": "pick",
+         "id": "p",
+         "every": 5,
+         "from": 2,
+         "when": 0.4
+        },
+        {
+         "op": "estimate",
+         "id": "p",
+         "when": 0.7
+        }
+       ]
+      },
+      "Each sample lands a bit differently. So the estimate is about 60%."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Would another sample give exactly 60%?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Exactly 60%?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "probably not",
+        "hear": "probably not"
+       },
+       {
+        "id": "no",
+        "t": "yes, always",
+        "hear": "yes, always"
+       }
+      ],
+      "right": "ok",
+      "hint": "Did our two samples match?",
+      "not_yet": "Not quite yet. Our two samples gave 60% and 55%. Samples wobble.",
+      "then": [],
+      "after": "Probably not!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The sample percent is the best estimate for everyone. But another sample would land a little differently, so say \"about\"!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "sample",
+       "at": "full",
+       "rows": 10,
+       "cols": 10,
+       "marked": [
+        1,
+        2,
+        4,
+        7,
+        8,
+        10,
+        11,
+        12,
+        14,
+        18,
+        20,
+        25,
+        26,
+        28,
+        29,
+        30,
+        31,
+        33,
+        34,
+        35,
+        36,
+        39,
+        40,
+        41,
+        43,
+        44,
+        45,
+        46,
+        47,
+        49,
+        50,
+        51,
+        53,
+        58,
+        59,
+        62,
+        64,
+        65,
+        66,
+        67,
+        68,
+        70,
+        72,
+        73,
+        77,
+        78,
+        79,
+        80,
+        82,
+        83,
+        87,
+        88,
+        89,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99
+       ],
+       "trait": "yes"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What percent support it?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Percent",
+      "right": 60,
+      "proof": "0.6 × 100 = 60",
+      "tiles": [
+       60,
+       40,
+       24
+      ],
+      "slip": 24,
+      "then": [
+       {
+        "op": "clear",
+        "id": "f"
+       },
+       {
+        "op": "pick",
+        "id": "f",
+        "every": 5,
+        "from": 0
+       },
+       {
+        "op": "estimate",
+        "id": "f"
+       }
+      ],
+      "hint": "240 ÷ 400.",
+      "not_yet": "Not quite yet. 24 drops a zero. 240 ÷ 400 = 0.6, so about 60%.",
+      "after": [
+       {
+        "t": "About, not exactly!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "About 60%. About, not exactly."
+    }
+   ]
+  }
+ ]
+}

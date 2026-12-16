@@ -1,0 +1,350 @@
+{
+ "id": "alg2-rn2-1",
+ "tag": "EXPONENTS · TWO WAYS TO WRITE IT",
+ "title": "Power over root",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "N-RN.A.2-1",
+  "name": "Convert between radical and rational exponent form",
+  "slip": "Puts the root number on top"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Rewrite it",
+  "problem": "Write the cube root of x² with a fraction exponent.",
+  "kid_answer": "",
+  "answer": "x^(2/3)",
+  "open": true
+ },
+ "facts": [
+  "1 + 1 = 2",
+  "2 + 1 = 3",
+  "3 + 1 = 4"
+ ],
+ "trick": "A fraction exponent is power over root. The cube root goes on the bottom, the power 2 goes on top: x^(2/3).",
+ "end": "Power over root!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a root.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "∛(x²)"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "The cube root of x squared."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does the 3 from the cube root go on top?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "3 on top?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Power over root.",
+      "reply": {
+       "yes": [
+        "The root goes underneath.",
+        "The power goes on top and the root on the bottom."
+       ],
+       "no": "Right! The root goes under."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The power inside is 2. It goes on top.",
+       "do": [
+        {
+         "op": "line",
+         "id": "p",
+         "text": "power 2 → top",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "The root is a cube root: 3. It goes on the bottom.",
+       "do": [
+        {
+         "op": "line",
+         "id": "p",
+         "text": "root 3 → bottom",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "So the cube root of x² is x^(2/3).",
+       "do": [
+        {
+         "op": "line",
+         "id": "p",
+         "text": "= x^(2/3)",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "x^(3/4)"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Write x to the three fourths as a radical."
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Radical",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "⁴√(x³)",
+        "hear": "⁴√(x³)"
+       },
+       {
+        "id": "no",
+        "t": "∛(x⁴)",
+        "hear": "∛(x⁴)"
+       }
+      ],
+      "right": "ok",
+      "hint": "The bottom number is the root.",
+      "not_yet": "Not quite yet. The 4 on the bottom is the root, and the 3 on top is the power: ⁴√(x³).",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "= ⁴√(x³)"
+       }
+      ],
+      "after": "⁴√(x³)!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A fraction exponent is power over root. The cube root goes on the bottom, the power 2 goes on top: x^(2/3)!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "∛(x²)"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How do you write ∛(x²)?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "∛(x²)",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "x^(2/3)",
+        "hear": "x^(2/3)"
+       },
+       {
+        "id": "no",
+        "t": "x^(3/2)",
+        "hear": "x^(3/2)"
+       }
+      ],
+      "right": "ok",
+      "hint": "Power over root.",
+      "not_yet": "Not quite yet. x^(3/2) puts the root on top. Power over root: x^(2/3).",
+      "then": [
+       {
+        "op": "line",
+        "id": "f",
+        "text": "= x^(2/3)"
+       }
+      ],
+      "after": [
+       {
+        "t": "Power over root!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "x^(2/3). Power over root."
+    }
+   ]
+  }
+ ]
+}

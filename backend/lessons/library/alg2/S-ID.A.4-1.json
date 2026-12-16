@@ -1,0 +1,365 @@
+{
+ "id": "alg2-id4-1",
+ "tag": "STATISTICS · BELL SHAPES",
+ "title": "Bell model for bell shapes",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "S-ID.A.4-1",
+  "name": "Use mean and SD to fit a normal distribution",
+  "slip": "Uses the normal model for any data"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Normal or not?",
+  "problem": "Incomes in a town are strongly skewed right. Should you use a normal model?",
+  "kid_answer": "",
+  "answer": "No",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A normal model is a symmetric bell. Use it only when the data look like one. Skewed data, with a long tail on one side, don't fit.",
+ "end": "Bell model for bell shapes!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a histogram.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "histogram",
+         "at": "full",
+         "start": 0,
+         "size": 20,
+         "counts": [
+          9,
+          6,
+          3,
+          2,
+          1,
+          1
+         ],
+         "max": 10,
+         "step": 2,
+         "title": "incomes (thousands)"
+        }
+       ]
+      },
+      "Incomes in a town: most are low, a few are very high."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is this histogram shaped like a bell?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Bell shaped?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Look at the long tail.",
+      "reply": {
+       "yes": [
+        "It leans.",
+        "Most bars are on the left with a long tail to the right."
+       ],
+       "no": "Right! It leans."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Most incomes are low, with a long tail of high ones to the right.",
+       "do": [
+        {
+         "op": "point",
+         "id": "p",
+         "i": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      "A bell is the same on both sides. This isn't.",
+      {
+       "t": "So a normal model doesn't fit these incomes.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "bell",
+         "at": "full",
+         "mean": 70,
+         "sd": 10,
+         "unit": "score"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "histogram",
+       "at": "full",
+       "start": 150,
+       "size": 5,
+       "counts": [
+        1,
+        3,
+        7,
+        9,
+        7,
+        3,
+        1
+       ],
+       "max": 10,
+       "step": 2,
+       "title": "heights (cm)"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Here are adult heights. Is a normal model reasonable?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Normal model?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Is it the same on both sides?",
+      "not_yet": "Not quite yet. The heights rise and fall evenly around the middle: a bell.",
+      "then": [
+       {
+        "op": "point",
+        "id": "y",
+        "i": 3
+       }
+      ],
+      "after": "Yes!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A normal model is a symmetric bell. Use it only when the data look like one. Skewed data, with a long tail on one side, don't fit!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "histogram",
+       "at": "full",
+       "start": 0,
+       "size": 20,
+       "counts": [
+        9,
+        6,
+        3,
+        2,
+        1,
+        1
+       ],
+       "max": 10,
+       "step": 2,
+       "title": "incomes (thousands)"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Should you use a normal model?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Skewed incomes",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no normal model",
+        "hear": "no normal model"
+       },
+       {
+        "id": "no",
+        "t": "use a normal model",
+        "hear": "use a normal model"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is the shape a bell?",
+      "not_yet": "Not quite yet. Skewed data aren't a bell, so a normal model doesn't fit.",
+      "then": [],
+      "after": [
+       {
+        "t": "Bell model for bell shapes!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "No. Bell model for bell shapes."
+    }
+   ]
+  }
+ ]
+}

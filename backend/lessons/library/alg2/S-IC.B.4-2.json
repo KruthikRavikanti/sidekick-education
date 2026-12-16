@@ -1,0 +1,378 @@
+{
+ "id": "alg2-ic4-2",
+ "tag": "STATISTICS · MARGIN OF ERROR",
+ "title": "Step out both ways",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "S-IC.B.4-2",
+  "name": "Develop a margin of error through simulation",
+  "slip": "Thinks the margin covers a biased sample"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Plus or minus",
+  "problem": "A poll reports 60% plus or minus 5%. What range is plausible for the true value?",
+  "kid_answer": "",
+  "answer": "55% to 65%",
+  "open": true
+ },
+ "facts": [
+  "60 − 5 = 55",
+  "60 + 5 = 65"
+ ],
+ "trick": "The margin of error is how far chance alone could push a random sample. Step that far down and up from the result. It can't fix a biased sample.",
+ "end": "Step out both ways!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a poll result.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "numberline",
+         "at": "full",
+         "min": 50,
+         "max": 70,
+         "step": 5
+        },
+        {
+         "op": "point",
+         "id": "p",
+         "v": 60,
+         "label": "60%"
+        }
+       ]
+      },
+      "A poll result of 60%."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does plus or minus 5 go both up and down?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Both ways?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Plus and minus.",
+      "reply": {
+       "no": [
+        "Both ways.",
+        "Plus 5 and minus 5: up and down."
+       ],
+       "yes": "Right! Both ways."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Step down 5: 55%.",
+       "do": [
+        {
+         "op": "hop",
+         "id": "p",
+         "from": 60,
+         "to": 55,
+         "label": "− 5",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Step up 5: 65%.",
+       "do": [
+        {
+         "op": "hop",
+         "id": "p",
+         "from": 60,
+         "to": 65,
+         "label": "+ 5",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "The true value is likely between 55% and 65%.",
+       "do": [
+        {
+         "op": "clear",
+         "id": "p",
+         "what": "hops",
+         "when": 0.2
+        },
+        {
+         "op": "ray",
+         "id": "p",
+         "from": 55,
+         "to": 65,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "a poll of only gym members",
+        "about exercise habits"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Does a margin of error fix a sample that was chosen badly?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Fixes bias?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "The margin covers chance only.",
+      "not_yet": "Not quite yet. The margin covers random chance. A biased sample is off in a way it can't fix.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "margin covers chance, not bias"
+       }
+      ],
+      "after": "No!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The margin of error is how far chance alone could push a random sample. Step that far down and up from the result. It can't fix a biased sample!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "numberline",
+       "at": "full",
+       "min": 50,
+       "max": 70,
+       "step": 5
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "v": 60,
+       "label": "60%"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What range is plausible?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Range",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "55% to 65%",
+        "hear": "55% to 65%"
+       },
+       {
+        "id": "no",
+        "t": "60% to 65%",
+        "hear": "60% to 65%"
+       }
+      ],
+      "right": "ok",
+      "hint": "Plus or minus: both ways.",
+      "not_yet": "Not quite yet. Step down 5 too: 55% to 65%.",
+      "then": [
+       {
+        "op": "ray",
+        "id": "f",
+        "from": 55,
+        "to": 65
+       },
+       {
+        "op": "point",
+        "id": "f",
+        "v": 60,
+        "label": "60%"
+       }
+      ],
+      "after": [
+       {
+        "t": "Step out both ways!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "55% to 65%. Step out both ways."
+    }
+   ]
+  }
+ ]
+}

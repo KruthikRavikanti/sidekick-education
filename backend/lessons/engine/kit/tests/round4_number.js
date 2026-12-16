@@ -592,3 +592,6 @@ r = run('altitude', {}, [{ op: 'pull' }, { op: 'angles' }]); ok('altitude pull',
 // similar: angle labels at the corners
 r = run('similar', { sides: [9.4, 7.66, 8.66], k: 1.5, angles: { small: ['50°', '60°', '?'], big: ['50°', '?', '70°'] } }, [{ op: 'angle', which: 'small', i: 2, text: '70°' }]); ok('similar angles', r.text.includes('70°') && r.text.includes('60°') && (r.text.match(/\?/g) || []).length === 1);
 refuses('similar angles rect', () => run('similar', { shape: 'rectangle', sides: [2, 3], k: 2, angles: { small: ['a', 'b', 'c'] } }));
+// figuretypes and figure: paradox
+r = run('figuretypes', { kinds: ['hyperbole', 'paradox'], cards: ['less is more'] }, [{ op: 'drop', card: 'less is more', bin: 1 }]); ok('paradox box', r.text.includes('paradox') && r.text.includes('less is more'));
+r = run('figure', { text: 'less is more', says: 'less equals more', means: 'simple is often better', kind: 'paradox' }, [{ op: 'kind' }]); ok('paradox figure', r.text.includes('paradox'));

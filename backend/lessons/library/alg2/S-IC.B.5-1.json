@@ -1,0 +1,374 @@
+{
+ "id": "alg2-ic5-1",
+ "tag": "STATISTICS · REAL DIFFERENCE?",
+ "title": "Could shuffling do it?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "S-IC.B.5-1",
+  "name": "Use simulation to decide if differences are significant",
+  "slip": "Treats any difference as meaningful"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Chance or real?",
+  "problem": "Two groups differ by 2 points. When the data are shuffled 1,000 times, a difference of 2 or more appears 40% of the time. Is the difference significant?",
+  "kid_answer": "",
+  "answer": "No, it could easily be chance",
+  "open": true
+ },
+ "facts": [
+  "200 + 150 + 50 = 400",
+  "400 ÷ 1,000 = 0.4",
+  "300 + 300 + 200 + 150 + 50 = 1,000",
+  "1 ÷ 100 = 0.01"
+ ],
+ "trick": "Shuffling shows what chance alone does. If chance makes a difference this big often, it isn't significant. If chance almost never does, it is.",
+ "end": "Could shuffling do it?",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are 1,000 shuffles.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "histogram",
+         "at": "full",
+         "start": 0,
+         "size": 1,
+         "counts": [
+          300,
+          300,
+          200,
+          150,
+          50
+         ],
+         "max": 300,
+         "step": 100,
+         "title": "difference in 1,000 shuffles"
+        }
+       ]
+      },
+      "How big the difference was in 1,000 random shuffles."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is any difference between groups meaningful?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Any difference?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Chance alone makes small differences.",
+      "reply": {
+       "yes": [
+        "Chance makes some.",
+        "Even random shuffles make differences."
+       ],
+       "no": "Right! Chance makes some."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Shuffled by chance, a difference of 2 or more came up 200 + 150 + 50 times.",
+       "do": [
+        {
+         "op": "point",
+         "id": "p",
+         "i": 2,
+         "when": 0.3
+        },
+        {
+         "op": "point",
+         "id": "p",
+         "i": 3,
+         "also": true,
+         "when": 0.5
+        },
+        {
+         "op": "point",
+         "id": "p",
+         "i": 4,
+         "also": true,
+         "when": 0.7
+        }
+       ]
+      },
+      "That's 400 out of 1,000: 40%.",
+      "Chance does this all the time, so a difference of 2 isn't significant."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "difference this big:",
+        "1% of shuffles"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! If the difference appeared in only 1% of shuffles, is it significant?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Significant?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "How often does chance do it?",
+      "not_yet": "Not quite yet. 1% means chance almost never makes it. That's significant.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "chance almost never does it"
+       }
+      ],
+      "after": "Yes!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Shuffling shows what chance alone does. If chance makes a difference this big often, it isn't significant. If chance almost never does, it is!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "histogram",
+       "at": "full",
+       "start": 0,
+       "size": 1,
+       "counts": [
+        300,
+        300,
+        200,
+        150,
+        50
+       ],
+       "max": 300,
+       "step": 100,
+       "title": "difference in 1,000 shuffles"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Is the difference significant?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Significant?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no, could be chance",
+        "hear": "no, could be chance"
+       },
+       {
+        "id": "no",
+        "t": "yes, any difference",
+        "hear": "yes, any difference"
+       }
+      ],
+      "right": "ok",
+      "hint": "How often did shuffling do it?",
+      "not_yet": "Not quite yet. Shuffling made a difference this big 40% of the time. It could easily be chance.",
+      "then": [
+       {
+        "op": "point",
+        "id": "f",
+        "i": 2
+       },
+       {
+        "op": "point",
+        "id": "f",
+        "i": 3,
+        "also": true
+       },
+       {
+        "op": "point",
+        "id": "f",
+        "i": 4,
+        "also": true
+       }
+      ],
+      "after": [
+       {
+        "t": "Could shuffling do it?",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "No. Shuffling does it often."
+    }
+   ]
+  }
+ ]
+}

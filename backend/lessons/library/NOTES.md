@@ -853,3 +853,13 @@
 - A Ferris wheel is graphed on `coordgrid` with step 10 and the rule "25-20*cos(2*pi*x/60)"; `wave` only goes to amplitude 4 and midline 3.
 - `quadrants` points must stay within −6 to 6.
 - A choice card is cleaner than a number turn when the honest proof doesn't end in the answer (3² = 9 so t = 2).
+
+## Algebra 2, part 3: complex numbers, rational exponents and statistics (N-CN, N-RN, S-IC, S-ID); Algebra 2 49/49
+
+- `complexplane` shows i² = −1 as a quarter turn (`turn`), and adds two numbers as moves (`add`). Its parts must stay within −6 to 6, so 7 − 2i goes on a write board.
+- `areamodel` takes text labels and a `products` grid (rows of strings) for (2 + 3i)(1 − i); `reveal` fills the box.
+- `quadformula` stops at "no real answers" for a negative discriminant; a write board then takes √−16 = 4i through to 1 ± 2i.
+- `sample` (a crowd of 100 with hidden answers) shows an estimate from every fifth dot and then the truth; marked lists were chosen so two samples land at 50% and 60%, or 60% and 55%.
+- `trials`, `histogram` (shuffle results), `bell` with `shade` and a number line with `ray` carry the statistics lessons.
+- Slip tiles must be backed too: a slip like 2.67 needs an exact fact, so use a slip whose fact is exact (8 × 3 = 24).
+- `figuretypes` and `figure` now have a "paradox" kind ("seems to contradict itself but holds a truth").

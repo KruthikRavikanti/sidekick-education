@@ -1,0 +1,346 @@
+{
+ "id": "alg2-ic2-1",
+ "tag": "STATISTICS · IS IT FAIR?",
+ "title": "Surprising isn't proof",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "S-IC.A.2-1",
+  "name": "Use simulation to judge a model",
+  "slip": "Rejects the model after one surprising run"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Five heads",
+  "problem": "A coin is claimed to be fair. It lands heads 5 times in a row. Is that strong evidence it is unfair?",
+  "kid_answer": "",
+  "answer": "No, that happens about 3% of the time; more trials are needed",
+  "open": true
+ },
+ "facts": [
+  "2 × 2 × 2 × 2 × 2 = 32",
+  "100 ÷ 32 = 3.125",
+  "48 ÷ 50 = 0.96",
+  "0.96 × 100 = 96"
+ ],
+ "trick": "Unusual things happen by chance now and then. One short run can't prove a coin is unfair; many more flips can.",
+ "end": "Surprising isn't proof!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are five flips.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "trials",
+         "at": "full",
+         "results": [
+          "H",
+          "H",
+          "H",
+          "H",
+          "H"
+         ],
+         "expect": "1/2"
+        }
+       ]
+      },
+      "Five coin flips."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does 5 heads in a row prove the coin is unfair?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Proves it?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Could a fair coin do that sometimes?",
+      "reply": {
+       "yes": [
+        "It happens by chance.",
+        "A fair coin does that about 1 time in 32."
+       ],
+       "no": "Right! It can happen."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Five heads in a row.",
+       "do": [
+        {
+         "op": "all",
+         "id": "p",
+         "when": 0.5
+        },
+        {
+         "op": "expect",
+         "id": "p",
+         "when": 0.7
+        }
+       ]
+      },
+      "A fair coin does that 1 time in 32: about 3%.",
+      "Unusual, but not rare enough to prove anything from one run. Flip it more."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "48 heads in 50 flips"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A coin lands heads 48 times in 50 flips. Strong evidence it's unfair?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Strong evidence?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Is 96% heads likely for a fair coin?",
+      "not_yet": "Not quite yet. 48 of 50 is 96% heads. A fair coin almost never does that over so many flips.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "96% heads: a fair coin almost never does that"
+       }
+      ],
+      "after": "Yes!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Unusual things happen by chance now and then. One short run can't prove a coin is unfair; many more flips can!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "trials",
+       "at": "full",
+       "results": [
+        "H",
+        "H",
+        "H",
+        "H",
+        "H"
+       ],
+       "expect": "1/2"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Is it strong evidence?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "5 heads in a row",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "not strong evidence",
+        "hear": "not strong evidence"
+       },
+       {
+        "id": "no",
+        "t": "proves it's unfair",
+        "hear": "proves it's unfair"
+       }
+      ],
+      "right": "ok",
+      "hint": "How often does a fair coin do it?",
+      "not_yet": "Not quite yet. It happens about 3% of the time with a fair coin. More flips are needed.",
+      "then": [
+       {
+        "op": "all",
+        "id": "f"
+       },
+       {
+        "op": "expect",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Surprising isn't proof!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "No. Surprising isn't proof."
+    }
+   ]
+  }
+ ]
+}

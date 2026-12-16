@@ -1,0 +1,346 @@
+{
+ "id": "alg2-ic6-1",
+ "tag": "STATISTICS · CHECK THE CLAIM",
+ "title": "How many, and how chosen?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "S-IC.B.6-1",
+  "name": "Critique study design and conclusions in reports",
+  "slip": "Accepts a claim without questions"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Ask questions",
+  "problem": "An ad says \"9 out of 10 dentists recommend it.\" Name two questions to ask.",
+  "kid_answer": "",
+  "answer": "How many dentists were asked? How were they chosen?",
+  "open": true
+ },
+ "facts": [
+  "9 + 1 = 10",
+  "12 − 2 = 10"
+ ],
+ "trick": "Before trusting a claim, ask how many were studied and how they were chosen. Small or hand-picked groups can't speak for everyone.",
+ "end": "How many, and how chosen?",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a claim.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "9 out of 10 dentists",
+          "recommend it"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "An ad's claim."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should you believe a claim just because it has numbers?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Just believe it?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Numbers can come from a tiny or picked group.",
+      "reply": {
+       "yes": [
+        "Ask first.",
+        "10 hand-picked dentists isn't the same as thousands chosen at random."
+       ],
+       "no": "Right! Ask first."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Ask: how many dentists were asked? 10 is very few.",
+       "do": [
+        {
+         "op": "line",
+         "id": "p",
+         "text": "How many were asked?",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Ask: how were they chosen? Were they picked by the company?",
+       "do": [
+        {
+         "op": "line",
+         "id": "p",
+         "text": "How were they chosen?",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "12 volunteers tried a diet",
+        "claim: it works for everyone"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Is this claim trustworthy?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Trustworthy?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "How many people, and how were they chosen?",
+      "not_yet": "Not quite yet. 12 volunteers is tiny and not random. It can't speak for everyone.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "too small, and not random"
+       }
+      ],
+      "after": "No!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Before trusting a claim, ask how many were studied and how they were chosen. Small or hand-picked groups can't speak for everyone!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "9 out of 10 dentists",
+        "recommend it"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What should you ask?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Good question",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "how were they chosen?",
+        "hear": "how were they chosen?"
+       },
+       {
+        "id": "no",
+        "t": "what color is it?",
+        "hear": "what color is it?"
+       }
+      ],
+      "right": "ok",
+      "hint": "Ask about the study.",
+      "not_yet": "Not quite yet. Ask about the study: how many dentists, and how they were chosen.",
+      "then": [
+       {
+        "op": "line",
+        "id": "f",
+        "text": "How many were asked?"
+       },
+       {
+        "op": "line",
+        "id": "f",
+        "text": "How were they chosen?"
+       }
+      ],
+      "after": [
+       {
+        "t": "How many, and how chosen?",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "How many, and how chosen?"
+    }
+   ]
+  }
+ ]
+}

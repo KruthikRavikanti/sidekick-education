@@ -1,0 +1,466 @@
+{
+ "id": "alg2-ic1-1",
+ "tag": "STATISTICS · SAMPLES",
+ "title": "A sample is a close guess",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "S-IC.A.1-1",
+  "name": "Know samples are used to infer population parameters",
+  "slip": "Treats the sample result as exact"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Exact or close?",
+  "problem": "A random sample of 200 voters shows 52% support. Is the true support exactly 52%?",
+  "kid_answer": "",
+  "answer": "No, it is an estimate that could be off a little",
+  "open": true
+ },
+ "facts": [
+  "10 ÷ 20 = 0.5",
+  "55 ÷ 100 = 0.55",
+  "50 + 5 = 55"
+ ],
+ "trick": "A sample is a small part used to guess about everyone. Different samples land a little differently, so the result is an estimate, not the exact truth.",
+ "end": "A sample is a close guess!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a crowd.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "sample",
+         "at": "full",
+         "rows": 10,
+         "cols": 10,
+         "marked": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          8,
+          9,
+          12,
+          15,
+          17,
+          19,
+          20,
+          22,
+          23,
+          26,
+          27,
+          28,
+          30,
+          31,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          41,
+          42,
+          45,
+          46,
+          48,
+          49,
+          53,
+          54,
+          56,
+          58,
+          59,
+          61,
+          62,
+          65,
+          66,
+          71,
+          73,
+          75,
+          77,
+          78,
+          79,
+          81,
+          83,
+          87,
+          88,
+          90,
+          91,
+          92,
+          98,
+          99
+         ],
+         "trait": "yes"
+        }
+       ]
+      },
+      "100 people. Their answers are hidden."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Will a sample always match the whole group exactly?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Exactly?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "A sample sees only some people.",
+      "reply": {
+       "yes": [
+        "It's a guess.",
+        "A sample sees only part of the group, so it's usually a little off."
+       ],
+       "no": "Right! Close, not exact."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Ask a sample of 20. 10 of them say yes: 50%.",
+       "do": [
+        {
+         "op": "pick",
+         "id": "p",
+         "every": 5,
+         "from": 0,
+         "when": 0.4
+        },
+        {
+         "op": "estimate",
+         "id": "p",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Now uncover everyone: really 55 of 100 say yes.",
+       "do": [
+        {
+         "op": "truth",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      "The sample was close, but not exact. That's what an estimate is."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "poll of voters in a state"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! In a poll of voters in a state, who is the population?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Population",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "all voters in the state",
+        "hear": "all voters in the state"
+       },
+       {
+        "id": "no",
+        "t": "the people polled",
+        "hear": "the people polled"
+       }
+      ],
+      "right": "ok",
+      "hint": "The population is everyone you want to learn about.",
+      "not_yet": "Not quite yet. The people polled are the sample. The population is all the state's voters.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "population: all voters in the state"
+       }
+      ],
+      "after": "All the voters!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A sample is a small part used to guess about everyone. Different samples land a little differently, so the result is an estimate, not the exact truth!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "sample",
+       "at": "full",
+       "rows": 10,
+       "cols": 10,
+       "marked": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        8,
+        9,
+        12,
+        15,
+        17,
+        19,
+        20,
+        22,
+        23,
+        26,
+        27,
+        28,
+        30,
+        31,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        41,
+        42,
+        45,
+        46,
+        48,
+        49,
+        53,
+        54,
+        56,
+        58,
+        59,
+        61,
+        62,
+        65,
+        66,
+        71,
+        73,
+        75,
+        77,
+        78,
+        79,
+        81,
+        83,
+        87,
+        88,
+        90,
+        91,
+        92,
+        98,
+        99
+       ],
+       "trait": "yes"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Is the support exactly 52%?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Exactly 52%?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no, an estimate",
+        "hear": "no, an estimate"
+       },
+       {
+        "id": "no",
+        "t": "yes, exactly",
+        "hear": "yes, exactly"
+       }
+      ],
+      "right": "ok",
+      "hint": "Did our sample match exactly?",
+      "not_yet": "Not quite yet. A sample gives a close guess. The true value may be a bit different.",
+      "then": [
+       {
+        "op": "pick",
+        "id": "f",
+        "every": 5,
+        "from": 0
+       },
+       {
+        "op": "estimate",
+        "id": "f"
+       },
+       {
+        "op": "truth",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "A sample is a close guess!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "No. A sample is a close guess."
+    }
+   ]
+  }
+ ]
+}

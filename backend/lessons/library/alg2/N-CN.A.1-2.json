@@ -1,0 +1,352 @@
+{
+ "id": "alg2-cn1-2",
+ "tag": "COMPLEX NUMBERS · a + bi",
+ "title": "Real across, imaginary up",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "N-CN.A.1-2",
+  "name": "Write complex numbers as a + bi",
+  "slip": "Tries to solve for i"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Write it",
+  "problem": "Write 4 + √−25 in the form a + bi.",
+  "kid_answer": "",
+  "answer": "4 + 5i",
+  "open": true
+ },
+ "facts": [
+  "5 × 5 = 25",
+  "4 + 1 = 5"
+ ],
+ "trick": "i is a number, not an unknown. Turn the root into a multiple of i, then write the real part, plus the i part.",
+ "end": "Real across, imaginary up!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the number.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "4 + √−25"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "A number with a root of a negative."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is i an unknown to solve for, like x?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Solve for i?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "i is a set number: the square root of −1.",
+      "reply": {
+       "yes": [
+        "i is a number.",
+        "i always means √−1. There's nothing to solve."
+       ],
+       "no": "Right! It's a number."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "√−25 is √25 times i: 5i.",
+       "do": [
+        {
+         "op": "line",
+         "id": "p",
+         "text": "= 4 + 5i",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Plot it: 4 across for the real part, 5 up for the imaginary part.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "complexplane",
+         "at": "full",
+         "z": [
+          {
+           "name": "4 + 5i",
+           "re": 4,
+           "im": 5
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "7 − 2i"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! In 7 − 2i, what are the real and imaginary parts?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Parts",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "real 7, imag −2",
+        "hear": "real 7, imag −2"
+       },
+       {
+        "id": "no",
+        "t": "real 7, imag 2",
+        "hear": "real 7, imag 2"
+       }
+      ],
+      "right": "ok",
+      "hint": "Keep the minus sign.",
+      "not_yet": "Not quite yet. 7 − 2i has real part 7 and imaginary part −2.",
+      "then": [],
+      "after": "7 and −2!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "i is a number, not an unknown. Turn the root into a multiple of i, then write the real part, plus the i part!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "4 + √−25"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is 4 + √−25?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "4 + √−25",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "4 + 5i",
+        "hear": "4 + 5i"
+       },
+       {
+        "id": "no",
+        "t": "9i",
+        "hear": "9i"
+       }
+      ],
+      "right": "ok",
+      "hint": "Real and imaginary parts stay apart.",
+      "not_yet": "Not quite yet. 4 is real and 5i is imaginary. They don't combine: 4 + 5i.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "4 + √−25 = 4 + 5i"
+        ],
+        "size": "big"
+       }
+      ],
+      "after": [
+       {
+        "t": "Real across, imaginary up!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "4 + 5i. Real across, imaginary up."
+    }
+   ]
+  }
+ ]
+}

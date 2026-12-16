@@ -1410,26 +1410,26 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 1409,F-TF.B.5-1,Algebra 2,Math,Trigonometric Functions,Model periodic phenomena,"Choose amplitude, frequency, and midline from context",done,alg2/F-TF.B.5-1.json,pass,pass,2026-12-15 21:32,"alg2 part 2: inverses, logs, trig"
 1410,F-TF.C.8-1,Algebra 2,Math,Trigonometric Functions,Pythagorean identity,Prove sin^2 + cos^2 = 1,done,alg2/F-TF.C.8-1.json,pass,pass,2026-12-15 21:33,"alg2 part 2: inverses, logs, trig"
 1411,F-TF.C.8-2,Algebra 2,Math,Trigonometric Functions,Pythagorean identity,Find one trig value from another and the quadrant,done,alg2/F-TF.C.8-2.json,pass,pass,2026-12-15 21:33,"alg2 part 2: inverses, logs, trig"
-1412,N-CN.A.1-1,Algebra 2,Math,Complex Numbers,Complex numbers a + bi,Know i^2 = -1,todo,alg2/N-CN.A.1-1.json,,,,
-1413,N-CN.A.1-2,Algebra 2,Math,Complex Numbers,Complex numbers a + bi,Write complex numbers as a + bi,todo,alg2/N-CN.A.1-2.json,,,,
-1414,N-CN.A.2-1,Algebra 2,Math,Complex Numbers,Operate with complex numbers,Add and subtract complex numbers,todo,alg2/N-CN.A.2-1.json,,,,
-1415,N-CN.A.2-2,Algebra 2,Math,Complex Numbers,Operate with complex numbers,Multiply complex numbers using i^2 = -1,todo,alg2/N-CN.A.2-2.json,,,,
-1416,N-CN.C.7-1,Algebra 2,Math,Complex Numbers,Quadratics with complex solutions,Solve quadratics with negative discriminants,todo,alg2/N-CN.C.7-1.json,,,,
-1417,N-CN.C.7-2,Algebra 2,Math,Complex Numbers,Quadratics with complex solutions,Use the discriminant to predict solution types,todo,alg2/N-CN.C.7-2.json,,,,
-1418,N-RN.A.1-1,Algebra 2,Math,The Real Number System,Meaning of rational exponents,Explain why 5^(1/3) is the cube root of 5,todo,alg2/N-RN.A.1-1.json,,,,
-1419,N-RN.A.1-2,Algebra 2,Math,The Real Number System,Meaning of rational exponents,Extend exponent rules to rational exponents,todo,alg2/N-RN.A.1-2.json,,,,
-1420,N-RN.A.2-1,Algebra 2,Math,The Real Number System,Rewrite radicals and rational exponents,Convert between radical and rational exponent form,todo,alg2/N-RN.A.2-1.json,,,,
-1421,N-RN.A.2-2,Algebra 2,Math,The Real Number System,Rewrite radicals and rational exponents,Simplify radical expressions,todo,alg2/N-RN.A.2-2.json,,,,
-1422,S-IC.A.1-1,Algebra 2,Math,Making Inferences & Justifying Conclusions,Statistics as inference,Know samples are used to infer population parameters,todo,alg2/S-IC.A.1-1.json,,,,
-1423,S-IC.A.2-1,Algebra 2,Math,Making Inferences & Justifying Conclusions,Is a model consistent with data?,Use simulation to judge a model,todo,alg2/S-IC.A.2-1.json,,,,
-1424,S-IC.B.3-1,Algebra 2,Math,Making Inferences & Justifying Conclusions,"Surveys, experiments, observational studies",Tell the three study types apart,todo,alg2/S-IC.B.3-1.json,,,,
-1425,S-IC.B.3-2,Algebra 2,Math,Making Inferences & Justifying Conclusions,"Surveys, experiments, observational studies",Explain how randomization relates to each,todo,alg2/S-IC.B.3-2.json,,,,
-1426,S-IC.B.4-1,Algebra 2,Math,Making Inferences & Justifying Conclusions,Margin of error,Estimate a population mean or proportion from a sample,todo,alg2/S-IC.B.4-1.json,,,,
-1427,S-IC.B.4-2,Algebra 2,Math,Making Inferences & Justifying Conclusions,Margin of error,Develop a margin of error through simulation,todo,alg2/S-IC.B.4-2.json,,,,
-1428,S-IC.B.5-1,Algebra 2,Math,Making Inferences & Justifying Conclusions,Compare treatments in experiments,Use simulation to decide if differences are significant,todo,alg2/S-IC.B.5-1.json,,,,
-1429,S-IC.B.6-1,Algebra 2,Math,Making Inferences & Justifying Conclusions,Evaluate reports based on data,Critique study design and conclusions in reports,todo,alg2/S-IC.B.6-1.json,,,,
-1430,S-ID.A.4-1,Algebra 2,Math,Interpreting Categorical & Quantitative Data,Normal distributions,Use mean and SD to fit a normal distribution,todo,alg2/S-ID.A.4-1.json,,,,
-1431,S-ID.A.4-2,Algebra 2,Math,Interpreting Categorical & Quantitative Data,Normal distributions,Estimate percents with the Empirical Rule and z-scores,todo,alg2/S-ID.A.4-2.json,,,,
+1412,N-CN.A.1-1,Algebra 2,Math,Complex Numbers,Complex numbers a + bi,Know i^2 = -1,done,alg2/N-CN.A.1-1.json,pass,pass,2026-12-15 21:39,"alg2 part 3: complex numbers, exponents, statistics"
+1413,N-CN.A.1-2,Algebra 2,Math,Complex Numbers,Complex numbers a + bi,Write complex numbers as a + bi,done,alg2/N-CN.A.1-2.json,pass,pass,2026-12-15 21:39,"alg2 part 3: complex numbers, exponents, statistics"
+1414,N-CN.A.2-1,Algebra 2,Math,Complex Numbers,Operate with complex numbers,Add and subtract complex numbers,done,alg2/N-CN.A.2-1.json,pass,pass,2026-12-15 21:39,"alg2 part 3: complex numbers, exponents, statistics"
+1415,N-CN.A.2-2,Algebra 2,Math,Complex Numbers,Operate with complex numbers,Multiply complex numbers using i^2 = -1,done,alg2/N-CN.A.2-2.json,pass,pass,2026-12-15 21:40,"alg2 part 3: complex numbers, exponents, statistics"
+1416,N-CN.C.7-1,Algebra 2,Math,Complex Numbers,Quadratics with complex solutions,Solve quadratics with negative discriminants,done,alg2/N-CN.C.7-1.json,pass,pass,2026-12-15 21:40,"alg2 part 3: complex numbers, exponents, statistics"
+1417,N-CN.C.7-2,Algebra 2,Math,Complex Numbers,Quadratics with complex solutions,Use the discriminant to predict solution types,done,alg2/N-CN.C.7-2.json,pass,pass,2026-12-15 21:40,"alg2 part 3: complex numbers, exponents, statistics"
+1418,N-RN.A.1-1,Algebra 2,Math,The Real Number System,Meaning of rational exponents,Explain why 5^(1/3) is the cube root of 5,done,alg2/N-RN.A.1-1.json,pass,pass,2026-12-15 21:44,"alg2 part 3: complex numbers, exponents, statistics"
+1419,N-RN.A.1-2,Algebra 2,Math,The Real Number System,Meaning of rational exponents,Extend exponent rules to rational exponents,done,alg2/N-RN.A.1-2.json,pass,pass,2026-12-15 21:44,"alg2 part 3: complex numbers, exponents, statistics"
+1420,N-RN.A.2-1,Algebra 2,Math,The Real Number System,Rewrite radicals and rational exponents,Convert between radical and rational exponent form,done,alg2/N-RN.A.2-1.json,pass,pass,2026-12-15 21:40,"alg2 part 3: complex numbers, exponents, statistics"
+1421,N-RN.A.2-2,Algebra 2,Math,The Real Number System,Rewrite radicals and rational exponents,Simplify radical expressions,done,alg2/N-RN.A.2-2.json,pass,pass,2026-12-15 21:44,"alg2 part 3: complex numbers, exponents, statistics"
+1422,S-IC.A.1-1,Algebra 2,Math,Making Inferences & Justifying Conclusions,Statistics as inference,Know samples are used to infer population parameters,done,alg2/S-IC.A.1-1.json,pass,pass,2026-12-15 21:41,"alg2 part 3: complex numbers, exponents, statistics"
+1423,S-IC.A.2-1,Algebra 2,Math,Making Inferences & Justifying Conclusions,Is a model consistent with data?,Use simulation to judge a model,done,alg2/S-IC.A.2-1.json,pass,pass,2026-12-15 21:41,"alg2 part 3: complex numbers, exponents, statistics"
+1424,S-IC.B.3-1,Algebra 2,Math,Making Inferences & Justifying Conclusions,"Surveys, experiments, observational studies",Tell the three study types apart,done,alg2/S-IC.B.3-1.json,pass,pass,2026-12-15 21:41,"alg2 part 3: complex numbers, exponents, statistics"
+1425,S-IC.B.3-2,Algebra 2,Math,Making Inferences & Justifying Conclusions,"Surveys, experiments, observational studies",Explain how randomization relates to each,done,alg2/S-IC.B.3-2.json,pass,pass,2026-12-15 21:42,"alg2 part 3: complex numbers, exponents, statistics"
+1426,S-IC.B.4-1,Algebra 2,Math,Making Inferences & Justifying Conclusions,Margin of error,Estimate a population mean or proportion from a sample,done,alg2/S-IC.B.4-1.json,pass,pass,2026-12-15 21:42,"alg2 part 3: complex numbers, exponents, statistics"
+1427,S-IC.B.4-2,Algebra 2,Math,Making Inferences & Justifying Conclusions,Margin of error,Develop a margin of error through simulation,done,alg2/S-IC.B.4-2.json,pass,pass,2026-12-15 21:42,"alg2 part 3: complex numbers, exponents, statistics"
+1428,S-IC.B.5-1,Algebra 2,Math,Making Inferences & Justifying Conclusions,Compare treatments in experiments,Use simulation to decide if differences are significant,done,alg2/S-IC.B.5-1.json,pass,pass,2026-12-15 21:44,"alg2 part 3: complex numbers, exponents, statistics"
+1429,S-IC.B.6-1,Algebra 2,Math,Making Inferences & Justifying Conclusions,Evaluate reports based on data,Critique study design and conclusions in reports,done,alg2/S-IC.B.6-1.json,pass,pass,2026-12-15 21:43,"alg2 part 3: complex numbers, exponents, statistics"
+1430,S-ID.A.4-1,Algebra 2,Math,Interpreting Categorical & Quantitative Data,Normal distributions,Use mean and SD to fit a normal distribution,done,alg2/S-ID.A.4-1.json,pass,pass,2026-12-15 21:43,"alg2 part 3: complex numbers, exponents, statistics"
+1431,S-ID.A.4-2,Algebra 2,Math,Interpreting Categorical & Quantitative Data,Normal distributions,Estimate percents with the Empirical Rule and z-scores,done,alg2/S-ID.A.4-2.json,pass,pass,2026-12-15 21:45,"alg2 part 3: complex numbers, exponents, statistics"
 1432,L.11-12.1-1,11-12,Reading/ELA,Language,Usage conventions,Know usage is a matter of convention that changes over time,todo,ela11-12/L.11-12.1-1.json,,,,
 1433,L.11-12.1-2,11-12,Reading/ELA,Language,Usage conventions,"Resolve contested usage with references (Merriam-Webster's, Garner's)",todo,ela11-12/L.11-12.1-2.json,,,,
 1434,L.11-12.2-1,11-12,Reading/ELA,Language,Hyphenation and spelling,Observe hyphenation conventions,todo,ela11-12/L.11-12.2-1.json,,,,

@@ -1,0 +1,335 @@
+{
+ "id": "alg2-id4-2",
+ "tag": "STATISTICS · 68-95-99.7",
+ "title": "One step out holds 68%",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "S-ID.A.4-2",
+  "name": "Estimate percents with the Empirical Rule and z-scores",
+  "slip": "Mixes up the 68 and 95 ranges"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "How many?",
+  "problem": "Scores are normal with mean 70 and standard deviation 10. About what percent fall between 60 and 80? Between 50 and 90?",
+  "kid_answer": "",
+  "answer": "68%; 95%",
+  "open": true
+ },
+ "facts": [
+  "70 − 10 = 60",
+  "70 + 10 = 80",
+  "70 − 20 = 50",
+  "70 + 20 = 90",
+  "85 − 70 = 15",
+  "15 ÷ 10 = 1.5",
+  "34 + 34 = 68",
+  "100 − 0.3 = 99.7"
+ ],
+ "trick": "In a bell, about 68% fall within one standard deviation of the mean, 95% within two, and 99.7% within three.",
+ "end": "One step out holds 68%!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a bell curve.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "bell",
+         "at": "full",
+         "mean": 70,
+         "sd": 10,
+         "unit": "score"
+        }
+       ]
+      },
+      "A bell curve with mean 70 and standard deviation 10."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is 60 to 80 one standard deviation each way?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "One each way?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "70 minus 10, and 70 plus 10.",
+      "reply": {
+       "no": [
+        "It is.",
+        "60 and 80 are each 10 from the mean: one standard deviation."
+       ],
+       "yes": "Right! One each way."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "60 to 80 is one standard deviation each way: about 68%.",
+       "do": [
+        {
+         "op": "shade",
+         "id": "p",
+         "from": 60,
+         "to": 80,
+         "label": "68%",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "50 to 90 is two each way: about 95%.",
+       "do": [
+        {
+         "op": "clear",
+         "id": "p",
+         "when": 0.2
+        },
+        {
+         "op": "shade",
+         "id": "p",
+         "from": 50,
+         "to": 90,
+         "label": "95%",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "clear",
+       "id": "p"
+      },
+      {
+       "op": "point",
+       "id": "p",
+       "v": 85,
+       "label": "85"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Find the z-score of 85."
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "z",
+      "right": 1.5,
+      "proof": "15 ÷ 10 = 1.5",
+      "tiles": [
+       1.5,
+       15,
+       8.5
+      ],
+      "slip": 15,
+      "then": [],
+      "hint": "How many standard deviations above 70?",
+      "not_yet": "Not quite yet. 15 is the distance. Divide by 10: 1.5 standard deviations.",
+      "after": "1.5!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "In a bell, about 68% fall within one standard deviation of the mean, 95% within two, and 99.7% within three!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "bell",
+       "at": "full",
+       "mean": 70,
+       "sd": 10,
+       "unit": "score"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What percent are between 60 and 80?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Percent, 60 to 80",
+      "right": 68,
+      "proof": "34 + 34 = 68",
+      "tiles": [
+       68,
+       95,
+       34
+      ],
+      "slip": 95,
+      "then": [
+       {
+        "op": "clear",
+        "id": "f"
+       },
+       {
+        "op": "shade",
+        "id": "f",
+        "from": 60,
+        "to": 80,
+        "label": "68%"
+       }
+      ],
+      "hint": "One step each way.",
+      "not_yet": "Not quite yet. 95% is two steps each way. One step each way, 60 to 80, is 68%.",
+      "after": [
+       {
+        "t": "One step out holds 68%!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "About 68%. One step out holds 68%."
+    }
+   ]
+  }
+ ]
+}

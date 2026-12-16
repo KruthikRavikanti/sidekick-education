@@ -1,0 +1,327 @@
+{
+ "id": "alg2-rn2-2",
+ "tag": "RADICALS · SIMPLIFY",
+ "title": "Pull out the perfect square",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "N-RN.A.2-2",
+  "name": "Simplify radical expressions",
+  "slip": "Halves the number, or splits a root over adding"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Simplify the root",
+  "problem": "Simplify √50.",
+  "kid_answer": "",
+  "answer": "5√2",
+  "open": true
+ },
+ "facts": [
+  "25 × 2 = 50",
+  "5 × 5 = 25",
+  "25 × 25 = 625",
+  "9 + 16 = 25",
+  "3 + 4 = 7",
+  "3 × 3 = 9",
+  "4 × 4 = 16",
+  "50 ÷ 2 = 25"
+ ],
+ "trick": "Find the biggest perfect square inside: 50 = 25 × 2. The root of 25 comes out as 5, and √2 stays. Roots split over times, never over plus.",
+ "end": "Pull out the perfect square!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's √50.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "radical",
+         "at": "full",
+         "n": 50
+        }
+       ]
+      },
+      "A square with area 50."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is √50 the same as 25?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Is it 25?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "25 × 25 is way more than 50.",
+      "reply": {
+       "yes": [
+        "That halves it.",
+        "25 squared is 625. A root isn't half."
+       ],
+       "no": "Right! Not half."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "50 is 25 times 2, and 25 is a perfect square.",
+       "do": [
+        {
+         "op": "simplify",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      "√25 is 5, so it comes out front. √2 stays inside.",
+      "So √50 = 5√2."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "√(9 + 16)  vs  √9 + √16"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! True or false: the root of 9 + 16 equals root 9 plus root 16."
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "True?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "false",
+        "hear": "false"
+       },
+       {
+        "id": "no",
+        "t": "true",
+        "hear": "true"
+       }
+      ],
+      "right": "ok",
+      "hint": "Work out both sides.",
+      "not_yet": "Not quite yet. √(9 + 16) = √25 = 5, but √9 + √16 = 3 + 4 = 7.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "√25 = 5, but 3 + 4 = 7"
+       }
+      ],
+      "after": "False!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Find the biggest perfect square inside: 50 = 25 × 2. The root of 25 comes out as 5, and √2 stays. Roots split over times, never over plus!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "radical",
+       "at": "full",
+       "n": 50
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is √50?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "√50",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "5√2",
+        "hear": "5√2"
+       },
+       {
+        "id": "no",
+        "t": "25",
+        "hear": "25"
+       }
+      ],
+      "right": "ok",
+      "hint": "Find a perfect square inside 50.",
+      "not_yet": "Not quite yet. 25 halves 50. 50 = 25 × 2, so √50 = 5√2.",
+      "then": [
+       {
+        "op": "simplify",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Pull out the perfect square!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "5√2. Pull out the perfect square."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,401 @@
+{
+ "id": "alg2-cn7-1",
+ "tag": "COMPLEX NUMBERS · SOLVING",
+ "title": "No crossing still has answers",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "N-CN.C.7-1",
+  "name": "Solve quadratics with negative discriminants",
+  "slip": "Writes no solution"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Solve it",
+  "problem": "Solve x² + 4 = 0.",
+  "kid_answer": "",
+  "answer": "2i and −2i",
+  "open": true
+ },
+ "facts": [
+  "0 − 4 = −4",
+  "2 × 2 = 4",
+  "4 × 4 = 16",
+  "4 − 20 = −16",
+  "2 ÷ 2 = 1",
+  "4 ÷ 2 = 2",
+  "−2 × −2 = 4"
+ ],
+ "trick": "A parabola that never crosses the x-axis has no real answers, but it still has two complex ones. Use √−1 = i.",
+ "end": "No crossing still has answers!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a parabola.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "coordgrid",
+         "at": "full",
+         "big": true,
+         "xmin": -4,
+         "xmax": 4,
+         "ymin": -1,
+         "ymax": 9
+        },
+        {
+         "op": "graph",
+         "id": "p",
+         "rule": "x^2+4"
+        }
+       ]
+      },
+      "The graph of y = x² + 4."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "If the graph never crosses the x-axis, are there no answers at all?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "None at all?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Complex numbers count too.",
+      "reply": {
+       "yes": [
+        "There are complex ones.",
+        "No real answers, but two complex answers."
+       ],
+       "no": "Right! Complex answers."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "x² + 4 = 0, so x² = −4.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "quadformula",
+         "at": "full",
+         "a": 1,
+         "b": 0,
+         "c": 4
+        },
+        {
+         "op": "all",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "No real number works. But √−4 is 2i.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "w2",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "x² = −4",
+          "x = ±√−4",
+          "x = 2i or −2i"
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "quadformula",
+       "at": "full",
+       "a": 1,
+       "b": -2,
+       "c": 5
+      },
+      {
+       "op": "all",
+       "id": "y"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Solve x² − 2x + 5 = 0."
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "x",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "1 + 2i and 1 − 2i",
+        "hear": "1 + 2i and 1 − 2i"
+       },
+       {
+        "id": "no",
+        "t": "no solution",
+        "hear": "no solution"
+       }
+      ],
+      "right": "ok",
+      "hint": "√−16 is 4i.",
+      "not_yet": "Not quite yet. √−16 = 4i, so x = (2 ± 4i) ÷ 2 = 1 ± 2i.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "y"
+       },
+       {
+        "op": "put",
+        "id": "y2",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "x = (2 ± √−16) ÷ 2",
+         "= (2 ± 4i) ÷ 2",
+         "= 1 ± 2i"
+        ],
+        "size": "big"
+       }
+      ],
+      "after": "1 ± 2i!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A parabola that never crosses the x-axis has no real answers, but it still has two complex ones. Use √−1 = i!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y2"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "coordgrid",
+       "at": "full",
+       "big": true,
+       "xmin": -4,
+       "xmax": 4,
+       "ymin": -1,
+       "ymax": 9
+      },
+      {
+       "op": "graph",
+       "id": "f",
+       "rule": "x^2+4"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What are the solutions?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "x² + 4 = 0",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "2i and −2i",
+        "hear": "2i and −2i"
+       },
+       {
+        "id": "no",
+        "t": "no solution",
+        "hear": "no solution"
+       }
+      ],
+      "right": "ok",
+      "hint": "√−4 is 2i.",
+      "not_yet": "Not quite yet. There's no real answer, but 2i and −2i both square to −4.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "x² = −4",
+         "x = 2i or −2i"
+        ],
+        "size": "big"
+       }
+      ],
+      "after": [
+       {
+        "t": "No crossing still has answers!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "2i and −2i."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,393 @@
+{
+ "id": "alg2-cn2-2",
+ "tag": "COMPLEX NUMBERS · MULTIPLYING",
+ "title": "Turn i² into −1",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "N-CN.A.2-2",
+  "name": "Multiply complex numbers using i² = −1",
+  "slip": "Leaves i² in the answer"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Multiply",
+  "problem": "(2 + 3i)(1 − i) = ?",
+  "kid_answer": "",
+  "answer": "5 + i",
+  "open": true
+ },
+ "facts": [
+  "2 × 1 = 2",
+  "3 − 2 = 1",
+  "3 × −1 = −3",
+  "2 + 3 = 5",
+  "3 × 4 = 12",
+  "12 × −1 = −12"
+ ],
+ "trick": "Multiply every part by every part, like with brackets. Then swap each i² for −1 and collect.",
+ "end": "Turn i² into −1!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a multiplying box.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "areamodel",
+         "at": "full",
+         "cols": [
+          "2",
+          "3i"
+         ],
+         "rows": [
+          "1",
+          "−i"
+         ],
+         "products": [
+          [
+           "2",
+           "3i"
+          ],
+          [
+           "−2i",
+           "−3i²"
+          ]
+         ]
+        }
+       ]
+      },
+      "A box for multiplying 2 + 3i by 1 − i."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can the answer still have i² in it?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Keep i²?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "i² is just a number.",
+      "reply": {
+       "yes": [
+        "Swap it.",
+        "i² is −1, so it always gets replaced."
+       ],
+       "no": "Right! Swap it for −1."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Fill the box: 2, 3i, −2i and −3i².",
+       "do": [
+        {
+         "op": "reveal",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "−3i² is −3 times −1, which is 3.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "2 + 3i − 2i − 3i²",
+          "= 2 + i + 3"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      {
+       "t": "Collect: 5 + i.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "= 5 + i",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "(3i)(4i)"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Multiply 3i by 4i."
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Product",
+      "right": -12,
+      "proof": "12 × −1 = −12",
+      "tiles": [
+       -12,
+       12,
+       7
+      ],
+      "slip": 12,
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "= 12i² = −12"
+       }
+      ],
+      "hint": "12i², and i² is −1.",
+      "not_yet": "Not quite yet. 12 forgets that i² is −1. 12i² = −12.",
+      "after": "−12!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Multiply every part by every part, like with brackets. Then swap each i² for −1 and collect!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "areamodel",
+       "at": "full",
+       "cols": [
+        "2",
+        "3i"
+       ],
+       "rows": [
+        "1",
+        "−i"
+       ],
+       "products": [
+        [
+         "2",
+         "3i"
+        ],
+        [
+         "−2i",
+         "−3i²"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the product?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Product",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "5 + i",
+        "hear": "5 + i"
+       },
+       {
+        "id": "no",
+        "t": "2 + i − 3i²",
+        "hear": "2 + i − 3i²"
+       }
+      ],
+      "right": "ok",
+      "hint": "Swap i² for −1.",
+      "not_yet": "Not quite yet. That still has i². −3i² = 3, so it's 5 + i.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "2 + 3i − 2i − 3i²",
+         "= 5 + i"
+        ],
+        "size": "big"
+       }
+      ],
+      "after": [
+       {
+        "t": "Turn i² into −1!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "5 + i. Turn i² into −1."
+    }
+   ]
+  }
+ ]
+}
