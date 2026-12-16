@@ -1,0 +1,359 @@
+{
+ "id": "ela910-l1-2",
+ "tag": "GRAMMAR · SENTENCE VARIETY",
+ "title": "Mix up your sentences",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.9-10.1-2",
+  "name": "Use various phrases and clauses to add meaning and variety",
+  "slip": "Starts every sentence the same way"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Add some variety",
+  "problem": "Add a participial phrase: \"The dog ran home.\" Write a sentence with a relative clause.",
+  "kid_answer": "",
+  "answer": "Such as \"Wagging its tail, the dog ran home.\"; such as \"I met a girl who plays chess.\"",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Start some sentences with a phrase, and tuck extra details into clauses. Mixing patterns keeps writing lively.",
+ "end": "Mix up your sentences!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are three sentences.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "The dog ran home.",
+          "The dog was happy.",
+          "The dog wagged its tail."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Three sentences about a dog."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Do all three sentences start the same way?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same start?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Read the first two words of each.",
+      "reply": {
+       "no": [
+        "Look again.",
+        "All three start with The dog. That gets dull."
+       ],
+       "yes": "Right! Let's mix it up."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "All three start with The dog. Let's mix it up.",
+      {
+       "t": "Put a participial phrase in front: Wagging its tail, the dog ran home.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "phrases",
+         "at": "full",
+         "text": "Wagging its tail, the dog ran home.",
+         "groups": [
+          {
+           "from": 0,
+           "to": 2,
+           "kind": "participial phrase",
+           "tells": "how"
+          }
+         ]
+        },
+        {
+         "op": "all",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      },
+      "One sentence now does the work of two, and it starts a new way."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "clauses",
+       "at": "full",
+       "parts": [
+        {
+         "t": "I met a girl",
+         "kind": "main"
+        },
+        {
+         "t": "who plays chess.",
+         "kind": "addon"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! In I met a girl who plays chess, what is who plays chess?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "who plays chess",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "relative clause",
+        "hear": "relative clause"
+       },
+       {
+        "id": "no",
+        "t": "full sentence",
+        "hear": "full sentence"
+       }
+      ],
+      "right": "ok",
+      "hint": "Can who plays chess stand alone?",
+      "not_yet": "Not quite yet. Who plays chess can't stand alone. It's a relative clause telling which girl.",
+      "then": [
+       {
+        "op": "label",
+        "id": "y"
+       },
+       {
+        "op": "name",
+        "id": "y"
+       }
+      ],
+      "after": "A relative clause!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Start some sentences with a phrase, and tuck extra details into clauses. Mixing patterns keeps writing lively!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "phrases",
+       "at": "full",
+       "text": "Wagging its tail, the dog ran home.",
+       "groups": [
+        {
+         "from": 0,
+         "to": 2,
+         "kind": "participial phrase",
+         "tells": "how"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is Wagging its tail?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Wagging its tail",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "participial phrase",
+        "hear": "participial phrase"
+       },
+       {
+        "id": "no",
+        "t": "full sentence",
+        "hear": "full sentence"
+       }
+      ],
+      "right": "ok",
+      "hint": "Can Wagging its tail stand alone?",
+      "not_yet": "Not quite yet. Wagging its tail has no subject doing a verb. It's a participial phrase that describes the dog.",
+      "then": [
+       {
+        "op": "all",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Mix up your sentences!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "A participial phrase. Mix up your sentences."
+    }
+   ]
+  }
+ ]
+}

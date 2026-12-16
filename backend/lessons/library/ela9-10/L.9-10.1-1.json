@@ -1,0 +1,407 @@
+{
+ "id": "ela910-l1-1",
+ "tag": "GRAMMAR · PARALLEL STRUCTURE",
+ "title": "Make the list match",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.9-10.1-1",
+  "name": "Use parallel structure",
+  "slip": "Mixes forms in a list"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Fix the list",
+  "problem": "Fix: \"She likes to swim, running, and bike rides.\" Is \"to read, to write, and to think\" parallel?",
+  "kid_answer": "",
+  "answer": "She likes swimming, running, and biking; yes",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Items in a list should share one pattern. If one item is an -ing word, make them all -ing words.",
+ "end": "Make the list match!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "parallel",
+         "at": "full",
+         "stem": "She likes",
+         "items": [
+          {
+           "t": "to swim",
+           "form": "to + verb"
+          },
+          {
+           "t": "running",
+           "form": "-ing"
+          },
+          {
+           "t": "bike rides",
+           "form": "noun"
+          }
+         ]
+        }
+       ]
+      },
+      "She likes to swim, running, and bike rides."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Do to swim, running and bike rides all follow the same pattern?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same pattern?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Look at how each one is built.",
+      "reply": {
+       "yes": [
+        "Look closer.",
+        "One is to plus a verb, one ends in ing, and one is a noun."
+       ],
+       "no": "Right! Three different patterns."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Label each item. To swim, running, bike rides: three different patterns.",
+       "do": [
+        {
+         "op": "forms",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Pick one pattern, like -ing. To swim becomes swimming.",
+       "do": [
+        {
+         "op": "mend",
+         "id": "p",
+         "i": 0,
+         "t": "swimming",
+         "form": "-ing",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Bike rides becomes biking. Now they all match.",
+       "do": [
+        {
+         "op": "mend",
+         "id": "p",
+         "i": 2,
+         "t": "biking",
+         "form": "-ing",
+         "when": 0.4
+        },
+        {
+         "op": "sentence",
+         "id": "p",
+         "when": 0.7
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "parallel",
+       "at": "full",
+       "stem": "I love",
+       "items": [
+        {
+         "t": "to read",
+         "form": "to + verb"
+        },
+        {
+         "t": "to write",
+         "form": "to + verb"
+        },
+        {
+         "t": "to think",
+         "form": "to + verb"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Is to read, to write, and to think parallel?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Parallel?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Is each item built the same way?",
+      "not_yet": "Not quite yet. Each item is to plus a verb. They match, so the list is parallel.",
+      "then": [
+       {
+        "op": "forms",
+        "id": "y"
+       },
+       {
+        "op": "sentence",
+        "id": "y"
+       }
+      ],
+      "after": "Yes! They all match."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Items in a list should share one pattern. If one item is an -ing word, make them all -ing words!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "parallel",
+       "at": "full",
+       "stem": "She likes",
+       "items": [
+        {
+         "t": "to swim",
+         "form": "to + verb"
+        },
+        {
+         "t": "running",
+         "form": "-ing"
+        },
+        {
+         "t": "bike rides",
+         "form": "noun"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How do you fix the list?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Best fix",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "make all -ing",
+        "hear": "make all -ing"
+       },
+       {
+        "id": "no",
+        "t": "keep to swim",
+        "hear": "keep to swim"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which choice makes every item match?",
+      "not_yet": "Not quite yet. To swim breaks the -ing pattern. Make them all match: swimming, running and biking.",
+      "then": [
+       {
+        "op": "forms",
+        "id": "f"
+       },
+       {
+        "op": "mend",
+        "id": "f",
+        "i": 0,
+        "t": "swimming",
+        "form": "-ing"
+       },
+       {
+        "op": "mend",
+        "id": "f",
+        "i": 2,
+        "t": "biking",
+        "form": "-ing"
+       },
+       {
+        "op": "sentence",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Make the list match!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Make every item -ing. Make the list match."
+    }
+   ]
+  }
+ ]
+}

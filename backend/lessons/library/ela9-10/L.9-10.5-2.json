@@ -1,0 +1,352 @@
+{
+ "id": "ela910-l5-2",
+ "tag": "VOCABULARY · NUANCE",
+ "title": "Same meaning, different feeling",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.9-10.5-2",
+  "name": "Analyze nuances of words with similar denotations",
+  "slip": "Swaps words that feel different"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Feel the difference",
+  "problem": "What is the difference in nuance between \"curious\" and \"nosy\"? \"Confident\" vs \"arrogant\"?",
+  "kid_answer": "",
+  "answer": "Curious is neutral or positive, nosy is negative; positive vs negative",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Words can mean nearly the same thing but feel different. Pick the word whose feeling fits what you mean.",
+ "end": "Same meaning, different feeling!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two words.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "connotation",
+         "at": "full",
+         "cards": [
+          "curious",
+          "nosy"
+         ]
+        }
+       ]
+      },
+      "Two words: curious and nosy."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Do curious and nosy feel the same?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same feeling?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Would you like being called nosy?",
+      "reply": {
+       "yes": [
+        "Not quite.",
+        "Both mean wanting to know, but nosy sounds like a complaint."
+       ],
+       "no": "Right! Let's sort them."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "Both mean wanting to know things.",
+      {
+       "t": "Curious sounds fine, even good. It goes in positive.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "p",
+         "card": "curious",
+         "bin": 2,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Nosy means poking into what isn't your business. That's negative.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "p",
+         "card": "nosy",
+         "bin": 0,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "connotation",
+       "at": "full",
+       "cards": [
+        "confident",
+        "arrogant"
+       ]
+      },
+      {
+       "op": "drop",
+       "id": "y",
+       "card": "confident",
+       "bin": 2
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Confident is positive. How does arrogant feel?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Arrogant",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "negative",
+        "hear": "negative"
+       },
+       {
+        "id": "no",
+        "t": "positive",
+        "hear": "positive"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is it a compliment to be called arrogant?",
+      "not_yet": "Not quite yet. Arrogant means thinking you're better than others. That's negative.",
+      "then": [
+       {
+        "op": "drop",
+        "id": "y",
+        "card": "arrogant",
+        "bin": 0
+       }
+      ],
+      "after": "Negative!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Words can mean nearly the same thing but feel different. Pick the word whose feeling fits what you mean!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "connotation",
+       "at": "full",
+       "cards": [
+        "curious",
+        "nosy"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How does nosy feel compared with curious?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Nosy feels",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "negative",
+        "hear": "negative"
+       },
+       {
+        "id": "no",
+        "t": "positive",
+        "hear": "positive"
+       }
+      ],
+      "right": "ok",
+      "hint": "Would you want to be called nosy?",
+      "not_yet": "Not quite yet. Nosy means prying where you're not wanted. It feels negative.",
+      "then": [
+       {
+        "op": "drop",
+        "id": "f",
+        "card": "curious",
+        "bin": 2
+       },
+       {
+        "op": "drop",
+        "id": "f",
+        "card": "nosy",
+        "bin": 0
+       }
+      ],
+      "after": [
+       {
+        "t": "Same meaning, different feeling!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Negative. Same meaning, different feeling."
+    }
+   ]
+  }
+ ]
+}

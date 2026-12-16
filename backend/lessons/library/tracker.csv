@@ -1256,18 +1256,18 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 1255,S-ID.C.7-1,Algebra 1,Math,Interpreting Categorical & Quantitative Data,Interpret slope and intercept of a model,Interpret slope and intercept in context,done,alg1/S-ID.C.7-1.json,pass,pass,2026-12-15 19:32,"Algebra 1 part 5: checked, robot passed, sheet viewed"
 1256,S-ID.C.8-1,Algebra 1,Math,Interpreting Categorical & Quantitative Data,Correlation coefficient,Compute r with technology and interpret it,done,alg1/S-ID.C.8-1.json,pass,pass,2026-12-15 19:32,"Algebra 1 part 5: checked, robot passed, sheet viewed"
 1257,S-ID.C.9-1,Algebra 1,Math,Interpreting Categorical & Quantitative Data,Correlation vs causation,Tell correlation from causation,done,alg1/S-ID.C.9-1.json,pass,pass,2026-12-15 19:32,"Algebra 1 part 5: checked, robot passed, sheet viewed"
-1258,L.9-10.1-1,9-10,Reading/ELA,Language,"Grammar: parallel structure, phrases, clauses",Use parallel structure,todo,ela9-10/L.9-10.1-1.json,,,,
-1259,L.9-10.1-2,9-10,Reading/ELA,Language,"Grammar: parallel structure, phrases, clauses",Use various phrases and clauses to add meaning and variety,todo,ela9-10/L.9-10.1-2.json,,,,
-1260,L.9-10.2-1,9-10,Reading/ELA,Language,Punctuation: semicolons and colons,Use a semicolon to link closely related independent clauses,todo,ela9-10/L.9-10.2-1.json,,,,
-1261,L.9-10.2-2,9-10,Reading/ELA,Language,Punctuation: semicolons and colons,Use a colon to introduce a list or quotation,todo,ela9-10/L.9-10.2-2.json,,,,
-1262,L.9-10.2-3,9-10,Reading/ELA,Language,Punctuation: semicolons and colons,Spell correctly,todo,ela9-10/L.9-10.2-3.json,,,,
-1263,L.9-10.3-1,9-10,Reading/ELA,Language,Style guides and syntax,"Write and edit to a style manual (MLA, APA)",todo,ela9-10/L.9-10.3-1.json,,,,
-1264,L.9-10.4-1,9-10,Reading/ELA,Language,Figure out word meanings,Use context as a clue,todo,ela9-10/L.9-10.4-1.json,,,,
-1265,L.9-10.4-2,9-10,Reading/ELA,Language,Figure out word meanings,"Use patterns of word changes (analyze, analysis, analytical)",todo,ela9-10/L.9-10.4-2.json,,,,
-1266,L.9-10.4-3,9-10,Reading/ELA,Language,Figure out word meanings,"Use references for meaning, part of speech, etymology",todo,ela9-10/L.9-10.4-3.json,,,,
-1267,L.9-10.5-1,9-10,Reading/ELA,Language,Figurative language and nuance,"Interpret figures of speech (euphemism, oxymoron)",todo,ela9-10/L.9-10.5-1.json,,,,
-1268,L.9-10.5-2,9-10,Reading/ELA,Language,Figurative language and nuance,Analyze nuances of words with similar denotations,todo,ela9-10/L.9-10.5-2.json,,,,
-1269,L.9-10.6-1,9-10,Reading/ELA,Language,Academic and domain words,Acquire and use general academic and domain-specific words,todo,ela9-10/L.9-10.6-1.json,,,,
+1258,L.9-10.1-1,9-10,Reading/ELA,Language,"Grammar: parallel structure, phrases, clauses",Use parallel structure,done,ela9-10/L.9-10.1-1.json,pass,pass,2026-12-15 19:39,"Grade 9-10 language: checked, robot passed, sheet viewed"
+1259,L.9-10.1-2,9-10,Reading/ELA,Language,"Grammar: parallel structure, phrases, clauses",Use various phrases and clauses to add meaning and variety,done,ela9-10/L.9-10.1-2.json,pass,pass,2026-12-15 19:39,"Grade 9-10 language: checked, robot passed, sheet viewed"
+1260,L.9-10.2-1,9-10,Reading/ELA,Language,Punctuation: semicolons and colons,Use a semicolon to link closely related independent clauses,done,ela9-10/L.9-10.2-1.json,pass,pass,2026-12-15 19:40,"Grade 9-10 language: checked, robot passed, sheet viewed"
+1261,L.9-10.2-2,9-10,Reading/ELA,Language,Punctuation: semicolons and colons,Use a colon to introduce a list or quotation,done,ela9-10/L.9-10.2-2.json,pass,pass,2026-12-15 19:44,"Grade 9-10 language: checked, robot passed, sheet viewed"
+1262,L.9-10.2-3,9-10,Reading/ELA,Language,Punctuation: semicolons and colons,Spell correctly,done,ela9-10/L.9-10.2-3.json,pass,pass,2026-12-15 19:40,"Grade 9-10 language: checked, robot passed, sheet viewed"
+1263,L.9-10.3-1,9-10,Reading/ELA,Language,Style guides and syntax,"Write and edit to a style manual (MLA, APA)",done,ela9-10/L.9-10.3-1.json,pass,pass,2026-12-15 19:43,"Grade 9-10 language: checked, robot passed, sheet viewed"
+1264,L.9-10.4-1,9-10,Reading/ELA,Language,Figure out word meanings,Use context as a clue,done,ela9-10/L.9-10.4-1.json,pass,pass,2026-12-15 19:41,"Grade 9-10 language: checked, robot passed, sheet viewed"
+1265,L.9-10.4-2,9-10,Reading/ELA,Language,Figure out word meanings,"Use patterns of word changes (analyze, analysis, analytical)",done,ela9-10/L.9-10.4-2.json,pass,pass,2026-12-15 19:41,"Grade 9-10 language: checked, robot passed, sheet viewed"
+1266,L.9-10.4-3,9-10,Reading/ELA,Language,Figure out word meanings,"Use references for meaning, part of speech, etymology",done,ela9-10/L.9-10.4-3.json,pass,pass,2026-12-15 19:42,"Grade 9-10 language: checked, robot passed, sheet viewed"
+1267,L.9-10.5-1,9-10,Reading/ELA,Language,Figurative language and nuance,"Interpret figures of speech (euphemism, oxymoron)",done,ela9-10/L.9-10.5-1.json,pass,pass,2026-12-15 19:42,"Grade 9-10 language: checked, robot passed, sheet viewed"
+1268,L.9-10.5-2,9-10,Reading/ELA,Language,Figurative language and nuance,Analyze nuances of words with similar denotations,done,ela9-10/L.9-10.5-2.json,pass,pass,2026-12-15 19:42,"Grade 9-10 language: checked, robot passed, sheet viewed"
+1269,L.9-10.6-1,9-10,Reading/ELA,Language,Academic and domain words,Acquire and use general academic and domain-specific words,done,ela9-10/L.9-10.6-1.json,pass,pass,2026-12-15 19:42,"Grade 9-10 language: checked, robot passed, sheet viewed"
 1270,RI.9-10.1-1,9-10,Reading/ELA,Reading: Informational Text,Strong and thorough evidence,Cite strong and thorough evidence,todo,ela9-10/RI.9-10.1-1.json,,,,
 1271,RI.9-10.10-1,9-10,Reading/ELA,Reading: Informational Text,Read grades 9-10 literary nonfiction,Read literary nonfiction in the grades 9-10 band proficiently,todo,ela9-10/RI.9-10.10-1.json,,,,
 1272,RI.9-10.2-1,9-10,Reading/ELA,Reading: Informational Text,Central idea development,Determine a central idea and analyze its development and refinement by details,todo,ela9-10/RI.9-10.2-1.json,,,,

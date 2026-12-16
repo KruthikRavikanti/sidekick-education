@@ -1,0 +1,407 @@
+{
+ "id": "ela910-l2-3",
+ "tag": "SPELLING · TRICKY WORDS",
+ "title": "Beats, then tricky letters",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.9-10.2-3",
+  "name": "Spell correctly",
+  "slip": "Misspells words with tricky letters"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Spell them",
+  "problem": "Spell: acknowledgment, exaggerate, maintenance, occurrence. Proofread after spell check?",
+  "kid_answer": "",
+  "answer": "All four spelled correctly; yes",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Break a hard word into beats and find the tricky letters. Spell check helps, but it can't tell there from their, so proofread too.",
+ "end": "Beats, then tricky letters!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a word.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "syllables",
+         "at": "full",
+         "word": "occurrence",
+         "parts": [
+          "oc",
+          "cur",
+          "rence"
+         ]
+        }
+       ]
+      },
+      "The word occurrence."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does occurrence have a double r?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Double r?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Say it in beats: oc, cur, rence.",
+      "reply": {
+       "no": [
+        "It does!",
+        "Occur plus ence doubles the r: occurrence."
+       ],
+       "yes": "Right! Let's see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Occur plus ence. The r doubles, because the beat cur is stressed.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "spellchange",
+         "at": "full",
+         "base": "occur",
+         "ending": "ence",
+         "rule": "double"
+        },
+        {
+         "op": "change",
+         "id": "w",
+         "when": 0.4
+        },
+        {
+         "op": "join",
+         "id": "w",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Exaggerate has a double g, in the beat ag.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "w2",
+         "piece": "syllables",
+         "at": "full",
+         "word": "exaggerate",
+         "parts": [
+          "ex",
+          "ag",
+          "ger",
+          "ate"
+         ]
+        }
+       ]
+      },
+      {
+       "t": "Maintenance comes from maintain, but the ai becomes an e.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w2"
+        },
+        {
+         "op": "put",
+         "id": "w3",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "maintain → maintenance"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      {
+       "t": "And acknowledgment, in US spelling, has no e after the g.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w3",
+         "text": "acknowledge → acknowledgment",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w3"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Their going to the game."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Spell check passed this sentence. Should you still proofread?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Proofread?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Is their the word that fits here?",
+      "not_yet": "Not quite yet. Spell check sees their as a real word and lets it pass. You have to catch it.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "They're going to the game."
+       }
+      ],
+      "after": "Yes! Always proofread."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Break a hard word into beats and find the tricky letters. Spell check helps, but it can't tell there from their, so proofread too!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "occurrence  or  occurence?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How do you spell occurrence?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which is correct?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "occurrence",
+        "hear": "occurrence"
+       },
+       {
+        "id": "no",
+        "t": "occurence",
+        "hear": "occurence"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does occur double its r?",
+      "not_yet": "Not quite yet. Occur plus ence doubles the r. Occurrence has two c's and two r's.",
+      "then": [
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "spellchange",
+        "at": "full",
+        "base": "occur",
+        "ending": "ence",
+        "rule": "double"
+       },
+       {
+        "op": "change",
+        "id": "f2"
+       },
+       {
+        "op": "join",
+        "id": "f2"
+       }
+      ],
+      "after": [
+       {
+        "t": "Beats, then tricky letters!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Two c's, two r's. Beats, then tricky letters."
+    }
+   ]
+  }
+ ]
+}

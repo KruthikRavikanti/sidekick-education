@@ -1,0 +1,370 @@
+{
+ "id": "ela910-l6-1",
+ "tag": "VOCABULARY · ACADEMIC WORDS",
+ "title": "Use the word to own it",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.9-10.6-1",
+  "name": "Acquire and use general academic and domain-specific words",
+  "slip": "Avoids academic words"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Academic words",
+  "problem": "Use \"synthesize\" and \"implication\" correctly. Which is academic: \"use\" or \"utilize\"?",
+  "kid_answer": "",
+  "answer": "Correct sentences; utilize",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Academic words name thinking moves, like synthesize and implication. Learn the meaning, then use the word in your own sentence.",
+ "end": "Use the word to own it!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a word.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "wordcard",
+         "at": "full",
+         "word": "synthesize",
+         "beats": "syn·the·size",
+         "kind": "verb",
+         "meaning": "to combine ideas into a new whole",
+         "sentence": "The report synthesizes three studies.",
+         "show": [
+          "beats",
+          "kind"
+         ]
+        }
+       ]
+      },
+      "The word synthesize."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does synthesize mean combining ideas into something new?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Combine ideas?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Think of putting pieces together.",
+      "reply": {
+       "no": [
+        "It does!",
+        "To synthesize is to pull ideas together into a new whole."
+       ],
+       "yes": "Right! Let's use it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Synthesize is a verb: to combine ideas into a new whole.",
+       "do": [
+        {
+         "op": "show",
+         "id": "p",
+         "field": "meaning",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "The report synthesizes three studies. It pulls them together.",
+       "do": [
+        {
+         "op": "show",
+         "id": "p",
+         "field": "sentence",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Implication is a noun: something suggested, but not said outright.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "wordcard",
+         "at": "full",
+         "word": "implication",
+         "beats": "im·pli·ca·tion",
+         "kind": "noun",
+         "meaning": "something suggested, not said",
+         "sentence": "The implication was clear: practice more."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "use  or  utilize?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which sounds more academic: use or utilize?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "More academic",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "utilize",
+        "hear": "utilize"
+       },
+       {
+        "id": "no",
+        "t": "use",
+        "hear": "use"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one sounds more formal?",
+      "not_yet": "Not quite yet. Use is fine, but utilize sounds more formal and academic.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "utilize: more formal"
+       }
+      ],
+      "after": "Utilize!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Academic words name thinking moves, like synthesize and implication. Learn the meaning, then use the word in your own sentence!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "wordcard",
+       "at": "full",
+       "word": "synthesize",
+       "beats": "syn·the·size",
+       "kind": "verb",
+       "meaning": "to combine ideas into a new whole",
+       "sentence": "The report synthesizes three studies.",
+       "show": [
+        "beats",
+        "kind"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does synthesize mean?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Synthesize",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "combine into a whole",
+        "hear": "combine into a whole"
+       },
+       {
+        "id": "no",
+        "t": "take apart",
+        "hear": "take apart"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does the report pull studies together, or take them apart?",
+      "not_yet": "Not quite yet. Taking apart is analyzing. Synthesizing combines ideas into a whole.",
+      "then": [
+       {
+        "op": "show",
+        "id": "f",
+        "field": "meaning"
+       },
+       {
+        "op": "show",
+        "id": "f",
+        "field": "sentence"
+       }
+      ],
+      "after": [
+       {
+        "t": "Use the word to own it!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "To combine ideas into a new whole."
+    }
+   ]
+  }
+ ]
+}

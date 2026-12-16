@@ -746,3 +746,13 @@
 - A residual plot is a `coordgrid` from −3 to 3 with a dashed orange line at 0 and dots; no new piece needed.
 - `radical` with n 2 shows √2 × √2 = 2 as the area of a square, the clearest picture of two irrationals making a rational.
 - "wrong" is banned even in "the wrong model"; say "a curve would fit better".
+
+## Grades 9-10 language (L.9-10.1-1 to L.9-10.6-1), folder ela9-10/
+
+- `parallel` `mend` needs `form` when no pattern is in the majority (three different forms), or the labels and the verdict don't update.
+- `clauses` reads parts in a line, so a clause tucked inside ("The dog that lives next door ran home") counts as two main thoughts and gets called compound-complex. Put the relative clause at the end instead ("I met a girl who plays chess").
+- `proofread` has a new fix kind, `mark`, which puts a colon, semicolon or comma straight after a word with an "add :" label. Before, the colon lesson had to call it a spelling fix.
+- `figure` and `figuretypes` now know euphemism and oxymoron.
+- `spellchange` with rule "double" shows occur + ence → occurrence; `syllables` shows the beats of the other tricky words.
+- `sentencecheck` with who2 and does2 and `mend` "semicolon" is the comma-splice picture.
+- After a fix, check the robot lines too: grep -v "robot" hid a card that did not fit. `done` refuses anything the robot failed, which caught it.

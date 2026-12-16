@@ -1,0 +1,377 @@
+{
+ "id": "ela910-l4-1",
+ "tag": "VOCABULARY · CONTEXT CLUES",
+ "title": "Let the sentence explain",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.9-10.4-1",
+  "name": "Use context as a clue",
+  "slip": "Guesses without using the sentence"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Unknown word",
+  "problem": "\"Her terse reply, just one word, ended the talk.\" What does terse mean? \"The plan was feasible; they had the money and the time.\" Feasible means?",
+  "kid_answer": "",
+  "answer": "Brief and abrupt; possible to do",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Look around the word for clues: a restatement, an example, or a contrast. Then try your meaning in the sentence.",
+ "end": "Let the sentence explain!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "contextclue",
+         "at": "full",
+         "text": "Her terse reply, just one word, ended the talk.",
+         "word": "terse",
+         "clues": [
+          "just",
+          "one",
+          "word"
+         ],
+         "kind": "hint",
+         "meaning": "?",
+         "big": true
+        }
+       ]
+      },
+      "Her terse reply, just one word, ended the talk."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is there a clue in the sentence about what terse means?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A clue?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Read the words right after terse reply.",
+      "reply": {
+       "no": [
+        "There is!",
+        "Just one word tells you a lot about the reply."
+       ],
+       "yes": "Right! Let's find it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The word is terse.",
+       "do": [
+        {
+         "op": "word",
+         "id": "p",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "The clue: just one word. And it ended the talk.",
+       "do": [
+        {
+         "op": "clue",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "So terse means brief and abrupt.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "p",
+         "value": "brief and abrupt",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "contextclue",
+       "at": "full",
+       "text": "The plan was feasible; they had the money and the time.",
+       "word": "feasible",
+       "clues": [
+        "money",
+        "time"
+       ],
+       "kind": "hint",
+       "meaning": "?",
+       "big": true
+      },
+      {
+       "op": "word",
+       "id": "y"
+      },
+      {
+       "op": "clue",
+       "id": "y"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! They had the money and the time. What does feasible mean?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Feasible",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "possible to do",
+        "hear": "possible to do"
+       },
+       {
+        "id": "no",
+        "t": "too costly",
+        "hear": "too costly"
+       }
+      ],
+      "right": "ok",
+      "hint": "If you have the money and time, can you do it?",
+      "not_yet": "Not quite yet. They had the money and the time, so the plan could be done. Feasible means possible to do.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "y",
+        "value": "possible to do"
+       }
+      ],
+      "after": "Possible to do!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Look around the word for clues: a restatement, an example, or a contrast. Then try your meaning in the sentence!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "contextclue",
+       "at": "full",
+       "text": "Her terse reply, just one word, ended the talk.",
+       "word": "terse",
+       "clues": [
+        "just",
+        "one",
+        "word"
+       ],
+       "kind": "hint",
+       "meaning": "?",
+       "big": true
+      },
+      {
+       "op": "word",
+       "id": "f"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does terse mean?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Terse",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "brief and abrupt",
+        "hear": "brief and abrupt"
+       },
+       {
+        "id": "no",
+        "t": "kind and long",
+        "hear": "kind and long"
+       }
+      ],
+      "right": "ok",
+      "hint": "How long was the reply?",
+      "not_yet": "Not quite yet. The reply was just one word, and it ended the talk. Terse means brief and abrupt.",
+      "then": [
+       {
+        "op": "clue",
+        "id": "f"
+       },
+       {
+        "op": "fill",
+        "id": "f",
+        "value": "brief and abrupt"
+       }
+      ],
+      "after": [
+       {
+        "t": "Let the sentence explain!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Brief and abrupt. Let the sentence explain."
+    }
+   ]
+  }
+ ]
+}

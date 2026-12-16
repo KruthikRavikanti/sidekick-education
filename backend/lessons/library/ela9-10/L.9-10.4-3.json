@@ -1,0 +1,379 @@
+{
+ "id": "ela910-l4-3",
+ "tag": "VOCABULARY · REFERENCES",
+ "title": "Look it up, then look back",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.9-10.4-3",
+  "name": "Use references for meaning, part of speech, etymology",
+  "slip": "Picks a meaning that doesn't fit"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Word history",
+  "problem": "Look up the etymology of \"democracy.\" Which definition fits the sentence?",
+  "kid_answer": "",
+  "answer": "From Greek for \"rule by the people\"; the fitting one",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A dictionary gives meanings, the part of speech and often the word's history. The history can unlock related words.",
+ "end": "Look it up, then look back!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a dictionary entry.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "dictionary",
+         "at": "full",
+         "word": "democracy",
+         "say": "di-MOK-ruh-see",
+         "kind": "noun",
+         "meanings": [
+          "government by the people",
+          "a country run that way"
+         ],
+         "guides": [
+          "delta",
+          "demon"
+         ],
+         "big": true
+        }
+       ]
+      },
+      "The dictionary entry for democracy."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does a dictionary tell you where a word came from?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Word history?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Look for the word's origin.",
+      "reply": {
+       "no": [
+        "Most do!",
+        "A good dictionary gives the word's history, called its etymology."
+       ],
+       "yes": "Right! Let's look."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Democracy is a noun. Its first meaning is government by the people.",
+       "do": [
+        {
+         "op": "color",
+         "id": "p",
+         "meaning": 1,
+         "style": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Its history is Greek: demos means people, and kratos means rule.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "wordparts",
+         "at": "full",
+         "parts": [
+          {
+           "t": "demo",
+           "kind": "base",
+           "means": "people"
+          },
+          {
+           "t": "cracy",
+           "kind": "suffix",
+           "means": "rule"
+          }
+         ]
+        },
+        {
+         "op": "split",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      },
+      "So democracy means rule by the people."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "multimeaning",
+       "at": "full",
+       "word": "bank",
+       "meanings": [
+        "a place that keeps money",
+        "the land beside a river"
+       ],
+       "sentence": "We sat on the bank of the river."
+      },
+      {
+       "op": "sentence",
+       "id": "y"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! We sat on the bank of the river. Which meaning fits?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Fits",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "land by a river",
+        "hear": "land by a river"
+       },
+       {
+        "id": "no",
+        "t": "a place for money",
+        "hear": "a place for money"
+       }
+      ],
+      "right": "ok",
+      "hint": "Where were they sitting?",
+      "not_yet": "Not quite yet. They sat by the river, so bank means the land beside it.",
+      "then": [
+       {
+        "op": "pick",
+        "id": "y",
+        "i": 1
+       }
+      ],
+      "after": "The land by a river!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A dictionary gives meanings, the part of speech and often the word's history. The history can unlock related words!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "wordparts",
+       "at": "full",
+       "parts": [
+        {
+         "t": "demo",
+         "kind": "base",
+         "means": "people"
+        },
+        {
+         "t": "cracy",
+         "kind": "suffix",
+         "means": "rule"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does democracy come from?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Democracy",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "rule by the people",
+        "hear": "rule by the people"
+       },
+       {
+        "id": "no",
+        "t": "rule by one king",
+        "hear": "rule by one king"
+       }
+      ],
+      "right": "ok",
+      "hint": "What does demo mean?",
+      "not_yet": "Not quite yet. Demo means people and cracy means rule. Democracy is rule by the people.",
+      "then": [
+       {
+        "op": "split",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Look it up, then look back!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Greek for rule by the people."
+    }
+   ]
+  }
+ ]
+}

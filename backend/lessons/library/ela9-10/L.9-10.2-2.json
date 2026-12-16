@@ -1,0 +1,334 @@
+{
+ "id": "ela910-l2-2",
+ "tag": "PUNCTUATION · COLONS",
+ "title": "Complete first, then the colon",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.9-10.2-2",
+  "name": "Use a colon to introduce a list or quotation",
+  "slip": "Puts a colon in the middle of a thought"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Add a colon",
+  "problem": "Add a colon: \"Bring three things a pen, paper, and water.\" Can a colon introduce a quotation?",
+  "kid_answer": "",
+  "answer": "Bring three things: a pen, paper, and water; yes",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A colon comes after a complete sentence. It points to what follows: a list, an example, or a quotation.",
+ "end": "Complete first, then the colon!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "proofread",
+         "at": "full",
+         "text": "Bring three things a pen, paper, and water.",
+         "big": true
+        }
+       ]
+      },
+      "Bring three things a pen, paper, and water."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does a colon go after a complete sentence?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "After a sentence?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Bring three things: is that complete?",
+      "reply": {
+       "no": [
+        "It does!",
+        "Bring three things is complete, so a colon can point to the list after it."
+       ],
+       "yes": "Right! Let's place it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "Bring three things is a complete sentence on its own.",
+      {
+       "t": "A colon after things points to the list.",
+       "do": [
+        {
+         "op": "fix",
+         "id": "p",
+         "i": 2,
+         "kind": "mark",
+         "with": ":",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Bring three things: a pen, paper, and water.",
+       "do": [
+        {
+         "op": "clean",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "The coach said one thing:",
+        "\"Never give up.\""
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Can a colon introduce a quotation?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Before a quote?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "The coach said one thing is complete.",
+      "not_yet": "Not quite yet. After a complete sentence, a colon can point to a quotation too.",
+      "then": [],
+      "after": "Yes! It can."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A colon comes after a complete sentence. It points to what follows: a list, an example, or a quotation!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "proofread",
+       "at": "full",
+       "text": "Bring three things a pen, paper, and water.",
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Where does the colon go?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Colon goes",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "after things",
+        "hear": "after things"
+       },
+       {
+        "id": "no",
+        "t": "after Bring",
+        "hear": "after Bring"
+       }
+      ],
+      "right": "ok",
+      "hint": "Where does the complete sentence end?",
+      "not_yet": "Not quite yet. Bring alone isn't complete. Bring three things is, so the colon goes after things.",
+      "then": [
+       {
+        "op": "fix",
+        "id": "f",
+        "i": 2,
+        "kind": "mark",
+        "with": ":"
+       },
+       {
+        "op": "clean",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Complete first, then the colon!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "After things. Complete first, then the colon."
+    }
+   ]
+  }
+ ]
+}

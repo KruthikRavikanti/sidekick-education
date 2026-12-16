@@ -554,3 +554,8 @@ r = run('coordgrid', { xmin: -4, xmax: 4, ymin: -4, ymax: 4 }, [{ op: 'graph', r
 // twoway: one decimal place when asked
 r = run('twoway', { rows: ['Boys', 'Girls'], cols: ['Sports', 'No sports'], counts: [[25, 15], [30, 30]], places: 1 }, [{ op: 'share', of: 'row' }]); ok('twoway 62.5%', r.text.includes('62.5%') && r.text.includes('37.5%'));
 r = run('twoway', { rows: ['Boys', 'Girls'], cols: ['Sports', 'No sports'], counts: [[25, 15], [30, 30]] }, [{ op: 'share', of: 'row' }]); ok('twoway whole percents by default', r.text.includes('63%'));
+// figure and figuretypes: euphemism and oxymoron
+r = run('figure', { text: 'He passed away.', says: 'He walked past and went away', means: 'He died', kind: 'euphemism' }, [{ op: 'says' }, { op: 'means' }, { op: 'kind' }]); ok('figure euphemism', r.text.includes('euphemism'));
+r = run('figuretypes', { kinds: ['euphemism', 'oxymoron'], cards: ['deafening silence'] }, [{ op: 'drop', card: 'deafening silence', bin: 1 }, { op: 'tips' }]); ok('figuretypes oxymoron', r.text.includes('two opposite words side by side'));
+// proofread: mark puts a colon straight after a word
+r = run('proofread', { text: 'Bring three things a pen, paper, and water.' }, [{ op: 'fix', i: 2, kind: 'mark', with: ':' }, { op: 'clean' }]); ok('proofread colon', r.text.includes('things:') && r.text.includes('add :'));

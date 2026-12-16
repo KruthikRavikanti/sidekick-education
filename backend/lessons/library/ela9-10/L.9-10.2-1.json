@@ -1,0 +1,332 @@
+{
+ "id": "ela910-l2-1",
+ "tag": "PUNCTUATION · SEMICOLONS",
+ "title": "A comma alone can't hold two sentences",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.9-10.2-1",
+  "name": "Use a semicolon to link closely related independent clauses",
+  "slip": "Joins two sentences with a comma"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Fix the splice",
+  "problem": "Fix the comma splice: \"It was late, we went home.\" Can a semicolon join two complete sentences?",
+  "kid_answer": "",
+  "answer": "It was late; we went home; yes",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A comma alone can't join two complete sentences. Use a semicolon, a period, or a comma with and, but or so.",
+ "end": "A comma alone can't hold two sentences!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "It was late, we went home."
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "It was late, we went home."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can a comma alone join two complete sentences?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Comma alone?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Check if each half is a sentence.",
+      "reply": {
+       "yes": [
+        "Not on its own.",
+        "Two complete sentences need a stronger join than a comma."
+       ],
+       "no": "Right! It needs more."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Check each half. It was late is complete. We went home is complete.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "sentencecheck",
+         "at": "full",
+         "who": "It",
+         "does": "was late",
+         "who2": "we",
+         "does2": "went home"
+        },
+        {
+         "op": "check",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Two complete thoughts need more than a comma. Use a semicolon.",
+       "do": [
+        {
+         "op": "mend",
+         "id": "w",
+         "how": "semicolon",
+         "when": 0.5
+        }
+       ]
+      },
+      "It was late; we went home. The semicolon shows the two ideas are linked."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Can a semicolon join two complete sentences?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Join two?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "That's exactly its job.",
+      "not_yet": "Not quite yet. A semicolon is made for joining two complete sentences that are closely linked.",
+      "then": [],
+      "after": "Yes! That's its job."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A comma alone can't join two complete sentences. Use a semicolon, a period, or a comma with and, but or so!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "sentencecheck",
+       "at": "full",
+       "who": "It",
+       "does": "was late",
+       "who2": "we",
+       "does2": "went home"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How do you fix It was late, we went home?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Best fix",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "use a semicolon",
+        "hear": "use a semicolon"
+       },
+       {
+        "id": "no",
+        "t": "keep the comma",
+        "hear": "keep the comma"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is a comma strong enough here?",
+      "not_yet": "Not quite yet. The comma alone makes a comma splice. A semicolon can join the two sentences.",
+      "then": [
+       {
+        "op": "check",
+        "id": "f"
+       },
+       {
+        "op": "mend",
+        "id": "f",
+        "how": "semicolon"
+       }
+      ],
+      "after": [
+       {
+        "t": "A comma alone can't hold two sentences!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Use a semicolon: It was late; we went home."
+    }
+   ]
+  }
+ ]
+}

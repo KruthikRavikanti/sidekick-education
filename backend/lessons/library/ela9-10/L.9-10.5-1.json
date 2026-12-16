@@ -1,0 +1,380 @@
+{
+ "id": "ela910-l5-1",
+ "tag": "FIGURATIVE LANGUAGE · EUPHEMISM AND OXYMORON",
+ "title": "Gentle words, or opposite words",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.9-10.5-1",
+  "name": "Interpret figures of speech (euphemism, oxymoron)",
+  "slip": "Takes the words at face value"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Name the figure",
+  "problem": "\"He passed away.\" What kind of expression is this? \"Deafening silence\"? Is \"jumbo shrimp\" an oxymoron?",
+  "kid_answer": "",
+  "answer": "A euphemism; an oxymoron; yes",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A euphemism says something hard in a gentle way. An oxymoron puts two opposite words side by side.",
+ "end": "Gentle words, or opposite words!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "figure",
+         "at": "full",
+         "text": "He passed away.",
+         "says": "he walked past and left",
+         "means": "he died",
+         "kind": "euphemism",
+         "big": true
+        }
+       ]
+      },
+      "He passed away."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does passed away mean someone walked by?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Walked by?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "It's a gentle way to say something sad.",
+      "reply": {
+       "yes": [
+        "Not here.",
+        "It's a gentle way of saying someone died."
+       ],
+       "no": "Right! It means something else."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Passed away sounds like walking past.",
+       "do": [
+        {
+         "op": "says",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "But it means died, said gently. That's a euphemism.",
+       "do": [
+        {
+         "op": "means",
+         "id": "p",
+         "when": 0.4
+        },
+        {
+         "op": "kind",
+         "id": "p",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Deafening silence puts two opposites together: an oxymoron.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "figuretypes",
+         "at": "full",
+         "kinds": [
+          "euphemism",
+          "oxymoron"
+         ],
+         "cards": [
+          "deafening silence"
+         ]
+        },
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "deafening silence",
+         "bin": 1,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "figuretypes",
+       "at": "full",
+       "kinds": [
+        "euphemism",
+        "oxymoron"
+       ],
+       "cards": [
+        "jumbo shrimp"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Is jumbo shrimp an oxymoron?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Jumbo shrimp",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "yes, an oxymoron",
+        "hear": "yes, an oxymoron"
+       },
+       {
+        "id": "no",
+        "t": "no, a euphemism",
+        "hear": "no, a euphemism"
+       }
+      ],
+      "right": "ok",
+      "hint": "Jumbo means huge. A shrimp is tiny.",
+      "not_yet": "Not quite yet. Jumbo means huge and shrimp means tiny. Two opposites side by side: an oxymoron.",
+      "then": [
+       {
+        "op": "drop",
+        "id": "y",
+        "card": "jumbo shrimp",
+        "bin": 1
+       }
+      ],
+      "after": "Yes! An oxymoron."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A euphemism says something hard in a gentle way. An oxymoron puts two opposite words side by side!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "figure",
+       "at": "full",
+       "text": "He passed away.",
+       "says": "he walked past and left",
+       "means": "he died",
+       "kind": "euphemism",
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What kind of expression is passed away?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Passed away",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "euphemism",
+        "hear": "euphemism"
+       },
+       {
+        "id": "no",
+        "t": "oxymoron",
+        "hear": "oxymoron"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is it gentle, or two opposites?",
+      "not_yet": "Not quite yet. Passed away has no opposites. It's a gentle way to say died: a euphemism.",
+      "then": [
+       {
+        "op": "says",
+        "id": "f"
+       },
+       {
+        "op": "means",
+        "id": "f"
+       },
+       {
+        "op": "kind",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Gentle words, or opposite words!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "A euphemism. Gentle words, or opposite words."
+    }
+   ]
+  }
+ ]
+}

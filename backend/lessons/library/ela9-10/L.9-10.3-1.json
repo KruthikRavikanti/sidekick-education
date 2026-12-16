@@ -1,0 +1,335 @@
+{
+ "id": "ela910-l3-1",
+ "tag": "RESEARCH · MLA STYLE",
+ "title": "Name and page, in parentheses",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.9-10.3-1",
+  "name": "Write and edit to a style manual (MLA, APA)",
+  "slip": "Ignores the format rules"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Cite the quote",
+  "problem": "In MLA, where does the page number go for a quote? Format one citation in the style your class uses.",
+  "kid_answer": "",
+  "answer": "In parentheses after the quote; a correctly formatted citation",
+  "open": true
+ },
+ "facts": [],
+ "trick": "In MLA, put the author's last name and the page in parentheses after the quote. The period comes last.",
+ "end": "Name and page, in parentheses!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a quote.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "\"Rivers carry stories\"",
+          "author: Ana Lee, page 42"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "A quote from page 42 of a book by Ana Lee."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "In MLA, does the page number go before the quote?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Before the quote?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "The source follows the words it backs up.",
+      "reply": {
+       "yes": [
+        "It comes after.",
+        "MLA puts the source right after the quote, in parentheses."
+       ],
+       "no": "Right! It comes after."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "MLA puts the source right after the quote, in parentheses.",
+      {
+       "t": "Inside go the author's last name and the page: Lee 42. No comma, and no p.",
+       "do": [
+        {
+         "op": "set",
+         "id": "p",
+         "lines": [
+          "\"Rivers carry stories\" (Lee 42)."
+         ],
+         "when": 0.5
+        }
+       ]
+      },
+      "The period comes after the parentheses."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "citation",
+       "at": "full",
+       "author": "Lee, Ana",
+       "title": "Ocean Tricks",
+       "from": "Blue Wave Press",
+       "year": "2021"
+      },
+      {
+       "op": "names",
+       "id": "y"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! In the works cited line, what comes first?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "First",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "author's last name",
+        "hear": "author's last name"
+       },
+       {
+        "id": "no",
+        "t": "the title",
+        "hear": "the title"
+       }
+      ],
+      "right": "ok",
+      "hint": "MLA lists sources by author.",
+      "not_yet": "Not quite yet. MLA starts with the author, last name first. Then the title, publisher and year.",
+      "then": [
+       {
+        "op": "all",
+        "id": "y"
+       }
+      ],
+      "after": "The author's last name!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "In MLA, put the author's last name and the page in parentheses after the quote. The period comes last!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "\"Rivers carry stories\"",
+        "author: Ana Lee, page 42"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Where does the page number go?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Page number",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "in ( ) after the quote",
+        "hear": "in ( ) after the quote"
+       },
+       {
+        "id": "no",
+        "t": "before the quote",
+        "hear": "before the quote"
+       }
+      ],
+      "right": "ok",
+      "hint": "Where does MLA put the source?",
+      "not_yet": "Not quite yet. MLA puts the last name and page in parentheses right after the quote.",
+      "then": [
+       {
+        "op": "set",
+        "id": "f",
+        "lines": [
+         "\"Rivers carry stories\" (Lee 42)."
+        ]
+       }
+      ],
+      "after": [
+       {
+        "t": "Name and page, in parentheses!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "In parentheses after the quote."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,381 @@
+{
+ "id": "ela910-l4-2",
+ "tag": "VOCABULARY · WORD FORMS",
+ "title": "Change the ending, change the job",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "L.9-10.4-2",
+  "name": "Use patterns of word changes (analyze, analysis, analytical)",
+  "slip": "Misses the change in part of speech"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Word family",
+  "problem": "Give the noun and adjective forms of \"analyze.\" Noun form of \"advocate\" (verb)?",
+  "kid_answer": "",
+  "answer": "analysis, analytical; advocacy",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Endings change a word's job. The ending -sis often makes a noun, and -ical often makes an adjective.",
+ "end": "Change the ending, change the job!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a word.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "rootfamily",
+         "at": "full",
+         "root": "analy",
+         "means": "break apart and study",
+         "words": [
+          {
+           "w": "analyze",
+           "means": "verb: to study by its parts"
+          },
+          {
+           "w": "analysis",
+           "means": "noun: the study itself"
+          },
+          {
+           "w": "analytical",
+           "means": "adjective: good at studying parts"
+          }
+         ],
+         "shown": 1
+        },
+        {
+         "op": "means",
+         "id": "p",
+         "i": 0
+        }
+       ]
+      },
+      "The word analyze."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is analysis the same part of speech as analyze?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same part?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "One is an action, one is a thing.",
+      "reply": {
+       "yes": [
+        "Not quite.",
+        "Analyze is an action. Analysis is the thing you do."
+       ],
+       "no": "Right! The ending changes the job."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "Analyze is a verb: to study something by its parts.",
+      {
+       "t": "Analysis is the noun: the study itself.",
+       "do": [
+        {
+         "op": "show",
+         "id": "p",
+         "n": 1,
+         "when": 0.4
+        },
+        {
+         "op": "means",
+         "id": "p",
+         "i": 1,
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Analytical is the adjective, as in an analytical mind.",
+       "do": [
+        {
+         "op": "show",
+         "id": "p",
+         "n": 1,
+         "when": 0.4
+        },
+        {
+         "op": "means",
+         "id": "p",
+         "i": 2,
+         "when": 0.7
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "advocate (verb): to speak up for",
+        "noun form?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What is a noun form of advocate?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Noun form",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "advocacy",
+        "hear": "advocacy"
+       },
+       {
+        "id": "no",
+        "t": "advocated",
+        "hear": "advocated"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one names the thing, not an action?",
+      "not_yet": "Not quite yet. Advocated is still a verb, just in the past. Advocacy names the act itself.",
+      "then": [
+       {
+        "op": "set",
+        "id": "y",
+        "lines": [
+         "advocate (verb): to speak up for",
+         "advocacy (noun): speaking up for"
+        ]
+       }
+      ],
+      "after": "Advocacy!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Endings change a word's job. The ending -sis often makes a noun, and -ical often makes an adjective!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "rootfamily",
+       "at": "full",
+       "root": "analy",
+       "means": "break apart and study",
+       "words": [
+        {
+         "w": "analyze",
+         "means": "verb: to study by its parts"
+        },
+        {
+         "w": "analysis",
+         "means": "noun: the study itself"
+        },
+        {
+         "w": "analytical",
+         "means": "adjective: good at studying parts"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the noun form of analyze?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Noun of analyze",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "analysis",
+        "hear": "analysis"
+       },
+       {
+        "id": "no",
+        "t": "analytical",
+        "hear": "analytical"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one names a thing?",
+      "not_yet": "Not quite yet. Analytical describes, so it's an adjective. Analysis names the study: the noun.",
+      "then": [
+       {
+        "op": "means",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Change the ending, change the job!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Analysis. Change the ending, change the job."
+    }
+   ]
+  }
+ ]
+}
