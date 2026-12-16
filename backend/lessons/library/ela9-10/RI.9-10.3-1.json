@@ -1,0 +1,385 @@
+{
+ "id": "ri910-3-1",
+ "tag": "READING · ORDER OF IDEAS",
+ "title": "Order is a choice",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.9-10.3-1",
+  "name": "Analyze how an author unfolds a series of ideas or events, their order, and the connections drawn",
+  "slip": "Summarizes instead of analyzing the order"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Why this order?",
+  "problem": "Why does the author of \"Why Libraries Still Matter\" present the points in this order, and how are they connected? Is a summary an analysis of order?",
+  "kid_answer": "",
+  "answer": "It answers the doubt first, then adds evidence, then ends on the biggest claim, linked by yet and also; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Ask why each point comes where it does. Writers often answer a doubt first, then build up to the biggest claim.",
+ "end": "Order is a choice!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an essay.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "Why Libraries Still Matter",
+         "paragraphs": [
+          "Some people say libraries are outdated in the age of phones. Yet last year our city library lent over 400,000 books.",
+          "Libraries also offer free internet. One in five local families has none at home, so the library is where their homework gets done.",
+          "A library is more than a room of books. It is the one place where anyone can learn for free."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "An essay about libraries."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does the order of the points happen by accident?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "By accident?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What would change if the big claim came first?",
+      "reply": {
+       "yes": [
+        "Writers choose it.",
+        "The order is planned to win the reader over step by step."
+       ],
+       "no": "Right! It's planned."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "First the author raises a doubt: are libraries outdated?",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "flow",
+         "at": "full",
+         "steps": [
+          "?",
+          "?",
+          "?",
+          "?"
+         ],
+         "labels": [
+          "yet",
+          "also",
+          "so"
+         ]
+        },
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "f0",
+         "value": "a doubt: outdated?",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Yet comes the answer: 400,000 books lent.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "f1",
+         "value": "answer: 400,000 books",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Also adds more: free internet.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "f2",
+         "value": "more: free internet",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Last comes the biggest claim. Each step builds on the one before.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "f3",
+         "value": "big claim: learning for all",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Is a summary of the essay an analysis of its order?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same thing?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Does a summary say why the points come in that order?",
+      "not_yet": "Not quite yet. A summary says what the points are. Analyzing order explains why they come where they do.",
+      "then": [
+       {
+        "op": "color",
+        "id": "w",
+        "i": 0,
+        "style": "sun"
+       },
+       {
+        "op": "color",
+        "id": "w",
+        "i": 3,
+        "style": "sun"
+       }
+      ],
+      "after": "No! Order needs a why."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Ask why each point comes where it does. Writers often answer a doubt first, then build up to the biggest claim!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "flow",
+       "at": "full",
+       "steps": [
+        "a doubt: outdated?",
+        "answer: 400,000 books",
+        "more: free internet",
+        "big claim: learning for all"
+       ],
+       "labels": [
+        "yet",
+        "also",
+        "so"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Why does the essay start with a doubt?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Why start with a doubt",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "answer critics first",
+        "hear": "answer critics first"
+       },
+       {
+        "id": "no",
+        "t": "to agree with them",
+        "hear": "to agree with them"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does the author agree that libraries are outdated?",
+      "not_yet": "Not quite yet. The author disagrees, so starting with the doubt lets the essay answer it right away.",
+      "then": [
+       {
+        "op": "color",
+        "id": "f",
+        "i": 0,
+        "style": "sun"
+       }
+      ],
+      "after": [
+       {
+        "t": "Order is a choice!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "To answer critics first. Order is a choice."
+    }
+   ]
+  }
+ ]
+}

@@ -756,3 +756,12 @@
 - `spellchange` with rule "double" shows occur + ence → occurrence; `syllables` shows the beats of the other tricky words.
 - `sentencecheck` with who2 and does2 and `mend` "semicolon" is the comma-splice picture.
 - After a fix, check the robot lines too: grep -v "robot" hid a card that did not fit. `done` refuses anything the robot failed, which caught it.
+
+## Grades 9-10 informational reading (RI.9-10.1-1 to RI.9-10.9-1)
+
+- One short essay, "Why Libraries Still Matter" (3 paragraphs, about 65 words), carries evidence, central idea, tracing, summary, order, paragraph function and rhetoric. Its numbers are part of a made-up essay, not facts Sidekick states.
+- New piece `fallacies`: boxes for bandwagon, attack the person, false cause, either-or, hasty generalization and slippery slope, each with what goes wrong. Pairs well with `reasoning` (first, second, so) to show the leap.
+- `twotexts` has no `drop`; to sort words from two texts, put a `tchart` after it.
+- The court-versus-news lesson uses a skateboard ban, a low-stakes ruling with no side to take.
+- The founding-document lesson quotes the Declaration's opening (public domain) and names equality, rights that can't be taken away, and consent of the governed. It describes the ideas and takes no position.
+- The brief's 'Is "the author is wrong" objective?' became "the author is mistaken": "wrong" is banned in kid-facing text, problem line included.

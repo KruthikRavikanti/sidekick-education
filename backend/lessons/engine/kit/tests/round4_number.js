@@ -559,3 +559,6 @@ r = run('figure', { text: 'He passed away.', says: 'He walked past and went away
 r = run('figuretypes', { kinds: ['euphemism', 'oxymoron'], cards: ['deafening silence'] }, [{ op: 'drop', card: 'deafening silence', bin: 1 }, { op: 'tips' }]); ok('figuretypes oxymoron', r.text.includes('two opposite words side by side'));
 // proofread: mark puts a colon straight after a word
 r = run('proofread', { text: 'Bring three things a pen, paper, and water.' }, [{ op: 'fix', i: 2, kind: 'mark', with: ':' }, { op: 'clean' }]); ok('proofread colon', r.text.includes('things:') && r.text.includes('add :'));
+// fallacies: sort a claim into its flaw
+r = run('fallacies', { kinds: ['bandwagon', 'hasty generalization'], cards: ['Everyone believes it, so it is true'] }, [{ op: 'drop', card: 'Everyone believes it, so it is true', bin: 0 }, { op: 'tips' }]); ok('fallacies bandwagon', r.text.includes('bandwagon') && r.text.includes('true because lots of people believe it'));
+refuses('fallacies unknown kind', () => run('fallacies', { kinds: ['red herring', 'bandwagon'] }));

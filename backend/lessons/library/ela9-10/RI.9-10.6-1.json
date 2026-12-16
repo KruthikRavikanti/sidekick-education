@@ -1,0 +1,335 @@
+{
+ "id": "ri910-6-1",
+ "tag": "READING · PURPOSE AND RHETORIC",
+ "title": "Purpose, then the moves",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.9-10.6-1",
+  "name": "Determine an author's point of view or purpose and analyze how rhetoric advances it",
+  "slip": "Names the purpose but not the rhetoric"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "How it persuades",
+  "problem": "A librarian writes to defend libraries. What is the author's purpose, and which rhetorical choices advance it? Is naming the purpose enough?",
+  "kid_answer": "",
+  "answer": "To persuade readers that libraries matter, using trust (20 years as a librarian), feelings (a kid with no internet) and reasons (400,000 books); no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "First name the purpose. Then find the moves that push it: trust in the writer, feelings, and reasons.",
+ "end": "Purpose, then the moves!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are three lines.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "appeals",
+         "at": "full",
+         "cards": [
+          "I've been a librarian 20 years",
+          "Picture a kid with no internet",
+          "400,000 books lent last year"
+         ]
+        }
+       ]
+      },
+      "Three lines from a librarian's speech."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is this librarian trying to persuade the reader?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Persuade?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Does the writer want you to agree?",
+      "reply": {
+       "no": [
+        "Look again.",
+        "The writer wants you to support libraries. That's persuading."
+       ],
+       "yes": "Right! Now find the moves."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "The purpose: to persuade readers that libraries still matter.",
+      {
+       "t": "I've been a librarian 20 years builds trust in the writer.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "p",
+         "card": "I've been a librarian 20 years",
+         "bin": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Picture a kid with no internet aims at feelings.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "p",
+         "card": "Picture a kid with no internet",
+         "bin": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "400,000 books lent last year gives reasons.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "p",
+         "card": "400,000 books lent last year",
+         "bin": 2,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Is naming the purpose enough?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Enough?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no, show the moves",
+        "hear": "no, show the moves"
+       },
+       {
+        "id": "no",
+        "t": "yes, just name it",
+        "hear": "yes, just name it"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does naming it show how the writer persuades?",
+      "not_yet": "Not quite yet. Naming the purpose is a start. Analysis shows the moves that push it.",
+      "then": [
+       {
+        "op": "tips",
+        "id": "p"
+       }
+      ],
+      "after": "No! Show the moves."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "First name the purpose. Then find the moves that push it: trust in the writer, feelings, and reasons!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "appeals",
+       "at": "full",
+       "cards": [
+        "400,000 books lent last year"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which appeal is 400,000 books lent?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "400,000 books",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "reasons",
+        "hear": "reasons"
+       },
+       {
+        "id": "no",
+        "t": "feelings",
+        "hear": "feelings"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is it a number or a feeling?",
+      "not_yet": "Not quite yet. A number of books lent is a fact, so it appeals to reasons.",
+      "then": [
+       {
+        "op": "drop",
+        "id": "f",
+        "card": "400,000 books lent last year",
+        "bin": 2
+       }
+      ],
+      "after": [
+       {
+        "t": "Purpose, then the moves!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Reasons. Purpose, then the moves."
+    }
+   ]
+  }
+ ]
+}

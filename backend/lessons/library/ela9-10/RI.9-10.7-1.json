@@ -1,0 +1,346 @@
+{
+ "id": "ri910-7-1",
+ "tag": "READING · DIFFERENT MEDIUMS",
+ "title": "Ask what each one shows best",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.9-10.7-1",
+  "name": "Analyze various accounts of a subject told in different mediums and what each emphasizes",
+  "slip": "Lists the mediums without analyzing them"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "One storm, two ways",
+  "problem": "A news article and a video both cover a hurricane hitting a coastal town. Which details does each medium emphasize? Is \"one is a video\" analysis?",
+  "kid_answer": "",
+  "answer": "The article stresses numbers like wind speed and repair costs, the video stresses sights and sounds like waves and faces, and both show the town hit hard; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Each medium is strong at something. Ask what each one makes you notice most, and why.",
+ "end": "Ask what each one shows best!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two accounts.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "twoversions",
+         "at": "full",
+         "big": true,
+         "labels": {
+          "text": "Article",
+          "other": "Video",
+          "both": "Both"
+         },
+         "text": "?",
+         "other": "?",
+         "both": "?"
+        }
+       ]
+      },
+      "An article and a video about the same storm."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Do an article and a video about one storm show exactly the same things?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Exactly the same?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Can an article let you hear the wind?",
+      "reply": {
+       "yes": [
+        "Not quite.",
+        "An article is great with numbers. A video is great with sights and sounds."
+       ],
+       "no": "Right! Let's compare."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The article gives numbers: wind speeds, rain totals, repair costs.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "p",
+         "slot": "text",
+         "value": "wind speeds, rain, costs",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "The video gives sights and sounds: roaring wind, waves, people's faces.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "p",
+         "slot": "other",
+         "value": "waves, wind, faces",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Both show the town was hit hard and is rebuilding.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "p",
+         "slot": "both",
+         "value": "hit hard, rebuilding",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Is saying one is a video enough analysis?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Enough?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no, say what it stresses",
+        "hear": "no, say what it stresses"
+       },
+       {
+        "id": "no",
+        "t": "yes, that's enough",
+        "hear": "yes, that's enough"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does it say what the video makes you notice?",
+      "not_yet": "Not quite yet. Naming the medium is a start. Analysis says what each one makes you notice.",
+      "then": [
+       {
+        "op": "color",
+        "id": "p",
+        "slot": "other",
+        "style": "sun"
+       }
+      ],
+      "after": "No! Say what it stresses."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Each medium is strong at something. Ask what each one makes you notice most, and why!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "twoversions",
+       "at": "full",
+       "big": true,
+       "labels": {
+        "text": "Article",
+        "other": "Video",
+        "both": "Both"
+       },
+       "text": "wind speeds, rain, costs",
+       "other": "?",
+       "both": "hit hard, rebuilding"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does the video emphasize?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The video stresses",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "sights and sounds",
+        "hear": "sights and sounds"
+       },
+       {
+        "id": "no",
+        "t": "exact numbers",
+        "hear": "exact numbers"
+       }
+      ],
+      "right": "ok",
+      "hint": "What can a video do that a page can't?",
+      "not_yet": "Not quite yet. Exact numbers are the article's strength. The video stresses sights and sounds.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "other",
+        "value": "waves, wind, faces"
+       }
+      ],
+      "after": [
+       {
+        "t": "Ask what each one shows best!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Sights and sounds. Ask what each one shows best."
+    }
+   ]
+  }
+ ]
+}

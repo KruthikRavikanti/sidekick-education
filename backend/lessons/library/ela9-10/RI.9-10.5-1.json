@@ -1,0 +1,360 @@
+{
+ "id": "ri910-5-1",
+ "tag": "READING · WHAT A PARAGRAPH DOES",
+ "title": "Ask what it does, not just what it says",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.9-10.5-1",
+  "name": "Analyze how an author's ideas or claims are developed by particular sentences, paragraphs, or sections",
+  "slip": "Restates the paragraph instead of analyzing it"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Paragraph 2",
+  "problem": "How does paragraph 2 of \"Why Libraries Still Matter\" develop or refine the author's claim? Is restating the paragraph analysis?",
+  "kid_answer": "",
+  "answer": "It adds a second reason beyond books, internet access, and widens the claim, signaled by also; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "To analyze a paragraph, ask what it does for the claim. Does it add a reason, answer a doubt, or sharpen the point?",
+ "end": "Ask what it does, not just what it says!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an essay.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "Why Libraries Still Matter",
+         "paragraphs": [
+          "Some people say libraries are outdated in the age of phones. Yet last year our city library lent over 400,000 books.",
+          "Libraries also offer free internet. One in five local families has none at home, so the library is where their homework gets done.",
+          "A library is more than a room of books. It is the one place where anyone can learn for free."
+         ],
+         "big": true
+        },
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "Libraries also offer",
+         "style": "hl"
+        }
+       ]
+      },
+      "An essay about libraries."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does paragraph 2 just repeat paragraph 1?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Just repeats?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Is internet the same as books?",
+      "reply": {
+       "yes": [
+        "Look again.",
+        "Paragraph 1 is about books. Paragraph 2 brings in something new."
+       ],
+       "no": "Right! It adds something."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Paragraph 2 says libraries give free internet.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "saysmeans",
+         "at": "full",
+         "big": true,
+         "says": "?",
+         "means": "?",
+         "how": "?"
+        },
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "says",
+         "value": "libraries give free internet",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "What it does: it adds a second reason, beyond books.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "means",
+         "value": "adds a new reason: access",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "The word also shows it's building on paragraph 1.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "w",
+         "slot": "how",
+         "value": "the word also",
+         "when": 0.5
+        }
+       ]
+      },
+      "So it widens the claim: libraries matter for internet, not just books."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Is restating a paragraph the same as analyzing it?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same thing?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Which box says what the paragraph does?",
+      "not_yet": "Not quite yet. Restating gives what it says. Analysis explains what it does for the claim.",
+      "then": [
+       {
+        "op": "color",
+        "id": "w",
+        "slot": "means",
+        "style": "sun"
+       }
+      ],
+      "after": "No! Say what it does."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "To analyze a paragraph, ask what it does for the claim. Does it add a reason, answer a doubt, or sharpen the point!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "saysmeans",
+       "at": "full",
+       "big": true,
+       "says": "libraries give free internet",
+       "means": "?",
+       "how": "the word also"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does paragraph 2 do for the claim?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Paragraph 2 does",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "adds a new reason",
+        "hear": "adds a new reason"
+       },
+       {
+        "id": "no",
+        "t": "retells paragraph 1",
+        "hear": "retells paragraph 1"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is internet a new reason?",
+      "not_yet": "Not quite yet. Paragraph 1 is about books. Paragraph 2 adds internet access, a new reason.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "means",
+        "value": "adds a new reason: access"
+       }
+      ],
+      "after": [
+       {
+        "t": "Ask what it does, not just what it says!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "It adds a new reason. Ask what it does."
+    }
+   ]
+  }
+ ]
+}

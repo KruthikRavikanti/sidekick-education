@@ -1,0 +1,369 @@
+{
+ "id": "ri910-2-2",
+ "tag": "READING · OBJECTIVE SUMMARY",
+ "title": "Their ideas, not your opinions",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.9-10.2-2",
+  "name": "Write an objective summary",
+  "slip": "Adds opinions to a summary"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Sum it up fairly",
+  "problem": "Write an objective summary of \"Why Libraries Still Matter.\" Is \"the author is mistaken\" objective?",
+  "kid_answer": "",
+  "answer": "The author argues libraries still matter: they lend many books, give free internet, and let anyone learn for free; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "An objective summary gives the author's main points in your own words. Leave out your own opinions.",
+ "end": "Their ideas, not your opinions!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an essay.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "Why Libraries Still Matter",
+         "paragraphs": [
+          "Some people say libraries are outdated in the age of phones. Yet last year our city library lent over 400,000 books.",
+          "Libraries also offer free internet. One in five local families has none at home, so the library is where their homework gets done.",
+          "A library is more than a room of books. It is the one place where anyone can learn for free."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "An essay about libraries."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should a summary say whether you agree with the author?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Say if you agree?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Whose ideas does a summary report?",
+      "reply": {
+       "yes": [
+        "Not in a summary.",
+        "A summary reports the author's ideas. Save your opinion for a response."
+       ],
+       "no": "Right! Just the author's ideas."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Sort each line. Libraries still lend many books: that's the author's point.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "tchart",
+         "at": "full",
+         "boxes": [
+          "In a summary",
+          "Leave out"
+         ],
+         "cards": [
+          "libraries still lend many books",
+          "they offer free internet",
+          "I love libraries",
+          "the author is mistaken"
+         ]
+        },
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "libraries still lend many books",
+         "bin": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "They offer free internet: another point. In it goes.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "they offer free internet",
+         "bin": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "I love libraries is my opinion. Leave it out.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "I love libraries",
+         "bin": 1,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Is the author is mistaken objective?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Objective?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no, it's opinion",
+        "hear": "no, it's opinion"
+       },
+       {
+        "id": "no",
+        "t": "yes, it's fair",
+        "hear": "yes, it's fair"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is it the author's point, or a judgment?",
+      "not_yet": "Not quite yet. The author is mistaken is your judgment, not the author's idea. Leave it out.",
+      "then": [
+       {
+        "op": "drop",
+        "id": "w",
+        "card": "the author is mistaken",
+        "bin": 1
+       }
+      ],
+      "after": "No! It's an opinion."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "An objective summary gives the author's main points in your own words. Leave out your own opinions!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "tchart",
+       "at": "full",
+       "boxes": [
+        "In a summary",
+        "Leave out"
+       ],
+       "cards": [
+        "libraries still lend many books",
+        "I love libraries"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which line belongs in an objective summary?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Belongs",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "libraries lend books",
+        "hear": "libraries lend books"
+       },
+       {
+        "id": "no",
+        "t": "I love libraries",
+        "hear": "I love libraries"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one reports the author's point?",
+      "not_yet": "Not quite yet. I love libraries is your feeling. Libraries lend books is the author's point.",
+      "then": [
+       {
+        "op": "drop",
+        "id": "f",
+        "card": "libraries still lend many books",
+        "bin": 0
+       },
+       {
+        "op": "drop",
+        "id": "f",
+        "card": "I love libraries",
+        "bin": 1
+       }
+      ],
+      "after": [
+       {
+        "t": "Their ideas, not your opinions!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "The author's point. Their ideas, not your opinions."
+    }
+   ]
+  }
+ ]
+}

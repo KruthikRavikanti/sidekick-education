@@ -1,0 +1,374 @@
+{
+ "id": "ri910-2-1",
+ "tag": "READING · DEVELOPING AN IDEA",
+ "title": "Follow the idea as it grows",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.9-10.2-1",
+  "name": "Determine a central idea and analyze its development and refinement by details",
+  "slip": "Lists details instead of tracing the idea"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Trace the idea",
+  "problem": "Trace how the central idea of \"Why Libraries Still Matter\" is shaped and refined by specific details. Is listing details the same as tracing?",
+  "kid_answer": "",
+  "answer": "Paragraph 1 brings it in by answering critics, paragraph 2 widens it to internet access, paragraph 3 sharpens it into learning for all; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Tracing an idea shows how each part changes it. Show where it starts, how it grows, and where it lands.",
+ "end": "Follow the idea as it grows!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an essay.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "Why Libraries Still Matter",
+         "paragraphs": [
+          "Some people say libraries are outdated in the age of phones. Yet last year our city library lent over 400,000 books.",
+          "Libraries also offer free internet. One in five local families has none at home, so the library is where their homework gets done.",
+          "A library is more than a room of books. It is the one place where anyone can learn for free."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "An essay about libraries."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does the idea stay exactly the same from start to end?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Stays the same?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Compare paragraph 1 with paragraph 3.",
+      "reply": {
+       "yes": [
+        "Look again.",
+        "It starts with books, then grows to internet, then to learning for everyone."
+       ],
+       "no": "Right! It grows."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Paragraph 1 brings the idea in, by answering people who call libraries outdated.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "ideatrack",
+         "at": "full",
+         "idea": "libraries still matter",
+         "stops": [
+          {
+           "where": "Paragraph 1",
+           "how": "brings it in"
+          },
+          {
+           "where": "Paragraph 2",
+           "how": "widens it"
+          },
+          {
+           "where": "Paragraph 3",
+           "how": "sharpens it"
+          }
+         ]
+        },
+        {
+         "op": "stop",
+         "id": "w",
+         "n": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Paragraph 2 widens it: libraries aren't only books, they're internet too.",
+       "do": [
+        {
+         "op": "stop",
+         "id": "w",
+         "n": 2,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Paragraph 3 sharpens it: a place where anyone can learn for free.",
+       "do": [
+        {
+         "op": "stop",
+         "id": "w",
+         "n": 3,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Is listing the details the same as tracing the idea?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same thing?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Does a list show how the idea changes?",
+      "not_yet": "Not quite yet. A list just names details. Tracing shows how each one changes the idea.",
+      "then": [
+       {
+        "op": "all",
+        "id": "w"
+       }
+      ],
+      "after": "No! Tracing shows change."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Tracing an idea shows how each part changes it. Show where it starts, how it grows, and where it lands!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "ideatrack",
+       "at": "full",
+       "idea": "libraries still matter",
+       "stops": [
+        {
+         "where": "Paragraph 1",
+         "how": "brings it in"
+        },
+        {
+         "where": "Paragraph 2",
+         "how": "widens it"
+        },
+        {
+         "where": "Paragraph 3",
+         "how": "sharpens it"
+        }
+       ]
+      },
+      {
+       "op": "stop",
+       "id": "f",
+       "n": 1
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does paragraph 2 do to the idea?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Paragraph 2",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "widens the idea",
+        "hear": "widens the idea"
+       },
+       {
+        "id": "no",
+        "t": "repeats paragraph 1",
+        "hear": "repeats paragraph 1"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does it add something new?",
+      "not_yet": "Not quite yet. Paragraph 2 adds internet access, so it widens the idea beyond books.",
+      "then": [
+       {
+        "op": "stop",
+        "id": "f",
+        "n": 2
+       }
+      ],
+      "after": [
+       {
+        "t": "Follow the idea as it grows!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "It widens it. Follow the idea as it grows."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,381 @@
+{
+ "id": "ri910-9-1",
+ "tag": "READING · FOUNDING DOCUMENTS",
+ "title": "Big ideas, backed by its words",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.9-10.9-1",
+  "name": "Analyze seminal US documents of historical and literary significance and their themes",
+  "slip": "Summarizes instead of naming themes"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The Declaration",
+  "problem": "What themes and concepts does the opening of the Declaration of Independence address? Is a summary an analysis of themes?",
+  "kid_answer": "",
+  "answer": "Equality, rights that can't be taken away, and government by the consent of the governed, each backed by its words; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Look for the big ideas a founding document stands on, like equality and rights. Then quote the words that carry them.",
+ "end": "Big ideas, backed by its words!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a founding document.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "evidence",
+         "at": "full",
+         "question": "From the Declaration of Independence (1776)",
+         "sentences": [
+          "We hold these truths to be self-evident,",
+          "that all men are created equal,",
+          "that they are endowed by their Creator with certain unalienable Rights,",
+          "that among these are Life, Liberty and the pursuit of Happiness."
+         ],
+         "big": false
+        }
+       ]
+      },
+      "The opening of the Declaration of Independence."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does all men are created equal point to a big idea?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A big idea?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "What is it saying about people?",
+      "reply": {
+       "no": [
+        "It does!",
+        "It's about equality, one of the document's biggest ideas."
+       ],
+       "yes": "Right! Let's name them."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "All men are created equal: the theme of equality.",
+       "do": [
+        {
+         "op": "light",
+         "id": "p",
+         "i": 1,
+         "style": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Unalienable rights are rights that can't be taken away, like life and liberty.",
+       "do": [
+        {
+         "op": "light",
+         "id": "p",
+         "i": 2,
+         "style": "sun",
+         "when": 0.3
+        },
+        {
+         "op": "light",
+         "id": "p",
+         "i": 3,
+         "style": "sun",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Later it says governments get their power from the consent of the governed.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "tchart",
+         "at": "full",
+         "boxes": [
+          "equality",
+          "rights",
+          "consent"
+         ],
+         "cards": []
+        },
+        {
+         "op": "write",
+         "id": "w",
+         "bin": 0,
+         "text": "created equal",
+         "when": 0.3
+        },
+        {
+         "op": "write",
+         "id": "w",
+         "bin": 1,
+         "text": "unalienable rights",
+         "when": 0.5
+        },
+        {
+         "op": "write",
+         "id": "w",
+         "bin": 2,
+         "text": "consent of the governed",
+         "when": 0.7
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Is a summary of the Declaration an analysis of its themes?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same thing?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Does a summary name the big ideas and show the words?",
+      "not_yet": "Not quite yet. A summary retells. Analyzing themes names the big ideas and quotes the words that carry them.",
+      "then": [
+       {
+        "op": "color",
+        "id": "w",
+        "bin": 1,
+        "style": "sun"
+       }
+      ],
+      "after": "No! Name and back them."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Look for the big ideas a founding document stands on, like equality and rights. Then quote the words that carry them!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "evidence",
+       "at": "full",
+       "question": "From the Declaration of Independence (1776)",
+       "sentences": [
+        "We hold these truths to be self-evident,",
+        "that all men are created equal,",
+        "that they are endowed by their Creator with certain unalienable Rights,",
+        "that among these are Life, Liberty and the pursuit of Happiness."
+       ],
+       "big": false
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is one theme of the Declaration's opening?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A theme",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "natural rights",
+        "hear": "natural rights"
+       },
+       {
+        "id": "no",
+        "t": "the date 1776",
+        "hear": "the date 1776"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is a date a big idea?",
+      "not_yet": "Not quite yet. 1776 is a fact about the document. Rights that can't be taken away is one of its themes.",
+      "then": [
+       {
+        "op": "light",
+        "id": "f",
+        "i": 2,
+        "style": "sun"
+       }
+      ],
+      "after": [
+       {
+        "t": "Big ideas, backed by its words!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Rights that can't be taken away."
+    }
+   ]
+  }
+ ]
+}

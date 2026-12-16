@@ -1,0 +1,380 @@
+{
+ "id": "ri910-8-1",
+ "tag": "READING · EVALUATING ARGUMENTS",
+ "title": "Check the leap",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.9-10.8-1",
+  "name": "Evaluate argument and claims, reasoning validity, evidence relevance; identify false statements and fallacies",
+  "slip": "Accepts a fallacy as proof"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Is it sound?",
+  "problem": "Evaluate this argument: \"My cousin hated homework and turned out fine, so homework is useless.\" Identify one fallacy. \"Everyone believes it, so it is true.\" Sound?",
+  "kid_answer": "",
+  "answer": "Weak: it is a hasty generalization from one case; no, it is a bandwagon fallacy",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Check each step of an argument. If the conclusion leaps past the evidence, name the flaw.",
+ "end": "Check the leap!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an argument.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "reasoning",
+         "at": "full",
+         "big": true,
+         "first": "My cousin hated homework",
+         "second": "He turned out fine",
+         "so": "Homework is useless"
+        }
+       ]
+      },
+      "An argument about homework."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does one cousin's story prove homework is useless for everyone?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Proves it?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "How many people is the evidence about?",
+      "reply": {
+       "yes": [
+        "Check the leap.",
+        "One person's story can't prove something for everyone."
+       ],
+       "no": "Right! The leap is too big."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The evidence is about one cousin. The conclusion is about everyone.",
+       "do": [
+        {
+         "op": "color",
+         "id": "p",
+         "slot": "first",
+         "style": "sun",
+         "when": 0.4
+        },
+        {
+         "op": "color",
+         "id": "p",
+         "slot": "so",
+         "style": "sun",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "A big rule from one case is a hasty generalization.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "fallacies",
+         "at": "full",
+         "kinds": [
+          "bandwagon",
+          "attack the person",
+          "false cause",
+          "hasty generalization"
+         ],
+         "cards": [
+          "My cousin hated it, so it's useless"
+         ]
+        },
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "My cousin hated it, so it's useless",
+         "bin": 3,
+         "when": 0.6
+        }
+       ]
+      },
+      "So the argument is weak. It needs evidence from many students."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "fallacies",
+       "at": "full",
+       "kinds": [
+        "bandwagon",
+        "attack the person",
+        "false cause",
+        "hasty generalization"
+       ],
+       "cards": [
+        "Everyone believes it, so it's true"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Everyone believes it, so it is true. Is that sound?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Sound?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no, it's bandwagon",
+        "hear": "no, it's bandwagon"
+       },
+       {
+        "id": "no",
+        "t": "yes, all agree",
+        "hear": "yes, all agree"
+       }
+      ],
+      "right": "ok",
+      "hint": "Can lots of people believe something untrue?",
+      "not_yet": "Not quite yet. Lots of people believing something doesn't make it true. That's the bandwagon fallacy.",
+      "then": [
+       {
+        "op": "drop",
+        "id": "y",
+        "card": "Everyone believes it, so it's true",
+        "bin": 0
+       },
+       {
+        "op": "tips",
+        "id": "y"
+       }
+      ],
+      "after": "No! It's bandwagon."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Check each step of an argument. If the conclusion leaps past the evidence, name the flaw!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "fallacies",
+       "at": "full",
+       "kinds": [
+        "bandwagon",
+        "attack the person",
+        "false cause",
+        "hasty generalization"
+       ],
+       "cards": [
+        "My cousin hated it, so it's useless"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the flaw in the cousin argument?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The flaw",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "hasty generalization",
+        "hear": "hasty generalization"
+       },
+       {
+        "id": "no",
+        "t": "bandwagon",
+        "hear": "bandwagon"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is the argument about everyone agreeing, or one case?",
+      "not_yet": "Not quite yet. Nobody says everyone agrees. The rule comes from one cousin: a hasty generalization.",
+      "then": [
+       {
+        "op": "drop",
+        "id": "f",
+        "card": "My cousin hated it, so it's useless",
+        "bin": 3
+       }
+      ],
+      "after": [
+       {
+        "t": "Check the leap!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "A hasty generalization. Check the leap."
+    }
+   ]
+  }
+ ]
+}

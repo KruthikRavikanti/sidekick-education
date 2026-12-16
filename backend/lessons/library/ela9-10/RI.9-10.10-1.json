@@ -1,0 +1,397 @@
+{
+ "id": "ri910-10-1",
+ "tag": "READING · GRADES 9-10 ESSAYS",
+ "title": "Point by point, then the whole",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.9-10.10-1",
+  "name": "Read literary nonfiction in the grades 9-10 band proficiently",
+  "slip": "Loses the thread in a harder essay"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Why Libraries Still Matter",
+  "problem": "Read the essay and state its central idea. Was the reasoning sound?",
+  "kid_answer": "",
+  "answer": "Libraries still matter because they give everyone free ways to learn; mostly sound, since it uses specific evidence",
+  "open": true
+ },
+ "facts": [],
+ "trick": "In a challenging essay, say each paragraph's point in a few words. Then join the points into one central idea.",
+ "end": "Point by point, then the whole!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an essay.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "passage",
+         "at": "full",
+         "title": "Why Libraries Still Matter",
+         "paragraphs": [
+          "Some people say libraries are outdated in the age of phones. Yet last year our city library lent over 400,000 books.",
+          "Libraries also offer free internet. One in five local families has none at home, so the library is where their homework gets done.",
+          "A library is more than a room of books. It is the one place where anyone can learn for free."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "An essay about libraries."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the central idea the very first sentence?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "First sentence?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Does the author agree with that first sentence?",
+      "reply": {
+       "yes": [
+        "Look again.",
+        "The first sentence is what critics say. The author argues against it."
+       ],
+       "no": "Right! Let's find it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Paragraph 1: critics call libraries outdated, but people still borrow plenty.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "Yet last year",
+         "style": "hl",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Paragraph 2: libraries give free internet to families who need it.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "Libraries also offer",
+         "style": "hl",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Paragraph 3: anyone can learn there for free.",
+       "do": [
+        {
+         "op": "highlight",
+         "id": "p",
+         "match": "It is the one place",
+         "style": "hl",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Central idea: libraries still matter, because they give everyone free ways to learn.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Central idea:",
+          "libraries still matter,",
+          "free learning for all"
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "passage",
+       "at": "full",
+       "title": "Why Libraries Still Matter",
+       "paragraphs": [
+        "Some people say libraries are outdated in the age of phones. Yet last year our city library lent over 400,000 books.",
+        "Libraries also offer free internet. One in five local families has none at home, so the library is where their homework gets done.",
+        "A library is more than a room of books. It is the one place where anyone can learn for free."
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Was the reasoning sound?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Reasoning",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "sound: real evidence",
+        "hear": "sound: real evidence"
+       },
+       {
+        "id": "no",
+        "t": "weak: no evidence",
+        "hear": "weak: no evidence"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does the author give specific facts?",
+      "not_yet": "Not quite yet. The essay gives specific evidence, like books lent and families without internet. That makes it mostly sound.",
+      "then": [
+       {
+        "op": "highlight",
+        "id": "y",
+        "match": "Yet last year",
+        "style": "hl"
+       },
+       {
+        "op": "highlight",
+        "id": "y",
+        "match": "One in five",
+        "style": "hl"
+       }
+      ],
+      "after": "Mostly sound!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "In a challenging essay, say each paragraph's point in a few words. Then join the points into one central idea!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "passage",
+       "at": "full",
+       "title": "Why Libraries Still Matter",
+       "paragraphs": [
+        "Some people say libraries are outdated in the age of phones. Yet last year our city library lent over 400,000 books.",
+        "Libraries also offer free internet. One in five local families has none at home, so the library is where their homework gets done.",
+        "A library is more than a room of books. It is the one place where anyone can learn for free."
+       ],
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the central idea?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Central idea",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "libraries still matter",
+        "hear": "libraries still matter"
+       },
+       {
+        "id": "no",
+        "t": "libraries are outdated",
+        "hear": "libraries are outdated"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does the author agree with the critics?",
+      "not_yet": "Not quite yet. Outdated is the critics' view. The author argues that libraries still matter.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "Central idea:",
+         "libraries still matter,",
+         "free learning for all"
+        ],
+        "size": "big"
+       }
+      ],
+      "after": [
+       {
+        "t": "Point by point, then the whole!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Libraries still matter. Point by point, then the whole."
+    }
+   ]
+  }
+ ]
+}

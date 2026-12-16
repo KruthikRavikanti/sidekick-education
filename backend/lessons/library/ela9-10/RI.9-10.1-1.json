@@ -1,0 +1,391 @@
+{
+ "id": "ri910-1-1",
+ "tag": "READING · STRONG EVIDENCE",
+ "title": "Quote it, then explain it",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.9-10.1-1",
+  "name": "Cite strong and thorough evidence",
+  "slip": "Uses weak or vague evidence"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Back up the claim",
+  "problem": "The author argues that libraries still matter. Support this with two pieces of evidence and explain them. Is a vague reference strong evidence?",
+  "kid_answer": "",
+  "answer": "400,000 books lent shows people still use libraries, and one in five families relying on library internet shows people need them; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Strong evidence is specific and tied to the claim. Then explain it: say how it proves the point.",
+ "end": "Quote it, then explain it!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a claim.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "e",
+         "piece": "evidence",
+         "at": "full",
+         "question": "Claim: Libraries still matter today.",
+         "sentences": [
+          "Libraries are usually quiet.",
+          "Last year our city library lent over 400,000 books.",
+          "Many people have nice memories of libraries.",
+          "One in five local families has no home internet, so they rely on the library."
+         ],
+         "big": false
+        }
+       ]
+      },
+      "A claim and four sentences."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is many people have nice memories of libraries strong evidence?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Strong?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Does it show libraries matter today?",
+      "reply": {
+       "yes": [
+        "It's too vague.",
+        "Nice memories don't show that libraries matter today."
+       ],
+       "no": "Right! It's too vague."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Libraries are quiet is true, but it doesn't prove they matter.",
+       "do": [
+        {
+         "op": "light",
+         "id": "e",
+         "i": 0,
+         "style": "none",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Lending 400,000 books is specific. It shows people still use libraries.",
+       "do": [
+        {
+         "op": "light",
+         "id": "e",
+         "i": 1,
+         "style": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Families relying on library internet shows people need them.",
+       "do": [
+        {
+         "op": "light",
+         "id": "e",
+         "i": 3,
+         "style": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Quote one, then explain how it proves the claim.",
+       "do": [
+        {
+         "op": "quote",
+         "id": "e",
+         "i": 1,
+         "who": "The author",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "e"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "evidence",
+       "at": "full",
+       "question": "Claim: Libraries still matter today.",
+       "sentences": [
+        "As we all know, libraries are great.",
+        "Last year our city library lent over 400,000 books."
+       ],
+       "big": false
+      },
+      {
+       "op": "light",
+       "id": "y",
+       "i": 0,
+       "style": "sun"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Is as we all know, libraries are great strong evidence?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Strong?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no, it's vague",
+        "hear": "no, it's vague"
+       },
+       {
+        "id": "no",
+        "t": "yes, all agree",
+        "hear": "yes, all agree"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does it give a fact you could check?",
+      "not_yet": "Not quite yet. As we all know gives no fact to check. The 400,000 books is much stronger.",
+      "then": [
+       {
+        "op": "light",
+        "id": "y",
+        "i": 0,
+        "style": "none"
+       },
+       {
+        "op": "light",
+        "id": "y",
+        "i": 1,
+        "style": "sun"
+       }
+      ],
+      "after": "No! It's vague."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Strong evidence is specific and tied to the claim. Then explain it: say how it proves the point!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "evidence",
+       "at": "full",
+       "question": "Claim: Libraries still matter today.",
+       "sentences": [
+        "Libraries are usually quiet.",
+        "Last year our city library lent over 400,000 books.",
+        "Many people have nice memories of libraries.",
+        "One in five local families has no home internet, so they rely on the library."
+       ],
+       "big": false
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which evidence best supports the claim?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Strongest",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "400,000 books lent",
+        "hear": "400,000 books lent"
+       },
+       {
+        "id": "no",
+        "t": "libraries are quiet",
+        "hear": "libraries are quiet"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one proves people still use libraries?",
+      "not_yet": "Not quite yet. Quiet is true, but it doesn't show libraries matter. The 400,000 books does.",
+      "then": [
+       {
+        "op": "light",
+        "id": "f",
+        "i": 1,
+        "style": "sun"
+       },
+       {
+        "op": "quote",
+        "id": "f",
+        "i": 1,
+        "who": "The author"
+       }
+      ],
+      "after": [
+       {
+        "t": "Quote it, then explain it!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "400,000 books lent. Quote it, then explain it."
+    }
+   ]
+  }
+ ]
+}

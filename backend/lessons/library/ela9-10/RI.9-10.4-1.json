@@ -1,0 +1,388 @@
+{
+ "id": "ri910-4-1",
+ "tag": "READING · WORD CHOICE AND TONE",
+ "title": "Words set the tone",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "RI.9-10.4-1",
+  "name": "Analyze the cumulative impact of word choices on meaning and tone (language of a court opinion vs a newspaper)",
+  "slip": "Names the words without saying their effect"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Two ways to say it",
+  "problem": "How does the language of this court opinion differ from a news article about the same ruling, and what is the effect? Does word choice shape tone?",
+  "kid_answer": "",
+  "answer": "The court uses long, exact, formal words that sound careful and official; the news uses short, vivid words that sound quick and punchy; yes",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Notice the kind of words: long, exact and formal, or short and punchy. The words set the tone and show who the writing is for.",
+ "end": "Words set the tone!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two texts.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "twotexts",
+         "at": "full",
+         "left": {
+          "title": "Court opinion",
+          "text": "The ordinance is hereby held unenforceable, as it exceeds the town's lawful authority."
+         },
+         "right": {
+          "title": "News article",
+          "text": "Judge tosses out town's skateboard ban."
+         },
+         "big": true
+        }
+       ]
+      },
+      "A court opinion and a news headline about one ruling."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Do both texts report the same basic news?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same news?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "What happened to the ban in each?",
+      "reply": {
+       "no": [
+        "They do!",
+        "Both say the ban can't be enforced. Only the words differ."
+       ],
+       "yes": "Right! Only the words differ."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The court uses long, exact words, like hereby held and exceeds lawful authority.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "tchart",
+         "at": "full",
+         "boxes": [
+          "Court",
+          "News"
+         ],
+         "cards": [
+          "hereby held",
+          "exceeds lawful authority",
+          "tosses out",
+          "ban"
+         ]
+        },
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "hereby held",
+         "bin": 0,
+         "when": 0.4
+        },
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "exceeds lawful authority",
+         "bin": 0,
+         "when": 0.7
+        }
+       ]
+      },
+      "That sounds formal and careful. Every word has to hold up in law.",
+      {
+       "t": "The news says tosses out and ban: short, vivid words for quick readers.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "tosses out",
+         "bin": 1,
+         "when": 0.4
+        },
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "ban",
+         "bin": 1,
+         "when": 0.7
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Does word choice shape tone?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Shapes tone?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Do the two texts sound the same?",
+      "not_yet": "Not quite yet. Same news, different words, and they sound completely different. Word choice shapes tone.",
+      "then": [],
+      "after": "Yes! Words set the tone."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Notice the kind of words: long, exact and formal, or short and punchy. The words set the tone and show who the writing is for!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "twotexts",
+       "at": "full",
+       "left": {
+        "title": "Court opinion",
+        "text": "The ordinance is hereby held unenforceable, as it exceeds the town's lawful authority."
+       },
+       "right": {
+        "title": "News article",
+        "text": "Judge tosses out town's skateboard ban."
+       },
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What tone does the court opinion have?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Court tone",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "formal and exact",
+        "hear": "formal and exact"
+       },
+       {
+        "id": "no",
+        "t": "casual and punchy",
+        "hear": "casual and punchy"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which words does the court use?",
+      "not_yet": "Not quite yet. Casual and punchy fits the news. The court's long, exact words sound formal.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "tchart",
+        "at": "full",
+        "boxes": [
+         "Court",
+         "News"
+        ],
+        "cards": [
+         "hereby held",
+         "exceeds lawful authority",
+         "tosses out",
+         "ban"
+        ]
+       },
+       {
+        "op": "drop",
+        "id": "f2",
+        "card": "hereby held",
+        "bin": 0
+       },
+       {
+        "op": "drop",
+        "id": "f2",
+        "card": "exceeds lawful authority",
+        "bin": 0
+       }
+      ],
+      "after": [
+       {
+        "t": "Words set the tone!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Formal and exact. Words set the tone."
+    }
+   ]
+  }
+ ]
+}
