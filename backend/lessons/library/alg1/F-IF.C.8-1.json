@@ -1,0 +1,402 @@
+{
+ "id": "alg1-if8-1",
+ "tag": "QUADRATICS · USEFUL FORMS",
+ "title": "Each form shows something",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "F-IF.C.8-1",
+  "name": "Use factoring and completing the square to find zeros, extremes, symmetry",
+  "slip": "Gets the vertex sign wrong"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Two useful forms",
+  "problem": "Rewrite f(x) = x² − 6x + 5 in factored and in vertex form. What does each show? Vertex of y = (x + 2)² + 7?",
+  "kid_answer": "",
+  "answer": "(x − 1)(x − 5) shows zeros 1 and 5; (x − 3)² − 4 shows vertex (3, −4); (−2, 7)",
+  "open": true
+ },
+ "facts": [
+  "1 × 5 = 5",
+  "1 + 5 = 6",
+  "6 ÷ 2 = 3",
+  "3 × 3 = 9",
+  "9 − 5 = 4",
+  "−2 + 2 = 0"
+ ],
+ "trick": "Factored form shows the zeros. Vertex form shows the turning point. Flip the sign inside the bracket to get x.",
+ "end": "Each form shows something!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a function.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "f(x) = x² − 6x + 5"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "The function f(x) = x² − 6x + 5."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the vertex of x minus 3, squared, minus 4 at (3, 4)?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "(3, 4)?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Look at the sign of the 4.",
+      "reply": {
+       "yes": [
+        "Lots of kids drop the minus.",
+        "The number outside is negative 4, so the vertex is (3, negative 4)."
+       ],
+       "no": "Right! Keep that minus."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Factor: find two numbers that multiply to 5 and add to negative 6.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "quadbox",
+         "at": "full",
+         "quad": [
+          -6,
+          5
+         ]
+        },
+        {
+         "op": "pairs",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "x minus 1, times x minus 5. So the zeros are 1 and 5.",
+       "do": [
+        {
+         "op": "factors",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Now complete the square: x minus 3, squared, minus 4.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "w2",
+         "piece": "completesquare",
+         "at": "full",
+         "b": -6,
+         "c": 5
+        },
+        {
+         "op": "all",
+         "id": "w2",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "So the vertex is (3, negative 4).",
+       "do": [
+        {
+         "op": "low",
+         "id": "w2",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "y = (x + 2)² + 7"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What is the vertex of y equals x plus 2, squared, plus 7?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Vertex",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "(−2, 7)",
+        "hear": "(−2, 7)"
+       },
+       {
+        "id": "no",
+        "t": "(2, 7)",
+        "hear": "(2, 7)"
+       }
+      ],
+      "right": "ok",
+      "hint": "When is x + 2 equal to 0?",
+      "not_yet": "Not quite yet. x + 2 is 0 when x is −2, so the vertex is (−2, 7).",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "x + 2 = 0 → x = −2;  vertex (−2, 7)"
+       }
+      ],
+      "after": "(−2, 7)!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Factored form shows the zeros. Vertex form shows the turning point. Flip the sign inside the bracket to get x!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "f(x) = (x − 3)² − 4"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the vertex of (x − 3)² − 4?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Vertex of f",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "(3, −4)",
+        "hear": "(3, −4)"
+       },
+       {
+        "id": "no",
+        "t": "(3, 4)",
+        "hear": "(3, 4)"
+       }
+      ],
+      "right": "ok",
+      "hint": "Keep the sign of the number outside.",
+      "not_yet": "Not quite yet. (x − 3)² − 4 has −4 outside, so the vertex is (3, −4).",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "parabola",
+        "at": "full",
+        "a": 1,
+        "b": -6,
+        "c": 5
+       },
+       {
+        "op": "vertex",
+        "id": "f2"
+       },
+       {
+        "op": "roots",
+        "id": "f2"
+       }
+      ],
+      "after": [
+       {
+        "t": "Each form shows something!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "(3, −4). Each form shows something."
+    }
+   ]
+  }
+ ]
+}

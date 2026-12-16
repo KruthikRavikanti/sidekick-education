@@ -727,3 +727,12 @@
 - `coordgrid` `graph` skips points where the rule is not a number, so "rule + 0*sqrt(x*(4-x))" draws only 0 ≤ x ≤ 4. Good for a domain that the story sets.
 - Keep labelled points about two squares inside the grid edge, or the label is clipped (x³ needs y to ±12 for the point (2, 8)).
 - `shiftgraph` with `parent` and `rule` rewrites the rule after each shift, so "inside goes opposite" needs no extra board text.
+
+## Algebra 1, part 4: graphing functions, linear and exponential models (F-IF.B.6-2 to F-LE.B.5-2)
+
+- `coordgrid` `graph` now breaks the line where the rule jumps or leaves the grid, so 1/(x − 2) draws as two branches with nothing crossing x = 2 (tests in round4_number.js). A rule with several branches is drawn as a `g` holding one polyline per branch.
+- Dashed `line` through two points marks asymptotes; the x-axis itself can be traced in orange for y = 0.
+- `piecewise` draws open and filled end dots and lights the part used by `find`, which is the whole "don't join the pieces" picture.
+- `growth` with start 1,000, add 50 and times 1.05 shows a percent change pulling away from a fixed amount.
+- `write` collapses repeated spaces, so a table typed as spaced text reads as one run of numbers. Use the `table` piece (head, rows) instead, and a comma to separate two functions on one line.
+- Facts must be plain arithmetic: "2^15 = 32,768" is refused, "1,024 × 32 = 32,768" works.

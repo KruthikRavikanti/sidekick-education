@@ -1,0 +1,421 @@
+{
+ "id": "alg1-if6-2",
+ "tag": "GRAPHS · RATE OF CHANGE",
+ "title": "Two points, rise over run",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "F-IF.B.6-2",
+  "name": "Estimate it from a graph",
+  "slip": "Gives the height at one point"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Read the rate",
+  "problem": "A graph passes through (0, 2) and (4, 10). Estimate the average rate of change. A curve goes from (1, 5) to (3, 1). Average rate?",
+  "kid_answer": "",
+  "answer": "2; −2",
+  "open": true
+ },
+ "facts": [
+  "10 − 2 = 8",
+  "4 − 0 = 4",
+  "8 ÷ 4 = 2",
+  "1 − 5 = −4",
+  "3 − 1 = 2",
+  "−4 ÷ 2 = −2",
+  "0.5 × 16 = 8",
+  "8 + 2 = 10"
+ ],
+ "trick": "Average rate of change uses two points. Find the rise between them, then divide by the run.",
+ "end": "Two points, rise over run!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a graph.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "coordgrid",
+         "at": "full",
+         "big": true,
+         "xmin": 0,
+         "xmax": 6,
+         "ymin": 0,
+         "ymax": 12,
+         "ystep": 2
+        },
+        {
+         "op": "graph",
+         "id": "p",
+         "rule": "0.5x^2+2",
+         "color": "sun"
+        }
+       ]
+      },
+      "A curve through (0, 2) and (4, 10)."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the rate of change just the height at the end, 10?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Just 10?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "A rate compares two points.",
+      "reply": {
+       "yes": [
+        "Lots of kids read one point.",
+        "A rate needs two points: how much y changes for each step in x."
+       ],
+       "no": "Right! It needs two points."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Mark the two points: (0, 2) and (4, 10).",
+       "do": [
+        {
+         "op": "point",
+         "id": "p",
+         "x": 0,
+         "y": 2,
+         "label": "(0, 2)",
+         "color": "sun",
+         "when": 0.3
+        },
+        {
+         "op": "point",
+         "id": "p",
+         "x": 4,
+         "y": 10,
+         "label": "(4, 10)",
+         "color": "sun",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "The rise is 10 minus 2: 8. The run is 4 minus 0: 4.",
+       "do": [
+        {
+         "op": "rise",
+         "id": "p",
+         "from": [
+          0,
+          2
+         ],
+         "to": [
+          4,
+          10
+         ],
+         "when": 0.5
+        }
+       ]
+      },
+      "8 divided by 4 is 2. On average, y goes up 2 for each step right."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "coordgrid",
+       "at": "full",
+       "big": true,
+       "xmin": 0,
+       "xmax": 5,
+       "ymin": 0,
+       "ymax": 8
+      },
+      {
+       "op": "graph",
+       "id": "y",
+       "rule": "x^2-6x+10",
+       "color": "lime"
+      },
+      {
+       "op": "point",
+       "id": "y",
+       "x": 1,
+       "y": 5,
+       "label": "(1, 5)",
+       "color": "lime"
+      },
+      {
+       "op": "point",
+       "id": "y",
+       "x": 3,
+       "y": 1,
+       "label": "(3, 1)",
+       "color": "lime"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! The curve goes from (1, 5) to (3, 1). What is the average rate?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Average rate",
+      "right": -2,
+      "proof": "−4 ÷ 2 = −2",
+      "tiles": [
+       -2,
+       2,
+       -4
+      ],
+      "slip": 2,
+      "then": [
+       {
+        "op": "rise",
+        "id": "y",
+        "from": [
+         1,
+         5
+        ],
+        "to": [
+         3,
+         1
+        ]
+       }
+      ],
+      "hint": "The rise is 1 − 5.",
+      "not_yet": "Not quite yet. y goes down, so the rise is 1 − 5 = −4. Then −4 ÷ 2 = −2.",
+      "after": "−2!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Average rate of change uses two points. Find the rise between them, then divide by the run!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "coordgrid",
+       "at": "full",
+       "big": true,
+       "xmin": 0,
+       "xmax": 6,
+       "ymin": 0,
+       "ymax": 12,
+       "ystep": 2
+      },
+      {
+       "op": "graph",
+       "id": "f",
+       "rule": "0.5x^2+2",
+       "color": "sun"
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "x": 0,
+       "y": 2,
+       "label": "(0, 2)",
+       "color": "sun"
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "x": 4,
+       "y": 10,
+       "label": "(4, 10)",
+       "color": "sun"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the average rate of change from (0, 2) to (4, 10)?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Average rate",
+      "right": 2,
+      "proof": "8 ÷ 4 = 2",
+      "tiles": [
+       2,
+       10,
+       8
+      ],
+      "slip": 10,
+      "then": [
+       {
+        "op": "rise",
+        "id": "f",
+        "from": [
+         0,
+         2
+        ],
+        "to": [
+         4,
+         10
+        ]
+       }
+      ],
+      "hint": "Rise over run, between the two points.",
+      "not_yet": "Not quite yet. 10 is just the height at one point. Use both: 8 ÷ 4 = 2.",
+      "after": [
+       {
+        "t": "Two points, rise over run!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "2. Two points, rise over run."
+    }
+   ]
+  }
+ ]
+}

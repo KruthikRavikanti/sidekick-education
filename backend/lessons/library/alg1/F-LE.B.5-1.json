@@ -1,0 +1,328 @@
+{
+ "id": "alg1-le5-1",
+ "tag": "LINEAR MODELS · WHAT THE NUMBERS MEAN",
+ "title": "Start, plus each",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "F-LE.B.5-1",
+  "name": "Interpret slope and intercept in linear models",
+  "slip": "Says 25 is the cost per minute"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Phone bill",
+  "problem": "C = 25 + 0.10m is a phone bill for m minutes. What do 25 and 0.10 mean? y = 12x + 50: which number is the starting amount?",
+  "kid_answer": "",
+  "answer": "25 dollar base fee; 10 cents per minute; 50",
+  "open": true
+ },
+ "facts": [
+  "0.10 × 100 = 10",
+  "0.1 × 100 = 10",
+  "25 + 10 = 35",
+  "12 × 0 = 0",
+  "0 + 50 = 50",
+  "12 + 50 = 62"
+ ],
+ "trick": "The number on its own is where you start. The number times the variable is the amount for each one.",
+ "end": "Start, plus each!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a bill.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "exprparts",
+         "at": "full",
+         "expr": "25 + 0.10m"
+        }
+       ]
+      },
+      "A phone bill: C = 25 + 0.10m dollars."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is 25 the cost for each minute?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Per minute?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Does 25 change when m changes?",
+      "reply": {
+       "yes": [
+        "Lots of kids mix them up.",
+        "25 stays the same however many minutes you use. It's a base fee."
+       ],
+       "no": "Right! Let's name each part."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "25 is on its own. It's the base fee: 25 dollars, even with 0 minutes.",
+       "do": [
+        {
+         "op": "name",
+         "id": "p",
+         "kind": "constant",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "0.10 multiplies m. It's 10 cents for each minute.",
+       "do": [
+        {
+         "op": "name",
+         "id": "p",
+         "kind": "coefficient",
+         "when": 0.5
+        }
+       ]
+      },
+      "So 100 minutes cost 25 plus 10: 35 dollars."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "exprparts",
+       "at": "full",
+       "expr": "12x + 50"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! In y equals 12x plus 50, which number is the starting amount?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Starting amount",
+      "right": 50,
+      "proof": "12 × 0 + 50 = 50",
+      "tiles": [
+       50,
+       12,
+       62
+      ],
+      "slip": 12,
+      "then": [
+       {
+        "op": "name",
+        "id": "y",
+        "kind": "constant"
+       }
+      ],
+      "hint": "What is y when x is 0?",
+      "not_yet": "Not quite yet. 12 is added for each x. When x is 0, y is 50: the start.",
+      "after": "50!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The number on its own is where you start. The number times the variable is the amount for each one!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "exprparts",
+       "at": "full",
+       "expr": "25 + 0.10m"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does the 25 mean?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "25 means",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "the base fee",
+        "hear": "the base fee"
+       },
+       {
+        "id": "no",
+        "t": "cost per minute",
+        "hear": "cost per minute"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does 25 change with the minutes?",
+      "not_yet": "Not quite yet. 0.10 is the cost per minute. 25 stays the same: it's the base fee.",
+      "then": [
+       {
+        "op": "name",
+        "id": "f",
+        "kind": "constant"
+       }
+      ],
+      "after": [
+       {
+        "t": "Start, plus each!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "The base fee. Start, plus each."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,389 @@
+{
+ "id": "alg1-le2-1",
+ "tag": "LINEAR OR EXPONENTIAL · WRITE THE RULE",
+ "title": "Start, then jump or factor",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "F-LE.A.2-1",
+  "name": "Write linear and exponential functions from graphs, tables, or two points",
+  "slip": "Adds when the story multiplies"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Two rules, two points",
+  "problem": "Write a function through (0, 3) and (1, 6) that is linear, and one that is exponential. 200 bacteria triple every hour. Write the function.",
+  "kid_answer": "",
+  "answer": "y = 3x + 3 and y = 3(2)ˣ; y = 200(3)ᵗ",
+  "open": true
+ },
+ "facts": [
+  "6 − 3 = 3",
+  "6 ÷ 3 = 2",
+  "3 × 2 = 6",
+  "3 + 3 = 6",
+  "200 × 3 = 600"
+ ],
+ "trick": "The start goes in front. A linear rule adds the jump each step. An exponential rule multiplies by the factor each step.",
+ "end": "Start, then jump or factor!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two points.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "coordgrid",
+         "at": "full",
+         "big": true,
+         "xmin": 0,
+         "xmax": 4,
+         "ymin": 0,
+         "ymax": 24,
+         "ystep": 4
+        }
+       ]
+      },
+      "Two points: (0, 3) and (1, 6)."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Do the points (0, 3) and (1, 6) fit only one kind of function?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Only one kind?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Could a line and a curve both pass through them?",
+      "reply": {
+       "yes": [
+        "They fit both!",
+        "A line and an exponential curve can both pass through them."
+       ],
+       "no": "Right! Let's write both."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Both rules start at 3, when x is 0.",
+       "do": [
+        {
+         "op": "point",
+         "id": "p",
+         "x": 0,
+         "y": 3,
+         "label": "(0, 3)",
+         "color": "sun",
+         "when": 0.3
+        },
+        {
+         "op": "point",
+         "id": "p",
+         "x": 1,
+         "y": 6,
+         "label": "(1, 6)",
+         "color": "sun",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Linear: the jump is 6 minus 3, which is 3. So y equals 3x plus 3.",
+       "do": [
+        {
+         "op": "graph",
+         "id": "p",
+         "rule": "3x+3",
+         "color": "orange",
+         "when": 0.5
+        }
+       ]
+      },
+      "Exponential: the factor is 6 divided by 3, which is 2.",
+      {
+       "t": "So y equals 3 times 2 to the x.",
+       "do": [
+        {
+         "op": "graph",
+         "id": "p",
+         "rule": "3*2^x",
+         "color": "lime",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "start: 200",
+        "triples every hour"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 200 bacteria triple every hour. Which function fits?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Function",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "y = 200(3)ᵗ",
+        "hear": "y = 200(3)ᵗ"
+       },
+       {
+        "id": "no",
+        "t": "y = 200 + 3t",
+        "hear": "y = 200 + 3t"
+       }
+      ],
+      "right": "ok",
+      "hint": "Tripling is multiplying.",
+      "not_yet": "Not quite yet. 200 + 3t adds 3 an hour. Tripling multiplies by 3 each hour: y = 200(3)ᵗ.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "y = 200(3)ᵗ"
+       }
+      ],
+      "after": "y = 200(3)ᵗ!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The start goes in front. A linear rule adds the jump each step. An exponential rule multiplies by the factor each step!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "coordgrid",
+       "at": "full",
+       "big": true,
+       "xmin": 0,
+       "xmax": 4,
+       "ymin": 0,
+       "ymax": 24,
+       "ystep": 4
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "x": 0,
+       "y": 3,
+       "label": "(0, 3)",
+       "color": "sun"
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "x": 1,
+       "y": 6,
+       "label": "(1, 6)",
+       "color": "sun"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which rule is the exponential one?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Exponential",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "y = 3(2)ˣ",
+        "hear": "y = 3(2)ˣ"
+       },
+       {
+        "id": "no",
+        "t": "y = 3x + 3",
+        "hear": "y = 3x + 3"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one multiplies?",
+      "not_yet": "Not quite yet. 3x + 3 is the linear one. The exponential multiplies by 2 each step: y = 3(2)ˣ.",
+      "then": [
+       {
+        "op": "graph",
+        "id": "f",
+        "rule": "3*2^x",
+        "color": "lime"
+       }
+      ],
+      "after": [
+       {
+        "t": "Start, then jump or factor!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "y = 3(2)ˣ. Start, then jump or factor."
+    }
+   ]
+  }
+ ]
+}

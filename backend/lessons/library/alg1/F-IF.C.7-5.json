@@ -1,0 +1,409 @@
+{
+ "id": "alg1-if7-5",
+ "tag": "GRAPHS · EXPONENTIALS",
+ "title": "Always above zero",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "F-IF.C.7-5",
+  "name": "Graph exponential and logarithmic functions",
+  "slip": "Draws the exponential dipping below the x-axis"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Powers of 2",
+  "problem": "For f(x) = 2ˣ, give the y-intercept and the asymptote. Where does y = log(x) cross the x-axis?",
+  "kid_answer": "",
+  "answer": "(0, 1) and y = 0; at (1, 0)",
+  "open": true
+ },
+ "facts": [
+  "2 ÷ 2 = 1"
+ ],
+ "trick": "2 to any power is always positive. Far to the left it gets tiny, close to 0, but it never reaches 0.",
+ "end": "Always above zero!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a grid.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "coordgrid",
+         "at": "full",
+         "big": true,
+         "xmin": -4,
+         "xmax": 4,
+         "ymin": -2,
+         "ymax": 6
+        }
+       ]
+      },
+      "The function f(x) = 2ˣ."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can 2 to a power ever be negative?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Ever negative?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Try 2 to the negative 1: one half.",
+      "reply": {
+       "yes": [
+        "It can't.",
+        "2 to the negative 3 is one eighth: tiny, but still positive."
+       ],
+       "no": "Right! Always positive."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "2 to the 0 is 1. So the graph crosses the y-axis at (0, 1).",
+       "do": [
+        {
+         "op": "graph",
+         "id": "p",
+         "rule": "2^x",
+         "color": "sun",
+         "when": 0.3
+        },
+        {
+         "op": "point",
+         "id": "p",
+         "x": 0,
+         "y": 1,
+         "label": "(0, 1)",
+         "color": "sun",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Going left, it halves each step: one half, one quarter, one eighth.",
+       "do": [
+        {
+         "op": "point",
+         "id": "p",
+         "x": -1,
+         "y": 0.5,
+         "color": "sun",
+         "when": 0.3
+        },
+        {
+         "op": "point",
+         "id": "p",
+         "x": -2,
+         "y": 0.25,
+         "color": "sun",
+         "when": 0.5
+        },
+        {
+         "op": "point",
+         "id": "p",
+         "x": -3,
+         "y": 0.125,
+         "color": "sun",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "It gets close to y equals 0 but never touches. That line is the asymptote.",
+       "do": [
+        {
+         "op": "line",
+         "id": "p",
+         "through": [
+          [
+           -4,
+           0
+          ],
+          [
+           4,
+           0
+          ]
+         ],
+         "dashed": true,
+         "color": "orange",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "graph",
+       "id": "p",
+       "rule": "log(x)/log(2)",
+       "color": "lime"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! The lime curve is the log graph. Where does it cross the x-axis?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Crosses at",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "(1, 0)",
+        "hear": "(1, 0)"
+       },
+       {
+        "id": "no",
+        "t": "(0, 1)",
+        "hear": "(0, 1)"
+       }
+      ],
+      "right": "ok",
+      "hint": "Any base to the 0 is 1, so the log of 1 is 0.",
+      "not_yet": "Not quite yet. (0, 1) is where 2ˣ crosses. The log of 1 is 0, so the log graph crosses at (1, 0).",
+      "then": [
+       {
+        "op": "point",
+        "id": "p",
+        "x": 1,
+        "y": 0,
+        "label": "(1, 0)",
+        "color": "lime"
+       }
+      ],
+      "after": "(1, 0)!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "2 to any power is always positive. Far to the left it gets tiny, close to 0, but it never reaches 0!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "clear",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "coordgrid",
+       "at": "full",
+       "big": true,
+       "xmin": -4,
+       "xmax": 4,
+       "ymin": -2,
+       "ymax": 6
+      },
+      {
+       "op": "graph",
+       "id": "f",
+       "rule": "2^x",
+       "color": "sun"
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "x": 0,
+       "y": 1,
+       "label": "(0, 1)",
+       "color": "sun"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the asymptote of f(x) = 2ˣ?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Asymptote",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "y = 0",
+        "hear": "y = 0"
+       },
+       {
+        "id": "no",
+        "t": "x = 0",
+        "hear": "x = 0"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which line does 2ˣ get close to on the left?",
+      "not_yet": "Not quite yet. 2ˣ gets close to y = 0, the x-axis, but never touches it. That's its asymptote.",
+      "then": [
+       {
+        "op": "line",
+        "id": "f",
+        "through": [
+         [
+          -4,
+          0
+         ],
+         [
+          4,
+          0
+         ]
+        ],
+        "dashed": true,
+        "color": "orange"
+       }
+      ],
+      "after": [
+       {
+        "t": "Always above zero!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "y = 0. Always above zero."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,402 @@
+{
+ "id": "alg1-if7-3",
+ "tag": "GRAPHS · POLYNOMIALS",
+ "title": "Once crosses, twice touches",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "F-IF.C.7-3",
+  "name": "Graph polynomials from zeros and end behavior",
+  "slip": "Draws it crossing at a double zero"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Sketch from the factors",
+  "problem": "Sketch f(x) = x(x − 2)(x + 3). Give the zeros and end behavior. At a double zero, does the graph cross or touch the axis?",
+  "kid_answer": "",
+  "answer": "Zeros −3, 0, 2, falls to the left and rises to the right; touches",
+  "open": true
+ },
+ "facts": [
+  "−3 + 3 = 0",
+  "2 − 2 = 0",
+  "1 − 1 = 0"
+ ],
+ "trick": "Each factor gives a zero. A factor used once crosses the axis there. A squared factor only touches and turns back.",
+ "end": "Once crosses, twice touches!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a function.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "coordgrid",
+         "at": "full",
+         "big": true,
+         "xmin": -4,
+         "xmax": 4,
+         "ymin": -10,
+         "ymax": 10,
+         "ystep": 2
+        }
+       ]
+      },
+      "f(x) = x(x − 2)(x + 3)."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does every zero make the graph cross the axis?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Always cross?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Think about a squared factor.",
+      "reply": {
+       "yes": [
+        "Not always!",
+        "A squared factor makes the graph touch the axis and turn back."
+       ],
+       "no": "Right! Let's see both kinds."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Each factor is 0 somewhere: x is 0, x is 2, or x is negative 3.",
+       "do": [
+        {
+         "op": "point",
+         "id": "p",
+         "x": -3,
+         "y": 0,
+         "label": "−3",
+         "color": "sun",
+         "when": 0.3
+        },
+        {
+         "op": "point",
+         "id": "p",
+         "x": 0,
+         "y": 0,
+         "label": "0",
+         "color": "sun",
+         "when": 0.5
+        },
+        {
+         "op": "point",
+         "id": "p",
+         "x": 2,
+         "y": 0,
+         "label": "2",
+         "color": "sun",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Far right, all three factors are positive, so it rises. Far left, it falls.",
+       "do": [
+        {
+         "op": "graph",
+         "id": "p",
+         "rule": "x*(x-2)*(x+3)",
+         "color": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      "Each factor is used once, so it crosses at each zero."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "coordgrid",
+       "at": "full",
+       "big": true,
+       "xmin": -4,
+       "xmax": 4,
+       "ymin": -4,
+       "ymax": 8,
+       "ystep": 2
+      },
+      {
+       "op": "graph",
+       "id": "y",
+       "rule": "(x-1)^2*(x+2)",
+       "color": "lime"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Here x minus 1 is squared, so 1 is a double zero."
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "At x = 1",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "touches",
+        "hear": "touches"
+       },
+       {
+        "id": "no",
+        "t": "crosses",
+        "hear": "crosses"
+       }
+      ],
+      "right": "ok",
+      "hint": "Look at x = 1 on the graph.",
+      "not_yet": "Not quite yet. The graph comes down to (1, 0) and turns back up. A double zero touches.",
+      "then": [
+       {
+        "op": "point",
+        "id": "y",
+        "x": 1,
+        "y": 0,
+        "label": "1",
+        "color": "lime"
+       }
+      ],
+      "after": "Touches!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Each factor gives a zero. A factor used once crosses the axis there. A squared factor only touches and turns back!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "coordgrid",
+       "at": "full",
+       "big": true,
+       "xmin": -4,
+       "xmax": 4,
+       "ymin": -10,
+       "ymax": 10,
+       "ystep": 2
+      },
+      {
+       "op": "graph",
+       "id": "f",
+       "rule": "x*(x-2)*(x+3)",
+       "color": "sun"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What are the zeros of x(x − 2)(x + 3)?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Zeros",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "−3, 0 and 2",
+        "hear": "−3, 0 and 2"
+       },
+       {
+        "id": "no",
+        "t": "3, 0 and −2",
+        "hear": "3, 0 and −2"
+       }
+      ],
+      "right": "ok",
+      "hint": "What makes x + 3 equal 0?",
+      "not_yet": "Not quite yet. x + 3 is 0 when x is −3. x − 2 is 0 when x is 2.",
+      "then": [
+       {
+        "op": "point",
+        "id": "f",
+        "x": -3,
+        "y": 0,
+        "label": "−3",
+        "color": "sun"
+       },
+       {
+        "op": "point",
+        "id": "f",
+        "x": 0,
+        "y": 0,
+        "label": "0",
+        "color": "sun"
+       },
+       {
+        "op": "point",
+        "id": "f",
+        "x": 2,
+        "y": 0,
+        "label": "2",
+        "color": "sun"
+       }
+      ],
+      "after": [
+       {
+        "t": "Once crosses, twice touches!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "−3, 0 and 2. Once crosses, twice touches."
+    }
+   ]
+  }
+ ]
+}

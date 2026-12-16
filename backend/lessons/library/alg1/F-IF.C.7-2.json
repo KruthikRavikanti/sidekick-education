@@ -1,0 +1,367 @@
+{
+ "id": "alg1-if7-2",
+ "tag": "GRAPHS · PIECES AND ROOTS",
+ "title": "Each piece stays in its lane",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "F-IF.C.7-2",
+  "name": "Graph square root, cube root, piecewise, step, and absolute value functions",
+  "slip": "Joins the pieces with an up-and-down line"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Graph in pieces",
+  "problem": "Graph the piecewise function f(x) = x for x < 0 and f(x) = 2 for x ≥ 0. Where does y = √(x − 3) start?",
+  "kid_answer": "",
+  "answer": "A ray up to an open circle at (0, 0), and a flat ray from a filled circle at (0, 2); at (3, 0)",
+  "open": true
+ },
+ "facts": [
+  "3 − 3 = 0"
+ ],
+ "trick": "Each piece lives only on its own stretch of x. Don't join them. An open dot means an end is left out, and a filled dot means it's in.",
+ "end": "Each piece stays in its lane!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a graph.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "piecewise",
+         "at": "full",
+         "parts": [
+          {
+           "rule": "x",
+           "from": -6,
+           "to": 0,
+           "ends": "[)"
+          },
+          {
+           "rule": "2",
+           "from": 0,
+           "to": 6,
+           "ends": "[]"
+          }
+         ],
+         "ymin": -6
+        }
+       ]
+      },
+      "f(x) = x for x < 0, and 2 for x ≥ 0."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should you draw a line joining (0, 0) up to (0, 2)?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Join them?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Each piece only lives on its own stretch.",
+      "reply": {
+       "yes": [
+        "Lots of kids join the pieces.",
+        "The pieces don't touch. Nothing is drawn straight up between them."
+       ],
+       "no": "Right! They stay apart."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "For x below 0, use y equals x.",
+       "do": [
+        {
+         "op": "find",
+         "id": "p",
+         "x": -3,
+         "when": 0.5
+        }
+       ]
+      },
+      "It stops just before 0, so (0, 0) gets an open dot.",
+      {
+       "t": "From 0 on, use y equals 2. The dot at (0, 2) is filled.",
+       "do": [
+        {
+         "op": "find",
+         "id": "p",
+         "x": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      "Two separate pieces, with nothing joining them."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "shiftgraph",
+       "at": "full",
+       "fn": "root"
+      },
+      {
+       "op": "parent",
+       "id": "y"
+      },
+      {
+       "op": "rule",
+       "id": "y"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Where does y equals the square root of x minus 3 start?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Starts at",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "(3, 0)",
+        "hear": "(3, 0)"
+       },
+       {
+        "id": "no",
+        "t": "(−3, 0)",
+        "hear": "(−3, 0)"
+       }
+      ],
+      "right": "ok",
+      "hint": "When is x − 3 equal to 0?",
+      "not_yet": "Not quite yet. The root starts where x − 3 is 0. That's x = 3: the point (3, 0).",
+      "then": [
+       {
+        "op": "shift",
+        "id": "y",
+        "h": 3,
+        "k": 0
+       }
+      ],
+      "after": "(3, 0)!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Each piece lives only on its own stretch of x. Don't join them. An open dot means an end is left out, and a filled dot means it's in!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "piecewise",
+       "at": "full",
+       "parts": [
+        {
+         "rule": "x",
+         "from": -6,
+         "to": 0,
+         "ends": "[)"
+        },
+        {
+         "rule": "2",
+         "from": 0,
+         "to": 6,
+         "ends": "[]"
+        }
+       ],
+       "ymin": -6
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does the graph show at x = 0?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "At x = 0",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "filled dot at (0, 2)",
+        "hear": "filled dot at (0, 2)"
+       },
+       {
+        "id": "no",
+        "t": "line from 0 to 2",
+        "hear": "line from 0 to 2"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which piece owns x = 0?",
+      "not_yet": "Not quite yet. The pieces aren't joined. x = 0 belongs to y = 2, so the dot at (0, 2) is filled.",
+      "then": [
+       {
+        "op": "find",
+        "id": "f",
+        "x": 0
+       }
+      ],
+      "after": [
+       {
+        "t": "Each piece stays in its lane!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "A filled dot at (0, 2). Each piece stays in its lane."
+    }
+   ]
+  }
+ ]
+}

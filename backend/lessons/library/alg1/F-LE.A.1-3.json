@@ -1,0 +1,352 @@
+{
+ "id": "alg1-le1-3",
+ "tag": "LINEAR OR EXPONENTIAL · PERCENTS",
+ "title": "Same percent means multiply",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "F-LE.A.1-3",
+  "name": "Recognize constant-percent growth or decay",
+  "slip": "Treats a percent as a fixed amount"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Growing town",
+  "problem": "A population grows 5% each year. Linear or exponential? A car loses 10% of its value each year. Linear or exponential?",
+  "kid_answer": "",
+  "answer": "Exponential; exponential",
+  "open": true
+ },
+ "facts": [
+  "1,000 × 0.05 = 50",
+  "1,000 + 50 = 1,050",
+  "1,050 × 0.05 = 52.5",
+  "20,000 × 0.9 = 18,000",
+  "18,000 × 0.9 = 16,200",
+  "20,000 − 18,000 = 2,000",
+  "18,000 − 16,200 = 1,800"
+ ],
+ "trick": "A percent of the amount grows as the amount grows. The same percent each step means multiply each step: exponential.",
+ "end": "Same percent means multiply!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a town.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "growth",
+         "at": "full",
+         "start": 1000,
+         "add": 50,
+         "times": 1.05,
+         "steps": 8
+        }
+       ]
+      },
+      "A town of 1,000 that grows 5% a year."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "If a town of 1,000 grows 5% a year, does it add the same 50 every year?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same 50?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "5% of a bigger town is bigger.",
+      "reply": {
+       "yes": [
+        "Only the first year!",
+        "5% of a bigger town is more than 50, so each jump gets bigger."
+       ],
+       "no": "Right! The jumps grow."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Year 1: 5% of 1,000 is 50, so 1,050. Both plans match.",
+       "do": [
+        {
+         "op": "step",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Year 2: 5% of 1,050 is 52.5, a bit more than 50.",
+       "do": [
+        {
+         "op": "step",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Each jump is 5% of a bigger amount, so the jumps keep growing. That's exponential.",
+       "do": [
+        {
+         "op": "to",
+         "id": "p",
+         "n": 8,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "$20,000 → $18,000 → $16,200"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A car loses 10% of its value each year. Linear or exponential?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Car value",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "exponential",
+        "hear": "exponential"
+       },
+       {
+        "id": "no",
+        "t": "linear",
+        "hear": "linear"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is it the same dollar amount each year?",
+      "not_yet": "Not quite yet. It loses $2,000, then $1,800. Losing 10% a year means multiplying by 0.9: exponential.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "× 0.9 each year: exponential"
+       }
+      ],
+      "after": "Exponential!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A percent of the amount grows as the amount grows. The same percent each step means multiply each step: exponential!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "growth",
+       "at": "full",
+       "start": 1000,
+       "add": 50,
+       "times": 1.05,
+       "steps": 8
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Is 5% growth each year linear or exponential?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The town",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "exponential",
+        "hear": "exponential"
+       },
+       {
+        "id": "no",
+        "t": "linear",
+        "hear": "linear"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does each jump stay 50?",
+      "not_yet": "Not quite yet. 5% of a growing town gets bigger each year. The same percent means multiply: exponential.",
+      "then": [
+       {
+        "op": "to",
+        "id": "f",
+        "n": 8
+       }
+      ],
+      "after": [
+       {
+        "t": "Same percent means multiply!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Exponential. Same percent means multiply."
+    }
+   ]
+  }
+ ]
+}

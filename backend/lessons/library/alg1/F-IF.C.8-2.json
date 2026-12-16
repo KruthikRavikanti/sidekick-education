@@ -1,0 +1,379 @@
+{
+ "id": "alg1-if8-2",
+ "tag": "EXPONENTIALS · RATES",
+ "title": "Compare the factor with 1",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "F-IF.C.8-2",
+  "name": "Interpret growth or decay rates from exponential forms",
+  "slip": "Reads 0.85 as 85% growth"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Growing or shrinking?",
+  "problem": "y = 500(0.85)ᵗ. Growth or decay? By what percent each period? y = 200(1.03)ᵗ: growth or decay, and what rate?",
+  "kid_answer": "",
+  "answer": "Decay, 15%; growth, 3%",
+  "open": true
+ },
+ "facts": [
+  "500 × 0.85 = 425",
+  "1 − 0.85 = 0.15",
+  "0.15 × 100 = 15",
+  "1.03 − 1 = 0.03",
+  "0.03 × 100 = 3",
+  "1.03 × 100 = 103",
+  "0.85 × 100 = 85"
+ ],
+ "trick": "A factor below 1 shrinks the amount: that's decay. The rate is how far the factor is from 1.",
+ "end": "Compare the factor with 1!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a graph.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "coordgrid",
+         "at": "full",
+         "big": true,
+         "xmin": 0,
+         "xmax": 10,
+         "ymin": 0,
+         "ymax": 600,
+         "ystep": 100
+        },
+        {
+         "op": "graph",
+         "id": "p",
+         "rule": "500*0.85^x",
+         "color": "orange"
+        }
+       ]
+      },
+      "y = 500(0.85)ᵗ"
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does times 0.85 make the amount bigger?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Bigger?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Is 0.85 more or less than 1?",
+      "reply": {
+       "yes": [
+        "Lots of kids see 85 and think growth.",
+        "Times a number below 1 makes it smaller. 500 times 0.85 is 425."
+       ],
+       "no": "Right! It shrinks."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Each period, multiply by 0.85. So 500 becomes 425.",
+       "do": [
+        {
+         "op": "point",
+         "id": "p",
+         "x": 0,
+         "y": 500,
+         "label": "500",
+         "color": "orange",
+         "when": 0.3
+        },
+        {
+         "op": "point",
+         "id": "p",
+         "x": 1,
+         "y": 425,
+         "label": "425",
+         "color": "orange",
+         "when": 0.6
+        }
+       ]
+      },
+      "0.85 is less than 1, so the amount shrinks: decay.",
+      {
+       "t": "1 minus 0.85 is 0.15. It loses 15 percent each period.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "0.85 = 1 − 0.15",
+          "keeps 85%, loses 15%"
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "y = 200(1.03)ᵗ"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! y equals 200 times 1.03 to the t. Growth or decay, and what rate?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Rate",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "growth, 3%",
+        "hear": "growth, 3%"
+       },
+       {
+        "id": "no",
+        "t": "growth, 103%",
+        "hear": "growth, 103%"
+       }
+      ],
+      "right": "ok",
+      "hint": "How far is 1.03 from 1?",
+      "not_yet": "Not quite yet. 1.03 keeps all of it and adds 0.03 more. That's 3% growth.",
+      "then": [
+       {
+        "op": "set",
+        "id": "y",
+        "lines": [
+         "1.03 = 1 + 0.03",
+         "growth: 3% each period"
+        ]
+       }
+      ],
+      "after": "Growth, 3%!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A factor below 1 shrinks the amount: that's decay. The rate is how far the factor is from 1!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "y = 500(0.85)ᵗ"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does y = 500(0.85)ᵗ do each period?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Each period",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "decay, 15%",
+        "hear": "decay, 15%"
+       },
+       {
+        "id": "no",
+        "t": "growth, 85%",
+        "hear": "growth, 85%"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is 0.85 above or below 1?",
+      "not_yet": "Not quite yet. 0.85 is below 1, so it shrinks. It keeps 85% and loses 15%.",
+      "then": [
+       {
+        "op": "set",
+        "id": "f",
+        "lines": [
+         "0.85 = 1 − 0.15",
+         "decay: loses 15% each period"
+        ]
+       }
+      ],
+      "after": [
+       {
+        "t": "Compare the factor with 1!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "It decays by 15%. Compare the factor with 1."
+    }
+   ]
+  }
+ ]
+}

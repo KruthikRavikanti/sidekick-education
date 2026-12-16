@@ -1,0 +1,377 @@
+{
+ "id": "alg1-le3-1",
+ "tag": "LINEAR OR EXPONENTIAL · THE LONG RUN",
+ "title": "Doubling always wins in the end",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "F-LE.A.3-1",
+  "name": "Show exponential growth overtakes linear and polynomial growth",
+  "slip": "Thinks the line stays ahead forever"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Who wins?",
+  "problem": "f(x) = 100x and g(x) = 2ˣ. Which is larger at x = 5? At x = 15? In the long run, which wins: x² or 1.1ˣ?",
+  "kid_answer": "",
+  "answer": "f at 5 (500 vs 32); g at 15 (32,768 vs 1,500); 1.1ˣ",
+  "open": true
+ },
+ "facts": [
+  "100 × 5 = 500",
+  "2 × 2 × 2 × 2 × 2 = 32",
+  "100 × 15 = 1,500",
+  "32 × 32 = 1,024",
+  "1,024 × 32 = 32,768",
+  "100 × 10 = 1,000"
+ ],
+ "trick": "Adding the same amount can't keep up with doubling. Sooner or later, the exponential passes any line or power.",
+ "end": "Doubling always wins in the end!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two functions.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "f(x) = 100x,  g(x) = 2ˣ"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Two functions: 100x and 2ˣ."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Since 100x starts way ahead, does it stay ahead forever?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Ahead forever?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Doubling speeds up.",
+      "reply": {
+       "yes": [
+        "Lots of kids think so.",
+        "2 to the x doubles every step. Doubling catches up with any line."
+       ],
+       "no": "Right! Let's watch it pass."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "At x equals 5: 100x is 500, and 2 to the 5th is 32.",
+       "do": [
+        {
+         "op": "line",
+         "id": "p",
+         "text": "x = 5:   100x = 500,   2ˣ = 32",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "At x equals 15: 100x is 1,500, but 2 to the 15th is 32,768.",
+       "do": [
+        {
+         "op": "line",
+         "id": "p",
+         "text": "x = 15:   100x = 1,500,   2ˣ = 32,768",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "The curve passes the line near x equals 10, then keeps pulling away.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "coordgrid",
+         "at": "full",
+         "big": true,
+         "xmin": 0,
+         "xmax": 12,
+         "ymin": 0,
+         "ymax": 2400,
+         "ystep": 400
+        },
+        {
+         "op": "graph",
+         "id": "w",
+         "rule": "100x",
+         "color": "orange",
+         "when": 0.3
+        },
+        {
+         "op": "graph",
+         "id": "w",
+         "rule": "2^x",
+         "color": "sun",
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "x²    or    1.1ˣ ?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! In the long run, which wins: x squared or 1.1 to the x?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Long run",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "1.1ˣ",
+        "hear": "1.1ˣ"
+       },
+       {
+        "id": "no",
+        "t": "x²",
+        "hear": "x²"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one multiplies each step?",
+      "not_yet": "Not quite yet. x² grows fast at first, but 1.1ˣ multiplies each step. In the long run it wins.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "growth factor above 1 wins in the end"
+       }
+      ],
+      "after": "1.1ˣ!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Adding the same amount can't keep up with doubling. Sooner or later, the exponential passes any line or power!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "f(x) = 100x,  g(x) = 2ˣ"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which is larger at x = 15?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "At x = 15",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "2ˣ is larger",
+        "hear": "2ˣ is larger"
+       },
+       {
+        "id": "no",
+        "t": "100x is larger",
+        "hear": "100x is larger"
+       }
+      ],
+      "right": "ok",
+      "hint": "Work out 2 to the 15th.",
+      "not_yet": "Not quite yet. 100x is only 1,500 at x = 15, but 2 to the 15th is 32,768.",
+      "then": [
+       {
+        "op": "line",
+        "id": "f",
+        "text": "32,768 > 1,500"
+       }
+      ],
+      "after": [
+       {
+        "t": "Doubling always wins in the end!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "2ˣ. Doubling always wins in the end."
+    }
+   ]
+  }
+ ]
+}

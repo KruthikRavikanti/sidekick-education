@@ -1,0 +1,344 @@
+{
+ "id": "alg1-le5-2",
+ "tag": "EXPONENTIAL MODELS · WHAT THE NUMBERS MEAN",
+ "title": "Start, then the factor",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "F-LE.B.5-2",
+  "name": "Interpret initial value and growth factor in exponential models",
+  "slip": "Reads 1.03 as 103% growth"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Car value",
+  "problem": "V = 20,000(0.85)ᵗ is a car's value. What do 20,000 and 0.85 mean? A = 1,000(1.03)ᵗ: what is the growth rate?",
+  "kid_answer": "",
+  "answer": "Starting value; it keeps 85% each year (loses 15%); 3%",
+  "open": true
+ },
+ "facts": [
+  "20,000 × 0.85 = 17,000",
+  "1 − 0.85 = 0.15",
+  "0.15 × 100 = 15",
+  "0.85 × 100 = 85",
+  "1.03 − 1 = 0.03",
+  "0.03 × 100 = 3",
+  "1.03 × 100 = 103"
+ ],
+ "trick": "The number in front is the start, at t = 0. The factor is what's kept each year: below 1 shrinks, above 1 grows.",
+ "end": "Start, then the factor!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a car's value.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "V = 20,000(0.85)ᵗ"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "A car's value: V = 20,000(0.85)ᵗ."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does 0.85 mean the car loses 85% each year?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Loses 85%?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "0.85 is what you multiply by.",
+      "reply": {
+       "yes": [
+        "Lots of kids read it that way.",
+        "0.85 is what's kept: 85%. It loses 15%."
+       ],
+       "no": "Right! It keeps 85%."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "At t equals 0, the factor part is 1, so V is 20,000. That's the starting value.",
+       "do": [
+        {
+         "op": "line",
+         "id": "p",
+         "text": "20,000: value at the start",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Each year, multiply by 0.85. It keeps 85% and loses 15%.",
+       "do": [
+        {
+         "op": "line",
+         "id": "p",
+         "text": "0.85: keeps 85%, loses 15% a year",
+         "when": 0.5
+        }
+       ]
+      },
+      "After one year, 20,000 times 0.85 is 17,000."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A = 1,000(1.03)ᵗ"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A equals 1,000 times 1.03 to the t. What is the growth rate?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Growth rate",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "3%",
+        "hear": "3%"
+       },
+       {
+        "id": "no",
+        "t": "103%",
+        "hear": "103%"
+       }
+      ],
+      "right": "ok",
+      "hint": "How far is 1.03 above 1?",
+      "not_yet": "Not quite yet. 1.03 keeps all of it and adds 0.03. That's 3% growth, not 103%.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "1.03 = 1 + 0.03: grows 3% a year"
+       }
+      ],
+      "after": "3%!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The number in front is the start, at t = 0. The factor is what's kept each year: below 1 shrinks, above 1 grows!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "V = 20,000(0.85)ᵗ"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does the 0.85 mean?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "0.85 means",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "keeps 85% a year",
+        "hear": "keeps 85% a year"
+       },
+       {
+        "id": "no",
+        "t": "loses 85% a year",
+        "hear": "loses 85% a year"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is 0.85 what's kept or what's lost?",
+      "not_yet": "Not quite yet. Multiplying by 0.85 keeps 85%. The car loses 15% each year.",
+      "then": [
+       {
+        "op": "line",
+        "id": "f",
+        "text": "0.85: keeps 85%, loses 15% a year"
+       }
+      ],
+      "after": [
+       {
+        "t": "Start, then the factor!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "It keeps 85% each year. Start, then the factor."
+    }
+   ]
+  }
+ ]
+}

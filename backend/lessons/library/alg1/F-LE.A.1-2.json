@@ -1,0 +1,444 @@
+{
+ "id": "alg1-le1-2",
+ "tag": "LINEAR OR EXPONENTIAL · RATES",
+ "title": "Same amount each time is a line",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "F-LE.A.1-2",
+  "name": "Recognize constant-rate situations",
+  "slip": "Calls it exponential because it grows"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Growing plant",
+  "problem": "A plant grows 2 cm every week. Linear or exponential? A taxi adds $2 each mile. Linear or exponential?",
+  "kid_answer": "",
+  "answer": "Linear; linear",
+  "open": true
+ },
+ "facts": [
+  "4 + 2 = 6",
+  "6 + 2 = 8",
+  "8 + 2 = 10",
+  "10 + 2 = 12"
+ ],
+ "trick": "Ask what happens each step. The same amount added each time is linear, even though it grows.",
+ "end": "Same amount each time is a line!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a grid.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "coordgrid",
+         "at": "full",
+         "big": true,
+         "xmin": 0,
+         "xmax": 5,
+         "ymin": 0,
+         "ymax": 14,
+         "ystep": 2,
+         "xlabel": "weeks",
+         "ylabel": "cm"
+        }
+       ]
+      },
+      "A plant that grows 2 cm a week."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is something exponential just because it grows?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Grows, so exponential?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Look at the size of each jump.",
+      "reply": {
+       "yes": [
+        "Lots of kids think so.",
+        "Lines grow too. What matters is how much it grows each step."
+       ],
+       "no": "Right! Look at each jump."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Say the plant starts at 4 cm. Each week it adds 2 cm.",
+       "do": [
+        {
+         "op": "point",
+         "id": "p",
+         "x": 0,
+         "y": 4,
+         "color": "sun",
+         "when": 0.3
+        },
+        {
+         "op": "point",
+         "id": "p",
+         "x": 1,
+         "y": 6,
+         "color": "sun",
+         "when": 0.5
+        },
+        {
+         "op": "point",
+         "id": "p",
+         "x": 2,
+         "y": 8,
+         "color": "sun",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "4, 6, 8, 10: the same jump every week.",
+       "do": [
+        {
+         "op": "point",
+         "id": "p",
+         "x": 3,
+         "y": 10,
+         "color": "sun",
+         "when": 0.4
+        },
+        {
+         "op": "point",
+         "id": "p",
+         "x": 4,
+         "y": 12,
+         "color": "sun",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "The points make a straight line. Same amount each step: linear.",
+       "do": [
+        {
+         "op": "line",
+         "id": "p",
+         "through": [
+          [
+           0,
+           4
+          ],
+          [
+           4,
+           12
+          ]
+         ],
+         "color": "sun",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "mile 1:  + $2",
+        "mile 2:  + $2",
+        "mile 3:  + $2"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A taxi adds $2 each mile. Linear or exponential?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Taxi",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "linear",
+        "hear": "linear"
+       },
+       {
+        "id": "no",
+        "t": "exponential",
+        "hear": "exponential"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is it the same amount each mile?",
+      "not_yet": "Not quite yet. The fare adds the same $2 every mile. Same amount each step is linear.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "same $2 each mile: linear"
+       }
+      ],
+      "after": "Linear!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Ask what happens each step. The same amount added each time is linear, even though it grows!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "coordgrid",
+       "at": "full",
+       "big": true,
+       "xmin": 0,
+       "xmax": 5,
+       "ymin": 0,
+       "ymax": 14,
+       "ystep": 2,
+       "xlabel": "weeks",
+       "ylabel": "cm"
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "x": 0,
+       "y": 4,
+       "color": "sun"
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "x": 1,
+       "y": 6,
+       "color": "sun"
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "x": 2,
+       "y": 8,
+       "color": "sun"
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "x": 3,
+       "y": 10,
+       "color": "sun"
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "x": 4,
+       "y": 12,
+       "color": "sun"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Is the plant's growth linear or exponential?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The plant",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "linear",
+        "hear": "linear"
+       },
+       {
+        "id": "no",
+        "t": "exponential",
+        "hear": "exponential"
+       }
+      ],
+      "right": "ok",
+      "hint": "Same amount each week?",
+      "not_yet": "Not quite yet. It grows, but by the same 2 cm each week. That's linear.",
+      "then": [
+       {
+        "op": "line",
+        "id": "f",
+        "through": [
+         [
+          0,
+          4
+         ],
+         [
+          4,
+          12
+         ]
+        ],
+        "color": "sun"
+       }
+      ],
+      "after": [
+       {
+        "t": "Same amount each time is a line!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Linear. Same amount each time is a line."
+    }
+   ]
+  }
+ ]
+}

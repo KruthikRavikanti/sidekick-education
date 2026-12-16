@@ -1,0 +1,364 @@
+{
+ "id": "alg1-le1-1",
+ "tag": "LINEAR OR EXPONENTIAL · TABLES",
+ "title": "Plus is a line, times is a curve",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "F-LE.A.1-1",
+  "name": "Show linear functions change by equal differences, exponential by equal factors",
+  "slip": "Calls both linear because both go up"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Two tables",
+  "problem": "Table A goes 5, 8, 11, 14. Table B goes 5, 10, 20, 40. Which is linear and which is exponential? Sequence 2, 6, 18: linear or exponential?",
+  "kid_answer": "",
+  "answer": "A is linear (adds 3), B is exponential (doubles); exponential",
+  "open": true
+ },
+ "facts": [
+  "5 + 3 = 8",
+  "8 + 3 = 11",
+  "11 + 3 = 14",
+  "5 × 2 = 10",
+  "10 × 2 = 20",
+  "20 × 2 = 40",
+  "6 − 2 = 4",
+  "18 − 6 = 12",
+  "2 × 3 = 6",
+  "6 × 3 = 18"
+ ],
+ "trick": "Look at how it changes. Adding the same amount each step is linear. Multiplying by the same amount is exponential.",
+ "end": "Plus is a line, times is a curve!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a table.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "sequence",
+         "at": "full",
+         "terms": [
+          5,
+          8,
+          11,
+          14
+         ]
+        }
+       ]
+      },
+      "Table A: 5, 8, 11, 14."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Are both tables linear because both go up?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Both linear?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Check how each one goes up.",
+      "reply": {
+       "yes": [
+        "Lots of kids think so.",
+        "Both go up, but one adds and one multiplies."
+       ],
+       "no": "Right! Let's check each."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Table A adds 3 each time. Equal differences: linear.",
+       "do": [
+        {
+         "op": "gaps",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Table B doubles each time. Equal factors: exponential.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "sequence",
+         "at": "full",
+         "terms": [
+          5,
+          10,
+          20,
+          40
+         ]
+        },
+        {
+         "op": "gaps",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      },
+      "Both go up, but in different ways."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "sequence",
+       "at": "full",
+       "terms": [
+        2,
+        6,
+        18
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Is 2, 6, 18 linear or exponential?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "2, 6, 18",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "exponential",
+        "hear": "exponential"
+       },
+       {
+        "id": "no",
+        "t": "linear",
+        "hear": "linear"
+       }
+      ],
+      "right": "ok",
+      "hint": "Divide each term by the one before.",
+      "not_yet": "Not quite yet. 2 to 6 adds 4, but 6 to 18 adds 12. It triples each time: exponential.",
+      "then": [
+       {
+        "op": "gaps",
+        "id": "y"
+       }
+      ],
+      "after": "Exponential!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Look at how it changes. Adding the same amount each step is linear. Multiplying by the same amount is exponential!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "sequence",
+       "at": "full",
+       "terms": [
+        5,
+        10,
+        20,
+        40
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Is Table B linear or exponential?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Table B",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "exponential",
+        "hear": "exponential"
+       },
+       {
+        "id": "no",
+        "t": "linear",
+        "hear": "linear"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does it add or multiply?",
+      "not_yet": "Not quite yet. Table B doubles: 5, 10, 20, 40. Multiplying the same each step is exponential.",
+      "then": [
+       {
+        "op": "gaps",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Plus is a line, times is a curve!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Exponential. Plus is a line, times is a curve."
+    }
+   ]
+  }
+ ]
+}

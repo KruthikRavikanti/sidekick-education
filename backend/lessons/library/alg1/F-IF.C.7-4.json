@@ -1,0 +1,408 @@
+{
+ "id": "alg1-if7-4",
+ "tag": "GRAPHS · ASYMPTOTES",
+ "title": "Close, but never touching",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "F-IF.C.7-4",
+  "name": "Graph rational functions with zeros and asymptotes",
+  "slip": "Draws the graph crossing x = 2"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Find the asymptotes",
+  "problem": "For f(x) = 1/(x − 2), give the vertical and horizontal asymptotes. Zero of f(x) = (x − 1)/(x + 3)?",
+  "kid_answer": "",
+  "answer": "x = 2 and y = 0; x = 1",
+  "open": true
+ },
+ "facts": [
+  "2 − 2 = 0",
+  "1 − 1 = 0",
+  "−3 + 3 = 0"
+ ],
+ "trick": "Where the bottom of a fraction is 0, the graph can't exist. That line is a vertical asymptote: the graph gets close but never touches.",
+ "end": "Close, but never touching!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a function.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "coordgrid",
+         "at": "full",
+         "big": true,
+         "xmin": -4,
+         "xmax": 8,
+         "ymin": -4,
+         "ymax": 4
+        }
+       ]
+      },
+      "The function f(x) = 1/(x − 2)."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can the graph of 1 over x minus 2 cross the line x equals 2?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Cross x = 2?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What is the bottom at x = 2?",
+      "reply": {
+       "yes": [
+        "It can't.",
+        "At x equals 2 the bottom is 0, and you can't divide by 0."
+       ],
+       "no": "Right! Let's see why."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "At x equals 2, the bottom is 2 minus 2, which is 0. You can't divide by 0.",
+       "do": [
+        {
+         "op": "line",
+         "id": "p",
+         "through": [
+          [
+           2,
+           -4
+          ],
+          [
+           2,
+           4
+          ]
+         ],
+         "dashed": true,
+         "color": "orange",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "So x equals 2 is a vertical asymptote. The graph hugs it on both sides.",
+       "do": [
+        {
+         "op": "graph",
+         "id": "p",
+         "rule": "1/(x-2)",
+         "color": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Far away, 1 over a huge number is almost 0. So y equals 0 is an asymptote too.",
+       "do": [
+        {
+         "op": "line",
+         "id": "p",
+         "through": [
+          [
+           -4,
+           0
+          ],
+          [
+           8,
+           0
+          ]
+         ],
+         "dashed": true,
+         "color": "orange",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "f(x) = (x − 1) / (x + 3)"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Where is the zero of x minus 1, over x plus 3?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Zero at",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "x = 1",
+        "hear": "x = 1"
+       },
+       {
+        "id": "no",
+        "t": "x = −3",
+        "hear": "x = −3"
+       }
+      ],
+      "right": "ok",
+      "hint": "A fraction is 0 when its top is 0.",
+      "not_yet": "Not quite yet. x = −3 makes the bottom 0: that's an asymptote. The top is 0 at x = 1.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "top: x − 1 = 0, so x = 1"
+       }
+      ],
+      "after": "x = 1!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Where the bottom of a fraction is 0, the graph can't exist. That line is a vertical asymptote: the graph gets close but never touches!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "coordgrid",
+       "at": "full",
+       "big": true,
+       "xmin": -4,
+       "xmax": 8,
+       "ymin": -4,
+       "ymax": 4
+      },
+      {
+       "op": "graph",
+       "id": "f",
+       "rule": "1/(x-2)",
+       "color": "sun"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What are the asymptotes of 1/(x − 2)?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Asymptotes",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "x = 2 and y = 0",
+        "hear": "x = 2 and y = 0"
+       },
+       {
+        "id": "no",
+        "t": "x = −2 and y = 1",
+        "hear": "x = −2 and y = 1"
+       }
+      ],
+      "right": "ok",
+      "hint": "Where is the bottom 0?",
+      "not_yet": "Not quite yet. The bottom x − 2 is 0 at x = 2. Far away, the graph gets close to y = 0.",
+      "then": [
+       {
+        "op": "line",
+        "id": "f",
+        "through": [
+         [
+          2,
+          -4
+         ],
+         [
+          2,
+          4
+         ]
+        ],
+        "dashed": true,
+        "color": "orange"
+       },
+       {
+        "op": "line",
+        "id": "f",
+        "through": [
+         [
+          -4,
+          0
+         ],
+         [
+          8,
+          0
+         ]
+        ],
+        "dashed": true,
+        "color": "orange"
+       }
+      ],
+      "after": [
+       {
+        "t": "Close, but never touching!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "x = 2 and y = 0. Close, but never touching."
+    }
+   ]
+  }
+ ]
+}

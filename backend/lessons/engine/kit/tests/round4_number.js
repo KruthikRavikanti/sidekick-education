@@ -548,3 +548,6 @@ r = run('diffsquares', { a: 6, b: 2, la: 'a', lb: 'b' }, [{ op: 'move' }, { op: 
 r = run('diffsquares', { a: 6, b: 4, la: '3a', lb: '4' }, [{ op: 'write' }]); ok('diffsquares 9a² − 16', r.text.includes('(3a)² − 4² = (3a + 4)(3a − 4)'));
 r = run('diffsquares', { a: 6, b: 2, la: 'x²', lb: 'y²' }, [{ op: 'write' }]); ok('diffsquares x⁴', r.text.includes('(x²)² − (y²)² = (x² + y²)(x² − y²)'));
 refuses('diffsquares b too big', () => run('diffsquares', { a: 4, b: 4 }));
+// coordgrid graph breaks at an asymptote instead of joining the two branches
+r = run('coordgrid', { xmin: -4, xmax: 8, ymin: -4, ymax: 4 }, [{ op: 'graph', rule: '1/(x-2)' }]); ok('graph splits at x = 2', (r.html.match(/<polyline/g) || []).length === 2 && r.html.includes('<g data-part="g0">'));
+r = run('coordgrid', { xmin: -4, xmax: 4, ymin: -4, ymax: 4 }, [{ op: 'graph', rule: 'x^2' }]); ok('smooth graph stays one line', (r.html.match(/<polyline data-part="g0"/g) || []).length === 1);
