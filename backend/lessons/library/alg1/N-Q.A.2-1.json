@@ -176,8 +176,8 @@
       "options": [
        {
         "id": "ok",
-        "t": "people per square mile",
-        "hear": "people per square mile"
+        "t": "people per sq mile",
+        "hear": "people per sq mile"
        },
        {
         "id": "no",
