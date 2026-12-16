@@ -1,0 +1,391 @@
+{
+ "id": "geo-cp4-1",
+ "tag": "PROBABILITY · TWO-WAY TABLES",
+ "title": "Compare rates, not counts",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "S-CP.A.4-1",
+  "name": "Build two-way tables and use them to judge independence",
+  "slip": "Compares counts instead of rates"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Band and girls",
+  "problem": "Of 100 students, 60 are girls, 30 are in band, and 18 are girls in band. Is being in band independent of being a girl?",
+  "kid_answer": "",
+  "answer": "Yes, P(band) = 0.3 and P(band given girl) = 18/60 = 0.3",
+  "open": true
+ },
+ "facts": [
+  "18 ÷ 60 = 0.3",
+  "12 ÷ 40 = 0.3",
+  "30 ÷ 100 = 0.3",
+  "18 + 42 = 60",
+  "12 + 28 = 40",
+  "18 + 12 = 30",
+  "18 ÷ 100 = 0.18",
+  "60 ÷ 100 = 0.6",
+  "100 − 60 = 40"
+ ],
+ "trick": "More girls than boys could be in band just because there are more girls. Compare the rate in each group: if the rates match, the two are independent.",
+ "end": "Compare rates, not counts!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a two-way table.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "twoway",
+         "at": "full",
+         "rows": [
+          "Girls",
+          "Boys"
+         ],
+         "cols": [
+          "Band",
+          "No band"
+         ],
+         "counts": [
+          [
+           18,
+           42
+          ],
+          [
+           12,
+           28
+          ]
+         ]
+        },
+        {
+         "op": "totals",
+         "id": "p"
+        }
+       ]
+      },
+      "100 students sorted by girl or boy, and band or not."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "18 girls and 12 boys are in band. Does that prove girls join band more?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Proves it?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "There are more girls to begin with.",
+      "reply": {
+       "yes": [
+        "There are more girls.",
+        "60 girls and 40 boys. Compare the rates, not the counts."
+       ],
+       "no": "Right! Compare rates."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Girls in band: 18 out of 60. That's 30%.",
+       "do": [
+        {
+         "op": "share",
+         "id": "p",
+         "of": "row",
+         "when": 0.5
+        },
+        {
+         "op": "color",
+         "id": "p",
+         "r": 0,
+         "c": 0,
+         "style": "sun",
+         "when": 0.6
+        }
+       ]
+      },
+      {
+       "t": "Boys in band: 12 out of 40. Also 30%.",
+       "do": [
+        {
+         "op": "color",
+         "id": "p",
+         "r": 1,
+         "c": 0,
+         "style": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      "Everyone: 30 out of 100 is 30%. Same rate in each group, so band and being a girl are independent."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "share",
+       "id": "p",
+       "of": "none"
+      },
+      {
+       "op": "color",
+       "id": "p",
+       "r": 1,
+       "c": 0,
+       "style": "none"
+      },
+      {
+       "op": "color",
+       "id": "p",
+       "r": 0,
+       "c": 0,
+       "style": "sun"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What is P(girl and band) for one student picked from all 100?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "P(girl and band)",
+      "right": 0.18,
+      "proof": "18 ÷ 100 = 0.18",
+      "tiles": [
+       0.18,
+       0.6,
+       0.3
+      ],
+      "slip": 0.6,
+      "then": [
+       {
+        "op": "share",
+        "id": "p",
+        "of": "all"
+       }
+      ],
+      "hint": "18 out of all 100.",
+      "not_yet": "Not quite yet. 0.6 is P(girl). Girl and band is 18 out of 100: 0.18.",
+      "after": "0.18!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "More girls than boys could be in band just because there are more girls. Compare the rate in each group: if the rates match, the two are independent!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "twoway",
+       "at": "full",
+       "rows": [
+        "Girls",
+        "Boys"
+       ],
+       "cols": [
+        "Band",
+        "No band"
+       ],
+       "counts": [
+        [
+         18,
+         42
+        ],
+        [
+         12,
+         28
+        ]
+       ]
+      },
+      {
+       "op": "totals",
+       "id": "f"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Is band independent of being a girl?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Independent?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "yes, both 30%",
+        "hear": "yes, both 30%"
+       },
+       {
+        "id": "no",
+        "t": "no, 18 beats 12",
+        "hear": "no, 18 beats 12"
+       }
+      ],
+      "right": "ok",
+      "hint": "Compare the rates in each row.",
+      "not_yet": "Not quite yet. Counts differ, but 18 ÷ 60 and 12 ÷ 40 are both 30%. Independent.",
+      "then": [
+       {
+        "op": "share",
+        "id": "f",
+        "of": "row"
+       }
+      ],
+      "after": [
+       {
+        "t": "Compare rates, not counts!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Yes. Compare rates, not counts."
+    }
+   ]
+  }
+ ]
+}

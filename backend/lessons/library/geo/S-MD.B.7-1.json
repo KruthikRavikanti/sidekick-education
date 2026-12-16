@@ -1,0 +1,376 @@
+{
+ "id": "geo-md7-1",
+ "tag": "PROBABILITY · RARE THINGS",
+ "title": "Count the false alarms too",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "S-MD.B.7-1",
+  "name": "Analyze decisions like medical testing and game strategy",
+  "slip": "Ignores false positives"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Positive test",
+  "problem": "A rare condition affects 1% of people. A test catches 90% of cases and gives 5% false positives. Out of 1,000 people, about how many positives are true cases?",
+  "kid_answer": "",
+  "answer": "9 true out of about 59 positives (about 15%)",
+  "open": true
+ },
+ "facts": [
+  "1,000 ÷ 100 = 10",
+  "10 × 0.9 = 9",
+  "1,000 − 10 = 990",
+  "990 × 0.05 = 49.5",
+  "9 + 50 = 59",
+  "10 − 9 = 1",
+  "990 − 50 = 940",
+  "100 − 15 = 85"
+ ],
+ "trick": "When something is rare, the few true cases can be swamped by false alarms from the many people without it. Count both kinds of positives.",
+ "end": "Count the false alarms too!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a table of 1,000 people.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "twoway",
+         "at": "full",
+         "rows": [
+          "Has it",
+          "Does not"
+         ],
+         "cols": [
+          "Positive",
+          "Negative"
+         ],
+         "counts": [
+          [
+           9,
+           1
+          ],
+          [
+           50,
+           940
+          ]
+         ]
+        }
+       ]
+      },
+      "1,000 people sorted by the condition and by the test."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Will most of the 1,000 people have the condition?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Most have it?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "It affects 1% of people.",
+      "reply": {
+       "yes": [
+        "It's rare.",
+        "Only 1% have it: 10 people out of 1,000."
+       ],
+       "no": "Right! Only 10 have it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "1% of 1,000 is 10 people who have it. The test catches 9 of them.",
+       "do": [
+        {
+         "op": "color",
+         "id": "p",
+         "r": 0,
+         "c": 0,
+         "style": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "990 don't have it, but 5% of them test positive anyway: about 50.",
+       "do": [
+        {
+         "op": "color",
+         "id": "p",
+         "r": 1,
+         "c": 0,
+         "style": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "So about 59 positives, and only 9 are true cases: about 15%.",
+       "do": [
+        {
+         "op": "totals",
+         "id": "p",
+         "when": 0.3
+        },
+        {
+         "op": "share",
+         "id": "p",
+         "of": "col",
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Does a positive result mean you almost surely have the condition?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Almost surely?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "How many of the 59 positives are true?",
+      "not_yet": "Not quite yet. Only about 9 of 59 positives are true, about 15%. Most are false alarms.",
+      "then": [],
+      "after": "No!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "When something is rare, the few true cases can be swamped by false alarms from the many people without it. Count both kinds of positives!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "twoway",
+       "at": "full",
+       "rows": [
+        "Has it",
+        "Does not"
+       ],
+       "cols": [
+        "Positive",
+        "Negative"
+       ],
+       "counts": [
+        [
+         9,
+         1
+        ],
+        [
+         50,
+         940
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How many positives are true cases?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "True positives",
+      "right": 9,
+      "proof": "10 × 0.9 = 9",
+      "tiles": [
+       9,
+       59,
+       50
+      ],
+      "slip": 59,
+      "then": [
+       {
+        "op": "color",
+        "id": "f",
+        "r": 0,
+        "c": 0,
+        "style": "sun"
+       },
+       {
+        "op": "totals",
+        "id": "f"
+       },
+       {
+        "op": "share",
+        "id": "f",
+        "of": "col"
+       }
+      ],
+      "hint": "90% of the 10 who have it.",
+      "not_yet": "Not quite yet. 59 is every positive. Only 9 of those are true cases.",
+      "after": [
+       {
+        "t": "Count the false alarms too!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "About 9 of 59. Count the false alarms too."
+    }
+   ]
+  }
+ ]
+}

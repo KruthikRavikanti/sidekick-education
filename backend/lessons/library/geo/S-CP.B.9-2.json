@@ -1,0 +1,381 @@
+{
+ "id": "geo-cp9-2",
+ "tag": "COUNTING · ORDER DOESN'T MATTER",
+ "title": "Divide out the orders",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "S-CP.B.9-2",
+  "name": "Use combinations to compute probabilities",
+  "slip": "Counts ordered lists for a group"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Pick a committee",
+  "problem": "How many ways to choose a 3-person committee from 5 people? If 2 of the 5 are women, P(both women are chosen)?",
+  "kid_answer": "",
+  "answer": "10; 3/10",
+  "open": true
+ },
+ "facts": [
+  "5 × 4 × 3 = 60",
+  "3 × 2 × 1 = 6",
+  "60 ÷ 6 = 10",
+  "6 × 5 = 30",
+  "30 ÷ 2 = 15",
+  "10 ÷ 10 = 1"
+ ],
+ "trick": "A committee has no first or second. Count the ordered ways, then divide by the number of orders each group can take.",
+ "end": "Divide out the orders!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are five people.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "arrange",
+         "at": "full",
+         "items": [
+          "Ann",
+          "Bea",
+          "Cal",
+          "Dan",
+          "Eli"
+         ],
+         "pick": 3,
+         "order": false
+        }
+       ]
+      },
+      "Five people: Ann, Bea, Cal, Dan and Eli."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the committee Ann, Bea, Cal different from Cal, Bea, Ann?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Different?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "It's the same three people.",
+      "reply": {
+       "yes": [
+        "Same three people.",
+        "A committee has no order. Those are the same group."
+       ],
+       "no": "Right! Same group."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "In order, there would be 5 × 4 × 3 = 60 ways.",
+       "do": []
+      },
+      {
+       "t": "But each group of 3 shows up in 6 orders. 60 divided by 6 is 10.",
+       "do": [
+        {
+         "op": "all",
+         "id": "p",
+         "when": 0.4
+        },
+        {
+         "op": "count",
+         "id": "p",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Ann and Bea are the women. They're together in 3 of the 10: Cal, Dan or Eli joins them.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Ann Bea Cal",
+          "Ann Bea Dan",
+          "Ann Bea Eli",
+          "3 out of 10"
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "6 toppings, choose 2"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! How many ways can you choose 2 toppings from 6?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Ways",
+      "right": 15,
+      "proof": "30 ÷ 2 = 15",
+      "tiles": [
+       15,
+       30,
+       12
+      ],
+      "slip": 30,
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "6 × 5 = 30, 30 ÷ 2 = 15"
+       }
+      ],
+      "hint": "6 × 5 in order, then divide by 2 orders.",
+      "not_yet": "Not quite yet. 30 counts each pair twice. 30 ÷ 2 = 15.",
+      "after": "15!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A committee has no first or second. Count the ordered ways, then divide by the number of orders each group can take!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "arrange",
+       "at": "full",
+       "items": [
+        "Ann",
+        "Bea",
+        "Cal",
+        "Dan",
+        "Eli"
+       ],
+       "pick": 3,
+       "order": false
+      },
+      {
+       "op": "all",
+       "id": "f"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is P(both women)?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "P(both women)",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "3/10",
+        "hear": "3/10"
+       },
+       {
+        "id": "no",
+        "t": "3/60",
+        "hear": "3/60"
+       }
+      ],
+      "right": "ok",
+      "hint": "How many committees are there in all?",
+      "not_yet": "Not quite yet. 60 counts orders. There are 10 committees, and 3 have both women: 3/10.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "Ann Bea Cal",
+         "Ann Bea Dan",
+         "Ann Bea Eli",
+         "3 out of 10"
+        ],
+        "size": "big"
+       }
+      ],
+      "after": [
+       {
+        "t": "Divide out the orders!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "3/10. Divide out the orders."
+    }
+   ]
+  }
+ ]
+}

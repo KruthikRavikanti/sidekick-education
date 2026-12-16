@@ -1,0 +1,407 @@
+{
+ "id": "geo-cp7-1",
+ "tag": "PROBABILITY · OR",
+ "title": "Don't count the overlap twice",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "S-CP.B.7-1",
+  "name": "Apply P(A or B) = P(A) + P(B) − P(A and B)",
+  "slip": "Forgets to take away the overlap"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "A or B",
+  "problem": "P(A) = 0.5, P(B) = 0.3, P(A and B) = 0.1. Find P(A or B).",
+  "kid_answer": "",
+  "answer": "0.7",
+  "open": true
+ },
+ "facts": [
+  "0.5 + 0.3 = 0.8",
+  "0.8 − 0.1 = 0.7",
+  "50 + 30 − 10 = 70",
+  "10 + 40 = 50",
+  "10 + 20 = 30",
+  "13 + 4 = 17",
+  "17 − 1 = 16",
+  "10 + 40 + 20 = 70",
+  "50 + 50 = 100",
+  "13 × 4 = 52"
+ ],
+ "trick": "Adding P(A) and P(B) counts the overlap twice: once in A and once in B. Take P(A and B) away once.",
+ "end": "Don't count the overlap twice!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a table of 100 tries.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "twoway",
+         "at": "full",
+         "rows": [
+          "A",
+          "not A"
+         ],
+         "cols": [
+          "B",
+          "not B"
+         ],
+         "counts": [
+          [
+           10,
+           40
+          ],
+          [
+           20,
+           30
+          ]
+         ]
+        },
+        {
+         "op": "totals",
+         "id": "p"
+        }
+       ]
+      },
+      "100 times, sorted by A and by B."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is P(A or B) just 0.5 plus 0.3?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Just add?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Where do A and B overlap?",
+      "reply": {
+       "yes": [
+        "The overlap counts twice.",
+        "The 10 times both happen are in A and in B. Take them away once."
+       ],
+       "no": "Right! Mind the overlap."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "A happens 50 times.",
+       "do": [
+        {
+         "op": "color",
+         "id": "p",
+         "r": 0,
+         "style": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "B happens 30 times. The 10 where both happen got counted in each.",
+       "do": [
+        {
+         "op": "color",
+         "id": "p",
+         "c": 0,
+         "style": "sun",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "So 50 + 30 − 10 = 70 times: 0.7.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "0.5 + 0.3 − 0.1",
+          "= 0.7"
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "hearts: 13",
+        "kings: 4",
+        "king of hearts: 1"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! From a deck of 52 cards, what is P(heart or king)?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "P(heart or king)",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "16/52",
+        "hear": "16/52"
+       },
+       {
+        "id": "no",
+        "t": "17/52",
+        "hear": "17/52"
+       }
+      ],
+      "right": "ok",
+      "hint": "The king of hearts is in both.",
+      "not_yet": "Not quite yet. 17 counts the king of hearts twice. 13 + 4 − 1 = 16, so 16/52.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "13 + 4 − 1 = 16"
+       }
+      ],
+      "after": "16/52!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Adding P(A) and P(B) counts the overlap twice: once in A and once in B. Take P(A and B) away once!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "twoway",
+       "at": "full",
+       "rows": [
+        "A",
+        "not A"
+       ],
+       "cols": [
+        "B",
+        "not B"
+       ],
+       "counts": [
+        [
+         10,
+         40
+        ],
+        [
+         20,
+         30
+        ]
+       ]
+      },
+      {
+       "op": "totals",
+       "id": "f"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is P(A or B)?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "P(A or B)",
+      "right": 0.7,
+      "proof": "0.8 − 0.1 = 0.7",
+      "tiles": [
+       0.7,
+       0.8,
+       0.9
+      ],
+      "slip": 0.8,
+      "then": [
+       {
+        "op": "color",
+        "id": "f",
+        "r": 0,
+        "style": "sun"
+       },
+       {
+        "op": "color",
+        "id": "f",
+        "c": 0,
+        "style": "sun"
+       }
+      ],
+      "hint": "Take away the overlap once.",
+      "not_yet": "Not quite yet. 0.8 counts the overlap twice. 0.8 − 0.1 = 0.7.",
+      "after": [
+       {
+        "t": "Don't count the overlap twice!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "0.7. Don't count the overlap twice."
+    }
+   ]
+  }
+ ]
+}

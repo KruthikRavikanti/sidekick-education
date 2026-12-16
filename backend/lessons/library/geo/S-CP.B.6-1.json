@@ -1,0 +1,419 @@
+{
+ "id": "geo-cp6-1",
+ "tag": "PROBABILITY · FROM A TABLE",
+ "title": "Divide by the group you're given",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "S-CP.B.6-1",
+  "name": "Find P(A|B) as the fraction of B's outcomes that are in A",
+  "slip": "Divides by everyone instead of the group"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Girls in band",
+  "problem": "30 students are in band and 18 of them are girls. Find P(girl given band).",
+  "kid_answer": "",
+  "answer": "18/30 = 0.6",
+  "open": true
+ },
+ "facts": [
+  "18 ÷ 30 = 0.6",
+  "0.6 × 100 = 60",
+  "18 ÷ 100 = 0.18",
+  "10 ÷ 40 = 0.25",
+  "10 ÷ 100 = 0.1",
+  "18 + 12 = 30"
+ ],
+ "trick": "\"Given band\" means the band students are the whole world now. Divide by the 30 in band, not by all 100.",
+ "end": "Divide by the group you're given!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a two-way table.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "twoway",
+         "at": "full",
+         "rows": [
+          "Girls",
+          "Boys"
+         ],
+         "cols": [
+          "Band",
+          "No band"
+         ],
+         "counts": [
+          [
+           18,
+           42
+          ],
+          [
+           12,
+           28
+          ]
+         ]
+        },
+        {
+         "op": "totals",
+         "id": "p"
+        }
+       ]
+      },
+      "100 students sorted by girl or boy, and band or not."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should you divide by all 100 students?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Divide by 100?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Given band: who counts now?",
+      "reply": {
+       "yes": [
+        "Only the band counts.",
+        "Given band means only the 30 band students count."
+       ],
+       "no": "Right! Only the band."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Given band: only the 30 band students count.",
+       "do": [
+        {
+         "op": "color",
+         "id": "p",
+         "c": 0,
+         "style": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "18 of them are girls.",
+       "do": [
+        {
+         "op": "color",
+         "id": "p",
+         "c": 0,
+         "style": "none",
+         "when": 0.2
+        },
+        {
+         "op": "color",
+         "id": "p",
+         "r": 0,
+         "c": 0,
+         "style": "sun",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "18 out of 30 is 0.6. That's 60%.",
+       "do": [
+        {
+         "op": "share",
+         "id": "p",
+         "of": "col",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "twoway",
+       "at": "full",
+       "rows": [
+        "Cat",
+        "No cat"
+       ],
+       "cols": [
+        "Dog",
+        "No dog"
+       ],
+       "counts": [
+        [
+         10,
+         15
+        ],
+        [
+         30,
+         45
+        ]
+       ]
+      },
+      {
+       "op": "totals",
+       "id": "y"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 40 people own a dog, and 10 of those own a cat. Find P(cat given dog)."
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "P(cat given dog)",
+      "right": 0.25,
+      "proof": "10 ÷ 40 = 0.25",
+      "tiles": [
+       0.25,
+       0.1,
+       4
+      ],
+      "slip": 0.1,
+      "then": [
+       {
+        "op": "color",
+        "id": "y",
+        "r": 0,
+        "c": 0,
+        "style": "sun"
+       },
+       {
+        "op": "share",
+        "id": "y",
+        "of": "col"
+       }
+      ],
+      "hint": "Divide by the 40 dog owners.",
+      "not_yet": "Not quite yet. 0.1 divides by everyone. Given dog: 10 ÷ 40 = 0.25.",
+      "after": "0.25!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "\"Given band\" means the band students are the whole world now. Divide by the 30 in band, not by all 100!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "twoway",
+       "at": "full",
+       "rows": [
+        "Girls",
+        "Boys"
+       ],
+       "cols": [
+        "Band",
+        "No band"
+       ],
+       "counts": [
+        [
+         18,
+         42
+        ],
+        [
+         12,
+         28
+        ]
+       ]
+      },
+      {
+       "op": "totals",
+       "id": "f"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is P(girl given band)?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "P(girl given band)",
+      "right": 0.6,
+      "proof": "18 ÷ 30 = 0.6",
+      "tiles": [
+       0.6,
+       0.18,
+       0.3
+      ],
+      "slip": 0.18,
+      "then": [
+       {
+        "op": "color",
+        "id": "f",
+        "r": 0,
+        "c": 0,
+        "style": "sun"
+       },
+       {
+        "op": "share",
+        "id": "f",
+        "of": "col"
+       }
+      ],
+      "hint": "Divide by the 30 in band.",
+      "not_yet": "Not quite yet. 0.18 divides by all 100. Given band: 18 ÷ 30 = 0.6.",
+      "after": [
+       {
+        "t": "Divide by the group you're given!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "0.6. Divide by the group you're given."
+    }
+   ]
+  }
+ ]
+}

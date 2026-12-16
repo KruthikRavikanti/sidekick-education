@@ -827,3 +827,12 @@
 - `triangle`, `congruent` and `trigratio` are too wide for the left zone; two triangles side by side belong in one `similar` piece.
 - A piece's "fill" for a blank isn't an op; to show an answered blank, put the piece again with the number showing.
 - Pass alignment as the classes "l" or "r" in TX, not as a text-anchor attribute: TX already writes one, and a second is dropped.
+
+## Geometry, part 6: probability and counting (S-CP, S-MD); Geometry 73/73
+
+- `twoway` carries most of conditional probability: `color` a column for "given B", a cell for "both", `share` of col or row for the rate. Use `places: 1` when a rate is under 1% (2 of 800 shows 0.3%, not 0%).
+- `venn` with `outside: true` sorts the die faces for "and", "or" and "not".
+- `bag` draws a marble out and updates its chance ("2 out of 4"); `probtree` with a list of lists for `second` gives the changed chances after the first draw.
+- Ordered counts with more than 30 ways don't fit `arrange`; a `table` with blank places ("[a]", "[b]", "[c]") filled one at a time shows 5 × 4 × 3.
+- Spoken "100" or "1,000" for a table total needs a fact like "50 + 50 = 100" even when the table shows it after the step.
+- The medical-testing skill (S-MD.B.7-1) is framed as "a rare condition", with no illness named.

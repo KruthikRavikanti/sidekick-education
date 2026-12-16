@@ -1,0 +1,405 @@
+{
+ "id": "geo-cp5-1",
+ "tag": "PROBABILITY · FLIPPING THE CONDITION",
+ "title": "Given which group?",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "S-CP.A.5-1",
+  "name": "Explain conditional probability and independence in real situations",
+  "slip": "Treats P(A given B) and P(B given A) as the same"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Lottery winners",
+  "problem": "\"Most lottery winners bought many tickets.\" Does that mean most people who buy many tickets win?",
+  "kid_answer": "",
+  "answer": "No",
+  "open": true
+ },
+ "facts": [
+  "8 + 2 = 10",
+  "8 ÷ 10 = 0.8",
+  "8 ÷ 200 = 0.04",
+  "200 + 800 = 1,000",
+  "8 + 192 = 200",
+  "2 + 798 = 800",
+  "10 × 8 = 80",
+  "200 × 0.04 = 8"
+ ],
+ "trick": "P(A given B) looks inside B; P(B given A) looks inside A. Same overlap, different groups, so the answers can be far apart.",
+ "end": "Given which group?",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a table of players.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "twoway",
+         "at": "full",
+         "rows": [
+          "Many tickets",
+          "Few tickets"
+         ],
+         "cols": [
+          "Won",
+          "Did not win"
+         ],
+         "counts": [
+          [
+           8,
+           192
+          ],
+          [
+           2,
+           798
+          ]
+         ],
+         "places": 1
+        },
+        {
+         "op": "totals",
+         "id": "p"
+        }
+       ]
+      },
+      "1,000 lottery players: many tickets or few, won or not."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does flipping the condition give the same answer?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same answer?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Given winners and given many tickets look at different groups.",
+      "reply": {
+       "yes": [
+        "The groups change.",
+        "Given winners looks at 10 people. Given many tickets looks at 200."
+       ],
+       "no": "Right! The groups change."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Look at the winners: 8 of the 10 bought many tickets. That's 80%.",
+       "do": [
+        {
+         "op": "color",
+         "id": "p",
+         "c": 0,
+         "style": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Now look at everyone with many tickets: only 8 of 200 won. That's 4%.",
+       "do": [
+        {
+         "op": "color",
+         "id": "p",
+         "c": 0,
+         "style": "none",
+         "when": 0.2
+        },
+        {
+         "op": "color",
+         "id": "p",
+         "r": 0,
+         "style": "sun",
+         "when": 0.4
+        },
+        {
+         "op": "share",
+         "id": "p",
+         "of": "row",
+         "when": 0.7
+        }
+       ]
+      },
+      "Same 8 people, different groups. Flipping the condition changes the answer."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "P(positive given sick)",
+        "P(sick given positive)"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Compare these two chances. Are they the same?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Which group does each one look inside?",
+      "not_yet": "Not quite yet. One looks inside the sick people, the other inside the positive tests. Different groups.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "different groups: not the same"
+       }
+      ],
+      "after": "No!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "P(A given B) looks inside B; P(B given A) looks inside A. Same overlap, different groups, so the answers can be far apart!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "twoway",
+       "at": "full",
+       "rows": [
+        "Many tickets",
+        "Few tickets"
+       ],
+       "cols": [
+        "Won",
+        "Did not win"
+       ],
+       "counts": [
+        [
+         8,
+         192
+        ],
+        [
+         2,
+         798
+        ]
+       ],
+       "places": 1
+      },
+      {
+       "op": "totals",
+       "id": "f"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Do most people with many tickets win?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Most with many tickets win?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no, only 4%",
+        "hear": "no, only 4%"
+       },
+       {
+        "id": "no",
+        "t": "yes, 80%",
+        "hear": "yes, 80%"
+       }
+      ],
+      "right": "ok",
+      "hint": "Look inside the many-tickets row.",
+      "not_yet": "Not quite yet. 80% is about the winners. Of the 200 with many tickets, only 8 won: 4%.",
+      "then": [
+       {
+        "op": "color",
+        "id": "f",
+        "r": 0,
+        "style": "sun"
+       },
+       {
+        "op": "share",
+        "id": "f",
+        "of": "row"
+       }
+      ],
+      "after": [
+       {
+        "t": "Given which group?",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "No. Ask: given which group?"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,329 @@
+{
+ "id": "geo-md6-1",
+ "tag": "PROBABILITY · FAIR CHOICES",
+ "title": "Fair means equal chances",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "S-MD.B.6-1",
+  "name": "Use random devices to make fair decisions",
+  "slip": "Calls it fair because everyone has some chance"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Pick fairly",
+  "problem": "Three friends want to pick one person fairly. Is \"flip a coin: heads Ann, tails Ben, and if it lands on its edge Cal\" fair?",
+  "kid_answer": "",
+  "answer": "No, Cal almost never wins",
+  "open": true
+ },
+ "facts": [
+  "1 + 1 = 2",
+  "6 ÷ 3 = 2",
+  "2 + 2 + 2 = 6"
+ ],
+ "trick": "A choice is fair only when every person has the same chance. Having some chance isn't enough.",
+ "end": "Fair means equal chances!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are the chances.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "chanceline",
+         "at": "full",
+         "events": [
+          {
+           "t": "Ann",
+           "p": "1/2"
+          },
+          {
+           "t": "Ben",
+           "p": "1/2"
+          },
+          {
+           "t": "Cal",
+           "p": "1%"
+          }
+         ]
+        }
+       ]
+      },
+      "Each friend's chance with the coin plan."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is a plan fair if everyone has some chance?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Some chance is fair?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Fair means the same chance.",
+      "reply": {
+       "yes": [
+        "Some isn't the same.",
+        "Fair needs every person to have the same chance."
+       ],
+       "no": "Right! The chances must match."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "Heads is 1 out of 2 for Ann. Tails is 1 out of 2 for Ben.",
+      "A coin almost never lands on its edge, so Cal's chance is close to nothing.",
+      "The chances aren't equal, so the plan isn't fair."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "spinner",
+       "at": "full",
+       "sections": [
+        "Ann",
+        "Ben",
+        "Cal"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Roll a die: 1 or 2 for Ann, 3 or 4 for Ben, 5 or 6 for Cal. Is that fair?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Fair?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Does each friend get 2 of the 6 numbers?",
+      "not_yet": "Not quite yet. Each friend gets 2 numbers out of 6, the same chance. It's fair.",
+      "then": [],
+      "after": "Yes! Fair."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A choice is fair only when every person has the same chance. Having some chance isn't enough!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "chanceline",
+       "at": "full",
+       "events": [
+        {
+         "t": "Ann",
+         "p": "1/2"
+        },
+        {
+         "t": "Ben",
+         "p": "1/2"
+        },
+        {
+         "t": "Cal",
+         "p": "1%"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Is the coin plan fair?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The coin plan is",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "not fair",
+        "hear": "not fair"
+       },
+       {
+        "id": "no",
+        "t": "fair",
+        "hear": "fair"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does Cal get the same chance?",
+      "not_yet": "Not quite yet. Cal almost never wins, so the chances aren't equal.",
+      "then": [],
+      "after": [
+       {
+        "t": "Fair means equal chances!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "No. Fair means equal chances."
+    }
+   ]
+  }
+ ]
+}

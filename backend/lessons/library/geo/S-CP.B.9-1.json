@@ -1,0 +1,406 @@
+{
+ "id": "geo-cp9-1",
+ "tag": "COUNTING · ORDER MATTERS",
+ "title": "Fill the places one at a time",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "S-CP.B.9-1",
+  "name": "Use permutations when order matters",
+  "slip": "Uses combinations when order matters"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "First, second, third",
+  "problem": "How many ways can 3 people out of 5 finish 1st, 2nd, 3rd?",
+  "kid_answer": "",
+  "answer": "60",
+  "open": true
+ },
+ "facts": [
+  "5 × 4 × 3 = 60",
+  "5 × 4 = 20",
+  "20 × 3 = 60",
+  "60 ÷ 6 = 10",
+  "4 × 3 × 2 × 1 = 24",
+  "4 × 4 = 16",
+  "5 − 1 = 4",
+  "4 − 1 = 3"
+ ],
+ "trick": "When order matters, fill the places one at a time. Each place has one fewer choice than the last: 5, then 4, then 3.",
+ "end": "Fill the places one at a time!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are three places.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "table",
+         "at": "full",
+         "head": [
+          "1st",
+          "2nd",
+          "3rd"
+         ],
+         "rows": [
+          [
+           "[a]",
+           "[b]",
+           "[c]"
+          ]
+         ]
+        }
+       ]
+      },
+      "Three places to fill: 1st, 2nd and 3rd."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is Ann first, Ben second different from Ben first, Ann second?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Different?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Who gets the gold?",
+      "reply": {
+       "no": [
+        "Order matters here.",
+        "Swapping first and second changes who wins. They're different."
+       ],
+       "yes": "Right! Order matters."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "First place: any of the 5.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "p",
+         "slot": "a",
+         "value": "5",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Second place: 4 people are left.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "p",
+         "slot": "b",
+         "value": "4",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Third place: 3 are left.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "p",
+         "slot": "c",
+         "value": "3",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "5 times 4 times 3 is 60 ways.",
+       "do": [
+        {
+         "op": "row",
+         "id": "p",
+         "cells": [
+          "5 × 4",
+          "× 3",
+          "= 60"
+         ],
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "arrange",
+       "at": "full",
+       "items": [
+        "A",
+        "B",
+        "C",
+        "D"
+       ],
+       "pick": 4
+      },
+      {
+       "op": "list",
+       "id": "y",
+       "n": 3
+      }
+     ]
+    },
+    {
+     "say": "Your turn! How many ways can you line up 4 books on a shelf?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Ways",
+      "right": 24,
+      "proof": "4 × 3 × 2 × 1 = 24",
+      "tiles": [
+       24,
+       16,
+       4
+      ],
+      "slip": 16,
+      "then": [
+       {
+        "op": "count",
+        "id": "y"
+       }
+      ],
+      "hint": "4 choices, then 3, then 2, then 1.",
+      "not_yet": "Not quite yet. 16 doesn't lose a choice each time. 4 × 3 × 2 × 1 = 24.",
+      "after": "24!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "When order matters, fill the places one at a time. Each place has one fewer choice than the last: 5, then 4, then 3!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "table",
+       "at": "full",
+       "head": [
+        "1st",
+        "2nd",
+        "3rd"
+       ],
+       "rows": [
+        [
+         "[a]",
+         "[b]",
+         "[c]"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How many ways can they finish?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Ways",
+      "right": 60,
+      "proof": "5 × 4 × 3 = 60",
+      "tiles": [
+       60,
+       10,
+       15
+      ],
+      "slip": 10,
+      "then": [
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "a",
+        "value": "5"
+       },
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "b",
+        "value": "4"
+       },
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "c",
+        "value": "3"
+       },
+       {
+        "op": "row",
+        "id": "f",
+        "cells": [
+         "5 × 4",
+         "× 3",
+         "= 60"
+        ]
+       }
+      ],
+      "hint": "5 choices, then 4, then 3.",
+      "not_yet": "Not quite yet. 10 ignores order. Here order matters: 5 × 4 × 3 = 60.",
+      "after": [
+       {
+        "t": "Fill the places one at a time!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "60. Fill the places one at a time."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,444 @@
+{
+ "id": "geo-cp2-1",
+ "tag": "PROBABILITY · INDEPENDENCE",
+ "title": "Multiply and compare",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "S-CP.A.2-1",
+  "name": "Know A and B are independent if P(A and B) = P(A)P(B)",
+  "slip": "Thinks events that can't happen together are independent"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Independent?",
+  "problem": "P(A) = 0.5, P(B) = 0.4, P(A and B) = 0.2. Are A and B independent?",
+  "kid_answer": "",
+  "answer": "Yes, 0.5 × 0.4 = 0.2",
+  "open": true
+ },
+ "facts": [
+  "0.5 × 0.4 = 0.2",
+  "50 ÷ 100 = 0.5",
+  "40 ÷ 100 = 0.4",
+  "20 ÷ 100 = 0.2",
+  "20 + 30 = 50",
+  "20 + 20 = 40"
+ ],
+ "trick": "A and B are independent when P(A) × P(B) = P(A and B). If they can never happen together, P(A and B) is 0, so they are not independent.",
+ "end": "Multiply and compare!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a table of 100 tries.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "twoway",
+         "at": "full",
+         "rows": [
+          "A",
+          "not A"
+         ],
+         "cols": [
+          "B",
+          "not B"
+         ],
+         "counts": [
+          [
+           20,
+           30
+          ],
+          [
+           20,
+           30
+          ]
+         ]
+        },
+        {
+         "op": "totals",
+         "id": "p"
+        }
+       ]
+      },
+      "100 times, sorted by A and by B."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "If A and B can never happen together, are they independent?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Independent?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "If A happens, what do you know about B?",
+      "reply": {
+       "yes": [
+        "They affect each other.",
+        "If A happens, B can't. So one changes the other: not independent."
+       ],
+       "no": "Right! One rules out the other."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Out of 100, A happens 50 times: 0.5. B happens 40 times: 0.4.",
+       "do": [
+        {
+         "op": "color",
+         "id": "p",
+         "r": 0,
+         "style": "sun",
+         "when": 0.3
+        },
+        {
+         "op": "color",
+         "id": "p",
+         "r": 0,
+         "style": "none",
+         "when": 0.6
+        },
+        {
+         "op": "color",
+         "id": "p",
+         "c": 0,
+         "style": "sun",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Both happen 20 times: 0.2.",
+       "do": [
+        {
+         "op": "color",
+         "id": "p",
+         "c": 0,
+         "style": "none",
+         "when": 0.2
+        },
+        {
+         "op": "color",
+         "id": "p",
+         "r": 0,
+         "c": 0,
+         "style": "sun",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "0.5 times 0.4 is 0.2. It matches, so they're independent.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "0.5 × 0.4 = 0.2",
+          "matches: independent"
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "twoway",
+       "at": "full",
+       "rows": [
+        "A",
+        "not A"
+       ],
+       "cols": [
+        "B",
+        "not B"
+       ],
+       "counts": [
+        [
+         0,
+         50
+        ],
+        [
+         40,
+         10
+        ]
+       ]
+      },
+      {
+       "op": "totals",
+       "id": "y"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Here A and B never happen together. Are they independent?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Independent?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Compare 0.5 × 0.4 with 0.",
+      "not_yet": "Not quite yet. 0.5 × 0.4 = 0.2, but they happen together 0 times. Not independent.",
+      "then": [
+       {
+        "op": "color",
+        "id": "y",
+        "r": 0,
+        "c": 0,
+        "style": "sun"
+       }
+      ],
+      "after": "No!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A and B are independent when P(A) × P(B) = P(A and B). If they can never happen together, P(A and B) is 0, so they are not independent!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "twoway",
+       "at": "full",
+       "rows": [
+        "A",
+        "not A"
+       ],
+       "cols": [
+        "B",
+        "not B"
+       ],
+       "counts": [
+        [
+         20,
+         30
+        ],
+        [
+         20,
+         30
+        ]
+       ]
+      },
+      {
+       "op": "totals",
+       "id": "f"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Are A and B independent?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Independent?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "yes, 0.5 × 0.4 = 0.2",
+        "hear": "yes, 0.5 × 0.4 = 0.2"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "ok",
+      "hint": "Multiply P(A) by P(B).",
+      "not_yet": "Not quite yet. 0.5 × 0.4 = 0.2, which matches P(A and B). Independent.",
+      "then": [
+       {
+        "op": "color",
+        "id": "f",
+        "r": 0,
+        "c": 0,
+        "style": "sun"
+       }
+      ],
+      "after": [
+       {
+        "t": "Multiply and compare!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Yes. Multiply and compare."
+    }
+   ]
+  }
+ ]
+}

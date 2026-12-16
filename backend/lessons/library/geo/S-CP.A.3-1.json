@@ -1,0 +1,395 @@
+{
+ "id": "geo-cp3-1",
+ "tag": "PROBABILITY · GIVEN",
+ "title": "Given B: look only inside B",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "S-CP.A.3-1",
+  "name": "Interpret P(A given B) as P(A and B)/P(B)",
+  "slip": "Gives P(A and B) instead"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Given B",
+  "problem": "P(A and B) = 0.2 and P(B) = 0.5. Find P(A given B).",
+  "kid_answer": "",
+  "answer": "0.4",
+  "open": true
+ },
+ "facts": [
+  "0.2 ÷ 0.5 = 0.4",
+  "20 ÷ 50 = 0.4",
+  "20 + 30 = 50",
+  "50 + 50 = 100",
+  "0.12 ÷ 0.3 = 0.4",
+  "0.2 × 0.5 = 0.1"
+ ],
+ "trick": "\"Given B\" shrinks the world to just B. Divide the part where both happen by all of B: P(A and B) ÷ P(B).",
+ "end": "Given B: look only inside B!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a table of 100 tries.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "twoway",
+         "at": "full",
+         "rows": [
+          "A",
+          "not A"
+         ],
+         "cols": [
+          "B",
+          "not B"
+         ],
+         "counts": [
+          [
+           20,
+           10
+          ],
+          [
+           30,
+           40
+          ]
+         ]
+        },
+        {
+         "op": "totals",
+         "id": "p"
+        }
+       ]
+      },
+      "100 times, sorted by A and by B."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is P(A given B) just P(A and B)?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The same?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Given B means we only look inside B.",
+      "reply": {
+       "yes": [
+        "We divide by B.",
+        "Given B shrinks the world to B. Divide by P(B)."
+       ],
+       "no": "Right! We divide by B."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Given B means we only look inside B: 50 out of 100.",
+       "do": [
+        {
+         "op": "color",
+         "id": "p",
+         "c": 0,
+         "style": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Inside B, A happens 20 times.",
+       "do": [
+        {
+         "op": "color",
+         "id": "p",
+         "c": 0,
+         "style": "none",
+         "when": 0.2
+        },
+        {
+         "op": "color",
+         "id": "p",
+         "r": 0,
+         "c": 0,
+         "style": "sun",
+         "when": 0.4
+        }
+       ]
+      },
+      {
+       "t": "20 out of 50 is 0.4. That's P(A and B) ÷ P(B): 0.2 ÷ 0.5.",
+       "do": [
+        {
+         "op": "share",
+         "id": "p",
+         "of": "col",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "P(A and B) = 0.12",
+        "P(B) = 0.3"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! P(A and B) is 0.12 and P(B) is 0.3. Find P(A given B)."
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "P(A given B)",
+      "right": 0.4,
+      "proof": "0.12 ÷ 0.3 = 0.4",
+      "tiles": [
+       0.4,
+       0.12,
+       0.036
+      ],
+      "slip": 0.12,
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "0.12 ÷ 0.3 = 0.4"
+       }
+      ],
+      "hint": "Divide by P(B).",
+      "not_yet": "Not quite yet. 0.12 is P(A and B). Divide by P(B): 0.12 ÷ 0.3 = 0.4.",
+      "after": "0.4!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "\"Given B\" shrinks the world to just B. Divide the part where both happen by all of B: P(A and B) ÷ P(B)!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "twoway",
+       "at": "full",
+       "rows": [
+        "A",
+        "not A"
+       ],
+       "cols": [
+        "B",
+        "not B"
+       ],
+       "counts": [
+        [
+         20,
+         10
+        ],
+        [
+         30,
+         40
+        ]
+       ]
+      },
+      {
+       "op": "totals",
+       "id": "f"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is P(A given B)?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "P(A given B)",
+      "right": 0.4,
+      "proof": "0.2 ÷ 0.5 = 0.4",
+      "tiles": [
+       0.4,
+       0.2,
+       0.1
+      ],
+      "slip": 0.2,
+      "then": [
+       {
+        "op": "color",
+        "id": "f",
+        "r": 0,
+        "c": 0,
+        "style": "sun"
+       },
+       {
+        "op": "share",
+        "id": "f",
+        "of": "col"
+       }
+      ],
+      "hint": "Divide by P(B).",
+      "not_yet": "Not quite yet. 0.2 is P(A and B). Divide by P(B): 0.2 ÷ 0.5 = 0.4.",
+      "after": [
+       {
+        "t": "Given B: look only inside B!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "0.4. Look only inside B."
+    }
+   ]
+  }
+ ]
+}
