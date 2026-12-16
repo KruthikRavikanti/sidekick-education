@@ -1,0 +1,359 @@
+{
+ "id": "w910-1-1",
+ "tag": "ARGUMENT · PRECISE CLAIMS",
+ "title": "Say exactly what and why",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.9-10.1-1",
+  "name": "Introduce precise claims, distinguish from counterclaims, create organization",
+  "slip": "Writes a vague claim"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Sharpen the claim",
+  "problem": "Write an introduction with a precise claim about community service, set apart from a counterclaim. Is \"social media is bad\" precise?",
+  "kid_answer": "",
+  "answer": "Schools should require 20 hours of community service, because it builds real-world skills; some say students are too busy; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A precise claim says exactly what should happen and why. Then name the other side, so readers see you know it.",
+ "end": "Say exactly what and why!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a claim.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "revise",
+         "at": "full",
+         "before": "Community service is good.",
+         "after": "Schools should require 20 hours of community service to graduate."
+        }
+       ]
+      },
+      "A first try at a claim."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is community service is good a precise claim?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Precise?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Good how? What should happen?",
+      "reply": {
+       "yes": [
+        "It's too vague.",
+        "Good how, and for whom? A precise claim says exactly what should happen."
+       ],
+       "no": "Right! Let's sharpen it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "Community service is good doesn't say what should happen.",
+      {
+       "t": "Sharper: schools should require 20 hours of service to graduate.",
+       "do": [
+        {
+         "op": "show",
+         "id": "p",
+         "what": "after",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Add the why, then name the other side: some say students are too busy.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "argument",
+         "at": "full",
+         "claim": "Schools should require 20 hours of community service to graduate.",
+         "reasons": [
+          {
+           "t": "It builds real-world skills",
+           "ev": [
+            "Volunteers practice teamwork and planning"
+           ]
+          }
+         ]
+        },
+        {
+         "op": "counter",
+         "id": "w",
+         "t": "Some say students are already too busy.",
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "revise",
+       "at": "full",
+       "before": "Social media is bad.",
+       "after": "Social media is bad."
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Is social media is bad a precise claim?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Precise?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no, it's vague",
+        "hear": "no, it's vague"
+       },
+       {
+        "id": "no",
+        "t": "yes, it's clear",
+        "hear": "yes, it's clear"
+       }
+      ],
+      "right": "ok",
+      "hint": "Bad how, and what should happen?",
+      "not_yet": "Not quite yet. Bad how, and for whom? It doesn't say what should change or why.",
+      "then": [],
+      "after": "No! It's vague."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A precise claim says exactly what should happen and why. Then name the other side, so readers see you know it!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "community service is good",
+        "or",
+        "require 20 hours to graduate?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which claim is more precise?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "More precise",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "require 20 hours",
+        "hear": "require 20 hours"
+       },
+       {
+        "id": "no",
+        "t": "service is good",
+        "hear": "service is good"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one says exactly what should happen?",
+      "not_yet": "Not quite yet. Service is good is vague. Require 20 hours says exactly what should happen.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "revise",
+        "at": "full",
+        "before": "Community service is good.",
+        "after": "Schools should require 20 hours of community service to graduate."
+       },
+       {
+        "op": "show",
+        "id": "f2",
+        "what": "marks"
+       }
+      ],
+      "after": [
+       {
+        "t": "Say exactly what and why!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Require 20 hours. Say exactly what and why."
+    }
+   ]
+  }
+ ]
+}

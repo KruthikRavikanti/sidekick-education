@@ -1,0 +1,335 @@
+{
+ "id": "w910-1-5",
+ "tag": "ARGUMENT · CONCLUSIONS",
+ "title": "End one step further",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.9-10.1-5",
+  "name": "Provide a conclusion that supports the argument",
+  "slip": "Just repeats the introduction"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Land the argument",
+  "problem": "Write a conclusion that supports the argument for required community service. Is repeating the introduction a conclusion?",
+  "kid_answer": "",
+  "answer": "Such as \"Require 20 hours, and every graduate leaves ready to help their town\"; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A strong conclusion sums up the claim and pushes one step further. Say why it matters, or what readers should do.",
+ "end": "End one step further!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two endings.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "endings",
+         "at": "full",
+         "kinds": [
+          "restate",
+          "final thought",
+          "call to action"
+         ],
+         "cards": [
+          "Require 20 hours, and every graduate leaves ready to help.",
+          "Community service is good, as I said."
+         ]
+        }
+       ]
+      },
+      "Two possible last lines."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is copying your first sentence a strong ending?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Copy the intro?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What has the reader learned since then?",
+      "reply": {
+       "yes": [
+        "It feels flat.",
+        "The reader has seen your evidence. Go one step further."
+       ],
+       "no": "Right! Go one step further."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Community service is good, as I said, only repeats.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "p",
+         "card": "Community service is good, as I said.",
+         "bin": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Require 20 hours, and every graduate leaves ready to help: that calls readers to act.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "p",
+         "card": "Require 20 hours, and every graduate leaves ready to help.",
+         "bin": 2,
+         "when": 0.5
+        }
+       ]
+      },
+      "It sums up the claim, and it shows what we gain."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Is repeating the introduction a conclusion?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A conclusion?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no, go further",
+        "hear": "no, go further"
+       },
+       {
+        "id": "no",
+        "t": "yes, it's fine",
+        "hear": "yes, it's fine"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does it add anything new?",
+      "not_yet": "Not quite yet. Repeating the intro adds nothing new. A conclusion should push one step further.",
+      "then": [
+       {
+        "op": "color",
+        "id": "p",
+        "bin": 2,
+        "style": "sun"
+       }
+      ],
+      "after": "No! Go further."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A strong conclusion sums up the claim and pushes one step further. Say why it matters, or what readers should do!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "endings",
+       "at": "full",
+       "kinds": [
+        "restate",
+        "final thought",
+        "call to action"
+       ],
+       "cards": [
+        "Require 20 hours, and every graduate leaves ready to help.",
+        "Community service is good, as I said."
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which ending is stronger?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Stronger ending",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "every graduate helps",
+        "hear": "every graduate helps"
+       },
+       {
+        "id": "no",
+        "t": "as I said, it's good",
+        "hear": "as I said, it's good"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one pushes past the introduction?",
+      "not_yet": "Not quite yet. As I said only repeats. Every graduate leaves ready to help shows why it matters.",
+      "then": [
+       {
+        "op": "drop",
+        "id": "f",
+        "card": "Require 20 hours, and every graduate leaves ready to help.",
+        "bin": 2
+       }
+      ],
+      "after": [
+       {
+        "t": "End one step further!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "The one that goes one step further."
+    }
+   ]
+  }
+ ]
+}

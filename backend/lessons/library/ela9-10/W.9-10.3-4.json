@@ -1,0 +1,324 @@
+{
+ "id": "w910-3-4",
+ "tag": "NARRATIVE · REFLECTIVE ENDINGS",
+ "title": "End with what it meant",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.9-10.3-4",
+  "name": "Provide a conclusion that reflects on the narrative",
+  "slip": "Ends abruptly"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Wrap it up",
+  "problem": "Write a conclusion for the bakery story that reflects on the experience. Does it show what was learned?",
+  "kid_answer": "",
+  "answer": "Such as \"Now the smell of bread reminds me: one burned tray isn't the end\"; yes",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A reflective ending looks back. Say what changed in you, or what you understand now.",
+ "end": "End with what it meant!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two endings.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "endings",
+         "at": "full",
+         "kinds": [
+          "lesson",
+          "feeling",
+          "circle back"
+         ],
+         "cards": [
+          "Now the smell of bread reminds me: one burned tray isn't the end.",
+          "And then I went home."
+         ]
+        }
+       ]
+      },
+      "Two possible last lines."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is and then I went home a strong ending?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Strong?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Does it say what the day meant?",
+      "reply": {
+       "yes": [
+        "It's abrupt.",
+        "It just stops. The reader wants to know what it meant."
+       ],
+       "no": "Right! It just stops."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "And then I went home just stops.",
+      {
+       "t": "Better: now the smell of bread reminds me, one burned tray isn't the end.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "p",
+         "card": "Now the smell of bread reminds me: one burned tray isn't the end.",
+         "bin": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      "It looks back, circles to the bread, and shares the lesson."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Does that ending show what was learned?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Shows learning?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "yes, mistakes pass",
+        "hear": "yes, mistakes pass"
+       },
+       {
+        "id": "no",
+        "t": "no, just events",
+        "hear": "no, just events"
+       }
+      ],
+      "right": "ok",
+      "hint": "What does one burned tray isn't the end tell us?",
+      "not_yet": "Not quite yet. It shows the lesson: a mistake doesn't have to be the end.",
+      "then": [
+       {
+        "op": "color",
+        "id": "p",
+        "bin": 0,
+        "style": "sun"
+       }
+      ],
+      "after": "Yes! It shares the lesson."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A reflective ending looks back. Say what changed in you, or what you understand now!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "endings",
+       "at": "full",
+       "kinds": [
+        "lesson",
+        "feeling",
+        "circle back"
+       ],
+       "cards": [
+        "Now the smell of bread reminds me: one burned tray isn't the end.",
+        "And then I went home."
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which ending reflects?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Reflective ending",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "bread reminds me",
+        "hear": "bread reminds me"
+       },
+       {
+        "id": "no",
+        "t": "then I went home",
+        "hear": "then I went home"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one looks back on what it meant?",
+      "not_yet": "Not quite yet. Then I went home only ends the events. The bread line reflects on them.",
+      "then": [
+       {
+        "op": "drop",
+        "id": "f",
+        "card": "Now the smell of bread reminds me: one burned tray isn't the end.",
+        "bin": 0
+       }
+      ],
+      "after": [
+       {
+        "t": "End with what it meant!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "The smell of bread reminds me. End with what it meant."
+    }
+   ]
+  }
+ ]
+}

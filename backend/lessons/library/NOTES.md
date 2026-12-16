@@ -773,3 +773,13 @@
 - The two-mediums lesson pairs a short original poem with Hokusai's "The Great Wave", described in words (it is a woodblock print, so the box says Print).
 - The Ovid and Shakespeare lesson names the shared shape (two lovers kept apart, a tragic misunderstanding) and the changes (Babylon to Verona, wall crack to balcony, forbidding parents to a feud) without describing the deaths.
 - Avoid round-number dates unless they are backed: "about 1,600 years apart" was refused; "centuries apart" is enough.
+
+## Grades 9-10 writing (W.9-10.1-1 to W.9-10.9-1); grades 9-10 complete
+
+- Topics, so grades don't repeat: argument is required community service (20 hours to graduate); informative is how volcanoes form; narrative is a first day at Rosa's Bakery; research is teen sleep (8 to 10 hours needed, a made-up school survey for the "actual" number).
+- `write` refuses a line that doesn't fit the board ("split it into shorter lines"). Keep each board line under about 40 letters.
+- `argument` with `counter` and `rebut` shows "admit the point, then answer" in one picture.
+- `revise` with `show` "marks" and `count` is the clearest revision picture; `revisemoves` then names the moves.
+- `sharedoc` with `comment`, `add`, `reply` and `resolve` covers feedback and source links.
+- `paraphrase` with `compare` and `count` checks that a paraphrase is in new words, and the lesson still cites it.
+- A card like "That idea is totally dumb" breaks the banned-word rule even as an example of what not to write; use "ridiculous".

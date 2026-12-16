@@ -1,0 +1,359 @@
+{
+ "id": "w910-9-1",
+ "tag": "WRITING · ANALYSIS PARAGRAPHS",
+ "title": "Claim, evidence, reasoning",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.9-10.9-1",
+  "name": "Draw evidence from texts to support analysis, reflection, research",
+  "slip": "Makes claims without support"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Prove the point",
+  "problem": "Write an analysis paragraph about \"The Recital\" with a claim, two pieces of evidence, and reasoning. Is a claim without evidence supported?",
+  "kid_answer": "",
+  "answer": "Lena's courage comes from love; \"her hands shook\" and \"she remembered her grandmother\"; right after the memory she walks onstage; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "An analysis paragraph needs three parts: a claim, evidence from the text, and reasoning that links them.",
+ "end": "Claim, evidence, reasoning!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a paragraph.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "paragraph",
+         "at": "full",
+         "layers": [
+          "Claim",
+          "Evidence",
+          "Evidence",
+          "Reasoning"
+         ],
+         "cards": [
+          "Lena's courage comes from love.",
+          "\"Backstage, her hands shook.\"",
+          "\"She remembered her grandmother.\"",
+          "Right after the memory, she walks on."
+         ]
+        }
+       ]
+      },
+      "Four sentences for an analysis paragraph."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can a claim stand on its own without evidence?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "On its own?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "How would a reader know it's true?",
+      "reply": {
+       "yes": [
+        "It needs support.",
+        "Without evidence, a claim is just an opinion."
+       ],
+       "no": "Right! It needs support."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Claim: Lena's courage comes from love.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "p",
+         "card": "Lena's courage comes from love.",
+         "bin": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Evidence: her hands shook. Then she remembered her grandmother.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "p",
+         "card": "\"Backstage, her hands shook.\"",
+         "bin": 1,
+         "when": 0.3
+        },
+        {
+         "op": "drop",
+         "id": "p",
+         "card": "\"She remembered her grandmother.\"",
+         "bin": 2,
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Reasoning: right after the memory, she walks on. Love turned fear into courage.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "p",
+         "card": "Right after the memory, she walks on.",
+         "bin": 3,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Is a claim without evidence supported?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Supported?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no, add evidence",
+        "hear": "no, add evidence"
+       },
+       {
+        "id": "no",
+        "t": "yes, if it's true",
+        "hear": "yes, if it's true"
+       }
+      ],
+      "right": "ok",
+      "hint": "How would a reader check it?",
+      "not_yet": "Not quite yet. A reader needs evidence to believe it. Without evidence, a claim is unsupported.",
+      "then": [
+       {
+        "op": "color",
+        "id": "p",
+        "bin": 1,
+        "style": "ring"
+       }
+      ],
+      "after": "No! Add evidence."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "An analysis paragraph needs three parts: a claim, evidence from the text, and reasoning that links them!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "paragraph",
+       "at": "full",
+       "layers": [
+        "Claim",
+        "Evidence",
+        "Evidence",
+        "Reasoning"
+       ],
+       "cards": [
+        "Lena's courage comes from love.",
+        "\"Backstage, her hands shook.\"",
+        "\"She remembered her grandmother.\"",
+        "Right after the memory, she walks on."
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which sentence is the reasoning?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The reasoning",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "walks on after the memory",
+        "hear": "walks on after the memory"
+       },
+       {
+        "id": "no",
+        "t": "her hands shook",
+        "hear": "her hands shook"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which sentence links the evidence to the claim?",
+      "not_yet": "Not quite yet. Her hands shook is evidence. The reasoning links it: right after the memory, she walks on.",
+      "then": [
+       {
+        "op": "drop",
+        "id": "f",
+        "card": "Right after the memory, she walks on.",
+        "bin": 3
+       }
+      ],
+      "after": [
+       {
+        "t": "Claim, evidence, reasoning!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Right after the memory, she walks on."
+    }
+   ]
+  }
+ ]
+}

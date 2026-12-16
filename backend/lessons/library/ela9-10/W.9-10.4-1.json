@@ -1,0 +1,370 @@
+{
+ "id": "w910-4-1",
+ "tag": "WRITING · AUDIENCE",
+ "title": "Fit the writing to the reader",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.9-10.4-1",
+  "name": "Produce writing suited to task, purpose, audience",
+  "slip": "Writes the same way for every reader"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Who is it for?",
+  "problem": "A college essay and a lab report: same style? Rewrite a sentence about magma for a fifth grader.",
+  "kid_answer": "",
+  "answer": "No; such as \"Thick magma traps gas and explodes, but runny magma flows out\"",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Before you write, ask who will read it and why. That decides your words, your voice and your format.",
+ "end": "Fit the writing to the reader!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two kinds of writing.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "tchart",
+         "at": "full",
+         "boxes": [
+          "College essay",
+          "Lab report"
+         ],
+         "cards": [
+          "my own story",
+          "I and me",
+          "measured results",
+          "no I or me"
+         ]
+        }
+       ]
+      },
+      "Two kinds of writing."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should a college essay and a lab report sound the same?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same style?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Who reads each one, and why?",
+      "reply": {
+       "yes": [
+        "They're very different.",
+        "One tells your story. The other reports what you measured."
+       ],
+       "no": "Right! Different readers, different styles."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "A college essay tells your own story, so I and me fit.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "p",
+         "card": "my own story",
+         "bin": 0,
+         "when": 0.4
+        },
+        {
+         "op": "drop",
+         "id": "p",
+         "card": "I and me",
+         "bin": 0,
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "A lab report gives measured results, usually without I or me.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "p",
+         "card": "measured results",
+         "bin": 1,
+         "when": 0.4
+        },
+        {
+         "op": "drop",
+         "id": "p",
+         "card": "no I or me",
+         "bin": 1,
+         "when": 0.7
+        }
+       ]
+      },
+      "Same writer, two readers, two styles."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "twotexts",
+       "at": "full",
+       "left": {
+        "title": "A",
+        "text": "Magma viscosity determines the eruption type."
+       },
+       "right": {
+        "title": "B",
+        "text": "Thick magma traps gas and explodes. Runny magma flows out."
+       },
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which version fits a fifth grader?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "For a fifth grader",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "B",
+        "hear": "B"
+       },
+       {
+        "id": "no",
+        "t": "A",
+        "hear": "A"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one uses everyday words?",
+      "not_yet": "Not quite yet. Viscosity is a hard word for a fifth grader. B explains it with thick and runny.",
+      "then": [],
+      "after": "B!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Before you write, ask who will read it and why. That decides your words, your voice and your format!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "tchart",
+       "at": "full",
+       "boxes": [
+        "College essay",
+        "Lab report"
+       ],
+       "cards": [
+        "my own story",
+        "I and me",
+        "measured results",
+        "no I or me"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Should a college essay and a lab report sound the same?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same style?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no, it depends",
+        "hear": "no, it depends"
+       },
+       {
+        "id": "no",
+        "t": "yes, always",
+        "hear": "yes, always"
+       }
+      ],
+      "right": "ok",
+      "hint": "Who reads each one?",
+      "not_yet": "Not quite yet. A college essay is personal; a lab report reports results. The reader decides the style.",
+      "then": [
+       {
+        "op": "drop",
+        "id": "f",
+        "card": "my own story",
+        "bin": 0
+       },
+       {
+        "op": "drop",
+        "id": "f",
+        "card": "measured results",
+        "bin": 1
+       }
+      ],
+      "after": [
+       {
+        "t": "Fit the writing to the reader!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "No. Fit the writing to the reader."
+    }
+   ]
+  }
+ ]
+}

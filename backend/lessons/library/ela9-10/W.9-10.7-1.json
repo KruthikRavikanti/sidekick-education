@@ -1,0 +1,366 @@
+{
+ "id": "w910-7-1",
+ "tag": "RESEARCH · SYNTHESIS",
+ "title": "Weave the sources together",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.9-10.7-1",
+  "name": "Conduct research to answer a question or solve a problem, synthesizing multiple sources",
+  "slip": "Leans on one source"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Do teens sleep enough?",
+  "problem": "Research whether teens get enough sleep and synthesize three sources into one paragraph. Is summarizing each source in turn synthesis?",
+  "kid_answer": "",
+  "answer": "Teens need 8 to 10 hours (A), yet most sleep 7 or less (B), which can hurt memory (C); no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Synthesis connects sources to answer one question. Show how each source adds to the others, in one flowing idea.",
+ "end": "Weave the sources together!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are three sources.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "evidence",
+         "at": "full",
+         "question": "Question: Do teens get enough sleep?",
+         "sentences": [
+          "Source A, a health agency: teens need 8 to 10 hours of sleep.",
+          "Source B, a school survey: most students sleep 7 hours or less.",
+          "Source C, a sleep scientist: tired students remember less."
+         ],
+         "big": false
+        }
+       ]
+      },
+      "Three sources about teen sleep."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is one source enough to answer the question well?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "One source?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Does Source A alone say how much teens actually sleep?",
+      "reply": {
+       "yes": [
+        "Not here.",
+        "Source A says what teens need, but not what they get."
+       ],
+       "no": "Right! Use them together."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Source A: how much sleep teens need.",
+       "do": [
+        {
+         "op": "light",
+         "id": "p",
+         "i": 0,
+         "style": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Source B: how much they actually get. Less than they need.",
+       "do": [
+        {
+         "op": "light",
+         "id": "p",
+         "i": 1,
+         "style": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Source C: why that matters. Tired students remember less.",
+       "do": [
+        {
+         "op": "light",
+         "id": "p",
+         "i": 2,
+         "style": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Woven together: teens need 8 to 10 hours, yet most get 7 or less, which can hurt memory.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Teens need 8 to 10 hours (A),",
+          "yet most sleep 7 or less (B),",
+          "which can hurt memory (C)."
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Is summarizing each source in turn synthesis?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Synthesis?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no, connect them",
+        "hear": "no, connect them"
+       },
+       {
+        "id": "no",
+        "t": "yes, that's it",
+        "hear": "yes, that's it"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does a list of summaries show how they connect?",
+      "not_yet": "Not quite yet. Summaries one by one stay separate. Synthesis connects them into one idea.",
+      "then": [],
+      "after": "No! Connect them."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Synthesis connects sources to answer one question. Show how each source adds to the others, in one flowing idea!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "evidence",
+       "at": "full",
+       "question": "Question: Do teens get enough sleep?",
+       "sentences": [
+        "Source A, a health agency: teens need 8 to 10 hours of sleep.",
+        "Source B, a school survey: most students sleep 7 hours or less.",
+        "Source C, a sleep scientist: tired students remember less."
+       ],
+       "big": false
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which one synthesizes the sources?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Synthesis",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "need more, get less",
+        "hear": "need more, get less"
+       },
+       {
+        "id": "no",
+        "t": "A says, B says",
+        "hear": "A says, B says"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one links the sources together?",
+      "not_yet": "Not quite yet. A says, then B says keeps them apart. Need more but get less connects them.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "Teens need 8 to 10 hours (A),",
+         "yet most sleep 7 or less (B),",
+         "which can hurt memory (C)."
+        ],
+        "size": "big"
+       }
+      ],
+      "after": [
+       {
+        "t": "Weave the sources together!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Teens need more sleep than they get. Weave them together."
+    }
+   ]
+  }
+ ]
+}

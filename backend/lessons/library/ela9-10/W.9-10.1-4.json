@@ -1,0 +1,347 @@
+{
+ "id": "w910-1-4",
+ "tag": "ARGUMENT · OBJECTIVE TONE",
+ "title": "Argue with ideas, not insults",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.9-10.1-4",
+  "name": "Establish a formal style and objective tone",
+  "slip": "Uses an emotional, insulting tone"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Cool it down",
+  "problem": "Make objective: \"Anyone who disagrees is clueless.\" Is name-calling objective?",
+  "kid_answer": "",
+  "answer": "Some disagree, but the evidence suggests otherwise; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "An objective tone attacks ideas, not people. Use calm words and let the evidence do the work.",
+ "end": "Argue with ideas, not insults!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "revise",
+         "at": "full",
+         "before": "Anyone who disagrees is clueless.",
+         "after": "Some disagree, but the evidence suggests otherwise."
+        }
+       ]
+      },
+      "A heated sentence."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does calling people clueless make an argument stronger?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Stronger?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Would it change a reader's mind?",
+      "reply": {
+       "yes": [
+        "It does the opposite.",
+        "Insults push readers away. Calm evidence wins them over."
+       ],
+       "no": "Right! It pushes readers away."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "Clueless attacks people, not their ideas.",
+      {
+       "t": "Calmer: some disagree, but the evidence suggests otherwise.",
+       "do": [
+        {
+         "op": "show",
+         "id": "p",
+         "what": "marks",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Formal and objective sounds like this.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "register",
+         "at": "full",
+         "cards": [
+          "Some disagree, but the evidence differs.",
+          "That idea is ridiculous."
+         ]
+        },
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "Some disagree, but the evidence differs.",
+         "bin": 0,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Is name-calling objective?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Objective?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no, it attacks people",
+        "hear": "no, it attacks people"
+       },
+       {
+        "id": "no",
+        "t": "yes, it's honest",
+        "hear": "yes, it's honest"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does it judge the idea or the person?",
+      "not_yet": "Not quite yet. Name-calling attacks people and shows feelings, not evidence. It isn't objective.",
+      "then": [
+       {
+        "op": "drop",
+        "id": "w",
+        "card": "That idea is ridiculous.",
+        "bin": 1
+       }
+      ],
+      "after": "No! It attacks people."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "An objective tone attacks ideas, not people. Use calm words and let the evidence do the work!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Anyone who disagrees is clueless."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How do you make it objective?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Objective version",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "some disagree, but",
+        "hear": "some disagree, but"
+       },
+       {
+        "id": "no",
+        "t": "they're clueless",
+        "hear": "they're clueless"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one sticks to evidence?",
+      "not_yet": "Not quite yet. Clueless is an insult. Some disagree, but the evidence suggests otherwise stays objective.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "revise",
+        "at": "full",
+        "before": "Anyone who disagrees is clueless.",
+        "after": "Some disagree, but the evidence suggests otherwise."
+       },
+       {
+        "op": "show",
+        "id": "f2",
+        "what": "marks"
+       }
+      ],
+      "after": [
+       {
+        "t": "Argue with ideas, not insults!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Some disagree, but the evidence suggests otherwise."
+    }
+   ]
+  }
+ ]
+}

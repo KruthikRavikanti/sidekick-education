@@ -1,0 +1,353 @@
+{
+ "id": "w910-3-2",
+ "tag": "NARRATIVE · TECHNIQUES",
+ "title": "Show the moment, then think about it",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.9-10.3-2",
+  "name": "Use narrative techniques (dialogue, pacing, description, reflection, multiple plot lines)",
+  "slip": "Summarizes events instead of developing them"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Bring it to life",
+  "problem": "Use dialogue, pacing, description and reflection to develop the moment the tray burned. Add a sentence of reflection.",
+  "kid_answer": "",
+  "answer": "Such as wiping hands on the apron, \"Is it supposed to smell like that?\", smoke stinging the eyes; \"Now I know mistakes can teach me\"",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Slow down the big moment with action, dialogue and senses. Then add reflection: what it meant to you.",
+ "end": "Show the moment, then think about it!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "showtell",
+         "at": "full",
+         "big": true,
+         "telling": "I was nervous.",
+         "does": "?",
+         "says": "?",
+         "senses": "?"
+        }
+       ]
+      },
+      "A sentence that only tells."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does I was nervous let the reader feel the moment?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Feel it?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What did you do, say and sense?",
+      "reply": {
+       "yes": [
+        "It only tells.",
+        "Show it: what you did, said and noticed."
+       ],
+       "no": "Right! Let's show it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Action: I wiped my hands on my apron twice.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "p",
+         "slot": "does",
+         "value": "wiped my hands twice",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Dialogue: is it supposed to smell like that?",
+       "do": [
+        {
+         "op": "fill",
+         "id": "p",
+         "slot": "says",
+         "value": "\"Is it supposed to smell like that?\"",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Senses: smoke stung my eyes.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "p",
+         "slot": "senses",
+         "value": "smoke stung my eyes",
+         "when": 0.5
+        }
+       ]
+      },
+      "Each detail slows the moment down, so the reader lives it."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Add one sentence of reflection:"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which sentence reflects on what happened?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Reflection",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "mistakes can teach",
+        "hear": "mistakes can teach"
+       },
+       {
+        "id": "no",
+        "t": "then I went home",
+        "hear": "then I went home"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one says what it meant?",
+      "not_yet": "Not quite yet. Then I went home only tells what happened next. Reflection says what it meant.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "Now I know mistakes can teach me."
+       }
+      ],
+      "after": "Mistakes can teach!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Slow down the big moment with action, dialogue and senses. Then add reflection: what it meant to you!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "showtell",
+       "at": "full",
+       "big": true,
+       "telling": "I was nervous.",
+       "does": "?",
+       "says": "?",
+       "senses": "?"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which one shows the nerves?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Shows nervous",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "wiped my hands twice",
+        "hear": "wiped my hands twice"
+       },
+       {
+        "id": "no",
+        "t": "I was nervous",
+        "hear": "I was nervous"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one shows instead of tells?",
+      "not_yet": "Not quite yet. I was nervous only tells. Wiping your hands twice shows it.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "does",
+        "value": "wiped my hands twice"
+       }
+      ],
+      "after": [
+       {
+        "t": "Show the moment, then think about it!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Wiping my hands twice. Show the moment."
+    }
+   ]
+  }
+ ]
+}

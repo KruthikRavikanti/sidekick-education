@@ -1,0 +1,361 @@
+{
+ "id": "w910-2-1",
+ "tag": "INFORMATIVE · INTRODUCE AND ORGANIZE",
+ "title": "Map it before you write it",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.9-10.2-1",
+  "name": "Introduce a topic and organize complex ideas",
+  "slip": "Writes ideas in a jumble"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "How volcanoes form",
+  "problem": "Introduce the topic of how volcanoes form and organize the ideas with clear connections. Would headings help?",
+  "kid_answer": "",
+  "answer": "A hook, a main idea and three points in order: how magma forms, how it rises, what an eruption does; yes, for a longer report with clear sections",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Open with a hook and a clear main idea. Then give each big point its own section, in an order that builds.",
+ "end": "Map it before you write it!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an essay map.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "essay",
+         "at": "full",
+         "hook": "?",
+         "thesis": "?",
+         "points": [
+          "?",
+          "?",
+          "?"
+         ],
+         "close": "?"
+        }
+       ]
+      },
+      "An empty essay map."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should the points go in any order you like?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Any order?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Can magma erupt before it forms?",
+      "reply": {
+       "yes": [
+        "Order matters here.",
+        "Magma has to form and rise before it erupts. Follow that order."
+       ],
+       "no": "Right! Follow the process."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Hook: what makes a mountain explode?",
+       "do": [
+        {
+         "op": "fill",
+         "id": "p",
+         "slot": "hook",
+         "value": "What makes a mountain explode?",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Main idea: volcanoes form where melted rock rises through Earth's crust.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "p",
+         "slot": "thesis",
+         "value": "Volcanoes form where melted rock rises through Earth's crust.",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Three points in order: how magma forms, how it rises, what an eruption does.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "p",
+         "slot": "p0",
+         "value": "how magma forms",
+         "when": 0.3
+        },
+        {
+         "op": "fill",
+         "id": "p",
+         "slot": "p1",
+         "value": "how it rises",
+         "when": 0.5
+        },
+        {
+         "op": "fill",
+         "id": "p",
+         "slot": "p2",
+         "value": "what an eruption does",
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Each point ties back to the main idea.",
+       "do": [
+        {
+         "op": "link",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Would headings help a long report on volcanoes?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Headings?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "yes, clear sections",
+        "hear": "yes, clear sections"
+       },
+       {
+        "id": "no",
+        "t": "no, never",
+        "hear": "no, never"
+       }
+      ],
+      "right": "ok",
+      "hint": "Would a reader like to find each section fast?",
+      "not_yet": "Not quite yet. In a longer report, headings help readers find each part. Each point gets one.",
+      "then": [],
+      "after": "Yes! They mark the sections."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Open with a hook and a clear main idea. Then give each big point its own section, in an order that builds!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "essay",
+       "at": "full",
+       "hook": "What makes a mountain explode?",
+       "thesis": "Volcanoes form where melted rock rises through Earth's crust.",
+       "points": [
+        "?",
+        "?",
+        "?"
+       ],
+       "close": "?"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which point comes first?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "First point",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "how magma forms",
+        "hear": "how magma forms"
+       },
+       {
+        "id": "no",
+        "t": "what an eruption does",
+        "hear": "what an eruption does"
+       }
+      ],
+      "right": "ok",
+      "hint": "What has to happen first?",
+      "not_yet": "Not quite yet. An eruption comes last. First, magma has to form.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "p0",
+        "value": "how magma forms"
+       }
+      ],
+      "after": [
+       {
+        "t": "Map it before you write it!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "How magma forms. Map it before you write it."
+    }
+   ]
+  }
+ ]
+}

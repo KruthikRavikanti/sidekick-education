@@ -1,0 +1,355 @@
+{
+ "id": "w910-5-1",
+ "tag": "WRITING · REVISING",
+ "title": "Revise the ideas, not just the typos",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.9-10.5-1",
+  "name": "Develop writing through planning, revising, editing, rewriting, focused on purpose and audience",
+  "slip": "Only fixes small errors"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Make it count",
+  "problem": "Revise a draft sentence for what matters most to its purpose and audience: \"Community service is something that is good for students in a lot of different ways.\" Is fixing typos revision?",
+  "kid_answer": "",
+  "answer": "Such as \"Twenty hours of service teaches students skills no class can\"; no, that's editing",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Revising changes the ideas and words so the writing does its job better. Fixing typos is editing, a later step.",
+ "end": "Revise the ideas, not just the typos!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a draft.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "revise",
+         "at": "full",
+         "before": "Community service is something that is good for students in a lot of different ways.",
+         "after": "Twenty hours of service teaches students skills no class can."
+        }
+       ]
+      },
+      "A wordy draft sentence."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is this draft sentence as strong as it could be?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Strong already?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Is good in a lot of ways specific?",
+      "reply": {
+       "yes": [
+        "It's wordy and vague.",
+        "Good in a lot of ways doesn't tell the reader much."
+       ],
+       "no": "Right! Let's revise it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Cut the extra words: something that is, a lot of different.",
+       "do": [
+        {
+         "op": "show",
+         "id": "p",
+         "what": "marks",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Use a stronger verb: teaches. Add a detail: skills no class can.",
+       "do": [
+        {
+         "op": "count",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Those are revision moves. They change what the sentence says.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "revisemoves",
+         "at": "full",
+         "kinds": [
+          "cut",
+          "stronger verb",
+          "add a detail"
+         ],
+         "cards": [
+          "cut extra words",
+          "stronger verb",
+          "add a detail"
+         ]
+        },
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "cut extra words",
+         "bin": 0,
+         "when": 0.3
+        },
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "stronger verb",
+         "bin": 1,
+         "when": 0.5
+        },
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "add a detail",
+         "bin": 2,
+         "when": 0.7
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Is fixing typos the same as revising?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Revising?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no, that's editing",
+        "hear": "no, that's editing"
+       },
+       {
+        "id": "no",
+        "t": "yes, it's revising",
+        "hear": "yes, it's revising"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does fixing a typo change the ideas?",
+      "not_yet": "Not quite yet. Fixing typos is editing. Revising changes the ideas and words so the writing works better.",
+      "then": [],
+      "after": "No! That's editing."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Revising changes the ideas and words so the writing does its job better. Fixing typos is editing, a later step!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "revise",
+       "at": "full",
+       "before": "Community service is something that is good for students in a lot of different ways.",
+       "after": "Twenty hours of service teaches students skills no class can."
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which version is revised?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Revised version",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "teaches skills no class can",
+        "hear": "teaches skills no class can"
+       },
+       {
+        "id": "no",
+        "t": "good in a lot of ways",
+        "hear": "good in a lot of ways"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one is sharper and more specific?",
+      "not_yet": "Not quite yet. Good in a lot of ways is vague. Teaches skills no class can is sharp and specific.",
+      "then": [
+       {
+        "op": "show",
+        "id": "f",
+        "what": "marks"
+       }
+      ],
+      "after": [
+       {
+        "t": "Revise the ideas, not just the typos!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Teaches students skills no class can."
+    }
+   ]
+  }
+ ]
+}

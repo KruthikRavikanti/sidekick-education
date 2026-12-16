@@ -1,0 +1,360 @@
+{
+ "id": "w910-1-2",
+ "tag": "ARGUMENT · BOTH SIDES FAIRLY",
+ "title": "Be fair, then answer",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.9-10.1-2",
+  "name": "Develop claims and counterclaims fairly with evidence, noting strengths and limits",
+  "slip": "Tells only one side"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Give both sides",
+  "problem": "Develop the claim and the counterclaim about community service fairly, with evidence for each. Does a fair argument note the limits of its own side?",
+  "kid_answer": "",
+  "answer": "Service builds skills, with evidence; some students work after school, which is a fair point, so hours could be flexible; yes",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Give the other side its best evidence. Admit where it has a point, then show why your claim still holds.",
+ "end": "Be fair, then answer!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an argument.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "argument",
+         "at": "full",
+         "claim": "Schools should require 20 hours of community service to graduate.",
+         "reasons": [
+          {
+           "t": "It builds real-world skills",
+           "ev": [
+            "Volunteers practice teamwork and planning"
+           ]
+          },
+          {
+           "t": "It ties students to their town",
+           "ev": [
+            "Service puts teens in local food banks and parks"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "A claim with reasons and evidence."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should a strong argument leave out the other side?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Leave it out?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Readers already know the other side.",
+      "reply": {
+       "yes": [
+        "Readers will notice.",
+        "Skipping the other side makes an argument look weak, not strong."
+       ],
+       "no": "Right! Face it fairly."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "My side has reasons and evidence: skills and ties to the town.",
+       "do": [
+        {
+         "op": "color",
+         "id": "p",
+         "slot": "claim",
+         "style": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "The other side's best point: some students work after school.",
+       "do": [
+        {
+         "op": "counter",
+         "id": "p",
+         "t": "Some students work jobs after school.",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Admit it's fair, then answer: hours could be flexible, like weekends.",
+       "do": [
+        {
+         "op": "rebut",
+         "id": "p",
+         "t": "True, so hours can be flexible, like weekends.",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Does a fair argument note the limits of its own side?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Note limits?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "yes, it's fairer",
+        "hear": "yes, it's fairer"
+       },
+       {
+        "id": "no",
+        "t": "no, hide them",
+        "hear": "no, hide them"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does admitting a limit make you look honest?",
+      "not_yet": "Not quite yet. Noting limits shows you're honest, and it makes readers trust the rest.",
+      "then": [
+       {
+        "op": "color",
+        "id": "p",
+        "slot": "rebut",
+        "style": "sun"
+       }
+      ],
+      "after": "Yes! It's fairer."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Give the other side its best evidence. Admit where it has a point, then show why your claim still holds!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "argument",
+       "at": "full",
+       "claim": "Schools should require 20 hours of community service to graduate.",
+       "reasons": [
+        {
+         "t": "It builds real-world skills",
+         "ev": [
+          "Volunteers practice teamwork and planning"
+         ]
+        },
+        {
+         "t": "It ties students to their town",
+         "ev": [
+          "Service puts teens in local food banks and parks"
+         ]
+        }
+       ]
+      },
+      {
+       "op": "counter",
+       "id": "f",
+       "t": "Some students work jobs after school."
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How do you answer the other side fairly?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Fair answer",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "true, so be flexible",
+        "hear": "true, so be flexible"
+       },
+       {
+        "id": "no",
+        "t": "that's a silly point",
+        "hear": "that's a silly point"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one treats the other side fairly?",
+      "not_yet": "Not quite yet. Calling it silly dismisses it. Admitting it's true and adjusting is fair.",
+      "then": [
+       {
+        "op": "rebut",
+        "id": "f",
+        "t": "True, so hours can be flexible, like weekends."
+       }
+      ],
+      "after": [
+       {
+        "t": "Be fair, then answer!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Admit its point, then answer. Be fair, then answer."
+    }
+   ]
+  }
+ ]
+}

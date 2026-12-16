@@ -1,0 +1,307 @@
+{
+ "id": "w910-2-4",
+ "tag": "INFORMATIVE · WHY IT MATTERS",
+ "title": "End with why it matters",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.9-10.2-4",
+  "name": "Provide a conclusion that articulates significance",
+  "slip": "Only restates the topic"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "So what?",
+  "problem": "Write a conclusion to a report on how volcanoes form that explains why the topic matters. Is restating the same as showing significance?",
+  "kid_answer": "",
+  "answer": "Such as \"Knowing how volcanoes form helps scientists warn towns before an eruption\"; no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A strong informative ending answers so what? Show why the topic matters to people.",
+ "end": "End with why it matters!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a conclusion.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "revise",
+         "at": "full",
+         "before": "In conclusion, volcanoes form from magma.",
+         "after": "Knowing how volcanoes form helps scientists warn towns before an eruption."
+        }
+       ]
+      },
+      "A conclusion that only restates."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does in conclusion, volcanoes form from magma tell why it matters?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Why it matters?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Who would care, and why?",
+      "reply": {
+       "yes": [
+        "It only restates.",
+        "It repeats the topic but doesn't say why anyone should care."
+       ],
+       "no": "Right! It only restates."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "That ending only restates the topic.",
+      {
+       "t": "Better: knowing how volcanoes form helps scientists warn towns before an eruption.",
+       "do": [
+        {
+         "op": "show",
+         "id": "p",
+         "what": "after",
+         "when": 0.5
+        }
+       ]
+      },
+      "Now the reader sees why the topic matters: it keeps people safe."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Is restating the topic the same as showing why it matters?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same thing?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no, show why",
+        "hear": "no, show why"
+       },
+       {
+        "id": "no",
+        "t": "yes, same thing",
+        "hear": "yes, same thing"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does restating tell who should care?",
+      "not_yet": "Not quite yet. Restating repeats the topic. Significance shows why it matters to people.",
+      "then": [
+       {
+        "op": "show",
+        "id": "p",
+        "what": "marks"
+       }
+      ],
+      "after": "No! Show the so what."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A strong informative ending answers so what? Show why the topic matters to people!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "revise",
+       "at": "full",
+       "before": "In conclusion, volcanoes form from magma.",
+       "after": "Knowing how volcanoes form helps scientists warn towns before an eruption."
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which ending shows why it matters?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Shows significance",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "helps warn towns",
+        "hear": "helps warn towns"
+       },
+       {
+        "id": "no",
+        "t": "volcanoes have magma",
+        "hear": "volcanoes have magma"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one says why it matters?",
+      "not_yet": "Not quite yet. Volcanoes have magma is a fact. Helping warn towns shows why it matters.",
+      "then": [
+       {
+        "op": "show",
+        "id": "f",
+        "what": "after"
+       }
+      ],
+      "after": [
+       {
+        "t": "End with why it matters!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Helping scientists warn towns."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,378 @@
+{
+ "id": "w910-2-2",
+ "tag": "INFORMATIVE · DEVELOPING THE TOPIC",
+ "title": "Facts that fit, and enough of them",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.9-10.2-2",
+  "name": "Develop with well-chosen, relevant facts and examples",
+  "slip": "Gives thin or off-topic support"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Fill it with facts",
+  "problem": "Develop a paragraph on how volcanoes form with well-chosen, relevant and sufficient facts. Are there enough facts?",
+  "kid_answer": "",
+  "answer": "Magma is melted rock, most volcanoes form where plates meet, and magma at the surface is lava; a self-check shows it needs at least two or three",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Choose facts that explain your point, not just ones that are true. Then check: is there enough to convince a reader?",
+ "end": "Facts that fit, and enough of them!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a paragraph.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "paragraph",
+         "at": "full",
+         "layers": [
+          "Point",
+          "Fact",
+          "Fact",
+          "Wrap-up"
+         ],
+         "cards": [
+          "Magma is melted rock under the ground.",
+          "Most volcanoes form where Earth's plates meet.",
+          "Magma that reaches the surface is called lava.",
+          "Volcanoes are so cool to look at."
+         ]
+        }
+       ]
+      },
+      "A paragraph waiting for facts."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does volcanoes are so cool to look at explain how they form?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Explains it?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Is it a fact about forming, or an opinion?",
+      "reply": {
+       "yes": [
+        "It's an opinion.",
+        "It doesn't explain anything about how volcanoes form."
+       ],
+       "no": "Right! It's an opinion."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Start with what magma is: melted rock under the ground.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "p",
+         "card": "Magma is melted rock under the ground.",
+         "bin": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Add where volcanoes form: where Earth's plates meet.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "p",
+         "card": "Most volcanoes form where Earth's plates meet.",
+         "bin": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Then what happens at the surface: magma becomes lava.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "p",
+         "card": "Magma that reaches the surface is called lava.",
+         "bin": 2,
+         "when": 0.5
+        }
+       ]
+      },
+      "So cool is an opinion, so it stays out."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "checklist",
+       "at": "full",
+       "items": [
+        "Each fact explains the point",
+        "At least two facts",
+        "No opinions passed off as facts"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! The paragraph has three fitting facts. Are there enough?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Enough facts?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "yes, three that fit",
+        "hear": "yes, three that fit"
+       },
+       {
+        "id": "no",
+        "t": "no, add opinions",
+        "hear": "no, add opinions"
+       }
+      ],
+      "right": "ok",
+      "hint": "Do three relevant facts explain the point?",
+      "not_yet": "Not quite yet. Opinions don't add support. Three relevant facts are enough for one paragraph.",
+      "then": [
+       {
+        "op": "tick",
+        "id": "y",
+        "i": 0
+       },
+       {
+        "op": "tick",
+        "id": "y",
+        "i": 1
+       },
+       {
+        "op": "tick",
+        "id": "y",
+        "i": 2
+       }
+      ],
+      "after": "Yes! Three that fit."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Choose facts that explain your point, not just ones that are true. Then check: is there enough to convince a reader!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "paragraph",
+       "at": "full",
+       "layers": [
+        "Point",
+        "Fact",
+        "Fact",
+        "Wrap-up"
+       ],
+       "cards": [
+        "Magma is melted rock under the ground.",
+        "Most volcanoes form where Earth's plates meet.",
+        "Magma that reaches the surface is called lava.",
+        "Volcanoes are so cool to look at."
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which line should be left out?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Leave out",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "volcanoes look cool",
+        "hear": "volcanoes look cool"
+       },
+       {
+        "id": "no",
+        "t": "where plates meet",
+        "hear": "where plates meet"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one is an opinion?",
+      "not_yet": "Not quite yet. Where plates meet is a fitting fact. Looking cool is an opinion.",
+      "then": [
+       {
+        "op": "drop",
+        "id": "f",
+        "card": "Most volcanoes form where Earth's plates meet.",
+        "bin": 1
+       }
+      ],
+      "after": [
+       {
+        "t": "Facts that fit, and enough of them!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Volcanoes look cool. Facts that fit."
+    }
+   ]
+  }
+ ]
+}

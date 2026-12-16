@@ -1,0 +1,321 @@
+{
+ "id": "w910-2-3",
+ "tag": "INFORMATIVE · PRECISE WORDS",
+ "title": "Name it exactly",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.9-10.2-3",
+  "name": "Use precise language and domain vocabulary",
+  "slip": "Uses vague words"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Make it precise",
+  "problem": "Replace vague wording with precise, subject-specific vocabulary: \"Hot stuff came out of the mountain.\" Which is more precise: \"things changed\" or \"enrollment fell 12%\"?",
+  "kid_answer": "",
+  "answer": "Lava poured from the volcano's vent; enrollment fell 12%",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Swap general words for the exact terms of the subject. Precise words show you know the topic.",
+ "end": "Name it exactly!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a sentence.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "revise",
+         "at": "full",
+         "before": "Hot stuff came out of the mountain.",
+         "after": "Lava poured from the volcano's vent."
+        }
+       ]
+      },
+      "A vague sentence."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does hot stuff tell the reader exactly what came out?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Exact?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What's the science word for it?",
+      "reply": {
+       "yes": [
+        "It's vague.",
+        "Hot stuff could be anything. The exact word is lava."
+       ],
+       "no": "Right! Let's name it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "Hot stuff is vague. The science word is lava.",
+      {
+       "t": "Mountain becomes volcano, and came out becomes poured from the vent.",
+       "do": [
+        {
+         "op": "show",
+         "id": "p",
+         "what": "marks",
+         "when": 0.5
+        }
+       ]
+      },
+      "Lava poured from the volcano's vent. Now it sounds like a scientist wrote it."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "twotexts",
+       "at": "full",
+       "left": {
+        "title": "A",
+        "text": "Things changed."
+       },
+       "right": {
+        "title": "B",
+        "text": "Enrollment fell 12%."
+       },
+       "big": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which is more precise, A or B?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "More precise",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "B",
+        "hear": "B"
+       },
+       {
+        "id": "no",
+        "t": "A",
+        "hear": "A"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one says what changed, and by how much?",
+      "not_yet": "Not quite yet. Things changed is vague. Enrollment fell 12% says what and how much.",
+      "then": [],
+      "after": "B!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Swap general words for the exact terms of the subject. Precise words show you know the topic!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "revise",
+       "at": "full",
+       "before": "Hot stuff came out of the mountain.",
+       "after": "Lava poured from the volcano's vent."
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the precise version?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Precise version",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "lava poured from the vent",
+        "hear": "lava poured from the vent"
+       },
+       {
+        "id": "no",
+        "t": "hot stuff came out",
+        "hear": "hot stuff came out"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one uses the science words?",
+      "not_yet": "Not quite yet. Hot stuff is vague. Lava and vent are the exact words.",
+      "then": [
+       {
+        "op": "show",
+        "id": "f",
+        "what": "marks"
+       }
+      ],
+      "after": [
+       {
+        "t": "Name it exactly!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Lava poured from the volcano's vent."
+    }
+   ]
+  }
+ ]
+}

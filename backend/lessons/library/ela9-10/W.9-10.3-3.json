@@ -1,0 +1,362 @@
+{
+ "id": "w910-3-3",
+ "tag": "NARRATIVE · SEQUENCE",
+ "title": "Each event causes the next",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.9-10.3-3",
+  "name": "Sequence events to build a coherent whole",
+  "slip": "Lists events that don't connect"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Build the story",
+  "problem": "Sequence the events of the bakery story so they build on one another. Do the events connect?",
+  "kid_answer": "",
+  "answer": "Burned the bread, learned the timer trick, baked a perfect batch, got to open the shop; yes, each one leads to the next",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Put events in an order where each one leads to the next. Ask: because of this, what happens next?",
+ "end": "Each event causes the next!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are four events.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "flow",
+         "at": "full",
+         "steps": [
+          "?",
+          "?",
+          "?",
+          "?"
+         ],
+         "labels": [
+          "so",
+          "so",
+          "so"
+         ]
+        }
+       ]
+      },
+      "Four events to put in order."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can the events go in any order?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Any order?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Could Rosa trust you before you learned?",
+      "reply": {
+       "yes": [
+        "Not if they connect.",
+        "Each event happens because of the one before."
+       ],
+       "no": "Right! Each leads to the next."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "First, I burned the bread.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "p",
+         "slot": "f0",
+         "value": "I burned the bread",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "So Rosa showed me the timer trick.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "p",
+         "slot": "f1",
+         "value": "Rosa showed me the timer trick",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "So I baked a perfect batch.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "p",
+         "slot": "f2",
+         "value": "I baked a perfect batch",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "So Rosa let me open the shop. Each event leads to the next.",
+       "do": [
+        {
+         "op": "fill",
+         "id": "p",
+         "slot": "f3",
+         "value": "Rosa let me open the shop",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Do the events connect?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Connected?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "yes, each leads on",
+        "hear": "yes, each leads on"
+       },
+       {
+        "id": "no",
+        "t": "no, they're random",
+        "hear": "no, they're random"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does each event happen because of the one before?",
+      "not_yet": "Not quite yet. Each one causes the next: the mistake leads to the lesson, the lesson to success.",
+      "then": [
+       {
+        "op": "color",
+        "id": "p",
+        "i": 1,
+        "style": "sun"
+       }
+      ],
+      "after": "Yes! Each leads on."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Put events in an order where each one leads to the next. Ask: because of this, what happens next!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "flow",
+       "at": "full",
+       "steps": [
+        "I burned the bread",
+        "Rosa showed me the timer trick",
+        "?",
+        "?"
+       ],
+       "labels": [
+        "so",
+        "so",
+        "so"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What comes after the timer trick?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "After the timer trick",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "a perfect batch",
+        "hear": "a perfect batch"
+       },
+       {
+        "id": "no",
+        "t": "burned bread",
+        "hear": "burned bread"
+       }
+      ],
+      "right": "ok",
+      "hint": "What does the trick help you do?",
+      "not_yet": "Not quite yet. Burned bread came first. After the trick comes a perfect batch.",
+      "then": [
+       {
+        "op": "fill",
+        "id": "f",
+        "slot": "f2",
+        "value": "I baked a perfect batch"
+       }
+      ],
+      "after": [
+       {
+        "t": "Each event causes the next!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "A perfect batch. Each event causes the next."
+    }
+   ]
+  }
+ ]
+}

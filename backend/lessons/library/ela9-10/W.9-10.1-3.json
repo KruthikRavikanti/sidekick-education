@@ -1,0 +1,408 @@
+{
+ "id": "w910-1-3",
+ "tag": "ARGUMENT · TRANSITIONS",
+ "title": "Show how ideas connect",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.9-10.1-3",
+  "name": "Use transitions to link sections and clarify relationships",
+  "slip": "Writes choppy, unlinked sentences"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Link the ideas",
+  "problem": "Add transitions that link sections and clarify relationships: \"Service builds skills. Students are busy. Hours can be flexible.\" Which shows concession: \"admittedly\" or \"therefore\"?",
+  "kid_answer": "",
+  "answer": "Service builds skills. Admittedly, students are busy. Therefore, hours can be flexible; admittedly",
+  "open": true
+ },
+ "facts": [],
+ "trick": "A transition tells the reader how two ideas relate: adding, conceding, causing or concluding. Pick the one that names the link.",
+ "end": "Show how ideas connect!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are three sentences.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "revise",
+         "at": "full",
+         "before": "Service builds skills. Students are busy. Hours can be flexible.",
+         "after": "Service builds skills. Admittedly, students are busy. Therefore, hours can be flexible."
+        }
+       ]
+      },
+      "Three choppy sentences."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can a reader tell how these three sentences connect?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Clear links?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Is busy a reason for or against?",
+      "reply": {
+       "yes": [
+        "Not easily.",
+        "Without linking words, the reader has to guess how they fit."
+       ],
+       "no": "Right! Let's link them."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Admittedly admits the other side has a point.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "transitions",
+         "at": "full",
+         "kinds": [
+          "add",
+          "contrast",
+          "cause",
+          "conclude"
+         ],
+         "cards": [
+          "furthermore",
+          "admittedly",
+          "therefore",
+          "in conclusion"
+         ]
+        },
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "admittedly",
+         "bin": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Therefore shows a result. Furthermore adds, and in conclusion wraps up.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "therefore",
+         "bin": 2,
+         "when": 0.3
+        },
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "furthermore",
+         "bin": 0,
+         "when": 0.5
+        },
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "in conclusion",
+         "bin": 3,
+         "when": 0.7
+        }
+       ]
+      },
+      {
+       "t": "Now the sentences link up.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "w2",
+         "piece": "revise",
+         "at": "full",
+         "before": "Service builds skills. Students are busy. Hours can be flexible.",
+         "after": "Service builds skills. Admittedly, students are busy. Therefore, hours can be flexible."
+        },
+        {
+         "op": "show",
+         "id": "w2",
+         "what": "marks",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "admittedly  or  therefore?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which one shows a concession: admittedly or therefore?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Concession",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "admittedly",
+        "hear": "admittedly"
+       },
+       {
+        "id": "no",
+        "t": "therefore",
+        "hear": "therefore"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one admits the other side has a point?",
+      "not_yet": "Not quite yet. Therefore shows a result. Admittedly grants the other side a point.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "admittedly: grants the other side a point"
+       }
+      ],
+      "after": "Admittedly!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A transition tells the reader how two ideas relate: adding, conceding, causing or concluding. Pick the one that names the link!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Service builds skills.",
+        "Students are busy.",
+        "Hours can be flexible."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which transition fits before students are busy?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Before students are busy",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "admittedly",
+        "hear": "admittedly"
+       },
+       {
+        "id": "no",
+        "t": "furthermore",
+        "hear": "furthermore"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is busy adding to your side, or granting the other side?",
+      "not_yet": "Not quite yet. Furthermore would add support. Busy is the other side's point, so admittedly fits.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "revise",
+        "at": "full",
+        "before": "Service builds skills. Students are busy. Hours can be flexible.",
+        "after": "Service builds skills. Admittedly, students are busy. Therefore, hours can be flexible."
+       },
+       {
+        "op": "show",
+        "id": "f2",
+        "what": "marks"
+       }
+      ],
+      "after": [
+       {
+        "t": "Show how ideas connect!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Admittedly. Show how ideas connect."
+    }
+   ]
+  }
+ ]
+}

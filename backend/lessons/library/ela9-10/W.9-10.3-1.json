@@ -1,0 +1,360 @@
+{
+ "id": "w910-3-1",
+ "tag": "NARRATIVE · OPENINGS",
+ "title": "Start in the trouble",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.9-10.3-1",
+  "name": "Engage the reader with a problem, situation, or observation",
+  "slip": "Opens flat, with nothing at stake"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Hook the reader",
+  "problem": "Open a narrative about a first job with a problem, situation or observation. Does it set up what is at stake?",
+  "kid_answer": "",
+  "answer": "Such as \"Smoke poured from the oven on my first day at Rosa's Bakery\"; yes, a first day and a burning tray",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Open in the middle of a problem or a moment. The reader should feel right away that something could go off course.",
+ "end": "Start in the trouble!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a first line.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "revise",
+         "at": "full",
+         "before": "This is a story about my first job.",
+         "after": "Smoke poured from the oven on my first day at Rosa's Bakery."
+        }
+       ]
+      },
+      "A flat first line."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does this is a story about my first job make you want to keep reading?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Hooked?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Is anything happening yet?",
+      "reply": {
+       "yes": [
+        "It's pretty flat.",
+        "Nothing is happening yet, so there's nothing to wonder about."
+       ],
+       "no": "Right! Let's start in the trouble."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "Nothing happens in that first line.",
+      {
+       "t": "Start in the trouble: smoke poured from the oven on my first day.",
+       "do": [
+        {
+         "op": "show",
+         "id": "p",
+         "what": "after",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "It opens with action, and a line of dialogue could come next.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "leads",
+         "at": "full",
+         "kinds": [
+          "question",
+          "action",
+          "dialogue",
+          "setting"
+         ],
+         "cards": [
+          "Smoke poured from the oven on my first day at Rosa's Bakery.",
+          "\"Is it supposed to smell like that?\" Rosa asked."
+         ]
+        },
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "Smoke poured from the oven on my first day at Rosa's Bakery.",
+         "bin": 1,
+         "when": 0.4
+        },
+        {
+         "op": "drop",
+         "id": "w",
+         "card": "\"Is it supposed to smell like that?\" Rosa asked.",
+         "bin": 2,
+         "when": 0.7
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Does the smoke opening set up what's at stake?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Stakes?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "yes, the job's at risk",
+        "hear": "yes, the job's at risk"
+       },
+       {
+        "id": "no",
+        "t": "no, nothing's at risk",
+        "hear": "no, nothing's at risk"
+       }
+      ],
+      "right": "ok",
+      "hint": "What could go off course on a first day?",
+      "not_yet": "Not quite yet. A burning tray on day one puts the new job at risk. That's what's at stake.",
+      "then": [
+       {
+        "op": "color",
+        "id": "w",
+        "bin": 1,
+        "style": "sun"
+       }
+      ],
+      "after": "Yes! The job is at risk."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Open in the middle of a problem or a moment. The reader should feel right away that something could go off course!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "This is a story about my first job."
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which opening is stronger?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Stronger opening",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "smoke poured out",
+        "hear": "smoke poured out"
+       },
+       {
+        "id": "no",
+        "t": "a story about my job",
+        "hear": "a story about my job"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one starts in the trouble?",
+      "not_yet": "Not quite yet. A story about my job is flat. Smoke pouring out starts in the trouble.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "revise",
+        "at": "full",
+        "before": "This is a story about my first job.",
+        "after": "Smoke poured from the oven on my first day at Rosa's Bakery."
+       },
+       {
+        "op": "show",
+        "id": "f2",
+        "what": "after"
+       }
+      ],
+      "after": [
+       {
+        "t": "Start in the trouble!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Smoke poured from the oven. Start in the trouble."
+    }
+   ]
+  }
+ ]
+}

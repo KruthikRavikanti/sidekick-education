@@ -1,0 +1,375 @@
+{
+ "id": "w910-8-1",
+ "tag": "RESEARCH · USING SOURCES",
+ "title": "Blend it in, give credit",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.9-10.8-1",
+  "name": "Use advanced searches; assess usefulness; integrate information to maintain flow and avoid plagiarism; cite properly",
+  "slip": "Copies a source without credit"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Quote and paraphrase",
+  "problem": "Integrate a quote and a paraphrase from Lee, page 12, smoothly and cite both in MLA. Is a pasted paragraph with a link acceptable?",
+  "kid_answer": "",
+  "answer": "Lee explains that volcanoes form \"where magma rises through weak spots\" (12); melted rock pushes up through thin places in the crust (Lee 12); no",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Blend a source into your own sentence, then give credit. A quote keeps the exact words in quotation marks. A paraphrase uses your own words, but it still needs a citation.",
+ "end": "Blend it in, give credit!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a source.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Lee, page 12:",
+          "\"Volcanoes form where magma rises",
+          "through weak spots in Earth's crust.\""
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "A sentence from Lee's book, page 12."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does a paraphrase still need a citation?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Cite it?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Whose idea is it?",
+      "reply": {
+       "no": [
+        "It does!",
+        "The idea is still Lee's, even in your words. Give credit."
+       ],
+       "yes": "Right! The idea is still Lee's."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Quote: Lee explains that volcanoes form where magma rises through weak spots.",
+       "do": [
+        {
+         "op": "set",
+         "id": "p",
+         "lines": [
+          "Lee explains that volcanoes form",
+          "\"where magma rises through weak spots\" (12)."
+         ],
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Paraphrase: melted rock pushes up through thin places in the crust.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "paraphrase",
+         "at": "full",
+         "source": "Volcanoes form where magma rises through weak spots in Earth's crust.",
+         "mine": "Melted rock pushes up through thin places in the crust."
+        }
+       ]
+      },
+      {
+       "t": "Check it's your own words: few shared key words.",
+       "do": [
+        {
+         "op": "compare",
+         "id": "w",
+         "when": 0.4
+        },
+        {
+         "op": "count",
+         "id": "w",
+         "when": 0.7
+        }
+       ]
+      },
+      "Then cite it anyway: Lee, page 12."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "a pasted paragraph + a link"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Is a pasted paragraph with a link acceptable?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Acceptable?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no, that's copying",
+        "hear": "no, that's copying"
+       },
+       {
+        "id": "no",
+        "t": "yes, it has a link",
+        "hear": "yes, it has a link"
+       }
+      ],
+      "right": "ok",
+      "hint": "Are the words yours?",
+      "not_yet": "Not quite yet. Pasting someone's paragraph is copying, even with a link. Quote a little or paraphrase, then cite.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "quote or paraphrase, then cite"
+       }
+      ],
+      "after": "No! That's copying."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Blend a source into your own sentence, then give credit. A quote keeps the exact words in quotation marks. A paraphrase uses your own words, but it still needs a citation!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Lee, page 12:",
+        "\"Volcanoes form where magma rises",
+        "through weak spots in Earth's crust.\""
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Does a paraphrase need a citation?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Cite the paraphrase?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "yes, it's Lee's idea",
+        "hear": "yes, it's Lee's idea"
+       },
+       {
+        "id": "no",
+        "t": "no, it's my words",
+        "hear": "no, it's my words"
+       }
+      ],
+      "right": "ok",
+      "hint": "Whose idea is it?",
+      "not_yet": "Not quite yet. The words are yours, but the idea is Lee's. It still needs a citation.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "paraphrase",
+        "at": "full",
+        "source": "Volcanoes form where magma rises through weak spots in Earth's crust.",
+        "mine": "Melted rock pushes up through thin places in the crust."
+       },
+       {
+        "op": "compare",
+        "id": "f2"
+       }
+      ],
+      "after": [
+       {
+        "t": "Blend it in, give credit!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Yes. Blend it in, give credit."
+    }
+   ]
+  }
+ ]
+}

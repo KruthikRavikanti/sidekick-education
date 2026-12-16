@@ -1,0 +1,352 @@
+{
+ "id": "w910-6-1",
+ "tag": "WRITING · SHARED DOCUMENTS",
+ "title": "Share, listen, update",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "W.9-10.6-1",
+  "name": "Use technology to produce, publish, and update individual or shared writing",
+  "slip": "Doesn't use the sharing tools"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Work together online",
+  "problem": "Share a volcano report, get feedback, and update it. Link to a source.",
+  "kid_answer": "",
+  "answer": "An updated document with a source line added after a classmate's comment; the link sits next to the fact it backs",
+  "open": true
+ },
+ "facts": [],
+ "trick": "Shared documents let others comment. Read each comment, update the writing, reply, and mark it done.",
+ "end": "Share, listen, update!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a shared report.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "sharedoc",
+         "at": "full",
+         "title": "Volcano Report",
+         "lines": [
+          "Most volcanoes form where plates meet.",
+          "Magma that reaches the surface is lava."
+         ],
+         "big": true
+        }
+       ]
+      },
+      "A shared report."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should you ignore a classmate's comment on your shared report?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Ignore it?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Could it make your report better?",
+      "reply": {
+       "yes": [
+        "Give it a look.",
+        "Comments are free help. Read them and decide what to change."
+       ],
+       "no": "Right! Use the feedback."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Ava comments: where is this from? Add a source.",
+       "do": [
+        {
+         "op": "comment",
+         "id": "p",
+         "who": "Ava",
+         "t": "Where is this from? Add a source.",
+         "line": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Update the report: add the source under the fact.",
+       "do": [
+        {
+         "op": "add",
+         "id": "p",
+         "text": "Source: U.S. Geological Survey, usgs.gov",
+         "i": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Then reply to Ava and mark the comment done.",
+       "do": [
+        {
+         "op": "reply",
+         "id": "p",
+         "text": "Added the source, thanks!",
+         "when": 0.3
+        },
+        {
+         "op": "resolve",
+         "id": "p",
+         "when": 0.7
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Where should a source link go?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Link goes",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "by the fact it backs",
+        "hear": "by the fact it backs"
+       },
+       {
+        "id": "no",
+        "t": "anywhere at all",
+        "hear": "anywhere at all"
+       }
+      ],
+      "right": "ok",
+      "hint": "How will a reader know which fact it supports?",
+      "not_yet": "Not quite yet. A link far from its fact leaves readers guessing. Put it right by the fact it backs.",
+      "then": [],
+      "after": "By the fact it backs!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Shared documents let others comment. Read each comment, update the writing, reply, and mark it done!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "sharedoc",
+       "at": "full",
+       "title": "Volcano Report",
+       "lines": [
+        "Most volcanoes form where plates meet.",
+        "Magma that reaches the surface is lava."
+       ],
+       "big": true,
+       "comment": {
+        "who": "Ava",
+        "t": "Where is this from? Add a source.",
+        "line": 0
+       }
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What do you do after a comment?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "After a comment",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "update, reply, resolve",
+        "hear": "update, reply, resolve"
+       },
+       {
+        "id": "no",
+        "t": "delete the comment",
+        "hear": "delete the comment"
+       }
+      ],
+      "right": "ok",
+      "hint": "What do you do with good feedback?",
+      "not_yet": "Not quite yet. Deleting it skips the help. Update the writing, reply, then resolve it.",
+      "then": [
+       {
+        "op": "add",
+        "id": "f",
+        "text": "Source: U.S. Geological Survey, usgs.gov",
+        "i": 1
+       },
+       {
+        "op": "reply",
+        "id": "f",
+        "text": "Added the source, thanks!"
+       },
+       {
+        "op": "resolve",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Share, listen, update!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Update, reply, resolve. Share, listen, update."
+    }
+   ]
+  }
+ ]
+}
