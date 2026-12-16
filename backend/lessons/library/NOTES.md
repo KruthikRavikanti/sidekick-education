@@ -807,3 +807,12 @@
 - New piece `revolve`: a rectangle, right triangle or half circle beside a dashed line; `spin` sweeps the solid (cylinder, cone, sphere) and `name` writes it.
 - Midsegments and parallelogram angles are drawn on `coordgrid` with exact corners: the triangle (0, 0), (10, 0), (4, 6) has side midpoints (2, 3) and (7, 3), so the midsegment is 5 against a base of 10.
 - Spoken right angles need a fact: "90 + 90 = 180" backs every 90 in a lesson.
+
+## Geometry, part 4: coordinates and modeling (G-GPE, G-MG)
+
+- `circleeq` carries circle equations: `test` with a point 3 across and 4 up from the center shows Pythagoras giving r² (9 + 16 = 25). Completing the square for a circle uses two `completesquare` boards, one for x and one for y, then a `write` board to add the numbers over.
+- Two lines on one `coordgrid` are sun and orange; sun and lime look alike on the dark board.
+- Parallel and perpendicular slopes use `rise` on each line, so the up-and-across steps are visible, not only the numbers.
+- A NUM proof must end in the answer: write "25 ÷ 5 = 5" or "100 ÷ 10 = 10", not "5 × 5 = 25".
+- A slip answer with repeating decimals ((6.67, 3.33)) can't be backed by an exact fact; write it as mixed numbers, (6 2/3, 3 1/3), with facts "20 ÷ 3 = 6 2/3".
+- Density uses `tape` with the total split into equal "?" pieces that fill one by one.

@@ -1,0 +1,477 @@
+{
+ "id": "geo-gpe7-1",
+ "tag": "COORDINATES · PERIMETER",
+ "title": "Slants need Pythagoras",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "G-GPE.B.7-1",
+  "name": "Use the distance formula to find perimeters",
+  "slip": "Adds across and up for a slanted side"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Around the triangle",
+  "problem": "Find the perimeter of the triangle with corners (0, 0), (3, 0), (3, 4).",
+  "kid_answer": "",
+  "answer": "12",
+  "open": true
+ },
+ "facts": [
+  "3 + 4 + 5 = 12",
+  "3 × 3 = 9",
+  "4 × 4 = 16",
+  "9 + 16 = 25",
+  "5 × 5 = 25",
+  "3 + 4 + 7 = 14",
+  "7 − 1 = 6",
+  "10 − 2 = 8",
+  "6 × 6 = 36",
+  "8 × 8 = 64",
+  "36 + 64 = 100",
+  "10 × 10 = 100",
+  "100 ÷ 10 = 10",
+  "6 + 8 = 14"
+ ],
+ "trick": "Flat and upright sides are counts. A slanted side is shorter than across plus up: use across² + up², then the square root.",
+ "end": "Slants need Pythagoras!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a triangle.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "coordgrid",
+         "at": "full",
+         "big": true,
+         "xmin": 0,
+         "xmax": 5,
+         "ymin": 0,
+         "ymax": 5
+        },
+        {
+         "op": "shape",
+         "id": "p",
+         "points": [
+          [
+           0,
+           0
+          ],
+          [
+           3,
+           0
+          ],
+          [
+           3,
+           4
+          ]
+         ],
+         "color": "orange",
+         "name": "T"
+        }
+       ]
+      },
+      "A triangle with corners (0, 0), (3, 0) and (3, 4)."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the slanted side 3 plus 4, which is 7?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "7?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Cutting across a corner is shorter.",
+      "reply": {
+       "yes": [
+        "The slant is shorter.",
+        "Cutting straight across is shorter than going along and then up."
+       ],
+       "no": "Right! It's shorter."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The flat side is 3. The upright side is 4.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "distance",
+         "at": "full",
+         "a": [
+          0,
+          0
+         ],
+         "b": [
+          3,
+          4
+         ]
+        },
+        {
+         "op": "legs",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "The slant: 3 squared plus 4 squared is 25. So it's 5.",
+       "do": [
+        {
+         "op": "distance",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Perimeter: 3 plus 4 plus 5 is 12.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "w2",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "3 + 4 + 5 = 12"
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "coordgrid",
+       "at": "full",
+       "big": true,
+       "xmin": 0,
+       "xmax": 8,
+       "ymin": 0,
+       "ymax": 11
+      },
+      {
+       "op": "segment",
+       "id": "y",
+       "from": [
+        1,
+        2
+       ],
+       "to": [
+        7,
+        10
+       ],
+       "color": "orange"
+      },
+      {
+       "op": "point",
+       "id": "y",
+       "x": 1,
+       "y": 2,
+       "label": "(1, 2)",
+       "color": "sun"
+      },
+      {
+       "op": "point",
+       "id": "y",
+       "x": 7,
+       "y": 10,
+       "label": "(7, 10)",
+       "color": "sun"
+      },
+      {
+       "op": "rise",
+       "id": "y",
+       "from": [
+        1,
+        2
+       ],
+       "to": [
+        7,
+        10
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! How far is it from (1, 2) to (7, 10)?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Distance",
+      "right": 10,
+      "proof": "100 ÷ 10 = 10",
+      "tiles": [
+       10,
+       14,
+       100
+      ],
+      "slip": 14,
+      "then": [
+       {
+        "op": "putaway",
+        "id": "y"
+       },
+       {
+        "op": "put",
+        "id": "y2",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "6² + 8² = 36 + 64 = 100",
+         "√100 = 10"
+        ],
+        "size": "big"
+       }
+      ],
+      "hint": "Across 6, up 8. Square, add, then take the root.",
+      "not_yet": "Not quite yet. 14 adds 6 and 8. 36 + 64 = 100, and √100 = 10.",
+      "after": "10!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Flat and upright sides are counts. A slanted side is shorter than across plus up: use across² + up², then the square root!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y2"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "coordgrid",
+       "at": "full",
+       "big": true,
+       "xmin": 0,
+       "xmax": 5,
+       "ymin": 0,
+       "ymax": 5
+      },
+      {
+       "op": "shape",
+       "id": "f",
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         3,
+         0
+        ],
+        [
+         3,
+         4
+        ]
+       ],
+       "color": "orange",
+       "name": "T"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the perimeter?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Perimeter",
+      "right": 12,
+      "proof": "3 + 4 + 5 = 12",
+      "tiles": [
+       12,
+       14,
+       10
+      ],
+      "slip": 14,
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "sides 3, 4 and 5",
+         "3 + 4 + 5 = 12"
+        ],
+        "size": "big"
+       }
+      ],
+      "hint": "Add all three sides.",
+      "not_yet": "Not quite yet. 14 uses 7 for the slant. The slant is 5, so 3 + 4 + 5 = 12.",
+      "after": [
+       {
+        "t": "Slants need Pythagoras!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "12. Slants need Pythagoras."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,446 @@
+{
+ "id": "geo-gpe5-3",
+ "tag": "SLOPE · LINE THROUGH A POINT",
+ "title": "Keep the slope, then find b",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "G-GPE.B.5-3",
+  "name": "Write equations of parallel and perpendicular lines through a point",
+  "slip": "Uses the point's y as the intercept"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Through the point",
+  "problem": "Write the equation of the line through (1, 4) that is parallel to y = 2x + 1.",
+  "kid_answer": "",
+  "answer": "y = 2x + 2",
+  "open": true
+ },
+ "facts": [
+  "2 × 1 = 2",
+  "4 − 2 = 2"
+ ],
+ "trick": "Parallel means the same slope. Then put the point into y = 2x + b to find b. The point's y is not b unless x is 0.",
+ "end": "Keep the slope, then find b!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a line and a point.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "coordgrid",
+         "at": "full",
+         "big": true,
+         "xmin": -4,
+         "xmax": 6,
+         "ymin": -2,
+         "ymax": 8
+        },
+        {
+         "op": "line",
+         "id": "p",
+         "m": 2,
+         "b": 1,
+         "color": "sun"
+        },
+        {
+         "op": "point",
+         "id": "p",
+         "x": 1,
+         "y": 4,
+         "label": "(1, 4)",
+         "color": "sun"
+        }
+       ]
+      },
+      "The line y = 2x + 1 and the point (1, 4)."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is b just the 4 from the point?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "b is 4?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "4 is the point's height when x is 1, not when x is 0.",
+      "reply": {
+       "yes": [
+        "Only if x were 0.",
+        "The point has x = 1, so we put it in the equation to find b."
+       ],
+       "no": "Right! Let's find b."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Parallel means the same slope: 2. So y = 2x + b.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "equation",
+         "at": "full",
+         "left": "4",
+         "right": "2(1) + b",
+         "sign": "="
+        }
+       ]
+      },
+      {
+       "t": "Put in the point: 4 equals 2 times 1, plus b.",
+       "do": []
+      },
+      {
+       "t": "Take away 2: b is 2.",
+       "do": [
+        {
+         "op": "both",
+         "id": "w",
+         "text": "− 2",
+         "when": 0.5
+        },
+        {
+         "op": "step",
+         "id": "w",
+         "left": "2",
+         "right": "b",
+         "when": 0.8
+        }
+       ]
+      },
+      {
+       "t": "So the line is y = 2x + 2. It goes right through the point.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "w2",
+         "piece": "coordgrid",
+         "at": "full",
+         "big": true,
+         "xmin": -4,
+         "xmax": 6,
+         "ymin": -2,
+         "ymax": 8
+        },
+        {
+         "op": "line",
+         "id": "w2",
+         "m": 2,
+         "b": 1,
+         "color": "sun"
+        },
+        {
+         "op": "line",
+         "id": "w2",
+         "m": 2,
+         "b": 2,
+         "color": "orange",
+         "when": 0.4
+        },
+        {
+         "op": "point",
+         "id": "w2",
+         "x": 1,
+         "y": 4,
+         "label": "(1, 4)",
+         "color": "sun",
+         "when": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "coordgrid",
+       "at": "full",
+       "big": true,
+       "xmin": -4,
+       "xmax": 6,
+       "ymin": -2,
+       "ymax": 8
+      },
+      {
+       "op": "line",
+       "id": "y",
+       "m": 2,
+       "b": 0,
+       "color": "sun"
+      },
+      {
+       "op": "point",
+       "id": "y",
+       "x": 0,
+       "y": 5,
+       "label": "(0, 5)",
+       "color": "sun"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Find the line through (0, 5) that's perpendicular to y = 2x."
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Equation",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "y = −1/2 x + 5",
+        "hear": "y = −1/2 x + 5"
+       },
+       {
+        "id": "no",
+        "t": "y = 2x + 5",
+        "hear": "y = 2x + 5"
+       }
+      ],
+      "right": "ok",
+      "hint": "Perpendicular: flip 2 and change the sign.",
+      "not_yet": "Not quite yet. y = 2x + 5 is parallel. Perpendicular needs slope −1/2.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "m": -0.5,
+        "b": 5,
+        "color": "orange"
+       }
+      ],
+      "after": "y = −1/2 x + 5!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Parallel means the same slope. Then put the point into y = 2x + b to find b. The point's y is not b unless x is 0!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "coordgrid",
+       "at": "full",
+       "big": true,
+       "xmin": -4,
+       "xmax": 6,
+       "ymin": -2,
+       "ymax": 8
+      },
+      {
+       "op": "line",
+       "id": "f",
+       "m": 2,
+       "b": 1,
+       "color": "sun"
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "x": 1,
+       "y": 4,
+       "label": "(1, 4)",
+       "color": "sun"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is b?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "b",
+      "right": 2,
+      "proof": "4 − 2 = 2",
+      "tiles": [
+       2,
+       4,
+       1
+      ],
+      "slip": 4,
+      "then": [
+       {
+        "op": "line",
+        "id": "f",
+        "m": 2,
+        "b": 2,
+        "color": "orange"
+       }
+      ],
+      "hint": "Put (1, 4) into y = 2x + b.",
+      "not_yet": "Not quite yet. 4 is the point's y. 4 = 2 + b, so b = 2.",
+      "after": [
+       {
+        "t": "Keep the slope, then find b!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "2. So y = 2x + 2."
+    }
+   ]
+  }
+ ]
+}

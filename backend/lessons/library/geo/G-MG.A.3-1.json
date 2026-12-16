@@ -1,0 +1,436 @@
+{
+ "id": "geo-mg3-1",
+ "tag": "MODELING · DESIGN",
+ "title": "Check the fence first",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "G-MG.A.3-1",
+  "name": "Solve design problems with constraints",
+  "slip": "Ignores a constraint"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Plan the garden",
+  "problem": "You have 40 feet of fence for a rectangular garden. Which dimensions give the largest area?",
+  "kid_answer": "",
+  "answer": "10 by 10 feet (100 square feet)",
+  "open": true
+ },
+ "facts": [
+  "16 + 4 + 16 + 4 = 40",
+  "16 × 4 = 64",
+  "12 + 8 + 12 + 8 = 40",
+  "12 × 8 = 96",
+  "10 + 10 + 10 + 10 = 40",
+  "10 × 10 = 100",
+  "12 × 4 = 48",
+  "15 + 5 + 15 + 5 = 40",
+  "15 × 5 = 75",
+  "12 × 12 = 144"
+ ],
+ "trick": "First check the rule: every choice must use exactly 40 feet of fence. Then compare areas. The squarest choice wins.",
+ "end": "Check the fence first!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a garden plan.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "table",
+         "at": "full",
+         "head": [
+          "long",
+          "wide",
+          "fence",
+          "area"
+         ],
+         "rows": [
+          [
+           "16",
+           "4",
+           "40",
+           "64"
+          ]
+         ]
+        }
+       ]
+      },
+      "One garden plan: 16 by 4."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does a 12 by 12 garden use 40 feet of fence?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "40 feet?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Add all four sides.",
+      "reply": {
+       "yes": [
+        "Add all four sides.",
+        "12 × 4 = 48 feet. That's more fence than we have."
+       ],
+       "no": "Right! It needs 48."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "16 by 4 uses 40 feet, and the area is 64.",
+       "do": []
+      },
+      {
+       "t": "12 by 8 also uses 40 feet. Its area is 96.",
+       "do": [
+        {
+         "op": "row",
+         "id": "p",
+         "cells": [
+          "12",
+          "8",
+          "40",
+          "96"
+         ],
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "10 by 10 uses 40 feet too. Its area is 100: the biggest.",
+       "do": [
+        {
+         "op": "row",
+         "id": "p",
+         "cells": [
+          "10",
+          "10",
+          "40",
+          "100"
+         ],
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "coordgrid",
+       "at": "full",
+       "big": true,
+       "xmin": 0,
+       "xmax": 16,
+       "ymin": 0,
+       "ymax": 6
+      },
+      {
+       "op": "shape",
+       "id": "y",
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         15,
+         0
+        ],
+        [
+         15,
+         5
+        ],
+        [
+         0,
+         5
+        ]
+       ],
+       "color": "orange"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A 15 by 5 garden uses the same 40 feet. What is its area?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Area",
+      "right": 75,
+      "proof": "15 × 5 = 75",
+      "tiles": [
+       75,
+       40,
+       20
+      ],
+      "slip": 40,
+      "then": [
+       {
+        "op": "segment",
+        "id": "y",
+        "from": [
+         0,
+         0
+        ],
+        "to": [
+         15,
+         0
+        ],
+        "color": "sun",
+        "label": "15"
+       },
+       {
+        "op": "segment",
+        "id": "y",
+        "from": [
+         0,
+         0
+        ],
+        "to": [
+         0,
+         5
+        ],
+        "color": "lime",
+        "label": "5"
+       }
+      ],
+      "hint": "Long times wide.",
+      "not_yet": "Not quite yet. 40 is the fence. Area is 15 × 5 = 75.",
+      "after": "75!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "First check the rule: every choice must use exactly 40 feet of fence. Then compare areas. The squarest choice wins!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "table",
+       "at": "full",
+       "head": [
+        "long",
+        "wide",
+        "fence",
+        "area"
+       ],
+       "rows": [
+        [
+         "16",
+         "4",
+         "40",
+         "64"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which garden is best?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Best garden",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "10 by 10",
+        "hear": "10 by 10"
+       },
+       {
+        "id": "no",
+        "t": "12 by 12",
+        "hear": "12 by 12"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one fits the fence?",
+      "not_yet": "Not quite yet. 12 by 12 needs 48 feet. Of the 40-foot plans, 10 by 10 has the most area.",
+      "then": [
+       {
+        "op": "row",
+        "id": "f",
+        "cells": [
+         "12",
+         "8",
+         "40",
+         "96"
+        ]
+       },
+       {
+        "op": "row",
+        "id": "f",
+        "cells": [
+         "10",
+         "10",
+         "40",
+         "100"
+        ]
+       }
+      ],
+      "after": [
+       {
+        "t": "Check the fence first!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "10 by 10. Check the fence first."
+    }
+   ]
+  }
+ ]
+}

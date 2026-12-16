@@ -1,0 +1,390 @@
+{
+ "id": "geo-gpe5-2",
+ "tag": "SLOPE · PERPENDICULAR LINES",
+ "title": "Flip it and change the sign",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "G-GPE.B.5-2",
+  "name": "Know perpendicular slopes are opposite reciprocals",
+  "slip": "Flips the fraction but keeps the sign"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Square corner",
+  "problem": "A line has slope 2/3. What is the slope of a perpendicular line? Are y = 2x and y = −1/2 x + 3 perpendicular?",
+  "kid_answer": "",
+  "answer": "−3/2; yes",
+  "open": true
+ },
+ "facts": [
+  "2 × 3 = 6",
+  "6 ÷ 6 = 1",
+  "0 − 3 = −3",
+  "0 − 1 = −1"
+ ],
+ "trick": "A perpendicular line is the first line turned a quarter turn. Flip the fraction and change its sign: 2/3 becomes −3/2.",
+ "end": "Flip it and change the sign!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a line.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "coordgrid",
+         "at": "full",
+         "big": true,
+         "xmin": -6,
+         "xmax": 6,
+         "ymin": -6,
+         "ymax": 6
+        },
+        {
+         "op": "line",
+         "id": "p",
+         "m": 0.6666666666666666,
+         "b": 0,
+         "color": "sun"
+        }
+       ]
+      },
+      "A line with slope 2/3."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the perpendicular slope just 3/2?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Just 3/2?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "A square corner tips the new line the other way.",
+      "reply": {
+       "yes": [
+        "The sign changes too.",
+        "3/2 climbs the same way. A square corner needs it to go down: −3/2."
+       ],
+       "no": "Right! The sign changes too."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "This line goes up 2 for 3 across.",
+       "do": [
+        {
+         "op": "rise",
+         "id": "p",
+         "from": [
+          0,
+          0
+         ],
+         "to": [
+          3,
+          2
+         ],
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Turn it a quarter turn. Now it goes down 3 for 2 across: slope −3/2.",
+       "do": [
+        {
+         "op": "line",
+         "id": "p",
+         "m": -1.5,
+         "b": 0,
+         "color": "orange",
+         "when": 0.3
+        },
+        {
+         "op": "rise",
+         "id": "p",
+         "from": [
+          0,
+          0
+         ],
+         "to": [
+          2,
+          -3
+         ],
+         "when": 0.7
+        }
+       ]
+      },
+      "Flip the fraction and change the sign. The two slopes multiply to −1."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "coordgrid",
+       "at": "full",
+       "big": true,
+       "xmin": -6,
+       "xmax": 6,
+       "ymin": -6,
+       "ymax": 6
+      },
+      {
+       "op": "line",
+       "id": "y",
+       "m": 2,
+       "b": 0,
+       "color": "sun"
+      },
+      {
+       "op": "line",
+       "id": "y",
+       "m": -0.5,
+       "b": 3,
+       "color": "orange"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Are y = 2x and y = −1/2 x + 3 perpendicular?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Perpendicular?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Flip 2 and change its sign.",
+      "not_yet": "Not quite yet. 2 flips to 1/2, and the sign changes: −1/2. So they're perpendicular.",
+      "then": [],
+      "after": "Yes! A square corner."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A perpendicular line is the first line turned a quarter turn. Flip the fraction and change its sign: 2/3 becomes −3/2!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "coordgrid",
+       "at": "full",
+       "big": true,
+       "xmin": -6,
+       "xmax": 6,
+       "ymin": -6,
+       "ymax": 6
+      },
+      {
+       "op": "line",
+       "id": "f",
+       "m": 0.6666666666666666,
+       "b": 0,
+       "color": "sun"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the perpendicular slope?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Perpendicular slope",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "−3/2",
+        "hear": "−3/2"
+       },
+       {
+        "id": "no",
+        "t": "3/2",
+        "hear": "3/2"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does the sign change too?",
+      "not_yet": "Not quite yet. 3/2 only flips. Change the sign as well: −3/2.",
+      "then": [
+       {
+        "op": "line",
+        "id": "f",
+        "m": -1.5,
+        "b": 0,
+        "color": "orange"
+       }
+      ],
+      "after": [
+       {
+        "t": "Flip it and change the sign!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "−3/2. Flip it and change the sign."
+    }
+   ]
+  }
+ ]
+}

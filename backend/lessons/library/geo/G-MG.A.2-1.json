@@ -1,0 +1,419 @@
+{
+ "id": "geo-mg2-1",
+ "tag": "MODELING · DENSITY",
+ "title": "Amount per one unit",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "G-MG.A.2-1",
+  "name": "Apply density based on area and volume",
+  "slip": "Divides the space by the amount"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "How crowded?",
+  "problem": "A town has 12,000 people in 4 square miles. What is the population density?",
+  "kid_answer": "",
+  "answer": "3,000 people per square mile",
+  "open": true
+ },
+ "facts": [
+  "12,000 ÷ 4 = 3,000",
+  "500 ÷ 250 = 2",
+  "250 ÷ 500 = 0.5"
+ ],
+ "trick": "Density means how much fits in one unit of space. Divide the amount by the space: people ÷ square miles.",
+ "end": "Amount per one unit!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a town.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "tape",
+         "at": "full",
+         "bars": [
+          {
+           "label": "people",
+           "segs": [
+            {
+             "w": 1,
+             "t": "?"
+            },
+            {
+             "w": 1,
+             "t": "?"
+            },
+            {
+             "w": 1,
+             "t": "?"
+            },
+            {
+             "w": 1,
+             "t": "?"
+            }
+           ],
+           "total": "12,000"
+          }
+         ]
+        }
+       ]
+      },
+      "12,000 people spread over 4 square miles."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should you divide 4 by 12,000?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "4 ÷ 12,000?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "We want people in one square mile.",
+      "reply": {
+       "yes": [
+        "That's backwards.",
+        "We share the people out over the miles: 12,000 ÷ 4."
+       ],
+       "no": "Right! People ÷ miles."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Share the 12,000 people over the 4 square miles.",
+       "do": []
+      },
+      {
+       "t": "12,000 divided by 4 is 3,000 in each square mile.",
+       "do": [
+        {
+         "op": "seg",
+         "id": "p",
+         "bar": 0,
+         "i": 0,
+         "t": "3,000",
+         "color": "sun",
+         "when": 0.2
+        },
+        {
+         "op": "seg",
+         "id": "p",
+         "bar": 0,
+         "i": 1,
+         "t": "3,000",
+         "color": "sun",
+         "when": 0.4
+        },
+        {
+         "op": "seg",
+         "id": "p",
+         "bar": 0,
+         "i": 2,
+         "t": "3,000",
+         "color": "sun",
+         "when": 0.6
+        },
+        {
+         "op": "seg",
+         "id": "p",
+         "bar": 0,
+         "i": 3,
+         "t": "3,000",
+         "color": "sun",
+         "when": 0.8
+        }
+       ]
+      },
+      "So the density is 3,000 people per square mile."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "mass 500 g",
+        "volume 250 cubic cm"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A block has mass 500 grams and volume 250 cubic centimeters. What is its density?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Grams per cubic cm",
+      "right": 2,
+      "proof": "500 ÷ 250 = 2",
+      "tiles": [
+       2,
+       0.5,
+       250
+      ],
+      "slip": 0.5,
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "500 ÷ 250 = 2 g per cubic cm"
+       }
+      ],
+      "hint": "Divide the mass by the volume.",
+      "not_yet": "Not quite yet. 0.5 divides the other way round. 500 ÷ 250 = 2.",
+      "after": "2!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Density means how much fits in one unit of space. Divide the amount by the space: people ÷ square miles!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "tape",
+       "at": "full",
+       "bars": [
+        {
+         "label": "people",
+         "segs": [
+          {
+           "w": 1,
+           "t": "?"
+          },
+          {
+           "w": 1,
+           "t": "?"
+          },
+          {
+           "w": 1,
+           "t": "?"
+          },
+          {
+           "w": 1,
+           "t": "?"
+          }
+         ],
+         "total": "12,000"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the density?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "People per sq mile",
+      "right": 3000,
+      "proof": "12,000 ÷ 4 = 3,000",
+      "tiles": [
+       3000,
+       48000,
+       4
+      ],
+      "slip": 48000,
+      "then": [
+       {
+        "op": "seg",
+        "id": "f",
+        "bar": 0,
+        "i": 0,
+        "t": "3,000",
+        "color": "sun"
+       },
+       {
+        "op": "seg",
+        "id": "f",
+        "bar": 0,
+        "i": 1,
+        "t": "3,000",
+        "color": "sun"
+       },
+       {
+        "op": "seg",
+        "id": "f",
+        "bar": 0,
+        "i": 2,
+        "t": "3,000",
+        "color": "sun"
+       },
+       {
+        "op": "seg",
+        "id": "f",
+        "bar": 0,
+        "i": 3,
+        "t": "3,000",
+        "color": "sun"
+       }
+      ],
+      "hint": "Share the people over the miles.",
+      "not_yet": "Not quite yet. 48,000 multiplies. 12,000 ÷ 4 = 3,000.",
+      "after": [
+       {
+        "t": "Amount per one unit!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "3,000 people per square mile."
+    }
+   ]
+  }
+ ]
+}

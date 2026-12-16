@@ -1,0 +1,411 @@
+{
+ "id": "geo-gpe1-2",
+ "tag": "CIRCLES · CENTER AND RADIUS",
+ "title": "The signs flip for the center",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "G-GPE.A.1-2",
+  "name": "Complete the square to find center and radius",
+  "slip": "Uses the opposite signs for the center"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Find the center",
+  "problem": "Find the center and radius of x² + y² − 4x + 6y − 12 = 0.",
+  "kid_answer": "",
+  "answer": "Center (2, −3), radius 5",
+  "open": true
+ },
+ "facts": [
+  "2 × 2 = 4",
+  "3 × 3 = 9",
+  "12 + 4 + 9 = 25",
+  "5 × 5 = 25",
+  "25 ÷ 5 = 5",
+  "4 × 4 = 16"
+ ],
+ "trick": "In (x − 2)², the center's x is 2, not −2. The sign inside flips. Then take the square root of the right side for the radius.",
+ "end": "The signs flip for the center!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a circle's equation.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "x² − 4x + y² + 6y = 12"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "The circle's equation, with the 12 moved over."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "In (x − 2)², is the center's x negative 2?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "x is −2?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "What x makes x − 2 zero?",
+      "reply": {
+       "yes": [
+        "It flips.",
+        "x − 2 is zero when x is 2, so the center's x is 2."
+       ],
+       "no": "Right! It flips."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Complete the square for x: x² − 4x is (x − 2)², minus 4.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "completesquare",
+         "at": "full",
+         "b": -4,
+         "c": 0
+        },
+        {
+         "op": "all",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Now y: y² + 6y is (y + 3)², minus 9.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "w2",
+         "piece": "completesquare",
+         "at": "full",
+         "b": 6,
+         "c": 0
+        },
+        {
+         "op": "all",
+         "id": "w2",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Add the 4 and the 9 to the 12. That's 25 on the right.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w2"
+        },
+        {
+         "op": "put",
+         "id": "w3",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "(x − 2)² + (y + 3)² = 12 + 4 + 9",
+          "(x − 2)² + (y + 3)² = 25"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      {
+       "t": "The signs flip: the center is (2, −3). The radius is 5, since 5 squared is 25.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w3",
+         "text": "center (2, −3), radius 5",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w3"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "(x + 1)² + (y − 4)² = 16"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Find the center of this circle."
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Center",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "(−1, 4)",
+        "hear": "(−1, 4)"
+       },
+       {
+        "id": "no",
+        "t": "(1, −4)",
+        "hear": "(1, −4)"
+       }
+      ],
+      "right": "ok",
+      "hint": "The signs inside flip.",
+      "not_yet": "Not quite yet. x + 1 is zero when x is −1, and y − 4 is zero when y is 4: (−1, 4).",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "y"
+       },
+       {
+        "op": "put",
+        "id": "y2",
+        "piece": "circleeq",
+        "at": "full",
+        "h": -1,
+        "k": 4,
+        "r": 4
+       },
+       {
+        "op": "center",
+        "id": "y2"
+       },
+       {
+        "op": "equation",
+        "id": "y2"
+       }
+      ],
+      "after": "(−1, 4)!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "In (x − 2)², the center's x is 2, not −2. The sign inside flips. Then take the square root of the right side for the radius!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y2"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "circleeq",
+       "at": "full",
+       "h": 2,
+       "k": -3,
+       "r": 5
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the radius?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Radius",
+      "right": 5,
+      "proof": "25 ÷ 5 = 5",
+      "tiles": [
+       5,
+       25,
+       12
+      ],
+      "slip": 25,
+      "then": [
+       {
+        "op": "center",
+        "id": "f"
+       },
+       {
+        "op": "radius",
+        "id": "f"
+       },
+       {
+        "op": "equation",
+        "id": "f"
+       }
+      ],
+      "hint": "Take the square root of 25.",
+      "not_yet": "Not quite yet. 25 is the radius squared. The radius is 5.",
+      "after": [
+       {
+        "t": "The signs flip for the center!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "5. The center is (2, −3)."
+    }
+   ]
+  }
+ ]
+}

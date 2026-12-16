@@ -1,0 +1,384 @@
+{
+ "id": "geo-mg1-1",
+ "tag": "MODELING · SHAPES",
+ "title": "Match the key feature",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "G-MG.A.1-1",
+  "name": "Describe real objects with geometric shapes",
+  "slip": "Picks a shape that misses the key feature"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "What shape is it?",
+  "problem": "What solid best models a tree trunk? A soccer ball? A tree trunk is modeled as a cylinder with radius 1 ft and height 20 ft. Volume in terms of π?",
+  "kid_answer": "",
+  "answer": "A cylinder; a sphere; 20π cubic feet",
+  "open": true
+ },
+ "facts": [
+  "1 × 1 = 1",
+  "1 × 20 = 20",
+  "20 × 2 = 40"
+ ],
+ "trick": "Look for the key feature. Round all over is a sphere. Round with flat ends is a cylinder. Flat faces and square corners is a box or cube.",
+ "end": "Match the key feature!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are some real things.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "bins",
+         "at": "full",
+         "bins": [
+          "cylinder",
+          "sphere",
+          "cube"
+         ],
+         "cards": [
+          "tree trunk",
+          "soccer ball",
+          "dice"
+         ]
+        }
+       ]
+      },
+      "Three real things and three solids."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is a cube a good model for a soccer ball?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A cube?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Does a ball have corners?",
+      "reply": {
+       "yes": [
+        "A ball has no corners.",
+        "A ball is round all over, so a sphere fits it."
+       ],
+       "no": "Right! No corners."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "A tree trunk is round, with flat ends: a cylinder.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "p",
+         "card": "tree trunk",
+         "bin": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "A soccer ball is round all over: a sphere.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "p",
+         "card": "soccer ball",
+         "bin": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Dice have flat faces and square corners: a cube.",
+       "do": [
+        {
+         "op": "drop",
+         "id": "p",
+         "card": "dice",
+         "bin": 2,
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "roundsolid",
+       "at": "full",
+       "shape": "cylinder",
+       "r": 1,
+       "h": 20
+      },
+      {
+       "op": "formula",
+       "id": "y"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! The trunk has radius 1 foot and height 20 feet. What is its volume?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Volume",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "20π cubic feet",
+        "hear": "20π cubic feet"
+       },
+       {
+        "id": "no",
+        "t": "40π cubic feet",
+        "hear": "40π cubic feet"
+       }
+      ],
+      "right": "ok",
+      "hint": "π × r² × h, and 1² is 1.",
+      "not_yet": "Not quite yet. 40π doubles it. π × 1² × 20 = 20π.",
+      "then": [
+       {
+        "op": "plug",
+        "id": "y"
+       },
+       {
+        "op": "answer",
+        "id": "y"
+       }
+      ],
+      "after": "20π!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Look for the key feature. Round all over is a sphere. Round with flat ends is a cylinder. Flat faces and square corners is a box or cube!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "bins",
+       "at": "full",
+       "bins": [
+        "cylinder",
+        "sphere",
+        "cube"
+       ],
+       "cards": [
+        "tree trunk",
+        "soccer ball",
+        "dice"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What solid models a soccer ball?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Soccer ball",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "sphere",
+        "hear": "sphere"
+       },
+       {
+        "id": "no",
+        "t": "cube",
+        "hear": "cube"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is a ball round all over?",
+      "not_yet": "Not quite yet. A cube has corners. A ball is round all over: a sphere.",
+      "then": [
+       {
+        "op": "drop",
+        "id": "f",
+        "card": "tree trunk",
+        "bin": 0
+       },
+       {
+        "op": "drop",
+        "id": "f",
+        "card": "soccer ball",
+        "bin": 1
+       },
+       {
+        "op": "drop",
+        "id": "f",
+        "card": "dice",
+        "bin": 2
+       }
+      ],
+      "after": [
+       {
+        "t": "Match the key feature!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "A sphere. Match the key feature."
+    }
+   ]
+  }
+ ]
+}

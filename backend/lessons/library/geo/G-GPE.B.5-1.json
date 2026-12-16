@@ -1,0 +1,390 @@
+{
+ "id": "geo-gpe5-1",
+ "tag": "SLOPE · PARALLEL LINES",
+ "title": "Parallel lines share a slope",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "G-GPE.B.5-1",
+  "name": "Know parallel lines have equal slopes",
+  "slip": "Uses the negative slope"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Same steepness",
+  "problem": "A line has slope 2/3. What is the slope of a parallel line? Are y = 4x + 1 and y = 4x − 7 parallel?",
+  "kid_answer": "",
+  "answer": "2/3; yes",
+  "open": true
+ },
+ "facts": [
+  "0 − 2 = −2",
+  "1 + 2 = 3"
+ ],
+ "trick": "Parallel lines never meet, so they climb at the same steepness. Same slope, not the negative.",
+ "end": "Parallel lines share a slope!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a line.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "coordgrid",
+         "at": "full",
+         "big": true,
+         "xmin": -1,
+         "xmax": 6,
+         "ymin": -3,
+         "ymax": 5
+        },
+        {
+         "op": "line",
+         "id": "p",
+         "m": 0.6666666666666666,
+         "b": 1,
+         "color": "sun",
+         "name": "a"
+        }
+       ]
+      },
+      "A line with slope 2/3."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Do parallel lines climb at the same steepness?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same steepness?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "They never get closer or farther apart.",
+      "reply": {
+       "no": [
+        "They do!",
+        "If one were steeper, they'd meet. Parallel lines climb the same."
+       ],
+       "yes": "Right! Same steepness."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "This line goes up 2 for every 3 across. Slope 2/3.",
+       "do": [
+        {
+         "op": "rise",
+         "id": "p",
+         "from": [
+          0,
+          1
+         ],
+         "to": [
+          3,
+          3
+         ],
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Draw a parallel line lower down. It goes up 2 for 3 across too.",
+       "do": [
+        {
+         "op": "line",
+         "id": "p",
+         "m": 0.6666666666666666,
+         "b": -2,
+         "color": "orange",
+         "name": "b",
+         "when": 0.3
+        },
+        {
+         "op": "rise",
+         "id": "p",
+         "from": [
+          0,
+          -2
+         ],
+         "to": [
+          3,
+          0
+         ],
+         "when": 0.7
+        }
+       ]
+      },
+      "Same slope, so they never meet. A negative slope would tilt the other way and cross."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "coordgrid",
+       "at": "full",
+       "big": true,
+       "xmin": -3,
+       "xmax": 4,
+       "ymin": -8,
+       "ymax": 8
+      },
+      {
+       "op": "line",
+       "id": "y",
+       "m": 4,
+       "b": 1,
+       "color": "sun"
+      },
+      {
+       "op": "line",
+       "id": "y",
+       "m": 4,
+       "b": -7,
+       "color": "orange"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Are y = 4x + 1 and y = 4x − 7 parallel?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Parallel?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Compare the numbers in front of x.",
+      "not_yet": "Not quite yet. Both have slope 4, so they're parallel.",
+      "then": [],
+      "after": "Yes! Both slope 4."
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Parallel lines never meet, so they climb at the same steepness. Same slope, not the negative!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "coordgrid",
+       "at": "full",
+       "big": true,
+       "xmin": -1,
+       "xmax": 6,
+       "ymin": -3,
+       "ymax": 5
+      },
+      {
+       "op": "line",
+       "id": "f",
+       "m": 0.6666666666666666,
+       "b": 1,
+       "color": "sun"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the slope of a parallel line?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Parallel slope",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "2/3",
+        "hear": "2/3"
+       },
+       {
+        "id": "no",
+        "t": "−2/3",
+        "hear": "−2/3"
+       }
+      ],
+      "right": "ok",
+      "hint": "Do parallel lines tilt the same way?",
+      "not_yet": "Not quite yet. −2/3 tilts the other way and would cross. Parallel keeps 2/3.",
+      "then": [
+       {
+        "op": "line",
+        "id": "f",
+        "m": 0.6666666666666666,
+        "b": -2,
+        "color": "orange"
+       }
+      ],
+      "after": [
+       {
+        "t": "Parallel lines share a slope!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "2/3. Parallel lines share a slope."
+    }
+   ]
+  }
+ ]
+}

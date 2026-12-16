@@ -1,0 +1,475 @@
+{
+ "id": "geo-gpe6-1",
+ "tag": "COORDINATES · PARTS OF A SEGMENT",
+ "title": "Add the parts first",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "G-GPE.B.6-1",
+  "name": "Find a point that divides a segment in a given ratio",
+  "slip": "Uses 2/3 of the way for a 2:3 split"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Split the segment",
+  "problem": "Find the point that divides the segment from (0, 0) to (10, 5) in the ratio 2:3.",
+  "kid_answer": "",
+  "answer": "(4, 2)",
+  "open": true
+ },
+ "facts": [
+  "2 + 3 = 5",
+  "10 ÷ 5 = 2",
+  "5 ÷ 5 = 1",
+  "2 × 2 = 4",
+  "1 + 2 = 3",
+  "7 − 1 = 6",
+  "6 ÷ 3 = 2",
+  "4 − 1 = 3",
+  "3 ÷ 3 = 1",
+  "1 + 1 = 2",
+  "10 × 2 = 20",
+  "20 ÷ 3 = 6 2/3",
+  "10 ÷ 3 = 3 1/3"
+ ],
+ "trick": "A 2:3 split makes 2 + 3 = 5 equal parts. The point is 2 of the 5 parts along, so 2/5 of the way, not 2/3.",
+ "end": "Add the parts first!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a segment.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "coordgrid",
+         "at": "full",
+         "big": true,
+         "xmin": 0,
+         "xmax": 10,
+         "ymin": 0,
+         "ymax": 6
+        },
+        {
+         "op": "segment",
+         "id": "p",
+         "from": [
+          0,
+          0
+         ],
+         "to": [
+          10,
+          5
+         ],
+         "color": "orange"
+        },
+        {
+         "op": "point",
+         "id": "p",
+         "x": 0,
+         "y": 0,
+         "label": "(0, 0)",
+         "color": "sun"
+        },
+        {
+         "op": "point",
+         "id": "p",
+         "x": 10,
+         "y": 5,
+         "label": "(10, 5)",
+         "color": "sun"
+        }
+       ]
+      },
+      "A segment from (0, 0) to (10, 5)."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the point 2/3 of the way along?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "2/3 of the way?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "2 parts and 3 parts make how many in all?",
+      "reply": {
+       "yes": [
+        "Count all the parts.",
+        "2 parts and 3 parts make 5. The point is 2 of the 5."
+       ],
+       "no": "Right! Count all the parts."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "2 parts and 3 parts make 5 equal parts.",
+       "do": [
+        {
+         "op": "point",
+         "id": "p",
+         "x": 2,
+         "y": 1,
+         "color": "lime",
+         "when": 0.2
+        },
+        {
+         "op": "point",
+         "id": "p",
+         "x": 4,
+         "y": 2,
+         "color": "lime",
+         "when": 0.35
+        },
+        {
+         "op": "point",
+         "id": "p",
+         "x": 6,
+         "y": 3,
+         "color": "lime",
+         "when": 0.5
+        },
+        {
+         "op": "point",
+         "id": "p",
+         "x": 8,
+         "y": 4,
+         "color": "lime",
+         "when": 0.65
+        }
+       ]
+      },
+      "Each part is 2 across and 1 up.",
+      {
+       "t": "Count 2 parts from the start: (4, 2).",
+       "do": [
+        {
+         "op": "point",
+         "id": "p",
+         "x": 4,
+         "y": 2,
+         "label": "(4, 2)",
+         "color": "sun",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "coordgrid",
+       "at": "full",
+       "big": true,
+       "xmin": 0,
+       "xmax": 8,
+       "ymin": 0,
+       "ymax": 5
+      },
+      {
+       "op": "segment",
+       "id": "y",
+       "from": [
+        1,
+        1
+       ],
+       "to": [
+        7,
+        4
+       ],
+       "color": "orange"
+      },
+      {
+       "op": "point",
+       "id": "y",
+       "x": 1,
+       "y": 1,
+       "label": "(1, 1)",
+       "color": "sun"
+      },
+      {
+       "op": "point",
+       "id": "y",
+       "x": 7,
+       "y": 4,
+       "label": "(7, 4)",
+       "color": "sun"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Find the point that splits this segment in the ratio 1:2."
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The point",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "(3, 2)",
+        "hear": "(3, 2)"
+       },
+       {
+        "id": "no",
+        "t": "(5, 3)",
+        "hear": "(5, 3)"
+       }
+      ],
+      "right": "ok",
+      "hint": "1 part and 2 parts make 3. Go 1 of the 3.",
+      "not_yet": "Not quite yet. 1:2 makes 3 parts, and each is 2 across and 1 up. One part along is (3, 2).",
+      "then": [
+       {
+        "op": "point",
+        "id": "y",
+        "x": 3,
+        "y": 2,
+        "label": "(3, 2)",
+        "color": "sun"
+       }
+      ],
+      "after": "(3, 2)!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A 2:3 split makes 2 + 3 = 5 equal parts. The point is 2 of the 5 parts along, so 2/5 of the way, not 2/3!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "coordgrid",
+       "at": "full",
+       "big": true,
+       "xmin": 0,
+       "xmax": 10,
+       "ymin": 0,
+       "ymax": 6
+      },
+      {
+       "op": "segment",
+       "id": "f",
+       "from": [
+        0,
+        0
+       ],
+       "to": [
+        10,
+        5
+       ],
+       "color": "orange"
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "x": 0,
+       "y": 0,
+       "label": "(0, 0)",
+       "color": "sun"
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "x": 10,
+       "y": 5,
+       "label": "(10, 5)",
+       "color": "sun"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which point splits it 2:3?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The point",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "(4, 2)",
+        "hear": "(4, 2)"
+       },
+       {
+        "id": "no",
+        "t": "(6 2/3, 3 1/3)",
+        "hear": "(6 2/3, 3 1/3)"
+       }
+      ],
+      "right": "ok",
+      "hint": "2:3 makes how many parts?",
+      "not_yet": "Not quite yet. (6 2/3, 3 1/3) is 2/3 of the way. 2:3 makes 5 parts, so go 2/5: (4, 2).",
+      "then": [
+       {
+        "op": "point",
+        "id": "f",
+        "x": 4,
+        "y": 2,
+        "label": "(4, 2)",
+        "color": "sun"
+       }
+      ],
+      "after": [
+       {
+        "t": "Add the parts first!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "(4, 2). Add the parts first."
+    }
+   ]
+  }
+ ]
+}

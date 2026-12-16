@@ -1,0 +1,479 @@
+{
+ "id": "geo-gpe7-2",
+ "tag": "COORDINATES · AREA",
+ "title": "Height goes straight up",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "G-GPE.B.7-2",
+  "name": "Find areas of triangles and rectangles on the plane",
+  "slip": "Uses a slanted side as the height"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Area on a grid",
+  "problem": "Find the area of the triangle with corners (0, 0), (6, 0), (2, 5).",
+  "kid_answer": "",
+  "answer": "15",
+  "open": true
+ },
+ "facts": [
+  "6 × 5 = 30",
+  "30 ÷ 2 = 15",
+  "5 − 1 = 4",
+  "4 − 1 = 3",
+  "4 × 3 = 12"
+ ],
+ "trick": "The height is straight up from the base to the top corner, at a right angle. A slanted side is longer and isn't the height.",
+ "end": "Height goes straight up!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a triangle.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "coordgrid",
+         "at": "full",
+         "big": true,
+         "xmin": 0,
+         "xmax": 7,
+         "ymin": 0,
+         "ymax": 6
+        },
+        {
+         "op": "shape",
+         "id": "p",
+         "points": [
+          [
+           0,
+           0
+          ],
+          [
+           6,
+           0
+          ],
+          [
+           2,
+           5
+          ]
+         ],
+         "color": "orange",
+         "name": "T"
+        }
+       ]
+      },
+      "A triangle with corners (0, 0), (6, 0) and (2, 5)."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the height one of the slanted sides?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A slanted side?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Height stands straight up from the base.",
+      "reply": {
+       "yes": [
+        "Height goes straight up.",
+        "A slanted side leans, so it's longer than the height."
+       ],
+       "no": "Right! Straight up."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The base lies flat, from 0 to 6. It's 6.",
+       "do": [
+        {
+         "op": "segment",
+         "id": "p",
+         "from": [
+          0,
+          0
+         ],
+         "to": [
+          6,
+          0
+         ],
+         "color": "sun",
+         "label": "6",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "The height goes straight up from the base to the top corner: 5.",
+       "do": [
+        {
+         "op": "segment",
+         "id": "p",
+         "from": [
+          2,
+          0
+         ],
+         "to": [
+          2,
+          5
+         ],
+         "color": "lime",
+         "label": "5",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Half of base times height: 6 times 5 is 30, and half is 15.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "½ × 6 × 5",
+          "= ½ × 30 = 15"
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "coordgrid",
+       "at": "full",
+       "big": true,
+       "xmin": 0,
+       "xmax": 6,
+       "ymin": 0,
+       "ymax": 5
+      },
+      {
+       "op": "shape",
+       "id": "y",
+       "points": [
+        [
+         1,
+         1
+        ],
+        [
+         5,
+         1
+        ],
+        [
+         5,
+         4
+        ],
+        [
+         1,
+         4
+        ]
+       ],
+       "color": "orange"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Find the area of this rectangle."
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Area",
+      "right": 12,
+      "proof": "4 × 3 = 12",
+      "tiles": [
+       12,
+       14,
+       7
+      ],
+      "slip": 14,
+      "then": [
+       {
+        "op": "segment",
+        "id": "y",
+        "from": [
+         1,
+         1
+        ],
+        "to": [
+         5,
+         1
+        ],
+        "color": "sun",
+        "label": "4"
+       },
+       {
+        "op": "segment",
+        "id": "y",
+        "from": [
+         1,
+         1
+        ],
+        "to": [
+         1,
+         4
+        ],
+        "color": "lime",
+        "label": "3"
+       }
+      ],
+      "hint": "5 − 1 across, and 4 − 1 up.",
+      "not_yet": "Not quite yet. 14 goes all the way round. Area is 4 × 3 = 12.",
+      "after": "12!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The height is straight up from the base to the top corner, at a right angle. A slanted side is longer and isn't the height!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "coordgrid",
+       "at": "full",
+       "big": true,
+       "xmin": 0,
+       "xmax": 7,
+       "ymin": 0,
+       "ymax": 6
+      },
+      {
+       "op": "shape",
+       "id": "f",
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         6,
+         0
+        ],
+        [
+         2,
+         5
+        ]
+       ],
+       "color": "orange",
+       "name": "T"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the triangle's area?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Area",
+      "right": 15,
+      "proof": "30 ÷ 2 = 15",
+      "tiles": [
+       15,
+       30,
+       18
+      ],
+      "slip": 30,
+      "then": [
+       {
+        "op": "segment",
+        "id": "f",
+        "from": [
+         0,
+         0
+        ],
+        "to": [
+         6,
+         0
+        ],
+        "color": "sun",
+        "label": "6"
+       },
+       {
+        "op": "segment",
+        "id": "f",
+        "from": [
+         2,
+         0
+        ],
+        "to": [
+         2,
+         5
+        ],
+        "color": "lime",
+        "label": "5"
+       }
+      ],
+      "hint": "Half of base times height.",
+      "not_yet": "Not quite yet. 30 forgets the half. 30 ÷ 2 = 15.",
+      "after": [
+       {
+        "t": "Height goes straight up!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "15. Height goes straight up."
+    }
+   ]
+  }
+ ]
+}
