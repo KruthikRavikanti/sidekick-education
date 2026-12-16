@@ -10,7 +10,7 @@ KIT.piece('complexplane', {
     s.Z.forEach((z, i) => { if (s.sz[z.name]) h += LN(G.X(0), G.Y(0), G.X(z.re), G.Y(z.im), cols[i], 3); h += dot(z.re, z.im, cols[i], z.name, 'z' + esc(z.name)); const sq = z.re * z.re + z.im * z.im, r = Math.sqrt(sq); L.push([z.name + ' = ' + P.T(z.re, z.im), i === 1 ? 'lm' : i ? '' : 'or']);
       if (s.cj[z.name]) { h += LN(G.X(z.re), G.Y(z.im), G.X(z.re), G.Y(-z.im), C.sand, 2, 'stroke-dasharray="5 6"') + dot(z.re, -z.im, C.sand, '', ''); L.push(['mirror of ' + z.name + ' = ' + P.T(z.re, -z.im), 's']); }
       if (s.sz[z.name]) L.push(['distance of ' + z.name + ' from 0 = ' + (Number.isInteger(r) ? r : '√' + sq + ' ≈ ' + fnum(r)), 's']);
-      if (s.tn[z.name]) { h += dot(-z.im, z.re, C.sun, 'i' + z.name, ''); L.push(['i × ' + z.name + ' = ' + P.T(-z.im, z.re) + ': a quarter turn', 's sun']); } });
+      if (s.tn[z.name]) { h += dot(-z.im, z.re, C.sun, /^i[a-z]/.test(z.name) ? 'i²' + z.name.slice(1) : 'i' + z.name, ''); L.push(['i × ' + z.name + ' = ' + P.T(-z.im, z.re) + ': a quarter turn', 's sun']); } });
     if (s.sum) { const a = P.get(s, s.sum[0]), b = P.get(s, s.sum[1]), re = a.re + b.re, im = a.im + b.im; h += `<g data-part="sum" data-k="sum">${LN(G.X(a.re), G.Y(a.im), G.X(lim(re, -6, 6)), G.Y(lim(im, -6, 6)), C.sun, 2, 'stroke-dasharray="5 6"')}${LN(G.X(b.re), G.Y(b.im), G.X(lim(re, -6, 6)), G.Y(lim(im, -6, 6)), C.sun, 2, 'stroke-dasharray="5 6"')}${dot(re, im, C.sun, a.name + ' + ' + b.name, '')}</g>`; L.push([a.name + ' + ' + b.name + ' = ' + P.T(re, im), 'sun']); }
     h += '<g data-part="lines">' + L.map((q, i) => `<text x="${8 + 12 * u + 22}" y="${44 + i * 34}" class="kt l ${q[1]}">${esc(q[0])}</text>`).join('') + '</g>';
     return SVG(660, 8 + 12 * u + 8, h); },

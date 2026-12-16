@@ -1,0 +1,372 @@
+{
+ "id": "pc-vm5-1",
+ "tag": "VECTORS · SCALING",
+ "title": "Times a positive number: longer, same way",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "N-VM.B.5-1",
+  "name": "Scale vectors graphically",
+  "slip": "Thinks scaling turns the vector"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Stretch it",
+  "problem": "3⟨2, −1⟩ = ?",
+  "kid_answer": "",
+  "answer": "⟨6, −3⟩",
+  "open": true
+ },
+ "facts": [
+  "3 × 2 = 6",
+  "3 × −1 = −3",
+  "2 × 2 = 4",
+  "2 × −1 = −2"
+ ],
+ "trick": "Multiplying by a positive number stretches the arrow and keeps its direction. Multiply both parts by the number.",
+ "end": "Times a positive number: longer, same way!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a vector.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "vector",
+         "at": "full",
+         "vectors": [
+          {
+           "name": "v",
+           "x": 2,
+           "y": -1
+          }
+         ]
+        }
+       ]
+      },
+      "The vector v = ⟨2, −1⟩."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does 3 times v point a different way?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Different way?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Three copies of v, tip to tail.",
+      "reply": {
+       "yes": [
+        "Same way.",
+        "Three copies of v in a row all point the same way."
+       ],
+       "no": "Right! Same way, longer."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "3v is three copies of v, tip to tail.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "vector",
+         "at": "full",
+         "vectors": [
+          {
+           "name": "3v",
+           "x": 6,
+           "y": -3
+          },
+          {
+           "name": "v",
+           "x": 2,
+           "y": -1
+          }
+         ]
+        }
+       ]
+      },
+      "Multiply each part by 3: 3 × 2 = 6 and 3 × −1 = −3.",
+      "So 3v = ⟨6, −3⟩: three times as long, same direction."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "vector",
+       "at": "full",
+       "vectors": [
+        {
+         "name": "2v",
+         "x": 4,
+         "y": -2
+        },
+        {
+         "name": "v",
+         "x": 2,
+         "y": -1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Does multiplying a vector by 2 change its direction?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Change direction?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Look at 2v and v.",
+      "not_yet": "Not quite yet. 2v lies right along v. It's longer but points the same way.",
+      "then": [],
+      "after": "No!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Multiplying by a positive number stretches the arrow and keeps its direction. Multiply both parts by the number!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "vector",
+       "at": "full",
+       "vectors": [
+        {
+         "name": "v",
+         "x": 2,
+         "y": -1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is 3⟨2, −1⟩?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "3⟨2, −1⟩",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "⟨6, −3⟩",
+        "hear": "⟨6, −3⟩"
+       },
+       {
+        "id": "no",
+        "t": "⟨6, −1⟩",
+        "hear": "⟨6, −1⟩"
+       }
+      ],
+      "right": "ok",
+      "hint": "Multiply both parts.",
+      "not_yet": "Not quite yet. ⟨6, −1⟩ only multiplied one part, and that turns the arrow. Both: ⟨6, −3⟩.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "vector",
+        "at": "full",
+        "vectors": [
+         {
+          "name": "3v",
+          "x": 6,
+          "y": -3
+         },
+         {
+          "name": "v",
+          "x": 2,
+          "y": -1
+         }
+        ]
+       }
+      ],
+      "after": [
+       {
+        "t": "Times a positive number: longer, same way!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "⟨6, −3⟩."
+    }
+   ]
+  }
+ ]
+}

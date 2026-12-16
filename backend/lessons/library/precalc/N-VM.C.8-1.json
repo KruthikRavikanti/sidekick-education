@@ -1,0 +1,403 @@
+{
+ "id": "pc-vm8-1",
+ "tag": "MATRICES · ADDING",
+ "title": "Match spot to spot",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "N-VM.C.8-1",
+  "name": "Add and subtract matrices of the same size",
+  "slip": "Adds matrices of different sizes"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Add spot by spot",
+  "problem": "[[1, 2], [3, 4]] + [[5, 0], [1, 1]] = ?",
+  "kid_answer": "",
+  "answer": "[[6, 2], [4, 5]]",
+  "open": true
+ },
+ "facts": [
+  "1 + 5 = 6",
+  "2 + 0 = 2",
+  "3 + 1 = 4",
+  "4 + 1 = 5",
+  "2 × 2 = 4",
+  "2 × 3 = 6"
+ ],
+ "trick": "Add entries in the same spot: row 1 column 1 with row 1 column 1, and so on. So both matrices must be the same size.",
+ "end": "Match spot to spot!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the sum.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "[1 2; 3 4] + [5 0; 1 1]"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Two matrices to add."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does the top left 1 add to the top left 5?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "1 + 5?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "They sit in the same spot.",
+      "reply": {
+       "no": [
+        "They match.",
+        "Both sit at row 1, column 1, so they add."
+       ],
+       "yes": "Right! Same spot."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Same spots add: 1 + 5 = 6.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "matrixmath",
+         "at": "full",
+         "a": [
+          [
+           1,
+           2
+          ],
+          [
+           3,
+           4
+          ]
+         ],
+         "b": [
+          [
+           5,
+           0
+          ],
+          [
+           1,
+           1
+          ]
+         ]
+        },
+        {
+         "op": "cell",
+         "id": "w",
+         "r": 0,
+         "c": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "2 + 0 = 2, 3 + 1 = 4, 4 + 1 = 5.",
+       "do": [
+        {
+         "op": "all",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      },
+      "So the sum is [6 2; 4 5]."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "2 × 2 matrix",
+        "+ 2 × 3 matrix"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Can you add a 2 by 2 matrix to a 2 by 3 matrix?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Can you add?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Does every spot have a partner?",
+      "not_yet": "Not quite yet. The 2 by 3 has a third column with no partner, so they can't be added.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "no: sizes must match"
+       }
+      ],
+      "after": "No!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Add entries in the same spot: row 1 column 1 with row 1 column 1, and so on. So both matrices must be the same size!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "[1 2; 3 4] + [5 0; 1 1]"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the sum?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Sum",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "[6 2; 4 5]",
+        "hear": "[6 2; 4 5]"
+       },
+       {
+        "id": "no",
+        "t": "[6 0; 3 4]",
+        "hear": "[6 0; 3 4]"
+       }
+      ],
+      "right": "ok",
+      "hint": "Add every spot.",
+      "not_yet": "Not quite yet. That doesn't add every spot. 2 + 0 = 2, 3 + 1 = 4, 4 + 1 = 5.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "matrixmath",
+        "at": "full",
+        "a": [
+         [
+          1,
+          2
+         ],
+         [
+          3,
+          4
+         ]
+        ],
+        "b": [
+         [
+          5,
+          0
+         ],
+         [
+          1,
+          1
+         ]
+        ]
+       },
+       {
+        "op": "all",
+        "id": "f2"
+       }
+      ],
+      "after": [
+       {
+        "t": "Match spot to spot!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "[6 2; 4 5]. Match spot to spot."
+    }
+   ]
+  }
+ ]
+}

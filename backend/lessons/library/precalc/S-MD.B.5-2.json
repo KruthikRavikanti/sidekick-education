@@ -1,0 +1,400 @@
+{
+ "id": "pc-md5-2",
+ "tag": "PROBABILITY · CHOOSING",
+ "title": "Compare averages, not prizes",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "S-MD.B.5-2",
+  "name": "Compare strategies with expected values",
+  "slip": "Picks the option with the biggest prize"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Which is better?",
+  "problem": "Option A: a sure 50 dollars. Option B: a 10% chance of 400 dollars. Which has the higher expected value?",
+  "kid_answer": "",
+  "answer": "A (50 vs 40)",
+  "open": true
+ },
+ "facts": [
+  "1 + 9 = 10",
+  "400 ÷ 10 = 40",
+  "50 − 40 = 10",
+  "120 ÷ 2 = 60",
+  "60 − 50 = 10",
+  "1 + 1 = 2"
+ ],
+ "trick": "A big prize with a small chance can be worth less on average. Find each option's expected value and compare those.",
+ "end": "Compare averages, not prizes!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two options.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "A: sure $50",
+          "B: 10% chance of $400"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Two options."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does the bigger prize always have the higher expected value?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Bigger always better?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "How often do you win $400?",
+      "reply": {
+       "yes": [
+        "The chance matters.",
+        "$400 only comes 1 time in 10, so it averages much less."
+       ],
+       "no": "Right! The chance matters."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "B pays $400 one time in 10.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "expectedvalue",
+         "at": "full",
+         "outcomes": [
+          {
+           "label": "win",
+           "worth": 400,
+           "ways": 1
+          },
+          {
+           "label": "nothing",
+           "worth": 0,
+           "ways": 9
+          }
+         ],
+         "unit": "$"
+        }
+       ]
+      },
+      {
+       "t": "On average, that's $40 a try.",
+       "do": [
+        {
+         "op": "weigh",
+         "id": "w",
+         "when": 0.5
+        },
+        {
+         "op": "total",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      },
+      "A is a sure $50. 50 beats 40, so A is higher."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "expectedvalue",
+       "at": "full",
+       "outcomes": [
+        {
+         "label": "win",
+         "worth": 120,
+         "ways": 1
+        },
+        {
+         "label": "nothing",
+         "worth": 0,
+         "ways": 1
+        }
+       ],
+       "unit": "$"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Option C is a 50% chance of $120. Is C or A higher?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Higher",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "C",
+        "hear": "C"
+       },
+       {
+        "id": "no",
+        "t": "A",
+        "hear": "A"
+       }
+      ],
+      "right": "ok",
+      "hint": "Find C's expected value.",
+      "not_yet": "Not quite yet. C averages $120 ÷ 2 = $60, which beats $50.",
+      "then": [
+       {
+        "op": "weigh",
+        "id": "y"
+       },
+       {
+        "op": "total",
+        "id": "y"
+       }
+      ],
+      "after": "C!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A big prize with a small chance can be worth less on average. Find each option's expected value and compare those!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A: sure $50",
+        "B: 10% chance of $400"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which is higher?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Higher",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "A: $50 beats $40",
+        "hear": "A: $50 beats $40"
+       },
+       {
+        "id": "no",
+        "t": "B: $400 is bigger",
+        "hear": "B: $400 is bigger"
+       }
+      ],
+      "right": "ok",
+      "hint": "Compare the averages.",
+      "not_yet": "Not quite yet. $400 is the prize, but B averages only $40. A's $50 is higher.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "expectedvalue",
+        "at": "full",
+        "outcomes": [
+         {
+          "label": "win",
+          "worth": 400,
+          "ways": 1
+         },
+         {
+          "label": "nothing",
+          "worth": 0,
+          "ways": 9
+         }
+        ],
+        "unit": "$"
+       },
+       {
+        "op": "total",
+        "id": "f2"
+       }
+      ],
+      "after": [
+       {
+        "t": "Compare averages, not prizes!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "A. Compare averages, not prizes."
+    }
+   ]
+  }
+ ]
+}

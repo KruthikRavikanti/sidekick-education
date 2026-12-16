@@ -1,0 +1,351 @@
+{
+ "id": "pc-cn4-2",
+ "tag": "COMPLEX NUMBERS · POLAR FORM",
+ "title": "Distance and turn, from the positive real axis",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "N-CN.B.4-2",
+  "name": "Convert between rectangular and polar form",
+  "slip": "Uses an angle in the opposite quadrant"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Distance and angle",
+  "problem": "Write 1 + i in polar form.",
+  "kid_answer": "",
+  "answer": "√2(cos 45° + i sin 45°)",
+  "open": true
+ },
+ "facts": [
+  "1 + 1 = 2",
+  "90 ÷ 2 = 45",
+  "180 − 0 = 180"
+ ],
+ "trick": "Polar form gives how far the point is from 0 and how far it turns from the positive real axis. Check the picture so the angle points the right way.",
+ "end": "Distance and turn, from the positive real axis!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's 1 + i.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "complexplane",
+         "at": "full",
+         "z": [
+          {
+           "name": "z",
+           "re": 1,
+           "im": 1
+          }
+         ]
+        }
+       ]
+      },
+      "1 + i on the complex plane."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does 1 + i point halfway between the real axis and straight up?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Halfway?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "It goes 1 across and 1 up.",
+      "reply": {
+       "no": [
+        "It does.",
+        "Equal steps across and up point halfway: 45 degrees."
+       ],
+       "yes": "Right! Halfway, 45 degrees."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Its distance from 0 is the square root of 2.",
+       "do": [
+        {
+         "op": "size",
+         "id": "p",
+         "of": "z",
+         "when": 0.5
+        }
+       ]
+      },
+      "It turns halfway up from the positive real axis: 45 degrees.",
+      {
+       "t": "So 1 + i is √2 times cos 45° + i sin 45°.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "1 + i = √2(cos 45° + i sin 45°)"
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "complexplane",
+       "at": "full",
+       "z": [
+        {
+         "name": "z",
+         "re": -2,
+         "im": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! −2 points straight left. What is it in polar form?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "−2",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "2(cos 180° + i sin 180°)",
+        "hear": "2(cos 180° + i sin 180°)"
+       },
+       {
+        "id": "no",
+        "t": "2(cos 0° + i sin 0°)",
+        "hear": "2(cos 0° + i sin 0°)"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which way does −2 point?",
+      "not_yet": "Not quite yet. 0° points right, at +2. −2 points left: 180°.",
+      "then": [],
+      "after": "180°!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Polar form gives how far the point is from 0 and how far it turns from the positive real axis. Check the picture so the angle points the right way!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "complexplane",
+       "at": "full",
+       "z": [
+        {
+         "name": "z",
+         "re": 1,
+         "im": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is 1 + i in polar form?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "1 + i",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "√2(cos 45° + i sin 45°)",
+        "hear": "√2(cos 45° + i sin 45°)"
+       },
+       {
+        "id": "no",
+        "t": "2(cos 45° + i sin 45°)",
+        "hear": "2(cos 45° + i sin 45°)"
+       }
+      ],
+      "right": "ok",
+      "hint": "Find the distance from 0 first.",
+      "not_yet": "Not quite yet. The distance is √(1 + 1) = √2, not 2.",
+      "then": [
+       {
+        "op": "size",
+        "id": "f",
+        "of": "z"
+       }
+      ],
+      "after": [
+       {
+        "t": "Distance and turn, from the positive real axis!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "√2(cos 45° + i sin 45°)."
+    }
+   ]
+  }
+ ]
+}

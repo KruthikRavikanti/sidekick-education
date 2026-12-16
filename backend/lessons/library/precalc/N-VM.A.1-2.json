@@ -1,0 +1,344 @@
+{
+ "id": "pc-vm1-2",
+ "tag": "VECTORS · NOTATION",
+ "title": "Length is the straight arrow, not a part",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "N-VM.A.1-2",
+  "name": "Use vector notation",
+  "slip": "Gives one part as the size"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "How long?",
+  "problem": "Find the magnitude of the vector ⟨3, 4⟩.",
+  "kid_answer": "",
+  "answer": "5",
+  "open": true
+ },
+ "facts": [
+  "3 × 3 = 9",
+  "4 × 4 = 16",
+  "9 + 16 = 25",
+  "5 × 5 = 25",
+  "25 ÷ 5 = 5",
+  "6 × 6 = 36",
+  "8 × 8 = 64",
+  "36 + 64 = 100",
+  "10 × 10 = 100",
+  "100 ÷ 10 = 10"
+ ],
+ "trick": "⟨3, 4⟩ means 3 across and 4 up. Its magnitude, written |v|, is the length of the arrow: √(3² + 4²).",
+ "end": "Length is the straight arrow, not a part!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a vector.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "vector",
+         "at": "full",
+         "vectors": [
+          {
+           "name": "v",
+           "x": 3,
+           "y": 4
+          }
+         ]
+        }
+       ]
+      },
+      "The vector v = ⟨3, 4⟩."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the arrow longer than 4?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Longer than 4?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "It goes 4 up and also 3 across.",
+      "reply": {
+       "no": [
+        "It's longer.",
+        "The arrow goes up 4 and across 3, so it's longer than either part."
+       ],
+       "yes": "Right! Longer than both parts."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "⟨3, 4⟩ means 3 right and 4 up.",
+       "do": [
+        {
+         "op": "parts",
+         "id": "p",
+         "name": "v",
+         "when": 0.5
+        }
+       ]
+      },
+      "The arrow is the long side of a right triangle.",
+      {
+       "t": "9 + 16 = 25, and the square root is 5. So |v| = 5.",
+       "do": [
+        {
+         "op": "length",
+         "id": "p",
+         "name": "v",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "vector",
+       "at": "full",
+       "vectors": [
+        {
+         "name": "w",
+         "x": -6,
+         "y": 8
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What is the magnitude of ⟨−6, 8⟩?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "|w|",
+      "right": 10,
+      "proof": "100 ÷ 10 = 10",
+      "tiles": [
+       10,
+       8,
+       14
+      ],
+      "slip": 8,
+      "then": [
+       {
+        "op": "length",
+        "id": "y",
+        "name": "w"
+       }
+      ],
+      "hint": "Square both parts, even the negative one.",
+      "not_yet": "Not quite yet. 8 is just the up part. 36 + 64 = 100, so the length is 10.",
+      "after": "10!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "⟨3, 4⟩ means 3 across and 4 up. Its magnitude, written |v|, is the length of the arrow: √(3² + 4²)!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "vector",
+       "at": "full",
+       "vectors": [
+        {
+         "name": "v",
+         "x": 3,
+         "y": 4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the magnitude of ⟨3, 4⟩?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "|⟨3, 4⟩|",
+      "right": 5,
+      "proof": "25 ÷ 5 = 5",
+      "tiles": [
+       5,
+       4,
+       7
+      ],
+      "slip": 4,
+      "then": [
+       {
+        "op": "length",
+        "id": "f",
+        "name": "v"
+       }
+      ],
+      "hint": "Use the whole arrow.",
+      "not_yet": "Not quite yet. 4 is only the up part. The arrow is √25 = 5.",
+      "after": [
+       {
+        "t": "Length is the straight arrow, not a part!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "5."
+    }
+   ]
+  }
+ ]
+}

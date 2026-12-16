@@ -1480,55 +1480,55 @@ n,subskill_id,grade,subject,domain,skill,subskill,status,file,check,robot,checke
 1479,W.11-12.7-1,11-12,Reading/ELA,Writing,Sustained research,"Conduct sustained research to answer a question or solve a problem, synthesizing multiple sources",done,ela11-12/W.11-12.7-1.json,pass,pass,2026-12-15 22:14,11-12 writing
 1480,W.11-12.8-1,11-12,Reading/ELA,Writing,Evaluate and integrate sources,Assess strengths and limits of sources for the task; integrate information selectively; avoid plagiarism; cite properly,done,ela11-12/W.11-12.8-1.json,pass,pass,2026-12-15 22:15,11-12 writing
 1481,W.11-12.9-1,11-12,Reading/ELA,Writing,Evidence from texts,Draw evidence from literary or informational texts to support analysis,done,ela11-12/W.11-12.9-1.json,pass,pass,2026-12-15 22:15,11-12 writing
-1482,A-APR.C.5-1,Precalculus / advanced (+),Math,Polynomials & Rational Expressions,Binomial Theorem,Expand (x + y)^n with the Binomial Theorem,todo,precalc/A-APR.C.5-1.json,,,,
-1483,A-APR.D.7-1,Precalculus / advanced (+),Math,Polynomials & Rational Expressions,Operate on rational expressions,"Add, subtract, multiply, divide rational expressions",todo,precalc/A-APR.D.7-1.json,,,,
-1484,A-REI.C.8-1,Precalculus / advanced (+),Math,Reasoning with Equations & Inequalities,Systems as matrix equations,Write a system as a matrix equation,todo,precalc/A-REI.C.8-1.json,,,,
-1485,A-REI.C.9-1,Precalculus / advanced (+),Math,Reasoning with Equations & Inequalities,Solve systems with inverse matrices,Use an inverse matrix to solve a system,todo,precalc/A-REI.C.9-1.json,,,,
-1486,F-TF.A.3-1,Precalculus / advanced (+),Math,Trigonometric Functions,Exact values from special triangles,"Find sin, cos, tan at pi/6, pi/4, pi/3",todo,precalc/F-TF.A.3-1.json,,,,
-1487,F-TF.A.3-2,Precalculus / advanced (+),Math,Trigonometric Functions,Exact values from special triangles,Use symmetry for related angles,todo,precalc/F-TF.A.3-2.json,,,,
-1488,F-TF.A.4-1,Precalculus / advanced (+),Math,Trigonometric Functions,Symmetry and periodicity,Explain odd and even trig functions,todo,precalc/F-TF.A.4-1.json,,,,
-1489,F-TF.A.4-2,Precalculus / advanced (+),Math,Trigonometric Functions,Symmetry and periodicity,Explain periodicity with the unit circle,todo,precalc/F-TF.A.4-2.json,,,,
-1490,F-TF.B.6-1,Precalculus / advanced (+),Math,Trigonometric Functions,Restrict trig domains for inverses,Restrict domains so trig functions are invertible,todo,precalc/F-TF.B.6-1.json,,,,
-1491,F-TF.B.7-1,Precalculus / advanced (+),Math,Trigonometric Functions,Solve trig equations with inverses,Solve trig equations in context with inverses,todo,precalc/F-TF.B.7-1.json,,,,
-1492,F-TF.C.9-1,Precalculus / advanced (+),Math,Trigonometric Functions,Addition and subtraction formulas,Use sum and difference formulas,todo,precalc/F-TF.C.9-1.json,,,,
-1493,G-C.A.4-1,Precalculus / advanced (+),Math,Circles,Construct tangent lines,Construct a tangent from an outside point,todo,precalc/G-C.A.4-1.json,,,,
-1494,G-GMD.A.2-1,Precalculus / advanced (+),Math,Geometric Measurement & Dimension,Cavalieri's principle for spheres,Argue the sphere volume formula informally,todo,precalc/G-GMD.A.2-1.json,,,,
-1495,G-GPE.A.2-1,Precalculus / advanced (+),Math,Expressing Geometric Properties with Equations,Parabola from focus and directrix,Derive a parabola equation from focus and directrix,todo,precalc/G-GPE.A.2-1.json,,,,
-1496,G-GPE.A.3-1,Precalculus / advanced (+),Math,Expressing Geometric Properties with Equations,Ellipses and hyperbolas,Derive equations from foci,todo,precalc/G-GPE.A.3-1.json,,,,
-1497,G-SRT.D.10-1,Precalculus / advanced (+),Math,"Similarity, Right Triangles & Trigonometry",Prove Laws of Sines and Cosines,Prove the Law of Sines and Law of Cosines,todo,precalc/G-SRT.D.10-1.json,,,,
-1498,G-SRT.D.11-1,Precalculus / advanced (+),Math,"Similarity, Right Triangles & Trigonometry",Use Laws of Sines and Cosines,Solve non-right triangles,todo,precalc/G-SRT.D.11-1.json,,,,
-1499,G-SRT.D.11-2,Precalculus / advanced (+),Math,"Similarity, Right Triangles & Trigonometry",Use Laws of Sines and Cosines,Apply to surveying and forces,todo,precalc/G-SRT.D.11-2.json,,,,
-1500,G-SRT.D.9-1,Precalculus / advanced (+),Math,"Similarity, Right Triangles & Trigonometry",Area = 1/2 ab sin C,Derive and use A = 1/2 ab sin(C),todo,precalc/G-SRT.D.9-1.json,,,,
-1501,N-CN.A.3-1,Precalculus / advanced (+),Math,Complex Numbers,"Conjugates, moduli, quotients",Find conjugates and use them to divide,todo,precalc/N-CN.A.3-1.json,,,,
-1502,N-CN.A.3-2,Precalculus / advanced (+),Math,Complex Numbers,"Conjugates, moduli, quotients",Find the modulus,todo,precalc/N-CN.A.3-2.json,,,,
-1503,N-CN.B.4-1,Precalculus / advanced (+),Math,Complex Numbers,Complex plane: rectangular and polar,Plot complex numbers on the complex plane,todo,precalc/N-CN.B.4-1.json,,,,
-1504,N-CN.B.4-2,Precalculus / advanced (+),Math,Complex Numbers,Complex plane: rectangular and polar,Convert between rectangular and polar form,todo,precalc/N-CN.B.4-2.json,,,,
-1505,N-CN.B.5-1,Precalculus / advanced (+),Math,Complex Numbers,Complex operations geometrically,Show addition and multiplication on the complex plane,todo,precalc/N-CN.B.5-1.json,,,,
-1506,N-CN.B.5-2,Precalculus / advanced (+),Math,Complex Numbers,Complex operations geometrically,Use rotation to understand multiplication by i,todo,precalc/N-CN.B.5-2.json,,,,
-1507,N-CN.B.6-1,Precalculus / advanced (+),Math,Complex Numbers,Distance and midpoint in the complex plane,Find distance as the modulus of the difference,todo,precalc/N-CN.B.6-1.json,,,,
-1508,N-CN.C.8-1,Precalculus / advanced (+),Math,Complex Numbers,Polynomial identities with complex numbers,Factor x^2 + 4 as (x + 2i)(x - 2i),todo,precalc/N-CN.C.8-1.json,,,,
-1509,N-CN.C.9-1,Precalculus / advanced (+),Math,Complex Numbers,Fundamental Theorem of Algebra,Know a degree n polynomial has n complex roots (with multiplicity),todo,precalc/N-CN.C.9-1.json,,,,
-1510,N-VM.A.1-1,Precalculus / advanced (+),Math,Vectors & Matrices,Vectors: magnitude and direction,Recognize vector quantities,todo,precalc/N-VM.A.1-1.json,,,,
-1511,N-VM.A.1-2,Precalculus / advanced (+),Math,Vectors & Matrices,Vectors: magnitude and direction,Use vector notation,todo,precalc/N-VM.A.1-2.json,,,,
-1512,N-VM.A.2-1,Precalculus / advanced (+),Math,Vectors & Matrices,Vector components,Find components by subtracting initial from terminal point,todo,precalc/N-VM.A.2-1.json,,,,
-1513,N-VM.A.3-1,Precalculus / advanced (+),Math,Vectors & Matrices,Velocity problems with vectors,Solve problems with velocity and forces as vectors,todo,precalc/N-VM.A.3-1.json,,,,
-1514,N-VM.B.4-1,Precalculus / advanced (+),Math,Vectors & Matrices,Add and subtract vectors,"Add vectors end to end, by components, and parallelogram rule",todo,precalc/N-VM.B.4-1.json,,,,
-1515,N-VM.B.4-2,Precalculus / advanced (+),Math,Vectors & Matrices,Add and subtract vectors,Find magnitude and direction of a sum,todo,precalc/N-VM.B.4-2.json,,,,
-1516,N-VM.B.4-3,Precalculus / advanced (+),Math,Vectors & Matrices,Add and subtract vectors,Subtract vectors as adding the opposite,todo,precalc/N-VM.B.4-3.json,,,,
-1517,N-VM.B.5-1,Precalculus / advanced (+),Math,Vectors & Matrices,Scalar multiplication of vectors,Scale vectors graphically,todo,precalc/N-VM.B.5-1.json,,,,
-1518,N-VM.B.5-2,Precalculus / advanced (+),Math,Vectors & Matrices,Scalar multiplication of vectors,Compute magnitude of cv,todo,precalc/N-VM.B.5-2.json,,,,
-1519,N-VM.C.10-1,Precalculus / advanced (+),Math,Vectors & Matrices,Zero and identity matrices; determinant,Use zero and identity matrices,todo,precalc/N-VM.C.10-1.json,,,,
-1520,N-VM.C.10-2,Precalculus / advanced (+),Math,Vectors & Matrices,Zero and identity matrices; determinant,Know a square matrix has an inverse when the determinant is nonzero,todo,precalc/N-VM.C.10-2.json,,,,
-1521,N-VM.C.11-1,Precalculus / advanced (+),Math,Vectors & Matrices,Matrix times vector,Multiply a vector by a matrix,todo,precalc/N-VM.C.11-1.json,,,,
-1522,N-VM.C.12-1,Precalculus / advanced (+),Math,Vectors & Matrices,2x2 matrices as transformations,Interpret the determinant as area scaling,todo,precalc/N-VM.C.12-1.json,,,,
-1523,N-VM.C.6-1,Precalculus / advanced (+),Math,Vectors & Matrices,Matrices to represent data,Use matrices to organize data,todo,precalc/N-VM.C.6-1.json,,,,
-1524,N-VM.C.7-1,Precalculus / advanced (+),Math,Vectors & Matrices,Multiply matrices by scalars,Multiply every entry by a scalar,todo,precalc/N-VM.C.7-1.json,,,,
-1525,N-VM.C.8-1,Precalculus / advanced (+),Math,Vectors & Matrices,"Add, subtract, multiply matrices",Add and subtract matrices of the same size,todo,precalc/N-VM.C.8-1.json,,,,
-1526,N-VM.C.8-2,Precalculus / advanced (+),Math,Vectors & Matrices,"Add, subtract, multiply matrices",Multiply matrices with matching dimensions,todo,precalc/N-VM.C.8-2.json,,,,
-1527,N-VM.C.9-1,Precalculus / advanced (+),Math,Vectors & Matrices,Matrix multiplication is not commutative,Know AB may not equal BA,todo,precalc/N-VM.C.9-1.json,,,,
-1528,S-MD.A.1-1,Precalculus / advanced (+),Math,Using Probability to Make Decisions,Random variables and distributions,Define a random variable and graph its distribution,todo,precalc/S-MD.A.1-1.json,,,,
-1529,S-MD.A.2-1,Precalculus / advanced (+),Math,Using Probability to Make Decisions,Expected value,Calculate expected value as the mean of the distribution,todo,precalc/S-MD.A.2-1.json,,,,
-1530,S-MD.A.3-1,Precalculus / advanced (+),Math,Using Probability to Make Decisions,Theoretical probability distributions,Build distributions from theoretical probabilities,todo,precalc/S-MD.A.3-1.json,,,,
-1531,S-MD.A.4-1,Precalculus / advanced (+),Math,Using Probability to Make Decisions,Empirical probability distributions,Build distributions from observed frequencies,todo,precalc/S-MD.A.4-1.json,,,,
-1532,S-MD.B.5-1,Precalculus / advanced (+),Math,Using Probability to Make Decisions,Decisions with expected value,Find expected payoff of a game,todo,precalc/S-MD.B.5-1.json,,,,
-1533,S-MD.B.5-2,Precalculus / advanced (+),Math,Using Probability to Make Decisions,Decisions with expected value,Compare strategies with expected values,todo,precalc/S-MD.B.5-2.json,,,,
+1482,A-APR.C.5-1,Precalculus / advanced (+),Math,Polynomials & Rational Expressions,Binomial Theorem,Expand (x + y)^n with the Binomial Theorem,done,precalc/A-APR.C.5-1.json,pass,pass,2026-12-15 22:21,precalc
+1483,A-APR.D.7-1,Precalculus / advanced (+),Math,Polynomials & Rational Expressions,Operate on rational expressions,"Add, subtract, multiply, divide rational expressions",done,precalc/A-APR.D.7-1.json,pass,pass,2026-12-15 22:21,precalc
+1484,A-REI.C.8-1,Precalculus / advanced (+),Math,Reasoning with Equations & Inequalities,Systems as matrix equations,Write a system as a matrix equation,done,precalc/A-REI.C.8-1.json,pass,pass,2026-12-15 22:21,precalc
+1485,A-REI.C.9-1,Precalculus / advanced (+),Math,Reasoning with Equations & Inequalities,Solve systems with inverse matrices,Use an inverse matrix to solve a system,done,precalc/A-REI.C.9-1.json,pass,pass,2026-12-15 22:30,precalc
+1486,F-TF.A.3-1,Precalculus / advanced (+),Math,Trigonometric Functions,Exact values from special triangles,"Find sin, cos, tan at pi/6, pi/4, pi/3",done,precalc/F-TF.A.3-1.json,pass,pass,2026-12-15 22:22,precalc
+1487,F-TF.A.3-2,Precalculus / advanced (+),Math,Trigonometric Functions,Exact values from special triangles,Use symmetry for related angles,done,precalc/F-TF.A.3-2.json,pass,pass,2026-12-15 22:22,precalc
+1488,F-TF.A.4-1,Precalculus / advanced (+),Math,Trigonometric Functions,Symmetry and periodicity,Explain odd and even trig functions,done,precalc/F-TF.A.4-1.json,pass,pass,2026-12-15 22:22,precalc
+1489,F-TF.A.4-2,Precalculus / advanced (+),Math,Trigonometric Functions,Symmetry and periodicity,Explain periodicity with the unit circle,done,precalc/F-TF.A.4-2.json,pass,pass,2026-12-15 22:23,precalc
+1490,F-TF.B.6-1,Precalculus / advanced (+),Math,Trigonometric Functions,Restrict trig domains for inverses,Restrict domains so trig functions are invertible,done,precalc/F-TF.B.6-1.json,pass,pass,2026-12-15 22:26,precalc
+1491,F-TF.B.7-1,Precalculus / advanced (+),Math,Trigonometric Functions,Solve trig equations with inverses,Solve trig equations in context with inverses,done,precalc/F-TF.B.7-1.json,pass,pass,2026-12-15 22:23,precalc
+1492,F-TF.C.9-1,Precalculus / advanced (+),Math,Trigonometric Functions,Addition and subtraction formulas,Use sum and difference formulas,done,precalc/F-TF.C.9-1.json,pass,pass,2026-12-15 22:23,precalc
+1493,G-C.A.4-1,Precalculus / advanced (+),Math,Circles,Construct tangent lines,Construct a tangent from an outside point,done,precalc/G-C.A.4-1.json,pass,pass,2026-12-15 22:29,precalc
+1494,G-GMD.A.2-1,Precalculus / advanced (+),Math,Geometric Measurement & Dimension,Cavalieri's principle for spheres,Argue the sphere volume formula informally,done,precalc/G-GMD.A.2-1.json,pass,pass,2026-12-15 22:24,precalc
+1495,G-GPE.A.2-1,Precalculus / advanced (+),Math,Expressing Geometric Properties with Equations,Parabola from focus and directrix,Derive a parabola equation from focus and directrix,done,precalc/G-GPE.A.2-1.json,pass,pass,2026-12-15 22:30,precalc
+1496,G-GPE.A.3-1,Precalculus / advanced (+),Math,Expressing Geometric Properties with Equations,Ellipses and hyperbolas,Derive equations from foci,done,precalc/G-GPE.A.3-1.json,pass,pass,2026-12-15 22:25,precalc
+1497,G-SRT.D.10-1,Precalculus / advanced (+),Math,"Similarity, Right Triangles & Trigonometry",Prove Laws of Sines and Cosines,Prove the Law of Sines and Law of Cosines,done,precalc/G-SRT.D.10-1.json,pass,pass,2026-12-15 22:26,precalc
+1498,G-SRT.D.11-1,Precalculus / advanced (+),Math,"Similarity, Right Triangles & Trigonometry",Use Laws of Sines and Cosines,Solve non-right triangles,done,precalc/G-SRT.D.11-1.json,pass,pass,2026-12-15 22:25,precalc
+1499,G-SRT.D.11-2,Precalculus / advanced (+),Math,"Similarity, Right Triangles & Trigonometry",Use Laws of Sines and Cosines,Apply to surveying and forces,done,precalc/G-SRT.D.11-2.json,pass,pass,2026-12-15 22:26,precalc
+1500,G-SRT.D.9-1,Precalculus / advanced (+),Math,"Similarity, Right Triangles & Trigonometry",Area = 1/2 ab sin C,Derive and use A = 1/2 ab sin(C),done,precalc/G-SRT.D.9-1.json,pass,pass,2026-12-15 22:25,precalc
+1501,N-CN.A.3-1,Precalculus / advanced (+),Math,Complex Numbers,"Conjugates, moduli, quotients",Find conjugates and use them to divide,done,precalc/N-CN.A.3-1.json,pass,pass,2026-12-15 22:27,precalc
+1502,N-CN.A.3-2,Precalculus / advanced (+),Math,Complex Numbers,"Conjugates, moduli, quotients",Find the modulus,done,precalc/N-CN.A.3-2.json,pass,pass,2026-12-15 22:27,precalc
+1503,N-CN.B.4-1,Precalculus / advanced (+),Math,Complex Numbers,Complex plane: rectangular and polar,Plot complex numbers on the complex plane,done,precalc/N-CN.B.4-1.json,pass,pass,2026-12-15 22:27,precalc
+1504,N-CN.B.4-2,Precalculus / advanced (+),Math,Complex Numbers,Complex plane: rectangular and polar,Convert between rectangular and polar form,done,precalc/N-CN.B.4-2.json,pass,pass,2026-12-15 22:28,precalc
+1505,N-CN.B.5-1,Precalculus / advanced (+),Math,Complex Numbers,Complex operations geometrically,Show addition and multiplication on the complex plane,done,precalc/N-CN.B.5-1.json,pass,pass,2026-12-15 22:28,precalc
+1506,N-CN.B.5-2,Precalculus / advanced (+),Math,Complex Numbers,Complex operations geometrically,Use rotation to understand multiplication by i,done,precalc/N-CN.B.5-2.json,pass,pass,2026-12-15 22:28,precalc
+1507,N-CN.B.6-1,Precalculus / advanced (+),Math,Complex Numbers,Distance and midpoint in the complex plane,Find distance as the modulus of the difference,done,precalc/N-CN.B.6-1.json,pass,pass,2026-12-15 22:39,precalc
+1508,N-CN.C.8-1,Precalculus / advanced (+),Math,Complex Numbers,Polynomial identities with complex numbers,Factor x^2 + 4 as (x + 2i)(x - 2i),done,precalc/N-CN.C.8-1.json,pass,pass,2026-12-15 22:29,precalc
+1509,N-CN.C.9-1,Precalculus / advanced (+),Math,Complex Numbers,Fundamental Theorem of Algebra,Know a degree n polynomial has n complex roots (with multiplicity),done,precalc/N-CN.C.9-1.json,pass,pass,2026-12-15 22:29,precalc
+1510,N-VM.A.1-1,Precalculus / advanced (+),Math,Vectors & Matrices,Vectors: magnitude and direction,Recognize vector quantities,done,precalc/N-VM.A.1-1.json,pass,pass,2026-12-15 22:34,precalc
+1511,N-VM.A.1-2,Precalculus / advanced (+),Math,Vectors & Matrices,Vectors: magnitude and direction,Use vector notation,done,precalc/N-VM.A.1-2.json,pass,pass,2026-12-15 22:41,precalc
+1512,N-VM.A.2-1,Precalculus / advanced (+),Math,Vectors & Matrices,Vector components,Find components by subtracting initial from terminal point,done,precalc/N-VM.A.2-1.json,pass,pass,2026-12-15 22:35,precalc
+1513,N-VM.A.3-1,Precalculus / advanced (+),Math,Vectors & Matrices,Velocity problems with vectors,Solve problems with velocity and forces as vectors,done,precalc/N-VM.A.3-1.json,pass,pass,2026-12-15 22:42,precalc
+1514,N-VM.B.4-1,Precalculus / advanced (+),Math,Vectors & Matrices,Add and subtract vectors,"Add vectors end to end, by components, and parallelogram rule",done,precalc/N-VM.B.4-1.json,pass,pass,2026-12-15 22:42,precalc
+1515,N-VM.B.4-2,Precalculus / advanced (+),Math,Vectors & Matrices,Add and subtract vectors,Find magnitude and direction of a sum,done,precalc/N-VM.B.4-2.json,pass,pass,2026-12-15 22:42,precalc
+1516,N-VM.B.4-3,Precalculus / advanced (+),Math,Vectors & Matrices,Add and subtract vectors,Subtract vectors as adding the opposite,done,precalc/N-VM.B.4-3.json,pass,pass,2026-12-15 22:43,precalc
+1517,N-VM.B.5-1,Precalculus / advanced (+),Math,Vectors & Matrices,Scalar multiplication of vectors,Scale vectors graphically,done,precalc/N-VM.B.5-1.json,pass,pass,2026-12-15 22:43,precalc
+1518,N-VM.B.5-2,Precalculus / advanced (+),Math,Vectors & Matrices,Scalar multiplication of vectors,Compute magnitude of cv,done,precalc/N-VM.B.5-2.json,pass,pass,2026-12-15 22:43,precalc
+1519,N-VM.C.10-1,Precalculus / advanced (+),Math,Vectors & Matrices,Zero and identity matrices; determinant,Use zero and identity matrices,done,precalc/N-VM.C.10-1.json,pass,pass,2026-12-15 22:37,precalc
+1520,N-VM.C.10-2,Precalculus / advanced (+),Math,Vectors & Matrices,Zero and identity matrices; determinant,Know a square matrix has an inverse when the determinant is nonzero,done,precalc/N-VM.C.10-2.json,pass,pass,2026-12-15 22:37,precalc
+1521,N-VM.C.11-1,Precalculus / advanced (+),Math,Vectors & Matrices,Matrix times vector,Multiply a vector by a matrix,done,precalc/N-VM.C.11-1.json,pass,pass,2026-12-15 22:37,precalc
+1522,N-VM.C.12-1,Precalculus / advanced (+),Math,Vectors & Matrices,2x2 matrices as transformations,Interpret the determinant as area scaling,done,precalc/N-VM.C.12-1.json,pass,pass,2026-12-15 22:37,precalc
+1523,N-VM.C.6-1,Precalculus / advanced (+),Math,Vectors & Matrices,Matrices to represent data,Use matrices to organize data,done,precalc/N-VM.C.6-1.json,pass,pass,2026-12-15 22:38,precalc
+1524,N-VM.C.7-1,Precalculus / advanced (+),Math,Vectors & Matrices,Multiply matrices by scalars,Multiply every entry by a scalar,done,precalc/N-VM.C.7-1.json,pass,pass,2026-12-15 22:38,precalc
+1525,N-VM.C.8-1,Precalculus / advanced (+),Math,Vectors & Matrices,"Add, subtract, multiply matrices",Add and subtract matrices of the same size,done,precalc/N-VM.C.8-1.json,pass,pass,2026-12-15 22:38,precalc
+1526,N-VM.C.8-2,Precalculus / advanced (+),Math,Vectors & Matrices,"Add, subtract, multiply matrices",Multiply matrices with matching dimensions,done,precalc/N-VM.C.8-2.json,pass,pass,2026-12-15 22:39,precalc
+1527,N-VM.C.9-1,Precalculus / advanced (+),Math,Vectors & Matrices,Matrix multiplication is not commutative,Know AB may not equal BA,done,precalc/N-VM.C.9-1.json,pass,pass,2026-12-15 22:39,precalc
+1528,S-MD.A.1-1,Precalculus / advanced (+),Math,Using Probability to Make Decisions,Random variables and distributions,Define a random variable and graph its distribution,done,precalc/S-MD.A.1-1.json,pass,pass,2026-12-15 22:40,precalc
+1529,S-MD.A.2-1,Precalculus / advanced (+),Math,Using Probability to Make Decisions,Expected value,Calculate expected value as the mean of the distribution,done,precalc/S-MD.A.2-1.json,pass,pass,2026-12-15 22:40,precalc
+1530,S-MD.A.3-1,Precalculus / advanced (+),Math,Using Probability to Make Decisions,Theoretical probability distributions,Build distributions from theoretical probabilities,done,precalc/S-MD.A.3-1.json,pass,pass,2026-12-15 22:44,precalc
+1531,S-MD.A.4-1,Precalculus / advanced (+),Math,Using Probability to Make Decisions,Empirical probability distributions,Build distributions from observed frequencies,done,precalc/S-MD.A.4-1.json,pass,pass,2026-12-15 22:40,precalc
+1532,S-MD.B.5-1,Precalculus / advanced (+),Math,Using Probability to Make Decisions,Decisions with expected value,Find expected payoff of a game,done,precalc/S-MD.B.5-1.json,pass,pass,2026-12-15 22:41,precalc
+1533,S-MD.B.5-2,Precalculus / advanced (+),Math,Using Probability to Make Decisions,Decisions with expected value,Compare strategies with expected values,done,precalc/S-MD.B.5-2.json,pass,pass,2026-12-15 22:41,precalc

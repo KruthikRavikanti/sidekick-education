@@ -1,0 +1,366 @@
+{
+ "id": "pc-cn6-1",
+ "tag": "COMPLEX NUMBERS · DISTANCE",
+ "title": "Subtract, then find the size",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "N-CN.B.6-1",
+  "name": "Find distance as the modulus of the difference",
+  "slip": "Adds the two numbers first"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "How far apart?",
+  "problem": "Find the distance between 1 + 2i and 4 + 6i.",
+  "kid_answer": "",
+  "answer": "5",
+  "open": true
+ },
+ "facts": [
+  "4 − 1 = 3",
+  "6 − 2 = 4",
+  "9 + 16 = 25",
+  "5 × 5 = 25",
+  "25 ÷ 5 = 5",
+  "1 + 5 = 6",
+  "6 ÷ 2 = 3",
+  "2 + 8 = 10",
+  "10 ÷ 2 = 5"
+ ],
+ "trick": "The distance between two points is the size of their difference. Subtract them, then use √(a² + b²).",
+ "end": "Subtract, then find the size!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two points.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "complexplane",
+         "at": "full",
+         "z": [
+          {
+           "name": "a",
+           "re": 1,
+           "im": 2
+          },
+          {
+           "name": "b",
+           "re": 4,
+           "im": 6
+          }
+         ]
+        }
+       ]
+      },
+      "a = 1 + 2i and b = 4 + 6i."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should you add a and b to find how far apart they are?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Add them?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Distance asks how far from one to the other.",
+      "reply": {
+       "yes": [
+        "Subtract instead.",
+        "Adding lands somewhere new. How far apart they are comes from b − a."
+       ],
+       "no": "Right! Subtract."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "b − a = 3 + 4i: 3 across and 4 up from a to b.",
+       "do": [
+        {
+         "op": "point",
+         "id": "p",
+         "name": "b − a",
+         "re": 3,
+         "im": 4,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Its size is the distance: 9 + 16 = 25, and the root is 5.",
+       "do": [
+        {
+         "op": "size",
+         "id": "p",
+         "of": "b − a",
+         "when": 0.5
+        }
+       ]
+      },
+      "So the points are 5 apart."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "midpoint of 1 + 2i",
+        "and 5 + 8i = ?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! The midpoint averages the parts. What is the midpoint of 1 + 2i and 5 + 8i?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Midpoint",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "3 + 5i",
+        "hear": "3 + 5i"
+       },
+       {
+        "id": "no",
+        "t": "6 + 10i",
+        "hear": "6 + 10i"
+       }
+      ],
+      "right": "ok",
+      "hint": "Add, then halve.",
+      "not_yet": "Not quite yet. 6 + 10i is the sum. Halve it: 3 + 5i.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "(6 + 10i) ÷ 2 = 3 + 5i"
+       }
+      ],
+      "after": "3 + 5i!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The distance between two points is the size of their difference. Subtract them, then use √(a² + b²)!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "complexplane",
+       "at": "full",
+       "z": [
+        {
+         "name": "a",
+         "re": 1,
+         "im": 2
+        },
+        {
+         "name": "b",
+         "re": 4,
+         "im": 6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How far apart are they?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Distance",
+      "right": 5,
+      "proof": "25 ÷ 5 = 5",
+      "tiles": [
+       5,
+       7,
+       9
+      ],
+      "slip": 7,
+      "then": [
+       {
+        "op": "point",
+        "id": "f",
+        "name": "b − a",
+        "re": 3,
+        "im": 4
+       },
+       {
+        "op": "size",
+        "id": "f",
+        "of": "b − a"
+       }
+      ],
+      "hint": "Subtract first: 3 + 4i.",
+      "not_yet": "Not quite yet. 7 adds the parts. The size of 3 + 4i is √25 = 5.",
+      "after": [
+       {
+        "t": "Subtract, then find the size!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "5. Subtract, then find the size."
+    }
+   ]
+  }
+ ]
+}

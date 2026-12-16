@@ -1,0 +1,368 @@
+{
+ "id": "pc-vm3-1",
+ "tag": "VECTORS · VELOCITY",
+ "title": "Push at right angles: use Pythagoras",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "N-VM.A.3-1",
+  "name": "Solve problems with velocity and forces as vectors",
+  "slip": "Adds the two speeds"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Across the river",
+  "problem": "A boat heads east at 4 m/s while a current pushes north at 3 m/s. What is the boat's actual speed?",
+  "kid_answer": "",
+  "answer": "5 m/s",
+  "open": true
+ },
+ "facts": [
+  "3 × 3 = 9",
+  "4 × 4 = 16",
+  "9 + 16 = 25",
+  "5 × 5 = 25",
+  "25 ÷ 5 = 5",
+  "4 + 3 = 7",
+  "25 + 144 = 169",
+  "13 × 13 = 169",
+  "169 ÷ 13 = 13",
+  "5 + 12 = 17"
+ ],
+ "trick": "The boat's real path is the sum of both arrows. When they push at right angles, the speed is the long side of the triangle, not the two added.",
+ "end": "Push at right angles: use Pythagoras!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two pushes.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "vector",
+         "at": "full",
+         "vectors": [
+          {
+           "name": "boat",
+           "x": 4,
+           "y": 0
+          },
+          {
+           "name": "current",
+           "x": 0,
+           "y": 3
+          }
+         ]
+        }
+       ]
+      },
+      "The boat's push east and the current's push north."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the boat's real speed 4 + 3?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "4 + 3?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "The two pushes go different ways.",
+      "reply": {
+       "yes": [
+        "They point different ways.",
+        "4 + 3 = 7 only if both push the same way. These are at right angles."
+       ],
+       "no": "Right! Different directions."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Put the current's arrow at the tip of the boat's arrow.",
+       "do": [
+        {
+         "op": "tail",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "The real path goes straight from start to finish.",
+       "do": [
+        {
+         "op": "sum",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "9 + 16 = 25, so the speed is 5 m/s.",
+       "do": [
+        {
+         "op": "length",
+         "id": "p",
+         "name": "sum",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "5 N east + 12 N north",
+        "size = ?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Forces of 5 N east and 12 N north combine. What size is the total?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Size",
+      "right": 13,
+      "proof": "169 ÷ 13 = 13",
+      "tiles": [
+       13,
+       17,
+       12
+      ],
+      "slip": 17,
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "√(25 + 144) = √169 = 13"
+       }
+      ],
+      "hint": "They push at right angles.",
+      "not_yet": "Not quite yet. 17 adds them. 25 + 144 = 169, and its root is 13.",
+      "after": "13 N!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The boat's real path is the sum of both arrows. When they push at right angles, the speed is the long side of the triangle, not the two added!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "vector",
+       "at": "full",
+       "vectors": [
+        {
+         "name": "boat",
+         "x": 4,
+         "y": 0
+        },
+        {
+         "name": "current",
+         "x": 0,
+         "y": 3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the boat's real speed?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Speed",
+      "right": 5,
+      "proof": "25 ÷ 5 = 5",
+      "tiles": [
+       5,
+       7,
+       1
+      ],
+      "slip": 7,
+      "then": [
+       {
+        "op": "tail",
+        "id": "f"
+       },
+       {
+        "op": "sum",
+        "id": "f"
+       },
+       {
+        "op": "length",
+        "id": "f",
+        "name": "sum"
+       }
+      ],
+      "hint": "Draw the real path.",
+      "not_yet": "Not quite yet. 7 adds them as if they pointed the same way. The path is √25 = 5.",
+      "after": [
+       {
+        "t": "Push at right angles: use Pythagoras!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "5 m/s."
+    }
+   ]
+  }
+ ]
+}

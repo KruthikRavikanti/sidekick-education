@@ -1,0 +1,424 @@
+{
+ "id": "pc-vm6-1",
+ "tag": "MATRICES · ORGANIZING DATA",
+ "title": "Rows go across, columns go down",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "N-VM.C.6-1",
+  "name": "Use matrices to organize data",
+  "slip": "Swaps rows and columns"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Put it in a grid",
+  "problem": "Store A sold 5 shirts and 3 hats. Store B sold 2 shirts and 7 hats. Write this as a matrix with stores as rows.",
+  "kid_answer": "",
+  "answer": "[[5, 3], [2, 7]]",
+  "open": true
+ },
+ "facts": [
+  "5 + 3 = 8",
+  "2 + 7 = 9",
+  "1 + 1 = 2"
+ ],
+ "trick": "A matrix is a table of numbers. Each row is one store, each column one item. Row 2, column 1 means the second row across, the first column down.",
+ "end": "Rows go across, columns go down!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the data.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "table",
+         "at": "full",
+         "head": [
+          "",
+          "shirts",
+          "hats"
+         ],
+         "rows": [
+          [
+           "Store A",
+           "5",
+           "3"
+          ],
+          [
+           "Store B",
+           "2",
+           "7"
+          ]
+         ]
+        }
+       ]
+      },
+      "What each store sold."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "With stores as rows, does Store A's row hold 5 and 3?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "5 and 3?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Read Store A's line across.",
+      "reply": {
+       "no": [
+        "It does.",
+        "Store A sold 5 shirts and 3 hats, so its row is 5, 3."
+       ],
+       "yes": "Right! Store A is row 1."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Row 1 is Store A: 5 shirts, 3 hats.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "matrix",
+         "at": "full",
+         "rows": [
+          [
+           "5",
+           "3"
+          ],
+          [
+           "2",
+           "7"
+          ]
+         ],
+         "name": "S"
+        },
+        {
+         "op": "color",
+         "id": "w",
+         "row": 0,
+         "style": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Row 2 is Store B: 2 shirts, 7 hats.",
+       "do": [
+        {
+         "op": "color",
+         "id": "w",
+         "row": 1,
+         "style": "lime",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Column 1 is shirts, column 2 is hats.",
+       "do": [
+        {
+         "op": "color",
+         "id": "w",
+         "row": 0,
+         "style": "none",
+         "when": 0.5
+        },
+        {
+         "op": "color",
+         "id": "w",
+         "row": 1,
+         "style": "none",
+         "when": 0.5
+        },
+        {
+         "op": "color",
+         "id": "w",
+         "col": 0,
+         "style": "orange",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "color",
+       "id": "w",
+       "col": 0,
+       "style": "none"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What is the entry in row 2, column 1?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Row 2, column 1",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "2",
+        "hear": "2"
+       },
+       {
+        "id": "no",
+        "t": "3",
+        "hear": "3"
+       }
+      ],
+      "right": "ok",
+      "hint": "Go down to row 2, then the first column.",
+      "not_yet": "Not quite yet. 3 is row 1, column 2. Row 2, column 1 is Store B's shirts: 2.",
+      "then": [
+       {
+        "op": "color",
+        "id": "w",
+        "row": 1,
+        "col": 0,
+        "style": "sun"
+       }
+      ],
+      "after": "2!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A matrix is a table of numbers. Each row is one store, each column one item. Row 2, column 1 means the second row across, the first column down!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "table",
+       "at": "full",
+       "head": [
+        "",
+        "shirts",
+        "hats"
+       ],
+       "rows": [
+        [
+         "Store A",
+         "5",
+         "3"
+        ],
+        [
+         "Store B",
+         "2",
+         "7"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the matrix?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Matrix",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "[5 3; 2 7]",
+        "hear": "[5 3; 2 7]"
+       },
+       {
+        "id": "no",
+        "t": "[5 2; 3 7]",
+        "hear": "[5 2; 3 7]"
+       }
+      ],
+      "right": "ok",
+      "hint": "Each store gets a row.",
+      "not_yet": "Not quite yet. [5 2; 3 7] puts stores in columns. Stores as rows: [5 3; 2 7].",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "matrix",
+        "at": "full",
+        "rows": [
+         [
+          "5",
+          "3"
+         ],
+         [
+          "2",
+          "7"
+         ]
+        ],
+        "name": "S"
+       }
+      ],
+      "after": [
+       {
+        "t": "Rows go across, columns go down!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "[5 3; 2 7]. Rows across, columns down."
+    }
+   ]
+  }
+ ]
+}

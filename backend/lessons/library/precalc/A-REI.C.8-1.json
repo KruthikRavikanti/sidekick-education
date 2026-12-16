@@ -1,0 +1,399 @@
+{
+ "id": "pc-rei8-1",
+ "tag": "MATRICES · SYSTEMS",
+ "title": "Numbers in front go in the box",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "A-REI.C.8-1",
+  "name": "Write a system as a matrix equation",
+  "slip": "Puts the answers inside the coefficient matrix"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Matrix form",
+  "problem": "Write 2x + 3y = 7 and x − y = 1 as a matrix equation.",
+  "kid_answer": "",
+  "answer": "[[2, 3], [1, −1]] times ⟨x, y⟩ = ⟨7, 1⟩",
+  "open": true
+ },
+ "facts": [
+  "2 + 3 = 5",
+  "1 − 1 = 0"
+ ],
+ "trick": "The coefficient matrix holds only the numbers in front of x and y, row by row. The answers, 7 and 1, go in their own column on the right.",
+ "end": "Numbers in front go in the box!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a system.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "2x + 3y = 7",
+          "x − y = 1"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "A system of two equations."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Do 7 and 1 go inside the coefficient matrix?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Inside?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "They're the answers, not numbers in front.",
+      "reply": {
+       "yes": [
+        "They sit on the right.",
+        "7 and 1 are the answers. They get their own column."
+       ],
+       "no": "Right! They sit on the right."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Row 1: the numbers in front are 2 and 3.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "matrix",
+         "at": "full",
+         "rows": [
+          [
+           "2",
+           "3"
+          ],
+          [
+           "1",
+           "−1"
+          ]
+         ],
+         "name": "A"
+        },
+        {
+         "op": "color",
+         "id": "w",
+         "row": 0,
+         "style": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Row 2: 1 and −1. x − y means 1x and −1y.",
+       "do": [
+        {
+         "op": "color",
+         "id": "w",
+         "row": 1,
+         "style": "lime",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Then A times ⟨x, y⟩ equals ⟨7, 1⟩.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "w2",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "[2 3; 1 −1] ⟨x, y⟩ = ⟨7, 1⟩"
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "x + 2y = 4",
+        "3x = 9"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What's the coefficient matrix for this system?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Matrix",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "[1 2; 3 0]",
+        "hear": "[1 2; 3 0]"
+       },
+       {
+        "id": "no",
+        "t": "[1 2; 3 9]",
+        "hear": "[1 2; 3 9]"
+       }
+      ],
+      "right": "ok",
+      "hint": "3x = 9 has no y. What number is in front of y?",
+      "not_yet": "Not quite yet. 9 is an answer. 3x has 0y, so row 2 is 3, 0.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "[1 2; 3 0] ⟨x, y⟩ = ⟨4, 9⟩"
+       }
+      ],
+      "after": "[1 2; 3 0]!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The coefficient matrix holds only the numbers in front of x and y, row by row. The answers, 7 and 1, go in their own column on the right!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "2x + 3y = 7",
+        "x − y = 1"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What goes in the coefficient matrix?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Coefficient matrix",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "[2 3; 1 −1]",
+        "hear": "[2 3; 1 −1]"
+       },
+       {
+        "id": "no",
+        "t": "[2 3 7; 1 −1 1]",
+        "hear": "[2 3 7; 1 −1 1]"
+       }
+      ],
+      "right": "ok",
+      "hint": "Only the numbers in front.",
+      "not_yet": "Not quite yet. 7 and 1 are answers. The matrix holds 2, 3, 1 and −1.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "matrix",
+        "at": "full",
+        "rows": [
+         [
+          "2",
+          "3"
+         ],
+         [
+          "1",
+          "−1"
+         ]
+        ],
+        "name": "A"
+       }
+      ],
+      "after": [
+       {
+        "t": "Numbers in front go in the box!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Only the numbers in front of x and y."
+    }
+   ]
+  }
+ ]
+}

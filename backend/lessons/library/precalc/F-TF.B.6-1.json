@@ -1,0 +1,378 @@
+{
+ "id": "pc-tf6-1",
+ "tag": "TRIG · INVERSES",
+ "title": "arcsin picks one answer",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "F-TF.B.6-1",
+  "name": "Restrict domains so trig functions are invertible",
+  "slip": "Lists every angle as the answer"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "One answer only",
+  "problem": "What range of outputs does arcsin give?",
+  "kid_answer": "",
+  "answer": "From −π/2 to π/2 (−90° to 90°)",
+  "open": true
+ },
+ "facts": [
+  "180 ÷ 6 = 30",
+  "90 − 60 = 30",
+  "180 + 180 = 360",
+  "360 + 30 = 390"
+ ],
+ "trick": "sin x = 1/2 at 30°, 150°, 390° and more. To undo it with one answer, keep only −90° to 90°. That's the range of arcsin.",
+ "end": "arcsin picks one answer!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the sine wave.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "coordgrid",
+         "at": "full",
+         "big": true,
+         "xmin": -7,
+         "xmax": 7,
+         "ymin": -2,
+         "ymax": 2
+        },
+        {
+         "op": "graph",
+         "id": "p",
+         "rule": "sin(x)"
+        },
+        {
+         "op": "line",
+         "id": "p",
+         "m": 0,
+         "b": 0.5,
+         "color": "orange"
+        }
+       ]
+      },
+      "The sine wave crossing y = 1/2 many times."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can an inverse give back many answers at once?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Many answers?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "A function gives one output.",
+      "reply": {
+       "yes": [
+        "Just one.",
+        "An inverse is a function, so it gives one output."
+       ],
+       "no": "Right! Just one."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The line y = 1/2 crosses the wave again and again.",
+       "do": []
+      },
+      {
+       "t": "Keep only the piece from −90° to 90°. It rises once, crossing 1/2 just one time.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "coordgrid",
+         "at": "full",
+         "big": true,
+         "xmin": -7,
+         "xmax": 7,
+         "ymin": -2,
+         "ymax": 2
+        },
+        {
+         "op": "graph",
+         "id": "w",
+         "rule": "sin(x)+0*sqrt(2.4674-x^2)"
+        },
+        {
+         "op": "line",
+         "id": "w",
+         "m": 0,
+         "b": 0.5,
+         "color": "orange"
+        }
+       ]
+      },
+      "So arcsin gives one answer, between −90° and 90°."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! What is arcsin of 1/2, in degrees?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "arcsin(1/2)",
+      "right": 30,
+      "proof": "180 ÷ 6 = 30",
+      "tiles": [
+       30,
+       150,
+       60
+      ],
+      "slip": 150,
+      "then": [
+       {
+        "op": "point",
+        "id": "w",
+        "x": 0.5236,
+        "y": 0.5,
+        "label": "30°",
+        "color": "sun"
+       }
+      ],
+      "hint": "Which angle is between −90° and 90°?",
+      "not_yet": "Not quite yet. 150° is outside the range. arcsin gives 30°.",
+      "after": "30°!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "sin x = 1/2 at 30°, 150°, 390° and more. To undo it with one answer, keep only −90° to 90°. That's the range of arcsin!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "coordgrid",
+       "at": "full",
+       "big": true,
+       "xmin": -7,
+       "xmax": 7,
+       "ymin": -2,
+       "ymax": 2
+      },
+      {
+       "op": "graph",
+       "id": "f",
+       "rule": "sin(x)"
+      },
+      {
+       "op": "line",
+       "id": "f",
+       "m": 0,
+       "b": 0.5,
+       "color": "orange"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does arcsin give?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "arcsin outputs",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "−90° to 90°",
+        "hear": "−90° to 90°"
+       },
+       {
+        "id": "no",
+        "t": "0° to 360°",
+        "hear": "0° to 360°"
+       }
+      ],
+      "right": "ok",
+      "hint": "How much of the wave do we keep?",
+      "not_yet": "Not quite yet. 0° to 360° has two answers for 1/2. Keep −90° to 90°.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "coordgrid",
+        "at": "full",
+        "big": true,
+        "xmin": -7,
+        "xmax": 7,
+        "ymin": -2,
+        "ymax": 2
+       },
+       {
+        "op": "graph",
+        "id": "f2",
+        "rule": "sin(x)+0*sqrt(2.4674-x^2)"
+       }
+      ],
+      "after": [
+       {
+        "t": "arcsin picks one answer!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "One angle from −90° to 90°."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,305 @@
+{
+ "id": "pc-tf4-1",
+ "tag": "TRIG · ODD AND EVEN",
+ "title": "Going clockwise flips the height",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "F-TF.A.4-1",
+  "name": "Explain odd and even trig functions",
+  "slip": "Says sin(−x) = sin x"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Negative angles",
+  "problem": "sin(−x) equals what? cos(−x) equals what?",
+  "kid_answer": "",
+  "answer": "−sin x; cos x",
+  "open": true
+ },
+ "facts": [
+  "360 − 30 = 330"
+ ],
+ "trick": "A negative angle turns clockwise: the mirror below the x-axis. The height flips sign, so sin(−x) = −sin x. The across stays: cos(−x) = cos x.",
+ "end": "Going clockwise flips the height!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the unit circle.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "unitcircle",
+         "at": "full",
+         "deg": 30,
+         "triangle": true,
+         "coords": true
+        }
+       ]
+      },
+      "The unit circle at 30 degrees."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is sin of −30° the same as sin of 30°?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The same?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "−30° points below the x-axis.",
+      "reply": {
+       "yes": [
+        "It flips.",
+        "−30° points down, so the height is negative."
+       ],
+       "no": "Right! It flips."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "At 30°, sin is 1/2 and cos is √3/2.",
+      {
+       "t": "−30° turns clockwise, the same as 330°. Now the point is below.",
+       "do": [
+        {
+         "op": "set",
+         "id": "p",
+         "deg": 330,
+         "when": 0.5
+        }
+       ]
+      },
+      "sin is −1/2: flipped. cos is still √3/2: unchanged."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Is sine an odd or even function?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Sine is",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "odd",
+        "hear": "odd"
+       },
+       {
+        "id": "no",
+        "t": "even",
+        "hear": "even"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does sin(−x) flip sign?",
+      "not_yet": "Not quite yet. sin(−x) = −sin x flips the sign. That makes sine odd.",
+      "then": [],
+      "after": "Odd!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A negative angle turns clockwise: the mirror below the x-axis. The height flips sign, so sin(−x) = −sin x. The across stays: cos(−x) = cos x!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "unitcircle",
+       "at": "full",
+       "deg": 30,
+       "triangle": true,
+       "coords": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is cos(−x)?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "cos(−x)",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "cos x",
+        "hear": "cos x"
+       },
+       {
+        "id": "no",
+        "t": "−cos x",
+        "hear": "−cos x"
+       }
+      ],
+      "right": "ok",
+      "hint": "Does the across change?",
+      "not_yet": "Not quite yet. Flipping below the axis keeps the across. cos(−x) = cos x.",
+      "then": [
+       {
+        "op": "set",
+        "id": "f",
+        "deg": 330
+       }
+      ],
+      "after": [
+       {
+        "t": "Going clockwise flips the height!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "cos x. Clockwise flips only the height."
+    }
+   ]
+  }
+ ]
+}

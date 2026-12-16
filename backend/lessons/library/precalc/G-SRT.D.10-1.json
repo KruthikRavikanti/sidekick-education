@@ -1,0 +1,391 @@
+{
+ "id": "pc-srt10-1",
+ "tag": "TRIG · LAW OF COSINES",
+ "title": "Pythagoras plus a fix for the angle",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "G-SRT.D.10-1",
+  "name": "Prove and use the Law of Cosines",
+  "slip": "Uses the Pythagorean Theorem on a slanted triangle"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Third side",
+  "problem": "Sides 5 and 7 with a 60° angle between them. Find the third side.",
+  "kid_answer": "",
+  "answer": "√39, about 6.24",
+  "open": true
+ },
+ "facts": [
+  "25 + 49 = 74",
+  "2 × 5 × 7 = 70",
+  "70 × 0.5 = 35",
+  "74 − 35 = 39",
+  "6.24 × 6.24 = 38.9376",
+  "60 + 30 = 90"
+ ],
+ "trick": "Pythagoras works only with a 90° angle. The Law of Cosines adds a fix: subtract 2ab cos C. At 90°, cos is 0 and it turns back into Pythagoras.",
+ "end": "Pythagoras plus a fix for the angle!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a triangle.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "triangle",
+         "at": "full",
+         "angles": [
+          44,
+          76,
+          60
+         ],
+         "labels": {
+          "C": "60°"
+         },
+         "sides": {
+          "a": "5",
+          "b": "7",
+          "c": "?"
+         }
+        }
+       ]
+      },
+      "A triangle with sides 5 and 7 and 60° between them."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can you use Pythagoras here?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Pythagoras?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Is the angle 90°?",
+      "reply": {
+       "yes": [
+        "Not without 90°.",
+        "The angle is 60°, so Pythagoras doesn't fit."
+       ],
+       "no": "Right! The angle is 60°."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Use c² = a² + b² − 2ab cos C.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "c² = a² + b² − 2ab cos C"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      {
+       "t": "25 + 49 is 74. 2 × 5 × 7 × 0.5 is 35.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "c² = 25 + 49 − 70 × 0.5",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "74 − 35 = 39, so c is √39, about 6.24.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "c² = 39, c ≈ 6.24",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "Law of Cosines:",
+        "only right triangles?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Does the Law of Cosines work only for right triangles?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Only right?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "It has a cos C term for any angle.",
+      "not_yet": "Not quite yet. It works for any triangle. At 90° it becomes Pythagoras.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "any triangle"
+       }
+      ],
+      "after": "No!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Pythagoras works only with a 90° angle. The Law of Cosines adds a fix: subtract 2ab cos C. At 90°, cos is 0 and it turns back into Pythagoras!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "triangle",
+       "at": "full",
+       "angles": [
+        44,
+        76,
+        60
+       ],
+       "labels": {
+        "C": "60°"
+       },
+       "sides": {
+        "a": "5",
+        "b": "7",
+        "c": "?"
+       }
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the third side?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Third side",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "√39 ≈ 6.24",
+        "hear": "√39 ≈ 6.24"
+       },
+       {
+        "id": "no",
+        "t": "√74 ≈ 8.60",
+        "hear": "√74 ≈ 8.60"
+       }
+      ],
+      "right": "ok",
+      "hint": "Subtract 2ab cos C.",
+      "not_yet": "Not quite yet. √74 is Pythagoras, which needs 90°. Subtract 35: √39.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "c² = a² + b² − 2ab cos C",
+         "c² = 25 + 49 − 70 × 0.5",
+         "c² = 39, c ≈ 6.24"
+        ],
+        "size": "big"
+       }
+      ],
+      "after": [
+       {
+        "t": "Pythagoras plus a fix for the angle!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "√39, about 6.24."
+    }
+   ]
+  }
+ ]
+}

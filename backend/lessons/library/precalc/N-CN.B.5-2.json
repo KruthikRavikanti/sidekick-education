@@ -1,0 +1,364 @@
+{
+ "id": "pc-cn5-2",
+ "tag": "COMPLEX NUMBERS · TURNING",
+ "title": "Times i is a quarter turn left",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "N-CN.B.5-2",
+  "name": "Use rotation to understand multiplication by i",
+  "slip": "Can't connect multiplying by i with a turn"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "What does i do?",
+  "problem": "What does multiplying by i do to a point on the complex plane?",
+  "kid_answer": "",
+  "answer": "Rotates it 90 degrees counterclockwise",
+  "open": true
+ },
+ "facts": [
+  "90 + 90 = 180",
+  "3 × −1 = −3",
+  "90 × 4 = 360"
+ ],
+ "trick": "Multiplying by i turns a point 90 degrees counterclockwise around 0. Two turns face the other way, which is why i × i = −1.",
+ "end": "Times i is a quarter turn left!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the number 3.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "complexplane",
+         "at": "full",
+         "z": [
+          {
+           "name": "z",
+           "re": 3,
+           "im": 0
+          }
+         ]
+        }
+       ]
+      },
+      "The number 3 on the real axis."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is i times 3 still on the real axis?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Still on it?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "i × 3 is 3i.",
+      "reply": {
+       "yes": [
+        "It moves up.",
+        "i × 3 = 3i, which sits straight up."
+       ],
+       "no": "Right! It moves up."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Multiply 3 by i: it turns a quarter turn up, to 3i.",
+       "do": [
+        {
+         "op": "turn",
+         "id": "p",
+         "of": "z",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Multiply by i again: another quarter turn, to −3.",
+       "do": [
+        {
+         "op": "turn",
+         "id": "p",
+         "of": "z",
+         "show": false,
+         "when": 0.5
+        },
+        {
+         "op": "point",
+         "id": "p",
+         "name": "iz",
+         "re": 0,
+         "im": 3,
+         "when": 0.5
+        },
+        {
+         "op": "turn",
+         "id": "p",
+         "of": "iz",
+         "when": 0.5
+        }
+       ]
+      },
+      "Two quarter turns face the other way. That's why i × i = −1."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "complexplane",
+       "at": "full",
+       "z": [
+        {
+         "name": "z",
+         "re": 3,
+         "im": 2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Multiply 3 + 2i by i. Which way does it move?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "i(3 + 2i)",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "a quarter turn left",
+        "hear": "a quarter turn left"
+       },
+       {
+        "id": "no",
+        "t": "straight up 1",
+        "hear": "straight up 1"
+       }
+      ],
+      "right": "ok",
+      "hint": "Times i turns around 0.",
+      "not_yet": "Not quite yet. Multiplying by i turns the point around 0, to −2 + 3i.",
+      "then": [
+       {
+        "op": "turn",
+        "id": "y",
+        "of": "z"
+       }
+      ],
+      "after": "A quarter turn!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Multiplying by i turns a point 90 degrees counterclockwise around 0. Two turns face the other way, which is why i × i = −1!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "complexplane",
+       "at": "full",
+       "z": [
+        {
+         "name": "z",
+         "re": 3,
+         "im": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does multiplying by i do?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Times i",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "turns 90° counterclockwise",
+        "hear": "turns 90° counterclockwise"
+       },
+       {
+        "id": "no",
+        "t": "stretches it",
+        "hear": "stretches it"
+       }
+      ],
+      "right": "ok",
+      "hint": "Watch 3 move to 3i.",
+      "not_yet": "Not quite yet. Times i keeps the distance. It turns the point a quarter turn left.",
+      "then": [
+       {
+        "op": "turn",
+        "id": "f",
+        "of": "z"
+       }
+      ],
+      "after": [
+       {
+        "t": "Times i is a quarter turn left!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Turns it 90° counterclockwise."
+    }
+   ]
+  }
+ ]
+}

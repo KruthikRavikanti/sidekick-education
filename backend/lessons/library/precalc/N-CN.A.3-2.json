@@ -1,0 +1,345 @@
+{
+ "id": "pc-cn3-2",
+ "tag": "COMPLEX NUMBERS · MODULUS",
+ "title": "Size is the distance from 0",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "N-CN.A.3-2",
+  "name": "Find the modulus",
+  "slip": "Adds the parts instead of using the square root of the sum of squares"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "How big is it?",
+  "problem": "Find the modulus of 3 + 4i.",
+  "kid_answer": "",
+  "answer": "5",
+  "open": true
+ },
+ "facts": [
+  "3 × 3 = 9",
+  "4 × 4 = 16",
+  "9 + 16 = 25",
+  "5 × 5 = 25",
+  "3 + 4 = 7",
+  "25 ÷ 5 = 5"
+ ],
+ "trick": "The modulus is the straight distance from 0 to the point. The parts are the legs of a right triangle, so use the Pythagorean Theorem: √(a² + b²).",
+ "end": "Size is the distance from 0!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's 3 + 4i.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "complexplane",
+         "at": "full",
+         "z": [
+          {
+           "name": "z",
+           "re": 3,
+           "im": 4
+          }
+         ]
+        }
+       ]
+      },
+      "3 + 4i on the complex plane."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the straight distance from 0 to the point 3 + 4?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "3 + 4?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Walking across then up is longer than the straight line.",
+      "reply": {
+       "yes": [
+        "The straight line is shorter.",
+        "3 + 4 = 7 walks the two legs. The straight line cuts across."
+       ],
+       "no": "Right! The straight line is shorter."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Draw the straight line from 0 to 3 + 4i.",
+       "do": [
+        {
+         "op": "size",
+         "id": "p",
+         "of": "z",
+         "when": 0.5
+        }
+       ]
+      },
+      "Across 3, up 4. Those are the legs of a right triangle.",
+      {
+       "t": "9 + 16 = 25, and the square root of 25 is 5.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "|3 + 4i| = √(9 + 16) = √25 = 5"
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "|5 − 12i| = ?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What is the modulus of 5 − 12i?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Modulus",
+      "right": 13,
+      "proof": "169 ÷ 13 = 13",
+      "tiles": [
+       13,
+       17,
+       7
+      ],
+      "slip": 17,
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "√(25 + 144) = √169 = 13"
+       }
+      ],
+      "hint": "Square each part, add, then take the root.",
+      "not_yet": "Not quite yet. 5 + 12 = 17 walks the legs. 25 + 144 = 169, and its root is 13.",
+      "after": "13!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The modulus is the straight distance from 0 to the point. The parts are the legs of a right triangle, so use the Pythagorean Theorem: √(a² + b²)!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "complexplane",
+       "at": "full",
+       "z": [
+        {
+         "name": "z",
+         "re": 3,
+         "im": 4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the modulus of 3 + 4i?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Modulus",
+      "right": 5,
+      "proof": "25 ÷ 5 = 5",
+      "tiles": [
+       5,
+       7,
+       25
+      ],
+      "slip": 7,
+      "then": [
+       {
+        "op": "size",
+        "id": "f",
+        "of": "z"
+       }
+      ],
+      "hint": "Use the straight line from 0.",
+      "not_yet": "Not quite yet. 7 adds the parts. The straight line is √25 = 5.",
+      "after": [
+       {
+        "t": "Size is the distance from 0!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "5. Size is the distance from 0."
+    }
+   ]
+  }
+ ]
+}

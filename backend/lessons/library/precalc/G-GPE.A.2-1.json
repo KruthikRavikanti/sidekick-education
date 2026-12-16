@@ -1,0 +1,491 @@
+{
+ "id": "pc-gpe2-1",
+ "tag": "CONICS · PARABOLAS",
+ "title": "Same distance to focus and line",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "G-GPE.A.2-1",
+  "name": "Derive a parabola equation from focus and directrix",
+  "slip": "Uses the focus as the vertex"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Focus and line",
+  "problem": "Write the equation of the parabola with focus (0, 2) and directrix y = −2.",
+  "kid_answer": "",
+  "answer": "y = x²/8",
+  "open": true
+ },
+ "facts": [
+  "4 × 4 = 16",
+  "16 ÷ 8 = 2",
+  "2 + 2 = 4",
+  "4 × 2 = 8",
+  "1 × 4 = 4"
+ ],
+ "trick": "Every point on a parabola is the same distance from the focus as from the directrix. The vertex sits halfway between them, at (0, 0).",
+ "end": "Same distance to focus and line!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a parabola.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "coordgrid",
+         "at": "full",
+         "big": true,
+         "xmin": -6,
+         "xmax": 6,
+         "ymin": -3,
+         "ymax": 6
+        },
+        {
+         "op": "graph",
+         "id": "p",
+         "rule": "x^2/8"
+        },
+        {
+         "op": "point",
+         "id": "p",
+         "x": 0,
+         "y": 2,
+         "label": "focus (0, 2)",
+         "color": "orange"
+        },
+        {
+         "op": "line",
+         "id": "p",
+         "m": 0,
+         "b": -2,
+         "color": "cream",
+         "dashed": true
+        }
+       ]
+      },
+      "A focus at (0, 2), a dashed line y = −2, and the parabola."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the focus the bottom of the parabola?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The bottom?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "The vertex is halfway between focus and line.",
+      "reply": {
+       "yes": [
+        "It's inside.",
+        "The vertex is halfway, at (0, 0). The focus sits inside the curve."
+       ],
+       "no": "Right! The vertex is halfway."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Pick a point on the curve: (−4, 2).",
+       "do": [
+        {
+         "op": "point",
+         "id": "p",
+         "x": -4,
+         "y": 2,
+         "color": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "It's 4 from the focus, straight across.",
+       "do": [
+        {
+         "op": "segment",
+         "id": "p",
+         "from": [
+          0,
+          2
+         ],
+         "to": [
+          -4,
+          2
+         ],
+         "color": "sun",
+         "label": "4",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "And 4 down to the line. Equal, every time: y = x²/8.",
+       "do": [
+        {
+         "op": "segment",
+         "id": "p",
+         "from": [
+          -4,
+          2
+         ],
+         "to": [
+          -4,
+          -2
+         ],
+         "color": "lime",
+         "label": "4",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "coordgrid",
+       "at": "full",
+       "big": true,
+       "xmin": -6,
+       "xmax": 6,
+       "ymin": -3,
+       "ymax": 6
+      },
+      {
+       "op": "graph",
+       "id": "y",
+       "rule": "x^2/4"
+      },
+      {
+       "op": "point",
+       "id": "y",
+       "x": 0,
+       "y": 1,
+       "label": "focus (0, 1)",
+       "color": "orange"
+      },
+      {
+       "op": "line",
+       "id": "y",
+       "m": 0,
+       "b": -1,
+       "color": "cream",
+       "dashed": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Focus (0, 1), directrix y = −1. Which equation?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Equation",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "y = x²/4",
+        "hear": "y = x²/4"
+       },
+       {
+        "id": "no",
+        "t": "y = x²/8",
+        "hear": "y = x²/8"
+       }
+      ],
+      "right": "ok",
+      "hint": "The number under x² is 4 times the focus height.",
+      "not_yet": "Not quite yet. Focus 1 gives 4 × 1 = 4: y = x²/4.",
+      "then": [
+       {
+        "op": "point",
+        "id": "y",
+        "x": -2,
+        "y": 1,
+        "color": "sun"
+       },
+       {
+        "op": "segment",
+        "id": "y",
+        "from": [
+         0,
+         1
+        ],
+        "to": [
+         -2,
+         1
+        ],
+        "color": "sun",
+        "label": "2"
+       },
+       {
+        "op": "segment",
+        "id": "y",
+        "from": [
+         -2,
+         1
+        ],
+        "to": [
+         -2,
+         -1
+        ],
+        "color": "lime",
+        "label": "2"
+       }
+      ],
+      "after": "y = x²/4!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Every point on a parabola is the same distance from the focus as from the directrix. The vertex sits halfway between them, at (0, 0)!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "coordgrid",
+       "at": "full",
+       "big": true,
+       "xmin": -6,
+       "xmax": 6,
+       "ymin": -3,
+       "ymax": 6
+      },
+      {
+       "op": "graph",
+       "id": "f",
+       "rule": "x^2/8"
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "x": 0,
+       "y": 2,
+       "label": "focus (0, 2)",
+       "color": "orange"
+      },
+      {
+       "op": "line",
+       "id": "f",
+       "m": 0,
+       "b": -2,
+       "color": "cream",
+       "dashed": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the equation?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Equation",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "y = x²/8",
+        "hear": "y = x²/8"
+       },
+       {
+        "id": "no",
+        "t": "y = x² + 2",
+        "hear": "y = x² + 2"
+       }
+      ],
+      "right": "ok",
+      "hint": "Check (−4, 2).",
+      "not_yet": "Not quite yet. The vertex is at (0, 0), not 2 up. y = x²/8 keeps the distances equal.",
+      "then": [
+       {
+        "op": "segment",
+        "id": "f",
+        "from": [
+         0,
+         2
+        ],
+        "to": [
+         -4,
+         2
+        ],
+        "color": "sun",
+        "label": "4"
+       },
+       {
+        "op": "segment",
+        "id": "f",
+        "from": [
+         -4,
+         2
+        ],
+        "to": [
+         -4,
+         -2
+        ],
+        "color": "lime",
+        "label": "4"
+       }
+      ],
+      "after": [
+       {
+        "t": "Same distance to focus and line!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "y = x²/8. Same distance to focus and line."
+    }
+   ]
+  }
+ ]
+}

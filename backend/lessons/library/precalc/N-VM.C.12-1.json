@@ -1,0 +1,436 @@
+{
+ "id": "pc-vm12-1",
+ "tag": "MATRICES · AREA",
+ "title": "The determinant is how much area grows",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "N-VM.C.12-1",
+  "name": "Interpret the determinant as area scaling",
+  "slip": "Can't connect the matrix to the picture"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Stretch a square",
+  "problem": "The matrix [[2, 0], [0, 3]] is applied to the unit square. What is the area of the image?",
+  "kid_answer": "",
+  "answer": "6",
+  "open": true
+ },
+ "facts": [
+  "2 × 3 = 6",
+  "2 + 3 = 5",
+  "1 × 1 = 1",
+  "0 × 0 = 0",
+  "6 − 0 = 6"
+ ],
+ "trick": "A matrix stretches every shape the same way. The determinant tells how many times bigger every area gets. A unit square has area 1, so its image has area equal to the determinant.",
+ "end": "The determinant is how much area grows!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the unit square.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "coordgrid",
+         "at": "full",
+         "big": true,
+         "xmin": 0,
+         "xmax": 4,
+         "ymin": 0,
+         "ymax": 4
+        },
+        {
+         "op": "shape",
+         "id": "p",
+         "points": [
+          [
+           0,
+           0
+          ],
+          [
+           1,
+           0
+          ],
+          [
+           1,
+           1
+          ],
+          [
+           0,
+           1
+          ]
+         ],
+         "color": "sun"
+        }
+       ]
+      },
+      "The unit square, area 1."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does [2 0; 0 3] stretch the square 2 across and 3 up?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "2 across, 3 up?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "The 2 sits in the across spot, the 3 in the up spot.",
+      "reply": {
+       "no": [
+        "It does.",
+        "The 2 doubles across and the 3 triples up."
+       ],
+       "yes": "Right! A 2 by 3 rectangle."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "The square stretches to 2 across and 3 up.",
+       "do": [
+        {
+         "op": "shape",
+         "id": "p",
+         "points": [
+          [
+           0,
+           0
+          ],
+          [
+           2,
+           0
+          ],
+          [
+           2,
+           3
+          ],
+          [
+           0,
+           3
+          ]
+         ],
+         "color": "lime",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "The determinant is 2 × 3 − 0 × 0 = 6.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "determinant",
+         "at": "full",
+         "a": [
+          [
+           2,
+           0
+          ],
+          [
+           0,
+           3
+          ]
+         ]
+        },
+        {
+         "op": "result",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      },
+      "So every area grows 6 times. The square's image has area 6."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "det = 1"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What does a determinant of 1 tell you about area?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Area",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "it stays the same",
+        "hear": "it stays the same"
+       },
+       {
+        "id": "no",
+        "t": "it becomes 1 square",
+        "hear": "it becomes 1 square"
+       }
+      ],
+      "right": "ok",
+      "hint": "Areas get multiplied by the determinant.",
+      "not_yet": "Not quite yet. Every area is multiplied by 1, so areas stay the same.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "area × 1: no change"
+       }
+      ],
+      "after": "Stays the same!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A matrix stretches every shape the same way. The determinant tells how many times bigger every area gets. A unit square has area 1, so its image has area equal to the determinant!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "determinant",
+       "at": "full",
+       "a": [
+        [
+         2,
+         0
+        ],
+        [
+         0,
+         3
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the image's area?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Area",
+      "right": 6,
+      "proof": "2 × 3 = 6",
+      "tiles": [
+       6,
+       5,
+       1
+      ],
+      "slip": 5,
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "coordgrid",
+        "at": "full",
+        "big": true,
+        "xmin": 0,
+        "xmax": 4,
+        "ymin": 0,
+        "ymax": 4
+       },
+       {
+        "op": "shape",
+        "id": "f2",
+        "points": [
+         [
+          0,
+          0
+         ],
+         [
+          2,
+          0
+         ],
+         [
+          2,
+          3
+         ],
+         [
+          0,
+          3
+         ]
+        ],
+        "color": "lime"
+       }
+      ],
+      "hint": "2 across times 3 up.",
+      "not_yet": "Not quite yet. 5 adds the stretches. Area multiplies: 2 × 3 = 6.",
+      "after": [
+       {
+        "t": "The determinant is how much area grows!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "6. The determinant is how much area grows."
+    }
+   ]
+  }
+ ]
+}

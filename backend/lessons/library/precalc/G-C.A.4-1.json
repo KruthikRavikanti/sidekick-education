@@ -1,0 +1,311 @@
+{
+ "id": "pc-c4-1",
+ "tag": "CIRCLES · TANGENTS",
+ "title": "A tangent meets the radius square on",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "G-C.A.4-1",
+  "name": "Construct a tangent from an outside point",
+  "slip": "Draws a line that cuts through the circle"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Just touching",
+  "problem": "A tangent from an outside point P touches the circle at T. What angle does PT make with the radius to T?",
+  "kid_answer": "",
+  "answer": "90°",
+  "open": true
+ },
+ "facts": [
+  "90 + 90 = 180",
+  "1 + 1 = 2",
+  "180 − 90 = 90"
+ ],
+ "trick": "A tangent just touches the circle at one point, and there it meets the radius at a right angle. From a point outside, exactly two tangents can be drawn.",
+ "end": "A tangent meets the radius square on!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a circle.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "circle",
+         "at": "full"
+        }
+       ]
+      },
+      "A circle."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does a tangent cut through the circle?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Cut through?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Tangent means touching.",
+      "reply": {
+       "yes": [
+        "Just touching.",
+        "A tangent touches at one point only."
+       ],
+       "no": "Right! One touch."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Here's a point P outside the circle. Two lines from P just touch it.",
+       "do": [
+        {
+         "op": "outside",
+         "id": "p",
+         "far": 2,
+         "label": "P",
+         "touch": "T",
+         "when": 0.5
+        }
+       ]
+      },
+      "Each one touches at a single point, T.",
+      "The radius to T meets the tangent at a square corner: 90 degrees."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "circle",
+       "at": "full"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! How many tangent lines can you draw from one outside point?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Tangents",
+      "right": 2,
+      "proof": "1 + 1 = 2",
+      "tiles": [
+       2,
+       1,
+       4
+      ],
+      "slip": 1,
+      "then": [
+       {
+        "op": "outside",
+        "id": "y",
+        "far": 2,
+        "label": "P"
+       }
+      ],
+      "hint": "Look at both sides of the circle.",
+      "not_yet": "Not quite yet. One touches the top side and one the bottom: 2.",
+      "after": "2!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A tangent just touches the circle at one point, and there it meets the radius at a right angle. From a point outside, exactly two tangents can be drawn!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "circle",
+       "at": "full"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What angle does PT make with the radius?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Angle",
+      "right": 90,
+      "proof": "180 − 90 = 90",
+      "tiles": [
+       90,
+       45,
+       180
+      ],
+      "slip": 45,
+      "then": [
+       {
+        "op": "outside",
+        "id": "f",
+        "far": 2,
+        "label": "P",
+        "touch": "T"
+       }
+      ],
+      "hint": "Tangent meets radius square on.",
+      "not_yet": "Not quite yet. A tangent always meets the radius at a right angle: 90°.",
+      "after": [
+       {
+        "t": "A tangent meets the radius square on!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "90°. Square on."
+    }
+   ]
+  }
+ ]
+}

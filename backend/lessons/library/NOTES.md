@@ -893,3 +893,13 @@
 - `sharedoc` carries the feedback lesson: `edit` a line to add a source, `reply`, then `resolve`.
 - `sourcecheck` weighs a bank's website (knows its rates, wants customers); `paragraph` with layers Claim, Evidence, Reasoning builds the literary analysis of "The Last Shift".
 - "gap" and "behind" are banned, so the revising lesson says "weak spot" and the filter lesson says the grounds "stay put".
+
+## Precalculus (52 lessons); the library is complete at 1,533 of 1,533
+
+- Folder `precalc/`. Topics: binomial theorem with Pascal's triangle, rational expressions, matrix equations and inverses, special angles and symmetry on the unit circle, odd and even functions, periods, restricted sine for arcsin, sum formulas, tangents from an outside point, the sphere argument, conics, the Laws of Sines and Cosines and ½ab sin C, complex numbers on the plane, vectors, matrices and expected value.
+- New piece `determinant`: a 2 by 2 matrix with its two diagonals, `down`, `up`, `result` (down minus up) and `inverse` (says whether one exists). It is used for N-VM.C.10-2 and for area scaling in N-VM.C.12-1.
+- `circle` gained `outside` (far 1.3 to 2.2 radii, label, touch): a point P to the right of the circle with both tangents and their right angles. The piece widens itself while P shows.
+- `complexplane`: turning a number already named `iz` labels the new point `i²z`, so two quarter turns read as i × iz = −3.
+- `vector`: the list of lines now starts clear of long arrow labels such as "current".
+- The quiz-guessing tree says "right" and "missed": "wrong" is banned even on branches.
+- `matrixmath` with no second matrix still draws a default one, so determinants go through `determinant`, never `matrixmath` `det`.

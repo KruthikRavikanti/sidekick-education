@@ -1,0 +1,427 @@
+{
+ "id": "pc-md1-1",
+ "tag": "PROBABILITY · RANDOM VARIABLES",
+ "title": "Turn outcomes into numbers, then give each a chance",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "S-MD.A.1-1",
+  "name": "Define a random variable and graph its distribution",
+  "slip": "Lists the outcomes instead of the values of X"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Count the heads",
+  "problem": "X = number of heads in 2 coin flips. Give the probability distribution.",
+  "kid_answer": "",
+  "answer": "P(0) = 1/4, P(1) = 1/2, P(2) = 1/4",
+  "open": true
+ },
+ "facts": [
+  "2 × 2 = 4",
+  "1 + 2 + 1 = 4",
+  "1 ÷ 4 = 0.25",
+  "2 ÷ 4 = 0.5",
+  "3 ÷ 4 = 0.75",
+  "1 + 2 = 3"
+ ],
+ "trick": "A random variable turns each outcome into a number. Group the outcomes by that number, and give each number its chance.",
+ "end": "Turn outcomes into numbers, then give each a chance!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two flips.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "outcomes",
+         "at": "full",
+         "rows": [
+          "H",
+          "T"
+         ],
+         "cols": [
+          "H",
+          "T"
+         ]
+        }
+       ]
+      },
+      "The 4 ways two flips can land."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is X one of these outcomes, like HT?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "X is HT?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "X counts something.",
+      "reply": {
+       "yes": [
+        "X is a number.",
+        "X counts the heads. HT gives X = 1."
+       ],
+       "no": "Right! X is a count."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "HH has 2 heads. That's one way out of 4.",
+       "do": [
+        {
+         "op": "color",
+         "id": "p",
+         "cells": [
+          [
+           0,
+           0
+          ]
+         ],
+         "style": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "HT and TH have 1 head. That's two ways.",
+       "do": [
+        {
+         "op": "color",
+         "id": "p",
+         "cells": [
+          [
+           0,
+           1
+          ],
+          [
+           1,
+           0
+          ]
+         ],
+         "style": "lime",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "TT has 0 heads: one way.",
+       "do": [
+        {
+         "op": "color",
+         "id": "p",
+         "cells": [
+          [
+           1,
+           1
+          ]
+         ],
+         "style": "orange",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "So the chances of 0, 1 and 2 heads are 1/4, 1/2 and 1/4.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "graph",
+         "at": "full",
+         "big": true,
+         "bars": [
+          {
+           "label": "0 heads",
+           "v": 0.25
+          },
+          {
+           "label": "1 head",
+           "v": 0.5
+          },
+          {
+           "label": "2 heads",
+           "v": 0.25
+          }
+         ],
+         "max": 1,
+         "step": 0.25
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! What is the chance of at least 1 head?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "P(X ≥ 1)",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "3/4",
+        "hear": "3/4"
+       },
+       {
+        "id": "no",
+        "t": "1/2",
+        "hear": "1/2"
+       }
+      ],
+      "right": "ok",
+      "hint": "Add the chances for 1 and 2 heads.",
+      "not_yet": "Not quite yet. 1/2 counts only 1 head. Add 2 heads too: 1/2 + 1/4 = 3/4.",
+      "then": [
+       {
+        "op": "point",
+        "id": "w",
+        "label": "1 head"
+       },
+       {
+        "op": "point",
+        "id": "w",
+        "label": "2 heads"
+       }
+      ],
+      "after": "3/4!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A random variable turns each outcome into a number. Group the outcomes by that number, and give each number its chance!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "outcomes",
+       "at": "full",
+       "rows": [
+        "H",
+        "T"
+       ],
+       "cols": [
+        "H",
+        "T"
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the distribution?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Distribution",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "1/4, 1/2, 1/4",
+        "hear": "1/4, 1/2, 1/4"
+       },
+       {
+        "id": "no",
+        "t": "HH, HT, TH, TT",
+        "hear": "HH, HT, TH, TT"
+       }
+      ],
+      "right": "ok",
+      "hint": "Give a chance for each number of heads.",
+      "not_yet": "Not quite yet. Those are outcomes. X is 0, 1 or 2, with chances 1/4, 1/2, 1/4.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "graph",
+        "at": "full",
+        "big": true,
+        "bars": [
+         {
+          "label": "0 heads",
+          "v": 0.25
+         },
+         {
+          "label": "1 head",
+          "v": 0.5
+         },
+         {
+          "label": "2 heads",
+          "v": 0.25
+         }
+        ],
+        "max": 1,
+        "step": 0.25
+       }
+      ],
+      "after": [
+       {
+        "t": "Turn outcomes into numbers, then give each a chance!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "P(0) = 1/4, P(1) = 1/2, P(2) = 1/4."
+    }
+   ]
+  }
+ ]
+}

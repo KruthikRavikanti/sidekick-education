@@ -1,0 +1,369 @@
+{
+ "id": "pc-vm4-1",
+ "tag": "VECTORS · ADDING",
+ "title": "Across with across, up with up",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "N-VM.B.4-1",
+  "name": "Add vectors end to end, by components, and parallelogram rule",
+  "slip": "Adds the lengths instead of the parts"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Add two moves",
+  "problem": "⟨2, 3⟩ + ⟨4, −1⟩ = ?",
+  "kid_answer": "",
+  "answer": "⟨6, 2⟩",
+  "open": true
+ },
+ "facts": [
+  "2 + 4 = 6",
+  "3 − 1 = 2",
+  "−1 + 3 = 2",
+  "5 + 3 = 8"
+ ],
+ "trick": "Put the second arrow at the tip of the first. The sum goes from the start to the final tip, which is the same as adding across parts and up parts.",
+ "end": "Across with across, up with up!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two vectors.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "vector",
+         "at": "full",
+         "vectors": [
+          {
+           "name": "u",
+           "x": 2,
+           "y": 3
+          },
+          {
+           "name": "v",
+           "x": 4,
+           "y": -1
+          }
+         ]
+        }
+       ]
+      },
+      "u = ⟨2, 3⟩ and v = ⟨4, −1⟩."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can you add the across parts on their own?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Add across?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Across moves don't change the up moves.",
+      "reply": {
+       "no": [
+        "You can.",
+        "Across moves add to across moves, and up moves to up moves."
+       ],
+       "yes": "Right! Then the up parts."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Slide v so it starts at the tip of u.",
+       "do": [
+        {
+         "op": "tail",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "The sum goes from start to the last tip.",
+       "do": [
+        {
+         "op": "sum",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      "Across: 2 + 4 = 6. Up: 3 − 1 = 2. So ⟨6, 2⟩."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "vector",
+       "at": "full",
+       "vectors": [
+        {
+         "name": "u",
+         "x": -1,
+         "y": 5
+        },
+        {
+         "name": "v",
+         "x": 3,
+         "y": 3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! ⟨−1, 5⟩ + ⟨3, 3⟩ = ?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Sum",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "⟨2, 8⟩",
+        "hear": "⟨2, 8⟩"
+       },
+       {
+        "id": "no",
+        "t": "⟨4, 8⟩",
+        "hear": "⟨4, 8⟩"
+       }
+      ],
+      "right": "ok",
+      "hint": "−1 + 3 is the across part.",
+      "not_yet": "Not quite yet. −1 + 3 = 2, not 4. The sum is ⟨2, 8⟩.",
+      "then": [
+       {
+        "op": "tail",
+        "id": "y"
+       },
+       {
+        "op": "sum",
+        "id": "y"
+       }
+      ],
+      "after": "⟨2, 8⟩!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Put the second arrow at the tip of the first. The sum goes from the start to the final tip, which is the same as adding across parts and up parts!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "vector",
+       "at": "full",
+       "vectors": [
+        {
+         "name": "u",
+         "x": 2,
+         "y": 3
+        },
+        {
+         "name": "v",
+         "x": 4,
+         "y": -1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the sum?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "⟨2, 3⟩ + ⟨4, −1⟩",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "⟨6, 2⟩",
+        "hear": "⟨6, 2⟩"
+       },
+       {
+        "id": "no",
+        "t": "⟨6, 4⟩",
+        "hear": "⟨6, 4⟩"
+       }
+      ],
+      "right": "ok",
+      "hint": "The −1 pulls down.",
+      "not_yet": "Not quite yet. 3 + (−1) = 2, not 4. The sum is ⟨6, 2⟩.",
+      "then": [
+       {
+        "op": "tail",
+        "id": "f"
+       },
+       {
+        "op": "sum",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "Across with across, up with up!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "⟨6, 2⟩."
+    }
+   ]
+  }
+ ]
+}

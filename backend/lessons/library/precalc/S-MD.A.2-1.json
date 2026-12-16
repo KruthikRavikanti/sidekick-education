@@ -1,0 +1,369 @@
+{
+ "id": "pc-md2-1",
+ "tag": "PROBABILITY · EXPECTED VALUE",
+ "title": "Weigh each outcome by its chance",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "S-MD.A.2-1",
+  "name": "Calculate expected value as the mean of the distribution",
+  "slip": "Averages the outcomes without weights"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The long-run average",
+  "problem": "A spinner pays 10 dollars with probability 0.2 and 0 otherwise. Expected value?",
+  "kid_answer": "",
+  "answer": "2 dollars",
+  "open": true
+ },
+ "facts": [
+  "1 + 4 = 5",
+  "1 ÷ 5 = 0.2",
+  "4 ÷ 5 = 0.8",
+  "10 × 0.2 = 2",
+  "10 + 0 = 10",
+  "10 ÷ 2 = 5",
+  "0.5 + 0.5 = 1",
+  "1 × 0.5 = 0.5",
+  "2 × 0.25 = 0.5"
+ ],
+ "trick": "Multiply each payout by its chance, then add. That's the average per spin over many spins.",
+ "end": "Weigh each outcome by its chance!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the spinner.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "expectedvalue",
+         "at": "full",
+         "outcomes": [
+          {
+           "label": "pays $10",
+           "worth": 10,
+           "ways": 1
+          },
+          {
+           "label": "pays $0",
+           "worth": 0,
+           "ways": 4
+          }
+         ],
+         "unit": "$"
+        }
+       ]
+      },
+      "One payout in five spins, on average."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Do $10 and $0 come up equally often?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Equally often?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "$10 has a 0.2 chance.",
+      "reply": {
+       "yes": [
+        "$0 is more likely.",
+        "$10 comes up 0.2 of the time, $0 the other 0.8."
+       ],
+       "no": "Right! $0 is more likely."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Weigh each row: worth times chance.",
+       "do": [
+        {
+         "op": "weigh",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      "$10 × 0.2 = $2. $0 × 0.8 = $0.",
+      {
+       "t": "Add them: $2 a spin, on average.",
+       "do": [
+        {
+         "op": "total",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "expectedvalue",
+       "at": "full",
+       "outcomes": [
+        {
+         "label": "X = 0",
+         "worth": 0,
+         "ways": 1
+        },
+        {
+         "label": "X = 1",
+         "worth": 1,
+         "ways": 2
+        },
+        {
+         "label": "X = 2",
+         "worth": 2,
+         "ways": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! X is 0, 1 or 2 with chances 1/4, 1/2, 1/4. What is the expected value?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "E(X)",
+      "right": 1,
+      "proof": "0.5 + 0.5 = 1",
+      "tiles": [
+       1,
+       0.5,
+       2
+      ],
+      "slip": 2,
+      "then": [
+       {
+        "op": "weigh",
+        "id": "y"
+       },
+       {
+        "op": "total",
+        "id": "y"
+       }
+      ],
+      "hint": "Multiply each value by its chance, then add.",
+      "not_yet": "Not quite yet. 2 is the biggest value. 1 × 0.5 + 2 × 0.25 = 1.",
+      "after": "1!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Multiply each payout by its chance, then add. That's the average per spin over many spins!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "expectedvalue",
+       "at": "full",
+       "outcomes": [
+        {
+         "label": "pays $10",
+         "worth": 10,
+         "ways": 1
+        },
+        {
+         "label": "pays $0",
+         "worth": 0,
+         "ways": 4
+        }
+       ],
+       "unit": "$"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the expected value?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Expected value",
+      "right": 2,
+      "proof": "10 × 0.2 = 2",
+      "tiles": [
+       2,
+       5,
+       10
+      ],
+      "slip": 5,
+      "then": [
+       {
+        "op": "weigh",
+        "id": "f"
+       },
+       {
+        "op": "total",
+        "id": "f"
+       }
+      ],
+      "hint": "Weigh by the chances.",
+      "not_yet": "Not quite yet. 5 averages $10 and $0 as if equally likely. Weighed: 10 × 0.2 = 2.",
+      "after": [
+       {
+        "t": "Weigh each outcome by its chance!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "$2 a spin."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,350 @@
+{
+ "id": "pc-cn4-1",
+ "tag": "COMPLEX NUMBERS · PLOTTING",
+ "title": "Real goes across, i goes up",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "N-CN.B.4-1",
+  "name": "Plot complex numbers on the complex plane",
+  "slip": "Plots the imaginary part on the x-axis"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Find its spot",
+  "problem": "Plot 3 + 2i on the complex plane.",
+  "kid_answer": "",
+  "answer": "3 right on the real axis, 2 up on the imaginary axis",
+  "open": true
+ },
+ "facts": [
+  "1 + 2 = 3",
+  "1 + 1 = 2"
+ ],
+ "trick": "The real part tells how far across. The part with i tells how far up. So 3 + 2i is 3 across and 2 up, not the other way.",
+ "end": "Real goes across, i goes up!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the complex plane.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "complexplane",
+         "at": "full",
+         "z": [
+          {
+           "name": "1",
+           "re": 1,
+           "im": 0
+          }
+         ]
+        },
+        {
+         "op": "point",
+         "id": "p",
+         "name": "i",
+         "re": 0,
+         "im": 1
+        }
+       ]
+      },
+      "The numbers 1 and i on the complex plane."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does the i part go across?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Across?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Where is the number i on the plane?",
+      "reply": {
+       "yes": [
+        "The i part goes up.",
+        "i sits one step up, so the i part tells how far up."
+       ],
+       "no": "Right! The i part goes up."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "1 sits on the real axis, across. i sits one step up.",
+      {
+       "t": "So 3 + 2i is 3 across and 2 up.",
+       "do": [
+        {
+         "op": "point",
+         "id": "p",
+         "name": "3 + 2i",
+         "re": 3,
+         "im": 2,
+         "when": 0.5
+        }
+       ]
+      },
+      "Real goes across, i goes up."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "complexplane",
+       "at": "full",
+       "z": [
+        {
+         "name": "?",
+         "re": -1,
+         "im": -4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Where does −1 − 4i go?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "−1 − 4i",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "1 left, 4 down",
+        "hear": "1 left, 4 down"
+       },
+       {
+        "id": "no",
+        "t": "4 left, 1 down",
+        "hear": "4 left, 1 down"
+       }
+      ],
+      "right": "ok",
+      "hint": "Across first, then up or down.",
+      "not_yet": "Not quite yet. −1 is the real part, so 1 left. −4i means 4 down.",
+      "then": [],
+      "after": "1 left, 4 down!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The real part tells how far across. The part with i tells how far up. So 3 + 2i is 3 across and 2 up, not the other way!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "complexplane",
+       "at": "full",
+       "z": [
+        {
+         "name": "1",
+         "re": 1,
+         "im": 0
+        }
+       ]
+      },
+      {
+       "op": "point",
+       "id": "f",
+       "name": "i",
+       "re": 0,
+       "im": 1
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Where is 3 + 2i?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "3 + 2i",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "3 right, 2 up",
+        "hear": "3 right, 2 up"
+       },
+       {
+        "id": "no",
+        "t": "2 right, 3 up",
+        "hear": "2 right, 3 up"
+       }
+      ],
+      "right": "ok",
+      "hint": "Real goes across.",
+      "not_yet": "Not quite yet. 2 right, 3 up swaps them. Real 3 goes across, 2i goes up.",
+      "then": [
+       {
+        "op": "point",
+        "id": "f",
+        "name": "3 + 2i",
+        "re": 3,
+        "im": 2
+       }
+      ],
+      "after": [
+       {
+        "t": "Real goes across, i goes up!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "3 right, 2 up."
+    }
+   ]
+  }
+ ]
+}

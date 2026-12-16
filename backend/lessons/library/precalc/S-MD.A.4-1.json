@@ -1,0 +1,421 @@
+{
+ "id": "pc-md4-1",
+ "tag": "PROBABILITY · FROM DATA",
+ "title": "Divide by the total to get chances",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "S-MD.A.4-1",
+  "name": "Build distributions from observed frequencies",
+  "slip": "Uses the counts as probabilities"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Pets at home",
+  "problem": "Of 100 households, 20 have 0 pets, 50 have 1, and 30 have 2. Give the distribution and the expected number of pets.",
+  "kid_answer": "",
+  "answer": "0.2, 0.5, 0.3; 1.1",
+  "open": true
+ },
+ "facts": [
+  "20 + 50 + 30 = 100",
+  "20 ÷ 100 = 0.2",
+  "50 ÷ 100 = 0.5",
+  "30 ÷ 100 = 0.3",
+  "2 × 0.3 = 0.6",
+  "0.5 + 0.6 = 1.1",
+  "200 × 1.1 = 220",
+  "1.1 × 100 = 110"
+ ],
+ "trick": "Counts aren't chances. Divide each count by the total to get a share between 0 and 1. Then weigh each value by its share.",
+ "end": "Divide by the total to get chances!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the data.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "graph",
+         "at": "full",
+         "big": true,
+         "bars": [
+          {
+           "label": "0 pets",
+           "v": 20
+          },
+          {
+           "label": "1 pet",
+           "v": 50
+          },
+          {
+           "label": "2 pets",
+           "v": 30
+          }
+         ],
+         "max": 60,
+         "step": 10
+        }
+       ]
+      },
+      "How many households have 0, 1 or 2 pets."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is 50 a chance?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "50 a chance?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Chances go from 0 to 1.",
+      "reply": {
+       "yes": [
+        "It's a count.",
+        "Chances go from 0 to 1. 50 is how many households."
+       ],
+       "no": "Right! It's a count."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Divide by the total, 100: 0.2, 0.5 and 0.3.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "expectedvalue",
+         "at": "full",
+         "outcomes": [
+          {
+           "label": "0 pets",
+           "worth": 0,
+           "ways": 20
+          },
+          {
+           "label": "1 pet",
+           "worth": 1,
+           "ways": 50
+          },
+          {
+           "label": "2 pets",
+           "worth": 2,
+           "ways": 30
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "Weigh each number of pets by its chance.",
+       "do": [
+        {
+         "op": "weigh",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "0.5 + 0.6 = 1.1 pets per household, on average.",
+       "do": [
+        {
+         "op": "total",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "1.1 pets per household",
+        "200 households: ?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! About how many pets would 200 such households have?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Pets",
+      "right": 220,
+      "proof": "200 × 1.1 = 220",
+      "tiles": [
+       220,
+       200,
+       110
+      ],
+      "slip": 110,
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "200 × 1.1 = 220"
+       }
+      ],
+      "hint": "Multiply the average by 200.",
+      "not_yet": "Not quite yet. 110 is for 100 households. 200 × 1.1 = 220.",
+      "after": "220!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Counts aren't chances. Divide each count by the total to get a share between 0 and 1. Then weigh each value by its share!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "graph",
+       "at": "full",
+       "big": true,
+       "bars": [
+        {
+         "label": "0 pets",
+         "v": 20
+        },
+        {
+         "label": "1 pet",
+         "v": 50
+        },
+        {
+         "label": "2 pets",
+         "v": 30
+        }
+       ],
+       "max": 60,
+       "step": 10
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the distribution?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Distribution",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "0.2, 0.5, 0.3",
+        "hear": "0.2, 0.5, 0.3"
+       },
+       {
+        "id": "no",
+        "t": "20, 50, 30",
+        "hear": "20, 50, 30"
+       }
+      ],
+      "right": "ok",
+      "hint": "Chances go from 0 to 1.",
+      "not_yet": "Not quite yet. Those are counts. Divide by 100: 0.2, 0.5, 0.3.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "expectedvalue",
+        "at": "full",
+        "outcomes": [
+         {
+          "label": "0 pets",
+          "worth": 0,
+          "ways": 20
+         },
+         {
+          "label": "1 pet",
+          "worth": 1,
+          "ways": 50
+         },
+         {
+          "label": "2 pets",
+          "worth": 2,
+          "ways": 30
+         }
+        ]
+       },
+       {
+        "op": "total",
+        "id": "f2"
+       }
+      ],
+      "after": [
+       {
+        "t": "Divide by the total to get chances!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "0.2, 0.5, 0.3, and the average is 1.1 pets."
+    }
+   ]
+  }
+ ]
+}

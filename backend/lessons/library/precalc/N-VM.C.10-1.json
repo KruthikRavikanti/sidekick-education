@@ -1,0 +1,392 @@
+{
+ "id": "pc-vm10-1",
+ "tag": "MATRICES · IDENTITY",
+ "title": "1s on the diagonal, 0s elsewhere",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "N-VM.C.10-1",
+  "name": "Use zero and identity matrices",
+  "slip": "Writes all 1s for the identity"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "The matrix that does nothing",
+  "problem": "Write the 2 × 2 identity matrix.",
+  "kid_answer": "",
+  "answer": "[[1, 0], [0, 1]]",
+  "open": true
+ },
+ "facts": [
+  "2 × 1 = 2",
+  "3 × 1 = 3",
+  "1 × 1 = 1",
+  "2 + 3 = 5"
+ ],
+ "trick": "The identity matrix I acts like the number 1: AI = A. It has 1s down the diagonal and 0s everywhere else. The zero matrix acts like 0: A + 0 = A.",
+ "end": "1s on the diagonal, 0s elsewhere!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the idea.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "A × I = A"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "What the identity does."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Should a matrix of all 1s leave A unchanged when you multiply?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "All 1s?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Row times column would add entries together.",
+      "reply": {
+       "yes": [
+        "It mixes entries.",
+        "With all 1s, row times column adds entries together and changes A."
+       ],
+       "no": "Right! It would mix them."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Try I = [1 0; 0 1] with A = [2 3; 1 4].",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "matrixmath",
+         "at": "full",
+         "a": [
+          [
+           2,
+           3
+          ],
+          [
+           1,
+           4
+          ]
+         ],
+         "b": [
+          [
+           1,
+           0
+          ],
+          [
+           0,
+           1
+          ]
+         ],
+         "sign": "×"
+        }
+       ]
+      },
+      {
+       "t": "Each 0 wipes out one entry; each 1 keeps one.",
+       "do": [
+        {
+         "op": "cell",
+         "id": "w",
+         "r": 0,
+         "c": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "So AI = A. Nothing changes.",
+       "do": [
+        {
+         "op": "all",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A × I = ?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What does A times the identity matrix equal?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A × I",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "A",
+        "hear": "A"
+       },
+       {
+        "id": "no",
+        "t": "I",
+        "hear": "I"
+       }
+      ],
+      "right": "ok",
+      "hint": "The identity acts like the number 1.",
+      "not_yet": "Not quite yet. The identity keeps A as it is, so A × I = A.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "A × I = A"
+       }
+      ],
+      "after": "A!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The identity matrix I acts like the number 1: AI = A. It has 1s down the diagonal and 0s everywhere else. The zero matrix acts like 0: A + 0 = A!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A × I = A"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the identity matrix?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Identity",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "[1 0; 0 1]",
+        "hear": "[1 0; 0 1]"
+       },
+       {
+        "id": "no",
+        "t": "[1 1; 1 1]",
+        "hear": "[1 1; 1 1]"
+       }
+      ],
+      "right": "ok",
+      "hint": "1s down the diagonal only.",
+      "not_yet": "Not quite yet. All 1s would mix entries. The identity is [1 0; 0 1].",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "matrix",
+        "at": "full",
+        "rows": [
+         [
+          "1",
+          "0"
+         ],
+         [
+          "0",
+          "1"
+         ]
+        ],
+        "name": "I"
+       }
+      ],
+      "after": [
+       {
+        "t": "1s on the diagonal, 0s elsewhere!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "[1 0; 0 1]."
+    }
+   ]
+  }
+ ]
+}

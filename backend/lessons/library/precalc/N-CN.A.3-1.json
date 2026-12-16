@@ -1,0 +1,367 @@
+{
+ "id": "pc-cn3-1",
+ "tag": "COMPLEX NUMBERS · CONJUGATES",
+ "title": "Flip only the sign of i",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "N-CN.A.3-1",
+  "name": "Find conjugates and use them to divide",
+  "slip": "Changes the sign of the real part"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Divide with a mirror",
+  "problem": "What is the conjugate of 3 + 4i? Use it to find 1/(3 + 4i).",
+  "kid_answer": "",
+  "answer": "3 − 4i; (3 − 4i)/25",
+  "open": true
+ },
+ "facts": [
+  "3 × 3 = 9",
+  "4 × 4 = 16",
+  "9 + 16 = 25"
+ ],
+ "trick": "The conjugate mirrors the point across the real axis: 3 + 4i becomes 3 − 4i. Times its mirror, a complex number gives a plain real number, so the i leaves the bottom.",
+ "end": "Flip only the sign of i!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's 3 + 4i.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "complexplane",
+         "at": "full",
+         "z": [
+          {
+           "name": "z",
+           "re": 3,
+           "im": 4
+          }
+         ]
+        }
+       ]
+      },
+      "3 + 4i on the complex plane."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does the conjugate change the sign of the 3?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Change the 3?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "The mirror is the real axis. Does a point slide left or right?",
+      "reply": {
+       "yes": [
+        "The 3 stays.",
+        "Mirroring across the real axis keeps the real part. Only the i part flips."
+       ],
+       "no": "Right! Only the i part flips."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Mirror 3 + 4i across the real axis. It lands on 3 − 4i.",
+       "do": [
+        {
+         "op": "conj",
+         "id": "p",
+         "of": "z",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Multiply a number by its mirror: 9 + 16 = 25. No i left.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "(3 + 4i)(3 − 4i) = 9 + 16 = 25"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      {
+       "t": "So multiply top and bottom by 3 − 4i: the answer is 3 − 4i over 25.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "1/(3 + 4i) = (3 − 4i)/25",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "complexplane",
+       "at": "full",
+       "z": [
+        {
+         "name": "w",
+         "re": 2,
+         "im": -5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What is the conjugate of 2 − 5i?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Conjugate",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "2 + 5i",
+        "hear": "2 + 5i"
+       },
+       {
+        "id": "no",
+        "t": "−2 − 5i",
+        "hear": "−2 − 5i"
+       }
+      ],
+      "right": "ok",
+      "hint": "Keep the 2. Flip the i part.",
+      "not_yet": "Not quite yet. −2 − 5i changed the real part too. Keep 2, flip the i: 2 + 5i.",
+      "then": [
+       {
+        "op": "conj",
+        "id": "y",
+        "of": "w"
+       }
+      ],
+      "after": "2 + 5i!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The conjugate mirrors the point across the real axis: 3 + 4i becomes 3 − 4i. Times its mirror, a complex number gives a plain real number, so the i leaves the bottom!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "complexplane",
+       "at": "full",
+       "z": [
+        {
+         "name": "z",
+         "re": 3,
+         "im": 4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the conjugate of 3 + 4i?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Conjugate of 3 + 4i",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "3 − 4i",
+        "hear": "3 − 4i"
+       },
+       {
+        "id": "no",
+        "t": "−3 + 4i",
+        "hear": "−3 + 4i"
+       }
+      ],
+      "right": "ok",
+      "hint": "Mirror across the real axis.",
+      "not_yet": "Not quite yet. −3 + 4i flips the real part. The mirror keeps 3 and flips the i: 3 − 4i.",
+      "then": [
+       {
+        "op": "conj",
+        "id": "f",
+        "of": "z"
+       }
+      ],
+      "after": [
+       {
+        "t": "Flip only the sign of i!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "3 − 4i. Flip only the sign of i."
+    }
+   ]
+  }
+ ]
+}

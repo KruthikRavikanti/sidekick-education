@@ -1,0 +1,377 @@
+{
+ "id": "pc-srt11-2",
+ "tag": "TRIG · REAL TRIANGLES",
+ "title": "Two sides and the angle between: cosines",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "G-SRT.D.11-2",
+  "name": "Apply the Laws of Sines and Cosines to real problems",
+  "slip": "Uses an angle that isn't between the sides"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "How far apart?",
+  "problem": "Two boats leave a dock at a 60° angle and travel 5 miles and 8 miles. How far apart are they?",
+  "kid_answer": "",
+  "answer": "7 miles",
+  "open": true
+ },
+ "facts": [
+  "25 + 64 = 89",
+  "2 × 5 × 8 = 80",
+  "80 × 0.5 = 40",
+  "89 − 40 = 49",
+  "49 ÷ 7 = 7"
+ ],
+ "trick": "Draw it: the dock is the corner, and the 60° sits between the two trips. Two sides and the angle between them means the Law of Cosines.",
+ "end": "Two sides and the angle between: cosines!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the dock.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "triangle",
+         "at": "full",
+         "angles": [
+          38,
+          82,
+          60
+         ],
+         "labels": {
+          "C": "60°"
+         },
+         "sides": {
+          "a": "5",
+          "b": "8",
+          "c": "?"
+         }
+        }
+       ]
+      },
+      "The dock, two boat paths and the distance between them."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the 60 degree angle between the two paths?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Between?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Both boats leave from the dock.",
+      "reply": {
+       "no": [
+        "It is.",
+        "Both paths start at the dock, so the angle sits between them."
+       ],
+       "yes": "Right! Between them."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "c² = 25 + 64 − 2 × 5 × 8 × 0.5.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "c² = 25 + 64 − 80 × 0.5"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      {
+       "t": "That's 89 − 40 = 49.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "c² = 49",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "So the boats are 7 miles apart.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "c = 7 miles",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "two sides and the",
+        "angle between them"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Which law fits two sides and the angle between them?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Law",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "Law of Cosines",
+        "hear": "Law of Cosines"
+       },
+       {
+        "id": "no",
+        "t": "Law of Sines",
+        "hear": "Law of Sines"
+       }
+      ],
+      "right": "ok",
+      "hint": "Sines needs an angle across from a known side.",
+      "not_yet": "Not quite yet. With the angle between the sides, use the Law of Cosines.",
+      "then": [],
+      "after": "Cosines!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Draw it: the dock is the corner, and the 60° sits between the two trips. Two sides and the angle between them means the Law of Cosines!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "triangle",
+       "at": "full",
+       "angles": [
+        38,
+        82,
+        60
+       ],
+       "labels": {
+        "C": "60°"
+       },
+       "sides": {
+        "a": "5",
+        "b": "8",
+        "c": "?"
+       }
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "How far apart are the boats?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Distance",
+      "right": 7,
+      "proof": "49 ÷ 7 = 7",
+      "tiles": [
+       7,
+       9.4,
+       13
+      ],
+      "slip": 9.4,
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "c² = 89 − 40 = 49",
+         "c = 7 miles"
+        ],
+        "size": "big"
+       }
+      ],
+      "hint": "Subtract 2ab cos 60°.",
+      "not_yet": "Not quite yet. 9.4 is about √89, skipping the cos part. 89 − 40 = 49, so 7.",
+      "after": [
+       {
+        "t": "Two sides and the angle between: cosines!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "7 miles."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,431 @@
+{
+ "id": "pc-vm7-1",
+ "tag": "MATRICES · SCALING",
+ "title": "The number reaches every entry",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "N-VM.C.7-1",
+  "name": "Multiply every entry by a scalar",
+  "slip": "Multiplies only the first row"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Double it all",
+  "problem": "2 × [[1, 3], [0, −2]] = ?",
+  "kid_answer": "",
+  "answer": "[[2, 6], [0, −4]]",
+  "open": true
+ },
+ "facts": [
+  "2 × 1 = 2",
+  "2 × 3 = 6",
+  "2 × 0 = 0",
+  "2 × −2 = −4",
+  "3 × 4 = 12",
+  "3 × 2 = 6"
+ ],
+ "trick": "Multiplying a matrix by a number multiplies every entry, in every row. Nothing gets skipped.",
+ "end": "The number reaches every entry!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the problem.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "2 × [1 3; 0 −2]"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "A number times a matrix."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does the 2 multiply the bottom row too?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Bottom row too?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "It multiplies the whole matrix.",
+      "reply": {
+       "no": [
+        "Every row.",
+        "The 2 multiplies the whole matrix, every entry."
+       ],
+       "yes": "Right! Every entry."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Top row: 2 × 1 = 2 and 2 × 3 = 6.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "matrixmath",
+         "at": "full",
+         "a": [
+          [
+           1,
+           3
+          ],
+          [
+           0,
+           -2
+          ]
+         ],
+         "k": 2
+        },
+        {
+         "op": "cell",
+         "id": "w",
+         "r": 0,
+         "c": 0,
+         "when": 0.5
+        },
+        {
+         "op": "cell",
+         "id": "w",
+         "r": 0,
+         "c": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Bottom row too: 2 × 0 = 0 and 2 × −2 = −4.",
+       "do": [
+        {
+         "op": "cell",
+         "id": "w",
+         "r": 1,
+         "c": 0,
+         "when": 0.5
+        },
+        {
+         "op": "cell",
+         "id": "w",
+         "r": 1,
+         "c": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "So the answer is [2 6; 0 −4].",
+       "do": [
+        {
+         "op": "all",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "matrixmath",
+       "at": "full",
+       "a": [
+        [
+         2,
+         1
+        ],
+        [
+         4,
+         0
+        ]
+       ],
+       "k": 3
+      },
+      {
+       "op": "cell",
+       "id": "y",
+       "r": 0,
+       "c": 0
+      },
+      {
+       "op": "cell",
+       "id": "y",
+       "r": 0,
+       "c": 1
+      },
+      {
+       "op": "ask",
+       "id": "y",
+       "r": 1,
+       "c": 0
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 3 times this matrix. What goes in row 2, column 1?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Entry",
+      "right": 12,
+      "proof": "3 × 4 = 12",
+      "tiles": [
+       12,
+       4,
+       7
+      ],
+      "slip": 4,
+      "then": [
+       {
+        "op": "ask",
+        "id": "y"
+       },
+       {
+        "op": "all",
+        "id": "y"
+       }
+      ],
+      "hint": "Multiply 4 by 3.",
+      "not_yet": "Not quite yet. 4 skips the 3. Every entry gets multiplied: 3 × 4 = 12.",
+      "after": "12!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Multiplying a matrix by a number multiplies every entry, in every row. Nothing gets skipped!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "2 × [1 3; 0 −2]"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the answer?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "2 × [1 3; 0 −2]",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "[2 6; 0 −4]",
+        "hear": "[2 6; 0 −4]"
+       },
+       {
+        "id": "no",
+        "t": "[2 6; 0 −2]",
+        "hear": "[2 6; 0 −2]"
+       }
+      ],
+      "right": "ok",
+      "hint": "Don't skip the bottom row.",
+      "not_yet": "Not quite yet. The bottom row was skipped. 2 × −2 = −4.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "matrixmath",
+        "at": "full",
+        "a": [
+         [
+          1,
+          3
+         ],
+         [
+          0,
+          -2
+         ]
+        ],
+        "k": 2
+       },
+       {
+        "op": "all",
+        "id": "f2"
+       }
+      ],
+      "after": [
+       {
+        "t": "The number reaches every entry!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "[2 6; 0 −4]."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,325 @@
+{
+ "id": "pc-tf7-1",
+ "tag": "TRIG · SOLVING",
+ "title": "Check the mirror angle too",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "F-TF.B.7-1",
+  "name": "Solve trig equations using inverses",
+  "slip": "Gives only the calculator's answer"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "All the answers",
+  "problem": "Solve sin x = 1/2 for x between 0° and 360°.",
+  "kid_answer": "",
+  "answer": "30° and 150°",
+  "open": true
+ },
+ "facts": [
+  "180 − 30 = 150",
+  "360 − 90 = 270"
+ ],
+ "trick": "The calculator gives one angle. On a full circle there's usually a second one: the mirror angle with the same height.",
+ "end": "Check the mirror angle too!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the unit circle.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "unitcircle",
+         "at": "full",
+         "deg": 30,
+         "triangle": true,
+         "coords": true
+        }
+       ]
+      },
+      "The unit circle at 30 degrees."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is 30 degrees the only answer between 0 and 360?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Only one?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Which other angle has the same height?",
+      "reply": {
+       "yes": [
+        "Look for a mirror.",
+        "150° has the same height as 30°."
+       ],
+       "no": "Right! There's another."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "arcsin gives 30°: height 1/2.",
+      {
+       "t": "Mirror it across the y-axis: 150° has the same height.",
+       "do": [
+        {
+         "op": "set",
+         "id": "p",
+         "deg": 150,
+         "when": 0.5
+        }
+       ]
+      },
+      "So sin x = 1/2 at 30° and 150°."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "unitcircle",
+       "at": "full",
+       "deg": 90,
+       "coords": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Solve cos x = 0 between 0 and 360 degrees."
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "x",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "90° and 270°",
+        "hear": "90° and 270°"
+       },
+       {
+        "id": "no",
+        "t": "90° only",
+        "hear": "90° only"
+       }
+      ],
+      "right": "ok",
+      "hint": "Where else is the across zero?",
+      "not_yet": "Not quite yet. Straight down, at 270°, the across is zero too.",
+      "then": [
+       {
+        "op": "set",
+        "id": "y",
+        "deg": 270
+       }
+      ],
+      "after": "90° and 270°!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The calculator gives one angle. On a full circle there's usually a second one: the mirror angle with the same height!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "unitcircle",
+       "at": "full",
+       "deg": 30,
+       "triangle": true,
+       "coords": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What are the solutions?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "sin x = 1/2",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "30° and 150°",
+        "hear": "30° and 150°"
+       },
+       {
+        "id": "no",
+        "t": "30° only",
+        "hear": "30° only"
+       }
+      ],
+      "right": "ok",
+      "hint": "Check the mirror angle.",
+      "not_yet": "Not quite yet. 150° has the same height. Both answers count.",
+      "then": [
+       {
+        "op": "set",
+        "id": "f",
+        "deg": 150
+       }
+      ],
+      "after": [
+       {
+        "t": "Check the mirror angle too!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "30° and 150°. Check the mirror angle."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,372 @@
+{
+ "id": "pc-cn5-1",
+ "tag": "COMPLEX NUMBERS · MOVES",
+ "title": "Adding slides; multiplying stretches and turns",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "N-CN.B.5-1",
+  "name": "Show addition and multiplication on the complex plane",
+  "slip": "Thinks multiplying only stretches and never turns"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Moves on the plane",
+  "problem": "On the complex plane, what does adding 2 + i do to every point?",
+  "kid_answer": "",
+  "answer": "Slides it 2 right and 1 up",
+  "open": true
+ },
+ "facts": [
+  "1 + 2 = 3",
+  "2 + 1 = 3",
+  "5 × 2 = 10",
+  "9 + 16 = 25",
+  "5 × 5 = 25"
+ ],
+ "trick": "Adding a complex number slides every point the same way. Multiplying stretches the distance from 0 and turns the angle, unless the number is a plain positive number.",
+ "end": "Adding slides; multiplying stretches and turns!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two numbers.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "complexplane",
+         "at": "full",
+         "z": [
+          {
+           "name": "z",
+           "re": 1,
+           "im": 2
+          },
+          {
+           "name": "w",
+           "re": 2,
+           "im": 1
+          }
+         ]
+        }
+       ]
+      },
+      "z = 1 + 2i and w = 2 + i."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does adding 2 + i move every point the same way?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Same way?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "It adds 2 to every real part and 1 to every i part.",
+      "reply": {
+       "no": [
+        "It does.",
+        "Adding 2 + i always adds 2 across and 1 up."
+       ],
+       "yes": "Right! It slides everything."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Add w to z: z slides 2 right and 1 up, to 3 + 3i.",
+       "do": [
+        {
+         "op": "add",
+         "id": "p",
+         "a": "z",
+         "b": "w",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Multiplying by 2 stretches: 2z is twice as far from 0.",
+       "do": [
+        {
+         "op": "add",
+         "id": "p",
+         "when": 0.5
+        },
+        {
+         "op": "point",
+         "id": "p",
+         "name": "2z",
+         "re": 2,
+         "im": 4,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Multiplying by i turns z a quarter turn.",
+       "do": [
+        {
+         "op": "turn",
+         "id": "p",
+         "of": "z",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "|3 + 4i| = 5",
+        "|2(3 + 4i)| = ?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! 3 + 4i is 5 from 0. How far from 0 is 2 times it?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Distance",
+      "right": 10,
+      "proof": "5 × 2 = 10",
+      "tiles": [
+       10,
+       5,
+       7
+      ],
+      "slip": 5,
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "= 10"
+       }
+      ],
+      "hint": "Multiplying by 2 stretches.",
+      "not_yet": "Not quite yet. Multiplying by 2 doubles the distance: 5 × 2 = 10.",
+      "after": "10!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Adding a complex number slides every point the same way. Multiplying stretches the distance from 0 and turns the angle, unless the number is a plain positive number!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "complexplane",
+       "at": "full",
+       "z": [
+        {
+         "name": "z",
+         "re": 1,
+         "im": 2
+        },
+        {
+         "name": "w",
+         "re": 2,
+         "im": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What does adding 2 + i do?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Adding 2 + i",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "slides 2 right, 1 up",
+        "hear": "slides 2 right, 1 up"
+       },
+       {
+        "id": "no",
+        "t": "turns it",
+        "hear": "turns it"
+       }
+      ],
+      "right": "ok",
+      "hint": "Adding does the same move to every point.",
+      "not_yet": "Not quite yet. Turning comes from multiplying. Adding slides 2 right and 1 up.",
+      "then": [
+       {
+        "op": "add",
+        "id": "f",
+        "a": "z",
+        "b": "w"
+       }
+      ],
+      "after": [
+       {
+        "t": "Adding slides; multiplying stretches and turns!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Slides every point 2 right and 1 up."
+    }
+   ]
+  }
+ ]
+}

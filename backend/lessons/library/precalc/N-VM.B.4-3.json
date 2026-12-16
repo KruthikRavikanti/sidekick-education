@@ -1,0 +1,386 @@
+{
+ "id": "pc-vm4-3",
+ "tag": "VECTORS · SUBTRACTING",
+ "title": "Subtracting adds the opposite",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "N-VM.B.4-3",
+  "name": "Subtract vectors as adding the opposite",
+  "slip": "Flips the first vector instead of the second"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Take one away",
+  "problem": "⟨5, 2⟩ − ⟨1, 4⟩ = ?",
+  "kid_answer": "",
+  "answer": "⟨4, −2⟩",
+  "open": true
+ },
+ "facts": [
+  "5 − 1 = 4",
+  "2 − 4 = −2",
+  "0 − 2 = −2",
+  "3 + 1 = 4"
+ ],
+ "trick": "a − b is a + (−b). Flip only the second arrow, then add. Or subtract part by part, first minus second.",
+ "end": "Subtracting adds the opposite!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a subtraction.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "⟨5, 2⟩ − ⟨1, 4⟩"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "One vector minus another."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is a − b the same as a + (−b)?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "a + (−b)?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Like 5 − 1 = 5 + (−1).",
+      "reply": {
+       "no": [
+        "It is.",
+        "Just like numbers, subtracting b is adding its opposite."
+       ],
+       "yes": "Right! Flip b, then add."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Flip ⟨1, 4⟩ to point the other way: ⟨−1, −4⟩.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "vector",
+         "at": "full",
+         "vectors": [
+          {
+           "name": "a",
+           "x": 5,
+           "y": 2
+          },
+          {
+           "name": "−b",
+           "x": -1,
+           "y": -4
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "Add it to ⟨5, 2⟩, tip to tail.",
+       "do": [
+        {
+         "op": "tail",
+         "id": "w",
+         "when": 0.5
+        },
+        {
+         "op": "sum",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      },
+      "Part by part: 5 − 1 = 4 and 2 − 4 = −2. So ⟨4, −2⟩."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "⟨0, 3⟩ − ⟨2, −1⟩ = ?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! ⟨0, 3⟩ − ⟨2, −1⟩ = ?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Difference",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "⟨−2, 4⟩",
+        "hear": "⟨−2, 4⟩"
+       },
+       {
+        "id": "no",
+        "t": "⟨2, −4⟩",
+        "hear": "⟨2, −4⟩"
+       }
+      ],
+      "right": "ok",
+      "hint": "First minus second, part by part.",
+      "not_yet": "Not quite yet. ⟨2, −4⟩ is second minus first. 0 − 2 = −2 and 3 − (−1) = 4.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "= ⟨0 − 2, 3 + 1⟩ = ⟨−2, 4⟩"
+       }
+      ],
+      "after": "⟨−2, 4⟩!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "a − b is a + (−b). Flip only the second arrow, then add. Or subtract part by part, first minus second!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "⟨5, 2⟩ − ⟨1, 4⟩"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the difference?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "⟨5, 2⟩ − ⟨1, 4⟩",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "⟨4, −2⟩",
+        "hear": "⟨4, −2⟩"
+       },
+       {
+        "id": "no",
+        "t": "⟨−4, 2⟩",
+        "hear": "⟨−4, 2⟩"
+       }
+      ],
+      "right": "ok",
+      "hint": "Flip only the second one.",
+      "not_yet": "Not quite yet. ⟨−4, 2⟩ flips the first vector. Flip ⟨1, 4⟩ and add: ⟨4, −2⟩.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "vector",
+        "at": "full",
+        "vectors": [
+         {
+          "name": "a",
+          "x": 5,
+          "y": 2
+         },
+         {
+          "name": "−b",
+          "x": -1,
+          "y": -4
+         }
+        ]
+       },
+       {
+        "op": "tail",
+        "id": "f2"
+       },
+       {
+        "op": "sum",
+        "id": "f2"
+       }
+      ],
+      "after": [
+       {
+        "t": "Subtracting adds the opposite!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "⟨4, −2⟩. Subtracting adds the opposite."
+    }
+   ]
+  }
+ ]
+}

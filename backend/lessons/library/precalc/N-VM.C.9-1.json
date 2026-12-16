@@ -1,0 +1,433 @@
+{
+ "id": "pc-vm9-1",
+ "tag": "MATRICES · ORDER",
+ "title": "Swap the order, change the answer",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "N-VM.C.9-1",
+  "name": "Know AB may not equal BA",
+  "slip": "Assumes AB = BA"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Does order matter?",
+  "problem": "A = [[1, 2], [0, 1]], B = [[1, 0], [3, 1]]. Does AB = BA?",
+  "kid_answer": "",
+  "answer": "No",
+  "open": true
+ },
+ "facts": [
+  "2 × 3 = 6",
+  "1 + 6 = 7",
+  "6 + 1 = 7"
+ ],
+ "trick": "With numbers, 2 × 3 = 3 × 2. With matrices, AB uses rows of A with columns of B, and BA does the opposite, so the answers can differ.",
+ "end": "Swap the order, change the answer!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are A and B.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "A = [1 2; 0 1]",
+          "B = [1 0; 3 1]"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Two matrices, A and B."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does swapping the order ever change a product of plain numbers?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Ever change?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Think of 2 × 3 and 3 × 2.",
+      "reply": {
+       "yes": [
+        "Not for numbers.",
+        "2 × 3 = 3 × 2. Numbers don't care about order. Matrices can."
+       ],
+       "no": "Right! But matrices can."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Work out AB.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "matrixmath",
+         "at": "full",
+         "a": [
+          [
+           1,
+           2
+          ],
+          [
+           0,
+           1
+          ]
+         ],
+         "b": [
+          [
+           1,
+           0
+          ],
+          [
+           3,
+           1
+          ]
+         ],
+         "sign": "×"
+        },
+        {
+         "op": "all",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Now BA. The 7 moved.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "w2",
+         "piece": "matrixmath",
+         "at": "full",
+         "a": [
+          [
+           1,
+           0
+          ],
+          [
+           3,
+           1
+          ]
+         ],
+         "b": [
+          [
+           1,
+           2
+          ],
+          [
+           0,
+           1
+          ]
+         ],
+         "sign": "×"
+        },
+        {
+         "op": "all",
+         "id": "w2",
+         "when": 0.5
+        }
+       ]
+      },
+      "AB and BA are different, so order matters."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "AB = BA",
+        "for every A and B?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Is AB always equal to BA?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Always?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "You just saw a pair where it wasn't.",
+      "not_yet": "Not quite yet. We just found AB and BA that differ, so it's not always true.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "not always"
+       }
+      ],
+      "after": "No!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "With numbers, 2 × 3 = 3 × 2. With matrices, AB uses rows of A with columns of B, and BA does the opposite, so the answers can differ!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "A = [1 2; 0 1]",
+        "B = [1 0; 3 1]"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Does AB = BA?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "AB = BA?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "no",
+        "hear": "no"
+       },
+       {
+        "id": "no",
+        "t": "yes",
+        "hear": "yes"
+       }
+      ],
+      "right": "ok",
+      "hint": "Compare where the 7 lands.",
+      "not_yet": "Not quite yet. AB has 7 at top left; BA has 7 at bottom right. They differ.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "matrixmath",
+        "at": "full",
+        "a": [
+         [
+          1,
+          2
+         ],
+         [
+          0,
+          1
+         ]
+        ],
+        "b": [
+         [
+          1,
+          0
+         ],
+         [
+          3,
+          1
+         ]
+        ],
+        "sign": "×"
+       },
+       {
+        "op": "all",
+        "id": "f2"
+       }
+      ],
+      "after": [
+       {
+        "t": "Swap the order, change the answer!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "No. Swap the order, change the answer."
+    }
+   ]
+  }
+ ]
+}

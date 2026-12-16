@@ -1,0 +1,448 @@
+{
+ "id": "pc-vm8-2",
+ "tag": "MATRICES · MULTIPLYING",
+ "title": "Row times column, then add",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "N-VM.C.8-2",
+  "name": "Multiply matrices with matching dimensions",
+  "slip": "Multiplies entry by entry"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Row by column",
+  "problem": "[[1, 2], [3, 4]] × [[5, 6], [7, 8]] = ?",
+  "kid_answer": "",
+  "answer": "[[19, 22], [43, 50]]",
+  "open": true
+ },
+ "facts": [
+  "1 × 5 = 5",
+  "2 × 7 = 14",
+  "5 + 14 = 19",
+  "2 × 8 = 16",
+  "6 + 16 = 22",
+  "3 × 5 = 15",
+  "4 × 7 = 28",
+  "15 + 28 = 43",
+  "3 × 6 = 18",
+  "4 × 8 = 32",
+  "18 + 32 = 50",
+  "2 × 6 = 12",
+  "3 × 7 = 21",
+  "1 × 1 = 1",
+  "3 × 2 = 6",
+  "1 + 6 = 7",
+  "1 × 2 = 2"
+ ],
+ "trick": "Each answer entry takes a row of the first matrix and a column of the second. Multiply pair by pair, then add.",
+ "end": "Row times column, then add!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the product.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "[1 2; 3 4] × [5 6; 7 8]"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Two matrices to multiply."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the top left answer just 1 × 5?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Just 1 × 5?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "It uses the whole top row and the whole first column.",
+      "reply": {
+       "yes": [
+        "It uses a whole row.",
+        "Top row 1, 2 meets first column 5, 7: 1 × 5 + 2 × 7."
+       ],
+       "no": "Right! A whole row and column."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Top row times first column: 1 × 5 + 2 × 7 = 19.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "matrixmath",
+         "at": "full",
+         "a": [
+          [
+           1,
+           2
+          ],
+          [
+           3,
+           4
+          ]
+         ],
+         "b": [
+          [
+           5,
+           6
+          ],
+          [
+           7,
+           8
+          ]
+         ],
+         "sign": "×"
+        },
+        {
+         "op": "cell",
+         "id": "w",
+         "r": 0,
+         "c": 0,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Top row times second column: 6 + 16 = 22.",
+       "do": [
+        {
+         "op": "cell",
+         "id": "w",
+         "r": 0,
+         "c": 1,
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Same for the bottom row: 43 and 50.",
+       "do": [
+        {
+         "op": "all",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "matrixmath",
+       "at": "full",
+       "a": [
+        [
+         2,
+         0
+        ],
+        [
+         1,
+         3
+        ]
+       ],
+       "b": [
+        [
+         1,
+         4
+        ],
+        [
+         2,
+         1
+        ]
+       ],
+       "sign": "×"
+      },
+      {
+       "op": "ask",
+       "id": "y",
+       "r": 1,
+       "c": 0
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What goes in row 2, column 1?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Entry",
+      "right": 7,
+      "proof": "1 + 6 = 7",
+      "tiles": [
+       7,
+       2,
+       13
+      ],
+      "slip": 2,
+      "then": [
+       {
+        "op": "ask",
+        "id": "y"
+       },
+       {
+        "op": "cell",
+        "id": "y",
+        "r": 1,
+        "c": 0
+       }
+      ],
+      "hint": "Row 2 is 1, 3. Column 1 is 1, 2.",
+      "not_yet": "Not quite yet. 2 multiplies one pair. Row times column: 1 × 1 + 3 × 2 = 7.",
+      "after": "7!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Each answer entry takes a row of the first matrix and a column of the second. Multiply pair by pair, then add!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "[1 2; 3 4] × [5 6; 7 8]"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the product?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Product",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "[19 22; 43 50]",
+        "hear": "[19 22; 43 50]"
+       },
+       {
+        "id": "no",
+        "t": "[5 12; 21 32]",
+        "hear": "[5 12; 21 32]"
+       }
+      ],
+      "right": "ok",
+      "hint": "Row times column, then add.",
+      "not_yet": "Not quite yet. [5 12; 21 32] multiplies spot by spot. Use row times column: [19 22; 43 50].",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "matrixmath",
+        "at": "full",
+        "a": [
+         [
+          1,
+          2
+         ],
+         [
+          3,
+          4
+         ]
+        ],
+        "b": [
+         [
+          5,
+          6
+         ],
+         [
+          7,
+          8
+         ]
+        ],
+        "sign": "×"
+       },
+       {
+        "op": "all",
+        "id": "f2"
+       }
+      ],
+      "after": [
+       {
+        "t": "Row times column, then add!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "[19 22; 43 50]."
+    }
+   ]
+  }
+ ]
+}

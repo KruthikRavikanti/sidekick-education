@@ -1,0 +1,370 @@
+{
+ "id": "pc-tf9-1",
+ "tag": "TRIG · SUM FORMULAS",
+ "title": "Sine of a sum mixes sin and cos",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "F-TF.C.9-1",
+  "name": "Use sum and difference formulas",
+  "slip": "Adds the sines"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Break up 75°",
+  "problem": "Use a sum formula to find sin 75° (45° + 30°).",
+  "kid_answer": "",
+  "answer": "(√6 + √2)/4",
+  "open": true
+ },
+ "facts": [
+  "45 + 30 = 75",
+  "45 + 45 = 90",
+  "0.707 + 0.707 = 1.414",
+  "2 × 2 = 4"
+ ],
+ "trick": "sin(a + b) isn't sin a + sin b. Use sin(a + b) = sin a cos b + cos a sin b, then plug in the special values.",
+ "end": "Sine of a sum mixes sin and cos!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's 75°.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "sin 75° = sin(45° + 30°)"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "75° split into 45° and 30°."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is sin(45° + 30°) just sin 45° + sin 30°?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Just add?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Try 45° + 45°: sin 90° is 1.",
+      "reply": {
+       "yes": [
+        "Too big.",
+        "sin 45° + sin 45° is about 1.414, but sin 90° is 1."
+       ],
+       "no": "Right! Use the formula."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "sin(a + b) = sin a cos b + cos a sin b.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "sin(45° + 30°) = sin45 cos30 + cos45 sin30"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      {
+       "t": "Plug in: √2/2 times √3/2, plus √2/2 times 1/2.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "= (√2/2)(√3/2) + (√2/2)(1/2)",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "That's (√6 + √2)/4.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "= (√6 + √2)/4",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "sin(a + b) = sin a + sin b ?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! True or false: sin of a + b equals sin a + sin b."
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "True?",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "false",
+        "hear": "false"
+       },
+       {
+        "id": "no",
+        "t": "true",
+        "hear": "true"
+       }
+      ],
+      "right": "ok",
+      "hint": "Test 45° + 45°.",
+      "not_yet": "Not quite yet. sin 90° is 1, but sin 45° + sin 45° is about 1.414. False.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "sin 90° = 1, not 1.414"
+       }
+      ],
+      "after": "False!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "sin(a + b) isn't sin a + sin b. Use sin(a + b) = sin a cos b + cos a sin b, then plug in the special values!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "sin 75° = sin(45° + 30°)"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is sin 75°?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "sin 75°",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "(√6 + √2)/4",
+        "hear": "(√6 + √2)/4"
+       },
+       {
+        "id": "no",
+        "t": "sin 45 + sin 30",
+        "hear": "sin 45 + sin 30"
+       }
+      ],
+      "right": "ok",
+      "hint": "Use the sum formula.",
+      "not_yet": "Not quite yet. Adding sines is too big. The formula gives (√6 + √2)/4.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "sin(45° + 30°) = sin45 cos30 + cos45 sin30",
+         "= (√2/2)(√3/2) + (√2/2)(1/2)",
+         "= (√6 + √2)/4"
+        ],
+        "size": "big"
+       }
+      ],
+      "after": [
+       {
+        "t": "Sine of a sum mixes sin and cos!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "(√6 + √2)/4."
+    }
+   ]
+  }
+ ]
+}

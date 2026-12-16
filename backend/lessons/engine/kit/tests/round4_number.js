@@ -599,3 +599,17 @@ r = run('figure', { text: 'less is more', says: 'less equals more', means: 'simp
 r = run('proofread', { text: 'She is a well known author.' }, [{ op: 'fix', i: 3, kind: 'join' }, { op: 'clean' }]); ok('proofread join', r.text.includes('She is a well-known author.'));
 r = run('proofread', { text: 'a ten year old boy' }, [{ op: 'fix', i: 1, kind: 'join' }, { op: 'fix', i: 2, kind: 'join' }, { op: 'clean' }]); ok('proofread join chain', r.text.includes('a ten-year-old boy'));
 refuses('proofread join last', () => run('proofread', { text: 'a well known' }, [{ op: 'fix', i: 2, kind: 'join' }]));
+
+// complexplane: turning a number already called iz labels the new point i²z
+r = run('complexplane', { z: [{ name: 'z', re: 3, im: 0 }] }, [{ op: 'point', name: 'iz', re: 0, im: 3 }, { op: 'turn', of: 'iz' }]); ok('complex i squared', r.text.includes('i²z') && r.text.includes('i × iz = −3: a quarter turn'));
+// circle: a point outside and its two tangents
+r = run('circle', {}, [{ op: 'outside', far: 2, label: 'P', touch: 'T' }]); ok('circle outside', r.html.includes('data-part="outside"') && r.text.includes('P') && (r.text.match(/T/g) || []).length === 2 && P.circle.width(r.s) > 330);
+refuses('circle outside too close', () => run('circle', {}, [{ op: 'outside', far: 1 }]));
+r = run('circle', {}, [{ op: 'outside' }, { op: 'clear' }]); ok('circle outside clears', !r.html.includes('outside') && P.circle.width(r.s) === 330);
+// determinant: down, up, subtract, inverse
+r = run('determinant', { a: [[2, 3], [1, 4]], name: 'A' }, [{ op: 'inverse' }]); ok('det inverse', r.text.includes('down: 2 × 4 = 8') && r.text.includes('up: 3 × 1 = 3') && r.text.includes('det = 8 − 3 = 5') && r.text.includes('5 is not 0: it has an inverse') && P.determinant.value(r.s) === 5);
+r = run('determinant', { a: [[2, 4], [1, 2]] }, [{ op: 'result' }, { op: 'inverse' }]); ok('det zero', r.text.includes('det = 4 − 4 = 0') && r.text.includes('no inverse'));
+r = run('determinant', { a: [[1, -2], [3, 4]] }, [{ op: 'result' }]); ok('det negative entry', r.text.includes('up: (−2) × 3 = −6') && r.text.includes('det = 4 − (−6) = 10'));
+refuses('det not square', () => run('determinant', { a: [[1, 2, 3], [4, 5, 6]] }));
+// vector: the list of lines starts clear of a long arrow label
+r = run('vector', { vectors: [{ name: 'boat', x: 4, y: 0 }, { name: 'current', x: 0, y: 3 }] }, [{ op: 'tail' }, { op: 'sum' }]); ok('vector list clear of labels', +(/<text x="([\d.]+)"[^>]*class="kt l /.exec(r.html) || [0, 0])[1] > 280);

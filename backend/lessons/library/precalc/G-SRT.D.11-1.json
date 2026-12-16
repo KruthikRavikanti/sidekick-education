@@ -1,0 +1,388 @@
+{
+ "id": "pc-srt11-1",
+ "tag": "TRIG · LAW OF SINES",
+ "title": "Each side over the sine across",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "G-SRT.D.11-1",
+  "name": "Solve non-right triangles",
+  "slip": "Assumes there is always one triangle"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Find side b",
+  "problem": "In a triangle, angle A is 30°, angle B is 45°, and side a is 10. Find side b.",
+  "kid_answer": "",
+  "answer": "10√2, about 14.1",
+  "open": true
+ },
+ "facts": [
+  "10 ÷ 0.5 = 20",
+  "20 × 0.7071 = 14.142",
+  "180 − 30 − 45 = 105"
+ ],
+ "trick": "In any triangle, each side divided by the sine of the angle across from it gives the same number. Match a with A, and b with B.",
+ "end": "Each side over the sine across!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a triangle.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "triangle",
+         "at": "full",
+         "angles": [
+          30,
+          45,
+          105
+         ],
+         "labels": {
+          "A": "30°",
+          "B": "45°"
+         },
+         "sides": {
+          "a": "10",
+          "b": "?"
+         }
+        }
+       ]
+      },
+      "A triangle with angles 30° and 45°, and side a = 10."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does side a go with the angle across from it?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Across?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "a is opposite A.",
+      "reply": {
+       "no": [
+        "Match across.",
+        "Side a sits across from angle A."
+       ],
+       "yes": "Right! Match across."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "a over sin A equals b over sin B.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "a/sin A = b/sin B"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      {
+       "t": "10 over sin 30° equals b over sin 45°.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "10/sin 30° = b/sin 45°",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "So b = 10 × 0.7071 ÷ 0.5, about 14.1.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "b = 10 × 0.7071 ÷ 0.5 ≈ 14.1",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "two sides and an angle",
+        "not between them"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! With two sides and an angle not between them, how many triangles might fit?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Triangles",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "0, 1 or 2",
+        "hear": "0, 1 or 2"
+       },
+       {
+        "id": "no",
+        "t": "always 1",
+        "hear": "always 1"
+       }
+      ],
+      "right": "ok",
+      "hint": "The swinging side can miss, touch, or land twice.",
+      "not_yet": "Not quite yet. The third side can miss, just touch, or land in two places: 0, 1 or 2.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "0, 1 or 2: the ambiguous case"
+       }
+      ],
+      "after": "0, 1 or 2!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "In any triangle, each side divided by the sine of the angle across from it gives the same number. Match a with A, and b with B!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "triangle",
+       "at": "full",
+       "angles": [
+        30,
+        45,
+        105
+       ],
+       "labels": {
+        "A": "30°",
+        "B": "45°"
+       },
+       "sides": {
+        "a": "10",
+        "b": "?"
+       }
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is side b?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Side b",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "about 14.1",
+        "hear": "about 14.1"
+       },
+       {
+        "id": "no",
+        "t": "about 7.1",
+        "hear": "about 7.1"
+       }
+      ],
+      "right": "ok",
+      "hint": "Divide by sin 30°, which is 0.5.",
+      "not_yet": "Not quite yet. Dividing by 0.5 doubles: 10 × 0.7071 ÷ 0.5 ≈ 14.1.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "a/sin A = b/sin B",
+         "10/sin 30° = b/sin 45°",
+         "b = 10 × 0.7071 ÷ 0.5 ≈ 14.1"
+        ],
+        "size": "big"
+       }
+      ],
+      "after": [
+       {
+        "t": "Each side over the sine across!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "About 14.1. Each side over the sine across."
+    }
+   ]
+  }
+ ]
+}

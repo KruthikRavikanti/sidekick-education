@@ -1,0 +1,325 @@
+{
+ "id": "pc-tf3-2",
+ "tag": "TRIG · MIRROR ANGLES",
+ "title": "Same size from the mirror, sign from the side",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "F-TF.A.3-2",
+  "name": "Use symmetry for related angles",
+  "slip": "Forgets the reference angle or the sign"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Use the mirror",
+  "problem": "sin 150° = ?",
+  "kid_answer": "",
+  "answer": "1/2",
+  "open": true
+ },
+ "facts": [
+  "180 − 150 = 30",
+  "240 − 180 = 60"
+ ],
+ "trick": "150° is the mirror of 30° across the y-axis. Mirror angles share their sizes; the quadrant decides the sign.",
+ "end": "Same size from the mirror, sign from the side!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the unit circle.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "unitcircle",
+         "at": "full",
+         "deg": 30,
+         "triangle": true,
+         "coords": true
+        }
+       ]
+      },
+      "The unit circle at 30 degrees."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is 150 degrees a mirror image of 30 degrees?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Mirror?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "180 − 150 = 30.",
+      "reply": {
+       "no": [
+        "It is.",
+        "150° is 30° short of 180°, a mirror of 30° across the y-axis."
+       ],
+       "yes": "Right! Let's use it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "At 30°, sin is 1/2.",
+       "do": []
+      },
+      {
+       "t": "Flip to 150°: same height, just on the left.",
+       "do": [
+        {
+         "op": "set",
+         "id": "p",
+         "deg": 150,
+         "when": 0.5
+        }
+       ]
+      },
+      "Height above the axis is still positive, so sin 150° = 1/2."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "unitcircle",
+       "at": "full",
+       "deg": 240,
+       "triangle": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What is cos 240 degrees?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "cos 240°",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "−1/2",
+        "hear": "−1/2"
+       },
+       {
+        "id": "no",
+        "t": "1/2",
+        "hear": "1/2"
+       }
+      ],
+      "right": "ok",
+      "hint": "240° is 60° past 180°. Which side is it on?",
+      "not_yet": "Not quite yet. 240° is on the left, so cos is negative: −1/2.",
+      "then": [
+       {
+        "op": "coords",
+        "id": "y"
+       }
+      ],
+      "after": "−1/2!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "150° is the mirror of 30° across the y-axis. Mirror angles share their sizes; the quadrant decides the sign!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "unitcircle",
+       "at": "full",
+       "deg": 30,
+       "triangle": true,
+       "coords": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is sin 150°?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "sin 150°",
+      "right": 0.5,
+      "proof": "180 ÷ 360 = 0.5",
+      "tiles": [
+       0.5,
+       -0.5,
+       1
+      ],
+      "slip": -0.5,
+      "then": [
+       {
+        "op": "set",
+        "id": "f",
+        "deg": 150
+       },
+       {
+        "op": "coords",
+        "id": "f"
+       }
+      ],
+      "hint": "150° is above the x-axis.",
+      "not_yet": "Not quite yet. 150° is still above the axis, so sin is positive: 0.5.",
+      "after": [
+       {
+        "t": "Same size from the mirror, sign from the side!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "1/2. Same size, sign from the side."
+    }
+   ]
+  }
+ ]
+}

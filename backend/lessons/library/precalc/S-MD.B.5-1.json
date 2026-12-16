@@ -1,0 +1,383 @@
+{
+ "id": "pc-md5-1",
+ "tag": "PROBABILITY · GAMES",
+ "title": "Count what you pay, too",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "S-MD.B.5-1",
+  "name": "Find expected payoff of a game",
+  "slip": "Ignores the cost to play"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Is it worth it?",
+  "problem": "A game costs 2 dollars to play and pays 10 dollars with probability 1/10. What is the expected net gain per play?",
+  "kid_answer": "",
+  "answer": "−1 dollar",
+  "open": true
+ },
+ "facts": [
+  "10 − 2 = 8",
+  "9 + 1 = 10",
+  "10 ÷ 10 = 1",
+  "1 − 2 = −1",
+  "200 − 5 = 195",
+  "99 + 1 = 100",
+  "200 ÷ 100 = 2",
+  "2 − 5 = −3"
+ ],
+ "trick": "Net gain is what you win minus what you paid. A win nets the prize minus the cost; a loss nets minus the cost. Weigh those by their chances.",
+ "end": "Count what you pay, too!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the game.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "cost: $2",
+          "win $10: 1 in 10"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "The game's cost and prize."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "If you win, is your gain the full $10?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Full $10?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "You paid to play.",
+      "reply": {
+       "yes": [
+        "You paid $2.",
+        "You paid $2 to play, so a win nets 10 − 2 = 8."
+       ],
+       "no": "Right! You paid $2."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "A win nets 10 − 2 = $8. A loss nets −$2.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "expectedvalue",
+         "at": "full",
+         "outcomes": [
+          {
+           "label": "win",
+           "worth": 8,
+           "ways": 1
+          },
+          {
+           "label": "lose",
+           "worth": -2,
+           "ways": 9
+          }
+         ],
+         "unit": "$"
+        }
+       ]
+      },
+      {
+       "t": "Weigh each by its chance.",
+       "do": [
+        {
+         "op": "weigh",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "Add: you lose $1 a play, on average.",
+       "do": [
+        {
+         "op": "total",
+         "id": "w",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "ticket: $5",
+        "1 of 100 wins $200"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! A raffle ticket costs $5, and 1 of 100 tickets wins $200. Expected net?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Net",
+      "right": -3,
+      "proof": "2 − 5 = −3",
+      "tiles": [
+       -3,
+       2,
+       -5
+      ],
+      "slip": 2,
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "$200 ÷ 100 = $2 back, minus $5 = −$3"
+       }
+      ],
+      "hint": "Expected winnings, minus the cost.",
+      "not_yet": "Not quite yet. $2 forgets the $5 ticket. 2 − 5 = −3.",
+      "after": "−$3!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "Net gain is what you win minus what you paid. A win nets the prize minus the cost; a loss nets minus the cost. Weigh those by their chances!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "cost: $2",
+        "win $10: 1 in 10"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the expected net gain?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Net gain",
+      "right": -1,
+      "proof": "1 − 2 = −1",
+      "tiles": [
+       -1,
+       1,
+       8
+      ],
+      "slip": 1,
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "expectedvalue",
+        "at": "full",
+        "outcomes": [
+         {
+          "label": "win",
+          "worth": 8,
+          "ways": 1
+         },
+         {
+          "label": "lose",
+          "worth": -2,
+          "ways": 9
+         }
+        ],
+        "unit": "$"
+       },
+       {
+        "op": "total",
+        "id": "f2"
+       }
+      ],
+      "hint": "Don't forget the $2 cost.",
+      "not_yet": "Not quite yet. $1 ignores the cost to play. 1 − 2 = −1.",
+      "after": [
+       {
+        "t": "Count what you pay, too!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "−$1 a play."
+    }
+   ]
+  }
+ ]
+}

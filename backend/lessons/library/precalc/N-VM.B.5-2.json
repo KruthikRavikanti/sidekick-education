@@ -1,0 +1,371 @@
+{
+ "id": "pc-vm5-2",
+ "tag": "VECTORS · LENGTH OF cv",
+ "title": "Length is never negative",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "N-VM.B.5-2",
+  "name": "Compute the magnitude of cv",
+  "slip": "Gives a negative length"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "How long now?",
+  "problem": "v has magnitude 5. What is the magnitude of −2v?",
+  "kid_answer": "",
+  "answer": "10",
+  "open": true
+ },
+ "facts": [
+  "5 × 2 = 10",
+  "9 + 16 = 25",
+  "5 × 5 = 25",
+  "36 + 64 = 100",
+  "10 × 10 = 100"
+ ],
+ "trick": "|cv| = |c| × |v|. The minus sign flips the direction, but a length is never negative.",
+ "end": "Length is never negative!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a vector.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "vector",
+         "at": "full",
+         "vectors": [
+          {
+           "name": "v",
+           "x": 3,
+           "y": 4
+          }
+         ]
+        },
+        {
+         "op": "length",
+         "id": "p",
+         "name": "v"
+        }
+       ]
+      },
+      "v = ⟨3, 4⟩, with length 5."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Can an arrow's length be negative?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Negative length?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "A length is a distance.",
+      "reply": {
+       "yes": [
+        "Lengths are never negative.",
+        "A length is a distance, and distances aren't negative."
+       ],
+       "no": "Right! Never negative."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "−2v is twice as long and points the other way.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "vector",
+         "at": "full",
+         "vectors": [
+          {
+           "name": "v",
+           "x": 3,
+           "y": 4
+          },
+          {
+           "name": "−2v",
+           "x": -6,
+           "y": -8
+          }
+         ]
+        },
+        {
+         "op": "length",
+         "id": "w",
+         "name": "v",
+         "when": 0.5
+        },
+        {
+         "op": "length",
+         "id": "w",
+         "name": "−2v",
+         "when": 0.5
+        }
+       ]
+      },
+      "Its length is 2 × 5 = 10.",
+      "The minus flips the arrow, not the length."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! Which way does −2v point compared with v?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Direction",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "the opposite way",
+        "hear": "the opposite way"
+       },
+       {
+        "id": "no",
+        "t": "the same way",
+        "hear": "the same way"
+       }
+      ],
+      "right": "ok",
+      "hint": "Look at the two arrows.",
+      "not_yet": "Not quite yet. The minus sign flips it. −2v points the opposite way.",
+      "then": [],
+      "after": "Opposite!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "|cv| = |c| × |v|. The minus sign flips the direction, but a length is never negative!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "vector",
+       "at": "full",
+       "vectors": [
+        {
+         "name": "v",
+         "x": 3,
+         "y": 4
+        }
+       ]
+      },
+      {
+       "op": "length",
+       "id": "f",
+       "name": "v"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is |−2v|?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "|−2v|",
+      "right": 10,
+      "proof": "5 × 2 = 10",
+      "tiles": [
+       10,
+       -10,
+       3
+      ],
+      "slip": -10,
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "vector",
+        "at": "full",
+        "vectors": [
+         {
+          "name": "v",
+          "x": 3,
+          "y": 4
+         },
+         {
+          "name": "−2v",
+          "x": -6,
+          "y": -8
+         }
+        ]
+       },
+       {
+        "op": "length",
+        "id": "f2",
+        "name": "−2v"
+       }
+      ],
+      "hint": "Can a length be negative?",
+      "not_yet": "Not quite yet. −10 keeps the minus, but a length can't be negative. It's 10.",
+      "after": [
+       {
+        "t": "Length is never negative!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "10. Length is never negative."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,397 @@
+{
+ "id": "pc-vm1-1",
+ "tag": "VECTORS · WHAT IS A VECTOR",
+ "title": "A vector says how much and which way",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "N-VM.A.1-1",
+  "name": "Recognize vector quantities",
+  "slip": "Says speed and velocity are the same"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Size and direction",
+  "problem": "Which is a vector: speed of 30 mph, or velocity of 30 mph north?",
+  "kid_answer": "",
+  "answer": "Velocity of 30 mph north",
+  "open": true
+ },
+ "facts": [
+  "10 + 20 = 30"
+ ],
+ "trick": "A vector has a size and a direction, so you can draw it as an arrow. Speed and temperature are only sizes. Velocity and force also say which way.",
+ "end": "A vector says how much and which way!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here are two descriptions.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "speed: 30 mph",
+          "velocity: 30 mph north"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      "Two ways to describe how fast."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does 30 mph tell you which way the car goes?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Which way?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Could the car be heading east or west?",
+      "reply": {
+       "yes": [
+        "It only gives the size.",
+        "30 mph could be any direction. It tells how fast, not which way."
+       ],
+       "no": "Right! Just the size."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Velocity of 30 mph north has a size and a direction.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "coordgrid",
+         "at": "full",
+         "big": true,
+         "xmin": -4,
+         "xmax": 4,
+         "ymin": -1,
+         "ymax": 4
+        },
+        {
+         "op": "vector",
+         "id": "w",
+         "from": [
+          0,
+          0
+         ],
+         "to": [
+          0,
+          3
+         ],
+         "label": "30 mph north",
+         "color": "sun",
+         "when": 0.5
+        }
+       ]
+      },
+      "That's why you can draw it as an arrow.",
+      {
+       "t": "Speed is just the size: no arrow.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "w"
+        },
+        {
+         "op": "put",
+         "id": "w2",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "speed: size only",
+          "velocity: size + direction"
+         ],
+         "size": "big"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w2"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "temperature: 70°F"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Is temperature a vector?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "A vector?",
+      "must": true,
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Does 70°F point anywhere?",
+      "not_yet": "Not quite yet. Temperature has a size but no direction, so it's not a vector.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "size only, no direction"
+       }
+      ],
+      "after": "No!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A vector has a size and a direction, so you can draw it as an arrow. Speed and temperature are only sizes. Velocity and force also say which way!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "speed: 30 mph",
+        "velocity: 30 mph north"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which is the vector?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Vector",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "velocity of 30 mph north",
+        "hear": "velocity of 30 mph north"
+       },
+       {
+        "id": "no",
+        "t": "speed of 30 mph",
+        "hear": "speed of 30 mph"
+       }
+      ],
+      "right": "ok",
+      "hint": "Which one says which way?",
+      "not_yet": "Not quite yet. Speed has no direction. Velocity says north, so it's the vector.",
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "coordgrid",
+        "at": "full",
+        "big": true,
+        "xmin": -4,
+        "xmax": 4,
+        "ymin": -1,
+        "ymax": 4
+       },
+       {
+        "op": "vector",
+        "id": "f2",
+        "from": [
+         0,
+         0
+        ],
+        "to": [
+         0,
+         3
+        ],
+        "label": "30 mph north",
+        "color": "sun"
+       }
+      ],
+      "after": [
+       {
+        "t": "A vector says how much and which way!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "Velocity of 30 mph north."
+    }
+   ]
+  }
+ ]
+}

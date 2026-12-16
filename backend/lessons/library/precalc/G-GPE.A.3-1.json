@@ -1,0 +1,334 @@
+{
+ "id": "pc-gpe3-1",
+ "tag": "CONICS · ELLIPSE OR HYPERBOLA",
+ "title": "Plus closes it, minus opens it",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "G-GPE.A.3-1",
+  "name": "Derive equations of ellipses and hyperbolas from foci",
+  "slip": "Mixes up the two forms"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Which shape?",
+  "problem": "Which is an ellipse: x²/9 + y²/4 = 1 or x²/9 − y²/4 = 1?",
+  "kid_answer": "",
+  "answer": "The first; the second is a hyperbola",
+  "open": true
+ },
+ "facts": [
+  "3 × 3 = 9",
+  "2 × 2 = 4"
+ ],
+ "trick": "With a plus, both parts share the 1, so the curve closes into an oval. With a minus, it opens into two branches: a hyperbola.",
+ "end": "Plus closes it, minus opens it!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's an oval.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "coordgrid",
+         "at": "full",
+         "big": true,
+         "xmin": -6,
+         "xmax": 6,
+         "ymin": -4,
+         "ymax": 4
+        },
+        {
+         "op": "oval",
+         "id": "p",
+         "center": [
+          0,
+          0
+         ],
+         "rx": 3,
+         "ry": 2,
+         "color": "sun"
+        }
+       ]
+      },
+      "The curve x²/9 + y²/4 = 1."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is this oval the plus version?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "The plus one?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "A plus closes the curve.",
+      "reply": {
+       "no": [
+        "It is.",
+        "With a plus, x and y share the 1, so it closes up."
+       ],
+       "yes": "Right! Plus closes it."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      "x²/9 + y²/4 = 1: the oval reaches 3 across and 2 up.",
+      {
+       "t": "Change the plus to a minus, and the curve opens into two branches.",
+       "do": [
+        {
+         "op": "graph",
+         "id": "p",
+         "rule": "2*sqrt(x^2/9-1)",
+         "color": "orange",
+         "when": 0.3
+        },
+        {
+         "op": "graph",
+         "id": "p",
+         "rule": "-2*sqrt(x^2/9-1)",
+         "color": "orange",
+         "when": 0.5
+        }
+       ]
+      },
+      "That's a hyperbola."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": []
+    },
+    {
+     "say": "Your turn! For an ellipse, is the sum or the difference of the distances to the foci constant?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Constant",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "the sum",
+        "hear": "the sum"
+       },
+       {
+        "id": "no",
+        "t": "the difference",
+        "hear": "the difference"
+       }
+      ],
+      "right": "ok",
+      "hint": "Ellipses come from plus.",
+      "not_yet": "Not quite yet. A hyperbola keeps the difference. An ellipse keeps the sum.",
+      "then": [],
+      "after": "The sum!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "With a plus, both parts share the 1, so the curve closes into an oval. With a minus, it opens into two branches: a hyperbola!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "coordgrid",
+       "at": "full",
+       "big": true,
+       "xmin": -6,
+       "xmax": 6,
+       "ymin": -4,
+       "ymax": 4
+      },
+      {
+       "op": "oval",
+       "id": "f",
+       "center": [
+        0,
+        0
+       ],
+       "rx": 3,
+       "ry": 2,
+       "color": "sun"
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "Which is the ellipse?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Ellipse",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "x²/9 + y²/4 = 1",
+        "hear": "x²/9 + y²/4 = 1"
+       },
+       {
+        "id": "no",
+        "t": "x²/9 − y²/4 = 1",
+        "hear": "x²/9 − y²/4 = 1"
+       }
+      ],
+      "right": "ok",
+      "hint": "Plus or minus?",
+      "not_yet": "Not quite yet. The minus opens into a hyperbola. The plus makes the ellipse.",
+      "then": [],
+      "after": [
+       {
+        "t": "Plus closes it, minus opens it!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "The plus one. Plus closes it."
+    }
+   ]
+  }
+ ]
+}

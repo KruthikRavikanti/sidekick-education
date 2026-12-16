@@ -1,0 +1,310 @@
+{
+ "id": "pc-tf3-1",
+ "tag": "TRIG · SPECIAL ANGLES",
+ "title": "At 30°, the point is low: sin is 1/2",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "F-TF.A.3-1",
+  "name": "Find sin, cos, tan at π/6, π/4, π/3",
+  "slip": "Swaps sine and cosine"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Special values",
+  "problem": "sin(π/6) = ? and cos(π/6) = ?",
+  "kid_answer": "",
+  "answer": "1/2 and √3/2",
+  "open": true
+ },
+ "facts": [
+  "1 ÷ 2 = 0.5",
+  "1 ÷ 1 = 1"
+ ],
+ "trick": "π/6 is 30°. At 30° the point is low and far right, so its height, sin, is the small one: 1/2. Its across, cos, is √3/2.",
+ "end": "At 30°, the point is low: sin is 1/2!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's the unit circle.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "unitcircle",
+         "at": "full",
+         "deg": 30,
+         "triangle": true
+        }
+       ]
+      },
+      "The unit circle at 30 degrees."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "At 30 degrees, is the point higher than it is far across?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Higher?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "Look at the triangle.",
+      "reply": {
+       "yes": [
+        "It's low.",
+        "The triangle is wide and short, so sin is the small value."
+       ],
+       "no": "Right! It's low and wide."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Show the point: cos is √3/2 across, sin is 1/2 up.",
+       "do": [
+        {
+         "op": "coords",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      "The height, sin, is the short side: 1/2.",
+      "The across, cos, is the longer side: √3/2."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "unitcircle",
+       "at": "full",
+       "deg": 45,
+       "triangle": true,
+       "coords": true
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What is tan of π/4?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "tan(π/4)",
+      "right": 1,
+      "proof": "1 ÷ 1 = 1",
+      "tiles": [
+       1,
+       0.5,
+       2
+      ],
+      "slip": 0.5,
+      "then": [],
+      "hint": "tan is sin ÷ cos, and they're equal here.",
+      "not_yet": "Not quite yet. At 45° sin and cos are equal, so tan = 1.",
+      "after": "1!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "π/6 is 30°. At 30° the point is low and far right, so its height, sin, is the small one: 1/2. Its across, cos, is √3/2!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "unitcircle",
+       "at": "full",
+       "deg": 30,
+       "triangle": true
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is sin(π/6)?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "sin(π/6)",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "1/2",
+        "hear": "1/2"
+       },
+       {
+        "id": "no",
+        "t": "√3/2",
+        "hear": "√3/2"
+       }
+      ],
+      "right": "ok",
+      "hint": "Is the point high or low?",
+      "not_yet": "Not quite yet. √3/2 is the across. The height, sin, is 1/2.",
+      "then": [
+       {
+        "op": "coords",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "At 30°, the point is low: sin is 1/2!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "1/2. At 30°, the point is low."
+    }
+   ]
+  }
+ ]
+}

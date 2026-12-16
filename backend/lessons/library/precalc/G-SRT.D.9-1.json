@@ -1,0 +1,376 @@
+{
+ "id": "pc-srt9-1",
+ "tag": "TRIG · TRIANGLE AREA",
+ "title": "Use the angle between the sides",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "G-SRT.D.9-1",
+  "name": "Derive and use A = ½ab sin(C)",
+  "slip": "Uses an angle that isn't between the two sides"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "Area with an angle",
+  "problem": "A triangle has sides 6 and 8 with a 30° angle between them. Find its area.",
+  "kid_answer": "",
+  "answer": "12",
+  "open": true
+ },
+ "facts": [
+  "6 × 8 = 48",
+  "48 ÷ 2 = 24",
+  "24 × 0.5 = 12",
+  "10 × 4 = 40",
+  "40 ÷ 2 = 20"
+ ],
+ "trick": "The height is b sin C, so area = ½ ab sin C. C must be the angle between sides a and b.",
+ "end": "Use the angle between the sides!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a triangle.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "triangle",
+         "at": "full",
+         "angles": [
+          47,
+          103,
+          30
+         ],
+         "labels": {
+          "C": "30°"
+         },
+         "sides": {
+          "a": "6",
+          "b": "8"
+         }
+        }
+       ]
+      },
+      "A triangle with sides 6 and 8 and 30° between them."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Is the 30 degree angle between the sides 6 and 8?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Between them?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "yes",
+      "hint": "Look where the two sides meet.",
+      "reply": {
+       "no": [
+        "It is.",
+        "Sides 6 and 8 meet at the 30° corner."
+       ],
+       "yes": "Right! Between them."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Area = ½ ab sin C.",
+       "do": [
+        {
+         "op": "putaway",
+         "id": "p"
+        },
+        {
+         "op": "put",
+         "id": "w",
+         "piece": "write",
+         "at": "full",
+         "lines": [
+          "Area = ½ab sin C"
+         ],
+         "size": "big"
+        }
+       ]
+      },
+      {
+       "t": "Half of 6 times 8 is 24.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "= ½ × 6 × 8 × sin 30°",
+         "when": 0.5
+        }
+       ]
+      },
+      {
+       "t": "sin 30° is 0.5, so the area is 12.",
+       "do": [
+        {
+         "op": "line",
+         "id": "w",
+         "text": "= 24 × 0.5 = 12",
+         "when": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "w"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "sides 10 and 4",
+        "90° between them"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! Sides 10 and 4 with a right angle between them. What is the area?"
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Area",
+      "right": 20,
+      "proof": "40 ÷ 2 = 20",
+      "tiles": [
+       20,
+       40,
+       10
+      ],
+      "slip": 40,
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "½ × 10 × 4 × 1 = 20"
+       }
+      ],
+      "hint": "sin 90° is 1.",
+      "not_yet": "Not quite yet. 40 forgets the half. ½ × 10 × 4 × 1 = 20.",
+      "after": "20!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "The height is b sin C, so area = ½ ab sin C. C must be the angle between sides a and b!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "triangle",
+       "at": "full",
+       "angles": [
+        47,
+        103,
+        30
+       ],
+       "labels": {
+        "C": "30°"
+       },
+       "sides": {
+        "a": "6",
+        "b": "8"
+       }
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the area?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "number",
+      "ask": "Area",
+      "right": 12,
+      "proof": "24 × 0.5 = 12",
+      "tiles": [
+       12,
+       24,
+       48
+      ],
+      "slip": 24,
+      "then": [
+       {
+        "op": "putaway",
+        "id": "f"
+       },
+       {
+        "op": "put",
+        "id": "f2",
+        "piece": "write",
+        "at": "full",
+        "lines": [
+         "Area = ½ab sin C",
+         "= ½ × 6 × 8 × sin 30°",
+         "= 24 × 0.5 = 12"
+        ],
+        "size": "big"
+       }
+      ],
+      "hint": "Don't forget sin 30°.",
+      "not_yet": "Not quite yet. 24 forgets sin 30°. 24 × 0.5 = 12.",
+      "after": [
+       {
+        "t": "Use the angle between the sides!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "12. Use the angle between the sides."
+    }
+   ]
+  }
+ ]
+}

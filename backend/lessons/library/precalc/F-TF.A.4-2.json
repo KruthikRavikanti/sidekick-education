@@ -1,0 +1,327 @@
+{
+ "id": "pc-tf4-2",
+ "tag": "TRIG · REPEATING",
+ "title": "One full turn, then it repeats",
+ "sub": "About 2 minutes. Turn your sound on.",
+ "skill": {
+  "id": "F-TF.A.4-2",
+  "name": "Explain periodicity with the unit circle",
+  "slip": "Says sine repeats every π"
+ },
+ "source": {
+  "label": "A problem like yours",
+  "title": "How often?",
+  "problem": "What is the period of sin x? Of tan x?",
+  "kid_answer": "",
+  "answer": "2π; π",
+  "open": true
+ },
+ "facts": [
+  "180 × 2 = 360",
+  "360 ÷ 2 = 180"
+ ],
+ "trick": "A full turn, 2π, brings the point back to the same place, so sin repeats every 2π. tan repeats twice as fast, every π.",
+ "end": "One full turn, then it repeats!",
+ "parts": [
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 700
+    },
+    {
+     "say": "Here is a problem like the ones on your page."
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": [
+      {
+       "t": "Here's a wave.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin"
+        },
+        {
+         "op": "put",
+         "id": "p",
+         "piece": "wave",
+         "at": "full",
+         "fn": "sin",
+         "amp": 2,
+         "period": 360,
+         "mid": 0
+        }
+       ]
+      },
+      "The sine wave."
+     ]
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "You try",
+   "kid": true,
+   "steps": [
+    {
+     "say": "Does sine repeat every half turn?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Every π?",
+      "options": [
+       {
+        "id": "yes",
+        "t": "yes",
+        "hear": "yes"
+       },
+       {
+        "id": "no",
+        "t": "no",
+        "hear": "no"
+       }
+      ],
+      "right": "no",
+      "hint": "After half a turn, the height is upside down.",
+      "reply": {
+       "yes": [
+        "It flips at half.",
+        "After π the wave is upside down. It repeats after 2π."
+       ],
+       "no": "Right! A full turn."
+      }
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "Watch",
+   "kid": false,
+   "steps": [
+    {
+     "say": [
+      {
+       "t": "Watch one full wave: up, down, and back.",
+       "do": [
+        {
+         "op": "period",
+         "id": "p",
+         "when": 0.5
+        }
+       ]
+      },
+      "That's one full turn of the circle: 2π, or 360°.",
+      "tan, sin over cos, repeats after just π, half a turn."
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your turn",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "p"
+      },
+      {
+       "op": "put",
+       "id": "y",
+       "piece": "write",
+       "at": "full",
+       "lines": [
+        "sin(x + 2π) = ?"
+       ],
+       "size": "big"
+      }
+     ]
+    },
+    {
+     "say": "Your turn! What does sin of x plus 2π equal?"
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "sin(x + 2π)",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "sin x",
+        "hear": "sin x"
+       },
+       {
+        "id": "no",
+        "t": "−sin x",
+        "hear": "−sin x"
+       }
+      ],
+      "right": "ok",
+      "hint": "2π is one full turn.",
+      "not_yet": "Not quite yet. A full turn lands on the same point, so it's sin x.",
+      "then": [
+       {
+        "op": "line",
+        "id": "y",
+        "text": "= sin x"
+       }
+      ],
+      "after": "sin x!"
+     }
+    },
+    {
+     "wait": 400
+    }
+   ]
+  },
+  {
+   "name": "A trick",
+   "kid": false,
+   "steps": [
+    {
+     "say": "Oh! My friend has a trick for you."
+    },
+    {
+     "wait": 300
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": true
+      }
+     ]
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": {
+      "who": "l",
+      "s": [
+       "Hey! Here's a trick you can keep.",
+       "A full turn, 2π, brings the point back to the same place, so sin repeats every 2π. tan repeats twice as fast, every π!"
+      ]
+     }
+    },
+    {
+     "wait": 600
+    },
+    {
+     "do": [
+      {
+       "op": "trick",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ]
+  },
+  {
+   "name": "Finish it",
+   "kid": true,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "putaway",
+       "id": "y"
+      },
+      {
+       "op": "put",
+       "id": "f",
+       "piece": "wave",
+       "at": "full",
+       "fn": "sin",
+       "amp": 2,
+       "period": 360,
+       "mid": 0
+      }
+     ]
+    },
+    {
+     "say": [
+      "Now back to the problem.",
+      "What is the period of sin x?"
+     ]
+    },
+    {
+     "turn": {
+      "type": "choose",
+      "ask": "Period of sin",
+      "must": true,
+      "options": [
+       {
+        "id": "ok",
+        "t": "2π",
+        "hear": "2π"
+       },
+       {
+        "id": "no",
+        "t": "π",
+        "hear": "π"
+       }
+      ],
+      "right": "ok",
+      "hint": "After π, is it upside down?",
+      "not_yet": "Not quite yet. After π the wave is flipped. It takes 2π to repeat.",
+      "then": [
+       {
+        "op": "period",
+        "id": "f"
+       }
+      ],
+      "after": [
+       {
+        "t": "One full turn, then it repeats!",
+        "do": [
+         {
+          "op": "slip",
+          "show": "fixed",
+          "when": 0.05
+         },
+         {
+          "op": "celebrate",
+          "when": 0.05
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "wait": 400
+    },
+    {
+     "say": "2π. One full turn, then it repeats."
+    }
+   ]
+  }
+ ]
+}
