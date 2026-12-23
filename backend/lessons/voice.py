@@ -215,9 +215,11 @@ class ElevenLabsVoice:
             except httpx.HTTPError as error:
                 why = 'network ' + type(error).__name__
             else:
-                if response.status_code != 429 and response.status_code < 500:
+                # 409 already_running: ElevenLabs is still reading this same line from a request before. Like busy, it passes.
+                if response.status_code not in (409, 429) and response.status_code < 500:
                     return response, ''
                 why = _eleven_why(response)
+            print(f'lesson voice: elevenlabs asked again after {why}', flush=True)   # labels only, never the line
             await asyncio.sleep(self.backoff * (attempt + 1))
         return None, why
 
@@ -254,7 +256,8 @@ class ElevenLabsVoice:
 class ElevenLabsFirst:
     """ElevenLabs reads the lesson; OpenAI listens back. If ElevenLabs cannot read the first lines of a lesson (a refused
     key, no credits left, down or too busy), the whole lesson is read by OpenAI instead, so a lesson never mixes two
-    voices for one friend. Once ElevenLabs has read a line of this lesson, a later failure ends the lesson as before."""
+    voices for one friend. If ElevenLabs stops after it has read some lines, `speak` raises and the build calls `switch`,
+    then records the whole lesson again with OpenAI (backend/lessons/build.py)."""
     takes_context = True
 
     def __init__(self, first, second=None):
@@ -282,6 +285,14 @@ class ElevenLabsFirst:
                     return samples
                 # OpenAI took over while this line was being read: it reads this line too.
         return await self.second.speak(text, who)
+
+    def switch(self, why):
+        """From now on OpenAI reads. True when that is a change and OpenAI is there to read."""
+        if self.second is None or self.why:
+            return False
+        self.why = why or 'stopped partway'
+        print(f'lesson voice: openai for this lesson, read again from the start ({self.why})', flush=True)
+        return True
 
     async def hear(self, mp3):
         return await self.second.hear(mp3) if self.second is not None else None
