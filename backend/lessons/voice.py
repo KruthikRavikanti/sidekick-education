@@ -159,8 +159,9 @@ ELEVEN_MODEL = 'eleven_multilingual_v2'
 # ElevenLabs' own Infinity voices, which it keeps for good (its old default voices stop on December 31, 2026):
 # Talia, "warm soft guide", is Sidekick; Lawrence, "bright and informative", is the lime friend with the trick.
 ELEVEN_VOICE = {'o': 'OZ0L6eISlOejga3XjDFt', 'l': 'ktkP7Nsj67dw2zcplQYt'}
-# A little slower than ElevenLabs' usual pace, for a child following along.
-ELEVEN_SETTINGS = {'stability': 0.5, 'similarity_boost': 0.75, 'style': 0.0, 'use_speaker_boost': True, 'speed': 0.95}
+# ElevenLabs' own pace (slowing it makes speech drag; the pauses between sentences are what keep a lesson unhurried)
+# and a little below its usual stability, which flattens the voice when set high.
+ELEVEN_SETTINGS = {'stability': 0.4, 'similarity_boost': 0.75, 'style': 0.0, 'use_speaker_boost': True, 'speed': 1.0}
 
 
 def _eleven_why(response):
@@ -180,11 +181,13 @@ def _eleven_why(response):
 
 
 class ElevenLabsVoice:
-    """ElevenLabs reads a line (ELEVENLABS_API_KEY). It cannot listen back, so it has no `hear`.
+    """ElevenLabs reads (ELEVENLABS_API_KEY). It cannot listen back, so it has no `hear`.
 
-    Each line is sent with the sentences around it, which ElevenLabs uses to keep the reading flowing across lines that
-    are recorded one at a time. A request it is too busy for is tried again after a short wait. A voice or model it
-    turns down is tried again with the defaults, and the first choice that works is kept for the rest of the lesson."""
+    A clip is read as one passage (`speak_clip`), the way a person reads a few sentences in a row, and cut into its
+    sentences where ElevenLabs says each one starts and ends. Read one at a time, sentences come back flat, like items
+    in a list. `speak` reads a single line, with the sentences around it for context, for a clip whose timing does not
+    line up. A request it is too busy for is tried again after a short wait. A voice or model it turns down is tried
+    again with the defaults, and the first choice that works is kept for the rest of the lesson."""
     takes_context = True
 
     def __init__(self, settings=None, transport=None, backoff=2.0, key=None):
@@ -205,13 +208,13 @@ class ElevenLabsVoice:
             return [kept]
         return list(dict.fromkeys([(self.model, self.voices[who]), (ELEVEN_MODEL, self.voices[who]), (self.model, ELEVEN_VOICE[who]), (ELEVEN_MODEL, ELEVEN_VOICE[who])]))
 
-    async def _send(self, voice_id, body):
+    async def _send(self, voice_id, body, timed=False):
         why = 'no answer'
         for attempt in range(3):
             try:
                 async with self._limit, httpx.AsyncClient(timeout=90, follow_redirects=False, transport=self.transport) as client:
-                    response = await client.post(f'{ELEVEN_BASE}/text-to-speech/{voice_id}', params={'output_format': f'pcm_{SR}'},
-                                                 headers={'xi-api-key': self.key}, json=body)
+                    response = await client.post(f'{ELEVEN_BASE}/text-to-speech/{voice_id}' + ('/with-timestamps' if timed else ''),
+                                                 params={'output_format': f'pcm_{SR}'}, headers={'xi-api-key': self.key}, json=body)
             except httpx.HTTPError as error:
                 why = 'network ' + type(error).__name__
             else:
@@ -223,31 +226,73 @@ class ElevenLabsVoice:
             await asyncio.sleep(self.backoff * (attempt + 1))
         return None, why
 
-    async def speak(self, text, who, before='', after=''):
-        import numpy as np
-        who = 'l' if who == 'l' else 'o'
+    async def _read(self, who, body, timed=False):
+        """Send a reading with the first model and voice that work. Returns (pcm bytes, timing or None)."""
+        import base64
         if not self.key:
             raise VoiceError('voice_unavailable', 'elevenlabs no key')
         why = ''
         for model, voice_id in self._choices(who):
-            body = {'text': text, 'model_id': model, 'voice_settings': ELEVEN_SETTINGS}
-            if before:
-                body['previous_text'] = before
-            if after:
-                body['next_text'] = after
-            response, why = await self._send(voice_id, body)
+            response, why = await self._send(voice_id, {**body, 'model_id': model, 'voice_settings': ELEVEN_SETTINGS}, timed)
             if response is None:
                 break   # busy or unreachable after several tries: another voice would not help
-            if response.status_code < 400 and 2000 <= len(response.content) <= 12_000_000:
-                self._speaks.setdefault(who, (model, voice_id))
-                # The record of a lesson says which model and voices read it (the start of each voice id), in case a default was used.
-                kept = [self._speaks[key] for key in ('o', 'l') if key in self._speaks]
-                self.name = f"elevenlabs:{'+'.join(dict.fromkeys(item[0] for item in kept))}/{'+'.join(item[1][:6] for item in kept)}"[:60]
-                return np.frombuffer(response.content[:len(response.content) // 2 * 2], dtype='<i2').astype(np.float32) / 32768.0
-            why = _eleven_why(response) if response.status_code >= 400 else f'http {response.status_code} sound of {len(response.content)} bytes'
+            if response.status_code < 400:
+                timing = None
+                if timed:
+                    try:
+                        answer = response.json()
+                        sound, timing = base64.b64decode(answer.get('audio_base64') or ''), answer.get('alignment')
+                    except Exception:
+                        sound = b''
+                else:
+                    sound = response.content
+                if 2000 <= len(sound) <= 12_000_000:
+                    self._speaks.setdefault(who, (model, voice_id))
+                    # The record of a lesson says which model and voices read it (the start of each voice id), in case a default was used.
+                    kept = [self._speaks[key] for key in ('o', 'l') if key in self._speaks]
+                    self.name = f"elevenlabs:{'+'.join(dict.fromkeys(item[0] for item in kept))}/{'+'.join(item[1][:6] for item in kept)}"[:60]
+                    return sound, timing
+                why = f'http {response.status_code} sound of {len(sound)} bytes'
+                continue
+            why = _eleven_why(response)
             if response.status_code in (401, 402, 403):
                 break   # the key, its credits or its plan: another voice would not help
         raise VoiceError('voice_unavailable', 'elevenlabs ' + why)
+
+    async def speak(self, text, who, before='', after=''):
+        import numpy as np
+        body = {'text': text}
+        if before:
+            body['previous_text'] = before
+        if after:
+            body['next_text'] = after
+        sound, _ = await self._read('l' if who == 'l' else 'o', body)
+        return np.frombuffer(sound[:len(sound) // 2 * 2], dtype='<i2').astype(np.float32) / 32768.0
+
+    async def speak_clip(self, lines, who):
+        """Read a clip's sentences as one passage. Returns one cleaned piece of sound per sentence, cut where ElevenLabs
+        says each sentence starts and ends, or None when its timing does not match the text (the clip is then read
+        line by line)."""
+        import numpy as np
+        text = ' '.join(lines)
+        sound, timing = await self._read('l' if who == 'l' else 'o', {'text': text}, timed=True)
+        try:
+            characters, starts, ends = timing['characters'], timing['character_start_times_seconds'], timing['character_end_times_seconds']
+        except (TypeError, KeyError):
+            characters = starts = ends = ()
+        if ''.join(characters) != text or not len(starts) == len(ends) == len(text):
+            print('lesson voice: elevenlabs passage timing did not line up, read line by line', flush=True)   # never the text
+            return None
+        spans, at = [], 0
+        for line in lines:
+            first = at + len(line) - len(line.lstrip())
+            last = at + len(line.rstrip()) - 1
+            if last < first:
+                return None
+            spans.append((float(starts[first]), float(ends[last])))
+            at += len(line) + 1
+        samples = np.frombuffer(sound[:len(sound) // 2 * 2], dtype='<i2').astype(np.float32) / 32768.0
+        return _pieces(samples, spans)
 
     async def hear(self, mp3):
         return None
@@ -293,6 +338,27 @@ class ElevenLabsFirst:
         self.why = why or 'stopped partway'
         print(f'lesson voice: openai for this lesson, read again from the start ({self.why})', flush=True)
         return True
+
+    async def speak_clip(self, lines, who):
+        """A clip read as one passage by ElevenLabs, or None for line by line (OpenAI has taken over, or the timing
+        did not line up). Fails over to OpenAI the same way `speak` does."""
+        reader = getattr(self.first, 'speak_clip', None)
+        if self.why or reader is None:
+            return None
+        try:
+            pieces = await reader(lines, who)
+        except VoiceError as error:
+            if self.read_first or self.second is None:
+                raise
+            if not self.why:
+                self.why = error.detail
+                print(f'lesson voice: openai for this lesson ({error.detail})', flush=True)
+            return None
+        if self.why:
+            return None   # OpenAI took over while this clip was being read: it reads this clip too
+        if pieces is not None:
+            self.read_first = True
+        return pieces
 
     async def hear(self, mp3):
         return await self.second.hear(mp3) if self.second is not None else None
@@ -367,6 +433,33 @@ def _clean(samples):
     return np.where(size > .7, np.sign(s) * (.7 + .27 * np.tanh((size - .7) / .27)), s).astype(np.float32)
 
 
+def _pieces(samples, spans):
+    """Cut a passage into its sentences, from just before each one starts to just after it ends, never past the middle
+    of the quiet between two sentences. The passage is brought to one loudness as a whole, so the sentences keep how
+    they rose and fell together. None when a sentence has no sound in it."""
+    import numpy as np
+    s = np.asarray(samples, dtype=np.float32)
+    frame = int(.02 * SR)
+    levels = np.array([np.sqrt(np.mean(s[i:i + frame] ** 2)) for i in range(0, max(1, len(s) - frame), frame)])
+    if not len(levels) or levels.max() <= 0.003:
+        return None
+    voiced = levels[levels > .3 * levels.max()]
+    gain = 0.12 / (np.sqrt(np.mean(voiced ** 2)) + 1e-9)
+    out = []
+    for index, (start, end) in enumerate(spans):
+        low = start - .02 if index == 0 else max((spans[index - 1][1] + start) / 2, start - .15)
+        high = end + .06 if index == len(spans) - 1 else min((end + spans[index + 1][0]) / 2, end + .15)
+        piece = s[max(0, int(low * SR)):min(len(s), int(high * SR))] * gain
+        if len(piece) < int(.05 * SR) or not np.any(np.abs(piece) > 0.012):
+            return None
+        edge = min(int(.012 * SR), len(piece) // 2)
+        piece[:edge] *= np.linspace(0, 1, edge)
+        piece[-edge:] *= np.linspace(1, 0, edge)
+        size = np.abs(piece)
+        out.append(np.where(size > .7, np.sign(piece) * (.7 + .27 * np.tanh((size - .7) / .27)), piece).astype(np.float32))
+    return out
+
+
 def _mp3(samples):
     import soundfile as sf
     out = io.BytesIO()
@@ -382,8 +475,8 @@ SILENT_LINE_TRIES = 3
 async def voice_lesson(lesson, voice, only=None, cache=None):
     """Record the clips of a checked lesson (all of them, or just the ids in `only`). Fills in each sentence's
     timing and returns {clip id: mp3 bytes}. With a silent voice the lesson is timed for words only and no
-    sound is returned. `cache` ({(who, sentence): sound}) keeps what was recorded, so a rewrite of the same lesson
-    records only the sentences that changed."""
+    sound is returned. `cache` ({(who, sentence): sound}, and {('passage', who, sentences): pieces} for a clip read
+    as one passage) keeps what was recorded, so a rewrite of the same lesson records only what changed."""
     import numpy as np
     clips = {clip_id: clip for clip_id, clip in lesson['clips'].items() if only is None or clip_id in only}
     wanted = {(clip['who'], sentence['t']) for clip in clips.values() for sentence in clip['s']}
@@ -395,6 +488,21 @@ async def voice_lesson(lesson, voice, only=None, cache=None):
             around.setdefault((clip['who'], text), (' '.join(lines[max(0, index - 2):index]), lines[index + 1] if index + 1 < len(lines) else ''))
     context = getattr(voice, 'takes_context', False)
     spoken = {}
+    # A voice that can read a clip as one passage does so; a clip it cannot (or a voice that cannot) is read line by line.
+    passages, by_clip = {}, getattr(voice, 'speak_clip', None)
+    if by_clip is not None:
+        async def passage(clip_id, clip):
+            key = ('passage', clip['who'], tuple(sentence['t'] for sentence in clip['s']))
+            got = cache.get(key) if cache is not None else None
+            if got is None:
+                got = await by_clip([sentence['t'] for sentence in clip['s']], clip['who'])
+                if got is not None and cache is not None:
+                    cache[key] = got
+            if got is not None and len(got) == len(clip['s']):
+                passages[clip_id] = got
+
+        await asyncio.gather(*(passage(clip_id, clip) for clip_id, clip in clips.items()))
+        wanted = {(clip['who'], sentence['t']) for clip_id, clip in clips.items() if clip_id not in passages for sentence in clip['s']}
 
     async def record(who, text):
         if cache is not None and cache.get((who, text)) is not None:
@@ -425,7 +533,7 @@ async def voice_lesson(lesson, voice, only=None, cache=None):
     for clip_id, clip in clips.items():
         parts, position = [np.zeros(int(.06 * SR), dtype=np.float32)], .06
         for index, sentence in enumerate(clip['s']):
-            samples = spoken[(clip['who'], sentence['t'])]
+            samples = passages[clip_id][index] if clip_id in passages else spoken[(clip['who'], sentence['t'])]
             length = len(samples) / SR
             parts.append(samples)
             sentence['a'], sentence['b'] = round(position, 2), round(position + length, 2)
