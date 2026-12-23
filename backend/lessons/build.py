@@ -210,6 +210,19 @@ async def build_lesson(found, adapter, voice, *, robot=run_robot, review=True, l
     async def _speak(lesson, earlier):
         if earlier:
             await asyncio.gather(*earlier, return_exceptions=True)
+        try:
+            return await _record_and_hear(lesson)
+        except VoiceError as error:
+            # A voice with a second one behind it (ElevenLabs, then OpenAI) that stopped partway: the whole lesson is
+            # recorded again by the second, so a lesson is never half one voice and half the other.
+            switch = getattr(voice, 'switch', None)
+            if error.code != 'voice_unavailable' or switch is None or not switch(error.detail):
+                raise
+            voiced.clear()
+            heard.clear()
+            return await _record_and_hear(lesson)
+
+    async def _record_and_hear(lesson):
         audio = await voice_lesson(lesson, voice, cache=voiced)
         if not audio:
             return audio

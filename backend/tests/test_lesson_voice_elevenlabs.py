@@ -180,3 +180,24 @@ def test_the_startup_check_reads_the_plan_and_spends_nothing(monkeypatch):
     assert refused == 'elevenlabs check failed http 401 invalid_api_key unauthorized'
     narrow = run(voice.eleven_check(httpx.MockTransport(lambda r: httpx.Response(401, json={'detail': {'status': 'missing_permissions', 'message': 'needs user_read'}}))))
     assert narrow.startswith('elevenlabs check failed http 401 missing_permissions (the key cannot read the plan')
+
+
+def test_already_running_is_waited_out_like_busy(capsys):
+    answers = [httpx.Response(409, json={'detail': {'status': 'already_running', 'message': 'One. is being read'}}), httpx.Response(200, content=SOUND)]
+    speaker = eleven(lambda request: answers.pop(0))
+    assert len(run(speaker.speak('One.', 'o'))) == 24000 and answers == []
+    out = capsys.readouterr().out
+    assert 'lesson voice: elevenlabs asked again after http 409 already_running' in out and 'One' not in out
+
+
+def test_a_build_whose_elevenlabs_voice_stops_partway_is_read_again_whole_by_openai(capsys):
+    from backend.tests.test_lessons import make
+    first, second = Refusing(refuse_after=3), ToneVoice()
+    result, _ = make(speaker=voice.ElevenLabsFirst(first, second))
+    lines = {(c['who'], s['t']) for c in result.lesson['clips'].values() for s in c['s']}
+    assert result.outcome == 'built' and len(first.read) == 3
+    assert set(second.spoken) >= lines and result.voice == 'tone'   # every line in the lesson read by the second voice
+    assert 'lesson voice: openai for this lesson, read again from the start (elevenlabs http 401 quota_exceeded)' in capsys.readouterr().out
+    # With no second voice, the build stops as before.
+    with pytest.raises(voice.VoiceError):
+        make(speaker=voice.ElevenLabsFirst(Refusing(refuse_after=3), None))
