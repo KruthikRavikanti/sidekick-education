@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.G.A.4-2",
+  "title": "Gift Wrap: Cover Every Face",
+  "emoji": "🎁",
+  "premise": "Wrap the gifts! Paper is sold by the square. Buy just enough to cover the whole box.",
+  "idea": "Surface area from a net: the box is laid out flat as six faces in three pairs and the child buys one paper square for every square on the outside. Round 1 writes each face's area on the net; from round 3 the box stays folded. Finding how much fits inside (long × wide × tall) instead of covering the outside is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "giftwrap"
+}

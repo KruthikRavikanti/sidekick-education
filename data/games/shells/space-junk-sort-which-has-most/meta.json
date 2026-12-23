@@ -1,0 +1,9 @@
+{
+  "subskillId": "K.MD.B.3-3",
+  "title": "Space Junk Sort: Which Has Most?",
+  "emoji": "🤖",
+  "premise": "Sort the junk, then find the bin with the most pieces!",
+  "idea": "Ordering categories by count: after sorting, the child taps the bin that holds the most. Some pieces are big, so a bin with fewer pieces can look fuller. On a miss the bins are counted. Picking the bin that looks fullest without counting is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "junk"
+}

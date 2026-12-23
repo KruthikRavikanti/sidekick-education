@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.NBT.A.1-1",
+  "title": "Rocket Fuel: Ten Tens",
+  "emoji": "🚀",
+  "premise": "The tens tank is nearly full. One more ten is coming. What will the tanks read?",
+  "idea": "Ten tens are one hundred: the tens tank holds 9 and mission control adds or takes out one ten, so the child has to predict the roll-over on the gauges before the pump shows it. Leaving ten tens in the tens place instead of trading them for one hundred is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "rocket"
+}

@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.MD.D.8-1",
+  "title": "Fence the Farm: All the Way Round",
+  "emoji": "🐑",
+  "premise": "The animals need a fence! Buy a piece for every step round the pen.",
+  "idea": "Perimeter as the distance all the way round: the child herds animals into a pen, then buys fence pieces in tens and ones, one for each step round the outside. The pieces are laid, and too few leave a gap the animals run out through. Finding the area instead (counting the squares inside) is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "fence"
+}

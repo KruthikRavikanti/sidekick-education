@@ -1,0 +1,9 @@
+{
+  "subskillId": "W.K.3-1",
+  "title": "Comic Cutter: What Comes First?",
+  "emoji": "📖",
+  "premise": "The comic fell on the floor! Put the panels back in order.",
+  "idea": "Telling events in order: the panels of a little comic are mixed up and the child taps them into the strip, first to last. The comic is then played in that order and stops at a panel that came too soon. Putting events down in no order is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "comic"
+}

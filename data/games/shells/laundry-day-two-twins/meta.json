@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.OA.C.3-2",
+  "title": "Laundry Day: Two Twins",
+  "emoji": "🧺",
+  "premise": "Two twins want the same number of socks each. Hand them all out.",
+  "idea": "An even number is a sum of two equal addends: the child deals an even number of socks out to two twins until the basket is empty and both have the same, and the screen writes 6 + 6 = 12. Handing out all the socks but not the same number to each is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "socks"
+}

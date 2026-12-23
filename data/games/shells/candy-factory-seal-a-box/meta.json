@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.NBT.B.5-1",
+  "title": "Candy Factory: Pack a Box",
+  "emoji": "🍬",
+  "premise": "Two candy orders come in at once. A box holds 10 candies. Pack the boxes, then count how many candies there are in all.",
+  "idea": "Adding two-digit numbers with regrouping, in two steps the game names out loud. Step 1: the two orders arrive in different colors and pile up, the tray with 10 candies glows, and tapping it packs a box. Step 2: a dial sits under each pile (tens under the boxes, ones under the loose candies) and the child reads the number off the piles. Leaving the new ten out is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "candy"
+}

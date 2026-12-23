@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.MD.C.7-1",
+  "title": "Art Gallery: Rows and Columns",
+  "emoji": "🖼️",
+  "premise": "You run an art gallery. Paint what each visitor asks for. Get it right and the painting is sold.",
+  "idea": "Area as rows times columns, played in an art gallery: the child paints a block of squares on a canvas or makes its price in coins, and a right answer sells the painting. Adding the two side lengths is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "gallery"
+}

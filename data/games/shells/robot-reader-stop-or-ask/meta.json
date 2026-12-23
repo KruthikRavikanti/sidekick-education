@@ -1,0 +1,9 @@
+{
+  "subskillId": "L.1.2-2",
+  "title": "Robot Reader: Stop or Ask?",
+  "emoji": "🦜",
+  "premise": "The reader needs marks to know when to stop! Put the right mark at the end.",
+  "idea": "End punctuation: the child taps the little card after a word to put a period or a question mark there, and the reader reads the sentence as written. With no stop it runs out of breath. Putting a period on a question is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "reader"
+}

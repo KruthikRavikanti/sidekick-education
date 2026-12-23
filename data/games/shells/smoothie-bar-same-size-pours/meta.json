@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.NF.B.3-1",
+  "title": "Smoothie Bar: Same Size Pours",
+  "emoji": "🥤",
+  "premise": "Make a smoothie! Then pour two cups into the jug. How full is it?",
+  "idea": "Adding fractions with the same bottom number: the child first makes a smoothie (picks a fruit, runs the blender), then two pours go into one jug. The child re-rules the jug's marks and slides a clip to the top of the smoothie; the clip is the answer. From round 3 the child sets the clip before pouring. Adding the bottom numbers too (1/5 + 2/5 = 3/10) is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "smoothie"
+}

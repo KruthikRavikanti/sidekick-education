@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.G.B.4-3",
+  "title": "Frosting Factory: Radius Squares",
+  "emoji": "🍪",
+  "premise": "How much frosting covers a round cookie? Watch the trick, then try it.",
+  "idea": "The area of a circle built up from the radius square: a four-picture lesson (radius, radius square, wedges lined up into an almost-rectangle, a bit more than 3 radius squares), then the child cuts and lines up a cookie by hand and fills in the number in front of π. Using 2 × r (the way round) for the top, or squaring the whole way across instead of the radius is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "frosting"
+}

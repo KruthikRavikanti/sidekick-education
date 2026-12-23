@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.OA.A.3-1",
+  "title": "Lemonade Stand: Ring It Up",
+  "emoji": "🥤",
+  "premise": "Customers are lining up! Ring up what each order costs.",
+  "idea": "Equal-groups problems: an order shows several of the same thing with a price tag on each, and the child rings up the total on the till. The customer checks the till and says too much or too little. Adding how many and the price together (3 cups at $2 as 5) is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "lemonade"
+}

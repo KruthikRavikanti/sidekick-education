@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.G.A.5-1",
+  "title": "Corner Tear: The Third Corner",
+  "emoji": "📐",
+  "premise": "Tear the corners off a paper triangle and something surprising happens. Watch!",
+  "idea": "The triangle angle sum by tearing corners: a four-picture lesson (three colored corners, torn off, put point to point, a straight line), then the child tears the two known corners off a triangle and dials the opening that is left. Later rounds use giant and tiny triangles to show the sum does not change. Adding the two known corners and stopping there, or expecting a bigger triangle to have a bigger sum is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "corners"
+}

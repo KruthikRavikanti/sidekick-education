@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.F.A.1-1",
+  "title": "Snack Machine: One Button, One Snack",
+  "emoji": "🥨",
+  "premise": "Some snack machines jam. Press the buttons, find the wiring that confuses them, and snip it.",
+  "idea": "A function gives exactly one output per input: a snack machine works when every button gives one snack, the child presses buttons to find the one wired to two snacks and snips a wire, and one machine already works even though two buttons share a snack. Thinking two buttons that give the same snack break the rule is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "vending"
+}

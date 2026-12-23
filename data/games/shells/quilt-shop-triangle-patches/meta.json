@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.G.A.1-2",
+  "title": "Quilt Shop: Triangle Patches",
+  "emoji": "✂️",
+  "premise": "Triangle patches! Every triangle has a twin that makes a slanted patch with it.",
+  "idea": "The area of any triangle as half of a parallelogram: the child gives the triangle its turned-round twin, sees base × height, and takes half. Forgetting to halve, or using a slanted side as the height is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "snip"
+}

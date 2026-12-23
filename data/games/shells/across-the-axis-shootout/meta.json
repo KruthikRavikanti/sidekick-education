@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.NS.C.8-2",
+  "title": "Across the Axis: Penalty Kicks",
+  "emoji": "⚽",
+  "premise": "Five penalty kicks. Find the distance between the two points, aim at it and beat the keeper.",
+  "idea": "Using coordinates and absolute value to find distances between points with the same first or second coordinate, played as penalty kicks. Subtracting without accounting for crossing 0 is the known slip, and the keeper guards it.",
+  "author": "claude-stand-in",
+  "shell": "shootout"
+}

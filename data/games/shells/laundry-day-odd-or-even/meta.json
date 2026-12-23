@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.OA.C.3-1",
+  "title": "Laundry Day: Odd or Even?",
+  "emoji": "🧦",
+  "premise": "The wash is done. Hang it up two by two and see if anything is left without a partner.",
+  "idea": "Odd and even by pairing: the child hangs a number of socks on the line in pairs (so 9 is built as 4 pairs and one more) and then says what the line shows, even when every sock has a partner and odd when one is left over. Thinking odd means 'strange' or that big numbers are even is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "socks"
+}

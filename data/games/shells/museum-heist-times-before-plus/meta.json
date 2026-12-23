@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.EE.A.2-4",
+  "title": "Museum Heist: Times Before Plus",
+  "emoji": "🖼",
+  "premise": "Sneak the painting BACK in! Every sign is a laser gate. Open them in the right order.",
+  "idea": "Order of operations as a hall of laser gates: tapping a sign does that operation at once and the hall gets shorter, and the vault opens only if the last number is the true value. Working left to right, so 2 + 3 × 4 comes out as 20 is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "heist"
+}

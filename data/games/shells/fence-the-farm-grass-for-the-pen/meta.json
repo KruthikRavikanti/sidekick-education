@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.MD.C.7-2",
+  "title": "Fence the Farm: Grass for the Pen",
+  "emoji": "🐑",
+  "premise": "The pen is bare dirt! Buy a square of grass for every square inside.",
+  "idea": "Area as the squares that cover the inside: the child herds animals into a pen, then buys squares of grass in tens and ones, one for each square inside. The grass is laid, and too few leave bare ground. Finding the perimeter instead (adding the sides) is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "fence"
+}

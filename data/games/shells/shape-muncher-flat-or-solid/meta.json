@@ -1,0 +1,9 @@
+{
+  "subskillId": "K.G.A.3-1",
+  "title": "Shape Muncher: Flat or Solid",
+  "emoji": "🐻",
+  "premise": "Some shapes are flat. Some are solid! Feed the muncher the right kind.",
+  "idea": "Telling flat shapes from solid shapes: plates hold squares, circles and triangles next to cubes, balls, cones and cylinders drawn with shaded sides. The muncher eats only the flat ones or only the solid ones, and a wrong plate is spat back with the reason (\"A cube is solid.\"). Taking a cube for a square or a ball for a circle is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "munch"
+}

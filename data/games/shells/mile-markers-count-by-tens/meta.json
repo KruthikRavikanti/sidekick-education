@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.NBT.A.2-2",
+  "title": "Mile Markers: Count by Tens",
+  "emoji": "🚂",
+  "premise": "The track has a marker every 10 miles. Work out which marker each train stops at.",
+  "idea": "Skip-counting by 10s across a hundred: the dispatcher shell with plain numbers. The child drags a train along mile markers 10 apart, forward to where it stops or back to where it started. Each hundred has a yellow sign.",
+  "author": "claude-stand-in",
+  "shell": "dispatcher"
+}

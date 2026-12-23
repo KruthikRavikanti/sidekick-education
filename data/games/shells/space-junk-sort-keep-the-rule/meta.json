@@ -1,0 +1,9 @@
+{
+  "subskillId": "K.MD.B.3-1",
+  "title": "Space Junk Sort: Keep the Rule",
+  "emoji": "🛰",
+  "premise": "The planet is a mess! Help the robot sort the junk into the right bins.",
+  "idea": "Sorting into given categories: a robot holds one piece of junk at a time and the child taps the bin it belongs in. Every piece has both a shape and a color, but the bins sort by only one of them. On a miss the robot tips out the piece that broke the rule. Switching from the rule on the bins to the other attribute partway through is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "junk"
+}

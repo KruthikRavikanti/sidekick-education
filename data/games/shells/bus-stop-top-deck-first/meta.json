@@ -1,0 +1,9 @@
+{
+  "subskillId": "1.OA.C.6-4",
+  "title": "Bus Stop: Top Deck First",
+  "emoji": "🚌",
+  "premise": "The bus is packed. The top deck gets off first!",
+  "idea": "Subtracting back through ten (13 - 4 = 13 - 3 - 1): riders who ring the bell hop off a double-decker bus, the top deck first, then the rest from the full bottom deck of ten. The child prints one ticket for each rider still on board. Taking the top deck off and then adding the leftover instead of taking it away (13 - 4 = 11) is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "bus"
+}

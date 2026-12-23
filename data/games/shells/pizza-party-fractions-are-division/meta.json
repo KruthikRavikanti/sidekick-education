@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.NF.B.3-1",
+  "title": "Pizza Party: Fractions Are Division",
+  "emoji": "🍕",
+  "premise": "Fewer pizzas than friends! Share them anyway and see what each friend gets.",
+  "idea": "a/b is a divided by b: the question is written as a division with a smaller number first (3 ÷ 5), the child shares 3 pizzas among 5 friends, and the plate shows three fifths. Thinking a fraction and a division have nothing to do with each other is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "pizza"
+}

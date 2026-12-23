@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.MD.C.7-2",
+  "title": "Plan the Day: AM or PM?",
+  "emoji": "🌗",
+  "premise": "Every clock time comes twice a day, once in AM and once in PM. Put each thing on the right row.",
+  "idea": "Using a.m. and p.m.: the child slides a pin through one whole day, midnight to midnight, while the sky changes from stars to sunrise to sunset. Each thing has to land on the right one of the two times the clock says that. Picking the other half of the day is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "dayline"
+}

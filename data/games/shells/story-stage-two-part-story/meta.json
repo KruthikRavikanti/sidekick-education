@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.OA.A.1-2",
+  "title": "Story Stage: Two-Part Story",
+  "emoji": "🎭",
+  "premise": "This show has two parts. Act out both!",
+  "idea": "Two-step add and take-away stories: puppets come in and go away in two separate lines, and the child acts out both on a puppet stage. The stage at the end is the answer. Stopping after the first step is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "stage"
+}

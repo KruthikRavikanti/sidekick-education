@@ -1,0 +1,9 @@
+{
+  "subskillId": "K.MD.A.2-1",
+  "title": "Nap Time: Start at the Nose",
+  "emoji": "🐱",
+  "premise": "The pet is not at the edge of the mat! Line the blocks up with its nose first.",
+  "idea": "Lining up ends before comparing or measuring a length: the pet lies a few blocks in from the edge of the mat, and the row of blocks starts at the edge. The child slides the row to the pet's nose, then lays blocks to the tail. On a miss the blanket is laid where the blocks were, and it covers the mat instead of the pet. Measuring from the edge without lining up the start is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "blanket"
+}

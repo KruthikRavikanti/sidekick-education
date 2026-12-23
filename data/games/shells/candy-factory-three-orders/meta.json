@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.NBT.B.6-1",
+  "title": "Candy Factory: Three Orders",
+  "emoji": "🍭",
+  "premise": "A busy day. Three candy orders come in at once, and the loose candies pile up fast. Pack every 10 into a box, then count.",
+  "idea": "Adding three or four two-digit numbers: the orders arrive one after another in different colors and the loose candies pile past twenty, so the child packs two full trays into boxes before reading the number off the piles. Losing track of one of the new tens is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "candy"
+}

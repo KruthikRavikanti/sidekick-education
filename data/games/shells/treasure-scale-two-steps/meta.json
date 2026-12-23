@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.EE.B.4-1",
+  "title": "Treasure Scale: Two Steps",
+  "emoji": "⚖️",
+  "premise": "Now there is more than one chest, and every chest holds the same. Two steps will crack them.",
+  "idea": "Solving px + q = r: two or three equal chests and some loose coins balance a pile of coins. Taking the loose coins off both sides leaves the chests alone, and the coins opposite line up in equal shares. Adding q instead of taking it away is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "scale"
+}

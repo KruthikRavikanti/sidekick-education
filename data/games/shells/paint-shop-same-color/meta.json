@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.RP.A.3-1",
+  "title": "Paint Shop: Same Color, Bigger Pot",
+  "emoji": "🎨",
+  "premise": "The town wants a mural. Every pot of paint has to match its sample exactly, whatever size the pot is.",
+  "idea": "Equivalent ratios: a recipe mixes two paints in a ratio and a sample jar shows the color. The child adds scoops to make a bigger or smaller pot, and the pot changes color live next to the sample. A ratio table teaches in the first rounds. Adding the same amount to both paints is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "mixer"
+}

@@ -1,0 +1,9 @@
+{
+  "subskillId": "RL.3.1-1",
+  "title": "Case Board: Pin the Proof",
+  "emoji": "🦉",
+  "premise": "Knowing who did it is not enough. Pin the notes that prove it!",
+  "idea": "Referring explicitly to the text: the right suspect is not enough; the child also pins the two notes that, put together, prove it. With no proof pinned the chief asks who says so. Naming the right answer without pointing to where the text says so is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "casefile"
+}

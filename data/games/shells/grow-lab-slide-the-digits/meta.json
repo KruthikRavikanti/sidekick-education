@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.NBT.A.2-2",
+  "title": "Grow Lab: Slide the Digits",
+  "emoji": "💡",
+  "premise": "Zap your pet bigger or smaller! Slide the digits to set its new size.",
+  "idea": "Multiplying and dividing by 10, 100 and 1000 as digits sliding across a fixed decimal point: the child picks a pet, plays with a zap lamp, then slides the pet's size digits left or right through place value slots and zaps. The pet grows or shrinks by what was made, so sliding the wrong way shrinks a pet that should grow. Moving the wrong way is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "zap"
+}

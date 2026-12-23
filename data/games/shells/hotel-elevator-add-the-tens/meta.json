@@ -1,0 +1,9 @@
+{
+  "subskillId": "1.NBT.C.4-2",
+  "title": "Hotel Elevator: Add the Tens",
+  "emoji": "🐻",
+  "premise": "Add tens by riding up the floors!",
+  "idea": "Adding a multiple of ten to a two-digit number: each ten is one floor up in a hotel laid out as a hundred chart, so the child rides the elevator and the ones stay put. On a miss a sleepy guest opens the door of the room the bellhop is at. Adding the tens to the ones place (23 + 20 = 25) is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "hotel"
+}

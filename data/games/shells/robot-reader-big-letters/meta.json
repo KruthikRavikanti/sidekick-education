@@ -1,0 +1,9 @@
+{
+  "subskillId": "L.K.2-1",
+  "title": "Robot Reader: Big Letters",
+  "emoji": "🤖",
+  "premise": "The reader reads just what you write! Give the right words a big first letter.",
+  "idea": "Capital letters for the first word of a sentence and the word I: a sentence sits on word cards, the child taps the words that need a big first letter, and a reader then reads the sentence as written. Writing a small i for the word I is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "reader"
+}

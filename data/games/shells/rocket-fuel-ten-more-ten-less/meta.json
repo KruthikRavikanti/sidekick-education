@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.NBT.B.8-1",
+  "title": "Rocket Fuel: Ten More, Ten Less",
+  "emoji": "🛰️",
+  "premise": "Mission control keeps changing the fuel by ten. Say what the gauge will read, then watch the pump prove it.",
+  "idea": "Adding or subtracting 10 from a three-digit number: the tanks show a number, mission control adds or takes out ten, and the child picks what the gauge will read. Then the pump runs and a full tens tank rolls over into the hundreds in front of them. Changing the ones digit is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "rocket"
+}

@@ -1,0 +1,42 @@
+// Storybook: The Tortoise and the Hare. Skill RL.2.2-2. Ages 7 to 8.
+// Finding the lesson of a fable. The fable is Aesop's, which is in the public domain. This retelling was written
+// new for Sidekick at a second-grade level, so no modern translation is copied.
+// Saying what happened instead of the lesson is the known slip.
+Sidekick.game(Sidekick.shell({
+  shell: "storybook",
+  level: "middle",
+  cast: false,
+  heroes: [["Tortoise", "🐢"]],
+  buddies: [["Hare", "🐇"]],
+  title: "Storybook: The Tortoise and the Hare",
+  emoji: "📖",
+  premise: "A very old story about a race. Read it, then work out what it is trying to teach.",
+  outro: "A lesson is not what happened. It is what the story teaches you to do.",
+  hint: "Ask yourself: what would this story want me to do in my own life?",
+  tag: "tells_what_happened_not_lesson",
+  rounds: [
+    { sky: "day", props: ["🌳", "🌼"],
+      lines: ["Hare was the fastest runner in the meadow and told everyone so.", "\"You are so slow,\" Hare said to Tortoise. \"Do you ever get anywhere?\"", "\"I get where I am going,\" said Tortoise. \"Let us race and see.\""],
+      ask: "Which sentence shows that Tortoise is not afraid of Hare?", answer: 2, trap: 1,
+      hint: "Look for what Tortoise says back.",
+      why: "That sentence is Hare talking. Tortoise's answer is the one that shows no fear.", win: "Yes! Tortoise answers calmly and asks for a race." },
+    { job: "order", sky: "day", props: ["🌳", "🏁"],
+      lines: ["The race began. Hare shot away and was soon out of sight.", "\"I have plenty of time,\" thought Hare, and lay down for a nap.", "Tortoise kept walking, one slow step after another."],
+      ask: "What happened on this page? Drag the three cards into order.", events: ["Hare raced far in front", "Hare lay down for a nap", "Tortoise kept on walking"], trap: [1, 0, 2],
+      hint: "Read the page from top to bottom. The top comes first.",
+      why: "Hare ran far in front before the nap. Go from the top of the page to the bottom.", win: "Yes! That is the order it happened in." },
+    { job: "word", sky: "day", props: ["🌳", "💤"],
+      lines: ["Hare slept and slept.", "Tortoise passed the tree without a sound.", "When Hare woke up, Tortoise was almost at the finish line."],
+      ask: "Why did Hare lose so much time? Pick the words the story shows.", fill: "Hare was too ____.", options: ["sure of winning", "slow", "small"], answer: "sure of winning", trap: "slow",
+      hint: "Why did Hare think a nap was fine?",
+      why: "Hare is the fastest runner in the meadow. Hare lost time by being so sure of winning that a nap seemed fine.", win: "Yes! Hare was so sure of winning that Hare stopped trying." },
+    { sky: "day", props: ["🏁", "🎉"],
+      lines: ["Hare ran as fast as the wind.", "But Tortoise crossed the line first, and all the animals cheered.", "\"I never stopped,\" said Tortoise. \"That is all.\""],
+      ask: "Which sentence tells HOW Tortoise won?", answer: 2, trap: 1,
+      hint: "One sentence tells what happened. Another tells how. Which is which?",
+      why: "That sentence tells what happened. Tortoise's own words tell how: by never stopping.", win: "Yes! Tortoise won by never stopping." },
+    { sky: "sunset", props: ["🌇", "🏆"],
+      lines: ["Slow and steady wins the race.", "Hare took a nap under a tree.", "Do not brag before you have won.", "Tortoise crossed the line first.", "The animals cheered."],
+      ask: "Two of these are LESSONS the story teaches. Tap them both.", answer: [0, 2], trap: [0, 3] },
+  ],
+}));

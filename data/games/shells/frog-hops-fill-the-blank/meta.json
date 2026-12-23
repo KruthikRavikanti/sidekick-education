@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.OA.A.4-2",
+  "title": "Frog Hops: Fill the Blank",
+  "emoji": "🐸",
+  "premise": "A division with a hole in it. The frog can find the missing number by jumping.",
+  "idea": "The unknown in a division equation: the question is written as 12 ÷ 4 = ? or 15 ÷ ? = 3 and the frog finds the missing number by jumping, so the child sees that the blank is either the number of equal jumps or the size of each. Putting one of the numbers shown into the blank is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "frog"
+}

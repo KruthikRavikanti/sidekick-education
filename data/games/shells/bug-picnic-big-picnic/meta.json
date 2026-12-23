@@ -1,0 +1,9 @@
+{
+  "subskillId": "K.CC.B.5-1",
+  "title": "Bug Picnic: Big Picnic",
+  "emoji": "🐜",
+  "premise": "So many bugs came! They stand in rows. One treat for each.",
+  "idea": "Counting up to 20 objects in rows: more than ten bugs stand in rows of five on the blanket. Tapping a bug marks it with its number. The child packs that many treats and they are handed out one each. Skipping a bug (one treat too few) is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "picnic"
+}

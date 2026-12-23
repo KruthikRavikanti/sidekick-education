@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.NBT.A.2-2",
+  "title": "Oven Heat: How Much Hotter?",
+  "emoji": "🔥",
+  "premise": "Every recipe needs its own heat. Work out how many degrees to turn the oven up.",
+  "idea": "Subtracting 3-digit numbers with regrouping: the oven shell with plain numbers. Two dials show the heat now and the heat the recipe needs, the child sets how many degrees to add, and a third dial climbs by that much. Taking the smaller digit from the larger in each column is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "oven"
+}

@@ -1,0 +1,9 @@
+{
+  "subskillId": "K.CC.C.6-1",
+  "title": "Bug Picnic: Same on Both Blankets",
+  "emoji": "🐜",
+  "premise": "Two picnics! Make them the same, so every bug has a partner.",
+  "idea": "Comparing two groups by matching one to one: one blanket has bugs spread out wide, the other has bugs packed close. The child sends bugs in or out until both have the same number. After a miss the bugs line up one to one and the ones with no partner stand out. Going by how much space a group takes up is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "picnic"
+}

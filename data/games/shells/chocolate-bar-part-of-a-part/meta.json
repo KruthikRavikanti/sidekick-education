@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.NF.B.4-1",
+  "title": "Chocolate Bar: Part of a Part",
+  "emoji": "🍫",
+  "premise": "Make your own chocolate! Only part of the bar is yours. Share a part of your part.",
+  "idea": "A fraction of a fraction as an area: the bar is scored into columns and only some are the child's (the rest are still in foil). The child cuts rows and gives away a fraction of that part, so 2/3 of 3/4 shows up as 6 of 12 pieces. The game opens with making the chocolate. Cutting by the other fraction's bottom number is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "choco"
+}

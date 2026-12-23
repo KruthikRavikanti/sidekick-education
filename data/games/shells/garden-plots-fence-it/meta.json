@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.OA.B.5-3",
+  "title": "Garden Plots: Fence It",
+  "emoji": "🌻",
+  "premise": "This bed is big! Cut it in two with the fence, then buy the seeds.",
+  "idea": "The distributive property: a fence cuts a bed of 6 rows into 5 rows and 1 row, so 6 x 7 becomes 5 x 7 and 1 x 7. The child buys seeds for the whole bed in packets of ten and single seeds. Every seed bought is planted, so empty holes show. Buying seeds for only one of the two parts is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "garden"
+}

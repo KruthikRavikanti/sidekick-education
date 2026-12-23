@@ -1,0 +1,9 @@
+{
+  "subskillId": "K.OA.A.4-2",
+  "title": "Ladybug Spots: Make Ten",
+  "emoji": "🦋",
+  "premise": "Every ladybug here wants 10 spots. How many more does she need?",
+  "idea": "The number that makes ten with any number from 1 to 9: one wing has some spots and the child gives the other wing the rest of ten. On a miss the ladybug counts her spots out loud. Guessing a partner that is one off is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "ladybug"
+}

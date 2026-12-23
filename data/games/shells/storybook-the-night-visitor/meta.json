@@ -1,0 +1,9 @@
+{
+  "subskillId": "RL.4.1-2",
+  "title": "Storybook: The Night Visitor",
+  "emoji": "📖",
+  "premise": "Pick who is in your book. Then be the detective: what do the clues in the story prove?",
+  "idea": "Making inferences supported by the text, for ages 9 to 10: a five-page mystery the child casts. Pages ask for the sentence that proves something, or the word the clues support. Making a guess the text does not support is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "storybook"
+}

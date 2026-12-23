@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.EE.A.3-1",
+  "title": "Mystery Lunchbox: The Same for Everyone",
+  "emoji": "🎁",
+  "premise": "Every friend gets the same tray. Make ONE label for all the trays together.",
+  "idea": "The distributive property as the same tray for every friend: 3(x + 2) is three trays, and the child builds the one label 3x + 6 by counting boxes and loose treats. Multiplying only the boxes, so 3(x + 2) becomes 3x + 2 is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "lunchbox"
+}

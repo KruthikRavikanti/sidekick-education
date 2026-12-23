@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.OA.C.7-2",
+  "title": "Garden Plots: Seed Count",
+  "emoji": "🌻",
+  "premise": "The holes are dug. Buy one seed for every hole!",
+  "idea": "Multiplication facts for 3, 4 and 6: a bed of holes in rows, and the child buys exactly enough seeds, in packets of ten and single seeds. A fence can cut the bed into two easier beds. Every seed bought is planted, so empty holes or spare seeds show. Stopping one row short is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "garden"
+}

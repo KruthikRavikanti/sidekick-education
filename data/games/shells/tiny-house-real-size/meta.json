@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.G.A.1-1",
+  "title": "Tiny House: The Real Size",
+  "emoji": "🏠",
+  "premise": "The tiny family drew a plan. Every 1 on it stands for more in the big house. How long is the real thing?",
+  "idea": "Finding an actual length from a scale drawing: the tiny drawing is 10 long, the real thing is 5 times as long, and the child dials the real length while the big bar grows. Using the scale backwards, dividing when the real thing is bigger is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "tiny"
+}

@@ -1,0 +1,9 @@
+{
+  "subskillId": "1.OA.D.8-1",
+  "title": "Ladybug Spots: How Many More?",
+  "emoji": "🐞",
+  "premise": "One wing has its spots. Give the other wing the rest!",
+  "idea": "Finding the unknown in a + ? = c: a ladybug wants a number of spots in all and one wing already has some. The child adds spots to the other wing until the two parts make the whole. On a miss she counts her spots out loud. Putting the whole number on the empty wing is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "ladybug"
+}

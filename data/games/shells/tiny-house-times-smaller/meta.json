@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.OA.A.1-1",
+  "title": "Tiny House: Times Smaller",
+  "emoji": "🏠",
+  "premise": "Tiny people live under the floor! Build them a tiny copy of each big thing.",
+  "idea": "Times as many as a length: the big thing is 5 times as long as the tiny copy, and the child builds the tiny copy block by block. Round 1 cuts the big thing into 5 equal pieces, and a miss lays 5 copies of the child's length along the big one. Reading \"5 times as long\" as \"5 longer\", so a big 20 gives a tiny 15 is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "tiny"
+}

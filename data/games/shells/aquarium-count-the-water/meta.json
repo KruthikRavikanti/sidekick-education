@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.MD.C.3-2",
+  "title": "Aquarium: Count the Water",
+  "emoji": "🐢",
+  "premise": "The tank is ready! Buy a cube of water for every cube in it.",
+  "idea": "Volume as the number of unit cubes that fill a solid: the child picks a sea animal, feeds it, then buys water for its tank in tens and ones. A Lift button pulls the layers apart so the cubes hidden in the middle show. The water is poured: too little leaves the top dry, too much spills. Counting only the cubes that show from outside is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "tank"
+}

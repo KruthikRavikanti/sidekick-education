@@ -1,0 +1,9 @@
+{
+  "subskillId": "RL.2.3-1",
+  "title": "Feelings HQ: How They Take It",
+  "emoji": "🤖",
+  "premise": "Something happens. How does the character take it? Set the desk and tap the proof.",
+  "idea": "How characters respond to events: one line tells what happened and the others show what the character did about it. The child sets the feeling and taps only the lines that show the response. Tapping the line that tells what happened in place of the lines that show the response is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "feelings"
+}

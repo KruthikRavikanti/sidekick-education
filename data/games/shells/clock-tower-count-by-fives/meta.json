@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.MD.C.7-1",
+  "title": "Clock Tower: Count by Fives",
+  "emoji": "🕰️",
+  "premise": "The town clock has stopped and the shops are asleep. Set the clock right to wake them up.",
+  "idea": "Reading the minute hand in 5-minute steps: the child sets a big clock by choosing a hand and tapping the number it should point to, and a right time rings the bell and wakes a shop. Treating the number the long hand points to as the minutes is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "clocktower"
+}

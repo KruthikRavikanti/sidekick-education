@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.NBT.A.1-1",
+  "title": "Mountain Road: Nearest Hundred",
+  "emoji": "⛰️",
+  "premise": "Bigger hills! The valleys are at the hundreds now.",
+  "idea": "Rounding to the nearest hundred as rolling downhill: the road has a valley at every hundred and a hilltop at every fifty. A car is parked at a three-digit number, the child taps the valley it will roll to, and then the car rolls. From round 3 the hills are hidden in fog. Rounding down when the number is at or past the halfway point is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "hills"
+}

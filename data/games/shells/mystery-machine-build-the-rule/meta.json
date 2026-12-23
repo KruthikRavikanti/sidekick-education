@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.EE.C.9-2",
+  "title": "Mystery Machine: Build the Rule",
+  "emoji": "🤖",
+  "premise": "Feed the machine, read the table, then build its rule on the dials!",
+  "idea": "Writing the rule that relates two quantities: after feeding the machine and reading its table, the child builds the rule on two dials (times, then plus). On a miss the child's rule is run on an input next to what the machine really made. Building a rule that fits only the first row of the table is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "machine"
+}

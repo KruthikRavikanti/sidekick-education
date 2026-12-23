@@ -1,0 +1,9 @@
+{
+  "subskillId": "RL.1.4-1",
+  "title": "Feelings HQ: Find the Clues",
+  "emoji": "💭",
+  "premise": "You work the feelings desk! Read what happened and set the right feeling.",
+  "idea": "Words and phrases that suggest feelings: a few lines tell what happened to a character. The child sets a feelings desk to how the character feels and taps the lines that show it. The character then wears the feeling that was set. Tapping any line with describing words, not only the lines that show a feeling is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "feelings"
+}

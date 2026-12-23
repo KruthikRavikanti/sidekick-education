@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.NF.C.6-1",
+  "title": "Snail Trail: Fraction Cards",
+  "emoji": "🐢",
+  "premise": "The card shows a fraction! Hop and step to the same spot on the path.",
+  "idea": "Tenths and hundredths written as decimals: the card shows a fraction (7/100) and the child moves a racer along a path that reads in decimals, with big hops of 0.1 and small steps of 0.01. On a miss a leaf pops up at the real spot and the racer's own spot is read out as a decimal. Taking hundredths for tenths (7/100 placed at 0.7) is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "snail"
+}

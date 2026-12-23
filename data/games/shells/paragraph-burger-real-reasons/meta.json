@@ -1,0 +1,9 @@
+{
+  "subskillId": "W.3.1-2",
+  "title": "Paragraph Burger: Real Reasons",
+  "emoji": "🍽",
+  "premise": "The top bun is an opinion! Add only the reasons that back it up.",
+  "idea": "Reasons that support an opinion: the top bun carries an opinion and the child taps the sentence cards that say why it is true. Each becomes a filling. A card that is true but not a reason slides out when the burger is served. Adding a sentence that is true but does not support the opinion is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "burger"
+}

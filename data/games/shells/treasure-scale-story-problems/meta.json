@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.EE.B.7-3",
+  "title": "Treasure Scale: Story Problems",
+  "emoji": "⚖️",
+  "premise": "A tiny story hides a number. Put the story on the scale and find it.",
+  "idea": "Writing and solving an equation from a story: each round is a two-sentence story with one unknown, the scale shows it as x + 3 = 8, and the child solves it by taking the same off both sides. Adding the two numbers in the story instead of undoing is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "scale"
+}

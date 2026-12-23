@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.OA.C.7-1",
+  "title": "Garden Plots: Twos and Fives",
+  "emoji": "🌷",
+  "premise": "Rows of 2 and rows of 5. Count the seeds by twos or by fives, then buy them.",
+  "idea": "The 2s and 5s facts as skip counting: every bed has 2 or 5 rows or 2 or 5 in a row, so the child counts by twos or fives and buys that many seeds in tens and ones. Adding the two numbers instead of counting equal rows is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "garden"
+}

@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.MD.C.7-1",
+  "title": "Mini Golf: Turn Some More",
+  "emoji": "⛳",
+  "premise": "Your putter is already turned. Turn it some more, then putt!",
+  "idea": "An angle is the sum of its parts: the putter starts at one angle, marked by a blue line, and the child turns it a given number of degrees more before putting at a hidden hole. Two wedges show the two parts. Putting at only the second number, as if starting from 0, is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "golf"
+}

@@ -1,0 +1,9 @@
+{
+  "subskillId": "K.NBT.A.1-3",
+  "title": "Moving Day: Teen Numbers",
+  "emoji": "📦",
+  "premise": "A pile of loose toys! Pack ten into one box. Then see what is left.",
+  "idea": "A teen number is one ten and some ones: a truck arrives with 11 to 19 loose toys and no boxes, the child packs ten of them into one box and then says how many boxes and how many loose toys there are. Counting every toy by ones and never seeing the group of ten is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "movers"
+}

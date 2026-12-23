@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.NS.A.1-1",
+  "title": "Hot Air Balloon: Cancel the Gust",
+  "emoji": "🎈",
+  "premise": "A gust of wind is coming! Load the basket so the balloon does not move at all.",
+  "idea": "Opposites combine to 0: the balloon is tied down and a gust will push it up or down by a known amount, so the child loads the opposite into the basket before letting go. Rounds 1 and 2 preview where it would drift; later rounds have two gusts to put together first and no preview. Adding the same number again instead of its opposite, so a push of +3 gets 3 more heat is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "balloon"
+}

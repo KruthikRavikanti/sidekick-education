@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.G.B.4-1",
+  "title": "Paint Roller Road: One Full Turn",
+  "emoji": "🛞",
+  "premise": "A wheel with wet paint rolls down the road. How long a stripe does one turn paint?",
+  "idea": "Circumference as the stripe a rolling wheel paints: a four-picture lesson (diameter, one full turn, the stripe, the stripe measured as 3 wheels and a bit), then the child rolls a wheel a quarter turn per tap and fills in the number in front of π. After that the rounds give the radius, or the stripe and ask for the radius, so the number on the screen is never the answer. Using the radius where the way across is needed (or doubling the diameter) is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "wheel"
+}

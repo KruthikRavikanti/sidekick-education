@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.G.C.9-1",
+  "title": "Jelly Tower: Round Molds",
+  "emoji": "🍮",
+  "premise": "Round molds! One layer is a circle: π × r × r. Then stack the layers.",
+  "idea": "The volume of a cylinder as a circle layer times the height: the dial is the number in front of π, and some molds give the way across instead of the radius. Squaring the whole way across instead of the radius, or using 2 × r for the layer is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "jelly"
+}

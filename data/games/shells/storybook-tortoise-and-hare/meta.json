@@ -1,0 +1,9 @@
+{
+  "subskillId": "RL.2.2-2",
+  "title": "Storybook: The Tortoise and the Hare",
+  "emoji": "📖",
+  "premise": "A very old story about a race. Read it, then work out what it is trying to teach.",
+  "idea": "Finding the lesson of a fable, for ages 7 to 8: Aesop's fable (public domain), retold new at a second-grade level. Pages ask for evidence, the order of events, a cause, and on the last page which two sentences are lessons. Saying what happened instead of the lesson is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "storybook"
+}

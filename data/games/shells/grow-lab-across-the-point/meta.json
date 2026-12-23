@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.NBT.A.1-1",
+  "title": "Grow Lab: Across the Point",
+  "emoji": "🔬",
+  "premise": "Tiny pets this time. Ten times bigger or ten times smaller: slide the digits past the point.",
+  "idea": "A digit is ten times the place to its right, and the rule does not stop at the decimal point: the child slides 0.4 to 4 and 3 to 0.3, one slot at a time, across the point. The last round is two or three slots. Thinking the ten-times rule stops at the decimal point is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "zap"
+}

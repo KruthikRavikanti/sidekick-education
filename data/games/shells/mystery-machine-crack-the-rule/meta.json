@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.OA.C.5-3",
+  "title": "Mystery Machine: Crack the Rule",
+  "emoji": "🏭",
+  "premise": "The machine changes every number you feed it. Work out its rule!",
+  "idea": "Input-output tables: a machine follows a hidden rule. The child feeds it numbers freely, each feed adding a row to a table, then dials what will come out for a new number. Adding the same amount where the rule multiplies is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "machine"
+}

@@ -1,0 +1,9 @@
+{
+  "subskillId": "RI.3.2-2",
+  "title": "Headline Desk: Back It Up",
+  "emoji": "🦉",
+  "premise": "Build the headline, then pin the facts that back it up!",
+  "idea": "Key details that support a main idea: the child builds the headline of an article from a topic chip and an about chip, then pins the fact cards that tell more about that idea and leaves the others. A fact that does not fit slides off the page. Pinning a detail that is true but not about the main idea is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "news"
+}

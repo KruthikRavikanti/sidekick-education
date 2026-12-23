@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.G.A.1-1",
+  "title": "Shape Workshop: Square Corners",
+  "emoji": "🔷",
+  "premise": "The robot is picky! It wants pets with just the right corners and sides.",
+  "idea": "Rectangles, squares and rhombuses by their properties: a robot asks for a four-sided pet by its sides and square corners, and the child stretches a band round pegs to build one. A square standing on a corner is still a square, and a rhombus has four same sides with no square corners. After a miss the robot says what it counted. Going by how a shape looks or sits, not its properties, is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "shapes"
+}

@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.EE.B.7-1",
+  "title": "Treasure Scale: What Is x?",
+  "emoji": "⚖️",
+  "premise": "The pirates locked their coins in a chest. The scale balances, so you can work out what is inside.",
+  "idea": "Solving x + p = q: a mystery chest and some loose coins balance a pile of coins. The child can take coins off one side or both and watch the scale, then sets how many are in the chest. The chest becomes x in round 2 and the written equation appears in round 3. Adding p instead of taking it away is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "scale"
+}

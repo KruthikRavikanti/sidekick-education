@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.EE.C.7-2",
+  "title": "Treasure Scale: Both Sides",
+  "emoji": "⚖️",
+  "premise": "Now there are chests on both sides of the scale. Every chest still holds the same.",
+  "idea": "Equations with the variable on both sides: chests sit on both pans. A Chest -1 button takes one chest off both sides and the scale stays level, until chests are on one side only. Adding the chests together instead of taking the same off both sides is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "scale"
+}

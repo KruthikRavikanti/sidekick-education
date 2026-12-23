@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.MD.C.8-3",
+  "title": "Piggy Bank: Break a Dollar",
+  "emoji": "💵",
+  "premise": "Bigger toys, bigger prices. Your piggy bank has dollar bills now, and the shop still takes the exact price only.",
+  "idea": "Money problems with dollars and cents: the child pays an exact price written in dollars using dollar bills, dimes and pennies. A dollar breaks into ten dimes and a dime into ten pennies, and when a pile is empty the game asks for the next bigger one to be broken first. Paying with what is there and getting stuck at an empty pile is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "bank"
+}

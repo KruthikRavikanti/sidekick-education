@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.EE.A.3-2",
+  "title": "Mystery Lunchbox: One Label",
+  "emoji": "🎁",
+  "premise": "Two trays get pushed together. Make ONE label: how many boxes, how many loose ones?",
+  "idea": "Combining like terms as pushing two trays together: the child builds one label by counting boxes (x) and loose treats apart, so 2x + 3 and x + 2 become 3x + 5. Adding unlike terms, so everything gets counted as boxes and 2x + 3 and x + 2 become 8x is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "lunchbox"
+}

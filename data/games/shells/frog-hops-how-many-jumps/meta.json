@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.OA.B.6-1",
+  "title": "Frog Hops: How Many Jumps?",
+  "emoji": "🐢",
+  "premise": "Every jump is the same size. How many jumps to the bug?",
+  "idea": "Division as an unknown factor: every jump is a set size and the child sets how many jumps reach the bug, which is 32 ÷ 8 seen as 8 × ? = 32. The frog then really hops. Answering with the jump size, not the number of jumps is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "frog"
+}

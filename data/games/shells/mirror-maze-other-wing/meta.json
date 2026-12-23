@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.G.A.3-1",
+  "title": "Mirror Maze: The Other Wing",
+  "emoji": "💎",
+  "premise": "Half a glass butterfly is lit. Light the other half so it matches in the mirror!",
+  "idea": "The idea under lines of symmetry: half of a tile butterfly is lit on one side of a mirror line and the child lights the matching tiles on the other side. On a miss the tiles that would not land on each other when folded turn orange. Copying the pattern across without flipping it is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "mirror"
+}

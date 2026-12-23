@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.G.B.4-1",
+  "title": "Paint Roller Road: Turn After Turn",
+  "emoji": "🛞",
+  "premise": "More turns, longer stripes. And sometimes the stripe is there and the wheel is the puzzle!",
+  "idea": "Circumference used forward and backward: stripes from several turns (turns × π × d), and working back from a painted stripe to the diameter or the radius of the wheel. Painting only one turn, or stopping at the way across when the radius is asked is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "wheel"
+}

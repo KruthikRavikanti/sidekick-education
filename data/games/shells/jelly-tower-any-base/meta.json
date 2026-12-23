@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.MD.C.5-2",
+  "title": "Jelly Tower: Any Base",
+  "emoji": "🍮",
+  "premise": "These molds have odd bases: a zigzag, a triangle. The trick still works!",
+  "idea": "V = B × h for any base: molds with an odd base (its area is given) and with a triangle base (half of base × height first), filled layer by layer. Adding the base and the height, or forgetting that a triangle base is half is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "jelly"
+}

@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.NF.A.1-2",
+  "title": "Smoothie Bar: Mix Two Sizes",
+  "emoji": "🥤",
+  "premise": "Make a smoothie! This time the two pours are different sizes.",
+  "idea": "Adding fractions with different bottom numbers: two pours of different sizes go into one jug. The child re-rules the jug until a mark lands on the top of the smoothie, which is finding a common bottom number, and slides a clip there. From round 3 the child sets the clip before pouring. Adding tops and bottoms (1/2 + 1/3 = 2/5) is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "smoothie"
+}

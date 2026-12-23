@@ -1,0 +1,9 @@
+{
+  "subskillId": "1.MD.A.2-2",
+  "title": "Nap Time: Nose to Tail",
+  "emoji": "💤",
+  "premise": "A very long pet needs a blanket! Lay blocks from its nose to its tail.",
+  "idea": "Counting units to give a length: the child picks a very long pet, rocks it to sleep, then lays blocks under it from nose to tail. A blanket as long as the blocks is laid on the pet: too short and the tail sticks out, too long and it drags. Every snug pet has a dream that joins the row at the top. Going one past the end (counting the lines instead of the blocks) is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "blanket"
+}

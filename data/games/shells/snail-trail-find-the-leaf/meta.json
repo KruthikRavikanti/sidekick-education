@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.NF.C.6-2",
+  "title": "Snail Trail: Find the Leaf",
+  "emoji": "🐌",
+  "premise": "A leaf hides on the path! Hop and step to the number on the card.",
+  "idea": "Decimals as places on a path from 0 to 1: the child picks a racer, wakes it, then moves it with big hops of 0.1 and small steps of 0.01 to the number on the card. A lens over the path shows the tenth the racer is in, cut into ten small steps. On a miss a leaf pops up at the real spot and the racer's own spot is read out. Mixing up tenths and hundredths (0.3 placed at 0.03) is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "snail"
+}

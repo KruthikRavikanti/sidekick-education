@@ -1,0 +1,9 @@
+{
+  "subskillId": "1.NBT.B.2-4",
+  "title": "Hotel Elevator: Find the Room",
+  "emoji": "🐸",
+  "premise": "Take the snack to the right room! The first digit is the floor.",
+  "idea": "The value of each digit in a two-digit number: to find a room the child rides the elevator to the floor (the tens) and walks the hall to the door (the ones). On a miss a sleepy guest opens the door of the room the bellhop is at. Swapping the tens and the ones (room 74 for room 47) is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "hotel"
+}

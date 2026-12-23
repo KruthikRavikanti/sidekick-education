@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.NF.A.2-2",
+  "title": "Clean-Up Crew: Halfway Mark",
+  "emoji": "♻️",
+  "premise": "The park is covered in litter. Sort each batch by whether it is less or more than one half, and bring the park back.",
+  "idea": "Comparing fractions with one half as the landmark, played as a clean-up: the child drags each marked piece of litter into the less-than or more-than bin, and a sorted batch brings a plant or animal back to the park. Having no feel for a fraction's size is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "recycle"
+}

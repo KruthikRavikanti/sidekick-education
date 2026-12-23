@@ -634,7 +634,9 @@
   };
   Game.prototype.onChange = function () {
     if (this.screen !== 'round' || this.record.solved) return;
-    this.checkButton.disabled = false;
+    // a round may say when there is something worth checking; until then the button waits
+    var isReady = true; if (typeof this.round.ready === 'function') { try { isReady = !!this.round.ready(this.stage, this.sk); } catch (error) { return this.fail(error); } }
+    this.checkButton.disabled = !isReady;
     if (this.round.autoCheck && this.round.phase !== 'solo') { var ok = false; try { var res = this.round.check(this.stage, this.sk); ok = res === true || !!(res && res.ok === true); } catch (error) { return this.fail(error); } if (ok) this.win(); }
   };
   Game.prototype.pressMain = function () {
@@ -661,6 +663,8 @@
       this.feedback(say || 'Not yet. Look again and try something different.', 'try');
       if ((round.hints || []).length) this.hintButton.hidden = false;
     }
+    // the world's turn to react to a check that did not win
+    if (typeof round.onMiss === 'function') { try { round.onMiss(stage, this.sk, { attempts: record.attempts, mistake: tag }); } catch (error) { this.fail(error); } }
   };
   Game.prototype.win = function () {
     var record = this.record, round = this.round, last = this.index === this.rounds.length - 1;

@@ -1,0 +1,9 @@
+{
+  "subskillId": "1.MD.A.2-1",
+  "title": "Nap Time: Squish Together",
+  "emoji": "🐶",
+  "premise": "These blocks land apart! Squish them together before you tuck in.",
+  "idea": "Laying units end to end with nothing between them: here the blocks land loose, with a space after each, so too few of them seem to reach the tail. A squish button pushes them together and the child sees that more are needed. Tucking in with loose blocks makes a blanket in strips with cold spots between. Leaving spaces between the units is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "blanket"
+}

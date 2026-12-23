@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.NF.A.3-2",
+  "title": "Order Up: Same Amount",
+  "emoji": "🍽️",
+  "premise": "Customers order by the fraction, but your food is cut into smaller pieces. Cook the same amount.",
+  "idea": "Generating equivalent fractions with a model: the order shows a fraction, the child picks pizza, smoothie or cake and covers the same amount on food cut into smaller pieces. Adding the same number to top and bottom is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "kitchen"
+}

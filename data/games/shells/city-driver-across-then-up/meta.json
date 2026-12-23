@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.G.A.2-1",
+  "title": "City Driver: Across, Then Up",
+  "emoji": "🚕",
+  "premise": "You drive the town taxi. Each passenger names a corner by its two numbers. Get them home.",
+  "idea": "Graphing points in the first quadrant: the child drives a taxi block by block across a town laid out on a coordinate grid and drops each passenger at the corner they named. Swapping the two numbers is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "drive"
+}

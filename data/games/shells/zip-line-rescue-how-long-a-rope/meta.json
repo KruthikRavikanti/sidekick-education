@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.G.B.7-1",
+  "title": "Zip Line Rescue: How Long a Rope?",
+  "emoji": "🪢",
+  "premise": "A friend is stuck on the tower! Run a zip line from the top to the landing pad.",
+  "idea": "The Pythagorean theorem as a rescue rope: the tower and the ground are the legs, the zip line is the longest side, and the child dials how long the rope must be. Round 1 writes out the squares and draws the rope live. Adding the two sides instead of their squares, so a 3 and 4 triangle gets a rope of 7 is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "zip"
+}

@@ -1,0 +1,9 @@
+{
+  "subskillId": "1.NBT.C.5-1",
+  "title": "Hotel Elevator: Ten More, Ten Less",
+  "emoji": "🔔",
+  "premise": "Ten rooms on every floor! Up one floor is 10 more.",
+  "idea": "Ten more and ten less without counting: the hotel is a hundred chart with ten rooms on a floor. The child rides the elevator one floor up or down and sees that only the tens change. On a miss a sleepy guest opens the door of the room the bellhop is at. Adding or taking 1 in place of 10 is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "hotel"
+}

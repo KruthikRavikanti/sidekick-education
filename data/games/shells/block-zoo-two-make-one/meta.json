@@ -1,0 +1,9 @@
+{
+  "subskillId": "K.G.B.6-1",
+  "title": "Block Zoo: Two Make One",
+  "emoji": "🧸",
+  "premise": "The block animal has an empty tummy! Fill it with triangle blocks.",
+  "idea": "Combining two shapes to make a new shape: a block animal's tummy is made of squares and the child fills it with triangle blocks, two to a square. The animal comes alive only when no holes are left. Using one triangle for each square, so half of every square stays empty is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "blockzoo"
+}

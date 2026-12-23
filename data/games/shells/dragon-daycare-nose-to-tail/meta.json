@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.MD.A.1-2",
+  "title": "Dragon Daycare: Nose to Tail",
+  "emoji": "🦖",
+  "premise": "A baby dragon needs a saddle! Measure it from nose to tail.",
+  "idea": "Measuring when the object does not start at zero: a baby dragon lies on a ruler with its nose a few inches in, and the child sets the saddle to the dragon's length. The saddle is cut to that length and put on from the nose. Reading the number at the tail without checking where the nose is is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "dragon"
+}

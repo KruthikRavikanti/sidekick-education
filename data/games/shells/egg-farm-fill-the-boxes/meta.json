@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.OA.A.2-2",
+  "title": "Egg Farm: Fill the Boxes",
+  "emoji": "🥚",
+  "premise": "Pack the eggs! Every box holds the same number.",
+  "idea": "Division as how many groups: a pile of eggs and boxes that each hold the same number. The child sets out boxes, then the eggs are packed. Too few boxes and eggs are left out; too many and a box stays empty. Answering with how many go in a box instead of how many boxes is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "eggs"
+}

@@ -1,0 +1,9 @@
+{
+  "subskillId": "1.G.A.1-1",
+  "title": "Shape Muncher: The Real Ones",
+  "emoji": "🦊",
+  "premise": "Careful! Some plates only look right. Feed the muncher the real ones.",
+  "idea": "Defining attributes against look-alikes: next to real triangles of every size, turn and color sit a three-sided figure that does not close and a three-cornered blob with curved sides. The child feeds the muncher only the real ones; a look-alike is spat back with the reason (\"That one is not closed.\"). Going by overall look instead of straight, closed sides is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "munch"
+}

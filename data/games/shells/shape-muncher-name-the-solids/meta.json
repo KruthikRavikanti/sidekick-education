@@ -1,0 +1,9 @@
+{
+  "subskillId": "K.G.A.3-2",
+  "title": "Shape Muncher: Name the Solids",
+  "emoji": "🦖",
+  "premise": "Today the muncher eats solid shapes only. A cube is not a square!",
+  "idea": "Naming the common solids: the muncher eats only cubes, or balls, cones or cylinders, and the flat look-alike (a square for a cube, a circle for a ball) sits on the next plate. From round 3 the muncher asks by name only. Using the flat name for the solid, so squares get fed to the cube muncher is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "munch"
+}

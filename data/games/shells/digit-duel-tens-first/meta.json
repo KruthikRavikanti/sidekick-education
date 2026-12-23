@@ -1,0 +1,9 @@
+{
+  "subskillId": "1.NBT.B.3-1",
+  "title": "Digit Duel: Tens First",
+  "emoji": "🦊",
+  "premise": "Pick two of your cards to make the biggest number!",
+  "idea": "Comparing two-digit numbers by the tens first: the child picks two of three digit cards to beat a rival. On a miss the two numbers are compared place by place and the tens light up. Putting the biggest digit in the ones place is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "duel"
+}

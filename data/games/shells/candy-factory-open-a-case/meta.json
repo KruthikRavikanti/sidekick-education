@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.NBT.B.7-2",
+  "title": "Candy Factory: Open a Case",
+  "emoji": "🍭",
+  "premise": "Big orders today. There are cases of 100, boxes of 10 and loose candies, and sometimes a whole shelf is empty.",
+  "idea": "Subtracting three-digit numbers, including across a zero. The child fills the customer's bag with Give, opening a case into ten boxes and a box into ten loose candies when a pile runs out, then sets a dial under each pile to what is left. With no boxes on the shelf the game asks for a case to be opened first. Getting stuck at a zero is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "candy"
+}

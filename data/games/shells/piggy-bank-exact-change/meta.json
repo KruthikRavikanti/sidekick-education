@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.MD.C.8-2",
+  "title": "Piggy Bank: Exact Change",
+  "emoji": "🐷",
+  "premise": "The toy shop takes the exact price only. Your piggy bank has dimes and pennies, and the exchange window can break a dime into ten pennies.",
+  "idea": "Counting a mix of coins: the child pays the exact price by tapping coins from the piggy bank onto the counter. When there are not enough pennies, the exchange window breaks a dime into ten. A register counts along in round 1 and goes blank after round 2. Paying only with the coins already there is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "bank"
+}

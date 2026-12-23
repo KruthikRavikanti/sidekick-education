@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.NBT.B.7-1",
+  "title": "Wand Shop: Pay for Both",
+  "emoji": "🪄",
+  "premise": "First day at magic school! Pay for two things with gold, silver and copper coins.",
+  "idea": "Adding decimals as coins: a gold coin is 1, a silver coin is 0.1, a copper coin is 0.01, and the child pays the total of two prices coin by coin. Round 1 writes the prices with the points lined up and empty places filled with 0. Lining the digits up on the right, so 1.4 + 0.75 comes out as 0.89 is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "wand"
+}

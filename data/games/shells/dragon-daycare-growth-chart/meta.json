@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.MD.D.9-2",
+  "title": "Dragon Daycare: Growth Chart",
+  "emoji": "🦖",
+  "premise": "Six hatchlings, six lengths. Put each one on the growth chart!",
+  "idea": "Showing measurements on a line plot: hatchlings wear tags with their lengths and the child taps a number on the chart to put an X above it, one X for each hatchling. Columns that are off light up on a miss. Putting an X at each hatchling's place in line (1st, 2nd, 3rd) and not above its length is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "dragon"
+}

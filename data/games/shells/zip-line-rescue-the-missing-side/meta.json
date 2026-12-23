@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.G.B.7-1",
+  "title": "Zip Line Rescue: The Missing Side",
+  "emoji": "🪢",
+  "premise": "The rope is cut already. Work out how far away the pad goes, or how tall the tower is.",
+  "idea": "Finding a leg of a right triangle: the rope (the longest side) and one leg are known and the child dials the other leg. Adding when finding a leg, so a rope of 5 and a tower of 3 give 8 is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "zip"
+}

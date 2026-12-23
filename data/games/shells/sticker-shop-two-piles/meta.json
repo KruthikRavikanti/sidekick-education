@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.NBT.B.5-3",
+  "title": "Sticker Shop: Two Piles",
+  "emoji": "🌈",
+  "premise": "Make a pile of strips and a pile of singles for all the sheets!",
+  "idea": "Partial products tied to a picture: the child builds two piles for a row of equal sheets, one of strips (4 lots of 20) and one of singles (4 lots of 3), and the box reads 80 + 12 until a win joins them into 92. On a miss the box is shared over the sheets. Multiplying only one part (4 x 23 as 80 + 3) is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "stickers"
+}

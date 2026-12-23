@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.MD.D.10-1",
+  "title": "Pet Vote: Build the Graph",
+  "emoji": "📊",
+  "premise": "The pets are voting! Count them and build the graph.",
+  "idea": "Drawing a bar graph from data: three kinds of pet turn up to vote, mixed together in a crowd, and the child raises one bar for each kind, a square at a time. The graph is the answer. After a miss the pets line up by kind. The game opens with ringing a bell to call the voters. Miscounting one kind in the crowd is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "vote"
+}

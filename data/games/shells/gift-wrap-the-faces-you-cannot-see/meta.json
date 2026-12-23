@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.G.B.6-3",
+  "title": "Gift Wrap: The Faces You Cannot See",
+  "emoji": "🎁",
+  "premise": "You can see three faces of the box. But the back, the bottom and the far side need paper too!",
+  "idea": "Surface area of a prism with the hidden faces counted: the folded box shows three faces and the child has to buy paper for their three twins as well. Counting only the three faces that can be seen, which is half the paper is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "giftwrap"
+}

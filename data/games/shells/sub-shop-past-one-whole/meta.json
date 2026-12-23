@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.NF.A.2-3",
+  "title": "Sub Shop: Past One Whole",
+  "emoji": "🥖",
+  "premise": "These customers are hungry. They want more than one whole meter of sub, in quarter steps.",
+  "idea": "Fractions greater than 1 on a number line: orders come as 5/4, 6/4, 9/4 of a meter on a ruler marked in fourths, so the child counts quarter steps past the 1. Thinking fractions are always less than 1 is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "deli"
+}

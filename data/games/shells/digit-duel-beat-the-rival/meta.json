@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.NBT.A.4-1",
+  "title": "Digit Duel: Beat the Rival",
+  "emoji": "🏆",
+  "premise": "Lay down your digit cards to make a number that beats the rival!",
+  "idea": "Comparing three-digit numbers by hundreds, then tens, then ones: the child lays digit cards into slots to beat a rival whose number is the second best the cards can make. On a miss the two numbers are compared place by place. Putting a big digit in a place that is worth less is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "duel"
+}

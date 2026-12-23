@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.G.A.1-3",
+  "title": "Mirror Maze: Twin Lasers",
+  "emoji": "⭐",
+  "premise": "Turn the second laser until it is parallel to the first, or crosses it at a square corner!",
+  "idea": "Parallel and perpendicular lines: one laser crosses the hall at a fixed lean and the child turns a second one, 15 degrees a tap, until the two are parallel or perpendicular. On a miss the beams are run on so the child sees them cross. Stopping when the lasers only look about right is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "mirror"
+}

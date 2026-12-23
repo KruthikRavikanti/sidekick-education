@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.NS.B.3-1",
+  "title": "Wand Shop: Count the Change",
+  "emoji": "🪄",
+  "premise": "You paid with big gold coins. Count out the change the shopkeeper owes you.",
+  "idea": "Subtracting a decimal from a whole number as change: the child counts out what is left of 5 after paying 2.35 with coins worth 1, 0.1 and 0.01. Putting the whole number under the last digit, so 5 - 2.35 is worked as 2.35 - 0.05 is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "wand"
+}

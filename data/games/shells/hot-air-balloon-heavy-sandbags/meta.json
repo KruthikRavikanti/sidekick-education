@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.NS.A.1-2",
+  "title": "Hot Air Balloon: Heavy Sandbags",
+  "emoji": "🎈",
+  "premise": "Fly over the canyon! Heat is +1 and lifts you. A sandbag is −1 and pulls you down.",
+  "idea": "Adding positive and negative numbers as moving a balloon on a number line that runs from the sky down into a canyon: a puff of heat is +1 and a sandbag is −1, and the balloon moves one step with every tap. Moving the wrong way for a negative number, so 3 + (−5) ends at 8 is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "balloon"
+}

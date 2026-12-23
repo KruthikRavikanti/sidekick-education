@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.MD.B.5-1",
+  "title": "Fire Rescue: Longer or Shorter",
+  "emoji": "🚒",
+  "premise": "A building is on fire. Work out each length, put the fire out and climb to the next floor.",
+  "idea": "Addition and subtraction word problems with lengths in the same unit, played as a fire rescue: the child raises a ladder along a ruler or joins hose pieces to the length the story needs. Choosing the opposite operation is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "rescue"
+}

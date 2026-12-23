@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.G.B.4-2",
+  "title": "Frosting Factory: Frosting or Sprinkles",
+  "emoji": "🍪",
+  "premise": "Frosting covers the top. Sprinkles go round the edge. Which number goes with which?",
+  "idea": "Circumference and area side by side: the lesson unrolls the edge of a cookie (3 across and a bit), then the rounds switch between sprinkles round the edge (π × 2r) and frosting on top (π × r × r). Mixing up the two formulas: r × r for the edge, or 2 × r for the top is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "frosting"
+}

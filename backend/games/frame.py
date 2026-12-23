@@ -38,6 +38,18 @@ def kit_assets(version=KIT_VERSION):
     return css, (KIT_DIR / 'kit.js').read_text(encoding='utf-8') + '\n' + (KIT_DIR / 'play.js').read_text(encoding='utf-8')
 
 
+_SHELL_NAME = re.compile(r"""\bshell\s*:\s*['"]([a-z][a-z0-9_]{0,30})['"]""")
+
+
+def shell_assets(code):
+    """The game shells a game names (Sidekick.shell), with their shared core. Empty for every other game."""
+    shells = KIT_DIR / 'shells'
+    names = sorted({name for name in _SHELL_NAME.findall(code or '') if name != 'core' and (shells / f'{name}.js').is_file()})
+    if not names or 'Sidekick.shell' not in code:
+        return ''
+    return '\n'.join((shells / f'{name}.js').read_text(encoding='utf-8') for name in ['core', *names])
+
+
 def content_security_policy(nonce, *, header=True):
     policy = _FETCH_POLICY.format(nonce=nonce)
     # `sandbox` and `frame-ancestors` only work as a response header, not in <meta>.
@@ -64,6 +76,9 @@ def _inline_script(source):
 def build_document(code, css='', *, seed=None, title='Sidekick game', kit_version=KIT_VERSION, nonce=None, token=None):
     """Return (html, nonce). `code` and `css` must already have passed checks.static_issues."""
     kit_css, kit_js = kit_assets(kit_version)
+    extra = shell_assets(code)
+    if extra:
+        kit_js = kit_js + '\n' + extra
     nonce = nonce or secrets.token_urlsafe(18)
     token = token or secrets.token_urlsafe(24)
     if not all(ch.isalnum() or ch in '-_' for ch in token):

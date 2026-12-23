@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.SP.A.3-3",
+  "title": "Level the Towers: Fair Share",
+  "emoji": "🧱",
+  "premise": "The friends built towers of different heights. Make it fair: every tower the same!",
+  "idea": "The mean as a fair share: the child moves a level line until the blocks above it exactly fill the holes under it. Round 1 counts both live; a miss tumbles the blocks and shows what is left over or which holes stay empty. Taking the most common height or the middle tower instead of sharing all the blocks out is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "towers"
+}

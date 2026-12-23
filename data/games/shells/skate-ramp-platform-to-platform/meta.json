@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.F.B.4-1",
+  "title": "Skate Ramp: Platform to Platform",
+  "emoji": "🛹",
+  "premise": "This ramp starts on a low platform. Count the CHANGE: how far over, how far up?",
+  "idea": "Rate of change from two points as a ramp between two platforms: the child counts the change in over and the change in up from the low platform, then sets how far up for every 1 over. Using only where the top platform is (its up ÷ its over) and ignoring where the ramp starts is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "ramp"
+}

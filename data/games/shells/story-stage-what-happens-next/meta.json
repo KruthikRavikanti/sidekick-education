@@ -1,0 +1,9 @@
+{
+  "subskillId": "1.OA.A.1-1",
+  "title": "Story Stage: What Happens Next?",
+  "emoji": "🎭",
+  "premise": "A puppet show! Read the tiny story and act it out.",
+  "idea": "Add-to and take-from stories with the result unknown: the story is three tiny lines, and the child acts it out by bringing puppets on from the left curtain or sending them off at the right. The stage at the end is the answer; no number is typed. After a miss the story is performed one puppet at a time. Doing the opposite of what the story says is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "stage"
+}

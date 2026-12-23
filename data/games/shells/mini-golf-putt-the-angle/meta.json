@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.MD.C.6-1",
+  "title": "Mini Golf: Putt the Angle",
+  "emoji": "⛳",
+  "premise": "The hole is hidden! Turn your putter to the angle and putt.",
+  "idea": "Measuring and making angles on a protractor: the hole is hidden, a gopher gives the angle, and the child turns the putter open from 0 degrees along a half-circle of marks, then putts. The flag pops up where the hole is. From round 3 the half-circle has a second row of numbers running the other way. Reading the wrong row is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "golf"
+}

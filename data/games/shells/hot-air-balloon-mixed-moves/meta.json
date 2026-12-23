@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.NS.A.1-5",
+  "title": "Hot Air Balloon: Mixed Moves",
+  "emoji": "🎈",
+  "premise": "Plus or minus, heat or sandbags. Read the sign twice, then load the basket.",
+  "idea": "Adding and subtracting signed numbers when the two are mixed: one round adds a negative, the next takes a negative away, so the child has to read both signs instead of running one rule. Using 'two negatives make a positive' when adding is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "balloon"
+}

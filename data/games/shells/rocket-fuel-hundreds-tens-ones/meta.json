@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.NBT.A.1-4",
+  "title": "Rocket Fuel: Hundreds, Tens, Ones",
+  "emoji": "🚀",
+  "premise": "Every rocket has a tank for hundreds, a tank for tens and a tank for ones. Load exactly what mission control asks for.",
+  "idea": "Place value with zero as a placeholder: the child pumps fuel into three tanks of ten cells until they hold a number given in digits, words or expanded form, or reads a number off the tanks. A tank that gets its tenth cell drains into one cell of the next tank, like an odometer. Leaving the zero out is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "rocket"
+}

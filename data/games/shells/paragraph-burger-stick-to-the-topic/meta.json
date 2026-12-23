@@ -1,0 +1,9 @@
+{
+  "subskillId": "W.2.2-1",
+  "title": "Paragraph Burger: Stick to the Topic",
+  "emoji": "🐻",
+  "premise": "The top bun is a topic! Add only the facts about it.",
+  "idea": "Facts that develop one topic: the top bun names a topic and the child taps only the fact cards about it. A fact about something else slides out when the burger is served. Adding a fact about a different thing is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "burger"
+}

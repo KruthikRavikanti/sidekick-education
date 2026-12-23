@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.MD.B.2-2",
+  "title": "Level the Towers: Even It Out",
+  "emoji": "🧱",
+  "premise": "Some towers are tall and some are short. Move blocks until every tower is the same.",
+  "idea": "Redistributing a set of measurements equally: the child slides a level line until the blocks above it exactly fill the holes below it, which is what sharing the total out evenly means. Picking the tallest or the most common height instead of evening out is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "towers"
+}

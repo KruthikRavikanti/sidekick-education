@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.NF.A.1-1",
+  "title": "Chocolate Bar: Equal Pieces",
+  "emoji": "🍫",
+  "premise": "A friend wants ONE fair piece. Cut the bar into equal pieces first.",
+  "idea": "A unit fraction is one of b equal parts: every order is for one piece (1/2, 1/4, 1/3, 1/6), so all the work is cutting the bar into the right number of equal rows before handing one over. Cutting a number of pieces that does not match the bottom number is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "choco"
+}

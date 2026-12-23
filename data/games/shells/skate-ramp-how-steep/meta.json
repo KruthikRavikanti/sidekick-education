@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.RP.A.2-2",
+  "title": "Skate Ramp: How Steep?",
+  "emoji": "🛹",
+  "premise": "Build a ramp up to the platform! Set how far UP it goes for every 1 step OVER.",
+  "idea": "The constant of proportionality as the steepness of a ramp: the child sets how far up the ramp goes for every 1 over, and the ramp is that piece repeated. Rounds 1 and 2 draw the whole ramp live; after that only one piece shows until the skater goes. Dividing the wrong way round (over ÷ up), or taking away instead of dividing is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "ramp"
+}

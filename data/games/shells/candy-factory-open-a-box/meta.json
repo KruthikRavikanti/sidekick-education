@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.NBT.B.5-2",
+  "title": "Candy Factory: Open a Box",
+  "emoji": "🍬",
+  "premise": "Customers are lining up. Fill each bag with what they ask for. When the loose candies run out, open a box: it holds 10.",
+  "idea": "Subtracting two-digit numbers with regrouping, in two steps the game names out loud. Step 1: Give moves candies into the customer's bag; when the loose candies run out the box pile asks to be tapped open into 10. Step 2: a dial under each pile is set to what is left. Taking the smaller digit from the larger in each place is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "candy"
+}

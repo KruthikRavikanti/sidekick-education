@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.OA.A.1-2",
+  "title": "Museum Heist: Brackets First",
+  "emoji": "🖼",
+  "premise": "This hall has brackets. What is inside them is locked together. Open that part first!",
+  "idea": "Grouping symbols as a locked part of the hall: the gate inside the brackets has to open first, and tapping a gate outside them first breaks the brackets and changes the code. Working left to right and ignoring the brackets, so 2 × (3 + 4) comes out as 10 is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "heist"
+}

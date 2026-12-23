@@ -1,0 +1,9 @@
+{
+  "subskillId": "1.OA.C.6-2",
+  "title": "Bus Stop: Fill the Bottom Deck",
+  "emoji": "🚌",
+  "premise": "Ten seats downstairs. The rest ride on top!",
+  "idea": "Making ten to add: a double-decker bus with ten seats on each deck. New riders fill the bottom deck first, so 8 + 5 becomes a full deck of ten and 3 on top. The child prints one ticket for each rider. Filling the ten and then still counting all of the new riders on top (8 + 5 = 15) is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "bus"
+}

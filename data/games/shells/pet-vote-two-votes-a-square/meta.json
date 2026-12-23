@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.MD.B.3-1",
+  "title": "Pet Vote: Two Votes a Square",
+  "emoji": "📊",
+  "premise": "So many voters! On this graph, one square is 2 votes.",
+  "idea": "Drawing a scaled bar graph: each square on the graph is worth 2 votes, so 8 votes is a bar 4 squares tall. The child counts each kind of pet in the crowd and builds the three bars. The axis counts by twos. Making each square worth 1 (a bar 8 squares tall for 8 votes) is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "vote"
+}

@@ -1,0 +1,9 @@
+{
+  "subskillId": "K.G.B.6-2",
+  "title": "Block Zoo: No Holes",
+  "emoji": "🐻",
+  "premise": "Use square blocks and triangle blocks. Leave no holes!",
+  "idea": "Filling an outline with smaller shapes: the tummy takes square blocks and triangle blocks, and both kinds must be used. A block with no room bounces off, and any half square left empty lights up. Stopping with half a square still empty is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "blockzoo"
+}

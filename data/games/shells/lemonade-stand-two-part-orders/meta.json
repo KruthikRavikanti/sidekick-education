@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.OA.D.8-1",
+  "title": "Lemonade Stand: Two-Part Orders",
+  "emoji": "🍪",
+  "premise": "Now orders have two parts, and some customers need change!",
+  "idea": "Two-step word problems: an order has two different things, each with its own price, or the customer pays with a bill and needs change. The child rings up the final amount on the till. Doing the first step and stopping there is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "lemonade"
+}

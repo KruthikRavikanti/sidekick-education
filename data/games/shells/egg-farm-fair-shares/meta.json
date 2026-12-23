@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.OA.A.2-1",
+  "title": "Egg Farm: Fair Shares",
+  "emoji": "🥚",
+  "premise": "The birds want eggs for their nests. Share them so it is fair!",
+  "idea": "Division as sharing: a pile of eggs and one nest for each bird. The child gives every nest the same number of spots, then the eggs are shared out. Too many spots and some stay empty; too few and eggs are left over. Answering with the number of birds instead of the eggs for each is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "eggs"
+}

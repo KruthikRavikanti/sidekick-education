@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.NBT.B.5-1",
+  "title": "Sticker Shop: Pack the Box",
+  "emoji": "⭐",
+  "premise": "Every sheet needs its stickers! Pack enough for all the sheets.",
+  "idea": "Multiplying a bigger number by one digit using place value: the child picks a sticker, peels three, then packs a box with squares of a hundred, strips of ten and singles for a row of equal sheets. Ten singles snap into a strip in the box, so regrouping happens in the picture. On a miss the box is shared over the sheets and the last sheet is left with holes. Dropping the regrouped ten (4 x 23 as 82) is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "stickers"
+}

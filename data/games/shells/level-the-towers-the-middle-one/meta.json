@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.SP.B.5-3",
+  "title": "Level the Towers: The Middle One",
+  "emoji": "🧱",
+  "premise": "Which tower is the middle one? Line them up first, shortest to tallest!",
+  "idea": "The median as the middle tower once they stand in order: the child taps the towers from shortest to tallest to line them up and the crown lands on the middle one. Taking the middle of the row as it stands, without putting the heights in order first is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "towers"
+}

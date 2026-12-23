@@ -1,0 +1,9 @@
+{
+  "subskillId": "W.1.3-1",
+  "title": "Comic Cutter: Four-Panel Stories",
+  "emoji": "🦊",
+  "premise": "Four panels, all mixed up! Put the story in order.",
+  "idea": "Recounting sequenced events: three and then four mixed-up comic panels go into a strip marked First, Next, Then, Last. The comic is played in the child's order and stops at the panel that came too soon. Writing events out of order is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "comic"
+}

@@ -1,0 +1,9 @@
+{
+  "subskillId": "1.NBT.C.4-3",
+  "title": "Moving Day: Pack Ten",
+  "emoji": "📦",
+  "premise": "It is moving day and the toys were packed in a hurry. Some trucks have a whole pile of loose toys. How many toys are on each truck?",
+  "idea": "Composing a new ten: a truck arrives with boxes of ten and ten or more loose toys, and the child says how many toys there are. Packing ten loose toys into a box tidies the truck first. After a miss the game packs the ten in front of the child. Writing the two numbers side by side is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "movers"
+}

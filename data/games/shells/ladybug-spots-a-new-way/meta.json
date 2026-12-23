@@ -1,0 +1,9 @@
+{
+  "subskillId": "K.OA.A.3-2",
+  "title": "Ladybug Spots: A New Way",
+  "emoji": "🐞",
+  "premise": "Both wings are empty! Make the number, then make it a new way.",
+  "idea": "Several ways to split the same number: both wings start empty and both can be given spots. Any two parts that make the number are right, but a way already used in this game does not count, so the child has to find a new one. Making two parts that do not add up to the number is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "ladybug"
+}

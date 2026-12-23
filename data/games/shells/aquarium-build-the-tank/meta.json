@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.MD.C.5-1",
+  "title": "Aquarium: Build the Tank",
+  "emoji": "🐟",
+  "premise": "Your sea friend needs a home! Build a tank that holds just enough water.",
+  "idea": "Volume as wide times deep times tall: the child picks a sea animal, feeds it, then builds its tank with three pairs of buttons, and the tank grows cube by cube. Any tank that holds the right number of cubes is right. A miss reads the tank back (2 x 3 x 2 = 12). Adding the three sides instead of multiplying is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "tank"
+}

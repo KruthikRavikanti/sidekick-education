@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.G.A.1-1",
+  "title": "Quilt Shop: Mixed Patches",
+  "emoji": "✂️",
+  "premise": "Corners, slants and triangles, all mixed up. Which patches get halved?",
+  "idea": "Right triangles as half a rectangle, mixed with slanted patches and other triangles, so the child has to decide each time whether the patch is base × height or half of it. Forgetting to halve a triangle (or halving a slanted patch) is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "snip"
+}

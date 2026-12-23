@@ -1,0 +1,9 @@
+{
+  "subskillId": "K.G.A.2-1",
+  "title": "Shape Muncher: Big and Small",
+  "emoji": "🦖",
+  "premise": "The muncher eats just one shape. Feed it every one, big or tiny!",
+  "idea": "Naming a shape whatever its size: a muncher wears a bib with the one shape it eats and the child taps every plate that matches, big or tiny, then feeds it. Plates it does not eat are spat back and a missed one is pointed out. Picking only the big, textbook-size shape is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "munch"
+}

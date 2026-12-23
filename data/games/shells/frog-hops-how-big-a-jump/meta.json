@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.OA.A.4-1",
+  "title": "Frog Hops: How Big a Jump?",
+  "emoji": "🐸",
+  "premise": "The frog gets a set number of jumps. How big must each one be to land on the bug?",
+  "idea": "Finding the unknown factor: the frog must reach a bug in a set number of equal jumps and the child sets how big each jump is. The frog then really hops and lands short, on the bug, or splashes past it. Setting the jump size to a number already in the problem is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "frog"
+}
