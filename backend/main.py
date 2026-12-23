@@ -113,12 +113,27 @@ async def lifespan(_app):
                   f"kit_folder={'set' if folder else 'none'} built={len(list((folder / 'pieces').glob('*.js'))) if folder and (folder / 'pieces').is_dir() else 0}", flush=True)
     except Exception as error:   # a log line must never stop the server
         print(f'lesson new pieces: could not tell ({type(error).__name__})', flush=True)
+    voice_check = False
+    try:   # which voice reads lessons, and, for ElevenLabs, whether it takes the key (backend/lessons/voice.py)
+        from .lessons.config import LessonSettings
+        from .lessons import voice as lesson_voice
+        if LessonSettings.from_env().enabled:
+            print(lesson_voice.describe(), flush=True)
+            voice_check = LessonSettings.from_env().voice == 'elevenlabs' and not fixture_mode()
+    except Exception as error:   # a log line must never stop the server
+        print(f'lesson voice: could not tell ({type(error).__name__})', flush=True)
     check = provider.active_provider() == provider.CLAUDE and not fixture_mode() and os.getenv("SIDEKICK_CLAUDE_CHECK", "true").strip().casefold() not in {"0", "false", "no", "off"}
     tier_check = provider.active_provider() == provider.OPENAI and provider.service_tier() and not fixture_mode()
     option = os.getenv("SIDEKICK_LESSONS_SMOKE", "").strip().casefold()
     smoke_wanted = option not in {"", "0", "false", "no", "off"}
 
     async def startup():
+        if voice_check:
+            try:
+                from .lessons.voice import eleven_check
+                print(await eleven_check(), flush=True)
+            except Exception as error:   # the check must never take the server down
+                print(f"elevenlabs check could not run: {type(error).__name__}", flush=True)
         if check:
             try:
                 await claude.check()
@@ -134,7 +149,7 @@ async def lifespan(_app):
             from .lessons import smoke
             await smoke.run_and_log(option)
 
-    task = asyncio.create_task(startup()) if check or tier_check or smoke_wanted else None
+    task = asyncio.create_task(startup()) if voice_check or check or tier_check or smoke_wanted else None
     yield
     if task and not task.done():
         task.cancel()
