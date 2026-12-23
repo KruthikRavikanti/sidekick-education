@@ -201,3 +201,107 @@ def test_a_build_whose_elevenlabs_voice_stops_partway_is_read_again_whole_by_ope
     # With no second voice, the build stops as before.
     with pytest.raises(voice.VoiceError):
         make(speaker=voice.ElevenLabsFirst(Refusing(refuse_after=3), None))
+
+
+def passage_sound(spans, length=1.5):
+    """A tone where each sentence is spoken and quiet between, as 24 kHz pcm bytes."""
+    samples = np.zeros(int(length * voice.SR), dtype=np.float32)
+    for start, end in spans:
+        at = np.arange(int(start * voice.SR), int(end * voice.SR))
+        samples[at] = 0.3 * np.sin(2 * np.pi * 220 * at / voice.SR)
+    return (samples * 32767).astype('<i2').tobytes()
+
+
+def timing(text, spans):
+    """Character timing for `text`, its sentences spread over `spans` and each space between them in the quiet."""
+    starts, ends, sentences = [], [], text.split('. ')
+    for index, sentence in enumerate(sentences):
+        part = sentence + ('.' if index < len(sentences) - 1 else '')
+        start, end = spans[index]
+        step = (end - start) / len(part)
+        starts += [start + step * k for k in range(len(part))]
+        ends += [start + step * (k + 1) for k in range(len(part))]
+        if index < len(sentences) - 1:
+            starts.append(end)
+            ends.append(spans[index + 1][0])
+    return {'characters': list(text), 'character_start_times_seconds': starts, 'character_end_times_seconds': ends}
+
+
+def test_elevenlabs_reads_a_clip_as_one_passage_and_cuts_it_into_its_sentences():
+    import base64
+    lines, spans, seen = ['One two.', 'Three four.'], [(0.1, 0.6), (0.8, 1.3)], []
+
+    def handler(request):
+        seen.append(request)
+        return httpx.Response(200, json={'audio_base64': base64.b64encode(passage_sound(spans)).decode(), 'alignment': timing(' '.join(lines), spans)})
+
+    pieces = run(eleven(handler).speak_clip(lines, 'o'))
+    assert seen[0].url.path == f"/v1/text-to-speech/{voice.ELEVEN_VOICE['o']}/with-timestamps" and seen[0].url.params['output_format'] == 'pcm_24000'
+    assert json.loads(seen[0].content) == {'text': 'One two. Three four.', 'model_id': 'eleven_multilingual_v2', 'voice_settings': voice.ELEVEN_SETTINGS}
+    # Each piece runs from just before its sentence to the middle of the quiet after it, and no further.
+    assert len(pieces) == 2
+    assert abs(len(pieces[0]) / voice.SR - (0.7 - 0.08)) < 0.01 and abs(len(pieces[1]) / voice.SR - (1.36 - 0.7)) < 0.01
+    assert all(0.1 < float(np.abs(piece).max()) <= 0.97 for piece in pieces)
+    # Timing that does not match the text: the clip is read line by line instead.
+    off = eleven(lambda request: httpx.Response(200, json={'audio_base64': base64.b64encode(passage_sound(spans)).decode(), 'alignment': timing('Other words. Here.', spans)}))
+    assert run(off.speak_clip(lines, 'o')) is None
+
+
+class PassageTone(ToneVoice):
+    """Reads a clip as one passage: one tone per sentence. Never asked for single lines."""
+    takes_context = True
+
+    def __init__(self):
+        super().__init__()
+        self.passages = []
+
+    async def speak_clip(self, lines, who):
+        self.passages.append((who, tuple(lines)))
+        return [voice._clean(await ToneVoice().speak(line, who)) for line in lines]
+
+    async def speak(self, text, who, before='', after=''):
+        raise AssertionError('a clip read as a passage is never read line by line')
+
+
+def test_a_lesson_is_recorded_clip_by_clip_as_passages_and_a_rewrite_reuses_them():
+    lesson, reader, cache = checked(), PassageTone(), {}
+    audio = run(voice.voice_lesson(lesson, reader, cache=cache))
+    assert set(audio) == set(lesson['clips']) and len(reader.passages) == len(lesson['clips']) and lesson['voiced'] is True
+    for clip in lesson['clips'].values():
+        times = [(sentence['a'], sentence['b']) for sentence in clip['s']]
+        assert all(a < b for a, b in times) and all(times[i][1] < times[i + 1][0] for i in range(len(times) - 1)) and clip['d'] > times[-1][1]
+    # The same lesson again with the same cache records nothing new.
+    run(voice.voice_lesson(checked(), reader, cache=cache))
+    assert len(reader.passages) == len(lesson['clips'])
+
+
+def test_passages_fail_over_to_openai_like_single_lines():
+    class Down:
+        takes_context, name = True, 'elevenlabs:test'
+
+        async def speak_clip(self, lines, who):
+            raise voice.VoiceError('voice_unavailable', 'elevenlabs http 401 quota_exceeded')
+
+    lesson, backup = checked(), ToneVoice()
+    speaker = voice.ElevenLabsFirst(Down(), backup)
+    audio = run(voice.voice_lesson(lesson, speaker))
+    assert set(audio) == set(lesson['clips']) and speaker.name == 'tone'
+    assert set(backup.spoken) == {(c['who'], s['t']) for c in lesson['clips'].values() for s in c['s']}
+    # After ElevenLabs has read a passage, a later refusal is raised for the build to start over with OpenAI.
+    class Once(PassageTone):
+        async def speak_clip(self, lines, who):
+            if self.passages:
+                raise voice.VoiceError('voice_unavailable', 'elevenlabs http 503')
+            return await super().speak_clip(lines, who)
+
+    later = voice.ElevenLabsFirst(Once(), ToneVoice())
+    run(later.speak_clip(['One.'], 'o'))
+    with pytest.raises(voice.VoiceError):
+        run(later.speak_clip(['Two.'], 'o'))
+
+
+def test_a_build_reads_its_lesson_as_passages():
+    from backend.tests.test_lessons import make
+    reader = PassageTone()
+    result, _ = make(speaker=voice.ElevenLabsFirst(reader, ToneVoice()))
+    assert result.outcome == 'built' and len(reader.passages) >= len(result.lesson['clips'])

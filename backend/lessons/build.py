@@ -231,6 +231,7 @@ async def build_lesson(found, adapter, voice, *, robot=run_robot, review=True, l
         off = await listen_back(lesson, {clip: mp3 for clip, mp3 in audio.items() if sign(clip) not in heard}, voice)
         if off:
             for clip, _, _ in off:   # record those lines again, not from the cache
+                voiced.pop(('passage', clips[clip]['who'], tuple(sentence['t'] for sentence in clips[clip]['s'])), None)
                 for sentence in clips[clip]['s']:
                     voiced.pop((clips[clip]['who'], sentence['t']), None)
             audio.update(await voice_lesson(lesson, voice, only={clip for clip, _, _ in off}, cache=voiced))
