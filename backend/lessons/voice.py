@@ -3,7 +3,9 @@ evened for loudness, and saved as one small MP3 per clip. Then each clip is list
 with its script, so a line that came out as different words is never played to a child.
 
 A voice is anything with `speak(text, who)` (24 kHz mono samples, or None for no sound) and `hear(mp3)`
-(the words heard, or None when it cannot listen). The app uses the provider's speech models; tests use a tone.
+(the words heard, or None when it cannot listen). A voice that sets `takes_context` is also given the sentences
+before and after the line, so the lines it reads one by one still run on naturally. The app uses ElevenLabs when its key
+is set and OpenAI's speech models otherwise; the listen-back is always OpenAI's; tests use a tone.
 """
 import asyncio
 import difflib
@@ -152,10 +154,185 @@ class OpenAIVoice:
         raise VoiceError('listener_unavailable', 'listen ' + why)
 
 
+ELEVEN_BASE = 'https://api.elevenlabs.io/v1'
+ELEVEN_MODEL = 'eleven_multilingual_v2'
+# ElevenLabs' own Infinity voices, which it keeps for good (its old default voices stop on December 31, 2026):
+# Talia, "warm soft guide", is Sidekick; Lawrence, "bright and informative", is the lime friend with the trick.
+ELEVEN_VOICE = {'o': 'OZ0L6eISlOejga3XjDFt', 'l': 'ktkP7Nsj67dw2zcplQYt'}
+# A little slower than ElevenLabs' usual pace, for a child following along.
+ELEVEN_SETTINGS = {'stability': 0.5, 'similarity_boost': 0.75, 'style': 0.0, 'use_speaker_boost': True, 'speed': 0.95}
+
+
+def _eleven_why(response):
+    """The status and ElevenLabs' own short labels for an error (its status and code, or the field a 422 names).
+    Never its message, which can quote the request."""
+    labels = []
+    try:
+        detail = response.json().get('detail')
+        if isinstance(detail, dict):
+            labels = [str(detail.get(key) or '') for key in ('status', 'code')]
+        elif isinstance(detail, list):
+            labels = ['invalid'] + [str((item.get('loc') or [''])[-1]) for item in detail[:2] if isinstance(item, dict)]
+    except Exception:
+        pass
+    labels = [re.sub(r'[^A-Za-z0-9_.-]', '', label)[:40] for label in labels]
+    return ' '.join(dict.fromkeys(part for part in [f'http {response.status_code}'] + labels if part))
+
+
+class ElevenLabsVoice:
+    """ElevenLabs reads a line (ELEVENLABS_API_KEY). It cannot listen back, so it has no `hear`.
+
+    Each line is sent with the sentences around it, which ElevenLabs uses to keep the reading flowing across lines that
+    are recorded one at a time. A request it is too busy for is tried again after a short wait. A voice or model it
+    turns down is tried again with the defaults, and the first choice that works is kept for the rest of the lesson."""
+    takes_context = True
+
+    def __init__(self, settings=None, transport=None, backoff=2.0, key=None):
+        import os
+        from .config import LessonSettings
+        self.settings = settings or LessonSettings.from_env()
+        self.key = key if key is not None else os.getenv('ELEVENLABS_API_KEY', '').strip()
+        self.model = self.settings.eleven_model or ELEVEN_MODEL
+        self.voices = {'o': self.settings.eleven_voice or ELEVEN_VOICE['o'], 'l': self.settings.eleven_voice_trick or ELEVEN_VOICE['l']}
+        self.name = f'elevenlabs:{self.model}'
+        self.transport, self.backoff = transport, backoff
+        self._limit = asyncio.Semaphore(3)   # the Starter plan's limit; a busy answer waits and tries again
+        self._speaks = {}
+
+    def _choices(self, who):
+        kept = self._speaks.get(who)
+        if kept:
+            return [kept]
+        return list(dict.fromkeys([(self.model, self.voices[who]), (ELEVEN_MODEL, self.voices[who]), (self.model, ELEVEN_VOICE[who]), (ELEVEN_MODEL, ELEVEN_VOICE[who])]))
+
+    async def _send(self, voice_id, body):
+        why = 'no answer'
+        for attempt in range(3):
+            try:
+                async with self._limit, httpx.AsyncClient(timeout=90, follow_redirects=False, transport=self.transport) as client:
+                    response = await client.post(f'{ELEVEN_BASE}/text-to-speech/{voice_id}', params={'output_format': f'pcm_{SR}'},
+                                                 headers={'xi-api-key': self.key}, json=body)
+            except httpx.HTTPError as error:
+                why = 'network ' + type(error).__name__
+            else:
+                if response.status_code != 429 and response.status_code < 500:
+                    return response, ''
+                why = _eleven_why(response)
+            await asyncio.sleep(self.backoff * (attempt + 1))
+        return None, why
+
+    async def speak(self, text, who, before='', after=''):
+        import numpy as np
+        who = 'l' if who == 'l' else 'o'
+        if not self.key:
+            raise VoiceError('voice_unavailable', 'elevenlabs no key')
+        why = ''
+        for model, voice_id in self._choices(who):
+            body = {'text': text, 'model_id': model, 'voice_settings': ELEVEN_SETTINGS}
+            if before:
+                body['previous_text'] = before
+            if after:
+                body['next_text'] = after
+            response, why = await self._send(voice_id, body)
+            if response is None:
+                break   # busy or unreachable after several tries: another voice would not help
+            if response.status_code < 400 and 2000 <= len(response.content) <= 12_000_000:
+                self._speaks.setdefault(who, (model, voice_id))
+                # The record of a lesson says which model and voices read it (the start of each voice id), in case a default was used.
+                kept = [self._speaks[key] for key in ('o', 'l') if key in self._speaks]
+                self.name = f"elevenlabs:{'+'.join(dict.fromkeys(item[0] for item in kept))}/{'+'.join(item[1][:6] for item in kept)}"[:60]
+                return np.frombuffer(response.content[:len(response.content) // 2 * 2], dtype='<i2').astype(np.float32) / 32768.0
+            why = _eleven_why(response) if response.status_code >= 400 else f'http {response.status_code} sound of {len(response.content)} bytes'
+            if response.status_code in (401, 402, 403):
+                break   # the key, its credits or its plan: another voice would not help
+        raise VoiceError('voice_unavailable', 'elevenlabs ' + why)
+
+    async def hear(self, mp3):
+        return None
+
+
+class ElevenLabsFirst:
+    """ElevenLabs reads the lesson; OpenAI listens back. If ElevenLabs cannot read the first lines of a lesson (a refused
+    key, no credits left, down or too busy), the whole lesson is read by OpenAI instead, so a lesson never mixes two
+    voices for one friend. Once ElevenLabs has read a line of this lesson, a later failure ends the lesson as before."""
+    takes_context = True
+
+    def __init__(self, first, second=None):
+        self.first, self.second = first, second
+        self.read_first, self.why = False, ''
+
+    @property
+    def name(self):
+        return self.second.name if self.why else self.first.name
+
+    async def speak(self, text, who, before='', after=''):
+        if not self.why:
+            try:
+                samples = await self.first.speak(text, who, before, after)
+            except VoiceError as error:
+                if self.read_first or self.second is None:
+                    raise
+                if not self.why:
+                    self.why = error.detail
+                    # Says why, with labels only: never a line of the lesson.
+                    print(f'lesson voice: openai for this lesson ({error.detail})', flush=True)
+            else:
+                if not self.why:
+                    self.read_first = True
+                    return samples
+                # OpenAI took over while this line was being read: it reads this line too.
+        return await self.second.speak(text, who)
+
+    async def hear(self, mp3):
+        return await self.second.hear(mp3) if self.second is not None else None
+
+
 def make_voice(settings=None):
     from .config import LessonSettings
     settings = settings or LessonSettings.from_env()
+    if settings.voice == 'elevenlabs':
+        try:
+            second = OpenAIVoice(settings)
+        except Exception:   # no VISION_API_KEY: no fallback and no listen-back
+            second = None
+        return ElevenLabsFirst(ElevenLabsVoice(settings), second)
     return OpenAIVoice(settings) if settings.voice == 'openai' else SilentVoice()
+
+
+def describe(settings=None):
+    """One log line saying which voice reads lessons. Ids and names only."""
+    from .config import LessonSettings
+    settings = settings or LessonSettings.from_env()
+    if settings.voice == 'elevenlabs':
+        model = settings.eleven_model or ELEVEN_MODEL
+        voices = f"{settings.eleven_voice or ELEVEN_VOICE['o']},{settings.eleven_voice_trick or ELEVEN_VOICE['l']}"
+        return f'lesson voice: elevenlabs model={model} voices={voices} listen={settings.stt_model or "off"} fallback=openai/{settings.tts_voice}'
+    if settings.voice == 'openai':
+        return f'lesson voice: openai model={settings.tts_model} voices={settings.tts_voice},{settings.tts_voice_trick} listen={settings.stt_model or "off"}'
+    return 'lesson voice: silent'
+
+
+async def eleven_check(transport=None):
+    """At startup, when ElevenLabs reads lessons: whether it takes the key, and the plan and credits left. Spends no
+    credits. Returns the log line."""
+    import os
+    try:
+        async with httpx.AsyncClient(timeout=20, follow_redirects=False, transport=transport) as client:
+            response = await client.get(f'{ELEVEN_BASE}/user/subscription', headers={'xi-api-key': os.getenv('ELEVENLABS_API_KEY', '').strip()})
+    except httpx.HTTPError as error:
+        return f'elevenlabs check could not run: network {type(error).__name__}'
+    if response.status_code >= 400:
+        line = f'elevenlabs check failed {_eleven_why(response)}'
+        if 'missing_permissions' in line:
+            line += ' (the key cannot read the plan; speech is tried on the first lesson)'
+        return line
+    try:
+        plan = response.json()
+        tier = re.sub(r'[^A-Za-z0-9_.-]', '', str(plan.get('tier') or ''))[:40]
+        left = int(plan.get('character_limit') or 0) - int(plan.get('character_count') or 0)
+    except Exception:
+        return 'elevenlabs check ok (plan unreadable)'
+    return f'elevenlabs check ok tier={tier} credits_left={left}'
 
 
 def _clean(samples):
@@ -199,6 +376,13 @@ async def voice_lesson(lesson, voice, only=None, cache=None):
     import numpy as np
     clips = {clip_id: clip for clip_id, clip in lesson['clips'].items() if only is None or clip_id in only}
     wanted = {(clip['who'], sentence['t']) for clip in clips.values() for sentence in clip['s']}
+    # The sentences either side of each line in its clip, the first time it comes, for a voice that reads better with them.
+    around = {}
+    for clip in clips.values():
+        lines = [sentence['t'] for sentence in clip['s']]
+        for index, text in enumerate(lines):
+            around.setdefault((clip['who'], text), (' '.join(lines[max(0, index - 2):index]), lines[index + 1] if index + 1 < len(lines) else ''))
+    context = getattr(voice, 'takes_context', False)
     spoken = {}
 
     async def record(who, text):
@@ -209,7 +393,7 @@ async def voice_lesson(lesson, voice, only=None, cache=None):
         # Reading that line again nearly always works, so it is read up to three times before the lesson gives up.
         cleaned = None
         for _ in range(SILENT_LINE_TRIES):
-            raw = await voice.speak(text, who)
+            raw = await (voice.speak(text, who, *around[(who, text)]) if context else voice.speak(text, who))
             if raw is None:
                 break   # a voice that makes no sound at all: nothing to read again
             cleaned = _clean(raw)
