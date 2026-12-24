@@ -135,6 +135,48 @@ def test_every_shipped_lesson_passes_the_checker():
         assert errors == [], name
 
 
+def test_a_lesson_for_a_child_opens_with_an_introduction_that_says_what_the_problem_asks():
+    # The shipped example has one: part 1, marked intro, the problem shown with a "?", a picture, a few sentences.
+    lesson = checks.normalise(script())
+    assert lesson['parts'][0]['intro'] is True and checks.intro_errors(lesson) == []
+
+    def problems(change):
+        source = script()
+        change(source)
+        return ' | '.join(checks.intro_errors(checks.normalise(source)))
+
+    assert 'must be the introduction' in problems(lambda s: s['parts'][0].pop('intro'))
+    assert 'must be the introduction' in problems(lambda s: s['parts'].pop(0))
+    assert 'no kid turn' in problems(lambda s: s['parts'][0]['steps'].append({'turn': s['parts'][2]['steps'][1]['turn']}))
+    assert "never shows the child's answer" in problems(lambda s: s['parts'][0]['steps'][0]['do'][0].update(show='big'))
+    assert 'slip", "show": "ask"' in problems(lambda s: s['parts'][0]['steps'][0]['do'][0].update(show='pin'))
+    assert 'picture' in problems(lambda s: s['parts'][0]['steps'][4]['say'][0]['do'].clear())
+    assert 'sentence(s)' in problems(lambda s: s['parts'][0]['steps'].__setitem__(4, {'wait': 300}))
+    assert 'only part 1' in problems(lambda s: s['parts'][2].update(intro=True))
+    # Lessons written before the introduction (the other shipped examples, the library) still pass the checker.
+    assert all(checks.validate(checks.normalise(source))[0] == [] for name, source in SHIPPED.items() if name != 'area-inside')
+
+
+def test_a_script_without_an_introduction_is_sent_back_for_one():
+    without = script()
+    intro = without['parts'].pop(0)
+    without['parts'][0]['steps'] = intro['steps'][:2] + without['parts'][0]['steps']
+    without['parts'][0]['steps'][0] = {'do': [{'op': 'slip', 'show': 'big'}]}
+    without['parts'][0]['steps'].insert(3, intro['steps'][4])
+    assert checks.validate(checks.normalise(without))[0] == []   # a fine lesson otherwise
+    result, adapter = make(adapter=FakeAdapter(scripts=[without, script()]))
+    assert result.ok and adapter.calls == ['key', 'write', 'repair:checks', 'review'] and 'must be the introduction' in adapter.told[0][0]
+    assert result.lesson['parts'][0]['intro'] is True
+
+
+def test_the_writer_and_the_player_know_the_introduction():
+    told = (Path(writer.__file__).parent / 'engine' / 'prompts' / 'writer.md').read_text()
+    assert 'The introduction (part 1)' in told and '"intro": true' in told and '"show": "ask"' in told
+    assert catalog.RECIPE[0]['intro'] is True and catalog.RECIPE[1]['name'] == 'Your page' and 'introduction, skippable' in catalog.kit_md(['shape'])
+    player = (ENGINE / 'player' / 'player.js').read_text() + (ENGINE / 'player' / 'frame.template.html').read_text()
+    assert 'id="skipintro"' in player and "a.show === 'ask'" in player and 'function skipIntro' in player
+
+
 def test_checker_stops_a_false_fact_an_unkind_word_and_a_piece_that_is_not_there():
     def errors(change):
         source = script()
@@ -555,14 +597,15 @@ def test_build_repairs_then_gives_up_and_keeps_the_reasons():
 
 def test_only_untrue_wrong_or_discouraging_stops_a_lesson():
     # Questions 1 (true), 2 (answer key) and 10 (discouraging) stop a lesson, and so does a number off the list.
-    stops = LessonReview(notes=[ReviewNote(question=q, fix=f'q{q}') for q in (1, 2, 10, 0, 11)])
-    assert stops.must_fix() == ['q1', 'q2', 'q10', 'q0', 'q11'] and stops.polish() == [] and not stops.passed()
-    tidy = LessonReview(notes=[ReviewNote(question=q, fix=f'q{q}') for q in range(3, 10)] + [ReviewNote(question=4, fix='  ')])
-    assert tidy.must_fix() == [] and tidy.polish() == [f'q{q}' for q in range(3, 10)] + ['question 4: no reason given']
+    stops = LessonReview(notes=[ReviewNote(question=q, fix=f'q{q}') for q in (1, 2, 10, 0, 13)])
+    assert stops.must_fix() == ['q1', 'q2', 'q10', 'q0', 'q13'] and stops.polish() == [] and not stops.passed()
+    # 3 to 9, and 11 (the introduction) and 12 (every step can be followed), are polish.
+    tidy = LessonReview(notes=[ReviewNote(question=q, fix=f'q{q}') for q in (3, 4, 5, 6, 7, 8, 9, 11, 12)] + [ReviewNote(question=4, fix='  ')])
+    assert tidy.must_fix() == [] and tidy.polish() == [f'q{q}' for q in (3, 4, 5, 6, 7, 8, 9, 11, 12)] + ['question 4: no reason given']
     assert LessonReview(notes=[]).passed() and LessonReview.model_validate_json('{"notes": [{"question": 9, "fix": "part 2: tiny"}]}').polish() == ['part 2: tiny']
     # The reviewer is told which questions are which, and code holds the same list.
     told = (Path(writer.__file__).parent / 'engine' / 'prompts' / 'review.md').read_text()
-    assert 'Questions 1, 2 and 10' in told and writer.MUST_FIX == {1, 2, 10}
+    assert 'Questions 1, 2 and 10' in told and writer.MUST_FIX == {1, 2, 10} and '11. ' in told and '12. ' in told and '13. ' not in told
 
 
 def test_polish_gets_one_rewrite_and_never_costs_the_child_the_lesson():

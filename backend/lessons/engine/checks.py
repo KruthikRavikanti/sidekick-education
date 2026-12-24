@@ -246,6 +246,41 @@ def validate(L):
                 if n > 10 and n not in supported: errs.append(f'spoken number {n} in "{sen["t"]}" is not backed by a fact, the problem or the board')
     return errs, warns
 
+# ---------------------------------------------------------------- the introduction
+def intro_errors(L):
+    """A lesson written for a child opens with its introduction (prompts/writer.md): part 1, marked "intro", with no
+    kid turn, the problem shown with a "?" where the answer goes, a piece that pictures it, a few sentences on what it
+    asks, and nothing of the child's answer. The player shows a skip button while it plays. Lessons written before the
+    introduction (the shipped examples, the library) are not held to this; the build is."""
+    parts = L.get('parts') or []
+    if not parts or not parts[0].get('intro'):
+        return ['part 1 must be the introduction: mark it "intro": true, and use it to show what the problem asks before anything else (see "The introduction")']
+    errs, acts, said = [], [], 0
+    for st in parts[0]['steps']:
+        if 'turn' in st:
+            errs.append('part 1 is the introduction, so it has no kid turn: move the turn to a later part')
+        elif 'do' in st:
+            acts += st['do']
+        elif 'say' in st:
+            clip = L['clips'].get(st['say']) or {'s': []}
+            said += len(clip['s'])
+            acts += [a for sen in clip['s'] for a in sen.get('do') or []]
+    if parts[0].get('kid'):
+        errs.append('part 1 is the introduction: mark it "kid": false')
+    shows = [a.get('show') for a in acts if a.get('op') == 'slip']
+    if 'ask' not in shows:
+        errs.append('part 1 must show the problem with {"op": "slip", "show": "ask"}, a "?" where the answer goes')
+    if any(show in ('big', 'fixed') for show in shows):
+        errs.append("part 1 never shows the child's answer: use slip \"ask\" there, and \"big\" (or \"fixed\") in part 2")
+    if not any(a.get('op') == 'put' for a in acts):
+        errs.append('part 1 must put up a piece that pictures what the problem is about')
+    if said < 3:
+        errs.append(f'part 1 says {said} sentence(s): the introduction needs 3 to 7 to say what the problem asks and what its numbers or words stand for')
+    for index, part in enumerate(parts[1:], 2):
+        if part.get('intro'):
+            errs.append(f'part {index} is marked "intro": only part 1 is the introduction')
+    return errs
+
 # ---------------------------------------------------------------- timing without sound
 def silent_timing(L):
     """Give every clip the timing the player needs when there is no recorded voice: about 15 characters a second,
@@ -263,4 +298,4 @@ def silent_timing(L):
 
 def pause_after(sentence):
     """The silence between two sentences of one clip, in seconds. A little shorter after an exclamation."""
-    return .5 if sentence.endswith('!') else .64
+    return .56 if sentence.endswith('!') else .72

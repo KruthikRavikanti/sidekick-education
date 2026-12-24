@@ -35,9 +35,10 @@ class LessonKey(_Strict):
 
 
 # The second reader's questions that stop a lesson: is everything it says true (1), is the answer key right (2), and
-# is anything discouraging to the child (10). Every other question is polish: worth one rewrite, never a reason to
-# drop a lesson that is true, right and kind. Code sorts the notes by question number, not the model.
+# is anything discouraging to the child (10). Every other question (3 to 9, 11 and 12) is polish: worth one rewrite,
+# never a reason to drop a lesson that is true, right and kind. Code sorts the notes by question number, not the model.
 MUST_FIX = frozenset({1, 2, 10})
+QUESTIONS = 12
 
 
 class ReviewNote(_Strict):
@@ -57,10 +58,10 @@ class LessonReview(_Strict):
 
     def must_fix(self):
         """Notes that stop the lesson. A question number that is not on the list counts here, on the safe side."""
-        return [self._line(note) for note in self.notes if note.question in MUST_FIX or not 1 <= note.question <= 10][:10]
+        return [self._line(note) for note in self.notes if note.question in MUST_FIX or not 1 <= note.question <= QUESTIONS][:10]
 
     def polish(self):
-        return [self._line(note) for note in self.notes if 1 <= note.question <= 10 and note.question not in MUST_FIX][:10]
+        return [self._line(note) for note in self.notes if 1 <= note.question <= QUESTIONS and note.question not in MUST_FIX][:10]
 
 
 def prompt(name):
