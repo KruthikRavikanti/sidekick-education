@@ -159,9 +159,9 @@ ELEVEN_MODEL = 'eleven_multilingual_v2'
 # ElevenLabs' own Infinity voices, which it keeps for good (its old default voices stop on December 31, 2026):
 # Talia, "warm soft guide", is Sidekick; Lawrence, "bright and informative", is the lime friend with the trick.
 ELEVEN_VOICE = {'o': 'OZ0L6eISlOejga3XjDFt', 'l': 'ktkP7Nsj67dw2zcplQYt'}
-# ElevenLabs' own pace (slowing it makes speech drag; the pauses between sentences are what keep a lesson unhurried)
-# and a little below its usual stability, which flattens the voice when set high.
-ELEVEN_SETTINGS = {'stability': 0.4, 'similarity_boost': 0.75, 'style': 0.0, 'use_speaker_boost': True, 'speed': 1.0}
+# A touch slower than ElevenLabs' own pace, so a lesson never feels rushed (much slower and speech drags), and a little
+# below its usual stability, which flattens the voice when set high.
+ELEVEN_SETTINGS = {'stability': 0.4, 'similarity_boost': 0.75, 'style': 0.0, 'use_speaker_boost': True, 'speed': 0.95}
 
 
 def _eleven_why(response):

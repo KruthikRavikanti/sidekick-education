@@ -3,7 +3,7 @@
  "order": 4,
  "tag": "MATH · AREA",
  "title": "Number 4, together",
- "sub": "About 2 minutes. Turn your sound on.",
+ "sub": "About 3 minutes. Turn your sound on.",
  "kid": {
   "name": "Ava"
  },
@@ -30,14 +30,15 @@
  "next": "Play Garden Plots",
  "parts": [
   {
-   "name": "Your page",
+   "name": "What it asks",
    "kid": false,
+   "intro": true,
    "steps": [
     {
      "do": [
       {
        "op": "slip",
-       "show": "big"
+       "show": "ask"
       }
      ]
     },
@@ -81,7 +82,85 @@
         }
        ]
       },
-      "Area is a word that mixes up lots of kids."
+      {
+       "t": "The five is how long it is.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "r",
+         "part": "label.w",
+         "style": "sun",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "The three is how tall it is.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "r",
+         "part": "label.w",
+         "style": "off"
+        },
+        {
+         "op": "mark",
+         "id": "r",
+         "part": "label.h",
+         "style": "sun",
+         "when": 0.3
+        }
+       ]
+      },
+      {
+       "t": "The answer is one number: how much space it covers.",
+       "do": [
+        {
+         "op": "mark",
+         "id": "r",
+         "part": "label.h",
+         "style": "off"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 500
+    }
+   ]
+  },
+  {
+   "name": "Your page",
+   "kid": false,
+   "steps": [
+    {
+     "do": [
+      {
+       "op": "slip",
+       "show": "big"
+      }
+     ]
+    },
+    {
+     "wait": 600
+    },
+    {
+     "say": [
+      {
+       "t": "Here is what you wrote.",
+       "do": []
+      },
+      {
+       "t": "Area is a word that mixes up lots of kids.",
+       "do": [
+        {
+         "op": "slip",
+         "show": "pin",
+         "when": 0.5
+        }
+       ]
+      }
      ]
     },
     {

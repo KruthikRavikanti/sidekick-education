@@ -87,6 +87,7 @@ def check(script, brief):
     try:
         lesson = checks.normalise(prepare(script, brief))
         errors, _ = checks.validate(lesson)
+        errors += checks.intro_errors(lesson)
     except Exception as error:   # a script in the wrong shape can trip the checker anywhere
         return None, [f'the script is not in the shape the instructions show ({type(error).__name__}: {str(error)[:160]})']
     return (lesson if not errors else None), [str(item)[:400] for item in errors][:20]

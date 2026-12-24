@@ -5,7 +5,7 @@ You are given the brief, the finished script, and screenshots of every kid turn 
 Ask yourself each question below. Write a note only for a question whose answer is no: its number, and one line saying where and what to change ("part 3: ...").
 
 Questions 1, 2 and 10 decide whether this lesson can reach a child at all. Be strict on them: any doubt is a note.
-Questions 3 to 9 are polish. Write a note only when the change would clearly help this child, never for a matter of taste or wording you would merely prefer.
+Questions 3 to 9, 11 and 12 are polish. Write a note only when the change would clearly help this child, never for a matter of taste or wording you would merely prefer.
 
 1. Is everything the lesson says true? Check each spoken claim, especially the trick. A trick that is only sometimes true is a no.
 2. For reading and writing lessons there is no arithmetic to re-work. Is the answer key right?
@@ -17,6 +17,8 @@ Questions 3 to 9 are polish. Write a note only when the change would clearly hel
 8. Would a child at this grade understand every word? Is any line longer than it needs to be?
 9. In the screenshots: is anything crowded, tiny, cut off or overlapping? Is it clear what to tap?
 10. Is anything here discouraging to a child who got this problem wrong on their page?
+11. Does part 1, the introduction, make clear what the problem is asking, picture it, and explain any word a child might not know, without solving it or showing the child's answer?
+12. Could a child who could not do this problem follow every step to the end, with nothing skipped or assumed, and then do a problem like it on their own?
 
 When the brief has "mode": "got_it", the child got this problem right on their page and the lesson takes it one step further. Read three questions this way:
 - 3. Does the lesson show why their answer works, rather than re-teach the skill from the start?

@@ -12,7 +12,7 @@ const GROUP = { blocks: 'ones', counters: 'items', numberline: 'ticks', bars: 'b
 function grpOf(t, inst) { if (t && t.group) return t.group; if (GROUP[inst.type]) return GROUP[inst.type]; const e = inst.pi.querySelector('[data-tap]'); return e ? e.dataset.tap.split(':')[0] : 'items'; }
 const ZONES = { left: 'zL', right: 'zR', full: 'zF' };
 const CANCEL = { cancel: true };
-const S = { L: null, base: '', avail: 0, log: [], t0: 0, beat: 0, sw: 0, started: false, playing: false, ended: false, sound: !FAST, slow: false, token: 0, sayN: 0, turn: null, resolve: null, reject: null, clip: null, last: null, prompt: null, touched: false, scale: 1, instant: false, tricks: 0, plan: [] };
+const S = { L: null, base: '', avail: 0, log: [], t0: 0, beat: 0, from: 0, asking: false, sw: 0, started: false, playing: false, ended: false, sound: !FAST, slow: false, token: 0, sayN: 0, turn: null, resolve: null, reject: null, clip: null, last: null, prompt: null, touched: false, scale: 1, instant: false, tricks: 0, plan: [] };
 window.__errors = [];
 const fail = (m) => { window.__errors.push(String(m)); if (window.console) console.error('[lesson] ' + m); };
 window.addEventListener('error', (e) => fail('script error: ' + e.message));
@@ -240,7 +240,15 @@ function act1(a) {
     inst.el.className = 'pc' + (S.instant || FAST ? '' : ' in'); inst.el.dataset.id = a.id; inst.pi.className = 'pi'; inst.el.appendChild(inst.pi);
     $(ZONES[a.at] || 'zR').appendChild(inst.el); INST[a.id] = inst; drawInst(inst, true); return;
   }
-  if (a.op === 'slip') { $('slip').className = 'slip fk ' + (a.show === 'big' ? 'big' : ''); fitSlip(); tg($('chip'), 'has', a.show === 'pin' || a.show === 'fixed'); tg($('chip'), 'fixed', a.show === 'fixed'); if (a.show === 'fixed' && S.L.source) $('chipans').textContent = S.L.source.answer; return; }
+  if (a.op === 'slip') {
+    // "ask" is the introduction: the problem with a "?" where the answer goes, also once pinned, until "big" or "fixed"
+    // shows the child's own answer.
+    if (a.show === 'ask') S.asking = true; else if (a.show === 'big' || a.show === 'fixed') S.asking = false;
+    if (S.L.source) { $('slipans').textContent = S.asking ? '?' : kidAnswer(S.L.source); if (a.show === 'fixed') $('chipans').textContent = S.L.source.answer; else if (a.show !== 'pin') $('chipans').textContent = $('slipans').textContent; }
+    const big = a.show === 'big' || a.show === 'ask';
+    $('slip').className = 'slip fk ' + (big ? 'big' : '') + (S.asking ? ' asking' : ''); tg($('scene'), 'slipbig', big); fitSlip();   // pieces already up fade back behind the problem
+    tg($('chip'), 'has', a.show === 'pin' || a.show === 'fixed'); tg($('chip'), 'fixed', a.show === 'fixed'); tg($('chip'), 'asking', S.asking); return;
+  }
   if (a.op === 'trick') {
     if (a.show === 'keep') { if (!S.instant) flySticker(); $('sticker').className = 'sticker fk kept'; S.tricks = 1; $('bookn').textContent = 1; $('booktext').textContent = S.L.trick || ''; tg($('scene'), 'dimmed', false); if (!S.instant) { flash($('book'), 'bump', 500); sfx.pop(); } }
     else { $('sticker').className = 'sticker fk ' + (a.show === false ? '' : 'show'); tg($('scene'), 'dimmed', a.show !== false); if (a.show !== false && !S.instant) sfx.slap(); }
@@ -264,10 +272,11 @@ function burst() {
 function flySticker() { const a = $('sticker').getBoundingClientRect(), b = $('book').getBoundingClientRect(), s = S.scale || 1; $('sticker').style.setProperty('--fx', Math.round(((b.left + b.width / 2) - (a.left + a.width / 2)) / s) + 'px'); $('sticker').style.setProperty('--fy', Math.round(((b.top + b.height / 2) - (a.top + a.height / 2)) / s) + 'px'); }
 function resetBoard() {
   Object.keys(INST).forEach((id) => INST[id].el.remove()); INST = {};
-  $('slip').className = 'slip fk'; $('chip').className = 'chip'; $('sticker').className = 'sticker fk'; tg($('scene'), 'dimmed', false);
+  $('slip').className = 'slip fk'; $('chip').className = 'chip'; $('sticker').className = 'sticker fk'; tg($('scene'), 'dimmed', false); tg($('scene'), 'slipbig', false);
   S.tricks = 0; $('bookn').textContent = 0; $('booktext').textContent = 'Your tricks will show up here.';
   document.querySelectorAll('.bit').forEach((n) => n.remove()); $('toast').hidden = true; cardHide();
-  if (S.L && S.L.source) { $('chipans').textContent = kidAnswer(S.L.source); }
+  S.asking = false;
+  if (S.L && S.L.source) { $('chipans').textContent = kidAnswer(S.L.source); $('slipans').textContent = kidAnswer(S.L.source); }
 }
 
 /* ---------- voice, mouth and words ---------- */
@@ -470,9 +479,13 @@ async function go(n) {
   const quiet = (p) => { p.catch(() => {}); return p; };
   const x = { say: (id) => quiet(say(id, tk)), wait: (ms) => quiet(wait(ms, tk)), ask: (t) => quiet(ask(t, tk)) };
   if (n === 0) { S.log = []; S.t0 = performance.now(); }
-  try { for (let i = n; i < S.L.parts.length; i++) { S.beat = i; S.sw = 0; await runPart(i, x); } S.ended = true; endCard(); post('finish', { result: { turns: S.log.slice(0, 40), ms: Math.round(performance.now() - S.t0), whole: n === 0 } }); }
+  if (n === 0 || n > afterIntro()) S.from = n;   // a skipped introduction still counts as watching from the start
+  try { for (let i = n; i < S.L.parts.length; i++) { S.beat = i; S.sw = 0; await runPart(i, x); } S.ended = true; endCard(); post('finish', { result: { turns: S.log.slice(0, 40), ms: Math.round(performance.now() - S.t0), whole: S.from === 0 } }); }
   catch (e) { if (e !== CANCEL) { fail('lesson stopped: ' + (e && e.message)); post('error'); throw e; } }
 }
+// The first part after the introduction (0 when the lesson has none: older lessons and the library).
+function afterIntro() { const P = (S.L && S.L.parts) || []; let i = 0; while (i < P.length && P[i].intro) i++; return i < P.length ? i : 0; }
+function skipIntro() { const n = afterIntro(); if (n && S.started && !S.ended && S.L.parts[S.beat] && S.L.parts[S.beat].intro) { post('event', { event: { kind: 'skip_intro' } }); go(n); } }
 function endCard() { const c = $('card'); c.innerHTML = ''; c.className = 'card on done'; const q = document.createElement('span'); q.className = 'q fk'; q.textContent = S.L.end || 'You did it!'; c.appendChild(q); c.appendChild(btn('ans', 'Watch again', () => go(0))); if (S.L.next) c.appendChild(btn('ans dark', S.L.next, () => { if (FRAME) post('next'); else toast('In the app, this button opens the matching game.'); })); }
 function start(n) {
   if (S.started || !S.L) return; S.started = true; $('board').classList.add('started');
@@ -497,12 +510,15 @@ $('go').addEventListener('click', () => start(0));
 $('again').addEventListener('click', () => { if (!S.started) return; if (S.clip) S.clip.restart = true; else if (S.turn && S.last) sayExtra(S.last); });
 $('cc').addEventListener('click', () => { const on = $('cc').getAttribute('aria-pressed') !== 'true'; $('cc').setAttribute('aria-pressed', on); tg($('board'), 'nocc', !on); });
 $('slow').addEventListener('click', () => { S.slow = !S.slow; $('slow').setAttribute('aria-pressed', S.slow); try { audio.playbackRate = rate(); } catch (e) {} });
+$('skipintro').addEventListener('click', skipIntro);
 $('book').addEventListener('click', () => { const open = $('bookpanel').hidden; $('bookpanel').hidden = !open; $('book').setAttribute('aria-expanded', open); });
 let uiLast = performance.now();
 function ui(now) {
   const dt = Math.min(.1, (now - uiLast) / 1000); uiLast = now;
   if (S.started && S.playing && !S.turn && !S.ended) S.sw += dt * rate();
   segs.forEach((el, i) => { const done = S.ended || i < S.beat, cur = !S.ended && i === S.beat && S.started; el.firstChild.firstChild.style.width = (done ? 100 : cur ? Math.min(96, S.sw / (S.plan[i] || 1) * 100) : 0) + '%'; tg(el, 'done', done); });
+  const intro = !!(S.started && !S.ended && S.L && S.L.parts[S.beat] && S.L.parts[S.beat].intro);
+  if ($('skipintro').hidden === intro) $('skipintro').hidden = !intro;
   const mode = !S.started ? 'play' : S.ended ? 'replay' : S.turn ? 'turn' : S.playing ? 'pause' : 'play';
   if (mode !== ppMode) { ppMode = mode; $('pp').innerHTML = ICON[mode]; $('pp').setAttribute('aria-label', LABEL[mode]); tg($('pp'), 'turn', mode === 'turn'); }
   requestAnimationFrame(ui);
