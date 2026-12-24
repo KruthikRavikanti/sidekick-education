@@ -63,7 +63,7 @@ async def run(settings=None, adapter=None, voice=None, robot=None, page='subtrac
         if keep is not None and result.lesson:
             keep['lesson'] = result.lesson
         out = {'page': page, 'status': result.outcome, 'modelCalls': result.model_calls, 'robotRuns': result.robot_runs, 'voice': result.voice, 'model': str(getattr(adapter, 'model', ''))[:60],
-               'clips': len(result.audio), 'audioKb': round(sum(len(data) for data in result.audio.values()) / 1024),
+               'clips': len(result.audio or {}), 'audioKb': round(sum(len(data) for data in (result.audio or {}).values()) / 1024),
                'spokenSeconds': round(sum(clip.get('d', 0) for clip in (result.lesson or {}).get('clips', {}).values())),
                'pieces': pieces_used(result.lesson or {})[:8],
                'tries': [{'stage': entry['stage'], 'problems': [str(problem)[:200] for problem in entry['problems'][:4]]} for entry in result.history[-4:]]}
@@ -79,7 +79,8 @@ async def run(settings=None, adapter=None, voice=None, robot=None, page='subtrac
             out['modelCalls'], out['robotRuns'] = error.result.model_calls, error.result.robot_runs
             out['tries'] = [{'stage': entry['stage'], 'problems': [str(problem)[:200] for problem in entry['problems'][:4]]} for entry in error.result.history[-4:]]
     except Exception as error:
-        out['code'], out['kind'] = 'processing_failed', type(error).__name__
+        from .jobs import where
+        out['code'], out['kind'], out['at'] = 'processing_failed', type(error).__name__, where(error)
     out['seconds'] = round(time.time() - started)
     return out
 

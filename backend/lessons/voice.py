@@ -284,13 +284,17 @@ class ElevenLabsVoice:
             print('lesson voice: elevenlabs passage timing did not line up, read line by line', flush=True)   # never the text
             return None
         spans, at = [], 0
-        for line in lines:
-            first = at + len(line) - len(line.lstrip())
-            last = at + len(line.rstrip()) - 1
-            if last < first:
-                return None
-            spans.append((float(starts[first]), float(ends[last])))
-            at += len(line) + 1
+        try:
+            for line in lines:
+                first = at + len(line) - len(line.lstrip())
+                last = at + len(line.rstrip()) - 1
+                if last < first:
+                    return None
+                spans.append((float(starts[first]), float(ends[last])))
+                at += len(line) + 1
+        except (TypeError, ValueError, IndexError):   # a time missing or not a number
+            print('lesson voice: elevenlabs passage timing did not line up, read line by line', flush=True)
+            return None
         samples = np.frombuffer(sound[:len(sound) // 2 * 2], dtype='<i2').astype(np.float32) / 32768.0
         return _pieces(samples, spans)
 
@@ -645,11 +649,32 @@ def _big_numbers(tokens):
     return [token for token in tokens if token.isdigit() and int(token) >= 10]
 
 
+def _rejoin(want, heard):
+    """A listener can write numbers that were said apart as one: "one ten" comes back as 110, "two fives" as 25.
+    Where a number heard is two or three numbers of the script side by side, and is not itself in the script, it is
+    split back into them."""
+    joined = {}
+    for i, first in enumerate(want):
+        if not first.isdigit():
+            continue
+        text = first
+        for j in range(i + 1, min(i + 3, len(want))):
+            if not want[j].isdigit():
+                break
+            text += want[j]
+            joined.setdefault(text, want[i:j + 1])
+    out = []
+    for token in heard:
+        out.extend(joined[token] if token in joined and token not in want else [token])
+    return out
+
+
 def heard_right(script_text, heard_text):
     """How closely what was heard matches the script, from 0 to 1, word by word. A number counts as the same
     however it is written. A number of ten or more in the script that was not heard makes it 0: a lesson may
     be a little off in its small words, never in its numbers."""
-    want, heard = _tokens(script_text), _tokens(heard_text)
+    want = _tokens(script_text)
+    heard = _rejoin(want, _tokens(heard_text))
     missing = list(_big_numbers(want))
     # A listener may write "one dollar and twenty-five cents" as "$1.25": the 25 is there, inside a decimal.
     inside = [part for token in heard if re.fullmatch(r'\d+\.\d+', token) for part in token.split('.')]
