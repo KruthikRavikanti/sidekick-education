@@ -22,7 +22,8 @@ BOARD = {
   "putaway": {"id": "take one piece off the board"}, "wipe": {},
   "mark": {"id": "", "part": "a part name from the piece", "style": "glow | sun | dim | ring | off"},
   "caption": {"id": "", "text": "a few words written under that piece (at most 30 characters); leave text out to take the caption away"},
-  "slip": {"show": "ask (the kid's problem, centre stage, with a ? where the answer goes: the introduction) | big (the kid's own problem with their answer, centre stage) | pin (tucked into the top bar) | fixed (shown with the right answer)"},
+  "slip": {"show": "ask (the kid's problem, centre stage, with a ? where the answer goes: the introduction; the lesson's \"find\" goes up above the board and stays) | big (the kid's own problem with their answer, centre stage) | pin (tucked into the top bar) | fixed (shown with the right answer)"},
+  "now": {"step": "the step of the lesson's \"steps\" plan being done now, from 1. The plan shows above the board: this step lights up and the ones before it get a tick"},
   "trick": {"show": "true (stick the trick on the board) | 'keep' (it flies into the trick book)"},
   "celebrate": {}}}
 
@@ -40,13 +41,13 @@ TURNS = {
 TURN_COMMON = {"hint": "what Sidekick says when the kid presses Hint", "not_yet": "what Sidekick says after a miss", "then": "board actions to run once the kid is right", "after": "what Sidekick says once the kid is right"}
 
 RECIPE = [
- {"name": "What it asks", "kid": False, "intro": True, "job": "The introduction, marked \"intro\": true. Greet the kid (by name only when the brief gives one). Show their problem with slip \"ask\". Say what it is asking, picture it with a piece, name what each number or key word stands for, explain any word a kid might not know, and say what kind of answer it wants. Do not solve it and never show the kid's answer. No kid turn: a kid may skip this part."},
+ {"name": "What it asks", "kid": False, "intro": True, "job": "The introduction, marked \"intro\": true. Greet the kid (by name only when the brief gives one). Show their problem with slip \"ask\": the lesson's \"find\" shows above the board. Say what we are finding, put up the main piece with their problem on it, name what each number or key word stands for, explain any word a kid might not know, and say what kind of answer it wants. Do not solve it and never show the kid's answer. No kid turn: a kid may skip this part."},
  {"name": "Your page", "kid": False, "job": "Show the kid's own answer next to their problem (slip \"big\"), in one or two lines, then pin it. A kid who skipped the introduction starts here, so it must make sense alone. Never say the answer was wrong."},
- {"name": "You try", "kid": True, "job": "Before any explaining, one think-first question that walks straight into the known slip. Either answer moves on; the reply differs."},
- {"name": "Watch", "kid": False, "job": "Say what you are about to find out, then show the idea on a piece, one move per sentence, in the order a kid would do it. Tie each move back to the numbers or words of their problem and say why it works. The picture carries the idea; the words name what just happened and why."},
- {"name": "Your turn", "kid": True, "job": "The kid does the key move with their own hands on the piece."},
+ {"name": "You try", "kid": True, "job": "Before any explaining, one think-first question about the key idea, on the main piece, that walks straight into the known slip. Either answer moves on; the reply differs."},
+ {"name": "Watch", "kid": False, "job": "Say the plan in one sentence, then do step 1 on the main piece (light it with {\"op\": \"now\", \"step\": 1}): say the step, show it on the piece, say why it works. Do the next step the same way if there are three or four. Stop one step before the answer: never say or show the answer here."},
+ {"name": "Your turn", "kid": True, "job": "Light the next step. The kid does it with their own hands on the same main piece, on their own problem. No new piece and never a different problem."},
  {"name": "A trick", "kid": False, "job": "The lime friend gives one short rule of thumb to keep. It goes into the trick book."},
- {"name": "Finish it", "kid": True, "job": "Back to the kid's own problem. They give the last step themselves. Celebrate, show the fixed problem, offer the game."},
+ {"name": "Finish it", "kid": True, "job": "Light the last step. Still on the same picture, the kid does it and gives the answer to their own problem. Celebrate, show the fixed problem, offer the game."},
 ]
 
 RULES = {
@@ -54,7 +55,7 @@ RULES = {
  "never_say": ["wrong", "incorrect", "fail", "failed", "behind", "gap", "grade level", "stupid", "dumb", "bad job", "easy"],
  "never_use": ["em dashes", "emoji"],
  "math": ["Every equation or comparison the lesson relies on goes in \"facts\". Code checks each one.", "Every number above ten that is spoken must appear in a fact, the kid's problem, or a piece on the board.", "Every number turn carries a proof."],
- "board": ["Show an idea on a piece before, or as, it is said. Never explain in words what the board has not shown.", "At most three pieces on the board at once.", "Two pieces in one zone share its room, so each is drawn smaller. A lesson is stopped when a piece's words come out too small to read, or when the turn card is too full: keep the words on the card short (ask at most about 30 characters) when the piece has long buttons.", "A kid should read as little as possible. Where a picture can be the answer, use one: an option, tile, card or step written \"icon:name\" shows as a picture.", "A caption under a piece is at most 30 characters, and only names what the picture just showed.", "Tie each board action to the sentence that names it, with \"when\" from 0 to 1 for how far through the sentence it fires."],
+ "board": ["Show an idea on a piece before, or as, it is said. Never explain in words what the board has not shown.", "At most three pieces on the board at once.", "Two pieces in one zone share its room, so each is drawn smaller. A lesson is stopped when a piece's words come out too small to read, or when the turn card is too full: keep the words on the card short (ask at most about 30 characters) when the piece has long buttons.", "A kid should read as little as possible. Where a picture can be the answer, use one: an option, tile, card or step written \"icon:name\" shows as a picture.", "A caption under a piece is at most 30 characters, and only names what the picture just showed.", "Tie each board action to the sentence that names it, with \"when\" from 0 to 1 for how far through the sentence it fires.", "One main piece carries the lesson: it goes up in the introduction and stays on the board to the end. At most three pieces are put up in the whole lesson.", "Mark sparingly: at most three marks that light something up (glow, sun, ring) in a part, and at most two in a sentence. The board lights one thing at a time, so a new mark turns the last one off."],
  "length": {"parts": [3, 7], "kid_turns_min": 2, "speech_seconds": [40, 190]},
 }
 VOICES = {"o": {"who": "the orange friend, who teaches", "engine_voice": "af_heart", "speed": 0.86}, "l": {"who": "the lime friend, who brings the trick", "engine_voice": "am_puck", "speed": 0.85}}

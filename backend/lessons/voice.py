@@ -161,7 +161,7 @@ ELEVEN_MODEL = 'eleven_multilingual_v2'
 ELEVEN_VOICE = {'o': 'OZ0L6eISlOejga3XjDFt', 'l': 'ktkP7Nsj67dw2zcplQYt'}
 # A touch slower than ElevenLabs' own pace, so a lesson never feels rushed (much slower and speech drags), and a little
 # below its usual stability, which flattens the voice when set high.
-ELEVEN_SETTINGS = {'stability': 0.4, 'similarity_boost': 0.75, 'style': 0.0, 'use_speaker_boost': True, 'speed': 0.95}
+ELEVEN_SETTINGS = {'stability': 0.4, 'similarity_boost': 0.75, 'style': 0.0, 'use_speaker_boost': True, 'speed': 0.92}
 
 
 def _eleven_why(response):

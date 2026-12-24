@@ -135,6 +135,10 @@ def validate(L):
             extra = set(a) - set(p['params']) - {'op', 'id', 'piece', 'at', 'when'}
             if extra: warns.append(f'{where}: {a["piece"]} does not know the setting(s) {sorted(extra)}')
             ids[a['id']] = a['piece']
+        elif op == 'now':
+            steps = L.get('steps') if isinstance(L.get('steps'), list) else []
+            if not steps: errs.append(f'{where}: "now" lights a step of the plan, but the lesson has no "steps"')
+            elif not isinstance(a.get('step'), int) or isinstance(a.get('step'), bool) or not 1 <= a['step'] <= len(steps): errs.append(f'{where}: "now" needs "step", a number from 1 to {len(steps)}')
         elif op in ('slip', 'trick', 'celebrate', 'wipe'):
             if op == 'wipe': ids.clear()
             if op == 'slip' and not L.get('source'): errs.append(f'{where}: slip is used but the lesson has no source')
@@ -170,6 +174,7 @@ def validate(L):
         if r is not True: errs.append(f'fact "{f}" is ' + ('false' if r is False else f'unreadable: {r}'))
         nums_in(f)
     nums_in(L.get('source') or {})
+    nums_in(L.get('steps') or [])
     kid_turns = 0
     if not RULES['length']['parts'][0] <= len(L['parts']) <= RULES['length']['parts'][1]: errs.append(f'{len(L["parts"])} parts; the recipe allows {RULES["length"]["parts"]}')
     for pi, part in enumerate(L['parts']):
@@ -281,6 +286,122 @@ def intro_errors(L):
             errs.append(f'part {index} is marked "intro": only part 1 is the introduction')
     return errs
 
+LIT = ('glow', 'sun', 'ring')   # marks that light something up; "dim" and "off" do not
+MAX_PUTS = 3
+STEP_CHARS, FIND_CHARS = 24, 44
+
+
+def _words_ok(text, label, errs):
+    low = text.lower()
+    if '—' in text or '–' in text: errs.append(f'{label} has a dash: "{text}"')
+    for bad in RULES['never_say']:
+        if re.search(r'\b' + re.escape(bad) + r'\b', low): errs.append(f'{label} says "{bad}": "{text}"')
+
+
+def _turn_piece(t):
+    """The piece a kid turn works on, if it works on one."""
+    if t.get('on'): return t['on']
+    into = t.get('into')
+    return into.get('id') if isinstance(into, dict) and into.get('id') else None
+
+
+def _events(L, part):
+    """A part's board actions and turns in the order they play: ('act', action, sentence key) and ('turn', turn)."""
+    out, clips = [], L.get('clips') or {}
+    def spoken(cid, key):
+        for k, sen in enumerate((clips.get(cid) or {}).get('s') or []):
+            out.append(('say', sen.get('t', ''), f'{key}.{k}'))
+            out.extend(('act', a, f'{key}.{k}') for a in sen.get('do') or [])
+    for si, st in enumerate(part.get('steps') or []):
+        if 'do' in st: out.extend(('act', a, f'do{si}') for a in st['do'] or [])
+        elif 'say' in st: spoken(st['say'], f's{si}')
+        elif 'turn' in st:
+            t = st['turn']; out.append(('turn', t, f't{si}'))
+            out.extend(('act', a, f't{si}.then') for a in t.get('then') or [])
+            reply = (t.get('reply') or {}).get(t.get('right')) if t.get('type') == 'choose' else None
+            if reply or t.get('after'): spoken(reply or t['after'], f't{si}.after')
+    return out
+
+
+def structure_errors(L):
+    """A lesson written for a child keeps to one problem, one picture and one plan (prompts/writer.md):
+    - "source.find" says what we are finding, and shows above the board from the introduction on;
+    - "steps" is the plan, 2 to 4 short steps, lit one after another with {"op": "now", "step": n}, the last one in the last part;
+    - the main piece goes up in the introduction and the Watch part teaches on it; a kid turn before the last part
+      works on a piece the child has already seen, never one put up for that turn; at most three pieces in all;
+    - the Watch part stops short of the answer: nothing before the last part says or shows it;
+    - marks are few: at most three that light something up in a part, two in a sentence.
+    The shipped examples and the library were written before this and are not held to it; the build is."""
+    parts, source, errs = L.get('parts') or [], L.get('source') or {}, []
+    got_it = bool(source.get('right'))
+    find = source.get('find')
+    if not isinstance(find, str) or not find.strip():
+        errs.append('add "find" inside "source": a short question that says what the problem wants us to find, like "How much do 8 months cost?". It shows above the board from the introduction to the end, so the child always knows what we are finding')
+    else:
+        if len(find) > FIND_CHARS: errs.append(f'"source.find" is {len(find)} characters: keep it to {FIND_CHARS} so it fits above the board')
+        if not find.rstrip().endswith('?'): errs.append('"source.find" is a question: end it with "?"')
+        _words_ok(find, '"source.find"', errs)
+    steps = L.get('steps')
+    if not isinstance(steps, list) or not 2 <= len(steps) <= 4 or not all(isinstance(x, str) and x.strip() for x in steps):
+        errs.append('add "steps": the plan for solving the problem, 2 to 4 short steps that each start with a doing word, like ["Split the bar", "Find one part", "Count them all"]. It shows above the board, and {"op": "now", "step": 1} lights step 1 as the lesson does it')
+        steps = []
+    else:
+        for x in steps:
+            if len(x) > STEP_CHARS: errs.append(f'the step "{x}" is {len(x)} characters: keep each step to {STEP_CHARS}')
+            _words_ok(x, 'a step', errs)
+    answer = str(source.get('answer') or '').strip()
+    watch_for = answer if re.fullmatch(r'\d+(\.\d+)?', answer) and not got_it and (('.' in answer) or int(answer) >= 10) and not re.search(r'(?<![\d.])' + re.escape(answer) + r'(?![\d.])', str(source.get('problem') or '')) else None
+    token = re.compile(r'(?<![\d.])' + re.escape(watch_for) + r'(?![\d.])') if watch_for else None
+    on_board, put_in, puts, lit_steps, last = {}, {}, 0, [], len(parts) - 1
+    first_turn = next((i for i, p in enumerate(parts) if any('turn' in st for st in p.get('steps') or [])), None)
+    watch = next((i for i in range(first_turn + 1, len(parts)) if not any('turn' in st for st in parts[i].get('steps') or [])), None) if first_turn is not None else None
+    yours = next((i for i in range(watch + 1, last) if any('turn' in st for st in parts[i].get('steps') or [])), None) if watch is not None else None
+    watch_uses_intro, told = False, set()
+    for pi, part in enumerate(parts):
+        name, lit, per_sentence = f'part {pi + 1} "{part.get("name", "")}"', 0, {}
+        for kind, item, key in _events(L, part):
+            if kind == 'say':
+                if token and pi < last and pi not in told and (int(watch_for) in spoken_numbers(item) if '.' not in watch_for else token.search(item)):
+                    told.add(pi); errs.append(f'{name} says the answer ({watch_for}) before the child finds it: stop one step short, and let the child find {watch_for} in the last part')
+                continue
+            if kind == 'turn':
+                piece = _turn_piece(item)
+                if piece and pi < last and (piece not in on_board or put_in.get(piece) == pi):
+                    errs.append(f'{name}: the kid\'s turn works on "{piece}", which only goes up in this part. Teach on that piece in an earlier part and keep it on the board, so the child already knows it, or use the main piece')
+                if token and pi < last and pi not in told and any(token.search(str(item.get(k, ''))) for k in ('right', 'count', 'value')):
+                    told.add(pi); errs.append(f'{name}: the child finds the answer ({watch_for}) before the last part, so the last part only repeats it. Let this turn do one step, and the last part find {watch_for}')
+                continue
+            a, op = item, item.get('op')
+            if token and pi < last and pi not in told and op not in ('slip',) and token.search(json.dumps({k: v for k, v in a.items() if k != 'when'}, ensure_ascii=False)):
+                told.add(pi); errs.append(f'{name} shows the answer ({watch_for}) on the board before the child finds it: stop one step short, and let the child find {watch_for} in the last part')
+            if op == 'put':
+                puts += 1; on_board[a.get('id')] = a.get('piece'); put_in[a.get('id')] = pi
+            elif op == 'putaway': on_board.pop(a.get('id'), None)
+            elif op == 'wipe': on_board.clear()
+            elif op == 'now' and isinstance(a.get('step'), int): lit_steps.append((pi, a['step']))
+            elif op == 'mark' and a.get('style') in LIT:
+                lit += 1; per_sentence[key] = per_sentence.get(key, 0) + 1
+            if pi == watch and a.get('id') in on_board and put_in.get(a.get('id')) == 0 and op not in ('put', 'putaway'):
+                watch_uses_intro = True
+        if lit > 3: errs.append(f'{name} lights up {lit} things with marks: keep it to 3 at most. Mark only what a sentence points at and the child might miss; most sentences need no mark')
+        if any(n > 2 for n in per_sentence.values()): errs.append(f'{name} lights up more than two things in one sentence: mark one thing, or two at most')
+    if puts > MAX_PUTS + (1 if got_it else 0):
+        errs.append(f'the lesson puts up {puts} pieces: keep it to {MAX_PUTS + (1 if got_it else 0)}. One main piece carries the whole lesson, from the introduction to the end; every new piece is a new picture the child has to work out')
+    if watch is not None and not watch_uses_intro:
+        errs.append(f'part {watch + 1} "{parts[watch].get("name", "")}" must teach on the main piece from the introduction: keep it on the board and show each step on it, instead of a new picture')
+    if steps:
+        ns = [n for _, n in lit_steps]
+        if not ns: errs.append('the plan is never lit: light each step with {"op": "now", "step": 1} (then 2, ...) as the lesson does it')
+        else:
+            if ns[0] != 1: errs.append('light step 1 first, with {"op": "now", "step": 1}, when the lesson starts on the plan')
+            if any(b < a for a, b in zip(ns, ns[1:])): errs.append('light the steps in order: the plan only goes forward')
+            missing = [n for n in range(1, len(steps) + 1) if n not in ns]
+            if missing: errs.append(f'step(s) {missing} of the plan are never lit: light every step as the lesson does it')
+            if (last, len(steps)) not in lit_steps: errs.append(f'light the last step ({{"op": "now", "step": {len(steps)}}}) in the last part, where the child does it and finds the answer')
+            if watch is not None and not any(pi == watch for pi, _ in lit_steps): errs.append(f'part {watch + 1} "{parts[watch].get("name", "")}" starts the plan: light step 1 there and show it on the main piece')
+            if yours is not None and not any(pi == yours for pi, _ in lit_steps): errs.append(f'part {yours + 1} "{parts[yours].get("name", "")}" is a step of the plan: light the step the child does there')
+    return errs
+
 # ---------------------------------------------------------------- timing without sound
 def silent_timing(L):
     """Give every clip the timing the player needs when there is no recorded voice: about 15 characters a second,
@@ -298,4 +419,4 @@ def silent_timing(L):
 
 def pause_after(sentence):
     """The silence between two sentences of one clip, in seconds. A little shorter after an exclamation."""
-    return .56 if sentence.endswith('!') else .72
+    return .62 if sentence.endswith('!') else .8
