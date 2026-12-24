@@ -305,3 +305,33 @@ def test_a_build_reads_its_lesson_as_passages():
     reader = PassageTone()
     result, _ = make(speaker=voice.ElevenLabsFirst(reader, ToneVoice()))
     assert result.outcome == 'built' and len(reader.passages) >= len(result.lesson['clips'])
+
+
+def test_a_missing_time_reads_the_clip_line_by_line_instead_of_failing():
+    import base64
+    lines, spans = ['One two.', 'Three four.'], [(0.1, 0.6), (0.8, 1.3)]
+    broken = timing(' '.join(lines), spans)
+    broken['character_start_times_seconds'][0] = None
+    answer = {'audio_base64': base64.b64encode(passage_sound(spans)).decode(), 'alignment': broken}
+    assert run(eleven(lambda request: httpx.Response(200, json=answer)).speak_clip(lines, 'o')) is None
+
+
+def test_numbers_said_apart_but_heard_as_one_still_match():
+    # Seen live on Dec 24: the listener wrote "one ten" as 110, and every subtraction lesson that trades a ten was dropped.
+    assert voice.heard_right('Now take away one ten to finish taking away nineteen.', 'Now take away 110 to finish taking away 19.') > .9
+    assert voice.heard_right('Trade one ten for ten ones, so the amount stays forty seven.', 'Trade 110 for 10 ones, so the amount stays 47.') > .9
+    assert voice.heard_right('Here are forty seven blocks again, with one ten traded for ten ones.', 'Here are 47 blocks again with 110 traded for 10 ones.') > .85
+    # A number that really was said wrong still fails, and so does a run-together number the script never had.
+    assert voice.heard_right('Take away one ten.', 'Take away 120.') == 0.0
+    assert voice.heard_right('The answer is twenty-eight.', 'The answer is 38.') == 0.0
+    # A script that really says 110 is not split.
+    assert voice.heard_right('There are one hundred ten blocks and one ten.', 'There are 110 blocks and 110.') == 0.0
+
+
+def test_a_failed_build_logs_where_it_failed_never_what_it_said():
+    from backend.lessons import jobs
+    try:
+        {}['x' * 3]
+    except KeyError as error:
+        at = jobs.where(error)
+    assert at.startswith('test_lesson_voice_elevenlabs.py:') and at.endswith(':test_a_failed_build_logs_where_it_failed_never_what_it_said') and 'xxx' not in at
