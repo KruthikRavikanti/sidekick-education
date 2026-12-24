@@ -335,3 +335,14 @@ def test_a_failed_build_logs_where_it_failed_never_what_it_said():
     except KeyError as error:
         at = jobs.where(error)
     assert at.startswith('test_lesson_voice_elevenlabs.py:') and at.endswith(':test_a_failed_build_logs_where_it_failed_never_what_it_said') and 'xxx' not in at
+
+
+def test_words_said_apart_but_written_as_one_still_match():
+    # Seen live on a made-up page: the introduction explains "take away", and the listener writes "Takeaway". The
+    # voice was right; the clip scored 0.67 and the whole lesson was dropped.
+    assert voice.heard_right('Take away means remove blocks.', 'Takeaway means remove blocks.') == 1.0
+    assert voice.heard_right('Sometimes we trade.', 'Some times we trade.') == 1.0
+    assert voice.heard_right('You cannot add the bottoms.', 'You can not add the bottoms.') == 1.0
+    # A word that really was said wrong still counts against the clip, and numbers are joined only with numbers.
+    assert voice.heard_right('Take away means remove blocks.', 'Make away means remove blocks.') < 1.0
+    assert voice.heard_right('Take ten away.', 'Take 10 away.') == 1.0

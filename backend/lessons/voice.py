@@ -650,22 +650,31 @@ def _big_numbers(tokens):
 
 
 def _rejoin(want, heard):
-    """A listener can write numbers that were said apart as one: "one ten" comes back as 110, "two fives" as 25.
-    Where a number heard is two or three numbers of the script side by side, and is not itself in the script, it is
-    split back into them."""
-    joined = {}
+    """A listener can write words or numbers that were said apart as one: "one ten" comes back as 110, "two fives" as
+    25, "take away" as "takeaway". Where a token heard is two or three tokens of the script side by side (all numbers
+    or all words), and is not itself in the script, it is split back into them. The other way round too: two words
+    heard side by side that the script writes as one ("cannot" heard as "can not") are put back together."""
+    joined, wanted = {}, set(want)
     for i, first in enumerate(want):
-        if not first.isdigit():
+        kind = str.isdigit if first.isdigit() else str.isalpha if first.isalpha() else None
+        if kind is None:
             continue
         text = first
         for j in range(i + 1, min(i + 3, len(want))):
-            if not want[j].isdigit():
+            if not kind(want[j]):
                 break
             text += want[j]
             joined.setdefault(text, want[i:j + 1])
-    out = []
+    split = []
     for token in heard:
-        out.extend(joined[token] if token in joined and token not in want else [token])
+        split.extend(joined[token] if token in joined and token not in wanted else [token])
+    out, k = [], 0
+    while k < len(split):
+        pair = split[k] + split[k + 1] if k + 1 < len(split) else ''
+        if pair.isalpha() and pair in wanted and not (split[k] in wanted and split[k + 1] in wanted):
+            out.append(pair); k += 2
+        else:
+            out.append(split[k]); k += 1
     return out
 
 
