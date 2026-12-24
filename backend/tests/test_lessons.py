@@ -169,6 +169,83 @@ def test_a_script_without_an_introduction_is_sent_back_for_one():
     assert result.lesson['parts'][0]['intro'] is True
 
 
+def test_a_lesson_keeps_to_one_problem_one_picture_and_one_plan():
+    # The shipped example does: it says what we are finding, has a three step plan lit in order, teaches every step on
+    # the grid from the introduction, and the answer (15) first comes up in the last part.
+    def problems(change=None, answer='15'):
+        source = script()
+        source['source']['answer'] = answer
+        if change: change(source)
+        return ' | '.join(checks.structure_errors(checks.normalise(source)))
+
+    assert problems() == ''
+    parts = lambda s: s['parts']
+    assert 'add "find"' in problems(lambda s: s['source'].pop('find'))
+    assert 'end it with "?"' in problems(lambda s: s['source'].update(find='How much space is inside'))
+    assert 'keep it to 44' in problems(lambda s: s['source'].update(find='How many little squares fit inside this big rectangle here?'))
+    assert 'add "steps"' in problems(lambda s: s.pop('steps'))
+    assert 'add "steps"' in problems(lambda s: s.update(steps=['Count them all']))
+    assert 'keep each step to 24' in problems(lambda s: s['steps'].__setitem__(0, 'Fill the very first row with squares'))
+    # A new picture for the kid's turn, or a Watch part that starts over on a new piece.
+    def new_piece_for_turn(s):
+        parts(s)[4]['steps'].insert(0, {'do': [{'op': 'put', 'id': 'g2', 'piece': 'grid', 'at': 'right', 'rows': 3, 'cols': 5}]})
+        parts(s)[4]['steps'][2]['turn']['on'] = 'g2'
+    assert 'only goes up in this part' in problems(new_piece_for_turn)
+    def watch_starts_over(s):
+        parts(s)[3]['steps'][0]['say'][1]['do'] = [{'op': 'now', 'step': 1}, {'op': 'putaway', 'id': 'g'}, {'op': 'put', 'id': 'g2', 'piece': 'grid', 'at': 'right', 'rows': 2, 'cols': 4}, {'op': 'shade', 'id': 'g2', 'rows': 1}]
+    assert 'must teach on the main piece' in problems(watch_starts_over)
+    def many_pieces(s):
+        parts(s)[3]['steps'].insert(0, {'do': [{'op': 'put', 'id': 'n1', 'piece': 'numberline', 'at': 'full', 'from': 0, 'to': 10}, {'op': 'putaway', 'id': 'n1'}, {'op': 'put', 'id': 'n2', 'piece': 'numberline', 'at': 'full', 'from': 0, 'to': 10}, {'op': 'putaway', 'id': 'n2'}]})
+    assert 'puts up 4 pieces' in problems(many_pieces)
+    # The Watch part stops short of the answer: not said, not on the board, not found by an earlier turn.
+    assert 'says the answer (15)' in problems(lambda s: parts(s)[3]['steps'][0]['say'].append('All fifteen squares are inside.'))
+    assert 'shows the answer (15)' in problems(lambda s: parts(s)[3]['steps'].append({'do': [{'op': 'caption', 'id': 'g', 'text': '15 squares'}]}))
+    def turn_finds_it(s):
+        parts(s)[4]['steps'][1]['turn'] = {'type': 'number', 'ask': 'How many?', 'right': 15, 'proof': '3 × 5 = 15', 'tiles': [8, 15], 'into': {'id': 'w', 'slot': 'a'}}
+    assert 'finds the answer (15)' in problems(turn_finds_it)
+    assert 'finds the answer (15)' in problems(lambda s: parts(s)[4]['steps'][1]['turn'].update(right=None, count=15) or parts(s)[4]['steps'][1]['turn'].pop('right'))   # a counter that reads "of 15"
+    assert problems(lambda s: s['source'].update(right=True)) == ''   # a child who got it right: their answer may be said
+    assert problems(answer='4') == ''   # a small answer can be any number on the way, so it is not looked for
+    # Marks are few.
+    def lit_up(s):
+        parts(s)[3]['steps'].append({'do': [{'op': 'mark', 'id': 'w', 'part': f'l0', 'style': 'glow'}]})
+        parts(s)[3]['steps'][0]['say'][2] = {'t': 'That row is five squares long.', 'do': [{'op': 'mark', 'id': 'w', 'part': 'l0', 'style': style} for style in ('glow', 'sun', 'ring')]}
+    assert 'lights up 4 things' in problems(lit_up) and 'more than two things in one sentence' in problems(lit_up)
+    # The plan is lit in order, every step, the last one in the last part.
+    assert 'never lit' in problems(lambda s: [step.get('say', [{}])[0].get('do', []).clear() if isinstance(step.get('say'), list) and isinstance(step['say'][0], dict) else None for p in parts(s)[3:] for step in p['steps']])
+    assert 'in order' in problems(lambda s: parts(s)[4]['steps'][0]['say'][0]['do'][0].update(step=1) or parts(s)[3]['steps'][0]['say'][1]['do'][0].update(step=2))
+    assert 'in the last part' in problems(lambda s: parts(s)[6]['steps'][0]['say'][0]['do'].clear() or parts(s)[4]['steps'][0]['say'][0]['do'][0].update(step=3) or parts(s)[4]['steps'][0]['say'].insert(0, {'t': 'Step two.', 'do': [{'op': 'now', 'step': 2}]}))
+
+
+def test_the_checker_knows_the_plan_action():
+    lesson = script()
+    lesson['parts'][3]['steps'][0]['say'][1]['do'][0]['step'] = 4
+    assert any('a number from 1 to 3' in error for error in checks.validate(checks.normalise(lesson))[0])
+    lesson.pop('steps')
+    assert any('has no "steps"' in error for error in checks.validate(checks.normalise(lesson))[0])
+
+
+def test_a_script_that_jumps_between_problems_is_sent_back():
+    jumpy = script()
+    jumpy['parts'][4]['steps'].insert(0, {'do': [{'op': 'putaway', 'id': 'g'}, {'op': 'put', 'id': 'g2', 'piece': 'grid', 'at': 'right', 'rows': 2, 'cols': 4}]})
+    jumpy['parts'][4]['steps'][2]['turn'].update(on='g2', count=4)
+    assert checks.validate(checks.normalise(jumpy))[0] == []   # fine as far as the old checks go
+    result, adapter = make(adapter=FakeAdapter(scripts=[jumpy, script()]))
+    assert result.ok and adapter.calls == ['key', 'write', 'repair:checks', 'review'] and any('only goes up in this part' in problem for problem in adapter.told[0])
+
+
+def test_the_writer_and_the_player_know_the_plan():
+    told = (Path(writer.__file__).parent / 'engine' / 'prompts' / 'writer.md').read_text()
+    assert 'One picture' in told and '"find"' in told and '"steps"' in told and '{"op": "now", "step": 1}' in told
+    assert 'now' in catalog.BOARD['ops'] and 'Watch' in [r['name'] for r in catalog.RECIPE]
+    engine = Path(writer.__file__).parent / 'engine' / 'player'
+    js, frame, css = (engine / 'player.js').read_text(), (engine / 'frame.template.html').read_text(), (engine / 'app.css').read_text()
+    assert "a.op === 'now'" in js and 'function drawPlan' in js and 'function clearLit' in js and 'PART_BEAT' in js
+    assert 'id="plan"' in frame and 'id="findtext"' in frame and 'id="plansteps"' in frame and '.plan .steps li.now' in css
+    assert checks.pause_after('Two months cost a lot.') == .8 and checks.pause_after('Yes!') == .62
+    assert voice.ELEVEN_SETTINGS['speed'] == 0.92
+
+
 def test_the_writer_and_the_player_know_the_introduction():
     told = (Path(writer.__file__).parent / 'engine' / 'prompts' / 'writer.md').read_text()
     assert 'The introduction (part 1)' in told and '"intro": true' in told and '"show": "ask"' in told

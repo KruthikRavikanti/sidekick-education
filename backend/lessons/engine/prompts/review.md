@@ -17,8 +17,8 @@ Questions 3 to 9, 11 and 12 are polish. Write a note only when the change would 
 8. Would a child at this grade understand every word? Is any line longer than it needs to be?
 9. In the screenshots: is anything crowded, tiny, cut off or overlapping? Is it clear what to tap?
 10. Is anything here discouraging to a child who got this problem wrong on their page?
-11. Does part 1, the introduction, make clear what the problem is asking, picture it, and explain any word a child might not know, without solving it or showing the child's answer?
-12. Could a child who could not do this problem follow every step to the end, with nothing skipped or assumed, and then do a problem like it on their own?
+11. Does part 1, the introduction, make clear what we are finding ("find") and what each number or key word stands for, picture it on the main piece, and explain any word a child might not know, without solving it or showing the child's answer?
+12. Could a child who could not do this problem follow every step of the plan to the end on the one main picture, with nothing skipped, assumed or switched to another problem, and then do a problem like it on their own?
 
 When the brief has "mode": "got_it", the child got this problem right on their page and the lesson takes it one step further. Read three questions this way:
 - 3. Does the lesson show why their answer works, rather than re-teach the skill from the start?

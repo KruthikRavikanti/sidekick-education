@@ -12,7 +12,7 @@ const GROUP = { blocks: 'ones', counters: 'items', numberline: 'ticks', bars: 'b
 function grpOf(t, inst) { if (t && t.group) return t.group; if (GROUP[inst.type]) return GROUP[inst.type]; const e = inst.pi.querySelector('[data-tap]'); return e ? e.dataset.tap.split(':')[0] : 'items'; }
 const ZONES = { left: 'zL', right: 'zR', full: 'zF' };
 const CANCEL = { cancel: true };
-const S = { L: null, base: '', avail: 0, log: [], t0: 0, beat: 0, from: 0, asking: false, sw: 0, started: false, playing: false, ended: false, sound: !FAST, slow: false, token: 0, sayN: 0, turn: null, resolve: null, reject: null, clip: null, last: null, prompt: null, touched: false, scale: 1, instant: false, tricks: 0, plan: [] };
+const S = { L: null, base: '', avail: 0, log: [], t0: 0, beat: 0, from: 0, asking: false, findOn: false, stepNow: 0, stepsDone: false, actN: 0, sw: 0, started: false, playing: false, ended: false, sound: !FAST, slow: false, token: 0, sayN: 0, turn: null, resolve: null, reject: null, clip: null, last: null, prompt: null, touched: false, scale: 1, instant: false, tricks: 0, plan: [] };
 window.__errors = [];
 const fail = (m) => { window.__errors.push(String(m)); if (window.console) console.error('[lesson] ' + m); };
 window.addEventListener('error', (e) => fail('script error: ' + e.message));
@@ -233,7 +233,8 @@ function layout() {
   // Keep the room under it in step, or the stack would slide under the friend who is talking.
   if ($('board').classList.contains('narrow')) { const h = Math.ceil($('scene').offsetHeight * (S.scale || 1)) + 'px', box = $('box'); if (box.style.height !== h) { box.style.height = h; post('resize', { height: Math.ceil(document.querySelector('.wrap').getBoundingClientRect().height) }); } }
 }
-function act1(a) {
+const LIT = { glow: 1, sun: 1, ring: 1 };   // marks that light something up; dim stays until it is turned off
+function act1(a, batch) {
   if (a.op === 'put') {
     need(PIECES[a.piece], 'there is no piece called "' + a.piece + '"'); need(a.id && !INST[a.id], 'piece id missing or used twice: ' + a.id);
     const P = PIECES[a.piece], inst = { id: a.id, type: a.piece, P, s: P.init(a), marks: {}, el: document.createElement('div'), pi: document.createElement('div') };
@@ -243,7 +244,7 @@ function act1(a) {
   if (a.op === 'slip') {
     // "ask" is the introduction: the problem with a "?" where the answer goes, also once pinned, until "big" or "fixed"
     // shows the child's own answer.
-    if (a.show === 'ask') S.asking = true; else if (a.show === 'big' || a.show === 'fixed') S.asking = false;
+    if (a.show === 'ask') { S.asking = true; S.findOn = true; drawPlan(); } else if (a.show === 'big' || a.show === 'fixed') S.asking = false;
     if (S.L.source) { $('slipans').textContent = S.asking ? '?' : kidAnswer(S.L.source); if (a.show === 'fixed') $('chipans').textContent = S.L.source.answer; else if (a.show !== 'pin') $('chipans').textContent = $('slipans').textContent; }
     const big = a.show === 'big' || a.show === 'ask';
     $('slip').className = 'slip fk ' + (big ? 'big' : '') + (S.asking ? ' asking' : ''); tg($('scene'), 'slipbig', big); fitSlip();   // pieces already up fade back behind the problem
@@ -254,16 +255,32 @@ function act1(a) {
     else { $('sticker').className = 'sticker fk ' + (a.show === false ? '' : 'show'); tg($('scene'), 'dimmed', a.show !== false); if (a.show !== false && !S.instant) sfx.slap(); }
     return;
   }
-  if (a.op === 'celebrate') { if (!S.instant && !FAST) { burst(); sfx.chime(); } return; }
+  if (a.op === 'now') { S.findOn = true; S.stepNow = +a.step || 0; drawPlan(); return; }
+  if (a.op === 'celebrate') { if ((S.L.steps || []).length && S.stepNow) { S.stepsDone = true; drawPlan(); } if (!S.instant && !FAST) { burst(); sfx.chime(); } return; }
   if (a.op === 'wipe') { Object.keys(INST).forEach((id) => { INST[id].el.remove(); }); INST = {}; return; }
   const inst = INST[a.id]; need(inst, 'there is no piece with id "' + a.id + '" on the board');
   if (a.op === 'putaway') { inst.el.remove(); delete INST[a.id]; return; }
   if (a.op === 'caption') { inst.cap = a.text ? String(a.text) : ''; let c = inst.el.querySelector(':scope > .pcap'); if (!inst.cap) { if (c) c.remove(); return; } if (!c) { c = document.createElement('div'); c.className = 'pcap fk'; inst.el.appendChild(c); } c.textContent = inst.cap; return; }
-  if (a.op === 'mark') { if (!a.style || a.style === 'off') delete inst.marks[a.part]; else inst.marks[a.part] = a.style; drawInst(inst); return; }
+  if (a.op === 'mark') {
+    // The board lights one thing at a time: a mark that lights something up turns off what an earlier sentence lit, on every piece.
+    if (LIT[a.style]) Object.values(INST).forEach((o) => { let gone = false; Object.keys(o.marks).forEach((part) => { if (LIT[o.marks[part]] && (o.lit || {})[part] !== batch) { delete o.marks[part]; gone = true; } }); if (gone && o !== inst) drawInst(o); });
+    inst.lit = inst.lit || {};
+    if (!a.style || a.style === 'off') { delete inst.marks[a.part]; delete inst.lit[a.part]; } else { inst.marks[a.part] = a.style; if (LIT[a.style]) inst.lit[a.part] = batch; else delete inst.lit[a.part]; }
+    drawInst(inst); return;
+  }
   need(inst.P.ops && inst.P.ops[a.op], 'the ' + inst.type + ' piece has no action "' + a.op + '"');
   inst.P.ops[a.op](inst.s, a); drawInst(inst);
 }
-function act(list) { (list || []).forEach((a) => { try { act1(a); } catch (e) { fail('action ' + JSON.stringify(a) + ' -> ' + e.message); } }); layout(); }
+function act(list) { const batch = ++S.actN; (list || []).forEach((a) => { try { act1(a, batch); } catch (e) { fail('action ' + JSON.stringify(a) + ' -> ' + e.message); } }); layout(); }
+// A new part starts with nothing lit up: what the last part pointed at is done.
+function clearLit() { Object.values(INST).forEach((o) => { let gone = false; Object.keys(o.marks).forEach((part) => { if (LIT[o.marks[part]]) { delete o.marks[part]; gone = true; } }); if (gone) drawInst(o); }); }
+/* The plan above the board: what we are finding (from the introduction on), then the steps, the one being done lit up. */
+function drawPlan() {
+  const L = S.L || {}, find = (L.source || {}).find || '', steps = Array.isArray(L.steps) ? L.steps : [];
+  $('findtext').textContent = find; tg($('planfind'), 'on', !!(S.findOn && find));
+  const ol = $('plansteps'), on = !!(S.stepNow && steps.length); tg(ol, 'on', on); ol.innerHTML = '';
+  steps.forEach((text, i) => { const n = i + 1, done = on && (S.stepsDone || n < S.stepNow), now = on && !done && n === S.stepNow, li = document.createElement('li'); li.className = done ? 'done' : now ? 'now' : ''; if (now) li.setAttribute('aria-current', 'step'); li.innerHTML = '<b aria-hidden="true"></b><span></span>'; if (done) li.firstChild.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>'; else li.firstChild.textContent = n; li.lastChild.textContent = text; ol.appendChild(li); });
+}
 function flash(el, cls, ms) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); setTimeout(() => el.classList.remove(cls), ms); }
 function burst() {
   const cols = ['#f79256', '#ffd45c', '#b7ce63', '#fff9f0'];
@@ -275,7 +292,7 @@ function resetBoard() {
   $('slip').className = 'slip fk'; $('chip').className = 'chip'; $('sticker').className = 'sticker fk'; tg($('scene'), 'dimmed', false); tg($('scene'), 'slipbig', false);
   S.tricks = 0; $('bookn').textContent = 0; $('booktext').textContent = 'Your tricks will show up here.';
   document.querySelectorAll('.bit').forEach((n) => n.remove()); $('toast').hidden = true; cardHide();
-  S.asking = false;
+  S.asking = false; S.findOn = false; S.stepNow = 0; S.stepsDone = false; drawPlan();
   if (S.L && S.L.source) { $('chipans').textContent = kidAnswer(S.L.source); $('slipans').textContent = kidAnswer(S.L.source); }
 }
 
@@ -456,18 +473,21 @@ async function doTurn(t, x) {
 }
 
 /* ---------- running a lesson ---------- */
-async function runPart(i, x) {
+const PART_BEAT = 650;   // a breath between parts, so a new part feels like a new step
+async function runPart(i, x, first) {
+  clearLit();
+  if (!first) await x.wait(PART_BEAT);
   for (const st of S.L.parts[i].steps) {
     if (st.do) act(st.do); else if (st.say) await x.say(st.say); else if (st.wait) await x.wait(st.wait); else if (st.turn) await doTurn(st.turn, x);
   }
 }
-function cuesOf(id) { const c = S.L.clips[id]; return c ? c.s.reduce((L, sen) => L.concat(sen.do || []), []) : []; }
+function actSaid(id) { const c = S.L.clips[id]; if (c) c.s.forEach((sen) => act(sen.do || [])); }   // one sentence at a time, the way it plays
 function instantTo(n) {
   S.instant = true; resetBoard();
-  for (let i = 0; i < n; i++) S.L.parts[i].steps.forEach((st) => {
-    if (st.do) act(st.do); else if (st.say) act(cuesOf(st.say));
-    else if (st.turn) { const t = st.turn; applyRight(t); act(t.then); const r = t.type === 'choose' && t.reply ? t.reply[t.right] : t.after; if (r) act(cuesOf(r)); }
-  });
+  for (let i = 0; i < n; i++) { clearLit(); S.L.parts[i].steps.forEach((st) => {
+    if (st.do) act(st.do); else if (st.say) actSaid(st.say);
+    else if (st.turn) { const t = st.turn; applyRight(t); act(t.then); const r = t.type === 'choose' && t.reply ? t.reply[t.right] : t.after; if (r) actSaid(r); }
+  }); }
   S.instant = false; layout();
 }
 async function go(n) {
@@ -480,7 +500,7 @@ async function go(n) {
   const x = { say: (id) => quiet(say(id, tk)), wait: (ms) => quiet(wait(ms, tk)), ask: (t) => quiet(ask(t, tk)) };
   if (n === 0) { S.log = []; S.t0 = performance.now(); }
   if (n === 0 || n > afterIntro()) S.from = n;   // a skipped introduction still counts as watching from the start
-  try { for (let i = n; i < S.L.parts.length; i++) { S.beat = i; S.sw = 0; await runPart(i, x); } S.ended = true; endCard(); post('finish', { result: { turns: S.log.slice(0, 40), ms: Math.round(performance.now() - S.t0), whole: S.from === 0 } }); }
+  try { for (let i = n; i < S.L.parts.length; i++) { S.beat = i; S.sw = 0; await runPart(i, x, i === n); } S.ended = true; endCard(); post('finish', { result: { turns: S.log.slice(0, 40), ms: Math.round(performance.now() - S.t0), whole: S.from === 0 } }); }
   catch (e) { if (e !== CANCEL) { fail('lesson stopped: ' + (e && e.message)); post('error'); throw e; } }
 }
 // The first part after the introduction (0 when the lesson has none: older lessons and the library).
@@ -518,7 +538,7 @@ function ui(now) {
   if (S.started && S.playing && !S.turn && !S.ended) S.sw += dt * rate();
   segs.forEach((el, i) => { const done = S.ended || i < S.beat, cur = !S.ended && i === S.beat && S.started; el.firstChild.firstChild.style.width = (done ? 100 : cur ? Math.min(96, S.sw / (S.plan[i] || 1) * 100) : 0) + '%'; tg(el, 'done', done); });
   const intro = !!(S.started && !S.ended && S.L && S.L.parts[S.beat] && S.L.parts[S.beat].intro);
-  if ($('skipintro').hidden === intro) $('skipintro').hidden = !intro;
+  if ($('skipintro').hidden === intro) { $('skipintro').hidden = !intro; tg($('board'), 'inintro', intro); }
   const mode = !S.started ? 'play' : S.ended ? 'replay' : S.turn ? 'turn' : S.playing ? 'pause' : 'play';
   if (mode !== ppMode) { ppMode = mode; $('pp').innerHTML = ICON[mode]; $('pp').setAttribute('aria-label', LABEL[mode]); tg($('pp'), 'turn', mode === 'turn'); }
   requestAnimationFrame(ui);
@@ -572,6 +592,7 @@ function loadLesson(L, base) {
   $('board').classList.remove('started'); $('ptitle').textContent = L.title || 'Lesson'; $('psub').textContent = L.sub || '';
   tg($('chip'), 'none', !L.source); tg(document.body, 'got', !!(L.source && L.source.right)); tg(document.body, 'from-start', !!(L.source && L.source.open)); if (L.source) { $('chiplab').textContent = L.source.label || ''; $('chipq').textContent = L.source.problem || ''; $('chipans').textContent = kidAnswer(L.source); $('sliplab').textContent = (L.source.title || '').toUpperCase(); $('slipq').textContent = L.source.problem || ''; $('slipans').textContent = kidAnswer(L.source); }
   $('sticktext').textContent = L.trick || '';
+  $('plan').hidden = !((L.source && L.source.find) || (Array.isArray(L.steps) && L.steps.length));   // its room is kept from the start, so the board never jumps
   $('segs').innerHTML = ''; segs = L.parts.map((p, i) => { const b = document.createElement('button'); b.className = 'seg' + (p.kid ? ' kid' : ''); b.innerHTML = '<span class="bar"><i></i></span><span class="lb"></span>'; b.lastChild.textContent = p.name; b.setAttribute('aria-label', 'Go to part ' + (i + 1) + ': ' + p.name); b.addEventListener('click', () => { if (!S.started) start(i); else go(i); }); $('segs').appendChild(b); return b; });
   const dur = (id) => (L.clips[id] ? L.clips[id].d : 0);
   S.plan = L.parts.map((p) => p.steps.reduce((t, st) => t + (st.say ? dur(st.say) : st.wait ? st.wait / 1000 : st.turn ? .45 + dur(st.turn.after || (st.turn.reply || {})[st.turn.right]) : 0), 0));

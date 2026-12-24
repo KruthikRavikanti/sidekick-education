@@ -207,3 +207,17 @@ svg .new,.sq{transform-box:fill-box;transform-origin:center}
 .knav{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.kcount{flex-basis:100%;margin:0;font-weight:700;color:var(--forest)}.kjump{min-height:40px;padding:0 16px;border-radius:999px;background:var(--sand);color:var(--forest);font-family:Fredoka,sans-serif;font-weight:600;font-size:16px}.kfind{min-height:40px;padding:0 16px;border-radius:999px;background:#fff;color:var(--forest);font:700 16px Nunito,sans-serif;outline:3px solid var(--sand);outline-offset:-3px;min-width:200px}.kcard[hidden],.kgroup[hidden]{display:none}
 .hsec{grid-column:1/-1;display:flex;flex-direction:column;gap:2px;margin-top:14px;color:var(--forest)}.hsec b{font-size:30px;line-height:1.1}.hsec span{font-size:17px}
 .hempty{grid-column:1/-1;margin:0;padding:28px 32px;border-radius:28px;background:var(--sand);color:var(--forest);font-weight:700;font-size:19px}
+
+/* The plan above the board: what we are finding, then the steps, the one being done lit up */
+.plan{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;min-height:44px}
+.plan .find{display:inline-flex;align-items:center;gap:8px;background:var(--sun);color:var(--forest);border-radius:999px;padding:7px 18px 7px 12px;font-size:19px;line-height:1.2;max-width:100%;visibility:hidden;opacity:0;transition:opacity .5s}
+.plan .find svg{flex:none}.plan .find.on{visibility:visible;opacity:1}
+.plan .steps{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0;visibility:hidden;opacity:0;transition:opacity .5s}.plan .steps.on{visibility:visible;opacity:1}
+.plan .steps li{display:inline-flex;align-items:center;gap:8px;border:2px solid rgba(243,236,219,.35);color:var(--sand);border-radius:999px;padding:4px 14px 4px 5px;font-weight:800;font-size:16px;line-height:1.2;transition:background .3s,color .3s,border-color .3s}
+.plan .steps li b{flex:none;width:28px;height:28px;border-radius:50%;background:rgba(243,236,219,.18);display:inline-grid;place-items:center;font-size:15px}
+.plan .steps li.now{background:var(--orange);border-color:var(--orange);color:var(--forest)}.plan .steps li.now b{background:var(--cream);color:var(--forest)}
+.plan .steps li.done{background:var(--lime);border-color:var(--lime);color:var(--forest)}.plan .steps li.done b{background:var(--forest);color:var(--lime)}
+.narrow .plan{gap:6px 8px}.narrow .plan .find{font-size:17px;padding:6px 14px 6px 10px}.narrow .plan .steps li{font-size:14px;padding:3px 11px 3px 4px}.narrow .plan .steps li b{width:24px;height:24px;font-size:13px}
+.narrow .plan .steps li:not(.now) span{display:none}.narrow .plan .steps li:not(.now){padding-right:4px}   /* on a phone only the step being done keeps its words */
+.short .plan{min-height:38px}.short .plan .find{font-size:17px;padding:5px 14px 5px 10px}
+.board.narrow.inintro .plan{padding-right:128px}   /* on a phone the skip button sits in this corner while the introduction plays */
