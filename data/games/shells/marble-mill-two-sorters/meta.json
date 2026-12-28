@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.NF.B.4-2",
+  "title": "Marble Mill: Two Sorters",
+  "emoji": "🔨",
+  "premise": "One sorter feeds the next one. Build both, pick the cup and let the marbles roll!",
+  "idea": "Two sorters stand one above the other. The first keeps 2 of 3 chutes open, and only those marbles reach the second, which keeps 4 of 5 open. Of 15 marbles 8 arrive, 8/15, so the child sees tops and bottoms multiply: 2 x 4 marbles out of 3 x 5. A cup for 10, the cross-multiplied answer, stays partly empty.",
+  "author": "Claude (shell)",
+  "shell": "marblemill"
+}

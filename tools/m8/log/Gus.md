@@ -37,3 +37,6 @@
 
 ## Bonus world, being built now by Gus (please pick something else)
 Gus | marblemill | Marble Mill | A wooden marble machine on a workshop wall. Drop sorters (2, 3, 4 or 5 fair chutes) into it, open the trapdoors, pick the cup, press Release and WATCH: every marble rolls, clicks and lands. 2/3 of 12 marbles means 3 fair chutes with 2 doors open. Two sorters in a row multiply fractions: 1/2, then 3/4 of that. The wrong cup runs over or stays half empty. | 5.NF.B.4-1 5.NF.B.4-2 (second games)
+- Done: Marble Mill (marblemill.js), 2 games: Fair Chutes (5.NF.B.4-1) and Two Sorters (5.NF.B.4-2). The runs are SVG motion, so the marbles fall at the same speed on every phone; with less motion on, the end picture shows at once.
+- Weak: the green line under the game gives the sum away while the marbles are still rolling. The kit prints it the moment a round is won.
+- Weak: 5 or more marbles rolling over a small cup lie in a neat row on the bench. They do not bounce off each other.
