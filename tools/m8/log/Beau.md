@@ -27,3 +27,12 @@ Weak or untested: with sound off it is only a picture pattern (the words boom, t
 - The hands are geared like on a real clock and turn under the finger: near the middle you hold the short hand, further out the long one.
 - A miss shows the child's own time as purple hands on the same clock, or turns the clock back half a turn.
 Weak or untested: in Half Past the read rounds are one number to turn, so 1 in 12 by luck. Day names are small on a phone (3.3 units). The week train shows five days, not seven. Not tried by a child.
+
+## Bonus world: Crank Organ (crankorgan.js), 2 games
+Beau | crankorgan | Crank Organ | A painted fairground organ that only plays while you turn the crank with your finger. One bar of paper is one whole. Put a gear on the crank (it cuts the bar into equal clicks), pull a paper note out click by click, choose how high it sings, then crank: the reader runs over the paper, pipes sing, a bear drums. A hole wheezes, a note that is too long jams. Every bar joins the song, and the last win plays the child's whole song. | 5.NF.A.1-2 3.NF.A.3-2
+- Fill the Bar (5.NF.A.1-2): 1/2 + 1/3 + ? = 1 bar, and 5/6 - 1/2. Only a gear that is a common denominator meets the end of every note (little lamps light up). Gear 5 is there for 1/2 + 1/3 = 2/5.
+- Same Time, Small Notes (3.NF.A.3-2): fill the time of one long note with small ones, 1/2 = 2/4.
+Weak or untested: the hole can also be filled by eye, because the paper is to scale. The crank is free play, it is never needed to win. The song has never been heard by a person, only the notes were checked on paper.
+
+## Opening examples
+All my worlds have their own `how` and `lesson` lines for every kind of round.

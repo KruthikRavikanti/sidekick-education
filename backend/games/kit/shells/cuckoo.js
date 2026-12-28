@@ -250,6 +250,18 @@
     }
   };
 
+  // ---- "Watch one first!": what to do and what the parts are, said while the hand plays the opening example
+  var HOWS = {
+    day: function () { return ['Drag a picture to its time of the day.', { at: 2, say: 'All three up? Then the sun can start.' }]; },
+    row: function () { return ['Drag what comes first to the first ring.', { at: 1, say: 'Then what comes next, and last.' }]; },
+    today: function () { return ['Bear rides in today’s wagon.', { at: 1, say: 'One sleep on is tomorrow. One back was yesterday.' }]; },
+    call: function (G) { return ['The short red hand is on ' + G.r.h + '.', { at: 1, say: 'Pull the chain: one chick for every cuckoo.' }]; },
+    set: function (G) { return ['Red is the hour hand. Blue is the minutes hand.', { at: 1, say: 'Hold a hand and turn it round.' }]; },
+    read: function () { return ['The clock shows a time. The sign needs a number.', { at: 1, say: 'Turn the number up or down.' }]; },
+    match: function () { return ['Read a clock. Find the sign with that time.', { at: 1, say: 'Drag it under the house.' }]; },
+    tell: function (G) { var a = reelStep('H', hOf(G.r.t), 1, 12).times; return ['Short hand: that is the hour.', { at: a, say: 'Long hand: count the minutes.' }]; }
+  };
+
   var kindOf = function (o) { return Object.keys(KIND).filter(function (n) { return o[n] != null; })[0]; }, of = function (name) { return function (G) { var v = KIND[G.r.kind][name]; return typeof v === 'function' ? v(G) : v; }; };
   S.shell.add('cuckoo', function (spec) {
     place = SKY[spec.place] ? spec.place : 'village';
@@ -257,7 +269,7 @@
       picks: ['🥨', '🧀', '🍪', '🌷', '🎈', '🍎'], pickKey: 'treats', pickLabel: 'Pick this treat for Kiki', lines: ['Pick a treat for Kiki the cuckoo!', 'Knock on her door 3 times!'], intro: 'Pick a treat for Kiki. Then knock on her door!',
       host: '🐦', hostLabel: 'Kiki the cuckoo', emoji: '🐦', done: 'The whole village is on time!', last: 'Last one. You can do it!', askSize: 4.500, cheerAt: [20, 32],
       read: function (o, name) { var k = kindOf(o), bad = function (t) { fail('cuckoo', name + ' ' + t); }; if (!k) bad('needs one of ' + Object.keys(KIND).join(', ')); var r = KIND[k].read(o, bad); r.kind = k; return r; },
-      data: of('data'), say: of('say'), ask: of('ask'), action: of('action'), win: of('win'), why: of('why'), lesson: of('lesson'), steps: function (G, slip) { return KIND[G.r.kind].steps(G, slip); },
+      data: of('data'), say: of('say'), ask: of('ask'), action: of('action'), win: of('win'), why: of('why'), lesson: of('lesson'), how: function (G) { return HOWS[G.r.kind](G); }, steps: function (G, slip) { return KIND[G.r.kind].steps(G, slip); },
       check: function (r, d) { return KIND[r.kind].check(r, d); }, trap: function (r, d) { return KIND[r.kind].trap(r, d); }, ready: function (r, d) { return KIND[r.kind].ready ? KIND[r.kind].ready(r, d) : d.moved; },
       scene: function (X) {
         var st = X.stage, V = K.view(X, 0, 26, 100, 98, 3, true), E = { go: false, out: 0, call: false, knock: 0 }, H;

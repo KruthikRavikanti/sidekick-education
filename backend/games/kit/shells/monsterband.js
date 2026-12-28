@@ -192,6 +192,14 @@
     }
   };
 
+  // ---- "Watch one first!": what to do and what the parts are, said while the hand plays the opening example
+  var HOWS = {
+    loop: function (G) { var r = G.r; return ['Pull the rope. How far does one piece go?', { at: r.u, say: 'Here ' + nameOf(r.q[0]) + ' starts again. So the rope stops!' }]; },
+    keep: function (G) { return ['The band stopped. Who plays next?', { at: 1, say: 'Tap a monster to send it to the next place.' }]; },
+    make: function (G) { return ['Send in a short piece.', { at: G.r.all.length, say: 'Then send in the very same piece again.' }]; },
+    far: function (G) { var r = G.r; return ['Fold the road until every row is one loop.', { at: 5 - r.u, say: 'Who stands above the light? Send that one!' }]; }
+  };
+
   var kindOf = function (o) { return Object.keys(KIND).filter(function (n) { return o[n] != null; })[0]; }, of = function (name) { return function (G) { var v = KIND[G.r.kind][name]; return typeof v === 'function' ? v(G) : v; }; };
   S.shell.add('monsterband', function (spec) {
     sky = SKY[spec.sky] ? spec.sky : 'evening';
@@ -199,7 +207,7 @@
       picks: ['🎸', '🎹', '🎷', '🎤', '🪇', '🎻'], pickKey: 'signs', pickLabel: 'Put this on the band sign', lines: ['Pick a picture for the band sign!', 'Wake up Boom! Tap him 3 times!'], intro: 'Pick a picture for the sign. Then tap Boom!',
       host: '👾', hostLabel: 'The band leader', emoji: '🥁', done: 'The whole street is dancing!', last: 'Last song. You can do it!', askSize: 4.500, cheerAt: [50, 52],
       read: function (o, name) { var k = kindOf(o), bad = function (t) { fail('monsterband', name + ' ' + t); }; if (!k) bad('needs one of ' + Object.keys(KIND).join(', ')); var r = KIND[k].read(o, bad); r.kind = k; return r; },
-      data: of('data'), say: of('say'), ask: of('ask'), action: of('action'), win: of('win'), why: of('why'), lesson: of('lesson'), steps: function (G, slip) { return KIND[G.r.kind].steps(G, slip); },
+      data: of('data'), say: of('say'), ask: of('ask'), action: of('action'), win: of('win'), why: of('why'), lesson: of('lesson'), how: function (G) { return HOWS[G.r.kind](G); }, steps: function (G, slip) { return KIND[G.r.kind].steps(G, slip); },
       check: function (r, d) { return KIND[r.kind].check(r, d); }, trap: function (r, d) { return KIND[r.kind].trap(r, d); }, ready: function (r, d) { return KIND[r.kind].ready(r, d); },
       scene: function (X) {
         dance = false; var st = X.stage, V = K.view(X, 0, 26, 100, 98, 3, true), E = { go: false, tick: 0, dance: false, bad: '' }, H; hush();

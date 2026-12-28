@@ -480,6 +480,20 @@
     photos: function (G) { var r = G.r, s = r.set, plus = r.ph.some(function (f) { return f.op === '+'; }), minus = r.ph.some(function (f) { return f.op === '-'; }); return [s[2] + ' has the crown. It is ' + s[0] + ' and ' + s[1] + ' together.'].concat(plus ? ['Plus: the two parts come first, the crown is last.'] : [], minus ? ['Minus: the crown goes first. Then a part leaves.'] : []); }
   };
 
+  // ---- "Watch one first!": what to do and what the parts are, said while the hand plays the opening example
+  var HOWS = {
+    share: function (G) { var r = G.r, p = freshWay(r.n, waysOf(G)); return ['Flick a ball left and Bo gets it.', { at: p[0], say: 'Flick right and Flo gets it.' }, { at: r.n, say: 'Basket empty? Show time!' }]; },
+    hat: function (G) { return ['Bo shows ' + G.r.show + '. The others hide under the hat.', { at: 1, say: 'Tap the hat: one sticker for each hidden ball.' }]; },
+    sign: function (G) { var n = G.r.n, a = Math.ceil(n / 2); return ['The red number is for Bo.', { at: a, say: 'The green number is for Flo.' }, { at: n, say: 'The seals do what the sign says!' }]; },
+    watch: function (G) { var r = G.r, a = Math.max(1, r.a), b = Math.max(1, r.b); return ['Red tells what Bo has.', { at: a, say: 'Green tells what Flo has.' }, { at: a + b, say: 'The first number is all of them.' }]; },
+    draw: function (G) { return ['Tap the red side for each of Bo’s balls.', { at: G.r.a, say: 'Tap the green side for each of Flo’s.' }]; },
+    pups: function (G) { var r = G.r; return [r.a + ' and ' + r.b + ' balls are in the hat.', { at: 1, say: 'Swipe up. One pup for every ball!' }]; },
+    hop: function (G) { return [G.r.duo ? 'Bo and Flo both hop down.' : 'Bo will hop down ' + G.r.b + '. Slide his pillow there.', { at: 1, say: 'Then he lands soft!' }]; },
+    twirl: function (G) { return ['Bo’s baton hangs on top. Flo builds a twin.', { at: 1, say: 'Add red balls until hers is just as long.' }, { at: G.r.a, say: 'Then hers turns round, onto his!' }]; },
+    flag: function () { return ['Tap the baton. It turns round.', { at: 1, say: 'Slide the flag to where it ends now.' }]; },
+    photos: function () { return ['Drag one seal onto another. They swap!', { at: 1, say: 'The crown is the whole. Is the photo true?' }]; }
+  };
+
   var kindOf = function (o) { return Object.keys(KIND).filter(function (k) { return o[k] != null; })[0]; }, of = function (name) { return function (G) { var v = KIND[G.r.kind][name]; return typeof v === 'function' ? v(G) : v; }; };
   S.shell.add('boandflo', function (spec) {
     sky = SKY[spec.sky] ? spec.sky : 'day';
@@ -487,7 +501,7 @@
       picks: ['🎩', '👑', '🧢', '🎓', '🎀', '🌻'], pickKey: 'hats', pickLabel: 'Give this hat to the gull', lines: ['Pick a hat for Gulliver the gull!', 'Warm up! Tap Bo 3 times!'], intro: 'Pick a hat for the gull. Then tap Bo!',
       host: '🦭', hostLabel: 'Bo the seal', emoji: '🦭', done: 'What a show! Everybody claps!', last: 'Last trick. You can do it!', askSize: 4.500, cheerAt: [50, 62],
       read: function (o, name) { var k = kindOf(o), bad = function (t) { fail('boandflo', name + ' ' + t); }; if (!k) bad('needs one of ' + Object.keys(KIND).join(', ')); var r = KIND[k].read(o, bad); r.kind = k; return r; },
-      data: of('data'), say: of('say'), ask: of('ask'), action: of('action'), win: of('win'), why: of('why'), steps: function (G, slip) { return KIND[G.r.kind].steps(G, slip); }, lesson: function (G) { return LESSONS[G.r.kind](G); },
+      data: of('data'), say: of('say'), ask: of('ask'), action: of('action'), win: of('win'), why: of('why'), steps: function (G, slip) { return KIND[G.r.kind].steps(G, slip); }, lesson: function (G) { return LESSONS[G.r.kind](G); }, how: function (G) { return HOWS[G.r.kind](G); },
       check: function (r, d) { return KIND[r.kind].check(r, d); }, trap: function (r, d) { return KIND[r.kind].trap(r, d); }, ready: function (r, d) { return KIND[r.kind].ready ? KIND[r.kind].ready(r, d) : d.moved; },
       scene: function (X) {
         var st = X.stage, V = K.view(X, 0, 26, 100, 98, 3, true), E = { V: V, go: false, bo: 'happy', flo: 'happy', gull: '', hop: '', i: 0, up: 0, tick: 0 }, H;
