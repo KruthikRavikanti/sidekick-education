@@ -1,283 +1,214 @@
-/* Sidekick game shell: bank. It sits on core.js and the kit's public API. See KIT.md, "Game shells". */
+/* Sidekick game shell: bank. Piggy Bank, the toy shop that takes exact prices only. It sits on core.js, look.js, pieces.js. See KIT.md, "Game shells".
+   Ka-Ching is an old cash register, and she eats money: exactly the price, not a penny more. The child's money stands on the table in stacks of
+   chunky coins, and every coin says what it is worth. Grab a stack low and more coins come along; carry them to her mouth. When the small coins
+   run out, drag the hammer onto a bigger one: BONK, one dime is ten pennies, one dollar is ten dimes. It is the same money in more pieces.
+     have: 52, price: 37                  5 dimes and 2 pennies: one dime has to be cracked.        the slip: 32, paid with what is there
+     have: 502, price: 237                no dimes to crack? Then a dollar first, and one of its dimes.
+     wallet: [4, 12]                      start with odd coins: [dimes, pennies] or [dollars, dimes, pennies]
+     left: true                           once she has eaten the exact price, the piggy bank asks what is left on the table. The child rolls the number.
+   A kind of coin that a round does not need stays away, so there is never more on the table than the job. Every toy that is paid for joins the party.
+   Round keys: have (cents in the piggy bank), price (cents; some coin must need breaking), wallet, left (true: also ask what is left; default false),
+               teach, ask, why, win, say, hint or hints, tag.
+   Game keys:  title, emoji, premise, outro, hint or hints, tag, money ('cents' or 'dollars': how amounts are written; a round with a dollar or more is
+               always written in dollars), play (false: no warm-up), toys [['🪀', 'yo-yo'], ...], banks (six emoji: the animal of the piggy bank), rounds (3 to 6). */
 (function () {
   'use strict';
   var S = (typeof window !== 'undefined' ? window : globalThis).Sidekick; if (!S || !S.shell) return;
-  var K = S.shell.kit, fail = K.fail, str = K.str, tile = K.tile, mix = K.mix, sound = K.sound, INK = '#054a29';
+  var K = S.shell.kit, D = K.D, P = K.P, fx = K.fx, fail = K.fail, sound = K.sound, INK = '#4a1c04', RED = '#ee5a43', CAP = 20;
+  var DEN = [{ L: 'D', v: 100, one: 'dollar', many: 'dollars', tag: '$1' }, { L: 'T', v: 10, one: 'dime', many: 'dimes', tag: '10¢' }, { L: 'O', v: 1, one: 'penny', many: 'pennies', tag: '1¢' }];
+  var FUN = { '🪀': 'Up, down, up, down. Dizzy!', '🧸': 'Hug! Oh, that is a tight one!', '🚗': 'Beep beep! Mind the piggy bank!', '🪁': 'Up, up! Oh no, stuck in the little flags!', '⚽': 'Boing! Right on the nose!', '🎨': 'Who painted the piggy bank?', '🦖': 'Rawr! He only wants to dance!', '🚀': 'Three, two, one ... hello, moon!' };
+  var ASK2 = 'Yum! Paid. How much money do you have left?', whole = function (v) { return typeof v === 'number' && v % 1 === 0; }, split = function (n, k) { var out = [], i; for (i = 0; i < k; i++) { out.unshift(n % 10); n = Math.floor(n / 10); } return out; };
 
-  /* ------------------------------------------------------------------ bank
-     The toy shop. The child has a piggy bank of dollars, dimes and pennies, and the shop takes the exact price
-     only. Tapping a pile in the piggy bank pays with one coin; tapping a pile on the counter takes one back.
-     When there are not enough of a small coin, the exchange window breaks a bigger one: one dime becomes ten
-     pennies, one dollar becomes ten dimes. Ten small ones can always be joined back, so nothing is ever stuck.
-     The toys for every round sit on the shelf; a toy that is paid for leaves the shelf.
+  /* ------------------------------------------------ the painted things */
+  var TH = 3.750, SKIN = { D: ['#d6f2c4', '#8ccf7e', '#4d9a55', '#2d6b3b'], T: ['#ffffff', '#cbd5e3', '#8f9db3', '#5f6d84'], O: ['#ffd9b5', '#e08a4c', '#a9541f', '#7a3a12'] }, WIDE = { D: 19, T: 14.500, O: 15 };
+  // one chunky coin seen from the side, its lower edge at y. Every one says its worth, so nobody counts a dime as 1
+  var slab = function (L, x, y, s, k) { var c = SKIN[L], w = WIDE[L] * s * (k || 1), h = TH * s, r = L === 'D' ? 0.5 : 1.200, i, o = D.rect(x - w / 2, y - h, w, h, c[2], r * s) + D.rect(x - w / 2, y - h, w, h * 0.740, c[1], r * s) + D.rect(x - w * 0.420, y - h * 0.900, w * 0.840, h * 0.160, c[0], 0.2, 'opacity=".9"'); if (s > 0.8) { if (L === 'T') for (i = 0; i < 4; i++) o += D.line(x - w / 2 + 0.900 + i * 0.900, y - h + 0.600, x - w / 2 + 0.900 + i * 0.900, y - 0.900, c[2], 0.250) + D.line(x + w / 2 - 0.900 - i * 0.900, y - h + 0.600, x + w / 2 - 0.900 - i * 0.900, y - 0.900, c[2], 0.250); if (L === 'D') o += D.rect(x - 4.200, y - h, 8.400, h, '#fff6d8'); o += K.txt(x, y - h * 0.230, DEN['DTO'.indexOf(L)].tag, 2.900 * s, c[3]); } return o; };
+  // the face of the top coin, with two eyes that look about
+  var lid = function (L, x, y, s, eyes, mood, k) { var c = SKIN[L], w = WIDE[L] * s / 2, h = w * 0.300; w *= k || 1; var o = D.oval(x, y, w, h, c[2]) + D.oval(x, y - 0.300 * s, w, h * 0.970, c[1]) + D.oval(x, y - 0.300 * s, w * 0.800, h * 0.670, c[0], 'opacity=".75"'); if (eyes) o += D.circ(x - 1.700, y - 1.700, 1.250, '#ffffff', 'stroke="' + c[3] + '" stroke-width=".25"') + D.circ(x + 1.700, y - 1.700, 1.250, '#ffffff', 'stroke="' + c[3] + '" stroke-width=".25"') + D.circ(x - 1.500, y - (mood === 'up' ? 2.200 : 1.500), 0.600, '#2a1b12') + D.circ(x + 1.900, y - (mood === 'up' ? 2.200 : 1.500), 0.600, '#2a1b12'); return o; };
+  var tower = function (L, x, y, n, s, eyes, mood, k) { var i, o = ''; for (i = 0; i < n; i++) o += slab(L, x, y - i * TH * s, s, k); return n ? o + lid(L, x, y - n * TH * s, s, eyes, mood, k) : ''; };
+  var hammerArt = function (x, y, a, more) { var g = P.grad(['#ffe08a', '#f2a93b', '#c77a17'], 'flat'), h = P.grad(['#ff8f7a', RED, '#a92f24']); return '<g transform="translate(' + x.toFixed(2) + ' ' + y.toFixed(2) + ') rotate(' + a.toFixed(1) + ')"><g ' + (more || '') + '>' + g.def + h.def + D.rect(-1.500, -2, 3, 22, g.url, 1.400) + D.rect(-9.500, -8, 19, 10, h.url, 2.600) + D.rect(-10.500, -8.600, 3.600, 11.200, '#ffd23f', 1.200) + D.rect(6.900, -8.600, 3.600, 11.200, '#ffd23f', 1.200) + D.rect(-6, -7, 12, 1.600, '#ffffff', 0.800, 'opacity=".45"') + '</g></g>'; };
+  // Ka-Ching. 0, 0 is the middle of her body, 62 wide. o: mood (idle chew happy hungry full shut), look [dx, dy], text, inside (what is on her tongue)
+  var king = function (x, y, s, o) {
+    o = o || {}; var g = P.grad(o.mood === 'full' ? ['#e8c65a', '#b98f3a', '#7d6a2c'] : ['#ff8a6b', RED, '#b8382c']), c = P.grad(['#fffaf0', '#f3d9b0']), l = o.look || [0, 0], m = o.mood || 'idle', h = g.def + c.def, i, j, fat = m === 'full' ? 5 : 0;
+    h += D.oval(0, 23.500, 33, 2, 'rgba(60,20,10,.3)') + D.line(30, 6, 35, -5, '#7d8aa3', 2) + D.circ(35.500, -6, 2.800, '#ffd23f', 'stroke="#c77a17" stroke-width=".5"');
+    h += D.path('M-21 -17l3 -8h36l3 8z', g.url) + D.path('M' + (-31 - fat) + ' 4q0 -21 ' + (10 + fat) + ' -21h42q' + (10 + fat) + ' 0 ' + (10 + fat) + ' 21v17q0 2 -2 2h' + (-58 - fat * 2) + 'q-2 0 -2 -2z', g.url, 'stroke="#8f2a20" stroke-width=".6"') + D.path('M-26 -11q2 -4 7 -4h30', 'none', 'stroke="#ffffff" stroke-width="1.200" opacity=".5"');
+    for (i = 0; i < 3; i++) for (j = 0; j < 2; j++) h += D.circ(-27.500 + j * 3.600, -9.500 + i * 3.600, 1.350, c.url, 'stroke="#c77a17" stroke-width=".25"') + D.circ(24 + j * 3.600, -9.500 + i * 3.600, 1.350, c.url, 'stroke="#c77a17" stroke-width=".25"');
+    h += D.rect(-19, -13.500, 38, 9, '#3a2030', 2, 'stroke="#ffd23f" stroke-width=".9"') + K.txt(0, -6.600, o.text == null ? '' : o.text, 6.600, o.hot ? '#ffd23f' : '#9ff0c2');
+    // the eyes sit on top and follow the money
+    [-10.500, 10.500].forEach(function (ex, k) { var r = 6.600; h += D.circ(ex, -20.500, r + 1, '#b8382c') + D.circ(ex, -20.500, r, '#ffffff'); h += m === 'happy' ? D.path('M' + (ex - 3.500) + ' -19.500q3.500 -4.500 7 0', 'none', 'stroke="#2a1b12" stroke-width="1.300"') : D.circ(ex + l[0] * 2.800, -20.500 + l[1] * 2.800, m === 'full' ? 1.700 : 3, '#2a1b12') + D.circ(ex + l[0] * 2.800 - 0.900, -21.500 + l[1] * 2.800, 0.900, '#ffffff'); if (m === 'hungry') h += D.path('M' + (ex - r) + ' -23.500q' + r + ' ' + (k ? -5 : 2) + ' ' + r * 2 + ' ' + (k ? 3 : -4) + 'v-5h' + -r * 2 + 'z', '#d64a37'); });
+    if (m === 'shut' || m === 'happy') h += D.path('M-26 1q26 ' + (m === 'happy' ? 5 : 3) + ' 52 0 1 ' + (m === 'happy' ? 17 : 5) + ' -26 ' + (m === 'happy' ? 17 : 5) + 't-26 ' + (m === 'happy' ? -17 : -5) + 'z', '#5a1524') + (m === 'happy' ? D.path('M-15 14q15 -7 30 0 -6 4 -15 4t-15 -4z', '#ff7d92') : '') + D.path('M-7 2.700h6.600v4.600q-3.300 1.600 -6.600 0zM.4 2.700h6.600v4.600q-3.300 1.600 -6.600 0z', '#ffffff');
+    else h += D.rect(-27.500, -1, 55, 19.500, '#5a1524', 4) + D.rect(-27.500, -1, 55, 4, '#3d0c18', 3) + D.path('M-24 18.500q2 -6 24 -6t24 6z', '#ff7d92') + D.path('M-6.800 -1h6.400v4.600q-3.200 1.500 -6.400 0zM.4 -1h6.400v4.600q-3.200 1.500 -6.400 0z', '#ffffff') + (o.inside || '') + D.rect(-30, 17, 60, 5.600, c.url, 2.200, 'stroke="#c77a17" stroke-width=".5"') + (m === 'hungry' ? D.path('M-6 17.500q6 -2 12 0l-1 7.500q-5 4 -10 0z', '#ff7d92', 'stroke="#d8506a" stroke-width=".5"') + D.line(0, 18.500, 0, 24, '#d8506a', 0.500) : '');
+    return P.at(x, y, s, '<g ' + (o.more || '') + '>' + h + '</g>');
+  };
+  var POT = { '🐷': '#ff9fb5', '🐸': '#86cf6f', '🐻': '#b98153', '🦊': '#f59245', '🐼': '#dfe5ee', '🐱': '#ffc24b' };
+  var bankArt = function (x, y, s, e, o) { o = o || {}; var c = o.paint ? '#58b9e8' : POT[e] || '#ff9fb5', g = P.grad([P.light(c, 0.450), c, P.dark(c, 0.150)], 'ball'); return P.at(x, y, s, '<g ' + (o.more || '') + '>' + g.def + D.rect(-7.500, -3.500, 4, 4, P.dark(c, 0.200), 1.500) + D.rect(3.500, -3.500, 4, 4, P.dark(c, 0.200), 1.500) + D.path('M-9.500 -9q-4 0 -3.500 -3t3 -1', 'none', 'stroke="' + P.dark(c, 0.150) + '" stroke-width="1.200"') + D.oval(0, -9, 11, 8.400, g.url) + D.oval(3.500, -14.500, 3.400, 0.800, '#5a2a1a') + D.pic(e, 0, -10.500, 13.500) + (o.paint ? D.circ(-6, -5, 1.600, '#ffd23f') + D.circ(7.500, -7, 1.900, '#ff7d92') + D.circ(6, -3.500, 1.200, '#7cc96b') : '') + '</g>'); };
 
-     The line next to the piggy bank always says what to do next ("Step 1: pay the exact price. Tap your dimes",
-     "You are out of pennies. Tap Break"), and while teaching a hand points at the one thing to tap.
-     Teaching fades. `teach: 2` (the default for round 1): every pile says what it is worth and the register
-     counts along ("still 7 cents to pay"). `teach: 1` (round 2): the register shows only what is on the counter.
-     After that the register is blank until a miss, and the round gets a second part: once the price is paid, the
-     child sets how much is left in the piggy bank on a row of digit dials (the coins still there are the answer,
-     to be counted). There is no list to pick from, so it cannot be guessed.
-     The counter holds 9 of each coin at most, so an exact price can only be paid one way.
-     Tapping the toy turns the shelf to other toys and tapping the piggy bank swaps it for another animal. Those are
-     the child's own choices. A run of first-try buys gets a cheer.
+  K.look('bank', { world: 'none|none|0||chip|2', host: '🪙', fx: 'coin',
+    face: function (m) { return D.circ(50, 50, 47, '#8fdcd0') + D.circ(50, 50, 47, 'none', 'stroke="#ffd23f" stroke-width="3"') + king(48, 57, 1.180, { mood: m === 'yay' ? 'happy' : m === 'oh' ? 'hungry' : 'idle', text: '$' }); },
+    art: function (p) { // a bright toy shop: striped paper, a shelf of toys, bunting, and a big wooden table
+      var T = p.T, o = p.top, y = o + 71, g = P.grad(['#7fd6cb', '#b9ebdf', '#e8f7e4']), w = P.grad(['#f3c183', '#dd9f59', '#b9763a']), s = g.def + w.def + D.rect(0, 0, 100, T, g.url), i;
+      for (i = 0; i < 10; i++) s += D.rect(i * 10, 0, 5, y, '#ffffff', 0, 'opacity=".2"'); s += P.bunting(-2, o - 11, 104, 13) + D.rect(0, o + 5, 100, 1.800, '#c98a4b') + D.rect(0, o + 6.800, 100, 0.800, 'rgba(80,40,10,.25)'); ['🎈', '🪆', '🎲', '🦆', '🎺'].forEach(function (e, k) { s += p.pic(e, 9 + k * 11, o + 0.600, 8.500); });
+      s += D.rect(1.500, o + 26, 30, 44, '#ffffff', 3, 'opacity=".35"') + D.oval(50, o + 71, 60, 3, 'rgba(90,50,20,.18)');
+      s += D.rect(0, y, 100, T - y, w.url) + D.rect(0, y, 100, 1.500, '#ffe0ac') + D.rect(0, y + 1.500, 100, 0.600, 'rgba(90,45,15,.35)'); for (i = 0; i < 10; i++) s += D.path('M' + (i * 11 - 6) + ' ' + (y + 6 + (i * 23) % 46) + 'q9 -1.300 21 0', 'none', 'stroke="#8a5426" stroke-width=".35" opacity=".35"'); return s;
+    } });
 
-     Round keys: have (cents in the piggy bank), price (cents; some coin must need breaking),
-                 wallet [dollars, dimes, pennies] or [dimes, pennies] to start with odd coins,
-                 left (true or false: also ask how much is left. Default: true once teaching has faded),
-                 teach, ask, why, win, say, hint or hints, tag.
-     Game keys:  title, emoji, premise, outro, hint or hints, tag, money ('cents' or 'dollars': how amounts are
-                 written; a round with a dollar or more is always written in dollars), rounds (3 to 6).
-                 To re-theme: toys [['🪀', 'yo-yo'], ...], banks ['🐷', '🐸', ...].
-     The last round is the solo buy and may be { alt: [...] }. */
-  function bank(spec) {
-    var rounds = Array.isArray(spec.rounds) ? spec.rounds : [];
-    if (rounds.length < 3 || rounds.length > 6) fail('bank', 'needs 3 to 6 rounds, got ' + rounds.length);
-    var total = rounds.length, tally = [], shift = 0, pet = 0, CAP = 20, TRAY = 9;
+  /* ------------------------------------------------ reading a round, and the way through it */
+  var read = function (o, name) {
+    var have = o.have, price = o.price; if (!whole(have) || !whole(price) || price < 1 || have <= price || have > 999) fail('bank', name + ' needs `have` and `price` in cents, with have bigger than price, up to 999');
+    var cols = have >= 100 ? 3 : 2, den = DEN.slice(3 - cols), wallet = Array.isArray(o.wallet) ? o.wallet.slice() : split(have, cols), need = split(price, cols), worth = function (l) { return l.reduce(function (s, n, i) { return s + n * den[i].v; }, 0); }, i;
+    if (wallet.length !== cols || !wallet.every(function (n) { return whole(n) && n >= 0 && n <= CAP; }) || worth(wallet) !== have) fail('bank', name + ' has a `wallet` that does not add up to `have`');
+    var slip = need.map(function (d, k) { return Math.min(d, wallet[k]); }); if (worth(slip) === price) fail('bank', name + ' can be paid without breaking a coin: pick a price that needs more small coins than the piggy bank has');   // the known slip: pay with what is there and never break a coin
+    if (worth(slip) === 0) for (i = cols - 1; i >= 0; i--) if (wallet[i] > 0) { slip[i] = 1; break; }
+    return { have: have, price: price, cols: cols, den: den, wallet: wallet, need: need, slip: slip, trap: worth(slip), worth: worth, left: have - price, ask: !!o.left, off: DEN.length - cols };
+  };
+  var breaks = function (r) { var w = r.wallet.slice(), out = [], i, brk = function (q) { if (w[q] === 0) brk(q - 1); w[q] -= 1; w[q + 1] += 10; out.push(q); }; for (i = r.cols - 1; i >= 0; i--) while (w[i] < r.need[i]) brk(i - 1); return out; };
+  // a kind that is not there and not needed stays off the table
+  var shown = function (r, i) { return r.wallet[i] + r.need[i] > 0; };
+  // where the stacks stand: ten in one, the rest beside it. [{ i, L, x, n }]
+  var BASE = 115.500, lay = function (r, w) {
+    var l = [], i, k, sum = 0, x, gap, q, big = r.wallet.filter(function (v, j) { return shown(r, j) || w[j]; }).length < 3 ? 1.250 : 1; for (i = 0; i < r.cols; i++) if (shown(r, i) || w[i]) for (k = 0; k < Math.max(1, Math.ceil(w[i] / 10)); k++) l.push({ i: i, L: r.den[i].L, n: Math.max(0, Math.min(10, w[i] - k * 10)), first: !k, k: big, w: WIDE[r.den[i].L] * big });
+    sum = l.reduce(function (a, b) { return a + b.w; }, 0); q = Math.min(1, 78 / sum); gap = Math.min(7, (79 - sum * q) / l.length); x = 40.500 - (sum * q + gap * (l.length - 1)) / 2; l.forEach(function (a) { a.x = x + a.w * q / 2; x += a.w * q + gap; }); return l;
+  };
+  var at = function (r, w, i) { return lay(r, w).filter(function (a) { return a.i === i && a.first; })[0]; };
+  var REEL = [48, 66.500, 85], reelX = function (r, k) { return r.cols === 3 ? REEL[k] : [56, 76][k]; }, roll = function (L, v) { return v + 1 <= 10 - v ? { tap: 'up' + L, times: v + 1 } : { tap: 'dn' + L, times: 10 - v }; };
+  var KX = 61, KY = 50.500, inside = function (x, y) { return x > 27 && x < 99 && y > 24 && y < 77; };
+
+  S.shell.add('bank', function (spec) {
     var TOYS = K.themed(spec.toys, [['🪀', 'yo-yo'], ['🧸', 'teddy bear'], ['🚗', 'toy car'], ['🪁', 'kite'], ['⚽', 'ball'], ['🎨', 'paint set'], ['🦖', 'dinosaur'], ['🚀', 'rocket']], function (v) { return Array.isArray(v) && v.length === 2 && v[0] && v[1]; });
-    var BANKS = K.themed(spec.banks, ['🐷', '🐸', '🐻', '🦊', '🐼']);
-    var DEN = [{ L: 'D', v: 100, one: 'dollar', many: 'dollars', tag: '$1' }, { L: 'T', v: 10, one: 'dime', many: 'dimes', tag: '10¢' }, { L: 'O', v: 1, one: 'penny', many: 'pennies', tag: '1¢' }];
-    var whole = function (v) { return typeof v === 'number' && v % 1 === 0; };
-    var split = function (n, P) { var out = [], i; for (i = 0; i < P; i++) { out.unshift(n % 10); n = Math.floor(n / 10); } return out; };
-
-    function read(o, name) {
-      var have = o.have, price = o.price;
-      if (!whole(have) || !whole(price) || price < 1 || have <= price || have > 999) fail('bank', name + ' needs `have` and `price` in cents, with have bigger than price, up to 999');
-      var cols = have >= 100 ? 3 : 2, den = DEN.slice(3 - cols), wallet = Array.isArray(o.wallet) ? o.wallet.slice() : split(have, cols), need = split(price, cols);
-      var worth = function (list) { return list.reduce(function (s, n, i) { return s + n * den[i].v; }, 0); };
-      if (wallet.length !== cols || !wallet.every(function (n) { return whole(n) && n >= 0 && n <= CAP; }) || worth(wallet) !== have) fail('bank', name + ' has a `wallet` that does not add up to `have`');
-      // the known slip: pay with what is already there and never break a coin
-      var slip = need.map(function (d, i) { return Math.min(d, wallet[i]); }), i;
-      if (worth(slip) === price) fail('bank', name + ' can be paid without breaking a coin: pick a price that needs more small coins than the piggy bank has');
-      if (worth(slip) === 0) for (i = cols - 1; i >= 0; i--) if (wallet[i] > 0) { slip[i] = 1; break; }
-      // what is left, and the slip on that part: the smaller digit taken from the larger in each place
-      var left = have - price, hd = split(have, cols), flip = +hd.map(function (d, k) { return Math.abs(d - need[k]); }).join('');
-      return { have: have, price: price, cols: cols, den: den, wallet: wallet, need: need, slip: slip, trap: worth(slip), worth: worth, left: left, flip: flip };
-    }
-    function plan(r) {
-      var w = r.wallet.slice(), steps = [], i;
-      var brk = function (q) { if (w[q] === 0) brk(q - 1); w[q] -= 1; w[q + 1] += 10; steps.push({ tap: 'break' + r.den[q].L }); };
-      for (i = r.cols - 1; i >= 0; i--) while (w[i] < r.need[i]) brk(i - 1);
-      r.need.forEach(function (d, k) { if (d > 0) steps.push({ tap: 'pay' + r.den[k].L, times: d }); });
-      return steps;
-    }
-    function build(o, index, solo, name, example) {
-      var r = read(o, name), cols = r.cols, den = r.den, onDone = null, onMissed = null;
-      var teach = solo ? 0 : (o.teach == null ? (index === 0 ? 2 : index === 1 ? 1 : 0) : +o.teach);
-      var hints = solo ? [] : (Array.isArray(o.hints) ? o.hints : o.hint ? [o.hint] : Array.isArray(spec.hints) ? spec.hints : spec.hint ? [spec.hint] : []);
-      if (!solo && !hints.length) fail('bank', name + ' is a guided round with no hint');
-      var tag = str(o.tag || spec.tag || 'known_slip');
-      var askLeft = o.left != null ? !!o.left : teach === 0, H = askLeft ? 129.6 : 114;
-      if (askLeft && r.flip === r.left) fail('bank', name + ' asks what is left, but taking the smaller digit from the larger gives the right answer here: pick other numbers');
-      // turns of the "left" dials from 000 to an amount. A dial wraps, so the short way round is used.
-      var dialTo = function (amount) { return split(amount, cols).map(function (d, k) { return d === 0 ? null : d <= 5 ? { tap: 'upL' + den[k].L, times: d } : { tap: 'downL' + den[k].L, times: 10 - d }; }).filter(Boolean); };
-      var dollars = spec.money === 'dollars' || r.have >= 100;
-      var fmt = function (c) { return dollars ? '$' + (c / 100).toFixed(2) : c + '¢'; };
-      var toyOf = function (k) { return TOYS[(k + shift) % TOYS.length]; };
-      var askFor = function () { return str(o.ask || ('The ' + toyOf(index)[1] + ' costs ' + fmt(r.price) + '. You have ' + fmt(r.have) + '. Put the exact price on the counter.' + (askLeft ? ' Then set how much you will have left.' : ''))); };
-      var again = false;
-      // what the hand says while it plays: `easy` is the example that opens the game (what to do), else the lesson (why it works)
-      var talk = function (easy) {
-        var out = [], s = cols - 1, nb = 0, np = 0, sum = 0, was = -1, inPig, first = true; while (r.wallet[s] >= r.need[s]) s -= 1;
-        plan(r).forEach(function (st) {
-          var L = st.tap.slice(-1), q = den.map(function (d) { return d.L; }).indexOf(L), say;
-          if (/^break/.test(st.tap)) {
-            say = easy ? (nb ? 'Now break one of those too.' : 'Too few ' + den[q + 1].many + '? Tap Break: 1 ' + den[q].one + ' turns into 10.') : nb ? (q > was ? 'Ten ' + den[q].many + ' now. Break one of them into ' + den[q + 1].many + '.' : 'Now the ' + den[q + 1].many + ' run short. Break a ' + den[q].one + ' too.')
-              : r.need[s] + ' ' + den[s].many + ' to pay, ' + (r.wallet[s] ? 'but only ' + r.wallet[s] + ' here' : 'but none here') + (q === s - 1 ? '. Break a ' + den[q].one + '!' : ', and no ' + den[s - 1].many + '. Break a ' + den[q].one + '!');
-            nb += 1; was = q; out.push(Object.assign({ say: say }, st)); return;
-          }
-          sum += st.times * den[q].v; say = st.times + ' ' + (st.times === 1 ? den[q].one : den[q].many); if (np === 0 && !easy) out.push({ wait: 200, say: 'It is still ' + fmt(r.have) + ', only in more pieces.' });
-          out.push(Object.assign({ say: easy ? (np ? 'Then the next pile, until it is ' + fmt(r.price) + '.' : 'Tap a pile. Each tap puts one on the counter.') : (np ? 'And ' + say + '. That makes ' : 'Now pay ' + say + ': ') + fmt(sum) + '.' }, st)); np += 1;
-        });
-        if (askLeft) {
-          inPig = plan(r).reduce(function (w, st) { var q = den.map(function (d) { return d.L; }).indexOf(st.tap.slice(-1)); if (/^break/.test(st.tap)) { w[q] -= 1; w[q + 1] += 10; } else w[q] -= st.times; return w; }, r.wallet.slice());
-          split(r.left, cols).forEach(function (v, k) { if (!v) return; out.push(Object.assign(first ? { say: 'Paid! In the piggy bank: ' + inPig.map(function (n, j) { return n ? n + ' ' + (n === 1 ? den[j].one : den[j].many) : ''; }).filter(Boolean).join(', ') + '.' } : {}, { tap: 'upL' + den[k].L, times: v })); first = false; });
-        }
-        return out.concat([{ wait: 200, say: askLeft ? 'Set the dials to what is left: ' + fmt(r.left) + '.' : easy ? 'The exact price! Tap Pay!' : 'Exactly ' + fmt(r.price) + '. The shop is happy!' }]);
-      };
-      return {
-        id: 'buy' + (index + 1), phase: solo ? 'solo' : 'guided', action: 'Pay!', scene: 'paper', height: H,
-        say: o.say || (solo ? 'Last toy, all by yourself. Pay the exact price' + (askLeft ? ', then set how much is left.' : '.')
-          : teach === 2 ? 'Pay the exact price for the toy. Follow the steps next to your piggy bank: it tells you what to tap.'
-          : teach === 1 ? 'The shop takes the exact price only. Break a coin when you run out of smaller ones.'
-          : askLeft ? 'The register is blank now. Pay the exact price. Then count the coins still in your piggy bank and set the dials to how much is left.'
-          : 'The register is blank now. Count what you put on the counter before you pay.'),
-        hints: hints.slice(0, 3),
-        win: solo ? '' : str(o.win || 'Sold! ' + fmt(r.price) + ' exactly, and ' + fmt(r.have - r.price) + ' is still in the piggy bank.'),
-        talk: talk, asksLeft: askLeft, askNow: function () { return 'The ' + toyOf(index)[1] + ' costs ' + fmt(r.price) + '. You have ' + fmt(r.have) + '. Pay exactly' + (askLeft ? ', then say what is left.' : '!'); }, comeBack: function () { again = this.back = true; },   // after a lesson: no opening step again, and the help stays on
-        setup: function (stage, sk) {
-          var w = r.wallet.slice(), p = split(0, cols), leftD = askLeft ? split(0, cols) : null, won = false, wave = 0, showTotal = teach >= 1 || again, missed = again, askText = askFor(), k;
-          stage.block({ x: 0, y: 0, w: 100, h: H, color: 'linear-gradient(#e8f6f3 0%, #e8f6f3 ' + (7524 / H).toFixed(1) + '%, #d9b98a ' + (7524 / H).toFixed(1) + '%)', round: 0, z: 1 });
-          // the shelf: one toy for every round. The one being bought stands out; a toy that is paid for is gone.
-          stage.block({ x: 3, y: 15.6, w: 64, h: 1.6, color: '#b98a54', round: 0.8, z: 2 });
-          var shelf = [], toyX = function (i) { return 9.5 + i * (total > 5 ? 10 : 11.6); };
-          for (k = 0; k < total; k++) (function (i) {
-            var here = i === index;
-            shelf.push(stage.sprite({ id: here ? 'toy' : 'shelf' + i, emoji: i < index ? (tally[i] ? '⭐' : '🪙') : toyOf(i)[0], size: here ? 10 : i < index ? 4.6 : 6, x: toyX(i), y: here ? 9.6 : i < index ? 12.6 : 12, z: here ? 6 : 4, float: here, label: here ? 'The toy to buy. Tap to see other toys.' : i < index ? 'A toy you bought' : 'A toy for later',
-              tap: here ? function (s) { if (won) return; shift = (shift + 1) % TOYS.length; shelf.forEach(function (t, q) { if (q >= index) t.set({ emoji: toyOf(q)[0] }); }); s.pop(); askText = askFor(); wave += 1; draw(); sound('pop'); } : undefined }));
-            if (!here) shelf[i].el.style.pointerEvents = 'none'; if (i > index) shelf[i].el.style.opacity = '.55';
-          })(k);
-          var price = stage.sprite({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#ff8a5c;border:.4cqw solid ' + K.EDGE + ';border-radius:2.4cqw 2.4cqw 2.4cqw .6cqw;box-shadow:0 .8cqw 0 ' + K.EDGE + ';transform:rotate(-3deg);font:700 5.6cqw/1 Fredoka,sans-serif;color:#fff"><span style="font:600 2.4cqw/1.3 Fredoka,sans-serif">PRICE</span>' + fmt(r.price) + '</div>', w: 25, h: 11.4, x: 83, y: 10.4, z: 5, label: 'The price: ' + fmt(r.price) });
-          price.el.style.pointerEvents = 'none';
-          stage.block({ x: 3, y: 19, w: 94, h: 16.4, color: 'rgba(255,255,255,.96)', border: 'border', round: 3.6, z: 4 });
-          var pig = stage.sprite({ id: 'pig', emoji: BANKS[pet], size: 9.6, x: 11, y: 27.2, z: 6, float: true, label: 'Your piggy bank. Tap for another animal.', tap: function (sp) { if (won) return; pet = (pet + 1) % BANKS.length; sp.set({ emoji: BANKS[pet] }).pop(); sound('pop'); } });
-          var mood = stage.sprite({ emoji: '💭', size: 4.2, x: 17.6, y: 21.8, z: 7 }), feel = function (e) { mood.set({ emoji: e }).pop(); };
-          var ask = stage.label({ id: 'ask', text: askText, x: 58, y: 27.2, w: 72, size: 3.4, z: 5 });
-          var told = -1, tell = function (text, ms) { var mine = (wave += 1); told = mine; ask.set(text); sk.after(ms || 3400, function () { if (mine !== wave || won) return; ask.set(nowText()); }); };
-          // what to do right now. It is what the line next to the piggy bank says and where the hand points.
-          var next = function () {
-            var i, q, on = r.worth(p);
-            if (on === r.price) return askLeft && leftVal() === 0 ? { left: true } : { pay: true };
-            for (i = cols - 1; i >= 0; i--) if (p[i] > r.need[i]) return { back: i };
-            for (i = cols - 1; i >= 0; i--) if (p[i] < r.need[i]) break;
-            if (w[i] > 0) return { coin: i };
-            for (q = i - 1; q >= 0; q--) if (w[q] > 0) break;
-            return { brk: q, out: i };
-          };
-          var nowText = function () {
-            var n = next();
-            if (teach < 1 || example) return askText;
-            if (n.pay) return 'That is the exact price. Tap Pay!';
-            if (n.left) return 'Step 2: the price is on the counter. Count the coins still in your piggy bank and set how much is left.';
-            if (n.back != null) return 'Too many ' + den[n.back].many + ' on the counter. Tap them to take one back.';
-            if (n.coin != null) return 'Step 1: pay ' + fmt(r.price) + ' exactly. Tap your ' + den[n.coin].many + ' to pay with one.';
-            return 'You are out of ' + den[n.out].many + ' and still need some. Tap Break: one ' + den[n.brk].one + ' becomes ten ' + den[n.brk + 1].many + '.';
-          };
-
-          // coins and bills
-          var CX = cols === 3 ? [18, 50, 82] : [27, 73], PW = cols === 3 ? 29 : 40, WY = 52.2, WH = 24.6, CY = 90.4, CH = 19;
-          var coin = function (d, s) {
-            if (d.v === 100) return '<span style="width:' + (s * 1.7).toFixed(2) + 'cqw;height:' + s + 'cqw;box-sizing:border-box;border-radius:.8cqw;border:.35cqw solid #2f7d3b;background:linear-gradient(#c9efc2,#9bd88f);display:grid;place-items:center;font:700 ' + (s * 0.56).toFixed(2) + 'cqw/1 Fredoka,sans-serif;color:#1d5a2a">$1</span>';
-            var pen = d.v === 1;
-            return '<span style="width:' + s + 'cqw;height:' + s + 'cqw;box-sizing:border-box;border-radius:50%;border:.35cqw solid ' + (pen ? '#8a4b1c' : '#6b7680') + ';background:radial-gradient(circle at 35% 30%,' + (pen ? '#f3bd8a,#c97a3d' : '#ffffff,#b3bcc5') + ');display:grid;place-items:center;font:700 ' + (s * (pen ? 0.44 : 0.38)).toFixed(2) + 'cqw/1 Fredoka,sans-serif;color:' + (pen ? '#5b2d0c' : '#2f3a44') + '">' + (pen ? '1' : '10') + '</span>';
-          };
-          var pileHtml = function (i, n, mine) {
-            var d = den[i], bill = d.v === 100, s = bill ? (n <= 3 ? 5.4 : 4.4) : n <= 5 ? (cols === 3 ? 5 : 6.2) : n <= 10 ? (cols === 3 ? 4.6 : 5.2) : n <= 15 ? (cols === 3 ? 4.1 : 4.3) : 3.7, out = '', q;
-            for (q = 0; q < n; q++) out += coin(d, s);
-            var count = n + ' ' + (n === 1 ? d.one : d.many) + (teach === 2 ? ' = ' + fmt(n * d.v) : '');
-            return '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;cursor:pointer;background:' + (mine ? 'rgba(255,255,255,.95)' : '#f7e3c4') + ';border:.45cqw ' + (mine ? 'solid #d9d2bd' : 'dashed #b98a54') + ';border-radius:3cqw;padding:.6cqw .4cqw;overflow:hidden">'
-              + (mine ? '<div style="font:600 2.7cqw/1.25 Fredoka,sans-serif;color:#6b6252">' + d.many.charAt(0).toUpperCase() + d.many.slice(1) + (teach >= 1 ? ' · ' + d.tag + ' each' : '') + '</div>' : '')
-              + '<div style="flex:1;display:grid;grid-template-columns:repeat(' + (bill ? 3 : 5) + ',auto);gap:.4cqw;align-content:center;justify-content:center">' + out + '</div>'
-              + (showTotal ? '<div style="font:700 ' + (cols === 3 && teach === 2 ? 2.4 : 2.9) + 'cqw/1.2 Fredoka,sans-serif;white-space:nowrap;color:' + INK + ';background:' + (mine ? '#eef6ff' : '#fff') + ';border-radius:99px;padding:0 1.4cqw">' + count + '</div>' : '') + '</div>';
-          };
-          stage.label({ text: 'Your piggy bank', x: 50, y: 37.9, size: 2.9, z: 5 });
-          var move = function (i, d) {   // d = 1: pay with one coin. d = -1: take one back.
-            if (won) return;
-            if (d > 0 && w[i] < 1) { mine[i].shake(); sound('no'); tell(solo ? 'That pile is empty.' : 'There are no ' + den[i].many + ' left in the piggy bank.' + (i > 0 && w[i - 1] > 0 ? ' Break a ' + den[i - 1].one + ' to get ten more.' : '')); return; }
-            if (d < 0 && p[i] < 1) { paid[i].shake(); return; }
-            if (d > 0 && p[i] >= TRAY) { paid[i].shake(); sound('no'); tell(i > 0 ? 'The counter holds ' + TRAY + ' ' + den[i].many + ' at most. Ten ' + den[i].many + ' are worth one ' + den[i - 1].one + ': pay with that.' : 'The counter holds ' + TRAY + ' ' + den[i].many + ' at most.'); return; }
-            w[i] -= d; p[i] += d; wave += 1; draw(); (d > 0 ? paid : mine)[i].pop(); sound('tick'); feel(r.worth(p) === r.price ? '😍' : '👀');
-          };
-          var mine = CX.map(function (x, i) { return stage.sprite({ id: 'pay' + den[i].L, html: '', w: PW, h: WH, x: x, y: WY, z: 6, label: 'Your ' + den[i].many + '. Tap to pay with one.', tap: function () { move(i, 1); } }); });
-          var paid = CX.map(function (x, i) { return stage.sprite({ id: 'back' + den[i].L, html: '', w: PW, h: CH, x: x, y: CY, z: 6, label: 'The ' + den[i].many + ' on the counter. Tap to take one back.', tap: function () { move(i, -1); } }); });
-          stage.label({ text: 'The counter', x: 50, y: CY - CH / 2 - 2.2, size: 2.9, z: 5 });
-          // the exchange window: one bigger coin for ten of the next size down, or ten back for one
-          var keys = [];
-          var swap = function (q, way) {   // q: the bigger pile. way 'break': one of q becomes ten of q + 1. 'join': ten of q + 1 become one of q.
-            if (won) return;
-            if (way === 'break') {
-              if (w[q] < 1) { mine[q].shake(); sound('no'); tell(q > 0 && w[q - 1] > 0 && !solo ? 'There are no ' + den[q].many + ' to break. Break a ' + den[q - 1].one + ' first: it becomes ten ' + den[q].many + '.' : 'There is no ' + den[q].one + ' in the piggy bank to break.'); return; }
-              if (w[q + 1] + 10 > CAP) { mine[q + 1].shake(); sound('no'); tell('That is a lot of ' + den[q + 1].many + ' already. Join ten of them first.'); return; }
-              w[q] -= 1; w[q + 1] += 10;
-            } else {
-              if (w[q + 1] < 10) { mine[q + 1].shake(); sound('no'); tell(solo ? 'There are not ten here to join.' : 'One ' + den[q].one + ' is worth ten ' + den[q + 1].many + '. There are only ' + w[q + 1] + ' in the piggy bank.'); return; }
-              w[q + 1] -= 10; w[q] += 1;
-            }
-            var from = way === 'break' ? q : q + 1, to = way === 'break' ? q + 1 : q;
-            var fl = stage.sprite({ html: '<div style="display:grid;place-items:center;width:100%;height:100%">' + coin(den[to], 5) + '</div>', w: 9, h: 6, x: CX[from], y: WY, z: 30 }); fl.moveTo(CX[to], WY); sk.after(420, function () { fl.remove(); });
-            wave += 1; draw(); mine[to].pop(); sound('chop'); stage.burst(CX[to], WY, ['✨']);
-          };
-          var EY = 70.6;
-          for (k = 0; k < cols - 1; k++) (function (q) {
-            var mid = (CX[q] + CX[q + 1]) / 2, bw = cols === 3 ? 14.6 : 21;
-            keys.push({ q: q, way: 'break', w: bw, text: cols === 3 ? 'Break' : 'Break 1 → 10', sp: stage.sprite({ id: 'break' + den[q].L, html: '', w: bw, h: 10.8, x: mid - bw / 2 - 0.5, y: EY, z: 9, label: 'Break one ' + den[q].one + ' into ten ' + den[q + 1].many, tap: function () { swap(q, 'break'); } }) });
-            keys.push({ q: q, way: 'join', w: bw, text: cols === 3 ? 'Join' : 'Join 10 → 1', sp: stage.sprite({ id: 'join' + den[q + 1].L, html: '', w: bw, h: 10.8, x: mid + bw / 2 + 0.5, y: EY, z: 9, label: 'Join ten ' + den[q + 1].many + ' into one ' + den[q].one, tap: function () { swap(q, 'join'); } }) });
-          })(k);
-          var till = stage.sprite({ id: 'till', html: '', w: 94, h: 10, x: 50, y: 106, z: 5, label: 'The register', data: { w: w.slice(), p: p.slice(), pick: 0 } }); till.el.style.pointerEvents = 'none';
-          // the second part of a later round: how much is left in the piggy bank, set on one dial for each digit
-          var leftVal = function () { return leftD ? +leftD.join('') : 0; }, LX = cols === 3 ? [18.5, 50, 81.5] : [32, 68], dials = [];
-          if (askLeft) stage.label({ text: 'Left in your piggy bank', x: 50, y: 113.6, size: 2.7, z: 6 });
-          if (askLeft) LX.forEach(function (x, k) {
-            var turn = function (d) { if (won) return; leftD[k] = (leftD[k] + d + 10) % 10; wave += 1; draw(); dials[k].pop(); sound('tick'); };
-            stage.sprite({ id: 'downL' + den[k].L, html: tile('▼', false, 3.8), w: 10.4, h: 10.6, x: x - 10.6, y: 121.8, z: 9, label: 'Turn the ' + den[k].many + ' digit down', tap: function () { turn(-1); } });
-            stage.sprite({ id: 'upL' + den[k].L, html: tile('▲', true, 3.8), w: 10.4, h: 10.6, x: x + 10.6, y: 121.8, z: 9, label: 'Turn the ' + den[k].many + ' digit up', tap: function () { turn(1); } });
-            var box = stage.sprite({ html: '', w: 10, h: 10.6, x: x, y: 121.8, z: 5, label: 'What is left: the ' + den[k].many + ' digit' }); box.el.style.pointerEvents = 'none'; dials.push(box);
-          });
-          var hand = stage.sprite({ emoji: '👆', size: 8.4, x: 50, y: 60, z: 25, float: true }); hand.el.style.pointerEvents = 'none'; hand.hide();
-          var draw = function () {
-            var on = r.worth(p), left = r.price - on;
-            mine.forEach(function (sp, i) { sp.set({ html: pileHtml(i, w[i], true), w: PW, h: WH }); });
-            paid.forEach(function (sp, i) { sp.set({ html: pileHtml(i, p[i], false), w: PW, h: CH }); });
-            keys.forEach(function (q) { var live = !won && (q.way === 'break' ? w[q.q] >= 1 && w[q.q + 1] + 10 <= CAP : w[q.q + 1] >= 10); q.sp.set({ html: tile(q.text, live && q.way === 'break' && (teach < 1 || next().brk === q.q), q.w < 18 ? 2.8 : 3.1), w: q.w, h: 10.8 }); });
-            var note = won ? 'Paid!' : teach === 2 || missed ? (left > 0 ? 'Still ' + fmt(left) + ' to pay' : left < 0 ? fmt(-left) + ' too much' : 'That is the exact price!') : 'Exact price only';
-            till.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:2cqw;padding:0 3cqw;background:#23323d;border:.4cqw solid ' + K.EDGE + ';border-radius:2.6cqw;font:600 3.3cqw/1.1 Fredoka,sans-serif;color:#d6f5e6"><span>On the counter <b style="font-size:4.6cqw;color:#ffd45c">' + (showTotal || won ? fmt(on) : '?') + '</b></span><span style="color:' + (left === 0 && (showTotal || won) ? '#8ef0b2' : '#ffd9cc') + '">' + note + '</span></div>', w: 94, h: 10 });
-            dials.forEach(function (sp, k) { var pre = dollars && k === 0 ? '$' : dollars && k === 1 ? '.' : '', post = !dollars && k === cols - 1 ? '¢' : ''; sp.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:grid;place-items:center;border:.4cqw solid ' + K.EDGE + ';border-radius:2cqw;background:#fffdf7;font:700 5.2cqw/1 Fredoka,sans-serif;color:' + INK + ';white-space:nowrap">' + pre + leftD[k] + post + '</div>', w: 10, h: 10.6 }); });
-            till.data.w = w.slice(); till.data.p = p.slice(); till.data.pick = leftVal();
-            // the step line, and the hand on the one thing to tap
-            if (wave !== told && !won) ask.set(nowText());
-            var n = next(), at = teach < 1 || won || example ? null : n.coin != null ? [CX[n.coin] + PW / 2 - (cols === 3 ? 3.4 : 6.2), WY + WH / 2 - (cols === 3 ? 2.6 : 5)] : n.brk != null ? [keys[n.brk * 2].sp.x + 4, EY + 4.4] : n.back != null ? [CX[n.back] + PW / 2 - 3.4, CY + CH / 2 - 2.6] : n.left && teach === 2 ? [LX[0] + 14, 124] : null;
-            if (at) { hand.show(); hand.moveTo(at[0], at[1]); } else hand.hide();
-          };
-          draw();
-          onMissed = function () {
-            if (won) return;
-            var on = r.worth(p), left = r.price - on, i, text;
-            if (!example && tally[index] === undefined) tally[index] = false;
-            sound('no'); pig.shake(); feel('🤔');
-            if (left === 0) {
-              // the price is paid and the amount left is off: the piggy bank's own coins get counted
-              if (!solo) showTotal = true; draw(); mine.forEach(function (sp) { sp.pop(); }); dials.forEach(function (sp) { sp.shake(); });
-              tell(solo ? 'The price is paid. But that is not what is left in the piggy bank.' : 'The price is paid. Now count what is still in your piggy bank: ' + den.map(function (d) { return d.many; }).join(', then ') + '.', 5200);
-              return;
-            }
-            price.pop();
-            if (!solo) { showTotal = true; missed = true; draw(); }
-            // which coin is short? Point at the pile, and at the exchange window when the piggy bank has run out of it.
-            for (i = cols - 1; i >= 0; i--) if (p[i] !== r.need[i]) break;
-            text = solo ? 'Hmm. That is not the exact price yet.'
-              : left > 0 ? 'You put ' + fmt(on) + ' on the counter. The price is ' + fmt(r.price) + ', so ' + fmt(left) + ' is still missing.' + (i >= 0 && p[i] < r.need[i] && w[i] < r.need[i] - p[i] && i > 0 ? ' You need more ' + den[i].many + ': break a ' + den[i - 1].one + '.' : '')
-              : 'You put ' + fmt(on) + ' on the counter. That is ' + fmt(-left) + ' too much. Tap a pile on the counter to take a coin back.';
-            if (!solo && i >= 0) (left > 0 ? mine : paid)[i].shake();
-            tell(text, 5200);
-          };
-          onDone = function () {
-            won = true; wave += 1; if (!example && tally[index] === undefined) tally[index] = sk.round.attempts <= 1; sound('ding'); showTotal = true; draw(); feel('🎉');
-            // the wow moment: the coins slide into the register and the toy hops off the shelf to its new owner
-            paid.forEach(function (sp, i) { if (p[i] > 0) { var c = stage.sprite({ html: '<div style="display:grid;place-items:center;width:100%;height:100%">' + coin(den[i], 5) + '</div>', w: 9, h: 6, x: CX[i], y: CY, z: 30 }); c.moveTo(83, 10.4); sk.after(450, function () { c.remove(); price.pop(); }); } });
-            sk.after(520, function () { shelf[index].moveTo(21.5, 18.4); if (typeof shelf[index].spin === 'function') shelf[index].spin(); pig.pop(); sound('yes'); stage.burst(20, 19, ['💛', '✨']); K.cheer(stage, sk, K.streak(tally, index), 62, 12); });
-            ask.set(index === total - 1 ? 'That was the last toy!' : 'Sold! You still have ' + fmt(r.have - r.price) + ' in the piggy bank.');
-            if (index === total - 1) sk.after(1900, function () {
-              var first = tally.filter(function (v) { return v === true; }).length;
-              ask.set('You bought every toy on the shelf! ' + first + ' of ' + total + ' paid exactly the first time.'); stage.burst(50, 50, ['🎉', '⭐', '🪙']); sk.confetti();
-            });
-          };
-        },
-        check: function (stage) { var t = stage.get('till'); return !!t && r.worth(t.data.p) === r.price && (!askLeft || t.data.pick === r.left); },
-        solution: function () { return plan(r).concat(askLeft ? dialTo(r.left) : []); },
-        mistakes: [{ tag: tag, when: function (stage) { var t = stage.get('till'); return !!t && r.worth(t.data.p) === r.trap; },
-          say: str(o.why || 'The shop needs the exact price. When the small coins run out, break a bigger coin: it is worth ten of the next size down.'),
-          steps: function () { var out = []; r.slip.forEach(function (n, i) { if (n > 0) out.push({ tap: 'pay' + den[i].L, times: n }); }); return out.concat(askLeft ? dialTo(r.flip) : []); } }]
-          .concat(askLeft ? [{ tag: 'smaller_from_larger', when: function (stage) { var t = stage.get('till'); return !!t && r.worth(t.data.p) === r.price && t.data.pick === r.flip; },
-            say: 'The price is paid. For what is left, count the coins still in the piggy bank. A coin was broken, so the digits do not simply subtract.',
-            steps: function () { return plan(r).concat(dialTo(r.flip)); } }] : []),
-        onWin: function () { if (onDone) onDone(); },
-        onMiss: function () { if (onMissed) onMissed(); },
-        ready: function (stage) { var t = stage.get('till'); return !!t && r.worth(t.data.p) > 0 && (!askLeft || t.data.pick > 0); }
-      };
-    }
-    var last = rounds.length - 1, used = [], made = rounds.map(function (o, i) {
-      var solo = i === last, pick = solo && Array.isArray(o.alt) && o.alt.length ? S.pick(o.alt) : o;
-      if (solo && Array.isArray(o.alt)) o.alt.forEach(function (v, k) { read(v, 'the last round, variant ' + (k + 1)); });
-      used[i] = pick; return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
+    var toy = function (k) { return TOYS[k % TOYS.length]; }, fmt = function (r, c) { return spec.money === 'dollars' || r.have >= 100 ? '$' + (c / 100).toFixed(2) : c + '¢'; }, many = function (r, i, n) { return n + ' ' + (n === 1 ? r.den[i].one : r.den[i].many); };
+    var list = function (r, l) { var q = l.map(function (n, i) { return n ? many(r, i, n) : ''; }).filter(Boolean); return q.length > 2 ? q[0] + ', ' + q[1] + ' and ' + q[2] : q.join(' and '); };
+    return K.build('bank', spec, {
+      picks: ['🐷', '🐸', '🐻', '🦊', '🐼', '🐱'], pickKey: 'banks', pickLabel: 'This animal is your piggy bank', lines: ['Pick your piggy bank!', 'Shake it! Tap 3 times.'], intro: 'Pick your piggy bank. Then shake it!',
+      host: '🪙', hostLabel: 'Ka-Ching, the hungry cash register', emoji: '🐷', done: 'What a party!', last: 'Last toy. You can do it!', askSize: 4.500, cheerAt: [50, 100], pickY: 112,
+      like: function (r) { return breaks(r).length + (r.ask ? 'left' : ''); }, read: read,
+      data: function (G) { return { w: G.r.wallet.slice(), p: split(0, G.r.cols), r: split(0, G.r.cols).map(function () { return -1; }) }; },
+      say: function (G) { return 'Feed Ka-Ching the exact price. The hammer cracks a big coin into ten small ones!' + (G.r.ask ? ' Then say what is left.' : ''); },
+      ask: function (G) { return G.two ? ASK2 : 'The ' + toy(G.index)[1] + ' costs ' + fmt(G.r, G.r.price) + '. Feed me exactly that!'; }, action: 'Eat it!',
+      win: function (G) { var r = G.r; return 'Sold! ' + fmt(r, r.have) + ' − ' + fmt(r, r.price) + ' = ' + fmt(r, r.left) + ' still in your piggy bank.'; },
+      why: function (G) { var r = G.r, b = breaks(r); return b.length > 1 ? 'No dimes to crack? Crack a dollar first, then one of its dimes.' : 'Too few ' + r.den[b[0] + 1].many + '? Crack a ' + r.den[b[0]].one + '. It is ten ' + r.den[b[0] + 1].many + '!'; },
+      // `how` says what to do in the opening example; `lesson` teaches why, after two misses
+      how: function (G) { var b = breaks(G.r), r = G.r; return ['Too few ' + r.den[b[0] + 1].many + '? Drag the hammer onto a ' + r.den[b[0]].one + '!', { at: b.length, say: 'Grab a stack low and more coins come along.' }]; },
+      lesson: function (G) {
+        var r = G.r, b = breaks(r), w = r.wallet.slice(), out = [], n = 0, s = r.cols - 1; while (r.wallet[s] >= r.need[s]) s -= 1;
+        out.push(fmt(r, r.price) + ' is ' + list(r, r.need) + '. We have ' + (r.wallet[s] || 'no') + ' ' + (r.wallet[s] === 1 ? r.den[s].one : r.den[s].many) + '!'); b.forEach(function (q, k) { w[q] -= 1; w[q + 1] += 10; n += 1; out.push({ at: n, say: 'One ' + r.den[q].one + ' is ten ' + r.den[q + 1].many + '.' + (k === b.length - 1 ? ' Still ' + fmt(r, r.have) + '!' : ' Now crack one of those.') }); });
+        n += r.need.filter(Boolean).length; if (r.ask) out.push({ at: n, say: 'Paid! ' + list(r, w.map(function (v, i) { return v - r.need[i]; })) + ' are left: ' + fmt(r, r.left) + '.' }); return out;
+      },
+      steps: function (G, slip) {
+        var r = G.r, w = r.wallet.slice(), out = []; if (!slip) breaks(r).forEach(function (q) { var a = at(r, w, q); out.push({ drag: 'hammer', toXY: [a.x, BASE - a.n * TH - 4] }); w[q] -= 1; w[q + 1] += 10; });
+        (slip ? r.slip : r.need).forEach(function (n, i) { if (!n) return; out.push({ drag: r.den[i].L + n, toXY: [KX, KY + 10] }); }); if (r.ask && !slip) split(r.left, r.cols).forEach(function (v, k) { out.push(roll(r.den[k].L, v)); }); return out;
+      },
+      check: function (r, d) { return r.worth(d.p) === r.price && (!r.ask || (d.r.every(function (v) { return v >= 0; }) && +d.r.join('') === r.left)); }, trap: function (r, d) { return r.worth(d.p) === r.trap; },
+      ready: function (r, d) { return r.ask && r.worth(d.p) === r.price ? d.r.every(function (v) { return v >= 0; }) : r.worth(d.p) > 0; },
+      scene: function (X) { return scene(X, { toy: toy, fmt: function (c) { return fmt(X.r, c); }, many: function (i, n) { return many(X.r, i, n); }, list: function (l) { return list(X.r, l); } }); }
     });
-    // lessons ("Watch one first!" and "Let's do one together"): the hand plays a sister round, an earlier one or one the child will not meet. Nothing in it is counted.
-    var brks = function (x) { return plan(read(x, 'an example')).filter(function (s) { return /^break/.test(s.tap); }).length; };   // how many coins have to be broken
-    var demo = function (i, easy) {
-      var open = rounds.slice(0, last), alts = (rounds[last].alt || []).filter(function (o) { return o !== used[last]; }), pool = easy ? open.slice(i + 1).concat(alts) : open.slice(0, i).reverse().concat(alts, open.slice(i + 1));
-      var o = pool.filter(function (x) { return x !== used[i] && brks(x) === brks(used[i]) && (function () { try { build(Object.assign({}, x, { teach: 2, left: made[i].asksLeft }), 0, false, 'an example', true); return true; } catch (e) { return false; } })(); })[0] || used[i], P = build(Object.assign({}, o, { teach: 2, left: made[i].asksLeft }), Math.min(i, last - 1), false, 'an example', true);
-      P.same = o === used[i]; P.solution = function () { return P.talk(easy); }; return P;
+  });
+
+  var scene = function (X, H) {
+    var r = X.r, st = X.stage, d = X.d, V = K.view(X, 0, -1, 100, 126, 3, true), O = K.view(X, 0, -1, 100, 126, 20), held = null, token = 0, mood = 'idle', wait = r.den.map(function () { return 0; }), gone = null, swing = 0, shakes = 0, party = false, moth = -1, handles = [], look = [0, 0], tried = false, pokes = 0;
+    var help = function () { return X.teach >= 1 || X.help || X.won(); }, paid = function () { return r.worth(d.p); }, two = function () { return r.ask && paid() === r.price; }, live = function () { return !st.locked && X.started() && !X.won() && !two(); };
+    var tween = function (ms, fn, then) { if (fx.calm) { fn(1); if (then) then(); return; } var me = token, t0 = null, f = function (t) { if (me !== token || !st.el.isConnected) return; if (t0 == null) t0 = t; var k = Math.min(1, (t - t0) / ms); fn(k); if (k < 1) window.requestAnimationFrame(f); else if (then) then(); }; window.requestAnimationFrame(f); };
+    var settle = function () { token += 1; wait = wait.map(function () { return 0; }); swing = 0; O.set(''); if (mood === 'chew') mood = 'idle'; };
+    // what she has on her tongue: small stacks, half as big
+    var TS = 0.480, tongue = function () { var l = [], i, k, n, x = KX - 27; for (i = 0; i < r.cols; i++) { n = d.p[i]; for (k = 0; k < Math.max(1, Math.ceil(n / 10)); k++) l.push({ i: i, L: r.den[i].L, n: Math.min(10, n - k * 10), first: !k, w: WIDE[r.den[i].L] * TS }); } l = l.filter(function (a) { return a.n > 0; }); var sum = l.reduce(function (a, b) { return a + b.w + 3.500; }, -3.500); x = KX - sum / 2; l.forEach(function (a) { a.x = x + a.w / 2; x += a.w + 3.500; }); return l; }, TY = KY + 16.500;
+
+    /* ---------- hands. Coins and hammer are held by the finger; anywhere else than a good place they go back home */
+    var say = function (t, ms) { X.wave += 1; X.say(t); X.later(ms || 2600, function () { mood = 'idle'; X.say(X.askFor()); }); };
+    var chomp = function (h) { // coins into her mouth, or back out
+      var out = h.from === 'mouth', i = h.i, n = h.k; settle(); if (!out && d.p[i] + n > CAP) { sound('no'); say('My mouth is full of ' + r.den[i].many + '!'); X.draw(); return; }
+      d.w[i] += out ? n : -n; d.p[i] += out ? -n : n; d.moved = paid() > 0; X.wave += 1; X.say(X.askFor()); sound(out ? 'tick' : 'chop'); mood = out ? 'idle' : 'chew'; moth = -1; if (!out) { fx.boom(st, 'coin', KX, KY + 6, { n: Math.min(8, 2 + n) }); if (help()) fx.note(st, KX, KY - 2, '+' + H.fmt(n * r.den[i].v), '#ffd23f'); X.sk.after(520, function () { if (mood === 'chew') { mood = 'idle'; X.draw(); } }); }
+      if (two()) { mood = 'happy'; sound('ding'); fx.boom(st, 'star', KX, KY, { n: 22 }); fx.note(st, KX, KY - 8, 'Ka-ching!', '#ffd23f'); X.wave += 1; X.G.two = true; X.say(ASK2); }
+      X.draw(); st.changed();
     };
-    return { demo: demo, title: spec.title, emoji: spec.emoji || '🐷', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🏆', rounds: made };
-  }
-  S.shell.add('bank', bank);
+    var bonk = function (x) {
+      var l = lay(r, d.w), a = l.filter(function (q) { return Math.abs(q.x - x) < q.w / 2 + 3; }).sort(function (p, q) { return Math.abs(p.x - x) - Math.abs(q.x - x); })[0]; settle(); if (!a) { sound('tick'); say('Drop the hammer on a coin!'); X.draw(); return; }
+      var i = a.i, top = BASE - a.n * TH; fx.shake(st, 0.8); sound('chop'); fx.boom(st, 'dust', a.x, a.n ? top : BASE, { n: 12 });
+      if (!d.w[i]) { say('Bonk! Nothing there but the table.'); X.draw(); return; } if (i === r.cols - 1) { sound('toot'); fx.note(st, a.x, top - 9, 'Boing!', '#ffd23f'); say('A penny is the smallest. It just goes boing!'); X.draw(); return; }
+      if (d.w[i + 1] >= 9) { sound('no'); say('Look, ' + H.many(i + 1, d.w[i + 1]) + '! That is plenty.'); X.draw(); return; }
+      d.w[i] -= 1; d.w[i + 1] += 10; d.moved = paid() > 0; X.wave += 1; moth = -1; X.say(help() ? 'Bonk! 1 ' + r.den[i].one + ' is ' + '10 ' + r.den[i + 1].many + '!' : X.askFor()); X.later(2600, function () { X.say(X.askFor()); });
+      fx.boom(st, 'star', a.x, top, { n: 16 }); fx.note(st, a.x, top - 10, 'BONK!', '#ffd23f'); if (fx.calm) { X.draw(); st.changed(); return; }
+      wait[i + 1] = 10; X.draw(); st.changed(); var b = lay(r, d.w).filter(function (q) { return q.i === i + 1; }), had = d.w[i + 1] - 10, spot = function (k) { var t = had + k, q = b[Math.floor(t / 10)]; return [q.x, BASE - (t % 10) * TH]; }, L = r.den[i + 1].L, down = 0;
+      tween(900, function (k) { var s = '', j; for (j = 0; j < 10; j++) { var e = Math.max(0, Math.min(1, (k * 900 - j * 55) / 380)), q = spot(j); if (e >= 1) { if (j >= down) { down = j + 1; wait[i + 1] = 10 - down; sound(j % 2 ? 'tick' : 'pop'); V.set(draw()); } continue; } s += slab(L, a.x + (q[0] - a.x) * e, top + (q[1] - top) * e - Math.sin(e * Math.PI) * (16 + j % 3 * 5), 1, a.k); } O.set(s); }, function () { settle(); X.draw(); });
+    };
+    var grabAt = function (x, y) {
+      var best = null; if (Math.abs(x - 89) < 9 && y > 78 && y < 121) return { hammer: true };
+      lay(r, d.w).forEach(function (a) { var t = BASE - a.n * TH; if (a.n && Math.abs(x - a.x) < a.w / 2 + 1.500 && y > t - 5 && y < BASE + 7) best = { i: a.i, L: a.L, k: Math.max(1, Math.min(a.n, Math.ceil((y - t) / TH))), from: 'table', a: a }; });
+      tongue().forEach(function (a) { var t = TY - a.n * TH * TS; if (Math.abs(x - a.x) < a.w / 2 + 1.700 && y > t - 4 && y < TY + 6) best = { i: a.i, L: a.L, k: Math.max(1, Math.min(a.n, Math.ceil((y - t) / (TH * TS)))), from: 'mouth', a: a }; }); return best;
+    };
+    var paint = function () {
+      if (!held) { O.set(''); return; } var h = held, s = '';
+      if (h.hammer) { O.set(hammerArt(h.x, h.y - 8, -24)); return; }
+      s = tower(h.L, h.x, h.y - 2, h.k, 1, true, 'up', at(r, d.w, h.i) && at(r, d.w, h.i).k); var t = help() ? H.fmt(h.k * r.den[h.i].v) : String(h.k), w = 5 + t.length * 3.700, lx = h.x > 66 ? h.x - 9 - w / 2 : h.x + 9 + w / 2, ly = Math.max(28, h.y - h.k * TH / 2 - 3); O.set(s + D.rect(lx - w / 2, ly - 5, w, 9, '#fffaf0', 3, 'stroke="' + SKIN[h.L][2] + '" stroke-width=".7"') + K.txt(lx, ly + 1.900, t, 6, INK));
+    };
+    var pos = function (e) { return st.toUnits(e.clientX, e.clientY); }, el = st.el, pad = document.createElement('div'); pad.style.cssText = 'left:0;top:24cqw;width:100%;height:100cqw;z-index:8;touch-action:none'; pad.setAttribute('aria-hidden', 'true'); el.appendChild(pad);
+    el.addEventListener('pointerdown', function (e) { if (!live() || held) return; var q = pos(e), g = grabAt(q.x, q.y); if (!g) { if (Math.abs(q.x - KX) < 30 && q.y > 25 && q.y < 72) { settle(); pokes += 1; mood = 'chew'; sound('chop'); say(['Nom! That was a finger. I want money!', 'I am not a drum! Well, maybe a little.', 'Tickle my buttons and I might sneeze pennies.'][(pokes - 1) % 3], 1900); X.draw(); X.sk.after(420, function () { if (mood === 'chew') { mood = 'idle'; X.draw(); } }); } return; } settle(); held = g; g.x0 = g.x = q.x; g.y0 = g.y = q.y; g.id = e.pointerId; try { el.setPointerCapture(e.pointerId); } catch (err) { /* fine */ } sound('pop'); tried = true; X.draw(); paint(); });
+    el.addEventListener('pointermove', function (e) { if (!held || e.pointerId !== held.id) return; var q = pos(e), dn = !held.hammer && !held.far && q.y > held.y0 + 1 && grabAt(q.x, q.y); held.x = q.x; held.y = q.y; if (dn && dn.i === held.i && dn.from === held.from && dn.a.x === held.a.x) { held.y0 = q.y; held.x0 = q.x; if (dn.k !== held.k) { held.k = dn.k; sound('tick'); X.draw(); } paint(); return; }   /* sliding down a stack takes more of it */ if (Math.abs(q.x - held.x0) + Math.abs(q.y - held.y0) > 2) held.far = true; var a = Math.atan2(q.y - 30, q.x - KX); look = [Math.cos(a), Math.sin(a)]; var m = !held.hammer && held.from === 'table' && inside(q.x, q.y); if (m !== held.near) { held.near = m; X.draw(); } paint(); });
+    var drop = function (e) {
+      if (!held || (e && e.pointerId !== held.id)) return; var h = held; held = null; look = [0, 0]; O.set(''); if (st.locked || X.won()) return;
+      if (h.hammer) { if (!h.far) { swing = 1; sound('tick'); say('Drag me onto a coin!'); } else if (h.y > 62 && h.x < 84) { bonk(h.x); return; } X.draw(); return; }
+      if (h.from === 'table' ? h.far && inside(h.x, h.y) : h.far && h.y > 74) { chomp(h); return; } sound('tick'); if (!h.far) { mood = 'idle'; say(h.from === 'table' ? 'Carry it up to my mouth!' : 'Pull it down to the table.'); } X.draw();
+    }; ['pointerup', 'pointercancel'].forEach(function (t) { el.addEventListener(t, drop); });
+    // the same moves for keyboards and for the hand that shows an example: the first nine coins of every kind, and the hammer
+    var hidden = function (id, label, fn, tab) { var fin = false, sp = X.g(st.sprite({ id: id, html: '<div class="lk-hot" style="touch-action:none;cursor:grab"></div>', w: 13, h: 9.800, x: 50, y: 100, z: 9, label: label, tap: function () { if (fin) { fin = false; return; } if (live()) fn(); } })); sp.el.addEventListener('pointerdown', function () { fin = true; }); if (!tab) sp.el.tabIndex = -1; sp.el.style.touchAction = 'none'; return sp; };
+    r.den.forEach(function (q, i) { for (var k = 1; k <= 9; k++) (function (k) { handles.push({ i: i, k: k, sp: hidden(q.L + k, H.many(i, k) + ' for Ka-Ching', function () { if (d.w[i] >= k) chomp({ i: i, k: k, from: 'table' }); }, k === 1) }); })(k); });
+    var ham = hidden('hammer', 'The hammer: crack the biggest coin that helps', function () { for (var i = r.cols - 2; i >= 0; i--) if (d.w[i] && d.w[i + 1] < 9) { bonk(at(r, d.w, i).x); return; } sound('no'); }, true);
+    // the second job: roll what is left
+    if (r.ask) r.den.forEach(function (q, k) { var x = reelX(r, k), turn = function (dv) { return function () { if (!two()) return; var v = d.r[k]; v = v < 0 ? (dv > 0 ? 0 : 9) : (v + dv + 10) % 10; d.r[k] = v; d.moved = true; mood = 'happy'; sound('tick'); X.say(ASK2); }; }; [['up', -6.500, 1], ['dn', 6.500, -1]].forEach(function (b) { handles.push({ reel: true, sp: K.hot(X, b[0] + q.L, x, 52 + b[1], 17, 13, (b[2] > 0 ? 'More ' : 'Fewer ') + q.many + ' left', turn(b[2]), 14) }); }); K.touch(st, { x: x - 8.500, y: 39, w: 17, h: 26, z: 15, on: function () { return X.started() && !X.won() && two(); }, scrub: { y: ['dn' + q.L, 'up' + q.L] }, per: 4.500, tap: function (px, py) { return (py < 52 ? 'up' : 'dn') + q.L; } }); });
+    X.G.two = false; X.play({ html: '<div style="width:100%;height:100%"></div>', w: 56, h: 46, x: 50, y: 72, label: 'Your piggy bank', hand: [60, 80], onTap: function (n) { shakes = n; sound('ding'); fx.shake(st, 0.6 + n * 0.3); fx.boom(st, 'coin', 50, 86, { n: 6 + n * 8 }); } });
+
+    /* ---------- pictures */
+    var tag = function (x, y, t) { var long = t.length > 4, w = long ? 23 : 7 + t.length * 4.200; return D.path('M' + (x - 2) + ' ' + (y - 5) + 'q-1 -4 2 -6', 'none', 'stroke="#8a5426" stroke-width=".6"') + D.path('M' + (x - w / 2) + ' ' + (y - 5) + 'h' + w + 'q1.500 0 1.500 1.500v7.500q0 1.500 -1.500 1.500h' + -w + 'q-1.500 0 -1.500 -1.500v-7.500q0 -1.500 1.500 -1.500z', '#ffd23f', 'stroke="#c77a17" stroke-width=".6"') + K.txt(x, y + 2.700, t, long ? 6.900 : 7.600, INK); };
+    var stacks = function () {
+      var s = '', l = lay(r, d.w), done = {}, w = d.w.map(function (n, i) { return n - wait[i]; }), glow = (X.teach >= 2 || X.help) && live() && !held ? next() : null; l.forEach(function (a) {
+        var k = done[a.i] || 0, n = Math.max(0, Math.min(10, w[a.i] - k)); done[a.i] = k + 10; if (held && held.from === 'table' && held.a.i === a.i && Math.abs(held.a.x - a.x) < 0.1) n = Math.max(0, n - held.k); s += D.oval(a.x, BASE + 0.300, a.w * 0.560, 1.500, 'rgba(70,30,10,.3)');
+        if (!n && !(held && held.a === a)) s += D.oval(a.x, BASE - 0.400, a.w * 0.500, 1.700, 'rgba(255,255,255,.25)', 'stroke="#8a5426" stroke-width=".4" stroke-dasharray="1.200 1"') + (moth === a.i ? D.pic('🦋', a.x, BASE - 9, 6, 'class="k-bob"') : ''); s += tower(a.L, a.x, BASE, n, 1, true, held && held.hammer && a.i < r.cols - 1 ? 'up' : '', a.k);
+        if (held && held.hammer && n && a.i < r.cols - 1) s += '<g class="k-glow">' + D.poly([[a.x - 2.600, BASE - n * TH - 11], [a.x + 2.600, BASE - n * TH - 11], [a.x, BASE - n * TH - 7]], '#ffd23f', 'stroke="#c77a17" stroke-width=".4"') + '</g>';
+      });
+      r.den.forEach(function (q, i) { var a = l.filter(function (b) { return b.i === i; }); if (!a.length) return; var x = (a[0].x + a[a.length - 1].x) / 2, n = w[i]; var t = X.teach >= 2 || X.help || X.won() ? H.many(i, n) : q.many; s += P.plank(x, 120, Math.max(Math.min(a[0].w + 3, 21), 6 + t.length * 1.650), 6, t, t.length > 9 ? 3.200 : 3.700); }); return s;
+    };
+    var next = function () { // what a good helper would point at now
+      var i; for (i = r.cols - 1; i >= 0; i--) if (d.w[i] + d.p[i] < r.need[i]) break; if (i >= 0) { for (var q = i - 1; q >= 0; q--) if (d.w[q] > 0) return { hammer: true, to: q }; } for (i = 0; i < r.cols; i++) if (d.p[i] < r.need[i]) return { i: i, k: Math.min(10, r.need[i] - d.p[i]) }; return null;
+    };
+    var reels = function () { // the piggy bank asks for the rest
+      var s = D.rect(32, 27, 67, 43, '#fffaf0', 4, 'stroke="#c77a17" stroke-width=".8"') + D.poly([[33, 55], [26, 59], [33, 61]], '#fffaf0') + K.txt(66.500, 35.500, 'left on the table', 4.600, INK), k, cents = H.fmt(5).charAt(0) !== '$', col = ['#3f8a4b', '#5f6d84', '#a9541f'].slice(r.off);
+      for (k = 0; k < r.cols; k++) { var x = reelX(r, k), hot = tried === 'left'; s += D.rect(x - 7.500, 40, 15, 24, '#5a1524', 2.600) + D.rect(x - 6.500, 44, 13, 16, '#fff3d6', 1.400, hot ? 'stroke="#ee5a43" stroke-width="1"' : '') + D.path('M' + (x - 2.500) + ' 43l2.500 -1.700 2.500 1.700M' + (x - 2.500) + ' 61l2.500 1.700 2.500 -1.700', 'none', 'stroke="#ffd23f" stroke-width="1"') + K.txt(x, 56, d.r[k] < 0 ? '?' : d.r[k], 11, col[k]); if (help()) s += K.txt(x, 68.600, r.den[k].many, 3, INK); }
+      return s + (cents ? K.txt(reelX(r, r.cols - 1) + 12, 55.500, '¢', 8.500, INK) : K.txt(reelX(r, 0) - (r.cols === 3 ? 10 : 14), 55.500, r.cols === 3 ? '$' : '$0.', 8, INK) + (r.cols === 3 ? D.circ((reelX(r, 0) + reelX(r, 1)) / 2, 58, 1.200, INK) : ''));
+    };
+    var seat = function (i, n) { var t = (i + 0.5) / n; return [12 + 76 * t, 110 - 25 * Math.sin(Math.PI * t)]; };   // in a ring around it
+    var dance = function () { // everything bought so far plays with the piggy bank on the table
+      var n = X.index + 1, s = '', i, e; for (i = 0; i < n; i++) { e = H.toy(i)[0]; var q = seat(i, n), x = q[0], y = q[1]; s += D.pic(e, x, y, i === n - 1 ? 19 : 14, i === n - 1 && !fx.calm && party < 2 ? 'class="k-fall"' : 'class="k-bob" style="animation-duration:.7s;animation-delay:-' + i * 0.23 + 's"'); }
+      return D.oval(50, 116, 42, 6, 'rgba(255,255,255,.3)') + bankArt(50, 120, 1.150, X.pick(), { more: 'class="k-bob" style="animation-duration:.6s"', paint: s.indexOf('🎨') >= 0 }) + s;
+    };
+    var draw = function () {
+      var s = '', on = paid(), won = X.won(), t = H.toy(X.index), show = help() || two(), more = mood === 'chew' ? 'class="k-shake"' : mood === 'happy' ? 'class="k-bob" style="animation-duration:.5s"' : '', ins = '';
+      if (!party) s += D.pic(t[0], 15, two() && !won ? 41 : 36.500, 17, 'class="k-bob"'); if (!two() || won) s += tag(15, 53, party ? 'sold!' : H.fmt(r.price));
+      if (!two() || won) {
+        tongue().forEach(function (a) { var n = a.n; if (held && held.from === 'mouth' && held.a.i === a.i && Math.abs(held.a.x - a.x) < 0.1) n -= held.k; ins += tower(a.L, a.x - KX, TY - KY, n, TS); });
+        if (tried === 'miss' && X.help && on < r.price && !won) { var need = r.price - on; ins += K.txt(0, 6.600, '', 3, '#fff'); s += ''; if (need) ins += '<g class="k-glow">' + D.rect(8, 3.600, 19, 7, '#ffd23f', 2.400) + K.txt(17.500, 8.900, '+ ' + H.fmt(need), 4.200, INK) + '</g>'; }
+        s += king(KX, KY, 1, { mood: won ? 'happy' : mood === 'chew' ? 'shut' : mood, look: look, text: show ? H.fmt(on) : on ? '?' : 'feed me', hot: on === r.price && show, inside: ins, more: more });
+      } else s += bankArt(15, 73, 1.050, X.pick(), { more: 'class="k-bob"' }) + reels();
+      if (party) return s + dance(); s += stacks(); if (!two() && !(held && held.hammer) && !won) s += '<g transform="translate(89 92) scale(.94)">' + hammerArt(0, 0, swing ? -12 : 10, swing ? 'class="k-bob"' : (X.teach >= 2 || X.help) && next() && next().hammer ? 'class="k-shake" style="animation-iteration-count:2"' : '') + '</g>'; return s;
+    };
+    return {
+      begin: function () { settle(); },
+      draw: function () {
+        if (!X.started()) { V.set(P.glow(50, 74, 46, '#fff6c9', 0.900) + (shakes ? tower('T', 26, 104, Math.min(3, shakes), 1, true) + tower('O', 74, 104, [0, 1, 4, 8][shakes], 1, true) : '') + '<g transform="rotate(' + [0, 160, 200, 180][shakes] + ' 50 72)">' + bankArt(50, 92, 2.300, X.step() > 0 ? X.pick() : X.PICKS[0], { more: X.step() === 1 ? 'class="k-bob"' : '' }) + '</g>'); return; }
+        var on = live(); handles.forEach(function (h) { if (h.reel) { if (two() && !X.won()) h.sp.show(); else h.sp.hide(); return; } var a = at(r, d.w, h.i); if (!on || !a || a.n < h.k) { h.sp.hide(); return; } h.sp.show(); h.sp.moveTo(a.x, BASE - (a.n - h.k + 0.5) * TH, { jump: true }); }); if (on) { ham.show(); ham.moveTo(89, 98, { jump: true }); } else ham.hide(); pad.style.pointerEvents = on ? 'auto' : 'none';
+        if (two() && !X.won()) X.go([66, 77, 50, 11], 'That is left!'); else X.go(null); V.set(draw());
+      },
+      point: function () {
+        if (held || !(X.teach >= 2 || (X.teach >= 1 && !tried) || (X.help && !tried))) return null; if (two()) { var v = split(r.left, r.cols), k; for (k = 0; k < r.cols; k++) if (d.r[k] !== v[k]) return [reelX(r, k) + 3, d.r[k] < 0 ? (v[k] > 4 ? 58 : 45) : d.r[k] < v[k] ? 45 : 58]; return null; }
+        var n = next(); if (!n) return null; if (n.hammer) return [88, 100]; var a = at(r, d.w, n.i); return a ? [a.x + 1, BASE - (a.n - Math.min(a.n, n.k) + 0.5) * TH] : null;
+      },
+      miss: function () {
+        settle(); var on = paid(), l = r.price - on; tried = 'miss';
+        if (two()) { tried = 'left'; mood = 'happy'; fx.shake(st, 0.6); X.say(X.solo ? 'Hmm. Count the coins on the table once more.' : 'Count the stacks: ' + H.list(d.w) + '.'); X.later(5200, function () { tried = true; X.say(X.askFor()); }); return; }
+        mood = l > 0 ? 'hungry' : 'full'; sound(l > 0 ? 'no' : 'toot'); if (l > 0) { fx.note(st, KX, KY - 4, 'Grrr!', '#ffffff'); var i = r.cols - 1; while (i > 0 && d.w[i] + d.p[i] >= r.need[i]) i -= 1; if (d.w[i] === 0) moth = i; } else { fx.shake(st, 1.2); fx.boom(st, 'coin', KX, KY + 8, { n: 18 }); }
+        X.say(X.solo ? (l > 0 ? 'Grrr! My tummy still growls. More!' : 'Uff! Too much. Take some back out!') : l > 0 ? 'I ate ' + H.fmt(on) + '. I am still hungry for ' + H.fmt(l) + '!' : 'Uff! ' + H.fmt(on) + ' is ' + H.fmt(-l) + ' too much. Take it out!'); X.later(5600, function () { mood = 'idle'; X.say(X.askFor()); });
+      },
+      win: function () {
+        settle(); mood = 'happy'; var end = X.index === X.total - 1, t = H.toy(X.index); X.say('KA-CHING! The ' + t[1] + ' is yours!'); sound('ding'); fx.punch(st, KX, KY, 1.080); fx.boom(st, 'star', KX, KY - 10, { n: 30 }); fx.boom(st, 'coin', KX, KY + 6, { n: 22 });
+        X.sk.after(900, function () { fx.fly(st, t[0], [16, 36], seat(X.index, X.index + 1), { size: 17, ms: 480, high: 22, then: function () { party = 1; sound('toot'); fx.boom(st, 'confetti', 50, 96, { n: 50 }); fx.boom(st, 'dust', 50, 112, { n: 14 }); X.say(end ? 'Everybody dance!' : FUN[t[0]] || 'Look, the ' + t[1] + ' wants to play!'); X.draw(); X.sk.after(700, function () { party = 2; X.draw(); }); if (end) fx.finale(X, ['#ffd23f', RED, '#58b9e8', '#7cc96b']); } }); });
+      }
+    };
+  };
 })();

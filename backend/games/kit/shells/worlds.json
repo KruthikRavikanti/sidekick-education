@@ -861,9 +861,10 @@
  },
  "bank": {
   "name": "Piggy Bank",
-  "oneLine": "Pay the exact price for a toy with dollars, dimes and pennies, breaking a bigger coin when the small ones run out.",
+  "oneLine": "Ka-Ching the cash register eats exact prices only: carry stacks of dollars, dimes and pennies to her mouth, and crack a bigger coin with a hammer when the small ones run out.",
   "actions": [
-   "add-one",
+   "drag",
+   "split",
    "swap",
    "write"
   ],
@@ -886,20 +887,23 @@
    "shop-market"
   ],
   "moods": [
+   "silly",
    "cozy"
   ],
   "tone": "playful",
   "heroes": [
+   "a hungry cash register",
    "a piggy bank"
   ],
   "things": [
+   "cash register",
    "piggy bank",
    "coin",
+   "coin stack",
    "dollar bill",
+   "hammer",
    "toy",
-   "toy shelf",
-   "price tag",
-   "cash register"
+   "price tag"
   ],
   "shows": "One dollar is ten dimes and one dime is ten pennies, so breaking a coin never changes what you have.",
   "bestFor": "regrouping with coins in exact-price money problems",
@@ -911,13 +915,15 @@
   },
   "kinds": {
    "only": {
-    "does": "Pay a price in cents exactly from the coins you have, break a coin when a pile runs short, then set what is left.",
+    "does": "Grab coins off the stacks, a few at a time, and feed the exact price to the cash register. Hammer a dime into ten pennies when there are too few. With left: true, roll what is left at the end.",
     "keys": [
      "have",
-     "price"
+     "price",
+     "left"
     ],
     "actions": [
-     "add-one",
+     "drag",
+     "split",
      "swap",
      "write"
     ],
