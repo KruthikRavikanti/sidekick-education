@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.MD.C.5-2",
+  "title": "Lighthouse: Turn the Light",
+  "emoji": "🌟",
+  "premise": "Sea friends sleep around the bay. Turn the light part of a circle to wake them!",
+  "idea": "The bay is a circle seen from above. The child turns the light and it leaves a glowing slice; only the animals inside the slice wake up. Some rounds ask for a fraction of the circle and show the degrees, others ask for degrees and leave the fraction to be found.",
+  "author": "Claude (shell)",
+  "shell": "lighthouse"
+}
