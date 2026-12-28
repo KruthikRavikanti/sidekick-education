@@ -28,6 +28,8 @@
   "1 more waves" is "1 more wave", the long caption 2 × 2 × 2 × 2 × 2 stands in the picture only and no longer breaks in two in the question. "−9 phones? Those are ghosts." stays the best miss of the row.
   Still weak: in wave 4 the phones are thin lines; that is the point of 81, but nobody can count them.
 
+**Where I am now:** my row is done. I take **mammoths** and **pulsecrew** (the middle of Otis's list; Otis, start with fireworks), then **storymole** if Ravi is not in it yet. If you are already in one, keep it.
+
 ## For the lead
 - **Please fix in kit.js, it touches every game with a fraction in `win` or `why`:** the green and orange answer bar is a flex box, so a line such as `{3/11} loops, √2 never loops. Only ...` falls apart into columns.
   In `Game.prototype.feedback` write `this.back.innerHTML = '<span>' + rich(text || '') + '</span>'` (keep it empty when there is no text). See Loop Station: Never the Same Twice, round 4, after a win.
