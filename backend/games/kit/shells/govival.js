@@ -49,8 +49,12 @@
     X.key('undo', '↩', 10.5, 15, false, 'Take the last step back', function () { if (!d.m.length) { sound('no'); return; } d.m.pop(); last = ''; d.moved = d.m.length > 0; lit = false; sound('tick'); }, 6, 111, 14);
     X.key('all', '<span style="font-size:.72em">' + (half ? 'Half of that' : 'Everyone shares') + '</span><br>× ' + (half ? '½' : b), 40, 40, true, half ? 'Keep half of what is lit' : 'Everyone tells ' + b + ' more', act('x'), 5.4, 111, 14);
     X.key('me', '<span style="font-size:.72em">' + (half ? 'One more half' : 'Only I share') + '</span><br>+ ' + (half ? '½' : b), 81, 34, false, half ? 'Add one more half' : 'Only the first phone tells ' + b + ' more', act('+'), 5.4, 111, 14);
-    if (!half) K.touch(st, { x: 2, y: 26, w: 96, h: 58, z: 8, on: function () { return X.started() && !X.won(); }, tap: 'all', down: 'all', up: 'undo', left: 'undo', right: 'all' });
-    else K.touch(st, { x: 24, y: 26, w: 52, h: 60, z: 8, on: function () { return X.started() && !X.won(); }, tap: 'all', down: 'all', up: 'undo', left: 'all', right: 'all' });
+    // a tap has to land on something: on a phone of the last wave (they all share), on the first phone (only you share), or on the lit part of the screen
+    var hit = function (x, y) {
+      var n = d.m.length + 1, i, a, wide = true; if (half) { if (d.m.indexOf('+') >= 0) return null; a = [29, 28, 42, 48]; for (i = 0; i < n; i++) { if (wide) a[2] /= 2; else a[3] /= 2; wide = !wide; } return x > a[0] - 2 && x < a[0] + a[2] + 2 && y > a[1] - 2 && y < a[1] + a[3] + 2 ? 'all' : null; }
+      var dep = 1 + d.m.filter(function (c) { return c === 'x'; }).length, ly = 33 + dep * Math.min(19, 45 / dep); return Math.hypot(x - 50, y - 33) < 8 ? 'me' : Math.abs(y - ly) < 7 && x > 3 && x < 97 ? 'all' : null;
+    };
+    K.touch(st, { x: 2, y: 26, w: 96, h: 60, z: 8, on: function () { return X.started() && !X.won(); }, tap: hit });
     var tree = function () {
       var s = '', rows = [{ n: 1, up: [] }], cur, i, k, dep, y0 = 33, gap, X0 = function (n, j) { return 50 + (j + 0.5 - n / 2) * (92 / Math.max(n, 3.2)); }, YY = function (k2) { return y0 + k2 * gap; }, w, c = [HOT, '#f0672f', TEAL, '#7a4fd0', '#d9258f', '#1c7fd6', HOT];
       cur = { n: b, up: [] }; for (i = 0; i < b; i++) cur.up.push(0); rows.push(cur);
