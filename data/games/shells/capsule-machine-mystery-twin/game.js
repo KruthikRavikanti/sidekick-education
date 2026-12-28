@@ -9,7 +9,7 @@ Sidekick.game(Sidekick.shell({
   hint: "What share of all the turns was gold? Give gold the same share of your twin.",
   tag: "ignores_results",
   rounds: [
-    { kind: "clone", saw: [60, 40], cap: 10, ask: "The old machine retires. 100 turns gave these. Load a twin with 10 capsules." },
+    { kind: "clone", saw: [60, 40], cap: 10, ask: "100 turns gave these. Load a twin of 10 that acts the same." },
     { kind: "clone", saw: [25, 50, 25], cap: 12 },
     { kind: "clone", saw: [15, 85], cap: 20 },
     { kind: "clone", saw: [20, 40, 60], cap: 12 },

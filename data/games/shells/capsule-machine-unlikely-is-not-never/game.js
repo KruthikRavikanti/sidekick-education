@@ -10,9 +10,9 @@ Sidekick.game(Sidekick.shell({
   tag: "unlikely_means_impossible",
   rounds: [
     { kind: "tags", m: [[0, 10], [1, 10], [9, 10]] },
-    { kind: "tags", m: [[10, 20], [1, 20], [12, 12]], extra: ["impossible"] },
-    { kind: "tags", m: [0.9, 0.5, 0.1], extra: ["impossible"] },
-    { kind: "tags", m: [[11, 12], [0, 12], [6, 12], [2, 12]], extra: ["certain"] },
+    { kind: "tags", m: [[10, 20], [1, 20], [12, 12]], extra: ["impossible"], ask: "People read the tag before they pay. Which word fits each?" },
+    { kind: "tags", m: [0.9, 0.5, 0.1], extra: ["impossible"], ask: "Painted domes! Only the chance of gold shows. Tag each one." },
+    { kind: "tags", m: [[11, 12], [0, 12], [6, 12], [2, 12]], extra: ["certain"], ask: "The boss counts nothing, so you do. Tag every machine." },
     { alt: [
       { kind: "tags", m: [0.05, [8, 8], 0.5, [7, 8]], extra: ["impossible"] },
       { kind: "tags", m: [[5, 10], 0.95, 0, [1, 10]], extra: ["certain"] },

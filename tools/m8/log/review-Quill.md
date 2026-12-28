@@ -19,3 +19,5 @@
 - **sheepdog** (great, Biscuit running the rope round is the best perimeter picture I know): "This pen is 5 meters wide" was hidden behind the little dog; that number now stands on the other side. Every question names its unit
   (feet of rope, square feet of grass) and fits on two lines. In Same Rope there is now really one sheep on each square, so 7 squares show 7 sheep. Still weak: Rope and Grass is two number signs; the rope and the grass that
   follow Biscuit after the check are the teaching.
+- **capsules** (great, cool enough for 13): questions took three lines and pushed at the card; all fit on two now. Curtain Call and Unlikely Is Not Never asked the same sentence five times; the rounds have their own jokes and
+  reasons now. I checked every share, twin and wheel by hand: they are right, and slices are truly equal. Still weak: a wheel cut with the plus keys is a counting job; the spin after it is the fun part.

@@ -10,8 +10,8 @@ Sidekick.game(Sidekick.shell({
   tag: "assumes_equal_chances",
   rounds: [
     { kind: "wheel", caps: [3, 5], ask: "The dome is stuck. Make a wheel with the same chance of gold." },
-    { kind: "wheel", die: 5, ask: "The die rolled under the fridge. You need a 5. Make a wheel with the same chance." },
-    { kind: "wheel", parts: [2, 1, 1], want: 1, ask: "Three colors, but this old wheel is lopsided. Cut a fair one: what is the chance of gold?" },
+    { kind: "wheel", die: 5, ask: "The die is lost! Make a wheel with the same chance of a 5." },
+    { kind: "wheel", parts: [2, 1, 1], want: 1, ask: "Lopsided wheel! Cut a fair one with the same chance of gold." },
     { kind: "wheel", caps: [2, 3, 5], ask: "Three colors in the dome. Make a wheel with the same chance of gold." },
     { alt: [
       { kind: "wheel", caps: [4, 3, 2] },

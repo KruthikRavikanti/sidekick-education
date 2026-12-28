@@ -9,14 +9,14 @@ Sidekick.game(Sidekick.shell({
   hint: "How many gold capsules out of all of them? None is 0, all of them is 1.",
   tag: "chance_over_one",
   rounds: [
-    { kind: "gauge", gold: 4, all: 5, ask: "Mia hopes for a gold one. 4 of 5 capsules are gold. What is her chance?" },
-    { kind: "gauge", gold: 10, all: 10, ask: "Birthday machine! All 10 capsules are gold. What is the chance of gold?" },
-    { kind: "load", chance: 0.3, all: 20, trap: 3, ask: "The sign promises gold with a chance of 0.3. Load the dome of 20 and make it true." },
+    { kind: "gauge", gold: 4, all: 5, ask: "Mia hopes for gold. 4 of 5 capsules are gold. What is her chance?" },
+    { kind: "gauge", gold: 10, all: 10, ask: "Birthday machine! All 10 are gold. What is the chance of gold?" },
+    { kind: "load", chance: 0.3, all: 20, trap: 3, ask: "The sign promises a 0.3 chance of gold. Load the 20 capsules." },
     { kind: "load", chance: 0, all: 8, start: 4, trap: 1, ask: "No gold today: the chance must be 0. Fix this dome of 8." },
     { alt: [
       { kind: "load", chance: 1, all: 8, trap: 1, ask: "Gold party! The chance of gold must be 1. Load this dome of 8." },
       { kind: "gauge", gold: 16, all: 20, ask: "Leo wants to know his chance. 16 of 20 capsules are gold." },
-      { kind: "load", chance: 0.75, all: 12, trap: 7, ask: "The new sign says 0.75. Load this dome of 12 and make it true." }
+      { kind: "load", chance: 0.75, all: 12, trap: 7, ask: "The new sign says a 0.75 chance of gold. Load the 12 capsules." }
     ] }
   ],
 }));
