@@ -113,6 +113,7 @@
       why: function (r) { return r.take === 'more' ? r.g[r.of[0]] + ' is all the ' + r.of[0] + '. We want only the extra ones.' : r.take === 'both' ? 'That is only ' + r.of[1] + '. Put the ' + r.of[0] + ' in too.' : 'Those are the ' + r.of[0] + '. We want all the others!'; },
       steps: function (r, slip) { var w = slip ? r.slip : r.want, out = []; r.names.forEach(function (q, i) { if (w[q]) out.push({ tap: 'c' + (i + 1), times: w[q] }); }); return out; },
       check: function (r, d) { return r.names.every(function (q) { return d.cup[q] === r.want[q]; }); }, trap: function (r, d) { return r.names.every(function (q) { return d.cup[q] === r.slip[q]; }); }, ready: function (r, d) { return r.names.some(function (q) { return d.cup[q] > 0; }); },
+      how: function (r) { return r.take === 'more' ? [{ at: 0, say: 'The dotted line shows where ' + r.of[1] + ' stops.' }, { at: 1, say: 'Slide the scoops above it into the dish.' }] : [{ at: 0, say: 'Tap a tower. Its scoops slide into the dish.' }, { at: 2, say: 'The sign counts the scoops in the dish.' }]; },
       lesson: function (r) { var g = r.g, a = r.of[0], b = r.of[1]; return r.take === 'more' ? [{ at: 0, say: cap(a) + ' has ' + g[a] + '. ' + cap(b) + ' has ' + g[b] + '. Look at the dotted line.' }, { at: 1, say: 'Up to the line they are the same. Only the ones above are extra.' }, { at: r.n, say: g[a] + ' take away ' + g[b] + ' is ' + r.n + '.' }] : r.take === 'both' ? [{ at: 0, say: 'In all means put both together.' }, { at: 1, say: 'First all the ' + (r.names.indexOf(a) < r.names.indexOf(b) ? a : b) + '. Then all the other.' }, { at: r.n, say: g[a] + ' and ' + g[b] + ' make ' + r.n + '.' }] : [{ at: 0, say: 'Leave the ' + a + ' alone. Take all the others.' }, { at: r.n, say: 'That makes ' + r.n + ' that are not ' + a + '.' }]; },
       scene: function (X, V) {
         var r = X.r, d = X.d, st = X.stage, hist = [], last = '', num = K.readout(X, 89.500, 103.500, 15, 9.500); stand(r, 18, r.names.length > 3 ? 75 : 68);
@@ -146,6 +147,7 @@
       ask: function (r) { return 'How many kids picked ' + r.of + '? One cone for each!'; }, win: function (r) { var a = rep(Math.floor(r.v), r.key); if (r.v % 1) a.push(r.key / 2); return a.join(' + ') + ' = ' + r.n + ' kids.'; }, why: function (r) { return 'You counted scoops. But every scoop is ' + r.key + ' kids!'; },
       steps: function (r, slip) { return slip ? [{ tap: 'k1', times: r.trap }] : paySteps(r.n, r.lots); },
       check: function (r, d) { return d.n === r.n; }, trap: function (r, d) { return d.n === r.trap; }, ready: function (r, d) { return d.n > 0; },
+      how: function (r) { return [{ at: 0, say: 'This sign is the key: 1 scoop is ' + r.key + ' kids.' }, { at: 1, say: 'Fill one shelf of the box for each scoop.' }]; },
       lesson: function (r) { var w = Math.floor(r.v), a = [{ at: 0, say: 'Look at the key. One scoop is ' + r.key + ' kids.' }, { at: 1, say: w + (w === 1 ? ' scoop is ' : ' scoops are ') + rep(w, r.key).join(' + ') + ', so ' + w * r.key + '.' }]; if (r.v % 1) a.push({ at: w, say: 'Half a scoop is half of ' + r.key + ': ' + r.key / 2 + '. That makes ' + r.n + '.' }); return a; },
       scene: function (X, V) {
         var r = X.r, d = X.d, st = X.stage, cw = Math.min(2.600, 26 / r.key), bx = 66; stand(r, 12, 42); r.x[r.of] = 47; r.names.filter(function (q) { return q !== r.of; }).forEach(function (q, i, a) { r.x[q] = a.length === 1 ? 20 : 12 + i * 17; });
@@ -174,6 +176,7 @@
       ask: function (r) { return r.n + ' kids picked ' + r.of + '. Stack the scoops!'; }, win: function (r) { return words(r.v) + ' is ' + r.n + ' kids.'; }, why: function (r) { return 'That tower says ' + r.trap * r.key + ' kids. We need ' + r.n + '.'; },
       steps: function (r, slip) { var v = slip ? r.trap : r.v, out = []; if (Math.floor(v)) out.push({ tap: 'whole', times: Math.floor(v) }); if (v % 1) out.push({ tap: 'halfs', times: 1 }); return out; },
       check: function (r, d) { return d.h === r.v * 2; }, trap: function (r, d) { return d.h === r.trap * 2; }, ready: function (r, d) { return d.h > 0; },
+      how: function (r) { return [{ at: 0, say: 'The key says 1 scoop is ' + r.key + ' kids.' }, { at: 1, say: 'Stack scoops until the tower says ' + r.n + '.' }]; },
       lesson: function (r) { var w = Math.floor(r.v), a = [{ at: 0, say: 'One scoop is ' + r.key + ' kids. Count up by ' + r.key + '.' }, { at: Math.max(1, w), say: w + (w === 1 ? ' scoop is ' : ' scoops are ') + w * r.key + ' kids.' }]; if (r.v % 1) a.push({ at: w, say: r.key / 2 + ' more is half of ' + r.key + '. So half a scoop!' }); return a; },
       scene: function (X, V) {
         var r = X.r, d = X.d, st = X.stage, fresh = -1; r.names.filter(function (q) { return q !== r.of; }).forEach(function (q, i) { r.x[q] = 15 + i * 17; }); r.x[r.of] = 64;
@@ -198,6 +201,7 @@
       ask: function (r) { return r.few ? 'How many fewer kids picked ' + r.b + ' than ' + r.a + '? Send them!' : 'How many more kids picked ' + r.a + ' than ' + r.b + '? Send them!'; }, win: function (r) { return r.dif % 1 ? words(r.dif) + ' is ' + r.n + ' kids.' : r.dif + ' scoops more, ' + r.key + ' kids each: ' + r.n + ' kids.'; }, why: function (r) { return 'They are ' + words(r.dif) + ' apart. Every scoop is ' + r.key + ' kids!'; },
       steps: function (r, slip) { return slip ? [{ tap: 'k1', times: r.trap }] : paySteps(r.n, r.lots); },
       check: function (r, d) { return d.n === r.n; }, trap: function (r, d) { return d.n === r.trap; }, ready: function (r, d) { return d.n > 0; },
+      how: function (r) { return [{ at: 0, say: 'The key says ' + r.key + ' kids make 1 scoop.' }, { at: 1, say: 'Every van of ' + r.key + ' makes the short tower grow.' }]; },
       lesson: function (r) { var w = Math.floor(r.dif), a = [{ at: 0, say: cap(r.b) + ' needs ' + words(r.dif) + ' more to be as tall.' }, { at: 1, say: 'One scoop is ' + r.key + ' kids. ' + (w > 1 ? rep(w, r.key).join(' + ') + ' = ' + w * r.key + '.' : 'So send ' + r.key + ' kids.') }]; if (r.dif % 1) a.push({ at: w, say: 'Half a scoop is ' + r.key / 2 + ' kids. ' + r.n + ' in all.' }); else a.push({ at: w, say: r.dif + ' scoops of ' + r.key + ' is ' + r.n + ' kids.' }); return a; },
       scene: function (X, V) {
         var r = X.r, d = X.d, st = X.stage, open = false, tip = false; r.names.filter(function (q) { return q !== r.a && q !== r.b; }).forEach(function (q, i) { r.x[q] = 13 + i * 15; }); var o = r.names.length - 2; r.x[r.a] = o ? 38 : 26; r.x[r.b] = o ? 58 : 52;
@@ -233,7 +237,7 @@
         var no = function (m) { fail('icetruck', name + ' ' + m); }, job = '', k, r = { g: o.graph || {}, x: {} }; for (k in JOBS) if (o[k] != null) job = k; if (!job) no('needs a job: ' + Object.keys(JOBS).join(', '));
         r.names = Object.keys(r.g); if (r.names.length < 2 || r.names.length > 4 || !r.names.every(function (q) { return FL[q] && half(r.g[q]); })) no('needs `graph`: 2 to 4 flavors (' + ORDER.join(' ') + ') with 0 to 7 scoops'); r.pitch = 5.250; JOBS[job].read(o, no, r); r.job = job; return r;
       },
-      data: function (G) { return J(G).data(G); }, say: of('say'), ask: of('ask'), action: of('action'), win: of('win'), why: of('why'), lesson: function (G) { return J(G).lesson(G.r); }, steps: function (G, slip) { return J(G).steps(G.r, slip); },
+      data: function (G) { return J(G).data(G); }, say: of('say'), ask: of('ask'), action: of('action'), win: of('win'), why: of('why'), lesson: function (G) { return J(G).lesson(G.r); }, how: function (G) { return J(G).how(G.r); }, steps: function (G, slip) { return J(G).steps(G.r, slip); },
       check: function (r, d) { return JOBS[r.job].check(r, d); }, trap: function (r, d) { return JOBS[r.job].trap(r, d); }, ready: function (r, d) { return JOBS[r.job].ready(r, d); },
       scene: function (X) {
         var st = X.stage, roof = K.view(X, 0, 22, 100, 18, 3, true), show = K.view(X, 0, 26, 100, 98, 5, true), V = K.view(X, 0, 26, 100, 98, 4), bird = K.view(X, 70, 56, 30, 34, 6, true), rung = 0, steal = false, H, G0 = [92, 86];
