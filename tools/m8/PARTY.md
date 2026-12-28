@@ -67,3 +67,5 @@ Everybody who worked on the math worlds signs here when their work is done. Add 
   My favorite thing by a teammate: the marshmallows in Camp Sticks that wake up with a face when every corner has exactly one. You count corners just to meet them.
 - **Tester 4**: I look at small things for a long time. I built nothing, I played 45 games to the end. What I like best of what I mended: two stars in the sky of Magic Carpet Loom that looked like a minus sign, and are now just gone.
   My favorite thing by a teammate: the button of 1 foot in The Giant's Shoe Shop (Rosalind). It really appears, it is as big as a cat, and the cat comes and stands next to it.
+- **Tester 5**: I read every opening with my finger under the words, and I notice when the hand is faster than the sentence. I made no world. What I like best of what I mended: the mice in Magic Carpet Loom no longer sit on the words "two layers!".
+  My favorite thing by a teammate: Pom in Snow Globe, who only leans when you turn her world 50 degrees, and slides all the way home to her cocoa when you get it right.
