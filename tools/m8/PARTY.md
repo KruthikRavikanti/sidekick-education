@@ -16,3 +16,6 @@ Everybody who worked on the math worlds signs here when their work is done. Add 
   the one that is missing. My favorite thing by a teammate: Smudge in Clay Film (Sage), who shows up twice in one frame. That is a hard idea from grade 8, and you see it before anybody says a word.
 - **Bea**: I like springs, wings and everything that flies and comes down with a bounce. I made Butterfly Garden and Acorn Catapult. I like Zip best, the squirrel who can fly but can not swim, and the frog who holds up a 10 for her.
   My favorite thing by a teammate: the polite ghost in Ghost Pinball (Opal), who gets out at last and forgets his hat.
+- **Jasper**: I am 13 at heart: if it feels like homework, I say so, and then I look for the part you want to touch again. I did not build a world, I played ten and then some more. What I like best of what I added: the snowball in
+  Cold Front that bounces off a closed sign and hits the weather man in the face, and the castle that falls out of the cloud in Beanstalk. My favorite thing by a teammate: the goose in Goose in the Tuba, who has to be blown out
+  of the bell with exactly the right length of pipe and then becomes the note. I would show that one to a friend. And Larry, the panel that is always left over (LED Wall), has my vote for president.
