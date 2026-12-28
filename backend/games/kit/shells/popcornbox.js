@@ -93,7 +93,7 @@
       scene: function (X) {
         var r = X.r, st = X.stage, d = X.d, fresh = -1, pull = false, at = function (i) { return [14 + (i % 5) * 18, i < 5 ? 73.4 : 96]; };
         var k = keys(X, [{ id: 'box', face: 'box', text: '10', f: 't', max: 10, label: 'Fill a box of ten' }, { id: 'bit', face: 'bit', text: '1', f: 'o', max: 9, label: 'Pop just one piece' }], function (f, dv) { fresh = f === 't' && dv > 0 ? d.t - 1 : -1; pull = !pull; if (dv > 0) { var a = at(Math.min(9, f === 't' ? d.t - 1 : d.t)); fx.boom(st, 'spark', 50, 44, { n: 8, colors: ['#fff6dc', '#ffd45c'] }); if (f === 't') { fx.boom(st, 'dust', a[0], a[1] - 10, { n: 8, colors: ['#fff6dc', '#ffe3a3'] }); if (X.teach >= 1 || X.help) fx.note(st, a[0], a[1] - 18, d.t * 10, '#ffe3a3'); } } });
-        touch(X, { x: 26, y: 33, w: 52, h: 20, z: 11, on: function () { return X.started() && !X.won(); }, tap: 'box', down: 'box', up: 'undo', left: 'undo', right: 'box' });
+        touch(X, { x: 26, y: 33, w: 52, h: 20, z: 11, on: function () { return X.started() && !X.won(); }, tap: function (x, y) { return x > 36 && x < 70 ? 'box' : null; }, down: 'box', up: 'undo', left: 'undo', right: 'box' });
         return {
           draw: function () { var s = cart(50, 53.4, 0.66, true, pull ? 60 : 0) + plank(3, 73.4, 94) + plank(3, 96, 94), i, show = X.teach >= 1 || X.help || X.won();
             for (i = 0; i < 10; i++) { var a = at(i); if (i < d.t) s += tub(a[0], a[1], 12.4, 10, { t: show ? (i + 1) * 10 : '', pop: i === fresh }); else if (i < r.to / 10 && X.teach >= 2) s += ghost(a[0], a[1], 12.4); }
@@ -236,7 +236,7 @@
       scene: function (X) {
         var r = X.r, st = X.stage, d = X.d, n = r.a / 10, fresh = false, y1 = r.mouse ? 77 : 69, y2 = 96, pt = Math.min(10.4, 87 / n), bx = function (i) { return 50 + (i - (n - 1) / 2) * pt; };
         var k = keys(X, [{ id: 'box', face: 'box', text: '10', f: 't', max: n - 1, label: 'Give away a box of ten', full: 'Keep some for later!' }, { id: 'bit', face: 'bit', text: '1', f: 'o', max: 9, label: 'Give away one piece' }], function (f, dv) { fresh = dv > 0 && f === 't'; if (dv > 0) fx.boom(st, 'dust', bx(n - d.t), y1 - 4, { n: 8, colors: ['#fff6dc', '#ffe3a3'] }); });
-        touch(X, { x: 3, y: y1 - 17, w: 94, h: 19, z: 11, on: function () { return X.started() && !X.won(); }, tap: 'box', down: 'box', up: 'undo' });
+        touch(X, { x: 3, y: y1 - 17, w: 94, h: 19, z: 11, on: function () { return X.started() && !X.won(); }, tap: function (x) { for (var i = 0; i < n - d.t; i++) if (Math.abs(x - bx(i)) < pt / 2) return 'box'; return null; }, down: 'box', up: 'undo' });
         return {
           draw: function () { var s = '', i, won = X.won(), left = n - d.t, show = X.teach >= 1 || X.help || won; if (r.mouse) s += mouse(X, r, bx); else s += tag(50, 43, r.a + ' − ' + r.b + (won ? ' = ' + (r.a - r.b) : ''), 40, 6);
             s += plank(3, y1, 94); for (i = 0; i < n; i++) if (i < left) s += tub(bx(i), y1, 9.6, i === left - 1 ? 10 - d.o : 10, { t: show ? 10 : null }); else s += ghost(bx(i), y1, 9.6);
@@ -266,7 +266,7 @@
       scene: function (X) {
         var r = X.r, st = X.stage, d = X.d, n = r.a / 10, m = (r.a - r.b) / 10, open = false, pt = Math.min(10.4, 87 / n), bx = function (i) { return 50 + (i - (n - 1) / 2) * pt; }, fresh = -1;
         var k = keys(X, [{ id: 'box', face: 'box', text: '10', f: 't', max: 9, label: 'Put down a box of ten' }, { id: 'bit', face: 'bit', text: '1', f: 'o', max: 9, label: 'Put down one piece' }], function (f, dv) { open = false; fresh = dv > 0 ? d[f] - 1 : -1; });
-        touch(X, { x: 3, y: 78, w: 94, h: 18, z: 11, on: function () { return X.started() && !X.won(); }, tap: 'box', right: 'box', down: 'box', up: 'undo', left: 'undo' });
+        touch(X, { x: 3, y: 78, w: 94, h: 18, z: 11, on: function () { return X.started() && !X.won(); }, tap: function () { return null; }, right: 'box', down: 'box', up: 'undo', left: 'undo' });
         return {
           draw: function () { var s = '', i, won = X.won(), see = open || won || X.help || X.teach >= 2, show = X.teach >= 1 || X.help || won, x0 = bx(0) - 7, w = (n - 1) * pt + 14;
             if (r.mouse) s += mouse(X, r, bx, 60); else {

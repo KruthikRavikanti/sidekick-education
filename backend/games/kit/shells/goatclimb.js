@@ -65,6 +65,8 @@
   };
   // act out a list of places, one hop at a time, then do something
   var walk = function (X, h, pts, ms, then) { var i = 0, mine = X.wave, go = function () { if (mine !== X.wave) return; if (i >= pts.length) { if (then) then(); return; } h.hop(pts[i], ms - 60); sound('tick'); fx.boom(X.stage, 'dust', pts[i][0], pts[i][1], { n: 5, size: 0.6 }); i += 1; X.sk.after(fx.calm ? 1 : ms, go); }; go(); };
+  // is the finger on ledge k, or on the goat that stands there?
+  var near = function (L, k, x, y) { if (k < L.lo || k > L.hi) return false; var p = L.at(k); return Math.abs(x - p[0]) < Math.max(5, L.dx / 2) && y > p[1] - 16 && y < p[1] + 10; };
   // the herd on the ridge: one more goat for every round that is done
   var herd = function (X) { var n = X.memo.herd || 0, cs = ['#fffaf0', '#d9b38c', '#f2d9b8', '#b98a6a', '#fff3dc'], s = '', i; for (i = 0; i < n; i++) s += goat(7 + i * 9.2, [54.4, 51.4, 50, 50.6, 53][i], 0.52, { c: cs[i], more: 'class="k-bob" style="animation-delay:-' + i * 0.5 + 's"' }); return s; };
   var touch = function (X, o) { var el = K.touch(X.stage, o); if (el) (X.areas = X.areas || []).push(el); return el; };
@@ -93,7 +95,7 @@
         [r.big, r.sm].forEach(function (v) { var p = L.at(v); K.hot(X, 's' + v, p[0], p[1] - 5, 11, 17, 'Start on ledge ' + v, function () { d.from = d.at = v; d.moved = false; look = false; sound('ding'); h.hop(p, 420); fx.boom(st, 'dust', p[0], p[1], { n: 10 }); X.say(v === r.big ? 'Good spot! Now hop ' + r.sm + ' times.' : 'You can. But ' + r.big + ' is closer! Hop ' + r.big + ' times.'); X.wave += 1; }, 12); });
         var step = function (k) { return function () { if (d.from < 0) { sound('no'); X.say('First tap a flag to pick a start!'); return; } var v = d.at + k; if (v < d.from || v > L.hi) { if (v < d.from) { d.from = d.at = -1; d.moved = false; h.hop(home, 360); sound('tick'); } else sound('no'); return; } d.at = v; d.moved = v !== d.from; look = false; sound('pop'); var p = L.at(v); h.hop(p); fx.boom(st, 'dust', p[0], p[1], { n: 6, size: 0.7 }); if (X.teach >= 1 || X.help) fx.note(st, p[0], p[1] - 16, v, '#fff3b0'); }; };
         X.key('back', 'Back', 20, 28, false, 'Hop back one', step(-1), 4.8, 109); X.key('hop', 'Hop up!', 66, 56, true, 'Hop up one ledge', step(1), 5.4, 109);
-        touch(X, { x: 2, y: 38, w: 96, h: 62, z: 11, on: function () { return X.started() && !X.won() && d.from >= 0; }, tap: 'hop', up: 'hop', right: 'hop', down: 'back', left: 'back' });
+        touch(X, { x: 2, y: 38, w: 96, h: 62, z: 11, on: function () { return X.started() && !X.won() && d.from >= 0; }, tap: function (x, y) { return near(L, d.at, x, y) ? 'hop' : near(L, d.at + 1, x, y) ? 'hop' : null; }, up: 'hop', right: 'hop', down: 'back', left: 'back' });
         return {
           draw: function () { if (!begun) { begun = true; h.put(d.from < 0 ? home : L.at(d.at)); } var s = L.draw({ lit: d.at >= 0 ? d.at : null }), i, show = X.teach >= 1 || X.help || X.won();
             if (d.from >= 0) s += L.arcs(d.from, d.at, show); [r.big, r.sm].forEach(function (v) { var p = L.at(v), on = d.from === v; s += D.line(p[0] - 2.6, p[1], p[0] - 2.6, p[1] - 11, '#8a5a34', 0.8) + D.path('M' + (p[0] - 2.4) + ' ' + (p[1] - 11.4) + 'h7l-1.8 2.8 1.8 2.8h-7z', v === r.big ? '#e8590c' : '#5d8fd6', on ? 'opacity=".45"' : '') + (on ? '' : K.txt(p[0] + 0.3, p[1] - 7.2, v, 3.8, '#fffdf2')); });
@@ -122,7 +124,7 @@
         var r = X.r, st = X.stage, d = X.d, lo = Math.max(0, r.ans - 3), L = stairs(lo, r.a + 1), h = hero(X, 1.02), look = false, begun = false;
         var step = function (k) { return function () { var v = d.at + k; if (v > r.a || v < lo) { sound('no'); return; } d.at = v; d.moved = v !== r.a; look = false; sound(k < 0 ? 'pop' : 'tick'); var p = L.at(v); h.hop(p); fx.boom(st, 'dust', p[0], p[1], { n: 7, size: 0.8 }); if (k < 0) fx.fly(st, '🪨', [p[0] + 4, p[1]], [p[0] - 16, 104], { size: 4, high: 10, ms: 620, spin: -300 }); if (X.teach >= 1 || X.help) fx.note(st, p[0], p[1] - 18, r.a - v, '#fff3b0'); }; };
         X.key('up', 'Back up', 20, 30, false, 'Hop back up one', step(1), 4.6, 109); X.key('hop', 'Hop down!', 66, 56, true, 'Hop down one ledge', step(-1), 5.4, 109);
-        touch(X, { x: 2, y: 36, w: 96, h: 64, z: 11, on: function () { return X.started() && !X.won(); }, tap: 'hop', down: 'hop', left: 'hop', up: 'up', right: 'up' });
+        touch(X, { x: 2, y: 36, w: 96, h: 64, z: 11, on: function () { return X.started() && !X.won(); }, tap: function (x, y) { return near(L, d.at, x, y) || near(L, d.at - 1, x, y) ? 'hop' : null; }, down: 'hop', left: 'hop', up: 'up', right: 'up' });
         return {
           draw: function () { if (!begun) { begun = true; h.left = true; h.put(L.at(d.at)); } var show = X.teach >= 1 || X.help || X.won(), s = L.draw({ lit: d.at }), p = L.at(r.a), a = L.at(r.ans); s += D.line(p[0] + 2.6, p[1], p[0] + 2.6, p[1] - 12, '#8a5a34', 0.8) + D.path('M' + (p[0] + 2.8) + ' ' + (p[1] - 12.4) + 'h7l-1.8 2.8 1.8 2.8h-7z', '#e8590c') + K.txt(p[0] + 5.6, p[1] - 8.2, r.a, 3.6, '#fffdf2') + L.arcs(r.a, d.at, show);
             // home: a little hut that shows itself when the child asks

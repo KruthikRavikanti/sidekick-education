@@ -35,5 +35,7 @@ Test setup: this cloud session has its own Chromium, so setup.sh was not run. I 
 - Weak: the push itself is the big button, not a finger on the domino. In fair-spaces with 56 inches the marks are very fine and one inch is about 4 px, so the keys matter there. In how-many-reach round 1 the dominoes stand on the track as they are taken, so it can be won by filling the row. A real domino would need to stand a bit closer than its height to push the next one; here exactly its height is enough.
 
 ## All my worlds
-- Every kind of round has its own `lesson` and `how` lines. I looked at pictures of the opening example for four games only (skip-count, digit-lights, splash-or-flower, coin-values: the last two only ran to the end, not looked at closely).
+- Every kind of round has its own `lesson` and `how` lines. The opening example ran to the end in all 28 games; I looked at the pictures of four of them.
+- New rule, a tap must land on the real thing: done in Coin Wash, Popcorn Boxes, Snowball Roll, Goat Climb and Domino Night (tapping empty space does nothing; six rounds tried with real taps). NOT done in Firefly Night: a tap anywhere in the sky still catches one in teen-numbers, ten-plus-some, fill-the-ten and digit-lights. `K.flock` was not on the branch yet and the note says the lead has firefly.js open, so I left that file alone.
+- Expedition (given to me at 2:28 PM): not started, because the 2:50 PM note says claim nothing new. It is free for someone else.
 - Nothing here was played by a child, on a real phone, or with sound on. Everything I know comes from the robot and still pictures.

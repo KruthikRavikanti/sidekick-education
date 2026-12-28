@@ -147,7 +147,7 @@
       scene: function (X) {
         var r = X.r, st = X.stage, d = X.d, T = table(X), shown = function () { return X.teach >= 1 || X.help || T.run || X.won(); }, row = function () { var p = [], i; for (i = 0; i < Math.min(d.n, r.ans); i++) p.push(i * r.step); return { pos: p, reach: r.step, end: r.to, lo: 0, extra: T.run ? Math.max(0, d.n - r.ans) : 0 }; }, x = function (v) { return T.x(v, { lo: 0, end: r.to }); };
         X.key('off', 'Put one back', 25, 42, false, 'Put one domino back', function () { if (!d.n) { sound('no'); return; } d.n -= 1; d.moved = d.n > 0; T.reset(); sound('tick'); }, 4.6, 109); X.key('add', 'Take one', 74, 44, true, 'Take one domino', function () { if (d.n >= 20) { sound('no'); X.say('The box is empty! That is a lot of dominoes.'); return; } d.n += 1; d.moved = true; T.reset(); sound('pop'); if (X.teach >= 1 || X.help) { if (d.n <= r.ans) fx.note(st, x(d.n * r.step) - 4, TOP - 22, d.n * r.step, '#fff3c4'); } }, 5.4, 109);
-        touch(X, { x: 4, y: 62, w: 92, h: 38, z: 11, on: function () { return X.started() && !X.won(); }, tap: 'add', scrub: { x: ['off', 'add'] }, per: 9 });
+        touch(X, { x: 4, y: 62, w: 92, h: 38, z: 11, on: function () { return X.started() && !X.won(); }, tap: function () { return null; }, scrub: { x: ['off', 'add'] }, per: 9 });
         return {
           table: T,
           draw: function () { var w = row(), c = COLORS[X.memo.kind % 6], i, s = ticks(w, x, r.step, function (v) { return v === 0 || v === r.to || X.teach >= 2 || X.help || X.won() ? v : ''; }); if (!shown()) w.pos = []; s += T.draw(w);

@@ -140,7 +140,7 @@
       scene: function (X) {
         var r = X.r, st = X.stage, d = X.d, base = 96, u = 2.86, show = false, spin = 0, lx = 20, rx = 55, kx = 84, move = function (dv) { return function () { var v = d.n + dv; if (v < 0 || v > 18) { sound('no'); return; } d.n = v; d.moved = v > 0; show = false; spin += dv * 40; sound(v === 10 ? 'ding' : 'tick'); fx.boom(st, 'dust', rx, base, { n: 5, size: 0.8, colors: ['#ffffff', '#dbe7fa'] }); }; };
         X.key('less', 'Smaller', 27, 34, false, 'Make the ball one smaller', move(-1), 4.6, 108); X.key('more', 'Roll it!', 71, 44, true, 'Roll the ball one bigger', move(1), 4.8, 108);
-        touch(X, { x: 38, y: 50, w: 60, h: 48, z: 11, on: function () { return X.started() && !X.won(); }, tap: 'more', scrub: { x: ['less', 'more'] }, per: 5 });
+        touch(X, { x: 38, y: 50, w: 60, h: 48, z: 11, on: function () { return X.started() && !X.won(); }, tap: function (x, y) { var R = d.n ? d.n * u / 2 : 7; return Math.abs(x - rx) < Math.max(7, R + 2) && Math.abs(y - base + R) < Math.max(8, R + 2) ? 'more' : null; }, scrub: { x: ['less', 'more'] }, per: 5 });
         return {
           draw: function () {
             var s = '', i, y = base, up = show || X.won(), hint = X.teach >= 2 || X.help, R = d.n * u / 2, kr = r.keep * u / 2, topL = base - r.tot * u, topR = base - (up ? (d.n + r.keep) * u : 0); s += shade(lx, base, 11);
@@ -240,7 +240,7 @@
       scene: function (X) {
         var r = X.r, st = X.stage, d = X.d, free = false, rad = function (v) { return 2.6 + Math.sqrt(v) * 1.5; }, live = function () { return X.teach >= 1 || X.help || free || X.won(); }, mv = function (k) { return function () { var v = d.n + k; if (v < 0 || v > 48) { sound('no'); return; } d.n = v; d.moved = v > 0; free = false; sound(Math.abs(k) > 1 ? 'pop' : 'tick'); }; };
         X.key('back', '− 1', 18, 28, false, 'One smaller', mv(-1), 5, 108); X.key('one', '+ 1', 50, 30, true, 'Roll one more on', mv(1), 5, 108); X.key('ten', '+ 10', 82, 30, true, 'Roll ten more on', mv(10), 5, 108);
-        touch(X, { x: 50, y: 48, w: 48, h: 46, z: 11, on: function () { return X.started() && !X.won(); }, tap: 'one', scrub: { x: ['back', 'one'] }, per: 4 });
+        touch(X, { x: 50, y: 48, w: 48, h: 46, z: 11, on: function () { return X.started() && !X.won(); }, tap: function (x, y) { var R = d.n ? rad(d.n) : 7; return Math.abs(x - 84.5) < R + 3 && Math.abs(y - 79 + R) < R + 6 ? 'one' : null; }, scrub: { x: ['back', 'one'] }, per: 4 });
         return {
           draw: function () {
             var s = '', t = r.first + d.n, a = live() ? Math.max(-9, Math.min(9, (t - r.tot) * (r.tot > 40 ? 0.7 : 1.1))) : 0, g = P.grad(['#d9a066', '#a86f3c']), show = X.teach >= 1 || X.help || X.won(), y = 79, bl = function (x, v, o) { o = o || {}; var R = rad(v); return ball(x, y - R, R, { t: o.t != null ? o.t : v, gold: v % 10 === 0 && v > 0, size: Math.max(5, R * 0.86), more: o.more }); };
