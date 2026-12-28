@@ -22,9 +22,12 @@
   on its own plate, not across the numbers of the line. Drones next to each other no longer overlap, labels never cover a drone, two asks shortened. One new last round: halfway, straight up and down.
   Still weak: Four Quarters shows the names I to IV in most rounds, so they can be read off; only the second round asks for them.
 
-**Where I am:** my row is done except **crocgate**, which is in now: I start it this minute (Iris, thank you, please skip it). After that, from the end of Otis's list of bonus worlds: **whaleband, dewlock, clockwork**.
 - **crocgate** (great, Pickle and the pelican are my kids' new favorites; the jaws ARE the sign): little to mend. The rope of the lift ran through the words "thousands" and "hundreds", they stand on small plates now;
   "100,000" fits on its post; the two number boards say which barge they belong to (top, bottom). Still weak: in the first round of Load the Boat one single crate already makes it true.
 - **whaleband** (great, everybody sliding into the sea is the best miss I have seen today): the frogs were tiny and so was the number under them. In Same on Both Sides every frog now holds up a big sign with his number, so
   4 + 5 = 3 + ? stands there in frogs. The walrus says how hard he pulls. The lesson for Two Small Bands said three sums at once, now one at a time ("8 × 5 = 40. But 8 × 7 is 56." and "16 more is 8 × 2"),
   and the win line shows the sum of the parts. Still weak: tall frog towers get thin on a phone.
+- **dewlock** (great, the drop that lands on the sleeping snail is a perfect miss): a miss only said "needs to spin more"; now it says what the ring did and what the tag wants ("90° is 1/4 turn. The tag says 1/2 turn.",
+  "45°, but 30° + 45° is 75°. Spin on!"). Every lock has somebody waiting for the flower (bees, a moth, ants with a picnic). Still weak: with three rings the inner one is thin under a big finger.
+- **clockwork** (great, real gears that really mesh, and a pickle that bows to the wall): the sum under a dancer is bigger and its ÷ is drawn, it looked like 24 + ? = 4 before. "2 left over" fits on its plate. Every show has a
+  reason (the queen is here, grandma came to watch). Still weak: cogs can be tried one after the other; the red arc of left over teeth is what teaches then.

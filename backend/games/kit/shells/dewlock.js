@@ -39,12 +39,14 @@
   var at = function (a, r) { return [CX + Math.sin(a * RAD) * r, CY - Math.cos(a * RAD) * r]; }, xy = function (q) { return q[0].toFixed(2) + ' ' + q[1].toFixed(2); };
   // a piece of a ring between two angles
   var band = function (a0, a1, r1, r2) { if (a1 - a0 >= 359.900) return 'M' + xy(at(0, r2)) + 'A' + r2 + ' ' + r2 + ' 0 1 1 ' + xy(at(180, r2)) + 'A' + r2 + ' ' + r2 + ' 0 1 1 ' + xy(at(0, r2)) + 'ZM' + xy(at(0, r1)) + 'A' + r1 + ' ' + r1 + ' 0 1 0 ' + xy(at(180, r1)) + 'A' + r1 + ' ' + r1 + ' 0 1 0 ' + xy(at(0, r1)) + 'Z'; var big = a1 - a0 > 180 ? 1 : 0; return 'M' + xy(at(a0, r2)) + 'A' + r2 + ' ' + r2 + ' 0 ' + big + ' 1 ' + xy(at(a1, r2)) + 'L' + xy(at(a1, r1)) + 'A' + r1 + ' ' + r1 + ' 0 ' + big + ' 0 ' + xy(at(a0, r1)) + 'Z'; };
-  var gcd = function (a, b) { return b ? gcd(b, a % b) : a; }, part = function (t) { if (!t) return '0'; var g = gcd(t, 360); return t / g + '/' + 360 / g + ' turn'; };
+  var gcd = function (a, b) { return b ? gcd(b, a % b) : a; }, part = function (t) { if (!t) return '0'; var g = gcd(t, 360); return t / g + '/' + 360 / g + ' turn'; }, PART = part;
   // one line at a time in a lesson: a line for every press, and the ones left over after the last press
   var pace = function (lines, steps) { var n = steps.reduce(function (a, q) { return a + (q.times || 1); }, 0), L = lines.length; return lines.map(function (l, q) { return typeof l === 'object' ? l : { at: q ? (n >= L ? Math.floor(q * n / L) : Math.min(n, q)) : 0, say: l }; }); };
 
   S.shell.add('dewlock', function (spec) {
     sky = SKIES[spec.sky] ? spec.sky : 'moon';
+    // who is waiting for the flower. It changes from round to round
+    var WHO = ['Mossy wants the flower awake.', 'The bees want breakfast!', 'A moth lost her way home.', 'The ants planned a picnic!', 'The whole garden is waiting!'];
     return K.build('dewlock', spec, {
       picks: ['🌸', '🌻', '🌷', '🌹', '🌼', '🌺'], pickKey: 'blooms', pickLabel: 'Hide this flower in the lock', lines: ['Pick a flower to wake up!', 'Tap the glass 3 times!'], intro: 'Pick a flower. Then ring the glass!',
       host: '🐌', hostLabel: 'Mossy the snail', emoji: '💧', done: 'The whole garden is awake!', last: 'Last lock. You can do it!', askSize: 4.500, cheerAt: [50, 60],
@@ -57,8 +59,8 @@
       data: function (G) { return { t: G.r.from.slice(), sel: 0 }; },
       say: function (G) { return G.r.list.length > 1 ? 'Spin every ring as far as its tag says!' : 'Grab the ring and spin it!'; },
       ask: function (G) {
-        var r = G.r, q = r.list[0], one = r.list.length === 1; if (r.kind === 'part') return one ? 'Mossy wants the flower awake. Spin the ring {' + q[0] + '/' + q[1] + '} of a turn!' : 'Read each tag. How far must each ring turn?';
-        if (r.kind === 'deg') return one ? 'The tag says ' + q + ' degrees. How much of a turn is that?' : 'The tags say degrees. What part of a turn is each?'; if (r.kind === 'add') return one ? 'Spin it ' + q[0] + ' degrees, and then ' + q.slice(1).join(' and ') + ' more!' : 'Each ring turns once, and then some more!';
+        var r = G.r, q = r.list[0], one = r.list.length === 1; if (r.kind === 'part') return one ? 'Mossy wants the flower awake. Spin the ring {' + q[0] + '/' + q[1] + '} of a turn!' : WHO[G.index % 5] + ' How far must each ring turn?';
+        if (r.kind === 'deg') return one ? 'The tag says ' + q + ' degrees. How much of a turn is that?' : WHO[G.index % 5] + ' What part of a turn is each tag?'; if (r.kind === 'add') return one ? 'Spin it ' + q[0] + ' degrees, and then ' + q.slice(1).join(' and ') + ' more!' : WHO[G.index % 5] + ' Turn each ring, then turn on!';
         return one ? 'The wind turned it ' + q[0] + ' degrees. It must stand at ' + q[1] + '!' : 'The wind turned them a bit. Finish every turn!';
       },
       action: 'Let it drop!',
@@ -136,7 +138,7 @@
           draw: paint,
           point: function () { if (hold || ball || !(guide() || X.teach) || X.solo || (!guide() && d.moved)) return null; for (var i = 0; i < n; i++) if (d.t[i] !== r.need[i]) { if (d.sel !== i) return [tagX(i) + 2, 106]; return d.t[i] < r.need[i] ? [76, 120] : [30, 120]; } return null; },
           miss: function () {
-            var i, bad = 0; for (i = n - 1; i >= 0; i--) if (d.t[i] !== r.need[i]) bad = i; var short = d.t[bad] < r.need[bad], nm = n > 1 ? ['The outside ring', n > 2 ? 'The middle ring' : 'The inside ring', 'The inside ring'][bad] : 'The ring'; X.say(bad ? 'So close! It is stuck in there.' : 'Splat! Poor Mossy.'); fall(function () { X.say(nm + (short ? ' needs to spin more.' : ' spun too far.')); }); X.later(7200, function () { touched(); X.say(X.askFor()); });
+            var i, bad = 0; for (i = n - 1; i >= 0; i--) if (d.t[i] !== r.need[i]) bad = i; var short = d.t[bad] < r.need[bad], nm = n > 1 ? ['The outside ring', n > 2 ? 'The middle ring' : 'The inside ring', 'The inside ring'][bad] : 'The ring'; X.say(bad ? 'So close! It is stuck in there.' : 'Splat! Poor Mossy.'); fall(function () { var v = d.t[bad], w = r.need[bad], part = function (t) { return PART(t).replace(' ', '\u00a0'); }; X.say(!v ? nm + ' did not turn yet. Give it a spin!' : r.kind === 'part' ? (+part(v).split(/\D/)[1] < 13 ? v + '° is ' + part(v) + '. The tag says ' + r.tag[bad].replace(' ', '\u00a0') + '.' : v + '° is ' + (short ? 'less' : 'more') + ' than ' + r.tag[bad] + '.') : r.kind === 'deg' ? part(v) + ' is ' + v + '°. The tag says ' + w + '°.' : v + '°, but ' + (r.kind === 'more' ? 'it must stand at ' + w + '°' : r.tag[bad] + ' is ' + w + '°') + (short ? '. Spin on!' : '. Too far!')); }); X.later(7200, function () { touched(); X.say(X.askFor()); });
           },
           win: function () {
             var fl = (X.memo.fl || []).slice(); while (fl.length <= X.index) fl.push(null); fl[X.index] = pick(); X.memo.fl = fl; X.say('Plip, plip, plip!'); hold = null;
