@@ -10,9 +10,9 @@ Sidekick.game(Sidekick.shell({
   tag: "range_as_center",
   rounds: [
     { span: [3, 6, 8, 13], trap: [0, 7] },
-    { span: [8, 8, 8, 8, 8], trap: [0, 8] },
+    { span: [2, 11, 12, 14, 15], trap: [0, 12] },
     { tune: 8, spread: 4, start: [2, 5, 8, 11, 14] },
     { tune: 7, spread: 12, start: [6, 7, 7, 7, 8] },
-    { alt: [{ span: [2, 11, 12, 14, 15], trap: [0, 12] }, { tune: 9, spread: 10, start: [7, 8, 9, 10, 11] }, { tune: 6, spread: 3, start: [0, 4, 6, 8, 12] }] }
+    { alt: [{ span: [8, 8, 8, 8, 8], trap: [0, 8] }, { tune: 9, spread: 10, start: [7, 8, 9, 10, 11] }, { tune: 6, spread: 3, start: [0, 4, 6, 8, 12] }] }
   ],
 }));

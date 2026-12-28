@@ -83,7 +83,7 @@
       }
     },
     round: {
-      how: function (r) { return ['The sled sits on ' + r.n + '. Zoom until the flags fit.', { at: Math.abs(r.z - r.from), say: 'Now push it down to the closest flag.' }]; },
+      how: function (r) { return ['The sled sits on ' + r.n + '. Zoom until the flags fit.', { at: Math.abs(r.z - r.from), say: r.half ? 'Right on top of the hill? Halfway goes up.' : 'Now push it down to the closest flag.' }]; },
       lesson: function (r) { var lo = Math.floor(r.v / r.u) * r.u, a = show(lo, r.places), b = show(lo + r.u, r.places); return [{ whole: 'Whole numbers are 1 apart.', tenth: 'A tenth is one place after the point.', hundredth: 'A hundredth is two places after the point.' }[r.to], 'So our two flags are ' + a + ' and ' + b + '.', r.half ? r.n + ' is right on top. Halfway goes up!' : r.n + ' is closer to ' + show(r.ans, r.places) + '. Push it down!']; },
       read: function (o, bad) { var U = { whole: 1000, tenth: 100, hundredth: 10 }, v = milli(o.n), u = U[o.to], t = milli(o.trap); if (v == null || !u || t == null || v % u === 0) bad('needs `n` as text, `to` (whole, tenth or hundredth) and a `trap` as text'); var ans = Math.floor((v + u / 2) / u) * u, z = { whole: 0, tenth: 1, hundredth: 2 }[o.to], tz = len(o.trap); if (t === ans || tz > 2 || (t !== Math.floor(v / [1000, 100, 10][tz]) * [1000, 100, 10][tz] && t !== (Math.floor(v / [1000, 100, 10][tz]) + 1) * [1000, 100, 10][tz]) || tz === z) bad('the `trap` must be the flag beside the sled at another zoom'); return { n: o.n, v: v, to: o.to, u: u, z: z, ans: ans, places: z, trap: t, tz: tz, from: z === 0 ? 2 : 0, half: v % u === u / 2 }; },
       data: function (r) { return { z: r.from, side: 0 }; }, say: 'Zoom until the flags fit. Then push the sled down to the closest flag.', action: 'Race on!',
@@ -170,6 +170,7 @@
       picks: ['🧣', '🧤', '🐟', '⭐', '❄️', '🍩'], pickKey: 'scarves', pickLabel: 'Take this on the sled', lines: ['Pick something for the ride!', 'Polish the sled! Tap it 3 times.'], intro: 'Pick something for the ride. Polish the sled!',
       host: '🐧', hostLabel: 'Tuck, the racing penguin', emoji: '🛷', done: 'The whole valley is cheering!', last: 'Last run of the day. You can do it!', askSize: 4.4, cheerAt: [50, 30],
       read: function (o, name) { if (!KIND[o.kind]) fail('luge', name + ' needs a `kind`: ' + Object.keys(KIND).join(', ')); var r = KIND[o.kind].read(o, function (t) { fail('luge', name + ' ' + t); }); r.kind = o.kind; return r; },
+      like: function (r) { return r.kind + (r.kind === 'round' && r.half ? ' halfway' : ''); },   // a sled right on top is its own sort of round, so it is never the first example
       data: function (G) { return of(G).data(G.r); }, say: function (G) { return of(G).say; }, ask: function (G) { return of(G).ask(G.r); }, action: function (G) { return of(G).action; }, win: function (G) { return of(G).win(G.r); }, why: function (G) { return of(G).why(G.r); },
       steps: function (G, slip) { return of(G).steps(G.r, slip); }, lesson: function (G) { return KIND[G.r.kind].lesson(G.r); }, how: function (G) { return KIND[G.r.kind].how(G.r); }, check: function (r, d) { return KIND[r.kind].check(r, d); }, trap: function (r, d) { return KIND[r.kind].trap(r, d); }, ready: function (r, d) { return KIND[r.kind].ready(r, d); },
       scene: function (X) {

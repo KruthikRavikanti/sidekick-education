@@ -260,7 +260,7 @@
   // "Watch one first": what to do, and what the parts are
   var HOW = {
     overlap: function (r) { return ['Each hill is a team. The bar under it is its spread.', 'Pull both hills out until the spread is ' + r.s + '.', { at: Math.round(r.s / r.step) - 1, say: 'Now look who stands on the other side. A little, or a lot?' }]; },
-    jump: function (r) { return ['The yellow pole is one stride. Make it one MAD: ' + r.s + '.', { at: r.s - 1, say: 'Now jump from the first mean to the flag.' }]; },
+    jump: function (r) { return ['One spread (MAD) is ' + r.s + '. Pull the yellow pole out to ' + r.s + '.', { at: r.s - 1, say: 'Now jump from the first mean to the flag.' }]; },
     award: function () { return ['Slide each flag to the player in the middle.', { at: 8, say: 'The cup is for the higher middle.' }, { at: 9, say: 'The target is for the shorter box.' }]; },
     rope: function (r) { return ['Everyone holds a rope to the pole. Slide it until it stands straight.', { at: r.m - r.from, say: 'Now cut all the rope into equal shares.' }]; },
     fold: function (r) { return ['Line them up. The higher ones hop right.', { at: r.need, say: 'Now pull both edges in, past 2 players each.' }]; },

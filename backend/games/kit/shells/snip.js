@@ -28,8 +28,10 @@
   var HEX = ['#ffc9de', '#ffe8a1', '#ffc9c9', '#bfe3ff', '#d0bfff', '#c3fae8'];
   var CAPS = ['A slanted patch. Its base is b. Its height h goes straight up.', 'Snip the corner off one end. Slide it to the other end.', 'A rectangle! Same cloth, so the area is base × height.', 'A triangle is half of a slanted patch: base × height ÷ 2.'];
   S.shell.add('snip', function (spec) {
+    // a game with slanted patches only does not tell about triangles yet: one new idea at a time
+    var caps = (spec.rounds || []).some(function (o) { return (o.alt || [o]).some(function (q) { return q.tri; }); }) ? CAPS : CAPS.slice(0, 3);
     return K.build('snip', spec, {
-      picks: ['🌸', '⭐', '🍓', '🐟', '🌙', '🍀'], pickKey: 'cloths', pickLabel: 'Sew with this cloth', lines: ['Pick your cloth!', 'Watch the scissors trick!'], intro: 'Pick a cloth. Watch the trick!', playTaps: 4,
+      picks: ['🌸', '⭐', '🍓', '🐟', '🌙', '🍀'], pickKey: 'cloths', pickLabel: 'Sew with this cloth', lines: ['Pick your cloth!', 'Watch the scissors trick!'], intro: 'Pick a cloth. Watch the trick!', playTaps: caps.length,
       host: '🧶', hostLabel: 'The quilt maker', bg: 'linear-gradient(#fff5f5 0%, #ffe3e3 100%)', emoji: '✂️', done: 'The quilt is finished!', last: 'Last patch. You can do it!', askSize: 4.1,
       read: function (o, name) {
         var int = function (v, a, b) { return typeof v === 'number' && v % 1 === 0 && v >= a && v <= b; }, p = o.para || o.tri, tri = !o.para;
@@ -51,7 +53,7 @@
       scene: function (X) {
         var r = X.r, st = X.stage, d = X.d, tools = X.teach >= 1, s = 0, flag = '', col = function () { return HEX[X.memo.kind] || HEX[0]; };
         var view = st.sprite({ html: '', w: 100, h: 62, x: 50, y: 56, z: 3, label: 'The patch' }); view.el.style.pointerEvents = 'none';
-        var W = K.watch(X, CAPS);
+        var W = K.watch(X, caps);
         var read = X.g(st.sprite({ html: '', w: 50, h: 9.5, x: 50, y: 94, z: 6, label: 'Your number' })); read.el.style.pointerEvents = 'none';
         var D = K.dial(X, { tapeW: 50, after: function () { flag = ''; } });
         if (tools && r.tri) X.key('twin', '+ twin', 88, 21, true, 'Give the triangle a twin, turned round', function () { s = s ? 0 : 2; sound('ding'); }, 3.9, 94, 10);
@@ -74,7 +76,7 @@
         };
         return {
           draw: function () {
-            var out = '', f, shown = X.help || X.won();
+            var out = '', f, shown = X.won() || (X.help && X.sk.round.attempts > 0);   // help is also on after the opening example, and that must not show the answer
             if (W.on()) {
               f = W.at();
               if (f < 3) out += patch(5, 3, 2, false, f, 0, ['base b', 'height h'], [8, 6, 84, 42]) + (f === 2 ? K.txt(50, 58, 'area = base × height', 4.6, '#1c7ed6') : '');

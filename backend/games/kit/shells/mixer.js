@@ -69,7 +69,7 @@
       var made = function (stage) { var p = stage.get('pot'); return p ? (r.pick ? 'tin' + p.data.pick : p.data.a + ':' + p.data.b) : null; };
       var path = function (a, b) { return [{ tap: 'moreA', times: a }, { tap: 'moreB', times: b }]; };
       var words = function () { var P = PAIRS[pair]; return { A: P[0], B: P[2], ca: P[1], cb: P[3] }; };
-      var askFor = function () { var w = words(); return str(o.ask || ('The recipe is ' + r.a + ' ' + w.A + ' for every ' + r.b + ' ' + w.B + '. ' + (r.pick ? 'Which tin will match the sample? Tap it.' : 'This pot needs ' + (r.onA ? r.A + ' ' + w.A : r.B + ' ' + w.B) + '. Mix it to match the sample.'))); };
+      var askFor = function () { var w = words(); return str(o.ask || ((r.pick ? 'The recipe is ' : '') + r.a + ' ' + w.A + ' for every ' + r.b + ' ' + w.B + '. ' + (r.pick ? 'Which tin will match the sample? Tap it.' : 'This pot needs ' + (r.onA ? r.A + ' ' + w.A : r.B + ' ' + w.B) + '. Match the sample!'))); };
       var L = teachIt(r);
       return {
         demo: !!demo, askNow: function () { var w = words(); return r.pick ? 'Which tin matches ' + r.a + ' ' + w.A + ' for every ' + r.b + ' ' + w.B + '?' : 'The recipe: ' + r.a + ' ' + w.A + ' for every ' + r.b + ' ' + w.B + '.'; }, how: L.how, lines: L.lines,

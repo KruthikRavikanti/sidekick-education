@@ -37,7 +37,7 @@
       say: function (G) { return G.r.rule ? 'Tap a number to feed the machine. Watch what comes out. Then build its rule.' : 'Tap a number to feed the machine. Watch what comes out. Then work out the new one.'; },
       ask: function (G) { return G.r.rule ? 'My rule: times what, then plus what?' : 'What comes out for ' + G.r.q + '?'; }, action: G_action,
       // the example that opens the game: what to do, and what the parts are
-      how: function (G) { var r = G.r; return ['Tap a number to feed it. See what pops out.', { at: 2, say: r.rule ? 'Now turn the dials until the rule fits the table.' : 'See it? The rule is ' + law(r) + '. Use it on ' + r.q + '.' }]; },
+      how: function (G) { var r = G.r, a = r.feeds[0], y = r.m * a + r.b; if (r.rule) return ['Tap a number to feed it. See what pops out.', { at: 2, say: r.m > 1 ? '1 more in, ' + r.m + ' more out. So times ' + r.m + '.' : 'Every number comes out ' + r.b + ' bigger. So plus ' + r.b + '.' }].concat(r.m > 1 && r.b ? [{ at: 1 + r.m, say: 'But ' + a + ' makes ' + y + ', not ' + r.m * a + '. So plus ' + r.b + ' too.' }] : []); return ['Tap a number to feed it. See what pops out.', { at: 2, say: 'See it? The rule is ' + law(r) + '. Use it on ' + r.q + '.' }]; },
       // what a tutor would say while the hand plays the same kind of round
       lesson: function (G) {
         var r = G.r, a = r.feeds[0], y = r.m * a + r.b, all = 99;
