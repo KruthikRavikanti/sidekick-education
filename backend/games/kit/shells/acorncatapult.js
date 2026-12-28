@@ -80,11 +80,14 @@
   };
   var banks = function (w) { var snow = season === 'snow', g = P.grad(snow ? ['#ffffff', '#c7d9ee', '#8fa9c8'] : ['#9ac653', '#6f9a3c', '#8a5a34']), s = g.def; if (w) s += D.path('M-2 79H' + (w - 2) + 'q3 .4 2.600 4l-2 24q-.6 4 -4 6H-2z', g.url) + (snow ? '' : P.grass(0, 79.600, w - 1, '#7fb24a', 9)); return s + D.path('M-2 ' + (LINE + 17) + 'Q24 ' + (LINE + 14.500) + ' 50 ' + (LINE + 16.500) + 'T102 ' + (LINE + 15.500) + 'V126H-2z', g.url); };
   // friends on the far bank. They hold up a 10 for a good landing and an umbrella for a splash
-  var judges = function (n, mood, x0, x1) { var s = '', i, k, x; n = Math.max(1, Math.min(5, n)); for (i = 0; i < n; i++) { x = n === 1 ? (x0 + x1) / 2 : x0 + (x1 - x0) * i / (n - 1); s += D.oval(x, 78.600, 4.600, 0.9, 'rgba(60,30,10,.22)') + '<g class="k-bob" style="animation-delay:-' + i * 0.5 + 's' + (mood === 'yay' ? ';animation-duration:.6s' : '') + '">' + D.pic(JUDGE[i], x, 74, 8.600) + (mood === 'yay' ? '<g class="k-pop" style="animation-delay:' + i * 0.1 + 's">' + D.line(x + 3.400, 74, x + 3.400, 68, '#8a5526', 0.8) + D.rect(x - 0.6, 61.500, 8, 6.800, '#fffdf4', 1.200, 'stroke="#e0a13a" stroke-width=".7"') + K.txt(x + 3.400, 66.500, 10, 4.800, '#d9480f') + '</g>' : mood === 'wet' ? D.pic('☂️', x, 67, 9) : '') + '</g>'; } return s; };
+  var judges = function (n, mood, x0, x1, treat) { var s = '', i, k, x; n = Math.max(1, Math.min(5, n)); for (i = 0; i < n; i++) { x = n === 1 ? (x0 + x1) / 2 : x0 + (x1 - x0) * i / (n - 1); s += D.oval(x, 78.600, 4.600, 0.9, 'rgba(60,30,10,.22)') + '<g class="k-bob" style="animation-delay:-' + i * 0.5 + 's' + (mood === 'yay' ? ';animation-duration:.6s' : '') + '">' + D.pic(JUDGE[i], x, 74, 8.600) + (treat && mood === 'yay' ? D.pic(treat, x - 3.600, 76.500, 5.600) : '') + (mood === 'yay' ? '<g class="k-pop" style="animation-delay:' + i * 0.1 + 's">' + D.line(x + 3.400, 74, x + 3.400, 68, '#8a5526', 0.8) + D.rect(x - 0.6, 61.500, 8, 6.800, '#fffdf4', 1.200, 'stroke="#e0a13a" stroke-width=".7"') + K.txt(x + 3.400, 66.500, 10, 4.800, '#d9480f') + '</g>' : mood === 'wet' ? D.pic('☂️', x, 67, 9) : '') + '</g>'; } return s; };
   // up and down in an arc
   var arc = function (x0, y0, x1, y1, h, q) { return [x0 + (x1 - x0) * q, y0 + (y1 - y0) * q - 4 * h * q * (1 - q)]; };
   var trail = function (x0, y0, x1, y1, h, c, upto) { var s = '', i, n = 16; for (i = 1; i < n * (upto == null ? 1 : upto); i++) { var a = arc(x0, y0, x1, y1, h, i / n); s += D.circ(a[0], a[1], 0.75, c || '#ffffff', 'stroke="rgba(80,40,10,.4)" stroke-width=".3"'); } return s; };
   var sum = function (r) { return r.a + (r.op === '+' ? ' + ' : ' − ') + r.b; };
+  // a tap on Zip where nothing is to be done: she says something
+  var SAYS = ['I can fly. I can not swim!', 'Chk chk! Is it snack time?', 'My cap is a real acorn cap.', 'The frog gave my last dive a 10.', 'Ready! Tail is fluffy.'], said = 0;
+  var chat = function (X) { X.say(SAYS[said++ % SAYS.length]); sound('pop'); X.later(2300, function () { X.say(X.askFor()); }); };
   var MODES = {};
 
   /* ============================================================ load: a basket on a seesaw. Add and take away within ten */
@@ -107,13 +110,14 @@
       var r = X.r, st = X.stage, d = X.d, A = { tilt: -1, drop: 0, zip: null, turn: 0, pose: 'sit', mood: '', trail: 0, step: 1, peek: false, shut: true, bite: false, wob: 0, tok: 0 }, SX = 20.500, PX = 10, BX = 19, lidOn = function () { return r.lid && !X.demo && !X.help && !X.won() && !A.peek && A.shut; };
       var plankY = function (x) { return 74.500 + (x - PX) * A.tilt * -0.24; }, restY = function () { return 74.500 + (SX - PX) * 0.24; };   // the squirrel's end starts low
       var cell = function (i) { return [BX - 12.800 + (i % 5) * 6.400, 36.600 + Math.floor(i / 5) * 7.400]; };
-      var reset = function () { A.tok += 1; A.tilt = -1; A.drop = 0; A.zip = null; A.pose = 'sit'; A.turn = 0; A.mood = ''; A.trail = 0; A.bite = false; A.wob = 0; };
+      var reset = function () { A.tok += 1; A.tilt = -1; A.drop = 0; A.zip = null; A.pose = 'sit'; A.turn = 0; A.mood = ''; A.trail = 0; A.bite = false; A.wob = 0; A.peek = false; };
       var move = function (dv) { return function () { var v = d.x + dv; if (v < 0 || v > 10) { sound('no'); return; } reset(); d.x = v; d.moved = true; sound('tick'); }; };
       X.key('left', '◀', 13, 16, false, 'Slide the log one step back', move(-1), 5, 115, 12); X.key('right', '▶', 87, 16, false, 'Slide the log one step on', move(1), 5, 115, 12);
       var LG = hold(X, { w: 17, h: 17, at: function () { return [AX(d.x), LINE - 2]; }, value: function () { return d.x; }, min: 0, max: function () { return 10; }, want: function (x) { return Math.round((x - 27.500) / 6.400); }, inc: 'right', dec: 'left' });
       // the basket: a tap peeks under the lid. The ring on the rope lets it fall
       K.hot(X, 'basket', BX, 41, 34, 16, r.lid ? 'Peek into the basket' : 'The basket', function () { if (!lidOn()) { sound('tick'); A.jig = 1; X.sk.after(500, function () { A.jig = 0; X.draw(); }); return; } A.peek = true; sound('pop'); X.later(1900, function () { A.peek = false; sound('tick'); }); });
       K.hot(X, 'ring', 42.500, 42, 11, 13, 'Pull the ring and let the basket fall', function () { if (!d.moved) { sound('no'); X.say('First park the log. Where will she land?'); return; } sound('pop'); letGo(X); });
+      K.hot(X, 'zip', SX - 1, 67, 11, 14, 'Zip the squirrel', function () { A.hop = true; chat(X); X.sk.after(420, function () { A.hop = false; X.draw(); }); });
       // the second number really happens: acorns drop in, or the jay carries some off
       var second = function () { if (A.step) return; A.step = 1; A.fresh = true; var i; if (r.op === '+') { for (i = 0; i < r.b; i++) X.sk.after(i * 90, function () { sound('pop'); }); } else if (r.b) { sound('toot'); fx.fly(st, '', [cell(Math.max(0, r.ans))[0], 40], [110, 41], { html: '<svg viewBox="-10 -8 20 18" style="width:100%">' + jay(0, 0, 1) + '</svg>', size: 20, ms: 1500, high: 3 }); } X.draw(); X.sk.after(1500, function () { if (r.lid && !A.shut) sound('chop'); A.shut = true; X.draw(); }); };
       if (!fx.calm && !X.gate) { A.step = 0; A.shut = false; X.sk.after(X.solo ? 1700 : 700, second); }
@@ -128,7 +132,7 @@
         begin: function () { if (!fx.calm) { A.step = 0; A.shut = false; X.sk.after(800, second); } },
         draw: function () {
           var s = '', i, open = !lidOn(), help = X.teach >= 1 || X.help, n = A.step ? r.ans : r.a, by = A.drop * 24, jig = A.jig ? ' class="k-shake"' : '';
-          s += judges(X.index + (X.won() ? 1 : 0), A.mood, 47, 93) + creek(0, 10, AX, X.won() ? r.ans : null);
+          s += judges(X.index + (X.won() ? 1 : 0), A.mood, 47, 93, X.index === X.total - 1 ? X.pick() : '') + creek(0, 10, AX, X.won() ? r.ans : null);
           if (A.trail) s += trail(SX, restY() - 0.6, AX(r.ans), LINE - 3, r.ans ? 14 + r.ans * 2.700 : 5, '#ffffff', A.trail);
           s += log(AX(d.x), LINE - 1, A.bite ? '' : X.pick(), A.wob, 'class="' + (A.wob ? 'k-shake' : 'k-bob') + '"');
           if (help && !X.won()) s += '<g class="k-glow">' + D.path('M' + (AX(d.x) - 9.500) + ' ' + (LINE - 1) + 'l-2.400 -2v4zM' + (AX(d.x) + 9.500) + ' ' + (LINE - 1) + 'l2.400 -2v4z', '#ffffff') + '</g>';
@@ -136,7 +140,7 @@
           // the oak branch, the seesaw
           s += D.path('M-3 27Q14 25 24 27.500T46 26', 'none', 'stroke="#7a4a2a" stroke-width="3.400"') + D.path('M-3 26Q14 24 24 26.500T46 25', 'none', 'stroke="#a86f42" stroke-width="1"') + ['#f08a3c', '#e4572e', '#f7b733', '#e4572e'].map(function (c, i) { return season === 'snow' ? '' : D.path('M' + [4, 33, 46, 24][i] + ' ' + [28, 27, 26, 26][i] + 'q3 -3 6 0 -3 3 -6 0z', c); }).join('');
           s += D.path('M' + PX + ' 79.500l-4 0 4 -6.500 4 6.500z', '#8a5526', 'stroke="#5e3514" stroke-width=".5"'); s += '<g transform="rotate(' + (Math.atan(-0.24 * A.tilt) * 57.300).toFixed(1) + ' ' + PX + ' 74.500)">' + D.rect(PX - 11.500, 73.700, 23.500, 2, '#d29a5c', 1, 'stroke="#7a4a2a" stroke-width=".5"') + D.rect(PX - 11.500, 72.900, 7, 1.400, '#e4572e', 0.6) + '</g>';
-          if (!A.zip) s += zip(SX - 0.6, plankY(SX - 0.6) - 0.3, 0.86, { pose: X.won() ? 'yay' : 'sit' });
+          if (!A.zip) s += zip(SX - 0.6, plankY(SX - 0.6) - (A.hop ? 3.500 : 0.3), 0.86, { pose: X.won() || A.hop ? 'yay' : 'sit' });
           // the basket: two rows of five
           s += '<g transform="translate(' + (-A.drop * 12).toFixed(1) + ' ' + by.toFixed(1) + ')"><g' + jig + '>' + (A.drop ? D.path('M' + (BX - 9) + ' 33l2 -5M' + (BX + 9) + ' 33l-2 -5', 'none', 'stroke="#e8d3a8" stroke-width=".9"') : D.path('M' + BX + ' 27L' + (BX - 13) + ' 32M' + BX + ' 27L' + (BX + 13) + ' 32', 'none', 'stroke="#e8d3a8" stroke-width=".9"')) + P.crate(BX, 49.500, 36, 18, '#c98a52') + D.rect(BX - 16.500, 32.400, 33, 15.800, '#fff0cc', 1.400, 'stroke="#7a4a2a" stroke-width=".6"') + D.line(BX - 16, 40.300, BX + 16, 40.300, '#e6cf9c', 0.6);
           for (i = 0; i < 10; i++) { var c = cell(i), more = i >= r.a && r.op === '+', gone = r.op === '−' && i >= r.ans && i < r.a; s += D.circ(c[0], c[1] + 0.3, 2.700, 'rgba(150,100,40,.14)'); if (i < n) s += acorn(c[0], c[1], 2.750, more ? '#ffc736' : '#e07b2a', A.fresh && more ? 'class="k-fall" style="animation-delay:' + (i - r.a) * 0.09 + 's"' : ''); else if (gone && A.step) s += D.circ(c[0], c[1] + 0.3, 2.500, 'none', 'stroke="#b5793a" stroke-width=".5" stroke-dasharray="1 .8"'); }
@@ -203,7 +207,7 @@
       return {
         draw: function () {
           var s = '', i, k, n1 = s0 + dir * d.p, left = r.b - d.p, far = Math.abs(HX - at(10)) , y = topY(), side = r.up ? -1 : 1;
-          s += judges(X.index + (X.won() ? 1 : 0), A.mood, r.up ? 48 : 14, r.up ? 92 : 66) + creek(r.lo, r.hi, at, X.won() ? (r.up ? r.a : r.ans) : null);
+          s += judges(X.index + (X.won() ? 1 : 0), A.mood, r.up ? 48 : 14, r.up ? 92 : 66, X.index === X.total - 1 ? X.pick() : '') + creek(r.lo, r.hi, at, X.won() ? (r.up ? r.a : r.ans) : null);
           // the steps she has: used ones orange, the rest blue
           if (r.up) { var real = A.mood === 'wet' ? s0 + d.p : r.a; s += P.plank(50, 33, 52, 10.500, '') + K.txt(36, 35.800, r.b + ' +', 7.400, '#4a2408') + D.rect(44, 28.600, 12, 8.800, '#fffdf4', 1.600, 'stroke="#7a4a2a" stroke-width=".6"') + K.txt(50, 35.700, d.p || '?', 7.400, '#d9480f') + K.txt(65, 35.800, '= ' + real, 7.400, real === r.a ? '#4a2408' : '#c2255c'); }
           else { var w = r.b * 6.200 + 6; s += D.rect(50 - w / 2, 27.600, w, 10, '#7a4a2a', 2) + D.rect(50 - w / 2, 27, w, 9.800, '#fff0cc', 2, 'stroke="#c98a52" stroke-width=".9"'); for (i = 0; i < r.b; i++) s += acorn(50 + (i - (r.b - 1) / 2) * 6.200, 31.700, 2.450, i < d.p ? '#ff8a1e' : '#4fa8ff', A.pip && i === d.p - 1 ? 'class="k-pop"' : ''); A.pip = false; if (d.p && d.p <= r.b) { var x9 = function (i) { return 50 + (i - (r.b - 1) / 2) * 6.200; }; s += D.path('M' + (x9(0) - 2) + ' 38.800v1.400H' + (x9(d.p - 1) + 2) + 'v-1.400', 'none', 'stroke="#e07a1a" stroke-width=".8"') + halo((x9(0) + x9(d.p - 1)) / 2, 46, d.p, 5.600, '#d9600a'); if (left && show()) s += D.path('M' + (x9(d.p) - 2) + ' 38.800v1.400H' + (x9(r.b - 1) + 2) + 'v-1.400', 'none', 'stroke="#2f86d8" stroke-width=".8"') + halo((x9(d.p) + x9(r.b - 1)) / 2, 46, left + ' left', 5, '#1f6fc0'); } }

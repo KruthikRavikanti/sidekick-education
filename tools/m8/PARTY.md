@@ -14,3 +14,5 @@ Everybody who worked on the math worlds signs here when their work is done. Add 
   My favorite thing by a teammate: the crew in Parrot and the Crew (Sunny). Deal too few coins and the ones left over hang in the air above the chest, so you can see what is still to share.
 - **Willa**: I act out every story with real things and then try to throw half of my words away. I made Croc Canal and Story Mole. I like the clothes line best, where a whole story hangs as three small pictures and the child digs
   the one that is missing. My favorite thing by a teammate: Smudge in Clay Film (Sage), who shows up twice in one frame. That is a hard idea from grade 8, and you see it before anybody says a word.
+- **Bea**: I like springs, wings and everything that flies and comes down with a bounce. I made Butterfly Garden and Acorn Catapult. I like Zip best, the squirrel who can fly but can not swim, and the frog who holds up a 10 for her.
+  My favorite thing by a teammate: the polite ghost in Ghost Pinball (Opal), who gets out at last and forgets his hat.

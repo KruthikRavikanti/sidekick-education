@@ -86,6 +86,9 @@
     if (n >= 5) return s + '<g opacity=".9">' + D.path('M' + (x - 3) + ' ' + (y - 14) + 'q-2 8 3 13 5 -5 3 -13 -3 4 -6 0z', '#cfeaa0', 'stroke="#6b9a3f" stroke-width=".6"') + '</g>';
     return s + g.def + '<g class="' + (wig ? 'k-shake' : 'k-bob') + '"' + (wig ? ' style="animation-iteration-count:infinite"' : '') + '>' + (n > 3 ? P.glow(x, y - 7, 11, '#fff59d', 0.8) : '') + D.path('M' + x + ' ' + (y - 17) + 'v2', 'none', 'stroke="#fff" stroke-width=".7"') + D.path('M' + x + ' ' + (y - 15.500) + 'q-6 2 -4.600 8 1.400 5 4.600 7.500 3.200 -2.500 4.600 -7.500 1.400 -6 -4.600 -8z', g.url, 'stroke="#2f6b38" stroke-width=".6"') + '<path d="M' + (x - 4.500) + ' ' + (y - 9) + 'q4.500 2.400 9 0M' + (x - 3.800) + ' ' + (y - 5.500) + 'q3.800 2 7.600 0" fill="none" stroke="#f7d768" stroke-width=".7"/>' + P.face(x, y - 11.200, 0.62, n > 3 ? 'happy' : 'sleep') + '</g>';
   };
+  // a tap on Mo: he is always eating and always hoping
+  var SAYS = ['Munch, munch. Mmm, leaf!', 'One day I will fly too.', 'Is that dot for me?', 'I painted my hat myself.', 'Do I look like a butterfly yet?'], said = 0;
+  var chat = function (X) { X.say(SAYS[said++ % SAYS.length]); sound('pop'); X.later(2300, function () { X.say(X.askFor()); }); };
   var fork = function (name) { return function (G, slip) { return MODES[G.r.kind][name](G, slip); }; };
   var MODES = {};
 
@@ -117,6 +120,7 @@
       var set = function (dv) { return function () { var v = d.tag + dv; if (v < 0 || v > 20) { sound('no'); return; } calm(); d.tag = v; d.moved = true; sound('tick'); }; };
       X.key('less', '−1', 33, 13, false, 'One less on the tag', set(-1), 5, 109, 11); X.key('more', '+1', 71, 13, true, 'One more on the tag', set(1), 5, 109, 11);
       K.touch(st, { x: 41, y: 102, w: 22, h: 15, z: 12, on: function () { return X.started() && !X.won(); }, up: 'more', down: 'less', right: 'more', left: 'less' });
+      K.hot(X, 'mo', 89, 107, 14, 15, 'Mo the caterpillar', function () { A.mof = true; chat(X); fx.boom(st, 'spark', 90, 104, { n: 8, size: 0.7 }); X.sk.after(600, function () { A.mof = false; X.draw(); }); });
       // the gold drop: a dot that nobody copies
       var gold = X.g(st.sprite({ id: 'gold', html: '<svg viewBox="-6 -6 12 12" style="width:100%;height:100%;overflow:visible"><g class="k-bob">' + dot(0, 0, 4.300, 'gold') + '</g></svg>', w: 12, h: 12, x: 13, y: 106, z: 14, drag: true, kind: 'gold', label: 'A gold drop. It makes just one dot' }));
       var put = function (s, sp) { var i, best = -1, m = 1e9; for (i = 0; i < 10; i++) if (free(i)) { var q = at(i, s === 'L' ? -1 : 1), e = Math.pow(q[0] - sp.x, 2) + Math.pow(q[1] - sp.y, 2); if (e < m) { m = e; best = i; } } sp.home(); if (best < 0) { sound('no'); return; } calm(); d.gs = s; d.gi = best; d.moved = true; pop = 'g'; sound('ding'); var z = at(best, s === 'L' ? -1 : 1); fx.boom(st, 'star', z[0], z[1], { n: 10, size: 0.8 }); X.draw(); };
@@ -138,7 +142,7 @@
           gold.el.style.opacity = d.gs ? 0 : 1; gold.lock(!!d.gs || X.won());
           M.flock.forEach(function (f, i) { if (f && (i !== X.index || A.home)) { var q = SEAT[i]; if (q) s += '<g class="k-bob" style="animation-delay:-' + i * 0.6 + 's">' + bfly(q[0], q[1], 0.13, { pal: PAL[f[3]], L: up(f[0]), R: up(f[1]), mood: 'happy', idle: 0.5 + i * 0.1 }) + '</g>'; } });
           if (!on) { s += cocoon(50, 70, born); V.set(s); return; }
-          if (n < 5 || !A.out) s += grow(n, 90, 114, X.solo);
+          if (n < 5 || !A.out) s += grow(n, 90, A.mof ? 112 : 114, X.solo || A.mof);
           else s += grow(5, 90, 114);
           s += D.path('M4 110Q13 117 22 110 17 103 13 103.500 8 103 4 110z', '#5fae5a', 'stroke="#2f7a45" stroke-width=".6"') + D.path('M5 110.300q8 1.500 16 0', 'none', 'stroke="#bfe88f" stroke-width=".5"') + K.txt(13, 120, 'just 1', 4, '#ffffff', 'middle', ' style="paint-order:stroke" stroke="#2f6b43" stroke-width="1"');
           if (!A.home) s += bfly(A.x, A.y, A.s, { pal: pal, L: d.tw, R: d.tw, gL: d.gs === 'L' ? d.gi : -1, gR: d.gs === 'R' ? d.gi : -1, holes: !X.won(), flap: A.flap, tilt: A.tilt, idle: X.won() ? 0 : 2.600, mood: X.won() ? 'happy' : A.note ? 'wow' : 'happy', hat: X.pick(), pop: pop, lit: lit }); pop = null;
@@ -225,6 +229,7 @@
         var slid = false, dn = null, sp = X.g(st.sprite({ id: 'bug' + i, html: pic(i), w: 31, h: 30, x: HX[i], y: HY, z: 14 + i, drag: true, kind: 'bug', value: i, label: 'Butterfly ' + r.bugs[i].join(' and '), tap: function () { if (st.picked) st._pick(null); if (slid || X.won() || !X.started()) return; X.wave += 1; X.say(X.askFor()); wake(i); X.draw(); } })); bugs.push(sp); was.push('');
         sp.el.addEventListener('pointerdown', function (e) { dn = [e.clientX, e.clientY]; slid = false; }); sp.el.addEventListener('pointermove', function (e) { if (dn && Math.abs(e.clientX - dn[0]) + Math.abs(e.clientY - dn[1]) > 7) slid = true; }); sp.el.addEventListener('pointerup', function () { dn = null; });
       });
+      K.hot(X, 'mo', 90, 117, 14, 11, 'Mo the caterpillar', function () { chat(X); });
       return {
         draw: function () {
           var s = '', i, n = X.index, o = Math.min(0.62, n * 0.1 + A.night * 0.42);
