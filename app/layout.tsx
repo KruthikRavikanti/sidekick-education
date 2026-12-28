@@ -6,6 +6,7 @@ import "./games.css";
 import "./lessons.css";
 import "./color-blocks.css";
 import "./portal.css";
+import "./tour.css";
 import { AccountSessionProvider } from "@/components/account-session";
 
 export const metadata: Metadata = {

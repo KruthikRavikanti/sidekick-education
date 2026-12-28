@@ -6,6 +6,7 @@ import type { AvatarKey } from "@/lib/account-types";
 import { useAccountSession } from "./account-session";
 import { useState } from "react";
 import { errorMessage } from "@/lib/account-api";
+import { advanceTour } from "./tour";
 
 export const AVATARS: {
   key: AvatarKey;
@@ -71,11 +72,13 @@ export function AccountShell({
           {kind !== "account" && (
             <button
               className="text-button"
-              onClick={() =>
+              data-tour="switch"
+              onClick={() => {
+                advanceTour("switch", "pick-child");
                 void toPicker().catch((caught) =>
                   setError(errorMessage(caught)),
-                )
-              }
+                );
+              }}
             >
               <Users size={16} aria-hidden="true" />
               Switch profile
