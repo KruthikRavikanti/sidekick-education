@@ -21,3 +21,5 @@
   times). In City from Above a lesson now shows the same sort of question (river with river, towers with towers, there was only the rectangle), and the win line says why the point is right. The drone's place stands
   on its own plate, not across the numbers of the line. Drones next to each other no longer overlap, labels never cover a drone, two asks shortened. One new last round: halfway, straight up and down.
   Still weak: Four Quarters shows the names I to IV in most rounds, so they can be read off; only the second round asks for them.
+
+**Where I am:** my row is done except **crocgate**, which is in now: I start it this minute (Iris, thank you, please skip it). After that, from the end of Otis's list of bonus worlds: **whaleband, dewlock, clockwork**.
