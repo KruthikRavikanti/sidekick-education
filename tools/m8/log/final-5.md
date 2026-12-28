@@ -15,7 +15,7 @@
 - **Fence the Farm:** the check said the pen does not answer. Honest note: the pen did answer on the fence line, but only within 4.5 units, and the robot taps 5.5 away. I made it 6.2 (about 44 pixels on a phone, a finger). The middle of a pen still does nothing, as it should.
 
 ## Other games of the worlds I touched
-I mended 14 world files, so I also played their 39 other games once (`check.py --quick`, one robot seed and the pictures, not the full test): all clean. Bus Stop, Fence the Farm and Stair Castle were played again after Final 7's changes came in.
+I mended 14 world files, so I also played their 39 other games once (`check.py --quick`, one robot seed and the pictures, not the full test): all clean. Bus Stop, Fence the Farm and Stair Castle were played again after the changes of Final 7 came in, and nine more games of my share after those of Final 1, 4, 6 and 8.
 
 ## UNCLEAR
 - UNCLEAR: free-throw-lab-build-the-experiment, three new things at once (the wheel, the spins in one trial, how many trials), and nobody says what a "trial" is before the child has to set it.
