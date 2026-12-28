@@ -45,23 +45,29 @@
       if (!Array.isArray(t) || !whole(t[0]) || !whole(t[1]) || t[0] < 2 || t[0] > 12 || t[1] < 1 || t[1] > t[0] || t[1] * den === num * t[0]) fail('smoothie', name + ' needs a `trap`: [marks, clip] that is not the answer');
       return { a: a, b: b, c: c, d: d, den: den, num: num, trap: t };
     }
-    function build(o, index, solo, name) {
-      var r = read(o, name), onDone = null, onMissed = null;
+    function build(o, index, solo, name, demo) {
+      var r = read(o, name), onDone = null, onMissed = null, again = false;
       var teach = solo ? 0 : (o.teach == null ? (index === 0 ? 2 : index === 1 ? 1 : 0) : +o.teach);
-      var gate = index === 0 && !solo && spec.play !== false, see = o.see == null ? index < 2 && !solo : !!o.see;
+      var gate = index === 0 && !solo && !demo && spec.play !== false, see = o.see == null ? index < 2 && !solo : !!o.see;
       var hints = solo ? [] : (Array.isArray(o.hints) ? o.hints : o.hint ? [o.hint] : Array.isArray(spec.hints) ? spec.hints : spec.hint ? [spec.hint] : []);
       if (!solo && !hints.length) fail('smoothie', name + ' is a guided round with no hint');
       var tag = str(o.tag || spec.tag || 'known_slip');
       var askText = str(o.ask || ('{' + r.a + '/' + r.b + '} and {' + r.c + '/' + r.d + '} cup. How full?'));
       var play = function (m, k) { var out = []; if (m > 2) out.push({ tap: 'marksMore', times: m - 2 }); if (k > 0) out.push({ tap: 'up', times: k }); return out; };
-      var steps = function (m, k) { return (gate ? [{ tap: 'pick1' }, { tap: 'blend', times: 4 }] : []).concat(play(m, k)); };
+      var steps = function (m, k) { return (gate && !again ? [{ tap: 'pick1' }, { tap: 'play', times: 4 }] : []).concat(play(m, k)); };
+      // the words of the opening example (`how`, what to do) and of a lesson after two misses (`lines`, why)
+      var fr = function (a, b) { return '{' + a + '/' + b + '}'; }, by = function (n) { for (var l = [], v = n; v <= r.den; v += n) l.push(v); return l.join(', '); }, cuts = r.den - 2, A = r.a * r.den / r.b, C2 = r.c * r.den / r.d, all = cuts + r.num, One = function (s) { return s.charAt(0).toUpperCase() + s.slice(1); };
+      var how = ['Two pours are in the jug. Tap + marks to cut it in equal parts.', { at: cuts, say: 'Now slide the red clip up to the top.' }];
+      var lines = r.b === r.d ? ['Both pours are ' + NAMES[r.b] + '. The pieces are the same size!', { at: 1, say: 'So cut the jug in ' + NAMES[r.b] + ' too.' }, { at: cuts, say: 'Count the pieces: ' + r.a + ' + ' + r.c + ' = ' + r.num + '.' }, { at: all, say: 'Still ' + NAMES[r.b] + '! Pouring does not make a piece smaller.' }].filter(function (l) { return cuts > 1 || l.at !== 1 || /^Count/.test(l.say); })
+        : [One(NAMES[r.b]) + ' and ' + NAMES[r.d] + '? Different sizes! Find marks that fit both.', { at: 1, say: 'Count by ' + r.b + ': ' + by(r.b) + '. By ' + r.d + ': ' + by(r.d) + '. Both hit ' + r.den + '!' }, { at: cuts, say: fr(r.a, r.b) + ' is ' + A + ' small ' + (A > 1 ? 'pieces' : 'piece') + '. ' + fr(r.c, r.d) + ' is ' + C2 + '.' }, { at: all, say: A + ' + ' + C2 + ' = ' + r.num + ' pieces. So ' + fr(r.num, r.den) + ' of the jug.' }];
       return {
+        how: how, lines: lines, askNow: function () { return askText; }, gated: gate, comeBack: function () { again = true; this.back = true; },   // after a lesson: no opening step this time, and the help stays on
         id: 'order' + (index + 1), phase: solo ? 'solo' : 'guided', action: see ? 'Serve!' : 'Pour!', scene: 'paper', height: 126,
         say: o.say || (solo ? 'Last order. You can do it!' : gate ? 'First make a smoothie! Then put the clip at the top.' : see ? 'Change the marks. Slide the clip to the top.' : 'Guess first! Set the clip, then pour.'),
         hints: hints.slice(0, 3),
         win: solo ? '' : str(o.win || ('Yes! {' + r.a + '/' + r.b + '} + {' + r.c + '/' + r.d + '} = {' + r.num + '/' + r.den + '}.')),
         setup: function (stage, sk) {
-          var step = gate ? 0 : 2, whirs = 0, m = 2, k = 0, moved = false, won = false, wave = 0, help = false, poured = see, k2, JX = 50, JT = 30, JH = 58, JW = 30;
+          var open = gate && !again, step = open ? 0 : 2, whirs = 0, m = 2, k = 0, moved = false, won = false, wave = 0, help = again, poured = see, k2, JX = 50, JT = 30, JH = 58, JW = 30;
           var started = function () { return step === 2; }, B = function () { return FRUITS[(fruit + 1) % FRUITS.length]; };
           stage.block({ x: 0, y: 0, w: 100, h: 126, color: 'linear-gradient(#fff1d6 0%, #ffe6bd 74%, #7fc9c0 74%, #68b8ae 100%)', round: 0, z: 1 });
           stage.block({ x: 3, y: 8, w: 94, h: 15, color: 'rgba(255,255,255,.97)', border: 'border', round: 3.6, z: 4 });
@@ -74,21 +80,21 @@
           var frac = function (a, b, size) { return '<span style="display:inline-flex;flex-direction:column;align-items:center;font:700 ' + size + 'cqw/1 Fredoka,sans-serif"><span>' + a + '</span><span style="width:100%;height:.35cqw;background:currentColor;margin:.25cqw 0"></span><span>' + b + '</span></span>'; };
 
           // ---- making a smoothie: pick a fruit, then run the blender
-          var blender = stage.sprite({ id: 'blend', html: '', w: 44, h: 50, x: 50, y: 58, z: 8, hidden: !gate, label: 'The blender. Tap to blend.', tap: function (sp) {
+          var blender = stage.sprite({ id: 'play', html: '', w: 44, h: 50, x: 50, y: 58, z: 8, hidden: !open, label: 'The blender. Tap to blend.', tap: function (sp) {
             if (step !== 1) { tell('Pick a fruit first!'); return; }
             whirs += 1; sp.shake(); sound('chop'); stage.burst(50, 44, [FRUITS[fruit][0]]);
-            if (whirs >= 4) { step = 2; sound('yes'); feel('😋'); sp.hide(); tools.forEach(function (t) { t.show(); }); ask.set(askText); stage.burst(50, 56, ['🥤', '✨']); }
+            if (whirs >= 4) { step = 2; sound('yes'); feel('😋'); sp.hide(); tools.forEach(function (t) { t.show(); }); ask.set(askText); stage.burst(50, 56, ['🥤', '✨']); if (made[index].started) made[index].started(); }
             paint();
           } });
           var dots = [];
-          if (gate) FRUITS.forEach(function (f, i) {
+          if (open) FRUITS.forEach(function (f, i) {
             dots.push(stage.sprite({ id: 'pick' + (i + 1), html: '<div style="width:100%;height:100%;box-sizing:border-box;border-radius:50%;background:#ffffff;border:.4cqw solid ' + K.EDGE + ';box-shadow:0 .8cqw 0 ' + K.EDGE + ';display:flex;align-items:center;justify-content:center;font-size:8cqw;line-height:1;cursor:pointer">' + f[0] + '</div>', w: 13.6, h: 13.6, x: 11.5 + i * 15.4, y: 104, z: 12, label: 'Pick this fruit', tap: function () {
               if (step !== 0) return; fruit = i; step = 1; dots.forEach(function (d) { d.hide(); }); sound('ding'); feel('😀'); ask.set(LINES[1]); paint();
             } }));
           });
 
           // ---- the jug, its ruler and the clip
-          var jug = stage.sprite({ html: '', w: 76, h: JH + 8, x: JX, y: JT + JH / 2, z: 3, hidden: gate, label: 'The jug' }); jug.el.style.pointerEvents = 'none';
+          var jug = stage.sprite({ html: '', w: 76, h: JH + 8, x: JX, y: JT + JH / 2, z: 3, hidden: open, label: 'The jug' }); jug.el.style.pointerEvents = 'none';
           var jugHtml = function () {
             var A = FRUITS[fruit], Bc = B(), ha = poured ? r.a / r.b * JH : 0, hb = poured ? r.c / r.d * JH : 0, i, marks = '', showClip = teach >= 1 || help;
             for (i = 0; i <= m; i++) marks += '<span style="position:absolute;left:0;right:0;bottom:' + (i / m * JH).toFixed(3) + 'cqw;height:0;border-top:.35cqw solid rgba(5,74,41,' + (i === 0 || i === m ? 0.9 : 0.55) + ')"></span>';
@@ -106,14 +112,14 @@
             var nm = m + dm, nk = dm ? 0 : k + dk; if (nm < 2 || nm > 12 || nk < 0 || nk > nm) { jug.shake(); sound('no'); return; }
             m = nm; k = nk; moved = true; if (!see) poured = false; wave += 1; ask.set(askText); paint(); sound(dm ? 'chop' : 'tick');
           };
-          var key = function (id, text, x, w, hot, label, fn) { return stage.sprite({ id: id, html: tile(text, hot, 4.4), w: w, h: 13, x: x, y: 104, z: 9, hidden: gate, label: label, tap: fn }); };
+          var key = function (id, text, x, w, hot, label, fn) { return stage.sprite({ id: id, html: tile(text, hot, 4.4), w: w, h: 13, x: x, y: 104, z: 9, hidden: open, label: label, tap: fn }); };
           var tools = [jug, key('marksLess', '− marks', 13, 22, false, 'Fewer marks on the jug', function () { set(-1, 0); }), key('marksMore', '+ marks', 37, 22, true, 'More marks on the jug', function () { set(1, 0); }),
             key('down', '▼', 66, 15, false, 'Slide the clip down one mark', function () { set(0, -1); }), key('up', '▲', 86, 15, true, 'Slide the clip up one mark', function () { set(0, 1); })];
           for (k2 = 0; k2 < total; k2++) stage.sprite({ id: 'star' + k2, emoji: tally[k2] === undefined ? '⚪' : '🥤', size: 3.8, x: 96.6 - (total - 1 - k2) * 5, y: 4.4, z: 6, label: 'Order ' + (k2 + 1) });
-          var mark = function (good) { if (tally[index] === undefined) tally[index] = good; };
+          var mark = function (good) { if (demo) return; if (tally[index] === undefined) tally[index] = good; };
           var hand = stage.sprite({ emoji: '👆', size: 8, x: 50, y: 50, z: 25, float: true }); hand.el.style.pointerEvents = 'none'; hand.hide();
           var paint = function () {
-            if (gate && step < 2) blender.set({ html: '<div style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;opacity:' + (step === 1 ? 1 : 0.4) + ';cursor:pointer"><div style="width:26cqw;height:30cqw;box-sizing:border-box;border:.5cqw solid ' + K.EDGE + ';border-radius:2cqw 2cqw 5cqw 5cqw;background:linear-gradient(0deg,' + FRUITS[fruit][1] + ' ' + (whirs * 25) + '%,rgba(255,255,255,.8) ' + (whirs * 25) + '%);display:flex;align-items:center;justify-content:center;font-size:11cqw;line-height:1">' + (step === 1 && whirs < 4 ? FRUITS[fruit][0] : '') + '</div><div style="width:32cqw;height:9cqw;box-sizing:border-box;border:.5cqw solid ' + K.EDGE + ';border-radius:2cqw;background:#5d6b7a;display:flex;align-items:center;justify-content:center;color:#ffd45c;font:700 4cqw/1 Fredoka,sans-serif">' + (step === 1 ? '●○○○○'.slice(0, 0) + new Array(whirs + 1).join('●') + new Array(5 - whirs).join('○') : '') + '</div></div>', w: 44, h: 50 });
+            if (open && step < 2) blender.set({ html: '<div style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;opacity:' + (step === 1 ? 1 : 0.4) + ';cursor:pointer"><div style="width:26cqw;height:30cqw;box-sizing:border-box;border:.5cqw solid ' + K.EDGE + ';border-radius:2cqw 2cqw 5cqw 5cqw;background:linear-gradient(0deg,' + FRUITS[fruit][1] + ' ' + (whirs * 25) + '%,rgba(255,255,255,.8) ' + (whirs * 25) + '%);display:flex;align-items:center;justify-content:center;font-size:11cqw;line-height:1">' + (step === 1 && whirs < 4 ? FRUITS[fruit][0] : '') + '</div><div style="width:32cqw;height:9cqw;box-sizing:border-box;border:.5cqw solid ' + K.EDGE + ';border-radius:2cqw;background:#5d6b7a;display:flex;align-items:center;justify-content:center;color:#ffd45c;font:700 4cqw/1 Fredoka,sans-serif">' + (step === 1 ? '●○○○○'.slice(0, 0) + new Array(whirs + 1).join('●') + new Array(5 - whirs).join('○') : '') + '</div></div>', w: 44, h: 50 });
             jug.set({ html: jugHtml(), w: 76, h: JH + 8 });
             state.data.m = m; state.data.k = k; state.data.moved = moved; state.data.started = started();
             var at = null, need = m * r.num % r.den !== 0;
@@ -122,7 +128,7 @@
               else if (teach >= 2 ? need : !moved) at = [41, 111];
               else if (teach >= 2 ? k * r.den !== r.num * m : k === 0) at = [(teach >= 2 && k * r.den > r.num * m ? 66 : 86) + 3, 111];
             }
-            if (at) { hand.show(); hand.moveTo(at[0], at[1]); } else hand.hide();
+            if (at && !demo) { hand.show(); hand.moveTo(at[0], at[1]); } else hand.hide();
           };
           paint();
 
@@ -139,7 +145,7 @@
             var sticker = stage.get('star' + index); if (sticker) sticker.set({ emoji: '🥤' }).pop();
             sk.after(see ? 0 : 900, function () { sound('yes'); stage.burst(JX, JT + 10, ['🥤', '✨', FRUITS[fruit][0]]); });
             ask.set('{' + k + '/' + m + '} cup. Slurp!');
-            K.cheer(stage, sk, K.streak(tally, index), 50, 30);
+            if (!demo) K.cheer(stage, sk, K.streak(tally, index), 50, 30);
             if (index === total - 1) sk.after(1900, function () { var first = tally.filter(function (x) { return x === true; }).length; ask.set('All served! ' + first + ' of ' + total + ' first try.'); stage.burst(72, 6, ['🎉', '🥤', '⭐']); sk.confetti(); });
           };
         },
@@ -153,12 +159,17 @@
         ready: function (stage) { var d = stage.get('state'); return !!(d && d.data.started && d.data.moved && d.data.k > 0); }
       };
     }
+    // a sister round for the opening example and for "Let's do one together": the same kind of problem with other numbers, full help, and nothing in it is counted
+    var used = [], sort = function (x) { return x.add[0][1] === x.add[1][1]; }, sister = function (i, easy) {
+      var me = used[i], list = rounds.slice(0, last), back = list.slice(0, i).reverse(), on = list.slice(i + 1), pool = easy ? on.concat(back) : back.concat((rounds[last].alt || []).filter(function (x) { return x !== me; }), on);
+      var best = pool.filter(function (x) { return sort(x) === sort(me); })[0], D = build(Object.assign({}, best || me, { teach: 2, see: true }), Math.min(i, last - 1), false, 'a lesson', true); D.same = !best; return D;
+    };
     var last = rounds.length - 1, made = rounds.map(function (o, i) {
       var solo = i === last, pick = solo && Array.isArray(o.alt) && o.alt.length ? S.pick(o.alt) : o;
       if (solo && Array.isArray(o.alt)) o.alt.forEach(function (x, j) { read(x, 'the last round, variant ' + (j + 1)); });
-      return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
+      used[i] = pick; return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
     });
-    return { title: spec.title, emoji: spec.emoji || '🥤', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🥤', rounds: made };
+    return { demo: sister, title: spec.title, emoji: spec.emoji || '🥤', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🥤', rounds: made };
   }
   S.shell.add('smoothie', smoothie);
 })();
