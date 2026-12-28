@@ -1,0 +1,9 @@
+{
+  "subskillId": "1.OA.B.4-2",
+  "title": "Bo and Flo: Family Photos",
+  "emoji": "👑",
+  "premise": "It is photo day and the seal family stands in a muddle. Swap them until every photo is true!",
+  "idea": "The three numbers of a family are three seals, and the whole wears the crown. The child drags seals to swap places until 6 + 7 = 13 and 13 - 6 = 7 are true and all photos differ. Bars under each photo, drawn to scale, end together only when the fact is true.",
+  "author": "Claude (shell)",
+  "shell": "boandflo"
+}

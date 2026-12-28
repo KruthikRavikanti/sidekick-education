@@ -1,0 +1,9 @@
+{
+  "subskillId": "1.OA.B.3-1",
+  "title": "Bo and Flo: Twirl the Baton",
+  "emoji": "🦭",
+  "premise": "Flo wants a baton just like Bo's, but hers starts at the other end. Build it, then twirl!",
+  "idea": "8 red and 3 green balls sit on one baton. The child builds 3 + 8, and it turns half round and lands exactly on 8 + 3. In other rounds the child turns a baton, a cloth hides it, and the child slides a flag to where it ends now: the same number.",
+  "author": "Claude (shell)",
+  "shell": "boandflo"
+}
