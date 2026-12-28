@@ -45,7 +45,7 @@
       if (!str(o.what) || !str(o.icon)) fail('dayline', name + ' needs `what` and `icon`');
       return { h: h, trap: trap };
     }
-    function build(o, index, solo, name) {
+    function build(o, index, solo, name, demo) {   // demo: a round the hand plays in a lesson. Nothing in it is counted, and nothing goes on the plan
       var r = read(o, name), what = str(o.what), tell = o.tell == null ? index === 0 && !solo : o.tell !== false;
       var askText = str(o.ask || (tell ? what + ' is at ' + clock(r.h) + ' ' + half(r.h) + '. Find that row, then tap the time.' : what + ' is at ' + clock(r.h) + '. AM or PM? Tap it on the right row.'));
       var hints = solo ? [] : (Array.isArray(o.hints) ? o.hints : o.hint ? [o.hint] : Array.isArray(spec.hints) ? spec.hints : spec.hint ? [spec.hint] : []);
@@ -55,7 +55,12 @@
       var lesson = what + ' is ' + part(r.h) + '.';
       var PIN = function (c) { return '<svg viewBox="0 0 12 13"><path d="M6 12.6 1.6 6.9A5.3 5.3 0 1 1 10.4 6.9Z" fill="' + c + '" stroke="#054a29" stroke-width=".7" stroke-linejoin="round"/><circle cx="6" cy="4.9" r="1.9" fill="#fff"/></svg>'; };
       var steps = function (h) { var p = place(h); return [{ tap: p[0] + p[1] }]; };
+      // the lesson: the hand looks at that time on the other row first, sees what the kid is doing, and then taps the right one
+      var off = (r.h + 12) % 24, says = function (h) { return 'That is ' + clock(h) + ' ' + half(h) + ', ' + part(h) + '.'; }, thing = what.replace(/^The /, ''), low = thing.charAt(0).toLowerCase() + thing.slice(1);
       return {
+        demo: !!demo, askNow: function () { return what + ' is at ' + clock(r.h) + (tell ? ' ' + half(r.h) + '.' : '. AM or PM?'); },
+        how: ['The top row is AM. The row below is PM. Tap an hour.', { at: 1, say: 'Look at the sky and the kid. Not right? Tap another one.' }],
+        lines: [clock(r.h) + ' comes twice a day. Look at the ' + half(off) + ' one first.', { at: 1, say: says(off) + ' No ' + low + ' then!' }, { at: 2, say: says(r.h) + ' ' + thing.charAt(0).toUpperCase() + thing.slice(1) + ' time!' }],
         id: 'plan' + (index + 1), phase: solo ? 'solo' : 'guided', action: 'That is the time!', scene: 'paper', height: 126,
         say: o.say || (solo ? 'Last one, all by yourself. Which row, and what time?'
           : index === 0 ? 'A day has two rows. AM is midnight to noon. PM is noon to midnight. Tap any hour and watch the day change.'
@@ -63,7 +68,7 @@
         hints: hints.slice(0, 3), win: solo ? '' : str(o.win || 'Yes! ' + what + ' is at ' + clock(r.h) + ' ' + half(r.h) + ', ' + part(r.h) + '.'),
         setup: function (stage, sk) {
           var won = false, wave = 0, k, TX = 8, TW = 84, AY = 81, PY = 107, X = function (v) { return TX + (v / 11) * TW; };
-          if (index === 0) done.length = 0;   // a fresh day when the game starts over
+          if (index === 0 && !demo) done.length = 0;   // a fresh day when the game starts over
           stage.block({ x: 0, y: 0, w: 100, h: 126, color: '#fff7e8', round: 0, z: 1 });
           // the sky over the kid's street. It follows the pin through the day.
           var air = stage.block({ x: 3, y: 8, w: 94, h: 42, color: sky(0), border: 'border', round: 4, z: 2 });
@@ -118,7 +123,7 @@
             })(v);
           });
           for (k = 0; k < total; k++) stage.sprite({ id: 'star' + k, emoji: tally[k] === true ? '⭐' : tally[k] === false ? '🗓️' : '⚪', size: 3.8, x: 96.6 - (total - 1 - k) * 5, y: 4.4, z: 6, label: 'Plan ' + (k + 1) });
-          var mark = function (good) { if (tally[index] === undefined) tally[index] = good; var s = stage.get('star' + index); if (s) s.set({ emoji: tally[index] ? '⭐' : '🗓️' }).pop(); };
+          var mark = function (good) { if (demo) return; if (tally[index] === undefined) tally[index] = good; var s = stage.get('star' + index); if (s) s.set({ emoji: tally[index] ? '⭐' : '🗓️' }).pop(); };
           onMissed = function () {
             if (won) return;
             var mine = (wave += 1), h = plan.data.h;
@@ -129,7 +134,7 @@
             sk.after(4000, function () { if (mine !== wave || won) return; look(plan.data.h, false); ask.set(askText); });
           };
           onDone = function () {
-            won = true; wave += 1; mark(sk.round.attempts <= 1); done[index] = [str(o.icon), r.h];
+            won = true; wave += 1; mark(sk.round.attempts <= 1); if (!demo) done[index] = [str(o.icon), r.h];
             look(r.h, true); readout.pop(); sound('yes');
             ask.set(index === total - 1 ? 'The whole day is planned!' : clock(r.h) + ' ' + half(r.h) + '. It is on the plan!');
             // the wow moment: the kid gets on with it, and a sticker lands on that hour of the day
@@ -143,19 +148,25 @@
           };
         },
         check: function (stage) { return made(stage) === r.h; },
-        solution: function () { return steps(r.h); },
+        solution: function () { return demo ? steps(off).concat(steps(r.h)) : steps(r.h); },
         mistakes: [{ tag: tag, when: function (stage) { return made(stage) === r.trap; }, say: str(o.why || 'That is ' + clock(r.trap) + ' ' + half(r.trap) + ', ' + part(r.trap) + '. ' + lesson), steps: function () { return steps(r.trap); } }],
         onWin: function () { if (onDone) onDone(); },
         onMiss: function () { if (onMissed) onMissed(); },
         ready: function (stage) { var p = stage.get('plan'); return !!(p && p.data.h != null); }
       };
     }
-    var last = rounds.length - 1, made = rounds.map(function (o, i) {
+    var used = [], last = rounds.length - 1, made = rounds.map(function (o, i) {
       var solo = i === last, pick = solo && Array.isArray(o.alt) && o.alt.length ? S.pick(o.alt) : o;
       if (solo && Array.isArray(o.alt)) o.alt.forEach(function (v, k) { read(v, 'the last round, variant ' + (k + 1)); });
-      return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
+      used[i] = pick; return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
     });
-    return { title: spec.title, emoji: spec.emoji || '🌗', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🏆', rounds: made };
+    // a sister plan for a lesson: another thing in the same part of the day (noon and the hours after midnight are the tricky ones)
+    var demo = function (i) {
+      var h = read(used[i], 'a lesson').h, o = h === 12 ? { what: 'The picnic', icon: '🧺', at: '12:00 PM' } : h < 5 ? { what: 'The sleepy dream', icon: '💤', at: '3:00 AM' } : h < 12 ? { what: 'The math lesson', icon: '✏️', at: '9:00 AM' } : h < 18 ? { what: 'The bath', icon: '🛁', at: '7:00 PM' } : { what: 'The snack', icon: '🍎', at: '3:00 PM' };
+      if (read(o, 'a lesson').h === h) o.at = h < 5 ? '1:00 AM' : h < 12 ? '10:00 AM' : h === 12 ? o.at : h < 18 ? '8:00 PM' : '2:00 PM';
+      o.tell = i === 0 && used[i].tell !== false; o.hints = ['Look at the sky.']; return build(o, Math.min(i, last - 1), false, 'a lesson', true);
+    };
+    return { demo: demo, title: spec.title, emoji: spec.emoji || '🌗', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🏆', rounds: made };
   }
   S.shell.add('dayline', dayline);
 })();

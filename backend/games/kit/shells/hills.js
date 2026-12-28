@@ -40,16 +40,25 @@
       if (valleys.indexOf(trap) < 0 || trap === ans) fail('hills', name + ' needs a `trap` that is one of the valleys shown (' + valleys.join(', ') + ') and not the answer');
       return { n: n, step: step, ans: ans, trap: trap, start: start, valleys: valleys };
     }
-    function build(o, index, solo, name) {
+    // the lesson: how (what to do, for the example that opens the game) and lines (why it works), made from the numbers of the round
+    function teachIt(r) {
+      var low = Math.floor(r.n / r.step) * r.step, high = low + r.step, top = low + r.step / 2, a = r.n - low, b = high - r.n;
+      return { how: ['The car is parked at ' + r.n + '. Tap the valley it will roll to.', { at: 1, say: 'A flag goes up. Now let go of the brake!' }],
+        lines: [r.n + ' is between ' + low + ' and ' + high + '. The hilltop is ' + top + '.', r.n === top ? r.n + ' is right on the top. Halfway always rolls forward.' : r.n > top ? r.n + ' is past the top, so it rolls on to ' + high + '.' : r.n + ' is not at the top yet, so it rolls back to ' + low + '.',
+          r.n === top ? low + ' and ' + high + ' are just as far. The rule picks ' + high + '.' : r.ans + ' is only ' + Math.min(a, b) + ' away. ' + (r.ans === low ? high : low) + ' is ' + Math.max(a, b) + ' away.'] };
+    }
+    function build(o, index, solo, name, demo) {   // demo: a round the hand plays in a lesson ('how' opens the game, 'why' teaches). Full help, and nothing in it is counted
       var r = read(o, name, index), onDone = null, onMissed = null;
-      var teach = solo ? 0 : (o.teach == null ? (index === 0 ? 2 : index === 1 ? 1 : 0) : +o.teach);
-      var gate = index === 0 && !solo && spec.play !== false;
+      var teach = demo ? 2 : solo ? 0 : (o.teach == null ? (index === 0 ? 2 : index === 1 ? 1 : 0) : +o.teach);
+      var gate = index === 0 && !solo && !demo && spec.play !== false;
       var hints = solo ? [] : (Array.isArray(o.hints) ? o.hints : o.hint ? [o.hint] : Array.isArray(spec.hints) ? spec.hints : spec.hint ? [spec.hint] : []);
       if (!solo && !hints.length) fail('hills', name + ' is a guided round with no hint');
       var tag = str(o.tag || spec.tag || 'known_slip');
       var askText = str(o.ask || (r.n + '. Where will it roll?'));
       var steps = function (v) { return (gate ? [{ tap: 'pick1' }, { tap: 'car', times: 3 }] : []).concat([{ tap: 'v' + (r.valleys.indexOf(v) + 1) }]); };
+      var L = teachIt(r);
       return {
+        demo: !!demo, askNow: function () { return askText; }, how: L.how, lines: L.lines,
         id: 'road' + (index + 1), phase: solo ? 'solo' : 'guided', action: 'Let go!', scene: 'paper', height: 112,
         say: o.say || (solo ? 'Last road. You can do it!' : gate ? 'Pick a car. Rev it! Then guess where it rolls.' : 'Tap the valley it will roll to.'),
         hints: hints.slice(0, 3),
@@ -97,7 +106,7 @@
             } }));
           });
           for (k = 0; k < total; k++) stage.sprite({ id: 'star' + k, emoji: tally[k] === undefined ? '⚪' : '🚩', size: 3.8, x: 96.6 - (total - 1 - k) * 5, y: 4.4, z: 6, label: 'Road ' + (k + 1) });
-          var mark = function (good) { if (tally[index] === undefined) tally[index] = good; };
+          var mark = function (good) { if (demo) return; if (tally[index] === undefined) tally[index] = good; };
           var hand = stage.sprite({ emoji: '👆', size: 8, x: 50, y: 50, z: 25, float: true }); hand.el.style.pointerEvents = 'none'; hand.hide();
           var draw = function () {
             road.set({ html: roadSvg(), w: 100, h: 60 });
@@ -105,7 +114,7 @@
             if (at === r.n) { carSp.moveTo(X(r.n), Y(r.n) - 5, { jump: true }); tagSp.moveTo(X(r.n), Y(r.n) - 13, { jump: true }); }
             signs.forEach(function (s, i) { s.set({ html: signHtml(r.valleys[i]), w: 16.4, h: 13 }); });
             state.data.pick = pick; state.data.started = started();
-            var p = solo || won ? null : step === 0 ? [15, 103] : step === 1 ? [X(r.n) + 4, Y(r.n) + 2] : teach >= 2 && pick !== r.ans ? [X(r.ans) + 4, 103] : null;
+            var p = solo || won || demo ? null : step === 0 ? [15, 103] : step === 1 ? [X(r.n) + 4, Y(r.n) + 2] : teach >= 2 && pick !== r.ans ? [X(r.ans) + 4, 103] : null;
             if (p) { hand.show(); hand.moveTo(p[0], p[1]); } else hand.hide();
           };
           var rollTo = function (v) { at = v; tagSp.hide(); carSp.el.style.transition = 'left .9s cubic-bezier(.4,0,.3,1), top .9s cubic-bezier(.4,0,.3,1)'; carSp.moveTo(X(v), Y(v) - 5); };
@@ -124,12 +133,12 @@
             var sticker = stage.get('star' + index); if (sticker) sticker.set({ emoji: '🚩' }).pop();
             sk.after(950, function () { sound('yes'); stage.burst(X(r.ans), Y(r.ans) - 8, ['🚩', '✨', '⭐']); });
             ask.set(r.n + ' rolls to ' + r.ans + '! 🚩');
-            K.cheer(stage, sk, K.streak(tally, index), 50, 30);
+            if (!demo) K.cheer(stage, sk, K.streak(tally, index), 50, 30);
             if (index === total - 1) sk.after(1900, function () { var first = tally.filter(function (x) { return x === true; }).length; ask.set('Road trip done! ' + first + ' of ' + total + ' first try.'); stage.burst(72, 6, ['🎉', '🚩', '⭐']); sk.confetti(); });
           };
         },
         check: function (stage) { var d = stage.get('state'); return !!(d && d.data.started && d.data.pick === r.ans); },
-        solution: function () { return steps(r.ans); },
+        solution: function () { return demo === 'why' ? [{ wait: 300, say: L.lines[0] }, { tap: steps(r.ans)[0].tap, say: L.lines[1] }, { wait: 300, say: L.lines[2] }] : steps(r.ans); },
         mistakes: [{ tag: tag, when: function (stage) { var d = stage.get('state'); return !!(d && d.data.started && d.data.pick === r.trap); },
           say: str(o.why || ('Find the hilltop: ' + (Math.floor(r.n / r.step) * r.step + r.step / 2) + '. Which side of it is ' + r.n + ' on?')),
           steps: function () { return steps(r.trap); } }],
@@ -138,12 +147,19 @@
         ready: function (stage) { var d = stage.get('state'); return !!(d && d.data.started && d.data.pick !== null); }
       };
     }
-    var last = rounds.length - 1, made = rounds.map(function (o, i) {
+    var used = [], last = rounds.length - 1, made = rounds.map(function (o, i) {
       var solo = i === last, pick = solo && Array.isArray(o.alt) && o.alt.length ? S.pick(o.alt) : o;
       if (solo && Array.isArray(o.alt)) o.alt.forEach(function (x, j) { read(x, 'the last round, variant ' + (j + 1), i); });
-      return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
+      used[i] = pick; return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
     });
-    return { title: spec.title, emoji: spec.emoji || '⛰️', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🚩', rounds: made };
+    // a sister road for a lesson: a car on the same side of the hilltop (or right on it), at a number this game does not ask
+    var demo = function (i, easy) {
+      var at = Math.min(i, last - 1), r = read(used[i], 'a lesson', i), m = r.n % r.step, ten = r.step === 10, half = r.step / 2, asked = rounds.concat(rounds[last].alt || []).map(function (q) { return q.roll; });
+      var l = (m === half ? (ten ? [25, 45, 85] : [450, 150, 850]) : m > half ? (ten ? [36, 58, 79] : [370, 680, 190]) : (ten ? [31, 62, 84] : [320, 640, 910])).filter(function (v) { return asked.indexOf(v) < 0; }), v = l[i % 2 && l.length > 1 ? 1 : 0];
+      var o = v == null ? used[i] : { roll: v, to: r.step, trap: m >= half ? Math.floor(v / r.step) * r.step : Math.ceil(v / r.step) * r.step, hints: ['Where is the hilltop?'] };
+      var D = build(o, at, false, 'a lesson', easy ? 'how' : 'why'); D.same = v == null; return D;
+    };
+    return { demo: demo, title: spec.title, emoji: spec.emoji || '⛰️', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🚩', rounds: made };
   }
   S.shell.add('hills', hills);
 })();

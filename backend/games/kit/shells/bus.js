@@ -61,22 +61,35 @@
       if (ans < 1) fail('bus', name + ' must leave at least one rider on the bus');
       return { on: on, a: a, b: b, ans: ans, trap: trap };
     }
-    function build(o, index, solo, name) {
+    // the lesson: how (what to do, for the example that opens the game) and lines (why it works), made from the numbers of the round
+    function teachIt(r) {
+      var a = r.a, b = r.b, top = a - 10, l, i, on = []; for (i = 1; i <= b; i++) on.push(a + i);
+      if (r.on) l = a < 10 && r.ans > 10 ? [a + ' are on. Ten seats below, so ' + (10 - a) + (a === 9 ? ' is' : ' are') + ' free.', { at: 10 - a, say: 'Full! That is ten. ' + (r.ans - 10) + ' more ride' + (r.ans === 11 ? 's' : '') + ' on top.' }, { at: b, say: '10 and ' + (r.ans - 10) + ' make ' + r.ans + '. So ' + r.ans + ' tickets.' }]
+        : a >= 10 ? ['The ten seats below are full. ' + (top ? top + ' on top.' : 'The next ones go on top.'), { at: b, say: 'Now ' + (r.ans - 10) + ' on top. 10 and ' + (r.ans - 10) + ' make ' + r.ans + '.' }]
+        : [a ? a + ' on the bus. Each one who hops on makes it more.' : 'The bus is empty. Let them hop on.', { at: b, say: 'Count on' + (a ? ' from ' + a : '') + ': ' + on.join(', ') + '. So ' + r.ans + ' tickets.' }];
+      else l = top > 0 && b > top ? [a + ' is ten below and ' + top + ' on top. The top goes first.', { at: top, say: 'The top is empty. That leaves ten. ' + (b - top) + ' more to go.' }, { at: b, say: '10 take away ' + (b - top) + ' is ' + r.ans + '. So ' + r.ans + ' tickets.' }]
+        : top > 0 ? [a + ' is ten below and ' + top + ' on top.', { at: b, say: 'Ten below stay. ' + (r.ans > 10 ? (r.ans - 10) + ' left on top. That makes ' + r.ans + '.' : 'Nobody on top. That makes 10.') }]
+        : [a + ' on the bus. Each one who hops off makes it fewer.', { at: b, say: b + (b === 1 ? ' is' : ' are') + ' off. Count who is still on: ' + r.ans + '. So ' + r.ans + ' tickets.' }];
+      return { lines: l, how: r.on ? ['Tap the ones in line. They hop on.', { at: b, say: 'All on! Now one ticket for each rider.' }] : ['Tap the ones with a bell. They hop off.', { at: b, say: 'Now one ticket for each rider still on.' }] };
+    }
+    function build(o, index, solo, name, demo) {   // demo: a round the hand plays in a lesson. Full help, and nothing in it is counted
       var r = read(o, name), onDone = null, onMissed = null;
-      var teach = solo ? 0 : (o.teach == null ? (index === 0 ? 2 : index === 1 ? 1 : 0) : +o.teach);
-      var gate = index === 0 && !solo && spec.play !== false;      // free play before the first question
+      var teach = demo ? 2 : solo ? 0 : (o.teach == null ? (index === 0 ? 2 : index === 1 ? 1 : 0) : +o.teach);
+      var gate = index === 0 && !solo && !demo && spec.play !== false;      // free play before the first question
       var stop = STOPS[index % STOPS.length];
       var hints = solo ? [] : (Array.isArray(o.hints) ? o.hints : o.hint ? [o.hint] : Array.isArray(spec.hints) ? spec.hints : spec.hint ? [spec.hint] : []);
       if (!solo && !hints.length) fail('bus', name + ' is a guided round with no hint');
       var tag = str(o.tag || spec.tag || 'known_slip');
       var askText = str(o.ask || (r.on ? (r.a ? r.a + ' on the bus. ' + r.b + ' hop on. How many now?' : r.b + ' hop on. How many now?') : r.a + ' on the bus. ' + r.b + (r.b === 1 ? ' hops' : ' hop') + ' off. How many now?'));
-      var steps = function (n) { return (gate ? [{ tap: 'bell' }] : []).concat([{ tap: r.on ? 'line' : 'bus', times: r.b }, { tap: 'more', times: n }]); };
+      var steps = function (n) { return (gate ? [{ tap: 'bell' }] : []).concat(r.on ? [{ tap: 'line', times: r.b }] : new Array(r.b + 1).join('.').split('').map(function () { return { tap: 'hop' }; }), [{ tap: 'more', times: n }]); };
+      var L = teachIt(r);
       return {
+        demo: !!demo, askNow: function () { return askText; }, how: L.how, lines: L.lines,
         id: 'stop' + (index + 1), phase: solo ? 'solo' : 'guided', action: 'Drive!', scene: 'paper', height: 126,
         say: o.say || (solo ? 'Last stop. You drive!'
           : gate ? 'Pick a color. Then ring the bell!'
           : r.on ? 'Tap the line. Riders hop on!'
-          : 'Tap the bus. Bell ringers hop off!'),
+          : 'Tap the ones with a bell. They hop off!'),
         hints: hints.slice(0, 3),
         win: solo ? '' : str(o.win || (r.on ? 'Yes! ' + r.a + ' + ' + r.b + ' = ' + r.ans + '.' + (r.ans > 10 ? ' Ten and ' + (r.ans - 10) + '.' : '') : 'Yes! ' + r.a + ' − ' + r.b + ' = ' + r.ans + '.')),
         setup: function (stage, sk) {
@@ -133,12 +146,15 @@
               + (showAll || (teach === 1 && lower === 10) ? '<div style="position:absolute;left:2.5cqw;top:12.2cqw">' + pill(lower === 10 ? 'FULL: 10' : lower + ' downstairs', lower === 10) + '</div>' : '')
               + '</div>';
           };
-          var busSp = stage.sprite({ id: 'bus', html: '', w: 96, h: 42, x: 50, y: 48, z: 4, label: r.on ? 'The bus. Tap to let the last new rider hop back off.' : 'The bus. Tap to let a rider with a bell hop off.', tap: function () {
+          var busSp = stage.sprite({ id: 'bus', html: '', w: 96, h: 42, x: 50, y: 48, z: 4, label: r.on ? 'The bus. Tap to let the last new rider hop back off.' : 'The bus', tap: function () {
             if (won) return;
             if (!started) { busSp.pop(); sound('pop'); tell(picked ? 'Ring the bell first!' : 'Pick a color first!'); return; }
             if (r.on) { if (moved < 1) { busSp.shake(); sound('no'); tell('They are staying on. Tap the line!'); return; } step(-1); }
-            else { if (moved >= r.b) { busSp.shake(); sound('no'); tell('No more bells. Now the tickets!'); return; } step(1); }
+            else { if (moved >= r.b) { busSp.shake(); sound('no'); tell('No more bells. Now the tickets!'); return; } busSp.shake(); sound('no'); tell('Tap someone with a bell!'); }
           } });
+          // hopping off: the tap has to land on a rider with a bell. The see-through button `hop` sits on the next one to go (for keyboards, the robot and the lesson's hand)
+          var hop = r.on ? null : stage.sprite({ id: 'hop', html: '<div class="lk-hot"></div>', w: 9.6, h: 10, x: 50, y: 40, z: 10, hidden: true, label: 'A rider with a bell. Tap to hop off.', tap: function () { if (won || !started || moved >= r.b) return; step(1); } });
+          if (!r.on) K.touch(stage, { x: BX, y: BY, w: 96, h: 26, z: 9, on: function () { return started && !won && moved < r.b; }, tap: function (x, y) { for (var i = r.a - r.b; i < r.a - moved; i++) { var p = seatAt(i); if (Math.abs(p[0] - x) < 4.2 && Math.abs(p[1] - y) < 5.4) return 'hop'; } return null; } });
           var drv = stage.sprite({ emoji: DRIVERS[driver], size: 8.8, x: BX + 90, y: BY + 20, z: 6, label: 'The driver' });
 
           // the bus stop: whoever is waiting (or has just got off) stands here
@@ -146,11 +162,12 @@
             if (won) return;
             if (!started) { line.pop(); sound('pop'); tell(picked ? 'Ring the bell first!' : 'Pick a color first!'); return; }
             if (r.on) { if (moved >= r.b) { line.shake(); sound('no'); tell('All on! Now the tickets.'); return; } step(1); }
-            else { if (moved < 1) { line.shake(); sound('no'); tell('Tap the bus to let them off!'); return; } step(-1); }
+            else { if (moved < 1) { line.shake(); sound('no'); tell('Tap someone with a bell!'); return; } step(-1); }
           } });
           var standing = function () { return !started ? 0 : r.on ? r.b - moved : moved; };
           var big = function (m) { return m <= 6 ? 8.4 : m <= 8 ? 7.4 : 6.6; };                 // a short line gets bigger riders
           var lineX = function (k, m) { var w = big(m); return 50 - (m * w) / 2 + w / 2 + k * w - (r.on ? 0 : 4); };
+          if (r.on) K.touch(stage, { x: 15, y: 72, w: 70, h: 16, z: 9, on: function () { return started && !won && moved < r.b; }, tap: function (x) { var m = standing(); return Math.abs(x - 50) <= m * big(m) / 2 + 1 ? 'line' : null; } });   // the tap has to land on somebody in the line
           var lineHtml = function (run) {
             var m = standing(), out = '', i, first = r.on ? r.a + moved : r.a - moved, w = big(m);
             for (i = 0; i < m; i++) out += '<span style="width:' + w + 'cqw;flex:none;display:flex;justify-content:center' + (air['s' + (first + i)] ? ';visibility:hidden' : '') + (run ? ';animation:sk-wiggle .35s ease-in-out infinite' : '') + '">' + rider(run ? '🏃' : face(first + i), w - 1) + '</span>';
@@ -186,12 +203,13 @@
           // the route: one sticker for every stop the bus has reached
           for (k = 0; k < total; k++) stage.sprite({ id: 'star' + k, emoji: tally[k] === undefined ? '⚪' : STOPS[k % STOPS.length][0], size: 3.8, x: 96.6 - (total - 1 - k) * 5, y: 4.4, z: 6, label: 'Stop ' + (k + 1) });
           var firstTry = function () { return tally.filter(function (v) { return v === true; }).length; };
-          var mark = function (good) { if (tally[index] === undefined) tally[index] = good; };
+          var mark = function (good) { if (demo) return; if (tally[index] === undefined) tally[index] = good; };
 
           var hand = stage.sprite({ emoji: '👆', size: 8, x: 50, y: 50, z: 25, float: true }); hand.el.style.pointerEvents = 'none'; hand.hide();
           var point = function () {
-            if (solo || won || short) { hand.hide(); return; }
-            var at = !started ? (picked ? [80, 121] : [16.5 + ((paint + 1) % PAINTS.length) * 13.4 + 3, 106]) : !done() ? (teach < 1 && moved > 0 ? null : r.on ? [lineX(0, standing()) + 2, 87] : [60, 66]) : n === 0 ? [95, 119] : null;
+            if (hop) { if (started && !won && !done()) { var h = seatAt(r.a - moved - 1); hop.show(); hop.moveTo(h[0], h[1], { jump: true }); } else hop.hide(); }
+            if (solo || won || short || demo) { hand.hide(); return; }
+            var at = !started ? (picked ? [80, 121] : [16.5 + ((paint + 1) % PAINTS.length) * 13.4 + 3, 106]) : !done() ? (teach < 1 && moved > 0 ? null : r.on ? [lineX(0, standing()) + 2, 87] : [seatAt(r.a - moved - 1)[0] + 2, seatAt(r.a - moved - 1)[1] + 6]) : n === 0 ? [95, 119] : null;
             if (at) { hand.show(); hand.moveTo(at[0], at[1]); } else hand.hide();
           };
           var draw = function () {
@@ -243,7 +261,7 @@
             var sticker = stage.get('star' + index); if (sticker) sticker.set({ emoji: stop[0] }).pop();
             draw(); busSp.pop(); stage.burst(50, BY + 14, ['🎫', '⭐', stop[0]]);
             ask.set(r.ans + ' riders, ' + r.ans + ' tickets. Go! ' + stop[0]);
-            K.cheer(stage, sk, K.streak(tally, index), 50, 30);
+            if (!demo) K.cheer(stage, sk, K.streak(tally, index), 50, 30);
             // the bus drives off. A copy does the driving, so the real one never leaves the stage.
             sk.after(1100, function () {
               var ghost = stage.sprite({ html: busHtml(true), w: 96, h: 42, x: 50, y: 48, z: 5 });
@@ -264,12 +282,19 @@
         ready: function (stage) { var d = stage.get('dial'); return !!(d && d.data.started && d.data.moved); }
       };
     }
-    var last = rounds.length - 1, made = rounds.map(function (o, i) {
+    var used = [], last = rounds.length - 1, made = rounds.map(function (o, i) {
       var solo = i === last, pick = solo && Array.isArray(o.alt) && o.alt.length ? S.pick(o.alt) : o;
       if (solo && Array.isArray(o.alt)) o.alt.forEach(function (v, k) { read(v, 'the last round, variant ' + (k + 1)); });
-      return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
+      used[i] = pick; return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
     });
-    return { title: spec.title, emoji: spec.emoji || '🚌', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🚌', rounds: made };
+    // a sister round for a lesson: the same story (on or off, over the ten or not) with numbers this game does not ask
+    var SIS = { on1: [[9, 3], [8, 4], [7, 4], [9, 2]], on0: [[4, 2], [2, 3], [5, 3]], off1: [[12, 4], [13, 6], [11, 4], [12, 3]], off0: [[6, 2], [7, 3], [4, 1], [8, 2]] };
+    var demo = function (i) {
+      var r = read(used[i], 'a lesson'), k = r.on ? (r.a < 10 && r.ans > 10 ? 'on1' : r.a < 10 ? 'on0' : '') : (r.a > 10 && r.ans < 10 ? 'off1' : r.a <= 10 ? 'off0' : ''), asked = used.concat(rounds[last].alt || []).map(function (o) { return String(o.on || o.off); });
+      var p = (SIS[k] || []).filter(function (q) { return asked.indexOf(String(q)) < 0; })[i % 2] || (SIS[k] || []).filter(function (q) { return asked.indexOf(String(q)) < 0; })[0], o = p ? { hints: ['Count who is on the bus.'], trap: p[0] === (r.on ? p[0] + p[1] : p[0] - p[1]) ? 1 : p[0] } : used[i]; if (p) o[r.on ? 'on' : 'off'] = p;
+      var D = build(o, Math.min(i, last - 1), false, 'a lesson', true); D.same = !p; return D;
+    };
+    return { demo: demo, title: spec.title, emoji: spec.emoji || '🚌', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🚌', rounds: made };
   }
   S.shell.add('bus', bus);
 })();

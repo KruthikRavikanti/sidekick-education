@@ -37,7 +37,15 @@
       ask: function (G) { return 'Make the word for: ' + G.r.means + '.'; }, action: 'Run it!',
       win: function (G) { var p = G.r.want.split('|'); return 'Yes! "' + p[0] + G.r.root + p[1] + '" means ' + G.r.means + '.'; },
       why: function (G) { var p = G.r.want.split('|'), out = []; if (p[0]) out.push('"' + p[0] + '" means ' + MEAN[p[0]]); if (p[1]) out.push('"' + p[1] + '" means ' + MEAN[p[1]]); return out.join(', and ') + '.'; },
-      steps: function (G, slip) { var r = G.r, p = (slip ? r.trap : r.want).split('|'), out = []; if (p[0]) out.push({ tap: 'p' + (r.pre.indexOf(p[0]) + 1) }); if (p[1]) out.push({ tap: 'x' + (r.suf.indexOf(p[1]) + 1) }); return out; },
+      // the words of the opening example (how: what to do) and of "Let's do one together" (lesson: why it works)
+      how: function (G) { var r = G.r, p = r.want.split('|'); return ['The machine holds “' + r.root + '”. Tap a part to snap it on.', { at: p[0] && p[1] ? 2 : 1, say: 'Read it: “' + p[0] + r.root + p[1] + '”. That is our word!' }]; },
+      lesson: function (G) {
+        var r = G.r, p = r.want.split('|'), says = function (q) { return '“' + (q === 'un' ? (/undo|open/.test(r.means) ? 'undo' : 'not') : MEAN[q]) + '”'; }, two = p[0] && p[1];
+        return ['Each part has a meaning. We need ' + (p[1] ? says(p[1]) + ': -' + p[1] : says(p[0]) + ': ' + p[0] + '-') + '.'].concat(two ? [{ at: 1, say: 'Now we have “' + r.root + p[1] + '”. Put ' + says(p[0]) + ' in front: ' + p[0] + '-.' }] : [])
+          .concat([{ at: two ? 2 : 1, say: [p[0], r.root, p[1]].filter(Boolean).join(' + ') + ' = ' + r.means + '.' }]);
+      },
+      // the end part first, then the front one: "helpful", and then "not helpful"
+      steps: function (G, slip) { var r = G.r, p = (slip ? r.trap : r.want).split('|'), out = []; if (p[1]) out.push({ tap: 'x' + (r.suf.indexOf(p[1]) + 1) }); if (p[0]) out.push({ tap: 'p' + (r.pre.indexOf(p[0]) + 1) }); return out; },
       check: function (r, d) { return d.key === r.want; }, trap: function (r, d) { return d.key === r.trap; },
       scene: function (X) {
         var r = X.r, st = X.stage, d = X.d, pre = '', suf = '', printed = '', chips = [];
