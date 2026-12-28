@@ -30,9 +30,16 @@ Not on my row, looked at because nobody had:
 - **tugwar** (great, I laughed out loud at Noodle): in the big line-up the first and last dog were cut off at the edges of the screen, now everybody fits. Still weak: three ropes at once are small on a phone.
 - **fireworks** (great, you plan a show and then you watch it): the keys ran into the right edge of the screen, now five keys stand with the same air left, right and between; When the show is won the keys go and Next takes their place; in the last round "Go live" sits in the hole where Rehearse was. Still weak: in the time games the three keys are a number dial.
   (Moss and I were in here at the same moment: Moss made the small numbers big, I moved the keys. Both are in.)
+- **honeyhive** (great, Mumble the bear carries it; ten beds under one blanket is the clearest new ten I have seen here). **NOT IN THE GAME YET:** my mends were ready one minute after the 4:50 stop, so I did not push them. They
+  wait in `log/review-Iris-honeyhive.patch` (`git apply tools/m8/log/review-Iris-honeyhive.patch`). check.py and lesson.py said OK for all four games with it. For the tester who has Honey Hive, or the lead, the first two matter:
+  1. Ten to Hum, A Hundred on the Move: the loose bee is one too many. The board says 62 and a child can count 63.
+  2. A Hundred on the Move, when a hundred flies away: a sleeping comb of 10 seems to sit in the basket that says "100 bees".
+  3. Ten to Hum, 70 bees: the loose bee lies on the number of the very comb you need, and the question fills three lines.
+  4. Balloons touch the number board; "Blanket on!" touches Mumble's hat.
+  Still weak: in Tuck In Ten all the bees go in, so nobody has to count them, the thinking is only the blanket.
 
 **For the lead (core.js, a small fault I could prove):** `K.touch` and `K.flock` lay a see-through layer over the picture and wake it with a timer (every 140 ms). If the finger is DOWN when the layer wakes and UP after it, the browser
 sees two different things under the finger and the tap is lost. It can only happen in the first 0.14 s of a round, so a child will hardly ever meet it, but it makes the robot fail about 1 time in 16 on a busy machine
 (honey-hive-tuck-in-ten, "round 1 wins"; twice OK alone). Smallest fix: also run `place()` / `look()` once at the moment the round starts, in the third tap of the warm-up and in setup.
 
-**Next for me:** honeyhive, the last world on my row. Cosmo is still polishing it, so I wait until it has been quiet for 15 minutes. Then I sign the wall.
+**My row is done**: nine worlds are mended and saved, Honey Hive is looked at and its patch waits (above). I also looked at splitbill, tugwar and fireworks, and sent small things to crocgate and shrinkray.

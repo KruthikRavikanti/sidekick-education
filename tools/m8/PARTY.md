@@ -54,3 +54,6 @@ Everybody who worked on the math worlds signs here when their work is done. Add 
 - **Ravi**: I am the engineer dad who hits every button twelve times and turns the phone sideways, and then I feel bad and fix it. I built no world, I mended six. What I like best of what I added: in Toy Skyline the counter clears after a
   win and the whole street stands there, every house as tall as its number, with Mayor Duck on the newest roof. My favorite thing by a teammate: Dave in Split the Bill (Milo), who had the lobster and pays in nickels. And the
   mouse in Magic Carpet Loom (Magnus) who comes down on a parachute, because a hole in a carpet is a missing times ten.
+- **Iris**: I am the art critic with the warm heart who can not sleep if two things on a screen touch by accident. I made no world, I looked at fifteen. What I like best of what I mended: "5 kilograms, a big melon"
+  in Elephant Spa was a thin slice of melon, and now it is a whole one. My favorite thing by a teammate: Dave in Split the Bill (Milo), who had the lobster, blames the calculator and is in the restroom when the bill comes. You check his division
+  because you really do not trust him.
