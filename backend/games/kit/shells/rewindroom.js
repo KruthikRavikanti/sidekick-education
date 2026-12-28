@@ -62,7 +62,8 @@
       data: function (G) { var r = G.r; return r.kind === 'reel' ? { rw: 0, end: r.says } : { seen: 0, f: r.film.slice(), cut: -1 }; },
       say: function (G) { return G.r.kind === 'reel' ? 'Turn the reel to run the film backward!' : 'Rewind each jump. Cut the one that does not fit!'; },
       ask: function (G) { var r = G.r; return '“' + filmOf(G.index, r)[0] + '” says ' + comma(r.a) + ' − ' + comma(r.b) + ' = ' + comma(r.says) + '. Is it true?'; },
-      how: function (G) { return G.r.kind === 'reel' ? ['Turn the reel. One full turn takes him back ten.', 'Does he come home to the green START flag?', 'If not, move the red THE END sign.'] : ['Rewind adds one jump back at a time.', 'Red means the jump does not fit. Tap it to cut the film.', 'Then use the arrows to shoot that frame again.']; },
+      like: function (r) { return r.kind === 'reel' ? 'reel' : r.off < 0 ? 'splice, all fit' : 'splice, one is off'; },   // the example for a film with a bad jump has a bad jump too
+      how: function (G) { return G.r.kind === 'reel' ? ['Turn the reel. One full turn takes him back ten.', 'Does he come home to the green START flag?', 'If not, move the red THE END sign.'] : ['Rewind adds one jump back at a time.', { at: 3, say: G.r.off < 0 ? 'All green! Every jump fits.' : 'Red means the jump does not fit. Tap it to cut the film.' }].concat(G.r.off < 0 ? [] : [{ at: 4, say: 'Then use the arrows to shoot that frame again.' }]); },
       action: 'Show the film!',
       win: function (G) { var r = G.r; return comma(r.ans) + ' + ' + comma(r.b) + ' = ' + comma(r.a) + ', so ' + comma(r.a) + ' − ' + comma(r.b) + ' = ' + comma(r.ans) + '.'; },
       why: 'Take away jumps back. So add it again, and see if you get home.',

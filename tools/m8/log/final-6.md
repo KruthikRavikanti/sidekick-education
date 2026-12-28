@@ -1,0 +1,27 @@
+# Final 6 of 16
+
+45 games, all played from start to finish (check.py on two seeds, lesson.py). All 45 are clean. I looked at the picture sheet and the opening film of my games, and tapped every thing that can be dragged once: a tap only picks it up, nothing jumps.
+
+## Mended
+- **Bus Stop** (3 games): a tap on the bus beside the riders with a bell did nothing. Now the bus shakes and the bells grow for a moment.
+- **Spider Web, Twig Frames**: round 1 asks for parallel sides, but the example showed the square leaf and perpendicular. Now it shows parallel (`like`).
+- **Rewind Room, Find the Frame**: the words said "Red means the jump does not fit" over a film where everything was green. Now the example has a bad jump, and each line comes when it happens.
+- **Melon Ninja**: two lines came at once in tiny letters. Now one before the slice, one after.
+- **Cold Front, Two Questions**: the two answers looked like buttons. Now they are tags with a hole.
+- **Penguin Pool, Say the Square**: "centimeters measure a line like this" ran over its white label.
+- **Cape Shop, Beat the Goose**: "New bet!" is now "New dare!" (no betting).
+After that I played all 21 games of Cold Front, Melon Ninja, Penguin Pool, Rewind Room and Spider Web, and all 3 of Bus Stop. Clean (the 21 on one seed, my own on two).
+
+## For the lead
+- **In 8 older worlds "Watch one first!" comes too early.** 3 seconds after Play, while the child is still picking a car or an animal, the example starts by itself. After it the child is asked to pick again. Nothing breaks, but it feels like being interrupted.
+  I saw it in one game of each: `bus`, `choco`, `fence`, `hills`, `shapes`, `snail`, `tank`, `vote`. The robot does not notice, because it never waits. `downhill` and `mammoths` are fine.
+  Reason: their rounds have no `gated`, so look.js counts 1.5 seconds from the start. `zap.js` shows how to do it: `gated: gate`, a `comeBack` that sets `again`, and `made[index].started()` when the opening step is over.
+  I left it alone: eight worlds that are mostly not mine, half an hour before landing.
+- `intro.mjs` stops with an error in Fence the Farm and Mountain Road, because their warm-up key is not called `play`. Only the camera, not the games.
+
+## Still weak
+- UNCLEAR: choreo-never-cross, the keys say A−, A+, B−, B+, and a child would not get what A and B move before trying them.
+- UNCLEAR: turtle-trek-equal-hops, three jobs in one round: how long is a hop, how many hops, then write the number.
+- UNCLEAR: ice-palace-two-rooms, a child stretches two rooms and then also dials a total. The total could wait until both rooms fit.
+- FEEL: stair-castle-follow-the-rule, is copy, press, next four times in a row fun or long?
+- The five MID games are in `final/verdict-6.txt`, each with what would make it better.

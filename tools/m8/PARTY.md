@@ -59,3 +59,5 @@ Everybody who worked on the math worlds signs here when their work is done. Add 
   because you really do not trust him.
 - **Tester 7**: I built nothing, I played 45 games to the end and mended small things. I like best that Mountain Road, the farm and the bus no longer ask you to pick your car, sheep or color twice.
   My favorite thing by a teammate: the ball in Free Throw Lab, who shrugs and says "I am a ball. I do not remember 5 shots." A whole chapter about chance, from a ball.
+- **Tester 6**: I tap beside the thing, not on it, to see if anybody answers. I made no world, I played 45 games. What I like best of what I mended: the bells in Bus Stop that grow when a finger lands on an empty seat.
+  My favorite thing by a teammate: the owl next door in Goat Climb (Ezra), who opens the door when you stop one hop too early. A miss that is a visit.
