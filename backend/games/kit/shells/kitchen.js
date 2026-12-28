@@ -1,303 +1,233 @@
-/* Sidekick game shell: kitchen. It sits on core.js and the kit's public API. See KIT.md, "Game shells". */
+/* Sidekick game shell: kitchen. Order Up, the hottest little diner in town. It sits on core.js, look.js, pieces.js. See KIT.md, "Game shells".
+   Every guest wants to toast a snack with their own hot breath. The order says how much of the dish must be hot: 1/2 of the pizza. The child's dish is cut
+   into other parts and just as big. A finger lays hot peppers on the slices, frosts the cake or fills the glass with hot sauce. Serve it, the guest gulps it
+   down, turns red, and breathes fire: the more of the dish was hot, the longer the flame. The snack stands at exactly the fraction on the order. The same amount
+   toasts it. Too little leaves it cold, too much burns it to a crisp.
+     order: [1, 2], parts: 4, ans: 2, trap: 3      the amount asked for (a fraction), how many equal parts the dish has (2 to 10), how many of them to cover
+     ask                                           your own order sentence, or one per dish: { pizza: '...', smoothie: '...', cake: '...' } (then `order` is optional)
+   The dishes take turns. The dish changes the food and the picture, never the math.
+   Help fades: with teach 2 the coals under the snack light up with every part, up to teach 1 the picture of the order is filled in, then only its cuts are shown until a miss.
+   Round keys: the ones above, teach, why, win, say, hint or hints, tag.   Game keys: title, emoji, premise, outro, hint or hints, tag, guests (emoji), snacks (six emoji),
+   dishes (which of 'pizza', 'smoothie', 'cake'), play (false: no warm-up), rounds (3 to 6). The last round may be { alt: [...] } and needs an answer of 2 parts or more. */
 (function () {
   'use strict';
   var S = (typeof window !== 'undefined' ? window : globalThis).Sidekick; if (!S || !S.shell) return;
-  var K = S.shell.kit, fail = K.fail, str = K.str, isNum = K.isNum, nice = K.nice, mix = K.mix, chip = K.chip, tile = K.tile, subset = K.subset;
+  var K = S.shell.kit, D = K.D, P = K.P, fx = K.fx, sound = K.sound, fail = K.fail, str = K.str, INK = '#4a1c04', RED = '#d9362b', HOT = '#ff5a1f', NIGHT = '#22254f';
+  var n2 = function (v) { return Math.round(v * 100) / 100; }, lim = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
+  var X0 = 22, L = 64, FY = 42.6, MAT = 49.4;   // the flame: from 0 at X0 to a whole dish at X0 + L
 
-  /* ------------------------------------------------------------------ kitchen
-     Order up. A customer orders an amount of a dish. The dish is cut into equal parts, the child covers
-     some of them and presses Serve. The child picks what to cook: pizza (a circle of slices), smoothie
-     (a jar filled to a mark) or cake (a tray of pieces). The dish changes the food, the words and the
-     picture. It never changes the math: every dish is `parts` equal parts with `ans` of them covered.
+  K.look('kitchen', { world: 'none|none|0||wood|0', host: '🐭', fx: 'whoosh', art: function (p) {
+    var H = p.T, t = p.top, w = P.grad(['#e9604f', '#d8453c', '#c23a35']), n = P.grad(['#171a40', '#2b2f69', '#5a3f7f', '#b5607c']), b = P.grad(['#fff2d6', '#ffe3b0', '#f7cf8c']), s = w.def + n.def + b.def + D.rect(0, 0, 100, H, w.url), i, j, r = 9;
+    for (j = 0; j < 4; j++) for (i = 0; i < 9; i++) s += D.rect(i * 12.5 - (j % 2 ? 6.2 : 0) + 0.3, 1 + j * 6.4, 11.9, 5.8, '#ffffff', 1, 'opacity="' + (0.05 + ((i * 7 + j * 5) % 4) * 0.025) + '"');
+    // the sign outside the kitchen door
+    s += '<g>' + D.text(24, t - 4.2, 'Order Up!', 7.4, '#fff1b8', 'middle', '#ff8a3c') + '</g>' + D.line(5, t - 1.6, 43, t - 1.6, '#ffd76a', 0.7) + D.circ(24, t - 7, 19, '#ffd76a', 'opacity=".10"');
+    // the long window, and the town at night
+    s += D.rect(1.5, t + 23, 97, 28, '#8a4a22', 2) + D.rect(3, t + 24.4, 94, 26, n.url, 1);
+    for (i = 0; i < 34; i++) { r = (r * 57 + 23) % 211; s += D.circ(4 + (r * 7) % 92, t + 25.5 + (r % 17), 0.16 + (r % 3) * 0.12, '#fff', 'opacity=".75"'); } s += D.circ(74, t + 31, 3.6, '#fff3cf') + D.circ(75.6, t + 30.2, 3.1, '#2a2d66');
+    for (i = 0; i < 12; i++) { r = (r * 57 + 23) % 211; j = 5 + r % 9; s += D.rect(3 + i * 7.9, t + 50 - j, 7.4, j, i % 2 ? '#1b1d47' : '#232556', 0.4) + (r % 3 ? D.rect(5 + i * 7.9, t + 51.5 - j, 1.3, 1.6, '#ffd76a', 0.2) : '') + (r % 2 ? D.rect(8 + i * 7.9, t + 53.6 - j, 1.3, 1.6, '#ffd76a', 0.2) : ''); }
+    // the counter
+    s += D.rect(0, t + 48.6, 100, H, b.url) + D.rect(0, t + 48.6, 100, 2.2, '#fff8ea') + D.rect(0, t + 50.6, 100, 0.6, '#c98a4a', 0, 'opacity=".5"');
+    for (i = 0; i < 20; i++) for (j = 0; j < 13; j++) if ((i + j) % 2) s += D.rect(i * 5, t + 58 + j * 5, 5, 5, '#e9604f', 0, 'opacity="' + n2(0.05 + 0.1 * Math.min(1, Math.abs(i - 9.5) / 10) * (0.4 + j / 13)) + '"');
+    s += '<ellipse cx="50" cy="' + (t + 84) + '" rx="52" ry="30" fill="#fffaf0" opacity=".45"/>';
+    return s;
+  } });
 
-     Game keys:  title, emoji, premise, outro, hint or hints, tag, guests (emoji), rounds (3 to 6), and
-                 dishes: which of 'pizza', 'smoothie', 'cake' the child may pick. Default all three.
-                 One dish means no picker.
-     Round keys: order [a, b] (the amount asked for: shown as a fraction and drawn on the order), parts
-                 (how many equal parts the dish is cut into, 2 to 10), ans and trap (how many parts to cover),
-                 why, win, say, hint or hints, tag, ask (your own order sentence, or one per dish).
-                 The last round is the solo order and may be { alt: [ {order, parts, ans, trap}, ... ] }. */
-  function kitchen(spec) {
-    var rounds = Array.isArray(spec.rounds) ? spec.rounds : [];
-    if (rounds.length < 3 || rounds.length > 6) fail('kitchen', 'needs 3 to 6 rounds, got ' + rounds.length);
-    var ALL = ['pizza', 'smoothie', 'cake'];
-    var menu = ALL.filter(function (d) { return !Array.isArray(spec.dishes) || spec.dishes.indexOf(d) >= 0; });
-    if (!menu.length) fail('kitchen', '`dishes` must name pizza, smoothie or cake');
-    var total = rounds.length, tally = [], used = [], dish = menu.length === 1 ? menu[0] : null, held = null;   // the dish stays picked from one order to the next
-    var guests = Array.isArray(spec.guests) && spec.guests.length ? spec.guests : ['🐰', '🐻', '🐸', '🦉', '🐷', '🐶'];
-    var frac = function (a, b) { return '{' + a + '/' + b + '}'; };
-    var DISH = {
-      pizza: { icon: '🍕', name: 'Pizza', ask: function (f) { return 'Pepperoni on ' + f + ' of the pizza, please!'; }, live: 'has pepperoni', start: 'Tap a slice to add pepperoni.', part: 'Slice' },
-      smoothie: { icon: '🥤', name: 'Smoothie', ask: function (f) { return 'Fill the blender ' + f + ' full, please!'; }, live: 'full', start: 'Tap the berry to pour some in.', part: 'Pour' },
-      cake: { icon: '🎂', name: 'Cake', ask: function (f) { return 'Frost ' + f + ' of the cake, please!'; }, live: 'is frosted', start: 'Tap a piece to frost it.', part: 'Piece' }
+  /* ------------------------------------------------ food */
+  var rad = function (a) { return a * Math.PI / 180; }, at = function (r, a) { return [r * Math.cos(rad(a)), r * Math.sin(rad(a))]; };
+  var sector = function (r, a0, a1) { if (a1 - a0 >= 359.9) return 'M' + r + ' 0A' + r + ' ' + r + ' 0 1 1 ' + (-r) + ' 0A' + r + ' ' + r + ' 0 1 1 ' + r + ' 0Z'; var p = at(r, a0), q = at(r, a1); return 'M0 0L' + n2(p[0]) + ' ' + n2(p[1]) + 'A' + r + ' ' + r + ' 0 ' + (a1 - a0 > 180 ? 1 : 0) + ' 1 ' + n2(q[0]) + ' ' + n2(q[1]) + 'Z'; };
+  var chili = function (x, y, s, turn) { return '<g transform="translate(' + n2(x) + ' ' + n2(y) + ') rotate(' + (turn || 0) + ') scale(' + n2(s) + ')"><path d="M-2.600 -.9q1.600 -.9 2.800 .1 1.300 1.200 3.100 1.100 -1 1.500 -3.200 1.200 -2.500 -.3 -2.700 -2.400z" fill="' + RED + '" stroke="#8f1717" stroke-width=".3"/><path d="M-1.500 -.7q1.200 -.3 1.800 .5" fill="none" stroke="#ff9d86" stroke-width=".4" stroke-linecap="round"/><path d="M-2.700 -.9q-.8 -.4 -.9 -1.300" fill="none" stroke="#3f9a4a" stroke-width=".7" stroke-linecap="round"/></g>'; };
+  // one slice, drawn around the middle. Slices start at the top and go round like a clock
+  var slice = function (i, n, R, on, gone, more) {
+    var a0 = -90 + i * 360 / n, a1 = a0 + 360 / n, span = a1 - a0, cut = ' stroke="#fff7e6" stroke-width="' + n2(R * 0.04) + '" stroke-linejoin="round"', out;
+    if (gone) return '<path d="' + sector(R * 0.96, a0, a1) + '" fill="#f1e4cc" opacity=".5"/>' + D.circ(at(R * 0.5, a0 + span * 0.4)[0], at(R * 0.5, a0 + span * 0.4)[1], 0.5, '#d98f3c') + D.circ(at(R * 0.72, a0 + span * 0.7)[0], at(R * 0.72, a0 + span * 0.7)[1], 0.4, '#d98f3c');
+    out = '<path d="' + sector(R, a0, a1) + '" fill="#cf7f31"' + cut + '/><path d="' + sector(n2(R * 0.87), a0, a1) + '" fill="' + (on ? '#ff9a3d' : '#ffe08f') + '"' + cut + '/>';
+    if (!on) return out;
+    var s = Math.min(0.052 * R, 0.2 * R * Math.sin(rad(Math.min(90, span / 2)))), g = ''; [[0.36, Math.max(1, Math.round(span / 100))], [0.66, Math.max(1, Math.round(span / 48))]].forEach(function (q, z) { for (var k = 0; k < q[1]; k++) { var an = a0 + span * (k + 0.5) / q[1], c = at(R * q[0], an); g += chili(c[0], c[1], s, an + 60 + k * 70 + z * 40); } });
+    return out + '<g ' + (more || '') + '>' + g + '</g>';
+  };
+  var piece = function (x, y, w, h, on, gone, more) {
+    if (gone) return D.rect(x + 0.4, y + h * 0.7, w - 0.8, h * 0.3, '#f1e4cc', 0.6, 'opacity=".7"') + D.circ(x + w * 0.35, y + h * 0.86, 0.5, '#c98a4a') + D.circ(x + w * 0.65, y + h * 0.92, 0.4, '#c98a4a');
+    var m = Math.min(w, h), k = 0.3, o = D.rect(x + k / 2, y, w - k, h, '#c9823f', 0.9) + D.rect(x + k / 2, y + h * 0.34, w - k, h * 0.16, '#fff0cf') + D.rect(x + k / 2, y + h * 0.66, w - k, h * 0.14, '#fff0cf') + D.rect(x + k / 2, y, w - k, h * 0.2, '#e8ae66', 0.9);
+    if (!on) return o; var c = x + w / 2, d = 'M' + n2(x + k / 2) + ' ' + n2(y - h * 0.1) + 'h' + n2(w - k) + 'v' + n2(h * 0.36) + 'q' + n2(-w * 0.1) + ' ' + n2(h * 0.16) + ' ' + n2(-w * 0.24) + ' 0q' + n2(-w * 0.12) + ' ' + n2(h * 0.24) + ' ' + n2(-w * 0.26) + ' 0q' + n2(-w * 0.12) + ' ' + n2(h * 0.12) + ' ' + n2(-w * 0.24) + ' 0q' + n2(-w * 0.1) + ' ' + n2(h * 0.14) + ' ' + n2(-(w - k) + w * 0.74) + ' 0z';
+    return o + '<g ' + (more || '') + '>' + D.path(d, '#ff5b45') + D.line(x + 0.9, y - h * 0.02, x + w - 0.9, y - h * 0.02, '#ffb3a0', 0.7) + chili(c + 0.2, y - m * 0.08, Math.min(0.9, m * 0.14), -20) + '</g>';
+  };
+  // the glass: x is its middle, y its top. 24 wide, 38 tall inside. `lv` parts of n are full
+  var glass = function (x, y, n, lv, lines, wob) {
+    var w = 23, h = 38, x1 = x - w / 2, yb = y + h, t = yb - h * lv / n, g = P.grad(['#ff8a4a', '#f0432c', '#c9241f']), s = g.def + D.oval(x, yb + 1.4, 13, 1.4, 'rgba(90,40,10,.25)') + D.rect(x1, y - 1.2, w, h + 2.2, 'rgba(255,255,255,.62)', 2.4), k;
+    if (lv > 0) s += D.path('M' + n2(x1 + 0.7) + ' ' + n2(t) + 'q' + n2(w / 4) + ' ' + n2((wob || 0) - 0.3) + ' ' + n2(w / 2 - 0.7) + ' 0t' + n2(w / 2 - 0.7) + ' 0V' + n2(yb - 1.8) + 'q0 1.800 -1.800 1.800H' + n2(x1 + 2.5) + 'q-1.800 0 -1.800 -1.800z', g.url) + D.oval(x, t, w / 2 - 0.8, 0.9, '#ffb07a') + D.circ(x - 4, t + Math.min(4, h * lv / n - 1.6), 0.7, '#ffd0a8', 'opacity=".8"') + D.circ(x + 5, t + Math.min(7, h * lv / n - 1.2), 0.5, '#ffd0a8', 'opacity=".8"');
+    for (k = 1; k < n; k++) s += D.line(x1 + 0.8, yb - h * k / n, x1 + (lines ? w - 0.8 : 6), yb - h * k / n, INK, 0.45, 'opacity="' + (lines ? '.5' : '.75') + '"');
+    return s + D.path('M' + n2(x1) + ' ' + n2(y - 1.6) + 'V' + n2(yb - 1.4) + 'q0 2.400 2.400 2.400h' + n2(w - 4.8) + 'q2.400 0 2.400 -2.400V' + n2(y - 1.6), 'none', 'stroke="#ffffff" stroke-width="1.4"') + D.path('M' + n2(x1) + ' ' + n2(y - 1.6) + 'V' + n2(yb - 1.4) + 'q0 2.400 2.400 2.400h' + n2(w - 4.8) + 'q2.400 0 2.400 -2.400V' + n2(y - 1.6), 'none', 'stroke="#8fb3bd" stroke-width=".5"') + D.rect(x1 + 2, y + 1, 1.2, h * 0.6, '#ffffff', 0.6, 'opacity=".7"');
+  };
+  // dragon fire: narrow at the mouth, wide and wild at the end. The longest tongue ends at exactly x + len
+  var flame = function (x, y, len, t, w) {
+    w = w || Math.min(7, 1.4 + len * 0.16); var g = P.grad(['#fff3b0', '#ffd23f', '#ff9a1f', '#ff5a1f', '#e02d1b'], 'flat'), q = function (k) { return Math.sin(t * 11 + k * 1.7); }, s = '';
+    var tongue = function (c, W, e0, o) {
+      var up = [], dn = [], i, m = 3, a = Math.max(0.35, 1 - 10 / Math.max(12, len)), e = x + len * e0, bx = x + len * e0 * a, d = 'M' + n2(x) + ' ' + n2(y - 0.6) + 'Q' + n2(x + len * 0.3) + ' ' + n2(y - W * 0.45) + ' ' + n2(bx - (bx - x) * 0.18) + ' ' + n2(y - W * (0.95 + q(o) * 0.08)), tip = e - bx;
+      d += 'Q' + n2(bx + tip * 0.2) + ' ' + n2(y - W * 1.1) + ' ' + n2(bx + tip * (0.62 + q(o + 1) * 0.1)) + ' ' + n2(y - W * (1.3 + q(o + 2) * 0.14)) + 'Q' + n2(bx + tip * 0.3) + ' ' + n2(y - W * 0.62) + ' ' + n2(bx + tip * 0.44) + ' ' + n2(y - W * 0.42);
+      d += 'Q' + n2(bx + tip * 0.7) + ' ' + n2(y - W * 0.42) + ' ' + n2(e) + ' ' + n2(y + q(o + 3) * W * 0.12) + 'Q' + n2(bx + tip * 0.62) + ' ' + n2(y + W * 0.22) + ' ' + n2(bx + tip * 0.4) + ' ' + n2(y + W * 0.46);
+      d += 'Q' + n2(bx + tip * 0.6) + ' ' + n2(y + W * 0.66) + ' ' + n2(bx + tip * (0.72 + q(o + 4) * 0.1)) + ' ' + n2(y + W * (1.16 + q(o + 5) * 0.12)) + 'Q' + n2(bx + tip * 0.1) + ' ' + n2(y + W * 1.12) + ' ' + n2(bx - (bx - x) * 0.18) + ' ' + n2(y + W * (0.9 + q(o + 6) * 0.08)) + 'Q' + n2(x + len * 0.3) + ' ' + n2(y + W * 0.45) + ' ' + n2(x) + ' ' + n2(y + 0.6) + 'Z';
+      return D.path(d, c);
     };
-    var CX = 50, CY = 71, R = 25, INK = '#054a29', fx = function (v) { return Number(v).toFixed(2); };
+    s = g.def + D.oval(x + len * 0.55, y, len * 0.55 + 4, w * 2, '#ff9a3c', 'opacity=".2"') + tongue(g.url, w, 1, 0) + tongue('#ffd23f', w * 0.62, 0.86, 2) + tongue('#fff6c4', w * 0.32, 0.7, 4);
+    for (var i = 0; i < Math.floor(len / 14); i++) s += D.circ(x + len * (0.4 + 0.16 * i) + (t * 40 + i * 9) % 12, y - w * (1.3 + 0.3 * q(i)) * (i % 2 ? 1 : -0.9), 0.5, '#ffd23f');
+    return s;
+  };
+  var chef = function (x, y, burnt, mood) { return '<g transform="translate(' + x + ' ' + y + ')">' + D.oval(0, 0.2, 4.4, 0.8, 'rgba(60,20,0,.3)') + D.path('M-3.600 0q-.4 -4.600 3.600 -4.600t3.600 4.600z', '#ffffff', 'stroke="#d8c7b4" stroke-width=".25"') + D.circ(-3.4, -8.8, 2.1, '#a9a3b5') + D.circ(3.4, -8.8, 2.1, '#a9a3b5') + D.circ(-3.4, -8.8, 1.2, '#f4b6c2') + D.circ(3.4, -8.8, 1.2, '#f4b6c2') + D.oval(0, -6.4, 3.8, 3.3, '#c2bccd') + P.face(0, -6.9, 0.62, mood) + D.oval(0, -5.7, 0.55, 0.4, '#e4738a') + (burnt ? D.path('M-2.400 -9.600q-.8 -2.600 .6 -3.200l.6 -1.500 .9 1 .8 -1.700 .8 1.700 1.100 -.6q1.200 1.600 .2 4.300z', '#3a3238') + D.circ(0.6, -16, 0.8, '#8d8792', 'opacity=".6"') : D.rect(-2.5, -11.6, 5, 2.4, '#ffffff', 0.4, 'stroke="#d8c7b4" stroke-width=".25"') + D.path('M-2.500 -11.400q-2.200 -1.200 -.9 -3 1.300 -1.300 2.100 -.6 1.300 -1.500 2.600 0 1.500 -.6 2.200 .8 .7 1.700 -1 2.800z', '#ffffff', 'stroke="#d8c7b4" stroke-width=".25"')) + '</g>'; };
+  var run = function (X, ms, step, done) { if (fx.calm) { step(1); if (done) done(); return; } var t0 = null, tick = function (t) { if (!X.stage.el.isConnected) return; if (t0 == null) t0 = t; var k = Math.min(1, (t - t0) / ms); if (step(k) === false) return; if (k < 1) window.requestAnimationFrame(tick); else if (done) done(); }; window.requestAnimationFrame(tick); };
 
-    // ---- drawing. Each dish is drawn from its parts, so the big dish and the little picture on the order always agree.
-    var rad = function (deg) { return deg * Math.PI / 180; };
-    var at = function (r, deg) { return [r * Math.cos(rad(deg)), r * Math.sin(rad(deg))]; };
-    function sector(r, a0, a1) {
-      if (a1 - a0 >= 359.9) return 'M' + r + ' 0A' + r + ' ' + r + ' 0 1 1 ' + (-r) + ' 0A' + r + ' ' + r + ' 0 1 1 ' + r + ' 0Z';
-      var p = at(r, a0), q = at(r, a1);
-      return 'M0 0L' + fx(p[0]) + ' ' + fx(p[1]) + 'A' + r + ' ' + r + ' 0 ' + (a1 - a0 > 180 ? 1 : 0) + ' 1 ' + fx(q[0]) + ' ' + fx(q[1]) + 'Z';
-    }
-    // one pizza slice, drawn around the middle of the pizza. Slices start at the top and go round like a clock.
-    function slice(i, n, r, on, live) {
-      var a0 = -90 + i * 360 / n, a1 = a0 + 360 / n, span = a1 - a0, cut = ' stroke="#fff7e6" stroke-width="' + fx(r * 0.035) + '" stroke-linejoin="round"';
-      var out = '<path d="' + sector(r, a0, a1) + '" fill="#d98f3c"' + cut + (live ? ' style="pointer-events:auto;cursor:pointer"' : '') + '/>'
-        + '<path d="' + sector(r * 0.85, a0, a1) + '" fill="' + (on ? '#ffc53d' : '#ffe39a') + '"' + cut + '/>';
-      if (!on) return out;
-      var size = Math.min(0.1 * r, 0.38 * r * Math.sin(rad(Math.min(90, span / 2))) * 0.78);
-      [[0.38, Math.max(1, Math.round(span / 80))], [0.66, Math.max(1, Math.round(span / 45))]].forEach(function (ring) {
-        for (var k = 0; k < ring[1]; k++) {
-          var c = at(r * ring[0], a0 + span * (k + 0.5) / ring[1]);
-          out += '<circle cx="' + fx(c[0]) + '" cy="' + fx(c[1]) + '" r="' + fx(size) + '" fill="#d6453c" stroke="#a82c27" stroke-width="' + fx(size * 0.18) + '"/>'
-            + '<circle cx="' + fx(c[0] - size * 0.3) + '" cy="' + fx(c[1] - size * 0.3) + '" r="' + fx(size * 0.2) + '" fill="#f08a7e"/>';
-        }
-      });
-      return out;
-    }
-    // the smallest box around a slice. Its middle is always inside the slice, which is where a tap lands.
-    function sliceBox(i, n, r) {
-      var a0 = -90 + i * 360 / n, a1 = a0 + 360 / n, xs = [0, at(r, a0)[0], at(r, a1)[0]], ys = [0, at(r, a0)[1], at(r, a1)[1]];
-      for (var q = Math.ceil(a0 / 90) * 90; q <= a1; q += 90) { xs.push(at(r, q)[0]); ys.push(at(r, q)[1]); }
-      var x0 = Math.min.apply(null, xs), y0 = Math.min.apply(null, ys);
-      return { x: x0, y: y0, w: Math.max.apply(null, xs) - x0, h: Math.max.apply(null, ys) - y0 };
-    }
-    // one piece of cake, seen from above
-    function piece(x, y, w, h, on) {
-      var m = Math.min(w, h), out = '<rect x="' + fx(x) + '" y="' + fx(y) + '" width="' + fx(w) + '" height="' + fx(h) + '" rx="' + fx(m * 0.14) + '" fill="#e2ad66" stroke="#a86a34" stroke-width="' + fx(m * 0.05) + '"/>'
-        + '<rect x="' + fx(x + m * 0.1) + '" y="' + fx(y + m * 0.1) + '" width="' + fx(w - m * 0.2) + '" height="' + fx(h - m * 0.2) + '" rx="' + fx(m * 0.1) + '" fill="' + (on ? '#ff9cc2' : '#fbe6bd') + '"/>';
-      if (!on) return out;
-      [[0.24, 0.24, '#ffffff'], [0.74, 0.2, '#ffe066'], [0.3, 0.76, '#7fd8b5'], [0.76, 0.72, '#ffffff'], [0.52, 0.16, '#6ec3f4'], [0.2, 0.52, '#ffe066'], [0.8, 0.46, '#7fd8b5'], [0.52, 0.84, '#6ec3f4']].forEach(function (s, k) {
-        var sx = x + w * s[0], sy = y + h * s[1];
-        out += '<rect x="' + fx(sx - m * 0.07) + '" y="' + fx(sy - m * 0.025) + '" width="' + fx(m * 0.14) + '" height="' + fx(m * 0.05) + '" rx="' + fx(m * 0.025) + '" fill="' + s[2] + '" transform="rotate(' + (k * 47) + ' ' + fx(sx) + ' ' + fx(sy) + ')"/>';
-      });
-      return out + '<circle cx="' + fx(x + w / 2) + '" cy="' + fx(y + h / 2) + '" r="' + fx(m * 0.13) + '" fill="#d6453c" stroke="#a82c27" stroke-width="' + fx(m * 0.03) + '"/>'
-        + '<circle cx="' + fx(x + w / 2 - m * 0.04) + '" cy="' + fx(y + h / 2 - m * 0.04) + '" r="' + fx(m * 0.035) + '" fill="#f08a7e"/>';
-    }
-    // the blender jar, 28 wide and 54 tall, with a mark for every part. `level` draws the smoothie in (the little picture only).
-    function jar(n, level) {
-      var out = '', k, y, top = 50 - 44 * level / n;
-      if (level > 0) out += '<path d="M2.8 ' + fx(top) + 'H25.2V47.4Q25.2 49.3 23.2 49.3H4.8Q2.8 49.3 2.8 47.4Z" fill="#f0679e"/>';
-      out += '<rect x="2" y="6" width="24" height="44" rx="3" fill="rgba(255,255,255,.24)" stroke="' + K.LINE + '" stroke-width="1"/>';
-      for (k = 1; k < n; k++) {
-        y = fx(50 - 44 * k / n);
-        out += '<line x1="2.5" x2="25.5" y1="' + y + '" y2="' + y + '" stroke="rgba(5,74,41,.3)" stroke-width=".45"/><line x1="2" x2="8.5" y1="' + y + '" y2="' + y + '" stroke="' + K.LINE + '" stroke-width=".9"/>';
+  var ALL = ['pizza', 'smoothie', 'cake'], GUESTS = ['🐰', '🐻', '🐸', '🦉', '🐷', '🐶'], NAMES = { '🐰': 'Bunny', '🐻': 'Bear', '🐸': 'Frog', '🦉': 'Owl', '🐷': 'Pig', '🐶': 'Pup', '🐱': 'Cat', '🐼': 'Panda', '🦊': 'Fox', '🐯': 'Tiger', '🦁': 'Lion', '🐨': 'Koala' };
+  var SNACK = { '🍡': 'dumplings', '🌽': 'corn', '🍤': 'a shrimp', '🥨': 'a pretzel', '🧇': 'a waffle', '🍞': 'bread' }, UNIT = { pizza: ['slice', 'slices'], smoothie: ['part', 'parts'], cake: ['piece', 'pieces'] };
+  var F = function (a, b) { return '{' + a + '/' + b + '}'; };
+
+  S.shell.add('kitchen', function (spec) {
+    var menu = ALL.filter(function (d) { return !Array.isArray(spec.dishes) || spec.dishes.indexOf(d) >= 0; }); if (!menu.length) fail('kitchen', '`dishes` must name pizza, smoothie or cake');
+    var guests = Array.isArray(spec.guests) && spec.guests.length ? spec.guests : GUESTS, M = { kind: 0, done: [], now: 0 };
+    var dishOf = function (G) { return menu[(G.demo && G.o.spot != null ? G.o.spot : G.index) % menu.length]; }, spotOf = function (G) { return G.demo && G.o.spot != null ? G.o.spot : G.index; }, whoOf = function (G) { return guests[spotOf(G) % guests.length]; }, nameOf = function (G) { return NAMES[whoOf(G)] || 'Our guest'; };
+    var snackOf = function (G, j) { return G.PICKS[((G.gate || G.memo.kind ? G.memo.kind : M.kind) + (j == null ? spotOf(G) : j)) % G.PICKS.length]; };
+    var cfg = {
+      picks: ['🌽', '🥨', '🍡', '🧇', '🍤', '🍞'], pickKey: 'snacks', pickLabel: 'Toast this one first', lines: ['What should we toast first?', 'Feed the guest 3 hot peppers!'], intro: 'Pick a snack to toast. Then feed the guest hot peppers.',
+      host: '🐭', hostLabel: 'The chef', emoji: '🍽️', done: 'Everything is toasted!', last: 'Last order. You can do it!', askSize: 4.3, cheerAt: [56, 32], height: 122, pickY: 108,
+      star: function (G, j) { return snackOf(G, j); },
+      read: function (o, nm) {
+        var whole = function (v) { return typeof v === 'number' && v % 1 === 0; }, no = function (t) { fail('kitchen', nm + ' ' + t); };
+        if (!whole(o.parts) || o.parts < 2 || o.parts > 10) no('needs `parts` from 2 to 10');
+        if (!whole(o.ans) || o.ans < 1 || o.ans > o.parts) no('needs `ans` from 1 to `parts`');
+        if (!whole(o.trap) || o.trap < 1 || o.trap > o.parts || o.trap === o.ans) no('needs a `trap` from 1 to `parts` that is not the answer');
+        if (/last/.test(nm) && o.ans < 2) no('can be won with one lucky tap: use an answer of 2 parts or more');
+        if (o.order != null && !(Array.isArray(o.order) && whole(o.order[0]) && whole(o.order[1]) && o.order[0] >= 1 && o.order[1] >= o.order[0] && o.order[1] <= 12)) no('has an `order` that is not [a, b]');
+        if (o.order == null && o.ask == null) no('needs an `order` like [1, 2], or an `ask` sentence');
+        if (o.order != null && o.ask == null && o.order[0] * o.parts !== o.ans * o.order[1]) no(': ' + o.order[0] + '/' + o.order[1] + ' of ' + o.parts + ' parts is not ' + o.ans + ' parts');
+        return { n: o.parts, ans: o.ans, trap: o.trap, a: o.order ? o.order[0] : o.ans, b: o.order ? o.order[1] : o.parts, order: !!o.order };
+      },
+      data: function (G) { var on = [], i; for (i = 0; i < G.r.n; i++) on.push(0); return { on: on, c: 0 }; },
+      say: function (G) { return { pizza: 'Slide over the slices to lay on hot peppers.', smoothie: 'Slide up the glass to fill it with hot sauce.', cake: 'Slide over the cake to spread hot frosting.' }[dishOf(G)]; },
+      ask: function (G) { var r = G.r, f = F(r.a, r.b), t = nameOf(G) + ' wants to toast ' + (SNACK[snackOf(G)] || 'a snack') + '. '; return t + { pizza: 'Make ' + f + ' of the pizza hot!', smoothie: 'Fill the glass ' + f + ' full!', cake: 'Make ' + f + ' of the cake hot!' }[dishOf(G)]; },
+      action: 'Serve!',
+      win: function (G) { var r = G.r; return r.order ? 'Just right! ' + F(r.a, r.b) + (r.a === r.ans && r.b === r.n ? '.' : ' is the same as ' + F(r.ans, r.n) + '.') : 'Just right!'; },
+      why: function (G) { var r = G.r; return (r.trap > r.ans ? 'That is too much. ' : 'That is not enough. ') + 'Cover the same amount as on the order.'; },
+      how: function (G) { var r = G.r, d = dishOf(G); return ['The left one is the order. Make ours just as hot.', { at: Math.max(1, r.ans - 1), say: 'Ours has smaller ' + UNIT[d][1] + ', so it takes more of them.' }]; },
+      lesson: function (G) {
+        var r = G.r, k = r.n / r.b, u = UNIT[dishOf(G)], us = function (v) { return v + ' ' + u[v === 1 ? 0 : 1]; }; if (!r.order || k % 1 || k < 2) return null;
+        return [F(r.a, r.b) + ' means: ' + r.b + ' equal parts, and we want ' + r.a + '.', { at: 1, say: 'Ours has ' + us(r.n) + '. So 1 of the ' + r.b + ' parts is ' + us(k) + '.' }, { at: r.ans, say: (r.a > 1 ? r.a + ' of those is ' + us(r.ans) + '. ' : us(r.ans) + '. ') + 'The same amount!' }];
+      },
+      steps: function (G, slip) { var c = slip ? G.r.trap : G.r.ans, out = [], i; if (dishOf(G) === 'smoothie') return [{ tap: 'pour', times: c }]; for (i = 0; i < c; i++) out.push({ tap: 'p' + i }); return out; },
+      check: function (r, d) { return d.c === r.ans; }, trap: function (r, d) { return d.c === r.trap; }, ready: function (r, d) { return d.c > 0; },
+      scene: function (X) { var G = X.G, o = X.G.o; return scene(X, { M: M, dish: dishOf(G), who: whoOf(G), snack: function (j) { return snackOf(G, j); }, spot: spotOf(G), guests: guests, ask: o.ask }); }
+    };
+    // one order sentence per dish
+    var rounds = Array.isArray(spec.rounds) ? spec.rounds : [], per = function (o, i) { return o && o.ask && typeof o.ask === 'object' ? Object.assign({}, o, { ask: str(o.ask[menu[i % menu.length]]) }) : o; };
+    rounds = rounds.map(function (o, i) { return o && Array.isArray(o.alt) ? Object.assign({}, o, { alt: o.alt.map(function (q) { return per(q, i); }) }) : per(o, i); });
+    var full = Object.assign({}, spec, { rounds: rounds }), def = K.build('kitchen', full, cfg), own = def.demo, last = rounds.length - 1, flat = rounds.slice(0, last).concat((rounds[last] || {}).alt || [rounds[last]]), key = function (a, b, n) { return a + '/' + b + '/' + n; };
+    var asked = flat.map(function (o) { return o && o.order ? key(o.order[0], o.order[1], o.parts) : ''; });
+    // the order of a lesson: the same dish, other numbers that this game does not ask
+    def.demo = function (i, easy) {
+      var o = i < last ? rounds[i] : flat[flat.length - 1], many = !easy && o.order && o.order[0] > 1, list = !o.order || (o.parts / o.order[1]) % 1 ? [] : many ? [[2, 3, 6], [3, 4, 8], [2, 3, 9], [2, 5, 10], [2, 4, 8]] : [[1, 2, 6], [1, 3, 9], [1, 4, 8], [1, 2, 4], [1, 2, 10]];
+      var v = list.filter(function (q) { return asked.indexOf(key(q[0], q[1], q[2])) < 0; })[0]; if (!v) { M.spot = i; return own(i, easy); }
+      var c = v[0] * v[2] / v[1], q = { order: [v[0], v[1]], parts: v[2], ans: c, trap: c === v[2] - 1 ? c - 1 : c + 1, spot: i, hint: 'Cover the same amount.' }; return K.build('kitchen', Object.assign({}, full, { rounds: [q, q, q], snacks: spec.snacks }), cfg).demo(0, easy);
+    };
+    return def;
+  });
+
+  var scene = function (X, o) {
+    var r = X.r, st = X.stage, d = X.d, M = o.M, n = r.n, dish = o.dish, won = false, VL = K.view(X, 0, 24, 100, 40, 3, true), VD = K.view(X, 0, 60, 100, 62, 4), VF = K.view(X, 0, 24, 100, 40, 12, true), taps = 0, act = null, fresh = {}, finger = null, guide = false, time = 0, i;
+    var CY = 83, R = 20, PX = 74, OX = 26, GY = 63.5, TX = X0 + L * r.a / r.b, ty = function () { return X.teach >= 1 || X.help || X.won(); }, live = function () { return X.started() && !X.won(); }, busy = function () { return !!act; };
+    var guest = st.sprite({ id: 'guest', emoji: o.who, size: 16, x: 12, y: 38, z: 6, float: true, label: 'The guest' }), big = X.gate ? st.sprite({ emoji: o.who, size: 27, x: 26, y: 66, z: 6, float: true, label: 'The guest' }) : null, face = function (sp, m) { var c = sp && sp.el.querySelector('.lk-ch'); if (c) c.setAttribute('data-m', m); };
+    guest.el.style.pointerEvents = 'none'; if (big) big.el.style.pointerEvents = 'none';
+
+    /* ---------- the counter with the snack: how far the fire goes */
+    var lane = function () {
+      var s = '', k, c = act ? act.lit : X.teach >= 2 || X.help ? d.c : 0, u = L / n, k2 = act && act.end, item = act && act.end ? act.good ? 'good' : act.c / n > r.a / r.b ? 'burnt' : 'cold' : '', bob = item === 'cold' ? 'class="k-shake"' : item === 'good' ? 'class="k-bob"' : '';
+      M.done.forEach(function (e, j) { if (!e) return; var x = 40 + j * 9.6; s += D.line(x, 24.6, x, 27, '#8a4a22', 0.4) + D.pic(e, x, 30, 6); });
+      // the coals: a bar as long as a whole dish would reach
+      s += D.rect(X0 - 0.8, MAT - 0.7, L + 1.6, 5.2, '#6b2f16', 1.4) + D.rect(X0, MAT, L, 3.8, '#3a1a12', 0.7); for (k = 0; k < n; k++) s += k < c ? D.rect(X0 + k * u + 0.2, MAT + 0.2, u - 0.4, 3.4, k % 2 ? '#ff8a2b' : '#ff6a1f', 0.6) + D.rect(X0 + k * u + 0.6, MAT + 0.5, u - 1.2, 0.9, '#ffe08a', 0.4, 'opacity=".8"') : D.rect(X0 + k * u + 0.2, MAT + 0.2, u - 0.4, 3.4, '#5a2f22', 0.6);
+      // the snack on its stick, with the fraction of the order at its foot
+      s += D.line(TX, 38, TX, MAT + 4, '#d9a05c', 1.1) + '<g ' + bob + (item === 'burnt' ? ' style="filter:brightness(.22) saturate(.4)"' : item === 'good' ? ' style="filter:sepia(.35) saturate(1.6)"' : '') + '>' + D.pic(o.snack(), TX, 37.6, 11) + '</g>';
+      if (item === 'burnt') s += P.face(TX, 37, 0.8, 'sad', '#ffffff'); if (item === 'cold') s += D.text(TX + 7, 33.6, 'brr', 4, '#9fdcff', 'middle', NIGHT); if (item === 'good') s += P.glow(TX, 37.6, 12, '#ffe27a', 0.55);
+      if (r.order) s += D.rect(TX - 4, MAT + 3.9, 8, 8.6, '#fffaf0', 1.2, 'stroke="' + INK + '" stroke-width=".4"') + D.frac(TX, MAT + 7.4, r.a, r.b, 3.5, INK);
+      if (k2 && r.order && !(r.b === n)) { var ex = X0 + L * act.c / n; if (Math.abs(ex - TX) > 9) s += D.rect(ex - 4, MAT + 3.9, 8, 8.6, '#ffd9c7', 1.2, 'stroke="' + RED + '" stroke-width=".4"') + D.frac(ex, MAT + 7.4, act.c, n, 3.5, RED); }
+      return s + chef(94, 49.4, act && act.end && act.c === n && !act.good, act && act.end && !act.good ? 'wow' : act && act.end ? 'happy' : 'happy');
+    };
+    var fire = function () { if (!act || !act.len) return act && act.red ? D.oval(12, 38.6, 7.4, 6.8, '#ff2d12', 'opacity="' + n2(act.red * 0.5) + '"') : ''; return D.oval(12, 38.6, 7.4, 6.8, '#ff2d12', 'opacity=".35"') + flame(13.4, FY, X0 - 13.4 + act.len, time); };
+
+    /* ---------- the order (left or on top) and our dish, both the same size */
+    var MIN = dish === 'cake' ? { y: 66, h: 13 } : null, CK = { y: 90, h: 17 }, partAt = function (x, y) {
+      if (dish === 'pizza') { var dx = x - PX, dy = y - CY, q = Math.hypot(dx, dy); if (q > R + 2.5 || q < 1) return -1; return Math.floor(((Math.atan2(dy, dx) * 180 / Math.PI + 90 + 360) % 360) / (360 / n)) % n; }
+      if (dish === 'cake') return y < CK.y - 6 || y > CK.y + CK.h + 5 || x < X0 || x >= X0 + L ? -1 : Math.floor((x - X0) / (L / n)); return -1;
+    }, mid = function (k) { if (dish === 'pizza') { var p = at(R * 0.62, -90 + (k + 0.5) * 360 / n); return [PX + p[0], CY + p[1]]; } if (dish === 'cake') return [X0 + (k + 0.5) * L / n, CK.y + CK.h / 2]; return [PX - 6, GY + 38 * (1 - (k + 0.5) / n)]; };
+    var tag = function (x, y, a, b, c, hot) { return D.rect(x - 6, y - 6.4, 12, 13.4, hot ? '#fff1d0' : '#ffffff', 2, 'stroke="' + (hot ? HOT : '#d9b98a') + '" stroke-width=".6"') + D.frac(x, y, a, b, 5.4, c); };
+    var plate = function (x) { return D.oval(x, CY + 1.4, R + 3.4, R + 3, 'rgba(90,40,10,.22)') + D.circ(x, CY, R + 2.6, '#ffffff') + D.circ(x, CY, R + 1.2, '#f4ecdf'); };
+    var table = function () {
+      var s = '', k, eaten = act && act.eaten, see = ty(), c0 = 'k-pop', eq = X.won() && r.order;
+      if (dish === 'pizza') {
+        if (r.order) { s += plate(OX) + '<g transform="translate(' + OX + ' ' + CY + ')">'; for (k = 0; k < r.b; k++) s += slice(k, r.b, R, see && k < r.a); s += '</g>' + tag(OX, 114, r.a, r.b, INK); }
+        s += plate(PX) + '<g transform="translate(' + PX + ' ' + CY + ')">'; for (k = 0; k < n; k++) s += slice(k, n, R, d.on[k], eaten && d.on[k], fresh[k] && !fx.calm ? 'class="k-pop"' : ''); s += '</g>' + tag(PX, 114, d.c, n, HOT, true);
+        if (guide) s += '<path transform="translate(' + PX + ' ' + CY + ')" d="' + sector(R + 1.2, -90, -90 + 360 * r.a / r.b) + '" fill="rgba(255,255,255,.18)" stroke="#2c6fd1" stroke-width="1.1" stroke-dasharray="2.4 1.6"/>';
+      } else if (dish === 'cake') {
+        if (r.order) { s += D.rect(X0 - 1.4, MIN.y + MIN.h, L + 2.8, 1.8, '#ffffff', 0.9); for (k = 0; k < r.b; k++) s += piece(X0 + k * L / r.b, MIN.y, L / r.b, MIN.h, see && k < r.a); s += tag(11.5, MIN.y + 6.4, r.a, r.b, INK); }
+        s += D.rect(X0 - 1.4, CK.y + CK.h, L + 2.8, 2.2, '#ffffff', 1) + D.oval(X0 + L / 2, CK.y + CK.h + 3, L / 2, 1.2, 'rgba(90,40,10,.2)'); for (k = 0; k < n; k++) s += piece(X0 + k * L / n, CK.y, L / n, CK.h, d.on[k], eaten && d.on[k], fresh[k] && !fx.calm ? 'class="k-pop"' : ''); s += tag(11.5, CK.y + 8, d.c, n, HOT, true);
+        if (guide) s += D.rect(X0, CK.y - 3.4, L * r.a / r.b, CK.h + 4.4, 'rgba(255,255,255,.18)', 1, 'stroke="#2c6fd1" stroke-width="1.1" stroke-dasharray="2.4 1.6"') + D.line(TX, MIN.y, TX, CK.y + CK.h, '#2c6fd1', 0.6, 'stroke-dasharray="1.4 1.2"');
+      } else {
+        if (r.order) s += glass(OX, GY, r.b, see ? r.a : 0, true) + tag(OX, 114, r.a, r.b, INK); s += glass(PX - 6, GY, n, eaten ? 0 : d.c, true, finger ? Math.sin(time * 8) : 0) + tag(PX - 6, 114, d.c, n, HOT, true);
+        var ly = GY + 38 * (1 - r.a / r.b); if (guide) s += D.line(OX - 13, ly, PX + 7, ly, '#2c6fd1', 0.9, 'stroke-dasharray="2.4 1.6"');
+        // the bottle of hot sauce, and the straw that takes some out
+        s += bottle(91, 84, 0) + '<g opacity="' + (d.c && !eaten ? 1 : 0.35) + '">' + D.path('M75 ' + (GY + 22) + 'L78 ' + (GY - 2.4) + 'l5 -1.600', 'none', 'stroke="#ffffff" stroke-width="2.4"') + D.path('M75 ' + (GY + 22) + 'L78 ' + (GY - 2.4) + 'l5 -1.600', 'none', 'stroke="#58b8c9" stroke-width="1.6"') + '</g>';
       }
-      return '<svg viewBox="0 0 28 54">' + out + '<rect x=".5" y="1.2" width="27" height="5.6" rx="2" fill="' + INK + '"/><rect x="10" y="-.6" width="8" height="3" rx="1.2" fill="' + INK + '"/><rect x="4" y="49.4" width="20" height="4" rx="1.6" fill="' + INK + '"/></svg>';
-    }
-    // the little picture on the order: the same dish cut into b parts with a of them covered
-    function picture(d, a, b) {
-      var out = '', i;
-      if (d === 'smoothie') return jar(b, a).replace('viewBox="0 0 28 54"', 'viewBox="-13 0 54 54"');   // a square frame, so it sits in the order like the others
-      if (d === 'pizza') { for (i = 0; i < b; i++) out += slice(i, b, 10, i < a, false); return '<svg viewBox="-11 -11 22 22"><circle r="10.8" fill="#fff7e6"/>' + out + '</svg>'; }
-      for (i = 0; i < b; i++) out += piece(0.5 + i * 21 / b, 5, 21 / b, 12, i < a);
-      return '<svg viewBox="0 0 22 22">' + out + '</svg>';
-    }
-    var card = function (name) {
-      return '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;align-items:flex-end;justify-content:center;padding-bottom:2.4cqw;font-family:Fredoka,sans-serif;font-weight:600;font-size:4.6cqw;color:' + INK
-        + ';background:#ffffff;border:.5cqw solid ' + K.EDGE + ';border-radius:4.5cqw;box-shadow:0 1.1cqw 0 ' + K.EDGE + ';cursor:pointer">' + name + '</div>';
+      if (eq) s += dish === 'cake' ? D.text(11.5, CK.y - 3.4, '=', 6, INK) : D.text(dish === 'pizza' ? 50 : 47, 117, '=', 9, INK);
+      // the thing in the hand
+      if (finger && !act) s += dish === 'pizza' ? '<g transform="translate(' + n2(finger[0]) + ' ' + n2(finger[1] - 5) + ') rotate(' + n2(Math.sin(time * 14) * 12) + ')">' + D.path('M-4 -9h8l-1 7.500q-3 1.600 -6 0z', '#8fd0dc', 'stroke="#ffffff" stroke-width=".5"') + D.oval(0, -9, 4.2, 1.3, '#c8edf3') + chili(-1, -9.4, 0.8, 20) + chili(1.6, -9.8, 0.7, -50) + '</g>' : dish === 'cake' ? '<g transform="translate(' + n2(finger[0]) + ' ' + n2(finger[1]) + ') rotate(24)">' + D.rect(-2.4, -9, 4.8, 9.4, '#dfe8ec', 1.4, 'stroke="#9fb0b8" stroke-width=".3"') + D.path('M-2.800 -2q2.800 -1.800 5.600 0l-.4 2.800q-2.400 1.400 -4.800 0z', '#ff5b45') + D.rect(-1.3, -17, 2.6, 8.4, '#8a4a22', 1.2) + '</g>' : '';
+      return s;
     };
+    var bottle = function (x, y, a) { return '<g transform="translate(' + x + ' ' + y + ') rotate(' + a + ')">' + (a ? '' : D.oval(0, 11.6, 6.4, 1.1, 'rgba(90,40,10,.25)')) + D.path('M-1.500 -14h3v5.400q4.400 1.600 4.400 6v11.400q0 2 -2 2h-7.800q-2 0 -2 -2V-2.600q0 -4.400 4.400 -6z', '#e5392b', 'stroke="#9d1c17" stroke-width=".4"') + D.rect(-1.9, -16.4, 3.8, 3, '#3f9a4a', 0.8) + D.rect(-5.9, -1, 11.8, 8.4, '#fff4d6') + chili(0, 2.6, 1.3, -10) + D.line(-4.2, -3.6, -4.2, 9, '#ff9d86', 0.7, 'opacity=".7"') + '</g>'; };
 
-    function shape(o, name, solo) {
-      var whole = function (v) { return typeof v === 'number' && v % 1 === 0; };
-      if (!whole(o.parts) || o.parts < 2 || o.parts > 10) fail('kitchen', name + ' needs `parts` from 2 to 10');
-      if (!whole(o.ans) || o.ans < 1 || o.ans > o.parts) fail('kitchen', name + ' needs `ans` from 1 to `parts`');
-      if (!whole(o.trap) || o.trap < 1 || o.trap > o.parts || o.trap === o.ans) fail('kitchen', name + ' needs a `trap` from 1 to `parts` that is not the answer');
-      if (solo && o.ans < 2) fail('kitchen', name + ' can be won with one lucky tap: use an answer of 2 parts or more');
-      if (o.order != null && !(Array.isArray(o.order) && whole(o.order[0]) && whole(o.order[1]) && o.order[0] >= 1 && o.order[1] >= o.order[0] && o.order[1] <= 12)) fail('kitchen', name + ' has an `order` that is not [a, b]');
-      if (o.order == null && o.ask == null) fail('kitchen', name + ' needs an `order` like [1, 2], or an `ask` sentence');
-      if (o.order != null && o.ask == null && o.order[0] * o.parts !== o.ans * o.order[1]) fail('kitchen', name + ': ' + o.order[0] + '/' + o.order[1] + ' of ' + o.parts + ' parts is not ' + o.ans + ' parts');
-    }
+    /* ---------- hands */
+    var tell = function () { X.wave += 1; act = null; guide = false; X.say(X.askFor()); face(guest, 'idle'); }, count = function () { d.c = d.on.reduce(function (a, b) { return a + b; }, 0); d.moved = d.c > 0; };
+    var set = function (k, v) { if (k < 0 || k >= n || d.on[k] === v) return false; d.on[k] = v; count(); fresh = {}; if (v) fresh[k] = 1; var m = mid(k); sound(v ? 'pop' : 'tick'); if (v) fx.boom(st, 'spark', m[0], m[1], { n: 6, size: 0.7, colors: ['#ff5a1f', '#ffd23f'] }); else fx.fly(st, '🌶️', m, [50, 128], { size: 6, ms: 380, high: 14 }); if (v && X.teach >= 2) fx.note(st, m[0], m[1] - 6, d.c, '#ffffff'); return true; };
+    var fill = function (v) { v = lim(v, 0, n); if (v === d.c) return false; for (var k = 0; k < n; k++) d.on[k] = k < v ? 1 : 0; var up = v > d.c; count(); sound(up ? 'pop' : 'tick'); if (up) fx.boom(st, 'splash', PX - 6, GY + 38 * (1 - v / n), { n: 6, size: 0.5, colors: ['#ff8a4a', '#f0432c'] }); if (X.teach >= 2) fx.note(st, PX + 11, GY + 38 * (1 - v / n), d.c, '#ffffff'); return true; };
+    if (dish === 'smoothie') {
+      K.hot(X, 'pour', 91, 81, 14, 30, 'Pour in one part of hot sauce', function () { tell(); if (!fill(d.c + 1)) { sound('no'); X.say('The glass is full to the top!'); } }, 13); K.hot(X, 'less', 82, 60.4, 10, 10, 'Sip one part out', function () { tell(); if (!fill(d.c - 1)) sound('no'); else sound('toot'); }, 13);
+    } else for (i = 0; i < n; i++) (function (k) { var m = mid(k); K.hot(X, 'p' + k, m[0], m[1], 9.6, dish === 'cake' ? 16 : 9.6, (dish === 'pizza' ? 'Slice ' : 'Piece ') + (k + 1), function () { tell(); set(k, d.on[k] ? 0 : 1); }); })(i);
+    var el = document.createElement('div'), box = dish === 'pizza' ? [46, 60, 53, 61] : dish === 'cake' ? [20, 82, 68, 34] : [54, 59, 28, 47], down = null; el.className = 'lk-touch'; el.setAttribute('aria-hidden', 'true'); el.style.cssText = 'left:' + box[0] + 'cqw;top:' + box[1] + 'cqw;width:' + box[2] + 'cqw;height:' + box[3] + 'cqw;z-index:11'; st.el.appendChild(el);
+    var pt = function (e) { var b = st.el.getBoundingClientRect(), u = b.width / 100; return [(e.clientX - b.left) / u, (e.clientY - b.top) / u]; };
+    var stroke = function (p, first) { var ch = false; finger = p; if (dish === 'smoothie') { var v = lim(Math.ceil((GY + 38 - p[1]) / (38 / n) - 0.25), 0, n); if (v !== d.c) { tell(); ch = fill(v); } } else { var k = partAt(p[0], p[1]); if (k >= 0 && down.put == null) down.put = d.on[k] ? 0 : 1; if (k >= 0 && d.on[k] !== down.put) { tell(); ch = set(k, down.put); } else if (first && k < 0) { finger = null; K.nope(st, p[0], p[1]); } } time += 0.05; draw(); if (ch) st.changed(); };
+    el.addEventListener('pointerdown', function (e) { if (!live() || st.locked || down) return; e.preventDefault(); try { el.setPointerCapture(e.pointerId); } catch (x) { /* fine */ } down = { id: e.pointerId, put: null }; stroke(pt(e), true); });
+    el.addEventListener('pointermove', function (e) { if (!down || e.pointerId !== down.id) return; if (!live()) { down = null; finger = null; return; } stroke(pt(e)); });
+    ['pointerup', 'pointercancel'].forEach(function (t) { el.addEventListener(t, function (e) { if (!down || e.pointerId !== down.id) return; down = null; finger = null; if (live()) draw(); }); });
 
-    // demo: the same kind of round for the example that opens the game and for "Let's do one together". Nothing in it is counted
-    function build(o, index, solo, name, demo) {
-      if (!demo) used[index] = o;
-      shape(o, name, solo);
-      var n = o.parts, ans = o.ans, trap = o.trap, order = o.order || null, F = order ? frac(order[0], order[1]) : 'the order';
-      var hints = solo ? [] : (Array.isArray(o.hints) ? o.hints : o.hint ? [o.hint] : Array.isArray(spec.hints) ? spec.hints : spec.hint ? [spec.hint] : []);
-      if (!solo && !hints.length) fail('kitchen', name + ' is a guided round with no hint');
-      var tag = str(o.tag || spec.tag || 'known_slip'), onServe = null, onMissed = null;
-      var made = function (stage) { var g = stage.get('guest'); return g ? g.data.made : 0; };
-      // one way to make `count` parts. Each order is cooked as the next dish on the menu, so the robot cooks every dish.
-      var path = function (count) {
-        var want = demo ? dish || menu[0] : menu[index % menu.length], steps = [], k;
-        if (!demo && dish !== want) steps.push({ tap: 'tab-' + want });
-        if (want === 'smoothie') steps.push({ tap: 'pour', times: count });
-        else for (k = 0; k < count; k++) steps.push({ tap: 'p' + k });
-        return steps;
-      };
-
-      // what a tutor would say: how many of the small parts fit in one big part, and then how many of those
-      var tell = function () {
-        var a = order[0], b = order[1], k = n / b, d = dish || menu[0], u = d === 'pizza' ? ' slice' : d === 'cake' ? ' piece' : ' pour', us = function (v) { return v + u + (v === 1 ? '' : 's'); };
-        return [F + ' means ' + b + ' equal parts. We want ' + a + ' of them.', { at: 1, say: us(n) + (d === 'smoothie' ? ' fill the jar' : ' in all') + ', so each part is ' + us(k) + '.' }, { at: 99, say: a === 1 ? us(ans) + '. The same amount, just smaller ' + (d === 'smoothie' ? 'pours!' : 'pieces!') : a + ' parts of ' + k + ' is ' + us(ans) + '. The same amount!' }];
-      };
-      return {
-        askNow: function () { return o.ask == null ? DISH[dish || menu[0]].ask(F) : typeof o.ask === 'object' ? str(o.ask[dish || menu[0]]) : str(o.ask); }, comeBack: function () { this.back = !!(held ? held.dish : dish); },
-        how: ['The little picture is the order. That much, please!', { at: 1, say: 'Our food is cut smaller. Cover the same amount.' }], lines: order && n % order[1] === 0 ? tell() : null,
-        id: 'order' + (index + 1), phase: solo ? 'solo' : 'guided', action: 'Serve!', scene: o.scene || spec.scene || 'kitchen', height: 112,
-        say: o.say || (solo ? 'Last order, all by yourself. Make the amount, then press Serve.'
-          : index === 0 ? (menu.length > 1 ? 'Pick what to cook. Then make the amount on the order and press Serve.' : 'Make the amount on the order, then press Serve.')
-          : 'A new order! Make the same amount, then press Serve.'),
-        hints: hints.slice(0, 3), win: solo ? '' : str(o.win || (order ? 'Just right! ' + F + ' is ' + frac(ans, n) + '.' : 'Just right!')),
-
-        setup: function (stage, sk) {
-          // the example cooks the dish that is picked, or pizza, and then gives the choice back to the child
-          if (demo) { if (!held) held = { dish: dish }; if (!dish) dish = menu[0]; } else if (held) { dish = held.dish; held = null; }
-          var on = [], things = [], opener = [], tabs = {}, won = false, wave = 0, seen = 0, guide = null, k;
-          var count = function () { return on.filter(Boolean).length; };
-          var drop = function (sp) { if (sp) sp.remove(); };
-          var orderText = function () { var a = o.ask; return a == null ? DISH[dish].ask(F) : typeof a === 'object' ? str(a[dish]) : str(a); };
-
-          // the scoreboard: a star for every order that was right the first time
-          for (k = 0; k < total; k++) stage.sprite({ id: 'star' + k, emoji: tally[k] === true ? '⭐' : tally[k] === false ? '🍽️' : '⚪', size: 4.2, x: 96.4 - (total - 1 - k) * 5.6, y: 6.6, label: 'Order ' + (k + 1) });
-          // the customer and the order
-          var guest = stage.sprite({ id: 'guest', emoji: guests[index % guests.length], size: 13, x: 12, y: 29, z: 6, float: true, label: 'The customer', data: { made: 0 } });
-          stage.block({ x: 23, y: 15.6, w: 75, h: 26.4, color: 'white', border: 'border', round: 3.6, z: 2 });
-          var ask = stage.label({ id: 'ask', text: '', x: 48.5, y: 28.8, w: 45, size: 4.3, z: 3 });
-          var pic = stage.sprite({ id: 'pic', html: '', w: 22, h: 22, x: 85.6, y: 28.8, z: 3, label: 'The order' });
-          var mood = stage.sprite({ emoji: '💭', size: 5.4, x: 19.5, y: 19.5, z: 7 }), feel = function (e) { mood.set({ emoji: e }).pop(); };
-          var mouse = stage.sprite({ emoji: '🐭', size: 6, x: 94, y: 118, z: 4 });
-          sk.every(5200, function () { if (won) return; mouse.moveTo(94, 101); sk.after(1300, function () { mouse.moveTo(94, 118); }); });
-          var live = stage.label({ id: 'live', text: '', x: 50, y: 106.2, size: 4.1, card: true, z: 3 });
-          var liquid = stage.block({ id: 'liquid', x: 38.7, y: 94, w: 22.6, h: 0, color: '#f0679e', round: 1.4, z: 6 });
-
-          var clearGuide = function () { drop(guide); guide = null; };
-          // every move lands here: the count, the words under the dish and the customer all follow it
-          var touched = function () {
-            wave += 1; clearGuide(); guest.data.made = count(); feel(count() ? '👀' : '💭');
-            if (dish) { ask.set(orderText()); live.set(count() ? frac(count(), n) + ' ' + DISH[dish].live : DISH[dish].start); }
-          };
-          var paintTabs = function () { menu.forEach(function (d) { if (tabs[d]) tabs[d].set({ html: chip(d === dish), w: 13, h: 10.6 }); }); };
-
-          var cook = function () {
-            var i;
-            things.forEach(drop); things = []; on = []; for (i = 0; i < n; i++) on.push(false);
-            liquid.set({ y: 94, h: 0 });
-            if (dish === 'pizza') {
-              things.push(stage.sprite({ html: '<svg viewBox="-30 -30 60 60"><circle r="29.2" fill="#fffdf7" stroke="#e3d7bd" stroke-width="1"/><circle r="26.6" fill="none" stroke="#efe6d2" stroke-width=".8"/></svg>', w: 60, h: 60, x: CX, y: CY, z: 4 }));
-              for (i = 0; i < n; i++) (function (i) {
-                var b = sliceBox(i, n, R), draw = function (lit) { return '<svg viewBox="' + [fx(b.x - 0.5), fx(b.y - 0.5), fx(b.w + 1), fx(b.h + 1)].join(' ') + '">' + slice(i, n, R, lit, true) + '</svg>'; };
-                var sp = stage.sprite({ id: 'p' + i, html: draw(false), w: b.w + 1, h: b.h + 1, x: CX + b.x + b.w / 2, y: CY + b.y + b.h / 2, z: 10, kind: 'part', label: 'Slice ' + (i + 1),
-                  tap: function (s) { on[i] = !on[i]; s.set({ html: draw(on[i]), w: b.w + 1, h: b.h + 1 }).pop(); touched(); } });
-                sp.el.style.pointerEvents = 'none';   // the slice takes the tap, not the square box around it
-                things.push(sp);
-              })(i);
-            } else if (dish === 'cake') {
-              var cols = n <= 8 ? n : Math.ceil(n / 2), rows = n <= 8 ? 1 : 2, pw = 84 / cols, ph = rows === 1 ? 27 : 15, top = CY - rows * ph / 2;
-              things.push(stage.sprite({ html: '<div style="width:100%;height:100%;box-sizing:border-box;border-radius:3cqw;background:#fffdf7;border:.6cqw solid #e3d7bd"></div>', w: 91, h: rows * ph + 7, x: 50, y: CY, z: 4 }));
-              for (i = 0; i < n; i++) (function (i) {
-                var draw = function (lit) { return '<svg viewBox="0 0 ' + fx(pw) + ' ' + fx(ph) + '">' + piece(0.3, 0.3, pw - 0.6, ph - 0.6, lit) + '</svg>'; };
-                things.push(stage.sprite({ id: 'p' + i, html: draw(false), w: pw, h: ph, x: 8 + (i % cols + 0.5) * pw, y: top + (Math.floor(i / cols) + 0.5) * ph, z: 10, kind: 'part', label: 'Piece ' + (i + 1),
-                  tap: function (s) { on[i] = !on[i]; s.set({ html: draw(on[i]), w: pw, h: ph }).pop(); touched(); } }));
-              })(i);
-            } else {
-              var level = function () { var c = count(); liquid.set({ y: 94 - 44 * c / n, h: 44 * c / n }); };
-              var pour = function () {
-                var c = count(); if (c >= n) { glass.shake(); return; }
-                on[c] = true; level(); touched();
-                var berry = stage.sprite({ emoji: '🍓', size: 6, x: 84, y: 62, z: 20 }); berry.moveTo(CX, 51); sk.after(340, function () { berry.remove(); });
-              };
-              var less = function () { var c = count(); if (c <= 0) { glass.shake(); return; } on[c - 1] = false; level(); touched(); };
-              var glass = stage.sprite({ id: 'jar', html: jar(n, 0), w: 28, h: 54, x: CX, y: CY, z: 8, kind: 'part', label: 'The blender', tap: pour });
-              things.push(glass);
-              things.push(stage.sprite({ id: 'pour', html: chip(true, true), w: 18, h: 18, x: 84, y: 62, z: 9, label: 'Pour one part in', tap: pour }).badge('+'));
-              things.push(stage.sprite({ emoji: '🍓', size: 9.5, x: 84, y: 62, z: 10 }));
-              things.push(stage.sprite({ id: 'less', html: chip(false, true), w: 12.6, h: 12.6, x: 84, y: 86, z: 9, label: 'Take one part out', tap: less }));
-              things.push(stage.sprite({ text: '−', plain: true, size: 8, color: 'forest', x: 84, y: 85.4, z: 10 }));
-              things.push(stage.sprite({ emoji: '🍌', size: 9, x: 15, y: 88, z: 5, turn: -20 }));
-              things.push(stage.sprite({ emoji: '🍓', size: 7, x: 24, y: 93, z: 5 }));
-            }
-            pic.set({ html: order ? picture(dish, order[0], order[1]) : '', w: 22, h: 22 });
-            paintTabs(); touched();
-          };
-          var choose = function (d) {
-            if (won || (dish === d && things.length)) return;
-            dish = d; opener.forEach(drop); opener = []; cook(); guest.pop();
-          };
-
-          if (menu.length > 1) menu.forEach(function (d, i) {
-            tabs[d] = stage.sprite({ id: 'tab-' + d, html: chip(false), w: 13, h: 10.6, x: 9 + i * 14.6, y: 6.6, z: 5, label: 'Cook ' + DISH[d].name.toLowerCase(), tap: function () { choose(d); } });
-            stage.sprite({ emoji: DISH[d].icon, size: 6.6, x: 9 + i * 14.6, y: 6.4, z: 6 });
-          });
-          if (dish) cook();
-          else {
-            // nothing is cooking yet: the child chooses the dish
-            ask.set('I am so hungry! What are you cooking today?'); live.set('Pick one to start cooking.');
-            opener.push(stage.sprite({ text: 'What are we cooking?', plain: true, size: 5.6, color: 'forest', x: 50, y: 52, z: 5 }));
-            menu.forEach(function (d, i) {
-              var x = menu.length === 3 ? 19 + i * 31 : 33 + i * 34;
-              opener.push(stage.sprite({ id: 'pick-' + d, html: card(DISH[d].name), w: 27, h: 34, x: x, y: 77, z: 10, label: 'Cook ' + DISH[d].name.toLowerCase(), tap: function () { choose(d); } }));
-              opener.push(stage.sprite({ emoji: DISH[d].icon, size: 14, x: x, y: 73, z: 11 }));
-            });
-          }
-
-          var mark = function (good) {
-            if (demo) return; if (tally[index] === undefined) tally[index] = good;
-            var s = stage.get('star' + index); if (s) s.set({ emoji: tally[index] ? '⭐' : '🍽️' }).pop();
-          };
-          // in a guided round, a serve that misses shows the amount that was ordered on top of the child's own dish
-          var showGuide = function () {
-            var f = ans / n, html, w, h, rows = n <= 8 ? 1 : 2, tint = ' fill="rgba(183,206,99,.42)" stroke="' + K.LINE + '" stroke-width="1.1" stroke-dasharray="2.4 1.6" stroke-linejoin="round"';
-            if (dish === 'pizza') { w = h = 2 * R + 6; html = '<svg viewBox="' + [-R - 3, -R - 3, w, h].join(' ') + '"><path d="' + sector(R + 1.3, -90, -90 + 360 * f) + '"' + tint + '/></svg>'; }
-            else if (dish === 'smoothie') { w = 38; h = 54; html = '<svg viewBox="0 0 38 54"><rect x="7.6" y="' + fx(50 - 44 * f) + '" width="22.8" height="' + fx(44 * f) + '" rx="1.4"' + tint + '/><line x1="1" x2="37" y1="' + fx(50 - 44 * f) + '" y2="' + fx(50 - 44 * f) + '" stroke="' + K.LINE + '" stroke-width="1.3" stroke-dasharray="2.4 1.6"/></svg>'; }
-            else { w = 88; h = (rows === 1 ? 27 : 30) + 5; html = '<svg viewBox="0 0 88 ' + h + '"><rect x="2" y="1.2" width="' + fx(84 * f) + '" height="' + fx(h - 2.4) + '" rx="2.4"' + tint + '/></svg>'; }
-            guide = stage.sprite({ html: html, w: w, h: h, x: CX, y: CY, z: 30 });
-          };
-          var miss = function () {
-            var mine = (wave += 1), c = count();
-            clearGuide(); mark(false); guest.shake(); feel('🤔');
-            things.forEach(function (t) { if (t.kind === 'part') t.shake(); });
-            if (!dish) return;
-            ask.set(solo ? 'Hmm. That is not ' + F + ' yet.' : c > ans ? 'Whoa! That is more than ' + F + '.' : 'Hmm. That is less than ' + F + '.');
-            if (!solo) showGuide();
-            sk.after(2400, function () { if (mine !== wave || won) return; clearGuide(); ask.set(orderText()); });
-          };
-          onMissed = function () { if (!won) miss(); };
-
-          onServe = function () {
-            won = true; wave += 1; clearGuide(); mark(sk.round.attempts <= 1);
-            var same = order && (order[0] !== ans || order[1] !== n);
-            ask.set(order ? (same ? 'Yum! ' + F + ' is the same as ' + frac(ans, n) + '.' : 'Yum! That is ' + F + '.') : 'Yum! Just right.');
-            guest.pop(); feel('😋'); mouse.moveTo(94, 101);
-            things.forEach(function (t, i) { if (t.kind === 'part') sk.after(55 * i, function () { t.pop(); }); });
-            stage.burst(CX, CY, ['⭐', '✨', DISH[dish].icon]);
-            if (index === total - 1) sk.after(1500, function () {
-              var first = tally.filter(function (v) { return v === true; }).length;
-              ask.set(first + ' of ' + total + ' orders right the first time!'); sk.confetti();
-            });
-          };
-        },
-
-        check: function (stage) { return made(stage) === ans; },
-        solution: function () { return path(ans); },
-        mistakes: [{
-          tag: tag,
-          when: function (stage) { return made(stage) === trap; },
-          say: (trap > ans ? 'That is too much. ' : 'That is not enough. ') + str(o.why || 'Look at the picture on the order and try again.'),
-          steps: function () { return path(trap); }
-        }],
-        onWin: function () { if (onServe) onServe(); },
-        onMiss: function () { if (onMissed) onMissed(); },
-        ready: function (stage) { return made(stage) > 0; }
-      };
-    }
-
-    var last = rounds.length - 1, made = rounds.map(function (o, i) {
-      var solo = i === last, pick = solo && Array.isArray(o.alt) && o.alt.length ? S.pick(o.alt) : o;
-      if (solo && Array.isArray(o.alt)) o.alt.forEach(function (v, k) { shape(v, 'the last round, variant ' + (k + 1), true); });
-      return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
-    });
-    // a sister round for the lesson: the same kind of question, or else the round itself
-    var sister = function (i, easy) {
-      var mine = used[i], pool = rounds.slice(0, i).reverse().concat((rounds[last].alt || []).filter(function (o) { return used.indexOf(o) < 0; }), rounds.slice(i + 1, last)); if (easy) pool = (rounds[last].alt || []).filter(function (o) { return used.indexOf(o) < 0; }).sort(function (a, b) { var w = function (o) { return o.parts; }; return w(a) - w(b); }).concat(rounds.slice(i + 1, last), pool);   // the example at the start: a small one that the game will not ask
-      var by = function (f) { return pool.filter(function (o) { return f(o) === f(mine); })[0]; };
-      var o = by(function (o) { return o.order ? o.order[0] > 1 : ''; }) || by(function (o) { return !!o.order; }) || mine, D = build(Object.assign({}, o, { teach: 2 }), Math.min(i, last - 1), false, 'a lesson', true); D.same = o === mine; return D;
+    /* ---------- the warm-up: three hot peppers */
+    X.play({ html: '<div style="width:100%;height:100%"></div>', w: 94, h: 50, x: 50, y: 68, label: 'The guest', hand: [34, 82], onTap: function (k) { taps = k; fx.fly(st, '🌶️', [60, 96], [27, 73], { size: 9, ms: 260, high: 10 }); face(big, k === 3 ? 'oh' : 'yay'); var a = { len: 0, t: 0 }; X.sk.after(240, function () { sound(k === 3 ? 'chop' : 'toot'); if (k === 1) { fx.boom(st, 'smoke', 32, 72, { n: 8 }); fx.note(st, 44, 62, 'Hic!', '#ffffff'); return; } run(X, k === 2 ? 700 : 1500, function (q) { time += 0.03; warmLen = (k === 2 ? 22 : 66) * Math.min(1, q * 4) * (q > 0.8 ? (1 - q) * 5 : 1); draw(); }); if (k === 3) { fx.shake(st, 1.4); fx.boom(st, 'ember', 60, 72, { n: 30 }); } }); } });
+    var warmLen = 0, draw = function () {
+      if (!X.started()) { VL.set(D.rect(0, 24, 100, 40, 'rgba(0,0,0,0)')); VF.set((taps ? D.oval(26, 67, 12.4, 11.4, '#ff2d12', 'opacity="' + 0.13 * taps + '"') : '') + (warmLen > 1 ? flame(28, 73.4, warmLen, time, 8) : '') + chef(90, 90, taps >= 3, taps >= 3 ? 'wow' : 'happy').replace('translate(90 90)', 'translate(88 91) scale(1.7)')); return; }
+      VL.set(lane()); VD.set(table()); VF.set(fire());
     };
-    return { demo: sister, title: spec.title, emoji: spec.emoji || '🍽️', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🏆', rounds: made };
-  }
+    var place = function () { var on = X.started(); if (on) { guest.show(); if (big) big.hide(); } else { guest.hide(); if (big) big.show(); } el.style.pointerEvents = live() && on ? 'auto' : 'none'; };
 
-  S.shell.add('kitchen', kitchen);
+    /* ---------- serve: gulp, turn red, breathe fire as far as the dish was hot */
+    var serve = function (good, then) {
+      var c = d.c, w0 = X.wave, me = act = { c: c, good: good, lit: 0, len: 0, red: 0 }, len = L * c / n, k = 0, ok = function () { return act === me && st.el.isConnected && (good || w0 === X.wave); }; guide = false; finger = null;
+      var hot = []; for (i = 0; i < n; i++) if (d.on[i]) hot.push(mid(i)); face(guest, 'yay'); if (fx.calm) { me.eaten = true; me.lit = c; me.len = len; me.end = true; then(); return; }
+      hot.forEach(function (p, j) { X.sk.after(60 + j * 110, function () { if (!ok()) return; fx.fly(st, dish === 'pizza' ? '🍕' : dish === 'cake' ? '🍰' : '🌶️', p, [13, 42], { size: 9, ms: 430, high: 16, then: function () { if (ok()) sound('chop'); } }); if (!j) { me.eaten = true; draw(); } }); });
+      X.sk.after(560 + hot.length * 110, function () { if (!ok()) return; sound('tick'); run(X, 620, function (q) { if (!ok()) return false; me.red = q; draw(); }, function () { if (!ok()) return; face(guest, 'oh'); fx.boom(st, 'smoke', 6, 28, { n: 7, size: 0.6 }); fx.boom(st, 'smoke', 18, 28, { n: 7, size: 0.6 }); sound('toot'); X.sk.after(260, function () { if (!ok()) return; sound('chop'); fx.shake(st, 0.8);
+        run(X, 620, function (q) { if (!ok()) return false; time += 0.02; var e = 1 - Math.pow(1 - q, 2); me.len = Math.max(1, len * e); me.lit = Math.min(c, Math.floor(e * c + 0.02)); draw(); }, function () { if (!ok()) return; me.lit = c; me.end = true; fx.boom(st, 'ember', X0 + len, FY, { n: 22 }); draw(); then(); run(X, 1700, function (q) { if (!ok()) return false; time += 0.02; me.len = len; if (q >= 1) { me.len = 0; me.red = 0.25; face(guest, me.good ? 'yay' : 'oh'); } draw(); }); }); }); }); });
+    };
+    return {
+      picked: function () { M.kind = X.memo.kind; }, begin: function () { taps = 0; warmLen = 0; place(); },
+      draw: function () { if (X.gate && X.step() > 0) M.kind = X.memo.kind; place(); draw(); fresh = {}; },
+      point: function () {
+        if (!(X.teach >= 2 || X.help || (X.teach === 1 && !d.moved)) || act || finger) return null; if (d.c === r.ans) return null; if (dish === 'smoothie') return d.c < r.ans ? [PX - 4, GY + 38 * (1 - (d.c + 0.6) / n)] : [84, 64];
+        for (var k = 0; k < n; k++) if (d.c < r.ans ? !d.on[k] : d.on[k] && k >= r.ans) { var m = mid(k); return [m[0] + 1, m[1] + 1]; } return null;
+      },
+      miss: function () {
+        X.say('Gulp! Here it comes.'); serve(false, function () { var more = d.c / n > r.a / r.b; if (r.order) guide = true; draw(); sound(more ? 'no' : 'tick'); if (more) fx.boom(st, 'smoke', TX, 34, { n: 12 });
+          X.say(!r.order ? (more ? 'Too hot! That was too much.' : 'Too cold! That was not enough.') : X.solo ? (more ? 'Too hot! Now it is a lump of coal.' : 'Too short! It is still cold.') : more ? 'Too hot! ' + F(d.c, n) + ' is more than ' + F(r.a, r.b) + '. Burnt to a crisp!' : 'Brr! ' + F(d.c, n) + ' is less than ' + F(r.a, r.b) + '. Still cold!'); });
+        X.later(8200, function () { act = null; guide = !!r.order; face(guest, 'idle'); X.say(X.askFor()); });
+      },
+      win: function () {
+        var end = X.index === X.total - 1 && !X.demo; X.say('Gulp! Here it comes.');
+        serve(true, function () {
+          sound('ding'); fx.boom(st, 'star', TX, 36, { n: 18 }); fx.punch(st, TX, 40, 1.07); X.say((r.order && !(r.a === r.ans && r.b === n) ? F(r.a, r.b) + ' is the same as ' + F(r.ans, n) + '. ' : '') + 'Perfectly toasted!');
+          if (X.demo) return; X.sk.after(1500, function () { fx.fly(st, o.snack(), [TX, 37], [40 + X.index * 9.6, 30], { size: 9, ms: 480, high: 8, then: function () { M.done[X.index] = o.snack(); draw(); } }); }); if (end) fx.finale(X, ['#ff5a1f', '#ffd23f', '#ff9a1f']);
+        });
+      }
+    };
+  };
 })();

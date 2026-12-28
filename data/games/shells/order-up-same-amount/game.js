@@ -1,12 +1,13 @@
 // Order Up: Same Amount. Skill 3.NF.A.3-2.
 // The same content as the template game "Match the Top Bar", played through the kitchen shell.
-// The order names a fraction, the food is cut into smaller pieces, and the child cooks the same amount.
+// The order names a fraction, the food is cut into smaller pieces, and the child makes the same amount hot.
+// The guest then breathes fire as far as the dish was hot: only the same amount reaches the snack.
 // Adding the same number to top and bottom is the known slip, so that amount is the one the game answers.
 Sidekick.game(Sidekick.shell({
   shell: "kitchen",
   title: "Order Up: Same Amount",
   emoji: "🍽️",
-  premise: "Customers order by the fraction, but your food is cut into smaller pieces. Cook the same amount.",
+  premise: "Every guest toasts a snack with hot breath! Make the same amount of the dish hot. No more, no less.",
   outro: "Equivalent fractions cover the same amount with a different number of pieces.",
   hint: "Look at the picture on the order. Cover the same amount, even though your pieces are smaller.",
   tag: "adds_same_to_top_and_bottom",

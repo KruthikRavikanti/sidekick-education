@@ -13986,14 +13986,17 @@
  },
  "kitchen": {
   "name": "Order Up",
-  "oneLine": "A hungry customer orders a fraction, and the child covers the same amount of a pizza, a smoothie or a cake.",
+  "oneLine": "Make 1/2 of a pizza, a glass or a cake hot; the guest eats it and breathes fire exactly that far, to toast a snack.",
   "actions": [
-   "tap-each",
-   "pour"
+   "paint",
+   "pour",
+   "match"
   ],
   "models": [
    "fraction-pieces",
-   "capacity"
+   "capacity",
+   "number-line",
+   "bar-model"
   ],
   "topics": [
    "equivalent-fractions",
@@ -14006,24 +14009,27 @@
    "kitchen-food"
   ],
   "moods": [
+   "silly",
    "cozy"
   ],
   "tone": "playful",
   "heroes": [
-   "bear customer",
-   "pig customer",
-   "frog customer"
+   "a fire-breathing bunny",
+   "a bear",
+   "a frog",
+   "a mouse chef"
   ],
   "things": [
    "pizza",
-   "smoothie blender",
+   "hot peppers",
+   "glass of hot sauce",
    "cake",
-   "pepperoni",
-   "strawberry",
-   "plate",
-   "order card"
+   "hot frosting",
+   "flame",
+   "corn on a stick",
+   "order"
   ],
-  "shows": "The same amount of food has another name when it is cut into more pieces.",
+  "shows": "The same amount of a dish has another name when it is cut into more pieces, and it sends the flame to the very same spot.",
   "bestFor": "equal fractions with a model, and showing a fraction of a whole",
   "notFor": "dishes cut into over 10 parts, fractions over 1, adding fractions, bare number facts",
   "swap": {
@@ -14033,7 +14039,7 @@
   },
   "kinds": {
    "only": {
-    "does": "Read the fraction on the order and cover that much of a dish cut into 2 to 10 equal parts.",
+    "does": "Read the fraction on the order and lay peppers, pour or frost that much of a dish cut into 2 to 10 equal parts. The flame reaches as far as the dish was hot.",
     "keys": [
      "order",
      "parts",
@@ -14041,12 +14047,15 @@
      "trap"
     ],
     "actions": [
-     "tap-each",
-     "pour"
+     "paint",
+     "pour",
+     "match"
     ],
     "models": [
      "fraction-pieces",
-     "capacity"
+     "capacity",
+     "number-line",
+     "bar-model"
     ],
     "topics": [
      "equivalent-fractions",
