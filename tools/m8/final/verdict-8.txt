@@ -35,7 +35,7 @@ shape-muncher-any-way-up | MID | Tap all the squares. FAB if shapes flew into a 
 sheepdog-rope-the-missing-side | GOOD | The rope is spent side by side while you pull; Biscuit runs it closed
 smoothie-bar-same-size-pours | GOOD | Marks that fit the pours, honest picture; four keys do the work
 snowball-roll-move-the-snow | GOOD | Snow changes sides, the flag never moves: that is the whole idea
-splash-zone-where-it-starts | GOOD | A joyful shot and a hidden start; the table needs a careful reader
+splash-zone-where-it-starts | GOOD | Round 1 counts hops from a start you can see; the towel hides it from round 3, and the last rounds still need a careful reader
 stair-castle-the-crooked-tower | GOOD | One crooked step shows at once; Dot climbs what you fixed
 story-mole-write-it-in-stone | GOOD | The story in pictures becomes stones, and Digby plays what you wrote
 sub-shop-past-one-whole | GOOD | You cut past the 1 and get a longer sub; the ruler is small
