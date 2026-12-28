@@ -3,6 +3,7 @@
   'use strict';
   var S = (typeof window !== 'undefined' ? window : globalThis).Sidekick; if (!S || !S.shell) return;
   var K = S.shell.kit, fail = K.fail, sound = K.sound, INK = K.INK;
+  var law = function (r) { return r.m === 1 && r.b && !r.rule ? '+ ' + r.b : '× ' + r.m + (r.b ? ' + ' + r.b : ''); };   // a rule that only adds is said as "+ 4", never as "× 1 + 4"
 
   /* ------------------------------------------------------------------ machine
      Mystery Machine, for rules and patterns. A machine follows a hidden rule (times something, then plus something).
@@ -36,7 +37,7 @@
       say: function (G) { return G.r.rule ? 'Tap a number to feed the machine. Watch what comes out. Then build its rule.' : 'Tap a number to feed the machine. Watch what comes out. Then work out the new one.'; },
       ask: function (G) { return G.r.rule ? 'My rule: times what, then plus what?' : 'What comes out for ' + G.r.q + '?'; }, action: G_action,
       // the example that opens the game: what to do, and what the parts are
-      how: function (G) { var r = G.r; return ['Tap a number to feed it. See what pops out.', { at: 2, say: r.rule ? 'Now turn the dials until the rule fits the table.' : 'See it? The rule is ' + (r.m > 1 ? '× ' + r.m : '') + (r.m > 1 && r.b ? ' ' : '') + (r.b ? '+ ' + r.b : '') + '. Use it on ' + r.q + '.' }]; },
+      how: function (G) { var r = G.r; return ['Tap a number to feed it. See what pops out.', { at: 2, say: r.rule ? 'Now turn the dials until the rule fits the table.' : 'See it? The rule is ' + law(r) + '. Use it on ' + r.q + '.' }]; },
       // what a tutor would say while the hand plays the same kind of round
       lesson: function (G) {
         var r = G.r, a = r.feeds[0], y = r.m * a + r.b, all = 99;
@@ -46,7 +47,7 @@
         if (!r.rule) l.push({ at: all, say: r.q + ' × ' + r.m + (r.b ? ' + ' + r.b : '') + ' = ' + r.ans + '.' }); else if (!r.b) l.push({ at: all, say: a + ' × ' + r.m + ' is ' + y + '. It fits! Nothing to add.' });
         return l;
       },
-      win: function (G) { var r = G.r; return 'Yes! The rule is × ' + r.m + (r.b ? ' + ' + r.b : '') + (r.rule ? '.' : ', so ' + r.q + ' gives ' + r.ans + '.'); },
+      win: function (G) { var r = G.r; return 'Yes! The rule is ' + law(r) + (r.rule ? '.' : ', so ' + r.q + ' gives ' + r.ans + '.'); },
       why: function () { return 'Feed it numbers that are next to each other, like 1, 2, 3. How much does the output grow each time?'; },
       steps: function (G, slip) {
         var r = G.r, t = function (id, n) { return n > 0 ? [{ tap: id, times: n }] : []; }, out = slip ? [] : [{ tap: 'in1' }, { tap: 'in2' }];
@@ -75,7 +76,7 @@
           picked: function () { pet.set({ emoji: X.pick() }); },
           draw: function () {
             var out = '', shown = rows.slice().sort(function (a, b) { return a - b; });
-            out += '<rect x="6" y="6" width="38" height="30" rx="4" fill="#7f8ea3" stroke="' + K.LINE + '" stroke-width=".6"/><rect x="11" y="11" width="28" height="13" rx="2" fill="#1f2d3a"/>' + K.txt(25, 20.4, r.rule ? '× ' + d.m + ' + ' + d.b : (X.won() ? '× ' + r.m + (r.b ? ' + ' + r.b : '') : '? ? ?'), 5, '#ffd45c') + '<rect x="0" y="27" width="8" height="5" rx="1.4" fill="#566579"/><rect x="42" y="27" width="8" height="5" rx="1.4" fill="#566579"/>' + K.txt(4, 25.6, 'in', 2.8, INK) + K.txt(46, 25.6, 'out', 2.8, INK);
+            out += '<rect x="6" y="6" width="38" height="30" rx="4" fill="#7f8ea3" stroke="' + K.LINE + '" stroke-width=".6"/><rect x="11" y="11" width="28" height="13" rx="2" fill="#1f2d3a"/>' + K.txt(25, 20.4, r.rule ? '× ' + d.m + ' + ' + d.b : (X.won() ? law(r) : '? ? ?'), 5, '#ffd45c') + '<rect x="0" y="27" width="8" height="5" rx="1.4" fill="#566579"/><rect x="42" y="27" width="8" height="5" rx="1.4" fill="#566579"/>' + K.txt(4, 25.6, 'in', 2.8, INK) + K.txt(46, 25.6, 'out', 2.8, INK);
             out += '<rect x="56" y="2" width="40" height="40" rx="3" fill="#fffdf7" stroke="' + K.LINE + '" stroke-width=".5"/>' + K.txt(66, 8.4, 'in', 3.4) + K.txt(86, 8.4, 'out', 3.4) + '<line x1="58" y1="10.4" x2="94" y2="10.4" stroke="' + K.LINE + '" stroke-width=".4"/><line x1="76" y1="4" x2="76" y2="40" stroke="' + K.LINE + '" stroke-width=".3"/>';
             shown.forEach(function (v, i) { out += K.txt(66, 16.4 + i * 5.6, v, 4.2) + K.txt(86, 16.4 + i * 5.6, f(v), 4.2, '#b3541e'); });
             if (test) out += '<rect x="57" y="' + (12 + shown.length * 5.6) + '" width="38" height="6" rx="1.4" fill="#ffe1d6"/>' + K.txt(66, 16.4 + shown.length * 5.6, test[0], 4.2) + K.txt(86, 16.4 + shown.length * 5.6, test[1], 4.2, '#b3541e');
@@ -95,7 +96,7 @@
             else X.say(X.solo ? 'That is not what comes out.' : 'Not what comes out! Feed it 1, 2, 3 and see how the output grows.');
             box.shake(); st.burst(24, 44, ['💨']); X.later(5000, function () { test = null; X.say(X.askFor()); });
           },
-          win: function () { if (!r.rule) test = [r.q, r.ans]; pet.spin(); st.burst(24, 40, ['✨', '⭐']); X.say('You cracked it: × ' + r.m + (r.b ? ' + ' + r.b : '') + '!'); }
+          win: function () { if (!r.rule) test = [r.q, r.ans]; pet.spin(); st.burst(24, 40, ['✨', '⭐']); X.say('You cracked it: ' + law(r) + '!'); }
         };
       }
     });
