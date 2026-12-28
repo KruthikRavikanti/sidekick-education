@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.G.C.9-3",
+  "title": "Gelato Lab: Perfect Scoops",
+  "emoji": "🍨",
+  "premise": "The lab wants perfectly round scoops. Shape a block of gelato, melt it, and fill the ball.",
+  "idea": "Four cones as tall as the radius fill one ball, which is where 4/3 comes from. The child then pulls up a block with a radius by radius base until it holds as much as the ball: the cube of the radius and a third more. Squaring instead of cubing makes one flat layer, and it leaves a puddle in the bottom of the ball.",
+  "author": "Claude (shell)",
+  "shell": "gelato"
+}

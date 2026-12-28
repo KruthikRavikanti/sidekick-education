@@ -152,7 +152,8 @@
             s += card(28, 'MAKE THIS', true) + neon(function (cc, w2) { return icon(r.name, 15, 42, 1, cc, w2); }, c);
             if (help) { s += card(54, pour ? 'FROM ABOVE' : 'YOUR SLICE'); if (pts.length) { var zz = size(pts), kk = Math.min(2.2, 15 / Math.max(zz.w, zz.h)); s += D.poly(pts.map(function (p) { return [15 + p[0] * kk, 68.4 - (p[1] - zz.lo - zz.h / 2) * kk]; }), P.light(pour ? '#2f8fe0' : c, 0.35), 'fill-opacity=".85" stroke="#ffffff" stroke-width=".6"'); } else s += K.txt(15, 69, 'nothing', 3.2, T.soft); }
           } else {
-            s += D.rect(51, 28, 46, 62, 'rgba(5,8,12,.6)', 2.6, 'stroke="' + T.line + '" stroke-width=".5"'); for (i = -3; i <= 3; i++) for (var y2 = 0; y2 <= 9; y2++) s += D.circ(BX + i * BK, BY - y2 * BK, 0.35, 'rgba(255,255,255,.28)');
+            s += D.rect(51, 28, 46, 62, 'rgba(5,8,12,.6)', 2.6, 'stroke="' + T.line + '" stroke-width=".5"'); for (i = -3; i <= 3; i++) for (var y2 = 0; y2 <= 8; y2++) s += D.circ(BX + i * BK, BY - y2 * BK, 0.35, 'rgba(255,255,255,.28)');
+            s += K.txt(74, 33, 'YOUR NEON', 3, T.soft) + K.txt(25, 31, X.won() || cam > 0.5 ? 'THE REAL SLICE' : 'LASER IS SET', 3, T.soft);
             if (X.won()) { var wz = size(pts); s += D.poly(pts.map(function (p) { return [BX + p[0] * BK, BY - (p[1] - wz.lo) * BK]; }), P.light(c, 0.3), 'opacity=".55"'); }
             var np = tubePts(r.w, d).map(function (p) { return [BX + p[0] * BK, BY - p[1] * BK]; }); s += neon(function (cc, w2) { return D.poly(np, 'none', w2 + ' stroke="' + cc + '"'); }, c);
           }
