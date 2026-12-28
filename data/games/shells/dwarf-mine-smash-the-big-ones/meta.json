@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.NBT.B.4-2",
+  "title": "Dwarf Mine: Smash the Big Ones",
+  "emoji": "🔨",
+  "premise": "The dwarfs came to load gems. Track empty? Smash a bigger gem!",
+  "idea": "Every dwarf wants a number of gems from his own track. If there are too few, the child smashes one bigger gem into ten smaller ones. Across zeros the smashing starts further left and goes track by track. Loading without smashing leaves empty sacks, and the signs show the slip 43,473.",
+  "author": "Claude (shell)",
+  "shell": "dwarfmine"
+}

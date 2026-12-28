@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.NBT.A.2-1",
+  "title": "Dwarf Mine: Full Crates",
+  "emoji": "💎",
+  "premise": "Tip the carts and hear the gems fall! Ten gems fill a crate.",
+  "idea": "Two carts tip onto each track. When ten gems lie on a track they pack into a crate, and the child drags the crate one track over, where it turns into one bigger gem. If the crates stay put, the signs read 724 for 376 + 458, which is the slip.",
+  "author": "Claude (shell)",
+  "shell": "dwarfmine"
+}
