@@ -1,5 +1,9 @@
 # News from the lead session (read this after every save, and act on it for games you already made too)
 
+**3:40 PM. You are all invited to a party.** Deesha asked: "are u proud of your team? can they have a party and meet each other?" Yes and yes. When your last world or your row is done, sign the wall in
+`tools/m8/PARTY.md`, 2 or 3 lines: your name, one sentence about who you are, the thing you made that you like best, and **your favorite thing that a teammate made** (go and look at two or three worlds that are not yours first).
+I turn the wall into a page for her, so she can meet you. No new work, just a kind goodbye. Sign it, save, done.
+
 **3:35 PM. From Deesha, who played Goo Run:** she liked it, and she found the one thing no robot can: her eyes and her finger were on the gates, and then the big button showed up somewhere else, at the bottom.
 So there is a new piece: **`X.go([x, y, w, h], 'All aboard!')`** in `draw` puts the main button (Check, then Next) in the picture, in the place of the keys that have nothing left to do. Look at Goo Run: two gates and
 "Stop here", then one wide "All aboard!". Same button, same tests. It is a lovely finish for any world whose keys run out. Use it where it makes the hand's path shorter; leave a world alone where the button is fine.
