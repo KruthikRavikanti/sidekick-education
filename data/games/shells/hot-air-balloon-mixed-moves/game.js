@@ -5,9 +5,9 @@ Sidekick.game(Sidekick.shell({
   shell: "balloon",
   title: "Hot Air Balloon: Mixed Moves",
   emoji: "🎈",
-  premise: "Plus or minus, heat or sandbags. Read the sign twice, then load the basket.",
+  premise: "Plus or minus, balloons or sandbags. Read both signs, then find the right door.",
   outro: "Adding a negative goes down. Taking a negative away goes up.",
-  hint: "Is it add or take away? Is the number heat or sandbags? Do just that.",
+  hint: "Put on or take off? Little balloons or sandbags? Do just that.",
   tag: "two_negatives_always_make_a_positive",
   rounds: [
     { heat: 3, bags: 5, op: "+", n: -4, trap: 2 },

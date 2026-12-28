@@ -16,7 +16,7 @@ food-truck-night-ballpark-hatch | GOOD | Silly answers go splat. The keys do mos
 garden-plots-seed-count | FAB | was MID, bunnies sow the rows, and one row short leaves the last bunny without lunch
 go-viral-count-the-views | GOOD | Each step melts the sum and the dots show it. Tapping steps is close to choosing.
 grow-lab-ten-times-as-much | GOOD | Digits slide, the frog grows. Only two keys, and the lab is a little empty.
-hot-air-balloon-cancel-the-gust | GOOD | The balloon stays or drifts. Two keys to press; heaving the bags in by hand would lift it.
+hot-air-balloon-cancel-the-gust | FAB | was GOOD, bags are hung on by hand, the wind cloud blows, the flamingo finds its wallet
 ice-cream-truck-what-a-scoop-means | GOOD | A clear key and real cones to pack, but the packing is adding on a board.
 launch-line-proportional-or-not | FAB | One laser from the pad hits the crew or flies right past. The picture is the rule.
 level-editor-write-the-code | FAB | You write the rule, the platform moves, and the runner lands or drops.

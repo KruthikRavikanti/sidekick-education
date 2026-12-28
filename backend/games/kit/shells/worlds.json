@@ -494,9 +494,9 @@
  },
  "balloon": {
   "name": "Hot Air Balloon",
-  "oneLine": "A balloon over a canyon goes up 1 for a puff of heat and down 1 for a sandbag.",
+  "oneLine": "Deliver parcels in a canyon town: tie on a little balloon and rise one door, throw out a sandbag and rise too.",
   "actions": [
-   "add-one",
+   "drag",
    "aim"
   ],
   "models": [
@@ -517,23 +517,25 @@
    "desert"
   ],
   "moods": [
-   "adventure"
+   "adventure",
+   "silly"
   ],
-  "tone": "playful",
+  "tone": "sleek",
   "heroes": [
-   "a hot air balloon",
-   "a balloon pilot"
+   "a balloon pilot",
+   "canyon neighbors"
   ],
   "things": [
-   "balloon",
+   "hot air balloon",
+   "little balloon",
    "sandbag",
-   "puff of heat",
-   "cliff",
-   "cloud",
-   "cactus",
-   "gust of wind"
+   "basket",
+   "tower with doors",
+   "canyon",
+   "wind cloud",
+   "parcel"
   ],
-  "shows": "Adding a negative sinks the balloon, taking a negative away lifts it, and opposites leave it at 0.",
+  "shows": "A little balloon is +1, a sandbag is −1: throwing out a −1 lifts the balloon just like adding a +1.",
   "bestFor": "adding and subtracting negative numbers, and opposites that make 0",
   "notFor": "heights outside −10 to 10, fractions, decimals, multiplying or dividing negatives",
   "swap": {
@@ -543,7 +545,7 @@
   },
   "kinds": {
    "op": {
-    "does": "Do a sum such as 2 − (−4): put heat or sandbags in for plus, take them out for minus, then land.",
+    "does": "Do a sum such as 2 − (−4) by hand: tie on little balloons or sandbags for plus, throw them off for minus, then knock.",
     "keys": [
      "heat",
      "bags",
@@ -552,7 +554,7 @@
      "trap"
     ],
     "actions": [
-     "add-one"
+     "drag"
     ],
     "models": [
      "number-line",
@@ -569,7 +571,7 @@
     ]
    },
    "zero": {
-    "does": "Bring the balloon back to 0 by putting in the opposite. Nothing can be taken out.",
+    "does": "Bring the balloon back to 0, the street, by dragging the opposite on. Nothing can be taken off.",
     "keys": [
      "heat",
      "bags",
@@ -577,7 +579,7 @@
      "trap"
     ],
     "actions": [
-     "add-one"
+     "drag"
     ],
     "models": [
      "number-line",
@@ -593,7 +595,7 @@
     ]
    },
    "gust": {
-    "does": "One or two gusts will push the balloon. Load the opposite so that it stays in its place.",
+    "does": "One or two gusts will push the balloon. Hang the opposite on, let go of the rope and stay at the door.",
     "keys": [
      "heat",
      "bags",
@@ -601,7 +603,7 @@
      "trap"
     ],
     "actions": [
-     "add-one",
+     "drag",
      "aim"
     ],
     "models": [

@@ -1,13 +1,13 @@
 // Hot Air Balloon: Throw Out the Sandbags. Skill 7.NS.A.1-3.
-// Subtracting a negative as throwing sandbags out of a balloon: the basket starts with heat and sandbags in it, minus means take out, and taking out a sandbag makes the balloon rise.
+// Subtracting a negative as throwing sandbags out of a balloon: little balloons (+1) and sandbags (−1) hang on the basket, minus means take off, and the child heaves the bags over the side and rises one door for each.
 // The known slip: going down for every minus sign, so 2 − (−4) ends at −2
 Sidekick.game(Sidekick.shell({
   shell: "balloon",
   title: "Hot Air Balloon: Throw Out the Sandbags",
   emoji: "🎈",
-  premise: "Minus means take something OUT of the basket. What happens when you throw out a sandbag?",
+  premise: "Every door in this canyon has a number. Minus means take something off. What happens when you throw out a sandbag?",
   outro: "Taking away a negative is the same as adding. Throw out weight and you rise.",
-  hint: "Minus means take out. Take out heat, or take out sandbags? Which way do you go?",
+  hint: "Minus means take off. Little balloons, or sandbags? Which way do you go?",
   tag: "changes_only_one_sign",
   rounds: [
     { heat: 6, bags: 4, op: "−", n: -4, trap: -2 },
