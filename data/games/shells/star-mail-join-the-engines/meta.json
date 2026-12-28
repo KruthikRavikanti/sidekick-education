@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.EE.A.4-1",
+  "title": "Star Mail: Join the Engines",
+  "emoji": "🔥",
+  "premise": "Two ships become one. Multiply the cargo, join the engines, and launch.",
+  "idea": "The front numbers are cargo: the child pulls a grid open to 3 rows of 2, or shares 8 crates into 2 rows. The powers of ten are walks along an engine line, one after the other, or back again when dividing. Multiplying and adding are two different moves of the hand.",
+  "author": "Claude (shell)",
+  "shell": "starmail"
+}

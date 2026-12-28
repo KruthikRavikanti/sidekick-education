@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.EE.A.3-1",
+  "title": "Star Mail: Shipping Labels",
+  "emoji": "🚀",
+  "premise": "Space mail only takes short labels. Slide the point until one digit is in front, and let the engine carry the rest.",
+  "idea": "A long number lies on the dock with a glowing point. Every place the child slides the point lights one engine on the rocket, so the power of ten is seen as the hops the point made. A front number of 45 does not fit the slot, which takes one digit.",
+  "author": "Claude (shell)",
+  "shell": "starmail"
+}
