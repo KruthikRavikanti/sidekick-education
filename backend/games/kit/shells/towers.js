@@ -25,7 +25,7 @@
   var HEX = ['#ff6b6b', '#4dabf7', '#51cf66', '#ffd43b', '#b197fc', '#ffa94d'];
   S.shell.add('towers', function (spec) {
     return K.build('towers', spec, {
-      picks: ['🟥', '🟦', '🟩', '🟨', '🟪', '🟧'], pickKey: 'blocks', pickLabel: 'Build with this colour', lines: ['Pick your block colour!', 'Stack 3 blocks! Tap 3 times.'], intro: 'Pick a colour. Stack 3 blocks!',
+      picks: ['🟥', '🟦', '🟩', '🟨', '🟪', '🟧'], pickKey: 'blocks', pickLabel: 'Build with this color', lines: ['Pick your block color!', 'Stack 3 blocks! Tap 3 times.'], intro: 'Pick a color. Stack 3 blocks!',
       host: '🧒', hostLabel: 'Your building buddy', bg: 'linear-gradient(#eaf7ff 0%, #d7efd9 100%)', emoji: '🧱', done: 'Every tower is sorted out!', last: 'Last towers. You can do it!', askSize: 4.1,
       read: function (o, name) {
         var int = function (v, a, b) { return typeof v === 'number' && v % 1 === 0 && v >= a && v <= b; };

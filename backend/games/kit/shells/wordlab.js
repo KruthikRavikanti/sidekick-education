@@ -72,7 +72,7 @@
           point: function () {
             var w = r.want.split('|'), c, i;
             if (X.teach >= 2) { for (i = 0; i < chips.length; i++) { c = chips[i]; var need = (c.front ? w[0] : w[1]) === c.part, has = (c.front ? pre : suf) === c.part; if (need !== has && (need || !(c.front ? w[0] : w[1]))) return [c.x + 5, c.y + 8]; } return null; }
-            return X.teach >= 1 && !d.moved ? [chips[0].x + 5, chips[0].y + 8] : null;
+            return null; // never point at a part that does not fit
           },
           miss: function () {
             var made = pre + r.root + suf, w = r.want.split('|'), off = pre !== w[0] ? pre || w[0] : suf || w[1];

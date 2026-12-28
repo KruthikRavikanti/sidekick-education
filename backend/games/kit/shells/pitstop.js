@@ -106,7 +106,7 @@
           var touched = function () {
             wave += 1; chief.data.made = keyOf(chosen(), pump.value);
             feel(chosen().length || pump.value !== min ? '👀' : '💭'); ask.set(askText);
-            live.set('Tires: ' + (chosen().length ? chosen().map(nice).join(', ') : 'none yet') + '   Fuel: ' + nice(pump.value) + unit);
+            live.set('Tires: ' + (chosen().length ? chosen().map(nice).join(', ') : 'none yet') + ' · Fuel: ' + nice(pump.value) + unit);
           };
           stage.on('change', function () { if (demoing && pump.value !== min) stopDemo(); if (!won) touched(); });
           touched(); feel('💭');

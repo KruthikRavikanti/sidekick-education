@@ -95,7 +95,7 @@
         askNow: function () { return askText; }, comeBack: function () { if (gate0 && !begun) return; again = true; this.back = true; if (gate0) this.say = 'Tap pegs to stretch the band. Make the pet!'; }, lines: tell(r),
         how: ['Tap a peg and the band jumps to it.', { at: w.sides, say: w.right == null ? 'The robot counts the sides for you, down here.' : 'The robot counts sides and square corners, down here.' }],
         id: 'pet' + (index + 1), phase: solo ? 'solo' : 'guided', action: 'Done!', scene: 'paper', height: 122,
-        say: o.say || (solo ? 'Last pet. You can do it!' : gate0 ? 'Play first! Stretch the band round the pegs.' : 'Tap pegs to stretch the band. Make the pet!'),
+        say: o.say || (solo ? 'Last pet. You can do it!' : gate0 ? 'Tap pegs to stretch the band. Play first!' : 'Tap pegs to stretch the band. Make the pet!'),
         hints: hints.slice(0, 3),
         win: solo ? '' : str(o.win || 'Yes! ' + askText),
         setup: function (stage, sk) {

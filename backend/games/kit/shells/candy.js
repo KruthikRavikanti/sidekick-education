@@ -154,7 +154,7 @@
             if (o.ask && teach < 1) return str(o.ask);
             if (teach < 1) return add ? 'How many candies in all? Pack every 10, then set the numbers.' : 'Fill the bag with ' + r.nums[1] + '. Then set how many candies are left.';
             if (n.step === 0) return 'Here come the orders...';
-            if (n.step === 2) return add ? 'Step 2: count. Boxes are tens, loose candies are ones. Set the numbers with the arrows.' : 'Step 2: the bag is full. How many candies are left? Set the numbers with the arrows.';
+            if (n.step === 2) return add ? 'Step 2: set the numbers. Boxes are tens, loose candies are ones.' : 'Step 2: the bag is full! How many candies are left?';
             if (n.undo) return 'Too many are open now. Tap Undo to put one back together.';
             if (n.give) return 'Step 1: fill the bag. Tap Give.';
             if (add) return n.pile === P - 1 ? 'Step 1: that tray has 10 candies. Tap it to pack them into one box.' : 'Step 1: that is 10 boxes. Tap them to pack one case.';
