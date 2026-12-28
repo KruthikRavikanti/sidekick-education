@@ -11,3 +11,8 @@
   Still weak: Same Amount has two glasses, so a guess is right half the time; the bird that flies in is the answer to a guess. (Bruno did his last pass at the same time; both are in.)
 - **coldfront** (great): a wrong sign now throws the snowball into the presenter's face, a right one lets it grow and burst on the colder city. Two Questions was a plain bar chart (homework!): the numbers under 0 are icicles now,
   with the tip exactly at the number, and the news starts "in 5". The red flags on red keys in Storm Ring can be seen. Still weak: Coldest First has no thermometer in the picture while you draw, on purpose, but it is the hardest one.
+- **cuckoo** (great): the little sign "hour" lay on top of the short hand, just where a child must see which number it points to; now it sits beside it. A number under the long hand is drawn on top again (12 looked like 1 2).
+  Keys say short and long, like every line in the game. The station board has the red and the blue hand on it, so each reel knows its hand. Still weak: Call the Hour needs up to 11 pulls; fun with the sound on, long without.
+  FEEL: Cuckoo Village, Call the Hour: is pulling the chain 9 or 11 times fun, or too long?
+- **turtletrek** (great, Kelpie is a star): long hops are somersaults now, she is bigger, the small numbers on the rope can be read, the stories fit on two lines.
+  Still weak: two jobs in one round (hop, then write the number), so a round takes a while.
