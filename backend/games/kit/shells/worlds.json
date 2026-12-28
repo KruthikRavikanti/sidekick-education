@@ -28770,10 +28770,12 @@
  },
  "tiny": {
   "name": "Tiny House",
-  "oneLine": "Tiny people under the floor copy the things of the big house, some number of times smaller.",
+  "oneLine": "Gran lives upstairs, a tiny family under her floor: pull a tiny copy to size, or lay the plan end to end.",
   "actions": [
-   "add-one",
-   "build"
+   "slide",
+   "drag",
+   "build",
+   "measure"
   ],
   "models": [
    "bar-model",
@@ -28795,22 +28797,23 @@
   ],
   "moods": [
    "cozy",
-   "wonder"
+   "silly"
   ],
   "tone": "playful",
   "heroes": [
-   "tiny people under the floor",
-   "a tiny animal neighbor"
+   "Gran, who lives upstairs",
+   "a tiny animal neighbor",
+   "a cow in the wall"
   ],
   "things": [
-   "tiny house",
+   "tiny house under the floor",
    "big house",
-   "block",
-   "chair",
-   "tub",
-   "book",
-   "key",
-   "teddy bear"
+   "sofa",
+   "bathtub",
+   "piano",
+   "blueprint",
+   "cheese",
+   "rug"
   ],
   "shows": "5 times as long means five copies end to end, not 5 more.",
   "bestFor": "times as many or as long, and real lengths from a scale",
@@ -28822,15 +28825,15 @@
   },
   "kinds": {
    "real": {
-    "does": "The big thing is so many times as long as the tiny one. Build the tiny copy block by block. Big length up to 30.",
+    "does": "A big thing is so many times as long as the tiny one. Pull the tiny one to size, copies march along the big one.",
     "keys": [
      "real",
      "scale",
      "trap"
     ],
     "actions": [
-     "add-one",
-     "build"
+     "slide",
+     "measure"
     ],
     "models": [
      "bar-model",
@@ -28846,17 +28849,19 @@
     ]
    },
    "tiny": {
-    "does": "The tiny drawing has a length and a scale. Set the real length with tens and ones, up to 99.",
+    "does": "The plan has a length and a scale. Carry copies of the plan upstairs, end to end, until the real length is there.",
     "keys": [
      "tiny",
      "scale",
      "trap"
     ],
     "actions": [
-     "add-one"
+     "drag",
+     "build"
     ],
     "models": [
      "scale-drawing",
+     "equal-groups",
      "bar-model"
     ],
     "topics": [

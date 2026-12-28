@@ -268,7 +268,7 @@
     return {
       picked: function () { V.set(view()); },
       begin: function () { if (tray) tray.style.pointerEvents = 'auto'; V.set(view()); },
-      draw: function () { X.go(X.started() && !(X.won() && X.demo) && !(act && act.kind === 'parade') ? [86, 40, 25, 11] : null, 'Lift it!'); if (act && !act.still && act.kind === 'parade') return; if (!act || act.still || act.t === 0) V.set(view()); Pn.set(pan()); },
+      draw: function () { X.go(X.started() && !X.demo && !(act && act.kind === 'parade') ? [86, 40, 25, 11] : null, 'Lift it!'); if (act && !act.still && act.kind === 'parade') return; if (!act || act.still || act.t === 0) V.set(view()); Pn.set(pan()); },
       point: function () { if (act || !(X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null; if (d.n >= r.ans) return d.n > r.ans ? [13, 70] : null; if (d.p !== r.B) return cell(r.B); return [53.5, F0.y - r.tall * u / 2]; },
       miss: function () { var low = d.n < r.ans; show(low ? 'low' : 'over'); X.say(low ? 'Too low! Only ' + unit + d.n + '. The top is empty.' : 'Too much! ' + unit + (d.n - r.ans) + ' came out the top.'); X.later(5200, function () { stop(); X.say(X.askFor()); }); },
       win: function () { d.p = d.p || 0; if (!X.demo) pile().push({ r: r, c: col() }); show('win'); X.say('Boing! ' + (r.kind === 'cyl' ? 'π × ' + r.ans : r.ans + ' cubes') + ', full to the top!'); if (!X.demo && X.index === X.total - 1) X.sk.after(3100, parade); }

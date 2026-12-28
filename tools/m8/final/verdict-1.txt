@@ -40,6 +40,6 @@ stained-glass-name-the-pane | FAB | stamp copies until the window is full, then 
 sticker-shop-two-piles | MID | press 10 and press 1; FAB: let the strips fly out of the sheets
 storybook-tortoise-and-hare | MID | good reading, but it is picking sentences; not one of the math worlds
 teach-bobo-squares-too | FAB | the child is the teacher, and mixed-up ideas pop
-tiny-house-real-size | MID | + and − on a bar; FAB: lay tiny copies end to end up there
+tiny-house-real-size | FAB | was MID, carry the plan upstairs, lay it end to end, and the real thing is built
 tug-of-war-rows-of-dogs | FAB | Noodle the stretchy dog makes both sides pull the same
 wizard-kitchen-zap-it-small | FAB | zap one bar into 1,000 and somebody climbs out of the pot

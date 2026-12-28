@@ -40,6 +40,6 @@ stained-glass-paint-a-third | FAB | You cut the window, paint a share, and the s
 stop-motion-enough-film | FAB | One snap, one step. Too little film and Lump stops in the middle of the scene.
 stream-stats-drone-show | FAB | Rule, table and drones are one thing, and the line runs through them all.
 teach-bobo-what-is-a-triangle | FAB | You teach a monster, his silly ideas pop, and then he takes the test.
-tiny-house-times-smaller | MID | Only + and -, and the pail and the tiny copy are plain bars.
+tiny-house-times-smaller | FAB | was MID, pull the tiny one to size, then 5 copies march along the big one
 tug-of-war-still-or-splash | FAB | The = sign holds still only when both sides pull the same. A splash if not.
 word-lab-end-parts | MID | Pick one of three or four word parts: a quiz in costume. A reading game, not math.
