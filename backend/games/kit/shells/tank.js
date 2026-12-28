@@ -63,23 +63,24 @@
     function build(o, index, solo, name, demo) {   // demo: a round the hand plays in a lesson. Full help, and nothing in it is counted
       var r = read(o, name), onDone = null, onMissed = null;
       var teach = demo ? 2 : solo ? 0 : (o.teach == null ? (index === 0 ? 2 : index === 1 ? 1 : 0) : +o.teach);
-      var gate = index === 0 && !solo && !demo && spec.play !== false;
+      var gate0 = index === 0 && !solo && !demo && spec.play !== false, opened = false, again = false, TODO = (r.build ? 'Build a tank that holds the cubes.' : 'Buy water for every cube.');
       var hints = solo ? [] : (Array.isArray(o.hints) ? o.hints : o.hint ? [o.hint] : Array.isArray(spec.hints) ? spec.hints : spec.hint ? [spec.hint] : []);
       if (!solo && !hints.length) fail('tank', name + ' is a guided round with no hint');
       var tag = str(o.tag || spec.tag || 'known_slip');
       var askFor = function () { return str(o.ask || (r.build ? FISH[kind] + ' needs ' + r.room + ' cubes.' + (r.tall != null ? ' ' + r.tall + ' tall!' : ' Build it!') : 'How many cubes fill it?')); };
       var dimSteps = function (t) { return taps('moreW', t[0] - 1).concat(taps('moreD', t[1] - 1), taps('moreH', t[2] - 1)); };
       var numSteps = function (n) { return taps('ten', Math.floor(n / 10)).concat(taps('one', n % 10)); };
-      var steps = function (slip) { return (gate ? [{ tap: 'pick1' }, { tap: 'pet', times: 3 }] : []).concat(r.build ? dimSteps(slip ? r.trap : r.sample) : numSteps(slip ? r.trap : r.ans)); };
+      var steps = function (slip) { return (gate0 && !again ? [{ tap: 'pick1' }, { tap: 'pet', times: 3 }] : []).concat(r.build ? dimSteps(slip ? r.trap : r.sample) : numSteps(slip ? r.trap : r.ans)); };
       var L = teachIt(r);
       return {
         demo: !!demo, how: L.how, lines: L.lines, askNow: function () { return r.build ? 'A sea friend needs ' + r.room + ' cubes of water.' + (r.tall != null ? ' The tank must be ' + r.tall + ' tall.' : '') : 'How many cubes fill it?'; },
         id: 'tank' + (index + 1), phase: solo ? 'solo' : 'guided', action: r.build ? 'Fill it!' : 'Pour!', scene: 'paper', height: 124,
-        say: o.say || (solo ? 'Last tank. You can do it!' : (gate ? 'Pick a friend. Feed it! Then ' : '') + (r.build ? (gate ? 'build' : 'Build') + ' a tank that holds the cubes.' : (gate ? 'buy' : 'Buy') + ' water for every cube.')),
+        say: o.say || (solo ? 'Last tank. You can do it!' : (gate0 ? 'Pick a friend. Feed it! Then ' : '') + (r.build ? (gate0 ? 'build' : 'Build') + ' a tank that holds the cubes.' : (gate0 ? 'buy' : 'Buy') + ' water for every cube.')),
+        comeBack: function () { if (!opened) return; again = this.back = true; if (!o.say) this.say = TODO; },   // after a lesson the opening step is not asked again, if the child has done it
         hints: hints.slice(0, 3),
         win: solo ? '' : str(o.win || (r.build ? 'Yes! That tank holds ' + r.room + '.' : 'Yes! ' + r.dims[0] + ' × ' + r.dims[1] + ' × ' + r.dims[2] + ' = ' + r.ans + '.')),
         setup: function (stage, sk) {
-          var step = gate ? 0 : 2, fed = 0, dm = r.build ? [1, 1, 1] : r.dims.slice(), n = 0, hist = [], lifted = false, poured = false, moved = false, won = false, wave = 0, help = false, k;
+          var gate = gate0 && !again, step = gate ? 0 : 2, fed = 0, dm = r.build ? [1, 1, 1] : r.dims.slice(), n = 0, hist = [], lifted = false, poured = false, moved = false, won = false, wave = 0, help = false, k;
           var started = function () { return step === 2; };
           stage.block({ x: 0, y: 0, w: 100, h: 124, color: 'linear-gradient(#d9f3ff 0%, #c4ebff 70%, #f1dfb3 70%, #e6cf97 100%)', round: 0, z: 1 });
           stage.block({ x: 3, y: 8, w: 94, h: 15, color: 'rgba(255,255,255,.97)', border: 'border', round: 3.6, z: 4 });
@@ -109,7 +110,7 @@
           var pet = stage.sprite({ id: 'pet', emoji: FISH[kind], size: 9.6, x: 86, y: 34, z: 7, hidden: gate, float: true, label: 'Your sea friend', tap: function (sp) {
             if (step !== 1) { if (started() && !won) sp.pop(); return; }
             fed += 1; sp.pop(); sound('pop'); stage.burst(86, 30, ['💧']);
-            if (fed >= 3) { step = 2; sound('ding'); feel('😍'); keys.forEach(function (s) { s.show(); }); ask.set(askFor()); } draw();
+            if (fed >= 3) { step = 2; opened = true; sound('ding'); feel('😍'); keys.forEach(function (s) { s.show(); }); ask.set(askFor()); } draw();
           } });
           var keys = [], key = function (id, text, x, w, hot, label, fn, size) { var sp = stage.sprite({ id: id, html: tile(text, hot, size || 4.6), w: w, h: 12, x: x, y: 104, z: 9, hidden: gate, label: label, tap: function () { if (won || !started()) return; fn(); } }); keys.push(sp); return sp; };
           var outs = [];

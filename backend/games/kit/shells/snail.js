@@ -77,14 +77,14 @@
     function build(o, index, solo, name, demo) {   // demo: a round the hand plays in a lesson. Full help, and nothing in it is counted
       var r = read(o, name), onDone = null, onMissed = null;
       var teach = demo ? 2 : solo ? 0 : (o.teach == null ? (index === 0 ? 2 : index === 1 ? 1 : 0) : +o.teach);
-      var gate = index === 0 && !solo && !demo && spec.play !== false;
+      var gate0 = index === 0 && !solo && !demo && spec.play !== false, opened = false, again = false, TODO = (r.path ? 'Hop to the number on the card.' : 'Give the prize to the racer that goes the furthest.');
       var hints = solo ? [] : (Array.isArray(o.hints) ? o.hints : o.hint ? [o.hint] : Array.isArray(spec.hints) ? spec.hints : spec.hint ? [spec.hint] : []);
       if (!solo && !hints.length) fail('snail', name + ' is a guided round with no hint');
       var tag = str(o.tag || spec.tag || 'known_slip');
       var askFor = function () { return str(o.ask || (r.path ? 'The leaf is at ' + (r.fraction ? frac(r.go) : fmt(r.go)) + '. Hop there!' : r.ends ? 'Tap first. Then tap last.' : 'Who goes the furthest?')); };
       var other = function () { return r.trap === r.lose ? r.win : r.lose; };
       var steps = function (slip) {
-        var out = gate ? [{ tap: 'pick1' }, { tap: r.path ? 'pet' : 'bell', times: 3 }] : [], n;
+        var out = gate0 && !again ? [{ tap: 'pick1' }, { tap: r.path ? 'pet' : 'bell', times: 3 }] : [], n;
         if (r.path) { n = slip ? r.trap : r.go; if (n >= 10) out.push({ tap: 'hop', times: Math.floor(n / 10) }); if (n % 10) out.push({ tap: 'step', times: n % 10 }); }
         else { out.push({ tap: 'r' + ((slip ? r.trap : r.win) + 1) }); if (r.ends) out.push({ tap: 'r' + ((slip ? other() : r.lose) + 1) }); }
         return out;
@@ -93,11 +93,12 @@
       return {
         demo: !!demo, askNow: function () { return askFor().replace(/[{}]/g, ''); }, how: L.how, lines: L.lines,
         id: 'snail' + (index + 1), phase: solo ? 'solo' : 'guided', action: r.path ? 'Here!' : 'Race!', scene: 'paper', height: r.path ? 124 : 116,
-        say: o.say || (solo ? 'Last one. You can do it!' : r.path ? (gate ? 'Pick a racer. Wake it up! Then hop' : 'Hop') + ' to the number on the card.' : (gate ? 'Pick a prize. Ring the bell! Then give' : 'Give') + ' the prize to the racer that goes the furthest.'),
+        say: o.say || (solo ? 'Last one. You can do it!' : r.path ? (gate0 ? 'Pick a racer. Wake it up! Then hop' : 'Hop') + ' to the number on the card.' : (gate0 ? 'Pick a prize. Ring the bell! Then give' : 'Give') + ' the prize to the racer that goes the furthest.'),
+        comeBack: function () { if (!opened) return; again = this.back = true; if (!o.say) this.say = TODO; },   // after a lesson the opening step is not asked again, if the child has done it
         hints: hints.slice(0, 3),
         win: solo ? '' : str(o.win || (r.path ? 'Yes! That is ' + fmt(r.go) + '.' : 'Yes! ' + fmt(r.vals[r.win]) + ' goes the furthest.')),
         setup: function (stage, sk) {
-          var step = gate ? 0 : 2, taps = 0, pos = 0, hist = [], moved = false, won = false, wave = 0, help = false, pick1 = -1, pick2 = -1, ran = false, k;
+          var gate = gate0 && !again, step = gate ? 0 : 2, taps = 0, pos = 0, hist = [], moved = false, won = false, wave = 0, help = false, pick1 = -1, pick2 = -1, ran = false, k;
           var started = function () { return step === 2; };
           stage.block({ x: 0, y: 0, w: 100, h: 124, color: 'linear-gradient(#e9f8d8 0%, #d6f0bd 100%)', round: 0, z: 1 });
           stage.block({ x: 3, y: 8, w: 94, h: 15, color: 'rgba(255,255,255,.97)', border: 'border', round: 3.6, z: 4 });
@@ -125,7 +126,7 @@
             var pet = stage.sprite({ id: 'pet', emoji: RACERS[kind], size: 9.8, x: px(0), y: 65.5, z: 7, hidden: gate, label: 'Your racer', tap: function (sp) {
               if (step !== 1) { if (started() && !won) sp.pop(); return; }
               taps += 1; sp.pop(); sound('pop'); stage.burst(px(0), 58, ['💤']);
-              if (taps >= 3) { step = 2; sound('ding'); feel('😍'); keys.forEach(function (s) { s.show(); }); ask.set(askFor()); } draw();
+              if (taps >= 3) { step = 2; opened = true; sound('ding'); feel('😍'); keys.forEach(function (s) { s.show(); }); ask.set(askFor()); } draw();
             } });
             var mini = stage.sprite({ emoji: RACERS[kind], size: 5.4, x: 10, y: 37.5, z: 6, hidden: gate }); mini.el.style.pointerEvents = 'none';
             var tell = stage.sprite({ html: '', w: 17, h: 7.4, x: 50, y: 54, z: 8, hidden: true, label: 'Where the racer is' }); tell.el.style.pointerEvents = 'none';
@@ -195,7 +196,7 @@
             })(k);
             var bell = stage.sprite({ id: 'bell', emoji: '🔔', size: 12, x: 50, y: 100, z: 9, hidden: true, label: 'The start bell', tap: function (sp) {
               if (step !== 1) return; taps += 1; sp.shake(); sound('ding'); runners.forEach(function (q) { q.pop(); });
-              if (taps >= 3) { step = 2; sp.hide(); feel('😍'); cards.forEach(function (c) { c.show(); }); ask.set(askFor()); } draw();
+              if (taps >= 3) { step = 2; opened = true; sp.hide(); feel('😍'); cards.forEach(function (c) { c.show(); }); ask.set(askFor()); } draw();
             } });
             begin = function () { runners.forEach(function (c) { c.show(); }); bell.show(); bell.pop(); };
             draw = function () {

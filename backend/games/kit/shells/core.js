@@ -177,7 +177,7 @@
         gated: gate, how: demo && cfg.how ? [].concat(cfg.how(G)) : null,   // `how`: what to DO, for the example that opens the game (else the how-to line)
         lines: demo && cfg.lesson ? cfg.lesson(G) : null,   // the lesson's own words, made from the numbers on the screen
         askNow: function () { return X ? X.askFor() : task; },
-        comeBack: function () { again = true; this.back = true; },   // after a lesson: no opening step this time, and the help stays on
+        comeBack: function () { again = true; this.back = true; },   // after a lesson: no opening step this time, and after a miss the help stays on
         setup: function (stage, sk) {
           var gate = G.gate && !again, step = gate ? 0 : 2, taps = 0, gated = [], k, d, playSp = null, playAt = null, pickY = cfg.pickY || 106; won = false;
           stage.block({ x: 0, y: 0, w: 100, h: 160, color: val(cfg.bg, G) || '#fffaf0', round: 0, z: 1 });
@@ -193,7 +193,8 @@
           var hand = stage.sprite({ emoji: '👆', size: 8, x: 50, y: 50, z: 25, float: true }); hand.el.style.pointerEvents = 'none'; hand.hide();
           var starOf = function (j) { return cfg.star ? cfg.star(G, j) : PICKS[memo.kind]; };
           for (k = 0; k < total; k++) stage.sprite({ id: 'star' + k, emoji: tally[k] === undefined ? '⚪' : starOf(k), size: 3.8, x: 96.6 - (total - 1 - k) * 5, y: 4.4, z: 6, label: 'Round ' + (k + 1) });
-          X = { stage: stage, sk: sk, G: G, r: r, d: d, teach: teach, solo: solo, gate: gate, index: index, total: total, memo: memo, PICKS: PICKS, wave: 0, busy: false, help: again, demo: !!demo,
+          X = { stage: stage, sk: sk, G: G, r: r, d: d, teach: teach, solo: solo, gate: gate, index: index, total: total, memo: memo, PICKS: PICKS, wave: 0, busy: false, help: again && !!(sk && sk.round && sk.round.attempts), demo: !!demo,   // help after a real try, not after the example that opens the game: some worlds write the answer out then
+           
             started: function () { return step === 2; }, step: function () { return step; }, won: function () { return won; }, pick: function () { return PICKS[memo.kind]; },
             ask: ask, say: function (t) { ask.set(t); }, askFor: askFor, feel: feel, host: host, hand: hand,
             // a sprite that only shows once the play step is done
