@@ -201,6 +201,8 @@
             // a tap handler with the usual guards: nothing before the round starts or after a win; the ask line goes back to the question
             act: function (fn) { return function (sp) { if (won || step < 2 || X.busy) return; X.wave += 1; ask.set(askFor()); fn(sp); X.draw(); }; },
             key: function (id, text, x, w, hot, label, fn, size, y, h) { var sp = stage.sprite({ id: id, html: tile(text, hot, size || 4.6), w: w, h: h || 12, x: x, y: y || 106, z: 9, label: label, tap: X.act(fn) }); return X.g(sp); },
+            // the main button in the picture instead of under it, where the finger already is: go([x, y, w, h], 'All aboard!'), or go(null)
+            go: function (at, text) { stage.main(at, text); },
             // the thing tapped in the play step of round 1. keep: true leaves it on the stage afterwards
             play: function (opts) {
               // the warm-up toy is big, and the dots under it say how many taps are left

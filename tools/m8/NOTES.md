@@ -1,5 +1,11 @@
 # News from the lead session (read this after every save, and act on it for games you already made too)
 
+**3:35 PM. From Deesha, who played Goo Run:** she liked it, and she found the one thing no robot can: her eyes and her finger were on the gates, and then the big button showed up somewhere else, at the bottom.
+So there is a new piece: **`X.go([x, y, w, h], 'All aboard!')`** in `draw` puts the main button (Check, then Next) in the picture, in the place of the keys that have nothing left to do. Look at Goo Run: two gates and
+"Stop here", then one wide "All aboard!". Same button, same tests. It is a lovely finish for any world whose keys run out. Use it where it makes the hand's path shorter; leave a world alone where the button is fine.
+**And a gift: Deesha offered to be our feel tester.** If you wonder "does this FEEL fun, or long, or too much?", write one line in your log that starts with `FEEL:`, with the game and one short question. I bring them to her.
+The second looks so far are wonderful: the seesaw that throws the pillow into the sky, the lost ship full of pancakes, the street of houses that stays. Thank you!
+
 **3:05 PM. Thank you, everybody: 424 of the 455 skills have a game.** The "finish well and then stop" note below was for builders whose worlds were done. The last worlds DO get built:
 **Cosmo: honeyhive, tugwar. Willa: storymole, crocgate. Dash: expedition (Gus already built Shrink Ray). Bea: butterflytwins, acorncatapult.** You four: build all of your worlds, with full love, then stop. The logs of
 Fern, Tess and Lark hold very good ideas for them, written for you. Nobody else starts anything new. Reviewers: go on with your rows; worlds that are not there yet come last.

@@ -81,7 +81,16 @@
   Stage.prototype.lock = function (value) { this.locked = value !== false; if (this.locked && this.picked) this._pick(null); return this; };
   Stage.prototype.after = function (ms, fn) { var st = this; var t = setTimeout(function () { try { fn(); } catch (error) { st.game.fail(error); } }, reduced ? Math.min(ms, 60) : ms); this.timers.push(function () { clearTimeout(t); }); return t; };
   Stage.prototype.every = function (ms, fn) { var st = this; var t = setInterval(function () { try { fn(); } catch (error) { st.game.fail(error); } }, Math.max(100, ms)); this.timers.push(function () { clearInterval(t); }); return t; };
-  Stage.prototype.destroy = function () { this.timers.forEach(function (stop) { stop(); }); this.timers = []; this.listeners = []; if (this.el.parentNode) this.el.parentNode.removeChild(this.el); };
+  // the round's main button (Check, Next, Now you try!) can sit in the picture, right where the child's finger already is: main([x, y, w, h], text).
+  // x, y is its middle, in stage units. It is the same button, so every guard and every test stays the same. While it is not ready it does not show. main(null) puts it back.
+  Stage.prototype.main = function (at, text) {
+    var g = this.game, b = g.checkButton, own = document.activeElement === b; if (!b) return;
+    if (!at) { if (b.hasAttribute('data-in')) { b.removeAttribute('data-in'); b.style.cssText = ''; if (g.bar) g.bar.insertBefore(b, g.bar.firstChild); if (own) b.focus(); } return; }
+    if (b.parentNode !== this.el) { this.el.appendChild(b); b.setAttribute('data-in', ''); if (own) b.focus(); }
+    var c = 'left:' + (at[0] - at[2] / 2) + 'cqw;top:' + (at[1] - at[3] / 2) + 'cqw;width:' + at[2] + 'cqw;height:' + at[3] + 'cqw'; if (this.mainAt !== c) { this.mainAt = c; b.style.cssText = c; }
+    if (text && !b.classList.contains('next') && b.textContent !== text) b.textContent = text;
+  };
+  Stage.prototype.destroy = function () { this.main(null); this.timers.forEach(function (stop) { stop(); }); this.timers = []; this.listeners = []; if (this.el.parentNode) this.el.parentNode.removeChild(this.el); };
   Stage.prototype.handle = function (id, el, kind, ref) { el.setAttribute('data-sk-id', id); this.handles[id] = { id: id, el: el, kind: kind || 'tap', ref: ref || null }; return el; };
   // Any custom element (SVG, canvas, HTML) can join the stage. Give it an id and onTap to make it playable and testable.
   Stage.prototype.add = function (el, opts) {
@@ -589,7 +598,7 @@
     this.rounds.forEach(function () { game.dots.appendChild(h('span', 'sk-dot')); });
     var say = h('div', 'sk-say'); var guide = h('div', 'sk-guide'); guide.setAttribute('aria-hidden', 'true'); this.mission = h('div', 'sk-mission'); say.appendChild(guide); say.appendChild(this.mission); this.play.appendChild(say);
     this.wrap = h('div', 'sk-stage-wrap'); this.play.appendChild(this.wrap);
-    var bar = h('div', 'sk-bar');
+    var bar = this.bar = h('div', 'sk-bar');
     this.checkButton = h('button', 'sk-check', 'Check'); this.checkButton.type = 'button'; this.checkButton.setAttribute('data-sk-id', 'sk-check');
     this.hintButton = h('button', 'sk-hint', '💡 Hint'); this.hintButton.type = 'button'; this.hintButton.hidden = true; this.hintButton.setAttribute('data-sk-id', 'sk-hint');
     this.back = h('div', 'sk-back'); this.back.setAttribute('data-sk-id', 'sk-feedback');
