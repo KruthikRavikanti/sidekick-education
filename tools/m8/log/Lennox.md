@@ -29,3 +29,7 @@ Lennox | shadowsculpt | Shadow Sculptor | 3D BUILDING WITH LIGHT. Mole only sees
 - shadow-sculptor-the-hidden-cubes (5.MD.C.3-2): `shadow` rounds (stack N cubes so both screens fit) and `pack` rounds (a glass box with a seat for every cube; any box with the right number of seats wins).
 - shadow-sculptor-fill-the-glass (5.MD.C.5-2): `fill` rounds, floor or front given, pull the glass to the right number of layers.
 - Weak: the stage is 3 by 3, so statues stay small. In shadow rounds the spin stops where the screens would turn away. Stacks go to 4. The fill game has one move (pull), the variety is in the floors.
+
+## Third pass on all five worlds (after the 2:12 and 2:22 PM news)
+- Every ask now has a small reason (the duck wants a pool, the goalie wants a giant, the statue moves house), and every round kind has its own `how` lines for "Watch one first!".
+- The robot sometimes reports "AudioContext was not allowed to start" when four checks run at once. One at a time they are clean.

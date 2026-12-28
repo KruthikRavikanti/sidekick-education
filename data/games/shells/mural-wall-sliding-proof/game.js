@@ -12,7 +12,7 @@ Sidekick.game(Sidekick.shell({
     { slide: [3, 4], hint: "Push two tiles together until they make a rectangle. Do that twice." },
     { pour: [6, 8], trap: 196, why: "Add the two areas, not the two sides. 14 × 14 is far too much.", hint: "The blue square holds 36 and the green one 64. Pour both in." },
     { hinge: [3, 4], from: 120, trap: 60, hint: "Try the corner of a book. What angle does it have?" },
-    { slide: [2, 5], ask: "New tiles, 2 by 5. Does it work again? Leave two squares bare.", hint: "The bare squares must be 2 by 2 and 5 by 5." },
+    { slide: [2, 5], ask: "New tiles, 2 by 5. Was that luck? Try to leave two squares bare again.", hint: "The bare squares must be 2 by 2 and 5 by 5." },
     { alt: [
       { pour: [5, 13], leg: true, trap: 194 },
       { pour: [5, 12], trap: 34 },

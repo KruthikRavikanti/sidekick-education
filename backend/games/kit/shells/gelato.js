@@ -56,7 +56,7 @@
   S.shell.add('gelato', function (spec) {
     var ballGame = /ball|half/.test(((spec.rounds || [])[0] || {}).fill || '');
     return K.build('gelato', spec, {
-      picks: ['🍓', '🍋', '🫐', '🥭', '🍫', '🥝'], pickKey: 'flavors', pickLabel: 'Pick this flavor', lines: ['Pick a flavor.', ballGame ? 'Pour cones into the ball. Tap 4 times.' : 'Pour cones into the cup. Tap 3 times.'], playTaps: ballGame ? 4 : 3,
+      picks: ['🍓', '🍋', '🫐', '🥭', '🍫', '🥝'], pickKey: 'flavors', pickLabel: 'Pick this flavor', lines: ['Pick a flavor.', ballGame ? 'Pour cones into the ball. Tap 4 times.' : 'Pour cones into the cup. Tap 3 times.'], playTaps: ballGame ? 4 : undefined,
       intro: 'Pick a flavor. Then pour a few cones.', host: '🍨', hostLabel: 'The head of the lab', emoji: '🍨', done: 'The display case is full. Science is delicious.', last: 'Last order. The lab trusts you.', askSize: 4, cheerAt: [50, 118],
       read: function (o, name) {
         var bad = function (t) { fail('gelato', name + ': ' + t); }, int = function (v, a, b) { return typeof v === 'number' && v % 1 === 0 && v >= a && v <= b; }, r = o.r, ans, top, small, big, mode = o.fill ? 'fill' : o.count ? 'count' : 'stretch';
@@ -72,8 +72,10 @@
       say: function (G) { var r = G.r; return r.mode === 'count' ? 'Line up the right number, then pour them all.' : r.mode === 'stretch' ? 'Pull the tip of the cone down.' : r.kind === 'cone' ? 'Drag the gelato in the cup up to the right amount.' : 'Pull the block of gelato up to the right size.'; },
       ask: function (G) {
         var r = G.r, wide = r.across ? 2 * r.r + ' across' : 'radius ' + r.r;
-        return r.mode === 'count' ? (r.kind === 'cone' ? 'How many of these cones fill the cup?' : 'How many small balls melt into the big one?') : r.mode === 'stretch' ? 'You have ' + pi(r.vol) + '. Pull the cone until it holds all of it.' : r.kind === 'cone' ? 'Cone: ' + wide + ', height ' + r.h + '. Measure its gelato.' : (r.kind === 'ball' ? 'Ball: ' : 'Half a ball: ') + wide + '. Measure its gelato.';
+        var who = ['mayor', 'goalie', 'dentist', 'bus driver', 'drummer'][G.index % 5];
+        return r.mode === 'count' ? (r.kind === 'cone' ? 'Party cup for the ' + who + '. How many of these cones fill it?' : 'The ' + who + ' wants a giant. How many small balls make it?') : r.mode === 'stretch' ? pi(r.vol) + ' of gelato is left. Make one cone that holds all of it.' : r.kind === 'cone' ? 'The ' + who + ' wants a cone: ' + wide + ', height ' + r.h + '. How much gelato?' : (r.kind === 'ball' ? 'A ball' : 'Half a ball') + ' for the ' + who + ', ' + wide + '. How much?';
       },
+      how: function (G) { var r = G.r; return r.mode === 'count' ? ['Put them on the rack at the top.', 'They all pour in at once.'] : r.mode === 'stretch' ? ['Pull the tip down to make the cone taller.', 'All the gelato has to fit.'] : r.kind === 'cone' ? ['This cup is as wide and as tall as the cone.', 'Drag the gelato up to what the cone holds. Then open the valve.'] : ['One small cube is 1' + PI + ' of gelato.', 'Pull the block up to what the ball holds. Then open the valve.']; },
       action: 'Open the valve',
       win: function (G) { var r = G.r, c = r.r + ' × ' + r.r; return r.mode === 'count' ? (r.kind === 'cone' ? 'Same width, so ' + r.ans + ' cones. Three for each cone height.' : 'Twice as wide, twice as deep, twice as tall: 2 × 2 × 2 = 8.') : r.mode === 'stretch' ? '⅓ × ' + PI + ' × ' + c + ' × ' + r.ans + ' = ' + pi(r.vol) + '.' : r.kind === 'cone' ? '⅓ × ' + PI + ' × ' + c + ' × ' + r.h + ' = ' + pi(r.ans) + '.' : (r.kind === 'ball' ? '4/3' : 'Half of 4/3') + ' × ' + PI + ' × ' + c + ' × ' + r.r + ' = ' + pi(r.ans) + '.'; },
       why: function (G) { var r = G.r; return r.mode === 'count' ? (r.kind === 'cone' ? 'One cup of the same height takes 3 cones, not 1.' : 'Twice as wide is also twice as deep and twice as tall.') : r.mode === 'stretch' ? 'That height is for a cup. A cone holds only a third, so it must be taller.' : r.kind === 'cone' ? 'That fills the whole cup. A cone holds one third of it.' : r.r + ' × ' + r.r + ' is only one flat layer. A ball needs ' + r.r + ' × ' + r.r + ' × ' + r.r + '.'; },

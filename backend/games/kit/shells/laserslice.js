@@ -76,7 +76,8 @@
       },
       data: function (G) { var r = G.r; return r.mode === 'neon' ? { t: r.w, h: 1, round: false } : { a: r.from[0], s: r.from[1] }; },
       say: function (G) { return { cut: 'Tilt and slide the laser sheet, then fire.', pour: 'Turn the glass. The water always stays level.', neon: 'Drag the glowing corner to bend the neon.' }[G.r.mode]; },
-      ask: function (G) { var r = G.r; return r.mode === 'cut' ? 'Cut ' + A[r.name] + ' out of the ' + the(r) + '.' : r.mode === 'pour' ? 'Turn the glass until the water’s top is ' + A[r.name] + '.' : 'What slice will this laser cut? Bend the neon to match.'; },
+      ask: function (G) { var r = G.r; var room = ['front hall', 'stairs', 'coat room', 'gift shop', 'roof'][G.index % 5]; return r.mode === 'cut' ? 'The ' + room + (room === 'stairs' ? ' need ' : ' needs ') + A[r.name] + '. Cut it from the ' + the(r) + '.' : r.mode === 'pour' ? 'The duck wants its pool to be ' + A[r.name] + '. Turn the glass.' : 'The laser is set. Bend a neon sign with the shape it will cut.'; },
+      how: function (G) { var r = G.r; return r.mode === 'cut' ? ['The sheet of light will cut the glass.', 'Turn it until the slice is ' + A[r.name] + '. Then fire.'] : r.mode === 'pour' ? ['The water stays level, whatever you do.', 'Turn the glass until its top is ' + A[r.name] + '.'] : ['Look where the light goes through the glass.', 'Pull the glowing corner to make that shape.']; },
       action: function (G) { return G.r.mode === 'pour' ? 'Look from above' : 'Fire the laser'; },
       win: function (G) { var r = G.r, a = r.mode === 'neon' ? r.at : r.to; return r.mode === 'pour' ? 'Seen from above, the water’s top is ' + A[r.name] + '.' : (a[0] === 0 ? 'Level' : a[0] === 90 ? 'Straight down' : 'On a slant') + ' through the ' + the(r) + ', the slice is ' + A[r.name] + '.'; },
       lesson: function (G) {
