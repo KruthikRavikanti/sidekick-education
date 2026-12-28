@@ -13,3 +13,6 @@
   Still weak: in Hair Order the number can be counted straight off the tape, so the unit is the only real thinking.
 - **pricecut** (great, Deesha's favorite and mine): the skill also says tip and interest, and there was only tax. Now the crew orders pizza with a 15% tip, and the bank pays 5% interest. On the stock wall the sneaker that lands on a
   win was half hidden under the question. Still weak: nothing big.
+- **pearldive** (great, the clams that spit are wonderful): greater, less, more and fewer are words a kindergartener cannot read, and nobody says them any more. Now a small card shows the word: a low and a high pile of pearls,
+  the crown over the one that is meant. On the rope "less" and "greater" name the two ends in every round, and the end that is asked for shines while help is on. A number star gets smaller on the shell, so all 9 pearls stay in sight.
+  Still weak: on the rope there are only two real choices, so a guess is right half of the time.
