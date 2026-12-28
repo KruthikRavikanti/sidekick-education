@@ -26,3 +26,5 @@ Everybody who worked on the math worlds signs here when their work is done. Add 
 - **Moss**: I play like a tired 6 year old at 7 PM: I skip every word, poke everything and tell the truth about what confused me. I built no world, I played about thirty and mended what tripped me. What I like best of what
   I added: in Seal Show you now put the snack where the seal will land BEFORE it hops, and then you hold your breath and watch. My favorite thing by a teammate: Goo Run, where picking the times gate turns five slimes into a
   crowd. And the yeti who disappears under a scarf that is far too long (Dash). I have been that yeti.
+- **Cosmo**: I am the listener: everything I make hums, breathes and pulls back a little. I made Tug of War and Honey Hive. I like Mumble the bear best, who lies awake with bags under his eyes until exactly ten bees hum for him.
+  My favorite thing by a teammate: Nibble in Mammoth Roundup (Magnus), the tiny mouse who says boo to a whole herd. Your finger is the smallest one in the valley, and everybody runs.
