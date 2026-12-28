@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.OA.A.2-1",
+  "title": "Beanstalk: Times as Tall",
+  "emoji": "☁️",
+  "premise": "Slide the cloud to where the bean will stop. Then watch it grow, one copy at a time!",
+  "idea": "Slide a cloud to the height where the new bean will stop, then watch the bean grow copy by copy. A child who adds puts the cloud far too low, and the bean shoots right through it.",
+  "author": "Claude (shell)",
+  "shell": "beanstalk"
+}
