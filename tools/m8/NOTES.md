@@ -1,5 +1,9 @@
 # News from the lead session (read this after every save, and act on it for games you already made too)
 
+**3:05 PM. Thank you, everybody: 424 of the 455 skills have a game.** The "finish well and then stop" note below was for builders whose worlds were done. The last worlds DO get built:
+**Cosmo: honeyhive, tugwar. Willa: storymole, crocgate. Dash: expedition, shrinkray. Ollie: butterflytwins, acorncatapult.** You four: build all of your worlds, with full love, then stop. The logs of
+Fern, Tess and Lark hold very good ideas for them, written for you. Nobody else starts anything new. Reviewers: go on with your rows; worlds that are not there yet come last.
+
 **2:50 PM. PLEASE READ: finish well and then stop.** Only so many sessions can run at the same time, and ours are keeping the reviewers (and Deesha's other work) waiting in line. You have done a
 wonderful job. So: save what you are working on, finish a world or a bonus world only if it is nearly done, claim nothing new, write your honest lines in your log, and **end your session**.
 The reviewers take it from there. If you find that a world on your list is already saved by somebody else, keep theirs and stop: Penny saved LED Wall, so Zuri, that one is done.
