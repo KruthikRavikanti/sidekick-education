@@ -437,7 +437,7 @@
     // the scene behind the stage, and the sign above it
     wrap = stage.el.parentNode; if (!wrap || !wrap.classList || !wrap.classList.contains('sk-stage-wrap')) return;
     var sc = doc.createElement('div'); sc.className = 'lk-scene'; sc.innerHTML = paint(name, H); wrap.insertBefore(sc, stage.el);
-    var list = sentences(round.say), i = 0, picked = 0, gateN = !solo && /^Pick /.test(list[0] || '') && list.length > 1 ? 2 : 0, head = doc.createElement('div'); head.className = 'lk-head';
+    var list = sentences(round.say), i = 0, picked = 0, gateN = !solo && /^Pick /.test(list[0] || '') && list.length > 1 ? 2 : 0, back = round.back && gateN ? list.splice(0, gateN) : null, head = doc.createElement('div'); if (back) { gateN = 0; if (!list.length) list = sentences(round.askNow ? round.askNow() : ''); } head.className = 'lk-head';
     head.innerHTML = '<div class="lk-head-in"><button type="button" class="lk-sign" aria-label="Read the next step"><b></b><span class="lk-more">▶</span></button><button type="button" class="lk-mute" aria-label="Sound on or off">' + SPK(!quiet) + '</button></div>'; wrap.insertBefore(head, stage.el);
     var sign = head.querySelector('.lk-sign'), b0 = sign.querySelector('b'), more = sign.querySelector('.lk-more'), mute = head.querySelector('.lk-mute');
     var show = function () { b0.innerHTML = plainOf(esc((list[i] || '').replace(/^(Then|And then|But) (\S)/, function (m, a, c) { return c.toUpperCase(); }))); more.hidden = list.length < 2 || i < gateN; }; show();

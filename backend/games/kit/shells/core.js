@@ -174,7 +174,7 @@
         gated: gate, how: demo && cfg.how ? [].concat(cfg.how(G)) : null,   // `how`: what to DO, for the example that opens the game (else the how-to line)
         lines: demo && cfg.lesson ? cfg.lesson(G) : null,   // the lesson's own words, made from the numbers on the screen
         askNow: function () { return X ? X.askFor() : task; },
-        comeBack: function () { again = true; },   // after a lesson: no opening step this time, and the help stays on
+        comeBack: function () { again = true; this.back = true; },   // after a lesson: no opening step this time, and the help stays on
         setup: function (stage, sk) {
           var gate = G.gate && !again, step = gate ? 0 : 2, taps = 0, gated = [], k, d, playSp = null, playAt = null, pickY = cfg.pickY || 106; won = false;
           stage.block({ x: 0, y: 0, w: 100, h: 160, color: val(cfg.bg, G) || '#fffaf0', round: 0, z: 1 });
