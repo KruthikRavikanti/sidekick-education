@@ -2920,10 +2920,11 @@
  },
  "candy": {
   "name": "Candy Factory",
-  "oneLine": "A candy shop packs ten loose candies into a box and ten boxes into a case, then counts the piles.",
+  "oneLine": "Sweep ten loose candies into a hungry box, or tip a box out into ten, then write the label.",
   "actions": [
+   "swipe",
+   "drag",
    "group",
-   "swap",
    "write"
   ],
   "models": [
@@ -2940,27 +2941,32 @@
    "to-1000"
   ],
   "places": [
+   "factory-workshop",
    "shop-market",
-   "kitchen-food"
+   "railway"
   ],
   "moods": [
+   "silly",
    "cozy"
   ],
   "tone": "playful",
   "heroes": [
+   "raccoon",
    "candy maker",
-   "customer"
+   "hungry monster",
+   "box with eyes"
   ],
   "things": [
    "candy",
    "candy box",
    "case",
-   "tray of ten",
-   "shopping bag",
-   "delivery truck",
-   "number dial"
+   "open box with ten places",
+   "paper bag",
+   "big label with number drums",
+   "gumball machine",
+   "candy train"
   ],
-  "shows": "Ten ones become one ten and a ten opens back into ten ones, and nothing is lost.",
+  "shows": "Ten ones become one ten and a ten tips out into ten ones, and nothing is lost.",
   "bestFor": "adding and subtracting with regrouping to 999, also across zeros",
   "notFor": "sums with nothing to regroup, totals over 999, decimals, more than four numbers",
   "swap": {
@@ -2970,11 +2976,12 @@
   },
   "kinds": {
    "add": {
-    "does": "Two to four orders pile up. Tap every full tray of ten to pack a box, then read the piles on the dials.",
+    "does": "Two to four orders roll in. Sweep every ten loose candies into the box until it snaps shut, then write how many in all.",
     "keys": [
      "add"
     ],
     "actions": [
+     "swipe",
      "group",
      "write"
     ],
@@ -2992,11 +2999,13 @@
     ]
    },
    "take": {
-    "does": "Give a customer candies from the shelf, open a box or a case when a pile runs out, then set what is left.",
+    "does": "Fill a monster's bag by hand, turn a box or a case upside down when a pile runs out, then write what is left.",
     "keys": [
      "take"
     ],
     "actions": [
+     "drag",
+     "swipe",
      "swap",
      "write"
     ],

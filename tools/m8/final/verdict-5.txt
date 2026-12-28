@@ -2,7 +2,7 @@ agent-id-lab-no-empty-windows | FAB | Light shines through the empty window, so 
 ballpark-double-play | GOOD | Runners slide to the closest base, but three rows of arrow keys are a lot.
 beetle-museum-tiny-beetles | FAB | The beetle lies down on the ruler and shows its own length.
 bus-stop-fill-the-bottom-deck | GOOD | Riders hop on and fill the deck. The ticket counter is only plus and minus.
-candy-factory-three-orders | MID | Mostly counters. FAB if the child tips the candies into boxes by hand.
+candy-factory-three-orders | FAB | was MID, candies of three colors swept into box after box, then one label
 choreo-fan-flip | GOOD | The fan opens fold by fold and flips. Stylish, but one idea five times.
 clip-studio-how-many-clips-fit | FAB | Clips fill the film, and an empty bit plays as a black screen.
 cold-front-storm-ring | FAB | One ring grows both ways, so -7 and 7 are plainly the same distance.

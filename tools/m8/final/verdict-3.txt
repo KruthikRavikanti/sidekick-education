@@ -2,7 +2,7 @@ across-the-axis-shootout | FAB | was MID, the child walks ghost boots through th
 back-in-place-turn-and-flip | GOOD | A real shape turns and flips onto its outline. Six arrow keys, plain room.
 beetle-museum-nectar-night | FAB | The child cuts the line, and nectar fills a tube up to the mark.
 bug-picnic-one-treat-each | GOOD | One berry for each bug, the bird takes the extra. Hands only press plus.
-candy-factory-open-a-case | MID | Opening a case is lovely, then three number dials. FAB if boxes are tipped out.
+candy-factory-open-a-case | FAB | was MID, a case tips out ten boxes, a box ten candies, all carried by hand
 chocolate-bar-part-of-a-part | FAB | was GOOD, cut across your part and the sister's foil, count the little squares
 clinic-equal-groups | GOOD | Bones in a tray, weights on a scale. Sweet patients, much to read.
 cold-front-coldest-first | FAB | The front you drag writes the number sentence on the news ticker.

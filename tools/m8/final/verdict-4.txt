@@ -3,7 +3,7 @@ bakery-oven-how-long | FAB | was MID, the child turns the clock hand, a cat hang
 oven-heat-how-much-hotter | FAB | was plus and minus, now the child saws logs into sticks and feeds a beaver
 beetle-museum-the-measuring-bench | FAB | Blocks fill the space next to a sleeping beetle, so the difference is a thing you build.
 bug-picnic-same-on-both-blankets | MID | Plus and minus only. FAB if the child leads each ant to its ladybug partner.
-candy-factory-seal-a-box | MID | One tap packs ten, the rest is counters. FAB if the child tips the candies in.
+candy-factory-seal-a-box | FAB | was MID, ten candies are swept into a hungry box, a raccoon takes what is not on the label
 choreo-copy-the-steps | GOOD | The crew dances what you wrote, also when it misses. Many keys at once.
 clip-studio-flip-the-second | GOOD | Flip the other one and the film comes out short. Still, you move four numbers around.
 cold-front-roll-the-snowball | GOOD | The snowball rolls through or bonks. Two thermometers and a sign key are a lot.
