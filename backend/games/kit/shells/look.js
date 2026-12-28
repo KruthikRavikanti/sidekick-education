@@ -146,7 +146,7 @@
   function grad(id, stops, x2, y2) { return '<linearGradient id="' + id + '" x1="0" y1="0" x2="' + (x2 || 0) + '" y2="' + (y2 == null ? 1 : y2) + '">' + stops.map(function (s) { return '<stop offset="' + s[0] + '" stop-color="' + s[1] + '"' + (s[2] != null ? ' stop-opacity="' + s[2] + '"' : '') + '/>'; }).join('') + '</linearGradient>'; }
   function cloud(x, y, s, o) { return '<g fill="#fff" opacity="' + (o || .9) + '"><ellipse cx="' + x + '" cy="' + y + '" rx="' + s + '" ry="' + s * .36 + '"/><circle cx="' + (x - s * .35) + '" cy="' + (y - s * .22) + '" r="' + s * .36 + '"/><circle cx="' + (x + s * .2) + '" cy="' + (y - s * .34) + '" r="' + s * .46 + '"/></g>'; }
   function hill(y, amp, col, off, H) { var d = 'M0 ' + H + ' L0 ' + y, i; for (i = 0; i <= 10; i++) d += ' L' + i * 10 + ' ' + f1(y - amp * (.5 + .5 * Math.sin(i * .9 + off))); return '<path d="' + d + ' L100 ' + H + 'Z" fill="' + col + '" stroke="' + col + '" stroke-width="3" stroke-linejoin="round"/>'; }
-  var uid = 0, sleekName = '';
+  var uid = 0, sleekName = '', here = '';
   function paint(name, H) {
     if (SLEEK) return paintSleek(name, H);
     uid += 1; var LT = 'lt' + uid, LS = 'ls' + uid, LP = 'lp' + uid, LV = 'lv' + uid;
@@ -220,9 +220,13 @@
     pirate: '<path d="M16 30Q50-10 84 30q-34-9-68 0z" fill="#2c2c34"/><circle cx="50" cy="17" r="4" fill="#fff"/><path d="M42 24l16 4M58 24l-16 4" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>',
     visor: '<path d="M25 30q25-12 50 0l12 5q-38-8-64 0z" fill="#fff" stroke="#d5dbe0" stroke-width="1"/>', space: ''
   };
+  // a world may draw its own helper: face(mood) -> svg inside 0 0 100 100, for 'idle', 'yay' and 'oh'. Any other emoji without a drawn face shows its picture, big, with a hop and a tilt
+  function ownFace(o) { return '<div class="lk-ch" data-m="idle"><svg viewBox="0 0 100 100">' + ['idle', 'yay', 'oh'].map(function (m) { return '<g class="m-' + m + '">' + o.face(m) + '</g>'; }).join('') + '</svg></div>'; }
+  function picFace(e) { var src0 = ART[e.replace(/\uFE0F/g, '')]; if (!src0) return null; var im = function (t) { return '<g transform="' + t + '"><image href="data:image/webp;base64,' + src0 + '" x="6" y="6" width="88" height="88"/></g>'; }; return '<div class="lk-ch" data-m="idle"><svg viewBox="0 0 100 100"><g class="m-idle">' + im('') + '</g><g class="m-yay">' + im('rotate(-8 50 60)') + '</g><g class="m-oh">' + im('rotate(9 50 90)') + '</g></svg></div>'; }
   function helper(e) {
     if (SLEEK) return crewFace(sleekName);
-    var row = CAST[e] || CAST[e.replace(/\uFE0F/g, '')] || CAST[e + '\uFE0F']; if (!row) return null;
+    if (OWN[here] && OWN[here].face && e === HOSTS[here]) return ownFace(OWN[here]);
+    var row = CAST[e] || CAST[e.replace(/\uFE0F/g, '')] || CAST[e + '\uFE0F']; if (!row) return OWN[here] ? picFace(e) : null;
     var p = row.split(' '), k = p[0], a = p[1], b = p[2], hat = p[3] || '-', x = p[4] || '', id = 'h' + (uid += 1), o = '', under = '', kid = k === 'kid', EY = kid ? 53 : 51;
     var g = '<radialGradient id="' + id + '" cx=".36" cy=".3" r=".85"><stop offset="0" stop-color="' + light(a, .42) + '"/><stop offset=".62" stop-color="' + a + '"/><stop offset="1" stop-color="' + dark(a, .2) + '"/></radialGradient>', body = 'url(#' + id + ')';
     var coat = COATS[hat] || '#f79256'; o += '<path d="M20 102q1-24 30-24t30 24z" fill="' + coat + '"/><path d="M40 80q10 10 20 0" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="2.5"/>'; if (hat === 'chef') o += '<path d="M34 88h32v14H34z" fill="#054a29"/>';
@@ -362,6 +366,7 @@
   var plainOf = function (s) { return s.replace(/\{(\d+)\/(\d+)\}/g, '<sup>$1</sup>&frasl;<sub>$2</sub>'); }, esc = function (s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
   var ready = false, styled = null;
   function dress(name) {
+    here = name;
     if (SLEEK) sleekName = name;
     if (!doc || !doc.getElementById) return; var row = (WORLDS[name] || '|||bell|0').split('|'); inst = row[4] || 'bell'; key0 = +row[5] || 0; fx = Object.keys(FX).filter(function (k) { return (' ' + FX[k] + ' ').indexOf(' ' + name + ' ') >= 0; })[0] || 'press'; tuneR = rnd(name.length * 71 + 7);
     var host = doc.getElementById('sk-root'); if (!host) return; host.classList.add('lk'); if (ready) return; ready = true;
