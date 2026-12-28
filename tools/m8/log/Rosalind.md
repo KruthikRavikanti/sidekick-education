@@ -36,3 +36,5 @@ Rosalind | clockwork | Clockwork Ballet | Real meshing gears. Drag cogs under wi
 - clockwork-ballet-count-the-twirls (3.OA.A.4-2): the twirls are counted only while it runs. Wheel rounds have 4 or 5 wheels, so one lucky pick is possible there; the last round is always two cogs.
 - Cogs of 3 and 4 teeth look more like stars than gears. The run takes about 3 seconds. Not tried on a real phone.
 - Ideas for later: least common multiple with two hands that must meet again (grade 6), gear ratios.
+
+Later: every world has its own `how` lines for "Watch one first!", and the bare sums in Toy Skyline and the circus jumps got a small story each.

@@ -16,7 +16,7 @@
   'use strict';
   var S = (typeof window !== 'undefined' ? window : globalThis).Sidekick; if (!S || !S.shell) return;
   var K = S.shell.kit, D = K.D, P = K.P, fx = K.fx, fail = K.fail, sound = K.sound;
-  var U = 2.7, RED = '#ef5b4c', TEAL = '#2a9d9a', GOLD = '#f5b52e', BROWN = '#6b3f1f', uid = 0;
+  var U = 2.7, RED = '#ef5b4c', TEAL = '#2f8fc4', GOLD = '#f5b52e', BROWN = '#6b3f1f', uid = 0;
   var SKY = { day: ['#8fd6e8', '#d6f1ea', '#fff3d6'], dusk: ['#5d5a9e', '#e58c86', '#ffd9a0'], night: ['#141b45', '#33407f', '#7d6fb0'] };
 
   // the shop: a striped awning over the window, and a long wooden counter in front of it
@@ -52,7 +52,7 @@
   S.shell.add('toyskyline', function (spec) {
     return K.build('toyskyline', spec, {
       picks: ['🎩', '👑', '🎀', '🎓', '🧢', '🌸'], pickKey: 'hats', pickLabel: 'This hat for the mayor', lines: ['Pick a hat for Mayor Duck!', 'Squeeze the mayor 3 times!'], intro: 'Pick a hat for Mayor Duck. Then give him a squeeze!',
-      host: '🦆', hostLabel: 'Mayor Duck', emoji: '🏙', done: 'What a city! Quack!', last: 'Last house. You can do it!', askSize: 4.8, cheerAt: [50, 60], height: 122, pickY: 108,
+      host: '🦆', hostLabel: 'Mayor Duck', emoji: '🏙', done: 'What a city! Quack!', last: 'Last house. You can do it!', askSize: 4.3, cheerAt: [50, 60], height: 122, pickY: 108,
       read: function (o, name) {
         var int = function (v, a, b) { return typeof v === 'number' && v % 1 === 0 && v >= a && v <= b; }, kind = ['add', 'trade', 'sell', 'tell', 'less', 'same'].filter(function (k) { return Array.isArray(o[k]) && o[k].length === 2; })[0], v = kind && o[kind], a, b, r;
         if (!kind || !int(v[0], 1, 799) || !int(v[1], 1, 799)) fail('toyskyline', name + ' needs one of add, trade, sell, tell, less, same with two numbers');
@@ -65,7 +65,7 @@
       },
       data: function (G) { var r = G.r, x = digits(r.a), y = digits(r.b), k = r.kind, sum = k === 'add' || k === 'trade'; return { p: k === 'less' ? [x[0], x[1]] : /tell|same/.test(k) ? [0, k === 'same' ? r.b : 0] : x.map(function (v, i) { return v + (sum ? y[i] : 0); }), w: [0, 0, 0], box: [0, 0, 0], hold: -1, at: -1, opened: 0 }; },
       say: function (G) { return { add: 'Click ten together. Then roll the number plate.', trade: 'Feed ten to the machine. Put what comes out where it belongs.', sell: 'Drag blocks into the box. The machine opens rows and floors.', tell: 'Build it with rows and bricks. Show the mayor how it works.', less: 'Pull off the right blocks.', same: 'Make the same number a new way.' }[G.r.kind]; },
-      ask: function (G) { var r = G.r; return { add: 'Build ' + r.a + ' + ' + r.b + '. What is the house number?', trade: r.a + ' + ' + r.b + '. Trade until no tray holds ten!', sell: r.a + ' − ' + r.b + '. Hand over ' + r.b + '!', tell: 'Show me ' + r.a + ' + ' + r.b + '!', less: 'Show me ' + r.a + ' − ' + r.b + '!', same: 'Make ' + r.a + ' again, with only ' + r.b + ' rows!' }[r.kind]; },
+      ask: function (G) { var r = G.r; var i = G.index % 5; return { add: [r.a + ' red blocks and ' + r.b + ' blue ones make a duck pool. How many?', 'A bakery of ' + r.a + ' blocks gets a tower of ' + r.b + '. How many now?', 'The cinema is ' + r.a + ' blocks, the popcorn room ' + r.b + '. How many?', 'A castle of ' + r.a + ' blocks gets a slide of ' + r.b + '. How many now?', 'A bath of ' + r.a + ' blocks, and ' + r.b + ' for the bubbles. How many?'][i], trade: 'Two trucks bring ' + r.a + ' and ' + r.b + '. No tray may hold ten!', sell: ['Mops', 'Mops', 'Grumble', 'Bibble', 'Big Mops'][i] + ' buys ' + r.b + ' of our ' + r.a + ' blocks. Hand them over!', tell: r.a + [' ducks', ' frogs', ' bees', ' cats', ' owls'][i] + ' live here, ' + r.b + ' there. Show me how many that is!', less: r.a + ' ducks live here. ' + r.b + ' fly away. Show me who is left!', same: 'Make ' + r.a + ' again. But I only have ' + r.b + ' rows!' }[r.kind]; },
       action: function (G) { return { add: 'Open the house!', trade: 'All traded!', sell: 'Hand it over!' }[G.r.kind] || 'Show the mayor!'; },
       win: function (G) {
         var r = G.r, x = digits(r.a), y = digits(r.b), o = x[0] + y[0], t = x[1] + y[1];
@@ -75,6 +75,11 @@
         return r.kind === 'less' ? x[1] + ' tens take away ' + y[1] + ' tens is ' + (x[1] - y[1]) + ' tens. So ' + r.ans + '.' : r.b + ' rows and ' + (r.a - 10 * r.b) + ' bricks is ' + r.a + ' too.';
       },
       why: function (G) { return { add: 'Ten bricks are one more row. Ten rows are one more floor. Count the new ones too!', trade: 'The new piece is ten bricks long. It is a row, so it goes with the rows.', sell: 'Not enough bricks? Open a row in the machine. It gives ten bricks.', tell: 'A row is ten bricks. Use rows for the tens and bricks for the ones.', less: G.r.b + ' is ' + G.r.b / 10 + ' tens. Pull off rows, not bricks.', same: 'One row less means ten bricks more.' }[G.r.kind]; },
+      // "Watch one first!": what to do, and what the parts are
+      how: function (G) {
+        var r = G.r, x = digits(r.a), y = digits(r.b), o = x[0] + y[0], n = (o >= 10 ? 1 : 0) + (x[1] + y[1] + (o >= 10 ? 1 : 0) >= 10 ? 1 : 0); if (r.kind === 'add') return [{ at: 0, say: 'A brick is 1. A row is 10. A floor is 100. Tap ten to click them!' }, { at: n, say: 'Now roll the house number. Floors, rows, bricks.' }];
+        if (r.kind === 'trade') return [{ at: 0, say: 'Drag ten bricks into the machine.' }, { at: 1, say: 'Out comes 1 row. Drag it to the other rows.' }].concat(x[1] + y[1] + 1 >= 10 ? [{ at: 2, say: 'Ten rows? The machine makes 1 floor.' }] : []); if (r.kind === 'tell') return [{ at: 0, say: 'A row is ten. Stack a row for every ten you see.' }, { at: x[1] + y[1], say: 'A brick is one. Now stack the bricks.' }]; return ['A row is ten. A brick is one.'];
+      },
       // "Let's do one together": the idea from zero, with this round's numbers
       lesson: function (G) {
         var r = G.r, x = digits(r.a), y = digits(r.b), o = x[0] + y[0], t = x[1] + y[1], c = o >= 10 ? 1 : 0, q = digits(r.ans), n = 0, L = [], k;
@@ -163,7 +168,7 @@
           s += D.rect(38, base, 38, 2.2, BROWN, 1) + D.path('M82 ' + base + 'V66.500H54', 'none', 'stroke="#e88a2d" stroke-width="1.8"') + D.path('M80.600 104l2.800 -4 -2.8 -4 2.8 -4 -2.8 -4 2.8 -4 -2.8 -4 2.8 -4 -2.8 -4 2.8 -4', 'none', 'stroke="#a85a14" stroke-width=".5"') + D.rect(76, base - 1, 12, 3.4, '#a85a14', 1) + D.line(56.5, 66.5, 56.5, 70, '#5b4636', 0.6) + D.path('M55 70h3q.6 2.6 -1.5 2.6', 'none', 'stroke="#5b4636" stroke-width="1"');
           for (i = 0; i < n[1]; i++) s += piece(1, x0, rows(i), RED, hand.pop === 1 && i === n[1] - 1 && !fx.calm ? 'class="k-fall"' : ''); top = rows(n[1]) - (n[1] ? 0.7 : 0);
           for (i = 0; i < n[0]; i++) s += piece(0, x0 + (i % 10) * U, top - Math.floor(i / 10) * (U + 0.5), TEAL, hand.pop === 0 && i === n[0] - 1 && !fx.calm ? 'class="k-fall"' : '');
-          if (show && d.moved) s += (n[1] ? D.path('M71.600 ' + rows(n[1] - 1).toFixed(2) + 'h1v' + (n[1] * U).toFixed(2) + 'h-1', 'none', 'stroke="#4a1c04" stroke-width=".5"') + D.text(74, rows(n[1] / 2) + 3.6, n[1] * 10, 4.6, '#c93d36', 'start') : '') + (n[0] ? D.text(41.6, top + 2.4, n[0], 4.6, '#14706d', 'end') : '');
+          if (show && d.moved) s += (n[1] ? D.path('M71.600 ' + rows(n[1] - 1).toFixed(2) + 'h1v' + (n[1] * U).toFixed(2) + 'h-1', 'none', 'stroke="#4a1c04" stroke-width=".5"') + D.text(74, rows(n[1] / 2) + 3.6, n[1] * 10, 4.6, '#c93d36', 'start') : '') + (n[0] ? D.text(41.6, top + 2.4, n[0], 4.6, '#1c6a96', 'end') : '');
           return s + duck(20, 109.4, 1.1, X.pick(), bad ? 'wow' : '', bad ? 'class="k-shake"' : 'class="k-bob"') + board() + '</g>';
         };
         // the blackboard writes down what the hands did: tens with tens, ones with ones

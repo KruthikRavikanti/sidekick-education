@@ -56,6 +56,8 @@
       action: 'Wind it up!',
       win: function (G) { var r = G.r; return r.kind === 'bow' ? r.N + ' is a multiple of ' + list(r.want) + '. They are its factors.' : r.want.map(function (c) { return r.kind === 'twirl' ? r.N + ' ÷ ' + c + ' = ' + r.N / c : r.N / c + ' × ' + c + ' = ' + r.N; }).join(' and ') + '. ' + (r.times ? 'Just like the poster!' : 'They all face us.'); },
       why: function (G) { var r = G.r; return r.kind === 'bow' ? 'Count by the teeth of the cog. You must land on ' + r.N + '.' : r.kind === 'twirl' ? 'All the twirls together use ' + r.N + ' teeth. ' + r.times[0] + ' times what is ' + r.N + '?' : r.times ? 'One twirl uses ' + r.cogs[0] + ' teeth. How many teeth do ' + r.times[0] + ' twirls use?' : 'Count by ' + r.cogs[0] + 's and by ' + r.cogs[1] + 's. Which wheel is in both lists?'; },
+      // "Watch one first!": what to do, and what the parts are
+      how: function (G) { var r = G.r; return r.kind === 'wheel' ? ['Drag a wheel to the middle. It turns the cogs, and then it stops.'] : ['Drag a cog under a dancer. Now the wheel can turn her.', r.kind === 'twirl' ? 'The poster says how many times she must go round.' : 'The wheel goes round once. Then we see who faces us.']; },
       // "Let's do one together": the idea from zero, with this round's numbers
       lesson: function (G) {
         var r = G.r, c = r.cogs, b; if (r.kind === 'bow') return r.want.map(function (c, i) { return { at: i, say: 'Count by ' + c + 's: ' + by(c, r.N) + '. ' + (i ? 'It fits!' : 'It lands on ' + r.N + '!') }; }); if (r.kind === 'twirl') return r.want.map(function (c, i) { return { at: i, say: NAMES[i] + ': ' + tw(r.times[i]) + ' use all ' + r.N + ' teeth. ' + r.times[i] + ' times ' + c + ' is ' + r.N + '.' }; });

@@ -96,6 +96,13 @@
         if (r.kind === 'babies') { d = r.want.filter(function (v) { return v === r.count; }).length; return d === 1 ? '1 baby is ' + one(r.count, 'inches') + ' long.' : d + ' babies are ' + one(r.count, 'inches') + ' long.'; } return r.a + ' − ' + r.b + ' = ' + r.ans + '. That is ' + one(r.ans, r.unit) + (r.short ? ' shorter.' : ' longer.');
       },
       why: function (G) { return { line: 'A nose far out does not mean long. Push every tail to the wall first.', clue: 'Find the one that nobody is shorter than. Start with that one.', ribbon: 'Make the ribbon as long as one snake. Then hold it next to the other.', comb: 'Big combs and small combs together are not fair. Use one size.', scarf: 'The scarf is only the extra part. Take the short one away from the long one.', order: 'A number alone is not enough. Say what you counted: cm, inches or feet?', babies: 'Slide the tail to 0 first. Then read the number at the nose.' }[G.r.kind]; },
+      // "Watch one first!": what to do, and what the parts are
+      how: function (G) {
+        var r = G.r, k = r.kind; if (k === 'line') return ['Drag a snake to a couch. Its tail must touch the gold wall.', r.down ? 'The longest goes on top, the shortest at the bottom.' : 'The shortest goes on top, the longest at the bottom.']; if (k === 'clue') return ['The snakes hide. Read the two clues, then drag the baskets.'];
+        if (k === 'ribbon') return r.fixed ? ['Carry the ribbon to both snakes. Then give the crown away.'] : [{ at: 0, say: 'Tap plus. The ribbon must end at the first nose.' }, { at: r.len[0] / 4, say: 'Carry it to the other snake. Who is longer? Drag the crown there!' }];
+        if (k === 'comb') return ['Tap a comb. It lies down under the snake.', 'Go on up to the nose. Use only big ones, or only small ones.']; if (k === 'scarf') return ['The scarf starts at the short nose. Tap plus to knit.', 'Stop when it is level with the long nose.'];
+        if (k === 'order') return [{ at: 0, say: 'Tap plus. The new hair must end level with the long nose.' }, { at: r.ans, say: 'Which unit is on the yellow tape? Drag it onto the order.' }]; return ['Tail at 0. Which number is next to the nose?', 'Drag the baby to the bed with that number.'];
+      },
       // "Let's do one together": the idea from zero, with this round's numbers
       lesson: function (G) {
         var r = G.r, k = r.kind, n = r.names, w = r.want, big, t, i;
