@@ -10,3 +10,6 @@
 - **Lemonade Stand** (2): "3 + 2? Nope! You can not add cups to dollars.", then count by the price. In orders with two rows the hand now rings up one row after the other.
 - **Laundry Day** (2): partners tell odd from even, not big or small. In Two Twins the hand deals turn by turn. One of the six things to wash (the tall boot) had no picture here: it is a flat shoe now.
 - **Zip Line Rescue** (2): "3 + 4 is the long way: down, then over. The rope cuts the corner!" The hand goes in fives and then one by one, so the squares can be seen climbing to the right one.
+- **Grow Lab** (4): "Each slot is worth 10 times the slot on its right.", every slide is one × 10, "The dot did not move. The digits did!" The example now opens after the lamp, and the pet the child picked stays.
+- **Candy Factory** (4): "The bag wants 8 loose. We have 3. Not enough!" and "So open a box. Same candy, now it is 10 loose ones." Two small faults mended: with three trays the words "10! Tap to pack" were cut off,
+  and the win line spoke of a box when it was a case that got opened.

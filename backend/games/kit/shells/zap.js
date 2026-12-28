@@ -56,22 +56,28 @@
       if (!(ts === ts) || ts === k || ts === 0 || !fits(p, p.e + ts)) fail('zap', name + ' needs a `trap`: the start with its digits slid another way (not the answer, and it must fit the slots)');
       return { p: p, k: k, by: by, trap: ts, power: o.show === 'power' };
     }
-    function build(o, index, solo, name) {
-      var r = read(o, name), onDone = null, onMissed = null;
+    function build(o, index, solo, name, demo) {
+      var r = read(o, name), onDone = null, onMissed = null, again = false;
       var teach = solo ? 0 : (o.teach == null ? (index === 0 ? 2 : index === 1 ? 1 : 0) : +o.teach);
-      var gate = index === 0 && !solo && spec.play !== false;
+      var gate = index === 0 && !solo && !demo && spec.play !== false;
       var hints = solo ? [] : (Array.isArray(o.hints) ? o.hints : o.hint ? [o.hint] : Array.isArray(spec.hints) ? spec.hints : spec.hint ? [spec.hint] : []);
       if (!solo && !hints.length) fail('zap', name + ' is a guided round with no hint');
       var tag = str(o.tag || spec.tag || 'known_slip'), startText = write(r.p, r.p.e), bys = r.power ? '10' + SUP[Math.abs(r.k)] : String(r.by);
       var askFor = function () { return str(o.ask || ((r.k > 0 ? 'Cookie time! ' : 'Tiny door! ') + (r.power ? (r.k > 0 ? 'Times ' : 'Divide by ') + bys + '!' : bys + ' times ' + (r.k > 0 ? 'bigger!' : 'smaller!')))); };
-      var steps = function (slip) { var n = slip ? r.trap : r.k; return (gate ? [{ tap: 'pick1' }, { tap: 'lamp', times: 3 }] : []).concat([{ tap: n > 0 ? 'west' : 'east', times: Math.abs(n) }]); };
+      // the words of the opening example (`how`, what to do) and of a lesson after two misses (`lines`, why)
+      var n0 = Math.abs(r.k), up = r.k > 0, made0 = write(r.p, r.p.e + r.k), tens = new Array(n0 + 1).join(' × 10').slice(3);
+      var how = ['The pet is ' + startText + ' big. ' + (up ? 'Slide left and it grows!' : 'Slide right and it shrinks!'), { at: n0, say: 'One slide is 10 times ' + (up ? 'bigger' : 'smaller') + '. The dot stays put!' }];
+      var lines = r.power ? [bys + ' means ' + tens + '. That is ' + r.by + '.', { at: 1, say: 'Every 10 is one slide. That was the first!' }, { at: n0, say: 'The little ' + n0 + ' counts the slides. Now it is ' + made0 + '.' }]
+        : [up ? 'Each slot is worth 10 times the slot on its right.' : 'Each slot is worth 10 times less than the one on its left.', { at: 1, say: 'One slide ' + (up ? 'left is times 10.' : 'right is 10 times smaller.') + (n0 > 1 ? ' We need more!' : ' ' + startText + ' is now ' + made0 + '.') }, { at: n0, say: n0 > 1 ? n0 + ' slides: ' + tens + ' = ' + r.by + '. So ' + startText + ' is now ' + made0 + '.' : 'The dot did not move. The digits did!' }];
+      var steps = function (slip) { var n = slip ? r.trap : r.k; return (gate && !again ? [{ tap: 'pick1' }, { tap: 'play', times: 3 }] : []).concat([{ tap: n > 0 ? 'west' : 'east', times: Math.abs(n) }]); };
       return {
+        how: how, lines: lines, askNow: askFor, gated: gate, comeBack: function () { again = true; this.back = true; },   // after a lesson: no opening step this time, and the help stays on
         id: 'zap' + (index + 1), phase: solo ? 'solo' : 'guided', action: 'Zap!', scene: 'paper', height: 124,
         say: o.say || (solo ? 'Last zap. You can do it!' : (gate ? 'Pick a pet. Tap the lamp! Then slide' : 'Slide') + ' the digits so your pet can ' + (r.k > 0 ? 'reach the cookie.' : 'fit through the door.')),
         hints: hints.slice(0, 3),
         win: solo ? '' : str(o.win || 'Yes! ' + startText + (r.k > 0 ? ' × ' : ' ÷ ') + bys + ' = ' + write(r.p, r.p.e + r.k) + '.'),
         setup: function (stage, sk) {
-          var step = gate ? 0 : 2, lit = 0, s = 0, moved = false, won = false, wave = 0, help = false, shown = 0, k;
+          var open = gate && !again, step = open ? 0 : 2, lit = 0, s = 0, moved = false, won = false, wave = 0, help = again, shown = 0, k;
           var started = function () { return step === 2; };
           stage.block({ x: 0, y: 0, w: 100, h: 124, color: 'linear-gradient(#efe6ff 0%, #dccdfb 100%)', round: 0, z: 1 });
           stage.block({ x: 3, y: 8, w: 94, h: 15, color: 'rgba(255,255,255,.97)', border: 'border', round: 3.6, z: 4 });
@@ -83,28 +89,29 @@
           var view = stage.sprite({ html: '', w: 100, h: 40, x: 50, y: 72, z: 3, label: 'The place value slots' }); view.el.style.pointerEvents = 'none';
           var hand = stage.sprite({ emoji: '👆', size: 8, x: 50, y: 50, z: 25, float: true }); hand.el.style.pointerEvents = 'none'; hand.hide();
           for (k = 0; k < total; k++) stage.sprite({ id: 'star' + k, emoji: tally[k] === undefined ? '⚪' : PETS[kind], size: 3.8, x: 96.6 - (total - 1 - k) * 5, y: 4.4, z: 6, label: 'Round ' + (k + 1) });
-          var mark = function (good) { if (tally[index] === undefined) tally[index] = good; };
+          var mark = function (good) { if (demo) return; if (tally[index] === undefined) tally[index] = good; };
           var XS = { 3: 12, 2: 24, 1: 36, 0: 48, '-1': 63, '-2': 75, '-3': 87 }, NAMES = { 3: '1000s', 2: '100s', 1: '10s', 0: '1s', '-1': '10ths', '-2': '100ths', '-3': '1000ths' };
           var size = function (n) { return Math.max(5, Math.min(24, 13 * Math.pow(1.36, n))); };
           var PX = 22, PY = 42, GX = 84, GY = r.k > 0 ? 31 : 44;
           if (r.k > 0) stage.block({ x: 73, y: 36.5, w: 23, h: 1.6, color: '#8a5a2b', round: 1, z: 3 });
-          var goal = stage.sprite({ emoji: r.k > 0 ? '🍪' : '🏠', size: r.k > 0 ? 8 : 11, x: GX, y: GY, z: 5, hidden: gate, label: r.k > 0 ? 'A cookie on a high shelf' : 'A tiny house' }); goal.el.style.pointerEvents = 'none';
-          var pet = stage.sprite({ id: 'pet', emoji: PETS[kind], size: 13, x: PX, y: PY, z: 7, hidden: gate, label: 'Your pet' }); pet.el.style.pointerEvents = 'none';
-          var tagc = stage.sprite({ html: '', w: 22, h: 9, x: 52, y: 44, z: 8, hidden: gate, label: 'The size tag' }); tagc.el.style.pointerEvents = 'none';
-          var digits = r.p.m.split('').map(function (ch, j) { var sp = stage.sprite({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#ffd45c;border:.4cqw solid ' + K.EDGE + ';border-radius:2.2cqw;box-shadow:0 .7cqw 0 ' + K.EDGE + ';font:700 7cqw/1 Fredoka,sans-serif;color:' + INK + '">' + ch + '</div>', w: 10, h: 12.5, x: XS[r.p.e + r.p.m.length - 1 - j], y: 70, z: 6, hidden: gate, label: 'Digit ' + ch }); sp.el.style.pointerEvents = 'none'; return sp; });
-          var keys = [], key = function (id, text, x, label, dv) { keys.push(stage.sprite({ id: id, html: tile(text, true, 4.6), w: 40, h: 12, x: x, y: 106, z: 9, hidden: gate, label: label, tap: function () {
+          var goal = stage.sprite({ emoji: r.k > 0 ? '🍪' : '🏠', size: r.k > 0 ? 8 : 11, x: GX, y: GY, z: 5, hidden: open, label: r.k > 0 ? 'A cookie on a high shelf' : 'A tiny house' }); goal.el.style.pointerEvents = 'none';
+          var pet = stage.sprite({ id: 'pet', emoji: PETS[kind], size: 13, x: PX, y: PY, z: 7, hidden: open, label: 'Your pet' }); pet.el.style.pointerEvents = 'none';
+          var tagc = stage.sprite({ html: '', w: 22, h: 9, x: 52, y: 44, z: 8, hidden: open, label: 'The size tag' }); tagc.el.style.pointerEvents = 'none';
+          var digits = r.p.m.split('').map(function (ch, j) { var sp = stage.sprite({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#ffd45c;border:.4cqw solid ' + K.EDGE + ';border-radius:2.2cqw;box-shadow:0 .7cqw 0 ' + K.EDGE + ';font:700 7cqw/1 Fredoka,sans-serif;color:' + INK + '">' + ch + '</div>', w: 10, h: 12.5, x: XS[r.p.e + r.p.m.length - 1 - j], y: 70, z: 6, hidden: open, label: 'Digit ' + ch }); sp.el.style.pointerEvents = 'none'; return sp; });
+          var keys = [], key = function (id, text, x, label, dv) { keys.push(stage.sprite({ id: id, html: tile(text, true, 4.6), w: 40, h: 12, x: x, y: 106, z: 9, hidden: open, label: label, tap: function () {
             if (won || !started()) return;
             if (!fits(r.p, r.p.e + s + dv)) { view.shake(); sound('no'); return; }
             s += dv; moved = true; wave += 1; shown = teach >= 2 ? s : 0; ask.set(askFor()); draw(); sound(dv > 0 ? 'pop' : 'tick');
           } })); };
           key('west', '◀ Slide', 27, 'Slide every digit one slot to the left', 1); key('east', 'Slide ▶', 73, 'Slide every digit one slot to the right', -1);
           K.touch(stage, { x: 3, y: 48, w: 94, h: 50, z: 8, on: function () { return started() && !won; }, left: 'west', right: 'east' });
-          var lamp = stage.sprite({ id: 'lamp', emoji: '💡', size: 12, x: 50, y: 100, z: 9, hidden: true, label: 'The zap lamp', tap: function (sp) {
+          var lamp = stage.sprite({ id: 'play', emoji: '💡', size: 12, x: 50, y: 100, z: 9, hidden: true, label: 'The zap lamp', tap: function (sp) {
             if (step !== 1) return; lit += 1; sp.pop(); sound('ding'); shown = lit % 2 ? 2 : -2; stage.burst(PX, 34, ['✨']);
-            if (lit >= 3) { step = 2; shown = 0; sp.hide(); feel('😍'); keys.forEach(function (q) { q.show(); }); digits.forEach(function (q) { q.show(); }); tagc.show(); goal.show(); ask.set(askFor()); } draw();
+            if (lit >= 3) { step = 2; shown = 0; sp.hide(); sp.el.classList.remove('lk-big'); feel('😍'); keys.forEach(function (q) { q.show(); }); digits.forEach(function (q) { q.show(); }); tagc.show(); goal.show(); ask.set(askFor()); if (made[index].started) made[index].started(); } draw();
           } });
+          lamp.el.classList.add('lk-big');   // big until it has been tapped three times
           var dots = [];
-          if (gate) PETS.forEach(function (e, i) {
+          if (open) PETS.forEach(function (e, i) {
             dots.push(stage.sprite({ id: 'pick' + (i + 1), html: '<div style="width:100%;height:100%;box-sizing:border-box;border-radius:50%;background:#ffffff;border:.4cqw solid ' + K.EDGE + ';box-shadow:0 .8cqw 0 ' + K.EDGE + ';display:flex;align-items:center;justify-content:center;font-size:8cqw;line-height:1;cursor:pointer">' + e + '</div>', w: 13.6, h: 13.6, x: 11.5 + i * 15.4, y: 106, z: 12, label: 'Pick this pet', tap: function () {
               if (step !== 0) return; kind = i; step = 1; dots.forEach(function (dd) { dd.hide(); }); pet.set({ emoji: PETS[kind] }); pet.show(); pet.pop(); lamp.show(); sound('ding'); ask.set(LINES[1]); draw();
             } }));
@@ -130,7 +137,7 @@
               if (step === 0) at = [15, 113]; else if (step === 1) at = [56, 106];
               else if (teach >= 2) { if (s !== r.k) at = [s < r.k ? 30 : 76, 113]; } else if (!moved) at = [50, 114];
             }
-            if (at) { hand.show(); hand.moveTo(at[0], at[1]); } else hand.hide();
+            if (at && !demo) { hand.show(); hand.moveTo(at[0], at[1]); } else hand.hide();
           };
           draw();
 
@@ -153,7 +160,7 @@
             sk.after(600, function () { pet.el.style.transition = 'left .7s ease-in-out, top .7s ease-in-out'; pet.moveTo(r.k > 0 ? GX - 12 : GX, r.k > 0 ? PY - 2 : GY + 1); });
             sk.after(1350, function () { if (r.k > 0) { goal.hide(); stage.burst(GX - 6, GY, ['😋', '🍪']); pet.pop(); } else { pet.hide(); goal.pop(); stage.burst(GX, GY - 6, ['💖', '💤']); } sound('pop'); });
             ask.set(startText + (r.k > 0 ? ' × ' : ' ÷ ') + bys + ' = ' + write(r.p, r.p.e + r.k) + '!');
-            K.cheer(stage, sk, K.streak(tally, index), 50, 30);
+            if (!demo) K.cheer(stage, sk, K.streak(tally, index), 50, 30);
             if (index === total - 1) sk.after(1700, function () { var first = tally.filter(function (x) { return x === true; }).length; ask.set('Lab day done! ' + first + ' of ' + total + ' first try.'); stage.burst(72, 6, ['🎉', PETS[kind], '⭐']); sk.confetti(); });
           };
         },
@@ -167,12 +174,17 @@
         ready: function (stage) { var d = stage.get('state'); return !!(d && d.data.started && d.data.moved); }
       };
     }
+    // a sister round for the opening example and for "Let's do one together": the same kind of problem with other numbers, full help, and nothing in it is counted
+    var used = [], sort = function (x) { return (x.times ? 'up' : 'down') + x.show; }, sister = function (i, easy) {
+      var me = used[i], list = rounds.slice(0, last), back = list.slice(0, i).reverse(), on = list.slice(i + 1), pool = easy ? on.concat(back) : back.concat((rounds[last].alt || []).filter(function (x) { return x !== me; }), on);
+      var best = pool.filter(function (x) { return sort(x) === sort(me); })[0], D = build(Object.assign({}, best || me, { teach: 2 }), Math.min(i, last - 1), false, 'a lesson', true); D.same = !best; return D;
+    };
     var last = rounds.length - 1, made = rounds.map(function (o, i) {
       var solo = i === last, pick = solo && Array.isArray(o.alt) && o.alt.length ? S.pick(o.alt) : o;
       if (solo && Array.isArray(o.alt)) o.alt.forEach(function (x, j) { read(x, 'the last round, variant ' + (j + 1)); });
-      return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
+      used[i] = pick; return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
     });
-    return { title: spec.title, emoji: spec.emoji || '💡', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '💡', rounds: made };
+    return { demo: sister, title: spec.title, emoji: spec.emoji || '💡', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '💡', rounds: made };
   }
   S.shell.add('zap', zap);
 })();
