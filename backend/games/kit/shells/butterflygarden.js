@@ -96,7 +96,7 @@
   MODES.dots = {
     read: function (o, nm) { var v = o.dots; if (!Array.isArray(v) || v.length !== 2 || !int(v[0], 1, 9) || !int(v[1], 1, 9) || Math.abs(v[0] - v[1]) > 1) fail('butterflygarden', nm + ': `dots` is two numbers from 1 to 9, the same or one apart'); var t = v[0] + v[1]; if (!int(o.trap, 0, 20) || o.trap === t) fail('butterflygarden', nm + ' needs a `trap` that is not ' + t); return { a: v[0], b: v[1], lo: Math.min(v[0], v[1]), one: v[0] === v[1] ? '' : v[0] > v[1] ? 'L' : 'R', ans: t, trap: o.trap }; },
     data: function () { return { tw: [], gs: '', gi: -1, tag: 0 }; },
-    say: function (G) { return 'Tap a wing to paint. The other wing copies you!'; },
+    say: function (G) { return 'Paint one wing, and the other wing copies you!'; },
     ask: function (G) { return 'She wants ' + G.r.a + ' and ' + G.r.b + '. How many dots in all?'; },
     action: 'Fly!',
     win: function (G) { var r = G.r, l = r.lo; return r.one ? r.a + ' + ' + r.b + ' is ' + l + ' + ' + l + ' and 1 more. That is ' + r.ans + '!' : 'Twins! ' + r.a + ' + ' + r.a + ' = ' + r.ans + '.'; },
@@ -201,7 +201,7 @@
       if (!Array.isArray(t) || !int(t[0], 0, 2) || h.indexOf(t[1]) < 0 || t[1] === v[t[0]][0] + v[t[0]][1]) fail('butterflygarden', nm + ' needs a `trap`: [which butterfly, a flower that is not hers]'); return { bugs: v, homes: h, trap: t, peek: !!o.peek };
     },
     data: function (G) { return { at: [-1, -1, -1], f: [0, 0, 0], o: [0, 0, 0] }; },
-    say: function () { return 'Drag each butterfly to her flower. Tap her to see her dots!'; },
+    say: function () { return 'Tap her to see her dots, then drag her to her flower!'; },
     ask: function () { return 'Time for bed! Which flower has her total?'; },
     action: 'Good night!',
     win: function (G) { return G.r.bugs.map(function (q) { return q[0] + ' + ' + q[1] + ' = ' + (q[0] + q[1]); }).join(',  ') + '. Sleep tight!'; },
@@ -293,6 +293,7 @@
           // the band: one more player every round
           for (i = 0; i < M; i++) { var bx0 = [8, 92, 20, 80, 50][i], by0 = [116, 116, 112, 112, 117.500][i]; s += '<g class="k-bob" style="animation-delay:-' + i * 0.45 + 's;animation-duration:' + (all ? 0.5 : 2.400) + 's">' + D.line(bx0 - 1.500, by0 - 3.500, bx0 - 4, by0 - 7.500, '#2f6b52', 0.6) + D.line(bx0 + 1.500, by0 - 3.500, bx0 + 4, by0 - 7.500, '#2f6b52', 0.6) + dancer(bx0, by0, 4.300, ['#8fdc6a', '#c9a0ff', '#ffb35c', '#6fd0c8', '#8fdc6a'][i]) + D.pic(['🎻', '🥁', '🎺', '🔔', '🎻'][i], bx0 + 2.600, by0 + 3, 6.600) + '</g>'; }
           s += D.oval(50, 122, N * 8 + 6, 1.400, 'rgba(6,14,50,.35)') + P.plank(50, 118.200, N * 13.500 + 6, 6, 'partners', 4);
+          var talk = r.ball.map(function (q, i) { return d.go[i] !== q % 2; }).indexOf(true);
           r.ball.forEach(function (q, i) {
             var y = ry(i), t = Math.floor(q / 10), o = q % 10, lit = all || d.a[i] || d.b[i], n, c, need = q % 2 === 1, lone = all && need && !d.go[i], silly = all && !need && d.go[i];
             s += D.rect(FX, y - fh / 2 + 0.9, 67.500, fh, 'rgba(6,14,50,.35)', 7) + D.rect(FX, y - fh / 2, 67.500, fh, lit ? '#6cc583' : '#23695f', 7, 'stroke="' + (lit ? '#e6ffc0' : '#4fa58c') + '" stroke-width=".9"') + D.path('M' + (FX + 3) + ' ' + y + 'H95M' + (FX + 14) + ' ' + y + 'l5 ' + -fh * 0.36 + 'M' + (FX + 14) + ' ' + y + 'l5 ' + fh * 0.36 + 'M' + (FX + 34) + ' ' + y + 'l5 ' + -fh * 0.36 + 'M' + (FX + 34) + ' ' + y + 'l5 ' + fh * 0.36, 'none', 'stroke="#ffffff" stroke-width=".4" opacity=".22"');
@@ -306,7 +307,7 @@
             if (all || (see() && d.b[i])) s += P.glow(WX + 7.200, y, 8, '#fff2a8', 0.95) + '<g style="paint-order:stroke" stroke="#6b3a00" stroke-width="1" stroke-linejoin="round">' + K.txt(WX + 25 * k, y + 1 + 3 * k, o, 25 * k + 1, GOLD) + '</g>';
             if (X.teach >= 2 || X.help) s += K.txt(WX - 25 * k, y + 32 * k, 'tens', 3, '#ffffff', 'middle', ' style="paint-order:stroke" stroke="#123f4d" stroke-width=".9"') + K.txt(WX + 25 * k, y + 32 * k, 'ones', 3, '#ffe27a', 'middle', ' style="paint-order:stroke" stroke="#123f4d" stroke-width=".9"');
             if (X.won()) s += '<g class="k-pop">' + P.plank(90, y + fh / 2 - 0.6, 15, 5.600, need ? 'odd' : 'even', 4.200) + '</g>';
-            if (lone) { var l = spotOf(i, o - 1); s += bubble(l[0] + 8, y - fh * 0.42, 20, 'Who, me?', l[0] + 0.6, l[1] - R1 * 0.6); } if (silly) { var u = home(d.who[i]); s += bubble(u[0] + 6, y - fh * 0.42, 20, 'Just me?', u[0], u[1] - 1.500); }
+            if (lone && i === talk) { var l = spotOf(i, o - 1); s += bubble(l[0] + 8, y - fh / 2 - 1, 20, 'Who, me?', l[0] + 0.6, l[1] - R1 * 0.6); } if (silly && i === talk) { var u = home(d.who[i]); s += bubble(u[0] + 6, y - fh / 2 - 1, 20, 'Just me?', u[0], u[1] - 1.500); }
           });
           V.set(s);
           gold.forEach(function (sp, j) { var p = home(j), small = d.who.indexOf(j) >= 0 && (A.on || d.b[d.who.indexOf(j)]), z = small ? 9.700 : 11; if (sp.small !== small) { sp.small = small; sp.set({ html: '<svg viewBox="-4 -4 8 8" style="width:100%;height:100%;overflow:visible"><g class="' + (small ? 'k-shake' : 'k-bob') + '"' + (small ? ' style="animation-iteration-count:infinite;animation-duration:.8s"' : '') + '>' + partner(small ? R1 * 0.82 : 3.200) + '</g></svg>', w: z, h: z }); } if (sp.x !== p[0] || sp.y !== p[1]) { sp.moveTo(p[0], p[1]); sp.setHome(p[0], p[1]); } });

@@ -27,4 +27,5 @@
 - **tugwar** (great, the best new world on my row: the = sign is a flag on a rope, and a butterfly naps on it when both sides are the same): how-to lines in one sentence, and the "free bed!" sign no longer covers the next = sign.
   Still weak: on a small phone the number on a dog of 2 or 3 in Rows of Dogs is tiny; the bracket "4 rows of 3" does the work.
 
-**Where I am now:** my row is done. I am in **butterflygarden** this minute (Quill, it was fourth on your list, so please skip it; wormchoir, clayfilm and boxspy stay yours).
+- **butterflygarden** (great, the wing that copies you is the best way to show a double I have seen): when the music plays and numbers are not right yet, every row used to call out at once and the bubbles hid the dancers.
+  Now only the row Mo talks about speaks up, from the edge of its floor. How-to lines say the whole trick ("Paint one wing, and the other wing copies you!"). Still weak: the pairs inside the tens are tiny on a phone.
