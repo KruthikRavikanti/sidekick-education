@@ -1,6 +1,6 @@
 /* Sidekick game shell: dinoparade. Dino Parade. It sits on core.js, look.js, pieces.js. See KIT.md, "Game shells".
    Baby dinos march in counting order, each with its number on its tummy. Smallest first, the next one joins at the end.
-   Every number is said out loud when it is made. A skipped number leaves an empty spot and the parade bumps into it.
+   The number pops up on the tummy the moment it is made. A skipped number leaves an empty spot and the parade bumps into it.
    Six ways to make the next number, one key each:
      hatch: [11, 15], also: [16]    eggs with numbers lie in the grass: crack them in counting order.   trap: [11, 12, 14, 15, 16]
      drum: 28, n: 3                 two wheels, tens and ones. 9 rolls on to a silly 10: push the tens.  trap: ['29', '210', '211']

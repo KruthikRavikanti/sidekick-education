@@ -1,5 +1,5 @@
 /* Sidekick game shell: duckhats. Duck Pond Hats. It sits on core.js, look.js, pieces.js. See KIT.md, "Game shells".
-   Ducks on a pond want hats. Every hat has its number on it and says it out loud when it lands.
+   Ducks on a pond want hats. Every hat has its number on it.
      hat: 8, shape: 'row', hide: true, trap: 9      tap every duck once. Twice is two hats and a giggle, a missed duck sulks. trap: 9 or 7 hats
      bake: 7, shape: 'crowd', trap: 1               hat them all, then send the hat that tells how many to the frog baker.     trap: the hat he sees
      wind: 6, from: 'clump', to: 'wide', trap: 8    blow the ducks about. Their hats fly off. How many new hats?               trap: another number

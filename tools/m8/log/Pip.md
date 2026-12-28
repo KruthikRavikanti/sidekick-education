@@ -3,7 +3,6 @@
 ## Dino Parade (dinoparade.js), 6 games
 - One to Twenty (K.CC.A.1-1), A New Ten (K.CC.A.1-2), Turtle Stones (K.CC.A.2-1), Paint the Tens (K.CC.A.2-2), Berry Baskets (1.NBT.A.1-1), Lava Wheels (2.NBT.A.2-1).
 - Six different hands: crack eggs, turn two wheels, drag turtles, swipe paint, berries into baskets and crates, drag hot balls over three wheels.
-- Numbers are spoken with the device's own voice. Tested only for errors, not by ear. "20, 10" for the twenty-ten dino depends on the voice.
 - Weak: Berry Baskets has four keys and three piles, the busiest screen of the six. In Turtle Stones a first grader who drags on a small phone may cover the number with the thumb.
 - KIT note: an svg group with a transform attribute and a k-bob, k-shake or k-pop class jumps, because the animation replaces the transform. Put the class on an inner group. P.at(..., 'class="k-bob"') and P.cloud / P.fish / P.balloon with a class have the same trap.
 
@@ -39,7 +38,7 @@
 - What Is a Triangle? (1.G.A.1-1), Squares, Too! (3.G.A.1-1).
 - plan line: Pip | teachbobo | Teach Bobo | A baby monster learns only from the shapes the child feeds him. His thought bubble shows what he believes; a shape that is different pops an idea. Then he takes a test by himself and does exactly what he was taught. | 1.G.A.1-1 3.G.A.1-1
 - What he believes is worked out from what he ate, nothing is staged. Every test holds at least one shape that shows each possible slip (the shell checks that).
-- Weak: "Squares, Too!" says rhombus and quadrilateral, long words for a grade 3 reader; the bubble and the voice carry them. The words on the badges are small on a phone (3.4 units), the little pictures on them help.
+- Weak: "Squares, Too!" says rhombus and quadrilateral, long words for a grade 3 reader; the bubble carries them. The words on the badges are small on a phone (3.4 units), the little pictures on them help.
 - Weak: after a second miss the lesson starts before Bobo has finished his test.
 - Tap Bobo for a giggle; every fifth time he hiccups.
 
@@ -47,4 +46,5 @@
 - All five worlds have a `how` for every kind of round and a small reason in the question (the band is here, low bridge ahead, frog bakes for the ducks).
 - Note for the lead: a check.py that is still running while save.sh pulls a new kit.js and look.js mixes old and new code. It once showed a false FIX
   for Hop Back (the opening example started under the robot). Fresh runs are clean. Start checks after a save, not across one.
-- Not tried with real children, and the spoken lines were not heard by anyone, only checked for errors.
+- No voice any more: the numbers are on the dinos, hats, cards and arcs, so nothing is lost. The skills that say "say the numbers" now lean on the child saying them.
+- Not tried with real children. Sounds were not heard by anyone, only checked for errors.
