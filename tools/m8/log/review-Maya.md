@@ -9,3 +9,6 @@
 - **campsticks** (great, the most beautiful place on my row): the "how many" lines fit in two lines and start with the name of the shape; when every corner is lit but the tray is still empty, the raccoon says
   "Every light needs a marshmallow. Tap +!" (I got stuck there, a 5 year old would too); the chain only bends when one of its two ends is held, and both ends work now. Still weak: the two bend keys are pictures
   without a word.
+- **ferrydock** (great, five really different ways to divide): the ask in Load Every Ferry is a story now ("Share 484 cars onto 4 ferries") and the sum stands on the green sign; in The Spyglass the boat no
+  longer hides the number of cars and the HONK has its own place; in Build the Deck the pull grip sits low, so it does not cover the 207; two asks shortened to two lines. Still weak: in the first round of
+  Load Every Ferry nothing needs unloading, so the "100 → 10 tens" keys wait there without a job.
