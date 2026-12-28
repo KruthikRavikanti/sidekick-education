@@ -8,3 +8,8 @@
 - **timewarp** (great, the clearest negative times a negative I know): in How Far Apart the fog showed the drone at 6 on the LEFT of the one at −5. Now left is always the smaller number. The strip said "13 frames" over a line
   in meters, now it says meters. Every question fits on two lines and its sum stays together on one line, and the reel questions end in "= ?". Still weak: the plus and minus keys do much of the work; dragging is nicer.
 - **For the lead**: check.py sometimes says "AudioContext was not allowed to start" when two checks run at the same time. A second run is clean. It is the shared sound code, not a game.
+- **snakesalon** (great, the mouse and the bananas are the best jokes of my row): the rulers had no 0, though every hint says "tail at 0"; now they do. "Shortest" and "longest" stood behind the hair, now they are signs on the
+  couches. The crown box is wide enough for its words. Every question has a small reason (6-inch pajamas, photo day, a crown for the longer one) and says which snake: "How much longer is the blue one?"
+  Still weak: in Hair Order the number can be counted straight off the tape, so the unit is the only real thinking.
+- **pricecut** (great, Deesha's favorite and mine): the skill also says tip and interest, and there was only tax. Now the crew orders pizza with a 15% tip, and the bank pays 5% interest. On the stock wall the sneaker that lands on a
+  win was half hidden under the question. Still weak: nothing big.

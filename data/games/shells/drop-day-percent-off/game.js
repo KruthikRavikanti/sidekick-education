@@ -10,9 +10,9 @@ Sidekick.game(Sidekick.shell({
   tag: "percent_as_dollars",
   rounds: [
     { price: 80, off: 20, trap: 60 },
-    { price: 60, off: 30, trap: 30 },
+    { price: 40, add: 15, trap: 55, item: "🍕", ask: "Pizza for the crew is $40. Add a 15% tip. What do you pay?" },
     { price: 50, add: 10, trap: 60 },
     { price: 120, off: 25, trap: 95 },
-    { alt: [{ price: 40, off: 15, trap: 25 }, { price: 80, off: 35, trap: 45 }, { price: 60, add: 15, trap: 75 }] }
+    { alt: [{ price: 40, off: 15, trap: 25 }, { price: 60, off: 35, trap: 25 }, { price: 80, add: 5, trap: 85, item: "🏦", ask: "The shop puts $80 in the bank. It earns 5% interest. How much now?" }] }
   ],
 }));

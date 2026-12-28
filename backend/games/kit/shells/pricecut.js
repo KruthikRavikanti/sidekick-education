@@ -4,11 +4,12 @@
      price: 80, off: 25          25% off $80. The bar is cut at $60.                        trap: 55 (80 - 25)
      price: 40, add: 20          20% more. The bar grows to $48.                            trap: 60 (40 + 20)
      price: 60, part: 30         how much is 30% of $60? The bar is marked at $18.          trap: 30
+     item: '🍕'                  this picture in place of the sneaker, for a tip or for interest (write your own `ask`)
    Three more jobs, each with its own hands:
      wall: 50, of: 30            the stock wall: spray 30% of the 50 boxes. Ten rows, so a row is 10%.   trap: 30
      deal: 50, then: [-20, -10]  two deals in a row. The second one starts from the NEW price.            trap: 35 (30% off at once)
      was: 40, now: 50            resale day: hook the percent tape on a price and read the change on it.  trap: 20 (measured on the new price)
-   Round keys: price (10 to 400), one of off, add, part; step (dollars a key press moves, default 1), trap; teach, ask, why, win, say, hint, tag.
+   Round keys: price (10 to 400), one of off, add, part; step (dollars a key press moves, default 1), trap, item; teach, ask, why, win, say, hint, tag.
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), kicks (six emoji), rounds (3 to 6). */
 (function () {
   'use strict';
@@ -45,7 +46,7 @@
               s += D.rect(x + 0.25, y + 0.3, bw - 0.5, bh - 0.6, on ? g.url : '#4a4170', 0.6) + D.rect(x + 0.1, y + 0.3, bw - 0.2, 1.3, on ? c[1] : '#6a5f97', 0.4) + (on && bw > 5 ? D.rect(x + bw / 2 - 1, y + 2.5, 2, 1, '#ffffff', 0.3, 'opacity=".85"') : ''); }
             for (row = 1; row <= 10; row++) if (show || row === 10 || row === 5) s += K.txt(x0 - 2, by - row * bh + 3.8, row * 10 + '%', 3.2, row * 10 === pr ? '#ffffff' : T.soft, 'end');
             s += D.rect(x0 - 1.4, by + 0.4, W + 2.8, 1.5, '#8f7bff', 0.7) + D.rect(24, 88.4, 52, 10, 'rgba(255,255,255,.1)', 2) + K.txt(50, 95.4, show ? d.n + ' boxes = ' + pr + '%' : d.n + (d.n === 1 ? ' box' : ' boxes'), 5.2, T.ink);
-            if (done) s += '<g class="k-pop">' + kick(50, by - 10 * bh, 0.62, c) + '</g>';
+            if (done) s += '<g class="k-pop">' + kick(85, 92, 0.52, c) + '</g>';
             V.set(s);
           },
           point: function () { if (d.n === r.ans) return null; if (d.n > r.ans) return [d.n - r.ans >= r.cols ? 16 : 40, 114]; return [r.ans - d.n >= r.cols ? 88 : 64, 114]; },
@@ -130,7 +131,7 @@
         if (!kind || !(o.price >= 10 && o.price <= 400) || !(pc > 0 && pc < 100)) fail('pricecut', name + ' needs `price` (10 to 400) and one of `off`, `add`, `part` (1 to 99)');
         var ans = K.nice(kind === 'off' ? o.price * (100 - pc) / 100 : kind === 'add' ? o.price * (100 + pc) / 100 : o.price * pc / 100), top = kind === 'add' ? o.price * 2 : o.price, ok = function (v) { return typeof v === 'number' && v >= 0 && v <= top && Math.abs(v / step - Math.round(v / step)) < 1e-6; };
         if (!ok(ans) || !ok(o.trap) || o.trap === ans) fail('pricecut', name + ': the answer ' + ans + ' and `trap` must be steps of ' + step + ' from 0 to ' + top);
-        return { kind: kind, price: o.price, pc: pc, ans: ans, trap: o.trap, step: step, top: top, big: step * (o.price / step >= 100 ? 20 : 10) };
+        return { kind: kind, item: o.item || '', price: o.price, pc: pc, ans: ans, trap: o.trap, step: step, top: top, big: step * (o.price / step >= 100 ? 20 : 10) };
       },
       data: function (G) { if (G.r.job) return G.r.job.data(G.r); return { n: G.r.kind === 'part' ? 0 : G.r.price }; },
       say: function (G) { return G.r.job ? G.r.job.say : G.r.kind === 'add' ? 'Drag the blade out to the full price. The whole bar is 100%.' : 'Drag the blade along the price bar. The whole bar is 100%.'; },
@@ -161,7 +162,7 @@
             var c = INKS[X.memo.kind], s = '', i, w = r.price * u, nx = x0 + d.n * u, done = X.won(), show = X.teach >= 2 || X.help || done, g = P.grad([P.light(c[0], 0.15), P.dark(c[0], 0.18)]);
             if (!X.started()) { s += P.glow(50, 52, 40, c[0], 0.5) + kick(50, 70, 1.5 + laces * 0.05, c, X.step() === 1 ? 'class="k-bob"' : ''); }
             else {
-              s += g.def + P.glow(50, 44, 26, c[0], 0.4) + kick(50, 55, 0.98, c);
+              s += g.def + P.glow(50, 44, 26, c[0], 0.4) + (r.item ? D.pic(r.item, 50, 42.5, 24, done ? 'class="k-pop"' : '') : kick(50, 55, 0.98, c));
               // the bar: all of it is 100%
               s += D.rect(x0, by, w, 11, 'rgba(255,255,255,.1)', 1.6, 'stroke="' + T.line + '" stroke-width=".4"');
               if (r.kind === 'add' && d.n > r.price) s += D.rect(x0, by, w, 11, g.url, 1.6) + D.rect(x0 + w + 0.4, by, nx - x0 - w - 0.4, 11, T.acc2, 1.2); else s += D.rect(x0, by, Math.max(0, nx - x0), 11, g.url, 1.6);
