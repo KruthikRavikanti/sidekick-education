@@ -113,6 +113,7 @@
       // which faces land on the same side
       var twice = function () { var f3 = fold(r, all(r, d), 1), c = f3.map(function (f) { if (!f) return null; var m = [0, 0, 0]; f.forEach(function (p) { m[0] += p[0]; m[1] += p[1]; m[2] += p[2]; }); return m.map(function (v) { return v / f.length; }); }), o = []; c.forEach(function (a, i) { c.forEach(function (b, j) { if (i < j && a && b && Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) < 0.2) o.push(i, j); }); }); return o; };
       return {
+        nudge: function (dx) { yaw -= dx * 2.4; X.draw(); }, round: true,
         idle: function () { zone.el.style.pointerEvents = 'none'; }, begin: function () { zone.el.style.pointerEvents = ''; },
         draw: function () {
           var s = '', faces = all(r, d), flat = k < 0.01, won = X.won(), f3 = fold(r, faces, k), i;
@@ -126,8 +127,8 @@
           else { s += paint(C2, list.slice(0, 1)) + (k < 0.98 ? D.pic(X.pick(), item[0], item[1] - 3 * k, Math.min(9, r.u * 0.8)) : '') + paint(C2, list.slice(1).map(function (f) { f.up = 0; return f; })); }
           if (flat && X.started()) { s += D.pic(X.pick(), item[0], item[1] - 1.2, Math.min(8.4, r.u * 0.66)); if (X.teach >= 1 || X.help) s += K.txt(sx(root[0]), sy(root[1]) + Math.min(9, r.u * 0.42), 'floor', 3, '#7a4a20'); r.loose.forEach(function (L, j) { if (!d.at[j]) s += D.rect(L.home[0] - face(j).w / 2 - 1.6, L.home[1] - face(j).h / 2 - 1.6, face(j).w + 3.2, face(j).h + 3.2, 'none', 2, 'stroke="rgba(255,255,255,.55)" stroke-width=".4" stroke-dasharray="1.400 1.200"'); }); }
           // the count of faces, and the fold slider
-          if (X.started()) { if (k > 0.3 && !won) s += K.txt(94, 95.2, '↻ drag to spin it', 3.3, '#d7f2ec', 'end'); s += D.rect(4, 90.6, 27, 6.6, 'rgba(8,48,42,.75)', 1.8) + K.txt(17.5, 95.2, faces.length + ' faces on', 3.6, '#ffffff'); }
-          if (X.started()) { var end = full || X.help ? 1 : 0.5; s += D.rect(10, 100.4, 80, 12.2, PAPER, 6, 'stroke="#c99a63" stroke-width=".5"') + D.line(18, 106.5, 82, 106.5, '#e3cfae', 2) + D.line(18, 106.5, 18 + 64 * k, 106.5, RED, 2) + (end < 1 ? D.line(50, 104, 50, 109, '#b98d58', 0.7) : '') + K.txt(33 + (k > 0.15 && k < 0.5 ? 30 : 0), 103.9, k < 0.5 || end < 1 ? (end < 1 ? 'fold half way to peek' : 'slide to fold') : '', 3.1, '#8a6233', 'start'); }
+          if (X.started()) { if (k > 0.3) s += K.txt(94, 95.2, '↻ drag to spin it', 3.3, '#d7f2ec', 'end'); s += D.rect(4, 90.6, 27, 6.6, 'rgba(8,48,42,.75)', 1.8) + K.txt(17.5, 95.2, faces.length + ' faces on', 3.6, '#ffffff'); }
+          if (X.started() && !won) { var end = full || X.help ? 1 : 0.5; s += D.rect(10, 100.4, 80, 12.2, PAPER, 6, 'stroke="#c99a63" stroke-width=".5"') + D.line(18, 106.5, 82, 106.5, '#e3cfae', 2) + D.line(18, 106.5, 18 + 64 * k, 106.5, RED, 2) + (end < 1 ? D.line(50, 104, 50, 109, '#b98d58', 0.7) : '') + K.txt(33 + (k > 0.15 && k < 0.5 ? 30 : 0), 103.9, k < 0.5 || end < 1 ? (end < 1 ? 'fold half way to peek' : 'slide to fold') : '', 3.1, '#8a6233', 'start'); }
           V.set(s);
         },
         point: function () { if (!(X.teach >= 2 || X.help || (X.teach >= 1 && !d.moved)) || k > 0) return null; for (var i = 0; i < r.solve.length; i++) { var m = r.solve[i], f = d.at[m[0]]; if (closed(r, all(r, d))) return null; if (!f || near(mid(f), m[1], m[2]) > 0.12) return [pcs[m[0]].x, pcs[m[0]].y]; } return null; },
@@ -160,6 +161,7 @@
       var o3 = [[0, 0, 0], [b[0], 0, 0], [0, 0, 0]], v3 = [[1, 0, 0], [0, 1, 0], [0, 0, 1]], tip = function (i) { var q = d.n[i] * s(), p = o3[i], v = v3[i]; return C([p[0] + v[0] * q, p[1] + v[1] * q, p[2] + v[2] * q]); };
       K.touch(st, { x: 4, y: 41, w: 92, h: 51, z: 8, on: function () { return X.started() && !X.won() && !X.busy; }, start: function (p) { var bd = 1e9; [0, 1, 2].forEach(function (i) { var q = tip(i), z = Math.hypot(q[0] - p[0], q[1] - p[1]); if (z < bd) { bd = z; ax = i; } }); if (bd > 11) { ax = 3; yaw0 = yaw + p[0] * 0.9; } }, value: function () { return ax === 3 ? NaN : ax * 100 + d.n[ax]; }, want: function (x, y) { if (ax === 3) { yaw = Math.max(-62, Math.min(-10, yaw0 - x * 0.9)); C = turnTo(yaw); X.draw(); return null; } var a = C(o3[ax]), e = C([o3[ax][0] + v3[ax][0], o3[ax][1] + v3[ax][1], o3[ax][2] + v3[ax][2]]), dx = e[0] - a[0], dy = e[1] - a[1], q = ((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy); return ax * 100 + Math.max(0, Math.min(cap(ax), Math.round(q / s()))); }, set: function (v) { var n = v % 100; if (!n) d.n = [0, 0, 0]; else { d.n = d.n.map(function (q) { return q || 1; }); d.n[ax] = n; } d.moved = true; lid = 0; sound('tick'); X.say(X.askFor()); X.draw(); st.changed(); } });
       return {
+        nudge: function (dx, to) { yaw = to == null ? Math.max(-70, Math.min(-6, yaw - dx * 0.9)) : to; C = turnTo(yaw); X.draw(); return yaw; },
         draw: function () {
           var o = '', i, x, y, z, e = s(), n = d.n, c = SKINS[d.si % SKINS.length === 0 ? 2 : d.si === 1 ? 0 : 3], won = X.won(), show = X.teach >= 2 || X.help || won, k = corners(b[0], b[1], b[2]);
           o += K.txt(9, 33.6, 'cube size', 3.8, '#ffffff', 'start'); r.sizes.forEach(function (v, j) { var on = j === d.si, w = Math.max(2.6, 7 * v), cx = 47 + j * 17; o += D.rect(cx - 7.6, 26.8, 15.2, 10.6, on ? PAPER : 'rgba(255,255,255,.14)', 2, 'stroke="' + (on ? RED : 'rgba(255,255,255,.5)') + '" stroke-width=".6"') + P.cube(cx - 3.8 - w / 2, 32.6 - w / 2 + 0.6, w, SKINS[j === 0 ? 2 : j === 1 ? 0 : 3]) + K.txt(cx + 4, 33.8, num(v), 4.6, on ? '#14181f' : '#ffffff'); });
@@ -206,6 +208,7 @@
       K.touch(st, { x: 32, y: 42, w: 64, h: 52, z: 7, relative: true, on: function () { return X.started() && !X.won(); }, start: function (p) { yaw0 = yaw + p[0] * 0.9; }, value: function () { return NaN; }, want: function (px) { yaw = Math.max(-62, Math.min(-10, yaw0 - px * 0.9)); C = turnTo(yaw); X.draw(); return null; } });
       var pump = function (end) { tween(X, 1200, function (q) { lv = q * d.n / (b[0] * b[1]); X.draw(); }, end); };
       return {
+        nudge: function (dx, to) { yaw = to == null ? Math.max(-70, Math.min(-6, yaw - dx * 0.9)) : to; C = turnTo(yaw); X.draw(); return yaw; },
         draw: function () {
           var o = '', i, j, h = Math.min(b[2], lv), won = X.won(), show = X.teach >= 2 || X.help || won, over = Math.max(0, lv - b[2]), g = P.grad(['#ffd9ec', '#ff9ccb', '#f06aa8'], 'flat'), run = lv > 0;
           // the pump: a tall tube marked in cubic units
@@ -255,6 +258,7 @@
       X.key('turn', '↻ Turn', 18, 29, true, 'Turn the shape onto another face', function () { d.f = 1 - d.f; d.n = 0; d.moved = true; heat = 0; sound('toot'); var a = turn, b = d.f; tween(X, 420, function (q) { turn = a + (b - a) * ease(q); X.draw(); }, function () { fx.boom(st, 'dust', 50, 84, { n: 10 }); }); }, 4.4, 107); X.key('less', '− layer', 50, 28, false, 'One layer less', function () { if (!d.n) { sound('no'); return; } d.n -= 1; heat = 0; sound('tick'); }, 4.2, 107); X.key('more', '+ layer', 82, 28, false, 'One layer more', function () { if (d.n >= most) { sound('no'); return; } d.n += 1; d.moved = true; heat = 0; sound('pop'); var q = zTop(d.n); fx.boom(st, 'ember', q[0] + 8, q[1], { n: 5, colors: ['#ffd166', '#ff8a4c'] }); }, 4.2, 107);
       K.touch(st, { x: 8, y: 34, w: 84, h: 58, z: 8, dir: 'v', on: function () { return X.started() && !X.won() && !X.busy; }, at: function () { var c = lay(), pts = (d.f ? foot : [[r.x0, 0], [r.x0 + r.side, 0]]).map(function (p) { return c([p[0], p[1], d.n]); }).sort(function (a, b) { return a[0] - b[0]; }); return [Math.max(8, pts[0][0] - 6), pts[0][1]]; }, value: function () { return d.n; }, relative: true, start: function (p) { this.y0 = p[1]; this.x0 = p[0]; this.a0 = yaw; this.n0 = d.n; this.how = ''; }, want: function (x, y) { var a = zTop(0), b = zTop(1), dx = Math.abs(x - this.x0), dy = Math.abs(y - this.y0); if (!this.how) { if (Math.max(dx, dy) < 2) return null; this.how = dx > dy ? 'spin' : 'layers'; } if (this.how === 'spin') { see(Math.max(-72, Math.min(-12, this.a0 - (x - this.x0) * 0.9))); X.draw(); return null; } return Math.max(0, Math.min(most, this.n0 + Math.round((this.y0 - y) / Math.max(2.4, a[1] - b[1])))); }, set: function (v) { d.n = v; d.moved = true; heat = 0; sound('tick'); X.say(X.askFor()); X.draw(); st.changed(); } });
       return {
+        nudge: function (dx, to) { see(to == null ? Math.max(-76, Math.min(-8, yaw - dx * 0.9)) : to); X.draw(); return yaw; },
         draw: function () {
           if (turn !== d.f && (fx.calm || d.n)) turn = d.f; var o = '', i, c = lay(), won = X.won(), show = X.teach >= 2 || X.help || won, n = d.n, L = d.f && r.vol && !won ? H : r.L, still = turn === d.f;
           // the printer: a bed, two posts and a nozzle that rides on top of the last layer
@@ -309,7 +313,15 @@
           var F = f3.map(function (f) { var q = P2(C2, f), up = area(q.map(function (p) { return [p[0], -p[1]]; })) > 0; return { p: f, c: up ? '#f0c793' : RED, more: 'stroke="' + (up ? '#9a6231' : '#8f2a14') + '" stroke-width=".55"' }; });
           V.set(paint(C2, F.slice(0, 1)) + (X.step() && k < 0.97 ? D.pic(X.pick(), at[0], at[1] - 4 * k, 11, 'class="k-bob"') : '') + paint(C2, F.slice(1)) + (X.step() ? '' : K.txt(50, 95, 'one flat box, no cargo yet', 3.8, '#ffffff')));
         };
-        H.win = function () { win(); if (X.index === X.total - 1) fx.finale(X, SKINS); };
+        H.win = function () { ['along', 'back', 'up', 'empty', 'less1', 'less', 'more', 'more1', 'turn'].forEach(function (id) { if (st.sprites[id]) st.sprites[id].hide(); }); win(); if (X.index === X.total - 1) fx.finale(X, SKINS); };
+        // a finished parcel is a toy: fling it and it spins, or it leans and springs back. A knock on it gets an answer from inside
+        var was = null, vel = 0, far = 0, home = -32, knocks = 0, px = function (e) { var b = st.el.getBoundingClientRect(), u = b.width / 100; return [(e.clientX - b.left) / u, (e.clientY - b.top) / u]; };
+        st.el.addEventListener('pointerdown', function (e) { var q = px(e); if (X.demo || !X.won() || !H.nudge || q[1] < 34 || q[1] > 94) return; was = q[0]; vel = 0; far = 0; e.preventDefault(); });
+        st.el.addEventListener('pointermove', function (e) { if (was == null) return; var q = px(e), dx = q[0] - was; was = q[0]; far += Math.abs(dx); vel = dx; if (far > 1) H.nudge(dx); });
+        ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (t) { st.el.addEventListener(t, function () {
+          if (was == null) return; was = null; if (far < 2) { knocks += 1; sound(knocks % 2 ? 'chop' : 'toot'); fx.punch(st, 50, 64, 1.05); fx.boom(st, 'dust', 50, 82, { n: 10 }); X.say((spec.bench === 'print' ? ['Solid all the way through. Nice.', 'Still warm from the printer.', 'The boss already wants two more.'] : ['Knock knock. Something inside knocked back.', 'It rattles. That is normal. Mostly.', 'This side up. Probably.', 'The boss says: stop shaking the merchandise.', 'It hums a little. Nobody packed a humming thing.'])[(knocks - 1) % (spec.bench === 'print' ? 3 : 5)]); return; }
+          sound('air'); var n = 0, sp = 0, y = H.round ? 0 : H.nudge(0); if (fx.calm) return; (function go() { if (was != null || !st.el.isConnected) return; if (H.round) { vel *= 0.955; if (Math.abs(vel) < 0.06) return; H.nudge(vel); } else { sp = (sp + (home - y) * 0.16) * 0.84; y += sp; H.nudge(0, y); if (Math.abs(sp) < 0.05 && Math.abs(home - y) < 0.2) return; } if (n++ < 140) X.sk.after(26, go); })();
+        }); });
         return H;
       }
     });

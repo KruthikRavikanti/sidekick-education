@@ -11,3 +11,6 @@
   ends looked just like a line; they are three dots now, and an arrow only shows on an end that truly runs on. The keys step aside after a win. The little sign ("one end") no longer hides under "2 in a row!".
   Dot now says why she wants a frame. New: Dot is ticklish, mushrooms squeak, the flower lets go of petals, a finished web is a trampoline.
   Still weak: Pull a Corner has one right answer in most rounds; a child who likes to explore may miss that "just 1 pair" has many.
+- **boxstudio** (great): real geometry that folds, packs and prints; the open strip with its size written on it is the best miss in the row. Fixed: "2½ × 4 × ½" was torn over two lines in Foam Fill; keys and the fold slider step
+  aside after a win, so the parcel has the stage. New: a finished parcel is a toy. Fling a folded box and it keeps spinning, lean on a packed one and it springs back, knock on it and something knocks back.
+  Still weak: in Half-Size Cubes the hot spots for "along, back, up" are close together on small boxes; the keys below are the safe way.
