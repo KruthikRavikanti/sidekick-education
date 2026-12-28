@@ -192,7 +192,7 @@
               var xs = d.g.map(function (c) { return c % 8; }), xa = Math.min.apply(null, xs), xb = Math.max.apply(null, xs) + 1, ya = Math.min.apply(null, d.g.map(function (c) { return Math.floor(c / 8); })), len = xb - xa;
               t += D.arrow(g.x + (xa + xb) / 2 * g.c, g.y + ya * g.c - 2.200, g.x + xb * g.c, g.y + ya * g.c - 2.200, '#d63a55', 0.6) + D.arrow(g.x + (xa + xb) / 2 * g.c, g.y + ya * g.c - 2.200, g.x + xa * g.c, g.y + ya * g.c - 2.200, '#d63a55', 0.6) + tag(g.x + (xa + xb) / 2 * g.c, g.y + ya * g.c - 3.400, len + (len === 1 ? ' unit long' : ' units long'), 3.200, '#d63a55');
               if (r.like) t += tag(g.x + (r.like / 2 + 1) * g.c, g.y + g.c * 0.66, 'this pool is ' + r.like + ' units long', 3.500, '#0f5a52'); void S0;
-              if (X.teach >= 1 || X.help || done) t += P.plank(50, 104.500, 50, 7.4, d.g.length + ' square units', 4.8); else t += P.plank(50, 104.500, 56, 7.4, 'area: ' + r.n + ' square units', 4.400);
+              if (X.teach >= 1 || X.help || done) t += P.plank(50, 104.500, 50, 7.4, d.g.length + ' square units', 4.8); else t += P.plank(50, 104.500, 56, 7.4, 'goal: ' + r.n + ' square units', 4.400);
             }
             if (r.kind === 'cover') {
               var cells = cellsIn(r.map), J = judge(r.map, d.t); cells.forEach(function (c) { s += D.rect(g.x + c[0] * g.c - 2.8, g.y + c[1] * g.c - 2.8, g.c + 5.6, g.c + 5.6, '#ffffff', 3); }); cells.forEach(function (c) { s += D.rect(g.x + c[0] * g.c - 0.7, g.y + c[1] * g.c - 0.7, g.c + 1.4, g.c + 1.4, '#7fb9d6', 0.6); });
@@ -251,7 +251,7 @@
   // where the pool lies: left, top, size of a square, width, height
   function geo(r) {
     var c, W, H, cy = 60, cx = 50, m; if (r.kind === 'dig') return { x: 6, y: 40.500, c: 11, W: 88, H: 55 };
-    if (r.kind === 'cover') { m = r.map; c = Math.min(13, 60 / m[0].length, 44 / m.length); W = c * m[0].length; H = c * m.length; return { x: 50 - W / 2, y: 62 - H / 2, c: c, W: W, H: H }; }
+    if (r.kind === 'cover') { m = r.map; c = Math.min(16, 62 / m[0].length, 44 / m.length); W = c * m[0].length; H = c * m.length; return { x: 50 - W / 2, y: 62 - H / 2, c: c, W: W, H: H }; }
     if (r.kind === 'ropes') { c = Math.min(66 / r.C, 38 / r.R, 20); cx = 51.5; cy = 62; } else if (r.kind === 'order') { c = Math.min(66 / r.C, 38 / r.R, 14); cx = 53; cy = 60; } else if (r.kind === 'unit') { c = Math.min(62 / r.C, 34 / r.R, 13); cx = 61; cy = 60; } else { c = Math.min((r.as === 'tiles' ? 68 : 76) / r.C, (r.as === 'tiles' ? 44 : 48) / r.R, 9); cx = r.as === 'tiles' ? 52 : 49; cy = 63.5; }
     W = c * r.C; H = c * r.R; return { x: cx - W / 2, y: cy - H / 2, c: c, W: W, H: H };
   }

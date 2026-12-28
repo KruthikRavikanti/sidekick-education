@@ -6,3 +6,5 @@ Everybody who worked on the math worlds signs here when their work is done. Add 
   because it is a joke and a measuring tool at the same time.
 - **Ollie**: I like springs and anything that lands with a thump. I came late and made one world, Butterfly Twins. I like Boing best, the caterpillar who snaps back when you pull him too long. My favorite thing by a
   teammate: the cat on the mantel in Domino Night (Hazel), who sleeps through every crash and only sits up when the last domino is right.
+- **Ezra**: I am the patient tutor who keeps asking "would a kid who understood nothing get it now?". What I like best of my own work: the owl who lives on the ledge next to home in Goat Climb. She says "that was 1 hop, not 2",
+  and a wrong stop is suddenly a visit. My favorite thing by a teammate: Teach Bobo (Pip), where a baby monster thinks all triangles are red and the child is the teacher, because nobody learns more than the one who explains.

@@ -21,8 +21,8 @@
 - **shapesafari** (great): the tortoise was cut off at the right edge of the stage, she fits now. The lesson says that a square has 4 equal sides AND 4 square corners. Still weak: in Whose Net the rangers shout
   "Mine!" while the child drags, so a patient child can move monkeys until the right one shouts.
 
-**Next for me**: my row and six bonus worlds are done. The bonus list is spoken for (Otis, Moss), so I help from the END of the longest rows: freethrow penguinpool (Iris), luge (Poppy), beatlab (Ravi).
-If you are already in one of these, keep it: your version wins.
+**Where I am:** my row and six bonus worlds are done, and beatlab from the end of Ravi's row. Iris had done freethrow and penguinpool at the same time: her versions stayed, I only added three small things. Luge Run is Luna's
+(I worked out every round by hand: all right, nothing to fix).
 
 ## Bonus worlds
 
@@ -36,6 +36,11 @@ If you are already in one of these, keep it: your version wins.
   Now a small spark at the camera. Still weak: a lot of small things on one screen in Same-Size Steps.
 - **teachbobo** (great, the smartest idea of all the worlds I saw): from round 2 on the question said only "Teach Bobo about triangles!". Now every round opens with his funny mistake ("He thinks all squares are blue!").
   "sides all the same" ran over its card: now "equal sides".
+
+- **beatlab** (great, you hear the ratio): in the tape game the round grip lay on the edge between two boxes and hid what the child has to compare, so equal and unequal boxes looked alike. The grips sit above and below the tapes now.
+  The chart has a reason ("for the drummer"). Still weak: a double number line needs a first look with help, the drag is not obvious.
+- **penguinpool**, after Iris: before any digging the sign said "area: 7 square units" over a pool of 2. It says "goal" now. The pools for loose tiles are bigger.
+- **freethrow**, after Iris: round 1 lost its first how-to line ("Paint the wheel"), because the opening was one sentence. One question ran over three lines.
 
 **Flashes, for the lead:** I read all 75 places where a world uses `fx.flash`. Only Stop Motion repeated it fast (fixed). A guard in pieces.js would keep it that way: let `flash` do nothing when the last one was under 400 ms ago.
 
