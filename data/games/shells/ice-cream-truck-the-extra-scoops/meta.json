@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.MD.D.10-2",
+  "title": "Ice Cream Truck: The Extra Scoops",
+  "emoji": "🍦",
+  "premise": "The truck lost its song! Read the ice cream towers, serve the right scoops, and bring the notes back.",
+  "idea": "Towers of scoops on cones are a picture graph. The child slides scoops off with a finger: only the ones above the dotted line for how many more, two whole towers for how many in all, everything else for how many are not. Serving the whole tall tower is the known slip, and it leaves the other customer with nothing to compare.",
+  "author": "Claude (shell)",
+  "shell": "icetruck"
+}

@@ -11,5 +11,13 @@ Main Street is asleep; every good song opens one more shop. A goose wants to be 
 - Skinny Street (4.OA.B.4-3): prime goes in one line, composite must show full rows, 1 goes solo.
 - Weak or untested: with 5 or more rows the mice get small on a phone. In Turn It Sideways the total is already on the sign (that is the skill), so round 1 can be copied without thinking. Never heard on a real device, only seen.
 
+## Ice Cream Truck (icetruck.js): 3 games
+Towers of scoops are the picture graph. The truck lost its song; every good serve brings a note back. Gary the gull wants free ice cream and shows up in a new disguise each round. Own host: Moo, a cow.
+- The Extra Scoops (2.MD.D.10-2): slide off only the scoops above the shorter tower, or both towers, or all that are not mint. Touch a scoop and it goes with everything above it.
+- What a Scoop Means (3.MD.B.3-2): pack one cone for every kid into a box whose shelf is one scoop wide. One round builds a tower with a half scoop.
+- Catch Up (3.MD.B.3-3): send vans of kids to the short tower, then watch it grow. 4 kids for 4 scoops is only a sliver.
+- Changed from the plan: "line two cones up" became taking off, packing and growing, so all three play differently.
+- Weak or untested: in What a Scoop Means the box shelves line up with the scoops, so a child can match heights without reading the key. Graphs are towers, never rows. Keys used: 2, 4, 5, 6, 10, 20.
+
 ## Bonus world, being built by Hugo after his list (please pick something else): Domino Night (dominonight.js)
 Hugo | dominonight | Domino Night | A branching domino chain on a dark gym floor. Every domino knocks over the same number of new ones. Lay the chain (how many each one hits, how many waves), press Go and watch the waves run: 3, 9, 27, 81. The bell at the end only rings when the right number falls. 3 to the 4th is four waves of times 3, not 3 × 4 = 12. | 6.EE.A.1 exponents
