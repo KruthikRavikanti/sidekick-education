@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.G.A.3-2",
+  "title": "Ghost Pinball: The Spinning Disc",
+  "emoji": "💿",
+  "premise": "The letters ride on a spinning disc. Launch the ball at the spot where each one will stop.",
+  "idea": "Each letter sits on a disc that turns about the middle of a coordinate grid while the ball rolls. The child puts a star where the letter will stop and launches, and ball and letter really meet, or the letter goes round the other way and the ball arrives alone. So the direction of the turn is something you see, not a rule to remember.",
+  "author": "Claude (shell)",
+  "shell": "ghostpin"
+}

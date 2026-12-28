@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.G.A.3-1",
+  "title": "Ghost Pinball: Aim at the Mirror",
+  "emoji": "👻",
+  "premise": "A polite ghost is stuck in this pinball table. Bounce the ball off the mirror and light up his five letters.",
+  "idea": "A pinball table on a coordinate grid has a real mirror for a wall, and a bumper blocks the straight shot. The child puts a star on the letter's reflection in the glass and launches: the ball bounces and stops at the mirror image of the star, while a phantom ball runs on inside the mirror. If the wrong coordinate changes sign, the ball never meets the mirror and drops down the drain.",
+  "author": "Claude (shell)",
+  "shell": "ghostpin"
+}

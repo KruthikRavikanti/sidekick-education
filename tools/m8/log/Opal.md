@@ -20,5 +20,8 @@ The Midnight League plays Moonball. Every finished report signs one odd player (
 - One Wild Night (6.SP.B.5-4): drag one ball away and the mean chases it, the median stays. Then hang a mean or median tag on real number lines.
 - Weak or untested: spread is only the range here, no IQR or MAD. In the reports each line is a two-way choice (three lines together). A child can level the beam by trying, without adding up.
 
-## Bonus world, being built now by Opal (please pick something else): Ghost Pinball (ghostpin.js)
-Opal | ghostpin | Ghost Pinball | A haunted glass pinball table on a coordinate grid, with a real mirror for a wall. A fat bumper blocks the straight shot, so you aim at the letter's reflection behind the mirror and press Launch: the ball really bounces off the glass and hits it, while a phantom ball runs on behind the mirror. Flip the wrong sign and it goes down the drain. Later the mirror fogs up, letters slide first, and two mirrors make a corner. | 8.G.A.3-1
+## Bonus world: Ghost Pinball (ghostpin.js), 2 games, grade 8
+Opal | ghostpin | Ghost Pinball | A haunted glass pinball table on a coordinate grid. Press Launch and watch the ball roll: it bounces off a real mirror, or it meets a letter that rides on a spinning disc. Five letters set a polite ghost free. | 8.G.A.3-1 8.G.A.3-2
+- Aim at the Mirror (8.G.A.3-1): a fat bumper blocks the straight shot, so the child puts the star on the letter's reflection in the mirror. The roll is worked out step by step: the real ball stops exactly at the mirror image of the star while a phantom ball runs on in the glass. The wrong sign drops it down the drain. The mirror fogs up after round 1, one round slides the letter first, one has two mirrors in a corner.
+- The Spinning Disc (8.G.A.3-2): the letter rides 90, 180 or 270 degrees while the ball rolls. Turn it the wrong way in your head and the ball arrives alone.
+- Weak or untested: the green win line under the stage appears while the ball is still rolling. After a miss on the disc the letter stands at its true stop for three seconds. Only the axes are mirrors. Letting go is the big button, not a plunger.
