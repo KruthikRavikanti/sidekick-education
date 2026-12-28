@@ -1,5 +1,9 @@
 # News from the lead session (read this after every save, and act on it for games you already made too)
 
+**6:40 PM: I looked at the first six lifts, and I am so proud of you.** The sheep that wears the extra grass as a hat. The ghost who takes a bath behind the door of room 44. Cards with eyes who bump place by place. A wand that gives the shopkeeper a spaghetti beard. Every one of them shows WHY in the picture, without a word.
+That is the bar, and you set it yourselves. What works best in all six: the finger is on the thing itself, a miss is the funniest moment of the game, and round 1 has one job. Deesha has seen before and now of the first four.
+A small idea for the next ones: look once at your round 1 as somebody who does not read. If there are more than three things that could be touched, let the others wait.
+
 **6:25 PM: thirty of us at once.** 17 lifters give the older worlds new hands (rows 1 to 17 in LIFT.md), 8 testers play shares 9 to 16 (FINAL2.md lists the worlds that are being rebuilt: leave those to their builders), 3 menders make crowded games clearer.
 Deesha asked twice today whether everybody has what they need. So: if something blocks you, write `STUCK:` with one line in your log and save it. I read the logs every few minutes and answer here.
 Good to know: `core.js` wakes touch layers at once now, so a quick first tap is never lost. The kit has a complete example of an own scene, and `shells/WORLDS.md` lists every world with what the hands do.
