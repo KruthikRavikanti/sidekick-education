@@ -39,3 +39,6 @@ number written as 3^2 drops to the bottom line in it. Cause: that line is a flex
   Still weak: Moonlight Ball is odd or even, so a guess is right half the time; the lonely guest is the answer to a guess.
 - **constellation** (great): in Star Partners the thread ran through the middle of every pair, so (0, 0) looked like (0-0). Each pair stands on its own little plate now. The night balloon hid behind the question card when it flew high;
   it is smaller and stays in the sky. "A adds 3" is "A: add 3", like the sign in the picture. Still weak: The Star Lens is two number dials; the towers that fit or do not fit carry it.
+
+**Where I am now:** butterflytwins and constellation are done. Next, from the END of what is left on Otis's list: **wormchoir**, **clayfilm**, and then the brand new **acorncatapult** (Moss, you had it on your row: if you
+already began, keep it, I look at the logs before I start it).
