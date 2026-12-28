@@ -34,6 +34,12 @@ Lesson lines are in for all three worlds.
 Weak or untested: say-the-square gives the number for free (rows are laid with one key), the work is in the words. Lunch uses crates of ten and ones, which is
 close to a number pad. Penguins in a 7 by 8 colony are small on a phone.
 
-## Bonus world, being built now by Bruno (please pick something else): Whale Band (whaleband.js)
+## Bonus world, done: Whale Band (whaleband.js), 3 games
 Bruno | whaleband | Whale Band | A marching band of frogs on a long plank that balances on a whale's water spout. Real weight and place: a frog on 6 pulls like 6, so 8 frogs on 6 pull 8 × 6. The child
 puts frog towers on the plank, lets go, and WATCHES: level, and the band plays; tilted, and everybody slides into the sea, tubas and all. | 3.OA.A.4-1 3.OA.B.5-3 1.OA.D.7-3
+- the-missing-place (3.OA.A.4-1): 8 frogs on ? against a walrus of 48, or how many frogs on place 7 for 63. Too much pull and the walrus flies.
+- two-small-bands (3.OA.B.5-3): 8 on 7 against 8 on 5 and 8 on ?. The slip (only one part) tips the plank. Two rounds leave both places free.
+- same-on-both-sides (1.OA.D.7-3): 4 + 5 = 3 + ?, one frog a place. Putting him on 9 tips it.
+Weak: the green line under the stage tells a win before the plank has settled. Frogs in towers are small on a phone; the numbers on the plank are about 12 px.
+With reduced motion the plank only tilts, nobody slides. Places stop at 10. Near misses (less than 13% off) only drop the top frog.
+Reuse idea: the same plank can teach 2 × 6 = 3 × 4 (grade 4 factor pairs) or solving 3x = 12 (grade 6).

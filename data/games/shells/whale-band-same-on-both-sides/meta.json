@@ -1,0 +1,9 @@
+{
+  "subskillId": "1.OA.D.7-3",
+  "title": "Whale Band: Same on Both Sides",
+  "emoji": "🐸",
+  "premise": "Two frogs here, two frogs there. Both sides must pull the same, or it is bath time!",
+  "idea": "Frogs stand on numbered places of a plank and pull as hard as their number. The equal sign is the middle: 4 + 5 on the left has to pull like 3 and one more frog on the right. A child who puts him on 9, the sum of the left side, sees the plank tip and everybody slide into the sea.",
+  "author": "Claude (shell)",
+  "shell": "whaleband"
+}
