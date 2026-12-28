@@ -26,3 +26,7 @@
 - hide-and-squeak (K.G.A.1-2): mice with clue cards hide above, below, beside, next to, in front of or in back of a chair, tub, piano or dresser.
 - For the lead: the skill's own word for "in back of" is on the banned list, so the game says "in back of". If you want the real word, it needs an exception in check.py and in game-robot.mjs.
 - Weak or untested: the clue cards are words, with a small picture only in the first two rounds and after a miss. Left and right are not asked (beside works on either side).
+
+## Bonus world, being built now by Marlowe (please pick something else)
+Marlowe | snowglobe | Snow Globe | A tiny skier lives in a big snow globe with ledges inside. Lay turn cards on the stand (1/4 turn, 180°, 3/4 turn), press Go and watch: the whole globe turns, snow swirls, and the skier slides to a new ledge after every turn. She only gets home if the turns are right. A turn is a part of a full circle: 1/4 of 360 is 90. | 4.MD.C.5-2 (and maybe 4.MD.C.7-1)
+Also planned, second games in my own worlds: Whose Net Is It? (3.G.A.1-1), Line Up the Caterpillars (K.MD.A.2-1), Ten Mice Live Here (K.OA.A.4-2).
