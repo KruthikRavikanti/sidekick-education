@@ -20,3 +20,7 @@
   The words in the "too small, too big" box stay inside it. Still weak: Between the Posts is a slider with a guess; what saves it is the wall that rolls out.
 - **beanstalk** (great): somebody lives up there now. After every win a bigger thing falls out of the cloud (socks, a spoon, a toothbrush, a hat, the whole castle). Write What Grows has a reason (beans can read), and the win line of
   How Many Copies fits ropes and jumps too, not only tall beans. Still weak: Times as Tall is a slider plus a guess, but the bean that shoots through the cloud teaches well.
+- **growthcheck** (great, Kevin deserves his prize): the steel bar and the rope look like a bar and a rope on their keys, and the one you picked lights up. Start keys are green and each keys are red, like the two parts of the rule.
+  Every bend round has a small story (a rumor, a tap left on). Still weak: the words on the caption cards are small on a phone.
+
+**My row is done.** Next: worlds nobody has looked at yet.

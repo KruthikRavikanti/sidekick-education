@@ -10,9 +10,9 @@ Sidekick.game(Sidekick.shell({
   tag: "thinks_everything_is_linear",
   rounds: [
     { kind: "level", two: [1, 4], real: 9 },
-    { kind: "bend", from: 0, to: 12, look: "rumor" },
+    { kind: "bend", from: 0, to: 12, look: "rumor", order: "A rumor spreads in every frame. But never in a straight line." },
     { kind: "bend", from: 16, to: 0, how: "fast", look: "battery", order: "The battery runs down: slowly first, then faster and faster." },
-    { kind: "bend", from: 0, to: 16, how: "slow", look: "plant" },
-    { alt: [{ kind: "bend", from: 0, to: 16, how: "fast", look: "tank" }, { kind: "bend", from: 2, to: 14, how: "slow", look: "plant" }, { kind: "bend", from: 16, to: 0, how: "slow", look: "candle", order: "The candle melts fast at first, then slower and slower." }] }
+    { kind: "bend", from: 0, to: 16, how: "slow", look: "plant", order: "The plant shoots up fast, then slower and slower." },
+    { alt: [{ kind: "bend", from: 0, to: 16, how: "fast", look: "tank", order: "Somebody left the tap on: slowly first, then faster and faster." }, { kind: "bend", from: 2, to: 14, how: "slow", look: "plant", order: "The plant shoots up fast, then slower and slower." }, { kind: "bend", from: 16, to: 0, how: "slow", look: "candle", order: "The candle melts fast at first, then slower and slower." }] }
   ],
 }));
