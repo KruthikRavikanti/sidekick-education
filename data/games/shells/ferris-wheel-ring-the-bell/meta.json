@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.OA.C.7-3",
+  "title": "Ferris Wheel: Ring the Bell",
+  "emoji": "🎡",
+  "premise": "How many riders fit on the wheel? Set the bell. Then Turbo runs and the puck flies up!",
+  "idea": "Seven cars hold eight riders each. The child sweeps a finger around the wheel to paint it in two colors, so 7 × 8 falls apart into 5 × 8 and 2 × 8, and then sets a bell on a tall tower. The wheel turns and every car pushes the puck eight higher, gold first and then blue. It dings only when the bell is at the real number of riders.",
+  "author": "Claude (shell)",
+  "shell": "ferriswheel"
+}

@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.NBT.A.3-1",
+  "title": "Ferris Wheel: Trains of Ten",
+  "emoji": "🚂",
+  "premise": "Every car holds ten riders! Pull the trains longer, then slide the number to its place.",
+  "idea": "For 9 × 80 the child pulls nine little trains longer, one ten-car at a time, until each holds 80. The board says 9 × 8 tens = 72 tens. Then the child slides 72 as one piece along a place board until it ends at tens, and a 0 pops into the empty place. If 72 is left at ones, only seven cars light up and all the others are dark and empty.",
+  "author": "Claude (shell)",
+  "shell": "ferriswheel"
+}

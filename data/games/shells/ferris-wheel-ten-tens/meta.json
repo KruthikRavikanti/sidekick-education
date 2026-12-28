@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.NBT.A.3-2",
+  "title": "Ferris Wheel: Ten Tens",
+  "emoji": "🎢",
+  "premise": "Ten cars of ten fill one big wheel. Send the trains up and spin the number!",
+  "idea": "The child sends 7 trains of 6 ten-cars up to the wheels. Ten ten-cars fill a wheel, it lights up, turns, and says 100. So 42 tens is seen as 4 full wheels and 2 cars, and the child spins three number drums to write 420. Writing 42 lights only four cars and leaves every other seat empty.",
+  "author": "Claude (shell)",
+  "shell": "ferriswheel"
+}

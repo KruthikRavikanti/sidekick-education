@@ -83,10 +83,11 @@
     scene: function (X) {
       var r = X.r, st = X.stage, d = X.d, V = K.view(X, 0, 24, 100, 100, 3, true), bad = false, fresh = false, SX = [18, 50, 82], w = Math.min(21, 93 / r.n), s = Math.min(1.42, w / 9.6), FY = 74, BY = 85, px = function (i) { return 50 + (i - (r.n - 1) / 2) * w; }, taps = 0, shout = -1;
       X.play({ html: '<div style="width:100%;height:100%"></div>', w: 44, h: 38, x: 50, y: 74, label: 'The treasure chest', hand: [60, 88], onTap: function (n) { taps = n; fx.boom(st, 'coin', 50, 74, { n: 8 + n * 8 }); fx.shake(st, 0.5); } });
-      var zones = SX.map(function (x, i) { return gate(X, st.zone({ id: 's' + i, x: x - 10, y: 27.6, w: 20, h: 13, look: 'ghost', capacity: 1, swap: true, layout: 'row', showLabel: false, label: ['First number', 'Second number', 'Last number'][i], onDrop: function () { sound('chop'); } })); });
+      var zones = SX.map(function (x, i) { return gate(X, st.zone({ id: 's' + i, x: x - 10, y: 27.4, w: 20, h: 13.6, look: 'ghost', capacity: 1, swap: true, layout: 'row', showLabel: false, label: ['First number', 'Second number', 'Last number'][i], onDrop: function () { sound('chop'); } })); });
       var icon = function (k, x, y, z, o) { return '<g' + (o ? ' opacity="' + o + '"' : '') + '>' + (k === 0 ? P.chest(x, y, 0.5 * z, true) : k === (r.bag ? 1 : 2) ? pile(x, y, Math.min(4, r.each), 4.4 * z) : r.bag ? bag(x, y, 0.62 * z, '#3f8f6a') : pir(x, y, 0.42 * z, 1, 'happy')) + '</g>'; };
-      var card = function (v, k) { return '<svg viewBox="0 0 18 11.5" style="width:100%;height:100%;overflow:visible">' + D.rect(0.4, 1, 17.2, 10.6, '#8a5a2b', 2) + D.rect(0.4, 0.4, 17.2, 10.2, '#fff6dc', 2, 'stroke="#c98a4b" stroke-width=".5"') + K.txt(6.1, 7.9, v, 6.6, '#5a2c0c') + icon(k, 14.2, 8.7, 0.78) + '</svg>'; };
-      var order = K.mix([0, 1, 2], 'crew' + r.t + '/' + r.by), tok = [['tT', r.t, 'All the coins'], ['tG', r.by, r.bag ? 'Coins in each bag' : 'Pirates'], ['tQ', r.q, r.bag ? 'Bags' : 'Coins for each pirate']].map(function (t, k) { return X.g(st.sprite({ id: t[0], html: card(t[1], k), w: 18, h: 11.5, x: 20 + order.indexOf(k) * 30, y: 108, z: 12, drag: true, value: t[1], label: t[2] + ', ' + t[1] })); });
+      var NAMES = r.bag ? ['coins', 'in a bag', 'bags'] : ['coins', 'pirates', 'each'];
+      var card = function (v, k) { return '<svg viewBox="0 0 18 12.6" style="width:100%;height:100%;overflow:visible">' + D.rect(0.4, 1, 17.2, 11.6, '#8a5a2b', 2) + D.rect(0.4, 0.4, 17.2, 11.4, '#fff6dc', 2, 'stroke="#c98a4b" stroke-width=".5"') + K.txt(6.1, 6.7, v, 6.4, '#5a2c0c') + icon(k, 14, 7.2, 0.7) + D.rect(0.7, 8, 16.6, 3.5, '#e9c48d', 1.4) + K.txt(9, 10.8, NAMES[k], 3.2, '#5a2c0c') + '</svg>'; };
+      var order = K.mix([0, 1, 2], 'crew' + r.t + '/' + r.by), tok = [['tT', r.t, 'All the coins'], ['tG', r.by, r.bag ? 'Coins in each bag' : 'Pirates'], ['tQ', r.q, r.bag ? 'Bags' : 'Coins for each pirate']].map(function (t, k) { return X.g(st.sprite({ id: t[0], html: card(t[1], k), w: 18, h: 12.6, x: 20 + order.indexOf(k) * 30, y: 108, z: 12, drag: true, value: t[1], label: t[2] + ', ' + t[1] })); });
       var sync = function () { if (!X.started() || X.won()) return; var v = zones.map(function (z) { return z.count ? z.sprites[0].value : 0; }); if (v[0] === d.a && v[1] === d.b && v[2] === d.c) return; d.a = v[0]; d.b = v[1]; d.c = v[2]; d.moved = true; bad = false; fresh = false; X.wave += 1; X.say(X.askFor()); X.draw(); };
       st.on('change', sync);
       var deal = function () {
@@ -104,7 +105,7 @@
           if (won) o += band(X, 106);
           // the plank with three places
           o += D.line(10, 20, 10, 30, '#5b3a20', 0.8) + D.line(90, 20, 90, 30, '#5b3a20', 0.8) + P.plank(50, 34.2, 97, 16.4);
-          SX.forEach(function (x, k) { var hot = d.dealt === r.q && !zones[k].count && !won; o += D.rect(x - 10, 27.8, 20, 12.6, hot ? 'rgba(255,255,255,.5)' : 'rgba(90,45,12,.32)', 2, 'stroke="#fff3d0" stroke-width=".5" stroke-dasharray="1.6 1.2"'); if (!zones[k].count && (X.teach >= 2 || X.help || X.teach >= 1 && k === 0)) o += icon(k, x, 38.4, 1.5, 0.42); });
+          SX.forEach(function (x, k) { var hot = d.dealt === r.q && !zones[k].count && !won; o += D.rect(x - 10, 27.4, 20, 13.6, hot ? 'rgba(255,255,255,.5)' : 'rgba(90,45,12,.32)', 2, 'stroke="#fff3d0" stroke-width=".5" stroke-dasharray="1.6 1.2"'); if (!zones[k].count && (X.teach >= 2 || X.help || X.teach >= 1 && k === 0)) o += icon(k, x, 38.4, 1.5, 0.42); });
           o += K.txt(34, 37.6, '÷', 9.5, '#4a2408') + K.txt(66, 37.4, '=', 9.5, '#4a2408');
           if (bad) {
             // what the child wrote, played for real: a few coins and a big crowd
@@ -169,7 +170,7 @@
             b += D.text(24, y + 3, op, 8.6, '#ffffff', 'middle', '#14406b') + D.text(49, y + 2.8, '=', 8.6, '#ffffff', 'middle', '#14406b');
             o += g.def + '<g transform="rotate(' + a + ' 37 ' + (y + 8) + ')"' + '>' + b + '</g>' + D.path('M-1 ' + (y + 11.4) + 'q5 -1.700 10 0t10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0v3.400H-1z', 'rgba(255,255,255,.26)');
           });
-          var R = turn ? r.b : r.a, C = turn ? r.a : r.b; o += grid(86.5, 57, R, C); if (X.teach >= 1 || X.help || won) o += D.text(86.5, 80.6, R + ' rows', 4, '#fff', 'middle', '#14406b') + D.text(86.5, 85, 'of ' + C, 4, '#fff', 'middle', '#14406b');
+          var R = turn ? r.b : r.a, C = turn ? r.a : r.b; o += grid(86.5, 57, R, C); o += D.text(86.5, 80.6, R + ' rows', 4.2, '#fff', 'middle', '#14406b') + D.text(86.5, 85.2, 'of ' + C, 4.2, '#fff', 'middle', '#14406b');
           if (won) o += band(X, 107);
           V.set(o);
         },
@@ -209,8 +210,9 @@
           var g = P.grad(['#8a4f22', '#d89a57', '#8a4f22'], 'flat'); o += g.def + D.rect(MX - 1.5, 27, 3, 72, g.url, 1);
           for (i = 0; i <= 10; i++) { var five = i === 5; o += D.rect(MX - (i % 5 ? 4 : 6.4), ry(i) - 0.6, i % 5 ? 8 : 12.8, 1.2, five ? '#ffd23f' : i <= d.n && d.n ? '#fff3b0' : '#6f3d18', 0.6, five ? 'stroke="#fff" stroke-width=".3"' : ''); if (i) o += D.text(MX + (i % 5 ? 6.4 : 9.4), ry(i) + 1.5, i, i % 5 ? 3.6 : 4.8, five ? '#ffe27a' : '#ffffff', 'middle', '#5b2c10'); }
           o += '<g' + (won ? ' class="k-bob" style="animation-duration:.5s"' : '') + '>' + D.pic('🦜', MX - 0.4, ry(d.n) - 5.4, 13.5) + '</g>';
+          o += P.plank(MX + 1, 104, 21, 9.6) + K.txt(MX + 1, 103.4, 'how many', 3.4, '#4a2408') + K.txt(MX + 1, 107, 'each', 3.6, '#4a2408');
           // the chest and what is still in it
-          var cx = 63, cy = two ? 48 : 58; o += P.chest(cx, cy, two ? 1.15 : 1.4, !show || left > 0); if (!show) o += P.coin(cx, cy - 2.6, 4.7, r.t, '#ffe08a'); else if (left > 0) { for (i = 0; i < Math.min(left, 20); i++) o += P.coin(cx - 24 + (i % 10) * 5.2, cy - 15 + Math.floor(i / 10) * 5 + (i % 2), 2.2); }
+          var cx = 63, cy = two ? 48 : 58; o += P.chest(cx, cy, two ? 1.15 : 1.4, !show || left > 0); if (!show) o += P.coin(cx, cy - 2.6, 4.7, r.t, '#ffe08a') + D.text(cx + (two ? 14 : 16), cy - 1.6, 'coins', 4.6, '#fff', 'start', '#5b2c10'); else if (left > 0) { for (i = 0; i < Math.min(left, 20); i++) o += P.coin(cx - 24 + (i % 10) * 5.2, cy - 15 + Math.floor(i / 10) * 5 + (i % 2), 2.2); }
           for (i = 0; i < r.c; i++) { var c = cell(i), cw = c[2], sad = over && d.n > r.q, ps = Math.min(two ? 1 : 1.1, cw / 16), w = Math.min(4.4, (cw - 8 * ps) / 2 - 0.4), x1 = c[0] - cw / 2 + 4.3 * ps, x2 = c[0] + cw / 2 - w - 0.5; o += pir(x1, c[1], ps, i, won || i === shout ? 'happy' : sad ? 'grump' : over ? 'wow' : 'plain', won ? 'class="k-bob" style="animation-duration:.6s;animation-delay:-' + i * 0.13 + 's"' : i === shout ? 'class="k-pop"' : '') + pile(x2, c[1] + 0.6, d.n, w, null, true) + (show ? pile(x2, c[1] + 0.6, Math.min(each, dealt), w) : ''); }
           V.set(o);
           var full = X.teach >= 2 || won || show; sign.sprite.show(); sign.set(d.n ? r.c + ' × ' + d.n + (full || d.n === 5 && (X.teach >= 1 || X.help) ? ' = ' + r.c * d.n : ' = ?') : r.c + ' × ?', '', 5.4);
@@ -256,7 +258,7 @@
             for (i = tot; i < r.a; i++) { var cx = 57 + (i - (r.a - 1) / 2) * Math.min(11, 78 / r.a), cc = i % 2 ? '#ffb703' : '#ff5d73', cr = Math.min(4.4, 34 / r.a); o += D.circ(cx, 36, cr, 'none', 'stroke="' + P.dark(cc, 0.3) + '" stroke-width="2.3"') + D.circ(cx, 35.7, cr, 'none', 'stroke="' + cc + '" stroke-width="1.7"') + D.circ(cx, 35.7, cr * 0.4, 'none', 'stroke="' + cc + '" stroke-width="1.5"'); }
             if (!tot) o += cord(x0 + 9, 46.4, r.b * u, 0) + D.text(x0 + 11.5 + r.b * u, 48, '1 rope = ' + feet(r, r.b), 4.6, '#fff', 'start', '#14406b');
             for (i = 0; i < tot; i++) o += cord(x0 + i * r.b * u, 65.6, r.b * u, i, i === laid - 1 && !fx.calm ? 'class="k-pop"' : '');
-            o += D.rect(x0 - 3.6, RY - 7.4, 85.4, 13.4, '#7a4519', 2) + D.rect(x0 - 3.6, RY - 8, 85.4, 13, '#ffe9b8', 2, 'stroke="#c98a4b" stroke-width=".6"'); for (i = 0; i <= 60; i++) o += D.line(x0 + i * u, RY - 8, x0 + i * u, RY - (i % 10 === 0 ? 3 : i % 5 === 0 ? 4.6 : 6), '#7a4519', i % 10 === 0 ? 0.6 : 0.3); for (i = 0; i <= 60; i += 10) o += K.txt(x0 + i * u, RY + 3.2, i, 5, '#5a2c0c');
+            o += D.rect(x0 - 3.6, RY - 7.4, 85.4, 13.4, '#7a4519', 2) + D.rect(x0 - 3.6, RY - 8, 85.4, 13, '#ffe9b8', 2, 'stroke="#c98a4b" stroke-width=".6"'); for (i = 0; i <= 60; i++) o += D.line(x0 + i * u, RY - 8, x0 + i * u, RY - (i % 10 === 0 ? 3 : i % 5 === 0 ? 4.6 : 6), '#7a4519', i % 10 === 0 ? 0.6 : 0.3); for (i = 0; i <= 60; i += 10) o += K.txt(x0 + i * u, RY + 3.2, i, 5, '#5a2c0c'); o += D.rect(x0 + 74.5, RY - 12.6, 9.6, 5, '#7a4519', 1.2) + K.txt(x0 + 79.3, RY - 9, r.unit, 3.4, '#ffe9b8');
             if (hlp && !won) for (i = 1; i * r.b <= d.n; i++) o += D.path('M' + (x0 + (i - 1) * r.b * u + 0.4) + ' ' + (RY - 9.4) + 'Q' + (x0 + (i - 0.5) * r.b * u) + ' ' + (RY - 13) + ' ' + (x0 + i * r.b * u - 0.4) + ' ' + (RY - 9.4), 'none', 'stroke="#fff" stroke-width=".7" stroke-dasharray="1.2 1"');
             o += D.line(fxp, RY - 6, fxp, 52, '#5b2c10', 1) + P.at(fxp, 52, 1, '<g transform="scale(' + (back ? -1 : 1) + ' 1)">' + D.path('M0 0q5 -2 8 0t7 0v8q-4 2 -7 0t-8 0z', CLOTH[X.memo.kind], 'stroke="#fff" stroke-width=".4"') + '</g>') + D.pic(X.pick(), fxp + (back ? -7.4 : 7.4), 56, 6);
             sign.set(feet(r, d.n), '', 5);
