@@ -1,6 +1,6 @@
 # Final 8 (share 8 of 16, 45 games)
 
-**Clean: 45 of 45** (`final/8.json`). Only one line came up on the first run, "AudioContext" in Lighthouse, and it was only the browser: clean on the next run.
+**Clean: 45 of 45** (`final/8.json`), also after merging the other testers' changes. Only one line came up on the first run, "AudioContext" in Lighthouse, and it was only the browser: clean on the next run.
 
 ## Mended (all found with the eyes, not by the robot)
 - **Crystal Cave**: two stories were too short for the first line, so the sum broke over two lines. They are a little longer now and the sum stays in one piece.
@@ -27,3 +27,5 @@ Every world whose file changed was played again, all its games: Crystal Cave, Mo
 - I only play here with a robot's hands and my own eyes on pictures. No real finger on a real phone has tried the changes above.
 
 ASK DEESHA: ballpark-out-of-the-park, is it better now that Lou waits until round 3, or do you miss him at the start?
+
+(Read the 5:45 PM note, "lift your MIDs". My task said to add no new features and then stop, so I left my 12 MIDs as they are. The ideas are in `final/verdict-8.txt` for whoever builds them.)
