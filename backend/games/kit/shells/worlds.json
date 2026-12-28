@@ -7045,9 +7045,11 @@
  },
  "dispatcher": {
   "name": "Station Dispatcher",
-  "oneLine": "The child drags a train along a line of clock times or numbers to where it lands or where it started.",
+  "oneLine": "A wind-up toy train runs exactly so far; the child walks the little station along the line, one wooden rail a space, to where it will stop.",
   "actions": [
-   "slide"
+   "slide",
+   "build",
+   "aim"
   ],
   "models": [
    "number-line",
@@ -7069,41 +7071,50 @@
    "large"
   ],
   "places": [
-   "railway"
+   "railway",
+   "home"
   ],
   "moods": [
-   "calm"
+   "silly",
+   "cozy"
   ],
   "tone": "playful",
   "heroes": [
-   "station helper",
-   "train"
+   "a station with legs",
+   "a wind-up train",
+   "a big cat",
+   "animal passengers"
   ],
   "things": [
-   "train",
-   "track",
-   "station board",
-   "engine shed",
-   "yellow sign"
+   "wind-up key",
+   "wooden rail",
+   "little station",
+   "post with a time",
+   "wall clock",
+   "mile counter",
+   "steam puff",
+   "wagon"
   ],
-  "shows": "What counts is the spaces the train rides over, not the marks it touches.",
+  "shows": "Rails are spaces: count the rails, not the posts, or the train runs off the end and the cat gets it.",
   "bestFor": "elapsed time in 5-minute steps, and skip counting jumps on a line",
   "notFor": "minutes that are not fives, trips over 55 minutes, jumps over 11 spaces",
   "swap": {
    "numbers": true,
    "story": true,
-   "theme": false
+   "theme": true
   },
   "kinds": {
    "trip": {
-    "does": "The board gives a leaving time and a trip length: drag the train to when it gets there.",
+    "does": "The train leaves at a time and is wound up for some minutes: walk the station to where it will stop, one rail every 5 minutes.",
     "keys": [
      "leaves",
      "trip",
      "to"
     ],
     "actions": [
-     "slide"
+     "slide",
+     "build",
+     "aim"
     ],
     "models": [
      "number-line",
@@ -7120,7 +7131,7 @@
     ]
    },
    "arrives": {
-    "does": "The board gives the arriving time and the trip: drag the train back to when it must leave (find: 'leaves').",
+    "does": "The station stands at the arriving time (find: 'leaves'): pull the train back, rail by rail, to when it has to leave.",
     "keys": [
      "find",
      "arrives",
@@ -7128,7 +7139,9 @@
      "to"
     ],
     "actions": [
-     "slide"
+     "slide",
+     "build",
+     "aim"
     ],
     "models": [
      "number-line",
@@ -7145,14 +7158,16 @@
     ]
    },
    "jump": {
-    "does": "Plain numbers (game key kind: 'number'): start here, go so far, drag the train to where it stops.",
+    "does": "Plain numbers (game key kind: 'number'): the train starts here and runs so far; walk the station to where it stops.",
     "keys": [
      "start",
      "jump",
      "step"
     ],
     "actions": [
-     "slide"
+     "slide",
+     "build",
+     "aim"
     ],
     "models": [
      "number-line",
@@ -7172,7 +7187,7 @@
     ]
    },
    "end": {
-    "does": "Plain numbers (game key kind: 'number'): the end and the jump are given, drag back to the start (find: 'start').",
+    "does": "Plain numbers (game key kind: 'number', find: 'start'): it stops here after so far; pull the train back to where it started.",
     "keys": [
      "find",
      "end",
@@ -7180,7 +7195,9 @@
      "step"
     ],
     "actions": [
-     "slide"
+     "slide",
+     "build",
+     "aim"
     ],
     "models": [
      "number-line",

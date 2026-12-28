@@ -1,13 +1,13 @@
 // Station Dispatcher: Hop the Time Line. Skill 3.MD.A.1-3.
-// Time problems on a number line, played by dragging a train along a time line in 5-minute spaces, forward to when it arrives or back to when it leaves.
-// Counting the marks instead of the spaces (landing one space short) is the known slip.
+// Time problems on a number line: a toy train is wound up for the trip. The child walks the little station along the line, one rail for every 5 minutes, or pulls the train back to when it leaves.
+// Counting the posts instead of the rails (one rail short) is the known slip.
 Sidekick.game(Sidekick.shell({
   shell: "dispatcher",
   title: "Station Dispatcher: Hop the Time Line",
   emoji: "🚉",
-  premise: "You run the station today. Work out when each train arrives and send it off on time.",
-  outro: "On a time line, each space is the same number of minutes.",
-  hint: "Each space is 5 minutes. Count the spaces, not the marks.",
+  premise: "The toy train is wound up, and the station has legs. Work out where each train will stop.",
+  outro: "On a time line every space is the same number of minutes. Count the spaces.",
+  hint: "Each rail is 5 minutes. Count the rails, not the posts.",
   tag: "counts_ticks_not_spaces",
   rounds: [
     { leaves: "2:40", trip: 20, to: "Maple Town" },
