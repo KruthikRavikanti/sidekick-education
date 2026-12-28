@@ -9,6 +9,9 @@ def show(k):
 have = {}
 for m in (R / 'data/games/shells').glob('*/meta.json'): d = json.load(open(m)); have.setdefault(d['subskillId'], []).append(d['shell'] + ':' + m.parent.name)
 if sys.argv[1:2] == ['me']:
+    for l in open(Path(__file__).with_name('team.txt')):
+        n, taste, weak = [t.strip() for t in l.split('|')]
+        if n.lower() == sys.argv[2].lower(): print(f'You are {n}. Your taste: {taste}. Let it show in your worlds. Your weak side: {weak}.')
     for l in open(Path(__file__).with_name('plan.txt')):
         if l.startswith('#'): continue
         b, sh, w, h, sk = [t.strip() for t in l.split('|')]
