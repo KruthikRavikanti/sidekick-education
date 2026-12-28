@@ -82,7 +82,7 @@
       steps: function (r, slip) { return slip ? [{ tap: 'bigger', times: r.from }] : [{ tap: 'smaller', times: r.ans - r.from }]; },
       check: function (r, d) { return d.i === r.ans; }, trap: function (r, d) { return d.i === 0; },
       scene: function (X, V, id) {
-        var r = X.r, d = X.d, st = X.stage, H = 40, by = 87.5, n = r.c, w = Math.min(16.5, (91 - 2.2 * n) / (n + 1)), gap = 2.2, x0 = 50 - ((n + 1) * w + n * gap + 2.4) / 2, tx = x0, cx = function (i) { return x0 + 2.4 + (i + 1) * (w + gap); }, c = function () { return SLIME[X.memo.kind]; }, go = false, left = r.v, got = [], burp = 0;
+        var r = X.r, d = X.d, st = X.stage, H = 40, by = 87.5, n = r.c, w = n === 2 ? 18 : Math.min(16.5, (91 - 2.2 * n) / (n + 1)), gap = n === 2 ? 6 : 2.2, x0 = 50 - ((n + 1) * w + n * gap + 2.4) / 2, tx = x0, cx = function (i) { return x0 + 2.4 + (i + 1) * (w + gap); }, c = function () { return SLIME[X.memo.kind]; }, go = false, left = r.v, got = [], burp = 0;
         var size = function () { return r.list[d.i][0] / r.list[d.i][1]; }, rest = function () { go = false; left = r.v; got = []; burp = 0; };
         var move = function (dv) { return function () { var i = d.i + dv; if (i < 0 || i >= r.list.length) { sound('no'); return; } d.i = i; d.moved = true; rest(); sound(dv > 0 ? 'tick' : 'pop'); }; };
         X.key('smaller', '▼ Smaller', 27, 42, false, 'Make every cup smaller', move(1), 4.8, 109); X.key('bigger', '▲ Bigger', 73, 42, false, 'Make every cup bigger', move(-1), 4.8, 109);
@@ -109,7 +109,7 @@
             // Blurp sits on the tank and drinks whatever is left
             var bs = grow(X) * (burp ? 1.500 : 1); s += blurp(tx + w / 2 + (burp ? 2 : 0), by - H - 5, bs * Math.min(1, w / 16), burp || won ? 'full' : m ? 'wow' : 'happy', burp || won ? 'class="k-bob"' : '');
             // the number sentence, with the child's own cup in it
-            var ex = 37; s += plate(ex - 1, 27.200, 60, 11.800) + D.frac(ex + 6, 32.600, 1, r.b, 4.800, '#ffffff') + K.txt(ex + 17, 35, '÷ ' + n, 6.200, '#ffffff') + K.txt(ex + 27.500, 35, won ? '=' : go && m ? '≠' : '→', 6.200, '#ffffff') + D.rect(ex + 33.500, 28.300, 24, 9.600, won ? '#5fe08a' : '#ffd23f', 1.800) + D.frac(ex + 39.500, 32.600, f[0], f[1], 4.800, '#1c1440') + K.txt(ex + 49.500, 34.700, 'tank', 4.400, '#1c1440');
+            var ex = 38.2; s += plate(ex - 1, 27.200, 60, 11.800) + D.frac(ex + 6, 32.600, 1, r.b, 4.800, '#ffffff') + K.txt(ex + 17, 35, '÷ ' + n, 6.200, '#ffffff') + K.txt(ex + 27.500, 35, won ? '=' : go && m ? '≠' : '→', 6.200, '#ffffff') + D.rect(ex + 33.500, 28.300, 24, 9.600, won ? '#5fe08a' : '#ffd23f', 1.800) + D.frac(ex + 39.500, 32.600, f[0], f[1], 4.800, '#1c1440') + K.txt(ex + 49.500, 34.700, 'tank', 4.400, '#1c1440');
             V.set(s);
           },
           point: function () { return go || !(X.teach >= 2 || (X.teach >= 1 && !d.moved)) || d.i === r.ans ? null : d.i < r.ans ? [30, 116] : [76, 116]; },
@@ -160,7 +160,7 @@
               if (show && !go) { var rr = Math.max(0, Math.min(1, reach - t)); if (rr > 0) s += D.rect(x + 0.6, ty - h - 1.600, rr * (u - 1.200), 1.500, reach > r.total + 1e-6 ? '#ff9ab0' : '#fff3b0', 0.7); }
               s += D.rect(x + u / 2 - 7, ty - 1.200, 14, 5, '#6b4a2b', 1.200) + K.txt(x + u / 2, ty + 2.400, '1 tub', 3.700, '#ffffff');
             }
-            if (r.part && !go) s += D.frac(x0 + u / r.part / 2, ty - h / 2 + 0.4, 1, r.part, 4.600, '#1c1440');
+            if (r.part && !go) s += (show && z < 1 ? D.rect(x0 + u / r.part / 2 - 3.2, ty - h / 2 - 5.2, 6.4, 11, '#fffdf2', 1.600) : '') + D.frac(x0 + u / r.part / 2, ty - h / 2 + 0.4, 1, r.part, 4.600, '#1c1440');
             // what the child has set out
             s += plate(6, 48.500, 70, 9.500) + K.txt(10, 55, d.n + (d.n === 1 ? ' jar' : ' jars'), 5.200, '#ffffff', 'start') + K.txt(38, 55, 'with', 3.800, '#cfc6f5') + D.rect(45, 49.300, 29, 7.900, '#ffd23f', 1.600) + (z === 1 ? K.txt(50.500, 55, 1, 5.200, '#1c1440') : D.frac(50.500, 52.900, 1, r.sizes[d.i], 4.100, '#1c1440')) + K.txt(56, 54.800, 'tub each', 3.800, '#1c1440', 'start');
             s += D.rect(79, 58.500, 17, 1.500, 'rgba(255,255,255,.75)', 0.7) + blurp(87.5, 58.500, burp ? 1.150 : 0.6 + 0.02 * X.index, burp || won ? 'full' : go && reach > r.total + 1e-6 ? 'wow' : 'happy', burp || won ? 'class="k-bob"' : '');
@@ -193,8 +193,8 @@
       data: function () { return { e: 1, k: 0 }; },
       ask: function (r) { var f = function (v) { return K.nice(v * r.unit); }; return r.among ? 'Share ' + f(r.total) + ' liters over ' + r.n + ' pouches. Use every drop!' : f(r.total) + ' liters of slime. ' + f(r.each) + ' in each pouch. How many pouches?'; },
       win: function (r) { var f = function (v) { return K.nice(v * r.unit); }; return r.among ? r.total + ' drops ÷ ' + r.n + ' = ' + r.each + ' drops. So ' + f(r.total) + ' ÷ ' + r.n + ' = ' + f(r.each) + '.' : r.total + ' drops ÷ ' + r.each + ' drops = ' + r.n + '. So ' + f(r.total) + ' ÷ ' + f(r.each) + ' = ' + r.n + '.'; },
-      how: function (r) { return ['Ten drops fill a tube. Choose how many drops go in one pouch.', { at: Math.floor((r.each - 1) / 10) + (r.each - 1) % 10, say: 'Now press Fill until the tubes are empty!' }]; },
-      lesson: function (r) { var f = function (v) { return K.nice(v * r.unit); }, at = Math.floor((r.each - 1) / 10) + (r.each - 1) % 10; return r.among ? [f(r.total) + ' liters is ' + r.total + ' drops.', r.total + ' ÷ ' + r.n + ' = ' + r.each + '. So ' + r.each + ' drops go in each pouch.', { at: at, say: 'Now fill all ' + r.n + '. Every drop goes in.' }] : ['One drop is ' + f(1) + '. So ' + f(r.each) + ' is ' + r.each + ' drops.', { at: at, say: f(r.total) + ' is ' + r.total + ' drops. Take out ' + r.each + ' each time.' }, { at: at + r.n - 1, say: r.total + ' ÷ ' + r.each + ' = ' + r.n + ' pouches!' }]; },
+      how: function (r) { var f = function (v) { return K.nice(v * r.unit); }; return ['One drop is ' + f(1) + ' liter. Ten drops fill a tube.', r.among ? 'Every pouch gets the same. Try ' + r.each + ' drops in each.' : 'Each pouch holds ' + f(r.each) + '. That is ' + r.each + ' drops.', { at: Math.floor((r.each - 1) / 10) + (r.each - 1) % 10, say: 'Now press Fill until the tubes are empty!' }]; },
+      lesson: function (r) { var f = function (v) { return K.nice(v * r.unit); }, at = Math.floor((r.each - 1) / 10) + (r.each - 1) % 10; return r.among ? ['Count in drops. ' + f(r.total) + ' liters is ' + r.total + ' drops.', r.total + ' drops ÷ ' + r.n + ' = ' + r.each + ' drops in each pouch.', { at: at, say: r.each + ' drops is ' + f(r.each) + ' liters. Fill all ' + r.n + '!' }] : ['One drop is ' + f(1) + ' liter. So ' + f(r.each) + ' is ' + r.each + ' drops, not ' + r.te + '.', { at: at, say: f(r.total) + ' is ' + r.total + ' drops. Take out ' + r.each + ' each time.' }, { at: at + r.n - 1, say: r.total + ' ÷ ' + r.each + ' = ' + r.n + ' pouches!' }]; },
       why: function (r) { return r.among ? 'Every drop must go in. Use bigger pouches!' : K.nice(r.each * r.unit) + ' is ' + r.each + ' drops. You put ' + r.te + ' in one pouch.'; },
       steps: function (r, slip) { var e = (slip ? r.te : r.each) - 1, out = []; if (Math.floor(e / 10)) out.push({ tap: 'up10', times: Math.floor(e / 10) }); if (e % 10) out.push({ tap: 'up1', times: e % 10 }); out.push({ tap: 'fill', times: slip ? (r.among ? r.n : Math.min(9, Math.ceil(r.total / r.te))) : r.n }); return out; },
       check: function (r, d) { return d.e === r.each && d.k === r.n; }, trap: function (r, d) { return d.e === r.te && d.k > 0; }, ready: function (r, d) { return d.k > 0; },
@@ -228,7 +228,7 @@
               else body += D.rect(x - 3.300, 94.800 - 7.400 * full / d.e, 6.600, 7.400 * full / d.e, c[0], 0.8) + K.txt(x, 92, d.e, 3.400, '#1c1440');
               s += '<g class="' + (won && !fx.calm ? 'k-bob' : '') + '" style="animation-delay:-' + j * 0.17 + 's">' + body + '</g>' + (next ? '' : D.text(x, 83.900, bad ? '?' : j + 1, 3.600, '#ffffff', 'middle', '#3a1c5c'));
             }
-            s += blurp(92, 96, won ? 0.86 : 0.6 + 0.03 * X.index, won ? 'full' : u >= r.total && d.k * d.e > r.total ? 'wow' : 'happy', won ? 'class="k-bob"' : ''); V.set(s);
+            s += blurp(92, 96, won ? 0.76 : 0.6 + 0.03 * X.index, won ? 'full' : u >= r.total && d.k * d.e > r.total ? 'wow' : 'happy', won ? 'class="k-bob"' : ''); V.set(s);
           },
           point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && d.k < 1))) return null; var v = r.each - d.e; return v >= 10 ? [62, 116] : v > 0 ? [45, 116] : v <= -10 ? [12, 116] : v < 0 ? [29, 116] : d.k < r.n ? [86, 116] : null; },
           miss: function () { var left = r.total - d.e * d.k; X.say(d.e > r.total ? 'A pouch of ' + d.e + ' drops? You only have ' + r.total + '!' : left < 0 ? 'That last pouch did not fill up. Pouches are too big!' : left > 0 ? (r.among && d.k >= r.n ? 'Pouches full, but slime is left. Make them bigger!' : 'There is still slime in the tubes. Keep filling!') : r.among ? 'All gone, but you need ' + r.n + ' pouches.' : 'Every pouch needs ' + f(r.each) + ' liters. Count the drops!'); if (left < 0) fx.shake(st, 1); X.later(5200, function () { X.say(X.askFor()); }); },

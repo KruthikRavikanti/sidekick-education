@@ -14,9 +14,9 @@ Sidekick.game(Sidekick.shell({
     { ride: "dist", tiles: ["out", "down", "stop", "back"], ans: ["out", "stop", "back"], trap: ["out", "out", "down"], ask: "New label! This graph is distance from the station.", win: "Flat means it stood still. Down means it came back to the station." },
     { ride: "dist", tiles: ["out", "down", "stop", "back"], ans: ["out", "stop", "out", "back"], trap: ["out", "out", "out", "down"], ask: "It goes up, flat, up, then down. Make the car do it.", win: "Out, a stop, farther out, then partway back." },
     { alt: [
-      { ride: "speed", start: 2, tiles: ["climb", "level", "drop", "launch", "brakes"], ans: ["launch", "level", "climb", "drop"], trap: ["climb", "level", "drop", "climb"], ask: "All five pieces. Build any track with this speed graph." },
-      { ride: "speed", start: 2, tiles: ["climb", "level", "drop", "launch", "brakes"], ans: ["drop", "climb", "level", "brakes"], trap: ["climb", "drop", "level", "drop"], ask: "All five pieces. Build any track with this speed graph." },
-      { ride: "dist", tiles: ["out", "down", "stop", "back"], ans: ["out", "out", "stop", "back"], trap: ["out", "out", "out", "down"] }
+      { ride: "speed", start: 2, tiles: ["climb", "level", "drop", "launch", "brakes"], ans: ["launch", "level", "climb", "drop"], trap: ["climb", "level", "drop", "climb"], ask: "The mayor sat on the plans. Build any track with this speed graph." },
+      { ride: "speed", start: 2, tiles: ["climb", "level", "drop", "launch", "brakes"], ans: ["drop", "climb", "level", "brakes"], trap: ["climb", "drop", "level", "drop"], ask: "Doug wants a wild one. Build any track with this speed graph." },
+      { ride: "dist", tiles: ["out", "down", "stop", "back"], ans: ["out", "out", "stop", "back"], trap: ["out", "out", "out", "down"], ask: "The mayor timed a trip. Make the car do the same." }
     ] }
   ],
 }));

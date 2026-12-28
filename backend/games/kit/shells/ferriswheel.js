@@ -85,7 +85,7 @@
     data: function () { return { k: 0, n: 0 }; }, action: 'Go, Turbo!',
     say: function () { return 'Swipe around the wheel to paint it. Then drag the bell!'; },
     how: function () { return ['Swipe around the wheel to paint it in two colors.', { at: 1, say: 'Gold cars and blue cars. Two easy facts!' }, { at: 2, say: 'Now set the bell to ALL the riders.' }]; },
-    ask: function (r, G) { return r.c + ' cars, ' + r.s + ' riders in each. ' + tale(G, ['Popcorn for all!', 'Free balloons for all!', 'Everyone wants a photo!', 'They all want ice cream!', 'A hat for everyone!']) + ' How many riders?'; },
+    ask: function (r, G) { return r.c + ' cars, ' + r.s + ' riders in each. ' + tale(G, ['Popcorn for all!', 'Balloons for all!', 'Photos for all!', 'Ice cream for all!', 'Hats for all!']) + ' How many?'; },
     win: function (r) { return r.c + ' × ' + r.s + ' = ' + r.ans + '. ' + (r.c > 5 ? 5 * r.s + ' and ' + (r.c - 5) * r.s + ' make ' + r.ans + '.' : ''); },
     why: function (r) { return 'Split it up! 5 cars of ' + r.s + ' is ' + 5 * r.s + '. Then add the other cars.'; },
     steps: function (r, slip) { return (slip ? [] : [{ tap: 'car' + Math.min(5, r.c) }]).concat(bellSteps(slip ? r.trap : r.ans)); }, check: function (r, d) { return d.n === r.ans; }, trap: function (r, d) { return d.n === r.trap; },
@@ -126,7 +126,7 @@
     data: function () { return { n: 0, j: '' }; }, action: 'Go, Turbo!',
     say: function () { return 'Drag one number onto another to make full tens. Then drag the bell!'; },
     how: function () { return ['Wheels, cars, riders. Drag one number onto another.', { at: 1, say: 'Those two are done first. See how the riders regroup!' }, { at: 2, say: 'Now set the bell to ALL the riders.' }]; },
-    ask: function (r, G) { return r.f[0] + ' wheels, ' + r.f[1] + ' cars on each, ' + r.f[2] + ' riders in each. How many ' + tale(G, ['tickets', 'snacks', 'hats', 'balloons', 'tickets']) + '?'; },
+    ask: function (r, G) { return r.f[0] + ' wheels, ' + r.f[1] + ' cars each, ' + r.f[2] + ' riders a car. How many ' + tale(G, ['tickets', 'snacks', 'hats', 'balloons', 'tickets']) + '?'; },
     win: function (r) { var a = r.f[r.best[0]], b = r.f[r.best[1]], c = r.ans / a / b; return a + ' × ' + b + ' = ' + a * b + ' first. Then ' + c + ' × ' + a * b + ' = ' + r.ans + '.'; },
     why: function (r) { var a = r.f[r.best[0]], b = r.f[r.best[1]]; return 'You may start anywhere! ' + a + ' × ' + b + ' = ' + a * b + ' is an easy start.'; },
     steps: function (r, slip) { var q = slip ? [0, 1] : r.best; return [{ drag: 'n' + q[0], to: 'z' + q[1] }].concat(bellSteps(slip ? r.trap : r.ans)); }, check: function (r, d) { return !!d.j && d.n === r.ans; }, trap: function (r, d) { return d.n === r.trap; }, ready: function (r, d) { return !!d.j && d.n > 0; },
@@ -169,7 +169,7 @@
     data: function () { return { c: 0, p: -1 }; }, action: 'All aboard!',
     say: function (r) { return 'Make every train long enough for ' + r.b + '. Then slide the big number to its place!'; },
     how: function (r) { return ['Every car holds ten riders. Pull the trains longer.', { at: r.k, say: 'Now slide the blue number. Which place does it belong in?' }]; },
-    ask: function (r, G) { return r.a + ' trains ' + tale(G, ['to the beach', 'to the zoo', 'to the moon', 'to the snow', 'to the big parade']) + '! ' + r.b + ' riders on each. How many riders?'; },
+    ask: function (r, G) { return r.a + ' trains ' + tale(G, ['to the beach', 'to the zoo', 'to the moon', 'to the snow', 'to the party']) + '! ' + r.b + ' riders on each. How many riders?'; },
     win: function (r) { return r.a + ' × ' + r.k + ' tens = ' + r.m + ' tens. That is ' + r.ans + '.'; },
     why: function (r) { return 'Count the cars: ' + r.m + '. But every car holds TEN. So it is ' + r.m + ' tens.'; },
     steps: function (r, slip) { return [{ tap: 'more', times: r.k }, { tap: 'left', times: slip ? 1 : 2 }]; }, check: function (r, d) { return d.c === r.k && d.p === 1; }, trap: function (r, d) { return d.c === r.k && d.p === 0; }, ready: function (r, d) { return d.c > 0 && d.p >= 0; },
@@ -194,7 +194,7 @@
           if (!d.c) o += D.rect(X0, y0, 9 * cw, r.a * rh - 1.4, 'rgba(255,255,255,.08)', 2, 'stroke="#fff" stroke-width=".5" stroke-dasharray="2 1.6"') + D.text(X0 + 4.5 * cw, y0 + r.a * rh / 2 + 1, 'pull the trains longer', 4.6, '#fff', 'middle', NAVY); else if (d.c < 9 && (hlp || won || X.teach >= 1)) for (i = 0; i < r.a; i++) o += D.text(X0 + d.c * cw, y0 + i * rh + rh * 0.6, '= ' + d.c * 10, Math.min(5, rh * 0.62), '#fff', 'start', NAVY);
           o += D.rect(17, 74.4, 66, 11.2, '#2a1a5e', 2.4, 'stroke="' + GOLD + '" stroke-width=".6"') + K.txt(50, 82, d.c ? r.a + ' × ' + d.c + ' tens = ' + (tot) + ' tens' : r.a + ' × ? tens', 5.6, GOLD);
           // the place board. The number is two digits wide and slides as one piece
-          o += D.rect(13, 88.4, 74, 27.6, '#fff6e0', 2.6, 'stroke="' + GOLD + '" stroke-width=".9"'); ['thousands', 'hundreds', 'tens', 'ones'].forEach(function (t, i) { o += D.rect(CX[i] - 8.6, 95.6, 17.2, 18.4, i % 2 ? '#fbe3b4' : '#f8d7c2', 1.6) + K.txt(CX[i], 93.8, t, 3.2, '#5a2c5c'); });
+          o += D.rect(13, 88.4, 74, 27.6, '#fff6e0', 2.6, 'stroke="' + GOLD + '" stroke-width=".9"'); ['thousands', 'hundreds', 'tens', 'ones'].forEach(function (t, i) { o += D.rect(CX[i] - 8.6, 95.6, 17.2, 18.4, i % 2 ? '#fbe3b4' : '#f8d7c2', 1.6) + K.txt(CX[i], 93.9, t, 3.4, '#5a2c5c').replace('<text', i ? '<text' : '<text textLength="16.6" lengthAdjust="spacingAndGlyphs"'); });
           var str = String(tot), at = 3 - d.p; if (d.c) { if (d.p < 0) { o += D.rect(41 - 8, 98.4, 35, 13, '#45c4f5', 2.4, 'stroke="#fff" stroke-width=".7" class="k-glow"') + K.txt(50.5, 108.2, 'slide ' + tot, 6.4, '#10264a'); } else { var a0 = at - str.length + 1; o += D.rect(CX[Math.max(0, a0)] - 8, 97, (at - Math.max(0, a0)) * 19 + 16, 15.6, '#45c4f5', 2.4, 'stroke="#fff" stroke-width=".8"'); for (i = 0; i < str.length; i++) if (a0 + i >= 0) o += K.txt(CX[a0 + i], 108.800, str[i], 10.500, '#10264a'); for (i = at + 1; i < 4; i++) o += '<g' + (fx.calm ? '' : ' class="k-pop"') + '>' + K.txt(CX[i], 108.800, '0', 10.500, '#c0507a') + '</g>'; } }
           V.set(o);
         },
@@ -212,7 +212,7 @@
     data: function () { return { t: 0, h: 0, e: 0, o: 0 }; }, action: 'Start the ride!',
     say: function () { return 'Send every train up to the wheels. Then spin the number!'; },
     how: function (r) { return ['Every car holds ten. Send the trains up!', { at: r.a, say: 'A full wheel is 100. Now spin the number of riders.' }]; },
-    ask: function (r, G) { return tale(G, ['Big night!', 'Clown night!', 'Free popcorn night!', 'Pajama night!', 'The last night!']) + ' ' + r.a + ' trains bring ' + r.b + ' people each. How many people?'; },
+    ask: function (r, G) { return tale(G, ['Big night!', 'Clown night!', 'Popcorn night!', 'Pajama night!', 'The last night!']) + ' ' + r.a + ' trains bring ' + r.b + ' people each. How many in all?'; },
     win: function (r) { var h = Math.floor(r.m / 10), e = r.m % 10; return r.m + ' tens = ' + h + (h === 1 ? ' hundred' : ' hundreds') + ' and ' + e + ' tens. So ' + r.a + ' × ' + r.b + ' = ' + r.ans + '.'; },
     why: function (r) { return r.m + ' counts the cars. Each car holds ten. ' + r.m + ' tens, not ' + r.m + ' ones!'; },
     steps: function (r, slip) { var v = slip ? r.m : r.ans, out = [{ tap: 'send', times: r.a }]; [['hUp', Math.floor(v / 100)], ['eUp', Math.floor(v / 10) % 10], ['oUp', v % 10]].forEach(function (q) { if (q[1]) out.push({ tap: q[0], times: q[1] }); }); return out; },
@@ -222,7 +222,7 @@
       var W = Math.min(94 / cols, 44), H = 52 / rows, R = Math.min(W * 0.36, H * 0.35), at = function (i) { var ro = Math.floor(i / cols), m = Math.min(cols, n - ro * cols); return [50 + (i % cols - (m - 1) / 2) * W, 27 + (ro + 0.5) * H]; };
       var spot = function (id) { var q = at(Math.floor(id / 10)), a = (id % 10 * 36 - 90) * Math.PI / 180; return [q[0] + Math.cos(a) * R, q[1] + Math.sin(a) * R]; };
       var send = function () { if (d.t >= r.a) { sound('no'); X.say('All up! Now spin the number.'); return; } var from = d.t * r.k, i; d.t += 1; d.moved = true; show = -1; sound('toot'); for (i = 0; i < r.k; i++) fx.fly(st, '', [16 + i * 7, 88], spot(from + i), { html: '<svg viewBox="0 0 10 10">' + D.rect(1, 2, 8, 6, GOLD, 1.4) + K.txt(5, 6.900, 10, 4.6, '#2a1140') + '</svg>', size: 7, ms: 320 + i * 40, high: 14 }); var was = Math.floor(from / 10), now = Math.floor(d.t * r.k / 10); if (now > was) { sound('ding'); var q = at(now - 1); X.sk.after(420, function () { fx.boom(st, 'firework', q[0], q[1], { size: 0.7, colors: [GOLD, '#ffffff'] }); fx.note(st, q[0], q[1], '100!', GOLD); }); } if (d.t === r.a) X.say('All up! Now spin the number.'); };
-      K.hot(X, 'send', 41, 86.5, 78, 13, 'Send a train up to the wheels', send); var SW = K.touch(st, { x: 2, y: 80, w: 78, h: 13.5, z: 11, on: function () { return X.started() && !X.won() && d.t < r.a; }, tap: 'send', left: 'send', right: 'send', up: 'send', down: 'send' });
+      K.hot(X, 'send', 9.2 + r.k * 3.5, 86.5, 11 + r.k * 7, 13, 'Send a train up to the wheels', send); var SW = K.touch(st, { x: 2, y: 80, w: 78, h: 13.5, z: 11, on: function () { return X.started() && !X.won() && d.t < r.a; }, tap: function (x) { return x < 15.6 + r.k * 7 ? 'send' : null; }, left: 'send', right: 'send', up: 'send', down: 'send' });
       KEYS.forEach(function (k, i) { [['Up', 1, -5.2], ['Dn', -1, 5.2]].forEach(function (q) { K.hot(X, k + q[0], DX[i], 107.4 + q[2], 20, 10.2, (q[1] > 0 ? 'More ' : 'Fewer ') + ['hundreds', 'tens', 'ones'][i], function () { d[k] = (d[k] + q[1] + 10) % 10; d.moved = true; show = -1; sound('tick'); }); }); K.touch(st, { x: DX[i] - 10, y: 97, w: 20, h: 21, z: 11, on: function () { return X.started() && !X.won(); }, scrub: { y: [k + 'Dn', k + 'Up'] }, per: 6, tap: function (x, y) { return k + (y < 107.4 ? 'Up' : 'Dn'); } }); });
       return {
         draw: function () {
@@ -236,22 +236,20 @@
           o += D.text(11, 106, 'riders', 4.4, '#fff', 'middle', NAVY) + D.text(11, 111, 'in all', 4.4, '#fff', 'middle', NAVY); KEYS.forEach(function (q, i) { var g = P.grad(['#c9b8ff', '#ffffff', '#c9b8ff']), x = DX[i]; o += g.def + D.rect(x - 10, 97, 20, 21, '#e63946', 2.6) + D.rect(x - 8.8, 98, 17.6, 15, g.url, 1.6) + K.txt(x, 109.600, d[q], 11, '#2a1140') + D.path('M' + (x + 5) + ' 100.800l1.500 -1.600 1.500 1.600zM' + (x + 5) + ' 110.400l1.500 1.600 1.500 -1.600z', '#7a5aa8') + K.txt(x, 116.800, ['hundreds', 'tens', 'ones'][i], 3.4, '#fff'); });
           V.set(o);
         },
-        point: function () { if (d.t < r.a) return X.teach >= 1 ? [44, 92] : null; if (X.teach < 2) return null; var h = Math.floor(r.ans / 100), e = r.m % 10; return d.h !== h ? [35, 105] : d.e !== e ? [59, 105] : d.o ? [83, 105] : null; },
+        point: function () { if (d.t < r.a) return X.teach >= 1 ? [12 + r.k * 3.5, 92] : null; if (X.teach < 2) return null; var h = Math.floor(r.ans / 100), e = r.m % 10; return d.h !== h ? [35, 105] : d.e !== e ? [59, 105] : d.o ? [83, 105] : null; },
         miss: function () { var v = d.h * 100 + d.e * 10 + d.o; show = v; X.say(v < r.ans ? 'Only ' + v + ' riders? Look at all the empty cars!' : v + '? The wheels do not hold that many!'); fx.shake(st, 0.8); X.later(5000, function () { show = -1; X.say(X.askFor()); }); },
         win: function () { show = -1; X.say(r.m + ' tens is ' + r.ans + '. Every seat is full!'); party(X, 50, 55); }
       };
     }
   };
 
-  // the voice cannot say × ÷ −, so a lesson uses words
-  function aloud(l) { var f = function (t) { t = t.replace(/\s*×\s*/g, ' times ').replace(/\s*÷\s*/g, ' divided by ').replace(/−\s*/g, 'minus ').replace(/^\s+/, ''); return t.charAt(0).toUpperCase() + t.slice(1); }; return l.map(function (q) { return typeof q === 'object' ? { at: q.at, say: f(q.say) } : f(q); }); }
 
   S.shell.add('ferriswheel', function (spec) {
     SKY = SKIES[spec.sky] ? spec.sky : 'plum'; var of = function (G) { return JOB[G.r.job]; }, run = function (key) { return function (G) { var v = of(G)[key]; return typeof v === 'function' ? v(G.r, G) : v; }; };
     return K.build('ferriswheel', spec, {
       picks: ['🍿', '🍭', '🍦', '🍩', '🎈', '🧃'], pickKey: 'snacks', pickLabel: 'Pick this snack', lines: ['Pick a snack for Turbo!', 'Tap Turbo 3 times!'], intro: 'Pick a snack for Turbo. Tap him to run!', host: '🐹', hostLabel: 'Turbo the hamster', emoji: '🎡', done: 'The whole fair is lit!', last: 'Last ride of the night!', askSize: 4.5, cheerAt: [50, 94],
       read: function (o, name) { var k = ['cars', 'order', 'tens', 'trade'].filter(function (q) { return Array.isArray(o[q]); }); if (k.length !== 1) fail('ferriswheel', name + ' needs one of `cars`, `order`, `tens`, `trade`'); var r = JOB[k[0]].read(o, name); r.job = k[0]; return r; },
-      lesson: function (G) { return aloud(of(G).lesson(G.r)); }, how: function (G) { return aloud(of(G).how(G.r)); }, data: run('data'), say: run('say'), ask: run('ask'), action: run('action'), win: run('win'), why: run('why'), steps: function (G, slip) { return of(G).steps(G.r, slip); },
+      lesson: function (G) { return of(G).lesson(G.r); }, how: function (G) { return of(G).how(G.r); }, data: run('data'), say: run('say'), ask: run('ask'), action: run('action'), win: run('win'), why: run('why'), steps: function (G, slip) { return of(G).steps(G.r, slip); },
       check: function (r, d) { return JOB[r.job].check(r, d); }, trap: function (r, d) { return JOB[r.job].trap(r, d); }, ready: function (r, d) { return JOB[r.job].ready ? JOB[r.job].ready(r, d) : d.moved; },
       scene: function (X) { relight(X, X.index); return JOB[X.r.job].scene(X); }
     });

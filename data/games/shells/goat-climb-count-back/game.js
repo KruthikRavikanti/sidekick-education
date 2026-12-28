@@ -13,7 +13,7 @@ Sidekick.game(Sidekick.shell({
     { kind: "back", a: 12, b: 3, trap: 10 },
     { kind: "back", a: 11, b: 2, trap: 10 },
     { kind: "back", a: 10, b: 3, trap: 8 },
-    { kind: "back", a: 9, b: 1, ask: "9 − 1. Hop down 1 ledge!", trap: 7, why: "That was 2 hops. 9 − 1 is just 1 hop, to 8." },
+    { kind: "back", a: 9, b: 1, trap: 7, why: "That was 2 hops. 9 − 1 is just 1 hop, to 8." },
     { alt: [
       { kind: "back", a: 13, b: 3, trap: 11 },
       { kind: "back", a: 11, b: 4, trap: 8 },

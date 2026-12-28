@@ -12,7 +12,7 @@ Sidekick.game(Sidekick.shell({
     { from: [2, 1, 2], add: [1, 2, 3], trap: 19 },
     { from: [3, 1, 4], take: [1, 2, 3], trap: 29, hint: "A whole cracks into 12 shards here, not 10." },
     { from: [1, 3, 4], add: [1, 1, 2], trap: 9, hint: "Halves can be cut into fourths." },
-    { from: [4, 1, 2], take: [2, 5, 6], trap: 16, hint: "3 shards are loose and you need 5. Crack a whole one!" },
+    { from: [4, 1, 2], take: [2, 5, 6], trap: 14, hint: "3 shards are loose and you need 5. Crack a whole one!" },
     { alt: [{ from: [3, 1, 3], take: [1, 1, 2], trap: 13 }, { from: [2, 2, 3], add: [1, 3, 4], trap: 41 }, { from: [4, 1, 4], take: [2, 2, 3], trap: 29 }] },
   ],
 }));
