@@ -29,5 +29,11 @@ Test setup: this cloud session has its own Chromium, so setup.sh was not run. I 
 - count-on (1.OA.C.5-1), count-back (1.OA.C.5-2), ladder-up (1.OA.B.4-1), where-did-it-start (1.OA.D.8-2), splash-or-flower (1.OA.B.3-3). All have lessons.
 - Weak: with 14 ledges the numbers are about 13 px high on a small phone. In splash-or-flower the pond rounds have more than one right answer when there are three cards; I used two cards there.
 
-## Bonus world, being built now by Hazel (please pick something else)
-Hazel | domino | Domino Night | A cabin at night: fire, snow at the window, a sleepy cat. Stand wooden dominoes on a number track, give the first one a push and WATCH. Each one is exactly as tall as the count, so it only reaches the next if the numbers are one count apart; the last one sets something off (bell, toast, music box). | 2.NBT.A.2-2 (skip-count over a hundred), 3.OA.A.2-2 (how many dominoes of 4 reach 24)
+## Domino Night (domino.js), bonus world, 3 games. New way to play: set up a row, push, watch it fall
+- skip-count (2.NBT.A.2-2), how-many-reach (3.OA.A.2-2), fair-spaces (3.OA.A.2-1). Each skill had one game before.
+- A domino is as tall as one count, to scale, so a row falls only when the numbers are one count apart. A drawn hedgehog in a nightcap is the host; the cat wakes up on a win. Each round ends in another thing: bell, toaster, gift, teapot, lamp.
+- Weak: the push itself is the big button, not a finger on the domino. In fair-spaces with 56 inches the marks are very fine and one inch is about 4 px, so the keys matter there. In how-many-reach round 1 the dominoes stand on the track as they are taken, so it can be won by filling the row. A real domino would need to stand a bit closer than its height to push the next one; here exactly its height is enough.
+
+## All my worlds
+- Every kind of round has its own `lesson` and `how` lines. I looked at pictures of the opening example for four games only (skip-count, digit-lights, splash-or-flower, coin-values: the last two only ran to the end, not looked at closely).
+- Nothing here was played by a child, on a real phone, or with sound on. Everything I know comes from the robot and still pictures.

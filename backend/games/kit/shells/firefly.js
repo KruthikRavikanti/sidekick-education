@@ -52,6 +52,7 @@
   var MODES = {
     // ---------------------------------------------------------------- 16 = 10 + 6
     sum: {
+      how: function (G) { var r = G.r; return ['Drag a light onto the hook: a full ten, or just one.', { at: 1, say: 'Swipe the sky to catch the rest in the jar.' }]; },
       lesson: function (G) { var r = G.r; var k = r.n - 10; return ['The 1 in ' + r.n + ' is one full ten. Hang the big lantern.', { at: 1, say: 'Ten are lit. ' + r.n + ' needs ' + k + ' more.' }, { at: 1 + k, say: 'So ' + r.n + ' = 10 + ' + k + '.' }]; },
       read: function (o, nm) { if (!int(o.n, 11, 19) || o.trap !== o.n - 9) fail('firefly', nm + ': a sum needs `n` (11 to 19) and `trap` n - 9, the 1 and the ones'); return { n: o.n, trap: o.trap }; },
       data: function () { return { hook: 0, o: 0 }; },
@@ -93,6 +94,7 @@
     },
     // ---------------------------------------------------------------- how many more fill the ten frame?
     more: {
+      how: function (G) { var r = G.r; return ['Swipe the sky. Fireflies land in your leaf net.', { at: r.ans, say: 'Catch just enough to fill the empty spots.' }]; },
       lesson: function (G) { var r = G.r; var l = [], i; for (i = 1; i <= r.ans; i++) l.push(i); return ['The lantern has ten spots. ' + r.start + (r.start === 1 ? ' is' : ' are') + ' full.', { at: 1, say: 'Count only the empty spots: ' + l.join(', ') + '.' }, { at: r.ans, say: r.ans + ' more. ' + r.start + ' and ' + r.ans + ' make 10.' }]; },
       read: function (o, nm) { if (!int(o.start, 1, 9) || o.start === 5 || !int(o.trap, 1, 10) || o.trap === 10 - o.start) fail('firefly', nm + ' needs `start` (1 to 9, not 5) and a `trap` that is not 10 - start'); return { start: o.start, ans: 10 - o.start, trap: o.trap }; },
       data: function () { return { n: 0 }; },
@@ -125,6 +127,7 @@
     },
     // ---------------------------------------------------------------- count out exactly this many, then stop
     give: {
+      how: function (G) { var r = G.r; return ['Tap a sleepy firefly and it flies into the jar.', { at: r.n - 1, say: 'We need ' + r.n + '. Then we stop.' }]; },
       lesson: function (G) { var r = G.r; return ['Say one number for each firefly you wake.', { at: r.n - 1, say: 'Almost! One more makes ' + r.n + '.' }, { at: r.n, say: r.n + '! Stop, even if others still sleep.' }]; },
       read: function (o, nm) { if (!int(o.have, 6, 20) || !int(o.n, 2, 19) || o.n >= o.have || !int(o.trap, 1, 20) || o.trap === o.n || o.trap > o.have) fail('firefly', nm + ' needs `have` (6 to 20), `n` under it, and a `trap` up to have'); return { have: o.have, n: o.n, trap: o.trap, who: o.who || '🦔' }; },
       data: function () { return { up: [] }; },
@@ -156,6 +159,7 @@
     },
     // ---------------------------------------------------------------- what is each digit worth?
     digits: {
+      how: function (G) { var r = G.r; return ['Swipe under the first digit. That is the tens side.', { at: 10, say: 'Now swipe under the other one, the ones side.' }]; },
       lesson: function (G) { var r = G.r; var k = r.n - 10; return ['The first digit counts tens. 1 ten is ten fireflies.', { at: 10, say: 'Ten is full! The other digit counts ones: ' + k + '.' }, { at: r.n, say: '1 ten and ' + k + (k === 1 ? ' one' : ' ones') + ' make ' + r.n + '.' }]; },
       read: function (o, nm) { if (!int(o.n, 11, 19) || o.trap !== 1) fail('firefly', nm + ': digits needs `n` (11 to 19) and `trap` 1'); return { n: o.n, trap: 1 }; },
       data: function () { return { a: 0, b: 0 }; },
@@ -208,6 +212,7 @@
       ask: function (G) { return G.r.start ? 'Catch more until there are ' + G.r.n + '!' : 'Catch ' + G.r.n + ' fireflies!'; },
       action: 'Light it up!',
       win: function (G) { var r = G.r; return r.start ? 'Glowing! ' + r.start + ' and ' + (r.n - r.start) + ' more make ' + r.n + '.' : r.n > 10 ? 'Glowing! One full lantern of 10 and ' + (r.n - 10) + ' more is ' + r.n + '.' : 'Glowing! You caught ' + r.n + '.'; },
+      how: function (G) { return G.r.start ? ['Some fireflies are in already.', { at: 1, say: 'Swipe the sky until there are ' + G.r.n + '.' }] : ['Swipe across the sky to catch fireflies.', { at: Math.min(10, G.r.n), say: G.r.n > 10 ? 'The lantern is full. The rest go in the jar.' : 'Stop at ' + G.r.n + '.' }]; },
       lesson: function (G) { var r = G.r; return r.n > 10 ? [(r.start ? 'There are ' + r.start + ' already. ' : '') + 'First fill the lantern. It holds ten.', { at: 10 - r.start, say: 'Ten is full! ' + (r.n - 10) + ' more go in the jar.' }] : r.start ? ['There are ' + r.start + '. Count on from ' + r.start + '.', 'Stop at ' + r.n + '.'] : ['Say one number for each firefly.', 'Stop at ' + r.n + '.']; },
       why: function (G) { var r = G.r; return r.n > 10 && r.trap < 10 ? 'The 1 in ' + r.n + ' is one full lantern of ten. Fill it first!' : 'Count them again: you need ' + r.n + '.'; },
       steps: function (G, slip) { var v = (slip ? G.r.trap : G.r.n) - G.r.start; return v > 0 ? [{ tap: 'net', times: v }] : [{ tap: 'free', times: -v }]; },
@@ -244,7 +249,7 @@
         };
       }
     };
-    ['data', 'say', 'ask', 'win', 'why', 'steps', 'lesson'].forEach(function (k) { cfg[k] = fork(k, cfg[k]); });
+    ['data', 'say', 'ask', 'win', 'why', 'steps', 'lesson', 'how'].forEach(function (k) { cfg[k] = fork(k, cfg[k]); });
     cfg.action = function (G) { return G.r.kind ? MODES[G.r.kind].action(G) : 'Light it up!'; };
     var check = cfg.check, trap = cfg.trap, scene = cfg.scene;
     cfg.check = function (r, d) { return r.kind ? MODES[r.kind].check(r, d) : check(r, d); }; cfg.trap = function (r, d) { return r.kind ? MODES[r.kind].trap(r, d) : trap(r, d); };

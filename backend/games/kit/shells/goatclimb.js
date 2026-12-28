@@ -77,6 +77,7 @@
   var MODES = {
     // ---------------------------------------------------------------- start on the bigger number, hop up
     on: {
+      how: function (G) { var r = G.r; return ['Tap a flag to put the goat there.', { at: 1, say: 'Now hop up, ' + r.sm + ' ledges.' }]; },
       lesson: function (G) { var r = G.r; return [r.big + ' is the bigger number. Start there, not on 1!', { at: 1, say: 'Now ' + r.sm + ' hops. The first hop lands on ' + (r.big + 1) + '.' }, { at: 1 + r.sm, say: 'We hopped ' + run(r.big, r.sm) + '. So ' + r.a + ' + ' + r.b + ' = ' + r.ans + '.' }]; },
       read: function (o, nm) { if (!int(o.a, 1, 15) || !int(o.b, 1, 15) || o.a === o.b || o.a + o.b > 20 || Math.min(o.a, o.b) < 2 || Math.min(o.a, o.b) > 4 || !int(o.trap, 1, 22) || o.trap === o.a + o.b) fail(nm + ' needs `a` and `b` (the smaller one 2 to 4, 20 at most together) and a `trap`'); var big = Math.max(o.a, o.b), sm = Math.min(o.a, o.b); return { a: o.a, b: o.b, big: big, sm: sm, ans: o.a + o.b, trap: o.trap }; },
       data: function () { return { from: -1, at: -1 }; },
@@ -106,6 +107,7 @@
     },
     // ---------------------------------------------------------------- count back
     back: {
+      how: function (G) { var r = G.r; return ['The goat starts on ' + r.a + '. Swipe down to hop.', { at: r.b, say: r.b + (r.b === 1 ? ' hop' : ' hops') + ' down. Then stop.' }]; },
       lesson: function (G) { var r = G.r; return ['The goat stands on ' + r.a + '. Standing is not a hop.', { at: 1, say: 'The first hop lands on ' + (r.a - 1) + '.' }, { at: r.b, say: 'Hops: ' + run(r.a, -r.b) + '. So ' + r.a + ' − ' + r.b + ' = ' + r.ans + '.' }]; },
       read: function (o, nm) { if (!int(o.a, 3, 20) || !int(o.b, 1, 4) || o.b >= o.a || !int(o.trap, 0, 20) || o.trap === o.a - o.b) fail(nm + ' needs `a` (3 to 20), `b` (1 to 4) and a `trap`'); return { a: o.a, b: o.b, ans: o.a - o.b, trap: o.trap }; },
       data: function (G) { return { at: G.r.a }; },
@@ -133,6 +135,7 @@
     },
     // ---------------------------------------------------------------- how far up from 8 to 10? a ladder
     up: {
+      how: function (G) { var r = G.r; return ['The kid goat is up on ' + r.c + '. We are on ' + r.a + '.', { at: 1, say: 'Pull the ladder up, one rung for each ledge.' }]; },
       lesson: function (G) { var r = G.r; return ['We are on ' + r.a + '. The kid is on ' + r.c + '. How far up?', { at: 1, say: 'Each rung is 1 more: ' + run(r.a, r.ans) + '.' }, { at: r.ans, say: r.ans + (r.ans === 1 ? ' rung' : ' rungs') + '. So ' + r.c + ' − ' + r.a + ' = ' + r.ans + '.' }]; },
       read: function (o, nm) { if (!int(o.a, 1, 18) || !int(o.c, 2, 20) || o.c <= o.a || o.c - o.a > 8 || !int(o.trap, 1, 12) || o.trap === o.c - o.a) fail(nm + ' needs `a`, `c` (up to 20, 1 to 8 apart) and a `trap`'); return { a: o.a, c: o.c, ans: o.c - o.a, trap: o.trap }; },
       data: function () { return { n: 0 }; },
@@ -167,6 +170,7 @@
     },
     // ---------------------------------------------------------------- where did it begin?
     undo: {
+      how: function (G) { var r = G.r; return ['The goat already hopped down ' + r.b + '. Now it is on ' + r.c + '.', { at: 1, say: 'Slide the flag to where it began.' }]; },
       lesson: function (G) { var r = G.r; return ['The goat came DOWN ' + r.b + ' and landed on ' + r.c + '.', { at: 1, say: 'To find the start, go back UP ' + r.b + '.' }, { at: r.b, say: 'Up: ' + run(r.c, r.b) + '. It started on ' + r.ans + '.' }]; },
       read: function (o, nm) { if (!int(o.b, 1, 8) || !int(o.c, 0, 12) || o.b + o.c > 14 || !int(o.trap, 0, 14) || o.trap === o.b + o.c || o.trap === o.c) fail(nm + ' needs `b` (1 to 8), `c` (0 to 12), 14 at most together, and a `trap`'); return { b: o.b, c: o.c, ans: o.b + o.c, trap: o.trap }; },
       data: function (G) { return { n: G.r.c }; },
@@ -196,6 +200,7 @@
     },
     // ---------------------------------------------------------------- 8 - 3 is not 3 - 8
     cards: {
+      how: function (G) { var r = G.r; return ['The first card is the start, the second is hops down.', { at: 1, say: r.goal === 'pond' ? 'We want to land in the pond.' : 'We want to land on the flower.' }]; },
       lesson: function (G) { var r = G.r; var a = r.ans; return r.goal === 'pond' ? ['The pond is under 0. Start low, on ' + a[0] + '.', { at: 1, say: 'Then hop down ' + a[1] + '. That is more than ' + a[0] + '!' }, { at: 2, say: 'The ledges run out. ' + a[0] + ' − ' + a[1] + ' goes under 0.' }] : ['The first card is where we start. Put ' + a[0] + '.', { at: 1, say: 'The second card is hops down. Put ' + a[1] + '.' }, { at: 2, say: 'From ' + a[0] + ', down ' + a[1] + ' lands on ' + r.goal + '. Order matters!' }]; },
       read: function (o, nm) { var c = o.cards, i, j, a = null, pond = o.goal === 'pond'; if (!Array.isArray(c) || c.length < 2 || c.length > 4 || !c.every(function (v, i) { return int(v, 1, 11) && c.indexOf(v) === i; }) || !(pond || int(o.goal, 1, 11))) fail(nm + ' needs 2 to 4 different `cards` (1 to 11) and a `goal`: a ledge or "pond"'); for (i = 0; i < c.length; i++) for (j = 0; j < c.length; j++) if (!a && i !== j && (pond ? c[i] < c[j] : c[i] - c[j] === o.goal)) a = [c[i], c[j]]; if (!a) fail(nm + ': no two cards reach that goal'); return { cards: c, goal: pond ? 'pond' : o.goal, ans: a }; },
       data: function () { return { s: 0, h: 0 }; },
@@ -235,7 +240,7 @@
       picks: ['🔔', '🎀', '🌼', '🍀', '⭐', '🍓'], pickKey: 'gifts', pickLabel: 'Hang this on the goat', lines: ['Pick something for your goat to wear!', 'Tap the goat 3 times. Boing!'], intro: 'Dress up your goat. Then make it jump!',
       host: '🐐', hostLabel: 'Grandpa Goat', emoji: '🐐', done: 'The whole herd made it up!', last: 'Last climb. You can do it!', ear: true, askSize: 4.3, cheerAt: [68, 34],
       read: function (o, name) { var m = MODES[o.kind]; if (!m) fail(name + ' needs a `kind`: ' + Object.keys(MODES).join(', ')); var r = m.read(o, name); r.kind = o.kind; return r; },
-      data: via('data'), say: via('say'), ask: via('ask'), action: via('action'), win: via('win'), why: via('why'), steps: via('steps'), lesson: via('lesson'),
+      data: via('data'), say: via('say'), ask: via('ask'), action: via('action'), win: via('win'), why: via('why'), steps: via('steps'), lesson: via('lesson'), how: via('how'),
       check: function (r, d) { return MODES[r.kind].check(r, d); }, trap: function (r, d) { return MODES[r.kind].trap(r, d); }, ready: function (r, d) { var m = MODES[r.kind]; return m.ready ? m.ready(r, d) : !!d.moved; },
       scene: function (X) {
         var st = X.stage, V = K.view(X, 0, 24, 100, 92, 3, true), hooks, face = function () { return '<svg viewBox="-9 -17 18 19" style="width:100%;height:100%;overflow:visible"><g>' + goat(0, 0, 1, { wear: X.step() ? X.pick() : null }) + '</g></svg>'; };

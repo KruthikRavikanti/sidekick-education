@@ -79,6 +79,7 @@
   var MODES = {
     // ---------------------------------------------------------------- pop whole boxes, count by tens
     count: {
+      how: function (G) { var r = G.r; return ['The orange key pops a whole box of ten.', { at: 1, say: 'Pop boxes until you reach ' + r.to + '.' }]; },
       lesson: function (G) { var r = G.r; var n = (r.to - r.start) / 10, l = [], v; for (v = r.start + 10; v <= r.to; v += 10) l.push(v); return [(r.start ? 'We have ' + r.start + ' already. ' : '') + 'One box is ten, so we count by tens.', { at: 1, say: 'Each new box is ten more: ' + l.slice(0, 4).join(', ') + (l.length > 4 ? '...' : '.') }, { at: n, say: 'Stop at ' + r.to + '. No loose pieces!' }]; },
       read: function (o, nm) { var s = o.start || 0, t = pair(o, nm); if (!int(o.to, 20, 100) || o.to % 10 || !int(s, 0, 90) || s % 10 || s >= o.to || t[0] * 10 < s) fail(nm + ' needs `to` (20 to 100 by tens), `start` less than it, and `trap` [boxes, pieces]'); return { to: o.to, start: s, trap: t }; },
       data: function (G) { return { t: G.r.start / 10, o: 0 }; },
@@ -106,6 +107,7 @@
     },
     // ---------------------------------------------------------------- hang the lost number tags
     tags: {
+      how: function (G) { var r = G.r; return ['The number tags blew off these boxes.', { at: 1, say: 'Drag each tag back to its own box.' }]; },
       lesson: function (G) { var r = G.r; var h = r.holes[0], a = r.ans[0]; return ['Each box holds ten, so each tag is ten more.', { at: 1, say: h ? 'After ' + r.full[h - 1] + ' comes ' + a + ', not ' + (r.full[h - 1] + 1) + '.' : 'The first box is ' + a + '.' }, { at: r.ans.length, say: 'Now read them all: ' + r.full.slice(0, 5).join(', ') + '...' }]; },
       read: function (o, nm) { var l = o.line, gaps; if (!Array.isArray(l) || l.length < 4 || l.length > 10 || !Array.isArray(o.tags)) fail(nm + ' needs `line` (4 to 10 numbers, 0 for a lost one) and `tags`'); var f = l.findIndex(function (v) { return v > 0; }), full = l.map(function (v, i) { return l[f] + (i - f) * 10; }); gaps = l.map(function (v, i) { return v ? -1 : i; }).filter(function (i) { return i >= 0; }); var ans = gaps.map(function (i) { return full[i]; }); if (!gaps.length || gaps.length > 3 || o.tags.length > 5 || !ans.concat(o.trap || [0]).every(function (v) { return o.tags.indexOf(v) >= 0; }) || (o.trap || []).length !== gaps.length || l.some(function (v, i) { return v && v !== full[i]; })) fail(nm + ': the line must go by tens, and `tags` must hold every lost number and the `trap` ones'); return { full: full, holes: gaps, ans: ans, tags: o.tags, trap: o.trap }; },
       data: function () { return { on: [] }; },
@@ -138,6 +140,7 @@
     },
     // ---------------------------------------------------------------- how many boxes will hold it?
     pour: {
+      how: function (G) { var r = G.r; return [r.n + ' pieces will pour out of the cart.', { at: 1, say: 'Set out boxes first, so they all fit.' }]; },
       lesson: function (G) { var r = G.r; var t = r.n / 10; return ['A box holds ten. A cup holds just one.', { at: 1, say: 'The ' + t + ' in ' + r.n + ' means ' + t + ' tens. So ' + t + ' boxes!' }, { at: t, say: t + ' tens, and the 0 means no ones left over.' }]; },
       read: function (o, nm) { var t = pair(o, nm); if (!int(o.n, 10, 90) || o.n % 10 || t.length !== 2 || t[0] > 9 || t[1] > 9 || t[0] * 10 + t[1] === o.n) fail(nm + ' needs `n` (10 to 90, whole tens) and `trap` [boxes, cups] that does not hold n'); return { n: o.n, trap: t }; },
       data: function () { return { t: 0, o: 0 }; },
@@ -168,6 +171,7 @@
     },
     // ---------------------------------------------------------------- hundreds: load the sled
     load: {
+      how: function (G) { var r = G.r; return ['A crate is 100, a box is 10, a piece is 1.', { at: 1, say: 'Load the sled with ' + r.n + '.' }]; },
       lesson: function (G) { var r = G.r; var h = r.n / 100; return ['One crate is 100. That is ten boxes!', { at: 1, say: r.n + ' has a ' + h + ' in the hundreds place. ' + h + ' crates.' }, { at: h, say: h + ' hundreds, 0 tens, 0 ones. Nothing loose!' }]; },
       read: function (o, nm) { var t = pair(o, nm); if (!int(o.n, 100, 900) || o.n % 100 || t.length !== 3 || t[0] * 100 + t[1] * 10 + t[2] === o.n) fail(nm + ' needs `n` (100 to 900, whole hundreds) and `trap` [crates, boxes, pieces] that is not n'); return { n: o.n, trap: t }; },
       data: function () { return { h: 0, t: 0, o: 0 }; },
@@ -190,6 +194,7 @@
     },
     // ---------------------------------------------------------------- hundreds: turn the number wheels
     reel: {
+      how: function (G) { var r = G.r; return ['Count the crates on the sled. Each is 100.', { at: 1, say: 'Swipe the wheels to write that number.' }]; },
       lesson: function (G) { var r = G.r; var h = r.n / 100; return ['Count the crates: ' + h + '. Each one is 100.', { at: 1, say: h + ' crates is ' + h + ' hundreds. Turn the hundreds wheel.' }, { at: h, say: 'No boxes, no loose pieces: 0 and 0. That is ' + r.n + '.' }]; },
       read: function (o, nm) { if (!int(o.n, 100, 900) || o.n % 100 || !int(o.trap, 1, 999) || o.trap === o.n) fail(nm + ' needs `n` (100 to 900, whole hundreds) and a different `trap` under 1000'); return { n: o.n, trap: o.trap }; },
       data: function () { return { a: [0, 0, 0] }; },
@@ -217,6 +222,7 @@
     },
     // ---------------------------------------------------------------- give tens away
     take: {
+      how: function (G) { var r = G.r; return ['These are boxes of ten. Our friend wants ' + r.b + '.', { at: 1, say: 'Swipe a box down to give it away.' }]; },
       lesson: function (G) { var r = G.r; var a = r.a / 10, b = r.b / 10; return [(r.mouse ? 'Mouse took ' + b + ' of ' + a + ' pieces. We take boxes. ' : '') + r.a + ' is ' + a + ' boxes. ' + r.b + ' is ' + b + ' boxes.', { at: 1, say: 'Give away ' + b + ' whole boxes, not ' + b + ' pieces.' }, { at: b, say: (a - b) + ' boxes are left. ' + (a - b) + ' tens is ' + (r.a - r.b) + '.' }]; },
       read: function (o, nm) { var t = pair(o, nm); if (!int(o.a, 20, 90) || o.a % 10 || !int(o.b, 10, 80) || o.b % 10 || o.b >= o.a || t.length !== 2 || t[0] * 10 + t[1] === o.b) fail(nm + ' needs `a` and `b` (whole tens, b smaller) and `trap` [boxes, pieces] that is not b'); return { a: o.a, b: o.b, trap: t, mouse: !!o.mouse }; },
       data: function () { return { t: 0, o: 0 }; },
@@ -246,6 +252,7 @@
     },
     // ---------------------------------------------------------------- build what is left
     left: {
+      how: function (G) { var r = G.r; return [r.mouse ? 'Mouse has single pieces. We have boxes of ten.' : r.a + ' went into the tent and ' + r.b + ' got eaten.', { at: 1, say: 'Put what is left on the shelf below.' }]; },
       lesson: function (G) { var r = G.r; var a = r.a / 10, b = r.b / 10, m = a - b; return [r.mouse ? 'Mouse shows ' + a + ' − ' + b + ' = ' + m + ' with single pieces.' : r.a + ' is ' + a + ' boxes. ' + r.b + ' is ' + b + ' boxes.', { at: 1, say: a + ' boxes take away ' + b + ' boxes is ' + m + (m === 1 ? ' box.' : ' boxes.') }, { at: m, say: m + (m === 1 ? ' box' : ' boxes') + ' of ten is ' + m * 10 + ', not ' + m + '.' }]; },
       read: function (o, nm) { var r = MODES.take.read({ a: o.a, b: o.b, trap: [0, 0], mouse: o.mouse }, nm), t = pair(o, nm); if (t.length !== 2 || t[0] * 10 + t[1] === r.a - r.b) fail(nm + ' needs `trap` [boxes, pieces] that is not what is left'); r.trap = t; return r; },
       data: function () { return { t: 0, o: 0 }; },
@@ -304,7 +311,7 @@
       picks: ['🐼', '🦊', '🐰', '🐨', '🐯', '🐷'], pickKey: 'guests', pickLabel: 'Invite this friend', lines: ['Who is hungry? Pick a friend!', 'Pop the corn! Tap 3 times!'], intro: 'Pick a hungry friend. Then pop the corn!',
       host: '🐻', hostLabel: 'Bear, who runs the popcorn cart', emoji: '🍿', done: 'All the lights are on!', last: 'Last order. You can do it!', ear: true, askSize: 4.3, cheerAt: [50, 38],
       read: function (o, name) { var m = MODES[o.kind]; if (!m) fail(name + ' needs a `kind`: ' + Object.keys(MODES).join(', ')); var r = m.read(o, name); r.kind = o.kind; return r; },
-      data: via('data'), say: via('say'), ask: via('ask'), action: via('action'), win: via('win'), why: via('why'), steps: via('steps'), lesson: via('lesson'),
+      data: via('data'), say: via('say'), ask: via('ask'), action: via('action'), win: via('win'), why: via('why'), steps: via('steps'), lesson: via('lesson'), how: via('how'),
       check: function (r, d) { return MODES[r.kind].check(r, d); }, trap: function (r, d) { return MODES[r.kind].trap(r, d); }, ready: function (r, d) { var m = MODES[r.kind]; return m.ready ? m.ready(r, d) : !!d.moved; },
       scene: function (X) {
         var st = X.stage, V = K.view(X, 0, 24, 100, 92, 3, true), n = 0, hooks;

@@ -84,6 +84,7 @@
   var MODES = {
     // ---------------------------------------------------------------- scrub and find
     find: {
+      how: function (G) { var r = G.r; return ['Rub a muddy coin to see who is under there.', { at: 3, say: 'It is a ' + NAME[r.want] + '! Drag it to the towel.' }]; },
       lesson: function (G) { var r = G.r; var w = NAME[r.want]; return [LOOKS[r.want] + (r.want === 'd' || r.want === 'q' ? ' Its edge is bumpy.' : ' Its edge is smooth.'), 'Rub off the mud. Look at the color, then the size.', { at: 4, say: 'Yes, a ' + w + '! Every ' + w + ' goes on the towel.' }]; },
       read: function (o, nm) { if (!letters(o.pile, 'pndq') || o.pile.length > 6 || o.pile.indexOf(o.want) < 0 || !(typeof o.trap === 'string' && o.trap !== o.want && o.pile.indexOf(o.trap) >= 0)) fail(nm + ' needs `pile` (up to 6 of p n d q), `want` in it, and a `trap` coin in it'); return { want: o.want, pile: o.pile, flip: o.flip || [], trap: o.trap }; },
       data: function (G) { return { on: [], mud: G.r.pile.map(function () { return 3; }) }; },
@@ -126,6 +127,7 @@
     },
     // ---------------------------------------------------------------- the coin scale
     scale: {
+      how: function (G) { var r = G.r; return ['This is a ' + NAME[r.coin] + '. Tap the bucket to add pennies.', { at: r.ans, say: 'Stop when the scale is level.' }]; },
       lesson: function (G) { var r = G.r; var a = r.ans, w = NAME[r.coin]; return a === 1 ? ['A penny is worth 1 cent.', { at: 1, say: 'One penny is worth one penny. Level!' }] : ['The scale is level when both sides are worth the same.', { at: 1, say: 'A ' + w + ' is one coin, but it is worth ' + a + ' pennies.' }, { at: a, say: a + ' pennies. Level! A ' + w + ' is ' + a + ' cents.' }]; },
       read: function (o, nm) { if ('pnd'.indexOf(o.coin) < 0 || !(o.trap >= 1 && o.trap <= 12) || o.trap === VAL[o.coin]) fail(nm + ' needs `coin` (p, n or d) and a `trap` from 1 to 12'); return { coin: o.coin, ans: VAL[o.coin], trap: o.trap, back: !!o.back }; },
       data: function () { return { n: 0 }; },
@@ -162,6 +164,7 @@
     },
     // ---------------------------------------------------------------- 25 cents of bubbles
     tub: {
+      how: function (G) { var r = G.r; return ['Each spot in the tub is 1 cent. Drag in coins.', { at: 1, say: 'Fill every spot for the quarter.' }]; },
       lesson: function (G) { var r = G.r; var v = 25 - r.start, l = r.start ? [r.start] : [], n = 0; ['d', 'n', 'p'].forEach(function (t) { while (r.use.indexOf(t) >= 0 && v >= VAL[t]) { v -= VAL[t]; l.push(VAL[t]); n += 1; } }); return ['A quarter is worth 25 cents. That is 25 spots to fill.', { at: 1, say: r.use.map(function (t) { return 'A ' + NAME[t] + ' fills ' + VAL[t]; }).join('. ') + '.' }, { at: n, say: (l.length < 7 ? l.join(' + ') + ' = 25. ' : '') + 'Full! That is one quarter.' }]; },
       read: function (o, nm) { var u = o.use || ['d', 'n', 'p'], s = o.start || 0; if (!letters(u, 'pnd') || !(s >= 0 && s < 25) || !(o.trap > s && o.trap <= 30) || o.trap === 25) fail(nm + ' needs `use` (from p n d), `start` under 25 and a `trap` more than `start`'); return { use: u, start: s, trap: o.trap }; },
       data: function (G) { return { n: G.r.start, h: [] }; },
@@ -197,6 +200,7 @@
     },
     // ---------------------------------------------------------------- water as high as the coin is worth
     line: {
+      how: function (G) { var r = G.r; return ['Each coin rides on its own water jet.', { at: 1, say: 'Drag them on, ' + (r.down ? 'most cents first.' : 'fewest cents first.') }]; },
       lesson: function (G) { var r = G.r; return ['Do not look at the size. Think of the cents.', { at: 1, say: r.ans.map(function (t) { return 'A ' + NAME[t] + ' is ' + VAL[t]; }).join(', ') + '.' }, { at: r.ans.length, say: r.ans.map(function (t) { return VAL[t]; }).join(', ') + '. ' + (r.down ? 'Down like a slide!' : 'Up like stairs!') }]; },
       read: function (o, nm) { if (!letters(o.coins, 'pndq') || o.coins.length < 2 || o.coins.length > 4 || o.coins.some(function (t, i) { return o.coins.indexOf(t) !== i; })) fail(nm + ' needs `coins`: 2 to 4 different ones of p n d q'); var up = o.down ? -1 : 1, by = function (f) { return o.coins.slice().sort(function (a, b) { return (f[a] - f[b]) * up; }); }, r = { coins: o.coins, down: !!o.down, ans: by(VAL), trap: by(SIZE) }; if (r.ans.join() === r.trap.join()) fail(nm + ': size order and value order are the same here'); return r; },
       data: function () { return { on: [] }; },
@@ -234,6 +238,7 @@
     },
     // ---------------------------------------------------------------- pay for the wash
     pay: {
+      how: function (G) { var r = G.r; return ['The board shows the price: ' + cents(r.price) + '.', { at: 1, say: 'Drag coins in until every spot is full.' }]; },
       lesson: function (G) { var r = G.r; var a = r.ans; return ['We need ' + cents(r.price) + ' with ' + (r.slots === 1 ? 'just 1 coin.' : r.slots + (r.price > 100 ? ' pieces of money.' : ' coins.')), { at: 1, say: 'A ' + NAME[a[0]] + ' is ' + VAL[a[0]] + ' cents.' + (a[1] && a[1] !== a[0] ? ' A ' + NAME[a[1]] + ' is ' + VAL[a[1]] + '.' : a[0] === 'd' ? ' A nickel is only 5.' : '') }, { at: a.length, say: a.map(function (t) { return VAL[t]; }).join(' + ') + (a.length > 1 ? ' = ' + r.price : '') + ' cents. That pays for it!' }]; },
       read: function (o, nm) { var u = o.purse || ['p', 'n', 'd', 'q', 'b'], sum = function (l) { return l.reduce(function (a, t) { return a + VAL[t]; }, 0); }; if (!letters(u, 'pndqb') || !letters(o.ans, u.join('')) || !letters(o.trap, u.join('')) || sum(o.ans) !== o.price || sum(o.trap) === o.price || o.ans.length !== o.slots || o.trap.length !== o.slots || o.slots > 4) fail(nm + ' needs `price`, `slots` (1 to 4), `ans` that adds to the price and a `trap`, both with that many coins'); return { price: o.price, slots: o.slots, purse: u, ans: o.ans, trap: o.trap, car: o.car || '🚙' }; },
       data: function () { return { paid: [] }; },
@@ -278,7 +283,7 @@
       picks: ['🦆', '🐸', '🐢', '🐳', '🐙', '🦀'], pickKey: 'toys', pickLabel: 'Bring this bath toy', lines: ['Pick a bath toy!', 'Rub the muddy coin 3 times!'], intro: 'Pick a bath toy. Then rub a muddy coin!',
       host: '🦝', hostLabel: 'Raccoon, who runs the wash', emoji: '🫧', done: 'Every coin is clean!', last: 'Last wash. You can do it!', ear: true, askSize: 4.3, cheerAt: [50, 42],
       read: function (o, name) { var m = MODES[o.kind]; if (!m) fail(name + ' needs a `kind`: ' + Object.keys(MODES).join(', ')); var r = m.read(o, name); r.kind = o.kind; return r; },
-      data: via('data'), say: via('say'), ask: via('ask'), action: via('action'), win: via('win'), why: via('why'), steps: via('steps'), lesson: via('lesson'),
+      data: via('data'), say: via('say'), ask: via('ask'), action: via('action'), win: via('win'), why: via('why'), steps: via('steps'), lesson: via('lesson'), how: via('how'),
       check: function (r, d) { return MODES[r.kind].check(r, d); }, trap: function (r, d) { return MODES[r.kind].trap(r, d); }, ready: function (r, d) { var m = MODES[r.kind]; return m.ready ? m.ready(r, d) : !!d.moved; },
       scene: function (X) {
         var st = X.stage, V = K.view(X, 0, 26, 100, 92, 3, true), lv = 3, c = 'q', hooks;
