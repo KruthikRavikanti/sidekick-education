@@ -5,7 +5,7 @@ Sidekick.game(Sidekick.shell({
   shell: "candy",
   title: "Candy Factory: Open a Case",
   emoji: "🍭",
-  premise: "Big orders today. There are cases of 100, boxes of 10 and loose candies, and sometimes a whole shelf is empty.",
+  premise: "Big orders today. There are cases of 100, boxes of 10 and loose candies. Sometimes a whole shelf is empty.",
   outro: "When a place has zero, go one place further left. Open a hundred into ten tens, then a ten into ten ones.",
   hint: "Bag not full? Open a box. No boxes? Open a case first, then one of its boxes.",
   tag: "stuck_at_zero",

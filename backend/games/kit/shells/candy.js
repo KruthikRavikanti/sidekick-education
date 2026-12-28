@@ -81,7 +81,7 @@
       }
       return steps;
     }
-    function build(o, index, solo, name) {
+    function build(o, index, solo, name, demo) {
       var r = read(o, name), P = r.P, add = r.kind === 'add', onDone = null, onMissed = null;
       var teach = solo ? 0 : (o.teach == null ? (index === 0 ? 2 : index === 1 ? 1 : 0) : +o.teach);
       var hints = solo ? [] : (Array.isArray(o.hints) ? o.hints : o.hint ? [o.hint] : Array.isArray(spec.hints) ? spec.hints : spec.hint ? [spec.hint] : []);
@@ -94,7 +94,17 @@
       var dial = function (n) { return split(n, P).map(function (d, p) { return d === 0 ? null : d <= 5 ? { tap: 'up' + L(p), times: d } : { tap: 'down' + L(p), times: 10 - d }; }).filter(Boolean); };
       var prob = add ? r.nums.join(' + ') : r.nums[0] + ' − ' + r.nums[1];
       var H = add ? 104 : 118;
+      var tapped = add ? '' : moves(r).map(function (q) { return q.tap; }).join(), opened = tapped.indexOf('pileH') < 0 ? 'Opening a box gave ten more loose candies.' : tapped.indexOf('pileT') < 0 ? 'Opening a case gave ten more boxes.' : 'A case gave ten boxes. A box gave ten loose candies.';
+      // the words of the opening example (`how`, what to do) and of a lesson after two misses (`lines`, why)
+      var talk = function () {
+        var c = r.c, m = moves(r), n = m.length, b = split(r.ans, P), all = n + dial(r.ans).reduce(function (s, q) { return s + q.times; }, 0), ones = c[P - 1], nb = function (v, p) { return v + ' ' + (p === P - 1 ? 'loose' : v === 1 ? ONE[p] : MANY[p]); };
+        var end = { at: all, say: b.map(function (v, p) { return v + ' ' + (v === 1 ? PLACE[p].slice(0, -1) : PLACE[p]); }).join(', ') + '. That is ' + r.ans + '!' };
+        if (add) return { how: ['Ten candies fill a tray. Tap it and they hop into a box.', { at: n, say: 'Now set the numbers under the piles.' }], lines: P === 2 ? [ones + ' loose candies! Every 10 of them make a box.', { at: n, say: 'Count the new ' + (n > 1 ? 'boxes' : 'box') + ' too: ' + c[0] + ' + ' + n + ' = ' + b[0] + ' boxes.' }, end] : ['Ten loose ones make a box. Ten boxes make a case.', { at: n, say: 'All packed. Now nothing has more than 9.' }, end] };
+        var p = P - 1; while (p > 0 && c[p] >= r.need[p]) p -= 1; var deep = P === 3 && p === 2 && m[1] && m[1].tap === 'pileH';
+        return { how: ['Tap Give. What the bag wants hops in.', { at: 1, say: 'Not full yet? Open a ' + (P === 3 ? 'case or a box' : 'box') + ', then Give again.' }, { at: n, say: 'Now set how many are left.' }], lines: ['The bag wants ' + nb(r.need[p], p) + '. We have ' + c[p] + '. Not enough!', { at: 1, say: deep ? 'And no boxes to open! So open a case first: 10 boxes.' : 'So open a ' + ONE[p - 1] + '. Same candy, now it is 10 ' + (p === P - 1 ? 'loose ones' : 'boxes') + '.' }, { at: n, say: 'The bag is full. Now just read what is left.' }, end] };
+      }();
       return {
+        how: talk.how, lines: talk.lines, askNow: function () { return add ? prob + '. How many candies in all?' : 'We have ' + r.nums[0] + '. The bag takes ' + r.nums[1] + '. How many are left?'; }, comeBack: function () { teach = solo ? 1 : 2; this.back = true; },   // after a lesson the help stays on
         id: 'candy' + (index + 1), phase: solo ? 'solo' : 'guided', action: add ? 'Ship it!' : 'Done!', scene: 'paper', height: H,
         say: o.say || (solo ? 'Last one, all by yourself. ' + (add ? 'Pack every 10, then set how many candies there are.' : 'Fill the bag, then set how many candies are left.')
           : add ? (teach === 2 ? 'How many candies in all? A box holds 10. Follow the two steps next to the candy maker.'
@@ -104,7 +114,7 @@
             : teach === 1 ? 'The same two steps. Fill the bag, then set how many candies are left.'
             : 'No counting help now. Fill the bag, then count what is left for yourself.')),
         hints: hints.slice(0, 3),
-        win: solo ? '' : str(o.win || (add ? prob + ' = ' + r.ans + '. Ten loose candies became one more box.' : prob + ' = ' + r.ans + '. Opening a box gave ten more loose candies.')),
+        win: solo ? '' : str(o.win || (add ? prob + ' = ' + r.ans + (moves(r).length > 1 ? '. Every ten loose candies became one more box.' : '. Ten loose candies became one more box.') : prob + ' = ' + r.ans + '. ' + opened)),
         setup: function (stage, sk) {
           // every piece carries a tag: which order it came with (0, 1, 2...), or 'mix' for a box packed from loose candies
           var tags = r.c.map(function () { return []; }), k;
@@ -166,11 +176,11 @@
           var pileHtml = function (p, cue) {
             var list = tags[p].filter(function (t) { return t === 'mix' || t < landed; }), n = list.length, ones = p === P - 1, top = P === 3 && p === 0, out = '', i, j, s;
             if (ones) {
-              s = P === 3 ? (n > 20 ? 2.5 : 3.5) : 4.1;
+              s = P === 3 ? (n > 20 ? 2.5 : 3.5) : n > 20 ? 3.1 : 4.1;   // three trays need smaller candies, or the words under them are cut off
               for (j = 0; j < Math.max(1, Math.ceil(n / 10)); j++) {
                 var inFrame = Math.min(10, n - j * 10), glow = inFrame === 10 && add, cells = '';
                 for (i = 0; i < 10; i++) cells += i < inFrame ? piece('candy', s, list[j * 10 + i]) : '<span style="width:' + s + 'cqw;height:' + s + 'cqw;box-sizing:border-box;border-radius:50%;border:.3cqw dashed #cfc6b0"></span>';
-                out += '<div style="display:grid;grid-template-columns:repeat(5,' + s + 'cqw);gap:.35cqw;padding:.5cqw;border-radius:1.4cqw;border:.35cqw solid ' + (glow ? INK : '#cfc6b0') + ';background:' + (glow ? '#ffe38a' : '#f6f0e4') + (glow && !won ? ';animation:sk-pulse 1.3s ease-in-out infinite' : '') + '">' + cells + '</div>';
+                out += '<div style="display:grid;grid-template-columns:repeat(5,' + s + 'cqw);gap:.35cqw;' + 'padding:.5cqw;border-radius:1.4cqw;border:.35cqw solid ' + (glow ? INK : '#cfc6b0') + ';background:' + (glow ? '#ffe38a' : '#f6f0e4') + (glow && !won ? ';animation:sk-pulse 1.3s ease-in-out infinite' : '') + '">' + cells + '</div>';
               }
             } else {
               s = top ? 6.2 : P === 3 ? (n <= 10 ? 5.2 : n <= 15 ? 4.8 : n <= 20 ? 4.3 : 2.6) : (n <= 5 ? 7 : n <= 10 ? 6.2 : n <= 15 ? 5.2 : n <= 20 ? 4.4 : 3.3);
@@ -238,12 +248,12 @@
             floor.set({ html: '<div style="width:100%;height:100%;display:flex;align-items:center;gap:1.4cqw;font:700 ' + size.toFixed(2) + 'cqw/1 Fredoka,sans-serif;color:' + INK + ';white-space:nowrap">' + prob + ' = <span style="background:' + (won ? '#b7e4a8' : '#ffd45c') + ';border:.4cqw solid ' + K.EDGE + ';border-radius:1.8cqw;padding:.3cqw 1.8cqw">' + shown + '</span></div>', w: 60, h: 11 });
             // the hand points at the one thing to do next
             var at = !guide ? null : n.step === 1 && n.pile != null ? [BX[n.pile][0] + BX[n.pile][1] - 3.4, PY + BH - 2.4] : n.step === 1 && n.give ? [80, 50] : n.step === 1 && n.undo ? [72, 19] : n.step === 2 && teach === 2 && !dialled ? [cx(0) + 9, DY + 5] : null;
-            if (at) { hand.show(); hand.moveTo(at[0], at[1]); } else hand.hide();
+            if (at && !demo) { hand.show(); hand.moveTo(at[0], at[1]); } else hand.hide();
             ask.set(nowText());
             floor.data.c = c; floor.data.g = g.slice(); floor.data.lab = lab.slice();
           };
           for (k = 0; k < total; k++) stage.sprite({ id: 'star' + k, emoji: tally[k] === true ? '⭐' : tally[k] === false ? '🍬' : '⚪', size: 3.8, x: 96.6 - (total - 1 - k) * 5, y: 4.4, z: 6, label: 'Round ' + (k + 1) });
-          var mark = function (good) { if (tally[index] === undefined) tally[index] = good; var s = stage.get('star' + index); if (s) s.set({ emoji: tally[index] ? '⭐' : '🍬' }).pop(); };
+          var mark = function (good) { if (demo) return; if (tally[index] === undefined) tally[index] = good; var s = stage.get('star' + index); if (s) s.set({ emoji: tally[index] ? '⭐' : '🍬' }).pop(); };
           draw();
           // the orders come in one after another, each in its own color. Any tap skips ahead.
           if (add) {
@@ -268,12 +278,12 @@
             draw(); tell(text, 5000);
           };
           onDone = function () {
-            won = true; landed = 99; wave += 1; mark(sk.round.attempts <= 1); sound('yes'); worker.pop(); showCount = true; feel('🎉'); draw(); K.cheer(stage, sk, K.streak(tally, index), 36, 26);
+            won = true; landed = 99; wave += 1; mark(sk.round.attempts <= 1); sound('yes'); worker.pop(); showCount = true; feel('🎉'); draw(); if (!demo) K.cheer(stage, sk, K.streak(tally, index), 36, 26);
             ask.set(index === total - 1 ? 'That is the last one!' : prob + ' = ' + r.ans + '!');
             if (add) {
               // the wow moment: the boxes ride out to the truck (or train, or boat) and it drives off
               [0, 1, 2].forEach(function (i) { sk.after(250 + i * 160, function () { var b = stage.sprite({ emoji: '📦', size: 6, x: cx(P - 2), y: PY + BH / 2, z: 30 }); b.moveTo(89, 12.4); sk.after(430, function () { b.remove(); guest.pop(); }); }); });
-              sk.after(1100, function () { stage.burst(89, 12, ['✨', '⭐']); sound('toot'); guest.moveTo(126, 12.4); });
+              sk.after(1100, function () { stage.burst(89, 12, ['✨', '⭐']); sound('toot'); if (!demo) guest.moveTo(126, 12.4); });
             } else {
               // the wow moment: the full bag goes to the customer
               var gift = stage.sprite({ emoji: '🛍️', size: 8, x: 39, y: 43.4, z: 30 });
@@ -296,12 +306,17 @@
         ready: function (stage) { var f = stage.get('floor'); return !!f && join(f.data.lab) > 0; }
       };
     }
+    // a sister round for the opening example and for "Let's do one together": the same kind of problem with other numbers, full help, and nothing in it is counted
+    var used = [], sort = function (x) { return (x.add ? 'add' : 'take') + (x.add || x.take).length + (x.take && x.take[0] > 99 ? Math.floor(x.take[0] / 10) % 10 === 0 : ''); }, sister = function (i, easy) {
+      var me = used[i], list = rounds.slice(0, last), back = list.slice(0, i).reverse(), on = list.slice(i + 1), pool = easy ? on.concat(back) : back.concat((rounds[last].alt || []).filter(function (x) { return x !== me; }), on);
+      var best = pool.filter(function (x) { return sort(x) === sort(me); })[0], D = build(Object.assign({}, best || me, { teach: 2 }), Math.min(i, last - 1), false, 'a lesson', true); D.same = !best; return D;
+    };
     var last = rounds.length - 1, made = rounds.map(function (o, i) {
       var solo = i === last, pick = solo && Array.isArray(o.alt) && o.alt.length ? S.pick(o.alt) : o;
       if (solo && Array.isArray(o.alt)) o.alt.forEach(function (v, k) { read(v, 'the last round, variant ' + (k + 1)); });
-      return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
+      used[i] = pick; return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
     });
-    return { title: spec.title, emoji: spec.emoji || '🍬', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🏆', rounds: made };
+    return { demo: sister, title: spec.title, emoji: spec.emoji || '🍬', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🏆', rounds: made };
   }
   S.shell.add('candy', candy);
 })();
