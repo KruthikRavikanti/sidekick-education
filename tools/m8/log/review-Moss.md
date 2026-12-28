@@ -21,3 +21,6 @@
   Smallest example: `intro: 'Pick your crew.'` in choreo.js. Easiest fix: count the sentences of `cfg.intro`, or give every `intro` two sentences. Worlds with one sentence:
   boxstudio capsules choreo freethrow hypeindex marblemayhem piratecrew planelab rivals splashzone streamstats tastetest trackmeet.
 - check.py (full, without --quick) can report "The AudioContext was not allowed to start". It is only the browser's own notice in this machine, no game does anything about it. lesson.mjs skips it already.
+
+**Next for me** (acorncatapult and expedition have no shell yet, I look again later): the bonus worlds nobody has on a row, from the end of the list so Otis and I do not meet:
+capeshop hedgehog onetake planelab zerog goorun ghostpin splashzone goosetuba domino dewlock whaleband switchyard shadowsculpt clockwork boandflo.
