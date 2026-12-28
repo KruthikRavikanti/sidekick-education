@@ -51,6 +51,9 @@
   var goose = function (x, y, s) { return P.at(x, y, s, '<ellipse cx="0" cy=".3" rx="2.6" ry="1.6" fill="#ffffff"/><path d="M-2.2 0l-1.8 -1 .8 1.8z" fill="#dfe9f2"/><path d="M-1 -.3q1 -2.6 -1.2 -3.8 3.2 -.2 3.4 3z" fill="#dfe9f2"/><path d="M1.6 .2q1.6 -.4 1.5 -2.4" fill="none" stroke="#ffffff" stroke-width="1.1" stroke-linecap="round"/><circle cx="3.1" cy="-2.5" r=".95" fill="#ffffff"/><path d="M3.8 -2.8l1.7 .5 -1.7 .5z" fill="#ff9f43"/><circle cx="3.3" cy="-2.7" r=".22" fill="#2b2d42"/>'); };
   // ten geese on one round raft, two rows of five, so ten can be seen at a glance
   var flock = function (x, y, s) { var o = D.rect(-8.6, -5.2, 17.2, 11.4, '#1f5f9c', 4.6) + D.rect(-8.6, -5.8, 17.2, 11.2, '#3f97d8', 4.6) + D.rect(-7.9, -5.3, 15.8, 9.6, '#62b4ea', 4), i; for (i = 0; i < 10; i++) o += goose(-6.2 + (i % 5) * 3.05, (i < 5 ? -1.4 : 2.9), 0.52); return P.at(x, y, s, o); };
+  // how many geese are coming, as a picture: a hundred on one big raft, rafts of ten, and single geese
+  var hundred = function (x, y, s) { var o = D.rect(-8.6, -6.4, 17.2, 13.6, '#7a4a14', 2.4) + D.rect(-8.6, -7, 17.2, 13.6, '#e9a23b', 2.4) + D.rect(-7.9, -6.4, 15.8, 12.2, '#ffc861', 2), i; for (i = 0; i < 100; i++) o += D.oval(-6.8 + (i % 10) * 1.51, -5.2 + Math.floor(i / 10) * 1.12, 0.62, 0.42, '#ffffff'); return P.at(x, y, s, o); };
+  var amount = function (n, x, y, max) { var h = Math.floor(n / 100), t = Math.floor(n % 100 / 10), o = n % 10, w = h * 18.6 + t * 18.4 + o * 7, k = Math.min(0.92, (max || 90) / w), px = x - w * k / 2, s = '', i; for (i = 0; i < h; i++) { s += hundred(px + 9 * k, y, k); px += 18.6 * k; } for (i = 0; i < t; i++) { s += flock(px + 9 * k, y, k); px += 18.4 * k; } for (i = 0; i < o; i++) { s += '<g class="k-bob" style="animation-delay:-' + i * 0.3 + 's">' + P.at(px + 3.4 * k, y + 1.4 * k, k, D.oval(0, 0.9, 3.6, 2.4, 'rgba(30,80,120,.28)') + goose(-0.6, 0.6, 0.98)) + '</g>'; px += 7 * k; } return s; };
   // a cloud tile holding digits, one cell each, for the parking game
   var tile = function (t, w, h, c) { var n = t.length, cw = w / n, o = '', i, k = P.grad([c[0], c[1]]); for (i = 0; i <= n * 2; i++) o += D.circ(i * cw / 2, i % 2 ? 1 : 3, h * 0.2, k.url) + D.circ(i * cw / 2, h - (i % 2 ? 1 : 3), h * 0.18, c[1]); o = k.def + '<g stroke="' + c[2] + '" stroke-width="1.6">' + o + D.rect(0, 1.5, w, h - 3, k.url, 4) + '</g>' + o + D.rect(0, 1.5, w, h - 3, k.url, 4); for (i = 0; i < n; i++) o += K.txt((i + 0.5) * cw, h / 2 + h * 0.27, t[i], h * 0.76, c[3]); return o; };
   var CLOUD = ['#ffffff', '#dff1ff', '#9cc9ea', '#2c6ea6'], GOLD = ['#fff4b8', '#ffd45c', '#e79b2d', '#a23a1c'], FLAGS = ['#ef4a3c', '#2f86c9', '#3aa65a', '#8e5bd0'];
@@ -58,7 +61,7 @@
   S.shell.add('skywriter', function (spec) {
     return K.build('skywriter', spec, {
       picks: ['🐶', '🐱', '🐰', '🦊', '🐻', '🐷'], pickKey: 'pilots', pickLabel: 'This pilot flies the plane', lines: ['Who flies the plane?', 'Tap 3 times to start it!'], intro: 'Pick a pilot. Then start the plane!', ear: true,
-      host: '🐰', hostLabel: 'Captain Clover', emoji: '✈️', done: 'The whole valley can read it!', last: 'Last one. You can do it!', askSize: 4.6, cheerAt: [50, 30],
+      host: '🐰', hostLabel: 'Captain Clover', emoji: '✈️', done: 'The whole valley can read it!', last: 'Last one. You can do it!', askSize: 4.4, cheerAt: [50, 30],
       read: function (o, name) {
         var int = function (v, a, b) { return typeof v === 'number' && v % 1 === 0 && v >= a && v <= b; }, kind = o.base != null ? 'park' : o.flags ? 'flags' : o.tens != null ? 'geese' : 'write', r = { kind: kind, n: o.n, trap: String(o.trap) };
         if (kind === 'geese') { if (!int(o.tens, 0, 6) || !int(o.ones, 0, 9) || o.tens + o.ones < 1) fail('skywriter', name + ' needs `tens` (0 to 6) and `ones` (0 to 9)'); r.tens = o.tens; r.ones = o.ones; r.n = o.tens * 10 + o.ones; r.first = o.first === 'ones' ? 'ones' : 'tens'; r.trap = String(o.ones * 10 + o.tens); }
@@ -69,8 +72,9 @@
         return r;
       },
       data: function (G) { return { got: '', a: [[], []], last: null, k: -1, p: 0, f: [], up: [], tt: 0, to: 0, ot: 0, oo: 0 }; },
+      how: function (G) { var r = G.r, t = Math.floor(r.n / 10), many = r.n < 10 ? 'Count the geese: ' + r.n + '.' : r.n < 100 ? 'A raft holds ten geese. This is ' + r.n + '.' : 'The gold raft holds one hundred geese!'; return r.kind === 'geese' ? ['A raft holds ten geese. Rafts go left.', { at: r.tens, say: r.ones ? 'Single geese go right.' : 'No single geese today.' }] : r.kind === 'write' ? [many, 'Fly from dot to dot. Start at the green one.'] : r.kind === 'flags' ? [many, r.plan[0].some(function (q) { return q[1]; }) ? 'Hang the flag. Tap it to turn it over.' : 'Drag the flags up in the right order.'] : ['White says ' + r.base + '. Look for the gold ' + r.puffs[r.at[0][0]] + '.', 'Drag it on top of the ' + (r.base.length > 2 && r.n % 100 > 9 ? 'zeros.' : 'last zero.')]; },
       say: function (G) { return { write: 'Fly from dot to dot. The smoke writes the number!', flags: 'Hang flags on the rope. Tap a flag to turn it!', park: 'Pull a gold cloud up. Park it on the zeros!', geese: 'Fly the geese to the clouds. Flocks of ten go together!' }[G.r.kind]; },
-      ask: function (G) { var r = G.r, a = r.tens + (r.tens === 1 ? ' flock' : ' flocks') + ' of ten', b = r.ones + (r.ones === 1 ? ' goose' : ' geese'); return r.kind === 'geese' ? (r.first === 'ones' ? b + ' and ' + a + '.' : a + (r.ones ? ' and ' + b + '.' : '. No more.')) + ' Show the number!' : (r.kind === 'write' ? 'Write ' : r.kind === 'flags' ? 'Hang up ' : 'Make ') + word(r.n) + '!'; },
+      ask: function (G) { var r = G.r, a = r.tens + (r.tens === 1 ? ' flock' : ' flocks') + ' of ten', b = r.ones + (r.ones === 1 ? ' goose' : ' geese'); var w = word(r.n); w = w.charAt(0).toUpperCase() + w.slice(1) + (r.n === 1 ? ' goose' : ' geese') + ' are coming! '; return r.kind === 'geese' ? (r.first === 'ones' ? b + ' and ' + a + '.' : a + (r.ones ? ' and ' + b + '.' : '. No more.')) + ' Show the number!' : w + (r.kind === 'write' ? 'Write it in the sky.' : r.kind === 'flags' ? 'Hang up the number.' : 'Make the number.'); },
       action: function (G) { return 'Read it!'; },
       win: function (G) { var r = G.r, t = Math.floor(r.n / 10); return r.kind === 'park' ? r.base + ' and ' + r.puffs[r.at[0][0]] + ' make ' + r.n + '.' : r.kind === 'geese' ? t + (t === 1 ? ' ten' : ' tens') + ' and ' + r.ones + (r.ones === 1 ? ' one' : ' ones') + ' is ' + r.n + '.' : r.n > 10 && r.n < 20 ? 'One ten and ' + (r.n - 10) + ' more. That is ' + r.n + '!' : 'Yes, that says ' + r.n + '!'; },
       lesson: function (G) {
@@ -133,14 +137,14 @@
     // ------------------------------------------------ write with smoke, dot to dot
     write: function (X) {
       var r = X.r, d = X.d, st = X.stage, V = K.view(X, 0, 26, 100, 74), C = common(X, { px: r.w > 1 ? 12 : 84, py: r.w > 1 ? 92 : 36, cy: 98, size: 17 }), w = r.w, cx = w === 1 ? [50] : [28, 72], want = String(r.n).split('').map(Number), hist = [];
-      var at = function (i, k) { return [cx[i] + (k % 2 ? 9.6 : -9.6), 37 + Math.floor(k / 2) * 17.4]; }, read = function (i) { return READ[d.a[i].slice().sort().join()] || (d.a[i].length ? '?' : ''); };
+      var at = function (i, k) { return [cx[i] + (k % 2 ? 9.6 : -9.6), 36 + Math.floor(k / 2) * 15]; }, read = function (i) { return READ[d.a[i].slice().sort().join()] || (d.a[i].length ? '?' : ''); };
       var after = function () { d.got = read(0) + (w > 1 ? read(1) : ''); d.moved = d.a[0].length + d.a[1].length > 0; C.clear(); };
       var go = function (i, k) { var p = at(i, k); C.fly.moveTo(p[0] - 7, p[1] - 5.6); };
-      var join = function (i, k) { var L = d.last, was = read(i); if (L && L[0] === i && L[1] !== k) { between(L[1], k).forEach(function (e) { if (d.a[i].indexOf(e) < 0) { d.a[i].push(e); hist.push([i, e]); } }); fx.boom(st, 'smoke', at(i, k)[0], at(i, k)[1], { n: 5, size: 0.7 }); sound('pop'); } else sound('tick'); d.last = [i, k]; go(i, k); after(); if (read(i) !== was && /^\d$/.test(read(i))) { sound('ding'); fx.boom(st, 'ring', cx[i], 54, { size: 1.5 }); } };
+      var join = function (i, k) { var L = d.last, was = read(i); if (L && L[0] === i && L[1] !== k) { between(L[1], k).forEach(function (e) { if (d.a[i].indexOf(e) < 0) { d.a[i].push(e); hist.push([i, e]); } }); fx.boom(st, 'smoke', at(i, k)[0], at(i, k)[1], { n: 5, size: 0.7 }); sound('pop'); } else sound('tick'); d.last = [i, k]; go(i, k); after(); if (read(i) !== was && /^\d$/.test(read(i))) { sound('ding'); fx.boom(st, 'ring', cx[i], 51, { size: 1.4 }); } };
       for (var i = 0; i < w; i++) for (var k = 0; k < 6; k++) (function (i, k) { var p = at(i, k); K.hot(X, 's' + i + 'd' + k, p[0], p[1], 15, 15, 'Dot ' + (k + 1) + (w > 1 ? ' of the ' + (i ? 'second' : 'first') + ' number' : ''), function () { if (d.last && d.last[0] === i && d.last[1] === k) { d.last = null; sound('tick'); return; } join(i, k); }); })(i, k);
       // a finger can also draw right through the dots. A new drag lifts the smoke first
       var from = null, drew = false, near = function (x, y) { var best = null, m = 9; for (var i = 0; i < w; i++) for (var k = 0; k < 6; k++) { var p = at(i, k), q = Math.hypot(p[0] - x, p[1] - y); if (q < m) { m = q; best = [i, k]; } } return best; }, code = function (q) { return q ? q[0] * 6 + q[1] : null; }, live = function () { return X.started() && !X.won(); };
-      var pad = K.touch(st, { x: 6, y: 27, w: 88, h: 54, z: 12, relative: true, on: live, start: function (p) { from = near(p[0], p[1]); drew = false; }, value: function () { return drew ? code(d.last) : null; }, want: function (x, y) { var q = near(x, y); return q && !(from && !drew && code(q) === code(from)) ? code(q) : null; },
+      var pad = K.touch(st, { x: 6, y: 27, w: 88, h: 48, z: 12, relative: true, on: live, start: function (p) { from = near(p[0], p[1]); drew = false; }, value: function () { return drew ? code(d.last) : null; }, want: function (x, y) { var q = near(x, y); return q && !(from && !drew && code(q) === code(from)) ? code(q) : null; },
         set: function (v) { X.wave += 1; X.say(X.askFor()); if (!drew && from) { d.last = from; } else if (!drew) d.last = null; drew = true; join(Math.floor(v / 6), v % 6); X.draw(); st.changed(); } });
       if (pad) pad.addEventListener('pointerup', function () { if (!drew && from && live() && !st.locked) st.sprites['s' + from[0] + 'd' + from[1]].el.click(); from = null; });
       X.key('wind', '💨 Blow away', 50, 40, false, 'The wind blows the last number away', function () { var i = d.last && d.a[d.last[0]].length ? d.last[0] : d.a[1].length ? 1 : 0; d.a[i] = []; d.last = null; after(); sound('chop'); fx.boom(st, 'smoke', cx[i], 54, { n: 26, size: 1.4 }); }, 4.2, 112);
@@ -152,13 +156,13 @@
           if (!X.started()) { V.set(''); return; }
           for (i = 0; i < w; i++) {
             var got = read(i), good = /^\d$/.test(got);
-            s += D.rect(cx[i] - 18, 28.4, 36, 52, 'rgba(255,255,255,.2)', 6, 'stroke="#ffffff" stroke-opacity=".75" stroke-width=".6" stroke-dasharray="1.8 1.8"');
-            if (show && !X.won() && got !== String(want[i])) s += '<g opacity=".42" transform="translate(' + (cx[i] - 11.2) + ' 37) scale(2.24 2.175)">' + D.path(GLYPH[want[i]], 'none', 'stroke="#ffe45c" stroke-width="2.6"') + '</g>';
-            if (good) s += smoke(+got, cx[i], 54.4, 35, X.won() ? '#fff0a0' : '#ffffff', 'class="k-pop"');
+            s += D.rect(cx[i] - 18, 27.6, 36, 46.8, 'rgba(255,255,255,.2)', 6, 'stroke="#ffffff" stroke-opacity=".75" stroke-width=".6" stroke-dasharray="1.8 1.8"');
+            if (show && !X.won() && got !== String(want[i])) s += '<g opacity=".42" transform="translate(' + (cx[i] - 9.7) + ' 36) scale(1.94 1.875)">' + D.path(GLYPH[want[i]], 'none', 'stroke="#ffe45c" stroke-width="2.6"') + '</g>';
+            if (good) s += smoke(+got, cx[i], 51, 30, X.won() ? '#fff0a0' : '#ffffff', 'class="k-pop"');
             else { var line = d.a[i].map(function (e) { var p = at(i, +e[0]), q = at(i, +e[1]); return 'M' + p[0] + ' ' + p[1] + 'L' + q[0] + ' ' + q[1]; }).join(''); if (line) s += puffy(line, '#ffffff', 4.6); }
             if (!X.won()) for (k = 0; k < 6; k++) { var p = at(i, k), here = d.last && d.last[0] === i && d.last[1] === k, go = N && !N.wind && N.i === i && N.k === k && (X.teach >= 1 || X.help); s += go ? '<g class="k-glow">' + D.circ(p[0], p[1], 5.6, '#3fc65a', 'stroke="#ffffff" stroke-width="1"') + D.poly([[p[0] - 1.6, p[1] - 2.4], [p[0] + 2.6, p[1]], [p[0] - 1.6, p[1] + 2.4]], '#ffffff') + '</g>' : D.circ(p[0], p[1], good ? 1.5 : 3.4, good ? 'rgba(44,110,166,.35)' : '#ffffff', good ? '' : 'stroke="' + (here ? '#ef4a3c' : '#5aa9dc') + '" stroke-width="' + (here ? 1.3 : 0.8) + '"'); }
           }
-          V.set(s + C.crowd());
+          V.set(s + amount(r.n, 50, 81.4, 88) + C.crowd());
         },
         point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved) || X.help)) return null; var N = next(); if (!N) return null; if (N.wind) return [54, 119]; var p = at(N.i, N.k); return [p[0] + 4, p[1] + 7]; },
         miss: function () { var back = /m/.test(d.got); C.miss(d.got, back ? 'Heads tilt. It looks turned around!' : d.got.indexOf('?') >= 0 || !d.got ? 'Hmm? Nobody can read that yet!' : 'They read ' + d.got + '. We want ' + word(r.n) + '!'); },
@@ -180,7 +184,7 @@
           if (!X.started()) { V.set(''); return; }
           var s = D.path('M4 36Q34 40 60 36T78 40', 'none', 'stroke="#8a5a34" stroke-width="1.1"'), i, N = X.won() ? null : next(), ghost = X.teach >= 2 || X.help, t = String(r.n);
           for (i = 0; i < 2; i++) if (d.f.indexOf(i) < 0 && (i < t.length || !X.won())) s += D.rect(rx[i] - 10, 36.4, 20, 24, 'rgba(255,255,255,.24)', 2.6, 'stroke="#ffffff" stroke-width=".7" stroke-dasharray="1.8 1.6"') + (ghost && t[i] ? K.txt(rx[i], 53.6, t[i], 16.6, 'rgba(255,255,255,.72)') : '');
-          s += C.crowd() + D.line(7, 122, 7, 91, '#8a5a34', 1.8) + D.line(93, 122, 93, 91, '#8a5a34', 1.8) + D.path('M7 92.4Q50 97 93 92.4', 'none', 'stroke="#f6e7cf" stroke-width=".9"');
+          s += amount(r.n, 46, 69, 78) + C.crowd() + D.line(7, 122, 7, 91, '#8a5a34', 1.8) + D.line(93, 122, 93, 91, '#8a5a34', 1.8) + D.path('M7 92.4Q50 97 93 92.4', 'none', 'stroke="#f6e7cf" stroke-width=".9"');
           if (N && !N[2] && (X.teach >= 2 || X.help)) s += '<g class="k-glow" opacity=".95">' + D.path('M' + hx(N[0]) + ' 90Q' + (hx(N[0]) + rx[N[1]]) / 2 + ' 74 ' + rx[N[1]] + ' 66', 'none', 'stroke="#ffffff" stroke-width="1.5" stroke-dasharray="3 2.4"') + D.poly([[rx[N[1]] - 2.8, 67.4], [rx[N[1]] + 2.8, 67.4], [rx[N[1]], 62.6]], '#ffffff') + '</g>';
           V.set(s);
         },
@@ -208,7 +212,7 @@
           for (i = 0; i < 2; i++) s += D.rect(x0 + (L + i) * cw + 1, cy - 9, cw - 2, 18, 'rgba(255,255,255,.12)', 4, 'stroke="#ffffff" stroke-opacity=".45" stroke-width=".4" stroke-dasharray="1.4 1.4"');
           // the zeros are parking places
           if (show && !X.won() && d.got !== String(r.n)) s += '<g class="k-glow">' + D.rect(x0 + a[1] * cw + 1, cy - 11.4, t.length * cw - 2, 22.8, 'none', 5, 'stroke="#ff9f1c" stroke-width="1.4" stroke-dasharray="3 1.8"') + '</g>';
-          V.set(s + C.crowd());
+          V.set(s + amount(r.n, 50, 69.4, 88) + C.crowd());
         },
         point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved) || X.help) || d.got === String(r.n)) return null; return d.k !== r.at[0][0] ? [hx[r.at[0][0]] + 4, 104] : [d.p > r.at[0][1] ? 38 : 70, 120]; },
         miss: function () { var long = d.got.length > String(r.n).length; if (d.k >= 0) F[d.k].shake(); C.miss(d.got, long ? 'So long! ' + d.got.length + ' numbers fill the whole sky.' : 'They read ' + d.got + '. We want ' + word(r.n) + '!'); },

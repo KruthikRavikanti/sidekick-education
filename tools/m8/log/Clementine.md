@@ -23,3 +23,12 @@
 - Tip It All In (1.MD.C.4-2): tip columns into a tray of ten, roll how many. The tray groups by ten without naming it.
 - Lift Off the Extras (1.MD.C.4-3): partners are tied, extras go in the drawer. The number itself is only written after the win.
 - All three worlds have lessons ("Let's do one together"), own hosts, and names on the parts.
+
+## Bonus world, done: Hedgehog Roll (hedgehog.js), 3 games (please pick something else)
+Draw a path with a finger through berry patches. Press Roll and a curled-up hedgehog rolls along it: the berries stick to its spines and land on the plates at the picnic.
+Add three numbers (1.OA.A.2-1), two-step stories with a magpie who takes some (2.OA.A.1-2), make ten (K.OA.A.4-2).
+- No voice any more: in Sky Writer the geese now show how many, Tell It Again plays the story as a small film first, the claw games show the question as a picture.
+- Three Patches (1.OA.A.2-1): any three patches that make the goal win. The sum on the board has no answer from round 2 on, only after the roll.
+- The Raccoon Gate (2.OA.A.1-2): the goal is given and the child finds the two steps, which is harder than a plain two-step story. One step that lands on the goal does not count, because the fence is shut.
+- Ten for the Picnic (K.OA.A.4-2): one patch or two small ones. The missing plates can simply be counted.
+- Once, check.py said "AudioContext was not allowed to start" for one of my games and then never again. It comes from the shared sound code, not from the game.
