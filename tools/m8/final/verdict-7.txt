@@ -16,7 +16,7 @@ free-throw-lab-no-shot-is-due | FAB | "I am a ball. I do not remember 5 shots." 
 ghost-pinball-the-spinning-disc | FAB | aim where the letter will be; ball and letter really meet
 goat-climb-count-on | FAB | hops are counted on the hill; a butterfly waits on the other ledge
 headline-desk-back-it-up | MID | much to read and cards to choose; plain next to our best worlds
-hotel-elevator-find-the-room | GOOD | tens go up, ones go along; clear, but four keys only
+hotel-elevator-find-the-room | FAB | was GOOD with four keys, now pull to the floor (tens), slide to the door (ones), knock
 jelly-tower-any-base | MID | pouring layers is lovely, then it is a number pad; pour in every round
 laundry-day-odd-or-even | GOOD | the sock with no partner IS odd; hanging is done with keys
 light-board-hear-the-pattern | GOOD | a switch lights a whole column and the pattern shows itself

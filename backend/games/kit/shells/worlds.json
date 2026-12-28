@@ -12948,10 +12948,11 @@
  },
  "hotel": {
   "name": "Hotel Elevator",
-  "oneLine": "A bellhop brings snacks to rooms 0 to 99 in a hotel with ten rooms on each of its ten floors.",
+  "oneLine": "Take hold of a glass elevator and pull it up a hotel ten floors tall: one floor is ten rooms, one door is one.",
   "actions": [
    "steer",
-   "swipe"
+   "slide",
+   "drag"
   ],
   "models": [
    "place-value",
@@ -12968,7 +12969,8 @@
    "to-100"
   ],
   "places": [
-   "city"
+   "city",
+   "night"
   ],
   "moods": [
    "cozy",
@@ -12977,17 +12979,19 @@
   "tone": "playful",
   "heroes": [
    "bear bellhop",
-   "sleepy guest",
-   "hotel cook"
+   "hotel cook",
+   "hungry hippo",
+   "penguin in the bath"
   ],
   "things": [
-   "elevator",
+   "glass elevator",
    "room door",
    "hotel floor",
    "desk bell",
-   "snack tray"
+   "snack tray",
+   "room number"
   ],
-  "shows": "One floor up is ten more and one door along is one more, like a hundred chart.",
+  "shows": "One floor up is ten more and one door along is one more. The way you rode stays on the wall as +10 and +1.",
   "bestFor": "tens and ones, ten more, ten less, adding whole tens",
   "notFor": "numbers over 99, regrouping by packing tens, fractions, decimals",
   "swap": {
@@ -12997,14 +13001,15 @@
   },
   "kinds": {
    "to": {
-    "does": "Find a room: ride to its floor (the tens), then walk to its door (the ones).",
+    "does": "Pull the elevator up to the floor (the tens), slide it to the door (the ones), and knock.",
     "keys": [
      "to",
      "trap"
     ],
     "actions": [
      "steer",
-     "swipe"
+     "slide",
+     "drag"
     ],
     "models": [
      "place-value",
@@ -13018,7 +13023,7 @@
     ]
    },
    "add": {
-    "does": "Start at a room, add or take away tens or ones, and ride to the answer room (0 to 99).",
+    "does": "A guest moved: pull the elevator from her old room up or down by tens, and knock at the new one (0 to 99).",
     "keys": [
      "from",
      "add",
@@ -13026,7 +13031,8 @@
     ],
     "actions": [
      "steer",
-     "swipe"
+     "slide",
+     "drag"
     ],
     "models": [
      "place-value",
