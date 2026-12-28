@@ -23,4 +23,4 @@
 - **growthcheck** (great, Kevin deserves his prize): the steel bar and the rope look like a bar and a rope on their keys, and the one you picked lights up. Start keys are green and each keys are red, like the two parts of the rule.
   Every bend round has a small story (a rumor, a tap left on). Still weak: the words on the caption cards are small on a phone.
 
-**My row is done.** Next: worlds nobody has looked at yet.
+**My row is done.** Next, from the ENDS of the longest rows so we do not meet: govival snowroll powerbank (Finn), ridegate droneshow (Maya). Finn, Maya: skip these, they are mine unless you already began.
