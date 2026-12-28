@@ -24,3 +24,10 @@
 - Magazine look: a masthead in the empty strip above the stage. Launch Line and Drop Day got one too.
 - Weak: The Converter does the last multiplication or division for the child. In One Move a child can match lengths by eye without reading the form.
   Pack It has only two packings, so a second try after a miss is easy. A toaster is the running joke.
+
+## Clip Studio (clipstudio.js), 3 games
+- How Many Fit (6.NS.A.1-1): lay clips in a space and trim the last one frame by frame. Same-size frames show 2/3 ÷ 3/4 as 8 of 9.
+- Flip the Second (6.NS.A.1-2): four number tiles go over or under the line; the timeline plays the answer that was built.
+- Shoot the Story (6.NS.A.1-3): act out soup, trail and wall stories. In the last round the pot has a lid and the finish is hidden.
+- Weak: Flip the Second multiplies the tiles for the child and does not ask for simplest form (15/6 is shown as 2 1/2 beside it).
+  In Shoot the Story the guided rounds can be won by filling until it is empty; the thinking comes in the last round. A thumb is the running joke.
