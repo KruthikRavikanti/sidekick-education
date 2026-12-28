@@ -16,3 +16,6 @@
 - **pearldive** (great, the clams that spit are wonderful): greater, less, more and fewer are words a kindergartener cannot read, and nobody says them any more. Now a small card shows the word: a low and a high pile of pearls,
   the crown over the one that is meant. On the rope "less" and "greater" name the two ends in every round, and the end that is asked for shines while help is on. A number star gets smaller on the shell, so all 9 pearls stay in sight.
   Still weak: on the rope there are only two real choices, so a guess is right half of the time.
+- **sheepdog** (great, Biscuit running the rope round is the best perimeter picture I know): "This pen is 5 meters wide" was hidden behind the little dog; that number now stands on the other side. Every question names its unit
+  (feet of rope, square feet of grass) and fits on two lines. In Same Rope there is now really one sheep on each square, so 7 squares show 7 sheep. Still weak: Rope and Grass is two number signs; the rope and the grass that
+  follow Biscuit after the check are the teaching.
