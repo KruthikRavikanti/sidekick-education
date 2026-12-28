@@ -1,0 +1,9 @@
+{
+  "subskillId": "K.CC.A.3-1",
+  "title": "Sky Writer: Hang the Number",
+  "emoji": "🚩",
+  "premise": "The plane pulls a rope of flags. Hang the number the rabbit calls!",
+  "idea": "Hear a number and hang number flags on the rope of a little plane. A 6 is a 9 upside down and 12 is 21 the other way round, so the child has to turn and order the flags, and the crowd reads out whatever is up there.",
+  "author": "Claude (shell)",
+  "shell": "skywriter"
+}

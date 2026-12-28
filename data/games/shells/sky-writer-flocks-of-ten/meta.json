@@ -1,0 +1,9 @@
+{
+  "subskillId": "1.NBT.A.1-3",
+  "title": "Sky Writer: Flocks of Ten",
+  "emoji": "🪿",
+  "premise": "Geese fly in flocks of ten. Land them on the clouds and the plane writes how many!",
+  "idea": "Drag flocks of ten geese and single geese onto two clouds. The smoke number over each cloud counts what landed there, so 3 flocks and 4 geese is written 34, and swapping the clouds shows a very different number.",
+  "author": "Claude (shell)",
+  "shell": "skywriter"
+}
