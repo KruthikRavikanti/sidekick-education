@@ -1,3 +1,4 @@
 out/
+np/
 node_modules
 .env

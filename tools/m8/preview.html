@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sidekick Math Worlds</title>
+<meta name="claude:search" content="Playable gallery of new Sidekick math games for kindergarten to grade 8. Each game is a small painted world where a child drags, cuts, pours or builds the answer. Pick a grade, play a game, mark it Good to go or Needs work, and copy the list.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#1f3a2c;--soft:#5d6f63;--orange:#f79256;--lime:#b7ce63;--card:#fffdf8;--edge:#ead9bd}
+*{box-sizing:border-box}body{margin:0;background:#ffeeda;color:var(--ink);font:500 16px/1.4 Fredoka,"Trebuchet MS",system-ui,sans-serif;padding:20px 18px 48px}
+main{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,410px) minmax(0,1fr);gap:22px 32px;align-items:start}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+header{grid-column:1/-1}h1{margin:0;font-size:clamp(28px,5vw,40px);line-height:1.05}header p{margin:6px 0 0;color:var(--soft);max-width:62ch}
+.play{position:sticky;top:12px;display:grid;gap:10px;min-width:0}.now b{font-size:20px;display:block;line-height:1.15}.now small{color:var(--soft)}
+iframe{display:block;width:100%;height:760px;border:0;background:transparent}
+.row{display:flex;flex-wrap:wrap;gap:8px}.row button,.tabs button{border:2px solid var(--edge);background:var(--card);border-radius:99px;padding:8px 15px;min-height:44px;font-weight:600}
+.row .good[aria-pressed=true]{background:var(--lime);border-color:#8ba33a}.row .fix[aria-pressed=true]{background:#ffc49b;border-color:#e0834a}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.tabs i{font-style:normal;color:var(--soft);font-weight:500}.tabs button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}.tabs button[aria-pressed=true] i{color:#cfe0d6}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(142px,1fr));gap:14px}.grid[hidden]{display:none}
+.tile{position:relative;display:flex;flex-direction:column;text-align:left;padding:0 0 10px;border:0;border-radius:20px;background:var(--card);overflow:hidden;box-shadow:0 4px 12px rgba(84,40,10,.14)}.tile:hover{transform:translateY(-2px)}
+.tile[aria-pressed=true]{box-shadow:0 0 0 3px var(--orange),0 4px 12px rgba(84,40,10,.14)}.tile .pic{display:block;width:100%;aspect-ratio:240/238;background-repeat:no-repeat;background-color:#f6e3c6;margin-bottom:8px}.tile b,.tile span,.tile small{padding:0 11px}.tile b{font-weight:700;line-height:1.15}.tile span{line-height:1.2}.tile small{color:var(--soft);font-size:13px;margin-top:3px}
+.tile[data-v=good]::after,.tile[data-v=fix]::after{content:"Good";position:absolute;right:8px;top:8px;background:var(--lime);border-radius:99px;padding:3px 10px;font-weight:700;font-size:13px}.tile[data-v=fix]::after{content:"Needs work";background:#ffc49b}
+textarea{width:100%;height:110px;border:2px solid var(--edge);border-radius:14px;padding:10px;font:500 14px/1.4 Fredoka,sans-serif}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}.play{position:static}.tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}.tabs button{flex:none}body{padding:14px 10px 40px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body><main>
+<header><h1>Sidekick Math Worlds</h1><p>%%N%% new games in %%W%% worlds so far. Turn your sound on, then drag, swipe or tap the picture. Mark what you love and what needs work.</p></header>
+<section class="play"><div class="now"><b id="nt"></b><small id="ns"></small></div><iframe id="game" title="The game"></iframe>
+<div class="row"><button type="button" class="good" id="good" aria-pressed="false">Good to go</button><button type="button" class="fix" id="fix" aria-pressed="false">Needs work</button><button type="button" id="again">Start over</button><button type="button" id="copy">Copy my picks <span id="count"></span></button></div><textarea id="list" hidden readonly aria-label="Your picks"></textarea></section>
+<div><nav class="tabs" aria-label="Kinds of game">%%TABS%%</nav>%%PANELS%%</div>
+</main><script>
+(function(){var D=%%DATA%%,frame=document.getElementById('game'),now='',V={},$=function(i){return document.getElementById(i)},all=function(q){return Array.prototype.slice.call(document.querySelectorAll(q))};
+try{V=JSON.parse(localStorage.getItem('sidekick-worlds-picks')||'{}')||{}}catch(e){V={}}
+function paint(){all('.tile').forEach(function(t){var s=t.getAttribute('data-g');t.setAttribute('aria-pressed',s===now?'true':'false');if(V[s])t.setAttribute('data-v',V[s]);else t.removeAttribute('data-v')});$('good').setAttribute('aria-pressed',V[now]==='good'?'true':'false');$('fix').setAttribute('aria-pressed',V[now]==='fix'?'true':'false');var n=Object.keys(V).length;$('count').textContent=n?'('+n+')':''}
+function load(){$('nt').textContent=D[now][0];$('ns').textContent=D[now][1]+' · '+D[now][2];var old=frame;frame=old.cloneNode(false);frame.src='play.html#'+D[now][3]+'/'+now;old.parentNode.replaceChild(frame,old);paint()}
+function mark(v){if(V[now]===v)delete V[now];else V[now]=v;try{localStorage.setItem('sidekick-worlds-picks',JSON.stringify(V))}catch(e){}paint()}
+all('.tile').forEach(function(t){t.addEventListener('click',function(){now=t.getAttribute('data-g');load();if(frame.getBoundingClientRect().top<0||frame.getBoundingClientRect().top>innerHeight*.6)document.querySelector('.play').scrollIntoView({behavior:'smooth',block:'start'})})});
+all('[data-c]').forEach(function(b){b.addEventListener('click',function(){all('[data-c]').forEach(function(o){o.setAttribute('aria-pressed',o===b?'true':'false')});all('[data-p]').forEach(function(p){p.hidden=p.getAttribute('data-p')!==b.getAttribute('data-c')})})});
+$('good').addEventListener('click',function(){mark('good')});$('fix').addEventListener('click',function(){mark('fix')});$('again').addEventListener('click',load);
+$('copy').addEventListener('click',function(){var pick=function(v){return Object.keys(V).filter(function(s){return V[s]===v&&D[s]}).map(function(s){return D[s][0]}).join('\n')||'none yet'},t='Good to go:\n'+pick('good')+'\n\nNeeds work:\n'+pick('fix'),box=$('list');box.value=t;box.hidden=false;box.select();try{navigator.clipboard.writeText(t).catch(function(){})}catch(e){}});
+addEventListener('message',function(e){var d=e.data;if(e.source!==frame.contentWindow||!d||!d.sidekick)return;if(d.type==='resize'&&isFinite(+d.height))frame.style.height=Math.max(420,Math.min(1400,+d.height+12))+'px';if(d.type==='done')load()});var tab0=document.querySelector('[data-c]');if(tab0){tab0.click();now=document.querySelector('.tile').getAttribute('data-g');if(D['firefly-night-teen-numbers'])now='firefly-night-teen-numbers';load()}})();
+</script></body></html>
