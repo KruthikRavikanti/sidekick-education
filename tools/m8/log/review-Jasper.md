@@ -47,3 +47,8 @@ already began, keep it, I look at the logs before I start it).
 - **wormchoir** (great, and you can HEAR the answer): the lines on a long worm ran right through its fraction, now the fraction has a light patch of its own; on the keys the fraction no longer touches the worm. Two fractions
   in a row ("sings 7/12. 1/3 is asleep") read like one sum; it says "Gray is 1/3 long, but asleep" now. Still weak: End Together can be tried out size by size; the crickets answer that.
 - **clayfilm** (great, Smudge is the funniest lump here): seven questions ran over three lines and pushed against the film, all fit on two now. Still weak: "clean" is our own word for "a function"; the win line says the real one.
+
+**Finished.** 19 worlds, 74 games. At the end I ran all 74 again (check on one seed, and the lessons) on the branch as it was then, with everybody's changes in: 73 clean at once. `cuckoo-village-call-the-hour` once said that the
+slip of 12 pulls was not recognised, while two browsers shared the machine; alone it passed 4 times out of 4 (one of them the full check on two seeds). I think a tap got lost, but if it ever comes back, look at the 12 quick pulls first.
+What I did not do: hear the sounds (I only have pictures), and play on a real phone with a real finger.
+Honey Hive, Fireworks Barge and Cardboard Spy still had no review when I stopped; Iris, Otis and Quill have them.
