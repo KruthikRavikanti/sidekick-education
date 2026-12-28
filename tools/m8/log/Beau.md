@@ -8,6 +8,7 @@
 - Twirl the Baton (1.OA.B.3-1): build 3 + 8 and it turns onto 8 + 3; or turn it, hide it, and slide a flag to its end.
 - Family Photos (1.OA.B.4-2): swap seals until all photos of a family are true and different.
 - Running joke: Gulliver the gull gets one more hat after every win. Bo is a low horn, Flo a high bell, so 3 and 2 can be heard.
+- Taps land on the real thing: a pup, a seal, the baton, a step. The empty sky and the empty water do nothing.
 Weak or untested: "quickly" in the two within-5 skills is not timed, only the counting-from-1 way is taken away. After a miss Hop Down shows where he landed, so the
 second try is easy. In Family Photos the seals are about 12 units wide in the four-photo rounds, fine for a finger but close together. Not played by a child.
 Note for the lead: with "reduce motion" the kit runs every timer in 60 ms, so messages that go back to the question with X.later vanish at once. I skip that step when fx.calm is on.
@@ -36,3 +37,9 @@ Weak or untested: the hole can also be filled by eye, because the paper is to sc
 
 ## Opening examples
 All my worlds have their own `how` and `lesson` lines for every kind of round.
+
+## For the reviewers
+- Nobody has a row for boandflo or crankorgan yet.
+- Light the Sign: the robot lost one tap once in round 1 (1 of 5 full runs). It never came back and I did not find a cause. My guess is a tap in the moment a drag area switches on.
+- Nothing here was played by a child, tried on a real phone, or heard by a person. The sounds are made in the browser and I could only check that they run without errors.
+- Every time a scene is drawn again, a k-pop class plays again. Look out for things that shrink or blink while an answer is played.

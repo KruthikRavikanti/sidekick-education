@@ -59,7 +59,7 @@
       lesson: function (G) {
         var r = G.r, n = r.ans[0], one = r.gears.length > 1 ? 1 : 0, c = function (q) { return q.t * n / W0; }, sum = r.from * n / W0, s = function (q) { return q.a + '/' + q.b; };
         if (r.same) return ['The bar has ' + n + ' clicks. ' + s(r.l[0]) + ' of them is ' + c(r.l[0]) + '.', { at: 99, say: c(r.l[0]) + ' of ' + n + ' clicks is ' + c(r.l[0]) + '/' + n + '. Same as ' + s(r.l[0]) + '!' }];
-        return ['We need clicks that fit every note: ' + n + ' in a bar.', { at: one, say: r.l.concat(r.of.t < W0 ? [r.of] : []).map(function (q) { return s(q) + ' is ' + c(q) + ' clicks'; }).join(', ') + '.' }, { at: 99, say: c(r.of) + ' − ' + sum + ' = ' + r.ans[1] + '. So the hole is ' + r.ans[1] + '/' + n + '.' }];
+        return ['We need clicks that fit every note: ' + n + ' in a bar.', { at: one, say: r.l.concat(r.of.t < W0 ? [r.of] : []).map(function (q) { return s(q) + ' is ' + c(q) + (c(q) === 1 ? ' click' : ' clicks'); }).join(', ') + '.' }, { at: 99, say: c(r.of) + ' − ' + sum + ' = ' + r.ans[1] + '. So the hole is ' + r.ans[1] + '/' + n + '.' }];
       },
       scene: function (X) {
         var r = X.r, d = X.d, st = X.stage, V = K.view(X, 0, 26, 100, 98, 3, true), E = { ang: 0, pos: 0, live: -1, jam: '', dance: false, wake: 0, song: null }, n = function () { return d.g < 0 ? 0 : r.gears[d.g]; }, len = function () { return n() ? d.k * W0 / n() : 0; }, CXY = [88, 107];
