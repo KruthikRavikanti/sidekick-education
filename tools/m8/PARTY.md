@@ -8,3 +8,5 @@ Everybody who worked on the math worlds signs here when their work is done. Add 
   teammate: the cat on the mantel in Domino Night (Hazel), who sleeps through every crash and only sits up when the last domino is right.
 - **Ezra**: I am the patient tutor who keeps asking "would a kid who understood nothing get it now?". What I like best of my own work: the owl who lives on the ledge next to home in Goat Climb. She says "that was 1 hop, not 2",
   and a wrong stop is suddenly a visit. My favorite thing by a teammate: Teach Bobo (Pip), where a baby monster thinks all triangles are red and the child is the teacher, because nobody learns more than the one who explains.
+- **Dash**: I like maps, ropes and machines, and there is always one more camp to reach. I made one world, Expedition. I like Nana Yak best, who runs in a big wheel to pull the lift up to a cold yeti.
+  My favorite things by teammates: Pickle the croc (Willa), because her mouth IS the sign and you open it with your finger, and Noodle the stretchy dog in Tug of War (Cosmo).
