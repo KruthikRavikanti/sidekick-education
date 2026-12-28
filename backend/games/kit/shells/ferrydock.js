@@ -52,6 +52,8 @@
   var big = function (n) { return String(n).replace(/\B(?=(\d{3})+$)/g, ','); };
   var NAMES = { h: 'hundreds', t: 'tens', o: 'ones' };
 
+  // a dragged thing also sends a click when it is let go. still(sprite) is true only for a real tap
+  var still = function (sp) { var x = 0, y = 0, far = false, on = false; sp.el.addEventListener('pointerdown', function (e) { x = e.clientX; y = e.clientY; far = false; on = true; }); sp.el.addEventListener('pointermove', function (e) { if (on && Math.abs(e.clientX - x) + Math.abs(e.clientY - y) > 7) far = true; }); sp.el.addEventListener('pointerup', function () { on = false; }); sp.still = function () { return !far; }; return sp; };
   S.shell.add('ferrydock', function (spec) {
     SKY = SKIES[spec.sky] ? spec.sky : 'morning'; var r0 = (spec.rounds || [])[0] || {}; DOCK = r0.scope || r0.deck ? 98 : r0.boat ? 60 : 63;
     var int = function (v, a, b) { return typeof v === 'number' && v % 1 === 0 && v >= a && v <= b; };
@@ -116,7 +118,7 @@
             for (var i = 0; i < (n === 100 ? 8 : n === 10 ? 4 : 1); i++) fx.fly(st, '', [14 + (i % 4) * 7, 50 + (i > 3 ? 5 : 0)], [84, 42], { html: '<svg viewBox="-16 -20 32 22" style="width:100%">' + ferry(0, 0, 30, C[i % 7]) + '</svg>', size: 10, ms: 900 + i * 90, high: 2 }); }; };
           st.zone({ id: 'sea', x: 2, y: 27, w: 96, h: 34, look: 'ghost', showLabel: false, label: 'The sea', layout: 'free', accepts: ['f100', 'f10', 'f1'], onDrop: function (sp) { sp.home(); sail(+sp.kind.slice(1))(); X.draw(); } }); st.zones.sea.el.style.boxShadow = 'none';
           [[100, 19, 32], [10, 50, 26], [1, 76, 21]].forEach(function (f) { var n = f[0], i, s = '', cols = n === 100 ? 10 : 5, rows = n === 100 ? 5 : 2; if (n === 100) for (i = 0; i < 50; i++) s += D.path('M' + (4.5 + (i % 10) * 5.1) + ' ' + (3.4 + Math.floor(i / 10) * 2.7) + 'h4.200l-1 1.700h-2.200z', C[Math.floor(i / 10)]); else if (n === 10) for (i = 0; i < 10; i++) s += ferry(10 + (i % 5) * 9, 8.6 + Math.floor(i / 5) * 7.4, 8.4, C[i % 5]); else s = ferry(20, 14, 21, C[0]);
-            X.g(st.sprite({ id: 'f' + n, html: '<div class="lk-key" style="font-size:4.2cqw;padding-top:7cqw;align-items:end"><svg viewBox="0 0 ' + (n === 1 ? 40 : 56) + ' 18" style="position:absolute;left:0;right:0;top:.8cqw;width:100%;height:8cqw">' + s + '</svg><span>' + n + (n > 1 ? ' boats' : ' boat') + '</span></div>', w: f[2], h: 14.6, x: f[1], y: 109, z: 12, drag: true, kind: 'f' + n, label: 'Send ' + n + (n > 1 ? ' boats' : ' boat'), tap: function () { st._pick(null); sail(n)(); X.draw(); } })); });
+            X.g(still(st.sprite({ id: 'f' + n, html: '<div class="lk-key" style="font-size:4.2cqw;padding-top:7cqw;align-items:end"><svg viewBox="0 0 ' + (n === 1 ? 40 : 56) + ' 18" style="position:absolute;left:0;right:0;top:.8cqw;width:100%;height:8cqw">' + s + '</svg><span>' + n + (n > 1 ? ' boats' : ' boat') + '</span></div>', w: f[2], h: 14.6, x: f[1], y: 109, z: 12, drag: true, kind: 'f' + n, label: 'Send ' + n + (n > 1 ? ' boats' : ' boat'), tap: function (sp) { st._pick(null); if (!sp.still()) return; sail(n)(); X.draw(); } }))); });
           X.key('undo', '↩', 93.4, 11, false, 'Call the last fleet back', back, 5, 109);
         }
         // ---- boat: only a full one sails

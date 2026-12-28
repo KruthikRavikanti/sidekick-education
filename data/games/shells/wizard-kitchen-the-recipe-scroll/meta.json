@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.MD.A.1-3",
+  "title": "Wizard Kitchen: The Recipe Scroll",
+  "emoji": "🍲",
+  "premise": "The scroll has blank spots! Drop sacks into the pots and the scroll writes the numbers.",
+  "idea": "A recipe scroll shows 1, 2 and 3 feet, and a pot stands under each. The child drags sacks of 12 or single peas into the pots, and the scroll writes the number under each one. With sacks the pots grow like stairs, 12, 24, 36; with single peas, 13 and 14, they stay flat.",
+  "author": "Claude (shell)",
+  "shell": "wizardkitchen"
+}

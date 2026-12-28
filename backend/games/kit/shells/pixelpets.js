@@ -64,6 +64,8 @@
   // the digits of n hundredths with p digits after the point: 24, 1 is 2.4 and 24, 2 is 0.24
   var point = function (n, p) { var t = String(n); while (t.length <= p) t = '0' + t; return [t.slice(0, t.length - p), t.slice(t.length - p)]; };
 
+  // a dragged thing also sends a click when it is let go. still(sprite) is true only for a real tap
+  var still = function (sp) { var x = 0, y = 0, far = false, on = false; sp.el.addEventListener('pointerdown', function (e) { x = e.clientX; y = e.clientY; far = false; on = true; }); sp.el.addEventListener('pointermove', function (e) { if (on && Math.abs(e.clientX - x) + Math.abs(e.clientY - y) > 7) far = true; }); sp.el.addEventListener('pointerup', function () { on = false; }); sp.still = function () { return !far; }; return sp; };
   S.shell.add('pixelpets', function (spec) {
     SKY = SKIES[spec.sky] || SKIES.sunset; var int = function (v, a, b) { return typeof v === 'number' && v % 1 === 0 && v >= a && v <= b; };
     return K.build('pixelpets', spec, {
@@ -127,7 +129,7 @@
             if (k === 'mix') { put(bar ? 10 : 1)(); if (bar) fx.shake(st, 0.4); return; }
             if (!d.b) { sound('no'); X.say('Pull the light down first!'); return; }
             if (bar ? d.bars >= 10 : d.px >= 60) { sound('no'); return; } if (bar) d.bars += 1; else d.px += 1; d.n = d.bars * 10 + d.px; touched(); last = d.px - 1; sound(bar ? 'toot' : 'pop'); if (bar && r.b < 10) { fx.shake(st, 0.5); if (d.bars === 1) X.say('Whoa, that bar sticks out!'); } }; };
-          var tool = function (id, bar, x) { var h = bar ? 54 : 9.6; X.g(st.sprite({ id: id, html: face(bar), w: 9.6, h: h, x: x, y: bar ? sy + 27 : sy + 49, z: 12, drag: true, kind: id, label: bar ? 'A bar, one tenth' : 'A pixel, one hundredth', tap: function () { st._pick(null); add(bar)(); X.draw(); } })); };
+          var tool = function (id, bar, x) { var h = bar ? 54 : 9.6; X.g(still(st.sprite({ id: id, html: face(bar), w: 9.6, h: h, x: x, y: bar ? sy + 27 : sy + 49, z: 12, drag: true, kind: id, label: bar ? 'A bar, one tenth' : 'A pixel, one hundredth', tap: function (sp) { st._pick(null); if (!sp.still()) return; add(bar)(); X.draw(); } }))); };
           tool('bar', true, 7); tool('pix', false, 16);
           X.key('undo', '↩', k === 'mix' ? 56.6 : 84, 24, false, 'Take the last one back', function () { if (k === 'mix') { if (!d.n) { sound('no'); return; } d.n -= d.n % 10 ? 1 : 10; } else { if (d.px) d.px -= 1; else if (d.bars) d.bars -= 1; else { sound('no'); return; } d.n = d.bars * 10 + d.px; } last = -1; d.moved = d.n > 0; sound('tick'); }, 6, 107);
         }

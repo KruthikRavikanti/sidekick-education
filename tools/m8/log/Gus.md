@@ -22,3 +22,15 @@
 - Weak: in Tip the Carts the shards on a cart are drawn narrower than in the rack; only the rack is to scale. The rack is a choice of two.
 - Weak: One Cut Fits Both needs 19 to 23 taps in the last round; a slide over the picture turns the wheel faster. Any cut that fits both is right (12 or 24).
 - Same Shards First is the longest job of all my games: turn the wheel, then crack, then take out.
+
+## Wizard Kitchen (wizardkitchen.js), 5 games
+- Zap It Small (4.MD.A.1-1), Fill One, Copy It (4.MD.A.1-2), The Recipe Scroll (4.MD.A.1-3), Slide the Snake (5.MD.A.1-1), The Soup Lift (5.MD.A.1-2).
+- My change to the plan: the child cooks and watches. Too little makes a teeny guest, too much boils over; the soup lift stays put, rises gently or goes through the roof.
+- Weak: Zap It Small is a choice of three wands plus zapping; the total is counted for the child.
+- Weak: in Slide the Snake the board has 7 places, so a digit pushed off the board bounces back (2,400 can only slide right).
+- Weak: gallons on a lift are weighed against quarts, which is right for water but not said.
+
+## Changed after the first save
+- All my worlds teach with their own `lesson` lines. lesson.py is clean on all 20 games.
+- Fixed a real bug in Pixel Pets and Ferry Dock: a sprite with both `drag` and `tap` also gets a click when a drag ends, so one drag added two.
+  Any shell with `drag: true` and `tap` on the same sprite has this. My fix is the small `still(sprite)` helper in my shells. The robot does not see it, because it checks `drag` and `tap` apart.
