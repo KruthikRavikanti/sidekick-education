@@ -32,7 +32,15 @@
   } });
   // a small racer lying on a sled, helmet first. dir 1 looks right
   var sled = function (x, y, s, c, turn, dir) { return '<g transform="translate(' + x.toFixed(2) + ' ' + y.toFixed(2) + ') rotate(' + (turn || 0).toFixed(1) + ') scale(' + (dir < 0 ? -s : s) + ' ' + s + ')">' + '<path d="M-7 -.4h12.500q2.500 0 2.500 -2.600" fill="none" stroke="#7a8bc4" stroke-width="1"/>' + D.rect(-6.6, -3, 12, 2, c, 1) + D.rect(-6.6, -3, 12, 0.7, '#ffffff', 0.4, 'opacity=".5"') + D.oval(-1.4, -4.8, 5.4, 2.5, '#34406f') + D.oval(-0.6, -4, 4, 1.3, '#ffffff') + D.path('M-6 -5l-2.600 -1.400 .4 2.400z', '#ff9f1c') + D.circ(4.2, -6, 2.9, '#34406f') + D.path('M1.400 -6.400a2.900 2.900 0 0 1 5.600 -.6z', c) + D.circ(5.3, -5.7, 0.8, '#ffffff') + D.circ(5.6, -5.7, 0.42, INK) + D.path('M6.800 -5.600l2 .7 -2.100 .8z', '#ff9f1c') + D.path('M1.600 -4.600q-4 -2.600 -6.600 -1.600', 'none', 'stroke="#ffd23f" stroke-width="1.100"') + '</g>'; };
-  var board = function (x, y, w, h, t, c, sub, size) { return D.rect(x - w / 2, y - h / 2 + 0.8, w, h, 'rgba(35,48,94,.25)', 2.4) + D.rect(x - w / 2, y - h / 2, w, h, '#ffffff', 2.4, 'stroke="' + c + '" stroke-width="1"') + K.txt(x, y + (size || 6) * 0.36 + (sub ? 1.4 : 0), t, size || 6, c) + (sub ? K.txt(x, y - h / 2 + 3.4, sub, 2.9, '#6a76a8') : ''); };
+  // the photo finish: both sleds, nose to nose, and somebody in the back who was not invited
+  var BOMB = [['🦭', 'Who let the seal in?'], ['⛄', 'The snowman moved!'], ['🐟', 'A fish? Really?'], ['🐻', 'Do not wake the bear!'], ['🍌', 'That banana is everywhere.']];
+  var photo = function (r, k) {
+    var lead = r.ok, x = 64, gap = lead === 2 ? 0 : 10, by = show(Math.abs(r.A - r.B), 3).replace(/0+$/, ''), g = P.grad(['#9d8df0', '#ffc6d9', '#f4fbff']), s = g.def + D.rect(17, 55, 66, 52, 'rgba(35,48,94,.3)', 2) + D.rect(16, 53.6, 66, 52, '#ffffff', 2) + D.rect(19, 56.6, 60, 37, g.url, 1);
+    s += D.pic(BOMB[k % 5][0], 30, 66, 12) + D.rect(19, 71, 60, 22.6, '#eaf7ff', 0) + D.line(19, 82.6, 79, 82.6, '#a9d5ee', 0.6) + D.rect(x + 8.8, 56.6, 1.4, 37, RED, 0);
+    s += sled(lead === 3 ? x - gap : x, 81, 0.98, BLUE, 0, 1) + sled(lead === 1 ? x - gap : x, 92, 0.98, RED, 0, 1);
+    return '<g class="k-pop"><g transform="translate(1 2.4) rotate(-4 50 80)">' + s + K.txt(49, 101.4, lead === 2 ? 'a perfect tie!' : (lead === 1 ? 'Blue' : 'you') + ', by ' + by, 5.4, lead === 1 ? BLUE : lead === 2 ? '#5a48b8' : RED) + '</g></g>';
+  };
+  var board = function (x, y, w, h, t, c, sub, size) { return D.rect(x - w / 2, y - h / 2 + 0.8, w, h, 'rgba(35,48,94,.25)', 2.4) + D.rect(x - w / 2, y - h / 2, w, h, '#ffffff', 2.4, 'stroke="' + c + '" stroke-width="1"') + K.txt(x, y + (size || 6) * 0.36 + (sub ? 1.4 : 0), t, size || 6, c) + (sub ? K.txt(x, y - h / 2 + 3.9, sub, 3.5, '#56629a') : ''); };
   var flag = function (x, y, h, t, c, on) { return D.line(x, y, x, y - h, '#6b5a86', 0.9) + D.poly([[x, y - h], [x + 7, y - h + 2.4], [x, y - h + 4.8]], c) + (t == null ? '' : D.rect(x - 6.4, y + 1.6, 12.8, 6, on ? '#fff3b0' : '#ffffff', 1.8, 'stroke="' + c + '" stroke-width=".8"') + K.txt(x, y + 6.1, t, String(t).length > 4 ? 3.8 : 4.4, INK)); };
   // the hill between two flags: 0 at the flags, 1 at the top. `top` is where the top is (0 to 1)
   var rise = function (f, top) { var t = f <= top ? (top ? f / top : 1) : (top < 1 ? (1 - f) / (1 - top) : 1); return Math.pow(Math.sin(clip(t, 0, 1) * Math.PI / 2), 2); };
@@ -47,14 +55,14 @@
       steps: function (r, slip) { var out = []; ['t', 'h', 'k'].forEach(function (id, i) { if (r.dig[i]) out.push({ tap: id, times: r.dig[i] }); }); out.push({ tap: 'sign', times: slip ? r.slip : r.ok }); return out; },
       at: function (r, d) { return r.base * 1000 + d.t * 100 + d.h * 10 + d.k; }, check: function (r, d) { return d.s === r.ok && KIND.race.at(r, d) === r.B; }, trap: function (r, d) { return d.s === r.slip; }, ready: function (r, d) { return d.s > 0; },
       scene: function (X, V) {
-        var r = X.r, d = X.d, st = X.stage, x0 = 27, W = 67, u = W / 10, Y = [55, 73, 91], NAME = ['tenths', 'hundredths', 'thousandths'], ID = ['t', 'h', 'k'], step = [100, 10, 1], me = function () { return KIND.race.at(r, d); };
+        var r = X.r, d = X.d, st = X.stage, shot = false, x0 = 27, W = 67, u = W / 10, Y = [55, 73, 91], NAME = ['tenths', 'hundredths', 'thousandths'], ID = ['t', 'h', 'k'], step = [100, 10, 1], me = function () { return KIND.race.at(r, d); };
         var low = function (i) { return i === 0 ? r.base * 1000 : i === 1 ? r.base * 1000 + d.t * 100 : r.base * 1000 + d.t * 100 + d.h * 10; };
         ['+0.1', '+0.01', '+0.001'].forEach(function (t, i) { X.key(ID[i], t, [14, 39.500, 67][i], [23, 25, 27][i], false, 'One more of the ' + NAME[i], function () { d[ID[i]] = (d[ID[i]] + 1) % 10; d.moved = true; sound(i ? 'tick' : 'pop'); }, 4.6, 108); }); X.key('undo', '↩', 90.500, 17, false, 'Back to the start line', function () { d.t = d.h = d.k = 0; sound('tick'); }, 5, 108);
         var sign = X.key('sign', '?', 50, 14, true, 'Spin the sign: bigger, the same, or smaller', function () { d.s = d.s % 3 + 1; d.moved = true; sound('ding'); sign.pop(); }, 7, 35.500, 13);
         Y.forEach(function (y, i) { K.touch(st, { x: 22, y: y - 8, w: 77, h: 15, dir: 'h', on: function () { return X.started() && !X.won(); }, at: function () { return [x0 + (d[ID[i]]) * u + (i < 2 ? 0 : 0), y + 3.4]; }, value: function () { return d[ID[i]]; }, want: function (px) { return clip(Math.round((px - x0) / u), 0, 9); }, set: function (v) { d[ID[i]] = v; d.moved = true; sound('tick'); X.say(X.askFor()); X.draw(); st.changed(); } }); });
         return {
           draw: function () {
-            var s = board(19, 35.500, 32, 13, r.a, BLUE, 'Blue stopped at', 6.2) + board(81, 35.500, 32, 13, r.b, RED, 'You stopped at', 6.2), i, j, y, lo, sp, done = X.won(), v = me(), g = P.grad(['#e9fbff', '#a9e4fb', '#7cc7f0']); s += g.def;
+            var s = board(19, 35.500, 32, 13, r.a, BLUE, 'Blue', 6.2) + board(81, 35.500, 32, 13, r.b, RED, 'you', 6.2), i, j, y, lo, sp, done = X.won(), v = me(), g = P.grad(['#e9fbff', '#a9e4fb', '#7cc7f0']); s += g.def;
             Y.forEach(function (y, i) {
               lo = low(i); sp = step[i]; var a = (r.A - lo) / sp, bx = x0 + clip(a, 0, 10) * u, m = (v - lo) / sp, mx = x0 + clip(m, 0, 10) * u;
               // the zoom: one little part of the track above opens into the whole track below
@@ -65,11 +73,12 @@
               if (a >= 0 && a <= 10) s += D.line(bx, y + 1, bx, y - 9.4, BLUE, 0.8) + D.poly([[bx, y - 9.4], [bx + 6, y - 7.4], [bx, y - 5.4]], BLUE) + D.circ(bx, y + 1, 1.2, BLUE); else s += D.rect(a > 10 ? 81 : 24, y + 5, 16, 5, BLUE, 2.4) + K.txt(a > 10 ? 89 : 32, y + 8.6, a > 10 ? 'Blue ▶' : '◀ Blue', 3.3, '#ffffff');
               s += sled(mx, y - 1.200, i ? 0.62 : 0.74, RED, 0, 1);
             });
-            sign.set({ html: K.tile(['?', '>', '=', '<'][d.s], true, 7.6), w: 14, h: 13 }); if (done) s += D.pic(r.ok === 2 ? '🤝' : '🏅', r.ok === 1 ? 33 : r.ok === 3 ? 67 : 50, 45.500, 8, 'class="k-pop"'); V.set(s);
+            sign.set({ html: K.tile(['?', '>', '=', '<'][d.s], true, 7.6), w: 14, h: 13 }); if (done && shot) s += photo(r, X.index); if (done) s += D.pic(r.ok === 2 ? '🤝' : '🏅', r.ok === 1 ? 33 : r.ok === 3 ? 67 : 50, 45.500, 8, 'class="k-pop"'); V.set(s);
           },
           point: function () { if (!X.started() || !(X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null; for (var i = 0; i < 3; i++) if (d[ID[i]] !== r.dig[i]) return [[17, 43, 71][i], 116]; return d.s === r.ok ? null : [54, 42]; },
           miss: function () { X.say(d.s === r.ok ? 'Good sign! Now park your sled to prove it.' : d.s === r.slip ? (me() === r.B ? 'Look at the ice. Is the longer number ahead?' : 'Longer number, longer ride? Park it and see!') : 'Look at the ice again. Who is ahead?'); X.later(5000, function () { X.say(X.askFor()); }); },
-          win: function () { X.say(r.ok === 2 ? 'A perfect tie! High flippers!' : r.ok === 1 ? 'Blue wins this one, by a beak!' : 'You went further! Waddle dance!'); fx.boom(st, 'confetti', r.ok === 1 ? 20 : r.ok === 3 ? 80 : 50, 44, { n: 36 }); }
+          win: function () { X.say(r.ok === 2 ? 'A perfect tie! High flippers!' : r.ok === 1 ? 'Blue wins this one, by a beak!' : 'You went further! Waddle dance!'); fx.boom(st, 'confetti', r.ok === 1 ? 20 : r.ok === 3 ? 80 : 50, 44, { n: 36 });
+            X.sk.after(fx.calm ? 0 : 1100, function () { shot = true; ['t', 'h', 'k', 'undo'].forEach(function (q) { st.sprites[q].hide(); }); sound('chop'); fx.flash(st, '#ffffff'); X.draw(); }); X.sk.after(fx.calm ? 0 : 2300, function () { if (!X.demo && X.index < X.total - 1) X.say(BOMB[X.index % 5][1]); }); }
         };
       }
     },
@@ -136,10 +145,10 @@
             s += flag(x0, base, 13, r.lo, '#ff8a1f', at === 0 && roll >= 0) + flag(x0 + w, base, 13, r.hi, '#ff8a1f', at === N && roll >= 0);
             if (ghost || (X.teach >= 2 && !done)) s += D.line(xOf(N / 2), base, xOf(N / 2), base - 34, '#7c6bd6', 0.7, 'stroke-dasharray="1.400 1.300"') + D.line(xOf(r.at), base, xOf(r.at), base - 26, RED, 0.7, 'stroke-dasharray="1.400 1.300"');
             // the halfway flag stands on the very top, and its pole reaches down to the line
-            x = xOf(d.h); var ty = base - H; s += D.line(x, ty, x, base, '#7c6bd6', 0.4, 'opacity=".6"') + D.line(x, ty + 1, x, ty - 9, '#5a48b8', 1) + D.rect(x - 11.500, 29, 23, 11.500, '#7c6bd6', 2.600) + K.txt(x, 33, 'halfway', 3, '#ffffff') + K.txt(x, 38.600, r.half, 4.600, '#ffffff') + D.poly([[x - 2, 40.400], [x + 2, 40.400], [x, 42.800]], '#7c6bd6');
+            x = xOf(d.h); var ty = base - H; s += D.line(x, ty, x, base, '#7c6bd6', 0.4, 'opacity=".6"') + D.line(x, ty + 1, x, ty - 9, '#5a48b8', 1) + D.rect(x - 11.500, 29, 23, 11.500, '#7c6bd6', 2.600) + K.txt(x, 33.2, 'halfway', 3.4, '#ffffff') + K.txt(x, 38.600, r.half, 4.600, '#ffffff') + D.poly([[x - 2, 40.400], [x + 2, 40.400], [x, 42.800]], '#7c6bd6');
             var sx = xOf(at), sy = yOf(at), sl = (yOf(Math.min(N, at + N * 0.02)) - yOf(Math.max(0, at - N * 0.02))) / (0.04 * w), ang = at <= 0 || at >= N ? 0 : clip(Math.atan(sl) / Math.PI * 180, -48, 48), dir = d.n >= d.h ? 1 : -1;
             s += D.line(sx, sy, sx, base + 1, RED, 0.6, 'stroke-dasharray="1 1"') + sled(sx, sy, 1.100, RED, ang, dir); var lx = clip(sx + (sx > x ? 12 : -12), 12, 88), ly = Math.max(52, sy - (at <= 0 || at >= N ? 15.5 : 9)); s += board(lx, ly, 18, 7, r.n, RED, '', 4.600);
-            if (help && !done && N === 10 && X.teach >= 2) for (i = 1; i < 10; i++) if (i !== 5) s += K.txt(xOf(i), base + 6, i, 2.600, '#7d8bc0'); V.set(s);
+            if (help && !done && N === 10 && X.teach >= 2) for (i = 2; i < 9; i++) if (i !== 5) s += K.txt(xOf(i), base + 6.2, i, 3.200, '#56629a'); V.set(s);
           },
           point: function () { if (!X.started() || !(X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null; var six = N !== 10; if (d.h !== N / 2) return d.h < N / 2 ? [six ? 28 : 41, 115] : [six ? 12 : 17, 115]; var v = r.at - d.n; if (!v) return null; return six ? [Math.abs(v) >= k ? (v > 0 ? 94 : 45) : v > 0 ? 78 : 61, 115] : [v > 0 ? 90 : 66, 115]; },
           miss: function () { var half = d.h === N / 2; X.say(half ? 'Watch it roll...' : 'The top of the hill is not in the middle!'); let_(function () { ghost = true; X.say(!half ? 'Halfway means the same steps on both sides.' : (d.n > d.h) !== r.up || r.tie ? 'It rolled to the other flag! Move the sled.' : 'Right flag, but the sled sits on another number.'); X.later(4600, function () { roll = -1; ghost = false; X.say(X.askFor()); }); }); },

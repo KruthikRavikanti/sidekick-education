@@ -35,3 +35,10 @@ tools/m8 because I only save worlds and my log; the idea is `getScreenCTM()` for
 - **penguinpool** (great): "Good work ends in a cannonball", said the first line of the file, and nobody jumped. Now Captain Flip himself flies in with two somersaults and three honest judges hold up their points
   (10, 10, 11). After the last pool the whole colony jumps in, one by one. Iris was in this
   world at the same time and fixed its words and signs better than I did, I kept hers. FEEL: penguin-pool-no-holes-no-overlaps, is the splash too much when you want to go on quickly?
+- **luge** (great, from the end of Poppy's row): "Photo finish!" really takes a photo now. A flash, and a snapshot falls on the snow: both sleds nose to nose, "Blue, by 0.045", and somebody in the back who was
+  not invited (a seal, a snowman, a fish, a bear, a banana). The small words on the boards and the numbers under the hill are big enough to read. Still weak: Photo Finish has three tracks, four keys and a sign; it is a lot, but
+  it is the best picture of 0.45 and 0.405 I know.
+- **ridewars** (great, dry and correct): the running joke about gum has an ending. After the truce the last piece is shared, the bubble gets far too big, and then it is everywhere. "Yours: down 1 a mile" ran under the
+  check mark, now it says −$1 a mile. "One more bus" is spelled right for every vehicle. Still weak: six small keys under the map in Draw the Roads; the drags on the roads are nicer.
+
+**Taken by me and done:** muralwall giantcake capsules freethrow penguinpool luge ridewars. **Next for me:** constellation (Poppy's end), then tastetest and storymole if nobody is in them.

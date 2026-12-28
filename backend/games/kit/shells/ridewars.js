@@ -35,7 +35,7 @@
   var up = function (id, n) { return n > 20 ? [{ tap: id, times: 20 }].concat(up(id, n - 20)) : n > 0 ? [{ tap: id, times: n }] : []; }, walk = function (less, more, by) { by = Math.round(by); return up(by > 0 ? more : less, Math.abs(by)); };
   var keys = function (X, list) { var n = list.length, w = (96 - (n - 1) * 1.6) / n, sp = list.map(function (k, i) { return X.key(k[0], k[1], 2 + w / 2 + i * (w + 1.6), w, !!k[4], k[2], k[3], n > 4 ? 3.7 : 4.1, 106); }); return { at: function (i) { return [2 + w / 2 + i * (w + 1.6) + 2, 113]; }, show: function (on) { sp.forEach(function (q) { if (on && X.started()) q.show(); else q.hide(); }); } }; };
   var miles = function (n) { return n + (n === 1 ? ' mile' : ' miles'); }, cash = function (v) { return '$' + (v % 1 ? v.toFixed(2) : v); };
-  var single = function (w) { return w.replace(/^buses$/, 'bus').replace(/([^s])s$/, '$1'); };
+  var single = function (t) { return /(s|x|ch|sh)es$/.test(t) ? t.slice(0, -2) : t.replace(/s$/, ''); };
   var n0 = 0, line2 = function (r, x) { return r[0] * x + r[1]; };
   // the price chart: a white sheet on the map. 6 miles across, 12 dollars up
   var chart = function (y0, uy) {
@@ -99,7 +99,7 @@
         set: function (v) { if (who === 'p') { d.x = Math.floor(v / 100) / 2; d.y = v % 100 / 2; } else d[who] = v; d.moved = true; sound('tick'); X.say(X.askFor()); X.draw(); st.changed(); } });
       return {
         draw: function () {
-          var won = X.won(), show = X.teach >= 1 || X.help || won, s = C.back(), a = [d.a, r.p[1]], b = [d.b, r.t[1]], far = r.none ? 5.6 : r.x, sub = function (q, now) { return show ? 'yours: ' + (now < 0 ? 'down ' : 'up ') + Math.abs(now) + ' a mile' : ''; }; K1.show(!d.tab); K2.show(!!d.tab);
+          var won = X.won(), show = X.teach >= 1 || X.help || won, s = C.back(), a = [d.a, r.p[1]], b = [d.b, r.t[1]], far = r.none ? 5.6 : r.x, sub = function (q, now) { return show ? 'yours: ' + (now < 0 ? '−$' : '+$') + Math.abs(now) + ' a mile' : ''; }; K1.show(!d.tab); K2.show(!!d.tab);
           s += cards(r.p, r.t, sub(r.p, d.a), sub(r.t, d.b), show ? (d.a === r.p[0] ? 1 : -1) : 0, show ? (d.b === r.t[0] ? 1 : -1) : 0) + C.road(a, PINK) + C.road(b, TEAL) + D.rect(C.X(0) - 1.6, C.Y(r.p[1]) - 1.6, 3.2, 3.2, PINK, 0.8) + D.rect(C.X(0) - 1.6, C.Y(r.t[1]) - 1.6, 3.2, 3.2, TEAL, 0.8);
           if (won) s += C.car(b, Math.max(0, run) * far, TEAL) + C.car(a, Math.max(0, run) * far, PINK); else s += hand(spot(d.a, r.p[1], 3), PINK) + hand(spot(d.b, r.t[1], 5), TEAL);
           if (d.never) s += '<g class="k-pop">' + D.rect(32, 57, 46, 11, INK, 2.4) + K.txt(55, 64.4, 'they never meet', 4.6, '#ffffff') + '</g>'; else s += C.pair(d.x, d.y, INK) + pin(C.X(d.x), C.Y(d.y), X.pick(), INK, 0.85); return s;
@@ -249,6 +249,11 @@
             var last = X.index === X.total - 1; cars = X.memo.cars = Math.min(5, cars + 1); X.say(['Sorted. Pink says it saw the answer first.', 'Teal now offers softer seats.', 'Pink now offers softer seats and gum.', 'Teal now offers two kinds of gum.', 'Everyone is out of gum. Truce.'][Math.min(4, X.index)]);
             A.show(paint, function () { if (last) { sound('toot'); go(X, 1600, function (k) { slide = k * k; street(); }); } });
             if (last) X.sk.after(1300, function () { fx.finale(X, [PINK, '#0aa596', '#ffb703']); });
+            // the truce: the last piece of gum, shared. It gets far too big, and then it is everywhere
+            if (last && !fx.calm && !X.demo) X.sk.after(2500, function () {
+              var gum = st.sprite({ html: '<svg viewBox="-20 -20 40 40" style="width:100%;height:100%;overflow:visible;animation:kgrow 1.5s cubic-bezier(.4,0,.6,1) both"><defs><radialGradient id="rwgum" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#ffd3e6"/><stop offset=".55" stop-color="#f45ca0"/><stop offset="1" stop-color="#1fb3a4"/></radialGradient></defs><circle r="19" fill="url(#rwgum)" opacity=".94"/><ellipse cx="-7" cy="-9" rx="5" ry="3" fill="#fff" opacity=".8" transform="rotate(-30 -7 -9)"/></svg>', w: 74, h: 74, x: 50, y: 72, z: 30, label: 'A very big bubble of gum' }); gum.el.style.pointerEvents = 'none'; sound('air');
+              X.sk.after(1700, function () { gum.remove(); sound('chop'); fx.shake(st, 2.4); fx.flash(st, 'rgba(244,92,160,.5)'); fx.boom(st, 'splash', 50, 72, { n: 90, size: 2.2, colors: ['#f45ca0', '#ffd3e6', '#1fb3a4'] }); fx.note(st, 50, 70, 'POP!', PINK); X.say('Pop. That was the last gum in the city.'); });
+            });
           }
         };
       }
