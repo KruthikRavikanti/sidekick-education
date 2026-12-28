@@ -41,3 +41,5 @@ Marlowe | snowglobe | Snow Globe | A penguin lives in a giant snow globe with le
 
 ## Lessons
 - All 18 games have their own `lesson` lines (why, after two misses) and `how` lines (what to do, for "Watch one first!"), and most questions now have a small reason in them. In the toast game the hand touches a corner and takes a marshmallow, one by one.
+- Taps on the real thing: the stone baskets, plates, pegs, stars, corners and photos each answer only where they are drawn. Still wide: a tap anywhere on the cheese plate in Ten Mice adds a cheese, and a tap on the middle of the snow globe shakes it.
+- After the voice was cut: the word that decides (long, tall, heavy, longest, shortest, tallest) is now a sign in the picture. The binocular clues and the word flags still need a child who can read a few words, or a grown-up.

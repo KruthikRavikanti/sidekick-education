@@ -94,7 +94,7 @@
     var live = function () { return X.started() && !X.won(); }, setTo = function (w) { return function (v) { d[w] = v; d.moved = d.long + d.tall + d.heavy > 0; sad = false; sound('tick'); X.say(X.askFor()); X.draw(); st.changed(); }; };
     K.touch(st, { x: 4, y: 88, w: 72, h: 13, z: 8, dir: 'h', on: live, at: function () { var q = turnAt(x0 + d.long * U + 3.5, PY + 5.6, ang(), PV, PY); return q; }, value: function () { return d.long; }, want: function (px) { return Math.max(0, Math.min(cap.long, Math.round((px - x0 - 2) / U))); }, set: setTo('long') });
     K.touch(st, { x: Math.max(0, x0 - 13), y: 28, w: 13, h: 59, z: 8, dir: 'v', on: live, at: function () { return turnAt(x0 - 6, PY - d.tall * U - 5, ang(), PV, PY); }, value: function () { return d.tall; }, want: function (px, py) { return Math.max(0, Math.min(cap.tall, Math.round((PY - 3 - py) / U))); }, set: setTo('tall') });
-    K.touch(st, { x: 77, y: 62, w: 22, h: 40, z: 8, on: live, tap: 'stones' });
+    K.touch(st, { x: 78, y: 68, w: 20, h: 24, z: 8, on: live, tap: 'stones' });
     return {
       draw: function () {
         var a = ang(), s = friends(X), g = '', i, col = c(), rg = P.grad([P.light(col, 0.3), col, P.dark(col, 0.15)]), pg = P.grad(['#9fdcff', '#3fa3dc', '#2b7db5'], 'flat'), show = X.teach >= 1 || X.help, w = t.L * U, h = t.H * U, on = X.won();
@@ -243,7 +243,7 @@
     var jobs = r.make, wt = r.mode === 'stones', lane = jobs.length > 1 ? [48, 88] : [56], LY = jobs.length > 1 ? 68 : 80, max = wt ? 9 : 11;
     var bump = function (i, dv) { return function () { var v = d.n[i] + dv; if (v < 1 || v > max) { sound('no'); return; } d.n[i] = v; d.moved = true; sad = false; sound(dv > 0 ? 'pop' : 'tick'); if (wt) fx.boom(st, 'dust', 24, 84, { n: 8 }); }; };
     jobs.forEach(function (j, i) { var nm = wt ? 'stone' : LANE[j[0]][2], two = jobs.length > 1, x = two ? 14 + i * 50 : 30, w = two ? 20 : 36, tint = wt ? '#97a1b8' : LANE[j[0]][0], lab = function (t, big) { return '<span style="display:flex;align-items:center;gap:1.6cqw"><i style="width:4cqw;height:4cqw;border-radius:50%;background:' + tint + '"></i>' + t + '</span>'; }; X.key('less' + i, lab('−'), x, w, false, wt ? 'Take a stone away' : 'Make ' + nm + ' shrink', bump(i, -1), 8, 111, 13); X.key('more' + i, lab('+'), two ? x + 22 : 70, w, false, wt ? 'Add a stone' : 'Make ' + nm + ' grow', bump(i, 1), 8, 111, 13); });
-    if (wt) K.touch(st, { x: 6, y: 48, w: 38, h: 44, z: 8, on: live, scrub: { y: ['less0', 'more0'] }, per: 7, tap: 'more0' });
+    if (wt) K.touch(st, { x: 6, y: 48, w: 38, h: 44, z: 8, on: live, scrub: { y: ['less0', 'more0'] }, per: 7, tap: function (x, y) { return x > 22 && x < 46 && y > 56 && y < 87 ? 'more0' : null; } });
     else jobs.forEach(function (j, i) { K.touch(st, { x: 3, y: lane[i] - 9, w: 94, h: 17, z: 8, dir: 'h', on: live, at: function () { return [Math.min(95, LX + d.n[i] * SEG + 5.5), lane[i]]; }, value: function () { return d.n[i]; }, want: function (px) { return Math.max(1, Math.min(max, Math.round((px - LX - 3) / SEG))); }, set: function (v) { d.n[i] = v; d.moved = true; sad = false; sound('tick'); X.say(X.askFor()); X.draw(); st.changed(); } }); });
     return {
       draw: function () {
