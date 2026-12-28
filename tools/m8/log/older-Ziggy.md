@@ -9,3 +9,4 @@
 - **Frosting Factory** (2): "A square with sides of 6 is 6 × 6 = 36. Not 2 × 6!", and for the edge "r only gets to the middle. Across is 3 + 3 = 6."
 - **Lemonade Stand** (2): "3 + 2? Nope! You can not add cups to dollars.", then count by the price. In orders with two rows the hand now rings up one row after the other.
 - **Laundry Day** (2): partners tell odd from even, not big or small. In Two Twins the hand deals turn by turn. One of the six things to wash (the tall boot) had no picture here: it is a flat shoe now.
+- **Zip Line Rescue** (2): "3 + 4 is the long way: down, then over. The rope cuts the corner!" The hand goes in fives and then one by one, so the squares can be seen climbing to the right one.

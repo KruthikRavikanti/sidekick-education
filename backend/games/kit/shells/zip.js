@@ -23,7 +23,7 @@
                  teach, ask, why, win, say, hint or hints, tag.
      Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false), rounds (3 to 6), friends (six emoji). */
   S.shell.add('zip', function (spec) {
-    var NAME = { tower: 'tower', far: 'ground', rope: 'rope' };
+    var NAME = { tower: 'tower', far: 'ground', rope: 'rope' }, hits = function (v) { var f = Math.floor((v - 1) / 5); return f + v - 5 * f; };
     return K.build('zip', spec, {
       picks: ['🐱', '🐶', '🐹', '🐰', '🐼', '🐨'], pickKey: 'friends', pickLabel: 'Rescue this friend', lines: ['Pick who to rescue!', 'Wave to them! Tap 3 times.'], intro: 'Pick who to rescue. Wave!',
       host: '🧑‍🚒', hostLabel: 'The rescue chief', bg: 'linear-gradient(#dff3ff 0%, #c9ecd0 100%)', emoji: '🪢', done: 'Everyone is safe on the ground!', last: 'Last rescue. You can do it!', askSize: 4.1,
@@ -40,7 +40,15 @@
       ask: function (G) { var r = G.r; return r.find === 'rope' ? r.tower + ' up, ' + r.far + ' over. How long is the rope?' : r.find === 'far' ? r.tower + ' up, rope ' + r.rope + '. How far over is the pad?' : r.far + ' over, rope ' + r.rope + '. How far up is the tower?'; }, action: 'Zip!',
       win: function (G) { var r = G.r; return 'Yes! ' + r.tower + '×' + r.tower + ' + ' + r.far + '×' + r.far + ' = ' + r.rope * r.rope + ' = ' + r.rope + '×' + r.rope + '.'; },
       why: function (G) { var r = G.r; return r.find === 'rope' ? 'Do not add the sides. Add their squares: tower × tower + ground × ground = rope × rope.' : 'The rope is the longest side. Start from rope × rope and take away the side you know × itself.'; },
-      steps: function (G, slip) { var v = slip ? G.r.trap : G.r.ans, out = []; if (v >= 5) out.push({ tap: 'five', times: Math.floor(v / 5) }); if (v % 5) out.push({ tap: 'one', times: v % 5 }); return out; },
+      // `how` says what to do in the opening example; `lesson` teaches why, after two misses
+      how: function (G) { var r = G.r; return r.find === 'rope' ? ['The tower goes ' + r.tower + ' up. The pad is ' + r.far + ' over.', { at: 1, say: 'Make the rope longer until it just reaches the pad.' }] : r.find === 'far' ? ['The rope is cut: ' + r.rope + ' long. The tower is ' + r.tower + ' tall.', { at: 1, say: 'Move the pad out until the rope pulls tight.' }] : ['The rope is cut: ' + r.rope + ' long. The pad is ' + r.far + ' over.', { at: 1, say: 'Build the tower up until the rope pulls tight.' }]; },
+      lesson: function (G) {
+        var r = G.r, sq = function (v) { return v + '×' + v + ' = ' + v * v; }, end = hits(r.ans), k = r.find === 'far' ? r.tower : r.far;
+        if (r.find === 'rope') return [r.tower + ' + ' + r.far + ' is the long way: down, then over. The rope cuts the corner!', { at: 1, say: 'Use squares. ' + sq(r.tower) + ' and ' + sq(r.far) + '. Together ' + r.rope * r.rope + '.' }, { at: end, say: 'What times itself is ' + r.rope * r.rope + '? ' + r.rope + '×' + r.rope + '. So the rope is ' + r.rope + '.' }];
+        return ['The rope is the longest side. It has the biggest square: ' + sq(r.rope) + '.', { at: 1, say: 'Take away the side you know: ' + r.rope * r.rope + ' − ' + k * k + ' = ' + r.ans * r.ans + '.' }, { at: end, say: 'What times itself is ' + r.ans * r.ans + '? ' + r.ans + '×' + r.ans + '. That is the ' + NAME[r.find] + '!' }];
+      },
+      // fives first, then one by one, so the squares can be seen climbing to the right one
+      steps: function (G, slip) { var v = slip ? G.r.trap : G.r.ans, f = Math.floor((v - 1) / 5), out = []; if (f) out.push({ tap: 'five', times: f }); out.push({ tap: 'one', times: v - 5 * f }); return out; },
       check: function (r, d) { return d.n === r.ans; }, trap: function (r, d) { return d.n === r.trap; },
       ready: function (r, d) { return d.n > 0; },
       scene: function (X) {
