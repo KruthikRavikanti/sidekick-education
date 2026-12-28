@@ -103,6 +103,11 @@
         return r.parts.map(function (p, i) { return (i ? (p < 0 ? ' − ' : ' + ') : '') + Math.abs(p) + '/' + r.d; }).join('') + ' = ' + r.ans + '/' + r.d + '. The pieces stay ' + ({ 3: 'thirds', 4: 'fourths', 5: 'fifths', 6: 'sixths', 8: 'eighths', 10: 'tenths' }[r.d] || 'the same') + '!';
       },
       why: function (G) { var r = G.r; return r.kind === 'crown' ? 'The pieces are not the same size yet. Cut until they match.' : r.kind === 'fair' ? 'Those cakes are not the same size. That is not fair!' : r.kind === 'share' ? 'The same fraction of a small cake is less cake.' : r.kind === 'ice' ? (r.trap < 10 ? 'One tenth is a whole strip of 10 little squares.' : 'Count the strips. Each strip is 10 hundredths.') : r.trap === 'cut' ? 'It is one cake cut in ' + r.d + '. Do not cut it again!' : 'Count what is left on the plate.'; },
+      // the words of "Watch one first!": what to do, and what the parts are
+      how: function (G) {
+        var r = G.r, k = r.kind;
+        return pace(k === 'crown' ? ['The iced part is what they ate.', 'Cut the cakes until the pieces match.', { at: r.cuts[0] + r.cuts[1] - 2, say: 'Now give the crown to the one who had more.' }] : k === 'fair' ? ['Pip\u2019s cake is small. Pull it to the dotted line.', { at: 5 - r.size, say: 'Now give the crown to the bigger share.' }] : k === 'share' ? ['The big cake is Bo\u2019s. The little ones are Pip\u2019s.', 'Add little pieces until they reach the dotted line.'] : k === 'ice' ? ['Bo\u2019s cake is done. Ice Pip\u2019s cake just as much.'] : [r.path ? 'Pip runs along this path.' : 'This is one cake, cut in ' + r.d + ' pieces.', r.start ? 'Slide back to take away what Bo eats.' : 'Slide along for each part of the story.'], this.steps(G, false));
+      },
       // the words of "Let's do one together"
       lesson: function (G) { return pace(this.words(G), this.steps(G, false)); },
       words: function (G) {

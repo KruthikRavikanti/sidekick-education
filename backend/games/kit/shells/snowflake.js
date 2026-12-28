@@ -139,6 +139,11 @@
       action: function (G) { return G.r.kind === 'thread' ? 'Test them!' : G.r.kind === 'fold' ? 'Snip it!' : 'Fold it!'; },
       win: function (G) { var r = G.r, n = r.lines.length; return r.kind === 'turn' ? 'Both sides match! The fold is a line of symmetry.' : r.kind === 'snip' ? 'Now both sides match! It had no matching fold before.' : n === 0 ? 'Right! No fold of this shape matches.' : n === 1 ? 'This ' + r.name + ' has just 1 line of symmetry.' : 'This ' + r.name + ' has ' + n + ' lines of symmetry!'; },
       why: function (G) { var r = G.r, t = G.o.trap; return r.kind === 'turn' ? 'That fold is in the middle, but a corner sticks out.' : r.kind === 'snip' ? 'Fold it in your mind. What has no partner?' : t === 'diagonals' ? 'Corner to corner looks right, but the sides do not land together.' : t === 'oneoff' ? 'That fold leaves a corner sticking out.' : t === 'upright' ? 'Those match. Is there a slanted fold too?' : 'Good fold! It is not the only one. Look for more.'; },
+      // the words of "Watch one first!": what to do, and what the parts are
+      how: function (G) {
+        var r = G.r, n = r.lines.length;
+        return pace(r.kind === 'turn' ? ['This is your paper. The gold thread is the fold.', 'Turn the thread until both sides are twins.', 'Then fold it and see!'] : r.kind === 'snip' ? ['This paper has a part with no partner.', 'Tap that part to snip it off.'] : r.kind === 'thread' ? (n ? ['The dots are pins. A thread is a fold.', 'Pull it from pin to pin, where both sides match.', 'Find them all. Then test them!'] : ['The dots are pins. A thread is a fold.', 'If no fold matches, tap No line works.']) : ['Take a corner. Drop it on another corner.', 'The paper folds. Do both sides match?', 'Find all the folds that match.'], this.steps(G, false));
+      },
       // the words of "Let's do one together"
       lesson: function (G) { return pace(this.words(G), this.steps(G, false)); },
       words: function (G) {
