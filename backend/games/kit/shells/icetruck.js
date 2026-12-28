@@ -152,7 +152,7 @@
       scene: function (X, V) {
         var r = X.r, d = X.d, st = X.stage, cw = Math.min(2.600, 26 / r.key), bx = 66; stand(r, 12, 42); r.x[r.of] = 47; r.names.filter(function (q) { return q !== r.of; }).forEach(function (q, i, a) { r.x[q] = a.length === 1 ? 20 : 12 + i * 17; });
         var into = function (v) { return function () { if (d.n + v > r.key * 7) { sound('no'); X.say('The box is full!'); return; } d.list.push(v); d.n += v; d.moved = true; sound('pop'); }; };
-        r.lots.forEach(function (v, i) { var n = Math.min(v, 5), k, f = '', w = 24; for (k = 0; k < n; k++) f += mini((k - (n - 1) / 2) * 3.400, -3.600, 2, FL[r.of]); item(X, 'k' + v, 15 + i * 26, 113, w, f, v + (v === 1 ? ' cone' : ' cones'), v === 1 ? '1 cone' : v + ' cones', function (x, y) { return y < 100 && x > 52; }, into(v)); }); undoKey(X, 91, 113, function () { if (!d.list.length) { sound('no'); return; } d.n -= d.list.pop(); sound('tick'); });
+        r.lots.forEach(function (v, i) { var two = v > 5, n = two ? Math.ceil(v / 2) : v, k, m, f = '', w = 24, gap = Math.min(two ? 2.9 : 3.4, 21 / n); for (k = 0; k < v; k++) { m = two && k >= n ? v - n : n; f += mini((k % n - (m - 1) / 2) * gap, two ? (k < n ? -6.500 : -2.500) : -3.600, two ? Math.min(1.45, gap * 0.58) : 2, FL[r.of]); } item(X, 'k' + v, 15 + i * 26, 113, w, f, v + (v === 1 ? ' cone' : ' cones'), v === 1 ? '1 cone' : v + ' cones', function (x, y) { return y < 100 && x > 52; }, into(v)); }); undoKey(X, 91, 113, function () { if (!d.list.length) { sound('no'); return; } d.n -= d.list.pop(); sound('tick'); });
         return {
           draw: function () {
             var s = '', show = X.teach >= 2 || X.help || X.won(), i, k, rows = Math.max(Math.ceil(r.v), 1);

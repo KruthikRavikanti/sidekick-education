@@ -28,7 +28,7 @@
       { name: 'Beach', icon: '🏖️', land: 'linear-gradient(#aee3ff 0%, #6fc8f2 14%, #3f93d2 20%, #f6e2a8 20%, #f1d792 33%, #f3efe2 33%)', friends: ['🦀', '🐚', '🐢', '🦩', '🐬', '⭐'] },
       { name: 'Pond', icon: '🪷', land: 'linear-gradient(#cfeede 0%, #e6f7ee 12%, #6ec3f4 12%, #58b0e6 26%, #8fd28f 26%, #7cc47d 33%, #f3efe2 33%)', friends: ['🐸', '🪷', '🐟', '🦢', '🐌', '🦆'] }
     ];
-    var LITTER = ['🥤', '🥫', '📰', '🧃', '👟', '🛞'], TINT = ['sun', 'sky', 'mint', 'coral', 'sand', 'lime', 'berry', 'orange'];
+    var LITTER = ['🥤', '🥫', '📰', '🧃', '👟', '🛞'], TINT = ['orange', 'sky', 'mint', 'coral', 'berry', 'lime', 'sun', 'sand'];
     var belt = '<svg viewBox="0 0 100 16" preserveAspectRatio="none"><rect x="0" y="1" width="100" height="14" rx="7" fill="#4a4a55"/><rect x="2" y="3" width="96" height="10" rx="5" fill="#6b6b78"/>'
       + Array.apply(null, Array(12)).map(function (_, i) { return '<rect x="' + (4 + i * 8) + '" y="3" width="1" height="10" fill="#585864"/>'; }).join('') + '</svg>';
 
@@ -77,7 +77,6 @@
             if (k < index) friends.push(stage.sprite({ emoji: P().friends[k % P().friends.length], size: 6.4, x: sx(k), y: 30 + (k % 2) * 4, z: 3, float: true }));
             else litter.push(stage.sprite({ emoji: LITTER[k % LITTER.length], size: 5.4, x: sx(k), y: 31 + (k % 2) * 4, z: 3, turn: (k % 2 ? 24 : -18) }));
           }
-          var sun = stage.sprite({ html: '<svg viewBox="0 0 10 10"><circle cx="5" cy="5" r="4.4" fill="#ffe066"/></svg>', w: 8, h: 8, x: 88, y: 7, z: 1, float: true });
           var sign = stage.sprite({ id: 'sign', html: '', w: 22, h: 10.4, x: 13, y: 8, z: 6, label: 'Change the place', tap: function (s) { spot = (spot + 1) % SPOTS.length; land.set({ color: P().land }); friends.forEach(function (f, i) { f.set({ emoji: P().friends[i % P().friends.length] }); }); paintSign(); s.pop(); } });
           var paintSign = function () { sign.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:grid;place-items:center;font-family:Fredoka,sans-serif;font-weight:600;font-size:3.6cqw;color:' + INK + ';background:#fff;border:.4cqw solid ' + K.EDGE + ';border-radius:2.6cqw;box-shadow:0 .8cqw 0 ' + K.EDGE + ';cursor:pointer">' + P().name + ' ⟳</div>', w: 22, h: 10.4 }); };
           paintSign();
@@ -110,7 +109,7 @@
           if (peek) {
             stage.block({ x: 67.5, y: 37.6, w: 29.5, h: 18.9, color: '#eef6ff', border: '#3f93d2', round: 3.6, z: 2 });
             stage.label({ text: 'Look closer', x: 82.2, y: 35.8, size: 2.7, card: true, z: 6 });
-            stage.sprite({ html: '<svg viewBox="0 0 12 12"><rect x=".6" y=".6" width="10.8" height="10.8" rx="2" fill="#fff" stroke="#3f93d2" stroke-width=".5" stroke-dasharray="1.4 1.1"/><text x="6" y="7.4" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="600" font-size="2.3" fill="#3f93d2">drop here</text></svg>', w: 11, h: 11, x: 73.7, y: 49, z: 3 }).el.style.pointerEvents = 'none';
+            stage.sprite({ html: '<svg viewBox="0 0 12 12"><rect x=".6" y=".6" width="10.8" height="10.8" rx="2" fill="#fff" stroke="#3f93d2" stroke-width=".5" stroke-dasharray="1.4 1.1"/><text text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="600" font-size="3.1" fill="#2b76b0"><tspan x="6" y="5.6">drop</tspan><tspan x="6" y="8.8">here</tspan></text></svg>', w: 11, h: 11, x: 73.7, y: 49, z: 3 }).el.style.pointerEvents = 'none';
             stage.zone({ id: 'peek', x: 67.9, y: 42.9, w: 11.6, h: 12.2, look: 'ghost', layout: 'row', showLabel: false, capacity: 1, swap: true, onDrop: function (sp) { sp.pop(); } });
             pie = stage.sprite({ html: pieOf(''), w: 16.6, h: 16.6, x: 88, y: 47.2, z: 4, label: 'The piece drawn on a circle. The red line is half.' }); pie.el.style.pointerEvents = 'none';
           }
@@ -152,7 +151,7 @@
             });
             if (last) sk.after(2100, function () {
               var first = tally.filter(function (v) { return v === true; }).length;
-              stage.sprite({ emoji: '🌈', size: 26, x: 60, y: 16, z: 2 }).pop(); sun.pop(); friends.forEach(function (f, i) { sk.after(100 * i, function () { f.pop(); }); });
+              stage.sprite({ emoji: '🌈', size: 26, x: 60, y: 16, z: 2 }).pop(); friends.forEach(function (f, i) { sk.after(100 * i, function () { f.pop(); }); });
               ask.set('The ' + P().name.toLowerCase() + ' is spotless! ' + first + ' of ' + total + ' batches right the first time.'); stage.burst(50, 24, ['🎉', '⭐', '♻️']); sk.confetti();
             });
           };

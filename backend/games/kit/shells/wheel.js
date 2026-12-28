@@ -83,7 +83,7 @@
           for (i = 0; i < 2; i++) s += '<line x1="' + (cx - w * Math.cos(a + i * Math.PI / 2)) + '" y1="' + (y - w - 0.8 - w * Math.sin(a + i * Math.PI / 2)) + '" x2="' + (cx + w * Math.cos(a + i * Math.PI / 2)) + '" y2="' + (y - w - 0.8 + w * Math.sin(a + i * Math.PI / 2)) + '" stroke="' + (i ? '#adb5bd' : '#d6336c') + '" stroke-width="' + (i ? 0.4 : 0.9) + '"/>';
           return s + (label ? K.txt(Math.max(12, Math.min(86, cx)), y - 2 * w - 3, label, 4, '#d6336c') : '');
         };
-        var ruler = function (x0, y, w, turns, tag) { var s = '', n = Math.floor(Math.PI * turns), i; for (i = 0; i <= n; i++) s += '<line x1="' + (x0 + i * 2 * w) + '" y1="' + (y - 2) + '" x2="' + (x0 + i * 2 * w) + '" y2="' + (y + 2) + '" stroke="' + K.LINE + '" stroke-width=".5"/>' + (i < n ? '<line x1="' + (x0 + i * 2 * w + 0.6) + '" y1="' + y + '" x2="' + (x0 + (i + 1) * 2 * w - 0.6) + '" y2="' + y + '" stroke="#d6336c" stroke-width=".8"/>' + (tag && w > 4 ? K.txt(x0 + (i + 0.5) * 2 * w, y + 4.8, tag, 3.4, '#d6336c') : '') : ''); return s + K.txt(Math.min(93, x0 + turns * 2 * Math.PI * w + 1), y - 2.6, '+ a bit', 2.8, '#e8590c'); };
+        var ruler = function (x0, y, w, turns, tag) { var s = '', n = Math.floor(Math.PI * turns), i; for (i = 0; i <= n; i++) s += '<line x1="' + (x0 + i * 2 * w) + '" y1="' + (y - 2) + '" x2="' + (x0 + i * 2 * w) + '" y2="' + (y + 2) + '" stroke="' + K.LINE + '" stroke-width=".5"/>' + (i < n ? '<line x1="' + (x0 + i * 2 * w + 0.6) + '" y1="' + y + '" x2="' + (x0 + (i + 1) * 2 * w - 0.6) + '" y2="' + y + '" stroke="#d6336c" stroke-width=".8"/>' + (tag && w > 4 ? K.txt(x0 + (i + 0.5) * 2 * w, y + 4.8, tag, 3.2, '#d6336c') : '') : ''); return s + K.txt(Math.min(93, x0 + turns * 2 * Math.PI * w + 1), y - 2.6, '+ a bit', 2.8, '#e8590c'); };
         return {
           draw: function () {
             var out = '', w, x0 = 8, f;
@@ -94,7 +94,7 @@
               if (f === 4) out += ruler(x0 + w, 44, w, 1, '4') + K.txt(50, 58, 'stripe = π × 4, a bit more than 12', 4.4, '#1c7ed6');
               if (f === 3) out += ruler(x0 + w, 47, w, 1, 'd') + K.txt(50, 59, 'stripe = π × d', 4.8, '#1c7ed6');
             } else if (X.started()) {
-              w = Math.min(8.6, 80 / (2 * Math.PI * r.turns)); var live = (X.teach >= 1 || X.help || X.won()) && d.n > 0, shown = X.help || X.won(), full = r.turns * 2 * Math.PI * w, rolled = tools ? q / 4 : (shown || r.find ? r.turns : 0);
+              w = Math.min(8.6, 90 / (2 + 2 * Math.PI * r.turns)); var live = (X.teach >= 1 || X.help || X.won()) && d.n > 0, shown = X.help || X.won(), full = r.turns * 2 * Math.PI * w, rolled = tools ? q / 4 : (shown || r.find ? r.turns : 0);
               var lab = r.find ? (shown ? (r.find === 'r' ? 'r = ' + r.D / 2 : r.D + ' across') : (r.find === 'r' ? 'r = ?' : '? across')) : r.by === 'd' ? r.D + ' across' : 'r = ' + r.D / 2;
               out += scene(x0 + w, 28, w, rolled, lab, tools ? q / 4 * 2 * Math.PI * w : (shown || r.find ? full : 0));
               if (r.find) out += K.txt(x0 + w + full / 2, 34, 'π × ' + r.stripe, 4, '#1c7ed6');

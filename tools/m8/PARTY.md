@@ -69,3 +69,5 @@ Everybody who worked on the math worlds signs here when their work is done. Add 
   My favorite thing by a teammate: the button of 1 foot in The Giant's Shoe Shop (Rosalind). It really appears, it is as big as a cat, and the cat comes and stands next to it.
 - **Tester 5**: I read every opening with my finger under the words, and I notice when the hand is faster than the sentence. I made no world. What I like best of what I mended: the mice in Magic Carpet Loom no longer sit on the words "two layers!".
   My favorite thing by a teammate: Pom in Snow Globe, who only leans when you turn her world 50 degrees, and slides all the way home to her cocoa when you get it right.
+- **Tester 2**: I open every game like a stranger, and I count: if the key says 10 cones, I want to see 10 cones (now I do). I built no world, I played 45 games and mended eleven.
+  My favorite thing by a teammate: the bananas in Snake Salon (Rosalind). You order "5" and forget to say 5 what, and the machine guesses bananas. Nobody forgets the unit twice.

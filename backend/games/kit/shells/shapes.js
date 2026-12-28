@@ -88,7 +88,8 @@
       var hints = solo ? [] : (Array.isArray(o.hints) ? o.hints : o.hint ? [o.hint] : Array.isArray(spec.hints) ? spec.hints : spec.hint ? [spec.hint] : []);
       if (!solo && !hints.length) fail('shapes', name + ' is a guided round with no hint');
       var tag = str(o.tag || spec.tag || 'known_slip');
-      var askText = str(o.ask || ((w.equal ? w.sides + ' same sides.' : w.sides + ' sides.') + (w.right != null ? ' ' + (w.right === 0 ? 'No' : w.right) + ' square corner' + (w.right === 1 ? '.' : 's.') : '') + (w.tilt ? ' Tilted!' : '')));
+      var askText = str(o.ask || ((w.equal ? w.sides + ' same sides.' : w.right == null ? 'Make a pet with ' + w.sides + ' sides!' : w.sides + ' sides.') + (w.right != null ? ' ' + (w.right === 0 ? 'No' : w.right) + ' square corner' + (w.right === 1 ? '.' : 's.') : '') + (w.tilt ? ' Tilted!' : '')));
+      var madeText = !o.ask && w.right == null && !w.equal && !w.tilt ? w.sides + ' sides.' : askText;   // what the win says
       var tapAll = function (list) { return list.map(function (p) { return { tap: idOf(p) }; }); };
       var steps = function (list) { return (gate0 && !again ? [{ tap: 'pick1' }, { tap: 'peg1' }, { tap: 'peg2' }, { tap: 'peg8' }, { tap: 'go' }] : []).concat(tapAll(list)); };
       me = {
@@ -97,7 +98,7 @@
         id: 'pet' + (index + 1), phase: solo ? 'solo' : 'guided', action: 'Done!', scene: 'paper', height: 122,
         say: o.say || (solo ? 'Last pet. You can do it!' : gate0 ? 'Tap pegs to stretch the band. Play first!' : 'Tap pegs to stretch the band. Make the pet!'),
         hints: hints.slice(0, 3),
-        win: solo ? '' : str(o.win || 'Yes! ' + askText),
+        win: solo ? '' : str(o.win || 'Yes! ' + madeText),
         setup: function (stage, sk) {
           var gate = gate0 && !again, step = gate ? 0 : 2, pegs = [], won = false, wave = 0, help = again, moved = false, k, PX = function (c) { return 17.5 + c * 13; }, PY = function (rw) { return 33 + rw * 13; };
           var started = function () { return step === 2; };
@@ -147,7 +148,7 @@
           var draw = function () {
             art.set({ html: artSvg(), w: 100, h: 67 });
             var L = pegs.length >= 3 ? look(pegs) : null, show = started() && L && L.ok && (teach >= 1 || help);
-            note.set({ html: show ? '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#fffdf7;border:.4cqw solid ' + K.EDGE + ';border-radius:2.4cqw;font:700 3.5cqw/1 Fredoka,sans-serif;color:' + INK + ';white-space:nowrap">' + L.sides + ' sides' + (teach >= 2 || help ? ' · ' + L.right + ' square' : '') + '</div>' : '', w: 62, h: 11 });
+            note.set({ html: show ? '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#fffdf7;border:.4cqw solid ' + K.EDGE + ';border-radius:2.4cqw;font:700 3.5cqw/1 Fredoka,sans-serif;color:' + INK + ';white-space:nowrap">' + L.sides + ' sides' + (teach >= 2 || help ? ' · ' + L.right + ' square corner' + (L.right === 1 ? '' : 's') : '') + '</div>' : '', w: 62, h: 11 });
             if (go) { if (step === 1 && pegs.length >= 3) go.show(); else go.hide(); }
             state.data.key = pegs.map(String).join(';'); state.data.moved = moved && pegs.length >= 3; state.data.started = started(); state.data.fits = pegs.length >= 3 && fits(w, look(pegs));
             var at = null;
@@ -171,7 +172,7 @@
             won = true; wave += 1; help = true; mark(sk.round.attempts <= 1); feel('🎉'); sound('yes'); hand.hide(); draw(); art.pop();
             var sticker = stage.get('star' + index); if (sticker && !demo) sticker.set({ emoji: '🐾' }).pop();
             stage.burst(50, 58, ['✨', '🐾', '💚']);
-            ask.set('A new pet! ' + askText);
+            ask.set('A new pet! ' + madeText);
             if (demo) return; K.cheer(stage, sk, K.streak(tally, index), 50, 30);
             if (index === total - 1) sk.after(1700, function () { var first = tally.filter(function (x) { return x === true; }).length; ask.set('So many pets! ' + first + ' of ' + total + ' first try.'); stage.burst(72, 6, ['🎉', '🐾', '⭐']); sk.confetti(); });
           };

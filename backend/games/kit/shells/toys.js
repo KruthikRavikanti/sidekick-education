@@ -87,7 +87,7 @@
             var out = '<rect x="' + OX + '" y="' + OY + '" width="' + W * C + '" height="' + H * C + '" rx="2" fill="#fffdf7" stroke="' + K.LINE + '" stroke-width=".6"/>', i, outline = !r.rule || X.help || X.won();
             for (i = 1; i < W; i++) out += '<line x1="' + (OX + i * C) + '" y1="' + OY + '" x2="' + (OX + i * C) + '" y2="' + (OY + H * C) + '" stroke="rgba(31,45,58,.12)" stroke-width=".3"/>';
             for (i = 1; i < H; i++) out += '<line x1="' + OX + '" y1="' + (OY + i * C) + '" x2="' + (OX + W * C) + '" y2="' + (OY + i * C) + '" stroke="rgba(31,45,58,.12)" stroke-width=".3"/>';
-            if (r.rule) out += K.txt(OX + W * C / 2, OY + H * C + 3.6, 'x: left and right', 2.8, '#5c6b78') + K.txt(4.6, OY + 6, 'y', 3.2, '#5c6b78') + K.txt(4.6, OY + 10.4, '↑ +', 2.8, '#5c6b78');
+            if (r.rule) out += K.txt(OX + W * C / 2, OY + H * C + 3.9, 'x: left and right', 3.4, '#3f4b57') + K.txt(4.8, OY + 6, 'y', 4, '#3f4b57') + K.txt(4.8, OY + 11, '↑ +', 3.4, '#3f4b57');
             if (r.rule) out += cells(r.s0, 'none', '#adb5bd', true, '');
             if (outline) out += cells(r.goal, X.won() ? '#d3f9d8' : 'rgba(77,171,247,.12)', '#1c7ed6', true, '');
             if (ghost) out += cells(ghost, 'rgba(255,107,107,.25)', '#e03131', true, '');

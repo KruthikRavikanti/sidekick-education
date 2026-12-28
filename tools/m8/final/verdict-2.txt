@@ -1,0 +1,45 @@
+acorn-catapult-load-and-launch | FAB | The squirrel really flies the sum, and lands in the log or in the river.
+back-in-place-slide-by-the-rule | GOOD | The toy slides by the rule on a grid. Clear, but plain next to the new worlds.
+beetle-museum-back-to-bed | FAB | You carry each beetle to its length, and it goes to sleep there.
+bug-picnic-big-picnic | GOOD | One tap, one bug. After that it is only + for treats; dealing them out would make it FAB.
+candy-factory-open-a-box | MID | Two jobs at once (fill the bag, then set two dials), small print, a lot to read.
+chocolate-bar-fair-piece | GOOD | You cut and give the piece. The bar could look more like real chocolate.
+clean-up-crew-halfway-mark | MID | Sorting into two bins is a quiz in costume. The Look closer circle is the good part.
+coin-wash-water-stairs | FAB | The tiny dime shoots higher than the big nickel, and the duck climbs or falls.
+crank-organ-small-notes | FAB | Two paper strips end at the same place, and you see it when you crank.
+deep-dive-above-and-below-zero | FAB | The sign is a direction: the pod goes up the tower or down under the sea.
+domino-night-skip-count | FAB | One uneven jump and the dominoes stop. The cat wakes up when they all fall.
+drop-day-resale-watch | FAB | Hook the tape on the old price or the new one, and see why it matters.
+expedition-string-on-the-map | FAB | String on a ruler, then the goat walks exactly that far. Cocoa all over the map.
+firefly-night-digit-lights | FAB | The 1 in 15 fills a whole lantern. Place value you can catch.
+food-truck-night-ballpark-hatch | GOOD | Silly answers go splat. The keys do most of the work until then.
+garden-plots-seed-count | MID | Hands only press +10 and +1. Planting row by row would make it FAB.
+go-viral-count-the-views | GOOD | Each step melts the sum and the dots show it. Tapping steps is close to choosing.
+grow-lab-ten-times-as-much | GOOD | Digits slide, the frog grows. Only two keys, and the lab is a little empty.
+hot-air-balloon-cancel-the-gust | GOOD | The balloon stays or drifts. Two keys to press; heaving the bags in by hand would lift it.
+ice-cream-truck-what-a-scoop-means | GOOD | A clear key and real cones to pack, but the packing is adding on a board.
+launch-line-proportional-or-not | FAB | One laser from the pad hits the crew or flies right past. The picture is the rule.
+level-editor-write-the-code | FAB | You write the rule, the platform moves, and the runner lands or drops.
+luge-run-photo-finish | FAB | Three cameras zoom into tenths, hundredths, thousandths. The photo has an uninvited seal.
+marching-band-one-for-every-mouse | GOOD | A lovely street and mice who hum without a trumpet. Loading is mostly +1 and +5.
+mirror-maze-twin-lasers | GOOD | Turn a laser until it is parallel. Clear, but the room is bare and the win is short.
+mystery-lunchbox-the-same-for-everyone | MID | Four + and - keys and a label. Dragging real boxes off the trays would make it FAB.
+paint-roller-turn-after-turn | MID | The wheel rolls well, but turns, pi and across come together, and the answer is typed.
+pearl-divers-two-towers | FAB | Pearls rise in glass, and you put the crown on the greater tower.
+piggy-bank-exact-change | MID | Many small panels and small print. Breaking a dime is a great moment that gets lost.
+popcorn-boxes-hundreds | GOOD | Crates on a sled in the snow. Every round is close to the last one, zeros and all.
+quilt-shop-mixed-patches | GOOD | Snip and slide is lovely. Then the answer is typed with +10 and +1.
+rivals-rope-and-fold | GOOD | Ropes to the mean is a great idea, but one screen holds two jobs: mean, then MAD.
+scout-report-one-wild-night | FAB | Drag one wild game and see the mean follow it while the median stays home.
+shadow-sculptor-fill-the-glass | FAB | You pull the glass and the cubes rain in: too full, half empty, or perfect.
+shape-workshop-count-the-sides | GOOD | A band on pegs becomes a pet with eyes. Rounds differ only in the number.
+sky-writer-park-on-the-zeros | FAB | The small cloud covers the zeros, so 100 and 12 can never be 10012.
+snake-salon-the-hair-order | FAB | Forget the unit and the machine makes bananas. That is why units matter.
+speedrun-the-full-hour | FAB | Road pieces fill the clock, then a couch drives the answer.
+stained-glass-paint-a-third | FAB | You cut the window, paint a share, and the sun lays it on the floor.
+stop-motion-enough-film | FAB | One snap, one step. Too little film and Lump stops in the middle of the scene.
+stream-stats-drone-show | FAB | Rule, table and drones are one thing, and the line runs through them all.
+teach-bobo-what-is-a-triangle | FAB | You teach a monster, his silly ideas pop, and then he takes the test.
+tiny-house-times-smaller | MID | Only + and -, and the pail and the tiny copy are plain bars.
+tug-of-war-still-or-splash | FAB | The = sign holds still only when both sides pull the same. A splash if not.
+word-lab-end-parts | MID | Pick one of three or four word parts: a quiz in costume. A reading game, not math.

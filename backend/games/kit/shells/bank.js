@@ -208,14 +208,14 @@
             var on = r.worth(p), left = r.price - on;
             mine.forEach(function (sp, i) { sp.set({ html: pileHtml(i, w[i], true), w: PW, h: WH }); });
             paid.forEach(function (sp, i) { sp.set({ html: pileHtml(i, p[i], false), w: PW, h: CH }); });
-            keys.forEach(function (q) { var live = !won && (q.way === 'break' ? w[q.q] >= 1 && w[q.q + 1] + 10 <= CAP : w[q.q + 1] >= 10); q.sp.set({ html: tile(q.text, live && q.way === 'break', q.w < 18 ? 2.8 : 3.1), w: q.w, h: 10.8 }); });
+            keys.forEach(function (q) { var live = !won && (q.way === 'break' ? w[q.q] >= 1 && w[q.q + 1] + 10 <= CAP : w[q.q + 1] >= 10); q.sp.set({ html: tile(q.text, live && q.way === 'break' && (teach < 1 || next().brk === q.q), q.w < 18 ? 2.8 : 3.1), w: q.w, h: 10.8 }); });
             var note = won ? 'Paid!' : teach === 2 || missed ? (left > 0 ? 'Still ' + fmt(left) + ' to pay' : left < 0 ? fmt(-left) + ' too much' : 'That is the exact price!') : 'Exact price only';
             till.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:2cqw;padding:0 3cqw;background:#23323d;border:.4cqw solid ' + K.EDGE + ';border-radius:2.6cqw;font:600 3.3cqw/1.1 Fredoka,sans-serif;color:#d6f5e6"><span>On the counter <b style="font-size:4.6cqw;color:#ffd45c">' + (showTotal || won ? fmt(on) : '?') + '</b></span><span style="color:' + (left === 0 && (showTotal || won) ? '#8ef0b2' : '#ffd9cc') + '">' + note + '</span></div>', w: 94, h: 10 });
             dials.forEach(function (sp, k) { var pre = dollars && k === 0 ? '$' : dollars && k === 1 ? '.' : '', post = !dollars && k === cols - 1 ? '¢' : ''; sp.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:grid;place-items:center;border:.4cqw solid ' + K.EDGE + ';border-radius:2cqw;background:#fffdf7;font:700 5.2cqw/1 Fredoka,sans-serif;color:' + INK + ';white-space:nowrap">' + pre + leftD[k] + post + '</div>', w: 10, h: 10.6 }); });
             till.data.w = w.slice(); till.data.p = p.slice(); till.data.pick = leftVal();
             // the step line, and the hand on the one thing to tap
             if (wave !== told && !won) ask.set(nowText());
-            var n = next(), at = teach < 1 || won || example ? null : n.coin != null ? [CX[n.coin] + PW / 2 - 3.4, WY + WH / 2 - 2.6] : n.brk != null ? [keys[n.brk * 2].sp.x + 4, EY + 4.4] : n.back != null ? [CX[n.back] + PW / 2 - 3.4, CY + CH / 2 - 2.6] : n.left && teach === 2 ? [LX[0] + 14, 124] : null;
+            var n = next(), at = teach < 1 || won || example ? null : n.coin != null ? [CX[n.coin] + PW / 2 - (cols === 3 ? 3.4 : 6.2), WY + WH / 2 - (cols === 3 ? 2.6 : 5)] : n.brk != null ? [keys[n.brk * 2].sp.x + 4, EY + 4.4] : n.back != null ? [CX[n.back] + PW / 2 - 3.4, CY + CH / 2 - 2.6] : n.left && teach === 2 ? [LX[0] + 14, 124] : null;
             if (at) { hand.show(); hand.moveTo(at[0], at[1]); } else hand.hide();
           };
           draw();
