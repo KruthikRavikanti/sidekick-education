@@ -34,4 +34,4 @@
 
 What I did not do: I looked at pictures and played with a simulated finger in a phone sized window. I have not heard any of the sounds, seen a real phone, or watched a child play.
 One idea for later: when the numbers or guests get small (six in a row in Shape Club, the tens in the Meadow Ball, the dogs of 2 in Rows of Dogs), the magnifying glass (`K.loupe`) could be the way to look at one of them.
-A last full check of all ten worlds (two robots each, rough play, hands) runs right now; what it says comes on the next line.
+A last full check (two robots each, rough play, hands) said OK for Deep Dive, Monster Band and Shape Club; the other seven passed the checks after my last change to them.
