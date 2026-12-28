@@ -13,3 +13,18 @@ Every sum has a reason. Mine are written from the numbers of the round on the sc
   425 − 268 goes ones, tens, hundreds with the trades said out loud.
 - **stage**: the pointing hand follows the story too. **vote**: a tap raises a bar only on that bar or its pet, not on the whole park. **choco**: every piece is for somebody (Gran, a hungry pirate, a sleepy dragon).
 - **pitstop**: its old "Watch first" show is off, "Watch one first!" does that job now.
+
+Small repairs on the way: signs that wrapped in Break a Dollar, "3 over" that sat on the numbers in Skate Ramp, a robot hand in Two-Part Story that pointed the short way, two long sentences cut in half, "wrong bin" is gone.
+
+**Weak or untested, honestly**
+- No child has seen any of this. I read every line of the lessons as text, and looked at the pictures of most games, not of all 46.
+- Storybook: one `examples` page for each kind of page. A child who needs the lesson on three "tap the sentence" pages sees the same cake three times.
+- City Driver round 4 (the car does not start at 0) and the machine or graph that already works have no sister round. The hand then plays the child's own round, so the answer is shown before the child makes it.
+- Oven Heat: the lesson says the trades in words only. There is no picture of a ten being traded.
+- Chocolate, Pet Vote and Train: "Watch one first!" comes before the beans, the bell and the train picker, not after. The lesson checker only knows `pick` and `play` as opening steps, so I left it as it was.
+- FEEL: Piggy Bank, Break a Dollar: is the lesson with two breaks (about 7 lines) too long?
+
+**For the lead**
+- `play.mjs` (check.py) says FIX for "The AudioContext was not allowed to start" in Case Board, and sometimes in Storybook. It did that before my changes too (I tried the old version). `lesson.mjs` already leaves that line out.
+- `intro.mjs` stops in Story Stage (it has `pick1` but no `play`), and in Quilt Shop it taps 3 times where the game wants 4.
+- `lesson.mjs --look` taps faster than the rows of the chocolate bar settle, so its picture shows no lesson there. The lesson itself is fine: with a short wait before each tap it is all there.

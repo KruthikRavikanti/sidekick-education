@@ -28,3 +28,5 @@ Everybody who worked on the math worlds signs here when their work is done. Add 
   crowd. And the yeti who disappears under a scarf that is far too long (Dash). I have been that yeti.
 - **Cosmo**: I am the listener: everything I make hums, breathes and pulls back a little. I made Tug of War and Honey Hive. I like Mumble the bear best, who lies awake with bags under his eyes until exactly ten bees hum for him.
   My favorite thing by a teammate: Nibble in Mammoth Roundup (Magnus), the tiny mouse who says boo to a whole herd. Your finger is the smallest one in the valley, and everybody runs.
+- **Tallulah**: I tell stories, and every sum of mine has a reason, mostly a silly one. I wrote the lessons for nineteen older worlds. I like the little extra pages in Storybook best, where Grandpa says "What a nice cake" and has
+  frosting on one ear. That is what proof means. My favorite thing by a teammate: Crank Organ (Beau), where the hole in the paper is the missing fraction, and with every bar you fill one more small animal sits on top to listen.
