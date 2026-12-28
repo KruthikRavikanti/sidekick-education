@@ -4453,13 +4453,15 @@
  },
  "clocktower": {
   "name": "Clock Tower",
-  "oneLine": "The town clock has stopped, and every right time rings the bell and wakes one more shop.",
+  "oneLine": "Turn the big iron hands of the town clock, and the whole town does what the clock says: sun, moon, dog, cat and shops.",
   "actions": [
    "turn",
-   "find"
+   "drag",
+   "write"
   ],
   "models": [
-   "clock"
+   "clock",
+   "counters"
   ],
   "topics": [
    "time"
@@ -4471,24 +4473,25 @@
    "city"
   ],
   "moods": [
-   "calm",
+   "silly",
    "cozy"
   ],
   "tone": "playful",
   "heroes": [
-   "townsperson",
-   "sleepy shop"
+   "pigeon",
+   "shopkeeper",
+   "dog, cat and hen"
   ],
   "things": [
    "clock tower",
-   "bell",
-   "clock face",
    "clock hand",
+   "minute lamp",
+   "tower bell",
    "shop",
-   "paint palette"
+   "shop sign"
   ],
-  "shows": "The short hand tells the hour, and each number the long hand passes is five more minutes.",
-  "bestFor": "setting and reading a clock in 5-minute steps",
+  "shows": "The short hand tells the hour. Behind the long hand 60 little lamps light up, five from each number to the next.",
+  "bestFor": "setting and reading a clock in 5-minute steps, counting by fives round the clock",
   "notFor": "elapsed time, a.m. and p.m., seconds, word problems with numbers other than times",
   "swap": {
    "numbers": true,
@@ -4497,18 +4500,18 @@
   },
   "kinds": {
    "read": {
-    "does": "The clock shows a time: pick which of 3 or 4 times it says (never the last round).",
+    "does": "The clock is right: roll the numbers of the shop sign until it says the same, then lamps run to check it (never the last round).",
     "keys": [
      "read",
      "time",
-     "trap",
-     "options"
+     "trap"
     ],
     "actions": [
-     "find"
+     "write"
     ],
     "models": [
-     "clock"
+     "clock",
+     "counters"
     ],
     "topics": [
      "time"
@@ -4518,16 +4521,20 @@
     ]
    },
    "time": {
-    "does": "Set the short hand and the long hand to the time that was called, then ring the bell.",
+    "does": "Turn the short hand to the hour and the long hand to the minutes (or only the long one, when start has the right hour), then ring the bell.",
     "keys": [
      "time",
-     "trap"
+     "trap",
+     "start",
+     "fine"
     ],
     "actions": [
-     "turn"
+     "turn",
+     "drag"
     ],
     "models": [
-     "clock"
+     "clock",
+     "counters"
     ],
     "topics": [
      "time"
