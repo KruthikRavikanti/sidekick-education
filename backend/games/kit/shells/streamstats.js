@@ -161,6 +161,7 @@
           s += sky.def + '<clipPath id="ssd"><rect x="4" y="33.600" width="92" height="42" rx="2"/></clipPath><g clip-path="url(#ssd)">' + D.rect(4, 33.6, 92, 42, sky.url); for (i = 0; i < 26; i++) s += D.circ(5 + (i * 37) % 90, 35 + (i * 23) % 26, 0.22 + (i % 3) * 0.1, '#ffffff', 'opacity=".7"');
           [[8, 9, 8], [21, 8, 12], [36, 10, 7], [47, 7, 14], [61, 11, 8], [73, 8, 11], [86, 10, 7]].forEach(function (q, j) { s += P.tower(q[0], yb + 1.6, q[1], q[2], '#26326b', won ? 0.9 : 0.35, 3 + j); });
           for (i = 0; i <= r.top; i += r.tick) s += D.line(13.6, hy(i), 96, hy(i), 'rgba(255,255,255,' + (i ? '.13' : '.6') + ')', i ? 0.3 : 0.5) + K.txt(12.4, hy(i) + 1.1, i, 3, '#cfe0ff', 'end');
+          s += D.text(8.4, 39.4, r.y, 4.4, LIME, 'middle', '#121b45') + D.text(94, yb - 1.4, r.x, 4.4, LIME, 'middle', '#121b45');
           // the laser: in the tilt round it is the child's own line. In the others it is fired through the drones
           if (r.tilt) s += D.line(px(0), hy(r.b), px(n - 1) + 6, hy(r.b + d.m * (r.xs[n - 1] + 6 / gap * span / (n - 1))), PINK, 0.9, won ? '' : 'stroke-dasharray="2 1.400"');
           if (beam >= 0) { var pts = [], q; for (i = 0; i < n; i++) { q = beam * (n - 1); if (i <= q) pts.push([px(i), hy(r.tilt ? r.ans[i] : d.v[i])]); else { var a = i - 1, f = q - a; if (f > 0) pts.push([px(a) + gap * f, hy((r.tilt ? r.ans[a] : d.v[a]) + ((r.tilt ? r.ans[i] : d.v[i]) - (r.tilt ? r.ans[a] : d.v[a])) * f)]); break; } } if (won && beam >= 1) pts.push([97, hy(r.b + r.m * (r.xs[n - 1] + (97 - px(n - 1)) / gap * span / (n - 1)))]); if (!r.tilt || won) { var dd = pts.map(function (z, j) { return (j ? 'L' : 'M') + nice(z[0]) + ' ' + nice(z[1]); }).join(''); s += D.path(dd, 'none', 'stroke="' + c + '" stroke-width="3.400" opacity=".28"') + D.path(dd, 'none', 'stroke="#ffffff" stroke-width="1"'); } }
@@ -241,13 +242,13 @@
       return {
         draw: function () {
           var s = '', i, j, won = X.won(), show = X.teach >= 2 || X.help || won, hi = d.v[0] === d.v[1] ? -1 : d.v[0] > d.v[1] ? 0 : 1;
-          s += D.rect(3, 50, 94, 40.4, '#0a2230', 2) ;
+          s += D.rect(3, 50, 94, 40.4, '#0a2230', 2) + K.txt(4.6, 52.9, 'fans', 3, T.soft, 'start');
           for (i = 0; i <= r.top; i += 2) s += D.line(8, hy(i), 96, hy(i), 'rgba(255,255,255,' + (i ? '.1' : '.5') + ')', i ? 0.3 : 0.5) + K.txt(6.8, hy(i) + 1.2, i, 3.2, T.soft, 'end');
           r.cs.forEach(function (c, k) {
             var x0 = X0[k], w = 45.4, ox = 3 + k * 48.6, y = function (h) { return hy(Math.min(r.top + 1.6, c.b + c.m * h)); };
             s += D.rect(ox, 33, w, 16, '#123646', 2, 'stroke="' + c.c + '" stroke-width=".5"') + D.pic(c.e, ox + 6, 41, 8.4) + '<g transform="translate(' + (ox + 11) + ' 33)">' + face(c, 34, 16, { start: show, hint: false }) + '</g>';
             // the timeline: hour 0 is a glowing post
-            s += D.line(x0, yb, x0 + gx * 3 + 1, yb, c.c, 0.7) + D.rect(x0 - 1.1, hy(r.top) - 1, 2.2, yb - hy(r.top) + 1, P.mix(c.c, '#0a2230', 0.55), 1.1); for (j = 0; j <= 3; j++) s += K.txt(x0 + gx * j, yb + 3.4, j ? j : '0', 3, j ? T.soft : c.c);
+            s += D.line(x0, yb, x0 + gx * 3 + 1, yb, c.c, 0.7) + D.rect(x0 - 1.1, hy(r.top) - 1, 2.2, yb - hy(r.top) + 1, P.mix(c.c, '#0a2230', 0.55), 1.1); for (j = 0; j <= 3; j++) s += K.txt(x0 + gx * j, yb + 3.4, j || 'hour 0', 3, j ? T.soft : c.c);
             if (show) for (j = 1; j <= 3; j++) if (c.b + c.m * j <= r.top + 1.6 && c.b + c.m * j >= 0) s += D.circ(x0 + gx * j, y(j), 1.1, c.c, 'opacity=".8"');
             if (tape >= 0) { for (j = 3; j > tape; j -= 0.25) if (c.b + c.m * j <= r.top + 1.6) s += D.circ(x0 + gx * j, y(j), 0.5, c.c, 'opacity=".7"'); if (c.b + c.m * tape <= r.top + 3) s += D.pic(c.e, x0 + gx * tape, y(tape), 6.4); }
             if (k === hi) s += D.line(x0, hy(d.v[k]), X0[1 - k], hy(d.v[k]), GOLD, 0.4, 'stroke-dasharray="1.200 1"');

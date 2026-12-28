@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.G.A.4-1",
+  "title": "Box Studio: Fold It Shut",
+  "emoji": "📦",
+  "premise": "The studio ships strange cargo in handmade boxes. Finish each flat net so it folds shut.",
+  "idea": "The child drags loose pieces onto the edges of a flat net and then folds it in real 3D. Six squares in a row wrap around and fight for one side while the ends stay open, and the cargo falls out. So a net is seen as faces that each land on their own side, not as a number of pieces.",
+  "author": "Claude (shell)",
+  "shell": "boxstudio"
+}
