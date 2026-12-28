@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.OA.C.7-4",
+  "title": "Parrot and the Crew: Up the Mast",
+  "emoji": "🦜",
+  "premise": "How many coins will each pirate get? Send the parrot up the mast to say it. Then deal!",
+  "idea": "The child drags a parrot up a mast: every step is one coin for each pirate, and the piles are drawn as empty outlines. The question 42 ÷ 7 becomes 7 times what is 42. The fifth step shines, so 7 × 5 = 35 is the place to start from. Then the coins are dealt, and coins left over or empty places show how far off it was.",
+  "author": "Claude (shell)",
+  "shell": "piratecrew"
+}
