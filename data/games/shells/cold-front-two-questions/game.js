@@ -10,7 +10,7 @@ Sidekick.game(Sidekick.shell({
   tag: "size_mistaken_for_order",
   rounds: [
     { tags: [-8, 5, -2], names: ["Frosby", "Thawley", "Mildham"] },
-    { tags: [-20, -30, -10], as: "money", names: ["Rink", "Ski hire", "Café"], ask: "All three owe money. Highest balance? Biggest debt?", win: "−$10 is the highest balance. $30 is the biggest debt." },
+    { tags: [-20, -30, -10], as: "money", names: ["Rink", "Ski hire", "Café"], ask: "All three shops owe money. Highest balance? Biggest debt?", win: "−$10 is the highest balance. $30 is the biggest debt." },
     { tags: [-6, 3, -1], ask2: ["low", "near"], names: ["Chillton", "Thawley", "Mildham"] },
     { tags: [30, -45, -15], as: "money", names: ["Café", "Rink", "Ski hire"] },
     { alt: [
