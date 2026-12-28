@@ -8,6 +8,7 @@ import { AccountShell, Avatar } from "./account-ui";
 import { RequireMode, useAccountSession } from "./account-session";
 import { KeepPracticing, startNextGame } from "./keep-practicing";
 import { WorksheetReader } from "./worksheet-reader";
+import { TourSpot, advanceTour } from "./tour";
 
 function KidContent() {
   const { session } = useAccountSession();
@@ -67,8 +68,10 @@ function KidContent() {
       <div className="kid-actions">
         <Link
           className="kid-action-card homework-action"
+          data-tour="upload"
           href="/kid/homework"
           prefetch={false}
+          onClick={() => advanceTour("upload", "done")}
         >
           <span className="kid-action-icon">
             <BookOpen size={29} aria-hidden="true" />
@@ -80,6 +83,9 @@ function KidContent() {
           </span>
         </Link>
       </div>
+      <TourSpot step="upload" at={5} target='[data-tour="upload"]' title="Upload their work" next={{ label: "Finish tour", to: "done" }}>
+        Snap a photo or add a PDF of their homework. Sidekick finds what they’re stuck on and makes a game and a short lesson for it. Check in anytime from Parent.
+      </TourSpot>
       <section className="kid-chat-placeholder">
         <MessageCircle size={20} aria-hidden="true" />
         <div>
