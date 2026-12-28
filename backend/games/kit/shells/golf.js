@@ -61,7 +61,7 @@
       var to = function (deg) { var d = deg - r.start, out = []; if (d > 0) { if (d >= 10) out.push({ tap: 'big', times: Math.floor(d / 10) }); if (d % 10) out.push({ tap: 'turn' }); } else if (d < 0) out.push({ tap: 'back', times: -d / 5 }); return out; };
       var steps = function (deg) { return (gate0 && !again ? [{ tap: 'pick1' }] : []).concat(to(deg)); };
       me = {
-        gated: gate0, askNow: function () { return askText; }, comeBack: function () { again = true; this.back = true; }, lines: tell(r),
+        gated: gate0, askNow: function () { return askText; }, comeBack: function () { again = true; this.back = true; if (gate0) this.say = 'Turn the putter to the angle!'; }, lines: tell(r),
         how: r.turn ? ['The blue line is where we start. The red one is the putter.', { at: 1, say: 'The yellow part is how much more it turns.' }] : ['The red line is your putter. Turn it with the keys.', { at: 1, say: 'Stop at the angle on the card. Then putt!' }],
         id: 'hole' + (index + 1), phase: solo ? 'solo' : 'guided', action: 'Putt!', scene: 'paper', height: 122,
         say: o.say || (solo ? 'Last hole. You can do it!' : (gate0 ? 'Pick your ball. Then turn' : 'Turn') + ' the putter to the angle!'),

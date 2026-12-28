@@ -82,7 +82,7 @@
     }
     // demo: the same kind of round for the example that opens the game and for "Let's do one together". Nothing in it is counted
     function build(o, index, solo, name, demo) {
-      var r = read(o, name), w = r.want, onDone = null, onMissed = null, again = false, me = null; if (!demo) used[index] = o;
+      var r = read(o, name), w = r.want, onDone = null, onMissed = null, again = false, begun = false, me = null; if (!demo) used[index] = o;
       var teach = solo ? 0 : (o.teach == null ? (index === 0 ? 2 : index === 1 ? 1 : 0) : +o.teach);
       var gate0 = !demo && index === 0 && !solo && spec.play !== false;
       var hints = solo ? [] : (Array.isArray(o.hints) ? o.hints : o.hint ? [o.hint] : Array.isArray(spec.hints) ? spec.hints : spec.hint ? [spec.hint] : []);
@@ -92,7 +92,7 @@
       var tapAll = function (list) { return list.map(function (p) { return { tap: idOf(p) }; }); };
       var steps = function (list) { return (gate0 && !again ? [{ tap: 'pick1' }, { tap: 'peg1' }, { tap: 'peg2' }, { tap: 'peg8' }, { tap: 'go' }] : []).concat(tapAll(list)); };
       me = {
-        gated: gate0, askNow: function () { return askText; }, comeBack: function () { again = true; this.back = true; }, lines: tell(r),
+        askNow: function () { return askText; }, comeBack: function () { if (gate0 && !begun) return; again = true; this.back = true; if (gate0) this.say = 'Tap pegs to stretch the band. Make the pet!'; }, lines: tell(r),
         how: ['Tap a peg and the band jumps to it.', { at: w.sides, say: w.right == null ? 'The robot counts the sides for you, down here.' : 'The robot counts sides and square corners, down here.' }],
         id: 'pet' + (index + 1), phase: solo ? 'solo' : 'guided', action: 'Done!', scene: 'paper', height: 122,
         say: o.say || (solo ? 'Last pet. You can do it!' : gate0 ? 'Play first! Stretch the band round the pegs.' : 'Tap pegs to stretch the band. Make the pet!'),
@@ -133,7 +133,7 @@
           var clear = stage.sprite({ id: 'clear', html: tile('✖ Clear', false, 4), w: 26, h: 12, x: 84, y: 104, z: 9, hidden: gate, label: 'Take the band off', tap: function () { if (won || !pegs.length) return; pegs = []; moved = false; wave += 1; ask.set(started() ? askText : LINES[step]); draw(); sound('tick'); } });
           // free play ends with a big button, once a band is on three pegs
           var go = gate ? stage.sprite({ id: 'go', html: '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#ffd45c;border:.4cqw solid ' + K.EDGE + ';border-radius:99px;box-shadow:0 1cqw 0 ' + K.EDGE + ';font:700 4.6cqw/1 Fredoka,sans-serif;color:' + INK + ';cursor:pointer">Make a pet! 🐾</div>', w: 70, h: 13, x: 50, y: 104, z: 12, hidden: true, label: 'Start making pets', tap: function () {
-            if (step !== 1 || pegs.length < 3) return; step = 2; pegs = []; moved = false; go.hide(); clear.show(); sound('ding'); feel('🤖'); ask.set(askText); draw(); if (me.started) me.started();
+            if (step !== 1 || pegs.length < 3) return; step = 2; begun = true; pegs = []; moved = false; go.hide(); clear.show(); sound('ding'); feel('🤖'); ask.set(askText); draw();
           } }) : null;
           var dots = [];
           if (gate) BANDS.forEach(function (c, i) {

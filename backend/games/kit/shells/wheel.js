@@ -45,7 +45,7 @@
       ask: function (G) {
         var r = G.r, tn = r.turns === 1 ? 'One turn' : r.turns + ' turns';
         if (r.find) return tn + ' painted π × ' + r.stripe + '. What is the ' + (r.find === 'r' ? 'radius' : 'way across') + '?';
-        if (G.teach >= 2) return 'Roll it one full turn. Stripe = π × how far across?'; var size = r.by === 'd' ? r.D + ' across' : 'Radius ' + r.D / 2; return r.turns === 1 && !G.solo ? size + '. One turn paints π × ACROSS. How far across?' : size + '. ' + tn + '. Stripe = π × ?';
+        if (G.teach >= 2) return r.turns === 1 ? 'Roll it one full turn. Stripe = π × how far across?' : 'Roll it ' + r.turns + ' full turns. Stripe = π × ?'; var size = r.by === 'd' ? r.D + ' across' : 'Radius ' + r.D / 2; return r.turns === 1 && !G.solo ? size + '. One turn paints π × ACROSS. How far across?' : size + '. ' + tn + '. Stripe = π × ?';
       }, action: 'Paint it!',
       // the example that opens the game: what to do, and what the parts are
       how: function (G) {
@@ -59,11 +59,11 @@
           var one = r.turns > 1 ? r.turns + ' turns made π × ' + r.stripe + '. One turn makes π × ' + r.D + '.' : 'One turn paints π × across. So across is ' + r.D + '.';
           return r.find === 'r' ? [one, { at: 1, say: 'The radius stops in the middle. It is half of ' + r.D + '.' }, { at: all, say: half + ' and ' + half + ' make ' + r.D + '. The radius is ' + half + '.' }] : [one, { at: all, say: 'One turn is π × the way across. So it is ' + r.D + ' across.' }];
         }
-        var size = r.by === 'd' ? 'Across is ' + r.D + '.' : 'Radius ' + half + ' goes half way. Across is ' + half + ' + ' + half + ' = ' + r.D + '.';
+        var size = r.by === 'd' ? (r.turns > 1 ? 'Once round is π × across. ' : '') + 'Across is ' + r.D + '.' : 'Radius ' + half + ' goes half way. Across is ' + half + ' + ' + half + ' = ' + r.D + '.';
         return r.turns > 1 ? [size, { at: 4, say: 'One turn paints π × ' + r.D + '. Keep rolling!' }, { at: 4 * r.turns, say: r.turns + ' turns: ' + r.turns + ' × ' + r.D + ' = ' + r.stripe + '. So π × ' + r.stripe + '.' }]
-          : ['Once round is as long as 3 wheels and a bit. That is π.', { at: 4, say: size }, { at: all, say: 'So one turn paints π × ' + r.D + '.' }];
+          : ['Once round is as long as 3 wheels and a bit. That is π.', { at: 4, say: size }, { at: all, say: 'The stripe is ' + r.D + ' + ' + r.D + ' + ' + r.D + ' and a bit: π × ' + r.D + '.' }];
       },
-      win: function (G) { var r = G.r; return r.find ? 'Yes! π × ' + r.stripe + (r.turns > 1 ? ' ÷ ' + r.turns + ' turns' : '') + ' means ' + r.D + ' across' + (r.find === 'r' ? ', so the radius is ' + r.D / 2 + '.' : '.') : 'Yes! ' + (r.turns > 1 ? r.turns + ' × ' : '') + 'π × ' + r.D + ' = π × ' + r.stripe + ', about ' + Math.round(3.14 * r.stripe) + ' long.'; },
+      win: function (G) { var r = G.r; return r.find ? 'Yes! π × ' + r.stripe + (r.turns > 1 ? ' ÷ ' + r.turns + ' turns' : '') + ' means ' + r.D + ' across' + (r.find === 'r' ? ', so the radius is ' + r.D / 2 + '.' : '.') : 'Yes! ' + (r.turns > 1 ? r.turns + ' × π × ' + r.D + ' = π × ' : 'One turn paints π × ') + r.stripe + ', about ' + Math.round(3.14 * r.stripe) + ' long.'; },
       why: function (G) { var r = G.r; return r.find === 'r' ? 'Stripe ÷ π is the way ACROSS. The radius is half of that.' : r.find ? 'One turn paints π × the way across. Share the stripe by the turns.' : r.turns > 1 && r.trap === r.D ? 'Every turn paints π × d again. Count the turns.' : r.by === 'r' ? 'The stripe is π × the way ACROSS. Across is 2 × r.' : 'One turn paints π × d. Just once round.'; },
       steps: function (G, slip) { var r = G.r; return (!slip && G.teach >= 2 && !r.find ? [{ tap: 'roll', times: 4 * r.turns }] : []).concat(K.dialSteps(slip ? r.trap : r.ans)); },
       check: function (r, d) { return d.n === r.ans; }, trap: function (r, d) { return d.n === r.trap; },

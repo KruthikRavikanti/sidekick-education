@@ -63,7 +63,7 @@
       var askFor = function () { return str(o.ask || (r.n + ' sheets of ' + r.m + '. Pack the box!')); };
       var digits = function (v) { return taps('hund', Math.floor(v / 100)).concat(taps('ten', Math.floor(v / 10) % 10), taps('one', v % 10)); };
       var steps = function (slip) {
-        var out = gate0 && !again ? [{ tap: 'pick1' }, { tap: 'peel', times: 3 }] : [];
+        var out = gate0 && !again ? [{ tap: 'pick1' }, { tap: 'play', times: 3 }] : [];
         if (slip) return out.concat(r.parts && !r.H ? taps('ten', Math.floor(r.trap / 10)).concat(taps('one', r.trap % 10)) : digits(r.trap));
         return out.concat(r.parts ? taps('hund', r.n * r.H).concat(taps('ten', r.n * r.T), taps('one', r.n * r.O))
           : demo ? taps('hund', r.n * r.H).concat(taps('ten', r.n * r.T), taps('ten', Math.floor(r.n * r.O / 10)), taps('one', r.n * r.O % 10))   // sheet by sheet, the way a person would explain it
@@ -117,7 +117,7 @@
           if (both) key('hund', '▦ 100', 33, 26, true, 'A square of one hundred stickers', function () { add('h'); }, 4.2);
           key('ten', '▮ 10', both ? 60.5 : 46, both ? 24 : 34, true, 'A strip of ten stickers', function () { add('t'); });
           key('one', '▪ 1', both ? 85 : 81, both ? 20 : 26, true, 'One sticker', function () { add('o'); });
-          var peel = stage.sprite({ id: 'peel', html: '', w: 44, h: 22, x: 50, y: 58, z: 9, hidden: true, label: 'A sheet of stickers to peel', tap: function (sp) {
+          var peel = stage.sprite({ id: 'play', html: '', w: 44, h: 22, x: 50, y: 58, z: 9, hidden: true, label: 'A sheet of stickers to peel', tap: function (sp) {
             if (step !== 1) return; peeled += 1; sp.pop(); sound('pop'); stage.burst(30 + peeled * 10, 52, [PICKS[kind]]);
             if (peeled >= 3) { step = 2; sp.hide(); sound('ding'); feel('😍'); keys.forEach(function (s) { s.show(); }); ask.set(askFor()); if (me.started) me.started(); } draw();
           } });
@@ -135,7 +135,7 @@
                 var x = sx0 + i * (sw + 2), ok = shared && (i < full), short = shared && i === full && sum() < r.ans;
                 out += '<rect x="' + x.toFixed(2) + '" y="2" width="' + sw.toFixed(2) + '" height="27" rx="2" fill="' + (ok ? '#e2f8df' : short ? '#ffe7df' : '#fffdf7') + '" stroke="' + K.LINE + '" stroke-width=".5"' + (short ? ' stroke-dasharray="1.4 1"' : '') + '/>';
                 out += '<g opacity="' + (shared && !ok ? '.3' : '1') + '">' + pile(r.H, r.T, r.O, x + 1.4, 5, sw - 2.8, 21, shared && !ok ? '#d8d8d8' : tint) + '</g>';
-                if (ok) out += txt(x + sw - 3, 7, '✓', 4.6, 'middle', '#17803d');
+                if (ok) out += txt(x + sw - 3, 7, '✔', 4.6, 'middle', '#17803d');
                 if (lab) out += txt(x + sw / 2, 33.4, r.m, 3.6);
               }
               // the box

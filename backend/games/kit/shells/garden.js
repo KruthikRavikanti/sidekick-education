@@ -76,8 +76,8 @@
       var seedSteps = function (n) { return taps('ten', Math.floor(n / 10)).concat(taps('one', n % 10)); };
       var steps = function (slip) { return (gate0 && !again ? [{ tap: 'pick1' }] : demo && !r.grow && !r.fence && r.r > 5 ? taps('fence', 5) : []).concat(r.grow ? (slip ? bedSteps(r.trap[0], r.trap[1]) : bedSteps(r.r, r.c)) : seedSteps(slip ? r.trap : r.p)); };
       me = {
-        gated: gate0, askNow: askFor, comeBack: function () { again = true; this.back = true; }, lines: tell(r),
-        how: r.grow ? ['Left: how many rows. Right: how many in a row.', { at: r.r - 1, say: 'Rows are done. Now ' + r.c + ' plants in every row.' }] : r.fence ? ['The fence cuts the big bed into 2 easy beds.', { at: 1, say: 'Buy a seed for every hole: ' + r.fence * r.c + ' and ' + (r.r - r.fence) * r.c + '.' }] : ['Every hole needs one seed. The bag shows how many.', { at: 1, say: 'Stop at ' + r.p + '. Then plant them!' }],
+        gated: gate0, askNow: askFor, comeBack: function () { again = true; this.back = true; if (gate0) this.say = r.grow ? 'Make the rows!' : 'Buy a seed for every hole!'; }, lines: tell(r),
+        how: r.grow ? ['Left: how many rows. Right: how many in a row.', { at: r.r - 1, say: 'Rows are done. Now ' + r.c + ' plants in every row.' }] : r.fence ? ['The fence cuts the big bed into 2 easy beds.', { at: 1, say: 'Buy a seed for every hole: ' + r.fence * r.c + ' and ' + (r.r - r.fence) * r.c + '.' }] : ['Every hole needs one seed.', { at: 1, say: r.r + (r.r === 1 ? ' row of ' : ' rows of ') + r.c + ' is ' + r.p + ' holes. So buy ' + r.p + ' seeds!' }],
         id: 'bed' + (index + 1), phase: solo ? 'solo' : 'guided', action: r.grow ? 'Grow!' : 'Plant!', scene: 'paper', height: 124,
         say: o.say || (solo ? 'Last bed. You can do it!' : (gate0 ? 'Pick what to grow. Then ' : '') + (r.grow ? (gate0 ? 'make' : 'Make') + ' the rows!' : (gate0 ? 'buy' : 'Buy') + ' a seed for every hole!')),
         hints: hints.slice(0, 3),
@@ -110,7 +110,7 @@
             }
             var side = '';
             if (cut && label) side = '<div style="position:absolute;right:.6cqw;top:0;bottom:0;display:flex;flex-direction:column;justify-content:space-around;align-items:flex-end;pointer-events:none"><div>' + part(fence) + '</div><div>' + part(rows - fence) + '</div></div>';
-            return '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center"><div style="position:relative;box-sizing:border-box;padding:1.4cqw ' + (cut && label ? '24cqw 1.4cqw 2cqw' : '2cqw') + ';border-radius:3cqw;background:#9b6a3c;border:.6cqw solid #6b4226;box-shadow:inset 0 -1cqw 0 rgba(0,0,0,.15)">' + (started ? out : '') + side
+            return '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center"><div class="gd-bed" style="position:relative;box-sizing:border-box;padding:1.4cqw ' + (cut && label ? '24cqw 1.4cqw 2cqw' : '2cqw') + ';border-radius:3cqw;background:#9b6a3c;border:.6cqw solid #6b4226;box-shadow:inset 0 -1cqw 0 rgba(0,0,0,.15)">' + (started ? out : '') + side
               + (started && r.grow && label ? '<span style="position:absolute;right:-1cqw;top:-3cqw">' + pill(rows * cols) + '</span>' : '') + '</div></div>';
           };
 
@@ -130,6 +130,11 @@
             key('one', '+1 🌱', 62, 20, 99, true, 'One seed', function () { if (n + 1 > 99) { sound('no'); return; } hist.push(n); n += 1; did(); });
             key('undo', '↩', 87, 15, 99, false, 'Take the last seeds back', function () { if (!hist.length) { sound('no'); return; } n = hist.pop(); planted = false; moved = n > 0; wave += 1; ask.set(askFor()); draw(); sound('tick'); });
           }
+          // a tap on the bed drops one seed. It has to land on the bed itself, not beside it
+          if (!r.grow) K.touch(stage, { x: 3, y: 26, w: 94, h: 62, z: 9, on: function () { return started && !won; }, tap: function (x, y) {
+            var q = bed.el.querySelector('.gd-bed'), b = q && q.getBoundingClientRect(), s = stage.el.getBoundingClientRect(), u = s.width / 100, px = s.left + x * u, py = s.top + y * u;
+            return !b || (px >= b.left - u && px <= b.right + u && py >= b.top - u && py <= b.bottom + u) ? 'one' : null;
+          } });
           var hist = [], did = function () { moved = true; planted = false; wave += 1; ask.set(askFor()); draw(); sound('pop'); };
           var bag = r.grow ? null : stage.sprite({ id: 'bag', html: '', w: 70, h: 10.6, x: 50, y: 115.4, z: 8, hidden: !started }); if (bag) bag.el.style.pointerEvents = 'none';
 

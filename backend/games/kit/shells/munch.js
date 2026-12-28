@@ -89,7 +89,7 @@
       if (!solo && !hints.length) fail('munch', name + ' is a guided round with no hint');
       var tag = str(o.tag || spec.tag || 'known_slip'), word = WORD[r.eat];
       var askFor = function () { return str(o.ask || 'Feed me every ' + word + '!'); };
-      var steps = function (slip) { var out = gate0 && !again ? [{ tap: 'pick1' }, { tap: 'pet', times: 3 }] : []; r.items.forEach(function (it, i) { if (slip ? r.trap.indexOf(i + 1) >= 0 : r.good[i]) out.push({ tap: 'f' + (i + 1) }); }); return out; };
+      var steps = function (slip) { var out = gate0 && !again ? [{ tap: 'pick1' }, { tap: 'play', times: 3 }] : []; r.items.forEach(function (it, i) { if (slip ? r.trap.indexOf(i + 1) >= 0 : r.good[i]) out.push({ tap: 'f' + (i + 1) }); }); return out; };
       me = {
         gated: gate0, askNow: askFor, comeBack: function () { again = true; this.back = true; },
         how: [r.name ? 'The muncher asks for a shape by name.' : r.eat === 'flat' || r.eat === 'solid' ? 'Today the muncher eats only ' + r.eat + ' shapes.' : 'The muncher eats only the shape on its bib.', { at: 1, say: 'Tap every ' + word + '. Leave the others!' }], lines: tell(r),
@@ -98,7 +98,7 @@
         hints: hints.slice(0, 3),
         win: solo ? '' : str(o.win || (r.eat === 'flat' || r.eat === 'solid' ? 'Yes! Every ' + word + '.' : 'Yes! Every ' + word + ', big or small, any way up.')),
         setup: function (stage, sk) {
-          var gate = gate0 && !again, step = gate ? 0 : 2, tickles = 0, peek = !r.name || again, on = r.items.map(function () { return false; }), moved = false, won = false, wave = 0, k, n = r.items.length, cols = 4, rows = Math.ceil(n / cols);
+          var gate = gate0 && !again, step = gate ? 0 : 2, tickles = 0, peek = !r.name || again || !!demo, on = r.items.map(function () { return false; }), moved = false, won = false, wave = 0, k, n = r.items.length, cols = 4, rows = Math.ceil(n / cols);
           var started = function () { return step === 2; };
           stage.block({ x: 0, y: 0, w: 100, h: 124, color: 'linear-gradient(#fff6d8 0%, #ffe9b0 100%)', round: 0, z: 1 });
           stage.block({ x: 3, y: 8, w: 94, h: 15, color: 'rgba(255,255,255,.97)', border: 'border', round: 3.6, z: 4 });
@@ -117,13 +117,14 @@
             if (won || !started()) return; on[i] = !on[i]; moved = true; wave += 1; ask.set(askFor()); sound(on[i] ? 'pop' : 'tick'); draw(); sp.pop();
           } }); });
           var petY = 38 + rows * 23 + 6;
-          var pet = stage.sprite({ id: 'pet', emoji: PETS[kind], size: Math.min(19, 13 + fed * 1.5), x: 38, y: petY, z: 7, hidden: gate, label: 'Your muncher', tap: function (sp) {
+          var pet = stage.sprite({ id: 'play', emoji: PETS[kind], size: Math.min(19, 13 + fed * 1.5), x: 38, y: petY, z: 7, hidden: gate, label: 'Your muncher', tap: function (sp) {
             if (step !== 1) { if (!won) sp.pop(); return; }
             tickles += 1; sp.shake(); sound('pop'); stage.burst(38, petY - 9, ['😋']);
-            if (tickles >= 3) { step = 2; sound('ding'); feel('😍'); plates.forEach(function (q) { q.show(); }); bib.show(); ask.set(askFor()); K.speak(askFor()); if (me.started) me.started(); } draw();
+            if (tickles >= 3) { step = 2; pet.el.classList.remove('lk-big'); sound('ding'); feel('😍'); plates.forEach(function (q) { q.show(); }); bib.show(); ask.set(askFor()); K.speak(askFor()); if (me.started) me.started(); } draw();
           } });
           var bibHtml = function () { return '<div style="width:100%;height:100%;box-sizing:border-box;border-radius:3cqw;background:#ffffff;border:.4cqw solid ' + K.EDGE + ';box-shadow:0 .7cqw 0 ' + K.EDGE + ';display:flex;align-items:center;justify-content:center;font:700 9cqw/1 Fredoka,sans-serif;color:' + INK + (peek ? '' : ';cursor:pointer') + '">' + (peek ? shape(r.eat === 'flat' ? 'sq' : r.eat === 'solid' ? 'cube' : r.eat, [], '#ffd45c', '82%') : '?') + '</div>'; };
           var bib = stage.sprite({ id: 'bib', html: bibHtml(), w: 17, h: 17, x: 62, y: petY, z: 7, hidden: gate, label: peek ? 'The bib shows a ' + word : 'The bib is hidden. Tap to peek.', tap: function (sp) { if (peek || won || !started()) return; peek = true; sp.set({ html: bibHtml(), w: 17, h: 17 }); sp.pop(); sound('pop'); } });
+          if (gate) pet.el.classList.add('lk-big');   // big until it has been tickled
           var dots = [];
           if (gate) PETS.forEach(function (e, i) {
             dots.push(stage.sprite({ id: 'pick' + (i + 1), html: '<div style="width:100%;height:100%;box-sizing:border-box;border-radius:50%;background:#ffffff;border:.4cqw solid ' + K.EDGE + ';box-shadow:0 .8cqw 0 ' + K.EDGE + ';display:flex;align-items:center;justify-content:center;font-size:8cqw;line-height:1;cursor:pointer">' + e + '</div>', w: 13.6, h: 13.6, x: 11.5 + i * 15.4, y: 60, z: 12, label: 'Pick this muncher', tap: function () {

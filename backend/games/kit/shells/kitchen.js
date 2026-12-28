@@ -132,10 +132,10 @@
       // what a tutor would say: how many of the small parts fit in one big part, and then how many of those
       var tell = function () {
         var a = order[0], b = order[1], k = n / b, d = dish || menu[0], u = d === 'pizza' ? ' slice' : d === 'cake' ? ' piece' : ' pour', us = function (v) { return v + u + (v === 1 ? '' : 's'); };
-        return [F + ' means ' + b + ' equal parts. We want ' + a + ' of them.', { at: 1, say: us(n) + (d === 'smoothie' ? ' fill the jar' : ' in all') + ', so each part is ' + us(k) + '.' }, { at: 99, say: a === 1 ? us(ans) + '. The same amount, just smaller cuts!' : a + ' parts of ' + k + ' is ' + us(ans) + '. The same amount!' }];
+        return [F + ' means ' + b + ' equal parts. We want ' + a + ' of them.', { at: 1, say: us(n) + (d === 'smoothie' ? ' fill the jar' : ' in all') + ', so each part is ' + us(k) + '.' }, { at: 99, say: a === 1 ? us(ans) + '. The same amount, just smaller ' + (d === 'smoothie' ? 'pours!' : 'pieces!') : a + ' parts of ' + k + ' is ' + us(ans) + '. The same amount!' }];
       };
       return {
-        askNow: function () { return o.ask == null ? DISH[dish || menu[0]].ask(F) : typeof o.ask === 'object' ? str(o.ask[dish || menu[0]]) : str(o.ask); }, comeBack: function () { this.back = true; },
+        askNow: function () { return o.ask == null ? DISH[dish || menu[0]].ask(F) : typeof o.ask === 'object' ? str(o.ask[dish || menu[0]]) : str(o.ask); }, comeBack: function () { this.back = !!(held ? held.dish : dish); },
         how: ['The little picture is the order. That much, please!', { at: 1, say: 'Our food is cut smaller. Cover the same amount.' }], lines: order && n % order[1] === 0 ? tell() : null,
         id: 'order' + (index + 1), phase: solo ? 'solo' : 'guided', action: 'Serve!', scene: o.scene || spec.scene || 'kitchen', height: 112,
         say: o.say || (solo ? 'Last order, all by yourself. Make the amount, then press Serve.'

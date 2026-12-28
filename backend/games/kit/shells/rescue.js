@@ -111,7 +111,7 @@
         return [less ? b + ' lower means shorter. So take ' + b + ' away.' : b + ' more means longer. So add ' + b + '.', { at: 1, say: a + (less ? ' − ' : ' + ') + b + ' = ' + ans + '. Stop the ladder at ' + ans + '.' }, { at: 99, say: ans + ' is ' + (less ? 'shorter' : 'longer') + ' than ' + a + '. That makes sense!' }];
       };
       return {
-        askNow: function () { return askText; }, comeBack: function () { this.back = true; }, lines: tell(),
+        askNow: function () { return askText; }, comeBack: function () { this.back = !!(held ? held.crew : crew); }, lines: tell(),
         how: st === 'hose' ? ['Tap pieces of hose to join them.', { at: 1, say: 'Stop when the hose is as long as the story needs.' }] : st === 'tank' ? ['Each tap on the pump adds one part.', { at: 1, say: 'Fill it as far as the story needs.' }] : ['One tap on the arrow raises the ladder ' + nice(o.step) + unit + '.', { at: 1, say: 'Stop at the number the story needs. Then spray!' }],
         id: 'floor' + (index + 1), phase: solo ? 'solo' : 'guided', action: 'Spray!', scene: 'city', height: 124,
         say: o.say || (solo ? 'Top floor, all by yourself. Set it, then press Spray.'

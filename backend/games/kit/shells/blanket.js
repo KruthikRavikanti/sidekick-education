@@ -60,7 +60,7 @@
       if (!solo && !hints.length) fail('blanket', name + ' is a guided round with no hint');
       var tag = str(o.tag || spec.tag || 'known_slip');
       var askFor = function () { return str(o.ask || 'How long am I? Lay the blocks!'); };
-      var steps = function (slip) { return (gate0 && !again ? [{ tap: 'pick1' }, { tap: 'pet', times: 3 }] : []).concat(slip ? taps('more', r.trap) : (r.loose ? taps('more', r.trap).concat([{ tap: 'squish' }], taps('more', r.long - r.trap)) : taps('east', r.shift).concat(taps('more', r.long)))); };
+      var steps = function (slip) { return (gate0 && !again ? [{ tap: 'pick1' }, { tap: 'play', times: 3 }] : []).concat(slip ? taps('more', r.trap) : (r.loose ? taps('more', r.trap).concat([{ tap: 'squish' }], taps('more', r.long - r.trap)) : taps('east', r.shift).concat(taps('more', r.long)))); };
       me = {
         gated: gate0, askNow: askFor, comeBack: function () { again = true; this.back = true; }, lines: tell(r),
         how: r.loose ? ['The + key lays a block, but they land apart.', { at: r.trap, say: 'Squish them with the arrows. Then lay more!' }] : r.shift ? ['The arrow keys slide the blocks. Go under the nose.', { at: r.shift, say: 'Now lay blocks with +. Stop at the tail.' }] : ['The + key lays one block. Start at the nose.', { at: r.long - 1, say: 'Stop when the blocks reach the tail.' }],
@@ -83,10 +83,10 @@
           var hand = stage.sprite({ emoji: '👆', size: 8, x: 50, y: 50, z: 25, float: true }); hand.el.style.pointerEvents = 'none'; hand.hide();
           for (k = 0; k < total; k++) stage.sprite({ id: 'star' + k, emoji: tally[k] === undefined ? '⚪' : DREAMS[k % DREAMS.length], size: 3.8, x: 96.6 - (total - 1 - k) * 5, y: 4.4, z: 6, label: 'Nap ' + (k + 1) });
           var mark = function (good) { if (!demo && tally[index] === undefined) tally[index] = good; };
-          var headX = X0 + r.shift * U + 6.8, pet = stage.sprite({ id: 'pet', emoji: PETS[kind], size: 11.5, x: gate ? 50 : headX, y: gate ? 56 : 52, z: 7, hidden: gate, label: 'Your long pet', tap: function (sp) {
+          var headX = X0 + r.shift * U + 6.8, pet = stage.sprite({ id: 'play', emoji: PETS[kind], size: 11.5, x: gate ? 50 : headX, y: gate ? 56 : 52, z: 7, hidden: gate, label: 'Your long pet', tap: function (sp) {
             if (step !== 1) { if (!won) sp.pop(); return; }
             rocks += 1; sp.shake(); sound('pop'); stage.burst(50, 46, ['💤']);
-            if (rocks >= 3) { step = 2; sound('ding'); feel('😴'); sp.moveTo(headX, 52); keys.forEach(function (q) { q.show(); }); ask.set(askFor()); K.speak(askFor()); if (me.started) me.started(); } draw();
+            if (rocks >= 3) { step = 2; sp.el.classList.remove('lk-big'); sound('ding'); feel('😴'); sp.moveTo(headX, 52); keys.forEach(function (q) { q.show(); }); ask.set(askFor()); K.speak(askFor()); if (me.started) me.started(); } draw();
           } });
           var slide = r.shift > 0, keys = [], key = function (id, text, x, w, hot, label, fn, size) { keys.push(stage.sprite({ id: id, html: tile(text, hot, size || 5), w: w, h: 12, x: x, y: 106, z: 9, hidden: gate, label: label, tap: function () { if (won || !started()) return; wave += 1; laid = false; ask.set(askFor()); fn(); draw(); } })); };
           var bump = function () { view.shake(); sound('no'); };
@@ -97,6 +97,7 @@
           key('less', '−', slide ? 50 : r.loose ? 14 : 20, slide || r.loose ? 18 : 26, false, 'Take a block away', function () { if (c <= 0) return bump(); c -= 1; moved = c > 0 || p > 0; sound('tick'); }, 7);
           key('more', '+', slide ? 79 : r.loose ? 43 : 66, slide ? 32 : r.loose ? 30 : 48, true, 'Lay one more block', function () { if (tight ? p + c >= N : c * pitch + 1 > N) return bump(); c += 1; moved = true; sound('pop'); }, 7);
           if (r.loose) key('squish', '▶◀', 80, 30, false, 'Squish the blocks together so they touch', function () { if (tight || c < 2) return bump(); tight = true; sound('ding'); view.pop(); }, 5.4);
+          if (gate) pet.el.classList.add('lk-big');   // big until it sleeps
           var dots = [];
           if (gate) PETS.forEach(function (e, i) {
             dots.push(stage.sprite({ id: 'pick' + (i + 1), html: '<div style="width:100%;height:100%;box-sizing:border-box;border-radius:50%;background:#ffffff;border:.4cqw solid ' + K.EDGE + ';box-shadow:0 .8cqw 0 ' + K.EDGE + ';display:flex;align-items:center;justify-content:center;font-size:8cqw;line-height:1;cursor:pointer">' + e + '</div>', w: 13.6, h: 13.6, x: 11.5 + i * 15.4, y: 106, z: 12, label: 'Pick this pet', tap: function () {

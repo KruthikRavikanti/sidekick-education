@@ -64,7 +64,7 @@
       var askFor = function () { return str(o.ask || (r.share ? r.n + ' 🥚. ' + r.d + ' ' + BIRDS[kind] + '. How many each?' : r.n + ' 🥚. ' + r.d + ' in a box. ' + (r.box ? 'Every egg needs a box!' : r.rem ? 'How many full boxes?' : 'How many boxes?'))); };
       var steps = function (n) { return (gate0 && !again ? [{ tap: 'pick1' }] : []).concat([{ tap: 'more', times: n }]); };
       me = {
-        gated: gate0, askNow: askFor, comeBack: function () { again = true; this.back = true; }, lines: tell(r),
+        gated: gate0, askNow: askFor, comeBack: function () { again = true; this.back = true; if (gate0) this.say = r.share ? 'Give every nest the same!' : 'Set out the boxes!'; }, lines: tell(r),
         how: r.share ? ['One tap on + gives every nest one more egg.', { at: r.ans, say: 'No eggs left, and all the same. Share them!' }] : ['One tap on + sets out one more box.', { at: r.ans, say: r.rem && !r.box ? 'The next box would not be full. Stop!' : 'Every egg has a box now. Pack them!' }],
         id: 'eggs' + (index + 1), phase: solo ? 'solo' : 'guided', action: r.share ? 'Share!' : 'Pack!', scene: 'paper', height: 112,
         say: o.say || (solo ? 'Last one. You can do it!' : (gate0 ? 'Pick your bird. Then ' : '') + (r.share ? (gate0 ? 'give' : 'Give') + ' every nest the same!' : (gate0 ? 'set' : 'Set') + ' out the boxes!')),
@@ -93,7 +93,7 @@
               var slots = '';
               for (j = 0; j < z; j++) slots += placed > i * z + j ? egg(es) : egg(es, true);
               boxes += '<div style="display:flex;flex-direction:column;align-items:center;margin:0 .6cqw">' + (r.share ? '<span style="font-size:' + Math.min(9, bw * 0.8).toFixed(1) + 'cqw;line-height:1">' + BIRDS[kind] + '</span>' : '')
-                + '<div style="width:' + Math.max(bw, 9).toFixed(1) + 'cqw;min-height:9cqw;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:.5cqw;align-content:center;justify-content:center;padding:1cqw .6cqw;border:.4cqw solid ' + K.EDGE + ';border-radius:' + (r.share ? '1.4cqw 1.4cqw 4cqw 4cqw' : '1.4cqw') + ';background:' + (r.share ? '#e9c98a' : '#d7e3ea') + '">' + slots + '</div></div>';
+                + '<div style="width:' + Math.max(bw, 9).toFixed(1) + 'cqw;min-height:9cqw;box-sizing:border-box;display:flex;flex-wrap:wrap;' + 'gap:.5cqw;' + 'align-content:center;justify-content:center;padding:1cqw .6cqw;border:.4cqw solid ' + K.EDGE + ';border-radius:' + (r.share ? '1.4cqw 1.4cqw 4cqw 4cqw' : '1.4cqw') + ';background:' + (r.share ? '#e9c98a' : '#d7e3ea') + '">' + slots + '</div></div>';
             }
             out = '<div style="height:22cqw;box-sizing:border-box;margin:0 4cqw;border-radius:5cqw;background:#e9c98a;border:.5cqw solid #a4844a;display:flex;flex-wrap:wrap;gap:.6cqw;align-content:center;justify-content:center;padding:1cqw 3cqw;position:relative">' + (started ? nest : '')
               + (started && (teach >= 1 || help) ? '<span style="position:absolute;right:1.4cqw;top:-2cqw;padding:.1cqw 1.6cqw .2cqw;border-radius:99px;background:#245a3e;box-shadow:0 0 0 .6cqw #c98a52,0 1.3cqw 1.6cqw rgba(84,40,10,.26);color:#ffd45c;font:700 4cqw/1.3 Fredoka,sans-serif">' + left + '</span>' : '') + '</div>'
