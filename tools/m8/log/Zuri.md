@@ -46,3 +46,12 @@ Every game in Launch Line, Drop Day, Power Bank and Clip Studio now has its own 
 - Any rule that sends every train home wins, not only the one in `ans`.
 - Weak: the run takes about 4 to 5 seconds and cannot be sped up. Next lights up at once, so a child can skip the run. Two-switch plates are small on a phone.
   In Below Zero Line the colors can be matched by trying signs; the number is what needs thinking. Not tried with real fingers.
+
+## LED Wall (ledwall.js), 4 games, grade 8
+- Use Every Panel (8.EE.A.2-2): pull a square, or a cube you can turn, until every panel is used, then power it on. Half of 144 gives a wall with 2 rows lit.
+- Both Sides of Zero (8.EE.A.2-1): walk a number line and tape EVERY spot where x² = 49. Cubes have one spot; −8 has one below zero.
+- Between the Posts (8.NS.A.2-1): a wall of 50 rolls out from 0 and stops at 7.07; the posts must be on 7 and 8.
+- Hang the Lights (8.NS.A.2-2): √5, π and √10 over their tenths, with a close-up round for 3, π, √10 in order.
+- Larry, the panel that is always left over, is the running joke and the finale.
+- Weak: one tenth is only 1.7 units on the 0 to 5 floor, so the ± 0.1 keys matter there. The answer to a tenth is accepted one tenth either way (order must be right).
+  Estimates such as "a little past 2.2" are not asked in words. Not tried with real fingers.
