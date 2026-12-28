@@ -42,7 +42,7 @@
       if (!(trap >= 1) || trap % 1 || trap > MAX || trap === x) fail('scale', name + ' needs a `trap` from 1 to ' + MAX + ' that is not the answer');
       return { a: a, b: b, c: c, t: t, x: x, trap: trap };
     }
-    function build(o, index, solo, name) {
+    function build(o, index, solo, name, demo) {   // demo: a round the hand plays in a lesson. Full help, and nothing in it is counted
       var r = read(o, name), show = str(o.show || (solo ? 'equation' : index === 0 ? 'box' : index === 1 ? 'letter' : 'equation')), onOpen = null, onMissed = null;
       var side = function (n, k) { return (n ? (n > 1 ? n : '') + LETTER : '') + (k ? (n ? ' + ' : '') + k : (n ? '' : '0')); }, eq = function (la, cl, ra, cr) { return side(la, cl) + ' = ' + side(ra, cr); };
       var askText = str(o.ask || (r.b ? 'There are chests on both sides, and every chest holds the same. How many coins are in one chest?' : r.a === 1 ? 'The two sides balance. How many coins are hiding in the chest?' : 'Every chest holds the same number of coins. How many are in one chest?'));
@@ -50,8 +50,16 @@
       if (!solo && !hints.length) fail('scale', name + ' is a guided round with no hint');
       var tag = str(o.tag || spec.tag || 'known_slip');
       var made = function (stage) { var d = stage.get('dial'); return d ? d.data.n : null; };
-      var path = function (n) { return [{ tap: 'more', times: n }]; };
+      var path = function (n) { return [{ tap: 'more', times: n }]; }, off = r.b + r.c, left1 = r.a - r.b, named0 = LETTER !== '?' && show !== 'box';
+      // the hand works on the scale first, the way a person would: chests off both sides, loose coins off both sides, and only then the number
+      var worked = [r.b ? { tap: 'offchest', times: r.b } : null, r.c ? { tap: 'offboth', times: r.c } : null, { tap: 'more', times: r.x }].filter(Boolean);
+      var tale = !!o.ask && LETTER !== '?', found = left1 > 1 ? left1 + ' chests balance ' + left1 * r.x + '. Shared by ' + left1 + ', that is ' + r.x + ' each.' : 'The chest is alone and ' + r.x + ' balance it. So ' + (named0 ? LETTER + ' = ' + r.x + '.' : r.x + ' are inside!');
       return {
+        demo: !!demo, askNow: function () { return o.ask && askText.length < 63 ? askText : 'How many coins are in ' + (r.a > 1 ? 'one chest?' : 'the chest?'); },
+        // the words of the opening example (how: what to do) and of "Let's do one together" (lines: why it works)
+        how: r.b ? ['Take one chest off BOTH sides. It stays level.', { at: r.b, say: 'Now one coin off both sides, again and again.' }, { at: off, say: left1 > 1 ? 'Share what is left between the chests.' : 'Now count what balances one chest.' }]
+          : ['Take one coin off BOTH sides. It stays level.', { at: off, say: left1 > 1 ? 'Only chests are left. Share the coins between them.' : 'The chest is alone. Count what balances it.' }],
+        lines: [r.b ? 'Level means both sides are equal. Take ' + (r.b > 1 ? r.b + ' chests' : 'a chest') + ' off both.' : tale ? 'The chest is the part the story does not tell: ' + LETTER + '.' : 'Level means both sides hold the same.', { at: r.b || Math.min(1, r.c), say: r.b ? 'Still level! Now take the loose coins off both.' : 'Take the same off both, and it stays level.' }, { at: off, say: found }],
         id: 'chest' + (index + 1), phase: solo ? 'solo' : 'guided', action: 'Open the chest!', scene: 'paper', height: 124,
         say: o.say || (solo ? 'Last one, all by yourself. Find what is in the chest, then open it.'
           : r.b ? 'Chests on both sides now. Take a chest off BOTH sides and it stays level, just like the coins.'
@@ -62,7 +70,7 @@
         setup: function (stage, sk) {
           var cl = r.c, cr = r.t, la = r.a, ra = r.b, n = 0, won = false, wave = 0, opened = false, pretend = null, k, PX = 50, PY = 37, ARM = 25, CY = 71;
           // the unknown gets its name where the child can see it happen: in a 'letter' round the tag drops onto the chest
-          var named = show === 'equation', many = r.a + r.b > 1, teach = !solo && index < 2;
+          var named = show === 'equation', many = r.a + r.b > 1, teach = !solo && index < 2 && !demo;
           stage.block({ x: 0, y: 0, w: 100, h: 124, color: 'linear-gradient(#bfe9f5 0%, #dff5fb 52%, #f2dfae 52%, #ecd292 100%)', round: 0, z: 1 });
           stage.sprite({ emoji: '☁️', size: 9, x: 13, y: 30, z: 2, float: true }); stage.sprite({ emoji: '⛵', size: 6, x: 88, y: 33, z: 2, float: true });
           stage.block({ x: 3, y: 8, w: 94, h: 15, color: 'rgba(255,255,255,.96)', border: 'border', round: 3.6, z: 4 });
@@ -150,7 +158,7 @@
           stage.sprite({ id: 'less', html: tile('−', false, 5.6), w: 13, h: 13, x: 9, y: 109, z: 9, label: 'One fewer', tap: function () { turn(-1); } });
           stage.sprite({ id: 'more', html: tile('+', true, 5.6), w: 13, h: 13, x: 91, y: 109, z: 9, label: 'One more', tap: function () { turn(1); } });
           for (k = 0; k < total; k++) stage.sprite({ id: 'star' + k, emoji: tally[k] === true ? '⭐' : tally[k] === false ? '🗝️' : '⚪', size: 3.8, x: 96.6 - (total - 1 - k) * 5, y: 4.4, z: 6, label: 'Chest ' + (k + 1) });
-          var mark = function (good) { if (tally[index] === undefined) tally[index] = good; var s = stage.get('star' + index); if (s) s.set({ emoji: tally[index] ? '⭐' : '🗝️' }).pop(); };
+          var mark = function (good) { if (demo) return; if (tally[index] === undefined) tally[index] = good; var s = stage.get('star' + index); if (s) s.set({ emoji: tally[index] ? '⭐' : '🗝️' }).pop(); };
           draw();
           // the naming happens in the picture: the tag drops onto the chest, and the chest on each sign turns into the same tag
           if (show === 'letter') sk.after(900, function () { if (named) return; named = true; draw(); left.pop(); capL.pop(); dial.pop(); stage.burst(PX - ARM - 6, PY + 16, ['✨']); sound('ding'); });
@@ -177,19 +185,24 @@
           };
         },
         check: function (stage) { return made(stage) === r.x; },
-        solution: function () { return path(r.x); },
+        solution: function () { return demo ? worked : path(r.x); },
         mistakes: [{ tag: tag, when: function (stage) { return made(stage) === r.trap; }, say: str(o.why || 'Put ' + r.trap + ' in ' + (r.a + r.b > 1 ? 'each chest' : 'the chest') + ' and the left side holds ' + (r.a * r.trap + r.c) + ', but the right holds ' + (r.b * r.trap + r.t) + '. Take the same off both sides first.'), steps: function () { return path(r.trap); } }],
         onWin: function () { if (onOpen) onOpen(); },
         onMiss: function () { if (onMissed) onMissed(); },
         ready: function (stage) { var d = stage.get('dial'); return !!(d && d.data.moved && d.data.n > 0); }
       };
     }
-    var last = rounds.length - 1, made = rounds.map(function (o, i) {
+    var used = [], last = rounds.length - 1, made = rounds.map(function (o, i) {
       var solo = i === last, pick = solo && Array.isArray(o.alt) && o.alt.length ? S.pick(o.alt) : o;
       if (solo && Array.isArray(o.alt)) o.alt.forEach(function (v, k) { read(v, 'the last round, variant ' + (k + 1)); });
-      return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
+      used[i] = pick; return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
     });
-    return { title: spec.title, emoji: spec.emoji || '⚖️', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🏆', rounds: made };
+    // a sister round for a lesson: other numbers, and as many steps as the child's own round (chests on both sides, more chests than one)
+    var demo = function (i, easy) {
+      var kind = function (o) { var r = read(o, 'a lesson'); return (r.b > 0) + '|' + (r.a - r.b > 1); }, mine = used[i], before = rounds.slice(0, Math.min(i, last)).reverse(), after = rounds.slice(i + 1, last), pool = (easy ? after.concat(before) : before.concat(after)).concat((rounds[last].alt || []).filter(function (o) { return used.indexOf(o) < 0; }));
+      var best = pool.filter(function (o) { return kind(o) === kind(mine); })[0], D = build(Object.assign({}, best || mine, { show: used[i].show }), Math.min(i, last - 1), false, 'a lesson', true); D.same = !best; return D;
+    };
+    return { demo: demo, title: spec.title, emoji: spec.emoji || '⚖️', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🏆', rounds: made };
   }
   S.shell.add('scale', scale);
 })();

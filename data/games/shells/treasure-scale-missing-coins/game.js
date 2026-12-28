@@ -7,7 +7,7 @@ Sidekick.game(Sidekick.shell({
   title: "Treasure Scale: Missing Coins",
   emoji: "⚖️",
   premise: "Some coins are hiding in the chest. The scale is level, so both sides have the same.",
-  outro: "Both sides are the same. Take away the coins you can see, and what is left is in the chest.",
+  outro: "Both sides are the same. Take away the coins you see. What is left is in the chest.",
   hint: "Take one coin off both sides until the chest is alone. Count what is left on the other side.",
   tag: "adds_both_numbers",
   rounds: [

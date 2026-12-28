@@ -60,14 +60,28 @@
     }
     var first = read(rounds[0].alt ? rounds[0].alt[0] : rounds[0], 'round 1'), pathGame = first.path, PICKS = pathGame ? RACERS : PRIZES;
 
-    function build(o, index, solo, name) {
+    // the lesson: how (what to do, for the example that opens the game) and lines (why it works), made from the numbers of the round
+    function teachIt(r) {
+      if (!r.path) {
+        var all = r.vals.map(two).join(', ');
+        return { how: ['The number says how far each one goes. Tap the biggest.', { at: 1, say: r.ends ? 'Now tap the smallest. It comes last.' : 'It gets the prize. Now let them race!' }],
+          lines: ['Read them all in hundredths: ' + all + '.', { at: 1, say: r.vals[r.win] + ' hundredths is the most. So ' + fmt(r.vals[r.win]) + ' goes the furthest.' }].concat(r.ends ? [{ at: 2, say: r.vals[r.lose] + ' hundredths is the least. So ' + fmt(r.vals[r.lose]) + ' comes last.' }] : [{ at: 1, say: 'A longer number is not always a bigger one.' }]) };
+      }
+      var g = r.go, t = Math.floor(g / 10), h = g % 10, hops = t + (t === 1 ? ' big hop' : ' big hops'), small = h + (h === 1 ? ' small step' : ' small steps'), l;
+      if (r.fraction) l = !h ? ['Look under the line: 10. So count big hops.', { at: t, say: hops + ': ' + t + ' tenths. That is ' + fmt(g) + '.' }] : !t ? ['Look under the line: 100. So count small steps.', { at: h, say: small + ': ' + h + ' hundredths. That is ' + fmt(g) + '.' }]
+        : ['100 under the line: ' + g + ' small steps. Ten of them make a hop.', { at: t, say: hops + ' is ' + t * 10 + '. Now ' + h + ' more.' }, { at: t + h, say: g + ' hundredths. That is ' + fmt(g) + '.' }];
+      else l = !h ? ['The path is cut in ten parts. A big hop is one part: 0.1.', { at: t, say: hops + ' is ' + fmt(g) + '. ' + two(t) + ' is only ' + t + ' small step' + (t === 1 ? '.' : 's.') }] : !t ? ['The 0 after the point says: no big hops.', { at: h, say: small + ': ' + h + ' hundredths. That is ' + fmt(g) + '.' }]
+        : ['The first digit after the point: ' + hops + '.', { at: t, say: 'The next digit: ' + small + '.' }, { at: t + h, say: t + (t === 1 ? ' tenth' : ' tenths') + ' and ' + h + (h === 1 ? ' hundredth' : ' hundredths') + ' make ' + fmt(g) + '.' }];
+      return { lines: l, how: ['A hop is big: one tenth, 0.1. A step is tiny: 0.01.', { at: Math.max(1, t), say: h && t ? 'The box on top zooms in on the tiny steps.' : 'Go to the number on the card. Then stop.' }] };
+    }
+    function build(o, index, solo, name, demo) {   // demo: a round the hand plays in a lesson. Full help, and nothing in it is counted
       var r = read(o, name), onDone = null, onMissed = null;
-      var teach = solo ? 0 : (o.teach == null ? (index === 0 ? 2 : index === 1 ? 1 : 0) : +o.teach);
-      var gate = index === 0 && !solo && spec.play !== false;
+      var teach = demo ? 2 : solo ? 0 : (o.teach == null ? (index === 0 ? 2 : index === 1 ? 1 : 0) : +o.teach);
+      var gate = index === 0 && !solo && !demo && spec.play !== false;
       var hints = solo ? [] : (Array.isArray(o.hints) ? o.hints : o.hint ? [o.hint] : Array.isArray(spec.hints) ? spec.hints : spec.hint ? [spec.hint] : []);
       if (!solo && !hints.length) fail('snail', name + ' is a guided round with no hint');
       var tag = str(o.tag || spec.tag || 'known_slip');
-      var askFor = function () { return str(o.ask || (r.path ? 'Go to ' + (r.fraction ? frac(r.go) : fmt(r.go)) + '!' : r.ends ? 'Tap first. Then tap last.' : 'Who goes the furthest?')); };
+      var askFor = function () { return str(o.ask || (r.path ? 'The leaf is at ' + (r.fraction ? frac(r.go) : fmt(r.go)) + '. Hop there!' : r.ends ? 'Tap first. Then tap last.' : 'Who goes the furthest?')); };
       var other = function () { return r.trap === r.lose ? r.win : r.lose; };
       var steps = function (slip) {
         var out = gate ? [{ tap: 'pick1' }, { tap: r.path ? 'pet' : 'bell', times: 3 }] : [], n;
@@ -75,7 +89,9 @@
         else { out.push({ tap: 'r' + ((slip ? r.trap : r.win) + 1) }); if (r.ends) out.push({ tap: 'r' + ((slip ? other() : r.lose) + 1) }); }
         return out;
       };
+      var L = teachIt(r);
       return {
+        demo: !!demo, askNow: function () { return askFor().replace(/[{}]/g, ''); }, how: L.how, lines: L.lines,
         id: 'snail' + (index + 1), phase: solo ? 'solo' : 'guided', action: r.path ? 'Here!' : 'Race!', scene: 'paper', height: r.path ? 124 : 116,
         say: o.say || (solo ? 'Last one. You can do it!' : r.path ? (gate ? 'Pick a racer. Wake it up! Then hop' : 'Hop') + ' to the number on the card.' : (gate ? 'Pick a prize. Ring the bell! Then give' : 'Give') + ' the prize to the racer that goes the furthest.'),
         hints: hints.slice(0, 3),
@@ -94,7 +110,7 @@
           var hand = stage.sprite({ emoji: '👆', size: 8, x: 50, y: 50, z: 25, float: true }); hand.el.style.pointerEvents = 'none'; hand.hide();
           var keys = [], key = function (id, text, x, w, hot, label, fn, size) { var sp = stage.sprite({ id: id, html: tile(text, hot, size || 4.6), w: w, h: 12, x: x, y: 106, z: 9, hidden: gate, label: label, tap: function () { if (won || !started()) return; fn(); } }); keys.push(sp); return sp; };
           for (k = 0; k < total; k++) stage.sprite({ id: 'star' + k, emoji: tally[k] === undefined ? '⚪' : PICKS[kind], size: 3.8, x: 96.6 - (total - 1 - k) * 5, y: 4.4, z: 6, label: 'Round ' + (k + 1) });
-          var mark = function (good) { if (tally[index] === undefined) tally[index] = good; };
+          var mark = function (good) { if (demo) return; if (tally[index] === undefined) tally[index] = good; };
           var dots = [], draw, begin;
           if (gate) PICKS.forEach(function (e, i) {
             dots.push(stage.sprite({ id: 'pick' + (i + 1), html: '<div style="width:100%;height:100%;box-sizing:border-box;border-radius:50%;background:#ffffff;border:.4cqw solid ' + K.EDGE + ';box-shadow:0 .8cqw 0 ' + K.EDGE + ';display:flex;align-items:center;justify-content:center;font-size:8cqw;line-height:1;cursor:pointer">' + e + '</div>', w: 13.6, h: 13.6, x: 11.5 + i * 15.4, y: 106, z: 12, label: pathGame ? 'Pick this racer' : 'Pick this prize', tap: function () {
@@ -138,7 +154,7 @@
               if (started() && (all || help)) { tell.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#245a3e;box-shadow:0 0 0 .6cqw #c98a52,0 1.3cqw 1.6cqw rgba(84,40,10,.26);border-radius:99px;font:700 4.2cqw/1 Fredoka,sans-serif;color:#ffd45c">' + fmt(pos) + '</div>', w: 17, h: 7.4 }); tell.show(); tell.moveTo(Math.max(10, Math.min(90, px(pos))), 82); } else tell.hide();
               state.data.pos = pos; state.data.moved = moved; state.data.started = started();
               var at = null;
-              if (!solo && !won) {
+              if (!solo && !won && !demo) {
                 if (step === 0) at = [15, 113]; else if (step === 1) at = [px(0) + 4, 66];
                 else if (teach >= 2) { if (pos !== r.go) at = pos > r.go ? [17, 113] : r.go - pos >= 10 ? [47, 113] : [83, 113]; }
                 else if (!moved) at = [47, 113];
@@ -157,7 +173,7 @@
               leaf.moveTo(px(r.go), 57.5, { jump: true }); leaf.show(); leaf.pop(); pet.spin(); stage.burst(px(r.go), 54, ['🥬', '✨', '😋']);
               sk.after(700, function () { leaf.hide(); });
               var sticker = stage.get('star' + index); if (sticker) sticker.set({ emoji: PICKS[kind] }).pop();
-              ask.set(fmt(r.go) + '! Yum! 🥬'); K.cheer(stage, sk, K.streak(tally, index), 50, 34);
+              ask.set(fmt(r.go) + '! Yum! 🥬'); if (!demo) K.cheer(stage, sk, K.streak(tally, index), 50, 34);
               if (index === total - 1) sk.after(1700, function () { var n1 = tally.filter(function (x) { return x === true; }).length; ask.set('Every leaf found! ' + n1 + ' of ' + total + ' first try.'); stage.burst(72, 6, ['🎉', PICKS[kind], '⭐']); sk.confetti(); });
             };
           } else {
@@ -196,7 +212,7 @@
               medals.forEach(function (m, i) { if (started() && (i === pick1 || i === pick2)) { m.set({ emoji: i === pick1 ? PRIZES[kind] : '💤' }); m.show(); } else m.hide(); });
               state.data.first = pick1; state.data.last = pick2; state.data.moved = pick1 >= 0 && (!r.ends || pick2 >= 0); state.data.started = started();
               var at = null;
-              if (!solo && !won && !ran) {
+              if (!solo && !won && !ran && !demo) {
                 if (step === 0) at = [15, 113]; else if (step === 1) at = [57, 106];
                 else if (teach >= 2) { if (pick1 !== r.win) at = [15, LY[r.win] + 7]; else if (r.ends && pick2 !== r.lose) at = [15, LY[r.lose] + 7]; }
                 else if (pick1 < 0) at = [15, LY[0] + 7];
@@ -215,7 +231,7 @@
             onDone = function () {
               won = true; wave += 1; help = true; mark(sk.round.attempts <= 1); feel('🎉'); sound('yes'); hand.hide(); draw(); run();
               var sticker = stage.get('star' + index); if (sticker) sticker.set({ emoji: PICKS[kind] }).pop();
-              sk.after(2100, function () { runners[r.win].spin(); stage.burst(rx(r.vals[r.win]), LY[r.win] - 4, [PRIZES[kind], '✨']); ask.set(fmt(r.vals[r.win]) + ' wins! ' + PRIZES[kind]); K.cheer(stage, sk, K.streak(tally, index), 60, 30); });
+              sk.after(2100, function () { runners[r.win].spin(); stage.burst(rx(r.vals[r.win]), LY[r.win] - 4, [PRIZES[kind], '✨']); ask.set(fmt(r.vals[r.win]) + ' wins! ' + PRIZES[kind]); if (!demo) K.cheer(stage, sk, K.streak(tally, index), 60, 30); });
               if (index === total - 1) sk.after(3900, function () { var n1 = tally.filter(function (x) { return x === true; }).length; ask.set('Race day done! ' + n1 + ' of ' + total + ' first try.'); stage.burst(72, 6, ['🎉', PICKS[kind], '⭐']); sk.confetti(); });
             };
           }
@@ -231,13 +247,20 @@
         ready: function (stage) { var d = stage.get('state'); return !!(d && d.data.started && d.data.moved); }
       };
     }
-    var last = rounds.length - 1, made = rounds.map(function (o, i) {
+    var used = [], last = rounds.length - 1, made = rounds.map(function (o, i) {
       var solo = i === last, pick = solo && Array.isArray(o.alt) && o.alt.length ? S.pick(o.alt) : o;
       if (solo && Array.isArray(o.alt)) o.alt.forEach(function (x, j) { if (read(x, 'the last round, variant ' + (j + 1)).path !== pathGame) fail('snail', 'a game is all path rounds or all race rounds'); });
       if (read(pick, 'round ' + (i + 1)).path !== pathGame) fail('snail', 'a game is all path rounds or all race rounds');
-      return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
+      used[i] = pick; return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
     });
-    return { title: spec.title, emoji: spec.emoji || '🐌', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🐌', rounds: made };
+    // a sister round for a lesson: the same kind of number (tenths, hundredths or both), or the same kind of race, that this game does not ask
+    var demo = function (i) {
+      var o = used[i], r = read(o, 'a lesson'), asked = rounds.concat(rounds[last].alt || []).map(function (q) { return String(q.go || q.race); }), fresh = function (l) { l = l.filter(function (v) { return asked.indexOf(String(v)) < 0; }); return l[i % 2 && l.length > 1 ? 1 : 0]; }, n = { hints: ['Look at the tenths first.'] }, v;
+      if (r.path) { v = fresh(r.go % 10 === 0 ? [0.4, 0.2, 0.5, 0.9] : r.go < 10 ? [0.06, 0.02, 0.08] : [0.34, 0.23, 0.53, 0.16]); if (v) { n.go = v; n.trap = 1; n.show = o.show; } }
+      else { v = fresh([[0.24, 0.6, 0.35, 0.08], [0.7, 0.07, 0.38, 0.41], [0.06, 0.55, 0.8, 0.62]]); if (v) { n.race = v.slice(0, r.vals.length); n.ends = r.ends; n.trap = Math.max.apply(null, n.race) === n.race[0] ? 2 : 1; } }
+      var D = build(v ? n : o, Math.min(i, last - 1), false, 'a lesson', true); D.same = !v; return D;
+    };
+    return { demo: demo, title: spec.title, emoji: spec.emoji || '🐌', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🐌', rounds: made };
   }
   S.shell.add('snail', snail);
 })();

@@ -36,13 +36,34 @@
         var cyc = [''].concat(marks), key = function (l) { return l.map(function (t) { return (t.cap ? 'C' : 'c') + t.mark; }).join('|'); };
         want.forEach(function (t, i) { [t, start[i], trap[i]].forEach(function (q) { if (q.mark !== start[i].mark && cyc.indexOf(q.mark) < 0) fail('reader', name + ' uses a mark that `marks` does not offer: ' + q.mark); }); if (cyc.indexOf(start[i].mark) < 0 && (t.mark !== start[i].mark || trap[i].mark !== start[i].mark)) fail('reader', name + ': a mark outside `marks` cannot change'); });
         if (key(trap) === key(want) || key(start) === key(want)) fail('reader', name + ' needs a `start` and a `trap` that differ from `want`');
-        return { want: want, start: start, trap: trap, cyc: cyc, key: key, wantKey: key(want), trapKey: key(trap) };
+        return { kind: cyc.length > 1 ? null : want.some(function (t, i) { return t.low === 'i' && t.cap !== start[i].cap && i && !ENDS[want[i - 1].mark]; }) ? 'me' : 'first', want: want, start: start, trap: trap, cyc: cyc, key: key, wantKey: key(want), trapKey: key(trap) };
       },
       data: function (G) { return { key: G.r.key(G.r.start) }; },
       say: function (G) { return G.r.cyc.indexOf(',') > 0 ? 'Tap the little card after a word to put a comma there. Then let the reader read it.' : G.r.cyc.length > 1 ? 'Tap a word for a big letter. Tap a little card for a mark. Then let the reader read it.' : 'Tap the words that need a big first letter. Then let the reader read it.'; },
       ask: function () { return 'Fix my sentence!'; }, action: 'Read it!',
       win: function (G) { return 'Yes! "' + G.r.want.map(function (t) { return show(t, t.cap) + t.mark; }).join(' ') + '"'; },
       why: function (G) { return G.r.cyc.indexOf(',') > 0 ? 'A comma goes after each thing in a list, so the reader can take a tiny breath.' : G.r.cyc.length > 1 ? 'A telling sentence ends with a period. An asking sentence ends with a question mark.' : 'The first word, names and the word I get a big letter.'; },
+      // the words of the opening example (how: what to do) and of "Let's do one together" (lesson: why it works)
+      how: function (G) {
+        var r = G.r; return r.cyc.indexOf(',') > 0 ? ['Tap the little card after a word. A comma pops up.', { at: 1, say: 'Tap it again to take the comma away.' }]
+          : r.cyc.length > 1 ? ['Tap the little card after a word. A mark pops up.', { at: 1, say: 'Tap it again and the mark changes.' }] : ['Tap a word. Its first letter grows big.', { at: 1, say: 'Tap it again to make it small.' }];
+      },
+      lesson: function (G) {   // one line for each fix, in the order of the steps
+        var r = G.r, out = [], at = 0, from = 0, comma = r.cyc.indexOf(',') > 0, things = 1 + r.want.filter(function (t) { return t.mark === ','; }).length;
+        r.want.forEach(function (t, i) {
+          var s = r.start[i], first = i === from, w = show(t, true), said;
+          if (t.cap !== s.cap) { out.push({ at: at, say: first ? '“' + w + '” starts the sentence, so big ' + w.charAt(0) + '.' : t.low === 'i' ? 'The word I is always big, even in the middle.' : '“' + w + '” is a name, so big ' + w.charAt(0) + '.' }); at += 1; }
+          if (t.mark !== s.mark) {
+            said = '“' + r.want.slice(from, i + 1).map(function (q) { return show(q, q.cap); }).join(' ') + '”';
+            out.push({ at: at, say: comma ? (at ? 'Next thing, next comma. It goes before the “and” too.' : 'This is a list of ' + things + ' things. A comma keeps them apart.') : t.mark === '?' ? 'You can answer ' + said + '. So it asks: ?' : said + ' needs no answer. It just tells: a period.' });
+            at += (r.cyc.indexOf(t.mark) - r.cyc.indexOf(s.mark) + r.cyc.length) % r.cyc.length;
+          }
+          if (ENDS[t.mark]) from = i + 1;
+        });
+        var asks = r.want.some(function (t) { return t.mark === '?'; }), tells = r.want.some(function (t) { return t.mark === '.'; });
+        out.push({ at: at, say: comma ? 'Now you see ' + things + ' things, not one long mush.' : r.cyc.length < 2 ? (r.kind === 'me' ? 'First word: big. The word I: big. The rest stay small.' : 'The word I is always big too.') : asks && tells ? 'Asking: ? Telling: a period.' : asks ? 'If it only tells you something, it gets a period.' : 'If you could answer it, it would get a ?' });
+        return out;
+      },
       steps: function (G, slip) {
         var r = G.r, goal = slip ? r.trap : r.want, out = [];
         goal.forEach(function (t, i) { if (t.cap !== r.start[i].cap) out.push({ tap: 'w' + (i + 1) }); var n = (r.cyc.indexOf(t.mark) - r.cyc.indexOf(r.start[i].mark) + r.cyc.length) % r.cyc.length; if (t.mark !== r.start[i].mark && n) out.push({ tap: 's' + (i + 1), times: n }); });
