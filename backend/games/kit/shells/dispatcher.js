@@ -124,7 +124,7 @@
             // the wow moment: the riders hop on, the whistle blows and the train rolls away down the line
             riders.forEach(function (p, i) { sk.after(120 * i, function () { p.float(false); p.moveTo(X(loco.value), LY - 7); }); sk.after(520 + 120 * i, function () { p.hide(); }); });
             stage.burst(X(loco.value), LY - 14, ['💨', '🎵']);
-            sk.after(1050, function () { if (!demo) loco.moveTo(r.back ? -14 : 114, LY - 7.4); stage.burst(X(loco.value), LY - 6, ['💨', '✨']); });
+            sk.after(1050, function () { if (!demo) { loco.moveTo(r.back ? -14 : 114, LY - 7.4); sk.after(650, function () { loco.hide(); loco.moveTo(50, LY - 7.4, { jump: true }); }); } stage.burst(X(loco.value), LY - 6, ['💨', '✨']); });
             if (index === total - 1) sk.after(2000, function () {
               var first = tally.filter(function (v) { return v === true; }).length;
               ask.set('Every train ran on time! ' + first + ' of ' + total + ' right the first time.'); stage.burst(50, 30, ['🎉', '⭐', '🚂']); sk.confetti(); sound('yes');
