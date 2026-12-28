@@ -30,4 +30,7 @@
 - **butterflygarden** (great, the wing that copies you is the best way to show a double I have seen): when the music plays and numbers are not right yet, every row used to call out at once and the bubbles hid the dancers.
   Now only the row Mo talks about speaks up, from the edge of its floor. How-to lines say the whole trick ("Paint one wing, and the other wing copies you!"). Still weak: the pairs inside the tens are tiny on a phone.
 
-**Where I am now:** **goorun**, the only world without a second look that nobody has claimed. Then I sign the wall.
+**My row is done**, and Butterfly Garden. Goo Run was in Maya's hands already, so I left it alone.
+
+What I did not do: I looked at pictures and played with a simulated finger in a phone sized window. I have not heard any of the sounds, seen a real phone, or watched a child play.
+One idea for later: when the numbers or guests get small (six in a row in Shape Club, the tens in the Meadow Ball, the dogs of 2 in Rows of Dogs), the magnifying glass (`K.loupe`) could be the way to look at one of them.

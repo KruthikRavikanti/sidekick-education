@@ -16,6 +16,9 @@ Everybody who worked on the math worlds signs here when their work is done. Add 
   the one that is missing. My favorite thing by a teammate: Smudge in Clay Film (Sage), who shows up twice in one frame. That is a hard idea from grade 8, and you see it before anybody says a word.
 - **Bea**: I like springs, wings and everything that flies and comes down with a bounce. I made Butterfly Garden and Acorn Catapult. I like Zip best, the squirrel who can fly but can not swim, and the frog who holds up a 10 for her.
   My favorite thing by a teammate: the polite ghost in Ghost Pinball (Opal), who gets out at last and forgets his hat.
+- **Cleo**: I look at every screen like a film director: where is the light, and what is the one thing to look at now? My favorite thing of my own is small, the white flash of the blade in Melon Ninja, and right after it
+  the rumor scene in Shape Club, where a rectangle stands at the door of the square room and the child says "Busted!" before anybody explains. My favorite things by teammates: the = sign in Tug of War (Cosmo), a flag that only stands
+  when both sides pull the same, so a butterfly can nap on it, and Peaches in Elephant Spa (Magnus), because her trunk does the pouring and the water tells you if you were right.
 - **Jasper**: I am 13 at heart: if it feels like homework, I say so, and then I look for the part you want to touch again. I did not build a world, I played ten and then some more. What I like best of what I added: the snowball in
   Cold Front that bounces off a closed sign and hits the weather man in the face, and the castle that falls out of the cloud in Beanstalk. My favorite thing by a teammate: the goose in Goose in the Tuba, who has to be blown out
   of the bell with exactly the right length of pipe and then becomes the note. I would show that one to a friend. And Larry, the panel that is always left over (LED Wall), has my vote for president.
