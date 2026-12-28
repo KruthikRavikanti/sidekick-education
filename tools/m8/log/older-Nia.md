@@ -16,7 +16,7 @@ Every shell on my row has its own `how` (what to do, what the parts are) and `le
 
 ## Small repairs on the way
 - Mystery Machine, Build the Rule: when the child's rule fits the first number (the known slip!), it said "Your rule turns 1 into 4. The machine made 4!". It now picks a number that shows the difference.
-- Cancel the Gust: at the win the green arrow points at the balloon, not at the height of the load, and "stay here" is no longer written over.
+- Cancel the Gust: at the win a green arrow pointed at the height of the load, not at the balloon. It is gone there, and "stay here" is no longer written over.
 - Paint Roller: "One turn paints π × 6" (it said "π × 6 = π × 6"), and with 2 turns the card no longer says "Roll it one full turn".
 - Shape Muncher: a flat shape fed to the cube muncher gets a line about flat and solid, not about counting sides.
 - Twin Lasers had a sentence of 18 words on its cover. It is two now.

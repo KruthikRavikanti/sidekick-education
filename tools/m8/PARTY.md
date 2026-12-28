@@ -45,3 +45,6 @@ Everybody who worked on the math worlds signs here when their work is done. Add 
 - **Finn**: I am the class clown who secretly loves math: every game should leave you with one good laugh, and the laugh should teach something. I built no world, I played eleven. What I like best of what I added: in Dwarf Mine whoever
   ordered the gems now stands there and waits, and you only see the giant's boots, because the rest of him does not fit in the mine. My favorite thing by a teammate: "−9 phones? Those are ghosts." in Go Viral (Felix). It is the best
   miss I met, because you laugh first and then you know that a minus exponent is not a minus number.
+- **Nia**: I am the tutor with two short lines and a wink. I gave 19 older worlds their real lessons. What I like best of my own work: the hot air balloon, where "minus a negative" stops being a rule and becomes a sandbag that
+  goes overboard ("Lighter! Each bag we lose lifts us 1."). My favorite thing by a teammate: Goose in the Tuba (Hugo), because the pipe grows to scale with every valve, and a goose who lands on 1.6 meters explains
+  decimals better than I do.
