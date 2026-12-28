@@ -6,3 +6,4 @@
 - **Level the Towers** (3): "Tall towers give. Short towers get. That is fair!", then the sum, then blocks above the line against holes under it. The two counts above the picture ran into each other
   ("above the line: 6 holes under it: 0"); they stand apart now, and "8 left over" is no longer cut off at the edge.
 - **Comic Cutter** (2): every one of the 14 stories has its own three lines that say why that panel must come first ("Nobody takes a bath asleep!").
+- **Frosting Factory** (2): "A square with sides of 6 is 6 × 6 = 36. Not 2 × 6!", and for the edge "r only gets to the middle. Across is 3 + 3 = 6."

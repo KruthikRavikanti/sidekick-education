@@ -50,6 +50,13 @@
       action: function (G) { return G.r.edge ? 'Sprinkle it!' : 'Pour it on!'; },
       win: function (G) { var r = G.r; return r.edge ? 'Yes! Across is 2 × ' + r.R + ' = ' + 2 * r.R + '. The edge is π × ' + 2 * r.R + ', about ' + Math.round(6.28 * r.R) + '.' : 'Yes! One radius square is ' + r.R + ' × ' + r.R + ' = ' + r.R * r.R + '. The top is π × ' + r.R * r.R + ', about ' + Math.round(3.14 * r.R * r.R) + '.'; },
       why: function (G) { var r = G.r; return r.edge ? (r.trap === r.R * r.R ? 'That is the frosting on top. The edge is π × the way across: 2 × r.' : 'The edge is π × the way ACROSS. Across is 2 × r.') : r.trap === 2 * r.R ? 'That is the way round the edge. The top is π × r × r.' : r.trap === 4 * r.R * r.R ? 'That used the whole way across. The radius is half of it.' : 'The top is π radius squares: π × r × r.'; },
+      // `how` says what to do in the opening example; `lesson` teaches why, after two misses
+      how: function (G) { var r = G.r, n = 2 * r.R; return r.edge ? ['The pink line is a candy rope. Sprinkles stick to it.', { at: 1, say: 'Stretch it all the way across the cookie: ' + n + '.' }] : ['This is one square of frosting. Stretch it as wide as r.', { at: r.R - 1, say: 'Now just as tall as r. Then we pour it on!' }]; },
+      lesson: function (G) {
+        var r = G.r, R = r.R, n = 2 * R, end = Math.floor(n / 5) + n % 5;
+        if (r.edge) return ['Sprinkles go round the edge. The edge goes with ACROSS.', { at: 1, say: r.by === 'r' ? 'r only gets to the middle. Across is ' + R + ' + ' + R + ' = ' + n + '.' : n + ' is the whole way across. No doubling, no halving!' }, { at: end, say: 'That rope goes round 3 times and a bit: π × ' + n + '.' }];
+        return [r.by === 'r' ? 'r goes from the middle to the edge. Here it is ' + R + '.' : 'It is ' + n + ' across. r stops in the middle, so r is ' + R + '.', { at: 1, say: 'A square with sides of ' + R + ' is ' + R + ' × ' + R + ' = ' + R * R + '. Not 2 × ' + R + '!' }, { at: 2 * (R - 1), say: 'It takes 3 of those and a bit to frost the top: π × ' + R * R + '.' }];
+      },
       steps: function (G, slip) {
         var r = G.r, out = [], add = function (id, n) { if (n > 0) out.push({ tap: id, times: n }); };
         if (r.edge) { var v = slip ? r.trap : r.ans; add('five', Math.floor(v / 5)); add('more', v % 5); return out; }
