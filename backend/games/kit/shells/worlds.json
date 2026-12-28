@@ -20871,7 +20871,8 @@
   ],
   "models": [
    "ruler",
-   "ratio-table"
+   "ratio-table",
+   "fraction-pieces"
   ],
   "topics": [
    "ratios-rates",
@@ -20915,7 +20916,7 @@
   },
   "kinds": {
    "only": {
-    "does": "Find the speed of 1 or 2 pulses and draw a strip that is speed times beats long.",
+    "does": "Find how far 1 or 2 pulses run in one beat (drop 1 asks just that), then draw a strip that is speed times beats long.",
     "keys": [
      "drop",
      "lamps",
@@ -20927,7 +20928,8 @@
     ],
     "models": [
      "ruler",
-     "ratio-table"
+     "ratio-table",
+     "fraction-pieces"
     ],
     "topics": [
      "ratios-rates",

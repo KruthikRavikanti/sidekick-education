@@ -2,8 +2,8 @@
   "subskillId": "7.RP.A.1-1",
   "title": "Pulse Crew: Split Second",
   "emoji": "🎚️",
-  "premise": "The new pulses are measured in parts of a beat. Work out the real speed, then wire the show.",
-  "idea": "The crew timed the pulses for only a part of a beat: 1/2 m in 1/4 beat. The student has to turn that into meters for one whole beat, 1/2 ÷ 1/4 = 2, and then draw a strip that lands on the drop. The lamp may sit two squares away and still need 8 m of strip, so a strip made from the 1/2 alone fires almost at once.",
+  "premise": "The crew only timed a part of a beat. How far does the pulse run in a whole one? Wire it up!",
+  "idea": "The crew timed the pulses for only a part of a beat: 2 m in 1/4 beat. In round 1 the only job is to draw a strip as long as the pulse runs in one whole beat; the beat is cut into its four quarters and they fill up, 2 m each, while the strip grows. Then the meters are a fraction too (3/2 m in 1/4 beat), then the drop comes on beat 4, so it is meters for one beat first and then the beats, then a part that does not fit evenly, and at last two pulses for one drop. A strip made from the number on the card alone fires almost at once.",
   "author": "Claude (shell)",
   "shell": "pulsecrew"
 }
