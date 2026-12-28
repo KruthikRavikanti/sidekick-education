@@ -15,7 +15,7 @@
   var K = S.shell.kit, D = K.D, P = K.P, fx = K.fx, fail = K.fail, sound = K.sound, sky = 'day', serial = 0;
   var SKIES = { day: ['#6fc3ee', '#bfe9f5', '#fdf1d6', '#8f9fd6', '#b7c4ea', '#3fb7c9'], sunset: ['#6a5fb5', '#f08f8a', '#ffd9a0', '#7d6bb0', '#c58bb0', '#5aa9c9'] };
 
-  K.look('elephantspa', { world: 'sky|none|0||bubble|0', host: '🐘', fx: 'splash', art: function (p) {
+  K.look('elephantspa', { world: 'sky|none|0||bubble|0', host: '🐘', fx: 'splash', face: function (m) { return ele(51, 55, { s: 2.150, head: true, foam: false, mood: m === 'oh' ? 'wow' : 'happy', tip: m === 'yay' ? [92, 14] : m === 'oh' ? [84, 78] : [74, 92] }); }, art: function (p) {
     var c = SKIES[sky] || SKIES.day, T = p.T, y = p.top + 60, g = P.grad([c[0], c[1], c[2]]), w = P.grad([P.light(c[5], 0.45), c[5]]), t = P.grad(['#ffe9cf', '#f3c9a0']), s = g.def + w.def + t.def, i, k;
     s += '<rect width="100" height="' + T + '" fill="' + g.url + '"/>' + P.sun(83, p.top - 8, 5) + P.cloud(22, p.top - 6, 1, '#ffffff', 'opacity=".9"') + P.cloud(58, p.top + 1, 0.7, '#ffffff', 'opacity=".8"');
     s += P.mountain(20, y + 1, 58, 34, c[4]) + P.mountain(78, y + 1, 62, 38, c[4]) + P.mountain(50, y + 1, 54, 24, c[3]) + '<rect x="0" y="' + (y - 5) + '" width="100" height="8" fill="#ffffff" opacity=".35"/>';
@@ -23,7 +23,7 @@
     // the warm stone terrace in front, with a little mosaic edge
     s += D.path('M0 ' + (y + 29) + 'Q50 ' + (y + 22) + ' 100 ' + (y + 29) + 'V' + T + 'H0Z', t.url); for (k = 0; k < 25; k++) s += D.rect(k * 4 + 0.4, y + 27.4 - 3.2 * Math.sin((k + 0.5) / 25 * Math.PI), 3.2, 2, ['#ff8a73', '#ffd166', '#49c5b6', '#ffffff'][k % 4], 0.5);
     // the front page shows Peaches herself in her bubble tub
-    if (p.H < 100) { var tub = P.grad(['#ffb3a3', '#ff8a73', '#e0644c']), foam = ''; for (i = 0; i < 19; i++) foam += D.circ(10 + i * 4.500, 57 - (i * 7 % 3), 3.200 + (i * 5 % 3) * 0.7, '#ffffff'); s += ele(48, 34, { s: 1.350, tip: [77, 15], mood: 'happy', foam: false }) + tub.def + D.path('M5 57h90l-6 30h-78z', tub.url) + foam + p.pic('💦', 82, 9, 11) + p.pic('🦆', 48, 6, 10); return s; }
+    if (p.H < 100) { var tub = P.grad(['#ffb3a3', '#ff8a73', '#e0644c']), foam = ''; for (i = 0; i < 19; i++) foam += D.circ(10 + i * 4.500, 57 - (i * 7 % 3), 3.200 + (i * 5 % 3) * 0.7, '#ffffff'); s += ele(48, 34, { s: 1.350, tip: [77, 15], mood: 'happy', foam: false }) + tub.def + D.path('M5 57h90l-6 30h-78z', tub.url) + foam + p.pic('💦', 82, 9, 11) + p.pic('🦆', 48, 6, 10) + '<style>.lk-cover .lk-ch{display:none!important}</style>'; return s; }
     return s + p.pic('🌴', 4, y - 5, 17) + p.pic('🌴', 96, y - 6, 19);
   } });
 
@@ -37,7 +37,7 @@
     for (i = 0; i <= 56; i++) { k = i / 56; var qx = b(k, 2.4, x1, x2, tx), qy = b(k, 3.4, y1, y2, ty), qr = 4.5 - 2.5 * k; q += D.circ(qx, qy, qr, P.mix(P.light(C, 0.14), C, Math.min(1, k * 1.6))); if (i % 7 === 4 && i > 7 && i < 54) { var an = Math.atan2(b(k + 0.02, 3.4, y1, y2, ty) - qy, b(k + 0.02, 2.4, x1, x2, tx) - qx) + Math.PI / 2, ca = Math.cos(an) * qr * 0.72, sa = Math.sin(an) * qr * 0.72; wr += D.line(qx - ca, qy - sa, qx + ca * 0.2, qy + sa * 0.2, P.dark(C, 0.16), 0.5); } }
     var mouth = o.mood === 'wow' ? D.oval(-4.4, 8.4, 1.5, 1.9, '#7a3550') : o.mood === 'sad' ? D.path('M-7 9.4q2.4 -2 4.6 -.4', 'none', 'stroke="#5b4a80" stroke-width=".9"') : D.path('M-8.6 6.2q1 4.6 6 3.4 -1.4 -2 -1.6 -3.2 -2 1 -4.400 -.2z', '#7a3550');
     var eye = function (ex) { return D.oval(ex, -1.4, 1.75, 2.3, '#ffffff') + D.oval(ex + 0.35, -1, 1.15, o.mood === 'wow' ? 1.2 : 1.6, '#2b2145') + D.circ(ex + 0.75, -1.7, 0.45, '#ffffff') + D.path('M' + (ex - 1.8) + ' -2.6q1.6 -2 3.6 -.4M' + (ex - 1.7) + ' -3l-.8 -.9', 'none', 'stroke="#4a3d72" stroke-width=".55"'); };
-    var body = a.def + e.def + D.path('M-24 34q-4 -26 12 -27h14q12 2 11 27z', a.url) + D.path('M-7 -8q-14 -10 -17 3 -2 14 8 15 8 0 11 -8z', P.dark(C, 0.08)) + D.path('M-8.6 -5.600q-10 -7 -12.400 2.400 -1.200 9.600 5.600 10.200 6 0 7.800 -6z', e.url) + D.path('M9 -7q9 -7 11.400 2.600 1 11 -6.400 11.400 -5 0 -6 -6z', P.dark(C, 0.08)) + D.path('M10.400 -5q5.800 -4 7.400 2.400 .6 7 -3.800 7.200z', e.url);
+    var body = a.def + e.def + (o.head ? '' : D.path('M-24 34q-4 -26 12 -27h14q12 2 11 27z', a.url)) + D.path('M-7 -8q-14 -10 -17 3 -2 14 8 15 8 0 11 -8z', P.dark(C, 0.08)) + D.path('M-8.6 -5.600q-10 -7 -12.400 2.400 -1.200 9.600 5.600 10.200 6 0 7.800 -6z', e.url) + D.path('M9 -7q9 -7 11.400 2.600 1 11 -6.400 11.400 -5 0 -6 -6z', P.dark(C, 0.08)) + D.path('M10.400 -5q5.800 -4 7.400 2.400 .6 7 -3.800 7.200z', e.url);
     body += D.oval(0, 0, 11.4, 11, a.url) + eye(-4.2) + eye(5.6) + D.oval(-7.6, 3.4, 1.9, 1.2, '#ff8fa8', 'opacity=".55"') + D.oval(9, 3, 1.6, 1.1, '#ff8fa8', 'opacity=".5"') + mouth;
     // the shower cap, with the toy the child picked on top
     body += D.path('M-9.800 -6.400q-1.600 -11.600 9.800 -11.800 11.600 .2 10 11.200z', '#ff8a73') + D.circ(-4.6, -12, 1.3, '#ffe3da') + D.circ(1.4, -14.6, 1.3, '#ffe3da') + D.circ(6.200, -10.400, 1.3, '#ffe3da') + D.circ(0.400, -9.600, 1.1, '#ffe3da') + D.path('M-10.600 -5.800q1.400 -2.400 2.800 -.6 1.300 -2.200 2.700 -.4 1.300 -2 2.700 -.2 1.300 -2 2.700 0 1.300 -2 2.700 .1 1.300 -1.800 2.700 .2 1.500 -1.600 2.700 .5 1.600 -1 2.200 .8', 'none', 'stroke="#ffffff" stroke-width="1.5"');

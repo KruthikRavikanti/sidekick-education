@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.MD.D.8-3",
+  "title": "Sheepdog Rope: Same Rope, More Grass",
+  "emoji": "🌿",
+  "premise": "One rope can make long pens and fat pens. Pull the wall and watch the grass change!",
+  "idea": "The rope never changes length: pull the pen wider and it gets lower, while the grass inside grows and shrinks. Find room for 12 sheep, the most grass, the least grass, and then keep the grass and look for the shortest rope.",
+  "author": "Claude (shell)",
+  "shell": "sheepdog"
+}
