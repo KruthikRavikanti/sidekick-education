@@ -21256,10 +21256,10 @@
  },
  "recycle": {
   "name": "Clean-Up Crew",
-  "oneLine": "Drag every marked piece of litter from the belt into the right bin, and a plant or animal comes back.",
+  "oneLine": "The picnic is over and two hungry bins snap at the leftovers: carry each dish to the bin that wants it, and watch them eat or spit.",
   "actions": [
-   "sort",
-   "drag"
+   "drag",
+   "sort"
   ],
   "models": [
    "fraction-pieces"
@@ -21276,29 +21276,33 @@
    "to-1000"
   ],
   "places": [
+   "river-pond",
    "beach",
-   "river-pond"
+   "kitchen-food"
   ],
   "moods": [
-   "cozy",
-   "builder"
+   "silly",
+   "cozy"
   ],
   "tone": "playful",
   "heroes": [
-   "raccoon ranger"
+   "Rocky the raccoon ranger",
+   "two hungry bins"
   ],
   "things": [
    "bin",
-   "conveyor belt",
+   "picnic blanket",
+   "pizza",
+   "pie",
+   "half plate",
    "litter",
-   "garbage truck",
-   "tree",
+   "hat",
    "park sign",
-   "look closer box"
+   "rainbow"
   ],
-  "shows": "Each piece belongs on one side of a rule, such as less than half or more than half.",
-  "bestFor": "comparing fractions with one half, or sorting number cards by one rule",
-  "notFor": "working out an answer, more than 3 bins, more than 8 pieces",
+  "shows": "A plate with a red line at half: the slices are laid round, and stop before the line or go past it.",
+  "bestFor": "comparing fractions with one half, or sorting number or word cards by one rule",
+  "notFor": "working out an answer, more than 3 bins, more than 8 pieces, labels over 8 letters",
   "swap": {
    "numbers": true,
    "story": true,
@@ -21306,15 +21310,16 @@
   },
   "kinds": {
    "only": {
-    "does": "Sort 4 to 8 labels into 2 or 3 bins by any rule. peek: 'pie' lets a child see a fraction on a circle.",
+    "does": "Carry 4 to 8 pieces into 2 or 3 bins by any rule. Fractions are leftovers in dishes; peek: 'pie' adds the plate with the half line.",
     "keys": [
      "bins",
      "items",
-     "trap"
+     "trap",
+     "peek"
     ],
     "actions": [
-     "sort",
-     "drag"
+     "drag",
+     "sort"
     ],
     "models": [
      "fraction-pieces"

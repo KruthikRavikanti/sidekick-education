@@ -2,8 +2,8 @@
   "subskillId": "4.NF.A.2-2",
   "title": "Clean-Up Crew: Halfway Mark",
   "emoji": "♻️",
-  "premise": "The park is covered in litter. Is each piece less or more than one half? Sort them all and bring the park back.",
-  "idea": "Comparing fractions with one half as the landmark, played as a clean-up: the child drags each marked piece of litter into the less-than or more-than bin, and a sorted batch brings a plant or animal back to the park. Having no feel for a fraction's size is the known slip.",
+  "premise": "The picnic is over and the bins are hungry. One wants less than half, one wants more. Feed them and the park comes back.",
+  "idea": "Comparing fractions with one half as the landmark. Leftovers lie in round dishes, 3/8 means 3 of 8 slices are left. The child carries each dish to a bin with a small appetite (less than half) or a big one (more than half). A plate with a red line at half lets the child lay the slices round and see where they stop. The bins eat piece by piece, and spit out what is too much or too little. Having no feel for a fraction's size is the known slip.",
   "author": "claude-stand-in",
   "shell": "recycle"
 }
