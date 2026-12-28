@@ -86,6 +86,11 @@
         return ['The sheet goes ' + way + ' through the ' + it + '.', see];
       },
       why: function (G) { return ADVICE[G.r.name]; },
+      // "Let's do one together": why this cut gives this shape, in the words of what the child sees
+      lesson: function (G) {
+        var r = G.r, t = { square: ['Every wall the sheet hits makes one side.', 'Level with the base, it hits all four walls.', 'Four equal sides: a square.'], triangle: ['A point only comes from the tip.', 'So stand the sheet up straight.', 'Down through the tip: two sides and a base. Triangle!'], trapezoid: ['Straight down, but next to the tip.', 'Without the tip, the top of the slice stays flat.', 'Narrow top, wide bottom: a trapezoid.'], arch: ['Straight down, but next to the tip.', 'The top comes out round, the bottom flat.'], circle: r.solid === 'ball' ? ['A ball is round from every side.', 'So any flat cut is a circle, slanted or not.', 'As tall as it is wide.'] : ['The base is a circle.', 'Level with the base, the slice is a circle too.'], oval: ['Level gives a circle.', 'Lean a little, and the circle gets longer: an oval.', 'Not too far, or it hits the flat end.'],
+          rectangle: r.solid === 'cube' ? ['Straight across a cube is always a square.', 'On a slant the path is longer.', 'Same width, but longer: a rectangle.'] : r.solid === 'cylinder' ? ['Standing up, a cut gives a circle.', r.mode === 'pour' ? 'Lay the glass down. The water runs end to end.' : 'Go straight down, from end to end.', 'Two straight sides, two flat ends: a rectangle.'] : ['The sheet is level, so it copies the base.', 'It runs the whole length of the glass.', 'Longer than wide: a rectangle.'] }; return t[r.name];
+      },
       steps: function (G, slip) {
         var r = G.r, out = [], go = function (dn, up, v) { if (v) out.push({ tap: v > 0 ? up : dn, times: Math.abs(v) }); };
         if (r.mode === 'neon') { var w = slip ? r.trap : r.ans; if (w.round) out.push({ tap: 'bend' }); go('topLess', 'topMore', w.round ? 0 : w.t - r.w); go('hLess', 'hMore', w.h - 1); return out; }

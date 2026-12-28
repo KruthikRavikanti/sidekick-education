@@ -20,3 +20,6 @@
 - Modes: `cover` (stretch papers, cut one in half), `order` (fill a tank to the area), `slide` (four tiles in a frame), `pour` and `hinge` (squares on the sides), `third`, `poles` and `sort` (is this corner square?).
 - Weak: in `cover` the sheet does the multiplying, so the numbers are only tested from round 3 on. No circles or half circles. The slide round has four right answers and accepts all of them. The hinge answer is always 90, so it is used once.
 - Kit note: the robot presses a key at most 20 times per step, so keep traps under 20 taps of the big key.
+
+## Second pass on all four worlds
+- Every round kind has its own lesson lines ("Let's do one together"), checked with lesson.py. In the two sorting rounds the help after a miss now shows the numbers, not the answer.
