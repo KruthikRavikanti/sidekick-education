@@ -10,3 +10,4 @@ ASK DEESHA: across-the-axis-shootout, is the thick fog in the last three rounds 
   - Round 1 has 4 pieces and round 2 has 5 now (they had 6), so it does not drag on. Same numbers, same slips.
   - Other rules (even and odd, nouns and verbs, 2 or 3 bins) work too, tested with a throwaway game.
   - Weak: it is still a choice between two bins, the skill asks for that. With 6 dishes in one mouth the numbers overlap a little.
+- **Word Lab**: next, being built now.
