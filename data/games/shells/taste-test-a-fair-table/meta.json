@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.SP.A.1-1",
+  "title": "Taste Test: A Fair Table",
+  "emoji": "🍲",
+  "premise": "The kitchen can ask only a few students what to cook. Seat a table that speaks for the whole school.",
+  "idea": "The child invites tasters from rooms of different sizes until the small table has the same make-up as the whole school. Two bars of equal length show it: a table full of soccer players is big, but its bar has one color.",
+  "author": "Claude (shell)",
+  "shell": "tastetest"
+}

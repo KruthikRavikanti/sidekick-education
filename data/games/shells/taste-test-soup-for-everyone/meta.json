@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.SP.A.2-1",
+  "title": "Taste Test: Soup for Everyone",
+  "emoji": "🍅",
+  "premise": "You asked a few students. Now cook for the whole school: not one bowl short, no soup on the ceiling.",
+  "idea": "A small glass shows the sample, 10 of 40, and a huge vat stands for the school. The child drags the soup up until both are equally full, so the share carries over and the count does not. Ten bowls for 600 students leaves a very long, hungry line.",
+  "author": "Claude (shell)",
+  "shell": "tastetest"
+}
