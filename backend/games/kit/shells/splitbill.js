@@ -18,7 +18,7 @@
     s += '<rect width="100" height="' + (h + 2) + '" fill="' + w.url + '"/>'; for (i = 0; i < 9; i++) { var bw = 9 + p.rnd() * 5, bh = 14 + p.rnd() * 24; s += P.tower(6 + i * 11.4, h, bw, bh, ['#333a6b', '#2a3059', '#3d3563'][i % 3], 0.42, 5 + i * 7); }
     s += P.moon(72, t - 14, 4) + D.rect(0, h - 1.5, 100, 4, '#3a1119') + D.rect(49, 0, 1.6, h, '#3a1119'); [18, 82].forEach(function (x) { s += D.line(x, 0, x, t - 8, '#1b0a10', 0.7) + P.glow(x, t, 26, '#ffcb6b', 0.5) + D.path('M' + (x - 7) + ' ' + (t - 2) + 'q1 -7 7 -7t7 7z', '#d9482b') + D.oval(x, t - 2, 7, 1.2, '#ffe9b0'); });
     // the table, planks running toward you
-    s += '<rect y="' + h + '" width="100" height="' + (Tt - h) + '" fill="' + b.url + '"/>'; for (i = -3; i < 14; i++) s += D.line(50 + (i - 5) * 8, h, 50 + (i - 5) * 15, Tt, '#3a180f', 0.4, 'opacity=".55"'); s += D.rect(0, h, 100, 1.2, '#b4683f', 0, 'opacity=".8"') + P.glow(50, h + 40, 60, '#ffcb6b', 0.22);
+    s += '<rect y="' + h + '" width="100" height="' + (Tt - h) + '" fill="' + b.url + '"/>'; for (i = -3; i < 14; i++) s += D.line(50 + (i - 5) * 8, h, 50 + (i - 5) * 15, Tt, '#3a180f', 0.4, 'opacity=".55"'); s += D.rect(0, h, 100, 1.2, '#b4683f', 0, 'opacity=".8"') + P.glow(50, h + 40, 60, '#ffcb6b', 0.22) + D.rect(74, t + 1.2, 25, 6.4, 'rgba(27,8,14,.72)', 3.2);
     s += '<g opacity=".95">' + D.circ(3, Tt - 16, 10, '#f7f1e6') + D.circ(3, Tt - 16, 7.6, '#e4d9c6') + '</g>' + p.pic('🥟', 4, Tt - 16, 10) + p.pic('🥠', 96, Tt - 5, 9) + D.path('M88 ' + (Tt - 1) + 'l12 -26M91.500 ' + (Tt - 1) + 'l11 -24', 'none', 'stroke="#c9302c" stroke-width="1.100"');
     return s;
   } });
@@ -44,7 +44,7 @@
       },
       data: function (r) { return { i: r.from, cur: +r.s.slice(0, r.from + 1), dealt: 0, zero: false, q: [] }; },
       list: function (d) { return d.q.concat([d.dealt > 0 ? d.dealt : d.zero ? 0 : null]); }, val: function (d) { var t = JOBS.deal.list(d).filter(function (x) { return x !== null; }).join(''); return t ? +t : 0; },
-      ask: function (r) { return '$' + com(r.n) + ' for ' + r.v + ' people. What does each one pay?'; },
+      ask: function (r, i) { return ['Friday dinner', 'Dave has a birthday', 'The whole band ate here', 'Two soccer teams, one table', 'Dave brought his cousins'][(i || 0) % 5] + ': $' + com(r.n) + ' for ' + r.v + ' people. What does each one pay?'; },
       win: function (r) { return com(r.n) + ' ÷ ' + r.v + ' = ' + r.ans + '. Check: ' + r.v + ' × ' + r.ans + ' = ' + com(r.n) + '.'; },
       why: function (r) { return String(r.ans).indexOf('0') >= 0 ? 'When nobody gets one, that place still needs a 0. ' + r.trap + ' each pays only $' + com(r.trap * r.v) + '.' : 'There are still digits to bring down. ' + r.trap + ' each pays only $' + com(r.trap * r.v) + '.'; },
       how: function (r) { var a = String(r.ans), z = a.indexOf('0'), n = 0, i, out = ['One column for each person. A full row is one bill each.', { at: +a[0], say: 'No full row left? Bring down the next digit.' }]; if (z > 0) { for (i = 0; i < z; i++) n += +a[i] + 1; out.push({ at: n, say: 'Not enough for one each here. So write a 0!' }); } return out; },
@@ -203,7 +203,7 @@
             var s = '', won = X.won(), show = X.teach >= 1 || X.help || won || out, i, j, w = W(), c = C(), same = d.a === d.b, bowl = '';
             // two purses. A tap changes the coins inside
             [['a', 4, 'YOUR MONEY', w, r.m], ['b', 52, 'ONE ' + r.what[0].toUpperCase(), c, r.p]].forEach(function (q) { var k = d[q[0]], o = COL[k]; s += D.rect(q[1], 28, 44, 22, 'rgba(20,5,8,.4)', 3) + D.rect(q[1], 27, 44, 22, q[0] === 'a' ? '#7c2f3d' : '#2f6b5c', 3, 'stroke="' + o[0] + '" stroke-width=".8"') + K.txt(q[1] + 4, 32.300, q[2], 3.100, '#f3dcd0', 'start') + coin(q[1] + 8.500, 41, 4.300, k) + K.txt(q[1] + 8.500, 42.700, k ? (k === 1 ? '10' : '1') : '$1', 3.400, o[1]) + K.txt(q[1] + 15, 41.500, com(q[3]), String(com(q[3])).length > 4 ? 6 : 7.500, '#ffffff', 'start') + K.txt(q[1] + 15, 46.400, q[3] === 1 ? ONE[k] : NAME[k], 3.800, o[0], 'start') + D.path('M' + (q[1] + 35) + ' 40.500a3 3 0 1 0 2.400 -4.400m.2 2.600v-2.900h2.700', 'none', 'stroke="#ffffff" stroke-width=".8" opacity=".85"'); });
-            s += D.rect(15, 50.400, 70, 6, same ? 'rgba(15,138,95,.9)' : show && d.b ? RED : 'rgba(20,5,8,.55)', 1.800) + K.txt(50, 54.700, !whole() ? 'the price is not in whole coins yet' : same ? 'one costs ' + c + ' ' + NAME[d.b] + ', $' + r.p.toFixed(2) : show ? 'your ' + NAME[d.a] + ': that is $' + (c * [1, 0.1, 0.01][d.a]).toFixed(2) + ' each!' : 'one costs ' + c + ' of your coins', 3.500, '#ffffff');
+            s += D.rect(15, 50.400, 70, 6, !whole() ? 'rgba(20,5,8,.55)' : same ? 'rgba(15,138,95,.9)' : show && d.b ? RED : 'rgba(20,5,8,.55)', 1.800) + K.txt(50, 54.700, !whole() ? 'the price is not in whole coins yet' : same ? 'one costs ' + c + ' ' + NAME[d.b] + ', $' + r.p.toFixed(2) : show ? 'your ' + NAME[d.a] + ': that is $' + (c * [1, 0.1, 0.01][d.a]).toFixed(2) + ' each!' : 'one costs ' + c + ' of your coins', 3.500, '#ffffff');
             // the coins in rows, one row for one gumball
             s += D.rect(3, 58, 72, 40.500, 'rgba(25,8,10,.46)', 2.500);
             if (whole() && c <= 160) {
@@ -229,7 +229,7 @@
       picks: ['🍜', '🦞', '🥟', '🌶', '🍵', '🥡'], pickKey: 'bowls', pickLabel: 'Order this', lines: ['Pick a dish.', 'Call the waiter. Tap 3 times.'], intro: 'Pick a dish. Then ring the bell 3 times.',
       host: '🧾', hostLabel: 'The waiter', emoji: '🧾', done: 'The bill is settled.', last: 'Last table. No help this time.', askSize: 4, cheerAt: [50, 52],
       read: function (o, name) { var job = Object.keys(JOBS).filter(function (k) { return o[k] != null; })[0], no = function (t) { fail('splitbill', name + ': ' + t); }; if (!job) no('needs one of ' + Object.keys(JOBS).join(', ')); var r = JOBS[job].read(o, no); r.job = job; r.kind = job + (r.kind || ''); return r; },
-      data: function (G) { return J(G).data(G.r); }, say: function (G) { return J(G).say; }, ask: function (G) { return J(G).ask(G.r); }, action: function (G) { return J(G).action; }, lesson: function (G) { return J(G).lesson(G.r); }, how: function (G) { return J(G).how(G.r); },
+      data: function (G) { return J(G).data(G.r); }, say: function (G) { return J(G).say; }, ask: function (G) { return J(G).ask(G.r, G.index); }, action: function (G) { return J(G).action; }, lesson: function (G) { return J(G).lesson(G.r); }, how: function (G) { return J(G).how(G.r); },
       win: function (G) { return J(G).win(G.r); }, why: function (G) { return J(G).why(G.r); }, steps: function (G, slip) { return J(G).steps(G.r, slip); },
       check: function (r, d) { return JOBS[r.job].check(r, d); }, trap: function (r, d) { return JOBS[r.job].trap(r, d); }, ready: function (r, d) { return JOBS[r.job].ready ? JOBS[r.job].ready(r, d) : d.moved; },
       scene: function (X) {
