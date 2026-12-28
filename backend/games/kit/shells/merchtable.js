@@ -138,7 +138,9 @@
         if (r.job === 'label') return [g + ' is the biggest number that goes into ' + a + ' and ' + b + '.', { at: Math.abs(g - r.start[0]), say: a + ' ÷ ' + g + ' = ' + a / g + '. So ' + plural(a / g, 'sticker') + ' in one pack.' }, { at: Math.abs(g - r.start[0]) + Math.abs(a / g - r.start[1]), say: b + ' ÷ ' + g + ' = ' + b / g + ' pins. The label is ' + g + '(' + a / g + ' + ' + b / g + ').' }];
         if (r.job === 'split') { while (m > 1) { k = prime(m); m /= k; x /= k; y /= k; cuts.push('Split by ' + k + ': ' + x + ' and ' + y + ' in each bag.'); } out = ['Find a number that goes into both ' + a + ' and ' + b + '.']; cuts.forEach(function (t, i) { out.push({ at: i + 1, say: t + (i === cuts.length - 1 ? ' Nothing goes into both now.' : '') }); }); return out; }
         if (g === 1) return ['The packs must match, so the number goes into both piles.', prime(a) + ' goes into ' + a + ', but not into ' + b + '.', 'Only 1 goes into both. So it is one mega pack.'];
-        return ['The packs must match, so the number goes into both piles.', { at: 1, say: 'Go for ' + g + '. It is the biggest one that goes into both.' }, { at: Math.floor(g / 5) + g % 5, say: a + ' ÷ ' + g + ' = ' + a / g + ', and ' + b + ' ÷ ' + g + ' = ' + b / g + '. Nothing left over.' }];
+        // how to find it: try what goes into the smaller number, biggest first, until one also goes into the other
+        var lo = Math.min(a, b), hi = Math.max(a, b), tests = []; for (k = lo; k >= g; k--) if (lo % k === 0) tests.push(k + (k === g ? ' yes' : ' no'));
+        return ['The packs must match, so the number goes into both piles.', { at: 1, say: 'What goes into ' + lo + '? Test the big ones on ' + hi + ': ' + tests.join(', ') + '!' }, { at: Math.floor(g / 5) + g % 5, say: a + ' ÷ ' + g + ' = ' + a / g + ', and ' + b + ' ÷ ' + g + ' = ' + b / g + '. Nothing left over.' }];
       },
       steps: function (G, slip) {
         var r = G.r, out = [], tap = function (id, k) { while (k > 0) { out.push({ tap: id, times: Math.min(20, k) }); k -= 20; } }, v = slip ? r.trap : r.g;

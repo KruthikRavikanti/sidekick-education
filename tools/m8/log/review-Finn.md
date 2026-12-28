@@ -1,0 +1,14 @@
+# Finn, second look
+
+- **marchingband** (great): the goose is the best running joke here. Fixed: in One for Every Mouse the row totals (4, 8, 12) hid under the shelf, now they stand free next to their row; street signs in Skinny Street
+  had words on the frame; a tap turns the band or takes a drum down only when it lands on the band or on a drum. The prime lesson now says it out loud: "9 is odd. But look: 3 full rows of 3. Composite!".
+  Still weak: 51 mice in one line are too small to see (the big 51 on the drum carries it).
+- **merchtable** (great): the lesson only told the biggest number, now it shows how to find it: "What goes into 24? Test the big ones on 40: 24 no, 12 no, 8 yes!". Everything else stays, the bat in the empty bags is perfect.
+  Still weak: nothing big. The slide area is the whole rack, so any touch there sets a number.
+- **penguinslide** (great): "Watch one first" had no words of its own, now all six games do. Snow Cloud said "Start with 2, 6 go. That makes 0!", which is not true: now "Only 2 at first? Then 6 cannot swim off!".
+  A tap on a penguin sends it swimming, a tap on an empty spot calls one in. "Listen again" became "Look again" (no voice). The lesson after two misses showed a plus story for a minus round and a "how many came" story for
+  a "how many at first" round: rounds carry a small mark now (minus, start, end) so the lesson picks the same sort. Snow Drawings round 4 had a slip and a reason that did not fit each other.
+
+## For the lead
+- `demo()` in core.js picks the sister round by `kind` and by the NAMES of the round's keys. When two sorts share a kind and keys (plus and minus stories, start unknown and change unknown), the lesson can teach the other sort.
+  A round can carry an extra key to tell them apart (see penguin-slide-tell-it-again, `minus: 1`). A `sort: 'minus'` key read by core.js would be cleaner.

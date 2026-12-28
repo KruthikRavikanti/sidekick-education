@@ -11,13 +11,13 @@ Sidekick.game(Sidekick.shell({
   sky: "lilac",
   rounds: [
     { story: [3, "come", 3] },
-    { story: [9, "away", 4] },
-    { story: [6, "away", 5] },
+    { story: [9, "away", 4], minus: 1 },
+    { story: [6, "away", 5], minus: 1 },
     { story: [7, "come", 2] },
     { alt: [
-      { story: [8, "away", 3] },
-      { story: [7, "away", 3] },
-      { story: [8, "away", 5] },
+      { story: [8, "away", 3], minus: 1 },
+      { story: [7, "away", 3], minus: 1 },
+      { story: [8, "away", 5], minus: 1 },
     ] },
   ],
 }));

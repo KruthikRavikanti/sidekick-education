@@ -7,6 +7,7 @@
      { film: ['+', 5, null, 12] }                  first, change, now; null is under the snow cloud. Slide on or hop off until the story fits
      { film: ['+', 5, null, 12], wall: true }      build the number sentence from ice bricks, with a cloud for what we do not know
    Round keys: one of the sets above; teach, ask, why, win, say, hint or hints, tag.
+     minus: 1, start: 1, end: 1   change nothing in the round. They tell the lesson which rounds are the same sort (minus stories, start or end unknown).
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), sky ('day' 'snow' 'sunset' 'lilac' 'grey' 'night'), hats (six emoji), rounds (3 to 6). */
 (function () {
   'use strict';
@@ -83,6 +84,17 @@
         var r = G.r, q = r.a + (r.add ? ' + ' : ' − ') + r.b + ' = ' + r.n;
         if (r.kind === 'film' || r.kind === 'wall') return (r.u === 1 ? some(r.ans, ' penguin', ' penguins') + (r.add ? ' came. ' : ' swam off. ') : r.u === 0 ? 'It started with ' + r.ans + '. ' : '') + r.full[0] + (r.add ? ' + ' : ' − ') + r.full[1] + ' = ' + r.full[2] + '.';
         return r.kind === 'story' ? 'First ' + r.a + ', then ' + r.b + (r.add ? ' came' : ' left') + ', now ' + r.n + '.' : r.kind === 'floe' || r.kind === 'sign' ? (r.add ? 'Plus means join. ' : 'Minus means take away. ') + q + '.' : (r.add ? r.a + ' and ' + r.b + ' more make ' + r.n + '.' : r.a + ' take away ' + r.b + ' leaves ' + r.n + '.');
+      },
+      // "Watch one first!": what to do, and what the parts are
+      how: function (G) {
+        var r = G.r, f = r.f;
+        if (r.kind === 'act') return r.add ? ['Swipe the slide. One more penguin comes down.', { at: r.b, say: 'Now one fish for each penguin on the ice.' }] : ['Swipe a penguin to the board. Splash!', { at: r.b, say: r.n ? 'Now one fish for each one still on the ice.' : 'Nobody is left. So no fish today!' }];
+        if (r.kind === 'draw') return ['Tap the snow. That draws one penguin.', { at: r.a, say: r.add ? 'More came. Draw them too.' : 'Now cross out who swam away.' }];
+        if (r.kind === 'floe') return [r.add ? 'Plus: some come to join. Push their ice to the big ice.' : 'Minus: some go away. Tap a crack and it breaks!'];
+        if (r.kind === 'sign') return ['Look at the ice. Do they come or go?', { at: 1, say: 'Now hang up how many.' }];
+        if (r.kind === 'story') return ['Find the picture of how it started.', { at: 1, say: 'What happened then? Look at the arrow.' }, { at: 2, say: 'And who is on the ice now?' }];
+        if (r.kind === 'film') return r.u === 1 ? ['The film starts with ' + f[0] + '. It ends with ' + f[2] + '.', { at: 1, say: (r.add ? 'Slide penguins on' : 'Let penguins hop off') + ' until there are ' + f[2] + '.' }] : ['This is the end of the film: ' + f[2] + ' penguins.', { at: 1, say: r.add ? 'Play it backwards: ' + f[1] + ' go off again.' : 'Play it backwards: ' + f[1] + ' come back on.' }];
+        return [r.u === 0 ? 'Nobody saw the start. The cloud goes first.' : 'How did it start? That number goes first.', { at: 1, say: 'Did they come or go? Plus or minus.' }, { at: 2, say: r.u === 1 ? 'Nobody saw how many. The cloud goes here!' : r.u === 2 ? 'Then how many. The cloud is for the end.' : 'Then the two numbers we know.' }];
       },
       lesson: function (G) {
         var r = G.r, f = r.full, up = function (a, n) { var o = [], i; for (i = 1; i <= Math.min(n, 4); i++) o.push(a + i); return o.join(', '); };
@@ -275,7 +287,7 @@
           V.set(s);
         },
         point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved) || X.help)) return null; var a = [0, 1, 3], i; for (i = 0; i < 3; i++) if (d.s[i] !== a[i]) return [F[a[i]].x + 6, F[a[i]].y + 9]; return null; },
-        miss: function () { var a = d.s; C.miss(a[1] !== 1 ? (a[1] === 2 ? (r.add ? 'They swim away? Listen again: more came!' : 'More came? Listen again: they swam away!') : 'What happened in the middle?') : a[0] !== 0 ? 'How did it start? Hang that one first.' : 'How many are there now?'); F.forEach(function (sp) { if (sp.zone) sp.shake(); }); },
+        miss: function () { var a = d.s; C.miss(a[1] !== 1 ? (a[1] === 2 ? (r.add ? 'They swim away? Look again: more came!' : 'More came? Look again: they swam away!') : 'What happened in the middle?') : a[0] !== 0 ? 'How did it start? Hang that one first.' : 'How many are there now?'); F.forEach(function (sp) { if (sp.zone) sp.shake(); }); },
         win: function () { F.forEach(function (sp, i) { if (!sp.zone) sp.hide(); else X.sk.after(200 + [0, 1, 0, 2][i] * 420, function () { sp.pop(); sound('ding'); }); }); C.win('That is the whole story!'); } };
     },
     // ------------------------------------------------ the snow cloud hides a part of the story
@@ -296,7 +308,7 @@
           V.set(s);
         },
         point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved) || X.help) || d.n === r.n) return null; return d.n < r.n ? [77, 118] : [31, 118]; },
-        miss: function () { fx.shake(st, 1); C.miss(end ? 'The story ends with ' + r.f[2] + '. Now I see ' + d.n + '!' : 'Start with ' + d.n + ', ' + r.f[1] + (r.add ? ' come' : ' go') + '. That makes ' + (r.add ? d.n + r.f[1] : Math.max(0, d.n - r.f[1])) + '!'); },
+        miss: function () { fx.shake(st, 1); C.miss(end ? 'The story ends with ' + r.f[2] + '. Now I see ' + d.n + '!' : !r.add && d.n < r.f[1] ? 'Only ' + d.n + ' at first? Then ' + r.f[1] + ' cannot swim off!' : 'Start with ' + d.n + ', ' + r.f[1] + (r.add ? ' come' : ' go') + '. That makes ' + (r.add ? d.n + r.f[1] : d.n - r.f[1]) + ', not ' + r.f[2] + '!'); },
         win: function () { C.win(end ? r.ans + (r.add ? ' slid out of the cloud!' : ' went for a swim!') : 'We went back in time! ' + r.ans + ' at first.'); } };
     },
     // ------------------------------------------------ a number sentence made of ice bricks

@@ -11,13 +11,13 @@ Sidekick.game(Sidekick.shell({
   sky: "grey",
   rounds: [
     { film: ["+", 5, null, 12] },
-    { film: ["−", null, 4, 9] },
+    { film: ["−", null, 4, 9], start: 1 },
     { film: ["−", 14, null, 6] },
-    { film: ["+", null, 3, 11] },
+    { film: ["+", null, 3, 11], start: 1 },
     { alt: [
-      { film: ["−", null, 6, 8] },
-      { film: ["+", null, 5, 12] },
-      { film: ["−", null, 5, 11] },
+      { film: ["−", null, 6, 8], start: 1 },
+      { film: ["+", null, 5, 12], start: 1 },
+      { film: ["−", null, 5, 11], start: 1 },
     ] },
   ],
 }));

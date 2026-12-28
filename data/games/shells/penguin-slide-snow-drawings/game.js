@@ -13,7 +13,7 @@ Sidekick.game(Sidekick.shell({
     { draw: 4, off: 1 },
     { draw: 2, more: 3 },
     { draw: 6, off: 3 },
-    { draw: 4, more: 4, trap: 5 },
+    { draw: 4, more: 4, why: "That is one 4. Draw the other 4 too!" },
     { alt: [
       { draw: 7, off: 2 },
       { draw: 6, off: 4 },

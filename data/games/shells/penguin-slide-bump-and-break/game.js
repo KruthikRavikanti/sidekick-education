@@ -11,12 +11,12 @@ Sidekick.game(Sidekick.shell({
   sky: "sunset",
   rounds: [
     { sum: [3, "+", 2] },
-    { sum: [5, "−", 1] },
+    { sum: [5, "−", 1], minus: 1 },
     { sum: [4, "−", 2], make: true, bricks: [3, 2] },
     { sum: [4, "+", 3] },
     { alt: [
-      { sum: [6, "−", 2] },
-      { sum: [5, "−", 3] },
+      { sum: [6, "−", 2], minus: 1 },
+      { sum: [5, "−", 3], minus: 1 },
       { sum: [3, "+", 3], make: true, bricks: [2, 3, 1] },
     ] },
   ],
