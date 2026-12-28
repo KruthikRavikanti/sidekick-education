@@ -117,10 +117,10 @@
     read: function (o, name) {
       var sw = o.kind === 'swap', r = { swap: sw }, x, y; if (sw) { if (!Array.isArray(o.rule) || !tri(o.bill) || o.bill[0] < 0 || o.bill[1] < 1 || !(o.rule[0] > 0)) bad(name + ' needs `rule` [k, c] and `bill` [a, b, total]'); r.k = o.rule[0]; r.c = o.rule[1]; r.one = o.bill; r.two = null; x = (o.bill[2] - o.bill[1] * r.c) / (o.bill[0] + o.bill[1] * r.k); y = r.k * x + r.c; r.good = { swap: [o.bill[0] + o.bill[1] * r.k, 0, o.bill[2] - o.bill[1] * r.c] }; }
       else { if (!tri(o.one) || !tri(o.two)) bad(name + ' needs `one` and `two` as [a, b, total]'); r.one = o.one; r.two = o.two; var det = o.one[0] * o.two[1] - o.two[0] * o.one[1]; x = (o.one[2] * o.two[1] - o.two[2] * o.one[1]) / det; y = (o.one[0] * o.two[2] - o.two[0] * o.one[2]) / det; r.good = {}; [['add', 1], ['sub', -1]].forEach(function (q) { var e = [0, 1, 2].map(function (i) { return o.one[i] + q[1] * o.two[i]; }); if (!e[0] !== !e[1]) r.good[q[0]] = e; }); if (!r.good.add && !r.good.sub) bad(name + ': neither adding nor taking away gets rid of a color'); }
-      if (!(x > 0) || !(y > 0) || x % 1 || y % 1 || x > 20 || y > 20) bad(name + ': the prices ' + x + ' and ' + y + ' must be whole, 1 to 20'); r.x = x; r.y = y; r.op = sw ? 'swap' : r.good.add ? 'add' : 'sub'; return r;
+      if (!(x > 0) || !(y > 0) || x % 1 || y % 1 || x > 20 || y > 20) bad(name + ': the prices ' + x + ' and ' + y + ' must be whole, 1 to 20'); r.x = x; r.y = y; r.op = sw ? 'swap' : r.good.add ? 'add' : 'sub'; r.story = o.story; return r;
     },
     data: function () { return { op: '', x: 0, y: 0 }; }, action: 'Pay up', say: function (r) { return r.swap ? 'Trade the teal ticket for pink ones. Then make the pink ones fit the bill.' : 'Add the receipts or take one away, so one color is gone.'; },
-    ask: function (r) { return r.swap ? 'Find both prices. First trade in the teal ticket.' : 'Find both prices. First get rid of one color.'; },
+    ask: function (r) { return r.story || (r.swap ? 'Find both prices. First trade in the teal ticket.' : 'Find both prices. First get rid of one color.'); },
     win: function (r) { return 'Pink is $' + r.x + ' and teal is $' + r.y + '. Both receipts are true: ' + (r.swap ? r.y + ' = ' + (r.k > 1 ? r.k + ' × ' : '') + r.x + (r.c ? ' + ' + r.c : '') : (r.two[0] > 1 ? r.two[0] + ' × ' : '') + r.x + (r.two[1] < 0 ? ' − ' : ' + ') + r.y + ' = ' + r.two[2]) + '.'; },
     why: function (r) { var one = r.good[r.op][0] ? 'x' : 'y'; return 'One price is only half the job. Put ' + one + ' back into a receipt to find ' + (one === 'x' ? 'y' : 'x') + '.'; },
     steps: function (r, slip) { var e = r.good[r.op], px = !!e[0]; return [{ tap: r.op }].concat(slip ? (px ? up('xu', r.x) : up('yu', r.y)) : up('xu', r.x).concat(up('yu', r.y))); },
@@ -216,12 +216,22 @@
     split: function (r) { var sh = r.sum - r.ans; return [r.sum + ' is both trips together. ' + r.more + ' is how much longer one is.', 'Take the extra ' + r.more + ' off: ' + (r.sum - r.more) + '. Half of that is ' + sh + '.', 'So the other one is ' + sh + ' + ' + r.more + ' = ' + r.ans + '.']; }
   };
 
+  // "Watch one first!": what the hand does, and what the parts are
+  var HOW = {
+    meet: function (r) { return ['Every road shows a price. Miles go across, dollars go up.', 'Go to the mile where both roads meet.', { at: r.x, say: 'Now lift the pin up to the price.' }]; },
+    draw: function (r) { var t = function (q, n) { return n + ' goes ' + (q[0] > 0 ? 'up $' : 'down $') + Math.abs(q[0]) + ' each mile. Tilt it.'; }, a = Math.abs(r.p[0]), b = Math.abs(r.t[0]); return [t(r.p, 'Pink'), { at: a, say: t(r.t, 'Teal') }, { at: a + b, say: r.none ? 'Same tilt. These two never meet!' : 'Now put the pin where the roads cross.' }]; },
+    swap: function (r) { return ['One teal is worth ' + (r.k > 1 ? r.k + ' pinks' : '1 pink') + (r.c ? ' and $' + r.c : '') + '. Trade it in.', { at: 1, say: 'Only pink is left. Make the pinks fill the bar.' }, { at: 1 + r.x, say: 'Now set teal so its bar fits too.' }]; },
+    cancel: function (r) { return [r.op === 'add' ? 'One receipt has + y, one has − y. Add them.' : 'Both receipts have a teal. Take one from the other.', { at: 1, say: 'One color is left. Make it fill the bar.' }, { at: 1 + r.x, say: 'Now the other price, so every bar fits.' }]; },
+    story: function (r) { return [r.n + ' counts rides. It goes in the top rule.', 'Prices go next to their rides. All the dollars go last.', { at: 4, say: 'Now swap ' + r.names[1] + ' for ' + r.names[0] + ' until the money fits.' }]; },
+    split: function (r) { return [r.sum + ' is both together. ' + r.more + ' is the difference.', { at: 2, say: 'Slide the stop sign until the difference is ' + r.more + '.' }]; }
+  };
+
   S.shell.add('ridewars', function (spec) {
     var of = function (key) { return function (G) { var v = M[G.r.kind][key]; v = typeof v === 'function' ? v(G.r, G) : v; return typeof v === 'string' ? v.replace(/\((\S+), (\S+)\)/g, '($1,\u00a0$2)') : v; }; };
     return K.build('ridewars', spec, {
       picks: ['🧳', '🎸', '🪴', '🛹', '🏀', '🎨'], pickKey: 'bags', pickLabel: 'Bring this along', lines: ['What are you bringing?', 'Load it. Tap 3 times.'], intro: 'Pick your luggage. Load the car.', host: '🚕', hostLabel: 'The city dispatcher', emoji: '🚕', done: 'Truce. Both apps share the road.', last: 'Last ride. No help this time.', askSize: 4, cheerAt: [50, 60],
       read: function (o, name) { var m = M[o.kind], r; if (!m) bad(name + ' needs a `kind`: ' + Object.keys(M).join(', ')); r = m.read(o, name); r.kind = o.kind; return r; },
-      data: of('data'), say: of('say'), ask: of('ask'), action: of('action'), win: of('win'), why: of('why'), lesson: function (G) { return LESSON[G.r.kind](G.r); }, steps: function (G, slip) { return M[G.r.kind].steps(G.r, slip); },
+      data: of('data'), say: of('say'), ask: of('ask'), action: of('action'), win: of('win'), why: of('why'), lesson: function (G) { return LESSON[G.r.kind](G.r); }, how: function (G) { return HOW[G.r.kind](G.r); }, steps: function (G, slip) { return M[G.r.kind].steps(G.r, slip); },
       check: function (r, d) { return M[r.kind].check(r, d); }, trap: function (r, d) { return M[r.kind].trap(r, d); }, ready: function (r, d) { var f = M[r.kind].ready; return f ? f(r, d) : d.moved; },
       scene: function (X) {
         var r = X.r, st = X.stage, d = X.d, B = K.view(X, 0, 110, 100, 14, 2, true), V = K.view(X, 0, 22, 100, 78, 3, true), load = 0, slide = 0, A = M[r.kind].scene(X, r, d, st), cars = X.memo.cars || 0;

@@ -7,6 +7,7 @@
      kind: 'share', a: [8, 7], b: [2, 3]                                  divide: 8 crates in 2 rows, engine 7 back 3. trap: 8 - 2
      kind: 'load', a: [3, 4], b: [2, 3], minus: true, flip: true          add (or take away): match the engine, then close the nose cone on the cargo. trap: 3 + 2
      kind: 'code', front: '2.5', e: 6, trap: 7                            a scanner shows 2.5E6: pull the paper tape 6 places. trap: places pulled by the slip
+   hard: true keeps a round out of the opening example.
    Round keys also: teach, ask, why, win, say, hint or hints, tag.   Game keys: title, emoji, premise, outro, hint or hints, tag, play (false), stamps (six emoji), rounds. */
 (function () {
   'use strict';
@@ -137,7 +138,7 @@
   // 3. which is bigger: a beam in blocks of 10^8 and a beam in blocks of 10^7 cannot be compared until the blocks match
   M.bigger = {
     read: function (o, name) { var a = o.a, b = o.b; if (!pair(a) || !pair(b) || a[1] === b[1] || Math.abs(a[1] - b[1]) > 2) bad(name + ' needs `a` and `b` as [front, engine] with engines 1 or 2 apart'); var A = a[0] * Math.pow(10, a[1] - b[1]) > b[0]; if ((a[0] > b[0]) === A) bad(name + ': the one with the bigger front must be the smaller number, or there is no slip'); return { a: a, b: b, big: A ? 1 : 2, need: a[1] - b[1] }; },
-    data: function () { return { e: 0, pick: 0 }; }, say: function () { return 'Match the engines so all blocks are one size. Then tap the bigger beam.'; }, action: 'Tow it', ask: function () { return 'Match the engines. Then tap the bigger parcel to tow it.'; },
+    data: function () { return { e: 0, pick: 0 }; }, say: function () { return 'Match the engines so all blocks are one size. Then tap the bigger beam.'; }, action: 'Tow it', ask: function () { return 'The tug can pull one parcel. Which is heavier? Match engines, then tap it.'; },
     win: function (r) { var x = r.big === 1 ? r.a : r.b, y = r.big === 1 ? r.b : r.a; return say10(x[0], x[1]) + ' is bigger than ' + say10(y[0], y[1]) + '. The engine counts first.'; }, why: function (r) { return 'A bigger front number is not enough. One 10' + sup(Math.max(r.a[1], r.b[1])) + ' block holds ten or more of the smaller blocks.'; },
     steps: function (r, slip) { return slip ? [{ tap: r.big === 1 ? 'hookB' : 'hookA' }] : walk('eless', 'emore', r.need).concat([{ tap: r.big === 1 ? 'hookA' : 'hookB' }]); },
     check: function (r, d) { return d.pick === r.big && d.e === r.need; }, trap: function (r, d) { return !!d.pick && d.pick !== r.big; }, ready: function (r, d) { return d.pick > 0; },
@@ -172,8 +173,8 @@
       if (div ? a[0] % b[0] || b[0] > 6 || a[0] / b[0] > 9 : a[0] > 6 || b[0] > 9 || a[0] + b[0] > 9) bad(name + ': the fronts do not fit the grid'); var e = div ? a[1] - b[1] : a[1] + b[1], n = div ? a[0] / b[0] : a[0] * b[0];
       var slip = div ? a[0] - b[0] : a[0] + b[0]; if (slip === n || e < -3 || e + (n > 9 ? 1 : 0) > 12 || Math.max(a[1], e) > 12) bad(name + ': the slip gives the same number, or the engine is off the line'); return { a: a, b: b, div: div, n: n, e: e, slip: slip, tidy: n > 9 };
     },
-    data: function (r) { return { w: 1, h: r.div ? r.b[0] : 1, e: 0, t: 0 }; }, say: function (r) { return r.div ? 'Share the crates into rows. Then run the engine back.' : 'Pull the cargo grid open. Then join the engines.'; }, action: 'Launch',
-    ask: function (r) { return r.div ? 'Share ' + r.a[0] + ' crates in ' + r.b[0] + ' rows. Then set the engine.' : 'Build ' + r.a[0] + ' rows of ' + r.b[0] + '. Then join both engines.'; },
+    data: function (r) { return { w: 1, h: r.div ? r.b[0] : 1, e: 0, t: 0 }; }, say: function (r) { return r.div ? 'Share the front crates into rows. Then run the engine back.' : 'Build the front numbers as rows. Then join the engines.'; }, action: 'Launch',
+    ask: function (r) { var a = say10(r.a[0], r.a[1]), b = say10(r.b[0], r.b[1]); if (r.div) return r.e < 0 ? b + ' letters weigh ' + a + ' kg. How heavy is one?' : a + ' letters go on ' + b + ' ships. How many on each?'; return r.a[1] < 0 ? 'One letter weighs ' + a + ' kg. How heavy are ' + b + ' of them?' : a + ' ships carry ' + b + ' letters each. How many letters?'; },
     win: function (r) { var f = r.tidy ? nice(r.n / 10) : r.n; return (r.div ? r.a[0] + ' ÷ ' + r.b[0] : r.a[0] + ' × ' + r.b[0]) + ' = ' + r.n + '. Engines: ' + mn(r.a[1]) + (r.div ? ' − ' : ' + ') + mn(r.b[1]) + ' = ' + mn(r.e) + '. ' + (r.tidy ? 'Tidy: ' : 'So ') + say10(f, r.tidy ? r.e + 1 : r.e) + '.'; },
     why: function (r) { return r.div ? 'Divide the front numbers: ' + r.a[0] + ' ÷ ' + r.b[0] + '. Then take the engines away.' : 'Multiply the front numbers: ' + r.a[0] + ' × ' + r.b[0] + '. It is only the engines that add.'; },
     steps: function (r, slip) { var w = r.div ? (slip ? r.slip : r.n) : slip ? r.slip : r.b[0], h = r.div || slip ? 1 : r.a[0]; return times('wide', w - 1).concat(r.div ? [] : times('tall', h - 1), walk('eless', 'emore', r.e), !slip && r.tidy ? [{ tap: 'tidy' }] : []); },
@@ -195,7 +196,7 @@
           for (j = 0; j < d.h; j++) for (i = 0; i < d.w; i++) { var real = !r.div || i * d.h + j < r.a[0]; s += real ? P.at(dx, 0, 1, P.block(gx + i * C + 0.4, gy + j * C + 0.4, C - 0.8, C - 1.4, r.div ? AMB : (i + j) % 2 ? '#ffc533' : AMB, 0.7)) : D.rect(gx + i * C + 0.5, gy + j * C + 0.5, C - 1, C - 1, 'none', 0.7, 'stroke="' + RED + '" stroke-width=".5" stroke-dasharray="1 .8"'); }
           if (r.div) s += K.txt(gx - 2.6, gy + d.h * C / 2 + 1.2, r.b[0], 4.4, CY, 'end') + D.path('M' + (gx - 1.4) + ' ' + gy + 'v' + d.h * C, 'none', 'stroke="' + CY + '" stroke-width=".7"') + K.txt(gx + 4.5 * C, gy + 6 * C + 5.4, Math.max(0, r.a[0] - d.w * d.h) + ' crates left to share', 3.4, '#cfd9f7');
           s += P.at(dx, 0, 1, card(80.5, 51, 32, 14) + (off ? '<g class="k-shake">' : '<g>') + sci(80.5, 53, f, mn(e), String(f).length > 2 ? 5 : 5.8, INKY) + '</g>') + (d.w * d.h > 9 && !r.div && d.t === 0 ? K.txt(80.5, 42, 'two digits in front', 3.3, '#ffd98a') : '');
-          if (!r.div) s += K.txt(gx + 4.5 * C, gy + 6 * C + 7.6, 'cargo: ' + d.h + (d.h === 1 ? ' row' : ' rows') + ' of ' + d.w, 3.4, '#ffd98a'); s += K.txt(3, 83.6, 'engines', 3.5, '#ffb27a', 'start');
+          if (!r.div) s += K.txt(gx + 4.5 * C, gy + 6 * C + 7.6, 'cargo: ' + d.h + (d.h === 1 ? ' row' : ' rows') + ' of ' + d.w, 3.4, '#ffd98a'); s += K.txt(97, 81, 'engines', 3.5, '#ffb27a', 'end');
           // the engine line: walk the first power, then the second
           s += D.line(rx(RAIL.lo), 87, rx(RAIL.hi), 87, T.soft, 0.5); for (i = RAIL.lo; i <= RAIL.hi; i++) s += D.line(rx(i), 86, rx(i), 88, T.soft, 0.45) + (i % 3 ? '' : K.txt(rx(i), 97, mn(i), 3.4, '#cfd9f7'));
           if (show) { var to = r.div ? r.a[1] - r.b[1] : r.a[1] + r.b[1]; s += (r.a[1] ? D.arrow(rx(0), 82.6, rx(r.a[1]), 82.6, '#ffd98a', 1) + K.txt((rx(0) + rx(r.a[1])) / 2, 81, mn(r.a[1]), 3.6, '#ffd98a') : '') + (r.b[1] ? D.arrow(rx(r.a[1]), r.div || r.b[1] < 0 ? 79 : 82.6, rx(to), r.div || r.b[1] < 0 ? 79 : 82.6, CY, 1) + K.txt((rx(r.a[1]) + rx(to)) / 2, r.div || r.b[1] < 0 ? 77.4 : 81, (r.div ? '− ' : r.b[1] > 0 ? '+ ' : '') + mn(r.b[1]), 3.6, CY) : ''); }
@@ -216,7 +217,7 @@
       var a = o.a, b = o.b; if (!pair(a) || !pair(b) || a[1] <= b[1] || a[1] - b[1] > 1) bad(name + ' needs `a` and `b` as [front, engine], with the engine of `a` one bigger'); var bb = b[0] / 10, ans = nice(o.minus ? a[0] - bb : a[0] + bb), slip = nice(o.minus ? Math.abs(a[0] - b[0]) : a[0] + b[0]);
       if (nice(ans * 10) % 1 || ans < 1 || ans >= 10 || slip > 10 || slip === ans) bad(name + ': the total ' + ans + ' must be 1 to 9.9 in tenths, and the slip ' + slip + ' at most 10'); return { a: a, b: b, minus: !!o.minus, flip: !!o.flip, ans: ans, slip: slip, need: a[1] - b[1] };
     },
-    data: function () { return { s: 0, n: 0 }; }, say: function () { return 'Match the engines first. Then slide the nose cone onto the cargo.'; }, action: 'Seal it', ask: function (r) { return r.minus ? 'Match the engines. Then close the nose on what is left.' : 'Match the engines. Then close the nose on the cargo.'; },
+    data: function () { return { s: 0, n: 0 }; }, say: function () { return 'Match the engines first. Then slide the nose cone onto the cargo.'; }, action: 'Seal it', ask: function (r) { var a = say10(r.a[0], r.a[1]), b = say10(r.b[0], r.b[1]); return r.minus ? 'A load of ' + a + ' kg drops ' + b + ' kg on the way. What is left?' : 'Load ' + (r.flip ? b : a) + ' kg and ' + (r.flip ? a : b) + ' kg on one rocket. How heavy?'; },
     win: function (r) { return say10(r.b[0], r.b[1]) + ' is ' + say10(nice(r.b[0] / 10), r.a[1]) + '. ' + r.a[0] + (r.minus ? ' − ' : ' + ') + nice(r.b[0] / 10) + ' = ' + r.ans + ', so ' + say10(r.ans, r.a[1]) + '.'; },
     why: function (r) { return 'Those blocks are not the same size. Ten 10' + sup(r.b[1]) + ' blocks make one 10' + sup(r.a[1]) + ' block. Match the engines first.'; },
     steps: function (r, slip) { var v = slip ? r.slip : r.ans, w = Math.floor(v + 1e-9), t = Math.round((v - w) * 10); return (slip ? [] : times('emore', r.need)).concat(times('big', w), times('small', t)); },
@@ -224,7 +225,7 @@
     scene: function (X, r, d, st, V) {
       var U = 7.2, x0 = 12, y = 50, late = false, set = function (dv) { return function () { var v = nice(d.n + dv); if (v < 0 || v > 10) { sound('no'); return; } d.n = v; d.moved = true; late = false; sound(Math.abs(dv) === 1 ? 'pop' : 'tick'); }; }, eng = function (dv) { return function () { if (d.s + dv < -1 || d.s + dv > 2) { sound('no'); return; } d.s += dv; d.moved = true; sound(d.s === r.need ? 'ding' : 'tick'); if (d.s === r.need) fx.boom(st, 'spark', r.flip ? 26 : 74, 35, { n: 16, colors: [T.good, '#ffffff'] }); }; };
       var at = keys4(X, [['eless', 'eng −', 'Take one engine off the small parcel', eng(-1)], ['emore', 'eng +', 'Put one engine on the small parcel', eng(1), true], ['bigLess', '− 1', 'Nose one block back', set(-1)], ['smallLess', '− 0.1', 'Nose one tenth back', set(-0.1)], ['small', '+ 0.1', 'Nose one tenth on', set(0.1)], ['big', '+ 1', 'Nose one block on', set(1)]]);
-      var live = function () { return X.started() && !X.won(); }, slide = function (v) { d.n = v; d.moved = true; late = false; sound('tick'); X.say(X.askFor()); X.draw(); st.changed(); }, base = function () { return Math.min(9, Math.floor(d.n + 1e-9)); };
+      var live = function () { return X.started() && !X.won(); }, slide = function (v) { d.n = v; d.moved = true; late = false; sound('tick'); X.say(X.askFor()); X.draw(); st.changed(); }, base = function () { var k = Math.min(9, Math.floor(d.n + 1e-9)), stop = r.minus ? r.a[0] - r.b[0] / 10 : r.a[0] + r.b[0] / 10; return k > 0 && Math.abs(d.n - k) < 1e-9 && stop <= k + 1e-9 ? k - 1 : k; };
       K.touch(st, { x: 3, y: 46, w: 94, h: 28, z: 8, dir: 'h', on: live, at: function () { return [x0 + d.n * U + 5.4, y + 6]; }, value: function () { return d.n; }, want: function (px) { return nice(Math.max(0, Math.min(10, Math.round((px - x0 - 3) / U * 10) / 10))); }, set: slide });
       K.touch(st, { x: 3, y: 78, w: 94, h: 20, z: 8, on: function () { return live() && d.s === r.need; }, start: function () { late = base(); }, value: function () { return d.n; }, want: function (px) { var k = typeof late === 'number' ? late : base(); return nice(Math.max(0, Math.min(10, k + Math.max(0, Math.min(10, Math.round((px - 9) / 8.2))) / 10))); }, set: function (v) { var k = late; slide(v); late = k; } });
       return {
@@ -256,7 +257,7 @@
   // 6. a scanner with a tiny screen: E6 means the point moves 6 places
   M.code = {
     read: function (o, name) { var f = String(o.front || ''); if (!/^[1-9](\.\d{1,2})?$/.test(f) || !(o.e % 1 === 0) || !o.e || o.e > 6 || o.e < -5) bad(name + ' needs `front` as text such as "2.5", and `e` from -5 to 6'); if (!(o.trap % 1 === 0) || o.trap === o.e || o.trap > 7 || o.trap < -6) bad(name + ' needs a `trap`: places moved by the slip, -6 to 7'); return { front: f, e: o.e, trap: o.trap, g: f.replace('.', ''), of: o.of || '' }; },
-    data: function () { return { h: 0 }; }, say: function () { return 'The E tells how many places the point moves. Pull the tape.'; }, action: 'Print it', ask: function (r) { return 'The scanner shows ' + r.front + 'E' + mn(r.e) + '. Pull the tape to write the number.'; },
+    data: function () { return { h: 0 }; }, say: function () { return 'The E tells how many places the point moves. Pull the tape.'; }, action: 'Print it', ask: function (r) { return 'The scanner says ' + r.front + 'E' + mn(r.e) + (r.of ? ' ' + r.of : '') + '. Write the whole number.'; },
     win: function (r) { return r.front + 'E' + mn(r.e) + ' means ' + say10(r.front, r.e) + ' = ' + plain(r.front, r.e) + '.'; },
     why: function (r) { return 'E' + mn(r.e) + ' means × 10' + sup(r.e) + '. The point moves ' + Math.abs(r.e) + ' places ' + (r.e > 0 ? 'and the number gets big.' : 'the other way, and the number gets tiny.'); },
     steps: function (r, slip) { return walk('tiny', 'huge', slip ? r.trap : r.e); }, check: function (r, d) { return d.h === r.e; }, trap: function (r, d) { return d.h === r.trap; },
@@ -297,16 +298,30 @@
     code: function (r) { var n = Math.abs(r.e); return ['E' + mn(r.e) + ' is short for ' + (r.e > 0 ? 'times 10' : 'divided by 10') + ', done ' + n + ' times.', 'Each ' + (r.e > 0 ? '× 10 moves the point one place right.' : '÷ 10 moves the point one place left.'), n + ' places. ' + r.front + ' turns into ' + plain(r.front, r.e) + '.']; }
   };
 
+  // "Watch one first!": what the hand does, and what the parts are
+  var HOW = {
+    write: function (r) { return ['The glowing point sits ' + (r.ans > 0 ? 'at the end of' : 'inside') + ' the number.', 'Hop it ' + (r.ans > 0 ? 'left' : 'right') + ' until just one digit from 1 to 9 is in front.', 'Every hop lights one engine.']; },
+    times: function (r) { return ['The ring is the big one. The tiny dot is the small one.', 'Tap × 10 to make it ten times as wide.', { at: r.k, say: 'Almost! The front number does the rest.' }]; },
+    bigger: function (r) { return ['The blocks look alike, but the engines are different.', { at: Math.abs(r.need), say: 'Now all blocks are one size. Tap the longer beam.' }]; },
+    join: function (r) { return ['The front numbers are rows of crates: ' + r.a[0] + ' rows of ' + r.b[0] + '.', { at: r.a[0] + r.b[0] - 2, say: 'Now the engine line: walk ' + mn(r.a[1]) + ', and then ' + mn(r.b[1]) + ' more.' }]; },
+    share: function (r) { return ['Share ' + r.a[0] + ' crates into ' + r.b[0] + ' rows.', { at: r.n - 1, say: 'Now the engine line: walk ' + mn(r.a[1]) + ', and then ' + mn(r.b[1]) + ' back.' }]; },
+    load: function () { return ['Blue blocks are ten times smaller. Turn their engine up to match.', { at: 1, say: 'Now slide the nose cone to where the cargo ends.' }]; },
+    code: function (r) { return ['E' + mn(r.e) + ' says: move the point ' + Math.abs(r.e) + ' places.', 'Each pull on the tape moves it one place.']; }
+  };
+
   S.shell.add('starmail', function (spec) {
     var of = function (key) { return function (G) { var v = M[G.r.kind][key]; return typeof v === 'function' ? v(G.r, G) : v; }; };
     return K.build('starmail', spec, {
       picks: ['🪐', '🌍', '🌕', '⭐', '☄️', '🛰️'], pickKey: 'stamps', pickLabel: 'Put this stamp on the mail', lines: ['Pick a stamp for the mail.', 'Tap 3 times. Every engine is × 10.'], intro: 'Pick a stamp. Light the engines.', host: '🚀', hostLabel: 'The postmaster', emoji: '🚀', done: 'All mail delivered.', last: 'Last parcel. No help this time.', askSize: 4, cheerAt: [50, 30],
       read: function (o, name) { var m = M[o.kind], r; if (!m) bad(name + ' needs a `kind`: ' + Object.keys(M).join(', ')); r = m.read(o, name); r.kind = o.kind; return r; },
-      data: of('data'), say: of('say'), ask: of('ask'), action: of('action'), win: of('win'), why: of('why'), lesson: function (G) { return LESSON[G.r.kind](G.r); }, steps: function (G, slip) { return M[G.r.kind].steps(G.r, slip); },
+      data: of('data'), say: of('say'), ask: of('ask'), action: of('action'), win: of('win'), why: of('why'), lesson: function (G) { return LESSON[G.r.kind](G.r); }, how: function (G) { return HOW[G.r.kind](G.r); }, steps: function (G, slip) { return M[G.r.kind].steps(G.r, slip); },
       check: function (r, d) { return M[r.kind].check(r, d); }, trap: function (r, d) { return M[r.kind].trap(r, d); }, ready: function (r, d) { var f = M[r.kind].ready; return f ? f(r, d) : d.moved; },
       scene: function (X) {
         var r = X.r, st = X.stage, d = X.d, B = K.view(X, 0, 100, 100, 24, 2, true), V = K.view(X, 0, 24, 100, 76, 3, true), heat = 0, fly = 0, A;
         X.play({ html: '<div style="width:100%;height:100%"></div>', w: 84, h: 44, x: 50, y: 56, label: 'The mail rocket', hand: [58, 66], onTap: function (n) { heat = n; fx.boom(st, 'ember', 18, 56, { n: 14 + n * 10 }); fx.note(st, 50, 38, commas(String(Math.pow(10, n))), '#ffe08a'); } });
+        // powers in the ask card: real raised digits, big enough to read on a phone
+        var set0 = X.ask.set, back = {}, raise = function () { var el = X.ask.el; if (el) el.innerHTML = el.innerHTML.replace(/[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, function (t) { return '<sup style="font-size:.74em;line-height:0;vertical-align:.5em">' + t.split('').map(function (c) { return back[c]; }).join('') + '</sup>'; }); };
+        Object.keys(SUP).forEach(function (k) { back[SUP[k]] = mn(k); }); X.ask.set = function (t) { var out = set0.call(X.ask, t); raise(); return out; }; raise();
         // the toy in round 1: every tap is one more × 10
         var warm = function (n, step, pic) {
           if (step === 0 && r.kind === 'times') n = 3; var big = commas(String(Math.pow(10, n))), low = step === 1 ? K.txt(50, 87, big, 9, '#ffffff') + K.txt(50, 94, n ? '10 × '.repeat(n).slice(0, -3) : r.kind === 'code' ? 'E0' : 'no engine yet', 4, '#cfd9f7') : '';

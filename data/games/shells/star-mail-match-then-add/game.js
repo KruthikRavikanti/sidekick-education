@@ -12,7 +12,7 @@ Sidekick.game(Sidekick.shell({
     { kind: "load", a: [3, 4], b: [2, 3] },
     { kind: "load", a: [5, 6], b: [4, 5], minus: true },
     { kind: "load", a: [6, 5], b: [3, 4], flip: true },
-    { kind: "load", a: [2.5, 8], b: [5, 7] },
+    { kind: "load", a: [2.5, 8], b: [5, 7], hard: true },
     { alt: [{ kind: "load", a: [4, 7], b: [3, 6] }, { kind: "load", a: [7, 5], b: [2, 4], minus: true }, { kind: "load", a: [1, -3], b: [6, -4], flip: true }] }
   ],
 }));

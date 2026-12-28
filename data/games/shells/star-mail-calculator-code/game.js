@@ -9,10 +9,10 @@ Sidekick.game(Sidekick.shell({
   hint: "The number after E is how many places the point moves. A minus makes the number tiny.",
   tag: "misreads_e_notation",
   rounds: [
-    { kind: "code", front: "3", e: 4, trap: 3 },
-    { kind: "code", front: "2.5", e: 6, trap: 7 },
-    { kind: "code", front: "4", e: -3, trap: 3 },
-    { kind: "code", front: "3.08", e: 5, trap: 7 },
-    { alt: [{ kind: "code", front: "7.2", e: -4, trap: 4 }, { kind: "code", front: "6.4", e: 5, trap: 6 }, { kind: "code", front: "1.5", e: -2, trap: 2 }] }
+    { kind: "code", front: "3", e: 4, of: "letters today", trap: 3 },
+    { kind: "code", front: "2.5", e: 6, of: "letters this year", trap: 7 },
+    { kind: "code", front: "4", e: -3, of: "kg for one letter", trap: 3 },
+    { kind: "code", front: "3.08", e: 5, of: "km flown", trap: 7 },
+    { alt: [{ kind: "code", front: "7.2", e: -4, of: "kg for one stamp", trap: 4 }, { kind: "code", front: "6.4", e: 5, of: "stamps sold", trap: 6 }, { kind: "code", front: "1.5", e: -2, of: "kg for one card", trap: 2 }] }
   ],
 }));

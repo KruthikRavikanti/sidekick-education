@@ -11,8 +11,8 @@ Sidekick.game(Sidekick.shell({
   rounds: [
     { kind: "join", a: [3, 4], b: [2, 5] },
     { kind: "share", a: [8, 7], b: [2, 3] },
-    { kind: "join", a: [2, -2], b: [4, 7] },
-    { kind: "join", a: [5, 3], b: [4, 4] },
+    { kind: "join", a: [2, -2], b: [4, 7], hard: true },
+    { kind: "join", a: [5, 3], b: [4, 4], hard: true },
     { alt: [{ kind: "share", a: [9, 8], b: [3, 2] }, { kind: "join", a: [4, 6], b: [2, 3] }, { kind: "share", a: [6, 2], b: [3, 4] }] }
   ],
 }));

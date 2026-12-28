@@ -235,12 +235,21 @@
     hut: function (r) { var n = Math.abs(r.m), w = r.m > 0 ? 'up ' : 'down '; if (r.give === 'gates') { var a = r.at[0], b = r.at[1]; return ['From gate to gate: ' + (b - a) + ' over, ' + nice(n * (b - a)) + (r.m > 0 ? ' up' : ' down') + '. So ' + w + n + ' for every 1.', 'Now walk back from (' + a + ', ' + nice(r.m * a + r.b) + ') to where x is 0.', 'It starts at ' + neg(r.b) + '. The hut goes there.']; } return ['The number that stands alone is the start: ' + neg(r.b) + '. The hut goes there.', 'The number with x is the change for every 1 over: ' + w + n + '.', 'Start at ' + neg(r.b) + ', then ' + w + n + ', ' + w + n + ', ' + w + n + '.']; }
   };
 
+  // "Watch one first!": what the hand does, and what the parts are
+  var HOW = {
+    rate: function (r) { var n = r.given ? 0 : Math.abs(r.to[0] - 7) + Math.abs(r.to[1] - 1), p = { at: n, say: 'The blue pole stands at 1. Raise it until it meets the rope.' }; return r.given ? [p.say] : ['The flag goes ' + r.to[0] + ' over and ' + r.to[1] + ' up, like the story.', p]; },
+    race: function (r) { return ['Each hill has a card. How much is it for just 1?', { at: r.a.u * 2, say: 'Now the second hill, on the same scale.' }, { at: (r.a.u + r.b.u) * 2, say: r.low ? 'The flatter hill costs less. Tap its card.' : 'The steeper hill is faster. Tap its card.' }]; },
+    fog: function () { return ['Look at the step between the two blue gates.', 'Slide the orange gate until its step is just as steep.']; },
+    groom: function () { return ['The yellow wheel multiplies. The blue wheel adds.', 'Turn the yellow one until the track runs through the gates.']; },
+    hut: function (r) { var t = 'Tilt the run: ' + (r.m > 0 ? 'up ' : 'down ') + Math.abs(r.m) + ' for every 1 over.', h = 'The hut is the start. Slide it to ' + neg(r.b) + '.'; return r.give === 'gates' ? [t, { at: Math.abs(r.m) * 2, say: h }] : [h, { at: Math.abs(r.b), say: t }]; }
+  };
+
   S.shell.add('downhill', function (spec) {
     var of = function (key) { return function (G) { var v = M[G.r.kind][key]; v = typeof v === 'function' ? v(G.r, G) : v; return typeof v === 'string' ? v.replace(/\((\S+), (\S+)\)/g, '($1,\u00a0$2)') : v; }; };
     return K.build('downhill', spec, {
       picks: ['❤️', '🧡', '💛', '💚', '💙', '💜'], pickKey: 'jackets', pickLabel: 'Pick this jacket', lines: ['Pick a race jacket.', 'Tap 3 times to push off.'], intro: 'Pick a race jacket. Push off.', host: '🎿', hostLabel: 'The race coach', emoji: '🎿', done: 'The mountain is yours.', last: 'Last run. No help this time.', askSize: 4, cheerAt: [50, 48],
       read: function (o, name) { var m = M[o.kind], r; if (!m) bad(name + ' needs a `kind`: ' + Object.keys(M).join(', ')); r = m.read(o, name); r.kind = o.kind; return r; },
-      data: of('data'), say: of('say'), ask: of('ask'), action: of('action'), win: of('win'), why: of('why'), lesson: function (G) { return LESSON[G.r.kind](G.r); }, steps: function (G, slip) { return M[G.r.kind].steps(G.r, slip); },
+      data: of('data'), say: of('say'), ask: of('ask'), action: of('action'), win: of('win'), why: of('why'), lesson: function (G) { return LESSON[G.r.kind](G.r); }, how: function (G) { return HOW[G.r.kind](G.r); }, steps: function (G, slip) { return M[G.r.kind].steps(G.r, slip); },
       check: function (r, d) { return M[r.kind].check(r, d); }, trap: function (r, d) { return M[r.kind].trap(r, d); }, ready: function (r, d) { var f = M[r.kind].ready; return f ? f(r, d) : d.moved; },
       scene: function (X) {
         var r = X.r, st = X.stage, d = X.d, col = function () { return JACKETS[X.memo.kind] || RED; }, B = K.view(X, 0, 98, 100, 26, 2, true), V = K.view(X, 0, 20, 100, 80, 3, true), pushes = 0, rider = '', A = M[r.kind].scene(X, r, d, st, col), n = X.memo.gary || 0;

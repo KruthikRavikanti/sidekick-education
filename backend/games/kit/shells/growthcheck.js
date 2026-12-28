@@ -213,12 +213,21 @@
     }
   };
 
+  // "Watch one first!": what the hand does, and what the parts are
+  var HOWTO = {
+    test: function (r) { var n = 3 + [2, 3, 4].reduce(function (s, i) { return s + Math.abs(r.h[i] - r.h[1]); }, 0); return ['Frame 2: put 2 in for x. The rule gives ' + r.h[2] + '. Pull it up.', { at: 1 + Math.abs(r.h[2] - r.h[1]), say: 'Now the same for frames 3 and 4.' }, { at: n, say: r.flat ? 'Every step is the same. A steel bar will lie flat.' : 'The steps change. That takes a rope.' }]; },
+    level: function (r) { return ['From frame 1 to frame 2 it grew by ' + (r.two[1] - r.two[0]) + '.', 'Let frame 3 grow by just as much.']; },
+    bend: function () { return ['Pull each frame up or down.', 'The green numbers are the steps. Do not make them all equal.']; },
+    write: function (r) { var n = r.b / r.by[0]; return ['Frame 0 is the start of the story: ' + r.b + '.', { at: n, say: 'Frame 1 is one ' + r.every + ' later: ' + sg(r.m) + '. The others follow.' }]; },
+    caption: function (r) { return ['The number alone, ' + r.b + ', is the start. What does it mean?', { at: 2, say: 'The number with x comes back every ' + r.every + '.' }]; }
+  };
+
   S.shell.add('growthcheck', function (spec) {
     var of = function (key) { return function (G) { var v = M[G.r.kind][key]; v = typeof v === 'function' ? v(G.r, G) : v; return typeof v === 'string' ? v.replace(/\((\S+), (\S+)\)/g, '($1,\u00a0$2)') : v; }; };
     return K.build('growthcheck', spec, {
       picks: ['🌻', '🌵', '🍄', '🧁', '🐌', '🧊'], pickKey: 'stars', pickLabel: 'Film this one', lines: ['Pick a star for the first shot.', 'Tap 3 times. A week for each tap.'], intro: 'Pick a star. Let it grow.', host: '🎬', hostLabel: 'The director', emoji: '🎬', done: 'That is a wrap.', last: 'Last film. No help this time.', askSize: 4, cheerAt: [50, 48],
       read: function (o, name) { var m = M[o.kind], r; if (!m) bad(name + ' needs a `kind`: ' + Object.keys(M).join(', ')); r = m.read(o, name); r.kind = o.kind; return r; },
-      data: of('data'), say: of('say'), ask: of('ask'), action: of('action'), win: of('win'), why: of('why'), lesson: function (G) { return M[G.r.kind].lesson(G.r); }, steps: function (G, slip) { return M[G.r.kind].steps(G.r, slip); },
+      data: of('data'), say: of('say'), ask: of('ask'), action: of('action'), win: of('win'), why: of('why'), lesson: function (G) { return M[G.r.kind].lesson(G.r); }, how: function (G) { return HOWTO[G.r.kind](G.r); }, steps: function (G, slip) { return M[G.r.kind].steps(G.r, slip); },
       check: function (r, d) { return M[r.kind].check(r, d); }, trap: function (r, d) { return M[r.kind].trap(r, d); }, ready: function (r, d) { var f = M[r.kind].ready; return f ? f(r, d) : d.moved; },
       scene: function (X) {
         var r = X.r, st = X.stage, d = X.d, B = K.view(X, 0, 106, 100, 18, 2, true), V = K.view(X, 0, 20, 100, 84, 3, true), size = 0, A = M[r.kind].scene(X, r, d, st), n = X.memo.kevin || 0;
