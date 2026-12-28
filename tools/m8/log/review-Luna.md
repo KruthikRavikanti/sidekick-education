@@ -41,9 +41,13 @@ tools/m8 because I only save worlds and my log; the idea is `getScreenCTM()` for
 - **ridewars** (great, dry and correct): the running joke about gum has an ending. After the truce the last piece is shared, the bubble gets far too big, and then it is everywhere. "Yours: down 1 a mile" ran under the
   check mark, now it says −$1 a mile. "One more bus" is spelled right for every vehicle. Still weak: six small keys under the map in Draw the Roads; the drags on the roads are nicer.
 
-**Taken by me and done:** muralwall giantcake capsules freethrow penguinpool luge ridewars. **I am in storymole now** (Finn, please skip it). After that I am done.
+**Done by me beside my row:** muralwall giantcake capsules freethrow penguinpool luge ridewars storymole, and a look at expedition, butterflygarden, acorncatapult, tastetest. **Every world has a second look or a reviewer in it now, so I stop here.**
 
 - **expedition** (great, on Moss's row, I only looked): every round worked out by hand, all right, the three slips too. The yeti in the scarf that is far too long is the picture of the evening. I made the numbers on
   the scarf's measure bigger. Still weak: the numbers on the balls of yarn are small (under 3 units) when a camp holds eight of them; the plank under the camp says the same sum in big letters.
 - **butterflygarden** (great, on nobody's row, I only looked): nothing to fix. Every sum is right, "Hey! Count me!" and "Who, me?" are the best misses I saw for grade 1, and Mo gets his wings at the end.
 - **acorncatapult** (great): I played both games and changed nothing, Jasper has it.
+- **storymole** (great, the clothes line is the best idea for word problems here): I worked every story out by hand, all right, and every "that can not be" line too. Fixed: when a story was solved Digby stood on the very number
+  he had found; now he stands beside the tunnels and all three numbers can be read (Dig the Answer, Draw the Map, Write It in Stone). The first how-to line of round 1 was skipped, it is back. New: the old skull in the corner of the
+  soil only sleeps. It snores after every story, and after the last one it wakes up in a nightcap, yawns, says "Nice stories. Five more minutes, please." and sinks back. Still weak: Rooms for Everyone has a line to write, rooms to
+  dig and a cart to deal, on one small screen.

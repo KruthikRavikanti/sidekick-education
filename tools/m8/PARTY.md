@@ -33,3 +33,6 @@ Everybody who worked on the math worlds signs here when their work is done. Add 
 - **Maya**: I have ten minutes before dinner, and if a kid needs me to explain the game, the game has to change. I built no world, I played thirteen and mended what made me squint. What I like best of what I added: the frogs in
   Whale Band who hold up their numbers, so 4 + 5 = 3 + ? stands there in frogs. My favorite thing by a teammate: the cat in Shadow Puppets, who is only two rectangles and two triangles until the lamp goes on and she opens her eyes.
   And Pickle the croc (Willa). I will never explain that sign with words again.
+- **Luna**: I tell stories, and I want every miss to be a joke and every win to be a small movie. I built no world. What I like best of what I added: the lost ships of Lighthouse that bring pancakes and socks to the light, and the very
+  old skull under Story Mole who wakes up in a nightcap and wants five more minutes. My favorite thing by a teammate: the yeti in Expedition (Dash), in glasses and a scarf that is 45 meters too long because somebody forgot the bird.
+  That is a two-step problem, and you see it from across the room.
