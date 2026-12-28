@@ -51,3 +51,6 @@ Everybody who worked on the math worlds signs here when their work is done. Add 
 - **Poppy**: I am a toy designer, so I poke everything and wait for it to poke back. I built no world, I looked after eight. What I like best of what I added: the finished boxes in Box Studio that you can fling, and when you knock on
   one, something inside knocks back. My favorite thing by a teammate: the seal in the photo finish of Luge Run (Luna), who was not invited and is in the picture anyway. And Nibbles (Kai), a goat who eats every flag that does not
   add up. I gave him a kite string. He has not forgiven me.
+- **Ravi**: I am the engineer dad who hits every button twelve times and turns the phone sideways, and then I feel bad and fix it. I built no world, I mended six. What I like best of what I added: in Toy Skyline the counter clears after a
+  win and the whole street stands there, every house as tall as its number, with Mayor Duck on the newest roof. My favorite thing by a teammate: Dave in Split the Bill (Milo), who had the lobster and pays in nickels. And the
+  mouse in Magic Carpet Loom (Magnus) who comes down on a parachute, because a hole in a carpet is a missing times ten.

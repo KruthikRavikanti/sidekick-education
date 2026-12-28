@@ -23,4 +23,9 @@ I break things for a living: every world here was also mashed with fast taps, mi
   Still weak: in Place the Point the digits come for free, the child only decides where the point goes (Milo wrote that too).
 - **hypeindex** (Moss), **beatlab** (Ezra), **storymole** (Luna): done by others before I got there, I changed nothing in them.
 
-**Where I am:** every new world has a second look now, honeyhive is Iris's. So I do what nobody has done: my breaking test on every game of every new world.
+**The breaking test** (one game a world: every key 12 times in one tick, a mixed order with double checks, 14 drags over the edge with a check in the middle, on 300 x 480, 844 x 390 and 360 x 640). I changed nothing here.
+- It ran out of time at 4:46 PM. **Only 27 worlds outside my row got it**, the rest of the 141 did not: acorncatapult agentcards airlock ballpark beanstalk beatlab beetlemuseum boandflo boxspy boxstudio butterflygarden butterflytwins capeshop capsules choreo clawmachine clayfilm clipstudio clockwork clubfair coastergraph coinwash coldfront constellation crocgate crystalcave cuckoo, and campsticks. None crashed, none lost its layout.
+- For the testers: **crank-organ-fill-the-bar**, last round, can be won by mashing all keys with checks in between (all three screens). The same is true for the last round of **duck-pond-hats-cookie-count** in my row.
+  Not mended: both would need a thought, not a patch at the last minute.
+- My six worlds passed check.py --quick on the final shared code (25 games). The breaking test ran on all 25 before my edits and on 15 of them after.
+- Not tried by me: a real phone, a real child, a screen reader.
