@@ -79,6 +79,7 @@
   var MODES = {
     // ---------------------------------------------------------------- pop whole boxes, count by tens
     count: {
+      lesson: function (G) { var r = G.r; var n = (r.to - r.start) / 10, l = [], v; for (v = r.start + 10; v <= r.to; v += 10) l.push(v); return [(r.start ? 'We have ' + r.start + ' already. ' : '') + 'One box is ten, so we count by tens.', { at: 1, say: 'Each new box is ten more: ' + l.slice(0, 4).join(', ') + (l.length > 4 ? '...' : '.') }, { at: n, say: 'Stop at ' + r.to + '. No loose pieces!' }]; },
       read: function (o, nm) { var s = o.start || 0, t = pair(o, nm); if (!int(o.to, 20, 100) || o.to % 10 || !int(s, 0, 90) || s % 10 || s >= o.to || t[0] * 10 < s) fail(nm + ' needs `to` (20 to 100 by tens), `start` less than it, and `trap` [boxes, pieces]'); return { to: o.to, start: s, trap: t }; },
       data: function (G) { return { t: G.r.start / 10, o: 0 }; },
       say: function () { return 'Pull the lever. Every pull fills one box of ten!'; },
@@ -105,6 +106,7 @@
     },
     // ---------------------------------------------------------------- hang the lost number tags
     tags: {
+      lesson: function (G) { var r = G.r; var h = r.holes[0], a = r.ans[0]; return ['Each box holds ten, so each tag is ten more.', { at: 1, say: h ? 'After ' + r.full[h - 1] + ' comes ' + a + ', not ' + (r.full[h - 1] + 1) + '.' : 'The first box is ' + a + '.' }, { at: r.ans.length, say: 'Now read them all: ' + r.full.slice(0, 5).join(', ') + '...' }]; },
       read: function (o, nm) { var l = o.line, gaps; if (!Array.isArray(l) || l.length < 4 || l.length > 10 || !Array.isArray(o.tags)) fail(nm + ' needs `line` (4 to 10 numbers, 0 for a lost one) and `tags`'); var f = l.findIndex(function (v) { return v > 0; }), full = l.map(function (v, i) { return l[f] + (i - f) * 10; }); gaps = l.map(function (v, i) { return v ? -1 : i; }).filter(function (i) { return i >= 0; }); var ans = gaps.map(function (i) { return full[i]; }); if (!gaps.length || gaps.length > 3 || o.tags.length > 5 || !ans.concat(o.trap || [0]).every(function (v) { return o.tags.indexOf(v) >= 0; }) || (o.trap || []).length !== gaps.length || l.some(function (v, i) { return v && v !== full[i]; })) fail(nm + ': the line must go by tens, and `tags` must hold every lost number and the `trap` ones'); return { full: full, holes: gaps, ans: ans, tags: o.tags, trap: o.trap }; },
       data: function () { return { on: [] }; },
       say: function () { return 'The tags blew off! Drag each number back to its box.'; },
@@ -136,6 +138,7 @@
     },
     // ---------------------------------------------------------------- how many boxes will hold it?
     pour: {
+      lesson: function (G) { var r = G.r; var t = r.n / 10; return ['A box holds ten. A cup holds just one.', { at: 1, say: 'The ' + t + ' in ' + r.n + ' means ' + t + ' tens. So ' + t + ' boxes!' }, { at: t, say: t + ' tens, and the 0 means no ones left over.' }]; },
       read: function (o, nm) { var t = pair(o, nm); if (!int(o.n, 10, 90) || o.n % 10 || t.length !== 2 || t[0] > 9 || t[1] > 9 || t[0] * 10 + t[1] === o.n) fail(nm + ' needs `n` (10 to 90, whole tens) and `trap` [boxes, cups] that does not hold n'); return { n: o.n, trap: t }; },
       data: function () { return { t: 0, o: 0 }; },
       say: function () { return 'A box holds 10. A cup holds 1. Set them out, then pour!'; },
@@ -155,7 +158,8 @@
             for (i = 0; i < 9; i++) if (i < d.t) { var f = on ? Math.min(10, j) : 0; if (on) j -= f; s += tub(bx(i), 80, 9.6, f, { t: show ? 10 : null, pop: on, more: on && !f ? 'class="k-shake"' : '' }); if (on && !f) s += P.face(bx(i), 74.4, 0.5, 'sad'); } else if (X.teach >= 2 && i < r.n / 10) s += ghost(bx(i), 80, 9.6);
             if (on && spill) for (i = 0; i < Math.min(76, spill); i++) s += corn(5 + (i % 19) * 5 + (Math.floor(i / 19) % 2) * 2.4, 98 - Math.floor(i / 19) * 3.6 - (i * 7 % 5) * 0.3, 2.5, fx.calm ? '' : 'class="k-pop" style="animation-delay:' + (0.3 + i * 0.012).toFixed(2) + 's"');
             for (i = 0; i < d.o; i++) { var c = on && j > 0 ? 1 : 0; j -= c; s += cup(bx(i), 97.6, c); }
-            if (show) s += tag(50, 87.6, d.t + (d.t === 1 ? ' ten, ' : ' tens, ') + d.o + (d.o === 1 ? ' one' : ' ones'), 40, 4.2); return s; },
+            s += P.plank(89, 82.4, 15, 5.4, 'tens', 3.8) + P.plank(89, 89, 15, 5.4, 'ones', 3.8);
+            if (show) s += tag(46, 87.6, d.t + (d.t === 1 ? ' ten, ' : ' tens, ') + d.o + (d.o === 1 ? ' one' : ' ones'), 40, 4.2); return s; },
           point: function () { return guide(X, k, [['t', r.n / 10], ['o', 0]]); },
           miss: function () { poured = true; rain(r.n); var h = d.t * 10 + d.o; fx.shake(st, h < r.n ? 1.4 : 0.6); X.say(h < r.n ? 'Popcorn flood! That only holds ' + h + '.' : d.o ? 'Cups for what? ' + r.n + ' has no loose ones.' : 'Some boxes stayed empty. Take one away.'); X.busyMiss = true; back(X, 5200, function () { poured = false; }); },
           win: function () { poured = true; rain(24); for (var i = 0; i < d.t; i++) (function (i) { X.sk.after(260 + i * 150, function () { fx.boom(st, 'star', bx(i), 64, { n: 6, size: 0.7 }); fx.note(st, bx(i), 60, (i + 1) * 10, '#ffe3a3'); }); })(i); X.say('Every piece fits! ' + r.n + ' is ' + r.n / 10 + (r.n === 10 ? ' ten.' : ' tens.')); }
@@ -164,6 +168,7 @@
     },
     // ---------------------------------------------------------------- hundreds: load the sled
     load: {
+      lesson: function (G) { var r = G.r; var h = r.n / 100; return ['One crate is 100. That is ten boxes!', { at: 1, say: r.n + ' has a ' + h + ' in the hundreds place. ' + h + ' crates.' }, { at: h, say: h + ' hundreds, 0 tens, 0 ones. Nothing loose!' }]; },
       read: function (o, nm) { var t = pair(o, nm); if (!int(o.n, 100, 900) || o.n % 100 || t.length !== 3 || t[0] * 100 + t[1] * 10 + t[2] === o.n) fail(nm + ' needs `n` (100 to 900, whole hundreds) and `trap` [crates, boxes, pieces] that is not n'); return { n: o.n, trap: t }; },
       data: function () { return { h: 0, t: 0, o: 0 }; },
       say: function () { return 'A crate is 100, a box is 10, a piece is 1. Load the sled!'; },
@@ -176,7 +181,7 @@
       scene: function (X) {
         var r = X.r, st = X.stage, d = X.d, off = false, k = keys(X, [{ id: 'crate', face: 'crate', text: '', f: 'h', max: 9, label: 'Load a crate of one hundred' }, { id: 'box', face: 'box', text: '', f: 't', max: 9, label: 'Load a box of ten' }, { id: 'bit', face: 'bit', text: '', f: 'o', max: 9, label: 'Load one piece' }], function (f, dv) { off = false; if (dv > 0) { var a = f === 'h' ? 26 : f === 't' ? 65 : 89; fx.boom(st, 'dust', a, 74, { n: 6, colors: ['#ffffff', '#dfe9f7'] }); if (X.teach >= 1 || X.help) fx.note(st, a, 40, f === 'h' ? '+100' : f === 't' ? '+10' : '+1', '#ffe3a3'); } });
         return {
-          draw: function () { return sled(X, d.h, d.t, d.o, X.teach >= 1 || X.help || X.won(), off) + D.pic(X.pick(), 90, 90, 13, 'class="k-bob"') + (X.teach >= 2 ? K.txt(16, 97.6, '100', 4, '#5b3a6b') + K.txt(41.5, 97.6, '10', 4, '#5b3a6b') + K.txt(67, 97.6, '1', 4, '#5b3a6b') : ''); },
+          draw: function () { return sled(X, d.h, d.t, d.o, X.teach >= 1 || X.help || X.won(), off) + D.pic(X.pick(), 90, 90, 13, 'class="k-bob"') + K.txt(16, 97.6, '100', 4, '#5b3a6b') + K.txt(41.5, 97.6, '10', 4, '#5b3a6b') + K.txt(67, 97.6, '1', 4, '#5b3a6b'); },
           point: function () { return guide(X, k, [['h', r.n / 100], ['t', 0], ['o', 0]]); },
           miss: function () { var v = d.h * 100 + d.t * 10 + d.o; off = true; fx.shake(st, 0.8); X.say(v < r.n ? 'The town is still hungry! That is only ' + v + '.' : 'The sled will not move! That is ' + v + '.'); back(X); },
           win: function () { [0, 200, 400].forEach(function (ms, i) { X.sk.after(ms, function () { fx.boom(st, 'dust', 20 + i * 26, 84, { n: 16, size: 1.3, colors: ['#ffffff', '#dfe9f7'] }); }); }); fx.punch(st, 40, 60, 1.06); X.say('Whoosh! ' + r.n / 100 + (r.n === 100 ? ' crate, ' : ' crates, ') + 'nothing loose!'); }
@@ -185,6 +190,7 @@
     },
     // ---------------------------------------------------------------- hundreds: turn the number wheels
     reel: {
+      lesson: function (G) { var r = G.r; var h = r.n / 100; return ['Count the crates: ' + h + '. Each one is 100.', { at: 1, say: h + ' crates is ' + h + ' hundreds. Turn the hundreds wheel.' }, { at: h, say: 'No boxes, no loose pieces: 0 and 0. That is ' + r.n + '.' }]; },
       read: function (o, nm) { if (!int(o.n, 100, 900) || o.n % 100 || !int(o.trap, 1, 999) || o.trap === o.n) fail(nm + ' needs `n` (100 to 900, whole hundreds) and a different `trap` under 1000'); return { n: o.n, trap: o.trap }; },
       data: function () { return { a: [0, 0, 0] }; },
       say: function () { return 'Spin the wheels to write how many pieces are on the sled.'; },
@@ -200,8 +206,8 @@
           K.hot(X, 'u' + i, x, 93, 19, 11, 'Turn the ' + ['hundreds', 'tens', 'ones'][i] + ' wheel up', turn(1)); K.hot(X, 'dn' + i, x, 107, 19, 11, 'Turn the ' + ['hundreds', 'tens', 'ones'][i] + ' wheel down', turn(-1));
           touch(X, { x: x - 10, y: 86, w: 20, h: 28, z: 11, on: function () { return X.started() && !X.won(); }, tap: function (px, py) { return (py < 100 ? 'u' : 'dn') + i; }, scrub: { y: ['dn' + i, 'u' + i] }, per: 5 }); });
         return {
-          draw: function () { var s = sled(X, r.n / 100, 0, 0, X.teach >= 2 || X.help || X.won(), false), i, w = P.grad(['#d9a066', '#fff3d9', '#fffdf2', '#fff3d9', '#c98952']); s += w.def + D.rect(13, 85, 74, 30, '#8e5a30', 5) + D.rect(14.4, 86.2, 71.2, 27.6, '#b5703c', 4);
-            for (i = 0; i < 3; i++) { var v = d.a[i]; s += (shaky ? '<g class="k-shake">' : '<g>') + D.rect(hx[i] - 9.4, 87, 18.8, 26, w.url, 2.6, 'stroke="#6b3f1a" stroke-width=".6"') + K.txt(hx[i], 91.6, (v + 9) % 10, 4, 'rgba(140,47,35,.35)') + K.txt(hx[i], 104.2, v, 12, '#8c2f23') + K.txt(hx[i], 112, (v + 1) % 10, 4, 'rgba(140,47,35,.35)') + D.path('M' + (hx[i] + 5.4) + ' 91l1.6 -2 1.6 2M' + (hx[i] + 5.4) + ' 109l1.6 2 1.6 -2', 'none', 'stroke="#c98952" stroke-width=".9"') + '</g>'; }
+          draw: function () { var s = sled(X, r.n / 100, 0, 0, X.teach >= 2 || X.help || X.won(), false, true), i, w = P.grad(['#d9a066', '#fff3d9', '#fffdf2', '#fff3d9', '#c98952']); s += w.def + D.rect(13, 82.6, 74, 33.4, '#8e5a30', 4) + D.rect(14.4, 83.6, 71.2, 31.2, '#b5703c', 3.4) + ['hundreds', 'tens', 'ones'].map(function (t, k) { return K.txt(hx[k], 86.9, t, 3.4, '#fff3d9'); }).join('');
+            for (i = 0; i < 3; i++) { var v = d.a[i]; s += (shaky ? '<g class="k-shake">' : '<g>') + D.rect(hx[i] - 9.4, 88.2, 18.8, 25.4, w.url, 2.6, 'stroke="#6b3f1a" stroke-width=".6"') + K.txt(hx[i], 92.6, (v + 9) % 10, 4, 'rgba(140,47,35,.35)') + K.txt(hx[i], 104.2, v, 12, '#8c2f23') + K.txt(hx[i], 112, (v + 1) % 10, 4, 'rgba(140,47,35,.35)') + D.path('M' + (hx[i] + 5.4) + ' 92.4l1.6 -2 1.6 2M' + (hx[i] + 5.4) + ' 109l1.6 2 1.6 -2', 'none', 'stroke="#c98952" stroke-width=".9"') + '</g>'; }
             return s; },
           point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null; var a = [r.n / 100, 0, 0]; for (var i = 0; i < 3; i++) if (d.a[i] !== a[i]) return [hx[i] + 3, 98]; return null; },
           miss: function () { shaky = true; var v = d.a[0] * 100 + d.a[1] * 10 + d.a[2]; X.say('The sign says ' + v + '. Look at the crates again!'); back(X, 4400, function () { shaky = false; }); },
@@ -211,6 +217,7 @@
     },
     // ---------------------------------------------------------------- give tens away
     take: {
+      lesson: function (G) { var r = G.r; var a = r.a / 10, b = r.b / 10; return [(r.mouse ? 'Mouse took ' + b + ' of ' + a + ' pieces. We take boxes. ' : '') + r.a + ' is ' + a + ' boxes. ' + r.b + ' is ' + b + ' boxes.', { at: 1, say: 'Give away ' + b + ' whole boxes, not ' + b + ' pieces.' }, { at: b, say: (a - b) + ' boxes are left. ' + (a - b) + ' tens is ' + (r.a - r.b) + '.' }]; },
       read: function (o, nm) { var t = pair(o, nm); if (!int(o.a, 20, 90) || o.a % 10 || !int(o.b, 10, 80) || o.b % 10 || o.b >= o.a || t.length !== 2 || t[0] * 10 + t[1] === o.b) fail(nm + ' needs `a` and `b` (whole tens, b smaller) and `trap` [boxes, pieces] that is not b'); return { a: o.a, b: o.b, trap: t, mouse: !!o.mouse }; },
       data: function () { return { t: 0, o: 0 }; },
       say: function (G) { return G.r.mouse ? 'Mouse does it with pieces. You do it with boxes!' : 'Swipe boxes down to your hungry friend!'; },
@@ -239,6 +246,7 @@
     },
     // ---------------------------------------------------------------- build what is left
     left: {
+      lesson: function (G) { var r = G.r; var a = r.a / 10, b = r.b / 10, m = a - b; return [r.mouse ? 'Mouse shows ' + a + ' − ' + b + ' = ' + m + ' with single pieces.' : r.a + ' is ' + a + ' boxes. ' + r.b + ' is ' + b + ' boxes.', { at: 1, say: a + ' boxes take away ' + b + ' boxes is ' + m + (m === 1 ? ' box.' : ' boxes.') }, { at: m, say: m + (m === 1 ? ' box' : ' boxes') + ' of ten is ' + m * 10 + ', not ' + m + '.' }]; },
       read: function (o, nm) { var r = MODES.take.read({ a: o.a, b: o.b, trap: [0, 0], mouse: o.mouse }, nm), t = pair(o, nm); if (t.length !== 2 || t[0] * 10 + t[1] === r.a - r.b) fail(nm + ' needs `trap` [boxes, pieces] that is not what is left'); r.trap = t; return r; },
       data: function () { return { t: 0, o: 0 }; },
       say: function (G) { return G.r.mouse ? 'Mouse shows it with pieces. Build it with boxes below!' : 'Some boxes went in the tent and got eaten. Build what is left!'; },
@@ -274,12 +282,12 @@
     }
   };
   // the sled: crates on the left, boxes in the middle, loose pieces on the right
-  function sled(X, h, t, o, show, off) {
+  function sled(X, h, t, o, show, off, bare) {
     var s = '', i, a = P.grad(['#e0574a', '#a8332b']); s += a.def + D.oval(50, 83.4, 48, 1.8, 'rgba(25,20,60,.25)') + D.path('M2 72q-1 9 7 9h84q5 0 5 -5', 'none', 'stroke="#d9a43a" stroke-width="1.6"') + D.path('M20 76v5M50 76v5M80 76v5', 'none', 'stroke="#d9a43a" stroke-width="1.4"') + D.rect(3, 73, 94, 4.4, a.url, 1.6);
     s += D.line(51.4, 38, 51.4, 73, '#ffffff', 0.5, 'opacity=".5" stroke-dasharray="1.4 1.4"') + D.line(80.4, 38, 80.4, 73, '#ffffff', 0.5, 'opacity=".5" stroke-dasharray="1.4 1.4"');
     for (i = 0; i < h; i++) s += crate(11.6 + (i % 3) * 14.6, 73 - Math.floor(i / 3) * 11.4, 1, { t: show, more: i === h - 1 && !X.won() ? 'class="k-pop"' : '' });
     for (i = 0; i < t; i++) s += tub(57 + (i % 3) * 9, 73 - Math.floor(i / 3) * 11.6, 7.2, 10); for (i = 0; i < o; i++) s += corn(84.4 + (i % 3) * 4.6, 71 - Math.floor(i / 3) * 4.4, 2);
-    if (show) s += tag(26, 78.4, h + (h === 1 ? ' hundred' : ' hundreds'), 27, 3.9) + tag(66, 78.4, t + (t === 1 ? ' ten' : ' tens'), 18, 3.9) + tag(89, 78.4, o + (o === 1 ? ' one' : ' ones'), 16, 3.9);
+    if (show || !bare) s += tag(26, 78.4, show ? h + (h === 1 ? ' hundred' : ' hundreds') : 'hundreds', 27, 3.9) + tag(66, 78.4, show ? t + (t === 1 ? ' ten' : ' tens') : 'tens', 18, 3.9) + tag(89, 78.4, show ? o + (o === 1 ? ' one' : ' ones') : 'ones', 16, 3.9);
     return '<g ' + (off ? 'class="k-shake"' : '') + '>' + s + '</g>';
   }
   // mouse's little table: the same sum with single pieces, right above the boxes
@@ -296,7 +304,7 @@
       picks: ['🐼', '🦊', '🐰', '🐨', '🐯', '🐷'], pickKey: 'guests', pickLabel: 'Invite this friend', lines: ['Who is hungry? Pick a friend!', 'Pop the corn! Tap 3 times!'], intro: 'Pick a hungry friend. Then pop the corn!',
       host: '🐻', hostLabel: 'Bear, who runs the popcorn cart', emoji: '🍿', done: 'All the lights are on!', last: 'Last order. You can do it!', ear: true, askSize: 4.3, cheerAt: [50, 38],
       read: function (o, name) { var m = MODES[o.kind]; if (!m) fail(name + ' needs a `kind`: ' + Object.keys(MODES).join(', ')); var r = m.read(o, name); r.kind = o.kind; return r; },
-      data: via('data'), say: via('say'), ask: via('ask'), action: via('action'), win: via('win'), why: via('why'), steps: via('steps'),
+      data: via('data'), say: via('say'), ask: via('ask'), action: via('action'), win: via('win'), why: via('why'), steps: via('steps'), lesson: via('lesson'),
       check: function (r, d) { return MODES[r.kind].check(r, d); }, trap: function (r, d) { return MODES[r.kind].trap(r, d); }, ready: function (r, d) { var m = MODES[r.kind]; return m.ready ? m.ready(r, d) : !!d.moved; },
       scene: function (X) {
         var st = X.stage, V = K.view(X, 0, 24, 100, 92, 3, true), n = 0, hooks;

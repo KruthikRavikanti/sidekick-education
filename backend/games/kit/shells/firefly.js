@@ -52,6 +52,7 @@
   var MODES = {
     // ---------------------------------------------------------------- 16 = 10 + 6
     sum: {
+      lesson: function (G) { var r = G.r; var k = r.n - 10; return ['The 1 in ' + r.n + ' is one full ten. Hang the big lantern.', { at: 1, say: 'Ten are lit. ' + r.n + ' needs ' + k + ' more.' }, { at: 1 + k, say: 'So ' + r.n + ' = 10 + ' + k + '.' }]; },
       read: function (o, nm) { if (!int(o.n, 11, 19) || o.trap !== o.n - 9) fail('firefly', nm + ': a sum needs `n` (11 to 19) and `trap` n - 9, the 1 and the ones'); return { n: o.n, trap: o.trap }; },
       data: function () { return { hook: 0, o: 0 }; },
       say: function () { return 'Hang one light on the hook. Then catch the rest for the jar!'; },
@@ -82,7 +83,7 @@
             s += D.path('M' + hx + ' 67v2.6', 'none', 'stroke="#d9b36c" stroke-width="1"') + D.rect(4, 66, 46, 1.8, '#7a5230', 0.9);
             if (d.hook === 10) { s += lantern(hx, hy, 0.8, on ? 0.9 : 0.5); for (i = 0; i < 10; i++) { var c = cell(hx, hy, 0.8, i); s += hole(c, 3.1, true) + bug(c[0], c[1], 1.7, true); } } else if (d.hook === 1) s += D.line(hx, 68, hx, 76, '#d9b36c', 0.5) + bug(hx, 80, 2.6, true, 'class="k-pop"'); else s += D.rect(9, 71, 36, 22, 'rgba(255,255,255,.08)', 3, 'stroke="rgba(255,255,255,.6)" stroke-width=".5" stroke-dasharray="1.6 1.2"') + K.txt(hx, 85.4, '?', 9, '#fffaf0');
             s += K.txt(55, 85.4, '+', 9, '#fffaf0') + P.jar(78, 94.6, 34, 21, 0, '#fff', '#8d6e4a'); for (i = 0; i < d.o; i++) { var b = spot2(i); s += bug(b[0], b[1], 1.6, true, i === last && !fx.calm ? 'class="k-pop" style="animation-delay:.32s"' : ''); }
-            s += D.pic(X.pick(), 95, 77, 6);
+            s += D.pic(X.pick(), 95, 77, 6) + P.plank(78, 73, 18, 5.4, 'ones', 3.8);
             s += tag(50, 98.6, r.n + ' = ' + (show && d.hook ? d.hook : '?') + ' + ' + (show && d.o ? d.o : '?'), 46, 5.2); return s; },
           point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null; return d.hook !== 10 ? [20, 117] : d.o < r.n - 10 ? [52, 42] : d.o > r.n - 10 ? [84, 114] : null; },
           miss: function () { var t = d.hook + d.o; lit = true; fx.boom(st, 'smoke', 50, 62, { n: 8 }); X.say(t < r.n ? 'Only ' + t + ' flowers woke up. The rest are dark!' : 'Too much light! That is ' + t + '.'); soon(X, 4600, function () { lit = false; }); },
@@ -92,6 +93,7 @@
     },
     // ---------------------------------------------------------------- how many more fill the ten frame?
     more: {
+      lesson: function (G) { var r = G.r; var l = [], i; for (i = 1; i <= r.ans; i++) l.push(i); return ['The lantern has ten spots. ' + r.start + (r.start === 1 ? ' is' : ' are') + ' full.', { at: 1, say: 'Count only the empty spots: ' + l.join(', ') + '.' }, { at: r.ans, say: r.ans + ' more. ' + r.start + ' and ' + r.ans + ' make 10.' }]; },
       read: function (o, nm) { if (!int(o.start, 1, 9) || o.start === 5 || !int(o.trap, 1, 10) || o.trap === 10 - o.start) fail('firefly', nm + ' needs `start` (1 to 9, not 5) and a `trap` that is not 10 - start'); return { start: o.start, ans: 10 - o.start, trap: o.trap }; },
       data: function () { return { n: 0 }; },
       say: function () { return 'Catch just enough in your net to fill the lantern. Then let them in!'; },
@@ -114,7 +116,7 @@
             s += D.path('M20 89q30 -5 60 0 3 9 -9 11.4 -21 3 -42 0 -12 -2.4 -9 -11.4z', '#4f9a5c', 'stroke="#2f6b43" stroke-width=".6"') + D.path('M22 90.4q28 -3.6 56 0M50 88v13M35 88.6l4 12M65 88.6l-4 12', 'none', 'stroke="#8fd08a" stroke-width=".5" opacity=".8"') + D.path('M80 89q8 -1 12 -6', 'none', 'stroke="#2f6b43" stroke-width="1.6"');
             if (!go) for (i = 0; i < d.n; i++) { var b = cup(i); s += bug(b[0], b[1], 2, true, i === last && !fx.calm ? 'class="k-pop" style="animation-delay:.36s"' : ''); }
             for (i = 0; i < out; i++) s += bug(12 + (i * 29) % 78, 46 + (i % 2) * 4.6, 2.2, true, 'class="k-shake" style="animation-iteration-count:9;animation-delay:-' + i * 0.13 + 's"');
-            return s + D.pic(X.pick(), 91, 80, 7); },
+            return s + P.plank(50, 85.6, 26, 6, 'holds 10', 3.8) + K.txt(26, 96, 'net', 4, '#eaffdc') + D.pic(X.pick(), 91, 80, 7); },
           point: function () { return X.teach >= 2 || (X.teach >= 1 && !d.moved) ? d.n < r.ans ? [52, 42] : d.n > r.ans ? [58, 115] : null : null; },
           miss: function () { inn = true; if (d.n > r.ans) { fx.shake(st, 0.8); X.say('Bonk! ' + (d.n - r.ans) + ' did not fit. Count the empty spots!'); } else X.say('Still ' + (r.ans - d.n) + ' empty! Catch a few more.'); soon(X, 4600, function () { inn = false; }); },
           win: function () { inn = true; sound('ding'); fx.boom(st, 'ring', 50, 68, { colors: ['#ffe082'], size: 2 }); fx.boom(st, 'spark', 50, 68, { n: 40, size: 1.2 }); fx.punch(st, 50, 68, 1.07); X.say('A full ten! ' + r.start + ' and ' + r.ans + '.'); }
@@ -123,6 +125,7 @@
     },
     // ---------------------------------------------------------------- count out exactly this many, then stop
     give: {
+      lesson: function (G) { var r = G.r; return ['Say one number for each firefly you wake.', { at: r.n - 1, say: 'Almost! One more makes ' + r.n + '.' }, { at: r.n, say: r.n + '! Stop, even if others still sleep.' }]; },
       read: function (o, nm) { if (!int(o.have, 6, 20) || !int(o.n, 2, 19) || o.n >= o.have || !int(o.trap, 1, 20) || o.trap === o.n || o.trap > o.have) fail('firefly', nm + ' needs `have` (6 to 20), `n` under it, and a `trap` up to have'); return { have: o.have, n: o.n, trap: o.trap, who: o.who || '🦔' }; },
       data: function () { return { up: [] }; },
       say: function () { return 'Tap sleepy fireflies to wake them. Count, and stop in time!'; },
@@ -153,6 +156,7 @@
     },
     // ---------------------------------------------------------------- what is each digit worth?
     digits: {
+      lesson: function (G) { var r = G.r; var k = r.n - 10; return ['The first digit counts tens. 1 ten is ten fireflies.', { at: 10, say: 'Ten is full! The other digit counts ones: ' + k + '.' }, { at: r.n, say: '1 ten and ' + k + (k === 1 ? ' one' : ' ones') + ' make ' + r.n + '.' }]; },
       read: function (o, nm) { if (!int(o.n, 11, 19) || o.trap !== 1) fail('firefly', nm + ': digits needs `n` (11 to 19) and `trap` 1'); return { n: o.n, trap: 1 }; },
       data: function () { return { a: 0, b: 0 }; },
       say: function () { return 'Swipe the sky under each digit. Light up what it is worth!'; },
@@ -177,7 +181,7 @@
             // teaching shows ten places under the 1. Later the lantern is just frosted glass
             s += lantern(cx.a, ly, k, d.a === 10 ? 0.8 : on ? 0.3 : 0.12); for (i = 0; i < 10; i++) { var c = cell(cx.a, ly, k, i); if (X.teach >= 1 || X.help || i < d.a) s += hole(c, 3.3, i < d.a); if (i < d.a) s += bug(c[0], c[1], 1.8, true, last === 'a' && i === d.a - 1 && !fx.calm ? 'class="k-pop" style="animation-delay:.32s"' : ''); }
             s += P.jar(cx.b, 93, 34, 24, 0, '#fff', '#8d6e4a'); for (i = 0; i < d.b; i++) { var b = put('b', i); s += bug(b[0], b[1], 1.9, true, last === 'b' && i === d.b - 1 && !fx.calm ? 'class="k-pop" style="animation-delay:.32s"' : ''); }
-            if (show || lit) s += tag(cx.a, 98, d.a === 10 ? '1 ten' : d.a + (d.a === 1 ? ' one' : ' ones'), 24, 4.6) + tag(cx.b, 98, d.b + (d.b === 1 ? ' one' : ' ones'), 24, 4.6); return s; },
+            s += show || lit ? tag(cx.a, 98, d.a === 10 ? '1 ten' : d.a + (d.a === 1 ? ' one' : ' ones'), 24, 4.6) + tag(cx.b, 98, d.b + (d.b === 1 ? ' one' : ' ones'), 24, 4.6) : tag(cx.a, 98, 'tens', 24, 4.6) + tag(cx.b, 98, 'ones', 24, 4.6); return s; },
           point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null; return d.a < 10 ? [30, 56] : d.b < r.n - 10 ? [80, 56] : d.b > r.n - 10 ? [58, 114] : null; },
           miss: function () { lit = true; var t = d.a + d.b; X.say(t < r.n ? 'That lights up ' + t + ', not ' + r.n + '!' : 'That lights up ' + t + '. A few too many!'); fx.boom(st, 'smoke', cx.a, 70, { n: 8 }); soon(X, 4600, function () { lit = false; }); },
           win: function () { fx.boom(st, 'firework', cx.a, 40, { colors: ['#fff59d', '#ffe082'], size: 0.9 }); X.sk.after(320, function () { fx.boom(st, 'firework', cx.b, 40, { colors: ['#b3e5fc', '#ffffff'], size: 0.8 }); }); X.say('1 ten and ' + (r.n - 10) + (r.n === 11 ? ' one' : ' ones') + ' is ' + r.n + '!'); }
@@ -240,7 +244,7 @@
         };
       }
     };
-    ['data', 'say', 'ask', 'win', 'why', 'steps'].forEach(function (k) { cfg[k] = fork(k, cfg[k]); });
+    ['data', 'say', 'ask', 'win', 'why', 'steps', 'lesson'].forEach(function (k) { cfg[k] = fork(k, cfg[k]); });
     cfg.action = function (G) { return G.r.kind ? MODES[G.r.kind].action(G) : 'Light it up!'; };
     var check = cfg.check, trap = cfg.trap, scene = cfg.scene;
     cfg.check = function (r, d) { return r.kind ? MODES[r.kind].check(r, d) : check(r, d); }; cfg.trap = function (r, d) { return r.kind ? MODES[r.kind].trap(r, d) : trap(r, d); };

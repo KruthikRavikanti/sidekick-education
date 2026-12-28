@@ -60,6 +60,7 @@
   var MODES = {
     // ---------------------------------------------------------------- how tall will three balls be?
     hat: {
+      lesson: function (G) { var r = G.r; var n = r.nums, t = n[0] + n[1]; return ['Three snowballs, so three numbers: ' + n.join(', ') + '.', { at: t, say: n[0] + ' + ' + n[1] + ' = ' + t + '. That is only two of them!' }, { at: r.ans, say: 'Add the last one: ' + t + ' + ' + n[2] + ' = ' + r.ans + '.' }]; },
       read: function (o, nm) { var n = o.nums; if (!Array.isArray(n) || n.length !== 3 || !n.every(function (v) { return int(v, 1, 9); }) || sum(n) > 20 || !int(o.trap, 1, 20) || o.trap === sum(n)) fail(nm + ' needs three `nums` (1 to 9, 20 at most together) and a `trap`'); return { nums: n, ans: sum(n), trap: o.trap, who: o.who || ['🦊', '🐻', '🐰'] }; },
       data: function () { return { n: 0, on: [] }; },
       say: function (G) { return G.solo ? '' : 'Stack the snowballs. Then slide the hat up to the top!'; },
@@ -93,6 +94,7 @@
     },
     // ---------------------------------------------------------------- the pair that makes ten rolls first
     pair: {
+      lesson: function (G) { var r = G.r; var n = r.nums, a = n[r.p[0]], b = n[r.p[1]], c = n[r.k]; return ['You may start anywhere. ' + a + ' and ' + b + ' make 10!', { at: 1, say: 'A gold 10. Now roll in the ' + c + '.' }, { at: 2, say: '10 + ' + c + ' = ' + r.ans + '. Tens are easy to add to.' }]; },
       read: function (o, nm) { var n = o.nums, i, j, p = null; if (!Array.isArray(n) || n.length !== 3 || !n.every(function (v) { return int(v, 1, 9); })) fail(nm + ' needs three `nums` from 1 to 9'); for (i = 0; i < 3; i++) for (j = i + 1; j < 3; j++) if (n[i] + n[j] === 10) p = p || [i, j]; if (!p || n[0] + n[1] === 10) fail(nm + ': one pair must make 10, and it must not be the first two'); return { nums: n, p: p, k: 3 - p[0] - p[1], ans: sum(n) }; },
       data: function (G) { return { v: G.r.nums.slice(), live: [1, 1, 1], first: 0, left: 3 }; },
       say: function () { return 'Drag one snowball into another. Two that make 10 turn gold!'; },
@@ -122,6 +124,7 @@
     },
     // ---------------------------------------------------------------- two snowmen, the same height
     same: {
+      lesson: function (G) { var r = G.r; var n = r.nums, i, j, p = [n[0], n[1]]; for (i = 0; i < 3; i++) for (j = i + 1; j < 3; j++) if (n[i] + n[j] === 10) p = [n[i], n[j]]; return r.keep === 10 ? [p[0] + ' and ' + p[1] + ' make 10. That ball is ready.', { at: 1, say: 'Only the ' + r.ans + ' is left to roll.' }, { at: r.ans, say: '10 + ' + r.ans + ' = ' + r.tot + ', the same as ' + n.join(' + ') + '.' }] : ['The first snowman is ' + n.join(', ') + '. The ' + r.keep + ' is here.', { at: 1, say: 'The other two are ' + p[0] + ' and ' + p[1] + '. Together that is 10.' }, { at: r.ans, say: r.keep + ' + 10 = ' + r.tot + ', the same as ' + n.join(' + ') + '.' }]; },
       read: function (o, nm) { var n = o.nums, t = Array.isArray(n) ? sum(n) : 0; if (!Array.isArray(n) || n.length !== 3 || t > 20 || !(n.indexOf(o.keep) >= 0 || o.keep === 10) || !int(o.trap, 1, 18) || o.trap === t - o.keep) fail(nm + ' needs three `nums` (20 at most together), `keep` (one of them, or 10) and a `trap`'); return { nums: n, keep: o.keep, ans: t - o.keep, trap: o.trap, tot: t }; },
       data: function () { return { n: 0 }; },
       say: function () { return 'Swipe to roll a new snowball. Make both snowmen the same height!'; },
@@ -154,6 +157,7 @@
     },
     // ---------------------------------------------------------------- a friendly pair rides first
     sled: {
+      lesson: function (G) { var r = G.r; var n = r.nums, a = n[r.p[0]], b = n[r.p[1]], rest = n.filter(function (v, i) { return r.p.indexOf(i) < 0; }); return ['Look at the last digits. ' + a % 10 + ' and ' + b % 10 + ' make ten.', { at: 1, say: 'So ' + a + ' and ' + b + ' ride first.' }, { at: 2, say: a + ' + ' + b + ' = ' + (a + b) + '. No loose bits!' }, { at: n.length, say: (a + b) + ' + ' + rest.join(' + ') + ' = ' + r.ans + '.' }]; },
       read: function (o, nm) { var n = o.nums, i, j, p = null; if (!Array.isArray(n) || n.length < 3 || n.length > 4 || !n.every(function (v) { return int(v, 10, 99); }) || sum(n) > 99) fail(nm + ' needs 3 or 4 two-digit `nums`, 99 at most together'); for (i = 0; i < n.length; i++) for (j = i + 1; j < n.length; j++) if (!p && (n[i] + n[j]) % 10 === 0) p = [i, j]; if (!p || (n[0] + n[1]) % 10 === 0) fail(nm + ': one pair must end in 0, and not the first two'); return { nums: n, p: p, ans: sum(n) }; },
       data: function () { return { on: [] }; },
       say: function () { return 'Drag two snowballs onto the sled first. Pick a pair that ends in 0!'; },
@@ -175,7 +179,7 @@
             // the load, in ice bars of ten and loose snowballs
             var load = '', w = Math.min(4.2, 58 / Math.max(1, tens + made)), x = 13; for (i = 0; i < tens + made; i++) { var gold = i >= tens; load += D.rect(x + i * w, 76, w - 0.7, 15, gold ? '#ffd98a' : '#cfe6fb', 0.9, 'stroke="' + (gold ? '#d9a13c' : '#6f95cf') + '" stroke-width=".45"' + (gold && !fx.calm ? ' class="k-pop"' : '')); for (var j = 1; j < 10; j++) load += D.line(x + i * w + 0.3, 76 + j * 1.5, x + i * w + w - 1, 76 + j * 1.5, gold ? '#d9a13c' : '#8fb0e0', 0.2); }
             for (i = 0; i < loose; i++) load += D.circ(x + (tens + made) * w + 3 + (i % 5) * 4, 89 - Math.floor(i / 5) * 4, 1.7, '#ffffff', 'stroke="#6f95cf" stroke-width=".45"' + (tip ? ' class="k-shake"' : ''));
-            var g = P.grad(['#e0574a', '#a8332b']); s += g.def + (tip ? '<g transform="rotate(4 50 92)">' : '<g>') + D.oval(50, 100, 44, 1.6, 'rgba(60,85,140,.28)') + load + D.path('M8 88q-3 10 5 10h76q5 0 5 -5', 'none', 'stroke="#c98a35" stroke-width="1.5"') + D.path('M22 93v5M50 93v5M78 93v5', 'none', 'stroke="#c98a35" stroke-width="1.3"') + D.rect(9, 91, 82, 3.6, g.url, 1.5) + '</g>';
+            var g = P.grad(['#e0574a', '#a8332b']); s += g.def + (tip ? '<g transform="rotate(4 50 92)">' : '<g>') + D.oval(50, 100, 44, 1.6, 'rgba(60,85,140,.28)') + load + D.path('M8 88q-3 10 5 10h76q5 0 5 -5', 'none', 'stroke="#c98a35" stroke-width="1.5"') + D.path('M22 93v5M50 93v5M78 93v5', 'none', 'stroke="#c98a35" stroke-width="1.3"') + D.rect(9, 91, 82, 3.6, g.url, 1.5) + (l.length ? K.txt(x + (tens + made) * w / 2, 94, 'tens', 3.2, '#ffffff') + (loose ? K.txt(x + (tens + made) * w + 11, 94, 'ones', 3.2, '#ffffff') : '') : '') + '</g>';
             if (!l.length) s += D.rect(20, 76, 26, 13, 'rgba(255,255,255,.35)', 3, 'stroke="#6f95cf" stroke-width=".6" stroke-dasharray="1.8 1.3"') + D.rect(54, 76, 26, 13, 'rgba(255,255,255,.35)', 3, 'stroke="#6f95cf" stroke-width=".6" stroke-dasharray="1.8 1.3"') + K.txt(33, 84.8, '1st', 5, INK) + K.txt(67, 84.8, '2nd', 5, INK); else s += tag(50, 71.4, l.join(' + ') + (show && l.length > 1 ? ' = ' + t : ''), Math.max(20, l.length * 15 + (show ? 14 : 4)), 5, clean); return s; },
           point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null; if (d.on.length === 1 && r.p.indexOf(d.on[0]) < 0 || d.on.length >= 2 && !((r.nums[d.on[0]] + r.nums[d.on[1]]) % 10 === 0)) return [58, 115]; var want = r.p.concat([0, 1, 2, 3]).filter(function (i) { return i < n && d.on.indexOf(i) < 0; })[0]; return want == null ? null : [at(want)[0] + 3, at(want)[1] + 5]; },
           miss: function () { tip = true; fx.shake(st, 0.9); fx.boom(st, 'splash', 74, 88, { n: 18, colors: ['#ffffff', '#c9dcf6'] }); X.say('Bumpy ride! ' + (r.nums[d.on[0]] + r.nums[d.on[1]]) + ' was hard to add to. Find a round pair!'); soon(X, 5200, function () { tip = false; }); },
@@ -185,6 +189,7 @@
     },
     // ---------------------------------------------------------------- move snow, keep the total
     shift: {
+      lesson: function (G) { var r = G.r; var k = Math.abs(r.k), up = r.k > 0; return [up ? r.a + ' is almost ' + (r.a + k) + '. It needs ' + k + ' more.' : r.a + ' is ' + k + ' more than ' + (r.a - k) + '.', { at: 1, say: up ? 'Take the ' + k + ' from the other pile, not from outside.' : 'Give the ' + k + ' to the other pile.' }, { at: k, say: (r.a + r.k) + ' + ' + (r.b - r.k) + ' = ' + r.tot + '. The same snow!' }]; },
       read: function (o, nm) { if (!int(o.a, 11, 89) || !int(o.b, 11, 89) || o.a + o.b > 99 || !(o.a % 10) || !(o.b % 10) || !Array.isArray(o.trap) || o.trap[1] !== o.b || !int(o.trap[0] - o.a, 1, 9)) fail(nm + ' needs `a` and `b` (two-digit, not round, 99 at most together) and `trap` [a and a bit more, b]'); var up = (10 - o.a % 10), dn = o.a % 10, k = up <= dn ? up : -dn; return { a: o.a, b: o.b, k: k, tot: o.a + o.b, trap: o.trap }; },
       data: function (G) { return { a: G.r.a, b: G.r.b }; },
       say: function () { return 'Slide the scarf to move snow between the piles. Make one round!'; },
@@ -216,6 +221,7 @@
     },
     // ---------------------------------------------------------------- the see-saw of sums
     match: {
+      lesson: function (G) { var r = G.r; var k = r.first - r.left[0], n = Math.floor(r.ans / 10) + r.ans % 10; return [r.left[0] + ' + ' + r.left[1] + ' is ' + r.tot + '. Both sides must be ' + r.tot + '.', { at: 1, say: r.first + ' is ' + k + ' more than ' + r.left[0] + ', so the other is ' + k + ' less.' }, { at: n, say: r.left[1] + ' − ' + k + ' = ' + r.ans + '. ' + r.first + ' + ' + r.ans + ' = ' + r.tot + '. Level!' }]; },
       read: function (o, nm) { var l = o.left, t; if (!Array.isArray(l) || l.length !== 2 || !l.every(function (v) { return int(v, 1, 60); }) || !int(o.first, 1, 60)) fail(nm + ' needs `left` [a, b] and `first`'); t = l[0] + l[1]; if (t - o.first < 1 || t - o.first > 45 || !int(o.trap, 1, 48) || o.trap === t - o.first) fail(nm + ': first must leave 1 to 45, and `trap` must be another number'); return { left: l, first: o.first, tot: t, ans: t - o.first, trap: o.trap }; },
       data: function () { return { n: 0 }; },
       say: function () { return 'Roll the last ball so the see-saw is level!'; },
@@ -250,7 +256,7 @@
       picks: ['🎩', '👑', '🎀', '🧢', '🎓', '🌸'], pickKey: 'hats', pickLabel: 'Take this hat', lines: ['Pick a hat for your snowman!', 'Roll the snowball! Tap 3 times!'], intro: 'Pick a hat. Then roll a snowball!',
       host: '🐧', hostLabel: 'Penguin, who loves snow', emoji: '⛄', done: 'The whole snow family is here!', last: 'Last snowman. You can do it!', askSize: 4.4, cheerAt: [50, 34],
       read: function (o, name) { var m = MODES[o.kind]; if (!m) fail(name + ' needs a `kind`: ' + Object.keys(MODES).join(', ')); var r = m.read(o, name); r.kind = o.kind; return r; },
-      data: via('data'), say: via('say'), ask: via('ask'), action: via('action'), win: via('win'), why: via('why'), steps: via('steps'),
+      data: via('data'), say: via('say'), ask: via('ask'), action: via('action'), win: via('win'), why: via('why'), steps: via('steps'), lesson: via('lesson'),
       check: function (r, d) { return MODES[r.kind].check(r, d); }, trap: function (r, d) { return MODES[r.kind].trap(r, d); }, ready: function (r, d) { var m = MODES[r.kind]; return m.ready ? m.ready(r, d) : !!d.moved; },
       scene: function (X) {
         var st = X.stage, V = K.view(X, 0, 24, 100, 92, 3, true), F = K.view(X, 0, 24, 100, 92, 20, true), n = 0, hooks;
