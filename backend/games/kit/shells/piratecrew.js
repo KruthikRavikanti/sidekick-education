@@ -100,7 +100,7 @@
         if (d.dealt === r.q) { if (hands) hands.style.pointerEvents = 'none'; sound('ding'); X.say('All dealt! Now drag the numbers up.'); fx.boom(st, 'star', 50, 106, { n: 14 }); }
       };
       var hands = null; K.hot(X, 'deal', 50, 104, 36, 20, 'The chest. Tap or swipe to deal coins', deal);
-      hands = K.touch(st, { x: 3, y: 46, w: 94, h: 72, z: 11, on: function () { return X.started() && !X.won() && d.dealt < r.q; }, tap: 'deal', scrub: { x: ['deal', 'deal'], y: ['deal', 'deal'] }, per: 15 });
+      hands = K.touch(st, { x: 31, y: 90, w: 38, h: 27, z: 11, on: function () { return X.started() && !X.won() && d.dealt < r.q; }, tap: function (x, y) { return x > 35 && x < 65 && y > 93 && y < 116 ? 'deal' : null; }, scrub: { x: ['deal', 'deal'], y: ['deal', 'deal'] }, per: 15 });
       if (!r.bag) mates(X, r.n, function (i) { return [px(i), FY - 8, w * 0.96]; }, function (i) { shout = i; });
       return {
         draw: function () {
@@ -254,7 +254,7 @@
       if (rope) { X.key('lessBig', '−' + r.b, 14, 21, false, r.b + ' less', move(-r.b), 5, 107); X.key('less', '−1', 38, 21, false, '1 less', move(-1), 5, 107); X.key('more', '+1', 62, 21, false, '1 more', move(1), 5, 107); X.key('moreBig', '+' + r.b, 86, 21, true, r.b + ' more, one rope', move(r.b), 5, 107);
         K.touch(st, { x: 5, y: 50, w: 93, h: 36, z: 8, on: function () { return X.started() && !X.won(); }, value: function () { return d.n; }, want: function (px) { return Math.max(0, Math.min(r.cap, Math.round((px - x0) / u))); }, set: function (v) { d.n = v; d.moved = v > 0; laid = 0; out = false; sound('tick'); X.wave += 1; X.say(X.askFor()); X.draw(); st.changed(); } }); }
       else { X.key('less', '−1', 30, 30, false, 'One less', move(-1), 5, 107); X.key('more', pour ? '+1 bucket' : '+1 plank', 68, 40, true, pour ? 'One more bucket' : 'One more plank', move(1), 4.8, 107);
-        K.touch(st, { x: pour ? 48 : 4, y: pour ? 40 : 80, w: pour ? 50 : 92, h: pour ? 54 : 18, z: 8, on: function () { return X.started() && !X.won(); }, tap: 'more', right: 'more', up: 'more', left: 'less', down: 'less' }); }
+        K.touch(st, { x: pour ? 48 : 4, y: pour ? 40 : 80, w: pour ? 50 : 92, h: pour ? 54 : 18, z: 8, on: function () { return X.started() && !X.won(); }, tap: function () { return null; }, right: 'more', up: 'more', left: 'less', down: 'less' }); }
       var plankAt = function (x, y, w, i, more) { return D.rect(x, y + 0.6, w, 2.8, '#6f3d18', 0.6, more) + D.rect(x, y, w, 2.6, i % 2 ? '#d89a57' : '#c2803f', 0.6, more) + D.circ(x + 1, y + 1.3, 0.3, '#5b2c10') + D.circ(x + w - 1, y + 1.3, 0.3, '#5b2c10'); };
       // a ship's bow on the left with a pirate on it. wx: where the pirate walks to
       var ship = function (x, y, z, mood, wx, wy) { return P.at(x, y, z, '<path d="M-3 -7h15q4 0 3 4 -3 9 -10 9h-8z" fill="#8a4f22"/><path d="M-3 -1h15.600M-3 3h12" stroke="#6f3d18" stroke-width=".5"/><path d="M-3 -8.200h18v2h-18z" fill="#d89a57"/><path d="M2 -8v-23" stroke="#6f3d18" stroke-width="1.300"/><path d="M3 -29q11 5 7 17H3z" fill="#fff6e0"/><path d="M3.600 -25q5 1.500 7.400 3.500M3.600 -20q5 1 8 2.600" stroke="' + CLOTH[X.memo.kind] + '" stroke-width="1.400" fill="none"/><path d="M2 -31l-5 1.800 5 1.800z" fill="' + CLOTH[X.memo.kind] + '"/>') + (wx == null ? pir(x + 9 * z, y - 8 * z, 0.86, 1, mood) : pir(wx, wy + 5, 0.95, 1, 'happy', 'class="k-bob" style="animation-duration:.5s"')); };
