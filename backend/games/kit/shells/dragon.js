@@ -24,6 +24,7 @@
      Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false), rounds (3 to 6). */
   var HUES = { '🟢': '#7ccf6b', '🔵': '#6ec6ff', '🟣': '#b48cf2', '🔴': '#f25c54', '🟠': '#ff9f43', '🟡': '#ffd45c' };
   var mixed = function (v) { var w = Math.floor(v), f = v - w; return f ? (w ? w + ' ' : '') + '{1/2}' : String(w); }, plain = function (v) { var w = Math.floor(v); return v - w ? (w ? w + ' and a half' : 'a half') : String(w); };
+  var upTo = function (n) { var l = [], i; for (i = 1; i <= n; i++) l.push(i); return l.join(', '); };
   S.shell.add('dragon', function (spec) {
     return K.build('dragon', spec, {
       picks: ['🟢', '🔵', '🟣', '🔴', '🟠', '🟡'], pickKey: 'colors', pickLabel: 'Pick this dragon color', lines: ['Pick a dragon color!', 'Tickle the egg! Tap 3 times.'], intro: 'Pick a color. Tickle the egg!',
@@ -44,6 +45,13 @@
       ask: function (G) { return G.r.plot ? 'Put every hatchling on the chart!' : 'How long a saddle do I need?'; }, action: function (G) { return G.r.plot ? 'Done!' : 'Saddle up!'; },
       win: function (G) { var r = G.r; return r.plot ? 'Yes! One X for each hatchling, above its length.' : 'Yes! From ' + r.start + ' to ' + plain(r.start + r.long) + ' is ' + plain(r.long) + (r.long === 1 ? ' inch.' : ' inches.'); },
       why: function (G) { var r = G.r; return r.plot ? 'The numbers on the chart are lengths. A hatchling that is 4 long gets its X above the 4.' : r.start ? 'The nose is not at 0. Count the inch spaces from the nose to the tail.' : 'Count the spaces. Each little mark between the numbers is half an inch.'; },
+      // `how` says what to do in the opening example; `lesson` teaches why, after two misses
+      how: function (G) { var r = G.r; return r.plot ? ['Every hatchling wears a tag. The tag says how long it is.', { at: 1, say: 'Tap that number on the chart. An X pops up!' }] : r.step < 1 ? ['Count from the nose to the tail. Big marks are whole inches.', { at: 1, say: 'Each tap adds half an inch. The small mark is a half.' }] : ['The dragon starts at the ' + r.start + '. That is its nose.', { at: 1, say: 'Add one inch for every space, all the way to the tail.' }]; },
+      lesson: function (G) {
+        var r = G.r, w = Math.floor(r.long), end = r.start + r.long; if (r.plot) { var p = r.plot, top = 0, many = 0; r.want.split('').forEach(function (c, k) { if (+c > many) { many = +c; top = k + 1; } }); return ['The first tag says ' + p[0] + '. So that dragon is ' + p[0] + ' long.', { at: 1, say: 'Its X goes above the ' + p[0] + '. Next tag: ' + p[1] + '.' }, { at: p.length, say: 'Look, a tower! ' + many + ' dragons are ' + top + ' long.' }]; }
+        var jumps = upTo(w); if (r.step < 1) return [(r.start ? 'The nose is at ' + r.start + '. Start there. Whole inches: ' : 'Whole inches first: ') + jumps + '.', { at: 2 * w, say: 'Then a little more, to the small mark. That is a half.' }, { at: 2 * w + 1, say: w + ' and a half! The small mark is not a whole inch.' }];
+        return ['The tail is at ' + end + '. But the nose is not at 0!', { at: 1, say: 'So count the jumps from the nose: ' + jumps + '.' }, { at: r.long, say: 'The first ' + (r.start === 1 ? 'inch is' : r.start + ' inches are') + ' empty: ' + end + ' − ' + r.start + ' = ' + r.long + '.' }];
+      },
       steps: function (G, slip) { var r = G.r; if (r.plot) return (slip ? r.trapTaps : r.plot).map(function (v) { return { tap: 'x' + v }; }); return [{ tap: 'more', times: Math.round((slip ? r.trap : r.long) / r.step) }]; },
       check: function (r, d) { return r.plot ? d.key === r.want : d.n === r.long; }, trap: function (r, d) { return r.plot ? d.key === r.trap : d.n === r.trap; },
       ready: function (r, d) { return r.plot ? d.key !== '00000000' : d.n > 0; },
@@ -68,7 +76,7 @@
               var c = d.key.split('').map(Number), want = r.want.split('').map(Number), n = r.plot.length, used = hist.length;
               r.plot.forEach(function (len, k) { var x = 50 + (k - (n - 1) / 2) * Math.min(12, 90 / n), done = (X.teach >= 2 || X.help) && k < used; out += '<text x="' + x + '" y="9" font-size="7" text-anchor="middle" opacity="' + (done ? 0.35 : 1) + '">🦖</text><rect x="' + (x - 3.4) + '" y="10.6" width="6.8" height="5.4" rx="1.4" fill="' + hue() + '" stroke="' + K.LINE + '" stroke-width=".35"/>' + K.txt(x, 14.9, len, 3.8); });
               out += '<line x1="4" y1="52" x2="96" y2="52" stroke="' + K.LINE + '" stroke-width=".7"/>';
-              for (i = 1; i <= 8; i++) { var cx = 10.5 + (i - 1) * 11.3; out += '<rect x="' + (cx - 5) + '" y="20" width="10" height="31.5" rx="1.6" fill="' + (flag && c[i - 1] !== want[i - 1] ? '#ffd9cf' : 'rgba(255,255,255,.45)') + '"/><line x1="' + cx + '" y1="51" x2="' + cx + '" y2="53.4" stroke="' + K.LINE + '" stroke-width=".5"/>' + K.txt(cx, 58.6, i, 4.4); for (var k2 = 0; k2 < c[i - 1]; k2++) out += K.txt(cx, 50 - k2 * 5, '✕', 5, '#b3541e'); }
+              for (i = 1; i <= 8; i++) { var cx = 10.5 + (i - 1) * 11.3; out += '<rect x="' + (cx - 5) + '" y="20" width="10" height="31.5" rx="1.6" fill="' + (flag && c[i - 1] !== want[i - 1] ? '#ffd9cf' : 'rgba(255,255,255,.45)') + '"/><line x1="' + cx + '" y1="51" x2="' + cx + '" y2="53.4" stroke="' + K.LINE + '" stroke-width=".5"/>' + K.txt(cx, 58.6, i, 4.4); for (var k2 = 0; k2 < c[i - 1]; k2++) out += '<path d="M' + (cx - 1.7) + ' ' + (46.5 - k2 * 5) + 'l3.4 3.4m0 -3.4l-3.4 3.4" stroke="#b3541e" stroke-width="1" stroke-linecap="round"/>'; }
             } else {
               var bx = X0 + r.start * U, bw = r.long * U, y = 38;
               out += '<rect x="' + bx + '" y="16" width="' + bw + '" height="11" rx="5.5" fill="' + hue() + '" stroke="' + K.LINE + '" stroke-width=".55"/><path d="M' + (bx + bw - 1) + ' 21 l6 -7 l-1 8 z" fill="' + hue() + '" stroke="' + K.LINE + '" stroke-width=".5" stroke-linejoin="round"/>';
