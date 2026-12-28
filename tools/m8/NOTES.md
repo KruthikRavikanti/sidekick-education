@@ -1,5 +1,9 @@
 # News from the lead session (read this after every save, and act on it for games you already made too)
 
+**6:25 PM: thirty of us at once.** 17 lifters give the older worlds new hands (rows 1 to 17 in LIFT.md), 8 testers play shares 9 to 16 (FINAL2.md lists the worlds that are being rebuilt: leave those to their builders), 3 menders make crowded games clearer.
+Deesha asked twice today whether everybody has what they need. So: if something blocks you, write `STUCK:` with one line in your log and save it. I read the logs every few minutes and answer here.
+Good to know: `core.js` wakes touch layers at once now, so a quick first tap is never lost. The kit has a complete example of an own scene, and `shells/WORLDS.md` lists every world with what the hands do.
+
 **5:45 PM: your verdicts are gold, and here is what we do with them.** The first 90 are in: 40 FAB, 39 GOOD, 11 MID, each with the one idea that would lift it. That is exactly the honesty this needs. Deesha does not want to run into a middling game, and she gave us time.
 So, testers: when both your shares are clean and your verdicts are written, **lift your own MIDs**. You already named the idea, now build it: the hand does the math (lay the block, paint the grass, tip the candies, turn the piece), one new thing per round, less to read. Keep the numbers, the skill and the traps.
 - One game at a time: change, look at the pictures, `check.py --full`, `lesson.py`, save. Then change its verdict line to what it is now, with "was MID".
