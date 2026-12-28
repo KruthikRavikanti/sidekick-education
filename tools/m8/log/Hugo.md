@@ -28,6 +28,10 @@ Night in the museum: the beetles got out, and every line plot is a case they sle
 - Changed from the plan: no measuring with a ruler (that is 3.MD.B.4-1); the length is on the label and in the picture.
 - Weak or untested: with help on, the beetle on the line shows the place exactly, so round 1 can be won by copying. Cups in Nectar Night are small. Drag distances to 1/8 marks are 10 units apart, about a fingertip on a phone; tapping works too.
 
-## Bonus world, being built now by Hugo (please pick something else): Goose in the Tuba (goosetuba.js)
-(Domino Night is Hazel's, and powers are in Go Viral, so I changed my plan.)
-Hugo | goosetuba | Goose in the Tuba | A goose is stuck in a giant tuba. Every valve opens its own loop of pipe, drawn to scale, and longer pipe means a lower note, as in a real tuba. Press valves until the pipe is exactly as long as the note needs, press BLOW and WATCH: the goose squeezes through every open loop, shoots out of the bell and lands on the music staff as a note: too short, too high; too long, too low. 0.5 and 0.05 are very different loops. | 5.NBT.B.7-1, 4.NF.C.5-2
+## Goose in the Tuba (goosetuba.js), bonus world: 2 games
+(Domino Night is Hazel's, and powers are in Go Viral, so I changed my first bonus plan.)
+Hugo | goosetuba | Goose in the Tuba | A goose is stuck in a giant tuba. Every valve opens its own loop of pipe, drawn to scale, and longer pipe means a lower note, as in a real tuba. Press valves until the pipe is exactly as long as the note needs, press BLOW and WATCH: the goose squeezes through every open loop, shoots out of the bell and lands on the music staff as a note: too short, too high; too long, too low. | 5.NBT.B.7-1, 4.NF.C.5-2
+- The sound is worked out from the length (its own small synth, off when the sound button is off). The lengths make a real scale, so the five notes play as a tune at the end.
+- Just the Right Length (5.NBT.B.7-1): add decimals to a tuba that has a length already; two rounds start with every loop open and need subtraction.
+- Big Loops, Tiny Loops (4.NF.C.5-2): tenths and hundredths of a meter as fractions.
+- Weak or untested: the synth was never heard by a person. Differences under 0.04 m would not show on the staff, so a small miss is drawn a bit bigger than it is. A child can also win by trying all the valves (16 to 32 ways).

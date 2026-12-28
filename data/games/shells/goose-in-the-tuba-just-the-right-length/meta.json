@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.NBT.B.7-1",
+  "title": "Goose in the Tuba: Just the Right Length",
+  "emoji": "🪿",
+  "premise": "A goose lives in a giant tuba! Open the right loops of pipe, blow, and he lands on his note.",
+  "idea": "Every valve of a giant tuba opens its own loop of pipe, drawn to scale, and longer pipe makes a lower note, as in a real one. The child adds or shuts decimal lengths until the tuba is exactly as long as the note needs, blows, and watches a goose squeeze through and land on the staff. Lining 0.75 and 0.5 up on the right gives a pipe that is far too long, and a very rude sound.",
+  "author": "Claude (shell)",
+  "shell": "goosetuba"
+}

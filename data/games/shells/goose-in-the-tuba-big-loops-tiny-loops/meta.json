@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.NF.C.5-2",
+  "title": "Goose in the Tuba: Big Loops, Tiny Loops",
+  "emoji": "🎵",
+  "premise": "Some loops of the tuba are huge. Some are tiny! Open the right ones and blow the goose out.",
+  "idea": "Loops of pipe are 3/10 or 4/100 of a meter long and drawn to scale, so a tenth is ten times as long as a hundredth. The child opens loops until the extra pipe is exactly what the note needs and blows. Adding 3 and 4 to get 7/100 opens a pipe almost five times too long, and the goose lands far too low.",
+  "author": "Claude (shell)",
+  "shell": "goosetuba"
+}
