@@ -285,13 +285,15 @@
   //   drag:  o.value() the number now, o.want(px, py) the number under the finger, o.inc / o.dec key ids (or o.set(v)),
   //          o.at() -> [x, y] where the white grip sits (null hides it), o.dir 'h', 'v' or 'turn'
   //   swipe: o.left, o.right, o.up, o.down key ids        tap: o.tap key id, or o.tap(px, py) -> key id
+  // A layer that listens only while the round is live. It looks right after every tap and 25 times a second, so a quick child's first tap is never lost.
+  function wake(st, look) { var soon = function () { setTimeout(look, 0); }; st.addEventListener('click', soon); st.addEventListener('pointerup', soon, true); look(); soon(); return setInterval(look, 40); }
   function touch(stage, o) {
     var doc = document, el = doc.createElement('div'), st = stage.el, grip = null, down = null; if (!st || !st.appendChild) return null;
     el.className = 'lk-touch'; el.setAttribute('aria-hidden', 'true'); el.style.cssText = 'left:calc(' + o.x + '*1cqw);top:calc(' + o.y + '*1cqw);width:calc(' + o.w + '*1cqw);height:calc(' + o.h + '*1cqw);z-index:' + (o.z || 8); st.appendChild(el);
     var press = function (id) { var sp = stage.sprites[id]; if (!sp || sp.el.classList.contains('sk-hidden')) return false; sp.el.click(); return true; };
     var live = function () { return !stage.locked && (!o.on || o.on()); }, at = function (e) { var b = st.getBoundingClientRect(), u = b.width / 100; return [(e.clientX - b.left) / u, (e.clientY - b.top) / u]; };
     if (o.at) { grip = doc.createElement('div'); grip.className = 'lk-grip'; grip.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#8c4f9d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">' + (o.dir === 'v' ? '<path d="M8 9l4-4 4 4M8 15l4 4 4-4"/>' : o.dir === 'turn' ? '<path d="M5 14a7 7 0 1 0 3-7M8 3v4h4"/>' : '<path d="M9 8l-4 4 4 4M15 8l4 4-4 4"/>') + '</svg>'; st.appendChild(grip); }
-    var place = function () { if (!el.isConnected) { clearInterval(tick); return; } var on = live(); el.style.pointerEvents = on ? 'auto' : 'none'; if (grip) { var p = on ? o.at() : null; grip.style.display = p ? 'grid' : 'none'; if (p) { grip.style.left = 'calc(' + p[0] + '*1cqw)'; grip.style.top = 'calc(' + p[1] + '*1cqw)'; } } }, tick = setInterval(place, 140); place();
+    var place = function () { if (!el.isConnected) { clearInterval(tick); return; } var on = live(); el.style.pointerEvents = on ? 'auto' : 'none'; if (grip) { var p = on ? o.at() : null; grip.style.display = p ? 'grid' : 'none'; if (p) { grip.style.left = 'calc(' + p[0] + '*1cqw)'; grip.style.top = 'calc(' + p[1] + '*1cqw)'; } } }, tick = 0; tick = wake(st, place);
     var follow = function (p) { var v = o.want(p[0], p[1]), n = 0, was; if (v == null || isNaN(v)) return; if (o.set) { if (v !== o.value()) { o.set(v); place(); } return; } while (o.value() !== v && n++ < 40) { was = o.value(); if (!press(was < v ? o.inc : o.dec) || o.value() === was) break; } place(); };
     el.addEventListener('pointerdown', function (e) { if (!live()) return; e.preventDefault(); try { el.setPointerCapture(e.pointerId); } catch (x) { /* fine */ } down = at(e); walked = [0, 0]; if (o.start) o.start(down); if (o.want && !o.relative) follow(down); });
     el.addEventListener('pointermove', function (e) { if (!down) return; if (o.want) follow(at(e)); else if (o.scrub) scrub(at(e)); });
@@ -365,7 +367,7 @@
     el.className = 'lk-touch'; el.setAttribute('aria-hidden', 'true'); el.style.cssText = 'left:calc(' + box[0] + '*1cqw);top:calc(' + box[1] + '*1cqw);width:calc(' + box[2] + '*1cqw);height:calc(' + box[3] + '*1cqw);z-index:' + (o.z || 11); st.el.appendChild(el); (X.areas = X.areas || []).push(el);
     el.addEventListener('pointerdown', function (e) { if (!live()) return; e.preventDefault(); try { el.setPointerCapture(e.pointerId); } catch (x) { /* fine */ } down = true; grab(at(e), true); });
     el.addEventListener('pointermove', function (e) { if (down && live()) grab(at(e), false); }); ['pointerup', 'pointercancel'].forEach(function (t) { el.addEventListener(t, function () { down = false; }); });
-    var tick = 0, look = function () { if (tick && !el.isConnected) { clearInterval(tick); return; } el.style.pointerEvents = live() ? 'auto' : 'none'; }; look(); tick = setInterval(look, 140); return f;
+    var tick = 0, look = function () { if (tick && !el.isConnected) { clearInterval(tick); return; } el.style.pointerEvents = live() ? 'auto' : 'none'; }; tick = wake(X.stage.el, look); return f;
   }
   S.shell.kit = { nope: nope, flock: flock, loupe: loupe, fail: fail, str: str, isNum: isNum, nice: nice, mix: mix, chip: chip, tile: tile, subset: subset, clock: clock, hm: hm, toMin: toMin, sound: sound, streak: streak, cheer: cheer, themed: themed, speak: speak, ear: ear, build: build, txt: txt, flow: flow, INK: INK, EDGE: '#c9a27c', LINE: '#7d5535', watch: watch, dial: dial, dialSteps: dialSteps, padNote: padNote, touch: touch, tape: tape, view: view, hot: hot, sign: sign, readout: readout, D: D,
     // look(name, o): this world's own look. See KIT.md, "The look". A sleek world also sets the theme that txt and D use.
