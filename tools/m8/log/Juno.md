@@ -23,3 +23,10 @@ Playwright prints its own error when service workers are blocked inside the sand
   In Write the Rules the price tiles go beside named vehicles, so the main trap is the two totals.
 - Same system with endless solutions (one road on top of the other) is not covered.
 - Untested: real fingers, sound.
+
+## Growth Check (`growthcheck.js`), 4 games, grade 8
+- Bar or Rope? (8.F.A.3-1), Make It Bend (8.F.A.3-2), Film the Story (8.F.B.4-2), Caption This (8.F.B.4-3).
+- The film strip is the graph. In Make It Bend any film with unequal steps wins, so children make their own examples.
+- Weak: Bar or Rope? asks for three frames before the drop, which is the longest round here. The rate in Caption This for things
+  that go down reads "-2 cm change each hour", a bit stiff. The little faces in the rumor film are tiny on a phone; the number on top carries it.
+- Untested: real fingers, sound.

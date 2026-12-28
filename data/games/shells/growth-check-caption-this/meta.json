@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.F.B.4-3",
+  "title": "Growth Check: Caption This",
+  "emoji": "💬",
+  "premise": "The film has a rule but no captions. Say what each number means, then play it back.",
+  "idea": "A finished film and its rule are on the desk. The child drags a number and a meaning to the start and to each step. On play, the captions act themselves out over the real film, so 25 dollars to show up and 40 for each hour makes a film that does not match.",
+  "author": "Claude (shell)",
+  "shell": "growthcheck"
+}
