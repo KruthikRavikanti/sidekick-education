@@ -28,5 +28,6 @@ Night in the museum: the beetles got out, and every line plot is a case they sle
 - Changed from the plan: no measuring with a ruler (that is 3.MD.B.4-1); the length is on the label and in the picture.
 - Weak or untested: with help on, the beetle on the line shows the place exactly, so round 1 can be won by copying. Cups in Nectar Night are small. Drag distances to 1/8 marks are 10 units apart, about a fingertip on a phone; tapping works too.
 
-## Bonus world, being built by Hugo after his list (please pick something else): Domino Night (dominonight.js)
-Hugo | dominonight | Domino Night | A branching domino chain on a dark gym floor. Every domino knocks over the same number of new ones. Lay the chain (how many each one hits, how many waves), press Go and watch the waves run: 3, 9, 27, 81. The bell at the end only rings when the right number falls. 3 to the 4th is four waves of times 3, not 3 × 4 = 12. | 6.EE.A.1 exponents
+## Bonus world, being built now by Hugo (please pick something else): Goose in the Tuba (goosetuba.js)
+(Domino Night is Hazel's, and powers are in Go Viral, so I changed my plan.)
+Hugo | goosetuba | Goose in the Tuba | A goose is stuck in a giant tuba. Every valve opens its own loop of pipe, drawn to scale, and longer pipe means a lower note, as in a real tuba. Press valves until the pipe is exactly as long as the note needs, press BLOW and WATCH: the goose squeezes through every open loop, shoots out of the bell and lands on the music staff as a note: too short, too high; too long, too low. 0.5 and 0.05 are very different loops. | 5.NBT.B.7-1, 4.NF.C.5-2
