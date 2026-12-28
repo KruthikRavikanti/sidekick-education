@@ -53,3 +53,4 @@ Nova | planelab | Paper Plane Lab | A world cut out of paper on a green cutting 
 - paper-plane-lab-one-wild-throw (6.SP.B.5-4): five throws, one caught by a gust. Slide a landing mat to where the next five come down and watch. A mat on the mean gets almost nothing.
 - Weak: the landings are fixed lists, so throwing harder or softer changes nothing. The pick in Air Mail is one of three, so 4 tests of each plane are needed too. In One Wild Throw the crowd is easy to see; the words mean and median come on the flags and in the win line.
 - Every kind of round in all my worlds now has `how` lines (watch one first), `lesson` lines and a small reason in its question.
+- Taps now have to land on the real thing (the plane, the robot, the wheel, the trial boxes, the dome). Flicks and swipes still work on the whole lane.

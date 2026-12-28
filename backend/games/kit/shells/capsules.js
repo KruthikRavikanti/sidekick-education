@@ -99,7 +99,7 @@
         var go = function (dv) { return function () { var v = d.n + dv; if (v < 0 || v > r.all) { sound('no'); return; } last = dv > 0 ? d.n : d.n - 1; d.n = v; d.moved = true; mood = ''; out = null; sound('pop'); var q = pack(r.all).at[last]; jiggle(st, 32 + q[0] * 18, cy + q[1] * 18, dv > 0 ? GOLD : BLUE); }; };
         var ouch = poke(X, 14, 78, 36, 19, ['"Mmm. Do gold ones taste better?"', '"I can hold my breath for 20 capsules."', '"Stop that. I am working."']);
         X.key('goldDown', '− 1 gold', 27, 44, false, 'One gold capsule less', go(-1), 4.6, 107); X.key('goldUp', '+ 1 gold', 73, 44, true, 'One gold capsule more', go(1), 4.6, 107);
-        K.touch(st, { x: 9, y: 33, w: 46, h: 42, z: 8, on: function () { return X.started() && !X.won(); }, scrub: { x: ['goldDown', 'goldUp'] }, per: 7, tap: 'goldUp' });
+        K.touch(st, { x: 9, y: 33, w: 46, h: 42, z: 8, on: function () { return X.started() && !X.won(); }, scrub: { x: ['goldDown', 'goldUp'] }, per: 7, tap: function (x, y) { return Math.hypot(x - 32, y - cy) < 20 ? 'goldUp' : null; } });
         return {
           draw: function () {
             var I = paints(), s = I.def, i, balls = [], show = X.teach >= 1 || X.help || X.won(), g = P.grad([P.light(GOLD, 0.2), GOLD]), v = d.n / r.all; for (i = 0; i < r.all; i++) balls.push(i < d.n ? 0 : 1);
