@@ -5,6 +5,7 @@
   Still weak: in Tiny Cups a child can press Smaller until the pour works. The pour that runs out (or that Blurp drinks) is what teaches then.
 - **goatclimb** (great): a miss used to show the answer (the apple or the hut popped up on the right ledge). Now somebody else lives there: a butterfly, or an owl, "That was 2 hops, not 3."
   Every ask has a reason (the apple, home, the baby goat). A tap has to land on the goat or on a ledge; the sky does nothing. The flag game says "flag up" and "flag down". Flags and signs no longer cover goats.
+  The how-to line was missing from the top sign in round 1 of all five games (its opening did not start with "Pick"); it is there now. Home is a real hut behind the goat when the answer is right.
   Still weak: with 14 ledges the ledge numbers are small on a phone (about 3.7 units).
 - **coastergraph** (great): real little simulations, and Doug is very funny. Fixed: the last round has a story in every ask now (it was twice the same bare line); the small words on the axes and the
   station are bigger. Still weak: Sketch the Story opens with 8 columns to fill, a child who draws slowly may lift the finger halfway.
@@ -20,6 +21,8 @@
 - **shapesafari** (great): the tortoise was cut off at the right edge of the stage, she fits now. The lesson says that a square has 4 equal sides AND 4 square corners. Still weak: in Whose Net the rangers shout
   "Mine!" while the child drags, so a patient child can move monkeys until the right one shouts.
 
+**Next for me** (Otis comes from the front of the bonus list, Moss from the end, I take the middle, so we do not meet): crankorgan snowglobe marblemayhem marblemill stopmotion teachbobo.
+
 ## For the lead (shared files, I did not touch them)
 - `sp.moveTo(x, y, { jump: true })` does not jump for anything that can be tapped: `.lk .sk-tap{transition:left .32s ...}` in look.js wins over `.sk-sprite.sk-nomove{transition:none}` in kit.css. So the hidden
   button of `K.flock` and the like glides for .32 s. A child does not notice, but the robot misses when it taps fast (I saw it in Zap It Small, Recipe Scroll and Tip the Carts and worked around it there).
@@ -27,3 +30,4 @@
 - The note under the big button (`.sk-back`) is a flex row and `feedback()` puts rich text right into it, so the blank next to a fraction disappears: "4 1/6.6 shards made a new whole". Smallest fix:
   one `<span>` around the text. Crystal Cave has no-break blanks as a workaround; other fraction worlds will still show it.
 - `check.py --look` says FIX when the only message is Chrome's note about sound before the first tap ("The AudioContext was not allowed to start"). lesson.mjs already skips that one, play.mjs does not.
+- look.js knows the opening step only when `intro` starts with the word "Pick". Goat Climb said "Dress up your goat" and kept that on the sign during round 1. Fixed there. `cfg.intro` could be counted instead.

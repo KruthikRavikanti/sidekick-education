@@ -240,7 +240,7 @@
   S.shell.add('goatclimb', function (spec) {
     SKY = SKIES[spec.sky] ? spec.sky : 'dawn'; C = SKIES[SKY];
     return K.build('goatclimb', spec, {
-      picks: ['🔔', '🎀', '🌼', '🍀', '⭐', '🍓'], pickKey: 'gifts', pickLabel: 'Hang this on the goat', lines: ['Pick something for your goat to wear!', 'Tap the goat 3 times. Boing!'], intro: 'Dress up your goat. Then make it jump!',
+      picks: ['🔔', '🎀', '🌼', '🍀', '⭐', '🍓'], pickKey: 'gifts', pickLabel: 'Hang this on the goat', lines: ['Pick something for your goat to wear!', 'Tap the goat 3 times. Boing!'], intro: 'Pick something for your goat. Then make it jump!',
       host: '🐐', hostLabel: 'Grandpa Goat', emoji: '🐐', done: 'The whole herd made it up!', last: 'Last climb. You can do it!', ear: true, askSize: 4.3, cheerAt: [68, 34],
       read: function (o, name) { var m = MODES[o.kind]; if (!m) fail(name + ' needs a `kind`: ' + Object.keys(MODES).join(', ')); var r = m.read(o, name); r.kind = o.kind; return r; },
       data: via('data'), say: via('say'), ask: via('ask'), action: via('action'), win: via('win'), why: via('why'), steps: via('steps'), lesson: via('lesson'), how: via('how'),
