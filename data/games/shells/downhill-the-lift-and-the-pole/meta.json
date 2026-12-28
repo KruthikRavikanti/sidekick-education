@@ -2,8 +2,8 @@
   "subskillId": "8.EE.B.5-1",
   "title": "Downhill: How Far in One?",
   "emoji": "🚠",
-  "premise": "New lifts are going up. Plant each flag, then find how far the lift climbs in just one second.",
-  "idea": "The graph is a snowy mountain with a lift rope on it. The child plants the flag from the story, then raises a pole at 1 until it meets the rope. The unit rate is the height of the rope above 1, and the lift then climbs that same step again and again.",
+  "premise": "New lifts are going up. How far does each one climb in just one second?",
+  "idea": "The graph is a snowy mountain with a lift rope on it. The child raises a pole at 1 until it meets the rope. From round 3 on the child plants the flag from the story first, and only then does the pole come out of the snow. The unit rate is the height of the rope above 1, and the lift then climbs that same step again and again.",
   "author": "Claude (shell)",
   "shell": "downhill"
 }

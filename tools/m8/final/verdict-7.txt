@@ -8,7 +8,7 @@ clock-tower-count-by-fives | MID | round 1 is pick one of four; open with turnin
 comic-cutter-four-panel-stories | GOOD | clear and funny stories; only tapping cards in order
 crystal-cave-copy-the-shard | GOOD | copies of a shard fill the real length; done with plus and minus keys
 dewdrop-lock-turn-and-turn-again | FAB | spin the ring, the drop falls; angles add up in your hand
-downhill-the-lift-and-the-pole | MID | flag and pole at once, six small keys; show the pole after the flag
+downhill-the-lift-and-the-pole | GOOD | rounds 1 and 2: only the pole at 1; from round 3 the flag first, and the pole pops out when it stands
 duck-pond-hats-windy-day | FAB | blow the ducks around, count again, still the same number
 fence-the-farm-grass-for-the-pen | MID | buying squares with +10 and +1; let the finger paint the grass
 fireworks-barge-burst-together | FAB | build two rows, rehearse, and see where they burst together

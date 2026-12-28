@@ -7380,7 +7380,7 @@
   },
   "kinds": {
    "rate": {
-    "does": "Plant the flag from a story, then raise the pole at 1 to the unit rate (whole or half, 12 up at most).",
+    "does": "Raise the pole at 1 to the rope: the unit rate (whole or half, 12 up at most). `given: true` first; without it the child plants the flag before.",
     "keys": [
      "kind",
      "to",
