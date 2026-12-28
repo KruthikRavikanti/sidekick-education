@@ -33,3 +33,9 @@ A golden city at sunset and one silly post. A power is a wave of sharing: everyo
 - Rewind (8.EE.A.1-2): step back from 5² to 5⁰ and on into the screen; −9 phones are ghosts, 0 is "404".
 Weak: small raised figures above 3 use the phone's own font. The writing rounds of Waves of Sharing are two number wheels, the least hands-on part of the world.
 Lessons ("Let's do one together") are written for all kinds of rounds in my four worlds.
+
+## One Take (onetake.js), my bonus world, 2 games, done
+Felix | onetake | One Take | A black and white film shot on a hotel wall in the rain, with one red coat. Two window lifts move by their rules. You set the shot, call Action, and watch the film run once; the photo shows who was in the frame. | 8.EE.C.8-1 8.F.A.2-2
+- Both in the Frame (8.EE.C.8-1, second game): camera on a floor (y), flash at a second (x). With only the right second you get a photo of one pigeon. From round 3 the two lines stay hidden until the film has run.
+- First Positions (8.F.A.2-2, second game): a rule, a table, words or a graph; put both lifts on their starting floors and give the star to the higher start. A lift that starts on its speed number ends in the dark.
+Weak: all crossings are on whole seconds and floors. The film takes 2 to 4 seconds, but the "Next" button is there at once, so a hurried child can skip it.
