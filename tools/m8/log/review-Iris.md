@@ -23,8 +23,7 @@
 - The new main button in the picture (`X.go`) is in Club Fair (Fill the Lawn: when every sign hangs, "Do the wave" takes the empty tray), Free Throw Lab (Who Made It Up), Rivals (Two Trophies) and Split the Bill (One Each).
 
 Not on my row, looked at because nobody had:
-- **shrinkray** (great, true to scale crumbs!): the fudge question ran out of its card (three lines and a fraction), now it fits; the lens sat on its own word "10 times smaller"; minus and "+ slice" keys do not touch; door signs fit
-  their boards. Still weak: Build a Lens says "bigger" with 1 slice more than whole, so two taps can win a lens. The size in cm that comes out is what teaches.
+- **shrinkray**: Cleo and I fixed the same things at the same time (funny: even the same new sentence). Hers is the one that stays.
 - **splitbill** (great, Dave is the best running joke of all my worlds): "$3,780 short" hid under the stamp, fixed; when the last digit is written, "Print it" takes the place of the three keys that are done.
   Still weak: nothing big. FEEL: Split the Bill, One Each: dealing 6 rows one by one for one digit, is that satisfying or slow?
 - **crocgate** (great): the string of lights ran right behind the round marks, now it swings up; the rope of the lift no longer cuts through "thousands, hundreds, tens"; "100,000" fits its board.
