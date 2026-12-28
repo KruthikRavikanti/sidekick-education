@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.NBT.A.3-2",
+  "title": "Agent ID Lab: Say the Name",
+  "emoji": "🎙️",
+  "premise": "The door only opens for a voice. Put the right words on the tape!",
+  "idea": "The child splices word labels onto a voice tape. The light table shows what the words mean: six is a small card, six hundred stretches to 600. Six, one, five stay three little cards, so the slip of leaving out place words looks different from 615.",
+  "author": "Claude (shell)",
+  "shell": "agentcards"
+}

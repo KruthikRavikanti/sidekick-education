@@ -1,0 +1,9 @@
+{
+  "subskillId": "GA-3-NR.1.1-1",
+  "title": "Agent ID Lab: No Empty Windows",
+  "emoji": "🔦",
+  "premise": "Light is leaking out of the lab! Cover every window with a digit.",
+  "idea": "Four windows stand for thousands, hundreds, tens and ones. The child covers them with digit blocks. An empty window lets the light out, and then the blocks slide shut: 3,045 without its 0 reads 345. Other rounds pull a number apart into expanded form.",
+  "author": "Claude (shell)",
+  "shell": "agentcards"
+}

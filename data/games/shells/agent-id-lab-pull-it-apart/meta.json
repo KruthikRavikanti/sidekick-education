@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.NBT.A.3-3",
+  "title": "Agent ID Lab: Pull It Apart",
+  "emoji": "🔎",
+  "premise": "A number is hiding its zeros! Pull each card long to find them.",
+  "idea": "Each digit of 352 comes out on its own sliding card. The child pulls the card until it reaches the ones place, so the 3 grows into 300 and the 5 into 50. A strip prints the sum of the cards, and 3 + 5 + 2 only makes 10.",
+  "author": "Claude (shell)",
+  "shell": "agentcards"
+}
