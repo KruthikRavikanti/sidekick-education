@@ -59,6 +59,7 @@
   };
   var cart = function (x, y, w, h, t, k, more) { var c = GEMS[k], a = P.grad([P.light('#7d88a8', 0.25), '#5b6482', '#3d4460']); return '<g ' + (more || '') + '>' + a.def + (t > 0 ? gem(x - w * 0.22, y - h + 0.6, w * 0.13, k) + gem(x + w * 0.2, y - h + 0.4, w * 0.13, k) + gem(x, y - h - 0.4, w * 0.15, k) : '') + D.poly([[x - w / 2, y - h], [x + w / 2, y - h], [x + w * 0.4, y - 1.6], [x - w * 0.4, y - 1.6]], a.url, 'stroke="#2a2038" stroke-width=".5"') + D.rect(x - w / 2 - 0.4, y - h - 0.5, w + 0.8, 1.4, c, 0.7) + D.circ(x - w * 0.24, y - 1, 1.5, '#2a2038') + D.circ(x + w * 0.24, y - 1, 1.5, '#2a2038') + D.circ(x - w * 0.24, y - 1, 0.6, '#c9d0e4') + D.circ(x + w * 0.24, y - 1, 0.6, '#c9d0e4') + K.txt(x, y - h * 0.24, t, h * 0.72, '#ffffff') + '</g>'; };
   var comma = function (s) { s = String(s); return s.length < 4 ? s : s.slice(0, -3) + ',' + s.slice(-3); };
+  var cap = function (t) { return t.charAt(0).toUpperCase() + t.slice(1); };
   var digits = function (v, n) { return ('000000' + v).slice(-n).split('').reverse().map(Number); };   // index 0 is the ones place
 
   S.shell.add('dwarfmine', function (spec) {
@@ -72,8 +73,8 @@
       if (r.kind === 'take') { n = A.slice(); for (i = 0; i < r.n; i++) { if (!bad && n[i] < B[i]) { for (k = i + 1; k < r.n && n[k] === 0; k++); for (; k > i; k--) { out.push({ tap: 'smash' + k }); n[k] -= 1; n[k - 1] += 10; } } out.push({ tap: 'load' + i }); n[i] -= B[i]; } return out; }
       var sh = r.kind === 'train' && bad && r.slip === 'park' ? 1 : 0, go = r.kind === 'train' ? sh - r.start : 0; if (go) out.push({ tap: go < 0 ? 'right' : 'left', times: Math.abs(go) });
       B = digits(r.b * Math.pow(10, sh), r.n); n = A.map(function (v, j) { return v + B[j]; });
-      if (r.kind === 'train') out.push({ tap: 'tip' }); else for (i = 0; i < r.n; i++) out.push({ tap: 'tip' + i });
-      if (!(bad && r.slip === 'crate')) for (i = 0; i < r.n - 1; i++) if (n[i] >= 10) { out.push({ drag: 'crate' + i, to: 'bin' + (i + 1) }); n[i] -= 10; n[i + 1] += 1; }
+      if (r.kind === 'train') out.push({ tap: 'tip' });
+      for (i = 0; i < r.n; i++) { if (r.kind === 'add') out.push({ tap: 'tip' + i }); if (!(bad && r.slip === 'crate') && i < r.n - 1 && n[i] >= 10) { out.push({ drag: 'crate' + i, to: 'bin' + (i + 1) }); n[i] -= 10; n[i + 1] += 1; } }
       return out;
     };
     return K.build('dwarfmine', spec, {
@@ -96,6 +97,12 @@
       win: function (G) { var r = G.r; return comma(r.a) + (r.kind === 'take' ? ' − ' : ' + ') + comma(r.b) + ' = ' + comma(r.ans) + '. Rich!'; },
       why: function (G) { var r = G.r; return r.slip === 'crate' ? 'Ten gems make one bigger gem. Send that crate over!' : r.slip === 'park' ? 'Ones go under ones. Slide the train to the right.' : 'You cannot flip it. Smash a bigger gem to get ten.'; },
       steps: function (G, slip) { return moves(G.r, slip); },
+      lesson: function (G) {
+        var r = G.r, A = digits(r.a, r.n), B = digits(r.b, r.n), i, k, c = 0;
+        if (r.kind === 'take') { for (i = 0; i < r.n && A[i] >= B[i]; i++); for (k = i + 1; k < r.n && !A[k]; k++); return ['The ' + NAMES[i] + ' dwarf wants ' + B[i] + '. Only ' + A[i] + (A[i] === 1 ? ' is' : ' are') + ' here.', k > i + 1 ? 'The track next to it is empty. So start further left, at the ' + NAMES[k] + '.' : 'Smash one ' + ONE[k] + '. It bursts into 10 ' + NAMES[i] + '.', 'Now there are ' + (A[i] + 10) + '. Take ' + B[i] + ', and ' + (A[i] + 10 - B[i]) + ' stay.']; }
+        for (i = 0; i < r.n - 1 && A[i] + B[i] + c < 10; i++); var t = A[i] + B[i], one = [cap(NAMES[i]) + ': ' + A[i] + ' and ' + B[i] + ' make ' + t + ' gems.', 'Ten of them fill a crate. ' + (t - 10 ? t - 10 : 'None') + (t === 11 ? ' stays.' : ' stay.'), 'The crate rides over and turns into one ' + ONE[i + 1] + '.'];
+        return r.kind === 'add' && t >= 10 ? one : ['Ones go with ones. Roll the last cart over the ones track.', 'Now tip. Every gem lands on its own track.', t >= 10 ? 'Ten on a track? Send that crate one track over.' : 'No track has ten. So we just read the signs.'];
+      },
       ready: function (r, d) { return d.did.every(function (v) { return v; }); },
       check: function (r, d) { return d.did.every(function (v) { return v; }) && d.n.every(function (v) { return v >= 0 && v < 10; }) && reads(d) === r.ans; },
       trap: function (r, d) { return d.did.every(function (v) { return v; }) && reads(d) === r.trap && (r.slip === 'park' || d.n.some(function (v) { return v < 0 || v > 9; })); },

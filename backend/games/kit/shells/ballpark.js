@@ -114,6 +114,15 @@
         if (r.kind === 'power') { r.F.forEach(function (f, k) { o.push({ tap: 'f' + k, times: f.best === f.lo ? 1 : 2 }); }); o.push({ tap: 'zU', times: r.z + (slip ? 1 : 0) }); return c(want(r)); }
         o.push({ drag: 'bar0', to: 'line' }, { drag: 'bar1', to: 'line' }, { tap: 'zone' + r.zone }); return c(want(r));
       },
+      lesson: function (G) {
+        var r = G.r, l = r.L, lou = function () { return !calls(r) ? '' : r.near ? ' Lou is close. Could be!' : ' Lou is far off. No way!'; }, w = 'no one two three four five six seven eight nine ten'.split(' '), dn = { 2: 'half', 3: 'third', 4: 'fourth', 5: 'fifth', 6: 'sixth', 8: 'eighth', 10: 'tenth' }, fw = function (f) { return w[f[0]] + ' ' + dn[f[1]] + (f[0] > 1 ? 's' : ''); };
+        if (r.kind === 'base') { var a = l[0], h = a.lo + a.u / 2; return [comma(a.n) + ' stands between ' + comma(a.lo) + ' and ' + comma(a.lo + a.u) + '.', 'Halfway is ' + comma(h) + '. He is ' + (a.n < h ? 'before it.' : a.n === h ? 'right on it. A tie runs up.' : 'past it.'), 'So slide to ' + comma(a.best) + '.']; }
+        if (r.kind === 'double') return [comma(l[0].n) + ' is closer to ' + comma(l[0].best) + '. Slide!', comma(l[1].n) + ' is closer to ' + comma(l[1].best) + '.', comma(l[0].best) + ' ' + r.op + ' ' + comma(l[1].best) + ' is ' + comma(r.total) + '. Hit it that far!'];
+        if (r.kind === 'bats') { var b = r.terms.map(function (t) { return t.replace(/^[+−] /, ''); }), sum = r.want.reduce(function (x, v, i) { return x + v * r.sign[i]; }, 0); return [b[0] + ' is about ' + comma(r.want[0]) + '. Hang up that bat.', b[1] + ' is about ' + comma(r.want[1]) + (r.sign[1] < 0 ? '. It goes back.' : '. It goes next.'), 'That makes about ' + comma(sum) + '.' + lou()]; }
+        if (r.kind === 'catch') return String(r.tip || '').split('|').map(function (t) { return t + '.'; }).slice(0, 2).concat(['So it lands near ' + comma(r.est) + '.' + lou()]);
+        if (r.kind === 'power') return [comma(r.x) + ' is about ' + comma(r.F[0].best) + '. ' + r.y + ' is about ' + r.F[1].best + '.', front(r.F[0].best) + ' × ' + front(r.F[1].best) + ' = ' + r.front + '. Now add the ' + r.z + ' zeros.', 'That is ' + comma(r.front * Math.pow(10, r.z)) + '.' + lou()];
+        var e = ['0', 'one half', '1', 'one and a half', '2']; return ['Lay down ' + fw(r.a) + '. Then ' + fw(r.b) + ' goes on.', 'Together they end between ' + e[r.zone] + ' and ' + e[r.zone + 1] + '.', 'Put the glove there.' + lou()];
+      },
       ready: function (r, d) { return calls(r) ? !!d.call : r.kind === 'double' ? d.t > 0 : d.moved; },
       check: function (r, d) { return placed(r, d) && (!calls(r) || d.call === want(r)); },
       trap: function (r, d) { return r.kind === 'base' ? valOf(r.L[0], d.p[0]) === r.trap : r.kind === 'double' ? valOf(r.L[0], d.p[0]) === r.trap[0] && valOf(r.L[1], d.p[1]) === r.trap[1] && d.t * r.unit === r.trap[2] : calls(r) ? !!d.call && d.call !== want(r) : d.f[0] === r.F[0].best && d.f[1] === r.F[1].best && d.z === r.z + 1; },

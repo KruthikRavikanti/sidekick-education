@@ -113,6 +113,17 @@
         return out;
       },
       check: good, trap: slip,
+      // "Let's do one together": what a hand does, said out loud with the numbers of this round
+      lesson: function (G) {
+        var r = G.r, v = goal(r), s = String(v), w = s.replace('.', ''), places = dec(v) ? ['ones', 'tenths', 'hundredths', 'thousandths'] : ['ones', 'tens', 'hundreds', 'thousands', 'ten thousands', 'hundred thousands'].slice(0, w.length).reverse(), hole = -1, i;
+        for (i = 1; i < w.length; i++) if (w.charAt(i) === '0' && hole < 0) hole = i;
+        if (r.kind === 'stack') return [cap(words(r.want[0])) + ' is a long card: ' + r.want[0] + '.', cap(r.want.slice(1).map(words).join(' and ')) + (r.want.length > 2 ? ' go' : ' goes') + ' on top, right sides lined up.', 'From above you read ' + v + '.' + (hole > 0 ? ' The 0 shows an empty place.' : '')];
+        if (r.kind === 'tape' && dec(v)) { var a = s.split('.'), u = r.want[r.want.length - 1]; return [+a[0] ? cap(words(+a[0])) + ' whole. At the point, say and.' : 'After the point you read ' + words(+a[1]) + '.', 'Count the places after the point: ' + a[1].length + '.', a[1].length + (a[1].length > 1 ? ' places' : ' place') + ' means ' + u + '. That word comes last.']; }
+        if (r.kind === 'tape') return v >= 1000 ? ['Read what stands before the comma: ' + Math.floor(v / 1000) + '.', 'Say ' + words(Math.floor(v / 1000)) + ', then the word thousand.', 'Then the rest: ' + words(v % 1000) + '.'] : ['The ' + s.charAt(0) + ' stands for hundreds.', 'So say ' + words(+s.charAt(0)) + ', and then hundred.', 'What is left is ' + v % 100 + '. Say ' + words(v % 100) + '.'];
+        if (r.kind === 'pull') { var q = parts(v); return ['The ' + q[0].d + ' stands in the ' + places[q[0].i] + ' place.', 'So it is worth ' + partText(v, q[0], q[0].need) + '. Pull until it lines up.', 'Add the cards and you get ' + comma(v) + ' back.']; }
+        if (r.kind === 'plug') return [r.from === 'parts' ? partText(v, parts(v)[0], parts(v)[0].need) + ' means a ' + parts(v)[0].d + ' in the ' + places[parts(v)[0].i] + ' window.' : (dec(v) ? 'The last word is ' + face(r).split(' ').pop() + '. So we need every window.' : 'Start with the thousands: ' + words(+s.charAt(0)) + '.'), hole >= 0 ? 'No ' + places[hole] + ' here? That window gets a 0.' : 'Every place gets its digit.', 'Every window is dark. It reads ' + comma(v) + '.'];
+        var hi = Math.floor(v / 1000), lo = v % 1000; return ['First the thousands: ' + hi + '. Dial it before the comma.', 'After the comma comes ' + lo + '. That side has three wheels too.', lo < 100 ? 'So dial ' + ('00' + lo).slice(-3) + '. The zeros keep the places.' : 'Every wheel has a digit: ' + comma(v) + '.'];
+      },
       scene: function (X) {
         var r = X.r, st = X.stage, d = X.d, V = K.view(X, 0, 24, 100, 100, 3, true), mine = (crew0 + X.index) % 5, scan = 0, tries = 0, GL = { stack: 27, tape: 25, pull: 62, plug: 28, dial: 51 }[r.kind], kit = {}, big = { x: 50, y: 60 };
         var crowd = X.memo.crowd = X.memo.crowd || {};
