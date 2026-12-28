@@ -1,5 +1,6 @@
 """What the model is told. The kit reference and two real games do most of the talking."""
 import json
+from functools import lru_cache
 from pathlib import Path
 
 from .frame import KIT_DIR, ROOT
@@ -155,6 +156,33 @@ def load_library():
     return _load(EXAMPLES_DIR) + _load(LIBRARY_DIR)
 
 
+@lru_cache(maxsize=1)
+def _shell_games():
+    return tuple(_load(ROOT / 'data' / 'games' / 'shells'))
+
+
+def worlds_for(subskill, count=3):
+    """The game shells that already teach this skill (then the same standard): how to fill each one, and a finished game in it.
+
+    The kit has far too many shells to describe in every prompt, so a writer sees only the ones made for the skill at hand.
+    A shell's own opening comment lists its keys and limits. The writer keeps the world and picks the numbers for the child.
+    """
+    target = str(subskill.get('subskill_id') or '')
+    if not target:
+        return []
+    exact = [item for item in _shell_games() if item['subskillId'] == target]
+    near = [item for item in _shell_games() if item['subskillId'] != target and item['subskillId'].rsplit('-', 1)[0] == target.rsplit('-', 1)[0]]
+    picked, shells = [], set()
+    for item in exact + near:
+        if item['shell'] in shells or len(picked) >= count:
+            continue
+        shells.add(item['shell'])
+        source = (KIT_DIR / 'shells' / f"{item['shell']}.js").read_text(encoding='utf-8')
+        note = source[source.find('/*') + 2:source.find('*/')] if source.startswith('/*') else ''
+        picked.append({'shell': item['shell'], 'madeFor': item['subskillId'], 'howToFill': ' '.join(note.split())[:2600], 'example': item['code'][:4000]})
+    return picked
+
+
 def _is_math(subskill_id):
     return subskill_id[:1].isdigit() or subskill_id.startswith('K.')
 
@@ -185,6 +213,11 @@ def homework_brief(homework):
 
 def draft_user(subskill, context=None, homework=None):
     payload = {'task': 'Design and write one game for this skill.', 'skill': skill_brief(subskill)}
+    worlds = worlds_for(subskill)
+    if worlds:
+        payload['task'] += (' `worlds` holds game shells made for this skill. Use one with `Sidekick.shell`: read `howToFill`, start from'
+                            ' `example`, and write fresh rounds with numbers, hints and a story for this child.')
+        payload['worlds'] = worlds
     if homework_brief(homework):
         payload['task'] += (' A child just worked on the problems under `homework`. Climb from the building block to that kind of'
                             ' problem, and make the last round the same kind of problem with fresh numbers.')

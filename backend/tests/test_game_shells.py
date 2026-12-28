@@ -1,4 +1,5 @@
 """Game shells (Sidekick.shell) ship inside the kit, and every shell has a reference game the robot can win."""
+import json
 import os
 
 import pytest
@@ -23,7 +24,17 @@ def test_a_page_carries_only_the_shell_its_game_names():
 
 def test_every_shell_has_a_reference_game():
     assert SHELL_GAMES, 'data/games/shells has no reference game'
-    assert {item['shell'] for item in SHELL_GAMES.values()} == {'shootout', 'kitchen', 'rescue', 'clinic', 'train', 'gallery', 'drive', 'pitstop', 'recycle', 'clocktower', 'dispatcher', 'oven', 'deli', 'dayline', 'scale', 'mixer', 'storybook', 'candy', 'bank', 'rocket', 'movers', 'bus', 'picnic', 'stage', 'eggs', 'garden', 'choco', 'golf', 'smoothie', 'shapes', 'vote', 'fence', 'hills', 'tank', 'snail', 'stickers', 'zap', 'munch', 'blanket', 'reader', 'news', 'wordlab', 'burger', 'comic', 'wordtrain', 'feelings', 'casefile', 'ladybug', 'hotel', 'duel', 'blockzoo', 'frog', 'lemonade', 'pizza', 'mirror', 'machine', 'junk', 'dragon', 'wand', 'heist', 'tiny', 'balloon', 'lunchbox', 'ramp', 'towers', 'giftwrap', 'toys', 'zip', 'frosting', 'wheel', 'snip', 'jelly', 'corners', 'socks', 'vending'}
+    files = {path.stem for path in (frame.KIT_DIR / 'shells').glob('*.js')} - {'core', 'look', 'pieces'}
+    assert {item['shell'] for item in SHELL_GAMES.values()} == files and len(files) >= 79
+
+
+def test_a_writer_sees_only_the_worlds_for_the_skill():
+    worlds = prompts.worlds_for({'subskill_id': '7.RP.A.3-2'})
+    assert 1 <= len(worlds) <= 3 and worlds[0]['madeFor'] == '7.RP.A.3-2'
+    assert all(world['howToFill'] and f'"{world["shell"]}"' in world['example'].replace("'", '"') for world in worlds)
+    assert len(json.dumps(worlds)) < 24000
+    assert prompts.worlds_for({'subskill_id': 'no.such-1'}) == []
+    assert 'worlds' in prompts.draft_user({'subskill_id': '7.RP.A.3-2'}) and 'worlds' not in prompts.draft_user({'subskill_id': 'no.such-1'})
 
 
 @pytest.mark.parametrize('slug', sorted(SHELL_GAMES))
