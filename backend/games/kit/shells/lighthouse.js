@@ -293,7 +293,7 @@
             s += D.circ(ox, oy, 4.2, '#fff3a6', 'opacity=".5"') + D.circ(ox, oy, 2.4, '#ff5d73', 'stroke="#ffffff" stroke-width=".8"');
             s += W === 360 ? '' : P.plank(W === 90 ? 70 : 82, oy + 3.6, 17, 4.6, 'all ' + W + '°', 3.2);
             // the number sign, where the corner leaves room
-            p = [SX, SY]; if (fog) s += D.rect(SX - 16.500, SY - 8, 33, 22, 'rgba(255,247,220,.4)', 4) + K.txt(SX - 11, SY + 10.6, '◀', 4, '#ffffff') + K.txt(SX + 11, SY + 10.6, '▶', 4, '#ffffff'); s += D.rect(p[0] - 14, p[1] - 5.500, 28, 11, '#fff7dc', 2.4, 'stroke="#2ec7a0" stroke-width="1"') + K.txt(p[0], p[1] - 0.8, 'your light', 2.9, '#4a6b60') + K.txt(p[0], p[1] + 4, d.n + '°', 5, '#0b5a48');
+            p = [SX, SY]; if (fog) s += D.rect(SX - 16.500, SY - 8, 33, 22, 'rgba(255,247,220,.4)', 4) + K.txt(SX - 11, SY + 10.6, '◀', 4, '#ffffff') + K.txt(SX + 11, SY + 10.6, '▶', 4, '#ffffff'); s += D.rect(p[0] - 14, p[1] - 5.500, 28, 11, '#fff7dc', 2.4, 'stroke="#2ec7a0" stroke-width="1"') + K.txt(p[0], p[1] - 0.8, 'your light', 3.3, '#4a6b60') + K.txt(p[0], p[1] + 4, d.n + '°', 5, '#0b5a48');
             if (show) { q = r.known.concat([done ? r.ans : '?']).join(' + ') + ' = ' + W; s += D.text(W === 360 ? 82 : 50, W === 360 ? 95 : 97.200, q, W === 360 ? 3 : 4.200, '#ffffff', 'middle', '#26356e'); }
             V.set(s);
           },

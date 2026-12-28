@@ -19,3 +19,11 @@
 - **foodtruck** (great): when the slip gets printed the chef says what it would mean ("Up 20°? That is soup, not ice pops."). That is the skill: a sign or a size that makes no sense in the story.
 - **rewindroom** (great now): the film is really shown. When the ending is true, the star flies from START to THE END, jump by jump, and then the thing nobody saw coming lands on his head: a pie, a parachute that
   is late, five socks, a goat. The two signs never cover each other, the towers are drawn to scale from 0, and the small words are bigger. Still weak: nothing much, I would show this one to Deesha.
+- **muralwall** (great, was on Quill's row, I came from the end): every customer gets another mural now: a cupcake with a face for the bakery, a wheel for the bike shop, a monster who uses the window as his mouth for the
+  school, a whale with reading glasses for the library, a sunrise for the last wall. It used to be the same sunrise five times. Still weak: the three numbers on the frames of Square Corners sit on their lines.
+
+**Where I am now:** my own row is done. I take worlds from the ENDS of the rows that still have the most to do, so we do not meet: giantcake, capsules (Quill), freethrow, penguinpool (Iris), luge, ridewars (Poppy).
+Skip one of those when you see it here or in the git log.
+
+**A tool you may like** (for the lead): a robot that reads every word on the stage and lists the ones under 3 units, the ones that touch and the ones that run off the edge, in 4 seconds a game. It is not in
+tools/m8 because I only save worlds and my log; the idea is `getScreenCTM()` for the real size of each svg text, at the start, half way, at the answer and after the win of every round.
