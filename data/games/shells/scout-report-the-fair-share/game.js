@@ -10,9 +10,9 @@ Sidekick.game(Sidekick.shell({
   tag: "mean_as_most_common",
   team: ["MOTH", "SOCKS", "TUESDAY", "ECHO", "GLITCH"],
   rounds: [
-    { level: [5, 5, 8, 10, 12], mode: true },
-    { level: [3, 3, 3, 9, 12], mode: true, win: "The mean is 6, and nobody ever scored a 6. The mode is 3." },
-    { build: 8, never: true, start: [1, 2, 4, 5, 6], hint: "Balls on the left pull left. Send some far to the right." },
+    { level: [5, 5, 8, 10, 12] },
+    { level: [3, 3, 3, 9, 12], mode: true },
+    { build: 8, never: true, start: [1, 2, 4, 5, 6], teach: 1, hint: "Balls on the left pull left. Send some far to the right." },
     { build: 7, mode: 4, start: [4, 8, 9, 10, 11], hint: "Put two balls on 4 first. Then balance them on the other side." },
     { alt: [{ build: 9, never: true, start: [2, 3, 5, 6, 8] }, { build: 6, mode: 3, start: [3, 7, 8, 9, 10] }, { level: [2, 2, 2, 8, 9, 13], mode: true }] }
   ],

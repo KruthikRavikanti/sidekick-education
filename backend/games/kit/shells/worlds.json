@@ -22676,7 +22676,7 @@
   },
   "kinds": {
    "level": {
-    "does": "Slide the pivot until 3 to 8 whole scores are level: the mean. With `mode` also flag the most common score.",
+    "does": "Slide the pivot until 3 to 8 whole scores are level: the mean. With `mode` a flag for the most common score drops in once it is level.",
     "keys": [
      "level",
      "mode"

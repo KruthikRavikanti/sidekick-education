@@ -21,7 +21,7 @@ The pieces that look most like buttons are the words in Growth Check: Caption Th
 In `tools/m8/final/verdict-4.txt`: 21 FAB, 18 GOOD, 6 MID. I named the MIDs and did not rebuild them, because my own instructions say no new features. Each line says what would lift it.
 
 ## Still weak
-- UNCLEAR: scout-report-the-fair-share, mean and mode are still two new ideas in round 1, with "pulls left" and "pulls right" on top. The order is said now, but the flag is there from the start. Better: show the flag when the beam is level.
+- UNCLEAR: scout-report-the-fair-share, mean and mode are still two new ideas in round 1, with "pulls left" and "pulls right" on top. The order is said now, but the flag is there from the start. Better: show the flag when the beam is level. (Mended: that is how it works now, and round 1 has no flag. The pull numbers come only after a miss.)
 - Stair Castle: Build Your Own has the longest opening of my share, about 24 seconds, and the hand does the same thing four times. FEEL: is that too long to watch?
 - When a round has no sister of the same kind (Mirror Floors with 0 or three flips, the stretched cone), the lesson now plays the child's own round and so shows its answer. The other choice was an example of a different job.
 
