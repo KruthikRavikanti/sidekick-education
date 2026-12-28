@@ -4,7 +4,7 @@
      fill: ['1/2', '1/3'], gears: [5, 6, 4]            fill the rest of the bar: 1/6.                         trap: [5, 3] (gear 5, 3 clicks: 1/2 + 1/3 is not 2/5)
      fill: ['1/2'], of: '5/6', gears: [4, 6, 3]        the song is only 5/6 of a bar: 5/6 − 1/2.              trap: [4, 1]
      same: '1/2', gears: [4]                           fill the same time with smaller notes: 1/2 = ?/4.      trap: [4, 3] (adds 2 to top and bottom)
-   Round keys: fill or same; of, gears (2 to 12 teeth), trap; teach, ask, why, win, say, hint or hints, tag.
+   Round keys: fill or same; of, gears (2 to 12 teeth; a gear that does not fit may be any number, 7 for 1/3 + 1/4 = 2/7), trap; teach, ask, why, win, say, hint or hints, tag.
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), sky (day or evening), flags (six emoji), rounds (3 to 6). */
 (function () {
   'use strict';
@@ -45,7 +45,7 @@
       host: '🐭', hostLabel: 'Nino, who owns the organ', emoji: '🎶', done: 'That was your own song!', last: 'Last bar of your song!', askSize: 4.500, cheerAt: [50, 58], finale: 9200,
       read: function (o, name) {
         var bad = function (t) { fail('crankorgan', name + ' ' + t); }, same = o.same != null, list = (same ? [o.same] : o.fill || []).map(parse), of = o.of ? parse(o.of) : { a: 1, b: 1, t: W0 }, gears = o.gears || [], tr = o.trap || []; if (!list.length || list.length > 3 || list.some(function (q) { return !q; }) || !of) bad('needs `fill` (up to 3 fractions) or `same` (one), with bottoms that go into 120');
-        if (!gears.length || gears.length > 3 || gears.some(function (n) { return n < 2 || n > 12 || W0 % n; })) bad('needs 1 to 3 `gears` with 2 to 12 teeth that go into 120'); var sum = list.reduce(function (a, q) { return a + q.t; }, 0), r = { same: same, l: list, of: of, gears: gears, from: same ? 0 : sum, end: same ? sum : of.t, trap: tr }, k;
+        if (!gears.length || gears.length > 3 || gears.some(function (n) { return n < 2 || n > 12 || n % 1; })) bad('needs 1 to 3 `gears` with 2 to 12 teeth'); var sum = list.reduce(function (a, q) { return a + q.t; }, 0), r = { same: same, l: list, of: of, gears: gears, from: same ? 0 : sum, end: same ? sum : of.t, trap: tr }, k;
         if (r.end <= r.from) bad('has no paper missing'); r.ans = null; gears.forEach(function (n) { k = rest(r) * n / W0; if (k % 1 === 0 && (!r.ans || list.every(function (q) { return q.t * n % W0 === 0; }))) r.ans = [n, k]; }); if (!r.ans) bad('has no gear that fits'); if (gears.indexOf(tr[0]) < 0 || !(tr[1] >= 1 && tr[1] <= tr[0]) || tr[1] * W0 / tr[0] === rest(r)) bad('needs a `trap`: [gear, clicks] that does not fit'); return r;
       },
       data: function (G) { return { g: G.r.gears.length === 1 ? 0 : -1, k: 0, p: 2 }; },

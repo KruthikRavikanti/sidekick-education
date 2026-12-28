@@ -52,7 +52,7 @@
   ];
   var run = function (X, ms, step, done) { if (fx.calm) { step(1); if (done) done(); return; } var t0 = null, mine = X.wave, tick = function (t) { if (!X.stage.el.isConnected || mine !== X.wave) return; if (t0 == null) t0 = t; var k = Math.min(1, (t - t0) / ms); step(k); if (k < 1) window.requestAnimationFrame(tick); else if (done) done(); }; window.requestAnimationFrame(tick); };
   var gcd = function (a, b) { return b ? gcd(b, a % b) : a; }, F = function (a, b) { return a % b ? a + '/' + b : String(a / b); };
-  var GOAL = { '🥧': 'pie', '🎩': 'top hat', '🛹': 'skateboard', '🍩': 'donut', '🏆': 'trophy', '🧦': 'sock', '🎂': 'cake', '🪀': 'yo-yo' };
+  var GOAL = { '🥧': 'pie', '🎩': 'top hat', '🛹': 'board', '🍩': 'donut', '🏆': 'trophy', '🧦': 'sock', '🎂': 'cake', '🪀': 'yo-yo' };
 
   S.shell.add('stopmotion', function (spec) {
     return K.build('stopmotion', spec, {
@@ -142,11 +142,11 @@
       if (shot.end) return s + lump(sx(shot.done * v), FY + 0.4, 0.86, c, { mood: X.won() ? '' : 'sad', hat: hat });
       var f = shot.f, a = shot.done * v, h = Math.sin(f * Math.PI); return s + lump(sx(a + v * f), FY + 0.4 - h * 8, 0.86, c, { q: f < 0.14 ? 0.8 : f > 0.9 ? 0.82 : 1.060, mood: f > 0.2 && f < 0.8 ? 'wow' : '', hat: hat });
     };
-    // the shoot: hop, click, hop, click
+    // the shoot: hop, click, hop, click. A click is a small spark at the camera, never a flash over the whole stage: 5 a second is not safe for every child
     var shoot = function (after) {
       var n = N(), v = stepOf(), last = -1, ms = clamp(2600 / n, 190, 620), stop = n; while (stop > 1 && sx((stop - 1) * v) > EDGE) stop -= 1;
       shot = { done: 0, f: 0 }; run(X, stop * ms, function (k) {
-        var q = k * stop, j = Math.min(stop, Math.floor(q)); if (j !== last) { last = j; if (j) { sound('tick'); fx.flash(st, 'rgba(255,255,255,.35)'); } shot = { done: j, f: 0 }; B.set(still()); } shot.f = j < stop ? q - j : 0; M.set(actor() + finder());
+        var q = k * stop, j = Math.min(stop, Math.floor(q)); if (j !== last) { last = j; if (j) { sound('tick'); fx.boom(st, 'spark', 90, 34, { n: 5, size: 0.7, colors: ['#ffffff', '#fff3b0'] }); } shot = { done: j, f: 0 }; B.set(still()); } shot.f = j < stop ? q - j : 0; M.set(actor() + finder());
       }, function () { if (sx(stop * v) > EDGE) { shot.fell = true; run(X, 380, function (k) { shot.fall = k * k; if (k === 1) { shot.done = n; shot.end = true; fx.boom(st, 'splash', 93.500, 62, { n: 26, colors: ['#6b3d1f', '#a5652c', '#fff3dc'] }); sound('no'); } M.set(actor() + finder()); }, function () { B.set(still()); after(); }); } else { shot.end = true; B.set(still()); M.set(actor() + finder()); after(); } });
     };
     // ---- the movie: every scene so far (only the newest one until the last round), on a screen with an audience

@@ -40,6 +40,8 @@
   var rail = function (x1, y1, x2, y2) { var s = D.line(x1, y1 + 2.6, x2, y2 + 2.6, 'rgba(8,16,50,.4)', 3) + D.line(x1, y1 + 0.5, x2, y2 + 0.5, '#d9791c', 3.2) + D.line(x1, y1 - 0.3, x2, y2 - 0.3, WOOD, 2) + D.line(x1, y1 - 1, x2, y2 - 1, '#fff1c2', 0.5), i, n = 6; for (i = 0; i <= n; i++) s += D.circ(x1 + (x2 - x1) * i / n, y1 + (y2 - y1) * i / n + 1.1, 0.5, '#8a4208'); return s; };
 
   S.shell.add('marblemayhem', function (spec) {
+    // an equation never breaks over two lines: its blanks are no-break blanks
+    (spec.rounds || []).forEach(function (o) { (o.alt || [o]).forEach(function (q) { if (q.ask) q.ask = q.ask.replace(/ ([+−×÷=]) /g, '\u00a0$1\u00a0'); }); });
     return K.build('marblemayhem', spec, {
       picks: ['🪐', '🔥', '🌵', '🧊', '🍉', '⚡'], pickKey: 'teams', pickLabel: 'Pick this team', lines: ['Pick your marble team.', 'Polish the marble. 3 taps.'], intro: 'Pick your marble team. Then polish the marble!', host: '🔧', hostLabel: 'The commentator', emoji: '🔧', done: 'The whole garage is cheering.', last: 'Final run. No help this time.', askSize: 4, cheerAt: [50, 47],
       read: function (o, name) {

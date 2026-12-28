@@ -23,6 +23,21 @@
 
 **Next for me** (Otis comes from the front of the bonus list, Moss from the end, I take the middle, so we do not meet): crankorgan snowglobe marblemayhem marblemill stopmotion teachbobo.
 
+## Bonus worlds
+
+- **crankorgan** (great: the paper really plays, and the last win plays the child's whole song). The gears that trap were not the real slip: 1/3 + 1/4 offered gear 10, now it offers gear 7, because a child who adds tops and
+  bottoms gets 2/7. The same for 1/2 + 1/3 (5) and 2/3 + 1/4 (7). Still weak: three gears can be tried one after the other; the lamps under the notes tell which one fits.
+- **snowglobe** (great, my favorite toy of the row): the words on the small turn cards ran into the 1/4. Still weak: you have to imagine the turned world first, and that is hard; the arrow "new floor" is only there while help is on.
+- **marblemill** (great): the labels on the sorters lay on top of the marbles ("chutes" over the picture), now a big number and one word under the group. The marbles that wait lie in the funnel (they hung in the air beside it).
+  Questions fit the card, "One more." alone said nothing.
+- **marblemayhem** (great): an equation never breaks over two lines any more ("4(x −" and "2) = 28" is very hard to read). Still weak: small numbers on the track on a phone.
+- **stopmotion** (great, the cinema with the toys is a video moment): the whole stage flashed white at every snap, up to 5 times a second. That is not safe for a child with light-sensitive epilepsy, and it made the film hard to see.
+  Now a small spark at the camera. Still weak: a lot of small things on one screen in Same-Size Steps.
+- **teachbobo** (great, the smartest idea of all the worlds I saw): from round 2 on the question said only "Teach Bobo about triangles!". Now every round opens with his funny mistake ("He thinks all squares are blue!").
+  "sides all the same" ran over its card: now "equal sides".
+
+**Flashes, for the lead:** I read all 75 places where a world uses `fx.flash`. Only Stop Motion repeated it fast (fixed). A guard in pieces.js would keep it that way: let `flash` do nothing when the last one was under 400 ms ago.
+
 ## For the lead (shared files, I did not touch them)
 - `sp.moveTo(x, y, { jump: true })` does not jump for anything that can be tapped: `.lk .sk-tap{transition:left .32s ...}` in look.js wins over `.sk-sprite.sk-nomove{transition:none}` in kit.css. So the hidden
   button of `K.flock` and the like glides for .32 s. A child does not notice, but the robot misses when it taps fast (I saw it in Zap It Small, Recipe Scroll and Tip the Carts and worked around it there).
