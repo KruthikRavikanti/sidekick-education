@@ -285,12 +285,24 @@
     }
   };
 
+  /* ---------------------------------------------------------------- "Let's do one together": the idea from zero, in the numbers of the round */
+  var to = function (e) { return '10 to the ' + mn(e); };
+  var LESSON = {
+    write: function (r) { var n = Math.abs(r.ans), big = r.ans > 0; return ['One digit goes in front. Here that is ' + r.g[r.f] + '.', big ? 'Each hop left makes the front 10 times smaller. An engine × 10 pays it back.' : 'Each hop right makes the front 10 times bigger. A reverse engine pays it back.', n + ' hops, so ' + n + (big ? ' engines: ' : ' reverse engines: ') + r.front + ' × ' + to(r.ans) + '.']; },
+    times: function (r) { var j = r.b[2] - r.a[2]; return ['Engine ' + mn(r.a[2]) + ' up to engine ' + mn(r.b[2]) + ' is ' + j + ' jumps of × 10.', j === r.k ? 'That is ' + plain('1', j) + ' times. Now the front: ' + r.a[1] + ' × ' + r.m + ' = ' + r.b[1] + '.' : 'That is ' + plain('1', j) + ' times. But ' + r.b[1] + ' is only ' + nice(r.b[1] / r.a[1]) + ' of ' + r.a[1] + '.', 'Together: ' + plain(r.m, r.k) + ' times as wide.']; },
+    bigger: function (r) { var f = nice(r.b[0] * Math.pow(10, -r.need)); return ['The blocks look the same, but they are not. Read the engines.', 'In blocks of ' + to(r.a[1]) + ', the second one is just ' + f + '.', r.a[0] + ' and ' + f + '. Now they are the same kind, and ' + Math.max(r.a[0], f) + ' is bigger.']; },
+    join: function (r) { return [r.a[0] + ' rows of ' + r.b[0] + ' crates: ' + r.a[0] + ' × ' + r.b[0] + ' = ' + r.n + '.', 'An engine means × 10. ' + (r.a[1] < 0 ? 'First ' + -r.a[1] + ' in reverse, then ' + r.b[1] + ' forward.' : 'First ' + r.a[1] + ' of them, then ' + r.b[1] + ' more.'), mn(r.a[1]) + ' + ' + mn(r.b[1]) + ' = ' + mn(r.e) + ', so ' + r.n + ' × ' + to(r.e) + '.' + (r.tidy ? ' Tidy it: ' + nice(r.n / 10) + ' × ' + to(r.e + 1) + '.' : '')]; },
+    share: function (r) { return ['Share ' + r.a[0] + ' crates into ' + r.b[0] + ' rows. Each row gets ' + r.n + '.', 'Dividing undoes × 10. So take ' + mn(r.b[1]) + ' engines away from ' + mn(r.a[1]) + '.', mn(r.a[1]) + ' − ' + mn(r.b[1]) + ' = ' + mn(r.e) + ', so ' + r.n + ' × ' + to(r.e) + '.']; },
+    load: function (r) { return ['Ten small blocks fit in one big block.', 'So ' + r.b[0] + ' small blocks are ' + nice(r.b[0] / 10) + ' of a big one. Now the engines match.', r.a[0] + (r.minus ? ' − ' : ' + ') + nice(r.b[0] / 10) + ' = ' + r.ans + '. The nose stops there.']; },
+    code: function (r) { var n = Math.abs(r.e); return ['E' + mn(r.e) + ' is short for ' + (r.e > 0 ? 'times 10' : 'divided by 10') + ', done ' + n + ' times.', 'Each ' + (r.e > 0 ? '× 10 moves the point one place right.' : '÷ 10 moves the point one place left.'), n + ' places. ' + r.front + ' turns into ' + plain(r.front, r.e) + '.']; }
+  };
+
   S.shell.add('starmail', function (spec) {
     var of = function (key) { return function (G) { var v = M[G.r.kind][key]; return typeof v === 'function' ? v(G.r, G) : v; }; };
     return K.build('starmail', spec, {
       picks: ['🪐', '🌍', '🌕', '⭐', '☄️', '🛰️'], pickKey: 'stamps', pickLabel: 'Put this stamp on the mail', lines: ['Pick a stamp for the mail.', 'Tap 3 times. Every engine is × 10.'], intro: 'Pick a stamp. Light the engines.', host: '🚀', hostLabel: 'The postmaster', emoji: '🚀', done: 'All mail delivered.', last: 'Last parcel. No help this time.', askSize: 4, cheerAt: [50, 30],
       read: function (o, name) { var m = M[o.kind], r; if (!m) bad(name + ' needs a `kind`: ' + Object.keys(M).join(', ')); r = m.read(o, name); r.kind = o.kind; return r; },
-      data: of('data'), say: of('say'), ask: of('ask'), action: of('action'), win: of('win'), why: of('why'), steps: function (G, slip) { return M[G.r.kind].steps(G.r, slip); },
+      data: of('data'), say: of('say'), ask: of('ask'), action: of('action'), win: of('win'), why: of('why'), lesson: function (G) { return LESSON[G.r.kind](G.r); }, steps: function (G, slip) { return M[G.r.kind].steps(G.r, slip); },
       check: function (r, d) { return M[r.kind].check(r, d); }, trap: function (r, d) { return M[r.kind].trap(r, d); }, ready: function (r, d) { var f = M[r.kind].ready; return f ? f(r, d) : d.moved; },
       scene: function (X) {
         var r = X.r, st = X.stage, d = X.d, B = K.view(X, 0, 100, 100, 24, 2, true), V = K.view(X, 0, 24, 100, 76, 3, true), heat = 0, fly = 0, A;

@@ -204,7 +204,7 @@
     data: function () { return { m: 0, b: 0 }; }, action: 'Drop in', say: function () { return 'Slide the hut up the axis. Then tilt the run.'; },
     ask: function (r) { return r.give === 'rule' ? 'Build the run for ' + rule(r.m, r.b) + '.' : r.give === 'gates' ? 'Build one run through both gates. Read its rule.' : 'Start at ' + neg(r.b) + ' on the y-axis. Slope ' + neg(r.m) + '. Build it.'; },
     win: function (r) { return rule(r.m, r.b) + '. The start is ' + neg(r.b) + ', the slope is ' + neg(r.m) + '.'; }, why: function (r) { return 'You swapped them. ' + neg(r.b) + ' is where the run starts. ' + neg(r.m) + ' is the change for every 1 over.'; },
-    steps: function (r, slip) { var m = slip ? r.trap[0] : r.m, b = slip ? r.trap[1] : r.b; return walk('hd', 'hu', b).concat(walk('td', 'tu', m * 2)); }, check: function (r, d) { return d.m === r.m && d.b === r.b; }, trap: function (r, d) { return d.m === r.trap[0] && d.b === r.trap[1]; }, ready: function (r, d) { return d.m !== 0; },
+    steps: function (r, slip) { var m = slip ? r.trap[0] : r.m, b = slip ? r.trap[1] : r.b; var h = walk('hd', 'hu', b), t = walk('td', 'tu', m * 2); return r.give === 'gates' ? t.concat(h) : h.concat(t); }, check: function (r, d) { return d.m === r.m && d.b === r.b; }, trap: function (r, d) { return d.m === r.trap[0] && d.b === r.trap[1]; }, ready: function (r, d) { return d.m !== 0; },
     scene: function (X, r, d, st, col) {
       var C = chart({ x0: 15, y0: 77, ux: 13.4, uy: 4.1, nx: 6, lo: -4, hi: 10, every: 2, xl: '', yl: 'y', bare: function (x) { return x < 1.2; } }), live = function () { return X.started() && !X.won(); }, off = false;
       var mv = function (key, dv, lo, hi) { return function () { var v = d[key] + dv; if (v < lo || v > hi) { sound('no'); return; } d[key] = v; d.moved = true; off = false; sound(key === 'b' ? 'pop' : 'tick'); }; }, at = keys(X, [['hd', 'hut ▼', 'Hut one lower', mv('b', -1, -4, 9)], ['hu', 'hut ▲', 'Hut one higher', mv('b', 1, -4, 9)], ['td', 'tilt ▼', 'Tilt down', mv('m', -0.5, -4, 4)], ['tu', 'tilt ▲', 'Tilt up', mv('m', 0.5, -4, 4)]]);
@@ -226,12 +226,21 @@
     }
   };
 
+  /* ---------------------------------------------------------------- "Let's do one together": the idea from zero, in the numbers of the round */
+  var LESSON = {
+    rate: function (r) { return ['The flag is ' + r.to[0] + ' over and ' + r.to[1] + ' up. The rope runs straight to it.', 'Share the climb over ' + r.to[0] + ' equal steps: ' + r.to[1] + ' ÷ ' + r.to[0] + ' = ' + r.u + '.', 'So above 1, the rope is ' + r.u + ' high. The pole goes up to there.']; },
+    race: function (r) { var one = function (q, n) { return n + ': ' + (q.form === 'rule' ? 'y = ' + q.u + 'x gives ' + q.u + ' for 1.' : q.p[1] + ' ÷ ' + q.p[0] + ' = ' + q.u + ' for 1.'); }; return ['The cards are for different amounts. So ask both: how much for 1?', one(r.a, r.names[0]) + ' ' + one(r.b, r.names[1]), r.low ? 'Less for 1 is cheaper. That is ' + r.names[r.best - 1] + '.' : 'More in 1 is faster. That is ' + r.names[r.best - 1] + '.']; },
+    fog: function (r) { var a = r.g[0], b = r.g[1], run = r.x - b[0], dn = r.m < 0, s = Math.abs(nice(r.m)); return ['Between the blue gates: ' + Math.abs(b[1] - a[1]) + (dn ? ' down' : ' up') + ' for ' + (b[0] - a[0]) + ' over. That is ' + s + ' for every 1.', 'A straight run never changes that. The next leg is ' + run + ' over.', run + ' × ' + s + ' = ' + Math.abs(r.y - b[1]) + (dn ? ' down' : ' up') + ', so from ' + b[1] + ' it gets to ' + r.y + '.']; },
+    groom: function (r) { var x = r.at[r.at.length - 1], y = nice(r.m * x); return ['The track starts at (0, 0). So nothing is added: + 0.', 'This gate is ' + x + ' over and ' + y + ' up. ' + y + ' ÷ ' + x + ' = ' + r.m + '.', 'Every height is ' + r.m + ' times the distance: y = ' + r.m + 'x.']; },
+    hut: function (r) { var n = Math.abs(r.m), w = r.m > 0 ? 'up ' : 'down '; if (r.give === 'gates') { var a = r.at[0], b = r.at[1]; return ['From gate to gate: ' + (b - a) + ' over, ' + nice(n * (b - a)) + (r.m > 0 ? ' up' : ' down') + '. So ' + w + n + ' for every 1.', 'Now walk back from (' + a + ', ' + nice(r.m * a + r.b) + ') to where x is 0.', 'It starts at ' + neg(r.b) + '. The hut goes there.']; } return ['The number that stands alone is the start: ' + neg(r.b) + '. The hut goes there.', 'The number with x is the change for every 1 over: ' + w + n + '.', 'Start at ' + neg(r.b) + ', then ' + w + n + ', ' + w + n + ', ' + w + n + '.']; }
+  };
+
   S.shell.add('downhill', function (spec) {
     var of = function (key) { return function (G) { var v = M[G.r.kind][key]; v = typeof v === 'function' ? v(G.r, G) : v; return typeof v === 'string' ? v.replace(/\((\S+), (\S+)\)/g, '($1,\u00a0$2)') : v; }; };
     return K.build('downhill', spec, {
       picks: ['❤️', '🧡', '💛', '💚', '💙', '💜'], pickKey: 'jackets', pickLabel: 'Pick this jacket', lines: ['Pick a race jacket.', 'Tap 3 times to push off.'], intro: 'Pick a race jacket. Push off.', host: '🎿', hostLabel: 'The race coach', emoji: '🎿', done: 'The mountain is yours.', last: 'Last run. No help this time.', askSize: 4, cheerAt: [50, 48],
       read: function (o, name) { var m = M[o.kind], r; if (!m) bad(name + ' needs a `kind`: ' + Object.keys(M).join(', ')); r = m.read(o, name); r.kind = o.kind; return r; },
-      data: of('data'), say: of('say'), ask: of('ask'), action: of('action'), win: of('win'), why: of('why'), steps: function (G, slip) { return M[G.r.kind].steps(G.r, slip); },
+      data: of('data'), say: of('say'), ask: of('ask'), action: of('action'), win: of('win'), why: of('why'), lesson: function (G) { return LESSON[G.r.kind](G.r); }, steps: function (G, slip) { return M[G.r.kind].steps(G.r, slip); },
       check: function (r, d) { return M[r.kind].check(r, d); }, trap: function (r, d) { return M[r.kind].trap(r, d); }, ready: function (r, d) { var f = M[r.kind].ready; return f ? f(r, d) : d.moved; },
       scene: function (X) {
         var r = X.r, st = X.stage, d = X.d, col = function () { return JACKETS[X.memo.kind] || RED; }, B = K.view(X, 0, 98, 100, 26, 2, true), V = K.view(X, 0, 20, 100, 80, 3, true), pushes = 0, rider = '', A = M[r.kind].scene(X, r, d, st, col), n = X.memo.gary || 0;
