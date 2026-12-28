@@ -85,17 +85,6 @@
         if (r.kind === 'film' || r.kind === 'wall') return (r.u === 1 ? some(r.ans, ' penguin', ' penguins') + (r.add ? ' came. ' : ' swam off. ') : r.u === 0 ? 'It started with ' + r.ans + '. ' : '') + r.full[0] + (r.add ? ' + ' : ' − ') + r.full[1] + ' = ' + r.full[2] + '.';
         return r.kind === 'story' ? 'First ' + r.a + ', then ' + r.b + (r.add ? ' came' : ' left') + ', now ' + r.n + '.' : r.kind === 'floe' || r.kind === 'sign' ? (r.add ? 'Plus means join. ' : 'Minus means take away. ') + q + '.' : (r.add ? r.a + ' and ' + r.b + ' more make ' + r.n + '.' : r.a + ' take away ' + r.b + ' leaves ' + r.n + '.');
       },
-      // "Watch one first!": what to do, and what the parts are
-      how: function (G) {
-        var r = G.r, f = r.f;
-        if (r.kind === 'act') return r.add ? ['Swipe the slide. One more penguin comes down.', { at: r.b, say: 'Now one fish for each penguin on the ice.' }] : ['Swipe a penguin to the board. Splash!', { at: r.b, say: r.n ? 'Now one fish for each one still on the ice.' : 'Nobody is left. So no fish today!' }];
-        if (r.kind === 'draw') return ['Tap the snow. That draws one penguin.', { at: r.a, say: r.add ? 'More came. Draw them too.' : 'Now cross out who swam away.' }];
-        if (r.kind === 'floe') return [r.add ? 'Plus: some come to join. Push their ice to the big ice.' : 'Minus: some go away. Tap a crack and it breaks!'];
-        if (r.kind === 'sign') return ['Look at the ice. Do they come or go?', { at: 1, say: 'Now hang up how many.' }];
-        if (r.kind === 'story') return ['Find the picture of how it started.', { at: 1, say: 'What happened then? Look at the arrow.' }, { at: 2, say: 'And who is on the ice now?' }];
-        if (r.kind === 'film') return r.u === 1 ? ['The film starts with ' + f[0] + '. It ends with ' + f[2] + '.', { at: 1, say: (r.add ? 'Slide penguins on' : 'Let penguins hop off') + ' until there are ' + f[2] + '.' }] : ['This is the end of the film: ' + f[2] + ' penguins.', { at: 1, say: r.add ? 'Play it backwards: ' + f[1] + ' go off again.' : 'Play it backwards: ' + f[1] + ' come back on.' }];
-        return [r.u === 0 ? 'Nobody saw the start. The cloud goes first.' : 'How did it start? That number goes first.', { at: 1, say: 'Did they come or go? Plus or minus.' }, { at: 2, say: r.u === 1 ? 'Nobody saw how many. The cloud goes here!' : r.u === 2 ? 'Then how many. The cloud is for the end.' : 'Then the two numbers we know.' }];
-      },
       lesson: function (G) {
         var r = G.r, f = r.full, up = function (a, n) { var o = [], i; for (i = 1; i <= Math.min(n, 4); i++) o.push(a + i); return o.join(', '); };
         if (r.kind === 'act') return r.add ? ['Start with ' + r.a + '.', r.b + ' more slide on. Count on: ' + up(r.a, r.b) + '.', { at: r.b, say: 'Now ' + r.n + ' are on the ice. ' + some(r.n, ' fish!', ' fish!') }] : ['Start with ' + r.a + '. Then ' + r.b + ' jump in.', { at: r.b, say: r.n ? 'They are gone now. Count only the ice: ' + r.n + '. So ' + r.n + ' fish!' : 'Nobody is left. Zero penguins need zero fish.' }];
@@ -276,9 +265,9 @@
         return s + arrow(77, 36, r.add ? -1 : 1, r.add ? '#3aa65a' : '#ff7a4d', 1.1) + '</g>' + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(function (k) { return D.rect(3 + k * 6.1, 28.2, 2.6, 1.2, '#dfeeff', 0.4) + D.rect(3 + k * 6.1, 64.8, 2.6, 1.2, '#dfeeff', 0.4); }).join('');
       };
       var play = function () { var me = reel += 1, i; film.set(show(0)); for (i = 1; i <= r.b; i++) (function (i) { X.sk.after(900 + i * 480, function () { if (me !== reel) return; film.set(show(i)); sound(r.add ? 'pop' : 'chop'); if (!r.add) fx.boom(st, 'splash', 66 + (i - 1) % 3 * 10, 50, { n: 10, size: 0.6 }); }); })(i); X.sk.after(900 + r.b * 480 + 1500, function () { if (me === reel) stop(); }); }, stop = function () { reel += 1; film.set(''); };
-      X.key('reel', '🎬', 91, 15, false, 'See the story again', function () { play(); }, 7, 109, 13); if (X.started()) play();
+      var clap = X.key('reel', '🎬', 91, 15, false, 'See the story again', function () { play(); }, 7, 109, 13); if (X.started()) play();
       return { picked: C.picked, begin: function () { play(); },
-        draw: function () {
+        draw: function () { if (X.won()) clap.hide();
           if (!X.started()) { V.set(''); return; } var s = C.party(), won = X.won();
           // an open picture book with three empty frames
           s += D.rect(0.6, 29.4, 98.8, 38.4, '#6b4fa3', 3) + D.rect(2, 28, 96, 38, '#fff8ea', 2.6) + D.line(50, 28.4, 50, 32, '#e3d3b6', 0.6);

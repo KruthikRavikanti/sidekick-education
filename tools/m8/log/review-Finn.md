@@ -5,9 +5,9 @@
   Still weak: 51 mice in one line are too small to see (the big 51 on the drum carries it).
 - **merchtable** (great): the lesson only told the biggest number, now it shows how to find it: "What goes into 24? Test the big ones on 40: 24 no, 12 no, 8 yes!". Everything else stays, the bat in the empty bags is perfect.
   Still weak: nothing big. The slide area is the whole rack, so any touch there sets a number.
-- **penguinslide** (great): "Watch one first" had no words of its own, now all six games do. Snow Cloud said "Start with 2, 6 go. That makes 0!", which is not true: now "Only 2 at first? Then 6 cannot swim off!".
+- **penguinslide** (great, and Clementine made it greater while I was playing: swim rings and the little film): Snow Cloud said "Start with 2, 6 go. That makes 0!", which is not true: now "Only 2 at first? Then 6 cannot swim off!".
   A tap on a penguin sends it swimming, a tap on an empty spot calls one in. "Listen again" became "Look again" (no voice). The lesson after two misses showed a plus story for a minus round and a "how many came" story for
-  a "how many at first" round: rounds carry a small mark now (minus, start, end) so the lesson picks the same sort. Snow Drawings round 4 had a slip and a reason that did not fit each other.
+  a "how many at first" round: rounds carry a small mark now (minus, start, end) so the lesson picks the same sort. The clapper key sat on the last penguin at the end of Tell It Again, now it steps aside. Snow Drawings round 4 had a slip and a reason that did not fit each other.
 
 ## For the lead
 - `demo()` in core.js picks the sister round by `kind` and by the NAMES of the round's keys. When two sorts share a kind and keys (plus and minus stories, start unknown and change unknown), the lesson can teach the other sort.
