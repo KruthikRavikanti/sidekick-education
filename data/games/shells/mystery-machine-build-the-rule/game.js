@@ -1,11 +1,11 @@
 // Mystery Machine: Build the Rule. Skill 6.EE.C.9-2.
-// Writing the rule that relates two quantities: after feeding the machine and reading its table, the child builds the rule on two dials (times, then plus).
+// Writing the rule that relates two quantities: after feeding the machine and reading its board, the child builds a second machine that does the same, with pipes that split (times) and a tube of extras (plus). One part in rounds 1 and 2, both from round 3 on.
 // The known slip: building a rule that fits only the first row of the table
 Sidekick.game(Sidekick.shell({
   shell: "machine",
   title: "Mystery Machine: Build the Rule",
   emoji: "🤖",
-  premise: "Feed the machine, read the table, then build its rule on the dials!",
+  premise: "Feed Gulp and read the board. Then build a machine that does the same!",
   outro: "A rule can have two parts: times, then plus.",
   hint: "How much does the output grow when the input grows by 1? That is the times part.",
   tag: "one_step_rule",

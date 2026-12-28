@@ -16044,10 +16044,11 @@
  },
  "machine": {
   "name": "Mystery Machine",
-  "oneLine": "Feed numbers to a machine with a hidden rule, read the table, then crack the rule.",
+  "oneLine": "Feed cups of beans to Gulp, a hungry machine with a hidden rule. Frogs or ducklings jump out, and the child lays the pads or builds a second machine.",
   "actions": [
-   "find",
-   "write"
+   "drag",
+   "slide",
+   "build"
   ],
   "models": [
    "function-machine",
@@ -16064,26 +16065,30 @@
    "to-100"
   ],
   "places": [
-   "lab",
+   "river-pond",
    "factory-workshop"
   ],
   "moods": [
+   "silly",
    "mystery"
   ],
   "tone": "playful",
   "heroes": [
+   "hungry machine",
    "inventor",
-   "robot mascot"
+   "frog"
   ],
   "things": [
-   "rule machine",
-   "crank",
-   "gear",
+   "hungry machine",
+   "cup of beans",
+   "lily pad",
+   "frog",
+   "pipes",
+   "glass tube",
    "input table",
-   "number chip",
-   "test tube"
+   "log raft"
   ],
-  "shows": "One rule turns every number that goes in into the number that comes out.",
+  "shows": "One rule turns every number that goes in into the number that comes out: so many for every bean, and always the same extra.",
   "bestFor": "input and output tables, rules with times and plus",
   "notFor": "minus or divide rules, times or plus over 9, answers over 99, fractions",
   "swap": {
@@ -16093,7 +16098,7 @@
   },
   "kinds": {
    "q": {
-    "does": "Feed the machine, read its table, then dial what comes out for a new number.",
+    "does": "Drag cups into the machine, read the board, then pull out rows of lily pads (times) and extra pads (plus) for a new cup.",
     "keys": [
      "rule",
      "feeds",
@@ -16101,8 +16106,8 @@
      "trap"
     ],
     "actions": [
-     "find",
-     "write"
+     "drag",
+     "slide"
     ],
     "models": [
      "function-machine",
@@ -16119,7 +16124,7 @@
     ]
    },
    "find": {
-    "does": "Feed the machine, then build its rule on two dials, times and plus. Write find: 'rule'.",
+    "does": "Drag cups into the machine, then build a second one that does the same: pipes that split (times), a tube of extras (plus). Write find: 'rule'.",
     "keys": [
      "rule",
      "feeds",
@@ -16127,8 +16132,9 @@
      "trap"
     ],
     "actions": [
-     "find",
-     "write"
+     "drag",
+     "build",
+     "slide"
     ],
     "models": [
      "function-machine",

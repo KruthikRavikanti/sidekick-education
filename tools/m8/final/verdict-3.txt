@@ -23,7 +23,7 @@ level-the-towers-even-it-out | GOOD | Blocks above the line fill the holes under
 luge-run-roll-to-the-flag | FAB | The hill decides: past halfway you slide on. Zoom is the place value.
 marching-band-skinny-street | FAB | A prime band fits only the skinny street. The one left over is seen.
 monster-band-find-the-loop | FAB | You rope the part that repeats, and the band plays your loop.
-mystery-machine-build-the-rule | MID | Two dials at once and little to touch. FAB if the child builds the pipes.
+mystery-machine-build-the-rule | FAB | was MID, the child picks and pulls real pipes, then both machines eat the same cups row by row
 paint-shop-same-color | FAB | was GOOD: tip real cans, stir with a finger, and the right mix makes Norman vanish
 penguin-pool-lunch-for-every-row | GOOD | Hungry middle, fed edge: a lovely miss. Crates of ten by button.
 pit-stop-multiples | MID | Two jobs at once, much to read. FAB with tires first, fuel later.

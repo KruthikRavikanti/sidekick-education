@@ -1,13 +1,13 @@
 // Mystery Machine: Crack the Rule. Skill 4.OA.C.5-3.
-// Input-output tables: a machine follows a hidden rule.
+// Input-output tables: Gulp the machine follows a hidden rule. Feed it cups of beans, read the board, then pull out one lily pad for everybody who will jump out.
 // The known slip: adding the same amount where the rule multiplies
 Sidekick.game(Sidekick.shell({
   shell: "machine",
   title: "Mystery Machine: Crack the Rule",
   emoji: "🏭",
-  premise: "The machine changes every number you feed it. Work out its rule!",
+  premise: "Gulp eats beans, and little friends jump out. How many? It always follows one rule!",
   outro: "Feed, look, find the rule, then use it.",
-  hint: "Feed it 1, 2 and 3. How much bigger is the output each time?",
+  hint: "Feed it 1, then 2. How many more come out each time?",
   tag: "adds_where_it_multiplies",
   rounds: [
     { rule: [2, 0], feeds: [1, 2, 3, 5], q: 6, trap: 11 },

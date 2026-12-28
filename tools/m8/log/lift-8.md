@@ -7,3 +7,10 @@
 - New round key `by: 'plate' | 'stock'` (optional; the first two rounds of like terms use the plates by themselves). All old round keys work as before.
 - Weak: there is no undo key, you pull the row back in. In One Label rounds 1 and 2 are easy on purpose; the thinking starts in round 3.
 - ASK DEESHA: mystery-lunchbox-open-the-boxes, are the staring gulls funny or a bit much when 42 of them do it?
+
+**machine (Mystery Machine), built new in its own file.** The machine is somebody now: Gulp, who eats cups of beans and burps out whoever the child picked (frogs, ducklings, piglets).
+- Crack the Rule: drag two cups into its mouth, read the board. Then the new beans sit on a log over a pond. One pull down gives every bean one more lily pad (times), one pull sideways lays extra pads (plus). Then Gulp eats them: too few pads and somebody lands in the water, too many and the pads ask "?".
+- Build the Rule: a second machine wakes up when Gulp has had two cups. Rounds 1 and 2 have one empty place: pipes that split, or a tube with extras? Both parts from round 3 on, and the tube only shows after the first pipe is pulled. On Test both machines eat the same cups row by row, so a rule that only fits row 1 gets one check mark and then a frog on its head.
+- All old round keys work, any `trap` number too (it becomes rows and extras).
+- Weak: numbers over about 40 make small frogs. In Crack the Rule any pads that add up to the right number win, also 1 row and 6 extra for × 2.
+- FEEL: mystery-machine-crack-the-rule, is it clear that one pull down means "one more for every bean"?
