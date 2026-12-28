@@ -20,6 +20,7 @@ import datetime
 import fcntl
 import json
 import os
+import shutil
 import tempfile
 import time
 from dataclasses import dataclass, field
@@ -76,7 +77,7 @@ def keep(folder, name, text, cases, verdict, photo, *, why='', rounds=0, model='
     _write(folder / 'cases' / f'{name}.json', json.dumps({'piece': name, 'cases': cases}, ensure_ascii=False))
     if photo and Path(photo).exists():
         (folder / 'photos').mkdir(parents=True, exist_ok=True)
-        os.replace(photo, folder / 'photos' / f'{name}.png')
+        shutil.move(photo, folder / 'photos' / f'{name}.png')   # not os.replace: on the server the two folders are on different disks
     specs_file = folder / 'specs.json'
     try:
         data = json.loads(specs_file.read_text()) if specs_file.exists() else {}
