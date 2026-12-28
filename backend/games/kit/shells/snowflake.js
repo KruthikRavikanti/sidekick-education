@@ -162,6 +162,8 @@
       trap: function (r, d) { return r.kind === 'turn' ? d.i === r.trap : r.kind === 'snip' ? d.moved && d.cut.length === r.trap.length && r.trap.every(function (q) { return d.cut.indexOf(q) >= 0; }) : !d.none && r.match(d, r.trap); },
       scene: function (X) {
         var r = X.r, st = X.stage, d = X.d, cx = 50, cy = 62.5, V = K.view(X, 0, 24, 100, 100, 3, true), snips = 0, run = 0, k = 0, L = null, m = 1, judge = '', open = false, holes = null, end = 1, sel = null, hold = null, beat = 0, badge = '', kind = r.kind, busy = false;
+        // a tap on nothing shows a small empty ring, and does nothing
+        var puff = null, air = function (x, y) { puff = [x, y]; sound('tick'); paint(); X.sk.after(380, function () { puff = null; paint(); }); }, ringAt = function () { return puff ? D.circ(puff[0], puff[1], 3.200, 'none', 'stroke="#ffffff" stroke-width=".8" stroke-dasharray="1.600 1.200" opacity=".9"') : ''; };
         var tint = function () { return TINT[X.memo.kind]; }, ink = function () { return INK[X.memo.kind]; };
         var paper = function () { var polys = kind === 'snip' ? r.parts.filter(function (q) { return d.cut.indexOf(q.id) < 0; }).map(function (q) { return q.p; }) : r.polys; return { polys: polys, deco: r.deco || [{ p: turn(r.polys[0], 0, 0.9), c: P.mix(tint(), ink(), 0.28) }, { p: turn(r.polys[0], 0, 0.865), c: P.light(tint(), 0.35) }], c: r.c || tint(), back: ink(), holes: open ? holes : null }; };
         var good = function (M) { return kind === 'turn' ? d.i === r.ans : kind === 'snip' ? r.parts.every(function (q) { return q.stay === (d.cut.indexOf(q.id) < 0); }) : hits(r.polys[0], M); };
@@ -193,7 +195,7 @@
           if (kind === 'thread') X.key('none', 'No line works', 58, 42, false, 'This shape has no line of symmetry', function () { flat(); sel = null; d.none = !d.none; if (d.none) d.cr = []; d.moved = d.none; sound('pop'); }, 4.4, 107);
           var near = function (x, y, far) { var b = -1, best = far, i; for (i = 0; i < r.dots.length; i++) { var q = Math.hypot(r.dots[i][0] + cx - x, r.dots[i][1] + cy - y); if (q < best) { best = q; b = i; } } return b; };
           var el = K.touch(st, { x: 12, y: 27, w: 76, h: 72, z: 12, on: function () { return X.started() && !X.won(); }, relative: true, value: function () { return 0; }, set: function () {},
-            start: function (p) { var i = near(p[0], p[1], 99); flat(); hold = { i: i, px: p[0], py: p[1], x: p[0], y: p[1], far: false, on: -1 }; },
+            start: function (p) { var i = near(p[0], p[1], 9); if (i < 0) { hold = null; air(p[0], p[1]); return; } flat(); hold = { i: i, px: p[0], py: p[1], x: p[0], y: p[1], far: false, on: -1 }; },
             want: function (x, y) { var h = hold; if (!h) return 0; if (!h.far && Math.hypot(x - h.px, y - h.py) > 3.5) { h.far = true; if (sel !== null) sel = null; } var o = r.dots[h.i], fx0 = kind === 'fold' ? cx + o[0] + x - h.px : x, fy0 = kind === 'fold' ? cy + o[1] + y - h.py : y, j = h.far ? near(fx0, fy0, 7) : -1; if (j === h.i) j = -1; if (j !== h.on && j >= 0) sound('tick'); h.on = j; h.x = j >= 0 ? cx + r.dots[j][0] : fx0; h.y = j >= 0 ? cy + r.dots[j][1] : fy0; X.hand.hide(); paint(); return 0; } });
           if (el) ['pointerup', 'pointercancel'].forEach(function (ev) { el.addEventListener(ev, function () { var h = hold; hold = null; if (!h || X.won() || !X.started()) return; if (!h.far) { var sp = st.sprites['c' + h.i]; if (sp) sp.el.click(); return; } X.wave += 1; X.say(X.askFor()); if (h.on >= 0) lay(h.i, h.on); else sound('tick'); X.draw(); st.changed(); }); });
           X.sk.every(950, function () { beat = 1 - beat; if (X.started() && !X.won() && !hold && !busy && (guide() || X.teach) && !X.solo) X.draw(); });
@@ -230,7 +232,7 @@
           // name what was found
           if (won && open && r.lines.length) { var nl = r.lines.length; if (kind === 'turn') top += D.line(-35 * Math.cos(r.lines[0][2]), -35 * Math.sin(r.lines[0][2]), 35 * Math.cos(r.lines[0][2]), 35 * Math.sin(r.lines[0][2]), '#ffd23f', 0.9, 'stroke-dasharray="2.4 1.800"'); top += P.ribbon(0, 41, nl > 1 ? 66 : 60, nl > 1 ? nl + ' lines of symmetry' : kind === 'thread' || kind === 'fold' ? '1 line of symmetry' : 'line of symmetry', c, 5.600); }
           if (won && open) ['less', 'more', 'undo', 'none'].forEach(function (id) { var key = st.sprites[id]; if (key) key.hide(); });
-          V.set(s + P.at(cx, cy, 1, body + top));
+          V.set(s + P.at(cx, cy, 1, body + top) + ringAt());
         };
         return {
           draw: paint,

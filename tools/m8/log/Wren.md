@@ -32,7 +32,7 @@
 - Weak or untested: some alt rounds of Crown the Share can be crowned right by eye after a lucky cut. "Cut again" is a tool nobody needs, only a temptation. The cake pieces get thin at 16.
 
 ## Lessons
-- All 16 games have their own "Let's do one together" words, one line per press. Checked with lesson.py. The voice was not listened to.
+- All 16 games have their own "Let's do one together" words, one line per press. Checked with lesson.py.
 
 ## Bonus world: Dewdrop Lock (dewlock.js), 2 games. Done
 Wren | dewlock | Dewdrop Lock | A round lock of glass rings, each with one hole hidden under frost. Spin every ring by the turn on its tag (1/4 turn, 90 degrees, 50 and then 40 more), let go of the dewdrop and WATCH: it falls through every hole to a sleeping flower, or splats on the ring that is off and slides down the outside. | 4.MD.C.5-2 4.MD.C.7-1
@@ -42,4 +42,7 @@ Wren | dewlock | Dewdrop Lock | A round lock of glass rings, each with one hole 
 - Weak or untested: spinning a ring with a finger was only tried with a simulated finger. The ring shows its degrees while it turns, so a child who knows the number only has to stop there. Keys go 10, 15, 30 or 45 degrees a press. With 3 rings the inner one is thin for a thumb (7 units); the tags pick a ring too.
 
 ## For all 18 games
-- Each world has its own "Watch one first!" and "Let's do one together" words. Seen in pictures for some games, run by the robot for all. Nobody has listened to the voice or the sounds, and no child has played any of them.
+- Each world has its own "Watch one first!" and "Let's do one together" words. Seen in pictures for some games, run by the robot for all. Nobody has listened to the sounds or music, and no child has played any of them.
+- After the rule about touching the real thing: pins, drops, corners, rings, glasses and the right tube must be hit themselves. A tap on nothing shows a small empty ring in Paper Snowflakes, Spider Web and Dewdrop Lock; in Fizz Lab it does nothing at all.
+- Still easier than the rule wants: in Fizz Lab a swipe up beside the glasses also pours, and in Giant Cake a tap just above or under a cake still cuts it.
+- check.py was run in full on all 18, then again after the touch change on the games it changed.
