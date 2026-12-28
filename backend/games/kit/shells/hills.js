@@ -83,7 +83,7 @@
             revs += 1; sp.shake(); sound('chop'); stage.burst(X(r.n) - 5, Y(r.n) - 4, ['💨']);
             if (revs >= 3) { step = 2; sound('ding'); feel('😀'); signs.forEach(function (s) { s.show(); }); ask.set(askText); } draw();
           } });
-          var signs = [], signHtml = function (v) { var on = pick === v; return '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;background:' + (on ? '#ffd45c' : '#ffffff') + ';border:.5cqw solid ' + INK + ';border-radius:2.4cqw;box-shadow:0 .8cqw 0 ' + INK + ';font:700 ' + (r.step === 100 ? 3.8 : 4.4) + 'cqw/1 Fredoka,sans-serif;color:' + INK + ';cursor:pointer">' + (on ? '<span style="font-size:3.4cqw;line-height:1">🚩</span>' : '') + v + '</div>'; };
+          var signs = [], signHtml = function (v) { var on = pick === v; return '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;background:' + (on ? '#ffd45c' : '#ffffff') + ';border:.4cqw solid ' + K.EDGE + ';border-radius:2.4cqw;box-shadow:0 .8cqw 0 ' + K.EDGE + ';font:700 ' + (r.step === 100 ? 3.8 : 4.4) + 'cqw/1 Fredoka,sans-serif;color:' + INK + ';cursor:pointer">' + (on ? '<span style="font-size:3.4cqw;line-height:1">🚩</span>' : '') + v + '</div>'; };
           r.valleys.forEach(function (v, i) {
             signs.push(stage.sprite({ id: 'v' + (i + 1), html: '', w: 16.4, h: 13, x: X(v), y: 96, z: 9, hidden: gate, label: 'The valley at ' + v + '. Tap to guess the car rolls here.', tap: function () {
               if (won || !started()) return; pick = v; wave += 1; help = help && false; at = r.n; park(); ask.set(askText); draw(); sound('pop');
@@ -92,7 +92,7 @@
           var park = function () { carSp.el.style.transition = ''; carSp.moveTo(X(r.n), Y(r.n) - 5, { jump: true }); tagSp.show(); };
           var dots = [];
           if (gate) CARS.forEach(function (e, i) {
-            dots.push(stage.sprite({ id: 'pick' + (i + 1), html: '<div style="width:100%;height:100%;box-sizing:border-box;border-radius:50%;background:#ffffff;border:.6cqw solid ' + INK + ';box-shadow:0 .8cqw 0 ' + INK + ';display:flex;align-items:center;justify-content:center;font-size:8cqw;line-height:1;cursor:pointer">' + e + '</div>', w: 13.6, h: 13.6, x: 11.5 + i * 15.4, y: 96, z: 12, label: 'Pick this car', tap: function () {
+            dots.push(stage.sprite({ id: 'pick' + (i + 1), html: '<div style="width:100%;height:100%;box-sizing:border-box;border-radius:50%;background:#ffffff;border:.4cqw solid ' + K.EDGE + ';box-shadow:0 .8cqw 0 ' + K.EDGE + ';display:flex;align-items:center;justify-content:center;font-size:8cqw;line-height:1;cursor:pointer">' + e + '</div>', w: 13.6, h: 13.6, x: 11.5 + i * 15.4, y: 96, z: 12, label: 'Pick this car', tap: function () {
               if (step !== 0) return; car = i; step = 1; dots.forEach(function (d) { d.hide(); }); carSp.set({ emoji: CARS[car] }); carSp.show(); tagSp.show(); sound('ding'); ask.set(LINES[1]); draw();
             } }));
           });
@@ -101,7 +101,7 @@
           var hand = stage.sprite({ emoji: '👆', size: 8, x: 50, y: 50, z: 25, float: true }); hand.el.style.pointerEvents = 'none'; hand.hide();
           var draw = function () {
             road.set({ html: roadSvg(), w: 100, h: 60 });
-            tagSp.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#1f2d3a;border-radius:99px;font:700 4.2cqw/1 Fredoka,sans-serif;color:#ffd45c">' + r.n + '</div>', w: 16, h: 7 });
+            tagSp.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#245a3e;box-shadow:0 0 0 .6cqw #c98a52,0 1.3cqw 1.6cqw rgba(84,40,10,.26);border-radius:99px;font:700 4.2cqw/1 Fredoka,sans-serif;color:#ffd45c">' + r.n + '</div>', w: 16, h: 7 });
             if (at === r.n) { carSp.moveTo(X(r.n), Y(r.n) - 5, { jump: true }); tagSp.moveTo(X(r.n), Y(r.n) - 13, { jump: true }); }
             signs.forEach(function (s, i) { s.set({ html: signHtml(r.valleys[i]), w: 16.4, h: 13 }); });
             state.data.pick = pick; state.data.started = started();

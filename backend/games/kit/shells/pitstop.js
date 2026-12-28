@@ -115,7 +115,7 @@
           };
           if (!solo && (o.demo == null ? index === 0 : !!o.demo)) (function () {
             var mine = (demoId += 1), t = 700, gx = function (v) { return 57 + ((v - min) / (max - min)) * 37; }, at = function (ms, fn) { sk.after(ms, function () { if (demoing && mine === demoId && !won) fn(); }); };
-            var flag = function (text) { if (banner) banner.remove(); banner = stage.sprite({ html: '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#ffd45c;border:.5cqw solid ' + INK + ';border-radius:99px;color:' + INK + ';font:700 3.6cqw/1 Fredoka,sans-serif;white-space:nowrap">' + text + '</div>', w: 34, h: 7, x: 50, y: 49.5, z: 30 }); banner.el.style.pointerEvents = 'none'; banner.pop(); };
+            var flag = function (text) { if (banner) banner.remove(); banner = stage.sprite({ html: '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#ffd45c;border:.4cqw solid ' + K.EDGE + ';border-radius:99px;color:' + INK + ';font:700 3.6cqw/1 Fredoka,sans-serif;white-space:nowrap">' + text + '</div>', w: 34, h: 7, x: 50, y: 49.5, z: 30 }); banner.el.style.pointerEvents = 'none'; banner.pop(); };
             demoing = true; pump.hide();
             hand = stage.sprite({ emoji: '👆', size: 9, x: 50, y: 78, z: 31 }); hand.el.style.pointerEvents = 'none';
             ghost = stage.sprite({ emoji: '⛽', size: 9, x: gx(min), y: 94.5, z: 20 }); ghost.el.style.pointerEvents = 'none';

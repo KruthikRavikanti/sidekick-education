@@ -41,7 +41,7 @@
         return { mean: false, line: l, n: l.length, asc: asc.join(''), desc: asc.slice().reverse().join(''), nat: idx.join(''), ans: l[asc[mid]], trapVal: l[mid] };
       },
       data: function () { return { L: 0, row: '' }; },
-      say: function (G) { return G.r.mean ? 'Make it fair: move the line until the blocks above it fill the holes under it.' : 'Line the towers up from shortest to tallest. The crown goes to the middle one.'; },
+      say: function (G) { return G.r.mean ? 'Drag the orange line. Blocks above it fall into the holes under it. Make it come out even.' : 'Tap the towers from shortest to tallest. The one in the middle gets the crown.'; },
       ask: function (G) { return G.r.mean ? 'Make every tower the same. How tall is each?' : 'Tap the shortest tower first!'; },
       action: function (G) { return G.r.mean ? 'Level them!' : 'Crown it!'; },
       win: function (G) { var r = G.r; return r.mean ? 'Yes! ' + r.sum + ' blocks shared by ' + r.n + ' towers is ' + r.ans + ' each.' : 'Yes! In order, the middle one is ' + r.ans + '.'; },
@@ -52,12 +52,13 @@
       scene: function (X) {
         var r = X.r, st = X.stage, d = X.d, col = function () { return HEX[X.memo.kind] || HEX[0]; }, poured = false, row = [], tw = {}, crown = null;
         X.play({ emoji: '🧱', size: 14, x: 50, y: 66, label: 'A block', onTap: function (n) { st.burst(50, 60 - n * 6, [X.pick()]); } });
-        var stack = function (h, c, w, bh) { var s = '', i; for (i = 0; i < h; i++) s += '<div style="width:' + w + 'cqw;height:' + bh + 'cqw;box-sizing:border-box;background:' + c + ';border:.4cqw solid ' + INK + ';border-radius:.7cqw;margin-top:-.4cqw"></div>'; return s; };
+        var stack = function (h, c, w, bh) { var s = '', i; for (i = 0; i < h; i++) s += '<div style="width:' + w + 'cqw;height:' + bh + 'cqw;box-sizing:border-box;background:' + c + ';border:.4cqw solid ' + K.EDGE + ';border-radius:.7cqw;margin-top:-.4cqw"></div>'; return s; };
         if (r.mean) {
           var view = X.g(st.sprite({ html: '', w: 100, h: 66, x: 50, y: 59, z: 3, label: 'The towers and the level line' })); view.el.style.pointerEvents = 'none';
           var read = X.g(st.sprite({ html: '', w: 46, h: 10, x: 50, y: 97.5, z: 6 })); read.el.style.pointerEvents = 'none';
           var tall = Math.max.apply(null, r.towers), turn = function (dv) { return function () { var v = d.L + dv; if (v < 0 || v > tall) { sound('no'); read.shake(); return; } d.L = v; d.moved = v > 0; poured = false; sound(dv > 0 ? 'pop' : 'tick'); }; };
           X.key('less', '▼ lower', 22, 30, false, 'Move the line one block down', turn(-1), 4.6, 110); X.key('more', '▲ higher', 66, 48, true, 'Move the line one block up', turn(1), 4.6, 110);
+          K.touch(st, { x: 2, y: 28, w: 96, h: 62, on: function () { return X.started() && !X.won() && !poured; }, value: function () { return d.L; }, inc: 'more', dec: 'less', dir: 'v', at: function () { return [94, 86 - d.L * Math.min(8.4, 49 / tall)]; }, want: function (x, y) { return Math.max(0, Math.min(tall, Math.round((86 - y) / Math.min(8.4, 49 / tall)))); } });
           return {
             draw: function () {
               var out = '', B = Math.min(8.4, 49 / tall), base = 60, gap = Math.min(17, 84 / r.n), i, j, c = col(), above = 0, holes = 0, show = X.teach >= 2 || (X.teach >= 1 && !d.moved) || X.help;
@@ -65,16 +66,16 @@
               var flat = X.won() || poured, spare = above, x0 = function (k) { return 50 + (k - (r.n - 1) / 2) * gap - 5.5; };
               for (i = 0; i < r.n; i++) {
                 var t = r.towers[i], top = flat ? Math.min(t, d.L) : t;
-                for (j = 0; j < top; j++) out += '<rect x="' + x0(i) + '" y="' + (base - (j + 1) * B) + '" width="11" height="' + (B - 0.4) + '" rx=".9" fill="' + c + '" stroke="' + INK + '" stroke-width=".4" opacity="' + (!flat && d.L && j >= d.L ? 0.55 : 1) + '"/>';
+                for (j = 0; j < top; j++) out += '<rect x="' + x0(i) + '" y="' + (base - (j + 1) * B) + '" width="11" height="' + (B - 0.4) + '" rx=".9" fill="' + c + '" stroke="' + K.LINE + '" stroke-width=".4" opacity="' + (!flat && d.L && j >= d.L ? 0.55 : 1) + '"/>';
                 if (flat) for (j = top; j < d.L; j++) { var fill = spare > 0; if (fill) spare -= 1; out += '<rect x="' + x0(i) + '" y="' + (base - (j + 1) * B) + '" width="11" height="' + (B - 0.4) + '" rx=".9" fill="' + (fill ? '#ffffff' : 'none') + '" stroke="' + (fill ? INK : '#e03131') + '" stroke-width=".4" stroke-dasharray="' + (fill ? '0' : '1.4 1') + '"/>' + (fill ? '' : K.txt(x0(i) + 5.5, base - (j + 0.25) * B, '?', 3.4, '#e03131')); }
                 if (!flat) out += K.txt(x0(i) + 5.5, base - t * B - 1.6, t, 3.6);
               }
-              if (flat && spare > 0) { for (j = 0; j < Math.min(spare, 8); j++) out += '<rect x="' + (88 + (j % 2) * 5.4) + '" y="' + (base - (Math.floor(j / 2) + 1) * B) + '" width="5" height="' + (B - 0.4) + '" rx=".9" fill="' + c + '" stroke="' + INK + '" stroke-width=".4"/>'; out += K.txt(93, base - Math.ceil(Math.min(spare, 8) / 2) * B - 2, spare + ' left over', 3, '#e03131'); }
-              out += '<line x1="2" y1="' + base + '" x2="98" y2="' + base + '" stroke="' + INK + '" stroke-width=".8"/>';
+              if (flat && spare > 0) { for (j = 0; j < Math.min(spare, 8); j++) out += '<rect x="' + (88 + (j % 2) * 5.4) + '" y="' + (base - (Math.floor(j / 2) + 1) * B) + '" width="5" height="' + (B - 0.4) + '" rx=".9" fill="' + c + '" stroke="' + K.LINE + '" stroke-width=".4"/>'; out += K.txt(93, base - Math.ceil(Math.min(spare, 8) / 2) * B - 2, spare + ' left over', 3, '#e03131'); }
+              out += '<line x1="2" y1="' + base + '" x2="98" y2="' + base + '" stroke="' + K.LINE + '" stroke-width=".8"/>';
               if (d.L) out += '<line x1="4" y1="' + (base - d.L * B - 0.2) + '" x2="' + (flat && spare > 0 ? 84 : 96) + '" y2="' + (base - d.L * B - 0.2) + '" stroke="#e8590c" stroke-width=".9" stroke-dasharray="2.4 1.4"/>';
               if (show && d.L && !flat) out += K.txt(50, 5, 'above the line: ' + above + '     holes under it: ' + holes, 3.5, above === holes ? '#2f9e44' : INK);
               view.set({ html: X.started() ? '<svg viewBox="0 0 100 66" style="width:100%;height:100%">' + out + '</svg>' : '', w: 100, h: 66 });
-              read.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:grid;place-items:center;background:#1f2d3a;border-radius:99px;font:700 4.5cqw/1 Fredoka,sans-serif;color:#ffd45c">each tower: ' + (d.L || '?') + '</div>', w: 46, h: 10 });
+              read.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:grid;place-items:center;background:#245a3e;box-shadow:0 0 0 .6cqw #c98a52,0 1.3cqw 1.6cqw rgba(84,40,10,.26);border-radius:99px;font:700 4.5cqw/1 Fredoka,sans-serif;color:#ffd45c">each tower: ' + (d.L || '?') + '</div>', w: 46, h: 10 });
             },
             point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved)) || d.L === r.ans) return null; return d.L < r.ans ? [70, 117] : [25, 117]; },
             miss: function () { poured = true; var above = 0, holes = 0; r.towers.forEach(function (t) { above += Math.max(0, t - d.L); holes += Math.max(0, d.L - t); }); X.say(above > holes ? 'Crash! ' + (X.solo ? 'Blocks' : (above - holes) + ' blocks') + ' left over. The line is too low.' : 'Uh oh! ' + (X.solo ? 'Holes' : (holes - above) + ' holes') + ' stay empty. The line is too high.'); X.later(5200, function () { poured = false; X.say(X.askFor()); }); },
@@ -89,8 +90,8 @@
         X.key('undo', '↩ back', 50, 36, false, 'Send the last tower back', function () { if (!row.length) { sound('no'); return; } row.pop(); d.moved = row.length > 0; sound('tick'); }, 4.6, 110);
         var next = function () { var want = r.asc.split('').map(Number); return want[row.length]; };
         return {
-          picked: function () { r.line.forEach(function (h, i) { tw[i].set({ html: body(i) }); }); },
-          begin: function () { r.line.forEach(function (h, i) { tw[i].set({ html: body(i) }); }); },
+          picked: function () { r.line.forEach(function (h, i) { tw[i].set({ html: body(i), w: 11, h: 26 }); }); },
+          begin: function () { r.line.forEach(function (h, i) { tw[i].set({ html: body(i), w: 11, h: 26 }); }); },
           draw: function () {
             r.line.forEach(function (h, i) { var k = row.indexOf(i); tw[i].moveTo(k >= 0 ? slotX(k) : homeX(i), k >= 0 ? 80 : 43); });
             floor.set({ html: X.started() ? '<div style="width:100%;height:100%;display:flex;justify-content:center;gap:2.2cqw">' + r.line.map(function (h, k) { return '<span style="width:10.8cqw;height:1.2cqw;border-radius:9px;background:' + (k === (r.n - 1) / 2 ? '#e8590c' : INK) + '"></span>'; }).join('') + '</div>' : '', w: 96, h: 5 });

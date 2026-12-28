@@ -11,7 +11,7 @@
   'use strict';
   var root = typeof window !== 'undefined' ? window : globalThis;
   var S = root.Sidekick; if (!S) return;
-  var INK = '#054a29';
+  var INK = '#054a29', EDGE = '#c9a27c', LINE = '#7d5535';
 
   var fail = function (shell, text) { throw new Error('shell ' + shell + ': ' + text); };
   var str = function (v) { return String(v == null ? '' : v); };
@@ -30,11 +30,8 @@
   var chip = function (on, round) {
     return '<div style="width:100%;height:100%;box-sizing:border-box;border-radius:' + (round ? '50%' : '3cqw') + ';background:' + (on ? '#ffd45c' : '#ffffff') + ';border:.6cqw solid ' + (on ? INK : '#d9d2bd') + ';box-shadow:0 .8cqw 0 ' + (on ? INK : '#d9d2bd') + '"></div>';
   };
-  // a tile with words or a number on it
-  var tile = function (text, on, size) {
-    return '<div style="width:100%;height:100%;box-sizing:border-box;display:grid;place-items:center;font-family:Fredoka,sans-serif;font-weight:600;font-size:' + size + 'cqw;color:' + INK + ';background:' + (on ? '#ffd45c' : '#ffffff')
-      + ';border:.6cqw solid ' + INK + ';border-radius:2.6cqw;box-shadow:0 .9cqw 0 ' + INK + ';cursor:pointer">' + text + '</div>';
-  };
+  // a tile with words or a number on it: a soft raised key. The look (look.js) styles .lk-key
+  var tile = function (text, on, size) { return '<div class="lk-key' + (on ? ' on' : '') + '" style="font-size:' + size + 'cqw"><span>' + text + '</span></div>'; };
   // which of the numbers in `list` add up to `sum`, as their positions, or null
   function subset(list, sum) {
     for (var mask = 1; mask < (1 << list.length); mask++) { var t = 0, pick = [], i; for (i = 0; i < list.length; i++) if (mask & (1 << i)) { t += list[i]; pick.push(i); } if (Math.abs(t - sum) < 1e-9) return pick; }
@@ -47,7 +44,7 @@
   // a clock face showing `mins`. The short hand creeps between the numbers as the long hand goes round, like a real one.
   function clock(mins, r, rim) {
     var out = '<circle r="' + r + '" fill="' + (rim || INK) + '"/><circle r="' + (r * 0.88).toFixed(2) + '" fill="#fffdf7"/>', i, a, x, y;
-    for (i = 0; i < 60; i++) { a = i * 6 * Math.PI / 180; out += '<line x1="' + (Math.sin(a) * r * (i % 5 ? 0.82 : 0.77)).toFixed(2) + '" y1="' + (-Math.cos(a) * r * (i % 5 ? 0.82 : 0.77)).toFixed(2) + '" x2="' + (Math.sin(a) * r * 0.86).toFixed(2) + '" y2="' + (-Math.cos(a) * r * 0.86).toFixed(2) + '" stroke="' + INK + '" stroke-width="' + (i % 5 ? r * 0.012 : r * 0.03).toFixed(2) + '"/>'; }
+    for (i = 0; i < 60; i++) { a = i * 6 * Math.PI / 180; out += '<line x1="' + (Math.sin(a) * r * (i % 5 ? 0.82 : 0.77)).toFixed(2) + '" y1="' + (-Math.cos(a) * r * (i % 5 ? 0.82 : 0.77)).toFixed(2) + '" x2="' + (Math.sin(a) * r * 0.86).toFixed(2) + '" y2="' + (-Math.cos(a) * r * 0.86).toFixed(2) + '" stroke="' + LINE + '" stroke-width="' + (i % 5 ? r * 0.012 : r * 0.03).toFixed(2) + '"/>'; }
     for (i = 1; i <= 12; i++) { a = i * 30 * Math.PI / 180; x = Math.sin(a) * r * 0.64; y = -Math.cos(a) * r * 0.64; out += '<text x="' + x.toFixed(2) + '" y="' + (y + r * 0.075).toFixed(2) + '" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="600" font-size="' + (r * 0.2).toFixed(2) + '" fill="' + INK + '">' + i + '</text>'; }
     var ha = (mins / 720) * 2 * Math.PI, ma = ((mins % 60) / 60) * 2 * Math.PI;
     out += '<line x1="0" y1="0" x2="' + (Math.sin(ha) * r * 0.42).toFixed(2) + '" y2="' + (-Math.cos(ha) * r * 0.42).toFixed(2) + '" stroke="#d6453c" stroke-width="' + (r * 0.075).toFixed(2) + '" stroke-linecap="round"/>'
@@ -58,6 +55,7 @@
   // tiny built-in sounds, made in the browser (no files, no network). Silent if the device will not play them.
   var actx = null, TUNES = { tick: [[700, 0.04]], pop: [[540, 0.07]], no: [[233, 0.14], [196, 0.2]], yes: [[523, 0.09], [659, 0.09], [784, 0.2]], ding: [[1319, 0.45]], toot: [[784, 0.14], [1047, 0.3]], chop: [[180, 0.06]] };
   function sound(kind) {
+    if (S.shell.look) { S.shell.look.sound(kind); return; }
     try {
       var A = window.AudioContext || window.webkitAudioContext, tune = TUNES[kind]; if (!A || !tune) return;
       actx = actx || new A(); if (actx.state === 'suspended' && actx.resume) actx.resume();
@@ -76,7 +74,7 @@
   // a badge that pops up for a run of first-try wins
   var cheer = function (stage, sk, n, x, y) {
     if (n < 2) return;
-    var sp = stage.sprite({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:grid;place-items:center;background:#ff8a5c;border:.6cqw solid ' + INK + ';border-radius:99px;box-shadow:0 .8cqw 0 ' + INK + ';transform:rotate(-4deg);font:700 3.8cqw/1 Fredoka,sans-serif;color:#fff;white-space:nowrap">' + n + ' in a row!</div>', w: 34, h: 9, x: x, y: y, z: 45 });
+    var sp = stage.sprite({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:grid;place-items:center;background:#ff8a5c;border:.4cqw solid ' + EDGE + ';border-radius:99px;box-shadow:0 .8cqw 0 ' + EDGE + ';transform:rotate(-4deg);font:700 3.8cqw/1 Fredoka,sans-serif;color:#fff;white-space:nowrap">' + n + ' in a row!</div>', w: 34, h: 9, x: x, y: y, z: 45 });
     sp.el.style.pointerEvents = 'none'; sp.pop(); sound('ding'); sk.after(2400, function () { sp.remove(); });
   };
   // a game may bring its own list for a theme (flavors, toys, crew...). A list that is not usable falls back to the shell's own.
@@ -162,11 +160,15 @@
             key: function (id, text, x, w, hot, label, fn, size, y, h) { var sp = stage.sprite({ id: id, html: tile(text, hot, size || 4.6), w: w, h: h || 12, x: x, y: y || 106, z: 9, label: label, tap: X.act(fn) }); return X.g(sp); },
             // the thing tapped in the play step of round 1. keep: true leaves it on the stage afterwards
             play: function (opts) {
-              playAt = opts.hand || [opts.x + 4, opts.y + 8];
+              // the warm-up toy is big, and the dots under it say how many taps are left
+              var need = cfg.playTaps || 3, big = opts.keep || opts.html ? 1 : 1.75, pips = gate && !opts.html && !opts.keep ? stage.sprite({ html: '', w: 40, h: 5, x: opts.x, y: opts.y + (opts.size || 14) * big / 2 + 6, z: 8, hidden: true }) : null;
+              var pip = function () { if (!pips) return; var s = '', i; for (i = 0; i < need; i++) s += '<i style="width:3cqw;height:3cqw;border-radius:50%;background:' + (i < taps ? '#ff9e5e' : 'rgba(255,255,255,.75)') + ';box-shadow:0 0 0 .45cqw rgba(84,40,10,.28)"></i>'; pips.set({ html: '<div style="width:100%;height:100%;display:flex;gap:2.4cqw;align-items:center;justify-content:center">' + s + '</div>', w: 40, h: 5 }); if (step === 1) pips.show(); else pips.hide(); }; X.pip = pip;
+              if (opts.size) opts.size *= big;
+              playAt = opts.hand || [opts.x + 4, opts.y + 8 * Math.min(big, 1.4)];
               playSp = stage.sprite({ id: 'play', emoji: opts.emoji, html: opts.html, size: opts.size, w: opts.w, h: opts.h, x: opts.x, y: opts.y, z: opts.z || 9, hidden: gate ? step !== 1 : !opts.keep, label: opts.label || 'Tap me', tap: function (sp) {
                 if (step !== 1) { if (opts.after && !won) opts.after(sp); return; }
-                taps += 1; sp.pop(); sound('pop'); if (opts.onTap) opts.onTap(taps, sp);
-                if (taps >= (cfg.playTaps || 3)) { step = 2; sound('ding'); feel('😍'); if (!opts.keep) sp.hide(); gated.forEach(function (q) { q.show(); }); ask.set(askFor()); if (cfg.ear) speak(askFor()); if (hooks.begin) hooks.begin(); }
+                taps += 1; sp.pop(); sound('pop'); if (opts.onTap) opts.onTap(taps, sp); pip();
+                if (taps >= (cfg.playTaps || 3)) { step = 2; sound('ding'); feel('😍'); if (!opts.keep) sp.hide(); pip(); gated.forEach(function (q) { q.show(); }); ask.set(askFor()); if (cfg.ear) speak(askFor()); if (hooks.begin) hooks.begin(); }
                 X.draw();
               } });
               return playSp;
@@ -176,8 +178,8 @@
           };
           var dots = [];
           if (gate) PICKS.forEach(function (e, i) {
-            dots.push(stage.sprite({ id: 'pick' + (i + 1), html: '<div style="width:100%;height:100%;box-sizing:border-box;border-radius:50%;background:#ffffff;border:.6cqw solid ' + INK + ';box-shadow:0 .8cqw 0 ' + INK + ';display:flex;align-items:center;justify-content:center;font-size:8cqw;line-height:1;cursor:pointer">' + e + '</div>', w: 13.6, h: 13.6, x: 11.5 + i * 15.4, y: pickY, z: 12, label: cfg.pickLabel || 'Pick this one', tap: function () {
-              if (step !== 0) return; memo.kind = i; step = 1; dots.forEach(function (q) { q.hide(); }); if (playSp) { playSp.show(); playSp.pop(); } sound('ding'); ask.set(lines[1]); if (hooks.picked) hooks.picked(); X.draw();
+            dots.push(stage.sprite({ id: 'pick' + (i + 1), html: '<div style="width:100%;height:100%;box-sizing:border-box;border-radius:50%;background:#ffffff;border:.4cqw solid ' + EDGE + ';box-shadow:0 .8cqw 0 ' + EDGE + ';display:flex;align-items:center;justify-content:center;font-size:8cqw;line-height:1;cursor:pointer">' + e + '</div>', w: 13.6, h: 13.6, x: 11.5 + i * 15.4, y: pickY, z: 12, label: cfg.pickLabel || 'Pick this one', tap: function () {
+              if (step !== 0) return; memo.kind = i; step = 1; dots.forEach(function (q) { q.hide(); }); if (playSp) { playSp.show(); playSp.pop(); if (X.pip) X.pip(); } sound('ding'); ask.set(lines[1]); if (hooks.picked) hooks.picked(); X.draw();
             } }));
           });
           hooks = cfg.scene(X) || {};
@@ -219,18 +221,48 @@
     var again = 0, live = function () { return X.gate && X.step() === 1; };
     if (X.teach < 2 && !X.gate) X.g(X.stage.sprite({ id: 'again', emoji: '🎬', size: 8.8, x: 90, y: 15.5, z: 8, label: 'See the trick again, one picture a tap', tap: X.act(function (sp) { again = again >= caps.length ? 0 : again + 1; sound('tick'); sp.pop(); }) }));
     return { at: function () { return again ? again - 1 : Math.min(n, caps.length - 1); }, on: function () { return live() || again > 0; },
-      show: function () { var k = again ? again - 1 : Math.min(n, caps.length - 1); cap.set({ html: live() || again ? '<div style="width:100%;height:100%;box-sizing:border-box;display:grid;place-items:center;text-align:center;padding:0 2cqw;background:#fffdf2;border:.5cqw solid ' + INK + ';border-radius:2.6cqw;font:600 ' + (again ? 3.9 : 4.3) + 'cqw/1.15 Fredoka,sans-serif;color:' + INK + '"><span><b style="color:#e8590c">' + (k + 1) + ' of ' + caps.length + '. </b>' + caps[k] + (again ? ' <b style="color:#868e96">(🎬 ' + (again >= caps.length ? 'done' : 'next') + ')</b>' : '') + '</span></div>' : '', w: 94, h: 14 }); } };
+      show: function () { var k = again ? again - 1 : Math.min(n, caps.length - 1); cap.set({ html: live() || again ? '<div style="width:100%;height:100%;box-sizing:border-box;display:grid;place-items:center;text-align:center;padding:0 2cqw;background:#fffdf2;border:.4cqw solid ' + EDGE + ';border-radius:2.6cqw;font:600 ' + (again ? 3.9 : 4.3) + 'cqw/1.15 Fredoka,sans-serif;color:' + INK + '"><span><b style="color:#e8590c">' + (k + 1) + ' of ' + caps.length + '. </b>' + caps[k] + (again ? ' <b style="color:#868e96">(🎬 ' + (again >= caps.length ? 'done' : 'next') + ')</b>' : '') + '</span></div>' : '', w: 94, h: 14 }); } };
   }
   // dial(X, opts): the usual three keys that build a number in X.d.n: undo, + big, + small. opts: big (10), small (1), cap (99), y (108), after (fn)
+  // touch(stage, o): hands on the picture. A drag, a swipe or a tap on a part of the stage presses the shell's own keys, so
+  // the guards, the sounds and the checks stay the shell's. Coordinates are stage units.
+  //   o.x, y, w, h   the area      o.on()   whether it is live now
+  //   drag:  o.value() the number now, o.want(px, py) the number under the finger, o.inc / o.dec key ids (or o.set(v)),
+  //          o.at() -> [x, y] where the white grip sits (null hides it), o.dir 'h', 'v' or 'turn'
+  //   swipe: o.left, o.right, o.up, o.down key ids        tap: o.tap key id, or o.tap(px, py) -> key id
+  function touch(stage, o) {
+    var doc = document, el = doc.createElement('div'), st = stage.el, grip = null, down = null; if (!st || !st.appendChild) return null;
+    el.className = 'lk-touch'; el.setAttribute('aria-hidden', 'true'); el.style.cssText = 'left:calc(' + o.x + '*1cqw);top:calc(' + o.y + '*1cqw);width:calc(' + o.w + '*1cqw);height:calc(' + o.h + '*1cqw);z-index:' + (o.z || 8); st.appendChild(el);
+    var press = function (id) { var sp = stage.sprites[id]; if (!sp || sp.el.classList.contains('sk-hidden')) return false; sp.el.click(); return true; };
+    var live = function () { return !stage.locked && (!o.on || o.on()); }, at = function (e) { var b = st.getBoundingClientRect(), u = b.width / 100; return [(e.clientX - b.left) / u, (e.clientY - b.top) / u]; };
+    if (o.at) { grip = doc.createElement('div'); grip.className = 'lk-grip'; grip.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#8c4f9d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">' + (o.dir === 'v' ? '<path d="M8 9l4-4 4 4M8 15l4 4 4-4"/>' : o.dir === 'turn' ? '<path d="M5 14a7 7 0 1 0 3-7M8 3v4h4"/>' : '<path d="M9 8l-4 4 4 4M15 8l4 4-4 4"/>') + '</svg>'; st.appendChild(grip); }
+    var place = function () { if (!el.isConnected) { clearInterval(tick); return; } var on = live(); el.style.pointerEvents = on ? 'auto' : 'none'; if (grip) { var p = on ? o.at() : null; grip.style.display = p ? 'grid' : 'none'; if (p) { grip.style.left = 'calc(' + p[0] + '*1cqw)'; grip.style.top = 'calc(' + p[1] + '*1cqw)'; } } }, tick = setInterval(place, 140); place();
+    var follow = function (p) { var v = o.want(p[0], p[1]), n = 0, was; if (v == null || isNaN(v)) return; if (o.set) { if (v !== o.value()) { o.set(v); place(); } return; } while (o.value() !== v && n++ < 40) { was = o.value(); if (!press(was < v ? o.inc : o.dec) || o.value() === was) break; } place(); };
+    el.addEventListener('pointerdown', function (e) { if (!live()) return; e.preventDefault(); try { el.setPointerCapture(e.pointerId); } catch (x) { /* fine */ } down = at(e); walked = [0, 0]; if (o.start) o.start(down); if (o.want && !o.relative) follow(down); });
+    el.addEventListener('pointermove', function (e) { if (!down) return; if (o.want) follow(at(e)); else if (o.scrub) scrub(at(e)); });
+    var walked = [0, 0], scrub = function (p) { ['x', 'y'].forEach(function (ax, i) { var ids = o.scrub[ax], per = o.per || 6, dv; if (!ids) return; dv = (i ? down[1] - p[1] : p[0] - down[0]); while (Math.abs(dv - walked[i]) >= per) { var fwd = dv > walked[i]; walked[i] += fwd ? per : -per; if (!press(ids[fwd ? 1 : 0])) break; } }); };
+    var up = function (e) { if (!down) return; var a = down, b = at(e), dx = b[0] - a[0], dy = b[1] - a[1]; down = null; if (o.want) return; if (walked[0] || walked[1]) return; if (Math.max(Math.abs(dx), Math.abs(dy)) > 6 && (o.left || o.up)) { var id = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? o.right : o.left) : (dy > 0 ? o.down : o.up); if (id) press(id); } else if (o.tap) { var t = typeof o.tap === 'function' ? o.tap(b[0], b[1]) : o.tap; if (t) press(t); } };
+    el.addEventListener('pointerup', up); el.addEventListener('pointercancel', function () { down = null; });
+    return el;
+  }
+  // tape(X, y, o): the sign that shows the child's number can be slid like a tape: right adds, left takes away. o: w, h, cap, set(v)
+  function tape(X, y, o) {
+    var from = 0, x0 = 0, cx = o.x || 50, w = o.w || 56, d = X.d, lim = o.cap || 99;
+    ['◀', '▶'].forEach(function (c, i) { var sp = X.g(X.stage.sprite({ html: '<div class="lk-chev">' + c + '</div>', w: 5, h: 5, x: i ? cx + w / 2 - 3.4 : cx - w / 2 + 3.4, y: y, z: 7 })); sp.el.style.pointerEvents = 'none'; });
+    return touch(X.stage, { x: cx - w / 2, y: y - (o.h || 11) / 2, w: w, h: o.h || 11, on: function () { return X.started() && !X.won(); }, relative: true, start: function (p) { from = d.n || 0; x0 = p[0]; }, value: function () { return d.n || 0; },
+      want: function (px) { var k = (px - x0) / 2.6, v = from + Math.round(Math.abs(k) > 9 ? k * 1.6 : k); return Math.max(0, Math.min(lim, v)); },
+      set: function (v) { o.set(v); d.n = v; d.moved = v > 0; sound('tick'); X.say(X.askFor()); X.draw(); X.stage.changed(); } });
+  }
   // padNote(X, y, big, small): one quiet line under a number pad that says what its keys do
-  function padNote(X, y, big, small) { var sp = X.g(X.stage.sprite({ html: '<div style="width:100%;height:100%;display:grid;place-items:center;text-align:center;font:600 3.1cqw/1 Fredoka,sans-serif;color:#5c6b78">Build your number: +' + big + ' and +' + small + ' add on. ↩ takes the last tap back.</div>', w: 98, h: 4.6, x: 50, y: y + 9.6, z: 6, label: 'How the number keys work' })); sp.el.style.pointerEvents = 'none'; return sp; }
+  function padNote(X, y, big, small) { if (X.teach >= 2) return null; var sp = X.g(X.stage.sprite({ html: '<div style="width:100%;height:100%;display:grid;place-items:center;text-align:center;font:600 3.1cqw/1 Fredoka,sans-serif;color:#3f4c57">Slide the green sign, or tap +' + big + ' and +' + small + '. ↩ goes back.</div>', w: 98, h: 4.6, x: 50, y: y + 9.6, z: 26, label: 'How the number keys work' })); sp.el.style.pointerEvents = 'none'; return sp; }
   function dial(X, opts) {
     opts = opts || {}; var hist = [], d = X.d, big = opts.big || 10, small = opts.small || 1, cap = opts.cap || 99, y = opts.y || 108, after = opts.after || function () {};
     var bump = function (dv) { return function () { if (d.n + dv > cap) { sound('no'); return; } hist.push(d.n); d.n += dv; d.moved = true; sound('pop'); after(); }; };
     X.key('undo', '↩', 12, 16, false, 'Take the last one back', function () { if (!hist.length) { sound('no'); return; } d.n = hist.pop(); d.moved = d.n > 0; sound('tick'); after(); }, 5, y);
+    if (opts.tape !== false) tape(X, opts.tapeY || 94, { x: opts.tapeX, w: opts.tapeW || 56, h: 12, cap: cap, set: function () { hist.push(d.n); after(); } });
     X.key('ten', '+' + big, 44, 34, true, big + ' more', bump(big), 5, y); X.key('one', '+' + small, 81, 30, true, small + ' more', bump(small), 5, y); padNote(X, y, big, small);
     return { point: function (ans) { return d.n === ans ? null : d.n > ans ? [15, y + 7] : ans - d.n >= big ? [48, y + 7] : [85, y + 7]; } };
   }
   function dialSteps(v, big, small) { big = big || 10; small = small || 1; var out = []; if (v >= big) out.push({ tap: 'ten', times: Math.floor(v / big) }); if (v % big) out.push({ tap: 'one', times: Math.round((v % big) / small) }); return out; }
-  S.shell.kit = { fail: fail, str: str, isNum: isNum, nice: nice, mix: mix, chip: chip, tile: tile, subset: subset, clock: clock, hm: hm, toMin: toMin, sound: sound, streak: streak, cheer: cheer, themed: themed, speak: speak, ear: ear, build: build, txt: txt, flow: flow, INK: INK, watch: watch, dial: dial, dialSteps: dialSteps, padNote: padNote };
+  S.shell.kit = { fail: fail, str: str, isNum: isNum, nice: nice, mix: mix, chip: chip, tile: tile, subset: subset, clock: clock, hm: hm, toMin: toMin, sound: sound, streak: streak, cheer: cheer, themed: themed, speak: speak, ear: ear, build: build, txt: txt, flow: flow, INK: INK, EDGE: '#c9a27c', LINE: '#7d5535', watch: watch, dial: dial, dialSteps: dialSteps, padNote: padNote, touch: touch, tape: tape };
 })();

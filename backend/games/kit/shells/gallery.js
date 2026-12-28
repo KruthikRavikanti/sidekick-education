@@ -30,7 +30,7 @@
       garden: { icon: '🌷', name: 'Garden', ink: '#58b368', two: '#ff9cc2', room: 'linear-gradient(#2f4d3a 0%, #2f4d3a 27%, #f1fbe9 27%, #e2f4d4 84%, #b9c79a 84%)' }
     };
     var guests = ['🦊', '🐼', '🦁', '🐨', '🐯', '🐸'];
-    var card = '<div style="width:100%;height:100%;box-sizing:border-box;background:#ffffff;border:.7cqw solid ' + INK + ';border-radius:4.5cqw;box-shadow:0 1.1cqw 0 ' + INK + ';cursor:pointer"></div>';
+    var card = '<div style="width:100%;height:100%;box-sizing:border-box;background:#ffffff;border:.5cqw solid ' + K.EDGE + ';border-radius:4.5cqw;box-shadow:0 1.1cqw 0 ' + K.EDGE + ';cursor:pointer"></div>';
     // a little painting: the squares the child painted, or a made-up one in this paint's colours
     var mini = function (cols, rows, cells, c) {
       var out = '<rect x="0" y="0" width="' + cols + '" height="' + rows + '" fill="#fffdf7"/>';

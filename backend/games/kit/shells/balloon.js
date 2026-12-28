@@ -51,7 +51,7 @@
         return { heat: o.heat, bags: o.bags, from: from, zero: !!o.zero, gust: gust, sum: sum, op: o.op, n: o.n || 0, ans: ans, trap: o.trap, key: key, times: Math.abs(ans - from) };
       },
       data: function (G) { return { h: G.r.from }; },
-      say: function (G) { return G.r.gust ? 'A gust is coming! Load the basket so the balloon stays right where it is.' : G.r.zero ? 'Get the balloon back to 0, the cliff top. You can only put things IN.' : 'Do what the sum says. A puff of heat is +1. A sandbag is −1.'; },
+      say: function (G) { return G.r.gust ? 'A gust is coming! Load the basket. The balloon must stay right where it is.' : G.r.zero ? 'Get the balloon back to 0, the cliff top. You can only put things IN.' : 'A puff of heat goes up 1. A sandbag goes down 1. Load what the sum says.'; },
       ask: function (G) {
         var r = G.r, how = { heatIn: 'Put in ' + r.times + ' heat', bagIn: 'Put in ' + r.times + ' sandbags', heatOut: 'Let out ' + r.times + ' heat', bagOut: 'Throw out ' + r.times + ' sandbags' }[r.key];
         var push = function (v) { return (v > 0 ? 'up ' : 'down ') + Math.abs(v); };
@@ -81,8 +81,8 @@
           begin: function () { ball.el.style.filter = ['none', 'hue-rotate(270deg)', 'hue-rotate(30deg)', 'hue-rotate(120deg)', 'hue-rotate(220deg)', 'hue-rotate(60deg)'][X.memo.kind] || 'none'; },
           draw: function () {
             var out = '', h, y, marks = X.teach >= 1 || X.help || X.won(), at = r.gust ? (drift !== null ? drift : r.from) : d.h, after = r.gust ? clamp(d.h + r.sum) : 0;
-            for (h = -10; h <= 10; h++) { y = 38 - h * 3; out += '<line x1="' + (h % 5 === 0 ? 9 : 11) + '" y1="' + y + '" x2="15" y2="' + y + '" stroke="' + INK + '" stroke-width="' + (h === 0 ? 0.9 : 0.4) + '"/>'; if (h % 5 === 0 || h === at) out += K.txt(7.6, y + 1.3, neg(h), h === at ? 4.4 : 3.2, h === at ? '#d6336c' : INK, 'end'); }
-            out += '<line x1="15" y1="8" x2="15" y2="68" stroke="' + INK + '" stroke-width=".6"/><line x1="15" y1="38" x2="62" y2="38" stroke="#8a5a2b" stroke-width=".7" stroke-dasharray="2 1.4"/>' + K.txt(60, 36.6, 'cliff top: 0', 2.9, '#8a5a2b', 'end');
+            for (h = -10; h <= 10; h++) { y = 38 - h * 3; out += '<line x1="' + (h % 5 === 0 ? 9 : 11) + '" y1="' + y + '" x2="15" y2="' + y + '" stroke="' + K.LINE + '" stroke-width="' + (h === 0 ? 0.9 : 0.4) + '"/>'; if (h % 5 === 0 || h === at) out += K.txt(7.6, y + 1.3, neg(h), h === at ? 4.4 : 3.2, h === at ? '#d6336c' : INK, 'end'); }
+            out += '<line x1="15" y1="8" x2="15" y2="68" stroke="' + K.LINE + '" stroke-width=".6"/><line x1="15" y1="38" x2="62" y2="38" stroke="#8a5a2b" stroke-width=".7" stroke-dasharray="2 1.4"/>' + K.txt(60, 36.6, 'cliff top: 0', 2.9, '#8a5a2b', 'end');
             if (r.gust) out += '<path d="M15 ' + (38 - r.from * 3) + ' H62" stroke="#2f9e44" stroke-width=".7" stroke-dasharray="2 1.2"/>' + K.txt(17, 36.6 - r.from * 3, 'stay here', 2.9, '#2f9e44', 'start') + K.txt(52, 38 - r.from * 3 + 5.6, '⚓', 3.6) + r.gust.map(function (g, i) { return K.txt(30 + i * 13, g > 0 ? 73 : 6.5, '💨' + (g > 0 ? '+' : '−') + Math.abs(g), 4, '#1c7ed6'); }).join('') + K.txt(30 + (r.gust.length - 1) * 6.5, r.sum > 0 ? 68.4 : 11, r.sum > 0 ? '⬆' : '⬇', 3.6, '#1c7ed6');
             else if (marks && !r.zero) out += '<path d="M17 ' + (38 - r.from * 3) + ' h7" stroke="#1c7ed6" stroke-width=".9"/>' + K.txt(25, 39.2 - r.from * 3, 'start', 2.8, '#1c7ed6', 'start');
             if (r.zero || X.won()) out += '<path d="M15 ' + (38 - r.ans * 3) + ' l6 -2.4 v4.8 z" fill="#2f9e44"/>';
@@ -92,7 +92,7 @@
             sky.set({ html: X.started() ? '<svg viewBox="0 0 100 76" style="width:100%;height:100%">' + out + '</svg>' : '', w: 100, h: 76 });
             ball.moveTo(52, Y(at) - 4);
             var row = function (e, n, tag) { var s = ''; for (var i = 0; i < Math.min(n, 12); i++) s += '<span style="font-size:4cqw;line-height:1.1">' + e + '</span>'; return '<div style="display:flex;flex-wrap:wrap;gap:.1cqw;min-height:4.4cqw;align-items:center"><b style="font:700 3.7cqw/1 Fredoka,sans-serif;width:100%;color:' + INK + '">' + tag + ': ' + n + '</b>' + s + '</div>'; };
-            load.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;padding:1cqw 1.4cqw;background:rgba(255,255,255,.92);border:.5cqw solid ' + INK + ';border-radius:2.2cqw;display:flex;flex-direction:column;gap:.8cqw;overflow:hidden">' + row('🔥', heat, 'heat +1') + row('🧱', bags, 'sandbags −1') + '</div>', w: 36, h: 32 });
+            load.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;padding:1cqw 1.4cqw;background:rgba(255,255,255,.92);border:.4cqw solid ' + K.EDGE + ';border-radius:2.2cqw;display:flex;flex-direction:column;gap:.8cqw;overflow:hidden">' + row('🔥', heat, 'heat +1') + row('🧱', bags, 'sandbags −1') + '</div>', w: 36, h: 32 });
           },
           point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved)) || d.h === r.ans) return null; var k = d.h < r.ans ? (r.key === 'bagOut' ? 'bagOut' : 'heatIn') : (r.key === 'heatOut' ? 'heatOut' : 'bagIn'); return [KX[k] + 3.5, 120]; },
           miss: function () {

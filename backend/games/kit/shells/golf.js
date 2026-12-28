@@ -75,12 +75,12 @@
             out += '<path d="M' + P(0, R + 9) + ' A' + (R + 9) + ' ' + (R + 9) + ' 0 0 0 ' + P(180, R + 9) + ' L' + P(180, 0) + ' Z" fill="#a8e08f" stroke="#5aa64a" stroke-width=".6"/>';
             var wedge = function (a, b, fill) { return b > a ? '<path d="M' + P(0, 0) + ' L' + P(a, 15) + ' A15 15 0 0 0 ' + P(b, 15) + ' Z" fill="' + fill + '"/>' : ''; };
             if (started) { if (r.turn) out += wedge(0, r.start, 'rgba(63,147,210,.35)'); out += wedge(r.start, aim, 'rgba(255,212,92,.85)'); }
-            for (d = 0; d <= 180; d += 5) out += '<path d="M' + P(d, R) + ' L' + P(d, R + (d % 10 ? 1.4 : 2.6)) + '" stroke="' + INK + '" stroke-width="' + (d % 10 ? 0.3 : 0.5) + '"/>';
+            for (d = 0; d <= 180; d += 5) out += '<path d="M' + P(d, R) + ' L' + P(d, R + (d % 10 ? 1.4 : 2.6)) + '" stroke="' + K.LINE + '" stroke-width="' + (d % 10 ? 0.3 : 0.5) + '"/>';
             for (d = 0; d <= 180; d += 10) {
               if (d % every === 0) out += '<text x="' + at(d, R + 5.6)[0].toFixed(2) + '" y="' + (at(d, R + 5.6)[1] - 27 + 1.2).toFixed(2) + '" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="3.4" fill="' + INK + '">' + d + '</text>';
               if (twoRows && d % 30 === 0) out += '<text x="' + at(d, R - 3.4)[0].toFixed(2) + '" y="' + (at(d, R - 3.4)[1] - 27 + 1).toFixed(2) + '" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="600" font-size="2.6" fill="#8a5a2b">' + (180 - d) + '</text>';
             }
-            out += '<path d="M' + P(180, R) + ' L' + P(0, R) + '" stroke="' + INK + '" stroke-width=".4" stroke-dasharray="1 1"/>';
+            out += '<path d="M' + P(180, R) + ' L' + P(0, R) + '" stroke="' + K.LINE + '" stroke-width=".4" stroke-dasharray="1 1"/>';
             if (started && r.turn) out += '<path d="M' + P(0, 0) + ' L' + P(r.start, R) + '" stroke="#3f93d2" stroke-width=".9" stroke-linecap="round"/>';
             if (started) out += '<path d="M' + P(0, 0) + ' L' + P(aim, R) + '" stroke="#e2543f" stroke-width="1.1" stroke-linecap="round"/><circle cx="' + at(aim, R)[0].toFixed(2) + '" cy="' + (at(aim, R)[1] - 27).toFixed(2) + '" r="1.3" fill="#e2543f"/>';
             if (shown) out += '<circle cx="' + at(r.ans, R)[0].toFixed(2) + '" cy="' + (at(r.ans, R)[1] - 27).toFixed(2) + '" r="2.4" fill="#1f2d3a"/>';
@@ -88,7 +88,7 @@
             return '<svg viewBox="0 0 100 68" style="width:100%;height:100%">' + out + '</svg>';
           };
           var flag = stage.sprite({ emoji: '⛳', size: 8, x: at(r.ans, R + 1)[0], y: at(r.ans, R + 1)[1] - 3, z: 6, hidden: true });
-          var ballHtml = function () { return '<div style="width:100%;height:100%;box-sizing:border-box;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffffff,' + BALLS[ball] + ');border:.4cqw solid ' + INK + '"></div>'; };
+          var ballHtml = function () { return '<div style="width:100%;height:100%;box-sizing:border-box;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffffff,' + BALLS[ball] + ');border:.4cqw solid ' + K.EDGE + '"></div>'; };
           var ballSp = stage.sprite({ html: ballHtml(), w: 5, h: 5, x: TX, y: TY, z: 7, hidden: !started, label: 'The ball' }); ballSp.el.style.pointerEvents = 'none';
           var change = function (d) {
             if (won || !started) return; var next = aim + d; if (next < 0 || next > 180) { green.shake(); sound('no'); return; }
@@ -97,9 +97,10 @@
           var keys = [stage.sprite({ id: 'back', html: tile('↻ 5°', false, 4.2), w: 24, h: 13, x: 16, y: 108, z: 9, hidden: !started, label: 'Turn the putter back 5 degrees', tap: function () { change(-5); } }),
             stage.sprite({ id: 'turn', html: tile('↺ 5°', true, 4.2), w: 24, h: 13, x: 50, y: 108, z: 9, hidden: !started, label: 'Turn the putter 5 degrees more', tap: function () { change(5); } }),
             stage.sprite({ id: 'big', html: tile('↺ 10°', true, 4.2), w: 28, h: 13, x: 82, y: 108, z: 9, hidden: !started, label: 'Turn the putter 10 degrees more', tap: function () { change(10); } })];
+          K.touch(stage, { x: 3, y: 27, w: 94, h: 66, z: 6, on: function () { return started && !won && !shown; }, value: function () { return aim; }, set: function (v) { change(v - aim); stage.changed(); }, dir: 'turn', at: function () { return at(aim, 26); }, want: function (x, y) { var a = Math.atan2(TY - y, x - TX) * 180 / Math.PI; if (a < -90) a = 180; return Math.max(0, Math.min(180, Math.round(a / 5) * 5)); } });
           var dots = [];
           if (gate) BALLS.forEach(function (c, i) {
-            dots.push(stage.sprite({ id: 'pick' + (i + 1), html: '<div style="width:100%;height:100%;box-sizing:border-box;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffffff,' + c + ');border:.6cqw solid ' + INK + ';box-shadow:0 .8cqw 0 ' + INK + ';cursor:pointer"></div>', w: 12, h: 12, x: 11.5 + i * 15.4, y: 108, z: 12, label: 'Pick this ball', tap: function () {
+            dots.push(stage.sprite({ id: 'pick' + (i + 1), html: '<div style="width:100%;height:100%;box-sizing:border-box;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffffff,' + c + ');border:.4cqw solid ' + K.EDGE + ';box-shadow:0 .8cqw 0 ' + K.EDGE + ';cursor:pointer"></div>', w: 12, h: 12, x: 11.5 + i * 15.4, y: 108, z: 12, label: 'Pick this ball', tap: function () {
               if (started) return; ball = i; started = true; dots.forEach(function (d) { d.hide(); }); keys.forEach(function (s) { s.show(); }); ballSp.set({ html: ballHtml(), w: 5, h: 5 }); ballSp.show();
               sound('ding'); feel('😀'); ask.set(askText); draw();
             } }));

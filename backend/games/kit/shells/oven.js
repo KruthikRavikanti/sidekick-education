@@ -67,7 +67,7 @@
       };
       // the counting strip for time: one space per five minutes from the in time to the pick-up time, hours marked
       var strip = function (numbered) {
-        var n = ans / 5, w = 84 / n, i, t, out = '<line x1="4" x2="88" y1="6" y2="6" stroke="' + INK + '" stroke-width=".7" stroke-linecap="round"/>';
+        var n = ans / 5, w = 84 / n, i, t, out = '<line x1="4" x2="88" y1="6" y2="6" stroke="' + K.LINE + '" stroke-width=".7" stroke-linecap="round"/>';
         for (i = 0; i <= n; i++) {
           t = r.a + i * 5;
           out += '<line x1="' + (4 + i * w).toFixed(2) + '" x2="' + (4 + i * w).toFixed(2) + '" y1="' + (t % 60 ? 4.6 : 3.4) + '" y2="' + (t % 60 ? 7.4 : 8.6) + '" stroke="' + (t % 60 ? INK : '#d8a400') + '" stroke-width="' + (t % 60 ? 0.45 : 0.9) + '" stroke-linecap="round"/>';

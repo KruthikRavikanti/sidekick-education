@@ -40,7 +40,7 @@
         return { long: o.long, start: start, step: step, trap: o.trap };
       },
       data: function () { return { n: 0, key: '00000000' }; },
-      say: function (G) { return G.r.plot ? 'Read each tag. Tap that number on the chart to give it an X. One X for every hatchling.' : 'How long is the dragon from nose to tail? Set the saddle to that length.'; },
+      say: function (G) { return G.r.plot ? 'Read each tag. Find that number at the bottom of the chart. Tap it once for every hatchling.' : 'How long is the dragon from nose to tail? Set the saddle to that length.'; },
       ask: function (G) { return G.r.plot ? 'Put every hatchling on the chart!' : 'How long a saddle do I need?'; }, action: function (G) { return G.r.plot ? 'Done!' : 'Saddle up!'; },
       win: function (G) { var r = G.r; return r.plot ? 'Yes! One X for each hatchling, above its length.' : 'Yes! From ' + r.start + ' to ' + plain(r.start + r.long) + ' is ' + plain(r.long) + (r.long === 1 ? ' inch.' : ' inches.'); },
       why: function (G) { var r = G.r; return r.plot ? 'The numbers on the chart are lengths. A hatchling that is 4 long gets its X above the 4.' : r.start ? 'The nose is not at 0. Count the inch spaces from the nose to the tail.' : 'Count the spaces. Each little mark between the numbers is half an inch.'; },
@@ -66,18 +66,18 @@
             var out = '', i;
             if (r.plot) {
               var c = d.key.split('').map(Number), want = r.want.split('').map(Number), n = r.plot.length, used = hist.length;
-              r.plot.forEach(function (len, k) { var x = 50 + (k - (n - 1) / 2) * Math.min(12, 90 / n), done = (X.teach >= 2 || X.help) && k < used; out += '<text x="' + x + '" y="9" font-size="7" text-anchor="middle" opacity="' + (done ? 0.35 : 1) + '">🦖</text><rect x="' + (x - 3.4) + '" y="10.6" width="6.8" height="5.4" rx="1.4" fill="' + hue() + '" stroke="' + INK + '" stroke-width=".35"/>' + K.txt(x, 14.9, len, 3.8); });
-              out += '<line x1="4" y1="52" x2="96" y2="52" stroke="' + INK + '" stroke-width=".7"/>';
-              for (i = 1; i <= 8; i++) { var cx = 10.5 + (i - 1) * 11.3; out += '<rect x="' + (cx - 5) + '" y="20" width="10" height="31.5" rx="1.6" fill="' + (flag && c[i - 1] !== want[i - 1] ? '#ffd9cf' : 'rgba(255,255,255,.45)') + '"/><line x1="' + cx + '" y1="51" x2="' + cx + '" y2="53.4" stroke="' + INK + '" stroke-width=".5"/>' + K.txt(cx, 58.6, i, 4.4); for (var k2 = 0; k2 < c[i - 1]; k2++) out += K.txt(cx, 50 - k2 * 5, '✕', 5, '#b3541e'); }
+              r.plot.forEach(function (len, k) { var x = 50 + (k - (n - 1) / 2) * Math.min(12, 90 / n), done = (X.teach >= 2 || X.help) && k < used; out += '<text x="' + x + '" y="9" font-size="7" text-anchor="middle" opacity="' + (done ? 0.35 : 1) + '">🦖</text><rect x="' + (x - 3.4) + '" y="10.6" width="6.8" height="5.4" rx="1.4" fill="' + hue() + '" stroke="' + K.LINE + '" stroke-width=".35"/>' + K.txt(x, 14.9, len, 3.8); });
+              out += '<line x1="4" y1="52" x2="96" y2="52" stroke="' + K.LINE + '" stroke-width=".7"/>';
+              for (i = 1; i <= 8; i++) { var cx = 10.5 + (i - 1) * 11.3; out += '<rect x="' + (cx - 5) + '" y="20" width="10" height="31.5" rx="1.6" fill="' + (flag && c[i - 1] !== want[i - 1] ? '#ffd9cf' : 'rgba(255,255,255,.45)') + '"/><line x1="' + cx + '" y1="51" x2="' + cx + '" y2="53.4" stroke="' + K.LINE + '" stroke-width=".5"/>' + K.txt(cx, 58.6, i, 4.4); for (var k2 = 0; k2 < c[i - 1]; k2++) out += K.txt(cx, 50 - k2 * 5, '✕', 5, '#b3541e'); }
             } else {
               var bx = X0 + r.start * U, bw = r.long * U, y = 38;
-              out += '<rect x="' + bx + '" y="16" width="' + bw + '" height="11" rx="5.5" fill="' + hue() + '" stroke="' + INK + '" stroke-width=".55"/><path d="M' + (bx + bw - 1) + ' 21 l6 -7 l-1 8 z" fill="' + hue() + '" stroke="' + INK + '" stroke-width=".5" stroke-linejoin="round"/>';
-              if (laid && d.n > 0) out += '<rect x="' + bx + '" y="13.6" width="' + Math.min(d.n * U, 96 - bx) + '" height="8" rx="2" fill="#8a5a2b" fill-opacity=".92" stroke="' + INK + '" stroke-width=".5"/>';
-              out += '<rect x="' + (X0 - 2) + '" y="' + y + '" width="' + (12 * U + 4) + '" height="12" rx="1.6" fill="#ffe9a6" stroke="' + INK + '" stroke-width=".5"/>';
-              for (i = 0; i <= 12; i++) { out += '<line x1="' + (X0 + i * U) + '" y1="' + y + '" x2="' + (X0 + i * U) + '" y2="' + (y + 5) + '" stroke="' + INK + '" stroke-width=".5"/>' + K.txt(X0 + i * U, y + 9.8, i, 3.4); if (r.step < 1 && i < 12) out += '<line x1="' + (X0 + (i + 0.5) * U) + '" y1="' + y + '" x2="' + (X0 + (i + 0.5) * U) + '" y2="' + (y + 3) + '" stroke="' + INK + '" stroke-width=".35"/>'; }
+              out += '<rect x="' + bx + '" y="16" width="' + bw + '" height="11" rx="5.5" fill="' + hue() + '" stroke="' + K.LINE + '" stroke-width=".55"/><path d="M' + (bx + bw - 1) + ' 21 l6 -7 l-1 8 z" fill="' + hue() + '" stroke="' + K.LINE + '" stroke-width=".5" stroke-linejoin="round"/>';
+              if (laid && d.n > 0) out += '<rect x="' + bx + '" y="13.6" width="' + Math.min(d.n * U, 96 - bx) + '" height="8" rx="2" fill="#8a5a2b" fill-opacity=".92" stroke="' + K.LINE + '" stroke-width=".5"/>';
+              out += '<rect x="' + (X0 - 2) + '" y="' + y + '" width="' + (12 * U + 4) + '" height="12" rx="1.6" fill="#ffe9a6" stroke="' + K.LINE + '" stroke-width=".5"/>';
+              for (i = 0; i <= 12; i++) { out += '<line x1="' + (X0 + i * U) + '" y1="' + y + '" x2="' + (X0 + i * U) + '" y2="' + (y + 5) + '" stroke="' + K.LINE + '" stroke-width=".5"/>' + K.txt(X0 + i * U, y + 9.8, i, 3.4); if (r.step < 1 && i < 12) out += '<line x1="' + (X0 + (i + 0.5) * U) + '" y1="' + y + '" x2="' + (X0 + (i + 0.5) * U) + '" y2="' + (y + 3) + '" stroke="' + K.LINE + '" stroke-width=".35"/>'; }
               if (X.teach >= 1 || X.help) out += '<path d="M' + bx + ' 28v10M' + (bx + bw) + ' 28v10" stroke="#e8590c" stroke-width=".6" stroke-dasharray="1.2 1"/>';
               if (X.teach >= 2 || X.help) for (i = 0; i < Math.floor(r.long); i++) out += K.txt(bx + (i + 0.5) * U, 34.6, i + 1, 3.4, '#e8590c');
-              read.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:grid;place-items:center;background:#1f2d3a;border-radius:99px;font:700 4.6cqw/1 Fredoka,sans-serif;color:#ffd45c">saddle: ' + (d.n ? plain(d.n).replace(' and a half', '½').replace('a half', '½') : '?') + ' in</div>', w: 46, h: 11 });
+              read.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:grid;place-items:center;background:#245a3e;box-shadow:0 0 0 .6cqw #c98a52,0 1.3cqw 1.6cqw rgba(84,40,10,.26);border-radius:99px;font:700 4.6cqw/1 Fredoka,sans-serif;color:#ffd45c">saddle: ' + (d.n ? plain(d.n).replace(' and a half', '½').replace('a half', '½') : '?') + ' in</div>', w: 46, h: 11 });
             }
             view.set({ html: X.started() ? '<svg viewBox="0 0 100 62" style="width:100%;height:100%">' + out + '</svg>' : '', w: 100, h: 62 });
           },

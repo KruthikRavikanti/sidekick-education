@@ -70,7 +70,7 @@
           var state = stage.sprite({ id: 'state', html: '', w: 1, h: 1, x: 1, y: 1, z: 1, data: { cuts: 1, give: 0, moved: false, started: started() } }); state.el.style.pointerEvents = 'none';
 
           // ---- making the chocolate: three stations, one at a time
-          var station = function (emoji, sub, on, done) { return '<div style="width:100%;height:100%;box-sizing:border-box;border-radius:4cqw;background:' + (done ? '#d9f2d0' : '#ffffff') + ';border:.6cqw solid ' + INK + ';box-shadow:0 .9cqw 0 ' + INK + ';display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1cqw;opacity:' + (on || done ? 1 : 0.35) + ';cursor:pointer"><span style="font-size:13cqw;line-height:1' + (on ? ';animation:sk-wiggle .9s ease-in-out infinite' : '') + '">' + emoji + '</span><span style="font:700 3.6cqw/1 Fredoka,sans-serif;color:' + INK + '">' + sub + '</span></div>'; };
+          var station = function (emoji, sub, on, done) { return '<div style="width:100%;height:100%;box-sizing:border-box;border-radius:4cqw;background:' + (done ? '#d9f2d0' : '#ffffff') + ';border:.4cqw solid ' + K.EDGE + ';box-shadow:0 .9cqw 0 ' + K.EDGE + ';display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1cqw;opacity:' + (on || done ? 1 : 0.35) + ';cursor:pointer"><span style="font-size:13cqw;line-height:1' + (on ? ';animation:sk-wiggle .9s ease-in-out infinite' : '') + '">' + emoji + '</span><span style="font:700 3.6cqw/1 Fredoka,sans-serif;color:' + INK + '">' + sub + '</span></div>'; };
           var dotsOf = function (n, m) { var out = '', i; for (i = 0; i < m; i++) out += i < n ? '●' : '○'; return out; };
           var make = [], bowl = null;
           if (gate) {
@@ -121,7 +121,7 @@
               }
               out += '</div>';
             }
-            return '<div style="width:100%;height:100%;box-sizing:border-box;padding:1.7cqw;border-radius:3cqw;background:' + f[1] + ';border:.6cqw solid ' + INK + ';box-shadow:0 1cqw 0 rgba(0,0,0,.2)">' + out + '</div>';
+            return '<div style="width:100%;height:100%;box-sizing:border-box;padding:1.7cqw;border-radius:3cqw;background:' + f[1] + ';border:.4cqw solid ' + K.EDGE + ';box-shadow:0 1cqw 0 rgba(0,0,0,.2)">' + out + '</div>';
           };
           for (k = 0; k < total; k++) stage.sprite({ id: 'star' + k, emoji: tally[k] === undefined ? '⚪' : '🍫', size: 3.8, x: 96.6 - (total - 1 - k) * 5, y: 4.4, z: 6, label: 'Bar ' + (k + 1) });
           var mark = function (good) { if (tally[index] === undefined) tally[index] = good; };
@@ -130,12 +130,12 @@
             if (gate && step < 3) {
               make[0].set({ html: station('🫘', dotsOf(scoops, 3), step === 0, step > 0), w: 40, h: 34 });
               make[1].set({ html: station('⚙️', dotsOf(turns, 5), step === 1, step > 1), w: 40, h: 34 });
-              bowl.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;border:.6cqw solid ' + INK + ';border-top:none;border-radius:0 0 8cqw 8cqw;background:linear-gradient(0deg,#6b3f24 ' + (turns * 20) + '%,#fffdf7 ' + (turns * 20) + '%);display:flex;align-items:flex-start;justify-content:center;font-size:4.6cqw;line-height:1.3">' + (step === 0 || (step === 1 && turns < 5) ? new Array(scoops + 1).join('🫘') : '') + '</div>', w: 50, h: 16 });
-              FLAVORS.forEach(function (f, i) { make[2 + i].set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;border-radius:50%;background:linear-gradient(' + f[0] + ',' + f[1] + ');border:.6cqw solid ' + INK + ';box-shadow:0 .8cqw 0 ' + INK + ';opacity:' + (step === 2 ? 1 : 0.35) + ';cursor:pointer"></div>', w: 16, h: 16 }); });
+              bowl.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;border:.4cqw solid ' + K.EDGE + ';border-top:none;border-radius:0 0 8cqw 8cqw;background:linear-gradient(0deg,#6b3f24 ' + (turns * 20) + '%,#fffdf7 ' + (turns * 20) + '%);display:flex;align-items:flex-start;justify-content:center;font-size:4.6cqw;line-height:1.3">' + (step === 0 || (step === 1 && turns < 5) ? new Array(scoops + 1).join('🫘') : '') + '</div>', w: 50, h: 16 });
+              FLAVORS.forEach(function (f, i) { make[2 + i].set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;border-radius:50%;background:linear-gradient(' + f[0] + ',' + f[1] + ');border:.4cqw solid ' + K.EDGE + ';box-shadow:0 .8cqw 0 ' + K.EDGE + ';opacity:' + (step === 2 ? 1 : 0.35) + ';cursor:pointer"></div>', w: 16, h: 16 }); });
             }
             bar.set({ html: barHtml(), w: BW + 4, h: BH + 4 });
             rowsSp.forEach(function (sp, i) { if (started() && i < cuts) { sp.set({ html: '<div style="width:100%;height:100%;cursor:pointer"></div>', w: BW, h: BH / cuts }); sp.show(); sp.moveTo(BX, BY - BH / 2 + (i + 0.5) * BH / cuts, { jump: true }); } else sp.hide(); });
-            info.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#fffdf7;border:.5cqw solid ' + INK + ';border-radius:2.4cqw;font:700 4cqw/1 Fredoka,sans-serif;color:' + INK + '">' + cuts + (cuts === 1 ? ' row' : ' rows') + '</div>', w: 38, h: 13 });
+            info.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#fffdf7;border:.4cqw solid ' + K.EDGE + ';border-radius:2.4cqw;font:700 4cqw/1 Fredoka,sans-serif;color:' + INK + '">' + cuts + (cuts === 1 ? ' row' : ' rows') + '</div>', w: 38, h: 13 });
             var show = teach >= 1 || help, pieces = teach >= 2 || help;
             note.set({ html: show && give.length ? '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;gap:1cqw;color:' + INK + ';font:700 3.6cqw/1 Fredoka,sans-serif;white-space:nowrap">🎁 ' + give.length + ' of ' + cuts + ' rows' + (pieces && part ? ' = ' + (give.length * r.c) + ' of ' + (cuts * r.d) + ' pieces' : '') + '</div>' : '', w: 90, h: 9.4 });
             state.data.cuts = cuts; state.data.give = give.length; state.data.moved = give.length > 0; state.data.started = started();

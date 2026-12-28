@@ -41,7 +41,7 @@
         return { pairs: p, xs: xs, extra: extra, slipW: slipW, fn: !extra.length, mode: o.graph ? 'graph' : o.table ? 'table' : 'machine' };
       },
       data: function (G) { return { off: G.r.pairs.map(function () { return false; }), tried: {} }; },
-      say: function (G) { return G.r.mode === 'machine' ? 'Press a button to try it. A machine works when every button gives exactly ONE snack. Two buttons may share a snack. Snip the extra ones.' : 'The same machine, written as a ' + G.r.mode + '. Every x must give exactly ONE y. Two x may share a y.'; },
+      say: function (G) { return G.r.mode === 'machine' ? 'Press a button to try it. Every button should give just ONE snack. Tap the extra snacks to snip them.' : 'The same machine, written as a ' + G.r.mode + '. Every x must give exactly ONE y. Two x may share a y.'; },
       ask: function (G) { return G.r.mode === 'machine' ? 'Fix it! ONE snack for every button.' : G.r.mode === 'table' ? 'Every x needs ONE y. Cross out the extras.' : 'Every x needs ONE dot. Tap the extras away.'; }, action: 'Switch on!',
       win: function (G) { return 'Yes! Every ' + (G.r.mode === 'machine' ? 'button gives exactly one snack' : 'x has exactly one y') + '. That is a function.'; },
       why: function (G) { return G.r.mode === 'machine' ? 'Two buttons may give the same snack. But one button with two snacks jams: the machine cannot choose.' : 'Two x may share a y. But one x with two y is not a function.'; },
@@ -57,7 +57,7 @@
         var num = function (v) { return v + 1; }, inLab = function (x) { return mach ? LET.charAt(x) : String(num(x)); }, outLab = function (y) { return mach ? SNACKS[y] : String(num(y)); };
         var px = function (x) { return 24 + x * 13; }, py = function (y) { return 92 - y * 13; };
         var pic = X.g(st.sprite({ html: '', w: 100, h: 80, x: 50, y: 66, z: 4, label: graph ? 'The graph' : mach ? 'The snack machine' : 'The table' })); pic.el.style.pointerEvents = 'none';
-        var box = function (text, bg, faded, size) { return '<div style="width:100%;height:100%;box-sizing:border-box;display:grid;place-items:center;border:.6cqw solid ' + INK + ';border-radius:2.4cqw;background:' + bg + ';font:700 ' + (size || 4.8) + 'cqw/1 Fredoka,sans-serif;color:' + INK + ';opacity:' + (faded ? .4 : 1) + '">' + text + '</div>'; };
+        var box = function (text, bg, faded, size) { return '<div style="width:100%;height:100%;box-sizing:border-box;display:grid;place-items:center;border:.4cqw solid ' + K.EDGE + ';border-radius:2.4cqw;background:' + bg + ';font:700 ' + (size || 4.8) + 'cqw/1 Fredoka,sans-serif;color:' + INK + ';opacity:' + (faded ? .4 : 1) + '">' + text + '</div>'; };
         var press = function (x) { return X.act(function () { var c = count(r, d, x); d.moved = true; d.tried[x] = true; lit = x; sound(c === 1 ? 'ding' : 'no'); X.say(c === 1 ? inLab(x) + ' gives one. Good.' : c ? (mach ? 'Jam! ' + inLab(x) + ' is wired to two snacks.' : 'x = ' + inLab(x) + ' has two y!') : inLab(x) + ' gives nothing!'); }); };
         var snip = function (i) { return X.act(function () { d.off[i] = !d.off[i]; d.moved = true; lit = -1; sound(d.off[i] ? 'chop' : 'tick'); }); };
         r.xs.forEach(function (x, k) {
@@ -85,7 +85,7 @@
             r.xs.forEach(function (x, k) { var c = count(r, d, x); ins[k].set({ html: box(graph ? inLab(x) : (mach ? '🔘 ' : 'x = ') + inLab(x), lit === x ? '#ffd45c' : show && c !== 1 ? '#ffe3d3' : '#fffdf7', false, graph ? 4.2 : 4.4), w: graph ? 11 : 20, h: graph ? 10 : 11 }); });
             r.pairs.forEach(function (p, i) {
               var on = !d.off[i], glow = on && lit === p[0];
-              outs[i].set({ html: graph ? '<div style="width:100%;height:100%;display:grid;place-items:center"><div style="width:58%;height:58%;border-radius:50%;box-sizing:border-box;border:.7cqw solid ' + INK + ';background:' + (on ? (glow ? '#ffd45c' : '#4c6ef5') : 'transparent') + ';opacity:' + (on ? 1 : .35) + '"></div></div>' : box(outLab(p[1]) + (on ? '' : ' ✂️'), glow ? '#ffd45c' : on ? '#fffdf7' : '#e9e4d8', !on, on ? 5 : 3.6), w: graph ? 11 : 19, h: 11 });
+              outs[i].set({ html: graph ? '<div style="width:100%;height:100%;display:grid;place-items:center"><div style="width:58%;height:58%;border-radius:50%;box-sizing:border-box;border:.5cqw solid ' + K.EDGE + ';background:' + (on ? (glow ? '#ffd45c' : '#4c6ef5') : 'transparent') + ';opacity:' + (on ? 1 : .35) + '"></div></div>' : box(outLab(p[1]) + (on ? '' : ' ✂️'), glow ? '#ffd45c' : on ? '#fffdf7' : '#e9e4d8', !on, on ? 5 : 3.6), w: graph ? 11 : 19, h: 11 });
             });
           },
           point: function () {

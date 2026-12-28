@@ -82,10 +82,10 @@
               var slots = '';
               for (j = 0; j < z; j++) slots += placed > i * z + j ? egg(es) : egg(es, true);
               boxes += '<div style="display:flex;flex-direction:column;align-items:center;margin:0 .6cqw">' + (r.share ? '<span style="font-size:' + Math.min(9, bw * 0.8).toFixed(1) + 'cqw;line-height:1">' + BIRDS[kind] + '</span>' : '')
-                + '<div style="width:' + Math.max(bw, 9).toFixed(1) + 'cqw;min-height:9cqw;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:.5cqw;align-content:center;justify-content:center;padding:1cqw .6cqw;border:.5cqw solid ' + INK + ';border-radius:' + (r.share ? '1.4cqw 1.4cqw 4cqw 4cqw' : '1.4cqw') + ';background:' + (r.share ? '#e9c98a' : '#d7e3ea') + '">' + slots + '</div></div>';
+                + '<div style="width:' + Math.max(bw, 9).toFixed(1) + 'cqw;min-height:9cqw;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:.5cqw;align-content:center;justify-content:center;padding:1cqw .6cqw;border:.4cqw solid ' + K.EDGE + ';border-radius:' + (r.share ? '1.4cqw 1.4cqw 4cqw 4cqw' : '1.4cqw') + ';background:' + (r.share ? '#e9c98a' : '#d7e3ea') + '">' + slots + '</div></div>';
             }
             out = '<div style="height:22cqw;box-sizing:border-box;margin:0 4cqw;border-radius:5cqw;background:#e9c98a;border:.5cqw solid #a4844a;display:flex;flex-wrap:wrap;gap:.6cqw;align-content:center;justify-content:center;padding:1cqw 3cqw;position:relative">' + (started ? nest : '')
-              + (started && (teach >= 1 || help) ? '<span style="position:absolute;right:1.4cqw;top:-2cqw;padding:.1cqw 1.6cqw .2cqw;border-radius:99px;background:#1f2d3a;color:#ffd45c;font:700 4cqw/1.3 Fredoka,sans-serif">' + left + '</span>' : '') + '</div>'
+              + (started && (teach >= 1 || help) ? '<span style="position:absolute;right:1.4cqw;top:-2cqw;padding:.1cqw 1.6cqw .2cqw;border-radius:99px;background:#245a3e;box-shadow:0 0 0 .6cqw #c98a52,0 1.3cqw 1.6cqw rgba(84,40,10,.26);color:#ffd45c;font:700 4cqw/1.3 Fredoka,sans-serif">' + left + '</span>' : '') + '</div>'
               + '<div style="height:40cqw;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;align-content:center">' + (started ? (g ? boxes : '<span style="font:600 3.6cqw/1 Fredoka,sans-serif;color:#5d7f4c">Tap +</span>') : '') + '</div>';
             return '<div style="width:100%;height:100%">' + out + '</div>';
           };
@@ -98,7 +98,7 @@
           var more = stage.sprite({ id: 'more', html: tile('+', true, 5.6), w: 13, h: 13, x: 84, y: 101, z: 9, label: 'One more', tap: function () { turn(1); } });
           var dots = [];
           if (gate) BIRDS.forEach(function (e, i) {
-            dots.push(stage.sprite({ id: 'pick' + (i + 1), html: '<div style="width:100%;height:100%;box-sizing:border-box;border-radius:50%;background:#ffffff;border:.6cqw solid ' + INK + ';box-shadow:0 .8cqw 0 ' + INK + ';display:flex;align-items:center;justify-content:center;font-size:8cqw;line-height:1;cursor:pointer">' + e + '</div>', w: 13.6, h: 13.6, x: 11.5 + i * 15.4, y: 101, z: 12, label: 'Pick this bird', tap: function () {
+            dots.push(stage.sprite({ id: 'pick' + (i + 1), html: '<div style="width:100%;height:100%;box-sizing:border-box;border-radius:50%;background:#ffffff;border:.4cqw solid ' + K.EDGE + ';box-shadow:0 .8cqw 0 ' + K.EDGE + ';display:flex;align-items:center;justify-content:center;font-size:8cqw;line-height:1;cursor:pointer">' + e + '</div>', w: 13.6, h: 13.6, x: 11.5 + i * 15.4, y: 101, z: 12, label: 'Pick this bird', tap: function () {
               if (started) return; kind = i; started = true; dots.forEach(function (d) { d.hide(); }); dial.show(); less.show(); more.show(); sound('ding'); feel('😀'); ask.set(askFor()); draw(); farm.pop();
             } }));
           });
@@ -108,7 +108,7 @@
           var hand = stage.sprite({ emoji: '👆', size: 8, x: 50, y: 50, z: 25, float: true }); hand.el.style.pointerEvents = 'none'; hand.hide();
           var draw = function () {
             farm.set({ html: farmHtml(), w: 96, h: 64 });
-            dial.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#fffdf7;border:.6cqw solid ' + INK + ';border-radius:3.2cqw;box-shadow:0 .9cqw 0 ' + INK + '"><span style="font-size:7cqw;line-height:1">' + (r.share ? '🥚' : '📦') + '</span><span style="margin:0 1.6cqw;font:700 5.4cqw/1 Fredoka,sans-serif;color:' + INK + '">×</span><div style="min-width:12cqw;height:9.4cqw;padding:0 1.2cqw;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#1f2d3a;border-radius:2.2cqw;color:#ffd45c;font:700 6.6cqw/1 Fredoka,sans-serif">' + (v || '?') + '</div></div>', w: 46, h: 14 });
+            dial.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#fffdf7;border:.4cqw solid ' + K.EDGE + ';border-radius:3.2cqw;box-shadow:0 .9cqw 0 ' + K.EDGE + '"><span style="font-size:7cqw;line-height:1">' + (r.share ? '🥚' : '📦') + '</span><span style="margin:0 1.6cqw;font:700 5.4cqw/1 Fredoka,sans-serif;color:' + INK + '">×</span><div style="min-width:12cqw;height:9.4cqw;padding:0 1.2cqw;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#245a3e;box-shadow:0 0 0 .6cqw #c98a52,0 1.3cqw 1.6cqw rgba(84,40,10,.26);border-radius:2.2cqw;color:#ffd45c;font:700 6.6cqw/1 Fredoka,sans-serif">' + (v || '?') + '</div></div>', w: 46, h: 14 });
             dial.data.n = v; dial.data.moved = v > 0; dial.data.started = started;
             var at = solo || won || dealt ? null : !started ? [15, 108] : (teach >= 2 ? v !== r.ans : v === 0) ? [(v > r.ans ? 16 : 84) + 4, 108] : null;
             if (at) { hand.show(); hand.moveTo(at[0], at[1]); } else hand.hide();

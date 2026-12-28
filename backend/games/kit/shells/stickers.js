@@ -79,9 +79,9 @@
           var mark = function (good) { if (tally[index] === undefined) tally[index] = good; };
           // one drawing routine for a sheet and for the box: squares of a hundred, strips of ten, singles in columns
           var pile = function (hh, tt, oo, x, y, w, hgt, tint) {
-            var cols = hh * 10.7 + tt * 1.55 + Math.ceil(oo / 10) * 1.55, c = Math.min(hgt / 10, cols ? w / cols : 9, 2.3), out = '', cx = x + (w - cols * c) / 2, i, j, st = 'stroke="' + INK + '" stroke-width="' + Math.min(0.28, c * 0.2).toFixed(2) + '"';
-            for (i = 0; i < hh; i++) { out += '<rect x="' + cx.toFixed(2) + '" y="' + y + '" width="' + (10 * c).toFixed(2) + '" height="' + (10 * c).toFixed(2) + '" rx="' + (c * 0.5).toFixed(2) + '" fill="' + tint + '" ' + st + '/>'; if (c >= 0.9) for (j = 1; j < 10; j++) out += '<path d="M' + (cx + j * c).toFixed(2) + ' ' + y + 'v' + (10 * c).toFixed(2) + 'M' + cx.toFixed(2) + ' ' + (y + j * c).toFixed(2) + 'h' + (10 * c).toFixed(2) + '" stroke="' + INK + '" stroke-width=".1" opacity=".5"/>'; cx += 10.7 * c; }
-            for (i = 0; i < tt; i++) { out += '<rect x="' + cx.toFixed(2) + '" y="' + y + '" width="' + (1.15 * c).toFixed(2) + '" height="' + (10 * c).toFixed(2) + '" rx="' + (c * 0.4).toFixed(2) + '" fill="' + tint + '" ' + st + '/>'; if (c >= 0.9) for (j = 1; j < 10; j++) out += '<path d="M' + cx.toFixed(2) + ' ' + (y + j * c).toFixed(2) + 'h' + (1.15 * c).toFixed(2) + '" stroke="' + INK + '" stroke-width=".1" opacity=".5"/>'; cx += 1.55 * c; }
+            var cols = hh * 10.7 + tt * 1.55 + Math.ceil(oo / 10) * 1.55, c = Math.min(hgt / 10, cols ? w / cols : 9, 2.3), out = '', cx = x + (w - cols * c) / 2, i, j, st = 'stroke="' + K.LINE + '" stroke-width="' + Math.min(0.28, c * 0.2).toFixed(2) + '"';
+            for (i = 0; i < hh; i++) { out += '<rect x="' + cx.toFixed(2) + '" y="' + y + '" width="' + (10 * c).toFixed(2) + '" height="' + (10 * c).toFixed(2) + '" rx="' + (c * 0.5).toFixed(2) + '" fill="' + tint + '" ' + st + '/>'; if (c >= 0.9) for (j = 1; j < 10; j++) out += '<path d="M' + (cx + j * c).toFixed(2) + ' ' + y + 'v' + (10 * c).toFixed(2) + 'M' + cx.toFixed(2) + ' ' + (y + j * c).toFixed(2) + 'h' + (10 * c).toFixed(2) + '" stroke="' + K.LINE + '" stroke-width=".1" opacity=".5"/>'; cx += 10.7 * c; }
+            for (i = 0; i < tt; i++) { out += '<rect x="' + cx.toFixed(2) + '" y="' + y + '" width="' + (1.15 * c).toFixed(2) + '" height="' + (10 * c).toFixed(2) + '" rx="' + (c * 0.4).toFixed(2) + '" fill="' + tint + '" ' + st + '/>'; if (c >= 0.9) for (j = 1; j < 10; j++) out += '<path d="M' + cx.toFixed(2) + ' ' + (y + j * c).toFixed(2) + 'h' + (1.15 * c).toFixed(2) + '" stroke="' + K.LINE + '" stroke-width=".1" opacity=".5"/>'; cx += 1.55 * c; }
             for (i = 0; i < oo; i++) out += '<rect x="' + (cx + Math.floor(i / 10) * 1.55 * c).toFixed(2) + '" y="' + (y + (9 - i % 10) * c + 0.05 * c).toFixed(2) + '" width="' + (1.15 * c).toFixed(2) + '" height="' + (0.9 * c).toFixed(2) + '" rx="' + (c * 0.3).toFixed(2) + '" fill="' + tint + '" ' + st + '/>';
             return out;
           };
@@ -110,23 +110,23 @@
           } });
           var dots = [];
           if (gate) PICKS.forEach(function (e, i) {
-            dots.push(stage.sprite({ id: 'pick' + (i + 1), html: '<div style="width:100%;height:100%;box-sizing:border-box;border-radius:50%;background:#ffffff;border:.6cqw solid ' + INK + ';box-shadow:0 .8cqw 0 ' + INK + ';display:flex;align-items:center;justify-content:center;font-size:8cqw;line-height:1;cursor:pointer">' + e + '</div>', w: 13.6, h: 13.6, x: 11.5 + i * 15.4, y: 106, z: 12, label: 'Pick this sticker', tap: function () {
+            dots.push(stage.sprite({ id: 'pick' + (i + 1), html: '<div style="width:100%;height:100%;box-sizing:border-box;border-radius:50%;background:#ffffff;border:.4cqw solid ' + K.EDGE + ';box-shadow:0 .8cqw 0 ' + K.EDGE + ';display:flex;align-items:center;justify-content:center;font-size:8cqw;line-height:1;cursor:pointer">' + e + '</div>', w: 13.6, h: 13.6, x: 11.5 + i * 15.4, y: 106, z: 12, label: 'Pick this sticker', tap: function () {
               if (step !== 0) return; kind = i; step = 1; dots.forEach(function (dd) { dd.hide(); }); peel.show(); peel.pop(); sound('ding'); ask.set(LINES[1]); draw();
             } }));
           });
           var draw = function () {
             var out = '', i, tint = HUE[kind % HUE.length], lab = teach >= 1 || help, full = Math.floor(sum() / r.m), txt = function (x, y, s, size, anchor, fill) { return '<text x="' + x + '" y="' + y + '" font-size="' + size + '" font-weight="700" text-anchor="' + (anchor || 'middle') + '" fill="' + (fill || INK) + '" font-family="Fredoka,sans-serif">' + s + '</text>'; };
-            if (step === 1) peel.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:space-evenly;background:#fffdf7;border:.6cqw solid ' + INK + ';border-radius:3cqw;box-shadow:0 1cqw 0 ' + INK + ';font-size:9cqw;line-height:1;cursor:pointer">' + [0, 1, 2].map(function (q) { return '<span style="opacity:' + (q < peeled ? '.18' : '1') + '">' + PICKS[kind] + '</span>'; }).join('') + '</div>', w: 44, h: 22 });
+            if (step === 1) peel.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:space-evenly;background:#fffdf7;border:.4cqw solid ' + K.EDGE + ';border-radius:3cqw;box-shadow:0 1cqw 0 ' + K.EDGE + ';font-size:9cqw;line-height:1;cursor:pointer">' + [0, 1, 2].map(function (q) { return '<span style="opacity:' + (q < peeled ? '.18' : '1') + '">' + PICKS[kind] + '</span>'; }).join('') + '</div>', w: 44, h: 22 });
             if (started()) {
               for (i = 0; i < r.n; i++) {
                 var x = sx0 + i * (sw + 2), ok = shared && (i < full), short = shared && i === full && sum() < r.ans;
-                out += '<rect x="' + x.toFixed(2) + '" y="2" width="' + sw.toFixed(2) + '" height="27" rx="2" fill="' + (ok ? '#e2f8df' : short ? '#ffe7df' : '#fffdf7') + '" stroke="' + INK + '" stroke-width=".5"' + (short ? ' stroke-dasharray="1.4 1"' : '') + '/>';
+                out += '<rect x="' + x.toFixed(2) + '" y="2" width="' + sw.toFixed(2) + '" height="27" rx="2" fill="' + (ok ? '#e2f8df' : short ? '#ffe7df' : '#fffdf7') + '" stroke="' + K.LINE + '" stroke-width=".5"' + (short ? ' stroke-dasharray="1.4 1"' : '') + '/>';
                 out += '<g opacity="' + (shared && !ok ? '.3' : '1') + '">' + pile(r.H, r.T, r.O, x + 1.4, 5, sw - 2.8, 21, shared && !ok ? '#d8d8d8' : tint) + '</g>';
                 if (ok) out += txt(x + sw - 3, 7, '✓', 4.6, 'middle', '#17803d');
                 if (lab) out += txt(x + sw / 2, 33.4, r.m, 3.6);
               }
               // the box
-              out += '<rect x="5" y="36.5" width="90" height="31" rx="3" fill="#fff7e2" stroke="' + INK + '" stroke-width=".6"/><rect x="67" y="38.5" width="26" height="27" rx="2.4" fill="#1f2d3a"/>';
+              out += '<rect x="5" y="36.5" width="90" height="31" rx="3" fill="#fff7e2" stroke="' + K.LINE + '" stroke-width=".6"/><rect x="67" y="38.5" width="26" height="27" rx="2.4" fill="#1f2d3a"/>';
               out += pile(h, t, o1, 8, 41, 56, 22, tint);
               var words = r.parts && !joined ? [h ? h * 100 : null, t * 10, o1].filter(function (v) { return v != null; }).join(' + ') : String(sum());
               out += txt(80, (teach >= 2 || help) && !won ? 47.5 : 54.4, sum() ? words : '?', words.length > 9 ? 3.6 : words.length > 5 ? 4.6 : 7, 'middle', '#ffd45c');

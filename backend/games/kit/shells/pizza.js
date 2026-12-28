@@ -37,7 +37,7 @@
         fail('pizza', name + ' needs `share`, `eat` or `feed`');
       },
       data: function (G) { return { a: G.r.kind === 'share' ? 1 : 0, b: 0 }; },
-      say: function (G) { var k = G.r.kind; return k === 'share' ? 'Cut the pizzas and set how many slices each friend gets. Everyone gets the same, and nothing is left.' : k === 'eat' ? 'Order just enough pizzas for everyone. Then serve.' : 'Set how many friends can each have one slice. Then serve.'; },
+      say: function (G) { var k = G.r.kind; return k === 'share' ? 'Tap a pizza to cut it into slices. Then tap a friend to share them out. Leave nothing over.' : k === 'eat' ? 'Tap to add a pizza. Get just enough for everyone.' : 'Tap to add a friend. Each friend gets one slice.'; },
       ask: function (G) { var r = G.r; return r.kind === 'share' ? r.P + (r.P === 1 ? ' pizza' : ' pizzas') + ' for ' + r.F + ' friends. Share it all!' : r.kind === 'eat' ? r.F + ' friends eat {' + r.a + '/' + r.b + '} each. How many pizzas?' : r.P + (r.P === 1 ? ' pizza' : ' pizzas') + ', {1/' + r.b + '} each. How many friends?'; }, action: 'Serve!',
       win: function (G) { var r = G.r; return r.kind === 'share' ? 'Yes! ' + r.P + ' ÷ ' + r.F + ' = ' + r.P + '/' + r.F + ' of a pizza each.' : r.kind === 'eat' ? 'Yes! ' + r.F + ' × ' + r.a + '/' + r.b + ' = ' + r.ans + ' pizzas.' : 'Yes! ' + r.P + ' ÷ 1/' + r.b + ' = ' + r.ans + ' friends.'; },
       why: function (G) { var r = G.r; return r.kind === 'share' ? 'Cut every pizza into as many slices as there are friends. Then each friend gets one slice from every pizza.' : r.kind === 'eat' ? 'Count the slices everyone needs in all. How many whole pizzas is that?' : 'Each pizza gives ' + r.b + ' slices. How many slices in all the pizzas?'; },
@@ -56,14 +56,15 @@
         var turn = function (key, dv, lo, hi) { return function () { var v = d[key] + dv; if (v < lo || v > hi) { sound('no'); read.shake(); return; } d[key] = v; d.moved = true; served = false; sound(dv > 0 ? 'pop' : 'tick'); }; };
         if (k === 'share') { X.key('lessA', '−', 9, 13, false, 'Fewer cuts', turn('a', -1, 1, 8), 7); X.key('moreA', '+ cut', 27, 20, true, 'Cut into more slices', turn('a', 1, 1, 8), 4.4); X.key('less', '−', 70, 13, false, 'One slice fewer each', turn('b', -1, 0, 12), 7); X.key('more', '+ slice', 88, 20, true, 'One more slice each', turn('b', 1, 0, 12), 4.2); }
         else { var what = k === 'eat' ? 'pizza' : 'friend'; X.key('less', '− ' + what, 16, 30, false, 'One ' + what + ' fewer', turn('b', -1, 0, k === 'eat' ? 10 : 16), 4.4); X.key('more', '+ ' + what, 84, 30, true, 'One more ' + what, turn('b', 1, 0, k === 'eat' ? 10 : 16), 4.4); }
+        K.touch(st, { x: 4, y: 26, w: 92, h: 58, z: 5, on: function () { return X.started() && !X.won(); }, tap: function (x, y) { return k === 'share' ? (y < 55 ? 'moreA' : 'more') : 'more'; } });
         X.play({ emoji: '🥞', size: 16, x: 50, y: 62, label: 'The dough', onTap: function () { st.burst(50, 48, ['✨']); } });
         var disc = function (cx, cy, R, cuts, gone) {
-          var out = '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="#f2b266" stroke="' + INK + '" stroke-width=".5"/><circle cx="' + cx + '" cy="' + cy + '" r="' + (R - 1.2) + '" fill="#ffd45c"/>', i;
+          var out = '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="#f2b266" stroke="' + K.LINE + '" stroke-width=".5"/><circle cx="' + cx + '" cy="' + cy + '" r="' + (R - 1.2) + '" fill="#ffd45c"/>', i;
           for (i = 0; i < cuts; i++) { var a0 = i / cuts * 2 * Math.PI - Math.PI / 2, a1 = (i + 1) / cuts * 2 * Math.PI - Math.PI / 2, x0 = cx + R * Math.cos(a0), y0 = cy + R * Math.sin(a0), x1 = cx + R * Math.cos(a1), y1 = cy + R * Math.sin(a1);
-            if (i < gone) out += '<path d="M' + cx + ' ' + cy + ' L' + x0.toFixed(2) + ' ' + y0.toFixed(2) + ' A' + R + ' ' + R + ' 0 ' + (cuts === 1 ? 1 : 0) + ' 1 ' + x1.toFixed(2) + ' ' + y1.toFixed(2) + ' Z" fill="#fff6e0" stroke="' + INK + '" stroke-width=".3" stroke-dasharray="1 1"/>';
+            if (i < gone) out += '<path d="M' + cx + ' ' + cy + ' L' + x0.toFixed(2) + ' ' + y0.toFixed(2) + ' A' + R + ' ' + R + ' 0 ' + (cuts === 1 ? 1 : 0) + ' 1 ' + x1.toFixed(2) + ' ' + y1.toFixed(2) + ' Z" fill="#fff6e0" stroke="' + K.LINE + '" stroke-width=".3" stroke-dasharray="1 1"/>';
             else if (R >= 6) { var am = (a0 + a1) / 2, rr = cuts === 1 ? 0 : R * 0.6; out += K.txt(cx + rr * Math.cos(am), cy + rr * Math.sin(am) + Math.min(1.3, R * 0.12), X.pick(), Math.max(2.2, Math.min(4.2, R * (cuts > 8 ? 0.26 : 0.36)))); }
-            if (cuts > 1) out += '<line x1="' + cx + '" y1="' + cy + '" x2="' + x0.toFixed(2) + '" y2="' + y0.toFixed(2) + '" stroke="' + INK + '" stroke-width=".4"/>'; }
-          if (cuts === 1 && gone >= 1) out += '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="#fff6e0" stroke="' + INK + '" stroke-width=".3" stroke-dasharray="1 1"/>';
+            if (cuts > 1) out += '<line x1="' + cx + '" y1="' + cy + '" x2="' + x0.toFixed(2) + '" y2="' + y0.toFixed(2) + '" stroke="' + K.LINE + '" stroke-width=".4"/>'; }
+          if (cuts === 1 && gone >= 1) out += '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="#fff6e0" stroke="' + K.LINE + '" stroke-width=".3" stroke-dasharray="1 1"/>';
           return out;
         };
         return {
@@ -76,11 +77,11 @@
             for (i = 0; i < F; i++) {
               var row = F > 8 ? Math.floor(i / perRow) : 0, col = F > 8 ? i % perRow : i, n = F > 8 ? (row ? F - perRow : perRow) : F, x = 50 + (col - (n - 1) / 2) * gapF, y = 34 + row * 13, hungry = served && i >= fed;
               out += '<text x="' + x + '" y="' + y + '" font-size="' + (F > 8 ? 6.4 : 7.4) + '" text-anchor="middle">' + (hungry ? '🥶' : '🧒') + '</text>';
-              if (each > 0 && !hungry) out += (i < show || (served && k !== 'share') ? '<text x="' + x + '" y="' + (y + 5.2) + '" font-size="3.3" font-weight="700" text-anchor="middle" fill="' + INK + '" font-family="Fredoka,sans-serif">' + each + '/' + cuts + '</text>' : '<circle cx="' + x + '" cy="' + (y + 3.6) + '" r="1.5" fill="#ffd45c" stroke="' + INK + '" stroke-width=".3"/>');
+              if (each > 0 && !hungry) out += (i < show || (served && k !== 'share') ? '<text x="' + x + '" y="' + (y + 5.2) + '" font-size="3.3" font-weight="700" text-anchor="middle" fill="' + INK + '" font-family="Fredoka,sans-serif">' + each + '/' + cuts + '</text>' : '<circle cx="' + x + '" cy="' + (y + 3.6) + '" r="1.5" fill="#ffd45c" stroke="' + K.LINE + '" stroke-width=".3"/>');
             }
             if (!F) out += K.txt(50, 38, 'no friends yet', 3.6, '#8a6a4a');
             table.set({ html: X.started() ? '<svg viewBox="0 0 100 62" style="width:100%;height:100%">' + out + '</svg>' : '', w: 100, h: 62 });
-            read.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:grid;place-items:center;background:#1f2d3a;border-radius:99px;font:700 4.4cqw/1.05 Fredoka,sans-serif;color:#ffd45c;text-align:center">' + (k === 'share' ? 'cut in ' + d.a + ', ' + d.b + ' each' : k === 'eat' ? (d.b || '?') + (d.b === 1 ? ' pizza' : ' pizzas') : (d.b || '?') + (d.b === 1 ? ' friend' : ' friends')) + '</div>', w: k === 'share' ? 62 : 44, h: 10.5 });
+            read.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:grid;place-items:center;background:#245a3e;box-shadow:0 0 0 .6cqw #c98a52,0 1.3cqw 1.6cqw rgba(84,40,10,.26);border-radius:99px;font:700 4.4cqw/1.05 Fredoka,sans-serif;color:#ffd45c;text-align:center">' + (k === 'share' ? 'cut in ' + d.a + ', ' + d.b + ' each' : k === 'eat' ? (d.b || '?') + (d.b === 1 ? ' pizza' : ' pizzas') : (d.b || '?') + (d.b === 1 ? ' friend' : ' friends')) + '</div>', w: k === 'share' ? 62 : 44, h: 10.5 });
           },
           point: function () {
             if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null;

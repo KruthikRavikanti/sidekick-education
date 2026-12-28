@@ -40,7 +40,7 @@
       check: function (r, d) { return d.key === r.fits.join(','); }, trap: function (r, d) { return d.key === r.trap.join(','); },
       scene: function (X) {
         var r = X.r, st = X.stage, d = X.d, n = r.cards.length, on = r.cards.map(function () { return false; }), cards = [], mood = '';
-        var sign = X.g(st.sprite({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:grid;place-items:center;text-align:center;padding:0 2cqw;background:#f2b266;border:.6cqw solid ' + INK + ';border-radius:6cqw 6cqw 2cqw 2cqw;font:700 ' + (r.top.length > 34 ? 3.5 : 4) + 'cqw/1.1 Fredoka,sans-serif;color:' + INK + '">' + r.top + '</div>', w: 70, h: 11, x: 40, y: 31.5, z: 6, label: 'The top bun: ' + r.top })); sign.el.style.pointerEvents = 'none';
+        var sign = X.g(st.sprite({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:grid;place-items:center;text-align:center;padding:0 2cqw;background:#f2b266;border:.4cqw solid ' + K.EDGE + ';border-radius:6cqw 6cqw 2cqw 2cqw;font:700 ' + (r.top.length > 34 ? 3.5 : 4) + 'cqw/1.1 Fredoka,sans-serif;color:' + INK + '">' + r.top + '</div>', w: 70, h: 11, x: 40, y: 31.5, z: 6, label: 'The top bun: ' + r.top })); sign.el.style.pointerEvents = 'none';
         var stack = X.g(st.sprite({ html: '', w: 70, h: 20, x: 40, y: 47.5, z: 5, label: 'The fillings' })); stack.el.style.pointerEvents = 'none';
         var eater = X.g(st.sprite({ emoji: '😋', size: 11, x: 88, y: 42, z: 6, label: 'The customer' })); eater.el.style.pointerEvents = 'none';
         r.cards.forEach(function (t, i) {
@@ -51,7 +51,7 @@
           draw: function () {
             var picked = on.map(function (v, i) { return v ? i : -1; }).filter(function (v) { return v >= 0; }), h = picked.length ? Math.min(4, 13 / picked.length) : 0, out = '';
             picked.forEach(function (i, k) { out += '<div style="height:' + h + 'cqw;margin:.25cqw 2cqw;background:' + FILL[i % FILL.length] + ';border:.45cqw solid ' + INK + ';border-radius:1.6cqw"></div>'; });
-            stack.set({ html: '<div style="width:100%;height:100%;display:flex;flex-direction:column;justify-content:flex-start">' + out + '<div style="height:4cqw;margin:.25cqw 0 0;background:#f2b266;border:.6cqw solid ' + INK + ';border-radius:1.6cqw 1.6cqw 5cqw 5cqw"></div></div>', w: 70, h: 20 });
+            stack.set({ html: '<div style="width:100%;height:100%;display:flex;flex-direction:column;justify-content:flex-start">' + out + '<div style="height:4cqw;margin:.25cqw 0 0;background:#f2b266;border:.4cqw solid ' + K.EDGE + ';border-radius:1.6cqw 1.6cqw 5cqw 5cqw"></div></div>', w: 70, h: 20 });
             cards.forEach(function (c, i) { c.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:grid;place-items:center;text-align:center;padding:0 1.4cqw;background:' + (on[i] ? '#fff3c4' : '#ffffff') + ';border:' + (on[i] ? '.9cqw solid ' + FILL[i % FILL.length] : '.5cqw solid ' + INK) + ';border-radius:2.2cqw;font:500 3.8cqw/1.12 Fredoka,sans-serif;color:' + INK + ';cursor:pointer">' + r.cards[i] + '</div>', w: 45, h: 16 }); });
             eater.set({ emoji: mood || '😋' }); d.key = picked.map(function (i) { return i + 1; }).join(',');
           },

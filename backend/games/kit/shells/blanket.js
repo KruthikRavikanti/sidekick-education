@@ -89,7 +89,7 @@
           if (r.loose) key('squish', '▶◀', 80, 30, false, 'Squish the blocks together so they touch', function () { if (tight || c < 2) return bump(); tight = true; sound('ding'); view.pop(); }, 5.4);
           var dots = [];
           if (gate) PETS.forEach(function (e, i) {
-            dots.push(stage.sprite({ id: 'pick' + (i + 1), html: '<div style="width:100%;height:100%;box-sizing:border-box;border-radius:50%;background:#ffffff;border:.6cqw solid ' + INK + ';box-shadow:0 .8cqw 0 ' + INK + ';display:flex;align-items:center;justify-content:center;font-size:8cqw;line-height:1;cursor:pointer">' + e + '</div>', w: 13.6, h: 13.6, x: 11.5 + i * 15.4, y: 106, z: 12, label: 'Pick this pet', tap: function () {
+            dots.push(stage.sprite({ id: 'pick' + (i + 1), html: '<div style="width:100%;height:100%;box-sizing:border-box;border-radius:50%;background:#ffffff;border:.4cqw solid ' + K.EDGE + ';box-shadow:0 .8cqw 0 ' + K.EDGE + ';display:flex;align-items:center;justify-content:center;font-size:8cqw;line-height:1;cursor:pointer">' + e + '</div>', w: 13.6, h: 13.6, x: 11.5 + i * 15.4, y: 106, z: 12, label: 'Pick this pet', tap: function () {
               if (step !== 0) return; kind = i; step = 1; dots.forEach(function (dd) { dd.hide(); }); pet.set({ emoji: PETS[kind] }); pet.show(); pet.pop(); sound('ding'); ask.set(LINES[1]); draw();
             } }));
           });
@@ -97,16 +97,16 @@
             var out = '', i, fur = FUR[kind % FUR.length], bx = X0 + r.shift * U, bw = r.long * U, num = teach >= 1 || help, hue = HUE[kind % HUE.length];
             if (started()) {
               out += '<rect x="4" y="27" width="92" height="5" rx="2.5" fill="#b9c6e6"/>';                                                     // the mat
-              out += '<path d="M' + (bx + bw - 1) + ' 20 q5 -7 2.2 -12" fill="none" stroke="' + INK + '" stroke-width="3.4" stroke-linecap="round"/><path d="M' + (bx + bw - 1) + ' 20 q5 -7 2.2 -12" fill="none" stroke="' + fur + '" stroke-width="2.4" stroke-linecap="round"/>';   // the tail
-              out += '<rect x="' + bx + '" y="15" width="' + bw + '" height="12" rx="6" fill="' + fur + '" stroke="' + INK + '" stroke-width=".55"/>';
+              out += '<path d="M' + (bx + bw - 1) + ' 20 q5 -7 2.2 -12" fill="none" stroke="' + K.LINE + '" stroke-width="3.4" stroke-linecap="round"/><path d="M' + (bx + bw - 1) + ' 20 q5 -7 2.2 -12" fill="none" stroke="' + fur + '" stroke-width="2.4" stroke-linecap="round"/>';   // the tail
+              out += '<rect x="' + bx + '" y="15" width="' + bw + '" height="12" rx="6" fill="' + fur + '" stroke="' + K.LINE + '" stroke-width=".55"/>';
               var step1 = tight ? 1 : pitch, bxs = function (i) { return X0 + (p + i * step1) * U; };
               if (laid && c > 0) for (i = 0; i < (tight ? 1 : c); i++) {                                                                      // the blanket, laid from the nose; loose blocks make strips
                 var qx = bx + (tight ? 0 : i * step1 * U), qw = Math.min(tight ? c * U : U, 96 - qx);
-                out += '<rect x="' + qx + '" y="12.5" width="' + qw + '" height="16.5" rx="2.5" fill="' + hue + '" fill-opacity=".92" stroke="' + INK + '" stroke-width=".55"/><path d="M' + qx + ' 18h' + qw + 'M' + qx + ' 23.5h' + qw + '" stroke="#ffffff" stroke-width="1.1" opacity=".7"/>';
+                out += '<rect x="' + qx + '" y="12.5" width="' + qw + '" height="16.5" rx="2.5" fill="' + hue + '" fill-opacity=".92" stroke="' + K.LINE + '" stroke-width=".55"/><path d="M' + qx + ' 18h' + qw + 'M' + qx + ' 23.5h' + qw + '" stroke="#ffffff" stroke-width="1.1" opacity=".7"/>';
               }
-              out += '<line x1="' + X0 + '" y1="36" x2="' + X0 + '" y2="47" stroke="' + INK + '" stroke-width=".4" stroke-dasharray="1 1"/>';
+              out += '<line x1="' + X0 + '" y1="36" x2="' + X0 + '" y2="47" stroke="' + K.LINE + '" stroke-width=".4" stroke-dasharray="1 1"/>';
               for (i = 0; i < c; i++) {
-                out += '<rect x="' + (bxs(i) + 0.25) + '" y="37" width="' + (U - 0.5) + '" height="8.6" rx="1.3" fill="#6ec6ff" stroke="' + INK + '" stroke-width=".5"/>';
+                out += '<rect x="' + (bxs(i) + 0.25) + '" y="37" width="' + (U - 0.5) + '" height="8.6" rx="1.3" fill="#6ec6ff" stroke="' + K.LINE + '" stroke-width=".5"/>';
                 if (num) out += '<text x="' + (bxs(i) + U / 2) + '" y="43.2" font-size="4.4" font-weight="700" text-anchor="middle" fill="' + INK + '" font-family="Fredoka,sans-serif">' + (i + 1) + '</text>';
               }
               if (num || help) out += '<path d="M' + bx + ' 29v7M' + (bx + bw) + ' 29v7" stroke="#e8590c" stroke-width=".6" stroke-dasharray="1.2 1"/>';   // nose and tail lines

@@ -91,20 +91,21 @@
           var goal = stage.sprite({ emoji: r.k > 0 ? '🍪' : '🏠', size: r.k > 0 ? 8 : 11, x: GX, y: GY, z: 5, hidden: gate, label: r.k > 0 ? 'A cookie on a high shelf' : 'A tiny house' }); goal.el.style.pointerEvents = 'none';
           var pet = stage.sprite({ id: 'pet', emoji: PETS[kind], size: 13, x: PX, y: PY, z: 7, hidden: gate, label: 'Your pet' }); pet.el.style.pointerEvents = 'none';
           var tagc = stage.sprite({ html: '', w: 22, h: 9, x: 52, y: 44, z: 8, hidden: gate, label: 'The size tag' }); tagc.el.style.pointerEvents = 'none';
-          var digits = r.p.m.split('').map(function (ch, j) { var sp = stage.sprite({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#ffd45c;border:.6cqw solid ' + INK + ';border-radius:2.2cqw;box-shadow:0 .7cqw 0 ' + INK + ';font:700 7cqw/1 Fredoka,sans-serif;color:' + INK + '">' + ch + '</div>', w: 10, h: 12.5, x: XS[r.p.e + r.p.m.length - 1 - j], y: 70, z: 6, hidden: gate, label: 'Digit ' + ch }); sp.el.style.pointerEvents = 'none'; return sp; });
+          var digits = r.p.m.split('').map(function (ch, j) { var sp = stage.sprite({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#ffd45c;border:.4cqw solid ' + K.EDGE + ';border-radius:2.2cqw;box-shadow:0 .7cqw 0 ' + K.EDGE + ';font:700 7cqw/1 Fredoka,sans-serif;color:' + INK + '">' + ch + '</div>', w: 10, h: 12.5, x: XS[r.p.e + r.p.m.length - 1 - j], y: 70, z: 6, hidden: gate, label: 'Digit ' + ch }); sp.el.style.pointerEvents = 'none'; return sp; });
           var keys = [], key = function (id, text, x, label, dv) { keys.push(stage.sprite({ id: id, html: tile(text, true, 4.6), w: 40, h: 12, x: x, y: 106, z: 9, hidden: gate, label: label, tap: function () {
             if (won || !started()) return;
             if (!fits(r.p, r.p.e + s + dv)) { view.shake(); sound('no'); return; }
             s += dv; moved = true; wave += 1; shown = teach >= 2 ? s : 0; ask.set(askFor()); draw(); sound(dv > 0 ? 'pop' : 'tick');
           } })); };
           key('west', '◀ Slide', 27, 'Slide every digit one slot to the left', 1); key('east', 'Slide ▶', 73, 'Slide every digit one slot to the right', -1);
+          K.touch(stage, { x: 3, y: 48, w: 94, h: 50, z: 8, on: function () { return started() && !won; }, left: 'west', right: 'east' });
           var lamp = stage.sprite({ id: 'lamp', emoji: '💡', size: 12, x: 50, y: 100, z: 9, hidden: true, label: 'The zap lamp', tap: function (sp) {
             if (step !== 1) return; lit += 1; sp.pop(); sound('ding'); shown = lit % 2 ? 2 : -2; stage.burst(PX, 34, ['✨']);
             if (lit >= 3) { step = 2; shown = 0; sp.hide(); feel('😍'); keys.forEach(function (q) { q.show(); }); digits.forEach(function (q) { q.show(); }); tagc.show(); goal.show(); ask.set(askFor()); } draw();
           } });
           var dots = [];
           if (gate) PETS.forEach(function (e, i) {
-            dots.push(stage.sprite({ id: 'pick' + (i + 1), html: '<div style="width:100%;height:100%;box-sizing:border-box;border-radius:50%;background:#ffffff;border:.6cqw solid ' + INK + ';box-shadow:0 .8cqw 0 ' + INK + ';display:flex;align-items:center;justify-content:center;font-size:8cqw;line-height:1;cursor:pointer">' + e + '</div>', w: 13.6, h: 13.6, x: 11.5 + i * 15.4, y: 106, z: 12, label: 'Pick this pet', tap: function () {
+            dots.push(stage.sprite({ id: 'pick' + (i + 1), html: '<div style="width:100%;height:100%;box-sizing:border-box;border-radius:50%;background:#ffffff;border:.4cqw solid ' + K.EDGE + ';box-shadow:0 .8cqw 0 ' + K.EDGE + ';display:flex;align-items:center;justify-content:center;font-size:8cqw;line-height:1;cursor:pointer">' + e + '</div>', w: 13.6, h: 13.6, x: 11.5 + i * 15.4, y: 106, z: 12, label: 'Pick this pet', tap: function () {
               if (step !== 0) return; kind = i; step = 1; dots.forEach(function (dd) { dd.hide(); }); pet.set({ emoji: PETS[kind] }); pet.show(); pet.pop(); lamp.show(); sound('ding'); ask.set(LINES[1]); draw();
             } }));
           });
@@ -112,7 +113,7 @@
             var out = '', e = r.p.e + s, top = e + r.p.m.length - 1, lab = teach >= 1 || help, pw, txt = function (x, y, t, size, fill, op) { return '<text x="' + x + '" y="' + y + '" font-size="' + size + '" font-weight="700" text-anchor="middle" fill="' + (fill || INK) + '" opacity="' + (op || 1) + '" font-family="Fredoka,sans-serif">' + t + '</text>'; };
             if (started()) {
               for (pw = 3; pw >= -3; pw--) {
-                out += '<rect x="' + (XS[pw] - 5.5) + '" y="10.5" width="11" height="15" rx="2" fill="#fffdf7" stroke="' + INK + '" stroke-width=".45"/>';
+                out += '<rect x="' + (XS[pw] - 5.5) + '" y="10.5" width="11" height="15" rx="2" fill="#fffdf7" stroke="' + K.LINE + '" stroke-width=".45"/>';
                 if (lab) out += txt(XS[pw], 7.6, NAMES[pw], pw < -1 ? 2.3 : 2.7);
                 if ((pw < e && pw >= 0) || (pw > top && pw <= 0)) out += txt(XS[pw], 21, '0', 7.4, '#7a6aa8', 0.9);     // zeros that hold the places
               }
@@ -122,7 +123,7 @@
             view.set({ html: '<svg viewBox="0 0 100 40" style="width:100%;height:100%">' + out + '</svg>', w: 100, h: 40 });
             digits.forEach(function (sp, j) { sp.moveTo(XS[top - j], 70); });
             pet.set({ size: size(shown) });
-            tagc.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#1f2d3a;border-radius:99px;font:700 4.8cqw/1 Fredoka,sans-serif;color:#ffd45c">' + (shown && started() ? write(r.p, r.p.e + shown) : startText) + '</div>', w: 22, h: 9 });
+            tagc.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#245a3e;box-shadow:0 0 0 .6cqw #c98a52,0 1.3cqw 1.6cqw rgba(84,40,10,.26);border-radius:99px;font:700 4.8cqw/1 Fredoka,sans-serif;color:#ffd45c">' + (shown && started() ? write(r.p, r.p.e + shown) : startText) + '</div>', w: 22, h: 9 });
             state.data.s = s; state.data.moved = moved; state.data.started = started();
             var at = null;
             if (!solo && !won) {

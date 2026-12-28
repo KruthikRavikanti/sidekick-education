@@ -70,7 +70,7 @@
             for (i = 0; i < r.w; i++) segs.push([X + i * cs, Y, X + (i + 1) * cs, Y]); for (i = 0; i < r.h; i++) segs.push([X + PW, Y + i * cs, X + PW, Y + (i + 1) * cs]);
             for (i = r.w; i > 0; i--) segs.push([X + i * cs, Y + PH, X + (i - 1) * cs, Y + PH]); for (i = r.h; i > 0; i--) segs.push([X, Y + i * cs, X, Y + (i - 1) * cs]);
             for (j = 0; j < r.h; j++) for (i = 0; i < r.w; i++) { var at = j * r.w + i, green = r.around || (laid && at < n); out += '<rect x="' + (X + i * cs) + '" y="' + (Y + j * cs) + '" width="' + cs + '" height="' + cs + '" fill="' + (green ? '#8fd07a' : laid && !won ? '#e2a58f' : '#b98c5e') + '" stroke="' + (grid ? 'rgba(5,74,41,.45)' : 'none') + '" stroke-width=".25"/>'; }
-            if (!grid) { for (i = 1; i < r.w; i++) out += '<path d="M' + (X + i * cs) + ' ' + Y + ' v1.6 M' + (X + i * cs) + ' ' + (Y + PH) + ' v-1.6" stroke="' + INK + '" stroke-width=".3"/>'; for (j = 1; j < r.h; j++) out += '<path d="M' + X + ' ' + (Y + j * cs) + ' h1.6 M' + (X + PW) + ' ' + (Y + j * cs) + ' h-1.6" stroke="' + INK + '" stroke-width=".3"/>'; }
+            if (!grid) { for (i = 1; i < r.w; i++) out += '<path d="M' + (X + i * cs) + ' ' + Y + ' v1.6 M' + (X + i * cs) + ' ' + (Y + PH) + ' v-1.6" stroke="' + K.LINE + '" stroke-width=".3"/>'; for (j = 1; j < r.h; j++) out += '<path d="M' + X + ' ' + (Y + j * cs) + ' h1.6 M' + (X + PW) + ' ' + (Y + j * cs) + ' h-1.6" stroke="' + K.LINE + '" stroke-width=".3"/>'; }
             segs.forEach(function (s, q) {
               var on = r.around ? laid && q < n : true;
               out += '<path d="M' + s[0] + ' ' + s[1] + ' L' + s[2] + ' ' + s[3] + '" stroke="' + (on ? '#8a5a2b' : laid ? '#e2543f' : 'rgba(138,90,43,.35)') + '" stroke-width="' + (on ? 1.5 : 0.7) + '" stroke-linecap="round"' + (on ? '' : ' stroke-dasharray="1.4 1.4"') + '/>';
@@ -96,7 +96,7 @@
           var bag = stage.sprite({ html: '', w: 60, h: 10.6, x: 50, y: 116, z: 8, hidden: gate, label: 'How many you have bought' }); bag.el.style.pointerEvents = 'none'; keys.push(bag);
           var dots = [];
           if (gate) ANIMALS.forEach(function (e, i) {
-            dots.push(stage.sprite({ id: 'pick' + (i + 1), html: '<div style="width:100%;height:100%;box-sizing:border-box;border-radius:50%;background:#ffffff;border:.6cqw solid ' + INK + ';box-shadow:0 .8cqw 0 ' + INK + ';display:flex;align-items:center;justify-content:center;font-size:8cqw;line-height:1;cursor:pointer">' + e + '</div>', w: 13.6, h: 13.6, x: 11.5 + i * 15.4, y: 108, z: 12, label: 'Pick this animal', tap: function () {
+            dots.push(stage.sprite({ id: 'pick' + (i + 1), html: '<div style="width:100%;height:100%;box-sizing:border-box;border-radius:50%;background:#ffffff;border:.4cqw solid ' + K.EDGE + ';box-shadow:0 .8cqw 0 ' + K.EDGE + ';display:flex;align-items:center;justify-content:center;font-size:8cqw;line-height:1;cursor:pointer">' + e + '</div>', w: 13.6, h: 13.6, x: 11.5 + i * 15.4, y: 108, z: 12, label: 'Pick this animal', tap: function () {
               if (step !== 0) return; kind = i; step = 1; dots.forEach(function (d) { d.hide(); }); herd.forEach(function (sp) { sp.set({ emoji: ANIMALS[kind] }); sp.show(); sp.pop(); }); sound('ding'); ask.set(LINES[1]); draw();
             } }));
           });
@@ -105,7 +105,7 @@
           var hand = stage.sprite({ emoji: '👆', size: 8, x: 50, y: 50, z: 25, float: true }); hand.el.style.pointerEvents = 'none'; hand.hide();
           var draw = function () {
             pen.set({ html: penSvg(), w: 100, h: 60 });
-            bag.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:1.6cqw;background:#1f2d3a;border-radius:99px;font:700 5cqw/1 Fredoka,sans-serif;color:#ffd45c;white-space:nowrap"><span style="font-size:4.4cqw">' + icon + '</span>' + (n || '?') + '</div>', w: 60, h: 10.6 });
+            bag.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:1.6cqw;background:#245a3e;box-shadow:0 0 0 .6cqw #c98a52,0 1.3cqw 1.6cqw rgba(84,40,10,.26);border-radius:99px;font:700 5cqw/1 Fredoka,sans-serif;color:#ffd45c;white-space:nowrap"><span style="font-size:4.4cqw">' + icon + '</span>' + (n || '?') + '</div>', w: 60, h: 10.6 });
             state.data.n = n; state.data.moved = moved; state.data.started = started();
             var at = null, i;
             if (!solo && !won && !laid) { if (step === 0) at = [15, 115]; else if (step === 1) { for (i = 0; i < 3; i++) if (!herd[i].data.inPen) { at = [19 + i * 12, 98]; break; } } else if (!moved) at = [r.ans >= 10 ? 28 : 56, 108]; }

@@ -35,7 +35,7 @@
         return { order: l, total: total, paid: o.paid == null ? 0 : o.paid, ans: ans, trap: o.trap };
       },
       data: function () { return { n: 0 }; },
-      say: function (G) { return G.r.paid ? 'Work out what the order costs. Then ring up the change from the bill.' : 'Ring up what the whole order costs.'; },
+      say: function (G) { return G.r.paid ? 'Add up the order. Take it away from the money I gave you. Ring up what is left.' : 'Look at each drink and its price. Ring up what it all costs.'; },
       ask: function (G) { return G.r.paid ? 'I pay with $' + G.r.paid + '. What is my change?' : 'How much is my order?'; }, action: 'Ka-ching!',
       win: function (G) { var r = G.r, parts = r.order.map(function (q) { return q[0] + ' × $' + q[1]; }).join(' + '); return 'Yes! ' + parts + ' = $' + r.total + (r.paid ? ', and $' + r.paid + ' − $' + r.total + ' = $' + r.ans : '') + '.'; },
       why: function (G) { return G.r.paid ? 'First find what the order costs. Then take that away from the bill.' : G.r.order.length > 1 ? 'There are two parts to the order. Find each cost, then add them.' : 'Each one costs the same. Count the price once for every one.'; },
@@ -59,8 +59,8 @@
               var note = X.teach >= 2 || X.help ? q[0] + ' × $' + q[1] + ' = $' + q[0] * q[1] : X.teach >= 1 ? q[0] + ' × $' + q[1] : '';
               return '<div style="display:flex;align-items:center;gap:1.4cqw;flex-wrap:wrap">' + pics + '<span style="background:#ffd45c;border:.45cqw solid ' + INK + ';border-radius:1.4cqw;padding:.3cqw 1.4cqw;font:700 4.4cqw/1.1 Fredoka,sans-serif;margin-left:1cqw">$' + q[1] + ' each</span>' + (note ? '<span style="font:600 3.9cqw/1 Fredoka,sans-serif;opacity:.8">' + note + '</span>' : '') + '</div>';
             }).join('');
-            card.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:1.4cqw;padding:1.4cqw 2.4cqw;background:#ffffff;border:.6cqw solid ' + INK + ';border-radius:3cqw;color:' + INK + '">' + lines + (r.paid ? '<div style="font:700 4.4cqw/1 Fredoka,sans-serif">💵 pays with $' + r.paid + '</div>' : '') + '</div>', w: 74, h: 34 });
-            till.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:grid;place-items:center;background:#1f2d3a;border-radius:2.4cqw;font:700 6.4cqw/1 Fredoka,sans-serif;color:#ffd45c">$' + (d.n || '?') + '</div>', w: 44, h: 13 });
+            card.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:1.4cqw;padding:1.4cqw 2.4cqw;background:#ffffff;border:.4cqw solid ' + K.EDGE + ';border-radius:3cqw;color:' + INK + '">' + lines + (r.paid ? '<div style="font:700 4.4cqw/1 Fredoka,sans-serif">💵 pays with $' + r.paid + '</div>' : '') + '</div>', w: 74, h: 34 });
+            till.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:grid;place-items:center;background:#245a3e;box-shadow:0 0 0 .6cqw #c98a52,0 1.3cqw 1.6cqw rgba(84,40,10,.26);border-radius:2.4cqw;font:700 6.4cqw/1 Fredoka,sans-serif;color:#ffd45c">$' + (d.n || '?') + '</div>', w: 44, h: 13 });
             jar.set({ html: '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;gap:1cqw;font:700 4cqw/1 Fredoka,sans-serif;color:' + INK + '"><span style="font-size:7cqw">🪙</span>$' + memo.jar + '<span style="font-size:4.6cqw;margin-left:1cqw">' + DECOR.slice(0, memo.wins).join('') + '</span></div>', w: 40, h: 13 });
           },
           point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved)) || d.n === r.ans) return null; return d.n > r.ans ? [15, 113] : r.ans - d.n >= 10 ? [47, 113] : [84, 113]; },

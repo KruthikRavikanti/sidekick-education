@@ -94,7 +94,7 @@
           var state = stage.sprite({ id: 'state', html: '', w: 1, h: 1, x: 1, y: 1, z: 1, data: { n: on, moved: false, started: started, fair: true } }); state.el.style.pointerEvents = 'none';
 
           // acts: a curtain on each side. Left brings one in, right sends one off.
-          var curtain = function (flip, arrow) { return '<div style="width:100%;height:100%;box-sizing:border-box;border-radius:' + (flip ? '0 0 0 5cqw' : '0 0 5cqw 0') + ';background:repeating-linear-gradient(90deg,#c2283a 0 2.6cqw,#a81f30 2.6cqw 5.2cqw);border:.5cqw solid #7c1322;display:flex;align-items:center;justify-content:center;cursor:pointer"><span style="width:13cqw;height:13cqw;border-radius:50%;background:' + (flip ? '#ffb3a6' : '#b8ecb0') + ';border:.5cqw solid ' + INK + ';box-shadow:0 .7cqw 0 ' + INK + ';display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 3.6cqw/1 Fredoka,sans-serif;color:' + INK + '">' + arrow + '<span style="font-size:4.4cqw;line-height:1;margin-top:.3cqw">➡️</span></span></div>'; };
+          var curtain = function (flip, arrow) { return '<div style="width:100%;height:100%;box-sizing:border-box;border-radius:' + (flip ? '0 0 0 5cqw' : '0 0 5cqw 0') + ';background:repeating-linear-gradient(90deg,#c2283a 0 2.6cqw,#a81f30 2.6cqw 5.2cqw);border:.5cqw solid #7c1322;display:flex;align-items:center;justify-content:center;cursor:pointer"><span style="width:13cqw;height:13cqw;border-radius:50%;background:' + (flip ? '#ffb3a6' : '#b8ecb0') + ';border:.4cqw solid ' + K.EDGE + ';box-shadow:0 .7cqw 0 ' + K.EDGE + ';display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 3.6cqw/1 Fredoka,sans-serif;color:' + INK + '">' + arrow + '<span style="font-size:4.4cqw;line-height:1;margin-top:.3cqw">➡️</span></span></div>'; };
           var cast = stage.sprite({ html: '', w: 64, h: 48, x: 50, y: 60, z: 3, label: 'The puppets on stage' }); cast.el.style.pointerEvents = 'none';
           var count = stage.sprite({ html: '', w: 14, h: 8, x: 50, y: 39.5, z: 6, label: 'How many on stage' }); count.el.style.pointerEvents = 'none';
           var castHtml = function () {
@@ -114,7 +114,7 @@
           var outC = r.acts ? stage.sprite({ id: 'out', html: curtain(true, 'OUT'), w: 18, h: 52, x: 91, y: 60, z: 5, label: 'Right curtain. Tap to send one puppet off stage.', tap: function () { change(-1); } }) : null;
 
           // more: two rows, every puppet its own sprite. A tapped puppet steps into a spotlight.
-          var rows = [], face = function (e, hot, hop, dim) { return '<div style="width:100%;height:100%;box-sizing:border-box;border-radius:50%;' + (dim ? 'opacity:.4;' : '') + 'background:' + (hot ? 'radial-gradient(#fff3a0 0 55%, #ffd45c 56% 100%)' : 'transparent') + ';' + (hot ? 'border:.5cqw solid ' + INK + ';' : '') + 'display:flex;align-items:center;justify-content:center;font-size:7.6cqw;line-height:1;cursor:pointer' + (hop ? ';animation:sk-wiggle .5s ease-in-out infinite' : '') + '">' + e + '</div>'; };
+          var rows = [], face = function (e, hot, hop, dim) { return '<div style="width:100%;height:100%;box-sizing:border-box;border-radius:50%;' + (dim ? 'opacity:.4;' : '') + 'background:' + (hot ? 'radial-gradient(#fff3a0 0 55%, #ffd45c 56% 100%)' : 'transparent') + ';' + (hot ? 'border:.4cqw solid ' + K.EDGE + ';' : '') + 'display:flex;align-items:center;justify-content:center;font-size:7.6cqw;line-height:1;cursor:pointer' + (hop ? ';animation:sk-wiggle .5s ease-in-out infinite' : '') + '">' + e + '</div>'; };
           if (!r.acts) {
             var put = function (rowName, m, y, e) {
               for (var i = 0; i < m; i++) (function (i) {
@@ -133,7 +133,7 @@
           // the one choice: which puppet. Picking one opens the show.
           var dots = [];
           if (gate) PUPPETS.forEach(function (pp, i) {
-            dots.push(stage.sprite({ id: 'pick' + (i + 1), html: '<div style="width:100%;height:100%;box-sizing:border-box;border-radius:50%;background:#ffffff;border:.6cqw solid ' + INK + ';box-shadow:0 .8cqw 0 ' + INK + ';display:flex;align-items:center;justify-content:center;font-size:8cqw;line-height:1;cursor:pointer">' + pp[0] + '</div>', w: 13.6, h: 13.6, x: 11.5 + i * 15.4, y: 94, z: 12, label: 'Pick this puppet', tap: function () {
+            dots.push(stage.sprite({ id: 'pick' + (i + 1), html: '<div style="width:100%;height:100%;box-sizing:border-box;border-radius:50%;background:#ffffff;border:.4cqw solid ' + K.EDGE + ';box-shadow:0 .8cqw 0 ' + K.EDGE + ';display:flex;align-items:center;justify-content:center;font-size:8cqw;line-height:1;cursor:pointer">' + pp[0] + '</div>', w: 13.6, h: 13.6, x: 11.5 + i * 15.4, y: 94, z: 12, label: 'Pick this puppet', tap: function () {
               if (started) return; kind = i; started = true; dots.forEach(function (d) { d.hide(); });
               rows.forEach(function (it, j) { it.sp.show(); sk.after(50 * j, function () { it.sp.pop(); }); });
               sound('ding'); feel('😀'); ask.set(story()); draw(); cast.pop();
@@ -152,7 +152,7 @@
             if (at) { hand.show(); hand.moveTo(at[0], at[1]); } else hand.hide();
           };
           var draw = function () {
-            if (r.acts) { cast.set({ html: started ? castHtml() : '', w: 64, h: 48 }); count.set({ html: started && (teach >= 1 || help) ? '<div style="width:100%;height:100%;box-sizing:border-box;border-radius:99px;background:#1f2d3a;color:#ffd45c;display:flex;align-items:center;justify-content:center;font:700 5.4cqw/1 Fredoka,sans-serif">' + on + '</div>' : '', w: 14, h: 8 }); }
+            if (r.acts) { cast.set({ html: started ? castHtml() : '', w: 64, h: 48 }); count.set({ html: started && (teach >= 1 || help) ? '<div style="width:100%;height:100%;box-sizing:border-box;border-radius:99px;background:#245a3e;box-shadow:0 0 0 .6cqw #c98a52,0 1.3cqw 1.6cqw rgba(84,40,10,.26);color:#ffd45c;display:flex;align-items:center;justify-content:center;font:700 5.4cqw/1 Fredoka,sans-serif">' + on + '</div>' : '', w: 14, h: 8 }); }
             rows.forEach(function (it) { it.sp.set({ html: face(it.e(), lit.indexOf(it.id) >= 0, pairs && it.row === 'a' && it.i >= r.b, pairs && !(it.row === 'a' && it.i >= r.b)), w: 10.4, h: 10.4 }); });
             state.data.n = r.acts ? on : lit.length; state.data.moved = moved; state.data.started = started;
             state.data.fair = r.acts || lit.every(function (id) { return id.charAt(0) === 'a'; });

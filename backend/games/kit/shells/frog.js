@@ -37,8 +37,8 @@
         return { kind: o.hops != null ? 'jump' : 'hops', fly: o.fly, known: known, ans: ans, max: Math.min(40, Math.ceil((o.fly + 6) / 5) * 5), trap: o.trap };
       },
       data: function () { return { n: 0 }; },
-      say: function (G) { var r = G.r; return r.kind === 'meet' ? 'Put the flag on the first pad where both frogs land. Then let them hop.' : r.kind === 'jump' ? 'Set how big each jump is so the frog lands on the bug. Then hop.' : 'Set how many jumps it takes to land on the bug. Then hop.'; },
-      ask: function (G) { var r = G.r; return r.kind === 'meet' ? 'Jumps of ' + r.a + ' and ' + r.b + '. Where do they meet first?' : r.kind === 'jump' ? r.known + ' jumps to pad ' + r.fly + '. How big is a jump?' : 'Jumps of ' + r.known + ' to pad ' + r.fly + '. How many jumps?'; }, action: 'Hop!',
+      say: function (G) { var r = G.r; return r.kind === 'meet' ? 'Two frogs jump. Drag the flag to the FIRST pad where they both land.' : r.kind === 'jump' ? 'The frog wants the bug. Drag to set how big ONE jump is.' : 'The frog wants the bug. Tap + jump until it can reach it.'; },
+      ask: function (G) { var r = G.r; return r.kind === 'meet' ? 'One jumps by ' + r.a + '. One jumps by ' + r.b + '. Where do they meet first?' : r.kind === 'jump' ? r.known + ' jumps to get to pad ' + r.fly + '. How big is each jump?' : 'Each jump is ' + r.known + ' pads. How many jumps to pad ' + r.fly + '?'; }, action: 'Hop!',
       win: function (G) { var r = G.r; return r.kind === 'meet' ? 'Yes! ' + r.ans + ' is the first pad both frogs land on.' : 'Yes! ' + (r.kind === 'jump' ? r.known + ' × ' + r.ans : r.ans + ' × ' + r.known) + ' = ' + r.fly + '.'; },
       why: function (G) { var r = G.r; return r.kind === 'meet' ? 'Count by ' + r.a + '. Count by ' + r.b + '. Which number is on both lists first?' : 'Think: ' + (r.kind === 'jump' ? r.known + ' × ? = ' + r.fly : '? × ' + r.known + ' = ' + r.fly) + '. Skip count to check.'; },
       steps: function (G, slip) { var v = slip ? G.r.trap : G.r.ans, out = []; if (G.r.kind === 'meet') { if (v >= 5) out.push({ tap: 'more5', times: Math.floor(v / 5) }); if (v % 5) out.push({ tap: 'more', times: v % 5 }); } else out.push({ tap: 'more', times: v }); return out; },
@@ -54,6 +54,8 @@
         var turn = function (dv) { return function () { var v = d.n + dv, cap = meet ? max : 10; if (v < 0 || v > cap) { sound('no'); read.shake(); return; } d.n = v; d.moved = true; land = -1; arcs = ''; sound(dv > 0 ? 'pop' : 'tick'); frog.moveTo(px(0), PY - 5, { jump: true }); if (two) two.moveTo(px(0), PY + 9, { jump: true }); if (fly) fly.show(); }; };
         if (meet) { X.key('less5', '−5', 9, 14, false, 'Flag back 5 pads', turn(-5), 4.6); X.key('less', '−1', 25, 14, false, 'Flag back 1 pad', turn(-1), 4.6); X.key('more', '+1', 73, 16, true, 'Flag on 1 pad', turn(1), 4.6); X.key('more5', '+5', 90, 16, true, 'Flag on 5 pads', turn(5), 4.6); }
         else { var jk = r.kind === 'jump'; X.key('less', jk ? '− shorter' : '− jump', 17, 30, false, jk ? 'Make each jump one pad shorter' : 'One jump fewer', turn(-1), 4.4); X.key('more', jk ? '+ longer' : '+ jump', 83, 30, true, jk ? 'Make each jump one pad longer' : 'One more jump', turn(1), 4.4); }
+        if (!meet && r.kind !== 'jump') K.touch(st, { x: 4, y: PY - 14, w: 92, h: 26, z: 5, on: function () { return X.started() && !X.won() && land < 0; }, tap: 'more', right: 'more', left: 'less', up: 'more', down: 'less' });
+        if (meet || r.kind === 'jump') K.touch(st, { x: 4, y: PY - 14, w: 92, h: 26, z: 5, on: function () { return X.started() && !X.won() && land < 0; }, value: function () { return d.n; }, inc: 'more', dec: 'less', dir: 'h', at: function () { return [px(d.n || 1), PY + 1]; }, want: function (x) { return Math.max(1, Math.min(meet ? max : 10, Math.round((x - 6) / 88 * max))); } });
         var hopPath = function (jump, count, y, color) { var out = '', i; for (i = 0; i < count; i++) { var a = px(i * jump), b = px((i + 1) * jump); if ((i + 1) * jump > max) break; out += '<path d="M' + a + ' ' + y + ' Q' + (a + b) / 2 + ' ' + (y - Math.min(13, (b - a) * 0.6 + 3)) + ' ' + b + ' ' + y + '" fill="none" stroke="' + color + '" stroke-width=".7" stroke-dasharray="1.6 1"/>'; } return out; };
         return {
           picked: function () { frog.set({ emoji: X.pick() }); },
@@ -67,9 +69,9 @@
             }
             if (!meet && (X.teach >= 2 || X.help) && d.n > 0 && land < 0) out += hopPath(jump, hops, y + 1.5, '#2f7d46');
             out += arcs;
-            if (meet && d.n > 0) out += '<path d="M' + px(d.n) + ' ' + (y - 9) + 'v10" stroke="' + INK + '" stroke-width=".6"/><path d="M' + px(d.n) + ' ' + (y - 9) + 'l5 2 -5 2z" fill="#e8590c" stroke="' + INK + '" stroke-width=".3"/>';
+            if (meet && d.n > 0) out += '<path d="M' + px(d.n) + ' ' + (y - 9) + 'v10" stroke="' + K.LINE + '" stroke-width=".6"/><path d="M' + px(d.n) + ' ' + (y - 9) + 'l5 2 -5 2z" fill="#e8590c" stroke="' + K.LINE + '" stroke-width=".3"/>';
             pond.set({ html: X.started() ? '<svg viewBox="0 0 100 50" style="width:100%;height:100%">' + out + '</svg>' : '', w: 100, h: 50 });
-            read.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:grid;place-items:center;background:#1f2d3a;border-radius:99px;font:700 4.6cqw/1 Fredoka,sans-serif;color:#ffd45c">' + (meet ? 'flag on pad ' + (d.n || '?') : r.kind === 'jump' ? r.known + ' jumps of ' + (d.n || '?') : (d.n || '?') + ' jumps of ' + r.known) + '</div>', w: 60, h: 11 });
+            read.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:grid;place-items:center;background:#245a3e;box-shadow:0 0 0 .6cqw #c98a52,0 1.3cqw 1.6cqw rgba(84,40,10,.26);border-radius:99px;font:700 4.6cqw/1 Fredoka,sans-serif;color:#ffd45c">' + (meet ? 'flag on pad ' + (d.n || '?') : r.kind === 'jump' ? r.known + ' jumps of ' + (d.n || '?') : (d.n || '?') + ' jumps of ' + r.known) + '</div>', w: 60, h: 11 });
           },
           point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved)) || d.n === r.ans) return null; return d.n < r.ans ? [meet ? (r.ans - d.n >= 5 ? 93 : 76) : 91, 113] : [meet ? 28 : 15, 113]; },
           miss: function () {

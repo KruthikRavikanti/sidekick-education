@@ -36,7 +36,7 @@
         return { free: false, n: o.whole, part: o.part, trap: [o.part, o.trap] };
       },
       data: function (G) { return { l: G.r.part, r: 0, fresh: true }; },
-      say: function (G) { return G.r.free ? 'Give both wings spots. Make ' + G.r.n + ' in all, in a new way.' : 'Give the other wing spots until she has ' + G.r.n + ' in all.'; },
+      say: function (G) { return G.r.free ? 'Tap the wings to add spots. Make ' + G.r.n + ' in all, in a new way.' : 'Tap the other wing to add spots. She needs ' + G.r.n + ' in all.'; },
       ask: function (G) { return G.r.free ? 'A new way to make ' + G.r.n + ', please!' : 'I want ' + G.r.n + ' spots in all!'; }, action: 'Fly!',
       win: function (G) { return G.r.free ? 'Yes! That is a way to make ' + G.r.n + '.' : 'Yes! ' + G.r.part + ' and ' + (G.r.n - G.r.part) + ' make ' + G.r.n + '.'; },
       why: function (G) { return G.r.free ? 'Count the spots on both wings together. They must make ' + G.r.n + '.' : 'Start at ' + G.r.part + ' and count up to ' + G.r.n + '. How many did you count?'; },
@@ -59,6 +59,7 @@
         var turn = function (side, dv) { return function () { var v = d[side] + dv; if (v < 0 || v > 10) { sound('no'); bug.shake(); return; } d[side] = v; d.moved = true; told = ''; sound(dv > 0 ? 'pop' : 'tick'); }; };
         if (r.free) { X.key('lessL', '−', 10, 14, false, 'One spot off the left wing', turn('l', -1), 7, 106); X.key('moreL', '+ spot', 27, 18, true, 'One more spot on the left wing', turn('l', 1), 4.2, 106); }
         X.key('less', r.free ? '−' : '− spot', r.free ? 66 : 30, r.free ? 14 : 24, false, 'One spot off the right wing', turn('r', -1), r.free ? 7 : 4.4, 106); X.key('more', '+ spot', r.free ? 86 : 68, r.free ? 22 : 40, true, 'One more spot on the right wing', turn('r', 1), 4.4, 106);
+        K.touch(st, { x: 12, y: 32, w: 76, h: 54, z: 6, on: function () { return X.started() && !X.won(); }, tap: function (x) { return x < 50 ? (r.free ? 'moreL' : null) : 'more'; } });
         X.play({ emoji: '🐞', size: 18, x: 50, y: 60, label: 'The ladybug', onTap: function () { st.burst(50, 48, ['💖']); } });
         var AT = [[6, 30], [13, 23], [13, 37], [6, 18], [6, 42], [18.5, 30], [11, 12.5], [11, 47.5], [17, 19.5], [17, 40.5]];
         var spots = function (n, cx, flip) { var out = '', i; for (i = 0; i < n; i++) out += '<circle cx="' + (cx + flip * AT[i][0]) + '" cy="' + AT[i][1] + '" r="2.5" fill="#1f2d3a"/>'; return out; };
@@ -66,7 +67,7 @@
           draw: function () {
             var hue = HUES[X.pick()] || '#f25c54', out = '';
             out += '<ellipse cx="35" cy="7" rx="9" ry="6.5" fill="#1f2d3a"/><circle cx="31.5" cy="5.6" r="1.5" fill="#fff"/><circle cx="38.5" cy="5.6" r="1.5" fill="#fff"/><path d="M30 2 q-3 -4 -6 -3 M40 2 q3 -4 6 -3" stroke="#1f2d3a" stroke-width="1" fill="none" stroke-linecap="round"/>';
-            out += '<path d="M34 8 A22 22 0 0 0 34 52 Z" fill="' + hue + '" stroke="' + INK + '" stroke-width=".8"/><path d="M36 8 A22 22 0 0 1 36 52 Z" fill="' + hue + '" stroke="' + INK + '" stroke-width=".8"/>';
+            out += '<path d="M34 8 A22 22 0 0 0 34 52 Z" fill="' + hue + '" stroke="' + K.LINE + '" stroke-width=".8"/><path d="M36 8 A22 22 0 0 1 36 52 Z" fill="' + hue + '" stroke="' + K.LINE + '" stroke-width=".8"/>';
             out += spots(d.l, 34, -1) + spots(d.r, 36, 1);
             bug.set({ html: X.started() ? '<svg viewBox="0 -1 70 55" style="width:100%;height:100%">' + out + '</svg>' : '', w: 78, h: 60 });
             var eq = told || (X.teach >= 2 || X.help ? d.l + ' + ' + d.r + ' = ' + (d.l + d.r) : X.teach >= 1 ? (r.free ? '? + ? = ' + r.n : r.part + ' + ? = ' + r.n) : '');

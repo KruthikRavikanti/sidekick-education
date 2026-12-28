@@ -32,7 +32,7 @@
     };
     var card = function (name) {
       return '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;align-items:flex-end;justify-content:center;padding-bottom:2.2cqw;font-family:Fredoka,sans-serif;font-weight:600;font-size:4cqw;color:' + INK
-        + ';background:#ffffff;border:.7cqw solid ' + INK + ';border-radius:4.5cqw;box-shadow:0 1.1cqw 0 ' + INK + ';cursor:pointer">' + name + '</div>';
+        + ';background:#ffffff;border:.5cqw solid ' + K.EDGE + ';border-radius:4.5cqw;box-shadow:0 1.1cqw 0 ' + K.EDGE + ';cursor:pointer">' + name + '</div>';
     };
     // the building: one floor for every round, a window on each
     var BX = 5, BW = 36, BTOP = 22, BBASE = 104, FH = (BBASE - BTOP) / total;
@@ -170,8 +170,8 @@
             var h = GH * level / steps, out = '', y;
             if (st === 'ladder' && level > 0) { out = '<line x1="6" x2="6" y1="' + fx(GH - h) + '" y2="' + GH + '" stroke="#d6453c" stroke-width="1.6" stroke-linecap="round"/><line x1="14" x2="14" y1="' + fx(GH - h) + '" y2="' + GH + '" stroke="#d6453c" stroke-width="1.6" stroke-linecap="round"/>'; for (y = GH - 1.6; y > GH - h; y -= 3.4) out += '<line x1="6" x2="14" y1="' + fx(y) + '" y2="' + fx(y) + '" stroke="#d6453c" stroke-width="1.2"/>'; }
             for (var i = 0; i <= steps; i++) { y = fx(GH - GH * i / steps); out += '<line x1="0" x2="' + (st === 'tank' ? 20 : 3.4) + '" y1="' + y + '" y2="' + y + '" stroke="' + (st === 'tank' ? 'rgba(5,74,41,.32)' : INK) + '" stroke-width="' + (st === 'tank' ? '.45' : '.8') + '"/>'; }
-            if (st === 'tank') out += '<rect x="0" y="0" width="20" height="' + GH + '" rx="2.4" fill="rgba(255,255,255,.2)" stroke="' + INK + '" stroke-width="1"/>';
-            else out += '<line x1="0" x2="0" y1="0" y2="' + GH + '" stroke="' + INK + '" stroke-width="1"/>';
+            if (st === 'tank') out += '<rect x="0" y="0" width="20" height="' + GH + '" rx="2.4" fill="rgba(255,255,255,.2)" stroke="' + K.LINE + '" stroke-width="1"/>';
+            else out += '<line x1="0" x2="0" y1="0" y2="' + GH + '" stroke="' + K.LINE + '" stroke-width="1"/>';
             return '<svg viewBox="-1 -1 22 ' + (GH + 2) + '">' + out + '</svg>';
           };
           var move = function (by) {
@@ -233,7 +233,7 @@
           };
           // in a guided round, a spray that misses shows where it needed to be, on the child's own work
           var showGuide = function () {
-            var dash = ' stroke="' + INK + '" stroke-width="1.2" stroke-dasharray="2.4 1.6"';
+            var dash = ' stroke="' + K.LINE + '" stroke-width="1.2" stroke-dasharray="2.4 1.6"';
             if (st === 'hose') { var all = o.pieces.reduce(function (a, b) { return a + b; }, 0), gx = 52 + 44 * ans / all; guide = stage.sprite({ html: '<svg viewBox="0 0 4 16"><line x1="2" x2="2" y1="0" y2="16"' + dash + '/></svg>', w: 4, h: 16, x: gx, y: 49, z: 30 }); }
             else { var gy = GY - GH * (st === 'tank' ? ans / o.parts : (ans - o.min) / (o.max - o.min)); guide = stage.sprite({ html: '<svg viewBox="0 0 30 4"><line x1="0" x2="30" y1="2" y2="2"' + dash + '/></svg>', w: 30, h: 4, x: GX, y: gy, z: 30 }); }
           };

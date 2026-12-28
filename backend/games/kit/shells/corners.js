@@ -53,19 +53,19 @@
         var view = st.sprite({ html: '', w: 100, h: 62, x: 50, y: 56, z: 3, label: 'The triangle' }); view.el.style.pointerEvents = 'none';
         var W = K.watch(X, CAPS);
         var read = X.g(st.sprite({ html: '', w: 56, h: 9.5, x: tools ? 40 : 50, y: 94, z: 6, label: 'Your number' })); read.el.style.pointerEvents = 'none';
-        var D = K.dial(X, { big: 10, small: 5, cap: 180 });
+        var D = K.dial(X, { tapeX: tools ? 40 : 50, big: 10, small: 5, cap: 180 });
         if (tools) X.key('tear', 'tear ✋', 84, 28, true, 'Tear off a corner you know', function () { if (torn >= need) { sound('no'); return; } torn += 1; sound('tick'); }, 4, 94, 10);
         // a wedge of the straight-line fan: from angle a0 to a1 (degrees, 0 is the left end of the line)
-        var wedge = function (cx, cy, R, a0, a1, fill, tag, dash) { var p = function (t) { return (cx - R * Math.cos(rad(t))).toFixed(2) + ' ' + (cy - R * Math.sin(rad(t))).toFixed(2); }, m = (a0 + a1) / 2; return '<path d="M' + cx + ' ' + cy + ' L' + p(a0) + ' A' + R + ' ' + R + ' 0 ' + (a1 - a0 > 180 ? 1 : 0) + ' 1 ' + p(a1) + ' Z" fill="' + fill + '" stroke="' + INK + '" stroke-width=".45"' + (dash ? ' stroke-dasharray="1.4 1"' : '') + '/>' + (tag ? K.txt(cx - R * 0.62 * Math.cos(rad(m)), cy - R * 0.62 * Math.sin(rad(m)) + 1.2, tag, 3.4) : ''); };
+        var wedge = function (cx, cy, R, a0, a1, fill, tag, dash) { var p = function (t) { return (cx - R * Math.cos(rad(t))).toFixed(2) + ' ' + (cy - R * Math.sin(rad(t))).toFixed(2); }, m = (a0 + a1) / 2; return '<path d="M' + cx + ' ' + cy + ' L' + p(a0) + ' A' + R + ' ' + R + ' 0 ' + (a1 - a0 > 180 ? 1 : 0) + ' 1 ' + p(a1) + ' Z" fill="' + fill + '" stroke="' + K.LINE + '" stroke-width=".45"' + (dash ? ' stroke-dasharray="1.4 1"' : '') + '/>' + (tag ? K.txt(cx - R * 0.62 * Math.cos(rad(m)), cy - R * 0.62 * Math.sin(rad(m)) + 1.2, tag, 3.4) : ''); };
         // the triangle with base corners L and R, in the box; marks: what to write in each corner (left, top, right); gone: corners already torn off
         var tri = function (L, Rr, box, marks, gone, k) {
           var tl = Math.tan(rad(Math.min(L, 89.9))), tr = Math.tan(rad(Rr)), wBase = box[2] * k, hh = wBase * tl * tr / (tl + tr), s;
           if (hh > box[3] * k) { wBase *= box[3] * k / hh; hh = box[3] * k; }
           var x0 = box[0] + (box[2] - wBase) / 2, yb = box[1] + box[3] - (box[3] - hh) / 2, ax = L >= 90 ? x0 : x0 + wBase * tr / (tl + tr), ay = yb - hh, x1 = x0 + wBase, c = 5.2;
-          s = '<path d="M' + x0 + ' ' + yb + ' L' + x1 + ' ' + yb + ' L' + ax + ' ' + ay + ' Z" fill="' + col() + '" stroke="' + INK + '" stroke-width=".7"/>';
-          var arc = function (px, py, from, to, fill, off) { var p = function (t) { return (px + c * Math.cos(rad(t))).toFixed(2) + ' ' + (py - c * Math.sin(rad(t))).toFixed(2); }; return '<path d="M' + px + ' ' + py + ' L' + p(from) + ' A' + c + ' ' + c + ' 0 0 0 ' + p(to) + ' Z" fill="' + fill + '" stroke="' + INK + '" stroke-width=".4"' + (off ? ' opacity=".18"' : '') + '/>'; };
+          s = '<path d="M' + x0 + ' ' + yb + ' L' + x1 + ' ' + yb + ' L' + ax + ' ' + ay + ' Z" fill="' + col() + '" stroke="' + K.LINE + '" stroke-width=".7"/>';
+          var arc = function (px, py, from, to, fill, off) { var p = function (t) { return (px + c * Math.cos(rad(t))).toFixed(2) + ' ' + (py - c * Math.sin(rad(t))).toFixed(2); }; return '<path d="M' + px + ' ' + py + ' L' + p(from) + ' A' + c + ' ' + c + ' 0 0 0 ' + p(to) + ' Z" fill="' + fill + '" stroke="' + K.LINE + '" stroke-width=".4"' + (off ? ' opacity=".18"' : '') + '/>'; };
           var topFrom = 180 + L, topTo = 360 - Rr;
-          s += L === 90 && marks[0] === '□' ? '<rect x="' + x0 + '" y="' + (yb - 3.6) + '" width="3.6" height="3.6" fill="' + TONE[0] + '" stroke="' + INK + '" stroke-width=".4"' + (gone[0] ? ' opacity=".18"' : '') + '/>' : arc(x0, yb, 0, L, TONE[0], gone[0]);
+          s += L === 90 && marks[0] === '□' ? '<rect x="' + x0 + '" y="' + (yb - 3.6) + '" width="3.6" height="3.6" fill="' + TONE[0] + '" stroke="' + K.LINE + '" stroke-width=".4"' + (gone[0] ? ' opacity=".18"' : '') + '/>' : arc(x0, yb, 0, L, TONE[0], gone[0]);
           s += arc(x1, yb, 180 - Rr, 180, TONE[1], gone[2]) + arc(ax, ay, topFrom, topTo, TONE[2], gone[1]);
           s += K.txt(x0 + 7.4, yb - 1.6, marks[0] === '□' ? '' : marks[0], 3.7, INK, 'start') + K.txt(x1 - 7.4, yb - 1.6, marks[2], 3.7, INK, 'end') + K.txt(ax + (L >= 90 ? 4 : 0), ay + 10.4, marks[1], 3.7);
           return s;
@@ -77,7 +77,7 @@
               f = W.at();
               out += tri(55, 70, [4, 3, 46, 34], ['', '', ''], f >= 1 ? [1, 1, 1] : [0, 0, 0], 1);
               if (f === 1) out += wedge(72, 16, 9, 0, 55, TONE[0]) + wedge(86, 30, 9, 0, 55, TONE[2]) + wedge(64, 34, 9, 0, 70, TONE[1]);
-              if (f >= 2) out += '<line x1="52" y1="34" x2="96" y2="34" stroke="' + INK + '" stroke-width="' + (f === 3 ? 1.2 : 0.5) + '"/>' + wedge(74, 34, 15, 0, 55, TONE[0]) + wedge(74, 34, 15, 55, 110, TONE[2]) + wedge(74, 34, 15, 110, 180, TONE[1]);
+              if (f >= 2) out += '<line x1="52" y1="34" x2="96" y2="34" stroke="' + K.LINE + '" stroke-width="' + (f === 3 ? 1.2 : 0.5) + '"/>' + wedge(74, 34, 15, 0, 55, TONE[0]) + wedge(74, 34, 15, 55, 110, TONE[2]) + wedge(74, 34, 15, 110, 180, TONE[1]);
               if (f === 3) out += K.txt(74, 42, 'a straight line: 180°', 4.2, '#1c7ed6');
             } else if (X.started()) {
               var marks = r.kind === 'two' ? [q(r.L), shown ? q(r.T) : '?', q(r.R)] : r.kind === 'right' ? ['□', shown ? q(r.T) : '?', q(r.R)] : [shown ? q(r.L) : '?', q(r.T), shown ? q(r.R) : '?'];
@@ -86,7 +86,7 @@
               if (r.size !== 1) out += K.txt(28, 45, r.size > 1 ? 'a giant triangle' : 'a tiny triangle', 3.2, '#868e96');
               var fan = tools || X.teach >= 1 || shown, cx = 77, cy = 34, Rf = 17;
               if (fan) {
-                out += '<line x1="' + (cx - Rf - 2) + '" y1="' + cy + '" x2="' + (cx + Rf + 2) + '" y2="' + cy + '" stroke="' + INK + '" stroke-width="1"/>' + K.txt(cx, cy + 5, 'straight line: 180°', 3.2, '#1c7ed6');
+                out += '<line x1="' + (cx - Rf - 2) + '" y1="' + cy + '" x2="' + (cx + Rf + 2) + '" y2="' + cy + '" stroke="' + K.LINE + '" stroke-width="1"/>' + K.txt(cx, cy + 5, 'straight line: 180°', 3.2, '#1c7ed6');
                 var a = 0, put = function (deg, tone, tag) { out += wedge(cx, cy, Rf, a, Math.min(a + deg, 180), tone, tag); a += deg; };
                 if (r.kind === 'iso') { if (!tools || torn >= 1 || shown) put(r.T, TONE[2], q(r.T)); if (d.n) { put(d.n, TONE[0], q(d.n)); put(d.n, TONE[1], q(d.n)); } }
                 else { if (!tools || torn >= 1 || shown) put(r.L, TONE[0], r.kind === 'right' ? '90°' : q(r.L)); if (!tools || torn >= 2 || shown) put(r.R, TONE[1], q(r.R)); if (d.n) put(d.n, TONE[2], q(d.n)); }
@@ -96,7 +96,7 @@
               else if (tools && !shown) out += K.txt(50, 58.6, r.kind === 'iso' ? 'The opening is for TWO matching corners.' : 'How big is the opening that is left?', 3.6, '#1c7ed6');
             }
             view.set({ html: out ? '<svg viewBox="0 0 100 62" style="width:100%;height:100%">' + out + '</svg>' : '', w: 100, h: 62 });
-            read.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:grid;place-items:center;background:#1f2d3a;border-radius:99px;font:700 4.3cqw/1 Fredoka,sans-serif;color:#ffd45c">' + (r.kind === 'iso' ? 'each one: ' : 'the corner: ') + (d.n ? d.n + '°' : '?') + '</div>', w: 56, h: 9.5 });
+            read.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:grid;place-items:center;background:#245a3e;box-shadow:0 0 0 .6cqw #c98a52,0 1.3cqw 1.6cqw rgba(84,40,10,.26);border-radius:99px;font:700 4.3cqw/1 Fredoka,sans-serif;color:#ffd45c">' + (r.kind === 'iso' ? 'each one: ' : 'the corner: ') + (d.n ? d.n + '°' : '?') + '</div>', w: 56, h: 9.5 });
             W.show();
           },
           point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null; if (tools && torn < need) return [88, 101]; return D.point(r.ans); },

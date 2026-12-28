@@ -33,7 +33,7 @@
         return { m: m, b: b, feeds: f, rule: false, q: o.q, ans: ans, trap: o.trap };
       },
       data: function () { return { n: 0, m: 1, b: 0 }; }, height: 128,
-      say: function (G) { return G.r.rule ? 'Feed the machine numbers and watch what comes out. Then build its rule.' : 'Feed the machine numbers and watch what comes out. Then say what comes out for the new number.'; },
+      say: function (G) { return G.r.rule ? 'Tap a number to feed the machine. Watch what comes out. Then build its rule.' : 'Tap a number to feed the machine. Watch what comes out. Then work out the new one.'; },
       ask: function (G) { return G.r.rule ? 'My rule: times what, then plus what?' : 'What comes out for ' + G.r.q + '?'; }, action: G_action,
       win: function (G) { var r = G.r; return 'Yes! The rule is × ' + r.m + (r.b ? ' + ' + r.b : '') + (r.rule ? '.' : ', so ' + r.q + ' gives ' + r.ans + '.'); },
       why: function () { return 'Feed it numbers that are next to each other, like 1, 2, 3. How much does the output grow each time?'; },
@@ -57,20 +57,20 @@
           X.key('lessM', 'times ▼', 12, 22, false, 'Times one fewer', turn('m', -1, 1, 9), 3.8, 108); X.key('moreM', 'times ▲', 36, 22, true, 'Times one more', turn('m', 1, 1, 9), 3.8, 108); X.key('lessB', 'plus ▼', 64, 22, false, 'Plus one fewer', turn('b', -1, 0, 9), 3.8, 108); X.key('moreB', 'plus ▲', 88, 22, true, 'Plus one more', turn('b', 1, 0, 9), 3.8, 108);
         } else {
           var ring = function (dv) { return function () { if (d.n + dv > 99) { sound('no'); return; } hist.push(d.n); d.n += dv; d.moved = true; test = null; sound('pop'); read.pop(); }; };
-          X.key('undo', '↩', 12, 16, false, 'Take the last one back', function () { if (!hist.length) { sound('no'); return; } d.n = hist.pop(); d.moved = d.n > 0; test = null; sound('tick'); }, 5, 108); X.key('ten', '+10', 44, 34, true, 'Ten more', ring(10), 5, 108); X.key('one', '+1', 81, 30, true, 'One more', ring(1), 5, 108); K.padNote(X, 108, 10, 1);
+          X.key('undo', '↩', 12, 16, false, 'Take the last one back', function () { if (!hist.length) { sound('no'); return; } d.n = hist.pop(); d.moved = d.n > 0; test = null; sound('tick'); }, 5, 108); X.key('ten', '+10', 44, 34, true, 'Ten more', ring(10), 5, 108); X.key('one', '+1', 81, 30, true, 'One more', ring(1), 5, 108); K.padNote(X, 108, 10, 1); K.tape(X, 93, { w: 48, set: function () { hist.push(d.n); test = null; } });
         }
         X.play({ emoji: '🏭', size: 17, x: 50, y: 60, label: 'The machine handle', onTap: function () { st.burst(50, 48, ['💨']); } });
         return {
           picked: function () { pet.set({ emoji: X.pick() }); },
           draw: function () {
             var out = '', shown = rows.slice().sort(function (a, b) { return a - b; });
-            out += '<rect x="6" y="6" width="38" height="30" rx="4" fill="#7f8ea3" stroke="' + INK + '" stroke-width=".6"/><rect x="11" y="11" width="28" height="13" rx="2" fill="#1f2d3a"/>' + K.txt(25, 20.4, r.rule ? '× ' + d.m + ' + ' + d.b : (X.won() ? '× ' + r.m + (r.b ? ' + ' + r.b : '') : '? ? ?'), 5, '#ffd45c') + '<rect x="0" y="27" width="8" height="5" rx="1.4" fill="#566579"/><rect x="42" y="27" width="8" height="5" rx="1.4" fill="#566579"/>' + K.txt(4, 25.6, 'in', 2.8, INK) + K.txt(46, 25.6, 'out', 2.8, INK);
-            out += '<rect x="56" y="2" width="40" height="40" rx="3" fill="#fffdf7" stroke="' + INK + '" stroke-width=".5"/>' + K.txt(66, 8.4, 'in', 3.4) + K.txt(86, 8.4, 'out', 3.4) + '<line x1="58" y1="10.4" x2="94" y2="10.4" stroke="' + INK + '" stroke-width=".4"/><line x1="76" y1="4" x2="76" y2="40" stroke="' + INK + '" stroke-width=".3"/>';
+            out += '<rect x="6" y="6" width="38" height="30" rx="4" fill="#7f8ea3" stroke="' + K.LINE + '" stroke-width=".6"/><rect x="11" y="11" width="28" height="13" rx="2" fill="#1f2d3a"/>' + K.txt(25, 20.4, r.rule ? '× ' + d.m + ' + ' + d.b : (X.won() ? '× ' + r.m + (r.b ? ' + ' + r.b : '') : '? ? ?'), 5, '#ffd45c') + '<rect x="0" y="27" width="8" height="5" rx="1.4" fill="#566579"/><rect x="42" y="27" width="8" height="5" rx="1.4" fill="#566579"/>' + K.txt(4, 25.6, 'in', 2.8, INK) + K.txt(46, 25.6, 'out', 2.8, INK);
+            out += '<rect x="56" y="2" width="40" height="40" rx="3" fill="#fffdf7" stroke="' + K.LINE + '" stroke-width=".5"/>' + K.txt(66, 8.4, 'in', 3.4) + K.txt(86, 8.4, 'out', 3.4) + '<line x1="58" y1="10.4" x2="94" y2="10.4" stroke="' + K.LINE + '" stroke-width=".4"/><line x1="76" y1="4" x2="76" y2="40" stroke="' + K.LINE + '" stroke-width=".3"/>';
             shown.forEach(function (v, i) { out += K.txt(66, 16.4 + i * 5.6, v, 4.2) + K.txt(86, 16.4 + i * 5.6, f(v), 4.2, '#b3541e'); });
             if (test) out += '<rect x="57" y="' + (12 + shown.length * 5.6) + '" width="38" height="6" rx="1.4" fill="#ffe1d6"/>' + K.txt(66, 16.4 + shown.length * 5.6, test[0], 4.2) + K.txt(86, 16.4 + shown.length * 5.6, test[1], 4.2, '#b3541e');
             if (!shown.length && !test) out += K.txt(76, 36, 'feed me!', 3.6, '#8a8f99');
             box.set({ html: X.started() ? '<svg viewBox="0 0 100 44" style="width:100%;height:100%">' + out + '</svg>' : '', w: 100, h: 44 });
-            read.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:grid;place-items:center;background:#1f2d3a;border-radius:99px;font:700 ' + (r.rule ? 4.2 : 4.6) + 'cqw/1 Fredoka,sans-serif;color:#ffd45c">' + (r.rule ? 'in × ' + d.m + ' + ' + d.b + ' = out' : r.q + ' → ' + (d.n || '?')) + '</div>', w: 44, h: 10.5 });
+            read.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:grid;place-items:center;background:#245a3e;box-shadow:0 0 0 .6cqw #c98a52,0 1.3cqw 1.6cqw rgba(84,40,10,.26);border-radius:99px;font:700 ' + (r.rule ? 4.2 : 4.6) + 'cqw/1 Fredoka,sans-serif;color:#ffd45c">' + (r.rule ? 'in × ' + d.m + ' + ' + d.b + ' = out' : r.q + ' → ' + (d.n || '?')) + '</div>', w: 44, h: 10.5 });
           },
           point: function () {
             if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null;

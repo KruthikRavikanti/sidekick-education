@@ -55,7 +55,7 @@
         return { expr: e, n: n, order: order, value: cur[0].v, trap: t };
       },
       data: function () { return { order: '', val: null }; },
-      say: function () { return 'Tap the laser gates in the right order to open the vault.'; },
+      say: function () { return 'Each sign is a laser gate. Tap the one you work out first. Then the next.'; },
       ask: function () { return 'Which gate opens first?'; }, action: 'Open the vault!',
       win: function (G) { return 'Yes! The code was ' + G.r.value + '.'; },
       why: function (G) { return G.r.expr.indexOf('(') >= 0 ? 'Do what is inside the brackets first.' : 'Times and divide go before plus and minus.'; },
@@ -78,7 +78,7 @@
             Object.keys(gates).forEach(function (id) { if (tapped.indexOf(+id) >= 0) gates[id].hide(); });
             cur.forEach(function (k, i) {
               var cx = x + w[i] / 2;
-              if (k.t === 'n') out += '<rect x="' + (x + 0.5) + '" y="7" width="' + (w[i] - 1) + '" height="16" rx="2.4" fill="#fffdf7" stroke="' + INK + '" stroke-width=".5"/>' + K.txt(cx, 19, Math.round(k.v * 10) / 10, 8);
+              if (k.t === 'n') out += '<rect x="' + (x + 0.5) + '" y="7" width="' + (w[i] - 1) + '" height="16" rx="2.4" fill="#fffdf7" stroke="' + K.LINE + '" stroke-width=".5"/>' + K.txt(cx, 19, Math.round(k.v * 10) / 10, 8);
               else if (k.t === 'o') { gates[k.id].moveTo(cx, 58, { jump: true }); gates[k.id].set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:grid;place-items:center;background:' + (glow === k.id ? '#ffd45c' : '#ff6b6b') + ';border:.6cqw solid #fff;border-radius:2cqw;box-shadow:0 0 2.4cqw ' + (glow === k.id ? '#ffd45c' : '#ff6b6b') + ';font:700 8cqw/1 Fredoka,sans-serif;color:#1f2d3a;cursor:pointer">' + k.s + '</div>', w: 11, h: 15 }); }
               else out += K.txt(cx, 20.4, k.t, 11, '#ffd45c');
               x += w[i];

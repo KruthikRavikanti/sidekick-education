@@ -24,9 +24,9 @@
      Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false), rounds (3 to 6), helpers (six emoji). */
   var HUE = { red: '#f25c54', blue: '#6ec6ff', green: '#7ccf6b', yellow: '#ffd45c' }, SHAPES = { star: 1, ring: 1, bolt: 1, cube: 1 };
   function art(shape, fill, box) {
-    var st = 'stroke="' + INK + '" stroke-width="5" stroke-linejoin="round"', b;
+    var st = 'stroke="' + K.LINE + '" stroke-width="5" stroke-linejoin="round"', b;
     if (shape === 'star') b = '<polygon points="50,6 62,38 96,38 68,58 79,92 50,71 21,92 32,58 4,38 38,38" fill="' + fill + '" ' + st + '/>';
-    else if (shape === 'ring') b = '<circle cx="50" cy="50" r="34" fill="none" stroke="' + INK + '" stroke-width="26"/><circle cx="50" cy="50" r="34" fill="none" stroke="' + fill + '" stroke-width="16"/>';
+    else if (shape === 'ring') b = '<circle cx="50" cy="50" r="34" fill="none" stroke="' + K.LINE + '" stroke-width="26"/><circle cx="50" cy="50" r="34" fill="none" stroke="' + fill + '" stroke-width="16"/>';
     else if (shape === 'bolt') b = '<polygon points="58,4 18,56 44,56 36,96 82,40 54,40" fill="' + fill + '" ' + st + '/>';
     else b = '<rect x="14" y="14" width="72" height="72" rx="10" fill="' + fill + '" ' + st + '/>';
     return '<svg viewBox="0 0 100 100" style="width:' + box + ';height:' + box + '">' + b + '</svg>';
@@ -72,8 +72,8 @@
             queue.set({ html: '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;gap:1.2cqw">' + left.slice(1).map(function (it) { return piece(it, (it.big ? 8.6 : 6) + 'cqw'); }).join('') + '</div>', w: 92, h: 11 });
             claw.set({ html: now ? '<div style="width:100%;height:100%;box-sizing:border-box;display:grid;place-items:center;background:rgba(255,255,255,.14);border:.5cqw dashed #cfd6ff;border-radius:50%">' + piece(now, now.big ? '82%' : '58%') + '</div>' : '', w: 17, h: 17 });
             bins.forEach(function (sp, j) {
-              var mine = r.items.filter(function (it, i) { return put[i] === j + 1; }), label = r.by === 'shape' ? art(r.bins[j], '#cfd6ff', '6.4cqw') : '<span style="display:inline-block;width:5.4cqw;height:5.4cqw;border-radius:50%;background:' + HUE[r.bins[j]] + ';border:.5cqw solid ' + INK + '"></span>';
-              sp.set({ html: '<div style="position:relative;width:100%;height:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;background:' + (d.flag === j + 1 ? '#ffe9a6' : '#f3f5ff') + ';border:' + (d.flag === j + 1 ? '1cqw solid #e0a800' : '.6cqw solid ' + INK) + ';border-radius:2.4cqw 2.4cqw 4cqw 4cqw;cursor:pointer"><div style="margin-top:.8cqw;line-height:0">' + label + '</div><div style="flex:1;display:flex;flex-wrap:wrap-reverse;align-content:flex-start;justify-content:center;gap:.4cqw;padding:.6cqw">' + mine.map(function (it) { return piece(it, (it.big ? 10.4 : 6.2) + 'cqw'); }).join('') + '</div>' + (nums && mine.length ? '<span style="position:absolute;right:-1.4cqw;top:-1.6cqw;background:#1f2d3a;color:#ffd45c;border-radius:99px;padding:.5cqw 1.6cqw;font:700 3.8cqw/1 Fredoka,sans-serif">' + mine.length + '</span>' : '') + '</div>', w: BW, h: 36 });
+              var mine = r.items.filter(function (it, i) { return put[i] === j + 1; }), label = r.by === 'shape' ? art(r.bins[j], '#cfd6ff', '6.4cqw') : '<span style="display:inline-block;width:5.4cqw;height:5.4cqw;border-radius:50%;background:' + HUE[r.bins[j]] + ';border:.4cqw solid ' + K.EDGE + '"></span>';
+              sp.set({ html: '<div style="position:relative;width:100%;height:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;background:' + (d.flag === j + 1 ? '#ffe9a6' : '#f3f5ff') + ';border:' + (d.flag === j + 1 ? '1cqw solid #e0a800' : '.6cqw solid ' + INK) + ';border-radius:2.4cqw 2.4cqw 4cqw 4cqw;cursor:pointer"><div style="margin-top:.8cqw;line-height:0">' + label + '</div><div style="flex:1;display:flex;flex-wrap:wrap-reverse;align-content:flex-start;justify-content:center;gap:.4cqw;padding:.6cqw">' + mine.map(function (it) { return piece(it, (it.big ? 10.4 : 6.2) + 'cqw'); }).join('') + '</div>' + (nums && mine.length ? '<span style="position:absolute;right:-1.4cqw;top:-1.6cqw;background:#245a3e;box-shadow:0 0 0 .6cqw #c98a52,0 1.3cqw 1.6cqw rgba(84,40,10,.26);color:#ffd45c;border-radius:99px;padding:.5cqw 1.6cqw;font:700 3.8cqw/1 Fredoka,sans-serif">' + mine.length + '</span>' : '') + '</div>', w: BW, h: 36 });
             });
             d.put = put.join('');
           },

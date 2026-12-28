@@ -44,10 +44,28 @@ _SHELL_NAME = re.compile(r"""\bshell\s*:\s*['"]([a-z][a-z0-9_]{0,30})['"]""")
 def shell_assets(code):
     """The game shells a game names (Sidekick.shell), with their shared core. Empty for every other game."""
     shells = KIT_DIR / 'shells'
-    names = sorted({name for name in _SHELL_NAME.findall(code or '') if name != 'core' and (shells / f'{name}.js').is_file()})
+    names = sorted({name for name in _SHELL_NAME.findall(code or '') if name not in ('core', 'look') and (shells / f'{name}.js').is_file()})
     if not names or 'Sidekick.shell' not in code:
         return ''
-    return '\n'.join((shells / f'{name}.js').read_text(encoding='utf-8') for name in ['core', *names])
+    source = {name: (shells / f'{name}.js').read_text(encoding='utf-8') for name in ['core', 'look', *names]}
+    return '\n'.join([_shell_art(source, names, code), *source.values()])
+
+
+_EMOJI = re.compile('[\U0001F000-\U0001FAFF\u2300-\u23FF\u2600-\u27BF\u2B00-\u2BFF](?:\uFE0F?\u200D[\U0001F000-\U0001FAFF\u2600-\u27BF])*')
+
+
+@lru_cache(maxsize=1)
+def _art():
+    path = KIT_DIR / 'shells' / 'art.json'
+    return json.loads(path.read_text(encoding='utf-8')) if path.is_file() else {}
+
+
+def _shell_art(source, names, code):
+    """The drawn pictures (art.json) for the emoji this game can show, and no others, so a game stays small."""
+    worlds = '\n'.join(line for line in source['look'].splitlines() for name in names if line.startswith(f'    {name}: '))
+    seen = set(_EMOJI.findall('\n'.join([source['core'], worlds, code, *(source[name] for name in names)])))
+    art = {key: _art()[key] for key in sorted({emoji.replace('\uFE0F', '') for emoji in seen}) if key in _art()}
+    return 'window.__SK_SHELL_ART = ' + json.dumps(art, ensure_ascii=False) + ';'
 
 
 def content_security_policy(nonce, *, header=True):

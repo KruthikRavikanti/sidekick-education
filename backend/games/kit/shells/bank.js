@@ -88,7 +88,6 @@
         setup: function (stage, sk) {
           var w = r.wallet.slice(), p = split(0, cols), leftD = askLeft ? split(0, cols) : null, won = false, wave = 0, showTotal = teach >= 1, missed = false, askText = askFor(), k;
           stage.block({ x: 0, y: 0, w: 100, h: H, color: 'linear-gradient(#e8f6f3 0%, #e8f6f3 ' + (7524 / H).toFixed(1) + '%, #d9b98a ' + (7524 / H).toFixed(1) + '%)', round: 0, z: 1 });
-          stage.block({ x: 0, y: 0, w: 100, h: 2.6, color: 'repeating-linear-gradient(90deg,#22a98b 0 5cqw,#fff 5cqw 10cqw)', round: 0, z: 2 });
           // the shelf: one toy for every round. The one being bought stands out; a toy that is paid for is gone.
           stage.block({ x: 3, y: 15.6, w: 64, h: 1.6, color: '#b98a54', round: 0.8, z: 2 });
           var shelf = [], toyX = function (i) { return 9.5 + i * (total > 5 ? 10 : 11.6); };
@@ -98,7 +97,7 @@
               tap: here ? function (s) { if (won) return; shift = (shift + 1) % TOYS.length; shelf.forEach(function (t, q) { if (q >= index) t.set({ emoji: toyOf(q)[0] }); }); s.pop(); askText = askFor(); wave += 1; draw(); sound('pop'); } : undefined }));
             if (!here) shelf[i].el.style.pointerEvents = 'none'; if (i > index) shelf[i].el.style.opacity = '.55';
           })(k);
-          var price = stage.sprite({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#ff8a5c;border:.6cqw solid ' + INK + ';border-radius:2.4cqw 2.4cqw 2.4cqw .6cqw;box-shadow:0 .8cqw 0 ' + INK + ';transform:rotate(-3deg);font:700 5.6cqw/1 Fredoka,sans-serif;color:#fff"><span style="font:600 2.4cqw/1.3 Fredoka,sans-serif">PRICE</span>' + fmt(r.price) + '</div>', w: 25, h: 11.4, x: 83, y: 10.4, z: 5, label: 'The price: ' + fmt(r.price) });
+          var price = stage.sprite({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#ff8a5c;border:.4cqw solid ' + K.EDGE + ';border-radius:2.4cqw 2.4cqw 2.4cqw .6cqw;box-shadow:0 .8cqw 0 ' + K.EDGE + ';transform:rotate(-3deg);font:700 5.6cqw/1 Fredoka,sans-serif;color:#fff"><span style="font:600 2.4cqw/1.3 Fredoka,sans-serif">PRICE</span>' + fmt(r.price) + '</div>', w: 25, h: 11.4, x: 83, y: 10.4, z: 5, label: 'The price: ' + fmt(r.price) });
           price.el.style.pointerEvents = 'none';
           stage.block({ x: 3, y: 19, w: 94, h: 16.4, color: 'rgba(255,255,255,.96)', border: 'border', round: 3.6, z: 4 });
           var pig = stage.sprite({ id: 'pig', emoji: BANKS[pet], size: 9.6, x: 11, y: 27.2, z: 6, float: true, label: 'Your piggy bank. Tap for another animal.', tap: function (sp) { if (won) return; pet = (pet + 1) % BANKS.length; sp.set({ emoji: BANKS[pet] }).pop(); sound('pop'); } });
@@ -191,8 +190,8 @@
             paid.forEach(function (sp, i) { sp.set({ html: pileHtml(i, p[i], false), w: PW, h: CH }); });
             keys.forEach(function (q) { var live = !won && (q.way === 'break' ? w[q.q] >= 1 && w[q.q + 1] + 10 <= CAP : w[q.q + 1] >= 10); q.sp.set({ html: tile(q.text, live && q.way === 'break', q.w < 18 ? 2.8 : 3.1), w: q.w, h: 10.8 }); });
             var note = won ? 'Paid!' : teach === 2 || missed ? (left > 0 ? 'Still ' + fmt(left) + ' to pay' : left < 0 ? fmt(-left) + ' too much' : 'That is the exact price!') : 'Exact price only';
-            till.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:2cqw;padding:0 3cqw;background:#23323d;border:.6cqw solid ' + INK + ';border-radius:2.6cqw;font:600 3.3cqw/1.1 Fredoka,sans-serif;color:#d6f5e6"><span>On the counter <b style="font-size:4.6cqw;color:#ffd45c">' + (showTotal || won ? fmt(on) : '?') + '</b></span><span style="color:' + (left === 0 && (showTotal || won) ? '#8ef0b2' : '#ffd9cc') + '">' + note + '</span></div>', w: 94, h: 10 });
-            dials.forEach(function (sp, k) { var pre = dollars && k === 0 ? '$' : dollars && k === 1 ? '.' : '', post = !dollars && k === cols - 1 ? '¢' : ''; sp.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:grid;place-items:center;border:.6cqw solid ' + INK + ';border-radius:2cqw;background:#fffdf7;font:700 5.2cqw/1 Fredoka,sans-serif;color:' + INK + ';white-space:nowrap">' + pre + leftD[k] + post + '</div>', w: 10, h: 10.6 }); });
+            till.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:2cqw;padding:0 3cqw;background:#23323d;border:.4cqw solid ' + K.EDGE + ';border-radius:2.6cqw;font:600 3.3cqw/1.1 Fredoka,sans-serif;color:#d6f5e6"><span>On the counter <b style="font-size:4.6cqw;color:#ffd45c">' + (showTotal || won ? fmt(on) : '?') + '</b></span><span style="color:' + (left === 0 && (showTotal || won) ? '#8ef0b2' : '#ffd9cc') + '">' + note + '</span></div>', w: 94, h: 10 });
+            dials.forEach(function (sp, k) { var pre = dollars && k === 0 ? '$' : dollars && k === 1 ? '.' : '', post = !dollars && k === cols - 1 ? '¢' : ''; sp.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:grid;place-items:center;border:.4cqw solid ' + K.EDGE + ';border-radius:2cqw;background:#fffdf7;font:700 5.2cqw/1 Fredoka,sans-serif;color:' + INK + ';white-space:nowrap">' + pre + leftD[k] + post + '</div>', w: 10, h: 10.6 }); });
             till.data.w = w.slice(); till.data.p = p.slice(); till.data.pick = leftVal();
             // the step line, and the hand on the one thing to tap
             if (wave !== told && !won) ask.set(nowText());
@@ -225,7 +224,7 @@
             won = true; wave += 1; if (tally[index] === undefined) tally[index] = sk.round.attempts <= 1; sound('ding'); showTotal = true; draw(); feel('🎉');
             // the wow moment: the coins slide into the register and the toy hops off the shelf to its new owner
             paid.forEach(function (sp, i) { if (p[i] > 0) { var c = stage.sprite({ html: '<div style="display:grid;place-items:center;width:100%;height:100%">' + coin(den[i], 5) + '</div>', w: 9, h: 6, x: CX[i], y: CY, z: 30 }); c.moveTo(83, 10.4); sk.after(450, function () { c.remove(); price.pop(); }); } });
-            sk.after(520, function () { shelf[index].moveTo(24, 27.2); if (typeof shelf[index].spin === 'function') shelf[index].spin(); pig.pop(); sound('yes'); stage.burst(20, 27, ['💛', '✨']); K.cheer(stage, sk, K.streak(tally, index), 62, 12); });
+            sk.after(520, function () { shelf[index].moveTo(21.5, 18.4); if (typeof shelf[index].spin === 'function') shelf[index].spin(); pig.pop(); sound('yes'); stage.burst(20, 19, ['💛', '✨']); K.cheer(stage, sk, K.streak(tally, index), 62, 12); });
             ask.set(index === total - 1 ? 'That was the last toy!' : 'Sold! You still have ' + fmt(r.have - r.price) + ' in the piggy bank.');
             if (index === total - 1) sk.after(1900, function () {
               var first = tally.filter(function (v) { return v === true; }).length;

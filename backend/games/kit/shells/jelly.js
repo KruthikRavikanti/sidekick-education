@@ -54,26 +54,26 @@
         var view = st.sprite({ html: '', w: 100, h: 62, x: 50, y: 56, z: 3, label: 'The mold' }); view.el.style.pointerEvents = 'none';
         var W = K.watch(X, CAPS);
         var read = X.g(st.sprite({ html: '', w: 56, h: 9.5, x: tools ? 40 : 50, y: 94, z: 6, label: 'Your number' })); read.el.style.pointerEvents = 'none';
-        var D = K.dial(X, { cap: 199 });
+        var D = K.dial(X, { tapeX: tools ? 40 : 50, cap: 199 });
         if (tools) X.key('pour', 'pour 🫗', 84, 28, true, 'Pour one more layer', function () { if (poured >= r.tall) { sound('no'); return; } poured += 1; sound(poured === r.tall ? 'ding' : 'pop'); }, 4, 94, 10);
         // the base seen from above, inside the box [x, y, w, h]
         var top = function (kind, a, R, B, box, label) {
           var s = '', i, j, u, x0, y0;
           if (kind === 'rect' || kind === 'tri') { u = Math.min(11, box[2] / a[0], box[3] / a[1]); x0 = box[0] + (box[2] - a[0] * u) / 2; y0 = box[1] + (box[3] - a[1] * u) / 2;
-            if (kind === 'rect') { for (i = 0; i < a[0]; i++) for (j = 0; j < a[1]; j++) s += '<rect x="' + (x0 + i * u) + '" y="' + (y0 + j * u) + '" width="' + u + '" height="' + u + '" fill="' + col() + '" stroke="' + INK + '" stroke-width=".35"/>'; }
-            else { for (i = 0; i <= a[0]; i++) s += '<line x1="' + (x0 + i * u) + '" y1="' + y0 + '" x2="' + (x0 + i * u) + '" y2="' + (y0 + a[1] * u) + '" stroke="rgba(31,45,58,.18)" stroke-width=".25"/>'; for (j = 0; j <= a[1]; j++) s += '<line x1="' + x0 + '" y1="' + (y0 + j * u) + '" x2="' + (x0 + a[0] * u) + '" y2="' + (y0 + j * u) + '" stroke="rgba(31,45,58,.18)" stroke-width=".25"/>'; s += '<path d="M' + x0 + ' ' + (y0 + a[1] * u) + ' h' + a[0] * u + ' L' + x0 + ' ' + y0 + ' z" fill="' + col() + '" stroke="' + INK + '" stroke-width=".5"/>'; }
+            if (kind === 'rect') { for (i = 0; i < a[0]; i++) for (j = 0; j < a[1]; j++) s += '<rect x="' + (x0 + i * u) + '" y="' + (y0 + j * u) + '" width="' + u + '" height="' + u + '" fill="' + col() + '" stroke="' + K.LINE + '" stroke-width=".35"/>'; }
+            else { for (i = 0; i <= a[0]; i++) s += '<line x1="' + (x0 + i * u) + '" y1="' + y0 + '" x2="' + (x0 + i * u) + '" y2="' + (y0 + a[1] * u) + '" stroke="rgba(31,45,58,.18)" stroke-width=".25"/>'; for (j = 0; j <= a[1]; j++) s += '<line x1="' + x0 + '" y1="' + (y0 + j * u) + '" x2="' + (x0 + a[0] * u) + '" y2="' + (y0 + j * u) + '" stroke="rgba(31,45,58,.18)" stroke-width=".25"/>'; s += '<path d="M' + x0 + ' ' + (y0 + a[1] * u) + ' h' + a[0] * u + ' L' + x0 + ' ' + y0 + ' z" fill="' + col() + '" stroke="' + K.LINE + '" stroke-width=".5"/>'; }
             if (label) s += K.txt(x0 + a[0] * u / 2, y0 + a[1] * u + 4.2, a[0], 3.8, '#d6336c') + K.txt(x0 - 1.4, y0 + a[1] * u / 2 + 1.2, a[1], 3.8, '#d6336c', 'end'); }
-          else if (kind === 'cyl') { u = Math.min(box[2], box[3]) / 2 - 1; x0 = box[0] + box[2] / 2; y0 = box[1] + box[3] / 2; s += '<circle cx="' + x0 + '" cy="' + y0 + '" r="' + u + '" fill="' + col() + '" stroke="' + INK + '" stroke-width=".5"/>' + (r.across ? '<line x1="' + (x0 - u) + '" y1="' + y0 + '" x2="' + (x0 + u) + '" y2="' + y0 + '" stroke="#d6336c" stroke-width=".8"/>' + K.txt(x0, y0 - 1.6, 2 * R + ' across', 3.8, '#d6336c') : '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + (x0 + u) + '" y2="' + y0 + '" stroke="#d6336c" stroke-width=".8"/>' + K.txt(x0 + u / 2, y0 - 1.6, 'r = ' + R, 3.8, '#d6336c')); }
-          else { var cols = B <= 6 ? 3 : B <= 12 ? 4 : 5, rows = Math.ceil(B / cols); u = Math.min(7, box[2] / cols, box[3] / rows); x0 = box[0] + (box[2] - cols * u) / 2; y0 = box[1] + (box[3] - rows * u) / 2; for (i = 0; i < B; i++) { var cc = i % cols, rr = Math.floor(i / cols); s += '<rect x="' + (x0 + (rr % 2 ? cols - 1 - cc : cc) * u) + '" y="' + (y0 + rr * u) + '" width="' + u + '" height="' + u + '" fill="' + col() + '" stroke="' + INK + '" stroke-width=".35"/>'; } }
+          else if (kind === 'cyl') { u = Math.min(box[2], box[3]) / 2 - 1; x0 = box[0] + box[2] / 2; y0 = box[1] + box[3] / 2; s += '<circle cx="' + x0 + '" cy="' + y0 + '" r="' + u + '" fill="' + col() + '" stroke="' + K.LINE + '" stroke-width=".5"/>' + (r.across ? '<line x1="' + (x0 - u) + '" y1="' + y0 + '" x2="' + (x0 + u) + '" y2="' + y0 + '" stroke="#d6336c" stroke-width=".8"/>' + K.txt(x0, y0 - 1.6, 2 * R + ' across', 3.8, '#d6336c') : '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + (x0 + u) + '" y2="' + y0 + '" stroke="#d6336c" stroke-width=".8"/>' + K.txt(x0 + u / 2, y0 - 1.6, 'r = ' + R, 3.8, '#d6336c')); }
+          else { var cols = B <= 6 ? 3 : B <= 12 ? 4 : 5, rows = Math.ceil(B / cols); u = Math.min(7, box[2] / cols, box[3] / rows); x0 = box[0] + (box[2] - cols * u) / 2; y0 = box[1] + (box[3] - rows * u) / 2; for (i = 0; i < B; i++) { var cc = i % cols, rr = Math.floor(i / cols); s += '<rect x="' + (x0 + (rr % 2 ? cols - 1 - cc : cc) * u) + '" y="' + (y0 + rr * u) + '" width="' + u + '" height="' + u + '" fill="' + col() + '" stroke="' + K.LINE + '" stroke-width=".35"/>'; } }
           return s;
         };
         // the mold from the side: `tall` layers, filled up to `fill` layers (it may be a fraction, or more than the mold holds)
         var side = function (x, y, w, tall, fill, tags) {
           var u = Math.min(7.5, 40 / tall), yb = y + 44, s = '', i, f = Math.min(fill, tall);
-          if (fill > tall) s += '<path d="M' + (x - 3) + ' ' + (yb - tall * u) + ' q' + (w / 2 + 3) + ' ' + (-5) + ' ' + (w + 6) + ' 0 v5 q-2 3 -4 0 v-3 h' + (-(w - 2)) + ' v6 q-2 3 -4 0 z" fill="' + col() + '" stroke="' + INK + '" stroke-width=".4"/>';
+          if (fill > tall) s += '<path d="M' + (x - 3) + ' ' + (yb - tall * u) + ' q' + (w / 2 + 3) + ' ' + (-5) + ' ' + (w + 6) + ' 0 v5 q-2 3 -4 0 v-3 h' + (-(w - 2)) + ' v6 q-2 3 -4 0 z" fill="' + col() + '" stroke="' + K.LINE + '" stroke-width=".4"/>';
           if (f > 0) s += '<rect x="' + x + '" y="' + (yb - f * u) + '" width="' + w + '" height="' + f * u + '" fill="' + col() + '"/>';
           for (i = 1; i < tall; i++) s += '<line x1="' + x + '" y1="' + (yb - i * u) + '" x2="' + (x + w) + '" y2="' + (yb - i * u) + '" stroke="rgba(31,45,58,.3)" stroke-width=".3" stroke-dasharray="1.2 1"/>';
-          s += '<path d="M' + x + ' ' + (yb - tall * u - 1) + ' V' + yb + ' H' + (x + w) + ' V' + (yb - tall * u - 1) + '" fill="none" stroke="' + INK + '" stroke-width=".8"/>';
+          s += '<path d="M' + x + ' ' + (yb - tall * u - 1) + ' V' + yb + ' H' + (x + w) + ' V' + (yb - tall * u - 1) + '" fill="none" stroke="' + K.LINE + '" stroke-width=".8"/>';
           if (tags) for (i = 0; i < Math.floor(f + 0.001); i++) s += K.txt(x + w / 2, yb - (i + 0.5) * u + 1.3, tags, Math.min(3.8, u * 0.62));
           return s + K.txt(x + w + 2, yb - tall * u / 2 + 1.2, tall + ' tall', 3.8, '#1c7ed6', 'start');
         };
@@ -94,7 +94,7 @@
               else if (shown) out += K.txt(50, 59.6, pre + r.B + ' × ' + r.tall + ' = ' + pre + r.ans, 4.2, '#1c7ed6');
             }
             view.set({ html: out ? '<svg viewBox="0 0 100 62" style="width:100%;height:100%">' + out + '</svg>' : '', w: 100, h: 62 });
-            read.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:grid;place-items:center;background:#1f2d3a;border-radius:99px;font:700 4.3cqw/1 Fredoka,sans-serif;color:#ffd45c">jelly = ' + pre + (d.n || '?') + (r.kind === 'cyl' ? '' : ' cubes') + '</div>', w: 56, h: 9.5 });
+            read.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:grid;place-items:center;background:#245a3e;box-shadow:0 0 0 .6cqw #c98a52,0 1.3cqw 1.6cqw rgba(84,40,10,.26);border-radius:99px;font:700 4.3cqw/1 Fredoka,sans-serif;color:#ffd45c">jelly = ' + pre + (d.n || '?') + (r.kind === 'cyl' ? '' : ' cubes') + '</div>', w: 56, h: 9.5 });
             W.show();
           },
           point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null; if (tools && poured < r.tall) return [88, 101]; return D.point(r.ans); },

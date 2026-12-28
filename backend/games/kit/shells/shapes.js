@@ -101,7 +101,7 @@
             if (pegs.length >= 3) out += '<polygon points="' + pts + '" fill="' + c + '" fill-opacity="' + (won ? 0.85 : 0.28) + '" stroke="' + c + '" stroke-width="1.6" stroke-linejoin="round"/>';
             else if (pegs.length === 2) out += '<polyline points="' + pts + '" fill="none" stroke="' + c + '" stroke-width="1.6" stroke-linecap="round"/>';
             if (L && L.ok && (teach >= 2 || help)) L.corners.forEach(function (ci) { var q = L.v[ci], m = L.v.length, a = L.v[(ci + m - 1) % m], b = L.v[(ci + 1) % m], u = function (t) { var d = Math.sqrt((t[0] - q[0]) * (t[0] - q[0]) + (t[1] - q[1]) * (t[1] - q[1])); return [(t[0] - q[0]) / d * 3.2, (t[1] - q[1]) / d * 3.2]; }, ua = u(a), ub = u(b), x = PX(q[0]), y = PY(q[1]) - 25.5;
-              out += '<path d="M' + (x + ua[0]) + ' ' + (y + ua[1]) + ' L' + (x + ua[0] + ub[0]) + ' ' + (y + ua[1] + ub[1]) + ' L' + (x + ub[0]) + ' ' + (y + ub[1]) + '" fill="none" stroke="' + INK + '" stroke-width=".6"/>'; });
+              out += '<path d="M' + (x + ua[0]) + ' ' + (y + ua[1]) + ' L' + (x + ua[0] + ub[0]) + ' ' + (y + ua[1] + ub[1]) + ' L' + (x + ub[0]) + ' ' + (y + ub[1]) + '" fill="none" stroke="' + K.LINE + '" stroke-width=".6"/>'; });
             if (won && L) { var cx = 0, cy = 0; L.v.forEach(function (p) { cx += PX(p[0]); cy += PY(p[1]) - 25.5; }); cx /= L.v.length; cy /= L.v.length;
               out += '<circle cx="' + (cx - 2.6) + '" cy="' + (cy - 1) + '" r="2" fill="#fff"/><circle cx="' + (cx + 2.6) + '" cy="' + (cy - 1) + '" r="2" fill="#fff"/><circle cx="' + (cx - 2.3) + '" cy="' + (cy - .8) + '" r=".9" fill="#1f2d3a"/><circle cx="' + (cx + 2.9) + '" cy="' + (cy - .8) + '" r=".9" fill="#1f2d3a"/><path d="M' + (cx - 2.2) + ' ' + (cy + 2.6) + ' q2.2 2 4.4 0" fill="none" stroke="#1f2d3a" stroke-width=".7" stroke-linecap="round"/>'; }
             for (i = 0; i < COLS * ROWS; i++) { var on = pegs.some(function (p) { return p[1] * COLS + p[0] === i; }); out += '<circle cx="' + PX(i % COLS) + '" cy="' + (PY(Math.floor(i / COLS)) - 25.5) + '" r="' + (on ? 2.3 : 1.5) + '" fill="' + (on ? c : '#6b4226') + '" stroke="' + (on ? INK : 'none') + '" stroke-width=".5"/>'; }
@@ -116,12 +116,12 @@
           for (k = 0; k < COLS * ROWS; k++) stage.sprite({ id: 'peg' + (k + 1), html: '<div style="width:100%;height:100%;cursor:pointer"></div>', w: 11, h: 11, x: PX(k % COLS), y: PY(Math.floor(k / COLS)), z: 6, label: 'A peg', tap: tapPeg([k % COLS, Math.floor(k / COLS)]) });
           var clear = stage.sprite({ id: 'clear', html: tile('✖ Clear', false, 4), w: 26, h: 12, x: 84, y: 104, z: 9, hidden: gate, label: 'Take the band off', tap: function () { if (won || !pegs.length) return; pegs = []; moved = false; wave += 1; ask.set(started() ? askText : LINES[step]); draw(); sound('tick'); } });
           // free play ends with a big button, once a band is on three pegs
-          var go = gate ? stage.sprite({ id: 'go', html: '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#ffd45c;border:.6cqw solid ' + INK + ';border-radius:99px;box-shadow:0 1cqw 0 ' + INK + ';font:700 4.6cqw/1 Fredoka,sans-serif;color:' + INK + ';cursor:pointer">Make a pet! 🐾</div>', w: 70, h: 13, x: 50, y: 104, z: 12, hidden: true, label: 'Start making pets', tap: function () {
+          var go = gate ? stage.sprite({ id: 'go', html: '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#ffd45c;border:.4cqw solid ' + K.EDGE + ';border-radius:99px;box-shadow:0 1cqw 0 ' + K.EDGE + ';font:700 4.6cqw/1 Fredoka,sans-serif;color:' + INK + ';cursor:pointer">Make a pet! 🐾</div>', w: 70, h: 13, x: 50, y: 104, z: 12, hidden: true, label: 'Start making pets', tap: function () {
             if (step !== 1 || pegs.length < 3) return; step = 2; pegs = []; moved = false; go.hide(); clear.show(); sound('ding'); feel('🤖'); ask.set(askText); draw();
           } }) : null;
           var dots = [];
           if (gate) BANDS.forEach(function (c, i) {
-            dots.push(stage.sprite({ id: 'pick' + (i + 1), html: '<div style="width:100%;height:100%;box-sizing:border-box;border-radius:50%;background:transparent;border:1.6cqw solid ' + c + ';box-shadow:0 .8cqw 0 ' + INK + ', inset 0 0 0 .5cqw ' + INK + ';outline:.5cqw solid ' + INK + ';cursor:pointer"></div>', w: 12, h: 12, x: 11.5 + i * 15.4, y: 104, z: 12, label: 'Pick this band', tap: function () {
+            dots.push(stage.sprite({ id: 'pick' + (i + 1), html: '<div style="width:100%;height:100%;box-sizing:border-box;border-radius:50%;background:transparent;border:1.6cqw solid ' + c + ';box-shadow:0 .8cqw 0 ' + K.EDGE + ', inset 0 0 0 .5cqw ' + INK + ';outline:.5cqw solid ' + INK + ';cursor:pointer"></div>', w: 12, h: 12, x: 11.5 + i * 15.4, y: 104, z: 12, label: 'Pick this band', tap: function () {
               if (step !== 0) return; band = i; step = 1; dots.forEach(function (d) { d.hide(); }); sound('ding'); feel('😀'); ask.set(LINES[1]); draw();
             } }));
           });
@@ -131,7 +131,7 @@
           var draw = function () {
             art.set({ html: artSvg(), w: 100, h: 67 });
             var L = pegs.length >= 3 ? look(pegs) : null, show = started() && L && L.ok && (teach >= 1 || help);
-            note.set({ html: show ? '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#fffdf7;border:.5cqw solid ' + INK + ';border-radius:2.4cqw;font:700 3.5cqw/1 Fredoka,sans-serif;color:' + INK + ';white-space:nowrap">' + L.sides + ' sides' + (teach >= 2 || help ? ' · ' + L.right + ' square' : '') + '</div>' : '', w: 62, h: 11 });
+            note.set({ html: show ? '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#fffdf7;border:.4cqw solid ' + K.EDGE + ';border-radius:2.4cqw;font:700 3.5cqw/1 Fredoka,sans-serif;color:' + INK + ';white-space:nowrap">' + L.sides + ' sides' + (teach >= 2 || help ? ' · ' + L.right + ' square' : '') + '</div>' : '', w: 62, h: 11 });
             if (go) { if (step === 1 && pegs.length >= 3) go.show(); else go.hide(); }
             state.data.key = pegs.map(String).join(';'); state.data.moved = moved && pegs.length >= 3; state.data.started = started(); state.data.fits = pegs.length >= 3 && fits(w, look(pegs));
             var at = null;

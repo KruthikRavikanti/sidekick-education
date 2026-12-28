@@ -97,7 +97,7 @@
           var mark = function (good) { if (tally[index] === undefined) tally[index] = good; };
           var dots = [], draw, begin;
           if (gate) PICKS.forEach(function (e, i) {
-            dots.push(stage.sprite({ id: 'pick' + (i + 1), html: '<div style="width:100%;height:100%;box-sizing:border-box;border-radius:50%;background:#ffffff;border:.6cqw solid ' + INK + ';box-shadow:0 .8cqw 0 ' + INK + ';display:flex;align-items:center;justify-content:center;font-size:8cqw;line-height:1;cursor:pointer">' + e + '</div>', w: 13.6, h: 13.6, x: 11.5 + i * 15.4, y: 106, z: 12, label: pathGame ? 'Pick this racer' : 'Pick this prize', tap: function () {
+            dots.push(stage.sprite({ id: 'pick' + (i + 1), html: '<div style="width:100%;height:100%;box-sizing:border-box;border-radius:50%;background:#ffffff;border:.4cqw solid ' + K.EDGE + ';box-shadow:0 .8cqw 0 ' + K.EDGE + ';display:flex;align-items:center;justify-content:center;font-size:8cqw;line-height:1;cursor:pointer">' + e + '</div>', w: 13.6, h: 13.6, x: 11.5 + i * 15.4, y: 106, z: 12, label: pathGame ? 'Pick this racer' : 'Pick this prize', tap: function () {
               if (step !== 0) return; kind = i; step = 1; dots.forEach(function (dd) { dd.hide(); }); sound('ding'); ask.set(LINES[1]); begin(); draw();
             } }));
           });
@@ -121,21 +121,21 @@
             draw = function () {
               var lab = teach >= 1 || help, all = teach >= 2 || help, out = '', i, a = lensAt(), y0 = 39, lx = 10, lw = 80;
               // the lens: the tenth the racer is in, cut into ten small steps
-              out += '<polygon points="' + px(a) + ',34 ' + lx + ',17.5 ' + (lx + lw) + ',17.5 ' + px(a + 10) + ',34" fill="rgba(255,255,255,.55)" stroke="' + INK + '" stroke-width=".25" stroke-dasharray="1 1"/>';
-              out += '<rect x="' + lx + '" y="9" width="' + lw + '" height="8.5" rx="2" fill="#fffdf7" stroke="' + INK + '" stroke-width=".5"/>';
-              for (i = 1; i < 10; i++) out += '<line x1="' + (lx + i * 8) + '" y1="9" x2="' + (lx + i * 8) + '" y2="17.5" stroke="' + INK + '" stroke-width=".3"/>';
+              out += '<polygon points="' + px(a) + ',34 ' + lx + ',17.5 ' + (lx + lw) + ',17.5 ' + px(a + 10) + ',34" fill="rgba(255,255,255,.55)" stroke="' + K.LINE + '" stroke-width=".25" stroke-dasharray="1 1"/>';
+              out += '<rect x="' + lx + '" y="9" width="' + lw + '" height="8.5" rx="2" fill="#fffdf7" stroke="' + K.LINE + '" stroke-width=".5"/>';
+              for (i = 1; i < 10; i++) out += '<line x1="' + (lx + i * 8) + '" y1="9" x2="' + (lx + i * 8) + '" y2="17.5" stroke="' + K.LINE + '" stroke-width=".3"/>';
               if (pos > a) out += '<rect x="' + lx + '" y="9" width="' + ((pos - a) * 8) + '" height="8.5" rx="2" fill="#ffd45c" opacity=".75"/>';
               if (lab) out += '<text x="' + lx + '" y="6.6" font-size="3.4" font-weight="700" text-anchor="middle" fill="' + INK + '" font-family="Fredoka,sans-serif">' + fmt(a) + '</text><text x="' + (lx + lw) + '" y="6.6" font-size="3.4" font-weight="700" text-anchor="middle" fill="' + INK + '" font-family="Fredoka,sans-serif">' + fmt(a + 10) + '</text>';
               // the path
-              out += '<rect x="' + X0 + '" y="' + (y0 - 4) + '" width="' + XW + '" height="6" rx="3" fill="#c9a36a" stroke="' + INK + '" stroke-width=".5"/>';
+              out += '<rect x="' + X0 + '" y="' + (y0 - 4) + '" width="' + XW + '" height="6" rx="3" fill="#c9a36a" stroke="' + K.LINE + '" stroke-width=".5"/>';
               out += '<rect x="' + px(a) + '" y="' + (y0 - 4) + '" width="' + XW / 10 + '" height="6" fill="#ffd45c" opacity=".55"/>';
               for (i = 0; i <= 10; i++) {
-                out += '<line x1="' + px(i * 10) + '" y1="' + (y0 - 4) + '" x2="' + px(i * 10) + '" y2="' + (y0 + 4.6) + '" stroke="' + INK + '" stroke-width="' + (i % 5 ? '.35' : '.6') + '"/>';
+                out += '<line x1="' + px(i * 10) + '" y1="' + (y0 - 4) + '" x2="' + px(i * 10) + '" y2="' + (y0 + 4.6) + '" stroke="' + K.LINE + '" stroke-width="' + (i % 5 ? '.35' : '.6') + '"/>';
                 if (lab || i % 5 === 0) out += '<text x="' + px(i * 10) + '" y="' + (y0 + 9.4) + '" font-size="' + (i % 5 ? '3' : '3.8') + '" font-weight="700" text-anchor="middle" fill="' + INK + '" font-family="Fredoka,sans-serif">' + fmt(i * 10) + '</text>';
               }
               view.set({ html: '<svg viewBox="0 25 100 70" style="width:100%;height:100%"><g transform="translate(0 25)">' + (step >= 1 ? out : '') + '</g></svg>', w: 100, h: 70 });
               pet.moveTo(px(pos), 57.5); mini.moveTo(lx + (pos - a) * 8, 37.6); if (step >= 2) mini.show(); else mini.hide();
-              if (started() && (all || help)) { tell.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#1f2d3a;border-radius:99px;font:700 4.2cqw/1 Fredoka,sans-serif;color:#ffd45c">' + fmt(pos) + '</div>', w: 17, h: 7.4 }); tell.show(); tell.moveTo(Math.max(10, Math.min(90, px(pos))), 82); } else tell.hide();
+              if (started() && (all || help)) { tell.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#245a3e;box-shadow:0 0 0 .6cqw #c98a52,0 1.3cqw 1.6cqw rgba(84,40,10,.26);border-radius:99px;font:700 4.2cqw/1 Fredoka,sans-serif;color:#ffd45c">' + fmt(pos) + '</div>', w: 17, h: 7.4 }); tell.show(); tell.moveTo(Math.max(10, Math.min(90, px(pos))), 82); } else tell.hide();
               state.data.pos = pos; state.data.moved = moved; state.data.started = started();
               var at = null;
               if (!solo && !won) {
@@ -164,7 +164,7 @@
             // ---------------------------------------------------------------- the race
             var n = r.vals.length, LY = n === 4 ? [39, 56, 73, 90] : [42, 62, 82], RX0 = 33, RXW = 58, rx = function (v) { return RX0 + v / 100 * RXW; }, WHO = ['🐌', '🐢', '🐞', '🦀'];
             var runners = [], cards = [], medals = [];
-            var card = function (i) { var sel = i === pick1 ? '#ffe9a6' : i === pick2 ? '#d9e6ff' : '#ffffff', sub = teach >= 2 || help; return '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;background:' + sel + ';border:.6cqw solid ' + INK + ';border-radius:2.4cqw;box-shadow:0 .7cqw 0 ' + INK + ';font:700 5cqw/1 Fredoka,sans-serif;color:' + INK + ';cursor:pointer">' + fmt(r.vals[i]) + (sub ? '<span style="font-size:2.5cqw;margin-top:.5cqw;opacity:.8">' + two(r.vals[i]) + '</span>' : '') + '</div>'; };
+            var card = function (i) { var sel = i === pick1 ? '#ffe9a6' : i === pick2 ? '#d9e6ff' : '#ffffff', sub = teach >= 2 || help; return '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;background:' + sel + ';border:.4cqw solid ' + K.EDGE + ';border-radius:2.4cqw;box-shadow:0 .7cqw 0 ' + K.EDGE + ';font:700 5cqw/1 Fredoka,sans-serif;color:' + INK + ';cursor:pointer">' + fmt(r.vals[i]) + (sub ? '<span style="font-size:2.5cqw;margin-top:.5cqw;opacity:.8">' + two(r.vals[i]) + '</span>' : '') + '</div>'; };
             var home = function () { ran = false; runners.forEach(function (sp, i) { sp.el.style.transition = ''; sp.moveTo(RX0 - 1, LY[i] - 1, { jump: true }); }); };
             for (k = 0; k < n; k++) (function (i) {
               cards.push(stage.sprite({ id: 'r' + (i + 1), html: '', w: 18, h: 13, x: 11.5, y: LY[i], z: 9, hidden: gate, label: 'Racer ' + (i + 1) + ', number ' + fmt(r.vals[i]), tap: function () {
@@ -187,7 +187,7 @@
               for (i = 0; i < n; i++) {
                 var y = LY[i] - 25 + 4.4;
                 out += '<line x1="' + RX0 + '" y1="' + y + '" x2="' + (RX0 + RXW) + '" y2="' + y + '" stroke="#c9a36a" stroke-width="2.2" stroke-linecap="round"/>';
-                for (j = 0; j <= 10; j++) if (ticks || j % 10 === 0) out += '<line x1="' + rx(j * 10) + '" y1="' + (y - 1.8) + '" x2="' + rx(j * 10) + '" y2="' + (y + 1.8) + '" stroke="' + INK + '" stroke-width="' + (j % 5 ? '.3' : '.55') + '"/>';
+                for (j = 0; j <= 10; j++) if (ticks || j % 10 === 0) out += '<line x1="' + rx(j * 10) + '" y1="' + (y - 1.8) + '" x2="' + rx(j * 10) + '" y2="' + (y + 1.8) + '" stroke="' + K.LINE + '" stroke-width="' + (j % 5 ? '.3' : '.55') + '"/>';
               }
               out += '<text x="' + RX0 + '" y="' + (LY[n - 1] - 25 + 11.4) + '" font-size="3.6" font-weight="700" text-anchor="middle" fill="' + INK + '" font-family="Fredoka,sans-serif">0</text><text x="' + (RX0 + RXW) + '" y="' + (LY[n - 1] - 25 + 11.4) + '" font-size="3.6" font-weight="700" text-anchor="middle" fill="' + INK + '" font-family="Fredoka,sans-serif">1</text>';
               if (ticks) out += '<text x="' + rx(50) + '" y="' + (LY[n - 1] - 25 + 11.4) + '" font-size="3.2" font-weight="700" text-anchor="middle" fill="' + INK + '" font-family="Fredoka,sans-serif">0.5</text>';

@@ -36,15 +36,15 @@
   var KINDS = { tri: 1, sq: 1, rect: 1, circ: 1, hex: 1, open: 1, curvy: 1, cube: 1, cone: 1, cyl: 1, ball: 1 };
   var fitsEat = function (eat, kind) { return eat === 'flat' ? !!FLAT[kind] : eat === 'solid' ? !!SOLID[kind] : kind === eat; };
   function shape(kind, mods, tint, box) {
-    var small = mods.indexOf('small') >= 0, turn = mods.indexOf('turn') >= 0, thin = mods.indexOf('thin') >= 0, k = small ? 0.5 : 1, body, i, pts = [], st = 'fill="' + tint + '" stroke="' + INK + '" stroke-width="' + (2.4 / k).toFixed(1) + '" stroke-linejoin="round"';
+    var small = mods.indexOf('small') >= 0, turn = mods.indexOf('turn') >= 0, thin = mods.indexOf('thin') >= 0, k = small ? 0.5 : 1, body, i, pts = [], st = 'fill="' + tint + '" stroke="' + K.LINE + '" stroke-width="' + (2.4 / k).toFixed(1) + '" stroke-linejoin="round"';
     if (kind === 'tri') body = '<polygon points="' + (thin ? '50,8 66,90 34,90' : '50,12 90,84 10,84') + '" ' + st + '/>';
     else if (kind === 'sq') body = '<rect x="18" y="18" width="64" height="64" ' + st + '/>';
     else if (kind === 'rect') body = thin ? '<rect x="6" y="38" width="88" height="24" ' + st + '/>' : '<rect x="8" y="26" width="84" height="48" ' + st + '/>';
     else if (kind === 'circ') body = '<circle cx="50" cy="50" r="38" ' + st + '/>';
     else if (kind === 'hex') { for (i = 0; i < 6; i++) pts.push((50 + 40 * Math.cos(Math.PI / 3 * i)).toFixed(1) + ',' + (50 + 40 * Math.sin(Math.PI / 3 * i)).toFixed(1)); body = '<polygon points="' + pts.join(' ') + '" ' + st + '/>'; }
-    else if (kind === 'open') body = '<polyline points="50,12 10,84 90,84 72,52" fill="none" stroke="' + tint + '" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><polyline points="50,12 10,84 90,84 72,52" fill="none" stroke="' + INK + '" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>';
+    else if (kind === 'open') body = '<polyline points="50,12 10,84 90,84 72,52" fill="none" stroke="' + tint + '" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><polyline points="50,12 10,84 90,84 72,52" fill="none" stroke="' + K.LINE + '" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>';
     else if (kind === 'cube') body = '<polygon points="50,10 86,28 50,46 14,28" ' + st + '/><polygon points="14,28 50,46 50,90 14,72" ' + st + '/><polygon points="14,28 50,46 50,90 14,72" fill="#000" opacity=".14"/><polygon points="86,28 50,46 50,90 86,72" ' + st + '/><polygon points="86,28 50,46 50,90 86,72" fill="#000" opacity=".3"/>';
-    else if (kind === 'cone') body = '<path d="M50 8 L86 76 A36 11 0 0 1 14 76 Z" ' + st + '/><path d="M50 8 L86 76 A36 11 0 0 1 50 87 Z" fill="#000" opacity=".22"/><path d="M14 76 A36 11 0 0 1 86 76" fill="none" stroke="' + INK + '" stroke-width="1.4" stroke-dasharray="4 3" opacity=".6"/>';
+    else if (kind === 'cone') body = '<path d="M50 8 L86 76 A36 11 0 0 1 14 76 Z" ' + st + '/><path d="M50 8 L86 76 A36 11 0 0 1 50 87 Z" fill="#000" opacity=".22"/><path d="M14 76 A36 11 0 0 1 86 76" fill="none" stroke="' + K.LINE + '" stroke-width="1.4" stroke-dasharray="4 3" opacity=".6"/>';
     else if (kind === 'cyl') body = '<path d="M18 24 V76 A32 11 0 0 0 82 76 V24 Z" ' + st + '/><path d="M50 35 V87 A32 11 0 0 0 82 76 V24 Z" fill="#000" opacity=".2"/><ellipse cx="50" cy="24" rx="32" ry="11" ' + st + '/><ellipse cx="50" cy="24" rx="32" ry="11" fill="#fff" opacity=".35"/>';
     else if (kind === 'ball') body = '<circle cx="50" cy="50" r="38" ' + st + '/><path d="M82 30 A38 38 0 0 1 24 78 A44 44 0 0 0 82 30Z" fill="#000" opacity=".22"/><ellipse cx="37" cy="34" rx="11" ry="7" fill="#fff" opacity=".7" transform="rotate(-35 37 34)"/>';
     else body = '<path d="M50 12 Q98 40 90 84 Q50 100 10 84 Q2 40 50 12Z" ' + st + '/>';
@@ -105,11 +105,11 @@
             tickles += 1; sp.shake(); sound('pop'); stage.burst(38, petY - 9, ['😋']);
             if (tickles >= 3) { step = 2; sound('ding'); feel('😍'); plates.forEach(function (q) { q.show(); }); bib.show(); ask.set(askFor()); K.speak(askFor()); } draw();
           } });
-          var bibHtml = function () { return '<div style="width:100%;height:100%;box-sizing:border-box;border-radius:3cqw;background:#ffffff;border:.6cqw solid ' + INK + ';box-shadow:0 .7cqw 0 ' + INK + ';display:flex;align-items:center;justify-content:center;font:700 9cqw/1 Fredoka,sans-serif;color:' + INK + (peek ? '' : ';cursor:pointer') + '">' + (peek ? shape(r.eat === 'flat' ? 'sq' : r.eat === 'solid' ? 'cube' : r.eat, [], '#ffd45c', '82%') : '?') + '</div>'; };
+          var bibHtml = function () { return '<div style="width:100%;height:100%;box-sizing:border-box;border-radius:3cqw;background:#ffffff;border:.4cqw solid ' + K.EDGE + ';box-shadow:0 .7cqw 0 ' + K.EDGE + ';display:flex;align-items:center;justify-content:center;font:700 9cqw/1 Fredoka,sans-serif;color:' + INK + (peek ? '' : ';cursor:pointer') + '">' + (peek ? shape(r.eat === 'flat' ? 'sq' : r.eat === 'solid' ? 'cube' : r.eat, [], '#ffd45c', '82%') : '?') + '</div>'; };
           var bib = stage.sprite({ id: 'bib', html: bibHtml(), w: 17, h: 17, x: 62, y: petY, z: 7, hidden: gate, label: peek ? 'The bib shows a ' + word : 'The bib is hidden. Tap to peek.', tap: function (sp) { if (peek || won || !started()) return; peek = true; sp.set({ html: bibHtml(), w: 17, h: 17 }); sp.pop(); sound('pop'); } });
           var dots = [];
           if (gate) PETS.forEach(function (e, i) {
-            dots.push(stage.sprite({ id: 'pick' + (i + 1), html: '<div style="width:100%;height:100%;box-sizing:border-box;border-radius:50%;background:#ffffff;border:.6cqw solid ' + INK + ';box-shadow:0 .8cqw 0 ' + INK + ';display:flex;align-items:center;justify-content:center;font-size:8cqw;line-height:1;cursor:pointer">' + e + '</div>', w: 13.6, h: 13.6, x: 11.5 + i * 15.4, y: 60, z: 12, label: 'Pick this muncher', tap: function () {
+            dots.push(stage.sprite({ id: 'pick' + (i + 1), html: '<div style="width:100%;height:100%;box-sizing:border-box;border-radius:50%;background:#ffffff;border:.4cqw solid ' + K.EDGE + ';box-shadow:0 .8cqw 0 ' + K.EDGE + ';display:flex;align-items:center;justify-content:center;font-size:8cqw;line-height:1;cursor:pointer">' + e + '</div>', w: 13.6, h: 13.6, x: 11.5 + i * 15.4, y: 60, z: 12, label: 'Pick this muncher', tap: function () {
               if (step !== 0) return; kind = i; step = 1; dots.forEach(function (dd) { dd.hide(); }); pet.set({ emoji: PETS[kind] }); pet.show(); pet.pop(); sound('ding'); ask.set(LINES[1]); draw();
             } }));
           });

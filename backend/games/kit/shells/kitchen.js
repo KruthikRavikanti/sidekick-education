@@ -80,10 +80,10 @@
     function jar(n, level) {
       var out = '', k, y, top = 50 - 44 * level / n;
       if (level > 0) out += '<path d="M2.8 ' + fx(top) + 'H25.2V47.4Q25.2 49.3 23.2 49.3H4.8Q2.8 49.3 2.8 47.4Z" fill="#f0679e"/>';
-      out += '<rect x="2" y="6" width="24" height="44" rx="3" fill="rgba(255,255,255,.24)" stroke="' + INK + '" stroke-width="1"/>';
+      out += '<rect x="2" y="6" width="24" height="44" rx="3" fill="rgba(255,255,255,.24)" stroke="' + K.LINE + '" stroke-width="1"/>';
       for (k = 1; k < n; k++) {
         y = fx(50 - 44 * k / n);
-        out += '<line x1="2.5" x2="25.5" y1="' + y + '" y2="' + y + '" stroke="rgba(5,74,41,.3)" stroke-width=".45"/><line x1="2" x2="8.5" y1="' + y + '" y2="' + y + '" stroke="' + INK + '" stroke-width=".9"/>';
+        out += '<line x1="2.5" x2="25.5" y1="' + y + '" y2="' + y + '" stroke="rgba(5,74,41,.3)" stroke-width=".45"/><line x1="2" x2="8.5" y1="' + y + '" y2="' + y + '" stroke="' + K.LINE + '" stroke-width=".9"/>';
       }
       return '<svg viewBox="0 0 28 54">' + out + '<rect x=".5" y="1.2" width="27" height="5.6" rx="2" fill="' + INK + '"/><rect x="10" y="-.6" width="8" height="3" rx="1.2" fill="' + INK + '"/><rect x="4" y="49.4" width="20" height="4" rx="1.6" fill="' + INK + '"/></svg>';
     }
@@ -97,7 +97,7 @@
     }
     var card = function (name) {
       return '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;align-items:flex-end;justify-content:center;padding-bottom:2.4cqw;font-family:Fredoka,sans-serif;font-weight:600;font-size:4.6cqw;color:' + INK
-        + ';background:#ffffff;border:.7cqw solid ' + INK + ';border-radius:4.5cqw;box-shadow:0 1.1cqw 0 ' + INK + ';cursor:pointer">' + name + '</div>';
+        + ';background:#ffffff;border:.5cqw solid ' + K.EDGE + ';border-radius:4.5cqw;box-shadow:0 1.1cqw 0 ' + K.EDGE + ';cursor:pointer">' + name + '</div>';
     };
 
     function shape(o, name, solo) {
@@ -229,9 +229,9 @@
           };
           // in a guided round, a serve that misses shows the amount that was ordered on top of the child's own dish
           var showGuide = function () {
-            var f = ans / n, html, w, h, rows = n <= 8 ? 1 : 2, tint = ' fill="rgba(183,206,99,.42)" stroke="' + INK + '" stroke-width="1.1" stroke-dasharray="2.4 1.6" stroke-linejoin="round"';
+            var f = ans / n, html, w, h, rows = n <= 8 ? 1 : 2, tint = ' fill="rgba(183,206,99,.42)" stroke="' + K.LINE + '" stroke-width="1.1" stroke-dasharray="2.4 1.6" stroke-linejoin="round"';
             if (dish === 'pizza') { w = h = 2 * R + 6; html = '<svg viewBox="' + [-R - 3, -R - 3, w, h].join(' ') + '"><path d="' + sector(R + 1.3, -90, -90 + 360 * f) + '"' + tint + '/></svg>'; }
-            else if (dish === 'smoothie') { w = 38; h = 54; html = '<svg viewBox="0 0 38 54"><rect x="7.6" y="' + fx(50 - 44 * f) + '" width="22.8" height="' + fx(44 * f) + '" rx="1.4"' + tint + '/><line x1="1" x2="37" y1="' + fx(50 - 44 * f) + '" y2="' + fx(50 - 44 * f) + '" stroke="' + INK + '" stroke-width="1.3" stroke-dasharray="2.4 1.6"/></svg>'; }
+            else if (dish === 'smoothie') { w = 38; h = 54; html = '<svg viewBox="0 0 38 54"><rect x="7.6" y="' + fx(50 - 44 * f) + '" width="22.8" height="' + fx(44 * f) + '" rx="1.4"' + tint + '/><line x1="1" x2="37" y1="' + fx(50 - 44 * f) + '" y2="' + fx(50 - 44 * f) + '" stroke="' + K.LINE + '" stroke-width="1.3" stroke-dasharray="2.4 1.6"/></svg>'; }
             else { w = 88; h = (rows === 1 ? 27 : 30) + 5; html = '<svg viewBox="0 0 88 ' + h + '"><rect x="2" y="1.2" width="' + fx(84 * f) + '" height="' + fx(h - 2.4) + '" rx="2.4"' + tint + '/></svg>'; }
             guide = stage.sprite({ html: html, w: w, h: h, x: CX, y: CY, z: 30 });
           };

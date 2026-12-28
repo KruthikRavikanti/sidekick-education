@@ -30,7 +30,7 @@
         return { hole: o.hole, mode: w, trapT: tt, trapS: ts };
       },
       data: function () { return { tri: 0, sq: 0 }; },
-      say: function (G) { return G.r.mode === 'mix' ? 'Fill the tummy with both kinds of block. Leave no holes.' : 'Fill the tummy with ' + (G.r.mode === 'tri' ? 'triangle' : 'square') + ' blocks. Leave no holes.'; },
+      say: function (G) { return G.r.mode === 'mix' ? 'Fill the tummy with both kinds of block. Leave no holes.' : 'Fill the tummy with ' + (G.r.mode === 'tri' ? 'triangle' : 'square') + ' blocks. Tap to add one. Leave no holes.'; },
       ask: function (G) { return G.r.mode === 'mix' ? 'Fill my tummy! Use both shapes.' : 'Fill my tummy with ' + (G.r.mode === 'tri' ? 'triangles!' : 'squares!'); }, action: 'Wake up!',
       win: function (G) { return G.r.mode === 'sq' ? 'Yes! ' + G.r.hole + ' squares, no holes.' : 'Yes! Two triangles make one square.'; },
       why: function () { return 'One triangle fills half a square. It takes two to fill it.'; },
@@ -55,14 +55,14 @@
           picked: function () { head.set({ emoji: X.pick() }); },
           draw: function () {
             // squares first take whole cells from the front; triangles fill the cells after them, two to a cell
-            var out = '', i, cell = [], tri = d.tri, sq = d.sq, guide = X.teach >= 2 || X.help ? n : X.teach >= 1 ? 1 : 0, sw = 'stroke="' + INK + '" stroke-width=".5" stroke-linejoin="round"';
+            var out = '', i, cell = [], tri = d.tri, sq = d.sq, guide = X.teach >= 2 || X.help ? n : X.teach >= 1 ? 1 : 0, sw = 'stroke="' + K.LINE + '" stroke-width=".5" stroke-linejoin="round"';
             for (i = 0; i < n; i++) cell.push(i < sq ? 2 : 0);
             for (i = sq; i < n && tri > 0; i++) { cell[i] = Math.min(2, tri); tri -= cell[i]; }
             out += '<rect x="' + (x0 - 1.4) + '" y="' + (y0 - 1.4) + '" width="' + (cols * C + 2.8) + '" height="' + (rows * C + 2.8) + '" rx="3" fill="#c98f5a" ' + sw + '/>';
             for (i = 0; i < cols; i += Math.max(1, cols - 1)) out += '<rect x="' + (x0 + i * C + (i ? C - 5 : 1)) + '" y="' + (y0 + rows * C + 1) + '" width="4" height="' + (alive ? 7 : 5) + '" rx="1.4" fill="#c98f5a" ' + sw + '/>';
             for (i = 0; i < n; i++) {
               var x = x0 + (i % cols) * C, y = y0 + Math.floor(i / cols) * C, isSq = i < sq;
-              out += '<rect x="' + x + '" y="' + y + '" width="' + C + '" height="' + C + '" fill="' + (flag && cell[i] < 2 ? '#ffd9cf' : '#fff8ea') + '" stroke="' + INK + '" stroke-width=".35" stroke-dasharray="1.3 1"/>';
+              out += '<rect x="' + x + '" y="' + y + '" width="' + C + '" height="' + C + '" fill="' + (flag && cell[i] < 2 ? '#ffd9cf' : '#fff8ea') + '" stroke="' + K.LINE + '" stroke-width=".35" stroke-dasharray="1.3 1"/>';
               if (isSq) out += '<rect x="' + (x + 0.5) + '" y="' + (y + 0.5) + '" width="' + (C - 1) + '" height="' + (C - 1) + '" rx="1" fill="#6ec6ff" ' + sw + '/>';
               else { if (cell[i] >= 1) out += '<polygon points="' + (x + 0.5) + ',' + (y + 0.9) + ' ' + (x + 0.5) + ',' + (y + C - 0.5) + ' ' + (x + C - 0.9) + ',' + (y + C - 0.5) + '" fill="#ff8fb1" ' + sw + '/>'; if (cell[i] >= 2) out += '<polygon points="' + (x + 0.9) + ',' + (y + 0.5) + ' ' + (x + C - 0.5) + ',' + (y + 0.5) + ' ' + (x + C - 0.5) + ',' + (y + C - 0.9) + '" fill="#ffc83d" ' + sw + '/>'; }
               if (!isSq && cell[i] < 2 && i < guide + sq && r.mode !== 'sq') out += '<line x1="' + x + '" y1="' + y + '" x2="' + (x + C) + '" y2="' + (y + C) + '" stroke="#b9825a" stroke-width=".5" stroke-dasharray="1.2 1"/>';

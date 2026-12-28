@@ -102,8 +102,8 @@
           var dial = stage.sprite({ id: 'dial', html: '', w: 66, h: 22, x: 50, y: 102, z: 9, label: r.count ? 'The basket: how many treats' : 'How many bugs on your blanket', data: { n: n, moved: false, started: started } });
           var dialHtml = function () {
             var strip = '', i, e = r.count ? treat : BUGS[kind]; for (i = 0; i < n; i++) strip += (i === 10 ? '<span style="width:1.4cqw;flex:none"></span>' : '') + '<span style="font-size:2.5cqw;line-height:1">' + e + '</span>';
-            return '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fffdf7;border:.6cqw solid ' + INK + ';border-radius:3.2cqw;box-shadow:0 .9cqw 0 ' + INK + '">'
-              + '<div style="display:flex;align-items:center;justify-content:center"><span style="font-size:8cqw;line-height:1">' + (r.count ? '🧺' : e) + '</span><span style="margin:0 2cqw;font:700 6cqw/1 Fredoka,sans-serif;color:' + INK + '">×</span><div style="min-width:15cqw;height:10cqw;padding:0 1.4cqw;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#1f2d3a;border-radius:2.2cqw;color:#ffd45c;font:700 7cqw/1 Fredoka,sans-serif">' + (n || '?') + '</div></div>'
+            return '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fffdf7;border:.4cqw solid ' + K.EDGE + ';border-radius:3.2cqw;box-shadow:0 .9cqw 0 ' + K.EDGE + '">'
+              + '<div style="display:flex;align-items:center;justify-content:center"><span style="font-size:8cqw;line-height:1">' + (r.count ? '🧺' : e) + '</span><span style="margin:0 2cqw;font:700 6cqw/1 Fredoka,sans-serif;color:' + INK + '">×</span><div style="min-width:15cqw;height:10cqw;padding:0 1.4cqw;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#245a3e;box-shadow:0 0 0 .6cqw #c98a52,0 1.3cqw 1.6cqw rgba(84,40,10,.26);border-radius:2.2cqw;color:#ffd45c;font:700 7cqw/1 Fredoka,sans-serif">' + (n || '?') + '</div></div>'
               + '<div style="height:4cqw;margin-top:.7cqw;display:flex;gap:.2cqw;align-items:center;justify-content:center;white-space:nowrap;font:600 3cqw/1 Fredoka,sans-serif;color:#8a5a2b">' + (n ? strip : 'Tap +') + '</div></div>';
           };
           var moved = false, turn = function (d) {
@@ -115,7 +115,7 @@
           // the one choice: which bug. Picking one starts the picnic.
           var dots = [];
           if (gate) BUGS.forEach(function (e, i) {
-            dots.push(stage.sprite({ id: 'pick' + (i + 1), html: '<div style="width:100%;height:100%;box-sizing:border-box;border-radius:50%;background:#ffffff;border:.6cqw solid ' + INK + ';box-shadow:0 .8cqw 0 ' + INK + ';display:flex;align-items:center;justify-content:center;font-size:8cqw;line-height:1;cursor:pointer">' + e + '</div>', w: 13.6, h: 13.6, x: 11.5 + i * 15.4, y: 102, z: 12, label: 'Pick this bug', tap: function () {
+            dots.push(stage.sprite({ id: 'pick' + (i + 1), html: '<div style="width:100%;height:100%;box-sizing:border-box;border-radius:50%;background:#ffffff;border:.4cqw solid ' + K.EDGE + ';box-shadow:0 .8cqw 0 ' + K.EDGE + ';display:flex;align-items:center;justify-content:center;font-size:8cqw;line-height:1;cursor:pointer">' + e + '</div>', w: 13.6, h: 13.6, x: 11.5 + i * 15.4, y: 102, z: 12, label: 'Pick this bug', tap: function () {
               if (started) return; kind = i; started = true; dots.forEach(function (d) { d.hide(); }); dial.show(); less.show(); more.show();
               bugs.forEach(function (b, j) { b.set({ emoji: BUGS[kind] }); sk.after(60 * j, function () { b.show(); b.pop(); }); });
               sound('ding'); feel('😀'); ask.set(askText); draw();

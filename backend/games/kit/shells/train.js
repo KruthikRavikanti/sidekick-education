@@ -32,7 +32,7 @@
       mountain: { icon: '🚞', name: 'Mountain train', stop: '🛖', end: '🏔️', pal: '🐐', land: 'linear-gradient(#cfe9ff 0%, #f4fbff 36%, #e3eef5 36%, #d6e6ef 100%)',
         far: '<path d="M0 40L16 12l10 14 12-20 14 22 10-12 14 18 10-10 14 16Z" fill="#9db7cc"/><path d="M38 6l-5 8 5-2 4 3 3-2Z M16 12l-4 7 4-2 3 2 2-1Z M62 16l-4 6 4-2 4 2Z" fill="#ffffff"/>' }
     };
-    var card = '<div style="width:100%;height:100%;box-sizing:border-box;background:#ffffff;border:.7cqw solid ' + INK + ';border-radius:4.5cqw;box-shadow:0 1.1cqw 0 ' + INK + ';cursor:pointer"></div>';
+    var card = '<div style="width:100%;height:100%;box-sizing:border-box;background:#ffffff;border:.5cqw solid ' + K.EDGE + ';border-radius:4.5cqw;box-shadow:0 1.1cqw 0 ' + K.EDGE + ';cursor:pointer"></div>';
     var rails = '<svg viewBox="0 0 100 4" preserveAspectRatio="none"><g fill="#8a6a4a">' + Array.apply(null, Array(25)).map(function (_, i) { return '<rect x="' + (i * 4 + 1) + '" y="1" width="1.4" height="3"/>'; }).join('') + '</g><rect x="0" y="1.4" width="100" height=".8" fill="#4a4a55"/><rect x="0" y="3" width="100" height=".8" fill="#4a4a55"/></svg>';
     var cloud = '<svg viewBox="0 0 20 9"><path d="M4 8.5a3.6 3.6 0 0 1 .6-7.1 4.6 4.6 0 0 1 8.6-.2 3.7 3.7 0 0 1 2.6 7.3Z" fill="rgba(255,255,255,.85)"/></svg>';
 
@@ -175,7 +175,7 @@
             ask.set(solo ? 'Not ready to go yet.' : st === 'order' ? 'Hmm, the cars are not in order yet.' : v > o.ans ? 'Whoa, that is too far.' : 'Hmm, that is not far enough.');
             if (!solo) {
               // the miss shows on the child's own work: a signal where the train should stop, or a note on the wagon
-              if (st === 'line') guide = stage.sprite({ html: '<svg viewBox="0 0 6 20"><line x1="3" x2="3" y1="5" y2="20" stroke="' + INK + '" stroke-width="1.2" stroke-dasharray="2.4 1.6"/><circle cx="3" cy="3" r="2.6" fill="#ffd45c" stroke="' + INK + '" stroke-width=".8"/></svg>', w: 6, h: 20, x: track.at(o.ans), y: RY - 9, z: 30 });
+              if (st === 'line') guide = stage.sprite({ html: '<svg viewBox="0 0 6 20"><line x1="3" x2="3" y1="5" y2="20" stroke="' + K.LINE + '" stroke-width="1.2" stroke-dasharray="2.4 1.6"/><circle cx="3" cy="3" r="2.6" fill="#ffd45c" stroke="' + K.LINE + '" stroke-width=".8"/></svg>', w: 6, h: 20, x: track.at(o.ans), y: RY - 9, z: 30 });
               else wagon.setLabel(st === 'order' ? 'Check the order' : v > o.ans ? 'Too heavy' : 'Too light');
             }
             sk.after(2400, function () { if (mine !== wave || won) return; clearGuide(); if (wagon) wagon.setLabel(st === 'load' ? 'The wagon' : 'The track'); ask.set(askText); });

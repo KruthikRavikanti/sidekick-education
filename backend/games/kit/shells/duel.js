@@ -36,7 +36,7 @@
         return { cards: c, m: m, small: small, best: all[0], rival: all[1], trap: o.trap };
       },
       data: function () { return { made: '' }; },
-      say: function (G) { return 'Lay your cards down to make a number that ' + (G.r.small ? 'is smaller than' : 'beats') + ' the rival. Then fight!'; },
+      say: function (G) { return 'Tap your cards to lay them down. Make a number that ' + (G.r.small ? 'is smaller than' : 'beats') + ' the rival. Then fight!'; },
       ask: function (G) { return G.r.small ? 'Go lower than ' + G.r.rival + '!' : 'Beat ' + G.r.rival + '!'; }, action: 'Duel!',
       win: function (G) { return 'Yes! ' + G.r.best + (G.r.small ? ' is less than ' : ' is greater than ') + G.r.rival + '.'; },
       why: function (G) { return (G.r.small ? 'Smallest' : 'Biggest') + ' digit goes in the place that is worth the most: the one on the left.'; },

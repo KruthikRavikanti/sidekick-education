@@ -39,7 +39,7 @@
         return { tri: tri, b: p[0], h: p[1], k: k, side: o.side || 0, ans: ans, trap: o.trap };
       },
       data: function () { return { n: 0 }; },
-      say: function () { return 'How many squares of cloth does this patch take?'; },
+      say: function () { return 'Turn the patch into a box you can count. How many squares is it?'; },
       ask: function (G) { var r = G.r; return G.teach >= 2 ? (r.tri ? 'Give it a twin. Then: how much is half?' : 'Snip it. Slide it. Then count the cloth!') : 'How many squares for this patch?'; }, action: 'Sew it!',
       win: function (G) { var r = G.r; return r.tri ? 'Yes! ' + r.b + ' × ' + r.h + ' ÷ 2 = ' + r.ans + ' squares.' : 'Yes! ' + r.b + ' × ' + r.h + ' = ' + r.ans + ' squares.'; },
       why: function (G) { var r = G.r; return r.side && (r.trap === r.b * r.side || r.trap === r.b * r.side / 2) ? 'The height goes STRAIGHT up. The slanted side is longer than the height.' : r.tri ? 'A triangle is only HALF of base × height.' : 'Snip and slide: it is a rectangle, base × height.'; },
@@ -51,12 +51,12 @@
         var view = st.sprite({ html: '', w: 100, h: 62, x: 50, y: 56, z: 3, label: 'The patch' }); view.el.style.pointerEvents = 'none';
         var W = K.watch(X, CAPS);
         var read = X.g(st.sprite({ html: '', w: 50, h: 9.5, x: 50, y: 94, z: 6, label: 'Your number' })); read.el.style.pointerEvents = 'none';
-        var D = K.dial(X, { after: function () { flag = ''; } });
+        var D = K.dial(X, { tapeW: 50, after: function () { flag = ''; } });
         if (tools && r.tri) X.key('twin', '+ twin', 88, 21, true, 'Give the triangle a twin, turned round', function () { s = s ? 0 : 2; sound('ding'); }, 3.9, 94, 10);
         if (tools && !r.tri) { X.key('snip', '✂ snip', 11.5, 20, true, 'Snip the corner off', function () { s = s ? 0 : 1; sound('tick'); }, 3.9, 94, 10); X.key('slide', 'slide →', 88.5, 20, true, 'Slide the corner to the other end', function () { if (!s) { sound('no'); return; } s = 2; sound('ding'); }, 3.7, 94, 10); }
         // draw one patch on squared paper. state: 0 whole, 1 corner snipped, 2 slid into a rectangle (or, for a triangle, twinned)
         var patch = function (b, h, k, tri, state, side, labels, box) {
-          var wide = tri ? Math.max(b, k) + (state === 2 ? b : 0) : b + k, u = Math.min(11, box[2] / wide, box[3] / h), x0 = box[0] + (box[2] - wide * u) / 2, yb = box[1] + box[3] - (box[3] - h * u) / 2, i, out = '', P = function (x, y) { return (x0 + x * u).toFixed(2) + ' ' + (yb - y * u).toFixed(2); }, poly = function (pts, fill, dash, sw) { return '<path d="M' + pts.map(function (p) { return P(p[0], p[1]); }).join(' L') + ' Z" fill="' + fill + '" stroke="' + INK + '" stroke-width="' + (sw || 0.6) + '"' + (dash ? ' stroke-dasharray="1.6 1.2"' : '') + '/>'; };
+          var wide = tri ? Math.max(b, k) + (state === 2 ? b : 0) : b + k, u = Math.min(11, box[2] / wide, box[3] / h), x0 = box[0] + (box[2] - wide * u) / 2, yb = box[1] + box[3] - (box[3] - h * u) / 2, i, out = '', P = function (x, y) { return (x0 + x * u).toFixed(2) + ' ' + (yb - y * u).toFixed(2); }, poly = function (pts, fill, dash, sw) { return '<path d="M' + pts.map(function (p) { return P(p[0], p[1]); }).join(' L') + ' Z" fill="' + fill + '" stroke="' + K.LINE + '" stroke-width="' + (sw || 0.6) + '"' + (dash ? ' stroke-dasharray="1.6 1.2"' : '') + '/>'; };
           for (i = 0; i <= wide; i++) out += '<line x1="' + (x0 + i * u) + '" y1="' + yb + '" x2="' + (x0 + i * u) + '" y2="' + (yb - h * u) + '" stroke="rgba(31,45,58,.16)" stroke-width=".25"/>';
           for (i = 0; i <= h; i++) out += '<line x1="' + x0 + '" y1="' + (yb - i * u) + '" x2="' + (x0 + wide * u) + '" y2="' + (yb - i * u) + '" stroke="rgba(31,45,58,.16)" stroke-width=".25"/>';
           if (tri) { out += poly([[0, 0], [b, 0], [k, h]], col()); if (state === 2) out += poly([[b, 0], [b + k, h], [k, h]], 'rgba(255,255,255,.7)', true); }
@@ -80,12 +80,12 @@
             } else if (X.started()) {
               var state = shown ? 2 : s, q;
               out += patch(r.b, r.h, r.k, r.tri, state, r.side, [String(r.b), String(r.h), r.side ? String(r.side) : ''], [18, 4, 78, 44]);
-              for (q = 0; q < d.n; q++) out += '<rect x="' + (2 + (q % 7) * 2.1) + '" y="' + (3 + Math.floor(q / 7) * 2.1) + '" width="1.8" height="1.8" rx=".3" fill="' + (flag === 'over' && q >= r.ans ? '#e03131' : col()) + '" stroke="' + INK + '" stroke-width=".15"/>';
+              for (q = 0; q < d.n; q++) out += '<rect x="' + (2 + (q % 7) * 2.1) + '" y="' + (3 + Math.floor(q / 7) * 2.1) + '" width="1.8" height="1.8" rx=".3" fill="' + (flag === 'over' && q >= r.ans ? '#e03131' : col()) + '" stroke="' + K.LINE + '" stroke-width=".15"/>';
               if (state === 2) out += K.txt(57, 58.6, r.tri ? 'both together: ' + r.b + ' × ' + r.h + (shown ? ' = ' + r.b * r.h + '. Half is ' + r.ans : '. You need half!') : 'a rectangle: ' + r.b + ' × ' + r.h + (shown ? ' = ' + r.ans : ''), 3.6, '#1c7ed6');
               else if (tools && X.teach >= 2) out += K.txt(57, 58.6, r.tri ? 'Tap + twin!' : s ? 'Now slide it!' : 'Tap snip!', 3.6);
             }
             view.set({ html: out ? '<svg viewBox="0 0 100 62" style="width:100%;height:100%">' + out + '</svg>' : '', w: 100, h: 62 });
-            read.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:grid;place-items:center;background:#1f2d3a;border-radius:99px;font:700 4.3cqw/1 Fredoka,sans-serif;color:#ffd45c">cloth: ' + (d.n || '?') + ' squares</div>', w: 50, h: 9.5 });
+            read.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:grid;place-items:center;background:#245a3e;box-shadow:0 0 0 .6cqw #c98a52,0 1.3cqw 1.6cqw rgba(84,40,10,.26);border-radius:99px;font:700 4.3cqw/1 Fredoka,sans-serif;color:#ffd45c">cloth: ' + (d.n || '?') + ' squares</div>', w: 50, h: 9.5 });
             W.show();
           },
           point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null; if (X.teach >= 2 && r.tri && s < 2) return [91, 101]; if (X.teach >= 2 && !r.tri && s === 0) return [15, 101]; if (X.teach >= 2 && !r.tri && s === 1) return [92, 101]; return D.point(r.ans); },

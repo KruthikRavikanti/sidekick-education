@@ -33,7 +33,7 @@
         return { who: o.who || '🧒', name: o.name, parts: p, feels: feels, feel: feels.indexOf(o.feel) + 1, clues: c, trapFeel: feels.indexOf(t.feel) + 1, trapClues: tc };
       },
       data: function () { return { feel: 0, pins: '' }; }, height: 128,
-      say: function (G) { return 'Read what happened. Set the desk to how ' + G.r.name + ' feels. Tap the lines that show it.'; },
+      say: function (G) { return 'Read what happened. Tap the lines that show how ' + G.r.name + ' feels. Then pick the feeling with the arrows.'; },
       ask: function (G) { return 'How does ' + G.r.name + ' feel? Tap the clues!'; }, action: 'Send it!',
       win: function (G) { return 'Yes! ' + G.r.name + ' feels ' + G.r.feels[G.r.feel - 1] + '. The clues show it.'; },
       why: function () { return 'Look for what the character does with their face, body or voice. That shows the feeling.'; },
@@ -55,7 +55,7 @@
           draw: function () {
             lines.forEach(function (sp, i) { sp.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;align-items:center;padding:0 2.6cqw 0 ' + (i === 0 ? 13 : 2.6) + 'cqw;background:' + (on[i] ? '#fff3c4' : '#ffffff') + ';border:' + (on[i] ? '.9cqw solid #e0a800' : '.5cqw solid ' + INK) + ';border-radius:2.2cqw;font:500 ' + (r.parts[i].length > 38 ? 3.4 : 3.8) + 'cqw/1.12 Fredoka,sans-serif;color:' + INK + ';cursor:pointer">' + r.parts[i] + '</div>', w: 92, h: rowH - 1.6 }); });
             var f = d.feel ? r.feels[d.feel - 1] : '';
-            desk.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:2.4cqw;background:#1f2d3a;border-radius:3cqw;font:700 5cqw/1 Fredoka,sans-serif;color:#ffd45c"><span style="font-size:8cqw">' + (f ? FACE[f] : '❔') + '</span>' + (f || 'feels?') + '</div>', w: 58, h: 14 });
+            desk.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:2.4cqw;background:#245a3e;box-shadow:0 0 0 .6cqw #c98a52,0 1.3cqw 1.6cqw rgba(84,40,10,.26);border-radius:3cqw;font:700 5cqw/1 Fredoka,sans-serif;color:#ffd45c"><span style="font-size:8cqw">' + (f ? FACE[f] : '❔') + '</span>' + (f || 'feels?') + '</div>', w: 58, h: 14 });
             who.set({ emoji: shown || r.who }); d.pins = on.map(function (v, i) { return v ? i + 1 : 0; }).filter(Boolean).join(',');
           },
           point: function () {

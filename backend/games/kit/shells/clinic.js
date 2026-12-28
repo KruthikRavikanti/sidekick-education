@@ -30,18 +30,18 @@
       toys: { icon: '🧸', name: 'Toy hospital', who: ['🧸', '🦄', '🦖', '🐧', '🪆', '🐙'], item: '🧵', items: 'spools', wall: 'linear-gradient(#ffe3ee 0%, #ffd0e2 80%, #f6e7b6 80%)', trim: '#ff9cc2', liquid: '#aa6da3' },
       robots: { icon: '🤖', name: 'Robot repair', who: ['🤖', '👾', '🛸', '🚀', '🦾', '🛰️'], item: '🔩', items: 'bolts', wall: 'linear-gradient(#dfe9f7 0%, #c9d8ee 80%, #b9bfcc 80%)', trim: '#8a6fe8', liquid: '#f79256' }
     };
-    var card = '<div style="width:100%;height:100%;box-sizing:border-box;background:#ffffff;border:.7cqw solid ' + INK + ';border-radius:4.5cqw;box-shadow:0 1.1cqw 0 ' + INK + ';cursor:pointer"></div>';
+    var card = '<div style="width:100%;height:100%;box-sizing:border-box;background:#ffffff;border:.5cqw solid ' + K.EDGE + ';border-radius:4.5cqw;box-shadow:0 1.1cqw 0 ' + K.EDGE + ';cursor:pointer"></div>';
     var table = function (trim) {
-      return '<svg viewBox="0 0 36 22"><rect x="5" y="9" width="3" height="13" rx="1" fill="#9aa6a0"/><rect x="28" y="9" width="3" height="13" rx="1" fill="#9aa6a0"/><rect x="0" y="2" width="36" height="8" rx="3" fill="' + trim + '" stroke="' + INK + '" stroke-width=".8"/><rect x="2" y="3.4" width="32" height="2" rx="1" fill="rgba(255,255,255,.55)"/></svg>';
+      return '<svg viewBox="0 0 36 22"><rect x="5" y="9" width="3" height="13" rx="1" fill="#9aa6a0"/><rect x="28" y="9" width="3" height="13" rx="1" fill="#9aa6a0"/><rect x="0" y="2" width="36" height="8" rx="3" fill="' + trim + '" stroke="' + K.LINE + '" stroke-width=".8"/><rect x="2" y="3.4" width="32" height="2" rx="1" fill="rgba(255,255,255,.55)"/></svg>';
     };
     var decor = function (trim) {   // far layer: a window, a clock and a height chart on the wall
       return '<svg viewBox="0 0 46 40"><rect x="2" y="4" width="17" height="15" rx="2" fill="#eaf8ff" stroke="#ffffff" stroke-width="1.6"/><line x1="10.5" x2="10.5" y1="4" y2="19" stroke="#ffffff" stroke-width="1.2"/><line x1="2" x2="19" y1="11.5" y2="11.5" stroke="#ffffff" stroke-width="1.2"/>'
-        + '<circle cx="36" cy="10" r="6" fill="#ffffff" stroke="' + trim + '" stroke-width="1.4"/><line x1="36" x2="36" y1="10" y2="6.2" stroke="' + INK + '" stroke-width=".9" stroke-linecap="round"/><line x1="36" x2="38.6" y1="10" y2="11.4" stroke="' + INK + '" stroke-width=".9" stroke-linecap="round"/>'
+        + '<circle cx="36" cy="10" r="6" fill="#ffffff" stroke="' + trim + '" stroke-width="1.4"/><line x1="36" x2="36" y1="10" y2="6.2" stroke="' + K.LINE + '" stroke-width=".9" stroke-linecap="round"/><line x1="36" x2="38.6" y1="10" y2="11.4" stroke="' + K.LINE + '" stroke-width=".9" stroke-linecap="round"/>'
         + '<rect x="0" y="26" width="46" height="2.4" rx="1.2" fill="' + trim + '" opacity=".55"/></svg>';
     };
-    var beam = '<svg viewBox="0 0 44 20"><rect x="2" y="2.4" width="40" height="2.2" rx="1.1" fill="' + INK + '"/><circle cx="22" cy="3.5" r="2.4" fill="#ffd45c" stroke="' + INK + '" stroke-width=".8"/>'
-      + '<path d="M3 4.6L0 13h12L9 4.6" fill="none" stroke="' + INK + '" stroke-width=".7"/><path d="M-1 13h14a7 5 0 0 1-14 0Z" fill="#ffffff" stroke="' + INK + '" stroke-width=".8"/>'
-      + '<path d="M35 4.6L32 13h12L41 4.6" fill="none" stroke="' + INK + '" stroke-width=".7"/><path d="M31 13h14a7 5 0 0 1-14 0Z" fill="#ffffff" stroke="' + INK + '" stroke-width=".8"/></svg>';
+    var beam = '<svg viewBox="0 0 44 20"><rect x="2" y="2.4" width="40" height="2.2" rx="1.1" fill="' + INK + '"/><circle cx="22" cy="3.5" r="2.4" fill="#ffd45c" stroke="' + K.LINE + '" stroke-width=".8"/>'
+      + '<path d="M3 4.6L0 13h12L9 4.6" fill="none" stroke="' + K.LINE + '" stroke-width=".7"/><path d="M-1 13h14a7 5 0 0 1-14 0Z" fill="#ffffff" stroke="' + K.LINE + '" stroke-width=".8"/>'
+      + '<path d="M35 4.6L32 13h12L41 4.6" fill="none" stroke="' + K.LINE + '" stroke-width=".7"/><path d="M31 13h14a7 5 0 0 1-14 0Z" fill="#ffffff" stroke="' + K.LINE + '" stroke-width=".8"/></svg>';
 
     function shape(o, name, solo) {
       var num = function (v) { return typeof v === 'number' && isFinite(v); }, whole = function (v) { return num(v) && v % 1 === 0; };
@@ -130,9 +130,9 @@
           };
           var paintTabs = function () { menu.forEach(function (w) { if (tabs[w]) tabs[w].set({ html: chip(w === ward), w: 13, h: 10.6 }); }); };
           var bottle = function () {
-            var out = '<rect x="6" y="-8" width="8" height="5" rx="1.2" fill="' + INK + '"/><rect x="7" y="-4" width="6" height="5" fill="rgba(255,255,255,.3)" stroke="' + INK + '" stroke-width="1"/>', i, y;
-            for (i = 1; i < o.parts; i++) { y = fx(GH - GH * i / o.parts); out += '<line x1="0" x2="20" y1="' + y + '" y2="' + y + '" stroke="rgba(5,74,41,.3)" stroke-width=".45"/><line x1="0" x2="5" y1="' + y + '" y2="' + y + '" stroke="' + INK + '" stroke-width=".9"/>'; }
-            return '<svg viewBox="-1 -9 22 ' + (GH + 10) + '">' + out + '<rect x="0" y="0" width="20" height="' + GH + '" rx="3" fill="rgba(255,255,255,.2)" stroke="' + INK + '" stroke-width="1"/></svg>';
+            var out = '<rect x="6" y="-8" width="8" height="5" rx="1.2" fill="' + INK + '"/><rect x="7" y="-4" width="6" height="5" fill="rgba(255,255,255,.3)" stroke="' + K.LINE + '" stroke-width="1"/>', i, y;
+            for (i = 1; i < o.parts; i++) { y = fx(GH - GH * i / o.parts); out += '<line x1="0" x2="20" y1="' + y + '" y2="' + y + '" stroke="rgba(5,74,41,.3)" stroke-width=".45"/><line x1="0" x2="5" y1="' + y + '" y2="' + y + '" stroke="' + K.LINE + '" stroke-width=".9"/>'; }
+            return '<svg viewBox="-1 -9 22 ' + (GH + 10) + '">' + out + '<rect x="0" y="0" width="20" height="' + GH + '" rx="3" fill="rgba(255,255,255,.2)" stroke="' + K.LINE + '" stroke-width="1"/></svg>';
           };
           var move = function (by) {
             var rig = stage.get('rig');
@@ -201,7 +201,7 @@
             ask.set(solo ? 'Hmm, not quite ready yet.' : v > ans ? 'Oops, that is too much.' : 'Hmm, that is not enough.');
             if (!solo) {
               // the miss shows on the child's own work: a line on the bottle, a tipped scale
-              if (st === 'bottle') guide = stage.sprite({ html: '<svg viewBox="0 0 30 4"><line x1="0" x2="30" y1="2" y2="2" stroke="' + INK + '" stroke-width="1.2" stroke-dasharray="2.4 1.6"/></svg>', w: 30, h: 4, x: GX, y: GY - GH * ans / o.parts, z: 30 });
+              if (st === 'bottle') guide = stage.sprite({ html: '<svg viewBox="0 0 30 4"><line x1="0" x2="30" y1="2" y2="2" stroke="' + K.LINE + '" stroke-width="1.2" stroke-dasharray="2.4 1.6"/></svg>', w: 30, h: 4, x: GX, y: GY - GH * ans / o.parts, z: 30 });
               if (st === 'scale' && rig) rig.turn(v > ans ? 9 : -9);
               if (st === 'tray' && tray) tray.setLabel(v > ans ? 'Too many' : 'Too few');
             }

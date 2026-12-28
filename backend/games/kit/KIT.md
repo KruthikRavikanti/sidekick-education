@@ -624,13 +624,27 @@ stickers, the cheer for a run of first-try rounds, and the robot's solution and 
 (check one round's keys), `scene` (draw it, react to a miss and a win), `steps`, `check` and `trap`. Each shell file
 opens with a comment that lists every key with examples; the paragraphs here are a summary.
 
-**Lesson shells** (`frosting`, `wheel`, `snip`, `jelly`, `corners`) teach an idea before they ask about it. Their play
-step is a short picture lesson made with `S.shell.kit.watch(X, captions)`: one caption per picture, a fixed Next button,
+**Lesson shells** (`frosting`, `wheel`, `snip`, `jelly`, `corners`) teach an idea before they ask about it. `frosting` does it with
+the hands: slice, pull, lay the squares. In the other four the play step is a short picture lesson made with `S.shell.kit.watch(X, captions)`: one caption per picture, a fixed Next button,
 and the last tap starts the round. Round 1 then has the child redo the idea by hand with one or two tool keys (cut and
 line up, roll, snip and slide, pour, tear) before filling in a number with `S.shell.kit.dial`. Round 2 keeps a live
 picture, later rounds show it only after a miss. From round 2 on a 🎬 key on the ask card shows the lesson again, one
 picture a tap. Every number pad has one line under it that says what its keys do
 (`S.shell.kit.padNote`, which `dial` adds by itself). Circle answers are the number in front of π.
+
+**The look** (`shells/look.js`, `shells/art.json`) is shared by every shell and needs nothing from a game. A shell gets
+one line in `WORLDS`: `sky or wall | surface | how high the surface starts | three props | instrument | key`. From that
+line it gets a painted scene, a shelf or horizon of props, a drawn helper with three faces (chosen from the host emoji),
+a sign at the top that shows the round's `say` one sentence at a time (tap it for the next one, read aloud), dashed
+sticker slots and a sound button. Emoji in a shell are swapped for drawn pictures from `art.json` (Fluent Emoji by
+Microsoft, MIT licence); `frame.py` puts only the pictures a game can show into its page. A new emoji needs a new entry
+in `art.json`, otherwise the plain emoji shows. Sounds are made in the browser: `sound('pop' | 'tick' | 'ding' | 'no' |
+'yes' | 'toot' | 'chop')`, on the world's own instrument, plus one action sound per world for the big button (`FX`).
+
+**Hands on the picture.** `S.shell.kit.touch(stage, o)` lets a child drag, swipe or tap a part of the picture. It presses
+the shell's own keys, so the rules and the robot stay as they are, and the keys stay on screen for a child who cannot
+drag. `S.shell.kit.tape(X, y, o)` makes the green number sign slide (every number pad has it). Older shells have one
+line each in `HANDS` in `look.js`.
 
 **`reader`.** Robot Reader, for capital letters and punctuation. A sentence sits on word cards. Tap a word to give it a
 big first letter (or take it away). Tap the little card after a word to put a mark there. Then the reader reads the
@@ -765,8 +779,7 @@ and the child dials the third: Round keys: two of tower, far, rope (they must ma
 to 20), trap; teach, ask, why, win, say, hint or hints, tag.
 
 **`frosting`.** Frosting Factory, a lesson shell for the area of a circle (and, for mixed games, the way round its
-edge). The answer is always the number in front of π: frosting on a cookie of radius 4 is π × 16. Round keys: r (1 to 9)
-or d (2 to 18, even), edge, trap; teach, ask, why, win, say, hint or hints, tag.
+edge). Round keys: r (1 to 9) or d (2 to 18, even), edge, trap; teach, ask, why, win, say, hint or hints, tag.
 
 **`wheel`.** Paint Roller Road, a lesson shell for the way round a circle (circumference). A wheel with wet paint on its
 rim rolls along a road: one full turn paints a stripe exactly as long as the way round the wheel. Answers are the number
@@ -869,7 +882,7 @@ skill. "Proven" means a reference game in `data/games/shells/` passes the robot 
 | `giftwrap` | buy unit squares to cover every face of a box | surface area, nets of prisms, faces that cannot be seen | 6.G.A.4-2, 7.G.B.6-3 |
 | `toys` | slide, turn and flip a shape on a grid onto an outline | translations by a rule, rotations, reflections, congruence by rigid motions | 8.G.A.3-1, 8.G.A.2-1 |
 | `zip` | dial the third side of a right triangle | the Pythagorean theorem: hypotenuse or a leg | 8.G.B.7-1 |
-| `frosting` | watch a derivation, redo it by hand, then fill in the number in front of π | area of a circle, circumference, telling the two formulas apart | 7.G.B.4-2, 7.G.B.4-3 |
+| `frosting` | slice a cookie and lay radius squares on it, then stretch one square of frosting (or a candy rope) to the right size and pour | area of a circle, circumference, telling the two formulas apart | 7.G.B.4-2, 7.G.B.4-3 |
 | `wheel` | roll a wheel and measure the stripe it paints | circumference from diameter or radius, several turns, working back to the radius | 7.G.B.4-1 |
 | `snip` | cut and move a shape into one whose area you know | area of parallelograms, triangles and right triangles | 6.G.A.1-1, 6.G.A.1-3, 6.G.A.1-2 |
 | `jelly` | stack equal layers on a base of any shape | V = l x w x h, V = B x h, triangular prisms, cylinders | 5.MD.C.5-2, 5.MD.C.5-1, 8.G.C.9-1 |

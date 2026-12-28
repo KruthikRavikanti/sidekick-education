@@ -86,7 +86,7 @@
             var full = r.build ? w * d * h : poured ? Math.min(n, w * d * h) : w * d * h, dry = !r.build && poured && n < w * d * h;
             for (j = 0; j < h; j++) for (kk = 0; kk < d; kk++) for (i = 0; i < w; i++) {
               var idx = j * w * d + kk * w + i, wet = idx < full, lift = j * gap, P = function (a, b, c) { return pt(a, b, c, lift); };
-              var top = wet ? '#9fe0ff' : dry ? '#ffd9cf' : '#eef7fb', left = wet ? '#57b9ea' : dry ? '#f3b3a3' : '#d7e6ee', right = wet ? '#3f93d2' : dry ? '#e2907c' : '#c3d6e0', st = 'stroke="' + INK + '" stroke-width=".28" stroke-linejoin="round"';
+              var top = wet ? '#9fe0ff' : dry ? '#ffd9cf' : '#eef7fb', left = wet ? '#57b9ea' : dry ? '#f3b3a3' : '#d7e6ee', right = wet ? '#3f93d2' : dry ? '#e2907c' : '#c3d6e0', st = 'stroke="' + K.LINE + '" stroke-width=".28" stroke-linejoin="round"';
               out += '<polygon points="' + P(i, kk, j + 1) + ' ' + P(i + 1, kk, j + 1) + ' ' + P(i + 1, kk + 1, j + 1) + ' ' + P(i, kk + 1, j + 1) + '" fill="' + top + '" ' + st + '/>'
                 + '<polygon points="' + P(i, kk + 1, j + 1) + ' ' + P(i + 1, kk + 1, j + 1) + ' ' + P(i + 1, kk + 1, j) + ' ' + P(i, kk + 1, j) + '" fill="' + left + '" ' + st + '/>'
                 + '<polygon points="' + P(i + 1, kk, j + 1) + ' ' + P(i + 1, kk + 1, j + 1) + ' ' + P(i + 1, kk + 1, j) + ' ' + P(i + 1, kk, j) + '" fill="' + right + '" ' + st + '/>';
@@ -117,7 +117,7 @@
           var bag = r.build ? null : stage.sprite({ html: '', w: 50, h: 9.6, x: 50, y: 117, z: 8, hidden: gate }); if (bag) { bag.el.style.pointerEvents = 'none'; keys.push(bag); }
           var dots = [];
           if (gate) FISH.forEach(function (e, i) {
-            dots.push(stage.sprite({ id: 'pick' + (i + 1), html: '<div style="width:100%;height:100%;box-sizing:border-box;border-radius:50%;background:#ffffff;border:.6cqw solid ' + INK + ';box-shadow:0 .8cqw 0 ' + INK + ';display:flex;align-items:center;justify-content:center;font-size:8cqw;line-height:1;cursor:pointer">' + e + '</div>', w: 13.6, h: 13.6, x: 11.5 + i * 15.4, y: 106, z: 12, label: 'Pick this sea friend', tap: function () {
+            dots.push(stage.sprite({ id: 'pick' + (i + 1), html: '<div style="width:100%;height:100%;box-sizing:border-box;border-radius:50%;background:#ffffff;border:.4cqw solid ' + K.EDGE + ';box-shadow:0 .8cqw 0 ' + K.EDGE + ';display:flex;align-items:center;justify-content:center;font-size:8cqw;line-height:1;cursor:pointer">' + e + '</div>', w: 13.6, h: 13.6, x: 11.5 + i * 15.4, y: 106, z: 12, label: 'Pick this sea friend', tap: function () {
               if (step !== 0) return; kind = i; step = 1; dots.forEach(function (dd) { dd.hide(); }); pet.set({ emoji: FISH[kind] }); pet.show(); pet.pop(); sound('ding'); ask.set(LINES[1]); draw();
             } }));
           });
@@ -126,11 +126,11 @@
           var hand = stage.sprite({ emoji: '👆', size: 8, x: 50, y: 50, z: 25, float: true }); hand.el.style.pointerEvents = 'none'; hand.hide();
           var draw = function () {
             view.set({ html: viewSvg(), w: 100, h: 66 });
-            var box = function (t) { return '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fffdf7;border:.5cqw solid ' + INK + ';border-radius:2cqw;font:700 4.6cqw/1 Fredoka,sans-serif;color:' + INK + '">' + t + '</div>'; };
+            var box = function (t) { return '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fffdf7;border:.4cqw solid ' + K.EDGE + ';border-radius:2cqw;font:700 4.6cqw/1 Fredoka,sans-serif;color:' + INK + '">' + t + '</div>'; };
             outs.forEach(function (sp, i) { sp.set({ html: box(dm[i] + '<span style="font-size:2.3cqw;margin-top:.3cqw">' + ['wide', 'deep', 'tall'][i] + '</span>'), w: 10.6, h: 12 }); });
             var show = started() && (teach >= 1 || help);
             note.set({ html: show ? '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font:700 3.8cqw/1 Fredoka,sans-serif;color:' + INK + '">' + dm[0] + ' × ' + dm[1] + ' × ' + dm[2] + (r.build && (teach >= 2 || help) ? ' = ' + dm[0] * dm[1] * dm[2] : '') + '</div>' : '', w: 80, h: 8 });
-            if (bag) bag.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:1.6cqw;background:#1f2d3a;border-radius:99px;font:700 4.8cqw/1 Fredoka,sans-serif;color:#ffd45c"><span style="font-size:4.2cqw">💧</span>' + (n || '?') + '</div>', w: 50, h: 9.6 });
+            if (bag) bag.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:1.6cqw;background:#245a3e;box-shadow:0 0 0 .6cqw #c98a52,0 1.3cqw 1.6cqw rgba(84,40,10,.26);border-radius:99px;font:700 4.8cqw/1 Fredoka,sans-serif;color:#ffd45c"><span style="font-size:4.2cqw">💧</span>' + (n || '?') + '</div>', w: 50, h: 9.6 });
             state.data.key = String(dm); state.data.n = n; state.data.moved = moved; state.data.started = started();
             var at = null, i;
             if (!solo && !won && !poured) {
@@ -148,7 +148,7 @@
             mark(false); sound('no'); help = true; feel('🤔'); host.shake();
             if (r.build) { draw(); view.shake(); ask.set(solo ? 'That tank does not fit!' : r.tall != null && dm[2] !== r.tall ? 'It is ' + dm[2] + ' tall. It must be ' + r.tall + '!' : dm[0] + ' × ' + dm[1] + ' × ' + dm[2] + ' = ' + dm[0] * dm[1] * dm[2] + '. ' + FISH[kind] + ' needs ' + r.room + '!'); sk.after(4200, function () { if (mine !== wave || won) return; ask.set(askFor()); }); return; }
             poured = true; draw(); view.pop(); if (n > r.ans) stage.burst(50, 40, ['💦', '💦']);
-            ask.set(solo ? (n < r.ans ? 'Not enough water!' : 'It spilled!') : n < r.ans ? (r.ans - n) + ' cubes short!' : (n - r.ans) + ' spill out! 💦');
+            ask.set(solo ? (n < r.ans ? 'Not enough water!' : 'It spilled!') : n < r.ans ? (r.ans - n) + (r.ans - n === 1 ? ' cube short!' : ' cubes short!') : (n - r.ans) + (n - r.ans === 1 ? ' spills out! 💦' : ' spill out! 💦'));
             sk.after(4400, function () { if (mine !== wave || won) return; poured = false; draw(); ask.set(askFor()); });
           };
           onDone = function () {

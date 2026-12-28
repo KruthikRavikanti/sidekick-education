@@ -32,7 +32,7 @@
         return { from: from, to: to, add: o.to != null ? null : o.add, trap: o.trap, start: o.lobby && o.to == null ? 0 : from };
       },
       data: function (G) { return { at: G.r.start }; },
-      say: function (G) { return G.r.add == null ? 'Ride the elevator and walk the hall to the right room. Then knock.' : 'Up one floor is 10 more. One door along is 1 more. Go to the answer room. Then knock.'; },
+      say: function (G) { return G.r.add == null ? 'Swipe up or down to ride. Swipe sideways to walk. Stop at the right room.' : 'Up one floor is 10 more. One door along is 1 more. Swipe to the answer room.'; },
       ask: function (G) { var r = G.r; return r.add == null ? 'Take the snack to room ' + r.to + '!' : r.add === 10 ? '10 more than ' + r.from + '!' : r.add === -10 ? '10 less than ' + r.from + '!' : r.from + (r.add > 0 ? ' + ' + r.add : ' − ' + (-r.add)) + '!'; }, action: 'Knock!',
       win: function (G) { var r = G.r; return r.add == null ? 'Yes! Room ' + r.to + ': floor ' + Math.floor(r.to / 10) * 10 + ', door ' + r.to % 10 + '.' : 'Yes! ' + r.from + (r.add > 0 ? ' + ' + r.add : ' − ' + (-r.add)) + ' = ' + r.to + '.'; },
       why: function (G) { return G.r.add == null ? 'The first digit is the floor (tens). The last digit is the door (ones).' : 'Tens change the floor. Ones change the door. Which do you need here?'; },
@@ -50,6 +50,7 @@
         var go = function (dv, edge) { return function () { if (edge(d.at)) { sound('no'); hop.shake(); return; } d.at += dv; d.moved = true; open = -1; sound(Math.abs(dv) === 10 ? 'pop' : 'tick'); }; };
         X.key('west', '◀ 1', 13, 21, false, 'One door back', go(-1, function (n) { return n % 10 === 0; }), 4.6, 104); X.key('east', '1 ▶', 37, 21, true, 'One door along', go(1, function (n) { return n % 10 === 9; }), 4.6, 104);
         X.key('south', '▼ 10', 63, 21, false, 'Down one floor', go(-10, function (n) { return n < 10; }), 4.6, 104); X.key('north', '▲ 10', 87, 21, true, 'Up one floor', go(10, function (n) { return n >= 90; }), 4.6, 104);
+        K.touch(st, { x: 10, y: 25, w: 86, h: 70, z: 8, on: function () { return X.started() && !X.won(); }, left: 'west', right: 'east', up: 'north', down: 'south' });
         X.play({ emoji: '🔔', size: 16, x: 50, y: 62, label: 'The desk bell', onTap: function () { sound('ding'); st.burst(50, 50, ['🎵']); } });
         return {
           picked: function () { hop.set({ emoji: X.pick() }); },
@@ -57,7 +58,7 @@
             var out = '', n, all = X.teach >= 1 || X.help;
             for (n = 0; n < 100; n++) {
               var x = X0 + (n % 10) * CW, y = Y0 - 25 + (9 - Math.floor(n / 10)) * CH, here = n === d.at;
-              out += '<rect x="' + (x + 0.3) + '" y="' + (y + 0.3) + '" width="' + (CW - 0.6) + '" height="' + (CH - 0.6) + '" rx=".9" fill="' + (n === open ? '#ffd45c' : here ? '#fff3c4' : '#fffdf7') + '" stroke="' + INK + '" stroke-width="' + (here ? '.55' : '.25') + '"/>';
+              out += '<rect x="' + (x + 0.3) + '" y="' + (y + 0.3) + '" width="' + (CW - 0.6) + '" height="' + (CH - 0.6) + '" rx=".9" fill="' + (n === open ? '#ffd45c' : here ? '#fff3c4' : '#fffdf7') + '" stroke="' + K.LINE + '" stroke-width="' + (here ? '.55' : '.25') + '"/>';
               if ((all && !here) || n === open) out += K.txt(x + CW / 2, y + CH / 2 + 1.2, n, 3.2, n === open ? INK : '#6b7a70');
             }
             for (n = 0; n < 10; n++) { out += K.txt(X0 - 1.2, Y0 - 25 + (9 - n) * CH + CH / 2 + 1.2, n * 10, 2.9, INK, 'end'); out += K.txt(X0 + n * CW + CW / 2, Y0 - 25 + 10 * CH + 3.6, n, 2.9); }

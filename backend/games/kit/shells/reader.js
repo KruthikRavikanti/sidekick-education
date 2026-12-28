@@ -54,7 +54,7 @@
         var SW = 9.8, ww = now.map(function (t) { return Math.max(11, (t.low.length + (slots ? 0 : t.mark.length)) * 2.7 + 3.6); });
         var pair = K.flow(now, { y: 36, widths: ww.map(function (w) { return slots ? w + 0.8 + SW : w; }), rowH: 12.8, gap: 2 }), pos = [], words = [], dots = [], rows = pair.rows, ry = 36 + rows * 12.8 + 12;
         pair.forEach(function (p, i) { if (slots) { pos[i * 2] = { x: p.x - (0.8 + SW) / 2, y: p.y, w: ww[i] }; pos[i * 2 + 1] = { x: p.x + p.w / 2 - SW / 2, y: p.y, w: SW }; } else pos[i] = { x: p.x, y: p.y, w: ww[i] }; });
-        var face = function (text, on, hot, size) { return '<div style="width:100%;height:100%;box-sizing:border-box;display:grid;place-items:center;font:700 ' + size + 'cqw/1 Fredoka,sans-serif;color:' + INK + ';background:' + (hot ? '#ffe9a6' : on ? '#ffffff' : '#f3f0e6') + ';border:.55cqw solid ' + (hot ? '#e8590c' : INK) + ';border-radius:2.4cqw;box-shadow:0 .7cqw 0 ' + INK + ';cursor:pointer">' + text + '</div>'; };
+        var face = function (text, on, hot, size) { return '<div style="width:100%;height:100%;box-sizing:border-box;display:grid;place-items:center;font:700 ' + size + 'cqw/1 Fredoka,sans-serif;color:' + INK + ';background:' + (hot ? '#ffe9a6' : on ? '#ffffff' : '#f3f0e6') + ';border:.55cqw solid ' + (hot ? '#e8590c' : INK) + ';border-radius:2.4cqw;box-shadow:0 .7cqw 0 ' + K.EDGE + ';cursor:pointer">' + text + '</div>'; };
         now.forEach(function (t, i) {
           var p = pos[slots ? i * 2 : i];
           words.push(X.g(st.sprite({ id: 'w' + (i + 1), html: '', w: p.w, h: 11, x: p.x, y: p.y, z: 6, label: 'Word ' + (i + 1) + ': ' + t.low, tap: X.act(function (sp) { t.cap = !t.cap; X.d.moved = true; sound(t.cap ? 'pop' : 'tick'); sp.pop(); }) })));
@@ -80,7 +80,7 @@
           picked: function () { bot.set({ emoji: X.pick() }); },
           draw: function () {
             now.forEach(function (t, i) { var bad = X.help && !X.won() && X.d.flag === 'w' + i; words[i].set({ html: face(show(t, t.cap) + (slots ? '' : t.mark), true, bad, t.low.length > 7 ? 3.9 : 4.7), w: pos[slots ? i * 2 : i].w, h: 11 }); if (slots) dots[i].set({ html: face(t.mark || '<span style="opacity:.25">·</span>', !!t.mark, X.help && !X.won() && X.d.flag === 's' + i, 6.4), w: pos[i * 2 + 1].w, h: 11 }); });
-            bubble.set({ html: heard ? '<div style="width:100%;height:100%;box-sizing:border-box;display:grid;place-items:center;text-align:center;padding:0 2cqw;background:#ffffff;border:.5cqw solid ' + INK + ';border-radius:3cqw;font:600 3.5cqw/1.15 Fredoka,sans-serif;color:' + INK + '">' + heard + '</div>' : '', w: 56, h: 16 });
+            bubble.set({ html: heard ? '<div style="width:100%;height:100%;box-sizing:border-box;display:grid;place-items:center;text-align:center;padding:0 2cqw;background:#ffffff;border:.4cqw solid ' + K.EDGE + ';border-radius:3cqw;font:600 3.5cqw/1.15 Fredoka,sans-serif;color:' + INK + '">' + heard + '</div>' : '', w: 56, h: 16 });
             X.d.key = r.key(now);
           },
           point: function () {

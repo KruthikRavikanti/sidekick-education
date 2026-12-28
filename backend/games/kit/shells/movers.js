@@ -66,8 +66,8 @@
       var tag = str(o.tag || spec.tag || 'known_slip');
       var askFor = function () {
         var t = TOYS[toy][1];
-        return str(o.ask || (count ? 'This truck has ' + r.boxes + ' boxes of ten and ' + r.loose + ' loose ' + t + '. How many ' + t + ' is that?'
-          : FRIEND + ' packed ' + (teach >= 1 ? r.n + ' ' + t + ': ' : '') + r.boxes + ' boxes and ' + r.loose + ' loose' + (teach >= 1 ? '' : ' ' + t) + '. Your truck fits only ' + r.cap + ' boxes. Load the same number of ' + t + '.'));
+        return str(o.ask || (count ? 'This truck has ' + r.boxes + (r.boxes === 1 ? ' box' : ' boxes') + ' of ten and ' + r.loose + ' loose ' + t + '. How many ' + t + ' is that?'
+          : FRIEND + ' packed ' + (teach >= 1 ? r.n + ' ' + t + ': ' : '') + r.boxes + (r.boxes === 1 ? ' box' : ' boxes') + ' and ' + r.loose + ' loose. Your truck fits only ' + r.cap + (r.cap === 1 ? ' box' : ' boxes') + '. Load the same number of ' + t + '.'));
       };
       return {
         id: 'move' + (index + 1), phase: solo ? 'solo' : 'guided', action: count ? 'That many!' : 'Drive off!', scene: 'paper', height: count ? 100 : 116,
@@ -96,12 +96,12 @@
             var t = TOYS[toy], c = t[2], base = 'width:' + s + 'cqw;height:' + s + 'cqw;box-sizing:border-box;flex:none;display:block';
             if (ghost) return '<span style="' + base + ';border-radius:50%;border:.3cqw dashed #c9c0aa"></span>';
             if (t[3]) return '<span style="' + base + ';display:grid;place-items:center;font-size:' + (s * 0.86).toFixed(2) + 'cqw;line-height:1">' + t[3] + '</span>';
-            if (t[0] === 'block') return '<span style="' + base + ';border-radius:.7cqw;background:' + c + ';border:.3cqw solid ' + INK + ';box-shadow:inset 0 .6cqw 0 rgba(255,255,255,.35)"></span>';
+            if (t[0] === 'block') return '<span style="' + base + ';border-radius:.7cqw;background:' + c + ';border:.4cqw solid ' + K.EDGE + ';box-shadow:inset 0 .6cqw 0 rgba(255,255,255,.35)"></span>';
             if (t[0] === 'ring') return '<span style="' + base + ';border-radius:50%;border:1cqw solid ' + c + ';outline:.25cqw solid ' + INK + ';outline-offset:-.1cqw"></span>';
-            if (t[0] === 'duck') return '<svg viewBox="0 0 20 20" style="' + base + '"><ellipse cx="9.5" cy="13" rx="8" ry="5.4" fill="' + c + '" stroke="' + INK + '" stroke-width="1"/><circle cx="14" cy="6.4" r="4.2" fill="' + c + '" stroke="' + INK + '" stroke-width="1"/><path d="M17.6 6.2l2.2 1-2.2 1z" fill="#e8590c"/><circle cx="14.8" cy="5.6" r=".8" fill="' + INK + '"/></svg>';
-            return '<span style="' + base + ';border-radius:50%;border:.3cqw solid ' + INK + ';background:linear-gradient(180deg,' + c + ' 0 38%,#fff 38% 62%,' + c + ' 62%)"></span>';
+            if (t[0] === 'duck') return '<svg viewBox="0 0 20 20" style="' + base + '"><ellipse cx="9.5" cy="13" rx="8" ry="5.4" fill="' + c + '" stroke="' + K.LINE + '" stroke-width="1"/><circle cx="14" cy="6.4" r="4.2" fill="' + c + '" stroke="' + K.LINE + '" stroke-width="1"/><path d="M17.6 6.2l2.2 1-2.2 1z" fill="#e8590c"/><circle cx="14.8" cy="5.6" r=".8" fill="' + INK + '"/></svg>';
+            return '<span style="' + base + ';border-radius:50%;border:.4cqw solid ' + K.EDGE + ';background:linear-gradient(180deg,' + c + ' 0 38%,#fff 38% 62%,' + c + ' 62%)"></span>';
           };
-          var boxHtml = function (s, ghost) { return ghost ? '<span style="width:' + s + 'cqw;height:' + s + 'cqw;box-sizing:border-box;flex:none;border-radius:1cqw;border:.4cqw dashed #b8ae96"></span>' : '<span style="width:' + s + 'cqw;height:' + s + 'cqw;box-sizing:border-box;flex:none;border-radius:1cqw;border:.4cqw solid ' + INK + ';background:linear-gradient(90deg,transparent 42%,#e9c98a 42% 58%,transparent 58%),#d9a25f;display:grid;place-items:center;font:700 ' + (s * 0.42).toFixed(2) + 'cqw/1 Fredoka,sans-serif;color:' + INK + '">10</span>'; };
+          var boxHtml = function (s, ghost) { return ghost ? '<span style="width:' + s + 'cqw;height:' + s + 'cqw;box-sizing:border-box;flex:none;border-radius:1cqw;border:.4cqw dashed #b8ae96"></span>' : '<span style="width:' + s + 'cqw;height:' + s + 'cqw;box-sizing:border-box;flex:none;border-radius:1cqw;border:.4cqw solid ' + K.EDGE + ';background:linear-gradient(90deg,transparent 42%,#e9c98a 42% 58%,transparent 58%),#d9a25f;display:grid;place-items:center;font:700 ' + (s * 0.42).toFixed(2) + 'cqw/1 Fredoka,sans-serif;color:' + INK + '">10</span>'; };
           var strip = function (b, l) { var out = '', i; for (i = 0; i < b; i++) out += '<span style="width:8cqw;height:2.2cqw;flex:none;box-sizing:border-box;border-radius:.5cqw;background:#d9a25f;border:.25cqw solid ' + INK + '"></span>'; for (i = 0; i < l; i++) out += '<span style="width:.8cqw;height:2cqw;flex:none;box-sizing:border-box;background:' + TOYS[toy][2] + ';border:.15cqw solid ' + INK + '"></span>'; return '<div style="display:flex;gap:.15cqw;align-items:center;overflow:hidden;width:100%">' + out + '</div>'; };
           var truckHtml = function (t, color, name, slots, shown) {
             var boxes = '', toys = '', i, n = t.b * 10 + t.l;
@@ -109,12 +109,12 @@
             for (i = 0; i < Math.max(t.b, slots || 0); i++) boxes += boxHtml(bs, i >= t.b);
             for (i = 0; i < t.l; i++) toys += toyHtml(ts);
             return '<div style="width:100%;height:100%;display:flex;align-items:flex-end;gap:.8cqw;position:relative">'
-              + '<div style="flex:1;height:calc(100% - 4.6cqw);margin-bottom:4.6cqw;box-sizing:border-box;border:.6cqw solid ' + INK + ';border-radius:2.6cqw;background:#fffdf7;padding:.7cqw 1.4cqw;display:flex;flex-direction:column;justify-content:center;gap:.7cqw;position:relative;overflow:hidden">'
+              + '<div style="flex:1;height:calc(100% - 4.6cqw);margin-bottom:4.6cqw;box-sizing:border-box;border:.4cqw solid ' + K.EDGE + ';border-radius:2.6cqw;background:#fffdf7;padding:.7cqw 1.4cqw;display:flex;flex-direction:column;justify-content:center;gap:.7cqw;position:relative;overflow:hidden">'
               + '<div style="display:flex;align-items:center;justify-content:space-between;font:600 2.7cqw/1 Fredoka,sans-serif;color:#6b6252"><span>' + name + '</span>' + (shown != null ? '<span style="background:#ffd45c;border:.35cqw solid ' + INK + ';border-radius:99px;padding:.2cqw 1.6cqw;font:700 3.2cqw/1.2 Fredoka,sans-serif;color:' + INK + '">' + shown + '</span>' : '') + '</div>'
               + '<div style="display:flex;gap:.6cqw;align-items:center;min-height:' + bs + 'cqw">' + boxes + (counted ? '<span style="margin-left:auto;font:700 2.8cqw/1 Fredoka,sans-serif;color:' + INK + ';white-space:nowrap">' + t.b + (t.b === 1 ? ' box' : ' boxes') + '</span>' : '') + '</div>'
               + '<div style="display:flex;gap:1cqw;align-items:center;min-height:' + ts + 'cqw"><div style="display:grid;grid-template-columns:repeat(10,' + ts + 'cqw);gap:.35cqw">' + (toys || toyHtml(ts, true)) + '</div>' + (counted ? '<span style="margin-left:auto;font:700 2.8cqw/1 Fredoka,sans-serif;color:' + INK + ';white-space:nowrap">' + t.l + ' loose</span>' : '') + '</div>'
               + (lineup ? strip(t.b, t.l) : '') + '</div>'
-              + '<div style="width:12cqw;height:56%;box-sizing:border-box;margin-bottom:4.6cqw;background:' + color + ';border:.6cqw solid ' + INK + ';border-radius:2.4cqw 3.6cqw 1.2cqw 1.2cqw;position:relative"><span style="position:absolute;left:1.6cqw;top:1.4cqw;right:1.4cqw;height:38%;background:#dff3ff;border:.4cqw solid ' + INK + ';border-radius:1cqw 2cqw .6cqw .6cqw"></span></div>'
+              + '<div style="width:12cqw;height:56%;box-sizing:border-box;margin-bottom:4.6cqw;background:' + color + ';border:.4cqw solid ' + K.EDGE + ';border-radius:2.4cqw 3.6cqw 1.2cqw 1.2cqw;position:relative"><span style="position:absolute;left:1.6cqw;top:1.4cqw;right:1.4cqw;height:38%;background:#dff3ff;border:.4cqw solid ' + K.EDGE + ';border-radius:1cqw 2cqw .6cqw .6cqw"></span></div>'
               + [10, 62, 88].map(function (x) { return '<span style="position:absolute;left:' + x + '%;bottom:0;width:5.6cqw;height:5.6cqw;box-sizing:border-box;border-radius:50%;background:#2b2f36;border:1.2cqw solid #5b6470"></span>'; }).join('') + '</div>';
           };
           var AY = count ? 54.6 : 51.6, AH = count ? 31 : 27, BY = 82.6, BH = 31;
@@ -125,7 +125,7 @@
             var showA = count ? null : (teach >= 1 || lineup ? r.n + ' ' + TOYS[toy][1] : null), showB = teach === 2 || lineup || won ? (B.b * 10 + B.l) + ' ' + TOYS[toy][1] : teach === 1 ? '? ' + TOYS[toy][1] : null;
             ta.set({ html: truckHtml(A, '#3fb6a8', count ? 'The truck' : FRIEND + "'s truck", 0, count && won ? r.n + ' ' + TOYS[toy][1] : showA), w: 94, h: AH });
             if (tb) tb.set({ html: truckHtml(B, '#ff8a5c', 'Your truck · room for ' + r.cap + ' boxes', r.cap, showB), w: 94, h: BH });
-dialBox.forEach(function (sp, k) { var lead = num.slice(0, k + 1).every(function (v) { return v === 0; }) && k < 2; sp.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:grid;place-items:center;border:.6cqw solid ' + INK + ';border-radius:2cqw;background:#fffdf7;font:700 5.6cqw/1 Fredoka,sans-serif;color:' + (lead ? '#c9c0aa' : INK) + '"><div style="text-align:center">' + num[k] + '<div style="font:600 1.7cqw/1 Fredoka,sans-serif;color:#8a8170;margin-top:.4cqw">' + ['hundreds', 'tens', 'ones'][k] + '</div></div></div>', w: 10, h: 10.6 }); });
+dialBox.forEach(function (sp, k) { var lead = num.slice(0, k + 1).every(function (v) { return v === 0; }) && k < 2; sp.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:grid;place-items:center;border:.4cqw solid ' + K.EDGE + ';border-radius:2cqw;background:#fffdf7;font:700 5.6cqw/1 Fredoka,sans-serif;color:' + (lead ? '#c9c0aa' : INK) + '"><div style="text-align:center">' + num[k] + '<div style="font:600 1.7cqw/1 Fredoka,sans-serif;color:#8a8170;margin-top:.4cqw">' + ['hundreds', 'tens', 'ones'][k] + '</div></div></div>', w: 10, h: 10.6 }); });
             keys.forEach(function (q) { q.sp.set({ html: tile(q.text, q.live(), q.size), w: q.w, h: 10.4 }); });
             job.data.ab = A.b; job.data.al = A.l; job.data.bb = B.b; job.data.bl = B.l; job.data.pick = +num.join('');
           };

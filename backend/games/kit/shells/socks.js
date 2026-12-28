@@ -38,7 +38,7 @@
         return { twins: false, n: n, par: n % 2 ? 'odd' : 'even' };
       },
       data: function () { return { n: 0, par: '', h: [], l: 0, r: 0 }; },
-      say: function (G) { return G.r.twins ? 'Give each twin socks until all ' + G.r.n + ' are handed out and both twins have the same.' : 'Hang the socks up in pairs. Even means every sock has a partner. Odd means one sock is left over.'; },
+      say: function (G) { return G.r.twins ? 'Hand out all ' + G.r.n + ' socks. Both twins must get the same.' : 'Hang the socks up in pairs. Even means every sock has a partner. Odd means one sock is left over.'; },
       ask: function (G) { return G.r.twins ? G.r.n + ' for two twins. The same for each!' : 'Hang up ' + G.r.n + '. Is ' + G.r.n + ' odd or even?'; }, action: 'Done!',
       win: function (G) { var r = G.r, p = Math.floor(r.n / 2); return r.twins ? 'Yes! ' + p + ' + ' + p + ' = ' + r.n + '. An even number is two equal groups.' : r.n % 2 ? 'Yes! ' + r.n + ' is odd: ' + p + ' pairs and one left over.' : 'Yes! ' + r.n + ' is even: ' + p + ' pairs and none left over.'; },
       why: function (G) { return G.r.twins ? 'Hand out every sock. Then look: do both twins have the same number?' : 'Look at the line. Does every sock have a partner? Then it is even. Is one left over? Then it is odd.'; },

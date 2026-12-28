@@ -95,16 +95,15 @@
             if (won) return;
             var x = pos[0] + dx, y = pos[1] + dy;
             if (x < 0 || y < 0 || x >= n || y >= n) { ride.shake(); return; }
-            if (!undo) { trail.push({ at: pos.slice(), dot: stage.sprite({ html: '<svg viewBox="0 0 4 4"><circle cx="2" cy="2" r="1.6" fill="#ffd45c" stroke="' + INK + '" stroke-width=".5"/></svg>', w: 3.4, h: 3.4, x: px(pos[0]), y: py(pos[1]), z: 5 }) }); }
+            if (!undo) { trail.push({ at: pos.slice(), dot: stage.sprite({ html: '<svg viewBox="0 0 4 4"><circle cx="2" cy="2" r="1.6" fill="#ffd45c" stroke="' + K.LINE + '" stroke-width=".5"/></svg>', w: 3.4, h: 3.4, x: px(pos[0]), y: py(pos[1]), z: 5 }) }); }
             pos = [x, y]; ride.moveTo(px(x), py(y)); ride.data.at = key(pos); ride.data.moved = true;
             wave += 1; if (pin) { pin.remove(); pin = null; } ask.set(askText); feel('👀'); read();
           };
           [['west', '⬅️', -1, 0], ['south', '⬇️', 0, -1], ['north', '⬆️', 0, 1], ['east', '➡️', 1, 0]].forEach(function (d, k) {
-            stage.sprite({ id: d[0], html: chip(true), w: 13.6, h: 11.6, x: 24 + k * 15.4, y: 114.5, z: 9, label: 'Drive ' + d[0], tap: function () { go(d[2], d[3]); } });
+            stage.sprite({ id: d[0], html: K.tile('', true, 4), w: 13.6, h: 11.6, x: 24 + k * 15.4, y: 114.5, z: 9, label: 'Drive ' + d[0], tap: function () { go(d[2], d[3]); } });
             stage.sprite({ emoji: d[1], size: 6.4, x: 24 + k * 15.4, y: 114.3, z: 10 });
           });
-          stage.sprite({ id: 'back', html: chip(false, true), w: 11.6, h: 11.6, x: 89, y: 114.5, z: 9, label: 'Go back one block', tap: function () { var last = trail.pop(); if (!last) { ride.shake(); return; } last.dot.remove(); go(last.at[0] - pos[0], last.at[1] - pos[1], true); } });
-          stage.sprite({ emoji: '↩️', size: 5.4, x: 89, y: 114.3, z: 10 });
+          stage.sprite({ id: 'back', html: K.tile('↩', false, 5), w: 11.6, h: 11.6, x: 89, y: 114.5, z: 9, label: 'Go back one block', tap: function () { var last = trail.pop(); if (!last) { ride.shake(); return; } last.dot.remove(); go(last.at[0] - pos[0], last.at[1] - pos[1], true); } });
 
           var mark = function (good) {
             if (tally[index] === undefined) tally[index] = good;

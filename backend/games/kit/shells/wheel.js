@@ -57,7 +57,7 @@
         var view = st.sprite({ html: '', w: 100, h: 62, x: 50, y: 56, z: 3, label: 'The road' }); view.el.style.pointerEvents = 'none';
         var W = K.watch(X, CAPS);
         var read = X.g(st.sprite({ html: '', w: 56, h: 9.5, x: tools ? 40 : 50, y: 94, z: 6, label: 'Your number' })); read.el.style.pointerEvents = 'none';
-        var D = K.dial(X);
+        var D = K.dial(X, { tapeX: tools ? 40 : 50 });
         if (tools) X.key('roll', 'roll ⟳', 84, 28, true, 'Roll the wheel a quarter turn', function () { if (q >= 4 * r.turns) { sound('no'); return; } q += 1; sound(q % 4 ? 'tick' : 'ding'); }, 4.2, 94, 10);
         // a wheel of screen radius w that has rolled `turn` turns from x0, on a road at height y, with its stripe
         var scene = function (x0, y, w, turn, label, stripeTo) {
@@ -67,7 +67,7 @@
           for (i = 0; i < 2; i++) s += '<line x1="' + (cx - w * Math.cos(a + i * Math.PI / 2)) + '" y1="' + (y - w - 0.8 - w * Math.sin(a + i * Math.PI / 2)) + '" x2="' + (cx + w * Math.cos(a + i * Math.PI / 2)) + '" y2="' + (y - w - 0.8 + w * Math.sin(a + i * Math.PI / 2)) + '" stroke="' + (i ? '#adb5bd' : '#d6336c') + '" stroke-width="' + (i ? 0.4 : 0.9) + '"/>';
           return s + (label ? K.txt(Math.max(12, Math.min(86, cx)), y - 2 * w - 3, label, 4, '#d6336c') : '');
         };
-        var ruler = function (x0, y, w, turns, tag) { var s = '', n = Math.floor(Math.PI * turns), i; for (i = 0; i <= n; i++) s += '<line x1="' + (x0 + i * 2 * w) + '" y1="' + (y - 2) + '" x2="' + (x0 + i * 2 * w) + '" y2="' + (y + 2) + '" stroke="' + INK + '" stroke-width=".5"/>' + (i < n ? '<line x1="' + (x0 + i * 2 * w + 0.6) + '" y1="' + y + '" x2="' + (x0 + (i + 1) * 2 * w - 0.6) + '" y2="' + y + '" stroke="#d6336c" stroke-width=".8"/>' + (tag && w > 4 ? K.txt(x0 + (i + 0.5) * 2 * w, y + 4.8, tag, 3.4, '#d6336c') : '') : ''); return s + K.txt(Math.min(93, x0 + turns * 2 * Math.PI * w + 1), y - 2.6, '+ a bit', 2.8, '#e8590c'); };
+        var ruler = function (x0, y, w, turns, tag) { var s = '', n = Math.floor(Math.PI * turns), i; for (i = 0; i <= n; i++) s += '<line x1="' + (x0 + i * 2 * w) + '" y1="' + (y - 2) + '" x2="' + (x0 + i * 2 * w) + '" y2="' + (y + 2) + '" stroke="' + K.LINE + '" stroke-width=".5"/>' + (i < n ? '<line x1="' + (x0 + i * 2 * w + 0.6) + '" y1="' + y + '" x2="' + (x0 + (i + 1) * 2 * w - 0.6) + '" y2="' + y + '" stroke="#d6336c" stroke-width=".8"/>' + (tag && w > 4 ? K.txt(x0 + (i + 0.5) * 2 * w, y + 4.8, tag, 3.4, '#d6336c') : '') : ''); return s + K.txt(Math.min(93, x0 + turns * 2 * Math.PI * w + 1), y - 2.6, '+ a bit', 2.8, '#e8590c'); };
         return {
           draw: function () {
             var out = '', w, x0 = 8, f;
@@ -84,10 +84,10 @@
               if (r.find) out += K.txt(x0 + w + full / 2, 34, 'π × ' + r.stripe, 4, '#1c7ed6');
               if ((tools && q >= 4 * r.turns) || (shown && !r.find)) out += ruler(x0 + w, 38, w, r.turns, w > 5 ? 'across' : '') + K.txt(50, 46.6, r.turns > 1 ? r.turns + ' turns, each one π × across' : 'the stripe is π × across', 3.3, '#1c7ed6');
               else if (tools) out += K.txt(50, 42, q ? 'Keep rolling: ' + q + ' of ' + 4 * r.turns + ' quarter turns' : 'Roll the wheel!', 3.6);
-              if (live) { var mine = r.find ? (r.find === 'r' ? 2 * d.n : d.n) * r.turns / r.stripe * full : d.n / r.stripe * full; out += '<line x1="' + (x0 + w) + '" y1="54" x2="' + Math.min(98, x0 + w + mine) + '" y2="54" stroke="' + col() + '" stroke-width="1.8" stroke-linecap="round" opacity=".75"/>' + K.txt(x0 + w, 51.4, r.find ? 'the stripe YOUR wheel paints' : 'your stripe', 2.9, INK, 'start') + (X.teach >= 1 || shown ? '<line x1="' + (x0 + w + full) + '" y1="50" x2="' + (x0 + w + full) + '" y2="58" stroke="' + INK + '" stroke-width=".5" stroke-dasharray="1.2 1"/>' : ''); }
+              if (live) { var mine = r.find ? (r.find === 'r' ? 2 * d.n : d.n) * r.turns / r.stripe * full : d.n / r.stripe * full; out += '<line x1="' + (x0 + w) + '" y1="54" x2="' + Math.min(98, x0 + w + mine) + '" y2="54" stroke="' + col() + '" stroke-width="1.8" stroke-linecap="round" opacity=".75"/>' + K.txt(x0 + w, 51.4, r.find ? 'the stripe YOUR wheel paints' : 'your stripe', 2.9, INK, 'start') + (X.teach >= 1 || shown ? '<line x1="' + (x0 + w + full) + '" y1="50" x2="' + (x0 + w + full) + '" y2="58" stroke="' + K.LINE + '" stroke-width=".5" stroke-dasharray="1.2 1"/>' : ''); }
             }
             view.set({ html: out ? '<svg viewBox="0 0 100 62" style="width:100%;height:100%">' + out + '</svg>' : '', w: 100, h: 62 });
-            read.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:grid;place-items:center;background:#1f2d3a;border-radius:99px;font:700 4.3cqw/1 Fredoka,sans-serif;color:#ffd45c">' + (r.find ? (r.find === 'r' ? 'radius = ' : 'across = ') + (d.n || '?') : 'stripe = π × ' + (d.n || '?') + (d.n ? '  ≈ ' + Math.round(3.14 * d.n) : '')) + '</div>', w: 56, h: 9.5 });
+            read.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:grid;place-items:center;background:#245a3e;box-shadow:0 0 0 .6cqw #c98a52,0 1.3cqw 1.6cqw rgba(84,40,10,.26);border-radius:99px;font:700 4.3cqw/1 Fredoka,sans-serif;color:#ffd45c">' + (r.find ? (r.find === 'r' ? 'radius = ' : 'across = ') + (d.n || '?') : 'stripe = π × ' + (d.n || '?') + (d.n ? '  ≈ ' + Math.round(3.14 * d.n) : '')) + '</div>', w: 56, h: 9.5 });
             W.show();
           },
           point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null; if (tools && q < 4 * r.turns) return [88, 101]; return D.point(r.ans); },

@@ -124,7 +124,7 @@
 
           var dots = [];
           if (gate) PLANTS.forEach(function (e, i) {
-            dots.push(stage.sprite({ id: 'pick' + (i + 1), html: '<div style="width:100%;height:100%;box-sizing:border-box;border-radius:50%;background:#ffffff;border:.6cqw solid ' + INK + ';box-shadow:0 .8cqw 0 ' + INK + ';display:flex;align-items:center;justify-content:center;font-size:8cqw;line-height:1;cursor:pointer">' + e + '</div>', w: 13.6, h: 13.6, x: 11.5 + i * 15.4, y: 104, z: 12, label: 'Grow this', tap: function () {
+            dots.push(stage.sprite({ id: 'pick' + (i + 1), html: '<div style="width:100%;height:100%;box-sizing:border-box;border-radius:50%;background:#ffffff;border:.4cqw solid ' + K.EDGE + ';box-shadow:0 .8cqw 0 ' + K.EDGE + ';display:flex;align-items:center;justify-content:center;font-size:8cqw;line-height:1;cursor:pointer">' + e + '</div>', w: 13.6, h: 13.6, x: 11.5 + i * 15.4, y: 104, z: 12, label: 'Grow this', tap: function () {
               if (started) return; kind = i; started = true; dots.forEach(function (d) { d.hide(); });
               Object.keys(keys).forEach(function (id) { keys[id].show(); }); [outR, outC, bag].forEach(function (s) { if (s) s.show(); });
               sound('ding'); feel('😀'); ask.set(askFor()); draw(); bed.pop();
@@ -135,9 +135,9 @@
           var hand = stage.sprite({ emoji: '👆', size: 8, x: 50, y: 50, z: 25, float: true }); hand.el.style.pointerEvents = 'none'; hand.hide();
           var draw = function () {
             bed.set({ html: bedHtml(), w: 96, h: 62 });
-            var box = function (text) { return '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#fffdf7;border:.5cqw solid ' + INK + ';border-radius:2.4cqw;font:700 3.6cqw/1 Fredoka,sans-serif;color:' + INK + ';white-space:nowrap">' + text + '</div>'; };
+            var box = function (text) { return '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#fffdf7;border:.4cqw solid ' + K.EDGE + ';border-radius:2.4cqw;font:700 3.6cqw/1 Fredoka,sans-serif;color:' + INK + ';white-space:nowrap">' + text + '</div>'; };
             if (outR) { outR.set({ html: box(rows + (rows === 1 ? ' row' : ' rows')), w: 22, h: 12.6 }); outC.set({ html: box(cols + ' in a row'), w: 22, h: 12.6 }); }
-            if (bag) bag.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:1.6cqw;background:#1f2d3a;border-radius:99px;font:700 5cqw/1 Fredoka,sans-serif;color:#ffd45c;white-space:nowrap"><span style="font-size:4.4cqw">🌱</span>' + (n || '?') + '</div>', w: 70, h: 10.6 });
+            if (bag) bag.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:1.6cqw;background:#245a3e;box-shadow:0 0 0 .6cqw #c98a52,0 1.3cqw 1.6cqw rgba(84,40,10,.26);border-radius:99px;font:700 5cqw/1 Fredoka,sans-serif;color:#ffd45c;white-space:nowrap"><span style="font-size:4.4cqw">🌱</span>' + (n || '?') + '</div>', w: 70, h: 10.6 });
             state.data.rows = rows; state.data.cols = cols; state.data.n = n; state.data.moved = moved; state.data.started = started;
             var at = null;
             if (!(solo || won || planted)) {

@@ -72,7 +72,7 @@
           }
           var sun = stage.sprite({ html: '<svg viewBox="0 0 10 10"><circle cx="5" cy="5" r="4.4" fill="#ffe066"/></svg>', w: 8, h: 8, x: 88, y: 7, z: 1, float: true });
           var sign = stage.sprite({ id: 'sign', html: '', w: 22, h: 10.4, x: 13, y: 8, z: 6, label: 'Change the place', tap: function (s) { spot = (spot + 1) % SPOTS.length; land.set({ color: P().land }); friends.forEach(function (f, i) { f.set({ emoji: P().friends[i % P().friends.length] }); }); paintSign(); s.pop(); } });
-          var paintSign = function () { sign.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:grid;place-items:center;font-family:Fredoka,sans-serif;font-weight:600;font-size:3.6cqw;color:' + INK + ';background:#fff;border:.6cqw solid ' + INK + ';border-radius:2.6cqw;box-shadow:0 .8cqw 0 ' + INK + ';cursor:pointer">' + P().name + ' ⟳</div>', w: 22, h: 10.4 }); };
+          var paintSign = function () { sign.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:grid;place-items:center;font-family:Fredoka,sans-serif;font-weight:600;font-size:3.6cqw;color:' + INK + ';background:#fff;border:.4cqw solid ' + K.EDGE + ';border-radius:2.6cqw;box-shadow:0 .8cqw 0 ' + K.EDGE + ';cursor:pointer">' + P().name + ' ⟳</div>', w: 22, h: 10.4 }); };
           paintSign();
           // the ranger, the belt and the bins
           var peek = !solo && (o.peek || spec.peek) === 'pie';
@@ -95,8 +95,8 @@
             if (!m || b < 2 || b > 16 || a > b) return '<svg viewBox="-10 -10 20 20"><circle r="9" fill="#fff" stroke="#9db8e8" stroke-width=".7" stroke-dasharray="1.6 1.4"/><text y="2.6" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="600" font-size="7" fill="#9db8e8">?</text></svg>';
             out += '<circle r="' + R + '" fill="#fff"/>';
             for (i = 0; i < a; i++) out += '<path d="M0 0L' + pt(i) + 'A' + R + ' ' + R + ' 0 0 1 ' + pt(i + 1) + 'Z" fill="#7cc47d"/>';
-            for (i = 0; i < b; i++) out += '<line x1="0" y1="0" x2="' + pt(i).split(' ')[0] + '" y2="' + pt(i).split(' ')[1] + '" stroke="' + INK + '" stroke-width=".35"/>';
-            out += '<circle r="' + R + '" fill="none" stroke="' + INK + '" stroke-width=".7"/><line x1="0" y1="-10" x2="0" y2="10" stroke="#d6453c" stroke-width=".8" stroke-dasharray="1.5 1.1"/>';
+            for (i = 0; i < b; i++) out += '<line x1="0" y1="0" x2="' + pt(i).split(' ')[0] + '" y2="' + pt(i).split(' ')[1] + '" stroke="' + K.LINE + '" stroke-width=".35"/>';
+            out += '<circle r="' + R + '" fill="none" stroke="' + K.LINE + '" stroke-width=".7"/><line x1="0" y1="-10" x2="0" y2="10" stroke="#d6453c" stroke-width=".8" stroke-dasharray="1.5 1.1"/>';
             return '<svg viewBox="-10 -10 20 20">' + out + '</svg>';
           };
           var pie = null;

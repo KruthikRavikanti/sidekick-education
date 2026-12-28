@@ -51,7 +51,7 @@
         r.pre.forEach(function (p, i) { chip('p' + (i + 1), p, i, r.pre.length, r.suf.length ? 77 : 84, true); });
         r.suf.forEach(function (p, i) { chip('x' + (i + 1), p, i, r.suf.length, r.pre.length ? 93 : 84, false); });
         X.play({ emoji: '🏭', size: 17, x: 50, y: 62, label: 'The word machine', onTap: function () { st.burst(50, 50, ['💨']); } });
-        var block = function (t, bg) { return t ? '<span style="display:inline-block;padding:1.4cqw 2.2cqw;margin:0 .3cqw;background:' + bg + ';border:.6cqw solid ' + INK + ';border-radius:2.2cqw;box-shadow:0 .8cqw 0 ' + INK + '">' + t + '</span>' : ''; };
+        var block = function (t, bg) { return t ? '<span style="display:inline-block;padding:1.4cqw 2.2cqw;margin:0 .3cqw;background:' + bg + ';border:.4cqw solid ' + K.EDGE + ';border-radius:2.2cqw;box-shadow:0 .8cqw 0 ' + K.EDGE + '">' + t + '</span>' : ''; };
         return {
           picked: function () { helper.set({ emoji: X.pick() }); },
           draw: function () {
