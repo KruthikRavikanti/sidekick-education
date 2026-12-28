@@ -609,7 +609,7 @@
     if (window.ResizeObserver) { var ro = new ResizeObserver(function () { post('resize', { height: Math.ceil(root.getBoundingClientRect().height) + 8 }); }); ro.observe(root); }
   };
   Game.prototype.event = function (kind, data) { var entry = { kind: kind, at: Date.now() - this.startedAt }; for (var key in data || {}) entry[key] = data[key]; this.log.push(entry); if (this.log.length > 400) this.log.shift(); post('event', { event: entry }); };
-  Game.prototype.feedback = function (text, tone) { this.back.className = 'sk-back' + (tone ? ' ' + tone : ''); this.back.innerHTML = rich(text || ''); this.live.textContent = plain(text || ''); };
+  Game.prototype.feedback = function (text, tone) { this.back.className = 'sk-back' + (tone ? ' ' + tone : ''); this.back.innerHTML = text ? '<span>' + rich(text) + '</span>' : ''; this.live.textContent = plain(text || ''); };
   Game.prototype.showIntro = function () {
     var game = this, def = this.def; this.screen = 'intro'; this.intro.textContent = '';
     var art = h('div', 'sk-art', def.emoji || '🎮'); var title = h('h1'); title.innerHTML = rich(def.title || 'Game'); var p = h('p'); p.innerHTML = rich(def.premise || '');

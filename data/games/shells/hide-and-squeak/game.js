@@ -1,4 +1,4 @@
-// Hide and Squeak. Skill K.G.A.1-2. Above, below, beside, next to, in front of, in back of.
+// Hide and Squeak. Skill K.G.A.1-2. Above, below, beside, next to, in front of, behind.
 // The known slip: mixing up in front and in back, or above and below.
 Sidekick.game(Sidekick.shell({
   shell: "mousehide",

@@ -11,7 +11,7 @@ for line in (HERE / '.env').read_text().splitlines() if (HERE / '.env').is_file(
     k, v = line.replace('export ', '').split('=', 1); os.environ[k] = v
 from backend.games import checks, frame, robot
 G = R / 'data' / 'games' / 'shells'
-BANNED = re.compile(r"\b(gap|gaps|behind|grade level|mistake pattern|wrong|incorrect|fail|failed|failure|stupid|dumb|bad job)\b", re.I)
+BANNED = re.compile(r"\b(gap|gaps|behind(?! (?:the|a|his|her|its|it|him)\b)|grade level|mistake pattern|wrong|incorrect|fail|failed|failure|stupid|dumb|bad job)\b", re.I)
 SKILLS = {s['subskill_id']: s for s in json.load(open(R / 'data' / 'sidekick_skill_map_v2.json'))}
 
 def words(slug):

@@ -1,14 +1,13 @@
 /* Sidekick game shell: mousehide. Hide and Squeak, a moonlit room as a mouse sees it, with a sleepy cat on the window sill. Uses core.js, look.js, pieces.js.
    Every mouse has a clue card. The child drags each mouse to its place around one big piece of furniture: above it, below it, on either side,
-   in front of it, or in back of it, where only ears stick out. Then the cat opens one eye. A mouse in another place gets spotted.
+   in front of it, or behind it, where only ears stick out. Then the cat opens one eye. A mouse in another place gets spotted.
      thing: 'tub', clues: ['above', 'beside']                two mice, two clues.       trap: the first mouse goes to the opposite place
      thing: 'chair', clues: ['below'], trap: ['above']       one mouse
    A second game in the same room, with the game key kind: 'ten':
      thing: 'tub', see: 6, trap: 5                          10 mice live here, 6 are on the rug. Put out one cheese for each hiding mouse (4).
    Round keys: thing (chair, tub, piano, dresser), clues (1 to 3 of: above, below, beside, next, front, back), trap (the same number of places);
                teach, ask, why, win, say, hint or hints, tag.
-   Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), scarves (six emoji), rounds (3 to 6).
-   Note: the shared word check does not allow the usual word for "in back of", so this world says "in back of" everywhere. */
+   Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), scarves (six emoji), rounds (3 to 6). */
 (function () {
   'use strict';
   var S = (typeof window !== 'undefined' ? window : globalThis).Sidekick; if (!S || !S.shell) return;
@@ -39,7 +38,7 @@
   };
   // six places: where the mouse stands, how big it looks, and whether the furniture hides part of it
   var SPOT = { above: { x: 50, y: 35, s: 13, zone: [35, 25, 30, 15.5], z: 12 }, below: { x: 50, y: 79.5, s: 12.5, zone: [38, 73, 24, 13], z: 5 }, left: { x: 17, y: 79, s: 15, zone: [3, 64, 24, 24], z: 12 }, right: { x: 83, y: 79, s: 15, zone: [73, 64, 24, 24], z: 12 }, front: { x: 50, y: 92.5, s: 17, zone: [32, 86.5, 36, 13], z: 13 }, back: { x: 59, y: 47.5, s: 14, zone: [38, 42, 32, 26], z: 5 } };
-  var CLUE = { above: ['above', ['above']], below: ['below', ['below']], beside: ['beside', ['left', 'right']], next: ['next to', ['left', 'right']], front: ['in front of', ['front']], back: ['in back of', ['back']] }, NAME = { above: 'above', below: 'below', left: 'next to', right: 'next to', front: 'in front of', back: 'in back of' }, OPP = { above: 'below', below: 'above', beside: 'front', next: 'front', front: 'back', back: 'front' };
+  var CLUE = { above: ['above', ['above']], below: ['below', ['below']], beside: ['beside', ['left', 'right']], next: ['next to', ['left', 'right']], front: ['in front of', ['front']], back: ['behind', ['back']] }, NAME = { above: 'above', below: 'below', left: 'next to', right: 'next to', front: 'in front of', back: 'behind' }, OPP = { above: 'below', below: 'above', beside: 'front', next: 'front', front: 'back', back: 'front' };
   // a tiny picture of the clue: a box and a dot
   var hint = function (c, x, y) { var a = D.rect(x - 2.6, y - 2.2, 5.2, 4, '#c98a52', 0.7), b = c === 'back' ? D.circ(x + 1, y - 2.8, 1.5, '#e4475b') + a : a + D.circ(x + (c === 'beside' || c === 'next' ? 4.6 : 0), y + ({ above: -4.6, below: 4.2, front: 1.3 }[c] || 0.4), 1.5, '#e4475b', 'stroke="#fff" stroke-width=".4"'); return b; };
   // the cat curls up on the sill. look: 0 asleep, 1 one eye open, 2 wide awake and laughing

@@ -23,7 +23,7 @@ const TRIALS = Math.max(0, Math.min(200, Number(args.trials ?? 30)));
 const BUDGET_MS = Number(args.budget ?? 150000);
 const URL_ = 'https://game.sidekick.invalid/frame';
 const DEFAULT_CSP = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; sandbox allow-scripts";
-const BANNED = /\b(gap|gaps|behind|grade level|mistake pattern|wrong|incorrect|fail|failed|failure|stupid|dumb|bad job)\b/i;
+const BANNED = /\b(gap|gaps|behind(?! (?:the|a|his|her|its|it|him)\b)|grade level|mistake pattern|wrong|incorrect|fail|failed|failure|stupid|dumb|bad job)\b/i;
 const started = Date.now();
 const report = { passed: false, kit: null, checks: [], manifest: null, stats: {}, screenshots: [] };
 const check = (name, ok, detail = '') => { report.checks.push({ name, ok: !!ok, detail: String(detail).slice(0, 400) }); return !!ok; };
