@@ -43,3 +43,16 @@ Never touch `core.js`, `look.js`, `pieces.js`, `kit.js`, `kit.css`, `main` or `g
 **7.** `wand` (Wand Shop): coins slide over the counter, the paid wand casts something silly. `bank` (Piggy Bank): hide the pennies until they are needed, break a coin with a hammer. `freethrow` (only `free-throw-lab-build-the-experiment`): one new setting per round.
 **8.** `lunchbox` (Mystery Lunchbox): drag real boxes and loose things off the trays until both sides show one box. `machine` (Mystery Machine): build the pipes, one dial in rounds 1 and 2, the second one from round 3 on. `pitstop` (Pit Stop): tires first, fuel from round 2 on, and roll the tires on by hand.
 **9.** `shootout` (Penalty Kicks, only what a math question needs): pace the distance with your own feet or aim the ball along the line, not four numbers in a goal. `recycle` (Clean-Up Crew): drag the litter to the bin and see it on the circle of a half. `wordlab` (Word Lab, reading): word parts are dragged on and click together, and the new word does what it says.
+
+## Second wave: no world that is only buttons
+
+These older worlds are clear and correct, and testers called most of them GOOD. But the child only presses keys. Same job, same rules: the finger does the math on the thing itself.
+
+**10.** `oven` (Bakery Oven): turn the clock hand and the minutes run, the bread rises and browns. `picnic` (Picnic): lead each ant to its ladybug partner, deal the treats out by hand. `snip` (Snip and Slide): turn the twin shape with two fingers' worth of drag and lay it on, then sweep over the rows to count them.
+**11.** `balloon` (Hot Air Balloon): throw the sandbags over the side, hang gas bottles on, the basket really rises. `giftwrap` (Gift Wrap): fold each face of paper onto the box. `eggs` (Egg Hunt / nests): deal the eggs into the nests by hand.
+**12.** `dispatcher` (Station Dispatcher): drag the train along the line, hop by hop. `lemonade` (Lemonade Stand): squeeze lemons and pour scoops into the jug, taste it (sour face, sweet face). `smoothie` (Smoothie Bar): set the marks on the glass by hand and pour to them.
+**13.** `mixer` (Paint Mixer): pour the cans, the color mixes under the finger. `kitchen` (Order Up): lay the toppings on the parts. `scale` (Mystery Chests): lift coins off both sides together, the beam swings.
+**14.** `choco` (Chocolate Bar): drag the knife across the bar, snap it, hand the pieces out. `deli` (Sub Shop): the knife follows the finger on the real sub. `corners` (Corner Tear): tear the corners off and lay them side by side on a line.
+**15.** `heist` (Museum Heist): hop over the laser beams in the right order with your finger. `vending` (Vending Machine): push a coin in and see what comes out, feed the odd one twice. `junk` (Space Junk Sort): throw the junk into the bins, it floats.
+**16.** `snail` (Snail Race): push the snail along its trail. `stage` (Story Stage): bring the actors on and off by hand. `gallery` (Art Gallery): drag out the whole block of squares in one move.
+**17.** `rescue` (Fire Rescue): raise the ladder with a finger, a bigger little scene when it does not reach. `drive` (City Driver): steer the taxi along the streets with a finger. `zip` (Zip Line Rescue): pull the rope tight between the two towers, build the squares on the sides. `dayline` (Plan the Day): slide the things of the day along the clock line.
