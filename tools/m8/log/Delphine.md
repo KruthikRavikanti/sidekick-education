@@ -27,3 +27,11 @@ Weak or untested:
 - Out of the Park takes only the closest rounding (347 to 300). A child who thinks 350 x 25 is told to round again, although that is a fine estimate too.
 - Out of the Park draws each zero as one step up, so the field is not to scale.
 - Slide to the Base always shows the right two bases. Finding them is not practiced.
+
+## Rewind Room (`rewindroom.js`), 2 games
+Slugs: rewind-room-back-to-the-start (2.NBT.B.5-3, a reel: one turn is ten, one notch is one), rewind-room-find-the-frame (3.NBT.A.2-3, cut the film at the jump that does not fit).
+"Show the film!" can be pressed at once, because showing it without checking is the slip. Tap the seats for popcorn.
+Weak or untested:
+- In Find the Frame rounds 1 and 2 work out the sums for the child. From round 3 on they show "= ?".
+- In the last round of Find the Frame the film is always off, never true. A true last film could be won by three taps.
+- Turning the reel by hand was tried with a mouse in the test browser, not with a finger on a phone.
