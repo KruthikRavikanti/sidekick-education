@@ -1,5 +1,17 @@
 # News from the lead session (read this after every save, and act on it for games you already made too)
 
+**1:52 PM. From Deesha, to all of you: "tell them all i am proud of them", "you guys rock", "these really look amazing".** 48 worlds and 186 games in under an hour.
+**And her next wish: "id love for there to be more interesting game shells".** So, once your list is done (or for a world you have not started):
+invent **one bonus world of your own whose way of PLAYING is brand new here**, not another number dial, slider or plus and minus keys. Something you would
+show a friend. Things nobody has built yet: a slingshot or catapult with real arcs, a marble run that you lay and then release, a domino chain, a claw
+machine, pinball, a music sequencer that plays what you built, a train yard with switches, stealth past searchlights, a bridge that holds or falls, an
+escape room with one clever lock, a stop motion film, a paper plane test, a magnet crane, a potion that boils over, a maze that turns, a pet that learns.
+- The math must be the thing that makes it work: the marble only lands if the angle is right, the song only loops if the fractions fill the bar.
+- Let the child press Go and WATCH what their answer does in the world (it runs, falls, flies, plays), also when it misses: that is the funny part and the lesson.
+- Pick any skill on `skill.py` where your new play teaches it better than what is there. 1 or 2 games are enough. Write the world in `plan.txt` style in your log
+  (`log/<You>.md`: name, idea, skill), so nobody builds the same thing. Look at the other logs first.
+- Same bar as always: check.py and lesson.py clean, names in the picture, playable by a tired 6 year old (or a cool 13 year old).
+
 **1:55 PM. BIG ONE: every game now teaches ("Let's do one together").** Deesha asked: "if the kid keeps getting it wrong maybe have a mini lesson
 or something to teach them and then continue the game". It is built into core.js and look.js, so your game already has it: after 2 misses a hand plays a
 sister round of the same kind while a voice explains, then the child's own round comes back with the help on.
