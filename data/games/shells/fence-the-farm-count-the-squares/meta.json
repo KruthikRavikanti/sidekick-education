@@ -2,8 +2,8 @@
   "subskillId": "3.MD.C.6-1",
   "title": "Fence the Farm: Count the Squares",
   "emoji": "🐑",
-  "premise": "The pen needs grass all over, not only at the edge. Buy one square of grass for every square.",
-  "idea": "Area is the count of unit squares that cover a shape: every pen is at least 3 squares deep, so there are squares in the middle that touch no edge and the child has to count them too. Counting only the squares along the edges is the known slip.",
+  "premise": "The pen needs grass all over, also under the napping animals. Fill every square!",
+  "idea": "Area is the count of unit squares that cover a shape. Every pen is at least 3 squares deep and the animals nap on a blanket over the middle ones. First the child paints grass square by square and finds bare ground under the blanket. After that the child loads a truck with the right number of squares, and the truck throws them in. Counting only the squares along the edges leaves the middle bare, and that is the known slip.",
   "author": "claude-stand-in",
   "shell": "fence"
 }

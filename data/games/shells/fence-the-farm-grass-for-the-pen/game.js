@@ -5,7 +5,7 @@ Sidekick.game(Sidekick.shell({
   shell: "fence",
   title: "Fence the Farm: Grass for the Pen",
   emoji: "🐑",
-  premise: "The pen is bare dirt! Buy a square of grass for every square inside.",
+  premise: "The pen is bare dirt! Bring one square of grass for every square inside.",
   outro: "Grass covers the inside. Rows times columns.",
   hint: "How many squares in one row? How many rows?",
   tag: "finds_the_perimeter",

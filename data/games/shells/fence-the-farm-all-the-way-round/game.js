@@ -5,7 +5,7 @@ Sidekick.game(Sidekick.shell({
   shell: "fence",
   title: "Fence the Farm: All the Way Round",
   emoji: "🐑",
-  premise: "The animals need a fence! Buy a piece for every step round the pen.",
+  premise: "The animals want out! Pull a fence all the way round the pen.",
   outro: "Fence goes round the outside. Add every side.",
   hint: "Walk round the pen. Add the top, the side, the bottom and the other side.",
   tag: "finds_the_area",

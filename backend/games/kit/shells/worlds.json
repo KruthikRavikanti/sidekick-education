@@ -8888,13 +8888,17 @@
  },
  "fence": {
   "name": "Fence the Farm",
-  "oneLine": "Buy just enough fence to go round a farm pen, or just enough grass to cover it.",
+  "oneLine": "Pull a fence round a farm pen, or throw in one square of grass for every square inside.",
   "actions": [
-   "add-one"
+   "draw",
+   "paint",
+   "slide",
+   "aim"
   ],
   "models": [
+   "area-model",
    "array",
-   "area-model"
+   "ruler"
   ],
   "topics": [
    "area-perimeter",
@@ -8902,29 +8906,34 @@
    "addition"
   ],
   "numbers": [
-   "to-10"
+   "to-10",
+   "to-100"
   ],
   "places": [
    "farm-garden",
    "animals"
   ],
   "moods": [
+   "silly",
    "cozy"
   ],
   "tone": "playful",
   "heroes": [
    "farmer",
-   "sheep"
+   "hungry farm animals"
   ],
   "things": [
-   "fence piece",
-   "grass square",
+   "roll of fence",
+   "picket fence",
    "animal pen",
-   "house",
-   "tree"
+   "square of grass",
+   "truck",
+   "nap blanket",
+   "red barn",
+   "straw hat"
   ],
-  "shows": "Fence goes round the outside, grass fills the inside: two different numbers for one pen.",
-  "bestFor": "telling perimeter from area on rectangles",
+  "shows": "Fence is the way round, bent out of one straight line. Grass is every square inside, the hidden middle ones too.",
+  "bestFor": "telling perimeter from area on rectangles, counting unit squares, area as rows times columns",
   "notFor": "pens over 8 wide or 5 tall, missing sides, L-shapes, fractions",
   "swap": {
    "numbers": true,
@@ -8933,15 +8942,18 @@
   },
   "kinds": {
    "around": {
-    "does": "Buy one fence piece for every step round the outside of a pen, in tens and ones.",
+    "does": "Pull a roll of fence round the pen step by step; later pull it off the roll first and watch it wrap round.",
     "keys": [
      "around",
      "trap"
     ],
     "actions": [
-     "add-one"
+     "draw",
+     "slide",
+     "aim"
     ],
     "models": [
+     "ruler",
      "array"
     ],
     "topics": [
@@ -8949,17 +8961,20 @@
      "addition"
     ],
     "numbers": [
-     "to-10"
+     "to-10",
+     "to-100"
     ]
    },
    "inside": {
-    "does": "Buy one square of grass for every square inside a pen, in tens and ones.",
+    "does": "Paint grass on every square of a pen; later load a truck with that many squares and watch it throw them in.",
     "keys": [
      "inside",
      "trap"
     ],
     "actions": [
-     "add-one"
+     "paint",
+     "slide",
+     "aim"
     ],
     "models": [
      "array",
@@ -8970,7 +8985,8 @@
      "multiplication"
     ],
     "numbers": [
-     "to-10"
+     "to-10",
+     "to-100"
     ]
    }
   }

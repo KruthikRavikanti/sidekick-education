@@ -10,7 +10,7 @@ croc-canal-the-fish-lift | FAB | Ride down floor by floor, open her mouth: the p
 dewdrop-lock-parts-of-a-turn | FAB | Spin glass rings until the drop falls through and a flower wakes up.
 downhill-start-hut | FAB | Move the hut, tilt the hill, then somebody really skis your equation.
 duck-pond-hats-one-more-hat | GOOD | Hat towers side by side show one more. Sweet, hands only press + and −.
-fence-the-farm-count-the-squares | MID | Only +10 and +1. Painting the grass row by row with a finger would be FAB.
+fence-the-farm-count-the-squares | FAB | was MID, the child paints the grass and finds bare ground under the nap blanket
 firefly-night-wake-just-enough | FAB | Each sleepy firefly is touched itself, and stopping in time is the whole skill.
 free-throw-lab-fine-or-fishy | GOOD | You make the wobble yourself, then judge. Many words before the first tap.
 ghost-pinball-aim-at-the-mirror | FAB | A bank shot at a reflection. The mirror rule is how you win.

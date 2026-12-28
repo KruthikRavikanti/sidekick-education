@@ -5,7 +5,7 @@ Sidekick.game(Sidekick.shell({
   shell: "fence",
   title: "Fence the Farm: Count the Squares",
   emoji: "🐑",
-  premise: "The pen needs grass all over, not only at the edge. Buy one square of grass for every square.",
+  premise: "The pen needs grass all over, also under the napping animals. Fill every square!",
   outro: "Area is every square inside, the middle ones too.",
   hint: "Count one row of squares. Then count every row, the middle ones too.",
   tag: "counts_only_the_edge",

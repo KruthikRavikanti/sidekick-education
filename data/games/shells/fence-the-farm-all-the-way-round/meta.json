@@ -2,8 +2,8 @@
   "subskillId": "3.MD.D.8-1",
   "title": "Fence the Farm: All the Way Round",
   "emoji": "🐑",
-  "premise": "The animals need a fence! Buy a piece for every step round the pen.",
-  "idea": "Perimeter as the distance all the way round: the child herds animals into a pen, then buys fence pieces in tens and ones, one for each step round the outside. The pieces are laid, and too few leave a gap the animals run out through. Finding the area instead (counting the squares inside) is the known slip.",
+  "premise": "The animals want out! Pull a fence all the way round the pen.",
+  "idea": "Perimeter as the distance all the way round. First the child pulls a roll of fence round the pen with a finger, one piece for every step, while the sum grows side by side. After that the fence is pulled off the roll first, as one straight line, and then it wraps itself round the pen: too short leaves a hole and the animals walk out with the farmer's hat, too long fences the farmer in, too. Finding the area instead (counting the squares inside) is the known slip.",
   "author": "claude-stand-in",
   "shell": "fence"
 }

@@ -10,7 +10,7 @@ croc-canal-open-wide | FAB | You open the mouth yourself. The sign explains itse
 deep-dive-where-zero-lives | GOOD | Moving zero changes every label. Clever, but only up and down.
 downhill-night-groomer | GOOD | The slope is the equation. Two numbers at once need the opening example.
 duck-pond-hats-one-hat-each | FAB | One hat for every duck. Two hats on one duck is the joke.
-fence-the-farm-all-the-way-round | GOOD | The sheep escape through the hole. FAB if the child dragged the fence round.
+fence-the-farm-all-the-way-round | FAB | was GOOD, the child pulls the fence round the pen, and later it wraps round by itself
 firefly-night-ten-plus-some | FAB | The lantern of ten, and flowers that wake up. Gorgeous.
 free-throw-lab-build-the-experiment | MID | Three new settings at once, all plus and minus. See UNCLEAR in my log.
 gelato-lab-scoops | GOOD | The block pours into the ball. The formula still has to be known.
