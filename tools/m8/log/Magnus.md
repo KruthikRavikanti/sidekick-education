@@ -20,3 +20,10 @@
 - The garden sits on the shell of Boulder, a tortoise as big as a mountain. A copy is a whole small bean, a leaf is 1: the two tools make "times" and "more" look nothing alike.
 - Write What Grows (4.OA.A.1-2): drag tiles, the bean grows as the sign says. Times as Tall (4.OA.A.2-1): slide a cloud to where the bean will stop. How Many Copies? (4.OA.A.2-2): stack copies until both are level; later rounds hide the tops in clouds. More or Times? (4.OA.A.2-3): two pots at once; one round makes 12 in both ways.
 - Weak or untested: in More or Times the child builds copies, so the product 40 is shown by the picture, not worked out. In Write What Grows the numbers are in the sentence, the thinking is × or + and what goes first. Money and shells are drawn as beans with a name on the pot, not as coins or shells.
+
+## Lessons
+- All four worlds now have their own `lesson` lines for every kind of round, checked with lesson.py (14 of 14 clean).
+- Fix worth copying: if you listen to `click` on a drag sprite and compare it with the last `pointerdown`, let a click with `e.detail === 0` through. That is the lesson's hand.
+
+## Claimed: my bonus world (nobody else please)
+mammoths | Mammoth Roundup | LIVE HERDING. A herd of huge woolly baby mammoths wanders in a snowy valley, and they are all scared of one tiny mouse. Your finger IS the mouse: they run from it, bump, squeeze through gates. Get the right number into each ice pen, then close the gates and count. | 3.OA.A.2-1 (fair shares) 5.NF.B.4-1 (a fraction of the herd)

@@ -78,6 +78,14 @@
       action: function (G) { return G.r.kind === 'times' ? 'Climb!' : G.r.kind === 'two' ? 'All grown!' : 'Grow!'; },
       win: function (G) { var r = G.r; return r.kind === 'eq' ? r.t + ' = ' + r.k + ' × ' + r.s + '. That is ' + r.k + ' copies of ' + r.s + '.' : r.kind === 'cloud' ? r.k + ' × ' + r.s + ' = ' + r.ans + '. That is ' + r.k + ' copies of ' + r.s + '.' : r.kind === 'times' ? r.t + ' ÷ ' + r.s + ' = ' + r.ans + '. It is ' + r.ans + ' times as tall.' : r.m + ' more: ' + r.s + ' + ' + r.m + ' = ' + (r.s + r.m) + '. ' + r.x + ' times: ' + r.x + ' × ' + r.s + ' = ' + r.s * r.x + '.'; },
       why: function (G) { var r = G.r; return r.kind === 'eq' ? 'Times means whole copies. A plus only adds ' + r.k + ' more.' : r.kind === 'cloud' ? r.trap + ' is ' + r.k + ' more. ' + r.k + ' times means ' + r.k + ' whole copies of ' + r.s + '!' : r.kind === 'times' ? r.trap + ' is how much more. Count the copies of ' + r.s + '!' : 'Times is not the same as more. Times needs whole copies!'; },
+      // what a tutor would say, line by line, in "Let's do one together"
+      lesson: function (G) {
+        var r = G.r, i, list = [], nm = function (k) { return r.names[k + 1] || ['The first bean', 'The second bean'][k]; }; for (i = 1; i <= (r.k || r.ans || 0); i++) list.push(i * r.s);
+        if (r.kind === 'eq') return ['The tall bean goes first: ' + r.t + '.', { at: 1, say: 'Now how many copies? ' + r.k + '.' }, { at: 2, say: 'Times means whole copies. So we need times.' }, { at: 3, say: r.k + ' copies of ' + r.s + '. That makes ' + r.t + '.' }];
+        if (r.kind === 'cloud') return [r.k + ' times as many means ' + r.k + ' whole copies.', 'Count: ' + list.join(', ') + '.', 'So the bean stops at ' + r.ans + '.'];
+        if (r.kind === 'times') return ['How many ' + r.s + 's make ' + r.t + '?', 'Count: ' + list.join(', ') + '.', 'That is ' + r.ans + ' copies. So ' + r.ans + ' times as tall!'];
+        var more = function (k) { return nm(k) + ' has ' + r.m + ' more: one copy and ' + r.m + (r.m === 1 ? ' leaf.' : ' leaves.'); }, times = function (k) { return nm(k) + ' has ' + r.x + ' times: ' + r.x + ' whole copies.'; }; return r.flip ? [times(0), { at: 1 + r.x, say: more(1) }] : [more(0), { at: 2 + r.m, say: times(1) }];
+      },
       steps: function (G, slip) {
         var r = G.r, out = [], add = function (id, n) { while (n > 0) { out.push({ tap: id, times: Math.min(20, n) }); n -= 20; } };
         if (r.kind === 'eq') { [r.t, r.k, slip ? '+' : '×', r.s].forEach(function (v, i) { var used = out.map(function (q) { return q.drag; }), k = 0; while (r.tiles[k] !== v || used.indexOf('t' + k) >= 0) k += 1; out.push({ drag: 't' + k, to: 'z' + i }); }); return out; }
@@ -95,7 +103,7 @@
         var clip = function (v, a, b) { return Math.max(a, Math.min(b, v)); }, live = function () { return X.started() && !X.won(); }, rest = function () { go = false; pr = 0; mood = 'happy'; }, known = function () { return X.teach >= 1 || X.help || X.won() || go; };
         var touched = function (snd) { X.wave += 1; d.moved = true; rest(); sound(snd || 'pop'); X.say(X.askFor()); X.draw(); st.changed(); };
         // a thing you can drag to a zone, or just tap
-        var source = function (id, val, html, x, y, w, h, label, tap) { var at = null, sp = X.g(st.sprite({ id: id, kind: 'src', value: val, drag: true, w: w, h: h, x: x, y: y, z: 12, label: label, html: html })); sp.el.addEventListener('pointerdown', function (e) { at = [e.clientX, e.clientY]; }); sp.el.addEventListener('click', function (e) { if (st.locked || (at && Math.abs(e.clientX - at[0]) + Math.abs(e.clientY - at[1]) > 9)) return; if (st.picked) st._pick(null); X.act(function () { tap(val); })(sp); st.changed(); }); return sp; };
+        var source = function (id, val, html, x, y, w, h, label, tap) { var at = null, sp = X.g(st.sprite({ id: id, kind: 'src', value: val, drag: true, w: w, h: h, x: x, y: y, z: 12, label: label, html: html })); sp.el.addEventListener('pointerdown', function (e) { at = [e.clientX, e.clientY]; }); sp.el.addEventListener('click', function (e) { if (st.locked || (e.detail && at && Math.abs(e.clientX - at[0]) + Math.abs(e.clientY - at[1]) > 9)) return; if (st.picked) st._pick(null); X.act(function () { tap(val); })(sp); st.changed(); }); return sp; };
         var drop = function (id, x, y, w, h, label, fn) { var z = st.zone({ id: id, x: x, y: y, w: w, h: h, look: 'ghost', showLabel: false, label: label, layout: 'free', accepts: 'src', z: 4, onDrop: function (sp) { sp.home(); sp.moveTo(sp.homeX, sp.homeY, { jump: true }); X.act(function () { fn(sp.value); })(sp); } }); z.el.style.opacity = 0; return z; };
         var SX = [13, 40, 59, 78];
         if (r.kind === 'eq') {

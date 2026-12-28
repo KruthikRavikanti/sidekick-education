@@ -75,6 +75,17 @@
       action: function (G) { return { weigh: 'Let go!', level: 'Let go!', fill: 'Pour!', mark: 'Bath time!', jugs: 'Pour!', tub: 'Go, Peaches!', share: 'Pour!' }[G.r.kind]; },
       win: function (G) { var r = G.r; return r.tray ? 'Yes! ' + many(r.want.all, r.want.u) + '.' : r.kind === 'jugs' ? r.n + ' × ' + r.each + ' = ' + many(r.ans, 'L') + '!' : r.kind === 'tub' ? r.from + (r.by < 0 ? ' − ' : ' + ') + Math.abs(r.by) + ' = ' + many(r.ans, 'L') + '!' : r.kind === 'share' ? r.total + ' ÷ ' + r.n + ' = ' + many(r.ans, 'L') + ' each!' : 'Right on the line: ' + many(r.ans, 'L') + '!'; },
       why: function (G) { var r = G.r; return r.kind === 'level' ? 'The pans need the same weight on each side.' : r.tray ? (r.want.u === 'L' ? 'A liter fills one water bottle. 100 liters fill a big barrel.' : 'A gram is like a paper clip. A kilogram is like a pineapple.') : r.kind === 'mark' ? 'Each line is ' + r.step + ' liters. Count by ' + r.step + 's!' : r.kind === 'jugs' ? r.n + ' jugs, and each one adds ' + r.each + ' liters.' : r.kind === 'share' ? 'All ' + r.n + ' tubs need the same. ' + r.total + ' liters must be enough.' : r.by < 0 ? 'She drinks it, so the water goes down.' : 'More water goes in, so it goes up.'; },
+      // what a tutor would say, line by line, in "Let's do one together"
+      lesson: function (G) {
+        var r = G.r, w = r.want, n0 = r.left && r.left[0][2] || 'guest', list = [], i, heavy = w && w.u === 'kg';
+        if (r.kind === 'weigh') return ['1 gram is tiny, like one paper clip.', '1 kilogram is heavy, like a pineapple.', 'A ' + n0 + ' is ' + (heavy ? 'heavy' : 'light') + '. So ' + many(w.all, w.u) + '!'];
+        if (r.kind === 'fill') return ['1 liter fills one water bottle.', '100 liters fill a big barrel.', r.fill === 'pool' ? 'A pool is big, so it needs 3 barrels!' : 'So the bottle needs just 1 liter!'];
+        if (r.kind === 'level') return r.right.length ? ['Both pans must weigh the same.', 'The ' + n0 + ' is ' + r.left[0][1] + ' and the ' + r.right[0][2] + ' is ' + r.right[0][1] + '.', 'From ' + r.right[0][1] + ' up to ' + r.left[0][1] + ' is ' + w.all + '. Add ' + many(w.all, w.u) + '.'] : ['Put both together: ' + r.left[0][1] + ' and ' + r.left[1][1] + ' more.', 'That makes ' + w.all + '. They are light, so use grams.'];
+        if (r.kind === 'mark') return ['Look at 0 and 10. There are ' + 10 / r.step + ' steps.', 'So each little line is ' + r.step + ' liters.', 'Count up by ' + r.step + 's and stop at ' + r.ans + '.'];
+        if (r.kind === 'jugs') { for (i = 1; i <= r.n; i++) list.push(i * r.each); return ['Each jug pours in ' + r.each + ' liters.', r.n + ' jugs: ' + list.join(', ') + '.', 'So the water stops at ' + r.ans + '.']; }
+        if (r.kind === 'tub') return ['The tub starts at ' + r.from + ' liters.', r.by < 0 ? 'She drinks ' + -r.by + ', so the water goes down.' : 'More comes in, so the water goes up.', r.from + (r.by < 0 ? ' take away ' : ' and ') + Math.abs(r.by) + (r.by < 0 ? ' is ' : ' makes ') + r.ans + '.'];
+        return [r.total + ' liters for ' + r.n + ' tubs, the same in each.', r.n + ' times ' + r.ans + ' is ' + r.total + '.', 'So each tub gets ' + r.ans + ' liters.'];
+      },
       steps: function (G, slip) {
         var r = G.r, out = []; if (r.tray) { var w = slip ? r.miss : r.want; return w.n === 1 ? [{ drag: 's' + w.i, to: 'drop' }] : [{ drag: 's' + w.i, to: 'drop' }, { tap: 's' + w.i, times: w.n - 1 }]; }
         var v = (slip ? r.trap : r.ans) - (r.kind === 'tub' ? r.from : 0), up = v > 0, k = Math.abs(v); if (Math.floor(k / 5)) out.push({ tap: up ? 'up5' : 'down5', times: Math.floor(k / 5) }); if (k % 5) out.push({ tap: up ? 'up1' : 'down1', times: k % 5 }); return out;
@@ -94,7 +105,7 @@
           [0, 1].forEach(function (i) {
             var q = r.tray[i], x = [21, 59][i], sp = X.g(st.sprite({ id: 's' + i, kind: 'src', value: i, drag: true, w: 36, h: 17, x: x, y: 107, z: 9, label: many(q.n, q.u), html: '<div class="lk-key" style="grid-template-columns:42% 58%;font-size:4.2cqw"><span style="width:13cqw;height:13cqw;justify-self:end">' + face(i, 20) + '</span><span style="line-height:1.02">' + q.n + '<br><small style="font-size:.8em">' + WORD[q.u] + (q.n > 1 ? 's' : '') + '</small></span></div>' })), at = null;
             sp.el.addEventListener('pointerdown', function (e) { at = [e.clientX, e.clientY]; });
-            sp.el.addEventListener('click', function (e) { if (st.locked || (at && Math.abs(e.clientX - at[0]) + Math.abs(e.clientY - at[1]) > 9)) return; if (st.picked) st._pick(null); X.act(function () { add(i, [x, 100]); })(sp); st.changed(); });
+            sp.el.addEventListener('click', function (e) { if (st.locked || (e.detail && at && Math.abs(e.clientX - at[0]) + Math.abs(e.clientY - at[1]) > 9)) return; if (st.picked) st._pick(null); X.act(function () { add(i, [x, 100]); })(sp); st.changed(); });
           });
           X.key('off', '↩', 89, 15, false, 'Take one off', function () { if (d.a + d.b < 1) { sound('no'); return; } if (d.b) d.b -= 1; else d.a -= 1; d.moved = d.a + d.b > 0; fresh = -1; rest(); sound('tick'); }, 6, 107, 13);
         } else {
