@@ -4,3 +4,5 @@
   Every kind has its own "Watch one first" lines. The hand and the lesson now go to the whole number first and then further from 0, which is the skill. The light keys have a name ("▲ light"),
   names no longer touch their numbers in Where Zero Lives.
   Still weak: quarter steps only, no tenths. In Above and Below 0 the picture shows the side of 0, so the sign is the only thing to think about.
+- **monsterband** (great, it grooves, and every miss is a trip on the exact beat that does not fit): the how-to line at the top only shows its first sentence, so "Listen to the beat." and "Make a piece."
+  did not say what to do; now one sentence says it all. The rope no longer runs through the names of the monsters, and its two keys say "rope". Still weak: Beat 8 can be won by counting on without folding.
