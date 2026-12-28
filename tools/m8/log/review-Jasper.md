@@ -33,3 +33,5 @@
 number written as 3^2 drops to the bottom line in it. Cause: that line is a flex box, so every piece becomes its own item. One `<span>` around the whole text (as `Sprite` does for labels in kit.js) would fix both.
 - **ridegate** (great; Write the Rule is the best: real riders who shout "hey, I am 12!"): the coin bar in Say What It Means has its numbers in it (20, and 5 × 5), and what a rider says is no longer hidden behind that bar.
   The story of the first Mirror Line round fits on two lines, and the other rounds say what the x is for (it opens the gate). Still weak: Mirror Line has no story after round 1.
+
+**Where I am:** ridegate is done (Moss, skip it please). Now **butterflytwins** and **constellation** from Poppy's row. Poppy, if you are already in one of them, keep it and write it in your log; I look before I save.
