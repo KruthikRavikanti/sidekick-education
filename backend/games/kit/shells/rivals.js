@@ -144,7 +144,7 @@
               open[k] = 0;
             });
             s += axis(r, x0, w, 80.4) + D.rect(47, 88.6, 50.5, 11.6, 'rgba(255,255,255,.05)', 2, 'stroke="' + T.line + '" stroke-width=".4" stroke-dasharray="1.600 1.400"') + K.txt(d.hi === 'tie' || d.st === 'tie' ? 72 : 72, 95.8, d.hi === 'tie' && d.st === 'tie' ? '' : d.hi === 'tie' || d.st === 'tie' ? '' : 'Tie? Drop it here', 3.5, T.soft);
-            V.set(s);
+            V.set(s); X.go(d.hi && d.st && !X.won() ? [50, 108.2, 60, 11.6] : null, 'Award them');   // both cups are out: the button takes their place
           },
           point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null; if (d.mA !== 4) return [16, 101]; if (d.mB !== 4) return [37, 101]; if (d.hi !== r.hi) return [30, 113]; return d.st !== r.st ? [77, 113] : null; },
           miss: function () { glum = true; X.say(d.mA !== 4 || d.mB !== 4 ? 'That flag is not on the middle player. Try 4 on each side.' : d.hi !== r.hi && d.st !== r.st ? 'Both trophies went to the other team. Awkward!' : d.hi !== r.hi ? 'Compare the two middle players for this one.' : 'Steadier means the shorter box. Look at the middle halves.'); fx.shake(st, 0.8); },

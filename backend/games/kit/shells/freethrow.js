@@ -220,7 +220,7 @@
               if (l) s += D.rect(bx(d.sel[i]) - 1.9, yb - 3, (l - 1) * 3.24 + 3.8, 6, T.acc, 1.4, 'opacity="' + (big1 && show ? 0.95 : 0.6) + '"');
               for (k = 0; k < 24; k++) s += q.s.charAt(k) === '1' ? D.circ(bx(k), yb, 1.4, BALL, 'stroke="#ffffff" stroke-width=".25"') : D.circ(bx(k), yb, 1.25, '#1f2f55', 'stroke="#ffffff" stroke-width=".45"');
               s += K.txt(19, y + ph - (m === 2 ? 6 : 3.4), l ? 'streak of ' + l : 'longest streak?', 3.7, l ? (big1 && show ? T.good : T.acc) : T.soft, 'start') + (i === 0 ? D.circ(20.6, y + 3.6, 1.2, BALL) + K.txt(22.8, y + 4.7, 'heads', 3.3, T.soft, 'start') + D.circ(36, y + 3.6, 1.1, '#1f2f55', 'stroke="#ffffff" stroke-width=".4"') + K.txt(38.2, y + 4.7, 'tails', 3.3, T.soft, 'start') : '');
-            }); V.set(s);
+            }); V.set(s); X.go(d.stamp >= 0 || X.won() ? [50, 106.6, 64, 12] : null, 'Call them in');   // the stamp has left the desk: the button takes its place
           },
           point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null; for (var i = 0; i < m; i++) if (KIND.fake.len(r.sheets[i], d.sel[i]) !== r.sheets[i].max) { var z = r.sheets[i].runs.filter(function (q) { return q[1] === r.sheets[i].max; })[0]; return [bx(z[0] + z[1] / 2) + 1, by(i) + 6]; } return d.stamp !== r.fk ? [56, 114] : null; },
           miss: function () { if (d.stamp !== r.fk) { hurt = d.stamp; X.say(r.names[d.stamp] + ' is hurt. "My streak of ' + r.sheets[d.stamp].max + ' was real luck!"'); } else X.say('Good nose! Now show the longest streak on every sheet.'); fx.shake(st, 0.8); },

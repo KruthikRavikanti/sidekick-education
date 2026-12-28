@@ -284,7 +284,7 @@
     grow: {
       read: function (o, nm) {
         var q = sides(o.eq, nm), un = function (e) { return e.rows ? (e.a == null ? 9 : 0) + (e.b == null ? 9 : 0) : e.list.filter(function (v) { return v == null; }).length; }, ul = un(q[0]), ur = un(q[1]); if (ul + ur !== 1) fail('tugwar', nm + ' needs one ? in `eq`, in a sum'); var side = ul ? 0 : 1, me = q[side], other = worth(q[1 - side]), rest = worth(fill(me, 0)), r = { q: q, side: side, total: other, rest: rest, ans: other - rest, trap: o.trap, rows: !!(q[0].rows || q[1].rows) };
-        if (r.ans < 0 || !int(o.trap, 0, 20) || o.trap === r.ans) fail('tugwar', nm + ' needs a `trap`: another length for Noodle'); r.cap = r.rows ? 20 : Math.max(12 - rest, r.trap, r.ans + 2); r.start = [3, 2, 4, 1].filter(function (v) { return v !== r.ans && v !== r.trap; })[0]; r.u = r.rows ? Math.min(3.4, 40 / Math.max(r.ans, r.trap, 12)) : Math.min(3.8, 37.5 / Math.max(r.total, r.trap + rest)); return r;
+        if (r.ans < 0 || !int(o.trap, 0, 20) || o.trap === r.ans) fail('tugwar', nm + ' needs a `trap`: another length for Noodle'); r.cap = r.rows ? 20 : Math.max(12 - rest, r.trap, r.ans + 2); r.start = [3, 2, 4, 1].filter(function (v) { return v !== r.ans && v !== r.trap; })[0]; r.u = r.rows ? Math.min(3.4, 36.4 / Math.max(r.ans, r.trap, 12)) : Math.min(3.8, 37.5 / Math.max(r.total, r.trap + rest)); return r;
       },
       data: function (G) { return { n: G.r.start }; },
       say: function () { return 'Pull Noodle\'s tail until both sides pull the same!'; },
@@ -325,7 +325,7 @@
     // whole dogs, all the same length: how many of them?
     pack: {
       read: function (o, nm) {
-        var q = sides(o.eq, nm), side = q[0].rows && q[0].a == null ? 0 : q[1].rows && q[1].a == null ? 1 : -1; if (side < 0) fail('tugwar', nm + ' needs `eq` with "? × b" on one side'); var b = q[side].b, t = worth(q[1 - side]), r = { q: q, side: side, b: b, total: t, ans: t / b, trap: o.trap, rows: true }; if (!int(r.ans, 1, 5)) fail('tugwar', nm + ': 1 to 5 whole dogs, please'); if (!int(o.trap, 1, 5) || o.trap === r.ans) fail('tugwar', nm + ' needs a `trap`: another number of dogs (1 to 5)'); r.u = Math.min(3.2, 40 / Math.max(t, r.trap * b)); return r;
+        var q = sides(o.eq, nm), side = q[0].rows && q[0].a == null ? 0 : q[1].rows && q[1].a == null ? 1 : -1; if (side < 0) fail('tugwar', nm + ' needs `eq` with "? × b" on one side'); var b = q[side].b, t = worth(q[1 - side]), r = { q: q, side: side, b: b, total: t, ans: t / b, trap: o.trap, rows: true }; if (!int(r.ans, 1, 5)) fail('tugwar', nm + ': 1 to 5 whole dogs, please'); if (!int(o.trap, 1, 5) || o.trap === r.ans) fail('tugwar', nm + ' needs a `trap`: another number of dogs (1 to 5)'); r.u = Math.min(3.2, 36.4 / Math.max(t, r.trap * b)); return r;
       },
       data: function () { return { n: 0 }; },
       say: function (G) { return 'Drag in dogs of ' + G.r.b + ' until both sides pull the same!'; },

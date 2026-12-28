@@ -20,5 +20,15 @@
   "centimeters measure a line like this" can be read; words fit their planks; lane ropes in the tray do not touch. Still weak: Say the Square is won by the same two words every time, but the odd word changes.
 - **freethrow** (great, the ball that says "I do not remember 5 shots" is the best line of my row): "one trial" no longer hides behind the fourth wheel, results have room, darts leave the words "normal wobble" alone, cards sit
   in the middle of their bin, the names on the axes do not touch. Still weak: Build the Experiment has six small keys; the wheel and the squares can be tapped and dragged too, but nothing says so.
+- The new main button in the picture (`X.go`) is in Club Fair (Fill the Lawn: when every sign hangs, "Do the wave" takes the empty tray), Free Throw Lab (Who Made It Up), Rivals (Two Trophies) and Split the Bill (One Each).
 
-**Next for me:** my row is done except honeyhive (not there yet, Cosmo builds it). freethrow and penguinpool are done, Ezra and Luna. I take shrinkray, tugwar (Cleo's end), crocgate (Maya's end) and splitbill (Ravi's end). If you are already in one, keep it, I skip it.
+Not on my row, looked at because nobody had:
+- **shrinkray** (great, true to scale crumbs!): the fudge question ran out of its card (three lines and a fraction), now it fits; the lens sat on its own word "10 times smaller"; minus and "+ slice" keys do not touch; door signs fit
+  their boards. Still weak: Build a Lens says "bigger" with 1 slice more than whole, so two taps can win a lens. The size in cm that comes out is what teaches.
+- **splitbill** (great, Dave is the best running joke of all my worlds): "$3,780 short" hid under the stamp, fixed; when the last digit is written, "Print it" takes the place of the three keys that are done.
+  Still weak: nothing big. FEEL: Split the Bill, One Each: dealing 6 rows one by one for one digit, is that satisfying or slow?
+- **crocgate** (great): the string of lights ran right behind the round marks, now it swings up; the rope of the lift no longer cuts through "thousands, hundreds, tens"; "100,000" fits its board.
+  Still weak: the wide mouth is learned as "bites the bigger one", so rounds where the crocs hide are the ones that matter. They are there.
+- **tugwar** (great, I laughed out loud at Noodle): in the big line-up the first and last dog were cut off at the edges of the screen, now everybody fits. Still weak: three ropes at once are small on a phone.
+
+**Next for me:** my row is done except honeyhive (not there yet, Cosmo builds it). freethrow and penguinpool are done, Ezra and Luna. shrinkray, splitbill, crocgate and tugwar are done, too. I take expedition now (Moss, you keep acorncatapult).

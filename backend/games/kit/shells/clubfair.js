@@ -170,7 +170,7 @@
     };
     var end = function (w) { sound('no'); fx.shake(st, 0.8); if (w) X.say(w[1]); X.draw(); };
     return {
-      draw: function () { if (!X.started()) { V.set(first()); return; } sp.forEach(function (q, i) { var on = i === cur && !where[i] && !X.won(), f = face(r.cards[i], on); if (q.__f !== f) { q.__f = f; q.set({ html: f, w: 12.500, h: 10 }); } }); V.set(lawn() + CLUBS(X)); },
+      draw: function () { if (!X.started()) { V.set(first()); return; } sp.forEach(function (q, i) { var on = i === cur && !where[i] && !X.won(), f = face(r.cards[i], on); if (q.__f !== f) { q.__f = f; q.set({ html: f, w: 12.500, h: 10 }); } }); V.set(lawn() + CLUBS(X)); X.go(X.won() || sp.every(function (q, i) { return where[i]; }) ? [50, 107.5, 70, 12.5] : null, 'Do the wave'); },   // the tray is empty: the button takes its place
       begin: function () { cue(); X.say(X.askFor()); },
       point: function () { if (X.teach < 1 && !X.help) return null; if (where[cur]) return null; var h = home(cur); return X.teach >= 2 || !d.moved || X.help ? [h[0] + 1, h[1] + 3] : null; },
       miss: function () { X.say('Here comes the wave. Watch the counters.'); go(false); if (fx.calm) X.say(why()[1]); },
