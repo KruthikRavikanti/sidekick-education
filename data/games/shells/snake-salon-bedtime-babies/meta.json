@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.MD.D.9-1",
+  "title": "Snake Salon: Bedtime for Babies",
+  "emoji": "💤",
+  "premise": "Five wiggly babies need a bed. Measure each one and put it over its number!",
+  "idea": "Baby snakes arrive on a big ruler, some with the tail in the middle of it. The child slides each tail to 0, reads the nearest inch and drags the baby to the bed over that number. The stacks of beds become a line plot that answers the question.",
+  "author": "Claude (shell)",
+  "shell": "snakesalon"
+}
