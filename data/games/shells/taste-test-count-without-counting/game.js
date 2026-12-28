@@ -9,7 +9,7 @@ Sidekick.game(Sidekick.shell({
   hint: "What share of the scoop is blue? Make blue the same share of the pot.",
   tag: "sample_size_as_population",
   rounds: [
-    { kind: "marked", put: 20, scoop: 30, hit: 6, thing: "beans" },
+    { kind: "marked", put: 20, scoop: 30, hit: 6, thing: "beans", ask: "Chef bets you cannot count the beans. 20 blue ones went in. A scoop of 30 has 6." },
     { kind: "marked", put: 30, scoop: 40, hit: 8, thing: "peas", col: "#6aa84f" },
     { kind: "marked", put: 20, scoop: 50, hit: 5, thing: "noodles", col: "#e9b949" },
     { kind: "marked", put: 40, scoop: 60, hit: 10, thing: "lentils", col: "#d8632b" },

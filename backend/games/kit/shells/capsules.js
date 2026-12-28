@@ -267,6 +267,15 @@
     }
   };
 
+  // "Watch one first": what to do, and what the parts are
+  var HOW = {
+    gauge: function (r) { return ['Look in the dome. ' + r.gold + ' of ' + r.all + ' are gold.', 'Slide the arrow to that chance. The tube ends at 1.']; },
+    load: function () { return ['The pink sign says how big the chance must be.', 'Swap capsules for gold ones until the dome fits.']; },
+    tags: function () { return ['Look how much of the dome is gold.', 'Hang the word that fits under each machine.']; },
+    wheel: function (r) { return ['Cut the wheel. The slices always stay equal.', { at: r.n - 2, say: 'Now paint the gold slices.' }]; },
+    curtain: function () { return ['Crank it. What falls out goes into the long bar.', { at: 6, say: 'Now find the machine whose short bar looks the same.' }]; },
+    clone: function () { return ['The bars show what the old machine gave.', 'Load your twin so that it gives the same.']; }
+  };
   // "Let's do one together": what a good mechanic would say, with the numbers of the round
   var TEACH = {
     gauge: function (r) { return r.gold === r.all ? ['All ' + r.all + ' are gold, so gold comes out every time.', 'Every time is 1. Nothing goes above 1.'] : !r.gold ? ['There is no gold inside.', 'It never comes out. Never is 0.'] : [r.gold + ' of ' + r.all + ' are gold. ' + r.gold + ' ÷ ' + r.all + ' = ' + r.ans + '.', '0 is never and 1 is always. ' + r.ans + ' sits in between.']; },
@@ -283,6 +292,7 @@
       picks: TOYS, pickKey: 'toys', pickLabel: 'Put this toy in the gold capsules', lines: ['What hides in the gold capsules?', 'Crank it! Tap 3 times.'], intro: 'Pick a toy for the gold capsules.', emoji: '🔮', done: 'Every machine works.', last: 'Last machine. No help this time.', askSize: 3.9, cheerAt: [50, 46],
       read: function (o, n) { if (!KIND[o.kind]) fail('capsules', n + ' needs a `kind`: gauge, load, tags, wheel, clone or curtain'); var r = KIND[o.kind].read(o, n); r.kind = o.kind; return r; },
       data: function (G) { return of(G).data(G.r); }, say: function (G) { return of(G).say(G.r); }, ask: function (G) { return of(G).ask(G.r); }, action: function (G) { return of(G).action; }, win: function (G) { return of(G).win(G.r); }, why: function (G) { return of(G).why(G.r); }, steps: function (G, slip) { return of(G).steps(G.r, slip); },
+      how: function (G) { return HOW[G.r.kind](G.r); },
       lesson: function (G) { return TEACH[G.r.kind](G.r); },
       check: function (r, d) { return KIND[r.kind].check(r, d); }, trap: function (r, d) { return KIND[r.kind].trap(r, d); }, ready: function (r, d) { return KIND[r.kind].ready ? KIND[r.kind].ready(r, d) : d.moved; },
       scene: function (X) {

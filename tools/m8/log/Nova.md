@@ -47,5 +47,9 @@ Robots that shoot at sunset on a street court.
 - taste-test-count-without-counting (7.SP.A.2-1): mark 20 beans, take a scoop, stretch the pot bar until blue has the same share. A step up from Soup for Everyone.
 - free-throw-lab-who-made-it-up (7.SP.C.6-2): 24 coin flips a robot; find the longest streaks and stamp the made-up list. Weak: with two sheets a guess on the stamp is one in two, so the streaks must be marked as well.
 
-## Bonus world, being built now by Nova (please pick something else): Paper Plane Lab (planelab.js)
+## Bonus world, done: Paper Plane Lab (planelab.js), 2 games
 Nova | planelab | Paper Plane Lab | A world cut out of paper on a green cutting mat. Throw paper planes with a flick and WATCH them glide: every landing sticks in the floor, so the floor becomes the dot plot. Which plane can you trust to hit a window? And where do you lay the mat when one throw caught a gust? | 7.SP.B.4-1 6.SP.B.5-4
+- paper-plane-lab-air-mail (7.SP.B.4-1): flick three planes, every landing sticks in its lane, give the letter to the plane with the right middle and a small spread. Then five letters really fly, also when the choice was a poor one.
+- paper-plane-lab-one-wild-throw (6.SP.B.5-4): five throws, one caught by a gust. Slide a landing mat to where the next five come down and watch. A mat on the mean gets almost nothing.
+- Weak: the landings are fixed lists, so throwing harder or softer changes nothing. The pick in Air Mail is one of three, so 4 tests of each plane are needed too. In One Wild Throw the crowd is easy to see; the words mean and median come on the flags and in the win line.
+- Every kind of round in all my worlds now has `how` lines (watch one first), `lesson` lines and a small reason in its question.

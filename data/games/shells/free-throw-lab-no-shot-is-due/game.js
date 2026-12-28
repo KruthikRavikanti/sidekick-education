@@ -9,9 +9,9 @@ Sidekick.game(Sidekick.shell({
   hints: ["The wheel says how many tenths go in.", "Did anything change on the wheel? If not, the chance is the same."],
   tag: "thinks_it_is_due",
   rounds: [
-    { kind: "predict", p: 0.3, of: 500, name: "Rusty" },
+    { kind: "predict", p: 0.3, of: 500, name: "Rusty", ask: "The coach needs a guess. Rusty makes 0.3 of its shots. How many of 500 go in?" },
     { kind: "streak", p: 0.5, last: "00000", trap: 0.8, name: "Flip" },
-    { kind: "predict", p: 0.8, of: 200, name: "Swish" },
+    { kind: "predict", p: 0.8, of: 200, name: "Swish", ask: "Swish makes 0.8 of its shots. How many of 200 do you expect to go in?" },
     { kind: "streak", p: 0.7, last: "111111", trap: 0.3, name: "Bolt" },
     { alt: [
       { kind: "streak", p: 0.2, last: "0000000", trap: 0.7, name: "Clank" },

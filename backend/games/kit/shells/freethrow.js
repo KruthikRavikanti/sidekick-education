@@ -230,6 +230,15 @@
     }
   };
 
+  // "Watch one first": what to do, and what the parts are
+  var HOW = {
+    settle: function (r) { return ['Run many tries. The orange line shows the share so far.', { at: r.of / 50, say: 'It went flat. Lay the blue bar right on it.' }]; },
+    predict: function () { return ['Every crate holds a tenth of all the shots.', 'The wheel says how many crates to fill.']; },
+    streak: function () { return ['The wheel shows the chance of every single shot.', 'Set the orange bar for the next one.']; },
+    sort: function () { return ['Test the good one first. Each test drops a dot.', { at: 4, say: 'Now sort. Near the dots is fine, far off is fishy.' }]; },
+    fake: function (r) { var k = r.sheets.reduce(function (a, q) { var z = 0; while (q.near[z][1] !== q.max) z += 1; return a + z + 1; }, 0); return ['Tap the longest streak on every sheet.', { at: k, say: 'Now stamp the sheet that hardly has any.' }]; },
+    sim: function (r) { var a = Math.round(Math.abs(r.p - (r.p === 0.1 ? 0.3 : 0.1)) * 10), b = Math.abs(r.k - (r.k === 1 ? 2 : 1)); return ['Left keys: paint the chance of one ' + r.day + ' on the wheel.', { at: a, say: 'Middle keys: one spin for every ' + r.day + '.' }, { at: a + b, say: 'Right keys: many, many trials.' }]; }
+  };
   // "Let's do one together": what a good coach would say, with the numbers of the round
   var TEACH = {
     settle: function (r) { return ['A few tries jump all over. So run every one.', { at: r.of / 50, say: r.made + ' of ' + r.of + ' is ' + r.made + ' ÷ ' + r.of + ' = ' + r.p + '.' }, { at: r.of / 50 + 1, say: 'The line went flat right there. Lay the bar on it.' }]; },
@@ -246,6 +255,7 @@
       picks: ['👟', '🎧', '🔋', '🧲', '🛞', '📣'], pickKey: 'patches', pickLabel: 'Put this patch on the robot', lines: ['Pick a patch for your robot.', 'Tap the robot 3 times. Let it shoot!'], intro: 'Pick a patch for your robot.', emoji: '🏀', done: 'The lab is closed for tonight.', last: 'Last test. No help this time.', askSize: 3.9, cheerAt: [50, 48],
       read: function (o, n) { if (!KIND[o.kind]) fail('freethrow', n + ' needs a `kind`: settle, predict, streak, sort, sim or fake'); var r = KIND[o.kind].read(o, n); r.kind = o.kind; return r; },
       data: function (G) { return of(G).data(G.r); }, say: function (G) { return of(G).say(G.r); }, ask: function (G) { return of(G).ask(G.r, G.o); }, action: function (G) { return of(G).action; }, win: function (G) { return of(G).win(G.r); }, why: function (G) { return of(G).why(G.r); }, steps: function (G, slip) { return of(G).steps(G.r, slip); },
+      how: function (G) { return HOW[G.r.kind](G.r); },
       lesson: function (G) { return TEACH[G.r.kind](G.r); },
       check: function (r, d) { return KIND[r.kind].check(r, d); }, trap: function (r, d) { return KIND[r.kind].trap(r, d); }, ready: function (r, d) { return KIND[r.kind].ready ? KIND[r.kind].ready(r, d) : d.moved; },
       scene: function (X) {

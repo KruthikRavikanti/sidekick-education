@@ -257,6 +257,15 @@
     }
   };
 
+  // "Watch one first": what to do, and what the parts are
+  var HOW = {
+    overlap: function (r) { return ['Each hill is a team. The bar under it is its spread.', 'Pull both hills out until the spread is ' + r.s + '.', { at: Math.round(r.s / r.step) - 1, say: 'Now look who stands on the other side. A little, or a lot?' }]; },
+    jump: function (r) { return ['The yellow pole is one stride. Make it one MAD: ' + r.s + '.', { at: r.s - 1, say: 'Now jump from the first mean to the flag.' }]; },
+    award: function () { return ['Slide each flag to the player in the middle.', { at: 8, say: 'The cup is for the higher middle.' }, { at: 9, say: 'The target is for the shorter box.' }]; },
+    rope: function (r) { return ['Everyone holds a rope to the pole. Slide it until it stands straight.', { at: r.m - r.from, say: 'Now cut all the rope into equal shares.' }]; },
+    fold: function (r) { return ['Line them up. The higher ones hop right.', { at: r.need, say: 'Now pull both edges in, past 2 players each.' }]; },
+    again: function () { return ['Press Rematch. Ten new players come out for each team.', { at: 4, say: 'Look who won each day. Then drop the crown.' }]; }
+  };
   // "Let's do one together": what a good coach would say, with the numbers of the round
   var TEACH = {
     overlap: function (r) { return ['Spread ' + r.s + ' means most players stand within ' + r.s + ' of the center.', { at: Math.round(r.s / r.step) - 1, say: r.call === 'little' ? 'Now the bars hardly touch. Only a few get mixed up.' : 'Now the bars lie on top of each other. Many get mixed up.' }]; },
@@ -273,6 +282,7 @@
       picks: ['⚡', '🔥', '🌊', '🌟', '☄️', '🪐'], pickKey: 'signs', pickLabel: 'Put this on the fan signs', lines: ['Pick a fan sign.', 'Start the wave. Tap 3 times.'], intro: 'Pick a sign for the fans.', emoji: '🏆', done: 'Season over. What a crowd!', last: 'Last match. No help this time.', askSize: 3.9, cheerAt: [50, 44],
       read: function (o, n) { if (!KIND[o.kind]) fail('rivals', n + ' needs a `kind`: overlap, jump, award, rope, fold or again'); var r = KIND[o.kind].read(o, n); r.kind = o.kind; return r; },
       data: function (G) { return of(G).data(G.r); }, say: function (G) { return of(G).say(G.r); }, ask: function (G) { return of(G).ask(G.r, opt(G)); }, action: function (G) { return of(G).action; }, win: function (G) { return of(G).win(G.r, opt(G)); }, why: function (G) { return of(G).why(G.r); }, steps: function (G, slip) { return of(G).steps(G.r, slip); },
+      how: function (G) { return HOW[G.r.kind](G.r); },
       lesson: function (G) { return TEACH[G.r.kind](G.r, opt(G)); },
       check: function (r, d) { return KIND[r.kind].check(r, d); }, trap: function (r, d) { return KIND[r.kind].trap(r, d); }, ready: function (r, d) { return KIND[r.kind].ready(r, d); },
       scene: function (X) {

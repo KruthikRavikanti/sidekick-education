@@ -233,6 +233,14 @@
     }
   };
 
+  // "Watch one first": what to do, and what the parts are
+  var HOW = {
+    table: function () { return ['Tap a room and one taster walks to your table.', 'The top bar is your table. Make it look like the school bar.']; },
+    stir: function (r) { return ['Every move costs time. ' + r.verb + ' first: 1 minute each.', { at: 3, say: 'Now take a sample with the time that is left.' }]; },
+    scale: function () { return ['The small glass is the sample. The vat is the whole school.', 'Fill the vat until both are equally full.']; },
+    net: function () { return ['Every new sample drops a dot on the line.', { at: 4, say: 'Now pull the posts until the net covers the dots.' }]; },
+    marked: function (r) { return ['The top bar is the scoop. The other one is the pot.', 'Stretch the pot until blue ends at the same spot.']; }
+  };
   // "Let's do one together": what a good cook would say, with the numbers of the round
   var TEACH = {
     table: function (r) { var q = r.rooms[0]; return [q[0] + ' has ' + q[1] + ' of all ' + r.all + ' students. That is ' + r.want[0] + ' of every ' + r.ask + '.', 'So ' + r.want[0] + ' of the ' + r.ask + ' seats go to ' + q[0] + '.', 'Every room gets its own share. Then the bars match.']; },
@@ -248,6 +256,7 @@
       picks: ['🌶️', '🍄', '🥕', '🧅', '🌽', '🌿'], pickKey: 'spices', pickLabel: 'Make this the secret ingredient', lines: ['Pick a secret ingredient.', 'Drop it in. Tap the pot 3 times.'], intro: 'Pick a secret ingredient.', emoji: '🥄', done: 'The whole school is fed.', last: 'Last pot. No help this time.', askSize: 3.9, cheerAt: [50, 60],
       read: function (o, n) { if (!KIND[o.kind]) fail('tastetest', n + ' needs a `kind`: table, stir, scale, net or marked'); var r = KIND[o.kind].read(o, n); r.kind = o.kind; return r; },
       data: function (G) { return of(G).data(G.r); }, say: function (G) { return of(G).say(G.r); }, ask: function (G) { return of(G).ask(G.r, G.o); }, action: function (G) { return of(G).action; }, win: function (G) { return of(G).win(G.r, G.o); }, why: function (G) { return of(G).why(G.r); }, steps: function (G, slip) { return of(G).steps(G.r, slip); },
+      how: function (G) { return HOW[G.r.kind](G.r); },
       lesson: function (G) { return TEACH[G.r.kind](G.r); },
       check: function (r, d) { return KIND[r.kind].check(r, d); }, trap: function (r, d) { return KIND[r.kind].trap(r, d); }, ready: function (r, d) { return KIND[r.kind].ready ? KIND[r.kind].ready(r, d) : d.moved; },
       scene: function (X) {
