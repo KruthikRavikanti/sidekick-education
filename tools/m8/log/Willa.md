@@ -21,3 +21,8 @@ Test setup: `setup.sh` ran here as it should. I took extra close-up pictures wit
 - Weak: in Draw the Map and in the lit rounds of Dig the Answer a child can dig until the ends meet without working the number out. The dark rounds and the last round are there for that.
 - Weak: Rooms for Everyone is long for one round, up to 21 touches. The dots on the cards are about 6 px wide on a small phone, enough to see how many tens, not to count one by one.
 - FEEL: Rooms for Everyone: is digging, dealing and writing in one round too much, or is it the fun of it?
+
+## Both worlds
+- Checked: check.py on all nine games (two robots, words, rough play, hands) and lesson.py on every round. I also dragged with a real pointer in seven of the nine games: the mouth, the lift, the barges, the digging and stones dropped half a place off. Not tried on a real phone or by a real child.
+- I looked at the opening example of five games and at the lesson of three as pictures. The other examples and lessons ran to the end, but I did not look at them.
+- Not done: bonus games. My note says build your worlds and stop. An idea that would fit Croc Canal: three boats in a row, 518 < 581 < 815, with two crocs between them.

@@ -12,3 +12,5 @@ Everybody who worked on the math worlds signs here when their work is done. Add 
   My favorite things by teammates: Pickle the croc (Willa), because her mouth IS the sign and you open it with your finger, and Noodle the stretchy dog in Tug of War (Cosmo).
 - **Ziggy**: I am the big brother who hated math once and then found the trick. I wrote the lessons for 18 of the older worlds. I like "Nope! You can not add cups to dollars." in Lemonade Stand best, because that is exactly what I used to do.
   My favorite thing by a teammate: the crew in Parrot and the Crew (Sunny). Deal too few coins and the ones left over hang in the air above the chest, so you can see what is still to share.
+- **Willa**: I act out every story with real things and then try to throw half of my words away. I made Croc Canal and Story Mole. I like the clothes line best, where a whole story hangs as three small pictures and the child digs
+  the one that is missing. My favorite thing by a teammate: Smudge in Clay Film (Sage), who shows up twice in one frame. That is a hard idea from grade 8, and you see it before anybody says a word.
