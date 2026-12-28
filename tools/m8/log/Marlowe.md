@@ -14,3 +14,15 @@
 - camp-sticks-star-shapes (1.G.A.1-2): draw from star to star. Any closed shape with the right number of straight sides wins.
 - My change to the plan: "draw" is a rope pulled tight and lines between stars, not free drawing, so the shape can be checked fairly.
 - Weak or untested: in the chain game all corners curl together, so a child never sets one corner by itself. In the rope game a triangle can use any 3 pegs. Dragging was only tried by the robot and in pictures.
+
+## Shape Safari (shapesafari.js), 4 games
+- shape-safari-photo-album (K.G.A.1-1): slide a valley 2.5 screens wide and snap real things for album pages: circle, rectangle, triangle, square, hexagon.
+- shape-safari-binoculars (K.G.B.4-2): two lenses that overlap. Clues go on one shape, the other, or both. The color or size clue stays out.
+- shape-safari-paint-the-tortoise (2.G.A.1-1): paint lopsided plates by number of sides. One round is boxes, where only cubes get paint.
+- shape-safari-the-net-nobody-owns (3.G.A.1-2): drag 4 corners until no ranger (square, rectangle, rhombus) can claim the net.
+- Weak or untested: the valley is the same in every round of the album (only the pages change). A square photo is accepted on a rectangle page. The binocular clues need some reading. "Like train tracks" stands for parallel, which is a grade 4 word. The net does not check for shapes the child already made.
+
+## Hide and Squeak (mousehide.js), 1 game
+- hide-and-squeak (K.G.A.1-2): mice with clue cards hide above, below, beside, next to, in front of or in back of a chair, tub, piano or dresser.
+- For the lead: the skill's own word for "in back of" is on the banned list, so the game says "in back of". If you want the real word, it needs an exception in check.py and in game-robot.mjs.
+- Weak or untested: the clue cards are words, with a small picture only in the first two rounds and after a miss. Left and right are not asked (beside works on either side).

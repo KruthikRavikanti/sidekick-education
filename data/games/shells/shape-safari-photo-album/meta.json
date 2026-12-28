@@ -1,0 +1,9 @@
+{
+  "subskillId": "K.G.A.1-1",
+  "title": "Shape Safari: Photo Album",
+  "emoji": "📷",
+  "premise": "Ride through the valley with a camera. Snap real things that have the right shape!",
+  "idea": "The child slides a wide safari valley left and right and taps real things to photograph them for an album whose pages ask for shapes. The shape is then traced around the wheel, the door or the turned waffle, so circles, rectangles, triangles, squares and hexagons are found in things of any size and any turn.",
+  "author": "Claude (shell)",
+  "shell": "shapesafari"
+}

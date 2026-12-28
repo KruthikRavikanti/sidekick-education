@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.G.A.1-2",
+  "title": "Shape Safari: The Net Nobody Owns",
+  "emoji": "🐵",
+  "premise": "Three rangers collect squares, rectangles and rhombuses. Stretch a net that none of them can claim!",
+  "idea": "Four monkeys hold the corners of a net on a field of dots, and three rangers claim any net that is a square, a rectangle or a rhombus, even when it is turned. The child drags the corners until the net has 4 sides and nobody can claim it, then does it again with sleeping koalas, a square corner to keep, or two sides that run like train tracks.",
+  "author": "Claude (shell)",
+  "shell": "shapesafari"
+}

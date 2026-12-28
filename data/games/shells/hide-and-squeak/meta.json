@@ -1,0 +1,9 @@
+{
+  "subskillId": "K.G.A.1-2",
+  "title": "Hide and Squeak: Where Is the Mouse?",
+  "emoji": "🐭",
+  "premise": "The cat is asleep. Put every mouse in the place on its card before she opens one eye!",
+  "idea": "Mice with clue cards hide around one big piece of furniture in a moonlit room. A mouse above it hangs from a balloon, a mouse below sits between the legs, a mouse in front is big and hides part of the thing, and a mouse in back only shows its ears. Then the cat opens one eye and spots any mouse that is not where its card says.",
+  "author": "Claude (shell)",
+  "shell": "mousehide"
+}

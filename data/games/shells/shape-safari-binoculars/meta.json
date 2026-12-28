@@ -1,0 +1,9 @@
+{
+  "subskillId": "K.G.B.4-2",
+  "title": "Shape Safari: Binoculars",
+  "emoji": "🔎",
+  "premise": "Two shapes sit in the binoculars. Hang each clue where it is true: on one, or on both!",
+  "idea": "Two shapes stand in the two lenses of a pair of binoculars, and the lenses overlap. The child hangs clues such as 4 corners or straight sides on one shape, on the other, or in the middle where both have it. The color or size clue does not belong: new paint splashes on, and the shape stays the same.",
+  "author": "Claude (shell)",
+  "shell": "shapesafari"
+}
