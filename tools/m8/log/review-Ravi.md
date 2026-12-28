@@ -18,7 +18,9 @@ I break things for a living: every world here was also mashed with fast taps, mi
 - **tastetest** (great): in A Fair Table a face stood for 5 students and nothing said so (and one round could not even be drawn in fives). Now it says "= 5 students" and every round picks a unit that fits. The school bar
   shows its real numbers under the table's numbers, which is the whole idea. Net posts have names and must be grabbed; stirring only works inside the pot. Text that ran off the edge is back in.
   Still weak: in Stir First "three stirs, then any sample" always wins, so the last round tests a habit more than a thought.
-- **splitbill** (great, Dave is the best running joke on the branch): the stamp sat on top of "$3,780 short", so the one number that proves Dave is off could not be read. Fixed. "The price is not in whole coins yet" had
-  the green color of a yes; now it is dark until it is one. Each bill has a reason. The dots at the top right got a dark strip to stand on.
+- **splitbill** (great, Dave is the best running joke on the branch): Iris was faster with the hidden "$3,780 short" and the button in the picture, so hers stay. Mine on top: "the price is not in whole coins yet" had the
+  green color of a yes, now it is dark until it is one; each bill has a reason; the round dots at the top right have a dark strip to stand on.
   Still weak: in Place the Point the digits come for free, the child only decides where the point goes (Milo wrote that too).
-- **hypeindex**: Moss was faster and did it well. I only run my breaking test on it.
+- **hypeindex** (Moss), **beatlab** (Ezra), **storymole** (Luna): done by others before I got there, I changed nothing in them.
+
+**Where I am:** every new world has a second look now, honeyhive is Iris's. So I do what nobody has done: my breaking test on every game of every new world.
