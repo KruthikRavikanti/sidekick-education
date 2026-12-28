@@ -84,6 +84,15 @@
         else { var e = slip ? r.trap : r.p, dx = Math.round((e[0] - r.from[0]) / r.sx), dy = Math.round((e[1] - r.from[1]) / r.sy); t(dx > 0 ? 'right' : 'left', Math.abs(dx)); t(dy > 0 ? 'up' : 'down', Math.abs(dy)); }
         return out;
       },
+      lesson: function (G) {
+        var r = G.r, p = r.pts || [], l = p[p.length - 1], n;
+        if (r.kind === 'fly') { n = l[0] / p[0][0]; return ['The first pair is ' + p[0][0] + ' across and ' + p[0][1] + ' up.', 'Every pair is that one, times something.', l[0] + ' is ' + n + ' × ' + p[0][0] + ', so go up ' + n + ' × ' + p[0][1] + '. That is ' + l[1] + '.']; }
+        if (r.kind === 'aim') return ['The laser starts at the pad, (0, 0). Aim it at a drone.', { at: Math.round(r.k / r.step), say: r.off.length ? 'It climbs ' + fmt(r.k) + ' for every 1. It flies past the others!' : 'It climbs ' + fmt(r.k) + ' for every 1, and it hits every drone.' }, r.off.length ? 'Tag each one it misses. So this is not proportional.' : 'One line from the pad hits them all: proportional.'];
+        if (r.kind === 'mix') return ['It is only fair with the same water in both.', { at: r.wa + r.wb, say: 'Now both have ' + r.wa * r.m[0][1] + ' water. Look up.' }, r.best + ' is higher, so mix ' + r.best + ' glows more.'];
+        if (r.kind === 'shot') return ['The line climbs ' + r.p[1] + ' while it goes ' + r.p[0] + ' across.', 'Share the climb: ' + r.p[1] + ' ÷ ' + r.p[0] + ' = ' + fmt(r.k) + '.', 'So above 1 the mirror sits at ' + fmt(r.k) + '. Fire!'];
+        if (r.kind === 'rule') return [r.out + ' is what comes out. It goes in front.', 'One is worth ' + fmt(r.k) + '. Two are worth ' + fmt(2 * r.k) + '. That is times.', 'So ' + r.out + ' is ' + fmt(r.k) + ' times ' + r.by + '.'];
+        return ['Across tells the ' + r.axes[0] + ': ' + fmt(r.p[0]) + '.', 'Up tells the ' + r.axes[1] + ': ' + fmt(r.p[1]) + '.', fmt(r.p[0]) + ' ' + r.axes[0] + ' goes with ' + fmt(r.p[1]) + ' ' + r.axes[1] + '.'];
+      },
       check: function (r, d) {
         if (r.kind === 'fly') return r.pts.every(function (q, i) { return d.at[i][0] === q[0] && d.at[i][1] === q[1]; });
         if (r.kind === 'aim') { var miss = r.pts.map(function (q, i) { return Math.abs(q[1] - d.k * q[0]) > 1e-6 ? i : -1; }).filter(function (i) { return i >= 0; }), hit = r.pts.some(function (q, i) { return q[0] > 0 && miss.indexOf(i) < 0; }); return hit && miss.length === d.off.length && miss.every(function (i) { return d.off.indexOf(i) >= 0; }); }

@@ -58,6 +58,7 @@
       data: function (r) { return { a: r.p, n: r.p, on: 0, did: [false, false] }; }, say: 'Set the first deal. Then set the second one on the NEW price.', action: 'Ring it up',
       ask: function (r) { return money0(r.p) + ' pair. ' + r.t.map(function (v) { return Math.abs(v) + '% ' + (v < 0 ? 'off' : 'more'); }).join(', then ') + '. What do you pay?'; },
       win: function (r) { return '$' + r.p + ' became $' + r.a + ', then $' + r.ans + '. The second deal used the $' + r.a + '.'; }, why: function (r) { return 'You took the second percent of the OLD $' + r.p + '. By then the price is $' + r.a + '.'; },
+      lesson: function (r) { var one = function (from, t, to) { var d = Math.abs(to - from); return Math.abs(t) + '% of $' + from + ' is $' + d + '. ' + (t < 0 ? 'Take it off' : 'Add it on') + ': $' + to + '.'; }; return [one(r.p, r.t[0], r.a), 'The price changed! Now all of it, 100%, is $' + r.a + '.', one(r.a, r.t[1], r.ans)]; },
       steps: function (r, slip) { var go = function (v) { var k = Math.abs(v), o = []; if (Math.floor(k / 10)) o.push({ tap: v > 0 ? 'moreBig' : 'lessBig', times: Math.floor(k / 10) }); if (k % 10) o.push({ tap: v > 0 ? 'more' : 'less', times: k % 10 }); return o; }; return go(r.a - r.p).concat([{ tap: 'bar1' }], go((slip ? r.trap : r.ans) - r.a)); },
       check: function (r, d) { return d.a === r.a && d.n === r.ans; }, trap: function (r, d) { return d.a === r.a && d.n === r.trap; }, ready: function (r, d) { return d.did[0] && d.did[1]; },
       scene: function (X, V) {

@@ -36,3 +36,7 @@
 - Launch Line: Trick Shot (7.RP.A.2-2, second game): set a mirror above 1, fire, hit the far drone. The pigeon rides the target. Shows nothing until you fire.
 - Drop Day: Stack the Deals (7.RP.A.3-2, second game): two percents in a row; the second bar is as long as what the first one left. Half off twice is not free.
 - Weak: Trick Shot's mirror moves only 0.4 of a unit per 0.1 step on tall graphs, so the keys matter there. Stack the Deals has no cents.
+
+## Bonus world, being built now by Zuri (please pick something else): Switchyard (switchyard.js)
+Zuri | switchyard | Switchyard | A night subway yard with real switches. Trains wear numbers and the color of the station they belong to. The child builds the rule for each switch from plates (x, a sign, a number), presses Go and WATCHES all the trains run: each one is tested at the switch, the points flip, and it rolls to a station, the right one or a very confused one. | 6.NS.C.7-1 6.EE.B.5-1
+Every game in Launch Line, Drop Day, Power Bank and Clip Studio now has its own `lesson` lines (17 of 17 lessons clean).
