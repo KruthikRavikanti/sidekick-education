@@ -32,4 +32,8 @@
 - **clockwork** (great, real gears that really mesh, and a pickle that bows to the wall): the sum under a dancer is bigger and its ÷ is drawn, it looked like 24 + ? = 4 before. "2 left over" fits on its plate. Every show has a
   reason (the queen is here, grandma came to watch). Still weak: cogs can be tried one after the other; the red arc of left over teeth is what teaches then.
 
-**Where I am:** my row and three bonus worlds are done. Now **goorun** (only a careful look, Deesha likes it). fireworks and boxspy are Moss's, honeyhive is Iris's, storymole is Finn's.
+- **goorun** (great, Deesha is right to like it): only one line shortened, the question with the 3 fair teams ran over three lines. Nothing else touched. Still weak: with two gates a guess is right half the time; the bus that
+  waits or gets squished is the answer to a guess.
+- Whale Band once more: Otis made the frogs bigger while I gave them signs. Both are in, and together it looks best.
+
+**My row is done** (ridegate went to Jasper), and so are whaleband, dewlock, clockwork and goorun. All other worlds have a reviewer or are claimed: fireworks and boxspy (Moss), honeyhive (Iris), storymole (Finn).
