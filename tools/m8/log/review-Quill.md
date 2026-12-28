@@ -21,3 +21,5 @@
   follow Biscuit after the check are the teaching.
 - **capsules** (great, cool enough for 13): questions took three lines and pushed at the card; all fit on two now. Curtain Call and Unlikely Is Not Never asked the same sentence five times; the rounds have their own jokes and
   reasons now. I checked every share, twin and wheel by hand: they are right, and slices are truly equal. Still weak: a wheel cut with the plus keys is a counting job; the spin after it is the fun part.
+- **giantcake** (great, Bo peeking over the table is a star): Pip runs in miles now, not in "2/6" of nothing, and the help says "one mile" there and not "one cake". Play Fair says what to do first ("Same size cakes first, then
+  crown!"), Bo ices his cake and you ice yours. Still weak: in Crown the Share a sharp eye sees who has more before cutting; the cuts are still needed to win.
