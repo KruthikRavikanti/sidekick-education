@@ -13,3 +13,11 @@
 - snake-salon-the-extra-scarf (2.MD.A.4-1), snake-salon-the-hair-order (2.MD.A.4-2): in both the extra part can be pulled out by eye; the rounds with boxes take the picture away.
 - snake-salon-bedtime-babies (2.MD.D.9-1): the child builds the line plot; the count itself is read out by the game after the win, not typed.
 - Not tried on a real phone. In the hair order the unit chips are 14.6 units wide.
+
+## The Giant's Shoe Shop (giantshoes.js), 5 games
+- the-giants-shoe-shop-the-right-tool (2.MD.A.1-1): matching tools to jobs; the fit is drawn to scale for each job on its own, so jobs are not to scale with each other.
+- the-giants-shoe-shop-same-boot-two-numbers (2.MD.A.2-1): 36 inches are 2.3 units wide each; on a small phone dragging is easier than counting taps.
+- the-giants-shoe-shop-the-shoe-shrinker (2.MD.A.2-2): the inch and cm round uses 4 inches = "about 10 cm" (10.16). Three real units only, so that round can be guessed; the last round has seven sizes.
+- the-giants-shoe-shop-made-to-size (2.MD.A.3-1): things are drawn pictures, so sizes next to the child are right to within about a tenth.
+- the-giants-shoe-shop-let-the-tape-fly (2.MD.A.3-2): a guess within a fifth (at least 1) wins. The unit is given, so mixing up units is only covered in made-to-size.
+- Not tried on a real phone.

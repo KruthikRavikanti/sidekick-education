@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.MD.A.2-2",
+  "title": "The Giant's Shoe Shop: The Shoe Shrinker",
+  "emoji": "🔍",
+  "premise": "A machine makes shoes bigger or smaller. How many will fit on the red carpet?",
+  "idea": "The child shrinks or grows a shoe and the red carpet fills up with shoes of that size, heel to toe. To make the number bigger the shoe has to get smaller. Later the carpet stays covered until the child has decided, and the shoes become feet, inches and centimeters.",
+  "author": "Claude (shell)",
+  "shell": "giantshoes"
+}

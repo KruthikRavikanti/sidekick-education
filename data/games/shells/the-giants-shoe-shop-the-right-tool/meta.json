@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.MD.A.1-1",
+  "title": "The Giant's Shoe Shop: The Right Tool",
+  "emoji": "📏",
+  "premise": "The giant must measure a pencil, a door and a hallway. Hand him the right tool, please!",
+  "idea": "The child drags a ruler, a yardstick, a meter stick or a tape onto each job and sees it to scale: a ruler has to be laid down 30 times in a hallway, a yardstick sticks out past a pencil, and only a tape can bend round a tree.",
+  "author": "Claude (shell)",
+  "shell": "giantshoes"
+}
