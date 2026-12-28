@@ -2,7 +2,7 @@
   "subskillId": "7.RP.A.3-3",
   "title": "Power Bank: Percent Error",
   "emoji": "🎯",
-  "premise": "The studio guesses everything. You check how far off each guess really was.",
+  "premise": "The toaster guesses everything. You check how far off each guess really was.",
   "idea": "Two batteries stand side by side, the guess and the real number, with the miss in orange. The child plugs a ring into one of them. A full ring is that battery, and the miss becomes an arc on it. Plugged into the guess, the arc reads a different percent, so the child sees that the real number is the 100%.",
   "author": "Claude (shell)",
   "shell": "powerbank"

@@ -17,6 +17,10 @@
 - **giantshoes** (great; the tape on the nose is my favorite miss of the row): the questions had no reason, now every round has one. Same Boot is a small quarrel between the giant (feet) and a mouse (inches), and both are right.
   In the Shoe Shrinker a king wants 8 shoes on the carpet. In Made to Size a cat wrote the tags, and when a button is as big as a cat, the cat comes to compare. The Right Tool talked about a hallway in rounds without one; its labels ran
   into the picture and the tree sat on the shelf. Each game has its own win lines now. Taps count on the shoe and on the reel only. Still weak: the boot is stretched to fit and looks like a clown shoe (we like it).
+- **powerbank** (great, the plug that asks "percent of WHAT?" is the clearest percent error I know): the toaster nobody invited now does all the guessing in Percent Error, sits on its guess, and has an excuse for every miss.
+  The lesson in Find the Whole said "So 10% is 5 photos" without a reason, now it cuts the percent into equal pieces ("80% is 4 pieces of 20%. 40 ÷ 4 = 10 in each piece. 5 pieces fill it up"). The Converter says every step when it is done
+  (it said "30% is 18. The answer is $84"). The last round of Pack It now says the answer. In One Move the test row no longer turns green before the child is sure in the rounds without help. The big name no longer runs through the face on the cover.
+  Still weak: steps of 0.01 with the finger need a steady hand on a small phone; the plus and minus keys help.
 
 ## For the lead
 - **Please fix in kit.js, it touches every game with a fraction in `win` or `why`:** the green and orange answer bar is a flex box, so a line such as `{3/11} loops, √2 never loops. Only ...` falls apart into columns.
