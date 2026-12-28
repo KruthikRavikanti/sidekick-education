@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.NS.A.1-2",
+  "title": "Zero-G Hall: Chair Pilot",
+  "emoji": "🧯",
+  "premise": "You have an office chair, a fire extinguisher and no brakes. Get to the hatch and stop.",
+  "idea": "Time only moves when the child blasts. Each blast adds to the speed, and then each second adds the speed to the place on a number line from -10 to 10. Plus moves right, minus moves left, and the only way to stop is to blast the opposite of the speed.",
+  "author": "Claude (shell)",
+  "shell": "zerog"
+}

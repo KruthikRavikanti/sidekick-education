@@ -33,3 +33,15 @@ Playwright prints its own error when service workers are blocked inside the sand
 
 ## Bonus world, being built now by Juno (please pick something else): Zero-G Hall (zerog.js)
 Juno | zerog | Zero-G Hall | REAL INERTIA. Inside a space station nothing stops by itself. Strap signed thruster cans on a runaway sandwich, let go and WATCH: it only hangs still when the pushes add up to 0, else it sails off. Then ride an office chair with a fire extinguisher: time only moves when you blast, your speed is the sum of all blasts, and every second adds it to your place. | 7.NS.A.1-1 7.NS.A.1-2 7.NS.A.1-3 (second games)
+
+## Zero-G Hall (`zerog.js`), my bonus world, done: 3 games, REAL INERTIA, grade 7 (second games)
+- Stop the Sandwich (7.NS.A.1-1), Cans Off (7.NS.A.1-3), Chair Pilot (7.NS.A.1-2).
+- Chair Pilot: time only moves when you blast. Pull the chair (or tap a number) and one second plays: speed + blast, then place + speed.
+  A miss in the other two sends the snack off, and it comes past again on the other side, because the hall is a ring.
+- Weak: Chair Pilot asks for planning (slow down in time), so it is harder than the plain sum. From round 3 on there is no ghost of the next
+  second until a miss. Speeds over 10 run off the speed line. In Cans Off, 5 taken away reads "- 5" while the can says "+5".
+- Untested: real fingers, sound. The pull was tried with a mouse in the test browser only.
+
+## Later passes on my four worlds
+- Every kind of round has its own lesson lines and its own opening example lines. Most sums got a reason (ships and letters, rides on one bill).
+- Idea changed from the plan: in Star Mail, adding is a nose cone that closes on the cargo; in Downhill the graph is the mountain itself.
