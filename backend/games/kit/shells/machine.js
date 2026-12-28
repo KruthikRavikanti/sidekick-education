@@ -91,7 +91,7 @@
             return d.n === r.ans ? null : d.n > r.ans ? [15, 115] : r.ans - d.n >= 10 ? [48, 115] : [85, 115];
           },
           miss: function () {
-            if (r.rule) { var x = r.feeds[0], mine = d.m * x + d.b; test = [x, f(x)]; X.say(X.solo ? 'Your rule does not match the table.' : 'Your rule turns ' + x + ' into ' + mine + '. The machine made ' + f(x) + '!'); }
+            if (r.rule) { var x = r.feeds.filter(function (v) { return d.m * v + d.b !== f(v); })[0], mine = d.m * x + d.b; test = [x, f(x)]; X.say(X.solo ? 'Your rule does not match the table.' : 'Your rule turns ' + x + ' into ' + mine + '. The machine made ' + f(x) + '!'); }
             else X.say(X.solo ? 'That is not what comes out.' : 'Not what comes out! Feed it 1, 2, 3 and see how the output grows.');
             box.shake(); st.burst(24, 44, ['💨']); X.later(5000, function () { test = null; X.say(X.askFor()); });
           },

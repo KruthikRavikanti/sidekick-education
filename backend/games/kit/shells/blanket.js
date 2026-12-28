@@ -48,7 +48,7 @@
     function tell(r) {
       var n = r.long + (r.long === 1 ? ' block' : ' blocks');
       if (r.loose) return ['These blocks land apart. Cold air gets in!', { at: r.trap, say: 'Squish! Now they touch, and there is room for more.' }, { at: 99, say: 'No cold spots. ' + n + ', nose to tail.' }];
-      if (r.shift) return ['The nose is not at the edge. Slide the row under it.', { at: r.shift, say: 'Now the starts line up. Count to the tail.' }, { at: 99, say: n + ' from nose to tail. Nothing extra.' }];
+      if (r.shift) return ['The first block lands at the edge. The nose is not there!', { at: 1, say: 'Slide it under the nose, so both start together.' }, { at: 1 + r.shift, say: 'Now count on, up to the tail.' }, { at: 99, say: n + ' from nose to tail. Nothing extra.' }];
       return ['Start at the nose. Every block is the same size.', { at: r.long - 1, say: 'Look at the tail. One more block fits.' }, { at: 99, say: 'It ends right at the tail. Stop! ' + n + '.' }];
     }
     // demo: the same kind of round for the example that opens the game and for "Let's do one together". Nothing in it is counted
@@ -60,10 +60,10 @@
       if (!solo && !hints.length) fail('blanket', name + ' is a guided round with no hint');
       var tag = str(o.tag || spec.tag || 'known_slip');
       var askFor = function () { return str(o.ask || 'How long am I? Lay the blocks!'); };
-      var steps = function (slip) { return (gate0 && !again ? [{ tap: 'pick1' }, { tap: 'play', times: 3 }] : []).concat(slip ? taps('more', r.trap) : (r.loose ? taps('more', r.trap).concat([{ tap: 'squish' }], taps('more', r.long - r.trap)) : taps('east', r.shift).concat(taps('more', r.long)))); };
+      var steps = function (slip) { return (gate0 && !again ? [{ tap: 'pick1' }, { tap: 'play', times: 3 }] : []).concat(slip ? taps('more', r.trap) : (r.loose ? taps('more', r.trap).concat([{ tap: 'squish' }], taps('more', r.long - r.trap)) : r.shift ? taps('more', 1).concat(taps('east', r.shift), taps('more', r.long - 1)) : taps('more', r.long))); };
       me = {
         gated: gate0, askNow: askFor, comeBack: function () { again = true; this.back = true; }, lines: tell(r),
-        how: r.loose ? ['The + key lays a block, but they land apart.', { at: r.trap, say: 'Squish them with the arrows. Then lay more!' }] : r.shift ? ['The arrow keys slide the blocks. Go under the nose.', { at: r.shift, say: 'Now lay blocks with +. Stop at the tail.' }] : ['The + key lays one block. Start at the nose.', { at: r.long - 1, say: 'Stop when the blocks reach the tail.' }],
+        how: r.loose ? ['The + key lays a block, but they land apart.', { at: r.trap, say: 'Squish them with the arrows. Then lay more!' }] : r.shift ? ['The + key lays a block. The arrow keys slide the row.', { at: 1, say: 'Put the first block under the nose.' }, { at: 1 + r.shift, say: 'Then lay blocks up to the tail.' }] : ['The + key lays one block. Start at the nose.', { at: r.long - 1, say: 'Stop when the blocks reach the tail.' }],
         id: 'blanket' + (index + 1), phase: solo ? 'solo' : 'guided', action: 'Tuck in!', scene: 'paper', height: 124,
         say: o.say || (solo ? 'Last nap. You can do it!' : (gate0 ? 'Pick a pet. Rock it to sleep! Then lay' : 'Lay') + ' blocks from its nose to its tail.' + (r.loose ? ' They must touch!' : '')),
         hints: hints.slice(0, 3),
@@ -127,7 +127,7 @@
             var at = null, xs = slide ? { west: 12, east: 28, less: 52, more: 82 } : r.loose ? { less: 16, more: 46, squish: 83 } : { less: 23, more: 70 };
             if (!solo && !won && !laid) {
               if (step === 0) at = [15, 113]; else if (step === 1) at = [54, 64];
-              else if (teach >= 2) { if (p < r.shift) at = [xs.east, 113]; else if (p > r.shift) at = [xs.west, 113]; else if (!tight && c >= r.trap) at = [xs.squish, 113]; else if (c < r.long) at = [xs.more, 113]; else if (c > r.long) at = [xs.less, 113]; }
+              else if (teach >= 2) { if (slide && c < 1) at = [xs.more, 113]; else if (p < r.shift) at = [xs.east, 113]; else if (p > r.shift) at = [xs.west, 113]; else if (!tight && c >= r.trap) at = [xs.squish, 113]; else if (c < r.long) at = [xs.more, 113]; else if (c > r.long) at = [xs.less, 113]; }
               else if (!moved) at = [xs.more, 113];
             }
             if (at && !demo) { hand.show(); hand.moveTo(at[0], at[1]); } else hand.hide();
@@ -172,7 +172,7 @@
     });
     // a sister round for the lesson: the same kind of question, or else the round itself
     var sister = function (i, easy) {
-      var mine = used[i], pool = rounds.slice(0, i).reverse().concat((rounds[last].alt || []).filter(function (o) { return used.indexOf(o) < 0; }), rounds.slice(i + 1, last)); if (easy) pool = rounds.slice(i + 1, last).concat(pool);
+      var mine = used[i], pool = rounds.slice(0, i).reverse().concat((rounds[last].alt || []).filter(function (o) { return used.indexOf(o) < 0; }), rounds.slice(i + 1, last)); if (easy) pool = (rounds[last].alt || []).filter(function (o) { return used.indexOf(o) < 0 && o.long !== mine.long; }).sort(function (a, b) { var w = function (o) { return o.long; }; return w(a) - w(b); }).concat(rounds.slice(i + 1, last), pool);   // the example at the start: a small one that the game will not ask
       var by = function (f) { return pool.filter(function (o) { return f(o) === f(mine); })[0]; };
       var o = by(function (o) { return !!o.shift + '' + !!o.loose; }) || mine, D = build(Object.assign({}, o, { teach: 2 }), Math.min(i, last - 1), false, 'a lesson', true); D.same = o === mine; return D;
     };

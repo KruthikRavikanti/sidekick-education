@@ -161,7 +161,7 @@
     });
     // a sister round for the lesson: the same kind of question, or else the round itself
     var sister = function (i, easy) {
-      var mine = used[i], pool = rounds.slice(0, i).reverse().concat((rounds[last].alt || []).filter(function (o) { return used.indexOf(o) < 0; }), rounds.slice(i + 1, last)); if (easy) pool = rounds.slice(i + 1, last).concat(pool);
+      var mine = used[i], pool = rounds.slice(0, i).reverse().concat((rounds[last].alt || []).filter(function (o) { return used.indexOf(o) < 0; }), rounds.slice(i + 1, last)); if (easy) pool = (rounds[last].alt || []).filter(function (o) { return used.indexOf(o) < 0; }).sort(function (a, b) { var w = function (o) { return o.turn ? o.turn[0] + o.turn[1] : Math.abs(o.aim - 70); }; return w(a) - w(b); }).concat(rounds.slice(i + 1, last), pool);   // the example at the start: a small one that the game will not ask
       var by = function (f) { return pool.filter(function (o) { return f(o) === f(mine); })[0]; };
       var o = by(function (o) { return !!o.turn + '' + (o.aim > 90); }) || by(function (o) { return !!o.turn; }) || mine, D = build(Object.assign({}, o, { teach: 2 }), Math.min(i, last - 1), false, 'a lesson', true); D.same = o === mine; return D;
     };
