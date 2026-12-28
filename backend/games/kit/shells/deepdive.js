@@ -79,8 +79,8 @@
     go(0); var got = false;
     X.play({ html: '<div style="width:100%;height:100%"></div>', w: 40, h: 26, x: 50, y: 62, label: 'The pod', hand: [55, 64], onTap: function (n) { taps = n; fx.boom(st, 'bubble', 50, 70, { n: 10 + n * 5 }); go([10, -10, 0][n - 1] * r.step / 5); } });
     var turn = function (dv) { return function () { var v = d.a + dv; if (v < 0 || v > r.step * 8) { sound('no'); return; } d.a = v; d.moved = true; d.n = d.s * d.a || 0; sound('tick'); }; };
-    X.key('sign', '+ / −', 16, 24, true, 'Change the sign', function () { d.s = -d.s; d.moved = true; d.n = d.s * d.a || 0; sound('pop'); fx.punch(st, 82, sy, 1.02); }, 5, 107);
-    X.key('less', r.step + ' less', 48, 28, false, r.step + ' less', turn(-r.step), 4.6, 107); X.key('more', r.step + ' more', 81, 28, false, r.step + ' more', turn(r.step), 4.6, 107);
+    X.key('sign', '+ / −', 15.5, 25, true, 'Change the sign', function () { d.s = -d.s; d.moved = true; d.n = d.s * d.a || 0; sound('pop'); fx.punch(st, 82, sy, 1.02); }, 5, 107);
+    X.key('less', r.step + ' closer', 46, 30, false, r.step + ' closer to 0', turn(-r.step), 4.4, 107); X.key('more', r.step + ' further', 80, 32, false, r.step + ' further from 0', turn(r.step), 4.4, 107);
     K.touch(st, { x: 64, y: sy - 9, w: 35, h: 18, z: 9, on: function () { return X.started() && !X.won(); }, scrub: { x: ['less', 'more'] }, per: 4.6, tap: 'sign' });
     var trip = function () { go(d.n); X.sk.after(1100, function () { fx.boom(st, d.n < 0 ? 'bubble' : 'spark', 50, Y(d.n), { n: 18 }); }); };
     return {
@@ -96,7 +96,7 @@
         }
         s += D.line(30, SEA, 46, SEA, '#ffffff', 0.7) + zeroTag(29); if (X.started()) s += sides(12, A[3], A[4]) + (r.as === 'sea' ? D.text(12, SEA + 1.700, 'sea level', 4, '#ffffff') : ''); Bk.set(s);
         if (q('.skin').getAttribute('data-c') !== c) { q('.skin').setAttribute('data-c', c); q('.skin').innerHTML = pod(c, X.pick()); }
-        slip.set(face(d.n), d.a ? (d.s < 0 && d.a ? 'minus' : 'plus') + ' ' + d.a : 'your order', 6);
+        slip.set(d.a || d.s > 0 ? face(d.n) : r.as === 'money' ? '−$?' : r.as === 'temp' ? '−?°' : '−? ft', d.a ? (d.s < 0 ? 'minus ' : 'plus ') + d.a : d.s < 0 ? 'how far?' : 'your order', 6);
       },
       begin: function () { go(0); },
       point: function () { var v = r.ans; if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved)) || d.n === v) return null; return (d.s < 0) !== (v < 0) ? [17, 112] : d.a < Math.abs(v) ? [82, 112] : [49, 112]; },
@@ -127,8 +127,8 @@
           if (live) s += D.rect(15.8, 27.6, 3.4, Y(d.n) - 27.6, '#ffc27d', 1.6) + D.rect(15.8, Y(d.n), 3.4, 96.4 - Y(d.n), '#6fd9ea', 1.6);
           q.list.forEach(function (o, k) {
             var y = Y(o[2]), v = o[2] - d.n;
-            s += D.line(20.6, y, 27.6, y, '#ffffff', 0.5) + D.pic(o[0], 33, y, 8.6) + D.text(39.6, y + 1.7, o[1], 4.7, '#ffffff', 'start');
-            if (live) s += '<g class="k-pop" style="animation-delay:' + Math.abs(k) * 0.16 + 's">' + D.rect(79, y - 4, 19, 8, v > 0 ? '#ffc27d' : v < 0 ? '#7fe4f0' : '#ffffff', 2.4) + K.txt(88.5, y + 1.9, q.num(v), 5.2, '#0a1433') + '</g>';
+            s += D.line(20.6, y, 27.6, y, '#ffffff', 0.5) + D.pic(o[0], 33, y, 8.6) + D.text(39.4, y + 1.6, o[1], o[1].length > 14 ? 4.1 : o[1].length > 12 ? 4.4 : 4.7, '#ffffff', 'start');
+            if (live) s += '<g class="k-pop" style="animation-delay:' + Math.abs(k) * 0.16 + 's">' + D.rect(79.4, y - 3.7, 18.6, 7.4, v > 0 ? '#ffc27d' : v < 0 ? '#7fe4f0' : '#ffffff', 2.4) + K.txt(88.7, y + 1.8, q.num(v), 5.1, '#0a1433') + '</g>';
           });
           put(ring, 7.6, set() ? Y(d.n) : 29);
         }
@@ -147,8 +147,8 @@
     X.play({ html: '<div style="width:100%;height:100%"></div>', w: 40, h: 40, x: 50, y: 58, label: 'The pod', hand: [55, 50], onTap: function (n) { taps = n; splash(n % 2 ? -3 : 3); } });
     var splash = function (v) { ghost = v; put(pd, 50, Y(v)); X.sk.after(330, function () { fx.boom(st, 'splash', 50, SEA, { n: 22 }); sound('pop'); }); };
     var step = function (dv) { return function () { var v = (d.n > 90 ? 0 : d.n) + dv; if (Math.abs(v) > 6) { sound('no'); return; } d.n = v; d.moved = true; sound('tick'); }; };
-    X.key('up', '▲', 17, 24, false, 'Light one step up', step(r.snap), 6, 107); X.key('down', '▼', 45, 24, false, 'Light one step down', step(-r.snap), 6, 107);
-    var tryIt = X.key('flip', 'Flip once', 79, 36, true, 'Flip the pod over the water', function () { tried = (tried + 1) % (r.minus + 1); run += 1; if (!tried) { ghost = r.flip; put(pd, 50, Y(ghost)); sound('tick'); } else splash(-ghost); }, 4.6, 107);
+    X.key('up', '▲ light', 17, 28, false, 'Light one step up', step(r.snap), 4.6, 107); X.key('down', '▼ light', 47.500, 28, false, 'Light one step down', step(-r.snap), 4.6, 107);
+    var tryIt = X.key('flip', 'Test a flip', 81, 33, false, 'Flip the pod over the water', function () { tried = (tried + 1) % (r.minus + 1); run += 1; if (!tried) { ghost = r.flip; put(pd, 50, Y(ghost)); sound('tick'); } else splash(-ghost); }, 4.6, 107);
     K.touch(st, { x: 24, y: 27, w: 52, h: 70, z: 8, on: function () { return X.started() && !X.won(); }, value: function () { return d.n; }, want: function (x, y) { return K.nice(Math.max(-6, Math.min(6, Math.round((SEA - y) / U / r.snap) * r.snap))) || 0; }, set: function (v) { d.n = v; d.moved = true; sound('tick'); X.say(X.askFor()); X.draw(); st.changed(); } });
     put(pd, 50, Y(X.gate ? 3 : r.flip));
     var show = function () { ghost = r.flip; tried = 0; put(pd, 50, Y(ghost)); for (var i = 1; i <= r.minus; i++) (function (k) { X.sk.after(420 + (k - 1) * 1050, function () { tried = k; splash(-ghost); X.draw(); }); })(i); return 420 + r.minus * 1050; };
@@ -184,7 +184,7 @@
     X.play({ html: '<div style="width:100%;height:100%"></div>', w: 50, h: 40, x: up ? 68 : 50, y: 58, label: up ? 'The pod' : 'The boats', hand: up ? [72, 62] : [55, 62], onTap: function (n) { taps = n; if (up) d.p[0] = [2, -4, 0][n - 1]; fx.boom(st, 'bubble', up ? 68 : 50, 66, { n: 12 }); } });
     var bump = function (dv) { return function () { var v = K.nice(d.p[sel] + dv); if (Math.abs(v) > M) { sound('no'); return; } d.p[sel] = v || 0; d.moved = true; dropped = false; sound(Math.abs(dv) < 1 ? 'tick' : 'pop'); }; };
     var k0 = two ? 21 : 0, wd = two ? 18 : 22, xs = two ? [31, 50.6, 70.2, 89.6] : [13, 38, 63, 88];
-    if (two) X.key('swap', 'A / B', 11, 18, true, 'Switch to the other one', function () { sel = 1 - sel; sound('pop'); }, 4.4, 107);
+    if (two) X.key('swap', up ? 'Switch' : 'A / B', 11, 18, true, 'Switch to the other one', function () { sel = 1 - sel; sound('pop'); }, up ? 3.9 : 4.4, 107);
     X.key('less1', up ? '▼ 1' : '◀ 1', xs[0], wd, false, 'One whole step ' + (up ? 'down' : 'left'), bump(-1), 4.6, 107); X.key('less', up ? '▼ ¼' : '◀ ¼', xs[1], wd, false, 'A quarter step ' + (up ? 'down' : 'left'), bump(-0.25), 4.6, 107);
     X.key('more', up ? '▲ ¼' : '¼ ▶', xs[2], wd, false, 'A quarter step ' + (up ? 'up' : 'right'), bump(0.25), 4.6, 107); X.key('more1', up ? '▲ 1' : '1 ▶', xs[3], wd, false, 'One whole step ' + (up ? 'up' : 'right'), bump(1), 4.6, 107);
     K.touch(st, { x: up ? 52 : 2, y: up ? 27 : 44, w: up ? 47 : 96, h: up ? 70 : 46, z: 8, dir: up ? 'v' : 'h', on: function () { return X.started() && !X.won(); }, start: function (p) { if (two) sel = up ? (Math.abs(p[0] - lane[0]) <= Math.abs(p[0] - lane[1]) ? 0 : 1) : (Math.abs(p[0] - XX(d.p[0])) <= Math.abs(p[0] - XX(d.p[1])) ? 0 : 1); },
@@ -211,7 +211,7 @@
         if (!up && !dropped && !X.won()) r.ans.forEach(function (v, i) { q('.a' + i).innerHTML = ''; });
         V.set(s);
       },
-      point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null; var i = good(0) ? 1 : 0; if (good(i) || i >= r.ans.length) return null; if (two && sel !== i) return [12, 112]; var dv = r.ans[i] - d.p[i]; return [xs[Math.abs(dv) >= 1 ? (dv > 0 ? 3 : 0) : dv > 0 ? 2 : 1] + 1, 112]; },
+      point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null; var i = good(0) ? 1 : 0; if (good(i) || i >= r.ans.length) return null; if (two && sel !== i) return [12, 112]; var t = Math.trunc(r.ans[i]), dv = r.ans[i] - d.p[i], w = t - d.p[i]; return [xs[Math.abs(dv) < 1 && (w === 0 || (d.p[i] - t) * r.ans[i] > 0) ? (dv > 0 ? 2 : 1) : w > 0 ? 3 : w < 0 ? 0 : dv > 0 ? 2 : 1] + 1, 112]; },
       miss: function () { drop(); var i = good(0) ? 1 : 0, a = r.ans[i], w = Math.trunc(a), t = d.p[i] === r.trap[i]; fx.shake(st, 1); sound('chop'); X.say(t && a < 0 && w ? num(a) + ' is past ' + num(w) + ', further from 0.' : t && a < 0 ? 'A minus goes ' + (up ? 'below' : 'left of') + ' 0.' : up ? 'That door is locked. Check the scale.' : 'You caught a boot. Check the scale.'); if (two) sel = i; X.later(4800, function () { dropped = false; X.say(X.askFor()); }); },
       win: function () { drop(); r.ans.forEach(function (v, i) { X.sk.after(up ? 200 : 950, function () { if (up) fx.boom(st, 'spark', 33, Y(v), { n: 26, colors: ['#fff3c4', C[i]] }); else fx.boom(st, 'star', XX(v), SEA + 27, { colors: ['#ffffff', C[i], '#8fd8ff'] }); }); }); X.say(up ? 'The door slides open. Exactly there.' : 'Anchor down, treasure up.'); end(X); }
     };
@@ -235,28 +235,38 @@
         return r;
       },
       data: function (G) { var r = G.r; return r.kind === 'dive' ? { s: 1, a: 0, n: 0 } : r.kind === 'zero' ? { n: 999 } : r.kind === 'flip' ? { n: 99 } : { p: r.from.slice() }; },
-      say: function (G) { var r = G.r; return { dive: 'Write the order: a sign and an amount. Then send the pod.', zero: 'Drag the 0 to where it belongs. Everything else is counted from it.', flip: 'The water is a mirror. Each minus flips the pod over it. Set the landing light.', land: r.line === 'h' ? 'Drag each boat to its number. Left of 0 is minus.' : 'Drag the pod to its number. Under water is minus.' }[r.kind]; },
+      say: function (G) { var r = G.r; return { dive: 'Write the order: a sign and an amount. Then send the pod.', zero: 'Drag the 0 to where it belongs. Everything else is counted from it.', flip: 'Set the light where the pod will land. The water is a mirror, and each minus flips the pod over it.', land: r.line === 'h' ? 'Drag each boat to its number. Left of 0 is minus.' : 'Drag the pod to its number. Under water is minus.' }[r.kind]; },
       ask: function (G) { var r = G.r, f = r.frac ? asFrac : num; return r.kind === 'zero' ? ROOMS[r.zero].ask : r.kind === 'flip' ? (r.minus === 1 ? 'A parcel goes to the opposite of floor ' + num(r.flip) + '. Which floor is that?' : 'A parcel goes to floor ' + expr(r) + '. Which floor is that?') : r.kind === 'land' ? (r.ans.length > 1 ? (r.line === 'h' ? 'Treasure! Boat A to ' + f(r.ans[0]) + ', B to ' + f(r.ans[1]) + '.' : 'Two guests: amber pod to ' + f(r.ans[0]) + ', teal pod to ' + f(r.ans[1]) + '.') : 'A guest waits at door ' + f(r.ans[0]) + '. Dock the pod there.') : 'Write the number.'; },
       action: function (G) { return { dive: 'Send the pod', zero: 'Switch it on', flip: 'Flip it', land: G.r.line === 'h' ? 'Drop anchor' : 'Open the door' }[G.r.kind]; },
       win: function (G) { var r = G.r, f = r.frac ? asFrac : num; return r.kind === 'zero' ? ROOMS[r.zero].win : r.kind === 'flip' ? (r.flip === 0 ? 'The opposite of 0 is 0. It sits right on the mirror.' : r.minus === 1 ? 'The opposite of ' + num(r.flip) + ' is ' + num(r.ans) + '. Same distance, other side.' : expr(r) + ' = ' + num(r.ans) + '. Each minus was one flip.') : r.kind === 'land' ? r.ans.map(function (v) { return f(v) + ' is ' + (v % 1 ? 'between ' + num(Math.floor(v)) + ' and ' + num(Math.ceil(v)) : (v < 0 ? num(-v) + ' below 0' : num(v) + ' above 0').replace(r.line === 'h' ? /below|above/ : /^$/, v < 0 ? 'left of' : 'right of')) + '.'; }).join(' ') : r.ans < 0 ? 'Below 0 needs a minus: ' + num(r.ans) + '.' : 'Above 0 is a plus number: ' + num(r.ans) + '.'; },
       why: function (G) { var r = G.r; return r.kind === 'zero' ? ROOMS[r.zero].why : r.kind === 'flip' ? (r.flip === 0 ? '0 is on the mirror itself. Its opposite is 0.' : r.minus === 1 ? 'The opposite sits the same distance on the other side of 0.' : 'Count the minus signs. Each one is a flip, so do ' + r.minus + '.') : r.kind === 'land' ? 'The part after the whole number goes further from 0, not back toward it.' : r.ans < 0 ? 'Below 0 is real. It is written with a minus sign.' : 'Above 0 does not take a minus sign.'; },
+      // "Watch one first!": what the parts are and what to do with them
       how: function (G) {
-        var r = G.r, v = r.ans; return { dive: [v < 0 ? 'It is under the line of 0. So the order needs a minus.' : 'It is above the line of 0. No minus needed.', { at: 1, say: 'Now set how far: ' + Math.abs(v) + '.' }], zero: ['Drag the line of 0 to the place we count from.', 'Then every number lights up.'], flip: ['The pod is going to flip over the water.', 'Put the light where it comes down.'], land: ['Drive the pod to the number on the card.', 'Whole steps first, then the quarters.'] }[r.kind];
+        var r = G.r, v = r.ans;
+        if (r.kind === 'dive') return [v < 0 ? 'Below 0? Press + / − to get a minus.' : 'Above 0? Then it stays a plus.', { at: 1, say: 'Now set how far from 0 it is.' }];
+        if (r.kind === 'zero') return ['Look for the thing that is 0 on this scale.', { at: 2, say: 'Slide the 0 to it. All numbers count from there.' }];
+        if (r.kind === 'flip') return ['The water is a mirror. A minus flips the pod over it.', { at: 1, say: 'Put the light where the pod will land.' }];
+        return [r.line === 'h' ? 'Drive each boat to its number.' : 'Drive each pod to the door with its number.', { at: Math.abs(Math.trunc(v[0]) - r.from[0]), say: v[0] % 1 ? 'First the whole number, then the extra part.' : 'That is the spot.' }];
       },
       lesson: function (G) {
-        var r = G.r, v = r.ans, a, b, q;
+        var r = G.r, v = r.ans, a, q;
         if (r.kind === 'dive') return v < 0 ? { sea: ['The water line is 0.', 'Under it, numbers get a minus sign.', Math.abs(v) + ' feet down is written ' + num(v) + '.'], money: ['$0 means nothing saved and nothing owed.', 'Owing money is below that, so it gets a minus.', 'Owing $' + Math.abs(v) + ' is written ' + num(v) + '.'], temp: ['0 degrees is a line on the scale.', 'Colder than 0 gets a minus sign.', Math.abs(v) + ' degrees below zero is written ' + num(v) + '.'] }[r.as] : ['Above the line is more than 0.', 'So it is a plain number, with no minus.', 'Up ' + v + ' is just ' + v + '.'];
         if (r.kind === 'zero') { q = ROOMS[r.zero]; return r.lo === 0 ? ['Here we count things. We start with none.', 'The empty jar has none. That is 0.'] : ['0 is the place we count from. It is not always the bottom.', 'Here we count from "' + q.list.filter(function (o) { return !o[2]; })[0][1] + '".', 'Whatever is under it gets a minus.']; }
         if (r.kind === 'flip') return !r.flip ? ['The water is a mirror, and it stands at 0.', '0 lies right on the mirror. A flip cannot move it.'] : r.minus === 1 ? ['The water is a mirror. It stands at 0.', num(r.flip) + ' is ' + Math.abs(r.flip) + ' steps from it.', 'The mirror image is ' + Math.abs(v) + ' steps on the other side: ' + num(v) + '.'] : ['Start at ' + num(r.flip) + '. Each minus sign is one flip.', 'One flip: ' + num(-r.flip) + '. Two flips: ' + num(r.flip) + (r.minus > 2 ? '. Three: ' + num(-r.flip) : '') + '.', 'So the light goes on ' + num(v) + '.'];
-        q = v.filter(function (n) { return n % 1; })[0]; if (q == null) q = v[0]; a = Math.trunc(q); b = Math.abs(q - a); b = b === 0.5 ? 'half a step' : b === 0.25 ? 'a quarter step' : 'three quarters of a step';
-        return [(q < 0 ? 'The minus says: go ' + (r.line === 'h' ? 'left of' : 'below') + ' 0.' : 'No minus: go ' + (r.line === 'h' ? 'right of' : 'above') + ' 0.'), a ? 'First ' + Math.abs(a) + (Math.abs(a) === 1 ? ' whole step' : ' whole steps') + ' away from 0.' : 'There are no whole steps this time.', q % 1 ? 'Then ' + b + ' more, still away from 0.' : 'That is the spot.'];
+        q = 0; a = []; var two = v.length > 1, f = r.frac ? asFrac : num;
+        v.forEach(function (n, i) {
+          var w = Math.trunc(n), e = Math.abs(n - w), who = two ? (r.line === 'h' ? 'Boat ' + 'AB'[i] : ['Amber', 'Teal'][i]) + ' to ' + f(n) + '. ' : ''; q += i ? 1 : 0;
+          a.push({ at: q, say: who + (n < 0 ? 'The minus says: ' + (r.line === 'h' ? 'left of' : 'below') + ' 0.' : 'No minus: ' + (r.line === 'h' ? 'right of' : 'above') + ' 0.') }); q += Math.abs(w - r.from[i]);
+          if (e) a.push({ at: q, say: 'Now ' + (e === 0.5 ? 'half a step' : e === 0.25 ? 'a quarter step' : 'three quarters') + ' past ' + num(w) + ', away from 0.' }); q += e * 4;
+        });
+        return a;
       },
       steps: function (G, slip) {
         var r = G.r, v = slip ? r.trap : r.ans, out = G.gate ? [{ wait: 220 }] : [];
         if (r.kind === 'dive') return out.concat(v < 0 ? [{ tap: 'sign' }] : [], times('more', Math.abs(v) / r.step));
         if (r.kind === 'zero') return out.concat(times('down', (r.hi - v) / r.tick + 1));
         if (r.kind === 'flip') { var k = Math.round(v / r.snap); return out.concat(k ? times(k > 0 ? 'up' : 'down', Math.abs(k)) : [{ tap: 'up' }, { tap: 'down' }]); }
-        v.forEach(function (t, i) { var dv = t - r.from[i], a = Math.trunc(dv), b = Math.round((dv - a) * 4); if (i) out.push({ tap: 'swap' }); out = out.concat(times(a > 0 ? 'more1' : 'less1', Math.abs(a)), times(b > 0 ? 'more' : 'less', Math.abs(b))); }); return out;
+        v.forEach(function (t, i) { var a = Math.trunc(t) - r.from[i], b = Math.round((t - Math.trunc(t)) * 4); if (i) out.push({ tap: 'swap' }); out = out.concat(times(a > 0 ? 'more1' : 'less1', Math.abs(a)), times(b > 0 ? 'more' : 'less', Math.abs(b))); }); return out;
       },
       check: function (r, d) { return r.kind === 'land' ? same(d.p, r.ans) : d.n === r.ans; }, trap: function (r, d) { return r.kind === 'land' ? same(d.p, r.trap) : d.n === r.trap; },
       ready: function (r, d) { return r.kind === 'dive' ? d.a > 0 : r.kind === 'zero' ? d.n < 900 : r.kind === 'flip' ? d.n < 90 : d.moved; },
