@@ -52,6 +52,7 @@
       win: function (r) { return r.goal === 'same' ? 'Same angle! Short light or long light, both open ' + r.ref + '°.' : 'Yes! An angle is how wide it opens, not how long.'; },
       why: function (r) { return r.a > r.ref ? 'A shorter light is still just as wide. Close it a little!' : 'A longer light is not a wider light. Swing it open!'; },
       steps: function (r, slip) { var out = [], k = slip ? (r.refLen - r.len) / 4 : (r.to - r.a) / 10; if (slip) out.push({ tap: k > 0 ? 'long' : 'short', times: Math.abs(k) }); else out.push({ tap: k > 0 ? 'open' : 'close', times: Math.abs(k) }); return out; },
+      lesson: function (r) { return r.goal === 'same' ? ['Look how wide Grandpa opens: ' + r.ref + '°.', r.a < r.ref ? 'Swing your light open, bit by bit.' : 'Close your light, bit by bit.', 'Now both open the same. Length does not count!'] : ['Grandpa opens ' + r.ref + '°.', r.goal === 'bigger' ? 'Bigger means open wider than that.' : 'Smaller means open less than that.', 'Swing the light. Longer or shorter changes nothing!']; },
       check: function (r, d) { return r.ok(d.a); }, trap: function (r, d) { return d.a === r.a && d.len === r.refLen; },
       scene: function (X, V) {
         var r = X.r, d = X.d, st = X.stage, gx = 25, mx = 69, y0 = 97, gy = y0 - LAMP * 1.26, my = y0 - LAMP * 1.1, land = false;
@@ -88,6 +89,7 @@
       win: function (r) { var f = part(r.deg); return f === 'full' ? 'Yes! One full turn is 360°.' : 'Yes! ' + f + ' of a circle is ' + r.deg + '°.'; },
       why: function (r) { return r.of ? 'Cut the circle into ' + r.of[1] + ' equal parts. Light ' + r.of[0] + '.' : 'A full turn is 360°. How much of it is ' + r.deg + '°?'; },
       steps: function (r, slip) { var v = slip ? r.trap : r.deg, out = []; if (v >= 90) out.push({ tap: 'far', times: Math.floor(v / 90) }); if (v % 90) out.push({ tap: 'on', times: v % 90 / 15 }); return out; },
+      lesson: function (r) { var q = r.deg / 90; return r.of ? ['A full turn is 360°. Cut it into ' + r.of[1] + ' equal parts.', 'One part is 360 ÷ ' + r.of[1] + ' = ' + 360 / r.of[1] + '°.', r.of[0] > 1 ? 'We need ' + r.of[0] + ' parts. That is ' + r.deg + '°.' : 'So we turn just one part.'] : q % 1 ? ['A full turn is 360°.', 'Turn until the sign says ' + r.deg + '°.'] : ['A full turn is 360°. A quarter turn is 90°.', q === 4 ? '4 quarters make 360°. All the way round!' : r.deg + '° is ' + (q === 1 ? 'one quarter turn.' : q === 2 ? '2 quarters. That is half a turn.' : q + ' quarter turns.')]; },
       check: function (r, d) { return d.n === r.deg; }, trap: function (r, d) { return d.n === r.trap; },
       scene: function (X, V) {
         var r = X.r, d = X.d, st = X.stage, cx = 50, cy = 62.5, R = 33.5, sign = K.readout(X, 15.5, 92.5, 25, 10), jump = false, look = false;
@@ -126,6 +128,7 @@
       win: function (r) { return r.n === 360 ? 'All 360 lamps! A full circle is 360 degrees.' : r.n === 1 ? 'One tiny lamp! One degree is 1 out of 360.' : r.n + ' little lamps make ' + r.n + ' degrees.'; },
       why: function (r) { return r.n === 1 ? 'One degree is just one lamp out of 360.' : 'A full circle has 360 little lamps, not 100.'; },
       steps: function (r, slip) { var v = (slip ? r.trap : r.n) - r.from, out = [], a = Math.abs(v), h = Math.floor(a / 100), t = Math.floor(a % 100 / 10), o = a % 10; if (v < 0) { if (Math.ceil(a / 10)) out.push({ tap: 'back', times: Math.ceil(a / 10) }); if (a % 10) out.push({ tap: 'one', times: 10 - a % 10 }); return out; } if (h) out.push({ tap: 'hund', times: h }); if (t) out.push({ tap: 'ten', times: t }); if (o) out.push({ tap: 'one', times: o }); return out; },
+      lesson: function (r) { return r.n === 1 ? ['A full circle is cut into 360 tiny parts.', 'One degree is just one of them. One lamp!'] : r.n === 360 ? ['Every little lamp is one degree.', (r.big ? 'Big ring or small ring, ' : 'All the way round, ') + 'it takes 360 lamps.', 'So a full circle is 360 degrees.'] : ['A full circle is 360 degrees.', r.n === 180 ? 'Half of 360 is 180.' : r.n === 90 ? 'A quarter of 360 is 90.' : r.n + ' degrees is ' + r.n + ' little lamps.', 'So we light ' + r.n + ' lamps.']; },
       check: function (r, d) { return d.n === r.n; }, trap: function (r, d) { return d.n === r.trap; },
       scene: function (X, V) {
         var r = X.r, d = X.d, st = X.stage, cx = 50, cy = 62.5, R = r.big ? 34 : 27, jump = false, lift = false;
@@ -163,6 +166,7 @@
       ask: function (r) { return 'Shine at ' + r.deg + ' degrees. Find the lost ship!'; },
       win: function (r) { return 'Corner on the center mark, light on ' + r.deg + '. That is ' + r.deg + '°.'; }, why: 'Put the center mark right on the corner first.',
       steps: function (r, slip) { var v = r.deg - 90, out = slip ? [] : [{ tap: 'slide', times: 5 }], a = Math.abs(v); if (Math.floor(a / 30)) out.push({ tap: v > 0 ? 'up30' : 'down30', times: Math.floor(a / 30) }); if (a % 30) out.push({ tap: v > 0 ? 'up' : 'down', times: a % 30 / 5 }); if (!out.length) out.push({ tap: 'up' }, { tap: 'down' }); return out; },
+      lesson: function (r) { return ['The angle starts at the pink corner.', 'Slide the center mark right onto it.', { at: 5, say: 'Zero is on the first ray. Now turn the light to ' + r.deg + '.' }]; },
       check: function (r, d) { return d.p === 0 && d.n === r.deg; }, trap: function (r, d) { return d.p === 5 && d.n === r.deg; },
       scene: function (X, V) {
         // the corner is the lamp on the pier. The first ray lies along the pier. `p` steps from the center mark, `n` is the reading on the tool
@@ -209,6 +213,7 @@
       ask: function (r) { return (r.whole === 90 ? 'The corner is 90°.' : r.whole === 180 ? 'The straight wall is 180°.' : 'The full circle is 360°.') + ' How big is the dark part?'; },
       win: function (r) { return r.whole + '° − ' + r.known.join('° − ') + '° = ' + r.ans + '°. No light wasted!'; }, why: function (r) { return r.trap === r.whole + r.sum ? 'That adds. The parts must fit inside ' + r.whole + '°.' : 'All the parts together make ' + r.whole + '°.'; },
       steps: function (r, slip) { var v = slip ? r.trap : r.ans, out = []; if (Math.floor(v / 30)) out.push({ tap: 'more', times: Math.floor(v / 30) }); if (v % 30) out.push({ tap: 'bit', times: v % 30 / 5 }); return out; },
+      lesson: function (r) { return ['The whole ' + (r.whole === 90 ? 'corner' : r.whole === 180 ? 'wall' : 'circle') + ' is ' + r.whole + '°.', (r.known.length > 1 ? r.known.join(' + ') + ' = ' + r.sum : r.sum) + '° is lit already.', r.whole + ' − ' + r.sum + ' = ' + r.ans + '. So we open ' + r.ans + '°.']; },
       check: function (r, d) { return d.n === r.ans; }, trap: function (r, d) { return d.n === r.trap; },
       scene: function (X, V) {
         var r = X.r, d = X.d, st = X.stage, W = r.whole, ox = W === 90 ? 24 : 50, oy = W === 360 ? 62.5 : W === 180 ? 78 : 86, R = W === 90 ? 50 : W === 180 ? 40 : 33, top_ = 360 - r.sum, look = false, foggy = function () { return r.fog && !X.won() && !look && !X.help; }, SX = W === 360 ? 16 : 83, SY = W === 360 ? 93 : 35, from = 0, x0 = 0, COL = [['255,170,110', '#ffd2a8', '#7a3500'], ['255,130,190', '#ffc4e0', '#7a0f47'], ['170,150,255', '#d9d0ff', '#33208a']];
@@ -259,7 +264,7 @@
       host: '🌟', hostLabel: 'Little Light', emoji: '🌟', done: 'The sky is dancing for you!', last: 'Last light. You can do it!', askSize: 4.5, cheerAt: [50, 30],
       read: function (o, name) { if (!KIND[o.kind]) fail('lighthouse', name + ' needs a `kind`: ' + Object.keys(KIND).join(', ')); var r = KIND[o.kind].read(o, function (t) { fail('lighthouse', name + ' ' + t); }); r.kind = o.kind; return r; },
       data: function (G) { return of(G).data(G.r); }, say: function (G) { return val(of(G).say, G.r); }, ask: function (G) { return val(of(G).ask, G.r); }, action: function (G) { return of(G).action; }, win: function (G) { return val(of(G).win, G.r); }, why: function (G) { return val(of(G).why, G.r); },
-      steps: function (G, slip) { return of(G).steps(G.r, slip); }, check: function (r, d) { return KIND[r.kind].check(r, d); }, trap: function (r, d) { return KIND[r.kind].trap(r, d); },
+      steps: function (G, slip) { return of(G).steps(G.r, slip); }, lesson: function (G) { return KIND[G.r.kind].lesson(G.r); }, check: function (r, d) { return KIND[r.kind].check(r, d); }, trap: function (r, d) { return KIND[r.kind].trap(r, d); },
       scene: function (X) {
         var st = X.stage, B = K.view(X, 0, 0, 100, 124, 2, true), V = K.view(X, 0, 26, 100, 72, 3, true), taps = 0, seen = -1, me = KIND[X.r.kind].scene(X, V);
         X.play({ html: '<div style="width:100%;height:100%"></div>', w: 44, h: 62, x: 50, y: 66, label: 'The sleepy lighthouse', hand: [60, 74], onTap: function (n) { taps = n; sound(n === 3 ? 'toot' : 'pop'); fx.boom(st, 'spark', 50, 44, { n: 8 + n * 12, colors: ['#fff3a6', '#ffffff'] }); } });

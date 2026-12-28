@@ -20,3 +20,20 @@ Later pass on Lighthouse: the little lighthouse is now the drawn host, and Grand
 - Do Not Solve It (5.OA.A.2-2): closed boxes to stack, a cutter for ÷, crumbs for +. The order's tower stands beside the child's.
 Weak or untested: in Boxes First the arithmetic is done by Bolt; the child only decides the order of the steps. Write the Order has room for three numbers and one box.
 The food dots get small in the longest order (2 × {20 − [3 × (1 + 4)]}).
+
+## Constellation (constellation.js), 6 games. Across is orange and up is blue everywhere
+- Star Rover (5.G.A.1-1): roll a rover across, beam up, light the missing star of a picture. Points on both axes and the origin are in.
+- Sky Map (5.G.A.1-2): stick fallen stars on the map, and write the pair of a star. Later the axes have no numbers. A star one step off makes a funny fox.
+- What the Star Says (5.G.A.2-2): a graph beside a living scene (flower, balloon, trail, tank). Set the scene and the sentence to match the star.
+- Comet Hops (5.OA.B.3-1): two comets, two rules, three hops each.
+- Star Partners (5.OA.B.3-2): tie partners with threads; right pairs make a straight line, a mixed pair makes a kink.
+- The Star Lens (5.OA.B.3-3): one × or + for all beams at once. + 3 fits one pair only.
+Weak or untested: all patterns start at 0 and grow. In Star Partners the stars plot themselves after a pair is tied. The numbers on that small graph are small.
+
+## Luge Run (luge.js), 3 games
+- Photo Finish (5.NBT.A.3-2): park a sled with three cameras (tenths, hundredths, thousandths), then spin the sign. A tie (0.6 and 0.600) is in.
+- Roll to the Flag (5.NBT.A.4-1): zoom until the flags fit the place, then push downhill to the closest flag. Halfway and 0.962 to 1.0 are in.
+- Build the Hill (5.NBT.A.4-2): the halfway flag is the top of the hill. Place it and the sled, let go, and it rolls the way it rounds. 0.849 is in.
+Weak or untested: in Photo Finish the two numbers always share the whole part. In 0.849 the sled and the top are almost on one spot; the tiny step keys help.
+
+All 17 games have their own "Let's do one together" lines, one set for each kind of round.
