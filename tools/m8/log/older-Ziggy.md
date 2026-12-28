@@ -22,3 +22,4 @@
 - **Art Gallery** (1): the hand paints row by row and counts by rows. In the price rounds the card said "3 squares wide and 5 tall" but the painting had no squares: now it has them, in the right shape (not in the last round).
   New round key `block`.
 - **Clean-Up Crew** (1): the hand uses the Look closer box first, then "Half of 8 is 4. 3 is less." Two long sentences on the cover and at the end are shorter.
+- **Wand Shop** (2): "1.2 is 1 gold and 2 silver. The point tells you!" Change is now counted by climbing: from 1.20 up to 3.00, small coins first. The hand pays one thing after the other.

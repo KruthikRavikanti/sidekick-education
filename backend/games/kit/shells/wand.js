@@ -23,6 +23,9 @@
   var THINGS = ['📖', '🎩', '🧣', '🦉', '🗝', '🔔', '🕰', '🧺'];
   S.shell.add('wand', function (spec) {
     var cents = function (v) { return Math.round(v * 100); }, show = function (c) { return (c / 100).toFixed(2); }, lean = function (v) { return String(v); };
+    // coins as a list of 0 gold, 1 silver, 2 copper. Two things are paid one after the other; change climbs from the price up to what was paid, small coins first
+    var IDS = ['one', 'dime', 'cent'], purse = function (c) { var out = [], p, n; for (p = 0; p < 3; p++) for (n = Math.floor(c / [100, 10, 1][p]) % 10; n > 0; n--) out.push(p); return out; }, plan = function (r) { return r.paid ? purse(r.ans).reverse() : r.buy.reduce(function (l, v) { return l.concat(purse(cents(v))); }, []); };
+    var coins = function (c) { return purse(c).length; }, words = function (c) { return [[Math.floor(c / 100), ' gold'], [Math.floor(c / 10) % 10, ' silver'], [c % 10, ' copper']].filter(function (q) { return q[0]; }).map(function (q) { return q[0] + q[1]; }).join(' and '); };
     return K.build('wand', spec, {
       picks: ['⭐', '🌙', '🔥', '💧', '🌿', '❄'], pickKey: 'cores', pickLabel: 'Put this inside your wand', lines: ['Pick what goes inside your wand!', 'Wave the wand! Tap 3 times.'], intro: 'Pick what is in your wand. Wave it!',
       host: '🧔', hostLabel: 'The shopkeeper', bg: 'linear-gradient(#efe4ff 0%, #d6c4f5 100%)', emoji: '✨', done: 'All packed for magic school!', last: 'Last shop. You can do it!', askSize: 4.1,
@@ -38,7 +41,15 @@
       ask: function (G) { var r = G.r; return r.paid ? 'It costs ' + lean(r.buy[0]) + '. You gave me ' + r.paid + '. Your change?' : r.buy.length > 1 ? lean(r.buy[0]) + ' and ' + lean(r.buy[1]) + '. Pay for both!' : 'That is ' + lean(r.buy[0]) + ', please!'; }, action: 'Pay!',
       win: function (G) { var r = G.r; return r.paid ? 'Yes! ' + show(r.paid * 100) + ' − ' + show(r.total) + ' = ' + show(r.ans) + '.' : 'Yes! ' + r.buy.map(function (v) { return show(cents(v)); }).join(' + ') + ' = ' + show(r.ans) + '.'; },
       why: function () { return 'Line up the points. Ones go with ones, tenths with tenths, hundredths with hundredths.'; },
-      steps: function (G, slip) { var v = slip ? G.r.trap : G.r.ans, out = [], put = function (id, n) { if (n) out.push({ tap: id, times: n }); }; put('one', Math.floor(v / 100)); put('dime', Math.floor(v / 10) % 10); put('cent', v % 10); return out; },
+      // `how` says what to do in the opening example; `lesson` teaches why, after two misses
+      how: function (G) { var r = G.r, a = cents(r.buy[0]); return r.paid ? ['You gave ' + r.paid + ' golds. That is ' + r.paid + '.00.', { at: 1, say: 'Tap coins until ' + show(a) + ' grows back to ' + r.paid + '.00.' }] : ['Gold is 1. Silver is 0.1. Copper is 0.01.', { at: 1, say: 'Pay for the first thing, digit by digit.' }, { at: coins(a), say: 'Now pay for the second. Same coins, same tray!' }]; },
+      lesson: function (G) {
+        var r = G.r, a = cents(r.buy[0]), b = cents(r.buy[1] || 0), k = r.ans % 10, s = Math.floor(r.ans / 10) % 10, up = [r.paid + ' is really ' + r.paid + '.00. Climb there from ' + show(a) + '.'];
+        if (!r.paid) return [lean(r.buy[0]) + ' is ' + words(a) + '. The point tells you!', { at: coins(a), say: lean(r.buy[1]) + ' is ' + words(b) + '.' }, { at: coins(a) + coins(b), say: 'Silver goes with silver, copper with copper: ' + show(r.ans) + '.' }];
+        if (k) up.push({ at: k, say: k + ' copper: now ' + show(a + k) + '. Next, silver.' }); if (s) up.push({ at: k + s, say: s + ' silver: now ' + show(a + k + s * 10) + '. Only golds are left.' });
+        return up.concat([{ at: coins(r.ans), say: 'We made it to ' + r.paid + '.00! You climbed ' + show(r.ans) + '. That is the change.' }]);
+      },
+      steps: function (G, slip) { return (slip ? purse(G.r.trap) : plan(G.r)).reduce(function (out, i) { var id = IDS[i], end = out[out.length - 1]; if (end && end.tap === id) end.times += 1; else out.push({ tap: id, times: 1 }); return out; }, []); },
       check: function (r, d) { return d.c === r.ans; }, trap: function (r, d) { return d.c === r.trap; },
       ready: function (r, d) { return d.c > 0; },
       scene: function (X) {
@@ -59,9 +70,9 @@
             var body = rows.map(function (v, i) { return '<div style="display:flex;align-items:center;gap:1.6cqw"><span style="font-size:6.4cqw;line-height:1">' + (r.paid && i === 0 ? '🪙' : THINGS[(X.index * 2 + i) % THINGS.length]) + '</span><span style="width:4cqw;text-align:center">' + (i && rows.length > 1 ? sign : '') + '</span><span style="font-weight:700;font-size:6cqw">' + cell(v) + '</span></div>'; }).join('');
             list.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:1.4cqw;padding:0 2.4cqw;background:#fffdf7;border:.4cqw solid ' + K.EDGE + ';border-radius:2.4cqw;font-family:Fredoka,sans-serif;color:' + INK + '">' + body + (rows.length > 1 ? '<div style="border-top:.6cqw solid ' + INK + ';margin-top:.4cqw"></div>' : '') + '</div>', w: 56, h: 36 });
             tray.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;padding:1cqw 1.4cqw;background:#5b4636;border:.4cqw solid ' + K.EDGE + ';border-radius:2.4cqw">' + stack(n[0], '#ffd45c', 5.6) + stack(n[1], '#dfe6ee', 4.4) + stack(n[2], '#c98f5a', 3.4) + '</div>', w: 36, h: 36 });
-            pay.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:grid;place-items:center;background:#245a3e;box-shadow:0 0 0 .6cqw #c98a52,0 1.3cqw 1.6cqw rgba(84,40,10,.26);border-radius:99px;font:700 5cqw/1 Fredoka,sans-serif;color:#ffd45c">' + (r.paid ? 'change: ' : 'paid: ') + (d.c ? show(d.c) : '?') + (fizz ? ' 💨' : '') + '</div>', w: 60, h: 11 });
+            pay.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:grid;place-items:center;background:#245a3e;box-shadow:0 0 0 .6cqw #c98a52,0 1.3cqw 1.6cqw rgba(84,40,10,.26);border-radius:99px;font:700 5cqw/1 Fredoka,sans-serif;color:#ffd45c"><span>' + (r.paid ? 'change: ' : 'paid: ') + (d.c ? show(d.c) : '?') + (fizz ? ' 💨' : '') + '</span></div>', w: 60, h: 11 });
           },
-          point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved)) || d.c === r.ans) return null; var left = r.ans - d.c; return left < 0 ? [12, 113] : left >= 100 ? [35, 113] : left >= 10 ? [62, 113] : [90, 113]; },
+          point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved)) || d.c === r.ans) return null; var left = r.ans - d.c, p = plan(r); if (hist.join() === p.slice(0, hist.length).join()) return [[35, 113], [62, 113], [90, 113]][p[hist.length]]; return left < 0 ? [12, 113] : left >= 100 ? [35, 113] : left >= 10 ? [62, 113] : [90, 113]; },
           miss: function () { fizz = true; wand.shake(); st.burst(50, 84, ['💨']); X.say(X.solo ? (d.c < r.ans ? 'Fzzt! That is too little.' : 'Fzzt! That is too much.') : 'Fzzt! ' + show(d.c) + ' is ' + (d.c < r.ans ? 'too little' : 'too much') + '. Line up the points!'); X.later(4800, function () { fizz = false; X.say(X.askFor()); }); },
           win: function () { wand.spin(); st.burst(50, 80, ['✨', '⭐', '✨']); X.say('Exactly ' + show(r.ans) + '! The wand glows.'); }
         };
