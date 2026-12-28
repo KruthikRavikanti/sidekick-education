@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.OA.B.4-1",
+  "title": "Marching Band: Every Rectangle",
+  "emoji": "📸",
+  "premise": "Photo day! Line the mice up in every full rectangle you can find. Keep the goose out!",
+  "idea": "The child drags the band into more or fewer rows and photographs every full rectangle. Each photo is a factor pair, hung on a string. If the last row is not full, the goose jumps into the photo. One long line counts too, so 1 and 24 is never left out.",
+  "author": "Claude (shell)",
+  "shell": "marchingband"
+}

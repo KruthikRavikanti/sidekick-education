@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.OA.A.1-3",
+  "title": "Marching Band: The Big Sign",
+  "emoji": "🎸",
+  "premise": "It is the night show! Spin the big sign until it tells how many mice are in the band.",
+  "idea": "The child spins the wheels of a big light-up sign to write a times sentence for the band on the field. Then the sign turns on the spotlights it asked for: 4 × 6 lights all 24 mice, but 4 + 6 lights only 10 and leaves the rest in the dark.",
+  "author": "Claude (shell)",
+  "shell": "marchingband"
+}
