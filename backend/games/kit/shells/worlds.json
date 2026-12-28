@@ -15836,10 +15836,12 @@
  },
  "lunchbox": {
   "name": "Mystery Lunchbox",
-  "oneLine": "Every pink lunchbox hides the same number of treats, called x, with loose treats lying next to the boxes.",
+  "oneLine": "A lunch stand on a windy pier: every red lunchbox hides the same number of treats, called x, and the customers are gulls who stare when they get nothing.",
   "actions": [
-   "add-one",
-   "write"
+   "drag",
+   "slide",
+   "group",
+   "sort"
   ],
   "models": [
    "expression-tiles",
@@ -15855,26 +15857,31 @@
    "to-10"
   ],
   "places": [
+   "beach",
    "kitchen-food",
-   "school"
+   "animals"
   ],
   "moods": [
    "mystery",
-   "cozy"
+   "silly",
+   "cool"
   ],
-  "tone": "playful",
+  "tone": "sleek",
   "heroes": [
-   "lunch cook"
+   "lunch cook",
+   "gull"
   ],
   "things": [
    "lunchbox",
-   "cookie",
+   "gull",
+   "pier rope",
    "tray",
-   "paper label",
-   "cupcake",
-   "pretzel"
+   "loose treat",
+   "bucket",
+   "tip jar with shells",
+   "moth"
   ],
-  "shows": "x is how many treats one closed box holds, so boxes and loose treats are counted apart.",
+  "shows": "x is how many treats one closed box holds, so boxes and loose treats are packed apart, and one gull eats one treat.",
   "bestFor": "like terms, the distributive property, and putting a number in for x",
   "notFor": "negative terms, exponents, two letters, fractions, over 9 boxes, solving for x",
   "swap": {
@@ -15884,14 +15891,15 @@
   },
   "kinds": {
    "only": {
-    "does": "Push 2 or 3 trays together and build one label for them all, such as 3x + 5.",
+    "does": "Pack one tray for 2 or 3 orders: carry the boxes and the loose treats to their own lanes until it reads 3x + 5.",
     "keys": [
      "trays",
      "trap"
     ],
     "actions": [
-     "add-one",
-     "write"
+     "drag",
+     "sort",
+     "group"
     ],
     "models": [
      "expression-tiles"
@@ -15905,15 +15913,15 @@
     ]
    },
    "times": {
-    "does": "Two to four friends each get the same tray: build the label for all of it, 3(x + 2) = 3x + 6.",
+    "does": "Two to four gulls each want the same order: pull boxes and loose treats onto one tray for all of them, 3(x + 2) = 3x + 6.",
     "keys": [
      "trays",
      "times",
      "trap"
     ],
     "actions": [
-     "add-one",
-     "write"
+     "slide",
+     "group"
     ],
     "models": [
      "expression-tiles",
@@ -15929,7 +15937,7 @@
     ]
    },
    "boxes": {
-    "does": "The boxes open and each holds x: dial how many treats there are in all, as in 3x + 2 with x = 4.",
+    "does": "Seat one gull for every treat on ropes of ten, as in 3x + 2 with x = 4, then the boxes pop open and feed them.",
     "keys": [
      "boxes",
      "loose",
@@ -15937,8 +15945,8 @@
      "trap"
     ],
     "actions": [
-     "add-one",
-     "write"
+     "slide",
+     "group"
     ],
     "models": [
      "expression-tiles",

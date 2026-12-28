@@ -1,11 +1,11 @@
 // Mystery Lunchbox: Open the Boxes. Skill 6.EE.A.2-3.
-// Evaluating an expression as opening lunchboxes: 3x + 2 is three boxes and two loose treats, each box holds x, and the child dials the total before the boxes pop open.
+// Evaluating an expression as opening lunchboxes: 3x + 2 is three boxes and two loose treats, each box holds x. The child seats one gull for every treat on ropes of ten, then the boxes pop open and feed them.
 // The known slip: reading 3x with x = 4 as the number 34
 Sidekick.game(Sidekick.shell({
   shell: "lunchbox",
   title: "Mystery Lunchbox: Open the Boxes",
   emoji: "🎁",
-  premise: "Every lunchbox hides the same number of treats. We call it x. How many in all?",
+  premise: "Every lunchbox hides the same number of treats. We call it x. Seat one gull for every treat!",
   outro: "3x means 3 boxes of x. That is 3 times x.",
   hint: "How many boxes? How many in each one? Then add the loose ones.",
   tag: "reads_3x_as_digits",

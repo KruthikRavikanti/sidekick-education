@@ -1,11 +1,11 @@
 // Mystery Lunchbox: One Label. Skill 6.EE.A.3-2.
-// Combining like terms as pushing two trays together: the child builds one label by counting boxes (x) and loose treats apart, so 2x + 3 and x + 2 become 3x + 5.
+// Combining like terms as packing one tray for two orders: the child carries boxes (x) and loose treats to their own lanes, so 2x + 3 and x + 2 become 3x + 5. From round 3 on the orders are only written down.
 // The known slip: adding unlike terms, so everything gets counted as boxes and 2x + 3 and x + 2 become 8x
 Sidekick.game(Sidekick.shell({
   shell: "lunchbox",
   title: "Mystery Lunchbox: One Label",
   emoji: "🎁",
-  premise: "Two trays get pushed together. Make ONE label: how many boxes, how many loose ones?",
+  premise: "Two gulls, two orders, ONE tray. How many boxes, and how many loose ones?",
   outro: "Boxes go with boxes. Loose ones go with loose ones.",
   hint: "Count all the boxes first. Then count all the loose ones.",
   tag: "adds_unlike_terms",

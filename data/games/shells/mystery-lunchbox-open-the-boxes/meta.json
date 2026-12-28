@@ -2,8 +2,8 @@
   "subskillId": "6.EE.A.2-3",
   "title": "Mystery Lunchbox: Open the Boxes",
   "emoji": "🎁",
-  "premise": "Every lunchbox hides the same number of treats. We call it x. How many in all?",
-  "idea": "Evaluating an expression as opening lunchboxes: 3x + 2 is three boxes and two loose treats, each box holds x, and the child dials the total before the boxes pop open. Reading 3x with x = 4 as the number 34 is the known slip.",
+  "premise": "Every lunchbox hides the same number of treats. We call it x. Seat one gull for every treat!",
+  "idea": "Evaluating an expression as opening lunchboxes: 3x + 2 is three boxes and two loose treats, and each box holds x. The child slides a finger along the ropes of a pier to seat one gull for every treat, ten on a rope, then the boxes pop open and feed them. Reading 3x with x = 4 as the number 34 is the known slip: twenty gulls get nothing, turn around and stare.",
   "author": "claude-stand-in",
   "shell": "lunchbox"
 }

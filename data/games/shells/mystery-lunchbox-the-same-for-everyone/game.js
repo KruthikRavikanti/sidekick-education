@@ -1,13 +1,13 @@
 // Mystery Lunchbox: The Same for Everyone. Skill 6.EE.A.3-1.
-// The distributive property as the same tray for every friend: 3(x + 2) is three trays, and the child builds the one label 3x + 6 by counting boxes and loose treats.
+// The distributive property as the same order for every gull: 3(x + 2) is three orders, and the child pulls 3 boxes and 6 loose treats onto one tray, 3x + 6.
 // The known slip: multiplying only the boxes, so 3(x + 2) becomes 3x + 2
 Sidekick.game(Sidekick.shell({
   shell: "lunchbox",
   title: "Mystery Lunchbox: The Same for Everyone",
   emoji: "🎁",
-  premise: "Every friend gets the same tray. Make ONE label for all the trays together.",
+  premise: "Every gull wants the same order. Pack ONE tray for all of them.",
   outro: "3 lots of (x + 2) is 3 boxes AND 3 lots of 2.",
-  hint: "Everyone gets a box. Everyone gets loose ones too. Count both.",
+  hint: "Every gull gets a box. Every gull gets loose ones too. Count both.",
   tag: "distributes_to_first_term_only",
   rounds: [
     { trays: [[1, 2]], times: 3, trap: [3, 2] },

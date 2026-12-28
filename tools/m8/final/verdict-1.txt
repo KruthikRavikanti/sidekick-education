@@ -23,7 +23,7 @@ level-editor-name-the-parts | GOOD | names hang on real boxes and coins; at hear
 luge-run-build-the-hill | FAB | you build the hill with halfway on top, and rounding is the way down
 marching-band-floats-rows-and-jumps | GOOD | equal groups ride on floats and a shop wakes up; many taps
 mirror-maze-other-wing | GOOD | clear with almost no words; the lower part of the screen is empty
-mystery-lunchbox-open-the-boxes | GOOD | the rule card helps; boxes make "times first" visible
+mystery-lunchbox-open-the-boxes | FAB | was GOOD, a finger seats one gull for every treat; read 3x as 34 and 22 gulls stare at you
 paint-roller-one-full-turn | GOOD | the stripe really is one trip round the wheel; five pages before you play
 pearl-divers-line-them-up | FAB | big pearls, small pearls, and the line shows who has more
 piggy-bank-break-a-dollar | MID | too much small print at once; FAB: hide the pennies until they are needed
