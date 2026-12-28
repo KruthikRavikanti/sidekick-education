@@ -14,6 +14,9 @@
 - **loopstation** (great, you can hear why 1/7 repeats): two questions ran over the edge of the card, now two lines. "Two tapes with no labels" had labels. Peel the Tails said "Do the tails match? Not yet." while both tapes were
   the very same, now it says to slide the top one. Little words are bigger and out of the needle's way. Dry jokes for the wins ("All filed. π asked for a bigger crate."). A decimal that ends now gets a lesson with one that ends.
   Still weak: 3 leftovers in a row is a lot of tapping for {1/7}.
+- **giantshoes** (great; the tape on the nose is my favorite miss of the row): the questions had no reason, now every round has one. Same Boot is a small quarrel between the giant (feet) and a mouse (inches), and both are right.
+  In the Shoe Shrinker a king wants 8 shoes on the carpet. In Made to Size a cat wrote the tags, and when a button is as big as a cat, the cat comes to compare. The Right Tool talked about a hallway in rounds without one; its labels ran
+  into the picture and the tree sat on the shelf. Each game has its own win lines now. Taps count on the shoe and on the reel only. Still weak: the boot is stretched to fit and looks like a clown shoe (we like it).
 
 ## For the lead
 - **Please fix in kit.js, it touches every game with a fraction in `win` or `why`:** the green and orange answer bar is a flex box, so a line such as `{3/11} loops, √2 never loops. Only ...` falls apart into columns.
