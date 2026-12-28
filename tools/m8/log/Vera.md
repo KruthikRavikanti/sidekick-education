@@ -35,3 +35,9 @@ After Airlock I gave each game of my first two worlds its own sky or room light,
 Weak: the track games have riders only on whole numbers, so 3.5 being lit is seen in the light, not on a rider. In mirror-line the flags follow one number that works, not all of them. In endless-riders the four seats can be filled with neighbors (5.1, 5.2, 5.3, 5.4) without much thought. Riders get close together at the small end of the pole.
 
 All my worlds have `lesson` lines for every kind of round (made from the numbers of the round). I read every one of them.
+
+## Last pass
+- Every kind of round has `how` and `lesson` lines. Rounds are sorted by idea (`sort` in each kind), so a child who misses "turn the sign" is shown another round where the sign turns, not one where it stays.
+- Tap rule: chopping (Name the Parts) and joining (Unpack the Pods) now need a tap on the cut line or on the part itself.
+- For the reviewer, weakest first: Name the Parts (matching tags), Endless Riders (neighbors fill the seats without much thought), Prove It (the opening example uses four tools while the child's first round needs one).
+- Not tested by a child, on a real phone, with real fingers, for sound, or with a screen reader. No bonus world: the 2:50 note asked for no new claims.
