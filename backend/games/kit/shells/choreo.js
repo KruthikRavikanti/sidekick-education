@@ -105,6 +105,20 @@
         if (r.kind === 'steps') return 'Pick one dancer. Follow that same dancer from the start to the teal mark.';
         return Math.abs(r.turn) === 180 ? 'Half a turn goes straight through the middle. Both numbers swap sides.' : 'Follow the arrow. ' + (r.turn > 0 ? 'Counterclockwise' : 'Clockwise') + ' goes the other way.';
       },
+      // "Let's do one together": the idea from zero, with the numbers of the round
+      lesson: function (G) {
+        var r = G.r, a = r.ans, m = r.move, low = function (s) { return s.charAt(0).toLowerCase() + s.slice(1); };
+        if (r.kind === 'pole') return a.length > 1 ? ['Pole A is ' + a[0] + ' long. Pole B is ' + a[1] + ' long.', 'The move carries both. Nothing stretches, nothing swaps.', 'So A lands ' + a[0] + ' long, and B lands ' + a[1] + ' long.'] : ['Count the lit pieces. The pole is ' + a[0] + ' long.', 'The dancers never let go, so it cannot stretch or shrink.', 'It lands ' + a[0] + ' long. Pull the teal pole to ' + a[0] + '.'];
+        if (r.kind === 'fan') return ['Each fold is 10°. This fan has ' + a[0] / 10 + ' folds, so ' + a[0] + '°.', 'The whole fan moves at once. No fold is added or lost.', 'So it lands ' + a[0] + '° wide. Open ' + a[0] / 10 + ' folds.'];
+        if (r.kind === 'lanes') return ['The lanes start ' + r.space + ' apart, at both ends.', 'They move as one, so they land ' + r.space + ' apart, at both ends.', 'Set A to ' + r.space + ' and B to ' + r.space + '. Now they never cross.'];
+        if (r.kind === 'steps') {
+          var w = r.moves.map(function (q) { return words(q); }), last = r.moves[r.moves.length - 1];
+          if (r.moves.length > 1) return ['Step 1: ' + low(w[0]) + '. Now they face the right way.', 'Then follow A, all the way to the teal A.', 'That is step 2: ' + low(w[1]) + '.'];
+          return last.slide ? ['Follow one dancer: from A to the teal A.', 'Count every tile A crosses: ' + w[0].slice(6) + '.', 'The others move the same way. That is the whole card.'] : last.flip ? ['A and the teal A sit the same distance from one line.', 'That line is the mirror. Here it is ' + w[0].slice(10) + '.', 'So the card says: ' + low(w[0]) + '.'] : ['Everyone swings round one point. Here it is ' + spot(last.at) + '.', 'A swings to the teal A: ' + Math.abs(last.turn) + '° ' + (last.turn > 0 ? 'counterclockwise' : 'clockwise') + '.', 'A turn needs all three: size, direction and center.'];
+        }
+        var way = ['right', 'up', 'left', 'down'], k = ((m.turn / 90) % 4 + 4) % 4, i = r.p[0] > 0 ? 0 : 2, j = r.p[1] > 0 ? 1 : 3, x = Math.abs(r.p[0]), y = Math.abs(r.p[1]);
+        return [spot(r.p) + ' means ' + (x ? x + ' ' + way[i] : '') + (x && y ? ', then ' : '') + (y ? y + ' ' + way[j] : '') + '.', 'The turn swings the whole L. ' + (x ? way[i].charAt(0).toUpperCase() + way[i].slice(1) + ' turns into ' + way[(i + k) % 4] + '. ' : '') + (y ? way[j].charAt(0).toUpperCase() + way[j].slice(1) + ' turns into ' + way[(j + k) % 4] + '.' : ''), 'So she lands ' + (x ? x + ' ' + way[(i + k) % 4] : '') + (x && y ? ' and ' : '') + (y ? y + ' ' + way[(j + k) % 4] : '') + ': ' + spot(a) + '.'];
+      },
       steps: function (G, slip) {
         var r = G.r, out = [], add = function (id, n) { if (n > 0) out.push({ tap: id, times: n }); }, v = slip ? r.trap : r.ans, d0 = r.kind === 'fan' ? [10] : r.kind === 'lanes' ? (r.space > 2 ? [4, 1] : [1, 4]) : [1, 1];
         if (/pole|fan|lanes/.test(r.kind)) { v.forEach(function (n, i) { var k = (n - d0[i]) / (r.kind === 'fan' ? 10 : 1); add((k > 0 ? 'more' : 'less') + 'AB'[i], Math.abs(k)); }); return out; }

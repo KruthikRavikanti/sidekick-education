@@ -65,7 +65,8 @@
       data: function (r) { return { p: r.pts.map(function () { return r.home.slice(); }), i: 0, up: 0, tied: 1 }; },
       steps: function (r, slip) { var out = [], add = function (id, n) { if (n > 0) out.push({ tap: id, times: n }); }; r.g.forEach(function (g) { var a = g[0] - r.home[0], b = g[1] - r.home[1]; add(a > 0 ? 'r' : 'l', Math.abs(a)); add(b > 0 ? 'u' : 'd', Math.abs(b)); out.push({ tap: 'hang' }); }); if (!slip) out.push({ tap: 'laces' }); return out; },
       check: function (r, d) { return d.up === r.g.length && !d.tied && String(d.p) === String(r.g); }, trap: function (r, d) { return d.up === r.g.length && !!d.tied && String(d.p) === String(r.g); }, ready: function (r, d) { return d.up === r.g.length; },
-      win: function (r) { return r.pts.length + ' pairs, ' + r.pts.length + ' separate dots. Nothing joins them.'; }, why: function () { return 'Each dot is its own pair. There is no pair on the lace between two dots.'; }
+      win: function (r) { return r.pts.length + ' pairs, ' + r.pts.length + ' separate dots. Nothing joins them.'; }, why: function () { return 'Each dot is its own pair. There is no pair on the lace between two dots.'; },
+      lesson: function (r) { var p = r.pts[0]; return ['The tag says ' + r.A.n + ' ' + p[0] + '. Go along to ' + p[0] + '.', 'It says ' + r.B.n + ' ' + say(p[1], r.B) + '. Go up to ' + say(p[1], r.B) + '. Hang it there.', 'Each pair is one dot. Nothing is in between, so snip the laces.']; }
     },
     wrap: {
       is: 'wrap', say: 'Drag an end of the tube to tilt it. Drag the middle to bend it.', act: 'Seal it', ask: function () { return 'Wrap every dot, as tight as you can.'; },
@@ -74,7 +75,8 @@
       steps: function (r, slip) { var v = slip ? r.slip : r.ans, out = []; if (v[0]) out.push({ tap: v[0] > 0 ? 'tu' : 'td' }); if (v[1]) out.push({ tap: 'bend', times: v[1] > 0 ? 1 : 2 }); if (v[2] === 2) out.push({ tap: 'wide' }); return out; },
       check: function (r, d) { return d.t === r.ans[0] && d.b === r.ans[1] && d.w === r.ans[2]; }, trap: function (r, d) { return d.t === r.slip[0] && d.b === r.slip[1] && d.w === r.slip[2]; },
       win: function (r) { var a = r.A.n, b = r.B.n; return { up: (r.ans[2] === 2 ? 'Weak, but positive' : 'Strong and positive') + ': more ' + a + ', more ' + b + '.', down: (r.ans[2] === 2 ? 'Weak, but negative' : 'Strong and negative') + ': more ' + a + ', less ' + b + '.', arch: 'Nonlinear: up first, then down. A straight tube never fits it.', dip: 'Nonlinear: down first, then up. A straight tube never fits it.', soar: 'Positive but nonlinear: slow at first, then steep.', none: 'No association. ' + a.charAt(0).toUpperCase() + a.slice(1) + ' tells you nothing about ' + b + '.' }[r.name]; },
-      why: function (r) { return r.name === 'none' ? 'Dots sit in all four corners, so no tilt can hold them.' : r.ans[1] ? 'The cloud turns. Bend the tube so it turns too.' : 'Loose is not the same as none. Look at the two empty corners.'; }
+      why: function (r) { return r.name === 'none' ? 'Dots sit in all four corners, so no tilt can hold them.' : r.ans[1] ? 'The cloud turns. Bend the tube so it turns too.' : 'Loose is not the same as none. Look at the two empty corners.'; },
+      lesson: function (r) { var w = r.ans[2] === 2; return { up: ['Look left: the dots are low. Look right: they are high.', 'So tilt the tube up. That is positive.', w ? 'They are spread out, so let it out. Weak, but still positive.' : 'They sit close together. Keep it tight: strong.'], down: ['Look left: the dots are high. Look right: they are low.', 'So tilt the tube down. That is negative.', w ? 'They are spread out, so let it out. Weak, but still negative.' : 'They sit close together. Keep it tight: strong.'], arch: ['The dots go up at first. Then they come down.', 'A straight tube cannot do that. Bend it.', 'A cloud that bends is nonlinear.'], dip: ['The dots go down at first. Then they come up.', 'A straight tube cannot do that. Bend it the other way.', 'A cloud that bends is nonlinear.'], soar: ['Low on the left, high on the right: tilt it up.', 'But it starts slow and ends steep. Bend it too.', 'Positive, and nonlinear.'], none: ['Check the four corners. There are dots in all of them.', 'Tilt up or down, and some dots always fall out.', 'So only a big blob fits. That means no association.'] }[r.name]; }
     },
     rope: {
       is: 'rope', say: 'Pick a rope. Then swipe over the dots that belong together.', act: 'Pull it tight', ask: function () { return 'Rope off each group. Leave out what fits nowhere.'; },
@@ -82,7 +84,8 @@
       data: function (r) { return { g: r.pts.map(function () { return 0; }), cur: 1 }; },
       steps: function (r, slip) { var v = slip ? r.slip : r.g, out = []; [1, 2].forEach(function (c) { if (v.indexOf(c) < 0) return; out.push({ tap: 'rope' + c }); v.forEach(function (g, i) { if (g === c) out.push({ tap: 'dot' + i }); }); }); return out; },
       check: function (r, d) { var map = {}, ok = true; r.g.forEach(function (g, i) { var h = d.g[i]; if (!g !== !h) ok = false; else if (g) { if (map[g] && map[g] !== h) ok = false; map[g] = h; } }); return ok && (r.n < 2 || map[1] !== map[2]); }, trap: function (r, d) { return String(d.g) === String(r.slip); }, ready: function (r, d) { return d.g.some(Boolean); },
-      win: function (r) { return (r.n > 1 ? 'Two clusters' : 'One cluster') + (r.lone ? ', and ' + (r.lone > 1 ? r.lone + ' outliers' : 'an outlier') + ' far from ' + (r.n > 1 ? 'both.' : 'it.') : '. No outlier this time.'); }, why: function (r) { return r.lone ? 'One dot is far from the rest. Look how the rope has to stretch.' : 'There is a wide empty space in the middle. That makes two groups.'; }
+      win: function (r) { return (r.n > 1 ? 'Two clusters' : 'One cluster') + (r.lone ? ', and ' + (r.lone > 1 ? r.lone + ' outliers' : 'an outlier') + ' far from ' + (r.n > 1 ? 'both.' : 'it.') : '. No outlier this time.'); }, why: function (r) { return r.lone ? 'One dot is far from the rest. Look how the rope has to stretch.' : 'There is a wide empty space in the middle. That makes two groups.'; },
+      lesson: function (r) { return ['These dots sit close together. They are one cluster.', r.n > 1 ? 'Here is a wide empty space. So the others get rope 2.' : 'One rope holds all of them, nice and tight.', r.lone ? 'A dot far from the rest is an outlier. It stays out.' : 'Two groups, two ropes. No dot is left alone.']; }
     },
     beam: {
       is: 'beam', say: 'Drag both ends of the beam. Leave as many dots above it as below.', act: 'Switch it on', ask: function () { return 'Lay the beam through the middle of the dots.'; },
@@ -90,7 +93,8 @@
       data: function (r) { return { v: r.start.slice() }; },
       steps: function (r, slip) { var v = slip ? r.slip : r.ans, out = []; ['l', 'r'].forEach(function (s, i) { var k = v[i] - r.start[i]; if (k) out.push({ tap: s + (k > 0 ? 'u' : 'd'), times: Math.abs(k) }); }); return out; },
       check: function (r, d) { return fits(r, d.v[0], d.v[1]); }, trap: function (r, d) { return d.v[0] === r.slip[0] && d.v[1] === r.slip[1]; },
-      win: function (r) { return 'About as many dots above as below, all the way along. It does not have to touch any.'; }, why: function () { return 'First dot to last dot ignores all the others. Balance the whole cloud.'; }
+      win: function (r) { return 'About as many dots above as below, all the way along. It does not have to touch any.'; }, why: function () { return 'First dot to last dot ignores all the others. Balance the whole cloud.'; },
+      lesson: function () { return ['Dots above pull the beam up. Dots below pull it down.', 'Balance the left side. Then balance the right side.', 'About half above, half below. Now it hangs still.']; }
     },
     judge: {
       is: 'judge', say: 'Press the stretch test to see every miss. Then move the pin or leave it.', act: 'Sign it off', ask: function () { return 'The intern drew this line. Fix it or leave it.'; },
@@ -98,7 +102,8 @@
       data: function (r) { return { b: r.start[0], m: r.start[1], test: 0 }; },
       steps: function (r, slip) { var v = slip ? r.slip : r.ans, out = [{ tap: 'test' }], b = v[0] - r.start[0], m = v[1] - r.start[1]; if (b) out.push({ tap: b > 0 ? 'pu' : 'pd', times: Math.abs(b) }); if (m) out.push({ tap: m > 0 ? 'mu' : 'md', times: Math.abs(m) }); return out; },
       check: function (r, d) { return !!d.test && fits(r, d.b, d.b + d.m); }, trap: function (r, d) { return d.b === r.slip[0] && d.m === r.slip[1]; },
-      win: function (r) { return r.fine ? 'It was fine already. A line of fit does not have to start at 0.' : r.start[0] === 0 ? 'The dots choose where the line starts. Not the corner.' : 'Now the misses are small, and they are on both sides.'; }, why: function (r) { return r.fine ? 'It fit before. Pinning it to 0 pulls it away from the dots.' : 'Look at the misses. Nearly all of them are on one side.'; }
+      win: function (r) { return r.fine ? 'It was fine already. A line of fit does not have to start at 0.' : r.start[0] === 0 ? 'The dots choose where the line starts. Not the corner.' : 'Now the misses are small, and they are on both sides.'; }, why: function (r) { return r.fine ? 'It fit before. Pinning it to 0 pulls it away from the dots.' : 'Look at the misses. Nearly all of them are on one side.'; },
+      lesson: function (r) { return ['Test it first. Every spring is one miss.'].concat(r.fine ? ['The misses are small, and on both sides. It fits.', 'It starts at ' + say(r.start[0] * r.B.top / 20, r.B) + ', not at 0. That is fine. Leave it.'] : ['The misses are long, or all on one side. Move the line.', 'Now they are small, on both sides. The dots decide.']); }
     },
     call: {
       is: 'call', say: 'Drag the ticket into the slot it belongs in. Then build the number.', act: 'Call it', ask: function (r) { return r.given === 'x' ? 'A pair has ' + r.A.n + ' ' + r.val + '. Predict its ' + r.B.n + '.' : 'A pair sells for ' + say(r.val, r.B) + '. Predict its ' + r.A.n + '.'; },
@@ -107,7 +112,8 @@
       steps: function (r, slip) { return [{ drag: 'ticket', to: (r.slot === 1) === !slip ? 'slotx' : 'sloty' }, { tap: 'addb' }].concat(slip ? [] : [{ tap: 'addm', times: r.k }]); },
       check: function (r, d) { return d.slot === r.slot && d.b === 1 && d.k === r.k; }, trap: function (r, d) { return d.slot > 0 && d.slot !== r.slot; }, ready: function (r, d) { return d.slot > 0 && d.b + d.k > 0; },
       win: function (r) { var m = Math.abs(r.m) + ' × ' + r.k; return r.m > 0 ? m + ' + ' + r.b + ' = ' + r.out + '. ' + (r.given === 'x' ? 'Call it at ' + say(r.out, r.B) + '.' : 'That is ' + r.A.n + ' ' + r.k + '.') : r.b + ' − ' + m + ' = ' + r.out + '. ' + (r.given === 'x' ? 'Call it at ' + say(r.out, r.B) + '.' : 'That is ' + r.A.n + ' ' + r.k + '.'); },
-      why: function (r) { return r.given === 'x' ? r.val + ' is the ' + r.A.n + '. It goes in the ' + r.A.n + ' slot, next to the times sign.' : say(r.val, r.B) + ' is the ' + r.B.n + '. It goes in the ' + r.B.n + ' slot, before the equals sign.'; }
+      why: function (r) { return r.given === 'x' ? r.val + ' is the ' + r.A.n + '. It goes in the ' + r.A.n + ' slot, next to the times sign.' : say(r.val, r.B) + ' is the ' + r.B.n + '. It goes in the ' + r.B.n + ' slot, before the equals sign.'; },
+      lesson: function (r) { var M0 = Math.abs(r.m), neg = r.m < 0; return r.given === 'x' ? [r.val + ' is the ' + r.A.n + ', so it goes in the ' + r.A.n + ' slot.', 'Start at ' + r.b + '. Then ' + r.k + ' steps of ' + M0 + (neg ? ' down.' : '.'), r.b + (neg ? ' − ' : ' + ') + nice(M0 * r.k) + ' = ' + r.out + '. That is the ' + r.B.n + '.'] : [say(r.val, r.B) + ' is the ' + r.B.n + ', so it goes in the ' + r.B.n + ' slot.', 'Start at ' + r.b + '. Keep going by ' + M0 + ' until you reach ' + r.val + '.', 'That took ' + r.k + ' steps. So the ' + r.A.n + ' is ' + r.k + '.']; }
     },
     read: {
       is: 'read', say: 'Drag a tag into each blank. The stairs do what your sentence says.', act: 'Walk the stairs', ask: function (r) { return r.B.n.charAt(0).toUpperCase() + r.B.n.slice(1) + ' = ' + (r.m < 0 ? '−' : '') + Math.abs(r.m) + ' × ' + r.A.n + ' + ' + r.b + '. What do the numbers say?'; },
@@ -115,7 +121,8 @@
       data: function () { return { z: [-1, -1, -1] }; },
       steps: function (r, slip) { return (slip ? r.slip : r.ans).map(function (v, i) { return { drag: 'tag' + v, to: 'z' + i }; }); },
       check: function (r, d) { return String(d.z) === String(r.ans); }, trap: function (r, d) { return String(d.z) === String(r.slip); }, ready: function (r, d) { return d.z.every(function (v) { return v >= 0; }); },
-      win: function (r) { var m = say(Math.abs(r.m), r.B); return m + (r.B.pre ? '' : ' ' + r.B.n) + (r.m < 0 ? ' less' : ' more') + ' for each extra 1 ' + (r.A.one || r.A.n) + '. ' + say(r.b, r.B) + ' is where it starts.'; }, why: function (r) { return Math.abs(r.m) + ' counts ' + r.B.n + ', not ' + (r.A.many || r.A.n) + '. It is how much ' + r.B.n + ' changes for 1 more ' + (r.A.one || r.A.n) + '.'; }
+      win: function (r) { var m = say(Math.abs(r.m), r.B); return m + (r.B.pre ? '' : ' ' + r.B.n) + (r.m < 0 ? ' less' : ' more') + ' for each extra 1 ' + (r.A.one || r.A.n) + '. ' + say(r.b, r.B) + ' is where it starts.'; }, why: function (r) { return Math.abs(r.m) + ' counts ' + r.B.n + ', not ' + (r.A.many || r.A.n) + '. It is how much ' + r.B.n + ' changes for 1 more ' + (r.A.one || r.A.n) + '.'; },
+      lesson: function (r) { var one = r.A.one || r.A.n, m = Math.abs(r.m), u = r.B.pre ? '' : ' ' + r.B.n; return ['The ' + m + ' is glued to the ' + r.A.n + ': ' + m + ' for each 1 of them.', '1 more ' + one + ' ' + (r.m < 0 ? 'takes ' : 'adds ') + say(m, r.B) + u + '. So 1 along, ' + m + (r.m < 0 ? ' down.' : ' up.'), r.b + ' stands alone. It is the ' + r.B.n + ' when ' + r.A.n + ' is 0.']; }
     }
   };
   var KINDS = Object.keys(M);
@@ -125,7 +132,7 @@
     return K.build('hypeindex', spec, {
       picks: ['🍋', '🧊', '🍒', '🥝', '🫐', '🌶️'], pickKey: 'kicks', pickLabel: 'Pick this colorway', lines: ['Pick a colorway.', 'Unbox your pair. Tap 3 times.'], intro: 'Pick a colorway.', hostLabel: 'The floor manager', emoji: '👟', done: 'The index closed at an all-time high.', last: 'Last call. No help this time.', askSize: 4, cheerAt: [50, 31],
       read: function (o, nm) { var kind = KINDS.filter(function (k) { return o[k] != null; })[0], r = { kind: kind, A: ax(o.x || spec.x, ['hype', 10, 1]), B: ax(o.y || spec.y, ['price', 100, 10, '$']) }; if (!kind) no(nm + ' needs one of ' + KINDS.join(', ')); var a = o.x || spec.x; if (a) { r.A.one = a[4]; r.A.many = a[5]; } M[kind].read(o, r, nm); return r; },
-      data: function (G) { return M[G.r.kind].data(G.r); }, say: function (G) { return M[G.r.kind].say; }, ask: function (G) { return M[G.r.kind].ask(G.r); }, action: function (G) { return M[G.r.kind].act; }, win: function (G) { return M[G.r.kind].win(G.r); }, why: function (G) { return M[G.r.kind].why(G.r); },
+      data: function (G) { return M[G.r.kind].data(G.r); }, say: function (G) { return M[G.r.kind].say; }, ask: function (G) { return M[G.r.kind].ask(G.r); }, action: function (G) { return M[G.r.kind].act; }, win: function (G) { return M[G.r.kind].win(G.r); }, why: function (G) { return M[G.r.kind].why(G.r); }, lesson: function (G) { return M[G.r.kind].lesson(G.r); },
       steps: function (G, slip) { return M[G.r.kind].steps(G.r, slip); }, check: function (r, d) { return M[r.kind].check(r, d); }, trap: function (r, d) { return M[r.kind].trap(r, d); }, ready: function (r, d) { return M[r.kind].ready ? M[r.kind].ready(r, d) : d.moved; },
       scene: function (X) { return scene(X); }
     });

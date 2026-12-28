@@ -18,3 +18,16 @@ A summer-morning city drawn to scale on a grid. Along is orange, up is blue, the
 - The Straight Leap (8.G.B.8-2): stretch one square until it holds the tiles of both leg squares. Its side is the cable. From round 3 the child finds the legs too.
 - Corner to Corner (8.G.B.7-2): a glass tower with the floor triangle and the standing triangle, each also shown flat in its true shape, and ladder rounds where the foot slides out.
 Weak or untested: only whole-number lengths (no square root of 13). In the leap game the city picture is small because the tile deck needs the room.
+
+## Hype Index (hypeindex.js), 7 games
+A sneaker trading hall at night with one wall of light. The intern is the running joke. More traders after every round; every phone goes up on a win.
+- Hang the Drop (8.SP.A.1-1): hang each pair at its two numbers, then snip the laces the intern tied. Leave them and one tug brings the wall down.
+- Wrap the Cloud (8.SP.A.1-2): tilt, bend and tighten a tube round the dots. The words (positive, weak, nonlinear) change with it.
+- Rope Off (8.SP.A.1-3): swipe ropes round clusters. A rope pulled to an outlier stretches across the hall.
+- Lay the Beam (8.SP.A.2-1) and Check the Intern (8.SP.A.2-2): springs show every miss. Any line that balances both halves is accepted. Some lines are fine and must be left alone.
+- Call the Price (8.SP.A.3-1): drop the ticket in the right slot, build the number. What It Means (8.SP.A.3-2): fill a sentence, and a staircase obeys it.
+Weak or untested: Hang the Drop needs many moves with the arrow keys (dragging is quick). The numbers on the wall are small on a phone.
+
+## Bonus world, being built now by Rio (please pick something else): Splash Zone (splashzone.js)
+A giant water balloon slingshot on a summer roof, with real arcs. Short test shots land on a tape. From them you work out the rule, then you pull back for a pool the
+test shots can never reach, press Let go and watch it fly. Constant of proportionality (7.RP.A.2-2), then the same with a tailwind: rate and start (8.F.B.4-1).
