@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.OA.D.8-3",
+  "title": "Ballpark: Loud Lou",
+  "emoji": "🦜",
+  "premise": "Fog is on the field and Lou yells answers all day. Is he right?",
+  "idea": "Loud Lou yells an answer that nobody can see through the fog. The child hangs up the closest friendly bats (200 for 198, 300 for 305). They lie end to end on the number line, so the child sees whether Lou stands near them, and then makes the call.",
+  "author": "Claude (shell)",
+  "shell": "ballpark"
+}

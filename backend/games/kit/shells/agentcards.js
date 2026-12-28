@@ -148,7 +148,7 @@
               var s = tray(75.4, 46, spots.map(function (q, i) { return { x: q.x, y: q.y, w: String(r.cards[i]).length * C + 2, h: H }; })), lay = function (z, right) { var list = z.sprites.slice().sort(function (p, q) { return r.cards[+q.id.slice(1)] - r.cards[+p.id.slice(1)]; }); list.forEach(function (sp, k) { var n = String(r.cards[+sp.id.slice(1)]).length, nx = list[k + 1], dy = pile(ids(z)) === '?' ? k * 2.2 - 2 : 0; skin(+sp.id.slice(1), nx ? Math.min(n, String(r.cards[+nx.id.slice(1)]).length) * (dy ? 0 : 1) : 0); sp.moveTo(right - n * C / 2 + 1.3, yy + H / 2 + dy); sp.el.style.zIndex = 12 + k; }); };
               cards.forEach(function (sp, i) { if (!sp.zoneRef) { skin(i, 0, true); sp.moveTo(spots[i].x, spots[i].y); sp.el.style.zIndex = 11; } });
               lay(A, ax); var m = d.b.length ? String(d.b[0]).length : 0; lay(B, ax + 1 + m * C);
-              if (X.started()) { s += D.rect(ax - L * C - 0.6, yy - 0.8, L * C + 1.4, H + 1.6, 'rgba(255,255,255,.35)', 1.6, 'stroke="' + INK + '" stroke-width=".5" stroke-dasharray="1.6 1.4" opacity=".7"'); if (helpOn()) s += D.line(ax + 0.6, 49, ax + 0.6, 71.6, '#ff3d71', 0.6, 'stroke-dasharray="1.6 1.6"') + D.text(ax + 2.6, 71.2, 'line up here', 3, '#c21e52', 'start', '#ffffff'); }
+              if (X.started()) { s += D.rect(ax - L * C - 0.6, yy - 0.8, L * C + 1.4, H + 1.6, 'rgba(255,255,255,.35)', 1.6, 'stroke="' + INK + '" stroke-width=".5" stroke-dasharray="1.6 1.4" opacity=".7"'); for (var u = 0; u < L; u++) s += D.text(ax - (u + 0.5) * C, 51.4, ['ones', 'tens', 'hundreds', 'thousands'][u], u > 1 ? 2.4 : 3, INK, 'middle', '#ffffff'); if (helpOn()) s += D.line(ax + 0.6, 49, ax + 0.6, 71.6, '#ff3d71', 0.6, 'stroke-dasharray="1.6 1.6"') + D.text(ax + 2.6, 71.2, 'line up here', 3, '#c21e52', 'start', '#ffffff'); }
               if (X.won()) { var z = String(r.make); s += P.glow(ax - L * C / 2, yy + H / 2, 21, '#fff6c0', 0.9); for (var i = 0; i < z.length; i++) if (z.charAt(i) === '0') s += '<g class="k-glow">' + D.rect(ax - (L - i) * C, yy - 1.4, C, H + 2.8, 'none', 2, 'stroke="#ff3d71" stroke-width="1"') + '</g>'; }
               return s;
             },
@@ -187,7 +187,7 @@
           };
         }
         if (r.kind === 'pull') {
-          var isP = dec(r.split), ds = String(r.split).replace('.', '').split(''), n = ds.length, q = parts(r.split), c = n <= 3 ? 14 : n === 4 ? 13 : 11.6, x0 = 56 - n * c / 2, x1 = x0 + n * c, top = 63, hh = Math.min(15.4, 45.6 / q.length), ch = hh - 1.8, zcap = isP ? 4 : Math.min(6, n + 1);
+          var isP = dec(r.split), ds = String(r.split).replace('.', '').split(''), n = ds.length, q = parts(r.split), c = n <= 3 ? 14 : n === 4 ? 13 : 11.6, x0 = 56 - n * c / 2, x1 = x0 + n * c, top = 64.4, hh = Math.min(15, 44.4 / q.length), ch = hh - 1.8, zcap = isP ? 4 : Math.min(6, n + 1);
           q.forEach(function (p, i) {
             var y = top + i * hh + ch / 2, set = function (z) { d.z[i] = z; d.moved = true; if (helpOn() && z === p.need) sound('ding'); };
             X.key('pull' + i, d.z[i] < 0 ? '⬇' : '+0', 9, 11, false, 'Pull card ' + p.d + ' longer', function () { var m = isP ? p.i + 1 : zcap - p.i; fresh(); set(d.z[i] >= Math.max(p.need + 1, Math.min(m, 4)) ? 0 : d.z[i] + 1); sound('tick'); }, 4.6, y, Math.min(12, ch));
@@ -199,8 +199,9 @@
             draw: function () {
               var s = '', i, j, show = helpOn(), all = d.z.every(function (z) { return z >= 0; });
               if (X.step() < 2) return s;
-              for (i = 0; i < n; i++) s += D.rect(x0 + i * c, 48.6, c, 59.4, i % 2 ? 'rgba(255,255,255,.28)' : 'rgba(16,35,63,.05)') + D.rect(x0 + i * c + 0.8, 49.4, c - 1.6, 11.4, +ds[i] ? INK : '#8fa6c4', 1.6) + K.txt(x0 + (i + 0.5) * c, 58.4, ds[i], 8.6, +ds[i] ? '#ffffff' : '#dfeaff');
-              if (isP) s += D.circ(x0 + c, 60, 1.2, '#ff3d71'); else if (n > 3) s += K.txt(x1 - 3 * c, 60.6, ',', 8, '#ff3d71');
+              for (i = 0; i < n; i++) s += D.rect(x0 + i * c, 48.6, c, 59.4, i % 2 ? 'rgba(255,255,255,.28)' : 'rgba(16,35,63,.05)') + D.rect(x0 + i * c + 0.8, 52.6, c - 1.6, 10, +ds[i] ? INK : '#8fa6c4', 1.6) + K.txt(x0 + (i + 0.5) * c, 60.7, ds[i], 8.2, +ds[i] ? '#ffffff' : '#dfeaff');
+              var nm = isP ? ['ones', 'tenths', 'hundredths', 'thousandths'] : ['ones', 'tens', 'hundreds', 'thousands', 'ten th.', 'hund. th.'].slice(0, n).reverse(); for (i = 0; i < n; i++) s += D.text(x0 + (i + 0.5) * c, 51.9, nm[i], Math.min(2.7, c * 1.62 / nm[i].length), INK, 'middle', '#ffffff');
+              if (isP) s += D.circ(x0 + c, 62, 1.2, '#ff3d71'); else if (n > 3) s += K.txt(x1 - 3 * c, 62.6, ',', 8, '#ff3d71');
               if (show) s += D.line(isP ? x0 - 0.6 : x1 + 0.6, 49, isP ? x0 - 0.6 : x1 + 0.6, 108, '#ff3d71', 0.7, 'stroke-dasharray="1.8 1.6"');
               q.forEach(function (p, i) {
                 var y = top + i * hh, z = d.z[i], col = FILM[isP ? [3, 2, 1, 0][p.i] : Math.min(5, n - 1 - p.i)], px = x0 + p.i * c;
@@ -230,7 +231,7 @@
               if (X.step() < 2) return s;
               for (k = 0; k < N; k++) {
                 var on = d.w[k] == null && !(X.won()); s += (on ? P.beam(cx(k), 52, cx(k) + (k - (N - 1) / 2) * 7, 100, 20, '#fff2a0') : '') + D.rect(cx(k) - W / 2 - 1, 48.4, W + 2, 21, '#22314f', 2) + D.rect(cx(k) - W / 2, 49.4, W, 19, on ? '#fff9d0' : '#0f1c36', 1.4) + (on ? P.glow(cx(k), 59, 12, '#fff2a0', 0.95) : '');
-                if (X.teach >= 1 || X.help) s += D.text(cx(k), 73.2, names[k], N === 4 && isW ? 3 : 3.2, INK, 'middle', '#ffffff');
+                s += D.text(cx(k), 73.2, names[k], N === 4 && isW ? 3 : 3.2, INK, 'middle', '#ffffff');
               }
               s += isW ? D.circ(cx(0) + W / 2 + G2 / 2, 67.6, 1.7, '#ff3d71') : N === 4 ? K.txt(cx(0) + W / 2 + G2 / 2, 69.4, ',', 11, '#ff3d71') : '';
               return s;

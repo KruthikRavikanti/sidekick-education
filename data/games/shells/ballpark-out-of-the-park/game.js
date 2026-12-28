@@ -1,0 +1,23 @@
+// Ballpark: Out of the Park. Skill 5.NBT.B.5-2. One zero too many is ten times too far.
+// The known slip: taking 90,220 for 347 × 26.
+Sidekick.game(Sidekick.shell({
+  shell: "ballpark",
+  title: "Ballpark: Out of the Park",
+  emoji: "🚀",
+  premise: "Every zero sends the ball ten times as far. Too many? Hello, moon!",
+  outro: "Round, multiply the front digits, count the zeros. That checks any product.",
+  hint: "Tap both numbers to round them. Then add one zero for each zero you see.",
+  tag: "off_by_a_power_of_ten",
+  time: "day",
+  rounds: [
+    { kind: "power", x: 347, y: 26, trap: 0, claim: 90220, near: false },
+    { kind: "power", x: 612, y: 48, trap: 0 },
+    { kind: "power", x: 58, y: 41, trap: 0, claim: 2378, near: true },
+    { kind: "power", x: 295, y: 63, trap: 0, claim: 1858, near: false },
+    { alt: [
+      { kind: "power", x: 423, y: 78, trap: 0, claim: 329940, near: false },
+      { kind: "power", x: 187, y: 52, trap: 0, claim: 9724, near: true },
+      { kind: "power", x: 2940, y: 31, trap: 0, claim: 9114, near: false },
+    ] },
+  ],
+}));

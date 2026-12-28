@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.NBT.A.3-2",
+  "title": "Ballpark: Double Play",
+  "emoji": "⚾",
+  "premise": "Two runners, two bases, one big hit. How far does it all go?",
+  "idea": "Both numbers of a sum or a difference stand on their own base path. The child slides each to its closest base and then hits the ball as far as both together. Stopping at 4,900 between the bases is rounding to the wrong place, and the runner is left standing.",
+  "author": "Claude (shell)",
+  "shell": "ballpark"
+}

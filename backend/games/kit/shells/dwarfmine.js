@@ -13,7 +13,17 @@
   var GEMS = ['#2ee6c5', '#ffb52e', '#ff5f9e', '#5aa9ff', '#b57bff'], NAMES = ['ones', 'tens', 'hundreds', 'thousands', 'ten thousands'], ONE = ['one', 'ten', 'hundred', 'thousand', 'ten thousand'];
   var CAVES = { teal: ['#2f6f86', '#1b3d5c', '#7fe9da'], lava: ['#b5503f', '#5a2036', '#ffb46b'], ice: ['#5b86d6', '#2c448c', '#bfe6ff'] };
 
-  K.look('dwarfmine', { world: 'wall:#4a3560:none|none|0||wood|-3', host: '🧔', fx: 'thud', art: function (p) {
+  // Grumble, the boss: a big beard, a helmet with a lamp, and eyebrows that never sit still
+  var face = function (m) {
+    var yay = m === 'yay', oh = m === 'oh', s = '<path d="M16 102q2-20 34-20t34 20z" fill="#3f8fd6"/><path d="M28 44h44v26q-6 14-22 14t-22-14z" fill="#f0c3a0"/><circle cx="26" cy="56" r="6" fill="#f0c3a0"/><circle cx="74" cy="56" r="6" fill="#f0c3a0"/>';
+    s += '<path d="M25 58q3 6 8 7 8-7 17-2 9-5 17 2 5-1 8-7 6 30-9 37-9 5-16 5t-16-5q-15-7-9-37z" fill="#e8833a"/><path d="M36 78q4 8 3 14M50 80v16M64 78q-4 8-3 14" stroke="#c4621f" stroke-width="2" fill="none" stroke-linecap="round"/>';
+    s += oh ? '<ellipse cx="50" cy="73" rx="5" ry="6" fill="#7a2f2a"/>' : yay ? '<path d="M38 69q12 3 24 0-1 13-12 13t-12-13z" fill="#7a2f2a"/><path d="M44 79q6-4 12 0-2 3-6 3t-6-3z" fill="#ff8f8f"/>' : '<path d="M42 71q8 6 16 0" stroke="#7a2f2a" stroke-width="3" fill="none" stroke-linecap="round"/>';
+    s += '<path d="M33 66q8-7 17-2 9-5 17 2-9 3-17 0-8 3-17 0z" fill="#f79a55"/><ellipse cx="50" cy="59" rx="7" ry="6" fill="#e8a27c"/>';
+    s += yay ? '<path d="M35 53q4-6 8 0M57 53q4-6 8 0" stroke="#241a33" stroke-width="3" fill="none" stroke-linecap="round"/>' : '<circle cx="39" cy="52" r="' + (oh ? 4.6 : 3.8) + '" fill="#241a33"/><circle cx="61" cy="52" r="' + (oh ? 4.6 : 3.8) + '" fill="#241a33"/><circle cx="40.400" cy="50.600" r="1.300" fill="#fff"/><circle cx="62.400" cy="50.600" r="1.300" fill="#fff"/>';
+    s += oh ? '<path d="M32 43q6-5 12-1M56 42q6-4 12 1" stroke="#c4621f" stroke-width="4.500" fill="none" stroke-linecap="round"/>' : '<path d="M31 46q7-6 13 0M56 46q6-6 13 0" stroke="#c4621f" stroke-width="4.500" fill="none" stroke-linecap="round"/>';
+    return s + '<path d="M22 38q0-30 28-30t28 30z" fill="#ffc83d"/><path d="M50 8q28 0 28 30H62q2-22-12-30z" fill="#f0a91f"/><rect x="16" y="35" width="68" height="7" rx="3.500" fill="#e39a1c"/><circle cx="50" cy="22" r="10" fill="#8a6a2a"/><circle cx="50" cy="22" r="7.600" fill="' + (yay ? '#ffffff' : '#fff6c9') + '"/>';
+  };
+  K.look('dwarfmine', { world: 'wall:#4a3560:none|none|0||wood|-3', host: '🧔', fx: 'thud', face: function (m) { return face(m); }, art: function (p) {
     var g = P.grad(['#5a3f78', '#7a4a6e', '#3b2748', '#241730']), w = P.grad(['#b9763f', '#7a4722']), T = p.T, t = p.top, s = g.def + w.def, i, r = p.rnd;
     s += '<rect width="100" height="' + T + '" fill="' + g.url + '"/>';
     for (i = 0; i < 26; i++) { var x = r() * 100, y = r() * T, q = 5 + r() * 11; s += D.poly([[x - q, y + q * 0.3], [x - q * 0.4, y - q * 0.6], [x + q * 0.6, y - q * 0.5], [x + q, y + q * 0.2], [x + q * 0.1, y + q * 0.7]], r() < 0.5 ? '#ffffff' : '#170c22', 'opacity="' + (0.03 + r() * 0.06).toFixed(2) + '"'); }
@@ -146,7 +156,7 @@
               if (bare === i) s += wrap('class="k-pop"', D.text(x, by + bh * 0.6, 'empty!', 5, '#ffe9c4', 'middle', '#7a1420'));
               // the sign under the track
               var low = d.n[i] < 0, lead = d.n.slice(i).every(function (q) { return q === 0; }) && i > 0, big = v >= 10 && sub; s += D.rect(x - Math.min(6.4, cw * 0.36), sy, Math.min(12.8, cw * 0.72), 9.4, low || big ? '#ff8f6b' : on ? '#fff3b0' : '#ffe9c4', 1.4, 'stroke="#7a4722" stroke-width=".8"') + K.txt(x, sy + 7.3, (d.did[i] || sub) && !lead ? sg[i] : '', sg[i] > 9 ? 6 : 7.4, low ? '#7a1420' : '#3b2412');
-                            if (X.teach >= 1 || X.help) NAMES[i].split(' ').forEach(function (q, j) { s += D.text(x, sy + 12.9 + j * 3.2, q, n > 4 ? 3 : 3.4, GEMS[i], 'middle', '#1d1230'); });
+                            NAMES[i].split(' ').forEach(function (q, j) { s += D.text(x, sy + 12.9 + j * 3.2, q, n > 4 ? 3 : 3.4, GEMS[i], 'middle', '#1d1230'); });
             }
             if (n > 3) s += K.txt(cx(2) - cw / 2, sy + 9.4, ',', 9, '#ffe9c4');
             if (!sub) {
