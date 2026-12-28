@@ -47,11 +47,15 @@ class LessonSettings:
     tts_voice: str
     tts_voice_trick: str
     stt_model: str
+    eleven_model: str
+    eleven_voice: str
+    eleven_voice_trick: str
 
     @classmethod
     def from_env(cls):
         key = os.getenv('VISION_API_KEY', '').strip()
-        voice = os.getenv('SIDEKICK_LESSON_VOICE', '').strip().casefold() or ('openai' if key else 'silent')
+        eleven = os.getenv('ELEVENLABS_API_KEY', '').strip()
+        voice = os.getenv('SIDEKICK_LESSON_VOICE', '').strip().casefold() or ('elevenlabs' if eleven else 'openai' if key else 'silent')
         return cls(
             # Off unless switched on. With it off, children see no lesson card and no lesson can be opened.
             enabled=_flag('SIDEKICK_LESSONS_ENABLED', False),
@@ -77,14 +81,22 @@ class LessonSettings:
             review_model=model_for('lessons_review'),
             timeout=_number('LESSONS_TIMEOUT_SECONDS', os.getenv('GAMES_TIMEOUT_SECONDS', '300'), 30, 900),
             builds_per_day=int(_number('SIDEKICK_LESSON_BUILDS_PER_DAY', 5, 0, 1000)),
+            # elevenlabs: ElevenLabs reads each line (ELEVENLABS_API_KEY), the default once that key is set. If ElevenLabs
+            # cannot read a lesson's first line (a refused key, no credits left, too busy), that lesson is read by OpenAI instead.
             # openai: the speech model on the OpenAI-compatible account (VISION_API_KEY) reads each line, whichever provider
             # answers the other calls: Claude has no speech models. silent: no sound, the words show instead (tests and local work).
-            voice=voice if voice in {'openai', 'silent'} else 'silent',
+            # The listen-back always uses VISION_API_KEY.
+            voice=voice if voice in {'elevenlabs', 'openai', 'silent'} else 'silent',
             tts_model=os.getenv('LESSON_TTS_MODEL', '').strip() or 'gpt-4o-mini-tts',
             tts_voice=os.getenv('LESSON_TTS_VOICE', '').strip() or 'marin',
             tts_voice_trick=os.getenv('LESSON_TTS_VOICE_TRICK', '').strip() or 'cedar',
             # The model that listens back to every clip. Empty skips the listen-back.
             stt_model=os.getenv('LESSON_STT_MODEL', 'gpt-transcribe').strip(),
+            # The ElevenLabs model and the two voices: Sidekick, and the lime friend who shares a trick (voice ids from
+            # ElevenLabs, "Copy voice ID"). Empty keeps the defaults in voice.py.
+            eleven_model=os.getenv('LESSON_ELEVEN_MODEL', '').strip(),
+            eleven_voice=os.getenv('LESSON_ELEVEN_VOICE', '').strip(),
+            eleven_voice_trick=os.getenv('LESSON_ELEVEN_VOICE_TRICK', '').strip(),
         )
 
 

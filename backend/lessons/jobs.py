@@ -17,6 +17,16 @@ def log(event, **fields):
     print('lesson ' + event + ' ' + ' '.join(f'{key}={value}' for key, value in fields.items()), flush=True)
 
 
+def where(error):
+    """Where in Sidekick's own code an error was raised: file, line and function, never its message (a build's text
+    is never logged)."""
+    import traceback
+    from pathlib import Path
+    frames = traceback.extract_tb(error.__traceback__)
+    ours = [frame for frame in frames if '/backend/' in frame.filename.replace('\\', '/')] or frames
+    return f'{Path(ours[-1].filename).name}:{ours[-1].lineno}:{ours[-1].name}' if ours else ''
+
+
 async def build_one(db, clock, job, adapter=None, voice=None, robot=None, settings=None):
     """Run one claimed job to the end and record what happened. Returns (lesson id or None, outcome)."""
     settings = settings or LessonSettings.from_env()
@@ -78,7 +88,7 @@ async def build_one(db, clock, job, adapter=None, voice=None, robot=None, settin
         done = error.result
         outcome = {'code': error.code, 'detail': error.detail, 'modelCalls': done.model_calls if done else 0, 'robotRuns': done.robot_runs if done else 0}
     except Exception as error:   # a build must never take the server down, and its text is never logged
-        outcome = {'code': 'processing_failed', 'kind': type(error).__name__}
+        outcome = {'code': 'processing_failed', 'kind': type(error).__name__, 'at': where(error)}
     if shipped:
         # A lesson already went out. The polish either replaces it (it passed everything too) or it stays as it is.
         outcome['early'] = True
@@ -104,7 +114,8 @@ async def build_one(db, clock, job, adapter=None, voice=None, robot=None, settin
         stages=','.join(outcome.get('stages') or []) or '-', **({'new_piece': outcome['newPiece']} if outcome.get('newPiece') else {}),
         **({'from': 'right_answer'} if outcome.get('fromRightAnswer') else {'from': 'unanswered'} if outcome.get('fromUnanswered') else {}),
         **({'early': 'yes', 'polished': 'yes' if outcome.get('polished') else 'no'} if outcome.get('early') else {}),
-        **({'detail': '"' + outcome['detail'] + '"'} if outcome.get('detail') else {}))
+        **({'detail': '"' + outcome['detail'] + '"'} if outcome.get('detail') else {}),
+        **({'kind': outcome['kind'], 'at': outcome.get('at') or '-'} if outcome.get('kind') else {}))
     return (lesson_id if status == 'done' else None), outcome
 
 

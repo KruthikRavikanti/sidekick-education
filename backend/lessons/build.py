@@ -87,6 +87,8 @@ def check(script, brief):
     try:
         lesson = checks.normalise(prepare(script, brief))
         errors, _ = checks.validate(lesson)
+        errors += checks.intro_errors(lesson)
+        errors += checks.structure_errors(lesson)
     except Exception as error:   # a script in the wrong shape can trip the checker anywhere
         return None, [f'the script is not in the shape the instructions show ({type(error).__name__}: {str(error)[:160]})']
     return (lesson if not errors else None), [str(item)[:400] for item in errors][:20]
@@ -210,6 +212,19 @@ async def build_lesson(found, adapter, voice, *, robot=run_robot, review=True, l
     async def _speak(lesson, earlier):
         if earlier:
             await asyncio.gather(*earlier, return_exceptions=True)
+        try:
+            return await _record_and_hear(lesson)
+        except VoiceError as error:
+            # A voice with a second one behind it (ElevenLabs, then OpenAI) that stopped partway: the whole lesson is
+            # recorded again by the second, so a lesson is never half one voice and half the other.
+            switch = getattr(voice, 'switch', None)
+            if error.code != 'voice_unavailable' or switch is None or not switch(error.detail):
+                raise
+            voiced.clear()
+            heard.clear()
+            return await _record_and_hear(lesson)
+
+    async def _record_and_hear(lesson):
         audio = await voice_lesson(lesson, voice, cache=voiced)
         if not audio:
             return audio
@@ -218,6 +233,7 @@ async def build_lesson(found, adapter, voice, *, robot=run_robot, review=True, l
         off = await listen_back(lesson, {clip: mp3 for clip, mp3 in audio.items() if sign(clip) not in heard}, voice)
         if off:
             for clip, _, _ in off:   # record those lines again, not from the cache
+                voiced.pop(('passage', clips[clip]['who'], tuple(sentence['t'] for sentence in clips[clip]['s'])), None)
                 for sentence in clips[clip]['s']:
                     voiced.pop((clips[clip]['who'], sentence['t']), None)
             audio.update(await voice_lesson(lesson, voice, only={clip for clip, _, _ in off}, cache=voiced))
