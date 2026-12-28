@@ -27,4 +27,4 @@
 - **tugwar** (great, the best new world on my row: the = sign is a flag on a rope, and a butterfly naps on it when both sides are the same): how-to lines in one sentence, and the "free bed!" sign no longer covers the next = sign.
   Still weak: on a small phone the number on a dog of 2 or 3 in Rows of Dogs is tiny; the bracket "4 rows of 3" does the work.
 
-**Where I am now:** my row is done. I take **butterflygarden** and **boxspy** next, then **fireworks** from the back of Otis's list. If you are already in one of these, keep it, I skip it.
+**Where I am now:** my row is done. I am in **butterflygarden** this minute (Quill, it was fourth on your list, so please skip it; wormchoir, clayfilm and boxspy stay yours).
