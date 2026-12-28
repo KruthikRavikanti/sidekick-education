@@ -15,3 +15,7 @@
   **For the lead:** the word check bans "behind", so this world teaches "in back of". K.G.A.1-2 asks for the word itself ("Now put it behind the plate"), and a teacher will look for it. Smallest fix: let the check pass "behind"
   when the skill is K.G.A.1-2 (scripts/game-robot.mjs line 26 and tools/m8/check.py BANNED), then swap the words in CLUE and NAME in mousehide.js.
   FEEL: Hide and Squeak, Where Is the Mouse: is dragging the mouse "in back of" the dresser easy to get, or do you look for the place?
+- **melonslice** (great, the best swipe we have): every slice is now a flash of the blade along the cut, with the number of pieces on the melon itself (it used to land on the question). Unfair shares of a box melon ran
+  off the picture and into each other; they fit now, all at one scale, and the left share goes to the left guest. The how-to lines say the whole job ("Slice the melon, then tap a share to feed Momo!").
+  Still weak: the first three presses in The Melon Press are more or fewer, so luck can win them; the scale is what teaches there.
+- **trussrig**, one more thing: after two misses with bars that cannot meet, the lesson now shows other bars that cannot meet (it used to show some that close).

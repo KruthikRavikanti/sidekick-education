@@ -80,7 +80,7 @@
         return { kind: 'cut', shape: shape, n: o.n };
       },
       data: function (G) { var r = G.r; return r.kind === 'fix' ? { cuts: r.at.map(function (v) { return ['v', v]; }) } : r.kind === 'feed' ? { cuts: [], fed: -1 } : r.kind === 'whole' ? { p: [r.n, r.n, r.n, r.n].slice(0, r.start) } : r.kind === 'size' ? (r.want === 'both' ? { a: r.than, b: r.than } : { n: r.than }) : r.kind === 'two' ? { a: 1, b: 1 } : r.kind === 'grow' ? { w: r.piece } : { cuts: [] }; },
-      say: function (G) { return { cut: 'Swipe across the melon to slice it!', fix: 'Slide the chalk line to a fair place!', feed: 'Swipe to slice. Then tap one share to feed Momo!', size: 'Set the melon press. More shares or fewer?', whole: 'Drag the slices onto the plate!', two: 'Slide each chalk line. Then chop!', grow: 'Pull the melon longer!' }[G.r.kind]; },
+      say: function (G) { return { cut: 'Swipe across the melon to slice it!', fix: 'Slide the chalk line to a fair place!', feed: 'Slice the melon, then tap a share to feed Momo!', size: 'Press more shares or fewer, then weigh one!', whole: 'Drag the slices onto the plate!', two: 'Slide the chalk line on each melon, then chop!', grow: 'Pull the melon longer!' }[G.r.kind]; },
       ask: function (G) {
         var r = G.r; if (r.kind === 'cut') return 'Slice it into ' + r.n + ' equal shares!'; if (r.kind === 'fix') return 'Is this fair? Make ' + r.n + ' equal shares!';
         if (r.kind === 'feed') return G.teach >= 1 ? 'Slice ' + (r.word === 'half' ? 'halves' : r.word + 's') + '. Feed Momo one ' + r.word + '!' : 'Momo wants ' + (r.word === 'half' ? 'half' : 'a ' + r.word) + ' of the melon!';
@@ -138,7 +138,7 @@
       },
       ready: function (r, d) { return r.kind === 'cut' ? d.cuts.length > 0 : r.kind === 'feed' ? d.fed >= 0 : r.kind === 'whole' ? d.p.length > r.start : !!d.moved; },
       scene: function (X) {
-        var r = X.r, st = X.stage, d = X.d, id = 'ml' + (serial += 1), V = K.view(X, 0, 24, 100, 78, 3, true), pal = function () { return FLAVOR[X.memo.kind % 6]; }, served = false, fresh = 0, ghost = null, sz = size(r.shape), cx = r.kind === 'feed' ? 34 : 50, cy = 51, W0 = null;
+        var r = X.r, st = X.stage, d = X.d, id = 'ml' + (serial += 1), V = K.view(X, 0, 24, 100, 78, 3, true), pal = function () { return FLAVOR[X.memo.kind % 6]; }, served = false, fresh = 0, slash = null, ghost = null, sz = size(r.shape), cx = r.kind === 'feed' ? 34 : 50, cy = 51, W0 = null;
         var juice = function (x, y, n) { fx.boom(st, 'splash', x, y, { n: n || 22, colors: [pal()[2], pal()[3], '#ffffff'] }); fx.boom(st, 'splash', x, y, { n: 7, size: 0.7, colors: [pal()[4]] }); };
         X.play({ html: '<div style="width:100%;height:100%;display:grid;place-items:center" class="k-bob"><svg viewBox="-26 -26 52 52" style="width:100%">' + D.circ(0, 0, 23, '#1f7f3d') + D.path('M-14 -18q-7 18 0 36M-5 -22q-5 22 0 44M5 -22q5 22 0 44M14 -18q7 18 0 36', 'none', 'stroke="#7fd36a" stroke-width="2.6"') + D.oval(-9, -11, 4, 6, '#fff', 'opacity=".35" transform="rotate(35 -9 -11)"') + '</svg></div>', w: 40, h: 40, x: 50, y: 52, label: 'A flying melon', onTap: function (n, sp) { sound('chop'); juice(50, 52, 14 + n * 12); fx.punch(st, 50, 52, 1.04 + n * 0.02); sp.spin(); if (n === 3) { fx.boom(st, 'star', 50, 52, { n: 18 }); fx.shake(st, 1.2); } } });
         /* one melon, seen cut open: painted once a draw, then used by every slice */
@@ -148,7 +148,7 @@
           else { var R = w / 2; s = D.circ(0, 0, R, c[0]) + D.circ(0, 0, R - 1.5, c[1]) + D.circ(0, 0, R - 2.8, 'url(#' + name + 'g)'); for (i = 0; i < 16; i++) seeds += '<ellipse cx="0" cy="' + (-R * (i % 2 ? 0.6 : 0.42)).toFixed(2) + '" rx=".66" ry="1.25" fill="' + c[4] + '" transform="rotate(' + (i * 22.5 + 11) + ')"/>'; }
           return g + '<g id="' + name + '">' + s + seeds + '</g>';
         };
-        var css = '<style>@keyframes mlgo{from{transform:var(--from)}}@keyframes mltilt{from{transform:rotate(0deg)}}</style>', nclip = 0;
+        var css = '<style>@keyframes mlgo{from{transform:var(--from)}}@keyframes mlcut{0%{stroke-dashoffset:100}45%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}</style>', nclip = 0;
         // one slice of the melon `name`: poly in melon units, moved to (x, y) and scaled
         var slice = function (name, poly, x, y, k, o) { o = o || {}; nclip += 1; var c = id + 'c' + nclip, dd = dOf(poly); return '<clipPath id="' + c + '"><path d="' + dd + '"/></clipPath><g style="transform:translate(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px) scale(' + k + ')' + (o.rot ? ' rotate(' + o.rot + 'deg)' : '') + ';' + (o.from ? '--from:translate(' + o.from[0].toFixed(2) + 'px,' + o.from[1].toFixed(2) + 'px) scale(' + (o.from[2] || 1) + ');animation:mlgo ' + (o.ms || 600) + 'ms ' + (o.wait || 0) + 'ms cubic-bezier(.3,.9,.4,1.1) backwards' : '') + '" ' + (o.more || '') + '><g clip-path="url(#' + c + ')"><use href="#' + name + '"/></g><path d="' + dd + '" fill="none" stroke="' + P.dark(pal()[0], 0.25) + '" stroke-width="' + (0.5 / k).toFixed(2) + '" stroke-linejoin="round"/></g>'; };
         var chalk = function (x1, y1, x2, y2, on) { return D.line(x1, y1, x2, y2, '#5a2b12', on ? 1.7 : 1.4, 'opacity=".5"') + D.line(x1, y1, x2, y2, '#fffdf2', on ? 1.1 : 0.9, 'stroke-dasharray="2.2 1.8"' + (on === 2 ? ' class="k-glow"' : '')); };
@@ -161,7 +161,7 @@
         var chopAt = function (c) {
           if (has(d.cuts, c)) { sound('tick'); return; } if (d.cuts.length >= 6) { sound('no'); X.say('So many slices! Take a new melon.'); return; }
           if (d.fed >= 0) d.fed = -1; served = false; d.cuts = d.cuts.concat([c]); d.moved = true; fresh = 1; sound('chop'); juice(cx, cy, 20); fx.punch(st, cx, cy, 1.03);
-          var n = slices(r.shape, d.cuts).length; fx.note(st, cx, cy - sz[1] / 2 - 2, n + ' pieces', '#fff3b0');
+          var n = slices(r.shape, d.cuts).length; slash = fx.calm ? null : c; fx.note(st, cx, cy + 2, n + ' pieces', '#fff3b0');
         };
         var snapDrop = function (x, y) { var nx = (x - cx) / sz[0], ny = (y - cy) / sz[1], e = function (v) { return Math.max(1, Math.min(7, Math.round((v + 0.5) * 8))); }; return Math.abs(nx) > 0.75 || Math.abs(ny) > 0.85 ? null : Math.abs(ny) >= Math.abs(nx) ? ['v', e(nx)] : ['h', e(ny)]; };
         var swipe = function (a, b) {
@@ -217,12 +217,13 @@
         var lanterns = function () { var s = D.path('M0 25.5Q50 33 100 25.5', 'none', 'stroke="#5a2b12" stroke-width=".5"'), i, n = X.total, lit = X.index + (X.won() ? 1 : 0), c = ['#ff5d73', '#ffb02e', '#3bceac', '#4d9de0', '#b388eb', '#ff9f43']; for (i = 0; i < n; i++) { var x = 8 + i * 84 / (n - 1), y = 25.5 + 7.5 * (1 - Math.pow((x - 50) / 50, 2)) * 0.5, on = i < lit; s += '<g ' + (on && i === lit - 1 && X.won() && !fx.calm ? 'class="k-pop"' : '') + '>' + (on ? P.glow(x, y + 2.6, 6.5, c[i % 6], 0.8) : '') + D.rect(x - 1, y - 0.4, 2, 0.9, '#5a2b12') + D.oval(x, y + 2.6, 2.5, 2.3, on ? c[i % 6] : 'rgba(255,255,255,.5)', 'stroke="#5a2b12" stroke-width=".25"') + (on ? D.oval(x - 0.6, y + 2, 0.7, 1.1, '#fff', 'opacity=".6"') : '') + '</g>'; } return s; };
         // guests on springs. share: the part of the whole each one got (0 none)
         var guests = function (list, n) {
-          var s = '', i, tot = list.reduce(function (a, p) { return a + area(p); }, 0), xs = n === 2 ? [30, 70] : [15, 38.4, 61.6, 85];
+          list = list.slice().sort(function (a, b) { return mid(a)[0] - mid(b)[0] || mid(a)[1] - mid(b)[1]; });   // the left share goes to the left guest
+          var s = '', i, tot = list.reduce(function (a, p) { return a + area(p); }, 0), xs = n === 2 ? [30, 70] : [15, 38.4, 61.6, 85], wide = Math.max.apply(null, list.map(function (p) { var v = p.map(function (q) { return q[0]; }); return Math.max.apply(null, v) - Math.min.apply(null, v); })), fitK = Math.min(n === 2 ? 0.62 : 0.6, (n === 2 ? 38 : 22) / wide);
           for (i = 0; i < n; i++) {
             var got = served || X.won() ? (list[i] ? area(list[i]) / tot : 0) : null, dy = got == null ? 0 : Math.max(-6, Math.min(6, (got * n - 1) * 6)), base = 95 + dy, mood = got == null ? 'happy' : got === 0 ? 'sad' : got * n > 1.05 ? 'wow' : got * n < 0.95 ? 'sad' : 'happy', g = GUEST[i], j, z = '';
             for (j = 0; j < 4; j++) z += (j ? 'L' : 'M') + (xs[i] + (j % 2 ? 3 : -3)) + ' ' + (base + 0.6 + (101 - base - 0.6) * j / 3).toFixed(2);
             s += D.path(z, 'none', 'stroke="#f4f7ff" stroke-width="1"') + D.rect(xs[i] - 6.4, base - 0.4, 12.8, 1.8, '#e2553f', 0.9) + P.monster(xs[i], base - 0.2, 0.86, g[0], mood, g[1]);
-            if (list[i] && got != null) { var c = mid(list[i]), k = n === 2 ? 0.62 : 0.6, ys = list[i].map(function (q) { return q[1]; }), py = base - (g[1] === 1 ? 21 : 17.5) - (Math.max.apply(null, ys) - c[1]) * k; s += slice(id, list[i], xs[i] - c[0] * k, py - c[1] * k, k, { from: [cx, cy, 1], wait: i * 90, more: '' }); }
+            if (list[i] && got != null) { var c = mid(list[i]), k = fitK, ys = list[i].map(function (q) { return q[1]; }), py = base - (g[1] === 1 ? 21 : 17.5) - (Math.max.apply(null, ys) - c[1]) * k; s += slice(id, list[i], xs[i] - c[0] * k, py - c[1] * k, k, { from: [cx, cy, 1], wait: i * 90, more: '' }); }
           }
           if (served && list.length > n) for (i = n; i < list.length; i++) { var c2 = mid(list[i]); s += slice(id, list[i], 50 + (i - n) * 8 - c2[0] * 0.5, 96 - c2[1] * 0.5, 0.5, { from: [cx, cy, 1], rot: 20 + i * 40 }); }
           return s;
@@ -260,6 +261,7 @@
               } else if (!shown && list.length === r.n && fair(list) && X.teach >= 2) list.forEach(function (p) { var c = mid(p); out += tag(cx + c[0] * 1.12, cy + c[1] * 1.12 + 1.6, WORD[r.n], 4.4); });
               if (won && r.kind !== 'feed') out += tag(50, 46, r.n + ' ' + MANY[r.n], 7.4, '#b3123f');
               var show = ghost || hint; if (show && !shown) { var L = show, hx = cx + (L[1] / 8 - 0.5) * sz[0], hy = cy + (L[1] / 8 - 0.5) * sz[1]; if (L[0] === 'v') out += chalk(hx, cy - sz[1] / 2 - 3, hx, cy + sz[1] / 2 + 3, ghost ? 1 : 2); else if (L[0] === 'h') out += chalk(cx - sz[0] / 2 - 3, hy, cx + sz[0] / 2 + 3, hy, ghost ? 1 : 2); else out += chalk(cx - sz[0] / 2, cy + L[1] * sz[1] / 2, cx + sz[0] / 2, cy - L[1] * sz[1] / 2, ghost ? 1 : 2); }
+              if (slash) { var Z = slash, zx = cx + (Z[1] / 8 - 0.5) * sz[0], zy = cy + (Z[1] / 8 - 0.5) * sz[1], q4 = Z[0] === 'v' ? [zx, cy - sz[1] / 2 - 9, zx, cy + sz[1] / 2 + 9] : Z[0] === 'h' ? [cx - sz[0] / 2 - 9, zy, cx + sz[0] / 2 + 9, zy] : [cx - sz[0] * 0.6, cy + Z[1] * sz[1] * 0.6, cx + sz[0] * 0.6, cy - Z[1] * sz[1] * 0.6]; [[4.2, pal()[3]], [1.7, '#ffffff']].forEach(function (w) { out += '<path pathLength="100" d="M' + q4[0].toFixed(2) + ' ' + q4[1].toFixed(2) + 'L' + q4[2].toFixed(2) + ' ' + q4[3].toFixed(2) + '" stroke="' + w[1] + '" stroke-width="' + w[0] + '" stroke-linecap="round" stroke-dasharray="100" style="animation:mlcut .42s ease-out forwards"/>'; }); slash = null; }
               if (r.kind === 'fix') d.cuts.forEach(function (c, k) { var sp = knobs['line' + k]; if (shown) sp.hide(); else { if (X.started()) sp.show(); if (!sp.el.classList.contains('sk-held')) sp.moveTo(cx + (c[1] / 8 - 0.5) * sz[0], cy + sz[1] / 2 + 6, { jump: true }); } });
             }
             if (r.kind === 'size') {
@@ -286,7 +288,7 @@
               if (won) out += '<g class="k-pop" style="animation-delay:1.1s">' + P.face(50, 45, 2.6, 'happy') + '</g>';
               else if (d.p.length) out += P.plank(50, 80, tight && X.teach >= 1 ? 44 : 28, 6.6, d.p.every(function (v) { return v === r.n; }) ? d.p.length + ' ' + (d.p.length > 1 ? MANY[r.n] : WORD[r.n]) + (tight && X.teach >= 1 ? ' = 1 whole' : '') : 'Mixed slices!', 4.2);
               if (served && full < 0.999) for (i = 0; i < 5; i++) out += '<path class="k-bob" d="M' + (44 + i * 3) + ' ' + (68 + (i % 2) * 2) + 'q-1 2.4 0 3.2t1.6 0 0 -3.2z" fill="' + pal()[2] + '"/>';
-              tray.forEach(function (sp) { if (sp.gone) return; var p = shareOf(r.shape, sp.value, 0), c = mid(p), m = r.shape === 'box' ? 0.42 : 0.5; sp.set({ html: '<svg viewBox="-7 -8 14 16" style="width:100%;height:100%;overflow:visible"><defs>' + melon(r.shape, sz[0], sz[1], id + 't' + sp.id) + '</defs>' + slice(id + 't' + sp.id, p, -c[0] * m, -c[1] * m - 1, m, {}) + (r.shape === 'round' || sp.value > 2 ? '' : '') + '</svg>', w: 13, h: 15 }); });
+              tray.forEach(function (sp) { if (sp.gone) return; var p = shareOf(r.shape, sp.value, 0), c = mid(p), m = r.shape === 'box' ? 0.42 : r.n === 2 ? 0.4 : 0.5; sp.set({ html: '<svg viewBox="-7 -8 14 16" style="width:100%;height:100%;overflow:visible"><defs>' + melon(r.shape, sz[0], sz[1], id + 't' + sp.id) + '</defs>' + slice(id + 't' + sp.id, p, -c[0] * m, -c[1] * m - 1, m, {}) + (r.shape === 'round' || sp.value > 2 ? '' : '') + '</svg>', w: 13, h: 15 }); });
             }
             if (r.kind === 'two') {
               [[r.big, d.a, 40, id + 'a', r.off[0], 'kA'], [r.small, d.b, 70, id + 'b', r.off[1], 'kB']].forEach(function (q, row) {
