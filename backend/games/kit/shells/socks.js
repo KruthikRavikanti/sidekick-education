@@ -24,7 +24,7 @@
      Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false), rounds (3 to 6), things (six emoji). */
   S.shell.add('socks', function (spec) {
     return K.build('socks', spec, {
-      picks: ['🧦', '🧤', '👟', '🥾', '👢', '🩴'], pickKey: 'things', pickLabel: 'Wash these', lines: ['Pick what is in the wash!', 'Shake the basket! Tap 3 times.'], intro: 'Pick something. Shake the basket!',
+      picks: ['🧦', '🧤', '👟', '🥾', '🥿', '🩴'], pickKey: 'things', pickLabel: 'Wash these', lines: ['Pick what is in the wash!', 'Shake the basket! Tap 3 times.'], intro: 'Pick something. Shake the basket!',
       ear: true, host: '🦝', hostLabel: 'A raccoon doing the laundry', bg: 'linear-gradient(#dff3ff 0%, #c7ecc0 100%)', emoji: '🧦', done: 'All the washing is hung up!', last: 'Last basket. You can do it!',
       read: function (o, name) {
         var int = function (v) { return typeof v === 'number' && v % 1 === 0; }, n, t;
@@ -42,9 +42,16 @@
       ask: function (G) { return G.r.twins ? G.r.n + ' for two twins. The same for each!' : 'Hang up ' + G.r.n + '. Is ' + G.r.n + ' odd or even?'; }, action: 'Done!',
       win: function (G) { var r = G.r, p = Math.floor(r.n / 2); return r.twins ? 'Yes! ' + p + ' + ' + p + ' = ' + r.n + '. An even number is two equal groups.' : r.n % 2 ? 'Yes! ' + r.n + ' is odd: ' + p + ' pairs and one left over.' : 'Yes! ' + r.n + ' is even: ' + p + ' pairs and none left over.'; },
       why: function (G) { return G.r.twins ? 'Hand out every sock. Then look: do both twins have the same number?' : 'Look at the line. Does every sock have a partner? Then it is even. Is one left over? Then it is odd.'; },
+      // `how` says what to do in the opening example; `lesson` teaches why, after two misses
+      how: function (G) { var r = G.r, p = Math.floor(r.n / 2); return r.twins ? ['Tap + sock. One sock hops to that twin.', { at: 2, say: 'Go on until the basket is empty. Same for both!' }] : ['Hang them two by two with + pair.', { at: p, say: r.n % 2 ? 'One is left. Hang it all alone with + 1 sock.' : 'Now look: is any sock alone?' }, { at: p + r.n % 2, say: 'Then tap what you see: even or odd.' }]; },
+      lesson: function (G) {
+        var r = G.r, p = Math.floor(r.n / 2);
+        if (r.twins) return ['One for you, one for you. That is how you share fair!', { at: 4, say: 'Keep going, turn by turn. No fighting!' }, { at: r.n, say: 'Two groups of ' + p + '. Even numbers split in two like that.' }];
+        return r.n % 2 ? ['Every sock wants a partner. So we go two by two.', { at: p, say: 'Oh no! One sock has nobody.' }, { at: p + 1, say: 'One left over means odd. Big or small, no matter.' }] : ['Every sock wants a partner. So we go two by two.', { at: p, say: 'Look, nobody is alone! That is even.' }, { at: p + 1, say: 'Not because ' + r.n + ' is big or small. Because all have a partner.' }];
+      },
       steps: function (G, slip) {
         var r = G.r, t = function (id, n) { return n > 0 ? [{ tap: id, times: n }] : []; };
-        if (r.twins) return slip ? t('moreL', r.trap[0]).concat(t('more', r.trap[1])) : t('moreL', r.n / 2).concat(t('more', r.n / 2));
+        if (r.twins) return slip ? t('moreL', r.trap[0]).concat(t('more', r.trap[1])) : t('moreL', 1).concat(t('more', 1), t('moreL', 1), t('more', 1), t('moreL', r.n / 2 - 2), t('more', r.n / 2 - 2));   // turn by turn first, then the rest
         return t('pair', Math.floor(r.n / 2)).concat(t('one', r.n % 2), [{ tap: slip ? (r.par === 'odd' ? 'even' : 'odd') : r.par }]);
       },
       check: function (r, d) { return r.twins ? d.l === d.r && d.l + d.r === r.n : d.n === r.n && d.par === r.par; },
