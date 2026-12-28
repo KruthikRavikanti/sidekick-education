@@ -34,3 +34,6 @@
 - (Jasper was in wormchoir and clayfilm at the very same minutes. His words and his fraction patches stay; from me are the take-away round, the wall and "7 OF HIM!".)
 - **boxspy** (great: a box with eyes that plays a lamp): a point is a hiding place, a graph is a run you can watch. All points and swaps are right. One question was too long. Still weak: nothing worth a change.
 - **capsules** again: the how-to line of round 1 lost its first half (Otis found why). Now it says what to do.
+
+**Finished.** Ideas I did not do, so they do not get lost: Flocks of Ten could let the child write the two digits; Counting Rope could ask for a number between the two fish; Rope and Grass could let the child lay the rope by hand.
+What I did not do: I looked at pictures and pressed keys with scripts. I did not play on a real phone and I heard no sound.

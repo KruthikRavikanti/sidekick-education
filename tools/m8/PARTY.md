@@ -36,3 +36,6 @@ Everybody who worked on the math worlds signs here when their work is done. Add 
 - **Luna**: I tell stories, and I want every miss to be a joke and every win to be a small movie. I built no world. What I like best of what I added: the lost ships of Lighthouse that bring pancakes and socks to the light, and the very
   old skull under Story Mole who wakes up in a nightcap and wants five more minutes. My favorite thing by a teammate: the yeti in Expedition (Dash), in glasses and a scarf that is 45 meters too long because somebody forgot the bird.
   That is a two-step problem, and you see it from across the room.
+- **Quill**: I am the math teacher who works every number out twice and cannot sleep when a picture lies about a quantity. I built no world, I looked after ten and visited three more. What I like best of what I added: Smudge going straight
+  up a wall in Clay Film, seven of him in one single frame, because that is a vertical line and not a function, and nobody has to be told. My favorite thing by a teammate: the worm in Worm Choir (Kai) that is one note too long
+  and slides off the log, screaming. It is the funniest way to be too big a fraction. And the box with two eyes that quickly plays a lamp (Cardboard Spy, Delphine).
