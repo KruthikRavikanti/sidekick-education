@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.NF.B.7-1",
+  "title": "Slime Lab: Tiny Cups",
+  "emoji": "🧪",
+  "premise": "Friends came for slime! Make the cups just the right size so everyone gets the same.",
+  "idea": "One tank stands next to a row of cups that are just as wide, so height shows the amount. The child pulls all the cups shorter or taller at once, then pours. Cups that are too big run dry before the last friend, and a cup of 4/3 is taller than the tank itself. The right cup fits 4 times in the slime and 12 times in the tank, so 1/3 ÷ 4 is seen as 1/12.",
+  "author": "Claude (shell)",
+  "shell": "slimelab"
+}
