@@ -7,10 +7,11 @@ import { api, errorMessage } from "@/lib/account-api";
 import type { PickerProfile } from "@/lib/account-types";
 import { AccountShell, Avatar, FormError, LogoutButton } from "./account-ui";
 import { RequireMode, useAccountSession } from "./account-session";
-import { TourSpot, advanceTour, tourOnPicker } from "./tour";
+import { startTour, useTourOn } from "./tour";
 
 function PickerContent() {
   const { session, chooseKid } = useAccountSession();
+  const touring = useTourOn();
   const [profiles, setProfiles] = useState<PickerProfile[]>([]);
   const [loaded, setLoaded] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -28,7 +29,7 @@ function PickerContent() {
           setProfiles(data.profiles);
           setLoaded(true);
           // Only a new family (no child yet) gets the quick tour.
-          tourOnPicker(data.profiles.length);
+          if (!data.profiles.length) startTour();
         }
       })
       .catch((error) => {
@@ -43,7 +44,6 @@ function PickerContent() {
     setBusy(true);
     setError(null);
     try {
-      advanceTour("pick-child", "upload");
       await chooseKid(id);
     } catch (caught) {
       setError(errorMessage(caught));
@@ -63,7 +63,8 @@ function PickerContent() {
           <button
             key={profile.id}
             className="profile-tile"
-            data-tour={index === 0 ? "kid-tile" : undefined}
+            data-tour={index === 0 ? "kid" : undefined}
+            data-tour-name={profile.firstName}
             disabled={busy}
             onClick={() => void pick(profile.id)}
           >
@@ -74,12 +75,9 @@ function PickerContent() {
         ))}
         <button
           className="profile-tile parent-tile"
-          data-tour="parent"
+          data-tour={loaded && !profiles.length ? "parent" : undefined}
           disabled={busy}
-          onClick={() => {
-            advanceTour("parent", "add-child");
-            router.push("/parent/unlock");
-          }}
+          onClick={() => router.push("/parent/unlock")}
         >
           <span className="parent-avatar">
             <ShieldCheck size={39} aria-hidden="true" />
@@ -91,7 +89,7 @@ function PickerContent() {
           </small>
         </button>
       </div>
-      {loaded && profiles.length === 0 && (
+      {loaded && profiles.length === 0 && !touring && (
         <div className="empty-family">
           <Plus size={19} aria-hidden="true" />
           <p>
@@ -100,12 +98,6 @@ function PickerContent() {
           </p>
         </div>
       )}
-      <TourSpot step="parent" at={1} target='[data-tour="parent"]' title="Welcome to Sidekick!">
-        Let’s set up your child. Start here: tap Parent. The first time, you’ll make a 4-digit PIN so this area stays just for grown-ups.
-      </TourSpot>
-      <TourSpot step="pick-child" at={3} target='[data-tour="kid-tile"]' title="Open their space">
-        Tap your child’s picture. This is the screen they’ll use to upload work, play games and watch lessons.
-      </TourSpot>
       <div className="picker-logout">
         <LogoutButton />
       </div>

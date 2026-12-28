@@ -46,7 +46,7 @@ test("parent signs up, sets a PIN, adds two children, and explores real learning
     page.getByRole("heading", { name: "Who’s learning today?" }),
   ).toBeVisible({ timeout: 45_000 });
   await expect(
-    page.getByText("add your first child", { exact: false }),
+    page.getByText("Tap Parent to add your child.", { exact: true }),
   ).toBeVisible();
   await page.getByRole("button", { name: /Parent.*PIN protected/ }).click();
   await page.getByLabel("Account password", { exact: true }).fill("incorrect");
