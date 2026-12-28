@@ -216,6 +216,7 @@
         } else {
           var a0 = r.pts[0], b0 = r.pts[1], ends = [endAt(0), endAt(1)], far = zoom < 0.98, ext = function (a, b, c, k2) { var A = pt(a), B = pt(b), L = Math.sqrt(Math.pow(B[0] - A[0], 2) + Math.pow(B[1] - A[1], 2)), ux = (B[0] - A[0]) / L, uy = (B[1] - A[1]) / L; return D.line(A[0] - ux * k2, A[1] - uy * k2, B[0] + ux * k2, B[1] + uy * k2, c, 3.6, 'opacity=".35"') + D.line(A[0] - ux * k2, A[1] - uy * k2, B[0] + ux * k2, B[1] + uy * k2, P.light(c, 0.5), 1.3); };
           if (act) s += ext(lane0[0], lane0[1], cr, act.beam * 190) + ext(ends[0], ends[1], TEAL, act.beam * 190);
+          if (act && !act.hit && d.v[0] !== r.space) s += lane(go(m, lane1[0]), go(m, lane1[1]), cr, 2, 0.95) + pole(lane0[0], go(m, lane1[0]), r.space, SAND) + pole(lane0[1], go(m, lane1[1]), r.space, SAND);
           s += mark(m, a0) + lane(a0, b0, cr, 0, act ? 0.3 : 0) + lane(lane1[0], lane1[1], cr, 2, act ? 0.3 : 0) + pole(a0, lane1[0], r.space, SAND, act ? 0.3 : 0) + pole(b0, lane1[1], r.space, SAND, act ? 0.3 : 0);
           s += lane(lane0[0], lane0[1], cr, 0);
           if (!act) [0, 1].forEach(function (j) { var e = pt(lane0[j]), f2 = pt([lane0[j][0] + nrm[0] * 5.4, lane0[j][1] + nrm[1] * 5.4]); s += D.line(e[0], e[1], f2[0], f2[1], TEAL, 0.4, 'stroke-dasharray="1.2 1.4" opacity=".6"'); });
@@ -237,7 +238,7 @@
         act = { k: kind === 'lanes' ? 1 : 0, beam: 0 };
         if (kind === 'lanes') {
           var L = len(r.pts[0], r.pts[1]), e = d.v, slope = (e[1] - e[0]) / L, z = slope ? -e[0] / slope : null; if (z != null) { var w = [(lane0[1][0] - lane0[0][0]) / L, (lane0[1][1] - lane0[0][1]) / L]; act.hit = [lane0[0][0] + w[0] * z, lane0[0][1] + w[1] * z]; }
-          var back = won || slope === 0 ? 0.4 : Math.max(0.2, Math.min(0.5, 30 / Math.max(40, len(act.hit, [0, 0]) * F.u + 14)));
+          var back = won ? 0.4 : slope === 0 ? 0.8 : Math.max(0.2, Math.min(0.5, 30 / Math.max(40, len(act.hit, [0, 0]) * F.u + 14)));
           run(X, 1500, function (k) { if (!act) return; act.beam = k; zoom = 1 - (1 - back) * Math.min(1, k * 1.4); V.set(body.draw()); }, function () { if (act && act.hit) { sound('chop'); fx.shake(st, 1.4); } }); return;
         }
         run(X, 1100, function (k) { if (!act) return; act.k = k; V.set(body.draw()); }, function () { if (act && !won) { sound('chop'); fx.shake(st, 1.1); } });
@@ -245,7 +246,7 @@
       body.missLine = function () {
         if (kind === 'pole') { var j = d.v[0] !== r.ans[0] ? 0 : 1; return d.v[j] < r.ans[j] ? 'Too short! The catcher grabbed thin air.' : 'Too long! The catcher is out by the snacks.'; }
         if (kind === 'fan') return d.v[0] < r.ans[0] ? 'The crew landed with more folds than that.' : 'The crew landed with fewer folds than that.';
-        return d.v[0] !== d.v[1] ? 'Zap! Follow the beams. They cross.' : 'They never cross, but the crew is not ' + d.v[0] + ' apart.';
+        return d.v[0] !== d.v[1] ? 'Zap! Follow the beams. They cross.' : 'They never cross. But the crew lands ' + r.space + ' apart, not ' + d.v[0] + '.';
       };
     }
 

@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.F.B.4-1",
+  "title": "Splash Zone: Where It Starts",
+  "emoji": "🩱",
+  "premise": "Now the slingshot stands somewhere along the tape. Two notes from the crew are all you get.",
+  "idea": "The slingshot stands partway along the tape, so a shot with no pull just drops at its feet: that is the start. From two shots in the crew notes the child finds how many meters one notch adds, works back to the start, and calls a shot that has not been fired yet.",
+  "author": "Claude (shell)",
+  "shell": "splashzone"
+}

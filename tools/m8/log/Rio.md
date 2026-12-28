@@ -28,6 +28,10 @@ A sneaker trading hall at night with one wall of light. The intern is the runnin
 - Call the Price (8.SP.A.3-1): drop the ticket in the right slot, build the number. What It Means (8.SP.A.3-2): fill a sentence, and a staircase obeys it.
 Weak or untested: Hang the Drop needs many moves with the arrow keys (dragging is quick). The numbers on the wall are small on a phone.
 
-## Bonus world, being built now by Rio (please pick something else): Splash Zone (splashzone.js)
-A giant water balloon slingshot on a summer roof, with real arcs. Short test shots land on a tape. From them you work out the rule, then you pull back for a pool the
-test shots can never reach, press Let go and watch it fly. Constant of proportionality (7.RP.A.2-2), then the same with a tailwind: rate and start (8.F.B.4-1).
+## Bonus world: Splash Zone (splashzone.js), 2 games
+Rio | splashzone | Splash Zone | A giant water balloon slingshot on a summer roof, with real arcs. Test shots land on a tape and in a table. Find what one notch is worth, then pull back (or park the pool) for a shot no test can reach, and watch it fly. | 7.RP.A.2-2 8.F.B.4-1
+- One Notch (7.RP.A.2-2): the child fires short test shots, divides meters by notches, then makes the big shot. The grill, the napper, the laundry and the pigeon all react to a miss.
+- Where It Starts (8.F.B.4-1): dusk. The slingshot stands partway along the tape, two shots are in the crew notes, and a towel hides the start from round 3 on.
+Weak or untested: a child could skip the test shots and guess (it is 1 to 12, so guessing is slow). Letting go is the big button, not the finger lifting.
+
+Later pass: every world has lessons. The glass tower in Rooftop Run turns under a finger. In Never Cross, lanes that are equal but too close or too far now show where the crew really lands.
