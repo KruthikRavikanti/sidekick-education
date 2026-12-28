@@ -1,0 +1,718 @@
+{
+ "about": "Every shared piece a game may use, by its real name in the code, with tags to find it by. `args` shows how to call it. Pieces draw in stage units: the stage is 100 wide.",
+ "hands": {
+  "K.touch": {
+   "does": "Hands on the picture: a drag, a swipe or a tap on a part of the stage moves a value or presses a key.",
+   "args": "(stage, { x, y, w, h, value, want, inc, dec, at, on })",
+   "tags": [
+    "slide",
+    "swipe",
+    "drag",
+    "number-line",
+    "dial",
+    "steer"
+   ]
+  },
+  "K.flock": {
+   "does": "Many things that must each be touched themselves, such as fireflies, fish or leaves.",
+   "args": "(X, id, [x, y, w, h], n, o)",
+   "tags": [
+    "tap-each",
+    "counting",
+    "catch",
+    "counters"
+   ]
+  },
+  "K.loupe": {
+   "does": "A magnifying glass to pick up and hold over things. What is under it shows big, live.",
+   "args": "(X, { x, y, r, big, zoom, bg, spots, look })",
+   "tags": [
+    "find",
+    "inspect",
+    "zoom",
+    "coins",
+    "detail",
+    "ruler"
+   ]
+  },
+  "K.dial": {
+   "does": "Three keys that build a number: undo, one big step, one small step.",
+   "args": "(X, { big, small, cap, y, after })",
+   "tags": [
+    "add-one",
+    "write",
+    "number",
+    "tens-ones"
+   ]
+  },
+  "K.tape": {
+   "does": "A number sign that a finger can slide up and down.",
+   "args": "(X, y, o)",
+   "tags": [
+    "slide",
+    "write",
+    "number"
+   ]
+  },
+  "K.hot": {
+   "does": "A see-through button over a part of the picture, so the real thing is what gets tapped.",
+   "args": "(X, id, x, y, w, h, label, fn)",
+   "tags": [
+    "tap-each",
+    "button"
+   ]
+  },
+  "K.watch": {
+   "does": "A few picture pages before round 1, one short line each. Good for a rule with a name, such as PEMDAS.",
+   "args": "(X, lines, y)",
+   "tags": [
+    "explain",
+    "rule-card",
+    "opening",
+    "lesson"
+   ]
+  },
+  "K.view": {
+   "does": "One big drawing in stage units, redrawn after every move.",
+   "args": "(X, x, y, w, h, z, always)",
+   "tags": [
+    "picture",
+    "scene"
+   ]
+  },
+  "K.readout": {
+   "does": "A number sign on the stage that shows what the child made.",
+   "args": "(X, x, y, w, h, z)",
+   "tags": [
+    "number",
+    "sign",
+    "equation"
+   ]
+  },
+  "X.key": {
+   "does": "A key under the picture.",
+   "args": "(id, text, x, w, hot, label, fn, size, y, h)",
+   "tags": [
+    "add-one",
+    "button"
+   ]
+  },
+  "X.go": {
+   "does": "Puts the main button (Check, Next) in the picture, where the finger already is.",
+   "args": "([x, y, w, h], text)",
+   "tags": [
+    "button",
+    "flow"
+   ]
+  },
+  "X.say": {
+   "does": "One short line from the helper at the top.",
+   "args": "(text)",
+   "tags": [
+    "text",
+    "hint"
+   ]
+  },
+  "stage.sprite": {
+   "does": "A thing on the stage: a picture, a word or your own svg. drag: true makes it a thing to carry, tap makes it answer.",
+   "args": "({ id, emoji | html | text, x, y, w, h, drag, tap })",
+   "tags": [
+    "drag",
+    "thing",
+    "card",
+    "sign"
+   ]
+  },
+  "stage.zone": {
+   "does": "A place things can be dropped on.",
+   "args": "({ id, x, y, w, h, accepts, onDrop })",
+   "tags": [
+    "drop",
+    "sort",
+    "place",
+    "slot"
+   ]
+  }
+ },
+ "draw": {
+  "D.line": {
+   "does": "A line.",
+   "args": "(x1, y1, x2, y2, color, width)",
+   "tags": [
+    "shape"
+   ]
+  },
+  "D.rect": {
+   "does": "A box with round corners.",
+   "args": "(x, y, w, h, color, round)",
+   "tags": [
+    "shape",
+    "bar-model",
+    "area-model"
+   ]
+  },
+  "D.circ": {
+   "does": "A circle.",
+   "args": "(x, y, r, color)",
+   "tags": [
+    "shape",
+    "circle",
+    "counters"
+   ]
+  },
+  "D.oval": {
+   "does": "An oval or a soft shadow.",
+   "args": "(x, y, rx, ry, color)",
+   "tags": [
+    "shape",
+    "shadow"
+   ]
+  },
+  "D.poly": {
+   "does": "Any straight-sided shape.",
+   "args": "([[x, y], ...], color)",
+   "tags": [
+    "shape",
+    "flat-shape",
+    "polygon"
+   ]
+  },
+  "D.path": {
+   "does": "Any svg path.",
+   "args": "(d, fill, more)",
+   "tags": [
+    "shape",
+    "curve"
+   ]
+  },
+  "D.text": {
+   "does": "Words or numbers with a halo, readable on any picture.",
+   "args": "(x, y, text, size, color, anchor)",
+   "tags": [
+    "text",
+    "number"
+   ]
+  },
+  "D.pic": {
+   "does": "One of 1,101 drawn pictures, by its emoji. See `pictures`.",
+   "args": "(emoji, x, y, size)",
+   "tags": [
+    "picture",
+    "character",
+    "food",
+    "animal"
+   ]
+  },
+  "D.arrow": {
+   "does": "An arrow.",
+   "args": "(x1, y1, x2, y2, color, width)",
+   "tags": [
+    "arrow",
+    "vector",
+    "open-jumps"
+   ]
+  },
+  "D.frac": {
+   "does": "A stacked fraction.",
+   "args": "(x, y, top, bottom, size, color)",
+   "tags": [
+    "fractions",
+    "number"
+   ]
+  },
+  "D.numline": {
+   "does": "A number line with ticks and labels.",
+   "args": "(x, y, w, from, to, o)",
+   "tags": [
+    "number-line",
+    "ruler",
+    "fractions",
+    "decimals",
+    "negatives"
+   ]
+  },
+  "K.clock": {
+   "does": "A clock face with both hands.",
+   "args": "(minutes, r, rim)",
+   "tags": [
+    "clock",
+    "time"
+   ]
+  },
+  "K.txt": {
+   "does": "Plain words in a drawing.",
+   "args": "(x, y, text, size, color, anchor)",
+   "tags": [
+    "text"
+   ]
+  }
+ },
+ "paint": {
+  "P.tree": {
+   "does": "A round tree.",
+   "args": "(x, y, size, color)",
+   "tags": [
+    "tree",
+    "forest",
+    "nature"
+   ]
+  },
+  "P.pine": {
+   "does": "A pine tree.",
+   "args": "(x, y, size, color)",
+   "tags": [
+    "tree",
+    "forest",
+    "mountain",
+    "snow"
+   ]
+  },
+  "P.bush": {
+   "does": "A bush.",
+   "args": "(x, y, size, color)",
+   "tags": [
+    "bush",
+    "nature",
+    "garden"
+   ]
+  },
+  "P.flower": {
+   "does": "A flower.",
+   "args": "(x, y, size, color)",
+   "tags": [
+    "flower",
+    "garden",
+    "spring"
+   ]
+  },
+  "P.grass": {
+   "does": "A strip of grass blades.",
+   "args": "(x, y, w, color, n)",
+   "tags": [
+    "grass",
+    "meadow",
+    "farm-garden"
+   ]
+  },
+  "P.mountain": {
+   "does": "A mountain, with snow if you like.",
+   "args": "(x, y, w, h, color, snow)",
+   "tags": [
+    "mountain",
+    "snow"
+   ]
+  },
+  "P.cloud": {
+   "does": "A cloud.",
+   "args": "(x, y, size, color)",
+   "tags": [
+    "cloud",
+    "sky",
+    "weather"
+   ]
+  },
+  "P.sun": {
+   "does": "A sun with a glow.",
+   "args": "(x, y, r, color)",
+   "tags": [
+    "sun",
+    "sky",
+    "day"
+   ]
+  },
+  "P.moon": {
+   "does": "A moon.",
+   "args": "(x, y, r)",
+   "tags": [
+    "moon",
+    "night",
+    "space"
+   ]
+  },
+  "P.water": {
+   "does": "Water with a moving surface.",
+   "args": "(x, y, w, h, color)",
+   "tags": [
+    "water",
+    "sea",
+    "river-pond",
+    "capacity"
+   ]
+  },
+  "P.house": {
+   "does": "A house with lit windows.",
+   "args": "(x, y, size, wall, roof, lit)",
+   "tags": [
+    "house",
+    "home",
+    "city"
+   ]
+  },
+  "P.tower": {
+   "does": "A tall building with windows.",
+   "args": "(x, y, w, h, color, lit, seed)",
+   "tags": [
+    "building",
+    "city",
+    "bar-graph"
+   ]
+  },
+  "P.lamp": {
+   "does": "A street lamp, on or off.",
+   "args": "(x, y, size, on)",
+   "tags": [
+    "lamp",
+    "light",
+    "night",
+    "city"
+   ]
+  },
+  "P.tent": {
+   "does": "A tent.",
+   "args": "(x, y, size, color)",
+   "tags": [
+    "tent",
+    "camp",
+    "fair-circus"
+   ]
+  },
+  "P.flag": {
+   "does": "A flag on a pole.",
+   "args": "(x, y, size, color)",
+   "tags": [
+    "flag",
+    "goal",
+    "marker",
+    "race-track"
+   ]
+  },
+  "P.jar": {
+   "does": "A glass jar filled to any height.",
+   "args": "(x, y, w, h, full, color, lid)",
+   "tags": [
+    "jar",
+    "glass",
+    "capacity",
+    "pour",
+    "fractions"
+   ]
+  },
+  "P.crate": {
+   "does": "A wooden crate.",
+   "args": "(x, y, w, h, color)",
+   "tags": [
+    "box",
+    "crate",
+    "equal-groups",
+    "shop-market"
+   ]
+  },
+  "P.barrel": {
+   "does": "A barrel.",
+   "args": "(x, y, size, color)",
+   "tags": [
+    "barrel",
+    "capacity"
+   ]
+  },
+  "P.chest": {
+   "does": "A treasure chest, open or shut.",
+   "args": "(x, y, size, open)",
+   "tags": [
+    "treasure",
+    "reward",
+    "sea"
+   ]
+  },
+  "P.coin": {
+   "does": "A coin with any words on it.",
+   "args": "(x, y, r, text, color)",
+   "tags": [
+    "coin",
+    "money",
+    "reward"
+   ]
+  },
+  "P.gem": {
+   "does": "A gem.",
+   "args": "(x, y, r, color)",
+   "tags": [
+    "gem",
+    "treasure",
+    "reward"
+   ]
+  },
+  "P.block": {
+   "does": "A block of any size.",
+   "args": "(x, y, w, h, color, round)",
+   "tags": [
+    "block",
+    "stack",
+    "bar-model",
+    "building-site"
+   ]
+  },
+  "P.cube": {
+   "does": "A cube seen from a corner.",
+   "args": "(x, y, size, color)",
+   "tags": [
+    "cube",
+    "unit-cubes",
+    "volume-surface-area",
+    "place-value"
+   ]
+  },
+  "P.balloon": {
+   "does": "A balloon with any words on it.",
+   "args": "(x, y, size, color, text)",
+   "tags": [
+    "balloon",
+    "party",
+    "sky"
+   ]
+  },
+  "P.gear": {
+   "does": "A gear wheel.",
+   "args": "(x, y, r, color)",
+   "tags": [
+    "gear",
+    "machine",
+    "factory-workshop",
+    "turn"
+   ]
+  },
+  "P.belt": {
+   "does": "A moving belt.",
+   "args": "(x, y, w, offset, color)",
+   "tags": [
+    "belt",
+    "machine",
+    "factory-workshop",
+    "sort"
+   ]
+  },
+  "P.rocket": {
+   "does": "A rocket, with fire if you like.",
+   "args": "(x, y, size, color, fire)",
+   "tags": [
+    "rocket",
+    "space",
+    "launch"
+   ]
+  },
+  "P.car": {
+   "does": "A car.",
+   "args": "(x, y, size, color)",
+   "tags": [
+    "car",
+    "roads-vehicles",
+    "race-track"
+   ]
+  },
+  "P.boat": {
+   "does": "A boat.",
+   "args": "(x, y, size, color)",
+   "tags": [
+    "boat",
+    "sea",
+    "river-pond"
+   ]
+  },
+  "P.robot": {
+   "does": "A robot with a mood.",
+   "args": "(x, y, size, color, mood)",
+   "tags": [
+    "robot",
+    "character",
+    "arcade-tech"
+   ]
+  },
+  "P.monster": {
+   "does": "A friendly monster with a mood.",
+   "args": "(x, y, size, color, mood, kind)",
+   "tags": [
+    "monster",
+    "character",
+    "silly"
+   ]
+  },
+  "P.fish": {
+   "does": "A fish.",
+   "args": "(x, y, size, color, left)",
+   "tags": [
+    "fish",
+    "sea",
+    "animals"
+   ]
+  },
+  "P.crowd": {
+   "does": "A crowd that can cheer.",
+   "args": "(x, y, w, n, up)",
+   "tags": [
+    "crowd",
+    "sports-field",
+    "music-stage"
+   ]
+  },
+  "P.beam": {
+   "does": "A beam of light.",
+   "args": "(x, y, toX, toY, w, color)",
+   "tags": [
+    "light",
+    "music-stage",
+    "laser"
+   ]
+  },
+  "P.glow": {
+   "does": "A soft glow.",
+   "args": "(x, y, r, color, strength)",
+   "tags": [
+    "light",
+    "glow",
+    "magic"
+   ]
+  },
+  "P.screen": {
+   "does": "A glass screen.",
+   "args": "(x, y, w, h, color)",
+   "tags": [
+    "screen",
+    "arcade-tech",
+    "film-studio"
+   ]
+  },
+  "P.plank": {
+   "does": "A wooden sign with words.",
+   "args": "(x, y, w, h, text, size)",
+   "tags": [
+    "sign",
+    "label",
+    "text"
+   ]
+  },
+  "P.ribbon": {
+   "does": "A ribbon with words.",
+   "args": "(x, y, w, text, color, size)",
+   "tags": [
+    "sign",
+    "label",
+    "win"
+   ]
+  },
+  "P.bunting": {
+   "does": "A row of party flags.",
+   "args": "(x, y, w, n, colors)",
+   "tags": [
+    "party",
+    "fair-circus"
+   ]
+  },
+  "P.face": {
+   "does": "A face for any thing, with a mood.",
+   "args": "(x, y, size, mood, color)",
+   "tags": [
+    "face",
+    "character",
+    "mood"
+   ]
+  },
+  "P.grad": {
+   "does": "A soft color blend for your own shapes.",
+   "args": "(colors, kind)",
+   "tags": [
+    "color"
+   ]
+  },
+  "P.at": {
+   "does": "Puts any drawing at a place and size.",
+   "args": "(x, y, size, body)",
+   "tags": [
+    "layout"
+   ]
+  }
+ },
+ "effects": {
+  "fx.boom": {
+   "does": "One burst. Kinds: spark, confetti, splash, smoke, star, firework, ring, bubble, petal, dust, ember, coin.",
+   "args": "(stage, kind, x, y, { n, size, colors })",
+   "tags": [
+    "burst",
+    "win",
+    "miss",
+    "confetti",
+    "splash",
+    "smoke",
+    "firework"
+   ]
+  },
+  "fx.weather": {
+   "does": "Something always in the air. Kinds: snow, rain, petals, leaves, dust, embers, bubbles, fireflies, stars, confetti.",
+   "args": "(stage, kind, o)",
+   "tags": [
+    "weather",
+    "snow",
+    "rain",
+    "mood"
+   ]
+  },
+  "fx.fly": {
+   "does": "A thing flies from one place to another in an arc.",
+   "args": "(stage, emoji, [x, y], [x, y], { ms, high, spin, then })",
+   "tags": [
+    "fly",
+    "throw",
+    "launch",
+    "aim"
+   ]
+  },
+  "fx.note": {
+   "does": "A word or number pops up and floats away.",
+   "args": "(stage, x, y, text, color)",
+   "tags": [
+    "number",
+    "feedback",
+    "count"
+   ]
+  },
+  "fx.shake": {
+   "does": "The whole stage jolts.",
+   "args": "(stage, power)",
+   "tags": [
+    "miss",
+    "crash"
+   ]
+  },
+  "fx.punch": {
+   "does": "A quick zoom toward a place.",
+   "args": "(stage, x, y, zoom)",
+   "tags": [
+    "win",
+    "drama"
+   ]
+  },
+  "fx.finale": {
+   "does": "The big ending after the last round.",
+   "args": "(X, colors)",
+   "tags": [
+    "win",
+    "finale"
+   ]
+  },
+  "K.sound": {
+   "does": "A sound. Kinds: pop, tick, chop, no, ding, toot, yes, start, page, watch, turn, ready, go, air. Counting pops climb a scale.",
+   "args": "(kind)",
+   "tags": [
+    "sound",
+    "feedback"
+   ]
+  },
+  "K.cheer": {
+   "does": "A cheer for a win, bigger with every win in a row.",
+   "args": "(stage, sk, n, x, y)",
+   "tags": [
+    "win",
+    "streak"
+   ]
+  }
+ }
+}

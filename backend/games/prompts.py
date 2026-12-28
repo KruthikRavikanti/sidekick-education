@@ -3,6 +3,7 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
+from . import shelf
 from .frame import KIT_DIR, ROOT
 
 EXAMPLES_DIR = ROOT / 'data' / 'games' / 'examples'
@@ -161,25 +162,22 @@ def _shell_games():
     return tuple(_load(ROOT / 'data' / 'games' / 'shells'))
 
 
-def worlds_for(subskill, count=3):
-    """The game shells that already teach this skill (then the same standard): how to fill each one, and a finished game in it.
+def worlds_for(subskill, homework=None, count=3, avoid=()):
+    """The game shells that fit this skill and this page: how to fill each one, and a finished game in it.
 
-    The kit has far too many shells to describe in every prompt, so a writer sees only the ones made for the skill at hand.
-    A shell's own opening comment lists its keys and limits. The writer keeps the world and picks the numbers for the child.
+    The kit has far too many shells to describe in every prompt, so a writer sees only the few that fit. `shelf.find` ranks them by their
+    tags: made for this very skill first, then the same standard, then the same topic, kinds of number and grade.
+    The writer keeps the world and picks the numbers for the child.
     """
-    target = str(subskill.get('subskill_id') or '')
-    if not target:
+    if not subskill.get('subskill_id'):
         return []
-    exact = [item for item in _shell_games() if item['subskillId'] == target]
-    near = [item for item in _shell_games() if item['subskillId'] != target and item['subskillId'].rsplit('-', 1)[0] == target.rsplit('-', 1)[0]]
-    picked, shells = [], set()
-    for item in exact + near:
-        if item['shell'] in shells or len(picked) >= count:
-            continue
-        shells.add(item['shell'])
-        source = (KIT_DIR / 'shells' / f"{item['shell']}.js").read_text(encoding='utf-8')
-        note = source[source.find('/*') + 2:source.find('*/')] if source.startswith('/*') else ''
-        picked.append({'shell': item['shell'], 'madeFor': item['subskillId'], 'howToFill': ' '.join(note.split())[:2600], 'example': item['code'][:4000]})
+    code = {item['slug']: item['code'] for item in _shell_games()}
+    picked = []
+    for hit in shelf.find(subskill, homework_brief(homework), limit=count, avoid=avoid):
+        item = shelf.card(hit['world'], hit['kind'])
+        made_for = shelf.shelf()['worlds'][hit['world']]['kinds'][hit['kind']]['skills'] or shelf.shelf()['worlds'][hit['world']]['skills']
+        picked.append({'shell': item['shell'], 'madeFor': subskill['subskill_id'] if subskill['subskill_id'] in made_for else made_for[0], 'why': hit['why'], 'kind': item['kind'], 'does': item['does'], 'shows': item['shows'], 'goodFor': item['goodFor'], 'limits': item['limits'],
+                       'canChange': item['canChange'], 'fill': item['fill'], 'roundExample': item['roundExample'], 'howToFill': item['howToFill'][:2600], 'example': code.get(item['example'], '')[:4000]})
     return picked
 
 
@@ -213,10 +211,11 @@ def homework_brief(homework):
 
 def draft_user(subskill, context=None, homework=None):
     payload = {'task': 'Design and write one game for this skill.', 'skill': skill_brief(subskill)}
-    worlds = worlds_for(subskill)
+    worlds = worlds_for(subskill, homework)
     if worlds:
-        payload['task'] += (' `worlds` holds game shells made for this skill. Use one with `Sidekick.shell`: read `howToFill`, start from'
-                            ' `example`, and write fresh rounds with numbers, hints and a story for this child.')
+        payload['task'] += (' `worlds` holds ready game shells, the best fit first (`why` says why). Use one with `Sidekick.shell`: `fill` names the keys of one'
+                            ' round, `roundExample` is a real one, `limits` says what does not fit, `howToFill` explains every key. Start from `example`,'
+                            ' and write fresh rounds with numbers, hints and a story for this child.')
         payload['worlds'] = worlds
     if homework_brief(homework):
         payload['task'] += (' A child just worked on the problems under `homework`. Climb from the building block to that kind of'
