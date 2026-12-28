@@ -9,3 +9,10 @@ service worker blocker into the sandboxed page and every game then "throws" one 
 - Weak: Big Banners shows the numbered boxes only with help, so in the last round a child may count small boxes on a phone. In Paint It Twice the
   child learns to drag the number tiles from the hand in round 1 only. No real child has played these.
 - Secret: pat Nibbles the goat. The fifth pat makes him eat the words.
+
+## Ice Palace (icepalace.js), 4 games
+- Fill the Room (5.MD.C.3-1), Penguin Movers (5.MD.C.4-1), Stretch the Stick (5.MD.C.4-2), Two Rooms (5.MD.C.5-3). Host: Queen Brrr, a yeti who licks ice.
+- Two Rooms takes any two rooms that cover the palace once, not only the ones on the labels.
+- Weak: in Stretch the Stick the three sticks are not to scale with each other (a foot is 30 centimeters), so an ant, a coin and a shoe show the size.
+  In Penguin Movers sliding to an exact number over 20 is fiddly with a big thumb; the + 1 and - 1 keys help. Blocks taller than 4 layers would get small.
+- Secret: pat the queen five times.

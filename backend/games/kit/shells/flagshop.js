@@ -37,7 +37,6 @@
   var fr = function (a, b) { return '{' + a + '/' + b + '}'; };
   // n boxes of size 1/m as a friendly number: 5, 4 -> 1 {1/4}
   var mixed = function (n, m) { var w = Math.floor(n / m), r = n % m, g = gcd(r, m); return r ? (w ? w + ' ' : '') + fr(r / g, m / g) : String(w); };
-  var many = function (n, w) { return n === 1 ? '1 ' + w : n + ' ' + (w === 'box' ? 'boxes' : w + 's'); };
   // the same as a drawing, for signs
   var stack = function (x, y, n, m, size, c) { var w = Math.floor(n / m), r = n % m, s = ''; if (!r) return K.txt(x, y + size * 0.4, w, size * 1.4, c); if (w) s = K.txt(x - size * 0.7, y + size * 0.5, w, size * 1.4, c, 'end'); return s + D.frac(x + (w ? size * 0.5 : 0), y, r, m, size, c); };
 
@@ -188,7 +187,7 @@
             return s;
           },
           patch: function () {
-            var cw = M.w / r.B, ch = M.h / r.E, s = D.rect(M.x - 8, M.y - 8.6, M.w + 10, M.h + 10.4, '#0b6e66', 2) + D.rect(M.x, M.y, M.w, M.h, '#10897f') + grid(M.x, M.y, M.w, M.h, 10, 10, 'rgba(255,255,255,.16)', 0.2), i, a = d.a, b = d.b, k = 0, j;
+            var cw = M.w / r.B, ch = M.h / r.E, s = D.rect(M.x - 8, M.y - 8.6, M.w + 10, M.h + 10.4, '#0b6e66', 2) + D.rect(M.x, M.y, M.w, M.h, '#10897f') + grid(M.x, M.y, M.w, M.h, 10, 10, 'rgba(255,255,255,.16)', 0.2) + K.txt(M.x + M.w / 2, M.y + M.h - 2.2, 'mat: 1 square ' + r.unit, 3.5, 'rgba(255,255,255,.85)'), i, a = d.a, b = d.b, k = 0, j;
             s += grid(M.x, M.y, M.w, M.h, r.B, r.E, 'rgba(255,255,255,.7)', 0.35) + D.rect(M.x, M.y, M.w, M.h, 'none', 0, 'stroke="#ffffff" stroke-width=".8"');
             var f = a && b ? D.rect(M.x + 0.6, M.y + 0.9, a * cw, b * ch, 'rgba(0,30,30,.4)') + D.rect(M.x, M.y, a * cw, b * ch, '#ff5d8f') + D.path('M' + (M.x + 1) + ' ' + (M.y + 1) + 'h' + (a * cw - 2) + 'v' + (b * ch - 2) + 'h' + (2 - a * cw) + 'z', 'none', 'stroke="#fff" stroke-width=".4" stroke-dasharray="1.2 .9" opacity=".8"') : ''; if (a && b && show()) { f += grid(M.x, M.y, a * cw, b * ch, a, b, 'rgba(255,255,255,.85)', 0.35); for (j = 0; j < b; j++) for (i = 0; i < a; i++) { k += 1; f += K.txt(M.x + (i + 0.5) * cw, M.y + (j + 0.5) * ch + 1.7, k, 4.8, '#ffffff'); } } s += f;
             for (i = 1; i <= r.B; i++) s += D.line(M.x + i * cw, M.y - 1.6, M.x + i * cw, M.y, '#fff', 0.5) + (i < r.B ? D.frac(M.x + i * cw, M.y - 5.2, i, r.B, 3.1, i === a ? '#ffe14d' : '#ffffff') : K.txt(M.x + i * cw - 0.4, M.y - 2.8, '1', 3.6, i === a ? '#ffe14d' : '#ffffff')); for (i = 1; i <= r.E; i++) s += D.line(M.x - 1.6, M.y + i * ch, M.x, M.y + i * ch, '#fff', 0.5) + (i < r.E ? D.frac(M.x - 4.4, M.y + i * ch - 0.8, i, r.E, 3.1, i === b ? '#ffe14d' : '#ffffff') : K.txt(M.x - 4.4, M.y + i * ch, '1', 3.6, i === b ? '#ffe14d' : '#ffffff'));
@@ -214,15 +213,15 @@
             s += D.rect(6, F.y - 1, 6, F.h + 2, '#40345c', 2.6) + D.rect(7, F.y, 1.4, F.h, '#ffffff', 0.7, 'opacity=".2"'); for (i = 1; i < d.rows; i++) s += D.poly([[11.4, F.y + i * ch - 1.7], [16.8, F.y + i * ch], [11.4, F.y + i * ch + 1.7]], '#ffe14d'); s += D.circ(9, F.y + (d.rows - 1) / 4 * F.h, 3.4, '#ffe14d', 'stroke="#fff" stroke-width=".7"') + K.txt(9, F.y + (d.rows - 1) / 4 * F.h + 1.7, d.rows, 4.6, INK);
             if (!r.given) { s += D.rect(F.x - 1, 35, F.w + 2, 5.2, '#40345c', 2.4) + D.rect(F.x, 35.8, F.w, 1.2, '#ffffff', 0.6, 'opacity=".2"'); for (i = 1; i < d.cols; i++) s += D.poly([[F.x + i * cw - 1.7, 39.6], [F.x + i * cw, 44.2], [F.x + i * cw + 1.7, 39.6]], '#ffe14d'); s += D.circ(F.x + (d.cols - 1) / 7 * F.w, 37.6, 3.4, '#ffe14d', 'stroke="#fff" stroke-width=".7"') + K.txt(F.x + (d.cols - 1) / 7 * F.w, 39.3, d.cols, 4.6, INK); }
             // what the picture says so far
-            var all = d.cols * d.rows, pn = d.paint.length * d.rows; s += D.rect(17, 86, 76, 13, 'rgba(255,255,255,.14)', 3) + D.rect(21, 89.2, 6.4, 6.4, YEL, 1) + K.txt(30, 94.4, many(pn, 'box'), 4.6, '#ffffff', 'start') + D.rect(55, 89.2, 6.4, 6.4, '#ff3f9b', 1) + sparkle(55, 89.2, 6.4, 6.4, 3) + K.txt(64, 94.4, d.glit.length + ' of ' + many(all, 'box'), 4.6, '#ffffff', 'start');
+            var all = d.cols * d.rows, pn = d.paint.length * d.rows; s += D.rect(17, 86, 76, 13, 'rgba(255,255,255,.14)', 3) + D.rect(20, 89.2, 6.4, 6.4, YEL, 1) + K.txt(28.6, 94.4, 'paint: ' + pn, 4.6, '#ffffff', 'start') + D.rect(50, 89.2, 6.4, 6.4, '#ff3f9b', 1) + sparkle(50, 89.2, 6.4, 6.4, 3) + K.txt(58.6, 94.4, 'glitter: ' + d.glit.length + ' of ' + all, 4.4, '#ffffff', 'start');
             return s;
           }
         };
         var tag = function () { // the tag of a 'twice' round, with four places for tiles
           var s = '', ok = d.up.length === 2, ok2 = d.down.length === 2, box = function (x, y) { return D.rect(x - 5.9, y - 5.9, 11.8, 11.8, 'rgba(42,23,70,.08)', 2.4, 'stroke="#b8a9cf" stroke-width=".6" stroke-dasharray="1.6 1.2"'); };
           s += K.txt(21.5, 101, '×', 7, '#ffffff') + D.line(6.4, 99.5, 17.6, 99.5, '#ffffff', 0.9) + D.line(25.4, 99.5, 36.6, 99.5, '#ffffff', 0.9);
-          s += D.path('M41 99.500l5.600 -13.700h49.400q2 0 2 2v23.600q0 2 -2 2h-49.400z', '#fffaf0') + D.circ(47, 99.5, 1.2, '#5a2a82') + D.line(52, 99.5, 85, 99.5, INK, 0.8);
-          s += D.rect(48.2, 89.6, 4.6, 4.6, GRN, 0.8) + D.rect(48.2, 104.4, 4.6, 4.6, '#ffffff', 0.4, 'stroke="' + INK + '" stroke-width=".5"') + D.line(50.5, 104.4, 50.5, 109, INK, 0.4) + D.line(48.2, 106.7, 52.8, 106.7, INK, 0.4);
+          s += D.path('M38.500 99.500l5.600 -13.700h51.900q2 0 2 2v23.600q0 2 -2 2h-51.900z', '#fffaf0') + D.circ(43.4, 99.5, 1.2, '#5a2a82') + D.line(54.6, 99.5, 84.4, 99.5, INK, 0.8);
+          s += D.rect(47.6, 88, 4.6, 4.6, GRN, 0.8) + K.txt(49.4, 96.2, 'green', 3.1, '#0d8a41') + D.rect(47.6, 101.8, 4.6, 4.6, '#ffffff', 0.4, 'stroke="' + INK + '" stroke-width=".5"') + D.line(49.9, 101.8, 49.9, 106.4, INK, 0.4) + D.line(47.6, 104.1, 52.2, 104.1, INK, 0.4) + K.txt(50, 110, 'all', 3.6, INK);
           s += box(60.5, 92.5) + box(77.5, 92.5) + box(60.5, 106.5) + box(77.5, 106.5) + K.txt(69, 94.4, '×', 5, INK) + K.txt(69, 108.4, '×', 5, INK); s += K.txt(91, 94.8, ok ? d.up[0] * d.up[1] : '?', 6, ok ? '#0d8a41' : '#b8a9cf') + D.line(86.6, 99.5, 95.4, 99.5, INK, 0.8) + K.txt(91, 108.8, ok2 ? d.down[0] * d.down[1] : '?', 6, ok2 ? INK : '#b8a9cf'); return s;
         };
         var draw = function () {
