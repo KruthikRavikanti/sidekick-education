@@ -1,0 +1,9 @@
+{
+  "subskillId": "K.CC.A.2-2",
+  "title": "Dino Parade: Paint the Tens",
+  "emoji": "🎨",
+  "premise": "The rain washed off some numbers! Paint the tens back on, so the dinos count in order.",
+  "idea": "Seven dinos march past a new ten. Their ones digits are there, 7 8 9 0 1 2 3, but the tens are washed off. The child dips a brush in a tens color and swipes it over the dinos, and has to change color exactly at the 0. Keeping the old color makes 39 meet 30, and they bump.",
+  "author": "Claude (shell)",
+  "shell": "dinoparade"
+}

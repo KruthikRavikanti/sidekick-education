@@ -1,0 +1,9 @@
+{
+  "subskillId": "K.CC.B.4-4",
+  "title": "Duck Pond Hats: One More Hat",
+  "emoji": "🎩",
+  "premise": "These ducks love tall hats. Each one wants one more than the last. Or one less!",
+  "idea": "Ducks wear towers of hats that go up like stairs: 5 hats, 6 hats, and the next duck wants one more. The child can copy the tower and add one, so one more is seen as the same and one. Going down the stairs works the other way: the same, take one off.",
+  "author": "Claude (shell)",
+  "shell": "duckhats"
+}

@@ -1,0 +1,9 @@
+{
+  "subskillId": "K.CC.B.4-3",
+  "title": "Duck Pond Hats: Windy Day",
+  "emoji": "🌬️",
+  "premise": "Whoosh! Blow the ducks around the pond. Their hats fly off. How many new hats do they need?",
+  "idea": "The pond says how many ducks there are. The child swipes to blow them into a new shape, wide apart or squeezed together, and their hats fly off. Then the child stacks up new hats and throws them. One hat for each duck fits only if the number stayed the same; extra hats land on top, missing ones leave cold heads.",
+  "author": "Claude (shell)",
+  "shell": "duckhats"
+}

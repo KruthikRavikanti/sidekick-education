@@ -1,0 +1,9 @@
+{
+  "subskillId": "K.CC.C.7-2",
+  "title": "Pearl Divers: Two Towers",
+  "emoji": "🏰",
+  "premise": "Two numbers, two glass towers. Fill each with that many pearls, then crown the greater one!",
+  "idea": "Two glass towers stand side by side, each with a number on its base. The child drops pearls in one by one until each tower holds as many as its number, so 8 and 5 turn into two heights that can be seen at once. The crown then goes on top of the greater number, or the one that is less.",
+  "author": "Claude (shell)",
+  "shell": "pearldive"
+}

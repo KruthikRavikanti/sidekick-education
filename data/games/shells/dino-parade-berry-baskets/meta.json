@@ -1,0 +1,9 @@
+{
+  "subskillId": "1.NBT.A.1-1",
+  "title": "Dino Parade: Berry Baskets",
+  "emoji": "🧺",
+  "premise": "Each new dino carries one more berry. Ten berries fill a basket. Ten baskets fill a crate!",
+  "idea": "Each dino in the line needs one berry more than the last. The child adds a berry; ten loose berries fill the tray and have to be dragged into a basket, and ten baskets into the crate of 100. Dropping ten berries in the crate would make 200 out of 109, and the crate is seen to be almost empty.",
+  "author": "Claude (shell)",
+  "shell": "dinoparade"
+}
