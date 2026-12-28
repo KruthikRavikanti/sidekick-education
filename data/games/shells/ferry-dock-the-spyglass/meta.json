@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.NBT.B.6-1",
+  "title": "Ferry Dock: The Spyglass",
+  "emoji": "⛴️",
+  "premise": "Big boats, big numbers! Pull the rope along the pier, then zoom in on what is left.",
+  "idea": "The whole line of 1,944 cars is drawn to scale on a pier. The child pulls a rope that marks tens of boats, sees 80 boats almost reach the end, and a spyglass zooms in on the 24 cars that are left, where single boats are marked. Estimating is done with the eye, so a digit is never a blind guess.",
+  "author": "Claude (shell)",
+  "shell": "ferrydock"
+}

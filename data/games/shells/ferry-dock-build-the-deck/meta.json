@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.NBT.B.6-2",
+  "title": "Ferry Dock: Build the Deck",
+  "emoji": "⛴️",
+  "premise": "Build a deck just wide enough for every car. First the tens part, then the ones part!",
+  "idea": "The deck is 16 rows deep. The child pulls an orange part that is tens wide and a green part that is ones wide, drawn to scale, and reads the cars each part holds: 640 and 32. The width that floats every car is the quotient, so each step of the division is a piece of the deck.",
+  "author": "Claude (shell)",
+  "shell": "ferrydock"
+}

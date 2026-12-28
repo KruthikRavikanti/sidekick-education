@@ -18,7 +18,13 @@
     day: [['#3a9be0', '#4aa9e8', '#5db7ee', '#74c5f3', '#8dd2f6', '#a6def8', '#bfe8f7', '#d6f1f2', '#eaf7e6', '#fff6d0'], '#8fc9b0', '#58a95c', '#9be07a', '#3f8f57', '#4b9e62', '#ffffff', '#fff6b0', '#ffd23f'],
     night: [['#0b1030', '#0f1840', '#142250', '#1a2e60', '#203b70', '#264a7e', '#2d5a8a', '#356b94', '#3f7d9c', '#4c90a2'], '#1f3c66', '#1c5a63', '#2f8f86', '#123c4a', '#174856', '#4a6a94', '#f4f7ff', '#cfdcf5'],
     candy: [['#7a2f7f', '#96398c', '#b34596', '#cd569f', '#e36aa8', '#f283b2', '#fa9dbf', '#fdb6cc', '#ffcedb', '#ffe6e6'], '#c46bb8', '#6a55b5', '#a98df0', '#4a3b8c', '#56469c', '#fff0f7', '#ffffff', '#ffe3a8'] }, SKY = SKIES.sunset;
-  K.look('pixelpets', { world: 'sky|none|0||chip|0', host: '🤖', fx: 'zing', art: function (p) {
+  K.look('pixelpets', { world: 'sky|none|0||chip|0', host: '🤖', fx: 'zing', face: function (m) {
+    // Pip, a pet made of 78 pixels
+    var s = '', rows = ['.p......p.', 'ppp....ppp', 'pppppppppp', 'pppppppppp', 'pppppppppp', 'pppwwwwppp', 'ppwwkkwwpp', 'ppwwwwwwpp', '.pppppppp.'], i, j, u = 9, q = function (x, y, w, h, c) { return D.rect(5 + x * u, 9 + y * u, w * u - 0.6, h * u - 0.6, c, 1.4); };
+    rows.forEach(function (r, y) { for (i = 0; i < 10; i++) if (r.charAt(i) !== '.') s += q(i, y, 1, 1, r.charAt(i) === 'w' ? '#fff3e0' : r.charAt(i) === 'k' ? '#ff7aa8' : y < 2 || i === 0 ? '#5cc9f5' : (i + y) % 2 ? '#36b9f0' : '#42c0f3'); });
+    [2, 7].forEach(function (x) { if (m === 'yay') s += q(x - 0.5, 3.5, 0.6, 0.6, '#1b1740') + q(x + 0.2, 2.8, 0.7, 0.7, '#1b1740') + q(x + 1, 3.5, 0.6, 0.6, '#1b1740'); else { j = m === 'oh' ? 2.2 : 1.8; s += q(x - 0.1, 2.6, 1.2, j, '#ffffff') + q(x + 0.25, m === 'oh' ? 3 : 3, 0.7, j - 0.7, '#1b1740'); } });
+    s += m === 'yay' ? q(4, 7, 2, 0.8, '#8a2b4a') : m === 'oh' ? q(4.4, 7, 1.2, 1.1, '#8a2b4a') : q(4, 7.1, 2, 0.4, '#8a2b4a'); return s + q(0.4, 5, 1, 0.8, '#ff9ec2') + q(8.6, 5, 1, 0.8, '#ff9ec2');
+  }, art: function (p) {
     var T = p.T, q = 2.5, B = Math.round(T * 0.76 / q) * q, s = '', i, x, y, h, sky = SKY[0], bh = Math.ceil(B / 10 / q) * q, R = function (a, b, w, c, e, o) { return '<rect x="' + a + '" y="' + b + '" width="' + (w + 0.06) + '" height="' + Math.max(0, c + 0.06) + '" fill="' + e + '"' + (o ? ' opacity="' + o + '"' : '') + '/>'; };
     for (i = 0; i < 10; i++) { s += R(0, i * bh, 100, bh, sky[i]); if (i < 9) for (x = (i % 2) * q; x < 100; x += q * 2) s += R(x, i * bh + bh - q, q, q, sky[i + 1]); }
     for (i = 0; i < 26; i++) s += R(Math.floor(p.rnd() * 40) * q, Math.floor(p.rnd() * 14) * q, 0.8, 0.8, '#ffffff', 0.4 + p.rnd() * 0.6);
@@ -62,7 +68,7 @@
     SKY = SKIES[spec.sky] || SKIES.sunset; var int = function (v, a, b) { return typeof v === 'number' && v % 1 === 0 && v >= a && v <= b; };
     return K.build('pixelpets', spec, {
       picks: ['🩷', '💙', '💛', '💚', '💜', '🧡'], pickKey: 'hearts', pickLabel: 'Pixels in this color', lines: ['Pick your pixel color!', 'Tap the egg 3 times!'], intro: 'Pick your pixel color. Then tap the egg!',
-      host: '🤖', hostLabel: 'The toy maker robot', emoji: '👾', done: 'Your pixel pets are all awake!', last: 'Last pet. You can do it!', askSize: 4.6, cheerAt: [50, 36],
+      host: '🤖', hostLabel: 'Pip the pixel cat', emoji: '👾', done: 'Your pixel pets are all awake!', last: 'Last pet. You can do it!', askSize: 4.6, cheerAt: [50, 36],
       read: function (o, name) {
         var kind = o.tenths != null ? 'paint' : o.hund != null ? 'bars' : o.add ? 'mix' : o.across != null ? 'films' : o.of ? 'stamp' : '', r = { kind: kind, trap: o.trap };
         if (kind === 'paint') { if (!int(o.tenths, 1, 10)) fail('pixelpets', name + ': `tenths` is 1 to 10'); r.t = o.tenths; r.ans = o.tenths * 10; if (r.trap == null) r.trap = o.tenths; }
@@ -171,6 +177,7 @@
             if (k === 'films' && show && !big && d.a === r.a && d.b === r.b) { var v = Math.round(r.ans * 100 / Math.pow(10, d.p)), m2 = 1.8; for (var q = 0; q < Math.min(3, Math.ceil(v / 100)); q++) { s += '<g class="k-pop" style="animation-delay:' + q * 0.25 + 's">' + D.rect(2.6, 29 + q * 21.4, 19.8, 19.8, '#14122e', 1, 'stroke="#ffa94d" stroke-width=".7"'); for (i = 0; i < Math.min(100, v - q * 100); i++) s += D.rect(3.5 + Math.floor(i / 10) * m2 + 0.1, 29.9 + q * 21.4 + (i % 10) * m2 + 0.1, m2 - 0.2, m2 - 0.2, '#ffa94d', 0.2); s += '</g>'; } }
             // the order card: the amount in tall bars (or in pixels), next to the toy
             if (on && (k === 'paint' || k === 'bars')) { var z = 1.7, cx = 5.4, cy = 36; var seen = !X.solo || X.help; s += D.rect(cx - 3, cy - 3, 21, seen ? 38 : 19, '#fffaf0', 2, 'stroke="#d9b98a" stroke-width=".5"') + (seen ? D.rect(cx - 1.4, cy - 0.4, 17.8, 17.8, '#14122e', 0.8) : ''); for (i = 0; seen && i < 10; i++) { if (k === 'paint') s += D.rect(cx - 1 + i * z + 0.12, cy + 0.1, z - 0.24, 16.8, i < r.t ? '#ff9248' : '#2b2f66', 0.3); else for (j = 0; j < 10; j++) s += D.rect(cx - 1 + i * z + 0.12, cy + j * z + 0.12, z - 0.24, z - 0.24, i * 10 + j < r.ans ? '#4cc9f0' : '#2b2f66', 0.2); } s += D.frac(cx + 7.5, cy + (seen ? 25.4 : 5.6), k === 'paint' ? r.t : r.ans, k === 'paint' ? 10 : 100, 6.4, '#3b2a6b'); }
+            if (on && (k === 'paint' || k === 'bars') && (!X.solo || X.help)) s += D.rect(2.4, 73.400, 21, 25, '#fffaf0', 2, 'stroke="#d9b98a" stroke-width=".5"') + D.rect(5.4, 75.2, 3.2, 13, '#ff9248', 0.8) + D.frac(16, 80.200, 1, 10, 3.900, '#3b2a6b') + px(5, 90.800, 4, '#4cc9f0') + D.frac(16, 91.600, 1, 100, 3.900, '#3b2a6b');
             // the pets so far, on the shelf at the right
             if (on && !big) { s += D.rect(88.5, 27, 11, 67.6, wood.url, 1.6, 'stroke="#7a4a2a" stroke-width=".5"'); for (i = 0; i < X.total; i++) { var bh = 65 / X.total, by = 28.4 + i * bh; s += D.rect(89.4, by, 9.2, bh - 1.4, '#1f1b45', 0.8); if (pets[i]) s += '<g class="k-bob" style="animation-delay:-' + i * 0.5 + 's">' + drawPet(pets[i][0], 89.8, by + bh - 1.8 - 8.4, 0.84, PAL[pets[i][1]]) + '</g>'; } }
             V.set(s);
