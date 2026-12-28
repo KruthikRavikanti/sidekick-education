@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.OA.A.1-3",
+  "title": "Story Mole: Draw the Map",
+  "emoji": "🗺️",
+  "premise": "Every story needs a map! Hang all of them on the long tunnel and the parts below. Then dig the ?.",
+  "idea": "The child makes the bar diagram: number stones and one ? stone go on a long tunnel or on the two short ones below it, and every tunnel stretches to its number. A map with both numbers as parts grows too long. Then the mole digs the ?.",
+  "author": "Claude (shell)",
+  "shell": "storymole"
+}

@@ -155,7 +155,7 @@
       steps: function (G, slip) { return (slip ? G.r.slip : G.r.ans).map(function (v, i) { return { tap: KEYS[v] + i }; }); },
       check: function (r, d) { return r.ans.every(function (v, i) { return sideOf(d.p[i]) === v; }); }, trap: function (r, d) { return r.slip.every(function (v, i) { return sideOf(d.p[i]) === v; }); },
       scene: function (X) {
-        var r = X.r, st = X.stage, d = X.d, two = r.rows.length > 1, k = two ? 0.82 : 1, show = false, bad = -1, home = [88, 30.2], M = r.rows.map(function (q, i) { return mouth(X, i, 50, two ? 44 + i * 39 : 47, k); }), bird = thief(X, two ? 90 : home[0], two ? 29 : home[1], two ? 0.66 : 0.86, true), n0 = grown(X);
+        var r = X.r, st = X.stage, d = X.d, two = r.rows.length > 1, k = two ? 0.82 : 1, show = false, bad = -1, home = [88, 30.2], M = r.rows.map(function (q, i) { return mouth(X, i, 50, two ? 44 + i * 39 : 47, k, two ? 0 : 32); }), bird = thief(X, two ? 90 : home[0], two ? 29 : home[1], two ? 0.66 : 0.86, true), n0 = grown(X);
         r.rows.forEach(function (q, i) { q.forEach(function (n, s) { var x = two ? (s ? 91 : 9) : (s ? 82.4 : 17.6), y = two ? M[i].cy + 4 : 104 - tall(n) / 2; K.hot(X, 'pile' + i + s, x, y, two ? 15 : 30, two ? 20 : Math.max(12, tall(n)), n + ' fish', function () { var g = digits(n); sound('tick'); if (r.hide && !show) { X.say('The fish are covered. Read the number!'); X.wave += 1; return; } fx.note(st, x, y - 4, (g[0] ? g[0] + '·' : '') + g[1] + '·' + g[2], '#fff3b0'); X.say((g[0] ? unit(g[0], 'hundreds') + ', ' : '') + unit(g[1], 'tens') + ' and ' + unit(g[2], 'ones') + '.'); X.wave += 1; }, 9); }); });
         return {
           draw: function () {

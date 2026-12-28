@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.OA.A.1-1",
+  "title": "Story Mole: Dig the Answer",
+  "emoji": "⛏️",
+  "premise": "Digby the mole digs stories! Find the tunnel that is missing and dig until the ends meet.",
+  "idea": "Three pictures on a clothes line tell a story. Under the grass its numbers are tunnels, drawn to scale. The child picks where the unknown belongs, at the end of the short tunnel or as long as both, and drags the mole until the ends meet.",
+  "author": "Claude (shell)",
+  "shell": "storymole"
+}

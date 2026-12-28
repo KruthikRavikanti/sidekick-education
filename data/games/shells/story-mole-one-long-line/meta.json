@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.OA.D.8-2",
+  "title": "Story Mole: One Long Line",
+  "emoji": "📜",
+  "premise": "Two things happen in this story. Write both in one long line. A letter stands for the answer!",
+  "idea": "Stones, signs and a letter hang on the roots: 4 × 6 − 5 = p. The burrow below plays the line while it grows: 4 rooms of 6, then 5 pencils walk out. If the line stops after the first step, a stone is left over and shakes: the story is not over.",
+  "author": "Claude (shell)",
+  "shell": "storymole"
+}
