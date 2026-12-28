@@ -4,7 +4,7 @@ Sidekick.game(Sidekick.shell({
   shell: "starmail",
   title: "Star Mail: Calculator Code",
   emoji: "🧮",
-  premise: "The old mail scanner has a tiny screen. It writes 2.5E6. Pull the tape to print the whole number.",
+  premise: "The old mail scanner has a tiny screen. It writes 2.5E6. Pull the tape to print the number the long way.",
   outro: "E6 means times 10 to the 6th. The point moves 6 places.",
   hint: "The number after E is how many places the point moves. A minus makes the number tiny.",
   tag: "misreads_e_notation",

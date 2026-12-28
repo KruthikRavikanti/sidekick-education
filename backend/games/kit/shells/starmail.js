@@ -57,7 +57,8 @@
   /* ---------------------------------------------------------------- the machines, one for each kind of round.
      read(o, name) -> round; data; say; ask; action; win; why; steps(r, slip); check; trap; scene(X, r, d, st, V) -> { draw(fly), keys done inside, point, miss } */
   var M = {}, times = function (id, n) { return n > 0 ? [{ tap: id, times: n }] : []; }, walk = function (down, up, by) { return times(by > 0 ? up : down, Math.abs(by)); };
-  var keys4 = function (X, list) { var n = list.length, w = (96 - (n - 1) * 1.6) / n; list.forEach(function (k, i) { X.key(k[0], k[1], 2 + w / 2 + i * (w + 1.6), w, !!k[4], k[2], k[3], n > 4 ? 3.5 : 4.1, 107); }); return function (i) { return [2 + w / 2 + i * (w + 1.6) + 2, 114]; }; };
+  var keys4 = function (X, list) { // a key may be wider than the others: its sixth entry is its share
+    var n = list.length, all = 0, x = 2, mid = []; list.forEach(function (k) { all += k[5] || 1; }); list.forEach(function (k) { var w = (96 - (n - 1) * 1.6) * (k[5] || 1) / all; mid.push(x + w / 2); X.key(k[0], k[1], x + w / 2, w, !!k[4], k[2], k[3], n > 4 ? 3.5 : 4.1, 107); x += w + 1.6; }); return function (i) { return [mid[i] + 2, 114]; }; };
 
   // 1. slide the point. The front number may have one digit from 1 to 9 before the point
   M.write = {
@@ -68,7 +69,7 @@
       return { g: g, p0: p0, f: f, last: last, ans: ans, trap: o.trap, of: o.of || '', num: t, front: g.slice(f, f + 1) + (last > f + 1 ? '.' + g.slice(f + 1, last) : '') };
     },
     data: function () { return { h: 0 }; }, say: function () { return 'Slide the glowing point. Every hop lights one engine.'; }, action: 'Ship it',
-    ask: function () { return 'Slide the point. Leave one digit from 1 to 9 in front.'; },
+    ask: function (r) { return (r.num.indexOf('.') < 0 ? commas(r.num) : r.num) + ' is too long for the label. Leave one digit from 1 to 9 in front.'; },
     win: function (r) { return plain(r.front, r.ans) + ' = ' + say10(r.front, r.ans) + '.'; },
     why: function (r) { return 'The front number needs exactly one digit, from 1 to 9, before the point.'; },
     steps: function (r, slip) { return walk('right', 'left', slip ? r.trap : r.ans); }, check: function (r, d) { return d.h === r.ans; }, trap: function (r, d) { return d.h === r.trap; },
@@ -82,7 +83,7 @@
           var s = '', p = r.p0 - d.h, i, show = X.teach >= 1 || X.help, dx = fly ? fly * fly * 130 : 0, e = Math.min(Math.abs(d.h), lit) * (d.h < 0 ? -1 : 1);
           var fr = this.front(), size = fr.length < 4 ? 5.6 : fr.length < 5 ? 5 : fr.length < 7 ? 3.9 : 3.1;
           s += ship((d.h < 0 ? 40 : 58) + dx, 39, 1.06, e, X.pick(), sci(-8.2, size * 0.34, fr, d.h, size, INKY)) + K.txt(50, 58.6, plain(r.num, 0) + ' ' + r.of, 3.8, '#cfd9f7') + (d.h ? K.txt((d.h < 0 ? 87 : 13) + dx, 53, e === 0 ? '' : Math.abs(e) + (d.h < 0 ? ' reverse' : ' engine') + (d.h > 1 && Math.abs(e) > 1 ? 's' : ''), 3.7, d.h < 0 ? CY : AMB) : '');
-          [[AMB, 'in front', 9], ['#2f6fd6', 'after the point', 34], ['rgba(255,255,255,.16)', 'dropped zeros', 69]].forEach(function (q) { s += D.rect(q[2], 93.7, 3.4, 3.4, q[0], 0.8) + K.txt(q[2] + 4.6, 96.7, q[1], 3.4, '#cfd9f7', 'start'); });
+          [[AMB, 'in front', 6], ['#2f6fd6', 'after the point', 30], ['rgba(255,255,255,.3)', 'dropped zeros', 65]].forEach(function (q) { s += D.rect(q[2], 93.7, 3.4, 3.4, q[0], 0.8) + K.txt(q[2] + 4.6, 96.7, q[1], 3.4, '#cfd9f7', 'start'); });
           // the digits. In front of the point: amber. After it: blue. Zeros that no longer matter turn to dust
           for (i = 0; i < n; i++) { var x = x0 + i * cw, dust = i < p ? i < r.f && i < p - 1 : i >= r.last, c = i < p ? AMB : '#2f6fd6'; if (i < r.f && i === p - 1) c = '#8d97bd'; s += D.rect(x + 0.4, 65, cw - 0.8, 15, dust ? 'rgba(255,255,255,.07)' : c, 1.6, dust ? 'stroke="rgba(255,255,255,.18)" stroke-width=".3"' : bonk && i < p ? 'stroke="' + RED + '" stroke-width="1.2"' : '') + K.txt(x + cw / 2, 75.3, r.g[i], Math.min(7.4, cw * 0.82), dust ? 'rgba(255,255,255,.4)' : i < p ? '#141b3c' : '#ffffff'); }
           // one arc for every hop
@@ -106,13 +107,13 @@
       var q = b[1] / a[1], k = b[2] - a[2]; if (q < 1) { q *= 10; k -= 1; } q = nice(q); if (q % 1 || k < 0 || k > 6 || (t[0] === q && t[1] === k)) bad(name + ': the big one must be 1 to 9 times some power of ten as wide, and `trap` must differ');
       return { a: a, b: b, m: q, k: k, trap: t };
     },
-    data: function () { return { m: 1, k: 0 }; }, say: function () { return 'Grow the small one until it fills the ring. Swipe up for ×10.'; }, action: 'Measure it', ask: function (r) { return 'How many times as wide is the ' + r.b[0].toLowerCase() + '?'; },
+    data: function () { return { m: 1, k: 0 }; }, say: function () { return 'Grow the small one until it fills the ring. Swipe up for ×10.'; }, action: 'Measure it', ask: function (r) { return r.a[0] + ' wants ' + r.b[0] + '\'s crown. How many times as wide must it be?'; },
     win: function (r) { return say10(r.m, r.k) + ' = ' + plain(r.m, r.k) + ' times as wide.'; },
     why: function (r) { return 'Look at the engines too. From 10' + sup(r.a[2]) + ' to 10' + sup(r.b[2]) + ' is ' + (r.b[2] - r.a[2]) + ' jumps of ×10.'; },
     steps: function (r, slip) { var m = slip ? r.trap[0] : r.m, k = slip ? r.trap[1] : r.k; return times('up', k).concat(times('more', m - 1)); },
     check: function (r, d) { return d.m === r.m && d.k === r.k; }, trap: function (r, d) { return d.m === r.trap[0] && d.k === r.trap[1]; },
     scene: function (X, r, d, st, V) {
-      var R = 21, tone = { star: ['#ffc53d', '#fff3b0'], 'red star': ['#ff6a4d', '#ffd0a8'], asteroid: ['#b08160', '#e2bd9a'], ball: ['#3ecf8e', '#d2ffe9'] }[r.b[0].toLowerCase()] || ['#ff9f43', '#ffd9a0'], cx = 50, cy = 54, sz = 0, target = function () { return R * d.m * Math.pow(10, d.k) / (r.m * Math.pow(10, r.k)); }, cp = 'smc' + X.index, redraw = null, sign = K.readout(X, 50, 91.5, 60, 11);
+      var R = 20, tone = { star: ['#ffc53d', '#fff3b0'], 'red star': ['#ff6a4d', '#ffd0a8'], asteroid: ['#b08160', '#e2bd9a'], ball: ['#3ecf8e', '#d2ffe9'] }[r.b[0].toLowerCase()] || ['#ff9f43', '#ffd9a0'], cx = 50, cy = 57.5, sz = 0, target = function () { return R * d.m * Math.pow(10, d.k) / (r.m * Math.pow(10, r.k)); }, cp = 'smc' + X.index, redraw = null, sign = K.readout(X, 50, 91.5, 60, 11);
       var set = function (dm, dk) { return function () { if (d.m + dm < 1 || d.m + dm > 9 || d.k + dk < 0 || d.k + dk > 6) { sound('no'); return; } var from = target(); d.m += dm; d.k += dk; d.moved = d.m > 1 || d.k > 0; sound(dk ? 'ding' : 'pop'); var to = target(); if (dk > 0) fx.boom(st, 'ring', cx, cy, { colors: [AMB], size: 1.6 }); go(X, 380, function (k) { sz = from + (to - from) * k * (2 - k); if (redraw) redraw(); }); }; };
       var at = keys4(X, [['less', 'front −', 'One less in front', set(-1, 0)], ['more', 'front +', 'One more in front', set(1, 0)], ['down', '÷ 10', 'Ten times smaller', set(0, -1)], ['up', '× 10', 'Ten times bigger', set(0, 1), true]]);
       K.touch(st, { x: 6, y: 27, w: 88, h: 55, z: 8, on: function () { return X.started() && !X.won(); }, scrub: { x: ['less', 'more'], y: ['down', 'up'] }, per: 9 }); sz = target();
@@ -123,13 +124,14 @@
           for (i = 0; i < 26; i++) s += D.circ(8 + (i * 37) % 84, 29 + (i * 23) % 51, 0.2 + (i % 3) * 0.13, '#fff', 'opacity=".6"');
           s += P.glow(cx, cy, /star/i.test(r.b[0]) ? 40 : 30, tone[0], /star/i.test(r.b[0]) ? 0.85 : 0.4) + world(cx, cy, R, tone[0], tone[1], 0.62) + (rr > 1.1 ? world(cx, cy, rr, '#36b5ff', '#c8f1ff', rr > R + 0.5 ? 0.72 : 0.95) : '') + D.circ(cx, cy, R, 'none', 'stroke="#ffffff" stroke-width=".7" stroke-dasharray="2 1.4"');
           if (rr <= 1.6) s += D.line(73, 70, cx + 2.4, cy + 2.2, CY, 0.5, 'stroke-dasharray="1.4 1.2"') + P.glow(cx, cy, 5, CY, 0.9) + D.circ(cx, cy, Math.max(0.45, rr), '#ffffff');
+          s += D.pic('👑', cx, cy - R - 3.4, 12);   // the crown that only fits a world of the right size
           if (same) s += D.circ(cx, cy, R + 2.4, 'none', 'stroke="' + T.good + '" stroke-width="1.2" class="k-glow"');
           s += '</g>' + K.txt(9, 32.4, r.b[0], 3.6, tone[1], 'start') + sci(9, 37.8, r.b[1], r.b[2], 4.4, '#ffffff', 'start', 'm') + K.txt(91, 73.2, r.a[0] + ' now', 3.6, CY, 'end');
           var f = nice(r.a[1] * d.m), e = r.a[2] + d.k; s += sci(91, 78.6, f, e, 4.4, '#ffffff', 'end', 'm');
           sign.set('× ' + plain(d.m, d.k), X.teach >= 1 || X.help || won ? say10(d.m, d.k) + ' times as wide' : 'times as wide', 5.4); return s;
         },
         point: function () { return d.k !== r.k ? at(d.k < r.k ? 3 : 2) : d.m !== r.m ? at(d.m < r.m ? 1 : 0) : null; },
-        miss: function () { var big = target() > R; X.say(big ? 'Whoa. It just swallowed the ' + r.b[0].toLowerCase() + '. Too big.' : d.k < r.k ? 'Still tiny. The engines are ' + (r.b[2] - r.a[2]) + ' tens apart.' : 'Nearly. Check the front numbers.'); fx.shake(st, big ? 2 : 0.8); X.later(4600, function () { X.say(X.askFor()); }); },
+        miss: function () { var big = target() > R; X.say(big ? 'Whoa. It just swallowed the ' + r.b[0].toLowerCase() + '. Too big.' : d.k < r.k ? 'Lost inside the crown! The engines are ' + (r.b[2] - r.a[2]) + ' tens apart.' : 'Nearly. Check the front numbers.'); fx.shake(st, big ? 2 : 0.8); X.later(4600, function () { X.say(X.askFor()); }); },
         show: function (draw, then) { fx.boom(st, 'ring', cx, cy, { colors: [T.good], size: 2.2 }); draw(0); X.sk.after(fx.calm ? 10 : 700, then); }
       };
     }
@@ -138,7 +140,7 @@
   // 3. which is bigger: a beam in blocks of 10^8 and a beam in blocks of 10^7 cannot be compared until the blocks match
   M.bigger = {
     read: function (o, name) { var a = o.a, b = o.b; if (!pair(a) || !pair(b) || a[1] === b[1] || Math.abs(a[1] - b[1]) > 2) bad(name + ' needs `a` and `b` as [front, engine] with engines 1 or 2 apart'); var A = a[0] * Math.pow(10, a[1] - b[1]) > b[0]; if ((a[0] > b[0]) === A) bad(name + ': the one with the bigger front must be the smaller number, or there is no slip'); return { a: a, b: b, big: A ? 1 : 2, need: a[1] - b[1] }; },
-    data: function () { return { e: 0, pick: 0 }; }, say: function () { return 'Match the engines so all blocks are one size. Then tap the bigger beam.'; }, action: 'Tow it', ask: function () { return 'The tug can pull one parcel. Which is heavier? Match engines, then tap it.'; },
+    data: function () { return { e: 0, pick: 0 }; }, say: function () { return 'Match the engines so all blocks are one size. Then tap the bigger beam.'; }, action: 'Tow it', ask: function () { return 'The tug pulls the heavier parcel. Match the engines, then tap it.'; },
     win: function (r) { var x = r.big === 1 ? r.a : r.b, y = r.big === 1 ? r.b : r.a; return say10(x[0], x[1]) + ' is bigger than ' + say10(y[0], y[1]) + '. The engine counts first.'; }, why: function (r) { return 'A bigger front number is not enough. One 10' + sup(Math.max(r.a[1], r.b[1])) + ' block holds ten or more of the smaller blocks.'; },
     steps: function (r, slip) { return slip ? [{ tap: r.big === 1 ? 'hookB' : 'hookA' }] : walk('eless', 'emore', r.need).concat([{ tap: r.big === 1 ? 'hookA' : 'hookB' }]); },
     check: function (r, d) { return d.pick === r.big && d.e === r.need; }, trap: function (r, d) { return !!d.pick && d.pick !== r.big; }, ready: function (r, d) { return d.pick > 0; },
@@ -224,7 +226,7 @@
     check: function (r, d) { return d.n === r.ans && d.s === r.need; }, trap: function (r, d) { return d.n === r.slip; }, ready: function (r, d) { return d.n > 0; },
     scene: function (X, r, d, st, V) {
       var U = 7.2, x0 = 12, y = 50, late = false, set = function (dv) { return function () { var v = nice(d.n + dv); if (v < 0 || v > 10) { sound('no'); return; } d.n = v; d.moved = true; late = false; sound(Math.abs(dv) === 1 ? 'pop' : 'tick'); }; }, eng = function (dv) { return function () { if (d.s + dv < -1 || d.s + dv > 2) { sound('no'); return; } d.s += dv; d.moved = true; sound(d.s === r.need ? 'ding' : 'tick'); if (d.s === r.need) fx.boom(st, 'spark', r.flip ? 26 : 74, 35, { n: 16, colors: [T.good, '#ffffff'] }); }; };
-      var at = keys4(X, [['eless', 'eng −', 'Take one engine off the small parcel', eng(-1)], ['emore', 'eng +', 'Put one engine on the small parcel', eng(1), true], ['bigLess', '− 1', 'Nose one block back', set(-1)], ['smallLess', '− 0.1', 'Nose one tenth back', set(-0.1)], ['small', '+ 0.1', 'Nose one tenth on', set(0.1)], ['big', '+ 1', 'Nose one block on', set(1)]]);
+      var at = keys4(X, [['eless', 'engine −', 'Take one engine off the small parcel', eng(-1), false, 1.6], ['emore', 'engine +', 'Put one engine on the small parcel', eng(1), true, 1.6], ['bigLess', '− 1', 'Nose one block back', set(-1)], ['smallLess', '− 0.1', 'Nose one tenth back', set(-0.1)], ['small', '+ 0.1', 'Nose one tenth on', set(0.1)], ['big', '+ 1', 'Nose one block on', set(1)]]);
       var live = function () { return X.started() && !X.won(); }, slide = function (v) { d.n = v; d.moved = true; late = false; sound('tick'); X.say(X.askFor()); X.draw(); st.changed(); }, base = function () { var k = Math.min(9, Math.floor(d.n + 1e-9)), stop = r.minus ? r.a[0] - r.b[0] / 10 : r.a[0] + r.b[0] / 10; return k > 0 && Math.abs(d.n - k) < 1e-9 && stop <= k + 1e-9 ? k - 1 : k; };
       K.touch(st, { x: 3, y: 46, w: 94, h: 28, z: 8, dir: 'h', on: live, at: function () { return [x0 + d.n * U + 5.4, y + 6]; }, value: function () { return d.n; }, want: function (px) { return nice(Math.max(0, Math.min(10, Math.round((px - x0 - 3) / U * 10) / 10))); }, set: slide });
       K.touch(st, { x: 3, y: 78, w: 94, h: 20, z: 8, on: function () { return live() && d.s === r.need; }, start: function () { late = base(); }, value: function () { return d.n; }, want: function (px) { var k = typeof late === 'number' ? late : base(); return nice(Math.max(0, Math.min(10, k + Math.max(0, Math.min(10, Math.round((px - 9) / 8.2))) / 10))); }, set: function (v) { var k = late; slide(v); late = k; } });
@@ -257,7 +259,7 @@
   // 6. a scanner with a tiny screen: E6 means the point moves 6 places
   M.code = {
     read: function (o, name) { var f = String(o.front || ''); if (!/^[1-9](\.\d{1,2})?$/.test(f) || !(o.e % 1 === 0) || !o.e || o.e > 6 || o.e < -5) bad(name + ' needs `front` as text such as "2.5", and `e` from -5 to 6'); if (!(o.trap % 1 === 0) || o.trap === o.e || o.trap > 7 || o.trap < -6) bad(name + ' needs a `trap`: places moved by the slip, -6 to 7'); return { front: f, e: o.e, trap: o.trap, g: f.replace('.', ''), of: o.of || '' }; },
-    data: function () { return { h: 0 }; }, say: function () { return 'The E tells how many places the point moves. Pull the tape.'; }, action: 'Print it', ask: function (r) { return 'The scanner says ' + r.front + 'E' + mn(r.e) + (r.of ? ' ' + r.of : '') + '. Write the whole number.'; },
+    data: function () { return { h: 0 }; }, say: function () { return 'The E tells how many places the point moves. Pull the tape.'; }, action: 'Print it', ask: function (r) { return 'The scanner says ' + r.front + 'E' + mn(r.e) + (r.of ? ' ' + r.of : '') + '. Write it the long way.'; },
     win: function (r) { return r.front + 'E' + mn(r.e) + ' means ' + say10(r.front, r.e) + ' = ' + plain(r.front, r.e) + '.'; },
     why: function (r) { return 'E' + mn(r.e) + ' means × 10' + sup(r.e) + '. The point moves ' + Math.abs(r.e) + ' places ' + (r.e > 0 ? 'and the number gets big.' : 'the other way, and the number gets tiny.'); },
     steps: function (r, slip) { return walk('tiny', 'huge', slip ? r.trap : r.e); }, check: function (r, d) { return d.h === r.e; }, trap: function (r, d) { return d.h === r.trap; },
@@ -280,7 +282,7 @@
           sign.set(plain(r.front, d.h), '', d.h > 6 || d.h < -4 ? 5 : 5.8); return s;
         },
         point: function () { return d.h === r.e ? null : at(d.h < r.e ? 0 : 1); },
-        miss: function () { off = true; X.say(d.h === -r.e ? 'The other way. ' + (r.e < 0 ? 'A minus after E makes it tiny.' : 'No minus, so it gets bigger.') : Math.abs(d.h) > Math.abs(r.e) ? 'One pull too many? E' + mn(r.e) + ' is places moved, not zeros added.' : 'Keep pulling. E' + mn(r.e) + ' is ' + Math.abs(r.e) + ' places.'); fx.shake(st, 1.2); X.later(4800, function () { off = false; X.say(X.askFor()); }); },
+        miss: function () { off = true; X.say(r.e < 0 && d.h > 0 && /^kg for/.test(r.of || '') ? plain(r.front, d.h) + ' ' + r.of + '? The mail carrier just quit. Minus means tiny.' : d.h === -r.e ? 'The other way. ' + (r.e < 0 ? 'A minus after E makes it tiny.' : 'No minus, so it gets bigger.') : Math.abs(d.h) > Math.abs(r.e) ? 'One pull too many? E' + mn(r.e) + ' is places moved, not zeros added.' : 'Keep pulling. E' + mn(r.e) + ' is ' + Math.abs(r.e) + ' places.'); fx.shake(st, 1.2); X.later(4800, function () { off = false; X.say(X.askFor()); }); },
         show: function (draw, then) { draw(0); fx.punch(st, 50, 74, 1.1); sound('toot'); X.sk.after(fx.calm ? 10 : 700, then); }
       };
     }
