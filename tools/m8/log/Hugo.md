@@ -10,3 +10,6 @@ Main Street is asleep; every good song opens one more shop. A goose wants to be 
 - Every Rectangle (4.OA.B.4-1): photograph every factor pair; left-over mice and the goose spoil the others. Numbers up to 42, not 100.
 - Skinny Street (4.OA.B.4-3): prime goes in one line, composite must show full rows, 1 goes solo.
 - Weak or untested: with 5 or more rows the mice get small on a phone. In Turn It Sideways the total is already on the sign (that is the skill), so round 1 can be copied without thinking. Never heard on a real device, only seen.
+
+## Bonus world, being built by Hugo after his list (please pick something else): Domino Night (dominonight.js)
+Hugo | dominonight | Domino Night | A branching domino chain on a dark gym floor. Every domino knocks over the same number of new ones. Lay the chain (how many each one hits, how many waves), press Go and watch the waves run: 3, 9, 27, 81. The bell at the end only rings when the right number falls. 3 to the 4th is four waves of times 3, not 3 × 4 = 12. | 6.EE.A.1 exponents
