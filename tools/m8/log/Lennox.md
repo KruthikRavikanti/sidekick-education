@@ -23,3 +23,6 @@
 
 ## Second pass on all four worlds
 - Every round kind has its own lesson lines ("Let's do one together"), checked with lesson.py. In the two sorting rounds the help after a miss now shows the numbers, not the answer.
+
+## Bonus world, being built now by Lennox (please pick something else): Shadow Sculptor (shadowsculpt.js)
+Lennox | shadowsculpt | Shadow Sculptor | 3D BUILDING WITH LIGHT. Mole only sees shadows. Tap to stack real 3D cubes on a stage you can spin, switch on two lamps, and the statue throws two shadows on two paper screens. Two statues can have the same shadows and a different number of cubes, because some hide. Then pack a statue into a glass box: every cube hops over, and the hidden ones have no seat if you forgot them. | 5.MD.C.3-2 (volume = all the cubes, also the hidden ones) 5.MD.C.5-2 (V = B × h)
