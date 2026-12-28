@@ -13,10 +13,11 @@
 After that I played all 21 games of Cold Front, Melon Ninja, Penguin Pool, Rewind Room and Spider Web, and all 3 of Bus Stop. Clean (the 21 on one seed, my own on two).
 
 ## For the lead
-- **In 8 older worlds "Watch one first!" comes too early.** 3 seconds after Play, while the child is still picking a car or an animal, the example starts by itself. After it the child is asked to pick again. Nothing breaks, but it feels like being interrupted.
+- **In 8 older worlds "Watch one first!" comes too early.** 3 seconds after Play, while the child is still picking a car or an animal, the example starts by itself. Nothing breaks, but it feels like being interrupted.
+  Tester 7 already mended half of it in some of these worlds: a pick that is finished is not asked again. I measured again after that save, and the example still starts too early in all eight.
   I saw it in one game of each: `bus`, `choco`, `fence`, `hills`, `shapes`, `snail`, `tank`, `vote`. The robot does not notice, because it never waits. `downhill` and `mammoths` are fine.
   Reason: their rounds have no `gated`, so look.js counts 1.5 seconds from the start. `zap.js` shows how to do it: `gated: gate`, a `comeBack` that sets `again`, and `made[index].started()` when the opening step is over.
-  I left it alone: eight worlds that are mostly not mine, half an hour before landing.
+  I left it alone: eight worlds that are mostly not mine, and Tester 7 and you are in some of them right now.
 - `intro.mjs` stops with an error in Fence the Farm and Mountain Road, because their warm-up key is not called `play`. Only the camera, not the games.
 
 ## Still weak
@@ -24,4 +25,5 @@ After that I played all 21 games of Cold Front, Melon Ninja, Penguin Pool, Rewin
 - UNCLEAR: turtle-trek-equal-hops, three jobs in one round: how long is a hop, how many hops, then write the number.
 - UNCLEAR: ice-palace-two-rooms, a child stretches two rooms and then also dials a total. The total could wait until both rooms fit.
 - FEEL: stair-castle-follow-the-rule, is copy, press, next four times in a row fun or long?
-- The five MID games are in `final/verdict-6.txt`, each with what would make it better.
+- The five MID games are in `final/verdict-6.txt`, each with what would make it better: Block Zoo, Fence the Farm, Hotel Elevator, Mountain Road, Stair Castle.
+  I read your note about lifting them, but my own task says no new features, so I stopped here. They are free for whoever may build.
