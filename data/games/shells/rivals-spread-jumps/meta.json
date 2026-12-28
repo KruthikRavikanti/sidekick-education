@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.SP.B.3-2",
+  "title": "Rivals: Spread Jumps",
+  "emoji": "🤖",
+  "premise": "A robot jumps from one team's mean to the other. Each jump is exactly one spread long.",
+  "idea": "The child pulls a stride pole out to one MAD, then jumps a robot from the first mean to the second and counts the jumps, with a half jump when it is needed. The difference in means turns into a number of spreads that can be judged.",
+  "author": "Claude (shell)",
+  "shell": "rivals"
+}

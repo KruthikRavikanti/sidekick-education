@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.SP.B.4-2",
+  "title": "Rivals: Rematch",
+  "emoji": "👑",
+  "premise": "One team is ahead today. Would it win again tomorrow? Run rematches before you hand over the crown.",
+  "idea": "The child replays the same match with ten new players a team each day. When the difference is tiny next to the spread, the winner keeps swapping, so the crown belongs on Too close. When it is large next to the spread, the same team wins every day.",
+  "author": "Claude (shell)",
+  "shell": "rivals"
+}
