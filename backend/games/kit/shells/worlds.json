@@ -8071,9 +8071,12 @@
  },
  "duel": {
   "name": "Digit Duel",
-  "oneLine": "Lay digit cards into slots to make the biggest or the smallest number and beat a rival.",
+  "oneLine": "Digit cards with arms and legs step onto place mats and bump bellies with a dinosaur's cards, the biggest place first.",
   "actions": [
-   "order"
+   "drag",
+   "order",
+   "build",
+   "aim"
   ],
   "models": [
    "place-value"
@@ -8088,25 +8091,30 @@
    "large"
   ],
   "places": [
-   "abstract"
+   "fair-circus",
+   "beach"
   ],
   "moods": [
+   "silly",
    "adventure"
   ],
   "tone": "playful",
   "heroes": [
-   "fox fighter",
-   "dinosaur rival",
-   "referee"
+   "Rex the dinosaur",
+   "zebra referee",
+   "digit cards with faces",
+   "fox captain"
   ],
   "things": [
    "digit card",
-   "card slot",
-   "trophy",
-   "shield",
-   "bunting"
+   "place mat",
+   "cream pie",
+   "limbo pole",
+   "tent",
+   "beach",
+   "crowd"
   ],
-  "shows": "The place on the left is worth the most, so it decides which number is bigger.",
+  "shows": "The place on the left bumps first, so the first place that is not the same decides which number is bigger.",
   "bestFor": "comparing two, three or four-digit numbers by place value",
   "notFor": "zeros, the same digit twice, writing < and >, decimals, five digits",
   "swap": {
@@ -8116,13 +8124,16 @@
   },
   "kinds": {
    "only": {
-    "does": "Pick from 2 to 4 different digit cards and lay them in the slots to beat the rival's number. slots leaves cards over, goal: 'small' asks for the smallest.",
+    "does": "Drag 2 to 4 different digit cards onto the place mats to beat Rex's number, then watch the places bump from the left. slots leaves cards over, goal: 'small' is a limbo round where the lowest number wins.",
     "keys": [
      "cards",
      "trap"
     ],
     "actions": [
-     "order"
+     "drag",
+     "order",
+     "build",
+     "aim"
     ],
     "models": [
      "place-value"

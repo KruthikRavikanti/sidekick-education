@@ -2,8 +2,8 @@
   "subskillId": "1.NBT.B.3-1",
   "title": "Digit Duel: Tens First",
   "emoji": "🦊",
-  "premise": "Pick two of your cards to make the biggest number!",
-  "idea": "Comparing two-digit numbers by the tens first: the child picks two of three digit cards to beat a rival. On a miss the two numbers are compared place by place and the tens light up. Putting the biggest digit in the ones place is the known slip.",
-  "author": "claude-stand-in",
+  "premise": "A duel on the beach! Send two of your three cards to beat Rex the dinosaur.",
+  "idea": "Comparing two-digit numbers by the tens first: the child drags two of three digit cards onto the tens and ones mats to beat Rex. The tens bump first; only when they are the same do the ones have to decide. Putting the biggest digit in the ones place is the known slip, and then the tens card is knocked flat at once.",
+  "author": "Claude (shell)",
   "shell": "duel"
 }

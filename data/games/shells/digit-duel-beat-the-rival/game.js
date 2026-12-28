@@ -1,11 +1,11 @@
 // Digit Duel: Beat the Rival. Skill 2.NBT.A.4-1.
-// Comparing three-digit numbers by hundreds, then tens, then ones: the child lays digit cards into slots to beat a rival whose number is the second best the cards can make.
+// Comparing three-digit numbers by hundreds, then tens, then ones: the child drags digit cards onto the mats to beat Rex, whose number is the second best the cards can make. Then the cards bump place by place, the hundreds first.
 // The known slip: putting a big digit in a place that is worth less
 Sidekick.game(Sidekick.shell({
   shell: "duel",
   title: "Digit Duel: Beat the Rival",
   emoji: "🏆",
-  premise: "Lay down your digit cards to make a number that beats the rival!",
+  premise: "Rex the dinosaur sends a number into the ring. Build a bigger one and he gets a pie!",
   outro: "Hundreds first, then tens, then ones.",
   hint: "Which place is worth the most? Put your biggest card there.",
   tag: "big_digit_in_the_wrong_place",

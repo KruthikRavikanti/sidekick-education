@@ -1,14 +1,15 @@
 // Digit Duel: Tens First. Skill 1.NBT.B.3-1.
-// Comparing two-digit numbers by the tens first: the child picks two of three digit cards to beat a rival.
+// Comparing two-digit numbers by the tens first: the child sends two of three digit cards into the ring to beat Rex. The tens bump first.
 // The known slip: putting the biggest digit in the ones place
 Sidekick.game(Sidekick.shell({
   shell: "duel",
   title: "Digit Duel: Tens First",
   emoji: "🦊",
-  premise: "Pick two of your cards to make the biggest number!",
+  premise: "A duel on the beach! Send two of your three cards to beat Rex the dinosaur.",
   outro: "The tens decide it first.",
   hint: "Put your biggest card in the tens place.",
   tag: "compares_the_ones_first",
+  ring: "beach",
   rounds: [
     { cards: [4, 7, 2], slots: 2, trap: 47 },
     { cards: [3, 8, 5], slots: 2, trap: 58 },
