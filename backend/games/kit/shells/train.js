@@ -80,7 +80,7 @@
         if (st === 'line') {
           jumps = Math.round(Math.abs(o.ans - o.from) / o.step); dir = o.ans > o.from ? 1 : -1; for (i = 2; i <= jumps; i++) list.push(nice(o.from + dir * i * o.step));
           go.forEach(function (s) { if (s.slide) out.push({ wait: 200, say: easy ? 'One stop is one jump, from a tick to the next tick.' : 'The train stands on ' + nice(o.from) + '. That is no jump yet.' }); out.push(s.slide ? Object.assign({ say: easy ? 'Drag the train and count the jumps.' : 'The first jump ' + (dir > 0 ? 'lands' : 'back lands') + ' on ' + nice(o.from + dir * o.step) + '. Then ' + list.join(', ') + '.' }, s) : s); });
-          return out.concat([{ wait: 200, say: easy ? 'There it is. All aboard!' : jumps + ' jumps from ' + nice(o.from) + ' is ' + nice(o.ans) + unit + '.' }]);
+          return out.concat([{ wait: 200, say: easy ? 'There it is. All aboard!' : jumps + (dir > 0 ? ' jumps' : ' jumps back') + ' from ' + nice(o.from) + ' is ' + nice(o.ans) + unit + '.' }]);
         }
         go.forEach(function (s) {
           if (!s.drag) { out.push(s); return; } v = st === 'load' ? o.crates[+s.drag.slice(1)] : 0; list = []; for (i = 1; i <= v && v <= 9; i++) list.push(nice(sum + i));
@@ -237,7 +237,7 @@
     });
     // lessons ("Watch one first!" and "Let's do one together"): the hand plays a sister round, an earlier one or one the child will not meet. Nothing in it is counted.
     var demo = function (i, easy) {
-      var open = rounds.slice(0, last), alts = (rounds[last].alt || []).filter(function (o) { return o !== used[last]; }), pool = easy ? open.slice(i + 1).concat(alts) : open.slice(0, i).concat(alts, open.slice(i + 1));
+      var open = rounds.slice(0, last), alts = (rounds[last].alt || []).filter(function (o) { return o !== used[last]; }), pool = easy ? open.slice(i + 1).concat(alts) : open.slice(0, i).reverse().concat(alts, open.slice(i + 1));
       var o = pool.filter(function (x) { return x !== used[i] && x.station === used[i].station; })[0] || used[i], P = build(Object.assign({}, o, { teach: 2 }), Math.min(i, last - 1), false, 'an example', true);
       P.same = o === used[i]; P.solution = function () { return P.talk(easy); }; return P;
     };

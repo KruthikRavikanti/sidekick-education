@@ -76,7 +76,7 @@
           });
         } else if (NUM) say(path(ans), 'Count up from ' + r.a + ' to ' + r.b + '.');
         else if (toHour > 0 && rest > 0) { say(path(toHour), 'First to the next hour. ' + hm(r.a) + ' to ' + hm(r.a + toHour) + ' is ' + toHour + '.'); say(path(rest), 'Then ' + hm(r.a + toHour) + ' to ' + hm(r.b) + ' is ' + rest + ' more.'); }
-        else { path(ans).forEach(function (s) { var v = +s.tap.slice(4), k; for (k = 0; k < s.times; k++) { t = (stop.length ? stop[stop.length - 1] : 0) + v; stop.push(t); out.push({ tap: s.tap }); } }); out[0].say = 'The hour stays the same. Count on from ' + hm(r.a) + '.'; if (out[1]) out[1].say = stop.map(function (m) { return hm(r.a + m); }).join(', ') + '.'; }
+        else { path(ans).forEach(function (s) { var v = +s.tap.slice(4), k; for (k = 0; k < s.times; k++) { t = (stop.length ? stop[stop.length - 1] : 0) + v; stop.push(t); out.push({ tap: s.tap }); } }); out[0].say = 'The hour stays the same. Count on from ' + hm(r.a) + '.'; if (out[1]) out[1].say = 'Tap, tap: ' + stop.map(function (m) { return hm(r.a + m); }).join(', ') + '.'; }
         return out.concat([{ wait: 200, say: easy ? 'All set. Bake!' : NUM ? 'So it needs ' + amt(ans) + ' more.' : toHour > 0 && rest > 0 ? toHour + ' and ' + rest + ' make ' + ans + ' minutes.' : 'That is ' + stop.join(', ') + ': ' + ans + ' minutes.' }]);
       };
       var face = function (m, glow) {
@@ -192,7 +192,7 @@
     });
     // lessons ("Watch one first!" and "Let's do one together"): the hand plays a sister round, an earlier one or one the child will not meet. Nothing in it is counted.
     var demo = function (i, easy) {
-      var open = rounds.slice(0, last), alts = (rounds[last].alt || []).filter(function (o) { return o !== used[last]; }), pool = easy ? open.slice(i + 1).concat(alts) : open.slice(0, i).concat(alts, open.slice(i + 1));
+      var open = rounds.slice(0, last), alts = (rounds[last].alt || []).filter(function (o) { return o !== used[last]; }), pool = easy ? open.slice(i + 1).concat(alts) : open.slice(0, i).reverse().concat(alts, open.slice(i + 1));
       var o = pool.filter(function (x) { return x !== used[i] && NUM || (function (a, b) { return a[0] === a[1] ? b[0] === b[1] : b[0] !== b[1]; })([used[i]['in'], used[i].out].map(parseFloat), [x['in'], x.out].map(parseFloat)); })[0] || used[i], P = build(Object.assign({}, o, { teach: 2 }), Math.min(i, last - 1), false, 'an example', true);
       P.same = o === used[i]; P.solution = function () { return P.talk(easy); }; return P;
     };

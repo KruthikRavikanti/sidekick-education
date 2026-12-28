@@ -97,6 +97,7 @@
         gated: opens, talk: talk, askNow: function () { return lines().join(' '); }, comeBack: function () { again = this.back = true; },   // after a lesson: no opening step again, and the help stays on
         setup: function (stage, sk) {
           var self = this, gate = opens && !again, on = r.acts ? r.start : 0, replay = false, lit = [], won = false, wave = 0, started = !gate, moved = false, help = again, pairs = false, k;
+          var act = 0, after = function (k) { return r.start + r.ch.slice(0, k + 1).reduce(function (a, d) { return a + d; }, 0); };   // act: the line of the story that is being played, after(k): how many are on stage when line k is over
           var p = function () { return PUPPETS[kind][0]; }, q = function () { return PUPPETS[(kind + 1) % PUPPETS.length][0]; };
           // the theater
           stage.block({ x: 0, y: 0, w: 100, h: 104, color: '#3b2a4a', round: 0, z: 1 });
@@ -124,9 +125,9 @@
           var change = function (d) {
             if (won) return;
             if (!started) { tell('Pick your puppet first!'); return; }
-            if (replay) { replay = false; on = r.start; }          // a tap during the replay starts again from the top of the story
+            if (replay) { replay = false; on = r.start; act = 0; }          // a tap during the replay starts again from the top of the story
             var next = on + d; if (next < 0 || next > MAX) { (d > 0 ? inC : outC).shake(); sound('no'); return; }
-            wave += 1; on = next; moved = true; pairs = false; ask.set(story()); draw(); sound(d > 0 ? 'pop' : 'tick'); feel('👀');
+            wave += 1; on = next; moved = true; if (act < r.ch.length && on === after(act)) act += 1; pairs = false; ask.set(story()); draw(); sound(d > 0 ? 'pop' : 'tick'); feel('👀');
             var f = stage.sprite({ emoji: p(), size: 8, x: d > 0 ? 12 : 50, y: 70, z: 30 }); sk.after(30, function () { f.moveTo(d > 0 ? 50 : 88, 70); }); sk.after(330, function () { f.remove(); });
           };
           var inC = r.acts ? stage.sprite({ id: 'in', html: curtain(false, 'IN'), w: 18, h: 52, x: 9, y: 60, z: 5, label: 'Left curtain. Tap to bring one puppet on stage.', tap: function () { change(1); } }) : null;
@@ -163,10 +164,10 @@
           var mark = function (good) { if (!example && tally[index] === undefined) tally[index] = good; };
           var hand = stage.sprite({ emoji: '👆', size: 8, x: 50, y: 50, z: 25, float: true }); hand.el.style.pointerEvents = 'none'; hand.hide();
           var point = function () {
-            if (solo || won || pairs) { hand.hide(); return; }
+            if (solo || won || pairs || example) { hand.hide(); return; }
             var at = null;
             if (!started) at = [15, 101];
-            else if (r.acts) { if (teach >= 2 ? on !== r.ans : !moved) at = [(teach >= 2 ? on < r.ans : r.ch[0] > 0) ? 13 : 95, 72]; }
+            else if (r.acts) { if (teach >= 2 ? act < r.ch.length : !moved) at = [(teach >= 2 ? on < after(act) : r.ch[0] > 0) ? 13 : 95, 72]; }   // the hand follows the story, one line after the other
             else if (teach >= 2 ? lit.length < r.ans : !moved) { var free = rows.filter(function (it) { return it.row === 'a' && it.i >= r.b && lit.indexOf(it.id) < 0; })[0]; if (free) at = [free.sp.x + 3, 60]; }
             if (at) { hand.show(); hand.moveTo(at[0], at[1]); } else hand.hide();
           };
@@ -190,11 +191,11 @@
               sk.after(4200, function () { if (mine !== wave || won) return; pairs = false; draw(); ask.set(story()); });
               return;
             }
-            if (solo) { on = r.start; moved = false; draw(); ask.set('That is not how it ends!'); sk.after(2600, function () { if (mine !== wave || won) return; ask.set(story()); }); return; }
+            if (solo) { on = r.start; act = 0; moved = false; draw(); ask.set('That is not how it ends!'); sk.after(2600, function () { if (mine !== wave || won) return; ask.set(story()); }); return; }
             // the story is performed properly, one puppet at a time, then the stage is set back to the start
             on = r.start; replay = true; draw(); ask.set('Watch the story!');
             r.ch.forEach(function (d) { for (var i = 0; i < Math.abs(d); i++) { t += 340; (function (s) { sk.after(t, function () { if (mine !== wave || won) return; on += s; draw(); sound(s > 0 ? 'pop' : 'tick'); }); })(d > 0 ? 1 : -1); } t += 500; });
-            sk.after(t + 1500, function () { if (mine !== wave || won) return; replay = false; on = r.start; moved = false; draw(); ask.set(story()); });
+            sk.after(t + 1500, function () { if (mine !== wave || won) return; replay = false; on = r.start; act = 0; moved = false; draw(); ask.set(story()); });
           };
           onDone = function () {
             won = true; wave += 1; mark(sk.round.attempts <= 1); feel('🎉'); sound('yes'); hand.hide(); help = true;
@@ -223,7 +224,7 @@
     });
     // lessons ("Watch one first!" and "Let's do one together"): the hand plays a sister round, an earlier one or one the child will not meet. Nothing in it is counted.
     var demo = function (i, easy) {
-      var open = rounds.slice(0, last), alts = (rounds[last].alt || []).filter(function (o) { return o !== used[last]; }), pool = easy ? open.slice(i + 1).concat(alts) : open.slice(0, i).concat(alts, open.slice(i + 1));
+      var open = rounds.slice(0, last), alts = (rounds[last].alt || []).filter(function (o) { return o !== used[last]; }), pool = easy ? open.slice(i + 1).concat(alts) : open.slice(0, i).reverse().concat(alts, open.slice(i + 1));
       var o = pool.filter(function (x) { return x !== used[i] && Array.isArray(x.acts) === Array.isArray(used[i].acts) && (!x.acts || x.acts.slice(1).map(function (d) { return d > 0; }).join() === used[i].acts.slice(1).map(function (d) { return d > 0; }).join()); })[0] || used[i], P = build(Object.assign({}, o, { teach: 2 }), Math.min(i, last - 1), false, 'an example', true);
       P.same = o === used[i]; P.solution = function () { return P.talk(easy); }; return P;
     };

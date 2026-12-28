@@ -68,13 +68,13 @@
       // what the hand says while it plays: `easy` is the example that opens the game (what to do), else the lesson (why it works)
       var talk = function (easy) {
         if (count) return [{ tap: 'pack', say: easy ? 'Ten loose toys fill one box. Tap Pack 10.' : r.loose + ' loose toys! Ten of them fill one box.' }]
-          .concat({ tap: 'upT', times: T10, say: easy ? 'Count the boxes. Turn the tens dial to ' + T10 + '.' : T10 === 1 ? '1 box is 1 ten. So the tens dial says 1.' : 'Now ' + T10 + ' boxes: ' + T10 + ' tens. The tens dial says ' + T10 + '.' }, ONE ? { tap: 'upO', times: ONE, say: easy ? 'Count the loose toys. Turn the ones dial to ' + ONE + '.' : ONE + (ONE === 1 ? ' toy is' : ' toys are') + ' still loose. Those are the ones.' } : [], { wait: 200, say: easy ? 'The dials say ' + r.n + '. That many!' : T10 + (T10 === 1 ? ' ten and ' : ' tens and ') + ONE + (ONE === 1 ? ' one' : ' ones') + ': ' + r.n + ' toys.' });
+          .concat({ tap: 'upT', times: T10, say: easy ? 'Count the boxes. Turn the tens dial to ' + T10 + '.' : T10 === 1 ? '1 box is 1 ten. So the tens dial says 1.' : 'Now ' + T10 + ' boxes: ' + T10 + ' tens. The tens dial says ' + T10 + '.' }, ONE ? { tap: 'upO', times: ONE, say: easy ? 'Count the loose toys. Turn the ones dial to ' + ONE + '.' : ONE === 1 ? '1 toy is still loose. That is 1 one.' : ONE + ' toys are still loose. Those are the ones.' } : [], { wait: 200, say: easy ? 'The dials say ' + r.n + '. That many!' : T10 + (T10 === 1 ? ' ten and ' : ' tens and ') + ONE + (ONE === 1 ? ' one' : ' ones') + ': ' + r.n + ' toys.' });
         return [{ tap: 'moreBox', times: r.cap, say: easy ? 'Tap + under Boxes until your truck is full.' : FRIEND + ' has ' + r.boxes + ' boxes. Only ' + r.cap + (r.cap === 1 ? ' fits' : ' fit') + ' on our truck.' }, { tap: 'moreTen', times: r.fewer, say: easy ? 'The middle + loads ten loose toys at once.' : r.fewer === 1 ? 'One box stays here. Its 10 toys ride loose!' : 'Two boxes stay here. Their 20 toys ride loose!' }]
           .concat(r.loose ? { tap: 'moreToy', times: r.loose, say: easy ? 'The last + loads one loose toy.' : 'And ' + FRIEND + '’s ' + r.loose + ' loose ' + (r.loose === 1 ? 'toy comes too.' : 'toys come too.') } : [], { wait: 200, say: easy ? 'Both trucks carry the same. Drive off!' : r.cap + (r.cap === 1 ? ' ten and ' : ' tens and ') + (r.n - r.cap * 10) + ' ones. Still ' + r.n + ' toys!' });
       };
       var askFor = function () {
         var t = TOYS[toy][1];
-        return str(o.ask || (count ? 'This truck has ' + r.boxes + (r.boxes === 1 ? ' box' : ' boxes') + ' of ten and ' + r.loose + ' loose ' + t + '. How many ' + t + ' is that?'
+        return str(o.ask || (count && !r.boxes ? r.loose + ' loose ' + t + ' roll around! Pack ten. How many tens and ones is that?' : count ? 'This truck has ' + r.boxes + (r.boxes === 1 ? ' box' : ' boxes') + ' of ten and ' + r.loose + ' loose ' + t + '. How many ' + t + ' is that?'
           : FRIEND + ' packed ' + (teach >= 1 ? r.n + ' ' + t + ': ' : '') + r.boxes + (r.boxes === 1 ? ' box' : ' boxes') + ' and ' + r.loose + ' loose. Your truck fits only ' + r.cap + (r.cap === 1 ? ' box' : ' boxes') + '. Load the same number of ' + t + '.'));
       };
       return {
@@ -87,8 +87,8 @@
             : teach === 1 ? 'Same number of toys, ' + (r.fewer === 1 ? 'one box' : r.fewer + ' boxes') + ' fewer. How many have to ride loose?'
             : 'Nothing is counted for you now. Load your truck so it carries just as many toys.')),
         hints: hints.slice(0, 3),
-        win: solo ? '' : str(o.win || (count ? r.boxes + ' boxes and ' + r.loose + ' loose is ' + r.n + '. Ten of the loose toys make one more box.' : r.n + ' is ' + r.boxes + ' tens and ' + r.loose + ' ones. It is also ' + r.cap + ' tens and ' + (r.n - r.cap * 10) + ' ones.')),
-        talk: talk, askNow: askFor, comeBack: function () { again = this.back = true; },   // after a lesson: no opening step again, and the help stays on
+        win: solo ? '' : str(o.win || (count && !r.boxes ? 'Yes! ' + r.n + ' is 1 ten and ' + (r.loose - 10) + (r.loose === 11 ? ' one.' : ' ones.') : count ? r.boxes + ' boxes and ' + r.loose + ' loose is ' + r.n + '. Ten of the loose toys make one more box.' : r.n + ' is ' + r.boxes + ' tens and ' + r.loose + ' ones. It is also ' + r.cap + ' tens and ' + (r.n - r.cap * 10) + ' ones.')),
+        talk: talk, askNow: function () { return count ? askFor() : FRIEND + ' packed ' + r.n + ' ' + TOYS[toy][1] + '. Load just as many, with ' + (r.fewer === 1 ? 'one box' : 'two boxes') + ' fewer.'; }, comeBack: function () { again = this.back = true; },   // after a lesson: no opening step again, and the help stays on
         setup: function (stage, sk) {
           var H = count ? 100 : 116, A = { b: r.boxes, l: r.loose }, B = { b: 0, l: 0 }, num = [0, 0, 0], won = false, wave = 0, counted = teach >= 1 || again, lineup = false, askText = askFor(), k;
           stage.block({ x: 0, y: 0, w: 100, h: H, color: 'linear-gradient(#bfe6ff 0%, #e6f6ff 30%, #a7d99a 30%, #8fcf86 100%)', round: 0, z: 1 });
@@ -221,7 +221,7 @@ dialBox.forEach(function (sp, k) { var lead = num.slice(0, k + 1).every(function
     });
     // lessons ("Watch one first!" and "Let's do one together"): the hand plays a sister round, an earlier one or one the child will not meet. Nothing in it is counted.
     var demo = function (i, easy) {
-      var open = rounds.slice(0, last), alts = (rounds[last].alt || []).filter(function (o) { return o !== used[last]; }), pool = easy ? open.slice(i + 1).concat(alts) : open.slice(0, i).concat(alts, open.slice(i + 1));
+      var open = rounds.slice(0, last), alts = (rounds[last].alt || []).filter(function (o) { return o !== used[last]; }), pool = easy ? open.slice(i + 1).concat(alts) : open.slice(0, i).reverse().concat(alts, open.slice(i + 1));
       var o = pool.filter(function (x) { return x !== used[i] && !x.count === !used[i].count && !x.cap === !used[i].cap; })[0] || used[i], P = build(Object.assign({}, o, { teach: 2 }), Math.min(i, last - 1), false, 'an example', true);
       P.same = o === used[i]; P.solution = function () { return P.talk(easy); }; return P;
     };

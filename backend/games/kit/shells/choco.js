@@ -147,7 +147,7 @@
             note.set({ html: show && give.length ? '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;gap:1cqw;color:' + INK + ';font:700 3.6cqw/1 Fredoka,sans-serif;white-space:nowrap">🎁 ' + give.length + ' of ' + cuts + ' rows' + (pieces && part ? ' = ' + (give.length * r.c) + ' of ' + (cuts * r.d) + ' pieces' : '') + '</div>' : '', w: 90, h: 9.4 });
             state.data.cuts = cuts; state.data.give = give.length; state.data.moved = give.length > 0; state.data.started = started();
             var at = null;
-            if (!solo && !won) {
+            if (!solo && !won && !example) {
               if (step === 0) at = [33, 64]; else if (step === 1) at = [79, 64]; else if (step === 2) at = [21, 112];
               else if (teach >= 2 ? cuts !== r.b : cuts === 1 && !give.length) at = cuts > r.b && teach >= 2 ? [15, 109] : [84, 109];
               else if (teach >= 2 ? give.length < r.a : !give.length) { var free = 0; while (give.indexOf(free) >= 0) free += 1; at = [BX + 20, BY - BH / 2 + (free + 0.5) * BH / cuts + 4]; }
@@ -189,7 +189,7 @@
     });
     // lessons ("Watch one first!" and "Let's do one together"): the hand plays a sister round, an earlier one or one the child will not meet. Nothing in it is counted.
     var demo = function (i, easy) {
-      var open = rounds.slice(0, last), alts = (rounds[last].alt || []).filter(function (o) { return o !== used[last]; }), pool = easy ? open.slice(i + 1).concat(alts) : open.slice(0, i).concat(alts, open.slice(i + 1));
+      var open = rounds.slice(0, last), alts = (rounds[last].alt || []).filter(function (o) { return o !== used[last]; }), pool = easy ? open.slice(i + 1).concat(alts) : open.slice(0, i).reverse().concat(alts, open.slice(i + 1));
       var o = pool.filter(function (x) { return x !== used[i] && x.of.length === used[i].of.length && (x.of[0][0] === 1) === (used[i].of[0][0] === 1); })[0] || used[i], P = build(Object.assign({}, o, { teach: 2 }), Math.min(i, last - 1), false, 'an example', true);
       P.same = o === used[i]; P.solution = function () { return P.talk(easy); }; return P;
     };

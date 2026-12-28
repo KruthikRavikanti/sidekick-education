@@ -104,7 +104,7 @@
           : 'The register is blank now. Count what you put on the counter before you pay.'),
         hints: hints.slice(0, 3),
         win: solo ? '' : str(o.win || 'Sold! ' + fmt(r.price) + ' exactly, and ' + fmt(r.have - r.price) + ' is still in the piggy bank.'),
-        talk: talk, asksLeft: askLeft, askNow: askFor, comeBack: function () { again = this.back = true; },   // after a lesson: no opening step again, and the help stays on
+        talk: talk, asksLeft: askLeft, askNow: function () { return 'The ' + toyOf(index)[1] + ' costs ' + fmt(r.price) + '. You have ' + fmt(r.have) + '. Pay exactly' + (askLeft ? ', then say what is left.' : '!'); }, comeBack: function () { again = this.back = true; },   // after a lesson: no opening step again, and the help stays on
         setup: function (stage, sk) {
           var w = r.wallet.slice(), p = split(0, cols), leftD = askLeft ? split(0, cols) : null, won = false, wave = 0, showTotal = teach >= 1 || again, missed = again, askText = askFor(), k;
           stage.block({ x: 0, y: 0, w: 100, h: H, color: 'linear-gradient(#e8f6f3 0%, #e8f6f3 ' + (7524 / H).toFixed(1) + '%, #d9b98a ' + (7524 / H).toFixed(1) + '%)', round: 0, z: 1 });
@@ -136,7 +136,7 @@
           };
           var nowText = function () {
             var n = next();
-            if (teach < 1) return askText;
+            if (teach < 1 || example) return askText;
             if (n.pay) return 'That is the exact price. Tap Pay!';
             if (n.left) return 'Step 2: the price is on the counter. Count the coins still in your piggy bank and set how much is left.';
             if (n.back != null) return 'Too many ' + den[n.back].many + ' on the counter. Tap them to take one back.';
@@ -158,7 +158,7 @@
             return '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;cursor:pointer;background:' + (mine ? 'rgba(255,255,255,.95)' : '#f7e3c4') + ';border:.45cqw ' + (mine ? 'solid #d9d2bd' : 'dashed #b98a54') + ';border-radius:3cqw;padding:.6cqw .4cqw;overflow:hidden">'
               + (mine ? '<div style="font:600 2.7cqw/1.25 Fredoka,sans-serif;color:#6b6252">' + d.many.charAt(0).toUpperCase() + d.many.slice(1) + (teach >= 1 ? ' · ' + d.tag + ' each' : '') + '</div>' : '')
               + '<div style="flex:1;display:grid;grid-template-columns:repeat(' + (bill ? 3 : 5) + ',auto);gap:.4cqw;align-content:center;justify-content:center">' + out + '</div>'
-              + (showTotal ? '<div style="font:700 2.9cqw/1.2 Fredoka,sans-serif;color:' + INK + ';background:' + (mine ? '#eef6ff' : '#fff') + ';border-radius:99px;padding:0 1.4cqw">' + count + '</div>' : '') + '</div>';
+              + (showTotal ? '<div style="font:700 ' + (cols === 3 && teach === 2 ? 2.4 : 2.9) + 'cqw/1.2 Fredoka,sans-serif;white-space:nowrap;color:' + INK + ';background:' + (mine ? '#eef6ff' : '#fff') + ';border-radius:99px;padding:0 1.4cqw">' + count + '</div>' : '') + '</div>';
           };
           stage.label({ text: 'Your piggy bank', x: 50, y: 37.9, size: 2.9, z: 5 });
           var move = function (i, d) {   // d = 1: pay with one coin. d = -1: take one back.
@@ -215,7 +215,7 @@
             till.data.w = w.slice(); till.data.p = p.slice(); till.data.pick = leftVal();
             // the step line, and the hand on the one thing to tap
             if (wave !== told && !won) ask.set(nowText());
-            var n = next(), at = teach < 1 || won ? null : n.coin != null ? [CX[n.coin] + PW / 2 - 3.4, WY + WH / 2 - 2.6] : n.brk != null ? [keys[n.brk * 2].sp.x + 4, EY + 4.4] : n.back != null ? [CX[n.back] + PW / 2 - 3.4, CY + CH / 2 - 2.6] : n.left && teach === 2 ? [LX[0] + 14, 124] : null;
+            var n = next(), at = teach < 1 || won || example ? null : n.coin != null ? [CX[n.coin] + PW / 2 - 3.4, WY + WH / 2 - 2.6] : n.brk != null ? [keys[n.brk * 2].sp.x + 4, EY + 4.4] : n.back != null ? [CX[n.back] + PW / 2 - 3.4, CY + CH / 2 - 2.6] : n.left && teach === 2 ? [LX[0] + 14, 124] : null;
             if (at) { hand.show(); hand.moveTo(at[0], at[1]); } else hand.hide();
           };
           draw();
@@ -271,9 +271,10 @@
       used[i] = pick; return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
     });
     // lessons ("Watch one first!" and "Let's do one together"): the hand plays a sister round, an earlier one or one the child will not meet. Nothing in it is counted.
+    var brks = function (x) { return plan(read(x, 'an example')).filter(function (s) { return /^break/.test(s.tap); }).length; };   // how many coins have to be broken
     var demo = function (i, easy) {
-      var open = rounds.slice(0, last), alts = (rounds[last].alt || []).filter(function (o) { return o !== used[last]; }), pool = easy ? open.slice(i + 1).concat(alts) : open.slice(0, i).concat(alts, open.slice(i + 1));
-      var o = pool.filter(function (x) { return x !== used[i] && (function () { try { build(Object.assign({}, x, { teach: 2, left: made[i].asksLeft }), 0, false, 'an example', true); return true; } catch (e) { return false; } })(); })[0] || used[i], P = build(Object.assign({}, o, { teach: 2, left: made[i].asksLeft }), Math.min(i, last - 1), false, 'an example', true);
+      var open = rounds.slice(0, last), alts = (rounds[last].alt || []).filter(function (o) { return o !== used[last]; }), pool = easy ? open.slice(i + 1).concat(alts) : open.slice(0, i).reverse().concat(alts, open.slice(i + 1));
+      var o = pool.filter(function (x) { return x !== used[i] && brks(x) === brks(used[i]) && (function () { try { build(Object.assign({}, x, { teach: 2, left: made[i].asksLeft }), 0, false, 'an example', true); return true; } catch (e) { return false; } })(); })[0] || used[i], P = build(Object.assign({}, o, { teach: 2, left: made[i].asksLeft }), Math.min(i, last - 1), false, 'an example', true);
       P.same = o === used[i]; P.solution = function () { return P.talk(easy); }; return P;
     };
     return { demo: demo, title: spec.title, emoji: spec.emoji || '🐷', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🏆', rounds: made };

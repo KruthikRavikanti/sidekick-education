@@ -50,8 +50,9 @@
       var talk = function (easy) {
         var two = r.scale > 1, best = r.votes.indexOf(Math.max.apply(null, r.votes)), sq = function (n) { return n + (n === 1 ? ' square' : ' squares'); };
         var list = function (n) { var l = [], v; for (v = r.scale; v <= n; v += r.scale) l.push(v); return l.join(', '); };
+        var two2 = function (k) { return pets[k] + ' has ' + r.votes[k] + (r.ans[k] === 1 ? ' votes: just 1 square.' : (k === 1 ? '. Count by 2s: ' : ': ') + list(r.votes[k]) + '. That is ' + sq(r.ans[k]) + '.'); };
         return bars(r.ans).map(function (s, i) { return Object.assign({ say: easy ? ['Count one kind of pet. Each tap on + adds a square.', 'Then count the next kind.', 'And the last kind.'][i]
-          : two ? ['One square is 2 votes. ' + pets[0] + ' has ' + r.votes[0] + ': that is ' + sq(r.ans[0]) + '.', pets[1] + ' has ' + r.votes[1] + '. Count by 2s: ' + list(r.votes[1]) + '. ' + sq(r.ans[1]).replace(/^s/, 'S') + '.', pets[2] + ' has ' + r.votes[2] + '. ' + list(r.votes[2]) + ': ' + sq(r.ans[2]) + '.'][i]
+          : two ? ['One square is 2 votes. ' + pets[0] + ' has ' + r.votes[0] + ': that is ' + sq(r.ans[0]) + '.', two2(1), two2(2)][i]
           : ['Count only ' + pets[0] + ': ' + r.votes[0] + '. Its bar goes ' + sq(r.votes[0]) + ' up.', 'Now only ' + pets[1] + ': ' + r.votes[1] + '. One square for each vote.', 'And ' + pets[2] + ': ' + sq(r.votes[2]) + ' for ' + r.votes[2] + (r.votes[2] === 1 ? ' vote.' : ' votes.')][i] }, s); })
           .concat([{ wait: 200, say: easy ? 'Every pet has its bar. Count it!' : two ? 'Read the numbers at the side: they say the votes.' : 'The tallest bar has the most votes. ' + pets[best] + ' wins!' }]);
       };
@@ -115,7 +116,7 @@
             park.set({ html: parkHtml(), w: 94, h: 30 }); graph.set({ html: graphHtml(), w: 80, h: 46 });
             state.data.key = String(h); state.data.moved = moved; state.data.started = started();
             var at = null, i;
-            if (!solo && !won) { if (!started()) at = [70, 121]; else if (teach >= 2) { for (i = 0; i < 3; i++) if (h[i] !== r.ans[i]) { at = [GX[i] + (h[i] < r.ans[i] ? 5.8 : -5.8) + 3, 123]; break; } } else if (!moved) at = [GX[0] + 8.8, 123]; }
+            if (!solo && !won && !example) { if (!started()) at = [70, 121]; else if (teach >= 2) { for (i = 0; i < 3; i++) if (h[i] !== r.ans[i]) { at = [GX[i] + (h[i] < r.ans[i] ? 5.8 : -5.8) + 3, 123]; break; } } else if (!moved) at = [GX[0] + 8.8, 123]; }
             if (at) { hand.show(); hand.moveTo(at[0], at[1]); } else hand.hide();
           };
           draw();
@@ -155,7 +156,7 @@
     });
     // lessons ("Watch one first!" and "Let's do one together"): the hand plays a sister round, an earlier one or one the child will not meet. Nothing in it is counted.
     var demo = function (i, easy) {
-      var open = rounds.slice(0, last), alts = (rounds[last].alt || []).filter(function (o) { return o !== used[last]; }), pool = easy ? open.slice(i + 1).concat(alts) : open.slice(0, i).concat(alts, open.slice(i + 1));
+      var open = rounds.slice(0, last), alts = (rounds[last].alt || []).filter(function (o) { return o !== used[last]; }), pool = easy ? open.slice(i + 1).concat(alts) : open.slice(0, i).reverse().concat(alts, open.slice(i + 1));
       var o = pool.filter(function (x) { return x !== used[i] && (x.scale || 1) === (used[i].scale || 1); })[0] || used[i], P = build(Object.assign({}, o, { teach: 2 }), Math.min(i, last - 1), false, 'an example', true);
       P.same = o === used[i]; P.solution = function () { return P.talk(easy); }; return P;
     };
