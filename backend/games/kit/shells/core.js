@@ -88,15 +88,18 @@
     return make(spec);
   };
   S.shell.add = function (name, make) { SHELLS[name] = make; };
-  // read a line aloud with the device's own voice (no files, no network). Does nothing where there is no voice.
+  // The device's robot voice is OFF (Deesha: "the robot voice sucks"). Games talk with words, pictures and music. `Sidekick.shell.voice = true`
+  // turns it back on; a real recorded voice could take this place one day. While it is off the speaker buttons are not shown.
   function speak(text) {
+    if (!S.shell.voice) return false;
     try {
       var w = window, u; if (!w.speechSynthesis || !w.SpeechSynthesisUtterance) return false;
       w.speechSynthesis.cancel(); u = new w.SpeechSynthesisUtterance(String(text).replace(/\{(\d+)\/(\d+)\}/g, '$1 over $2').replace(/[^\x20-\x7E]/g, ' ')); u.rate = 0.9; w.speechSynthesis.speak(u); return true;
     } catch (e) { return false; }
   }
   // a speaker button for the ask card: tap it to hear the line again. `say` returns the line to read.
-  function ear(stage, say, hidden) { return stage.sprite({ id: 'ear', emoji: '🔊', size: 8.8, x: 90, y: 15.5, z: 8, hidden: !!hidden, label: 'Hear it read aloud', tap: function (sp) { sp.pop(); speak(say()); } }); }
+  function ear(stage, say, hidden) { return mutes(stage.sprite({ id: 'ear', emoji: '🔊', size: 8.8, x: 90, y: 15.5, z: 8, hidden: !!hidden, label: 'Hear it read aloud', tap: function (sp) { sp.pop(); speak(say()); } })); }
+  function mutes(sp) { if (!S.shell.voice) sp.el.style.display = 'none'; return sp; }
 
   // ------------------------------------------------------------------ the common frame of the newer shells
   // A shell written with `build` supplies only what is its own: how to read a round, the picture, what a miss and a
@@ -182,7 +185,7 @@
           var host = stage.sprite({ emoji: val(cfg.host, G) || '🤖', size: 9, x: 11, y: 15.5, z: 6, float: true, label: cfg.hostLabel || 'Your helper' });
           var mood = stage.sprite({ emoji: '💭', size: 4.2, x: 17.5, y: 10.4, z: 7 }), feel = function (e) { mood.set({ emoji: e }).pop(); };
           var line = function () { return step === 2 ? askFor() : lines[step]; };
-          var ask = stage.label({ id: 'ask', text: line(), x: cfg.ear || cfg.playTaps ? 53 : 58, y: 15.5, w: cfg.ear || cfg.playTaps ? 62 : 72,   // room at the right for the speaker, or for a lesson shell's replay key
+          var ask = stage.label({ id: 'ask', text: line(), x: (cfg.ear && S.shell.voice) || cfg.playTaps ? 53 : 58, y: 15.5, w: (cfg.ear && S.shell.voice) || cfg.playTaps ? 62 : 72,   // room at the right for the speaker, or for a lesson shell's replay key
             size: cfg.askSize || 4.4, z: 5 });
           if (cfg.ear) ear(stage, line);
           var state = stage.sprite({ id: 'state', html: '', w: 1, h: 1, x: 1, y: 1, z: 1, data: {} }); state.el.style.pointerEvents = 'none'; d = state.data;

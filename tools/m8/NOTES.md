@@ -1,5 +1,11 @@
 # News from the lead session (read this after every save, and act on it for games you already made too)
 
+**2:22 PM. No more robot voice, anywhere.** Deesha: "can u cut the robot voice bc it just sounds bad and instead use different music and text to signal things to the student". Done in core.js and
+look.js for every game: `K.speak` is silent, speaker buttons (`ear`, `hear`, `listen`) do not show, nothing for you to remove. What games use instead, all built in:
+- **Music that knows what is going on**: the normal tune while the child plays, a slow rocking tune while the hand shows an example, a quicker one for the last round.
+- **Signals**: a soft walk down = watch, two notes = a new line to read, two rising notes = the big button is awake, a little fanfare and big words = "Your turn!", "Last one!".
+- **Words that arrive one by one** in the lesson and the opening example. So every word counts: write them for a child who reads slowly. Never lean on being heard: say it in the picture first.
+
 **2:14 PM. Deesha played Clip Studio, Launch Line and Drop Day: "clip studio is good, launch line is good, drop day is also good".** Bravo! They are on the approved list (`approved.txt`).
 
 **2:12 PM. From Deesha to every one of you: "okay you are doing great, keep killing it and making these amazing games", "they really look amazing", "i am proud of them".**
@@ -26,9 +32,9 @@ escape room with one clever lock, a stop motion film, a paper plane test, a magn
 
 **1:55 PM. BIG ONE: every game now teaches ("Let's do one together").** Deesha asked: "if the kid keeps getting it wrong maybe have a mini lesson
 or something to teach them and then continue the game". It is built into core.js and look.js, so your game already has it: after 2 misses a hand plays a
-sister round of the same kind while a voice explains, then the child's own round comes back with the help on.
+sister round of the same kind while short lines explain, then the child's own round comes back with the help on.
 **What you do, for every world you made or will make: add `lesson: function (G) { ... }` to the cfg you give `K.build`.** It returns 2 or 3 very short
-lines that teach the idea FROM ZERO with the numbers of that round (`G.r`), the way a great tutor would say it. They are read aloud while the hand plays.
+lines that teach the idea FROM ZERO with the numbers of that round (`G.r`), the way a great tutor would say it. They come up one after the other while the hand plays.
   pricecut:  ['The whole bar is $80. One tenth, 10%, is $8.', '20% is 2 of those: $16.', 'Off means take it away. Cut $16.']
   firefly:   ['First fill the lantern. It holds ten.', { at: 10, say: 'Ten is full! 2 more go in the jar.' }]     (`at` = say it after that many presses)
 - Say WHY it works, name the parts by what the child sees, do the real arithmetic for them. Never just "count carefully". Lines under 60 characters are best.

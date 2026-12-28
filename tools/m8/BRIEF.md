@@ -106,4 +106,4 @@ You own your worlds. Nobody is grading a checklist: a kid either begs for one mo
 
 ## Every world teaches
 Give `K.build` a `lesson: function (G)`: 2 or 3 short lines, made from the numbers in `G.r`, that teach the idea from zero. After two misses the game plays a
-sister round by itself and reads them aloud ("Let's do one together"). `python3 tools/m8/lesson.py --look <slug>` must say OK. Examples: pricecut.js, firefly.js, laserslice.js.
+sister round by itself and shows them line by line ("Let's do one together"). `python3 tools/m8/lesson.py --look <slug>` must say OK. Examples: pricecut.js, firefly.js, laserslice.js.

@@ -296,18 +296,27 @@
       else if (kind === 'toot') { osc('triangle', hz(0), t, .16, .14); osc('triangle', hz(7), t + .16, .34, .15); osc('triangle', hz(4), t + .16, .34, .09); }
       else if (kind === 'yes') { run = 0; [0, 4, 7, 12, 16].forEach(function (n, i) { note(n, t + i * .085, .17); }); [12, 16, 19, 24].forEach(function (n) { note(n, t + .46, .08); }); hiss(t + .42, .5, .05, 6500, .6, 'highpass'); }
       else if (kind === 'start') { [0, 7, 12].forEach(function (n, i) { note(n, t + i * .1, .15); }); }
+      else if (kind === 'page') { note(7, t, .09); note(12, t + .07, .08); }                                      // a new line to read
+      else if (kind === 'watch') { [12, 9, 7, 4].forEach(function (n, i) { note(n, t + i * .13, .13); }); }        // eyes here: a soft walk down
+      else if (kind === 'turn') { [0, 4, 7].forEach(function (n, i) { note(n, t + i * .09, .17); }); [12, 16].forEach(function (n) { note(n, t + .3, .16); }); osc('sine', hz(-12), t + .3, .5, .16); }   // your turn!
+      else if (kind === 'ready') { note(7, t, .1); note(14, t + .09, .11); }                                       // the big button is awake
       else if (kind === 'press') osc('sine', 330, t, .09, .13, 210);
       else if (kind === 'go') place(t);
     } catch (e) { /* no sound on this device */ }
   }
   // soft music: two quiet hands on the world's instrument, never the same bar twice in a row
+  // mood: 'play' while the child works, 'watch' (slow, rocking) while the hand shows something, 'last' (quicker) for the last round
+  var mood = 'play', MOOD = { play: [92, [[0, 4, 7], [-3, 0, 4], [5, 9, 12], [7, 11, 14]]], watch: [66, [[5, 9, 12], [0, 4, 7], [2, 5, 9], [-5, -1, 2]]], last: [112, [[0, 4, 7], [5, 9, 12], [-3, 0, 4], [7, 11, 14]]] };
+  function tune(m) { if (m === 'play' && soloNow) m = 'last'; if (m === mood) return; mood = m; if (clockId) music(true); }
+  var soloNow = false;
   function music(on) {
     if (clockId) { clearInterval(clockId); clockId = null; } if (!on || quiet || reduced) return;
     try { if (!audio()) return; } catch (e) { return; }
-    var next = ac.currentTime + .4, chords = [[0, 4, 7], [-3, 0, 4], [5, 9, 12], [7, 11, 14]], step = 60 / 92 / 2; beat = 0;
-    clockId = setInterval(function () { try { if (doc.hidden || ac.state !== 'running') { next = ac.currentTime + .2; return; } while (next < ac.currentTime + .5) { var c = chords[Math.floor(beat / 8) % 4], b = beat % 8; if (b === 0) osc('sine', hz(c[0] - 24), next, 1.5, .16, null, musicBus); if (b === 3 || b === 6) note(c[1] - 12, next, .07, musicBus); if (b === 0 || tuneR() < .42) note(c[Math.floor(tuneR() * 3)] + (tuneR() < .3 ? 12 : 0), next, .09, musicBus); next += step; beat += 1; } } catch (e) { clearInterval(clockId); } }, 180);
+    var next = ac.currentTime + .4, slow = mood === 'watch', chords = MOOD[mood][1], step = 60 / MOOD[mood][0] / 2; beat = 0;
+    clockId = setInterval(function () { try { if (doc.hidden || ac.state !== 'running') { next = ac.currentTime + .2; return; } while (next < ac.currentTime + .5) { var c = chords[Math.floor(beat / 8) % 4], b = beat % 8; if (b === 0) osc('sine', hz(c[0] - 24), next, 1.5, .16, null, musicBus); if (slow) note(c[[0, 1, 2, 1, 2, 1, 2, 1][b]] - (b % 2 ? 0 : 12), next, .06, musicBus); else if (b === 3 || b === 6) note(c[1] - 12, next, .07, musicBus); if (!slow && (b === 0 || tuneR() < .42)) note(c[Math.floor(tuneR() * 3)] + (tuneR() < .3 ? 12 : 0), next, .09, musicBus); next += step; beat += 1; } } catch (e) { clearInterval(clockId); } }, 180);
   }
-  function duck(on) { try { if (musicBus) musicBus.gain.setTargetAtTime(on ? .06 : .26, ac.currentTime, .15); } catch (e) { /* fine */ } }
+  // big friendly words over the picture for a moment
+  function shout(wrap, text) { if (!wrap || !wrap.appendChild) return; var e = doc.createElement('div'); e.className = 'lk-shout' + (SLEEK ? ' sl' : ''); if (SLEEK) { e.style.setProperty('--acc', SLEEK.acc); e.style.setProperty('--accink', SLEEK.accInk); } e.innerHTML = '<b>' + text + '</b>'; wrap.appendChild(e); setTimeout(function () { e.remove(); }, 1700); }
 
   /* ---------------------------------------------------------------- styles */
   var CSS = [
@@ -343,6 +352,7 @@
     '.sleek .sk-check{min-height:58px;border-radius:14px;font-family:Lexend,Fredoka,sans-serif;font-weight:600;font-size:20px;color:var(--accink);background:var(--acc);box-shadow:none}.sleek .sk-check.next{color:#0c2a1b;background:#5ee0a0;box-shadow:none}.sleek .sk-check[disabled]{color:var(--soft);background:var(--panel);box-shadow:inset 0 0 0 1px var(--line)}.sleek .sk-hint{border-radius:14px;background:var(--panel);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);font-family:Lexend,Fredoka,sans-serif;font-weight:500;font-size:16px}.sleek .sk-back{font-family:Lexend,Fredoka,sans-serif;font-weight:400;font-size:16px;border-radius:14px;color:#14181f}.sleek .sk-back.good{background:#c9f5de}.sleek .sk-back.try{background:#ffe0cc}',
     '.sleek .sk-card{background:var(--bg2);box-shadow:none;border-radius:22px}.sleek .sk-card h1{color:var(--ink);font-family:Lexend,Fredoka,sans-serif;font-weight:700;letter-spacing:-.02em}.sleek .sk-card p{color:var(--soft);font-family:Lexend,Fredoka,sans-serif;font-weight:400;font-size:17px}.sleek .sk-card .lk-cover .lk-ch{bottom:7%;width:min(38vw,190px);height:min(38vw,190px)}',
     '.lk-teach{position:absolute;left:2%;right:2%;top:1.4cqw;z-index:46;box-sizing:border-box;min-height:21cqw;display:flex;align-items:center;gap:2.4cqw;padding:2cqw 3cqw;border-radius:4.4cqw;background:#fffdf2;border:.9cqw solid #ffb443;box-shadow:0 1.2cqw 0 rgba(70,34,8,.35),0 3cqw 6cqw rgba(40,18,4,.35);color:#4a2412}.lk-teach b{flex:1;font:600 5.2cqw/1.18 Fredoka,sans-serif}.lk-teach b.long{font-size:4.3cqw}.lk-teach .lk-film{font-style:normal;font-size:9cqw;line-height:1}.lk-teach button{flex:none;min-height:44px;min-width:52px;border:0;border-radius:99px;padding:0 12px;font:600 15px/1 Fredoka,sans-serif;color:#7a4a22;background:#ffe9c4;cursor:pointer}.lk-teach.sl{background:#141a26;border:.5cqw solid var(--acc,#7de3ff);color:#f4f7fb;box-shadow:0 3cqw 8cqw rgba(0,0,0,.55)}.lk-teach.sl b,.lk-teach.sl button{font-family:Lexend,sans-serif;font-weight:500}.lk-teach.sl b{font-size:4.5cqw}.lk-teach.sl b.long{font-size:3.8cqw}.lk-teach.sl button{background:rgba(255,255,255,.12);color:#fff}' +
+    '.lk-teach b span{display:inline-block;animation:lkWord .22s backwards}@keyframes lkWord{from{opacity:0;transform:translateY(35%)}}.lk-shout{position:absolute;inset:0;z-index:48;pointer-events:none;display:grid;place-items:center}.lk-shout b{font:700 11cqw/1 Fredoka,sans-serif;color:#4a1c04;background:#ffd45c;border:1cqw solid #fff;border-radius:99px;padding:3.4cqw 6cqw;box-shadow:0 2cqw 5cqw rgba(40,18,4,.4);animation:lkShout 1.7s both}.lk-shout.sl b{font:700 9cqw/1 Lexend,sans-serif;background:var(--acc,#ffd45c);color:var(--accink,#111);border:0;border-radius:4cqw}@keyframes lkShout{0%{opacity:0;transform:scale(.4) rotate(-6deg)}16%{opacity:1;transform:scale(1.08) rotate(2deg)}26%,74%{opacity:1;transform:none}100%{opacity:0;transform:scale(.92) translateY(-30%)}}' +
     '.lk-shield{position:absolute;inset:0;z-index:40;cursor:default;touch-action:manipulation}.lk-watching{outline:4px solid #ffb443;outline-offset:-4px;border-radius:inherit}.lk-ghost{position:absolute;z-index:70;width:0;height:0;pointer-events:none}.lk-ghost span{position:absolute;left:-19px;top:-5px;width:56px;height:56px;font-size:50px;line-height:56px;filter:drop-shadow(0 4px 5px rgba(0,0,0,.45));transform-origin:38% 8%}.lk-ghost::before{content:"";position:absolute;left:-26px;top:-26px;width:52px;height:52px;border-radius:50%;border:5px solid #fff;box-sizing:border-box;opacity:0}.lk-ghost.tap span{animation:lkTap .3s}.lk-ghost.tap::before{animation:lkRing .45s}.lk-ghost.hold span{transform:scale(.86)}.lk-ghost.hold::before{opacity:.8}@keyframes lkTap{40%{transform:scale(.8)}}@keyframes lkRing{0%{opacity:.95;transform:scale(.4)}100%{opacity:0;transform:scale(1.5)}}' +
     '.lk-pill{position:absolute;right:10px;z-index:60;min-height:56px;padding:0 24px;border:0;border-radius:99px;font:700 20px/1 Fredoka,sans-serif;color:#4a1c04;background:linear-gradient(#ffb885,#f2803f);box-shadow:0 5px 0 #c45d25,0 12px 24px rgba(40,18,4,.45),0 0 0 4px rgba(255,255,255,.75);cursor:pointer;animation:lk-ready 1.2s ease-in-out infinite}.lk-pill[hidden]{display:none}.lk-pill.next{color:#0b3d22;background:linear-gradient(#d5ea86,#a9c94c);box-shadow:0 5px 0 #7f9c2f,0 12px 24px rgba(40,18,4,.45),0 0 0 4px rgba(255,255,255,.75)}.lk-pill.sl{font-family:Lexend,Fredoka,sans-serif;font-weight:600;border-radius:16px;color:var(--accink,#14181f);background:var(--acc,#ffb020);box-shadow:0 10px 26px rgba(0,0,0,.5),0 0 0 3px rgba(255,255,255,.3)}.lk-pill.sl.next{color:#0c2a1b;background:#5ee0a0}',
     '.lk .sk-label{color:inherit}.lk .sk-badge{background:#8c4f9d}', '@media (prefers-reduced-motion:reduce){.lk *,.lk{animation:none!important}}'
@@ -388,7 +398,7 @@
     new IntersectionObserver(function (l) { var e = l[l.length - 1]; low = e.intersectionRect.bottom; }, { threshold: steps }).observe(host);
     var btn = null, eye = new IntersectionObserver(function (l) { seen = l[l.length - 1].intersectionRatio > 0.55; }, { threshold: [0, 0.55, 1] });
     pill.addEventListener('click', function () { if (btn && !btn.disabled) btn.click(); });
-    var tick = function () { var b = host.querySelector('.sk-bar .sk-check'); if (!host.isConnected) return; if (b !== btn) { if (btn) eye.unobserve(btn); btn = b; seen = true; if (b) eye.observe(b); } var want = !!(b && !b.disabled && !seen && low > 120 && b.offsetParent); if (!want) { since = 0; pill.hidden = true; } else { since += 1; if (since > 2) { if (pill.hidden) sound('ding'); pill.hidden = false; pill.textContent = b.textContent; pill.classList.toggle('next', b.classList.contains('next')); pill.style.top = Math.round(low - 68) + 'px'; pill.style.right = Math.max(8, Math.round(root.innerWidth - host.getBoundingClientRect().right + 10)) + 'px'; } } };
+    var slept = true, tick = function () { var b = host.querySelector('.sk-bar .sk-check'); if (!host.isConnected) return; if (b) { if (slept && !b.disabled && !b.classList.contains('next')) sound('ready'); slept = b.disabled; } if (b !== btn) { if (btn) eye.unobserve(btn); btn = b; seen = true; if (b) eye.observe(b); } var want = !!(b && !b.disabled && !seen && low > 120 && b.offsetParent); if (!want) { since = 0; pill.hidden = true; } else { since += 1; if (since > 2) { if (pill.hidden) sound('ding'); pill.hidden = false; pill.textContent = b.textContent; pill.classList.toggle('next', b.classList.contains('next')); pill.style.top = Math.round(low - 68) + 'px'; pill.style.right = Math.max(8, Math.round(root.innerWidth - host.getBoundingClientRect().right + 10)) + 'px'; } } };
     root.setInterval(tick, 200);
   }
   function cover(host, name, face) { var c = doc.createElement('div'); c.className = 'lk-cover'; c.innerHTML = '<div class="lk-scene">' + paint(name, 74) + '</div>' + (face || ''); host.insertBefore(c, host.firstChild); }
@@ -430,6 +440,8 @@
       else if (o && /^star\d$/.test(o.id || '') && o.x > 60) o = Object.assign({}, o, { size: 4.6, y: 1.9 });
       return mkSprite(o);
     };
+    // no robot voice, so no speaker buttons
+    var quietSprite = stage.sprite; stage.sprite = function (o) { var sp = quietSprite(o); if (!S.shell.voice && o && /^(ear|hear|listen)$/.test(o.id || '')) sp.el.style.display = 'none'; return sp; };
     // the pointing hand points at things from below and to the right, so it never sits on the words
     // in the opening round the thing to tap is big until it has been tapped three times
     var WARM = { blanket: 'pet', munch: 'pet', tank: 'pet', snail: 'bell', zap: 'lamp' }[name] || '';
@@ -442,7 +454,7 @@
     var sign = head.querySelector('.lk-sign'), b0 = sign.querySelector('b'), more = sign.querySelector('.lk-more'), mute = head.querySelector('.lk-mute');
     var show = function () { b0.innerHTML = plainOf(esc((list[i] || '').replace(/^(Then|And then|But) (\S)/, function (m, a, c) { return c.toUpperCase(); }))); more.hidden = list.length < 2 || i < gateN; }; show();
     var step = function (n) { i = n; show(); if (!reduced && b0.animate) b0.animate([{ opacity: 0, transform: 'translateY(30%)' }, { opacity: 1, transform: 'none' }], { duration: 220 }); };
-    sign.addEventListener('click', function () { if (list.length > 1 && i >= gateN) { sound('tick'); step(i + 1 < list.length ? i + 1 : gateN); } duck(true); S.shell.kit.speak(list[i]); setTimeout(function () { duck(false); }, 3200); });
+    sign.addEventListener('click', function () { if (list.length > 1 && i >= gateN) { sound('tick'); step(i + 1 < list.length ? i + 1 : gateN); } });
     mute.addEventListener('click', function () { quiet = !quiet; mute.innerHTML = SPK(!quiet); if (bus) bus.gain.value = quiet ? 0 : 1.3; if (quiet) { music(false); try { root.speechSynthesis.cancel(); } catch (e) { /* fine */ } } else { sound('ding'); music(true); } });
     if (gateN) stage.el.addEventListener('click', function (e) { var t = e.target.closest && e.target.closest('[data-sk-id]'), id = t && t.getAttribute('data-sk-id'); if (!id) return; if (/^pick\d/.test(id) && i === 0) step(1); else if (id === 'play') setTimeout(function () { var p = stage.sprites.play; if (i < gateN && (!p || p.el.classList.contains('sk-hidden') || (stage.get('state') && stage.get('state').data.started))) step(gateN); }, 30); });
     // longer explanations turn their own pages, slowly, until the child has started
@@ -455,7 +467,7 @@
   //   the words     cfg.lesson(G) in the world: 2 or 3 short lines made from the numbers in G.r (best); or teachMe: ['First ...', 'Then ...'] on a
   //                 round or on the game; or else the round's first hint. Lines are read while the steps play. A step may
   //                 carry its own line: { tap: 'tens', times: 3, say: 'Three tens.' }
-  var LESSON = { speed: 1, after: 2, voice: true, intro: true };
+  var LESSON = { speed: 1, after: 2, intro: true };
   function together(def, dressUp) {
     var rec = null, n = 0, timer = null, down = 0; doc.addEventListener('pointerdown', function () { down = Date.now(); }, true); ['pointerup', 'pointercancel', 'click'].forEach(function (t) { root.addEventListener(t, function () { down = 0; }, true); });
     var game = function () { return root.__SK && root.__SK.game && root.__SK.game(); };
@@ -476,12 +488,12 @@
       if (!demo) { own = false; for (k = i - 1; k >= 0 && !demo; k--) if (def.rounds[k].phase !== 'solo') demo = def.rounds[k]; for (k = i + 1; k < def.rounds.length && !demo; k++) if (def.rounds[k].phase !== 'solo') demo = def.rounds[k]; if (!demo) return; }
       var T = g.lesson(demo, { back: 'Your turn!', keepHint: !first && r.phase !== 'solo', hintLabel: '🎬 Show me', onEnd: function () { if (r.phase !== 'solo') g.showMe = function () { start(g, i, r); }; } }); if (!T) return; n = 0; g.hintButton.hidden = true;
       var ui = lessonUi(g, T), alive = function () { return g.teaching === T && g.stage === T.stage; }, pend = null, end0 = T.end; T.ui = ui;
-      T.end = function () { ui.close(); pend = null; if (r.comeBack) r.comeBack(); duck(false); try { root.speechSynthesis.cancel(); } catch (e) { /* no voice here */ } end0(); sound('ding'); };
+      T.end = function () { ui.close(); pend = null; if (r.comeBack) r.comeBack(); tune('play'); end0(); sound('turn'); shout(g.wrap, 'Your turn!'); };
       ui.skip.addEventListener('click', function () { T.end(); });
       var wait = function (ms, fn) { var id, go = function () { clearTimeout(id); if (pend !== go) return; pend = null; if (alive()) fn(); }; pend = go; id = setTimeout(go, ms / LESSON.speed / (first ? 1.2 : 1)); };
       ui.shield.addEventListener('pointerdown', function () { if (pend && !T.done) pend(); });   // a tap turns the page
       // a line is read aloud; the hand starts moving part way through it, and the next line waits until this one is over
-      var over = 0, long = function (line) { return Math.max(1900, 900 + String(line).split(/\s+/).length * 330); }, say = function (line, then, soon) { var ms = long(line); over = Date.now() + ms / LESSON.speed / (first ? 1.2 : 1); ui.say(line); if (!quiet && LESSON.voice) { duck(true); S.shell.kit.speak(line); } if (then) wait(soon ? Math.max(1300, ms * 0.5) : ms, then); }, quietly = function (fn) { var left = (over - Date.now()) * LESSON.speed * (first ? 1.2 : 1); if (left > 60) wait(left, fn); else fn(); };
+      var over = 0, long = function (line) { return Math.max(1900, 900 + String(line).split(/\s+/).length * 330); }, say = function (line, then, soon) { var ms = long(line); over = Date.now() + ms / LESSON.speed / (first ? 1.2 : 1); ui.say(line); sound('page'); if (then) wait(soon ? Math.max(1300, ms * 0.5) : ms, then); }, quietly = function (fn) { var left = (over - Date.now()) * LESSON.speed * (first ? 1.2 : 1); if (left > 60) wait(left, fn); else fn(); };
       var plan = []; try { plan = typeof demo.solution === 'function' ? demo.solution(T.stage, g.sk) : demo.solution; } catch (e) { plan = []; } plan = (plan || []).slice();
       // the lines are spread over the presses: the first before the first press, the next one half way ... or exactly after `at` presses: { at: 10, say: 'Ten is full!' }
       var idea = first ? (demo.how || sentences(demo.say).slice(0, 2)) : demo.lines ? [].concat(demo.lines) : (demo.hints || []).slice(0, 1), size = function (s) { return s && s.wait != null ? 0 : s && s.tap != null ? (s.times || 1) : 1; }, total = plan.reduce(function (n, s) { return n + size(s); }, 0), words = [], cut = [], seen = 0;
@@ -507,7 +519,7 @@
           T.stage.lock(); if (ok) { T.stage.burst(50, T.stage.H / 2, ['⭐', '✨', '🎉']); if (own && demo.onWin) { try { demo.onWin(T.stage, g.sk); } catch (e2) { if (root.console) root.console.warn('lesson', e2 && e2.message); } } else sound('yes'); }
           wait(700, function () { say(demo.win || 'That is how it goes!'); wait(1500, function () { ui.done(); T.finish('Now you try!'); }); }); });
       };
-      if (first) say('Watch one first!', function () { step(0); }); else say(same ? 'Let’s do this one together. Watch!' : 'Let’s do one together. Watch!', function () { var ask = demo.askNow ? demo.askNow() : sentences(demo.say).pop(); if (ask) say(ask, function () { step(0); }); else step(0); });
+      tune('watch'); sound('watch'); if (first) say('Watch one first!', function () { step(0); }); else say(same ? 'Let’s do this one together. Watch!' : 'Let’s do one together. Watch!', function () { var ask = demo.askNow ? demo.askNow() : sentences(demo.say).pop(); if (ask) say(ask, function () { step(0); }); else step(0); });
     };
     return start;
   }
@@ -516,7 +528,7 @@
     bar.className = 'lk-teach' + (SLEEK ? ' sl' : ''); bar.setAttribute('role', 'status'); bar.innerHTML = '<i class="lk-film">🎬</i><b></b><button type="button" data-sk-id="lesson-skip" aria-label="Skip the example">Skip</button>'; shield.className = 'lk-shield'; hand.className = 'lk-ghost'; hand.innerHTML = '<span>👆</span>'; hand.style.opacity = 0;
     wrap.classList.add('lk-watching'); wrap.appendChild(shield); wrap.appendChild(bar); host.appendChild(hand); var words = bar.querySelector('b');
     return { shield: shield, skip: bar.querySelector('button'),
-      say: function (t) { words.innerHTML = plainOf(esc(t)); words.classList.toggle('long', String(t).length > 62); if (!reduced && words.animate) words.animate([{ opacity: 0, transform: 'translateY(25%)' }, { opacity: 1, transform: 'none' }], { duration: 240 }); },
+      say: function (t) { words.innerHTML = String(t).split(/\s+/).map(function (w, q) { return '<span style="animation-delay:' + (q * 0.11).toFixed(2) + 's">' + plainOf(esc(w)) + '</span>'; }).join(' '); words.classList.toggle('long', String(t).length > 62); },
       to: function (x, y, ms) { var h = host.getBoundingClientRect(), far = px === null || Math.abs(px - x) + Math.abs(py - y) > 6; px = x; py = y; hand.style.transition = ms && !reduced ? 'left ' + ms / LESSON.speed + 'ms cubic-bezier(.4,0,.3,1),top ' + ms / LESSON.speed + 'ms cubic-bezier(.4,0,.3,1),opacity .2s' : 'none'; hand.style.opacity = 1; hand.style.left = x - h.left + 'px'; hand.style.top = y - h.top + 'px'; return far; },
       press: function (hold) { hand.classList.remove('tap', 'hold'); void hand.offsetWidth; if (hold === false) return; hand.classList.add(hold ? 'hold' : 'tap'); },
       under: function (x, y) { return (doc.elementsFromPoint ? doc.elementsFromPoint(x, y) : []).filter(function (e) { return e !== shield && !hand.contains(e) && !bar.contains(e) && wrap.contains(e); })[0] || null; },
@@ -527,12 +539,12 @@
   var make = S.shell, wrapShell = function (spec) {
     var def = make(spec), name = spec && spec.shell; if (!def || !Array.isArray(def.rounds) || !doc) return def; dress(name);
     var faceOf = null;
-    var dressUp = function (r) { var setup = r.setup; if (typeof setup !== 'function') return; r.setup = function (stage, sk) { try { frameStage(stage, name, r, r.phase === 'solo'); } catch (e) { if (root.console) root.console.warn('look', e && e.message); } var made = setup.call(r, stage, sk); try { hands(stage, name); } catch (e2) { if (root.console) root.console.warn('hands', e2 && e2.message); } return made; }; }; def.rounds.forEach(dressUp); LESSON.start = together(def, dressUp);
+    var dressUp = function (r) { var setup = r.setup; if (typeof setup !== 'function') return; r.setup = function (stage, sk) { soloNow = r.phase === 'solo'; tune(r.demo ? 'watch' : 'play'); if (soloNow && !r.back) shout(stage.el.parentNode, 'Last one!'); try { frameStage(stage, name, r, r.phase === 'solo'); } catch (e) { if (root.console) root.console.warn('look', e && e.message); } var made = setup.call(r, stage, sk); try { hands(stage, name); } catch (e2) { if (root.console) root.console.warn('hands', e2 && e2.message); } return made; }; }; def.rounds.forEach(dressUp); LESSON.start = together(def, dressUp);
     // the first and last card get the world and its helper
     var hostEl = doc.getElementById('sk-root'); if (hostEl && root.MutationObserver) new MutationObserver(function () { Array.prototype.forEach.call(hostEl.querySelectorAll('.sk-card'), function (c) { if (c.hidden || !c.querySelector('h1') || c.querySelector('.lk-cover')) return; faceOf = helper(HOSTS[name] || '🤖'); cover(c, name, c.previousSibling && c.previousSibling.previousSibling && faceOf ? faceOf.replace('data-m="idle"', 'data-m="yay"') : faceOf); if (/did it/.test(c.textContent)) sound('yes'); }); }).observe(hostEl, { childList: true, subtree: true });
     return def;
   };
   var HOSTS = { balloon: '🧑‍✈️', bank: '🐷', blanket: '🧸', blockzoo: '🧑‍🎨', burger: '🧒', bus: '🐦', candy: '🧑‍🍳', casefile: '🧔', choco: '🧑‍🍳', clinic: '🐶', clocktower: '🧑‍🍳', comic: '🧒', corners: '🦉', dayline: '🧒', deli: '🐻', dispatcher: '🧑‍✈️', dragon: '🧑‍🌾', drive: '🐰', duel: '🧑‍🏫', eggs: '🧑‍🌾', feelings: '🧑‍🚀', fence: '🧑‍🌾', frog: '🐸', frosting: '👩‍🍳', gallery: '🦊', garden: '🐇', giftwrap: '🧝', golf: '🐹', heist: '👷', hills: '🐐', hotel: '🧑‍🍳', jelly: '🐧', junk: '👩‍🚀', kitchen: '🐰', ladybug: '🦋', lemonade: '🧑‍🌾', lunchbox: '🧑‍🍳', machine: '👩‍🔬', mirror: '🧑‍🔧', mixer: '🧑‍🎨', movers: '👷', munch: '🧑‍🍳', news: '🧑‍🎤', oven: '🧑‍🍳', picnic: '🐿️', pitstop: '🧑‍🔧', pizza: '🧑‍🍳', ramp: '🧢', reader: '🧑‍🏫', recycle: '🦝', rescue: '🧑‍🚒', rocket: '🧑‍🚀', scale: '🦜', shapes: '🤖', shootout: '🐻', smoothie: '🐻', snail: '🦉', snip: '🧶', socks: '🦝', stage: '🦉', stickers: '🧑‍🎨', storybook: '🦉', tank: '🐬', tiny: '👵', towers: '🧒', toys: '🚪', train: '🧑‍✈️', vending: '🤖', vote: '🤖', wand: '🧔', wheel: '👩‍🔧', wordlab: '👩‍🔬', wordtrain: '🧑‍✈️', zap: '🤖', zip: '🧑‍🚒' };
   wrapShell.add = make.add; wrapShell.kit = make.kit; S.shell = wrapShell;
-  S.shell.look = { lesson: LESSON, add: add, worlds: WORLDS, hosts: HOSTS, sound: sound, paint: paint, helper: helper, duck: duck, music: music, sentences: sentences };
+  S.shell.look = { lesson: LESSON, add: add, worlds: WORLDS, hosts: HOSTS, sound: sound, paint: paint, helper: helper, music: music, sentences: sentences };
 })();

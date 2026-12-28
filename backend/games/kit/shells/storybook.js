@@ -192,7 +192,7 @@
           opts.forEach(function (w, i) { chips.push(stage.sprite({ id: 'word' + i, html: '', w: Math.min(29, 90 / opts.length - 1.4), h: 10.6, x: 50 + (i - (opts.length - 1) / 2) * Math.min(31, 92 / opts.length), y: chipY, z: 9, label: 'The word ' + w, tap: function () { choose(i); } })); });
           stage.sprite({ id: 'listen', emoji: '🔊', size: 9.6, x: 90.5, y: PIC - 3.4, z: 9, label: 'Read this page to me', tap: function (s) {
             s.pop();
-            try { var syn = window.speechSynthesis; if (!syn || typeof window.SpeechSynthesisUtterance !== 'function') return; syn.cancel(); var u = new window.SpeechSynthesisUtterance(LINES.map(function (l) { return lineText(l); }).join(' ') + ' ' + fillIn(o.ask)); u.rate = 0.85; syn.speak(u); } catch (e) { /* no voice on this device */ }
+            try { var syn = window.speechSynthesis; if (!S.shell.voice || !syn || typeof window.SpeechSynthesisUtterance !== 'function') return; syn.cancel(); var u = new window.SpeechSynthesisUtterance(LINES.map(function (l) { return lineText(l); }).join(' ') + ' ' + fillIn(o.ask)); u.rate = 0.85; syn.speak(u); } catch (e) { /* no voice on this device */ }
           } });
           stage.block({ x: 93.4 - (total - 1) * 4.6 - 3, y: 4.4, w: (total - 1) * 4.6 + 6, h: 5.2, color: 'rgba(255,255,255,.75)', round: 2.6, z: 5 });
           for (k = 0; k < total; k++) stage.sprite({ id: 'star' + k, emoji: tally[k] === true ? '⭐' : tally[k] === false ? '🔖' : '⚪', size: 3.6, x: 93.4 - (total - 1 - k) * 4.6, y: 7, z: 6, label: 'Page ' + (k + 1) });
