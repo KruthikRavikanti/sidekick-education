@@ -98,6 +98,16 @@
         return 'Yes! {1/' + r.of + '} is one of ' + r.of + ' equal parts, so the whole is ' + r.of + ' of them.';
       },
       why: function (G) { var r = G.r; return { cut: 'Count is right, but the shares are not equal. Look at the springs!', fix: 'The shares are not equal yet. Look at the springs!', feed: r.word === 'half' ? 'A half is one of 2 EQUAL shares. Slice through the middle!' : 'A ' + r.word + ' is one of 4 equal shares. Slice more!', size: 'More shares means each share gets smaller. Look at the scale!', whole: 'That is only a part. Keep going until the melon closes!', two: 'Each melon has its own half way. Fold each one in your head!', grow: 'Lay ' + r.of + ' of these pieces in a row. That is the whole!' }[r.kind]; },
+      lesson: function (G) {
+        var r = G.r, w = r.n && WORD[r.n], m = r.n && MANY[r.n];
+        if (r.kind === 'cut' || r.kind === 'feed') { var head = r.kind === 'feed' ? (r.word === 'quarter' ? 'A quarter is a fourth: 1 of 4 equal shares.' : 'A ' + r.word + ' is 1 of ' + r.n + ' equal shares.') : r.n + ' equal shares: all the same size.', end = r.kind === 'feed' ? 'All equal! One of them is a ' + r.word + '.' : r.n + ' guests, ' + r.n + ' shares, all the same.'; return r.n === 2 ? [head, 'Slice right through the middle.', { at: 2, say: end }] : [head, 'First slice the middle. That makes 2 halves.', { at: 1, say: 'Slice across the middle. Each half splits: now 4.' }, { at: 2, say: end }]; }
+        if (r.kind === 'fix') return ['Fair means every share is the same size.', r.n === 2 ? 'The left share is small. Move the line to the middle.' : 'Middle line in the middle. Then halve each side.', 'Now all ' + r.n + ' shares are equal: ' + m + '.'];
+        if (r.want === 'both') return ['Tutu cut ' + r.than + ' shares.', 'Pip wants less. More shares make each one smaller.', { at: 1, say: 'Bo wants more. Fewer shares make each one bigger.' }];
+        if (r.kind === 'size') return ['Tutu shares one melon with ' + r.than + '.', r.want === 'smaller' ? 'Share the same melon with more: each gets less.' : 'Share the same melon with fewer: each gets more.', 'So ' + (r.want === 'smaller' ? 'more shares, smaller share.' : 'fewer shares, bigger share.')];
+        if (r.kind === 'whole') return ['One ' + w + ' is 1 of ' + r.n + ' equal parts.', 'Each slice fills one part. Count them on.', { at: r.n - r.start, say: r.n + ' ' + m + '. The melon is closed: 1 whole!' }];
+        if (r.kind === 'two') return ['Cut each melon in its own equal parts.', 'Big melon: ' + r.off[0][1] + ' equal parts. One is this long.', { at: 1, say: 'Small melon: ' + r.off[1][1] + ' equal parts. Each one is shorter.' }];
+        return ['This piece is 1 of ' + r.of + ' equal parts.', 'So the whole melon has ' + r.of + ' of these pieces.', 'Lay ' + r.of + ' in a row. That long was the melon!'];
+      },
       steps: function (G, slip) {
         var r = G.r, s = size(r.shape), cy = 51, cx = r.kind === 'feed' ? 34 : 50, out = [], cut = function (c) { out.push({ drag: 'chop', toXY: c[0] === 'v' ? [cx + (c[1] / 8 - 0.5) * s[0], cy - s[1] / 2 - 1] : [cx - s[0] / 2 - 1, cy + (c[1] / 8 - 0.5) * s[1]] }); };
         if (r.kind === 'cut') { if (!slip) (r.n === 2 ? [['v', 4]] : [['v', 4], ['h', 4]]).forEach(cut); else (r.n === 2 ? [['v', 2]] : [['v', 2], ['h', 4]]).forEach(cut); return out; }

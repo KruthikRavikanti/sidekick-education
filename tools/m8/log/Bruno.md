@@ -17,3 +17,9 @@ they land. In the press game rounds 1 to 3 are a choice between more and fewer, 
 - name-the-pane: stamp copies of the red pane, then build 1/6, 1/8, 1/4 from number tiles. Two windows have lines that do not show equal parts.
 Weak or untested: strips snap to twelfths. In same-amount the choice is between two glasses, so half of the guesses land; the swing is the real work.
 The mosaic also asks that each color stays in one piece; that rule only shows up in words after a miss.
+
+## Shadow Puppets (shadowpuppet.js), 2 games
+- shapes-inside-shapes: fill a glowing outline with flat shapes, tap to turn. Any set of shapes that fills it wins. Full puppets wake up and move.
+- hidden-blocks: a tower in clay of one color; rebuild it from named cubes, boxes, cylinders and cones. A block on a cone slides off.
+Weak or untested: turning is by tap only (a small sign says so). The right triangles have no mirror image, they only turn. Blocks are drawn, not spinnable.
+Lesson lines are in for all three worlds.

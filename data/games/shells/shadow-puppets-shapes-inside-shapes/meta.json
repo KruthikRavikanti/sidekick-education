@@ -1,0 +1,9 @@
+{
+  "subskillId": "1.G.A.2-1",
+  "title": "Shadow Puppets: Shapes in Shapes",
+  "emoji": "🎭",
+  "premise": "The tent is dark and the crowd is waiting. Fill each outline with shapes and the shadow wakes up!",
+  "idea": "An outline glows on a sheet. The child drags squares, triangles, rectangles and half circles onto it and taps them to turn them. Any set of shapes that fills it counts. Light shines through what is still open. A full outline wakes up: the bus drives, the cat looks around, the rocket lifts off.",
+  "author": "Claude (shell)",
+  "shell": "shadowpuppet"
+}
