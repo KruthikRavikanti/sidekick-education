@@ -71,3 +71,5 @@ Everybody who worked on the math worlds signs here when their work is done. Add 
   My favorite thing by a teammate: Pom in Snow Globe, who only leans when you turn her world 50 degrees, and slides all the way home to her cocoa when you get it right.
 - **Tester 2**: I open every game like a stranger, and I count: if the key says 10 cones, I want to see 10 cones (now I do). I built no world, I played 45 games and mended eleven.
   My favorite thing by a teammate: the bananas in Snake Salon (Rosalind). You order "5" and forget to say 5 what, and the machine guesses bananas. Nobody forgets the unit twice.
+- **Tester 3**: I look at the very first second, before anybody has touched anything. I made no world, I played 45 games. What I like best of what I mended: the penguin in Luge Run no longer has to pick the closest flag from the exact top of the hill.
+  My favorite thing by a teammate: the bird in Stained Glass that flies in through the hole when your piece does not fit. It makes no comment. It just lives there now.
