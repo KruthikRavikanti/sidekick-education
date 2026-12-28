@@ -21226,16 +21226,16 @@
  },
  "rescue": {
   "name": "Fire Rescue",
-  "oneLine": "Raise a ladder along a ruler, join hose pieces or pump water to put out a fire floor by floor.",
+  "oneLine": "A baby dragon has fiery hiccups. Pull a real ladder to his window, lay hose or fill a tank to bring him a drink.",
   "actions": [
    "slide",
    "drag",
-   "pour",
    "build",
-   "add-one"
+   "pour"
   ],
   "models": [
    "ruler",
+   "number-line",
    "part-whole",
    "fraction-pieces",
    "capacity"
@@ -21256,28 +21256,32 @@
   ],
   "places": [
    "city",
-   "roads-vehicles"
+   "night"
   ],
   "moods": [
-   "adventure",
-   "fast"
+   "silly",
+   "adventure"
   ],
   "tone": "playful",
   "heroes": [
-   "firefighter",
-   "person at a window"
+   "Hiccup the baby dragon",
+   "Drops the fire dog",
+   "neighbors in the tub"
   ],
   "things": [
    "ladder",
+   "ruler",
+   "window",
    "hose",
    "water tank",
+   "rubber duck",
+   "straw",
    "fire truck",
    "helicopter",
-   "fire boat",
-   "building",
-   "ruler"
+   "elephant",
+   "popcorn"
   ],
-  "shows": "Longer means add and shorter means take away, seen as a ladder that goes up or down a ruler.",
+  "shows": "Higher or longer means add, lower or shorter means take away, seen as a ladder that leaves from where the story starts.",
   "bestFor": "add and take away stories about length in one unit",
   "notFor": "rulers over 12 steps, more than 6 hose pieces, changing units, multiplying",
   "swap": {
@@ -21287,13 +21291,14 @@
   },
   "kinds": {
    "ladder": {
-    "does": "Raise or lower a ladder along a ruler of 2 to 12 steps to the length the story asks for.",
+    "does": "Pull a ladder up or down a ruler of 2 to 12 steps, from where the story starts (`from`) to the height it asks for.",
     "keys": [
      "station",
      "ask",
      "min",
      "max",
      "step",
+     "from",
      "unit",
      "ans",
      "trap"
@@ -21302,7 +21307,8 @@
      "slide"
     ],
     "models": [
-     "ruler"
+     "ruler",
+     "number-line"
     ],
     "topics": [
      "length",
@@ -21316,11 +21322,12 @@
     ]
    },
    "hose": {
-    "does": "Join some of 3 to 6 hose pieces so they make exactly the length that is needed.",
+    "does": "Some hose is out already (`out`). Lay 1 to 6 more pieces end to end so that it just reaches the dragon.",
     "keys": [
      "station",
      "ask",
      "pieces",
+     "out",
      "unit",
      "ans",
      "trap"
@@ -21345,7 +21352,7 @@
     ]
    },
    "tank": {
-    "does": "Pump water into a tank of 2 to 10 equal parts, one part a tap, to match a fraction.",
+    "does": "Pull a duck up a tank of 2 to 10 equal parts, and the water follows, to match a fraction.",
     "keys": [
      "station",
      "parts",
@@ -21355,8 +21362,8 @@
      "trap"
     ],
     "actions": [
-     "pour",
-     "add-one"
+     "slide",
+     "pour"
     ],
     "models": [
      "fraction-pieces",

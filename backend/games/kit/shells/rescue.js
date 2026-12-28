@@ -1,322 +1,250 @@
-/* Sidekick game shell: rescue. It sits on core.js and the kit's public API. See KIT.md, "Game shells". */
+/* Sidekick game shell: rescue. Fire Rescue. It sits on core.js, look.js, pieces.js. See KIT.md, "Game shells".
+   Hiccup the baby dragon has the hiccups, and every hic lights a little fire. He hides behind one of the windows of a tall house.
+   The only cure is a drink of water. Drops, the fire dog, stands in the basket of a real ladder: the child pulls it up or down with a finger.
+   Spray at the right window and Hiccup drinks. Spray anywhere else and somebody in the tub gets very wet.
+     station: 'ladder', min: 0, max: 40, step: 5, from: 25, ans: 15, trap: 35, unit: ' feet'      pull the ladder. `from` is where the story starts (left out: it starts at the bottom)
+     station: 'hose', pieces: [7, 5, 9, 12], out: 8, ans: 12, trap: 28, unit: ' m'                 lay pieces of hose end to end until it reaches. `out` lies there already, so Hiccup is at out + ans
+     station: 'tank', parts: 4, order: [1, 2], ans: 2, trap: 3                                     pull the rubber duck up: the water in the tank follows. Hiccup drinks it with a straw
+   Every round also takes: ask (the problem in words; a tank with an `order` writes its own), why, win, say, hint or hints, tag, teach.
+   Game keys: title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), rounds (3 to 6),
+              crews (which rides the child may pick: 'truck', 'helicopter', 'boat', 'elephant', 'bike', 'ufo').
+   The last round is the solo one and may be { alt: [...] }. */
 (function () {
   'use strict';
   var S = (typeof window !== 'undefined' ? window : globalThis).Sidekick; if (!S || !S.shell) return;
-  var K = S.shell.kit, fail = K.fail, str = K.str, isNum = K.isNum, nice = K.nice, mix = K.mix, chip = K.chip, tile = K.tile, subset = K.subset;
+  var K = S.shell.kit, D = K.D, P = K.P, fx = K.fx, str = K.str, nice = K.nice, subset = K.subset, sound = K.sound;
+  var RIDES = { truck: '🚒', helicopter: '🚁', boat: '🚤', elephant: '🐘', bike: '🚲', ufo: '🛸' }, INK = '#3b1f4a', GOLD = '#ffd45c';
+  var clip = function (v, a, b) { return Math.max(a, Math.min(b, v)); }, num = function (v) { return typeof v === 'number' && isFinite(v); }, whole = function (v) { return num(v) && v % 1 === 0; };
 
-  /* ------------------------------------------------------------------ rescue
-     Fire rescue. A building is on fire and someone waits at every window. Each round is one floor: the child
-     solves the floor's problem at a station, the fire goes out and the firefighter climbs. After the top floor
-     everyone comes down safe. The child picks the crew: truck, helicopter or fire boat. The crew changes the
-     scene and the words, never the math.
+  // ------------------------------------------------------------ who lives here
+  // Hiccup, a baby dragon about 16 wide and 18 tall. mood: hic (a flame), idle, drink, happy, wow, round (much too much water)
+  var hiccup = function (x, y, s, mood, more) {
+    var a = P.grad(['#b6f07c', '#63c85a', '#2f9a63'], 'ball'), w = P.grad(['#ffd0f0', '#c77be0']), fat = mood === 'round' ? 1.32 : mood === 'drink' ? 1.08 : 1, eye = function (ex) { return D.circ(ex, -12.4, 2.7, '#ffffff') + (mood === 'happy' || mood === 'round' ? D.path('M' + (ex - 1.6) + ' -12q1.600 -2.200 3.200 0', 'none', 'stroke="' + INK + '" stroke-width="1"') : D.circ(ex + 0.3, -12.1, mood === 'wow' ? 1 : 1.5, INK) + D.circ(ex + 0.9, -12.8, 0.55, '#ffffff')); };
+    var mouth = mood === 'hic' ? D.oval(0.6, -7, 2.1, 2.3, '#7a1f3a') + '<g class="k-glow">' + D.path('M1 -7.6q5 -4.200 11.500 -2.600 -2.600 1.300 -2 2.600 3 .4 4 2.200 -8 1.600 -13.500 -1.200z', '#ff7a2e') + D.path('M1.500 -7.200q4 -2.400 8 -1.400 -1.500 1 -.6 1.800 -4 1.200 -7.400 -.4z', '#ffe27a') + '</g>' : mood === 'drink' ? D.oval(0.6, -7, 1.7, 1.5, '#7a1f3a') + D.circ(-4.4, -7.6, 2.1, '#8fe07a') + D.circ(5, -7.6, 2.1, '#8fe07a') : mood === 'wow' ? D.oval(0.4, -7, 1.3, 1.7, '#7a1f3a') : D.path('M-2.600 -7.900q3 1.400 6 0 -.6 3.200 -3 3.200t-3 -3.200z', '#7a1f3a') + D.path('M-1 -5.300q1.400 -1 2.800 0 -1.400 1 -2.800 0z', '#ff8aa0');
+    return '<g ' + (more || '') + '>' + P.at(x, y, s, a.def + w.def + D.oval(0, 0.4, 8, 1.2, 'rgba(30,10,40,.24)') + D.path('M4 -2q7 2.400 9.500 -3.200l-2 .2 .6 -2.800q3 .2 3.400 2.600 -1.600 6.600 -10.500 5.600z', '#3fae5f') + D.path('M-6 -7q-6.500 -6 -8.500 -2.500 1.200 .8 1 2.600 1.600 -.2 2 1.600 2.200 -.8 5 1.800z', w.url) + D.path('M6 -7q6.500 -6 8.500 -2.500 -1.200 .8 -1 2.600 -1.600 -.2 -2 1.600 -2.200 -.8 -5 1.800z', w.url)
+      + '<g transform="scale(' + fat + ' 1)">' + D.path('M-7.400 -1q-1.400 -5 0 -8.400 -.6 -8.200 7.400 -8.400 8 .2 7.400 8.400 1.400 3.400 0 8.400 -3.400 2 -7.400 2t-7.400 -2z', a.url) + D.oval(0, -2.4, 4.6, 3.2, '#fff3b8') + D.path('M-3.800 -3q3.800 1 7.600 0M-3.600 -1.200q3.600 1 7.200 0', 'none', 'stroke="#e6cf7c" stroke-width=".5"') + '</g>' + D.oval(-3.6, 0.2, 2.4, 1.3, '#2f9a63') + D.oval(3.6, 0.2, 2.4, 1.3, '#2f9a63')
+      + D.path('M-4.600 -16.400q-1.800 -2.600 -.8 -4.400 2 .8 2.800 3.400zM4.600 -16.400q1.800 -2.600 .8 -4.400 -2 .8 -2.800 3.400z', '#ffd45c') + D.path('M-1.600 -17.600l1.600 -3 1.600 3z', '#2f9a63') + D.oval(-5.4, -8.6, 1.3, 0.8, '#ff8aa0', 'opacity=".7"') + D.oval(5.8, -8.6, 1.3, 0.8, '#ff8aa0', 'opacity=".7"') + eye(-2.7) + eye(3.1) + mouth) + '</g>';
+  };
+  // Drops, the fire dog: a spotted head with a red helmet, looking over the edge of something at (x, y)
+  var drops = function (x, y, s, mood) {
+    var h = P.grad(['#ff8a6a', '#e63b2e', '#b3201f']), wow = mood === 'wow' || mood === 'oh';
+    return P.at(x, y, s, h.def + D.path('M-5.800 -8.500q-4.600 -.5 -4.400 5.500 .4 3 2.600 2.600 2 -.8 2.800 -4.600z', '#2b2438') + D.path('M5.800 -8.500q4.600 -.5 4.400 5.500 -.4 3 -2.600 2.600 -2 -.8 -2.800 -4.600z', '#2b2438') + D.path('M-6.200 -6q0 -6.500 6.200 -6.500t6.200 6.500q.4 6.600 -6.200 6.600t-6.200 -6.600z', '#ffffff') + D.oval(-4.2, -2.4, 1.3, 1, '#3a3048') + D.circ(4.6, -8.6, 1, '#3a3048') + D.circ(5, -1.8, 0.7, '#3a3048')
+      + D.oval(0, -2.3, 3.4, 2.6, '#f3eef6') + D.oval(0, -3.9, 1.5, 1, '#2b2438') + (wow ? D.oval(0, -1.1, 1, 1.3, '#7a1f3a') : D.path('M-2 -1.800q2 1.800 4 0', 'none', 'stroke="#2b2438" stroke-width=".7"') + (mood === 'yay' ? D.path('M-.9 -1q.9 2.800 2 .2z', '#ff7a8a') : '')) + (mood === 'yay' ? D.path('M-3.900 -5.800q1.300 -1.900 2.600 0M1.300 -5.800q1.300 -1.900 2.600 0', 'none', 'stroke="#2b2438" stroke-width=".9"') : D.circ(-2.6, -6, wow ? 1.3 : 1.05, '#2b2438') + D.circ(2.6, -6, wow ? 1.3 : 1.05, '#2b2438') + D.circ(-2.3, -6.4, 0.38, '#fff') + D.circ(2.9, -6.4, 0.38, '#fff'))
+      + D.path('M-6.400 -9q.2 -6.800 6.400 -6.800t6.400 6.800z', h.url) + D.path('M-8.200 -8.300q8.200 -3.400 16.400 0 .2 1.300 -1.200 1.300 -7 -2.300 -14 0 -1.400 0 -1.200 -1.300z', '#c22a26') + D.path('M0 -14.600l2.300 1.200v2.200q0 1.700 -2.300 2.500 -2.300 -.8 -2.300 -2.500v-2.200z', GOLD) + D.path('M-1 -10.900q0 -1 1 -2.300 1 1.300 1 2.300a1 1 0 0 1 -2 0z', '#3aa7d8') + D.path('M-4 -14q1.200 -1.200 2.600 -1.500', 'none', 'stroke="#ffffff" stroke-width=".8" opacity=".6"'));
+  };
+  // whoever lives behind the other windows. Nobody ordered a shower
+  var HOME = [['🐮', 'Moo! I had a bath already!'], ['👵', 'My new hair! It was so dry!'], ['🐙', 'More water? Yes, please!'], ['🐱', 'Meow! Cats do not do water!'], ['🐷', 'My pizza is soup now!'], ['🦉', 'Whoo did that?'], ['🐔', 'Bok! My eggs are swimming!'], ['👻', 'Boo! Hoo! I am all wet!'], ['🐧', 'Aah, a bit colder, please!'], ['🐼', 'I was asleep. Was.'], ['🦄', 'My glitter! It is running!'], ['🐸', 'Finally! It rains inside!']];
 
-     Stations, each a different way to make a number:
-       ladder  raise a ladder along a ruler.  Round keys: min, max, step, ans, trap, unit.
-       tank    pump water in, one part a tap.  Round keys: parts, ans, trap, and order [a, b] to ask for a fraction.
-       hose    join hose pieces to a length.   Round keys: pieces [numbers], ans, trap, unit.
-     Every round also takes: station, ask (the problem, in words), why, win, say, hint or hints, tag.
-     Game keys: title, emoji, premise, outro, hint or hints, tag, crews (which of 'truck', 'helicopter', 'boat'), rounds (3 to 6).
-     The last round is the solo floor and may be { alt: [...] }. */
-  function rescue(spec) {
-    var rounds = Array.isArray(spec.rounds) ? spec.rounds : [];
-    if (rounds.length < 3 || rounds.length > 6) fail('rescue', 'needs 3 to 6 rounds, got ' + rounds.length);
-    var ALL = ['truck', 'helicopter', 'boat'];
-    var menu = ALL.filter(function (c) { return !Array.isArray(spec.crews) || spec.crews.indexOf(c) >= 0; });
-    if (!menu.length) fail('rescue', '`crews` must name truck, helicopter or boat');
-    var total = rounds.length, tally = [], used = [], crew = menu.length === 1 ? menu[0] : null, held = null;
-    var INK = '#054a29', fx = function (v) { return Number(v).toFixed(2); };
-    var CREW = {
-      truck: { icon: '🚒', name: 'Truck', sky: 'linear-gradient(#ffe2b0 0%, #ffb98a 84%, #8d8794 84%)', wall: ['#c96a4a', '#7a3b2a', '#a9543a', '#e58a6a'], front: 'hedge' },
-      helicopter: { icon: '🚁', name: 'Helicopter', sky: 'linear-gradient(#5b4b8a 0%, #e08a8f 84%, #5f5a70 84%)', wall: ['#8272b3', '#3f3466', '#6a5a99', '#a394d1'], front: 'hedge' },
-      boat: { icon: '🚤', name: 'Fire boat', sky: 'linear-gradient(#c9efff 0%, #9bd9f5 84%, #3f93d2 84%)', wall: ['#5f93ad', '#2f5266', '#4d7b93', '#93bdd2'], front: 'waves' }
+  K.look('rescue', { world: 'none|none|0||chip|-3', host: '🐶', fx: 'splash',
+    face: function (m) { return D.circ(50, 56, 42, '#ffe3b8') + drops(50, 92, 5, m === 'yay' ? 'yay' : m === 'oh' ? 'wow' : 'idle'); },
+    art: function (p) {
+      var T = p.T, o = p.top, g = P.grad(['#33246b', '#7b4699', '#e9788b', '#ffbf8a', '#ffd9a6']), s = g.def + D.rect(0, 0, 100, T, g.url), i, r = 5, x = -2, h;
+      for (i = 0; i < 26; i++) s += D.circ(p.rnd() * 100, p.rnd() * (o + 14), 0.16 + p.rnd() * 0.36, '#ffffff', 'opacity="' + (0.35 + p.rnd() * 0.6) + '"'); s += P.moon(84, o - 9, 4.6) + P.cloud(26, o - 7, 0.9, '#f7a9b4', 'opacity=".75"') + P.cloud(64, o - 1, 0.6, '#f7a9b4', 'opacity=".6"') + P.cloud(10, o + 26, 0.8, '#ffc9a6', 'opacity=".7"');
+      for (i = 0; x < 100; i++) { r = (r * 41 + 17) % 97; h = 22 + r % 30; s += D.rect(x, o + 80 - h, 9 + r % 5, h, '#a85a86', 0.6); if (r % 3 === 0) s += D.poly([[x + 1, o + 80 - h], [x + 5, o + 74 - h], [x + 9, o + 80 - h]], '#a85a86'); x += 9.6 + r % 5; }
+      for (x = -4, i = 0, r = 13; x < 100; i++) { r = (r * 37 + 11) % 97; h = 10 + r % 22; var w = 8 + r % 6, j, k; s += D.rect(x, o + 80 - h, w, h, '#6d3a72', 0.6); for (j = 0; j < h / 4.5 - 1; j++) for (k = 0; k < 2; k++) if ((r + j * 5 + k * 3) % 4) s += D.rect(x + 1.6 + k * (w - 5), o + 82 - h + j * 4.5, 1.8, 2, '#ffd98a', 0.3, 'opacity=".85"'); x += w + 0.7; }
+      var road = P.grad(['#7a6a92', '#574a72']); s += road.def + D.rect(0, o + 79, 100, 2.4, '#e9d3dc') + D.rect(0, o + 81.4, 100, T, road.url); for (i = 0; i < 9; i++) s += D.rect(i * 12.5 + 2, o + 98.6, 7, 1.2, '#ffe9b0', 0.6, 'opacity=".55"'); return s;
+    } });
+
+  // a handle the finger, the robot and the lesson's hand can all drag. rest() says where it waits, pull(x, y) is told where the finger holds it
+  var handle = function (X, id, w, h, label, rest, pull) {
+    var p = rest(), sp = X.g(X.stage.sprite({ id: id, html: '<div class="lk-hot"></div>', w: w, h: h, x: p[0], y: p[1], z: 12, drag: 'free', label: label })), last = null, from = null;
+    var back = function () { p = rest(); sp.setHome(p[0], p[1]); sp.moveTo(p[0], p[1], { jump: true }); }, live = function () { return X.started() && !X.won() && !X.busy; };
+    sp.el.addEventListener('pointerdown', function () { last = null; from = live() ? [sp.x, sp.y] : null; }); sp.el.addEventListener('pointermove', function () { if (!from || !live() || (sp.x === from[0] && sp.y === from[1])) return; last = [sp.x, sp.y]; X.held = true; pull(sp.x, sp.y); });
+    ['pointerup', 'pointercancel'].forEach(function (t) { sp.el.addEventListener(t, function () { X.held = false; if (from && last) pull(last[0], last[1]); else if (from && t === 'pointerup') { X.stage._pick(null); } from = last = null; back(); X.draw(); X.stage.changed(); }); });
+    sp.rest = back; return sp;
+  };
+  // a number that glides to where it should be, a little springy
+  var glide = function (X, goal, paint) { var v = null, on = false, tick = function () { if (!X.stage.el.isConnected) return; var t = goal(), dv = t - v; if (Math.abs(dv) < 0.04) { v = t; on = false; paint(v); return; } v += dv * 0.3; paint(v); window.requestAnimationFrame(tick); }; return function () { if (v == null || fx.calm) { v = goal(); paint(v); return; } if (!on) { on = true; window.requestAnimationFrame(tick); } else return; paint(v); }; };
+  var run = function (X, ms, step, done) { if (fx.calm) { step(1); if (done) done(); return; } var t0 = null, tick = function (t) { if (!X.stage.el.isConnected) return; if (t0 == null) t0 = t; var k = Math.min(1, (t - t0) / ms); step(k); if (k < 1) window.requestAnimationFrame(tick); else if (done) done(); }; window.requestAnimationFrame(tick); };
+  var jet = function (d, k) { return D.path(d, 'none', 'stroke="#2e8fd6" stroke-width="' + 3.4 * k + '"') + D.path(d, 'none', 'stroke="#7fd4ff" stroke-width="' + 2.3 * k + '"') + D.path(d, 'none', 'stroke="#ffffff" stroke-width="' + 0.8 * k + '" stroke-dasharray="3 2.400"'); };
+  // the neighbors who came down to watch. One more after every round, wrapped in a towel
+  var street = function (X, x0, y, step) { var s = '', i, n = Math.min(X.index + (X.won() ? 1 : 0), 6); for (i = 0; i < n; i++) s += '<g class="k-bob" style="animation-delay:-' + (i * 0.4).toFixed(1) + 's' + (X.won() ? ';animation-duration:.5s' : '') + '">' + D.pic(HOME[(i * 5 + 1) % 12][0], x0 + i * step, y - 3.5, 7.4) + D.path('M' + (x0 + i * step - 3.4) + ' ' + (y + 0.6) + 'q3.400 -2.200 6.800 0l.6 4h-8z', ['#ff8a9a', '#7fd4ff', '#ffe27a', '#b6f07c', '#d7b0ff', '#ffb36b'][i]) + '</g>'; return s; };
+  var plate = function (x, y, t, c, size) { size = size || 4.2; var w = str(t).length * size * 0.58 + 4; return D.rect(x - w / 2, y - size * 0.82, w, size * 1.64, c || '#ffffff', 1.8, 'stroke="#ffffff" stroke-width=".6"') + K.txt(x, y + size * 0.36, t, size, c ? '#ffffff' : INK); };
+
+  // ------------------------------------------------------------ the three ways to bring water
+  var KIND = {};
+  KIND.ladder = {
+    read: function (o, bad) {
+      var n = (o.max - o.min) / o.step, at = function (v) { var k = (v - o.min) / o.step; return num(v) && Math.abs(k - Math.round(k)) < 1e-9 && k >= 0 && k <= n; };
+      if (!num(o.min) || !num(o.max) || !num(o.step) || o.step <= 0 || Math.abs(n - Math.round(n)) > 1e-9 || n < 2 || n > 12) bad('needs `min`, `max` and `step` that make 2 to 12 steps');
+      if (!at(o.ans) || !at(o.trap) || o.ans === o.min || o.trap === o.min) bad('needs `ans` and `trap` on the ruler, above `min`'); var from = o.from == null ? o.min : o.from; if (!at(from) || from === o.ans || from === o.trap) bad('has a `from` that is not on the ruler, or is the answer'); if (o.ask == null) bad('needs an `ask`');
+      if (Math.abs(o.ans - from) / o.step < (o.solo ? 2 : 1)) bad('can be won with one lucky tap'); return { min: o.min, max: o.max, step: o.step, from: from, told: o.from != null, n: Math.round(n) };
+    },
+    data: function (r) { return { v: r.from }; }, value: function (r, d) { return d.v; }, ready: function (r, d) { return d.moved && d.v > r.min; }, height: 124,
+    say: 'Pull the ladder with your finger. Then spray!', action: 'Spray!',
+    steps: function (r, v) { return [{ drag: 'lift', toXY: [LX, high(r, v)] }]; },
+    how: function (r) { return ['Pull the ladder up or down with your finger.', { at: 1, say: 'Stop at the height from the story. Then spray!' }]; },
+    lesson: function (r) { var a = r.from, b = Math.abs(r.ans - a), up = r.ans > a, u = r.unit; return r.told ? ['The ladder is at ' + nice(a) + '. ' + (up ? 'Higher means up. Add ' : 'Lower means down. Take away ') + nice(b) + '.', { at: 1, say: nice(a) + (up ? ' + ' : ' − ') + nice(b) + ' = ' + nice(r.ans) + '. That is the window!' }] : ['The ladder starts at the bottom, at ' + nice(a) + '.', { at: 1, say: 'Stop at ' + nice(r.ans) + u + '. That is the window!' }]; }
+  };
+  var LX = 34, LOW = 101, TOPY = 39, high = function (r, v) { return LOW - (v - r.min) / (r.max - r.min) * (LOW - TOPY); };
+  KIND.ladder.scene = function (X, B, V) {
+    var r = X.r, d = X.d, st = X.stage, gap = (LOW - TOPY) / r.n, open = null, wet = 0, y0 = high(r, r.from), WX = 63, now = y0, wh = Math.min(6.6, gap * 0.74), C = ['#4d9de0', '#58c07a', '#ff8a5c', '#b388eb', '#ffc531', '#e4679f'], lab = Math.max(1, Math.ceil(5.2 / gap));
+    var set = function (v) { v = clip(v, r.min, r.max); if (Math.abs(v - d.v) < 1e-9) return; X.wave += 1; open = null; d.v = nice(v); d.moved = true; sound('tick'); X.say(X.askFor()); X.draw(); st.changed(); };
+    var by = function (k) { return function () { var v = d.v + k * r.step; if (v < r.min - 1e-9 || v > r.max + 1e-9) { sound('no'); return; } open = null; d.v = nice(v); d.moved = true; sound('pop'); }; };
+    var grip = handle(X, 'lift', 19, 17, 'The basket of the ladder. Pull it up or down', function () { return [LX, high(r, d.v) - 2.5]; }, function (x, y) { set(r.min + Math.round((LOW - (y + 2.5)) / gap) * r.step); });
+    X.key('down', '▼', 9, 13, false, 'Ladder down', by(-1), 4.4, 116, 10); X.key('up', '▲', 9, 13, false, 'Ladder up', by(1), 4.4, 103.500, 10);
+    var ring = 0; K.hot(X, 'door', 64.5, 109, 11, 11, 'The door bell', function () { sound('ding'); X.say(['Ding dong! Nobody opens. They are all in the tub.', 'Ding dong! "Come back when I am dry!"', 'Ding dong! "Hic!" Who was that?'][ring++ % 3]); });
+    // the house: a ruler up its side and closed shutters, all alike, so only the story tells which one
+    var house = function () {
+      var w = P.grad(['#b0476a', '#e27a6e', '#d9695f', '#a8436a'], 'flat'), s = w.def, i, y, top = TOPY - 8.5; s += D.rect(50, top, 41, 112 - top, w.url, 1) + D.rect(48.5, top - 2.4, 44, 3.6, '#7d2f55', 1) + D.rect(80, top - 9, 5, 7, '#8f3a5a', 0.6) + D.rect(79.3, top - 9.8, 6.4, 1.8, '#7d2f55', 0.5);
+      for (i = 0; i < 46; i++) s += D.rect(52 + (i * 17) % 36, top + 3 + (i * 29) % (106 - top), 3, 1, '#ffffff', 0.3, 'opacity=".12"');
+      for (i = 1; i <= r.n; i++) { y = high(r, r.min + i * r.step); s += D.rect(79, y - wh / 2, 7, wh, i % 3 === 1 ? '#5a2a5e' : '#ffe08a', 0.8, 'stroke="#7d2f55" stroke-width=".7"') + (i % 3 ? D.line(82.5, y - wh / 2, 82.5, y + wh / 2, '#7d2f55', 0.4) : '') + (i % 4 === 2 && wh > 5 ? D.pic('🪴', 82.5, y + 0.6, 4.4) : ''); }
+      // the measuring stick
+      s += D.rect(43.5, TOPY - 3, 8.6, LOW - TOPY + 6, '#fff3cf', 1.2, 'stroke="#c9964a" stroke-width=".6"'); for (i = 0; i <= r.n; i++) { y = high(r, r.min + i * r.step); s += D.line(43.5, y, 45.4, y, '#8a5a34', 0.7); if (i % lab === 0) s += K.txt(48.8, y + 1.5, nice(r.min + i * r.step), Math.min(4.2, String(r.max).length > 2 ? 3.2 : 4.2), INK); }
+      return s + D.rect(60, 104, 9, 9, '#5a2a5e', 1.6) + D.circ(67, 109, 0.6, GOLD) + D.path('M57.500 104h14l-1.500 -3.400h-11z', '#4d9de0') + (r.unit ? P.plank(48, TOPY - 6.4, 13, 4.8, r.unit.trim(), 3.3) : '');
     };
-    var card = function (name) {
-      return '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;align-items:flex-end;justify-content:center;padding-bottom:2.2cqw;font-family:Fredoka,sans-serif;font-weight:600;font-size:4cqw;color:' + INK
-        + ';background:#ffffff;border:.5cqw solid ' + K.EDGE + ';border-radius:4.5cqw;box-shadow:0 1.1cqw 0 ' + K.EDGE + ';cursor:pointer">' + name + '</div>';
+    var win = function (i, how) { // how: 0 closed, 1 open
+      var y = high(r, r.min + i * r.step), c = C[(i * 2 + X.index) % 6], s = D.rect(WX - 7.4, y - wh / 2 - 0.5, 14.8, wh + 1, '#7d2f55', 0.8);
+      if (!how) { s += D.rect(WX - 6.8, y - wh / 2, 6.7, wh, c, 0.5) + D.rect(WX + 0.1, y - wh / 2, 6.7, wh, c, 0.5); for (var j = 1; j < 4; j++) s += D.line(WX - 5.8, y - wh / 2 + wh * j / 4, WX - 1.2, y - wh / 2 + wh * j / 4, P.dark(c, 0.22), 0.45) + D.line(WX + 1.2, y - wh / 2 + wh * j / 4, WX + 5.8, y - wh / 2 + wh * j / 4, P.dark(c, 0.22), 0.45); return s; }
+      return s;
     };
-    // the building: one floor for every round, a window on each
-    var BX = 5, BW = 36, BTOP = 22, BBASE = 104, FH = (BBASE - BTOP) / total;
-    var floorY = function (f) { return BBASE - (f + 0.5) * FH; };
-    // floors from `from` up are still burning, so their windows glow; the crew sets the colour of the walls
-    function building(from, c) {
-      var h = BBASE - BTOP, out = '<rect x="0" y="3" width="' + BW + '" height="' + h + '" rx="1.5" fill="' + c[0] + '" stroke="' + c[1] + '" stroke-width=".8"/><rect x="' + (BW - 5) + '" y="3.4" width="4.6" height="' + (h - 0.8) + '" fill="rgba(0,0,0,.1)"/><rect x="-1.5" y="0" width="' + (BW + 3) + '" height="5" rx="1.5" fill="' + c[1] + '"/>', f, y;
-      for (f = 0; f < total; f++) {
-        y = 3 + h - (f + 0.5) * FH;
-        out += '<line x1="0" x2="' + BW + '" y1="' + fx(y + FH / 2) + '" y2="' + fx(y + FH / 2) + '" stroke="' + c[2] + '" stroke-width=".6"/>'
-          + '<rect x="' + (BW / 2 - 6.5) + '" y="' + fx(y - Math.min(6.5, FH * 0.36)) + '" width="13" height="' + fx(Math.min(13, FH * 0.72)) + '" rx="1.6" fill="' + (f >= from ? '#ffb24d' : '#d9f1ff') + '" stroke="' + c[1] + '" stroke-width=".8"/>'
-          + '<rect x="3" y="' + fx(y - 2) + '" width="5" height="4" rx=".8" fill="' + c[3] + '"/><rect x="' + (BW - 8) + '" y="' + fx(y + 1) + '" width="5" height="4" rx=".8" fill="' + c[3] + '"/>';
+    // the open window: it grows out of the wall, big enough to see who is home
+    var show = function (o) {
+      var y = clip(high(r, d.v), 44, 96), c = C[(Math.round((d.v - r.min) / r.step) * 2 + X.index) % 6], w = 13, h = 11, k = o.k, s = D.rect(WX - w * k, y - h * k, 2 * w * k, 2 * h * k, o.ok ? '#3d2a6b' : '#4a3560', 2, 'stroke="#fff3cf" stroke-width="1.200"'); if (k < 0.9) return s;
+      s += D.poly([[WX - w, y - h], [WX - w - 5, y - h - 2.4], [WX - w - 5, y + h + 2.4], [WX - w, y + h]], c, 'stroke="#ffffff" stroke-width=".5"') + D.poly([[WX + w, y - h], [WX + w + 5, y - h - 2.4], [WX + w + 5, y + h + 2.4], [WX + w, y + h]], c, 'stroke="#ffffff" stroke-width=".5"') + D.circ(WX + 7, y - 6, 2, '#ffe9a8', 'opacity=".9"') + D.line(WX + 7, y - 11, WX + 7, y - 8, '#ffe9a8', 0.4);
+      if (o.ok) s += hiccup(WX, y + 10, 1, wet < 0.45 ? 'hic' : wet < 0.98 ? 'drink' : 'happy', wet > 0.98 ? 'class="k-bob" style="animation-duration:.6s"' : '');
+      else { s += '<g class="k-shake">' + D.pic(o.who[0], WX, y - 3.2, 15) + '</g>' + D.path('M' + (WX - 12) + ' ' + (y + 4.4) + 'h24q-.6 6.400 -5 6.400h-14q-4.400 0 -5 -6.400z', '#ffffff') + D.rect(WX - 12.8, y + 3.2, 25.6, 2.2, '#e8f4fb', 1.1); [[-9, 2.4, 2], [-5, 1.4, 1.6], [6, 1.8, 2.2], [10, 2.8, 1.6]].forEach(function (q) { s += D.circ(WX + q[0], y + q[1], q[2], '#ffffff', 'opacity=".95"') + D.circ(WX + q[0] - 0.5, y + q[1] - 0.5, 0.4, '#bfe6fb'); }); [-7, -2, 4, 8].forEach(function (q, i) { s += D.path('M' + (WX + q) + ' ' + (y - 8 + i % 2 * 2) + 'q1.300 2 0 3 -1.300 -1 0 -3z', '#7fd4ff'); }); }
+      return s;
+    };
+    var paint = function (y) {
+      now = y; var s = '', i, k = Math.round((d.v - r.min) / r.step), w = P.grad(['#ffe27a', '#ffc531', '#e59a1c']), help = X.teach >= 1 || X.help || X.won(), base = 113, diff = nice(d.v - r.from), u2 = r.unit.trim(), mood = X.won() ? 'yay' : open ? 'wow' : 'idle';
+      for (i = 1; i <= r.n; i++) s += win(i, open && i === k ? 1 : 0); s += w.def;
+      // where the story starts, and how far the ladder has gone from there
+      if (r.told && help) { s += D.line(26, y0, 43, y0, '#ffffff', 0.7, 'stroke-dasharray="1.600 1.400"') + D.path('M26 ' + (y0 - 2.4) + 'h-10.500q-1.600 0 -1.600 1.600v1.600q0 1.600 1.600 1.600h10.500z', '#ffffff') + K.txt(20, y0 + 1.3, 'start', 3.4, INK); if (diff && !X.held) { var yb = high(r, d.v); s += D.arrow(22.5, y0 + (yb > y0 ? 3 : -3), 22.5, yb + (yb > y0 ? -0.6 : 0.6), '#ffffff', 1.1); } }
+      // the ladder: rails that run down behind the ride, rungs that ride along with the basket
+      s += D.line(LX - 3.6, y + 3, LX - 4.6, base, '#f4f6fb', 1.5) + D.line(LX + 3.6, y + 3, LX + 4.6, base, '#f4f6fb', 1.5); for (i = y + 7; i < base; i += 4) s += D.line(LX - 3.8, i, LX + 3.8, i, '#cfd6ea', 1.1); s += D.line(LX - 5.6, Math.max(y + 9, (y + base) / 2), LX - 5.8, base, '#d8584c', 2.2) + D.line(LX + 5.6, Math.max(y + 9, (y + base) / 2), LX + 5.8, base, '#d8584c', 2.2);
+      // the dog in the basket, and the nozzle
+      s += drops(LX, y - 0.6, 0.86, mood) + D.path('M' + (LX - 7.6) + ' ' + (y - 1) + 'h15.200l-1.400 7q-6.200 1.400 -12.400 0z', w.url) + D.rect(LX - 8.4, y - 1.9, 16.8, 2.2, '#fff0b0', 1.1) + D.line(LX - 3, y + 1.4, LX - 2.4, y + 5.6, '#c9801c', 0.5) + D.line(LX + 3, y + 1.4, LX + 2.4, y + 5.6, '#c9801c', 0.5) + D.rect(LX + 5, y - 3.6, 5.4, 2.6, '#8d96b5', 0.8) + D.rect(LX + 9.6, y - 4.1, 1.8, 3.6, '#5a6284', 0.5) + D.poly([[43.4, y], [40.6, y - 1.6], [40.6, y + 1.6]], '#ff5d4a');
+      if (open) s += (open.k >= 0.3 && wet < 1 ? jet('M' + (LX + 11) + ' ' + (y - 2.4) + 'Q' + (LX + 17) + ' ' + (y - 6) + ' ' + (WX - 10) + ' ' + (clip(y, 44, 96) - 1), 1) : '') + show(open);
+      s += (X.pick() === '🚤' ? P.water(-1, 112, 102, 16, '#3f8fd0') : '') + D.pic(X.pick(), LX - 1, 113, 17) + street(X, 62, 116, 6.6);
+      if (r.told && help && diff && !X.held && !open) s += plate(12, (y0 + high(r, d.v)) / 2 + (diff > 0 ? 1 : -1), Math.abs(diff) + (diff > 0 ? ' up' : ' down'), diff > 0 ? '#2f9a63' : '#3a6fd0', 3.8);
+      V.set(s);
+    };
+    var slide = glide(X, function () { return high(r, d.v); }, paint);
+    var spray = function (ok) { var k = Math.round((d.v - r.min) / r.step), who = HOME[(k * 5 + X.index * 2 + 3) % 12]; open = { k: 0, ok: ok, who: who }; wet = 0; now = high(r, d.v); run(X, 260, function (q) { if (open) { open.k = q; paint(now); } }, function () { if (!open) return; fx.boom(st, 'splash', WX - 6, clip(now, 44, 96), { n: 34, size: 1.1 }); fx.shake(st, 0.7); if (ok) run(X, 1300, function (q) { wet = q; if (open) paint(now); }, function () { fx.boom(st, 'smoke', WX, clip(now, 44, 96) - 8, { n: 8 }); fx.boom(st, 'star', WX, clip(now, 44, 96), { n: 12 }); }); else wet = 0.5; paint(now); }); return who; };
+    return {
+      draw: function () { B.set(house()); if (!X.held) grip.rest(); slide(); if (!X.demo && (d.moved || X.won())) X.go([13, clip(high(r, d.v) + (high(r, d.v) < y0 ? -3 : 3.5), 33, 91), 24, 11], 'Spray!'); else X.go(null); },
+      point: function () { if (d.v === r.ans || !(X.teach >= 2 || X.help || (X.teach === 1 && !d.moved))) return null; return [LX + 3, high(r, d.v) + 2]; },
+      miss: function () { var up = d.v > r.ans, who = spray(false); X.say(who[1] + (X.solo ? ' Hiccup is not here.' : up ? ' Too high!' : ' Too low!')); X.later(4600, function () { open = null; X.say(X.askFor()); }); },
+      win: function () { spray(true); X.say(X.index === X.total - 1 ? 'Glug, glug. Hiccup is all better!' : 'Glug, glug. Aah! No more... hic!'); }
+    };
+  };
+
+  KIND.hose = {
+    read: function (o, bad) {
+      if (!Array.isArray(o.pieces) || o.pieces.length < 3 || o.pieces.length > 6 || !o.pieces.every(function (v) { return num(v) && v > 0; })) bad('needs 3 to 6 `pieces`'); if (!subset(o.pieces, o.ans) || !subset(o.pieces, o.trap)) bad('needs pieces that can add up to `ans`, and to `trap`');
+      if (o.ask == null) bad('needs an `ask`'); if (o.solo && o.pieces.indexOf(o.ans) >= 0) bad('can be won with one lucky tap: no single piece may equal the answer'); if (o.out != null && !(num(o.out) && o.out >= 0)) bad('has an `out` that is not a length'); return { pieces: o.pieces.slice(), out: o.out || 0, goal: nice((o.out || 0) + o.ans), told: o.out != null };
+    },
+    data: function () { return { on: [] }; }, value: function (r, d) { return nice(d.on.reduce(function (t, i) { return t + r.pieces[i]; }, 0)); }, ready: function (r, d) { return d.on.length > 0; }, height: 124,
+    say: 'Drag pieces of hose onto the end. Then turn the water on!', action: 'Water on!',
+    steps: function (r, v) { return subset(r.pieces, v).map(function (i) { return { drag: 'h' + i, to: 'road' }; }); },
+    how: function () { return ['Drag a piece of hose onto the end.', { at: 1, say: 'Stop when it reaches Hiccup. Then water on!' }]; },
+    lesson: function (r) { var use = subset(r.pieces, r.ans).map(function (i) { return r.pieces[i]; }), u = r.unit; return r.told ? [nice(r.goal) + u + ' to Hiccup. ' + nice(r.out) + u + ' are out already. Take them away!', { at: 1, say: nice(r.goal) + ' − ' + nice(r.out) + ' = ' + nice(r.ans) + '. We still need ' + nice(r.ans) + u + '.' + (use.length > 1 ? ' ' + use.join(' + ') + '!' : '') }] : ['We need ' + nice(r.ans) + u + ' of hose.', { at: 1, say: (use.length > 1 ? use.join(' + ') + ' = ' : 'This piece is ') + nice(r.ans) + '. It reaches!' }]; }
+  };
+  KIND.hose.scene = function (X, B, V) {
+    var r = X.r, d = X.d, st = X.stage, X0 = 13, far = Math.max(r.goal * 1.42, r.out + 1), u = 83 / far, Y = 80, HC = ['#e8453c', '#ff9f2e', '#2fa7d8', '#7a5bd6', '#35b06a', '#e4679f'], at = function (m) { return X0 + m * u; }, GX = at(r.goal), act = null, fog = X.teach < 1, serial = {}, hot = 0;
+    var ends = function () { return nice(r.out + KIND.hose.value(r, d)); };
+    // pieces hang rolled up on hooks. On the road each one lies as long as it really is
+    var roll = function (i) { var c = HC[i % 6], g = P.grad([P.light(c, 0.35), c, P.dark(c, 0.2)], 'ball'); return '<svg viewBox="-7 -7.500 14 15" style="width:100%;height:100%;overflow:visible">' + g.def + D.oval(0, 6.2, 5, 0.9, 'rgba(30,10,40,.3)') + D.circ(0, 0, 6.4, g.url) + D.circ(0, 0, 5.1, 'none', 'stroke="' + P.dark(c, 0.3) + '" stroke-width=".5"') + D.circ(0, 0, 4.1, '#fff8e6') + D.rect(4.6, 3, 3, 3.4, '#ffd45c', 0.6, 'stroke="#b07a1c" stroke-width=".3"') + K.txt(0, 1.7, nice(r.pieces[i]), String(nice(r.pieces[i])).length > 2 ? 3.4 : 4.8, INK) + '</svg>'; };
+    var laid = function (i, w) { var c = HC[i % 6], g = P.grad([P.light(c, 0.35), c, P.dark(c, 0.25)]); return '<svg viewBox="0 0 ' + w + ' 9.600" style="width:100%;height:100%;overflow:visible">' + g.def + D.rect(0.3, 2.7, Math.max(2, w - 0.6), 4.2, g.url, 1.8) + D.rect(1.6, 3.4, Math.max(1, w - 3.2), 0.7, '#ffffff', 0.35, 'opacity=".55"') + D.rect(w - 1.7, 2.1, 1.7, 5.4, '#ffd45c', 0.5) + D.circ(w / 2, 4.8, 3.5, '#fff8e6', 'stroke="' + P.dark(c, 0.2) + '" stroke-width=".6"') + K.txt(w / 2, 6.2, nice(r.pieces[i]), String(nice(r.pieces[i])).length > 2 ? 2.8 : 3.9, INK) + '</svg>'; };
+    var n = r.pieces.length, hx = function (i) { return 50 + (i - (n - 1) / 2) * Math.min(18, 90 / n); }, sps = r.pieces.map(function (p, i) { return X.g(st.sprite({ id: 'h' + i, html: roll(i), w: 14, h: 15, x: hx(i), y: 109, z: 11, drag: true, kind: 'hose', value: i, label: 'A piece of hose, ' + nice(p) + r.unit })); });
+    var road = st.zone({ id: 'road', x: 4, y: 62, w: 92, h: 30, look: 'ghost', showLabel: false, label: 'The end of the hose', layout: 'free', accepts: 'hose', z: 4, onDrop: function (sp) { var k = sp.value; if (X.won() || X.busy) return; d.on = d.on.filter(function (q) { return q !== k; }); d.on.push(k); touched('pop'); fx.boom(st, 'spark', Math.min(95, at(ends())), Y, { n: 9 }); } }); road.el.style.opacity = 0;
+    K.hot(X, 'hic', GX, 65, 17, 17, 'Hiccup', function () { hot += 1; fx.note(st, GX + 8, 56, 'Hic!', '#ffb02e'); sound('toot'); fx.boom(st, 'petal', GX + 10, 62, { n: 16 + hot * 4, colors: ['#fff8e0', '#ffffff', '#ffe9a8'] }); X.say(['Hic! Popcorn for everybody!', 'Hic! Sorry! It is so hot in here.', 'Hic! Hic! Water, please!'][(hot - 1) % 3]); });
+    var touched = function (s) { X.wave += 1; act = null; d.moved = d.on.length > 0; sound(s); X.say(X.askFor()); lay(); X.draw(); };
+    // every piece on the road lies end to end after the last one; the others go back to their hooks
+    var lay = function () { var m = r.out, pile = 0; d.on.forEach(function (i) { var sp = sps[i], a = at(m), z = at(m + r.pieces[i]), up = 0; if (z > 97) { a = Math.min(a, 87.5); z = 98; up = a === 87.5 ? 3.6 * (pile += 1) : 0; } var w = z - a, big = Math.max(9.8, w); if (serial[i] !== 'r' + w) { serial[i] = 'r' + w; sp.set({ html: '<div style="width:' + w + 'cqw;height:9.6cqw;margin:0 auto">' + laid(i, w) + '</div>', w: big, h: 9.6 }); } sp.moveTo((a + z) / 2, Y - up); m += r.pieces[i]; }); sps.forEach(function (sp, i) { if (d.on.indexOf(i) < 0 && serial[i] !== 'h') { serial[i] = 'h'; sp.set({ html: roll(i), w: 14, h: 15 }); } }); };
+    st.on('change', function () { var gone = d.on.filter(function (i) { return sps[i].zone !== 'road'; }); if (!gone.length || X.won()) return; d.on = d.on.filter(function (i) { return gone.indexOf(i) < 0; }); touched('tick'); });
+    var back = function () {
+      var s = P.lamp(70, 72, 1) + P.tree(3, 72, 1, '#8a5aa0') + P.tree(97, 72, 1.1, '#9a5f9a') + D.rect(0, 71, 100, 23, '#6d6190') + D.rect(0, 70, 100, 1.8, '#f3dfe6') + D.rect(0, 93.4, 100, 1.8, '#f3dfe6'), i, big = far > 34 ? 5 : far > 16 ? 5 : 1;
+      // the tape along the curb: 0 is at the ride
+      s += D.rect(X0 - 2, 86.4, 87, 6, '#fff3cf', 1, 'stroke="#c9964a" stroke-width=".5"'); for (i = 0; i <= far; i++) s += D.line(at(i), 86.4, at(i), i % big ? 87.6 : 88.6, '#8a5a34', i % big ? 0.25 : 0.5); for (i = 0; i <= far; i += big) s += K.txt(at(i), 91.6, i, 3, INK);
+      // two houses, and the things that a hose of the wrong length finds
+      s += P.house(30, 71, 1.5, '#ffd9b0', '#8f4a86', true) + P.house(53, 71, 1.1, '#f7b7a8', '#5a4a9a', true) + D.pic('🌻', at(r.out + r.ans * 0.4), 70, 8); return s;
+    };
+    var paint = function () {
+      var s = '', e = ends(), i, ex = Math.min(97, at(e)), won = X.won(), h = P.grad(['#ff7a6a', '#e63b2e', '#a81f22']), hide = fog && !X.help && !won && !act, cake = Math.min(90, at(r.goal + (far - r.goal) * 0.68));
+      s += h.def + D.path('M8 74q-2 4 ' + (X0 - 8) + ' ' + (Y - 74), 'none', 'stroke="#c22a26" stroke-width="4"') + (r.out ? D.rect(X0 - 1, Y - 2.1, r.out * u + 1, 4.2, h.url, 1.6) + D.rect(X0 + 1, Y - 1.4, Math.max(0, r.out * u - 3), 0.7, '#ffffff', 0.3, 'opacity=".55"') + D.rect(at(r.out) - 1.6, Y - 2.7, 1.8, 5.4, '#ffd45c', 0.5) + (r.out * u > 8 ? D.circ(at(r.out / 2), Y, 3.5, '#fff8e6', 'stroke="#a81f22" stroke-width=".6"') + K.txt(at(r.out / 2), Y + 1.4, nice(r.out), 3.9, INK) : '') : D.rect(X0 - 1.6, Y - 2.7, 2.6, 5.4, '#ffd45c', 0.5)) + D.pic(X.pick(), 9, 68, 17);
+      if (!d.on.length && !won) s += '<g class="k-glow">' + D.circ(ex + 1, Y, 3.6, 'none', 'stroke="#fff3b0" stroke-width="1" stroke-dasharray="1.800 1.400"') + '</g>';
+      // Hiccup and his popcorn. Hic! Pop!
+      var mood = won ? (act && act.k < 1 ? 'drink' : 'happy') : act && e > r.goal ? 'wow' : 'hic'; s += D.pic('🍿', GX - 9.5 < 20 ? GX + 10 : GX + 9.5, 66.500, 8) + hiccup(GX, 73.4, 1.06, mood, won ? 'class="k-bob" style="animation-duration:.6s"' : '');
+      if (!(X.solo && r.goal === r.ans)) s += D.line(GX, 74, GX, 86, '#ffffff', 0.6, 'stroke-dasharray="1.400 1.200"') + plate(GX, 97.2, r.told ? nice(r.goal) + r.unit : '?', '#d8493a', 4.4);
+      if (cake > GX + 11) s += D.pic('🎂', cake, 67, 11, act && e > r.goal ? 'class="k-shake"' : '');
+      if (act && act.k > 0) { var to = e > r.goal ? Math.min(94, Math.max(cake, ex + 2)) : won ? GX : Math.min(GX - 8, ex + 3), ty = won ? 66.4 : e > r.goal ? 63 : 71, a = [ex, Y - 1], m = [(a[0] + to) / 2, Math.min(a[1], ty) - 12]; if (act.k < 1 || !won) s += jet('M' + a[0] + ' ' + a[1] + 'Q' + m[0] + ' ' + m[1] + ' ' + to + ' ' + ty, 0.9); if (!won) s += D.oval(to, 74, 6, 1.4, '#7fd4ff', 'opacity=".85"'); if (!won && e < r.goal) s += D.pic('🌻', to, 62, 17, 'class="k-grow"'); }
+      if (hide) { for (i = 0; i < 9; i++) { var fx0 = at(r.out) + 6 + i * (90 - at(r.out)) / 8; s += '<g class="k-bob" style="animation-delay:-' + (i * 0.37).toFixed(2) + 's">' + P.cloud(fx0, Y + 1.5 + (i % 2) * 2.4, 1.05, i % 2 ? '#fff4ee' : '#ffffff', 'opacity=".97"') + '</g>'; } }
+      V.set(s); T.set(hide && d.on.length ? tally() : ''); sps.forEach(function (sp, j) { sp.el.style.opacity = hide && d.on.indexOf(j) >= 0 ? 0 : 1; });
+    };
+    // in the steam nobody sees how far the hose goes. A card keeps count of what lies there; tap a piece on it to take that one back
+    var T = K.view(X, 0, 26, 100, 22, 6), tally = function () { var t = [r.out].concat(d.on.map(function (i) { return r.pieces[i]; })).filter(Boolean), w = t.length * 11 + 4, s = D.rect(50 - w / 2, 30, w, 11, '#ffffff', 3, 'stroke="#c9964a" stroke-width=".7"'); t.forEach(function (v, i) { s += D.circ(50 - w / 2 + 7.5 + i * 11, 35.5, 4, i || !r.out ? HC[d.on[i - (r.out ? 1 : 0)] % 6] : '#e63b2e') + K.txt(50 - w / 2 + 7.5 + i * 11, 37.2, nice(v), 4.4, '#ffffff') + (i ? K.txt(50 - w / 2 + 2 + i * 11, 37.2, '+', 4.4, INK) : ''); }); return s; };
+    var gush = function (ok) { act = { k: 0.01 }; paint(); run(X, 900, function (k) { if (!act) return; act.k = Math.max(0.01, k); if (k === 1 || k < 0.05) paint(); }, function () { var e = ends(); fx.boom(st, 'splash', ok ? GX : Math.min(92, at(e)) + (e < r.goal ? 3 : 0), 66, { n: 34, size: 1.1 }); fx.shake(st, 0.7); if (ok) { fx.boom(st, 'star', GX, 58, { n: 14 }); fx.boom(st, 'smoke', GX, 54, { n: 7 }); } paint(); }); };
+    return {
+      draw: function () { X.go(null); B.set(back()); paint(); },
+      point: function () { if (!(X.teach >= 2 || X.help || (X.teach === 1 && !d.moved)) || KIND.hose.value(r, d) === r.ans) return null; var want = subset(r.pieces, r.ans), i = want.filter(function (q) { return d.on.indexOf(q) < 0; })[0]; if (i == null || d.on.some(function (q) { return want.indexOf(q) < 0; })) return null; return [hx(i) + 2, 113]; },
+      miss: function () { gush(false); var more = ends() > r.goal; X.say(more ? 'Too long! Now the cake is soup.' : 'Too short! But the flower says thank you.'); X.later(4600, function () { act = null; X.say(X.askFor()); }); },
+      win: function () { gush(true); X.say(X.index === X.total - 1 ? 'Glug, glug. Hiccup is all better!' : 'Glug, glug. Aah! No more... hic!'); }
+    };
+  };
+
+  KIND.tank = {
+    read: function (o, bad) {
+      if (!whole(o.parts) || o.parts < 2 || o.parts > 10) bad('needs `parts` from 2 to 10'); if (!whole(o.ans) || o.ans < 1 || o.ans > o.parts || !whole(o.trap) || o.trap < 1 || o.trap > o.parts) bad('needs `ans` and `trap` from 1 to `parts`');
+      if (o.order != null && !(Array.isArray(o.order) && o.order[0] * o.parts === o.ans * o.order[1])) bad('the `order` is not ' + o.ans + ' of ' + o.parts + ' parts'); if (o.order == null && o.ask == null) bad('needs an `order` or an `ask`'); if (o.solo && o.ans < 2) bad('can be won with one lucky tap'); return { parts: o.parts, order: o.order || null };
+    },
+    data: function () { return { v: 0 }; }, value: function (r, d) { return d.v; }, ready: function (r, d) { return d.v > 0; }, height: 124, say: 'Pull the duck up. The water comes too!', action: 'Drink!',
+    steps: function (r, v) { return [{ drag: 'lift', toXY: [50, 102 - 64 * v / r.parts - 3.5] }]; },
+    how: function (r) { return ['Pull the duck up. The water comes with it.', { at: 1, say: 'Fill as much as the story needs. Then press Drink!' }]; },
+    lesson: function (r) { return r.order ? ['The tank has ' + r.parts + ' equal parts.', { at: 1, say: 'Cut it into ' + r.order[1] + ' and take ' + r.order[0] + ': that is ' + r.ans + ' of the ' + r.parts + ' parts.' }] : ['The tank has ' + r.parts + ' equal parts.', { at: 1, say: 'Fill ' + r.ans + ' of them.' }]; }
+  };
+  KIND.tank.scene = function (X, B, V) {
+    var r = X.r, d = X.d, st = X.stage, x0 = 36, w = 28, y0 = 102, H = 64, act = null, lv = 0, at = function (v) { return y0 - H * v / r.parts; };
+    var set = function (v) { v = clip(v, 0, r.parts); if (v === d.v) return; X.wave += 1; act = null; d.v = v; d.moved = v > 0; sound('pop'); fx.boom(st, 'bubble', 50, at(v) + 8, { n: 5 }); X.say(X.askFor()); X.draw(); st.changed(); };
+    var by = function (k) { return function () { if (d.v + k < 0 || d.v + k > r.parts) { sound('no'); return; } act = null; d.v += k; d.moved = d.v > 0; sound('pop'); fx.boom(st, 'bubble', 50, at(d.v) + 8, { n: 5 }); }; };
+    var grip = handle(X, 'lift', 24, 14, 'The rubber duck on the water. Pull it up', function () { return [50, clip(at(d.v) - 3.5, 30, 98)]; }, function (x, y) { set(Math.round((y0 - (y + 3.5)) / H * r.parts)); });
+    X.key('down', '▼', 72, 13, false, 'One part less', by(-1), 4.4, 116, 10); X.key('up', '▲', 88, 13, false, 'One part more', by(1), 4.4, 116, 10);
+    var paint = function (v) {
+      lv = v; var y = at(v), g = P.grad(['#7fd8ff', '#3aa0e0', '#2472c0']), s = g.def, i, won = X.won(), help = X.teach >= 1 || X.help || won, dy = act ? H * Math.min(v, v) / r.parts * act.k : 0, yy = y + dy;
+      s += D.rect(0, 108, 100, 20, '#6d6190') + D.oval(50, 108, 24, 2.2, 'rgba(30,10,40,.3)') + D.rect(x0, y0 - H - 4, w, H + 4, 'rgba(255,255,255,.26)', 3) + (v > 0.02 ? D.rect(x0 + 1, yy, w - 2, Math.max(0, y0 - yy), g.url, 1.6) + D.oval(50, yy, w / 2 - 1, 1.2, '#c5efff') : '');
+      for (i = 1; i < r.parts; i++) s += D.line(x0, at(i), x0 + w, at(i), '#ffffff', 0.8, 'stroke-dasharray="2.200 1.600"'); s += D.rect(x0, y0 - H - 4, w, H + 4, 'none', 3, 'stroke="#ffffff" stroke-width="1.600"') + D.rect(x0 + 2.4, y0 - H, 1.4, H - 6, '#ffffff', 0.7, 'opacity=".55"') + D.rect(x0 - 3, y0, w + 6, 4.4, '#d8584c', 1.6) + D.rect(x0 + 1, y0 + 4, 5, 4, '#8d2f3c', 0.6) + D.rect(x0 + w - 6, y0 + 4, 5, 4, '#8d2f3c', 0.6);
+      // the order: the same height, cut the way the fraction says
+      if (r.order && help) { s += D.rect(x0 - 9, y0 - H, 5.4, H, '#fff8e6', 1, 'stroke="#c9964a" stroke-width=".5"') + D.rect(x0 - 8.6, y0 - H * r.order[0] / r.order[1], 4.6, H * r.order[0] / r.order[1], '#ffb347', 0.6); for (i = 1; i < r.order[1]; i++) s += D.line(x0 - 9, y0 - H * i / r.order[1], x0 - 3.6, y0 - H * i / r.order[1], '#8a5a34', 0.7); s += D.circ(x0 - 6.300, y0 - H - 7, 6, '#fff8e6', 'stroke="#c9964a" stroke-width=".6"') + D.frac(x0 - 6.3, y0 - H - 7.4, r.order[0], r.order[1], 4, INK); }
+      s += D.pic('🦆', 50, yy - 3.6, 13, v > 0.02 && !act ? 'class="k-bob"' : '') + D.path('M58 ' + (y0 - 3) + 'V' + (y0 - H - 8) + 'q0 -4 5 -4h15q6 0 6 6V89', 'none', 'stroke="#ff8a9a" stroke-width="2.200"') + D.path('M58 ' + (y0 - 3) + 'V' + (y0 - H - 8) + 'q0 -4 5 -4h15q6 0 6 6V89', 'none', 'stroke="#ffffff" stroke-width="2.200" stroke-dasharray="2.400 2.800"');
+      var big = act && d.v > r.ans, up = big ? act.k * 16 : 0; s += hiccup(82, 101 - up, big ? 1.3 + act.k * 0.35 : 1.3, act && act.k < 1 ? 'drink' : won ? 'happy' : big ? 'round' : 'hic', won ? 'class="k-bob" style="animation-duration:.6s"' : big ? 'class="k-bob"' : '') + D.pic(X.pick(), 15, 101, 20) + drops(15, 90, 1, won ? 'yay' : act ? 'wow' : 'idle') + street(X, 8, 116, 6.600);
+      if ((X.teach >= 1 || X.help || won) && d.v > 0 && !act) s += D.circ(x0 + w + 6.6, clip(y, 44, 98), 6, '#fff8e6', 'stroke="#2472c0" stroke-width=".7"') + D.frac(x0 + w + 6.6, clip(y, 44, 98) - 0.4, d.v, r.parts, 4, '#2472c0'); V.set(s);
+    };
+    var slide = glide(X, function () { return d.v; }, paint), sip = function () { act = { k: 0 }; run(X, 1100, function (k) { if (act) { act.k = k; paint(d.v); } }, function () { fx.boom(st, X.won() ? 'star' : 'smoke', 84, 78, { n: 12 }); }); };
+    return {
+      draw: function () { B.set(''); if (!X.held) grip.rest(); if (!act) slide(); X.go(!X.demo && (d.moved || X.won()) ? [13.5, 62, 25, 11] : null, 'Drink!'); },
+      point: function () { if (d.v === r.ans || !(X.teach >= 2 || X.help || (X.teach === 1 && !d.moved))) return null; return [53, clip(at(d.v), 34, 100)]; },
+      miss: function () { sip(); X.say(d.v > r.ans ? 'Too much! Hiccup is a balloon now.' : 'Too little! Hic! He is still thirsty.'); X.later(4600, function () { act = null; X.say(X.askFor()); }); },
+      win: function () { sip(); X.say(X.index === X.total - 1 ? 'Slurp! Hiccup is all better!' : 'Slurp! Aah! No more... hic!'); }
+    };
+  };
+
+  S.shell.add('rescue', function (spec) {
+    var menu = Object.keys(RIDES).filter(function (c) { return !Array.isArray(spec.crews) || spec.crews.indexOf(c) >= 0; }); if (!menu.length) K.fail('rescue', '`crews` must name truck, helicopter, boat, elephant, bike or ufo');
+    var of = function (G) { return KIND[G.r.station]; };
+    return K.build('rescue', spec, {
+      picks: menu.map(function (c) { return RIDES[c]; }), pickKey: 'rides', pickLabel: 'Take this ride', lines: ['Pick a ride for Drops!', 'This is Hiccup. Tap him 3 times!'], intro: 'Pick a ride. Then meet Hiccup.', host: '🐶', hostLabel: 'Drops, the fire dog', emoji: '🚒', done: 'No more hiccups!', last: 'Last one. You can do it!', askSize: 4.3, cheerAt: [72, 31],
+      read: function (o, name) {
+        var bad = function (t) { K.fail('rescue', name + ' ' + t); }, k = KIND[o.station], q = Object.assign({}, o, { solo: /last/.test(name) }); if (!k) bad('needs a `station`: ladder, tank or hose'); if (!num(o.ans) || !num(o.trap) || o.ans === o.trap) bad('needs `ans` and a different `trap`');
+        var r = k.read(q, bad); r.station = o.station; r.kind = o.station; r.ans = o.ans; r.trap = o.trap; r.unit = o.unit ? str(o.unit) : ''; return r;
+      },
+      data: function (G) { return of(G).data(G.r); }, say: function (G) { return of(G).say; }, action: function (G) { return of(G).action; }, height: function (G) { return of(G).height; },
+      ask: function (G) { return 'Fill the tank {' + (G.r.order || []).join('/') + '} full for Hiccup!'; },
+      win: function (G) { var r = G.r; return r.station === 'tank' ? 'Just right! {' + r.ans + '/' + r.parts + '} of the tank.' : 'Hiccup got his drink! It was ' + nice(r.ans) + r.unit + '.'; },
+      why: function (G) { var r = G.r; return r.trap > r.ans ? 'That is too much. Read the story again.' : 'That is not enough. Read the story again.'; },
+      how: function (G) { return of(G).how(G.r); }, lesson: function (G) { return of(G).lesson(G.r); }, steps: function (G, slip) { return of(G).steps(G.r, slip ? G.r.trap : G.r.ans); },
+      check: function (r, d) { return KIND[r.station].value(r, d) === r.ans; }, trap: function (r, d) { return KIND[r.station].value(r, d) === r.trap; }, ready: function (r, d) { return KIND[r.station].ready(r, d); },
+      scene: function (X) {
+        var st = X.stage, V0 = K.view(X, 0, 26, 100, 98, 2, true), B = K.view(X, 0, 26, 100, 98, 3), V = K.view(X, 0, 26, 100, 98, 5), taps = 0, one, i;
+        // fewer rides than six: put them in the middle
+        for (i = 0; i < menu.length && menu.length < 6; i++) { var sp = st.sprites['pick' + (i + 1)]; if (sp) sp.moveTo(50 + (i - (menu.length - 1) / 2) * 15.4, sp.y, { jump: true }); }
+        // the warm-up: meet Hiccup. Every hic pops a pan of popcorn
+        X.play({ html: '<div style="width:100%;height:100%"></div>', w: 46, h: 48, x: 50, y: 68, label: 'Hiccup, the baby dragon', hand: [62, 82], onTap: function (n) { taps = n; fx.shake(st, 0.6); fx.note(st, 66, 44, 'Hic!', '#ffb02e'); fx.boom(st, 'ember', 72, 62, { n: 18 }); fx.boom(st, 'petal', 82, 74, { n: 8 + n * 8, colors: ['#fff8e0', '#ffffff', '#ffe9a8'] }); hello(true); st.after(420, function () { if (X.step() === 1) hello(false); }); } });
+        var hello = function (hot) { var s = X.step() < 2 ? D.oval(50, 94, 30, 3, 'rgba(30,10,40,.25)') + hiccup(46, 92, 2.5, hot ? 'hic' : X.step() ? 'wow' : 'idle') + D.pic('🍿', 84, 86, 9 + taps * 4) : ''; V0.set(s); };
+        one = KIND[X.r.station].scene(X, B, V); var draw = one.draw;
+        one.draw = function () { hello(false); draw(); }; one.picked = function () { hello(false); }; var win = one.win; one.win = function () { win(); if (X.index === X.total - 1 && !X.demo) X.sk.after(1500, function () { fx.finale(X, ['#ffd45c', '#ff8a5c', '#8fe07a', '#7fd4ff']); }); };
+        return one;
       }
-      return '<svg viewBox="-2 0 ' + (BW + 4) + ' ' + (h + 4) + '">' + out + '</svg>';
-    }
-    function climber(toFloor) {   // the crew's ladder up the side of the building, as high as the floors already won
-      var h = Math.max(0.01, BBASE - floorY(toFloor) + 2), out = '<line x1="1" x2="1" y1="0" y2="' + fx(h) + '" stroke="#f5f1e6" stroke-width="1"/><line x1="6" x2="6" y1="0" y2="' + fx(h) + '" stroke="#f5f1e6" stroke-width="1"/>', y;
-      for (y = 2; y < h; y += 3.2) out += '<line x1="1" x2="6" y1="' + fx(y) + '" y2="' + fx(y) + '" stroke="#f5f1e6" stroke-width=".8"/>';
-      return { html: '<svg viewBox="0 0 7 ' + fx(h) + '">' + out + '</svg>', h: h };
-    }
-    var cloud = '<svg viewBox="0 0 20 9"><path d="M4 8.5a3.6 3.6 0 0 1 .6-7.1 4.6 4.6 0 0 1 8.6-.2 3.7 3.7 0 0 1 2.6 7.3Z" fill="rgba(255,255,255,.8)"/></svg>';
-    var FRONT = {
-      hedge: '<svg viewBox="0 0 48 8" preserveAspectRatio="none"><path d="M0 8V4q2-4 5-1 3-4 6 0 3-3 6 0 3-4 6 0 3-3 6 0 3-4 6 0 3-3 6 0 3-3 4 1v4Z" fill="#3f8f56"/><path d="M0 8V6q4-2 8 0t8 0 8 0 8 0 8 0 8 0v2Z" fill="#2f7445"/></svg>',
-      waves: '<svg viewBox="0 0 48 8" preserveAspectRatio="none"><path d="M0 8V4q3-3 6 0t6 0 6 0 6 0 6 0 6 0 6 0 6 0v4Z" fill="#7cc4ee"/><path d="M0 8V6q3-2 6 0t6 0 6 0 6 0 6 0 6 0 6 0 6 0v2Z" fill="#2f7fbf"/></svg>'
-    };
-    var skyline = '<svg viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M0 40V22h7v-6h6v10h5V10h8v16h6v-8h7v12h6V14h9v14h5v-9h7v11h6V8h8v20h6v-7h8v19Z" fill="rgba(5,74,41,.14)"/></svg>';
-
-    function shape(o, name, solo) {
-      var num = function (v) { return typeof v === 'number' && isFinite(v); }, whole = function (v) { return num(v) && v % 1 === 0; };
-      if (['ladder', 'tank', 'hose'].indexOf(o.station) < 0) fail('rescue', name + ' needs a `station`: ladder, tank or hose');
-      if (!num(o.ans) || !num(o.trap) || o.ans === o.trap) fail('rescue', name + ' needs `ans` and a different `trap`');
-      if (o.station === 'tank') {
-        if (!whole(o.parts) || o.parts < 2 || o.parts > 10) fail('rescue', name + ' needs `parts` from 2 to 10');
-        if (!whole(o.ans) || o.ans < 1 || o.ans > o.parts || !whole(o.trap) || o.trap < 1 || o.trap > o.parts) fail('rescue', name + ' needs `ans` and `trap` from 1 to `parts`');
-        if (o.order != null && !(Array.isArray(o.order) && o.order[0] * o.parts === o.ans * o.order[1])) fail('rescue', name + ': the `order` is not ' + o.ans + ' of ' + o.parts + ' parts');
-        if (o.order == null && o.ask == null) fail('rescue', name + ' needs an `order` or an `ask`');
-        if (solo && o.ans < 2) fail('rescue', name + ' can be won with one lucky tap');
-      } else if (o.station === 'ladder') {
-        var n = (o.max - o.min) / o.step, on = function (v) { var k = (v - o.min) / o.step; return Math.abs(k - Math.round(k)) < 1e-9 && k >= 1 && k <= n; };
-        if (!num(o.min) || !num(o.max) || !num(o.step) || o.step <= 0 || Math.abs(n - Math.round(n)) > 1e-9 || n < 2 || n > 12) fail('rescue', name + ' needs `min`, `max` and `step` that make 2 to 12 steps');
-        if (!on(o.ans) || !on(o.trap)) fail('rescue', name + ' needs `ans` and `trap` on the ruler, above `min`');
-        if (o.ask == null) fail('rescue', name + ' needs an `ask`');
-        if (solo && (o.ans - o.min) / o.step < 2) fail('rescue', name + ' can be won with one lucky tap');
-      } else {
-        if (!Array.isArray(o.pieces) || o.pieces.length < 3 || o.pieces.length > 6 || !o.pieces.every(function (v) { return num(v) && v > 0; })) fail('rescue', name + ' needs 3 to 6 `pieces`');
-        if (!subset(o.pieces, o.ans) || !subset(o.pieces, o.trap)) fail('rescue', name + ' needs pieces that can add up to `ans`, and to `trap`');
-        if (o.ask == null) fail('rescue', name + ' needs an `ask`');
-        if (solo && o.pieces.indexOf(o.ans) >= 0) fail('rescue', name + ' can be won with one lucky tap: no single piece may equal the answer');
-      }
-    }
-
-    // demo: the same kind of round for the example that opens the game and for "Let's do one together". Nothing in it is counted
-    function build(o, index, solo, name, demo) {
-      if (!demo) used[index] = o;
-      shape(o, name, solo);
-      var st = o.station, ans = o.ans, trap = o.trap, unit = o.unit ? str(o.unit) : '', frac = function (a, b) { return '{' + a + '/' + b + '}'; };
-      var askText = o.ask != null ? str(o.ask) : 'Fill the tank ' + frac(o.order[0], o.order[1]) + ' full.';
-      var hints = solo ? [] : (Array.isArray(o.hints) ? o.hints : o.hint ? [o.hint] : Array.isArray(spec.hints) ? spec.hints : spec.hint ? [spec.hint] : []);
-      if (!solo && !hints.length) fail('rescue', name + ' is a guided round with no hint');
-      var tag = str(o.tag || spec.tag || 'known_slip'), onOut = null, onMissed = null;
-      var made = function (stage) { var h = stage.get('hero'); return h ? h.data.made : null; };
-      var show = function (v) { return st === 'tank' ? frac(v, o.parts) : nice(v) + unit; };
-      // one way to make `value`. Each floor is worked with the next crew on the list, so the robot rides with every crew.
-      var path = function (value) {
-        var want = demo ? crew || menu[0] : menu[index % menu.length], steps = [];
-        if (!demo && crew !== want) steps.push({ tap: 'tab-' + want });
-        if (st === 'hose') subset(o.pieces, value).forEach(function (i) { steps.push({ tap: 'h' + i }); });
-        else steps.push({ tap: 'up', times: Math.round(st === 'tank' ? value : (value - o.min) / o.step) });
-        return steps;
-      };
-
-      // what a tutor would say: is it getting longer or shorter, the sum, and does the answer make sense
-      var tell = function () {
-        var q = (askText.match(/\d+/g) || []).map(Number), a = q[0], b = q[1], less = a - b === ans, used = st === 'hose' ? (subset(o.pieces, ans) || []).map(function (i) { return o.pieces[i]; }) : []; if (st === 'tank' || !less && a + b !== ans) return null;
-        if (st === 'hose') return [a + unit + ' in all. ' + b + unit + ' is out already. Take it away!', { at: 1, say: a + ' − ' + b + ' = ' + ans + '. We still need ' + ans + unit + '.' }, { at: 99, say: used.length > 1 ? used.join(' + ') + ' = ' + ans + '. It reaches!' : 'This piece is ' + ans + unit + '. It reaches!' }];
-        return [less ? b + ' lower means shorter. So take ' + b + ' away.' : b + ' more means longer. So add ' + b + '.', { at: 1, say: a + (less ? ' − ' : ' + ') + b + ' = ' + ans + '. Stop the ladder at ' + ans + '.' }, { at: 99, say: ans + ' is ' + (less ? 'shorter' : 'longer') + ' than ' + a + '. That makes sense!' }];
-      };
-      return {
-        askNow: function () { return askText; }, comeBack: function () { this.back = !!(held ? held.crew : crew); }, lines: tell(),
-        how: st === 'hose' ? ['Tap pieces of hose to join them.', { at: 1, say: 'Stop when the hose is as long as the story needs.' }] : st === 'tank' ? ['Each tap on the pump adds one part.', { at: 1, say: 'Fill it as far as the story needs.' }] : ['One tap on the arrow raises the ladder ' + nice(o.step) + unit + '.', { at: 1, say: 'Stop at the number the story needs. Then spray!' }],
-        id: 'floor' + (index + 1), phase: solo ? 'solo' : 'guided', action: 'Spray!', scene: 'city', height: 124,
-        say: o.say || (solo ? 'Top floor, all by yourself. Set it, then press Spray.'
-          : index === 0 ? (menu.length > 1 ? 'Pick your crew. Then solve the problem and press Spray.' : 'Solve the problem, then press Spray.')
-          : 'Next floor! Solve the problem, then press Spray.'),
-        hints: hints.slice(0, 3), win: solo ? '' : str(o.win || 'The fire is out! It was ' + show(ans) + '.'),
-
-        setup: function (stage, sk) {
-          // the example rides with the crew that is picked, or the truck, and then gives the choice back to the child
-          if (demo) { if (!held) held = { crew: crew }; if (!crew) crew = menu[0]; } else if (held) { crew = held.crew; held = null; }
-          var things = [], opener = [], tabs = {}, picked = [], level = 0, won = false, wave = 0, seen = 0, guide = null, k;
-          var drop = function (sp) { if (sp) sp.remove(); };
-          var value = function () { return st === 'hose' ? picked.reduce(function (t, on, i) { return t + (on ? o.pieces[i] : 0); }, 0) : st === 'tank' ? level : o.min + level * o.step; };
-          var steps = st === 'tank' ? o.parts : st === 'ladder' ? Math.round((o.max - o.min) / o.step) : 0;
-
-          // far layer: sky and skyline. They change with the crew.
-          var sky = stage.block({ x: 0, y: 0, w: 100, h: 124, color: CREW[crew || menu[0]].sky, round: 0, z: 1 });
-          stage.sprite({ html: skyline, w: 100, h: 40, x: 50, y: 84.2, z: 1 });
-          stage.sprite({ html: '<svg viewBox="0 0 10 10"><circle cx="5" cy="5" r="4.6" fill="#fff6c9"/></svg>', w: 9, h: 9, x: 43, y: 17, z: 1, float: true });
-          // the scoreboard
-          for (k = 0; k < total; k++) stage.sprite({ id: 'star' + k, emoji: tally[k] === true ? '⭐' : tally[k] === false ? '💧' : '⚪', size: 4.2, x: 96.4 - (total - 1 - k) * 5.6, y: 6.6, z: 6, label: 'Floor ' + (k + 1) });
-          // middle layer: the building, the people at the windows and the fires still burning
-          var paintTower = function (from) { return { html: building(from, CREW[crew || menu[0]].wall), w: BW + 4, h: BBASE - BTOP + 4 }; };
-          var tower = stage.sprite({ html: paintTower(index).html, w: BW + 4, h: BBASE - BTOP + 4, x: BX + BW / 2, y: (BTOP + BBASE) / 2 + 0.5, z: 3 });
-          var clouds = [stage.sprite({ html: cloud, w: 20, h: 9, x: 16, y: 17, z: 1 }), stage.sprite({ html: cloud, w: 14, h: 6.3, x: 36, y: 13.5, z: 1 })], drift = 1;
-          sk.every(2800, function () { drift = -drift; clouds[0].moveTo(16 + drift * 5, 17); clouds[1].moveTo(36 - drift * 4, 13.5); });
-          var folk = [], flames = [];
-          for (k = 0; k < total; k++) {
-            folk.push(stage.sprite({ emoji: k < index ? '🙌' : '🙋', size: Math.min(7.5, FH * 0.5), x: BX + BW / 2, y: floorY(k) + 0.6, z: 4 }));
-            flames.push(k >= index ? stage.sprite({ emoji: '🔥', size: k === index ? Math.min(9, FH * 0.6) : Math.min(5.5, FH * 0.4), x: BX + BW - 6, y: floorY(k) - (k === index ? 1 : 0), z: 5, float: k === index }) : null);
-          }
-          var lad = climber(index - 1), ladder = stage.sprite({ html: lad.html, w: 7, h: lad.h, x: BX + 5.5, y: BBASE - lad.h / 2, z: 5 });
-          if (index === 0) ladder.hide();
-          var hero = stage.sprite({ id: 'hero', emoji: '🧑‍🚒', size: 8, x: BX + 5.5, y: index === 0 ? BBASE + 3 : floorY(index - 1), z: 7, float: true, label: 'The firefighter', data: { made: null } });
-          // near layer: the crew's vehicle out front
-          var ride = stage.sprite({ id: 'ride', emoji: CREW[crew || menu[0]].icon, size: 13, x: 30, y: 113, z: 8, label: 'The crew' });
-          if (!crew) ride.hide();
-          var cat = stage.sprite({ emoji: '🐈', size: 5.4, x: BX + 8, y: BTOP - 1.6, z: 4 }), prowl = 1;
-          sk.every(3400, function () { if (won && index === total - 1) return; prowl = -prowl; cat.moveTo(BX + BW / 2 + prowl * 11, BTOP - 1.6); });
-          var bird = stage.sprite({ emoji: '🐦', size: 4, x: -6, y: 12, z: 1 });
-          sk.every(6000, function () { bird.moveTo(-6, 12, { jump: true }); sk.after(120, function () { bird.moveTo(52, 9); }); });
-          var mood = stage.sprite({ emoji: '💪', size: 4.6, x: BX + 11, y: (index === 0 ? BBASE + 3 : floorY(index - 1)) - 5, z: 8 }), feel = function (e) { mood.set({ emoji: e }).pop(); };
-          var front = stage.sprite({ html: FRONT[CREW[crew || menu[0]].front], w: 48, h: 8, x: 23.5, y: 120.4, z: 9 });
-          // small living details: the fire flickers and smoke drifts off the floors still burning
-          sk.every(900, function () { if (!won && flames[index]) flames[index].pop(); });
-          sk.every(2300, function () {
-            if (won || index >= total - 1) return;
-            var f = index + 1 + Math.floor(sk.rand() * (total - 1 - index)), puff = stage.sprite({ emoji: '💨', size: 3.6, x: BX + BW - 3, y: floorY(f) - 2, z: 4 });
-            puff.moveTo(BX + BW + 1, floorY(f) - 9); sk.after(700, function () { puff.remove(); });
-          });
-          // the work panel
-          stage.block({ x: 47.5, y: 14, w: 51, h: 104.5, color: 'rgba(255,255,255,.93)', border: 'border', round: 3.6, z: 2 });
-          var ask = stage.label({ id: 'ask', text: '', x: 73, y: 25.5, w: 46, size: 3.8, z: 3 });
-          var live = stage.label({ id: 'live', text: '', x: 73, y: 112.5, size: 4, card: true, z: 3 });
-          var water = stage.block({ id: 'water', x: 56, y: 100, w: 20, h: 0, color: '#58b9e8', round: 1.2, z: 5 });
-          var hoseBar = stage.block({ id: 'hoseBar', x: 52, y: 46.5, w: 0, h: 5, color: '#f79256', round: 2.5, z: 5 });
-
-          var clearGuide = function () { drop(guide); guide = null; };
-          var touched = function () {
-            wave += 1; clearGuide(); hero.data.made = value();
-            if (crew) { ask.set(askText); live.set(st === 'hose' ? 'Hose: ' + nice(value()) + unit : st === 'tank' ? (level ? frac(level, o.parts) + ' full' : 'Tap the pump to add water.') : 'Ladder: ' + nice(value()) + unit); }
-          };
-          var paintTabs = function () { menu.forEach(function (c) { if (tabs[c]) tabs[c].set({ html: chip(c === crew), w: 13, h: 10.6 }); }); };
-
-          // the three stations
-          var GY = 100, GH = 58, GX = 66;   // the gauge: bottom, height and middle
-          var rig = null, drawRig = function () {
-            var h = GH * level / steps, out = '', y;
-            if (st === 'ladder' && level > 0) { out = '<line x1="6" x2="6" y1="' + fx(GH - h) + '" y2="' + GH + '" stroke="#d6453c" stroke-width="1.6" stroke-linecap="round"/><line x1="14" x2="14" y1="' + fx(GH - h) + '" y2="' + GH + '" stroke="#d6453c" stroke-width="1.6" stroke-linecap="round"/>'; for (y = GH - 1.6; y > GH - h; y -= 3.4) out += '<line x1="6" x2="14" y1="' + fx(y) + '" y2="' + fx(y) + '" stroke="#d6453c" stroke-width="1.2"/>'; }
-            for (var i = 0; i <= steps; i++) { y = fx(GH - GH * i / steps); out += '<line x1="0" x2="' + (st === 'tank' ? 20 : 3.4) + '" y1="' + y + '" y2="' + y + '" stroke="' + (st === 'tank' ? 'rgba(5,74,41,.32)' : INK) + '" stroke-width="' + (st === 'tank' ? '.45' : '.8') + '"/>'; }
-            if (st === 'tank') out += '<rect x="0" y="0" width="20" height="' + GH + '" rx="2.4" fill="rgba(255,255,255,.2)" stroke="' + K.LINE + '" stroke-width="1"/>';
-            else out += '<line x1="0" x2="0" y1="0" y2="' + GH + '" stroke="' + K.LINE + '" stroke-width="1"/>';
-            return '<svg viewBox="-1 -1 22 ' + (GH + 2) + '">' + out + '</svg>';
-          };
-          var move = function (by) {
-            if (level + by < 0 || level + by > steps) { rig.shake(); return; }
-            level += by;
-            if (st === 'tank') { water.set({ y: GY - GH * level / steps, h: GH * level / steps }); if (by > 0) { var d = stage.sprite({ emoji: '💧', size: 5, x: 88, y: 60, z: 20 }); d.moveTo(GX, GY - GH * level / steps); sk.after(330, function () { d.remove(); }); } }
-            else rig.set({ html: drawRig(), w: 22, h: GH + 2 }).pop();
-            touched();
-          };
-          var station = function () {
-            var i;
-            things.forEach(drop); things = []; level = 0; picked = []; water.set({ y: GY, h: 0 }); hoseBar.set({ w: 0 });
-            if (st === 'hose') {
-              var all = o.pieces.reduce(function (a, b) { return a + b; }, 0), scale = 44 / all;
-              things.push(stage.sprite({ html: '<svg viewBox="0 0 46 12"><rect x="1" y="3" width="44" height="6" rx="3" fill="#efe9da" stroke="#d9d2bd" stroke-width=".5"/><circle cx="1.6" cy="6" r="2.6" fill="#d6453c"/></svg>', w: 46, h: 12, x: 74, y: 49, z: 4 }));
-              things.push(stage.sprite({ text: '0', plain: true, size: 3, x: 52, y: 57, z: 4 })); things.push(stage.sprite({ text: nice(all) + unit, plain: true, size: 3, x: 94, y: 57, z: 4 }));
-              o.pieces.forEach(function (len, i) {
-                picked.push(false);
-                things.push(stage.sprite({ id: 'h' + i, html: tile(nice(len) + unit, false, 3.9), w: 14, h: 11.4, x: 57.5 + (i % 3) * 15.5, y: 72 + Math.floor(i / 3) * 14.5, z: 9, kind: 'part', label: 'Hose piece ' + nice(len) + unit,
-                  tap: function (s) { picked[i] = !picked[i]; s.set({ html: tile(nice(len) + unit, picked[i], 3.9), w: 14, h: 11.4 }).pop(); hoseBar.set({ w: value() * scale }); touched(); } }));
-              });
-            } else {
-              rig = stage.sprite({ id: 'rig', html: drawRig(), w: 22, h: GH + 2, x: GX, y: GY - GH / 2, z: 6, kind: 'part', label: st === 'tank' ? 'The water tank' : 'The ladder', tap: function () { move(1); } });
-              things.push(rig);
-              if (st === 'ladder') for (i = 0; i <= steps; i += (steps > 8 ? 2 : 1)) things.push(stage.sprite({ text: str(nice(o.min + i * o.step)), plain: true, size: 2.9, x: 52.5, y: GY - GH * i / steps, z: 4 }));
-              things.push(stage.sprite({ id: 'up', html: chip(true, true), w: 17, h: 17, x: 88, y: 60, z: 9, label: st === 'tank' ? 'Pump one part in' : 'Raise the ladder', tap: function () { move(1); } }));
-              things.push(stage.sprite({ emoji: st === 'tank' ? '💧' : '⬆️', size: 8.5, x: 88, y: 60, z: 10 }));
-              things.push(stage.sprite({ id: 'down', html: chip(false, true), w: 12.6, h: 12.6, x: 88, y: 84, z: 9, label: st === 'tank' ? 'Let one part out' : 'Lower the ladder', tap: function () { move(-1); } }));
-              things.push(stage.sprite({ emoji: '⬇️', size: 6, x: 88, y: 84, z: 10 }));
-            }
-            touched();
-          };
-          var choose = function (c) {
-            if (won || (crew === c && things.length)) return;
-            var first = !crew; crew = c; opener.forEach(drop); opener = [];
-            sky.set({ color: CREW[c].sky }); ride.set({ emoji: CREW[c].icon }).show().pop(); paintTabs();
-            tower.set(paintTower(index)); front.set({ html: FRONT[CREW[c].front], w: 48, h: 8 });
-            if (first || !things.length) station(); else touched();
-          };
-
-          if (menu.length > 1) menu.forEach(function (c, i) {
-            tabs[c] = stage.sprite({ id: 'tab-' + c, html: chip(false), w: 13, h: 10.6, x: 9 + i * 14.6, y: 6.6, z: 6, label: 'Call the ' + CREW[c].name.toLowerCase(), tap: function () { choose(c); } });
-            stage.sprite({ emoji: CREW[c].icon, size: 6.6, x: 9 + i * 14.6, y: 6.4, z: 7 });
-          });
-          if (crew) { paintTabs(); station(); }
-          else {
-            ask.set('Fire! Who is coming to help?'); live.set('Pick a crew to start.');
-            menu.forEach(function (c, i) {
-              var y = menu.length === 3 ? 48 + i * 22 : 56 + i * 26;
-              opener.push(stage.sprite({ id: 'pick-' + c, html: card(''), w: 44, h: 19, x: 73, y: y, z: 10, label: 'Call the ' + CREW[c].name.toLowerCase(), tap: function () { choose(c); } }));
-              opener.push(stage.sprite({ emoji: CREW[c].icon, size: 10, x: 60, y: y, z: 11 }));
-              opener.push(stage.sprite({ text: CREW[c].name, plain: true, size: 4.2, x: 80, y: y, z: 11 }));
-            });
-          }
-
-          var mark = function (good) {
-            if (demo) return; if (tally[index] === undefined) tally[index] = good;
-            var s = stage.get('star' + index); if (s) s.set({ emoji: tally[index] ? '⭐' : '💧' }).pop();
-          };
-          // in a guided round, a spray that misses shows where it needed to be, on the child's own work
-          var showGuide = function () {
-            var dash = ' stroke="' + K.LINE + '" stroke-width="1.2" stroke-dasharray="2.4 1.6"';
-            if (st === 'hose') { var all = o.pieces.reduce(function (a, b) { return a + b; }, 0), gx = 52 + 44 * ans / all; guide = stage.sprite({ html: '<svg viewBox="0 0 4 16"><line x1="2" x2="2" y1="0" y2="16"' + dash + '/></svg>', w: 4, h: 16, x: gx, y: 49, z: 30 }); }
-            else { var gy = GY - GH * (st === 'tank' ? ans / o.parts : (ans - o.min) / (o.max - o.min)); guide = stage.sprite({ html: '<svg viewBox="0 0 30 4"><line x1="0" x2="30" y1="2" y2="2"' + dash + '/></svg>', w: 30, h: 4, x: GX, y: gy, z: 30 }); }
-          };
-          var miss = function () {
-            var mine = (wave += 1), v = value();
-            clearGuide(); mark(false); feel('🤔');
-            things.forEach(function (t) { if (t.kind === 'part') t.shake(); });
-            if (flames[index]) flames[index].pop();
-            if (!crew) return;
-            // the water goes where the child aimed it: short of the fire, or past it
-            var w1 = stage.sprite({ emoji: '💧', size: 5, x: 30, y: 108, z: 20 }); w1.moveTo(BX + BW - 6 + (v > ans ? 7 : -9), floorY(index) + (v > ans ? -9 : 8)); sk.after(520, function () { w1.remove(); });
-            ask.set(solo ? 'Not there yet. The fire is still burning.' : v > ans ? 'Too far! That is more than we need.' : 'Not enough! That is less than we need.');
-            if (!solo) showGuide();
-            sk.after(2400, function () { if (mine !== wave || won) return; clearGuide(); ask.set(askText); });
-          };
-          onMissed = function () { if (!won) miss(); };
-
-          onOut = function () {
-            won = true; wave += 1; clearGuide(); mark(sk.round.attempts <= 1);
-            var fy = floorY(index), fxm = BX + BW - 6;
-            ask.set('The fire is out! ' + (index === total - 1 ? 'That was the last one.' : 'Up we go.'));
-            // the wow moment: an arc of water from the crew to the window
-            [0, 1, 2, 3].forEach(function (i) {
-              sk.after(90 * i, function () { var d = stage.sprite({ emoji: '💧', size: 5.5, x: 30, y: 108, z: 20 }); d.moveTo((30 + fxm) / 2 + 6, fy - 12); sk.after(230, function () { d.moveTo(fxm, fy); sk.after(300, function () { d.remove(); }); }); });
-            });
-            sk.after(640, function () {
-              drop(flames[index]); flames[index] = null;
-              var puff = stage.sprite({ emoji: '💨', size: 8, x: fxm, y: fy - 2, z: 6 }).pop(); sk.after(900, function () { puff.remove(); });
-              tower.set(paintTower(index + 1)); folk[index].set({ emoji: '🙌' }).pop(); stage.burst(BX + BW / 2, fy, ['⭐', '✨', '💧']);
-              var up = climber(index); ladder.set({ html: up.html, w: 7, h: up.h }).show().moveTo(BX + 5.5, BBASE - up.h / 2); hero.moveTo(BX + 5.5, fy); mood.moveTo(BX + 11, fy - 5); feel('👍');
-            });
-            things.forEach(function (t, i) { if (t.kind === 'part') sk.after(55 * i, function () { t.pop(); }); });
-            if (index === total - 1) sk.after(1700, function () {
-              // the ending: everyone comes down and stands safe by the crew
-              ride.moveTo(41, 109); cat.moveTo(5.5 + (total + 1) * 6.2, 117.5); mood.hide();
-              folk.forEach(function (p, i) { sk.after(140 * i, function () { p.moveTo(5.5 + i * 6.2, 117); p.pop(); }); });
-              hero.moveTo(5.5 + total * 6.2, 116.5);
-              var first = tally.filter(function (v) { return v === true; }).length;
-              folk.forEach(function (p) { p.set({ emoji: '🥳' }); }); stage.burst(24, 108, ['🎉', '⭐', '✨']);
-              ask.set('Everyone is safe, even the cat! ' + first + ' of ' + total + ' floors right the first time.'); sk.confetti();
-            });
-          };
-        },
-
-        check: function (stage) { return made(stage) === ans; },
-        solution: function () { return path(ans); },
-        mistakes: [{
-          tag: tag,
-          when: function (stage) { return made(stage) === trap; },
-          say: (trap > ans ? 'That is too much. ' : 'That is not enough. ') + str(o.why || 'Read the problem again.'),
-          steps: function () { return path(trap); }
-        }],
-        onWin: function () { if (onOut) onOut(); },
-        onMiss: function () { if (onMissed) onMissed(); },
-        ready: function (stage) { var v = made(stage); return v != null && v > (st === 'ladder' ? o.min : 0); }
-      };
-    }
-
-    var last = rounds.length - 1, made = rounds.map(function (o, i) {
-      var solo = i === last, pick = solo && Array.isArray(o.alt) && o.alt.length ? S.pick(o.alt) : o;
-      if (solo && Array.isArray(o.alt)) o.alt.forEach(function (v, k) { shape(v, 'the last round, variant ' + (k + 1), true); });
-      return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
     });
-    // a sister round for the lesson: the same kind of question, or else the round itself
-    var sister = function (i, easy) {
-      var mine = used[i], pool = rounds.slice(0, i).reverse().concat((rounds[last].alt || []).filter(function (o) { return used.indexOf(o) < 0; }), rounds.slice(i + 1, last)); if (easy) pool = (rounds[last].alt || []).filter(function (o) { return used.indexOf(o) < 0; }).sort(function (a, b) { var w = function (o) { return o.ans; }; return w(a) - w(b); }).concat(rounds.slice(i + 1, last), pool);   // the example at the start: a small one that the game will not ask
-      var by = function (f) { return pool.filter(function (o) { return f(o) === f(mine); })[0]; };
-      var o = by(function (o) { return o.station; }) || mine, D = build(Object.assign({}, o, { teach: 2 }), Math.min(i, last - 1), false, 'a lesson', true); D.same = o === mine; return D;
-    };
-    return { demo: sister, title: spec.title, emoji: spec.emoji || '🚒', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🏆', rounds: made };
-  }
-
-  S.shell.add('rescue', rescue);
+  });
 })();
