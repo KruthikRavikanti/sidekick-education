@@ -7,3 +7,7 @@
 - **choreo** (great): the roof, the crews and the zoom out to the city are as good as anything here. Fixed: "2 right" was hidden under the record in the middle; the first round never said "tap the record" on top and skipped
   its own first line; the lesson says the landing place in the order of the pair (left first, then up). New: the pigeon, the pool and the speakers answer a finger. The pigeon gives marks out of 10, and its cousin drops by.
   Still weak: in Same Pole and Fan Flip the start number is written next to the thing, so a child who trusts the idea copies it. That is the idea, but it is quick.
+- **spiderweb** (great, the prettiest garden we have): Dot, her socks and the babies on their leaves are lovely, and the square leaf really measures. Fixed: the "let it run on" buttons were arrows, so a segment with a button at both
+  ends looked just like a line; they are three dots now, and an arrow only shows on an end that truly runs on. The keys step aside after a win. The little sign ("one end") no longer hides under "2 in a row!".
+  Dot now says why she wants a frame. New: Dot is ticklish, mushrooms squeak, the flower lets go of petals, a finished web is a trampoline.
+  Still weak: Pull a Corner has one right answer in most rounds; a child who likes to explore may miss that "just 1 pair" has many.
