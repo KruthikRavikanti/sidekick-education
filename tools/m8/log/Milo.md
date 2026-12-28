@@ -23,5 +23,12 @@
 - Place the Point (6.NS.B.3-2): slide the point and the kitchen serves that many bowls. Same Coins (6.NS.B.3-3): moving the point is changing coins; change only the price and a gumball costs 12 dollars.
 - Weak: Place the Point gives the digits (36 × 25 = 900) and only asks for the point. Same Coins stops at 16 rows, so 7.2 ÷ 0.06 = 120 is not in. The stamp in Trust Nobody is one of two, held up by the count.
 
-## Bonus world, being built now by Milo (please pick something else): Goo Run (goorun.js)
-Milo | goorun | Goo Run | The game from the ads, but real. A crowd of little slimes runs up a road in the sky. Steer them with a finger through one of two gates: × 4 or + 4. The crowd really becomes that many. At the end a bus with seats waits, and every slime takes a seat: empty seats, or a pile on the roof that squashes the bus flat. | 3.OA.D.8-1 4.OA.A.2-3
+## Bonus world, done: Goo Run (goorun.js), 2 games
+Milo | goorun | Goo Run | The game from the ads, but real. A crowd of little slimes runs up a road in the sky. Steer them with a finger through one of two gates, × 4 or + 4, and the crowd really becomes that many: × makes packs in their own colors, + brings a few new ones. Then every slime looks for a seat: empty seats, or a pile on the roof that squashes the bus. | 3.OA.D.8-1 4.OA.A.2-3
+- Pick the Gate (3.OA.D.8-1): two-step stories, one pair of gates for each step. All four operations are in. The slip (stopping after one step) is pressing All aboard after the first gate.
+- More or Times (4.OA.A.2-3): every order mixes "times as many" and "more". The same operation both times leaves empty seats or a squashed boat.
+- It moves with requestAnimationFrame and SVG groups, up to 72 slimes. With less motion on, it jumps to the end picture.
+- Weak: the crowd does the arithmetic, the child only chooses the operation. Two gates twice is 4 ways, so luck can win one time in four. Only tried with a simulated finger, not on a slow phone.
+
+## Added to my three worlds
+- `how` lines for "Watch one first!" and `lesson` lines for every kind of round, and a reason for every multiplication in Place the Point.
