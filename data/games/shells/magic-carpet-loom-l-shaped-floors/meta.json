@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.MD.C.7-4",
+  "title": "Magic Carpet Loom: L-Shaped Floors",
+  "emoji": "🏰",
+  "premise": "These cloud rooms are shaped like an L. Cover each floor with two carpets, with no double layer!",
+  "idea": "Slide two carpets over an L-shaped floor until it is covered with no hole and no double layer, then say how many mice fit, one on each square. If both carpets run the whole way, the shared corner glows as two layers, and the mice counted twice have no seat.",
+  "author": "Claude (shell)",
+  "shell": "carpetloom"
+}

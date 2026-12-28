@@ -5,3 +5,8 @@
 - Bath Time Stories (3.MD.A.2-2): five kinds of one-step story (compare, groups, put together, share, take away). The world plays the child's own number.
 - Weak or untested: guessing 1 gram or 1 kilogram is close to a two-way choice in rounds 1 and 3 (the count of weights makes the others harder to guess). Barrel and jug are not drawn to true scale (100 liters is drawn about 13 times a liter). Only one round reads a scale, and it is for liters, not grams.
 - Shared kit note: a black cat emoji (cat + black square) is not joined by the picture check, so avoid it.
+
+## Magic Carpet Loom (carpetloom.js): 4 games
+- Split and Sew (3.MD.C.7-3): pull the missing patch, or snip a carpet and seat one mouse on each square. L-Shaped Floors (3.MD.C.7-4): slide two carpets over an L; both full length means two layers, and the mice counted twice float down on parachutes. Four Pieces (4.NBT.B.5-2): yarn balls on an area model to scale. The Second Row (5.NBT.B.5-1): number reels next to the carpet, 694 weaves only 2 of 20 rows.
+- Weak or untested: in Four Pieces and The Second Row the sign adds the parts, so the last adding step is shown, not done. In The Second Row the width and the height of the carpet have different scales (rows are true to each other). Reels go up by one a tap, a 9 is nine taps or one long swipe.
+- Tip for others: `art(p)` is also called for the front page with `p.H` 74 (the stage is 124), so `if (p.H < 100)` can paint your own hero there when your host emoji has no drawn face.

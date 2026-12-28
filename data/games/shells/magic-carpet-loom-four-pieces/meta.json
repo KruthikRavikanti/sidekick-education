@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.NBT.B.5-2",
+  "title": "Magic Carpet Loom: Four Pieces",
+  "emoji": "🧵",
+  "premise": "A giant carpet is cut at the tens, so it has four pieces. Every piece needs the right ball of yarn!",
+  "idea": "An area model drawn to scale and cut at the tens. Drag a ball of yarn to each of the four pieces: the yarn covers exactly as much as its number says, so 60 fills a tenth of 20 by 30 and two forgotten pieces are two big holes for the wind.",
+  "author": "Claude (shell)",
+  "shell": "carpetloom"
+}
