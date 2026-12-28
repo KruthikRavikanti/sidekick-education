@@ -15,3 +15,12 @@ A light winter world: the weather desk in a snowy valley. A snowman on the lawn 
 - Storm Ring (6.NS.C.7-3): a radar ring from the tower at 0; a reading of −8 folds the ring up; |x| = 5 needs flags on both sides.
 - Two Questions (6.NS.C.7-4): one tag for order, one for size, on the same three bars. A tag hung on another bar slides to where that number really sits.
 Weak: Two Questions is the closest to picking an answer (9 ways to hang two tags). In Roll the Snowball the levels are whole numbers only.
+
+## Drone Show (droneshow.js, 5 games)
+The night sky over the city is the coordinate plane. A crowd by the river holds up more phones after every win.
+- Four Quarters (6.NS.C.6-2): drag drones to quarters, hang the names I to IV, switch signs so a drone hops over an axis.
+- Lights On (6.NS.C.6-4): fly two drones to whole and half-number points; the lights then draw a paper plane, crown, fish, rocket, star, heart or boat. Swapped numbers bend the picture.
+- City from Above (6.NS.C.8-1): a street map; fly block by block to the fourth corner, the reflection in the river, the crossing, the middle.
+- One Laser (6.G.A.3-1): one line through the listed corners and back; out of order it is a bow tie. Extra drones hover at swapped points.
+- Light Tubes (6.G.A.3-2): no grid; stretch a tube to fit between two coordinates. One too long pushes the other drone away.
+Weak: numbers on the axes are about 13 px on a small phone. In Lights On a child could aim for a nice shape instead of the numbers, but the lines only show after the lights go on.

@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.G.A.3-1",
+  "title": "Drone Show: One Laser",
+  "emoji": "🛸",
+  "premise": "One laser, one line, no jumping. Draw each shape round its corners, in order.",
+  "idea": "Drones hover at the corners and at a few places that are not on the list. The child drags one laser from corner to corner in the listed order and closes the loop. Out of order the lines cross and the crowd sees a bow tie instead of a rectangle.",
+  "author": "Claude (shell)",
+  "shell": "droneshow"
+}

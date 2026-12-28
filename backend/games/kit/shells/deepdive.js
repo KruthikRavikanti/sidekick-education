@@ -241,10 +241,10 @@
       win: function (G) { var r = G.r, f = r.frac ? asFrac : num; return r.kind === 'zero' ? ROOMS[r.zero].win : r.kind === 'flip' ? (r.flip === 0 ? 'The opposite of 0 is 0. It sits right on the mirror.' : r.minus === 1 ? 'The opposite of ' + num(r.flip) + ' is ' + num(r.ans) + '. Same distance, other side.' : expr(r) + ' = ' + num(r.ans) + '. Each minus was one flip.') : r.kind === 'land' ? r.ans.map(function (v) { return f(v) + ' is ' + (v % 1 ? 'between ' + num(Math.floor(v)) + ' and ' + num(Math.ceil(v)) : (v < 0 ? num(-v) + ' below 0' : num(v) + ' above 0').replace(r.line === 'h' ? /below|above/ : /^$/, v < 0 ? 'left of' : 'right of')) + '.'; }).join(' ') : r.ans < 0 ? 'Below 0 needs a minus: ' + num(r.ans) + '.' : 'Above 0 is a plus number: ' + num(r.ans) + '.'; },
       why: function (G) { var r = G.r; return r.kind === 'zero' ? ROOMS[r.zero].why : r.kind === 'flip' ? (r.flip === 0 ? '0 is on the mirror itself. Its opposite is 0.' : r.minus === 1 ? 'The opposite sits the same distance on the other side of 0.' : 'Count the minus signs. Each one is a flip, so do ' + r.minus + '.') : r.kind === 'land' ? 'The part after the whole number goes further from 0, not back toward it.' : r.ans < 0 ? 'Below 0 is real. It is written with a minus sign.' : 'Above 0 does not take a minus sign.'; },
       steps: function (G, slip) {
-        var r = G.r, v = slip ? r.trap : r.ans, out = [];
-        if (r.kind === 'dive') return (v < 0 ? [{ tap: 'sign' }] : []).concat(times('more', Math.abs(v) / r.step));
-        if (r.kind === 'zero') return times('down', (r.hi - v) / r.tick + 1);
-        if (r.kind === 'flip') { var k = Math.round(v / r.snap); return k ? times(k > 0 ? 'up' : 'down', Math.abs(k)) : [{ tap: 'up' }, { tap: 'down' }]; }
+        var r = G.r, v = slip ? r.trap : r.ans, out = G.gate ? [{ wait: 220 }] : [];
+        if (r.kind === 'dive') return out.concat(v < 0 ? [{ tap: 'sign' }] : [], times('more', Math.abs(v) / r.step));
+        if (r.kind === 'zero') return out.concat(times('down', (r.hi - v) / r.tick + 1));
+        if (r.kind === 'flip') { var k = Math.round(v / r.snap); return out.concat(k ? times(k > 0 ? 'up' : 'down', Math.abs(k)) : [{ tap: 'up' }, { tap: 'down' }]); }
         v.forEach(function (t, i) { var dv = t - r.from[i], a = Math.trunc(dv), b = Math.round((dv - a) * 4); if (i) out.push({ tap: 'swap' }); out = out.concat(times(a > 0 ? 'more1' : 'less1', Math.abs(a)), times(b > 0 ? 'more' : 'less', Math.abs(b))); }); return out;
       },
       check: function (r, d) { return r.kind === 'land' ? same(d.p, r.ans) : d.n === r.ans; }, trap: function (r, d) { return r.kind === 'land' ? same(d.p, r.trap) : d.n === r.trap; },

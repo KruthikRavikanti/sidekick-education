@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.NS.C.8-1",
+  "title": "Drone Show: City from Above",
+  "emoji": "🛸",
+  "premise": "The city lies below like a map. Fly to the one point that finishes each picture.",
+  "idea": "Over a street map the child flies one drone, block by block, to the point that solves a problem: the fourth corner of a rectangle, a reflection in the river, a crossing, the middle of two towers. The flash draws the figure through that point, so a swapped pair shows as a crooked corner.",
+  "author": "Claude (shell)",
+  "shell": "droneshow"
+}

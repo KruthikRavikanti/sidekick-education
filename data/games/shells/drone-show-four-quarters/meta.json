@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.NS.C.6-2",
+  "title": "Drone Show: Four Quarters",
+  "emoji": "🛸",
+  "premise": "The sky has four quarters. Send every drone to the right one before the lights go on.",
+  "idea": "The child drags drones into the quarter their signs point to, hangs the names I to IV on the sky, and switches the signs of a drone so that it hops over an axis into the quadrant that was ordered. A drone in another quarter flies home across the axis in front of the crowd.",
+  "author": "Claude (shell)",
+  "shell": "droneshow"
+}

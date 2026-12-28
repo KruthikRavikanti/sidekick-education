@@ -216,13 +216,13 @@
       win: function (G) { var r = G.r, f = r.as === 'money' ? cash : deg, a, b; if (r.kind === 'pair') return num(r.pair[0]) + ' ' + r.ans + ' ' + num(r.pair[1]) + '. ' + (r.ans === '=' ? 'Same level.' : num(Math.min(r.pair[0], r.pair[1])) + ' is lower on the line.'); if (r.kind === 'front') return 'Coldest to warmest: ' + r.ans.map(function (i) { return deg(r.front[i]); }).join(' < ') + '.'; if (r.kind === 'news') return r.ans.join(' ') + '. Warmer means higher on the thermometer.'; if (r.kind === 'ring') return r.ring.map(function (v) { return '|' + num(v) + '| = ' + abs(v); }).join(' and ') + '. Distance from 0 is never minus.'; if (r.kind === 'spots') return 'x can be ' + r.ans + ' or −' + r.ans + '. Both are ' + r.ans + ' from 0.'; a = r.tags[r.ans[0]]; b = r.tags[r.ans[1]]; return f(a) + ' is ' + TAG[r.as][r.ask2[0]].toLowerCase() + '. ' + f(b) + ' is ' + (r.ask2[1] === 'far' ? 'farthest from 0.' : 'closest to 0.'); },
       why: function (G) { var r = G.r; return { pair: 'Do not compare the sizes. The number that sits lower on the line is less.', front: 'With minus temperatures, a bigger size means colder.', news: 'The warmer city sits higher. The wide side of the sign faces it.', ring: r.ring && r.ring.length > 1 ? 'Farther does not mean greater. Measure from the tower to each side.' : 'A distance is counted: 1, 2, 3 and so on. It is never minus.', spots: 'You can go ' + r.ans + ' to the right, or ' + r.ans + ' to the left.', tags: 'Order and size are two questions. The longest bar below 0 is the lowest number.' }[r.kind]; },
       steps: function (G, slip) {
-        var r = G.r, v = slip ? r.trap : r.ans, out = [];
+        var r = G.r, v = slip ? r.trap : r.ans, out = G.gate ? [{ wait: 220 }] : [];
         if (r.kind === 'pair') { r.pair.forEach(function (g, k) { out = out.concat(times('ab'[k] + (g > 0 ? 'Up' : 'Dn'), abs(g))); }); return out.concat(times('sign', SIGN.indexOf(v) + 1)); }
-        if (r.kind === 'front') return v.map(function (i) { return { tap: 'city' + i }; });
+        if (r.kind === 'front') return out.concat(v.map(function (i) { return { tap: 'city' + i }; }));
         if (r.kind === 'news') return v.map(function (t, i) { return { drag: 'tile' + r.tiles.indexOf(t), to: 'slot' + i }; });
-        if (r.kind === 'ring') return times('more', abs(v)).concat(v < 0 ? [{ tap: 'sign' }] : []);
+        if (r.kind === 'ring') return out.concat(times('more', abs(v)), v < 0 ? [{ tap: 'sign' }] : []);
         if (r.kind === 'spots') return times('more', r.ans).concat([{ tap: 'flagR' }], slip ? [] : [{ tap: 'flagL' }]);
-        return [{ drag: 'tagA', to: 'col' + v[0] }, { drag: 'tagB', to: 'col' + v[1] }];
+        return out.concat([{ drag: 'tagA', to: 'col' + v[0] }, { drag: 'tagB', to: 'col' + v[1] }]);
       },
       check: function (r, d) { return r.kind === 'pair' ? d.a === r.pair[0] && d.b === r.pair[1] && d.s === r.ans : r.kind === 'front' ? d.path.join() === r.ans.join() : r.kind === 'news' ? (d.t2 = truth(r, d.line)) === 2 : r.kind === 'ring' ? d.n * d.s === r.ans : r.kind === 'spots' ? d.n === r.ans && !!d.L && !!d.R : d.A === r.ans[0] && d.B === r.ans[1]; },
       trap: function (r, d) { return r.kind === 'pair' ? d.a === r.pair[0] && d.b === r.pair[1] && d.s === r.trap : r.kind === 'front' ? d.path.join() === r.trap.join() : r.kind === 'news' ? truth(r, d.line) === 1 : r.kind === 'ring' ? d.n * d.s === r.trap : r.kind === 'spots' ? d.n === r.ans && !!d.R !== !!d.L : d.A === r.trap[0] && d.B === r.trap[1]; },

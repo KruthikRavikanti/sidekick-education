@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.G.A.3-2",
+  "title": "Drone Show: Light Tubes",
+  "emoji": "🛸",
+  "premise": "Cut each light tube so it fits exactly between two drones. The sky has no grid tonight.",
+  "idea": "Two drones show only their coordinates; there is no grid to count. The child stretches a light tube on the bench and hangs it. A tube cut by counting points is one unit too long and pushes a drone away, a short one swings from one end, so length is seen as the spaces between two numbers.",
+  "author": "Claude (shell)",
+  "shell": "droneshow"
+}
