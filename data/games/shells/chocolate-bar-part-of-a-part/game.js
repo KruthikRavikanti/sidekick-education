@@ -1,13 +1,13 @@
 // Chocolate Bar: Part of a Part. Skill 5.NF.B.4-1.
-// A fraction of a fraction (2/3 of 3/4 is 6 of 12 pieces), played by cutting rows across a chocolate bar that is only partly yours.
-// Cutting by the other fraction's bottom number (2/3 of 3/4: four rows) is the known slip.
+// A fraction of a fraction (2/3 of 3/4 is 6 of 12 pieces), played by cutting pieces across a chocolate bar that is only partly yours.
+// Cutting by the other fraction's bottom number (2/3 of 3/4: four pieces) is the known slip.
 Sidekick.game(Sidekick.shell({
   shell: "choco",
   title: "Chocolate Bar: Part of a Part",
   emoji: "🍫",
   premise: "Make your own chocolate! Only part of the bar is yours. Share a part of your part.",
-  outro: "Rows times columns. Count the little pieces.",
-  hint: "How much do they want? Look at that bottom number and cut that many rows.",
+  outro: "A part of a part: multiply the tops, multiply the bottoms. Count the little squares!",
+  hint: "How much of YOUR part do they want? Cut as many pieces as that bottom number.",
   tag: "uses_the_other_bottom_number",
   rounds: [
     { of: [[1, 2], [2, 3]], trap: [3, 1] },

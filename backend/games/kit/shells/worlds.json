@@ -3606,10 +3606,11 @@
  },
  "choco": {
   "name": "Chocolate Bar",
-  "oneLine": "The child makes a chocolate bar, cuts it into equal rows and gives away the fraction that was asked for.",
+  "oneLine": "The child slides a cutter along a bar of chocolate, it zips on and cuts equal pieces, and the child drags the share that was asked for to a guest.",
   "actions": [
+   "slide",
    "split",
-   "tap-each"
+   "drag"
   ],
   "models": [
    "fraction-pieces",
@@ -3628,22 +3629,27 @@
    "factory-workshop"
   ],
   "moods": [
+   "silly",
    "cozy"
   ],
   "tone": "playful",
   "heroes": [
-   "chocolate maker",
-   "hungry pirate"
+   "cocoa bean chef with a moustache",
+   "gran",
+   "pirate",
+   "sleepy dragon",
+   "mouse"
   ],
   "things": [
    "chocolate bar",
-   "knife",
-   "cocoa bean",
-   "grinder",
+   "cutter wheel",
+   "tray",
+   "gift box",
    "foil",
-   "gift bow"
+   "photo",
+   "chocolate moustache"
   ],
-  "shows": "The bottom number says how many equal pieces to cut, the top number how many to give.",
+  "shows": "The first piece decides all the others: one fourth is the piece that fits 4 times. The box is made to scale for the share.",
   "bestFor": "naming a fraction of a whole, and a fraction of a fraction",
   "notFor": "fractions of 1 or more, bottom numbers over 6, adding or dividing fractions",
   "swap": {
@@ -3653,14 +3659,15 @@
   },
   "kinds": {
    "only": {
-    "does": "Cut the bar into equal rows and tap the rows to give: 3/4 of the bar, or 2/3 of the 3/4 that is yours.",
+    "does": "Slide the cutter to where the first piece ends: the bar is cut in pieces of that size. Drag the share down: 3/4 of the bar, or 2/3 of the 3/4 that is yours.",
     "keys": [
      "of",
      "trap"
     ],
     "actions": [
+     "slide",
      "split",
-     "tap-each"
+     "drag"
     ],
     "models": [
      "fraction-pieces",

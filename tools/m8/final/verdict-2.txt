@@ -3,7 +3,7 @@ back-in-place-slide-by-the-rule | GOOD | The toy slides by the rule on a grid. C
 beetle-museum-back-to-bed | FAB | You carry each beetle to its length, and it goes to sleep there.
 bug-picnic-big-picnic | GOOD | One tap, one bug. After that it is only + for treats; dealing them out would make it FAB.
 candy-factory-open-a-box | MID | Two jobs at once (fill the bag, then set two dials), small print, a lot to read.
-chocolate-bar-fair-piece | GOOD | You cut and give the piece. The bar could look more like real chocolate.
+chocolate-bar-fair-piece | FAB | was GOOD, slide the cutter, hand the pieces out, every guest gets a chocolate moustache
 clean-up-crew-halfway-mark | MID | Sorting into two bins is a quiz in costume. The Look closer circle is the good part.
 coin-wash-water-stairs | FAB | The tiny dime shoots higher than the big nickel, and the duck climbs or falls.
 crank-organ-small-notes | FAB | Two paper strips end at the same place, and you see it when you crank.

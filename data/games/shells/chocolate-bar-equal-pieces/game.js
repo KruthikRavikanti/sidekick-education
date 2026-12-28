@@ -1,5 +1,5 @@
 // Chocolate Bar: Equal Pieces. Skill 3.NF.A.1-1.
-// A unit fraction is one of b equal parts: every order is for one piece (1/2, 1/4, 1/3, 1/6), so all the work is cutting the bar into the right number of equal rows before handing one over.
+// A unit fraction is one of b equal parts: every order is for one piece (1/2, 1/4, 1/3, 1/6), so all the work is cutting the bar into the right number of equal pieces before handing one over.
 // The known slip: cutting a number of pieces that does not match the bottom number
 Sidekick.game(Sidekick.shell({
   shell: "choco",
@@ -7,7 +7,7 @@ Sidekick.game(Sidekick.shell({
   emoji: "🍫",
   premise: "A friend wants ONE fair piece. Cut the bar into equal pieces first.",
   outro: "One piece out of 4 equal pieces is one fourth.",
-  hint: "Look at the bottom number. Cut that many equal rows. Then hand over one.",
+  hint: "Look at the bottom number. That many pieces must fit in the bar.",
   tag: "counts_unequal_parts",
   rounds: [
     { of: [[1, 2]], trap: [3, 1] },
