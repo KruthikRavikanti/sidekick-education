@@ -26,7 +26,7 @@ The other 18 games of the worlds I changed were played too (quick check and less
 - Robot Chef: a tap sends a tile to the next free place by itself, the thing Deesha felt in Cuckoo Village. Your file, so I left it. In the other six drag games I tapped, a tap only picks the thing up.
 
 UNCLEAR: downhill-the-lift-and-the-pole, a child has to place a flag and raise a pole at the same time, with six small keys. The words go in order (flag, then pole), but the pole is there from the start. Show it when the flag is planted. (Mended: rounds 1 and 2 have only the pole, later the pole comes out after the flag.)
-UNCLEAR: track-meet-camera-crew, center, spread and shape all come in round 1. A child may do one and press the button. One new thing per round would be kinder.
+UNCLEAR: track-meet-camera-crew, center, spread and shape all come in round 1. A child may do one and press the button. One new thing per round would be kinder. (Mended: one, then two, then all three, never two new ones together.)
 ASK DEESHA: turtle-trek-hop-the-clock, is hopping there AND setting the clock one job or two for you?
 ASK DEESHA: jelly-tower-any-base, pouring feels great in round 1 and then it is gone. Do you miss it?
 

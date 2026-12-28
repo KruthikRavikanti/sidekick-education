@@ -29220,14 +29220,16 @@
     ]
    },
    "crew": {
-    "does": "Aim a spotlight at the center, stretch a frame over the spread and pick the shape of the dots.",
+    "does": "Aim a spotlight at the center, then stretch a frame over the spread, then pick the shape. `parts` keeps a round to the first one or two.",
     "keys": [
      "kind",
+     "name",
      "vals",
      "lo",
      "hi",
      "tick",
      "near",
+     "parts",
      "shape",
      "shapes"
     ],

@@ -40,6 +40,6 @@ stair-castle-keep-climbing | GOOD | Dot bonks on the odd step; pink bricks show 
 story-mole-rooms-for-everyone | GOOD | digging and dealing is great; three jobs make a round long
 sub-shop-measure-the-cut | GOOD | the knife counts spaces, not marks; round 3 is pick one of three
 the-giants-shoe-shop-the-shoe-shrinker | GOOD | smaller shoe, bigger number, seen at once; only two keys
-track-meet-camera-crew | MID | center, spread and shape all at once; give each its own round first
+track-meet-camera-crew | GOOD | round 1 is only the spotlight, round 2 adds the frame, round 3 the shape; each comes out when the last is placed
 turtle-trek-hop-the-clock | GOOD | "no such time!" at 10:75 is great; hopping and clock setting is much
 worm-choir-verse-and-chorus | FAB | worms as long as their fractions; the same length sings two songs
