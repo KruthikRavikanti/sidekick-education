@@ -31,3 +31,5 @@
   "45°, but 30° + 45° is 75°. Spin on!"). Every lock has somebody waiting for the flower (bees, a moth, ants with a picnic). Still weak: with three rings the inner one is thin under a big finger.
 - **clockwork** (great, real gears that really mesh, and a pickle that bows to the wall): the sum under a dancer is bigger and its ÷ is drawn, it looked like 24 + ? = 4 before. "2 left over" fits on its plate. Every show has a
   reason (the queen is here, grandma came to watch). Still weak: cogs can be tried one after the other; the red arc of left over teeth is what teaches then.
+
+**Where I am:** my row and three bonus worlds are done. Now **goorun** (only a careful look, Deesha likes it). fireworks and boxspy are Moss's, honeyhive is Iris's, storymole is Finn's.
