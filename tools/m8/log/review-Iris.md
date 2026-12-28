@@ -8,3 +8,17 @@
 - **rivals** (great, honest statistics with real players in the hills): Fixed: after a win the keys step aside for the fans (their signs used to lie on the buttons); every trophy now has room and the team name stands on its own lane;
   the crown sits beside the name it goes to, not on it; in the fold game the edges of the box now show their number (halfway between two players), so the IQR can be read: 13 − 7 = 6. The lesson says where 7 comes from.
   Still weak: "Mixed or Clear" can be won with a fifty-fifty call once the hills are pulled out; the count "16 of 40" is what teaches there.
+- **speedrun** (great, dry and funny, and the pictures are honest rates): Fixed: "3/4 of a pizza" was a slice with a bit cut off, now it is a whole pizza with 3 quarters left (drawn in the shell); the sun sat under the
+  round marks; the trophy no longer lies on the bar it judges, and its drag key goes away after the win; the red ruler steps back while something drives over the bridge; "1 1/2 cups" does not touch the card above it.
+  Still weak: The Full Hour has four keys and a clock, a lot for a first look; the example that opens it carries it.
+- **clubfair** (great, real kids with two facts each): the 60% sign ran into the name tag of the second group, fixed. Still weak: on a phone 40 kids on one banner are very small.
+- **lightboard** (great for "why is it always even"): lamps no longer sit under the round marks and the button; the "+4" sign stays off the frame; "Save power! Flip only the switches the 5s will need." instead of a line that broke
+  over three rows; Bulby dances on the first screen, which was empty. Still weak: in the hunt for a lonely bulb the answer is one press away.
+- **airlock** (great): the planet hangs in the middle window, not behind the round marks; when a round is won the big "x = 4" goes up where the keys were, so both rooms stay in view; "take away" is not covered by a ball of air any
+  more; a reason in every round ("This door reads whole numbers only"). Still weak: Clear the Fractions is long (booster, then cards) for somebody who is unsure.
+- **penguinpool** (great): the first screen was empty, now Pip stands on the diving board and waits; umbrellas and towel moved out from behind the pools and signs; "2 holes" instead of "holes: 2"; the line that says
+  "centimeters measure a line like this" can be read; words fit their planks; lane ropes in the tray do not touch. Still weak: Say the Square is won by the same two words every time, but the odd word changes.
+- **freethrow** (great, the ball that says "I do not remember 5 shots" is the best line of my row): "one trial" no longer hides behind the fourth wheel, results have room, darts leave the words "normal wobble" alone, cards sit
+  in the middle of their bin, the names on the axes do not touch. Still weak: Build the Experiment has six small keys; the wheel and the squares can be tapped and dragged too, but nothing says so.
+
+**Next for me:** honeyhive when it is there. Until then the unreviewed ends of other rows, from the back, so we do not meet: rewindroom, muralwall, foodtruck, giantcake, luge, ridewars, ridegate, govival. If you are already in one, keep it, I skip it.

@@ -180,7 +180,7 @@
 
   // ==================================================================== pull two groups to the same length, then write the headline
   var share = function (X) {
-    var r = X.r, d = X.d, st = X.stage, V = K.view(X, 0, 24, 100, 100, 3, true), first = opening(X, V), x0 = 11, W = 78, BY = [50.500, 80], print = null, C = function () { return BALL[X.memo.kind]; }, grab = [0, 0];
+    var r = X.r, d = X.d, st = X.stage, V = K.view(X, 0, 24, 100, 100, 3, true), first = opening(X, V), x0 = 11, W = 78, BY = [50.100, 80.400], print = null, C = function () { return BALL[X.memo.kind]; }, grab = [0, 0];
     var live = function () { return X.started() && !X.won(); }, nat = function (j) { return d.whole[j] * r.u / W; }, len = function (j) { return d.len[j] || nat(j); }, hooked = function (j) { return d.len[j] === 1; };
     var touch = function () { X.wave += 1; print = null; d.moved = true; };
     var pull = function (j, v) { var was = d.len[j]; if (!d.whole[j]) { sound('no'); return; } v = clamp(v, nat(j), 1); if (v > 0.965) v = 1; d.len[j] = v; if (v === 1 && was !== 1) { sound('ding'); fx.boom(st, 'spark', x0 + W, BY[j], { n: 16, colors: [SHIRT[j], '#ffffff'] }); fx.note(st, x0 + W * d.whole[j] * 0 + W * r.g[j][0] / d.whole[j], BY[j] - 14, tidy(K.nice(Math.round(r.g[j][0] / d.whole[j] * 1000) / 10)), '#ffffff'); } };
@@ -197,11 +197,11 @@
 
     var banner = function (j) {
       var g = r.g[j], n = d.whole[j], y = BY[j], L = len(j) * W, s = '', k, done = X.won(), w = n ? L / n : r.u, up = done && !fx.calm, m = n || g[0], sz = clamp(w / 4.300, 0.44, 1.050);
-      s += D.rect(2, y - 19.700, 42, 5.200, SHIRT[j], 1.400) + K.txt(4, y - 16, r.who[j], Math.min(3.600, 58 / r.who[j].length), '#ffffff', 'start') + D.text(97.500, y - 15.900, (n ? g[0] + ' of ' + n + ' joined' : g[0] + ' joined, ' + (g[1] - g[0]) + ' did not'), 3.700, INK, 'end', '#ffffff');
+      s += D.rect(2, y - 19.300, 42, 4.900, SHIRT[j], 1.400) + K.txt(4, y - 15.700, r.who[j], Math.min(3.600, 58 / r.who[j].length), '#ffffff', 'start') + D.text(97.500, y - 15.900, (n ? g[0] + ' of ' + n + ' joined' : g[0] + ' joined, ' + (g[1] - g[0]) + ' did not'), 3.700, INK, 'end', '#ffffff');
       if (!n) { s += D.rect(x0, y, W, 5, 'rgba(255,255,255,.35)', 1, 'stroke="#ffffff" stroke-width=".6" stroke-dasharray="1.600 1.200"') + K.txt(x0 + W / 2 + 12, y + 3.700, 'how many in all?', 3.300, INK); }
       // the pole at 100%, the elastic from the banner to it
       s += D.line(x0 + W + 1.500, y - 12.500, x0 + W + 1.500, y + 5.500, '#5b6472', 1.200) + D.circ(x0 + W + 1.500, y - 12.700, 1.200, ORANGE); if (n && !hooked(j)) s += D.path('M' + (x0 + L) + ' ' + (y + 2.500) + 'H' + (x0 + W + 1), 'none', 'stroke="#ffffff" stroke-width=".5" stroke-dasharray="1.400 1.400"');
-      if (n) { s += D.rect(x0, y, L, 5, '#ffffff', 0.8, 'stroke="#14181f" stroke-width=".4"') + D.rect(x0, y, L * g[0] / n, 5, SHIRT[j], 0.8); for (k = 1; k < n; k++) s += D.line(x0 + k * w, y + 0.3, x0 + k * w, y + 4.700, 'rgba(20,24,31,.28)', 0.25); if (hooked(j)) { for (k = 1; k < 10; k++) s += D.line(x0 + W * k / 10, y + 5.200, x0 + W * k / 10, y + 6.200, INK, 0.35); var q = r.g[j][0] / n, qx = x0 + W * q; s += D.rect(qx - 6.500, y + 5.600, 13, 5.200, INK, 1.300) + D.poly([[qx - 1.300, y + 5.800], [qx + 1.300, y + 5.800], [qx, y + 4.200]], INK) + K.txt(qx, y + 9.600, tidy(Math.round(q * 1000) / 10), 3.900, '#ffffff'); } }
+      if (n) { s += D.rect(x0, y, L, 5, '#ffffff', 0.8, 'stroke="#14181f" stroke-width=".4"') + D.rect(x0, y, L * g[0] / n, 5, SHIRT[j], 0.8); for (k = 1; k < n; k++) s += D.line(x0 + k * w, y + 0.3, x0 + k * w, y + 4.700, 'rgba(20,24,31,.28)', 0.25); if (hooked(j)) { for (k = 1; k < 10; k++) s += D.line(x0 + W * k / 10, y + 5.200, x0 + W * k / 10, y + 6.200, INK, 0.35); var q = r.g[j][0] / n, qx = x0 + W * q; s += D.rect(qx - 6, y + 5.500, 12, 4.500, INK, 1.200) + D.poly([[qx - 1.300, y + 5.800], [qx + 1.300, y + 5.800], [qx, y + 4.200]], INK) + K.txt(qx, y + 9, tidy(Math.round(q * 1000) / 10), 3.600, '#ffffff'); } }
       for (k = 0; k < m; k++) s += kid(x0 + (k + 0.5) * w, y, sz, SHIRT[j], k + j * 5, k < g[0] ? C() : '', up ? (k % 3 ? 0.2 : 0.8) : 0);
       return s;
     };
