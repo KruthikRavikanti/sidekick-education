@@ -81,9 +81,37 @@
       a.forEach(function (v, p) { var k = b[p] - v; if (k > 0) up.push({ tap: 'more' + LET[p], times: k }); if (k < 0) down.push({ tap: 'less' + LET[p], times: -k }); });
       return up.concat(down);
     }
-    function build(o, index, solo, name) {
+    // the lesson: what the hand presses, in the order a person would explain it, and the words that go with it.
+    // plan: the presses    how: what to DO (the example that opens the game)    lines: WHY it works, tank by tank
+    function teachIt(r, shown) {
+      var a = split(r.from), b = split(r.ans), low = function (p) { return NAMES[p].toLowerCase(); }, one = function (p) { return low(p).slice(0, -1); }, plan, how, lines = [], at = 0, p, size = function (l) { return l.reduce(function (n, s) { return n + s.times; }, 0); };
+      if (r.job === 'boost') {
+        var mag = Math.abs(r.change), base = mag >= 100 ? 100 : mag >= 10 ? 10 : 1, m = mag / base, q = P - 1 - Math.round(Math.log(base) / Math.LN10), up = r.change > 0, over = up ? a[q] + m > 9 : a[q] < m, sum = r.from + (up ? ' + ' : ' − ') + mag + ' = ' + r.ans + '.', part = dials(r.from, r.ans).filter(function (s) { return s.tap.slice(-1) === LET[q]; }), rest = dials(r.from, r.ans).filter(function (s) { return s.tap.slice(-1) !== LET[q]; });
+        plan = up || !over ? part.concat(rest) : rest.concat(part);   // going up, a full tank spills to the left. Going down, the left tank has to open first
+        how = ['The pumps are locked. Turn a gauge with its arrows.', { at: size(plan), say: 'Now every gauge shows what its tank WILL hold.' }];
+        if (!over) lines = [mag + (up ? ' more' : ' less') + ' is ' + m + (up ? ' more' : ' less') + ' in the ' + low(q) + ' tank: ' + a[q] + ' becomes ' + b[q] + '.', { at: size(plan), say: 'The other tanks stay the same. ' + sum }];
+        else if (up) lines = [a[q] + ' ' + low(q) + ' and ' + m + ' more is ' + (a[q] + m) + '. A gauge stops at 9!', { at: size(part), say: 'Ten ' + low(q) + ' make one ' + one(q - 1) + '. So that tank goes up 1.' }, { at: size(plan), say: sum }];
+        else lines = [(a[q] ? 'Only ' + a[q] + ' ' : 'No ') + low(q) + ' to take from. So open one ' + one(a[q - 1] ? q - 1 : 0) + '.', { at: size(rest), say: 'That is ten ' + low(q) + '. Take ' + m + ' out: ' + b[q] + ' left.' }, { at: size(plan), say: sum }];
+        return { plan: plan, how: how, lines: lines };
+      }
+      plan = r.job === 'fill' ? pumps(r.from, r.ans) : dials(0, r.ans);
+      if (r.job === 'fill' && r.from) {
+        var k = plan[0], t = LET.indexOf(k.tap.slice(-1));
+        return { plan: plan, how: ['The tanks hold ' + r.from + '. We need ' + r.ans + '.', { at: 1, say: 'Each pump works on its own tank.' }], lines: [r.from + ' has ' + a[t] + ' ' + low(t) + '. ' + r.ans + ' has ' + b[t] + '. Only that tank changes.', { at: size(plan), say: 'One cell there is worth ' + unit(t) + '. The other tanks stay the same.' }] };
+      }
+      for (p = 0; p < P; p++) {
+        var cost = plan.filter(function (s) { return s.tap.slice(-1) === LET[p]; }), w = unit(p);
+        if (r.job === 'read') lines.push({ at: at, say: b[p] ? 'The ' + low(p) + ' tank: ' + b[p] + (b[p] === 1 ? ' cell' : ' cells') + (w > 1 ? ', each worth ' + w + '. That is ' + b[p] * w + '.' : '. That is ' + b[p] + '.') : 'The ' + low(p) + ' tank is empty. It still gets a 0.' });
+        else if (!b[p] && b.slice(p + 1).some(Boolean)) { var z = p; while (!b[p + 1]) p += 1; p += 1; w = unit(p); cost = plan.filter(function (s) { return s.tap.slice(-1) === LET[p]; }); lines.push({ at: at, say: 'No ' + low(z) + ', so that tank stays empty: 0. Then ' + b[p] + ' ' + (b[p] === 1 ? one(p) : low(p)) + '.' }); }
+        else lines.push({ at: at, say: !b[p] ? 'No ' + low(p) + ' in this number. That tank stays empty: 0.' : r.show !== 'digits' ? (p ? '' : 'Look for the ' + low(p) + ': ') + b[p] * w + ' is ' + b[p] + ' ' + (b[p] === 1 ? one(p) : low(p)) + '.' : 'The ' + b[p] + ' sits in the ' + low(p) + ' place. It is worth ' + (w === 1 ? 'just ' : '') + b[p] * w + '.' });
+        at += size(cost);
+      }
+      how = r.job === 'read' ? ['Count the cells in a tank. Turn its gauge to match.', { at: size(plan), say: 'An empty tank reads 0.' }] : ['Each tank has its own pump. Look at one digit at a time.', { at: b[0] || 1, say: 'Next digit, next tank.' }];
+      return { plan: plan, how: how, lines: lines };
+    }
+    function build(o, index, solo, name, demo) {   // demo: a round the hand plays in a lesson. Full help, and nothing in it is counted
       var r = read(o, name), fill = r.job === 'fill', onDone = null, onMissed = null;
-      var teach = solo ? 0 : (o.teach == null ? (index === 0 ? 2 : index === 1 ? 1 : 0) : +o.teach);
+      var teach = demo ? 2 : solo ? 0 : (o.teach == null ? (index === 0 ? 2 : index === 1 ? 1 : 0) : +o.teach);
       var hints = solo ? [] : (Array.isArray(o.hints) ? o.hints : o.hint ? [o.hint] : Array.isArray(spec.hints) ? spec.hints : spec.hint ? [spec.hint] : []);
       if (!solo && !hints.length) fail('rocket', name + ' is a guided round with no hint');
       var tag = str(o.tag || spec.tag || 'known_slip');
@@ -92,7 +120,10 @@
       var mag = Math.abs(r.change), verb = r.change > 0 ? 'adds ' + mag + ' more' : 'takes out ' + mag;
       var askFor = function () { return str(o.ask || (fill ? 'Mission control: load exactly ' + shown + ' fuel cells' + (r.from ? '. The tanks hold ' + r.from + ' now.' : '.')
         : r.job === 'boost' ? 'The tanks hold ' + r.from + '. Mission control ' + verb + '. Turn the gauges to what they will read.' : 'The gauges went dark. Turn each one to show how many fuel cells are in the tanks.')); };
+      var L = teachIt(r);
       return {
+        demo: !!demo, how: L.how, lines: L.lines,
+        askNow: function () { return fill ? (r.from ? 'The tanks hold ' + r.from + '. We need ' + r.ans + '.' : 'Load ' + shown + ' fuel cells.') : r.job === 'boost' ? 'The tanks hold ' + r.from + '. ' + mag + (r.change > 0 ? ' more go in.' : ' go out.') + ' What will they read?' : 'How many fuel cells are in the tanks?'; },
         id: 'launch' + (index + 1), phase: solo ? 'solo' : 'guided', action: 'Launch!', scene: 'paper', height: 104,
         say: o.say || (solo ? 'Last launch, all by yourself. Get it exactly right and lift off.'
           : fill ? (teach === 2 ? 'Each tank holds ten cells at most. Pump fuel in with the plus buttons. Watch what happens when a tank gets its tenth cell.'
@@ -154,11 +185,13 @@
             stage.sprite({ id: 'less' + LET[p], html: tile(fill ? '−' + amt : '▼', false, fill ? (amt >= 100 ? 2.9 : 3.4) : 3.8), w: 10.4, h: 10.4, x: x - 5.5, y: 93.4, z: 9, label: fill ? 'Take out ' + amt : 'Turn the ' + NAMES[p].toLowerCase() + ' gauge down', tap: function () { if (fill) pump(p, -1); else dial(p, -1); } });
             stage.sprite({ id: 'more' + LET[p], html: tile(fill ? '+' + amt : '▲', true, fill ? (amt >= 100 ? 2.9 : 3.4) : 3.8), w: 10.4, h: 10.4, x: x + 5.5, y: 93.4, z: 9, label: fill ? 'Pump in ' + amt : 'Turn the ' + NAMES[p].toLowerCase() + ' gauge up', tap: function () { if (fill) pump(p, 1); else dial(p, 1); } });
           });
+          // a tap on a tank works its pump or its gauge. It has to land on the glass
+          K.touch(stage, { x: 4, y: 37, w: 62, h: 49, z: 9, on: function () { return !won; }, tap: function (x, y) { var hit = null; TX.forEach(function (tx, p) { if (Math.abs(x - tx) < 6.6 && y > 40.5) hit = 'more' + LET[p]; }); return hit; } });
           // the rocket on its pad
           stage.block({ x: RX - 11, y: 84.4, w: 22, h: 2.4, color: '#8d99ae', round: 1, z: 3 });
           var craft = stage.sprite({ id: 'ship', emoji: SHIPS[ship], size: 17, x: RX, y: 74.6, z: 5, turn: SHIPS[ship] === '🚀' ? -45 : 0, label: 'The rocket. Tap to swap the ship.', tap: function (sp) { if (won) return; ship = (ship + 1) % SHIPS.length; sp.set({ emoji: SHIPS[ship] }); if (typeof sp.turn === 'function') sp.turn(SHIPS[ship] === '🚀' ? -45 : 0); sp.pop(); sound('pop'); } });
           for (k = 0; k < total; k++) stage.sprite({ id: 'star' + k, emoji: tally[k] === true ? '⭐' : tally[k] === false ? '🛰️' : '⚪', size: 3.8, x: 96.6 - (total - 1 - k) * 5, y: 4.6, z: 6, label: 'Launch ' + (k + 1) });
-          var mark = function (good) { if (tally[index] === undefined) tally[index] = good; var s = stage.get('star' + index); if (s) s.set({ emoji: tally[index] ? '⭐' : '🛰️' }).pop(); };
+          var mark = function (good) { if (demo) return; if (tally[index] === undefined) tally[index] = good; var s = stage.get('star' + index); if (s) s.set({ emoji: tally[index] ? '⭐' : '🛰️' }).pop(); };
           draw();
           var place = P - 1 - Math.round(Math.log(mag >= 100 ? 100 : mag >= 10 ? 10 : 1) / Math.LN10);   // the tank a boost goes into
           onMissed = function () {
@@ -187,9 +220,9 @@
               ['3', '2', '1'].forEach(function (n, i) { sk.after(i * 330, function () { var c = stage.sprite({ html: '<div style="width:100%;height:100%;display:grid;place-items:center;font:700 13cqw/1 Fredoka,sans-serif;color:#ffd45c;text-shadow:0 .6cqw 0 #0b1630">' + n + '</div>', w: 16, h: 16, x: RX, y: 52, z: 40 }); c.el.style.pointerEvents = 'none'; c.pop(); sound('tick'); sk.after(300, function () { c.remove(); }); }); });
               sk.after(1000, function () {
                 sound('toot'); ask.set(index === total - 1 ? 'The last rocket is away!' : 'Lift off! Next stop: ' + stop[1] + '.');
-                stage.burst(RX, 82, ['🔥', '💨']); craft.moveTo(62, 9.8); pilot.pop();
+                stage.burst(RX, 82, ['🔥', '💨']); craft.moveTo(62, demo ? 14 : 9.8); pilot.pop();
                 sk.after(700, function () { planet.pop(); stage.burst(62, 10, ['✨', '⭐']); craft.hide(); });
-                K.cheer(stage, sk, K.streak(tally, index), 24, 10.4);
+                if (!demo) K.cheer(stage, sk, K.streak(tally, index), 24, 10.4);
                 if (index === total - 1) sk.after(1900, function () {
                   var first = tally.filter(function (x) { return x === true; }).length;
                   ask.set('Every rocket is in space! ' + first + ' of ' + total + ' launched right the first time.'); stage.burst(50, 56, ['🎉', '⭐', '🚀']); sk.confetti();
@@ -200,7 +233,7 @@
           };
         },
         check: function (stage) { var g = stage.get('gauge'); return !!g && (fill ? g.data.v === r.ans : g.data.guess === r.ans); },
-        solution: function () { return fill ? pumps(r.from, r.ans) : dials(start, r.ans); },
+        solution: function () { return demo ? L.plan : fill ? pumps(r.from, r.ans) : dials(start, r.ans); },
         mistakes: [{ tag: tag, when: function (stage) { var g = stage.get('gauge'); return !!g && (fill ? g.data.v === r.trap : g.data.guess === r.trap); },
           say: str(o.why || (fill ? 'Every digit has its own tank. A 0 means that tank stays empty, but it still holds its place.' : r.job === 'boost' ? 'Adding ' + (mag >= 100 ? 'a hundred changes the hundreds' : mag >= 10 ? 'ten changes the tens' : 'one changes the ones') + ', not the place next to it.' : 'An empty tank is a 0 in the number. Leaving it out makes a different number.')),
           steps: function () { return fill ? pumps(r.from, r.trap) : dials(start, r.trap); } }],
@@ -209,12 +242,22 @@
         ready: function (stage) { var g = stage.get('gauge'); return !!g && (fill ? g.data.v !== r.from : g.data.guess !== start); }
       };
     }
-    var last = rounds.length - 1, made = rounds.map(function (o, i) {
+    var used = [], last = rounds.length - 1, made = rounds.map(function (o, i) {
       var solo = i === last, pick = solo && Array.isArray(o.alt) && o.alt.length ? S.pick(o.alt) : o;
       if (solo && Array.isArray(o.alt)) o.alt.forEach(function (v, k) { read(v, 'the last round, variant ' + (k + 1)); });
-      return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
+      used[i] = pick; return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
     });
-    return { title: spec.title, emoji: spec.emoji || '🚀', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🏆', rounds: made };
+    // a sister round for a lesson: the same job with other digits. A zero stays a zero and a full tank stays full, because that is the thing to learn
+    var demo = function (i) {
+      var o = used[i], r = read(o, 'a lesson'), n = { hints: ['Look at one tank at a time.'], show: o.show }, k, f, best = null, other = function (v) { return +split(v).map(function (d) { return d ? (d + 1) % 9 + 1 : 0; }).join(''); };
+      var taken = function (v) { return used.concat(rounds, rounds[last].alt || []).some(function (q) { return (q.fill != null ? q.fill : q.read != null ? q.read : (q.boost || [])[0]) === v; }); }, trapFor = function (a, b) { return [a + 1, a - 1, a + 2].filter(function (t) { return t >= 0 && t <= MAX && t !== b; })[0]; };
+      if (r.job === 'boost') { for (k = 0; k < 8 && best == null; k++) { f = r.from % unit(0) + (1 + (i * 3 + 2 + k) % 8) * unit(0); if (!taken(f) && f + r.change >= unit(0) && f + r.change <= MAX) best = f; } if (best != null) { n.boost = [best, r.change]; n.trap = trapFor(best + r.change, best); } }
+      else if (r.job === 'read') { best = other(r.ans); for (k = 0; k < 6 && taken(best); k++) best = other(best); n.read = best; n.trap = trapFor(best, best); }
+      else if (r.from) { best = r.from + 110; if (best + r.ans - r.from <= MAX) { n.from = best; n.fill = r.ans + 110; n.trap = trapFor(n.fill, best); } else best = null; }
+      else { best = other(r.ans); for (k = 0; k < 6 && taken(best); k++) best = other(best); n.fill = best; n.trap = trapFor(best, 0); }
+      var D = build(best == null ? Object.assign({}, o, { say: '' }) : n, Math.min(i, last - 1), false, 'a lesson', true); D.same = best == null; return D;
+    };
+    return { demo: demo, title: spec.title, emoji: spec.emoji || '🚀', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🏆', rounds: made };
   }
   S.shell.add('rocket', rocket);
 })();

@@ -6,7 +6,7 @@ Sidekick.game(Sidekick.shell({
   title: "Rocket Fuel: Ten More, Ten Less",
   emoji: "🛰️",
   premise: "Mission control keeps changing the fuel by ten. Say what the gauge will read, then watch the pump prove it.",
-  outro: "Ten more changes the tens digit. When the tens are full at nine, one more ten rolls over into the hundreds.",
+  outro: "Ten more changes the tens digit. Nine tens and one more roll over into a hundred.",
   hint: "Ten is one cell in the tens tank. Which digit changes? What if that tank is already at nine?",
   tag: "changes_the_ones",
   rounds: [

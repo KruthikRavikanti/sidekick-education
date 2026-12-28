@@ -5,8 +5,8 @@ Sidekick.game(Sidekick.shell({
   shell: "rocket",
   title: "Rocket Fuel: Hundreds, Tens, Ones",
   emoji: "🚀",
-  premise: "Every rocket has a tank for hundreds, a tank for tens and a tank for ones. Load exactly what mission control asks for.",
-  outro: "Each digit has its own place. When a place has none, a 0 holds it so the other digits stay where they belong.",
+  premise: "A rocket has three tanks: hundreds, tens and ones. Load exactly what mission control asks for.",
+  outro: "Each digit has its own place. A 0 holds an empty place, so the other digits stay put.",
   hint: "Say the number slowly. How many hundreds? How many tens? How many ones? A place with none gets no fuel.",
   tag: "drops_the_zero",
   rounds: [

@@ -47,13 +47,28 @@
         var s0 = clamp({ c: o.shape, x: o.at[0], y: o.at[1] }), goal = run(s0, o.moves), bad = run(s0, o.trap);
         if (key(goal) === key(s0) || key(bad) === key(goal) || key(bad) === key(s0) || taps(o.moves).length > 14 || taps(o.trap).length > 18) fail('toys', name + ': the moves must leave the start, and the `trap` must end somewhere else again');
         var dx = 0, dy = 0; o.moves.forEach(function (m) { var n = +m.slice(1) || 0, c = m.charAt(0); dx += c === 'R' ? n : c === 'L' ? -n : 0; dy += c === 'U' ? n : c === 'D' ? -n : 0; });
-        return { s0: s0, goal: goal, goalKey: key(goal), trapKey: key(bad), startKey: key(s0), moves: o.moves, trapMoves: o.trap, rule: !!o.rule, dx: dx, dy: dy, tools: o.moves.concat(o.trap).some(function (m) { return m === 'T' || m === 'F'; }) };
+        var has = function (c) { return o.moves.indexOf(c) >= 0 ? c : ''; };   // kind: a lesson picks another round that needs the same thing, a turn or a flip
+        return { kind: o.rule ? null : has('T') + has('F'), s0: s0, goal: goal, goalKey: key(goal), trapKey: key(bad), startKey: key(s0), moves: o.moves, trapMoves: o.trap, rule: !!o.rule, dx: dx, dy: dy, tools: o.moves.concat(o.trap).some(function (m) { return m === 'T' || m === 'F'; }) };
       },
       data: function (G) { return { key: G.r.startKey }; },
       say: function (G) { return G.r.rule ? 'Swipe the toy. x is left and right. y is up and down. Do both parts of the rule.' : G.r.tools ? 'Get the toy onto its outline. Swipe to slide it. Turn it or flip it if you need to.' : 'Swipe the toy onto its outline.'; },
       ask: function (G) { var r = G.r, sg = function (v) { return v < 0 ? ' − ' + (-v) : ' + ' + v; }; return r.rule ? 'Rule: x' + sg(r.dx) + ',  y' + sg(r.dy) + (G.teach >= 2 ? '. That is ' + words(r.moves) + '.' : '') : G.teach >= 2 ? 'Back in place: ' + words(r.moves) + '!' : 'Quick! Back onto the outline!'; }, action: 'Freeze!',
       win: function (G) { var t = G.r.moves.map(function (m) { var n = +m.slice(1) || 1; return { R: n + ' right', L: n + ' left', U: n + ' up', D: n + ' down', T: 'a quarter turn', F: 'a flip' }[m.charAt(0)]; }).join(', then '); return 'Yes! ' + t.charAt(0).toUpperCase() + t.slice(1) + ' did it.'; },
       why: function (G) { var r = G.r; return r.rule ? 'x moves it left and right. y moves it up and down. Plus y is UP.' : r.moves.indexOf('F') >= 0 ? 'Turning cannot do this one. It is a mirror picture: it needs a flip.' : r.tools ? 'A quarter turn swaps tall and wide. Look where the head ends up.' : 'Count the squares over, then the squares up or down.'; },
+      // the words of the opening example (how: what to do) and of "Let's do one together" (lesson: why it works)
+      how: function (G) { var r = G.r; return r.rule ? ['x is left and right. The arrows slide the toy.', { at: Math.abs(r.dx), say: 'y is up and down. Now do that part.' }] : ['⟳ turns the toy. ⇄ flips it. Arrows slide it.', { at: taps(r.moves).length, say: 'It covers the blue outline. That is its place!' }]; },
+      lesson: function (G) {
+        var r = G.r, at = 0, out = [], left = r.moves.slice(), sg = function (v) { return v < 0 ? ' − ' + (-v) : ' + ' + v; };
+        if (r.rule) return ['x' + sg(r.dx) + ': x goes sideways. ' + (r.dx < 0 ? 'Minus is left' : 'Plus is right') + ', so ' + Math.abs(r.dx) + (r.dx < 0 ? ' left.' : ' right.'), { at: Math.abs(r.dx), say: 'y' + sg(r.dy) + ': y goes up and down. ' + (r.dy < 0 ? 'Minus is down' : 'Plus is up') + ', so ' + Math.abs(r.dy) + (r.dy < 0 ? ' down.' : ' up.') }];
+        while (left.length) {
+          var m = left.shift(), c = m.charAt(0);
+          if (c === 'T' && left[0] === 'T') { left.shift(); out.push({ at: at, say: 'The outline is upside down. Two quarter turns do that.' }); at += 2; }
+          else if (c === 'T') { out.push({ at: at, say: 'The outline lies on its side. A quarter turn does that.' }); at += 1; }
+          else if (c === 'F') { out.push({ at: at, say: 'The outline is a mirror picture. Only a flip does that.' }); at += 1; }
+          else { out.push({ at: at, say: left.some(function (q) { return /T|F/.test(q); }) ? 'Slide it over.' : 'Now it faces the right way. Slide it home.' }); at += +m.slice(1); while (left.length && /[RLUD]/.test(left[0])) at += +left.shift().slice(1); }
+        }
+        return out.concat([{ at: at, say: 'New place, same toy. Its size and shape never change.' }]);
+      },
       steps: function (G, slip) { return taps(slip ? G.r.trapMoves : G.r.moves).map(function (k) { return { tap: k }; }); },
       check: function (r, d) { return d.key === r.goalKey; }, trap: function (r, d) { return d.key === r.trapKey; },
       ready: function (r, d) { return d.moved; },
@@ -64,7 +79,7 @@
         var go = function (k) { return function () { var n = step(s, k); if (key(n) === key(s) && look(n) === look(s)) { sound('no'); return; } s = n; ghost = null; if (plan[done] === k) done += 1; else done = -99; d.moved = key(s) !== r.startKey || look(s) !== look(r.s0); sound(k === 'turn' || k === 'flip' ? 'ding' : 'tick'); }; };
         var kw = r.tools ? 15 : 22.5, names = r.tools ? ['left', 'right', 'up', 'down', 'turn', 'flip'] : ['left', 'right', 'up', 'down'], face = { left: '←', right: '→', up: '↑', down: '↓', turn: '⟳', flip: '⇄' }, tips = { left: 'One square left', right: 'One square right', up: 'One square up', down: 'One square down', turn: 'A quarter turn to the right', flip: 'Flip it left to right' };
         var kx = function (i) { return r.tools ? 9.5 + i * 16.2 : 14 + i * 24; };
-        K.touch(st, { x: 8, y: 25, w: 84, h: 74, z: 8, on: function () { return X.started() && !X.won(); }, left: 'left', right: 'right', up: 'up', down: 'down', tap: r.tools ? 'turn' : null });
+        K.touch(st, { x: 8, y: 25, w: 84, h: 74, z: 8, on: function () { return X.started() && !X.won(); }, left: 'left', right: 'right', up: 'up', down: 'down', tap: r.tools ? function (x, y) { var cx = Math.floor((x - OX) / C) - s.x, cy = Math.floor((y - 25.5 - OY) / C) - s.y; return s.c.some(function (p) { return p[0] === cx && p[1] === cy; }) ? 'turn' : null; } : null });   // a tap turns the toy, but only a tap on the toy
         names.forEach(function (k, i) { X.key(k, face[k], kx(i), kw, k === 'turn' || k === 'flip', tips[k], go(k), 6.4, 110, 13); });
         var cells = function (q, fill, stroke, dash, head) { return q.c.map(function (p, i) { var x = OX + (p[0] + q.x) * C, y = OY + (p[1] + q.y) * C; return '<rect x="' + (x + 0.5) + '" y="' + (y + 0.5) + '" width="' + (C - 1) + '" height="' + (C - 1) + '" rx="1.6" fill="' + fill + '" stroke="' + stroke + '" stroke-width=".6"' + (dash ? ' stroke-dasharray="1.8 1.2"' : '') + '/>' + (i === 0 ? (head ? K.txt(x + C / 2, y + C / 2 + 2.4, head, 6.6) : '<circle cx="' + (x + C / 2) + '" cy="' + (y + C / 2) + '" r="1.5" fill="' + stroke + '"/>') : ''); }).join(''); };
         return {
