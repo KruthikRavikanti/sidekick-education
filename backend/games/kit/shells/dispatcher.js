@@ -49,7 +49,7 @@
       return { num: num, step: step, back: back, given: given, trip: trip, span: span, trap: trap, n: Math.round(span / step), base: back ? given - span : given, mark: mark,
         show: num ? function (v) { return String(Math.round(v * 100) / 100); } : hm, show0: function (v) { return String(Math.round(v * 100) / 100); } };
     }
-    function build(o, index, solo, name) {
+    function build(o, index, solo, name, demo) {
       var r = read(o, name), n = r.n, home = r.back ? n : 0, spot = function (amount) { return r.back ? n - Math.round(amount / r.step) : Math.round(amount / r.step); };
       var unit = str(W.unit || (r.num ? '' : 'minutes')), amt = function (v) { return r.show0(v) + (unit ? ' ' + unit : ''); }, teach = solo ? 0 : (o.teach == null ? (index === 0 ? 2 : index === 1 ? 1 : 0) : +o.teach);
       var place = str(o.to || PLACES[index % PLACES.length]), givenText = r.show(r.given), answerText = r.show(r.back ? r.given - r.trip : r.given + r.trip);
@@ -67,7 +67,15 @@
       };
       // the engine faces the way it is going
       var engine = function (e) { return '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:9.4cqw;line-height:1;' + (r.back ? '' : 'transform:scaleX(-1)') + '">' + e + '</div>'; };
+      // the words of the opening example (`how`, what to do) and of a lesson after two misses (`lines`, why)
+      // the train hops: one space, then to the big mark (the hour, the hundred), then the rest
+      var dir = r.back ? -1 : 1, w = Math.round(r.trip / r.step), at = function (k) { return r.given + dir * k * r.step; }, list = [], big = 0, q; for (q = 1; q <= w; q++) { list.push(r.num ? r.show(at(q)) : r.show0(q * r.step)); if (q > 1 && q < w && Math.abs(at(q) % r.mark) < 1e-9) big = q; }
+      var hops = [1].concat(big ? [big] : [], [w]), end = hops.length, step1 = r.num ? amt(r.step) : '5 minutes';
+      var how = ['The board says ' + amt(r.trip) + '. ' + (r.back ? 'Drag the train back.' : 'Drag the train that far.'), { at: 1, say: 'One space is ' + step1 + '. Count on!' }, { at: end, say: amt(r.trip) + '. All aboard!' }];
+      var lines = ['The mark at ' + givenText + ' is 0 ' + (unit || 'steps') + '. We did not go yet!', { at: 1, say: 'One space ' + (r.back ? 'back ' : '') + 'is ' + step1 + '. Now count: ' + list.join(', ') + '.' }].concat(big ? [{ at: 2, say: r.show(at(big)) + (r.num ? (r.back ? '! Under it comes ' : '! A new hundred. Next is ') : (r.back ? '! Before it comes ' : '! A new hour. Next is ')) + r.show(at(big + 1)) + '. Keep going!' }] : [], [{ at: end, say: w + ' spaces, so ' + amt(r.trip) + '. We are at ' + answerText + '.' }]);
+      var short = r.num ? (r.back ? 'It stops at ' + givenText + ' after ' + amt(r.trip) + '. Where did it start?' : 'It is at ' + givenText + ' and goes ' + r.show0(r.trip) + ' more. Where does it stop?') : r.back ? 'It must be there at ' + givenText + '. The trip takes ' + r.trip + ' minutes. When does it leave?' : 'It leaves at ' + givenText + '. The trip takes ' + r.trip + ' minutes. When is it there?';
       return {
+        how: how, lines: lines, askNow: function () { return demo ? short : askText; }, comeBack: function () { teach = solo ? 1 : 2; this.back = true; },   // after a lesson the help stays on
         id: 'trip' + (index + 1), phase: solo ? 'solo' : 'guided', action: 'All aboard!', scene: 'paper', height: 124,
         say: o.say || (solo ? 'Last train, all by yourself. Drag it to the right time.'
           : index === 0 ? 'Every space on the line is ' + amt(r.step) + '. Drag the train and watch the blue bar count how far it went.'
@@ -99,7 +107,7 @@
           var stretch = function (numbered) { var at = loco.value, a = Math.min(at, home), b = Math.max(at, home), far = Math.abs(at - home) * r.step; if (!far) { bar.set({ w: 0 }); tell(''); return far; } bar.set({ x: X(a), w: X(b) - X(a) }); tell(numbered ? amt(far) : '', (X(a) + X(b)) / 2); return far; };
           stage.on('change', function () { if (won || loco.value === last) return; last = loco.value; loco.data.moved = true; wave += 1; bar.set({ w: 0 }); tell(''); if (teach) stretch(teach === 2); feel('👀'); ask.set(askText); sound('tick'); });
           for (k = 0; k < total; k++) stage.sprite({ id: 'star' + k, emoji: tally[k] === true ? '⭐' : tally[k] === false ? '🎫' : '⚪', size: 3.8, x: 96.6 - (total - 1 - k) * 5, y: 4.4, z: 6, label: 'Train ' + (k + 1) });
-          var mark = function (good) { if (tally[index] === undefined) tally[index] = good; var s = stage.get('star' + index); if (s) s.set({ emoji: tally[index] ? '⭐' : '🎫' }).pop(); };
+          var mark = function (good) { if (demo) return; if (tally[index] === undefined) tally[index] = good; var s = stage.get('star' + index); if (s) s.set({ emoji: tally[index] ? '⭐' : '🎫' }).pop(); };
           onMissed = function () {
             if (won) return;
             var mine = (wave += 1), mins = stretch(true);
@@ -116,7 +124,7 @@
             // the wow moment: the riders hop on, the whistle blows and the train rolls away down the line
             riders.forEach(function (p, i) { sk.after(120 * i, function () { p.float(false); p.moveTo(X(loco.value), LY - 7); }); sk.after(520 + 120 * i, function () { p.hide(); }); });
             stage.burst(X(loco.value), LY - 14, ['💨', '🎵']);
-            sk.after(1050, function () { loco.moveTo(r.back ? -14 : 114, LY - 7.4); stage.burst(X(loco.value), LY - 6, ['💨', '✨']); });
+            sk.after(1050, function () { if (!demo) loco.moveTo(r.back ? -14 : 114, LY - 7.4); stage.burst(X(loco.value), LY - 6, ['💨', '✨']); });
             if (index === total - 1) sk.after(2000, function () {
               var first = tally.filter(function (v) { return v === true; }).length;
               ask.set('Every train ran on time! ' + first + ' of ' + total + ' right the first time.'); stage.burst(50, 30, ['🎉', '⭐', '🚂']); sk.confetti(); sound('yes');
@@ -124,19 +132,24 @@
           };
         },
         check: function (stage) { return made(stage) === spot(r.trip); },
-        solution: function () { return [{ slide: 'train', value: spot(r.trip) }]; },
+        solution: function () { return hops.map(function (k) { return { slide: 'train', value: spot(k * r.step) }; }); },
         mistakes: [{ tag: tag, when: function (stage) { return made(stage) === spot(r.trap); }, say: str(o.why || 'That is ' + amt(r.trap) + '. Count the spaces, not the marks. Each space is ' + amt(r.step) + '.'), steps: function () { return [{ slide: 'train', value: spot(r.trap) }]; } }],
         onWin: function () { if (onGo) onGo(); },
         onMiss: function () { if (onMissed) onMissed(); },
         ready: function (stage) { var t = stage.get('train'); return !!(t && t.data.moved); }
       };
     }
+    // a sister round for the opening example and for "Let's do one together": the same kind of problem with other numbers, full help, and nothing in it is counted
+    var used = [], sort = function (x) { var r = read(x, 'a lesson'), d = r.back ? -1 : 1, k, over = 0; for (k = 1; k * r.step < r.trip; k++) if (Math.abs((r.given + d * k * r.step) % r.mark) < 1e-9) over = 1; return d + '|' + over; }, sister = function (i, easy) {
+      var me = used[i], list = rounds.slice(0, last), back = list.slice(0, i).reverse(), on = list.slice(i + 1), pool = easy ? on.concat(back) : back.concat((rounds[last].alt || []).filter(function (x) { return x !== me; }), on);
+      var best = pool.filter(function (x) { return sort(x) === sort(me); })[0], D = build(Object.assign({}, best || me, { teach: 2 }), Math.min(i, last - 1), false, 'a lesson', true); D.same = !best; return D;
+    };
     var last = rounds.length - 1, made = rounds.map(function (o, i) {
       var solo = i === last, pick = solo && Array.isArray(o.alt) && o.alt.length ? S.pick(o.alt) : o;
       if (solo && Array.isArray(o.alt)) o.alt.forEach(function (v, k) { read(v, 'the last round, variant ' + (k + 1)); });
-      return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
+      used[i] = pick; return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
     });
-    return { title: spec.title, emoji: spec.emoji || '🚉', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🏆', rounds: made };
+    return { demo: sister, title: spec.title, emoji: spec.emoji || '🚉', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🏆', rounds: made };
   }
   S.shell.add('dispatcher', dispatcher);
 })();
