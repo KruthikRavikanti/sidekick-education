@@ -60,6 +60,7 @@
   var KIND = { climb: { v: -1, h: 1, t: 'climb' }, drop: { v: 1, h: -1, t: 'drop' }, level: { v: 0, h: 0, t: 'level' }, brakes: { v: -1, h: 0, t: 'brakes' }, launch: { v: 1, h: 0, t: 'launch' }, out: { d: 1, h: 0, t: 'ride out' }, down: { d: 1, h: -1, t: 'downhill' }, stop: { d: 0, h: 0, t: 'stop' }, back: { d: -1, h: 0, t: 'ride back' } };
   var AXIS = { speed: { name: 'SPEED', c: GOLD, top: 'fast', low: '0', see: { '1': 'speeds up', '0': 'same speed', '-1': 'slows down' }, did: { '1': 'your train sped up', '0': 'your train kept its speed', '-1': 'your train slowed down' } },
     dist: { name: 'DISTANCE FROM THE STATION', c: MINT, top: 'far', low: '0', see: { '1': 'leaving', '0': 'standing still', '-1': 'coming back' }, did: { '1': 'your car moved farther away', '0': 'your car stood still', '-1': 'your car came back' } } };
+  var TEACH = { speed: { '1': 'faster. A drop does that.', '0': 'one steady speed. Level track.', '-1': 'slower. Trains slow down on a climb.' }, dist: { '1': 'the car leaves.', '0': 'it stands still. Stop!', '-1': 'it comes back.' } };
   var WORD = { '1': 'increasing', '0': 'constant', '-1': 'decreasing' }, SAYS = { '1': 'the graph goes up', '0': 'the graph stays flat', '-1': 'the graph goes down' };
   var sim = function (r, p) { var g = [r.start], k, q, v, stuck = false; for (k = 0; k < r.n; k++) { q = KIND[p[k]]; if (!q) break; v = g[k]; if (r.ride === 'speed') { if (v === 0 && !(q.v > 0)) stuck = true; v = stuck ? 0 : clamp(v + q.v, 0, 4); } else v = clamp(v + q.d, 0, 4); g.push(v); } return g; };
   var same = function (a, b) { return a.length === b.length && a.every(function (v, i) { return v === b[i]; }); };
@@ -78,11 +79,11 @@
 
   // ---- stories to sketch
   var PLACE = {
-    walk: { name: 'DISTANCE FROM THE GATE', top: 'churros', low: 'gate', c: MINT, art: 'The Hill', unit: 'The hill is scenery. Draw how FAR Doug is from the gate.', w: { '1': 'Doug walks away from the gate', '0': 'Doug waits in one spot', '-1': 'Doug comes back to the gate' } },
-    tank: { name: 'WATER LEVEL', top: 'full', low: 'empty', c: '#8fd0ff', art: 'The Tank', unit: 'Lovely tank. Now draw how HIGH the water is, minute by minute.', w: { '1': 'the water rises', '0': 'the water level stays put', '-1': 'the water goes down' } },
-    tower: { name: 'HEIGHT', top: 'top', low: 'ground', c: '#ff9fd0', art: 'The Tower', unit: 'Lovely tower. Now draw how HIGH Doug is, second by second.', w: { '1': 'Doug goes up', '0': 'Doug hangs still', '-1': 'Doug comes down' } },
-    hill: { name: 'SPEED', top: 'fast', low: 'stopped', c: GOLD, art: 'The Hill', unit: 'The hill is scenery. Draw how FAST the train goes.', w: { '1': 'the train speeds up', '0': 'the train keeps one speed', '-1': 'the train slows down' } },
-    flat: { name: 'SPEED', top: 'fast', low: 'stopped', c: GOLD, art: 'The Floor', unit: 'The track is flat. The speed is not.', w: { '1': 'the train speeds up', '0': 'the train keeps one speed', '-1': 'the train slows down' } }
+    walk: { up: 'farther from the gate', name: 'DISTANCE FROM THE GATE', top: 'churros', low: 'gate', c: MINT, art: 'The Hill', unit: 'The hill is scenery. Draw how FAR Doug is from the gate.', w: { '1': 'Doug walks away from the gate', '0': 'Doug waits in one spot', '-1': 'Doug comes back to the gate' } },
+    tank: { up: 'more water', name: 'WATER LEVEL', top: 'full', low: 'empty', c: '#8fd0ff', art: 'The Tank', unit: 'Lovely tank. Now draw how HIGH the water is, minute by minute.', w: { '1': 'the water rises', '0': 'the water level stays put', '-1': 'the water goes down' } },
+    tower: { up: 'higher up the tower', name: 'HEIGHT', top: 'top', low: 'ground', c: '#ff9fd0', art: 'The Tower', unit: 'Lovely tower. Now draw how HIGH Doug is, second by second.', w: { '1': 'Doug goes up', '0': 'Doug hangs still', '-1': 'Doug comes down' } },
+    hill: { up: 'faster', name: 'SPEED', top: 'fast', low: 'stopped', c: GOLD, art: 'The Hill', unit: 'The hill is scenery. Draw how FAST the train goes.', w: { '1': 'the train speeds up', '0': 'the train keeps one speed', '-1': 'the train slows down' } },
+    flat: { up: 'faster', name: 'SPEED', top: 'fast', low: 'stopped', c: GOLD, art: 'The Floor', unit: 'The track is flat. The speed is not.', w: { '1': 'the train speeds up', '0': 'the train keeps one speed', '-1': 'the train slows down' } }
   };
   var NT = 8;
   var runsOf = function (y) { var o = [], i, s, q; for (i = 1; i < NT; i++) { s = y[i] > y[i - 1] ? 1 : y[i] < y[i - 1] ? -1 : 0; q = o[o.length - 1]; if (q && q.s === s) { q.to = y[i]; q.n += 1; } else o.push({ s: s, from: y[i - 1], to: y[i], n: 1, at: i - 1 }); } return o; };
@@ -113,11 +114,11 @@
       read: function (o, nm) {
         var r, i;
         if (o.sketch) {
-          r = { sketch: o.sketch, ans: o.ans, trap: o.trap, parts: o.parts, bands: o.bands || [], start: o.start == null ? null : o.start, lead: !!o.lead }; if (!PLACE[o.sketch]) no(nm + ': `sketch` is one of ' + Object.keys(PLACE).join(', '));
+          r = { kind: 'sketch', sketch: o.sketch, ans: o.ans, trap: o.trap, parts: o.parts, bands: o.bands || [], start: o.start == null ? null : o.start, lead: !!o.lead }; if (!PLACE[o.sketch]) no(nm + ': `sketch` is one of ' + Object.keys(PLACE).join(', '));
           [['ans', o.ans], ['trap', o.trap]].forEach(function (a) { if (!Array.isArray(a[1]) || a[1].length !== NT || !a[1].every(function (v) { return v % 1 === 0 && v >= 0 && v <= 4; })) no(nm + ' needs `' + a[0] + '`, 8 levels from 0 to 4'); });
           if (!Array.isArray(o.parts) || o.parts.length < 2) no(nm + ' needs `parts`'); if (judge(r, o.ans)) no(nm + ': `ans` does not tell the story: ' + judge(r, o.ans)); if (!judge(r, o.trap)) no(nm + ': the `trap` tells the story too'); return r;
         }
-        r = { ride: o.ride, start: o.start || 0, ans: o.ans, trap: o.trap, tiles: o.tiles, given: o.given || 0 }; if (!AXIS[o.ride]) no(nm + ' needs `ride` (speed or dist) or `sketch`'); if (!Array.isArray(o.ans) || o.ans.length < 3 || o.ans.length > 5 || !Array.isArray(o.trap) || o.trap.length !== o.ans.length || !Array.isArray(o.tiles)) no(nm + ' needs `ans` (3 to 5 pieces), a `trap` as long, and `tiles`'); r.n = o.ans.length;
+        r = { kind: o.ride, ride: o.ride, start: o.start || 0, ans: o.ans, trap: o.trap, tiles: o.tiles, given: o.given || 0 }; if (!AXIS[o.ride]) no(nm + ' needs `ride` (speed or dist) or `sketch`'); if (!Array.isArray(o.ans) || o.ans.length < 3 || o.ans.length > 5 || !Array.isArray(o.trap) || o.trap.length !== o.ans.length || !Array.isArray(o.tiles)) no(nm + ' needs `ans` (3 to 5 pieces), a `trap` as long, and `tiles`'); r.n = o.ans.length;
         for (i = 0; i < r.n; i++) if (o.tiles.indexOf(o.ans[i]) < 0 || o.tiles.indexOf(o.trap[i]) < 0) no(nm + ': every piece of `ans` and `trap` must be in `tiles`'); for (i = 0; i < r.given; i++) if (o.ans[i] !== o.trap[i]) no(nm + ': the given pieces are the same in `ans` and `trap`');
         r.g = sim(r, r.ans); r.slip = sim(r, r.trap); if (Math.max.apply(null, r.g) > 3) no(nm + ': the graph must stay at 3 or lower'); if (same(r.g, r.slip)) no(nm + ': the trap makes the same graph'); return r;
       },
@@ -128,6 +129,12 @@
       win: function (G) { var r = G.r; return r.sketch ? 'Your line tells the whole story.' : r.ride === 'speed' ? 'The graph shows speed, not hills. Up means faster.' : 'Up means leaving, flat means stopped, down means coming back.'; },
       why: function (G) { var r = G.r; return r.sketch ? PLACE[r.sketch].unit : r.ride === 'speed' ? 'That track looks like the graph. But the graph is speed, not a hill.' : 'Flat is not flat ground, and down is not downhill. Read the label: distance.'; },
       steps: function (G, slip) { var r = G.r, v = slip ? r.trap : r.ans; if (r.sketch) return v.map(function (l, i) { return { tap: 'c' + i + '_' + l }; }); return v.map(function (k, i) { return { drag: 't_' + k, to: 'slot' + i }; }).slice(r.given); },
+      // the lesson: one line where the graph first goes up, stays flat or goes down, said while that piece lands (or that stretch is drawn)
+      lesson: function (G) {
+        var r = G.r, out = [], met = {}, k, w, W;
+        if (r.sketch) { W = PLACE[r.sketch]; out.push('Higher on this board means ' + W.up + '.'); runsOf(r.ans).slice(0, r.parts.length).forEach(function (q, j) { var p = r.parts[j]; out.push({ at: q.at + 1, say: W.w[q.s].charAt(0).toUpperCase() + W.w[q.s].slice(1) + ': draw ' + (q.s > 0 ? 'up' : q.s < 0 ? 'down' : 'flat') + '.' + (p.faster != null ? ' Fast is steep.' : p.slower != null ? ' Slow is gentle.' : '') }); }); return out; }
+        for (k = r.given; k < r.n; k++) { w = r.g[k + 1] - r.g[k]; if (met[w]) continue; met[w] = true; out.push({ at: k - r.given, say: (out.length ? '' : r.ride === 'speed' ? 'The line is speed, not a hill. ' : 'The line is distance from the station. ') + 'Part ' + (k + 1) + (w > 0 ? ' goes up: ' : w < 0 ? ' goes down: ' : ' is flat: ') + TEACH[r.ride][w] }); } return out;
+      },
       check: function (r, d) { return r.sketch ? full(d.y) && !judge(r, d.y) : full(d.p) && same(sim(r, d.p), r.g); },
       trap: function (r, d) { return r.sketch ? same(d.y, r.trap) : full(d.p) && same(sim(r, d.p), r.slip); },
       ready: function (r, d) { return full(d.p || d.y); },
