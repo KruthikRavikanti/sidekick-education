@@ -12,7 +12,7 @@ Sidekick.game(Sidekick.shell({
     { from: [2, 3, 5], add: [1, 4, 5], trap: 17 },
     { from: [3, 1, 4], take: [1, 3, 4], trap: 10, hint: "Only 1 shard is loose. Crack a whole crystal into 4 more." },
     { from: [1, 5, 8], add: [2, 3, 8], trap: 24, hint: "5 shards and 3 shards fill a lamp of 8." },
-    { from: [4, 0, 3], take: [1, 2, 3], trap: 10, ask: "4 − 1{2/3} = ?", hint: "There are no loose shards at all. Crack a whole one!" },
+    { from: [4, 0, 3], take: [1, 2, 3], trap: 10, hint: "There are no loose shards at all. Crack a whole one!" },
     { alt: [{ from: [3, 2, 6], take: [1, 5, 6], trap: 15 }, { from: [2, 4, 5], add: [1, 3, 5], trap: 17 }, { from: [4, 1, 8], take: [2, 5, 8], trap: 20 }] },
   ],
 }));

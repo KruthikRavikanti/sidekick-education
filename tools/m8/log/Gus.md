@@ -40,3 +40,8 @@ Gus | marblemill | Marble Mill | A wooden marble machine on a workshop wall. Dro
 - Done: Marble Mill (marblemill.js), 2 games: Fair Chutes (5.NF.B.4-1) and Two Sorters (5.NF.B.4-2). The runs are SVG motion, so the marbles fall at the same speed on every phone; with less motion on, the end picture shows at once.
 - Weak: the green line under the game gives the sum away while the marbles are still rolling. The kit prints it the moment a round is won.
 - Weak: 5 or more marbles rolling over a small cup lie in a neat row on the bench. They do not bounce off each other.
+
+## Reasons and "Watch one first"
+- Every question in my five worlds now has a reason (the circus is in town, the stew cooks for 3 hours, Frog gets 2/3 of the marbles), and each kind of round has its own `how` lines.
+- Checked last: check.py on all 22 games and lesson.py on all 22, clean. The opening example was looked at in 3 games (Two Sorters, Full Boats Only, The Soup Lift).
+- Not tested: a real phone, a real child, and sound (this machine has none).
