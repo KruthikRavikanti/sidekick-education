@@ -108,7 +108,7 @@
             // joined with the stars where the child put them: a slip makes a very funny animal
             if (done || look) r.sky.l.split(' ').forEach(function (e) { var u = pos[+e[0]], v = pos[+e[1]]; if (u && v) s += thread(M.at(u[0], u[1]), M.at(v[0], v[1]), look && !done ? '#ffb3c7' : null); });
             pos.forEach(function (p, k) { if (p) { q = M.at(p[0], p[1]); s += spark(q[0], q[1], r.miss.indexOf(k) >= 0 ? 3 : 1.9, r.miss.indexOf(k) >= 0 ? '#ffb3e6' : '#fff3b0', done ? 'class="k-pop"' : ''); } });
-            if (d.put.length < n && !done) { s += D.line(a[0], a[1], c[0], c[1], YC, 0.8, 'stroke-dasharray="1.4 1.2"') + D.line(b[0], b[1], c[0], c[1], XC, 0.8, 'stroke-dasharray="1.4 1.2"') + '<g class="k-bob">' + spark(c[0], c[1], 7, '#ffe27a') + '</g>'; if (r.bare || X.teach >= 1) { for (i = 1; i <= d.x; i++) s += D.circ(M.at(i, 0)[0], M.oy, 0.8, '#ffffff'); for (i = 1; i <= d.y; i++) s += D.circ(M.ox, M.at(0, i)[1], 0.8, '#ffffff'); } if (X.teach >= 2 || X.help) s += pair(90, 33, d.x, d.y, 4.6); }
+            if (d.put.length < n && !done) { s += D.line(a[0], a[1], c[0], c[1], YC, 0.8, 'stroke-dasharray="1.4 1.2"') + D.line(b[0], b[1], c[0], c[1], XC, 0.8, 'stroke-dasharray="1.4 1.2"') + '<g class="k-bob">' + spark(c[0], c[1], 7, '#ffe27a') + '</g>'; if (r.bare || X.teach >= 1) { for (i = 1; i <= d.x; i++) s += D.circ(M.at(i, 0)[0], M.oy, 0.8, '#ffffff'); for (i = 1; i <= d.y; i++) s += D.circ(M.ox, M.at(0, i)[1], 0.8, '#ffffff'); } if (X.teach >= 2 || X.help) s += pair(90.4, 32, d.x, d.y, 4); }
             // the stars still in the pocket
             for (i = 0; i < n; i++) s += spark(90, 58 + i * 9, i < d.put.length ? 1.4 : 3, i < d.put.length ? '#8f86e8' : '#ffb3e6'); s += K.txt(90, 52, done ? '' : 'stars', 3.4, '#ffffff');
             if (done) s += D.pic(r.sky.e, 90, 46, 17, 'class="k-pop"'); V.set(s);
@@ -224,7 +224,7 @@
         var r = X.r, d = X.d, st = X.stage, n = r.n, gap = 74 / n, AX = function (i) { return 24 + (i + 0.5) * gap; }, BX = function (i) { return AX(r.order.indexOf(i)); }, YA = 34, YB = 53, big = Math.max.apply(null, r.B), M = map(24, 95, [r.a / r.A[n - 1] * 66, 27 / (n - 1)], [n - 1, n - 1], { size: 3.2, step: [r.a, r.b], names: ['A', 'B'], ny: 4, nx: 5 }), from = null, hand = null, last = -1;
         var tie = function (i, j) { var k = d.to.indexOf(j); if (k >= 0) d.to[k] = -1; d.to[i] = j; d.sel = -1; d.moved = true; last = i; sound('ding'); var p = M.at(r.A[i], r.B[j]); fx.fly(st, '⭐', [(AX(i) + BX(j)) / 2, 44], p, { size: 6, high: 4, ms: 420 }); };
         r.A.forEach(function (v, i) { K.hot(X, 'a' + i, AX(i), YA, 13, 11, 'A number ' + v, function () { d.sel = d.sel === i ? -1 : i; sound('pop'); }); K.hot(X, 'b' + i, BX(i), YB, 13, 11, 'B number ' + r.B[i], function () { if (d.sel < 0) { sound('no'); X.say('Pick an A number first.'); return; } tie(d.sel, i); }); });
-        X.key('undo', '↩ Untie all', 50, 40, false, 'Untie every thread', function () { d.to = d.to.map(function () { return -1; }); d.sel = -1; d.moved = false; sound('tick'); }, 4.6, 110);
+        X.key('undo', '↩ Untie all', 50, 40, false, 'Untie every thread', function () { d.to = d.to.map(function () { return -1; }); d.sel = -1; d.moved = false; sound('tick'); }, 4.6, 107.8, 11);
         var near = function (p, list, y) { var b = -1; list.forEach(function (v, i) { if (Math.abs((y === YA ? AX(i) : BX(i)) - p[0]) < 8 && Math.abs(y - p[1]) < 8) b = i; }); return b; };
         var el = K.touch(st, { x: 18, y: 27, w: 80, h: 33, z: 12, on: function () { return X.started() && !X.won(); }, start: function (p) { from = near(p, r.A, YA); hand = p; }, value: function () { return 0; }, want: function (px, py) { hand = [px, py]; if (from >= 0) X.draw(); return 0; }, set: function () {} });
         if (el) el.addEventListener('pointerup', function () { if (!hand) return; var a = near(hand, r.A, YA), b = near(hand, r.B, YB), f = from; from = null; if (f >= 0 && b >= 0) { X.wave += 1; X.say(X.askFor()); tie(f, b); } else if (a >= 0) { d.sel = d.sel === a ? -1 : a; sound('pop'); } else if (b >= 0 && d.sel >= 0) tie(d.sel, b); hand = null; X.draw(); st.changed(); });
@@ -306,12 +306,20 @@
         var st = X.stage, B = K.view(X, 0, 98, 100, 26, 2, true), V = K.view(X, 0, 26, 100, 74, 3, true), taps = 0, was = '', me = KIND[X.r.kind].scene(X, V), AT = [[50, 60], [30, 48], [70, 52], [50, 58]];
         X.play({ html: '<div style="width:100%;height:100%"></div>', w: 86, h: 52, x: 50, y: 57, label: 'A star that will not hold still', hand: [56, 68], onTap: function (n) { taps = n; sound(n === 3 ? 'toot' : 'pop'); fx.boom(st, 'star', AT[n - 1][0], AT[n - 1][1], { n: 10 + n * 8 }); } }); fx.weather(st, 'stars', { rate: 0.6, z: 2 });
         if (X.r.kind !== 'lens') K.hot(X, 'camp', 35, 119, 62, 9.6, 'Friends on the hill', function () { sound('ding'); fx.fly(st, '🌠', [104, 24], [4, 60], { size: 12, high: 4, ms: 1100 }); X.say('A shooting star! Make a wish.'); });
+        // the sky is a harp once the round is won, Luna talks in her sleep, and the friends on the hill jump
+        var notes = 0, doze = X.memo.doze || 0; st.el.addEventListener('click', function (e) {
+          if (X.demo || X.step() < 2) return; var b = st.el.getBoundingClientRect(), u = b.width / 100, x = (e.clientX - b.left) / u, y = (e.clientY - b.top) / u;
+          if (x < 19 && y > 6 && y < 25) { X.memo.doze = doze += 1; X.host.pop(); sound('ding'); fx.boom(st, 'star', 12, 15, { n: 9, size: 0.7, colors: ['#ffe9a6', '#ffffff', '#b9a4ff'] }); X.say(['Zzz... oh! Is it morning yet?', 'Luna is full tonight. Of light, not cheese.', 'Shh. The stars are counting you.', 'Luna forgot her pajamas. Again.'][(doze - 1) % 4]); X.later(2200, function () { X.say(X.askFor()); }); return; }
+          if (!X.won()) return; if (y > 112) { sound('toot'); fx.boom(st, 'confetti', x, 116, { n: 16, size: 0.7 }); return; } if (y < 27) return;
+          notes += 1; sound('pop'); fx.boom(st, 'star', x, y, { n: 8, size: 0.8, colors: ['#ffe27a', '#ffffff', '#8fe6ff', '#ffb3e6'] }); fx.boom(st, 'ring', x, y, { size: 0.6, colors: ['#ffe9a6'] });
+          if (notes % 6 === 0) { fx.fly(st, '🌠', [104, 24 + notes % 5 * 8], [-6, 60 + notes % 3 * 12], { size: 13, high: 6, ms: 1100 }); if (notes === 6) X.say('You are playing the sky like a harp!'); }
+        });
         // friends climb the hill to watch: one more each round
         var hill = function () { var k = [X.started(), X.won(), X.index, X.memo.kind].join(), s = '', i; if (k === was || !X.started()) return; was = k; for (i = 0; i <= X.index; i++) s += D.pic(CAMP[i], 10 + i * 12.5, 119.500, 8, X.won() ? 'class="k-shake" style="animation-iteration-count:6"' : ''); B.set(X.r.kind === 'lens' ? '' : s + D.pic(X.pick(), 74, 119.500, 6.5)); };
         return {
           draw: function () { hill(); if (X.started()) me.draw(); else { var a = AT[taps] || AT[0]; V.set(P.glow(a[0], a[1], 26, '#ffe27a', 0.6) + spark(a[0], a[1], 13, '#ffe27a', X.step() ? 'class="k-shake" style="animation-iteration-count:infinite;animation-duration:1.200s"' : 'class="k-bob"') + P.face(a[0], a[1] + 0.6, 1.300, taps ? 'wow' : 'happy') + (X.step() > 0 ? D.pic(X.pick(), 84, 88, 11, 'class="k-bob"') : '')); } },
           point: function () { return me.point(); }, miss: function () { me.miss(); },
-          win: function () { me.win(); fx.punch(st, 50, 60, 1.05); fx.fly(st, '🌠', [104, 20], [-6, 70], { size: 14, high: 6, ms: 1300 }); if (X.index === X.total - 1) fx.finale(X, ['#ffe27a', '#ffb3e6', '#8fe6ff', '#ffffff']); }
+          win: function () { ['left', 'right', 'down', 'up', 'stick', 'undo', 'one', 'five', 'land', 'mLess', 'mMore', 'pLess', 'pMore'].forEach(function (id) { if (st.sprites[id]) st.sprites[id].hide(); }); me.win(); fx.punch(st, 50, 60, 1.05); fx.fly(st, '🌠', [104, 20], [-6, 70], { size: 14, high: 6, ms: 1300 }); if (X.index === X.total - 1) fx.finale(X, ['#ffe27a', '#ffb3e6', '#8fe6ff', '#ffffff']); }
         };
       }
     });

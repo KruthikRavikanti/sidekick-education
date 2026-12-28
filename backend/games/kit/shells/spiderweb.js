@@ -229,7 +229,7 @@
           V.set(s + ringAt());
         };
         // the garden answers a finger, any time: Dot is ticklish, mushrooms squeak, the flower lets go of petals, and a finished web is a trampoline
-        st.el.addEventListener('pointerdown', function (e) {
+        st.el.addEventListener('click', function (e) {
           if (X.demo || X.step() < 2) return; var b = st.el.getBoundingClientRect(), u = b.width / 100, x = (e.clientX - b.left) / u, y = (e.clientY - b.top) / u, H = b.height / u, n;
           if (x < 19 && y > 6 && y < 25) { n = X.memo.tickle = (X.memo.tickle || 0) + 1; X.host.pop(); sound('toot'); fx.boom(st, 'star', 11, 15, { n: 10, size: 0.8, colors: ['#ffffff', '#ffb3d6', '#c9f3ff'] }); X.say(['Hee hee! All 8 feet are ticklish.', 'Dot counts her socks. Still 8!', 'Dot waves. And waves. And waves.', 'Boop! Dot forgot what she was knitting.'][(n - 1) % 4]); X.later(2200, function () { X.say(X.askFor()); }); return; }
           if (y > H - 13 && (x < 14 || (x > 78 && x < 88))) { sound('toot'); fx.boom(st, 'bubble', x, H - 11, { n: 9 }); fx.boom(st, 'dust', x, H - 8, { n: 8, colors: ['#ffd6d6', '#ffffff'] }); return; } if (y > H - 13 && x >= 88) { sound('pop'); fx.boom(st, 'petal', x, H - 10, { n: 14 }); return; }

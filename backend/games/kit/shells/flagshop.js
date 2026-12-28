@@ -131,7 +131,7 @@
         // every flag that flies is a toy: a finger on it makes the wind blow. The ones on the line tell their number again
         var flap = function (id, k) { var g = V.sprite.el.querySelector('#' + id); if (g && g.animate && !fx.calm) { g.style.transformBox = 'fill-box'; g.style.transformOrigin = '0 50%'; g.animate([0, -9, 8, -6, 4, -2, 0].map(function (a, i) { return { transform: 'skewY(' + a * k + 'deg) scaleX(' + (i % 2 ? 1.05 : 0.97) + ')' }; }), { duration: 900, easing: 'ease-out' }); } };
         var wid = function (x, y, w) { return 'fw' + Math.round(x * 7 + y * 13 + w); }, spot = function (i) { var n = X.total, x = 5 + i * 90 / n + (90 / n - 14) / 2; return [x, 27.6 + Math.sin((x + 7) / 100 * Math.PI) * 2.3]; };
-        st.el.addEventListener('pointerdown', function (e) {
+        st.el.addEventListener('click', function (e) {
           var b = st.el.getBoundingClientRect(), u = b.width / 100, x = (e.clientX - b.left) / u, y = (e.clientY - b.top) / u, i, q; if (X.demo) return;
           for (i = 0; i < X.total; i++) { q = spot(i); if (flags[i] && x > q[0] - 1.5 && x < q[0] + 15.5 && y > q[1] - 2 && y < q[1] + 9) { flap(wid(q[0], q[1], 14), 1.6); sound('air'); fx.boom(st, 'star', q[0] + 7, q[1] + 4, { n: 8, size: 0.6 }); fx.note(st, q[0] + 7, q[1] + 11, flags[i].say, '#ffffff'); return; } }
           if (X.won() && x > 20 && x < 88 && y > 40 && y < 82) { gusts += 1; flap(wid(21, 43, 66), 1.2); sound('air'); fx.boom(st, 'petal', x, y, { n: 12, size: 1.1, colors: ['#ffffff', '#ffd23f', '#ff5d8f'] }); if (gusts === 3) X.say('Whoa, windy! Hold on to your goat.'); if (gusts === 8) { X.host.pop(); X.say('Nibbles is a kite now. Thank you.'); fx.fly(st, '🐐', [11, 15.5], [92, 40], { size: 11, high: 26, spin: 720, ms: 1300 }); } }

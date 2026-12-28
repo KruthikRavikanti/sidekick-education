@@ -93,7 +93,9 @@
       check: function (r, d) { return d.z === r.z && KIND.round.end(r, d) === r.ans; }, trap: function (r, d) { return d.z === r.tz && KIND.round.end(r, d) === r.trap; }, ready: function (r, d) { return d.side !== 0; },
       scene: function (X, V) {
         var r = X.r, d = X.d, st = X.stage, L = 22, R = 78, base = 88, H = 27, half = function () { return [1000, 100, 10][d.z]; }, fresh = false;
-        var zoom = function (k) { return function () { var z = d.z + k; if (z < 0 || z > 2) { sound('no'); X.say(k > 0 ? 'That is as close as it gets!' : 'That is the whole valley!'); return; } d.z = z; d.side = 0; d.moved = true; fresh = true; sound('ding'); }; }, push = function (k) { return function () { var f = (r.v % half()) / half(); if (!f) { sound('no'); X.say('It already sits on a flag here. Zoom out!'); return; } d.side = d.side === k ? 0 : k; d.moved = true; fresh = false; sound(d.side ? 'pop' : 'tick'); if (d.side) fx.boom(st, 'dust', k > 0 ? R : L, base - 2, { n: 14, colors: ['#ffffff', '#e4f1ff'] }); }; };
+        // a push is a real slide: down the snow, a bit up the other side, and back into the valley. cur: where the sled is now, null when it is parked
+        var cur = null, run = 0, glide = function (from, to, wide, n) { run += 1; var mine = run, t = wide > 0.4 ? Math.round(n * 0.4) : 0, dir = to > from ? 1 : -1; if (fx.calm) { cur = null; return; } cur = from; (function go() { if (mine !== run || !st.el.isConnected) return; t += 1; var a = t / n, u = (a - 0.4) / 0.6; cur = a < 0.4 ? from + (to - from) * Math.pow(a / 0.4, 1.7) : to + dir * wide * Math.sin(u * Math.PI * 3) * Math.pow(1 - u, 1.4); if (t < n) { X.draw(); X.sk.after(28, go); } else { cur = null; X.draw(); } })(); };
+        var zoom = function (k) { return function () { var z = d.z + k; if (z < 0 || z > 2) { sound('no'); X.say(k > 0 ? 'That is as close as it gets!' : 'That is the whole valley!'); return; } d.z = z; d.side = 0; run += 1; cur = null; d.moved = true; fresh = true; sound('ding'); }; }, push = function (k) { return function () { var f = (r.v % half()) / half(); if (!f) { sound('no'); X.say('It already sits on a flag here. Zoom out!'); return; } var was = d.side < 0 ? 0 : d.side > 0 ? 1 : f; d.side = d.side === k ? 0 : k; run += 1; cur = null; d.moved = true; fresh = false; sound(d.side ? 'pop' : 'tick'); if (d.side && !X.demo) glide(was, d.side > 0 ? 1 : 0, 0.2, 26); if (d.side) fx.boom(st, 'dust', k > 0 ? R : L, base - 2, { n: 14, colors: ['#ffffff', '#e4f1ff'] }); }; };
         X.key('zoomOut', '🔍 −', 13.500, 23, false, 'Zoom out: flags further apart', zoom(-1), 5, 108); X.key('zoomIn', '🔍 +', 37.800, 23, true, 'Zoom in: flags closer together', zoom(1), 5, 108); X.key('pushL', '◀ Push', 62.200, 23, false, 'Push the sled down to the left flag', push(-1), 4.200, 108); X.key('pushR', 'Push ▶', 86.500, 23, false, 'Push the sled down to the right flag', push(1), 4.200, 108);
         K.touch(st, { x: 2, y: 45, w: 96, h: 54, on: function () { return X.started() && !X.won(); }, left: 'pushL', right: 'pushR', up: 'zoomIn', down: 'zoomOut', tap: function (px, py) { return py < 58 ? null : Math.abs(px - L) < 13 ? 'pushL' : Math.abs(px - R) < 13 ? 'pushR' : null; } });
         K.touch(st, { x: 5, y: 28, w: 90, h: 15, on: function () { return X.started() && !X.won(); }, scrub: { x: ['zoomOut', 'zoomIn'] }, per: 11 });
@@ -108,13 +110,14 @@
             for (i = 1; i < 10; i++) { x = L + w * i / 10; s += D.line(x, yh(i / 10) + 2, x, yh(i / 10) + (i === 5 ? 6 : 4), '#6f93cf', 0.6); }
             if (help) s += D.text(50, base - H - 4, 'halfway', 3.400, '#4a5fa8', 'middle', '#ffffff');
             var L1 = d.side < 0, R1 = d.side > 0; s += flag(L, base, 16, show(lo, pl), '#ff8a1f', L1) + flag(R, base, 16, show(lo + u, pl), '#ff8a1f', R1);
-            var q = d.side < 0 ? 0 : d.side > 0 ? 1 : f, sx = L + w * q, sy = yh(q === 1 ? 0 : q), slope = (yh(clip(q + 0.02, 0, 0.999)) - yh(clip(q - 0.02, 0.001, 1))) / (0.04 * w), ang = q === 0 || q === 1 ? 0 : Math.atan(slope) / Math.PI * 180;
+            var q = cur != null ? cur : d.side < 0 ? 0 : d.side > 0 ? 1 : f, sx = L + w * q, sy = yh(q === 1 ? 0 : q), slope = (yh(q + 0.02) - yh(q - 0.02)) / (0.04 * w), ang = q === 0 || q === 1 ? 0 : Math.atan(slope) / Math.PI * 180;
             s += sled(sx + (q === 0 ? 1 : q === 1 ? -1 : 0), sy, 1.200, RED, ang, f < 0.5 || d.side < 0 ? -1 : 1) + board(clip(sx, 14, 86), sy - 16, 20, 7.400, r.n, RED, '', 4.800);
             if (X.teach >= 2 && !d.side && !done) { var best = f < 0.5 ? L : R; s += D.path('M' + sx + ' ' + (sy - 9) + 'Q' + (sx + best) / 2 + ' ' + (sy - 18) + ' ' + best + ' ' + (base - 19), 'none', 'stroke="#ff8a1f" stroke-width=".8" stroke-dasharray="1.600 1.400"'); }
             V.set(s); fresh = false;
           },
           point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null; if (d.z !== r.z) return d.z < r.z ? [42, 117] : [17, 117]; if (d.side && KIND.round.end(r, d) === r.ans) return null; return r.ans > r.v ? [90, 117] : [66, 117]; },
           miss: function () { X.say(d.z !== r.z ? 'Those flags are ' + ['a whole number', '0.1', '0.01'][d.z] + ' apart. Zoom to fit!' : r.half ? 'Right on top! Halfway goes up.' : 'Uphill? The other flag is closer.'); fx.shake(st, 0.8); X.later(4800, function () { X.say(X.askFor()); }); },
+          poke: function () { glide(d.side > 0 ? 1 : 0, d.side > 0 ? 0.9999 : 0.0001, 0.46, 80); },
           win: function () { X.say('Wheee! Parked at ' + show(r.ans, r.places) + '.'); var x = r.ans > r.v ? R : L; fx.boom(st, 'smoke', x, base - 2, { n: 18 }); fx.boom(st, 'star', x, base - 10, { n: 16 }); }
         };
       }
@@ -152,6 +155,7 @@
           },
           point: function () { if (!X.started() || !(X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null; var six = N !== 10; if (d.h !== N / 2) return d.h < N / 2 ? [six ? 28 : 41, 115] : [six ? 12 : 17, 115]; var v = r.at - d.n; if (!v) return null; return six ? [Math.abs(v) >= k ? (v > 0 ? 94 : 45) : v > 0 ? 78 : 61, 115] : [v > 0 ? 90 : 66, 115]; },
           miss: function () { var half = d.h === N / 2; X.say(half ? 'Watch it roll...' : 'The top of the hill is not in the middle!'); let_(function () { ghost = true; X.say(!half ? 'Halfway means the same steps on both sides.' : (d.n > d.h) !== r.up || r.tie ? 'It rolled to the other flag! Move the sled.' : 'Right flag, but the sled sits on another number.'); X.later(4600, function () { roll = -1; ghost = false; X.say(X.askFor()); }); }); },
+          poke: function () { if (!X.busy) let_(); },
           win: function () { X.say(r.tie ? 'On the very top! Halfway goes up.' : 'Down it goes, to ' + (r.up ? r.hi : r.lo) + '!'); let_(function () { fx.boom(st, 'star', xOf(r.up ? N : 0), base - 8, { n: 18 }); }); }
         };
       }
@@ -172,12 +176,19 @@
         var st = X.stage, B = K.view(X, 0, 98, 100, 26, 2, true), V = K.view(X, 0, 26, 100, 92, 3, true), taps = 0, was = '', me = KIND[X.r.kind].scene(X, V);
         X.play({ html: '<div style="width:100%;height:100%"></div>', w: 70, h: 44, x: 50, y: 68, label: 'The dusty sled', hand: [60, 74], onTap: function (n) { taps = n; sound(n === 3 ? 'toot' : 'pop'); fx.boom(st, 'star', 38 + n * 7, 66, { n: 8 + n * 6 }); if (n === 3) fx.boom(st, 'smoke', 24, 82, { n: 18 }); } }); fx.weather(st, 'snow', { rate: 0.45, z: 2 });
         K.hot(X, 'fans', 30, 119, 56, 9.6, 'The fans', function () { sound('toot'); fx.boom(st, 'confetti', 26, 116, { n: 26, size: 0.7 }); X.say(['Go, Tuck, go!', 'Belly slide! Belly slide!', 'Waddle waddle, whoosh!'][X.wave % 3]); });
+        // snowballs, a proud penguin, and one more ride for everybody who asks
+        var rides = 0, pats = X.memo.pats || 0; st.el.addEventListener('click', function (e) {
+          if (X.demo || X.step() < 2 || !e.clientX) return; var b = st.el.getBoundingClientRect(), u = b.width / 100, x = (e.clientX - b.left) / u, y = (e.clientY - b.top) / u;
+          if (x < 19 && y > 6 && y < 25) { X.memo.pats = pats += 1; X.host.pop(); sound('toot'); fx.boom(st, 'star', 12, 15, { n: 9, size: 0.7 }); X.say(['Honk! Tuck salutes you.', 'Tuck waxed his belly for this.', 'Tuck wants a fish. Two fish.', 'Speed is a feeling, says Tuck.'][(pats - 1) % 4]); X.later(2200, function () { X.say(X.askFor()); }); return; }
+          if (!X.won() || y < 28 || y > 112) return; sound('air'); fx.boom(st, 'smoke', x, y, { n: 10, size: 0.7, colors: ['#ffffff', '#e4f1ff'] }); fx.boom(st, 'dust', x, y, { n: 12, colors: ['#ffffff', '#cfe6ff'] });
+          if (me.poke) { me.poke(); rides += 1; if (rides < 5) X.say(['Again! Again!', 'Wheee! Once more!', 'Tuck is dizzy. Tuck loves it.', 'That was the last one. Maybe.'][rides - 1]); }
+        });
         // little fans line up along the bottom of the track: one more every round
         var fans = function () { var k = [X.started(), X.won(), X.index].join(), s = '', i; if (k === was || !X.started()) return; was = k; for (i = 0; i <= X.index; i++) s += '<g ' + (X.won() ? 'class="k-bob" style="animation-duration:.5s;animation-delay:-' + i * 0.13 + 's"' : '') + '>' + D.oval(8 + i * 9, 121, 3, 4.4, '#34406f') + D.oval(8 + i * 9, 122, 1.9, 3.2, '#ffffff') + D.circ(8 + i * 9, 117.200, 2.5, '#34406f') + D.oval(8 + i * 9, 117.8, 1.8, 1.5, '#ffffff') + D.circ(7.3 + i * 9, 117.2, 0.4, INK) + D.circ(8.7 + i * 9, 117.2, 0.4, INK) + D.poly([[7.4 + i * 9, 118], [8.6 + i * 9, 118], [8 + i * 9, 119]], '#ff9f1c') + D.rect(5.4 + i * 9, 119.2, 5.2, 1.2, FANS[i], 0.6) + '</g>'; B.set(s + D.pic(X.pick(), 92, 120, 7)); };
         return {
           draw: function () { fans(); if (X.started()) me.draw(); else V.set(D.path('M6 86Q50 78 94 86V96H6z', '#ffffff', 'opacity=".9"') + sled(48, 82, 3.6, RED, -2, 1) + (taps < 3 ? D.oval(36, 75, 9 - taps * 2.6, 3 - taps * 0.8, '#ffffff', 'opacity=".9"') + D.oval(56, 76, 8 - taps * 2.4, 2.6 - taps * 0.8, '#ffffff', 'opacity=".9"') : '') + (X.step() > 0 ? D.pic(X.pick(), 84, 50, 12, 'class="k-bob"') : '')); },
           point: function () { return me.point(); }, miss: function () { me.miss(); },
-          win: function () { me.win(); fx.punch(st, 50, 66, 1.05); if (X.index === X.total - 1) fx.finale(X, [RED, '#ffd23f', '#8fe9ff', '#ffffff']); }
+          win: function () { ['t', 'h', 'k', 'undo', 'zoomOut', 'zoomIn', 'pushL', 'pushR', 'fL', 'fR', 'sL', 'sl', 'sr', 'sR'].forEach(function (id) { if (st.sprites[id]) st.sprites[id].hide(); }); me.win(); fx.punch(st, 50, 66, 1.05); if (X.index === X.total - 1) fx.finale(X, [RED, '#ffd23f', '#8fe9ff', '#ffffff']); }
         };
       }
     });

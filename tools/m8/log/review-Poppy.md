@@ -17,3 +17,12 @@
 - **firefly** (great, and approved by Deesha, so I only touched the edges): the "Let one go" key sat on the little signs in Digit Lights; it moved down. Keys step aside after a win. New: Owl answers a tap with bad jokes, and after a
   win every touch lets four fireflies out of your finger to dance over the meadow. Nothing about how the games are played was changed.
   Still weak: in Teen Numbers the question is only "Catch 12 fireflies!", a reason would be nice, but Deesha liked it as it is.
+- **constellation** (great): six toys that really feel different, and orange for across, blue for up everywhere is the best idea in it. Fixed: the little pair sign in Sky Map ran off the edge; keys step aside after a win so the
+  picture in the sky has the stage. New: after a win the sky is a harp (each touch is the next note of a scale, the sixth sends a shooting star), Luna talks in her sleep, the friends on the hill throw confetti.
+  Still weak: Star Partners rounds 1 and 3 have the partners straight below each other; the mixed rounds are the ones that teach.
+- **ridewars** (great): the elimination bars (one color poofs away) are the clearest picture of systems of equations I know. Every answer checked by hand, all right. Fixed: the key said "one more bu"; the green check sat on top of
+  "- y" in receipts that subtract; "yours: down 1 a mile" ran under the check mark, it now says "yours: −$1 a mile", which also looks like the rule. Keys step aside after a win. New: the cars in the traffic jam honk and hop when touched.
+  Still weak: Draw the Roads has two sets of keys behind "Pin ▶" and "◀ Tilt". Dragging on the map does everything without them, but a child on the keys may get lost.
+- **luge** (great): Tuck the penguin, the hill with halfway on top, and "let go and see where it rolls" is rounding you can feel. New: a push is a real slide now (down, a bit up the other side, back into the valley); before, the sled
+  just jumped to the flag. After a win every touch gives Tuck one more ride ("Again! Again!"), and Tuck himself has something to say. Keys step aside after a win. All numbers checked by hand, all right.
+  Still weak: Photo Finish asks for three cameras AND the sign, that is a lot for one round; the sign is what matters.

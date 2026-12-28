@@ -49,7 +49,7 @@
   var swarm = function (n, box, skip) { var s = '', i; for (i = 0; i < n; i++) { var x = box[0] + 4 + (i * 0.618 + 0.13) % 1 * (box[2] - 8), y = box[1] + 4 + (i * 0.7548 + 0.31) % 1 * (box[3] - 8); s += bug(x, y, 1.5, false, 'class="k-bob" style="animation-delay:-' + (i * 0.37).toFixed(2) + 's"'); } return s; };
   // the owl has jokes, and once a night is won every touch lets a few fireflies out to dance
   var alive = function (X) {
-    var st = X.stage, n = 0, hoo = X.memo.hoo || 0; st.el.addEventListener('pointerdown', function (e) {
+    var st = X.stage, n = 0, hoo = X.memo.hoo || 0; st.el.addEventListener('click', function (e) {
       if (X.demo || X.step() < 2) return; var b = st.el.getBoundingClientRect(), u = b.width / 100, x = (e.clientX - b.left) / u, y = (e.clientY - b.top) / u, i, j;
       if (x < 19 && y > 6 && y < 25) { X.memo.hoo = hoo += 1; X.host.pop(); sound('toot'); fx.boom(st, 'star', 12, 15, { n: 9, size: 0.7 }); X.say(['Whoo? Me? Whoo? You!', 'Owl can turn his head all the way. Whee!', 'Owl is not sleepy. Owl is n... zzz.', 'Hoot! That is owl for hello.'][(hoo - 1) % 4]); soon(X, 2200); return; }
       if (!X.won() || y < 27 || y > 104) return; n += 1; sound(n % 4 ? 'pop' : 'ding'); fx.boom(st, 'spark', x, y, { n: 12, colors: ['#fff59d', '#ffe082', '#ffffff'] });

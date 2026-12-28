@@ -324,7 +324,7 @@
 
     // the roof is alive: the pigeon, the pool and the two speakers answer a finger, any time
     var ruf = function () { X.wave += 1; X.later(2300, function () { X.say(X.askFor()); }); };
-    st.el.addEventListener('pointerdown', function (e) {
+    st.el.addEventListener('click', function (e) {
       if (X.demo || X.step() < 2) return; var b = st.el.getBoundingClientRect(), u = b.width / 100, x = (e.clientX - b.left) / u, y = (e.clientY - b.top) / u, bx = 90.5 + (X.index % 2) * 4, n;
       if (Math.abs(x - bx) < 5 && Math.abs(y - 78.5) < 5.5) {
         n = X.memo.coo = (X.memo.coo || 0) + 1; sound(n % 5 ? 'toot' : 'yes'); fx.boom(st, 'petal', bx, 77, { n: n % 5 ? 7 : 26, size: 0.9, colors: ['#8b9ab8', '#c3cde0', '#ffffff'] });
