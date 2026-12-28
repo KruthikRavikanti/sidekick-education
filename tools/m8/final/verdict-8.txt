@@ -8,7 +8,7 @@ clockwork-ballet-count-the-twirls | FAB | The cog you pick decides how often the
 comic-cutter-what-comes-first | MID | Tap three small cards in order. FAB if your mixed-up story acted itself out
 crystal-cave-crack-a-whole-one | FAB | Shards melt into a whole, a whole cracks into shards: regrouping in your hands
 digit-duel-beat-the-rival | FAB | was MID, card fighters now bump place by place and the loser gets a pie
-dragon-daycare-growth-chart | MID | Six taps on an empty chart. FAB if each hatchling lay down along it
+dragon-daycare-growth-chart | FAB | was MID, hatchlings roll out along the ruler, you carry each to its pile
 dwarf-mine-full-crates | FAB | Ten gems become a crate you drag one track over: carrying you can see
 ferris-wheel-easy-order | GOOD | Riders regroup into full tens; then the bell is a second, plainer job
 fireworks-barge-right-on-the-beat | GOOD | A true reason for 10 minus 3.45, and a big burst; hands press number keys

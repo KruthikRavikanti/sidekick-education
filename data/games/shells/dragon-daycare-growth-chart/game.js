@@ -1,13 +1,13 @@
 // Dragon Daycare: Growth Chart. Skill 2.MD.D.9-2.
-// Showing measurements on a line plot: hatchlings wear tags with their lengths and the child taps a number on the chart to put an X above it, one X for each hatchling.
+// Showing measurements on a line plot: hatchlings roll out along a ruler and the child carries each one to its length on the chart, where it curls up under a blanket with an X.
 // The known slip: putting an X at each hatchling's place in line (1st, 2nd, 3rd) and not above its length
 Sidekick.game(Sidekick.shell({
   shell: "dragon",
   title: "Dragon Daycare: Growth Chart",
-  emoji: "🦖",
-  premise: "Every hatchling wears its length on a tag. Put each one on the growth chart!",
+  emoji: "🐲",
+  premise: "Baby dragons hatch and lie down along the ruler. Carry each one to its length on the growth chart!",
   outro: "A line plot shows how many are each length.",
-  hint: "Read a tag. Find that number on the chart. Put one X above it.",
+  hint: "See where the tail ends. Find that number on the chart. Carry the baby there.",
   tag: "plots_the_order_not_the_length",
   rounds: [
     { plot: [3, 4, 4, 5, 4], trap: [1, 2, 3, 4, 5] },

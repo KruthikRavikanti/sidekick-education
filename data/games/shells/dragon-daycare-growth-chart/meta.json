@@ -1,9 +1,9 @@
 {
   "subskillId": "2.MD.D.9-2",
   "title": "Dragon Daycare: Growth Chart",
-  "emoji": "🦖",
-  "premise": "Every hatchling wears its length on a tag. Put each one on the growth chart!",
-  "idea": "Showing measurements on a line plot: hatchlings wear tags with their lengths and the child taps a number on the chart to put an X above it, one X for each hatchling. Columns that are off light up on a miss. Putting an X at each hatchling's place in line (1st, 2nd, 3rd) and not above its length is the known slip.",
-  "author": "claude-stand-in",
+  "emoji": "🐲",
+  "premise": "Baby dragons hatch and lie down along the ruler. Carry each one to its length on the growth chart!",
+  "idea": "Showing measurements on a line plot: eggs open one by one and every hatchling rolls out along the ruler like a party horn. The child reads where its tail ends and carries it to that number on the chart, where it curls up on the pile under a blanket with an X, one X for each hatchling. At bedtime everybody on another number wakes up and says how long he is. Putting an X at each hatchling's place in line (1st, 2nd, 3rd) and not above its length is the known slip.",
+  "author": "Claude (shell)",
   "shell": "dragon"
 }

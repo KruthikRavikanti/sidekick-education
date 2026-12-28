@@ -7557,10 +7557,11 @@
  },
  "dragon": {
   "name": "Dragon Daycare",
-  "oneLine": "Measure baby dragons nose to tail on a ruler for a saddle, or chart the lengths of the hatchlings.",
+  "oneLine": "Baby dragons lie down along a ruler; pull out a bed as long as each one, or carry them to their length on a chart.",
   "actions": [
    "measure",
-   "add-one",
+   "slide",
+   "drag",
    "build"
   ],
   "models": [
@@ -7577,7 +7578,8 @@
   ],
   "places": [
    "castle-magic",
-   "animals"
+   "animals",
+   "night"
   ],
   "moods": [
    "cozy",
@@ -7585,17 +7587,19 @@
   ],
   "tone": "playful",
   "heroes": [
-   "a baby dragon",
-   "dragon hatchlings",
-   "a dragon keeper"
+   "baby dragons",
+   "Granny Ember the dragon keeper",
+   "a goose"
   ],
   "things": [
    "ruler",
-   "saddle",
+   "bed",
+   "quilt",
    "dragon egg",
-   "name tag",
    "growth chart",
-   "X mark"
+   "sleeping mat",
+   "X mark",
+   "nest"
   ],
   "shows": "The length is from nose to tail, even when the nose does not lie at 0 on the ruler.",
   "bestFor": "measuring to a whole or half inch, and making a line plot",
@@ -7607,7 +7611,7 @@
   },
   "kinds": {
    "long": {
-    "does": "Set the saddle to the length of a dragon that lies on a ruler, in whole or half inches.",
+    "does": "Pull a bed out, in whole or half inches, until it is as long as the dragon on the ruler; then it hops in.",
     "keys": [
      "long",
      "start",
@@ -7615,7 +7619,7 @@
     ],
     "actions": [
      "measure",
-     "add-one"
+     "slide"
     ],
     "models": [
      "ruler"
@@ -7629,17 +7633,19 @@
     ]
    },
    "plot": {
-    "does": "Read 5 to 8 length tags and tap an X above the right number for every hatchling.",
+    "does": "5 to 8 hatchlings roll out along a ruler, one by one; read each length and carry the baby to its number on the line plot.",
     "keys": [
      "plot",
      "trap"
     ],
     "actions": [
-     "add-one",
+     "drag",
+     "measure",
      "build"
     ],
     "models": [
-     "dot-plot"
+     "dot-plot",
+     "ruler"
     ],
     "topics": [
      "data-graphs",
