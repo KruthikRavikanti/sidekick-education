@@ -61,7 +61,7 @@
     SKY = [0, 1, 2, 3].indexOf(spec.sky) < 0 ? 0 : spec.sky;
     return K.build('flagshop', spec, {
       picks: ['⭐', '⚡', '👑', '🍩', '🦄', '🦖'], pickKey: 'marks', pickLabel: 'Put this on every flag', lines: ['Pick a picture for your flags!', 'Splat! Tap the cloth 3 times!'], intro: 'Pick a picture for your flags. Then splat some paint!',
-      host: '🐐', hostLabel: 'Nibbles the goat', emoji: '🚩', done: 'Every flag is flying!', last: 'Last flag. Nibbles is watching you.', askSize: 4.5, cheerAt: [50, 34],
+      host: '🐐', hostLabel: 'Nibbles the goat', emoji: '🚩', done: 'Every flag is flying!', last: 'Last flag. Nibbles is watching you.', askSize: 4.1, cheerAt: [50, 34],
       read: function (o, name) {
         var int = function (v, a, b) { return typeof v === 'number' && v % 1 === 0 && v >= a && v <= b; }, ok = function (f) { return Array.isArray(f) && int(f[0], 1, 9) && int(f[1], 2, 9) && f[0] < f[1]; };
         var kinds = { twice: 'cross', patch: 'add', banner: 'last', model: 'whole' }; if (!kinds[o.kind]) fail('flagshop', name + ' needs `kind`: twice, patch, banner or model'); if (!ok(o.a) || !ok(o.b)) fail('flagshop', name + ' needs `a` and `b`, fractions less than 1 such as [2, 3]');
@@ -127,7 +127,15 @@
         var bump = function (key, max) { return function () { var v = d[key] >= max ? 0 : d[key] + 1; if (!v) { sound('chop'); fx.boom(st, 'smoke', 60, 60, { n: 8 }); } set(key, v); }; };
         // pat Nibbles and see
         var pats = X.memo.pats || 0; K.hot(X, 'nibbles', 11, 15.5, 11, 12, 'Nibbles the goat. Pat him', function () { X.memo.pats = pats += 1; X.host.pop(); sound(pats % 5 ? 'toot' : 'chop'); X.say(['Baa! That tickles.', 'Baa! Is that hay?', 'Nibbles likes you. And your socks.', 'Nibbles is thinking about lunch.', 'Chomp! He ate the words. Burp.'][(pats - 1) % 5]); fx.boom(st, pats % 5 ? 'star' : 'confetti', 14, 18, { n: 16 }); X.later(2200, function () { X.say(X.askFor()); }); });
-        var tiles = {}, sync = null;
+        var tiles = {}, sync = null, gusts = 0;
+        // every flag that flies is a toy: a finger on it makes the wind blow. The ones on the line tell their number again
+        var flap = function (id, k) { var g = V.sprite.el.querySelector('#' + id); if (g && g.animate && !fx.calm) { g.style.transformBox = 'fill-box'; g.style.transformOrigin = '0 50%'; g.animate([0, -9, 8, -6, 4, -2, 0].map(function (a, i) { return { transform: 'skewY(' + a * k + 'deg) scaleX(' + (i % 2 ? 1.05 : 0.97) + ')' }; }), { duration: 900, easing: 'ease-out' }); } };
+        var wid = function (x, y, w) { return 'fw' + Math.round(x * 7 + y * 13 + w); }, spot = function (i) { var n = X.total, x = 5 + i * 90 / n + (90 / n - 14) / 2; return [x, 27.6 + Math.sin((x + 7) / 100 * Math.PI) * 2.3]; };
+        st.el.addEventListener('pointerdown', function (e) {
+          var b = st.el.getBoundingClientRect(), u = b.width / 100, x = (e.clientX - b.left) / u, y = (e.clientY - b.top) / u, i, q; if (X.demo) return;
+          for (i = 0; i < X.total; i++) { q = spot(i); if (flags[i] && x > q[0] - 1.5 && x < q[0] + 15.5 && y > q[1] - 2 && y < q[1] + 9) { flap(wid(q[0], q[1], 14), 1.6); sound('air'); fx.boom(st, 'star', q[0] + 7, q[1] + 4, { n: 8, size: 0.6 }); fx.note(st, q[0] + 7, q[1] + 11, flags[i].say, '#ffffff'); return; } }
+          if (X.won() && x > 20 && x < 88 && y > 40 && y < 82) { gusts += 1; flap(wid(21, 43, 66), 1.2); sound('air'); fx.boom(st, 'petal', x, y, { n: 12, size: 1.1, colors: ['#ffffff', '#ffd23f', '#ff5d8f'] }); if (gusts === 3) X.say('Whoa, windy! Hold on to your goat.'); if (gusts === 8) { X.host.pop(); X.say('Nibbles is a kite now. Thank you.'); fx.fly(st, '🐐', [11, 15.5], [92, 40], { size: 11, high: 26, spin: 720, ms: 1300 }); } }
+        });
         if (kind === 'twice') {
           X.g(st.sprite({ id: 'across', html: can(YEL, 'side'), w: 15, h: 15, x: 11, y: 52.5, z: 10, label: 'Yellow paint. Tap to paint one more strip across', tap: X.act(bump('a', r.B)) })); X.g(st.sprite({ id: 'down', html: can(BLU, 'down'), w: 15, h: 15, x: 11, y: 71, z: 10, label: 'Blue paint. Tap to paint one more strip down', tap: X.act(bump('b', r.E)) }));
           var ax = null, p0 = [0, 0], a0 = 0, b0 = 0;
@@ -161,7 +169,7 @@
           var place = function () { if (!X.started()) return; cells.forEach(function (q) { var on3 = q[0] < d.cols && q[1] < d.rows; if (on3) { q[2].set({ html: '<div class="lk-hot"></div>', w: Math.max(9.6, F.w / d.cols - 0.4), h: Math.max(9.6, F.h / d.rows - 0.4) }); q[2].moveTo(F.x + (q[0] + 0.5) * F.w / d.cols, F.y + (q[1] + 0.5) * F.h / d.rows, { jump: true }); q[2].show(); } else q[2].hide(); }); };
           var cutCol = function (v) { if (r.given || v === d.cols) { if (r.given) sound('no'); return; } d.cols = v; d.paint = []; wipe(); sound('chop'); }, cutRow = function (v) { if (v === d.rows) return; d.rows = v; wipe(); sound('chop'); };
           var kc = X.key('cutCol', cutFace(false), 13, 21, false, 'Cut one more column', function () { cutCol(d.cols >= 8 ? 1 : d.cols + 1); }, 5, 109, 12); X.key('cutRow', cutFace(true), 37.5, 21, false, 'Cut one more row', function () { cutRow(d.rows >= 5 ? 1 : d.rows + 1); }, 5, 109, 12);
-          if (r.given) kc.el.style.opacity = 0.35;
+          kc.set({ html: '<div style="width:100%;height:100%;opacity:' + (r.given ? 0.35 : 1) + '">' + K.tile(cutFace(false), false, 5) + '</div>', w: 21, h: 12 });
           var kp = X.key('coat', '', 62.5, 21, false, 'Use the paint', function () { if (r.given) { sound('no'); return; } d.brush = 'paint'; sound('tick'); }, 5, 109, 12), kg = X.key('glitter', '', 87, 21, false, 'Use the glitter', function () { d.brush = 'glitter'; sound('tick'); }, 5, 109, 12);
           var mode = null, lastC = -1, at = function (x, y) { return x < F.x || x > F.x + F.w || y < F.y || y > F.y + F.h ? lastC : Math.floor((x - F.x) / F.w * d.cols) * 10 + Math.floor((y - F.y) / F.h * d.rows); };
           K.touch(st, { x: F.x - 1, y: F.y - 1, w: F.w + 2, h: F.h + 2, z: 11, on: live, start: function () { mode = null; lastC = -1; }, value: function () { return lastC; }, want: at, set: function (v) { lastC = v; var c = Math.floor(v / 10), w = v % 10; if (mode === null) mode = d.brush === 'paint' ? d.paint.indexOf(c) < 0 : !glow(v); brush(c, w, mode); X.say(X.askFor()); X.draw(); st.changed(); } });
@@ -238,7 +246,7 @@
           s += box(60.5, 92.5) + box(77.5, 92.5) + box(60.5, 106.5) + box(77.5, 106.5) + K.txt(69, 94.4, '×', 5, INK) + K.txt(69, 108.4, '×', 5, INK); s += K.txt(91, 94.8, ok ? d.up[0] * d.up[1] : '?', 6, ok ? '#0d8a41' : '#b8a9cf') + D.line(86.6, 99.5, 95.4, 99.5, INK, 0.8) + K.txt(91, 108.8, ok2 ? d.down[0] * d.down[1] : '?', 6, ok2 ? INK : '#b8a9cf'); return s;
         };
         var draw = function () {
-          var s = rope(), i, f; if (kind === 'model') { kp.set({ html: K.tile('🖌️', d.brush === 'paint' && !r.given, 7), w: 21, h: 12 }); kg.set({ html: K.tile('✨', d.brush === 'glitter', 7), w: 21, h: 12 }); kp.el.style.opacity = r.given ? 0.35 : 1; place(); }
+          var s = rope(), i, f; if (kind === 'model') { kp.set({ html: '<div style="width:100%;height:100%;opacity:' + (r.given ? 0.35 : 1) + '">' + K.tile('🖌️', d.brush === 'paint' && !r.given, 7) + '</div>', w: 21, h: 12 }); kg.set({ html: K.tile('✨', d.brush === 'glitter', 7), w: 21, h: 12 }); place(); }
           if (!X.started()) { s += D.line(14, 39, 14, 116, '#e9d9b8', 1.8) + D.circ(14, 38, 2, '#ffe14d') + D.rect(15, 42, 72, 38, 'rgba(25,0,45,.3)', 1) + D.rect(14, 40.6, 72, 38, CLOTH, 0.8); splats.forEach(function (p) { s += '<g>' + D.circ(p[0], p[1], 9.5, p[2]) + [0, 1, 2, 3, 4, 5, 6].map(function (k) { var a = k * 0.9 + p[0]; return D.circ(p[0] + Math.cos(a) * (10 + k % 3), p[1] + Math.sin(a) * (8 + k % 2 * 3), 1 + (k * 7) % 3, p[2]); }).join('') + '</g>'; }); if (X.step() === 1) s += D.pic(X.pick(), 50, 60, 17); }
           else if (X.won()) { f = pattern(); s += D.line(20, 40, 20, 84, '#e9d9b8', 1.8) + D.circ(20, 39, 2.2, '#ffe14d') + wave(21, 43, 66, 35, f.c, f.r, function (c, q) { return f.p[c * 10 + q] || CLOTH; }, X.pick()) + (kind === 'twice' ? tag() : kind === 'model' ? '' : stripArt(kind === 'patch' ? '#ff5d8f' : '#ff3f9b')); if (kind === 'model') s += D.rect(24, 85, 52, 16, 'rgba(255,255,255,.95)', 3) + D.frac(38, 92, r.ans, r.m, 5.4, INK) + K.txt(57, 94.8, 'sparkles', 5, '#d61f7c'); }
           else { s += paint[kind](); if (kind === 'twice') s += tag(); }
@@ -259,8 +267,8 @@
             X.later(4400, function () { ate = false; X.say(X.askFor()); });
           },
           win: function () {
-            var f = pattern(), c = kind === 'twice' ? [YEL, BLU, GRN] : ['#ff3f9b', '#ffe14d', '#ffffff']; f.mark = X.pick(); X.sk.after(1500, function () { flags[X.index] = f; X.draw(); fx.boom(st, 'spark', 5 + X.index * 90 / X.total + 45 / X.total, 31, { n: 14 }); });
-            Object.keys(tiles).forEach(function (k) { tiles[k].lock(); }); ['across', 'down', 'less', 'more', 'cutCol', 'cutRow', 'coat', 'glitter'].forEach(function (id) { if (st.sprites[id]) { st.sprites[id].el.style.opacity = ''; st.sprites[id].hide(); } }); fx.boom(st, 'confetti', 54, 62, { n: 70, colors: c.concat(['#ffffff', '#ff5d8f']) }); fx.punch(st, 54, 60, 1.08); X.say(X.index === X.total - 1 ? 'Nibbles salutes you. With his mouth full.' : ['Up it goes! Nibbles did not even lick it.', 'Look at it fly! Next flag, please.', 'So pretty that Nibbles cried a bit.', 'Perfect! Nibbles only sniffed it.'][X.index % 4]);
+            var f = pattern(), lw = gcd(r.ans, r.m), wl = Math.floor(r.ans / r.m), rs = r.ans % r.m, c = kind === 'twice' ? [YEL, BLU, GRN] : ['#ff3f9b', '#ffe14d', '#ffffff']; f.mark = X.pick(); f.say = rs ? (wl ? wl + ' ' : '') + rs / lw + '/' + r.m / lw : String(wl); X.sk.after(1500, function () { flags[X.index] = f; X.draw(); fx.boom(st, 'spark', 5 + X.index * 90 / X.total + 45 / X.total, 31, { n: 14 }); });
+            Object.keys(tiles).forEach(function (k) { tiles[k].lock(); }); ['across', 'down', 'less', 'more', 'cutCol', 'cutRow', 'coat', 'glitter'].forEach(function (id) { if (st.sprites[id]) st.sprites[id].hide(); }); fx.boom(st, 'confetti', 54, 62, { n: 70, colors: c.concat(['#ffffff', '#ff5d8f']) }); fx.punch(st, 54, 60, 1.08); X.say(X.index === X.total - 1 ? 'Nibbles salutes you. With his mouth full.' : ['Up it goes! Nibbles did not even lick it.', 'Look at it fly! Next flag, please.', 'So pretty that Nibbles cried a bit.', 'Perfect! Nibbles only sniffed it.'][X.index % 4]);
             if (X.index === X.total - 1) fx.finale(X, ['#ffd23f', '#ff5d8f', '#1e96ff', '#17b85c', '#ffffff']);
           }
         };
