@@ -59,6 +59,17 @@
       ask: function () { return 'Which gate opens first?'; }, action: 'Open the vault!',
       win: function (G) { return 'Yes! The code was ' + G.r.value + '.'; },
       why: function (G) { return G.r.expr.indexOf('(') >= 0 ? 'Do what is inside the brackets first.' : 'Times and divide go before plus and minus.'; },
+      // the words of the opening example (how: what to do) and of "Let's do one together" (lesson: why it works)
+      how: function (G) { return ['Each red gate is a sign. Tap one and it is worked out.', { at: 1, say: 'The hall got shorter! Tap the next gate.' }, { at: G.r.n, say: 'One number is left. That is the code.' }]; },
+      lesson: function (G) {   // one line for each gate, in the right order, with its own sum
+        var r = G.r, cur = start(r.expr);
+        return r.order.map(function (id, q) {
+          var g = legal(cur), i = cur.map(function (k) { return k.id; }).indexOf(id), a = i - 1, b = i + 1, s, was, l; while (cur[a].t !== 'n') a -= 1; while (cur[b].t !== 'n') b += 1;
+          a = cur[a].v; b = cur[b].v; s = g.s; was = DO[s](a, b); cur = open(cur, id); var sum = a + ' ' + s + ' ' + b, other = cur.filter(function (k) { return k.t === 'o'; })[0], add = []; for (l = 0; l < a && s === '×'; l++) add.push(b);
+          return { at: q, say: g.depth ? 'Brackets say: me first! ' + sum + ' = ' + was + '.' : q === r.n - 1 ? 'One gate left: ' + sum + ' = ' + was + '.' : RANK[s] === 1 ? 'Plus and minus are a team. Go left to right: ' + sum + ' = ' + was + '.'
+            : s === '×' && a < 6 ? sum + ' is short for ' + add.join(' + ') + '. Add those up first: ' + was + '.' : sum + ' is one number in hiding: ' + was + '. Find it before the ' + (other.s === '+' ? 'plus' : 'minus') + '.' };
+        });
+      },
       steps: function (G, slip) { return (slip ? G.r.trap : G.r.order).map(function (id) { return { tap: 'g' + id }; }); },
       check: function (r, d) { return d.val === r.value && d.order.length === r.n; }, trap: function (r, d) { return d.order === r.trap.join(''); },
       ready: function (r, d) { return d.order.length === r.n; },

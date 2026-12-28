@@ -44,6 +44,13 @@
       ask: function (G) { return G.r.facts ? 'Build the headline. Pin its facts!' : 'Build a headline for the whole story!'; }, action: 'Print it!',
       win: function (G) { return 'Yes! "' + G.r.head + '" covers the whole story.'; },
       why: function (G) { return G.r.facts ? 'A fact backs up the headline only if it tells more about that same big idea.' : 'Who or what is EVERY sentence about? And what do they all tell about it?'; },
+      // the words of the opening example (how: what to do) and of "Let's do one together" (lesson: why it works)
+      how: function (G) { return ['Blue chips: WHO or WHAT is the story about?', { at: 1, say: 'Yellow chips: what does it tell about that?' }].concat(G.r.facts ? [{ at: 2, say: 'Then pin the facts that tell more. Leave the rest.' }] : [{ at: 2, say: 'Now the page has a headline. Print it!' }]); },
+      lesson: function (G) {
+        var r = G.r, q = function (t) { return '“' + t.replace(/\.$/, '') + '”'; }, all = 'all ' + r.story.length, top = r.topic[r.mt - 1], ab = r.about[r.ma - 1], odd = r.facts && r.facts[r.trapPins.concat([1, 2, 3, 4]).filter(function (v) { return r.fits.indexOf(v) < 0; })[0] - 1];
+        return [r.tt !== r.mt ? q(r.topic[r.tt - 1]) + ' fits one sentence. ' + q(top) + ' fits ' + all + '.' : 'Check each sentence. Yes, ' + all + ' are about ' + q(top) + '.',
+          { at: 1, say: r.ta !== r.ma ? q(r.about[r.ta - 1]) + ' is one bit. ' + q(ab) + ' covers it all.' : 'And ' + all + ' tell the same thing: ' + q(ab) + '.' }].concat(r.facts ? [{ at: 2, say: 'Pin a fact only if it tells more about ' + q(ab) + '.' }, { at: 2 + r.fits.length, say: q(odd) + '? Not about that. No pin!' }] : [{ at: 2, say: 'A headline has to cover every sentence, not just one.' }]);
+      },
       steps: function (G, slip) { var r = G.r, out = [{ tap: 't' + (slip ? r.tt : r.mt) }, { tap: 'a' + (slip ? r.ta : r.ma) }]; (slip ? r.trapPins : r.fits).forEach(function (v) { out.push({ tap: 'f' + v }); }); return out; },
       check: function (r, d) { return d.head === r.main && d.pins === r.fits.join(','); },
       trap: function (r, d) { return d.head === r.trapHead && d.pins === r.trapPins.join(','); },
