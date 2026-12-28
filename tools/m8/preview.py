@@ -24,33 +24,38 @@ css, kit = frame.kit_assets(); srcs = {n: read(SH / f'{n}.js') for n in ('core',
 (OUT / 'kit.css').write_text(css, encoding='utf-8')
 (OUT / 'kit.js').write_text('\n'.join([kit.replace('__SK_MESSAGE_TOKEN__', 'preview'), frame._sleek_fonts(), *srcs.values()]), encoding='utf-8')
 safe = lambda t: t.replace('</script', '<\\/script')
-worlds = {}
+worlds = {}; import zlib; packs = {}; pack = lambda w: f'p{zlib.crc32(w.encode()) % 16:02d}'   # 16 files hold all the worlds, so an update is a short list
 for slug, g in games.items(): worlds.setdefault(g['shell'], []).append(slug)
 todo = []
 for sh, slugs in worlds.items():
     src = read(SH / f'{sh}.js'); both = {**srcs, sh: src}; code = '\n'.join(games[s]['code'] for s in slugs)
     body = frame._shell_art(both, [sh], code) + '\nwindow.__WORLD=function(){\n' + src + '\n};\nwindow.__GAMES={' + ',\n'.join(json.dumps(s) + ':function(){\n' + games[s]['code'] + '\n}' for s in slugs) + '};\n'
-    (OUT / 'w' / f'{sh}.js').write_text(safe(body), encoding='utf-8')
+    packs.setdefault(pack(sh), {})[sh] = safe(body)
     for s in slugs:
         stamp = TH / f'{s}.txt'; key = str(hash((src, games[s]['code'])) & 0xffffffff) if False else str(len(src)) + ':' + str(sum(map(ord, src)) + sum(map(ord, games[s]['code'])))
         if not (TH / f'{s}.jpg').is_file() or not stamp.is_file() or stamp.read_text() != key:
             page, nonce = frame.build_document(games[s]['code'], '', seed=7); (HERE / 'out' / f'{s}.html').write_text(page, encoding='utf-8'); (HERE / 'out' / f'{s}.csp').write_text(frame.content_security_policy(nonce).replace("; frame-ancestors 'self'", '')); todo.append(s); stamp.write_text(key)
 if todo: half = (len(todo) + 1) // 2; ps = [subprocess.Popen(['node', 'thumb.mjs', 'out', 'out/thumbs', *part], cwd=HERE) for part in (todo[:half], todo[half:]) if part]; [p.wait() for p in ps]
-for sh, slugs in worlds.items():
-    S = Image.new('RGB', (240 * len(slugs), 238), '#cbd5e1')
-    for i, s in enumerate(slugs):
-        if (TH / f'{s}.jpg').is_file(): S.paste(Image.open(TH / f'{s}.jpg').convert('RGB').resize((240, 238), Image.LANCZOS), (240 * i, 0))
-    S.save(OUT / 't' / f'{sh}.webp', quality=78, method=5)
+for f in [*(OUT / 'w').glob('*'), *(OUT / 't').glob('*')]: f.unlink()
+spot = {}
+for k, ws in packs.items():
+    (OUT / 'w' / f'{k}.js').write_text('window.__PACK={' + ',\n'.join(f'{json.dumps(w)}:function(){{\n{b}\n}}' for w, b in ws.items()) + '};\n', encoding='utf-8')
+    cols = max(len(worlds[w]) for w in ws); S = Image.new('RGB', (240 * cols, 238 * len(ws)), '#cbd5e1')
+    for j, w in enumerate(ws):
+        for i, s in enumerate(worlds[w]):
+            if (TH / f'{s}.jpg').is_file(): S.paste(Image.open(TH / f'{s}.jpg').convert('RGB').resize((240, 238), Image.LANCZOS), (240 * i, 238 * j))
+            spot[s] = (k, i, j, cols, len(ws))
+    S.save(OUT / 't' / f'{k}.webp', quality=78, method=5)
 (OUT / 'play.html').write_text('''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sidekick game</title><link rel="stylesheet" href="kit.css"><style>html,body{margin:0;background:transparent}body{padding:4px}</style></head><body><div id="sk-root"></div><script>
 (function(){var p=decodeURIComponent(location.hash.slice(1)).split('/'),world=p[0],slug=p[1];window.__SK_INIT={"seed":Math.floor(Math.random()*900000)+1,"kit":"kit-1"};
 function load(src,then){var s=document.createElement('script');s.src=src;s.onload=then;s.onerror=function(){document.getElementById('sk-root').textContent='This game did not load. Try again.'};document.body.appendChild(s)}
-if(/^[a-z0-9_]+$/.test(world))load('w/'+world+'.js',function(){load('kit.js',function(){window.__WORLD();window.__GAMES[slug]()})})})();
+if(/^p\\d\\d$/.test(p[2]))load('w/'+p[2]+'.js',function(){window.__PACK[world]();load('kit.js',function(){window.__WORLD();window.__GAMES[slug]()})})})();
 </script></body></html>''', encoding='utf-8')
 grade = lambda s: str(SK[s]['grade']); order = ['K', '1', '2', '3', '4', '5', '6', '7', '8']; E = html.escape
-data = {s: [g['title'], ('Kindergarten' if grade(g['subskillId']) == 'K' else 'Grade ' + grade(g['subskillId'])), SK[g['subskillId']]['subskill'], g['shell'], grade(g['subskillId'])] for s, g in games.items()}
+data = {s: [g['title'], ('Kindergarten' if grade(g['subskillId']) == 'K' else 'Grade ' + grade(g['subskillId'])), SK[g['subskillId']]['subskill'], g['shell'], grade(g['subskillId']), pack(g['shell'])] for s, g in games.items()}
 def tile(s):
-    g = games[s]; fam, _, name = g['title'].partition(': '); sl = worlds[g['shell']]; i, n = sl.index(s), len(sl); d = data[s]
-    return f'<button class="tile" type="button" data-g="{s}" aria-pressed="false"><i class="pic" style="background-image:url(t/{g["shell"]}.webp);background-size:{n * 100}% 100%;background-position:{(100 * i / (n - 1)) if n > 1 else 0:.3f}% 0"></i><b>{E(fam)}</b><span>{E(name)}</span><small>{E(d[2])}</small></button>'
+    g = games[s]; fam, _, name = g['title'].partition(': '); k, i, j, c, n = spot[s]; d = data[s]
+    return f'<button class="tile" type="button" data-g="{s}" aria-pressed="false"><i class="pic" style="background-image:url(t/{k}.webp);background-size:{c * 100}% {n * 100}%;background-position:{(100 * i / (c - 1)) if c > 1 else 0:.3f}% {(100 * j / (n - 1)) if n > 1 else 0:.3f}%"></i><b>{E(fam)}</b><span>{E(name)}</span><small>{E(d[2])}</small></button>'
 panels = tabs = ''
 have = [g for g in order if any(d[4] == g for d in data.values())]
 for g in have:
