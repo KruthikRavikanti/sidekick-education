@@ -19,3 +19,6 @@
   off the picture and into each other; they fit now, all at one scale, and the left share goes to the left guest. The how-to lines say the whole job ("Slice the melon, then tap a share to feed Momo!").
   Still weak: the first three presses in The Melon Press are more or fewer, so luck can win them; the scale is what teaches there.
 - **trussrig**, one more thing: after two misses with bars that cannot meet, the lesson now shows other bars that cannot meet (it used to show some that close).
+- **shrinkray** (great, the zap is a small movie every time): a crumb was five pixels wide, so a looking glass now shows what one crumb is while the plate stays true to scale. The fudge stories ran over three lines
+  and out of their card; they are short now. "10 times smaller" no longer sits on its own lens, the door signs fit their words, and every how-to line ends with "then zap!".
+  Still weak: Tiny Doors and the hen can be solved by counting zeros.
