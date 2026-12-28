@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.G.A.5-2",
+  "title": "Laser Harp: Parallel Rails",
+  "emoji": "🎹",
+  "premise": "One string crosses two parallel rails of light. Know one angle and you know all eight.",
+  "idea": "Two parallel rails of light and one string make eight corners. The child drags a piece of angle glass to the partner corner, where the other size visibly does not fit, and later sets the partner angle under fog. After a win the known angle slides along the string and spins into place, which shows why the two are equal.",
+  "author": "Claude (shell)",
+  "shell": "laserharp"
+}
