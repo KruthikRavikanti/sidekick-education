@@ -56,6 +56,7 @@
     say: function () { return 'Roll the question. Swipe it or tap it, then put it on air.'; },
     ask: function (r) { return r.goal === 'many' ? 'Make a question whose answers will be all over the place.' : 'Make a question that has just one answer.'; },
     action: 'On air',
+    lesson: function (r) { var q = r.what[r.sol[0]] + ' ' + r.who[r.sol[1]], z = r.who[r.start[1]]; return r.goal === 'many' ? ['"' + r.what[r.start[0]] + ' ' + z + '" has just one answer.', 'To get different answers, ask about many people or things.', 'So we ask: ' + q] : ['Ask about many things and you get many answers.', 'For one answer, ask about one single thing.', 'So we ask: ' + q]; },
     win: function (r) { return r.goal === 'many' ? 'Many different answers. That is a statistical question.' : 'One answer from everybody. That is not a statistical question.'; },
     why: function (r) { return r.goal === 'many' ? 'That question is about one thing, so everybody gives the same answer.' : 'That question is about many things, so the answers will differ.'; },
     steps: function (r, slip) { var w = slip ? r.trap : r.sol, o = [], n = (w[0] - r.start[0] + r.what.length) % r.what.length, m = (w[1] - r.start[1] + r.who.length) % r.who.length; if (n) o.push({ tap: 'what', times: n }); if (m) o.push({ tap: 'who', times: m }); if (!n && !m) o.push({ tap: 'who', times: r.who.length }); return o; },
@@ -91,6 +92,7 @@
     say: function () { return 'Drag two tapes into the deck. Leave the others on the shelf.'; },
     ask: function () { return 'Which two questions need a poll? Load those tapes.'; },
     action: 'Play both',
+    lesson: function (r) { var one = r.t.filter(function (t) { return t[1]; })[0]; return ['"' + one[0] + '" Everybody says ' + one[1] + '. No poll needed.', 'A poll is for a question where the answers differ.', 'These two ask about many people or things. Load them.']; },
     win: function () { return 'Both get many different answers. The other two have just one answer each.'; },
     why: function () { return 'A question with one answer does not need a poll. You can just look it up.'; },
     steps: function (r, slip) { return (slip ? r.trap : r.sol).map(function (t, i) { return { drag: 't' + t, to: 'dk' + i }; }); },
@@ -124,6 +126,7 @@
     say: function () { return 'Tap a column to drop a caller on the answer you expect. Then open the lines.'; },
     ask: function () { return 'What will the ten callers say?'; },
     action: 'Open the lines',
+    lesson: function (r) { var u = r.cols.filter(function (c, i) { return r.real[i]; }); return r.one >= 0 ? ['This question has one answer: ' + r.cols[r.one] + '.', 'It is the same for everybody, so all ten say ' + r.cols[r.one] + '.'] : ['Ten people live ten different lives.', 'Some say ' + u[0] + ', some say ' + u[Math.floor(u.length / 2)] + ', someone says ' + u[u.length - 1] + '.', 'So spread the callers out over many answers.']; },
     win: function (r) { return r.one >= 0 ? 'Everybody says ' + r.cols[r.one] + '. No poll needed.' : 'A statistical question gets many different answers. You saw that coming.'; },
     why: function (r) { return r.one >= 0 ? 'This has just one answer, so all ten callers say it.' : 'Every caller has a different life. The answers will not all be the same.'; },
     steps: function (r, slip) { var w = slip ? r.trap : r.real, o = []; w.forEach(function (n, i) { if (n) o.push({ tap: 'col' + i, times: n }); }); return o; },
@@ -158,6 +161,7 @@
     say: function () { return 'Set out one chair for every answer. Drag across the floor or use the keys.'; },
     ask: function () { return 'How many chairs do we need?'; },
     action: 'Let them in',
+    lesson: function (r) { var h = {}, k; r.v.forEach(function (v) { h[v] = (h[v] || 0) + 1; }); k = Object.keys(h).map(Number).sort(function (a, b) { return a - b; }); var c = k.map(function (q) { return h[q]; }); return r.as === 'list' ? ['Every number came from one person.', 'Do not add the numbers. Count them: there are ' + r.n + '.', r.n + ' answers need ' + r.n + ' chairs.'] : r.as === 'words' ? [r.n + ' were measured, one time each.', 'That makes ' + r.n + ' observations. Set ' + r.n + ' chairs.'] : [r.as === 'dots' ? 'Each dot is one person. The numbers below are their answers.' : 'The bottom row says how many people gave each answer.', c.join(' + ') + ' = ' + r.n + ' people.', 'So we need ' + r.n + ' chairs.']; },
     win: function (r) { return r.n + ' answers, so ' + r.n + ' observations.'; },
     why: function () { return 'Do not add the answers up. Count how many answers there are.'; },
     steps: function (r, slip) { var v = slip ? r.trap : r.n, o = []; if (v >= 10) o.push({ tap: 'ten', times: Math.floor(v / 10) }); if (v % 10) o.push({ tap: 'one', times: v % 10 }); return o; },
@@ -197,6 +201,7 @@
     say: function () { return 'Drag a card into each blank. A number alone says nothing.'; },
     ask: function (r) { return 'The notes say only ' + r.nums + '. Finish the report.'; },
     action: 'Read it out',
+    lesson: function (r) { return ['A number alone could be miles, spoons or years.', 'Say what it is: ' + r.c.what[0][0] + '. Say the unit: ' + r.c.unit[0][0] + '.', 'And say how it was measured: with a ' + r.c.how[0][0] + '.']; },
     win: function (r) { return 'What was measured, the unit, and how. Now the numbers mean something.'; },
     why: function (r) { return r.nums.split(',')[0] + ' of what? A report needs the unit too.'; },
     steps: function (r, slip) { var o = [{ drag: 'what0', to: 'zwhat' }]; if (!slip) o.push({ drag: 'unit0', to: 'zunit' }); o.push({ drag: 'how0', to: 'zhow' }); return o; },
@@ -235,7 +240,7 @@
     return K.build('podpoll', spec, {
       picks: ['🎙️', '🦔', '🧀', '🌋', '🛸', '🦖'], pickKey: 'covers', pickLabel: 'Pick this cover', lines: ['Pick the cover of your podcast.', 'Mic check. Tap it 3 times.'], intro: 'Pick the cover of your podcast.', host: '🎙️', hostLabel: 'Your co-host', emoji: '🎙️', done: 'That was a great episode.', last: 'Last question tonight. No help this time.', askSize: 4, cheerAt: [50, 40],
       read: function (o, name, spec) { var k = KIND[o.kind || spec.kind]; if (!k) fail('podpoll', name + ' needs kind: ' + Object.keys(KIND).join(', ')); return k.read(o, name); },
-      data: of('data'), say: of('say'), ask: of('ask'), action: of('action'), win: of('win'), why: of('why'), steps: function (G, slip) { return KIND[G.r.kind].steps(G.r, slip); }, check: function (r, d) { return KIND[r.kind].check(r, d); }, trap: function (r, d) { return KIND[r.kind].trap(r, d); }, ready: function (r, d) { var f = KIND[r.kind].ready; return f ? f(r, d) : d.moved; },
+      data: of('data'), say: of('say'), ask: of('ask'), action: of('action'), win: of('win'), why: of('why'), lesson: of('lesson'), steps: function (G, slip) { return KIND[G.r.kind].steps(G.r, slip); }, check: function (r, d) { return KIND[r.kind].check(r, d); }, trap: function (r, d) { return KIND[r.kind].trap(r, d); }, ready: function (r, d) { var f = KIND[r.kind].ready; return f ? f(r, d) : d.moved; },
       scene: function (X) {
         var st = X.stage, V = K.view(X, 0, 26, 100, 72, 3, true), TN = K.view(X, 22, -1, 50, 9.4, 3, true), taps = 0, wob = 0, M = { tune: function () { sound('toot'); } };
         X.play({ html: '<div style="width:100%;height:100%"></div>', w: 70, h: 60, x: 50, y: 60, label: 'The microphone', hand: [60, 66], onTap: function (n) { taps = n; fx.note(st, 72, 44, ['one', 'two', 'cheese!'][n - 1], AMBER); fx.boom(st, 'ring', 50, 54, { colors: [RUST] }); wob = 1; (function sh() { wob *= 0.82; X.draw(); if (wob > 0.06 && !fx.calm) X.sk.after(40, sh); })(); } });

@@ -27,3 +27,17 @@ finishes nets. In Half-Size Cubes the three edge grips are hard to tell apart fo
 - Secret: the red telephone on the desk is always Gary.
 Weak: in Worth Asking the build rounds can be won by rolling to the only group question. 150 What? chooses from two cards per blank, so it is
 the closest of my games to a quiz. Some tape texts are small on a phone. "Answers vary" uses invented poll results.
+
+## Track Meet (trackmeet.js): 5 games
+- Dot Plot Photo (6.SP.B.4-1): slide each runner to a mark on an evenly spaced line; a number nobody has keeps its empty mark.
+- Equal Hurdles (6.SP.B.4-2): drag hurdles until the bins are equal, then runners drop in. Other rounds: raise the bars, with values right on an edge.
+- Box of Runners (6.SP.B.4-3): plant flags on runners in order; a box plot to scale draws itself. Also 6 and 9 runners, where flags go between two runners.
+- Camera Crew (6.SP.A.2-1): spotlight on the center, frame over the spread, match the shape.
+- Spot the Loner (6.SP.A.2-2): pace car, tumbleweed and helicopter for cluster, empty stretch and outlier. The usual word for an empty stretch is on the banned list, so the game never says it.
+Weak: Camera Crew takes a center within a small range of the median, which a teacher may want to know. The shape words are ours (tail right, not skewed right).
+In Equal Hurdles six small keys in the last round are tight on a phone; dragging is easier. Quartiles leave the median out of both halves (the common US way).
+
+## All four worlds: lessons ("Let's do one together") for every kind of round, and the solids in Box Studio can be spun with a finger.
+
+## Bonus world, being built now by Theo (please pick something else)
+Theo | marblemayhem | Marble Mayhem | A marble run on a garage wall that does algebra. Hang gates (× 9, + 5) over the rails and let go: every gate changes the number on the marble, and it can only drop into the hole of its own number. Build one track that brings every marble home (6.EE.C.9-2), or roll a marble back through undo gates to find x and then once more forward as proof (7.EE.B.4-1).

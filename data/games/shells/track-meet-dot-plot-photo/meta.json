@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.SP.B.4-1",
+  "title": "Track Meet: Dot Plot Photo",
+  "emoji": "📸",
+  "premise": "The number line is painted on the track. Send every runner to the right mark, then take the photo.",
+  "idea": "Each runner wears a number and the child slides the runner to a mark on an evenly spaced line. A number nobody has keeps its empty mark. A child who closes the marks up puts runner 6 on the mark for 5, and the labels show it.",
+  "author": "Claude (shell)",
+  "shell": "trackmeet"
+}

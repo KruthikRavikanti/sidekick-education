@@ -94,6 +94,7 @@
     say: function () { return 'Drag one plate to the dial and one to the screen. One plate stays out.'; },
     ask: function () { return 'What do you set, and what follows?'; },
     action: 'Go live',
+    lesson: function (r) { return ['One of them you choose. The other happens because of it.', 'You choose ' + r.ind + '. Then ' + r.dep + ' follows.', r.ind.charAt(0).toUpperCase() + r.ind.slice(1) + ' goes on the dial. The number that never changes stays out.']; },
     win: function (r) { return r.dep.charAt(0).toUpperCase() + r.dep.slice(1) + ' depends on ' + r.ind + '.'; },
     why: function (r) { return 'Ask which one makes the other change. Here that is ' + r.ind + '. Put it on the dial.'; },
     steps: function (r, slip) { return [{ drag: 'ind', to: slip ? 'fol' : 'set' }, { drag: 'dep', to: slip ? 'set' : 'fol' }]; },
@@ -139,6 +140,7 @@
     say: function (r) { return r.tilt ? 'Drag the laser up until it hits every drone.' : 'Drag each drone up. The number under it is its height.'; },
     ask: function (r) { return r.tilt ? 'Find the rule for these drones: ' + r.y + ' = ? × ' + r.x : r.give === 'table' ? 'Fly the drones to the numbers in the table.' : 'Fly the drones so they follow ' + r.y + ' = ' + r.m + r.x + (r.b ? ' + ' + r.b : '') + '.'; },
     action: function (r) { return r.tilt ? 'Fire the laser' : 'Start the show'; },
+    lesson: function (r) { var i = 1, x = r.xs[i], v = r.ans[i], b = r.b ? ' + ' + r.b : ''; return r.tilt ? ['Look at two drones next to each other. It goes up ' + r.m + '.', 'One step to the right, ' + r.m + ' more. Every time.', 'So the rule is ' + r.m + ' × ' + r.x + '. Tilt the laser to ' + r.m + '.'] : r.give === 'table' ? ['Every drone hangs right above its number in the table.', 'Under ' + x + ' the table says ' + v + '. So that drone flies at ' + v + '.'] : ['Every drone obeys the rule ' + r.y + ' = ' + (r.m === 1 ? '' : r.m) + r.x + b + '.', 'Where ' + r.x + ' is ' + x + ': ' + r.m + ' × ' + x + b + ' = ' + v + '. Fly it to ' + v + '.', 'All the drones that obey one rule make one straight line.']; },
     win: function (r) { return r.y + ' = ' + r.m + r.x + (r.b ? ' + ' + r.b : '') + ': the rule, the table and the line all say the same thing.'; },
     why: function (r) { return r.tilt ? 'One step to the right goes up ' + r.m + '. That is the number in the rule.' : r.give === 'table' ? 'Each drone hangs right above its number. Fly it exactly that high.' : 'Put each ' + r.x + ' into the rule. ' + r.m + ' × ' + r.xs[r.xs.length - 1] + (r.b ? ' + ' + r.b : '') + ' = ' + r.ans[r.ans.length - 1] + '.'; },
     steps: function (r, slip) { if (r.tilt) return [{ tap: 'more', times: slip ? r.trap : r.m }]; var want = slip ? r.trap : r.ans, out = [], i, from = r.xs[0] === 0 && !r.b ? 1 : 0; for (i = from; i < want.length; i++) { if (i > from) out.push({ tap: 'next' }); var n = Math.round(want[i] / r.step); while (n > 0) { out.push({ tap: 'more', times: Math.min(20, n) }); n -= 20; } } return out; },
@@ -195,6 +197,7 @@
     say: function () { return 'Drag the cards. The fastest growing channel goes on top.'; },
     ask: function (r) { return r.cs.length === 2 ? 'Which channel grows faster? Put it on top.' : 'Rank them by growth: the most new fans per hour on top.'; },
     action: 'Run the race',
+    lesson: function (r) { var o = r.ans.map(function (i) { return r.cs[i]; }); return ['Do not look at how big. Look at how much it grows.', o.map(function (c) { return c.n + ' +' + c.m; }).join(', ') + ' every hour.', 'The biggest step wins, so ' + o[0].n + ' goes on top.']; },
     win: function (r) { var a = r.cs[r.ans[0]], b = r.cs[r.ans[1]]; return a.n + ' gains ' + a.m + ' an hour. ' + b.n + ' gains ' + b.m + '.'; },
     why: function () { return 'A big number now is not fast growth. Look at how much it changes in one hour.'; },
     steps: function (r, slip) { var want = slip ? r.trap : r.ans, cur = r.from.slice(), out = [], n = want.length, y0 = n === 2 ? 48 : 43, H = n === 2 ? 27 : 19.2, i, mv = function (c, to) { out.push({ drag: 'c' + c, toXY: [50, y0 + to * H] }); cur.splice(cur.indexOf(c), 1); cur.splice(to, 0, c); }; if (cur.join() === want.join()) mv(cur[0], n - 1); for (i = 0; i < n; i++) if (cur[i] !== want[i]) mv(want[i], i); return out; },
@@ -229,6 +232,7 @@
     say: function () { return 'Drag each channel to where it was at hour 0. Then rewind the tape.'; },
     ask: function () { return 'Hour 0: how many fans did each one start with?'; },
     action: 'Rewind',
+    lesson: function (r) { return ['The start is hour 0. That is where x is 0.'].concat(r.cs.map(function (c) { var a = (c.at || [0])[0]; return c.n + ': ' + (c.as === 'rule' ? 'put in x = 0 and only ' + c.b + ' is left.' : c.as === 'words' ? 'it began with ' + c.b + '.' : c.as === 'graph' ? 'at 0 the line is at ' + c.b + '.' : a ? 'go back ' + a + (a > 1 ? ' steps' : ' step') + ' of ' + Math.abs(c.m) + '. That is ' + c.b + '.' : 'under x = 0 the table says ' + c.b + '.'); })); },
     win: function (r) { var a = r.cs[0], b = r.cs[1]; return a.b === b.b ? 'Both started with ' + a.b + '. Same start, different speed.' : (a.b > b.b ? a.n : b.n) + ' had the head start: ' + Math.max(a.b, b.b) + ' against ' + Math.min(a.b, b.b) + '.'; },
     why: function (r) { return 'That is how fast they grow. The start is y when x is 0.'; },
     steps: function (r, slip) { var w = slip ? r.trap : r.ans, out = []; ['a', 'b'].forEach(function (k, i) { var v = w[i] - 6; if (v) out.push({ tap: k + (v > 0 ? 'Up' : 'Down'), times: Math.abs(v) }); }); if (!out.length) out.push({ tap: 'aUp' }, { tap: 'aDown' }); return out; },
@@ -271,7 +275,7 @@
     var on = function (f) { return typeof f === 'function' ? function (G) { return f(G.r); } : f; };
     return K.build('streamstats', spec, {
       picks: ['🌵', '🦆', '🥔', '👾', '🐙', '🧦'], pickKey: 'mascots', pickLabel: 'Pick this mascot', lines: ['Pick a mascot for your channel.', 'Three taps and you are live.'], intro: 'Pick a mascot for your channel.', host: '🎧', hostLabel: 'Your producer', emoji: '📈', done: 'The stream is a hit.', last: 'Season finale. No help this time.', askSize: 4, cheerAt: [50, 40],
-      read: W.read, data: function (G) { return W.data(G.r); }, say: on(W.say), ask: on(W.ask), action: on(W.action), win: on(W.win), why: on(W.why), steps: function (G, slip) { return W.steps(G.r, slip); }, check: W.check, trap: W.trap, ready: W.ready,
+      read: W.read, data: function (G) { return W.data(G.r); }, say: on(W.say), ask: on(W.ask), action: on(W.action), win: on(W.win), why: on(W.why), lesson: on(W.lesson), steps: function (G, slip) { return W.steps(G.r, slip); }, check: W.check, trap: W.trap, ready: W.ready,
       scene: function (X) {
         var st = X.stage, taps = 0, V = K.view(X, 0, 26, 100, 72, 3, true), i = X.index, M = { watch: WATCH[i], chat: OPEN[i % OPEN.length] };
         X.play({ html: '<div style="width:100%;height:100%"></div>', w: 80, h: 56, x: 50, y: 60, label: 'The record button', hand: [58, 70], onTap: function (n) { taps = n; fx.boom(st, 'spark', 50, 58, { colors: ['#ff3b4e', '#ffffff'], n: 12 + n * 8 }); if (n === 3) { fx.flash(st, 'rgba(255,255,255,.8)'); M.watch = WATCH[0]; } } });

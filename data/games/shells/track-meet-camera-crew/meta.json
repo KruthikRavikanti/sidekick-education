@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.SP.A.2-1",
+  "title": "Track Meet: Camera Crew",
+  "emoji": "🎥",
+  "premise": "Your crew films the race in one shot. Show where the pack is, how far it spreads and its shape.",
+  "idea": "The child aims a spotlight at the center of the dots, stretches a camera frame from the lowest to the highest runner and matches a shape to the dots. A child who points at the highest value lights up one lonely runner. So a distribution is described by center, spread and shape together.",
+  "author": "Claude (shell)",
+  "shell": "trackmeet"
+}
