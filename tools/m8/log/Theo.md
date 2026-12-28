@@ -58,4 +58,4 @@ Weak: the last round of One, Many or None never asks for "none", because moving 
 so a child does not have to be exact.
 
 ## Fixed in all my worlds: the opening line. With a one-sentence `intro` the sign skipped the first how-to sentence after the warm-up (and was empty when there was only one). `intro` needs two sentences.
-## Theo is done. 23 games: 6 worlds. Nothing half finished is left on the branch.
+## Theo is done. 22 games in 6 worlds. Nothing half finished is left on the branch.
