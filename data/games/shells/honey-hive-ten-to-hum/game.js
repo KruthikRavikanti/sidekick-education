@@ -12,7 +12,7 @@ Sidekick.game(Sidekick.shell({
   rounds: [
     { kind: "hum", n: 62, ask: "62 bees are home. 10 go down to hum. How many stay?" },
     { kind: "hum", n: 35, ask: "Still awake! 35 bees are home. 10 go down. How many stay?" },
-    { kind: "hum", n: 70, ask: "A mouse woke him! 70 bees are home. 10 go down. How many stay?" },
+    { kind: "hum", n: 70, ask: "A mouse woke him! 10 of the 70 bees go down. How many stay?" },
     { kind: "hum", n: 14, ask: "A tiny hive! 14 bees are home. 10 go down. How many stay?" },
     { alt: [
       { kind: "hum", n: 91, ask: "91 bees are home. 10 go down to hum. How many stay?" },
