@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.NS.B.4-1",
+  "title": "Merch Table: Most Packs",
+  "emoji": "🎸",
+  "premise": "Loud Toast needs a van that runs. Turn the leftover stickers and pins into packs and sell them all.",
+  "idea": "The child slides a rack of bags at a band's merch table. Stickers and pins deal themselves out evenly, and whatever cannot be shared stays on the table. One round uses cutters that split every bag into 2, 3 or 5. The most bags with nothing left over is the greatest common factor; the least common multiple makes a wall of empty bags.",
+  "author": "Claude (shell)",
+  "shell": "merchtable"
+}
