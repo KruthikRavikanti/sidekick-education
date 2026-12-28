@@ -109,7 +109,7 @@
               var a = [28, -24, 26, -26][pulls]; s += track('M50 30V62C50 78 24 74 24 98', LINE[0].c) + track('M50 30V62C50 78 76 74 76 98', LINE[1].c) + bullet(50, 38 + pulls * 4, 9, LINE[pulls % 2], ['−3', '2', '0', '7'][pulls]) + D.rect(38, 78, 24, 8, INK, 2.400) + '<g transform="rotate(' + a + ' 50 80)">' + D.rect(48.4, 58, 3.200, 23, '#8b909a', 1.600) + D.circ(50, 57, 4.4, '#ff2e8a', 'stroke="#ffffff" stroke-width=".8"') + '</g>' + D.circ(50, 81, 3, '#3d414c'); V.set(s + bird(84, 95, 1.5)); return;
             }
             // tracks
-            s += D.line(6, 41, 94, 41, '#ffffff', 3.4) + D.line(6, 41, 94, 41, '#7d838f', 2); var top0 = 'M' + at[0][0] + ' 41'; [1, 2, 0].forEach(function (k) { if (legs[k]) s += track(top0 + legs[k], LINE[k].c); }); s += track(top0 + 'V46', '#7d838f');
+            var muddled = !onLine() && String(sorted) !== String(r.x); if (muddled) { for (i = 0; i < n; i++) s += D.line(spot(i) - 5, 41, spot(i) + 5, 41, '#ffffff', 3.4) + D.line(spot(i) - 5, 41, spot(i) + 5, 41, '#7d838f', 2); s += K.txt(94, 46.2, 'waiting, in any order', 3.3, '#5d6470', 'end'); } else s += D.line(6, 41, 94, 41, '#ffffff', 3.4) + D.line(6, 41, 94, 41, '#7d838f', 2); var top0 = 'M' + at[0][0] + ' 41'; [1, 2, 0].forEach(function (k) { if (legs[k]) s += track(top0 + legs[k], LINE[k].c); }); s += track(top0 + 'V46', '#7d838f');
             for (i = 0; i < n; i++) s += D.line(spot(i), 35, spot(i), 41, '#7d838f', 1.6);
             var showLine = onLine() && fits, xOnly = r.lhs[0] === 1 && !r.lhs[1];
             if (showLine && hi - lo <= 24) { for (i = Math.ceil(lo); i <= hi; i++) s += D.line(sx(i), 40, sx(i), 42, INK, 0.4); if (lo < 0 && hi > 0) s += K.txt(sx(0), 45.500, '0', 3.4, INK); }

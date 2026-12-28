@@ -34,4 +34,14 @@ FEEL: Zero-G Hall, Chair Pilot (`zero-g-hall-chair-pilot`): is steering by speed
 FEEL: Seal Show, Hop Back (`seal-show-hop-back`), rounds 3 and 4: is it fun to guess where the seal lands and then watch, or did you miss doing the hops yourself?
 FEEL: Stair Castle, Follow the Rule (`stair-castle-follow-the-rule`): too many taps?
 
-**Next for me** (acorncatapult and expedition have no shell yet, I look again later): clockwork dewlock domino ghostpin goorun goosetuba shadowsculpt splashzone switchyard whaleband.
+- **switchyard** (great, now): one picture told a lie. In the last round the trains wait in any order, but they stood on one long bar that looked like a number line, so −2 stood left of −9.
+  Now each waits on its own short track with the words "waiting, in any order", and they roll onto the real line when you press Go. Still weak: only the last round is hard.
+- **splashzone** (good to great): the "pull 1" signs were tiny and half hidden by the slingshot, fixed. First how-to line of round 1 is back.
+- **ghostpin** (great, the coolest one for grade 8): axis numbers bigger, shorter miss lines. Still weak: the letters of the points can sit close to an axis number.
+- **domino** (great, the cat!): the two dividing games now say why the row must reach the end ("Tea time!", "Light the lamp!").
+- **shadowsculpt** (great): the floor sign says "? squares" when the child has to count them.
+- **goosetuba**, **goorun**, **dewlock**, **clockwork**, **whaleband** (all great): nothing to mend. In Goose in the Tuba the sum of five loops is set in small type.
+
+FEEL: Splash Zone, One Notch (`splash-zone-one-notch`): do you want to fire test shots, or do you skip them and guess?
+
+**Next for me** (acorncatapult and expedition have no shell yet, I look again later). From the END of two long rows, so Ravi and Luna and I do not meet: beatlab hypeindex splitbill, then rewindroom foodtruck ballpark.

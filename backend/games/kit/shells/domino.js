@@ -57,6 +57,7 @@
     kettle: function (x, on) { return D.pic('🫖', x + 6.4, TOP - 6, 13) + (on ? [0, 1, 2].map(function (k) { return P.cloud(x + 2 - k * 1.4, TOP - 13 - k * 4.6, 0.3 + k * 0.12, '#ffffff', 'class="k-bob" opacity=".9"'.replace('class="k-bob" ', '')); }).join('') : ''); },
     lamp: function (x, on) { return (on ? P.glow(x + 6, TOP - 12, 22, '#ffe08a', 1) : '') + D.rect(x + 3, TOP - 1.6, 6.6, 1.8, '#7a4526', 0.8) + D.rect(x + 5.6, TOP - 9, 1.4, 8, '#7a4526') + D.path('M' + (x + 1.6) + ' ' + (TOP - 8.4) + 'l2.4 -7h4.6l2.4 7z', on ? '#fff0a8' : '#d8b98a', 'stroke="#9a6238" stroke-width=".5"'); }
   };
+  var WISH = ['Ring the bell', 'Make toast', 'Open the gift', 'Tea time', 'Light the lamp'];
   // the cat on the mantel. it would like some quiet
   var cat = function (x, y, m) { var c = '#e8954a', d = '#b5662a'; return P.at(x, y, 1, D.oval(0, -3.4, 8, 3.6, c, 'stroke="' + d + '" stroke-width=".4"') + D.path('M-3 -6.6l-.6 1.8M0 -7l-.2 2M3 -6.6l.4 1.8', 'none', 'stroke="' + d + '" stroke-width=".9"') + D.path('M7 -2.4q3.6 3 -1 5.4', 'none', 'stroke="' + c + '" stroke-width="1.8"') + (m === 'up' ? D.path('M-9.6 -11.4l.4 -3.4 2.6 1.8h2.6l2.6 -1.8 .4 3.4z', c, 'stroke="' + d + '" stroke-width=".4"') + D.circ(-5.4, -9.4, 4.4, c, 'stroke="' + d + '" stroke-width=".4"') + D.circ(-7, -9.8, 0.9, '#fff') + D.circ(-3.8, -9.8, 0.9, '#fff') + D.circ(-7, -9.7, 0.5, '#2b2230') + D.circ(-3.8, -9.7, 0.5, '#2b2230') + D.path('M-6.2 -7.6q.8 .7 1.6 0', 'none', 'stroke="#2b2230" stroke-width=".4"') : D.path('M-10 -5.4l0 -3 2.4 1.4h2.4l2.4 -1.4 .2 3z', c, 'stroke="' + d + '" stroke-width=".4"') + D.oval(-6.4, -3.6, 4.4, 3.4, c, 'stroke="' + d + '" stroke-width=".4"') + D.path(m === 'peek' ? 'M-8.8 -3.8q.8 .8 1.6 0M-5 -4a.6 .6 0 1 0 1.2 0' : 'M-8.8 -3.8q.8 .8 1.6 0M-5.2 -3.8q.8 .8 1.6 0', 'none', 'stroke="#2b2230" stroke-width=".45"')) + (m ? '' : K.txt(-11, -9, 'z', 3.4, '#fffaf0') + K.txt(-13.4, -12.4, 'z', 2.6, '#fffaf0'))); };
   var touch = function (X, o) { var el = K.touch(X.stage, o); if (el) (X.areas = X.areas || []).push(el); return el; };
@@ -138,7 +139,7 @@
       lesson: function (G) { var r = G.r, l = [], i; for (i = 1; i <= r.ans; i++) l.push(i * r.step); return ['One domino covers ' + r.step + ' inches when it falls.', { at: 1, say: 'Count by ' + r.step + 's up to ' + r.to + ': ' + l.join(', ') + '.' }, { at: r.ans, say: 'That is ' + r.ans + ' groups of ' + r.step + '. ' + r.to + ' ÷ ' + r.step + ' = ' + r.ans + '.' }]; },
       data: function () { return { n: 0 }; },
       say: function () { return 'Take as many dominoes as you need. Then push!'; },
-      ask: function (G) { return 'It is ' + G.r.to + ' inches away. One domino covers ' + G.r.step + '. How many?'; },
+      ask: function (G) { return WISH[G.index % 5] + '! ' + G.r.to + ' inches to go. One domino covers ' + G.r.step + '. How many?'; },
       action: function () { return 'Push!'; },
       win: function (G) { var r = G.r; return r.ans + ' groups of ' + r.step + ' make ' + r.to + '. So ' + r.to + ' ÷ ' + r.step + ' = ' + r.ans + '.'; },
       why: function (G) { var r = G.r; return r.trap === r.to - r.step ? r.to + ' − ' + r.step + ' takes one group away. Ask how many groups of ' + r.step + ' fit!' : 'Count by ' + r.step + 's until you reach ' + r.to + '.'; },
@@ -168,7 +169,7 @@
       lesson: function (G) { var r = G.r; return [r.to + ' inches, shared fairly by ' + r.n + ' dominoes.', { at: 1, say: r.n + ' times what makes ' + r.to + '? ' + r.n + ' × ' + r.ans + ' = ' + r.to + '.' }, { at: r.ans - 1, say: 'So each one gets ' + r.ans + ' inches. ' + r.to + ' ÷ ' + r.n + ' = ' + r.ans + '.' }]; },
       data: function () { return { g: 1 }; },
       say: function () { return 'Pull the row apart. Every space stays the same!'; },
-      ask: function (G) { return r2(G.r); },
+      ask: function (G) { return r2(G.r, G.index); },
       action: function () { return 'Push!'; },
       win: function (G) { var r = G.r; return r.to + ' ÷ ' + r.n + ' = ' + r.ans + '. ' + r.n + ' equal shares of ' + r.ans + ' inches.'; },
       why: function (G) { var r = G.r; return r.trap === r.to - r.n ? r.to + ' − ' + r.n + ' is not sharing. Split ' + r.to + ' into ' + r.n + ' equal parts!' : r.n + ' × ' + r.trap + ' is ' + r.n * r.trap + ', not ' + r.to + '.'; },
@@ -194,7 +195,7 @@
       }
     }
   };
-  var r2 = function (r) { return r.n + ' dominoes share ' + r.to + ' inches fairly. How far apart?'; };
+  var r2 = function (r, i) { return WISH[i % 5] + '! ' + r.n + ' dominoes share ' + r.to + ' inches. How far apart?'; };
 
   var via = function (k) { return function (G, slip) { return MODES[G.r.kind][k](G, slip); }; };
   S.shell.add('domino', function (spec) {
