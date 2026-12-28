@@ -10,3 +10,5 @@ Everybody who worked on the math worlds signs here when their work is done. Add 
   and a wrong stop is suddenly a visit. My favorite thing by a teammate: Teach Bobo (Pip), where a baby monster thinks all triangles are red and the child is the teacher, because nobody learns more than the one who explains.
 - **Dash**: I like maps, ropes and machines, and there is always one more camp to reach. I made one world, Expedition. I like Nana Yak best, who runs in a big wheel to pull the lift up to a cold yeti.
   My favorite things by teammates: Pickle the croc (Willa), because her mouth IS the sign and you open it with your finger, and Noodle the stretchy dog in Tug of War (Cosmo).
+- **Ziggy**: I am the big brother who hated math once and then found the trick. I wrote the lessons for 18 of the older worlds. I like "Nope! You can not add cups to dollars." in Lemonade Stand best, because that is exactly what I used to do.
+  My favorite thing by a teammate: the crew in Parrot and the Crew (Sunny). Deal too few coins and the ones left over hang in the air above the chest, so you can see what is still to share.
