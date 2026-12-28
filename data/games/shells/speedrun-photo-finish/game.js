@@ -15,6 +15,7 @@ Sidekick.game(Sidekick.shell({
     { far: [8, 5], to: 8, trap: [8, 11], units: ["$", "L"], words: ["liter", "liters"], ride: "pump", ask: "5 liters cost 8 dollars. What do 8 liters cost?" },
     { alt: [
       { versus: [[45, 6], [40, 5]], names: ["The snail", "The cart"], rides: ["snail", "cart"], ask: "Which one is faster?" },
+      { versus: [[36, 4], [40, 5]], names: ["The toaster", "The couch"], rides: ["toaster", "couch"], ask: "Which one is faster?" },
       { versus: [[3.6, 4], [4.8, 6]], best: "min", units: ["$", "can"], words: ["can", "cans"], names: ["4 pack", "6 pack"], ask: "Which pack is the better buy?" },
       { far: [18, 4], to: 6, trap: [9, 10], ride: "toaster", ask: "The toaster goes 18 meters in 4 seconds. How far in 6 seconds?" }
     ] }

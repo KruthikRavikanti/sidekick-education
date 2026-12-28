@@ -22,3 +22,6 @@
 - Trust Nobody (6.NS.B.2-2): let everybody pay what Dave says into a jar, see if it reaches the bill, then stamp PAID or NOT YET. A stamp on an empty jar does not count.
 - Place the Point (6.NS.B.3-2): slide the point and the kitchen serves that many bowls. Same Coins (6.NS.B.3-3): moving the point is changing coins; change only the price and a gumball costs 12 dollars.
 - Weak: Place the Point gives the digits (36 × 25 = 900) and only asks for the point. Same Coins stops at 16 rows, so 7.2 ÷ 0.06 = 120 is not in. The stamp in Trust Nobody is one of two, held up by the count.
+
+## Bonus world, being built now by Milo (please pick something else): Goo Run (goorun.js)
+Milo | goorun | Goo Run | The game from the ads, but real. A crowd of little slimes runs up a road in the sky. Steer them with a finger through one of two gates: × 4 or + 4. The crowd really becomes that many. At the end a bus with seats waits, and every slime takes a seat: empty seats, or a pile on the roof that squashes the bus flat. | 3.OA.D.8-1 4.OA.A.2-3

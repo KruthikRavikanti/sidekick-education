@@ -47,6 +47,7 @@
       ask: function (r) { return '$' + com(r.n) + ' for ' + r.v + ' people. What does each one pay?'; },
       win: function (r) { return com(r.n) + ' ÷ ' + r.v + ' = ' + r.ans + '. Check: ' + r.v + ' × ' + r.ans + ' = ' + com(r.n) + '.'; },
       why: function (r) { return String(r.ans).indexOf('0') >= 0 ? 'When nobody gets one, that place still needs a 0. ' + r.trap + ' each pays only $' + com(r.trap * r.v) + '.' : 'There are still digits to bring down. ' + r.trap + ' each pays only $' + com(r.trap * r.v) + '.'; },
+      how: function (r) { var a = String(r.ans), z = a.indexOf('0'), n = 0, i, out = ['One column for each person. A full row is one bill each.', { at: +a[0], say: 'No full row left? Bring down the next digit.' }]; if (z > 0) { for (i = 0; i < z; i++) n += +a[i] + 1; out.push({ at: n, say: 'Not enough for one each here. So write a 0!' }); } return out; },
       lesson: function (r) {
         var a = String(r.ans), out = [], n = 0, cur = +r.s.slice(0, r.from + 1), i; for (i = 0; i < a.length; i++) { var pl = PLACE[r.s.length - 1 - r.from - i], q = +a[i]; out.push({ at: n, say: q ? cur + ' ' + pl + ' for ' + r.v + ' people: ' + q + ' each, ' + (cur - q * r.v) + ' left.' : 'Only ' + cur + ' ' + pl + '. Nobody gets one, so write 0.' }); n += Math.max(1, q) + 1; cur = (cur - q * r.v) * 10 + (+r.s[r.from + i + 1] || 0); } return out;
       },
@@ -93,6 +94,7 @@
       data: function () { return { t: 0, o: 0, v: '' }; }, ask: function (r) { return 'Dave says $' + com(r.b) + ' ÷ ' + r.n + ' is $' + r.c + ' each. Is he right?'; },
       win: function (r) { return r.yes ? 'Yes: ' + r.n + ' × ' + r.c + ' = ' + com(r.b) + '. It matches the bill.' : 'No: ' + r.n + ' × ' + r.c + ' = ' + com(r.n * r.c) + '. It should be $' + r.real + ' each.'; },
       why: function (r) { return r.yes ? 'You stamped it with an empty jar. Multiply back first: ' + r.n + ' × ' + r.c + '.' : 'Nobody checked. ' + r.n + ' × ' + r.c + ' is $' + com(r.n * r.c) + ', and the bill is $' + com(r.b) + '.'; },
+      how: function (r) { return ['Let everybody pay what Dave says.', { at: Math.floor(r.n / 10) + r.n % 10, say: 'Does the money match the red line? Now stamp it.' }]; },
       lesson: function (r) { var t = Math.floor(r.n / 10), u = r.n % 10; return ['If ' + r.c + ' is right, then ' + r.n + ' × ' + r.c + ' must make the bill.', { at: t, say: t * 10 + ' people pay $' + com(t * 10 * r.c) + '. ' + (u ? u + ' more pay $' + com(u * r.c) + '.' : '') }, { at: t + u, say: 'That makes $' + com(r.n * r.c) + '. ' + (r.yes ? 'It matches!' : 'The bill is $' + com(r.b) + ', so no.') }]; },
       steps: function (r, slip) { if (slip) return [{ drag: 'yes', to: 'slip' }]; var out = [{ tap: 'ten', times: Math.floor(r.n / 10) }]; if (r.n % 10) out.push({ tap: 'one', times: r.n % 10 }); out.push({ drag: r.yes ? 'yes' : 'no', to: 'slip' }); return out; },
       check: function (r, d) { return d.t * 10 + d.o === r.n && d.v === (r.yes ? 'yes' : 'no'); }, trap: function (r, d) { return d.v === 'yes' && (!r.yes || d.t * 10 + d.o === 0); }, ready: function (r, d) { return !!d.v; },
@@ -131,9 +133,10 @@
         var a = o.point[0], b = o.point[1], pl = function (v) { var q = String(v).split('.')[1]; return q ? q.length : 0; }, pa = pl(a), pb = pl(b), A = Math.round(a * Math.pow(10, pa)), B = Math.round(b * Math.pow(10, pb)), N = A * B, k = pa + pb, t; if (!(a > 0 && b > 0) || k < 2 || k > 4 || N > 9999) no('needs `point`: two decimals whose digits multiply to at most 9999');
         t = Math.round(Math.log(N / o.trap) / Math.LN10); if (!(o.trap > 0) || t === k || t < 0 || !close(N / Math.pow(10, t), o.trap)) no('needs a `trap`: the same digits with the point in another place'); return { a: a, b: b, pa: pa, pb: pb, A: A, B: B, N: N, k: k, t: t, ans: nice(a * b), max: 5, what: o.what || ['bowl', 'bowls', '🍜'] };
       },
-      data: function () { return { k: 0 }; }, ask: function (r) { return r.a + ' × ' + r.b + '. The digits are done: ' + com(r.N) + '. Place the point.'; },
+      data: function () { return { k: 0 }; }, ask: function (r) { return 'What is ' + r.a + ' × ' + r.b + '? Place the point.'; },
       win: function (r) { return r.pa + ' + ' + r.pb + ' = ' + r.k + ' places. So ' + r.a + ' × ' + r.b + ' = ' + r.ans + '.'; },
       why: function (r) { return 'You do not line the point up with the factors. Count places in both: ' + r.pa + ' and ' + r.pb + ' make ' + r.k + '.'; },
+      how: function (r) { return ['The red dot is the decimal point. It starts at the very end.', 'Hop it left. The kitchen shows how much that makes.']; },
       lesson: function (r) { return [r.a + ' is ' + r.A + ' made ' + Math.pow(10, r.pa) + ' times smaller. ' + r.pa + (r.pa === 1 ? ' hop.' : ' hops.'), { at: r.pa, say: r.b + ' is ' + r.B + ' made ' + Math.pow(10, r.pb) + ' times smaller. ' + r.pb + ' more.' }, { at: r.k, say: r.k + ' hops in all: ' + r.ans + '.' }]; },
       steps: function (r, slip) { var v = slip ? r.t : r.k; return v ? [{ tap: 'left', times: v }] : [{ tap: 'left' }, { tap: 'right' }]; },
       check: function (r, d) { return d.k === r.k; }, trap: function (r, d) { return d.k === r.t && d.moved; },
@@ -181,6 +184,7 @@
       ask: function (r) { return 'You have ' + JOBS.swap.cash(r.m) + '. One ' + r.what[0] + ' is ' + JOBS.swap.cash(r.p) + '. How many?'; },
       win: function (r) { return r.m + ' ÷ ' + r.p + ' is the same as ' + r.W + ' ÷ ' + r.P + ' = ' + r.q + '.'; },
       why: function (r) { return 'You changed only the price. ' + r.P + ' of your coins is $' + r.P + ' for one ' + r.what[0] + '. Change both the same way.'; },
+      how: function (r) { return ['Tap the price until it is a whole number of coins.', { at: r.k, say: 'Then get the same kind of coins for your money.' }, { at: r.k * 2, say: 'Every full row of coins buys one.' }]; },
       lesson: function (r) { var c = r.k === 1 ? 'dimes' : 'pennies'; return ['Rows need whole coins. Change the price to ' + c + ': ' + r.P + '.', { at: r.k, say: 'Your money must change the same way: ' + r.W + ' ' + c + '.' }, { at: r.k * 2, say: 'Now it is ' + r.W + ' ÷ ' + r.P + '. Buy row by row: ' + r.q + '.' }]; },
       steps: function (r, slip) { var out = [{ tap: 'price', times: r.k }]; if (!slip) out.push({ tap: 'purse', times: r.k }, { tap: 'buy', times: r.q }); return out; },
       check: function (r, d) { return d.a === d.b && d.b >= r.k && d.n === r.q; }, trap: function (r, d) { return d.a === 0 && d.b === r.k; }, ready: function (r, d) { return d.b >= r.k && (d.n > 0 || d.a < d.b); },
@@ -223,7 +227,7 @@
       picks: ['🍜', '🦞', '🥟', '🌶', '🍵', '🥡'], pickKey: 'bowls', pickLabel: 'Order this', lines: ['Pick a dish.', 'Call the waiter. Tap 3 times.'], intro: 'Pick a dish. Then ring the bell 3 times.',
       host: '🧾', hostLabel: 'The waiter', emoji: '🧾', done: 'The bill is settled.', last: 'Last table. No help this time.', askSize: 4, cheerAt: [50, 52],
       read: function (o, name) { var job = Object.keys(JOBS).filter(function (k) { return o[k] != null; })[0], no = function (t) { fail('splitbill', name + ': ' + t); }; if (!job) no('needs one of ' + Object.keys(JOBS).join(', ')); var r = JOBS[job].read(o, no); r.job = job; r.kind = job + (r.kind || ''); return r; },
-      data: function (G) { return J(G).data(G.r); }, say: function (G) { return J(G).say; }, ask: function (G) { return J(G).ask(G.r); }, action: function (G) { return J(G).action; }, lesson: function (G) { return J(G).lesson(G.r); },
+      data: function (G) { return J(G).data(G.r); }, say: function (G) { return J(G).say; }, ask: function (G) { return J(G).ask(G.r); }, action: function (G) { return J(G).action; }, lesson: function (G) { return J(G).lesson(G.r); }, how: function (G) { return J(G).how(G.r); },
       win: function (G) { return J(G).win(G.r); }, why: function (G) { return J(G).why(G.r); }, steps: function (G, slip) { return J(G).steps(G.r, slip); },
       check: function (r, d) { return JOBS[r.job].check(r, d); }, trap: function (r, d) { return JOBS[r.job].trap(r, d); }, ready: function (r, d) { return JOBS[r.job].ready ? JOBS[r.job].ready(r, d) : d.moved; },
       scene: function (X) {
