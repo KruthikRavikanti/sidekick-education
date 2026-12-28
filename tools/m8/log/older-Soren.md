@@ -28,3 +28,4 @@
 - `intro.mjs` taps the warm-up exactly three times and only knows `pick1` and `play`. It stops at Museum Heist (four pages), Mountain Road, Fence, Aquarium and Snail (their own warm-up toys). `lesson.py` does test their openings.
 - `HANDS` in look.js still counts a tap anywhere for `tank`, `fence` and `rocket`. My shells lay a stricter area on top, so those three rows can go.
 - `KIT.md` does not know `rules` (heist), `sisters`, `teachMe` and `line` (shootout) yet. They are in the comment on top of each shell.
+
