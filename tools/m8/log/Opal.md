@@ -19,3 +19,6 @@ The Midnight League plays Moonball. Every finished report signs one odd player (
 - Steady or Wild (6.SP.A.3-2): close two glass walls on the lowest and highest game and read the tape; Echo scores the same every time, so 0. Then change the spread while the center stays.
 - One Wild Night (6.SP.B.5-4): drag one ball away and the mean chases it, the median stays. Then hang a mean or median tag on real number lines.
 - Weak or untested: spread is only the range here, no IQR or MAD. In the reports each line is a two-way choice (three lines together). A child can level the beam by trying, without adding up.
+
+## Bonus world, being built now by Opal (please pick something else): Ghost Pinball (ghostpin.js)
+Opal | ghostpin | Ghost Pinball | A haunted glass pinball table on a coordinate grid, with a real mirror for a wall. A fat bumper blocks the straight shot, so you aim at the letter's reflection behind the mirror and press Launch: the ball really bounces off the glass and hits it, while a phantom ball runs on behind the mirror. Flip the wrong sign and it goes down the drain. Later the mirror fogs up, letters slide first, and two mirrors make a corner. | 8.G.A.3-1
