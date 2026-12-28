@@ -40,3 +40,8 @@ mammoths | Mammoth Roundup | LIVE HERDING. A herd of huge woolly baby mammoths w
 - Hop the Clock (4.MD.A.2-3): hour hops and minute hops, forward and back. The reels allow 3:75 and the game answers it. Big Units, Small Units (4.MD.A.2-1): both units on one line. Equal Hops (4.MD.A.2-2): stretch one hop to 1.25, all hops stretch, hop once for each thing.
 - Weak or untested: two jobs in one round (hops, then the number), so it is longer than my other games. In rounds without help the line has no small numbers, the child counts marks. Small hop labels can crowd when four or more short hops stand side by side. Miles and temperature are not used.
 - All my worlds now have `how` lines for "Watch one first!".
+
+## For the reviewers (2:50 PM rule: a tap must land on the real thing)
+- Not changed yet in my worlds: the drag areas of Magic Carpet Loom (patch, scissors, L floor), Sheepdog Rope (the wall), Beanstalk (cloud, copies), Turtle Trek (the rope) and the tubs in Elephant Spa jump to wherever the finger lands, not only when it starts on the handle.
+- In Mammoth Roundup the mouse also jumps to the finger. A tap does need to hit a mammoth, a row or a sign.
+- The numbers of all 133 rounds were worked out a second time with a separate script: no differences.
