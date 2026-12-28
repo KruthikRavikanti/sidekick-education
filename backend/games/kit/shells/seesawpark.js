@@ -72,7 +72,7 @@
     var t = function (extra, z, fill) { return '<text text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="' + (z || s) + '" fill="' + (fill || c || '#4a2408') + '" ' + extra + '>' + w + '</text>'; }, L = w.length * s * 0.55;
     if (/^long/.test(w)) return P.at(x, y, 1, t('textLength="' + (L * 1.45).toFixed(1) + '" lengthAdjust="spacingAndGlyphs"') + D.path('M' + -L * 0.7 + ' ' + s * 0.42 + 'H' + L * 0.7 + 'M' + (-L * 0.7 + 1) + ' ' + (s * 0.42 - 0.9) + 'l-1 .9 1 .9M' + (L * 0.7 - 1) + ' ' + (s * 0.42 - 0.9) + 'l1 .9 -1 .9', 'none', 'stroke="' + (c || '#4a2408') + '" stroke-width=".5"'));
     if (/^short/.test(w)) return P.at(x, y, 1, t('textLength="' + (L * 0.78).toFixed(1) + '" lengthAdjust="spacingAndGlyphs"') + D.path('M' + -L * 0.24 + ' ' + s * 0.42 + 'H' + L * 0.24, 'none', 'stroke="' + (c || '#4a2408') + '" stroke-width=".7"'));
-    if (w === 'tall') return P.at(x, y, 1, '<g transform="scale(1 1.7)">' + t('') + '</g>');
+    if (/^tall/.test(w)) return P.at(x, y, 1, '<g transform="scale(1 1.7)">' + t('') + '</g>');
     if (/^heav/.test(w)) return P.at(x, y, 1, t('stroke="#2b2d42" stroke-width="' + s * 0.035 + '"', s, '#2b2d42') + D.path('M' + -L * 0.55 + ' ' + s * 0.28 + 'Q0 ' + s * 0.62 + ' ' + L * 0.55 + ' ' + s * 0.28, 'none', 'stroke="#2b2d42" stroke-width="1"'));
     if (/^light/.test(w)) return P.at(x, y, 1, t('style="font-weight:500"', s, '#2f7fb8') + '<g fill="#ffffff" stroke="#7fbfe8" stroke-width=".25"><path d="M' + -L * 0.56 + ' ' + -s * 0.4 + 'q-3 -2.4 -3.6 .3 .2 1.7 3.4 1.3z"/><path d="M' + L * 0.56 + ' ' + -s * 0.4 + 'q3 -2.4 3.6 .3 -.2 1.7 -3.4 1.3z"/></g>');
     return P.at(x, y, 1, t(''));
@@ -111,7 +111,8 @@
         for (i = 0; i < d.heavy; i++) g += stone(83.2 + (i % 3) * 4.8 + (Math.floor(i / 3) % 2) * 1.2, PY - 5 - Math.floor(i / 3) * 3.4, 2.5, i === d.heavy - 1 && !fx.calm ? 'class="k-fall" style="animation-duration:.3s"' : '');
         g += D.path('M79 ' + (PY - 6.5) + 'h18l-1.6 6.5h-14.8z', '#d9a35c', 'stroke="#9a6430" stroke-width=".6"') + D.path('M80 ' + (PY - 4.2) + 'h16M80.500 ' + (PY - 2) + 'h15', 'none', 'stroke="#9a6430" stroke-width=".5" stroke-dasharray="1.5 .9"');
         s += foot(PV, PY + 2.6, 11, '#e4793c') + swing(was, a, PV, PY, g); was = a;
-        if (on) s += banner(r.ask, 74, 34);
+        // the question, in letters that look like what they mean
+        s += on ? banner(r.ask, 74, 34) : X.started() ? D.rect(58, 28.5, 38, 11.5, '#fffdf4', 3, 'stroke="#c98a52" stroke-width=".8"') + K.txt(66.5, 36.2, 'how', 4.8, '#8a6a4a') + word(r.ask, 82, r.ask === 'tall' ? 37.8 : 36, r.ask === 'tall' ? 5.2 : 5.8) + D.path('M62 40l-3 5 7 -5z', '#fffdf4') : '';
         V.set(s);
         ['long', 'tall', 'heavy'].forEach(function (k) { keys[k].set({ html: '<div class="lk-key' + ((X.teach >= 2 || X.help) && k === r.ask && !on ? ' on' : '') + '">' + toolFace(k, true) + '</div>', w: 22.5, h: 14 }); });
       },
@@ -280,7 +281,7 @@
       draw: function () {
         var s = '', i, on = X.won(), k = X.memo.wins2 || 0, all = level(), wood = P.grad(['#e0a05c', '#b87840']); for (i = 0; i < Math.min(5, k); i++) s += '<g class="k-bob" style="animation-delay:-' + i * 0.5 + 's">' + D.pic('🦋', 38 + i * 9, 29 + (i % 2) * 4, 7) + '</g>';
         if (up) {
-          s += wood.def + D.rect(4, FL, 92, 2, wood.url, 0.8) + D.text(8.5, FL - 1.4, 'floor', 4, '#4a2408') + D.line(4, FL - 0.2, 96, FL - 0.2, all ? '#ffe27a' : '#ffffff', 1);
+          s += wood.def + D.rect(4, FL, 92, 2, wood.url, 0.8) + D.text(50, FL + 6.4, 'floor', 4.2, '#4a2408') + D.line(4, FL - 0.2, 96, FL - 0.2, all ? '#ffe27a' : '#ffffff', 1);
           r.all.forEach(function (q, i) { var o = d.off[i], x = gx(i), kk = q[0] * RU / 48, c; for (c = 0; c < o; c++) s += P.crate(x, FL - c * RU, 17, RU, ['#e2a860', '#d6935a'][c % 2]); s += '<g class="' + (on && i === r.best ? 'k-bob' : sad && (i === d.crown || o) ? 'k-shake' : '') + '" style="' + (on ? 'animation-duration:.6s' : '') + '">' + P.at(x - 11 * kk, FL - o * RU, kk, giraffe()) + '</g>'; if (o && live()) s += D.rect(x - 11, 100.5, 22, 7.6, '#fffdf4', 2.6, 'stroke="#c98a52" stroke-width=".6"') + K.txt(x, 105.9, '− crate', 4.4, '#4a2408'); });
           if ((all && (X.teach >= 1 || X.help)) || on) { var m = r.best, y = FL - r.all[m][0] * RU; s += D.line(6, y, 94, y, '#ffffff', 0.8, 'stroke-dasharray="1.6 1.4"'); }
         } else {
@@ -288,6 +289,7 @@
           r.all.forEach(function (q, i) { var o = d.off[i], y = ly(i), c = LINES[i]; s += D.rect(LX - 1, y + 5.4, 84, 1.2, 'rgba(255,255,255,.4)', 0.6); if (o) s += D.line(LX + 1, y, LX + o * SEG - 1.5, y, '#ffffff', 0.8, 'stroke-dasharray="1.2 1.6"'); s += '<g transform="translate(' + o * SEG + ' 0)"><g class="' + (on && i === r.best ? 'k-bob' : sad && (i === d.crown || o) ? 'k-shake' : '') + '" style="' + (on ? 'animation-duration:.6s' : '') + '">' + crawler(q[0], y, c, sad && i === d.crown ? 'wow' : 'happy') + '</g></g>'; if (o && live()) s += D.rect(86.5, y - 5, 11, 10, '#fffdf4', 3, 'stroke="' + c[0] + '" stroke-width=".8"') + D.path('M94.500 ' + (y - 2.6) + 'v5.200l-5 -2.6z', c[0]); });
           if ((all && (X.teach >= 1 || X.help)) || on) s += D.line(LX + r.all[r.best][0] * SEG, 36, LX + r.all[r.best][0] * SEG, 96, '#ffffff', 0.8, 'stroke-dasharray="1.6 1.4"');
         }
+        if (X.started()) s += D.rect(66, 109, 31, 11, '#fffdf4', 3, 'stroke="#ffd23f" stroke-width="1"') + word(r.find, 81.5, up ? 117.4 : 116, up ? 4.6 : 5.2);
         if (d.crown < 0) s += D.oval(50, 119, 13, 2.6, '#b3243f') + D.oval(50, 117.6, 12, 2.4, '#e4475b') + D.circ(38, 118.6, 1.1, '#ffd23f') + D.circ(62, 118.6, 1.1, '#ffd23f');
         V.set(s);
       },
