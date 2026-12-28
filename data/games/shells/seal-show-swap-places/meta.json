@@ -1,0 +1,9 @@
+{
+  "subskillId": "1.OA.B.3-1",
+  "title": "Seal Show: Swap Places",
+  "emoji": "🚩",
+  "premise": "8 balls and 3 balls make a row of 11. Swap the seals. Where will the new row end?",
+  "idea": "A row of 8 red and 3 blue balls ends at 11 on a number rail. The seals change places, and a curtain hides the new row, 3 blue and 8 red. The child plants a flag where it will end. The curtain opens, the balls roll out in the new order and stop at the very same spot.",
+  "author": "Claude (shell)",
+  "shell": "sealshow"
+}

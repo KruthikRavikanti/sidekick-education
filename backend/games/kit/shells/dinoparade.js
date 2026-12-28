@@ -136,7 +136,7 @@
   });
 
   function PLAY(X) {
-    var r = X.r, st = X.stage, d = X.d, kind = r.kind, V = K.view(X, 0, 26, 100, 72, 3, true), n = r.want.length, all = r.given.length + n, DY = kind === 'swim' ? 50 : kind === 'paint' ? 74 : 55, hist = [], fresh = -1, odd = null, cracks = 0, last = -1, hopper = null;
+    var r = X.r, st = X.stage, d = X.d, kind = r.kind, V = K.view(X, 0, 26, 100, 72, 3, true), n = r.want.length, all = r.given.length + n, DY = kind === 'swim' ? 50 : kind === 'paint' ? 74 : 55, hist = [], fresh = -9, odd = null, cracks = 0, last = -1, hopper = null;
     var W = kind === 'swim' ? (n > 3 ? 16 : 19) : Math.min(19, 95 / all), x0 = kind === 'swim' ? 10 : 50 - (all - 1) * W / 2, size = Math.min(1.08, W / 15.2), at = function (i) { return x0 + i * W; }, full = function () { return d.line.length >= n; }, help = function () { return X.teach >= 1 || X.help; };
     var keep = function () { hist.push(JSON.stringify([d.line, d.h, d.t, d.o])); }, moved = function () { d.moved = true; odd = null; };
     var join = function (label, from) { var i = d.line.length; keep(); d.line = d.line.concat([label]); moved(); fresh = i; sound('pop'); fx.fly(st, '', from, [at(r.given.length + i), DY - 9], { html: '<svg viewBox="-12 -25 24 27" style="width:100%;overflow:visible">' + dino(0, 0, 1, label, { shell: true }) + '</svg>', size: 15 * size, ms: 420, high: 10 }); X.sk.after(300, function () { fx.boom(st, 'dust', at(r.given.length + i), DY, { n: 8 }); }); tell(saidAs(kind, label)); };
@@ -171,7 +171,7 @@
         s += egg(ex, 93, lava ? 1.250 : 1.650, face(), 0, 'class="k-bob"');
         if (lava) { var on = X.started() && !X.won() && (d.o >= 10 || d.t === 10), tenBall = d.o >= 10; if (on) { ball.set({ html: '<svg viewBox="-9 -9 18 18" style="width:100%;height:100%;overflow:visible">' + P.glow(0, 0, 12, '#ff8a3d', 0.9) + (function () { var g = P.grad(['#fff3b0', '#ffb02e', '#e4482b'], 'ball'); return g.def + D.circ(0, 0, 7.600, g.url, 'class="k-glow"'); })() + K.txt(0, tenBall ? 2.400 : 2, tenBall ? '10' : '100', tenBall ? 7 : 5.600, '#7a1f12') + '</svg>', w: 17, h: 17 }); ball.setHome(tenBall ? WX[2] : WX[1], wy); ball.moveTo(tenBall ? WX[2] : WX[1], wy); ball.show(); } else ball.hide(); }
         return s; },
-        point: function () { if (full()) return null; var w = r.want[d.line.length], f = face(); if (d.line.join() !== r.want.slice(0, d.line.length).join()) return [11, 111]; if (f === w) return [lava ? 89 : 87, 111]; if (d.o >= 10) return lava ? [WX[2], wy] : [WX[0] + 3, 111]; if (lava && d.t === 10) return [WX[1], wy]; if (!lava && w.slice(0, -1) !== '' + d.t) return [WX[0] + 3, 111]; return [lava ? 60 : WX[1] + 3, 111]; } };
+        point: function () { if (full()) return null; var w = r.want[d.line.length], f = face(); if (d.line.join() !== r.want.slice(0, d.line.length).join()) return [11, 111]; if (f === w) return [lava ? 89 : 87, 111]; if (d.h * 100 * (lava ? 1 : 0) + d.t * 10 + d.o > +w) return [11, 111]; if (d.o >= 10) return lava ? [WX[2], wy] : [WX[0] + 3, 111]; if (lava && d.t === 10) return [WX[1], wy]; return [lava ? 60 : WX[1] + 3, 111]; } };
     })();
     if (kind === 'swim') M = (function () {
       var m = r.pool.length, tur = {}, spots = [], sx = function (i) { return at(i + 1); };
@@ -215,7 +215,7 @@
         return s + (d.h ? card(CX, d.h, '#8f5a30') : '') + card(RX, d.t || d.h ? d.t : '', '#e0a13a', d.t === 10) + card(TX, d.o, '#d92f55', d.o === 10); },
         point: function () { if (full()) return null; if (d.line.join() !== r.want.slice(0, d.line.length).join()) return [11, 113]; if (d.o === 10) return [TX, by - 4]; if (d.t === 10) return [RX, by - 6]; return now() === +r.want[d.line.length] ? [90, 113] : now() > +r.want[d.line.length] ? [11, 113] : [66, 113]; } };
     })();
-    if (kind !== 'swim' && kind !== 'paint') X.key('back', '↩', 9, 14, false, 'Take the last one back', function () { if (!hist.length) { sound('no'); return; } var was = JSON.parse(hist.pop()); d.line = was[0]; d.h = was[1]; d.t = was[2]; d.o = was[3]; d.moved = hist.length > 0; odd = null; fresh = -1; sound('tick'); }, 6, kind === 'berry' ? 109 : 107);
+    if (kind !== 'swim' && kind !== 'paint') X.key('back', '↩', 9, 14, false, 'Take the last one back', function () { if (!hist.length) { sound('no'); return; } var was = JSON.parse(hist.pop()); d.line = was[0]; d.h = was[1]; d.t = was[2]; d.o = was[3]; d.moved = hist.length > 0; odd = null; fresh = -9; sound('tick'); }, 6, kind === 'berry' ? 109 : 107);
 
     // the first place where the line does not count on by one
     var trouble = function () { var full0 = r.given.concat(d.line), i; for (i = 0; i < d.line.length; i++) if (d.line[i] !== r.want[i]) return { i: i + r.given.length, got: d.line[i], after: full0[i + r.given.length - 1], skip: +d.line[i] > +r.want[i] && +d.line[i] < +r.want[i] + 5 ? r.want[i] : null }; return null; };
@@ -241,16 +241,17 @@
       begin: function () { sound('toot'); },
       draw: function () {
         if (!X.started()) { V.set((X.step() === 1 ? D.path('M28 91q22 -9 44 0q-22 9 -44 0z', '#d9b25f') + D.path('M31 90q19 -6 38 0', 'none', 'stroke="#b88a3a" stroke-width="1"') + egg(50, 92, 2.700, '', cracks, cracks ? 'class="k-shake"' : 'class="k-bob"') : far() + road(66) + dino(26, 66, 1.150, '', { k: 0, c: SKIN[3], shell: true }) + dino(50, 66, 1.150, '', { k: 1, c: SKIN[2] }) + dino(74, 66, 1.150, '', { k: 2, c: SKIN[0], shell: true })) ); return; }
-        V.set(far() + (kind === 'swim' ? '' : road(DY)) + (M.draw ? M.draw() : '') + (kind === 'swim' ? '' : line())); if (!X.won()) fresh = -1;
+        V.set(far() + (kind === 'swim' ? '' : road(DY)) + (M.draw ? M.draw() : '') + (kind === 'swim' ? '' : line())); if (!X.won()) fresh = -9;
       },
-      point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved) || (X.help && X.teach >= 1))) return null; return M.point ? M.point() : null; },
+      point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved) || X.help)) return null; return M.point ? M.point() : null; },
       miss: function () {
         odd = trouble(); if (!odd) return; var bx = at(odd.i), names = r.given.concat(d.line).slice(0, odd.i + 1).map(function (v) { return saidAs(kind, v); }).join(', '); tell(names); fx.shake(st, 1.200);
         if (kind === 'swim') {
           var k = odd.i - 1, step = 0, bad = M.spots[k].sprites[0], go = function () { var j = step; if (X.won()) return; if (j < k) { hopper.moveTo(M.sx(j), 48); hopper.pop(); sound('tick'); step += 1; X.sk.after(420, go); } else { fx.boom(st, 'splash', M.sx(k), 60, { size: 1.200 }); if (bad) bad.home(); hopper.moveTo(at(0), 48); X.sk.after(300, function () { st.changed(); }); } };
           X.say('Turtle ' + odd.got + ' swims home. Who comes after ' + odd.after + '?'); go();
         } else { X.sk.after(350, function () { fx.boom(st, 'star', bx, DY - 14, { n: 14 }); fx.note(st, bx, DY - 20, 'Bonk!', '#ffe082'); }); X.say(kind === 'paint' ? saidAs(kind, odd.got) + ' after ' + odd.after + '? Look at the tens!' : (kind === 'drum' || kind === 'lava') && odd.got.length > r.want[odd.i - r.given.length].length ? 'That number is too long! It fell over.' : odd.skip ? 'Bonk! Somebody is missing after ' + odd.after + '.' : 'Bonk! ' + odd.got + ' does not come after ' + odd.after + '.'); if (M.miss) M.miss(odd); }
-        X.later(5200, function () { X.say(X.askFor()); });
+        // the ones who do not fit run back, so only the good part of the line has to stand
+        X.later(kind === 'swim' || kind === 'paint' ? 5200 : 4200, function () { X.say(X.askFor()); if (kind === 'swim' || kind === 'paint') return; var ok = odd ? odd.i - r.given.length : 0, v; if (ok >= d.line.length) return; d.line = r.want.slice(0, ok); v = +(ok ? d.line[ok - 1] : r.given[r.given.length - 1] || 0); d.h = Math.floor(v / 100); d.t = kind === 'drum' ? Math.floor(v / 10) : Math.floor(v / 10) % 10; d.o = v % 10; d.moved = ok > 0; hist = []; odd = null; fresh = -9; sound('tick'); X.say(ok || r.given.length ? 'Who comes after ' + v + '?' : X.askFor()); X.sk.after(20, function () { st.changed(); }); });
       },
       win: function () {
         tell(r.given.concat(d.line).join(', ')); sound('toot'); fx.punch(st, 50, DY - 8, 1.080); X.say(['Left foot, right foot, tail!', 'Stomp stomp stomp!', 'The ground is dancing!', 'Rawr! That means thank you.', 'The best parade ever!'][X.index % 5]);

@@ -1,0 +1,9 @@
+{
+  "subskillId": "K.OA.A.5-2",
+  "title": "Seal Show: Hop Back",
+  "emoji": "🥁",
+  "premise": "A seal sits high up on a drum. Hop it back down to take away!",
+  "idea": "Drums stand like stairs, numbered 0 to 5. For 5 take away 2 the seal starts on 5 and hops back two drums. Every hop leaves an arc that can be counted, so a child who says 5, 4 and stops on 4 sees just one arc. Landing right sends the seal into a splash dive.",
+  "author": "Claude (shell)",
+  "shell": "sealshow"
+}

@@ -128,7 +128,7 @@
     };
     var sign = null, H = 4, TX = [15, 44, 77], base = 88; X.G.full = function () { return order.length === n; }; X.G.gone = function () { return d.blown > 0; };
 
-    if (kind === 'hat') { sign = K.readout(X, 82, 107, 26, 10.500, 9); X.key('back', '↩ Oops', 20, 28, false, 'Take the last hat back', function () { if (!order.length) { sound('no'); return; } var i = order.pop(); d.on = d.on.map(function (v, j) { return j === i ? v - 1 : v; }); d.moved = order.length > 0; show = ''; sound('tick'); fx.fly(st, '', [ducks[i].x + 3, ducks[i].y - 10], [50, 24], { html: '<svg viewBox="-7 -9 14 11" style="width:100%;overflow:visible">' + hat(style(), '', 0, 1) + '</svg>', size: 13, ms: 360 }); }, 4.600, 108); }
+    if (kind === 'hat') { sign = K.readout(X, 82, 107, 26, 10.500, 9); X.key('back', '↩ Oops', 20, 28, false, 'Take the last hat back', function () { if (!order.length) { sound('no'); return; } var at = order.length - 1, q; for (q = at; q >= 0; q--) if (order.indexOf(order[q]) < q) { at = q; break; } var i = order.splice(at, 1)[0]; d.on = d.on.map(function (v, j) { return j === i ? v - 1 : v; }); d.moved = order.length > 0; show = ''; sound('tick'); fx.fly(st, '', [ducks[i].x + 3, ducks[i].y - 10], [50, 24], { html: '<svg viewBox="-7 -9 14 11" style="width:100%;overflow:visible">' + hat(style(), '', 0, 1) + '</svg>', size: 13, ms: 360 }); }, 4.600, 108); }
     if (kind === 'wind') {
       var blow = function () { if (busy) return; busy = true; var first = !d.blown, list; d.blown += 1; d.moved = true; show = ''; list = where(d.blown % 2 ? r.to : 'ring', n); if (d.blown % 2 === 0 && d.blown % 4 === 0) list = where(r.from, n); sound('toot'); if (first) ducks.forEach(function (sp, i) { fx.fly(st, '', [sp.x + 3, sp.y - 10], [110, 20 + i * 5], { html: '<svg viewBox="-7 -9 14 11" style="width:100%;overflow:visible">' + hat(style(), i + 1, 0, i + 1) + '</svg>', size: 13, ms: 700 + i * 60, spin: 500 }); }); for (var i = 0; i < 6; i++) fx.boom(st, 'petal', 6 + i * 6, 50 + i * 7, { n: 5, colors: ['#ffffff', '#cfe8f7'] }); swim(list); X.sk.after(260, function () { busy = false; X.say(first ? 'Whoosh! All hats are gone! How many new hats?' : 'Wheee!'); }); };
       X.key('wind', '🌬️', 13, 20, true, 'Blow the wind', blow, 9, 108);
@@ -173,7 +173,7 @@
         V.set(s); F.set(f);
       },
       point: function () {
-        if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved) || (X.help && X.teach >= 1)) || busy) return null;
+        if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved) || X.help) || busy) return null;
         if (kind === 'hat' || kind === 'bake') { for (var i = 0; i < n; i++) if (!d.on[i]) return [ducks[i].x + 2, ducks[i].y + 2]; if (kind === 'hat') return d.on.some(function (v) { return v > 1; }) ? [24, 112] : null; return d.sent === n ? null : [ducks[order[n - 1]].x + 2, ducks[order[n - 1]].y - 6]; }
         if (kind === 'wind') return !d.blown ? [15, 112] : d.n < n ? [94, 107] : d.n > n ? [82, 107] : null;
         return d.n === r.ans ? null : !d.n ? [24, 113] : d.n < r.ans ? [87, 113] : [59, 113];
