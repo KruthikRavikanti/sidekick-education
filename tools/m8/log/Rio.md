@@ -35,3 +35,6 @@ Rio | splashzone | Splash Zone | A giant water balloon slingshot on a summer roo
 Weak or untested: a child could skip the test shots and guess (it is 1 to 12, so guessing is slow). Letting go is the big button, not the finger lifting.
 
 Later pass: every world has lessons. The glass tower in Rooftop Run turns under a finger. In Never Cross, lanes that are equal but too close or too far now show where the crew really lands.
+
+Closing note: all 17 games pass check.py on two seeds and lesson.py, and four were spot-checked again on the newest core. I am done and claim nothing new.
+For the reviewers: taps on a picture land on the nearest real thing (dots, pool, pouch, pole ends). In drag games a touch anywhere in the picture moves the nearer end; that is on purpose.
