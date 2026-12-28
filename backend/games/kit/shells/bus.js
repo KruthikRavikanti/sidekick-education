@@ -93,7 +93,7 @@
         hints: hints.slice(0, 3),
         win: solo ? '' : str(o.win || (r.on ? 'Yes! ' + r.a + ' + ' + r.b + ' = ' + r.ans + '.' + (r.ans > 10 ? ' Ten and ' + (r.ans - 10) + '.' : '') : 'Yes! ' + r.a + ' − ' + r.b + ' = ' + r.ans + '.')),
         setup: function (stage, sk) {
-          var moved = 0, n = 0, won = false, wave = 0, started = !gate, counted = false, short = 0, air = {}, k, BX = 2, BY = 27, PITCH = 8, WIN = 7.2;
+          var moved = 0, n = 0, won = false, wave = 0, started = !gate, counted = false, short = 0, loud = false, air = {}, k, BX = 2, BY = 27, PITCH = 8, WIN = 7.2;
           var ride = function () { return r.on ? r.a + moved : r.a - moved; }, done = function () { return moved === r.b; };
           var face = function (i) { return CROWDS[crowd][i % 10]; };
 
@@ -128,7 +128,7 @@
               var p = [2.5 + (i % 10) * PITCH + (i % 10 >= 5 ? 1.6 : 0), i >= 10 ? 4 : 16];
               out += '<div style="position:absolute;left:' + p[0] + 'cqw;top:' + p[1] + 'cqw;width:' + WIN + 'cqw;height:8cqw;box-sizing:border-box;border-radius:1.6cqw 1.6cqw .8cqw .8cqw;border:.4cqw solid ' + K.EDGE + ';background:' + (sad ? '#ffb3a6' : fresh ? '#fff3b0' : '#e8f7ff') + (empty ? ';border-style:dashed' : '') + ';display:flex;align-items:flex-end;justify-content:center;padding-bottom:.5cqw">'
                 + (here ? '<span style="display:inline-block' + (ring ? ';animation:sk-wiggle .7s ease-in-out infinite' : '') + '">' + rider(face(i), 5.2) + '</span>' : '')
-                + (here && ring ? '<span style="position:absolute;right:-.9cqw;top:-1.6cqw;font-size:3cqw;line-height:1">🔔</span>' : '') + '</div>';
+                + (here && ring ? '<span style="position:absolute;right:' + (loud ? '-1.4cqw;top:-2.6cqw;font-size:4.8cqw' : '-.9cqw;top:-1.6cqw;font-size:3cqw') + ';line-height:1">🔔</span>' : '') + '</div>';
             }
             var showAll = teach === 2 || counted, led = (r.on ? r.a + ' + ' + r.b : r.a + ' − ' + r.b) + ' = ' + (won ? r.ans : n ? n : '?');
             return '<div style="position:relative;width:100%;height:100%">'
@@ -150,11 +150,11 @@
             if (won) return;
             if (!started) { busSp.pop(); sound('pop'); tell(picked ? 'Ring the bell first!' : 'Pick a color first!'); return; }
             if (r.on) { if (moved < 1) { busSp.shake(); sound('no'); tell('They are staying on. Tap the line!'); return; } step(-1); }
-            else { if (moved >= r.b) { busSp.shake(); sound('no'); tell('No more bells. Now the tickets!'); return; } busSp.shake(); sound('no'); tell('Tap someone with a bell!'); }
+            else { if (moved >= r.b) { busSp.shake(); sound('no'); tell('No more bells. Now the tickets!'); return; } loud = true; draw(); busSp.shake(); sound('no'); tell('Tap someone with a bell!'); sk.after(900, function () { loud = false; if (!won) draw(); }); }   // the bells grow, so the eye finds them
           } });
           // hopping off: the tap has to land on a rider with a bell. The see-through button `hop` sits on the next one to go (for keyboards, the robot and the lesson's hand)
           var hop = r.on ? null : stage.sprite({ id: 'hop', html: '<div class="lk-hot"></div>', w: 9.6, h: 10, x: 50, y: 40, z: 10, hidden: true, label: 'A rider with a bell. Tap to hop off.', tap: function () { if (won || !started || moved >= r.b) return; step(1); } });
-          if (!r.on) K.touch(stage, { x: BX, y: BY, w: 96, h: 26, z: 9, on: function () { return started && !won && moved < r.b; }, tap: function (x, y) { for (var i = r.a - r.b; i < r.a - moved; i++) { var p = seatAt(i); if (Math.abs(p[0] - x) < 4.2 && Math.abs(p[1] - y) < 5.4) return 'hop'; } return null; } });
+          if (!r.on) K.touch(stage, { x: BX, y: BY, w: 96, h: 26, z: 9, on: function () { return started && !won && moved < r.b; }, tap: function (x, y) { for (var i = r.a - r.b; i < r.a - moved; i++) { var p = seatAt(i); if (Math.abs(p[0] - x) < 4.2 && Math.abs(p[1] - y) < 5.4) return 'hop'; } return 'bus'; } });   // anywhere else: the bus shakes and its bells grow
           var drv = stage.sprite({ emoji: DRIVERS[driver], size: 8.8, x: BX + 90, y: BY + 20, z: 6, label: 'The driver' });
 
           // the bus stop: whoever is waiting (or has just got off) stands here
