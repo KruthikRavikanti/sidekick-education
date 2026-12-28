@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.NS.C.7-4",
+  "title": "Cold Front: Two Questions",
+  "emoji": "❄",
+  "premise": "Same three numbers, two questions. Hang each tag where it belongs before the report goes out.",
+  "idea": "Three numbers hang as bars from the line of 0. The child hangs one tag for order (highest or lowest) and one for size (farthest from 0 or closest). The longest bar under 0 is the lowest number, so the tag for the highest number visibly sinks to the bottom when it is hung on -30.",
+  "author": "Claude (shell)",
+  "shell": "coldfront"
+}

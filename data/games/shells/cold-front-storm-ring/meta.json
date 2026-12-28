@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.NS.C.7-3",
+  "title": "Cold Front: Storm Ring",
+  "emoji": "❄",
+  "premise": "The radio tower stands at 0. Grow the ring until it just reaches the city.",
+  "idea": "A radar ring grows out of the tower at 0. Its size when it touches the city at -8 is |-8|, and it touches 8 on the other side at the same moment. A reading of -8 makes the ring fold up, and for |x| = 5 both sides need a flag, so absolute value is a distance and not a rule about signs.",
+  "author": "Claude (shell)",
+  "shell": "coldfront"
+}

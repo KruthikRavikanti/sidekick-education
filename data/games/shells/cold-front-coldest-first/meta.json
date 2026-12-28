@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.NS.C.7-2",
+  "title": "Cold Front: Coldest First",
+  "emoji": "❄",
+  "premise": "The snow is coming. Draw the cold front across the map, then write the headline.",
+  "idea": "The child drags a cold front through the cities from coldest to warmest while the ticker writes the matching statement, link by link. In the headline rounds the child builds number, sign, number by hand. A front that starts at -3 has to run backward to -7, and that link turns red.",
+  "author": "Claude (shell)",
+  "shell": "coldfront"
+}

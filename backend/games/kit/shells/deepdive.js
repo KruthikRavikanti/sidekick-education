@@ -67,7 +67,9 @@
   };
 
   /* ================================================================ write the order: a sign and an amount */
-  var AS = { sea: ['ft', '#ffb547', '#4fe0d0'], money: ['$', '#ffd54a', '#ff7a6b'], temp: ['°C', '#ff7a5c', '#8fd8ff'] };
+  var AS = { sea: ['ft', '#ffb547', '#4fe0d0', 'above', 'below', 'sea level'], money: ['$', '#ffd54a', '#ff7a6b', 'saved', 'owed', '$0'], temp: ['°C', '#ff7a5c', '#8fd8ff', 'warm', 'frost', '0 °C'] };
+  // words on the picture for the two sides of 0
+  var sides = function (x, a, b) { var w = Math.max(a.length, b.length) * 2.5 + 3, q = function (y) { return D.rect(x - w / 2, y, w, 6.2, 'rgba(8,18,46,.78)', 2); }; return q(SEA - 9) + K.txt(x, SEA - 4.4, a, 4.4, '#ffe3b0') + q(SEA + 3.4) + K.txt(x, SEA + 8, b, 4.4, '#b9fff4'); };
   function dive(X) {
     var r = X.r, st = X.stage, d = X.d, U = 4.4, A = AS[r.as], Bk = K.view(X, 0, 0, 100, 124, 2, true), Mv = K.view(X, 0, 0, 100, 124, 5, true), at = 0, taps = 0, Y = function (v) { return SEA - v / r.step * U; };
     var face = function (v) { return r.as === 'money' ? (v < 0 ? '−' : '') + '$' + Math.abs(v) : num(v) + (r.as === 'temp' ? '°' : ' ft'); };
@@ -92,7 +94,7 @@
           s += D.line(62, Y(r.ans), 70, Y(r.ans), '#ffffff', 0.5, 'stroke-dasharray="1.2 1.2"') + P.glow(77, Y(r.ans), 9, '#ffffff', 0.35) + (got ? '' : D.pic(r.who, 77, Y(r.ans), 9, 'class="k-bob"'));
           if (X.teach >= 2 || X.help) s += D.arrow(66, SEA, 66, Y(r.ans) + (r.ans < 0 ? -2 : 2), '#ffffff', 0.7) + D.text(69, (SEA + Y(r.ans)) / 2 + 1.6, Math.abs(r.ans) + (r.as === 'money' ? '' : r.as === 'temp' ? '°' : ' ft'), 4.4, '#ffffff', 'start');
         }
-        s += D.line(30, SEA, 46, SEA, '#ffffff', 0.7) + zeroTag(29); Bk.set(s);
+        s += D.line(30, SEA, 46, SEA, '#ffffff', 0.7) + zeroTag(29); if (X.started()) s += sides(12, A[3], A[4]) + (r.as === 'sea' ? D.text(12, SEA + 1.700, 'sea level', 4, '#ffffff') : ''); Bk.set(s);
         if (q('.skin').getAttribute('data-c') !== c) { q('.skin').setAttribute('data-c', c); q('.skin').innerHTML = pod(c, X.pick()); }
         slip.set(face(d.n), d.a ? (d.s < 0 && d.a ? 'minus' : 'plus') + ' ' + d.a : 'your order', 6);
       },
@@ -163,7 +165,7 @@
           s += D.rect(90, 27.4, 9, 8, '#ffffff', 2) + K.txt(94.5, 33.2, num(r.flip), r.snap < 1 || r.flip < 0 ? 4.4 : 5.6, '#14181f') + D.text(98.4, 40.6, r.minus === 1 ? '1 flip' : r.minus + ' flips', 4.2, '#ffffff', 'end');
           if (help && r.flip) s += D.arrow(30 - 4, SEA, 26, Y(r.flip), TEAL, 0.7) + D.arrow(26, SEA, 26, Y(-r.flip), TEAL, 0.7) + D.text(23.6, (SEA + Y(r.flip)) / 2 + 1.6, Math.abs(r.flip), 4.6, TEAL, 'end') + D.text(23.6, (SEA + Y(-r.flip)) / 2 + 1.6, Math.abs(r.flip), 4.6, TEAL, 'end');
         }
-        s += D.line(30, SEA, 46, SEA, '#ffffff', 0.7) + zeroTag(30.4, 3.2); V.set(s);
+        s += D.line(30, SEA, 46, SEA, '#ffffff', 0.7) + zeroTag(30.4, 3.2) + (X.started() ? D.text(82, SEA + 1.6, 'mirror', 4.6, '#ffffff') : ''); V.set(s);
         if (skin.getAttribute('data-c') !== c) { skin.setAttribute('data-c', c); skin.innerHTML = pod(c, X.pick(), 0.92); }
         if (X.started() && (X.teach >= 1 || X.help) && !X.won()) tryIt.show(); else tryIt.hide();
       },
@@ -195,11 +197,11 @@
         if (up) {
           s += tower(33, U, 6, 0.2 + X.memo.wins * 0.17 + taps * 0.15) + wave() + D.line(rx, Y(6), rx, Y(-6), '#ffffff', 0.9);
           for (i = -6; i <= 6; i++) { s += D.line(rx - 1.6, Y(i), rx + 1.6, Y(i), '#ffffff', 0.7); if (i) s += D.text(rx + 3, Y(i) + 1.6, num(i), 4.4, '#ffffff', 'start'); if (help && X.started() && i < 6) for (j = 1; j < 4; j++) s += D.line(rx - (j === 2 ? 1.1 : 0.7), Y(i + j / 4), rx + (j === 2 ? 1.1 : 0.7), Y(i + j / 4), '#ffffff', 0.35, 'opacity=".8"'); }
-          s += D.line(rx - 6, SEA, rx, SEA, '#ffffff', 0.7) + zeroTag(rx + 5.4, 3.1);
+          s += D.line(rx - 6, SEA, rx, SEA, '#ffffff', 0.7) + zeroTag(rx + 5.4, 3.1) + (X.started() ? sides(11.4, 'above 0', 'below 0') : '');
         } else {
           s += P.beam(50, 41, 6, 34, 16, '#ffe6a8') + '<path d="M47 62l1 -17h4l1 17z" fill="#f4f7fb"/><path d="M47.500 56h5M47.900 50h4.200" stroke="#e85d4a" stroke-width="2.200"/>' + D.rect(48, 41, 4, 4, '#ffe6a8', 0.5) + D.poly([[47.4, 41], [52.6, 41], [50, 37.6]], '#e85d4a') + P.glow(50, 43, 10, '#ffe6a8', 0.8) + wave();
           s += D.line(XX(-M), 75, XX(M), 75, '#ffffff', 0.8) + D.path('M' + (XX(-M) - 1.4) + ' 75l2.4 -1.6v3.2zM' + (XX(M) + 1.4) + ' 75l-2.4 -1.6v3.2z', '#ffffff');
-          for (i = -M; i <= M; i++) { s += D.line(XX(i), 73.4, XX(i), 76.6, '#ffffff', 0.7) + (X.started() ? D.text(XX(i), 82.4, num(i), i ? 4.6 : 5.6, i ? '#ffffff' : AMB) : ''); if (help && i < M) for (j = 1; j < 4; j++) s += D.line(XX(i + j / 4), j === 2 ? 74 : 74.3, XX(i + j / 4), j === 2 ? 76 : 75.7, '#ffffff', 0.35, 'opacity=".8"'); }
+          for (i = -M; i <= M; i++) { s += D.line(XX(i), 73.4, XX(i), 76.6, '#ffffff', 0.7) + (X.started() ? D.text(XX(i), 82.4, num(i), i ? 4.6 : 5.6, i ? '#ffffff' : AMB) + (i ? '' : D.text(50, 88.6, 'lighthouse', 4, AMB) + D.text(24, 88.6, '◂ minus', 4.4, '#b9fff4') + D.text(76, 88.6, 'plus ▸', 4.4, '#ffe3b0')) : ''); if (help && i < M) for (j = 1; j < 4; j++) s += D.line(XX(i + j / 4), j === 2 ? 74 : 74.3, XX(i + j / 4), j === 2 ? 76 : 75.7, '#ffffff', 0.35, 'opacity=".8"'); }
         }
         r.ans.forEach(function (v, i) {
           var here = d.p[i], on = X.started() && (sel === i || !two); c = C[i];
@@ -221,7 +223,7 @@
   S.shell.add('deepdive', function (spec) {
     var times = function (id, n) { return n > 0 ? [{ tap: id, times: n }] : []; }, same = function (a, b) { return a.length === b.length && a.every(function (v, i) { return v === b[i]; }); };
     return K.build('deepdive', spec, {
-      picks: ['⚓', '🧭', '🦑', '🐚', '💎', '🌊'], pickKey: 'badges', pickLabel: 'Put this badge on the pod', lines: ['Pick a badge for the pod.', 'Wake it up. Tap 3 times.'], intro: 'Pick a badge for the pod.', emoji: '🌊', hostLabel: 'The tower captain', done: 'The whole tower is awake.', last: 'Last dive. No help this time.', askSize: 4.3, cheerAt: [50, 30],
+      picks: ['⚓', '🧭', '🦑', '🐚', '💎', '🌊'], pickKey: 'badges', pickLabel: 'Put this badge on the pod', lines: ['Pick a badge for the pod.', 'Wake it up. Tap 3 times.'], intro: 'Pick a badge for the pod. Then wake it up.', emoji: '🌊', hostLabel: 'The tower captain', done: 'The whole tower is awake.', last: 'Last dive. No help this time.', askSize: 4.3, cheerAt: [50, 30],
       read: function (o, name) {
         var kind = o.dive != null ? 'dive' : o.zero != null ? 'zero' : o.flip != null ? 'flip' : o.land != null ? 'land' : '', isn = function (v, m, k) { return typeof v === 'number' && Math.abs(v) <= m && Math.abs(v / k - Math.round(v / k)) < 1e-9; }, r;
         if (!kind) fail('deepdive', name + ' needs one of `dive`, `zero`, `flip`, `land`');
