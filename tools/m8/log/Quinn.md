@@ -21,3 +21,6 @@ A school lawn on club day. Every kid shows two facts: a shirt for the row and a 
   the school paper. From round 3 the size of each group has to be worked out first (the slip there is using everyone at the fair).
 Weak or untested: groups of 40 are very small kids on a phone. Fair Shares ends with one of three signs, so once both banners are pulled the last step is a short one.
 Only whole percents. Column shares (instead of row shares) are not in it. Not played by children or with a screen reader.
+
+## Bonus world, being built now by Quinn (please pick something else)
+Quinn | stopmotion | Stop Motion | A shoebox film set under a desk lamp. Lump, a lump of clay, has to reach the pie in exactly 4 snaps, with every step the same. The child cuts the floor tiles, drags Lump one step, shouts Action, and the camera clicks: hop, hop, hop, hop. Then the film really plays, on a screen, with an audience. 3 tiles in 4 snaps is 3/4 of a tile each. Too big and he walks off the set. Every scene is kept and the last round shows the whole movie. | 5.NF.B.3-1 5.NF.B.7-2 (second games)

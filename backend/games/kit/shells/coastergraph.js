@@ -129,6 +129,7 @@
       win: function (G) { var r = G.r; return r.sketch ? 'Your line tells the whole story.' : r.ride === 'speed' ? 'The graph shows speed, not hills. Up means faster.' : 'Up means leaving, flat means stopped, down means coming back.'; },
       why: function (G) { var r = G.r; return r.sketch ? PLACE[r.sketch].unit : r.ride === 'speed' ? 'That track looks like the graph. But the graph is speed, not a hill.' : 'Flat is not flat ground, and down is not downhill. Read the label: distance.'; },
       steps: function (G, slip) { var r = G.r, v = slip ? r.trap : r.ans; if (r.sketch) return v.map(function (l, i) { return { tap: 'c' + i + '_' + l }; }); return v.map(function (k, i) { return { drag: 't_' + k, to: 'slot' + i }; }).slice(r.given); },
+      how: function (G) { var r = G.r; return r.sketch ? ['This line is a remote control. Doug does what it says.', { at: 3, say: 'Slide across the board. Up is ' + PLACE[r.sketch].up + '.' }, { at: 5, say: 'Flat means nothing changes.' }] : r.ride === 'speed' ? ['The board shows speed. Each box is one part of the ride.', { at: 1, say: 'Drag a piece under each part. The train does the rest.' }] : ['The board shows how far the car is from the station.', { at: 1, say: 'Drag a move under each part.' }]; },
       // the lesson: one line where the graph first goes up, stays flat or goes down, said while that piece lands (or that stretch is drawn)
       lesson: function (G) {
         var r = G.r, out = [], met = {}, k, w, W;
