@@ -51,3 +51,4 @@ tools/m8 because I only save worlds and my log; the idea is `getScreenCTM()` for
   he had found; now he stands beside the tunnels and all three numbers can be read (Dig the Answer, Draw the Map, Write It in Stone). The first how-to line of round 1 was skipped, it is back. New: the old skull in the corner of the
   soil only sleeps. It snores after every story, and after the last one it wakes up in a nightcap, yawns, says "Nice stories. Five more minutes, please." and sinks back. Still weak: Rooms for Everyone has a line to write, rooms to
   dig and a cart to deal, on one small screen.
+
