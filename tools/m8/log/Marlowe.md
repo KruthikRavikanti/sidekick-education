@@ -40,4 +40,4 @@ Marlowe | snowglobe | Snow Globe | A penguin lives in a giant snow globe with le
 - Weak: Ten Mice uses plus and minus keys for the cheese (a tap or a swipe on the plate works too).
 
 ## Lessons
-- All 18 games have their own `lesson` lines and pass lesson.py. In the toast game the hand now touches a corner and takes a marshmallow, one by one.
+- All 18 games have their own `lesson` lines (why, after two misses) and `how` lines (what to do, for "Watch one first!"), and most questions now have a small reason in them. In the toast game the hand touches a corner and takes a marshmallow, one by one.

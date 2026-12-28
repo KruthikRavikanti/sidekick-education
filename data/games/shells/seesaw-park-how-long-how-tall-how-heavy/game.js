@@ -11,14 +11,14 @@ Sidekick.game(Sidekick.shell({
   hint: "Long: use the ribbon. Tall: use the pole. Heavy: use stones.",
   tag: "says_big_for_everything",
   rounds: [
-    { thing: "croc", word: "long", trap: "tall" },
-    { thing: "giraffe", word: "tall", trap: "long" },
-    { thing: "elephant", word: "heavy", trap: "tall" },
-    { thing: "sausage", word: "tall", trap: "long" },
+    { thing: "croc", word: "long", trap: "tall", ask: "The crocodile needs a new bed. How long is she?" },
+    { thing: "giraffe", word: "tall", trap: "long", ask: "We are building a barn door. How tall is the giraffe?" },
+    { thing: "elephant", word: "heavy", trap: "tall", ask: "Can the boat carry her? How heavy is the elephant?" },
+    { thing: "sausage", word: "tall", trap: "long", ask: "His dog house needs a door. How tall is he?" },
     { alt: [
-      { thing: "giraffe", word: "long", trap: "tall" },
-      { thing: "croc", word: "heavy", trap: "long" },
-      { thing: "flamingo", word: "tall", trap: "heavy" }
+      { thing: "giraffe", word: "long", trap: "tall", ask: "The giraffe wants a blanket. How long is he?" },
+      { thing: "croc", word: "heavy", trap: "long", ask: "Can the raft hold her? How heavy is the crocodile?" },
+      { thing: "flamingo", word: "tall", trap: "heavy", ask: "The flamingo wants a tall mirror. How tall is she?" }
     ] }
   ],
 }));
