@@ -5,7 +5,7 @@ Sidekick.game(Sidekick.shell({
   shell: "garden",
   title: "Garden Plots: Seed Count",
   emoji: "🌻",
-  premise: "The holes are dug. Buy one seed for every hole!",
+  premise: "Every bunny has its own row. Get one seed ready for every hole!",
   outro: "Count by rows. Do not stop one row early.",
   hint: "Count one row. Then count by that number, once for every row.",
   tag: "one_row_short",

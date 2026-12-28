@@ -5,7 +5,7 @@ Sidekick.game(Sidekick.shell({
   shell: "garden",
   title: "Garden Plots: Fence It",
   emoji: "🌻",
-  premise: "This bed is big! Cut it in two with the fence, then buy the seeds.",
+  premise: "This bed is big! A little fence cuts it into two easy beds.",
   outro: "Cut a big bed in two. Add both parts.",
   hint: "Find the seeds for the top part. Then the bottom part. Put them together.",
   tag: "multiplies_one_part",

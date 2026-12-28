@@ -5,7 +5,7 @@ Sidekick.game(Sidekick.shell({
   shell: "garden",
   title: "Garden Plots: Rows Of",
   emoji: "🌻",
-  premise: "Plant a garden! Make the rows just right.",
+  premise: "Bunnies come to lunch! Pull the bed until every bunny has its own row.",
   outro: "3 rows of 4 means 4, three times.",
   hint: "How many rows? How many in each row?",
   tag: "adds_the_two_numbers",

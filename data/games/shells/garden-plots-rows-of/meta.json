@@ -2,8 +2,8 @@
   "subskillId": "3.OA.A.1-1",
   "title": "Garden Plots: Rows Of",
   "emoji": "🌻",
-  "premise": "Plant a garden! Make the rows just right.",
-  "idea": "Reading a product as equal groups: \"3 rows of 4\" is built as a garden bed by adding rows and plants in a row. The bed is the answer; no number is typed. After a miss the bed the child made is read back. Reading 3 x 4 as 3 + 4, one row of 7, is the known slip.",
+  "premise": "Bunnies come to lunch! Pull the bed until every bunny has its own row.",
+  "idea": "Reading a product as equal groups: \"3 rows of 4\" is lunch for 3 bunnies, 4 plants for each. The child pulls the corner of a garden bed with a finger; it gets longer and wider and plants pop up in it. The bed is the answer and no number is typed. Then every bunny eats along its own row. Reading 3 x 4 as 3 + 4 makes one row of 7: one bunny eats it all and the others have no row, and that is the known slip.",
   "author": "claude-stand-in",
   "shell": "garden"
 }

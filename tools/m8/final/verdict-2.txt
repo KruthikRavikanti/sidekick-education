@@ -13,7 +13,7 @@ drop-day-resale-watch | FAB | Hook the tape on the old price or the new one, and
 expedition-string-on-the-map | FAB | String on a ruler, then the goat walks exactly that far. Cocoa all over the map.
 firefly-night-digit-lights | FAB | The 1 in 15 fills a whole lantern. Place value you can catch.
 food-truck-night-ballpark-hatch | GOOD | Silly answers go splat. The keys do most of the work until then.
-garden-plots-seed-count | MID | Hands only press +10 and +1. Planting row by row would make it FAB.
+garden-plots-seed-count | FAB | was MID, bunnies sow the rows, and one row short leaves the last bunny without lunch
 go-viral-count-the-views | GOOD | Each step melts the sum and the dots show it. Tapping steps is close to choosing.
 grow-lab-ten-times-as-much | GOOD | Digits slide, the frog grows. Only two keys, and the lab is a little empty.
 hot-air-balloon-cancel-the-gust | GOOD | The balloon stays or drifts. Two keys to press; heaving the bags in by hand would lift it.

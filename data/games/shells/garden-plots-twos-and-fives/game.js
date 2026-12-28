@@ -5,7 +5,7 @@ Sidekick.game(Sidekick.shell({
   shell: "garden",
   title: "Garden Plots: Twos and Fives",
   emoji: "🌷",
-  premise: "Rows of 2 and rows of 5. Count the seeds by twos or by fives, then buy them.",
+  premise: "Rows of 2 and rows of 5. Count by twos or by fives, then send the bunnies out to sow.",
   outro: "Count by twos or by fives, once for every row.",
   hint: "Count one row. Then count by that number, once for every row.",
   tag: "adds_the_two_numbers",

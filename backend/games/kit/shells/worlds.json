@@ -10719,43 +10719,51 @@
  },
  "garden": {
   "name": "Garden Plots",
-  "oneLine": "Plant a bed in equal rows, or buy exactly the seeds it needs and split it with a fence.",
+  "oneLine": "Bunnies come to lunch, one for every row: pull the bed to size, or get the seeds ready and let them sow.",
   "actions": [
-   "build",
-   "add-one",
-   "split"
+   "slide",
+   "draw",
+   "split",
+   "aim"
   ],
   "models": [
    "array",
-   "equal-groups"
+   "equal-groups",
+   "ten-frame"
   ],
   "topics": [
-   "multiplication"
+   "multiplication",
+   "addition"
   ],
   "numbers": [
-   "to-10"
+   "to-10",
+   "to-100"
   ],
   "places": [
-   "farm-garden"
+   "farm-garden",
+   "animals"
   ],
   "moods": [
-   "cozy",
-   "builder"
+   "silly",
+   "cozy"
   ],
   "tone": "playful",
   "heroes": [
-   "rabbit gardener"
+   "hungry bunnies",
+   "an old rabbit in a straw hat"
   ],
   "things": [
    "garden bed",
-   "seed packet",
-   "seed hole",
+   "bed corner to pull",
+   "seed tray of tens",
+   "bag of seeds",
+   "little fence",
    "sunflower",
    "carrot",
-   "garden fence",
-   "tree"
+   "round door in a hill",
+   "talking flower pot"
   ],
-  "shows": "Rows of the same size are times, and a big bed can be cut into two easier beds.",
+  "shows": "Times is equal rows, one bunny for each. A big bed pulled apart is two easy facts added up.",
   "bestFor": "multiplication as rows, facts to 6 × 9, splitting a fact in two",
   "notFor": "more than 6 rows or 9 in a row, division, missing factors",
   "swap": {
@@ -10765,14 +10773,13 @@
   },
   "kinds": {
    "grow": {
-    "does": "Add rows and plants in a row until the bed is the one asked for, such as 3 rows of 4.",
+    "does": "Pull the corner of a bed until it has the rows and the plants in a row asked for, such as 3 × 4.",
     "keys": [
      "grow",
      "trap"
     ],
     "actions": [
-     "build",
-     "add-one"
+     "slide"
     ],
     "models": [
      "array",
@@ -10786,24 +10793,30 @@
     ]
    },
    "seeds": {
-    "does": "Buy a seed for every hole in tens and ones. A fence can cut the bed into two smaller beds.",
+    "does": "Lead bunnies along the rows to sow; later put all the seeds on a tray of tens and watch. A fence can cut the bed.",
     "keys": [
      "seeds",
+     "fence",
      "trap"
     ],
     "actions": [
-     "add-one",
-     "split"
+     "draw",
+     "slide",
+     "split",
+     "aim"
     ],
     "models": [
      "array",
-     "equal-groups"
+     "equal-groups",
+     "ten-frame"
     ],
     "topics": [
-     "multiplication"
+     "multiplication",
+     "addition"
     ],
     "numbers": [
-     "to-10"
+     "to-10",
+     "to-100"
     ]
    }
   }
