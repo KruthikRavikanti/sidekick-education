@@ -8,3 +8,11 @@ A film crew with a drone. The number line is the ground, the film is time, and r
 - Flip the Whole Reel (7.NS.A.2-3): stretch both new arrows after a warp of -2. Round 3 chains two warps in any order.
 Weak: dividing only goes to halves. Fractions like -2/3 are not in it. On a small phone one meter is about 4 pixels when the line runs to 40, so the plus and minus keys matter there.
 Tested with the robot and by looking at pictures, not with a child.
+
+## Loop Station (loopstation.js), 3 games, grades 7 and 8
+A 1970s music studio. Each digit is a note, so a decimal is a tune. The shell makes its own notes, drums and cymbal, in the sound the child picks.
+- Catch the Loop (7.NS.A.2-4): long division as a beat machine. Leftovers plug into a wheel, and a cable that comes back to a used plug is the loop.
+- Never the Same Twice (8.NS.A.1-1): wrap digits round a drum. Rows match for a loop, run out for an ending, and never match for π or √2. One round compares π with 3.14.
+- Peel the Tails (8.NS.A.1-2): slide a copy, match the tails, peel them off, build the fraction from tiles by drag and drop.
+Weak: Catch the Loop takes many taps for 1/7 if the child uses the keys and not the drag. Peel the Tails leaves 1.5 over 9 in round 4, which the win line then turns into 1/6.
+The tunes were not listened to by a person. I only know the notes are scheduled and that the sound button mutes them in code.

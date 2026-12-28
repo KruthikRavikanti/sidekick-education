@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.NS.A.1-2",
+  "title": "Loop Station: Peel the Tails",
+  "emoji": "💿",
+  "premise": "This decimal goes on forever. Slide a copy of it, peel off the endless tails, and fit it into one fraction.",
+  "idea": "Two copies of an endless decimal lie on two tapes. Each slide of the top one is times 10. When the tails match, the child peels them both off, and a whole number is left. 100 copies minus 1 copy is 99 copies, so the child builds 27 over 99 from tiles and not 27 over 100.",
+  "author": "Claude (shell)",
+  "shell": "loopstation"
+}

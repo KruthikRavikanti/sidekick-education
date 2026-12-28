@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.NS.A.2-4",
+  "title": "Loop Station: Catch the Loop",
+  "emoji": "🎹",
+  "premise": "Every fraction hides a tune. Print it one digit at a time, and find out if it ends or loops forever.",
+  "idea": "Long division becomes a beat machine. Ten times the leftover is laid out in bars, the child lights every full bar and prints that digit, and the new leftover plugs into a wheel. When a cable comes back to a plug it has used, the loop can be seen and heard. When the leftover is 0, the tune ends.",
+  "author": "Claude (shell)",
+  "shell": "loopstation"
+}
