@@ -38,6 +38,8 @@
   // the number of views at the top grows with every win, by powers of course
   var views = function (X) { return D.rect(23, 0.2, 43, 6.4, 'rgba(255,255,255,.75)', 3.2) + D.pic('👀', 27.4, 3.4, 4.4) + K.txt(31, 5, VIEWS[Math.min(5, X.memo.wins)], 4.2, INK, 'start'); };
   function end(X) { if (X.index !== X.total - 1) return; var st = X.stage, W = K.view(X, 0, 0, 100, 124, 1, true), o = '', i; for (i = 0; i < 90; i++) o += D.rect((i * 37 + 5) % 100, 100 + (i * 23) % 24, 1.5, 2, i % 3 ? '#fff3a8' : HOT, 0.3, 'class="k-pop" style="animation-delay:' + (i % 30) * 0.05 + 's"'); W.set(o); X.sk.after(500, function () { fx.finale(X, [HOT, GOLD, TEAL, '#ffffff']); fx.weather(st, 'confetti', { rate: 1.4, colors: [HOT, GOLD, TEAL, '#ffffff'] }); }); }
+  // what the world says about the post after a win: one line for every round, so nothing is said twice
+  var buzz = function (X, list) { X.say(list[X.index % list.length]); };
   var toy = function (X, fn) { X.play({ html: '<div style="width:100%;height:100%"></div>', w: 40, h: 46, x: 50, y: 60, label: 'The post', hand: [56, 66], onTap: fn }); };
   // before the first round: a phone and the post, liked three times
   var post = function (X, n) { var s = '', i; for (i = 0; i < n * 3; i++) s += D.pic('💗', 50 + Math.cos(i * 2.3) * (17 + i), 58 + Math.sin(i * 2.3) * (15 + i), 7, 'class="k-pop"'); return P.glow(50, 60, 40, '#ffffff', 0.9) + '<g class="k-bob">' + phone(50, 61, 25 + n * 2, '#ffe9f1', X.step() ? X.pick() : '💬') + '</g>' + s; };
@@ -83,7 +85,7 @@
       },
       point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null; if (d.m.indexOf('+') >= 0 || d.m.length > r.e - 1) return [11, 117]; return d.m.length < r.e - 1 ? [42, 117] : null; },
       miss: function () { var plus = d.m.indexOf('+') >= 0; fx.shake(st, 0.8); X.say(half ? (plus ? 'More than one screen? Halves of halves get smaller.' : 'Count the halves: the small 3 asks for ' + r.e + ' of them.') : plus ? 'Only you did the sharing. In a power, everyone shares.' : d.m.length + 1 < r.e ? 'It stops at wave ' + (d.m.length + 1) + '. The small number asks for more.' : 'That is one wave too many.'); X.later(5200, function () { X.say(X.askFor()); }); },
-      win: function () { [0, 1, 2].forEach(function (i) { X.sk.after(150 + i * 260, function () { fx.boom(st, 'firework', [26, 74, 50][i], [50, 56, 40][i], { size: 0.8, colors: [HOT, GOLD, '#ffffff'] }); }); }); X.say(half ? 'Tiny, but still on the screen.' : 'Your neighbor just showed it to you.'); end(X); }
+      win: function () { [0, 1, 2].forEach(function (i) { X.sk.after(150 + i * 260, function () { fx.boom(st, 'firework', [26, 74, 50][i], [50, 56, 40][i], { size: 0.8, colors: [HOT, GOLD, '#ffffff'] }); }); }); if (half) X.say('Tiny, but still on the screen.'); else buzz(X, ['Your neighbor just showed it to you.', 'Your dentist liked it. Twice.', 'It is on a T-shirt now.', 'Someone put it on a cake.', 'It is on the news. They called you Bob.']); end(X); }
     };
   }
 
@@ -97,14 +99,14 @@
     return {
       draw: function () {
         var s = views(X) + glass(), i, n = r.e, w = Math.min(15, 90 / n), help = X.teach >= 1 || X.help || X.won(), c = [HOT, '#f0672f', TEAL, '#7a4fd0', '#d9258f', '#1c7fd6'], line = '';
-        for (i = 0; i < n; i++) { var x = 50 + (i + 0.5 - n / 2) * w; s += D.rect(x - w * 0.36, 28, w * 0.72, 11, c[i % 6], 2.2) + K.txt(x, 35.8, r.b, 6.4, '#ffffff') + (i ? K.txt(x - w / 2, 35.6, '×', 5.4, INK) : ''); if (help) s += D.text(x, 43.6, 'wave ' + (i + 1), Math.min(4, w * 0.3 + 0.6), '#8a3a52', 'middle', '#ffffff'); }
+        for (i = 0; i < n; i++) { var x = 50 + (i + 0.5 - n / 2) * w; s += D.rect(x - w * 0.36, 28, w * 0.72, 11, c[i % 6], 2.2) + K.txt(x, 35.8, r.b, 6.4, '#ffffff') + (i ? K.txt(x - w / 2, 35.6, '×', 5.4, INK) : ''); if (help) s += D.text(x, 43.4, n > 3 ? i + 1 : 'wave ' + (i + 1), n > 3 ? 4.2 : 4, '#8a3a52', 'middle', '#ffffff'); }
         s += D.rect(22, 50, 31, 34, '#ffffff', 4, 'stroke="' + INK + '" stroke-width=".8"') + K.txt(37.5, 76, d.b, 25, INK) + D.rect(57, 45, 22, 24, '#ffffff', 3.4, 'stroke="' + HOT + '" stroke-width="1"') + K.txt(68, 62.4, d.e, 16, HOT);
         s += D.text(37.5, 88.6, 'the number', 4.2, INK, 'middle', '#ffffff') + D.text(75, 74, 'how many times', 4.2, HOT, 'middle', '#ffffff');
         if (shown) { for (i = 0; i < d.e; i++) line += (i ? ' × ' : '') + d.b; s += D.rect(4, 89.8, 92, 8, '#fff0d6', 2) + K.txt(50, 95.4, 'You wrote ' + line, d.e > 6 ? 4 : 4.8, INK); } V.set(s);
       },
       point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null; return d.b !== r.b ? [d.b < r.b ? 37 : 15, 113] : d.e !== r.e ? [d.e < r.e ? 89 : 67, 113] : null; },
       miss: function () { shown = true; fx.shake(st, 0.8); X.say(d.b === r.e && d.e === r.b ? 'Swapped. The big one is the number you multiply.' : d.b !== r.b ? 'Which number is multiplied each time?' : 'Count how many times ' + r.b + ' is there.'); X.later(5600, function () { shown = false; X.say(X.askFor()); }); },
-      win: function () { fx.boom(st, 'confetti', 50, 66, { n: 50, colors: [HOT, GOLD, TEAL, '#ffffff'] }); X.say('Short, sharp, shareable.'); end(X); }
+      win: function () { fx.boom(st, 'confetti', 50, 66, { n: 50, colors: [HOT, GOLD, TEAL, '#ffffff'] }); buzz(X, ['Short, sharp, shareable.', 'Two numbers. Zero scrolling.', 'Short, sharp, shareable.', 'Shorter than any comment by Grandpa.', 'Two numbers. Zero scrolling.']); end(X); }
     };
   }
 
@@ -149,7 +151,7 @@
       },
       point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null; if (d.log.length >= r.order.length) return null; if (d.log.length && d.t.length > 1 && d.off) return [52, 115]; var id = r.order[d.log.length], i = at(id), k, x; if (i < 0) return [52, 115]; x = 50 - (d.t.reduce(function (a, t) { return a + W(t) + 1.6; }, -1.6)) / 2; for (k = 0; k < i; k++) x += W(d.t[k]) + 1.6; return [x + W(d.t[i]) / 2 + 1, 47]; },
       miss: function () { hurt = true; fx.shake(st, 0.9); X.say(d.t.length > 1 || d.t[0].e ? 'Not finished yet. Tap until one number is left.' : d.bad ? 'The small number got a bigger partner. It only belongs to ' + r.toks.filter(function (t) { return t.e; })[0].v + '.' : 'Powers first, then times, then plus and minus.'); X.later(5600, function () { hurt = false; X.say(X.askFor()); }); },
-      win: function () { fx.boom(st, 'confetti', 50, 48, { n: 50, colors: [HOT, GOLD, TEAL, '#ffffff'] }); fx.punch(st, 50, 46, 1.08); X.say('Counted right. The post is climbing.'); end(X); }
+      win: function () { fx.boom(st, 'confetti', 50, 48, { n: 50, colors: [HOT, GOLD, TEAL, '#ffffff'] }); fx.punch(st, 50, 46, 1.08); buzz(X, ['Counted right. The post is climbing.', 'Grandpa commented: “What is this?”', 'Your dentist wants a selfie.', 'Grandpa shared it. By accident.', 'Grandpa commented: “HOW DO I TURN THIS OFF”']); end(X); }
     };
   }
 
@@ -160,7 +162,7 @@
     var strip = function (n, b, c, sign) { var s = D.rect(-0.6, 0, n * F + 1.2, 11, INK, 1.4), i; for (i = 0; i < n; i++) s += D.rect(i * F + 0.3, 2, F - 0.6, 7, c, 0.8) + K.txt((i + 0.5) * F, 7.1, sign + b, b > 9 ? 3.1 : 4, '#ffffff'); for (i = 0; i < n * 2; i++) s += D.rect(i * F / 2 + 0.9, 0.5, 1.5, 0.9, '#ffe2ad', 0.2) + D.rect(i * F / 2 + 0.9, 9.6, 1.5, 0.9, '#ffe2ad', 0.2); return s; };
     Mv.set('<g class="sa" ' + move(0.9) + '>' + strip(A, r.b, TEAL, '×') + '</g><g class="sb" ' + move(0.9) + '>' + strip(B, r.b, over ? '#e2502f' : '#d9258f', over ? '÷' : '×') + '</g>'); var sa = Mv.sprite.el.querySelector('.sa'), sb = Mv.sprite.el.querySelector('.sb');
     var home = function () { on = false; put(sa, x0, 31); put(sb, x0, 48.5); sb.style.opacity = 1; }, gone = function () { sa.style.opacity = X.started() ? 1 : 0; sb.style.opacity = X.started() ? 1 : 0; };
-    var go = function () { on = true; put(sa, x0, 63.5); put(sb, over ? x0 + (A - B) * F : x0 + A * F, over ? 60 : 63.5); X.sk.after(950, function () { sound(over ? 'chop' : 'ding'); if (over) fx.boom(st, 'smoke', x0 + (A - B / 2) * F, 68, { n: 14, size: 0.7 }); }); };
+    var go = function () { on = true; put(sa, x0, 60.5); put(sb, over ? x0 + (A - B) * F : x0 + A * F, over ? 57 : 60.5); X.sk.after(950, function () { sound(over ? 'chop' : 'ding'); if (over) fx.boom(st, 'smoke', x0 + (A - B / 2) * F, 65, { n: 14, size: 0.7 }); }); };
     var bump = function (dv) { return function () { var v = d.n + dv; if (v < 0 || v > 12) { sound('no'); return; } d.n = v; d.moved = true; home(); sound('tick'); }; };
     X.key('less', '− 1 wave', 18, 30, false, 'One wave shorter', bump(-1), 4.6, 110.5, 12.5); X.key('more', '+ 1 wave', 82, 30, false, 'One wave longer', bump(1), 4.6, 110.5, 12.5);
     var bk = X.key('base', '', 50, 30, true, 'Change the big number', function () { d.b = d.b === r.b ? r.alt : r.b; d.moved = true; home(); sound('pop'); }, 4.6, 110.5, 12.5);
@@ -173,12 +175,12 @@
         if (!on) { put(sa, x0, 31); put(sb, x0, 48.5); }
         s += D.rect(x0 - 1.4, 80.4, 12 * F + 2.8, 12, 'rgba(43,20,36,.12)', 1.8, 'stroke="' + INK + '" stroke-width=".4" stroke-dasharray="1.6 1.2"') + '<g transform="translate(' + x0 + ' 81)">' + (d.n ? strip(d.n, d.b, HOT, '×') : '') + '</g>';
         s += D.text(x0, 78.4, 'your strip: ', 4.6, INK, 'start', '#ffffff') + K.txt(x0 + 28, 78.6, d.moved ? sup(d.b, d.n, 6.4) : '?', 6.4, HOT, 'start');
-        if (on || ok) for (k = 0; k <= (over ? A - B : A + B) && k <= 12; k += over ? A - B : A + B) s += D.line(x0 + k * F, 62, x0 + k * F, 95, TEAL, 0.7, 'stroke-dasharray="1.4 1.2"');
+        if (on || ok) for (k = 0; k <= (over ? A - B : A + B) && k <= 12; k += over ? A - B : A + B) s += D.line(x0 + k * F, 59, x0 + k * F, 95, TEAL, 0.7, 'stroke-dasharray="1.4 1.2"');
         V.set(s); bk.set({ html: K.tile('base ' + d.b, true, 5), w: 30, h: 12.5 });
       },
       point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved)) || on) return null; return d.b !== r.b ? [51, 116] : d.n === r.ans[1] ? null : d.n < r.ans[1] ? [84, 116] : [20, 116]; },
       miss: function () { go(); fx.shake(st, 0.6); X.say(d.b !== r.b ? 'Every frame still says ' + 'times ' + r.b + '. The base stays.' : d.n > r.ans[1] ? 'Your strip is longer than ' + (over ? 'what is left.' : 'all the waves together.') : 'Some waves do not fit on your strip.'); X.later(5600, function () { home(); X.say(X.askFor()); }); },
-      win: function () { go(); X.sk.after(1000, function () { fx.boom(st, 'confetti', x0 + r.ans[1] * F, 80, { n: 46, colors: [HOT, GOLD, TEAL, '#ffffff'] }); }); X.say(over ? 'Undone waves are gone. The rest stays.' : 'Frame by frame, it fits.'); end(X); }
+      win: function () { go(); X.sk.after(1000, function () { fx.boom(st, 'confetti', x0 + r.ans[1] * F, 80, { n: 46, colors: [HOT, GOLD, TEAL, '#ffffff'] }); }); buzz(X, over ? ['Undone waves are gone. The rest stays.', 'Undone waves are gone. The rest stays.', 'Good cut. Shorter is funnier.', 'One frame left. The shortest movie ever.', 'Good cut. Shorter is funnier.'] : ['Frame by frame, it fits.', 'Frame by frame, it fits.', 'One extra frame. Somebody blinked in it.', 'Frame by frame, it fits.', 'The full movie. Grandpa fell asleep.']); end(X); }
     };
   }
 
@@ -205,7 +207,7 @@
       },
       point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null; return d.z ? [90, 117] : d.s < 0 ? [67, 117] : d.k > r.e ? [17, 117] : d.k < r.e ? [43, 117] : null; },
       miss: function () { fx.shake(st, 0.8); X.say(d.z ? 'Deleted? Rewind to the start: one phone still has it.' : d.s < 0 ? num(-Math.pow(b, Math.abs(d.k))).slice(0, 5) + ' phones? Those are ghosts. Rewinding divides.' : d.k > r.e ? 'Not back far enough. Rewind more.' : 'Too far back.'); X.later(5600, function () { X.say(X.askFor()); }); },
-      win: function () { fx.boom(st, 'firework', 50, 52, { size: 1, colors: [HOT, GOLD, '#ffffff'] }); fx.boom(st, 'ring', 50, 54, { colors: [HOT], size: 1.6 }); X.say(r.e === 0 ? 'Before any sharing there is one: yours.' : 'So small, and still more than nothing.'); end(X); }
+      win: function () { fx.boom(st, 'firework', 50, 52, { size: 1, colors: [HOT, GOLD, '#ffffff'] }); fx.boom(st, 'ring', 50, 54, { colors: [HOT], size: 1.6 }); buzz(X, [r.e === 0 ? 'Before any sharing there is one: yours.' : 'So small, and still more than nothing.', 'So small, and still more than nothing.', 'You need glasses for that. But it is there.', 'Small, but not minus. No ghosts here.', 'The internet has never been this quiet.']); end(X); }
     };
   }
   var KIND = { grow: grow, half: grow, write: write, expr: expr, join: join, over: join, back: back };
@@ -231,8 +233,8 @@
         return r;
       },
       data: function (G) { var r = G.r; return { grow: { m: [] }, half: { m: [] }, write: { b: 1, e: 1 }, expr: { t: [], log: [], bad: false }, join: { n: 0, b: r.b }, over: { n: 0, b: r.b }, back: { k: r.from, s: 1, z: 0 } }[r.kind]; },
-      say: function (G) { return { grow: 'Send the post out in waves. The small number counts the waves.', half: 'Keep half of what is lit, again and again.', write: 'Set the big number. Then set the small one.', expr: 'Tap the step to do next. The tiles melt together.', join: 'Pull your film strip until it holds all the waves.', over: 'Pull your film strip until it holds what is left.', back: 'Rewind the post. Each step back divides.' }[G.r.kind]; },
-      ask: function (G) { var r = G.r; return lift({ grow: 'Everyone tells ' + r.b + ' friends. How big is wave ' + r.e + '? Show ' + up(r.b, r.e) + '.', half: 'Low battery! Only ({1/2})' + up('', r.e) + ' of the screen stays lit.', write: 'The caption is too long: ' + Array(Math.max(1, r.e || 1) + 1).join(' × ' + r.b).slice(3) + '. Write a power.', expr: 'Views today: ' + r.text + '. How many?', join: 'There is room for one power only. Shorten ' + up(r.b, r.a) + ' × ' + (r.c === 1 ? r.b : up(r.b, r.c)) + '.', over: 'There is room for one power only. Shorten ' + up(r.b, r.a) + ' ÷ ' + (r.c === 1 ? r.b : up(r.b, r.c)) + '.', back: r.e ? 'Rewind right past the first phone, until you see ' + up(r.b, r.e) + '.' : 'Where did it all begin? Rewind until you see ' + up(r.b, r.e) + '.' }[r.kind]); },
+      say: function (G) { return { grow: 'Send the post out in waves. The small number counts the waves.', half: 'Keep half of what is lit, again and again.', write: 'Set the big number. Then set the small one.', expr: 'Tap the step to do next. The tiles melt together.', join: 'Pull your strip. Make it hold all the waves.', over: 'Pull your strip. Make it hold what is left.', back: 'Rewind the post. Each step back divides.' }[G.r.kind]; },
+      ask: function (G) { var r = G.r; return lift({ grow: 'Everyone tells ' + r.b + ' friends. How big is wave ' + r.e + '? Show ' + up(r.b, r.e) + '.', half: 'Low battery! Only ({1/2})' + up('', r.e) + ' of the screen stays lit.', write: 'This caption is way too long! Write it as a power.', expr: 'Views today: ' + r.text + '. How many?', join: 'There is room for one power only. Shorten ' + up(r.b, r.a) + ' × ' + (r.c === 1 ? r.b : up(r.b, r.c)) + '.', over: 'There is room for one power only. Shorten ' + up(r.b, r.a) + ' ÷ ' + (r.c === 1 ? r.b : up(r.b, r.c)) + '.', back: r.e ? 'Rewind right past the first phone, until you see ' + up(r.b, r.e) + '.' : 'Where did it all begin? Rewind until you see ' + up(r.b, r.e) + '.' }[r.kind]); },
       action: function (G) { return { grow: 'Post it', half: 'Post it', write: 'Post it', expr: 'Post the number', join: 'Join the waves', over: 'Undo the waves', back: 'Pause here' }[G.r.kind]; },
       win: function (G) { var r = G.r, m = Array(Math.max(1, r.e || 1) + 1).join(' × ' + r.b).slice(3); return { grow: up(r.b, r.e) + ' = ' + m + ' = ' + val(r) + '. Every wave multiplies by ' + r.b + '.', half: 'Half of a half of a half is {1/' + Math.pow(2, r.e || 1) + '} of the screen.', write: m + ' = ' + up(r.b, r.e) + '. The small number counts the ' + r.b + 's.', expr: r.text + ' = ' + r.ans + '. The power comes first.', join: r.ans && up(r.b, r.a) + ' × ' + (r.c === 1 ? r.b : up(r.b, r.c)) + ' = ' + up(r.b, r.ans[1]) + '. ' + r.a + (r.a === 1 ? ' wave' : ' waves') + ' and ' + r.c + ' more.', over: r.ans && up(r.b, r.a) + ' ÷ ' + (r.c === 1 ? r.b : up(r.b, r.c)) + ' = ' + up(r.b, r.ans[1]) + '. ' + r.c + ' of the ' + r.a + ' waves are undone.', back: up(r.b, r.e) + ' = ' + val(r) + '. Each step back divides by ' + r.b + '.' }[r.kind]; },
       why: function (G) { var r = G.r; return { grow: up(r.b, r.e) + ' is not ' + r.b + ' × ' + r.e + '. It is ' + r.e + ' waves, and each one multiplies by ' + r.b + '.', half: 'It is a half of a half of a half. It gets smaller each time.', write: 'The big number is what you multiply. The small one says how many times.', expr: 'The small number belongs only to the number it sits on. Do the power first.', join: 'Count the frames: ' + r.a + ' and ' + r.c + ' more. Add the exponents.', over: r.c + ' waves come off the ' + r.a + '. Subtract the exponents, do not divide them.', back: r.e === 0 ? 'Rewind to the start and one phone still has the post. So it is 1.' : 'A minus exponent steps back past 1: a small part of one phone.' }[r.kind]; },
@@ -245,7 +247,7 @@
         if (r.kind === 'half') return ['Start with half of the screen.', 'Now take half of that half. It gets smaller.', { at: r.e - 1, say: r.e + ' halvings leave 1 of ' + Math.pow(2, r.e) + ' equal parts.' }];
         if (r.kind === 'write') return ['Which number is multiplied? ' + r.b + '. That is the big one.', 'How many times is it there? Count: ' + r.e + '.', 'So the small number is ' + r.e + '.'];
         if (r.kind === 'expr') { var q = r.toks.filter(function (t) { return t.e; })[0]; return ['The small ' + q.e + ' belongs only to the ' + q.v + '. Do that first: ' + Math.pow(q.v, q.e) + '.', r.toks.some(function (t) { return t.v === '×'; }) ? 'Next comes times.' : 'Then the rest is easy.', 'Plus and minus wait for the end. That makes ' + r.ans + '.']; }
-        if (r.kind === 'join') return ['The first strip is ' + r.a + ' waves of times ' + r.b + '.', 'Then ' + r.c + ' more waves come after it.', r.a + ' and ' + r.c + ' is ' + r.ans[1] + ' waves in all.'];
+        if (r.kind === 'join') return ['The first strip is ' + r.a + ' waves of times ' + r.b + '.', 'Then ' + r.c + (r.c === 1 ? ' more wave comes' : ' more waves come') + ' after it.', r.a + ' and ' + r.c + ' is ' + r.ans[1] + ' waves in all.'];
         if (r.kind === 'over') return ['The first strip is ' + r.a + ' waves of times ' + r.b + '.', 'Dividing undoes waves. ' + r.c + ' of them go away.', r.a + ' take away ' + r.c + ' leaves ' + r.ans[1] + '.'];
         return ['Every step back divides by ' + r.b + '.', { at: r.from, say: 'Back at the start there is 1 phone. That is the power 0.' }].concat(r.e < 0 ? [{ at: r.from - r.e, say: 'Keep going back: 1 part of ' + p + '. Small, but not minus.' }] : []);
       },

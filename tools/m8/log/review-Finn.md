@@ -24,6 +24,9 @@
 - **snowroll** (great; Jasper looked too, his fixes stay): "Let it slide!" and "Roll it home!" did not slide or roll. Now the sled really zooms off with penguin and your hat on top and comes round again, the golden ball rolls home and
   bonks the house ("Bonk! The chimney sneezed."), and after a bumpy pair penguin sticks upside down in the snow. Shorter questions with a reason ("Snow for the party! 18 + 35 + 12. Which two ride first?"), how-to lines that fit on one line.
   Still weak: 27 + 40 first is not a bad idea at all in round 2 of Easy Pair First; the game kindly insists on 27 + 13.
+- **govival** (great; Jasper looked too, his fixes stay): every win said the same line, now the whole town has an opinion (your dentist liked it twice, Grandpa: "HOW DO I TURN THIS OFF"). The joined film strip covered the words "your strip",
+  "1 more waves" is "1 more wave", the long caption 2 × 2 × 2 × 2 × 2 stands in the picture only and no longer breaks in two in the question. "−9 phones? Those are ghosts." stays the best miss of the row.
+  Still weak: in wave 4 the phones are thin lines; that is the point of 81, but nobody can count them.
 
 ## For the lead
 - **Please fix in kit.js, it touches every game with a fraction in `win` or `why`:** the green and orange answer bar is a flex box, so a line such as `{3/11} loops, √2 never loops. Only ...` falls apart into columns.
