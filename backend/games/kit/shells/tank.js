@@ -43,7 +43,7 @@
         for (h = 1; h <= MH && !found; h++) for (w = 1; w <= MW && !found; w++) for (d = 1; d <= MD && !found; d++) if (w * d * h === o.room && (o.tall == null || h === o.tall) && w >= d) found = [w, d, h];
         if (!whole(o.room) || !found) fail('tank', name + ' needs a `room` that some tank up to 5 wide, 4 deep and 5 tall can hold' + (o.tall != null ? ' at ' + o.tall + ' tall' : ''));
         if (!dimsOk(o.trap) || (o.trap[0] * o.trap[1] * o.trap[2] === o.room && (o.tall == null || o.trap[2] === o.tall)) || String(o.trap) === '1,1,1') fail('tank', name + ' needs a `trap`: [wide, deep, tall] that is not a right answer');
-        r = { build: true, room: o.room, tall: o.tall == null ? null : o.tall, sample: found, trap: o.trap };
+        r = { build: true, room: o.room, tall: o.tall == null ? null : o.tall, sample: o.sample || found, trap: o.trap };
       } else if (dimsOk(o.count)) {
         var v = o.count[0] * o.count[1] * o.count[2];
         if (!whole(+o.trap) || +o.trap < 1 || +o.trap > 199 || +o.trap === v) fail('tank', name + ' needs a `trap` number that is not the answer');
@@ -51,10 +51,19 @@
       } else fail('tank', name + ' needs `room`: a number or `count`: [wide, deep, tall]');
       return r;
     }
-    function build(o, index, solo, name) {
+    // the lesson: the hand works layer by layer. how: what to do (the example that opens the game). lines: why it works
+    function teachIt(r) {
+      var t = r.build ? r.sample : r.dims, a = t[0] * t[1], h = t[2], by = [], i; for (i = 1; i <= h; i++) by.push(i * a);
+      var up = h + (h === 1 ? ' layer: ' : ' layers: ') + by.join(', ') + '.';
+      if (r.build) return { plan: null, how: ['Wide and deep make the bottom layer.', { at: t[0] + t[1] - 2, say: 'Tall stacks more layers. Stop at ' + r.room + ' cubes.' }],
+        lines: ['Start with one layer. ' + t[0] + ' wide and ' + t[1] + ' deep is ' + a + ' cubes.', { at: t[0] + t[1] - 2, say: 'Now stack it. Every layer adds ' + a + ' more.' }, { at: t[0] + t[1] + h - 3, say: up + ' So ' + t.join(' × ') + ' = ' + r.room + '.' }] };
+      return { plan: [{ tap: 'lift' }].concat(by.map(function () { return { tap: 'one', times: a }; })), how: ['Lift pulls the layers apart, so no cube can hide.', { at: 1, say: 'Now buy one water for every cube.' }],
+        lines: ['Some cubes hide in the back. Lift shows them all.', { at: 1, say: 'One layer is ' + t[0] + ' × ' + t[1] + ': ' + a + ' cubes. Every layer is the same.' }, { at: 1 + r.ans, say: up + ' So ' + r.ans + ' cubes.' }] };
+    }
+    function build(o, index, solo, name, demo) {   // demo: a round the hand plays in a lesson. Full help, and nothing in it is counted
       var r = read(o, name), onDone = null, onMissed = null;
-      var teach = solo ? 0 : (o.teach == null ? (index === 0 ? 2 : index === 1 ? 1 : 0) : +o.teach);
-      var gate = index === 0 && !solo && spec.play !== false;
+      var teach = demo ? 2 : solo ? 0 : (o.teach == null ? (index === 0 ? 2 : index === 1 ? 1 : 0) : +o.teach);
+      var gate = index === 0 && !solo && !demo && spec.play !== false;
       var hints = solo ? [] : (Array.isArray(o.hints) ? o.hints : o.hint ? [o.hint] : Array.isArray(spec.hints) ? spec.hints : spec.hint ? [spec.hint] : []);
       if (!solo && !hints.length) fail('tank', name + ' is a guided round with no hint');
       var tag = str(o.tag || spec.tag || 'known_slip');
@@ -62,7 +71,9 @@
       var dimSteps = function (t) { return taps('moreW', t[0] - 1).concat(taps('moreD', t[1] - 1), taps('moreH', t[2] - 1)); };
       var numSteps = function (n) { return taps('ten', Math.floor(n / 10)).concat(taps('one', n % 10)); };
       var steps = function (slip) { return (gate ? [{ tap: 'pick1' }, { tap: 'pet', times: 3 }] : []).concat(r.build ? dimSteps(slip ? r.trap : r.sample) : numSteps(slip ? r.trap : r.ans)); };
+      var L = teachIt(r);
       return {
+        demo: !!demo, how: L.how, lines: L.lines, askNow: function () { return r.build ? 'A sea friend needs ' + r.room + ' cubes of water.' + (r.tall != null ? ' The tank must be ' + r.tall + ' tall.' : '') : 'How many cubes fill it?'; },
         id: 'tank' + (index + 1), phase: solo ? 'solo' : 'guided', action: r.build ? 'Fill it!' : 'Pour!', scene: 'paper', height: 124,
         say: o.say || (solo ? 'Last tank. You can do it!' : (gate ? 'Pick a friend. Feed it! Then ' : '') + (r.build ? (gate ? 'build' : 'Build') + ' a tank that holds the cubes.' : (gate ? 'buy' : 'Buy') + ' water for every cube.')),
         hints: hints.slice(0, 3),
@@ -78,12 +89,13 @@
           var ask = stage.label({ id: 'ask', text: started() ? askFor() : LINES[step], x: 58, y: 15.5, w: 72, size: 4.2, z: 5 });
           var state = stage.sprite({ id: 'state', html: '', w: 1, h: 1, x: 1, y: 1, z: 1, data: { key: '1,1,1', n: 0, moved: false, started: started() } }); state.el.style.pointerEvents = 'none';
           var view = stage.sprite({ html: '', w: 100, h: 66, x: 50, y: 59, z: 3, label: 'The tank' }); view.el.style.pointerEvents = 'none';
-          var viewSvg = function () {
+          var geo = null, viewSvg = function () {
             // cubes drawn back to front so three faces of the stack show. In a count round, `lifted` pulls the layers apart.
             var w = dm[0], d = dm[1], h = dm[2], slab = lifted ? (w + d) * 0.5 : 0, u = Math.min(9, 62 / (0.87 * (w + d)), (60 - (h - 1) * (lifted ? 1.4 : 0)) / ((w + d) * 0.5 + h + (h - 1) * slab)), gap = lifted ? slab * u + 1.4 : 0, ux = u * 0.87, uy = u * 0.5, out = '', i, j, kk;
             var ox = 50 + (d - w) * ux / 2, oy = 33 - ((w + d) * uy - h * u - (h - 1) * gap) / 2;
             var pt = function (a, b, c, lift) { return (ox + (a - b) * ux).toFixed(2) + ',' + (oy + (a + b) * uy - c * u - lift).toFixed(2); };
-            var full = r.build ? w * d * h : poured ? Math.min(n, w * d * h) : w * d * h, dry = !r.build && poured && n < w * d * h;
+            var full = r.build ? w * d * h : poured || (demo && !won) ? Math.min(n, w * d * h) : w * d * h, dry = !r.build && poured && n < w * d * h;
+            geo = { ox: ox, top: 26 + oy - h * u - (h - 1) * gap, foot: ox + (w - d) * ux, low: 26 + oy + (w + d) * uy, a: ox - d * ux, b: ox + w * ux, k: uy / ux };
             for (j = 0; j < h; j++) for (kk = 0; kk < d; kk++) for (i = 0; i < w; i++) {
               var idx = j * w * d + kk * w + i, wet = idx < full, lift = j * gap, P = function (a, b, c) { return pt(a, b, c, lift); };
               var top = wet ? '#9fe0ff' : dry ? '#ffd9cf' : '#eef7fb', left = wet ? '#57b9ea' : dry ? '#f3b3a3' : '#d7e6ee', right = wet ? '#3f93d2' : dry ? '#e2907c' : '#c3d6e0', st = 'stroke="' + K.LINE + '" stroke-width=".28" stroke-linejoin="round"';
@@ -114,6 +126,8 @@
             key('ten', '💧×10', 39, 24, true, 'Ten cubes of water', function () { buy(10); }, 4); key('one', '💧', 63, 16, true, 'One cube of water', function () { buy(1); });
             key('undo', '↩', 85, 16, false, 'Take the last cubes back', function () { if (!hist.length) { sound('no'); return; } n = hist.pop(); moved = n > 0; poured = false; wave += 1; ask.set(askFor()); draw(); sound('tick'); });
           }
+          // a tap on the picture buys one water, and it has to land on the cubes
+          if (!r.build) K.touch(stage, { x: 3, y: 28, w: 94, h: 60, z: 9, on: function () { return started() && !won; }, tap: function (x, y) { return geo && x > geo.a && x < geo.b && y > geo.top + Math.abs(x - geo.ox) * geo.k && y < geo.low - Math.abs(x - geo.foot) * geo.k ? 'one' : null; } });
           var bag = r.build ? null : stage.sprite({ html: '', w: 50, h: 9.6, x: 50, y: 117, z: 8, hidden: gate }); if (bag) { bag.el.style.pointerEvents = 'none'; keys.push(bag); }
           var dots = [];
           if (gate) FISH.forEach(function (e, i) {
@@ -122,7 +136,7 @@
             } }));
           });
           for (k = 0; k < total; k++) stage.sprite({ id: 'star' + k, emoji: tally[k] === undefined ? '⚪' : FISH[kind], size: 3.8, x: 96.6 - (total - 1 - k) * 5, y: 4.4, z: 6, label: 'Tank ' + (k + 1) });
-          var mark = function (good) { if (tally[index] === undefined) tally[index] = good; };
+          var mark = function (good) { if (demo) return; if (tally[index] === undefined) tally[index] = good; };
           var hand = stage.sprite({ emoji: '👆', size: 8, x: 50, y: 50, z: 25, float: true }); hand.el.style.pointerEvents = 'none'; hand.hide();
           var draw = function () {
             view.set({ html: viewSvg(), w: 100, h: 66 });
@@ -133,7 +147,7 @@
             if (bag) bag.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:1.6cqw;background:#245a3e;box-shadow:0 0 0 .6cqw #c98a52,0 1.3cqw 1.6cqw rgba(84,40,10,.26);border-radius:99px;font:700 4.8cqw/1 Fredoka,sans-serif;color:#ffd45c"><span style="font-size:4.2cqw">💧</span>' + (n || '?') + '</div>', w: 50, h: 9.6 });
             state.data.key = String(dm); state.data.n = n; state.data.moved = moved; state.data.started = started();
             var at = null, i;
-            if (!solo && !won && !poured) {
+            if (!solo && !won && !poured && !demo) {
               if (step === 0) at = [15, 113]; else if (step === 1) at = [90, 42];
               else if (r.build) { if (teach >= 2) { for (i = 0; i < 3; i++) if (dm[i] !== r.sample[i]) { at = [4 + i * 31.4 + (dm[i] < r.sample[i] ? 25.3 : 4.9) + 3, 111]; break; } } else if (!moved) at = [32.3, 111]; }
               else if (!moved) at = [teach >= 1 && !lifted ? 17 : 43, 111];
@@ -156,12 +170,12 @@
             var sticker = stage.get('star' + index); if (sticker) sticker.set({ emoji: FISH[kind] }).pop();
             draw(); view.pop(); pet.moveTo(50, 52); pet.pop(); stage.burst(50, 52, ['💧', '✨', FISH[kind]]);
             ask.set((r.build ? r.room : r.ans) + ' cubes. Splash! ' + FISH[kind]);
-            K.cheer(stage, sk, K.streak(tally, index), 50, 30);
+            if (!demo) K.cheer(stage, sk, K.streak(tally, index), 50, 30);
             if (index === total - 1) sk.after(1700, function () { var first = tally.filter(function (x) { return x === true; }).length; ask.set('All tanks full! ' + first + ' of ' + total + ' first try.'); stage.burst(72, 6, ['🎉', FISH[kind], '⭐']); sk.confetti(); });
           };
         },
         check: function (stage) { var d = stage.get('state'); if (!d || !d.data.started) return false; if (!r.build) return d.data.n === r.ans; var t = d.data.key.split(',').map(Number); return t[0] * t[1] * t[2] === r.room && (r.tall == null || t[2] === r.tall); },
-        solution: function () { return steps(false); },
+        solution: function () { return demo && L.plan ? L.plan : steps(false); },
         mistakes: [{ tag: tag, when: function (stage) { var d = stage.get('state'); return !!(d && d.data.started && (r.build ? d.data.key === String(r.trap) : d.data.n === r.trap)); },
           say: str(o.why || (r.build ? 'Count the cubes in one layer. Then times how many layers.' : 'Some cubes are hidden. Count one layer, then every layer.')),
           steps: function () { return steps(true); } }],
@@ -170,12 +184,18 @@
         ready: function (stage) { var d = stage.get('state'); return !!(d && d.data.started && d.data.moved); }
       };
     }
-    var last = rounds.length - 1, made = rounds.map(function (o, i) {
+    var used = [], last = rounds.length - 1, made = rounds.map(function (o, i) {
       var solo = i === last, pick = solo && Array.isArray(o.alt) && o.alt.length ? S.pick(o.alt) : o;
       if (solo && Array.isArray(o.alt)) o.alt.forEach(function (x, j) { read(x, 'the last round, variant ' + (j + 1)); });
-      return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
+      used[i] = pick; return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
     });
-    return { title: spec.title, emoji: spec.emoji || '🐟', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🐟', rounds: made };
+    // a sister tank for a lesson: two layers or more, and a size this game does not ask
+    var demo = function (i) {
+      var r = read(used[i], 'a lesson'), t = r.tall || 3, asked = used.map(function (q) { return String(q.room || q.count); }), o = null;
+      (i % 2 ? [[2, 2, t], [3, 2, t], [3, 3, t]] : [[3, 2, t], [2, 2, t], [3, 3, t]]).forEach(function (q) { var v = q[0] * q[1] * q[2]; if (o || asked.indexOf(r.build ? String(v) : String(q)) >= 0) return; o = r.build ? { room: v, sample: q, trap: [1, 1, q[2] === 5 ? 4 : 5] } : { count: q, trap: 1 }; if (r.tall != null) o.tall = r.tall; o.hints = ['One layer first.']; });
+      var D = build(o || used[i], Math.min(i, last - 1), false, 'a lesson', true); D.same = !o; return D;
+    };
+    return { demo: demo, title: spec.title, emoji: spec.emoji || '🐟', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🐟', rounds: made };
   }
   S.shell.add('tank', tank);
 })();

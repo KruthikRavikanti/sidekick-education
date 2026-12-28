@@ -47,9 +47,22 @@
       if (!(trap >= 1) || trap % 1 || trap > MAX || trap === need) fail('mixer', name + ' needs a `trap` from 1 to ' + MAX + ' that is not the answer (got ' + trap + ')');
       return { a: rc[0], b: rc[1], onA: onA, A: onA ? n : need, B: onA ? need : n, tA: onA ? n : trap, tB: onA ? trap : n, k: n / base };
     }
-    function build(o, index, solo, name) {
+    // the lesson: the hand mixes batch by batch, so the pot has the sample's color after every batch. how: what to do. lines: why it works
+    function teachIt(r) {
+      var P = PAIRS[pair], A = P[0], B = P[2], gcd = function (x, y) { return y ? gcd(y, x % y) : x; }, g = r.k % 1 === 0 ? 1 : gcd(r.a, r.b), a = r.a / g, b = r.b / g, m = r.A / a, i, plan = [], one = r.onA ? A : B, mine = r.onA ? r.A : r.B, per = r.onA ? r.a : r.b;
+      if (r.pick) {
+        var t = r.tins[r.trap], d = t[0] - r.a;
+        return { plan: [{ tap: 'tin' + r.ans }], how: ['Each tin says what is in it. Tap the one that will match.', { at: 1, say: 'Same recipe, same color. Paint with it!' }],
+          lines: ['Which tin is full batches of ' + r.a + ' and ' + r.b + '? ' + r.A + ' and ' + r.B + ': ' + r.k + ' batches.', { at: 1, say: t[0] + ' and ' + t[1] + ' is not. ' + (d === t[1] - r.b ? 'It adds ' + d + ' to both, and the color changes.' : 'Its color is off.') }] };
+      }
+      for (i = 0; i < m; i++) plan.push({ tap: 'moreA', times: a }, { tap: 'moreB', times: b });
+      return { plan: plan, how: ['+ adds one scoop. The pot shows its color at once.', { at: a + b, say: 'Make it look just like the sample jar.' }],
+        lines: g === 1 ? ['This pot needs ' + mine + ' ' + one + '. A batch has ' + per + ', so make ' + m + ' batches.', { at: a + b, say: 'One batch in, and the color fits. Now a whole batch again.' }, { at: m * (a + b), say: m + ' batches: ' + r.A + ' ' + A + ' and ' + r.B + ' ' + B + '. Same color!' }]
+          : [r.a + ' and ' + r.b + ' is ' + g + ' small batches of ' + a + ' and ' + b + '.', { at: a, say: 'This pot has ' + mine + ' ' + one + ', so it is ' + (m === 1 ? 'just 1 small batch.' : m + ' small batches.') }, { at: m * (a + b), say: r.A + ' ' + A + ' and ' + r.B + ' ' + B + '. A smaller pot, the same color!' }] };
+    }
+    function build(o, index, solo, name, demo) {   // demo: a round the hand plays in a lesson. Full help, and nothing in it is counted
       var r = read(o, name); if (r.pick && solo) fail('mixer', 'the last round cannot be a pick round');
-      var order = r.pick ? S.shuffle([0, 1, 2]) : [], teach = solo || r.pick ? 0 : (o.teach == null ? (index === 0 ? 2 : index === 1 ? 1 : 0) : +o.teach), onDone = null, onMissed = null;
+      var order = r.pick ? S.shuffle([0, 1, 2]) : [], teach = demo && !r.pick ? 2 : solo || r.pick ? 0 : (o.teach == null ? (index === 0 ? 2 : index === 1 ? 1 : 0) : +o.teach), onDone = null, onMissed = null;
       var hints = solo ? [] : (Array.isArray(o.hints) ? o.hints : o.hint ? [o.hint] : Array.isArray(spec.hints) ? spec.hints : spec.hint ? [spec.hint] : []);
       if (!solo && !hints.length) fail('mixer', name + ' is a guided round with no hint');
       var tag = str(o.tag || spec.tag || 'known_slip');
@@ -57,7 +70,9 @@
       var path = function (a, b) { return [{ tap: 'moreA', times: a }, { tap: 'moreB', times: b }]; };
       var words = function () { var P = PAIRS[pair]; return { A: P[0], B: P[2], ca: P[1], cb: P[3] }; };
       var askFor = function () { var w = words(); return str(o.ask || ('The recipe is ' + r.a + ' ' + w.A + ' for every ' + r.b + ' ' + w.B + '. ' + (r.pick ? 'Which tin will match the sample? Tap it.' : 'This pot needs ' + (r.onA ? r.A + ' ' + w.A : r.B + ' ' + w.B) + '. Mix it to match the sample.'))); };
+      var L = teachIt(r);
       return {
+        demo: !!demo, askNow: function () { var w = words(); return r.pick ? 'Which tin matches ' + r.a + ' ' + w.A + ' for every ' + r.b + ' ' + w.B + '?' : 'The recipe: ' + r.a + ' ' + w.A + ' for every ' + r.b + ' ' + w.B + '.'; }, how: L.how, lines: L.lines,
         id: 'mix' + (index + 1), phase: solo ? 'solo' : 'guided', action: 'Paint it!', scene: 'paper', height: 122,
         say: o.say || (solo ? 'Last pot, all by yourself. Match the sample, then paint.'
           : r.pick ? 'A different job. Three tins are already mixed. Only one has the same recipe as the sample. Which one?'
@@ -66,7 +81,7 @@
         hints: hints.slice(0, 3), win: solo ? '' : str(o.win || 'A perfect match! ' + r.A + ' and ' + r.B + ' is the same recipe as ' + r.a + ' and ' + r.b + '.'),
         setup: function (stage, sk) {
           var a = 0, b = 0, won = false, wave = 0, mineRow = null, k, askText = askFor();
-          if (index === 0) painted.length = 0;
+          if (index === 0 && !demo) painted.length = 0;
           stage.block({ x: 0, y: 0, w: 100, h: 122, color: 'linear-gradient(#f4efe6 0%, #f4efe6 72%, #d8c7a8 72%)', round: 0, z: 1 });
           // the mural: one panel for every pot, painted with what was mixed
           var mx = function (i) { return 9 + i * (60 / Math.max(1, total - 1)); }, panels = [];
@@ -121,7 +136,7 @@
           });
           stage.sprite({ emoji: '🪣', size: 6, x: 14, y: 113, z: 3 }); stage.sprite({ emoji: '🖌️', size: 6, x: 86, y: 113, z: 3 });
           for (k = 0; k < total; k++) stage.sprite({ id: 'star' + k, emoji: tally[k] === true ? '⭐' : tally[k] === false ? '🎨' : '⚪', size: 3.8, x: 96.6 - (total - 1 - k) * 5, y: 4.4, z: 6, label: 'Pot ' + (k + 1) });
-          var mark = function (good) { if (tally[index] === undefined) tally[index] = good; var s = stage.get('star' + index); if (s) s.set({ emoji: tally[index] ? '⭐' : '🎨' }).pop(); };
+          var mark = function (good) { if (demo) return; if (tally[index] === undefined) tally[index] = good; var s = stage.get('star' + index); if (s) s.set({ emoji: tally[index] ? '⭐' : '🎨' }).pop(); };
           draw();
           onMissed = function () {
             if (won) return;
@@ -144,7 +159,7 @@
           };
           onDone = function () {
             won = true; wave += 1; mark(sk.round.attempts <= 1); feel('🎉'); sound('yes'); mineRow = null; draw();
-            var w = words(), color = blend(w.ca, w.cb, r.a, r.b); painted[index] = color;
+            var w = words(), color = blend(w.ca, w.cb, r.a, r.b); if (!demo) painted[index] = color;
             if (r.pick) { opened = [true, true, true]; paintTins(); }
             ask.set(index === total - 1 ? 'The mural is finished!' : 'A perfect match! ' + (r.k % 1 === 0 ? 'That is ' + r.k + ' batches of the recipe.' : 'Same recipe, smaller pot.'));
             // the wow moment: a brush sweeps up to the wall and the next panel of the mural takes the color
@@ -157,19 +172,25 @@
           };
         },
         check: function (stage) { return made(stage) === (r.pick ? 'tin' + r.ans : r.A + ':' + r.B); },
-        solution: function () { return r.pick ? [{ tap: 'tin' + r.ans }] : path(r.A, r.B); },
+        solution: function () { return demo ? L.plan : r.pick ? [{ tap: 'tin' + r.ans }] : path(r.A, r.B); },
         mistakes: [{ tag: tag, when: function (stage) { return made(stage) === (r.pick ? 'tin' + r.trap : r.tA + ':' + r.tB); }, say: str(o.why || 'Adding the same number of scoops to both changes the color. Every batch needs ' + r.a + ' of one and ' + r.b + ' of the other.'), steps: function () { return r.pick ? [{ tap: 'tin' + r.trap }] : path(r.tA, r.tB); } }],
         onWin: function () { if (onDone) onDone(); },
         onMiss: function () { if (onMissed) onMissed(); },
         ready: function (stage) { var p = stage.get('pot'); return !!(p && (r.pick ? p.data.pick != null : p.data.a > 0 && p.data.b > 0)); }
       };
     }
-    var last = rounds.length - 1, made = rounds.map(function (o, i) {
+    var used = [], last = rounds.length - 1, made = rounds.map(function (o, i) {
       var solo = i === last, pick = solo && Array.isArray(o.alt) && o.alt.length ? S.pick(o.alt) : o;
       if (solo && Array.isArray(o.alt)) o.alt.forEach(function (v, k) { read(v, 'the last round, variant ' + (k + 1)); });
-      return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
+      used[i] = pick; return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
     });
-    return { title: spec.title, emoji: spec.emoji || '🎨', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🏆', rounds: made };
+    // a sister pot for a lesson: the same job (a bigger pot, a smaller pot, or the three tins) with a recipe this game does not ask
+    var demo = function (i) {
+      var r = read(used[i], 'a lesson'), asked = rounds.concat(rounds[last].alt || []).map(function (q) { return String(q.recipe); }), fresh = function (l) { l = l.filter(function (v) { return asked.indexOf(String(v[0])) < 0; }); return l[i % 2 && l.length > 1 ? 1 : 0]; };
+      var v = fresh(r.pick ? [[[1, 2], [[3, 6], [2, 3], [4, 5]]], [[3, 1], [[5, 3], [6, 2], [4, 2]]]] : r.k < 1 ? [[[8, 6], 4], [[6, 4], 3]] : [[[1, 2], 3], [[2, 1], 4], [[1, 4], 2]]), o = !v ? used[i] : r.pick ? { recipe: v[0], pick: v[1] } : { recipe: v[0], make: { a: v[1] } };
+      if (v) o.hints = ['Make whole batches.']; var D = build(o, Math.min(i, last - 1), false, 'a lesson', true); D.same = !v; return D;
+    };
+    return { demo: demo, title: spec.title, emoji: spec.emoji || '🎨', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🏆', rounds: made };
   }
   S.shell.add('mixer', mixer);
 })();

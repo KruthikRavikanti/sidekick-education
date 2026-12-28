@@ -11,7 +11,9 @@
 
      Game keys:  title, emoji, premise, outro, hint or hints, tag, unit, keeper (an emoji), rounds (3 to 6).
      Round keys: q (the question), ans, trap, why (said when the trap is saved), win, say, hint or hints,
-                 opts (other answers to hang in the goal), tag. The last round is the solo kick and may be
+                 opts (other answers to hang in the goal), tag, teachMe (two or three short lines for "Let's do one
+                 together", said before the hand aims), line ([a, b]: in a lesson a number line from a over 0 to b lies on the grass).
+     sisters:    a game key: rounds like the others, with teachMe and line, that only the lessons play. The last round is the solo kick and may be
                  { alt: [ {q, ans, trap, opts}, ... ] } so it is fresh on every play.
      Number answers get their other targets made for them. Word answers need `opts`. */
   function shootout(spec) {
@@ -49,7 +51,14 @@
         + str(text).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }) + '</div>';
     }
 
-    function build(o, index, solo, name) {
+    // the number line of a lesson: from a to 0, and from 0 to b, each with its own length
+    function grass(a, b) {
+      var lo = Math.min(a, b), hi = Math.max(a, b), X = function (v) { return 6 + (v - lo) / (hi - lo) * 72; }, neg = function (v) { return v < 0 ? '−' + -v : v; }, s = '', v, T = function (x, y, t, c, z) { return '<text x="' + x + '" y="' + y + '" font-size="' + z + '" font-weight="700" text-anchor="middle" fill="' + c + '" font-family="Fredoka,sans-serif">' + t + '</text>'; };
+      [[lo, 0, '#d6336c'], [0, hi, '#1c7ed6']].forEach(function (p) { s += '<line x1="' + X(p[0]) + '" y1="6.4" x2="' + X(p[1]) + '" y2="6.4" stroke="' + p[2] + '" stroke-width="1.3" stroke-linecap="round"/>' + T((X(p[0]) + X(p[1])) / 2, 4.4, Math.abs(p[1] - p[0]), p[2], 4.2); });
+      for (v = lo; v <= hi; v++) s += '<line x1="' + X(v) + '" y1="5.2" x2="' + X(v) + '" y2="7.6" stroke="#054a29" stroke-width="' + (v ? 0.35 : 0.8) + '"/>' + (v === lo || v === hi || !v ? T(X(v), 11.4, neg(v), '#054a29', 3.6) : '');
+      return '<div style="width:100%;height:100%;background:rgba(255,255,255,.95);border-radius:2.4cqw"><svg viewBox="0 0 84 13" style="width:100%;height:100%;display:block">' + s + '</svg></div>';
+    }
+    function build(o, index, solo, name, demo) {   // demo: a round the hand plays in a lesson ('how' opens the game, 'why' teaches). Nothing in it is counted
       var count = solo ? 6 : 4, list = targets(o, count, name), key = str(o.q) + index;
       // guided kicks look the same every time; the solo kick is laid out fresh on each play
       var order = solo ? S.shuffle(list) : mix(list, key);
@@ -60,7 +69,9 @@
       var find = function (stage, value) { return stage.all('target').filter(function (s) { return s.value === value; })[0]; };
       var onScore = null, onMissed = null;   // set when the round opens: what the world does on a goal and on a save
 
+      var HOW = ['Read the question. The answers hang in the goal.', 'Tap the right one to aim. Then kick!'], WHY = Array.isArray(o.teachMe) && o.teachMe.length ? o.teachMe.map(str) : [str(o.why || hints[0]), 'So the answer is ' + ans + unit + '.'];
       return {
+        demo: !!demo, askNow: function () { return str(o.q || ''); }, how: HOW, lines: WHY,
         id: 'kick' + (index + 1), phase: solo ? 'solo' : 'guided', action: 'Kick!', scene: o.scene || spec.scene || 'field', height: 98,
         say: o.say || (solo ? 'Last kick, all by yourself. Tap your spot, then press Kick.' : index === 0 ? 'Tap the right answer in the goal to aim. Then press Kick.' : 'Aim at the right answer, then press Kick.'),
         hints: hints.slice(0, 3), win: solo ? '' : str(o.win || 'Goal! ' + ans + unit + ' is right.'),
@@ -101,7 +112,9 @@
           var side = 1;
           sk.every(1300, function () { if (busy || won || ball.data.aim != null) return; side = -side; keeper.moveTo(home.x + side * 4, home.y); });
 
+          var ground = demo && Array.isArray(o.line) ? stage.sprite({ html: grass(o.line[0], o.line[1]), w: 84, h: 13, x: 50, y: 75.5, z: 12, label: 'The number line' }) : null; if (ground) ground.el.style.pointerEvents = 'none';
           var mark = function (good) {
+            if (demo) return;
             if (tally[index] === undefined) tally[index] = good;
             var s = stage.get('score' + index); if (s) s.set({ emoji: tally[index] ? '⚽' : '🧤' }).pop();
           };
@@ -119,7 +132,7 @@
           onMissed = function () { if (!won && !busy) saveIt(); };
 
           onScore = function () {
-            won = true; mark(sk.round.attempts <= 1);
+            won = true; mark(sk.round.attempts <= 1); if (ground) ground.hide();
             var spot = find(stage, ans), away = find(stage, trap) || spot;
             // the keeper dives for the known slip, and the ball goes in past them
             keeper.turn(away.x < 50 ? -34 : 34).moveTo(away === spot ? (spot.x < 50 ? 82 : 18) : away.x, away === spot ? 52 : away.y + 2);
@@ -137,7 +150,10 @@
         },
 
         check: function (stage) { return aimed(stage) === ans; },
-        solution: function (stage) { return [{ tap: find(stage, ans).id }]; },
+        solution: function (stage) {
+          var aim = { tap: find(stage, ans).id }, say = demo === 'how' ? HOW : demo ? WHY : null; if (!say) return [aim];
+          return say.map(function (l, n) { return n === say.length - 1 ? { tap: aim.tap, say: l } : { wait: 300, say: l }; });
+        },
         mistakes: [{
           tag: tag,
           when: function (stage) { return aimed(stage) === trap; },
@@ -155,7 +171,12 @@
       if (solo && Array.isArray(o.alt)) o.alt.forEach(function (v, n) { targets(v, 6, 'the last round, variant ' + (n + 1)); });
       return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
     });
-    return { title: spec.title, emoji: spec.emoji || '⚽', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🏆', rounds: made };
+    // a sister kick for a lesson: one that only the lessons play, or else another guided round
+    var demo = function (i, easy) {
+      var own = Array.isArray(spec.sisters) && spec.sisters.length ? spec.sisters : null, o = own ? own[i % own.length] : rounds[i > 0 ? i - 1 : 1];
+      return build(Object.assign({ hints: ['Look again.'] }, o), Math.min(i, last - 1), false, 'a lesson', easy ? 'how' : 'why');
+    };
+    return { demo: demo, title: spec.title, emoji: spec.emoji || '⚽', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🏆', rounds: made };
   }
 
   S.shell.add('shootout', shootout);
