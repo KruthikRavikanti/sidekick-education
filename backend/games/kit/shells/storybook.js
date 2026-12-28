@@ -138,7 +138,8 @@
           // the hero walks a little further along the path with every page
           var HX = 34 + (total > 1 ? index / (total - 1) : 0) * 24;
           var SLOTS = [[14, 0.31], [30, 0.21], [82, 0.42], [22, 0.76]], props = (o.props || []).slice(0, 4).map(function (e, i) { return stage.sprite({ emoji: str(e), size: Math.max(4.8, 7 * Z), x: SLOTS[i][0], y: 3 + SLOTS[i][1] * PIC, z: 3 }); });
-          var hero = stage.sprite({ emoji: HEROES[pick.hero][1], size: 13.5 * Z, x: HX, y: 3 + PIC * 0.6, z: 5, float: true, label: 'The hero' }), buddy = stage.sprite({ emoji: BUDDIES[pick.buddy][1], size: Math.max(5.6, 8.6 * Z), x: HX + 15 * Z, y: 3 + PIC * 0.7, z: 5, float: true, label: 'The friend' }), thing = stage.sprite({ emoji: THINGS[pick.thing][1], size: Math.max(5, 6.8 * Z), x: HX + 23.5 * Z, y: 3 + PIC * 0.41, z: 4, label: 'The thing' }); if (!CAST) thing.hide();
+          /* a classic tale shows its animals whole, a tortoise with its shell, so no float: float draws only a head */
+          var hero = stage.sprite({ emoji: HEROES[pick.hero][1], size: 13.5 * Z, x: HX, y: 3 + PIC * 0.6, z: 5, float: CAST, label: 'The hero' }), buddy = stage.sprite({ emoji: BUDDIES[pick.buddy][1], size: Math.max(5.6, (CAST ? 8.6 : 12) * Z), x: HX + 15 * Z, y: 3 + PIC * (CAST ? 0.7 : 0.62), z: 5, float: CAST, label: 'The friend' }), thing = stage.sprite({ emoji: THINGS[pick.thing][1], size: Math.max(5, 6.8 * Z), x: HX + 23.5 * Z, y: 3 + PIC * 0.41, z: 4, label: 'The thing' }); if (!CAST) thing.hide();
           var book = stage.sprite({ id: 'book', html: '', w: 1, h: 1, x: 1, y: 1, z: 1, data: { sel: [] } }); book.el.style.pointerEvents = 'none';
           var card = function (text, on, tappable, stripe) { return '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;align-items:center;padding:.6cqw 2.2cqw;border-radius:2.4cqw;background:' + (on ? '#ffe38a' : '#ffffff') + ';border:' + (on ? '.6cqw solid ' + INK : '.35cqw solid #e3dccb') + (stripe && !on ? ';border-left:1.6cqw solid ' + stripe : '') + ';font:500 ' + F + 'cqw/1.28 Fredoka,sans-serif;color:' + INK + (tappable ? ';cursor:pointer;box-shadow:0 .5cqw 0 #e3dccb' : '') + '"><span>' + text + '</span></div>'; };
           var gap = function () { var w = sel.length ? fillIn(opts[sel[0]]) : null; return w ? '<b style="background:#ffe38a;border-radius:1cqw;padding:0 .5cqw">' + w + '</b>' : '<b style="border-bottom:.5cqw solid ' + INK + '">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</b>'; };
@@ -153,7 +154,7 @@
           var render = function () {
             lines.forEach(function (sp, i) { sp.set({ html: r.job === 'find' ? choice(lineText(LINES[i]), sel.indexOf(i) >= 0, STRIPES[i % 5]) : prose(lineText(LINES[i])), w: 92, h: lineAt[i].h }); });
             evs.forEach(function (sp) { var e = +sp.id.slice(2); sp.set({ html: evCard(fillIn(o.events[e]), okSet.indexOf(e) >= 0), w: 83, h: evAt[0].h }); });
-            chips.forEach(function (sp, i) { sp.set({ html: tile(fillIn(opts[i]), sel.indexOf(i) >= 0, 3.6), w: Math.min(29, 90 / opts.length - 1.4), h: 10.6 }); });
+            chips.forEach(function (sp, i) { sp.set({ html: tile(fillIn(opts[i]), sel.indexOf(i) >= 0, str(fillIn(opts[i])).length > 13 ? 3.2 : 3.6), w: Math.min(29, 90 / opts.length - 1.4), h: 10.6 }); });
             if (fillCard) fillCard.set({ html: card(fillIn(o.fill).replace('____', gap()), false, false), w: 94, h: fillH });
             hero.set({ emoji: HEROES[pick.hero][1] }); buddy.set({ emoji: BUDDIES[pick.buddy][1] }); thing.set({ emoji: THINGS[pick.thing][1] });
             book.data.sel = sel.slice(); pickers.forEach(function (p) { p(); });
@@ -197,7 +198,6 @@
             s.pop();
             try { var syn = window.speechSynthesis; if (!S.shell.voice || !syn || typeof window.SpeechSynthesisUtterance !== 'function') return; syn.cancel(); var u = new window.SpeechSynthesisUtterance(LINES.map(function (l) { return lineText(l); }).join(' ') + ' ' + fillIn(o.ask)); u.rate = 0.85; syn.speak(u); } catch (e) { /* no voice on this device */ }
           } });
-          if (!example) stage.block({ x: 93.4 - (total - 1) * 4.6 - 3, y: 4.4, w: (total - 1) * 4.6 + 6, h: 5.2, color: 'rgba(255,255,255,.75)', round: 2.6, z: 5 });
           for (k = 0; k < total; k++) if (!example) stage.sprite({ id: 'star' + k, emoji: tally[k] === true ? '⭐' : tally[k] === false ? '🔖' : '⚪', size: 3.6, x: 93.4 - (total - 1 - k) * 4.6, y: 7, z: 6, label: 'Page ' + (k + 1) });
           var mark = function (good) { if (example) return; if (tally[index] === undefined) tally[index] = good; var s = stage.get('star' + index); if (s) s.set({ emoji: tally[index] ? '⭐' : '🔖' }).pop(); };
           ask.set(fillIn(o.ask)); render();
@@ -208,7 +208,7 @@
             var good = 0, dropped = [];
             if (r.job === 'order' && !solo) { var now = list.ids.map(function (id) { return +id.slice(2); }); while (good < now.length && now[good] === r.ans[good]) good += 1; okSet = now.slice(0, good); render(); }
             mark(false); sound('no'); owl.shake(); (r.job === 'word' ? chips : r.job === 'order' ? evs : lines).forEach(function (sp, i) { if (r.job === 'order' ? (solo || okSet.indexOf(+sp.id.slice(2)) < 0) : sel.indexOf(i) >= 0) sp.shake(); });
-            ask.set(solo ? 'Hmm. Read the question once more, then read the page again.' : good > 0 ? (good === 1 ? 'Your first one is in the right spot.' : 'Your first ' + good + ' are in the right spot.') + ' What happened next? Drag it up.' : fillIn(o.miss || (r.job === 'order' ? 'That is not the order it happened in. What came first? Drag it to the top.' : r.job === 'word' ? 'That word is not what the story shows. Read the page again and look for a clue.' : 'That is in the story, but it does not answer the question. Read each sentence again.')));
+            ask.set(solo ? 'Hmm. Read the question once more, then read the page again.' : good > 0 ? (good === 1 ? 'Your first one is in the right spot.' : 'Your first ' + good + ' are in the right spot.') + ' What happened next? Drag it up.' : fillIn(o.miss || (r.job === 'order' ? 'Not that order yet. What came first? Drag it to the top.' : r.job === 'word' ? 'That word is not what the story shows. Read the page again and look for a clue.' : 'That is in the story, but it does not answer the question. Read each sentence again.')));
             sk.after(4200, function () { if (mine !== wave || won) return; ask.set(fillIn(o.ask)); });
           };
           onTurn = function () {

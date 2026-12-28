@@ -56,7 +56,7 @@
         var r = X.r, st = X.stage, d = X.d, hist = [], poke = false, th = THINGS[(X.index * 2 + r.scale) % THINGS.length], big = r.shrink ? r.real : r.ans, U = Math.min(2.9, 84 / Math.max(big, r.shrink ? 20 : r.tiny));
         var view = X.g(st.sprite({ html: '', w: 100, h: 60, x: 50, y: 58, z: 3, label: 'The big house above, the tiny house below' })); view.el.style.pointerEvents = 'none';
         var who = X.play({ emoji: X.pick(), size: 9, x: 88, y: 79, keep: true, label: 'Your tiny neighbor', onTap: function () { st.burst(88, 70, ['🎵']); }, after: function (sp) { sp.pop(); } });
-        var icon = X.g(st.sprite({ emoji: th[0], size: 8, x: 90, y: 38, z: 5 })); icon.el.style.pointerEvents = 'none';
+        var icon = X.g(st.sprite({ emoji: th[0], size: 8, x: 90, y: 31, z: 5 })); icon.el.style.pointerEvents = 'none';
         var read = X.g(st.sprite({ html: '', w: 44, h: 10.5, x: 50, y: 93, z: 6 })); read.el.style.pointerEvents = 'none';
         var turn = function (dv, cap) { return function () { var v = d.n + dv; if (v < 0 || v > cap) { sound('no'); read.shake(); return; } hist.push(d.n); d.n = v; d.moved = true; poke = false; sound(dv > 0 ? 'pop' : 'tick'); }; };
         if (r.shrink) { X.key('less', '−', 20, 26, false, 'One block shorter', turn(-1, 20), 7, 107); X.key('more', '+', 66, 48, true, 'One block longer', turn(1, 20), 7, 107); K.tape(X, 93, { w: 50, cap: 20, set: function () { hist.push(d.n); poke = false; } }); }

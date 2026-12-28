@@ -125,7 +125,7 @@
         return {
           draw: function () {
             var s = '', show = X.teach >= 2 || X.help || X.won(), i, y;
-            for (i = 1; i <= 7; i++) { y = FIRST - (i - 1) * r.pitch; if (y > 38) s += K.txt(7, y + 1.400, i, 3.600, ink(), 'middle', ' opacity=".75"'); }
+            for (i = 1; i <= 7; i++) { y = FIRST - (i - 1) * r.pitch; if (y > 38) s += K.txt(7, y + 0.200, i, 3.600, ink(), 'middle', ' opacity=".75"'); }
             if (r.take === 'more') { y = FIRST - (r.g[r.of[1]] - 0.5) * r.pitch - 0.4; if (show) s += D.rect(r.x[r.of[0]] - 7.500, FIRST - (r.g[r.of[0]] - 0.5) * r.pitch - 3.400, 15, (r.g[r.of[0]] - r.g[r.of[1]]) * r.pitch + 3, 'rgba(255,226,122,.55)', 3); }
             r.names.forEach(function (q) { s += tower(r.x[q], r.g[q] - d.cup[q], FL[q], r.pitch); for (i = r.g[q] - d.cup[q]; i < r.g[q]; i++) s += D.circ(r.x[q], FIRST - i * r.pitch, 5.200, 'none', 'stroke="' + FL[q] + '" stroke-width=".5" stroke-dasharray="1.300 1.100" opacity=".9"'); s += cone(r.x[q]); });
             if (r.take === 'more' && show) s += D.line(9, y, 95, y, '#e23b45', 0.7, 'stroke-dasharray="2 1.400"'); X.over = r.take === 'more' && show ? D.text(88, y - 1.700, 'extra', 4, '#b3152c') + D.text(88, y + 4.300, 'same', 4, '#5a2a1c') : '';   // these two words stand in front of Gary's hat

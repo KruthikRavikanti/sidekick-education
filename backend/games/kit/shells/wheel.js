@@ -27,7 +27,7 @@
                  say, hint or hints, tag.
      Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no lesson), rounds (3 to 6), paints (six emoji). */
   var HEX = ['#fa5252', '#fd7e14', '#fcc419', '#40c057', '#339af0', '#9775fa'];
-  var CAPS = ['A wheel! Straight across the middle is d, the diameter.', 'There is wet paint on the rim. Roll it one full turn.', 'The stripe is as long as the way round the wheel.', 'It is 3 wheels long, and a bit. That number is called π (say "pie"). Stripe = π × d!', 'Try it: a wheel 4 across. One turn paints π × 4. That is a bit more than 12.'];
+  var CAPS = ['A wheel! Straight across the middle is d, the diameter.', 'There is wet paint on the rim. Roll it one full turn.', 'The stripe is as long as the way round the wheel.', 'That is 3 wheels and a bit. We call it π (say "pie"). Stripe = π\u00a0×\u00a0d!', 'Try it: a wheel 4 across. One turn paints π × 4. That is a bit more than 12.'];
   S.shell.add('wheel', function (spec) {
     return K.build('wheel', spec, {
       picks: ['🔴', '🟠', '🟡', '🟢', '🔵', '🟣'], pickKey: 'paints', pickLabel: 'Use this paint', lines: ['Pick your paint!', 'Watch the wheel roll!'], intro: 'Pick a paint. Watch the wheel!', playTaps: 5,
@@ -45,7 +45,7 @@
       ask: function (G) {
         var r = G.r, tn = r.turns === 1 ? 'One turn' : r.turns + ' turns';
         if (r.find) return tn + ' painted π × ' + r.stripe + '. What is the ' + (r.find === 'r' ? 'radius' : 'way across') + '?';
-        if (G.teach >= 2) return r.turns === 1 ? 'Roll it one full turn. Stripe = π × how far across?' : 'Roll it ' + r.turns + ' full turns. Stripe = π × ?'; var size = r.by === 'd' ? r.D + ' across' : 'Radius ' + r.D / 2; return r.turns === 1 && !G.solo ? size + '. One turn paints π × ACROSS. How far across?' : size + '. ' + tn + '. Stripe = π × ?';
+        if (G.teach >= 2) return r.turns === 1 ? 'Roll it one full turn. Stripe = π\u00a0× how far across?' : 'Roll it ' + r.turns + ' full turns. Stripe = π\u00a0×\u00a0?'; var size = r.by === 'd' ? r.D + ' across' : 'Radius ' + r.D / 2; return r.turns === 1 && !G.solo ? size + '. One turn paints π\u00a0×\u00a0ACROSS. How far across?' : size + '. ' + tn + '. Stripe = π\u00a0×\u00a0?';
       }, action: 'Paint it!',
       // the example that opens the game: what to do, and what the parts are
       how: function (G) {

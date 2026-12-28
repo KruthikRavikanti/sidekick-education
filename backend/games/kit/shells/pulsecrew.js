@@ -53,7 +53,7 @@
       },
       data: function (G) { return { p: G.r.lamps.map(function (l) { return [l.a]; }), k: 0 }; },
       say: function (G) { return G.r.lamps.length > 1 ? 'Draw a strip from each plug to its lamp. One square is 1 meter.' : 'Draw a light strip from the plug to the lamp. One square is 1 meter.'; },
-      how: function () { return ['Draw from the plug to the lamp. One square is 1 meter.', { at: 2, say: 'It can turn and wind. The card counts the meters.' }, { at: 4, say: 'The lamp fires when the pulse arrives. Aim for the drop.' }]; },
+      how: function (G) { var r = G.r, l = r.lamps[0]; return ['The card says ' + l.go + ' m in ' + l.inn + (num(l.inn) > 1 ? ' beats' : ' beat') + (num(l.inn) === 1 ? '.' : '. That is ' + nice(l.v) + ' m each beat.'), { at: 1, say: 'The drop is on beat ' + r.drop + ': ' + r.drop + ' × ' + nice(l.v) + ' = ' + l.len + ' m of strip.' }, { at: 3, say: 'One square is 1 m. Turn and wind until it is ' + l.len + ' m.' }]; },
       ask: function (G) { var r = G.r, l = r.lamps[0], n = r.drop; return r.lamps.length > 1 ? ['Guitar left, drums right.', 'Singer up front, band in the back.', 'Guitar left, drums right.', 'Smoke left, singer right.', 'Last song. Everyone on stage.'][G.index % 5] + ' Both lamps hit on beat ' + n + '.' : ['The singer jumps', 'The bass drops', 'Confetti', 'The drums kick in'][G.index % 4] + ' on beat ' + n + '! How long a strip hits it?'; },
       action: 'Run the show',
       win: function (G) { return G.r.lamps.map(function (l) { return nice(l.v) + ' m a beat × ' + G.r.drop + ' beats = ' + l.len + ' m.'; }).join(' '); },

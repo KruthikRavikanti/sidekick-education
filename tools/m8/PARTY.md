@@ -63,3 +63,5 @@ Everybody who worked on the math worlds signs here when their work is done. Add 
   My favorite thing by a teammate: the owl next door in Goat Climb (Ezra), who opens the door when you stop one hop too early. A miss that is a visit.
 - **Tester 8**: I am the one who walks through the house at night and checks that every lamp is on. I played 45 games to the end and built none of them. What I like best of what I did: Loud Lou in Ballpark now waits until round 3 to yell.
   My favorite thing by a teammate: Zero-G Hall, where a minus can comes off and the cheese flies faster. I have read "minus a minus" a thousand times, and here I saw it.
+- **Tester 1**: I am the one who comes last, with a clean cloth, and reads every little number out loud. What I like best of what I mended: the Tortoise in Storybook, who was a frog until today and finally got his shell.
+  My favorite thing by a teammate: the marshmallows in Camp Sticks that wake up with a face when every corner has exactly one. You count corners just to meet them.

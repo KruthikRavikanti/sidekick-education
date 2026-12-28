@@ -237,6 +237,7 @@
     H = HOURS[spec.kind] || HOURS.toast;
     return K.build('campsticks', spec, {
       picks: ['🦝', '🦊', '🐰', '🐻', '🐸', '🐿️'], pickKey: 'friends', pickLabel: 'Camp with this friend', lines: ['Who camps with you?', 'Blow on the fire 3 times!'], intro: 'Pick a camp friend. Then blow on the fire!',
+      like: function (r) { return r.kind + (r.of || ''); },   // a corner round is shown with a corner round, not with sides
       host: '🦝', hostLabel: 'The camp raccoon', emoji: '🔥', done: 'What a night at camp!', last: 'Last one. You can do it!', askSize: 4.5, cheerAt: [50, 29],
       read: function (o, nm, sp) { var k = o.kind || sp.kind; if (!KIND[k]) fail('campsticks', nm + ' needs `kind`: toast, chain, rope or stars'); var r = KIND[k].read(o, nm); r.kind = k; return r; },
       data: function (G) { return of(G).data(G.r); }, say: function (G) { return of(G).say(G.r); }, ask: function (G) { return of(G).ask(G.r); }, action: function (G) { return of(G).action; }, win: function (G) { return of(G).win(G.r); }, why: function (G) { return of(G).why(G.r); }, steps: function (G, slip) { return of(G).steps(G.r, slip); },
