@@ -157,7 +157,7 @@
               if (!solo && !won && !demo) {
                 if (step === 0) at = [15, 113]; else if (step === 1) at = [px(0) + 4, 66];
                 else if (teach >= 2) { if (pos !== r.go) at = pos > r.go ? [17, 113] : r.go - pos >= 10 ? [47, 113] : [83, 113]; }
-                else if (!moved) at = [47, 113];
+                else if (!moved) at = [r.go >= 10 ? 47 : 83, 113];   // 7/100 has no big hop in it, so the hand never shows one
               }
               if (at) { hand.show(); hand.moveTo(at[0], at[1]); } else hand.hide();
             };

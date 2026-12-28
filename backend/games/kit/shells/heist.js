@@ -18,8 +18,11 @@
      The game starts with play: pick a crew member and tiptoe three steps (`play: false` skips it). Teaching fades:
      round 1 a hand points at the next gate, round 2 the next gate glows until the first tap, then nothing.
 
+     The game opens with the plan of the heist, P E M D A S: what each letter means, one page a tap, with a tiny sum for each (rules: false
+     brings back the three tiptoe steps). The four letters stay on the wall, and the one whose turn it is lights up while there is help.
+
      Round keys: expr (2 or 3 operations, whole-number steps), trap, teach, ask, why, win, say, hint or hints, tag.
-     Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false), rounds (3 to 6), crew (six emoji).
+     Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false), rules (false), rounds (3 to 6), crew (six emoji).
      On the last round use three operations where only one order gives the true value. */
   var RANK = { '×': 2, '÷': 2, '+': 1, '−': 1 }, DO = { '+': function (a, b) { return a + b; }, '−': function (a, b) { return a - b; }, '×': function (a, b) { return a * b; }, '÷': function (a, b) { return a / b; } };
   function start(expr) { var id = 0; return expr.map(function (t) { return typeof t === 'number' ? { t: 'n', v: t } : RANK[t] ? { t: 'o', s: t, id: ++id } : { t: t }; }); }
@@ -39,9 +42,28 @@
     while (changed) { changed = false; for (j = 0; j + 2 < out.length; j++) if (out[j].t === '(' && out[j + 1].t === 'n' && out[j + 2].t === ')') { out.splice(j, 3, out[j + 1]); changed = true; break; } }
     return out;
   }
+  // ---- the plan of the heist. Four stops, because M and D are one team, and so are A and S
+  var D = K.D, RULE = [['P', '( )', 'parentheses', 'inside the brackets'], ['E', '3²', 'exponents', 'none in this museum'], ['MD', '× ÷', 'multiply, divide', 'left to right'], ['AS', '+ −', 'add, subtract', 'left to right']];
+  var CAPS = ['The secret plan! Gates open in this order, top to bottom.', 'P first. Work out what is inside the brackets.', 'M and D are a team. Go left to right.', 'A and S are a team too. They go last, left to right.'];
+  var strip = function (on, y, w, h) { var gap = 2, x = 50 - (w * 4 + gap * 3) / 2; return RULE.map(function (q, i) { var a = x + i * (w + gap), lit = i === on; return D.rect(a, y, w, h, lit ? '#ffd45c' : '#3a4678', 2, 'stroke="' + (lit ? '#ffffff' : '#6a78b0') + '" stroke-width=".5"') + K.txt(a + w * 0.3, y + h * 0.73, q[0].split('').join(' '), h * 0.6, lit ? '#1f2d3a' : '#ffffff') + K.txt(a + w * 0.74, y + h * 0.71, q[1], h * 0.52, lit ? '#1f2d3a' : '#cfd8ff'); }).join(''); };
+  var sum = function (parts, y, z, mark) {   // a small sum, centered. mark: [first, last] the part to do now
+    var w = parts.map(function (t) { return t.length * z * 0.56 + z * 0.4; }), x = 50 - w.reduce(function (a, b) { return a + b; }, 0) / 2, a = 0, b = 0, t2 = '';
+    parts.forEach(function (t, i) { var on = mark && i >= mark[0] && i <= mark[1]; if (mark && i === mark[0]) a = x; t2 += K.txt(x + w[i] / 2, y, t, z, on ? '#1f2d3a' : '#ffffff'); x += w[i]; if (mark && i === mark[1]) b = x; });
+    return (mark ? D.rect(a - 0.4, y - z * 0.94, b - a + 0.8, z * 1.26, '#ffd45c', 2) : '') + t2;
+  };
+  var page = function (n, who) {
+    var s = D.rect(4, 0.5, 92, 59, '#20335c', 3, 'stroke="#c98a52" stroke-width="1"'), i, EX = [null, [['(', '3', '+', '4', ')', '×', '2'], [0, 4], ['7', '×', '2', '=', '14']], [['12', '÷', '3', '×', '2'], [0, 2], ['4', '×', '2', '=', '8']], [['10', '−', '4', '+', '2'], [0, 2], ['6', '+', '2', '=', '8']]][n];
+    for (i = 1; i < 9; i++) s += D.line(4 + i * 10.2, 1, 4 + i * 10.2, 59, 'rgba(255,255,255,.06)', 0.3); for (i = 1; i < 6; i++) s += D.line(4.5, i * 10, 95.5, i * 10, 'rgba(255,255,255,.06)', 0.3);
+    if (!n) RULE.forEach(function (q, k) { var y = 4 + k * 11; s += '<g class="k-pop" style="animation-delay:' + k * 0.18 + 's">' + q[0].split('').map(function (c, j) { return D.rect(8 + j * 10, y, 9, 9, '#ffd45c', 2) + K.txt(12.5 + j * 10, y + 7, c, 7, '#1f2d3a'); }).join('') + K.txt(30, y + 4.2, q[2], 4.6, '#ffffff', 'start') + K.txt(30, y + 8.6, q[3], 3.5, '#cfd8ff', 'start') + K.txt(86, y + 6.9, q[1], 6.4, '#ffb38a') + '</g>'; });
+    else s += strip(n > 1 ? n : 0, 4, 20, 8.6) + sum(EX[0], 25, 8, EX[1]) + D.arrow(50, 28.4, 50, 33.4, '#ffb38a', 0.8) + sum(EX[2], 42.4, 7.4);
+    // the crew member tiptoes along the bottom of the plan, one stop for every page, to the frame on the wall
+    for (i = 0; i < n * 3; i++) s += D.oval(15 + i * 7, 55.4 + (i % 2) * 1.4, 1.3, 0.7, '#cfd8ff', 'opacity=".7"');
+    return s + D.pic('🖼', 88, 53.6, 9) + D.pic(who, 12 + n * 21, 53.4, 8);
+  };
   S.shell.add('heist', function (spec) {
+    var rules = spec.rules !== false;
     return K.build('heist', spec, {
-      picks: ['🦝', '🦊', '🐱', '🐸', '🦉', '🤖'], pickKey: 'crew', pickLabel: 'Pick this crew member', lines: ['Pick your crew member!', 'Tiptoe! Tap 3 times.'], intro: 'Pick a crew member. Tiptoe in!',
+      picks: ['🦝', '🦊', '🐱', '🐸', '🦉', '🤖'], pickKey: 'crew', pickLabel: 'Pick this crew member', lines: ['Pick your crew member!', rules ? 'The secret plan: PEMDAS!' : 'Tiptoe! Tap 3 times.'], intro: rules ? 'Pick a crew member. Read the plan.' : 'Pick a crew member. Tiptoe in!', playTaps: rules ? CAPS.length : 3,
       host: '👷', hostLabel: 'The night guard', bg: 'linear-gradient(#22283f 0%, #3a2f52 100%)', emoji: '🖼', done: 'The painting is back on the wall!', last: 'Last hall. You can do it!',
       read: function (o, name) {
         var e = o.expr, cur, n, order = [], g, t = o.trap;
@@ -76,11 +98,14 @@
       scene: function (X) {
         var r = X.r, st = X.stage, d = X.d, cur = start(r.expr), tapped = [], gates = {}, broke = '', flash = '';
         var hall = X.g(st.sprite({ html: '', w: 100, h: 30, x: 50, y: 58, z: 3, label: 'The hall' })); hall.el.style.pointerEvents = 'none';
-        var crew = X.play({ emoji: X.pick(), size: 11, x: 12, y: 36, keep: true, label: 'Your crew member', onTap: function (n) { st.burst(14 + n * 16, 44, ['👣']); }, after: function (sp) { sp.pop(); } });
+        // the plan covers the hall while it is read, and the four letters hang on the wall below the hall
+        var W = rules ? K.watch(X, CAPS) : null, plan = rules ? st.sprite({ html: '', w: 100, h: 60, x: 50, y: 55, z: 11, label: 'The plan' }) : null, wall = rules ? X.g(st.sprite({ html: '', w: 100, h: 9, x: 50, y: 86, z: 3, label: 'The order: P, E, M and D, A and S' })) : null; if (rules) plan.el.style.pointerEvents = wall.el.style.pointerEvents = 'none';
+        var turnOf = function () { var g = legal(cur); return !g ? -1 : g.depth ? 0 : RANK[g.s] > 1 ? 2 : 3; };
+        var crew = rules ? X.g(st.sprite({ emoji: X.pick(), size: 11, x: 12, y: 36, z: 9, label: 'Your crew member', tap: function (sp) { sp.pop(); } })) : X.play({ emoji: X.pick(), size: 11, x: 12, y: 36, keep: true, label: 'Your crew member', onTap: function (n) { st.burst(14 + n * 16, 44, ['👣']); }, after: function (sp) { sp.pop(); } });
         var vault = X.g(st.sprite({ emoji: '🖼', size: 10, x: 88, y: 36, z: 5, label: 'The painting' })); vault.el.style.pointerEvents = 'none';
         var why = function (id) { var g = legal(cur), mine = cur.filter(function (k) { return k.id === id; })[0]; if (!g || g.id === id) return ''; return g.depth > 0 ? 'What is inside the brackets goes first.' : RANK[g.s] > RANK[mine.s] ? 'Times and divide go before plus and minus.' : 'Same kind of sign? Go left to right.'; };
         start(r.expr).forEach(function (k) { if (k.t !== 'o') return; gates[k.id] = X.g(st.sprite({ id: 'g' + k.id, html: '', w: 11, h: 15, x: 50, y: 58, z: 6, label: 'The ' + k.s + ' gate', tap: X.act(function (sp) { if (tapped.indexOf(k.id) >= 0) return; if (!broke) broke = why(k.id); cur = open(cur, k.id); tapped.push(k.id); d.moved = true; flash = ''; sound('pop'); hall.pop(); }) })); });
-        X.key('undo', '↩ again', 50, 36, false, 'Set the hall up again', function () { cur = start(r.expr); tapped = []; broke = ''; d.moved = false; sound('tick'); }, 4.6, 106);
+        var undo = X.key('undo', '↩ again', 50, 36, false, 'Set the hall up again', function () { cur = start(r.expr); tapped = []; broke = ''; d.moved = false; sound('tick'); }, 4.6, 106);
         var widths = function () { return cur.map(function (k) { return k.t === 'n' ? Math.max(9, String(Math.round(k.v * 10) / 10).length * 4.4 + 4) : k.t === 'o' ? 11.6 : 4.4; }); };
         return {
           picked: function () { crew.set({ emoji: X.pick() }); },
@@ -97,9 +122,15 @@
             if (flash) out += K.txt(50, 29, flash, 3.6, '#ffa8a8');
             if (tapped.length && tapped.length < r.n && !flash) out += K.txt(50, 4.4, 'the hall got shorter!', 3, '#9aa7c7');
             hall.set({ html: X.started() ? '<svg viewBox="0 0 100 30" style="width:100%;height:100%">' + out + '</svg>' : '', w: 100, h: 30 });
+            if (rules) {
+              var open1 = W.on(), help = X.teach >= 1 || X.help; plan.set({ html: open1 ? '<svg viewBox="0 0 100 60" style="width:100%;height:100%">' + page(W.at(), X.pick()) + '</svg>' : '', w: 100, h: 60 }); if (open1) plan.show(); else plan.hide();
+              wall.set({ html: '<svg viewBox="0 0 100 9" style="width:100%;height:100%">' + strip(help && !X.won() ? turnOf() : -1, 0.8, 19, 7.4) + '</svg>', w: 100, h: 9 });
+              if (X.started()) { [undo, wall, crew, vault].forEach(function (s) { if (open1) s.hide(); else s.show(); }); Object.keys(gates).forEach(function (id) { if (open1 || tapped.indexOf(+id) >= 0) gates[id].hide(); else gates[id].show(); }); }
+              W.show();
+            }
             d.order = tapped.join(''); d.val = tapped.length === r.n ? cur[0].v : null;
           },
-          point: function () { var g = legal(cur); if (!g || !(X.teach >= 2 || (X.teach >= 1 && !tapped.length))) return null; return [gates[g.id].x + 3, 68]; },
+          point: function () { var g = legal(cur); if (!g || (W && W.on()) || !(X.teach >= 2 || (X.teach >= 1 && !tapped.length))) return null; return [gates[g.id].x + 3, 68]; },
           miss: function () { var got = Math.round(cur[0].v * 10) / 10; st.burst(50, 40, ['🔔', '🎵']); sound('ding'); X.say(X.solo ? 'The alarm sings! ' + got + ' is not the code.' : 'The alarm sings! ' + (broke || 'That is not the code.')); flash = 'that order made ' + got + '. Not the code!'; cur = start(r.expr); tapped = []; broke = ''; d.moved = false; Object.keys(gates).forEach(function (id) { gates[id].show(); }); X.later(5000, function () { flash = ''; X.say(X.askFor()); }); },
           win: function () { crew.el.style.transition = 'left 1s ease-in-out, top .3s'; crew.moveTo(80, 36); vault.spin(); st.burst(88, 28, ['✨', '⭐']); X.say('The vault opens! The code was ' + r.value + '.'); }
         };

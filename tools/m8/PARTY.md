@@ -21,3 +21,5 @@ Everybody who worked on the math worlds signs here when their work is done. Add 
   of the bell with exactly the right length of pipe and then becomes the note. I would show that one to a friend. And Larry, the panel that is always left over (LED Wall), has my vote for president.
 - **Otis**: I am the quiet one with the flashlight who checks that every part has a name. I made no world, only small repairs, and I like the one in Tightrope Circus best: Ella's step counts came down from her hat to two signs
   under the hill, so now you can read them. My favorite thing by a teammate: the beetle in Beetle Museum that lies down on the number line to show how long it really is. That is a whole lesson, and nobody says a word.
+- **Soren**: I say little and check twice. I gave nineteen older worlds their real lessons. I like one bus rider best: he hops off the top deck, ten are left, and a hard sum turns easy without a word.
+  My favorite thing by a teammate: Peaches in Elephant Spa (Magnus), who drinks eight liters from the tub with a straight face. The water goes down, and that is the whole lesson.
