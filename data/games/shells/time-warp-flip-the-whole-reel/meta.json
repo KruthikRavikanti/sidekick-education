@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.NS.A.2-3",
+  "title": "Time Warp: Flip the Whole Reel",
+  "emoji": "📼",
+  "premise": "The cut has two clips. A warp stretches and flips every clip in it. Build the new cut, sign and all.",
+  "idea": "A cut is two arrows, tip to tail. A warp of −2 doubles and flips the whole cut, so both arrows must flip. The child stretches each new arrow by hand and sees where the cut ends. Two rounds chain warps in any order, so the easy pair can go first.",
+  "author": "Claude (shell)",
+  "shell": "timewarp"
+}

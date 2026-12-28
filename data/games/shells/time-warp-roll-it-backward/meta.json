@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.NS.A.2-1",
+  "title": "Time Warp: Roll It Backward",
+  "emoji": "🎞️",
+  "premise": "The drone flies left or right. The film runs forward or in reverse. Put the landing pad where it ends up.",
+  "idea": "The first number is a flight, left or right. The second number is how the film runs, forward or in reverse. The child sets the landing pad and rolls the film. A leftward flight in reverse is seen to go right, so negative times negative is positive because the picture says so.",
+  "author": "Claude (shell)",
+  "shell": "timewarp"
+}
