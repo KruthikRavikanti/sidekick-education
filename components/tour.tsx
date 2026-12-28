@@ -1,18 +1,19 @@
 "use client";
 
 /* A quick tour for a new family: where to add a child, how to open their space, and where their
-   work goes. Each stop points at the real button and moves on when the parent presses it.
+   work goes. Each stop is a small card beside the real button and moves on when the parent presses it.
    It never covers anything: the card lets clicks through everywhere but its own buttons.
-   It starts by itself while a family has no child yet, and "Take the quick tour" replays it.
-   Where the tour is lives in this browser only (localStorage). */
+   It is only for new families: it starts by itself when a family has no child yet, and a family that
+   already has a child never sees it unless they are in the middle of it. Where the tour is lives in
+   this browser (localStorage) and is cleared on log out, so the next new account here gets it too. */
 
 import { useEffect, useState } from "react";
 
-export type TourStep = "welcome" | "parent" | "add-child" | "switch" | "pick-child" | "upload" | "done";
+export type TourStep = "parent" | "add-child" | "switch" | "pick-child" | "upload" | "done";
 
 const KEY = "sidekick.tour";
 const EVENT = "sidekick-tour";
-export const TOUR_STOPS = 5;
+export const TOUR_STOPS = 4;
 
 export function readTour(): TourStep | null {
   try {
@@ -29,6 +30,25 @@ export function setTour(step: TourStep) {
     // Without storage the tour still moves on for this page.
   }
   window.dispatchEvent(new CustomEvent(EVENT, { detail: step }));
+}
+
+export function clearTour() {
+  try {
+    localStorage.removeItem(KEY);
+  } catch {
+    // Nothing to clear.
+  }
+}
+
+/** On the profile picker: a family with no child gets the tour (unless they skipped it); a family with a
+    child only goes on with a tour already under way, which here means picking their child. */
+export function tourOnPicker(children: number) {
+  const step = readTour();
+  if (!children) {
+    if (step !== "done") setTour("parent");
+  } else if (step === "parent" || step === "add-child" || step === "switch") {
+    setTour("pick-child");
+  }
 }
 
 /** Moves the tour on only when it is at `from`, so a button press outside the tour changes nothing. */
@@ -69,7 +89,7 @@ function placeFor(target: Element, cardHeight: number): Place | null {
   let left = clampLeft(r.left + r.width / 2 - width / 2);
   if (r.bottom + GAP + cardHeight <= vh - 12) {
     top = r.bottom + GAP;   // below the button
-  } else if (r.width >= 2 * width + 40 && r.height >= cardHeight + 40) {
+  } else if (r.width >= 2 * width + 40 && r.height >= cardHeight + 24) {
     // A wide panel: in its empty lower right corner, so nothing above it is covered.
     top = Math.max(r.top + 16, Math.min(r.bottom, vh - 12) - cardHeight - 16);
     left = clampLeft(r.right - width - 20);
@@ -172,37 +192,5 @@ export function TourSpot({
         </div>
       </div>
     </>
-  );
-}
-
-/** The first stop: a card in the page itself, above the profiles, so it never sits on top of them. */
-export function TourWelcome() {
-  const current = useTour();
-  if (current !== "welcome") return null;
-  return (
-    <section className="tour-welcome" aria-label="Quick tour">
-      <div>
-        <p className="tour-count">Quick tour · 1 of {TOUR_STOPS}</p>
-        <h2>Welcome to Sidekick!</h2>
-        <p>Here’s how to get your child started. It takes about a minute: add them, open their space, and upload a page of their schoolwork.</p>
-      </div>
-      <div className="tour-actions">
-        <button type="button" className="tour-next" onClick={() => setTour("parent")}>
-          Show me
-        </button>
-        <button type="button" className="tour-skip" onClick={() => setTour("done")}>
-          Skip tour
-        </button>
-      </div>
-    </section>
-  );
-}
-
-/** Replays the tour from the start. */
-export function TourReplay() {
-  return (
-    <button type="button" className="text-button tour-replay" onClick={() => setTour("welcome")}>
-      Take the quick tour
-    </button>
   );
 }

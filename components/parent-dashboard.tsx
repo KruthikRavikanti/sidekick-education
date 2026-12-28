@@ -606,6 +606,9 @@ function ParentContent({ initialView, initialChild }: { initialView?: View; init
       .catch(() => undefined);
     return () => controller.abort();
   }, [selected, view, session?.version]);
+  useEffect(() => {
+    if (profiles.length) advanceTour("add-child", "switch");
+  }, [profiles.length]);
   const shown: View = loaded && profiles.length === 0 ? "family" : view;
   const loading = !error && (
     <p className="dashboard-loading" role="status">
@@ -679,21 +682,15 @@ function ParentContent({ initialView, initialChild }: { initialView?: View; init
         <div className="portal-main">
           <FormError message={error} />
           {shown === "family" ? (
-            <TourSpot
-              step="add-child"
-              at={3}
-              target='[data-tour="add-child"]'
-              title="Add your child"
-              next={profiles.length ? { label: "Next", to: "switch" } : undefined}
-            >
+            <TourSpot step="add-child" at={2} target='[data-tour="add-child"]' title="Add your child">
               Tap Add child, then give a first name or nickname, their grade and a picture.
             </TourSpot>
           ) : (
-            <TourSpot step="add-child" at={3} target='[data-tour="nav-family"]' title="Add your child">
+            <TourSpot step="add-child" at={2} target='[data-tour="nav-family"]' title="Add your child">
               Open Family and settings. That’s where you add a child.
             </TourSpot>
           )}
-          <TourSpot step="switch" at={4} target='[data-tour="switch"]' title="Open their space">
+          <TourSpot step="switch" at={3} target='[data-tour="switch"]' title="Open their space">
             Your child is ready. Tap Switch profile, then tap their picture.
           </TourSpot>
           {shown === "family" ? (

@@ -83,7 +83,7 @@ function KidContent() {
           </span>
         </Link>
       </div>
-      <TourSpot step="upload" at={5} target='[data-tour="upload"]' title="Upload their work" next={{ label: "Finish tour", to: "done" }}>
+      <TourSpot step="upload" at={4} target='[data-tour="upload"]' title="Upload their work" next={{ label: "Finish tour", to: "done" }}>
         Snap a photo or add a PDF of their homework. Sidekick finds what they’re stuck on and makes a game and a short lesson for it. Check in anytime from Parent.
       </TourSpot>
       <section className="kid-chat-placeholder">
