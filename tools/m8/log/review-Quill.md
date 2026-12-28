@@ -31,3 +31,6 @@
   Still weak: 1/12 worms are tiny. FEEL: Worm Choir, does the singing sound funny or does it hurt?
 - **clayfilm** (great): the sample question of the skill, "a graph is a vertical line, is it a function?", was missing. Now Smudge goes straight up a wall and stands there seven times in one frame ("7 OF HIM!"). Three-line
   questions are two lines. Still weak: in One Frame, One Spot the word function comes only after the win.
+- (Jasper was in wormchoir and clayfilm at the very same minutes. His words and his fraction patches stay; from me are the take-away round, the wall and "7 OF HIM!".)
+- **boxspy** (great: a box with eyes that plays a lamp): a point is a hiding place, a graph is a run you can watch. All points and swaps are right. One question was too long. Still weak: nothing worth a change.
+- **capsules** again: the how-to line of round 1 lost its first half (Otis found why). Now it says what to do.

@@ -289,7 +289,7 @@
   S.shell.add('capsules', function (spec) {
     var of = function (G) { return KIND[G.r.kind]; }, TOYS = ['👾', '🛸', '🎧', '🧩', '🪀', '💎'];
     return K.build('capsules', spec, {
-      picks: TOYS, pickKey: 'toys', pickLabel: 'Put this toy in the gold capsules', lines: ['What hides in the gold capsules?', 'Crank it! Tap 3 times.'], intro: 'Pick a toy for the gold capsules.', emoji: '🔮', done: 'Every machine works.', last: 'Last machine. No help this time.', askSize: 3.9, cheerAt: [50, 46],
+      picks: TOYS, pickKey: 'toys', pickLabel: 'Put this toy in the gold capsules', lines: ['What hides in the gold capsules?', 'Crank it! Tap 3 times.'], intro: 'Pick a toy for the gold capsules. Then tap the machine.', emoji: '🔮', done: 'Every machine works.', last: 'Last machine. No help this time.', askSize: 3.9, cheerAt: [50, 46],
       read: function (o, n) { if (!KIND[o.kind]) fail('capsules', n + ' needs a `kind`: gauge, load, tags, wheel, clone or curtain'); var r = KIND[o.kind].read(o, n); r.kind = o.kind; return r; },
       data: function (G) { return of(G).data(G.r); }, say: function (G) { return of(G).say(G.r); }, ask: function (G) { return of(G).ask(G.r); }, action: function (G) { return of(G).action; }, win: function (G) { return of(G).win(G.r); }, why: function (G) { return of(G).why(G.r); }, steps: function (G, slip) { return of(G).steps(G.r, slip); },
       how: function (G) { return HOW[G.r.kind](G.r); },
