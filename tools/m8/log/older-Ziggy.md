@@ -25,3 +25,19 @@
 - **Wand Shop** (2): "1.2 is 1 gold and 2 silver. The point tells you!" Change is now counted by climbing: from 1.20 up to 3.00, small coins first. The hand pays one thing after the other.
 - **Mystery Lunchbox: Open the Boxes** opens with the cook's rule now, P E M D A S, as Deesha asked: the four letters, then 3x + 2 done in that order (M before A). The letters stay on the table and the one that is up lights while
   there is help; 🎬 shows the card again from round 2 on. The hand counts the boxes first and the loose ones after. The line under the keys said "slide the green sign", but that sign did not slide. Now it does.
+
+## What else changed
+- The nine shells that make their own rounds (candy, zap, deli, picnic, dispatcher, smoothie, clinic, gallery, recycle) have a `demo` now: a sister round with full help, nothing in it counted. When a kind has no twin, another round is used.
+- Frosting Factory: in the warm-up a tap has to land on the cookie (or the slices, or the peeled edge). Mile Markers: the train that rolled away counted as "off the stage" in rough play. It was like that before; now it is put away.
+
+## Weak spots, honestly
+- The opening example uses a guided round the child meets later (often round 2), because there are only four. The numbers are seen once before. In Clinic and Art Gallery the example of a scale or price round can be one of the last ones.
+- Mystery Lunchbox, round 2 (2x + 3): after two misses the lesson borrows round 1 (3x), which has no loose ones, so "A goes last" is not said there. The opening card says it.
+- Wand Shop, Count the Change: the lesson climbs up from the price, but the hint still says "take away place by place". Both are right; a child sees two ways.
+- Bug Picnic, Big Picnic: the lesson takes about 36 seconds, because the hand taps 12 bugs and then 12 treats.
+FEEL: Mystery Lunchbox, Open the Boxes: is the PEMDAS card (4 small pages) right for a game with only × and +, or too much?
+
+## For the lead
+- `core.js`, sister rounds: a round can only ask for its own kind by its keys or `kind`, so 2x + 3 can not say "not the one without loose ones". An optional `like(o)` in the cfg would solve it.
+- `intro.mjs` taps the warm-up 3 times. Games with more taps (Frosting, Smoothie, Lunchbox with its card) say "did not finish" there. They do finish with more taps.
+- `check.py` now and then reports "The AudioContext was not allowed to start". It is the browser, not the game: it comes and goes, also with the untouched files.

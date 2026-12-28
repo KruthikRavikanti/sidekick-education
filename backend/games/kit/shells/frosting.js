@@ -71,7 +71,9 @@
         var view = st.sprite({ html: '', w: 100, h: 72, x: 50, y: 62, z: 3, label: 'The cookie' }); view.el.style.pointerEvents = 'none';   // its top is stage y 26
         var read = X.g(st.sprite({ html: '', w: 62, h: 12, x: 50, y: 88, z: 6, label: 'What you made' })); read.el.style.pointerEvents = 'none';
         X.play({ html: '<div style="width:100%;height:100%"></div>', w: 86, h: 46, x: 50, y: 53, label: 'The cookie', hand: [60, 60], onTap: function (n) { taps = n; fresh = n; if (n < 6) X.say(caps[n]); sound(n < 4 && !rim ? 'chop' : n === 5 ? 'yes' : 'pop'); st.burst(50, 52, n === 5 ? ['✨', '🥧'] : ['🍪']); } });
-        if (X.gate) K.touch(st, { x: 7, y: 30, w: 86, h: 46, z: 10, on: function () { return X.step() === 1; }, tap: 'play', left: 'play', right: 'play', up: 'play', down: 'play' });
+        // a tap has to land on the cookie (or on the row of slices, or on the peeled edge); a swipe across it slices too
+        var onIt = function (x, y) { return rim ? Math.hypot(x - 50, y - 46.6) < 19 || y > 68 : taps < 4 ? Math.hypot(x - 50, y - 57.4) < 27 : Math.abs(x - 50) < 39 && y > 40 && y < 71; };
+        if (X.gate) K.touch(st, { x: 7, y: 30, w: 86, h: 46, z: 10, on: function () { return X.step() === 1; }, tap: function (x, y) { return onIt(x, y) ? 'play' : null; }, left: 'play', right: 'play', up: 'play', down: 'play' });
         else if (X.teach < 2) X.g(st.sprite({ id: 'again', emoji: '🎬', size: 8.8, x: 91, y: 15.5, z: 8, label: 'See the trick again, one picture a tap', tap: X.act(function (sp) { again = again >= 5 ? 0 : again + 1; fresh = again; X.say(again ? caps[again] : X.askFor()); sound('tick'); sp.pop(); }) }));
         var turn = function (key, dv, cap) { return function () { var v = d[key] + dv; if (v < (key === 'n' ? 0 : 1) || v > cap) { sound('no'); read.shake(); return; } d[key] = v; if (key !== 'n') d.n = d.w * d.h; d.moved = true; poured = false; again = 0; sound(dv > 0 ? 'pop' : 'tick'); }; };
         if (r.edge) {
