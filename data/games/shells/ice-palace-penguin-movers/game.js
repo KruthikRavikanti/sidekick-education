@@ -10,10 +10,10 @@ Sidekick.game(Sidekick.shell({
   tag: "counts_faces",
   sky: 1,
   rounds: [
-    { kind: "count", size: [2, 2, 2], ask: "Move the queen’s ice chair! One penguin carries one cube. How many?" },
-    { kind: "count", size: [3, 2, 2], ask: "Move her ice couch! One penguin carries one cube. How many?" },
-    { kind: "count", size: [5, 3, 1], ask: "Move her ice bed! One penguin carries one cube. How many?" },
-    { kind: "count", size: [4, 2, 3], ask: "Move her ice piano! One penguin carries one cube. How many?" },
-    { alt: [{ kind: "count", size: [3, 3, 2], ask: "Move her ice bathtub! One penguin carries one cube. How many?" }, { kind: "count", size: [3, 2, 3], ask: "Move her ice fridge! One penguin carries one cube. How many?" }, { kind: "count", size: [2, 2, 4], ask: "Move her ice clock! One penguin carries one cube. How many?" }] }
+    { kind: "count", size: [2, 2, 2], ask: "Move the queen’s ice chair! One cube each. How many penguins?" },
+    { kind: "count", size: [3, 2, 2], ask: "Move her ice couch! One cube each. How many penguins?" },
+    { kind: "count", size: [5, 3, 1], ask: "Move her ice bed! One cube each. How many penguins?" },
+    { kind: "count", size: [4, 2, 3], ask: "Move her ice piano! One cube each. How many penguins?" },
+    { alt: [{ kind: "count", size: [3, 3, 2], ask: "Move her ice bathtub! One cube each. How many penguins?" }, { kind: "count", size: [3, 2, 3], ask: "Move her ice fridge! One cube each. How many penguins?" }, { kind: "count", size: [2, 2, 4], ask: "Move her ice clock! One cube each. How many penguins?" }] }
   ],
 }));

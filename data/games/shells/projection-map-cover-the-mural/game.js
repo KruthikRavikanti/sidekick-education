@@ -9,7 +9,7 @@ Sidekick.game(Sidekick.shell({
   hints: ["Put the light on the paint. Then turn or flip it to face the same way.", "Did it need a zoom? Then the sizes are different."],
   tag: "similar_means_same_size",
   rounds: [
-    { kind: "cover", a: "tri", zoom: 2, turn: 1, at: [10, 5], from: [3, 3], answer: "similar", trap: "neither", ask: "A painter copied our light. Is her shape similar, congruent, or neither?" },
+    { kind: "cover", a: "tri", zoom: 2, turn: 1, at: [10, 5], from: [3, 3], answer: "similar", trap: "neither", ask: "A painter copied our light. Similar, congruent, or neither?" },
     { kind: "cover", a: "ell", zoom: 1, turn: 1, flip: 0, at: [11, 5], from: [3, 5], range: [0, 15, 0, 10], answer: "congruent", trap: "similar", ask: "Another copy turned up in the alley. Similar, congruent, or neither?" },
     { kind: "cover", a: "square", zoom: 3, at: [10, 5], from: [3, 4], answer: "similar", trap: "neither", ask: "Two squares, two sizes. Are they similar, congruent, or neither?" },
     { kind: "cover", a: "rect", to: [5, 4], at: [10, 5], from: [3, 5], answer: "neither", trap: "similar", ask: "3 by 2 became 5 by 4. Similar, congruent, or neither?" },
