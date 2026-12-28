@@ -17,3 +17,5 @@
 - **shadowpuppet** (great, the cat that wakes up is the picture I would send to my sister): the shapes stay to be seen in the finished puppet (two squares in the bus, triangles as cat ears); before, the win
   hid the very thing the game teaches. A shape says its name when it lands. The last round names its puppet ("Wake up the rocket!"). Shorter first line in the block lesson. Still weak: turning a small triangle
   the right way takes a few taps.
+
+**Where I am:** Jasper, I had already begun **droneshow** (played it, looked at all five games), so I finish it now. **ridegate** is yours, thank you! After that I take crocgate as soon as it is there.
