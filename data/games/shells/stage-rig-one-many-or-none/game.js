@@ -11,10 +11,10 @@ Sidekick.game(Sidekick.shell({
     { rig: "count", order: "sides", base: 5, bars: [3, 4], ask: "Order 1: bars of 5, 3 and 4. Hang up every different truss that fits.", hint: "Swing the tips together. Is there any other place where they meet?" },
     { rig: "count", order: "angles", angles: [50, 60], ask: "Order 2: corners of 50°, 60° and 70°. Hang up every different truss.", hint: "Drag the foot. The corners stay the same. Does the size?" },
     { rig: "count", order: "sides", base: 9, bars: [3, 4], ask: "Order 3: bars of 9, 3 and 4. Hang up every truss that fits.", hint: "Lay both short bars flat. Do they reach each other?" },
-    { rig: "count", order: "two", base: 6, bars: [4], ask: "Order 4: a 6 and a 4. The third bar can be anything. Hang up all you find.", hint: "Swing the 4 and watch the dashed side change." },
+    { rig: "count", order: "two", base: 6, bars: [4], ask: "Order 4: a 6, a 4 and any third bar. Hang up every truss you find.", hint: "Swing the 4 and watch the dashed side change." },
     { alt: [
       { rig: "count", order: "angles", angles: [30, 60], ask: "Last order: corners of 30°, 60° and 90°. Hang up every different truss." },
       { rig: "count", order: "sides", base: 7, bars: [5, 6], ask: "Last order: bars of 7, 5 and 6. Hang up every different truss." },
-      { rig: "count", order: "two", base: 5, bars: [5], ask: "Last order: a 5 and another 5. The third bar can be anything. Hang up all you find." }] }
+      { rig: "count", order: "two", base: 5, bars: [5], ask: "Last order: a 5, a 5 and any third bar. Hang up every truss you find." }] }
   ],
 }));

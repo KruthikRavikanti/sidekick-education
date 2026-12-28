@@ -9,3 +9,9 @@
 - **shapeclub** (great, Bo is a star): True or Busted told the child which rumors were true. Now, after the round that teaches, a guest stands at a door and the child calls it first: True or Busted. A hasty call is
   not a miss, Bo just asks to see it, and then the tools or the rubber shape come out. How-to lines say the whole job in one sentence. Long names no longer touch their sign.
   Still weak: six guests in a row are small on a phone; a trapezoid means exactly 1 pair of parallel sides (as in our skill map).
+- **trussrig** (great, the arcs make the triangle rule something you see): the how-to lines now fit in the one sentence that shows ("Swing the bars shut, or drag a spare onto one side."), the "wants 50°" signs moved
+  under their own corner instead of leaning on the bar's number, and the longest order got shorter. Still weak: "none" comes up in one round only, and "That is all" with nothing hung up needs a brave child.
+- **mousehide** (great, the cat is the best villain of the row): the mouse sat on its own words on the two-card rounds ("n front of"); the cards have room for both now, and the top line says "Drag each mouse to the place on its card."
+  **For the lead:** the word check bans "behind", so this world teaches "in back of". K.G.A.1-2 asks for the word itself ("Now put it behind the plate"), and a teacher will look for it. Smallest fix: let the check pass "behind"
+  when the skill is K.G.A.1-2 (scripts/game-robot.mjs line 26 and tools/m8/check.py BANNED), then swap the words in CLUE and NAME in mousehide.js.
+  FEEL: Hide and Squeak, Where Is the Mouse: is dragging the mouse "in back of" the dresser easy to get, or do you look for the place?
