@@ -5,6 +5,8 @@
                                                             slip (worked out by the shell): the boxes are ignored, so 22 and not 30. Use ( ) [ ] { }, up to 5 numbers
      { kind: 'write', words: 'twice the sum of 8 and 7', order: '2 × (8 + 7)', trap: '2 × 8 + 7', extra: '−' }     lay the order card with tiles, then put a box round two numbers
      { kind: 'size', order: '3 × (1,846 + 250)', box: '1,846 + 250', boxes: 3, cut: 1, crumbs: 0, trap: [1, 1, 3] }     never solve it: stack closed boxes, cut one, or add crumbs. trap: [boxes, cut, crumbs]
+   A game with `cook` orders opens with the kitchen rules, P E M D A S: what each letter means and one tiny example of each (rules: false skips it). The letters
+   stay on the counter while the child cooks, and the one that is up lights while there is help.
    Round keys: those above; story (one short reason for a `cook` order, shown before it); teach, ask, why, win, say, hint or hints, tag.
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), snacks (six emoji), rounds (3 to 6). */
 (function () {
@@ -62,14 +64,33 @@
   var fresh = function (sp) { var t = Date.now(), was = sp.data.drop || 0; return t - was > 350; }, dropped = function (sp) { sp.data.drop = Date.now(); };
   var GUESTS = [['#ff9f43', 2], ['#9b5de5', 0], ['#37c896', 1], ['#5aa9ff', 3], ['#ff7ab8', 0]], SEAT = [84, 70, 57, 45, 34];
 
+  // ---- the kitchen rules. Four stops, because M and D are one team, and so are A and S
+  var RULE = [['P', '( )', 'parentheses', 'the box'], ['E', '3²', 'exponents', 'a small raised number'], ['MD', '× ÷', 'multiply and divide', 'left to right'], ['AS', '+ −', 'add and subtract', 'left to right']];
+  var turnOf = function (f) { if (!f.o.length) return -1; var i = next(f); return f.g.some(function (b) { return i >= b[0] && i < b[1]; }) ? 0 : f.o[i] === '×' || f.o[i] === '÷' ? 2 : 3; };
+  var strip = function (on, y, small) { var w = small ? 18 : 20, gap = 2, x = 50 - (w * 4 + gap * 3) / 2, h = small ? 6.8 : 9.4; return RULE.map(function (q, i) { var a = x + i * (w + gap), lit = i === on; return D.rect(a, y + 0.7, w, h, 'rgba(90,40,60,.28)', 2.2) + '<g ' + (lit && !fx.calm ? 'class="k-pop"' : '') + '>' + D.rect(a, y, w, h, lit ? '#ffc93c' : '#fff6e8', 2.2, 'stroke="' + (lit ? '#ffffff' : '#e8b99a') + '" stroke-width="' + (lit ? 0.9 : 0.5) + '"') + K.txt(a + w * 0.31, y + h * 0.73, q[0].split('').join(' '), h * 0.62, lit ? '#5a2200' : '#6a4bc4') + K.txt(a + w * 0.74, y + h * 0.7, q[1], h * 0.5, lit ? '#7a3a00' : '#a0719a') + '</g>'; }).join(''); };
+  var CAPS = ['Bolt always cooks in this order, top to bottom.', 'P goes first. Open the box: 4\u00a0+\u00a06\u00a0=\u00a010.', 'E is next: 3² means 3\u00a0×\u00a03. None of those tonight!', 'M and D are a team. Go left to right.', 'A and S are a team too. They go last, left to right.'];
+  // one line of a small sum, big and centered. `mark`: [first, last] the part to do now
+  var sum = function (parts, y, z, mark) { var w = parts.map(function (t) { return t.length * z * 0.56 + z * 0.4; }), x = 50 - w.reduce(function (a, b) { return a + b; }, 0) / 2, out = '', a = 0, b = 0, t2 = ''; parts.forEach(function (t, i) { if (mark && i === mark[0]) a = x; t2 += K.txt(x + w[i] / 2, y, t, z, mark && i >= mark[0] && i <= mark[1] ? '#5a2200' : '#4a2f8f'); x += w[i]; if (mark && i === mark[1]) b = x; }); if (mark) out += D.rect(a - 0.4, y - z * 0.96, b - a + 0.8, z * 1.3, '#ffe08a', 2.4, 'stroke="#ffb02e" stroke-width=".8"'); return out + t2; };
+  var down = function (y) { return D.path('M50 ' + y + 'v4.600m-2.400 -2.400l2.400 2.600 2.400 -2.600', 'none', 'stroke="#ff7a59" stroke-width="1.300" stroke-linecap="round" stroke-linejoin="round"'); };
+  var page = function (n) {
+    var s = plate(4, 27, 92, 58), i;
+    if (n === 0) { RULE.forEach(function (q, k) { var y = 30.500 + k * 13.300, two = q[0].length > 1; s += '<g class="k-pop" style="animation-delay:' + k * 0.18 + 's">' + q[0].split('').map(function (c, j) { return D.rect(8 + j * 11.500, y + 0.8, 10.500, 10.500, '#4a2f8f', 2.400) + D.rect(8 + j * 11.500, y, 10.500, 10.500, '#6a4bc4', 2.400) + K.txt(13.250 + j * 11.500, y + 8, c, 8, '#ffffff'); }).join('') + D.text(two ? 33.500 : 22, y + 5, q[2], 5, '#4a2f8f', 'start') + D.text(two ? 33.500 : 22, y + 9.600, q[3], 3.900, '#a0607a', 'start') + K.txt(87, y + 8, q[1], 7, '#ff7a59') + '</g>'; }); return s; }
+    s += strip(n - 1, 30);
+    if (n === 1) s += sum(['(', '4', '+', '6', ')', '×', '3'], 55, 10, [0, 4]) + down(59.500) + sum(['10', '×', '3', '=', '30'], 77, 9);
+    if (n === 2) { s += sum(['3²', '=', '3', '×', '3', '=', '9'], 55, 10, [0, 0]); for (i = 0; i < 9; i++) s += D.circ(44.500 + (i % 3) * 5.500, 64 + Math.floor(i / 3) * 5.800, 2.300, FOOD[Math.floor(i / 3)]) + D.circ(43.900 + (i % 3) * 5.500, 63.300 + Math.floor(i / 3) * 5.800, 0.700, '#ffffff', 'opacity=".75"'); }
+    if (n === 3) s += sum(['12', '÷', '3', '×', '2'], 55, 10, [0, 2]) + down(59.500) + sum(['4', '×', '2', '=', '8'], 77, 9);
+    if (n === 4) s += sum(['10', '−', '4', '+', '2'], 55, 10, [0, 2]) + down(59.500) + sum(['6', '+', '2', '=', '8'], 77, 9);
+    return s;
+  };
+
   var KIND = {
     cook: {
       read: function (o, bad) { var f = flat(o.order), ans, slip; if (f.n.length < 3 || f.n.length > 5 || f.o.length !== f.n.length - 1 || !f.g.length) bad('needs an `order` with 3 to 5 numbers and at least one box'); ans = solve(load(f)); slip = solve(load(f), true); if (!ans || !slip || ans.it.v === slip.it.v || ans.it.v > 60 || slip.it.v > 60) bad('`' + o.order + '` must work out in whole foods (60 at most), and give another number when the boxes are ignored'); return { order: o.order, story: o.story, f: f, ans: ans.it.v, path: ans.path, trap: slip.it.v, slip: slip.path }; },
       data: function (r) { return { f: load(r.f), broke: 0 }; }, say: 'Push two foods together. The inside box goes first!', action: 'Serve it!',
       ask: function (r) { return (r.story || 'Cook this order:') + '\n' + r.order.replace(/ /g, '\u00a0'); }, win: function (r) { return 'Perfect! ' + r.order + ' = ' + r.ans + '.'; }, why: 'The box inside always cooks first.',
       steps: function (r, slip) { return (slip ? r.slip : r.path).map(function (i) { return { tap: 'op' + i }; }); },
-      lesson: function (r) { var f = load(r.f); return r.path.map(function (i, k) { var t = f.n[i].v + ' ' + f.o[i] + ' ' + f.n[i + 1].v, q = step(f, i), had = f.g.length; f = q; t += ' = ' + q.n[i].v + '.'; return k === 0 ? 'The deepest box goes first: ' + t : { at: k, say: (had ? 'Next box: ' : 'No box is left: ') + t }; }); },
-      how: function (r) { var f = r.f, i = r.path[0], q = step(load(f), i); return ['The box goes first. Push ' + f.n[i] + ' and ' + f.n[i + 1] + ' together.', { at: 1, say: q.n.length > 2 ? 'Now the next box. Then the rest.' : 'The box is done. Now push the last two together.' }]; },
+      lesson: function (r) { var f = load(r.f); return r.path.map(function (i, k) { var t = f.n[i].v + ' ' + f.o[i] + ' ' + f.n[i + 1].v, q = step(f, i), had = f.g.length; f = q; t += ' = ' + q.n[i].v + '.'; return k === 0 ? 'P goes first, the deepest box: ' + t : { at: k, say: (had ? 'P again, the next box: ' : /[×÷]/.test(r.path.length && t) ? 'No box is left. M and D: ' : 'No box is left. A and S: ') + t }; }); },
+      how: function (r) { var f = r.f, i = r.path[0], q = step(load(f), i); return ['P goes first, that is the box. Push ' + f.n[i] + ' and ' + f.n[i + 1] + ' together.', { at: 1, say: q.n.length > 2 ? 'Now the next box. Then the rest.' : 'The box is done. Now push the last two together.' }]; },
       check: function (r, d) { return d.f.n.length === 1 && d.f.n[0].v === r.ans; }, trap: function (r, d) { return d.f.n.length === 1 && d.f.n[0].v === r.trap; }, ready: function (r, d) { return d.f.n.length === 1; },
       scene: function (X, V) {
         var r = X.r, d = X.d, st = X.stage, past = [], last = -1, grab = -1, dx = 0, gx = 0, L = null, ops = [], crack = 0, mood = 'happy', shown = false;
@@ -97,7 +118,7 @@
         if (el) el.addEventListener('pointerup', function () { if (grab >= 0) { grab = -1; dx = 0; X.draw(); } });
         return {
           draw: function () {
-            var f = d.f, s = '', done = X.won(), i, k; L = lay(f); s += plate(1.5, 49.500, 97, 47);
+            var f = d.f, s = '', done = X.won(), i, k; L = lay(f); s += plate(1.5, 49.500, 97, 47); if (X.rules && (!X.solo || X.help)) s += strip(!done && (X.teach >= 1 || X.help) ? turnOf(f) : -1, 98.600, true);
             f.g.map(function (b, j) { return [b, j, b[1] - b[0]]; }).sort(function (a, b) { return b[2] - a[2]; }).forEach(function (q) { var b = q[0], e = L.b[q[1]], c = BOX[b[2]], k2 = f.g.filter(function (z) { return z !== b && z[0] >= b[0] && z[1] <= b[1]; }).length, up = 3 * k2, t = 74.5 - L.hi - up * 0.8, bt = 93 + up * 0.32, now = X.teach >= 1 && !X.won() && f.o.length && next(f) >= b[0] && next(f) < b[1] && k2 === 0;
               s += D.rect(e[0], t, e[1] - e[0], bt - t, P.light(c, 0.78), 2.4, 'stroke="' + c + '" stroke-width="' + (now ? 1.5 : 0.9) + '"' + (now ? ' class="k-glow"' : '')) + D.rect(e[0], t, e[1] - e[0], bt - t, 'none', 2.4, 'stroke="' + c + '" stroke-width=".9"') + D.rect((e[0] + e[1]) / 2 - 4, t - 1.8, 8, 2.2, c, 1.1) + K.txt(e[0] + 1.700, 88.6, b[2], 7.4, P.dark(c, 0.3)) + K.txt(e[1] - 1.700, 88.6, SHUT[b[2]], 7.4, P.dark(c, 0.3)) + (now ? tag((e[0] + e[1]) / 2, t - 2.2, 'first', c) : ''); });
             f.n.forEach(function (it, j) { var x = L.x[j] + (j === grab ? dx : 0), w = String(it.v).length > 1 ? 9.8 : 7.6; s += '<g ' + (j === last && !fx.calm ? 'class="k-pop"' : '') + '>' + pile(it.g, x, 79, L.u, '', L.slim) + D.rect(x - w / 2, 81, w, 9.8, '#4a2f8f', 2) + D.rect(x - w / 2, 81, w, 8.8, '#6a4bc4', 2) + K.txt(x, 87.800, it.v, 6.2, '#ffffff') + '</g>'; });
@@ -194,22 +215,23 @@
   };
 
   S.shell.add('robotchef', function (spec) {
+    var rules = spec.rules !== false && (spec.rounds || []).some(function (o) { return o && o.kind === 'cook'; });
     var of = function (G) { return KIND[G.r.kind]; }, val = function (v, r) { return typeof v === 'function' ? v(r) : v; };
     return K.build('robotchef', spec, {
-      picks: ['🍓', '🍋', '🫐', '🍒', '🍪', '🥨'], pickKey: 'snacks', pickLabel: 'Bolt\'s favorite snack', lines: ['Pick a snack for Bolt!', 'Wake Bolt up! Tap him 3 times.'], intro: 'Pick a snack for Bolt. Wake him up!',
+      picks: ['🍓', '🍋', '🫐', '🍒', '🍪', '🥨'], pickKey: 'snacks', pickLabel: 'Bolt\'s favorite snack', lines: ['Pick a snack for Bolt!', rules ? 'Bolt\'s kitchen rules: PEMDAS!' : 'Wake Bolt up! Tap him 3 times.'], intro: rules ? 'Pick a snack for Bolt. Read his rules.' : 'Pick a snack for Bolt. Wake him up!', playTaps: rules ? CAPS.length : 3,
       host: '🤖', hostLabel: 'Bolt, the robot chef', emoji: '🍽️', done: 'Every guest is full and happy!', last: 'Last order of the night. You can do it!', askSize: 4.5, cheerAt: [50, 30],
       read: function (o, name) { if (!KIND[o.kind]) fail('robotchef', name + ' needs a `kind`: ' + Object.keys(KIND).join(', ')); var r = KIND[o.kind].read(o, function (t) { fail('robotchef', name + ' ' + t); }); r.kind = o.kind; return r; },
       data: function (G) { return of(G).data(G.r); }, say: function (G) { return of(G).say; }, ask: function (G) { return of(G).ask(G.r); }, action: function (G) { return of(G).action; }, win: function (G) { return of(G).win(G.r); }, why: function (G) { return val(of(G).why, G.r); },
       steps: function (G, slip) { return of(G).steps(G.r, slip); }, lesson: function (G) { return KIND[G.r.kind].lesson(G.r); }, how: function (G) { return KIND[G.r.kind].how(G.r); }, check: function (r, d) { return KIND[r.kind].check(r, d); }, trap: function (r, d) { return KIND[r.kind].trap(r, d); }, ready: function (r, d) { var k = KIND[r.kind]; return k.ready ? k.ready(r, d) : d.moved; },
       scene: function (X) {
-        var st = X.stage, B = K.view(X, 0, 24, 100, 24, 2, true), V = K.view(X, 0, 26, 100, 98, 3, true), taps = 0, was = '', me = KIND[X.r.kind].scene(X, V);
-        X.play({ html: '<div style="width:100%;height:100%"></div>', w: 52, h: 58, x: 50, y: 68, label: 'Bolt, fast asleep', hand: [62, 78], onTap: function (n) { taps = n; sound(n === 3 ? 'toot' : 'pop'); fx.boom(st, 'spark', 50, 52, { n: 8 + n * 10, colors: ['#7dffcf', '#ffffff'] }); } });
+        var st = X.stage, B = K.view(X, 0, 24, 100, 24, 2, true), V = K.view(X, 0, 26, 100, 98, 3, true), taps = 0, was = '', me, W = null; X.rules = rules; me = KIND[X.r.kind].scene(X, V);
+        if (rules) W = K.watch(X, CAPS); else X.play({ html: '<div style="width:100%;height:100%"></div>', w: 52, h: 58, x: 50, y: 68, label: 'Bolt, fast asleep', hand: [62, 78], onTap: function (n) { taps = n; sound(n === 3 ? 'toot' : 'pop'); fx.boom(st, 'spark', 50, 52, { n: 8 + n * 10, colors: ['#7dffcf', '#ffffff'] }); } });
         var JOKE = ['Beep! That tickles my bolts.', 'I ate a clock. It was time consuming!', 'My favorite food? Micro chips!'], HUNGRY = ['Is it ready yet? My tummy is singing!', 'I can smell it from the moon!', 'I brought my own spoon!'], jk = X.index;
         K.hot(X, 'bolt', 16, 38, 18, 16, 'Bolt the robot', function () { sound('toot'); fx.punch(st, 16, 38, 1.05); fx.boom(st, 'smoke', 16, 31, { n: 8, size: 0.7 }); X.say(JOKE[jk++ % 3]); }); K.hot(X, 'guest', 85, 38, 17, 16, 'A hungry guest', function () { sound('no'); fx.boom(st, 'bubble', 85, 34, { n: 6 }); X.say(HUNGRY[jk++ % 3]); });
         // the diner fills up: one more guest every round, and Bolt behind the counter
         var room = function () { var m = me.mood(), key = [m, X.won(), X.started(), X.memo.kind].join(), s = '', i, n = X.index + 1, yay = X.won(); if (key === was) return; was = key; if (X.started()) { for (i = n - 1; i >= 0; i--) s += P.monster(SEAT[i], 46.500, i ? 0.62 : 0.86, GUESTS[i][0], i ? 'chew' : yay ? 'happy' : m === 'wow' ? 'wow' : 'happy', GUESTS[i][1]); s += '<g ' + (m === 'chew' ? 'class="k-shake"' : '') + '><g transform="translate(5.500 27.500) scale(.2)">' + bolt(yay ? 'yay' : m === 'wow' ? 'oh' : 'idle') + '</g></g>' + D.pic(X.pick(), 27, 43, 6); } B.set(s); };
         return {
-          draw: function () { room(); if (X.started()) me.draw(); else V.set(plate(12, 88, 76, 8) + P.glow(50, 62, 20 + taps * 8, '#7dffcf', 0.25 + taps * 0.18) + '<g transform="translate(26 42) scale(.48)">' + bolt(taps > 1 ? 'yay' : taps ? 'oh' : 'idle') + (taps ? '' : '<rect x="24" y="44" width="52" height="34" rx="13" fill="#12304a"/><path d="M31 58q7 6 14 0M55 58q7 6 14 0" fill="none" stroke="#7dffcf" stroke-width="3.400" stroke-linecap="round"/>') + '</g>' + (taps ? '' : K.txt(77, 48, 'z', 5, '#ffffff') + K.txt(82, 41, 'Z', 7, '#ffffff')) + (X.step() > 0 ? D.pic(X.pick(), 78, 82, 11, 'class="k-bob"') : '')); },
+          draw: function () { room(); if (W && W.on()) { if (X.started()) { me.draw(); ['op0', 'op1', 'op2', 'op3', 'undo'].forEach(function (k) { if (st.sprites[k]) st.sprites[k].hide(); }); } V.set(page(W.at())); W.show(); return; } if (W) { W.show(); if (X.started() && st.sprites.undo) st.sprites.undo.show(); } if (X.started()) me.draw(); else if (W) V.set(plate(12, 88, 76, 8) + '<g transform="translate(26 42) scale(.48)">' + bolt('idle') + '</g>'); else V.set(plate(12, 88, 76, 8) + P.glow(50, 62, 20 + taps * 8, '#7dffcf', 0.25 + taps * 0.18) + '<g transform="translate(26 42) scale(.48)">' + bolt(taps > 1 ? 'yay' : taps ? 'oh' : 'idle') + (taps ? '' : '<rect x="24" y="44" width="52" height="34" rx="13" fill="#12304a"/><path d="M31 58q7 6 14 0M55 58q7 6 14 0" fill="none" stroke="#7dffcf" stroke-width="3.400" stroke-linecap="round"/>') + '</g>' + (taps ? '' : K.txt(77, 48, 'z', 5, '#ffffff') + K.txt(82, 41, 'Z', 7, '#ffffff')) + (X.step() > 0 ? D.pic(X.pick(), 78, 82, 11, 'class="k-bob"') : '')); },
           point: function () { return me.point(); }, miss: function () { me.miss(); },
           win: function () { me.win(); fx.punch(st, 50, 62, 1.05); fx.fly(st, X.pick(), [50, 64], [84, 38], { size: 9, high: 16, ms: 700, spin: 360 }); if (X.index === X.total - 1) fx.finale(X, FOOD.concat(['#ffffff'])); }
         };

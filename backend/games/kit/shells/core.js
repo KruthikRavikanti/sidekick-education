@@ -167,7 +167,7 @@
       var gate = !demo && index === 0 && !solo && spec.play !== false && cfg.play !== false;
       var hints = solo ? [] : (Array.isArray(o.hints) ? o.hints : o.hint ? [o.hint] : Array.isArray(spec.hints) ? spec.hints : spec.hint ? [spec.hint] : []);
       if (!solo && !hints.length) fail(name, nm + ' is a guided round with no hint');
-      var G = { r: r, o: o, spec: spec, index: index, total: total, solo: solo, teach: teach, gate: gate, memo: memo, PICKS: PICKS, tally: tally };
+      var G = { r: r, o: o, spec: spec, demo: !!demo, index: index, total: total, solo: solo, teach: teach, gate: gate, memo: memo, PICKS: PICKS, tally: tally };
       var pre = function () { return gate && !again ? [{ tap: 'pick1' }, { tap: 'play', times: cfg.playTaps || 3 }] : []; };
       var askFor = function () { return str(o.ask || val(cfg.ask, G)); }, task = str(val(cfg.say, G)), hooks = {}, won = false, X = null, lines = cfg.lines || ['Pick one!', 'Tap 3 times!'];
       return {
@@ -321,6 +321,32 @@
   // Deesha: "make it where they actually have to click on the correct object and not just anywhere on the screen". A tap beside the thing answers with a
   // little empty ring and a puff of air, and does nothing else. In touch(), `tap: function (x, y)` returns the key id when a real thing is there, or null.
   function nope(stage, x, y) { var e = document.createElement('i'); e.className = 'lk-nope'; e.style.left = 'calc(' + x + '*1cqw)'; e.style.top = 'calc(' + y + '*1cqw)'; stage.el.appendChild(e); sound('air'); setTimeout(function () { e.remove(); }, 480); }
+  // loupe: a magnifying glass the child picks up and holds over things. What lies under it shows big, live, wherever it goes.
+  //   var L = K.loupe(X, { x: 87, y: 50, r: 11, big: 16, zoom: 2.7, bg: '#fff3df', spots: function () { return [{ x, y, r, html, id }] }, look: function (id) {} });
+  //   spots: what can be seen, drawn around 0, 0 in stage units. look(id) runs when the child has held the glass over one thing for a moment.
+  //   L.draw() in draw(). L.show(id, ms) lets the glass fly there and back by itself (for a lesson). L.used is true once the child has held it.
+  function loupe(X, o) {
+    var st = X.stage, doc = document, z = o.zoom || 2.7, r0 = o.r || 11, r1 = o.big || 16, at = [o.x, o.y], to = null, hold = null, off = [0, 0], rad = r0, seen = null, since = 0, told = null, back = 0, was = '', id = 'lp' + (loupe.n = (loupe.n || 0) + 1), me = { used: false, on: false };
+    var el = doc.createElement('div'); el.setAttribute('aria-hidden', 'true'); el.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:' + (o.z || 26); if (!st.el || !st.el.appendChild) return me;
+    el.innerHTML = '<svg viewBox="0 0 100 ' + st.H + '" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible"><defs><clipPath id="' + id + '"><circle r="20"/></clipPath><linearGradient id="' + id + 'g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".5" stop-color="#e2a93b"/><stop offset="1" stop-color="#a86f1c"/></linearGradient><linearGradient id="' + id + 'h" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff8a6a"/><stop offset="1" stop-color="#c94a34"/></linearGradient></defs>'
+      + '<g data-l="all"><g transform="rotate(-18)"><rect x="-2" y="20" width="4" height="5" fill="#e2a93b"/><rect x="-2.900" y="23.500" width="5.800" height="19" rx="2.900" fill="url(#' + id + 'h)"/><rect x="-1.700" y="25.500" width="1.200" height="14" rx=".6" fill="#ffffff" opacity=".45"/></g><ellipse cx="1" cy="2.400" rx="21" ry="21" fill="rgba(60,30,10,.22)"/><g clip-path="url(#' + id + ')"><circle r="20" fill="' + (o.bg || '#fff3df') + '"/><g data-l="in"></g></g><path d="M-14.500 -5q2.500 -8.500 11 -10.500" fill="none" stroke="#ffffff" stroke-width="2.200" stroke-linecap="round" opacity=".8"/><circle r="20" fill="none" stroke="url(#' + id + 'g)" stroke-width="2.800"/><circle r="18.600" fill="none" stroke="#ffffff" stroke-width=".4" opacity=".6"/></g></svg>';
+    st.el.appendChild(el); var part = function (n) { return el.querySelector('[data-l=' + n + ']'); }, all = part('all'), inn = part('in'), grip = doc.createElement('div'); grip.className = 'lk-touch lk-loupe'; grip.setAttribute('aria-hidden', 'true'); grip.style.zIndex = (o.z || 26) + 1; st.el.appendChild(grip);
+    var live = function () { return X.started() && !X.won() && !X.demo; }, ease = function (v) { v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v); };
+    var near = function () { var best = null, d = 1e9; me.spots.forEach(function (q) { var e = Math.hypot(q.x - at[0], q.y - at[1]); if (e < d) { d = e; best = q; } }); return best && d < (best.r || 7) + 4 ? [best, d] : null; };
+    me.spots = []; me.draw = function () { me.spots = o.spots() || []; var s = me.spots.map(function (q) { return '<g transform="translate(' + q.x + ' ' + q.y + ')">' + q.html + '</g>'; }).join(''); if (s !== was) { was = s; inn.innerHTML = s; } var on = X.started(); el.style.display = on ? '' : 'none'; grip.style.display = on && !X.won() && !X.demo ? '' : 'none'; };
+    me.show = function (k, ms) { var q = me.spots.filter(function (p) { return p.id === k; })[0]; if (q) { to = [q.x, q.y]; back = Date.now() + (ms || 1500); } };
+    var paint = function () {
+      var out = Math.hypot(at[0] - o.x, at[1] - o.y), want = hold || to ? r1 : r0 + (r1 - r0) * Math.min(1, out / 20); rad += (want - rad) * 0.25; var n = near(), f = [at[0], at[1]], k; if (n) { k = ease(1.4 - n[1] / ((n[0].r || 7) + 4) * 1.4); f = [at[0] + (n[0].x - at[0]) * k, at[1] + (n[0].y - at[1]) * k]; }
+      all.setAttribute('transform', 'translate(' + at[0].toFixed(2) + ' ' + at[1].toFixed(2) + ') scale(' + (rad / 20).toFixed(3) + ')'); inn.setAttribute('transform', 'scale(' + (z * 20 / r1).toFixed(3) + ') translate(' + (-f[0]).toFixed(2) + ' ' + (-f[1]).toFixed(2) + ')'); inn.style.opacity = out < 4 ? 0 : Math.min(1, (out - 4) / 6);
+      grip.style.left = 'calc(' + (at[0] - rad) + '*1cqw)'; grip.style.top = 'calc(' + (at[1] - rad) + '*1cqw)'; grip.style.width = 'calc(' + rad * 2 + '*1cqw)'; grip.style.height = 'calc(' + rad * 3 + '*1cqw)';
+      var see = n && (hold || to) ? n[0].id : null; if (see !== seen) { seen = see; since = Date.now(); } else if (see != null && told !== see && Date.now() - since > 260) { told = see; if (o.look) o.look(see); }
+    };
+    var tick = function () { if (!el.isConnected) return; var t = hold || (to && Date.now() < back ? to : (to = null, [o.x, o.y])), e = hold ? 0.45 : 0.14; if (Math.hypot(t[0] - at[0], t[1] - at[1]) < 0.05 && !hold && !to && Math.abs(rad - r0) < 0.05) { told = null; } else { at = [at[0] + (t[0] - at[0]) * e, at[1] + (t[1] - at[1]) * e]; paint(); } (window.requestAnimationFrame || setTimeout)(tick); };
+    var pos = function (e) { var b = st.el.getBoundingClientRect(), u = b.width / 100; return [(e.clientX - b.left) / u, (e.clientY - b.top) / u]; }, aim = function (p) { hold = [Math.max(2, Math.min(98, p[0] + off[0])), Math.max(24, Math.min(st.H - 6, p[1] + off[1]))]; };
+    grip.addEventListener('pointerdown', function (e) { if (!live()) return; e.preventDefault(); e.stopPropagation(); try { grip.setPointerCapture(e.pointerId); } catch (x) { /* fine */ } var p = pos(e); off = e.pointerType === 'touch' ? [-4, -r1 * 1.25] : [at[0] - p[0], at[1] - p[1]]; me.used = true; me.on = true; told = null; to = null; aim(p); sound('pop'); X.draw(); });
+    grip.addEventListener('pointermove', function (e) { if (hold) { e.stopPropagation(); aim(pos(e)); } }); ['pointerup', 'pointercancel'].forEach(function (t) { grip.addEventListener(t, function () { if (!hold) return; to = hold; back = Date.now() + 700; hold = null; me.on = false; X.draw(); }); });
+    me.draw(); paint(); tick(); return me;
+  }
   // flock: things that must be touched themselves (fireflies, fish, falling leaves). n of them are spread over box [x, y, w, h]. Reaching one, with a tap or on a
   // sweep, presses the key `id` (made with K.hot: it moves along to a thing that is still there, for keyboards, the robot and the lesson's hand).
   //   f.at      the place of the one just touched, for fx.fly         f.sync(k)  call it in draw: k of them are left now
@@ -340,7 +366,7 @@
     el.addEventListener('pointermove', function (e) { if (down && live()) grab(at(e), false); }); ['pointerup', 'pointercancel'].forEach(function (t) { el.addEventListener(t, function () { down = false; }); });
     var tick = 0, look = function () { if (tick && !el.isConnected) { clearInterval(tick); return; } el.style.pointerEvents = live() ? 'auto' : 'none'; }; look(); tick = setInterval(look, 140); return f;
   }
-  S.shell.kit = { nope: nope, flock: flock, fail: fail, str: str, isNum: isNum, nice: nice, mix: mix, chip: chip, tile: tile, subset: subset, clock: clock, hm: hm, toMin: toMin, sound: sound, streak: streak, cheer: cheer, themed: themed, speak: speak, ear: ear, build: build, txt: txt, flow: flow, INK: INK, EDGE: '#c9a27c', LINE: '#7d5535', watch: watch, dial: dial, dialSteps: dialSteps, padNote: padNote, touch: touch, tape: tape, view: view, hot: hot, sign: sign, readout: readout, D: D,
+  S.shell.kit = { nope: nope, flock: flock, loupe: loupe, fail: fail, str: str, isNum: isNum, nice: nice, mix: mix, chip: chip, tile: tile, subset: subset, clock: clock, hm: hm, toMin: toMin, sound: sound, streak: streak, cheer: cheer, themed: themed, speak: speak, ear: ear, build: build, txt: txt, flow: flow, INK: INK, EDGE: '#c9a27c', LINE: '#7d5535', watch: watch, dial: dial, dialSteps: dialSteps, padNote: padNote, touch: touch, tape: tape, view: view, hot: hot, sign: sign, readout: readout, D: D,
     // look(name, o): this world's own look. See KIT.md, "The look". A sleek world also sets the theme that txt and D use.
     look: function (name, o) { THEME = S.shell.look.add(name, o) || null; S.shell.kit.T = THEME; return THEME; } };
 })();

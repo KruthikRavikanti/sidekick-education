@@ -215,6 +215,10 @@ and in `fill` put the short label in the prompt and the long sentence on the til
 A pattern is a mechanic, not a game. The world, the mission, the numbers, the words and the slip are still yours to invent,
 and the tests in the brief still apply: the skill must be the rule that wins.
 
+### A magnifying glass
+
+`K.loupe(X, { x, y, r, big, zoom, bg, spots: function () { return [{ id, x, y, r, html }] }, look: function (id) {} })` gives the child a real magnifying glass to pick up and hold over things. What lies under it shows big and live. Use it wherever the clue is small: the picture on a coin (Coin Wash), marks on a ruler, a hundredth of a grid. Call `.draw()` in `draw`, and `.show(id, ms)` lets it fly there by itself in a lesson.
+
 ### The main button, where the finger already is
 
 A child who has just pressed a key should not have to hunt for the next button at the bottom of the screen. When a world's keys have nothing left to do, put the main button in their place: `X.go([x, y, w, h], 'All aboard!')` in `draw`. It is the same button (Check, then Next), only moved into the picture, so checks and robots work as before, and it stays hidden until the round is ready. `X.go(null)` puts it back under the picture. Goo Run shows it: two gates and "Stop here", then one wide "All aboard!".

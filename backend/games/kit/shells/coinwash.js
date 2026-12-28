@@ -36,14 +36,23 @@
   // ------------------------------------------------------------------ coins, mud, and small props
   var VAL = { p: 1, n: 5, d: 10, q: 25, b: 100 }, NAME = { p: 'penny', n: 'nickel', d: 'dime', q: 'quarter', b: 'dollar bill' }, MANY = { p: 'pennies', n: 'nickels', d: 'dimes', q: 'quarters', b: 'dollar bills' };
   var RAD = { p: 5.72, n: 6.36, d: 5.37, q: 7.28 }, TINT = { p: '#c9753d', n: '#aeb4bf', d: '#d3dae4', q: '#c3cbd6' }, SIZE = { d: 0, p: 1, n: 2, q: 3 };
-  var LOOKS = { p: 'A penny is brown.', n: 'A nickel is silver and wide.', d: 'A dime is silver and tiny.', q: 'A quarter is the biggest one.' };
+  // what tells a coin: its picture first, then its color. Size alone is a trap (a dime is smaller than a penny). SEE is what the glass shows, front (1) and back (2)
+  var LOOKS = { p: 'A penny is brown, and Lincoln has a beard.', n: 'The back of a nickel has a house with a round roof.', d: 'The back of a dime has a torch.', q: 'The back of a quarter has an eagle.' };
+  var SEE = { p1: 'A man with a beard! That is Abraham Lincoln.', p2: 'A long white house with lots of posts!', n1: 'Long hair, tied in the back. That is Thomas Jefferson!', n2: 'A house with a round roof!', d1: 'Short hair, combed back. That is Franklin Roosevelt!', d2: 'A torch with leaves on both sides!', q1: 'Curls and a ribbon. That is George Washington!', q2: 'A big eagle with its wings open!' };
   var word = function (t, n) { return n === 1 ? NAME[t] : MANY[t]; }, cents = function (v) { return v >= 100 ? '$' + Math.floor(v / 100) + (v % 100 ? ' and ' + v % 100 + '¢' : '') : v + '¢'; };
   var wrap = function (g, more) { return more ? '<g ' + more + '>' + g + '</g>' : g; };   // an animated class needs its own group, outside the one that places it
   var clone = function (l) { return l.slice().sort().join(''); };
+  // the real coins (pictures at the end of this file). Each picture is in the page once, and every coin on the stage points to it
+  var PIC = {}, inPage = false, seal = function (id) {
+    if (!PIC[id] || typeof document === 'undefined' || !document.body) return null;
+    if (!inPage) { inPage = true; var box = document.createElement('div'); box.setAttribute('aria-hidden', 'true'); box.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden'; box.innerHTML = '<svg width="0" height="0">' + Object.keys(PIC).map(function (k) { return '<symbol id="cw-' + k + '" viewBox="0 0 100 100"><image href="' + PIC[k] + '" width="100" height="100"/></symbol>'; }).join('') + '</svg>'; document.body.appendChild(box); }
+    return 'cw-' + id;
+  };
   var coin = function (t, x, y, k, back, more) {
     k = k || 1;
     if (t === 'b') { var bg = P.grad(['#d9efcf', '#a9d3a0']); return wrap(P.at(x, y, k, bg.def + D.rect(-9.6, -4.4, 19.2, 9.6, '#5f8f5f', 1) + D.rect(-9.6, -5, 19.2, 9.6, bg.url, 1, 'stroke="#5f8f5f" stroke-width=".5"') + D.rect(-8.4, -3.9, 16.8, 7.4, 'none', 0.6, 'stroke="#7fb27a" stroke-width=".4"') + D.circ(0, -0.2, 3.1, '#eef8e6', 'stroke="#5f8f5f" stroke-width=".4"') + K.txt(0, 1.3, '$1', 3.7, '#2f6a3a') + K.txt(-6.4, 0.9, '1', 3, '#2f6a3a') + K.txt(6.4, 0.9, '1', 3, '#2f6a3a')), more); }
-    var r = RAD[t], c = TINT[t], a = P.grad([P.light(c, 0.6), P.light(c, 0.12), P.dark(c, 0.14)]), e = P.dark(c, 0.34), hi = P.light(c, 0.55), i, s = a.def + D.circ(0, 0.7, r, P.dark(c, 0.45)) + D.circ(0, 0, r, a.url);
+    var r = RAD[t], c = TINT[t], real = seal(t + (back ? 2 : 1)); if (real) return wrap(P.at(x, y, k, D.circ(0, 0.7, r, P.dark(c, 0.45)) + '<use href="#' + real + '" x="' + -r + '" y="' + -r + '" width="' + r * 2 + '" height="' + r * 2 + '"/>'), more);
+    var a = P.grad([P.light(c, 0.6), P.light(c, 0.12), P.dark(c, 0.14)]), e = P.dark(c, 0.34), hi = P.light(c, 0.55), i, s = a.def + D.circ(0, 0.7, r, P.dark(c, 0.45)) + D.circ(0, 0, r, a.url);
     if (t === 'd' || t === 'q') for (i = 0; i < 40; i++) { var q = i / 40 * Math.PI * 2; s += D.line(Math.cos(q) * r * 0.93, Math.sin(q) * r * 0.93, Math.cos(q) * r * 0.99, Math.sin(q) * r * 0.99, e, 0.24, 'opacity=".75"'); }
     s += D.circ(0, 0, r * 0.88, 'none', 'stroke="' + e + '" stroke-width=".35" opacity=".8"') + D.circ(0, 0.18, r * 0.88, 'none', 'stroke="' + hi + '" stroke-width=".25" opacity=".9"');
     var m = '';
@@ -86,42 +95,48 @@
   var MODES = {
     // ---------------------------------------------------------------- scrub and find
     find: {
-      how: function (G) { var r = G.r; return ['Rub a muddy coin to see who is under there.', { at: 3, say: 'It is a ' + NAME[r.want] + '! Drag it to the towel.' }]; },
-      lesson: function (G) { var r = G.r; var w = NAME[r.want]; return [LOOKS[r.want] + (r.want === 'd' || r.want === 'q' ? ' Its edge is bumpy.' : ' Its edge is smooth.'), 'Rub off the mud. Look at the color, then the size.', { at: 4, say: 'Yes, a ' + w + '! Every ' + w + ' goes on the towel.' }]; },
       read: function (o, nm) { if (!letters(o.pile, 'pndq') || o.pile.length > 6 || o.pile.indexOf(o.want) < 0 || !(typeof o.trap === 'string' && o.trap !== o.want && o.pile.indexOf(o.trap) >= 0)) fail(nm + ' needs `pile` (up to 6 of p n d q), `want` in it, and a `trap` coin in it'); return { want: o.want, pile: o.pile, flip: o.flip || [], trap: o.trap }; },
       data: function (G) { return { on: [], mud: G.r.pile.map(function () { return 3; }) }; },
-      say: function () { return 'Rub the mud off. Then drag the right coins to the towel!'; },
+      say: function () { return 'Rub off the mud. Look with the glass. Drag the right coins to the towel!'; },
       ask: function (G) { var n = G.r.pile.filter(function (t) { return t === G.r.want; }).length; return n === 1 ? 'Find the ' + NAME[G.r.want] + '! Put it on the towel.' : 'Find every ' + NAME[G.r.want] + '! Put them on the towel.'; },
       action: function () { return 'Dry them!'; },
       win: function (G) { return 'Shiny! ' + LOOKS[G.r.want]; },
       why: function (G) { return 'That one is a ' + NAME[G.r.trap] + '. ' + LOOKS[G.r.want]; },
-      steps: function (G, slip) { var t = slip ? G.r.trap : G.r.want, out = []; G.r.pile.forEach(function (c, i) { if (c === t) out.push({ tap: 'c' + i, times: 3 }, { drag: 'c' + i, to: 'towel' }); }); return out; },
+      steps: function (G, slip) { var t = slip ? G.r.trap : G.r.want, out = []; G.r.pile.forEach(function (c, i) {
+        if (c !== t) return; if (!G.demo) { out.push({ tap: 'c' + i, times: 3 }, { drag: 'c' + i, to: 'towel' }); return; }
+        // in a lesson the glass takes its time over every coin, and says what is on it
+        var one = !out.length; out.push({ tap: 'c' + i, times: 3, say: one ? LOOKS[t] + ' Rub off the mud!' : '' }, { wait: 900, say: (one ? 'Hold the glass over it. ' : '') + SEE[c + (G.r.flip.indexOf(i) >= 0 ? 2 : 1)] }, { drag: 'c' + i, to: 'towel', say: one ? 'Yes, a ' + NAME[t] + '! It goes on the towel.' : '' });
+      }); return out; },
       check: function (r, d) { return d.on.length > 0 && clone(d.on.map(String)) === clone(r.pile.map(function (t, i) { return t === r.want ? String(i) : ''; }).filter(String)); },
       trap: function (r, d) { return d.on.length > 0 && d.on.every(function (i) { return r.pile[i] === r.trap; }); },
       ready: function (r, d) { return d.on.length > 0; },
       scene: function (X, V) {
-        var r = X.r, st = X.stage, d = X.d, n = r.pile.length, cols = Math.ceil(n / 2), sp = [], last = null, went = 0, shine = false;
-        var at = function (i) { var row = i < cols ? 0 : 1, k = row ? n - cols : cols; return [50 + ((row ? i - cols : i) - (k - 1) / 2) * (cols > 2 ? 28 : 36), row ? 68.5 : 46.5]; };
+        var r = X.r, st = X.stage, d = X.d, n = r.pile.length, cols = Math.ceil(n / 2), sp = [], last = null, went = 0, side = r.pile.map(function (t, i) { return r.flip.indexOf(i) >= 0; }), lens = null, slid = false, down = null;
+        var at = function (i) { var row = i < cols ? 0 : 1, k = row ? n - cols : cols; return [40.5 + ((row ? i - cols : i) - (k - 1) / 2) * (cols > 2 ? 24 : 32), row ? 68.5 : 46.5]; };
         var zone = st.zone({ id: 'towel', x: 12, y: 82, w: 76, h: 27, look: 'ghost', layout: 'flow', gap: 0, label: 'The towel', showLabel: false, onDrop: function () { sync(); sound('ding'); fx.boom(st, 'bubble', 50, 92, { n: 8 }); X.say(X.askFor()); X.draw(); } });
         var sync = function () { d.on = zone.sprites.map(function (q) { return +q.id.slice(1); }); d.moved = d.on.length > 0; };
         st.on('change', function () { var was = d.on.join(); sync(); if (was !== d.on.join()) X.draw(); });
-        var face = function (i) { var t = r.pile[i]; return svg(coin(t, 0, 0, 1, r.flip.indexOf(i) >= 0) + mud(RAD[t], d.mud[i])); };
+        var under = function (i) { var t = r.pile[i]; return coin(t, 0, 0, 1, side[i]) + mud(RAD[t], d.mud[i]); }, face = function (i) { return svg(under(i)); };
+        // a clean coin turns over when it is tapped: the picture on the back is a clue too
+        var turn = function (i) { if (slid) return; side[i] = !side[i]; sound('tick'); sp[i].set({ html: face(i), w: 21, h: 21 }); var g = sp[i].el.firstChild; if (g && g.animate && !fx.calm) g.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 220, easing: 'ease-out' }); };
         var make = function (i) {
           var p = at(i), t = r.pile[i], clean = !d.mud[i], o = { id: 'c' + i, html: face(i), w: 21, h: 21, x: p[0], y: p[1], z: 12, label: clean ? 'A clean ' + NAME[t] : 'A muddy coin. Rub it' };
-          if (clean) { o.drag = true; o.kind = t; } else o.tap = X.act(function () { rub(i); });
-          sp[i] = X.g(st.sprite(o)); sp[i].el.style.touchAction = 'none'; return sp[i];
+          if (clean) { o.drag = true; o.kind = t; o.label = 'A clean ' + NAME[t] + '. Tap it to turn it over'; o.tap = X.act(function () { turn(i); }); } else o.tap = X.act(function () { rub(i); });
+          sp[i] = X.g(st.sprite(o)); sp[i].el.style.touchAction = 'none'; if (clean) { sp[i].el.addEventListener('pointerdown', function (e) { down = [e.clientX, e.clientY]; slid = false; }); sp[i].el.addEventListener('pointermove', function (e) { if (down && Math.abs(e.clientX - down[0]) + Math.abs(e.clientY - down[1]) > 7) slid = true; }); } return sp[i];
         };
-        var rub = function (i) { if (!d.mud[i]) return; d.mud[i] -= 1; var p = at(i); fx.boom(st, 'splash', p[0], p[1], { n: 10, size: 0.7, colors: ['#8a5c38', '#6b4226', '#d7f5ff'] }); fx.boom(st, 'bubble', p[0], p[1], { n: 6 }); if (!d.mud[i]) { sound('ding'); fx.boom(st, 'star', p[0], p[1], { n: 8, size: 0.7, colors: ['#ffffff', '#fff3b0'] }); st.sprites['c' + i].remove(); make(i).pop(); } else { sound('tick'); sp[i].set({ html: face(i), w: 21, h: 21 }); sp[i].shake(); } };
+        var rub = function (i) { if (!d.mud[i]) return; d.mud[i] -= 1; var p = at(i); fx.boom(st, 'splash', p[0], p[1], { n: 10, size: 0.7, colors: ['#8a5c38', '#6b4226', '#d7f5ff'] }); fx.boom(st, 'bubble', p[0], p[1], { n: 6 }); if (!d.mud[i]) { sound('ding'); fx.boom(st, 'star', p[0], p[1], { n: 8, size: 0.7, colors: ['#ffffff', '#fff3b0'] }); st.sprites['c' + i].remove(); make(i).pop(); if (X.demo && lens) { lens.draw(); lens.show(i, 3600); } } else { sound('tick'); sp[i].set({ html: face(i), w: 21, h: 21 }); sp[i].shake(); } };
         r.pile.forEach(function (t, i) { make(i); });
         // rubbing a finger back and forth over a muddy coin scrubs it too
-        st.el.addEventListener('pointermove', function (e) { if (!e.buttons && e.pointerType === 'mouse' || !X.started() || X.won()) { last = null; return; } var p = st.toUnits(e.clientX, e.clientY); if (last) { went += Math.abs(p.x - last.x) + Math.abs(p.y - last.y); } last = p; if (went < 9) return; went = 0; for (var i = 0; i < n; i++) { var q = at(i); if (d.mud[i] && Math.abs(q[0] - p.x) < 9 && Math.abs(q[1] - p.y) < 9) { sp[i].el.click(); return; } } });
+        st.el.addEventListener('pointermove', function (e) { if (!e.buttons && e.pointerType === 'mouse' || !X.started() || X.won()) { last = null; return; } var p = st.toUnits(e.clientX, e.clientY); if (last) { went += Math.abs(p.x - last.x) + Math.abs(p.y - last.y); } last = p; if (went < 6) return; went = 0; for (var i = 0; i < n; i++) { var q = at(i); if (d.mud[i] && Math.abs(q[0] - p.x) < 9 && Math.abs(q[1] - p.y) < 9) { sp[i].el.click(); return; } } });
+        // the magnifying glass: hold it over a coin and the picture on it is big enough to tell
+        lens = K.loupe(X, { x: 86.5, y: 48, r: 9.5, big: 16.5, zoom: 2.5, bg: '#fdf1da', spots: function () { return r.pile.map(function (t, i) { var on = d.on.indexOf(i) >= 0, q = on ? [sp[i].x, sp[i].y] : at(i); return { id: i, x: q[0], y: q[1], r: RAD[t], html: under(i) }; }); }, look: function (i) { if (X.won()) return; if (d.mud[i]) { if (!X.demo) X.say('Too muddy to see! Rub it first.'); return; } sound('ding'); if (!X.demo) { X.wave += 1; X.say(SEE[r.pile[i] + (side[i] ? 2 : 1)]); X.later(4200, function () { X.say(X.askFor()); }); } } });
         return {
-          draw: function () { var s = '', i, g = P.grad(['#fffdf8', '#ffe3d3']); if (!X.started()) return ''; for (i = 0; i < n; i++) if (d.on.indexOf(i) < 0) { var q = at(i); s += D.oval(q[0], q[1] + RAD[r.pile[i]] * 1.24 + 1.4, 7.6, 1.2, 'rgba(90,60,30,.18)'); }
+          draw: function () { var s = '', i, g = P.grad(['#fffdf8', '#ffe3d3']); lens.draw(); if (!X.started()) return ''; for (i = 0; i < n; i++) if (d.on.indexOf(i) < 0) { var q = at(i); s += D.oval(q[0], q[1] + RAD[r.pile[i]] * 1.24 + 1.4, 7.6, 1.2, 'rgba(90,60,30,.18)'); }
             s += D.oval(50, 111, 44, 2.4, 'rgba(10,50,60,.28)') + P.crate(50, 111, 86, 9, '#c98d57') + g.def + D.path('M10 84q-3 1 -2.6 5l1.6 18q.4 3 4 3h74q3.6 0 4 -3l1.6 -18q.4 -4 -2.6 -5 -40 -3.6 -80 0z', g.url, 'stroke="#f0b7a0" stroke-width=".7"') + D.path('M9.4 101q40.6 3.4 81.2 0M9 104q41 3.4 82 0', 'none', 'stroke="#e2725b" stroke-width="1.1"');
             if ((X.teach >= 2 || X.help) && !d.on.length) s += '<g opacity=".5">' + coin(r.want, 50, 93, 1.24) + '</g>';
-            s += toy(X, 88, 84.4, 1, 'class="k-bob"');
+            s += toy(X, 88, 84.4, 0.9, 'class="k-bob"');
             return s; },
-          point: function () { if (X.teach < 1 && !X.help) return null; for (var i = 0; i < n; i++) if (r.pile[i] === r.want && d.on.indexOf(i) < 0) { var q = at(i); return X.teach >= 2 || !d.moved ? [q[0] + 3, q[1] + 6] : null; } return null; },
+          point: function () { if (X.teach < 1 && !X.help) return null; if (!lens.used && !d.on.length && d.mud.indexOf(0) >= 0) return [91, 62]; for (var i = 0; i < n; i++) if (r.pile[i] === r.want && d.on.indexOf(i) < 0) { var q = at(i); return X.teach >= 2 || !d.moved ? [q[0] + 3, q[1] + 6] : null; } return null; },
           miss: function () { var bad = d.on.filter(function (i) { return r.pile[i] !== r.want; }); X.say(bad.length ? 'Oops, a ' + NAME[r.pile[bad[0]]] + ' jumped in! Take it out.' : 'One more ' + NAME[r.want] + ' is still muddy!'); bad.forEach(function (i) { sp[i].shake(); }); fx.boom(st, 'splash', 50, 92); X.later(4200, function () { X.say(X.askFor()); }); },
           win: function () { hang(X, r.want); sp.forEach(function (q, i) { if (d.mud[i] === 3) { q.set({ html: svg(coin(r.pile[i], 0, 0, 1) + mud(RAD[r.pile[i]], 3, 'happy')), w: 21, h: 21 }); q.pop(); } }); d.on.forEach(function (i, k) { X.sk.after(120 + k * 200, function () { sp[i].pop(); fx.boom(st, 'star', sp[i].x, sp[i].y, { n: 12, colors: ['#ffffff', '#fff3b0', '#bdeaff'] }); }); }); X.say(LOOKS[r.want]); }
         };
@@ -302,4 +317,6 @@
       }
     });
   });
+  // United States coin images from the United States Mint (public domain). Classic designs, so a front and a back that every pocket knows.
+  /*PIC*/
 })();

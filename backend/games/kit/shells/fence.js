@@ -118,7 +118,7 @@
             var mine = (wave += 1), gap = r.ans - n;
             mark(false); sound('no'); help = true; laid = true; feel('😮'); host.shake(); draw(); pen.pop();
             if (r.around && gap > 0) herd.forEach(function (sp, i) { sk.after(250 * i, function () { if (mine !== wave || won) return; sp.moveTo(PX + PW + 6 + i * 3, PY + 4 + i * 7); sp.shake(); }); });
-            ask.set(solo ? (gap > 0 ? (r.around ? 'A gap! They got out!' : 'Bare ground!') : 'Too many!')
+            ask.set(solo ? (gap > 0 ? (r.around ? 'A hole in the fence! They got out!' : 'Bare ground!') : 'Too many!')
               : gap > 0 ? (r.around ? gap + (gap === 1 ? ' gap' : ' gaps') + '! They got out!' : gap + (gap === 1 ? ' square is' : ' squares are') + ' bare!') : -gap + ' left over!');
             sk.after(4400, function () { if (mine !== wave || won) return; laid = false; herd.forEach(function (sp, i) { sp.moveTo(spots[i][0], spots[i][1]); }); draw(); ask.set(askText); });
           };

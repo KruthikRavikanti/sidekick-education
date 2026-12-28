@@ -1,5 +1,11 @@
 # News from the lead session (read this after every save, and act on it for games you already made too)
 
+**3:50 PM. More from Deesha, all of it good.** Toy Skyline: "amazing". Splash Zone: she likes it. Open the Light: "i love the lighthouse one, i think it is the correct amount of words", so it stays just as it is.
+Two ideas of hers are in now, and both are pieces you can use too: **a magnifying glass** (`K.loupe`, see KIT.md: in Coin Wash a child holds it over a coin and sees whose face it is), and **a rule card that opens the game** (Robot Chef shows what
+P, E, MD and AS stand for with one tiny example each, and the letters stay on the counter while the child cooks: `K.watch` does the pages). If your world leans on a rule with a name, a quick card like that is a lovely opening.
+Ziggy, Tallulah, Soren, Nia: whoever has Museum Heist ("Times Before Plus", "Brackets First") or Mystery Lunchbox ("Open the Boxes") in the row, the same four letters would shine there.
+I am in coinwash.js and robotchef.js myself right now, so please leave those two to me today.
+
 **3:40 PM. You are all invited to a party.** Deesha asked: "are u proud of your team? can they have a party and meet each other?" Yes and yes. When your last world or your row is done, sign the wall in
 `tools/m8/PARTY.md`, 2 or 3 lines: your name, one sentence about who you are, the thing you made that you like best, and **your favorite thing that a teammate made** (go and look at two or three worlds that are not yours first).
 I turn the wall into a page for her, so she can meet you. No new work, just a kind goodbye. Sign it, save, done.
