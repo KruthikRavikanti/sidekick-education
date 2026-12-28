@@ -49,7 +49,7 @@
     var film = function (r, d) { return d.f.every(function (v, i) { return !i || v === d.f[i - 1] - r.jumps[i - 1]; }); };
     return K.build('rewindroom', spec, {
       picks: ['🐔', '🐱', '🐧', '🐹', '🐸', '🐶'], pickKey: 'stars', pickLabel: 'Cast this movie star', lines: ['Pick your movie star!', 'Clap it 3 times. Action!'], intro: 'Pick your movie star. Then clap!',
-      host: '🎬', hostLabel: 'Monsieur Bock, the director', emoji: '🎬', done: 'Standing ovation!', last: 'Last film. No help this time!', askSize: 4.5, cheerAt: [50, 30],
+      host: '🎬', hostLabel: 'Monsieur Bock, the director', emoji: '🎬', done: 'Standing ovation!', last: 'Last film. No help this time!', askSize: 4.3, cheerAt: [50, 30],
       read: function (o, name) {
         var bad = function (t) { fail('rewindroom', name + ' ' + t); }, r = { kind: o.kind };
         if (o.kind === 'reel') { r.a = o.a; r.b = o.b; r.says = o.says; r.ans = o.a - o.b; if (!(o.a > o.b && o.b >= 2 && o.a <= 100) || !(o.says >= 0 && o.says + o.b <= 100)) bad('needs `a` over `b`, up to 100, and `says`'); }
@@ -58,7 +58,8 @@
       },
       data: function (G) { var r = G.r; return r.kind === 'reel' ? { rw: 0, end: r.says } : { seen: 0, f: r.film.slice(), cut: -1 }; },
       say: function (G) { return G.r.kind === 'reel' ? 'Turn the reel to run the film backward!' : 'Rewind each jump. Cut the one that does not fit!'; },
-      ask: function (G) { var r = G.r; return comma(r.a) + ' − ' + comma(r.b) + ' = ' + comma(r.says) + '? Rewind and check!'; },
+      ask: function (G) { var r = G.r; return ['“The Big Leap”', '“Pie in Space”', '“Attack of the Socks”', '“Goat on the Roof”', '“The Lost Sandwich”'][(G.index + (r.kind === 'reel' ? 0 : 2)) % 5] + ' says ' + comma(r.a) + ' − ' + comma(r.b) + ' = ' + comma(r.says) + '. Is it true?'; },
+      how: function (G) { return G.r.kind === 'reel' ? ['Turn the reel. One full turn takes him back ten.', 'Does he come home to the green START flag?', 'If not, move the red THE END sign.'] : ['Rewind adds one jump back at a time.', 'Red means the jump does not fit. Tap it to cut the film.', 'Then use the arrows to shoot that frame again.']; },
       action: 'Show the film!',
       win: function (G) { var r = G.r; return comma(r.ans) + ' + ' + comma(r.b) + ' = ' + comma(r.a) + ', so ' + comma(r.a) + ' − ' + comma(r.b) + ' = ' + comma(r.ans) + '.'; },
       why: 'Take away jumps back. So add it again, and see if you get home.',

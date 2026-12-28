@@ -10,14 +10,14 @@ Sidekick.game(Sidekick.shell({
   tag: "off_by_a_power_of_ten",
   time: "day",
   rounds: [
-    { kind: "power", x: 347, y: 26, trap: 0, claim: 90220, near: false },
-    { kind: "power", x: 612, y: 48, trap: 0 },
-    { kind: "power", x: 58, y: 41, trap: 0, claim: 2378, near: true },
-    { kind: "power", x: 295, y: 63, trap: 0, claim: 1858, near: false },
+    { kind: "power", sum: "347 boxes of 26 balls.", x: 347, y: 26, trap: 0, claim: 90220, near: false },
+    { kind: "power", sum: "612 rows of 48 seats.", x: 612, y: 48, trap: 0 },
+    { kind: "power", sum: "58 teams with 41 bats each.", x: 58, y: 41, trap: 0, claim: 2378, near: true },
+    { kind: "power", sum: "295 bags of 63 peanuts.", x: 295, y: 63, trap: 0, claim: 1858, near: false },
     { alt: [
-      { kind: "power", x: 423, y: 78, trap: 0, claim: 329940, near: false },
-      { kind: "power", x: 187, y: 52, trap: 0, claim: 9724, near: true },
-      { kind: "power", x: 2940, y: 31, trap: 0, claim: 9114, near: false },
+      { kind: "power", sum: "423 trays of 78 cups.", x: 423, y: 78, trap: 0, claim: 329940, near: false },
+      { kind: "power", sum: "187 buses with 52 fans each.", x: 187, y: 52, trap: 0, claim: 9724, near: true },
+      { kind: "power", sum: "2,940 cards in each of 31 cases.", x: 2940, y: 31, trap: 0, claim: 9114, near: false },
     ] },
   ],
 }));

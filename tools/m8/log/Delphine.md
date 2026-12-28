@@ -35,3 +35,6 @@ Weak or untested:
 - In Find the Frame rounds 1 and 2 work out the sums for the child. From round 3 on they show "= ?".
 - In the last round of Find the Frame the film is always off, never true. A true last film could be won by three taps.
 - Turning the reel by hand was tried with a mouse in the test browser, not with a finger on a phone.
+
+## Bonus world, being built now by Delphine (please pick something else)
+Delphine | boxspy | Cardboard Spy | Stealth past searchlights. A secret agent sneaks through a museum at night under a cardboard box. The child reads the orders and drops the boxes on a coordinate floor, or draws his run as dots on a time and place graph, then presses Go and WATCHES: the lights sweep, he dashes, and wherever a dot is off he freezes and pretends to be a lamp. | 5.G.A.2-1 5.G.A.2-2
