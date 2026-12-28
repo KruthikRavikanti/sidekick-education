@@ -5,7 +5,7 @@ Sidekick.game(Sidekick.shell({
   shell: "socks",
   title: "Laundry Day: Odd or Even?",
   emoji: "🧦",
-  premise: "The wash is done. Hang it up two by two and see if anything is left without a partner.",
+  premise: "The wash is done. Hang it up two by two. Is one left without a partner?",
   outro: "Even: every one has a partner. Odd: one is left over.",
   hint: "Hang them in pairs. Is one left without a partner?",
   tag: "big_numbers_are_even",
