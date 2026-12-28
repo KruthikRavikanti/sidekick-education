@@ -16,3 +16,10 @@ A 1970s music studio. Each digit is a note, so a decimal is a tune. The shell ma
 - Peel the Tails (8.NS.A.1-2): slide a copy, match the tails, peel them off, build the fraction from tiles by drag and drop.
 Weak: Catch the Loop takes many taps for 1/7 if the child uses the keys and not the drag. Peel the Tails leaves 1.5 over 9 in round 4, which the win line then turns into 1/6.
 The tunes were not listened to by a person. I only know the notes are scheduled and that the sound button mutes them in code.
+
+## Food Truck Night (foodtruck.js), 3 games, grade 7
+One evening on a warm street. Money in goes right, money out goes left, and a string light comes on for every round. Tap the truck to honk.
+- Close the Till (7.NS.A.3-1): move the money for each ticket and stamp it. Sales, refunds, pay, a bill split 3 ways, and a freezer in degrees. A miss goes back to the ticket that turned the other way.
+- Salsa on the Receipt (7.NS.A.3-2): the digits are right, the sign and the point are lost. Round by tapping, then put them back.
+- Ballpark Hatch (7.EE.B.3-2): slide the hatch to the estimate before three slips fly at it. One round hangs a sign in the middle of a wall.
+Weak: after a miss in Ballpark Hatch the real slip shows where it landed, so the second try can be copied. The two estimating games share the chalk board.
