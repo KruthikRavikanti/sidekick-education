@@ -147,7 +147,7 @@
         }
         if (k === 'fill') {
           X.key('down', '− 1 each', 25, 40, false, 'One less in every box', function () { if (d.each < 2) { sound('no'); return; } d.each -= 1; did(); sound('tick'); }, 4.4, 95, 11); X.key('up', '+ 1 each', 75, 40, true, 'One more in every box', function () { if (d.each >= 9) { sound('no'); return; } d.each += 1; did(); hit('hat'); hit('kick'); }, 4.4, 95, 11);
-          K.touch(st, { x: 4, y: 32, w: 66, h: 48, z: 8, on: live, scrub: { x: ['down', 'up'], y: ['down', 'up'] }, per: 7, tap: 'up' });
+          K.touch(st, { x: 4, y: 32, w: 66, h: 48, z: 8, on: live, scrub: { x: ['down', 'up'], y: ['down', 'up'] }, per: 7, tap: function (x, y) { var n = Math.abs(y - 46) < 8 ? r.a : Math.abs(y - 70) < 8 ? r.b : 0; return n && x > 3 && x < 7 + n * 11.4 ? 'up' : null; } });
         }
         var lx = 8, lw = 80 / (r.to || 12);
         if (k === 'line') {

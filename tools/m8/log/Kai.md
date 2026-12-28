@@ -46,3 +46,5 @@ Kai | wormchoir | Worm Choir | A MUSIC MAKER WHERE FRACTIONS ARE NOTES. Singing 
 ## Last check
 - All 17 games pass check.py on two seeds and lesson.py with the newest core.js and look.js. I read every win line and every slip line again and
   mended two: a small patch no longer says "more than the whole mat", and Verse and Chorus no longer names worms the child did not use.
+- Taps land on the real thing now: ice rooms and blocks, the boxes in Line It Up and the log in End Together answer only when they are touched.
+  Swipes that pack the room (Fill the Room) still work from anywhere next to it.

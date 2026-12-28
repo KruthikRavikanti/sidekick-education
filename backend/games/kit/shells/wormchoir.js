@@ -126,7 +126,7 @@
         } else {
           r.sizes.forEach(function (q, i) { X.g(st.sprite({ id: 's' + q, html: '', w: 22, h: 17, x: 14 + i * 24, y: 96, z: 10, label: 'A little worm of 1 over ' + q, tap: X.act(function () { hold(); if (d.size !== q) { if (d.n) { sound('chop'); fx.boom(st, 'dust', 50, Y[1], { n: 16 }); } d.size = q; d.n = 0; } if ((d.n + 1) / q > (r.minus ? 1 - r.b[0] / r.b[1] : 1) + 0.1) { sound('no'); X.say('No more room on the log!'); return; } d.n += 1; d.moved = true; aah([0, 2, 4, 3, 1, 5][d.n % 6], 0, 0.22, 0.45); }) })); });
           X.key('off', '↩ one off', 50, 34, false, 'Take the last little worm off', function () { hold(); if (d.n < 1) { sound('no'); return; } d.n -= 1; d.moved = true; sound('tick'); }, 4.4, 112, 10);
-          K.touch(st, { x: 5, y: Y[1] - 8, w: 90, h: 16, z: 8, on: live, tap: function () { return d.size ? 's' + d.size : null; }, left: 'off', right: d.size ? 's' + d.size : null });
+          K.touch(st, { x: 5, y: Y[1] - 8, w: 90, h: 16, z: 8, on: live, tap: function (x) { return d.size && x < X0 + (r.minus ? r.a[0] / r.a[1] : r.N / r.den) * LONG + 4 ? 's' + d.size : null; }, left: 'off', right: d.size ? 's' + d.size : null });
         }
         // ---------- the drawing
         var note = function (x, y, t, c, size, a) { return D.text(x, y, t, size || 4, c || '#ffffff', a, NIGHT); };
