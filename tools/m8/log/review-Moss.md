@@ -50,6 +50,10 @@ From other rows, worlds nobody had reviewed yet:
 - **tastetest** (great, Stir First is the best lesson on random samples): "samples of 500" was cut off at the edge, long questions cut to two lines, first how-to line of round 1 is back.
 - **giantcake** (great): Quill was faster, so I left it alone.
 
-**Next for me**: expedition and acorncatapult, they just arrived.
+My last two, they arrived late:
+- **acorncatapult** (great, Zip is a star, and "rest at ten" is finally something you can see and feel): the judges held up a "10" right above Zip when she landed on 7. For a first grader that is a
+  second answer. They hold up a star now.
+- **expedition** (great): numbers on small wool balls and goats, and the marks beside the scarf, are bigger. Everything else stays: the scarf that gets too long, the fog, the string that goes back.
+  Still weak: the ladder in the fog is a number pad with a nice picture after it.
 
-
+My whole row is done.

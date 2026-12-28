@@ -70,7 +70,7 @@
   var tag = function (x, y, t, w, size, bg, ink, more) { return '<g ' + (more || '') + '>' + D.rect(x - w / 2, y - size * 0.78, w, size * 1.56, bg || '#fffaf0', size * 0.42, 'stroke="' + (ink || '#8a5a34') + '" stroke-width=".5"') + K.txt(x, y + size * 0.36, t, size, ink || '#4a2a14') + '</g>'; };
   // wool: six colors, one for each charm the child can pick
   var WOOL = [['#e8505b', '#ff8c94'], ['#f2a81d', '#ffd166'], ['#2f7fd1', '#7fbdf2'], ['#2f9e64', '#84d39b'], ['#7d5ba6', '#b89ae0'], ['#ff7a3d', '#ffb347']], CHARMS = ['❤️', '⭐', '❄️', '🍀', '🌙', '🌸'];
-  var ball = function (x, y, R, c, t, more) { var g = P.grad([P.light(c, 0.35), c, P.dark(c, 0.25)], 'ball'), k = R / 5; return '<g ' + (more || '') + '>' + g.def + D.circ(x, y, R, g.url) + P.at(x, y, k, D.path('M-4.4 -1.600Q0 -5.600 4.200 -1.800M-4.800 .6Q-.6 -3.800 4.900 .4M-4.300 2.400Q0 -1 4.300 2.400M-3 3.800Q0 1.200 3 3.800M-2.400 -4.200Q3.600 -2.600 4 2.800M1.600 -4.700Q-3.600 -2 -3.900 2.800', 'none', 'stroke="' + P.dark(c, 0.32) + '" stroke-width=".42" opacity=".75"')) + (t == null ? '' : tag(x, y + R * 0.1, t, Math.max(R * 1.2, String(t).length * R * 0.44 + R * 0.5), R * 0.72)) + '</g>'; };
+  var ball = function (x, y, R, c, t, more) { var g = P.grad([P.light(c, 0.35), c, P.dark(c, 0.25)], 'ball'), k = R / 5; return '<g ' + (more || '') + '>' + g.def + D.circ(x, y, R, g.url) + P.at(x, y, k, D.path('M-4.4 -1.600Q0 -5.600 4.200 -1.800M-4.800 .6Q-.6 -3.800 4.900 .4M-4.300 2.400Q0 -1 4.300 2.400M-3 3.800Q0 1.200 3 3.800M-2.400 -4.200Q3.600 -2.600 4 2.800M1.600 -4.700Q-3.600 -2 -3.900 2.800', 'none', 'stroke="' + P.dark(c, 0.32) + '" stroke-width=".42" opacity=".75"')) + (t == null ? '' : tag(x, y + R * 0.1, t, Math.max(R * 1.2, String(t).length * R * 0.5 + R * 0.5), R * 0.84)) + '</g>'; };
   var mini = function (body, vb) { return '<svg viewBox="' + (vb || '0 0 10 10') + '" style="width:100%;height:100%;overflow:visible">' + body + '</svg>'; };
   // play a list of [ms, what happens] one after the other, so a trip can be watched. With less motion on it is over at once
   var film = function (X, list, then) { var me = {}, i = 0, next = function () { if (X.film !== me) return; if (i >= list.length) { X.film = null; X.busy = false; then(); X.draw(); return; } var b = list[i++]; if (fx.calm) { b[1](); next(); return; } X.sk.after(b[0], function () { if (X.film !== me) return; b[1](); X.draw(); next(); }); }; X.film = me; X.busy = true; next(); };
@@ -210,7 +210,7 @@
   // one thing that lives in a camp, standing on (x, y). R is the size of a ball. dressed: it has got its yarn
   function thing(q, x, y, R, W, dressed) {
     if (q.who === 'ball') return ball(x, y - R, R, W()[0], q.size); if (q.who === 'cousin') return yeti(x, y, R * 0.082, dressed ? 'happy' : 'cold') + (dressed ? D.rect(x - R * 0.62, y - R * 1.3, R * 1.24, R * 0.4, W()[0], 0.5) : '');
-    var h = R * 2.3; return D.pic(PIC[q.who], x, y - h * 0.47, h) + (dressed && q.who !== 'boot' ? ball(x + h * 0.3, y - h * 0.2, h * 0.2, W()[0]) : '') + (dressed ? '' : tag(x, y - R * 0.42, (q.op === '+' ? '+' : '') + q.size, R * 1.5, R * 0.66));
+    var h = R * 2.3; return D.pic(PIC[q.who], x, y - h * 0.47, h) + (dressed && q.who !== 'boot' ? ball(x + h * 0.3, y - h * 0.2, h * 0.2, W()[0]) : '') + (dressed ? '' : tag(x, y - R * 0.42, (q.op === '+' ? '+' : '') + q.size, R * 1.7, Math.max(R * 0.66, Math.min(3.4, R * 0.8))));
   }
 
   // ------------------------------------------------------------------ ladder: an ice crack. Both numbers must be in the same small unit before they can meet
