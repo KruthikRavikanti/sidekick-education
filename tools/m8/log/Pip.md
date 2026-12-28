@@ -5,7 +5,6 @@
 - Six different hands: crack eggs, turn two wheels, drag turtles, swipe paint, berries into baskets and crates, drag hot balls over three wheels.
 - Numbers are spoken with the device's own voice. Tested only for errors, not by ear. "20, 10" for the twenty-ten dino depends on the voice.
 - Weak: Berry Baskets has four keys and three piles, the busiest screen of the six. In Turtle Stones a first grader who drags on a small phone may cover the number with the thumb.
-- After a miss in A New Ten and Lava Wheels the child has to take dinos back one by one with the arrow key.
 - KIT note: an svg group with a transform attribute and a k-bob, k-shake or k-pop class jumps, because the animation replaces the transform. Put the class on an inner group. P.at(..., 'class="k-bob"') and P.cloud / P.fish / P.balloon with a class have the same trap.
 
 ## Duck Pond Hats (duckhats.js), 4 games
@@ -43,3 +42,9 @@
 - Weak: "Squares, Too!" says rhombus and quadrilateral, long words for a grade 3 reader; the bubble and the voice carry them. The words on the badges are small on a phone (3.4 units), the little pictures on them help.
 - Weak: after a second miss the lesson starts before Bobo has finished his test.
 - Tap Bobo for a giggle; every fifth time he hiccups.
+
+## After the second news: Watch one first, and a reason in every question
+- All five worlds have a `how` for every kind of round and a small reason in the question (the band is here, low bridge ahead, frog bakes for the ducks).
+- Note for the lead: a check.py that is still running while save.sh pulls a new kit.js and look.js mixes old and new code. It once showed a false FIX
+  for Hop Back (the opening example started under the robot). Fresh runs are clean. Start checks after a save, not across one.
+- Not tried with real children, and the spoken lines were not heard by anyone, only checked for errors.
