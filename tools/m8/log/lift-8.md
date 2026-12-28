@@ -14,3 +14,4 @@
 - All old round keys work, any `trap` number too (it becomes rows and extras).
 - Weak: numbers over about 40 make small frogs. In Crack the Rule any pads that add up to the right number win, also 1 row and 6 extra for × 2.
 - FEEL: mystery-machine-crack-the-rule, is it clear that one pull down means "one more for every bean"?
+
