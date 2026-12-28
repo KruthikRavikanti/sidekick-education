@@ -1,0 +1,9 @@
+{
+  "subskillId": "GA-1-PAR.3.1-1",
+  "title": "Monster Band: Who Plays Beat 8?",
+  "emoji": "🌟",
+  "premise": "A spotlight shines far down the road. Fold the road and find out who will stand in it!",
+  "idea": "Beats 1 to 12 lie on one long road that the child can fold. When every row holds one whole loop, each column is one monster, so beat 8 can be seen before it is played. Then the band counts and plays up to the light, and a monster that does not belong there gets bumped.",
+  "author": "Claude (shell)",
+  "shell": "monsterband"
+}

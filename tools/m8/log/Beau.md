@@ -14,4 +14,16 @@ Note for the lead: with "reduce motion" the kit runs every timer in 60 ms, so me
 For the lead: my session started late, and Pip had already saved a Seal Show with the same six skills. I kept Pip's files as they are and saved mine as its own
 world, Bo and Flo, with other tricks. Keep both, or the better game of each pair.
 
-## Being built now by Beau: Monster Band (monsterband.js) and Cuckoo Village (cuckoo.js). Please do not start them.
+## Monster Band (monsterband.js), 3 games
+- Find the Loop (GA-K-PAR.6.1-1): pull a rope round the piece that repeats. The band plays that piece again and again under the row and trips at the first beat that does not fit. A rope round two loops fits too, then the game asks for the shorter one.
+- Keep It Going (GA-K-PAR.6.1-2): monsters, number drums (1, 2, 2) and shapes; one round to invent a beat, any real repeat wins.
+- Who Plays Beat 8? (GA-1-PAR.3.1-1): the road of 12 beats folds. When each row is one loop, every column is one monster.
+- Every monster has its own sound, so the pattern can be heard as well as seen. The world stops the kit's background music, because the beat is the music here.
+Weak or untested: with sound off it is only a picture pattern (the words boom, ting, cha are written under each monster). Folding is not needed to win Beat 8, a child can also count.
+
+## Cuckoo Village (cuckoo.js), 5 games
+- Day by Day (GA-K-PAR.6.2-1): morning, noon, night on the sun's path; yesterday and tomorrow on a week train, then one night passes; first, next, last.
+- Call the Hour (1.MD.B.3-1), Half Past (1.MD.B.3-2), Hands and Numbers (1.MD.B.3-3), The Minute Train (3.MD.A.1-1).
+- The hands are geared like on a real clock and turn under the finger: near the middle you hold the short hand, further out the long one.
+- A miss shows the child's own time as purple hands on the same clock, or turns the clock back half a turn.
+Weak or untested: in Half Past the read rounds are one number to turn, so 1 in 12 by luck. Day names are small on a phone (3.3 units). The week train shows five days, not seven. Not tried by a child.

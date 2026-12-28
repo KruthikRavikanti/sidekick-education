@@ -1,0 +1,9 @@
+{
+  "subskillId": "1.MD.B.3-1",
+  "title": "Cuckoo Village: Call the Hour",
+  "emoji": "🕰",
+  "premise": "Kiki the cuckoo cannot see her own clock. Read it for her and pull the chain!",
+  "idea": "The clock shows 4 o'clock and the child pulls the chain once for every cuckoo: 4 chicks, 4 calls. Reading the long hand makes 12 chicks sing. In other rounds the child turns real geared hands: one whole turn of the long hand moves the short hand one number.",
+  "author": "Claude (shell)",
+  "shell": "cuckoo"
+}

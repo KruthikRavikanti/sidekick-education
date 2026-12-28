@@ -1,0 +1,9 @@
+{
+  "subskillId": "1.MD.B.3-3",
+  "title": "Cuckoo Village: Hands and Numbers",
+  "emoji": "⛄",
+  "premise": "Snow blew all the number signs off the clock houses. Hang each one back on the right clock!",
+  "idea": "The child drags number signs like 3:30 and 3:06 to houses with real clock faces. A sign that does not belong draws its own purple hands on the clock, so 3:06 is seen as only 6 small minutes past 3, not half way round.",
+  "author": "Claude (shell)",
+  "shell": "cuckoo"
+}

@@ -1,0 +1,9 @@
+{
+  "subskillId": "GA-K-PAR.6.2-1",
+  "title": "Cuckoo Village: Day by Day",
+  "emoji": "🌞",
+  "premise": "Bear's day is all mixed up! Hang every picture where it belongs. Then start the day.",
+  "idea": "The child hangs pictures on the path of the sun (morning, noon, night) and puts the signs yesterday and tomorrow on the wagons of a week train. Then one night passes in the picture and today's flag moves one wagon on, right onto tomorrow.",
+  "author": "Claude (shell)",
+  "shell": "cuckoo"
+}
