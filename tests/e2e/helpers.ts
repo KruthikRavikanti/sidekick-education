@@ -32,16 +32,20 @@ export async function mutate(
   });
 }
 
-export async function createFamily(context: BrowserContext, grade = "3") {
+// Every test uses a fresh account. Reset only the shared synthetic signup-IP
+// bucket so an expanded suite can exceed 20 families within five minutes.
+// The helper refuses application databases; PIN/password/login limits remain.
+export async function resetSignupLimit() {
   const database = process.env.SIDEKICK_E2E_DATABASE_URL;
   expect(database, "Family setup requires Playwright's isolated test database").toBeTruthy();
-  // Every test uses a fresh account. Reset only the shared synthetic signup-IP
-  // bucket so an expanded suite can exceed 20 families within five minutes.
-  // The helper refuses application databases; PIN/password/login limits remain.
   await execute(path.join(process.cwd(), "backend/.venv/bin/python"), [
     "tests/e2e/signup_fixture.py",
     database!,
   ], { env: { ...process.env, APP_ENV: "test" } });
+}
+
+export async function createFamily(context: BrowserContext, grade = "3") {
+  await resetSignupLimit();
   const request = context.request;
   const email = `family-${Date.now()}-${Math.random().toString(36).slice(2)}@example.com`;
   let response = await mutate(request, "/api/auth/signup", {

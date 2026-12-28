@@ -24,19 +24,6 @@
 .tour-next:hover { transform: translateY(-1px); }
 .tour-skip { border: 0; background: none; padding: 6px 4px; cursor: pointer; color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; opacity: 0.85; }
 .tour-skip:hover { opacity: 1; }
-.tour-welcome {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 28px;
-  margin: 0 0 20px; padding: 26px 32px; border-radius: var(--block-radius);
-  background: var(--forest); color: var(--cream);
-}
-.tour-welcome h2 { margin: 0 0 6px; font-size: 30px; color: var(--cream); }
-.tour-welcome p:not(.tour-count) { margin: 0; max-width: 640px; font-size: 17px; line-height: 1.45; font-weight: 600; }
-.tour-welcome .tour-actions { margin-top: 0; }
-.picker-logout { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 18px; }
-@media (max-width: 640px) {
-  .tour-welcome { padding: 22px; }
-  .tour-welcome h2 { font-size: 25px; }
-}
 @media (prefers-reduced-motion: reduce) {
   .tour-ring, .tour-card { animation: none; transition: none; }
 }

@@ -16,6 +16,7 @@ import {
   clearPrivateRequests,
 } from "@/lib/account-api";
 import type { SessionView } from "@/lib/account-types";
+import { clearTour } from "./tour";
 
 interface SessionContextValue {
   session: SessionView | null;
@@ -267,6 +268,7 @@ export function AccountSessionProvider({
   );
   const logout = useCallback(async () => {
     await api("/api/auth/logout", { method: "POST" });
+    clearTour();   // the next account to sign in here starts fresh: a new family gets the quick tour
     accept(null, true);
     router.replace("/login");
   }, [accept, router]);
