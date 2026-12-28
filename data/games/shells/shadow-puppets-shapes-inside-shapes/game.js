@@ -11,8 +11,8 @@ Sidekick.game(Sidekick.shell({
   night: "plum",
   rounds: [
     { puppet: "bus", win: "Two squares make a rectangle!" },
-    { puppet: "house", tray: ["half"], win: "A square and a triangle make a house!" },
-    { puppet: "boat", tray: ["half"], win: "Three triangles and a square make a boat!" },
+    { puppet: "house", tray: ["half"], win: "A square and a triangle make a house!", ask: "The mouse needs a home. Fill the house!" },
+    { puppet: "boat", tray: ["half"], win: "Three triangles and a square make a boat!", ask: "Time to sail! Fill the boat with shapes." },
     { puppet: "cat", tray: ["box", "half"], ask: "Fill the cat! There is more than one way.", win: "Yes! Two rectangles make the same shape as one square." },
     { alt: [{ puppet: "rocket", tray: ["half", "rect"] }, { puppet: "mushroom", tray: ["roof", "rect"] }, { puppet: "fish", tray: ["sq", "tri", "half"] }] },
   ],

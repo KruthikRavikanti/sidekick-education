@@ -43,3 +43,9 @@ puts frog towers on the plank, lets go, and WATCHES: level, and the band plays; 
 Weak: the green line under the stage tells a win before the plank has settled. Frogs in towers are small on a phone; the numbers on the plank are about 12 px.
 With reduced motion the plank only tilts, nobody slides. Places stop at 10. Near misses (less than 13% off) only drop the top frog.
 Reuse idea: the same plank can teach 2 × 6 = 3 × 4 (grade 4 factor pairs) or solving 3x = 12 (grade 6).
+
+## Last pass
+- Melon Ninja, Stained Glass and Shadow Puppets now have opening example lines (`how`) and a reason in most asks; the last-round variants mostly keep the plain ask.
+- The melon press only answers a tap on the melon itself.
+- All 21 games went through the full check.py. Lessons were tested for all 21, then again for two of them after this last pass.
+- Never tried by a child or on a real phone. Swipes and drags were tested with a simulated finger only.

@@ -93,6 +93,7 @@
       action: 'Lamp on!',
       win: function (G) { var r = G.r; if (r.kind === 'flat') return r.pup.from + ' make' + (/^A square and|^Two|^Three|and/.test(r.pup.from) ? ' ' : 's ') + r.pup.big + '!'; var n = {}; r.cols.forEach(function (c) { c.forEach(function (k) { n[k] = 1; }); }); return 'Yes! You found the parts: ' + Object.keys(n).map(function (k) { return BNAME[k]; }).join(', ') + '.'; },
       why: function (G) { return G.r.kind === 'flat' ? 'Light comes through! Smaller shapes can fill that part.' : 'Look at each part of the clay. Flat sides, round or pointy?'; },
+      how: function (G) { return G.r.kind === 'flat' ? ['Drag a shape into the dotted outline.', 'Tap a shape and it turns.', 'No light may shine through!'] : ['The clay hides solid blocks. Look at each part.', 'Stack the same blocks on your side, bottom first.']; },
       lesson: function (G) {
         var r = G.r; if (r.kind === 'flat') return ['Big shapes are made of smaller shapes.', 'Find a part you know. Here is a ' + NAME[r.pup.at[0][0]] + '.', { at: 1, say: 'What is left? Fill it with the next shape.' }, { at: r.pup.at.length, say: r.pup.from + ': no light comes through!' }];
         var c = r.cols[0], w = function (k) { return BNAME[k]; }; return ['The clay hides the blocks. Look from the ground up.', 'At the bottom: ' + ({ cyl: 'round sides, flat top. A cylinder.', cube: 'flat square sides. A cube.', box: 'flat sides, tall. A box.', cone: 'round, with a tip. A cone.' })[c[0]], c.length > 1 ? { at: 1, say: 'On top of it: a ' + w(c[1]) + '.' } : 'Now the next one.'];

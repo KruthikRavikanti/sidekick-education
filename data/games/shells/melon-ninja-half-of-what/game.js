@@ -10,10 +10,10 @@ Sidekick.game(Sidekick.shell({
   tag: "half_is_always_the_same",
   sky: "pink",
   rounds: [
-    { big: 24, small: 12, off: [[1, 2], [1, 2]] },
-    { piece: 6, of: 3 },
-    { big: 24, small: 8, off: [[1, 4], [1, 2]] },
-    { piece: 5, of: 4 },
+    { big: 24, small: 12, off: [[1, 2], [1, 2]], ask: "Big Bo and tiny Pip each eat {1/2} of their own melon. Cut!" },
+    { piece: 6, of: 3, ask: "Pip left {1/3} of a melon. Show how long it was!" },
+    { big: 24, small: 8, off: [[1, 4], [1, 2]], ask: "Bo eats {1/4} of the big one, Pip {1/2} of the small one. Cut!" },
+    { piece: 5, of: 4, ask: "Bo left {1/4} of a melon. Show how long it was!" },
     { alt: [{ big: 24, small: 12, off: [[1, 3], [1, 3]] }, { big: 20, small: 12, off: [[1, 4], [1, 4]] }, { big: 24, small: 16, off: [[1, 2], [1, 4]] }] },
   ],
 }));

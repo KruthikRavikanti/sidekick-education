@@ -10,9 +10,9 @@ Sidekick.game(Sidekick.shell({
   tag: "more_shares_look_bigger",
   sky: "night",
   rounds: [
-    { than: 2, want: "smaller", cut: "round" },
-    { than: 4, want: "bigger", cut: "round" },
-    { than: 3, want: "smaller", cut: "box" },
+    { than: 2, want: "smaller", cut: "round", ask: "You are not so hungry. Make a SMALLER share than Tutu has!" },
+    { than: 4, want: "bigger", cut: "round", ask: "You are very hungry! Make a BIGGER share than Tutu has." },
+    { than: 3, want: "smaller", cut: "box", ask: "For your tiny lunch box: a SMALLER share than Tutu!" },
     { than: 4, want: "both", cut: "round" },
     { alt: [{ than: 3, want: "both", cut: "round" }, { than: 4, want: "both", cut: "box" }, { than: 5, want: "both", cut: "round" }] },
   ],

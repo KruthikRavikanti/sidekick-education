@@ -10,10 +10,10 @@ Sidekick.game(Sidekick.shell({
   tag: "one_slice_is_the_whole",
   sky: "morning",
   rounds: [
-    { whole: 2, cut: "round", tray: [2, 2, 2] },
-    { whole: 3, cut: "round", tray: [3, 3, 3, 3, 3] },
-    { whole: 4, cut: "box", tray: [4, 4, 4, 4, 4, 4] },
-    { whole: 3, cut: "round", tray: [3, 4, 3, 4, 3, 3] },
+    { whole: 2, cut: "round", tray: [2, 2, 2], ask: "Achoo! It fell apart. Use halves to make 1 whole melon!" },
+    { whole: 3, cut: "round", tray: [3, 3, 3, 3, 3], ask: "Achoo again! Use thirds to make 1 whole melon!" },
+    { whole: 4, cut: "box", tray: [4, 4, 4, 4, 4, 4], ask: "The box melon broke! Use fourths to make 1 whole." },
+    { whole: 3, cut: "round", tray: [3, 4, 3, 4, 3, 3], ask: "Two melons got mixed up! Use only thirds for this one." },
     { alt: [{ whole: 4, cut: "round", tray: [4, 3, 4, 4, 3, 4, 4] }, { whole: 4, cut: "round", start: 1, tray: [4, 4, 3, 4, 3, 4] }, { whole: 3, cut: "box", tray: [4, 3, 4, 3, 3, 3] }] },
   ],
 }));

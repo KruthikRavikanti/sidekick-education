@@ -98,6 +98,11 @@
         return 'Yes! {1/' + r.of + '} is one of ' + r.of + ' equal parts, so the whole is ' + r.of + ' of them.';
       },
       why: function (G) { var r = G.r; return { cut: 'Count is right, but the shares are not equal. Look at the springs!', fix: 'The shares are not equal yet. Look at the springs!', feed: r.word === 'half' ? 'A half is one of 2 EQUAL shares. Slice through the middle!' : 'A ' + r.word + ' is one of 4 equal shares. Slice more!', size: 'More shares means each share gets smaller. Look at the scale!', whole: 'That is only a part. Keep going until the melon closes!', two: 'Each melon has its own half way. Fold each one in your head!', grow: 'Lay ' + r.of + ' of these pieces in a row. That is the whole!' }[r.kind]; },
+      how: function (G) {
+        var r = G.r; if (r.kind === 'cut') return ['One swipe is one slice. Go all the way across.', 'Every spring must stay level: equal shares!']; if (r.kind === 'fix') return ['The white line shows where the slice will be.', 'Pull it until both sides are equal.'];
+        if (r.kind === 'feed') return ['The bubble says how much Momo wants.', 'Slice equal shares first. Then tap one for him.']; if (r.want === 'both') return ['Each plate has its own melon press.', 'More shares, smaller share. Fewer shares, bigger share.']; if (r.kind === 'size') return ['The bright piece is one share of your melon.', 'Press more or fewer and watch it change.'];
+        if (r.kind === 'whole') return ['Each slice is ' + (r.n === 2 ? 'a half' : 'a ' + WORD[r.n]) + ' of the melon.', 'Drag slices to the plate until it closes.']; if (r.kind === 'two') return ['Two melons, two sizes. Each has its own line.', 'Pull a line to where the share ends.']; return ['The small piece is 1 of ' + r.of + ' equal parts.', 'Pull the lower melon as long as the whole one.'];
+      },
       lesson: function (G) {
         var r = G.r, w = r.n && WORD[r.n], m = r.n && MANY[r.n];
         if (r.kind === 'cut' || r.kind === 'feed') { var head = r.kind === 'feed' ? (r.word === 'quarter' ? 'A quarter is a fourth: 1 of 4 equal shares.' : 'A ' + r.word + ' is 1 of ' + r.n + ' equal shares.') : r.n + ' equal shares: all the same size.', end = r.kind === 'feed' ? 'All equal! One of them is a ' + r.word + '.' : r.n + ' guests, ' + r.n + ' shares, all the same.'; return r.n === 2 ? [head, 'Slice right through the middle.', { at: 2, say: end }] : [head, 'First slice the middle. That makes 2 halves.', { at: 1, say: 'Slice across the middle. Each half splits: now 4.' }, { at: 2, say: end }]; }
@@ -194,12 +199,12 @@
         if (r.want === 'both') [['A', 'a', 17, 'Pip'], ['B', 'b', 83, 'Bo']].forEach(function (q) {
           var mv = function (dv) { return function () { var i = SEQ.indexOf(d[q[1]]) + dv; if (i < 0 || i >= SEQ.length) { sound('no'); return; } d[q[1]] = SEQ[i]; d.moved = true; served = false; sound(dv > 0 ? 'pop' : 'tick'); }; };
           X.key('less' + q[0], '−', q[2] - 7.6, 14, false, q[3] + ': fewer shares', mv(-1), 6.4, 110); X.key('more' + q[0], '+', q[2] + 7.6, 14, true, q[3] + ': more shares', mv(1), 6.4, 110);
-          K.touch(st, { x: q[2] - 15, y: 29, w: 30, h: 38, z: 11, on: live, scrub: { x: ['less' + q[0], 'more' + q[0]], y: ['less' + q[0], 'more' + q[0]] }, per: 6, tap: 'more' + q[0] });
+          K.touch(st, { x: q[2] - 15, y: 29, w: 30, h: 38, z: 11, on: live, scrub: { x: ['less' + q[0], 'more' + q[0]], y: ['less' + q[0], 'more' + q[0]] }, per: 6, tap: function (x, y) { return Math.abs(x - q[2]) < 14 && Math.abs(y - 47) < 14 ? 'more' + q[0] : null; } });
         });
         if (r.kind === 'size' && r.want !== 'both') {
           var turn = function (dv) { return function () { var i = SEQ.indexOf(d.n) + dv; if (i < 0 || i >= SEQ.length) { sound('no'); return; } d.n = SEQ[i]; d.moved = d.n !== r.than; served = false; fresh = 1; sound(dv > 0 ? 'pop' : 'tick'); }; };
           X.key('fewer', '− Fewer', 26, 38, false, 'Fewer shares', turn(-1), 5, 110); X.key('more', '+ More', 74, 38, true, 'More shares', turn(1), 5, 110);
-          K.touch(st, { x: 52, y: 28, w: 46, h: 44, z: 11, on: live, scrub: { x: ['fewer', 'more'], y: ['fewer', 'more'] }, per: 7, tap: 'more' });
+          K.touch(st, { x: 52, y: 28, w: 46, h: 44, z: 11, on: live, scrub: { x: ['fewer', 'more'], y: ['fewer', 'more'] }, per: 7, tap: function (x, y) { return Math.abs(x - 74.5) < 18 && Math.abs(y - 47) < 17 ? 'more' : null; } });
         }
         /* ---- the plate that wants to be a whole melon */
         var tray = [];
