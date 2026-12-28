@@ -8,6 +8,6 @@
 - **laserslice** (great): nothing to fix in the picture, real geometry, funny lines. Took out a second `lesson` that never ran.
 - **stainedglass** (great): the hall was empty while the child picked a picture; now five mice sit in the dark under a black window and wait. Every question has a reason (mice who want the same light, the queen's orders, the cold
   wind). In Same Amount, New Shape the right glass was always the red one, now it changes. The Swing key only lights up when there is something to swing. "Watch one first" has its own words for all five games.
-  Still weak: Same Amount has two glasses, so a guess is right half the time; the bird that flies in is the answer to a guess.
+  Still weak: Same Amount has two glasses, so a guess is right half the time; the bird that flies in is the answer to a guess. (Bruno did his last pass at the same time; both are in.)
 - **coldfront** (great): a wrong sign now throws the snowball into the presenter's face, a right one lets it grow and burst on the colder city. Two Questions was a plain bar chart (homework!): the numbers under 0 are icicles now,
   with the tip exactly at the number, and the news starts "in 5". The red flags on red keys in Storm Ring can be seen. Still weak: Coldest First has no thermometer in the picture while you draw, on purpose, but it is the hardest one.
