@@ -1,0 +1,9 @@
+{
+  "subskillId": "K.MD.A.2-2",
+  "title": "Seesaw Park: Which Is Heavier?",
+  "emoji": "🐘",
+  "premise": "The elephant pulls heavy things. The balloons lift light things. Weigh each parcel on the seesaw first!",
+  "idea": "Parcels are dragged onto the two ends of a seesaw, and the heavier end goes down, even when a tiny iron ball sits across from a giant beach ball. Then the heavier one is loaded on the elephant wagon and the lighter one in the balloon basket, which sinks if the child trusted size instead of the seesaw.",
+  "author": "Claude (shell)",
+  "shell": "seesawpark"
+}

@@ -1,0 +1,9 @@
+{
+  "subskillId": "K.MD.A.1-2",
+  "title": "Seesaw Park: What Can We Measure?",
+  "emoji": "🪣",
+  "premise": "Lost things sit on the old stump. Drag tools onto them. Which tools can give a number?",
+  "idea": "A lost thing stands on a stump with a tray of tools below. Each tool acts at once when it is dragged on: the pole, the ribbon, the scale and the jug each give a number, while color, name and pretty only make a splat, a tag or hearts. The child collects every tool that measures, so one thing is seen to have several measures.",
+  "author": "Claude (shell)",
+  "shell": "seesawpark"
+}
