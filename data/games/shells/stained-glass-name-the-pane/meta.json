@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.G.A.2-2",
+  "title": "Stained Glass: Name the Pane",
+  "emoji": "🏷️",
+  "premise": "Every pane needs a name plate. Stamp copies of the red pane. How many fill the window?",
+  "idea": "One pane is red. The child stamps copies of it until the window is full, sees how many equal parts there are, and builds the name plate from number tiles. In some windows the lead lines show only a few panes that are not equal, so counting lines gives a name that does not fit.",
+  "author": "Claude (shell)",
+  "shell": "stainedglass"
+}

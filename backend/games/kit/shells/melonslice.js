@@ -20,7 +20,15 @@
   var K = S.shell.kit, D = K.D, P = K.P, fx = K.fx, fail = K.fail, sound = K.sound, SKY = 'sunset';
   var SKIES = { sunset: ['#ff6f61', '#ffa36b', '#ffe08a', '#fff0b8', '#e2553f'], morning: ['#54b7f0', '#a7e1f5', '#fff3c9', '#ffd44d', '#3f9a5c'], night: ['#1d2160', '#5a3b8f', '#e07aa8', '#ffeec2', '#2b2464'], pink: ['#c04c9b', '#ff8fb1', '#ffd9c0', '#fff4e0', '#8b2f74'], jungle: ['#0f8f7e', '#7fd8a4', '#f4f7b0', '#ffe66b', '#0b5f52'] };
 
-  K.look('melonslice', { world: 'sky|none|0||wood|2', host: '🦝', fx: 'splash', art: function (p) {
+  K.look('melonslice', { world: 'sky|none|0||wood|2', host: '🦝', fx: 'splash',
+    face: function (m) {
+      var eye = function (x) { return m === 'yay' ? '<path d="M' + (x - 6) + ' 52q6 -8 12 0" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/>' : '<circle cx="' + x + '" cy="50" r="' + (m === 'oh' ? 7.600 : 6.400) + '" fill="#fff"/><circle cx="' + (x + 0.8) + '" cy="50.600" r="4" fill="#20242e"/><circle cx="' + (x + 2.200) + '" cy="48.600" r="1.500" fill="#fff"/>'; };
+      return '<path d="M16 102q2 -25 34 -25t34 25z" fill="#2d3350"/><path d="M34 82l16 14 16 -14" fill="none" stroke="#ff4358" stroke-width="5"/><path d="M80 34q14 -6 18 4 -8 2 -15 1zM81 38q12 4 12 14 -8 -3 -14 -11z" fill="#ff4358"/><path d="M22 40Q14 12 22 8q12 3 18 16zM78 40Q86 12 78 8q-12 3 -18 16z" fill="#7d8796"/><path d="M25 32q-3 -13 0 -17 7 3 10 10zM75 32q3 -13 0 -17 -7 3 -10 10z" fill="#f7c6cf"/>'
+        + '<ellipse cx="50" cy="52" rx="36" ry="32" fill="#9aa5b3"/><path d="M50 24q-9 12 -8 26l8 10 8 -10q1 -14 -8 -26z" fill="#c9d1da"/><path d="M14 52q16 -14 34 0 -6 16 -22 15 -10 -3 -12 -15zM86 52q-16 -14 -34 0 6 16 22 15 10 -3 12 -15z" fill="#3b4354"/><ellipse cx="50" cy="68" rx="16.500" ry="13" fill="#f5f7f9"/>'
+        + '<path d="M15 41q35 -20 70 0l-1.500 -9q-33 -18 -67 0z" fill="#ff4358"/><circle cx="50" cy="28.500" r="5.200" fill="#3cb45c"/><circle cx="50" cy="28.500" r="3.700" fill="#ff8b8f"/><path d="M48.600 27.200v1.600M51.400 27.200v1.600M50 29.600v1.400" stroke="#3a1420" stroke-width="1"/>' + eye(34) + eye(66) + '<ellipse cx="50" cy="61" rx="4.800" ry="3.400" fill="#2b2230"/>'
+        + (m === 'yay' ? '<path d="M40 67q10 4 20 0 -2 12 -10 12t-10 -12z" fill="#8c2f3c"/><path d="M45 76q5 -4 10 0 -2 3 -5 3t-5 -3z" fill="#ff8fa3"/>' : m === 'oh' ? '<ellipse cx="50" cy="73" rx="4" ry="5" fill="#8c2f3c"/>' : '<path d="M42 69q8 6 16 0" fill="none" stroke="#2b2230" stroke-width="2.600" stroke-linecap="round"/>');
+    },
+    art: function (p) {
     var c = SKIES[SKY] || SKIES.sunset, T = p.T, g = P.grad([c[0], c[1], c[2]]), y = p.top + 74, i, s = g.def + '<rect width="100" height="' + T + '" fill="' + g.url + '"/>', sun = P.grad([c[3], P.mix(c[3], c[1], 0.45)]), wood = P.grad(['#c98549', '#8a4f2a']), hill = P.grad([P.mix(c[4], c[2], 0.25), c[4]]);
     for (i = 0; i < 14; i++) s += '<path d="M50 ' + (p.top + 24) + 'L' + (50 + 130 * Math.cos(i / 14 * 6.283)) + ' ' + (p.top + 24 + 130 * Math.sin(i / 14 * 6.283)) + 'L' + (50 + 130 * Math.cos((i + 0.5) / 14 * 6.283)) + ' ' + (p.top + 24 + 130 * Math.sin((i + 0.5) / 14 * 6.283)) + 'z" fill="' + c[3] + '" opacity=".16"/>';
     s += sun.def + D.circ(50, p.top + 26, 37, c[3], 'opacity=".25"') + D.circ(50, p.top + 26, 31, sun.url);
@@ -275,7 +283,7 @@
                 if (shown) sp.hide(); else { if (X.started()) sp.show(); if (!sp.el.classList.contains('sk-held')) sp.moveTo(X0 + cut, y + 11.6, { jump: true }); }
               });
               if (shown) out += D.line(X0 + r.A * 0 + d.a * U, 50, X0 + d.a * U, 88, '#5a2b12', 0.4, 'stroke-dasharray="1.4 1.4"') + D.line(X0 + d.b * U, 80, X0 + d.b * U, 88, '#5a2b12', 0.4, 'stroke-dasharray="1.4 1.4"');
-              out += P.monster(80, 111, 1.4, '#ff7a59', won ? 'happy' : served ? 'wow' : 'happy', 0) + P.monster(57, 111, 0.6, '#3bceac', won ? 'happy' : served ? 'wow' : 'happy', 1);
+              out += P.plank(X0 + r.big * U - 13, 54, 24, 5.6, 'big melon', 3.5) + P.plank(X0 + r.small * U + 18, 70, 26, 5.6, 'small melon', 3.5); out += P.monster(80, 111, 1.4, '#ff7a59', won ? 'happy' : served ? 'wow' : 'happy', 0) + P.monster(57, 111, 0.6, '#3bceac', won ? 'happy' : served ? 'wow' : 'happy', 1);
             }
             if (r.kind === 'grow') {
               var pw = r.piece * U, ww = d.w * U, box = function (x0, x1, Lw) { return [[x0 - Lw / 2, -7.5], [x1 - Lw / 2, -7.5], [x1 - Lw / 2, 7.5], [x0 - Lw / 2, 7.5]]; }, kw = knobs.kW;

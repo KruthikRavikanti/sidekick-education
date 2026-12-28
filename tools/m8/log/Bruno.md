@@ -8,3 +8,12 @@
 - half-of-what: cut the same fraction off two melons of different size, or pull a melon out from its piece.
 Weak or untested: cuts snap to eighths, so a very sloppy swipe can land one step off. In whole-again the loose slices are drawn at half size and grow when
 they land. In the press game rounds 1 to 3 are a choice between more and fewer, so luck helps there. Thirds are only cut by the press, not by hand.
+
+## Stained Glass (stainedglass.js), 5 games
+- equal-panes: carry lead strips onto a box window or turn them like clock hands on a round one; every pane throws light with a mouse in it.
+- paint-a-third: turn the crank to 1 to 4 equal panes, then paint the share the word asks for (one or more colors).
+- same-amount-new-shape: hang a glass in the hole, then swing its loose corner round a hinge until it fits.
+- equal-area-mosaic: paint little panes so that every color covers the same area; one bent part is there already.
+- name-the-pane: stamp copies of the red pane, then build 1/6, 1/8, 1/4 from number tiles. Two windows have lines that do not show equal parts.
+Weak or untested: strips snap to twelfths. In same-amount the choice is between two glasses, so half of the guesses land; the swing is the real work.
+The mosaic also asks that each color stays in one piece; that rule only shows up in words after a miss.
