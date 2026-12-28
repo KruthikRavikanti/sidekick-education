@@ -112,7 +112,7 @@
           tiles.forEach(function (sp, k) { sp.set({ html: tile(tw, 12, r.tray[k], 6.4, d.used.indexOf(k) >= 0), w: tw, h: 12.6 }); });
           s += r.story ? meter(v, y, g, teach, c) : track(v, y, g, teach, c);
           // the code line
-          s += D.rect(3, 83, 94, 14.6, '#1c2540', 2.4) + D.rect(3, 83, 94, 2, '#33416b', 1) + txt(12, 91.8, r.story ? 'meter =' : 'spot =', 3.6, '#a9c4ff');
+          s += D.rect(3, 83, 94, 14.6, '#1c2540', 2.4) + D.rect(3, 83, 94, 2, '#33416b', 1) + txt(11, 91.6, r.story ? 'meter' : 'platform', 3.3, '#a9c4ff') + txt(19.4, 91.8, '=', 4, '#a9c4ff');
           for (i = 0; i < r.wide; i++) s += i < d.code.length ? '<g' + (i === d.code.length - 1 && !state ? ' class="k-pop"' : '') + '>' + block(sx + sw * i + 0.3, 85.4, sw - 0.6, 9.6, d.code[i], 5.6) + '</g>' : D.rect(sx + sw * i + 0.6, 85.6, sw - 1.2, 9.8, 'none', 1.4, 'stroke="#7f92c9" stroke-width=".5" stroke-dasharray="1.6 1.4"');
           V.set(s);
         },
