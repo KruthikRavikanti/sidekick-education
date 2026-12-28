@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.G.B.6-2",
+  "title": "Mural Wall: Square Corners",
+  "emoji": "📐",
+  "premise": "A crooked frame ruins a mural. Use three numbers to tell if a corner is really square.",
+  "idea": "Blue tape hides the corner, so the child has to use the sides. They stretch a third pole, build a frame from three of five poles and load only the frames with a square corner onto the truck. The test is shown in paint: the two small squares pour into the big one and fill it exactly, or not.",
+  "author": "Claude (shell)",
+  "shell": "muralwall"
+}

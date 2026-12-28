@@ -14,3 +14,9 @@
 - laser-harp-angle-pairs (7.G.B.5-1), laser-harp-parallel-rails (8.G.A.5-2), laser-harp-same-shape (8.G.A.5-3). Fog hides the string that gives the answer away; strumming lifts it.
 - Modes: `pair` (open a fan of light), `rails` (drag angle glass to the partner corner, or set it with the fan), `tri` (swing two beams, one locked corner, make a different shape on purpose, sort by shape).
 - Weak: the strings do not play true pitches (the shared sound has a fixed set of notes). In "break" any move wins once, by design, so that round teaches but does not test. No algebra angles such as 2x + 10.
+
+## Mural Wall (muralwall.js), 3 games
+- mural-wall-odd-shapes (7.G.B.6-1), mural-wall-sliding-proof (8.G.B.6-1), mural-wall-square-corners (8.G.B.6-2). Paint fills the true area: too much floods the street and the scooter, too little leaves bare wall.
+- Modes: `cover` (stretch papers, cut one in half), `order` (fill a tank to the area), `slide` (four tiles in a frame), `pour` and `hinge` (squares on the sides), `third`, `poles` and `sort` (is this corner square?).
+- Weak: in `cover` the sheet does the multiplying, so the numbers are only tested from round 3 on. No circles or half circles. The slide round has four right answers and accepts all of them. The hinge answer is always 90, so it is used once.
+- Kit note: the robot presses a key at most 20 times per step, so keep traps under 20 taps of the big key.
