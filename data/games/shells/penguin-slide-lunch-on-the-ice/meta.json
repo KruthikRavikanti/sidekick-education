@@ -1,0 +1,9 @@
+{
+  "subskillId": "K.OA.A.1-1",
+  "title": "Penguin Slide: Lunch on the Ice",
+  "emoji": "🐟",
+  "premise": "Penguins slide on and splash off. Then it is lunch time: one fish each!",
+  "idea": "The child acts the story out with penguins: one swipe slides one on, one swipe splashes one off. Then every penguin on the ice gets one fish, so the swimmers who left cannot be counted again without everyone seeing it.",
+  "author": "Claude (shell)",
+  "shell": "penguinslide"
+}
