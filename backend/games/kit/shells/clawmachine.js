@@ -40,9 +40,9 @@
   } });
 
   var INK = '#4a2412', CELL = 8, BASE = 94.6, TOYS = ['🧸', '🦄', '🚀', '🐙', '🦖'];
-  var claw = function (open, charm, held) {
+  var claw = function (open, charm, held, big) {
     var s = '<rect x="-.55" y="-80" width="1.1" height="81" fill="#8d97bd"/><rect x="-.15" y="-80" width=".3" height="81" fill="#c9d0ea"/>', a = open ? 14 : -6;
-    s += held ? D.pic(held, 0, 14.2, 8.4) : ''; [-1, 1].forEach(function (k) { s += '<g transform="scale(' + k + ' 1) rotate(' + -a + ' 3 6)"><path d="M2.6 5.6Q8.6 7.4 7.2 12.6 6.6 15.6 3.4 17.2" fill="none" stroke="#6b7487" stroke-width="2" stroke-linecap="round"/><path d="M2.6 5.6Q8.2 7.4 6.9 12.4" fill="none" stroke="#c7cee6" stroke-width=".8" stroke-linecap="round"/></g>'; });
+    s += held ? D.pic(held, 0, big ? 17.5 : 14.2, 8.4 * (big || 1)) : ''; [-1, 1].forEach(function (k) { s += '<g transform="scale(' + k + ' 1) rotate(' + -a + ' 3 6)"><path d="M2.6 5.6Q8.6 7.4 7.2 12.6 6.6 15.6 3.4 17.2" fill="none" stroke="#6b7487" stroke-width="2" stroke-linecap="round"/><path d="M2.6 5.6Q8.2 7.4 6.9 12.4" fill="none" stroke="#c7cee6" stroke-width=".8" stroke-linecap="round"/></g>'; });
     return '<svg viewBox="-10 0 20 20" style="position:absolute;left:-10cqw;top:0;width:20cqw;height:20cqw;overflow:visible">' + s + '<path d="M-3.6 1h7.2l1.4 5.6q-5 2.6 -10 0z" fill="#ffd23f" stroke="#d99a1d" stroke-width=".5"/>' + D.pic(charm, 0, 4.3, 4.4) + '</svg>';
   };
   var cap = function (t) { return t.charAt(0).toUpperCase() + t.slice(1); }, one = function (n, t) { return n === 1 ? t.replace(/ies$/, 'y').replace(/s$/, '') : t; };
@@ -70,9 +70,9 @@
       ask: function (G) {
         var r = G.r, g = r.g;
         if (r.kind === 'cmp') return r.want === 'same' ? 'Make the same: as many ' + r.my[1] + ' as ' + r.of[1] + '!' : 'Make ' + r.want + ' ' + r.my[1] + ' than ' + r.of[1] + '!';
-        if (r.kind === 'count') return 'How many ' + g.map(function (q) { return q[1]; }).join('? How many ') + '?'; if (r.kind === 'sort') return 'Sort: ' + g[0][1] + ', ' + g[1][1] + ' and ' + g[2][1] + '!';
+        if (r.kind === 'count') return 'How many ' + g.map(function (q) { return q[1]; }).join('? How many ') + '?'; if (r.kind === 'sort') return 'What a mess! Sort ' + g[0][1] + ', ' + g[1][1] + ' and ' + g[2][1] + '.';
         if (r.kind === 'pack') return r.q === 'most' ? 'What did the most kids pick? Pack that many!' : r.q === 'least' ? 'What did the fewest kids pick? Pack that many!' : 'How many kids picked ' + g[r.k][0] + ' ' + g[r.k][1] + '? Pack that many!';
-        if (r.kind === 'tip') return r.t.length === 3 ? 'How many in all? ' + g.map(function (q) { return q[0]; }).join('') : 'How many ' + r.t.map(function (i) { return g[i][1]; }).join(' and ') + (r.t.length > 1 ? ' together?' : '?');
+        if (r.kind === 'tip') return r.t.length === 3 ? 'I want them all! How many in all? ' + g.map(function (q) { return q[0]; }).join('') : 'Only the ' + r.t.map(function (i) { return g[i][1]; }).join(' and ') + ', please! How many' + (r.t.length > 1 ? ' together?' : '?');
         return r.less ? 'How many fewer ' + g[r.lo][1] + ' than ' + g[r.hi][1] + '?' : 'How many more ' + g[r.hi][1] + ' than ' + g[r.lo][1] + '?';
       },
       action: function (G) { return { cmp: 'Check it!', count: 'Check it!', sort: 'All done!', pack: 'Send the box!', tip: 'Check it!', extra: 'That many!' }[G.r.kind]; },
@@ -116,7 +116,7 @@
   function common(X) {
     var st = X.stage, V = K.view(X, 0, 26, 100, 98, 2), M = { V: V, held: null, lost: false }, run = 0, live = function () { return X.started() && !X.won() && !st.locked; };
     var box = X.g(st.sprite({ html: '<div style="position:absolute;inset:0;overflow:hidden;border-radius:2cqw"><div class="cw" style="position:absolute;left:44cqw;top:3cqw;width:0;height:0"></div></div>', w: 89, h: 70, x: 50, y: 63.4, z: 3, label: 'The claw' })); box.el.style.pointerEvents = 'none';
-    var cw = box.el.querySelector('.cw'), to = function (x, y, ms) { cw.style.transition = 'left ' + (ms || 0) + 'ms ease-in-out,top ' + (ms || 0) + 'ms ease-in-out'; cw.style.left = (Math.max(9, Math.min(91, x)) - 5.5) + 'cqw'; cw.style.top = (y - 28.4) + 'cqw'; }, dress = function (open) { cw.innerHTML = claw(open, X.pick(), M.held); };
+    var cw = box.el.querySelector('.cw'), to = function (x, y, ms) { cw.style.transition = 'left ' + (ms || 0) + 'ms ease-in-out,top ' + (ms || 0) + 'ms ease-in-out'; cw.style.left = (Math.max(9, Math.min(91, x)) - 5.5) + 'cqw'; cw.style.top = (y - 28.4) + 'cqw'; }, dress = function (open, big) { cw.innerHTML = claw(open, X.pick(), M.held, big); };
     M.rest = function () { to(M.home || 50, 32, 300); }; M.live = live; M.to = to; M.dress = dress; dress(true); to(50, 32);
     // the claw fetches: down to a, close, up, over to b, open. What happened is already true; this only shows it
     M.trip = function (a, b, e, then) { var me = run += 1; M.held = null; dress(true); to(a[0], a[1] - 13, fx.calm ? 0 : 130); X.sk.after(140, function () { if (me !== run) return; M.held = e; dress(false); to(a[0], 33, 110); }); X.sk.after(260, function () { if (me !== run) return; to(b[0], Math.max(32, b[1] - 15), 170); }); X.sk.after(450, function () { if (me !== run) return; M.held = null; dress(true); if (then) then(); X.sk.after(260, function () { if (me === run) M.rest(); }); }); };
@@ -143,7 +143,11 @@
     M.rollers = function (list) { list.forEach(function (q, i) { K.hot(X, 'u' + i, q[0], q[1] - 5.2, q[2], 10, 'One more', function () { if (X.d.num[i] >= 20) { sound('no'); return; } X.d.num[i] += 1; X.d.moved = true; sound('tick'); }); K.hot(X, 'n' + i, q[0], q[1] + 5.2, q[2], 10, 'One less', function () { if (X.d.num[i] <= 0) { sound('no'); return; } X.d.num[i] -= 1; sound('tick'); });
       var v0 = 0, y0 = 0; K.touch(st, { x: q[0] - q[2] / 2, y: q[1] - 10, w: q[2], h: 20, z: 12, relative: true, on: live, start: function (p) { v0 = X.d.num[i]; y0 = p[1]; }, value: function () { return X.d.num[i]; }, want: function (x, y) { return Math.abs(y0 - y) < 2.4 ? null : Math.max(0, Math.min(20, v0 + Math.round((y0 - y) / 3.4))); }, set: function (v) { X.d.num[i] = v; X.d.moved = true; sound('tick'); X.wave += 1; X.say(X.askFor()); X.draw(); st.changed(); y0 = y0; } }).addEventListener('pointerup', function (e) { if (X.d.num[i] !== v0 || !live()) return; var b = st.el.getBoundingClientRect(), y = (e.clientY - b.top) / b.width * 100; if (Math.abs(y - y0) < 2.4) st.sprites[(y < q[1] ? 'u' : 'n') + i].el.click(); }); }); };
     M.roller = function (q, n, glow) { var x = q[0], y = q[1], w = q[2], g = P.grad(['#c9c2d6', '#ffffff', '#ffffff', '#c9c2d6']), id = 'rl' + (uid += 1); return g.def + D.rect(x - w / 2 - 0.8, y - 9.8, w + 1.6, 19.6, glow ? '#ffd23f' : '#4a2f5a', 3) + '<clipPath id="' + id + '"><rect x="' + (x - w / 2) + '" y="' + (y - 9) + '" width="' + w + '" height="18" rx="2.4"/></clipPath><g clip-path="url(#' + id + ')">' + D.rect(x - w / 2, y - 9, w, 18, g.url) + K.txt(x, y + 3.8, n, 10.6, '#4a2f5a') + K.txt(x, y - 5.8, n < 20 ? n + 1 : '', 6, 'rgba(74,47,90,.3)') + K.txt(x, y + 12, n > 0 ? n - 1 : '', 6, 'rgba(74,47,90,.3)') + '</g>' + D.poly([[x + w / 2 - 3.6, y - 5], [x + w / 2 - 0.8, y - 5], [x + w / 2 - 2.2, y - 7.2]], '#ff7a4d') + D.poly([[x + w / 2 - 3.6, y + 5], [x + w / 2 - 0.8, y + 5], [x + w / 2 - 2.2, y + 7.2]], '#ff7a4d'); };
-    M.miss = function (t) { M.lost = true; X.say(t); fx.shake(st, 1); fx.boom(st, 'smoke', M.home || 50, 58, { n: 8 }); X.later(4200, function () { M.lost = false; X.say(X.askFor()); }); };
+    // a miss: the claw dives, comes up very proud, and it is an old sock
+    M.miss = function (t) {
+      var me = run += 1, k = X.memo.junk = (X.memo.junk || 0) + 1, junk = [['🧦', 'a sock?!'], ['👟', 'a shoe?!'], ['🧅', 'an onion?!']][(k - 1) % 3], h = M.home || 50;
+      M.lost = true; X.say(t); fx.shake(st, 1); fx.boom(st, 'smoke', h, 58, { n: 8 });
+      if (!fx.calm) { M.held = null; dress(true); to(h, 62, 260); X.sk.after(300, function () { if (me !== run) return; M.held = junk[0]; dress(false, 1.7); to(h, 40, 420); }); X.sk.after(760, function () { if (me === run) { fx.note(st, h, 72, junk[1], '#ff5d73'); sound('toot'); } }); X.sk.after(2500, function () { if (me !== run) return; M.held = null; dress(true); fx.fly(st, junk[0], [h, 50], [h + 30, 128], { size: 9, high: 12, ms: 700, spin: 400 }); M.rest(); }); } X.later(4200, function () { M.lost = false; X.say(X.askFor()); }); };
     M.win = function (t) { run += 1; M.held = null; dress(true); to(50, 32, 200); fx.flash(st, 'rgba(255,240,170,.6)'); fx.punch(st, 50, 64, 1.06); [0, 1, 2, 3].forEach(function (k) { X.sk.after(100 + k * 200, function () { fx.boom(st, k % 2 ? 'coin' : 'star', 14 + k * 24, 60 + (k % 2) * 30, { n: 14 }); }); }); fx.boom(st, 'confetti', 50, 100, { n: 50 }); X.say(t); if (X.index === X.total - 1) fx.finale(X, ['#ffd23f', '#ff5d73', '#3bceac', '#ffffff']); };
     return M;
   }
@@ -153,7 +157,7 @@
     // ------------------------------------------------ make fewer, more, or the same
     cmp: function (X) {
       var r = X.r, d = X.d, st = X.stage, M = common(X), cx = [59, 81], w = 17, last = -1, tot = 8, px = function (i) { return [12 + (i % 4) * 9.4, 88.6 - Math.floor(i / 4) * 9.6]; };
-      M.home = 47;
+      M.home = 51;
       K.hot(X, 'pile', 12, 88.6, 11, 11, 'The pile of ' + r.my[1] + '. Take one', function () { if (d.b >= 7) { sound('no'); return; } var a = px(tot - d.b - 1), b = M.slot(cx[1], d.b); last = d.b; d.b += 1; d.moved = true; M.lost = false; sound('pop'); M.trip(a, b, r.my[0]); });
       K.hot(X, 'c1', cx[1], 90, w, 10, 'The column of ' + r.my[1] + '. Take one away', function () { if (d.b <= 0) { sound('no'); return; } var a = M.slot(cx[1], d.b - 1), b = px(tot - d.b); d.b -= 1; last = -1; d.moved = true; M.lost = false; sound('chop'); M.trip(a, b, r.my[0]); });
       K.hot(X, 'c0', cx[0], 66, w, 58, 'The column of ' + r.of[1], function () { sound('tick'); fx.note(st, cx[0], 48, '!', '#ffffff'); });
@@ -211,7 +215,7 @@
     count: function (X) { return SCENES.sort(X); },
     // ------------------------------------------------ read the graph, pack the drawer
     pack: function (X) {
-      var r = X.r, d = X.d, st = X.stage, M = common(X), g = r.g, cx = [57, 72.4, 87.8].map(function (x) { return x - 1; }), w = 13.4, cy = [51, 67.6, 84.2], order = [], total = function () { return order.length; }, box = function (i) { return [13 + i * 10.6, 113.6]; }; M.home = 46;
+      var r = X.r, d = X.d, st = X.stage, M = common(X), g = r.g, cx = [57, 72.4, 87.8].map(function (x) { return x - 1; }), w = 13.4, cy = [51, 67.6, 84.2], order = [], total = function () { return order.length; }, box = function (i) { return [13 + i * 10.6, 113.6]; }; M.home = 43;
       g.forEach(function (q, k) { K.hot(X, 'g' + k, 27, cy[k], 38, 15.4, 'The crate of ' + q[1] + '. Take one', function () { if (total() >= 8) { sound('no'); return; } order.push(k); d.box[k] += 1; d.moved = true; M.lost = false; sound('pop'); var b = box(total() - 1); M.trip([27, cy[k]], [Math.min(88, b[0]), 95], q[0]); }); });
       K.hot(X, 'back', 50, 113.6, 88, 16, 'The drawer. Take the last one out', function () { if (!order.length) { sound('no'); return; } var k = order.pop(); d.box[k] -= 1; d.moved = order.length > 0; M.lost = false; sound('tick'); fx.fly(st, g[k][0], box(order.length), [27, cy[k]], { size: 9, ms: 380 }); });
       M.hands(function (x, y) { for (var k = 0; k < 3; k++) if (x > 6 && x < 47.6 && Math.abs(y - cy[k]) < 8.3) return 'g' + k; return null; });

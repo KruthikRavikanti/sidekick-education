@@ -168,7 +168,7 @@
     rect: {
       read: function (o, no) { var a = o.rect, g; if (!Array.isArray(a) || a.length !== 2 || !(a[0] % 1 === 0 && a[0] >= 2 && a[0] <= 18 && a[1] % 1 === 0 && a[1] && Math.abs(a[1]) <= 24)) no('needs `rect`: [bars, squares], such as [6, 9] or [8, -12]'); g = gcd(a[0], a[1]); if (g < 2 || g > 9) no('needs a shared factor from 2 to 9'); if (!Array.isArray(o.trap) || o.trap.length !== 2 || !o.trap.every(function (v) { return v % 1 === 0 && v >= 1 && v <= 9; }) || (o.trap[0] === g && o.trap[1] === g) || (o.trap[0] === 1 && o.trap[1] === 1)) no('needs a `trap`: [rows of bars, rows of squares]'); return { a: a[0], b: a[1], g: g, trap: o.trap }; },
       data: function () { return { a: 1, b: 1 }; }, say: 'Drag a block down to fold it into rows.', action: 'Light the sign',
-      ask: function (r) { return 'Fold ' + plain(parts([[r.a, 'x'], [r.b, '1']])) + ' into one rectangle, as tall as it can be.'; }, win: function (r) { return plain(parts([[r.a, 'x'], [r.b, '1']])) + ' = ' + r.g + '(' + plain(parts([[r.a / r.g, 'x'], [r.b / r.g, '1']])) + '). ' + r.g + ' tall, and it holds every tile.'; },
+      ask: function (r) { return 'The slot takes one rectangle. Fold ' + plain(parts([[r.a, 'x'], [r.b, '1']])) + ', as tall as it can be.'; }, win: function (r) { return plain(parts([[r.a, 'x'], [r.b, '1']])) + ' = ' + r.g + '(' + plain(parts([[r.a / r.g, 'x'], [r.b / r.g, '1']])) + '). ' + r.g + ' tall, and it holds every tile.'; },
       why: function (r) { return r.trap[0] === r.trap[1] ? 'It is a rectangle, but a taller one fits too. Find the biggest shared factor.' : r.trap[0] + ' rows for the bars means ' + r.trap[0] + ' rows for the squares too.'; },
       lesson: function (r) { var g = r.g, b = Math.abs(r.b); return [g + ' goes into ' + r.a + ' and into ' + b + '. So make ' + g + ' rows.', { at: 1, say: r.a + ' bars in ' + g + ' rows is ' + (r.a / g === 1 ? '1 bar' : r.a / g + ' bars') + ' in each row.' }, { at: g - 1, say: b + (r.b < 0 ? ' minus' : '') + ' squares in ' + g + ' rows is ' + b / g + ' in each row. Now it is one rectangle.' }]; },
       steps: function (r, slip) { var v = slip ? r.trap : [r.g, r.g], o = []; if (v[0] > 1) o.push({ tap: 'moreA', times: v[0] - 1 }); if (v[1] > 1) o.push({ tap: 'moreB', times: v[1] - 1 }); return o; },
@@ -200,7 +200,7 @@
   function full(r) { return r.out ? r.out + ' ' + brac(r).replace('−', '− ') : brac(r); }
 
   // the board at the bottom. YOU climbs one place for every win
-  var NAMES = ['GARY', 'LIZ', 'DOT', 'MOM', 'KEV'], PASS = ['You passed KEV. He blames the joystick.', 'You passed MOM. She wants a rematch.', 'You passed DOT. Dot is five.', 'You passed LIZ. Liz is calling Gary.', 'You passed GARY. He held it since 1994.'], GARY = ['GARY: who is this', 'GARY: cute', 'GARY: ok wait', 'GARY: the button is sticky', 'GARY: mom, come look at this'];
+  var NAMES = ['GARY', 'LIZ', 'DOT', 'MOM', 'KEV'], PASS = ['You passed KEV. He blames the joystick.', 'You passed MOM. She wants a rematch.', 'You passed DOT. Dot is five.', 'You passed LIZ. Liz is calling Gary.', 'You passed GARY. He held it since 1994.'], GARY = ['GARY: who is this', 'GARY: cute', 'GARY: ok wait', 'GARY: the button is sticky', 'GARY: mom, come look at this'], TALK = { LIZ: 'LIZ: I taught Gary everything he knows.', DOT: 'DOT: I am five. I like the red button.', MOM: 'MOM: one more game. Then homework.', KEV: 'KEV: my joystick is sticky, ok?' };
   var board = function (wins, icon, fresh) { var list = NAMES.slice(), s = '', me = Math.max(0, 5 - wins); list.splice(me, 0, 'YOU'); list.forEach(function (n, i) { var x = 2.6 + i * 15.9, on = n === 'YOU'; s += '<g' + (on && fresh ? ' class="k-pop"' : '') + '>' + D.rect(x, 114, 15, 8.6, on ? CY : '#0b1c22', 1.6, 'stroke="' + (on ? '#d6fbff' : '#1f5661') + '" stroke-width=".35"') + (on ? D.pic(icon, x + 3.6, 118.3, 5) + K.txt(x + 10.2, 119.700, 'YOU', 3.7, INKY) : K.txt(x + 2.6, 119.5, i + 1, 3, '#5f8d97') + K.txt(x + 9, 119.6, n, 3.5, i ? '#a9cdd4' : YE)) + '</g>'; }); return s; };
 
   S.shell.add('neontiles', function (spec) {
@@ -217,7 +217,8 @@
       scene: function (X) {
         var st = X.stage, V = K.view(X, 0, 24, 100, 86, 3, true), V2 = K.view(X, 0, 112, 100, 12, 3, true), coins = 0, J = JOBS[X.r.job].scene(X, V);
         X.play({ html: '<div style="width:100%;height:100%"></div>', w: 64, h: 54, x: 50, y: 66, label: 'The coin slot', hand: [58, 82], onTap: function (n) { coins = n; sound('ding'); fx.fly(st, '', [50, 98], [50, 63], { html: '<svg viewBox="-6 -6 12 12" style="width:100%">' + P.coin(0, 0, 5, '1', YE) + '</svg>', size: 12, ms: 420, high: 4, spin: 360 }); fx.boom(st, 'spark', 50, 60, { n: 18, colors: [YE, CY, '#ffffff'] }); if (n === 3) fx.flash(st, 'rgba(37,226,255,.6)'); } });
-        K.hot(X, 'gary', 50, 118.4, 96, 9.8, 'The high score board', function () { sound(X.index > 2 ? 'no' : 'tick'); X.say(GARY[Math.min(4, X.index)]); });
+        // every name on the board has something to say
+        [0, 1, 2, 3, 4, 5].forEach(function (i) { K.hot(X, i ? 'name' + i : 'gary', 10 + i * 16, 118.4, 15.6, 9.8, 'Number ' + (i + 1) + ' on the high score board', function () { var me = 5 - X.index, who = i === me ? 'YOU' : NAMES[i < me ? i : i - 1]; sound(who === 'GARY' && X.index > 2 ? 'no' : 'tick'); X.say(who === 'YOU' ? 'YOU: number ' + (me + 1) + ', and climbing.' : who === 'GARY' ? GARY[Math.min(4, X.index)] : TALK[who]); }); });
         return {
           draw: function () {
             V2.set(board(X.index + (X.won() ? 1 : 0), X.pick(), X.won())); if (X.started()) { J.draw(); return; }
@@ -226,7 +227,7 @@
             V.set(s);
           },
           point: function () { return X.teach >= 2 || X.help || (X.teach >= 1 && !X.d.moved) ? J.point() : null; },
-          miss: function () { if (J.run) J.run(); fx.shake(st, 1); fx.flash(st, 'rgba(255,63,127,.3)'); X.say(J.miss()); X.later(5800, function () { X.say(X.askFor()); }); },
+          miss: function () { if (J.run) J.run(); fx.shake(st, 1); fx.flash(st, 'rgba(255,63,127,.3)'); X.say(J.miss()); X.sk.after(500, function () { fx.note(st, 11, 110, 'ha ha', YE); }); X.later(5800, function () { X.say(X.askFor()); }); },
           win: function () { var end = X.index === X.total - 1; fx.flash(st, 'rgba(37,226,255,.55)'); fx.punch(st, J.at[0], J.at[1], 1.08); fx.boom(st, 'firework', J.at[0], J.at[1], { colors: [CY, YE, RE, '#ffffff'] }); fx.boom(st, 'spark', 90 - X.index * 16, 116, { n: 22, colors: [CY, '#ffffff'] }); X.say(end ? PASS[4] : PASS[X.index % 4]); if (end) fx.finale(X, [CY, YE, RE]); }
         };
       }

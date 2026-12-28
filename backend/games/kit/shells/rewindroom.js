@@ -39,10 +39,13 @@
     return s + P.beam(74, t + 2, 50, t + 40, 60, '#fff3cf');
   } });
 
+  // the films. When the ending is true the whole film is shown: the big jump, and then the thing nobody saw coming
+  var FILMS = [['The Big Leap', '🪂', 1, 'The parachute came a bit late!'], ['Pie in Space', '🥧', 1, 'Splat! The pie found him. The end.'], ['Attack of the Socks', '🧦', 5, 'The socks win. They always win.'], ['Goat on the Roof', '🐐', 1, 'That goat is my cousin!'], ['The Lost Sandwich', '🥪', 1, 'It was on his head the whole time!']];
+  var filmOf = function (index, r) { return FILMS[(index + (r.kind === 'reel' ? 0 : 2)) % 5]; };
   var comma = function (n) { return String(n).replace(/\B(?=(\d{3})+$)/g, ','); };
   // the old film picture: cream paper, soft hills, scratches
   var old = function (x, y, w, h, seed) { var g = P.grad(['#fff8e6', '#f0e3c4', '#d8c69d']), i, s = g.def + D.rect(x, y, w, h, g.url, 1), r = seed || 3; s += D.path('M' + x + ' ' + (y + h * 0.62) + 'q' + w * 0.2 + ' ' + -h * 0.26 + ' ' + w * 0.42 + ' 0t' + w * 0.58 + ' ' + -h * 0.05 + 'V' + (y + h) + 'H' + x + 'Z', '#c7b48b', 'opacity=".55"') + D.circ(x + w * 0.8, y + h * 0.22, h * 0.09, '#fffdf4') + D.circ(x + w * 0.8, y + h * 0.22, h * 0.15, '#fffdf4', 'opacity=".4"'); for (i = 0; i < 5; i++) { r = (r * 57 + 23) % 211; s += D.line(x + w * r / 211, y + 1, x + w * r / 211 + 0.4, y + h - 1, 'rgba(90,66,40,.16)', 0.25); } return s; };
-  var tag = function (x, y, w, t, sub, c) { return D.rect(x - w / 2, y, w, sub ? 8.8 : 6, c, 1.4, 'stroke="#ffffff" stroke-width=".5"') + (sub ? K.txt(x, y + 3.2, sub, 2.5, 'rgba(255,255,255,.92)') : '') + K.txt(x, y + (sub ? 7.8 : 4.6), t, sub ? 4.8 : 4, '#ffffff'); };
+  var tag = function (x, y, w, t, sub, c) { return D.rect(x - w / 2, y, w, sub ? 8.8 : 6, c, 1.4, 'stroke="#ffffff" stroke-width=".5"') + (sub ? K.txt(x, y + 3.4, sub, 3, 'rgba(255,255,255,.95)') : '') + K.txt(x, y + (sub ? 7.8 : 4.6), t, sub ? 4.8 : 4, '#ffffff'); };
 
   S.shell.add('rewindroom', function (spec) {
     HALL = HALLS[spec.hall] ? spec.hall : 'red';
@@ -58,7 +61,7 @@
       },
       data: function (G) { var r = G.r; return r.kind === 'reel' ? { rw: 0, end: r.says } : { seen: 0, f: r.film.slice(), cut: -1 }; },
       say: function (G) { return G.r.kind === 'reel' ? 'Turn the reel to run the film backward!' : 'Rewind each jump. Cut the one that does not fit!'; },
-      ask: function (G) { var r = G.r; return ['“The Big Leap”', '“Pie in Space”', '“Attack of the Socks”', '“Goat on the Roof”', '“The Lost Sandwich”'][(G.index + (r.kind === 'reel' ? 0 : 2)) % 5] + ' says ' + comma(r.a) + ' − ' + comma(r.b) + ' = ' + comma(r.says) + '. Is it true?'; },
+      ask: function (G) { var r = G.r; return '“' + filmOf(G.index, r)[0] + '” says ' + comma(r.a) + ' − ' + comma(r.b) + ' = ' + comma(r.says) + '. Is it true?'; },
       how: function (G) { return G.r.kind === 'reel' ? ['Turn the reel. One full turn takes him back ten.', 'Does he come home to the green START flag?', 'If not, move the red THE END sign.'] : ['Rewind adds one jump back at a time.', 'Red means the jump does not fit. Tap it to cut the film.', 'Then use the arrows to shoot that frame again.']; },
       action: 'Show the film!',
       win: function (G) { var r = G.r; return comma(r.ans) + ' + ' + comma(r.b) + ' = ' + comma(r.a) + ', so ' + comma(r.a) + ' − ' + comma(r.b) + ' = ' + comma(r.ans) + '.'; },
@@ -76,7 +79,7 @@
       check: function (r, d) { return r.kind === 'reel' ? d.rw === r.b && d.end === r.ans : d.seen === 3 && film(r, d); },
       trap: function (r, d) { return r.kind === 'reel' ? d.rw === 0 && d.end === r.says : d.seen === 0 && JSON.stringify(d.f) === JSON.stringify(r.film); },
       scene: function (X) {
-        var r = X.r, st = X.stage, d = X.d, V = K.view(X, 0, 24, 100, 100, 3, true), claps = 0, flop = false, kit, house = X.memo.house = X.memo.house || {}, star = function () { return X.pick(); }, help = function () { return X.teach >= 2 || X.help; }, some = function () { return X.teach >= 1 || X.help || X.won(); };
+        var r = X.r, st = X.stage, d = X.d, V = K.view(X, 0, 24, 100, 100, 3, true), claps = 0, flop = false, movie = 0, reelOf = filmOf(X.index, r), kit, house = X.memo.house = X.memo.house || {}, star = function () { return X.pick(); }, help = function () { return X.teach >= 2 || X.help; }, some = function () { return X.teach >= 1 || X.help || X.won(); };
         var touched = function () { d.moved = true; flop = false; };
         X.play({ html: '<div style="width:100%;height:100%"></div>', w: 60, h: 50, x: 50, y: 66, label: 'The clapperboard', hand: [62, 80], onTap: function (n) { claps = n; sound('chop'); fx.shake(st, 0.8); fx.boom(st, 'spark', 50, 52, { n: 8 + n * 6 }); } });
         // the rows of seats fill up, film by film
@@ -101,16 +104,19 @@
               // the film: one big jump back, from START to THE END
               s += D.path('M' + px(r.a) + ' ' + (y - 21) + 'Q' + px((r.a + d.end) / 2) + ' ' + (y - 31) + ' ' + px(d.end) + ' ' + (y - 21), 'none', 'stroke="#8a7456" stroke-width=".7" stroke-dasharray="1.600 1.400"') + D.text(px((r.a + d.end) / 2), 32.6, '− ' + r.b, 4.6, '#6b4f36', 'middle', '#fff8e6');
               for (i = 0; i < Math.floor(d.rw / 10); i++) s += hop(d.end + i * 10, d.end + i * 10 + 10, 11, '#ff7a2f', 1.1); for (i = Math.floor(d.rw / 10) * 10; i < d.rw; i++) s += hop(d.end + i, d.end + i + 1, 5, '#ff7a2f', 0.7);
-              s += D.line(px(r.a), y, px(r.a), y - 14, '#1f8a55', 0.9) + tag(Math.min(83, px(r.a)), 34.6, 15, r.a, 'START', '#1f8a55') + D.line(px(d.end), y, px(d.end), y - 14, '#c22a40', 0.9) + tag(Math.max(16, px(d.end)), 34.6, 15, d.end, 'THE END', '#c22a40');
+              var ta = Math.min(83, px(r.a)), te = Math.max(16, px(d.end)), near = 15.8 - Math.abs(ta - te); if (near > 0) { var way = ta >= te ? 1 : -1; ta += way * near / 2; te -= way * near / 2; if (ta > 83) { te -= ta - 83; ta = 83; } }   // the two signs never cover each other
+              s += D.line(px(r.a), y, px(r.a), y - 14, '#1f8a55', 0.9) + tag(ta, 34.6, 15, r.a, 'START', '#1f8a55') + D.line(px(d.end), y, px(d.end), y - 14, '#c22a40', 0.9) + tag(te, 34.6, 15, d.end, 'THE END', '#c22a40');
               if (full && some() && at !== r.a) s += D.line(px(r.a), y + 0.9, x, y + 0.9, '#e63950', 2.2);
-              if (full && at === r.a && (some() || on)) s += P.glow(x, y - 6, 13, '#ffe27a', 0.95);
-              s += wrap(on ? 'class="k-bob"' : flop ? 'class="k-shake"' : '', D.pic(star(), x, y - 5.4, 11.4));
+              if (full && at === r.a && (some() || on) && !movie) s += P.glow(x, y - 6, 13, '#ffe27a', 0.95);
+              if (movie === 2) s += P.glow(px(d.end), y - 7, 14, '#ffe27a', 0.95) + '<g class="k-bob">' + D.pic(star(), px(d.end), y - 5.4, 11.4) + D.pic(reelOf[1], px(d.end), y - 13.4, 8.4) + '</g>';
+              if (!movie) s += wrap(on ? 'class="k-bob"' : flop ? 'class="k-shake"' : '', D.pic(star(), x, y - 5.4, 11.4));
               // the film strip and the reel. One full turn is ten
-              s += strip(3, 67.4, 94, 7.6, d.rw * 1.7) + D.rect(32, 68.2, 36, 6, '#f0e3c4', 0.8) + K.txt(50, 72.8, !d.rw ? 'not checked yet' : full && some() ? (at === r.a ? 'home at START!' : Math.abs(at - r.a) + (at > r.a ? ' too far!' : ' too short!')) : 'rewound ' + d.rw + (some() ? ' of ' + r.b : ''), 4.2, full && some() ? (at === r.a ? '#137a45' : '#c22a40') : INK);
+              s += strip(3, 67.4, 94, 7.6, d.rw * 1.7) + D.rect(32, 68.2, 36, 6, '#f0e3c4', 0.8) + K.txt(50, 72.8, !d.rw ? 'not checked yet' : full && some() ? (at === r.a ? 'home at START!' : Math.abs(at - r.a) + (at > r.a ? ' too far!' : ' too short!')) : 'rewound ' + d.rw + (some() ? ' of ' + r.b : ''), 3.9, full && some() ? (at === r.a ? '#137a45' : '#c22a40') : INK);
               s += reel(RX, RY, RR, d.rw * 36, '#e8ebf3', true) + D.path('M' + (RX - 15) + ' ' + (RY - 15) + 'a21 21 0 0 1 17 -6', 'none', 'stroke="' + c[3] + '" stroke-width="1.300"') + D.poly([[RX + 5.4, RY - 21], [RX + 1.4, RY - 23.6], [RX + 1.6, RY - 18.6]], c[3]);
-              s += K.txt(57, 91.4, 'one turn', 3, c[3]) + K.txt(73, 91.4, 'one notch', 3, c[3]) + D.rect(63.4, 97.2, 19.4, 10.8, '#c22a40', 1.6, 'stroke="#ffffff" stroke-width=".6"') + K.txt(73, 101, 'THE END', 2.8, '#ffffff') + K.txt(73, 106.4, d.end, 5.6, '#ffffff');
+              s += K.txt(57, 91.6, 'a turn', 3.6, c[3]) + K.txt(73, 91.6, 'a notch', 3.6, c[3]) + D.rect(63.4, 97.2, 19.4, 10.8, '#c22a40', 1.6, 'stroke="#ffffff" stroke-width=".6"') + K.txt(73, 101, 'THE END', 3.1, '#ffffff') + K.txt(73, 106.4, d.end, 5.6, '#ffffff');
               return s;
             },
+            path: function () { return [[px(r.a), line - 5.4], [px(d.end), line - 5.4]]; },
             point: function () { if (d.rw !== r.b) return r.b - d.rw >= 10 ? [60, 88] : d.rw < r.b ? [76, 88] : [91, 88]; return d.end > r.ans ? [59, 109] : d.end < r.ans ? [93, 109] : null; },
             miss: function () { return !d.rw ? 'Cut! Nobody checked this film. Rewind first!' : d.rw !== r.b ? 'He jumped ' + r.b + '. You rewound ' + d.rw + '!' : 'He is not home! Move THE END until he is.'; }
           };
@@ -125,7 +131,7 @@
             draw: function () {
               var s = strip(0, 25, 100, 40, d.seen * 5), i, j, c = HALLS[HALL], on = X.won();
               for (i = 0; i < 4; i++) {
-                var x = fxx(i), v = d.f[i], h = 5 + v * 0.0112, moved = d.cut >= 0 && i > d.cut, lift = d.cut >= 0 && i > d.cut ? 1.2 : 0; s += '<clipPath id="rr' + X.index + i + (X.demo ? 'd' : '') + '">' + D.rect(x, 28.4, fw, 33.2, '#fff', 1) + '</clipPath>' + wrap(flop && i === r.off + 1 ? 'class="k-shake"' : '', '<g clip-path="url(#rr' + X.index + i + (X.demo ? 'd' : '') + ')">' + old(x, 28.4, fw, 33.2, 3 + i * 4) + P.tower(x + fw / 2, 55, 12, h, ['#7d6a55', '#94806a', '#a8937a', '#8a7560'][i], 0.4, i * 5 + 3) + D.pic(star(), x + fw / 2, 55 - h - 4.4, 10) + '</g>');
+                var x = fxx(i), v = d.f[i], h = v * 0.0135, moved = d.cut >= 0 && i > d.cut, lift = d.cut >= 0 && i > d.cut ? 1.2 : 0; s += '<clipPath id="rr' + X.index + i + (X.demo ? 'd' : '') + '">' + D.rect(x, 28.4, fw, 33.2, '#fff', 1) + '</clipPath>' + wrap(flop && i === r.off + 1 ? 'class="k-shake"' : '', '<g clip-path="url(#rr' + X.index + i + (X.demo ? 'd' : '') + ')">' + old(x, 28.4, fw, 33.2, 3 + i * 4) + P.tower(x + fw / 2, 55, 12, h, ['#7d6a55', '#94806a', '#a8937a', '#8a7560'][i], 0.4, i * 5 + 3) + D.pic(star(), x + fw / 2, 55 - h - 4.4, 10) + '</g>');
                 s += D.rect(x + 1, 53.6 - lift, fw - 2, 7.6, i === 0 ? '#1f8a55' : i === 3 ? '#c22a40' : INK, 1.2, moved ? 'stroke="#ffcf6b" stroke-width="1"' : '') + K.txt(x + fw / 2, 59.4 - lift, comma(v), 5.6, '#ffffff'); if (i === 0 || i === 3) s += D.rect(x + 3.3, 24.6, 16, 4.4, i ? '#c22a40' : '#1f8a55', 1) + K.txt(x + fw / 2, 27.9, i ? 'THE END' : 'START', 3.1, '#ffffff');
               }
               for (j = 0; j < 3; j++) {
@@ -135,8 +141,9 @@
                 if (seen) s += wrap('class="k-pop"', K.txt(q, 77, d.f[j + 1] + ' + ' + r.jumps[j], Math.min(4, 33 / (String(d.f[j + 1]).length + String(r.jumps[j]).length + 3)), INK) + K.txt(q, 84.4, show ? '= ' + back : '= ?', 5.4, show ? (ok ? '#137a45' : '#c22a40') : INK)); else s += D.path('M' + (q + 5) + ' 79h-9', 'none', 'stroke="rgba(255,255,255,.55)" stroke-width="1.200"') + D.poly([[q - 6, 79], [q - 2.4, 76.8], [q - 2.4, 81.2]], 'rgba(255,255,255,.55)');
                 if (cut) s += D.pic('✂️', q + 9.6, 66.4, 8);
               }
-              s += D.rect(36, 102.2, 28, 10.6, d.cut < 0 ? 'rgba(255,255,255,.12)' : '#ffcf6b', 1.8, 'stroke="#ffffff" stroke-width=".5"') + (d.cut < 0 ? K.txt(50, 108.8, 'tap a jump to cut', 3, '#ffffff') : K.txt(50, 105.8, 'shoot again', 2.7, INK) + K.txt(50, 111.2, comma(d.f[d.cut + 1]), 5.4, INK)); return s;
+              s += D.rect(36, 102.2, 28, 10.6, d.cut < 0 ? 'rgba(255,255,255,.12)' : '#ffcf6b', 1.8, 'stroke="#ffffff" stroke-width=".5"') + (d.cut < 0 ? K.txt(50, 106.8, 'tap a jump', 3.6, '#ffffff') + K.txt(50, 111, 'to cut it', 3.6, '#ffffff') : K.txt(50, 105.7, 'shoot again', 3.2, INK) + K.txt(50, 111.4, comma(d.f[d.cut + 1]), 5.4, INK)); if (movie === 2) s += '<g class="k-bob">' + P.glow(fxx(3) + fw / 2, 40, 13, '#ffe27a', 0.95) + D.pic(star(), fxx(3) + fw / 2, 50.6 - d.f[3] * 0.0135, 10) + D.pic(reelOf[1], fxx(3) + fw / 2, 43.4 - d.f[3] * 0.0135, 8) + '</g>'; return s;
             },
+            path: function () { return d.f.map(function (v, i) { return [fxx(i) + fw / 2, 50.6 - v * 0.0135]; }); },
             point: function () { if (d.seen < 3) return [60, 100]; if (r.off < 0) return null; if (film(r, d)) return null; if (d.cut !== r.off) return [jx(r.off) + 3, 84]; var g = d.f[r.off] - r.jumps[r.off] - d.f[r.off + 1]; return g < 0 ? [27, 113] : [81, 113]; },
             miss: function () { if (!d.seen) return 'Cut! Nobody checked this film. Rewind first!'; if (d.seen < 3) return 'You did not rewind the whole film yet!'; var k = [0, 1, 2].filter(function (j) { return d.f[j + 1] + r.jumps[j] !== d.f[j]; })[0]; return 'Look at the jump of ' + r.jumps[k] + '. Does it fit?'; }
           };
@@ -155,7 +162,10 @@
           miss: function () { flop = true; X.say(kit.miss()); fx.shake(st, 1.4); for (var i = 0; i < 6; i++) (function (k) { X.sk.after(k * 90, function () { fx.fly(st, '🍿', [8 + k * 17, 118], [22 + (k * 29) % 56, 36 + (k % 3) * 8], { size: 7, high: 24, spin: 300, ms: 620 }); }); })(i); X.later(5200, function () { flop = false; X.say(X.askFor()); }); },
           win: function () {
             house[X.index] = 1; fx.flash(st, 'rgba(255,243,207,.8)'); fx.punch(st, 50, 46, 1.08); fx.boom(st, 'star', 50, 44, { n: 26 }); fx.boom(st, 'confetti', 50, 112, { n: 44, colors: ['#ffcf6b', '#ffffff', '#e63950'] });
-            X.say(X.index === X.total - 1 ? 'A masterpiece! I am crying. Again!' : ['Bravo! Home again. Print it!', 'Magnifique! Now the film is true.', 'What a comeback! Next film!', 'Perfect! The crowd wants more.'][X.index % 4]); if (X.index === X.total - 1) fx.finale(X, ['#ffcf6b', '#ffffff', '#e63950']);
+            X.say(X.index === X.total - 1 ? 'A masterpiece! I am crying. Again!' : ['Bravo! Home again. Print it!', 'Magnifique! Now the film is true.', 'What a comeback! Next film!', 'Perfect! The crowd wants more.'][X.index % 4]); if (X.index === X.total - 1) X.sk.after(2600, function () { fx.finale(X, ['#ffcf6b', '#ffffff', '#e63950']); });
+            // now the film really runs: jump by jump to THE END, and then the surprise lands on his head
+            var p = kit.path(), k = 0, end = p[p.length - 1], hop = function () { if (k < p.length - 1) { k += 1; fx.fly(st, star(), p[k - 1], p[k], { size: 11.4, high: p.length > 2 ? 10 : 20, spin: -360, ms: p.length > 2 ? 420 : 1000, then: function () { sound('tick'); hop(); } }); return; } sound('ding'); for (var i = 0; i < reelOf[2]; i++) (function (q) { X.sk.after(120 + q * 130, function () { fx.fly(st, reelOf[1], [q % 2 ? -6 : 104, 30], [end[0] + (q ? (q % 2 ? 6 : -6) : 0), end[1] - 8], { size: 9, high: 14, spin: 540, ms: 520, then: function () { if (q) { sound('pop'); return; } movie = 2; sound('toot'); fx.boom(st, 'star', end[0], end[1] - 6, { n: 16 }); X.say(reelOf[3]); X.draw(); } }); }); })(i); };
+            if (!X.demo) X.sk.after(900, function () { movie = 1; X.draw(); sound('page'); hop(); });
           }
         };
       }

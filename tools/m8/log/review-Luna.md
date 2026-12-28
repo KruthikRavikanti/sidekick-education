@@ -7,3 +7,15 @@
   center the light falls on a whale in his bath, a turtle in pajamas, and so on, and the line still says why. Every kind has "Watch one first" words and a reason in the question. In Walk the Arch a child could
   win the narrow angles by tapping the ship; now the finger has to take the friend at one of the two ends and walk, and the friends wiggle when you miss them. The "center mark" sign was hidden under the grip.
   Still weak: the four words on the keys of Open the Light are a lot to read.
+- **starmail** (great): the small world now grows because it wants the big one's crown, and the crown sits on the ring from the start, so the job is clear without reading. A 72,000 kg stamp makes the mail carrier
+  quit (a minus after E means tiny). Every long number gives its reason: it is too long for the label. "Write the whole number" was not true for 0.004, now it is "the long way". Keys say "engine", not "eng".
+  Still weak: Join the Engines has six keys in one row on a phone; the drags are the nicer way and the opening example shows them only a little.
+- **icetruck** (great, Gary the gull is the best running joke of my row): the key sign no longer covers the tall towers, and "extra" and "same" stand in front of Gary's hat instead of behind it. Nothing else needed me.
+- **neontiles** (great): every name on the high score board talks when it is tapped, not one big button, and Gary laughs at a miss, which makes passing him in the last round worth it. Still weak: the lower
+  half of the glass is empty in Flip the Box when there are only two copies.
+- **clawmachine** (great for K and 1): on a miss the claw dives, comes up very proud, and it is an old sock. The claw does not hang over the word "the same" any more. A column is tipped by touching that column.
+- **ballpark** (great, Lou and Blue are wonderful): in Out of the Park a ball in the parking lot honks, and on the moon it hits a flying cow. The names of the zones and the "half" flag are big enough to read now,
+  the cars no longer sit on the numbers, and Double Play writes 30,000 instead of 30k. Still weak: Double Play has a lot on one screen; with two runners and a ball there is no way around it.
+- **foodtruck** (great): when the slip gets printed the chef says what it would mean ("Up 20°? That is soup, not ice pops."). That is the skill: a sign or a size that makes no sense in the story.
+- **rewindroom** (great now): the film is really shown. When the ending is true, the star flies from START to THE END, jump by jump, and then the thing nobody saw coming lands on his head: a pie, a parachute that
+  is late, five socks, a goat. The two signs never cover each other, the towers are drawn to scale from 0, and the small words are bigger. Still weak: nothing much, I would show this one to Deesha.

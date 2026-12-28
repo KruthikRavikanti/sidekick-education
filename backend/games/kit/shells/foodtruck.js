@@ -7,7 +7,7 @@
      kind: 'hatch', nums: [['$13.20', '$13'], ['5', '5']], op: '×', real: 66, odd: [18.2, 132], top: 140, wide: 14
                                              slide the hatch to where the total should land, then the slips fly.        trap: 18
                     board: true is a sign hung in the middle of a wall: set how far each end is from the edge.
-   Round keys: the ones above, step, unit ('$', ' lb', '°', ' in'); teach, ask, why, win, say, hint or hints, tag.
+   Round keys: the ones above, step, unit ('$', ' lb', '°', ' in'); oops (what the chef says when the slip gets printed); teach, ask, why, win, say, hint or hints, tag.
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), menu (six emoji), rounds (3 to 6). */
 (function () {
   'use strict';
@@ -42,7 +42,7 @@
     return K.build('foodtruck', spec, {
       picks: MENU, pickKey: 'menu', pickLabel: 'Put this on the menu', lines: ['What is on the menu tonight?', 'Raise the hatch. Tap 3 times.'], intro: 'Pick the menu. Then raise the hatch.', host: '🌮', hostLabel: 'The chef', emoji: '🌮', done: 'Lights out. What a night.', last: 'Last order. No help this time.', askSize: 4, cheerAt: [50, 29],
       read: function (o, name) {
-        var bad = function (t) { fail('foodtruck', name + ' ' + t); }, r = { kind: o.kind, trap: o.trap, step: o.step || 1, unit: o.unit == null ? '$' : o.unit }, m;
+        var bad = function (t) { fail('foodtruck', name + ' ' + t); }, r = { kind: o.kind, trap: o.trap, step: o.step || 1, unit: o.unit == null ? '$' : o.unit, oops: o.oops || '' }, m;
         if (o.kind === 'till') {
           if (typeof o.start !== 'number' || !Array.isArray(o.tickets) || o.tickets.length < 1 || o.tickets.length > 3) bad('needs `start` and 1 to 3 `tickets`'); r.start = o.start; r.cold = !!o.cold; if (r.cold) r.unit = '°'; r.tickets = o.tickets; r.path = [o.start]; o.tickets.forEach(function (t) { var a = r.path[r.path.length - 1]; r.path.push(nice(t.split ? a / t.split : a + t.by * t.times)); }); r.ans = r.path[r.path.length - 1];
           if (!Array.isArray(o.trap) || o.trap.length !== o.tickets.length || o.trap[o.trap.length - 1] === r.ans) bad('needs a `trap`, the total after each ticket, with a different end'); m = Math.max.apply(null, r.path.concat(o.trap).map(Math.abs)); r.lim = [8, 12, 16, 20, 25, 30, 40, 50, 60].filter(function (v) { return v >= m * 1.06; })[0]; if (!r.lim) bad('runs past 56'); r.big = r.lim > 25 ? 10 : r.lim > 12 ? 5 : 2;
@@ -135,7 +135,7 @@
         var drawHatch = function () {
           var s = '', won = X.won(), i, k = play ? play.k : won ? 1 : 0, a = P.grad([P.light(c(), 0.25), c(), P.dark(c(), 0.2)]); s += a.def;
           if (r.board) {
-            s += chalk(26) + D.rect(6, 45, 88, 38, a.url, 1.6); for (i = 1; i < 12; i++) s += D.line(6 + i * 7.33, 45, 6 + i * 7.33, 83, 'rgba(255,255,255,.16)', 0.4); s += D.line(50, 45, 50, 83, 'rgba(255,255,255,.55)', 0.4, 'stroke-dasharray="1.6 1.2"') + K.txt(50, 88.500, 'the side of the truck', 3.4, T.soft);
+            s += chalk(26) + D.rect(6, 45, 88, 38, a.url, 1.6); for (i = 1; i < 12; i++) s += D.line(6 + i * 7.33, 45, 6 + i * 7.33, 83, 'rgba(255,255,255,.16)', 0.4); s += D.line(50, 45, 50, 83, 'rgba(255,255,255,.55)', 0.4, 'stroke-dasharray="1.6 1.2"') + K.txt(94, 88.500, 'side of the truck', 3.4, T.soft, 'end');
             var m = d.n * bw, B0 = r.board[1] * bw, over = d.n * 2 + r.board[1] > r.board[0] + 1, up = X.teach >= 1 || X.help || k > 0, bx = 50 - B0 / 2, tilt = k > 0 && !won ? (over ? 14 : 0) : 0; if (up) s += '<g transform="rotate(' + tilt * k + ' 50 60) translate(0 ' + (over && k > 0 && !won ? 12 * k : 0) + ')">' + D.rect(bx, 52, B0, 17, '#20332e', 1, 'stroke="#8a5a34" stroke-width="1.2"') + K.txt(50, 60, 'TONIGHT', 3.6, '#ffd166') + D.pic(food(), 50, 64.500, 5.500) + '</g>'; else s += P.crate(50, 74, 24, 16) + K.txt(50, 67.800, 'sign inside', 3, '#4a2408');
             [[6, 1], [94, -1]].forEach(function (q) { s += D.rect(q[1] > 0 ? q[0] : q[0] - m, 73.6, m, 4.6, '#ffd166', 0.6); for (i = 1; i <= d.n; i++) s += D.line(q[0] + q[1] * i * bw, 73.6, q[0] + q[1] * i * bw, i % 5 ? 75.600 : 77.200, '#5a3b00', 0.4); s += D.rect(q[0] + (q[1] > 0 ? -1.6 : -1.6), 72.4, 3.2, 7, '#e5484d', 0.8); }); s += tag(27, 95, 'each side ' + amt(d.n, r.unit), won ? T.good : '#ffd166', '#14181f', 44); if (d.n * 2 > r.board[0]) s += K.txt(73, 96.500, 'The tapes bump!', 3.6, '#ff9db0'); return s;
           }
@@ -163,7 +163,7 @@
           miss: function () {
             var me = (run += 1); fx.shake(st, 0.9);
             if (kind === 'till') { var i = 0, m = d.marks.concat([d.n]); while (i < r.tickets.length - 1 && m[i + 1] === r.path[i + 1]) i += 1; var t = r.tickets[i], go = m[i + 1] - m[i], should = r.path[i + 1] - r.path[i]; X.say(t.split ? 'Split ' + amt(r.path[i], r.unit) + ' into ' + t.split + ' equal parts. Keep one.' : go * should < 0 ? (r.cold ? (should < 0 ? 'Brr! It falls, so go down.' : 'Warmer goes up.') : should < 0 ? '"' + t.t + '" is money out. Go left!' : '"' + t.t + '" is money in. Go right!') : 'Right way! Now count: ' + t.times + ' jumps of ' + amt(Math.abs(t.by), r.unit) + '.'); fx.boom(st, 'coin', px(d.n), py(d.n), { n: 14 }); d.at = i; d.marks = m.slice(0, i + 1); d.n = d.marks[i]; }
-            else if (kind === 'salsa') { var v = mine(); X.say(v * r.ans < 0 ? (Math.abs(v) === Math.abs(r.ans) ? 'Good size, but look at the sign!' : 'Check the sign first.') : Math.abs(v) > Math.abs(r.ans) ? 'Whoa, way too big! Move the point left.' : 'That is tiny! Move the point right.'); fx.boom(st, 'splash', 50, 58, { n: 26, colors: ['#d62828', '#ff7a6b', '#7cb518'] }); X.later(5200, function () { X.say(X.askFor()); }); }
+            else if (kind === 'salsa') { var v = mine(); X.say(r.oops && Math.abs(v - r.trap) < 1e-9 ? r.oops : v * r.ans < 0 ? (Math.abs(v) === Math.abs(r.ans) ? 'Good size, but look at the sign!' : 'Check the sign first.') : Math.abs(v) > Math.abs(r.ans) ? 'Whoa, way too big! Move the point left.' : 'That is tiny! Move the point right.'); fx.boom(st, 'splash', 50, 58, { n: 26, colors: ['#d62828', '#ff7a6b', '#7cb518'] }); X.later(5200, function () { X.say(X.askFor()); }); }
             else { X.say(r.board ? (d.n > r.real ? 'Too wide! That much on each side does not fit.' : 'Too thin! The sign is not that wide.') : 'The real slip flew past, on the ' + (r.real > d.n ? 'right' : 'left') + '! Round, then try again.'); roll(X, r.board ? 700 : 1100, function (k) { if (me !== run) return false; play = { k: k }; X.draw(); }, function () { sound('chop'); fx.boom(st, 'splash', r.board ? 50 : Math.max(9, Math.min(91, hx(r.real))), 60, { n: 20, colors: ['#d62828', '#ff7a6b', '#ffd166'] }); }); X.later(5600, function () { stop(); X.say(X.askFor()); }); }
           },
           win: function () {
