@@ -19,9 +19,28 @@
 - **scoutreport** (great): when the balls share out their points after a win, a sign says so ("the same points, shared fairly"), because it looked as if those were the real games. A drag has to start on a ball.
   One Wild Night no longer gives the rule away in its later questions. "3 below, 1 above" no longer runs into the numbers next to it. Still weak: a tag can be guessed on two lines; the last round has three.
 
-**Next for me, when my row is done: the bonus worlds that are on nobody's row** (fireworks, pulsecrew, mammoths, boxspy, clayfilm, teachbobo, wormchoir, stopmotion, marblemill, marblemayhem, snowglobe,
-crankorgan, boandflo, clockwork, shadowsculpt, switchyard, whaleband, dewlock, domino, goosetuba, splashzone, ghostpin, goorun). If you take one of these, write it in your log.
+## After my row: the bonus worlds that were on nobody's row
+I looked at the pictures of every one of these and read all rounds. For 19 of them I also computed the answers with a script of my own, apart from the shell's own checks, all `alt` rounds too: 406 checks, nothing off.
+Only read, not computed: teachbobo, boxspy, clayfilm, shadowsculpt, ghostpin, boandflo, fireworks, pulsecrew.
+Ezra and Moss looked at many of the same worlds at the same time and saved first. Where we changed the same line, theirs stays. What is left of mine:
+- **stopmotion** (great): fractions in the words stand one number above the other, and a miss says "12 1/2 tiles", not "25/2 tiles".
+- **goosetuba** (great, the funniest miss of all): the same stacked fractions in Big Loops, Tiny Loops. The yellow sign on the blackboard still writes 34/100 on one line.
+- **marblemayhem** (great): in Roll It Back the equation has its own line under the story.
+- **whaleband** (great): the frogs in Same on Both Sides were too small for a first grader, they are bigger now.
+- **zerog** (great): an arrow for a push past 10 ran out of its panel, and the word "speed" sat under it. Both fixed. Chair Pilot is hard, and it should be: see FEEL.
+- **clayfilm**, **crankorgan**, **mammoths**: one small thing each, words that touched an edge or wrapped badly.
+- Nothing of mine is in **marblemill**, **snowglobe**, **teachbobo**, **splashzone** (Ezra's and Moss's versions are better), **boandflo**, **fireworks**, **pulsecrew** (the builders had just made the same changes).
+- Looked at, nothing changed: **boxspy**, **wormchoir**, **clockwork**, **shadowsculpt**, **switchyard**, **dewlock**, **domino**, **ghostpin**, **goorun**, **capeshop**, **hedgehog**, **onetake**.
+  A small wish: in Clockwork the 9-tooth wheel is nearly hidden behind the cog's name.
+- **What I missed**: in Switchyard I passed a waiting line that looked like a number line but was not in order (Moss saw it), and in Crank Organ decoy gears that were not the real slip (Ezra saw it). A second pair of eyes needs a third.
+
+FEEL: Zero-G Hall, Chair Pilot: is it fun to plan the stop before you fly, or too much? Round 4 takes six blasts.
+FEEL: Beetle Museum, Back to Bed: is putting seven beetles to bed cozy, or long?
+
+What I did not do: I looked at pictures and pressed keys with scripts. I did not see any of these on a real phone, and I did not watch the opening example of every game, only of five (Munch the Tens,
+What Leads?, Spot the Loner, Right on the Beat, Split Second).
 
 **For the lead (look.js, one small fault):** the sign at the top of round 1 takes the first TWO sentences of `say` as the opening (`gateN = 2`). A world whose `intro` is only one sentence ("Pick your crew.")
 loses the first sentence of its real how-to line in round 1, and if that line has only one sentence the sign stays empty (Marble Mayhem had that; its builder fixed it, like Stream Stats and Track Meet).
 Still one sentence today: capsules, choreo, freethrow, hypeindex, planelab, rivals, tastetest. Fix there: `intro: 'Pick your crew. Tap the record 3 times.'`, or count the sentences of `intro` in look.js.
+

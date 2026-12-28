@@ -130,7 +130,7 @@
         return {
           draw: function () {
             if (!X.started()) { var boo = taps > 0; V.set(P.at(20, 84, 1.500, mam(1, boo)) + P.at(82, 85, 1.400, mam(2, boo)) + '<g ' + (boo ? 'class="k-shake"' : '') + '>' + P.at(50, boo ? 57 : 61, 4.400, mam(0, boo, true)) + '</g>'); F.set(P.at(50, 89, 1.700, nib(boo) + (X.step() === 1 ? D.pic(X.pick(), 0.2, -4.200, 3.600) : '')) + (boo ? D.text(70, 84, 'squeak!', 5.600, '#c2255c', 'middle', '#ffffff') : '')); return; }
-            count(); V.set(drawBack()); F.set(drawFront() + (!X.memo.dragged && !d.moved && !lined && !go && !X.won() && X.teach >= 1 ? D.text(mouse.x, mouse.y + 9, 'drag me!', 4.400, '#c2255c', 'middle', '#ffffff') : '')); if (helper()) whistle.show(); else whistle.hide();
+            count(); V.set(drawBack()); F.set(drawFront() + (!X.memo.dragged && !d.moved && !lined && !go && !X.won() && X.teach >= 1 ? D.text(Math.max(22, mouse.x - 3), mouse.y + 9, 'drag me!', 4.400, '#c2255c', 'end', '#ffffff') : '')); if (helper()) whistle.show(); else whistle.hide();
           },
           begin: function () { mouse.x = share ? 50 : 26; mouse.y = 60; sound('toot'); if (pip) { var t = pip.querySelector('text, image'); if (t && t.parentNode) t.parentNode.innerHTML = D.pic(X.pick(), 0.2, -4.200, 3.600); } },
           point: function () {

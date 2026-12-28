@@ -112,7 +112,7 @@
           }
           if (d.ans === 'clean' && !won) s += D.rect(66, 100.200, 30, 0.1, 'none') + P.ribbon(65, 27.600, 34, 'plays clean', '#0f9d63', 3.800);
           s += actors(now, won ? 'wow' : 'idle', gear); s += D.rect(4.200, 86, 9, 4.400, 'rgba(43,29,26,.75)', 0.8) + K.txt(8.700, 89.300, play || kind === 'scan' ? 'f ' + at : 'cam', 2.900, '#fff');
-          if (won && !play) { var card = kind !== 'scan' ? ['THE END', 'a film by you and Smudge'] : r.twins.length ? ['NOT A FUNCTION', 'one frame, more than one spot'] : ['A FUNCTION', 'one spot in every frame']; s += P.at(kind === 'scan' ? 68 : gx + gw / 2, kind === 'scan' ? (r.curve === 'cup' ? 60 : 79) : 60, kind === 'scan' ? 0.92 : 1, '<g class="k-pop">' + D.rect(-26, -10, 52, 20, INK, 2, 'stroke="#f2b705" stroke-width="1"') + K.txt(0, 0.6, card[0], card[0].length > 10 ? 5.600 : 8, '#fff8ec') + K.txt(0, 6.600, card[1], 3, '#f2b705') + '</g>'); }
+          if (won && !play) { var card = kind !== 'scan' ? ['THE END', 'a film by you and Smudge'] : r.twins.length ? ['NOT A FUNCTION', 'one frame, more than one spot'] : ['A FUNCTION', 'one spot in every frame']; s += P.at(kind === 'scan' ? 68 : gx + gw / 2, kind === 'scan' ? (r.curve === 'cup' ? 60 : 79) : 60, kind === 'scan' ? 0.92 : 1, '<g class="k-pop">' + D.rect(-26, -10, 52, 20, INK, 2, 'stroke="#f2b705" stroke-width="1"') + K.txt(0, 0.6, card[0], card[0].length > 10 ? 5 : card[0].length > 7 ? 7 : 8, '#fff8ec') + K.txt(0, 6.600, card[1], 3, '#f2b705') + '</g>'); }
           return s;
         };
         // run the film: every frame is up for a moment, and stops where it goes odd

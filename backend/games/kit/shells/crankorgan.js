@@ -42,7 +42,7 @@
     var rest = function (r) { return r.end - r.from; };   // how much paper is missing, in ticks
     return K.build('crankorgan', spec, {
       picks: ['🎈', '🌟', '🌷', '🦋', '🍀', '🎀'], pickKey: 'flags', pickLabel: 'Put this on top of the organ', lines: ['Pick a badge for the organ!', 'Wake it up! Tap the crank 3 times!'], intro: 'Pick a badge for the organ. Then tap the crank!',
-      host: '🐭', hostLabel: 'Nino, who owns the organ', emoji: '🎶', done: 'That was your own song!', last: 'Last bar of your song!', askSize: 4.500, cheerAt: [50, 58], finale: 9200,
+      host: '🐭', hostLabel: 'Nino, who owns the organ', emoji: '🎶', done: 'That was your own song!', last: 'Last bar of your song!', askSize: 4.200, cheerAt: [50, 58], finale: 9200,
       read: function (o, name) {
         var bad = function (t) { fail('crankorgan', name + ' ' + t); }, same = o.same != null, list = (same ? [o.same] : o.fill || []).map(parse), of = o.of ? parse(o.of) : { a: 1, b: 1, t: W0 }, gears = o.gears || [], tr = o.trap || []; if (!list.length || list.length > 3 || list.some(function (q) { return !q; }) || !of) bad('needs `fill` (up to 3 fractions) or `same` (one), with bottoms that go into 120');
         if (!gears.length || gears.length > 3 || gears.some(function (n) { return n < 2 || n > 12 || n % 1; })) bad('needs 1 to 3 `gears` with 2 to 12 teeth'); var sum = list.reduce(function (a, q) { return a + q.t; }, 0), r = { same: same, l: list, of: of, gears: gears, from: same ? 0 : sum, end: same ? sum : of.t, trap: tr }, k;

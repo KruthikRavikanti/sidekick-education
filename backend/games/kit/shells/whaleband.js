@@ -81,7 +81,7 @@
       check: function (r, d) { return pull(d.r) === r.W && d.r.every(function (q) { return q[0] > 0 && q[1] > 0; }); },
       trap: function (r, d) { if (r.trap >= 0) { var f = r.free[0]; return d.r[f[1]][f[0] === 'n' ? 0 : 1] === r.trap; } return d.r.some(function (q) { return q[0] === 0 || q[1] === 0; }) && pull(d.r) < r.W; },
       scene: function (X) {
-        var r = X.r, st = X.stage, d = X.d, id = 'wb' + (serial += 1), V = K.view(X, 0, 24, 100, 100, 3, true), F = K.view(X, 0, 24, 100, 100, 7, true), sign = K.readout(X, 50, 30.4, r.walrus ? 44 : 60, 8.4), run = null, tilt = 0, big = r.plus ? 1.25 : 1, tall = HIGH * big, TAPS = 0, fresh = -1, after = null;
+        var r = X.r, st = X.stage, d = X.d, id = 'wb' + (serial += 1), V = K.view(X, 0, 24, 100, 100, 3, true), F = K.view(X, 0, 24, 100, 100, 7, true), sign = K.readout(X, 50, 30.4, r.walrus ? 44 : 60, 8.4), run = null, tilt = 0, big = r.plus ? 1.6 : 1, tall = HIGH * big, TAPS = 0, fresh = -1, after = null;
         var live = function () { return X.started() && !X.won() && !X.busy; };
         X.play({ html: '<div style="width:100%;height:100%"></div>', w: 70, h: 44, x: 50, y: 84, label: 'Wanda the whale', hand: [56, 98], onTap: function (n) { TAPS = n; sound(n === 3 ? 'toot' : 'pop'); fx.boom(st, 'splash', 50, 84 - n * 5, { n: 16 + n * 16, size: 0.9 + n * 0.4 }); if (n === 3) { fx.shake(st, 1.3); for (var i = 0; i < 6; i++) fx.fly(st, X.pick(), [50, 80], [12 + i * 15, 40 + (i % 2) * 16], { size: 11, high: 26, ms: 900, spin: 200 }); } } });
         /* ---- keys and fingers. up: one more, dn: one less */

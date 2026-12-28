@@ -55,7 +55,10 @@
   var GOAL = { '🥧': 'pie', '🎩': 'top hat', '🛹': 'board', '🍩': 'donut', '🏆': 'trophy', '🧦': 'sock', '🎂': 'cake', '🪀': 'yo-yo' };
 
   S.shell.add('stopmotion', function (spec) {
-    return K.build('stopmotion', spec, {
+    // fractions in the words look the way a child writes them: one number above the other
+    var pile = function (t) { return typeof t === 'string' ? t.replace(/(^|[^{\d\/])(\d+)\/(\d+)(?![\d\/}])/g, '$1{$2/$3}') : Array.isArray(t) ? t.map(pile) : t && t.say ? Object.assign({}, t, { say: pile(t.say) }) : t; };
+    var stacked = function (c) { ['ask', 'win', 'why', 'how', 'lesson'].forEach(function (k) { var f = c[k]; if (f) c[k] = typeof f === 'function' ? function (G) { return pile(f.call(c, G)); } : pile(f); }); var tidy = function (o) { ['ask', 'hint', 'hints', 'why', 'win'].forEach(function (k) { if (o[k]) o[k] = pile(o[k]); }); (o.alt || []).forEach(tidy); }; tidy(spec); (spec.rounds || []).forEach(tidy); return c; };
+    return K.build('stopmotion', spec, stacked({
       picks: ['🔴', '🟠', '🟡', '🟢', '🔵', '🟣'], pickKey: 'clay', pickLabel: 'Pick this clay', lines: ['Pick your clay!', 'Tap the clay 3 times. Make a movie star!'], intro: 'Pick your clay. Then shape a star.', host: '🎬', hostLabel: 'Director Olive', emoji: '🎬', done: 'What a movie!', last: 'Last scene! Then the whole movie plays.', askSize: 4.4, cheerAt: [50, 108], finale: 9000,
       read: function (o, nm) {
         var r; if (!int(o.tiles, 1, 6)) no(nm + ' needs `tiles` (1 to 6)'); r = { w: o.tiles, goal: o.goal || '🥧' };
@@ -76,8 +79,8 @@
         c = r.ans[1]; all = r.w * c; return ['Cut every tile into ' + c + ' parts. ' + r.w + ' tiles make ' + all + ' parts.', { at: r.cut ? 1 : 2, say: 'Share ' + all + ' parts: ' + all + ' ÷ ' + r.n + ' = ' + r.ans[0] + ' for each step.' }, { at: 20, say: 'So ' + r.w + ' ÷ ' + r.n + ' is ' + F(r.ans[0], c) + ' of a tile.' }];
       },
       check: function (r, d) { return r.kind === 'film' ? d.n === r.ans : d.k * r.n === r.w * d.cut; }, trap: function (r, d) { return r.kind === 'film' ? d.n === r.trap : d.k * r.trap[1] === r.trap[0] * d.cut; }, ready: function (r, d) { return r.kind === 'film' ? d.n > 0 : d.k > 0; },
-      scene: function (X) { return scene(X); }
-    });
+      scene: function (X) { var say = X.say; X.say = function (t) { say(pile(t)); }; return scene(X); }
+    }));
   });
 
   var scene = function (X) {
@@ -165,7 +168,7 @@
     return {
       draw: function () { if (!X.started()) { B.set(D.rect(12, 78, 76, 6, '#5b6488', 2) + D.rect(12, 78, 76, 1.600, '#8f9bb8', 1) + P.glow(50, 62, 36, '#fff3c4', 0.5)); M.set(lump(50, 80, 2.500 + born * 0.12, C(), { born: born, q: born ? 1 : 0.86 }) + (X.step() === 1 && born < 3 ? '' : '')); return; } B.set(still()); M.set(actor() + finder()); },
       point: function () { if (X.teach < 1 && !X.help) return null; if (film) return d.n >= r.ans ? null : d.n ? [88, 116] : [30, 82]; if (!r.cut && d.cut !== r.ans[1] && d.cut < 2) return X.teach > 1 || X.help ? [39 + r.cuts.indexOf(r.ans[1]) * 12.600, 97] : [50, 97]; return d.k ? null : [sx(r.w / r.n) - 2, FY + 1]; },
-      miss: function () { var n = N(), v = stepOf(), far = n * v > r.w, one = function () { var a = film ? F(n, r.c) : F(d.k * n, d.cut); X.say(far ? n + ' steps go ' + a + ' tiles. That is past the ' + (GOAL[r.goal] || 'goal') + '.' : 'Cut! ' + n + (n > 1 ? ' steps go' : ' step goes') + ' only ' + a + (a === '1' ? ' tile.' : n * v < 1 ? ' of a tile.' : ' tiles.')); }; X.say('Lights. Camera. Action!'); shoot(one); if (fx.calm) one(); },
+      miss: function () { var n = N(), v = stepOf(), far = n * v > r.w, one = function () { var up = film ? n : d.k * n, un = film ? r.c : d.cut, g = gcd(up % un || un, un), a = up < un || up % un === 0 ? F(up % un ? up / g : up, up % un ? un / g : un) : Math.floor(up / un) + ' ' + F(up % un / g, un / g); X.say(far ? n + ' steps go ' + a + ' tiles. That is past the ' + (GOAL[r.goal] || 'goal') + '.' : 'Cut! ' + n + (n > 1 ? ' steps go' : ' step goes') + ' only ' + a + (a === '1' ? ' tile.' : n * v < 1 ? ' of a tile.' : ' tiles.')); }; X.say('Lights. Camera. Action!'); shoot(one); if (fx.calm) one(); },
       win: function () { X.memo.film = (X.memo.film || []).slice(0, X.index); X.memo.film.push({ w: r.w, n: N(), g: r.goal, i: X.index, c: C(), hat: hat }); if (r.goal === '🎩') X.memo.hat = true; X.say('Lights. Camera. Action!'); shoot(function () { X.say(['Cut! Perfect. Lump ate the prop.', 'Cut! He will never take that off.', 'Cut! Olive is crying. Happy tears.', 'Cut! One take. Unheard of!', 'Cut! Now sit down. Here comes the movie.'][X.index % 5]); fx.boom(st, 'confetti', sx(r.w), 52, { n: 34 }); sound('yes'); X.sk.after(900, function () { if (X.stage.el.isConnected) premiere(); }); }); }
     };
   };

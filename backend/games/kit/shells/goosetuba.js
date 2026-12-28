@@ -64,7 +64,10 @@
   S.shell.add('goosetuba', function (spec) {
     NOW = HALLS[spec.hall] || HALLS.red;
     var parts = function (r, on) { var out = r.frac ? [] : [dec(r.base)]; r.loops.forEach(function (c, i) { if (on[i]) out.push(r.names[i]); }); return out; }, total = function (r, on) { return r.base + sum(r.loops.map(function (c, i) { return on[i] ? c : 0; })); }, flip = function (r, taps) { return r.start.map(function (v, i) { return taps.indexOf(i) >= 0 ? 1 - v : v; }); };
-    return K.build('goosetuba', spec, {
+    // fractions in the words look the way a child writes them: one number above the other
+    var pile = function (t) { return typeof t === 'string' ? t.replace(/(^|[^{\d\/])(\d+)\/(\d+)(?![\d\/}])/g, '$1{$2/$3}') : Array.isArray(t) ? t.map(pile) : t && t.say ? Object.assign({}, t, { say: pile(t.say) }) : t; };
+    var stacked = function (c) { ['ask', 'win', 'why', 'how', 'lesson'].forEach(function (k) { var f = c[k]; if (f) c[k] = typeof f === 'function' ? function (G) { return pile(f.call(c, G)); } : pile(f); }); var tidy = function (o) { ['ask', 'hint', 'hints', 'why', 'win'].forEach(function (k) { if (o[k]) o[k] = pile(o[k]); }); (o.alt || []).forEach(tidy); }; tidy(spec); (spec.rounds || []).forEach(tidy); return c; };
+    return K.build('goosetuba', spec, stacked({
       picks: ['🎩', '👑', '🎀', '🧢', '🌻', '🎓'], pickKey: 'hats', pickLabel: 'The goose wears this', lines: ['What should I wear for my concert?', 'Push me into the tuba! Tap 3 times!'], intro: 'Pick a hat for the goose. Then push him into the tuba!',
       host: '🪿', hostLabel: 'The goose', emoji: '🪿', done: 'What a concert!', last: 'Last note! Then I play the whole song.', askSize: 4.500, cheerAt: [50, 62], pickY: 112, finale: 5600, action: 'BLOW!',
       read: function (o, name) {
@@ -80,7 +83,7 @@
       check: function (r, d) { return total(r, d.on) === r.need; }, trap: function (r, d) { return same(d.on, flip(r, r.slip)); },
       how: function (G) { var r = G.r; return [{ at: 0, say: r.cut ? 'Each valve shuts its own loop of pipe.' : 'Each valve opens its own loop of pipe.' }, { at: 1, say: 'Longer pipe, lower note. It must be just right.' }, { at: 9, say: 'Then blow, and I fly out!' }]; },
       lesson: function (G) { var r = G.r, n = r.tap.map(function (i) { return r.names[i]; }), c = r.tap.map(function (i) { return r.loops[i]; }), left = Math.abs(r.need - total(r, r.start)); return [{ at: 0, say: r.frac ? n[0] + ' m is ' + c[0] + '/100 m. A tenth is 10 hundredths.' : r.cut ? 'It is ' + dec(total(r, r.start)) + ' m. It should be ' + dec(r.need) + ' m. Shut ' + dec(left) + '.' : 'It is ' + dec(r.base) + ' m. It should be ' + dec(r.need) + ' m. ' + dec(left) + ' more!' }, { at: 1, say: n.join(' and ') + ': ' + c.join(' + ') + ' hundredths is ' + left + ' hundredths.' }]; },
-      scene: function (X) {
+      scene: function (X) { var say0 = X.say; X.say = function (t) { say0(pile(t)); };
         var r = X.r, d = X.d, st = X.stage, n = r.loops.length, back = K.view(X, 0, 22, 100, 102, 2, true), V = K.view(X, 0, 22, 100, 102, 4), show = K.view(X, 0, 22, 100, 102, 5, true), pushed = 0, phase = 'wait', land = null, sing = -1, run = 0, vx = function (i) { return n === 4 ? 26 + i * 16 : 23.500 + i * 13.400; }, nx = 12 + X.index * 15, hot = -1; X0 = X;
         if (!X.memo.song) X.memo.song = [];
         X.play({ html: '<div style="width:100%;height:100%"></div>', w: 60, h: 60, x: 50, y: 62, label: 'The goose on the tuba', hand: [58, 56], onTap: function (k) { pushed = k; fx.shake(st, 0.3 + k * 0.3); sound('chop'); blow(2.900 - k * 0.5, { d: 0.300, bad: true }); fx.boom(st, 'petal', 50, 58, { n: 8 + k * 6, colors: ['#ffffff', '#eef3fb'] }); fx.note(st, 50, 40, ['Oof!', 'Tickles!', 'Pop!'][k - 1], '#fff3a6'); } });
@@ -131,7 +134,7 @@
           win: function () { X.memo.song[X.index] = r.need; X.say(WINS[X.index % 4]); go(true); }
         };
       }
-    });
+    }));
   });
   var X0 = null;
 })();
