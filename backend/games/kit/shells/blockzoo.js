@@ -32,6 +32,17 @@
       data: function () { return { tri: 0, sq: 0 }; },
       say: function (G) { return G.r.mode === 'mix' ? 'Fill the tummy with both kinds of block. Leave no holes.' : 'Fill the tummy with ' + (G.r.mode === 'tri' ? 'triangle' : 'square') + ' blocks. Tap to add one. Leave no holes.'; },
       ask: function (G) { return G.r.mode === 'mix' ? 'Fill my tummy! Use both shapes.' : 'Fill my tummy with ' + (G.r.mode === 'tri' ? 'triangles!' : 'squares!'); }, action: 'Wake up!',
+      // the example that opens the game: what to do, and what the parts are
+      how: function (G) {
+        var r = G.r; if (r.mode === 'sq') return ['Each empty box in my tummy needs a square block.', 'Tap the key to add one. Leave no holes!'];
+        return r.mode === 'mix' ? ['The blue square fills a whole box.', { at: r.hole - 1, say: 'Triangles are half as big. Use two for the last box!' }] : ['Tap the triangle key. One goes in my tummy.', { at: 1, say: 'Oh, half a box is still empty. Tap again!' }, { at: 2, say: r.hole > 1 ? 'That box is full. Now fill the next one.' : 'No holes! Wake me up!' }];
+      },
+      // what a tutor would say while the hand plays the same kind of round
+      lesson: function (G) {
+        var r = G.r, n = r.hole; if (r.mode === 'sq') return ['One square block fills one box.', { at: n, say: n + (n === 1 ? ' box, 1 square.' : ' boxes, ' + n + ' squares.') }];
+        if (r.mode === 'mix') return ['One square block fills one whole box.', { at: n - 1, say: 'One box is left. Now use triangles!' }, { at: n, say: 'One triangle is only half. Add its twin!' }];
+        return ['One triangle fills only half a box.', { at: 1, say: 'See the hole? One more triangle!' }, { at: 2, say: 'Two triangles make 1 square.' + (n > 1 ? ' Two for each box!' : '') }].concat(n > 1 ? [{ at: 2 * n, say: n + ' boxes needed ' + 2 * n + ' triangles.' }] : []);
+      },
       win: function (G) { return G.r.mode === 'sq' ? 'Yes! ' + G.r.hole + ' squares, no holes.' : 'Yes! Two triangles make one square.'; },
       why: function () { return 'One triangle fills half a square. It takes two to fill it.'; },
       steps: function (G, slip) {

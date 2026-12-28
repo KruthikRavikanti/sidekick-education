@@ -38,7 +38,7 @@
         }
         var kinds = { parallel: 1, perp: 1, right: 1, acute: 1, obtuse: 1 }, f = o.fixed || 0;
         if (!kinds[o.beam] || f % 15 || f < 0 || f > 165 || typeof o.trap !== 'number' || o.trap % 15 || o.trap < 0 || o.trap > 180) fail('mirror', name + ' needs `wing`, or `beam` (parallel, perp, right, acute, obtuse) with `fixed` and `trap` as multiples of 15');
-        var lines = o.beam === 'parallel' || o.beam === 'perp', edge = !!o.edge && (o.beam === 'acute' || o.beam === 'obtuse'), r = { kind: 'beam', beam: o.beam, fixed: lines ? f : 0, lines: lines, trap: o.trap, edge: edge };
+        var lines = o.beam === 'parallel' || o.beam === 'perp', edge = !!o.edge && (o.beam === 'acute' || o.beam === 'obtuse'), r = { kind: o.beam + (edge ? ' edge' : ''), beam: o.beam, fixed: lines ? f : 0, lines: lines, trap: o.trap, edge: edge };
         r.fits = function (a) { var dlt = ((a - r.fixed) % 180 + 180) % 180; return o.beam === 'parallel' ? dlt === 0 : o.beam === 'perp' ? dlt === 90 : o.beam === 'right' ? a === 90 : edge ? a === (o.beam === 'acute' ? 75 : 105) : o.beam === 'acute' ? a > 0 && a < 90 : a > 90 && a < 180; };
         r.start = lines ? (r.fixed + 45) % 180 : 0; r.goal = lines ? (o.beam === 'parallel' ? r.fixed : (r.fixed + 90) % 180) : o.beam === 'right' ? 90 : edge ? (o.beam === 'acute' ? 75 : 105) : o.beam === 'acute' ? 45 : 135;
         if (r.fits(o.trap) || o.trap === r.start) fail('mirror', name + ' needs a `trap` angle that is not right and not the start');
@@ -47,12 +47,32 @@
       data: function (G) { return G.r.kind === 'wing' ? { key: '' } : { a: G.r.start }; },
       say: function (G) { var r = G.r; return r.kind === 'wing' ? 'Tap tiles on the other side to light them. Both sides must match.' : r.lines ? 'Drag the green laser to turn it. Make the two ' + (r.beam === 'parallel' ? 'parallel: they must never cross.' : 'perpendicular: they must cross at a square corner.') : 'Drag the green laser to turn it. Make ' + (r.beam === 'right' ? 'a right angle.' : r.edge ? (r.beam === 'acute' ? 'the biggest acute angle you can.' : 'the smallest obtuse angle you can.') : r.beam === 'acute' ? 'an acute angle.' : 'an obtuse angle.'); },
       ask: function (G) { var r = G.r; return r.kind === 'wing' ? 'Finish the other wing!' : r.beam === 'parallel' ? 'Make the lasers parallel!' : r.beam === 'perp' ? 'Make a square corner crossing!' : r.beam === 'right' ? 'Make a right angle!' : r.edge ? (r.beam === 'acute' ? 'Make the BIGGEST acute angle you can!' : 'Make the SMALLEST obtuse angle you can!') : r.beam === 'acute' ? 'Make an acute angle!' : 'Make an obtuse angle!'; }, action: 'Light it!',
+      // the example that opens the game: what to do, and what the parts are
+      how: function (G) {
+        var r = G.r;
+        if (r.kind === 'wing') return ['The dotted line is a mirror. Tap tiles on this side.', { at: 1, say: 'Both wings must match, like a real butterfly.' }];
+        if (r.lines) return ['The orange laser stays still. Turn the green one.', { at: 1, say: r.beam === 'parallel' ? 'Stop when both lean the same way.' : 'Stop when they would make a square corner.' }];
+        return ['The blue dots show a square corner. Turn the green laser.', { at: 1, say: r.beam === 'right' ? 'Stop right on the square corner.' : r.beam === 'acute' ? 'Acute is smaller. Stop before the square corner.' : 'Obtuse is wider. Go past the square corner.' }];
+      },
+      // what a tutor would say while the hand plays the same kind of round
+      lesson: function (G) {
+        var r = G.r, i, n = 0, far = [];
+        if (r.kind === 'wing') {
+          for (i = r.w - 1; i >= 0; i--) if (r.rows[0].charAt(i) === 'x') far.push(r.w - i); n = r.want.split('x').length - 1;
+          return ['Count steps from the mirror. The top light is ' + (far.length ? far.join(' and ') : 'not') + ' away.', { at: Math.max(1, far.length), say: 'Same steps on the other side. Near stays near.' }, { at: n, say: 'Fold it on the line and the wings match!' }];
+        }
+        if (r.beam === 'parallel') return ['Parallel lines lean exactly the same way.', { at: 1, say: 'Copy the lean of the orange one.' }, { at: 9, say: 'Like train tracks: they never, ever cross.' }];
+        if (r.beam === 'perp') return ['Perpendicular means a square corner, like a page.', { at: 1, say: 'Keep turning. It still leans too much.' }, { at: 9, say: 'There! A square corner is 90 degrees.' }];
+        if (r.beam === 'right') return ['A right angle is a square corner, like on a door.', { at: 1, say: 'Each turn opens it 15 degrees more.' }, { at: 6, say: 'Straight up! That is 90 degrees.' }];
+        if (r.edge) return r.beam === 'acute' ? ['Acute must stay under 90. How close can we get?', { at: 5, say: '75! One more turn is 90. That is a right angle.' }] : ['Obtuse must be over 90. How small can it be?', { at: 6, say: '90 is a square corner. Not obtuse yet!' }, { at: 7, say: '105 is just past it. The smallest obtuse one!' }];
+        return r.beam === 'acute' ? ['Acute is a cute little angle, under 90 degrees.', { at: 3, say: '45 is less than 90. It fits inside a square corner.' }] : ['Obtuse is a wide angle, over 90 degrees.', { at: 6, say: 'This is the square corner, 90. Go past it!' }, { at: 9, say: '135 is more than 90. Nice and wide.' }];
+      },
       win: function (G) { var r = G.r; return r.kind === 'wing' ? 'Yes! Both sides match across the mirror line.' : r.beam === 'parallel' ? 'Yes! Parallel lines lean the same way and never cross.' : r.beam === 'perp' ? 'Yes! Perpendicular lines cross at a square corner.' : r.beam === 'right' ? 'Yes! A right angle is a square corner, 90 degrees.' : r.edge ? (r.beam === 'acute' ? 'Yes! Almost a square corner, but still smaller: acute.' : 'Yes! Just past a square corner is already obtuse.') : r.beam === 'acute' ? 'Yes! Acute is smaller than a square corner.' : 'Yes! Obtuse is wider than a square corner.'; },
       why: function (G) { var r = G.r; return r.kind === 'wing' ? 'A tile next to the mirror line stays next to it. A tile far from the line is far on the other side too.' : r.lines ? (r.beam === 'parallel' ? 'Parallel lines lean exactly the same way.' : 'Turn a quarter turn from the first laser: that is a square corner.') : r.edge ? 'A square corner is neither. Acute stops just before it. Obtuse starts just after it.' : 'Compare with a square corner. Smaller is acute, bigger is obtuse.'; },
       steps: function (G, slip) {
         var r = G.r, out = [];
         if (r.kind === 'wing') { (slip ? r.trap : r.want).split('|').forEach(function (s, y) { s.split('').forEach(function (ch, x) { if (ch === 'x') out.push({ tap: 'c' + (y + 1) + (x + 1) }); }); }); return out; }
-        var goal = slip ? r.trap : r.goal, span = r.lines ? 180 : 195, n = ((goal - r.start) % span + span) % span / 15; if (!r.lines) n = (goal - r.start) / 15;
+        var goal = slip ? r.trap : r.goal, span = r.lines ? 180 : 195, n = ((goal - r.start) % span + span) % span / 15; if (!r.lines) n = (goal - r.start) / 15; else if (n > 6) n -= 12;
         return n > 0 ? [{ tap: 'more', times: n }] : [{ tap: 'less', times: -n }];
       },
       check: function (r, d) { return r.kind === 'wing' ? d.key === r.want : r.fits(d.a); }, trap: function (r, d) { return r.kind === 'wing' ? d.key === r.trap : d.a === r.trap; },
@@ -92,7 +112,7 @@
           point: function () {
             if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null;
             if (r.kind === 'wing') { var want = r.want.split('|'), i; for (i = 0; i < cells.length; i++) { var cy = Math.floor(i / r.w), cx = i % r.w; if (lit[cy][cx] !== (want[cy].charAt(cx) === 'x')) return [cells[i].x + 3, cells[i].y + 7]; } return null; }
-            return r.fits(d.a) ? null : [80, 113];
+            return r.fits(d.a) ? null : r.lines && ((r.goal - d.a) % 180 + 180) % 180 > 90 ? [32, 113] : [80, 113];
           },
           miss: function () {
             flash = true; hall.shake();

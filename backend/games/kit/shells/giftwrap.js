@@ -34,6 +34,14 @@
       data: function () { return { n: 0 }; },
       say: function () { return 'The box is opened out flat. Count the squares on every side. Buy that many paper squares.'; },
       ask: function (G) { var r = G.r; return 'The box is ' + r.l + ' long, ' + r.w + ' wide, ' + r.h + ' tall. How many squares?'; }, action: 'Wrap it!',
+      // the example that opens the game: what to do, and what the parts are
+      how: function () { return ['This is the box, opened out flat. It has 6 faces.', { at: 1, say: 'Buy one paper square for every square you see.' }]; },
+      // what a tutor would say while the hand plays the same kind of round
+      lesson: function (G) {
+        var r = G.r, a = r.l * r.w, b = r.l * r.h, c = r.w * r.h, half = r.ans / 2, all = 99;
+        if (r.trap === half) return ['You can see 3 faces: ' + a + ', ' + b + ' and ' + c + '. That is ' + half + '.', { at: 1, say: 'Each one has a twin hiding on the other side.' }, { at: all, say: 'Twice ' + half + ' is ' + r.ans + '. Now nothing is bare!' }];
+        return ['Paper covers the outside. That is 6 faces.', { at: 1, say: a === b && b === c ? 'All 6 are the same: ' + a + ' squares each.' : 'Same color, same size: ' + a + ' + ' + a + ', ' + b + ' + ' + b + ', ' + c + ' + ' + c + '.' }, { at: all, say: a === b && b === c ? '6 × ' + a + ' = ' + r.ans + ' squares.' : 2 * a + ' + ' + 2 * b + ' + ' + 2 * c + ' = ' + r.ans + ' squares.' }];
+      },
       win: function (G) { var r = G.r; return 'Yes! 2 × (' + r.l * r.w + ' + ' + r.l * r.h + ' + ' + r.w * r.h + ') = ' + r.ans + '.'; },
       why: function (G) { var r = G.r; return r.trap === r.vol ? 'That is how much fits INSIDE the box. Paper covers the outside: add up the 6 faces.' : 'A box has 6 faces. The back, the bottom and the far side need paper too.'; },
       steps: function (G, slip) { var v = slip ? G.r.trap : G.r.ans, out = []; if (v >= 10) out.push({ tap: 'ten', times: Math.floor(v / 10) }); if (v % 10) out.push({ tap: 'one', times: v % 10 }); return out; },

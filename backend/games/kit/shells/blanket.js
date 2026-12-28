@@ -34,7 +34,7 @@
   function blanket(spec) {
     var rounds = Array.isArray(spec.rounds) ? spec.rounds : [];
     if (rounds.length < 3 || rounds.length > 6) fail('blanket', 'needs 3 to 6 rounds, got ' + rounds.length);
-    var total = rounds.length, tally = [], kind = 0, PETS = K.themed(spec.pets, ['🐱', '🐶', '🐻', '🐰', '🦊', '🐸']);
+    var total = rounds.length, tally = [], used = [], kind = 0, PETS = K.themed(spec.pets, ['🐱', '🐶', '🐻', '🐰', '🦊', '🐸']);
     var whole = function (v) { return typeof v === 'number' && v % 1 === 0; }, taps = function (id, n) { return n > 0 ? [{ tap: id, times: n }] : []; };
 
     function read(o, name) {
@@ -44,22 +44,32 @@
       if (o.loose && (sh || o.trap >= o.long || o.trap < 2)) fail('blanket', name + ' with `loose` needs no shift and a `trap` smaller than `long`');
       return { long: o.long, shift: sh, trap: o.trap, loose: !!o.loose };
     }
-    function build(o, index, solo, name) {
-      var r = read(o, name), onDone = null, onMissed = null;
+    // what a tutor would say while the hand plays the same kind of round
+    function tell(r) {
+      var n = r.long + (r.long === 1 ? ' block' : ' blocks');
+      if (r.loose) return ['These blocks land apart. Cold air gets in!', { at: r.trap, say: 'Squish! Now they touch, and there is room for more.' }, { at: 99, say: 'No cold spots. ' + n + ', nose to tail.' }];
+      if (r.shift) return ['The nose is not at the edge. Slide the row under it.', { at: r.shift, say: 'Now the starts line up. Count to the tail.' }, { at: 99, say: n + ' from nose to tail. Nothing extra.' }];
+      return ['Start at the nose. Every block is the same size.', { at: r.long - 1, say: 'Look at the tail. One more block fits.' }, { at: 99, say: 'It ends right at the tail. Stop! ' + n + '.' }];
+    }
+    // demo: the same kind of round for the example that opens the game and for "Let's do one together". Nothing in it is counted
+    function build(o, index, solo, name, demo) {
+      var r = read(o, name), onDone = null, onMissed = null, again = false, me = null; if (!demo) used[index] = o;
       var teach = solo ? 0 : (o.teach == null ? (index === 0 ? 2 : index === 1 ? 1 : 0) : +o.teach);
-      var gate = index === 0 && !solo && spec.play !== false;
+      var gate0 = !demo && index === 0 && !solo && spec.play !== false;
       var hints = solo ? [] : (Array.isArray(o.hints) ? o.hints : o.hint ? [o.hint] : Array.isArray(spec.hints) ? spec.hints : spec.hint ? [spec.hint] : []);
       if (!solo && !hints.length) fail('blanket', name + ' is a guided round with no hint');
       var tag = str(o.tag || spec.tag || 'known_slip');
       var askFor = function () { return str(o.ask || 'How long am I? Lay the blocks!'); };
-      var steps = function (slip) { return (gate ? [{ tap: 'pick1' }, { tap: 'pet', times: 3 }] : []).concat(slip ? taps('more', r.trap) : (r.loose ? taps('more', r.trap).concat([{ tap: 'squish' }], taps('more', r.long - r.trap)) : taps('east', r.shift).concat(taps('more', r.long)))); };
-      return {
+      var steps = function (slip) { return (gate0 && !again ? [{ tap: 'pick1' }, { tap: 'pet', times: 3 }] : []).concat(slip ? taps('more', r.trap) : (r.loose ? taps('more', r.trap).concat([{ tap: 'squish' }], taps('more', r.long - r.trap)) : taps('east', r.shift).concat(taps('more', r.long)))); };
+      me = {
+        gated: gate0, askNow: askFor, comeBack: function () { again = true; this.back = true; }, lines: tell(r),
+        how: r.loose ? ['The + key lays a block, but they land apart.', { at: r.trap, say: 'Squish them with the arrows. Then lay more!' }] : r.shift ? ['The arrow keys slide the blocks. Go under the nose.', { at: r.shift, say: 'Now lay blocks with +. Stop at the tail.' }] : ['The + key lays one block. Start at the nose.', { at: r.long - 1, say: 'Stop when the blocks reach the tail.' }],
         id: 'blanket' + (index + 1), phase: solo ? 'solo' : 'guided', action: 'Tuck in!', scene: 'paper', height: 124,
-        say: o.say || (solo ? 'Last nap. You can do it!' : (gate ? 'Pick a pet. Rock it to sleep! Then lay' : 'Lay') + ' blocks from its nose to its tail.' + (r.loose ? ' They must touch!' : '')),
+        say: o.say || (solo ? 'Last nap. You can do it!' : (gate0 ? 'Pick a pet. Rock it to sleep! Then lay' : 'Lay') + ' blocks from its nose to its tail.' + (r.loose ? ' They must touch!' : '')),
         hints: hints.slice(0, 3),
         win: solo ? '' : str(o.win || 'Yes! ' + r.long + ' blocks, nose to tail.'),
         setup: function (stage, sk) {
-          var step = gate ? 0 : 2, rocks = 0, p = 0, c = 0, tight = !r.loose, pitch = r.loose ? (r.long - 1) / (r.trap - 1) : 1, moved = false, won = false, wave = 0, help = false, laid = false, k;
+          var gate = gate0 && !again, step = gate ? 0 : 2, rocks = 0, p = 0, c = 0, tight = !r.loose, pitch = r.loose ? (r.long - 1) / (r.trap - 1) : 1, moved = false, won = false, wave = 0, help = again, laid = false, k;
           var started = function () { return step === 2; };
           stage.block({ x: 0, y: 0, w: 100, h: 124, color: 'linear-gradient(#e3ecff 0%, #cfdcfb 100%)', round: 0, z: 1 });
           stage.block({ x: 3, y: 8, w: 94, h: 15, color: 'rgba(255,255,255,.97)', border: 'border', round: 3.6, z: 4 });
@@ -72,11 +82,11 @@
           var view = stage.sprite({ html: '', w: 100, h: 60, x: 50, y: 62, z: 3, label: 'The pet on its mat and the row of blocks' }); view.el.style.pointerEvents = 'none';
           var hand = stage.sprite({ emoji: '👆', size: 8, x: 50, y: 50, z: 25, float: true }); hand.el.style.pointerEvents = 'none'; hand.hide();
           for (k = 0; k < total; k++) stage.sprite({ id: 'star' + k, emoji: tally[k] === undefined ? '⚪' : DREAMS[k % DREAMS.length], size: 3.8, x: 96.6 - (total - 1 - k) * 5, y: 4.4, z: 6, label: 'Nap ' + (k + 1) });
-          var mark = function (good) { if (tally[index] === undefined) tally[index] = good; };
+          var mark = function (good) { if (!demo && tally[index] === undefined) tally[index] = good; };
           var headX = X0 + r.shift * U + 6.8, pet = stage.sprite({ id: 'pet', emoji: PETS[kind], size: 11.5, x: gate ? 50 : headX, y: gate ? 56 : 52, z: 7, hidden: gate, label: 'Your long pet', tap: function (sp) {
             if (step !== 1) { if (!won) sp.pop(); return; }
             rocks += 1; sp.shake(); sound('pop'); stage.burst(50, 46, ['💤']);
-            if (rocks >= 3) { step = 2; sound('ding'); feel('😴'); sp.moveTo(headX, 52); keys.forEach(function (q) { q.show(); }); ask.set(askFor()); K.speak(askFor()); } draw();
+            if (rocks >= 3) { step = 2; sound('ding'); feel('😴'); sp.moveTo(headX, 52); keys.forEach(function (q) { q.show(); }); ask.set(askFor()); K.speak(askFor()); if (me.started) me.started(); } draw();
           } });
           var slide = r.shift > 0, keys = [], key = function (id, text, x, w, hot, label, fn, size) { keys.push(stage.sprite({ id: id, html: tile(text, hot, size || 5), w: w, h: 12, x: x, y: 106, z: 9, hidden: gate, label: label, tap: function () { if (won || !started()) return; wave += 1; laid = false; ask.set(askFor()); fn(); draw(); } })); };
           var bump = function () { view.shake(); sound('no'); };
@@ -119,7 +129,7 @@
               else if (teach >= 2) { if (p < r.shift) at = [xs.east, 113]; else if (p > r.shift) at = [xs.west, 113]; else if (!tight && c >= r.trap) at = [xs.squish, 113]; else if (c < r.long) at = [xs.more, 113]; else if (c > r.long) at = [xs.less, 113]; }
               else if (!moved) at = [xs.more, 113];
             }
-            if (at) { hand.show(); hand.moveTo(at[0], at[1]); } else hand.hide();
+            if (at && !demo) { hand.show(); hand.moveTo(at[0], at[1]); } else hand.hide();
           };
           draw();
 
@@ -136,10 +146,10 @@
           };
           onDone = function () {
             won = true; wave += 1; help = true; laid = true; mark(sk.round.attempts <= 1); feel('🎉'); sound('yes'); hand.hide();
-            var dream = DREAMS[index % DREAMS.length], sticker = stage.get('star' + index); if (sticker) sticker.set({ emoji: dream }).pop();
+            var dream = DREAMS[index % DREAMS.length], sticker = stage.get('star' + index); if (sticker && !demo) sticker.set({ emoji: dream }).pop();
             draw(); view.pop(); stage.burst(X0 + (r.shift + r.long / 2) * U, 44, ['💤', '✨', '💤']);
             var cloud = stage.sprite({ emoji: '💭', size: 13, x: Math.min(86, headX + 11), y: 37, z: 12, float: true }), wish = stage.sprite({ emoji: dream, size: 6, x: Math.min(86, headX + 11.4), y: 35.6, z: 13, float: true }); cloud.el.style.pointerEvents = 'none'; wish.el.style.pointerEvents = 'none'; cloud.pop();
-            ask.set(r.long + ' blocks long! Sweet dreams. 💤'); K.cheer(stage, sk, K.streak(tally, index), 50, 34);
+            ask.set(r.long + ' blocks long! Sweet dreams. 💤'); if (demo) return; K.cheer(stage, sk, K.streak(tally, index), 50, 34);
             if (index === total - 1) sk.after(1700, function () { var first = tally.filter(function (x) { return x === true; }).length; ask.set('Everyone is asleep! ' + first + ' of ' + total + ' first try.'); stage.burst(72, 6, ['🎉', '💤', '⭐']); sk.confetti(); });
           };
         },
@@ -152,13 +162,20 @@
         onMiss: function () { if (onMissed) onMissed(); },
         ready: function (stage) { var d = stage.get('state'); return !!(d && d.data.started && d.data.moved && d.data.c > 0); }
       };
+      return me;
     }
     var last = rounds.length - 1, made = rounds.map(function (o, i) {
       var solo = i === last, pick = solo && Array.isArray(o.alt) && o.alt.length ? S.pick(o.alt) : o;
       if (solo && Array.isArray(o.alt)) o.alt.forEach(function (x, j) { read(x, 'the last round, variant ' + (j + 1)); });
       return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
     });
-    return { title: spec.title, emoji: spec.emoji || '💤', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '💤', rounds: made };
+    // a sister round for the lesson: the same kind of question, or else the round itself
+    var sister = function (i, easy) {
+      var mine = used[i], pool = rounds.slice(0, i).reverse().concat((rounds[last].alt || []).filter(function (o) { return used.indexOf(o) < 0; }), rounds.slice(i + 1, last)); if (easy) pool = rounds.slice(i + 1, last).concat(pool);
+      var by = function (f) { return pool.filter(function (o) { return f(o) === f(mine); })[0]; };
+      var o = by(function (o) { return !!o.shift + '' + !!o.loose; }) || mine, D = build(Object.assign({}, o, { teach: 2 }), Math.min(i, last - 1), false, 'a lesson', true); D.same = o === mine; return D;
+    };
+    return { demo: sister, title: spec.title, emoji: spec.emoji || '💤', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '💤', rounds: made };
   }
   S.shell.add('blanket', blanket);
 })();

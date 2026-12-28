@@ -23,7 +23,7 @@
     var ALL = ['truck', 'helicopter', 'boat'];
     var menu = ALL.filter(function (c) { return !Array.isArray(spec.crews) || spec.crews.indexOf(c) >= 0; });
     if (!menu.length) fail('rescue', '`crews` must name truck, helicopter or boat');
-    var total = rounds.length, tally = [], crew = menu.length === 1 ? menu[0] : null;
+    var total = rounds.length, tally = [], used = [], crew = menu.length === 1 ? menu[0] : null, held = null;
     var INK = '#054a29', fx = function (v) { return Number(v).toFixed(2); };
     var CREW = {
       truck: { icon: '🚒', name: 'Truck', sky: 'linear-gradient(#ffe2b0 0%, #ffb98a 84%, #8d8794 84%)', wall: ['#c96a4a', '#7a3b2a', '#a9543a', '#e58a6a'], front: 'hedge' },
@@ -84,7 +84,9 @@
       }
     }
 
-    function build(o, index, solo, name) {
+    // demo: the same kind of round for the example that opens the game and for "Let's do one together". Nothing in it is counted
+    function build(o, index, solo, name, demo) {
+      if (!demo) used[index] = o;
       shape(o, name, solo);
       var st = o.station, ans = o.ans, trap = o.trap, unit = o.unit ? str(o.unit) : '', frac = function (a, b) { return '{' + a + '/' + b + '}'; };
       var askText = o.ask != null ? str(o.ask) : 'Fill the tank ' + frac(o.order[0], o.order[1]) + ' full.';
@@ -95,14 +97,22 @@
       var show = function (v) { return st === 'tank' ? frac(v, o.parts) : nice(v) + unit; };
       // one way to make `value`. Each floor is worked with the next crew on the list, so the robot rides with every crew.
       var path = function (value) {
-        var want = menu[index % menu.length], steps = [];
-        if (crew !== want) steps.push({ tap: 'tab-' + want });
+        var want = demo ? crew || menu[0] : menu[index % menu.length], steps = [];
+        if (!demo && crew !== want) steps.push({ tap: 'tab-' + want });
         if (st === 'hose') subset(o.pieces, value).forEach(function (i) { steps.push({ tap: 'h' + i }); });
         else steps.push({ tap: 'up', times: Math.round(st === 'tank' ? value : (value - o.min) / o.step) });
         return steps;
       };
 
+      // what a tutor would say: is it getting longer or shorter, the sum, and does the answer make sense
+      var tell = function () {
+        var q = (askText.match(/\d+/g) || []).map(Number), a = q[0], b = q[1], less = a - b === ans, used = st === 'hose' ? (subset(o.pieces, ans) || []).map(function (i) { return o.pieces[i]; }) : []; if (st === 'tank' || !less && a + b !== ans) return null;
+        if (st === 'hose') return [a + unit + ' in all. ' + b + unit + ' is out already. Take it away!', { at: 1, say: a + ' − ' + b + ' = ' + ans + '. We still need ' + ans + unit + '.' }, { at: 99, say: used.length > 1 ? used.join(' + ') + ' = ' + ans + '. It reaches!' : 'This piece is ' + ans + unit + '. It reaches!' }];
+        return [less ? b + ' lower means shorter. So take ' + b + ' away.' : b + ' more means longer. So add ' + b + '.', { at: 1, say: a + (less ? ' − ' : ' + ') + b + ' = ' + ans + '. Stop the ladder at ' + ans + '.' }, { at: 99, say: ans + ' is ' + (less ? 'shorter' : 'longer') + ' than ' + a + '. That makes sense!' }];
+      };
       return {
+        askNow: function () { return askText; }, comeBack: function () { this.back = true; }, lines: tell(),
+        how: st === 'hose' ? ['Tap pieces of hose to join them.', { at: 1, say: 'Stop when the hose is as long as the story needs.' }] : st === 'tank' ? ['Each tap on the pump adds one part.', { at: 1, say: 'Fill it as far as the story needs.' }] : ['One tap on the arrow raises the ladder ' + nice(o.step) + unit + '.', { at: 1, say: 'Stop at the number the story needs. Then spray!' }],
         id: 'floor' + (index + 1), phase: solo ? 'solo' : 'guided', action: 'Spray!', scene: 'city', height: 124,
         say: o.say || (solo ? 'Top floor, all by yourself. Set it, then press Spray.'
           : index === 0 ? (menu.length > 1 ? 'Pick your crew. Then solve the problem and press Spray.' : 'Solve the problem, then press Spray.')
@@ -110,6 +120,8 @@
         hints: hints.slice(0, 3), win: solo ? '' : str(o.win || 'The fire is out! It was ' + show(ans) + '.'),
 
         setup: function (stage, sk) {
+          // the example rides with the crew that is picked, or the truck, and then gives the choice back to the child
+          if (demo) { if (!held) held = { crew: crew }; if (!crew) crew = menu[0]; } else if (held) { crew = held.crew; held = null; }
           var things = [], opener = [], tabs = {}, picked = [], level = 0, won = false, wave = 0, seen = 0, guide = null, k;
           var drop = function (sp) { if (sp) sp.remove(); };
           var value = function () { return st === 'hose' ? picked.reduce(function (t, on, i) { return t + (on ? o.pieces[i] : 0); }, 0) : st === 'tank' ? level : o.min + level * o.step; };
@@ -228,7 +240,7 @@
           }
 
           var mark = function (good) {
-            if (tally[index] === undefined) tally[index] = good;
+            if (demo) return; if (tally[index] === undefined) tally[index] = good;
             var s = stage.get('star' + index); if (s) s.set({ emoji: tally[index] ? '⭐' : '💧' }).pop();
           };
           // in a guided round, a spray that misses shows where it needed to be, on the child's own work
@@ -297,7 +309,13 @@
       if (solo && Array.isArray(o.alt)) o.alt.forEach(function (v, k) { shape(v, 'the last round, variant ' + (k + 1), true); });
       return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
     });
-    return { title: spec.title, emoji: spec.emoji || '🚒', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🏆', rounds: made };
+    // a sister round for the lesson: the same kind of question, or else the round itself
+    var sister = function (i, easy) {
+      var mine = used[i], pool = rounds.slice(0, i).reverse().concat((rounds[last].alt || []).filter(function (o) { return used.indexOf(o) < 0; }), rounds.slice(i + 1, last)); if (easy) pool = rounds.slice(i + 1, last).concat(pool);
+      var by = function (f) { return pool.filter(function (o) { return f(o) === f(mine); })[0]; };
+      var o = by(function (o) { return o.station; }) || mine, D = build(Object.assign({}, o, { teach: 2 }), Math.min(i, last - 1), false, 'a lesson', true); D.same = o === mine; return D;
+    };
+    return { demo: sister, title: spec.title, emoji: spec.emoji || '🚒', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🏆', rounds: made };
   }
 
   S.shell.add('rescue', rescue);

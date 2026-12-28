@@ -29,11 +29,25 @@
         var int = function (v) { return typeof v === 'number' && v % 1 === 0; }, from = o.from == null ? 0 : o.from, to = o.to != null ? o.to : from + o.add;
         if (!int(from) || !int(to) || from < 0 || from > 99 || to < 0 || to > 99 || to === from) fail('hotel', name + ' needs `to`, or `from` and `add`, with rooms from 0 to 99');
         if (!int(o.trap) || o.trap < 0 || o.trap > 99 || o.trap === to || o.trap === (o.lobby && o.to == null ? 0 : from)) fail('hotel', name + ' needs a `trap`: a room that is not the answer or the start');
-        return { from: from, to: to, add: o.to != null ? null : o.add, trap: o.trap, start: o.lobby && o.to == null ? 0 : from };
+        return { kind: o.to != null ? 'find' : o.add > 0 ? 'more' : 'less', from: from, to: to, add: o.to != null ? null : o.add, trap: o.trap, start: o.lobby && o.to == null ? 0 : from };
       },
       data: function (G) { return { at: G.r.start }; },
       say: function (G) { return G.r.add == null ? 'Swipe up or down to ride. Swipe sideways to walk. Stop at the right room.' : 'Up one floor is 10 more. One door along is 1 more. Swipe to the answer room.'; },
-      ask: function (G) { var r = G.r; return r.add == null ? 'Take the snack to room ' + r.to + '!' : r.add === 10 ? '10 more than ' + r.from + '!' : r.add === -10 ? '10 less than ' + r.from + '!' : r.from + (r.add > 0 ? ' + ' + r.add : ' − ' + (-r.add)) + '!'; }, action: 'Knock!',
+      ask: function (G) { var r = G.r; return r.add == null ? 'Take the snack to room ' + r.to + '!' : 'The hungry guest is at ' + (r.add === 10 ? '10 more than ' + r.from : r.add === -10 ? '10 less than ' + r.from : r.from + (r.add > 0 ? ' + ' + r.add : ' − ' + (-r.add))) + '!'; }, action: 'Knock!',
+      // the example that opens the game: what to do, and what the parts are
+      how: function (G) {
+        var r = G.r, t = Math.floor(r.to / 10), z = r.to % 10, up = Math.abs(t - Math.floor(r.start / 10));
+        if (r.add == null || r.start !== r.from) return ['Each floor has ten rooms. The ▲ key rides up one floor.', { at: up, say: z ? 'Now walk along the hall to door ' + z + '.' : 'Door 0 is right here. Knock!' }];
+        return ['We are at room ' + r.from + '. One floor ' + (r.add > 0 ? 'up is 10 more.' : 'down is 10 less.'), { at: up, say: 'New floor, same door. Knock!' }];
+      },
+      // what a tutor would say while the hand plays the same kind of round
+      lesson: function (G) {
+        var r = G.r, t = Math.floor(r.to / 10), z = r.to % 10, t0 = Math.floor(r.from / 10), n = Math.abs(r.add || 0) / 10, up = r.add > 0, fl = function (k) { return k + (k === 1 ? ' floor' : ' floors'); }, tens = function (k) { return k + (k === 1 ? ' ten' : ' tens'); }, i, list = [];
+        if (r.add == null) return ['A floor is ten rooms. ' + r.to + ' has ' + tens(t) + ': ride up ' + t + '.', z ? { at: t, say: 'That is ' + t * 10 + '. Now the ones: walk ' + z + (z === 1 ? ' door.' : ' doors.') } : { at: t, say: 'That is ' + r.to + '. No ones, so no walking!' }].concat(z ? [{ at: t + z, say: t * 10 + ' and ' + z + ' make ' + r.to + '.' }] : []);
+        if (r.start !== r.from) return ['Tens first: ' + tens(t0) + (up ? ' and ' + n + ' more is ' : ', take ' + n + ' away, is ') + tens(t) + '.', { at: t, say: z ? 'The ones stay the same. Walk ' + z + (z === 1 ? ' door.' : ' doors.') : 'No ones, so no walking!' }];
+        for (i = 1; i <= n; i++) list.push(r.from + (up ? 10 : -10) * i);
+        return [n * 10 + ' is ' + tens(n) + ', and a floor is one ten. ' + (up ? 'Up ' : 'Down ') + fl(n) + '!'].concat(n > 1 ? [{ at: 1, say: 'Count the floors: ' + list.join(', ') + '.' }] : [], [{ at: n, say: 'The tens changed. The ones stayed ' + z + '.' }]);
+      },
       win: function (G) { var r = G.r; return r.add == null ? 'Yes! Room ' + r.to + ': floor ' + Math.floor(r.to / 10) * 10 + ', door ' + r.to % 10 + '.' : 'Yes! ' + r.from + (r.add > 0 ? ' + ' + r.add : ' − ' + (-r.add)) + ' = ' + r.to + '.'; },
       why: function (G) { return G.r.add == null ? 'The first digit is the floor (tens). The last digit is the door (ones).' : 'Tens change the floor. Ones change the door. Which do you need here?'; },
       steps: function (G, slip) {

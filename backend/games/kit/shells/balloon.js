@@ -48,7 +48,7 @@
           if ((key === 'heatOut' && o.heat < o.n) || (key === 'bagOut' && o.bags < -o.n)) fail('balloon', name + ': there is not enough in the basket to take ' + Math.abs(o.n) + ' out');
         }
         if (!int(ans, -10, 10) || !int(o.trap, -10, 10) || o.trap === ans || o.trap === from) fail('balloon', name + ' needs an answer from −10 to 10 and a `trap` that is neither the answer nor the start');
-        return { heat: o.heat, bags: o.bags, from: from, zero: !!o.zero, gust: gust, sum: sum, op: o.op, n: o.n || 0, ans: ans, trap: o.trap, key: key, times: Math.abs(ans - from) };
+        return { kind: gust ? 'gust' + gust.length : o.zero ? 'zero' : key, heat: o.heat, bags: o.bags, from: from, zero: !!o.zero, gust: gust, sum: sum, op: o.op, n: o.n || 0, ans: ans, trap: o.trap, key: key, times: Math.abs(ans - from) };
       },
       data: function (G) { return { h: G.r.from }; },
       say: function (G) { return G.r.gust ? 'A gust is coming! Load the basket. The balloon must stay right where it is.' : G.r.zero ? 'Get the balloon back to 0, the cliff top. You can only put things IN.' : 'A puff of heat goes up 1. A sandbag goes down 1. Load what the sum says.'; },
@@ -57,8 +57,30 @@
         var push = function (v) { return (v > 0 ? 'up ' : 'down ') + Math.abs(v); };
         if (r.gust) return (r.gust.length > 1 ? 'Two gusts: ' + push(r.gust[0]) + ', then ' + push(r.gust[1]) + '.' : 'A gust will push us ' + push(r.sum) + '.') + (G.teach >= 2 ? ' What undoes ' + (r.sum > 0 ? '+' : '−') + Math.abs(r.sum) + '?' : ' Make us stay put!');
         if (r.zero) return 'We are at ' + neg(r.from) + '. What do we put in to get to 0?';
-        return neg(r.from) + ' ' + r.op + ' ' + sgn(r.n) + (G.teach >= 2 ? '. ' + how + '!' : ' = ?');
+        return neg(r.from) + ' ' + r.op + ' ' + sgn(r.n) + '. ' + (G.teach >= 2 ? how + '!' : 'Where do we land?');
       }, action: function (G) { return G.r.gust ? 'Let go!' : 'Land!'; },
+      // the example that opens the game: what to do, and what the parts are
+      how: function (G) {
+        var r = G.r, what = r.times + (/heat/.test(r.key) ? (r.times === 1 ? ' puff' : ' puffs') : (r.times === 1 ? ' sandbag' : ' sandbags'));
+        if (r.gust) return ['The wind is coming. Heat lifts us 1, a sandbag sinks us 1.', { at: 1, say: 'The pink line shows where the wind will leave us.' }, { at: r.times, say: 'It sits on the green line. Let go!' }];
+        if (r.zero) return ['Heat is +1: we go up. A sandbag is −1: we go down.', { at: 1, say: 'Keep going until we float at 0, the cliff top.' }];
+        return ['Heat is +1: we go up. A sandbag is −1: we go down.', { at: 1, say: r.op === '+' ? 'Plus means put IN. So ' + what + ' go' + (r.times === 1 ? 'es' : '') + ' in.' : 'Minus means take OUT. So ' + what + ' go' + (r.times === 1 ? 'es' : '') + ' out.' }];
+      },
+      // what a tutor would say while the hand plays the same kind of round
+      lesson: function (G) {
+        var r = G.r, n = r.times, up = r.ans > r.from, bags = n + (n === 1 ? ' sandbag' : ' sandbags'), puffs = n + (n === 1 ? ' puff' : ' puffs') + ' of heat', end = { at: n, say: (up ? 'Up ' : 'Down ') + n + ' from ' + neg(r.from) + ' is ' + neg(r.ans) + '.' };
+        if (r.gust) {
+          var way = r.sum > 0 ? 'up' : 'down', back = r.sum > 0 ? 'down' : 'up', push = function (v) { return (v > 0 ? 'up ' : 'down ') + Math.abs(v); }, first = push(r.gust[0]), l = [];
+          l.push(r.gust.length > 1 ? first.charAt(0).toUpperCase() + first.slice(1) + ', then ' + push(r.gust[1]) + '. Together: ' + way + ' ' + n + '.' : 'The wind goes ' + way + ' ' + n + '. We need ' + back + ' ' + n + ' to undo it.');
+          l.push({ at: 1, say: r.gust.length > 1 ? 'To undo it we need ' + back + ' ' + n + (r.sum > 0 ? ': sandbags.' : ': heat.') : (r.sum > 0 ? 'Each sandbag is 1 down.' : 'Each puff of heat is 1 up.') });
+          l.push({ at: n, say: (r.sum > 0 ? n + ' up and ' + n + ' down' : n + ' down and ' + n + ' up') + ' make 0. We stay put!' }); return l;
+        }
+        if (r.zero) return ['We are ' + n + (up ? ' under' : ' over') + ' the cliff top. We need ' + (up ? puffs : bags) + '.', { at: n, say: neg(r.from) + ' and ' + (up ? n : '−' + n) + ' are opposites. They make 0.' }];
+        if (r.key === 'bagIn') return ['Plus means put in. ' + sgn(r.n) + ' is ' + bags + '.', { at: 1, say: 'Sandbags are heavy. Each one sinks us 1.' }, end];
+        if (r.key === 'heatIn') return ['Plus means put in. ' + r.n + ' is ' + puffs + '.', { at: 1, say: 'Hot air rises. Each puff lifts us 1.' }, end];
+        if (r.key === 'bagOut') return ['Minus means take out. ' + sgn(r.n) + ' is ' + bags + '.', { at: 1, say: 'Lighter! Each bag we lose lifts us 1.' }, end];
+        return ['Minus means take out. ' + r.n + ' is ' + puffs + '.', { at: 1, say: 'Colder! Each puff we lose sinks us 1.' }, end];
+      },
       win: function (G) { var r = G.r; if (r.gust) return 'Yes! ' + (r.gust.length > 1 ? r.gust.map(sgn).join(' + ') + ' = ' + neg(r.sum) + ', and ' : '') + sgn(r.sum) + ' + ' + sgn(-r.sum) + ' = 0. We did not move.'; return r.zero ? 'Yes! ' + neg(r.from) + ' + ' + sgn(-r.from) + ' = 0.' : 'Yes! ' + neg(r.from) + ' ' + r.op + ' ' + sgn(r.n) + ' = ' + neg(r.ans) + '.'; },
       why: function (G) { var r = G.r; return r.gust ? (r.gust.length > 1 ? 'Put the two pushes together first. Then add the opposite: same size, other way.' : 'To undo a push, add its opposite: the same size, the other way.') : r.zero ? 'A number and its opposite make 0.' : r.key === 'bagOut' ? 'Taking away a negative is like adding. Throw out sandbags and you go UP.' : r.key === 'bagIn' ? 'Adding a negative takes you DOWN. Sandbags are heavy.' : r.key === 'heatOut' ? 'Taking away heat takes you DOWN.' : 'Adding heat takes you UP.'; },
       steps: function (G, slip) { var r = G.r, v = slip ? r.trap : r.ans, diff = v - r.from; if (!slip) return [{ tap: r.key, times: r.times }]; return [{ tap: diff > 0 ? 'heatIn' : 'bagIn', times: Math.abs(diff) }]; },

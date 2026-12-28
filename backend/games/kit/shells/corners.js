@@ -43,6 +43,16 @@
       data: function () { return { n: 0 }; },
       say: function () { return 'Three corners make a straight line: 180. Find the missing corner.'; },
       ask: function (G) { var r = G.r; return G.teach >= 2 ? 'Tear off the corners you know. What is left?' : r.kind === 'two' ? 'Corners of ' + r.L + '° and ' + r.R + '°. How big is the third?' : r.kind === 'right' ? 'A square corner and ' + r.R + '°. How big is the third?' : 'The top is ' + r.T + '°. The two others match. How big is each?'; }, action: 'Check it!',
+      // the example that opens the game: what to do, and what the parts are
+      how: function (G) {
+        var r = G.r, n = r.kind === 'iso' ? 1 : 2; return ['Tap tear. A corner you know jumps to the straight line.', { at: n, say: 'The empty part is ' + (n === 1 ? 'for two matching corners. Dial one.' : 'the missing corner. Dial its size.') }];
+      },
+      // what a tutor would say while the hand plays the same kind of round
+      lesson: function (G) {
+        var r = G.r, used = r.kind === 'iso' ? r.T : r.L + r.R, left = 180 - used;
+        if (r.kind === 'iso') return ['All 3 corners make a straight line: 180. The top is ' + r.T + '.', { at: 1, say: '180 − ' + r.T + ' leaves ' + left + ' for the two matching corners.' }, { at: 2, say: 'Share it fairly. Half of ' + left + ' is ' + r.ans + ' each.' }];
+        return [r.kind === 'right' ? 'A triangle has 180 in all. The little square is 90.' : 'All 3 corners make a straight line. That is 180.', { at: 2, say: r.L + ' and ' + r.R + ' use up ' + used + ' of the 180.' }, { at: 3, say: '180 − ' + used + ' = ' + left + '. That fills the empty part.' }];
+      },
       win: function (G) { var r = G.r; return 'Yes! ' + r.L + ' + ' + r.T + ' + ' + r.R + ' = 180.'; },
       why: function (G) { var r = G.r; return r.kind === 'right' ? 'The square corner is 90 already. The other two share the other 90.' : r.kind === 'iso' ? 'Take the top away from 180. The two matching corners SHARE what is left.' : r.trap === r.L + r.R ? 'That is the two you know, added. The third is what is LEFT to 180.' : 'Big or small, the three corners always make 180.'; },
       steps: function (G, slip) { var r = G.r; return (!slip && G.teach >= 2 ? [{ tap: 'tear', times: r.kind === 'iso' ? 1 : 2 }] : []).concat(K.dialSteps(slip ? r.trap : r.ans, 10, 5)); },

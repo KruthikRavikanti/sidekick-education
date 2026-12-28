@@ -37,6 +37,16 @@
       data: function () { return { n: 0 }; },
       say: function (G) { return G.r.shrink ? 'Tap + to build the tiny copy. It must be ' + G.r.scale + ' times shorter.' : 'The real thing is ' + G.r.scale + ' times as long as the tiny one. How long is the real one?'; },
       ask: function (G) { var r = G.r, th = THINGS[(G.index * 2 + r.scale) % THINGS.length][1]; return r.shrink ? 'The big ' + th + ' is ' + r.real + ' long. Make mine ' + r.scale + ' times smaller!' : 'My ' + th + ' is ' + r.tiny + ' long. The real one is ' + r.scale + ' times as long!'; }, action: 'Move in!',
+      // the example that opens the game: what to do, and what the parts are
+      how: function (G) {
+        var r = G.r, th = THINGS[(G.index * 2 + r.scale) % THINGS.length][1];
+        return r.shrink ? ['The big ' + th + ' has ' + r.scale + ' equal parts. See the dotted lines?', { at: 1, say: 'Build a tiny one as long as 1 part.' }] : ['The blue blocks are the tiny ' + th + '. Count ' + r.tiny + '.', { at: 1, say: 'Each block down here is ' + r.scale + ' up in the big house.' }];
+      },
+      // what a tutor would say while the hand plays the same kind of round
+      lesson: function (G) {
+        var r = G.r; return r.shrink ? [r.scale + ' times as long means ' + r.scale + ' tiny ones fit along it.', { at: 1, say: 'So share ' + r.real + ' into ' + r.scale + ' equal parts. Each is ' + r.ans + '.' }, { at: r.ans, say: 'Check: ' + r.scale + ' × ' + r.ans + ' = ' + r.real + '. A perfect fit!' }]
+          : ['Every 1 on the tiny one is really ' + r.scale + '.', { at: 1, say: 'There are ' + r.tiny + ' of them. That is ' + r.tiny + ' × ' + r.scale + '.' }, { at: 99, say: r.tiny + ' × ' + r.scale + ' = ' + r.ans + '. Going up to real size, we multiply.' }];
+      },
       win: function (G) { var r = G.r; return r.shrink ? 'Yes! ' + r.real + ' is ' + r.scale + ' times as long as ' + r.ans + '.' : 'Yes! ' + r.scale + ' × ' + r.tiny + ' = ' + r.ans + '.'; },
       why: function (G) { return G.r.shrink ? '"' + G.r.scale + ' times as long" means ' + G.r.scale + ' copies of the tiny one fit along the big one. It is not ' + G.r.scale + ' less.' : 'Every 1 on the tiny drawing is ' + G.r.scale + ' on the real thing. Multiply.'; },
       steps: function (G, slip) { var v = slip ? G.r.trap : G.r.ans, out = []; if (G.r.shrink) return [{ tap: 'more', times: v }]; if (v >= 10) out.push({ tap: 'ten', times: Math.floor(v / 10) }); if (v % 10) out.push({ tap: 'one', times: v % 10 }); return out; },

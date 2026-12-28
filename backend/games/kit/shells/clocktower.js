@@ -26,7 +26,7 @@
   function clocktower(spec) {
     var rounds = Array.isArray(spec.rounds) ? spec.rounds : [];
     if (rounds.length < 3 || rounds.length > 6) fail('clocktower', 'needs 3 to 6 rounds, got ' + rounds.length);
-    var total = rounds.length, tally = [], RIMS = ['#054a29', '#aa6da3', '#3f93d2', '#f79256'], rim = 0;
+    var total = rounds.length, tally = [], used = [], RIMS = ['#054a29', '#aa6da3', '#3f93d2', '#f79256'], rim = 0;
     var folk = ['🧑‍🍳', '🧑‍🌾', '🧑‍🎨', '🧑‍🔧', '🧑‍🏫', '🧑‍🚀'], shops = ['🥐', '🌻', '🎨', '🔧', '📚', '🍦'];
 
     function shape(o, name) {
@@ -35,7 +35,9 @@
       if (t == null || tr == null || st == null || t === tr || t === st || tr === st) fail('clocktower', name + ' needs `time`, `trap` and `start` as three different times like "3:10"');
       if (!o.fine && (t % 5 || (!o.read && tr % 5))) fail('clocktower', name + ' has a time that is not on a five: add `fine: true`');
     }
-    function build(o, index, solo, name) {
+    // demo: the same kind of round for the example that opens the game and for "Let's do one together". Nothing in it is counted
+    function build(o, index, solo, name, demo) {
+      if (!demo) used[index] = o;
       shape(o, name);
       var read = !!o.read, teach = !solo && (o.teach == null ? index < 2 : !!o.teach);
       if (read && solo) fail('clocktower', 'the last round cannot be a `read` round');
@@ -45,15 +47,18 @@
       var onLong = function (m) { return m < 5 ? 'The long hand on the 12 means 0 minutes.' : 'Count by fives: ' + fives(m - m % 5) + '. The long hand shows ' + (m - m % 5) + ' minutes.'; };
       var hints = solo ? [] : (Array.isArray(o.hints) ? o.hints : o.hint ? [o.hint] : Array.isArray(spec.hints) ? spec.hints : spec.hint ? [spec.hint] : []);
       if (!solo && !hints.length) fail('clocktower', name + ' is a guided round with no hint');
-      var tag = str(o.tag || spec.tag || 'known_slip'), onRing = null, onMissed = null;
+      var tag = str(o.tag || spec.tag || 'known_slip'), onRing = null, onMissed = null, again = false, hr = Math.floor(ans / 60) || 12, mn = ans % 60, on = Math.floor(mn / 5) || 12;
       var made = function (stage) { var c = stage.get('face'); return c ? (read ? c.data.pick : c.data.mins) : null; };
       var path = function (t) {
-        if (read) return [{ tap: 'opt' + opts.indexOf(hm(t)) }];
+        if (read) return (demo ? [{ wait: 200, say: 'The short hand is the hour. It is just past ' + hr + '.' }, { wait: 200, say: 'The long hand is on the ' + on + '. By fives: ' + fives(mn) + '.' }] : []).concat([Object.assign({ tap: 'opt' + opts.indexOf(hm(t)) }, demo ? { say: 'So it is ' + o.time + '.' } : {})]);
         var h = Math.floor(t / 60) || 12, m = t % 60, steps = [{ tap: 'short' }, { tap: 'n' + h }, { tap: 'long' }, { tap: 'n' + (Math.floor(m / 5) || 12) }];
         if (m % 5) steps.push({ tap: 'plus', times: m % 5 });
         return steps;
       };
       return {
+        askNow: function () { return askText; }, comeBack: function () { again = true; this.back = true; },
+        how: ['Red key: the short hand. Blue key: the long hand.', { at: 1, say: 'Tap the number where the hand should point.' }],
+        lines: ['The short hand is the hour. It goes to the ' + hr + '.', { at: 2, say: mn < 5 ? 'The long hand is the minutes. 0 is at the top.' : 'The long hand is the minutes. Each number is 5.' }, { at: 3, say: mn < 5 ? 'So it points at the 12.' : mn < 10 ? 'One step is 5 minutes. That is the 1.' : 'Count: ' + fives(mn - mn % 5) + '. That is the ' + on + '.' }].concat(mn >= 30 ? [{ at: 99, say: 'See? The short hand is on its way to the ' + (hr % 12 + 1) + '.' }] : []),
         id: 'time' + (index + 1), phase: solo ? 'solo' : 'guided', action: 'Ring the bell!', scene: 'paper', height: 124,
         say: o.say || (solo ? 'Last one, all by yourself. Set the clock, then ring the bell.'
           : read ? 'Look at the clock. The short hand shows the hour. The long hand shows the minutes. Tap the time it says, then ring the bell.'
@@ -82,7 +87,7 @@
           // the teaching ring: what each number means for the long hand. Shown in teaching rounds and after a guided miss.
           var ringSvg = '', q; for (q = 1; q <= 11; q++) ringSvg += '<text x="' + (Math.sin(q * Math.PI / 6) * 30).toFixed(2) + '" y="' + (-Math.cos(q * Math.PI / 6) * 30 + 1.4).toFixed(2) + '" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="600" font-size="3.7" fill="#3f93d2">' + (q * 5) + '</text>';
           var ring = stage.sprite({ html: '<svg viewBox="-34 -34 68 68">' + ringSvg + '</svg>', w: 68, h: 68, x: CX, y: CY, z: 4, label: 'Minutes for the long hand' });
-          ring.el.style.pointerEvents = 'none'; if (!teach) ring.hide();
+          ring.el.style.pointerEvents = 'none'; if (!teach && !(again && !solo)) ring.hide();
           var draw = function () { face.set({ html: clock(mins(), R, RIMS[rim]), w: 2 * R + 2, h: 2 * R + 2 }); };
           var set = function () { face.data.mins = mins(); face.data.moved = true; draw(); face.pop(); wave += 1; feel('👀'); sound('tick'); ask.set(!teach ? askText : hand === 'short' ? 'The short hand shows the hour: ' + (hour || 12) + '.' : onLong(minute)); if (teach) sk.after(2600, (function (mine) { return function () { if (mine === wave && !won) ask.set(askText); }; })(wave)); };
           // twelve spots to tap, one over each number on the face
@@ -105,7 +110,7 @@
             stage.sprite({ id: b[0], html: tile(b[1], false, 3.6), w: 10.4, h: 10.6, x: b[3], y: 115.8, z: 9, label: 'Long hand ' + b[1] + ' minute', tap: function () { if (won) return; var t = (mins() + b[2] + 720) % 720; hour = Math.floor(t / 60); minute = t % 60; set(); } });
           });
           for (k = 0; k < total; k++) stage.sprite({ id: 'star' + k, emoji: tally[k] === true ? '⭐' : tally[k] === false ? '⏰' : '⚪', size: 3.8, x: 96.6 - (total - 1 - k) * 5, y: 4.4, z: 6, label: 'Shop ' + (k + 1) });
-          var mark = function (good) { if (tally[index] === undefined) tally[index] = good; var s = stage.get('star' + index); if (s) s.set({ emoji: tally[index] ? '⭐' : '⏰' }).pop(); };
+          var mark = function (good) { if (demo) return; if (tally[index] === undefined) tally[index] = good; var s = stage.get('star' + index); if (s) s.set({ emoji: tally[index] ? '⭐' : '⏰' }).pop(); };
           onMissed = function () {
             if (won) return;
             var mine = (wave += 1);
@@ -143,7 +148,18 @@
       if (solo && Array.isArray(o.alt)) o.alt.forEach(function (v, k) { shape(v, 'the last round, variant ' + (k + 1)); });
       return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
     });
-    return { title: spec.title, emoji: spec.emoji || '🕰️', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🏆', rounds: made };
+    // reading the clock again, at a time from another round
+    var other = function (mine, pool) {
+      var o = pool.filter(function (q) { var m = toMin(q.time) % 60; return !q.read && !q.fine && m >= 10 && m <= 30 && q.time.split(':')[0] * 5 !== m; })[0]; if (!o) return null;
+      var h = o.time.split(':')[0], m = toMin(o.time) % 60, t1 = h + ':0' + m / 5, t2 = hm((m / 5) % 12 * 60 + h * 5 % 60); return { read: true, time: o.time, trap: t1, options: [o.time, t1, t2], win: 'Short hand past the ' + h + ', long hand on the ' + m / 5 + '. It is ' + o.time + '!' };
+    };
+    // a sister round for the lesson: the same kind of question, or else the round itself
+    var sister = function (i, easy) {
+      var mine = used[i], pool = rounds.slice(0, i).reverse().concat((rounds[last].alt || []).filter(function (o) { return used.indexOf(o) < 0; }), rounds.slice(i + 1, last)); if (easy) pool = rounds.slice(i + 1, last).concat(pool);
+      var by = function (f) { return pool.filter(function (o) { return f(o) === f(mine); })[0]; };
+      var o = (mine.read ? other(mine, pool) : by(function (o) { return !!o.read; })) || mine, D = build(Object.assign({}, o, { teach: 2 }), Math.min(i, last - 1), false, 'a lesson', true); D.same = o === mine; return D;
+    };
+    return { demo: sister, title: spec.title, emoji: spec.emoji || '🕰️', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🏆', rounds: made };
   }
   S.shell.add('clocktower', clocktower);
 })();

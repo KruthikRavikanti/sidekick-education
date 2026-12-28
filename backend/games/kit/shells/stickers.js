@@ -32,7 +32,7 @@
   function stickers(spec) {
     var rounds = Array.isArray(spec.rounds) ? spec.rounds : [];
     if (rounds.length < 3 || rounds.length > 6) fail('stickers', 'needs 3 to 6 rounds, got ' + rounds.length);
-    var total = rounds.length, tally = [], kind = 0, PICKS = K.themed(spec.stickers, ['⭐', '🌈', '🚀', '🐱', '🦋', '💎']);
+    var total = rounds.length, tally = [], used = [], kind = 0, PICKS = K.themed(spec.stickers, ['⭐', '🌈', '🚀', '🐱', '🦋', '💎']);
     var whole = function (v) { return typeof v === 'number' && v % 1 === 0; };
     var taps = function (id, n) { return n > 0 ? [{ tap: id, times: n }] : []; };
 
@@ -44,27 +44,40 @@
       if (o.parts && (n * T > 20 || n * O > 20 || n * H > 20 || (!H && o.trap > 209))) fail('stickers', name + ' has a pile that needs more than 20 taps with `parts`');
       return { n: n, m: m, H: H, T: T, O: O, ans: ans, trap: o.trap, parts: !!o.parts };
     }
-    function build(o, index, solo, name) {
-      var r = read(o, name), onDone = null, onMissed = null;
+    // what a tutor would say while the hand plays the same kind of round
+    function tell(r) {
+      var a = r.n * r.H * 100, b = r.n * r.T * 10, c = r.n * r.O, s = function (v, w) { return v + ' ' + w + (v === 1 ? '' : 's'); }, n1 = r.n * r.H, n2 = n1 + r.n * r.T, l = [];
+      if (r.H) l.push(s(r.n, 'sheet') + ' with ' + s(r.H, 'hundred') + ' each. That is ' + a + '.');
+      if (r.T) l.push({ at: n1, say: (r.H ? 'Then the strips' : s(r.n, 'sheet') + ' with ' + s(r.T, 'strip') + ' each') + ': ' + r.n + ' × ' + r.T + ' is ' + s(r.n * r.T, 'strip') + '.' });
+      l.push({ at: n2, say: r.parts || c < 10 ? 'Now the singles: ' + r.n + ' × ' + r.O + ' is ' + c + '.' : 'Singles: ' + r.n + ' × ' + r.O + ' is ' + c + '. Ten of them make a strip!' });
+      return l.concat([{ at: 99, say: [a, b, c].filter(Boolean).join(' + ') + ' = ' + r.ans + '.' }]);
+    }
+    // demo: the same kind of round for the example that opens the game and for "Let's do one together". Nothing in it is counted
+    function build(o, index, solo, name, demo) {
+      var r = read(o, name), onDone = null, onMissed = null, again = false, me = null; if (!demo) used[index] = o;
       var teach = solo ? 0 : (o.teach == null ? (index === 0 ? 2 : index === 1 ? 1 : 0) : +o.teach);
-      var gate = index === 0 && !solo && spec.play !== false;
+      var gate0 = !demo && index === 0 && !solo && spec.play !== false;
       var hints = solo ? [] : (Array.isArray(o.hints) ? o.hints : o.hint ? [o.hint] : Array.isArray(spec.hints) ? spec.hints : spec.hint ? [spec.hint] : []);
       if (!solo && !hints.length) fail('stickers', name + ' is a guided round with no hint');
       var tag = str(o.tag || spec.tag || 'known_slip'), big = r.ans >= 100 || r.trap >= 100;
       var askFor = function () { return str(o.ask || (r.n + ' sheets of ' + r.m + '. Pack the box!')); };
       var digits = function (v) { return taps('hund', Math.floor(v / 100)).concat(taps('ten', Math.floor(v / 10) % 10), taps('one', v % 10)); };
       var steps = function (slip) {
-        var out = gate ? [{ tap: 'pick1' }, { tap: 'peel', times: 3 }] : [];
+        var out = gate0 && !again ? [{ tap: 'pick1' }, { tap: 'peel', times: 3 }] : [];
         if (slip) return out.concat(r.parts && !r.H ? taps('ten', Math.floor(r.trap / 10)).concat(taps('one', r.trap % 10)) : digits(r.trap));
-        return out.concat(r.parts ? taps('hund', r.n * r.H).concat(taps('ten', r.n * r.T), taps('one', r.n * r.O)) : digits(r.ans));
+        return out.concat(r.parts ? taps('hund', r.n * r.H).concat(taps('ten', r.n * r.T), taps('one', r.n * r.O))
+          : demo ? taps('hund', r.n * r.H).concat(taps('ten', r.n * r.T), taps('ten', Math.floor(r.n * r.O / 10)), taps('one', r.n * r.O % 10))   // sheet by sheet, the way a person would explain it
+          : digits(r.ans));
       };
-      return {
+      me = {
+        gated: gate0, askNow: askFor, comeBack: function () { again = true; this.back = true; }, lines: tell(r),
+        how: ['A strip is 10 stickers. A small square is 1.', { at: 1, say: r.parts ? 'Strips for all ' + r.n + ' sheets first. Then the singles.' : 'Pack enough for all ' + r.n + ' sheets.' }],
         id: 'stickers' + (index + 1), phase: solo ? 'solo' : 'guided', action: 'Share them!', scene: 'paper', height: 124,
-        say: o.say || (solo ? 'Last box. You can do it!' : (gate ? 'Pick a sticker. Peel 3! Then pack' : 'Pack') + (r.parts ? ' the strips for every sheet. Then the singles.' : ' enough stickers for every sheet.')),
+        say: o.say || (solo ? 'Last box. You can do it!' : (gate0 ? 'Pick a sticker. Peel 3! Then pack' : 'Pack') + (r.parts ? ' the strips for every sheet. Then the singles.' : ' enough stickers for every sheet.')),
         hints: hints.slice(0, 3),
         win: solo ? '' : str(o.win || 'Yes! ' + r.n + ' × ' + r.m + ' = ' + r.ans + '.'),
         setup: function (stage, sk) {
-          var step = gate ? 0 : 2, peeled = 0, h = 0, t = 0, o1 = 0, hist = [], moved = false, won = false, wave = 0, help = false, shared = false, joined = false, k;
+          var gate = gate0 && !again, step = gate ? 0 : 2, peeled = 0, h = 0, t = 0, o1 = 0, hist = [], moved = false, won = false, wave = 0, help = again, shared = false, joined = false, k;
           var started = function () { return step === 2; }, sum = function () { return h * 100 + t * 10 + o1; };
           stage.block({ x: 0, y: 0, w: 100, h: 124, color: 'linear-gradient(#fff1f7 0%, #ffe3ee 100%)', round: 0, z: 1 });
           stage.block({ x: 3, y: 8, w: 94, h: 15, color: 'rgba(255,255,255,.97)', border: 'border', round: 3.6, z: 4 });
@@ -76,7 +89,7 @@
           var view = stage.sprite({ html: '', w: 100, h: 70, x: 50, y: 60, z: 3, label: 'The sheets and the box' }); view.el.style.pointerEvents = 'none';
           var hand = stage.sprite({ emoji: '👆', size: 8, x: 50, y: 50, z: 25, float: true }); hand.el.style.pointerEvents = 'none'; hand.hide();
           for (k = 0; k < total; k++) stage.sprite({ id: 'star' + k, emoji: tally[k] === undefined ? '⚪' : PICKS[kind], size: 3.8, x: 96.6 - (total - 1 - k) * 5, y: 4.4, z: 6, label: 'Box ' + (k + 1) });
-          var mark = function (good) { if (tally[index] === undefined) tally[index] = good; };
+          var mark = function (good) { if (!demo && tally[index] === undefined) tally[index] = good; };
           // one drawing routine for a sheet and for the box: squares of a hundred, strips of ten, singles in columns
           var pile = function (hh, tt, oo, x, y, w, hgt, tint) {
             var cols = hh * 10.7 + tt * 1.55 + Math.ceil(oo / 10) * 1.55, c = Math.min(hgt / 10, cols ? w / cols : 9, 2.3), out = '', cx = x + (w - cols * c) / 2, i, j, st = 'stroke="' + K.LINE + '" stroke-width="' + Math.min(0.28, c * 0.2).toFixed(2) + '"';
@@ -106,7 +119,7 @@
           key('one', '▪ 1', both ? 85 : 81, both ? 20 : 26, true, 'One sticker', function () { add('o'); });
           var peel = stage.sprite({ id: 'peel', html: '', w: 44, h: 22, x: 50, y: 58, z: 9, hidden: true, label: 'A sheet of stickers to peel', tap: function (sp) {
             if (step !== 1) return; peeled += 1; sp.pop(); sound('pop'); stage.burst(30 + peeled * 10, 52, [PICKS[kind]]);
-            if (peeled >= 3) { step = 2; sp.hide(); sound('ding'); feel('😍'); keys.forEach(function (s) { s.show(); }); ask.set(askFor()); } draw();
+            if (peeled >= 3) { step = 2; sp.hide(); sound('ding'); feel('😍'); keys.forEach(function (s) { s.show(); }); ask.set(askFor()); if (me.started) me.started(); } draw();
           } });
           var dots = [];
           if (gate) PICKS.forEach(function (e, i) {
@@ -146,7 +159,7 @@
                 else if (r.parts ? o1 < need[2] : sum() < r.ans) at = [xs.one, 113];
               } else if (!moved) at = [xs.ten, 113];
             }
-            if (at) { hand.show(); hand.moveTo(at[0], at[1]); } else hand.hide();
+            if (at && !demo) { hand.show(); hand.moveTo(at[0], at[1]); } else hand.hide();
           };
           draw();
 
@@ -163,10 +176,10 @@
           };
           onDone = function () {
             won = true; wave += 1; help = true; shared = true; joined = true; mark(sk.round.attempts <= 1); feel('🎉'); sound('yes'); hand.hide();
-            var sticker = stage.get('star' + index); if (sticker) sticker.set({ emoji: PICKS[kind] }).pop();
+            var sticker = stage.get('star' + index); if (sticker && !demo) sticker.set({ emoji: PICKS[kind] }).pop();
             draw(); view.pop(); stage.burst(50, 40, [PICKS[kind], '✨', PICKS[kind]]);
             ask.set(r.n + ' × ' + r.m + ' = ' + r.ans + '! ' + PICKS[kind]);
-            K.cheer(stage, sk, K.streak(tally, index), 50, 30);
+            if (demo) return; K.cheer(stage, sk, K.streak(tally, index), 50, 30);
             if (index === total - 1) sk.after(1700, function () { var first = tally.filter(function (x) { return x === true; }).length; ask.set('Every box packed! ' + first + ' of ' + total + ' first try.'); stage.burst(72, 6, ['🎉', PICKS[kind], '⭐']); sk.confetti(); });
           };
         },
@@ -179,13 +192,20 @@
         onMiss: function () { if (onMissed) onMissed(); },
         ready: function (stage) { var d = stage.get('state'); return !!(d && d.data.started && d.data.moved); }
       };
+      return me;
     }
     var last = rounds.length - 1, made = rounds.map(function (o, i) {
       var solo = i === last, pick = solo && Array.isArray(o.alt) && o.alt.length ? S.pick(o.alt) : o;
       if (solo && Array.isArray(o.alt)) o.alt.forEach(function (x, j) { read(x, 'the last round, variant ' + (j + 1)); });
       return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
     });
-    return { title: spec.title, emoji: spec.emoji || '⭐', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '⭐', rounds: made };
+    // a sister round for the lesson: the same kind of question, or else the round itself
+    var sister = function (i, easy) {
+      var mine = used[i], pool = rounds.slice(0, i).reverse().concat((rounds[last].alt || []).filter(function (o) { return used.indexOf(o) < 0; }), rounds.slice(i + 1, last)); if (easy) pool = rounds.slice(i + 1, last).concat(pool);
+      var by = function (f) { return pool.filter(function (o) { return f(o) === f(mine); })[0]; };
+      var o = by(function (o) { return !!o.parts + '' + (o.sheets[1] > 99); }) || by(function (o) { return !!o.parts; }) || mine, D = build(Object.assign({}, o, { teach: 2 }), Math.min(i, last - 1), false, 'a lesson', true); D.same = o === mine; return D;
+    };
+    return { demo: sister, title: spec.title, emoji: spec.emoji || '⭐', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '⭐', rounds: made };
   }
   S.shell.add('stickers', stickers);
 })();

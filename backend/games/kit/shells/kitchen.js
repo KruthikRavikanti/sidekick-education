@@ -23,7 +23,7 @@
     var ALL = ['pizza', 'smoothie', 'cake'];
     var menu = ALL.filter(function (d) { return !Array.isArray(spec.dishes) || spec.dishes.indexOf(d) >= 0; });
     if (!menu.length) fail('kitchen', '`dishes` must name pizza, smoothie or cake');
-    var total = rounds.length, tally = [], dish = menu.length === 1 ? menu[0] : null;   // the dish stays picked from one order to the next
+    var total = rounds.length, tally = [], used = [], dish = menu.length === 1 ? menu[0] : null, held = null;   // the dish stays picked from one order to the next
     var guests = Array.isArray(spec.guests) && spec.guests.length ? spec.guests : ['🐰', '🐻', '🐸', '🦉', '🐷', '🐶'];
     var frac = function (a, b) { return '{' + a + '/' + b + '}'; };
     var DISH = {
@@ -111,7 +111,9 @@
       if (o.order != null && o.ask == null && o.order[0] * o.parts !== o.ans * o.order[1]) fail('kitchen', name + ': ' + o.order[0] + '/' + o.order[1] + ' of ' + o.parts + ' parts is not ' + o.ans + ' parts');
     }
 
-    function build(o, index, solo, name) {
+    // demo: the same kind of round for the example that opens the game and for "Let's do one together". Nothing in it is counted
+    function build(o, index, solo, name, demo) {
+      if (!demo) used[index] = o;
       shape(o, name, solo);
       var n = o.parts, ans = o.ans, trap = o.trap, order = o.order || null, F = order ? frac(order[0], order[1]) : 'the order';
       var hints = solo ? [] : (Array.isArray(o.hints) ? o.hints : o.hint ? [o.hint] : Array.isArray(spec.hints) ? spec.hints : spec.hint ? [spec.hint] : []);
@@ -120,14 +122,21 @@
       var made = function (stage) { var g = stage.get('guest'); return g ? g.data.made : 0; };
       // one way to make `count` parts. Each order is cooked as the next dish on the menu, so the robot cooks every dish.
       var path = function (count) {
-        var want = menu[index % menu.length], steps = [], k;
-        if (dish !== want) steps.push({ tap: 'tab-' + want });
+        var want = demo ? dish || menu[0] : menu[index % menu.length], steps = [], k;
+        if (!demo && dish !== want) steps.push({ tap: 'tab-' + want });
         if (want === 'smoothie') steps.push({ tap: 'pour', times: count });
         else for (k = 0; k < count; k++) steps.push({ tap: 'p' + k });
         return steps;
       };
 
+      // what a tutor would say: how many of the small parts fit in one big part, and then how many of those
+      var tell = function () {
+        var a = order[0], b = order[1], k = n / b, d = dish || menu[0], u = d === 'pizza' ? ' slice' : d === 'cake' ? ' piece' : ' pour', us = function (v) { return v + u + (v === 1 ? '' : 's'); };
+        return [F + ' means ' + b + ' equal parts. We want ' + a + ' of them.', { at: 1, say: us(n) + (d === 'smoothie' ? ' fill the jar' : ' in all') + ', so each part is ' + us(k) + '.' }, { at: 99, say: a === 1 ? us(ans) + '. The same amount, just smaller cuts!' : a + ' parts of ' + k + ' is ' + us(ans) + '. The same amount!' }];
+      };
       return {
+        askNow: function () { return o.ask == null ? DISH[dish || menu[0]].ask(F) : typeof o.ask === 'object' ? str(o.ask[dish || menu[0]]) : str(o.ask); }, comeBack: function () { this.back = true; },
+        how: ['The little picture is the order. That much, please!', { at: 1, say: 'Our food is cut smaller. Cover the same amount.' }], lines: order && n % order[1] === 0 ? tell() : null,
         id: 'order' + (index + 1), phase: solo ? 'solo' : 'guided', action: 'Serve!', scene: o.scene || spec.scene || 'kitchen', height: 112,
         say: o.say || (solo ? 'Last order, all by yourself. Make the amount, then press Serve.'
           : index === 0 ? (menu.length > 1 ? 'Pick what to cook. Then make the amount on the order and press Serve.' : 'Make the amount on the order, then press Serve.')
@@ -135,6 +144,8 @@
         hints: hints.slice(0, 3), win: solo ? '' : str(o.win || (order ? 'Just right! ' + F + ' is ' + frac(ans, n) + '.' : 'Just right!')),
 
         setup: function (stage, sk) {
+          // the example cooks the dish that is picked, or pizza, and then gives the choice back to the child
+          if (demo) { if (!held) held = { dish: dish }; if (!dish) dish = menu[0]; } else if (held) { dish = held.dish; held = null; }
           var on = [], things = [], opener = [], tabs = {}, won = false, wave = 0, seen = 0, guide = null, k;
           var count = function () { return on.filter(Boolean).length; };
           var drop = function (sp) { if (sp) sp.remove(); };
@@ -224,7 +235,7 @@
           }
 
           var mark = function (good) {
-            if (tally[index] === undefined) tally[index] = good;
+            if (demo) return; if (tally[index] === undefined) tally[index] = good;
             var s = stage.get('star' + index); if (s) s.set({ emoji: tally[index] ? '⭐' : '🍽️' }).pop();
           };
           // in a guided round, a serve that misses shows the amount that was ordered on top of the child's own dish
@@ -279,7 +290,13 @@
       if (solo && Array.isArray(o.alt)) o.alt.forEach(function (v, k) { shape(v, 'the last round, variant ' + (k + 1), true); });
       return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
     });
-    return { title: spec.title, emoji: spec.emoji || '🍽️', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🏆', rounds: made };
+    // a sister round for the lesson: the same kind of question, or else the round itself
+    var sister = function (i, easy) {
+      var mine = used[i], pool = rounds.slice(0, i).reverse().concat((rounds[last].alt || []).filter(function (o) { return used.indexOf(o) < 0; }), rounds.slice(i + 1, last)); if (easy) pool = rounds.slice(i + 1, last).concat(pool);
+      var by = function (f) { return pool.filter(function (o) { return f(o) === f(mine); })[0]; };
+      var o = by(function (o) { return o.order ? o.order[0] > 1 : ''; }) || by(function (o) { return !!o.order; }) || mine, D = build(Object.assign({}, o, { teach: 2 }), Math.min(i, last - 1), false, 'a lesson', true); D.same = o === mine; return D;
+    };
+    return { demo: sister, title: spec.title, emoji: spec.emoji || '🍽️', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🏆', rounds: made };
   }
 
   S.shell.add('kitchen', kitchen);

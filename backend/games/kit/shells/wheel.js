@@ -38,7 +38,7 @@
         if (o.stripe != null) { if (!int(o.stripe, 2, 60) || (o.find !== 'r' && o.find !== 'd') || o.stripe % (t * (o.find === 'r' ? 2 : 1))) fail('wheel', name + ' needs `stripe` with `find`: "r" or "d", and a whole-number answer'); D = o.stripe / t; ans = o.find === 'r' ? D / 2 : D; }
         else { if (!(o.d != null ? int(o.d, 1, 18) : int(o.r, 1, 9))) fail('wheel', name + ' needs `d`, `r`, or `stripe` with `find`'); D = o.d != null ? o.d : 2 * o.r; ans = D * t; }
         if (!int(o.trap, 1, 120) || o.trap === ans || ans > 99) fail('wheel', name + ' needs a `trap` that is not the answer');
-        return { D: D, turns: t, find: o.stripe != null ? o.find : '', by: o.d != null ? 'd' : 'r', stripe: D * t, ans: ans, trap: o.trap };
+        return { kind: o.stripe != null ? 'find ' + o.find : t > 1 ? 'turns' : 'one', D: D, turns: t, find: o.stripe != null ? o.find : '', by: o.d != null ? 'd' : 'r', stripe: D * t, ans: ans, trap: o.trap };
       },
       data: function () { return { n: 0 }; },
       say: function (G) { return G.r.find ? 'The stripe is painted. Work back to the size of the wheel.' : 'How long is the stripe? Fill in the number.'; },
@@ -47,6 +47,22 @@
         if (r.find) return tn + ' painted π × ' + r.stripe + '. What is the ' + (r.find === 'r' ? 'radius' : 'way across') + '?';
         if (G.teach >= 2) return 'Roll it one full turn. Stripe = π × how far across?'; var size = r.by === 'd' ? r.D + ' across' : 'Radius ' + r.D / 2; return r.turns === 1 && !G.solo ? size + '. One turn paints π × ACROSS. How far across?' : size + '. ' + tn + '. Stripe = π × ?';
       }, action: 'Paint it!',
+      // the example that opens the game: what to do, and what the parts are
+      how: function (G) {
+        var r = G.r, t = 4 * r.turns; if (r.find) return ['The stripe is there. Which wheel painted it?', { at: 1, say: 'Dial the ' + (r.find === 'r' ? 'radius: the middle to the rim.' : 'way across the wheel.') }];
+        return ['Tap roll. Watch the wet paint make a stripe.', { at: t, say: r.turns > 1 ? 'Now fill in the number: across, times the turns.' : 'Now fill in the number: how far across the wheel?' }];
+      },
+      // what a tutor would say while the hand plays the same kind of round
+      lesson: function (G) {
+        var r = G.r, half = r.D / 2, all = 99;
+        if (r.find) {
+          var one = r.turns > 1 ? r.turns + ' turns made π × ' + r.stripe + '. One turn makes π × ' + r.D + '.' : 'One turn paints π × across. So across is ' + r.D + '.';
+          return r.find === 'r' ? [one, { at: 1, say: 'The radius stops in the middle. It is half of ' + r.D + '.' }, { at: all, say: half + ' and ' + half + ' make ' + r.D + '. The radius is ' + half + '.' }] : [one, { at: all, say: 'One turn is π × the way across. So it is ' + r.D + ' across.' }];
+        }
+        var size = r.by === 'd' ? 'Across is ' + r.D + '.' : 'Radius ' + half + ' goes half way. Across is ' + half + ' + ' + half + ' = ' + r.D + '.';
+        return r.turns > 1 ? [size, { at: 4, say: 'One turn paints π × ' + r.D + '. Keep rolling!' }, { at: 4 * r.turns, say: r.turns + ' turns: ' + r.turns + ' × ' + r.D + ' = ' + r.stripe + '. So π × ' + r.stripe + '.' }]
+          : ['Once round is as long as 3 wheels and a bit. That is π.', { at: 4, say: size }, { at: all, say: 'So one turn paints π × ' + r.D + '.' }];
+      },
       win: function (G) { var r = G.r; return r.find ? 'Yes! π × ' + r.stripe + (r.turns > 1 ? ' ÷ ' + r.turns + ' turns' : '') + ' means ' + r.D + ' across' + (r.find === 'r' ? ', so the radius is ' + r.D / 2 + '.' : '.') : 'Yes! ' + (r.turns > 1 ? r.turns + ' × ' : '') + 'π × ' + r.D + ' = π × ' + r.stripe + ', about ' + Math.round(3.14 * r.stripe) + ' long.'; },
       why: function (G) { var r = G.r; return r.find === 'r' ? 'Stripe ÷ π is the way ACROSS. The radius is half of that.' : r.find ? 'One turn paints π × the way across. Share the stripe by the turns.' : r.turns > 1 && r.trap === r.D ? 'Every turn paints π × d again. Count the turns.' : r.by === 'r' ? 'The stripe is π × the way ACROSS. Across is 2 × r.' : 'One turn paints π × d. Just once round.'; },
       steps: function (G, slip) { var r = G.r; return (!slip && G.teach >= 2 && !r.find ? [{ tap: 'roll', times: 4 * r.turns }] : []).concat(K.dialSteps(slip ? r.trap : r.ans)); },

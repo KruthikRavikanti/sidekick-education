@@ -35,6 +35,17 @@
       data: function () { return { n: 0, m: 1, b: 0 }; }, height: 128,
       say: function (G) { return G.r.rule ? 'Tap a number to feed the machine. Watch what comes out. Then build its rule.' : 'Tap a number to feed the machine. Watch what comes out. Then work out the new one.'; },
       ask: function (G) { return G.r.rule ? 'My rule: times what, then plus what?' : 'What comes out for ' + G.r.q + '?'; }, action: G_action,
+      // the example that opens the game: what to do, and what the parts are
+      how: function (G) { return ['Feed the machine a number. See what pops out.', { at: 2, say: G.r.rule ? 'Now turn the dials until the rule fits the table.' : 'Found the rule? Now use it on ' + G.r.q + '.' }]; },
+      // what a tutor would say while the hand plays the same kind of round
+      lesson: function (G) {
+        var r = G.r, a = r.feeds[0], y = r.m * a + r.b, all = 99;
+        if (r.m === 1) return ['Feed it ' + a + ', then ' + r.feeds[1] + '. How much bigger do they get?', { at: 2, say: a + ' makes ' + y + '. It just adds ' + r.b + ' every time.' }].concat(r.rule ? [{ at: all, say: 'So the rule is × 1 and + ' + r.b + '.' }] : [{ at: 3, say: 'So ' + r.q + ' makes ' + r.q + ' + ' + r.b + ' = ' + r.ans + '.' }]);
+        var l = ['Feed it ' + a + ', then ' + r.feeds[1] + '. Watch what comes out.', { at: 2, say: '1 more in, ' + r.m + ' more out. That is the × ' + r.m + '.' }], late = r.rule ? 1 + r.m : 3;
+        if (r.b) l.push({ at: late, say: 'But ' + a + ' makes ' + y + ', not ' + r.m * a + '. So + ' + r.b + ' too.' });
+        if (!r.rule) l.push({ at: all, say: r.q + ' × ' + r.m + (r.b ? ' + ' + r.b : '') + ' = ' + r.ans + '.' }); else if (!r.b) l.push({ at: all, say: a + ' × ' + r.m + ' is ' + y + '. It fits! Nothing to add.' });
+        return l;
+      },
       win: function (G) { var r = G.r; return 'Yes! The rule is × ' + r.m + (r.b ? ' + ' + r.b : '') + (r.rule ? '.' : ', so ' + r.q + ' gives ' + r.ans + '.'); },
       why: function () { return 'Feed it numbers that are next to each other, like 1, 2, 3. How much does the output grow each time?'; },
       steps: function (G, slip) {

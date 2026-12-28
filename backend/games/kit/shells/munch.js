@@ -51,10 +51,24 @@
     var rot = turn ? (kind === 'sq' ? 45 : kind === 'tri' ? 180 : kind === 'rect' ? 90 : 30) : 0;
     return '<svg viewBox="0 0 100 100" style="width:' + box + ';height:' + box + '"><g transform="translate(50 50) rotate(' + rot + ') scale(' + k + ') translate(-50 -50)">' + body + '</g></svg>';
   }
+  // the words of the lesson: what makes the shape, what may change about it, and why a look-alike stays on its plate
+  var IDEA = { tri: 'A triangle has 3 straight sides and 3 corners.', sq: 'A square has 4 sides, all the same length.', rect: 'A rectangle has 4 sides and 4 square corners.', circ: 'A circle is round. It has no corners at all.', hex: 'A hexagon has 6 straight sides.',
+    cube: 'A cube is solid, like a box. You can hold it.', ball: 'A ball is solid and round. You can roll it.', cone: 'A cone is solid. It has one point, like a party hat.', cyl: 'A cylinder is solid, like a can.', flat: 'Flat shapes lie down, like paper.', solid: 'Solid shapes are not flat. You could hold them.' };
+  function tell(r) {
+    var w = WORD[r.eat], an = (/^[aeiou]/.test(w) ? 'an ' : 'a ') + w, good = r.items.filter(function (it, i) { return r.good[i]; }), rest = r.items.filter(function (it, i) { return !r.good[i]; }), has = function (k) { return rest.some(function (it) { return it.kind === k; }); }, l = [IDEA[r.eat]], i, m, twin = { cube: 'sq', ball: 'circ', cone: 'tri', cyl: 'rect' }[r.eat];
+    for (i = 1; i < good.length && l.length < 2; i++) {
+      m = good[i].mods; if (!m.length || r.eat === 'flat' || r.eat === 'solid') continue;
+      l.push({ at: i, say: m.length > 1 ? (m.indexOf('thin') >= 0 ? 'Skinny' : 'Tiny') + ' and turned? Still ' + an + '!' : m[0] === 'turn' ? 'Tip your head! A turned ' + w + ' is still ' + an + '.' : m[0] === 'small' ? 'A tiny ' + w + ' is still ' + an + '.' : 'A skinny ' + w + ' is still ' + an + '.' });
+    }
+    if (r.eat === 'flat' || r.eat === 'solid') l.push({ at: 1, say: r.eat === 'flat' ? 'It has just one color. No dark side!' : 'See the darker side? That shows it is solid.' });
+    m = has('open') ? (has('curvy') ? 'One is open. One has curvy sides. They stay.' : 'One has an open side, so it stays.') : has('curvy') ? 'The curvy one stays. Its sides are not straight.' : twin && has(twin) ? 'The ' + WORD[twin] + ' is flat like paper, so it stays.' : r.eat === 'flat' ? 'The ' + WORD[rest[0].kind] + ' is solid, so it stays.' : r.eat === 'solid' ? 'The ' + WORD[rest[0].kind] + ' is flat, so it stays.'
+      : r.eat === 'sq' && has('rect') ? 'The rectangle has 2 long sides, so it stays.' : r.eat === 'circ' ? 'The others have corners, so they stay.' : r.eat === 'hex' ? 'The circle has no sides, so it stays.' : r.eat === 'tri' ? 'The others do not have 3 sides, so they stay.' : 'No 4 square corners? Then it stays on the plate.';
+    return l.concat([{ at: good.length, say: m }]);
+  }
   function munch(spec) {
     var rounds = Array.isArray(spec.rounds) ? spec.rounds : [];
     if (rounds.length < 3 || rounds.length > 6) fail('munch', 'needs 3 to 6 rounds, got ' + rounds.length);
-    var total = rounds.length, tally = [], kind = 0, fed = 0, PETS = K.themed(spec.munchers, ['🦖', '🐸', '🐻', '🦊', '🐷', '🤖']);
+    var total = rounds.length, tally = [], used = [], kind = 0, fed = 0, PETS = K.themed(spec.munchers, ['🦖', '🐸', '🐻', '🦊', '🐷', '🤖']);
 
     function read(o, name) {
       if (!WORD[o.eat]) fail('munch', name + ' needs `eat`: tri, sq, rect, circ, hex, cube, cone, cyl, ball, flat or solid');
@@ -66,22 +80,25 @@
       if (!trap.length || trap.some(function (v) { return v % 1 || v < 1 || v > items.length; }) || String(trap) === String(good.map(function (g, i) { return g ? i + 1 : 0; }).filter(Boolean))) fail('munch', name + ' needs a `trap`: the plates picked in the known slip (from 1), and not the right set');
       return { eat: o.eat, items: items, good: good, trap: trap, name: !!o.name };
     }
-    function build(o, index, solo, name) {
-      var r = read(o, name), onDone = null, onMissed = null;
+    // demo: the same kind of round for the example that opens the game and for "Let's do one together". Nothing in it is counted
+    function build(o, index, solo, name, demo) {
+      var r = read(o, name), onDone = null, onMissed = null, again = false, me = null; if (!demo) used[index] = o;
       var teach = solo ? 0 : (o.teach == null ? (index === 0 ? 2 : index === 1 ? 1 : 0) : +o.teach);
-      var gate = index === 0 && !solo && spec.play !== false;
+      var gate0 = !demo && index === 0 && !solo && spec.play !== false;
       var hints = solo ? [] : (Array.isArray(o.hints) ? o.hints : o.hint ? [o.hint] : Array.isArray(spec.hints) ? spec.hints : spec.hint ? [spec.hint] : []);
       if (!solo && !hints.length) fail('munch', name + ' is a guided round with no hint');
       var tag = str(o.tag || spec.tag || 'known_slip'), word = WORD[r.eat];
       var askFor = function () { return str(o.ask || 'Feed me every ' + word + '!'); };
-      var steps = function (slip) { var out = gate ? [{ tap: 'pick1' }, { tap: 'pet', times: 3 }] : []; r.items.forEach(function (it, i) { if (slip ? r.trap.indexOf(i + 1) >= 0 : r.good[i]) out.push({ tap: 'f' + (i + 1) }); }); return out; };
-      return {
+      var steps = function (slip) { var out = gate0 && !again ? [{ tap: 'pick1' }, { tap: 'pet', times: 3 }] : []; r.items.forEach(function (it, i) { if (slip ? r.trap.indexOf(i + 1) >= 0 : r.good[i]) out.push({ tap: 'f' + (i + 1) }); }); return out; };
+      me = {
+        gated: gate0, askNow: askFor, comeBack: function () { again = true; this.back = true; },
+        how: [r.name ? 'The muncher asks for a shape by name.' : r.eat === 'flat' || r.eat === 'solid' ? 'Today the muncher eats only ' + r.eat + ' shapes.' : 'The muncher eats only the shape on its bib.', { at: 1, say: 'Tap every ' + word + '. Leave the others!' }], lines: tell(r),
         id: 'munch' + (index + 1), phase: solo ? 'solo' : 'guided', action: 'Feed!', scene: 'paper', height: 108,
-        say: o.say || (solo ? 'Last meal. You can do it!' : (gate ? 'Pick a muncher. Tickle it! Then tap' : 'Tap') + (r.name ? ' every shape the muncher asks for.' : ' every shape that matches its bib.')),
+        say: o.say || (solo ? 'Last meal. You can do it!' : (gate0 ? 'Pick a muncher. Tickle it! Then tap' : 'Tap') + (r.name ? ' every shape the muncher asks for.' : ' every shape that matches its bib.')),
         hints: hints.slice(0, 3),
         win: solo ? '' : str(o.win || (r.eat === 'flat' || r.eat === 'solid' ? 'Yes! Every ' + word + '.' : 'Yes! Every ' + word + ', big or small, any way up.')),
         setup: function (stage, sk) {
-          var step = gate ? 0 : 2, tickles = 0, peek = !r.name, on = r.items.map(function () { return false; }), moved = false, won = false, wave = 0, k, n = r.items.length, cols = 4, rows = Math.ceil(n / cols);
+          var gate = gate0 && !again, step = gate ? 0 : 2, tickles = 0, peek = !r.name || again, on = r.items.map(function () { return false; }), moved = false, won = false, wave = 0, k, n = r.items.length, cols = 4, rows = Math.ceil(n / cols);
           var started = function () { return step === 2; };
           stage.block({ x: 0, y: 0, w: 100, h: 124, color: 'linear-gradient(#fff6d8 0%, #ffe9b0 100%)', round: 0, z: 1 });
           stage.block({ x: 3, y: 8, w: 94, h: 15, color: 'rgba(255,255,255,.97)', border: 'border', round: 3.6, z: 4 });
@@ -93,7 +110,7 @@
           var state = stage.sprite({ id: 'state', html: '', w: 1, h: 1, x: 1, y: 1, z: 1, data: { key: '', moved: false, started: started() } }); state.el.style.pointerEvents = 'none';
           var hand = stage.sprite({ emoji: '👆', size: 8, x: 50, y: 50, z: 25, float: true }); hand.el.style.pointerEvents = 'none'; hand.hide();
           for (k = 0; k < total; k++) stage.sprite({ id: 'star' + k, emoji: tally[k] === undefined ? '⚪' : PETS[kind], size: 3.8, x: 96.6 - (total - 1 - k) * 5, y: 4.4, z: 6, label: 'Meal ' + (k + 1) });
-          var mark = function (good) { if (tally[index] === undefined) tally[index] = good; };
+          var mark = function (good) { if (!demo && tally[index] === undefined) tally[index] = good; };
           var px = function (i) { var inRow = Math.min(cols, n - Math.floor(i / cols) * cols); return 50 + ((i % cols) - (inRow - 1) / 2) * 23; }, py = function (i) { return 38 + Math.floor(i / cols) * 23; };
           var plate = function (i) { return '<div style="width:100%;height:100%;box-sizing:border-box;border-radius:50%;background:' + (on[i] ? '#d8f5c8' : '#ffffff') + ';border:' + (on[i] ? '1cqw solid #2f9e44' : '.5cqw solid #c9b98a') + ';display:flex;align-items:center;justify-content:center;cursor:pointer">' + shape(r.items[i].kind, r.items[i].mods, TINT[(i * 3 + index) % TINT.length], '78%') + '</div>'; };
           var plates = r.items.map(function (it, i) { return stage.sprite({ id: 'f' + (i + 1), html: plate(i), w: 21, h: 21, x: px(i), y: py(i), z: 6, hidden: gate, label: 'Plate ' + (i + 1), tap: function (sp) {
@@ -103,7 +120,7 @@
           var pet = stage.sprite({ id: 'pet', emoji: PETS[kind], size: Math.min(19, 13 + fed * 1.5), x: 38, y: petY, z: 7, hidden: gate, label: 'Your muncher', tap: function (sp) {
             if (step !== 1) { if (!won) sp.pop(); return; }
             tickles += 1; sp.shake(); sound('pop'); stage.burst(38, petY - 9, ['😋']);
-            if (tickles >= 3) { step = 2; sound('ding'); feel('😍'); plates.forEach(function (q) { q.show(); }); bib.show(); ask.set(askFor()); K.speak(askFor()); } draw();
+            if (tickles >= 3) { step = 2; sound('ding'); feel('😍'); plates.forEach(function (q) { q.show(); }); bib.show(); ask.set(askFor()); K.speak(askFor()); if (me.started) me.started(); } draw();
           } });
           var bibHtml = function () { return '<div style="width:100%;height:100%;box-sizing:border-box;border-radius:3cqw;background:#ffffff;border:.4cqw solid ' + K.EDGE + ';box-shadow:0 .7cqw 0 ' + K.EDGE + ';display:flex;align-items:center;justify-content:center;font:700 9cqw/1 Fredoka,sans-serif;color:' + INK + (peek ? '' : ';cursor:pointer') + '">' + (peek ? shape(r.eat === 'flat' ? 'sq' : r.eat === 'solid' ? 'cube' : r.eat, [], '#ffd45c', '82%') : '?') + '</div>'; };
           var bib = stage.sprite({ id: 'bib', html: bibHtml(), w: 17, h: 17, x: 62, y: petY, z: 7, hidden: gate, label: peek ? 'The bib shows a ' + word : 'The bib is hidden. Tap to peek.', tap: function (sp) { if (peek || won || !started()) return; peek = true; sp.set({ html: bibHtml(), w: 17, h: 17 }); sp.pop(); sound('pop'); } });
@@ -123,7 +140,7 @@
               else if (teach >= 2) { if (next >= 0) at = [px(next) + 4, py(next) + 8]; }
               else if (teach >= 1 && !moved) at = [px(0) + 4, py(0) + 8];
             }
-            if (at) { hand.show(); hand.moveTo(at[0], at[1]); } else hand.hide();
+            if (at && !demo) { hand.show(); hand.moveTo(at[0], at[1]); } else hand.hide();
           };
           draw();
 
@@ -138,11 +155,11 @@
             state.data.moved = on.some(Boolean);
           };
           onDone = function () {
-            won = true; wave += 1; mark(sk.round.attempts <= 1); if (sk.round.attempts <= 1) fed += 1; feel('🎉'); sound('yes'); hand.hide();
-            var sticker = stage.get('star' + index); if (sticker) sticker.set({ emoji: PETS[kind] }).pop();
+            won = true; wave += 1; if (!demo) { mark(sk.round.attempts <= 1); if (sk.round.attempts <= 1) fed += 1; } feel('🎉'); sound('yes'); hand.hide();
+            var sticker = stage.get('star' + index); if (sticker && !demo) sticker.set({ emoji: PETS[kind] }).pop();
             plates.forEach(function (sp, i) { if (r.good[i]) { sp.el.style.transition = 'left .6s ease-in, top .6s ease-in, opacity .6s'; sp.moveTo(38, petY); sp.el.style.opacity = '0'; } });
             sk.after(650, function () { pet.set({ size: Math.min(19, 13 + fed * 1.5) + 1.5 }); pet.spin(); stage.burst(38, petY - 8, ['😋', '✨']); var burp = stage.label({ text: 'BURP!', x: 20, y: petY - 9, w: 24, size: 5.4, z: 20 }); sound('pop'); sk.after(1300, function () { burp.set(''); }); });
-            ask.set('Yum! Every ' + word + '!'); K.cheer(stage, sk, K.streak(tally, index), 50, 30);
+            ask.set('Yum! Every ' + word + '!'); if (demo) return; K.cheer(stage, sk, K.streak(tally, index), 50, 30);
             if (index === total - 1) sk.after(1900, function () { var first = tally.filter(function (x) { return x === true; }).length; ask.set('All full! ' + first + ' of ' + total + ' first try.'); stage.burst(72, 6, ['🎉', PETS[kind], '⭐']); sk.confetti(); });
           };
         },
@@ -155,13 +172,20 @@
         onMiss: function () { if (onMissed) onMissed(); },
         ready: function (stage) { var d = stage.get('state'); return !!(d && d.data.started && d.data.moved); }
       };
+      return me;
     }
     var last = rounds.length - 1, made = rounds.map(function (o, i) {
       var solo = i === last, pick = solo && Array.isArray(o.alt) && o.alt.length ? S.pick(o.alt) : o;
       if (solo && Array.isArray(o.alt)) o.alt.forEach(function (x, j) { read(x, 'the last round, variant ' + (j + 1)); });
       return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
     });
-    return { title: spec.title, emoji: spec.emoji || '🦖', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🦖', rounds: made };
+    // a sister round for the lesson: the same shape to eat, or else the round itself
+    var sister = function (i, easy) {
+      var mine = used[i], pool = rounds.slice(0, i).reverse().concat((rounds[last].alt || []).filter(function (o) { return used.indexOf(o) < 0; }), rounds.slice(i + 1, last)); if (easy) pool = rounds.slice(i + 1, last).concat(pool);
+      var by = function (f) { return pool.filter(function (o) { return f(o) === f(mine); })[0]; };
+      var o = by(function (o) { return o.eat + !!o.name; }) || by(function (o) { return easy ? !!o.name : o.eat; }) || mine, D = build(Object.assign({}, o, { teach: 2 }), Math.min(i, last - 1), false, 'a lesson', true); D.same = o === mine; return D;
+    };
+    return { demo: sister, title: spec.title, emoji: spec.emoji || '🦖', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🦖', rounds: made };
   }
   S.shell.add('munch', munch);
 })();

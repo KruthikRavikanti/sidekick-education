@@ -34,7 +34,7 @@
   function garden(spec) {
     var rounds = Array.isArray(spec.rounds) ? spec.rounds : [];
     if (rounds.length < 3 || rounds.length > 6) fail('garden', 'needs 3 to 6 rounds, got ' + rounds.length);
-    var total = rounds.length, tally = [], kind = 0, RMAX = 6, CMAX = 9;
+    var total = rounds.length, tally = [], used = [], kind = 0, RMAX = 6, CMAX = 9;
     var PLANTS = K.themed(spec.plants, ['🌻', '🥕', '🌷', '🍓', '🌽', '🥬']);
     var whole = function (v) { return typeof v === 'number' && v % 1 === 0; };
     var taps = function (id, n) { var out = []; while (n > 0) { out.push({ tap: id, times: Math.min(20, n) }); n -= 20; } return out; };
@@ -55,24 +55,35 @@
       }
       return r;
     }
-    function build(o, index, solo, name) {
-      var r = read(o, name), onDone = null, onMissed = null;
+    // what a tutor would say while the hand plays the same kind of round
+    function tell(r) {
+      var list = [], i, by = r.c === 2 || r.c === 5 ? r.c : r.r === 2 || r.r === 5 ? r.r : r.c, down = by !== r.c, rows = function (n) { return n + (n === 1 ? ' row of ' : ' rows of ') + r.c; };
+      if (r.grow) { for (i = 0; i < r.r; i++) list.push(r.c); return [rows(r.r) + ' means ' + r.r + ' lines of plants.', { at: r.r - 1, say: 'Now put ' + r.c + ' in every line.' }, { at: 99, say: list.join(' + ') + ' = ' + r.p + '. That is ' + r.r + ' × ' + r.c + '.' }]; }
+      if (r.fence || r.r > 5) { var top = r.fence || 5, low = r.r - top; return [r.fence ? 'The fence cuts the big bed into 2 easy beds.' : 'A big bed! Slide the fence under ' + top + ' rows.', { at: r.fence ? 1 : top, say: rows(top) + ' is ' + top * r.c + '. ' + low + ' more ' + (low === 1 ? 'row' : 'rows') + ' is ' + low * r.c + '.' }, { at: 99, say: top * r.c + ' + ' + low * r.c + ' = ' + r.p + ' seeds.' }]; }
+      for (i = by; i <= r.p; i += by) list.push(i);
+      return [down ? 'Look down the bed. Every line down has ' + by + ' holes.' : 'Every row has ' + by + ' holes. Count by ' + by + 's.', { at: 1, say: (down ? 'Count by ' + by + 's: ' : 'Once for each row: ') + list.join(', ') + '.' }, { at: 99, say: rows(r.r) + ' is ' + r.p + ' seeds.' }];
+    }
+    // demo: the same kind of round for the example that opens the game and for "Let's do one together". Nothing in it is counted
+    function build(o, index, solo, name, demo) {
+      var r = read(o, name), onDone = null, onMissed = null, again = false, me = null; if (!demo) used[index] = o;
       var teach = solo ? 0 : (o.teach == null ? (index === 0 ? 2 : index === 1 ? 1 : 0) : +o.teach);
-      var gate = index === 0 && !solo && spec.play !== false;
+      var gate0 = !demo && index === 0 && !solo && spec.play !== false;
       var hints = solo ? [] : (Array.isArray(o.hints) ? o.hints : o.hint ? [o.hint] : Array.isArray(spec.hints) ? spec.hints : spec.hint ? [spec.hint] : []);
       if (!solo && !hints.length) fail('garden', name + ' is a guided round with no hint');
       var tag = str(o.tag || spec.tag || 'known_slip');
       var askFor = function () { return str(o.ask || (r.grow ? r.r + (r.r === 1 ? ' row of ' : ' rows of ') + r.c + ' ' + PLANTS[kind] + '. Grow it!' : r.r + (r.r === 1 ? ' row of ' : ' rows of ') + r.c + '. How many seeds?')); };
       var bedSteps = function (a, b) { return taps('rowMore', a - 1).concat(taps('colMore', b - 1)); };
       var seedSteps = function (n) { return taps('ten', Math.floor(n / 10)).concat(taps('one', n % 10)); };
-      var steps = function (slip) { return (gate ? [{ tap: 'pick1' }] : []).concat(r.grow ? (slip ? bedSteps(r.trap[0], r.trap[1]) : bedSteps(r.r, r.c)) : seedSteps(slip ? r.trap : r.p)); };
-      return {
+      var steps = function (slip) { return (gate0 && !again ? [{ tap: 'pick1' }] : demo && !r.grow && !r.fence && r.r > 5 ? taps('fence', 5) : []).concat(r.grow ? (slip ? bedSteps(r.trap[0], r.trap[1]) : bedSteps(r.r, r.c)) : seedSteps(slip ? r.trap : r.p)); };
+      me = {
+        gated: gate0, askNow: askFor, comeBack: function () { again = true; this.back = true; }, lines: tell(r),
+        how: r.grow ? ['Left: how many rows. Right: how many in a row.', { at: r.r - 1, say: 'Rows are done. Now ' + r.c + ' plants in every row.' }] : r.fence ? ['The fence cuts the big bed into 2 easy beds.', { at: 1, say: 'Buy a seed for every hole: ' + r.fence * r.c + ' and ' + (r.r - r.fence) * r.c + '.' }] : ['Every hole needs one seed. The bag shows how many.', { at: 1, say: 'Stop at ' + r.p + '. Then plant them!' }],
         id: 'bed' + (index + 1), phase: solo ? 'solo' : 'guided', action: r.grow ? 'Grow!' : 'Plant!', scene: 'paper', height: 124,
-        say: o.say || (solo ? 'Last bed. You can do it!' : (gate ? 'Pick what to grow. Then ' : '') + (r.grow ? (gate ? 'make' : 'Make') + ' the rows!' : (gate ? 'buy' : 'Buy') + ' a seed for every hole!')),
+        say: o.say || (solo ? 'Last bed. You can do it!' : (gate0 ? 'Pick what to grow. Then ' : '') + (r.grow ? (gate0 ? 'make' : 'Make') + ' the rows!' : (gate0 ? 'buy' : 'Buy') + ' a seed for every hole!')),
         hints: hints.slice(0, 3),
         win: solo ? '' : str(o.win || ('Yes! ' + r.r + ' × ' + r.c + ' = ' + r.p + '.')),
         setup: function (stage, sk) {
-          var rows = r.grow ? 1 : r.r, cols = r.grow ? 1 : r.c, n = 0, fence = r.fence, won = false, wave = 0, started = !gate, moved = false, help = false, planted = false, k;
+          var gate = gate0 && !again, rows = r.grow ? 1 : r.r, cols = r.grow ? 1 : r.c, n = 0, fence = r.fence, won = false, wave = 0, started = !gate, moved = false, help = again, planted = false, k;
           stage.block({ x: 0, y: 0, w: 100, h: 124, color: 'linear-gradient(#bfe9ff 0%, #e3f6ff 20%, #b9e29b 20%, #a3d98a 100%)', round: 0, z: 1 });
           stage.sprite({ emoji: '☀️', size: 6, x: 8, y: 4.6, z: 2, float: true });
           stage.block({ x: 3, y: 8, w: 94, h: 15, color: 'rgba(255,255,255,.97)', border: 'border', round: 3.6, z: 4 });
@@ -127,11 +138,11 @@
             dots.push(stage.sprite({ id: 'pick' + (i + 1), html: '<div style="width:100%;height:100%;box-sizing:border-box;border-radius:50%;background:#ffffff;border:.4cqw solid ' + K.EDGE + ';box-shadow:0 .8cqw 0 ' + K.EDGE + ';display:flex;align-items:center;justify-content:center;font-size:8cqw;line-height:1;cursor:pointer">' + e + '</div>', w: 13.6, h: 13.6, x: 11.5 + i * 15.4, y: 104, z: 12, label: 'Grow this', tap: function () {
               if (started) return; kind = i; started = true; dots.forEach(function (d) { d.hide(); });
               Object.keys(keys).forEach(function (id) { keys[id].show(); }); [outR, outC, bag].forEach(function (s) { if (s) s.show(); });
-              sound('ding'); feel('😀'); ask.set(askFor()); draw(); bed.pop();
+              sound('ding'); feel('😀'); ask.set(askFor()); draw(); bed.pop(); if (me.started) me.started();
             } }));
           });
           for (k = 0; k < total; k++) stage.sprite({ id: 'star' + k, emoji: tally[k] === undefined ? '⚪' : PLANTS[kind], size: 3.8, x: 96.6 - (total - 1 - k) * 5, y: 4.4, z: 6, label: 'Bed ' + (k + 1) });
-          var mark = function (good) { if (tally[index] === undefined) tally[index] = good; };
+          var mark = function (good) { if (!demo && tally[index] === undefined) tally[index] = good; };
           var hand = stage.sprite({ emoji: '👆', size: 8, x: 50, y: 50, z: 25, float: true }); hand.el.style.pointerEvents = 'none'; hand.hide();
           var draw = function () {
             bed.set({ html: bedHtml(), w: 96, h: 62 });
@@ -146,7 +157,7 @@
               else if (teach >= 1 && fence === 0 && rows > 5 && !moved) at = [14, 106];
               else if (!moved) at = [40, 106];
             }
-            if (at) { hand.show(); hand.moveTo(at[0], at[1]); } else hand.hide();
+            if (at && !demo) { hand.show(); hand.moveTo(at[0], at[1]); } else hand.hide();
           };
           draw();
 
@@ -162,10 +173,10 @@
           };
           onDone = function () {
             won = true; wave += 1; planted = true; help = true; mark(sk.round.attempts <= 1); feel('🎉'); sound('yes'); hand.hide();
-            var sticker = stage.get('star' + index); if (sticker) sticker.set({ emoji: PLANTS[kind] }).pop();
+            var sticker = stage.get('star' + index); if (sticker && !demo) sticker.set({ emoji: PLANTS[kind] }).pop();
             draw(); bed.pop(); stage.burst(50, 56, ['✨', PLANTS[kind], '🦋']);
             ask.set(r.r + ' × ' + r.c + ' = ' + r.p + ' ' + PLANTS[kind]);
-            K.cheer(stage, sk, K.streak(tally, index), 50, 30);
+            if (demo) return; K.cheer(stage, sk, K.streak(tally, index), 50, 30);
             if (index === total - 1) sk.after(1700, function () { var first = tally.filter(function (x) { return x === true; }).length; ask.set('What a garden! ' + first + ' of ' + total + ' first try.'); stage.burst(72, 6, ['🎉', PLANTS[kind], '⭐']); sk.confetti(); });
           };
         },
@@ -178,13 +189,20 @@
         onMiss: function () { if (onMissed) onMissed(); },
         ready: function (stage) { var d = stage.get('state'); return !!(d && d.data.started && d.data.moved); }
       };
+      return me;
     }
     var last = rounds.length - 1, made = rounds.map(function (o, i) {
       var solo = i === last, pick = solo && Array.isArray(o.alt) && o.alt.length ? S.pick(o.alt) : o;
       if (solo && Array.isArray(o.alt)) o.alt.forEach(function (x, k) { read(x, 'the last round, variant ' + (k + 1)); });
       return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
     });
-    return { title: spec.title, emoji: spec.emoji || '🌻', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🌻', rounds: made };
+    // a sister round for the lesson: the same kind of question, or else the round itself
+    var sister = function (i, easy) {
+      var mine = used[i], pool = rounds.slice(0, i).reverse().concat((rounds[last].alt || []).filter(function (o) { return used.indexOf(o) < 0; }), rounds.slice(i + 1, last)); if (easy) pool = rounds.slice(i + 1, last).concat(pool);
+      var by = function (f) { return pool.filter(function (o) { return f(o) === f(mine); })[0]; };
+      var o = by(function (o) { return !!o.grow + '' + !!o.fence; }) || by(function (o) { return !!o.grow; }) || mine, D = build(Object.assign({}, o, { teach: 2 }), Math.min(i, last - 1), false, 'a lesson', true); D.same = o === mine; return D;
+    };
+    return { demo: sister, title: spec.title, emoji: spec.emoji || '🌻', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🌻', rounds: made };
   }
   S.shell.add('garden', garden);
 })();

@@ -5,7 +5,7 @@ Sidekick.game(Sidekick.shell({
   shell: "mirror",
   title: "Mirror Maze: Twin Lasers",
   emoji: "⭐",
-  premise: "Turn the second laser until it is parallel to the first, or crosses it at a square corner!",
+  premise: "Turn the second laser. Make it parallel to the first, or make a square corner!",
   outro: "Parallel lines never cross. Perpendicular lines make square corners.",
   hint: "Parallel lasers lean exactly the same way. Match the lean.",
   tag: "close_enough_lean",

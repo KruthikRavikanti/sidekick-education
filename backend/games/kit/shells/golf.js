@@ -31,7 +31,7 @@
   function golf(spec) {
     var rounds = Array.isArray(spec.rounds) ? spec.rounds : [];
     if (rounds.length < 3 || rounds.length > 6) fail('golf', 'needs 3 to 6 rounds, got ' + rounds.length);
-    var total = rounds.length, tally = [], ball = 0;
+    var total = rounds.length, tally = [], used = [], ball = 0;
     var BALLS = ['#ffffff', '#ffd45c', '#ff8a5c', '#7fd3ff', '#c5a3ff', '#ff9ecb'];
     var five = function (v) { return typeof v === 'number' && v % 5 === 0; };
 
@@ -43,23 +43,32 @@
       if (!five(trap) || trap < 0 || trap > 180 || trap === r.ans || trap === r.start) fail('golf', name + ' needs a `trap` angle that is not the answer');
       r.trap = trap; return r;
     }
-    function build(o, index, solo, name) {
-      var r = read(o, name), onDone = null, onMissed = null;
+    // what a tutor would say while the hand plays the same kind of round
+    function tell(r) {
+      var up = r.ans > 90;
+      if (r.turn) return ['The blue line is at ' + r.start + '. Do not go back to 0!', { at: 1, say: 'Turn ' + r.more + ' more from there.' }, { at: 99, say: r.start + ' + ' + r.more + ' = ' + r.ans + '. Two turns make one big angle.' }];
+      return ['Start at 0, on the right. One big turn is 10.', { at: up ? 9 : 1, say: up ? 'Straight up is 90. We need more, so keep going.' : 'Count the outside numbers: 10, 20, 30.' }, { at: 99, say: up ? r.ans + ' is more than 90, so it leans to the left.' : r.ans + ' is less than 90, so it stops before straight up.' }];
+    }
+    // demo: the same kind of round for the example that opens the game and for "Let's do one together". Nothing in it is counted
+    function build(o, index, solo, name, demo) {
+      var r = read(o, name), onDone = null, onMissed = null, again = false, me = null; if (!demo) used[index] = o;
       var teach = solo ? 0 : (o.teach == null ? (index === 0 ? 2 : index === 1 ? 1 : 0) : +o.teach);
-      var gate = index === 0 && !solo && spec.play !== false, twoRows = index >= 2;
+      var gate0 = !demo && index === 0 && !solo && spec.play !== false, twoRows = index >= 2;
       var hints = solo ? [] : (Array.isArray(o.hints) ? o.hints : o.hint ? [o.hint] : Array.isArray(spec.hints) ? spec.hints : spec.hint ? [spec.hint] : []);
       if (!solo && !hints.length) fail('golf', name + ' is a guided round with no hint');
       var tag = str(o.tag || spec.tag || 'known_slip');
       var askText = str(o.ask || (r.turn ? 'Start at ' + r.start + '°. Turn ' + r.more + '° more!' : 'Putt at ' + r.ans + '°!'));
       var to = function (deg) { var d = deg - r.start, out = []; if (d > 0) { if (d >= 10) out.push({ tap: 'big', times: Math.floor(d / 10) }); if (d % 10) out.push({ tap: 'turn' }); } else if (d < 0) out.push({ tap: 'back', times: -d / 5 }); return out; };
-      var steps = function (deg) { return (gate ? [{ tap: 'pick1' }] : []).concat(to(deg)); };
-      return {
+      var steps = function (deg) { return (gate0 && !again ? [{ tap: 'pick1' }] : []).concat(to(deg)); };
+      me = {
+        gated: gate0, askNow: function () { return askText; }, comeBack: function () { again = true; this.back = true; }, lines: tell(r),
+        how: r.turn ? ['The blue line is where we start. The red one is the putter.', { at: 1, say: 'The yellow part is how much more it turns.' }] : ['The red line is your putter. Turn it with the keys.', { at: 1, say: 'Stop at the angle on the card. Then putt!' }],
         id: 'hole' + (index + 1), phase: solo ? 'solo' : 'guided', action: 'Putt!', scene: 'paper', height: 122,
-        say: o.say || (solo ? 'Last hole. You can do it!' : (gate ? 'Pick your ball. Then turn' : 'Turn') + ' the putter to the angle!'),
+        say: o.say || (solo ? 'Last hole. You can do it!' : (gate0 ? 'Pick your ball. Then turn' : 'Turn') + ' the putter to the angle!'),
         hints: hints.slice(0, 3),
         win: solo ? '' : str(o.win || (r.turn ? 'Yes! ' + r.start + '° and ' + r.more + '° more is ' + r.ans + '°.' : 'Yes! ' + r.ans + '°. In the hole!')),
         setup: function (stage, sk) {
-          var aim = r.start, won = false, wave = 0, started = !gate, moved = false, help = false, shown = false, k, TX = 50, TY = 87, R = 36;
+          var gate = gate0 && !again, aim = r.start, won = false, wave = 0, started = !gate, moved = false, help = again, shown = false, k, TX = 50, TY = 87, R = 36;
           var at = function (deg, rad) { var t = deg * Math.PI / 180; return [TX + rad * Math.cos(t), TY - rad * Math.sin(t)]; };
           stage.block({ x: 0, y: 0, w: 100, h: 122, color: 'linear-gradient(#bfe9ff 0%, #e3f6ff 20%, #8fd07a 20%, #7cc468 100%)', round: 0, z: 1 });
           stage.block({ x: 3, y: 8, w: 94, h: 15, color: 'rgba(255,255,255,.97)', border: 'border', round: 3.6, z: 4 });
@@ -102,17 +111,17 @@
           if (gate) BALLS.forEach(function (c, i) {
             dots.push(stage.sprite({ id: 'pick' + (i + 1), html: '<div style="width:100%;height:100%;box-sizing:border-box;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffffff,' + c + ');border:.4cqw solid ' + K.EDGE + ';box-shadow:0 .8cqw 0 ' + K.EDGE + ';cursor:pointer"></div>', w: 12, h: 12, x: 11.5 + i * 15.4, y: 108, z: 12, label: 'Pick this ball', tap: function () {
               if (started) return; ball = i; started = true; dots.forEach(function (d) { d.hide(); }); keys.forEach(function (s) { s.show(); }); ballSp.set({ html: ballHtml(), w: 5, h: 5 }); ballSp.show();
-              sound('ding'); feel('😀'); ask.set(askText); draw();
+              sound('ding'); feel('😀'); ask.set(askText); draw(); if (me.started) me.started();
             } }));
           });
           for (k = 0; k < total; k++) stage.sprite({ id: 'star' + k, emoji: tally[k] === undefined ? '⚪' : '⛳', size: 3.8, x: 96.6 - (total - 1 - k) * 5, y: 4.4, z: 6, label: 'Hole ' + (k + 1) });
-          var mark = function (good) { if (tally[index] === undefined) tally[index] = good; };
+          var mark = function (good) { if (!demo && tally[index] === undefined) tally[index] = good; };
           var hand = stage.sprite({ emoji: '👆', size: 8, x: 50, y: 50, z: 25, float: true }); hand.el.style.pointerEvents = 'none'; hand.hide();
           var draw = function () {
             green.set({ html: greenSvg(), w: 100, h: 68 });
             state.data.aim = aim; state.data.moved = moved; state.data.started = started;
             var p = solo || won || shown ? null : !started ? [15, 115] : (teach >= 2 ? aim !== r.ans : !moved) ? [aim > r.ans ? 20 : r.ans - aim >= 10 ? 88 : 56, 115] : null;
-            if (p) { hand.show(); hand.moveTo(p[0], p[1]); } else hand.hide();
+            if (p && !demo) { hand.show(); hand.moveTo(p[0], p[1]); } else hand.hide();
           };
           var roll = function (deg, far) { var p = at(deg, far); ballSp.el.style.transition = 'left .75s cubic-bezier(.2,.7,.3,1), top .75s cubic-bezier(.2,.7,.3,1)'; ballSp.moveTo(p[0], p[1]); };
           draw();
@@ -127,10 +136,10 @@
           };
           onDone = function () {
             won = true; wave += 1; help = true; shown = true; mark(sk.round.attempts <= 1); feel('🎉'); hand.hide(); draw(); flag.show(); flag.pop(); roll(r.ans, R);
-            var sticker = stage.get('star' + index); if (sticker) sticker.set({ emoji: '⛳' }).pop();
+            var sticker = stage.get('star' + index); if (sticker && !demo) sticker.set({ emoji: '⛳' }).pop();
             sk.after(780, function () { sound('yes'); ballSp.hide(); stage.burst(at(r.ans, R)[0], at(r.ans, R)[1], ['⭐', '✨', '⛳']); });
             ask.set(sk.round.attempts <= 1 ? 'Hole in one! ' + r.ans + '°' : 'In the hole! ' + r.ans + '°');
-            K.cheer(stage, sk, K.streak(tally, index), 50, 34);
+            if (demo) return; K.cheer(stage, sk, K.streak(tally, index), 50, 34);
             if (index === total - 1) sk.after(1900, function () { var first = tally.filter(function (x) { return x === true; }).length; ask.set('Course done! ' + first + ' of ' + total + ' in one.'); stage.burst(72, 6, ['🎉', '⛳', '⭐']); sk.confetti(); });
           };
         },
@@ -143,13 +152,20 @@
         onMiss: function () { if (onMissed) onMissed(); },
         ready: function (stage) { var d = stage.get('state'); return !!(d && d.data.started && d.data.moved); }
       };
+      return me;
     }
     var last = rounds.length - 1, made = rounds.map(function (o, i) {
       var solo = i === last, pick = solo && Array.isArray(o.alt) && o.alt.length ? S.pick(o.alt) : o;
       if (solo && Array.isArray(o.alt)) o.alt.forEach(function (x, k) { read(x, 'the last round, variant ' + (k + 1)); });
       return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
     });
-    return { title: spec.title, emoji: spec.emoji || '⛳', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '⛳', rounds: made };
+    // a sister round for the lesson: the same kind of question, or else the round itself
+    var sister = function (i, easy) {
+      var mine = used[i], pool = rounds.slice(0, i).reverse().concat((rounds[last].alt || []).filter(function (o) { return used.indexOf(o) < 0; }), rounds.slice(i + 1, last)); if (easy) pool = rounds.slice(i + 1, last).concat(pool);
+      var by = function (f) { return pool.filter(function (o) { return f(o) === f(mine); })[0]; };
+      var o = by(function (o) { return !!o.turn + '' + (o.aim > 90); }) || by(function (o) { return !!o.turn; }) || mine, D = build(Object.assign({}, o, { teach: 2 }), Math.min(i, last - 1), false, 'a lesson', true); D.same = o === mine; return D;
+    };
+    return { demo: sister, title: spec.title, emoji: spec.emoji || '⛳', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '⛳', rounds: made };
   }
   S.shell.add('golf', golf);
 })();

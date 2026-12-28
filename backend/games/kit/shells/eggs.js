@@ -33,7 +33,7 @@
   function eggs(spec) {
     var rounds = Array.isArray(spec.rounds) ? spec.rounds : [];
     if (rounds.length < 3 || rounds.length > 6) fail('eggs', 'needs 3 to 6 rounds, got ' + rounds.length);
-    var total = rounds.length, tally = [], kind = 0, MAX = 6;
+    var total = rounds.length, tally = [], used = [], kind = 0, MAX = 6;
     var BIRDS = K.themed(spec.birds, ['🐔', '🦆', '🦢', '🦚', '🐧', '🦜']);
     var whole = function (v) { return typeof v === 'number' && v % 1 === 0; };
 
@@ -45,22 +45,33 @@
       if (!whole(trap) || trap < 1 || trap > MAX || trap === ans) fail('eggs', name + ' needs a `trap` from 1 to ' + MAX + ' that is not the answer');
       return { share: share, n: n, d: d, box: box, ans: ans, trap: trap, rem: n % d };
     }
-    function build(o, index, solo, name) {
-      var r = read(o, name), onDone = null, onMissed = null;
+    // what a tutor would say while the hand plays the same kind of round
+    function tell(r) {
+      var list = [], i, full = Math.floor(r.n / r.d), eggs = function (n) { return n + (n === 1 ? ' egg' : ' eggs'); }; for (i = 1; i <= full; i++) list.push(i * r.d);
+      if (r.share) return ['Fair means every nest gets the same.', { at: 1, say: 'One egg each uses up ' + r.d + ' eggs. Go round again!' }, { at: 99, say: r.n + ' eggs for ' + r.d + ' birds is ' + r.ans + ' each. None left!' }];
+      if (r.box) return ['Every egg needs a box. ' + r.d + ' eggs fill one.', { at: full, say: full + ' full boxes hold ' + full * r.d + '. But ' + eggs(r.rem) + (r.rem === 1 ? ' is' : ' are') + ' still out!' }, { at: 99, say: 'One more box, even if it is not full. That is ' + r.ans + '.' }];
+      if (r.rem) return ['We want full boxes only, with ' + r.d + ' eggs each.', { at: 1, say: 'Count by ' + r.d + 's: ' + list.join(', ') + '.' }, { at: 99, say: eggs(r.rem) + ' left. That is not a full box, so ' + r.ans + ' boxes.' }];
+      return ['One box takes ' + r.d + ' eggs. Then start a new one.', { at: 1, say: 'Count by ' + r.d + 's: ' + list.join(', ') + '.' }, { at: 99, say: 'All ' + r.n + ' eggs are in. That took ' + r.ans + ' boxes.' }];
+    }
+    // demo: the same kind of round for the example that opens the game and for "Let's do one together". Nothing in it is counted
+    function build(o, index, solo, name, demo) {
+      var r = read(o, name), onDone = null, onMissed = null, again = false, me = null; if (!demo) used[index] = o;
       var teach = solo ? 0 : (o.teach == null ? (index === 0 ? 2 : index === 1 ? 1 : 0) : +o.teach);
-      var gate = index === 0 && !solo && spec.play !== false;
+      var gate0 = !demo && index === 0 && !solo && spec.play !== false;
       var hints = solo ? [] : (Array.isArray(o.hints) ? o.hints : o.hint ? [o.hint] : Array.isArray(spec.hints) ? spec.hints : spec.hint ? [spec.hint] : []);
       if (!solo && !hints.length) fail('eggs', name + ' is a guided round with no hint');
       var tag = str(o.tag || spec.tag || 'known_slip');
       var askFor = function () { return str(o.ask || (r.share ? r.n + ' 🥚. ' + r.d + ' ' + BIRDS[kind] + '. How many each?' : r.n + ' 🥚. ' + r.d + ' in a box. ' + (r.box ? 'Every egg needs a box!' : r.rem ? 'How many full boxes?' : 'How many boxes?'))); };
-      var steps = function (n) { return (gate ? [{ tap: 'pick1' }] : []).concat([{ tap: 'more', times: n }]); };
-      return {
+      var steps = function (n) { return (gate0 && !again ? [{ tap: 'pick1' }] : []).concat([{ tap: 'more', times: n }]); };
+      me = {
+        gated: gate0, askNow: askFor, comeBack: function () { again = true; this.back = true; }, lines: tell(r),
+        how: r.share ? ['One tap on + gives every nest one more egg.', { at: r.ans, say: 'No eggs left, and all the same. Share them!' }] : ['One tap on + sets out one more box.', { at: r.ans, say: r.rem && !r.box ? 'The next box would not be full. Stop!' : 'Every egg has a box now. Pack them!' }],
         id: 'eggs' + (index + 1), phase: solo ? 'solo' : 'guided', action: r.share ? 'Share!' : 'Pack!', scene: 'paper', height: 112,
-        say: o.say || (solo ? 'Last one. You can do it!' : (gate ? 'Pick your bird. Then ' : '') + (r.share ? (gate ? 'give' : 'Give') + ' every nest the same!' : (gate ? 'set' : 'Set') + ' out the boxes!')),
+        say: o.say || (solo ? 'Last one. You can do it!' : (gate0 ? 'Pick your bird. Then ' : '') + (r.share ? (gate0 ? 'give' : 'Give') + ' every nest the same!' : (gate0 ? 'set' : 'Set') + ' out the boxes!')),
         hints: hints.slice(0, 3),
         win: solo ? '' : str(o.win || (r.share ? 'Yes! ' + r.n + ' shared by ' + r.d + ' is ' + r.ans + ' each.' : 'Yes! ' + r.ans + ' boxes of ' + r.d + '.' + (r.rem ? (r.box ? ' One is not full.' : ' ' + r.rem + ' left.') : ''))),
         setup: function (stage, sk) {
-          var v = 0, won = false, wave = 0, started = !gate, dealt = false, help = false, k;
+          var gate = gate0 && !again, v = 0, won = false, wave = 0, started = !gate, dealt = false, help = again, k;
           var groups = function () { return r.share ? r.d : v; }, size = function () { return r.share ? v : r.d; };
           var live = function () { return teach === 2 || dealt; };          // do the eggs sit where they belong right now?
           stage.block({ x: 0, y: 0, w: 100, h: 112, color: 'linear-gradient(#bfe9ff 0%, #e3f6ff 22%, #b9e29b 22%, #9fd585 100%)', round: 0, z: 1 });
@@ -99,19 +110,19 @@
           var dots = [];
           if (gate) BIRDS.forEach(function (e, i) {
             dots.push(stage.sprite({ id: 'pick' + (i + 1), html: '<div style="width:100%;height:100%;box-sizing:border-box;border-radius:50%;background:#ffffff;border:.4cqw solid ' + K.EDGE + ';box-shadow:0 .8cqw 0 ' + K.EDGE + ';display:flex;align-items:center;justify-content:center;font-size:8cqw;line-height:1;cursor:pointer">' + e + '</div>', w: 13.6, h: 13.6, x: 11.5 + i * 15.4, y: 101, z: 12, label: 'Pick this bird', tap: function () {
-              if (started) return; kind = i; started = true; dots.forEach(function (d) { d.hide(); }); dial.show(); less.show(); more.show(); sound('ding'); feel('😀'); ask.set(askFor()); draw(); farm.pop();
+              if (started) return; kind = i; started = true; dots.forEach(function (d) { d.hide(); }); dial.show(); less.show(); more.show(); sound('ding'); feel('😀'); ask.set(askFor()); draw(); farm.pop(); if (me.started) me.started();
             } }));
           });
           if (gate) { dial.hide(); less.hide(); more.hide(); }
           for (k = 0; k < total; k++) stage.sprite({ id: 'star' + k, emoji: tally[k] === undefined ? '⚪' : '🐣', size: 3.8, x: 96.6 - (total - 1 - k) * 5, y: 4.4, z: 6, label: 'Round ' + (k + 1) });
-          var mark = function (good) { if (tally[index] === undefined) tally[index] = good; };
+          var mark = function (good) { if (!demo && tally[index] === undefined) tally[index] = good; };
           var hand = stage.sprite({ emoji: '👆', size: 8, x: 50, y: 50, z: 25, float: true }); hand.el.style.pointerEvents = 'none'; hand.hide();
           var draw = function () {
             farm.set({ html: farmHtml(), w: 96, h: 64 });
             dial.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#fffdf7;border:.4cqw solid ' + K.EDGE + ';border-radius:3.2cqw;box-shadow:0 .9cqw 0 ' + K.EDGE + '"><span style="font-size:7cqw;line-height:1">' + (r.share ? '🥚' : '📦') + '</span><span style="margin:0 1.6cqw;font:700 5.4cqw/1 Fredoka,sans-serif;color:' + INK + '">×</span><div style="min-width:12cqw;height:9.4cqw;padding:0 1.2cqw;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#245a3e;box-shadow:0 0 0 .6cqw #c98a52,0 1.3cqw 1.6cqw rgba(84,40,10,.26);border-radius:2.2cqw;color:#ffd45c;font:700 6.6cqw/1 Fredoka,sans-serif">' + (v || '?') + '</div></div>', w: 46, h: 14 });
             dial.data.n = v; dial.data.moved = v > 0; dial.data.started = started;
             var at = solo || won || dealt ? null : !started ? [15, 108] : (teach >= 2 ? v !== r.ans : v === 0) ? [(v > r.ans ? 16 : 84) + 4, 108] : null;
-            if (at) { hand.show(); hand.moveTo(at[0], at[1]); } else hand.hide();
+            if (at && !demo) { hand.show(); hand.moveTo(at[0], at[1]); } else hand.hide();
           };
           draw();
 
@@ -127,10 +138,10 @@
           };
           onDone = function () {
             won = true; wave += 1; dealt = true; help = true; mark(sk.round.attempts <= 1); feel('🎉'); sound('yes'); hand.hide();
-            var sticker = stage.get('star' + index); if (sticker) sticker.set({ emoji: '🐣' }).pop();
+            var sticker = stage.get('star' + index); if (sticker && !demo) sticker.set({ emoji: '🐣' }).pop();
             draw(); farm.pop(); stage.burst(50, 66, ['✨', '🥚', '🐣']);
             ask.set(r.share ? r.ans + ' each. Fair! ' + BIRDS[kind] : r.ans + ' boxes!' + (r.rem && !r.box ? ' ' + r.rem + ' left.' : ''));
-            K.cheer(stage, sk, K.streak(tally, index), 50, 30);
+            if (demo) return; K.cheer(stage, sk, K.streak(tally, index), 50, 30);
             if (index === total - 1) sk.after(1700, function () { var first = tally.filter(function (x) { return x === true; }).length; ask.set('All done! ' + first + ' of ' + total + ' first try.'); stage.burst(72, 6, ['🎉', '🐣', '⭐']); sk.confetti(); });
           };
         },
@@ -143,13 +154,20 @@
         onMiss: function () { if (onMissed) onMissed(); },
         ready: function (stage) { var d = stage.get('dial'); return !!(d && d.data.started && d.data.moved); }
       };
+      return me;
     }
     var last = rounds.length - 1, made = rounds.map(function (o, i) {
       var solo = i === last, pick = solo && Array.isArray(o.alt) && o.alt.length ? S.pick(o.alt) : o;
       if (solo && Array.isArray(o.alt)) o.alt.forEach(function (x, k) { read(x, 'the last round, variant ' + (k + 1)); });
       return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
     });
-    return { title: spec.title, emoji: spec.emoji || '🥚', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🐣', rounds: made };
+    // a sister round for the lesson: the same kind of question, or else the round itself
+    var sister = function (i, easy) {
+      var mine = used[i], pool = rounds.slice(0, i).reverse().concat((rounds[last].alt || []).filter(function (o) { return used.indexOf(o) < 0; }), rounds.slice(i + 1, last)); if (easy) pool = rounds.slice(i + 1, last).concat(pool);
+      var by = function (f) { return pool.filter(function (o) { return f(o) === f(mine); })[0]; };
+      var o = by(function (o) { var p = o.share || o.pack; return !!o.share + '' + !!o.spare + !!(p[0] % p[1]); }) || by(function (o) { return !!o.share + '' + !!o.spare; }) || mine, D = build(Object.assign({}, o, { teach: 2 }), Math.min(i, last - 1), false, 'a lesson', true); D.same = o === mine; return D;
+    };
+    return { demo: sister, title: spec.title, emoji: spec.emoji || '🥚', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🐣', rounds: made };
   }
   S.shell.add('eggs', eggs);
 })();
