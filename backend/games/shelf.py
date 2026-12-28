@@ -259,8 +259,22 @@ def build():
     """Writes shelf.json. Run it (python -m backend.games.shelf) after adding or changing a world, a game or a tag."""
     data = collect()
     (SHELLS / 'shelf.json').write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':'), sort_keys=False) + '\n', encoding='utf-8')
+    (SHELLS / 'WORLDS.md').write_text(catalog(data), encoding='utf-8')
     shelf.cache_clear()
     return data
+
+
+def catalog(data):
+    """The same shelf for people: every world with what the hands do, what it is good for and its games."""
+    skills = {item['subskill_id']: item['subskill'] for item in json.loads((ROOT / 'data' / 'sidekick_skill_map_v2.json').read_text(encoding='utf-8'))}
+    worlds = sorted(data['worlds'].items(), key=lambda row: (min((_level(item) for item in row[1]['grades'] if _level(item) is not None), default=99), row[1]['name']))
+    out = ['# The game worlds', '', f"{len(worlds)} worlds, {len(data['games'])} games. Written by `python -m backend.games.shelf` from `worlds.json` and the games; do not edit by hand. `TAGS.md` says how the tags work.", '']
+    for name, world in worlds:
+        out += [f"## {world['name']} (`{name}`), " + ('grade ' if len(world['grades']) == 1 else 'grades ') + ', '.join(world['grades']), '', world['oneLine'], '',
+                f"- What it shows: {world['shows']}", f"- Good for: {world['bestFor']}. Not for: {world['notFor']}.", f"- Hands: {', '.join(world['actions'])}. The math as: {', '.join(world['models'])}.",
+                f"- Rounds: " + ' '.join(f"`{kind}` {blank['does']}" for kind, blank in world['kinds'].items())]
+        out += [f"- Game: {data['games'][slug]['title']}: {skills.get(data['games'][slug]['skill'], '')} (`{data['games'][slug]['skill']}`)" for slug in world['games']] + ['']
+    return '\n'.join(out)
 
 
 def kind_of(kinds, item):
