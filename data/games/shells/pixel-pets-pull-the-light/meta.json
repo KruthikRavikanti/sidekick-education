@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.NBT.B.7-2",
+  "title": "Pixel Pets: Pull the Light",
+  "emoji": "👾",
+  "premise": "Pull a light across and down. The lit pixels are the answer. Then hop the point into place!",
+  "idea": "The child drags the corner of a light to 0.6 across and 0.4 down, which lights 24 pixels, and then hops the decimal point through the digits. The picture settles where the point goes: 2.4 would fill two whole screens, but the light fits inside one.",
+  "author": "Claude (shell)",
+  "shell": "pixelpets"
+}

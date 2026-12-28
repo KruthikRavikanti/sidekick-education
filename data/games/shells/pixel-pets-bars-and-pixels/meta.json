@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.NF.C.5-2",
+  "title": "Pixel Pets: Bars and Pixels",
+  "emoji": "👾",
+  "premise": "Drop bars and pixels on the screen to build a pet. Ten pixels click into one bar!",
+  "idea": "The child drags tall bars (tenths) and little pixels (hundredths) onto a 10 by 10 screen. Ten pixels click together into a bar, so 3/10 + 4/100 is seen as 34 lit pixels, while adding 3 and 4 as if they were alike lights only 7 and makes a tiny slime.",
+  "author": "Claude (shell)",
+  "shell": "pixelpets"
+}
