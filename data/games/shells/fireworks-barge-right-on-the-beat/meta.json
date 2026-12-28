@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.NS.B.3-1",
+  "title": "Fireworks Barge: Right on the Beat",
+  "emoji": "🎆",
+  "premise": "Every rocket needs time to climb. Set the clock to the hundredth so the sky hits the music.",
+  "idea": "A real job: a fireworks director works out when to launch so a rocket bursts on the beat, or when a drum must crash with the crackle. The child sets a time code to the hundredth and watches it play. A decimal point out of line is a burst that comes 0.45 seconds early, and the crowd hears it.",
+  "author": "Claude (shell)",
+  "shell": "fireworks"
+}

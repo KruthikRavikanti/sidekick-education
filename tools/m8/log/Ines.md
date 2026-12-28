@@ -9,7 +9,7 @@ drops the `serviceWorkers: 'block'` option, because that Playwright version thro
 - 360 Little Lamps (4.MD.C.5-3): a ring of exactly 360 lamps, a giant ring that also has 360, then fog and only a counter.
 - Brass Protractor (4.MD.C.6-2): slide the tool so its center mark is on the corner, then turn the ray. Off center, the beam really points somewhere else.
 - The Dark Part (4.MD.C.7-2): fill the dark part of a corner, a straight wall or a circle. Too much wakes the cat. In fog only the number shows.
-Weak or untested: the protractor has one scale, not two, so reading the other scale is not practised. In Open the Light a round with "bigger" or "smaller"
+Weak or untested: the protractor here has one scale (Walk the Arch, below, has both). In Open the Light a round with "bigger" or "smaller"
 has many right answers. Angles go in steps of 5 or 10. Played only by the robot and by my own pictures, never by a child or on a real phone.
 Later pass on Lighthouse: the little lighthouse is now the drawn host, and Grandpa, you, corner, center mark, start and "all 90°" are written in the pictures.
 
@@ -38,5 +38,13 @@ Weak or untested: in Photo Finish the two numbers always share the whole part. I
 
 All 17 games have their own "Let's do one together" lines, one set for each kind of round.
 
-## Bonus world, being built now by Ines (please pick something else)
-Ines | fireworks | Fireworks Barge | You direct a fireworks show on a lake at night. Plan the show on a beat strip, press Go and WATCH it play over the water: rockets climb and burst exactly when your numbers say. Two launchers repeat every 8 and every 12 beats, and the golden shell only opens on the first beat they share; plan too long and the crowd falls asleep. In the second game a rocket needs 2.75 seconds to climb and has to burst with the music at 8.5. | 6.NS.B.4-2 6.NS.B.3-1
+## Bonus world: Fireworks Barge (fireworks.js), 2 games, grade 6. Plan a show, press play, watch it over the water
+- Burst Together (6.NS.B.4-2): lay coral and blue cues on a beat strip until both rows end on the first shared beat. Go live plays the whole show.
+  The golden shell opens only there. A plan as long as the product still ends together, but the crowd fell asleep after the first time.
+- Right on the Beat (6.NS.B.3-1): set a time code to the hundredth so a rocket bursts on the beat (subtract) or a drum hits with the crackle (add).
+  A decimal point out of line is a burst 0.45 s early. There is a rehearse key in every round but the last.
+Weak or untested: with reduced motion on the device the show jumps to its end. In Burst Together the rows are drawn to scale, so the last round can be solved by eye.
+
+## Bonus game: Lighthouse, Walk the Arch (4.MD.C.6-1)
+- A protractor with BOTH scales. Pick an end, walk a friend to the light and count. From the far end you get 120 for 60. This covers what Brass Protractor leaves out.
+Weak: the steps are 5 degrees, so exact readings like 62 are not in.

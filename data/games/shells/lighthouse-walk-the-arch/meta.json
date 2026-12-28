@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.MD.C.6-1",
+  "title": "Lighthouse: Walk the Arch",
+  "emoji": "🌟",
+  "premise": "A brass protractor has two rows of numbers. Walk your friend along it and find the right one!",
+  "idea": "The protractor has both scales, counted from both ends. The child picks an end and walks a friend along the arch to the light, counting degrees with every step, so the scale that starts at the first ray lights up. Walking in from the far side gives the other number, 120 for 60, and the picture shows it measured the part outside the light.",
+  "author": "Claude (shell)",
+  "shell": "lighthouse"
+}

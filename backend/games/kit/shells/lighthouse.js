@@ -6,6 +6,7 @@
      { kind: 'turn', of: [1, 4], trap: 45 }   { kind: 'turn', deg: 180, trap: 90 }     turn the light round the bay and wake the animals in the slice
      { kind: 'lamps', n: 360, say: 'full', trap: 100, big, fog, from: 0 }   360 little lamps in a ring, one for each degree
      { kind: 'draw', deg: 45, left: true }                                  slide the brass protractor onto the corner, then turn the ray. slip: the corner sits on its edge
+     { kind: 'walk', deg: 60, left: true }                                  a friend walks along a brass protractor with two scales, from the end the child picks. slip: from the far end, so 120
      { kind: 'part', whole: 90, known: [35], trap: 125, fog }               fill the dark part of the corner with your own light. Too much shines into the cat's window
    Round keys: those above; teach, ask, why, win, hint or hints, tag.
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), mates (six emoji), rounds (3 to 6). */
@@ -207,6 +208,40 @@
         };
       }
     },
+    walk: {
+      read: function (o, bad) { if (typeof o.deg !== 'number' || o.deg % 5 || o.deg < 15 || o.deg > 165 || o.deg === 90) bad('needs `deg`, 15 to 165 in fives, and not 90'); return { deg: o.deg, left: !!o.left, side: o.left ? -1 : 1 }; },
+      data: function () { return { s: 0, n: 0 }; }, say: 'Pick an end of the arch. Then walk to the light and count.', action: 'Measure!', ask: 'How wide does the light open?',
+      win: function (r) { return 'Start at 0 on the first ray. It opens ' + r.deg + '°.'; }, why: function (r) { return 'Two scales! Start where the first ray says 0. It is ' + (r.deg < 90 ? 'less' : 'more') + ' than 90.'; },
+      lesson: function (r) { return ['The white ray on the pier is where we start.', { at: 1, say: 'Our friend stands on 0 there. Now walk to the light.' }, { at: 2, say: 'It is ' + (r.deg < 90 ? 'narrower' : 'wider') + ' than a square corner. So ' + r.deg + '°, not ' + (180 - r.deg) + '°.' }]; },
+      steps: function (r, slip) { var v = slip ? 180 - r.deg : r.deg, right = (r.side > 0) !== !!slip, out = [{ tap: right ? 'right' : 'left' }]; if (Math.floor(v / 30)) out.push({ tap: 'far', times: Math.floor(v / 30) }); if (v % 30) out.push({ tap: 'step', times: v % 30 / 5 }); return out; },
+      check: function (r, d) { return d.s === r.side && d.n === r.deg; }, trap: function (r, d) { return d.s === -r.side && d.n === 180 - r.deg; }, ready: function (r, d) { return d.n > 0; },
+      scene: function (X, V) {
+        var r = X.r, d = X.d, st = X.stage, ox = 50, oy = 88, R = 40, look = false, dirA = function (s, n) { return s > 0 ? n : 180 - n; }, shipA = dirA(r.side, r.deg), here = function (rad) { return pt(ox, oy, rad, dirA(d.s, d.n)); };
+        var stand = function (s) { return function () { d.s = s; d.n = 0; d.moved = true; look = false; sound('ding'); }; }, walk = function (dv) { return function () { if (!d.s) { sound('no'); X.say('Pick an end first: left or right?'); return; } var v = d.n + dv; if (v < 0 || v > 180) { sound('no'); return; } d.n = v; look = false; sound('tick'); }; };
+        X.key('left', '◀ Left', 11.5, 19.5, false, 'Start at the left end', stand(-1), 4, 110); X.key('right', 'Right ▶', 32.5, 19.5, false, 'Start at the right end', stand(1), 4, 110); X.key('back', '−5°', 52.4, 16.4, false, 'Five degrees back', walk(-5), 4.4, 110); X.key('step', '+5°', 70.4, 16.4, false, 'Walk five degrees', walk(5), 4.4, 110); X.key('far', '+30°', 89, 17.4, true, 'Walk thirty degrees', walk(30), 4.4, 110);
+        K.touch(st, { x: 2, y: 27, w: 96, h: 73, dir: 'turn', on: function () { return X.started() && !X.won(); }, start: function (p) { if (!d.s || (d.n === 0 && Math.abs(p[0] - ox) > 18)) { d.s = p[0] < ox ? -1 : 1; d.n = 0; d.moved = true; } }, value: function () { return d.n; }, want: function (px, py) { var a = Math.atan2(Math.max(0, oy - py), px - ox) / RAD; return clip(Math.round((d.s > 0 ? a : 180 - a) / 5) * 5, 0, 180); }, set: function (v) { d.n = v; d.moved = true; look = false; sound('tick'); X.say(X.askFor()); X.draw(); st.changed(); } });
+        return {
+          back: function () { var g = P.grad(['rgba(255,150,190,0)', 'rgba(255,140,170,.45)', 'rgba(255,200,140,.7)']); return g.def + D.rect(0, 40, 100, 50, g.url) + P.water(0, 88, 100, 40, '#2f7fae'); },
+          draw: function () {
+            var s = '', i, p, q, a, done = X.won(), g = P.grad(['#ffe9a8', '#f3c25a', '#c98a2e']), help = X.teach >= 2 || X.help || done, on, two = [[R - 5, 1, '#5b3509'], [R - 11.5, -1, '#1b5d86']], ship = pt(ox, oy, 53, shipA);
+            s += light(ox, oy, R + 7, dirA(r.side, 0), shipA, '255,240,150', 0.7, '', 0.5) + D.pic('⛵', clip(ship[0], 7, 93), clip(ship[1], 32, 80), 10, 'class="k-bob"');
+            s += g.def + D.path('M' + (ox - R) + ' ' + oy + 'A' + R + ' ' + R + ' 0 0 1 ' + (ox + R) + ' ' + oy + 'h-16A' + (R - 16) + ' ' + (R - 16) + ' 0 0 0 ' + (ox - R + 16) + ' ' + oy + 'Z', g.url, 'stroke="#8a5a1a" stroke-width=".5" opacity=".93"') + D.path('M' + (ox - R + 8) + ' ' + oy + 'A' + (R - 8) + ' ' + (R - 8) + ' 0 0 1 ' + (ox + R - 8) + ' ' + oy, 'none', 'stroke="#8a5a1a" stroke-width=".3"');
+            for (i = 0; i <= 180; i += 5) { p = pt(ox, oy, R, i); q = pt(ox, oy, R - (i % 30 ? 1.6 : 3), i); s += D.line(p[0], p[1], q[0], q[1], '#5b3509', i % 30 ? 0.35 : 0.6); }
+            // the same arch, counted from both ends. The scale that belongs to the walk lights up
+            two.forEach(function (t) { on = d.s === t[1]; for (i = 0; i <= 180; i += 30) { a = t[1] > 0 ? i : 180 - i; p = pt(ox, oy, t[0], a); if (i === 0 || i === 180) p[1] -= 1.6; if (on) s += D.circ(p[0], p[1] - 0.1, 3, '#fffbe0', 'opacity=".9"'); s += K.txt(p[0], p[1] + 1.2, i, on ? 3.8 : 3.2, t[2]); } });
+            s += D.rect(0, oy + 0.4, 100, 3, '#5b6aa8', 0) + D.rect(0, oy + 0.4, 100, 0.8, '#8fa0dc', 0) + ray(ox, oy, 49, dirA(r.side, 0), '#ffffff', 1.1) + ray(ox, oy, 47, shipA, '#ffb13d', 1.2) + turnArc(ox, oy, 9, dirA(r.side, 0), shipA, '#ffffff', 1.1) + D.circ(ox, oy, 2, '#ff5d73', 'stroke="#ffffff" stroke-width=".7"') + D.text(ox + r.side * 34, oy + 9, 'first ray', 3.4, '#ffffff', 'middle', '#26356e');
+            if (help) s += D.line(ox, oy - 3, ox, oy - R + 17, '#ffffff', 0.5, 'stroke-dasharray="1.4 1.2"') + D.path('M' + ox + ' ' + (oy - 5) + 'h' + r.side * 5 + 'v5', 'none', 'stroke="#ffffff" stroke-width=".5" stroke-dasharray="1.2 1"');
+            // the walk: glowing footprints from the end that was picked
+            if (d.s) { for (i = 5; i < d.n; i += 5) { p = pt(ox, oy, R + 2, dirA(d.s, i)); s += D.circ(p[0], p[1], 0.85, d.s === r.side || (!look && !done) ? '#7dffc8' : '#ffb3c7'); } s += P.glow(here(R + 5)[0], here(R + 5)[1], 9, '#fff3a6', 0.8) + D.pic(X.pick(), here(R + 5)[0], here(R + 5)[1], 11); if (d.n) s += pill(50, oy - 17, d.n + '°', d.s > 0 ? '#c98a2e' : '#2f86b8', 6); }
+            else [[-1, '◀'], [1, '▶']].forEach(function (t) { s += P.glow(ox + t[0] * 44, oy - 4, 9, '#fff3a6', 0.7) + D.pic(X.pick(), ox + t[0] * 44, oy - 4, 10, 'class="k-bob"'); });
+            if (done) s += pill(50, oy - 17, r.deg + '°', '#12b88a', 6.6); V.set(s);
+          },
+          point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null; if (d.s !== r.side) return [r.left ? 14 : 35, 117]; var v = r.deg - d.n; return !v ? null : v >= 30 ? [92, 117] : v > 0 ? [73, 117] : [55, 117]; },
+          miss: function () { look = true; var p = d.s ? here(R + 5) : [50, 60]; fx.boom(st, 'splash', clip(p[0], 6, 94), clip(p[1], 30, 90), { n: 16 }); X.say(d.s === r.side ? 'Good start! But stop right at the orange light.' : d.n === 180 - r.deg ? 'You walked in from the far side! That is the other part.' : 'Start at the white ray. It says 0 there.'); X.later(4800, function () { look = false; X.say(X.askFor()); }); },
+          win: function () { X.say(r.deg < 90 ? 'Measured! Narrower than a square corner.' : 'Measured! Wider than a square corner.'); var p = here(R + 5); fx.boom(st, 'spark', p[0], p[1], { n: 30, colors: ['#fff3a6', '#ffffff', '#7dffc8'] }); }
+        };
+      }
+    },
     part: {
       read: function (o, bad) { var k = o.known || [], sum = k.reduce(function (a, b) { return a + b; }, 0), ans = o.whole - sum, ok = function (v) { return typeof v === 'number' && v % 5 === 0 && v > 0 && v <= 360 - sum; }; if ([90, 180, 360].indexOf(o.whole) < 0 || !k.length || !ok(ans) || !ok(o.trap) || o.trap === ans) bad('needs `whole` (90, 180, 360), `known` (a list in fives) and a different `trap` that fits in the circle'); return { whole: o.whole, known: k, sum: sum, ans: ans, trap: o.trap, fog: !!o.fog }; },
       data: function () { return { n: 0 }; }, say: 'Open your light. Fill only the dark part.', action: 'Light it!',
@@ -264,7 +299,7 @@
       host: '🌟', hostLabel: 'Little Light', emoji: '🌟', done: 'The sky is dancing for you!', last: 'Last light. You can do it!', askSize: 4.5, cheerAt: [50, 30],
       read: function (o, name) { if (!KIND[o.kind]) fail('lighthouse', name + ' needs a `kind`: ' + Object.keys(KIND).join(', ')); var r = KIND[o.kind].read(o, function (t) { fail('lighthouse', name + ' ' + t); }); r.kind = o.kind; return r; },
       data: function (G) { return of(G).data(G.r); }, say: function (G) { return val(of(G).say, G.r); }, ask: function (G) { return val(of(G).ask, G.r); }, action: function (G) { return of(G).action; }, win: function (G) { return val(of(G).win, G.r); }, why: function (G) { return val(of(G).why, G.r); },
-      steps: function (G, slip) { return of(G).steps(G.r, slip); }, lesson: function (G) { return KIND[G.r.kind].lesson(G.r); }, check: function (r, d) { return KIND[r.kind].check(r, d); }, trap: function (r, d) { return KIND[r.kind].trap(r, d); },
+      steps: function (G, slip) { return of(G).steps(G.r, slip); }, lesson: function (G) { return KIND[G.r.kind].lesson(G.r); }, check: function (r, d) { return KIND[r.kind].check(r, d); }, trap: function (r, d) { return KIND[r.kind].trap(r, d); }, ready: function (r, d) { var k = KIND[r.kind]; return k.ready ? k.ready(r, d) : d.moved; },
       scene: function (X) {
         var st = X.stage, B = K.view(X, 0, 0, 100, 124, 2, true), V = K.view(X, 0, 26, 100, 72, 3, true), taps = 0, seen = -1, me = KIND[X.r.kind].scene(X, V);
         X.play({ html: '<div style="width:100%;height:100%"></div>', w: 44, h: 62, x: 50, y: 66, label: 'The sleepy lighthouse', hand: [60, 74], onTap: function (n) { taps = n; sound(n === 3 ? 'toot' : 'pop'); fx.boom(st, 'spark', 50, 44, { n: 8 + n * 12, colors: ['#fff3a6', '#ffffff'] }); } });
