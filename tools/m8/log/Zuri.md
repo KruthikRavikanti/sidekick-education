@@ -8,3 +8,9 @@
 - Finale: 84 drones leave the pad and draw a pigeon (the running joke).
 - Weak: in Proportional or Not a child who only looks for "hits" can win without saying the word proportional aloud. Drones sit close together when
   numbers are small. Real fingers not tested, only the robot and pictures. The number tile in Write the Rule can be slid but nothing says so.
+
+## Drop Day (pricecut.js, extended), 2 new games
+- Percent of the Wall (6.RP.A.3-4): new job `wall`. Spray p% of a wall of shoe boxes; ten rows, so a row is 10%. Half walls and double walls show "per 100".
+- Resale Watch (7.RP.A.3-1): new job `was` / `now`. Hook a percent tape on the old or the new price and read the change on it. Up, down and 100% up.
+- Percent Off kept as it was, plus an "in line" counter and grandma lines for every game in the world.
+- Weak: on a 200-box wall a box is only 3.9 units wide, so a finger lands near, not on, the box (the + 1 and − 1 keys fix it). Resale Watch never goes past 100% up.
