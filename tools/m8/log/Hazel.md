@@ -36,6 +36,6 @@ Test setup: this cloud session has its own Chromium, so setup.sh was not run. I 
 
 ## All my worlds
 - Every kind of round has its own `lesson` and `how` lines. The opening example ran to the end in all 28 games; I looked at the pictures of four of them.
-- New rule, a tap must land on the real thing: done in Coin Wash, Popcorn Boxes, Snowball Roll, Goat Climb and Domino Night (tapping empty space does nothing; six rounds tried with real taps). NOT done in Firefly Night: a tap anywhere in the sky still catches one in teen-numbers, ten-plus-some, fill-the-ten and digit-lights. `K.flock` was not on the branch yet and the note says the lead has firefly.js open, so I left that file alone.
+- New rule, a tap must land on the real thing: done in Coin Wash, Popcorn Boxes, Snowball Roll, Goat Climb and Domino Night (tapping empty space does nothing; six rounds tried with real taps). In Firefly Night the lead did it with `K.flock`; I re-checked its games on the merged file.
 - Expedition (given to me at 2:28 PM): not started, because the 2:50 PM note says claim nothing new. It is free for someone else.
 - Nothing here was played by a child, on a real phone, or with sound on. Everything I know comes from the robot and still pictures.

@@ -118,7 +118,7 @@
             s += D.path('M20 89q30 -5 60 0 3 9 -9 11.4 -21 3 -42 0 -12 -2.4 -9 -11.4z', '#4f9a5c', 'stroke="#2f6b43" stroke-width=".6"') + D.path('M22 90.4q28 -3.6 56 0M50 88v13M35 88.6l4 12M65 88.6l-4 12', 'none', 'stroke="#8fd08a" stroke-width=".5" opacity=".8"') + D.path('M80 89q8 -1 12 -6', 'none', 'stroke="#2f6b43" stroke-width="1.6"');
             if (!go) for (i = 0; i < d.n; i++) { var b = cup(i); s += bug(b[0], b[1], 2, true, i === last && !fx.calm ? 'class="k-pop" style="animation-delay:.36s"' : ''); }
             for (i = 0; i < out; i++) s += bug(12 + (i * 29) % 78, 46 + (i % 2) * 4.6, 2.2, true, 'class="k-shake" style="animation-iteration-count:9;animation-delay:-' + i * 0.13 + 's"');
-            return s + P.plank(50, 85.6, 26, 6, 'holds 10', 3.8) + K.txt(26, 96, 'net', 4, '#eaffdc') + D.pic(X.pick(), 91, 80, 7); },
+            return s + P.plank(50, 85.6, 26, 6, 'holds 10', 3.8) + K.txt(75.4, 96, 'net', 4, '#eaffdc') + D.pic(X.pick(), 91, 80, 7); },
           point: function () { return X.teach >= 2 || (X.teach >= 1 && !d.moved) ? d.n < r.ans ? [52, 42] : d.n > r.ans ? [58, 115] : null : null; },
           miss: function () { inn = true; if (d.n > r.ans) { fx.shake(st, 0.8); X.say('Bonk! ' + (d.n - r.ans) + ' did not fit. Count the empty spots!'); } else X.say('Still ' + (r.ans - d.n) + ' empty! Catch a few more.'); soon(X, 4600, function () { inn = false; }); },
           win: function () { inn = true; sound('ding'); fx.boom(st, 'ring', 50, 68, { colors: ['#ffe082'], size: 2 }); fx.boom(st, 'spark', 50, 68, { n: 40, size: 1.2 }); fx.punch(st, 50, 68, 1.07); X.say('A full ten! ' + r.start + ' and ' + r.ans + '.'); }
