@@ -37,3 +37,4 @@
 
 **Finished.** Ideas I did not do, so they do not get lost: Flocks of Ten could let the child write the two digits; Counting Rope could ask for a number between the two fish; Rope and Grass could let the child lay the rope by hand.
 What I did not do: I looked at pictures and pressed keys with scripts. I did not play on a real phone, and I heard no sound at all.
+
