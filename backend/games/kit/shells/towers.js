@@ -46,6 +46,12 @@
       action: function (G) { return G.r.mean ? 'Level them!' : 'Crown it!'; },
       win: function (G) { var r = G.r; return r.mean ? 'Yes! ' + r.sum + ' blocks shared by ' + r.n + ' towers is ' + r.ans + ' each.' : 'Yes! In order, the middle one is ' + r.ans + '.'; },
       why: function (G) { var r = G.r; return r.mean ? 'The fair share is all the blocks shared out equally: ' + r.sum + ' blocks for ' + r.n + ' towers.' : 'Put them in order first. The middle only counts when they go from shortest to tallest.'; },
+      // `how` says what to do in the opening example; `lesson` teaches why, after two misses
+      how: function (G) { var r = G.r; return r.mean ? ['The orange line is how tall every tower will be.', { at: 1, say: 'Move it up. Blocks above it must fill the holes under it.' }] : ['Tap the shortest tower first. It hops down.', { at: 1, say: 'Then the next shortest, all the way to the tallest.' }, { at: r.n, say: 'The one in the middle gets the crown!' }]; },
+      lesson: function (G) {
+        var r = G.r, give = 0, half = (r.n - 1) / 2; if (r.mean) { r.towers.forEach(function (t) { give += Math.max(0, t - r.ans); }); return ['Tall towers give. Short towers get. That is fair!', { at: 1, say: r.towers.join(' + ') + ' is ' + r.sum + ' blocks. Share with ' + r.n + ': ' + r.ans + ' each.' }, { at: r.ans, say: give + ' above the line, ' + give + (give === 1 ? ' hole' : ' holes') + ' under it. A perfect fit!' }]; }
+        return ['They stand in a jumble. Now the middle means nothing!', { at: 1, say: 'Line them up: ' + r.asc.split('').map(function (i) { return r.line[i]; }).join(', ') + '.' }, { at: r.n, say: half + (half === 1 ? ' is' : ' are') + ' shorter, ' + half + (half === 1 ? ' is' : ' are') + ' taller. So ' + r.ans + ' is the middle.' }];
+      },
       steps: function (G, slip) { var r = G.r; if (r.mean) return [{ tap: 'more', times: slip ? r.trap : r.ans }]; return (slip ? r.nat : r.asc).split('').map(function (i) { return { tap: 't' + i }; }); },
       check: function (r, d) { return r.mean ? d.L === r.ans : d.row === r.asc || d.row === r.desc; }, trap: function (r, d) { return r.mean ? d.L === r.trap : d.row === r.nat; },
       ready: function (r, d) { return r.mean ? d.L > 0 : d.row.length === r.n; },
@@ -70,10 +76,10 @@
                 if (flat) for (j = top; j < d.L; j++) { var fill = spare > 0; if (fill) spare -= 1; out += '<rect x="' + x0(i) + '" y="' + (base - (j + 1) * B) + '" width="11" height="' + (B - 0.4) + '" rx=".9" fill="' + (fill ? '#ffffff' : 'none') + '" stroke="' + (fill ? INK : '#e03131') + '" stroke-width=".4" stroke-dasharray="' + (fill ? '0' : '1.4 1') + '"/>' + (fill ? '' : K.txt(x0(i) + 5.5, base - (j + 0.25) * B, '?', 3.4, '#e03131')); }
                 if (!flat) out += K.txt(x0(i) + 5.5, base - t * B - 1.6, t, 3.6);
               }
-              if (flat && spare > 0) { for (j = 0; j < Math.min(spare, 8); j++) out += '<rect x="' + (88 + (j % 2) * 5.4) + '" y="' + (base - (Math.floor(j / 2) + 1) * B) + '" width="5" height="' + (B - 0.4) + '" rx=".9" fill="' + c + '" stroke="' + K.LINE + '" stroke-width=".4"/>'; out += K.txt(93, base - Math.ceil(Math.min(spare, 8) / 2) * B - 2, spare + ' left over', 3, '#e03131'); }
+              if (flat && spare > 0) { for (j = 0; j < Math.min(spare, 8); j++) out += '<rect x="' + (88 + (j % 2) * 5.4) + '" y="' + (base - (Math.floor(j / 2) + 1) * B) + '" width="5" height="' + (B - 0.4) + '" rx=".9" fill="' + c + '" stroke="' + K.LINE + '" stroke-width=".4"/>'; out += K.txt(99, base - Math.ceil(Math.min(spare, 8) / 2) * B - 2, spare + ' left over', 3, '#e03131', 'end'); }
               out += '<line x1="2" y1="' + base + '" x2="98" y2="' + base + '" stroke="' + K.LINE + '" stroke-width=".8"/>';
               if (d.L) out += '<line x1="4" y1="' + (base - d.L * B - 0.2) + '" x2="' + (flat && spare > 0 ? 84 : 96) + '" y2="' + (base - d.L * B - 0.2) + '" stroke="#e8590c" stroke-width=".9" stroke-dasharray="2.4 1.4"/>';
-              if (show && d.L && !flat) out += K.txt(50, 5, 'above the line: ' + above + '     holes under it: ' + holes, 3.5, above === holes ? '#2f9e44' : INK);
+              if (show && d.L && !flat) out += K.txt(47, 5, 'above the line: ' + above, 3.5, above === holes ? '#2f9e44' : INK, 'end') + K.txt(53, 5, 'holes under it: ' + holes, 3.5, above === holes ? '#2f9e44' : INK, 'start');
               view.set({ html: X.started() ? '<svg viewBox="0 0 100 66" style="width:100%;height:100%">' + out + '</svg>' : '', w: 100, h: 66 });
               read.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:grid;place-items:center;background:#245a3e;box-shadow:0 0 0 .6cqw #c98a52,0 1.3cqw 1.6cqw rgba(84,40,10,.26);border-radius:99px;font:700 4.5cqw/1 Fredoka,sans-serif;color:#ffd45c">each tower: ' + (d.L || '?') + '</div>', w: 46, h: 10 });
             },

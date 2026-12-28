@@ -3,3 +3,6 @@
 - **Dragon Daycare** (3 games): the lesson counts the jumps from the nose and shows why the number at the tail is too big; half inches come as whole ones first, then the small mark; the chart lesson ends on
   "Look, a tower!". The Xs on the chart are drawn now (the old sign had no picture in our font).
 - **Mystery Lunchbox** (3): "3x is not 34! It is 3 boxes of x.", boxes and loose ones counted apart, and "Loose ones too, or some friends get none!" for 3(x + 2).
+- **Level the Towers** (3): "Tall towers give. Short towers get. That is fair!", then the sum, then blocks above the line against holes under it. The two counts above the picture ran into each other
+  ("above the line: 6 holes under it: 0"); they stand apart now, and "8 left over" is no longer cut off at the edge.
+- **Comic Cutter** (2): every one of the 14 stories has its own three lines that say why that panel must come first ("Nobody takes a bath asleep!").
