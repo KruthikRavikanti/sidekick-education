@@ -12,7 +12,7 @@ Sidekick.game(Sidekick.shell({
     { kind: "fog", gates: [[1, 1], [2, 2]], x: 5, trap: 3 },
     { kind: "fog", gates: [[1, 1], [2, 3]], x: 4, trap: 5 },
     { kind: "fog", gates: [[1, 1], [3, 2]], x: 9, trap: 3 },
-    { kind: "fog", gates: [[0, 7], [2, 6]], x: 8, trap: 5 },
+    { kind: "fog", gates: [[0, 6], [2, 5]], x: 8, trap: 4 },
     { alt: [{ kind: "fog", gates: [[0, 1], [2, 2]], x: 8, trap: 3 }, { kind: "fog", gates: [[1, 0], [2, 2]], x: 4, trap: 4 }, { kind: "fog", gates: [[1, 6], [3, 5]], x: 9, trap: 4 }] }
   ],
 }));

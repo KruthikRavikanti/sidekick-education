@@ -9,10 +9,10 @@ Sidekick.game(Sidekick.shell({
   hint: "Find the box that is deepest inside. Push those two foods together first.",
   tag: "ignores_grouping",
   rounds: [
-    { kind: "cook", order: "(4 + 6) × 3" },
-    { kind: "cook", order: "20 − (8 + 5)" },
-    { kind: "cook", order: "[12 − (2 + 4)] × 3" },
-    { kind: "cook", order: "2 × {20 − [3 × (1 + 4)]}" },
-    { alt: [{ kind: "cook", order: "3 × [14 − (4 + 5)]" }, { kind: "cook", order: "30 − [2 × (3 + 8)]" }, { kind: "cook", order: "{25 − [2 × (3 + 6)]} × 4" }] }
+    { kind: "cook", order: "(4 + 6) × 3", story: "3 guests each want 4 and 6." },
+    { kind: "cook", order: "20 − (8 + 5)", story: "20 treats. 8 and 5 go home." },
+    { kind: "cook", order: "[12 − (2 + 4)] × 3", story: "3 trays of 12 lose 2 and 4 each." },
+    { kind: "cook", order: "2 × {20 − [3 × (1 + 4)]}", story: "2 trays of 20 lose 3 bags each." },
+    { alt: [{ kind: "cook", order: "3 × [14 − (4 + 5)]", story: "3 trays of 14 lose 4 and 5 each." }, { kind: "cook", order: "30 − [2 × (3 + 8)]", story: "2 guests each eat 3 and 8 of 30." }, { kind: "cook", order: "{25 − [2 × (3 + 6)]} × 4", story: "4 trays of 25 lose 2 bags each." }] }
   ],
 }));

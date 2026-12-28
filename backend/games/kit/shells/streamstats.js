@@ -69,7 +69,7 @@
   function face(c, w, h, o) {
     var s = '', ink = T.ink, i, x0, cw, at = c.at || [0, 1, 2], y = function (x) { return c.m * x + c.b; }, m = Math.abs(c.m), sg = c.m < 0 ? '−' : '+';
     if (c.as === 'rule') { s += K.txt(w / 2, h / 2 + (o.hint || o.start ? 0.6 : 2.4), ruleText(c), Math.min(7, (w - 3) / ruleText(c).length / 0.56), ink); if (o.hint) s += K.txt(w / 2, h - 1.4, sg + m + ' for every hour', 3.5, LIME); if (o.start) s += K.txt(w / 2, h - 1.4, 'x = 0 leaves ' + c.b, 3.5, LIME); }
-    if (c.as === 'words') { var t = c.text || (c.b ? ['Began with ' + c.b + ' fans.', (c.m < 0 ? 'Loses ' : 'Gains ') + m + ' an hour.'] : ['Began with no fans.', 'Gains ' + m + ' an hour.']); t.forEach(function (q, j) { s += K.txt(w / 2, h / 2 - 1 + j * 5 - (o.hint || o.start ? 1 : 0), q, Math.min(4, w / q.length / 0.56), o.hint && j === 1 || o.start && j === 0 ? LIME : ink); }); }
+    if (c.as === 'words') { var t = c.text || (c.b ? ['Began with ' + c.b + (c.b === 1 ? ' fan.' : ' fans.'), (c.m < 0 ? 'Loses ' : 'Gains ') + m + ' an hour.'] : ['Began with no fans.', 'Gains ' + m + ' an hour.']); t.forEach(function (q, j) { s += K.txt(w / 2, h / 2 - 1 + j * 5 - (o.hint || o.start ? 1 : 0), q, Math.min(4, w / q.length / 0.56), o.hint && j === 1 || o.start && j === 0 ? LIME : ink); }); }
     if (c.as === 'table') {
       cw = Math.min(11, (w - 8) / at.length); x0 = (w - 7 - cw * at.length) / 2 + 7; var y1 = h / 2 - 6.2 + (o.hint ? 2 : 0);
       s += D.rect(x0 - 7, y1, 7 + cw * at.length, 11.6, 'rgba(255,255,255,.07)', 1.4, 'stroke="rgba(255,255,255,.28)" stroke-width=".3"') + D.line(x0 - 7, y1 + 5.8, x0 + cw * at.length, y1 + 5.8, 'rgba(255,255,255,.28)', 0.3) + K.txt(x0 - 3.6, y1 + 4.3, 'x', 3.8, T.soft) + K.txt(x0 - 3.6, y1 + 10.2, 'y', 3.8, T.soft);
@@ -88,16 +88,17 @@
 
   var SHOWS = {};
   /* ================================================================ show 1: wire */
+  var bareName = function (t) { return t.replace(/^\w, /, ''); }, many = function (t) { return /s$/.test(bareName(t)); }, big1 = function (t) { t = bareName(t); return t.charAt(0).toUpperCase() + t.slice(1); };
   SHOWS.wire = {
     read: function (o, nm) { if (!PLACE[o.scene] || !o.ind || !o.dep || !o.con || typeof o.m !== 'number') fail('streamstats', nm + ' needs scene, ind, dep, con and m'); return { scene: o.scene, ind: o.ind, dep: o.dep, con: o.con, m: o.m, b: o.b || 0, k: o.each || 1, unit: o.unit || ['', ''], eq: o.eq || '', slip: o.slip || '', words: { ind: o.ind, dep: o.dep, con: o.con } }; },
     data: function () { return { set: '', fol: '' }; },
     say: function () { return 'Drag one plate to the dial and one to the screen. One plate stays out.'; },
     ask: function () { return 'What do you set, and what follows?'; },
     action: 'Go live',
-    how: function (r) { return ['The lime box is the dial, the thing you choose: ' + r.ind + '.', { at: 1, say: 'The pink box is the screen, the thing that follows: ' + r.dep + '.' }]; },
-    lesson: function (r) { return ['One of them you choose. The other happens because of it.', 'You choose ' + r.ind + '. Then ' + r.dep + ' follows.', r.ind.charAt(0).toUpperCase() + r.ind.slice(1) + ' goes on the dial. The number that never changes stays out.']; },
-    win: function (r) { return r.dep.charAt(0).toUpperCase() + r.dep.slice(1) + ' depends on ' + r.ind + '.'; },
-    why: function (r) { return 'Ask which one makes the other change. Here that is ' + r.ind + '. Put it on the dial.'; },
+    how: function (r) { return ['You choose the ' + bareName(r.ind) + '. Put it on the dial.', { at: 1, say: 'The ' + bareName(r.dep) + ' will follow. Put it on the screen.' }]; },
+    lesson: function (r) { return ['One of them you choose. The other happens because of it.', 'You choose the ' + bareName(r.ind) + '. Then the ' + bareName(r.dep) + (many(r.dep) ? ' follow.' : ' follows.'), 'Put the ' + bareName(r.ind) + ' on the dial. The number that never changes stays out.']; },
+    win: function (r) { return big1(r.dep) + (many(r.dep) ? ' depend on ' : ' depends on ') + bareName(r.ind) + '.'; },
+    why: function (r) { return 'Ask which one makes the other change. Here that is ' + bareName(r.ind) + '. Put it on the dial.'; },
     steps: function (r, slip) { return [{ drag: 'ind', to: slip ? 'fol' : 'set' }, { drag: 'dep', to: slip ? 'set' : 'fol' }]; },
     check: function (r, d) { return d.set === 'ind' && d.fol === 'dep'; }, trap: function (r, d) { return d.set === 'dep' && d.fol === 'ind'; }, ready: function (r, d) { return !!(d.set && d.fol); },
     scene: function (X, M, V) {
@@ -112,7 +113,7 @@
       return {
         begin: function () { [tray, set, fol].forEach(function (z) { z.el.style.visibility = ''; }); },
         draw: function () {
-          var s = '', i, on = both(), ok = right(), ang = -130 + turn * 52, v = r.b + r.m * k, show = function (n, q) { var a = comma(Math.round(n * 10) / 10); return r.unit[q] === '$' ? '$' + a : a + (r.unit[q] === '%' ? '%' : r.unit[q] ? ' ' + r.unit[q] : ''); };
+          var s = '', i, on = both(), ok = right(), ang = -130 + turn * 52, v = r.b + r.m * Math.floor(k + 1e-6), show = function (n, q) { var a = comma(Math.round(n * 10) / 10); return r.unit[q] === '$' ? '$' + a : a + (r.unit[q] === '%' ? '%' : r.unit[q] ? ' ' + r.unit[q] : ''); };
           s += '<clipPath id="ssc"><rect x="4" y="34" width="92" height="26" rx="2.400"/></clipPath><g clip-path="url(#ssc)">' + PLACE[r.scene](k) + '</g>' + D.rect(4, 34, 92, 26, 'none', 2.4, 'stroke="rgba(255,255,255,.3)" stroke-width=".4"');
           if (r.eq) s += D.rect(50 - r.eq.length * 1.55 - 3, 35.4, r.eq.length * 3.1 + 6, 8.4, 'rgba(4,20,31,.9)', 2) + K.txt(50, 41.8, r.eq, 5.6, LIME);
           [[5, 'set', LIME, formal ? 'independent' : 'You set this'], [57, 'fol', PINK, formal ? 'dependent' : 'This follows']].forEach(function (q) { s += K.txt(q[0] + 19, 64.2, q[3], 3.5, q[2]) + D.rect(q[0], 65.6, 38, 12.4, d[q[1]] ? P.mix(q[2], '#061722', 0.72) : 'rgba(255,255,255,.05)', 2.2, 'stroke="' + q[2] + '" stroke-width=".6"' + (d[q[1]] ? '' : ' stroke-dasharray="2 1.500"')); });
@@ -120,7 +121,7 @@
           // the dial and the screen
           s += D.line(8, 86, 40, 86, on ? LIME : 'rgba(255,255,255,.18)', 1.2); for (i = 0; i <= 5; i++) s += D.circ(8 + i * 6.4, 86, 0.8, on ? '#eaffb0' : 'rgba(255,255,255,.3)');
           if (on) { s += D.circ(8 + turn * 6.4, 86, 2.6, LIME) + D.circ(8 + turn * 6.4, 86, 1, '#0c2a39'); s += K.txt(24, 82.4, d.set === 'con' ? 'stuck' : show(ok ? k * r.k : turn, ok ? 0 : 1).replace(/^(\d+)\.\d+/, '$1'), 4, '#ffffff'); }
-          s += D.rect(57, 79.4, 38, 10.4, '#02090e', 1.8, 'stroke="' + (on ? PINK : 'rgba(255,255,255,.18)') + '" stroke-width=".5"'); if (on) s += ok ? K.txt(76, 87, show(Math.round(v), 1), 6, '#ffd3e6') : K.txt(76, 86.3, turn > 0 ? 'nothing happens' : '...', 3.6, '#ffd3e6');
+          s += D.rect(57, 79.4, 38, 10.4, '#02090e', 1.8, 'stroke="' + (on ? PINK : 'rgba(255,255,255,.18)') + '" stroke-width=".5"'); if (!on) s += K.txt(24, 83.4, 'the dial', 3.5, T.soft) + K.txt(76, 86, 'the screen', 3.5, T.soft); if (on) s += ok ? K.txt(76, 87, show(Math.round(v), 1), 6, '#ffd3e6') : K.txt(76, 86.3, turn > 0 ? 'nothing happens' : '...', 3.6, '#ffd3e6');
           V.set(bar(X, M) + s);
         },
         point: function () { if (X.teach < 1 && !X.help) return null; if (!d.set && !d.fol || d.set === 'dep' || d.set === 'con') { if (d.set && d.set !== 'ind') return [24, 72]; return [plates.ind.x, 107]; } if (d.set === 'ind' && d.fol !== 'dep') return X.teach >= 2 || X.help ? [plates.dep.x, plates.dep.y] : null; return null; },
