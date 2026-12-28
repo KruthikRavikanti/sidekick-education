@@ -10,14 +10,14 @@ Sidekick.game(Sidekick.shell({
   tag: "weak_is_not_none",
   tone: 1,
   rounds: [
-    { wrap: "up", seed: 2, trap: [0, 0, 2], why: "A blob holds anything. These dots climb, so tilt the tube with them." },
-    { wrap: "down", loose: true, seed: 5, x: ["days", 10, 1] },
-    { wrap: "arch", seed: 3, x: ["size", 16, 2], y: ["pairs sold", 100, 10], trap: [0, 0, 2], hint: "Middle sizes sell the most. One straight tilt cannot follow that." },
-    { wrap: "none", seed: 1, x: ["size", 16, 2], y: ["hype", 10, 1], trap: [1, 0, 2], hint: "Look at the four corners. Are any of them empty?" },
+    { wrap: "up", seed: 2, ask: "Does more hype mean a higher price? Wrap the dots tight.", trap: [0, 0, 2], why: "A blob holds anything. These dots climb, so tilt the tube with them." },
+    { wrap: "down", loose: true, seed: 5, ask: "Do old drops get cheaper? Wrap the dots tight.", x: ["days", 10, 1] },
+    { wrap: "arch", seed: 3, ask: "Which sizes sell the most? Wrap the dots tight.", x: ["size", 16, 2], y: ["pairs sold", 100, 10], trap: [0, 0, 2], hint: "Middle sizes sell the most. One straight tilt cannot follow that." },
+    { wrap: "none", seed: 1, ask: "Do big shoes get more hype? Wrap the dots tight.", x: ["size", 16, 2], y: ["hype", 10, 1], trap: [1, 0, 2], hint: "Look at the four corners. Are any of them empty?" },
     { alt: [
-      { wrap: "down", loose: true, seed: 7, x: ["days", 10, 1] },
-      { wrap: "up", loose: true, seed: 4 },
-      { wrap: "soar", seed: 6, trap: [1, 0, 2] }
+      { wrap: "down", loose: true, seed: 7, ask: "Do old drops get cheaper next door too? Wrap them tight.", x: ["days", 10, 1] },
+      { wrap: "up", loose: true, seed: 4, ask: "Does hype move prices next door too? Wrap them tight." },
+      { wrap: "soar", seed: 6, ask: "What if the hype explodes? Wrap the dots tight.", trap: [1, 0, 2] }
     ] }
   ],
 }));

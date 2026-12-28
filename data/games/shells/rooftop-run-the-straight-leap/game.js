@@ -10,14 +10,14 @@ Sidekick.game(Sidekick.shell({
   tag: "adds_the_legs",
   gear: ["🎧", "🪁", "🛹", "🧢", "📻", "🎒"],
   rounds: [
-    { leap: [[1, 2], [4, 6]], trap: 7 },
-    { leap: [[1, 1], [7, 9]], trap: 14 },
-    { leap: [[-2, 1], [3, 13]], trap: 17, hint: "Legs first. How far is it from −2 to 3, and from 1 to 13?" },
-    { leap: [[-6, 5], [6, -4]], trap: 21, hint: "The legs are 12 and 9. Square them, add them, find the side." },
+    { leap: [[1, 2], [4, 6]], ask: "A paper plane is stuck on B. How long is the cable?", trap: 7 },
+    { leap: [[1, 1], [7, 9]], ask: "Movie night on roof B! How long is the straight cable?", trap: 14 },
+    { leap: [[-2, 1], [3, 13]], ask: "Drummer on A, drums on B. How long is the straight cable?", trap: 17, hint: "Legs first. How far is it from −2 to 3, and from 1 to 13?" },
+    { leap: [[-6, 5], [6, -4]], ask: "Ice cream is melting on B. How long is the straight cable?", trap: 21, hint: "The legs are 12 and 9. Square them, add them, find the side." },
     { alt: [
-      { leap: [[5, -3], [-3, 3]], trap: 14 },
-      { leap: [[-1, -2], [4, 10]], trap: 17 },
-      { leap: [[-5, 9], [7, 4]], trap: 17 }
+      { leap: [[5, -3], [-3, 3]], ask: "B forgot the speakers. How long is the straight cable?", trap: 14 },
+      { leap: [[-1, -2], [4, 10]], ask: "Best fireworks are from B. How long is the straight cable?", trap: 17 },
+      { leap: [[-5, 9], [7, 4]], ask: "Cake on A, birthday on B. How long is the straight cable?", trap: 17 }
     ] }
   ],
 }));

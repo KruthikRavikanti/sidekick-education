@@ -42,7 +42,7 @@
     s += D.path('M0 ' + (t + 24.4) + 'Q25 ' + (t + 29) + ' 50 ' + (t + 25) + 'T100 ' + (t + 24.4), 'none', 'stroke="#2b0d26" stroke-width=".5"'); for (i = 0; i < 12; i++) { var bx = 4 + i * 8.4, by = t + 25.4 + Math.abs(Math.sin(bx / 50 * PI)) * 1.3; s += D.circ(bx, by + 0.8, 1.9, '#ffe9a8', 'opacity=".22"') + D.circ(bx, by + 0.8, 0.75, '#fff3c4'); }
     return s;
   } });
-  var CREW = ['#ff6a3d', '#ffd23f', '#a98bff', '#ff4d7d', '#4aa8ff', '#ff9ad5'];
+  var CREW = { '🔥': ['#ff6a3d', 'Orange'], '⭐': ['#ffd23f', 'Yellow'], '🌙': ['#a98bff', 'Purple'], '🍉': ['#ff4d6d', 'Red'], '🌊': ['#4aa8ff', 'Blue'], '🌸': ['#ff9ad5', 'Pink'] }, crew = function (e) { return CREW[e] || CREW['🔥']; };
 
   // ---- moves
   var rot = function (v, a) { a = a * PI / 180; return [v[0] * Math.cos(a) - v[1] * Math.sin(a), v[0] * Math.sin(a) + v[1] * Math.cos(a)]; };
@@ -105,6 +105,8 @@
         if (r.kind === 'steps') return 'Pick one dancer. Follow that same dancer from the start to the teal mark.';
         return Math.abs(r.turn) === 180 ? 'Half a turn goes straight through the middle. Both numbers swap sides.' : 'Follow the arrow. ' + (r.turn > 0 ? 'Counterclockwise' : 'Clockwise') + ' goes the other way.';
       },
+      // "Watch one first!": what the parts are and what to do
+      how: function (G) { return { pole: ['Orange is the crew now. Teal waits where they land.', 'Drag the teal pole longer. Then press Dance it and watch.'], fan: ['Orange is the fan now. Teal waits where it lands.', 'Drag the teal fan open. Each fold is 10 degrees.'], lanes: ['Lane 1 has landed already. Lane 2 is the teal one.', 'Drag its ends, A and B. Count the tiles in between.'], steps: ['The crew must reach the teal marks: A to A, B to B, C to C.', 'Pick a step. Then drag on the floor, or use the arrows.'], spin: ['The dancer rides the arm round the middle.', 'Drag the light to the tile where she will land.'] }[G.r.kind].map(function (t) { return t.replace('Orange', crew(G.PICKS[G.memo.kind])[1]); }); },
       // "Let's do one together": the idea from zero, with the numbers of the round
       lesson: function (G) {
         var r = G.r, a = r.ans, m = r.move, low = function (s) { return s.charAt(0).toLowerCase() + s.slice(1); };
@@ -142,7 +144,7 @@
 
   var scene = function (X) {
     var r = X.r, st = X.stage, d = X.d, kind = r.kind, V = K.view(X, 0, 26, 100, 73, 3, true), F = kind === 'steps' ? { u: 4.7, cx: 50, cy: 57 } : { u: 5.4, cx: 50, cy: 62.4 };
-    var taps = 0, act = null, zoom = 1, lit = false, shades = X.index >= X.total - 1, C = function () { return CREW[X.memo.kind] || CREW[0]; };
+    var taps = 0, act = null, zoom = 1, lit = false, shades = X.index >= X.total - 1, C = function () { return crew(X.pick())[0]; };
     var pt = function (p) { return [F.cx + p[0] * F.u, F.cy - p[1] * F.u]; }, tile = function (x, y) { return [(x - F.cx) / F.u, (F.cy - y) / F.u]; }, lim = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
     X.play({ html: '<div style="width:100%;height:100%"></div>', w: 64, h: 60, x: 50, y: 62, label: 'The record', hand: [60, 70], onTap: function (n) { taps = n; fx.boom(st, 'ring', 50, 62, { colors: [C()], size: 1 + n * 0.6 }); fx.punch(st, 50, 62, 1.03); } });
 
