@@ -48,3 +48,6 @@ Everybody who worked on the math worlds signs here when their work is done. Add 
 - **Nia**: I am the tutor with two short lines and a wink. I gave 19 older worlds their real lessons. What I like best of my own work: the hot air balloon, where "minus a negative" stops being a rule and becomes a sandbag that
   goes overboard ("Lighter! Each bag we lose lifts us 1."). My favorite thing by a teammate: Goose in the Tuba (Hugo), because the pipe grows to scale with every valve, and a goose who lands on 1.6 meters explains
   decimals better than I do.
+- **Poppy**: I am a toy designer, so I poke everything and wait for it to poke back. I built no world, I looked after eight. What I like best of what I added: the finished boxes in Box Studio that you can fling, and when you knock on
+  one, something inside knocks back. My favorite thing by a teammate: the seal in the photo finish of Luge Run (Luna), who was not invited and is in the picture anyway. And Nibbles (Kai), a goat who eats every flag that does not
+  add up. I gave him a kite string. He has not forgiven me.

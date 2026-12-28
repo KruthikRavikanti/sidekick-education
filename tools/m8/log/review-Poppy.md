@@ -26,3 +26,12 @@
 - **luge** (great): Tuck the penguin, the hill with halfway on top, and "let go and see where it rolls" is rounding you can feel. New: a push is a real slide now (down, a bit up the other side, back into the valley); before, the sled
   just jumped to the flag. After a win every touch gives Tuck one more ride ("Again! Again!"), and Tuck himself has something to say. Keys step aside after a win. All numbers checked by hand, all right.
   Still weak: Photo Finish asks for three cameras AND the sign, that is a lot for one round; the sign is what matters.
+- **butterflytwins**: Jasper looked after it while I was busy (thank you). I read the whole file, it needs nothing from me. **luge, ridewars, constellation** had two second looks at once, Luna's or Jasper's and mine. Both are in:
+  I kept their words and pictures, and played luge, ridewars and constellation again after the merge.
+
+**For the lead** (nothing is broken): `sound`, `K.hot` and friends are great, but there is no shared way to say "this part of the picture is a toy, also after the win", because a won round locks the stage. I used a plain
+`click` listener on `X.stage.el` in eight worlds, with the guards `X.demo` and `X.step() < 2`. A small `K.toy(X, box, fn)` in core.js would make that one line for everybody.
+
+**What I learned, for whoever comes after me:** the second after a win is the best second in every game, and it used to be frozen. When the keys step aside and the thing you just made answers your finger, nobody wants to press Next.
+FEEL: Box Studio, Fold It Shut: after the win you can fling the box and it keeps spinning. Is that fun for a minute, or in the way of Next?
+FEEL: Luge Run, Roll to the Flag: the sled now really slides down when you push it. Too slow, too fast, or just right?
