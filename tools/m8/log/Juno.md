@@ -8,3 +8,10 @@ Playwright prints its own error when service workers are blocked inside the sand
 - Weak: in Join the Engines there are six small keys under the grid (dragging is nicer). Match, Then Add only has engines one apart,
   so 5 x 10^6 + 4 x 10^4 is not covered. Powers in the plain text lines (win, why) are small characters.
 - Untested: real fingers on a real phone, and sound.
+
+## Downhill (`downhill.js`), 5 games, grade 8
+- How Far in One? (8.EE.B.5-1), Lift Race (8.EE.B.5-2), Gates in the Fog (8.EE.B.6-1), Night Groomer (8.EE.B.6-2), The Start Hut (8.EE.B.6-3).
+- The graph is the mountain: snow fills the space under the line. A snowman, Gary, is built one piece a round and skis away in the last one.
+- Weak: How Far in One? has six small keys (dragging the flag and the pole is nicer). Lift Race has two small charts, so its labels sit close
+  to the handles on a phone. Gary is small at the bottom right until the last round.
+- Untested: real fingers, sound, screen readers.

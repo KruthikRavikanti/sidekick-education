@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.EE.B.6-3",
+  "title": "Downhill: The Start Hut",
+  "emoji": "🛖",
+  "premise": "Every run has a start hut and a tilt. Set both, read the rule, and drop in.",
+  "idea": "The child slides a start hut up the y-axis and tilts the mountain that hangs from it, and the rule writes itself: the hut is b, the tilt is m. Swapping the two builds a very different mountain. One hut stands under water level, for a negative start.",
+  "author": "Claude (shell)",
+  "shell": "downhill"
+}

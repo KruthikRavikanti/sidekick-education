@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.EE.B.5-2",
+  "title": "Downhill: Lift Race",
+  "emoji": "🥇",
+  "premise": "One lift has a rule, one has a table. Tilt both hills to the same scale and see who really wins.",
+  "idea": "Two hills stand side by side on one scale. Each has a card in a different form: a rule, a table or a sentence. The child tilts each hill to match its card, which means finding the amount for 1, and then gives the medal. Big numbers on a card do not fool a hill.",
+  "author": "Claude (shell)",
+  "shell": "downhill"
+}
