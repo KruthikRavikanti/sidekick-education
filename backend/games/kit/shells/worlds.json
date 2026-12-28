@@ -13687,14 +13687,16 @@
  },
  "jelly": {
   "name": "Jelly Tower",
-  "oneLine": "Pour equal layers of jelly into molds of any base and fill in how much the mold holds.",
+  "oneLine": "Fill a pan with cubes for one layer, pour it into the mold once for every layer, lift the mold and bounce.",
   "actions": [
    "pour",
-   "write"
+   "group",
+   "build"
   ],
   "models": [
    "solid",
    "unit-cubes",
+   "equal-groups",
    "circle"
   ],
   "topics": [
@@ -13712,18 +13714,21 @@
    "kitchen-food"
   ],
   "moods": [
-   "cozy",
+   "silly",
    "builder"
   ],
   "tone": "playful",
   "heroes": [
-   "a penguin who makes jelly"
+   "a penguin who bounces on jelly",
+   "a jelly with a face"
   ],
   "things": [
    "jelly mold",
+   "pan of cubes",
    "jelly layer",
-   "base shape",
-   "height mark"
+   "height mark",
+   "jelly tower",
+   "party table"
   ],
   "shows": "Volume is one layer, as big as the base, times the number of layers.",
   "bestFor": "volume of boxes, prisms and cylinders as base times height",
@@ -13735,7 +13740,7 @@
   },
   "kinds": {
    "base": {
-    "does": "A box with a rectangle base; pour the layers and fill in the cubes.",
+    "does": "A box mold: put one layer of cubes in the pan, pour it once for every layer, lift the mold.",
     "keys": [
      "base",
      "tall",
@@ -13743,11 +13748,12 @@
     ],
     "actions": [
      "pour",
-     "write"
+     "group"
     ],
     "models": [
      "solid",
-     "unit-cubes"
+     "unit-cubes",
+     "equal-groups"
     ],
     "topics": [
      "volume-surface-area",
@@ -13759,7 +13765,7 @@
     ]
    },
    "area": {
-    "does": "A mold with an odd base whose area is given; pour the layers and fill in the volume.",
+    "does": "A mold with an odd base whose squares are given: that many cubes in the pan, poured once for every layer.",
     "keys": [
      "area",
      "tall",
@@ -13767,11 +13773,12 @@
     ],
     "actions": [
      "pour",
-     "write"
+     "group"
     ],
     "models": [
      "solid",
-     "unit-cubes"
+     "unit-cubes",
+     "equal-groups"
     ],
     "topics": [
      "volume-surface-area",
@@ -13783,7 +13790,7 @@
     ]
    },
    "tri": {
-    "does": "A mold with a triangle base, half of base times height; pour and fill in the volume.",
+    "does": "A cake slice mold, half of base times height: fill the pan for one layer and pour once for every layer.",
     "keys": [
      "tri",
      "tall",
@@ -13791,10 +13798,11 @@
     ],
     "actions": [
      "pour",
-     "write"
+     "group"
     ],
     "models": [
-     "solid"
+     "solid",
+     "equal-groups"
     ],
     "topics": [
      "volume-surface-area",
@@ -13807,7 +13815,7 @@
     ]
    },
    "cyl": {
-    "does": "A round mold with its radius or the way across; fill in the number that goes with π.",
+    "does": "A round mold with its radius or the way across: every drop in the pan is worth π, poured once for every layer.",
     "keys": [
      "cyl",
      "tall",
@@ -13816,11 +13824,12 @@
     ],
     "actions": [
      "pour",
-     "write"
+     "group"
     ],
     "models": [
      "solid",
-     "circle"
+     "circle",
+     "equal-groups"
     ],
     "topics": [
      "volume-surface-area",

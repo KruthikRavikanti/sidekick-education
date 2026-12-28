@@ -5,7 +5,7 @@ Sidekick.game(Sidekick.shell({
   shell: "jelly",
   title: "Jelly Tower: Any Base",
   emoji: "🍮",
-  premise: "These molds have odd bases: a zigzag, a triangle. The trick still works!",
+  premise: "Penguin found odd molds: a crooked one, a slice of cake. The trick with the layers still works!",
   outro: "Any mold that is the same all the way up: base × height.",
   hint: "How big is ONE layer? Then: how many layers?",
   tag: "base_is_not_a_length",

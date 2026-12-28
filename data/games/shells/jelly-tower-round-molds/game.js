@@ -1,5 +1,5 @@
 // Jelly Tower: Round Molds. Skill 8.G.C.9-1.
-// The volume of a cylinder as a circle layer times the height: the dial is the number in front of π, and some molds give the way across instead of the radius.
+// The volume of a cylinder as a circle layer times the height: every drop in the pan is worth π, so one layer is r × r drops, poured once for every layer. Some molds give the way across instead of the radius.
 // The known slip: squaring the whole way across instead of the radius, or using 2 × r for the layer
 Sidekick.game(Sidekick.shell({
   shell: "jelly",
