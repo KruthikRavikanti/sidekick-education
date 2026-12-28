@@ -50,7 +50,8 @@
       },
       data: function (G) { var p = []; while (p.length < G.r.g) p.push(0); return { p: p }; },
       say: function (G) { return 'Drag the mouse! The mammoths run away from him. Too many inside? Tap one to send it out. Tap a sign to call one in.'; },
-      ask: function (G) { var r = G.r; return r.kind === 'share' ? r.n + ' mammoths, ' + r.g + ' pens. Put the same number in each!' : 'Bring {' + r.a + '/' + r.b + '} of the ' + r.n + ' mammoths inside!'; },
+      // a small reason for every herd; the win line finishes the story
+      ask: function (G) { var r = G.r, i = G.index % 5; return r.kind === 'share' ? ['Brrr! ', 'Snow is coming! ', 'Bedtime! ', 'Soup time! ', 'Big storm! '][i] + r.n + ' mammoths, ' + r.g + ' warm pens. The same in each!' : ['Soup is ready! ', 'Bath time! ', 'Nap time! ', 'Haircuts! ', 'Story time! '][i] + 'Bring in {' + r.a + '/' + r.b + '} of the ' + r.n + ' mammoths.'; },
       action: 'Close gates!',
       win: function (G) { var r = G.r; return r.kind === 'share' ? r.n + ' ÷ ' + r.g + ' = ' + r.ans + '. Each pen gets ' + r.ans + '!' : r.n + ' ÷ ' + r.b + ' = ' + r.n / r.b + (r.a > 1 ? ', and ' + r.a + ' × ' + r.n / r.b + ' = ' + r.ans : '') + '. That is ' + r.a + '/' + r.b + ' of ' + r.n + '.'; },
       why: function (G) { var r = G.r; return r.kind === 'share' ? 'Sharing is not taking away. All ' + r.n + ' go in, the same in each pen.' : r.a > 1 ? 'That is only 1/' + r.b + '. You need ' + r.a + ' of those groups!' : 'Make ' + r.b + ' equal groups first. Then bring in just one.'; },
@@ -139,12 +140,12 @@
           },
           miss: function () {
             go = true; down = null; lined = false; X.wave += 1; var o = out(), hi = Math.max.apply(null, d.p), lo = Math.min.apply(null, d.p), t; fx.shake(st, 1.400); sound('chop');
-            if (share) { t = hi === r.n - r.g && !lo && r.g > 1 && d.p.filter(Boolean).length === 1 ? 'Squish! ' + hi + ' in one pen, and ' + o + ' still cold!' : hi !== lo ? 'Not fair! One pen has ' + hi + ', another has ' + lo + '.' : 'Same in each, but ' + o + ' still in the snow. Brrr!'; }
+            if (share) { t = hi === r.n - r.g && !lo && r.g > 1 && d.p.filter(Boolean).length === 1 ? 'Squish! ' + hi + ' in one pen, and ' + o + ' still cold!' : hi !== lo ? 'Hey, not fair! One pen has ' + hi + ', another has ' + lo + '.' : 'Same in each, but ' + o + ' still in the snow. Brrr!'; }
             else t = d.p[0] < r.ans ? (r.a > 1 && d.p[0] === r.n / r.b ? 'That is one group. Bring in ' + r.a + ' groups!' : 'Brrr! Some more belong inside.') : 'Squish! Too many are inside.';
             herd.forEach(function (m) { if (share ? m.pen < 0 || d.p[m.pen] > r.ans : d.p[0] > r.ans ? m.pen === 0 : m.pen < 0) { m.panic = 1.200; m.hop = 1; } }); X.say(t); X.later(4200, function () { go = false; X.say(X.askFor()); });
           },
           win: function () {
-            go = true; party = true; X.memo.warm += r.n; X.say(share ? 'All fair and all warm! ' + r.ans + ' in each pen.' : 'Just right! ' + many(r.ans) + ' inside.'); fx.boom(st, 'smoke', 50, B, { n: 24, colors: ['#ffffff', '#e6f3ff'] });
+            go = true; party = true; X.memo.warm += r.n; X.say(share ? r.ans + ' in each pen. ' + ['All warm! Nibble feels huge.', 'All warm, and very fluffy!', 'Shh! Somebody snores already.', 'Slurp! They eat with their noses.', 'Let it snow! Nobody is cold.'][X.index % 5] : r.ans + ' mammoths ' + ['eat soup. With their noses!', 'in one bathtub. SPLASH!', 'snore. The mountain shakes!', 'get a haircut. Who is who?', 'listen. One cries at the end.'][X.index % 5]); fx.boom(st, 'smoke', 50, B, { n: 24, colors: ['#ffffff', '#e6f3ff'] });
             pens.forEach(function (q, i) { X.sk.after(260 + i * 170, function () { sound('toot'); var x = share ? q.g : B + 24, y = share ? B + 10 : 62; fx.note(st, x, y - 8, d.p[i], '#ffffff'); fx.boom(st, 'star', x, y, { n: 14 }); }); }); X.sk.after(900, function () { fx.shake(st, 1.200); fx.boom(st, 'confetti', 50, 90, { n: 50, colors: ['#ffffff', '#ffd166', '#ff8a3d', '#6fb2dc'] }); }); if (X.index === X.total - 1) fx.finale(X, ['#ffffff', '#ffd166', '#7af0c4']);
           }
         };

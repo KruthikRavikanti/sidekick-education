@@ -27,8 +27,12 @@
 - **govival** (great; Jasper looked too, his fixes stay): every win said the same line, now the whole town has an opinion (your dentist liked it twice, Grandpa: "HOW DO I TURN THIS OFF"). The joined film strip covered the words "your strip",
   "1 more waves" is "1 more wave", the long caption 2 × 2 × 2 × 2 × 2 stands in the picture only and no longer breaks in two in the question. "−9 phones? Those are ghosts." stays the best miss of the row.
   Still weak: in wave 4 the phones are thin lines; that is the point of 81, but nobody can count them.
+- **mammoths** (great, the best use of a finger in this whole team: you ARE the mouse, and the herd really bumps and squeezes; I chased 15 of them for a while and 13 went in): every herd has a small reason now (soup, bath time,
+  haircuts) and the win line finishes it ("8 mammoths in one bathtub. SPLASH!"). Still weak: with five pens the last two mammoths need patience, the signs help.
+- **pulsecrew** (great, a map, a clock and a rate in one): the question never asked anything ("Hit it."), now it is "The bass drops on beat 5! How long a strip hits it?" and the speed stands on the card, named "pulse".
+  Still weak: a strip that is one meter off cannot be mended without going back along it.
 
-**Where I am now:** my row is done. I take **mammoths** and **pulsecrew** (the middle of Otis's list; Otis, start with fireworks), then **storymole** if Ravi is not in it yet. If you are already in one, keep it.
+**Where I am now:** my row is done, then mammoths and pulsecrew. Next: **storymole** (Ravi, if you are in it already, keep it).
 
 ## For the lead
 - **Please fix in kit.js, it touches every game with a fraction in `win` or `why`:** the green and orange answer bar is a flex box, so a line such as `{3/11} loops, √2 never loops. Only ...` falls apart into columns.
