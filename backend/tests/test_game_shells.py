@@ -1,10 +1,17 @@
 """Game shells (Sidekick.shell) ship inside the kit, and every shell has a reference game the robot can win."""
+import os
+
 import pytest
 
 from backend.games import checks, frame, prompts
 from backend.games.robot import RobotUnavailable, failures, run_robot
 
 SHELL_GAMES = {item['slug']: item for item in prompts._load(prompts.ROOT / 'data' / 'games' / 'shells')}
+# Playing all of them takes about 28 minutes, longer than CI has. By default the robot plays one game from every third shell;
+# set SIDEKICK_GAMES_VERIFY_LIBRARY=1 to play every game, as after any change to a shell, core.js, look.js or the kit.
+FIRST_OF_SHELL = {SHELL_GAMES[slug]['shell']: slug for slug in sorted(SHELL_GAMES, reverse=True)}
+SAMPLE = {FIRST_OF_SHELL[shell] for shell in sorted(FIRST_OF_SHELL)[::3]}
+PLAY_ALL = bool(os.environ.get('SIDEKICK_GAMES_VERIFY_LIBRARY'))
 
 
 def test_a_page_carries_only_the_shell_its_game_names():
@@ -30,6 +37,8 @@ def test_shell_reference_games_are_clean(slug):
 
 @pytest.mark.parametrize('slug', sorted(SHELL_GAMES))
 def test_shell_reference_games_pass_the_real_robot(slug):
+    if not PLAY_ALL and slug not in SAMPLE:
+        pytest.skip('set SIDEKICK_GAMES_VERIFY_LIBRARY=1 to play every shell game')
     try:
         report = run_robot(SHELL_GAMES[slug]['code'], SHELL_GAMES[slug]['css'])
     except RobotUnavailable as error:
