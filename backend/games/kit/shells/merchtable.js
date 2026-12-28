@@ -130,6 +130,14 @@
       action: function (G) { return G.r.job === 'label' ? 'Light the label' : 'Sell the packs'; },
       win: function (G) { var r = G.r, g = r.g; return r.job === 'label' ? r.a + ' + ' + r.b + ' = ' + g + '(' + r.a / g + ' + ' + r.b / g + '). The ' + g + ' goes into both.' : 'The greatest common factor of ' + r.a + ' and ' + r.b + ' is ' + g + '.'; },
       why: function (G) { var r = G.r, t = r.trap; return r.job === 'label' ? (t[0] * t[1] === r.a && t[0] * t[2] === r.b ? 'Find the biggest number that goes into both ' + r.a + ' and ' + r.b + '.' : 'Every pack is a copy. Divide BOTH numbers by the number of packs.') : t % r.a === 0 && t % r.b === 0 ? r.a + ' and ' + r.b + ' go into ' + t + '. You need a number that goes into them.' : r.a % t || r.b % t ? 'It has to go into both numbers with nothing left.' : t + ' goes into both numbers. A bigger number does too.'; },
+      // "Let's do one together": the idea from zero, with the numbers on the table
+      lesson: function (G) {
+        var r = G.r, a = r.a, b = r.b, g = r.g, k, out, x = a, y = b, m = g, cuts = [];
+        if (r.job === 'label') return [g + ' is the biggest number that goes into ' + a + ' and ' + b + '.', { at: Math.abs(g - r.start[0]), say: a + ' ÷ ' + g + ' = ' + a / g + '. So ' + plural(a / g, 'sticker') + ' in one pack.' }, { at: Math.abs(g - r.start[0]) + Math.abs(a / g - r.start[1]), say: b + ' ÷ ' + g + ' = ' + b / g + ' pins. The label is ' + g + '(' + a / g + ' + ' + b / g + ').' }];
+        if (r.job === 'split') { while (m > 1) { k = prime(m); m /= k; x /= k; y /= k; cuts.push('Split by ' + k + ': ' + x + ' and ' + y + ' in each bag.'); } out = ['Find a number that goes into both ' + a + ' and ' + b + '.']; cuts.forEach(function (t, i) { out.push({ at: i + 1, say: t + (i === cuts.length - 1 ? ' Nothing goes into both now.' : '') }); }); return out; }
+        if (g === 1) return ['The packs must match, so the number goes into both piles.', prime(a) + ' goes into ' + a + ', but not into ' + b + '.', 'Only 1 goes into both. So it is one mega pack.'];
+        return ['The packs must match, so the number goes into both piles.', { at: 1, say: 'Go for ' + g + '. It is the biggest one that goes into both.' }, { at: Math.floor(g / 5) + g % 5, say: a + ' ÷ ' + g + ' = ' + a / g + ', and ' + b + ' ÷ ' + g + ' = ' + b / g + '. Nothing left over.' }];
+      },
       steps: function (G, slip) {
         var r = G.r, out = [], tap = function (id, k) { while (k > 0) { out.push({ tap: id, times: Math.min(20, k) }); k -= 20; } }, v = slip ? r.trap : r.g;
         if (r.job === 'pack') { tap('more5', Math.floor(v / 5)); tap('more', v % 5); }

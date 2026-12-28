@@ -72,6 +72,7 @@
       data: function (r) { return { g: r.terms.map(function (t) { return tubeOf(t[0], t[1]); }) }; },
       say: 'Drag one tube onto another to join them.', action: 'Light the sign', ask: 'Oz pays for every letter. Make this sign shorter, worth the same.',
       win: function (r) { return plain(parts(r.terms)) + ' = ' + plain(parts(r.end || JOBS.join.end(r))) + '. Same worth, less neon.'; }, end: function (r) { var o = {}; r.terms.forEach(function (t) { o[t[1]] = K.nice((o[t[1]] || 0) + t[0]); }); var seen = []; r.terms.forEach(function (t) { if (seen.indexOf(t[1]) < 0) seen.push(t[1]); }); return seen.map(function (k) { return [o[k], k]; }); },
+      lesson: function (r) { var o = ['A bar is x long. A square is 1. Only the same kind can join.']; JOBS.join.end(r).forEach(function (e) { var same = r.terms.filter(function (t) { return t[1] === e[1]; }); if (same.length > 1 && o.length < 4) o.push((e[1] === '1' ? 'Squares: ' : e[1] + ' bars: ') + plain(parts(same)) + ' = ' + plain(parts([e])) + '.'); }); if (o.length < 3) o.push('The rest has no partner. It stays as it is.'); return o; },
       why: function () { return 'A bar is x long and a square is 1. Only the same kind can join.'; },
       steps: function (r, slip) { if (slip) return [{ drag: 'tube1', to: 'slot0' }]; var o = r.plan.moves.map(function (m) { return { drag: 'tube' + m[0], to: 'slot' + m[1] }; }); if (r.plan.zaps) o.push({ tap: 'zap', times: r.plan.zaps }); return o; },
       check: function (r, d) { var seen = {}; return d.g.every(function (g) { if (!g) return true; if (g.k === 'mix' || seen[g.k] || !tidy(g)) return false; seen[g.k] = 1; return true; }); }, trap: function (r, d) { return d.g.some(function (g) { return g && g.k === 'mix'; }); },
@@ -102,6 +103,7 @@
       data: function () { return { n: 1, b: 0 }; }, say: 'Pull down the copies. Then sweep the beam.', action: 'Light the sign',
       ask: function (r) { return Math.abs(r.k) + ' copies of the box, and the minus flips it. Open ' + brac(r) + '.'; },
       win: function (r) { return brac(r) + ' = ' + plain(parts([[r.k * r.p, 'x'], [r.k * r.q, '1']])) + '. The minus reached every tile.'; }, why: function (r) { return 'The minus is outside the box. It flips EVERY tile inside, the squares too.'; },
+      lesson: function (r) { var x = plain(parts([[r.p, 'x']])), y = plain(parts([[r.q, '1']])); return [r.k === -1 ? 'Just a minus outside means one copy, flipped.' : 'The ' + -r.k + ' outside means ' + -r.k + ' copies of the box.', { at: -r.k - 1, say: 'The minus flips every tile. ' + x + ' turns into ' + plain(parts([[-r.p, 'x']])) + '.' }, { at: -r.k, say: 'The ' + y + ' flips too. It turns into ' + plain(parts([[-r.q, '1']])) + '.' }]; },
       steps: function (r, slip) { var o = []; if (r.k < -1) o.push({ tap: 'more', times: -r.k - 1 }); o.push({ tap: 'beamOn', times: slip ? 1 : 2 }); return o; },
       check: function (r, d) { return d.n === -r.k && d.b === r.cols; }, trap: function (r, d) { return d.n === -r.k && d.b === Math.abs(r.p); },
       scene: function (X, V) {
@@ -134,6 +136,7 @@
       data: function () { return { x: 0, c: 0 }; }, say: 'Pull the bars and squares to the side they end on.', action: 'Run the machine',
       ask: function (r) { return 'Call it before the machine runs. What does ' + full(r) + ' make?'; }, win: function (r) { return full(r) + ' = ' + plain(parts(r.out ? [[r.c, '1'], [r.x, 'x']] : [[r.x, 'x'], [r.c, '1']])) + '. You called it.'; },
       why: function (r) { return r.out ? 'The minus flips the ' + num(r.q) + ' too. So take it away from the ' + r.out + '.' : 'The minus flips every tile in the box, the squares too.'; },
+      lesson: function (r) { var x = plain(parts([[r.p, 'x']])), y = plain(parts([[r.q, '1']])), k = '−' + -r.k; if (r.out) return ['The minus flips everything in the box.', x + ' turns into ' + plain(parts([[-r.p, 'x']])) + '. ' + y + ' turns into ' + plain(parts([[-r.q, '1']])) + '.', { at: Math.abs(r.x), say: r.out + (r.q > 0 ? ' − ' : ' + ') + num(r.q) + ' = ' + plain(parts([[r.c, '1']])) + ' squares. Put them on the ' + (r.c < 0 ? 'minus' : 'plus') + ' side.' }]; return ['The ' + k + ' multiplies the bars AND the squares.', k + ' × ' + x + ' = ' + plain(parts([[r.x, 'x']])) + '.', { at: Math.abs(r.x), say: k + ' × ' + y + ' = ' + plain(parts([[r.c, '1']])) + (r.q < 0 ? '. Two minuses make a plus.' : '. That is the minus side.') }]; },
       steps: function (r, slip) { var v = slip ? r.trap : [r.x, r.c], o = []; if (v[0]) o.push({ tap: v[0] > 0 ? 'moreX' : 'lessX', times: Math.abs(v[0]) }); if (v[1]) o.push({ tap: v[1] > 0 ? 'moreC' : 'lessC', times: Math.abs(v[1]) }); return o; },
       check: function (r, d) { return d.x === r.x && d.c === r.c; }, trap: function (r, d) { return d.x === r.trap[0] && d.c === r.trap[1]; },
       scene: function (X, V) {
@@ -167,6 +170,7 @@
       data: function () { return { a: 1, b: 1 }; }, say: 'Drag a block down to fold it into rows.', action: 'Light the sign',
       ask: function (r) { return 'Fold ' + plain(parts([[r.a, 'x'], [r.b, '1']])) + ' into one rectangle, as tall as it can be.'; }, win: function (r) { return plain(parts([[r.a, 'x'], [r.b, '1']])) + ' = ' + r.g + '(' + plain(parts([[r.a / r.g, 'x'], [r.b / r.g, '1']])) + '). ' + r.g + ' tall, and it holds every tile.'; },
       why: function (r) { return r.trap[0] === r.trap[1] ? 'It is a rectangle, but a taller one fits too. Find the biggest shared factor.' : r.trap[0] + ' rows for the bars means ' + r.trap[0] + ' rows for the squares too.'; },
+      lesson: function (r) { var g = r.g, b = Math.abs(r.b); return [g + ' goes into ' + r.a + ' and into ' + b + '. So make ' + g + ' rows.', { at: 1, say: r.a + ' bars in ' + g + ' rows is ' + (r.a / g === 1 ? '1 bar' : r.a / g + ' bars') + ' in each row.' }, { at: g - 1, say: b + (r.b < 0 ? ' minus' : '') + ' squares in ' + g + ' rows is ' + b / g + ' in each row. Now it is one rectangle.' }]; },
       steps: function (r, slip) { var v = slip ? r.trap : [r.g, r.g], o = []; if (v[0] > 1) o.push({ tap: 'moreA', times: v[0] - 1 }); if (v[1] > 1) o.push({ tap: 'moreB', times: v[1] - 1 }); return o; },
       check: function (r, d) { return d.a === r.g && d.b === r.g; }, trap: function (r, d) { return d.a === r.trap[0] && d.b === r.trap[1]; },
       scene: function (X, V) {
@@ -204,6 +208,7 @@
       picks: ['👾', '🚀', '🦖', '🛸', '👻', '🪩'], pickKey: 'icons', pickLabel: 'Play as this one', lines: ['Pick a player.', 'Drop in a coin. Tap 3 times.'], intro: 'Pick a player. Then drop in 3 coins.', host: '🕹️', hostLabel: 'Oz, who runs the arcade at night', emoji: '🕹️', done: 'New high score.', last: 'Last level. No help this time.', askSize: 4, cheerAt: [50, 58],
       read: function (o, name) { var job = ['join', 'flip', 'call', 'rect'].filter(function (k) { return o[k] != null; })[0], no = function (m) { fail('neontiles', name + ' ' + m); }; if (!job) no('needs one of `join`, `flip`, `call`, `rect`'); var r = JOBS[job].read(o, no); r.job = job; return r; },
       data: function (G) { return JOBS[G.r.job].data(G.r); }, say: function (G) { return JOBS[G.r.job].say; }, ask: function (G) { var a = JOBS[G.r.job].ask; return typeof a === 'function' ? a(G.r) : a; }, action: function (G) { return JOBS[G.r.job].action; }, win: function (G) { return JOBS[G.r.job].win(G.r); }, why: function (G) { return JOBS[G.r.job].why(G.r); }, steps: function (G, slip) { return JOBS[G.r.job].steps(G.r, slip); },
+      lesson: function (G) { return JOBS[G.r.job].lesson(G.r); },
       check: function (r, d) { return JOBS[r.job].check(r, d); }, trap: function (r, d) { return JOBS[r.job].trap(r, d); }, ready: function (r, d) { return d.moved; },
       scene: function (X) {
         var st = X.stage, V = K.view(X, 0, 24, 100, 86, 3, true), V2 = K.view(X, 0, 112, 100, 12, 3, true), coins = 0, J = JOBS[X.r.job].scene(X, V);
