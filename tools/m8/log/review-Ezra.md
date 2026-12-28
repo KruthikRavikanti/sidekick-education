@@ -21,7 +21,8 @@
 - **shapesafari** (great): the tortoise was cut off at the right edge of the stage, she fits now. The lesson says that a square has 4 equal sides AND 4 square corners. Still weak: in Whose Net the rangers shout
   "Mine!" while the child drags, so a patient child can move monkeys until the right one shouts.
 
-**Next for me** (Otis comes from the front of the bonus list, Moss from the end, I take the middle, so we do not meet): crankorgan snowglobe marblemayhem marblemill stopmotion teachbobo.
+**Next for me**: my row and six bonus worlds are done. The bonus list is spoken for (Otis, Moss), so I help from the END of the longest rows: freethrow penguinpool (Iris), luge (Poppy), beatlab (Ravi).
+If you are already in one of these, keep it: your version wins.
 
 ## Bonus worlds
 
