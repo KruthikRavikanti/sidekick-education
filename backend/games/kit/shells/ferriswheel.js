@@ -75,6 +75,8 @@
   var bellPoint = function (d, v) { var k = v - d.n; return !k ? null : k >= 10 ? [89, 116] : k > 0 ? [65, 116] : k <= -10 ? [17, 116] : [41, 116]; };
 
   /* ------------------------------------------------------------ the jobs */
+  // a little reason for every sum. It changes from round to round
+  var tale = function (G, l) { return l[G.index % l.length]; };
   var JOB = {};
   // ---- a hard fact: paint the wheel in two easy colors, then set the bell
   JOB.cars = {
@@ -82,7 +84,8 @@
     read: function (o, name) { var c = o.cars[0], s = o.cars[1]; if (!int(c, 3, 10) || !int(s, 2, 10)) fail('ferriswheel', name + ' needs `cars`: [cars 3 to 10, riders 2 to 10]'); if (!int(o.trap, 1, 100) || o.trap === c * s) fail('ferriswheel', name + ' needs a `trap` from 1 to 100 that is not the answer'); return { c: c, s: s, ans: c * s, trap: o.trap, cap: c * s > 80 || o.trap > 80 ? 100 : 80 }; },
     data: function () { return { k: 0, n: 0 }; }, action: 'Go, Turbo!',
     say: function () { return 'Swipe around the wheel to paint it. Then drag the bell!'; },
-    ask: function (r) { return r.c + ' cars, ' + r.s + ' riders in each. Set the bell to all the riders!'; },
+    how: function () { return ['Swipe around the wheel to paint it in two colors.', { at: 1, say: 'Gold cars and blue cars. Two easy facts!' }, { at: 2, say: 'Now set the bell to ALL the riders.' }]; },
+    ask: function (r, G) { return r.c + ' cars, ' + r.s + ' riders in each. ' + tale(G, ['Popcorn for all!', 'Free balloons for all!', 'Everyone wants a photo!', 'They all want ice cream!', 'A hat for everyone!']) + ' How many riders?'; },
     win: function (r) { return r.c + ' × ' + r.s + ' = ' + r.ans + '. ' + (r.c > 5 ? 5 * r.s + ' and ' + (r.c - 5) * r.s + ' make ' + r.ans + '.' : ''); },
     why: function (r) { return 'Split it up! 5 cars of ' + r.s + ' is ' + 5 * r.s + '. Then add the other cars.'; },
     steps: function (r, slip) { return (slip ? [] : [{ tap: 'car' + Math.min(5, r.c) }]).concat(bellSteps(slip ? r.trap : r.ans)); }, check: function (r, d) { return d.n === r.ans; }, trap: function (r, d) { return d.n === r.trap; },
@@ -121,8 +124,9 @@
     lesson: function (r) { var a = r.f[r.best[0]], b = r.f[r.best[1]], c = r.ans / a / b; return ['Any two may go first. ' + a + ' × ' + b + ' = ' + a * b + ' is easy!', { at: 1, say: 'Same riders, now in ' + c + ' groups of ' + a * b + '.' }, { at: 2, say: c + ' × ' + a * b + ' = ' + r.ans + '. Bell to ' + r.ans + '!' }]; },
     read: function (o, name) { var f = o.order; if (f.length !== 3 || !f.every(function (v) { return int(v, 2, 10); }) || f[0] * f[1] * f[2] > 120) fail('ferriswheel', name + ' needs `order`: three numbers from 2 to 10, 120 at most when multiplied'); var ans = f[0] * f[1] * f[2]; if (!int(o.trap, 1, 120) || o.trap === ans) fail('ferriswheel', name + ' needs a `trap` that is not the answer'); var best = [[1, 2], [0, 2], [0, 1]].filter(function (q) { return f[q[0]] * f[q[1]] % 10 === 0; })[0] || [0, 1]; return { f: f, ans: ans, trap: o.trap, best: best, cap: Math.max(ans, o.trap) > 80 ? (Math.max(ans, o.trap) > 100 ? 120 : 100) : Math.max(ans, o.trap) > 60 ? 80 : 60 }; },
     data: function () { return { n: 0, j: '' }; }, action: 'Go, Turbo!',
-    say: function () { return 'Drag one number onto another to do it first. Then drag the bell!'; },
-    ask: function (r, G) { return r.f.join(' × ') + (G.solo ? '. Pick an easy pair. Then set the bell!' : '. Join two that make full tens! Then set the bell.'); },
+    say: function () { return 'Drag one number onto another to make full tens. Then drag the bell!'; },
+    how: function () { return ['Wheels, cars, riders. Drag one number onto another.', { at: 1, say: 'Those two are done first. See how the riders regroup!' }, { at: 2, say: 'Now set the bell to ALL the riders.' }]; },
+    ask: function (r, G) { return r.f[0] + ' wheels, ' + r.f[1] + ' cars on each, ' + r.f[2] + ' riders in each. How many ' + tale(G, ['tickets', 'snacks', 'hats', 'balloons', 'tickets']) + '?'; },
     win: function (r) { var a = r.f[r.best[0]], b = r.f[r.best[1]], c = r.ans / a / b; return a + ' × ' + b + ' = ' + a * b + ' first. Then ' + c + ' × ' + a * b + ' = ' + r.ans + '.'; },
     why: function (r) { var a = r.f[r.best[0]], b = r.f[r.best[1]]; return 'You may start anywhere! ' + a + ' × ' + b + ' = ' + a * b + ' is an easy start.'; },
     steps: function (r, slip) { var q = slip ? [0, 1] : r.best; return [{ drag: 'n' + q[0], to: 'z' + q[1] }].concat(bellSteps(slip ? r.trap : r.ans)); }, check: function (r, d) { return !!d.j && d.n === r.ans; }, trap: function (r, d) { return d.n === r.trap; }, ready: function (r, d) { return !!d.j && d.n > 0; },
@@ -164,7 +168,8 @@
     read: function (o, name) { var a = o.tens[0], b = o.tens[1]; if (!int(a, 2, 9) || !int(b, 20, 90) || b % 10) fail('ferriswheel', name + ' needs `tens`: [2 to 9, a multiple of ten from 20 to 90]'); return { a: a, b: b, k: b / 10, m: a * b / 10, ans: a * b }; },
     data: function () { return { c: 0, p: -1 }; }, action: 'All aboard!',
     say: function (r) { return 'Make every train long enough for ' + r.b + '. Then slide the big number to its place!'; },
-    ask: function (r) { return r.a + ' trains. Each takes ' + r.b + ' riders. How many riders in all?'; },
+    how: function (r) { return ['Every car holds ten riders. Pull the trains longer.', { at: r.k, say: 'Now slide the blue number. Which place does it belong in?' }]; },
+    ask: function (r, G) { return r.a + ' trains ' + tale(G, ['to the beach', 'to the zoo', 'to the moon', 'to the snow', 'to the big parade']) + '! ' + r.b + ' riders on each. How many riders?'; },
     win: function (r) { return r.a + ' × ' + r.k + ' tens = ' + r.m + ' tens. That is ' + r.ans + '.'; },
     why: function (r) { return 'Count the cars: ' + r.m + '. But every car holds TEN. So it is ' + r.m + ' tens.'; },
     steps: function (r, slip) { return [{ tap: 'more', times: r.k }, { tap: 'left', times: slip ? 1 : 2 }]; }, check: function (r, d) { return d.c === r.k && d.p === 1; }, trap: function (r, d) { return d.c === r.k && d.p === 0; }, ready: function (r, d) { return d.c > 0 && d.p >= 0; },
@@ -206,7 +211,8 @@
     read: function (o, name) { var a = o.trade[0], b = o.trade[1]; if (!int(a, 2, 9) || !int(b, 20, 90) || b % 10 || a * b > 600) fail('ferriswheel', name + ' needs `trade`: [2 to 9, a multiple of ten], 600 at most'); return { a: a, b: b, k: b / 10, m: a * b / 10, ans: a * b }; },
     data: function () { return { t: 0, h: 0, e: 0, o: 0 }; }, action: 'Start the ride!',
     say: function () { return 'Send every train up to the wheels. Then spin the number!'; },
-    ask: function (r) { return r.a + ' × ' + r.b + '. That is ' + r.a + ' trains of ' + r.k + ' tens. How many?'; },
+    how: function (r) { return ['Every car holds ten. Send the trains up!', { at: r.a, say: 'A full wheel is 100. Now spin the number of riders.' }]; },
+    ask: function (r, G) { return tale(G, ['Big night!', 'Clown night!', 'Free popcorn night!', 'Pajama night!', 'The last night!']) + ' ' + r.a + ' trains bring ' + r.b + ' people each. How many people?'; },
     win: function (r) { var h = Math.floor(r.m / 10), e = r.m % 10; return r.m + ' tens = ' + h + (h === 1 ? ' hundred' : ' hundreds') + ' and ' + e + ' tens. So ' + r.a + ' × ' + r.b + ' = ' + r.ans + '.'; },
     why: function (r) { return r.m + ' counts the cars. Each car holds ten. ' + r.m + ' tens, not ' + r.m + ' ones!'; },
     steps: function (r, slip) { var v = slip ? r.m : r.ans, out = [{ tap: 'send', times: r.a }]; [['hUp', Math.floor(v / 100)], ['eUp', Math.floor(v / 10) % 10], ['oUp', v % 10]].forEach(function (q) { if (q[1]) out.push({ tap: q[0], times: q[1] }); }); return out; },
@@ -245,7 +251,7 @@
     return K.build('ferriswheel', spec, {
       picks: ['🍿', '🍭', '🍦', '🍩', '🎈', '🧃'], pickKey: 'snacks', pickLabel: 'Pick this snack', lines: ['Pick a snack for Turbo!', 'Tap Turbo 3 times!'], intro: 'Pick a snack for Turbo. Tap him to run!', host: '🐹', hostLabel: 'Turbo the hamster', emoji: '🎡', done: 'The whole fair is lit!', last: 'Last ride of the night!', askSize: 4.5, cheerAt: [50, 94],
       read: function (o, name) { var k = ['cars', 'order', 'tens', 'trade'].filter(function (q) { return Array.isArray(o[q]); }); if (k.length !== 1) fail('ferriswheel', name + ' needs one of `cars`, `order`, `tens`, `trade`'); var r = JOB[k[0]].read(o, name); r.job = k[0]; return r; },
-      lesson: function (G) { return aloud(of(G).lesson(G.r)); }, data: run('data'), say: run('say'), ask: run('ask'), action: run('action'), win: run('win'), why: run('why'), steps: function (G, slip) { return of(G).steps(G.r, slip); },
+      lesson: function (G) { return aloud(of(G).lesson(G.r)); }, how: function (G) { return aloud(of(G).how(G.r)); }, data: run('data'), say: run('say'), ask: run('ask'), action: run('action'), win: run('win'), why: run('why'), steps: function (G, slip) { return of(G).steps(G.r, slip); },
       check: function (r, d) { return JOB[r.job].check(r, d); }, trap: function (r, d) { return JOB[r.job].trap(r, d); }, ready: function (r, d) { return JOB[r.job].ready ? JOB[r.job].ready(r, d) : d.moved; },
       scene: function (X) { relight(X, X.index); return JOB[X.r.job].scene(X); }
     });

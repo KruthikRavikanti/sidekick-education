@@ -14,6 +14,6 @@ Sidekick.game(Sidekick.shell({
     { pour: [12, 4], trap: 8 },
     { plank: [15, 5], trap: 10 },
     { pour: [40, 8], trap: 6 },
-    { alt: [{ rope: [9, 6], trap: 15 }, { rope: [7, 8], trap: 15 }, { rope: [6, 9], trap: 15 }] }
+    { alt: [{ rope: [9, 6], trap: 15 }, { rope: [7, 8], trap: 15 }, { rope: [6, 9], trap: 15 }, { plank: [14, 7], trap: 7 }] }
   ],
 }));

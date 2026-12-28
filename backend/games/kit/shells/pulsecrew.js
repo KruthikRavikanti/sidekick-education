@@ -53,7 +53,8 @@
       },
       data: function (G) { return { p: G.r.lamps.map(function (l) { return [l.a]; }), k: 0 }; },
       say: function (G) { return G.r.lamps.length > 1 ? 'Draw a strip from each plug to its lamp. One square is 1 meter.' : 'Draw a light strip from the plug to the lamp. One square is 1 meter.'; },
-      ask: function (G) { var r = G.r, l = r.lamps[0]; return r.lamps.length > 1 ? 'Two pulses, two speeds. Both lamps must hit on beat ' + r.drop + '.' : 'The pulse runs ' + show(l.go) + ' m in ' + beats(l.inn) + '. Make the lamp hit on beat ' + r.drop + '.'; },
+      how: function () { return ['Draw the strip from the plug to the lamp. A square is 1 meter.', { at: 2, say: 'It can turn and wind. The card counts the meters.' }, { at: 4, say: 'The lamp fires when the pulse arrives. Aim for the drop.' }]; },
+      ask: function (G) { var r = G.r, l = r.lamps[0], n = r.drop; return r.lamps.length > 1 ? ['Guitar left, drums right.', 'Singer up front, band in the back.', 'Guitar left, drums right.', 'Smoke left, singer right.', 'Last song. Everyone on stage.'][G.index % 5] + ' Both lamps hit on beat ' + n + '.' : ['The singer jumps on beat ' + n, 'The bass drops on beat ' + n, 'Confetti goes off on beat ' + n, 'Drums kick in on beat ' + n][G.index % 4] + '. The pulse runs ' + show(l.go) + ' m in ' + beats(l.inn) + '. Hit it.'; },
       action: 'Run the show',
       win: function (G) { return G.r.lamps.map(function (l) { return nice(l.v) + ' m a beat × ' + G.r.drop + ' beats = ' + l.len + ' m.'; }).join(' '); },
       why: function (G) { var l = G.r.lamps[0]; return 'First find the meters for ONE beat: ' + l.go + ' ÷ ' + l.inn + '. Then go ' + G.r.drop + ' beats.'; },
@@ -93,7 +94,7 @@
         };
         var show2 = function (then) {
           runs += 1; var id = runs, t0 = Date.now(), ends = r.lamps.map(function (l, k) { return (d.p[k].length - 1) / l.v; }), stopAt = Math.max(r.drop + 0.9, Math.min(r.drop + 3, Math.max.apply(null, ends) + 0.6)), beat = 0; run = { b: 0, hit: r.lamps.map(function () { return false; }) };
-          var step = function () { if (id !== runs || !run) return; run.b = Math.min(stopAt, (Date.now() - t0) / MS); while (beat < Math.floor(run.b)) { beat += 1; sound(beat === r.drop ? 'toot' : 'chop'); if (beat === r.drop && then.drop) then.drop(); } r.lamps.forEach(function (l, k) { if (!run.hit[k] && run.b >= ends[k] - 0.02) { run.hit[k] = true; sound('ding'); fx.boom(st, 'firework', cx(l.b), cy(l.b), { size: 0.7, colors: [inks()[k], '#ffffff'] }); } }); paint(); if (run.b >= stopAt) { then.end(); return; } X.sk.after(45, step); };
+          var step = function () { if (id !== runs || !run) return; run.b = Math.min(stopAt, (Date.now() - t0) / (X.demo ? 380 : MS)); while (beat < Math.floor(run.b)) { beat += 1; sound(beat === r.drop ? 'toot' : 'chop'); if (beat === r.drop && then.drop) then.drop(); } r.lamps.forEach(function (l, k) { if (!run.hit[k] && run.b >= ends[k] - 0.02) { run.hit[k] = true; sound('ding'); fx.boom(st, 'firework', cx(l.b), cy(l.b), { size: 0.7, colors: [inks()[k], '#ffffff'] }); } }); paint(); if (run.b >= stopAt) { then.end(); return; } X.sk.after(45, step); };
           step();
         };
         return {

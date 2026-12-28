@@ -14,6 +14,6 @@ Sidekick.game(Sidekick.shell({
     { hide: "+3", start: 1, show: 4, n: 3 },
     { hide: "+6", start: 2, show: 4, n: 2 },
     { hide: "x2", start: 3, show: 3, n: 2, hint: "3 is odd. 6 is even. 12 is even. What do doubles always make?" },
-    { alt: [{ hide: "+3", start: 6, show: 4, n: 3 }, { hide: "+5", start: 4, show: 4, n: 3 }, { hide: "+2", start: 9, show: 4, n: 3 }] }
+    { alt: [{ hide: "+3", start: 6, show: 4, n: 3 }, { hide: "+5", start: 4, show: 4, n: 3 }, { hide: "+2", start: 9, show: 4, n: 3 }, { hide: "x2", start: 1, show: 4, n: 2 }] }
   ],
 }));

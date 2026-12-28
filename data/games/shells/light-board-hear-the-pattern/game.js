@@ -14,6 +14,6 @@ Sidekick.game(Sidekick.shell({
     { cols: 5, hint: "Read the last digits out loud: 5, 0, 5, 0. Which columns are those?" },
     { sum: 7, hint: "The 7s make a slide. One step down, one step left." },
     { cols: 4, hint: "4, 8, 12, 16, 20. Which last digits do you see?" },
-    { alt: [{ next: 6, lit: 4, more: 3 }, { next: 9, lit: 2, more: 3 }, { cols: 6 }] }
+    { alt: [{ next: 6, lit: 4, more: 3 }, { next: 9, lit: 2, more: 3 }, { cols: 6 }, { sum: 8 }] }
   ],
 }));

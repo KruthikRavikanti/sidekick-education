@@ -14,6 +14,6 @@ Sidekick.game(Sidekick.shell({
     { write: [30, 5] },
     { write: [18, 6], bag: true, hint: "All the coins go first. Then how many in each bag." },
     { write: [16, 2] },
-    { alt: [{ write: [24, 8] }, { write: [28, 7], bag: true }, { write: [42, 6] }] }
+    { alt: [{ write: [24, 8] }, { write: [28, 7], bag: true }, { write: [42, 6] }, { write: [32, 8], bag: true }] }
   ],
 }));

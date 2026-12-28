@@ -51,3 +51,9 @@ Every kind of round in my five worlds has its own lines. I read all of them for 
 ## For the lead: the voice skips × ÷ −
 `speak` in core.js turns every character outside plain ASCII into a space, so "7 × 8 = 56" is read as "7 8 = 56", in lessons and on the speaker button, for all builders.
 In my lessons I say "times", "divided by" and "minus" instead. A real fix would be in `speak`: replace × ÷ − with words before the last replace.
+
+## After Deesha's second round of wishes
+- Every sum has a small reason now (a duck to save, cake on the island, a whale bath, Dot's teddy on the last tower), and most of those things are in the picture.
+- Every kind of round has `how` lines for "Watch one first!" and `lesson` lines for the lesson after two misses.
+- Some last rounds have 4 or 5 variants, so a lesson nearly always finds a sister round. In a few cases (even plus even, coins in bags, planks) it can still replay the child's own round.
+- The voice also drops the curly apostrophe, so my shells use the plain one.

@@ -69,6 +69,8 @@
   var feet = function (r, v) { return v + ' ' + r.unit; };
 
   /* ------------------------------------------------------------ the jobs. Each has its own words, checks and scene */
+  // a little reason for every sum. It changes from round to round
+  var tale = function (G, l) { return l[G.index % l.length]; };
   var JOB = {};
   // ---- deal the coins, then build the sentence on the plank
   JOB.write = {
@@ -76,7 +78,8 @@
     read: function (o, name) { var t = o.write[0], by = o.write[1], q = t / by; if (!int(t, 4, 80) || !int(by, 2, 10) || !int(q, 2, 10) || (o.bag ? q : by) > 8) fail('piratecrew', name + ' needs `write`: [coins, a number that shares them evenly], up to 8 pirates or bags'); return { t: t, by: by, q: q, bag: !!o.bag, n: o.bag ? q : by, each: o.bag ? by : q }; },
     data: function () { return { dealt: 0, a: 0, b: 0, c: 0 }; }, action: 'Read it, parrot!',
     say: function (r) { return r.bag ? 'Swipe the chest to fill bags. Then drag the numbers up!' : 'Swipe the chest to deal coins. Then drag the numbers up!'; },
-    ask: function (r) { return r.bag ? r.t + ' coins. ' + r.by + ' go in each bag. Write it!' : r.by + ' pirates share ' + r.t + ' coins. Write it!'; },
+    how: function (r) { return ['The chest holds all the coins. ' + (r.bag ? 'Every swipe fills one bag.' : 'Swipe it to deal!'), { at: r.q, say: 'Now the numbers. All the coins go in the first box.' }, { at: r.q + 1, say: r.bag ? 'Then how many in a bag. Then how many bags.' : 'Then the pirates. Then how many each one got.' }]; },
+    ask: function (r, G) { return r.bag ? tale(G, ['Hide ' + r.t + ' coins, ' + r.by + ' in each bag', 'Shopping day! ' + r.t + ' coins, ' + r.by + ' in each bag', 'Pack ' + r.t + ' coins for the trip, ' + r.by + ' in each bag']) + '. Write what you did!' : tale(G, [r.by + ' pirates found ' + r.t + ' coins in an old boot', r.by + ' pirates washed the ship for ' + r.t + ' coins', r.by + ' pirates dug up ' + r.t + ' coins', r.by + ' pirates sold a sail for ' + r.t + ' coins', r.by + ' pirates won ' + r.t + ' coins for singing']) + '. Share and write it!'; },
     win: function (r) { return r.t + ' ÷ ' + r.by + ' = ' + r.q + '. ' + (r.bag ? r.t + ' coins fill ' + r.q + ' bags of ' + r.by + '.' : r.t + ' coins for ' + r.by + ' pirates is ' + r.q + ' each.'); },
     why: function () { return 'Start with ALL the coins. That number goes first!'; },
     steps: function (r, slip) { return [{ tap: 'deal', times: r.q }].concat([['tT', slip ? 's1' : 's0'], ['tG', slip ? 's0' : 's1'], ['tQ', 's2']].map(function (m) { return { drag: m[0], to: m[1] }; })); },
@@ -134,7 +137,8 @@
     read: function (o, name) { var a = o.family[0], b = o.family[1], g = o.given || 0, ops = a === b ? ['×', '÷'] : ['×', '×', '÷', '÷']; if (!int(a, 2, 10) || !int(b, 2, 10) || !int(g, 0, ops.length - 1)) fail('piratecrew', name + ' needs `family`: [two numbers from 2 to 10], and `given` smaller than the number of boats'); return { a: a, b: b, t: a * b, ops: ops, given: g, facts: a === b ? ['abt', 'tab'] : ['abt', 'bat', 'tab', 'tba'] }; },
     data: function (r) { return { s: r.ops.map(function (o, i) { return i < r.given ? r.facts[i].split('') : ['', '', '']; }) }; }, action: 'Push off!',
     say: function () { return 'Drag pirates into the boats. Make every boat float level!'; },
-    ask: function (r) { return r.a === r.b ? r.a + ', ' + r.a + ' and ' + r.t + '. Fill both boats!' : r.a + ', ' + r.b + ' and ' + r.t + ' are a family. Fill every boat!'; },
+    how: function () { return ['These three pirates are one number family.', { at: 1, say: 'Drag them into the seats. The last one hops in alone.' }, { at: 2, say: 'A boat floats level when both sides are the same.' }]; },
+    ask: function (r, G) { return r.a === r.b ? 'Twins! ' + r.a + ', ' + r.a + ' and ' + r.t + ' go fishing. Fill both boats!' : r.a + ', ' + r.b + ' and ' + r.t + ' ' + tale(G, ['go fishing', 'race to the island', 'look for a whale', 'go home for soup', 'row to the party']) + ' in four boats. Fill every boat!'; },
     win: function (r) { return r.a === r.b ? 'Twins! Only two facts: ' + r.a + ' × ' + r.a + ' = ' + r.t + ' and ' + r.t + ' ÷ ' + r.a + ' = ' + r.a + '.' : 'Four facts, one family. ' + r.t + ' is last in ×. It is first in ÷.'; },
     why: function (r) { return 'In a ÷ boat, the biggest number sits first. ' + r.t + ' gets shared.'; },
     steps: function (r, slip) { var out = [], k = 0; r.ops.forEach(function (op, j) { if (j < r.given) return; var f = slip && op === '÷' ? (r.facts[j] === 'tab' ? 'atb' : 'bta') : r.facts[j]; [0, 1].forEach(function (i) { out.push({ drag: f[i] + k, to: 'q' + j + '_' + i }); }); k += 1; }); return out; },
@@ -194,7 +198,8 @@
     read: function (o, name) { var t = o.each[0], c = o.each[1], q = t / c; if (!int(t, 2, 100) || !int(c, 2, 10) || !int(q, 1, 10)) fail('piratecrew', name + ' needs `each`: [coins, pirates] that shares evenly, 1 to 10 each'); if (!int(o.trap, 1, 10) || o.trap === q) fail('piratecrew', name + ' needs a `trap` from 1 to 10 that is not the answer'); return { t: t, c: c, q: q, trap: o.trap }; },
     data: function () { return { n: 0 }; }, action: 'Deal!',
     say: function () { return 'Drag the parrot up the mast. Each step is one coin each.'; },
-    ask: function (r) { return r.t + ' coins for ' + r.c + ' pirates. How many each?'; },
+    how: function () { return ['The parrot shows how many coins EACH pirate gets.', { at: 2, say: 'One step up is one more coin for everybody.' }]; },
+    ask: function (r, G) { return r.c + ' pirates ' + tale(G, ['want new hats', 'cleaned the deck', 'found a cave', 'want ice cream', 'fixed the sail']) + '. They share ' + r.t + ' coins. How many each?'; },
     win: function (r) { return r.t + ' ÷ ' + r.c + ' = ' + r.q + ', because ' + r.c + ' × ' + r.q + ' = ' + r.t + '.'; },
     why: function (r) { return 'Think: ' + r.c + ' times what is ' + r.t + '? ' + r.c + ' × 5 = ' + r.c * 5 + '. Now go ' + (r.q < 5 ? 'down.' : 'up.'); },
     steps: function (r, slip) { return [{ tap: 'up', times: slip ? r.trap : r.q }]; }, check: function (r, d) { return d.n === r.q; }, trap: function (r, d) { return d.n === r.trap; },
@@ -234,7 +239,8 @@
     data: function () { return { n: 0 }; },
     action: function (r) { return r.k === 'rope' ? 'Throw the ropes!' : r.k === 'pour' ? 'Pour!' : 'Build the bridge!'; },
     say: function (r) { return r.k === 'rope' ? 'Drag the flag to where the last rope will end.' : r.k === 'pour' ? 'Line up just enough buckets to fill the barrel.' : 'Stack just enough planks to reach the island.'; },
-    ask: function (r) { return r.k === 'rope' ? r.a + ' ropes, end to end. Each is ' + feet(r, r.b) + ' long. How far?' : r.k === 'pour' ? 'The barrel holds ' + feet(r, r.a) + '. A bucket pours ' + r.b + '. How many buckets?' : 'The island is ' + feet(r, r.a) + ' away. Planks are ' + feet(r, r.b) + ' long. How many?'; },
+    how: function (r) { return r.k === 'rope' ? ['This is one rope. We lay them end to end.', { at: 1, say: 'Put the flag where the LAST rope will stop.' }] : r.k === 'pour' ? ['The red line is full. The number on a bucket is what it pours.', { at: 1, say: 'Line up just enough buckets.' }] : ['The pirate wants to cross. This is one plank.', { at: 1, say: 'Stack just enough planks to reach the island.' }]; },
+    ask: function (r, G) { return r.k === 'rope' ? tale(G, ['Save the duck!', 'A tightrope to the party!', 'Save the duck!']) + ' ' + r.a + ' ropes, ' + feet(r, r.b) + ' each, end to end. How far?' : r.k === 'pour' ? tale(G, ['Bath day!', 'Lemonade!', 'Soup for all!', 'Whale bath!']) + ' ' + r.a + ' liters. A bucket pours ' + r.b + '. How many buckets?' : 'Cake on the island, ' + feet(r, r.a) + ' away! Planks are ' + feet(r, r.b) + '. How many?'; },
     win: function (r) { return r.k === 'rope' ? r.a + ' ropes of ' + r.b + ' is ' + r.a + ' × ' + r.b + ' = ' + feet(r, r.ans) + '.' : r.k === 'pour' ? feet(r, r.a) + ' ÷ ' + r.b + ' = ' + r.ans + ' buckets.' : feet(r, r.a) + ' ÷ ' + r.b + ' = ' + r.ans + ' planks.'; },
     why: function (r) { return r.k === 'rope' ? 'Every rope adds ' + r.b + ' more. Count ' + r.a + ' ropes, not ' + r.a + ' feet.' : r.k === 'pour' ? 'Every bucket adds ' + r.b + '. Count by ' + r.b + 's up to ' + r.a + '.' : 'Every plank adds ' + r.b + '. Count by ' + r.b + 's up to ' + r.a + '.'; },
     steps: function (r, slip) { var v = slip ? r.trap : r.ans, out = []; if (r.k !== 'rope') return [{ tap: 'more', times: v }]; if (Math.floor(v / r.b)) out.push({ tap: 'moreBig', times: Math.floor(v / r.b) }); if (v % r.b) out.push({ tap: 'more', times: v % r.b }); return out; },
@@ -264,6 +270,7 @@
             for (i = 0; i < tot; i++) o += cord(x0 + i * r.b * u, 65.6, r.b * u, i, i === laid - 1 && !fx.calm ? 'class="k-pop"' : '');
             o += D.rect(x0 - 3.6, RY - 7.4, 85.4, 13.4, '#7a4519', 2) + D.rect(x0 - 3.6, RY - 8, 85.4, 13, '#ffe9b8', 2, 'stroke="#c98a4b" stroke-width=".6"'); for (i = 0; i <= 60; i++) o += D.line(x0 + i * u, RY - 8, x0 + i * u, RY - (i % 10 === 0 ? 3 : i % 5 === 0 ? 4.6 : 6), '#7a4519', i % 10 === 0 ? 0.6 : 0.3); for (i = 0; i <= 60; i += 10) o += K.txt(x0 + i * u, RY + 3.2, i, 5, '#5a2c0c'); o += D.rect(x0 + 74.5, RY - 12.6, 9.6, 5, '#7a4519', 1.2) + K.txt(x0 + 79.3, RY - 9, r.unit, 3.4, '#ffe9b8');
             if (hlp && !won) for (i = 1; i * r.b <= d.n; i++) o += D.path('M' + (x0 + (i - 1) * r.b * u + 0.4) + ' ' + (RY - 9.4) + 'Q' + (x0 + (i - 0.5) * r.b * u) + ' ' + (RY - 13) + ' ' + (x0 + i * r.b * u - 0.4) + ' ' + (RY - 9.4), 'none', 'stroke="#fff" stroke-width=".7" stroke-dasharray="1.2 1"');
+            if (X.index % 2 === 0) o += '<g class="k-bob">' + D.pic('🦆', won ? Math.min(94, x0 + r.ans * u + 6) : 94, won ? 62 : 49, won ? 9 : 7) + '</g>';
             o += D.line(fxp, RY - 6, fxp, 52, '#5b2c10', 1) + P.at(fxp, 52, 1, '<g transform="scale(' + (back ? -1 : 1) + ' 1)">' + D.path('M0 0q5 -2 8 0t7 0v8q-4 2 -7 0t-8 0z', CLOTH[X.memo.kind], 'stroke="#fff" stroke-width=".4"') + '</g>') + D.pic(X.pick(), fxp + (back ? -7.4 : 7.4), 56, 6);
             sign.set(feet(r, d.n), '', 5);
           } else if (pour) {
@@ -271,12 +278,13 @@
             var bx = 25, bw = 34, bot = 94, H = 50, lv = Math.min(1.12, (won ? r.a : laid * r.b) / r.a), ly = bot - 1 - H * 1, w1 = P.grad(['#8fe3ff', '#2f9fe0']); o += w1.def + D.rect(bx - bw / 2, bot - H - 9, bw, H + 9, 'rgba(255,255,255,.28)', 4, 'stroke="#fff" stroke-width=".9"') + (lv > 0 ? D.path('M' + (bx - bw / 2 + 1) + ' ' + (bot - 1 - H * lv) + 'q4 -1.600 8 0t8 0 8 0 8 0V' + (bot - 4) + 'q0 3 -3 3h-26q-3 0 -3 -3z', w1.url) : '');
             o += D.rect(bx - bw / 2 - 1, bot - H - 10, bw + 2, 3, '#8a4f22', 1) + D.rect(bx - bw / 2 - 1, bot - 8, bw + 2, 2.4, '#8a4f22', 1) + D.line(bx - bw / 2 + 1, ly, bx + bw / 2 - 1, ly, '#ff5d73', 0.8, 'stroke-dasharray="2 1.4"') + D.text(bx, ly - 1.6, feet(r, r.a), 4.6, '#fff', 'middle', '#a8203a');
             if (hlp || won || laid) for (i = 1; i < r.ans; i++) o += D.line(bx - bw / 2 + 1, bot - 1 - H * i / r.ans, bx - bw / 2 + 7, bot - 1 - H * i / r.ans, '#fff', 0.6) + (hlp || won ? D.text(bx - bw / 2 + 11.500, bot + 0.6 - H * i / r.ans, i * r.b, 3.8, '#fff', 'middle', '#14406b') : '');
+            if (won) o += '<g class="k-bob">' + D.pic(['🦆', '🍋', '🥕', '🐳'][X.index % 4], bx, bot - H - 5.6, 14) + '</g>';
             for (i = 0; i < d.n; i++) { var q = spot(i), used = i < laid || won; o += '<g' + (used ? ' opacity=".45" transform="rotate(-70 ' + q[0] + ' ' + q[1] + ')"' : i === d.n - 1 && !fx.calm ? ' class="k-pop"' : '') + '>' + D.pic('🪣', q[0], q[1], 12) + (used ? '' : D.text(q[0], q[1] + 4.6, r.b, 4.6, '#fff', 'middle', '#14406b')) + '</g>'; }
             sign.set(d.n + (d.n === 1 ? ' bucket' : ' buckets'), '', 4.8);
           } else {
             // ship on the left, island on the right, the water between is drawn to scale
-            var ix = x0 + r.a * u, y = 69, L = won ? r.ans : laid, short = out && L === d.n && d.n < r.ans, end = x0 + Math.min(L * r.b, r.a) * u; o += ship(0, y + 3.6, 1.6, short ? 'wow' : 'plain', won ? ix + 9 : L && !short ? end - 4 : null, y - 7.4);
-            o += D.path('M' + ix + ' ' + (y + 11) + 'v-9q1 -4 7 -4.500h' + (100 - ix) + 'v13.500z', '#e9c67e') + D.path('M' + ix + ' ' + (y + 2) + 'q1 -4 7 -4.500h' + (100 - ix) + 'v3.500z', '#7cc46a') + D.pic('🌴', ix + 17, y - 15, 28) + (won ? P.chest(ix + 18, y - 1, 0.9, true) : '');
+            var ix = x0 + r.a * u, y = 69, L = won ? r.ans : laid, short = out && L === d.n && d.n < r.ans, end = x0 + Math.min(L * r.b, r.a) * u; o += ship(0, y + 3.6, 1.6, short ? 'wow' : 'plain', won ? ix + 6 : L && !short ? end - 4 : null, y - 7.4);
+            o += D.path('M' + ix + ' ' + (y + 11) + 'v-9q1 -4 7 -4.500h' + (100 - ix) + 'v13.500z', '#e9c67e') + D.path('M' + ix + ' ' + (y + 2) + 'q1 -4 7 -4.500h' + (100 - ix) + 'v3.500z', '#7cc46a') + D.pic('🌴', ix + 18, y - 15, 28) + '<g' + (won ? ' class="k-bob" style="animation-duration:.5s"' : '') + '>' + D.pic('🎂', ix + 8 + (won ? 9 : 0), y - 7.4, 11) + '</g>';
             o += D.line(x0, y + 15, ix, y + 15, '#fff', 0.7) + D.line(x0, y + 13, x0, y + 17, '#fff', 0.7) + D.line(ix, y + 13, ix, y + 17, '#fff', 0.7) + D.text((x0 + ix) / 2, y + 13.2, feet(r, r.a), 5.2, '#fff', 'middle', '#14406b');
             for (i = 0; i < L; i++) { var dip = short && i === L - 1; o += '<g' + (i === L - 1 && !dip && !fx.calm ? ' class="k-pop"' : '') + (dip ? ' transform="rotate(20 ' + (x0 + i * r.b * u) + ' ' + (y - 3) + ')"' : '') + '>' + plankAt(x0 + i * r.b * u, y - 4.4, r.b * u, i) + '</g>'; }
             if (hlp && !L) for (i = 1; i < r.ans; i++) o += D.line(x0 + i * r.b * u, y + 13.6, x0 + i * r.b * u, y + 16.4, '#ffe27a', 0.9);
@@ -303,14 +311,14 @@
 
   S.shell.add('piratecrew', function (spec) {
     SEA = SEAS[spec.sea] ? spec.sea : 'noon'; var first = (spec.rounds || [])[0] || {}; DECK = !!(first.write || first.each);
-    var of = function (G) { return JOB[G.r.job]; }, run = function (key) { return function (G) { var v = of(G)[key]; return typeof v === 'function' ? v(G.r) : v; }; };
+    var of = function (G) { return JOB[G.r.job]; }, run = function (key) { return function (G) { var v = of(G)[key]; return typeof v === 'function' ? v(G.r, G) : v; }; };
     return K.build('piratecrew', spec, {
       picks: ['⭐', '🐙', '🦀', '🌺', '🍍', '⚓'], pickKey: 'flags', pickLabel: 'Pick this for the ship', lines: ['Pick a flag for our ship!', first.family ? 'Ring the bell 3 times!' : first.each ? 'Feed the parrot 3 times!' : first.write ? 'Tap the chest 3 times!' : 'Tickle the whale 3 times!'], intro: 'Pick a flag for our ship. ' + (first.family ? 'Ring the bell!' : first.each ? 'Feed the parrot!' : first.write ? 'Tap the chest!' : 'Tickle the whale!'), host: '🦜', hostLabel: 'The parrot', emoji: '🦜', done: 'Party on deck!', last: 'Last job, captain!', askSize: 4.6, cheerAt: [50, first.write ? 94 : 28],
       read: function (o, name) {
         var k = ['write', 'family', 'each', 'rope', 'pour', 'plank'].filter(function (q) { return Array.isArray(o[q]) && o[q].length === 2; }); if (k.length !== 1) fail('piratecrew', name + ' needs one of `write`, `family`, `each`, `rope`, `pour`, `plank`: two numbers');
         var sea = /^(rope|pour|plank)$/.test(k[0]), r = sea ? span(o, name, k[0]) : JOB[k[0]].read(o, name); r.job = sea ? 'sea' : k[0]; return r;
       },
-      lesson: function (G) { return aloud(of(G).lesson(G.r)); }, data: run('data'), say: run('say'), ask: run('ask'), action: run('action'), win: run('win'), why: run('why'), steps: function (G, slip) { return of(G).steps(G.r, slip); },
+      lesson: function (G) { return aloud(of(G).lesson(G.r)); }, how: function (G) { return aloud(of(G).how(G.r)); }, data: run('data'), say: run('say'), ask: run('ask'), action: run('action'), win: run('win'), why: run('why'), steps: function (G, slip) { return of(G).steps(G.r, slip); },
       check: function (r, d) { return JOB[r.job].check(r, d); }, trap: function (r, d) { return JOB[r.job].trap(r, d); }, ready: function (r, d) { return JOB[r.job].ready ? JOB[r.job].ready(r, d) : d.moved; },
       scene: function (X) { return JOB[X.r.job].scene(X); }
     });

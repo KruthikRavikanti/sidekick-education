@@ -54,6 +54,8 @@
   var CH = { x0: 4, y0: 37, w: 9.2, h: 10.6 };
   var at = function (r, v) { return r.k === 'sum' ? [23.5 + (v % 10 - 1) * 12, 46.4 + (Math.floor(v / 10) - 1) * 8.6] : [CH.x0 + ((v - 1) % 10 + 0.5) * CH.w, CH.y0 + (Math.floor((v - 1) / 10) + 0.5) * CH.h]; };
   var show = function (r, v) { return r.k === 'sum' ? Math.floor(v / 10) + v % 10 : v; };
+  // a little reason for every sum. It changes from round to round
+  var tale = function (G, l) { return l[G.index % l.length]; };
   var FIND = {
     lesson: function (r) { var l = r.lit; return r.k === 'next' ? ['From ' + l[0] + ' to ' + l[1] + ' is a jump of ' + r.v + '. Every jump is ' + r.v + '!', { at: 0, say: l[l.length - 1] + ' and ' + r.v + ' more is ' + r.want[0] + '.' }, { at: 1, say: 'Then ' + r.want.slice(1).join(', then ') + '.' }] : r.k === 'cols' ? ['Read only the last digits: ' + l.map(function (v) { return v % 10; }).join(', ') + '.', { at: 1, say: 'Count on by ' + r.v + 's. The same last digits come back!' }, { at: r.want.length, say: 'So the ' + r.v + 's use only these columns.' }] : ['1 + ' + (r.v - 1) + ', then 2 + ' + (r.v - 2) + '. Both make ' + r.v + '.', { at: 0, say: 'One down, one to the left. It is a slide!' }]; },
     read: function (o, name) {
@@ -64,7 +66,8 @@
     },
     data: function () { return { on: [] }; }, action: function (r) { return r.k === 'cols' ? 'Light the wall!' : 'Play it!'; },
     say: function (r) { return r.k === 'cols' ? 'Flip a switch under every column the ' + r.v + 's will use.' : r.k === 'sum' ? 'Tap every bulb that belongs in the pattern.' : 'Tap the bulbs that come next in the pattern.'; },
-    ask: function (r) { return r.k === 'cols' ? r.lit.join(', ') + '... Which columns will the ' + r.v + 's use?' : r.k === 'sum' ? 'Adding table! Two ' + r.v + 's are lit. Light up all the other ' + r.v + 's.' : r.lit.join(', ') + '. Light the next ' + r.want.length + '!'; },
+    how: function (r) { return r.k === 'cols' ? ['Every switch lights up one whole column.', { at: 1, say: 'Flip one for every column the ' + r.v + 's will ever use.' }] : r.k === 'sum' ? ['The top number and the side number make each bulb.', { at: 1, say: 'Tap every bulb that makes ' + r.v + '.' }] : ['The lit bulbs are a song. Find how it jumps.', { at: 1, say: 'Tap the bulbs that come next.' }]; },
+    ask: function (r) { return r.k === 'cols' ? 'Save power! Switch on only the columns the ' + r.v + 's need: ' + r.lit.slice(0, 4).join(', ') + '...' : r.k === 'sum' ? 'Bulby wants a slide of ' + r.v + 's. Two are lit. Light up all the rest!' : 'Bulby\'s song goes ' + r.lit.join(', ') + '. Light the next ' + r.want.length + '!'; },
     win: function (r) { var ev = r.v % 2 === 0; return r.k === 'cols' ? 'Last digits: ' + r.all.slice(0, Math.min(5, r.all.length)).map(function (x) { return x % 10; }).join(', ') + '. ' + (ev ? 'All even!' : 'Odd, even, odd, even!') : r.k === 'sum' ? 'The ' + r.v + 's make a slide! One number goes up 1, the other goes down 1.' : 'Up by ' + r.v + ' each time. ' + (ev ? 'And every one is even!' : 'And the colors take turns: odd, even!'); },
     why: function (r) { return r.k === 'cols' ? 'Look at the last digit of every lit bulb. ' + r.lit.slice(0, 4).join(', ') + '. Then keep counting!' : r.k === 'sum' ? 'Look at the shape the ' + r.v + 's make. It is a slide, not a wall.' : 'Look how far it jumps each time. Not 1. It jumps ' + r.v + '!'; },
     steps: function (r, slip) { return (slip ? r.trap : r.want).map(function (v) { return { tap: (r.k === 'cols' ? 's' : 'b') + v }; }); }, check: function (r, d) { return same(d.on, r.want); }, trap: function (r, d) { return same(d.on, r.trap); }, ready: function (r, d) { return d.on.length > 0; },
@@ -114,7 +117,8 @@
     },
     data: function (r) { return r.k === 'hunt' ? { n: r.n } : { dir: '', at: 0 }; }, action: function (r) { return r.k === 'hunt' ? 'Found one!' : 'Test every number!'; },
     say: function (r) { return r.k === 'hunt' ? 'Drag the wall wider or thinner. Every bulb wants a partner!' : 'Swipe across the wall to cut it into two equal parts.'; },
-    ask: function (r) { return r.k === 'hunt' ? 'Is ' + r.rows + ' × a number always even? Find one that leaves a bulb alone!' : r.k === 'add' ? 'Even plus even. Cut it so both parts match, for any even numbers!' : 'Why is ' + r.rows + ' × any number even? Cut it so both parts always match!'; },
+    how: function (r) { return r.k === 'hunt' ? ['Every bulb wants a partner to dance with.', { at: 1, say: 'Drag the wall wider until one is left alone.' }] : ['Swipe across the wall to cut it.', { at: 1, say: 'Gold is one part. Blue is the other. They must match!' }]; },
+    ask: function (r) { return r.k === 'hunt' ? 'Dance partners! ' + r.rows + ' rows: is it always even? Find a lonely bulb!' : r.k === 'add' ? 'Two DJs share ' + r.a + ' + ' + r.b + ' lights. Cut it fair, for ANY two even numbers!' : 'Two DJs share ' + r.rows + ' rows of lights. Cut it fair, for ANY size of wall!'; },
     win: function (r) { return r.k === 'hunt' ? r.rows + ' × an odd number leaves one alone. So ' + r.rows + ' × n is even only sometimes.' : r.k === 'add' ? 'Both numbers are made of pairs. So the total is all pairs too!' : r.rows + ' is ' + r.rows / 2 + ' and ' + r.rows / 2 + '. So it always splits into two equal parts!'; },
     why: function (r) { return r.k === 'hunt' ? 'Everyone has a partner there. Try the numbers next to it!' : r.k === 'add' ? 'That cut gives ' + r.a + ' and ' + r.b + '. Cut through the pairs!' : 'That works for ' + r.n + '. But what about ' + (r.n - 1) + '? Share the ROWS, not the columns.'; },
     steps: function (r, slip) { return r.k === 'hunt' ? [{ tap: 'wide', times: slip ? 2 : 1 }] : [{ tap: slip ? 'v' + r.trap : 'h' + r.ans }]; },
@@ -179,11 +183,11 @@
   function aloud(l) { var f = function (t) { t = t.replace(/\s*×\s*/g, ' times ').replace(/\s*÷\s*/g, ' divided by ').replace(/−\s*/g, 'minus ').replace(/^\s+/, ''); return t.charAt(0).toUpperCase() + t.slice(1); }; return l.map(function (q) { return typeof q === 'object' ? { at: q.at, say: f(q.say) } : f(q); }); }
 
   S.shell.add('lightboard', function (spec) {
-    SET = SETS[spec.set] ? spec.set : 'mint'; var of = function (G) { return G.r.job === 'wall' ? WALL : FIND; }, run = function (key) { return function (G) { var v = of(G)[key]; return typeof v === 'function' ? v(G.r) : v; }; };
+    SET = SETS[spec.set] ? spec.set : 'mint'; var of = function (G) { return G.r.job === 'wall' ? WALL : FIND; }, run = function (key) { return function (G) { var v = of(G)[key]; return typeof v === 'function' ? v(G.r, G) : v; }; };
     return K.build('lightboard', spec, {
       picks: ['👟', '🎧', '🎵', '🌟', '🎀', '🍬'], pickKey: 'shoes', pickLabel: 'Pick this for Bulby', lines: ['Pick a lucky charm for the show!', 'Tap Bulby 3 times. Dance!'], intro: 'Pick a lucky charm for the show. Make Bulby dance!', host: '💡', hostLabel: 'Bulby', emoji: '💡', done: 'Bravo! What a show!', last: 'Last act. The big one!', askSize: 4.5, cheerAt: [50, 97],
       read: function (o, name) { var k = ['next', 'cols', 'sum', 'cut', 'add', 'hunt'].filter(function (q) { return o[q] != null; }), wall = /^(cut|add|hunt)$/.test(k[0]); if (k.length !== 1) fail('lightboard', name + ' needs one of `next`, `cols`, `sum`, `cut`, `add`, `hunt`'); var r = (wall ? WALL : FIND).read(o, name); r.job = wall ? 'wall' : 'find'; return r; },
-      lesson: function (G) { return aloud(of(G).lesson(G.r)); }, data: run('data'), say: run('say'), ask: run('ask'), action: run('action'), win: run('win'), why: run('why'), steps: function (G, slip) { return of(G).steps(G.r, slip); },
+      lesson: function (G) { return aloud(of(G).lesson(G.r)); }, how: function (G) { return aloud(of(G).how(G.r)); }, data: run('data'), say: run('say'), ask: run('ask'), action: run('action'), win: run('win'), why: run('why'), steps: function (G, slip) { return of(G).steps(G.r, slip); },
       check: function (r, d) { return (r.job === 'wall' ? WALL : FIND).check(r, d); }, trap: function (r, d) { return (r.job === 'wall' ? WALL : FIND).trap(r, d); }, ready: function (r, d) { return r.job === 'wall' ? d.moved : FIND.ready(r, d); },
       scene: function (X) { return (X.r.job === 'wall' ? WALL : FIND).scene(X); }
     });
