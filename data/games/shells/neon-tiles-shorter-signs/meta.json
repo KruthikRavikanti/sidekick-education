@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.EE.A.1-1",
+  "title": "Neon Tiles: Shorter Signs",
+  "emoji": "🕹️",
+  "premise": "Oz pays for every glowing letter. Join the tiles, zap the opposites and make his signs shorter.",
+  "idea": "Every term is a glass tube of glowing tiles: long bars for x, small squares for 1, hollow red ones for negatives. The child drags tubes together, zaps opposites and snaps halves while the sign rewrites itself. Bars and squares can be forced into one tube, but then the sign is worth a different amount when x is 10.",
+  "author": "Claude (shell)",
+  "shell": "neontiles"
+}

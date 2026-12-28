@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.EE.A.1-3",
+  "title": "Neon Tiles: One Rectangle",
+  "emoji": "🟦",
+  "premise": "Fold the bars, fold the squares, and lock them into one glowing rectangle. Gary never got this far.",
+  "idea": "6x + 9 starts as one long row of bars and squares. The child folds each block into rows until both have the same height and snap into one rectangle. The height and the top edge write the factored form. If only the bars are folded, the squares stick out and the sign says 3(2x + 9), so the slip is seen as a shape that is not a rectangle.",
+  "author": "Claude (shell)",
+  "shell": "neontiles"
+}
