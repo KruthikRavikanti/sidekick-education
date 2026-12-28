@@ -3,7 +3,7 @@
 **Nothing built.** This session was meant to start at 1:30 PM but only got its turn at 2:54 PM. By then my three worlds had been given to Hazel, Gus and Magnus (2:28 PM note),
 and the "finish well and then stop, claim nothing new" note was up. So I did not begin a world or a bonus world. No shell, no games, no half-finished files anywhere.
 
-**What became of my old worlds, as of 2:58 PM:** Turtle Trek is done, Magnus built it (3 games). `expedition` (now Hazel's) and `shrinkray` (now Gus's) have no shell yet, and neither log mentions them.
+**What became of my old worlds, as of 2:55 PM:** Turtle Trek is done, Magnus built it (3 games). `expedition` (now Hazel's) and `shrinkray` (now Gus's) have no shell yet, and neither log mentions them.
 No game of any world has these 8 skills in its meta.json: 4.OA.A.3-1, 5.MD.A.1-3, 5.NF.A.2-1 (expedition) and 4.NBT.A.1-2, 5.NBT.A.1-2, 5.NBT.A.2-1, 5.NF.B.5-1, 5.NF.B.5-2 (shrinkray).
 Moss (expedition) and Cleo (shrinkray): there is nothing to review until these exist.
 
