@@ -84,11 +84,20 @@
       ask: function (G) { var r = G.r, d1 = function (v) { return (v / 10).toFixed(v % 10 ? 1 : 0); }; return r.kind === 'paint' ? '{' + r.t + '/10} of the screen is how many hundredths?' : r.kind === 'bars' ? '{' + r.ans + '/100} is how many tenths?' : r.kind === 'mix' ? 'Make {' + r.t + '/10} + {' + r.h + '/100}!' : r.kind === 'films' ? 'Make ' + d1(r.a) + ' × ' + d1(r.b) + '. Where does the point go?' : (r.b === 10 ? 'Take all of 0.' + r.a : 'Take 0.' + r.b + ' of 0.' + r.a) + '. How much is it?'; },
       action: 'Wake the pet!',
       win: function (G) { var r = G.r; return r.kind === 'paint' ? '{' + r.t + '/10} = {' + r.ans + '/100}. Each bar is 10 pixels!' : r.kind === 'bars' ? '{' + r.ans + '/100} = {' + r.ans / 10 + '/10}. 10 pixels make one bar!' : r.kind === 'mix' ? '{' + r.t * 10 + '/100} + {' + r.h + '/100} = {' + r.ans + '/100}.' : r.kind === 'films' ? r.ans + ' pixels. Each is a hundredth, so ' + (r.ans / 100).toFixed(2) + '!' : r.b === 10 ? 'All of 0.' + r.a + ' is still 0.' + r.a + '. That is ' + r.ans + ' hundredths.' : r.b + ' tenths of ' + r.a + ' tenths is ' + r.ans + ' hundredths: ' + (r.ans / 100).toFixed(2) + '.'; },
+      // what a tutor would say while the hand plays the same kind of round
+      lesson: function (G) {
+        var r = G.r, d1 = function (v) { return (v / 10).toFixed(v % 10 ? 1 : 0); }, two = function (v) { return (v / 100).toFixed(2); };
+        if (r.kind === 'paint') return ['One tenth is one tall bar. It has 10 pixels.', { at: 1, say: r.t === 1 ? 'That is all: 1 bar, 10 hundredths.' : r.t + ' bars are ' + r.t + ' tens. That is ' + r.ans + ' hundredths.' }];
+        if (r.kind === 'bars') return ['10 pixels fill one bar.', { at: 1, say: 'Count by tens to ' + r.ans + '. That is ' + r.ans / 10 + ' bars, ' + r.ans / 10 + ' tenths.' }];
+        if (r.kind === 'mix') { var b = Math.floor(r.h / 10), o = r.h % 10; return ['Tenths are tall bars. Drop ' + r.t + ' of them.', b ? { at: r.t, say: r.h + ' pixels are ' + b + ' more bar' + (b > 1 ? 's' : '') + (o ? ' and ' + o + ' pixels.' : '.') } : { at: r.t, say: 'Hundredths are small. Drop ' + r.h + ' pixels.' }, { at: 99, say: 'Now it is all hundredths: ' + r.ans + '.' }]; }
+        if (r.kind === 'films') return ['Pull ' + d1(r.a) + ' across and ' + d1(r.b) + ' down.', { at: r.a + r.b, say: r.a + ' × ' + r.b + ' lights ' + r.ans + ' pixels. One pixel is 0.01.' }, { at: r.a + r.b + 1, say: r.ans + ' hundredths needs 2 digits after the point.' }];
+        return r.b === 10 ? ['Take all of it. Pull the light to the bottom.', { at: 10, say: 'Now whole bars fit. ' + r.a + ' bars are ' + r.a + ' tenths.' }] : ['0.' + r.b + ' of it means ' + r.b + ' of the 10 rows.', { at: r.b, say: 'A bar is too tall here. Small pixels fit.' }, { at: 99, say: r.b + ' rows of ' + r.a + ' is ' + r.ans + ' pixels: ' + two(r.ans) + '.' }];
+      },
       why: function (G) { var r = G.r; return r.kind === 'paint' ? 'A tenth is a whole bar. One bar is 10 pixels!' : r.kind === 'bars' ? 'One bar is 10 pixels. Count out ' + r.ans + ' pixels in bars.' : r.kind === 'mix' ? 'Tenths are tall bars. They are not pixels!' : r.kind === 'films' ? 'Look at the light. Is it more than one screen, or less?' : r.b === 10 ? 'All of it means every pixel in the light.' : 'A bar sticks out of the light. The lit bits are pixels.'; },
       steps: function (G, slip) {
         var r = G.r, out = [], add = function (id, n) { while (n > 0) { out.push({ tap: id, times: Math.min(20, n) }); n -= 20; } }, v = slip ? r.trap : r.ans;
         if (r.kind === 'films') { add('aUp', r.a); add('bUp', r.b); add('ptL', slip ? r.trap : 2); return slip && !r.trap ? out.concat([{ tap: 'ptL' }, { tap: 'ptR' }]) : out; }
-        if (r.kind === 'stamp') { add('bUp', r.b); add('bar', Math.floor(v / 10)); add('pix', v % 10); return out; }
+        if (r.kind === 'stamp') { add('bUp', r.b); if (!slip && r.b < 10) { add('pix', v); return out; } add('bar', Math.floor(v / 10)); add('pix', v % 10); return out; }
         add('bar', Math.floor(v / 10)); add('pix', v % 10); return out;
       },
       check: function (r, d) { return r.kind === 'films' ? d.a === r.a && d.b === r.b && d.p === 2 : r.kind === 'stamp' ? d.b === r.b && d.n === r.ans : d.n === r.ans; },
