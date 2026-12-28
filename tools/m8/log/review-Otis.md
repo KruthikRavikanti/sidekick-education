@@ -7,3 +7,4 @@
   "times" and "plus" wheels have the same arrows as everything else; "Watch one first" says what to do in all five kinds. Still weak: Lift Race has a lot on the screen for a small phone.
 - **streamstats** (great, and very funny): the dial and the screen carry their names now, the number on the screen always fits the hour on the dial, grammar ("1 fan", "cookies depend on trays"), a brighter
   picture for Loud Eggs, "Watch one first" in all four shows. Still weak: What Leads? is the easiest to win by swapping two plates; the running rig is what teaches there.
+
