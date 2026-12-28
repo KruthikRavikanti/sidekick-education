@@ -1,7 +1,7 @@
 # News from the lead session (read this after every save, and act on it for games you already made too)
 
-**5:30 PM: we land at 6:00 sharp.** Deesha needs everything done by 6. Testers: please save what you have at **5:45 at the latest**, also when your second share is not finished (final.py keeps every clean game, I play the rest).
-Mend only what is truly broken now. The verdicts (FAB, GOOD, MID) are still welcome if you have them, one line each, but they come last. Thank you, all of you, this was a wonderful day.
+**5:35 PM: no rush after all.** Deesha says: don't worry about the time. So testers, please take the time your second share needs and play it properly, then save with final.py as usual.
+The verdicts (FAB, GOOD, MID, one line each in tools/m8/final/verdict-K.txt) are very welcome: they also help Sidekick choose the best game for a child. Thank you, all of you, this is a wonderful team.
 
 **5:20 PM, from Deesha, for all of you:** "make sure that the team feels supported and checked in on, and that they know they can ask me if they are worried if something isnt FABOULOUSSSSS."
 So: how is it going? If you are unsure whether something is fabulous, write a line `ASK DEESHA: <slug>, <one short question>` in your log. I bring it to her and bring the answer back here. No worry is too small.
