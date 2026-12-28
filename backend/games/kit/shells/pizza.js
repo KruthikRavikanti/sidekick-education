@@ -41,6 +41,16 @@
       ask: function (G) { var r = G.r; return r.kind === 'share' ? r.P + (r.P === 1 ? ' pizza' : ' pizzas') + ' for ' + r.F + ' friends. Share it all!' : r.kind === 'eat' ? r.F + ' friends eat {' + r.a + '/' + r.b + '} each. How many pizzas?' : r.P + (r.P === 1 ? ' pizza' : ' pizzas') + ', {1/' + r.b + '} each. How many friends?'; }, action: 'Serve!',
       win: function (G) { var r = G.r; return r.kind === 'share' ? 'Yes! ' + r.P + ' ÷ ' + r.F + ' = ' + r.P + '/' + r.F + ' of a pizza each.' : r.kind === 'eat' ? 'Yes! ' + r.F + ' × ' + r.a + '/' + r.b + ' = ' + r.ans + ' pizzas.' : 'Yes! ' + r.P + ' ÷ 1/' + r.b + ' = ' + r.ans + ' friends.'; },
       why: function (G) { var r = G.r; return r.kind === 'share' ? 'Cut every pizza into as many slices as there are friends. Then each friend gets one slice from every pizza.' : r.kind === 'eat' ? 'Count the slices everyone needs in all. How many whole pizzas is that?' : 'Each pizza gives ' + r.b + ' slices. How many slices in all the pizzas?'; },
+      // the words for "Watch one first!" (how) and for "Let's do one together" (lesson), made from the numbers on the table
+      how: function (G) {
+        var r = G.r; if (r.kind === 'share') return ['Tap + cut, or a pizza. It cuts them all.', { at: r.F - 1, say: 'Tap + slice, or a friend. Everyone gets one more.' }, { at: r.F - 1 + r.P, say: 'No slice is left on the table. Serve!' }];
+        return r.kind === 'eat' ? ['Every friend wants ' + r.a + (r.a === 1 ? ' slice. ' : ' slices. ') + 'A pizza has ' + r.b + '.', { at: 1, say: 'Tap + pizza until there is enough for everyone.' }] : ['The pizzas are cut. A friend eats one slice.', { at: r.b, say: 'Tap + friend until every slice has a friend.' }];
+      },
+      lesson: function (G) {
+        var r = G.r, l = [], i, n; if (r.kind === 'share') return [r.F + ' friends, so cut every pizza into ' + r.F + ' equal slices.', { at: r.F - 1, say: 'Each friend takes 1 slice from every pizza. That is ' + r.P + '.' }, { at: r.F - 1 + r.P, say: r.P + ' slices make {' + r.P + '/' + r.F + '}' + (r.P > r.F ? '. More than a whole pizza!' : ' of a pizza. Nothing is left!') }];
+        if (r.kind === 'eat') { n = r.F * r.a; for (i = 1; i <= r.ans; i++) l.push(i * r.b); return ['{' + r.a + '/' + r.b + '} of a pizza is ' + r.a + ' of its ' + r.b + ' slices.', { at: 1, say: r.F + ' friends, ' + r.a + (r.a === 1 ? ' slice' : ' slices') + ' each. That is ' + n + ' slices.' }, { at: 2, say: 'One pizza gives ' + r.b + '. Count: ' + l.join(', ') + '.' }]; }
+        return ['One pizza has ' + r.b + ' slices, so it feeds ' + r.b + ' friends.', { at: r.b, say: 'Pizza 1 is shared out. Go on with pizza 2!' }, { at: r.ans, say: r.P + ' pizzas, ' + r.b + ' slices each: ' + r.ans + ' slices for ' + r.ans + ' friends.' }];
+      },
       steps: function (G, slip) {
         var r = G.r, t = function (id, n) { return n > 0 ? [{ tap: id, times: n }] : []; };
         if (r.kind === 'share') { var c = slip ? r.trap[0] : r.F, e = slip ? r.trap[1] : r.P; return t('moreA', c - 1).concat(t('more', e)); }
@@ -56,7 +66,11 @@
         var turn = function (key, dv, lo, hi) { return function () { var v = d[key] + dv; if (v < lo || v > hi) { sound('no'); read.shake(); return; } d[key] = v; d.moved = true; served = false; sound(dv > 0 ? 'pop' : 'tick'); }; };
         if (k === 'share') { X.key('lessA', '−', 9, 13, false, 'Fewer cuts', turn('a', -1, 1, 8), 7); X.key('moreA', '+ cut', 27, 20, true, 'Cut into more slices', turn('a', 1, 1, 8), 4.4); X.key('less', '−', 70, 13, false, 'One slice fewer each', turn('b', -1, 0, 12), 7); X.key('more', '+ slice', 88, 20, true, 'One more slice each', turn('b', 1, 0, 12), 4.2); }
         else { var what = k === 'eat' ? 'pizza' : 'friend'; X.key('less', '− ' + what, 16, 30, false, 'One ' + what + ' fewer', turn('b', -1, 0, k === 'eat' ? 10 : 16), 4.4); X.key('more', '+ ' + what, 84, 30, true, 'One more ' + what, turn('b', 1, 0, k === 'eat' ? 10 : 16), 4.4); }
-        K.touch(st, { x: 4, y: 26, w: 92, h: 58, z: 5, on: function () { return X.started() && !X.won(); }, tap: function (x, y) { return k === 'share' ? (y < 55 ? 'moreA' : 'more') : 'more'; } });
+        K.touch(st, { x: 4, y: 26, w: 92, h: 58, z: 5, on: function () { return X.started() && !X.won(); }, tap: function (x, y) {   // the finger has to land on a pizza or on a friend
+          var P = k === 'eat' ? d.b : r.P, F = k === 'feed' ? d.b : r.F, per = F > 8 ? Math.ceil(F / 2) : F, row = F > 8 && y > 66 ? 1 : 0;
+          var on = function (n, step, cy, ry) { var i; if (!n) return Math.abs(x - 50) < 16 && Math.abs(y - cy) < ry; for (i = 0; i < n; i++) if (Math.abs(x - 50 - (i - (n - 1) / 2) * step) <= Math.max(5, step / 2 - 0.5) && Math.abs(y - cy) <= ry) return true; return false; };
+          if (k !== 'feed' && on(P, Math.min(20, 92 / Math.max(P, 1)), 38, 9.5)) return k === 'share' ? 'moreA' : 'more';
+          return k !== 'eat' && on(F > 8 ? (row ? F - per : per) : F, Math.min(13, 92 / Math.max(per, 1)), F ? 60 + row * 13 : 64, F > 8 ? 6.5 : 8) ? 'more' : null; } });
         X.play({ emoji: '🥞', size: 16, x: 50, y: 62, label: 'The dough', onTap: function () { st.burst(50, 48, ['✨']); } });
         var disc = function (cx, cy, R, cuts, gone) {
           var out = '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="#f2b266" stroke="' + K.LINE + '" stroke-width=".5"/><circle cx="' + cx + '" cy="' + cy + '" r="' + (R - 1.2) + '" fill="#ffd45c"/>', i;

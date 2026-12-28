@@ -5,7 +5,7 @@ Sidekick.game(Sidekick.shell({
   shell: "bank",
   title: "Piggy Bank: Exact Change",
   emoji: "🐷",
-  premise: "The toy shop takes the exact price only. Your piggy bank has dimes and pennies, and the exchange window can break a dime into ten pennies.",
+  premise: "The toy shop takes the exact price only. You have dimes and pennies. The exchange window can break a dime into ten pennies.",
   outro: "A dime is worth ten pennies. When you need more pennies, break a dime. You still have the same money.",
   hint: "How many pennies does the price need? If your piggy bank has fewer, break a dime.",
   tag: "pays_without_breaking",

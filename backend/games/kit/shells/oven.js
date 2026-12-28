@@ -51,7 +51,7 @@
       if (!(trap > 0) || trap > MAX || !fits(trap) || trap === ans) fail('oven', name + ' needs a `trap` the buttons can set that is not the answer (got ' + trap + ')');
       return { a: a, b: b, ans: ans, trap: trap };
     }
-    function build(o, index, solo, name) {
+    function build(o, index, solo, name, example) {
       var r = read(o, name), ans = r.ans, trap = r.trap, teach = solo ? 0 : (o.teach == null ? (index === 0 ? 2 : index === 1 ? 1 : 0) : +o.teach), amt = function (v) { return v + (UNIT ? ' ' + UNIT : ''); };
       var askText = str(o.ask || (NUM ? (teach === 2 ? 'It is at ' + r.a + '. It needs ' + r.b + '. How many more' + (UNIT ? ' ' + UNIT : '') + '?' : 'Look at the two dials. How many more' + (UNIT ? ' ' + UNIT : '') + ' does it need?')
         : teach === 2 ? 'In at ' + hm(r.a) + '. The customer comes at ' + hm(r.b) + '. How many minutes should it bake?' : 'Read the two clocks. How many minutes from in to pick-up?'));
@@ -62,6 +62,23 @@
       var count = NUM ? 'When the top digit is smaller, trade from the next place first.' : toHour > 0 && rest > 0 ? toHour + ' minutes gets you to the next hour, then ' + rest + ' more.' : 'Count up from ' + hm(r.a) + ' by fives.';
       var made = function (stage) { var t = stage.get('timer'); return t ? t.data.mins : null; };
       var path = function (m) { var steps = [], i, k; for (i = STEPS.length - 1; i >= 0; i--) { k = Math.floor(m / STEPS[i] + 1e-9); if (k > 0) { steps.push({ tap: 'more' + STEPS[i], times: k }); m -= k * STEPS[i]; } } return steps; };
+      var again = false;
+      // what the hand says while it plays: `easy` is the example that opens the game (what to do), else the lesson (why it works)
+      var talk = function (easy) {
+        var out = [], say = function (list, first, then) { list.forEach(function (s, k) { out.push(Object.assign(k === 0 && first ? { say: first } : k === 1 && then ? { say: then } : {}, s)); }); }, stop = [], t;
+        if (easy) { out.push({ wait: 200, say: NUM ? 'How much more? Go from ' + A + ' up to ' + B + '.' : 'How long is it from ' + A + ' to ' + B + '?' }); say(path(ans), NUM ? 'Tap the + keys until the oven says ' + ans + '.' : 'Each jump on the strip is 5 minutes. Tap them in.'); }
+        else if (NUM && String(STEPS) === '1,10,100') {   // ones first, the way it is worked on paper
+          var a = r.a, b = r.b, borrow = 0; out.push({ wait: 200, say: 'How much more? Take away: ' + r.b + ' − ' + r.a + '.' });
+          [['Ones', 1], ['Tens', 10], ['Hundreds', 100]].forEach(function (p) {
+            var d = b % 10, e = a % 10, top = d - borrow, trade = top < e, eff = trade ? top + 10 : top; a = Math.floor(a / 10); b = Math.floor(b / 10); if (!d && !e && !eff) return;
+            var line = p[0] + ': ' + (trade ? (borrow ? 'too small, trade again. ' : d + ' is less than ' + e + ', so trade. ') : borrow ? 'one was traded. ' : '') + eff + ' − ' + e + ' = ' + (eff - e) + '.'; borrow = trade ? 1 : 0;
+            out.push(eff - e ? { tap: 'more' + p[1], times: eff - e, say: line } : { wait: 200, say: line });
+          });
+        } else if (NUM) say(path(ans), 'Count up from ' + r.a + ' to ' + r.b + '.');
+        else if (toHour > 0 && rest > 0) { say(path(toHour), 'First to the next hour. ' + hm(r.a) + ' to ' + hm(r.a + toHour) + ' is ' + toHour + '.'); say(path(rest), 'Then ' + hm(r.a + toHour) + ' to ' + hm(r.b) + ' is ' + rest + ' more.'); }
+        else { path(ans).forEach(function (s) { var v = +s.tap.slice(4), k; for (k = 0; k < s.times; k++) { t = (stop.length ? stop[stop.length - 1] : 0) + v; stop.push(t); out.push({ tap: s.tap }); } }); out[0].say = 'The hour stays the same. Count on from ' + hm(r.a) + '.'; if (out[1]) out[1].say = stop.map(function (m) { return hm(r.a + m); }).join(', ') + '.'; }
+        return out.concat([{ wait: 200, say: easy ? 'All set. Bake!' : NUM ? 'So it needs ' + amt(ans) + ' more.' : toHour > 0 && rest > 0 ? toHour + ' and ' + rest + ' make ' + ans + ' minutes.' : 'That is ' + stop.join(', ') + ': ' + ans + ' minutes.' }]);
+      };
       var face = function (m, glow) {
         return '<svg viewBox="0 0 40 16" font-family="Fredoka,sans-serif" font-weight="600"><rect width="40" height="16" rx="3" fill="#1f2d3a"/><text x="20" y="' + (UNIT ? 9.6 : 11.6) + '" text-anchor="middle" font-size="8.6" fill="' + (glow || '#ffd45c') + '">' + m + '</text>' + (UNIT ? '<text x="20" y="14.2" text-anchor="middle" font-size="3" fill="#9fb3c8">' + UNIT + '</text>' : '') + '</svg>';
       };
@@ -84,13 +101,14 @@
           : teach === 2 ? 'Count the jumps on the strip from the green dot to the orange dot. Each jump is 5 minutes. Set the timer, then bake.'
           : teach === 1 ? 'The strip is still there, but the numbers are gone. You count the fives.' : 'No strip and no numbers this time. Read the hands.'),
         hints: hints.slice(0, 3), win: solo ? '' : str(o.win || 'Golden! From ' + show(r.a) + ' to ' + show(r.b) + ' is ' + amt(ans) + '.'),
+        talk: talk, askNow: function () { return askText; }, comeBack: function () { again = this.back = true; },   // after a lesson: no opening step again, and the help stays on
         setup: function (stage, sk) {
           var mins = 0, won = false, busy = false, wave = 0, k;
           stage.block({ x: 0, y: 0, w: 100, h: 124, color: 'linear-gradient(#fff1d6 0%, #ffe9c2 80%, #d9b98c 80%)', round: 0, z: 1 });
           // the shelf fills with everything baked so far
           stage.block({ x: 4, y: 15.4, w: 68, h: 2, color: '#b98a54', round: 1, z: 2 });
           var sx = function (i) { return 11 + i * (56 / Math.max(1, total - 1)); };
-          if (index === 0) shelf.length = 0;
+          if (index === 0 && !example) shelf.length = 0;
           for (k = 0; k < total; k++) if (shelf[k]) stage.sprite({ emoji: shelf[k], size: 7, x: sx(k), y: 11, z: 3 });
           stage.block({ x: 3, y: 20, w: 94, h: 14.6, color: 'rgba(255,255,255,.96)', border: 'border', round: 3.6, z: 4 });
           stage.sprite({ emoji: '🧑‍🍳', size: 8, x: 10.5, y: 27.3, z: 6, float: true, label: 'The baker' });
@@ -105,7 +123,7 @@
           var arrow = stage.sprite({ emoji: '➡️', size: 6, x: 50, y: 50.6, z: 5 });
           var rang = stage.label({ text: '', x: 50, y: 64.6, w: 30, size: 3.2, z: 6 });
           var aid = NUM ? null : stage.sprite({ html: strip(teach === 2), w: 92, h: 12, x: 50, y: 77, z: 5, label: 'The counting strip' });
-          if (aid) { aid.el.style.pointerEvents = 'none'; if (!teach) aid.hide(); }
+          if (aid) { aid.el.style.pointerEvents = 'none'; if (!teach && !again) aid.hide(); }
           // the oven, with a window to watch the bake
           stage.block({ x: 27, y: 84.5, w: 46, h: 21.5, color: 'linear-gradient(#5d6b78, #44515c)', border: '#2f3a44', round: 3, z: 3 });
           var glass = stage.block({ x: 31, y: 87, w: 19, h: 16.4, color: '#2a2f36', border: '#1f2d3a', round: 2.4, z: 4 });
@@ -123,7 +141,7 @@
             stage.sprite({ id: (v < 0 ? 'less' : 'more') + Math.abs(v), html: tile((v < 0 ? '−' : '+') + Math.abs(v), v > 0, btns.length > 4 ? 3.4 : 4), w: bw, h: 11.4, x: 50 + (i - (btns.length - 1) / 2) * (92 / btns.length + 0.6), y: 115, z: 9, label: 'Set ' + (v < 0 ? 'down ' : 'up ') + Math.abs(v), tap: function () { turn(v); } });
           });
           for (k = 0; k < total; k++) stage.sprite({ id: 'star' + k, emoji: tally[k] === true ? '⭐' : tally[k] === false ? '⏲️' : '⚪', size: 3.8, x: 96.6 - (total - 1 - k) * 5, y: 4.4, z: 6, label: 'Bake ' + (k + 1) });
-          var mark = function (good) { if (tally[index] === undefined) tally[index] = good; var s = stage.get('star' + index); if (s) s.set({ emoji: tally[index] ? '⭐' : '⏲️' }).pop(); };
+          var mark = function (good) { if (example) return; if (tally[index] === undefined) tally[index] = good; var s = stage.get('star' + index); if (s) s.set({ emoji: tally[index] ? '⭐' : '⏲️' }).pop(); };
           // run it: the middle dial moves from the first value by as much as was set, then `then` happens
           var runBake = function (m, then) {
             var steps = 10, i; busy = true; arrow.hide(); run.show(); rang.set(''); glass.set({ color: '#7a3f1f' });
@@ -144,7 +162,7 @@
             });
           };
           onDone = function () {
-            won = true; wave += 1; mark(sk.round.attempts <= 1); shelf[index] = BAKES[bake]; ask.set('Baking...');
+            won = true; wave += 1; mark(sk.round.attempts <= 1); if (!example) shelf[index] = BAKES[bake]; ask.set('Baking...');
             runBake(mins, function () {
               feel('🎉'); glass.set({ color: '#ffb347' }); timer.set({ html: face(mins, '#7bd88f'), w: 19, h: 13 }).pop();
               ask.set(index === total - 1 ? 'Ding! The whole shelf is full.' : 'Ding! Golden and just right.');
@@ -167,12 +185,18 @@
         ready: function (stage) { var t = stage.get('timer'); return !!(t && t.data.moved && t.data.mins > 0); }
       };
     }
-    var last = rounds.length - 1, made = rounds.map(function (o, i) {
+    var last = rounds.length - 1, used = [], made = rounds.map(function (o, i) {
       var solo = i === last, pick = solo && Array.isArray(o.alt) && o.alt.length ? S.pick(o.alt) : o;
       if (solo && Array.isArray(o.alt)) o.alt.forEach(function (v, k) { read(v, 'the last round, variant ' + (k + 1)); });
-      return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
+      used[i] = pick; return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
     });
-    return { title: spec.title, emoji: spec.emoji || '🥖', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🏆', rounds: made };
+    // lessons ("Watch one first!" and "Let's do one together"): the hand plays a sister round, an earlier one or one the child will not meet. Nothing in it is counted.
+    var demo = function (i, easy) {
+      var open = rounds.slice(0, last), alts = (rounds[last].alt || []).filter(function (o) { return o !== used[last]; }), pool = easy ? open.slice(i + 1).concat(alts) : open.slice(0, i).concat(alts, open.slice(i + 1));
+      var o = pool.filter(function (x) { return x !== used[i] && NUM || (function (a, b) { return a[0] === a[1] ? b[0] === b[1] : b[0] !== b[1]; })([used[i]['in'], used[i].out].map(parseFloat), [x['in'], x.out].map(parseFloat)); })[0] || used[i], P = build(Object.assign({}, o, { teach: 2 }), Math.min(i, last - 1), false, 'an example', true);
+      P.same = o === used[i]; P.solution = function () { return P.talk(easy); }; return P;
+    };
+    return { demo: demo, title: spec.title, emoji: spec.emoji || '🥖', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🏆', rounds: made };
   }
   S.shell.add('oven', oven);
 })();

@@ -6,7 +6,7 @@ Sidekick.game(Sidekick.shell({
   title: "Piggy Bank: Break a Dollar",
   emoji: "💵",
   money: "dollars",
-  premise: "Bigger toys, bigger prices. Your piggy bank has dollar bills now, and the shop still takes the exact price only.",
+  premise: "Bigger toys, bigger prices. Your piggy bank has dollar bills now. The shop still takes the exact price only.",
   outro: "A dollar is ten dimes and a dime is ten pennies. When a pile is empty, break the next bigger one.",
   hint: "Start with the pennies. Not enough? Break a dime. No dimes? Break a dollar first.",
   tag: "pays_without_breaking",

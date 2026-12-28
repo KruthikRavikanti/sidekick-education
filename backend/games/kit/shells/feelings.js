@@ -17,7 +17,9 @@
      A miss plays out: the character wears the feeling that was set, and it does not fit. The game starts with play:
      pick a desk worker and press the big button three times (`play: false` skips it). A speaker button reads the lines.
 
-     Round keys: who, name, parts (3 or 4 lines), feel, clues, feels, trap, teach, ask, why, win, say, hint, tag.
+     tell: ['...', '...', '...']             what a tutor says about this one: a line for each clue, then one for the feeling
+
+     Round keys: who, name, parts (3 or 4 lines), feel, clues, feels, trap, tell, teach, ask, why, win, say, hint, tag.
      Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false), rounds (3 to 6), workers (six emoji).
      Feelings the shell can show: happy, sad, mad, scared, surprised, sleepy. */
   var FACE = { happy: '😀', sad: '😢', mad: '😠', scared: '😨', surprised: '😲', sleepy: '😴' };
@@ -37,7 +39,9 @@
       ask: function (G) { return 'How does ' + G.r.name + ' feel? Tap the clues!'; }, action: 'Send it!',
       win: function (G) { return 'Yes! ' + G.r.name + ' feels ' + G.r.feels[G.r.feel - 1] + '. The clues show it.'; },
       why: function () { return 'Look for what the character does with their face, body or voice. That shows the feeling.'; },
-      steps: function (G, slip) { var r = G.r, out = [{ tap: 'next', times: slip ? r.trapFeel : r.feel }]; (slip ? r.trapClues : r.clues).forEach(function (v) { out.push({ tap: 'f' + v }); }); return out; },
+      how: function (G) { var r = G.r; return ['One line tells what happened. That is not a feeling.', { at: 1, say: 'Tap the lines where a face or a body shows it.' }, { at: r.clues.length, say: 'Then tap ▶ until the desk shows that feeling.' }]; },
+      lesson: function (G) { var r = G.r, k = r.clues.length, t = G.o.tell; return t ? t.map(function (l, i) { return { at: Math.min(i, k), say: l }; }) : ['What does ' + r.name + ' DO? This line shows it.', { at: 1, say: 'Here is one more thing ' + r.name + ' does.' }, { at: k, say: 'Who acts like that? Somebody who feels ' + r.feels[r.feel - 1] + '.' }]; },
+      steps: function (G, slip) { var r = G.r, out = []; (slip ? r.trapClues : r.clues).forEach(function (v) { out.push({ tap: 'f' + v }); }); return out.concat([{ tap: 'next', times: slip ? r.trapFeel : r.feel }]); },   // first the clues, then the feeling they show
       check: function (r, d) { return d.feel === r.feel && d.pins === r.clues.join(','); }, trap: function (r, d) { return d.feel === r.trapFeel && d.pins === r.trapClues.join(','); },
       ready: function (r, d) { return d.feel > 0; },
       scene: function (X) {
@@ -59,9 +63,8 @@
             who.set({ emoji: shown || r.who }); d.pins = on.map(function (v, i) { return v ? i + 1 : 0; }).filter(Boolean).join(',');
           },
           point: function () {
-            if (X.teach >= 2 ? d.feel !== r.feel : X.teach >= 1 && !d.moved) return [92, dy + 8];
             if (X.teach >= 2) for (var i = 0; i < n; i++) if (on[i] !== (r.clues.indexOf(i + 1) >= 0)) return [80, y0 + i * rowH + 6];
-            return null;
+            return (X.teach >= 2 ? d.feel !== r.feel : X.teach >= 1 && !d.moved) ? [92, dy + 8] : null;
           },
           miss: function () {
             if (d.feel !== r.feel) { shown = FACE[r.feels[d.feel - 1]]; who.pop(); X.say(X.solo ? 'Hmm. That feeling does not fit.' : r.name + ' does not look ' + r.feels[d.feel - 1] + '. Read the clues again.'); }

@@ -14,8 +14,9 @@
                  tank { min, max, step } (default 0 to 30 by 1), ask (both jobs, in words), unit (default ' L'),
                  trap { fit: [...] } or { fuel: n }: the known slip, on one job. The other job is done right.
                  why, win, say, hint or hints, tag.
-                 demo: watch first, then your turn. A pointing hand does the whole stop once and puts it all back.
-                 On by default for the first stop only. Touching anything ends it.
+                 tell: ['...', '...', '...'], what a tutor says: before the tires, before the fuel, and at the end.
+                 demo: true for a pointing hand that does the whole stop once and puts it all back. Touching anything ends it.
+                 (Every game opens with "Watch one first!" now, so it is off unless you ask for it.)
      Game keys:  title, emoji, premise, outro, hint or hints, tag, rounds (3 to 6).
      The last round is the solo stop and may be { alt: [...] }. */
   function pitstop(spec) {
@@ -41,7 +42,7 @@
       else if (!on(tr.fuel) || tr.fuel === o.fuel) fail('pitstop', name + ' needs a `trap`: { fit: [...] } or { fuel: n }');
     }
 
-    function build(o, index, solo, name) {
+    function build(o, index, solo, name, example) {
       shape(o, name);
       var t = o.tank || {}, min = t.min == null ? 0 : t.min, max = t.max == null ? 30 : t.max, step = t.step || 1, unit = o.unit != null ? str(o.unit) : ' L', askText = str(o.ask);
       var keyOf = function (fit, fuel) { return fit.slice().sort(function (x, y) { return x - y; }).join(',') + '|' + nice(fuel); };
@@ -54,13 +55,20 @@
       var place = function (k) { return total + 1 - k; };   // the place the car holds after k good stops
       var nth = function (k) { return k === 1 ? '1st' : k === 2 ? '2nd' : k === 3 ? '3rd' : k + 'th'; };
 
+      // what the hand says while it plays: `easy` is the example that opens the game (what to do), else the lesson (why it works)
+      var talk = function (easy) {
+        var t = easy ? ['Job one. Tap every tire that fits.', 'Job two. Slide the pump to the right number.', 'Both jobs are done. Go go go!'] : o.tell || [askText.split('\n')[0], askText.split('\n').slice(1).join(' '), 'Both jobs are done.'];
+        return path(o.fit, o.fuel).map(function (s, k) { return Object.assign(k === 0 ? { say: t[0] } : k === o.fit.length ? { say: t[1] } : {}, s); }).concat([{ wait: 200, say: t[2] }]);
+      };
+
       return {
         id: 'stop' + (index + 1), phase: solo ? 'solo' : 'guided', action: 'Go go go!', scene: 'city', height: 124,
         say: o.say || (solo ? 'Last stop, all by yourself. Do both jobs, then press Go.'
-          : index === 0 ? 'Watch the first stop, then it is your turn. Two jobs: tap the tires to bolt on, slide the pump for fuel, then press Go.'
+          : index === 0 ? 'Two jobs: tap the tires to bolt on, slide the pump for fuel, then press Go.'
           : 'Back in the pits! Do both jobs, then press Go.'),
         hints: hints.slice(0, 3), win: solo ? '' : str(o.win || 'Great stop!'),
 
+        talk: talk, askNow: function () { return askText.replace(/\n/g, ' '); },
         setup: function (stage, sk) {
           var on = o.tires.map(function () { return false; }), tiles = [], grid = [], won = false, wave = 0, k;
           var chosen = function () { return o.tires.filter(function (v, i) { return on[i]; }); };
@@ -113,7 +121,7 @@
             pump.show(); tiles.forEach(function (tl, i) { tl.set({ html: wheel(nice(o.tires[i]), on[i]), w: 12.4, h: 12.4 }); });
             ask.set(askText); feel('💭');
           };
-          if (!solo && (o.demo == null ? index === 0 : !!o.demo)) (function () {
+          if (!solo && o.demo) (function () {
             var mine = (demoId += 1), t = 700, gx = function (v) { return 57 + ((v - min) / (max - min)) * 37; }, at = function (ms, fn) { sk.after(ms, function () { if (demoing && mine === demoId && !won) fn(); }); };
             var flag = function (text) { if (banner) banner.remove(); banner = stage.sprite({ html: '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#ffd45c;border:.4cqw solid ' + K.EDGE + ';border-radius:99px;color:' + INK + ';font:700 3.6cqw/1 Fredoka,sans-serif;white-space:nowrap">' + text + '</div>', w: 34, h: 7, x: 50, y: 49.5, z: 30 }); banner.el.style.pointerEvents = 'none'; banner.pop(); };
             demoing = true; pump.hide();
@@ -132,7 +140,7 @@
             at(t + 3300, function () { stopDemo(); flag('Your turn!'); demoing = false; ask.set('Now you do it. ' + askText); var b = banner; sk.after(2200, function () { if (b && banner === b) { b.remove(); banner = null; } if (!won) ask.set(askText); }); });
           })();
 
-          var mark = function (good) { if (tally[index] === undefined) tally[index] = good; };
+          var mark = function (good) { if (!example && tally[index] === undefined) tally[index] = good; };
           onMissed = function () {
             if (won) return;
             stopDemo(); var mine = (wave += 1), tiresOff = !sameSet(chosen(), o.fit), fuelOff = pump.value !== o.fuel;
@@ -150,7 +158,7 @@
             // the wow moment: the car screams out of the pit box and overtakes on the board at the top
             ride.float(false); tiles.forEach(function (tl, i) { if (on[i]) sk.after(60 * i, function () { tl.moveTo(34 + (i % 2) * 32, 70); }); });
             [0, 1, 2].forEach(function (i) { sk.after(140 * i, function () { var puff = stage.sprite({ emoji: '💨', size: 7, x: 30 - i * 6, y: 62, z: 7 }); puff.moveTo(16 - i * 6, 58); sk.after(520, function () { puff.remove(); }); }); });
-            sk.after(520, function () { ride.moveTo(128, 63); tiles.forEach(function (tl, i) { if (on[i]) tl.hide(); }); });
+            if (!example) sk.after(520, function () { ride.moveTo(128, 63); tiles.forEach(function (tl, i) { if (on[i]) tl.hide(); }); });
             sk.after(900, function () { me.moveTo(spot(now), 9.4); me.pop(); board.set(nth(now) + ' place'); grid.forEach(function (g) { if (Math.abs(g.x - spot(now)) < 1) g.moveTo(spot(now + 1), 9.6); }); });
             stage.burst(50, 62, ['⭐', '✨', '💨']);
             if (last) sk.after(1900, function () {
@@ -175,12 +183,18 @@
       };
     }
 
-    var last = rounds.length - 1, made = rounds.map(function (o, i) {
+    var last = rounds.length - 1, used = [], made = rounds.map(function (o, i) {
       var solo = i === last, pick = solo && Array.isArray(o.alt) && o.alt.length ? S.pick(o.alt) : o;
       if (solo && Array.isArray(o.alt)) o.alt.forEach(function (v, k) { shape(v, 'the last round, variant ' + (k + 1)); });
-      return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
+      used[i] = pick; return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
     });
-    return { title: spec.title, emoji: spec.emoji || '🏎️', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🏆', rounds: made };
+    // lessons ("Watch one first!" and "Let's do one together"): the hand plays a sister round, an earlier one or one the child will not meet. Nothing in it is counted.
+    var demo = function (i, easy) {
+      var open = rounds.slice(0, last), alts = (rounds[last].alt || []).filter(function (o) { return o !== used[last]; }), pool = easy ? open.slice(i + 1).concat(alts) : open.slice(0, i).concat(alts, open.slice(i + 1));
+      var o = pool.filter(function (x) { return x !== used[i] && true; })[0] || used[i], P = build(Object.assign({}, o, { teach: 2 }), Math.min(i, last - 1), false, 'an example', true);
+      P.same = o === used[i]; P.solution = function () { return P.talk(easy); }; return P;
+    };
+    return { demo: demo, title: spec.title, emoji: spec.emoji || '🏎️', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🏆', rounds: made };
   }
 
   S.shell.add('pitstop', pitstop);

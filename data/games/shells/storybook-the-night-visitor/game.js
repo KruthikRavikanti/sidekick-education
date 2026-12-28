@@ -13,6 +13,17 @@ Sidekick.game(Sidekick.shell({
   heroes: [["Nora", "🧒"], ["Sam", "👦"], ["Ivy", "👧"]],
   buddies: [["Grandpa", "👴"], ["Grandma", "👵"], ["Aunt Jo", "👩"]],
   things: [["lantern", "🏮"], ["compass", "🧭"], ["map", "🗺️"]],
+  examples: [
+    { sky: "inside", props: ["🎂", "🪑"], lines: ["The birthday cake stood on the table.", "One corner was gone, and {buddy} had frosting on one ear.", "\"What a nice cake,\" said {buddy}."],
+      ask: "{buddy} has tasted the cake already. Which sentence is the best proof?", answer: 1, trap: 2,
+      tell: ["Proof is something you can point to.", "Frosting on an ear! How else would it get there?", "Kind words prove nothing. Frosting does."] },
+    { job: "word", sky: "inside", props: ["🧥", "🐶"], lines: ["Every coat in the hall was dripping.", "The dog shook itself, and the wall got wet.", "{hero} hung an umbrella over the tub."],
+      ask: "What can you work out about the day? Pick the word the clues support.", fill: "Outside, it was probably ____.", options: ["raining", "windy", "late"], answer: "raining", trap: "windy",
+      tell: ["Put the clues together: wet coats, wet dog, umbrella.", "One thing explains all three. Rain!", "It could be windy too. But no clue points to wind."] },
+    { sky: "day", props: ["🏡", "🥧"], lines: ["The pie had one slice less.", "{buddy} had crumbs on both sleeves.", "The clock said noon.", "\"No lunch for me,\" said {buddy}. \"I am full.\""],
+      ask: "Tap the TWO sentences that prove {buddy} ate the pie.", answer: [1, 3], trap: [0, 1],
+      tell: ["Crumbs on the sleeves point right at {buddy}.", "Full before lunch? That points to {buddy} too.", "The missing slice is true, but it does not say WHO."] },
+  ],
   rounds: [
     { sky: "rain", props: ["🏚️", "🌧️"],
       lines: ["The cabin door stood open, and wet footprints crossed the floor.", "{hero} set down the {thing} and listened.", "Outside, rain drummed on the roof.", "\"{buddy}?\" {hero} called. Nobody answered."],

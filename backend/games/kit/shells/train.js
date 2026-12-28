@@ -22,7 +22,7 @@
     var ALL = ['steam', 'bullet', 'mountain'];
     var menu = ALL.filter(function (t) { return !Array.isArray(spec.trains) || spec.trains.indexOf(t) >= 0; });
     if (!menu.length) fail('train', '`trains` must name steam, bullet or mountain');
-    var total = rounds.length, tally = [], ride = menu.length === 1 ? menu[0] : null;
+    var total = rounds.length, tally = [], ride = menu.length === 1 ? menu[0] : null, lent = false;
     var INK = '#054a29';
     var LINE = {
       steam: { icon: '🚂', name: 'Steam train', stop: '🏡', end: '🏰', pal: '🐄', land: 'linear-gradient(#bfe6ff 0%, #e9f7ff 36%, #8fd28f 36%, #7cc47d 100%)',
@@ -55,7 +55,7 @@
       }
     }
 
-    function build(o, index, solo, name) {
+    function build(o, index, solo, name, example) {
       shape(o, name, solo);
       var st = o.station, unit = o.unit ? str(o.unit) : '', askText = str(o.ask);
       var key = function (v) { return st === 'order' ? (Array.isArray(v) ? v.map(str).join('|') : str(v)) : v; };
@@ -67,11 +67,26 @@
       // one way to make `value`. Each stop is worked with the next train on the list, so the robot rides them all.
       var path = function (value) {
         var want = menu[index % menu.length], steps = [], used = {};
-        if (ride !== want) steps.push({ tap: 'tab-' + want });
+        if (!example && ride !== want) steps.push({ tap: 'tab-' + want });
         if (st === 'line') steps.push({ slide: 'cart', value: value });
         else if (st === 'load') subset(o.crates, value).forEach(function (i) { steps.push({ drag: 'c' + i, to: 'wagon' }); });
         else value.forEach(function (v) { for (var i = 0; i < o.cars.length; i++) if (!used[i] && str(o.cars[i]) === str(v)) { used[i] = true; steps.push({ drag: 'c' + i, to: 'wagon' }); break; } });
         return steps;
+      };
+
+      // what the hand says while it plays: `easy` is the example that opens the game (what to do), else the lesson (why it works)
+      var talk = function (easy) {
+        var go = path(o.ans), out = [], jumps, dir, list = [], v, i, n = 0, sum = 0;
+        if (st === 'line') {
+          jumps = Math.round(Math.abs(o.ans - o.from) / o.step); dir = o.ans > o.from ? 1 : -1; for (i = 2; i <= jumps; i++) list.push(nice(o.from + dir * i * o.step));
+          go.forEach(function (s) { if (s.slide) out.push({ wait: 200, say: easy ? 'One stop is one jump, from a tick to the next tick.' : 'The train stands on ' + nice(o.from) + '. That is no jump yet.' }); out.push(s.slide ? Object.assign({ say: easy ? 'Drag the train and count the jumps.' : 'The first jump ' + (dir > 0 ? 'lands' : 'back lands') + ' on ' + nice(o.from + dir * o.step) + '. Then ' + list.join(', ') + '.' }, s) : s); });
+          return out.concat([{ wait: 200, say: easy ? 'There it is. All aboard!' : jumps + ' jumps from ' + nice(o.from) + ' is ' + nice(o.ans) + unit + '.' }]);
+        }
+        go.forEach(function (s) {
+          if (!s.drag) { out.push(s); return; } v = st === 'load' ? o.crates[+s.drag.slice(1)] : 0; list = []; for (i = 1; i <= v && v <= 9; i++) list.push(nice(sum + i));
+          out.push(Object.assign({ say: st === 'order' ? (n ? '' : 'Bring them onto the track, one by one.') : easy ? (n ? 'Then another, until it is enough.' : 'Drag a crate into the wagon.') : n === 0 ? 'First a crate of ' + nice(v) + unit + '.' : list.length ? 'Count on ' + nice(v) + ' from ' + nice(sum) + ': ' + list.join(', ') + '.' : 'Then ' + nice(v) + unit + ' more.' }, s)); sum += v; n += 1;
+        });
+        return out.concat([{ wait: 200, say: st === 'order' ? 'All the cars are in order.' : easy ? 'That is enough. All aboard!' : 'Start counting after the ' + nice(o.crates[+go.filter(function (s) { return s.drag; })[0].drag.slice(1)]) + '. All in all: ' + nice(o.ans) + unit + '.' }]);
       };
 
       return {
@@ -81,8 +96,9 @@
           : 'Next stop! Do the job, then press All aboard.'),
         hints: hints.slice(0, 3), win: solo ? '' : str(o.win || 'Off we go!'),
 
+        talk: talk, askNow: function () { return askText; }, comeBack: function () { if (lent) { ride = null; lent = false; return; } this.back = true; },   // the example only borrowed a train: the child still picks one
         setup: function (stage, sk) {
-          var opener = [], tabs = {}, parts = [], won = false, wave = 0, guide = null, cart = null, wagon = null, track = null, engine = null, k;
+          if (example && !ride) { ride = menu[0]; lent = true; } var opener = [], tabs = {}, parts = [], won = false, wave = 0, guide = null, cart = null, wagon = null, track = null, engine = null, k;
           var L = function () { return LINE[ride || menu[0]]; };
           var drop = function (sp) { if (sp) sp.remove(); };
           var value = function () { return st === 'line' ? (cart ? cart.value : null) : st === 'load' ? (wagon ? wagon.sum() : 0) : (wagon && wagon.count === o.cars.length ? wagon.values().map(str).join('|') : null); };
@@ -163,7 +179,7 @@
           }
 
           var mark = function (good) {
-            if (tally[index] === undefined) tally[index] = good;
+            if (example) return; if (tally[index] === undefined) tally[index] = good;
             var s = stage.get('star' + index); if (s) s.set({ emoji: tally[index] ? '⭐' : '🎫' }).pop();
           };
           onMissed = function () {
@@ -188,7 +204,7 @@
             // the wow moment: the whistle blows and the train steams right off the edge of the picture
             engine.float(false); engine.pop(); pal.pop();
             [0, 1, 2, 3].forEach(function (i) { sk.after(150 * i, function () { var puff = stage.sprite({ emoji: '💨', size: 6, x: ex - 2 + i * 9, y: ey - 9, z: 21 }); puff.moveTo(ex - 9 + i * 9, ey - 17); sk.after(560, function () { puff.remove(); }); }); });
-            sk.after(520, function () { engine.moveTo(118, ey); });
+            if (!example) sk.after(520, function () { engine.moveTo(118, ey); });
             parts.forEach(function (p, i) { if (p.kind === 'part') sk.after(55 * i, function () { p.pop(); }); });
             stage.burst(ex, ey - 4, ['⭐', '✨', '💨']);
             if (last) sk.after(1500, function () {
@@ -214,12 +230,18 @@
       };
     }
 
-    var last = rounds.length - 1, made = rounds.map(function (o, i) {
+    var last = rounds.length - 1, used = [], made = rounds.map(function (o, i) {
       var solo = i === last, pick = solo && Array.isArray(o.alt) && o.alt.length ? S.pick(o.alt) : o;
       if (solo && Array.isArray(o.alt)) o.alt.forEach(function (v, k) { shape(v, 'the last round, variant ' + (k + 1), true); });
-      return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
+      used[i] = pick; return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
     });
-    return { title: spec.title, emoji: spec.emoji || '🚂', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🏆', rounds: made };
+    // lessons ("Watch one first!" and "Let's do one together"): the hand plays a sister round, an earlier one or one the child will not meet. Nothing in it is counted.
+    var demo = function (i, easy) {
+      var open = rounds.slice(0, last), alts = (rounds[last].alt || []).filter(function (o) { return o !== used[last]; }), pool = easy ? open.slice(i + 1).concat(alts) : open.slice(0, i).concat(alts, open.slice(i + 1));
+      var o = pool.filter(function (x) { return x !== used[i] && x.station === used[i].station; })[0] || used[i], P = build(Object.assign({}, o, { teach: 2 }), Math.min(i, last - 1), false, 'an example', true);
+      P.same = o === used[i]; P.solution = function () { return P.talk(easy); }; return P;
+    };
+    return { demo: demo, title: spec.title, emoji: spec.emoji || '🚂', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🏆', rounds: made };
   }
 
   S.shell.add('train', train);

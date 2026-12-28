@@ -18,7 +18,9 @@
      the board. The game starts with play: pick a detective and stamp the case file three times (`play: false`
      skips it). A speaker button reads the notes aloud.
 
-     Round keys: q, suspects (3), who, notes (4), clues, trap, teach, ask, why, win, say, hint or hints, tag.
+     tell: ['...', '...', '...']                 what a tutor says about this case: one line for each clue, then one for the suspect
+
+     Round keys: q, suspects (3), who, notes (4), clues, trap, tell, teach, ask, why, win, say, hint or hints, tag.
      Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false), rounds (3 to 6), detectives (six emoji). */
   S.shell.add('casefile', function (spec) {
     return K.build('casefile', spec, {
@@ -31,11 +33,13 @@
         return { q: o.q, suspects: s, who: o.who, notes: nn, clues: c, trapWho: t.who, trapClues: tc };
       },
       data: function () { return { who: 0, pins: '' }; }, height: 126,
-      say: function () { return 'Read the notes. Tap who did it. Pin the notes that prove it.'; },
+      say: function () { return 'Read the notes. Pin the ones that prove it. Then tap who did it.'; },
       ask: function (G) { return G.r.q + ' Pin the proof!'; }, action: 'Case closed!',
       win: function (G) { return 'Yes! The notes point to ' + G.r.suspects[G.r.who - 1].n + '.'; },
       why: function () { return 'A note is proof only if it points to who did it. Find where the notes say so.'; },
-      steps: function (G, slip) { var r = G.r, out = [{ tap: 's' + (slip ? r.trapWho : r.who) }]; (slip ? r.trapClues : r.clues).forEach(function (v) { out.push({ tap: 'f' + v }); }); return out; },
+      how: function (G) { var k = G.r.clues.length; return ['All four notes are true. Only some prove who did it.', { at: 1, say: 'Tap a note to pin it. Pin the ones that point to someone.' }, { at: k, say: 'Then tap the one they point to.' }]; },
+      lesson: function (G) { var r = G.r, k = r.clues.length, t = G.o.tell; return t ? t.map(function (l, i) { return { at: Math.min(i, k), say: l }; }) : ['Read this note. Which of the three does it point to?', { at: 1, say: 'Here is one more that points the same way.' }, { at: k, say: 'They all point to ' + r.suspects[r.who - 1].n + '. The others prove nothing.' }]; },
+      steps: function (G, slip) { var r = G.r, out = []; (slip ? r.trapClues : r.clues).forEach(function (v) { out.push({ tap: 'f' + v }); }); return out.concat([{ tap: 's' + (slip ? r.trapWho : r.who) }]); },   // first the notes, then the name: the answer comes from the notes
       check: function (r, d) { return d.who === r.who && d.pins === r.clues.join(','); }, trap: function (r, d) { return d.who === r.trapWho && d.pins === r.trapClues.join(','); },
       ready: function (r, d) { return d.who > 0; },
       scene: function (X) {
@@ -53,9 +57,8 @@
             d.pins = on.map(function (v, i) { return v ? i + 1 : 0; }).filter(Boolean).join(',');
           },
           point: function () {
-            if (X.teach >= 2 ? d.who !== r.who : X.teach >= 1 && !d.moved) return [17 + (X.teach >= 2 ? r.who - 1 : 0) * 27 + 4, 45];
             if (X.teach >= 2) for (var i = 0; i < 4; i++) if (on[i] !== (r.clues.indexOf(i + 1) >= 0)) return [30 + (i % 2) * 47, 67 + Math.floor(i / 2) * 19.5];
-            return null;
+            return X.teach >= 2 && d.who !== r.who ? [17 + (r.who - 1) * 27 + 4, 45] : X.teach === 1 && !d.moved ? [30, 67] : null;
           },
           miss: function () {
             if (d.who !== r.who) { alibi = d.who; sus[d.who - 1].shake(); X.say(X.solo ? 'No note points that way.' : 'No note points to ' + r.suspects[d.who - 1].n + '. Read them again.'); }

@@ -25,6 +25,9 @@
      Page keys:  lines [a sentence, or { kite: '...', boat: '...' } keyed by the thing's name], ask, job, answer, trap,
                  sky ('day', 'sunset', 'night', 'rain', 'inside'), props [emoji], then [emoji that arrive when the page is right],
                  why, win, say, hint or hints, tag.
+     examples: [pages] (game key): little pages of their own for "Watch one first!" and "Let's do one together", so the hand never gives a page of
+                 the book away. One for each kind of page in the game (find, find two, word, order), written like any page, plus
+                 tell: ['...', '...', '...'], what a tutor says: the last line comes after the tap, the others before it. An order page has a line for each card.
      In any text {hero}, {buddy} and {thing} are swapped for the child's picks.
      cast: false (game key) is for a classic tale with fixed characters, such as a retold fable: the three casting
      buttons are not shown, and `heroes` and `buddies` give the one pair for the picture and the cover. */
@@ -85,7 +88,7 @@
       if (!Array.isArray(o.options) || o.options.length < 3 || o.options.length > 4 || o.options.indexOf(o.answer) < 0 || o.options.indexOf(o.trap) < 0 || o.answer === o.trap || str(o.fill).indexOf('____') < 0) fail('storybook', name + ' is a word page: it needs `fill` with ____ in it, 3 or 4 `options`, and an `answer` and `trap` from them');
       return { job: job, ans: [o.answer], trap: [o.trap], many: 1 };
     }
-    function build(o, index, solo, name) {
+    function build(o, index, solo, name, example) {
       var r = read(o, name), opts = r.job === 'word' ? S.shuffle(o.options.slice()) : [], onTurn = null, onMissed = null, LINES = Array.isArray(o.lines) ? o.lines : [];
       // order pages show their events mixed up, never already in the right order
       var mixed = r.job === 'order' ? S.shuffle(r.ans.slice()) : []; if (r.job === 'order' && mixed.join(',') === r.ans.join(',')) mixed.push(mixed.shift());
@@ -143,9 +146,9 @@
           var ask = stage.label({ id: 'ask', text: '', x: 56, y: askY, w: 70, size: 4.1, z: 5 });
           // story text reads as a book page. A sentence that can be tapped has a bubble in front of it.
           var prose = function (text) { return '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;align-items:center;padding:0 2.6cqw 0 3.4cqw;font:500 ' + F + 'cqw/1.3 Fredoka,sans-serif;color:' + INK + '"><span>' + text + '</span></div>'; };
-          var choice = function (text, on, stripe) { return '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;align-items:center;gap:1.8cqw;padding:.4cqw 1.6cqw 0.4cqw 2.4cqw;border-radius:2.2cqw;cursor:pointer;background:' + (on ? '#ffe38a' : 'transparent') + ';border:.5cqw solid ' + (on ? INK : 'transparent') + ';font:500 ' + F + 'cqw/1.28 Fredoka,sans-serif;color:' + INK + '"><span style="flex:none;width:4.8cqw;height:4.8cqw;box-sizing:border-box;border-radius:50%;border:.6cqw solid ' + (on ? INK : stripe) + ';background:' + (on ? INK : '#fff') + ';display:grid;place-items:center;font:700 3cqw/1 Fredoka,sans-serif;color:#fff">' + (on ? '✓' : '') + '</span><span>' + text + '</span></div>'; };
+          var choice = function (text, on, stripe) { return '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;align-items:center;gap:1.8cqw;padding:.4cqw 1.6cqw 0.4cqw 2.4cqw;border-radius:2.2cqw;cursor:pointer;background:' + (on ? '#ffe38a' : 'transparent') + ';border:.5cqw solid ' + (on ? INK : 'transparent') + ';font:500 ' + F + 'cqw/1.28 Fredoka,sans-serif;color:' + INK + '"><span style="flex:none;width:4.8cqw;height:4.8cqw;box-sizing:border-box;border-radius:50%;border:.6cqw solid ' + (on ? INK : stripe) + ';background:' + (on ? INK : '#fff') + ';display:grid;place-items:center;font:700 3cqw/1 Fredoka,sans-serif;color:#fff">' + (on ? '✔' : '') + '</span><span>' + text + '</span></div>'; };
           // an order card: it is picked up and dropped, so it looks like something to hold
-          var evCard = function (text, good) { return '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;align-items:center;gap:1.4cqw;padding:.5cqw 2.2cqw;border-radius:2.4cqw;background:' + (good ? '#d9f5d6' : '#fff') + ';border:.4cqw solid ' + K.EDGE + ';box-shadow:0 .7cqw 0 ' + K.EDGE + ';font:600 ' + F + 'cqw/1.25 Fredoka,sans-serif;color:' + INK + ';cursor:grab"><span style="flex:1">' + text + '</span><span style="flex:none;font:700 4.6cqw/1 Fredoka,sans-serif;color:' + (good ? '#2f9e44' : '#b8ae96') + '">' + (good ? '✓' : '↕') + '</span></div>'; };
+          var evCard = function (text, good) { return '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;align-items:center;gap:1.4cqw;padding:.5cqw 2.2cqw;border-radius:2.4cqw;background:' + (good ? '#d9f5d6' : '#fff') + ';border:.4cqw solid ' + K.EDGE + ';box-shadow:0 .7cqw 0 ' + K.EDGE + ';font:600 ' + F + 'cqw/1.25 Fredoka,sans-serif;color:' + INK + ';cursor:grab"><span style="flex:1">' + text + '</span><span style="flex:none;font:700 4.6cqw/1 Fredoka,sans-serif;color:' + (good ? '#2f9e44' : '#b8ae96') + '">' + (good ? '✔' : '↕') + '</span></div>'; };
           var list = null, okSet = [];
           var render = function () {
             lines.forEach(function (sp, i) { sp.set({ html: r.job === 'find' ? choice(lineText(LINES[i]), sel.indexOf(i) >= 0, STRIPES[i % 5]) : prose(lineText(LINES[i])), w: 92, h: lineAt[i].h }); });
@@ -194,9 +197,9 @@
             s.pop();
             try { var syn = window.speechSynthesis; if (!S.shell.voice || !syn || typeof window.SpeechSynthesisUtterance !== 'function') return; syn.cancel(); var u = new window.SpeechSynthesisUtterance(LINES.map(function (l) { return lineText(l); }).join(' ') + ' ' + fillIn(o.ask)); u.rate = 0.85; syn.speak(u); } catch (e) { /* no voice on this device */ }
           } });
-          stage.block({ x: 93.4 - (total - 1) * 4.6 - 3, y: 4.4, w: (total - 1) * 4.6 + 6, h: 5.2, color: 'rgba(255,255,255,.75)', round: 2.6, z: 5 });
-          for (k = 0; k < total; k++) stage.sprite({ id: 'star' + k, emoji: tally[k] === true ? '⭐' : tally[k] === false ? '🔖' : '⚪', size: 3.6, x: 93.4 - (total - 1 - k) * 4.6, y: 7, z: 6, label: 'Page ' + (k + 1) });
-          var mark = function (good) { if (tally[index] === undefined) tally[index] = good; var s = stage.get('star' + index); if (s) s.set({ emoji: tally[index] ? '⭐' : '🔖' }).pop(); };
+          if (!example) stage.block({ x: 93.4 - (total - 1) * 4.6 - 3, y: 4.4, w: (total - 1) * 4.6 + 6, h: 5.2, color: 'rgba(255,255,255,.75)', round: 2.6, z: 5 });
+          for (k = 0; k < total; k++) if (!example) stage.sprite({ id: 'star' + k, emoji: tally[k] === true ? '⭐' : tally[k] === false ? '🔖' : '⚪', size: 3.6, x: 93.4 - (total - 1 - k) * 4.6, y: 7, z: 6, label: 'Page ' + (k + 1) });
+          var mark = function (good) { if (example) return; if (tally[index] === undefined) tally[index] = good; var s = stage.get('star' + index); if (s) s.set({ emoji: tally[index] ? '⭐' : '🔖' }).pop(); };
           ask.set(fillIn(o.ask)); render();
           onMissed = function () {
             if (won) return;
@@ -213,8 +216,8 @@
             // the wow moment: the picture moves on with the story
             (o.then || []).slice(0, 3).forEach(function (e, i) { sk.after(200 * i, function () { stage.sprite({ emoji: str(e), size: Math.max(5.4, 8 * Z), x: 50 + i * 11, y: 3 + PIC * 0.25, z: 4 }).pop(); }); });
             stage.burst(46, 3 + PIC * 0.55, ['✨', '⭐']);
-            ask.set(index === total - 1 ? 'The End.' : 'Yes! Turn the page.');
-            if (index === total - 1) sk.after(1300, function () {
+            ask.set(example ? fillIn(o.win || 'Yes! The page says so.') : index === total - 1 ? 'The End.' : 'Yes! Turn the page.');
+            if (index === total - 1 && !example) sk.after(1300, function () {
               var first = tally.filter(function (v) { return v === true; }).length, h = HEROES[pick.hero], b = BUDDIES[pick.buddy];
               // the book closes on the child's own cover
               stage.sprite({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6cqw;background:#7a4b9d;border:1cqw solid #ffd45c;border-radius:4cqw;color:#fff;font-family:Fredoka,sans-serif;text-align:center;padding:3cqw;box-shadow:0 1.4cqw 0 ' + K.EDGE + '"><div style="font-size:11cqw;line-height:1">' + h[1] + b[1] + '</div><div style="font:700 5cqw/1.15 Fredoka,sans-serif">' + str(spec.title) + '</div><div style="font:500 3.6cqw/1.2 Fredoka,sans-serif">starring ' + h[0] + ' and ' + b[0] + '</div><div style="font:600 3.4cqw/1.2 Fredoka,sans-serif;color:#ffd45c">The End · ' + first + ' of ' + total + ' pages right the first time</div></div>', w: 78, h: 62, x: 50, y: Math.min(height - 34, 62), z: 40 }).pop();
@@ -231,7 +234,17 @@
       };
     }
     var last = rounds.length - 1, made = rounds.map(function (o, i) { return build(o, i, i === last, i === last ? 'the last page' : 'page ' + (i + 1)); });
-    return { title: spec.title, emoji: spec.emoji || '📖', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🏆', rounds: made };
+    // the lesson: a little page of the same kind, with a line said before or after each step of the hand
+    var EX = Array.isArray(spec.examples) ? spec.examples : [], kindOf = function (o) { var r = read(o, 'an example'); return r.job + (r.job === 'order' ? '' : r.many); };
+    var HOW = { order: ['Read the page. What happened first? Drag it to the top.', 'What came next? That goes under it.', 'And the last thing goes at the bottom.'], word: ['Read the page. Then read the sentence with the hole.', 'Tap the word that the story shows.', 'It jumps into the hole. Read it once more!'], find: ['First read the question in the yellow box.', 'Then tap the sentence that answers it.', 'Yes, that one. The story says so!'] };
+    var demo = function (i, easy) {
+      var kind = kindOf(rounds[i]), o = EX.filter(function (e) { return kindOf(e) === kind; })[0] || EX.filter(function (e) { return kindOf(e).slice(0, 4) === kind.slice(0, 4); })[0] || EX[0];
+      var P = build(Object.assign({ hint: 'Read the page again.' }, o), Math.min(i, last - 1), false, 'an example', true), steps = P.solution(), say = (easy || !o.tell ? HOW[o.job || 'find'] : o.tell).map(fillIn), out = [], n = steps.length;
+      if (n === 1) say.slice(0, -2).forEach(function (l) { out.push({ wait: 200, say: l }); });
+      steps.forEach(function (s, k) { out.push(Object.assign({ say: n === 1 ? say[say.length - 2] : say[k] }, s)); }); (n === 1 ? say.slice(-1) : say.slice(n)).forEach(function (l) { out.push({ wait: 200, say: l }); });
+      P.solution = function () { return out; }; P.askNow = function () { return fillIn(o.ask); }; P.win = o.win ? fillIn(o.win) : 'Yes! That is how you turn a page.'; return P;
+    };
+    return { demo: EX.length ? demo : undefined, title: spec.title, emoji: spec.emoji || '📖', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🏆', rounds: made };
   }
   S.shell.add('storybook', storybook);
 })();

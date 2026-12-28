@@ -38,15 +38,28 @@
         if (ok) p.forEach(function (q, i) { if (slipW < 0 && per[q[0]] === 1 && p.some(function (t) { return t[1] === q[1] && t[0] !== q[0]; })) slipW = i; });
         if (!ok || slipW < 0) fail('vending', name + ' needs `pairs`: 3 to 8 different [x, y] from 0 to 4, at most two y for one x, and one y that two x share');
         xs.sort(function (a, b) { return a - b; });
-        return { pairs: p, xs: xs, extra: extra, slipW: slipW, fn: !extra.length, mode: o.graph ? 'graph' : o.table ? 'table' : 'machine' };
+        return { pairs: p, xs: xs, extra: extra, slipW: slipW, fn: !extra.length, mode: o.graph ? 'graph' : o.table ? 'table' : 'machine', kind: (o.graph ? 'graph' : o.table ? 'table' : 'machine') + (extra.length ? '' : ' that works') };
       },
       data: function (G) { return { off: G.r.pairs.map(function () { return false; }), tried: {} }; },
       say: function (G) { return G.r.mode === 'machine' ? 'Press a button to try it. Every button should give just ONE snack. Tap the extra snacks to snip them.' : 'The same machine, written as a ' + G.r.mode + '. Every x must give exactly ONE y. Two x may share a y.'; },
       ask: function (G) { return G.r.mode === 'machine' ? 'Fix it! ONE snack for every button.' : G.r.mode === 'table' ? 'Every x needs ONE y. Cross out the extras.' : 'Every x needs ONE dot. Tap the extras away.'; }, action: 'Switch on!',
       win: function (G) { return 'Yes! Every ' + (G.r.mode === 'machine' ? 'button gives exactly one snack' : 'x has exactly one y') + '. That is a function.'; },
       why: function (G) { return G.r.mode === 'machine' ? 'Two buttons may give the same snack. But one button with two snacks jams: the machine cannot choose.' : 'Two x may share a y. But one x with two y is not a function.'; },
+      how: function (G) {
+        var r = G.r, m = r.mode === 'machine', g = r.mode === 'graph', end = r.fn ? r.xs.length : 2 * r.extra.length;
+        return [m ? 'Press a button. It lights up what it is wired to.' : g ? 'Tap an x under the grid. Look straight up from it.' : 'Tap an x. It lights up every y it gives.', { at: 1, say: r.fn ? 'Just one? Good. Try them all.' : m ? 'Two snacks for one button? Tap one to snip it.' : g ? 'Two dots above it? Tap one away.' : 'Two y for one x? Tap one to cross it out.' }, { at: end, say: 'Now every ' + (m ? 'button' : 'x') + ' gives one. Switch it on!' }];
+      },
+      lesson: function (G) {
+        var r = G.r, m = r.mode === 'machine', g = r.mode === 'graph', nm = function (x) { return m ? LET.charAt(x) : 'x = ' + (x + 1); }, left = r.pairs.filter(function (p, i) { return r.extra.indexOf(i) < 0; }), two = null, x, ys;
+        left.forEach(function (p, i) { left.forEach(function (q, j) { if (!two && j > i && p[1] === q[1]) two = [p[0], q[0]]; }); });
+        var end = g ? 'Dots side by side are fine. Two x may share a y.' : two ? nm(two[0]) + ' and ' + nm(two[1]) + (m ? ' give the same snack. That is fine!' : ' share a y. That is fine!') : 'Now every ' + (m ? 'button' : 'x') + ' gives exactly ONE. That is a function.';
+        if (r.fn) return ['Maybe nothing is broken. Check them one at a time.', { at: 1, say: nm(r.xs[0]) + (g ? ' has one dot above it. Good. On to the next.' : ' gives one. Good. On to the next.') }, { at: r.xs.length, say: g ? 'The same y again and again? Fine! Each x has ONE dot.' : end + ' Snip nothing.' }];
+        x = r.pairs[r.extra[0]][0]; ys = r.pairs.filter(function (p) { return p[0] === x; }).map(function (p) { return p[1] + 1; });
+        return [m ? 'Button ' + nm(x) + ' is wired to TWO snacks. It cannot choose.' : g ? 'Go straight up from ' + nm(x) + '. Two dots: two answers!' : nm(x) + ' gives y = ' + ys[0] + ' and y = ' + ys[1] + '. Two answers!', { at: 1, say: (m ? 'Snip one wire. Now ' : 'Take one away. Now ') + nm(x) + ' gives exactly one.' }, { at: 2 * r.extra.length, say: end }];
+      },
+      // press the button that jams, then snip: so the hand shows the jam before it mends it
       steps: function (G, slip) {
-        var r = G.r, out = r.fn ? r.xs.map(function (x, k) { return { tap: 'in' + (k + 1) }; }) : r.extra.map(function (i) { return { tap: 'w' + (i + 1) }; });
+        var r = G.r, out = []; if (r.fn) out = r.xs.map(function (x, k) { return { tap: 'in' + (k + 1) }; }); else r.extra.forEach(function (i) { out.push({ tap: 'in' + (r.xs.indexOf(r.pairs[i][0]) + 1) }, { tap: 'w' + (i + 1) }); });
         return slip ? out.concat([{ tap: 'w' + (r.slipW + 1) }]) : out;
       },
       check: function (r, d) { return r.xs.every(function (x) { return count(r, d, x) === 1 && (!r.fn || d.tried[x]); }); },

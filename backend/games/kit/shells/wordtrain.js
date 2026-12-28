@@ -5,8 +5,8 @@
   var K = S.shell.kit, fail = K.fail, sound = K.sound, INK = K.INK;
 
   /* ------------------------------------------------------------------ wordtrain
-     Word Train, for sounds and letters. A train has one car for each letter of a short word. The child hears the
-     word (and sees its picture), then taps letter tiles to load the cars, left to right. Tapping a car unloads it.
+     Word Train, for sounds and letters. A train has one car for each letter of a short word. The child sees the
+     picture of the word and says it, then taps letter tiles to load the cars, left to right. Tapping a car unloads it.
 
        word: 'pig', pic: '🐷', tiles: ['p', 'i', 'g', 'a', 'n', 't'], trap: 'pan'
        from: 'cat', word: 'hat', pic: '🎩', tiles: [...], trap: 'hot'      the train starts loaded with `from`:
@@ -31,10 +31,22 @@
         return { word: w, trap: t, from: f, tiles: tiles, pic: o.pic || '' };
       },
       data: function (G) { return { made: G.r.from || '' }; },
-      say: function (G) { return G.r.from ? 'Listen to the new word. Change only the letter that has to change.' : 'Listen to the word. Load its letters onto the train, first to last.'; },
+      say: function (G) { return G.r.from ? 'Look at the new picture. Change only the letter that has to change.' : 'Look at the picture. Say the word slowly. Load its letters, first to last.'; },
       ask: function (G) { return G.r.from ? 'Change it to the new word!' : 'Build the word!'; }, action: 'All aboard!',
       win: function (G) { return 'Yes! ' + G.r.word.split('').join(' - ') + ' spells ' + G.r.word + '.'; },
       why: function (G) { return G.r.from ? 'Say both words slowly. Which sound is different? Change just that car.' : 'Say the word slowly. Listen for the first sound, the middle sound and the last sound.'; },
+      how: function (G) { var r = G.r; return r.from ? ['The train says ' + r.from + '. We need ' + r.word + '. Tap the car that changes.', { at: 1, say: 'Now tap the new letter. Leave the other cars alone.' }] : ['The sign shows the word. Say it slowly: ' + r.word + '.', { at: 1, say: 'Tap its letters, from the first sound to the last.' }]; },
+      lesson: function (G) {
+        var r = G.r, w = r.word, c = w.split(''), n = c.length, v = w.search(/[aeiou]/), i, last = n - 1; if (r.from) {
+          for (i = 0; r.from.charAt(i) === w.charAt(i);) i += 1; var rest = c.filter(function (ch, k) { return k !== i; });
+          return ['Say both: ' + r.from + ', ' + w + '. Only the ' + (i === 0 ? 'first' : i === last ? 'last' : 'middle') + ' sound is new.', { at: 1, say: 'Off goes the ' + r.from.charAt(i) + '. On goes the ' + c[i] + '!' }, { at: 2, say: 'The ' + rest.join(' and the ') + ' stay on. ' + c.join(' - ') + ': ' + w + '!' }];
+        }
+        var out = ['Say it slowly: ' + w + '. The first sound is ' + c[0] + '.']; if (v === 2) out.push({ at: 1, say: 'Then ' + c[1] + '. The two slide together: ' + c[0] + c[1] + '.' });
+        out.push({ at: v, say: 'In the middle you hear ' + c[v] + '.' });
+        if (last - v === 1) out.push({ at: last, say: 'And at the end, ' + c[last] + '. ' + c.join(' - ') + ': ' + w + '!' });
+        else out.push({ at: v + 1, say: w.slice(v + 1) === 'ck' || c[last] === c[last - 1] ? 'The last sound is ' + c[last] + '. Here it needs two letters: ' + c[last - 1] + ', ' + c[last] + '.' : 'At the end, two sounds: ' + c[last - 1] + ', then ' + c[last] + '.' });
+        return out;
+      },
       steps: function (G, slip) {
         var r = G.r, goal = slip ? r.trap : r.word, out = [], i;
         for (i = 0; i < goal.length; i++) { if (r.from && goal.charAt(i) === r.from.charAt(i)) continue; if (r.from) out.push({ tap: 'c' + (i + 1) }); out.push({ tap: 'l' + (r.tiles.indexOf(goal.charAt(i)) + 1) }); }
@@ -59,7 +71,7 @@
           begin: function () { hearIt(); },
           draw: function () {
             var print = X.teach >= 1 || X.help;
-            sign.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:3cqw;background:#fffdf7;border:.4cqw solid ' + K.EDGE + ';border-radius:3cqw;font:700 7cqw/1 Fredoka,sans-serif;color:' + INK + '">' + (r.from ? '<span style="opacity:.55">' + r.from + '</span><span style="font-size:5cqw">➜</span>' : '') + '<span style="font-size:10cqw">' + r.pic + '</span>' + (print ? '<span>' + r.word + '</span>' : '') + (said ? '<span style="font-size:3.6cqw;font-weight:600">' + said + '</span>' : '') + '</div>', w: 62, h: 17 });
+            sign.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:3cqw;background:#fffdf7;border:.4cqw solid ' + K.EDGE + ';border-radius:3cqw;font:700 7cqw/1 Fredoka,sans-serif;color:' + INK + '">' + (r.from ? '<span style="opacity:.55">' + r.from + '</span><span style="font-size:5cqw">→</span>' : '') + '<span style="font-size:10cqw">' + r.pic + '</span>' + (print ? '<span>' + r.word + '</span>' : '') + (said ? '<span style="font-size:3.6cqw;font-weight:600">' + said + '</span>' : '') + '</div>', w: 62, h: 17 });
             cars.forEach(function (c, i) { c.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:grid;place-items:center;background:' + (load[i] ? '#ffd45c' : '#ffffff') + ';border:.6cqw ' + (load[i] ? 'solid ' : 'dashed ') + INK + ';border-radius:2cqw 2cqw 1cqw 1cqw;font:700 8cqw/1 Fredoka,sans-serif;color:' + INK + ';cursor:pointer">' + (load[i] || '') + '</div>', w: n === 4 ? 15.4 : 18, h: 15 }); if (!gone) c.moveTo(cx(i), 60.5); });
             d.made = load.map(function (ch) { return ch || ' '; }).join('');
           },
@@ -71,11 +83,11 @@
           miss: function () {
             var made = load.join(''); K.speak(made + '.'); said = ''; engine.shake(); st.burst(13, 50, ['💨']);
             if (r.from) { load = r.from.split(''); d.moved = false; }   // a changed word rolls back to where it started, so its own letters are never lost
-            X.say(X.solo ? 'That train says "' + made + '".' : 'That says "' + made + '". ' + (r.from ? 'Back to "' + r.from + '". ' : '') + 'Listen again!'); X.later(4600, function () { X.say(X.askFor()); });
+            X.say(X.solo ? 'That train says "' + made + '".' : 'That says "' + made + '". ' + (r.from ? 'Back to "' + r.from + '". ' : '') + 'Say it slowly!'); X.later(4600, function () { X.say(X.askFor()); });
           },
           win: function () {
             K.speak(r.word + '.'); sound('toot'); st.burst(13, 50, ['💨', '✨']); X.say(r.word + '! All aboard!');
-            X.sk.after(900, function () { gone = true; [engine, driver].concat(cars).forEach(function (sp) { sp.el.style.transition = 'left 1.6s ease-in, top 1.6s'; sp.moveTo(119, sp.y); }); });
+            if (!X.demo) X.sk.after(900, function () { gone = true; [engine, driver].concat(cars).forEach(function (sp) { sp.el.style.transition = 'left 1.6s ease-in, top 1.6s'; sp.moveTo(119, sp.y); }); });
           }
         };
       }

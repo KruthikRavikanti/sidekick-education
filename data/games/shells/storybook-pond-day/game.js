@@ -11,6 +11,17 @@ Sidekick.game(Sidekick.shell({
   hint: "Read each sentence again. One of them answers the question.",
   tag: "answers_from_outside_story",
   things: [["kite", "🪁"], ["boat", "⛵"], ["ball", "⚽"]],
+  examples: [
+    { sky: "day", props: ["🌳", "🍎"], lines: ["{hero} sat under a tree.", "An apple fell down. Bonk!", "{buddy} giggled."],
+      ask: "WHAT fell down? Tap the sentence that tells you.", answer: 1, trap: 0,
+      tell: ["The question asks WHAT fell. Look for the word fell.", "Here it is: an apple fell down.", "The words in the story tell you. No guessing!"] },
+    { job: "word", sky: "day", props: ["🌿", "🐝"], lines: ["A bee sat on a flower.", "The bee hummed a song.", "{buddy} danced."],
+      ask: "WHAT did the bee do? Pick the words that finish the sentence.", fill: "The bee ____.", options: ["hummed a song", "made honey", "went to bed"], answer: "hummed a song", trap: "made honey",
+      tell: ["Bees do make honey. But does THIS page say so?", "No! It says: the bee hummed a song.", "Pick what the page says, not what you know."] },
+    { sky: "sunset", props: ["🏠", "🛁"], lines: ["{hero} was all muddy.", "{hero} took a bath.", "The water was warm.", "{hero} put on pajamas."],
+      ask: "Two sentences tell what {hero} did. Tap them both.", answer: [1, 3], trap: [1, 2],
+      tell: ["Took a bath. Did {hero} do that? Yes!", "Put on pajamas. {hero} did that too.", "Warm is what the water was. {hero} did not do that."] },
+  ],
   rounds: [
     { sky: "day", props: ["🌞", "🌿", "🦆"], then: ["💧"],
       lines: ["{hero} went to the pond.", "{buddy} came too.", "The sun was hot."],

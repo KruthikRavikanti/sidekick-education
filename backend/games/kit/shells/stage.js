@@ -55,10 +55,10 @@
       } else fail('stage', name + ' needs `acts`: [start, change] or `more`: [a, b]');
       r.trap = trap; return r;
     }
-    function build(o, index, solo, name) {
+    function build(o, index, solo, name, example) {
       var r = read(o, name), onDone = null, onMissed = null;
       var teach = solo ? 0 : (o.teach == null ? (index === 0 ? 2 : index === 1 ? 1 : 0) : +o.teach);
-      var gate = index === 0 && !solo && spec.play !== false;
+      var opens = index === 0 && !solo && !example && spec.play !== false, again = false;
       var hints = solo ? [] : (Array.isArray(o.hints) ? o.hints : o.hint ? [o.hint] : Array.isArray(spec.hints) ? spec.hints : spec.hint ? [spec.hint] : []);
       if (!solo && !hints.length) fail('stage', name + ' is a guided round with no hint');
       var tag = str(o.tag || spec.tag || 'known_slip');
@@ -70,14 +70,33 @@
       };
       var to = function (n) { var d = n - r.start; return d > 0 ? [{ tap: 'in', times: d }] : [{ tap: 'out', times: -d }]; };
       var spot = function (n, fromEnd) { var out = [], i; for (i = 0; i < n; i++) { var k = fromEnd ? r.a - 1 - i : i; out.push({ tap: k < r.a ? 'a' + (k + 1) : 'b' + (k - r.a + 1) }); } return out; };
-      var steps = function (n, slip) { return (gate ? [{ tap: 'pick1' }] : []).concat(r.acts ? to(n) : spot(n, !slip)); };
+      var acted = function () { return r.ch.map(function (d) { return { tap: d > 0 ? 'in' : 'out', times: Math.abs(d) }; }); };   // the story itself, line by line
+      var steps = function (n, slip) { return (opens && !again ? [{ tap: 'pick1' }] : []).concat(!r.acts ? spot(n, !slip) : slip ? to(n) : acted()); };
+      // what the hand says while it plays: `easy` is the example that opens the game (what to do), else the lesson (why it works)
+      var talk = function (easy) {
+        var p = PUPPETS[kind][1], q = PUPPETS[(kind + 1) % PUPPETS.length][1], out = [], run = r.start;
+        if (!r.acts) {
+          spot(r.ans, true).forEach(function (s, k) { out.push(Object.assign(k === 0 ? { say: easy ? 'Puppets stand in pairs, one on top and one below.' : 'Pair them up: ' + r.b + (r.b === 1 ? ' pair.' : ' pairs.') + ' This one has nobody below!' } : k === 1 ? { say: easy ? 'Tap everyone who has nobody below.' : 'And this one has no partner either.' } : {}, s)); });
+          return out.concat([{ wait: 200, say: easy ? 'All found. The end!' : r.ans + ' with no partner. So ' + r.ans + ' more ' + (r.ans === 1 ? p.replace(/s$/, '') : p) + ' than ' + q + '.' }]);
+        }
+        r.ch.forEach(function (d, k) {
+          var m = Math.abs(d), id = d > 0 ? 'in' : 'out', list = [], i; for (i = 1; i <= m; i++) list.push(run + (d > 0 ? i : -i));
+          var count = 'Count ' + (d > 0 ? 'on' : 'back') + ' from ' + run + ': ' + list.join(', ') + '.', does = m + (d > 0 ? (m === 1 ? ' comes in' : ' come in') : m === 1 ? ' goes away' : ' go away');
+          if (easy) out.push({ tap: id, times: m, say: k ? 'Then the next line. Tap ' + id.toUpperCase() + ' for each one.' : d > 0 ? 'Read a line and act it out. IN brings one puppet in.' : 'Read a line and act it out. OUT sends one puppet off.' });
+          else if (k) out.push({ tap: id, times: m, say: 'Next, ' + does + '. ' + count });
+          else { out.push({ tap: id, say: run + ' ' + p + ' are here. ' + does + ', so there will be ' + (d > 0 ? 'more.' : 'fewer.') }); if (m > 1) out.push({ tap: id, times: m - 1, say: count }); }
+          run += d;
+        });
+        return out.concat([{ wait: 200, say: easy ? 'Everyone on stage now is the answer. The end!' : r.ch.length > 1 ? r.start + r.ch.map(function (d) { return d > 0 ? ' + ' + d : ' − ' + -d; }).join('') + ' = ' + r.ans + '. Both parts are done!' : r.ch[0] > 0 ? r.start + ' and ' + r.ch[0] + ' make ' + r.ans + '. That is everybody!' : r.start + ' take away ' + -r.ch[0] + ' leaves ' + r.ans + '.' }]);
+      };
       return {
         id: 'show' + (index + 1), phase: solo ? 'solo' : 'guided', action: 'The end!', scene: 'paper', height: 104,
-        say: o.say || (solo ? 'Last show. You can do it!' : (gate ? 'Pick your puppet. Then ' : '') + (r.acts ? (gate ? 'act out the story!' : 'Act out the story!') : (gate ? 'tap the ones with no partner!' : 'Tap the ones with no partner!'))),
+        say: o.say || (solo ? 'Last show. You can do it!' : (opens ? 'Pick your puppet. Then ' : '') + (r.acts ? (opens ? 'act out the story!' : 'Act out the story!') : (opens ? 'tap the ones with no partner!' : 'Tap the ones with no partner!'))),
         hints: hints.slice(0, 3),
         win: solo ? '' : str(o.win || (r.acts ? 'Yes! ' + r.ans + ' at the end.' : 'Yes! ' + r.ans + ' more.')),
+        gated: opens, talk: talk, askNow: function () { return lines().join(' '); }, comeBack: function () { again = this.back = true; },   // after a lesson: no opening step again, and the help stays on
         setup: function (stage, sk) {
-          var on = r.acts ? r.start : 0, replay = false, lit = [], won = false, wave = 0, started = !gate, moved = false, help = false, pairs = false, k;
+          var self = this, gate = opens && !again, on = r.acts ? r.start : 0, replay = false, lit = [], won = false, wave = 0, started = !gate, moved = false, help = again, pairs = false, k;
           var p = function () { return PUPPETS[kind][0]; }, q = function () { return PUPPETS[(kind + 1) % PUPPETS.length][0]; };
           // the theater
           stage.block({ x: 0, y: 0, w: 100, h: 104, color: '#3b2a4a', round: 0, z: 1 });
@@ -136,12 +155,12 @@
             dots.push(stage.sprite({ id: 'pick' + (i + 1), html: '<div style="width:100%;height:100%;box-sizing:border-box;border-radius:50%;background:#ffffff;border:.4cqw solid ' + K.EDGE + ';box-shadow:0 .8cqw 0 ' + K.EDGE + ';display:flex;align-items:center;justify-content:center;font-size:8cqw;line-height:1;cursor:pointer">' + pp[0] + '</div>', w: 13.6, h: 13.6, x: 11.5 + i * 15.4, y: 94, z: 12, label: 'Pick this puppet', tap: function () {
               if (started) return; kind = i; started = true; dots.forEach(function (d) { d.hide(); });
               rows.forEach(function (it, j) { it.sp.show(); sk.after(50 * j, function () { it.sp.pop(); }); });
-              sound('ding'); feel('😀'); ask.set(story()); draw(); cast.pop();
+              sound('ding'); feel('😀'); ask.set(story()); draw(); cast.pop(); if (self.started) self.started();
             } }));
           });
 
           for (k = 0; k < total; k++) stage.sprite({ id: 'star' + k, emoji: tally[k] === undefined ? '⚪' : '🌹', size: 3.8, x: 96.6 - (total - 1 - k) * 5, y: 4.4, z: 6, label: 'Show ' + (k + 1) });
-          var mark = function (good) { if (tally[index] === undefined) tally[index] = good; };
+          var mark = function (good) { if (!example && tally[index] === undefined) tally[index] = good; };
           var hand = stage.sprite({ emoji: '👆', size: 8, x: 50, y: 50, z: 25, float: true }); hand.el.style.pointerEvents = 'none'; hand.hide();
           var point = function () {
             if (solo || won || pairs) { hand.hide(); return; }
@@ -197,12 +216,18 @@
         ready: function (stage) { var d = stage.get('state'); return !!(d && d.data.started && d.data.moved); }
       };
     }
-    var last = rounds.length - 1, made = rounds.map(function (o, i) {
+    var last = rounds.length - 1, used = [], made = rounds.map(function (o, i) {
       var solo = i === last, pick = solo && Array.isArray(o.alt) && o.alt.length ? S.pick(o.alt) : o;
       if (solo && Array.isArray(o.alt)) o.alt.forEach(function (v, k) { read(v, 'the last round, variant ' + (k + 1)); });
-      return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
+      used[i] = pick; return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
     });
-    return { title: spec.title, emoji: spec.emoji || '🎭', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🌹', rounds: made };
+    // lessons ("Watch one first!" and "Let's do one together"): the hand plays a sister round, an earlier one or one the child will not meet. Nothing in it is counted.
+    var demo = function (i, easy) {
+      var open = rounds.slice(0, last), alts = (rounds[last].alt || []).filter(function (o) { return o !== used[last]; }), pool = easy ? open.slice(i + 1).concat(alts) : open.slice(0, i).concat(alts, open.slice(i + 1));
+      var o = pool.filter(function (x) { return x !== used[i] && Array.isArray(x.acts) === Array.isArray(used[i].acts) && (!x.acts || x.acts.slice(1).map(function (d) { return d > 0; }).join() === used[i].acts.slice(1).map(function (d) { return d > 0; }).join()); })[0] || used[i], P = build(Object.assign({}, o, { teach: 2 }), Math.min(i, last - 1), false, 'an example', true);
+      P.same = o === used[i]; P.solution = function () { return P.talk(easy); }; return P;
+    };
+    return { demo: demo, title: spec.title, emoji: spec.emoji || '🎭', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🌹', rounds: made };
   }
   S.shell.add('stage', stageShell);
 })();

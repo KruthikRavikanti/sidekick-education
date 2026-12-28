@@ -42,23 +42,30 @@
       if (!Array.isArray(t) || !whole(t[0]) || !whole(t[1]) || t[0] < 1 || t[0] > MAXCUT || t[1] < 1 || t[1] > t[0] || t[1] * r.b === r.a * t[0] || (t[0] === 1)) fail('choco', name + ' needs a `trap`: [rows cut, rows given] that is not the right share');
       r.trap = t; return r;
     }
-    function build(o, index, solo, name) {
+    function build(o, index, solo, name, example) {
       var r = read(o, name), onDone = null, onMissed = null;
       var teach = solo ? 0 : (o.teach == null ? (index === 0 ? 2 : index === 1 ? 1 : 0) : +o.teach);
-      var gate = index === 0 && !solo && spec.play !== false, part = r.d > 1;
+      var opens = index === 0 && !solo && !example && spec.play !== false, again = false, opened = false, part = r.d > 1, WHO = ['Gran', 'a hungry pirate', 'the bus driver', 'a sleepy dragon', 'your best friend', 'the mail carrier'][index % 6];
       var hints = solo ? [] : (Array.isArray(o.hints) ? o.hints : o.hint ? [o.hint] : Array.isArray(spec.hints) ? spec.hints : spec.hint ? [spec.hint] : []);
       if (!solo && !hints.length) fail('choco', name + ' is a guided round with no hint');
       var tag = str(o.tag || spec.tag || 'known_slip');
-      var askText = str(o.ask || (part ? '{' + r.c + '/' + r.d + '} is yours. Give {' + r.a + '/' + r.b + '} of it!' : 'Give {' + r.a + '/' + r.b + '} of the bar!'));
+      var askText = str(o.ask || (part ? '{' + r.c + '/' + r.d + '} is yours. Give {' + r.a + '/' + r.b + '} of it to ' + WHO + '!' : 'Give {' + r.a + '/' + r.b + '} of the bar to ' + WHO + '!'));
       var play = function (cuts, give) { var out = [], i; if (cuts > 1) out.push({ tap: 'cut', times: cuts - 1 }); for (i = 0; i < give; i++) out.push({ tap: 'row' + (i + 1) }); return out; };
-      var steps = function (cuts, give) { return (gate ? [{ tap: 'beans', times: 3 }, { tap: 'grind', times: 5 }, { tap: 'flavor1' }] : []).concat(play(cuts, give)); };
+      var talk = function (easy) {
+        var out = play(r.b, r.a), f = '{' + r.a + '/' + r.b + '}', rows = r.a + ' of the ' + r.b + ' rows', end = easy ? 'All wrapped up. Share!' : part ? 'Count the little pieces: ' + r.a * r.c + ' of ' + r.b * r.d + ' in the whole bar.' : r.a === 1 ? 'One of ' + r.b + ' equal rows. That is ' + f + '.' : rows.replace('the ', '') + ', all the same size: ' + f + '.';
+        out[0] = Object.assign({ say: easy ? 'Tap Cut. The knife makes one more row each time.' : part ? 'No foil means yours. They want ' + f + ' of that: cut ' + r.b + ' rows.' : 'The bottom number is ' + r.b + '. Cut ' + r.b + ' rows, all the same size.' }, out[0]);
+        out[1] = Object.assign({ say: easy ? 'Now tap the rows you want to give away.' : part ? 'Give ' + rows + '. That is ' + f + ' of your part.' : 'The top number is ' + r.a + '. Give ' + r.a + (r.a === 1 ? ' row.' : ' rows.') }, out[1]);
+        return out.concat([{ wait: 200, say: end }]);
+      };
+      var steps = function (cuts, give) { return (opens && !again ? [{ tap: 'beans', times: 3 }, { tap: 'grind', times: 5 }, { tap: 'flavor1' }] : []).concat(play(cuts, give)); };
       return {
         id: 'bar' + (index + 1), phase: solo ? 'solo' : 'guided', action: 'Share!', scene: 'paper', height: 126,
-        say: o.say || (solo ? 'Last bar. You can do it!' : gate ? 'First make the chocolate! Then cut it and share.' : 'Cut the bar with the knife. Tap the rows to give.'),
+        say: o.say || (solo ? 'Last bar. You can do it!' : opens ? 'First make the chocolate! Then cut it and share.' : 'Cut the bar with the knife. Tap the rows to give.'),
         hints: hints.slice(0, 3),
         win: solo ? '' : str(o.win || (part ? 'Yes! {' + r.a + '/' + r.b + '} of {' + r.c + '/' + r.d + '} is {' + (r.a * r.c) + '/' + (r.b * r.d) + '}.' : 'Yes! That is {' + r.a + '/' + r.b + '}.')),
+        talk: talk, askNow: function () { return askText; }, comeBack: function () { if (opens && !opened) return; again = this.back = true; },   // after a lesson: the opening step stays if the child has not had it yet, and the help stays on
         setup: function (stage, sk) {
-          var step = gate ? 0 : 3, scoops = 0, turns = 0, cuts = 1, give = [], won = false, wave = 0, help = false, k, BX = 50, BY = 59.5, BW = 80, BH = 61.2;
+          var gate = opens && !again, step = gate ? 0 : 3, scoops = 0, turns = 0, cuts = 1, give = [], won = false, wave = 0, help = again, k, BX = 50, BY = 59.5, BW = 80, BH = 61.2;
           var started = function () { return step === 3; };
           stage.block({ x: 0, y: 0, w: 100, h: 126, color: 'linear-gradient(#ffe9c9 0%, #ffe0b0 72%, #c98f5a 72%, #b47a48 100%)', round: 0, z: 1 });
           stage.block({ x: 3, y: 8, w: 94, h: 15, color: 'rgba(255,255,255,.97)', border: 'border', round: 3.6, z: 4 });
@@ -87,7 +94,7 @@
               make.push(stage.sprite({ id: 'flavor' + (i + 1), html: '', w: 16, h: 16, x: 17 + i * 22, y: 104, z: 8, label: f[2] + ' chocolate', tap: function () {
                 if (step !== 2) { tell(step < 1 ? 'First the beans!' : 'First grind them!'); return; }
                 flavor = i; step = 3; sound('yes'); feel('🤩'); make.forEach(function (m) { m.hide(); }); bowl.hide();
-                tools.forEach(function (t) { t.show(); }); ask.set(askText); paint(); bar.pop(); stage.burst(BX, BY, ['✨', '🍫']);
+                tools.forEach(function (t) { t.show(); }); ask.set(askText); paint(); bar.pop(); stage.burst(BX, BY, ['✨', '🍫']); opened = true;
               } }));
             });
           }
@@ -124,7 +131,7 @@
             return '<div style="width:100%;height:100%;box-sizing:border-box;padding:1.7cqw;border-radius:3cqw;background:' + f[1] + ';border:.4cqw solid ' + K.EDGE + ';box-shadow:0 1cqw 0 rgba(0,0,0,.2)">' + out + '</div>';
           };
           for (k = 0; k < total; k++) stage.sprite({ id: 'star' + k, emoji: tally[k] === undefined ? '⚪' : '🍫', size: 3.8, x: 96.6 - (total - 1 - k) * 5, y: 4.4, z: 6, label: 'Bar ' + (k + 1) });
-          var mark = function (good) { if (tally[index] === undefined) tally[index] = good; };
+          var mark = function (good) { if (!example && tally[index] === undefined) tally[index] = good; };
           var hand = stage.sprite({ emoji: '👆', size: 8, x: 50, y: 50, z: 25, float: true }); hand.el.style.pointerEvents = 'none'; hand.hide();
           var paint = function () {
             if (gate && step < 3) {
@@ -175,12 +182,18 @@
         ready: function (stage) { var d = stage.get('state'); return !!(d && d.data.started && d.data.moved); }
       };
     }
-    var last = rounds.length - 1, made = rounds.map(function (o, i) {
+    var last = rounds.length - 1, used = [], made = rounds.map(function (o, i) {
       var solo = i === last, pick = solo && Array.isArray(o.alt) && o.alt.length ? S.pick(o.alt) : o;
       if (solo && Array.isArray(o.alt)) o.alt.forEach(function (x, k) { read(x, 'the last round, variant ' + (k + 1)); });
-      return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
+      used[i] = pick; return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
     });
-    return { title: spec.title, emoji: spec.emoji || '🍫', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🍫', rounds: made };
+    // lessons ("Watch one first!" and "Let's do one together"): the hand plays a sister round, an earlier one or one the child will not meet. Nothing in it is counted.
+    var demo = function (i, easy) {
+      var open = rounds.slice(0, last), alts = (rounds[last].alt || []).filter(function (o) { return o !== used[last]; }), pool = easy ? open.slice(i + 1).concat(alts) : open.slice(0, i).concat(alts, open.slice(i + 1));
+      var o = pool.filter(function (x) { return x !== used[i] && x.of.length === used[i].of.length && (x.of[0][0] === 1) === (used[i].of[0][0] === 1); })[0] || used[i], P = build(Object.assign({}, o, { teach: 2 }), Math.min(i, last - 1), false, 'an example', true);
+      P.same = o === used[i]; P.solution = function () { return P.talk(easy); }; return P;
+    };
+    return { demo: demo, title: spec.title, emoji: spec.emoji || '🍫', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🍫', rounds: made };
   }
   S.shell.add('choco', choco);
 })();

@@ -50,6 +50,12 @@
       ask: function (G) { return 'Sort the junk by ' + G.r.by + '!'; }, action: 'Tidy up!',
       win: function (G) { return G.r.most ? 'Yes! All sorted, and that bin has the most.' : 'Yes! Every piece is with others of the same ' + G.r.by + '.'; },
       why: function (G) { return G.r.most ? 'Count the pieces in each bin. Big pieces still count as one each.' : 'Keep the same rule for every piece: only the ' + G.r.by + ' matters.'; },
+      how: function (G) { var r = G.r, n = r.items.length, out = ['The picture on a bin says what goes in it.', { at: 1, say: 'Look in the circle. What ' + r.by + ' is it? Tap that bin.' }]; if (r.most) out.push({ at: n, say: 'All sorted! Now tap the bin with the most pieces.' }); return out; },
+      lesson: function (G) {
+        var r = G.r, n = r.items.length, s = r.by === 'shape', k = r.trap.item ? r.trap.item - 1 : 0, it = r.items[k], top = r.bins[r.most - 1], big = 0, tally = r.bins.map(function (b, j) { var c = r.home.filter(function (h) { return h === j + 1; }).length; return c + ' ' + b + (s && c !== 1 ? 's' : ''); });
+        if (!r.most) return [s ? 'The rule is shape. The color does not matter.' : 'The rule is color. The shape does not matter.', { at: k, say: s ? 'A ' + it.color + ' ' + it.shape + '! Still a ' + it.shape + ', so in with the ' + it.shape + 's.' : 'A ' + it.color + ' ' + it.shape + '! Only ' + it.color + ' counts. In with the ' + it.color + ' ones.' }, { at: n, say: 'One rule, from the first piece to the last.' }];
+        r.items.forEach(function (x, i) { if (x.big && !big) big = i; }); return ['First, sort them all by ' + r.by + '.', { at: Math.max(1, big), say: 'This one is big. It still counts as one!' }, { at: n, say: 'Do not guess. Count: ' + tally.join(', ') + '. ' + top.charAt(0).toUpperCase() + top.slice(1) + (s ? 's win!' : ' wins!') }];
+      },
       steps: function (G, slip) {
         var r = G.r, out = r.home.map(function (b, i) { return { tap: 'b' + (slip && r.trap.item === i + 1 ? r.trap.bin : b) }; });
         if (r.most) out.push({ tap: 'b' + (slip && r.trap.most ? r.trap.most : r.most) }); return out;
@@ -84,7 +90,7 @@
           },
           miss: function () {
             var bad = []; put.forEach(function (b, i) { if (b !== r.home[i]) bad.push(i); });
-            if (bad.length) { var first = bad[0], it = r.items[first]; bins[put[first] - 1].shake(); while (put.length > first) put.pop(); d.flag = 0; X.say(X.solo ? 'One piece was in the wrong bin. Out it comes!' : 'That one is a ' + it[r.by] + ' piece. Out it comes! Sort by ' + r.by + '.'); }
+            if (bad.length) { var first = bad[0], it = r.items[first]; bins[put[first] - 1].shake(); while (put.length > first) put.pop(); d.flag = 0; X.say(X.solo ? 'One piece does not match its bin. Out it comes!' : 'That one is a ' + it[r.by] + ' piece. Out it comes! Sort by ' + r.by + '.'); }
             else { counted = true; bins.forEach(function (sp) { sp.pop(); }); X.say(X.solo ? 'Count the pieces in each bin.' : 'Count them! Big pieces still count as one each.'); }
             X.later(4800, function () { X.say(put.length < n || !r.most ? X.askFor() : 'Which bin has the most?'); });
           },

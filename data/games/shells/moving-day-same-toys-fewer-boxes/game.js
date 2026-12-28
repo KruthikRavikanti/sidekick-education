@@ -7,7 +7,7 @@ Sidekick.game(Sidekick.shell({
   emoji: "🚚",
   friend: "Sam",
   premise: "Sam's truck is packed and ready. Your truck is a little smaller: it fits one box fewer. It still has to carry just as many toys.",
-  outro: "One ten is the same as ten ones. 52 is 5 tens and 2 ones, and it is also 4 tens and 12 ones.",
+  outro: "One ten is the same as ten ones. 52 is 5 tens and 2 ones. It is also 4 tens and 12 ones.",
   hint: "One box did not fit. How many toys were in it? They still have to come along.",
   tag: "loses_a_ten",
   rounds: [

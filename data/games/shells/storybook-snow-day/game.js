@@ -11,6 +11,17 @@ Sidekick.game(Sidekick.shell({
   hint: "Think back. What happened at the very start?",
   tag: "mixes_up_the_order",
   things: [["hat", "🎩"], ["scarf", "🧣"], ["carrot", "🥕"]],
+  examples: [
+    { sky: "inside", props: ["🥞"], lines: ["{hero} mixed the pancakes.", "{hero} cooked them.", "{buddy} ate them all. Gulp!"],
+      ask: "What did {hero} do FIRST? Tap the sentence.", answer: 0, trap: 2,
+      tell: ["First means at the start. Look at the top.", "Mixing comes first. Nobody eats a bowl of flour!", "First mix, then cook, and last of all, eat."] },
+    { job: "word", sky: "inside", props: ["🛁", "🦆"], lines: ["{hero} filled the tub.", "{buddy} put in a duck.", "Then they splashed the floor."],
+      ask: "What was the LAST thing the friends did on this page?", fill: "Last, they splashed the ____.", options: ["floor", "tub", "duck"], answer: "floor", trap: "tub",
+      tell: ["Last means at the end. Look at the bottom.", "The bottom says: they splashed the floor.", "The tub came first. The wet floor came last. Oh dear!"] },
+    { job: "order", sky: "day", props: ["🌱", "🌞"], lines: ["{hero} planted a seed.", "The rain fell.", "A flower came up!"],
+      ask: "What happened on this page? Drag the three cards into order.", events: ["{hero} planted a seed", "The rain fell", "A flower came up"], trap: [0, 2, 1],
+      tell: ["The beginning is at the top: {hero} planted a seed.", "The middle: rain. Seeds get thirsty.", "The end: a flower! It cannot come before the seed."] },
+  ],
   rounds: [
     { sky: "day", props: ["❄️", "🏠", "🌨️"],
       lines: ["{hero} woke up. Snow!", "{hero} put on boots.", "{hero} ran out to find {buddy}."],

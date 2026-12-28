@@ -58,12 +58,20 @@
     var taps = function (id, n) { var out = []; while (n > 0) { out.push({ tap: id, times: Math.min(20, n) }); n -= 20; } return out; };
     // turns of the three digit dials from 000 to a number. A dial wraps, so the short way round is used.
     var dialTo = function (n) { var d = [Math.floor(n / 100) % 10, Math.floor(n / 10) % 10, n % 10]; return d.map(function (v, k) { return v === 0 ? null : v <= 5 ? { tap: 'up' + 'HTO'.charAt(k), times: v } : { tap: 'down' + 'HTO'.charAt(k), times: 10 - v }; }).filter(Boolean); };
-    function build(o, index, solo, name) {
+    function build(o, index, solo, name, example) {
       var r = read(o, name), count = r.job === 'count', onDone = null, onMissed = null;
       var teach = solo ? 0 : (o.teach == null ? (index === 0 ? 2 : index === 1 ? 1 : 0) : +o.teach);
       var hints = solo ? [] : (Array.isArray(o.hints) ? o.hints : o.hint ? [o.hint] : Array.isArray(spec.hints) ? spec.hints : spec.hint ? [spec.hint] : []);
       if (!solo && !hints.length) fail('movers', name + ' is a guided round with no hint');
       var tag = str(o.tag || spec.tag || 'known_slip');
+      var again = false, T10 = Math.floor(r.n / 10), ONE = r.n % 10;
+      // what the hand says while it plays: `easy` is the example that opens the game (what to do), else the lesson (why it works)
+      var talk = function (easy) {
+        if (count) return [{ tap: 'pack', say: easy ? 'Ten loose toys fill one box. Tap Pack 10.' : r.loose + ' loose toys! Ten of them fill one box.' }]
+          .concat({ tap: 'upT', times: T10, say: easy ? 'Count the boxes. Turn the tens dial to ' + T10 + '.' : T10 === 1 ? '1 box is 1 ten. So the tens dial says 1.' : 'Now ' + T10 + ' boxes: ' + T10 + ' tens. The tens dial says ' + T10 + '.' }, ONE ? { tap: 'upO', times: ONE, say: easy ? 'Count the loose toys. Turn the ones dial to ' + ONE + '.' : ONE + (ONE === 1 ? ' toy is' : ' toys are') + ' still loose. Those are the ones.' } : [], { wait: 200, say: easy ? 'The dials say ' + r.n + '. That many!' : T10 + (T10 === 1 ? ' ten and ' : ' tens and ') + ONE + (ONE === 1 ? ' one' : ' ones') + ': ' + r.n + ' toys.' });
+        return [{ tap: 'moreBox', times: r.cap, say: easy ? 'Tap + under Boxes until your truck is full.' : FRIEND + ' has ' + r.boxes + ' boxes. Only ' + r.cap + (r.cap === 1 ? ' fits' : ' fit') + ' on our truck.' }, { tap: 'moreTen', times: r.fewer, say: easy ? 'The middle + loads ten loose toys at once.' : r.fewer === 1 ? 'One box stays here. Its 10 toys ride loose!' : 'Two boxes stay here. Their 20 toys ride loose!' }]
+          .concat(r.loose ? { tap: 'moreToy', times: r.loose, say: easy ? 'The last + loads one loose toy.' : 'And ' + FRIEND + '’s ' + r.loose + ' loose ' + (r.loose === 1 ? 'toy comes too.' : 'toys come too.') } : [], { wait: 200, say: easy ? 'Both trucks carry the same. Drive off!' : r.cap + (r.cap === 1 ? ' ten and ' : ' tens and ') + (r.n - r.cap * 10) + ' ones. Still ' + r.n + ' toys!' });
+      };
       var askFor = function () {
         var t = TOYS[toy][1];
         return str(o.ask || (count ? 'This truck has ' + r.boxes + (r.boxes === 1 ? ' box' : ' boxes') + ' of ten and ' + r.loose + ' loose ' + t + '. How many ' + t + ' is that?'
@@ -80,8 +88,9 @@
             : 'Nothing is counted for you now. Load your truck so it carries just as many toys.')),
         hints: hints.slice(0, 3),
         win: solo ? '' : str(o.win || (count ? r.boxes + ' boxes and ' + r.loose + ' loose is ' + r.n + '. Ten of the loose toys make one more box.' : r.n + ' is ' + r.boxes + ' tens and ' + r.loose + ' ones. It is also ' + r.cap + ' tens and ' + (r.n - r.cap * 10) + ' ones.')),
+        talk: talk, askNow: askFor, comeBack: function () { again = this.back = true; },   // after a lesson: no opening step again, and the help stays on
         setup: function (stage, sk) {
-          var H = count ? 100 : 116, A = { b: r.boxes, l: r.loose }, B = { b: 0, l: 0 }, num = [0, 0, 0], won = false, wave = 0, counted = teach >= 1, lineup = false, askText = askFor(), k;
+          var H = count ? 100 : 116, A = { b: r.boxes, l: r.loose }, B = { b: 0, l: 0 }, num = [0, 0, 0], won = false, wave = 0, counted = teach >= 1 || again, lineup = false, askText = askFor(), k;
           stage.block({ x: 0, y: 0, w: 100, h: H, color: 'linear-gradient(#bfe6ff 0%, #e6f6ff 30%, #a7d99a 30%, #8fcf86 100%)', round: 0, z: 1 });
           stage.block({ x: 0, y: H - 10, w: 100, h: 10, color: '#8d99ae', round: 0, z: 1 });
           stage.sprite({ id: 'home', emoji: HOMES[home], size: 11, x: 10, y: 10.6, z: 2, label: 'Where the toys are going. Tap to change it.', tap: function (sp) { if (won) return; home = (home + 1) % HOMES.length; sp.set({ emoji: HOMES[home] }).pop(); sound('pop'); } }); stage.sprite({ emoji: '🌳', size: 8, x: 25, y: 12, z: 2 }); stage.sprite({ emoji: '☀️', size: 7, x: 46, y: 8, z: 2, float: true }); stage.sprite({ emoji: '🌳', size: 6.4, x: 63, y: 12.8, z: 2 });
@@ -164,7 +173,7 @@ dialBox.forEach(function (sp, k) { var lead = num.slice(0, k + 1).every(function
             key('moreToy', '+', 89.1, 14.4, 5, function () { return !won; }, 'Put a loose toy on your truck', function () { step('l', 1); });
           }
           for (k = 0; k < total; k++) stage.sprite({ id: 'star' + k, emoji: tally[k] === true ? '⭐' : tally[k] === false ? '📦' : '⚪', size: 3.8, x: 96.6 - (total - 1 - k) * 5, y: 4.6, z: 6, label: 'Truck ' + (k + 1) });
-          var mark = function (good) { if (tally[index] === undefined) tally[index] = good; var s = stage.get('star' + index); if (s) s.set({ emoji: tally[index] ? '⭐' : '📦' }).pop(); };
+          var mark = function (good) { if (example) return; if (tally[index] === undefined) tally[index] = good; var s = stage.get('star' + index); if (s) s.set({ emoji: tally[index] ? '⭐' : '📦' }).pop(); };
           draw();
           onMissed = function () {
             if (won) return;
@@ -205,12 +214,18 @@ dialBox.forEach(function (sp, k) { var lead = num.slice(0, k + 1).every(function
         ready: function (stage) { var j = stage.get('job'); return !!j && (count ? j.data.pick > 0 : j.data.bb + j.data.bl > 0); }
       };
     }
-    var last = rounds.length - 1, made = rounds.map(function (o, i) {
+    var last = rounds.length - 1, used = [], made = rounds.map(function (o, i) {
       var solo = i === last, pick = solo && Array.isArray(o.alt) && o.alt.length ? S.pick(o.alt) : o;
       if (solo && Array.isArray(o.alt)) o.alt.forEach(function (v, k) { read(v, 'the last round, variant ' + (k + 1)); });
-      return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
+      used[i] = pick; return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
     });
-    return { title: spec.title, emoji: spec.emoji || '🚚', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🏆', rounds: made };
+    // lessons ("Watch one first!" and "Let's do one together"): the hand plays a sister round, an earlier one or one the child will not meet. Nothing in it is counted.
+    var demo = function (i, easy) {
+      var open = rounds.slice(0, last), alts = (rounds[last].alt || []).filter(function (o) { return o !== used[last]; }), pool = easy ? open.slice(i + 1).concat(alts) : open.slice(0, i).concat(alts, open.slice(i + 1));
+      var o = pool.filter(function (x) { return x !== used[i] && !x.count === !used[i].count && !x.cap === !used[i].cap; })[0] || used[i], P = build(Object.assign({}, o, { teach: 2 }), Math.min(i, last - 1), false, 'an example', true);
+      P.same = o === used[i]; P.solution = function () { return P.talk(easy); }; return P;
+    };
+    return { demo: demo, title: spec.title, emoji: spec.emoji || '🚚', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🏆', rounds: made };
   }
   S.shell.add('movers', movers);
 })();

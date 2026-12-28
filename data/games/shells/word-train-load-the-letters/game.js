@@ -5,7 +5,7 @@ Sidekick.game(Sidekick.shell({
   shell: "wordtrain",
   title: "Word Train: Load the Letters",
   emoji: "🐸",
-  premise: "Hear the word. Load its letters onto the train, first to last!",
+  premise: "Say what you see. Load its letters onto the train, first to last!",
   outro: "Every sound in the word gets a letter, in order.",
   hint: "Say the word slowly. What sound comes first? In the middle? Last?",
   tag: "guesses_from_the_first_letter",

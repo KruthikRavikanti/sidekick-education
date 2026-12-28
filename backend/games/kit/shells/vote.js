@@ -37,26 +37,36 @@
       if (!Array.isArray(t) || t.length !== 3 || !t.every(function (x) { return whole(x) && x >= 0 && x <= TOP; }) || String(t) === String(ans) || String(t) === '0,0,0') fail('vote', name + ' needs a `trap`: three bar heights that are not the answer');
       return { votes: v, scale: sc, ans: ans, trap: t };
     }
-    function build(o, index, solo, name) {
+    function build(o, index, solo, name, example) {
       var r = read(o, name), onDone = null, onMissed = null;
       var teach = solo ? 0 : (o.teach == null ? (index === 0 ? 2 : index === 1 ? 1 : 0) : +o.teach);
-      var gate = index === 0 && !solo && spec.play !== false, pets = SETS[index % SETS.length];
+      var opens = index === 0 && !solo && !example && spec.play !== false, again = false, opened = false, pets = SETS[index % SETS.length];
       var hints = solo ? [] : (Array.isArray(o.hints) ? o.hints : o.hint ? [o.hint] : Array.isArray(spec.hints) ? spec.hints : spec.hint ? [spec.hint] : []);
       if (!solo && !hints.length) fail('vote', name + ' is a guided round with no hint');
       var tag = str(o.tag || spec.tag || 'known_slip');
       var askText = str(o.ask || (r.scale > 1 ? 'Build the graph! One square is ' + r.scale + ' votes.' : 'Build the graph!'));
-      var bars = function (h) { var out = []; h.forEach(function (x, i) { if (x > 0) out.push({ tap: 'up' + (i + 1), times: x }); }); return out; };
-      var steps = function (h) { return (gate ? [{ tap: 'bell', times: 3 }] : []).concat(bars(h)); };
+      var bars = function (h) { var out = []; h.forEach(function (x, i) { if (x > 0) out.push({ tap: 'more' + (i + 1), times: x }); }); return out; };
+      // what the hand says while it plays: `easy` is the example that opens the game (what to do), else the lesson (why it works)
+      var talk = function (easy) {
+        var two = r.scale > 1, best = r.votes.indexOf(Math.max.apply(null, r.votes)), sq = function (n) { return n + (n === 1 ? ' square' : ' squares'); };
+        var list = function (n) { var l = [], v; for (v = r.scale; v <= n; v += r.scale) l.push(v); return l.join(', '); };
+        return bars(r.ans).map(function (s, i) { return Object.assign({ say: easy ? ['Count one kind of pet. Each tap on + adds a square.', 'Then count the next kind.', 'And the last kind.'][i]
+          : two ? ['One square is 2 votes. ' + pets[0] + ' has ' + r.votes[0] + ': that is ' + sq(r.ans[0]) + '.', pets[1] + ' has ' + r.votes[1] + '. Count by 2s: ' + list(r.votes[1]) + '. ' + sq(r.ans[1]).replace(/^s/, 'S') + '.', pets[2] + ' has ' + r.votes[2] + '. ' + list(r.votes[2]) + ': ' + sq(r.ans[2]) + '.'][i]
+          : ['Count only ' + pets[0] + ': ' + r.votes[0] + '. Its bar goes ' + sq(r.votes[0]) + ' up.', 'Now only ' + pets[1] + ': ' + r.votes[1] + '. One square for each vote.', 'And ' + pets[2] + ': ' + sq(r.votes[2]) + ' for ' + r.votes[2] + (r.votes[2] === 1 ? ' vote.' : ' votes.')][i] }, s); })
+          .concat([{ wait: 200, say: easy ? 'Every pet has its bar. Count it!' : two ? 'Read the numbers at the side: they say the votes.' : 'The tallest bar has the most votes. ' + pets[best] + ' wins!' }]);
+      };
+      var steps = function (h) { return (opens && !again ? [{ tap: 'bell', times: 3 }] : []).concat(bars(h)); };
       // who stands where in the crowd: every voter gets a cell on an 8 by 4 grid
       var crowd = (function () { var list = [], i, j; for (i = 0; i < 3; i++) for (j = 0; j < r.votes[i]; j++) list.push(i); return list; })();
       var cells = (function () { var c = [], i; for (i = 0; i < 32; i++) c.push(i); return mix(c, name + ':' + r.votes + ':' + index).slice(0, crowd.length); })();
       return {
         id: 'vote' + (index + 1), phase: solo ? 'solo' : 'guided', action: 'Count it!', scene: 'paper', height: 126,
-        say: o.say || (solo ? 'Last vote. You can do it!' : gate ? 'Ring the bell! Then build the graph.' : r.scale > 1 ? 'Careful: one square is ' + r.scale + ' votes!' : 'Make a bar for each pet.'),
+        say: o.say || (solo ? 'Last vote. You can do it!' : opens ? 'Ring the bell! Then build the graph.' : r.scale > 1 ? 'Careful: one square is ' + r.scale + ' votes!' : 'Make a bar for each pet.'),
         hints: hints.slice(0, 3),
         win: solo ? '' : str(o.win || ('Yes! ' + pets.map(function (p, i) { return p + ' ' + r.votes[i]; }).join(', ') + '.')),
+        talk: talk, askNow: function () { return askText; }, comeBack: function () { if (opens && !opened) return; again = this.back = true; },   // after a lesson: the opening step stays if the child has not had it yet, and the help stays on
         setup: function (stage, sk) {
-          var rings = gate ? 0 : 3, h = [0, 0, 0], won = false, wave = 0, help = false, sorted = teach >= 2, moved = false, k, GX = [26, 50, 74], GB = 103, CH = 3.5;
+          var gate = opens && !again, rings = gate ? 0 : 3, h = [0, 0, 0], won = false, wave = 0, help = again, sorted = teach >= 2, moved = false, k, GX = [26, 50, 74], GB = 103, CH = 3.5;
           var started = function () { return rings >= 3; };
           stage.block({ x: 0, y: 0, w: 100, h: 126, color: 'linear-gradient(#e9f3ff 0%, #dcecff 100%)', round: 0, z: 1 });
           stage.block({ x: 3, y: 8, w: 94, h: 15, color: 'rgba(255,255,255,.97)', border: 'border', round: 3.6, z: 4 });
@@ -90,14 +100,16 @@
           var keys = [];
           [0, 1, 2].forEach(function (i) {
             keys.push(stage.sprite({ id: 'down' + (i + 1), html: tile('−', false, 5), w: 10.6, h: 11, x: GX[i] - 5.8, y: 116.5, z: 9, hidden: gate, label: 'Lower the bar for ' + pets[i], tap: function () { turn(i, -1); } }));
-            keys.push(stage.sprite({ id: 'up' + (i + 1), html: tile('+', true, 5), w: 10.6, h: 11, x: GX[i] + 5.8, y: 116.5, z: 9, hidden: gate, label: 'Raise the bar for ' + pets[i], tap: function () { turn(i, 1); } }));
+            keys.push(stage.sprite({ id: 'more' + (i + 1), html: tile('+', true, 5), w: 10.6, h: 11, x: GX[i] + 5.8, y: 116.5, z: 9, hidden: gate, label: 'Raise the bar for ' + pets[i], tap: function () { turn(i, 1); } }));
           });
+          // a tap on a bar, on the place above it or on its pet adds a square. A tap beside them does nothing.
+          K.touch(stage, { x: 14, y: 61, w: 74, h: 46, z: 8, on: function () { return started() && !won; }, tap: function (x, y) { var i = [0, 1, 2].filter(function (k) { return Math.abs(x - GX[k]) <= 7.5; })[0]; return i == null || y < 62 ? null : 'more' + (i + 1); } });
           var bell = gate ? stage.sprite({ id: 'bell', html: '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:2cqw;background:#ffd45c;border:.4cqw solid ' + K.EDGE + ';border-radius:99px;box-shadow:0 1cqw 0 ' + K.EDGE + ';font:700 4.6cqw/1 Fredoka,sans-serif;color:' + INK + ';cursor:pointer"><span style="font-size:6.4cqw;animation:sk-wiggle .9s ease-in-out infinite">🔔</span>Ring!</div>', w: 60, h: 14, x: 50, y: 114, z: 12, label: 'Ring the bell to call the voters', tap: function (sp) {
             if (started()) return; rings += 1; sp.pop(); sound('ding'); stage.burst(50, 41, [pets[rings - 1], pets[rings - 1]]); feel('😀');
-            if (started()) { sp.hide(); keys.forEach(function (s) { s.show(); }); ask.set(askText); } draw(); park.pop();
+            if (started()) { sp.hide(); keys.forEach(function (s) { s.show(); }); ask.set(askText); } draw(); park.pop(); if (started()) opened = true;
           } }) : null;
           for (k = 0; k < total; k++) stage.sprite({ id: 'star' + k, emoji: tally[k] === undefined ? '⚪' : crowns[k] || '📊', size: 3.8, x: 96.6 - (total - 1 - k) * 5, y: 4.4, z: 6, label: 'Vote ' + (k + 1) });
-          var mark = function (good) { if (tally[index] === undefined) tally[index] = good; };
+          var mark = function (good) { if (!example && tally[index] === undefined) tally[index] = good; };
           var hand = stage.sprite({ emoji: '👆', size: 8, x: 50, y: 50, z: 25, float: true }); hand.el.style.pointerEvents = 'none'; hand.hide();
           var draw = function () {
             park.set({ html: parkHtml(), w: 94, h: 30 }); graph.set({ html: graphHtml(), w: 80, h: 46 });
@@ -118,7 +130,7 @@
           };
           onDone = function () {
             won = true; wave += 1; help = true; mark(sk.round.attempts <= 1); feel('🎉'); sound('yes'); hand.hide();
-            var top = pets[r.votes.indexOf(Math.max.apply(null, r.votes))]; crowns[index] = top;
+            var top = pets[r.votes.indexOf(Math.max.apply(null, r.votes))]; if (!example) crowns[index] = top;
             var sticker = stage.get('star' + index); if (sticker) sticker.set({ emoji: top }).pop();
             draw(); graph.pop(); stage.burst(50, 80, ['👑', '✨', top]);
             ask.set(top + ' wins! 👑');
@@ -136,12 +148,18 @@
         ready: function (stage) { var d = stage.get('state'); return !!(d && d.data.started && d.data.moved); }
       };
     }
-    var last = rounds.length - 1, made = rounds.map(function (o, i) {
+    var last = rounds.length - 1, used = [], made = rounds.map(function (o, i) {
       var solo = i === last, pick = solo && Array.isArray(o.alt) && o.alt.length ? S.pick(o.alt) : o;
       if (solo && Array.isArray(o.alt)) o.alt.forEach(function (x, j) { read(x, 'the last round, variant ' + (j + 1)); });
-      return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
+      used[i] = pick; return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
     });
-    return { title: spec.title, emoji: spec.emoji || '📊', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '👑', rounds: made };
+    // lessons ("Watch one first!" and "Let's do one together"): the hand plays a sister round, an earlier one or one the child will not meet. Nothing in it is counted.
+    var demo = function (i, easy) {
+      var open = rounds.slice(0, last), alts = (rounds[last].alt || []).filter(function (o) { return o !== used[last]; }), pool = easy ? open.slice(i + 1).concat(alts) : open.slice(0, i).concat(alts, open.slice(i + 1));
+      var o = pool.filter(function (x) { return x !== used[i] && (x.scale || 1) === (used[i].scale || 1); })[0] || used[i], P = build(Object.assign({}, o, { teach: 2 }), Math.min(i, last - 1), false, 'an example', true);
+      P.same = o === used[i]; P.solution = function () { return P.talk(easy); }; return P;
+    };
+    return { demo: demo, title: spec.title, emoji: spec.emoji || '📊', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '👑', rounds: made };
   }
   S.shell.add('vote', vote);
 })();

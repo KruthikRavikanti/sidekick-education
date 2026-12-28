@@ -40,6 +40,12 @@
       ask: function (G) { return G.r.free ? 'A new way to make ' + G.r.n + ', please!' : 'I want ' + G.r.n + ' spots in all!'; }, action: 'Fly!',
       win: function (G) { return G.r.free ? 'Yes! That is a way to make ' + G.r.n + '.' : 'Yes! ' + G.r.part + ' and ' + (G.r.n - G.r.part) + ' make ' + G.r.n + '.'; },
       why: function (G) { return G.r.free ? 'Count the spots on both wings together. They must make ' + G.r.n + '.' : 'Start at ' + G.r.part + ' and count up to ' + G.r.n + '. How many did you count?'; },
+      how: function (G) { var r = G.r; return r.free ? ['Both wings are empty. She wants ' + r.n + ' spots in all.', { at: 1, say: 'Tap a wing, or + spot. Then fill the other wing too.' }, { at: r.n, say: 'Two parts, ' + r.n + ' in all. Fly!' }] : ['This wing has ' + r.part + (r.part === 1 ? ' spot. ' : ' spots. ') + 'She wants ' + r.n + ' in all.', { at: 1, say: 'Tap + spot, or the other wing, until both make ' + r.n + '.' }]; },
+      lesson: function (G) {
+        var r = G.r, l = r.part, on = [], i; if (r.free) { l = 0; this.steps(G, false).forEach(function (s) { if (s.tap === 'moreL') l = s.times; }); } for (i = l + (r.free ? 1 : 2); i <= r.n; i++) on.push(i);
+        if (r.free) return ['Two wings, two parts. Put some spots here first.', { at: l, say: 'That is ' + l + '. Now the other wing: ' + on.join(', ') + '.' }, { at: r.n, say: l + ' and ' + (r.n - l) + ' make ' + r.n + '. Move one over: ' + (l > 1 ? (l - 1) + ' and ' + (r.n - l + 1) : (l + 1) + ' and ' + (r.n - l - 1)) + ' do too!' }];
+        return ['She has ' + l + '. Do not count them again. Start at ' + l + '.', { at: 1, say: 'One more makes ' + (l + 1) + '.' + (on.length ? ' Count on: ' + on.join(', ') + '.' : ' Stop!') }, { at: r.n - l, say: 'How many did we add? ' + (r.n - l) + '!' }];
+      },
       steps: function (G, slip) {
         var r = G.r, used = (G.memo.used || {})[r.n] || [], l, t = function (id, n) { return n > 0 ? [{ tap: id, times: n }] : []; };
         if (slip) return (r.free ? t('moreL', r.trap[0]) : []).concat(t('more', r.trap[1]));
@@ -59,7 +65,7 @@
         var turn = function (side, dv) { return function () { var v = d[side] + dv; if (v < 0 || v > 10) { sound('no'); bug.shake(); return; } d[side] = v; d.moved = true; told = ''; sound(dv > 0 ? 'pop' : 'tick'); }; };
         if (r.free) { X.key('lessL', '−', 10, 14, false, 'One spot off the left wing', turn('l', -1), 7, 106); X.key('moreL', '+ spot', 27, 18, true, 'One more spot on the left wing', turn('l', 1), 4.2, 106); }
         X.key('less', r.free ? '−' : '− spot', r.free ? 66 : 30, r.free ? 14 : 24, false, 'One spot off the right wing', turn('r', -1), r.free ? 7 : 4.4, 106); X.key('more', '+ spot', r.free ? 86 : 68, r.free ? 22 : 40, true, 'One more spot on the right wing', turn('r', 1), 4.4, 106);
-        K.touch(st, { x: 12, y: 32, w: 76, h: 54, z: 6, on: function () { return X.started() && !X.won(); }, tap: function (x) { return x < 50 ? (r.free ? 'moreL' : null) : 'more'; } });
+        K.touch(st, { x: 12, y: 32, w: 76, h: 54, z: 6, on: function () { return X.started() && !X.won(); }, tap: function (x, y) { var left = x < 50; return Math.pow(x - (left ? 48.9 : 51.1), 2) + Math.pow(y - 59.8, 2) > 625 ? null : left ? (r.free ? 'moreL' : null) : 'more'; } });   // only on a wing
         X.play({ emoji: '🐞', size: 18, x: 50, y: 60, label: 'The ladybug', onTap: function () { st.burst(50, 48, ['💖']); } });
         var AT = [[6, 30], [13, 23], [13, 37], [6, 18], [6, 42], [18.5, 30], [11, 12.5], [11, 47.5], [17, 19.5], [17, 40.5]];
         var spots = function (n, cx, flip) { var out = '', i; for (i = 0; i < n; i++) out += '<circle cx="' + (cx + flip * AT[i][0]) + '" cy="' + AT[i][1] + '" r="2.5" fill="#1f2d3a"/>'; return out; };

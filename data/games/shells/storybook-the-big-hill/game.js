@@ -11,6 +11,17 @@ Sidekick.game(Sidekick.shell({
   hint: "Look for what the character does or says. That is where feelings show.",
   tag: "describes_looks_not_feelings",
   things: [["kite", "🪁"], ["flag", "🚩"], ["bell", "🔔"]],
+  examples: [
+    { sky: "night", props: ["⛺", "🌲"], lines: ["{hero} had a green tent and a striped hat.", "Something went HOO in the dark.", "{hero} pulled the blanket up to both eyes."],
+      ask: "How does {hero} FEEL about the noise? Tap the sentence that shows it.", answer: 2, trap: 0,
+      tell: ["The hat tells how {hero} looks. That is no feeling.", "Hiding under a blanket shows it: {hero} is scared.", "Look for what somebody DOES. Feelings show there."] },
+    { job: "word", sky: "day", props: ["🍦", "🌳"], lines: ["{hero} dropped the last ice cream. Plop!", "{buddy} still had one, a very big one.", "\"Here, take mine,\" said {buddy}."],
+      ask: "What kind of friend is {buddy}? Pick the word the story shows.", fill: "{buddy} is a ____ friend.", options: ["generous", "tall", "loud"], answer: "generous", trap: "tall",
+      tell: ["What does {buddy} DO? Gives the ice cream away!", "Somebody who gives like that is generous.", "Tall is only a look. What you do shows who you are."] },
+    { sky: "sunset", props: ["🚲", "🌳"], lines: ["{hero} had a new blue bike.", "{hero} rode it ten times around the tree.", "The sky turned pink.", "\"One more time!\" {hero} shouted."],
+      ask: "Tap the TWO sentences that show how {hero} FEELS about the bike.", answer: [1, 3], trap: [0, 1],
+      tell: ["Ten times around the tree! Somebody loves that bike.", "What you shout shows a feeling too. One more time!", "New and blue is only how the bike looks."] },
+  ],
   rounds: [
     { sky: "day", props: ["⛰️", "🌬️"],
       lines: ["{hero} wore a long red scarf and muddy boots.", "Today {hero} stood at the bottom of Windy Hill.", "{hero}'s knees shook, and {hero} stood very close to {buddy}."],

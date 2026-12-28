@@ -6,7 +6,7 @@ Sidekick.game(Sidekick.shell({
   title: "Ladybug Spots: Make Ten",
   emoji: "🦋",
   premise: "Every ladybug here wants 10 spots. How many more does she need?",
-  outro: "Partners of ten: 1 and 9, 2 and 8, 3 and 7, 4 and 6, 5 and 5.",
+  outro: "1 and 9. 2 and 8. 3 and 7. 4 and 6. 5 and 5. All partners of ten!",
   hint: "Count up from her spots to 10. Use your fingers!",
   tag: "guesses_the_partner",
   rounds: [

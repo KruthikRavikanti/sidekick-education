@@ -61,7 +61,7 @@
       r.need.forEach(function (d, k) { if (d > 0) steps.push({ tap: 'pay' + r.den[k].L, times: d }); });
       return steps;
     }
-    function build(o, index, solo, name) {
+    function build(o, index, solo, name, example) {
       var r = read(o, name), cols = r.cols, den = r.den, onDone = null, onMissed = null;
       var teach = solo ? 0 : (o.teach == null ? (index === 0 ? 2 : index === 1 ? 1 : 0) : +o.teach);
       var hints = solo ? [] : (Array.isArray(o.hints) ? o.hints : o.hint ? [o.hint] : Array.isArray(spec.hints) ? spec.hints : spec.hint ? [spec.hint] : []);
@@ -75,7 +75,26 @@
       var fmt = function (c) { return dollars ? '$' + (c / 100).toFixed(2) : c + '¢'; };
       var toyOf = function (k) { return TOYS[(k + shift) % TOYS.length]; };
       var askFor = function () { return str(o.ask || ('The ' + toyOf(index)[1] + ' costs ' + fmt(r.price) + '. You have ' + fmt(r.have) + '. Put the exact price on the counter.' + (askLeft ? ' Then set how much you will have left.' : ''))); };
-      var small = den[cols - 1].many, big = den[cols - 2].one;
+      var again = false;
+      // what the hand says while it plays: `easy` is the example that opens the game (what to do), else the lesson (why it works)
+      var talk = function (easy) {
+        var out = [], s = cols - 1, nb = 0, np = 0, sum = 0, was = -1, inPig, first = true; while (r.wallet[s] >= r.need[s]) s -= 1;
+        plan(r).forEach(function (st) {
+          var L = st.tap.slice(-1), q = den.map(function (d) { return d.L; }).indexOf(L), say;
+          if (/^break/.test(st.tap)) {
+            say = easy ? (nb ? 'Now break one of those too.' : 'Too few ' + den[q + 1].many + '? Tap Break: 1 ' + den[q].one + ' turns into 10.') : nb ? (q > was ? 'Ten ' + den[q].many + ' now. Break one of them into ' + den[q + 1].many + '.' : 'Now the ' + den[q + 1].many + ' run short. Break a ' + den[q].one + ' too.')
+              : r.need[s] + ' ' + den[s].many + ' to pay, ' + (r.wallet[s] ? 'but only ' + r.wallet[s] + ' here' : 'but none here') + (q === s - 1 ? '. Break a ' + den[q].one + '!' : ', and no ' + den[s - 1].many + '. Break a ' + den[q].one + '!');
+            nb += 1; was = q; out.push(Object.assign({ say: say }, st)); return;
+          }
+          sum += st.times * den[q].v; say = st.times + ' ' + (st.times === 1 ? den[q].one : den[q].many); if (np === 0 && !easy) out.push({ wait: 200, say: 'It is still ' + fmt(r.have) + ', only in more pieces.' });
+          out.push(Object.assign({ say: easy ? (np ? 'Then the next pile, until it is ' + fmt(r.price) + '.' : 'Tap a pile. Each tap puts one on the counter.') : (np ? 'And ' + say + '. That makes ' : 'Now pay ' + say + ': ') + fmt(sum) + '.' }, st)); np += 1;
+        });
+        if (askLeft) {
+          inPig = plan(r).reduce(function (w, st) { var q = den.map(function (d) { return d.L; }).indexOf(st.tap.slice(-1)); if (/^break/.test(st.tap)) { w[q] -= 1; w[q + 1] += 10; } else w[q] -= st.times; return w; }, r.wallet.slice());
+          split(r.left, cols).forEach(function (v, k) { if (!v) return; out.push(Object.assign(first ? { say: 'Paid! In the piggy bank: ' + inPig.map(function (n, j) { return n ? n + ' ' + (n === 1 ? den[j].one : den[j].many) : ''; }).filter(Boolean).join(', ') + '.' } : {}, { tap: 'upL' + den[k].L, times: v })); first = false; });
+        }
+        return out.concat([{ wait: 200, say: askLeft ? 'Set the dials to what is left: ' + fmt(r.left) + '.' : easy ? 'The exact price! Tap Pay!' : 'Exactly ' + fmt(r.price) + '. The shop is happy!' }]);
+      };
       return {
         id: 'buy' + (index + 1), phase: solo ? 'solo' : 'guided', action: 'Pay!', scene: 'paper', height: H,
         say: o.say || (solo ? 'Last toy, all by yourself. Pay the exact price' + (askLeft ? ', then set how much is left.' : '.')
@@ -85,8 +104,9 @@
           : 'The register is blank now. Count what you put on the counter before you pay.'),
         hints: hints.slice(0, 3),
         win: solo ? '' : str(o.win || 'Sold! ' + fmt(r.price) + ' exactly, and ' + fmt(r.have - r.price) + ' is still in the piggy bank.'),
+        talk: talk, asksLeft: askLeft, askNow: askFor, comeBack: function () { again = this.back = true; },   // after a lesson: no opening step again, and the help stays on
         setup: function (stage, sk) {
-          var w = r.wallet.slice(), p = split(0, cols), leftD = askLeft ? split(0, cols) : null, won = false, wave = 0, showTotal = teach >= 1, missed = false, askText = askFor(), k;
+          var w = r.wallet.slice(), p = split(0, cols), leftD = askLeft ? split(0, cols) : null, won = false, wave = 0, showTotal = teach >= 1 || again, missed = again, askText = askFor(), k;
           stage.block({ x: 0, y: 0, w: 100, h: H, color: 'linear-gradient(#e8f6f3 0%, #e8f6f3 ' + (7524 / H).toFixed(1) + '%, #d9b98a ' + (7524 / H).toFixed(1) + '%)', round: 0, z: 1 });
           // the shelf: one toy for every round. The one being bought stands out; a toy that is paid for is gone.
           stage.block({ x: 3, y: 15.6, w: 64, h: 1.6, color: '#b98a54', round: 0.8, z: 2 });
@@ -202,7 +222,7 @@
           onMissed = function () {
             if (won) return;
             var on = r.worth(p), left = r.price - on, i, text;
-            if (tally[index] === undefined) tally[index] = false;
+            if (!example && tally[index] === undefined) tally[index] = false;
             sound('no'); pig.shake(); feel('🤔');
             if (left === 0) {
               // the price is paid and the amount left is off: the piggy bank's own coins get counted
@@ -221,7 +241,7 @@
             tell(text, 5200);
           };
           onDone = function () {
-            won = true; wave += 1; if (tally[index] === undefined) tally[index] = sk.round.attempts <= 1; sound('ding'); showTotal = true; draw(); feel('🎉');
+            won = true; wave += 1; if (!example && tally[index] === undefined) tally[index] = sk.round.attempts <= 1; sound('ding'); showTotal = true; draw(); feel('🎉');
             // the wow moment: the coins slide into the register and the toy hops off the shelf to its new owner
             paid.forEach(function (sp, i) { if (p[i] > 0) { var c = stage.sprite({ html: '<div style="display:grid;place-items:center;width:100%;height:100%">' + coin(den[i], 5) + '</div>', w: 9, h: 6, x: CX[i], y: CY, z: 30 }); c.moveTo(83, 10.4); sk.after(450, function () { c.remove(); price.pop(); }); } });
             sk.after(520, function () { shelf[index].moveTo(21.5, 18.4); if (typeof shelf[index].spin === 'function') shelf[index].spin(); pig.pop(); sound('yes'); stage.burst(20, 19, ['💛', '✨']); K.cheer(stage, sk, K.streak(tally, index), 62, 12); });
@@ -245,12 +265,18 @@
         ready: function (stage) { var t = stage.get('till'); return !!t && r.worth(t.data.p) > 0 && (!askLeft || t.data.pick > 0); }
       };
     }
-    var last = rounds.length - 1, made = rounds.map(function (o, i) {
+    var last = rounds.length - 1, used = [], made = rounds.map(function (o, i) {
       var solo = i === last, pick = solo && Array.isArray(o.alt) && o.alt.length ? S.pick(o.alt) : o;
       if (solo && Array.isArray(o.alt)) o.alt.forEach(function (v, k) { read(v, 'the last round, variant ' + (k + 1)); });
-      return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
+      used[i] = pick; return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
     });
-    return { title: spec.title, emoji: spec.emoji || '🐷', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🏆', rounds: made };
+    // lessons ("Watch one first!" and "Let's do one together"): the hand plays a sister round, an earlier one or one the child will not meet. Nothing in it is counted.
+    var demo = function (i, easy) {
+      var open = rounds.slice(0, last), alts = (rounds[last].alt || []).filter(function (o) { return o !== used[last]; }), pool = easy ? open.slice(i + 1).concat(alts) : open.slice(0, i).concat(alts, open.slice(i + 1));
+      var o = pool.filter(function (x) { return x !== used[i] && (function () { try { build(Object.assign({}, x, { teach: 2, left: made[i].asksLeft }), 0, false, 'an example', true); return true; } catch (e) { return false; } })(); })[0] || used[i], P = build(Object.assign({}, o, { teach: 2, left: made[i].asksLeft }), Math.min(i, last - 1), false, 'an example', true);
+      P.same = o === used[i]; P.solution = function () { return P.talk(easy); }; return P;
+    };
+    return { demo: demo, title: spec.title, emoji: spec.emoji || '🐷', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🏆', rounds: made };
   }
   S.shell.add('bank', bank);
 })();

@@ -33,7 +33,7 @@
       if (trap[0] === start[0] && trap[1] === start[1]) fail('drive', name + ' has a trap on the starting corner');
     }
 
-    function build(o, index, solo, name) {
+    function build(o, index, solo, name, example) {
       shape(o, name, solo);
       var n = o.size == null ? 6 : o.size, start = o.start || [0, 0], goal = o.goal, trap = o.trap || [goal[1], goal[0]];
       var key = function (p) { return p[0] + ',' + p[1]; }, pair = function (p) { return '(' + p[0] + ', ' + p[1] + ')'; };
@@ -49,6 +49,15 @@
         return steps;
       };
 
+      // what the hand says while it plays: `easy` is the example that opens the game (what to do), else the lesson (why it works)
+      var again = false, talk = function (easy) {
+        var out = [], go = path(goal), home = !start[0] && !start[1], ax = go.filter(function (s) { return /east|west/.test(s.tap); })[0], up = go.filter(function (s) { return /north|south/.test(s.tap); })[0], far = function (n, w) { return n + (n === 1 ? ' block ' : ' blocks ') + w + '.'; };
+        out.push({ wait: 200, say: easy ? 'The two numbers name one corner of the town.' : home ? 'Two numbers, one corner. Across first, then up!' : 'Look at the town’s numbers, not at the car. Across first!' });
+        out.push(Object.assign({ say: easy ? 'The first number: drive that far across.' : !ax ? 'First number ' + goal[0] + ': do not go across at all.' : home ? 'First number ' + goal[0] + ': ' + far(goal[0], 'across') : 'Across should say ' + goal[0] + '. We are on ' + start[0] + ', so go ' + far(ax.times, ax.tap === 'east' ? 'on' : 'back') }, ax || { wait: 200 }));
+        out.push(Object.assign({ say: easy ? 'The second number: drive that far up.' : !up ? 'Second number ' + goal[1] + ': do not go up at all.' : home ? 'Second number ' + goal[1] + ': ' + far(goal[1], 'up') : 'Up should say ' + goal[1] + '. We are on ' + start[1] + ', so go ' + far(up.times, up.tap === 'north' ? 'up' : 'down') }, up || { wait: 200 }));
+        return out.concat([{ wait: 200, say: easy ? 'This is the corner. Drop off!' : goal[0] + ' across, ' + goal[1] + ' up. That is ' + pair(goal) + '.' }]);
+      };
+
       return {
         id: 'trip' + (index + 1), phase: solo ? 'solo' : 'guided', action: 'Drop off!', scene: 'city', height: 124,
         say: o.say || (solo ? 'Last passenger, all by yourself. Drive there, then press Drop off.'
@@ -57,6 +66,7 @@
           : 'A new passenger! Drive to their corner, then press Drop off.'),
         hints: hints.slice(0, 3), win: solo ? '' : str(o.win || 'Home! ' + pair(goal) + ' is ' + goal[0] + ' across and ' + goal[1] + ' up.'),
 
+        talk: talk, askNow: function () { return askText; }, comeBack: function () { again = this.back = true; },   // after a lesson: no opening step again, and the help stays on
         setup: function (stage, sk) {
           var OX = 27, OY = 93, STEP = 60 / (n - 1), pos = start.slice(), trail = [], won = false, wave = 0, pin = null, i, j;
           var px = function (x) { return OX + x * STEP; }, py = function (y) { return OY - y * STEP; };
@@ -88,7 +98,7 @@
             tap: function (s) { car = (car + 1) % CARS.length; s.set({ emoji: CARS[car] }).spin(); } });
           stage.sprite({ emoji: '🚩', size: 4, x: px(start[0]) - 3.4, y: py(start[1]) + 3.6, z: 4 });
           // the teaching sign: it names the corner the car is on. Round 1 spells out across and up, round 2 only the pair.
-          var sign = teach ? stage.sprite({ html: '', w: teach === 2 ? 58 : 22, h: 5.4, x: 57, y: 30.6, z: 6, label: 'Where the car is' }) : null;
+          if (again) teach = 2; var sign = teach ? stage.sprite({ html: '', w: teach === 2 ? 58 : 22, h: 5.4, x: 57, y: 30.6, z: 6, label: 'Where the car is' }) : null;
           var read = function () { if (!sign) return; sign.set({ html: '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#fff;border:.4cqw solid #3f93d2;border-radius:99px;color:' + INK + ';font:600 3.1cqw/1 Fredoka,sans-serif;white-space:nowrap">' + (teach === 2 ? pos[0] + ' across, ' + pos[1] + ' up: ' : '') + pair(pos) + '</div>', w: teach === 2 ? 58 : 22, h: 5.4 }); };
           if (sign) { sign.el.style.pointerEvents = 'none'; read(); }
           var go = function (dx, dy, undo) {
@@ -106,7 +116,7 @@
           stage.sprite({ id: 'back', html: K.tile('↩', false, 5), w: 11.6, h: 11.6, x: 89, y: 114.5, z: 9, label: 'Go back one block', tap: function () { var last = trail.pop(); if (!last) { ride.shake(); return; } last.dot.remove(); go(last.at[0] - pos[0], last.at[1] - pos[1], true); } });
 
           var mark = function (good) {
-            if (tally[index] === undefined) tally[index] = good;
+            if (example) return; if (tally[index] === undefined) tally[index] = good;
             var s = stage.get('star' + index); if (s) s.set({ emoji: tally[index] ? '⭐' : '🧭' }).pop();
           };
           onMissed = function () {
@@ -148,12 +158,18 @@
       };
     }
 
-    var last = rounds.length - 1, made = rounds.map(function (o, i) {
+    var last = rounds.length - 1, used = [], made = rounds.map(function (o, i) {
       var solo = i === last, pick = solo && Array.isArray(o.alt) && o.alt.length ? S.pick(o.alt) : o;
       if (solo && Array.isArray(o.alt)) o.alt.forEach(function (v, k) { shape(v, 'the last round, variant ' + (k + 1), true); });
-      return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
+      used[i] = pick; return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
     });
-    return { title: spec.title, emoji: spec.emoji || '🚕', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🏆', rounds: made };
+    // lessons ("Watch one first!" and "Let's do one together"): the hand plays a sister round, an earlier one or one the child will not meet. Nothing in it is counted.
+    var demo = function (i, easy) {
+      var open = rounds.slice(0, last), alts = (rounds[last].alt || []).filter(function (o) { return o !== used[last]; }), pool = easy ? open.slice(i + 1).concat(alts) : open.slice(0, i).concat(alts, open.slice(i + 1));
+      var o = pool.filter(function (x) { return x !== used[i] && !x.start === !used[i].start; })[0] || used[i], P = build(Object.assign({}, o, { teach: 2 }), Math.min(i, last - 1), false, 'an example', true);
+      P.same = o === used[i]; P.solution = function () { return P.talk(easy); }; return P;
+    };
+    return { demo: demo, title: spec.title, emoji: spec.emoji || '🚕', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🏆', rounds: made };
   }
 
   S.shell.add('drive', drive);
