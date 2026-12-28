@@ -2,8 +2,8 @@
   "subskillId": "6.NS.C.8-2",
   "title": "Across the Axis: Penalty Kicks",
   "emoji": "⚽",
-  "premise": "Five penalty kicks. Find the distance between the two points, aim at it and beat the keeper.",
-  "idea": "Using coordinates and absolute value to find distances between points with the same first or second coordinate, played as penalty kicks. Subtracting without accounting for crossing 0 is the known slip, and the keeper guards it.",
+  "premise": "A night game, lots of fog, and a goal that pops up out of the grass. Walk the distance, then kick it that far.",
+  "idea": "Finding the distance between two points that share a coordinate. The child walks a pair of boots from the ball along the grid, one square is one pace: yellow line up to 0, blue line after it, so the two distances from 0 lie end to end. The kick then flies exactly that far. Fog hides the grid in the later rounds, so the coordinates have to do the work. Subtracting across 0 is the known slip: that kick never crosses the 0 line and drops into the gloves of the keeper in the bear suit.",
   "author": "claude-stand-in",
   "shell": "shootout"
 }

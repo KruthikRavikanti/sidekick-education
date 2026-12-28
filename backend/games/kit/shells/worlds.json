@@ -24074,60 +24074,91 @@
  },
  "shootout": {
   "name": "Penalty Kicks",
-  "oneLine": "Tap the right answer hanging in the goal to aim, then kick the ball past a diving keeper.",
+  "oneLine": "Walk a pair of boots along the grid from the ball to where the goal will pop up, then the kick flies exactly that far.",
   "actions": [
-   "aim",
-   "find"
+   "drag",
+   "measure",
+   "aim"
   ],
   "models": [
+   "coordinate-grid",
    "number-line"
   ],
   "topics": [
    "negative-numbers",
+   "coordinate-plane",
    "addition",
    "subtraction"
   ],
   "numbers": [
    "to-20",
-   "to-100",
-   "negatives",
-   "decimals"
+   "negatives"
   ],
   "places": [
-   "sports-field"
+   "sports-field",
+   "night"
   ],
   "moods": [
-   "fast",
-   "adventure"
+   "cool",
+   "silly"
   ],
-  "tone": "playful",
+  "tone": "sleek",
   "heroes": [
-   "bear goalkeeper"
+   "a keeper in a bear suit",
+   "night commentator"
   ],
   "things": [
+   "football boots",
    "ball",
-   "goal",
-   "net",
-   "scoreboard",
-   "grass",
-   "number line"
+   "pop-up goal",
+   "fog",
+   "robot mower",
+   "popcorn",
+   "floodlights",
+   "football crowd"
   ],
-  "shows": "A distance across zero is two parts: from one point to zero, then on to the other point.",
-  "bestFor": "quick questions with one short answer, such as distances across zero",
-  "notFor": "no graph is drawn; answers must be short; nothing to build or measure",
+  "shows": "The way across zero is two parts: the paces to zero, then the paces past it. On one side of zero it is what is left.",
+  "bestFor": "distance between two points that share one coordinate, across zero or on one side of it",
+  "notFor": "slanted distances, coordinates over 12, paths of more than 18 paces",
   "swap": {
    "numbers": true,
-   "story": true,
+   "story": false,
    "theme": true
   },
   "kinds": {
-   "only": {
-    "does": "Read a question, tap one of 4 to 6 answers in the goal, then kick. The keeper saves the common slip.",
+   "from": {
+    "does": "Walk from one point to another, pace by pace, and kick the ball that far. The slip lands in the keeper's gloves.",
+    "keys": [
+     "from",
+     "to",
+     "trap"
+    ],
+    "actions": [
+     "drag",
+     "measure",
+     "aim"
+    ],
+    "models": [
+     "coordinate-grid",
+     "number-line"
+    ],
+    "topics": [
+     "negative-numbers",
+     "coordinate-plane",
+     "addition",
+     "subtraction"
+    ],
+    "numbers": [
+     "to-20",
+     "negatives"
+    ]
+   },
+   "q": {
+    "does": "Any short question: pull the ball toward one of 4 to 6 answers in the goal. The keeper saves the slip.",
     "keys": [
      "q",
      "ans",
      "trap",
-     "why",
      "opts"
     ],
     "actions": [
@@ -24135,7 +24166,7 @@
      "find"
     ],
     "models": [
-     "number-line"
+     "text"
     ],
     "topics": [
      "negative-numbers",
