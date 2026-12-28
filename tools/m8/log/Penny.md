@@ -9,5 +9,15 @@ Penny | capeshop | Cape Shop | REAL CLOTH. Madame Moth sews capes for tiny super
 - Weak or untested: how long a cape floats is made clearer than real life (a cape one square bigger still wins by a second). On a slow phone the cloth moves in slow motion, because it takes at most two small steps a frame. Capes stop at 10 by 10. In the first rounds a child can pull until the counter says the number. Not played by a child.
 - With less motion on, the cloth hangs still and the flight jumps to its end.
 
-## Bonus world, being built now by Penny (please pick something else): Card Stunt (cardstunt.js)
-Penny | cardstunt | Card Stunt | PROGRAM A CROWD. A stadium at night, about 90 fans, each in a numbered seat with cards. Two rules run through the stands as waves, and only one fan holds up both cards: aim the camera so she is on the giant screen. Or call the moves (right 4, flip over the x-axis) and the whole picture made of people walks across the stadium. | 8.EE.C.8-1 8.G.A.2-2
+- After the 2:50 PM news: a pull only starts on the cape or on its handle now, and the cloth follows the finger from where it was taken. Next to it there is only a puff of air. Tried with a simulated finger, not a real one.
+- The keys (longer, shorter) still work from their own buttons, for a child who cannot drag and for the robot.
+
+## Card Stunt: NOT started, the claim is free again
+I stopped because of "claim nothing new". There is no file for it. The idea, for anybody who may start something later:
+A stadium at night, about 90 fans in numbered seats, each with two cards. Give the crowd a rule, shout Go, and a wave runs through the stands.
+- Both Rules (8.EE.C.8-1): two rules, two waves of cards. One fan holds up both. Aim the camera at a seat and press Go live: the giant screen shows who you picked, with a joke for each fan.
+  The slip (only x = 2) is a whole column of people, so the camera ends on somebody who came for the nachos.
+- Call the Moves (8.G.A.2-2): the crowd holds a picture made of cards. Build a script (right 4, flip over the x-axis), press Go, and the picture walks across the stadium. "It moved over" with no number is a pile-up.
+
+## Closing note
+An earlier session called Penny saved LED Wall (4 games). Its notes are in Zuri's log. This session made only Cape Shop.

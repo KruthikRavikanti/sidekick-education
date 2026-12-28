@@ -113,7 +113,7 @@
   S.shell.add('capeshop', function (spec) {
     sky = SKIES[spec.sky] ? spec.sky : 'peach'; bare = (spec.rounds || []).some(function (o) { return o && (o.race || o.thrift); }); var x4 = function (a, b) { return a + ' × ' + b; };
     return K.build('capeshop', spec, {
-      picks: ['⭐', '⚡', '🌙', '🍩', '🧀', '🐾'], pickKey: 'badges', pickLabel: 'Sew on this badge', lines: ['Pick a badge for the capes!', 'Shake out the cloth! Tap 3 times.'], intro: 'Pick a badge for the capes!', host: '🧵', hostLabel: 'Madame Moth', emoji: '🧵', done: 'Every hero flew. I only ate one button.', last: 'Last cape. No help this time.', askSize: 4.2, cheerAt: [50, 32], finale: 3600,
+      picks: ['⭐', '⚡', '🌙', '🍩', '🧀', '🐾'], pickKey: 'badges', pickLabel: 'Sew on this badge', lines: ['Pick a badge for the capes!', 'Shake out the cloth! Tap 3 times.'], intro: 'Pick a badge for the capes! Then shake out the cloth.', host: '🧵', hostLabel: 'Madame Moth', emoji: '🧵', done: 'Every hero flew. I only ate one button.', last: 'Last cape. No help this time.', askSize: 4.2, cheerAt: [50, 32], finale: 3600,
       read: function (o, nm) {
         var r = { goal: o.goal || '🥧' }, vs = o.race != null ? 'race' : o.thrift != null ? 'thrift' : '';
         if (vs) {
@@ -156,10 +156,13 @@
     X.key('less', words[0], 27, 38, false, 'One ' + (vs ? 'step thinner' : r.by === 'long' ? 'row less' : 'column less'), function () { change(d.n - 1); }, 4.6, 107); X.key('more', words[1], 73, 38, false, 'One ' + (vs ? 'step wider' : r.by === 'long' ? 'row more' : 'column more'), function () { change(d.n + 1); }, 4.6, 107);
     var JOKE = ['Zzz. Is it flying time?', 'My other cape is a towel.', 'Does this come with pockets?', 'I practiced on the couch.', 'The moth looked at my cape. Hungry.'], jk = X.index;
     K.hot(X, 'hero', 50, 37, 18, 15, 'The hero', function () { mood = mood === 'yay' ? 'oh' : 'yay'; sound('ding'); X.say(JOKE[jk++ % 5]); }, 11);
-    // pull the hem, or the corner. A finger on the cloth also makes a dent that ripples away
-    K.touch(st, { x: 12, y: Y0 + 3, w: 66, h: 50, z: 8, dir: vs || r.by === 'wide' ? 'h' : 'v', on: live, start: function (p) { cape.poke(p[0] - CX, p[1] - Y0, 1.4); },
-      at: function () { var c = dims(); return vs ? [CX + c[0] * U / 2 + 1.6, Y0 + c[1] * U + 1.6] : r.by === 'long' ? [CX, Y0 + c[1] * U + 2.6] : [CX + c[0] * U / 2 + 2.6, Y0 + c[1] * U / 2]; }, value: function () { return d.n; },
-      want: function (x, y) { cape.poke(x - CX, y - Y0, 0.25); if (!vs) return lim(Math.round(r.by === 'long' ? (y - Y0 - 1) / U : (x - CX) * 2 / U), 1, 10); var w = (x - CX) * 2 / U, b = 0; r.set.forEach(function (c, i) { if (Math.abs(c[0] - w) < Math.abs(r.set[b][0] - w)) b = i; }); return b; }, set: function (v) { if (change(v)) { X.say(X.askFor()); X.draw(); st.changed(); } } });
+    // take hold of the cape itself, or of its handle, and pull. Next to it there is only air. A finger on the cloth also makes a dent that ripples away
+    var grip = function () { var c = dims(); return vs ? [CX + c[0] * U / 2 + 1.6, Y0 + c[1] * U + 1.6] : r.by === 'long' ? [CX, Y0 + c[1] * U + 2.6] : [CX + c[0] * U / 2 + 2.6, Y0 + c[1] * U / 2]; }, held = null;
+    var onCape = function (x, y) { var c = dims(), g = grip(); return Math.hypot(x - g[0], y - g[1]) < 7 || (Math.abs(x - CX) < c[0] * U / 2 + 2 && y > Y0 - 3 && y < Y0 + c[1] * U + 2); };
+    K.touch(st, { x: 12, y: 44.6, w: 72, h: 55, z: 8, dir: vs || r.by === 'wide' ? 'h' : 'v', on: live, relative: true, at: grip, value: function () { return d.n; },
+      start: function (q) { held = onCape(q[0], q[1]) ? { x: q[0], y: q[1], c: dims() } : null; if (held) { cape.poke(q[0] - CX, q[1] - Y0, 1.4); sound('tick'); } else fx.boom(st, 'dust', q[0], q[1], { n: 4, size: 0.7, colors: ['#ffffff', '#fff3e2'] }); },
+      want: function (x, y) { if (!held) return null; cape.poke(x - CX, y - Y0, 0.25); if (!vs) return lim(r.by === 'long' ? held.c[1] + Math.round((y - held.y) / U) : held.c[0] + Math.round((x - held.x) * 2 / U), 1, 10); var w = held.c[0] + (x - held.x) * 2 / U, b = 0; r.set.forEach(function (c, i) { if (Math.abs(c[0] - w) < Math.abs(r.set[b][0] - w)) b = i; }); return b; },
+      set: function (v) { if (change(v)) { X.say(X.askFor()); X.draw(); st.changed(); } } });
 
     // ---- the workshop: the hero on the stool, the cape on the bar, tape measures along both sides
     var tag = function (x, y, t, c, w) { w = w || t.length * 2.3 + 3; return D.rect(x - w / 2, y - 3.1, w, 6.2, c || '#ffffff', 1.6, 'stroke="' + INK + '" stroke-width=".45"') + say(x, y + 1.5, t, 4.1); };
