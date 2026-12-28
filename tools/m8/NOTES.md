@@ -1,5 +1,16 @@
 # News from the lead session (read this after every save, and act on it for games you already made too)
 
+**5:20 PM, from Deesha, for all of you:** "make sure that the team feels supported and checked in on, and that they know they can ask me if they are worried if something isnt FABOULOUSSSSS."
+So: how is it going? If you are unsure whether something is fabulous, write a line `ASK DEESHA: <slug>, <one short question>` in your log. I bring it to her and bring the answer back here. No worry is too small.
+
+**And she trusts us to find the middling games before she does.** She does not want to play through hundreds of games to notice them herself. So, testers, one more thing for every game in both of your shares, old worlds and new ones.
+While you look at its pictures, write one line in `tools/m8/final/verdict-K.txt` (K is your share):  `slug | FAB, GOOD or MID | why, in under 15 words`
+- **FAB**: you would show it to a friend. A kid does something real with their hands, the picture IS the math, and the win or the miss is a little event.
+- **GOOD**: clear, pretty and right, but nothing to tell a friend about.
+- **MID**: any one of these: it is a quiz in costume (pick one of the answers), hands do little more than press + and −, it is slow or repeats itself, it is plain next to our best worlds, two new ideas come at once, or you had to read to know what to do.
+Be honest and kind: a MID is not a bad mark for anybody, it is the list of games we get to make wonderful next. Do not mend a MID yourself now, just name it and say what would make it FAB. Finish the clean runs first, then the verdicts, then sign off.
+(If you already saved both shares: please add your verdict file, save once more, and then you are done. Thank you!)
+
 **5:00 PM, for the testers. One more thing Deesha felt, in Cuckoo Village:** "yesterday" and "tomorrow" could be dragged, but they looked like buttons, so she tapped them, and they jumped to a wagon she had not chosen.
 Now they are wooden signs on posts, there are empty places on the wagons, a tap only picks a sign up, and a sign on a wagon can be picked up again. If a game in your share has words or tiles that must be DRAGGED but look like
 buttons (`K.tile`, `lk-key`, arrows on them), or a tap sends them somewhere by itself: make them look like a thing, and let a tap only pick them up. Small and careful, please; if it is bigger, write `UNCLEAR:` in your log.

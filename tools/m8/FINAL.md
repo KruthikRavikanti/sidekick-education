@@ -12,6 +12,7 @@ All 455 skills have a game, and every world had its second look. Now every singl
    **The question that only a careful eye can answer:** watch the opening of each game (`cd tools/m8 && node intro.mjs <slug>`, then look at `out/intro-<slug>.png`). Can you say what to do in ONE short sentence, and why it works in another?
    Deesha watched one of ours and still did not get it, because two numbers changed at the same time (Chair Pilot had a speed and a place; now it is just start + blast = where you stop). If a game asks a child to hold two new ideas at once,
    first try to fix it with words or by hiding the second number until later. If that is not enough, write `UNCLEAR: <slug>, <what a child would not get>` in your log. That line is worth more than ten clean runs.
+   **Verdicts:** for every game of your shares one line in `tools/m8/final/verdict-K.txt`: `slug | FAB, GOOD or MID | why`. The top of NOTES.md says what the three words mean.
 5. Save often: `bash tools/m8/save.sh "Final K: <what>"`. Log: `tools/m8/log/final-K.md`, short: clean, mended, still weak. Then sign `tools/m8/PARTY.md` (2 lines) and stop.
 
 Never touch `main` or `game-shells-all`. No em dashes in kid text. Kind words only.
