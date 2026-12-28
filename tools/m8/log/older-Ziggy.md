@@ -18,3 +18,7 @@
 - **Station Dispatcher and Mile Markers** (2): "The mark at 2:40 is 0 minutes. We did not go yet!", then the train hops one space, to the hour or the hundred, and on. When the round crosses an hour or a hundred, so does the example.
 - **Bug Picnic** (3): in the examples the hand really counts, one tap for each bug, before it packs treats. "It has a number? Then it is done. No seconds!" The two blankets got a reason: every bug needs a partner.
 - **Smoothie Bar** (2): "Halves and thirds? Different sizes!", then count by 2 and by 3 until both hit 6. For equal pieces: "Still fifths! Pouring does not make a piece smaller."
+- **Clinic** (1): one day first, then "Do it 3 times", then "6 + 6 + 6 = 18. That is 3 × 6, not 3 + 6!" After the opening example the child still picks the clinic. New round key `groups`.
+- **Art Gallery** (1): the hand paints row by row and counts by rows. In the price rounds the card said "3 squares wide and 5 tall" but the painting had no squares: now it has them, in the right shape (not in the last round).
+  New round key `block`.
+- **Clean-Up Crew** (1): the hand uses the Look closer box first, then "Half of 8 is 4. 3 is less." Two long sentences on the cover and at the end are shorter.

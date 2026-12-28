@@ -14,7 +14,8 @@
        bottle  fill a bottle one part a tap.           Round keys: parts, ans, trap, and order [a, b] to ask for a fraction.
        tray    drag things from the jar into the tray. Round keys: stock (how many are in the jar, up to 10), ans, trap.
        scale   put weights on the scale.               Round keys: weights [numbers], ans, trap, unit.
-     Every round also takes: station, ask (the problem, in words), why, win, say, hint or hints, tag.
+     Every round also takes: station, ask (the problem, in words), why, win, say, hint or hints, tag, and
+     groups [how many, in each, 'day'] when the amount is equal groups: then the lessons can say why.
      Game keys: title, emoji, premise, outro, hint or hints, tag, wards (which of 'pets', 'toys', 'robots'), rounds (3 to 6).
      The last round is the solo patient and may be { alt: [...] }. */
   function clinic(spec) {
@@ -65,7 +66,7 @@
       if (solo && o.station !== 'scale' && o.ans < 2) fail('clinic', name + ' can be won with one lucky move');
     }
 
-    function build(o, index, solo, name) {
+    function build(o, index, solo, name, demo) {
       shape(o, name, solo);
       var st = o.station, ans = o.ans, trap = o.trap, unit = o.unit ? str(o.unit) : '', frac = function (a, b) { return '{' + a + '/' + b + '}'; };
       var askText = o.ask != null ? str(o.ask) : 'Fill the bottle ' + frac(o.order[0], o.order[1]) + ' full.';
@@ -76,14 +77,21 @@
       var show = function (v) { return st === 'bottle' ? frac(v, o.parts) : nice(v) + unit; };
       var path = function (value) {
         var want = menu[index % menu.length], steps = [], k;
-        if (ward !== want) steps.push({ tap: 'tab-' + want });
+        if (!demo && ward !== want) steps.push({ tap: 'tab-' + want });
         if (st === 'bottle') steps.push({ tap: 'up', times: value });
         else if (st === 'tray') for (k = 0; k < value; k++) steps.push({ drag: 'd' + k, to: 'tray' });
         else subset(o.weights, value).forEach(function (i) { steps.push({ tap: 'w' + i }); });
         return steps;
       };
 
+      // the words of the opening example (`how`, what to do) and of a lesson after two misses (`lines`, why)
+      var g = o.groups, sum = g ? new Array(g[0] + 1).join(' + ' + g[1]).slice(3) : '', how = null, lines = null;
+      if (g) {
+        how = st === 'tray' ? ['Drag them from the jar to the tray. One ' + g[2] + ' needs ' + g[1] + '.', { at: g[1], say: 'That was one ' + g[2] + '. We need ' + g[0] + ' of those.' }] : ['Tap a weight. It goes on the scale.', { at: 1, say: 'We need as much as ' + g[0] + ' of ' + g[1] + unit + '.' }];
+        lines = ['Every ' + g[2] + ' ' + (st === 'tray' ? 'needs its own ' + g[1] : 'is ' + g[1] + unit) + '. And there are ' + g[0] + '.', { at: st === 'tray' ? g[1] : 1, say: 'That was one ' + g[2] + '. ' + (g[0] === 2 ? 'Now the same again.' : 'Do it ' + g[0] + ' times.') }, { at: st === 'tray' ? ans : g[0], say: sum + ' = ' + ans + '. That is ' + g[0] + ' × ' + g[1] + ', not ' + g[0] + ' + ' + g[1] + '!' }];
+      }
       return {
+        how: how, lines: lines, askNow: function () { return askText.split('{items}').join(WARD[ward || menu[0]].items); }, comeBack: function () { this.back = true; if (before !== undefined) ward = before; before = undefined; },   // the child still picks the clinic after the opening example
         id: 'patient' + (index + 1), phase: solo ? 'solo' : 'guided', action: 'All done!', scene: 'paper', height: 124,
         say: o.say || (solo ? 'Last patient, all by yourself. Get it ready, then press All done.'
           : index === 0 ? (menu.length > 1 ? 'Pick your clinic. Then get it ready and press All done.' : 'Get it ready, then press All done.')
@@ -91,6 +99,7 @@
         hints: hints.slice(0, 3), win: solo ? '' : str(o.win || 'All better! It was ' + show(ans) + '.'),
 
         setup: function (stage, sk) {
+          if (demo) { before = ward; ward = ward || menu[0]; }
           var things = [], opener = [], tabs = {}, picked = [], pills = [], level = 0, won = false, wave = 0, seen = 0, guide = null, tray = null, k;
           var W = function () { return WARD[ward || menu[0]]; };
           var said = function () { return askText.split('{items}').join(W().items); };   // the problem, in this clinic's own words
@@ -190,7 +199,7 @@
           }
 
           var mark = function (good) {
-            if (tally[index] === undefined) tally[index] = good;
+            if (demo) return; if (tally[index] === undefined) tally[index] = good;
             var s = stage.get('star' + index); if (s) s.set({ emoji: tally[index] ? '⭐' : '🩹' }).pop();
           };
           var miss = function () {
@@ -241,12 +250,17 @@
       };
     }
 
-    var last = rounds.length - 1, made = rounds.map(function (o, i) {
+    // a sister round for the opening example and for "Let's do one together": the same kind of problem with other numbers, full help, and nothing in it is counted
+    var used = [], sort = function (x) { return x.station; }, sister = function (i, easy) {
+      var me = used[i], list = rounds.slice(0, last), back = list.slice(0, i).reverse(), on = list.slice(i + 1), pool = easy ? on.concat(back) : back.concat((rounds[last].alt || []).filter(function (x) { return x !== me; }), on);
+      var best = pool.filter(function (x) { return sort(x) === sort(me); })[0], D = build(Object.assign({}, best || me, { teach: 2 }), Math.min(i, last - 1), false, 'a lesson', true); D.same = !best; return D;
+    };
+    var last = rounds.length - 1, before, made = rounds.map(function (o, i) {
       var solo = i === last, pick = solo && Array.isArray(o.alt) && o.alt.length ? S.pick(o.alt) : o;
       if (solo && Array.isArray(o.alt)) o.alt.forEach(function (v, k) { shape(v, 'the last round, variant ' + (k + 1), true); });
-      return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
+      used[i] = pick; return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
     });
-    return { title: spec.title, emoji: spec.emoji || '🩺', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🏆', rounds: made };
+    return { demo: sister, title: spec.title, emoji: spec.emoji || '🩺', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🏆', rounds: made };
   }
 
   S.shell.add('clinic', clinic);
