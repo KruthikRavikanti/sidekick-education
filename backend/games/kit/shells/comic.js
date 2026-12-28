@@ -35,6 +35,9 @@
       ask: function () { return 'What happens first? Then what?'; }, action: 'Play it!',
       win: function (G) { return 'Yes! ' + G.r.panels.map(function (q) { return q.t; }).join(' '); },
       why: function () { return 'Think about what has to happen before the next thing can happen.'; },
+      // `how` says what to do in the opening example; `lesson` teaches why, after two misses (a round's own `teachMe` lines tell it for that very story)
+      how: function () { return ['Tap what happens first. It jumps into the strip.', { at: 1, say: 'Then tap what comes right after, to the very end.' }]; },
+      lesson: function (G) { var p = G.r.panels, n = p.length; return ['What can happen before all the rest? "' + p[0].t + '"', { at: 1, say: 'Now that can happen: "' + p[1].t + '"' }, { at: n - 1, say: 'And how does it end? "' + p[n - 1].t + '"' }]; },
       steps: function (G, slip) { var r = G.r; return (slip ? r.trap : r.panels.map(function (_, i) { return i + 1; })).map(function (s) { return { tap: 'p' + (r.mix.indexOf(s) + 1) }; }); },
       check: function (r, d) { return d.order === r.panels.map(function (_, i) { return i + 1; }).join(','); }, trap: function (r, d) { return d.order === r.trap.join(','); },
       ready: function (r, d) { return d.order.split(',').filter(Boolean).length === r.n; },
