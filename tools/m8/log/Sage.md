@@ -15,14 +15,14 @@ A 1970s music studio. Each digit is a note, so a decimal is a tune. The shell ma
 - Never the Same Twice (8.NS.A.1-1): wrap digits round a drum. Rows match for a loop, run out for an ending, and never match for π or √2. One round compares π with 3.14.
 - Peel the Tails (8.NS.A.1-2): slide a copy, match the tails, peel them off, build the fraction from tiles by drag and drop.
 Weak: Catch the Loop takes many taps for 1/7 if the child uses the keys and not the drag. Peel the Tails leaves 1.5 over 9 in round 4, which the win line then turns into 1/6.
-The tunes were not listened to by a person. I only know the notes are scheduled and that the sound button mutes them in code.
+The tunes were not listened to by a person. A test shows the notes are scheduled 0.19 seconds apart after a win; how they sound is untested.
 
 ## Food Truck Night (foodtruck.js), 3 games, grade 7
 One evening on a warm street. Money in goes right, money out goes left, and a string light comes on for every round. Tap the truck to honk.
 - Close the Till (7.NS.A.3-1): move the money for each ticket and stamp it. Sales, refunds, pay, a bill split 3 ways, and a freezer in degrees. A miss goes back to the ticket that turned the other way.
 - Salsa on the Receipt (7.NS.A.3-2): the digits are right, the sign and the point are lost. Round by tapping, then put them back.
 - Ballpark Hatch (7.EE.B.3-2): slide the hatch to the estimate before three slips fly at it. One round hangs a sign in the middle of a wall.
-Weak: after a miss in Ballpark Hatch the real slip shows where it landed, so the second try can be copied. The two estimating games share the chalk board.
+Weak: the two estimating games share the chalk board. After a miss in Ballpark Hatch the child only learns which side the real slip was on, not the number.
 
 ## Projection Map (projection.js), 5 games, grades 7 and 8
 Light shows on city walls. One more wall in the street lights up for every round.
@@ -35,13 +35,12 @@ Weak: Run the Cues has two rows of keys and is the busiest screen. Light Every T
 
 ## Lessons
 All 15 games have their own "Let's do one together" lines, made from the numbers of the round and proofread one by one.
-For the lead: the shared voice (`speak` in core.js) drops every sign that is not plain ASCII, so "−4 × 3" was read as "4 3". My four worlds wrap
-`K.speak` and say "negative 4 times 3". The one line that does it (look for plainSay in timewarp.js) could go into core.js and fix it for everyone.
+Every round now has a small reason in its question, and every kind of round has its own "Watch one first!" lines (`how`).
 
 ## Bonus world, being built now by Sage (please pick something else): Clay Film (clayfilm.js)
 Sage | clayfilm | Clay Film | Shoot a stop motion film with a lump of clay. Every frame is a photo, and you pose the clay in each one by hand, then press Play and
 watch your own film run. One frame can show the clay in only one spot (a function), but it may stand still for three frames (outputs may repeat). Put it in two
 spots in one frame and a glitchy twin pops up; leave a frame empty and it blinks out. | 8.F.A.1-1, 8.F.A.1-2
 Built, 2 games: One Frame, One Spot (8.F.A.1-1) and Catch the Twin (8.F.A.1-2). A child poses clay by tapping, dragging or squashing, presses Play and watches
-the film run twice. Lump puts on one more thing to wear after every round.
+the film run twice. Smudge puts on one more thing to wear after every round.
 Weak: the film moves only up and down. Two of the five rounds in the first game follow a script, the other three are repairs.

@@ -2,7 +2,7 @@
   "subskillId": "8.F.A.1-1",
   "title": "Clay Film: One Frame, One Spot",
   "emoji": "🎬",
-  "premise": "Pose a lump of clay frame by frame, press Play, and watch your own film. Every frame needs Lump in exactly one spot.",
+  "premise": "Pose a lump of clay frame by frame, press Play, and watch your own film. Every frame needs Smudge in exactly one spot.",
   "idea": "The child shoots a stop motion film. Each frame is an input and the height of the clay is its output. They pose the clay in every frame, or repair a film that has twins and holes, then press Play and watch it run. A frame with two lumps glitches, a frame with none blinks out, and a lump that stays on one spot simply waits, so repeated outputs are seen to be fine.",
   "author": "Claude (shell)",
   "shell": "clayfilm"
