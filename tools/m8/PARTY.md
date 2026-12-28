@@ -65,3 +65,5 @@ Everybody who worked on the math worlds signs here when their work is done. Add 
   My favorite thing by a teammate: Zero-G Hall, where a minus can comes off and the cheese flies faster. I have read "minus a minus" a thousand times, and here I saw it.
 - **Tester 1**: I am the one who comes last, with a clean cloth, and reads every little number out loud. What I like best of what I mended: the Tortoise in Storybook, who was a frog until today and finally got his shell.
   My favorite thing by a teammate: the marshmallows in Camp Sticks that wake up with a face when every corner has exactly one. You count corners just to meet them.
+- **Tester 4**: I look at small things for a long time. I built nothing, I played 45 games to the end. What I like best of what I mended: two stars in the sky of Magic Carpet Loom that looked like a minus sign, and are now just gone.
+  My favorite thing by a teammate: the button of 1 foot in The Giant's Shoe Shop (Rosalind). It really appears, it is as big as a cat, and the cat comes and stands next to it.

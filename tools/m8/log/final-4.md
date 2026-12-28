@@ -1,7 +1,9 @@
 # Final test, share 4 of 16 (tester 4)
 
-**45 of 45 clean** (`final.py 4 16`: two robot seeds, a miss and a fix, random taps, the lesson). The first run already had no FIX. What I mended came from looking at the pictures and the openings.
-Every world I touched was played whole afterwards, 22 games: `check.py --quick` and `lesson.py`, all OK.
+**45 of 45 clean** (`final.py 4 16`: two robot seeds, a miss and a fix, random taps, the lesson), and 45 of 45 again after I merged the work of the other testers. The first run already had no FIX. What I mended came from looking at the pictures and the openings.
+Every world I touched was played whole before the merge, 22 games: `check.py --quick` and `lesson.py`, all OK. After the merge I played my own share and both Gelato games.
+
+**My mistake:** my first save (0cba2dd) had conflict lines in `gelato.js`, so both Gelato games did not start on this branch for about a minute. The next save fixed it. If you took the branch in between, take it again.
 
 ## Mended (small things, in the world files)
 - **deepdive** (Mirror Floors): round 1 is one flip, but the opening example showed two flips, so the pod ended where it began and nobody saw it cross the water. An example now has the same number of flips.
@@ -10,11 +12,13 @@ Every world I touched was played whole afterwards, 22 games: `check.py --quick` 
 - **carpetloom** (all four): a few stars of the sky stood next to the numbers on the loom, and two of them read like a minus sign. No stars there now.
 - **balloon** (all four): the balloon covered "cliff top: 0", and "start" ran into the dashed line. Both words have their own place now.
 - **scoutreport** (The Fair Share): mean and mode came at once and nothing said the order. The card now says "Level the beam for the mean. Then flag the most common score."
-- **towers** (all three): "colour" is "color", like in every other game.
 
 ## The 5:00 PM note (things to drag that look like buttons)
 I tapped the pieces in 11 games of my share that are dragged in round 1. A tap only picks a piece up, and the places light up. In Croc Canal, Monster Band and Tug of War a tap places it, but there is only one place it can go. Nothing changed.
 The pieces that look most like buttons are the words in Growth Check: Caption This, and the bands in Shape Club: All the Bands. Not tapped: pieces that only come in later rounds.
+
+## Verdicts
+In `tools/m8/final/verdict-4.txt`: 21 FAB, 18 GOOD, 6 MID. I named the MIDs and did not rebuild them, because my own instructions say no new features. Each line says what would lift it.
 
 ## Still weak
 - UNCLEAR: scout-report-the-fair-share, mean and mode are still two new ideas in round 1, with "pulls left" and "pulls right" on top. The order is said now, but the flag is there from the start. Better: show the flag when the beam is level.
