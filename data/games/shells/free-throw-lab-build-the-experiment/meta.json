@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.SP.C.8-3",
+  "title": "Free Throw Lab: Build the Experiment",
+  "emoji": "🌧️",
+  "premise": "Two shots in a row? Rain all weekend? Build a machine that plays it out hundreds of times.",
+  "idea": "The child designs a simulation by painting a wheel with the chance of one part, setting how many spins make one trial, and choosing the number of trials. With 3 trials the answer jumps from 0 to 0.67; with 200 small boxes it settles.",
+  "author": "Claude (shell)",
+  "shell": "freethrow"
+}

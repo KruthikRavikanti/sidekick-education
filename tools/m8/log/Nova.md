@@ -25,3 +25,15 @@ A machine with a face; the child is its mechanic. No coins, no winning prizes: t
 - capsule-machine-fair-slices (7.SP.C.7-1): cut a wheel into equal slices for a dome, a die or a lopsided wheel, then paint the gold ones. Any equal fraction is accepted.
 - capsule-machine-mystery-twin (7.SP.C.7-2): a painted dome and 100 results; load a twin with the same shares, then race them.
 - Weak or untested: the word game is matching, so it leans on the miss animation for the learning. "Unlikely" is up to 0.25 and "likely" from 0.75; nothing in between is used.
+
+## Free Throw Lab (freethrow.js, grade 7)
+Robots that shoot at sunset on a street court.
+- free-throw-lab-the-line-settles (7.SP.C.6-1): run 10 or 50 shots at a time, watch the share of makes jump and go flat, then lay a blue bar on it. One round tosses cups.
+- free-throw-lab-no-shot-is-due (7.SP.C.6-2): fill crates (a tenth each) to predict makes, and set the chance of the next shot after a streak. The wheel never changes; the ball says it has no memory.
+- free-throw-lab-fine-or-fishy (7.SP.C.7-3): test a good die or robot, see its normal wobble, then sort four others into fine or fishy.
+- free-throw-lab-build-the-experiment (7.SP.C.8-3): paint the wheel, set the spins in one trial and the number of trials. With 3 trials the answers jump about.
+- Weak or untested: the shots come from fixed lists that end on exact numbers, so the same round always looks the same. Build the Experiment is the most abstract of the four and has six small keys.
+  "Fine" means no further from the expected number than the six test results. That is a simple rule, not a statistics test.
+
+## Changed after the first save
+- The trays in Rivals (Two Trophies) and Capsule Machine (word tags) now keep every piece in its own place, so nothing slides away under a finger.
