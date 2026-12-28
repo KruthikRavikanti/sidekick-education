@@ -23,3 +23,7 @@
   reasons now. I checked every share, twin and wheel by hand: they are right, and slices are truly equal. Still weak: a wheel cut with the plus keys is a counting job; the spin after it is the fun part.
 - **giantcake** (great, Bo peeking over the table is a star): Pip runs in miles now, not in "2/6" of nothing, and the help says "one mile" there and not "one cake". Play Fair says what to do first ("Same size cakes first, then
   crown!"), Bo ices his cake and you ice yours. Still weak: in Crown the Share a sharp eye sees who has more before cutting; the cuts are still needed to win.
+- **muralwall** (great, the sliding proof is the best one I have seen on a phone): in Square Corners you could see which corner was square, so nobody had to do the numbers. Blue tape hides every corner until the test, like in the
+  pole rounds. The numbers on those frames are bigger and no longer sit on the lines. I worked out all areas: they are right. Still weak: Odd Shapes has five small keys; the drag is the better way.
+
+**My row is done.** Next I take worlds that nobody has reviewed and that are on nobody's row.
