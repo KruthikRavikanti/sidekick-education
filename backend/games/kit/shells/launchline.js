@@ -214,7 +214,7 @@
           },
           say: function (show) {
             var s = q.svg, done = X.won(), sky = r.hand === 'sky', e = sky ? d.p : r.p, seeShop = !sky || show || done, c = C[0], v = d.p; s += laser(q, r.k, C[1], done ? 'class="k-draw"' : 'opacity=".75"') + pad(q, c);
-            if (!sky && (show || done) && d.moved && !(v[0] === e[0] && v[1] === e[1])) s += D.line(q.px(v[0]), q.y, q.px(v[0]), q.py(v[1]), T.acc2, 0.4, 'stroke-dasharray="1.2 1"') + D.line(q.x, q.py(v[1]), q.px(v[0]), q.py(v[1]), T.acc2, 0.4, 'stroke-dasharray="1.2 1"') + drone(q.px(v[0]), q.py(v[1]), 0.8, T.acc2, false) + D.text(q.px(v[0]) + 5.5, q.py(v[1]) - 1, 'you said', 3, '#ffb3c4', 'start', '#04121d');
+            if (!sky && (show || done) && d.moved && !(v[0] === e[0] && v[1] === e[1])) s += D.line(q.px(v[0]), q.y, q.px(v[0]), q.py(v[1]), T.acc2, 0.4, 'stroke-dasharray="1.2 1"') + D.line(q.x, q.py(v[1]), q.px(v[0]), q.py(v[1]), T.acc2, 0.4, 'stroke-dasharray="1.2 1"') + drone(q.px(v[0]), q.py(v[1]), 0.8, T.acc2, false) + D.text(q.px(v[0]) + (q.px(v[0]) > 66 ? -5.5 : 5.5), q.py(v[1]) - 1, 'you said', 3, '#ffb3c4', q.px(v[0]) > 66 ? 'end' : 'start', '#04121d');
             if (e[0] || e[1]) s += D.line(q.px(e[0]), q.y, q.px(e[0]), q.py(e[1]), c, 0.5, 'stroke-dasharray="1.2 1"') + D.line(q.x, q.py(e[1]), q.px(e[0]), q.py(e[1]), c, 0.5, 'stroke-dasharray="1.2 1"');
             s += P.glow(q.px(e[0]), q.py(e[1]), 8, c, 0.7) + drone(q.px(e[0]), q.py(e[1]) - (e[1] ? 0 : 1.6), 1, c, true, fx.calm ? '' : 'class="k-bob"') + (sky && !done ? '' : D.text(q.px(e[0]) + 6, q.py(e[1]) + (e[1] ? -2.500 : -5), '(' + fmt(e[0]) + ', ' + fmt(e[1]) + ')', 4.4, '#ffffff', 'start', '#04121d'));
             // the stand: how many on the left, how much on the right

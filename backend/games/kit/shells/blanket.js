@@ -150,7 +150,7 @@
             var dream = DREAMS[index % DREAMS.length], sticker = stage.get('star' + index); if (sticker && !demo) sticker.set({ emoji: dream }).pop();
             draw(); view.pop(); stage.burst(X0 + (r.shift + r.long / 2) * U, 44, ['💤', '✨', '💤']);
             var cloud = stage.sprite({ emoji: '💭', size: 13, x: Math.min(86, headX + 11), y: 37, z: 12, float: true }), wish = stage.sprite({ emoji: dream, size: 6, x: Math.min(86, headX + 11.4), y: 35.6, z: 13, float: true }); cloud.el.style.pointerEvents = 'none'; wish.el.style.pointerEvents = 'none'; cloud.pop();
-            ask.set(r.long + ' blocks long! Sweet dreams. 💤'); if (demo) return; K.cheer(stage, sk, K.streak(tally, index), 50, 34);
+            ask.set(r.long + ' blocks! Sweet dreams. 💤'); if (demo) return; K.cheer(stage, sk, K.streak(tally, index), 50, 34);
             if (index === total - 1) sk.after(1700, function () { var first = tally.filter(function (x) { return x === true; }).length; ask.set('Everyone is asleep! ' + first + ' of ' + total + ' first try.'); stage.burst(72, 6, ['🎉', '💤', '⭐']); sk.confetti(); });
           };
         },

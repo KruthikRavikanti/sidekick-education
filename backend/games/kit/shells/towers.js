@@ -104,6 +104,7 @@
             d.row = row.join('');
             if (row.length === r.n && X.started()) { crown.show(); crown.moveTo(50, 93 - r.line[row[(r.n - 1) / 2]] * 2.1 - 9.5); } else crown.hide();
             if (X.started() && !X.won() && row.length && row.length < r.n) X.say(X.teach >= 1 ? 'Now the next shortest!' : 'Keep going: shortest to tallest.');
+            else if (X.started() && !X.won() && row.length === r.n) X.say('All in a row! Now crown the middle one.');
           },
           point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved)) || row.length >= r.n) return null; var i = next(); if (row.join('') !== r.asc.slice(0, row.length)) return [54, 117]; return [homeX(i) + 3, 52]; },
           miss: function () { var mid = r.line[row[(r.n - 1) / 2]]; X.say(X.solo ? 'Wobble! They are not in order.' : 'Wobble! ' + mid + ' is in the middle of the row, but they are not in order.'); r.line.forEach(function (h, i) { tw[i].shake(); }); row = []; d.moved = false; X.later(5200, function () { X.say(X.askFor()); }); },

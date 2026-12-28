@@ -10,10 +10,10 @@ Sidekick.game(Sidekick.shell({
   hint: "Say the word slowly. What sound comes first? In the middle? Last?",
   tag: "guesses_from_the_first_letter",
   rounds: [
-    { word: "pig", pic: "🐷", tiles: ["p", "i", "g", "a", "n", "t"], trap: "pan" },
-    { word: "bus", pic: "🚌", tiles: ["b", "u", "s", "a", "t", "g"], trap: "bat" },
-    { word: "frog", pic: "🐸", tiles: ["f", "r", "o", "g", "a", "l"], trap: "flag" },
-    { word: "duck", pic: "🦆", tiles: ["d", "u", "c", "k", "o", "g"], trap: "dock" },
-    { alt: [{ word: "crab", pic: "🦀", tiles: ["c", "r", "a", "b", "l", "u"], trap: "club" }, { word: "tent", pic: "⛺", tiles: ["t", "e", "n", "a", "s", "k"], trap: "tank" }, { word: "star", pic: "⭐", tiles: ["s", "t", "a", "r", "o", "p"], trap: "stop" }, { word: "bell", pic: "🔔", tiles: ["b", "e", "l", "a", "t", "u"], trap: "ball" }] },
+    { word: "pig", pic: "🐷", tiles: ["a", "g", "n", "p", "i", "t"], trap: "pan" },
+    { word: "bus", pic: "🚌", tiles: ["s", "a", "b", "t", "u", "g"], trap: "bat" },
+    { word: "frog", pic: "🐸", tiles: ["g", "l", "r", "a", "f", "o"], trap: "flag" },
+    { word: "duck", pic: "🦆", tiles: ["c", "o", "d", "g", "u", "k"], trap: "dock" },
+    { alt: [{ word: "crab", pic: "🦀", tiles: ["b", "l", "c", "u", "a", "r"], trap: "club" }, { word: "tent", pic: "⛺", tiles: ["n", "a", "t", "k", "e", "s"], trap: "tank" }, { word: "star", pic: "⭐", tiles: ["r", "o", "s", "a", "p", "t"], trap: "stop" }, { word: "bell", pic: "🔔", tiles: ["l", "a", "b", "u", "e", "t"], trap: "ball" }] },
   ],
 }));

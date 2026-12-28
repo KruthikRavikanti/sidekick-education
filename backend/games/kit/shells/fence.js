@@ -106,7 +106,7 @@
             key('undo', '↩', 80, 18, false, 'Take the last ones back', function () { if (!hist.length) { sound('no'); return; } n = hist.pop(); moved = n > 0; laid = false; wave += 1; ask.set(askText); draw(); sound('tick'); })];
           var bag = stage.sprite({ html: '', w: 60, h: 10.6, x: 50, y: 116, z: 8, hidden: gate, label: 'How many you have bought' }); bag.el.style.pointerEvents = 'none'; keys.push(bag);
           // a tap on the picture buys one more, and it has to land on the fence line (or on a square of the pen)
-          K.touch(stage, { x: 3, y: 28, w: 94, h: 58, z: 9, on: function () { return started() && !won; }, tap: function (x, y) { var dx = Math.max(PX - x, x - PX - PW), dy = Math.max(PY - y, y - PY - PH), out = Math.max(dx, dy); return (r.around ? Math.abs(out) < 4.5 : out < 0.5) ? 'one' : null; } });
+          K.touch(stage, { x: 3, y: 28, w: 94, h: 58, z: 9, on: function () { return started() && !won; }, tap: function (x, y) { var dx = Math.max(PX - x, x - PX - PW), dy = Math.max(PY - y, y - PY - PH), out = Math.max(dx, dy); return (r.around ? Math.abs(out) < 6.2 : out < 0.5) ? 'one' : null; } });
           var dots = [];
           if (gate) ANIMALS.forEach(function (e, i) {
             dots.push(stage.sprite({ id: 'pick' + (i + 1), html: '<div style="width:100%;height:100%;box-sizing:border-box;border-radius:50%;background:#ffffff;border:.4cqw solid ' + K.EDGE + ';box-shadow:0 .8cqw 0 ' + K.EDGE + ';display:flex;align-items:center;justify-content:center;font-size:8cqw;line-height:1;cursor:pointer">' + e + '</div>', w: 13.6, h: 13.6, x: 11.5 + i * 15.4, y: 108, z: 12, label: 'Pick this animal', tap: function () {
