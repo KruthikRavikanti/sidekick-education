@@ -1,3 +1,4 @@
+/* 29 Dec, Lifter 13b is rebuilding this world right now (see tools/m8/log/lift-13b.md). Please leave this file to them until this line is gone. */
 /* Sidekick game shell: scale. It sits on core.js and the kit's public API. See KIT.md, "Game shells". */
 (function () {
   'use strict';

@@ -1,0 +1,500 @@
+diff --git a/backend/games/kit/shells/mixer.js b/backend/games/kit/shells/mixer.js
+index 348b81a..78c6bd7 100644
+--- a/backend/games/kit/shells/mixer.js
++++ b/backend/games/kit/shells/mixer.js
+@@ -1,263 +1,274 @@
+-/* Sidekick game shell: mixer. Paint Shop (grade 6). It sits on core.js, look.js, pieces.js. See KIT.md, "Game shells".
+-   Norman the chameleon wants to vanish. He is one color, made from a recipe of two paints. The child lifts a real can, tips it over the
+-   glass pot (one glug is one scoop), stirs with a finger and paints the wall. The right mix hides him: only his eyes and his hat are left.
+-   A mix that is off leaves him sitting there in plain sight. Finished walls stay, with his eyes on them.
+-     recipe: [2, 3], make: { a: 4 }                    scoops of the first and second paint; the new pot must have 4 of the first (or { b: n })
+-     recipe: [6, 9], make: { a: 2 }                    a smaller pot works too
+-     recipe: [3, 2], pick: [[6, 4], [5, 4], [6, 5]]    three closed tins with their scoops on them. A tin that is lifted lines its drops up in
+-                                                       batches; the right one goes on the wall. Exactly one has the ratio of the recipe. Never the last round.
+-     trap                                              scoops of the OTHER paint in the known slip (default: the same amount added to both), or the number of a tin
+-   Scoops are 1 to 16.   Round keys: the ones above, teach, ask, why, win, say, hint or hints, tag.
+-   Teaching fades: teach 2 shows a place for every drop, batch by batch, teach 1 rings every full batch, after that nothing until a miss.
+-   Game keys: title, emoji, premise, outro, hint or hints, tag, hats (six emoji), play (false: no warm-up), rounds (3 to 6). The last round may be { alt: [...] }. */
++/* Sidekick game shell: mixer. The Paint Shop, for equivalent ratios. It sits on core.js, look.js, pieces.js.
++   Carl the chameleon plays hide and seek, but his colors are broken: he comes out in polka dots, or in tartan. So the child mixes him the color of
++   the wall. The hand takes a paint can and holds it over the pot: glug, glug, every glug is one scoop, and the pot shows its color at once.
++   Then Carl jumps in. The same recipe as the wall: he is gone, only his eye and his grin are left, and his tongue takes the hat of whoever is seeking.
++   Any other recipe: he stands there, much too red, and is found.
++     { recipe: [2, 3], make: { a: 4 } }                    the wall is 2 red for every 3 yellow. Carl's pot has 4 red, so how much yellow?
++     { recipe: [6, 9], make: { a: 2 } }                    a smaller pot, for a very small chameleon.
++     { recipe: [3, 2], pick: [[6, 4], [5, 4], [6, 5]] }    three closed tins that say what is in them. The child carries one to Carl. Never the last round.
++   The pot's color is pushed three times further from the wall than real paint would be, so a recipe that is off can be seen.
++   Full help (teach 2, and after a miss): a chart on the wall with one row for each batch. The child's own scoops fill it, so what is missing, or what has
++   no partner, is there to see. teach 1 and 0: the wall's recipe alone.
++   Round keys: recipe [a, b] (scoops of the first and second paint), make { a: n } or { b: n }, trap (scoops of the OTHER paint in the known slip: default
++               adds the same amount to both), pick [[a, b], [a, b], [a, b]] (exactly one in the same ratio); teach, ask, why, win, say, hint or hints, tag.
++   Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), rounds (3 to 6). The last round may be { alt: [...] }. */
+ (function () {
+   'use strict';
+   var S = (typeof window !== 'undefined' ? window : globalThis).Sidekick; if (!S || !S.shell) return;
+-  var K = S.shell.kit, D = K.D, P = K.P, fx = K.fx, sound = K.sound, fail = K.fail, MAX = 16, INK = '#16262b', TEAL = '#0f6f78', CORAL = '#f0532f', uid = 0;
+-  var gcd = function (x, y) { return y ? gcd(y, x % y) : x; }, lim = function (v, a, b) { return Math.max(a, Math.min(b, v)); }, n2 = function (v) { return Math.round(v * 100) / 100; };
++  var K = S.shell.kit, D = K.D, P = K.P, fx = K.fx, sound = K.sound, PI = Math.PI, INK = '#2e1c14', MAX = 16, FLOOR = 73;
++  var no = function (t) { K.fail('mixer', t); }, f2 = function (v) { return Math.round(v * 100) / 100; }, lim = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
++  // the walls: [first paint, color, second paint, color, what they make together]. The pick is the first wall, and every round moves on to the next one
++  var PAIRS = [['red', '#e5392f', 'yellow', '#ffd23f', '#ff9130'], ['blue', '#2b78d0', 'yellow', '#ffd93f', '#45b35c'], ['red', '#e23a48', 'blue', '#2f6fd6', '#9147b5'], ['red', '#ea3f55', 'white', '#fffaf2', '#ff96a8'], ['blue', '#2f7fd6', 'white', '#fbfdff', '#8ec5f4'], ['black', '#30323e', 'white', '#f7f7f4', '#959aa8']];
++  var PICKS = ['🍊', '🥝', '🍇', '🌸', '🐳', '🐘'], LOOT = ['🎩', '🕶️', '🍦', '🎈', '👑', '🎺'], SEEK = ['🐧', '🐕', '🐖', '🐓', '🐘', '🐢'];
++  var paint = function (p, f) { return f <= 0.5 ? P.mix(p[3], p[4], f * 2) : P.mix(p[4], p[1], f * 2 - 1); };   // f: how much of it is the first paint
++  var DROP = function (x, y, c, r) { r = r || 1.35; return D.circ(x, y, r, c, 'stroke="rgba(40,20,20,.45)" stroke-width=".35"') + D.circ(x - r * 0.3, y - r * 0.35, r * 0.28, '#ffffff', 'opacity=".8"'); };
++  var SLOT = function (x, y, c) { return D.circ(x, y, 1.25, 'rgba(255,255,255,.55)', 'stroke="' + (c || '#8a6a4a') + '" stroke-width=".4" stroke-dasharray=".8 .7"'); };
+ 
+-  // first paint, what the two make half and half, second paint
+-  var PAIRS = [['red', '#e23b2e', '#ff8a1c', '#ffd238', 'yellow'], ['blue', '#2b74d8', '#35ad62', '#ffd238', 'yellow'], ['red', '#e23b4c', '#9a4cc4', '#3277d8', 'blue'], ['blue', '#2b74d8', '#86bdf2', '#fdfbf4', 'white'], ['red', '#e23b4c', '#f78da4', '#fdfbf4', 'white']];
+-  var tone = function (pair, f) { return f <= 0.5 ? P.mix(pair[3], pair[2], f * 2) : P.mix(pair[2], pair[1], f * 2 - 1); };
++  // ---- Carl. Feet at (x, y), looking left, about 55 wide and 29 tall at size 1. fill: his color, or else one of his broken skins. hid: 0 to 1, how gone he is
++  var n0 = 0, pat = function (id, w, h, turn, body) { return '<pattern id="' + id + '" width="' + w + '" height="' + h + '" patternUnits="userSpaceOnUse" patternTransform="rotate(' + turn + ')">' + body + '</pattern>'; };
++  var SKINS = [
++    function (id) { return pat(id, 6, 6, 0, '<rect width="6" height="6" fill="#8fe0c2"/><circle cx="1.5" cy="1.5" r="1.3" fill="#ff7aa2"/><circle cx="4.5" cy="4.5" r="1.3" fill="#ff7aa2"/>'); },
++    function (id) { return pat(id, 7, 7, 12, '<rect width="7" height="7" fill="#d9483b"/><rect width="2.6" height="7" fill="#1f4e79" opacity=".75"/><rect width="7" height="2.6" fill="#1f4e79" opacity=".75"/><path d="M4.8 0v7M0 4.8h7" stroke="#ffe27a" stroke-width=".5"/>'); },
++    function (id) { return pat(id, 5, 5, 18, '<rect width="5" height="5" fill="#ffffff"/><rect width="2.4" height="5" fill="#2d2f3a"/>'); },
++    function (id) { return pat(id, 5, 5, 0, '<rect width="5" height="5" fill="#fff3d6"/><rect width="2.5" height="2.5" fill="#ff5d73"/><rect x="2.5" y="2.5" width="2.5" height="2.5" fill="#ff5d73"/>'); },
++    function (id) { return pat(id, 12, 12, 24, ['#ff5d73', '#ff9f43', '#ffd23f', '#3bceac', '#4d9de0', '#b388eb'].map(function (c, i) { return '<rect x="' + i * 2 + '" width="2.05" height="12" fill="' + c + '"/>'; }).join('')); },
++    function (id) { return pat(id, 8, 8, 0, '<rect width="8" height="8" fill="#ffcf6b"/><g fill="none" stroke="#6b3a1c"><circle cx="2" cy="2" r="1.2"/><circle cx="6" cy="6" r="1.3"/><circle cx="6.2" cy="1.8" r=".7"/><circle cx="1.8" cy="6" r=".8"/></g>'); }];
++  var TAIL = 'M13 -11.5C21 -15 29.5 -12 29.5 -4.5C29.5 2 20 2.5 19.5 -2.8C19.3 -6.4 24.6 -6.8 24.7 -3.4', BODY = 'M-25.5 -11.8C-26.5 -15 -23 -17.5 -19.5 -18.5C-17 -23 -12 -28 -6.5 -29C-7.5 -25 -7 -22 -5.5 -20C1 -24 11 -22.5 15 -14.5C17 -11 16.5 -8.5 14 -7.5C9 -4.8 -4 -4.4 -9 -6.2C-14 -7.4 -21 -7.8 -25.5 -11.8Z';
++  var WEAR = { '🎩': [-7.5, -33, 12, -10], '🕶️': [-16.5, -16.4, 10.5, 0], '🍦': [5, -27, 11, 8], '🎈': [28, -24, 15, 6], '👑': [-9.5, -41, 9, -14], '🎺': [-29, -13, 11, 0] };
++  var carl = function (x, y, s, o) {
++    var id = 'mxc' + (n0 += 1), fill = o.fill || 'url(#' + id + ')', hid = o.hid || 0, E = 'rgba(40,20,20,.55)', L = o.look || [-0.7, 0.3], m = o.mood || 'idle', out;
++    var limb = function (d, w) { return '<path d="' + d + '" fill="none" stroke="' + E + '" stroke-width="' + (w + 1) + '" stroke-linecap="round" stroke-linejoin="round"/><path d="' + d + '" fill="none" stroke="' + fill + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round"/>'; };
++    out = '<defs>' + (o.fill ? '' : SKINS[(o.skin || 0) % SKINS.length](id)) + '<clipPath id="' + id + 'c"><path d="' + BODY + '"/></clipPath></defs>';
++    if (hid < 1) out += '<g opacity="' + f2(1 - hid) + '"><g opacity=".8">' + limb('M-1 -8L1 -4L-1.5 -.8', 2.6) + limb('M12 -9L15.5 -4.5L13 -.8', 2.6) + '</g>' + limb(TAIL, 3.8)
++      + [[-3.5, -21.2, -24], [0.5, -22.4, -10], [4.7, -22.3, 6], [8.7, -20.8, 22], [12.2, -18, 38]].map(function (q) { return '<path d="M-1.5 .6L0 -2.6L1.5 .6z" transform="translate(' + q[0] + ' ' + q[1] + ') rotate(' + q[2] + ')" fill="' + fill + '" stroke="' + E + '" stroke-width=".5" stroke-linejoin="round"/>'; }).join('')
++      + '<path d="' + BODY + '" fill="' + fill + '" stroke="' + E + '" stroke-width=".9" stroke-linejoin="round"/><g clip-path="url(#' + id + 'c)" fill="#ffffff"><ellipse cx="2" cy="-3.5" rx="17" ry="5" opacity=".28"/><path d="M-19 -19C-15 -24 -11 -27 -7 -28L-7.5 -25C-11 -24 -14 -21 -16 -18Z" opacity=".3"/><ellipse cx="6" cy="-20" rx="7" ry="2.2" opacity=".3"/></g>'
++      + limb('M-6 -8.5L-9.5 -4.2L-7 -.8', 3) + limb('M7 -8.5L3.8 -4.2L6.5 -.8', 3) + '<circle cx="-15" cy="-16.6" r="4.7" fill="' + fill + '" stroke="' + E + '" stroke-width=".8"/><circle cx="-15" cy="-16.6" r="3.7" fill="none" stroke="' + E + '" stroke-width=".4" opacity=".6"/><ellipse cx="-11.5" cy="-10.8" rx="1.9" ry="1.1" fill="#ff5d73" opacity=".45"/></g>';
++    if (hid > 0) out += '<path d="' + BODY + TAIL + '" fill="none" stroke="#1b0f1e" stroke-width=".5" stroke-dasharray="1.2 1.4" opacity="' + f2(hid * 0.24) + '"/>';
++    // the eye and the mouth never go
++    out += '<circle cx="-15" cy="-16.6" r="' + (m === 'oh' ? 3.2 : 2.8) + '" fill="#fff" stroke="' + INK + '" stroke-width=".5"/><circle cx="' + f2(-15 + L[0] * 1.2) + '" cy="' + f2(-16.6 + L[1] * 1.2) + '" r="' + (m === 'oh' ? 1 : 1.4) + '" fill="' + INK + '"/><circle cx="' + f2(-15.5 + L[0] * 1.2) + '" cy="' + f2(-17.1 + L[1] * 1.2) + '" r=".45" fill="#fff"/>';
++    out += m === 'oh' ? '<ellipse cx="-20.5" cy="-10.9" rx="1.5" ry="1.7" fill="#5a1420" stroke="' + INK + '" stroke-width=".5"/>' : m === 'yay' ? '<path d="M-24.2 -12.2Q-19 -8.2 -12.8 -12.4Q-14 -6.8 -19 -7.2Q-23 -7.6 -24.2 -12.2Z" fill="#5a1420" stroke="' + INK + '" stroke-width=".5" stroke-linejoin="round"/><path d="M-23.3 -11.5Q-19 -8.8 -13.6 -11.7L-14 -10.5Q-19 -7.8 -22.8 -10.4Z" fill="#fff"/>' : '<path d="M-24.8 -11.7Q-19 -8.6 -13 -12.2" fill="none" stroke="' + INK + '" stroke-width=".8" stroke-linecap="round"/>';
++    (o.wear || []).forEach(function (e) { var w = WEAR[e]; if (!w) return; if (e === '🎈') out += '<path d="M24.7 -6Q30 -12 28 -18" fill="none" stroke="' + INK + '" stroke-width=".4"/>'; out += '<g transform="rotate(' + w[3] + ' ' + w[0] + ' ' + w[1] + ')">' + D.pic(e, w[0], w[1], w[2]) + '</g>'; });
++    return '<g transform="translate(' + f2(x) + ' ' + f2(y) + ') rotate(' + f2(o.turn || 0) + ') scale(' + f2(s) + ')">' + out + '</g>';
++  };
++  // his face on the ask card: two eyes that never look the same way
++  var face = function (mood) {
++    var id = 'mxf' + (n0 += 1), e = mood === 'oh' ? 14 : 12.5, eye = function (x, dx, dy) { return '<circle cx="' + x + '" cy="50" r="18" fill="url(#' + id + ')" stroke="rgba(40,20,20,.5)" stroke-width="2"/><circle cx="' + x + '" cy="50" r="' + e + '" fill="#fff" stroke="' + INK + '" stroke-width="2"/><circle cx="' + (x + dx) + '" cy="' + (50 + dy) + '" r="' + (mood === 'oh' ? 4 : 5.6) + '" fill="' + INK + '"/><circle cx="' + (x + dx - 2) + '" cy="' + (48 + dy) + '" r="1.8" fill="#fff"/>'; };
++    return '<defs>' + pat(id, 18, 18, 0, '<rect width="18" height="18" fill="#8fe0c2"/><circle cx="4.5" cy="4.5" r="3.9" fill="#ff7aa2"/><circle cx="13.5" cy="13.5" r="3.9" fill="#ff7aa2"/>') + '</defs><path d="M50 3C60 14 84 30 88 56C90 80 70 96 50 96S10 80 12 56C16 30 40 14 50 3Z" fill="url(#' + id + ')" stroke="rgba(40,20,20,.55)" stroke-width="2.6" stroke-linejoin="round"/><path d="M50 8C55 18 60 26 60 34H44C44 24 47 16 50 8Z" fill="#fff" opacity=".3"/>'
++      + eye(25, mood === 'yay' ? 0 : -4, mood === 'yay' ? -4 : 3) + eye(75, mood === 'yay' ? 0 : 4, mood === 'yay' ? -4 : -4) + '<circle cx="46" cy="66" r="1.5" fill="' + INK + '"/><circle cx="54" cy="66" r="1.5" fill="' + INK + '"/>'
++      + (mood === 'yay' ? '<path d="M26 74Q50 84 74 74Q70 93 50 93T26 74Z" fill="#5a1420" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round"/><path d="M42 86q8 -5 16 0l0 6q-8 3 -16 0z" fill="#ff7a8a"/>' : mood === 'oh' ? '<ellipse cx="50" cy="80" rx="6" ry="7" fill="#5a1420" stroke="' + INK + '" stroke-width="2"/>' : '<path d="M28 76Q50 90 72 76" fill="none" stroke="' + INK + '" stroke-width="3" stroke-linecap="round"/>');
++  };
+ 
+-  K.look('mixer', { sound: 'bubble|2', fx: 'splash', host: '🧑‍🎨', sleek: { bg: ['#fbf4e6', '#ecdfc8'], acc: TEAL, acc2: '#ffb347', light: true, pattern: 'none', crew: { style: 'bun', gear: 'none', skin: '#a5683f', hair: '#2a1a18', top: CORAL } }, art: function (p) {
+-    var H = p.T, t = p.top, g = P.grad(['#fffaf0', '#f3e7d2', '#e9d9bd']), b = P.grad(['#2f8a90', '#1d6a71', '#134c53']), s = g.def + b.def + D.rect(0, 0, 100, H, g.url), i, x, y, r = 5;
+-    // a white brick wall in the morning sun, with the shadow of a tree
+-    for (y = 1, i = 0; y < t + 57; y += 5, i++) for (x = i % 2 ? -6 : 0; x < 100; x += 12) { r = (r * 57 + 23) % 211; s += D.rect(x + 0.4, y + 0.4, 11.2, 4.2, r % 5 ? '#ffffff' : '#ead9bb', 0.5, 'opacity="' + (0.16 + (r % 7) * 0.05) + '"'); }
+-    s += D.poly([[-10, t + 57], [34, 0], [60, 0], [16, t + 57]], '#fffbe0', 'opacity=".4"') + D.poly([[30, t + 57], [74, 0], [82, 0], [38, t + 57]], '#fffbe0', 'opacity=".35"');
+-    for (i = 0; i < 26; i++) { r = (r * 57 + 23) % 211; x = 70 + (r % 34); r = (r * 57 + 23) % 211; y = 10 + (r % 42); s += '<ellipse cx="' + x + '" cy="' + y + '" rx="4.4" ry="1.7" fill="#7d9a78" opacity=".13" transform="rotate(' + (r % 180) + ' ' + x + ' ' + y + ')"/>'; }
+-    // paint has been running down this wall for years
+-    [['#e23b2e', 0, 9, 20], ['#ff8a1c', 9, 8, 25], ['#ffd238', 17, 9, 17], ['#35ad62', 26, 7, 23], ['#2b74d8', 33, 9, 19], ['#9a4cc4', 42, 7, 26], ['#f78da4', 49, 9, 18], ['#e23b2e', 58, 7, 22], ['#ffd238', 65, 9, 25], ['#35ad62', 74, 8, 18], ['#2b74d8', 82, 9, 24], ['#ff8a1c', 91, 9, 19]].forEach(function (q, k) {
+-      var x0 = q[1], w = q[2], h = q[3], m = x0 + w * (0.3 + (k % 3) * 0.2), e = P.dark(q[0], 0.16);
+-      s += D.path('M' + x0 + ' 0h' + (w + 0.4) + 'v' + (h - 9) + 'q-.4 2.600 -2 2.400q-1.200 0 -1.400 2.400V' + (h - 1.5) + 'a1.600 1.600 0 0 1 -3.200 0V' + (h - 5) + 'q-.2 -2.400 -1.300 -2.600q-1.700 0 -' + n2(w - 7.9) + ' -3z', q[0]) + D.line(x0 + 1.2, 1, x0 + 1.2, h - 11, '#ffffff', 0.7, 'opacity=".45"') + D.line(x0 + w - 0.1, 0, x0 + w - 0.1, h - 10, e, 0.35, 'opacity=".5"') + (k % 4 === 1 ? D.circ(m, h + 2.6, 0.9, q[0]) : ''); });
+-    // the bench: old blue wood that has seen every color there is
+-    s += D.rect(0, t + 55.4, 100, 3, 'rgba(22,38,43,.18)') + D.rect(0, t + 56.4, 100, H, b.url) + D.rect(0, t + 56.4, 100, 1.5, '#7cc6c4') + [t + 78, t + 100, t + 122].map(function (v) { return D.line(0, v, 100, v, '#0d3a40', 0.5, 'opacity=".6"') + D.line(0, v + 0.6, 100, v + 0.6, '#5fb0b0', 0.25, 'opacity=".6"'); }).join('');
+-    [[5, 62, 2.4, 0], [30, 60.5, 1.4, 2], [70, 61.5, 1.9, 5], [95, 63, 2.6, 4], [97, 88, 2, 1], [3, 91, 1.6, 6], [31, 91, 1.2, 3], [68, 90.5, 1.5, 0]].forEach(function (q, k) { var c = ['#e23b2e', '#ff8a1c', '#ffd238', '#35ad62', '#5aa2f0', '#b06fd6', '#f78da4'][q[3]]; s += D.oval(q[0], t + q[1], q[2] * 1.5, q[2] * 0.7, c) + D.oval(q[0] - q[2] * 0.4, t + q[1] - q[2] * 0.2, q[2] * 0.5, q[2] * 0.16, '#ffffff', 'opacity=".5"') + D.circ(q[0] + q[2] * 1.9, t + q[1] + 0.6 + (k % 2), q[2] * 0.25, c); });
+-    return s + norman(19, t + 20.2, 0.88, '#ff8a1c', { look: [50, 60] });   // he is on the cover, and hidden (of course) once the game is on
++  K.look('mixer', { world: 'sky|none|0||bubble|2', host: '🦎', fx: 'splash', face: face, art: function (p) {
++    var H = p.T, t = p.top, s = '', i, w = P.grad(['#c98f58', '#b87a44', '#a0683a']), r = 5, x;
++    s += p.cloud(16, t - 16, 9) + p.cloud(72, t - 19, 8, 0.8); for (x = -4, i = 0; i < 9; i++) { r = (r * 37 + 11) % 97; s += D.rect(x, t - 2 - r % 11, 11, 20, ['#f3b9a0', '#f8d7a4', '#bfe0d2', '#e7b7cf', '#c9cdf2'][i % 5], 0.8) + D.rect(x + 4, t - r % 11 + 1, 3, 3, '#ffffff', 0.4, 'opacity=".7"'); x += 12.4; }
++    // the street in front of the wall, and the workbench with yesterday's drops on it
++    s += D.rect(0, t + FLOOR, 100, 8, '#d8d2c6'); for (i = 0; i < 8; i++) s += D.line(i * 14 + 5, t + FLOOR + 0.6, i * 14 + 1, t + FLOOR + 7, '#b9b1a2', 0.35);
++    s += w.def + D.rect(0, t + FLOOR + 5.5, 100, H, w.url) + D.rect(0, t + FLOOR + 5.5, 100, 1.1, '#e3b27c'); for (i = 1; i < 5; i++) s += D.line(0, t + FLOOR + 5.5 + i * 11, 100, t + FLOOR + 5.5 + i * 11, 'rgba(70,35,10,.2)', 0.4);
++    [[6, 84, 2, '#4d9de0'], [96, 90, 1.6, '#ff5d73'], [68, 122, 2.2, '#ffd23f'], [30, 121, 1.7, '#3bceac'], [73, 88, 1, '#ffffff'], [29, 86, 1.1, '#b388eb']].forEach(function (q) { s += D.oval(q[0], t + q[1], q[2] * 1.5, q[2] * 0.8, q[3], 'opacity=".75"') + D.circ(q[0] + q[2] * 2, t + q[1] - 1, q[2] * 0.35, q[3], 'opacity=".75"'); });
++    return s;
+   } });
+ 
+-  /* ------------------------------------------------ Norman. Feet at (x, y), about 26 wide and 13 tall at size 1, looking right.
+-     o.gone 0 to 1: how much of him is hidden. o.look [x, y]: where his eye points. o.mood: '', 'shut', 'wide'. o.flat: a roller went over him */
+-  var norman = function (x, y, s, c, o) {
+-    o = o || {}; var fill = c.charAt(0) === '#' ? P.grad([P.light(c, 0.22), c, P.dark(c, 0.1)]) : { url: c, def: '' }, e = c.charAt(0) === '#' ? P.dark(c, 0.42) : '#3b2a55', show = 1 - (o.gone || 0), ex = 7.6, ey = -9.2, a = o.look ? Math.atan2(o.look[1] - (y + ey * s), o.look[0] - (x + ex * s)) : -0.3, body;
+-    var sk = 'stroke="' + e + '" stroke-width=".45"', limb = function (d) { return D.path(d, 'none', 'stroke="' + e + '" stroke-width="2.5"') + D.path(d, 'none', 'stroke="' + (c.charAt(0) === '#' ? P.dark(c, 0.08) : c) + '" stroke-width="1.7"'); };
+-    var tail = 'M-5.600 -4.700C-10 -7.400 -15.400 -5 -14.600 -.9C-14 2.300 -9.300 2.200 -9.200 -.6C-9.200 -2.800 -12 -2.900 -11.900 -1';
+-    body = limb('M-3 -4L-5.200 -2.200L-3.900 -.5L-2 -.5') + limb('M5 -4.200L3 -2.200L4.600 -.5L6.400 -.5') + D.path(tail, 'none', 'stroke="' + e + '" stroke-width="3.1"') + D.path(tail, 'none', 'stroke="' + fill.url + '" stroke-width="2.300"').replace('url(', 'url(')
+-      + D.path('M-7 -3.600Q-7.600 -8.400 -2.400 -9.700Q1 -10.500 3.400 -9.400Q3.600 -13 6.800 -14.200Q8.800 -13.600 10 -11.600Q12.900 -9.600 13.700 -7.300Q13.900 -6.200 12.500 -5.900Q9.600 -5.300 7.200 -5.300Q5.600 -3.300 2.400 -2.700Q-2.600 -1.900 -7 -3.600Z', fill.url, sk)
+-      + D.path('M-5 -8.300l.7 -1.300 .8 .8M-2.700 -9.400l.8 -1.300 .8 1M-.4 -9.900l.9 -1.200 .7 1.200', 'none', sk) + (o.plain ? '' : D.path('M-4.600 -4.100q.6 -2.400 .2 -3.900M-1.700 -3.500q.8 -2.900 .3 -4.900M1.400 -3.500q.7 -2.700 .4 -4.700', 'none', 'stroke="' + e + '" stroke-width=".9" opacity=".34"')) + D.path('M13 -6.700Q10.600 -6 8.600 -6.700', 'none', sk);
+-    var eye = D.circ(ex, ey, 2.5, c.charAt(0) === '#' ? P.light(c, 0.12) : '#fff2c4', sk + ' opacity="' + show + '"') + D.circ(ex, ey, 1.75, '#ffffff', o.gone ? 'stroke="' + INK + '" stroke-width=".3"' : '') + (o.mood === 'shut' ? D.circ(ex, ey, 1.75, c.charAt(0) === '#' ? P.dark(c, 0.12) : '#c9a45c') + D.line(ex - 1.5, ey + 0.2, ex + 1.5, ey + 0.2, INK, 0.5) : D.circ(ex + Math.cos(a) * 0.75, ey + Math.sin(a) * 0.75, o.mood === 'wide' ? 0.6 : 0.85, INK) + D.circ(ex + Math.cos(a) * 0.75 - 0.25, ey + Math.sin(a) * 0.75 - 0.3, 0.25, '#ffffff'));
+-    var hat = o.hat ? '<g transform="rotate(10 7 -14)">' + D.pic(o.hat, 6.2, o.hat === '🎀' ? -15 : -17, 7) + '</g>' : '';
+-    return '<g transform="translate(' + n2(x) + ' ' + n2(y) + ') scale(' + n2(s) + ' ' + n2(s * (1 - 0.55 * (o.flat || 0))) + ')"><g ' + (o.more || '') + '>' + fill.def + (o.gone ? '<g opacity="' + n2(Math.max(0.09, show)) + '">' + body + '</g>' : body) + eye + hat + '</g></g>';
+-  };
+-  var drop = function (x, y, r, c, more) { return '<path d="M' + n2(x) + ' ' + n2(y - r * 1.35) + 'c' + n2(r * 0.55) + ' ' + n2(r * 0.8) + ' ' + n2(r) + ' ' + n2(r * 1.05) + ' ' + n2(r) + ' ' + n2(r * 1.55) + 'a' + n2(r) + ' ' + n2(r * 0.95) + ' 0 0 1 ' + n2(-2 * r) + ' 0c0 ' + n2(-r * 0.5) + ' ' + n2(r * 0.45) + ' ' + n2(-r * 0.75) + ' ' + n2(r) + ' ' + n2(-r * 1.55) + 'z" ' + (c ? 'fill="' + c + '" stroke="' + P.dark(c, c === '#fdfbf4' ? 0.5 : 0.3) + '" stroke-width="' + n2(Math.max(0.28, r * 0.14)) + '"' : 'fill="rgba(22,38,43,.06)" stroke="rgba(22,38,43,.6)" stroke-width="' + n2(Math.min(0.4, r * 0.2)) + '" stroke-dasharray="' + n2(r * 0.5) + ' ' + n2(r * 0.36) + '"') + ' ' + (more || '') + '/>'; };
+-  // a paint can. The turning point is the lip it pours from: side -1 pours to the right, side 1 pours to the left
+-  var can = function (sx, sy, ang, side, c, name, lid) {
+-    var m = P.grad(['#aebcc2', '#f5f9fa', '#cfd9dd', '#8d9ca3'], 'flat'), w = 8, h = 15.5;
+-    return m.def + '<g transform="translate(' + n2(sx) + ' ' + n2(sy) + ') rotate(' + n2(ang) + ') translate(' + n2(side * w) + ' ' + h + ')">' + (ang ? '' : D.oval(0, 0.3, 9, 1.2, 'rgba(6,30,34,.35)') + D.path('M-7.600 -13.500q-3.600 8 7.600 8.500q11.200 -.5 7.600 -8.500', 'none', 'stroke="#73848c" stroke-width=".55"'))
+-      + D.rect(-w, -h, 2 * w, h, m.url, 1) + D.rect(-w, -h + 4, 2 * w, 8, c) + D.rect(-w, -h + 4, 2 * w, 1, '#ffffff', 0, 'opacity=".35"') + D.rect(-w - 0.4, -h - 0.4, 2 * w + 0.8, 1.7, '#dfe7ea', 0.8, 'stroke="#8d9ca3" stroke-width=".25"') + D.rect(-w, -1.3, 2 * w, 1.3, '#9fafb6', 0.6)
+-      + (lid ? D.rect(-w + 0.4, -h - 1.6, 2 * w - 0.8, 1.6, '#c4d0d5', 0.6) : D.oval(0, -h, w - 0.9, 0.9, P.dark(c, 0.12)) + D.path('M' + (-side * 4.6 - 1) + ' -' + h + 'q-.2 5.500 1 5.500t1 -5.500z', c)) + K.txt(0, -h + 9.7, name, 4.3, c === '#ffd238' || c === '#fdfbf4' || lid ? INK : '#ffffff') + '</g>';
++  // a paint can, standing on (x, y). tip: -1 to 1, how far it leans. lid: closed, so nobody sees the color
++  var can = function (x, y, c, tip, lid) {
++    var g = P.grad(['#9aa6b5', '#eef2f6', '#c4ccd6', '#8894a4'], 'flat');
++    return '<g transform="rotate(' + f2(tip * 74) + ' ' + f2(x) + ' ' + f2(y - 9) + ')">' + g.def + (Math.abs(tip) < 0.15 ? D.oval(x, y + 0.4, 9.6, 1.4, 'rgba(40,20,10,.28)') : '') + '<path d="M' + f2(x - 8.4) + ' ' + f2(y - 15) + 'q0 -9.5 8.4 -9.5t8.4 9.5" fill="none" stroke="#7d8898" stroke-width=".8"/>'
++      + '<path d="M' + f2(x - 8.6) + ' ' + f2(y - 16) + 'v14.4a8.6 2.2 0 0 0 17.2 0v-14.4z" fill="' + g.url + '" stroke="#5f6a7a" stroke-width=".5"/>' + '<path d="M' + f2(x - 8.6) + ' ' + f2(y - 13) + 'a8.6 2.2 0 0 0 17.2 0v9.6a8.6 2.2 0 0 1 -17.2 0z" fill="' + (lid ? '#fffaf0' : c) + '"/>'
++      + D.oval(x, y - 16, 8.6, 2.2, '#dfe5ec', 'stroke="#5f6a7a" stroke-width=".5"') + (lid ? D.oval(x, y - 16.4, 7, 1.5, '#b9c3cf') : D.oval(x, y - 16, 7.3, 1.7, c) + D.path('M' + f2(x - 6.6) + ' ' + f2(y - 15) + 'q1 1 1.2 4.6t2.2 0 1.4 -4z', c)) + '</g>';
+   };
+-  var run = function (X, ms, step, done) { if (fx.calm) { step(1); if (done) done(); return; } var t0 = null, tick = function (t) { if (!X.stage.el.isConnected) return; if (t0 == null) t0 = t; var k = Math.min(1, (t - t0) / ms); if (step(k) === false) return; if (k < 1) window.requestAnimationFrame(tick); else if (done) done(); }; window.requestAnimationFrame(tick); };
+-  var batches = function (n) { return n + (n === 1 ? ' batch' : ' batches'); };
+-
+   S.shell.add('mixer', function (spec) {
+-    var TOTAL = Array.isArray(spec.rounds) ? spec.rounds.length : 0, M = { hat: 0, done: [] };   // what the shop keeps: the hat, and the color of every finished wall
+-    var COLORS = ['red', 'yellow', 'blue', 'white'], pairOf = function (o, i) { var t = [o.ask, o.why, o.win, o.say].join(' ').toLowerCase(), said = COLORS.filter(function (c) { return new RegExp('\\b' + c + '\\b').test(t); }), hit = said.length ? PAIRS.filter(function (p) { return said.every(function (c) { return p[0] === c || p[4] === c; }); })[0] : null; return hit || PAIRS[(i || 0) % PAIRS.length]; };
++    var my = { kind: 0 }, end = (spec.rounds || []).slice(-1)[0] || {}, big = [].concat(end.alt || end).every(function (o) { return o.make && o.recipe && (o.make.a || 0) + (o.make.b || 0) > o.recipe[o.make.a ? 0 : 1]; });
+     var cfg = {
+-      picks: ['🎩', '🧢', '👑', '🎓', '🎀', '🪖'], pickKey: 'hats', pickLabel: 'This hat for Norman', lines: ['Pick a hat for Norman.', 'Tap Norman 3 times.'], intro: 'Pick a hat for Norman. Tap him three times.',
+-      host: '🧑‍🎨', hostLabel: 'The painter', emoji: '🎨', done: 'The mural is called Nobody Here.', last: 'Last wall. No help this time.', askSize: 4.1, cheerAt: [50, 62], height: 122, pickY: 108,
+-      read: function (o, nm) {
+-        var rc = o.recipe, mk = o.make || {}, no = function (t) { fail('mixer', nm + ' ' + t); }, i = o.wall != null ? o.wall : +(/\d+/.exec(nm) || [TOTAL])[0] - 1; if (/last/.test(nm)) i = TOTAL - 1;
+-        if (!Array.isArray(rc) || rc.length !== 2 || !(rc[0] >= 1) || !(rc[1] >= 1) || rc[0] % 1 || rc[1] % 1) no('needs `recipe`: [a, b] in whole scoops');
+-        var base = { a: rc[0], b: rc[1], wall: i, pair: pairOf(o, o.wall != null ? i + 2 : i) };
++      picks: PICKS, pickLabel: 'Hide on this wall', lines: ['Pick a wall to hide on!', 'Carl’s colors are broken. Tap him 3 times!'], intro: 'Pick a wall to hide on. Then tap Carl.', host: '🦎', hostLabel: 'Carl the chameleon', emoji: '🎨', done: 'Nobody ever found Carl!', last: big ? 'Carl ate a lot. He needs a big pot now. All yours!' : 'Last wall, all by yourself. Make Carl disappear!', askSize: 4, cheerAt: [50, 30],
++      star: function (G, k) { return LOOT[k]; }, like: function (r) { return r.pick ? 'pick' : r.k < 1 ? 'small' : 'big'; },
++      read: function (o, name) {
++        var rc = o.recipe, mk = o.make || {};
++        if (!Array.isArray(rc) || rc.length !== 2 || !(rc[0] >= 1) || !(rc[1] >= 1) || rc[0] % 1 || rc[1] % 1 || rc[0] > 9 || rc[1] > 9) no(name + ' needs `recipe`: [a, b] in whole scoops, 1 to 9');
+         if (Array.isArray(o.pick)) {
+-          if (/last/.test(nm) && o.wall == null) no('cannot be a pick round');
+           var same = function (t) { return Array.isArray(t) && t.length === 2 && t[0] >= 1 && t[1] >= 1 && t[0] * rc[1] === t[1] * rc[0]; }, good = o.pick.map(same), ans = good.indexOf(true);
+-          var add = o.pick.map(function (t, j) { return !good[j] && Array.isArray(t) && t[0] - rc[0] === t[1] - rc[1]; }).indexOf(true), tr = o.trap == null ? add : +o.trap;
+-          if (o.pick.length !== 3 || good.filter(Boolean).length !== 1 || !(tr >= 0 && tr < 3) || tr === ans || o.pick.some(function (t) { return !Array.isArray(t) || !(t[0] >= 1 && t[1] >= 1 && t[0] <= MAX && t[1] <= MAX); })) no('is a pick round: it needs three tins [a, b], exactly one in the same ratio as the recipe, and a `trap` tin (or one that adds the same to both)');
+-          return Object.assign(base, { kind: 'pick', pick: true, tins: o.pick, ans: ans, trap: tr, k: o.pick[ans][0] / rc[0], A: o.pick[ans][0], B: o.pick[ans][1], ga: rc[0], gb: rc[1] });
++          var add = o.pick.map(function (t, i) { return !good[i] && Array.isArray(t) && t[0] - rc[0] === t[1] - rc[1]; }).indexOf(true), tr = o.trap == null ? add : +o.trap;
++          if (/last round/.test(name)) no('the last round cannot be a pick round');
++          if (o.pick.length !== 3 || good.filter(Boolean).length !== 1 || !(tr >= 0 && tr < 3) || tr === ans || o.pick.some(function (t) { return !Array.isArray(t) || !(t[0] >= 1 && t[1] >= 1 && t[0] <= MAX && t[1] <= MAX); })) no(name + ' is a pick round: it needs three tins [a, b], exactly one in the same ratio as the recipe, and a `trap` tin (or one that adds the same to both)');
++          return { a: rc[0], b: rc[1], pick: true, tins: o.pick, ans: ans, trap: tr, k: o.pick[ans][0] / rc[0], A: o.pick[ans][0], B: o.pick[ans][1], order: K.mix([0, 1, 2], rc.join() + o.pick.join()) };
+         }
+-        var onA = mk.a != null, n = +(onA ? mk.a : mk.b), one = onA ? rc[0] : rc[1], other = onA ? rc[1] : rc[0], need = n * other / one;
+-        if (!(n >= 1) || n % 1 || n === one || need % 1 || n > MAX || need > MAX) no('needs `make` { a: n } or { b: n } that gives whole scoops, up to ' + MAX + ', and is not the recipe itself');
+-        var trap = o.trap == null ? other + (n - one) : +o.trap;
+-        if (o.trap == null && trap < 1) trap = need === 1 ? 2 : need - 1;
+-        if (!(trap >= 1) || trap % 1 || trap > MAX || trap === need) no('needs a `trap` from 1 to ' + MAX + ' that is not the answer (got ' + trap + ')');
+-        var k = n / one, g = k % 1 === 0 ? 1 : gcd(rc[0], rc[1]);
+-        return Object.assign(base, { kind: k < 1 ? 'small' : 'big', onA: onA, n: n, need: need, A: onA ? n : need, B: onA ? need : n, tA: onA ? n : trap, tB: onA ? trap : n, k: k, g: g, ga: rc[0] / g, gb: rc[1] / g });
+-      },
+-      data: function (G) { return G.r.pick ? { pick: null } : { a: 0, b: 0 }; },
+-      say: function (G) { return G.r.pick ? 'Lift a tin and look at its batches. Put the right one on the wall.' : G.r.k < 1 ? 'A small pot this time. Same color, fewer scoops.' : 'Tip the cans over the pot. Then stir.'; },
+-      ask: function (G) { var r = G.r, p = r.pair, A = p[0], B = p[4]; return 'Norman is ' + r.a + ' ' + A + ' for every ' + r.b + ' ' + B + '. ' + (r.pick ? 'Which tin hides him?' : (r.k < 1 ? 'Small pot, only ' : 'This pot gets ') + r.n + ' ' + (r.onA ? A : B) + '.'); },
+-      action: 'Paint it!',
+-      win: function (G) { var r = G.r; return 'Norman is gone! ' + (r.k < 1 ? r.A + ' and ' + r.B + ' is the same recipe as ' + r.a + ' and ' + r.b + ', only less.' : r.A + ' and ' + r.B + ' is ' + (r.k % 1 ? 'the same recipe as ' : batches(r.k) + ' of ') + r.a + ' and ' + r.b + '.'); },
+-      why: function (G) { var r = G.r; return r.pick ? 'Adding the same number to both changes the color. Look for full batches of ' + r.a + ' and ' + r.b + '.' : (r.k < 1 ? 'Taking' : 'Adding') + ' the same number of scoops changes the color. Every batch needs ' + r.ga + ' ' + r.pair[0] + ' and ' + r.gb + ' ' + r.pair[4] + '.'; },
+-      // "Watch one first!": what to do, and what the parts are
+-      how: function (G) {
+-        var r = G.r, one = r.ga + r.gb; if (r.pick) return ['Lift a tin. Its drops line up in batches.', { at: 1, say: 'Full batches, nothing left over. That one!' }];
+-        return ['Tip a can. One glug is one scoop.', { at: one, say: 'One batch! Stir it: just like Norman.' }].concat(r.A / r.ga > 1 ? [{ at: one + 1, say: 'The same batch again.' }] : []);
++        var onA = mk.a != null, n = +(onA ? mk.a : mk.b), base = onA ? rc[0] : rc[1], other = onA ? rc[1] : rc[0], need = n * other / base;
++        if (!(n >= 1) || n % 1 || n === base || need % 1 || n > MAX || need > MAX) no(name + ' needs `make` { a: n } or { b: n } that gives whole scoops, up to ' + MAX + ', and is not the recipe itself');
++        var trap = o.trap == null ? other + (n - base) : +o.trap; if (o.trap == null && trap < 1) trap = Math.max(1, other - base);
++        if (!(trap >= 1) || trap % 1 || trap > MAX || trap === need) no(name + ' needs a `trap` from 1 to ' + MAX + ' that is not the answer (got ' + trap + ')');
++        var gcd = function (x, y) { return y ? gcd(y, x % y) : x; }, g = n % base === 0 ? 1 : gcd(rc[0], rc[1]), sa = rc[0] / g, sb = rc[1] / g;
++        return { a: rc[0], b: rc[1], onA: onA, A: onA ? n : need, B: onA ? need : n, tA: onA ? n : trap, tB: onA ? trap : n, k: n / base, g: g, sa: sa, sb: sb, m: (onA ? n : need) / sa };
+       },
+-      // "Let's do one together": why it works, with this round's numbers
++      data: function () { return { a: 0, b: 0, pick: null }; },
++      say: function (G) { return G.r.pick ? 'Carry the tin with the same recipe to Carl!' : G.solo ? '' : G.r.k < 1 ? 'A very small chameleon needs a small pot. Same color!' : 'Hold a can over the pot. One glug is one scoop.'; },
++      ask: function (G) { var r = G.r, p = pairOf(G); return r.pick ? 'This wall is ' + r.a + ' ' + p[0] + ' for every ' + r.b + ' ' + p[2] + '. Which tin will hide Carl?' : r.a + ' ' + p[0] + ' for every ' + r.b + ' ' + p[2] + '. ' + (r.k < 1 ? 'Baby Coco' : 'Carl') + ' needs ' + (r.onA ? r.A + ' ' + p[0] : r.B + ' ' + p[2]) + '. How much ' + (r.onA ? p[2] : p[0]) + '?'; },
++      action: 'Hide!',
++      win: function (G) { var r = G.r; return r.A + ' and ' + r.B + ' is the same recipe as ' + r.a + ' and ' + r.b + '. Same color!'; },
++      why: function (G) { var r = G.r; return r.pick ? 'Adding the same to both paints changes the color. Look for full batches.' : 'Adding the same to both changes the color. Each batch is ' + r.sa + ' and ' + r.sb + '.'; },
++      how: function (G) { var r = G.r; return r.pick ? ['Each tin says what is in it.', { at: 1, say: 'Same recipe, same color. Carl is gone!' }] : ['Hold a can over the pot. One glug, one scoop.', { at: r.sa + r.sb, say: 'Like the wall! One more batch.' }]; },
+       lesson: function (G) {
+-        var r = G.r, A = r.pair[0], B = r.pair[4], one = r.ga + r.gb, m = r.A / r.ga;
+-        if (r.pick) { var t = r.tins[r.trap], x = t[0] - r.a; return [r.A + ' and ' + r.B + ' is ' + batches(r.k) + ' of ' + r.a + ' and ' + r.b + '. Nothing is left over.', { at: 1, say: t[0] + ' and ' + t[1] + ' is not. ' + (x === t[1] - r.b ? 'It adds ' + x + ' to both, and that changes the color.' : 'Its color is off.') }]; }
+-        if (r.g === 1) return ['This pot gets ' + r.n + ' ' + (r.onA ? A : B) + '. A batch has ' + (r.onA ? r.a : r.b) + ', so make ' + batches(m) + '.', { at: one, say: 'One batch in. Stir it, and the color fits.' }, { at: one + 1, say: 'A whole batch again keeps it. ' + r.A + ' ' + A + ' and ' + r.B + ' ' + B + '.' }];
+-        return [r.a + ' and ' + r.b + ' is really ' + r.g + ' small batches of ' + r.ga + ' and ' + r.gb + '.', { at: r.ga, say: 'This pot gets ' + r.n + ' ' + (r.onA ? A : B) + '. That is ' + (m === 1 ? 'just 1 small batch.' : m + ' small batches.') }, { at: one, say: 'Stir. A smaller pot, the same color!' }];
++        var r = G.r, p = pairOf(G), one = r.onA ? p[0] : p[2], mine = r.onA ? r.A : r.B, per = r.onA ? r.a : r.b, one1 = r.sa + r.sb;
++        if (r.pick) { var t = r.tins[r.trap], d = t[0] - r.a; return ['Which tin is full batches of ' + r.a + ' and ' + r.b + '? ' + r.A + ' and ' + r.B + ': ' + r.k + ' batches.', { at: 1, say: t[0] + ' and ' + t[1] + ' is not. ' + (d === t[1] - r.b ? 'It adds ' + d + ' to both, and the color changes.' : 'Its color is off.') }]; }
++        if (r.g > 1) return [r.a + ' and ' + r.b + ' is ' + r.g + ' small batches of ' + r.sa + ' and ' + r.sb + '.', { at: r.sa, say: 'This pot gets ' + mine + ' ' + one + ', so it is ' + (r.m === 1 ? 'just 1 small batch.' : r.m + ' small batches.') }, { at: r.m * one1, say: r.A + ' ' + p[0] + ' and ' + r.B + ' ' + p[2] + '. A small pot, the same color!' }];
++        return ['We need ' + mine + ' ' + one + '. A batch has ' + per + ', so make ' + r.m + ' batches.', { at: one1, say: 'One batch in, and the color fits. Now a whole batch again.' }, { at: r.m * one1, say: r.m + ' batches: ' + r.A + ' ' + p[0] + ' and ' + r.B + ' ' + p[2] + '. Same color!' }];
+       },
+       steps: function (G, slip) {
+-        var r = G.r, out = [], i, m; if (r.pick) return [{ drag: 'tin' + (slip ? r.trap : r.ans), to: 'wall' }];
+-        if (slip) return [{ tap: 'moreA', times: r.tA }, { tap: 'moreB', times: r.tB }]; m = r.A / r.ga;
+-        if (!G.demo) return [{ tap: 'moreA', times: r.A }, { tap: 'moreB', times: r.B }];
+-        for (i = 0; i < m; i++) { out.push({ tap: 'moreA', times: r.ga }, { tap: 'moreB', times: r.gb }); if (!i || i === m - 1 && !G.o.quick) out.push({ tap: 'stir', show: [42, 72, 58, 82] }); } return out;
++        var r = G.r, out = [], i; if (r.pick) return [{ drag: 'tin' + (slip ? r.trap : r.ans), to: 'stand' }];
++        if (G.demo && !slip) { for (i = 0; i < r.m; i++) { var sa = { tap: 'moreA', times: r.sa }, sb = { tap: 'moreB', times: r.sb }; if (!i) { sa.show = [16, 92, 39, 80]; sb.show = [84, 92, 61, 80]; } out.push(sa, sb); } return out; }
++        return [{ tap: 'moreA', times: slip ? r.tA : r.A }, { tap: 'moreB', times: slip ? r.tB : r.B }];
+       },
+-      check: function (r, d) { return r.pick ? d.pick === r.ans : d.a === r.A && d.b === r.B; }, trap: function (r, d) { return r.pick ? d.pick === r.trap : d.a === r.tA && d.b === r.tB; },
+-      ready: function (r, d) { return r.pick ? d.pick != null : d.a > 0 && d.b > 0; },
+-      scene: function (X) { return scene(X, M, TOTAL); }
++      check: function (r, d) { return r.pick ? d.pick === r.ans : d.a === r.A && d.b === r.B; }, trap: function (r, d) { return r.pick ? d.pick === r.trap : d.a === r.tA && d.b === r.tB; }, ready: function (r, d) { return r.pick ? d.pick != null : d.a > 0 && d.b > 0; },
++      scene: function (X) { return scene(X, my); }
+     };
+-    var def = K.build('mixer', spec, cfg), own = def.demo, asked = (spec.rounds || []).concat((spec.rounds[TOTAL - 1] || {}).alt || []).map(function (q) { return String(q.recipe); });
+-    // the pot of a lesson: the same job with a recipe this game does not ask
++    var pairOf = function (G) { return PAIRS[((G.demo ? my.kind : G.memo.kind) + G.index) % PAIRS.length]; }; cfg.pairOf = pairOf; my.pairOf = pairOf;
++    var def = K.build('mixer', spec, cfg), base = def.demo;
++    // a sister pot for the example and the lesson: the same job with a recipe this game does not ask
++    var rounds = spec.rounds, asked = rounds.concat(rounds[rounds.length - 1].alt || []).map(function (q) { return String(q.recipe); });
++    var SIS = { big: [{ recipe: [1, 2], make: { a: 2 } }, { recipe: [2, 1], make: { a: 4 } }, { recipe: [1, 4], make: { a: 2 } }], small: [{ recipe: [8, 6], make: { a: 4 } }, { recipe: [6, 4], make: { a: 3 } }], pick: [{ recipe: [1, 2], pick: [[3, 6], [2, 3], [4, 5]] }, { recipe: [3, 1], pick: [[5, 3], [6, 2], [4, 2]] }] };
+     def.demo = function (i, easy) {
+-      var o = i < TOTAL - 1 ? spec.rounds[i] : { recipe: [2, 3], make: { a: 4 } }, r = cfg.read(o, 'round ' + (i + 1)), list = r.pick ? [[[1, 2], [[3, 6], [2, 3], [4, 5]]], [[3, 1], [[5, 3], [6, 2], [4, 2]]]] : r.k < 1 ? [[[8, 6], 4], [[6, 4], 3]] : [[[1, 2], 2], [[3, 1], 6], [[1, 4], 2]];
+-      var v = list.filter(function (q) { return asked.indexOf(String(q[0])) < 0; })[0]; if (!v) return own(i, easy);
+-      var q = { recipe: v[0], wall: i, hint: 'Make whole batches.', quick: !!easy }; if (r.pick) q.pick = v[1]; else q.make = { a: v[1] };
+-      return K.build('mixer', Object.assign({}, spec, { rounds: [q, q, q] }), cfg).demo(0, easy);
++      var o = rounds[i].alt ? rounds[i].alt[0] : rounds[i], kind = cfg.like(cfg.read(o, 'a lesson')), v = SIS[kind].filter(function (q) { return asked.indexOf(String(q.recipe)) < 0; })[0]; if (!v) return base(i, easy);
++      var fill = kind === 'big' ? SIS.small[0] : SIS.big[0], list = [0, 1, 2, 3, 4, 5].slice(0, Math.max(3, rounds.length)).map(function (q) { return q === i ? v : fill; }); if (i > list.length - 2) list[list.length - 2] = v;
++      var D0 = K.build('mixer', { rounds: list, hint: spec.hint || 'Make whole batches.', play: false }, cfg).demo(Math.min(i, list.length - 2), easy); D0.same = false; return D0;
+     };
+     return def;
+   });
+ 
+-  var WY = 26.6, WH = 25.4, POT = [33, 67, 64, 89], REST = [[23, 73.5], [77, 73.5]], ROW = [100.6, 112.6];
+-  var scene = function (X, M, total) {
+-    var r = X.r, st = X.stage, d = X.d, p = r.pair, CA = p[1], CB = p[3], want = r.a / (r.a + r.b), mine = tone(p, want), wall = X.demo ? Math.min(r.wall, total - 1) : X.index, start = function () { return X.started(); };
+-    var VW = K.view(X, 0, 24, 100, 34, 3, true), VT = K.view(X, 0, 90, 100, 32, 4), VB = K.view(X, 0, 40, 100, 54, 5), taps = 0, look = null, stir = 0, act = null, bad = false, won = false, hold = null, pose = [null, null], paddle = null, swirl = 0, fresh = -1, i;
+-    var help = function () { return X.teach >= 2 || X.help; }, group = function () { return X.teach >= 1 || X.help || bad || X.won(); };
+-    var CW = 40, SW = (94 - CW - 1.4 * (total - 1)) / (total - 1), px = function (j) { return 3 + j * (SW + 1.4) + (j > wall ? CW - SW : 0); }, NX = px(wall) + CW / 2 + 0.6, NY = WY + WH - 2.6;
+-    // the difference is pushed further than real paint would, so a mix that is off can be seen to be off
+-    var shown = function (a, b) { if (!(a + b)) return want; if (!a || !b) return a ? 1 : 0; var f = a / (a + b), dv = f - want; return Math.abs(dv) < 1e-9 ? want : lim(want + (dv > 0 ? 1 : -1) * Math.max(0.16, Math.abs(dv) * 3.4), 0.03, 0.97); };
+-    var hue = function () { return r.pick ? tone(p, d.pick == null ? want : shown(r.tins[d.pick][0], r.tins[d.pick][1])) : tone(p, shown(d.a, d.b)); };
++  var scene = function (X, my) {
++    var r = X.r, st = X.stage, d = X.d, G = X.G, pr = function () { return my.pairOf(G); }, win = window, V = K.view(X, 0, 0, 100, 82, 3, true), T = K.view(X, 0, 76, 100, 48, 6), C = K.view(X, 0, 0, 100, 110, 7, true), taps = 0, act = null, was = 0;
++    var baby = !r.pick && r.k < 1, size = baby ? 0.56 : lim(0.72 + (r.A + r.B) / 66, 0.8, 1.02), CX = 97 - 32 * size, worn = baby ? [] : LOOT.slice(0, X.index), SK = X.index % SEEK.length, POT = r.pick ? [50, 76] : [50, 84], cap = (r.pick ? 12 : (r.A + r.B)) * 1.18;
++    var now = function () { return win.performance.now(); }, help = function () { return !r.pick && (X.teach >= 2 || X.help) && !X.solo || (!r.pick && X.help); };
++    var want = r.a / (r.a + r.b), shade = function (a, b) { return a + b ? paint(pr(), lim(want + (a / (a + b) - want) * 3, 0, 1)) : null; };
++    if (!X.demo) my.kind = X.memo.kind;
++
++    // ---- the warm-up: every tap, and Carl comes out in something else
++    X.play({ html: '<div style="width:100%;height:100%"></div>', w: 62, h: 40, x: 50, y: 60, label: 'Carl', hand: [58, 72], onTap: function (n) { taps = n; fx.boom(st, 'smoke', 50, 60, { n: 16, size: 1.3 }); fx.boom(st, 'confetti', 50, 60, { n: 16, size: 0.7 }); } });
+ 
+-    /* ---------- the wall */
+-    var MOTIF = [function (x, w) { return D.path('M' + (x + 2) + ' 50q' + w * 0.3 + ' -9 ' + w * 0.2 + ' -20M' + (x + w * 0.3) + ' 41q5 -1 6 -6q-5 0 -6 6M' + (x + w * 0.32) + ' 36q-5 -1 -5.500 -6q4.500 .4 5.500 6', 'none'); }, function (x, w) { return D.path('M' + x + ' 47q' + w / 4 + ' -4 ' + w / 2 + ' 0t' + w / 2 + ' 0M' + x + ' 43q' + w / 4 + ' -4 ' + w / 2 + ' 0t' + w / 2 + ' 0M' + x + ' 51q' + w / 4 + ' -4 ' + w / 2 + ' 0t' + w / 2 + ' 0', 'none'); }, function (x, w) { return D.circ(x + w / 2, 33, 3, 'none') + D.path('M' + (x + w / 2) + ' 28.400v-1.200M' + (x + w / 2 + 4.6) + ' 33h1.200M' + (x + w / 2 - 4.6) + ' 33h-1.200M' + (x + w / 2) + ' 37.600v1.200', 'none'); }];
+-    var finished = function (x, w, c, j) { return D.rect(x, WY, w, WH, c, 1) + D.rect(x, WY, w, 1.2, '#ffffff', 0.6, 'opacity=".3"') + '<g stroke="' + P.dark(c, 0.22) + '" stroke-width=".6" fill="none" opacity=".55">' + MOTIF[j % 3](x, w).replace(/fill="none"/g, '') + '</g>' + norman(x + w / 2 - 1, NY + 0.4, Math.min(0.62, (w - 1) / 18), c, { gone: 1, hat: X.PICKS[M.hat], look: look || [50, 74], mood: (j + swirl) % 5 === 4 ? 'shut' : '' }); };
+-    var ledge = function (x, w) { return D.rect(x + 1, WY + WH - 2.4, w - 2, 2, '#a96b36', 0.6) + D.rect(x + 1, WY + WH - 2.4, w - 2, 0.6, '#d79a5c', 0.3); };
+-    var drawWall = function () {
+-      var s = '', j, x, w, c = mine, x0 = px(wall), k = act ? act.k : 0, cover = act ? act.cover : 0, rx = x0 + CW * cover * k, me = { hat: X.PICKS[M.hat], look: look || (r.pick ? [50, 78] : [50, 80]) };
+-      for (j = 0; j < total; j++) { x = px(j); w = j === wall ? CW : SW; if (M.done[j] && (j !== wall || X.demo)) { if (j === wall) continue; s += finished(x, w, M.done[j], j); } else if (j !== wall) s += D.rect(x, WY, w, WH, '#ffffff', 1, 'opacity=".72" stroke="#b9a98c" stroke-width=".35" stroke-dasharray="1.6 1.2"') + K.txt(x + w / 2, WY + WH / 2 + 2, j + 1, 5, 'rgba(22,38,43,.28)'); }
+-      s += D.rect(x0, WY, CW, WH, '#ffffff', 1, 'stroke="' + TEAL + '" stroke-width=".7"');
+-      if (act) { s += D.rect(x0, WY, CW * cover * k, WH, act.c, 1); for (j = 0; j < 6; j++) if (x0 + 3 + j * 6.6 < rx) s += D.rect(x0 + 2 + j * 6.6, WY + WH - 1, 1.8, k * (2 + (j * 37) % 5), act.c, 0.9); }
+-      s += ledge(x0, CW);
+-      if (act) { var over = Math.abs(rx - NX) < 9 && k < 1 ? 1 : 0; if (act.good) { me.gone = act.k >= 1 ? act.g : (rx > NX ? 0.4 : 0); } else if (k >= 1) me.mood = act.shut ? 'shut' : 'wide'; me.flat = over; me.look = act.good && k >= 1 ? [50, 90] : me.look; }
+-      s += norman(NX, NY, 1.16, c, me);
+-      if (act && k < 1) s += D.rect(rx - 2.4, WY - 1, 4.8, WH + 2, P.dark(act.c, 0.06), 2.2, 'stroke="' + P.dark(act.c, 0.3) + '" stroke-width=".4"') + D.rect(rx - 1.4, WY, 1, WH, '#ffffff', 0.5, 'opacity=".35"') + D.path('M' + n2(rx) + ' ' + (WY + WH + 1) + 'v3h5v5', 'none', 'stroke="#5d6d73" stroke-width="1"');
+-      if (r.pick && !act) s += '<g>' + drop(x0 + 4.6, WY + 5.2, 2.9, CA) + drop(x0 + 11.6, WY + 5.2, 2.9, CB) + '</g>' + K.txt(x0 + 4.6, WY + 7.4, r.a, 3.9, INK) + K.txt(x0 + 11.6, WY + 7.4, r.b, 3.9, INK);
+-      if (X.won() && X.index === total - 1 && !X.demo && act && act.g >= 1) s += D.rect(35, 52.4, 30, 5, '#d8b25a', 0.7, 'stroke="#7a5a1c" stroke-width=".4"') + K.txt(50, 56, 'Nobody Here', 3.4, '#3d2b08');
+-      VW.set(s);
++    // ---- the cans live in the hand. Each has a place where it is and a place it wants to be; one loop moves them, the paint and the swirl
++    var H0 = { a: [16, 105.5], b: [84, 105.5] }, OVER = { a: [37, 86], b: [63, 86] }, cur = { a: [16, 105.5, 0], b: [84, 105.5, 0] }, held = null, auto = { a: 0, b: 0 }, flow = { a: 0, b: 0 }, turnBy = 0, turn = 0, mixT = -9999, on = false, pumps = 0, level = 0;
++    var ghost = function () { if (!X.demo) return null; var g = document.querySelector('.lk-ghost'); if (!g || !g.classList.contains('hold')) return null; var b = st.el.getBoundingClientRect(), q = g.getBoundingClientRect(), u = b.width / 100; return [(q.left - b.left) / u, (q.top - b.top) / u]; };
++    var goal = function (k) { var g = X.demo && ghost(), t = now(); if (g && (g[0] < 50) === (k === 'a') && g[1] < 100) return [g[0], g[1] + 7, inPot(k, g) ? 1 : 0.25]; if (held && held.k === k) return [held.x, held.y + 7, held.pour ? 1 : 0.15]; if (t < auto[k]) return [OVER[k][0], OVER[k][1], 1]; return [H0[k][0], H0[k][1], 0]; };
++    var inPot = function (k, q) { return q[1] < 95 && (k === 'a' ? q[0] > 26 && q[0] < 62 : q[0] < 74 && q[0] > 38); };
++    var loop = function () {
++      if (!st.el.isConnected) { on = false; return; } var t = now(), busy = !!held || t < mixT + 1500 || Math.abs(turnBy) > 0.01, full = lim((d.a + d.b) / cap, 0, 1.12) * (act && act.t > 520 && !X.demo ? 0.3 : 1);
++      ['a', 'b'].forEach(function (k) { var g = goal(k), c = cur[k]; for (var i = 0; i < 3; i++) c[i] += (g[i] - c[i]) * (held && held.k === k && i < 2 ? 0.55 : 0.24); if (Math.abs(g[0] - c[0]) + Math.abs(g[1] - c[1]) + Math.abs(g[2] - c[2]) * 9 > 0.06 || t < auto[k] || t < flow[k]) busy = true; });
++      level += (full - level) * 0.18; if (Math.abs(full - level) > 0.004) busy = true; turn += 0.05 * Math.max(0, 1 - (t - mixT) / 1500) + turnBy; turnBy *= 0.93; T.set(bench());
++      if (busy || X.demo) win.requestAnimationFrame(loop); else on = false;
+     };
++    var wake = function () { if (fx.calm) { cur = { a: [16, 105.5, 0], b: [84, 105.5, 0] }; level = lim((d.a + d.b) / cap, 0, 1.12); if (X.started()) T.set(bench()); return; } if (!on) { on = true; win.requestAnimationFrame(loop); } };
++    var scoop = function (k, dv) { return function () {
++      if (d[k] + dv < 0 || d[k] + dv > MAX) { sound('no'); return; } stop(); d[k] += dv; d.moved = true; var t = now();
++      if (dv > 0) { flow[k] = t + 330; if (!held) auto[k] = t + 480; mixT = t; sound('pop'); X.sk.after(170, function () { fx.boom(st, 'splash', POT[0] + (k === 'a' ? -2 : 2), 90, { n: 7, size: 0.42, colors: [pr()[k === 'a' ? 1 : 3], '#ffffff'] }); }); } else { mixT = t; sound('tick'); }
++    }; };
++    if (!r.pick) {
++      K.hot(X, 'moreA', X.demo ? 39 : 16, X.demo ? 80 : 95, 20, 22, 'One scoop of the first paint', scoop('a', 1)); K.hot(X, 'moreB', X.demo ? 61 : 84, X.demo ? 80 : 95, 20, 22, 'One scoop of the second paint', scoop('b', 1));
++      var less = [['lessA', 30.2, 'a'], ['lessB', 69.800, 'b']].map(function (q) { var sp = X.g(st.sprite({ id: q[0], html: '<div class="lk-key" style="font-size:6cqw;border-radius:50%"><span>−</span></div>', w: 9.8, h: 9.8, x: q[1], y: 103, z: 12, label: 'Take one scoop back', tap: X.act(scoop(q[2], -1)) })); return [sp, q[2]]; });
++      ['a', 'b'].forEach(function (k) {
++        var press = function () { var sp = st.sprites[k === 'a' ? 'moreA' : 'moreB']; if (sp) sp.el.click(); }, from = null, beat = function (me) { if (held !== me || !me.pour || X.won() || st.locked) return; press(); me.n += 1; X.sk.after(430, function () { if (me.pour) beat(me); else me.beating = false; }); };
++        var el = K.touch(st, { x: k === 'a' ? 4 : 72, y: 82, w: 24, h: 26, z: 11, on: function () { return X.started() && !X.won() && !X.demo; }, start: function (p) { from = p; held = { k: k, x: cur[k][0], y: cur[k][1] - 7, dx: cur[k][0] - p[0], dy: cur[k][1] - 7 - p[1], pour: false, n: 0 }; stop(); sound('tick'); wake(); },
++          want: function (x, y) { if (!held || held.k !== k) return null; held.x = lim(x + held.dx, 6, 94); held.y = lim(y + held.dy, 30, 104); var was0 = held.pour; held.pour = inPot(k, [held.x, held.y]); if (held.pour && !was0 && !held.beating) { held.beating = true; beat(held); } wake(); return null; } });
++        var drop = function (e) { var me = held; if (!me || me.k !== k) return; held = null; me.pour = false; if (!me.n && e.type === 'pointerup' && Math.abs(me.x - me.dx - from[0]) + Math.abs(me.y - me.dy - from[1]) < 4) press(); wake(); };
++        if (el) ['pointerup', 'pointercancel'].forEach(function (t) { el.addEventListener(t, drop); });
++      });
++      // a finger in the pot stirs it
++      var sx = 0; K.touch(st, { x: 36, y: 87, w: 28, h: 21, z: 8, on: function () { return X.started() && !X.won() && !X.demo && d.a + d.b > 0; }, start: function (p) { sx = p[0]; }, want: function (x) { turnBy += (x - sx) * 0.02; turn += (x - sx) * 0.05; sx = x; mixT = Math.max(mixT, now() - 900); if (fx.calm) T.set(bench()); else wake(); return null; } });
++    } else {
++      // the tins: carried to Carl. A tap only picks one up
++      var tinPic = function (t, w) { var p = pr(), row = function (n, c, y, per) { var o = '', i, g = Math.min(2.7, 17 / n), gaps = X.help ? Math.ceil(n / per) - 1 : 0, x = -(g * (n - 1) + gaps * 2) / 2; for (i = 0; i < n; i++) o += DROP(x + i * g + (X.help ? Math.floor(i / per) * 2 : 0), y, c, Math.min(1.2, g * 0.46)); return o; }; /* after a miss the drops stand in batches */ return can(0, 11, '#fff', 0, true).replace(/<path d="M-8.4[^>]*>/, '') + K.txt(0, 1.4, t[0] + ' ' + p[0], 3.7, INK) + K.txt(0, 5.3, t[1] + ' ' + p[2], 3.7, INK) + (w ? '' : '<g transform="translate(0 14.400)">' + row(t[0], p[1], 0, r.a) + row(t[1], p[3], 2.8, r.b) + '</g>'); };
++      var tins = r.order.map(function (e, i) { var sp = X.g(st.sprite({ id: 'tin' + e, kind: 'tin', value: e, drag: true, w: 25, h: 27, x: 19 + i * 31, y: 105.4, z: 9, label: 'A tin with ' + r.tins[e][0] + ' and ' + r.tins[e][1] + ' scoops', html: '' })); sp.el.addEventListener('click', function () { if (!X.started() || X.won() || st.locked) return; sp.shake(); X.say('Drag it onto the box next to Carl!'); }); return sp; });
++      st.zone({ id: 'stand', x: 30, y: 56, w: 40, h: 38, look: 'ghost', showLabel: false, label: 'The box next to Carl', layout: 'free', accepts: 'tin', z: 4, onDrop: function (sp) { sp.home(); sp.moveTo(sp.homeX, sp.homeY, { jump: true }); X.act(function () { stop(); d.pick = sp.value; d.moved = true; sound('chop'); fx.boom(st, 'dust', 50, 87, { n: 10 }); })(sp); } }).el.style.opacity = 0;
++    }
+ 
+-    /* ---------- the pot and the cans */
+-    var UNIT = r.pick ? 1 : Math.min(2.2, 21 / Math.max(r.A + r.B, r.tA + r.tB, 1)), level = function () { return POT[3] - 1 - Math.min(22.6, (d.a + d.b) * UNIT); };
+-    var liquid = function () {
+-      var n = d.a + d.b; if (!n) return ''; var y = level(), h = POT[3] - 1 - y, x0 = POT[0] + 1.2, w = POT[1] - POT[0] - 2.4, c = hue(), g = P.grad([P.light(c, 0.14), c, P.dark(c, 0.12)]), s = g.def + D.rect(x0, y, w, h, g.url, 1.2), yb = y + h * (d.b / n), q = Math.min(2.4, h * 0.18), k = 1 - stir, sw = swirl % 7;
+-      if (d.a && d.b && k > 0.02) s += '<g opacity="' + n2(k) + '">' + D.rect(x0, y, w, h, CA, 1.2) + D.path('M' + x0 + ' ' + n2(y) + 'h' + w + 'V' + n2(yb) + 'q-' + w / 8 + ' ' + n2(q) + ' -' + w / 4 + ' 0t-' + w / 4 + ' 0t-' + w / 4 + ' 0t-' + w / 4 + ' 0z', CB) + D.path('M' + (x0 + 4) + ' ' + n2(yb + q * 0.4) + 'q5 ' + n2(-q * 1.6) + ' 9 0t8 ' + n2(-q * 0.8), 'none', 'stroke="' + CA + '" stroke-width="1" opacity=".75"') + D.path('M' + (x0 + 12) + ' ' + n2(yb + q * 1.5) + 'q5 ' + n2(q * 1.4) + ' 10 0t6 ' + n2(q * 0.4), 'none', 'stroke="' + CB + '" stroke-width="1" opacity=".75"') + '</g>';
+-      if (d.a && d.b && k > 0.02 && k < 1) for (i = 0; i < 3; i++) s += D.path('M' + n2(50 - (10 - i * 3) * Math.cos(sw + i)) + ' ' + n2(y + h / 2 + Math.sin(sw + i) * h * 0.2) + 'q' + (10 - i * 3) + ' ' + n2(h * (i % 2 ? 0.3 : -0.3)) + ' ' + (18 - i * 5) + ' 0', 'none', 'stroke="' + (i % 2 ? CA : CB) + '" stroke-width="1.6" opacity="' + n2(Math.min(0.8, k * 1.2)) + '"');
+-      return s + D.oval(50, y, w / 2, 1, P.light(k > 0.5 ? (d.b ? CB : CA) : c, 0.25));
++    // ---- the picture
++    var chart = function () {
++      var p = pr(), full = help() && !X.demo || (X.demo && !r.pick), rows = [], i, j, da = 3.2, wa, wb, s = '', x0 = 5, y0 = 27.5, sa = r.sa || r.a, sb = r.sb || r.b, won = X.won();
++      if (!full) rows.push([r.a, r.b, r.a, r.b]); else for (i = 0; i < Math.max(r.m, Math.ceil(Math.max(d.a / sa, d.b / sb))) && i < 5; i++) rows.push([sa, sb, lim(d.a - i * sa, 0, sa), lim(d.b - i * sb, 0, sb)]);
++      if ((full ? sa + sb : r.a + r.b) > 6) da = 2.9; var na = (full ? sa : r.a) * da, nb = (full ? sb : r.b) * da; wa = full ? Math.max(na, p[0].length * 2) : na; wb = full ? Math.max(nb, p[2].length * 2) : nb; var ga = (wa - na) / 2, gb = (wb - nb) / 2, num = full ? 9 : 0, W = 6 + num + wa + 4 + wb, top = full ? 6.6 : 11.4, Hh = top + rows.length * 4.6 + 1.6;
++      s += D.rect(x0 + 0.8, y0 + 1, W, Hh, 'rgba(40,20,10,.25)', 1) + D.rect(x0, y0, W, Hh, '#fffdf4', 1, 'stroke="rgba(60,30,10,.35)" stroke-width=".3"') + D.rect(x0 + W / 2 - 4, y0 - 1.4, 8, 2.8, 'rgba(255,226,122,.92)', 0.3);
++      if (full) s += K.txt(x0 + 5.8, y0 + 5.1, 'batch', 2.9, '#8a5a2b') + K.txt(x0 + 3 + num + wa / 2, y0 + 5.2, p[0], 3.3, INK) + K.txt(x0 + 3 + num + wa + 4 + wb / 2, y0 + 5.2, p[2], 3.3, INK);
++      else s += K.txt(x0 + W / 2, y0 + 5.2, 'this wall', 3.4, '#8a5a2b') + K.txt(x0 + 3 + wa / 2, y0 + 10, r.a, 4.4, INK) + K.txt(x0 + 3 + wa + 4 + wb / 2, y0 + 10, r.b, 4.4, INK);
++      rows.forEach(function (q, i2) {
++        var y = y0 + top + 1.7 + i2 * 4.6, ok = q[2] === q[0] && q[3] === q[1], some = q[2] + q[3] > 0;
++        if (full) s += (ok ? D.rect(x0 + 1.4, y - 1.95, W - 2.8, 3.9, '#d8f3c8', 1.2) : some && X.help ? D.rect(x0 + 1.4, y - 1.95, W - 2.8, 3.9, '#ffe0d4', 1.2) : '') + K.txt(x0 + 5.8, y + 1.3, i2 + 1, 3.4, '#8a5a2b');
++        for (j = 0; j < q[0]; j++) s += (j < q[2] ? DROP : SLOT)(x0 + 3 + num + ga + da * (j + 0.5), y, j < q[2] ? p[1] : null); for (j = 0; j < q[1]; j++) s += (j < q[3] ? DROP : SLOT)(x0 + 3 + num + wa + 4 + gb + da * (j + 0.5), y, j < q[3] ? p[3] : null);
++      });
++      return s;
++    };
++    var wall = function () {
++      var p = pr(), c = paint(p, want), s = D.rect(0, 3, 100, FLOOR - 3, c), x, y, i; for (y = 6, i = 0; y < FLOOR; y += 5, i++) { s += D.line(0, y, 100, y, 'rgba(50,20,10,.10)', 0.3); for (x = i % 2 ? 5 : 11; x < 100; x += 12) s += D.line(x, y, x, y + 5, 'rgba(50,20,10,.10)', 0.3); }
++      s += D.rect(-1, 1.4, 102, 2.6, '#fff6e6', 0.6) + D.rect(-1, 3.6, 102, 0.9, 'rgba(60,30,10,.22)') + D.rect(0, FLOOR - 1.6, 100, 1.8, 'rgba(60,30,10,.20)'); return s;
+     };
+-    var drawBench = function () {
+-      if (r.pick || !start()) { VB.set(''); return; } var x0 = POT[0], x1 = POT[1], y0 = POT[2], y1 = POT[3], s = D.oval(50, y1 + 0.6, 19, 1.8, 'rgba(6,30,34,.4)') + D.rect(x0, y0, x1 - x0, y1 - y0, 'rgba(255,255,255,.55)', 2.2) + liquid(), k;
+-      s += D.path('M' + x0 + ' ' + (y0 - 0.6) + 'V' + (y1 - 2) + 'q0 2 2 2h' + (x1 - x0 - 4) + 'q2 0 2 -2V' + (y0 - 0.6), 'none', 'stroke="#ffffff" stroke-width="1.3"') + D.path('M' + x0 + ' ' + (y0 - 0.6) + 'V' + (y1 - 2) + 'q0 2 2 2h' + (x1 - x0 - 4) + 'q2 0 2 -2V' + (y0 - 0.6), 'none', 'stroke="#7fb0b6" stroke-width=".4"') + D.rect(x0 - 1.4, y0 - 1.6, x1 - x0 + 2.8, 1.6, '#eef8f9', 0.8, 'stroke="#7fb0b6" stroke-width=".35"') + D.rect(x0 + 2, y0 + 2, 1.3, y1 - y0 - 6, '#ffffff', 0.6, 'opacity=".7"');
+-      // the order, on a strip of tape
+-      s += '<g transform="rotate(-2 50 70)">' + D.rect(39, 65.6, 22, 9.8, '#fff3bf', 0.5, 'stroke="#d9b64a" stroke-width=".25"') + K.txt(50, 69.6, (r.onA ? r.n : X.won() ? d.a : '?') + ' ' + p[0], 3.7, INK) + K.txt(50, 73.9, (r.onA ? (X.won() ? d.b : '?') : r.n) + ' ' + p[4], 3.7, INK) + '</g>';
+-      if (paddle) s += D.line(paddle[0], paddle[1], paddle[0] + 5, paddle[1] - 24, '#8a5426', 2) + D.line(paddle[0], paddle[1], paddle[0] + 5, paddle[1] - 24, '#c98d4e', 1.2);
+-      [0, 1].forEach(function (q) { var o = pose[q] || [REST[q][0], REST[q][1], 0]; if (o[3]) s += D.rect(o[0] - 1.3, o[1], 2.6, Math.max(1, level() - o[1] + 0.6), q ? CB : CA, 1.2) + D.rect(o[0] - 0.8, o[1] + 0.4, 0.6, Math.max(1, level() - o[1] - 0.6), '#ffffff', 0.3, 'opacity=".5"'); });
+-      [0, 1].forEach(function (q) { var o = pose[q] || [REST[q][0], REST[q][1], 0]; s += can(o[0], o[1], o[2], q ? 1 : -1, q ? CB : CA, q ? p[4] : p[0]); });
+-      VB.set(s);
++    var bench = function () {
++      if (r.pick) return tinStand(); var p = pr(), s = '', i, y = 107 - level * 18.5, c = shade(d.a, d.b), t = now(), pid = 'mxp' + (n0 += 1), glass = 'M35 86L36.6 104Q37 109 42 109H58Q63 109 63.4 104L65 86Z', stream = '';
++      // the pot, its paint with the last scoop still in ribbons, and the tag that says what must go in
++      s += D.oval(50, 109.4, 14, 1.6, 'rgba(40,20,10,.3)') + D.path(glass, 'rgba(255,255,255,.42)') + '<clipPath id="' + pid + '"><path d="' + glass + '"/></clipPath><g clip-path="url(#' + pid + ')">';
++      if (c && level > 0.02) {
++        s += D.rect(34, y, 32, 40, c); var fresh = fx.calm ? 0.35 : lim(1 - (t - mixT) / 1500, 0.12, 1);
++        if (d.a && d.b) for (i = 0; i < 4; i++) { var yy = y + 3 + i * 5, ph = turn * 3 + i * 1.7, dd = 'M33 ' + f2(yy + Math.sin(ph) * 2); for (var x = 33; x < 67; x += 5) dd += 'q2.5 ' + f2(Math.cos(ph + x * 0.16) * 3.4) + ' 5 0'; s += '<path d="' + dd + '" fill="none" stroke="' + (i % 2 ? p[1] : p[3]) + '" stroke-width="' + f2(1.2 + fresh * 1.8) + '" stroke-linecap="round" opacity="' + f2(fresh * 0.8) + '"/>'; }
++        s += D.oval(50, y, 15, 1.9, P.light(c, 0.22));
++      }
++      s += '</g>' + D.path(glass, 'none', 'stroke="#ffffff" stroke-width="1.1" opacity=".9"') + D.path(glass, 'none', 'stroke="rgba(60,30,10,.55)" stroke-width=".45"') + D.path('M39 90L40 103', 'none', 'stroke="#ffffff" stroke-width="1.6" opacity=".55"') + D.oval(50, 86, 15.4, 2.2, 'none', 'stroke="#fff" stroke-width="1.3"') + D.oval(50, 86, 15.4, 2.2, 'none', 'stroke="rgba(60,30,10,.5)" stroke-width=".4"');
++      var one = r.onA ? r.A : r.B, have = r.onA ? d.a : d.b, name = r.onA ? p[0] : p[2]; s += P.plank(50, 104.6, 17, 5.6, one + ' ' + name, 3.9) + (have === one ? D.circ(58.5, 102, 2, '#37a55b') + D.path('M57.500 102l.8 .9 1.400 -1.700', 'none', 'stroke="#fff" stroke-width=".6"') : '');
++      // the cans, each with its own count, and the drops that have gone in
++      ['a', 'b'].forEach(function (k, j) {
++        var q = cur[k], c1 = p[j ? 3 : 1], n = d[k], sg = j ? -1 : 1, x0 = j ? 73 : 3.5, m = MAX / 2, tip = sg * lim(q[2], 0, 1), tgt = (k === 'a') === !!r.onA ? one : 0, tot = Math.max(n, tgt), dot, z;
++        if (t < flow[k] && q[2] > 0.5) { var lx = q[0] + sg * 9.2, ly = q[1] - 5.5; stream += D.path('M' + f2(lx - 1.1) + ' ' + f2(ly) + 'q' + sg * 1.4 + ' 2 ' + sg * 1.2 + ' ' + f2(y - ly) + 'h' + 2.4 + 'q0 ' + f2(-(y - ly) * 0.7) + ' ' + -sg * 0.6 + ' ' + f2(-(y - ly)) + 'z', c1); }
++        if (q[2] > 0.04) s += D.oval(H0[k][0], 105.9, 8, 1.2, 'rgba(40,20,10,.16)');
++        stream += can(q[0], q[1], c1, tip); if (q[2] > 0.5 && !X.won()) s += D.text(H0[k][0], 103, n, 11, INK, 'middle', '#fffaf0'); else if (q[2] <= 0.5) stream += K.txt(f2(q[0]), f2(q[1] - 5.6), n, 6.6, j && p[2] !== 'blue' ? INK : '#ffffff', 'middle', ' style="paint-order:stroke" stroke="rgba(40,20,10,' + (j && p[2] !== 'blue' ? 0 : 0.35) + ')" stroke-width=".7"');
++        s += D.rect(H0[k][0] - 9, 107.6, 18, 4.6, 'rgba(255,250,240,.92)', 1.6) + K.txt(H0[k][0], 111.1, p[j ? 2 : 0], 3.7, INK);
++        for (i = 0; i < tot; i++) { z = Math.floor(i / m); dot = [x0 + 1.4 + (i % m) * 2.95 + (i % m > 4 ? 0.7 : 0), 115 + z * 3.2]; s += i < n ? DROP(dot[0], dot[1], c1) : SLOT(dot[0], dot[1], '#fff3d6'); }
++      });
++      s += stream; if (X.started() && !X.won() && !X.demo && !d.moved && (X.teach > 0 || X.index === 0)) s += '<g class="k-glow">' + D.path('M22 84q6 -6.500 14 -4.500', 'none', 'stroke="#ffffff" stroke-width="1.300"') + D.poly([[39, 80.6], [35.4, 77.6], [35, 82]], '#ffffff') + '</g>';
++      return s;
+     };
++    var tinStand = function () { var s = P.crate(50, 95, 27, 8, '#d29a5c'); s += d.pick == null ? D.rect(40, 70, 20, 16.6, 'rgba(255,255,255,.22)', 2, 'stroke="#ffffff" stroke-width=".7" stroke-dasharray="1.800 1.400"') + '<g class="k-bob">' + D.poly([[50, 81.500], [46.600, 77], [53.400, 77]], '#ffffff') + '</g>' : '<g transform="translate(50 76)">' + tinPic(r.tins[d.pick], true) + '</g>'; return s; };
+ 
+-    /* ---------- the drops: the recipe, and every scoop that is in the pot, batch by batch. This is the ratio table */
+-    var ring = function (x, y, w, h, c, dash) { return D.rect(x, y, w, h, c + '1f', 1.6, 'stroke="' + c + '" stroke-width=".55"' + (dash ? ' stroke-dasharray="1.6 1.1"' : '')); };
+-    var drops = function (o) {   // o: x, w, ya, yb, a, b (drops there), sa, sb (empty places), grouped
+-      var s = '', per = [r.ga, r.gb], cols = Math.max(Math.ceil(Math.max(o.a, o.sa || 0) / per[0]), Math.ceil(Math.max(o.b, o.sb || 0) / per[1]), 1), big = Math.max(per[0], per[1]), sz, cw, gap = 1.7, c, full = 0;
+-      if (o.grouped) { sz = Math.min(o.max || 4.4, (o.w - gap * (cols - 1) - cols) / (cols * big)); cw = sz * big + 1; } else sz = Math.min(o.max || 4.4, o.w / Math.max(o.a, o.b, o.sa || 0, o.sb || 0, 1));
+-      var at = function (q, j) { if (!o.grouped) return o.x + (j + 0.5) * sz; var cc = Math.floor(j / per[q]); return o.x + cc * (cw + gap) + (cw - per[q] * sz) / 2 + (j % per[q] + 0.5) * sz; };
+-      if (o.grouped) for (c = 0; c < cols; c++) { var ok = o.a >= (c + 1) * per[0] && o.b >= (c + 1) * per[1], some = o.a > c * per[0] || o.b > c * per[1]; if (ok) full += 1; if (ok || (o.show && some)) s += ring(o.x + c * (cw + gap), o.ya - o.up, cw, o.yb - o.ya + o.up * 2, ok ? '#0f8a72' : CORAL, !ok); if (o.num && ok) s += D.circ(o.x + c * (cw + gap) + cw / 2, o.ya - o.up, 1.9, '#0f8a72') + K.txt(o.x + c * (cw + gap) + cw / 2, o.ya - o.up + 1, c + 1, 2.8, '#ffffff'); }
+-      [[o.a, o.sa || 0, o.ya, CA], [o.b, o.sb || 0, o.yb, CB]].forEach(function (q, z) { for (var j = 0; j < Math.max(q[0], q[1]); j++) s += drop(at(z, j), q[2], Math.min(2, sz * 0.4), j < q[0] ? q[3] : null, fresh === z && j === q[0] - 1 && !fx.calm ? 'class="k-pop"' : ''); });
++    // ---- hide and seek. One clock, T0 in milliseconds, for the jump, the disappearing, the one who seeks and the tongue
++    var stop = function () { if (act && !X.won()) { act = null; } };
++    var seeker = function (t, won) {
++      var e = SEEK[SK], sz = 21, go = lim((t - 1900) / 1200, 0, 1), off = won ? lim((t - 4900) / 1100, 0, 1) : 0, x = -14 + go * 34 - off * 40, hop = go > 0 && go < 1 || off > 0 && off < 1 ? Math.abs(Math.sin(t / 95)) * 1.6 : 0, got = won && t > 3500, flip = off > 0 ? 1 : -1, s = ''; if (t < 1900 || off >= 1) return '';
++      s += '<g transform="translate(' + f2(x) + ' ' + f2(FLOOR - 9.6 - hop) + ') scale(' + flip + ' 1)">' + D.pic(e, 0, 0, sz) + '</g>'; if (!got) { var h = held0(x, hop); s += D.pic(LOOT[X.index], h[0], h[1], 10); }
++      if (go >= 1 && t < 4900) s += won ? (t > 3500 ? D.text(x + 15, FLOOR - 17, '?!', 8, '#ffffff', 'middle', INK) : t > 3100 ? D.text(x + 14, FLOOR - 17, '?', 8, '#ffffff', 'middle', INK) : '') : D.text(x + 13.5, FLOOR - 12, '!', 11, '#ff4d5e', 'middle', '#ffffff');
+       return s;
+     };
+-    var pipette = '<svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="5.700" fill="#ffffff" stroke="#b9c8cb" stroke-width=".4"/><g transform="rotate(38 6 6)"><rect x="4.700" y="1.200" width="2.600" height="3" rx="1.200" fill="#f0532f"/><rect x="4" y="3.900" width="4" height=".9" rx=".4" fill="#16262b"/><path d="M5 4.800h2v3.400l-1 2.600 -1 -2.600z" fill="#dff1f3" stroke="#5d6d73" stroke-width=".35"/></g></svg>';
+-    var drawTable = function () {
+-      if (!start()) { VT.set(''); return; } var s = '', full = X.won() || help(), e;
+-      if (r.pick) { order.forEach(function (e, i2) { var x = 3 + i2 * 32, t = r.tins[e], see = seen[e] || X.won() || bad; s += D.rect(x, 91.4, 30, 29.4, '#ffffff', 2.4, d.pick === e ? 'stroke="#ffb347" stroke-width="1"' : 'opacity=".97"') + drop(x + 5, 99.4, 3.5, CA) + drop(x + 5, 112, 3.5, CB) + K.txt(x + 5, 102, t[0], 4.4, INK) + K.txt(x + 5, 114.6, t[1], 4.4, INK) + drops({ x: x + 10, w: 18.6, ya: 100.4, yb: 113, up: 5.4, a: t[0], b: t[1], grouped: see, show: see, max: 3.2 }); }); VT.set(s); return; }
+-      s += D.rect(3, 91.4, 17, 29.4, '#ffffff', 2.4) + K.txt(11.5, 95, 'Norman', 3, INK) + drop(11.5, ROW[0] + 0.9, 3.7, CA) + drop(11.5, ROW[1] + 0.9, 3.7, CB) + K.txt(11.5, ROW[0] + 3.6, r.a, 4.9, INK) + K.txt(11.5, ROW[1] + 3.6, r.b, 4.9, INK);
+-      s += D.rect(22, 91.4, 75, 29.4, '#ffffff', 2.4) + K.txt(78, 95, 'your pot', 3, INK);
+-      var g = group(); s += drops({ x: 25, w: 47, ya: ROW[0] + 0.9, yb: ROW[1] + 0.9, up: 5.6, a: d.a, b: d.b, sa: full || r.onA ? r.A : 0, sb: full || !r.onA ? r.B : 0, grouped: g, show: bad, num: g && r.A / r.ga > 1, max: 4.2 });
+-      [d.a, d.b].forEach(function (v, q) { var given = r.onA === !q; s += K.txt(78, ROW[q] + 3.2, v || (given ? 0 : '?'), 6.6, bad && !given && v !== r.need || given && v > r.n ? CORAL : INK); }); VT.set(s);
++    var held0 = function (x, hop) { return [x + 1.5, FLOOR - 21 - hop]; };
++    var actor = function () {
++      var t = act.t, won = act.won, c = act.c, s = '', k, x = CX, y = FLOOR, up = [POT[0] + 8, POT[1] - 2], o = { skin: X.index, wear: worn, mood: 'idle' };
++      if (t < 520) { k = t / 520; return carl(CX + (up[0] - CX) * k, FLOOR + (up[1] - FLOOR) * k - Math.sin(k * PI) * 24, size * (1 - k * 0.25), Object.assign(o, { turn: -k * 50, mood: 'oh' })); }
++      if (t < 820) return ''; o.fill = c; if (t < 1350) { k = (t - 820) / 530; return carl(up[0] + (CX - up[0]) * k, up[1] + (FLOOR - up[1]) * k - Math.sin(k * PI) * 24, size * (0.75 + k * 0.25), Object.assign(o, { turn: -50 + k * 50, mood: 'yay' })); }
++      if (act.half) { // the color is right, and it is not enough: his back end still has its dots
++        var id = 'mxh' + (n0 += 1); s = '<clipPath id="' + id + '"><rect x="' + f2(CX) + '" y="0" width="60" height="80"/></clipPath>'; o.hid = lim((t - 1350) / 500, 0, 1); o.mood = t > 3000 ? 'oh' : 'yay'; return carl(CX, y, size, o) + s + '<g clip-path="url(#' + id + ')">' + carl(CX, y, size, { skin: X.index, wear: [], mood: 'idle' }) + '</g>';
++      }
++      o.hid = won ? lim((t - 1350) / 550, 0, 1) : 0; o.mood = won ? 'yay' : t > 3000 ? 'oh' : 'yay'; o.look = [-1, 0.2];
++      if (won && t > 3150 && t < 3800) { // the tongue
++        var a = lim((t - 3150) / 180, 0, 1), b = lim((t - 3480) / 300, 0, 1), m = [CX - 23 * size, FLOOR - 11 * size], q = held0(20, 0), tx = m[0] + (q[0] + 3 - m[0]) * (a - b), ty = m[1] + (q[1] - m[1]) * (a - b); o.mood = 'oh'; s = D.path('M' + f2(m[0]) + ' ' + f2(m[1]) + 'Q' + f2((m[0] + tx) / 2) + ' ' + f2((m[1] + ty) / 2 + 3) + ' ' + f2(tx) + ' ' + f2(ty), 'none', 'stroke="#ff6f86" stroke-width="2"') + D.circ(tx, ty, 2, '#ff8a9c') + (t > 3500 ? D.pic(LOOT[X.index], tx - 2, ty, 10) : '');
++      }
++      if (won && t >= 3800 && !baby) o.wear = worn.concat(LOOT[X.index]); if (won && t >= 3800 && baby) s += D.pic(LOOT[X.index], CX + 4, FLOOR - 34 * size, 11); return carl(CX, y, size, o) + s;
+     };
+-    var draw = function () { drawWall(); drawBench(); drawTable(); fresh = -1; };
+-
+-    /* ---------- hands */
+-    var order = r.pick ? K.mix([0, 1, 2], 'tins' + r.tins) : [], seen = {}, tins = {}, keys = {}, col = function (q) { return q ? CB : CA; }, touched = function () { X.wave += 1; act = null; bad = false; X.say(X.askFor()); };
+-    var glug = function (q) {
+-      var v = q ? d.b : d.a; if (v >= MAX) { sound('no'); X.say('The can is empty. Sixteen is plenty.'); return false; }
+-      act = null; bad = false; if (q) d.b += 1; else d.a += 1; d.moved = true; stir *= 0.25; fresh = q; var f0 = group() && d.a && d.b && (q ? d.b % r.gb === 0 && d.a >= d.b / r.gb * r.ga : d.a % r.ga === 0 && d.b >= d.a / r.ga * r.gb);
+-      sound('pop'); fx.boom(st, 'splash', 50, level(), { n: 7, size: 0.5, colors: [col(q), P.light(col(q), 0.3)] }); if (f0) { sound('ding'); fx.note(st, 50, 88, batches(Math.min(Math.floor(d.a / r.ga), Math.floor(d.b / r.gb))) + '!', '#ffffff'); } return true;
++    var EVENTS = [[520, function () { var c = act.c; level = 0.12; sound('chop'); fx.boom(st, 'splash', 50, POT[1] + 1, { n: 44, size: 1.4, colors: [c, P.light(c, 0.4), '#ffffff'] }); fx.shake(st, 0.7); if (act.won) act.emptied = true; }], [1350, function () { if (act.won || act.half) { sound('ding'); fx.boom(st, 'spark', CX, FLOOR - 14, { n: 18 }); } else sound('tick'); }], [3110, function () { sound(act.won ? 'tick' : 'no'); if (!act.won) { fx.shake(st, 1); X.say(act.tell); } }], [3480, function () { if (act.won) { sound('toot'); fx.boom(st, 'star', 24, 50, { n: 12 }); X.say(act.end); } }]];
++    var show = function (o) {
++      act = Object.assign({ t: 0 }, o); var mine = act, total = o.won ? 6100 : 3700, i = 0, t0 = null;
++      if (fx.calm) { act.t = o.won ? 4000 : 3700; X.say(o.won ? o.end : o.tell); return; }
++      var tick = function (t) { if (!st.el.isConnected || act !== mine) return; if (t0 == null) t0 = t; act.t = Math.min(total, t - t0); while (i < EVENTS.length && act.t >= EVENTS[i][0]) EVENTS[i++][1](); paintAll(); if (act.t < total) win.requestAnimationFrame(tick); else if (o.then) o.then(); }; win.requestAnimationFrame(tick); wake();
+     };
+-    var pourAt = function (q) { return [q ? 54 : 46, 60.5, q ? -98 : 98, true]; };
+-    var tip = function (q) { if (!glug(q)) return; if (fx.calm) return; pose[q] = pourAt(q); clearTimeout(tip['t' + q]); tip['t' + q] = setTimeout(function () { if (hold && hold.q === q) return; pose[q] = null; if (st.el.isConnected) draw(); }, 330); };
+-    var smooth = function () { if (!d.a || !d.b) { sound('no'); X.say(d.a + d.b ? 'Only one color in there. Nothing to stir yet.' : 'The pot is empty. Pour first.'); return; } var w0 = X.wave, s0 = stir; sound('tick'); run(X, 620, function (k) { if (hold) return false; stir = s0 + (1 - s0) * k; swirl += 0.35; paddle = k < 1 ? [50 + Math.cos(k * 14) * 9, level() + 5 + Math.sin(k * 14) * 2] : null; if (X.won()) return false; draw(); }, function () { sound('ding'); X.feel('👀'); if (w0 === X.wave) draw(); }); };
+-    if (!r.pick) {
+-      keys.moreA = K.hot(X, 'moreA', 15, 81, 19, 19, 'Tip in one scoop of ' + p[0], function () { tip(0); }); keys.moreB = K.hot(X, 'moreB', 85, 81, 19, 19, 'Tip in one scoop of ' + p[4], function () { tip(1); }); keys.stir = K.hot(X, 'stir', 50, 77, 30, 24, 'Stir the pot', smooth);
+-      [0, 1].forEach(function (q) { keys['less' + q] = X.g(st.sprite({ id: q ? 'lessB' : 'lessA', html: pipette, w: 10.4, h: 10.4, x: 90, y: ROW[q] + 1, z: 9, label: 'Take one scoop of ' + (q ? p[4] : p[0]) + ' out again', tap: X.act(function () { var v = q ? d.b : d.a; act = null; bad = false; if (!v) { sound('no'); return; } if (q) d.b -= 1; else d.a -= 1; stir *= 0.4; sound('tick'); fx.fly(st, '', [50, level()], [q ? 82 : 18, 74], { html: '<svg viewBox="0 0 10 10">' + drop(5, 5, 2.6, col(q)) + '</svg>', size: 9, ms: 420 }); }) })); });
+-      // the finger lifts a can by its body. Over the pot it tips, and glugs for as long as it is held there. A finger in the pot stirs
+-      var el = document.createElement('div'); el.className = 'lk-touch'; el.setAttribute('aria-hidden', 'true'); el.style.cssText = 'left:2cqw;top:54cqw;width:96cqw;height:37cqw;z-index:12'; st.el.appendChild(el);
+-      var live = function () { return !st.locked && X.started() && !X.won(); }, pt = function (e) { var b = st.el.getBoundingClientRect(), u = b.width / 100; return [(e.clientX - b.left) / u, (e.clientY - b.top) / u]; }, press = function (id) { st.sprites[id].el.click(); };
+-      var over = function (h) { return Math.abs(h.at[0] + h.off[0] - 50) < 18 && h.at[1] + h.off[1] < 84; };
+-      var follow = function () { var h = hold; if (!h || h.q == null) return; if (over(h)) { if (!h.on) { h.on = true; touched(); beat(h, 90); } var a = pourAt(h.q); pose[h.q] = [lim(h.at[0] + h.off[0], 43, 57), lim(h.at[1] + h.off[1], 54, 60.5), a[2], (h.q ? d.b : d.a) < MAX]; } else { h.on = false; clearTimeout(h.t); var sx = h.at[0] + h.off[0], near = lim(1 - (Math.abs(sx - 50) - 18) / 14, 0, 1); pose[h.q] = [sx, h.at[1] + h.off[1], (h.q ? -1 : 1) * near * 40, false]; } };
+-      var beat = function (h, ms) { h.t = setTimeout(function () { if (hold !== h || !h.on || !live() || !st.el.isConnected) return; X.wave += 1; var ok = glug(h.q); h.n += 1; follow(); draw(); st.changed(); if (ok) beat(h, h.n > 5 ? 230 : 340); }, ms); };
+-      el.addEventListener('pointerdown', function (e) { if (!live() || hold) return; e.preventDefault(); try { el.setPointerCapture(e.pointerId); } catch (x) { /* fine */ } var a = pt(e), q = Math.abs(a[0] - 15) < 11 && a[1] > 68 ? 0 : Math.abs(a[0] - 85) < 11 && a[1] > 68 ? 1 : null; look = a; if (q != null) hold = { q: q, from: a, at: a, off: [REST[q][0] - a[0], REST[q][1] - a[1]], n: 0, id: e.pointerId }; else if (a[0] > POT[0] - 1 && a[0] < POT[1] + 1 && a[1] > POT[2] - 3) hold = { q: null, from: a, at: a, far: 0, id: e.pointerId }; else K.nope(st, a[0], a[1]); });
+-      el.addEventListener('pointermove', function (e) { var a = pt(e); if (!hold || e.pointerId !== hold.id) return; if (!live()) { drop0(); return; } look = a; var h = hold, step = Math.hypot(a[0] - h.at[0], a[1] - h.at[1]); h.at = a; if (Math.hypot(a[0] - h.from[0], a[1] - h.from[1]) > 2.4) h.moved = true; if (h.q != null) { if (h.moved) follow(); } else if (h.moved) { h.far += step; paddle = [lim(a[0], POT[0] + 3, POT[1] - 3), lim(a[1], Math.min(level() + 2, 86), 87)]; swirl += step * 0.05; if (d.a && d.b) { var was = stir; stir = Math.min(1, stir + step / 70); if (act || bad) touched(); if (was < 1 && stir >= 1) { sound('ding'); X.feel('👀'); } else if (h.far > 9) { h.far = 0; sound('tick'); } } } draw(); });
+-      var drop0 = function () { var h = hold; hold = null; if (h) clearTimeout(h.t); paddle = null; pose = [null, null]; };
+-      ['pointerup', 'pointercancel'].forEach(function (t) { el.addEventListener(t, function (e) { var h = hold; if (!h || e.pointerId !== h.id) return; drop0(); if (!live()) return; if (!h.moved && t === 'pointerup') { press(h.q === 0 ? 'moreA' : h.q ? 'moreB' : 'stir'); return; } if (h.q == null && !(d.a && d.b)) { sound('no'); X.say(d.a + d.b ? 'Only one color in there. Nothing to stir yet.' : 'The pot is empty. Pour first.'); } draw(); st.changed(); }); });
+-      keys.el = el;
+-    } else {
+-      var face = function (e) { return '<svg viewBox="-10 -18 20 20" style="overflow:visible;cursor:grab">' + can(8, -15.5, 0, -1, act && act.k >= 1 && d.pick === e || X.won() && e === r.ans ? tone(p, shown(r.tins[e][0], r.tins[e][1])) : '#e8dcc2', act && act.k >= 1 && d.pick === e ? '' : ['A', 'B', 'C'][order.indexOf(e)], !(act && act.k >= 1 && d.pick === e)) + '</svg>'; };
+-      st.zone({ id: 'wall', x: 3, y: 26, w: 94, h: 27, z: 2, look: 'ghost', layout: 'free', showLabel: false, label: 'The wall', accepts: 'tin', onDrop: function (sp) { if (X.won() || !X.started()) { sp.home(); return; } touched(); d.pick = +sp.id.slice(3); d.moved = true; seen[d.pick] = true; sound('chop'); if (sp.zoneRef) sp.zoneRef._remove(sp); X.draw(); } });
+-      order.forEach(function (e, i2) { var sp = tins[e] = X.g(st.sprite({ id: 'tin' + e, html: '', w: 19, h: 19, x: 18 + i2 * 32, y: 80, z: 14, drag: true, kind: 'tin', label: 'A tin with ' + r.tins[e][0] + ' ' + p[0] + ' and ' + r.tins[e][1] + ' ' + p[4] })); sp.el.addEventListener('pointerdown', function () { if (seen[e] || !X.started() || X.won() || st.locked) return; seen[e] = true; sound('tick'); X.wave += 1; X.say(X.askFor()); draw(); }); });
+-    }
+-    var place = function () { if (keys.el) keys.el.style.pointerEvents = X.started() && !X.won() ? 'auto' : 'none'; if (!r.pick || !start()) return; order.forEach(function (e, i2) { var sp = tins[e], on = d.pick === e, x = on ? px(wall) + CW / 2 : 18 + i2 * 32, y = on ? 60.6 : 80, z = on ? 14 : 19; sp.set({ html: face(e), w: z, h: z }); if (sp.zoneRef) sp.zoneRef._remove(sp); sp.setHome(x, y); if (!sp.el.classList.contains('sk-held')) sp.moveTo(x, y); }); };
+-
+-    /* ---------- the warm-up: Norman shows what he can do */
+-    X.play({ html: '<div style="width:100%;height:100%"></div>', w: 76, h: 46, x: 50, y: 66, label: 'Norman', hand: [60, 72], onTap: function (n) { taps = n; fx.boom(st, 'splash', 50, 60, { n: 26, colors: ['#e23b2e', '#ffd238', '#2b74d8', '#35ad62', '#f78da4'] }); fx.note(st, 72, 44, ['Dots?', 'Stripes?', 'Fine.'][n - 1], TEAL); } });
+-    var warm = function () {
+-      var dots = '<defs><pattern id="mxd" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="3" height="3" fill="#ffd238"/><circle cx="1" cy="1" r=".75" fill="#e23b2e"/><circle cx="2.500" cy="2.500" r=".5" fill="#2b74d8"/></pattern><pattern id="mxs" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(20)"><rect width="4" height="4" fill="#f78da4"/><rect width="1.300" height="4" fill="#2b74d8"/><rect x="2.200" width=".9" height="4" fill="#ffd238"/></pattern></defs>', n = X.step() === 1 ? taps : 0;
+-      VT.set(''); VB.set(''); VW.set(D.oval(50, 91.4, 40, 2.4, 'rgba(22,38,43,.18)') + D.rect(8, 88.6, 84, 3.6, '#a96b36', 1.6) + D.rect(8, 88.6, 84, 1, '#d79a5c', 0.5) + dots + norman(53, 89, 2.7, n === 1 ? 'url(#mxd)' : n === 2 ? 'url(#mxs)' : n === 3 ? '#ff8a1c' : '#9fb58a', { hat: X.step() ? X.PICKS[X.memo.kind] : null, plain: n === 1 || n === 2, look: X.step() ? [80, 60] : [30, 110], mood: n === 3 ? 'shut' : '', more: n ? 'class="k-pop"' : 'class="k-bob"' }));
++    var paintAll = function () {
++      var s = wall(), go = X.started(); if (go) s += chart(); if (act) s += seeker(act.t, act.won); V.set(s);
++      if (!go) { C.set(carl(50, FLOOR, 1.12, { skin: X.step() === 1 ? taps : 0, mood: X.step() === 1 && taps ? 'oh' : 'yay' })); return; }
++      C.set(act ? actor() : carl(CX, FLOOR, size, { skin: X.index, wear: worn, mood: X.won() ? 'yay' : 'idle', look: d.moved ? [-0.9, 0.6] : [-0.7, 0.2] }));
+     };
+-
+-    /* ---------- paint it: a roller goes over the wall, and over Norman */
+-    var roll = function (good, then) {
+-      var c = good ? mine : hue(), small = !r.pick && !good && d.a + d.b < r.A + r.B && Math.abs(shown(d.a, d.b) - want) < 1e-9, w0 = X.wave; if (!r.pick) stir = 1;
+-      act = { k: 0, g: 0, c: c, good: good, cover: small ? Math.max(0.3, (d.a + d.b) / (r.A + r.B)) : 1 }; sound('chop'); var mineAct = act; for (i = 0; i < 5; i++) fx.fly(st, '', [50, 62], [px(wall) + 5 + i * 7, 36 + i % 3 * 4], { html: '<svg viewBox="0 0 10 10">' + D.circ(5, 5, 2 + i % 2, c) + '</svg>', size: 9, ms: 360 + i * 50 });
+-      run(X, 900, function (k) { if (act !== mineAct || (!good && w0 !== X.wave)) return false; act.k = k; draw(); }, function () { if (act !== mineAct) return; act.k = 1; fx.boom(st, 'splash', px(wall) + CW - 4, 40, { n: 22, colors: [c, P.light(c, 0.3)] }); if (good) run(X, 600, function (k) { act.g = k; draw(); }, then); else { draw(); then(small); } place(); });
++    var tell = function () {   // what went off, in one short line
++      var p = pr(), a = r.pick ? r.tins[d.pick][0] : d.a, b = r.pick ? r.tins[d.pick][1] : d.b, f = a / (a + b); if (Math.abs(f - want) < 1e-9) return a + b < r.A + r.B ? 'Right color! But his tail is still showing. Not enough paint.' : 'Right color! But that is more paint than he needs.';
++      return 'Found you! ' + a + ' ' + p[0] + ' and ' + b + ' ' + p[2] + ' is too ' + (f > want ? p[0] : p[2]) + '.';
+     };
+     return {
+-      picked: function () { M.hat = X.memo.kind; },
+-      begin: function () { taps = 0; },
+-      draw: function () { if (X.gate && X.step() > 0) M.hat = X.memo.kind; if (!X.started()) { warm(); place(); return; } draw(); place(); },
+-      point: function () {
+-        if (!(X.teach >= 2 || X.help || (X.teach === 1 && !d.moved))) return null; if (hold) return null; if (r.pick) return d.pick === r.ans ? null : [22 + order.indexOf(r.ans) * 32, 82];
+-        if (d.a === r.A && d.b === r.B) return stir < 1 && X.teach >= 2 ? [52, 80] : null; if (d.a > r.A) return [92, ROW[0] + 4]; if (d.b > r.B) return [92, ROW[1] + 4]; var c = Math.min(Math.floor(d.a / r.ga), Math.floor(d.b / r.gb)); return d.a < (c + 1) * r.ga && d.a < r.A ? [17, 84] : [87, 84];
++      picked: function () { my.kind = X.memo.kind; },
++      draw: function () {
++        paintAll(); if (!X.started()) return; if (r.pick) { T.set(tinStand()); tins.forEach(function (sp) { sp.set({ html: '<svg viewBox="-12.5 -9.500 25 27" style="width:100%;height:100%;overflow:visible">' + tinPic(r.tins[sp.value]) + '</svg>', w: 25, h: 27 }); sp.el.style.opacity = d.pick === sp.value ? 0.35 : 1; }); return; }
++        less.forEach(function (q) { q[0].el.style.visibility = d[q[1]] && !act && !X.won() && !X.demo ? 'visible' : 'hidden'; }); if (!X.demo) X.go([50, 117.4, 34, 11], 'Hide!'); wake();
+       },
+-      miss: function () {
+-        bad = true; var t = r.pick ? r.tins[d.pick || 0] : [d.a, d.b], more = t[0] / (t[0] + t[1]) > want ? p[0] : p[4]; X.say('Here comes the roller.');
+-        roll(false, function (small) {
+-          var ok = !r.pick && Math.abs(shown(d.a, d.b) - want) < 1e-9; act.shut = !small; draw(); sound('toot'); fx.punch(st, NX, 42, 1.08); fx.note(st, lim(NX, 20, 80), 32, small ? 'Brr.' : '?!', CORAL);
+-          X.say(small ? 'Right color, but it ran out. This pot needs ' + r.n + ' ' + (r.onA ? p[0] : p[4]) + '.' : ok ? 'Right color, but way too much. This pot gets ' + r.n + ' ' + (r.onA ? p[0] : p[4]) + '.' : X.solo ? 'Norman thinks he is hidden. He is not.' : 'Too much ' + more + '. Norman thinks he is hidden.');
+-        }); X.later(7600, function () { act = null; X.say(X.askFor()); });
++      point: function () {
++        if (act || held || r.pick || !(X.teach > 0 || X.help)) return null; if (X.teach < 2 && !X.help && d.moved) return null;
++        var i, sa = r.sa, sb = r.sb; for (i = 1; i <= r.m; i++) { if (d.a < i * sa) return [19, 102]; if (d.b < i * sb) return [87, 102]; } return null;
+       },
+-      win: function () {
+-        won = true; bad = false; seen = { 0: 1, 1: 1, 2: 1 }; var last = X.index === total - 1 && !X.demo; X.say('Here comes the roller.');
+-        roll(true, function () {
+-          if (!X.demo) M.done[wall] = mine; sound('ding'); fx.boom(st, 'spark', NX, 42, { n: 24, colors: ['#ffffff', P.light(mine, 0.5)] }); fx.punch(st, NX, 42, 1.08); X.say(last ? 'Five walls, no Norman. It is his best work.'.replace('Five', ['', '', '', 'Three', 'Four', 'Five', 'Six'][total] || 'All') : ['Norman is gone. His hat is not.', 'Who said that? There is nobody here.', 'Gone. Please ignore the hat.', 'A perfect hiding spot. With eyes.', 'You see a wall. Norman sees you.'][wall % 5]); draw();
+-          X.sk.after(900, function () { if (!act) return; swirl += 1; act.shut = true; fx.note(st, lim(NX - 9, 12, 84), 40, 'Shh.', '#ffffff'); draw(); }); if (last) fx.finale(X, ['#e23b2e', '#ffd238', '#2b74d8', '#35ad62']);
+-        });
+-      }
++      miss: function () { var a = r.pick ? r.tins[d.pick][0] : d.a, b = r.pick ? r.tins[d.pick][1] : d.b, f = a / (a + b), half = Math.abs(f - want) < 1e-9; X.say('One, two, three. Ready or not!'); show({ won: false, half: half, c: half ? paint(pr(), want) : shade(a, b), tell: tell() }); X.later(8200, function () { act = null; X.say(X.askFor()); }); },
++      win: function () { var end = X.index === X.total - 1, c = paint(pr(), want); X.say('One, two, three. Ready or not!'); show({ won: true, c: c, end: ['Gone! And so is the hat.', 'Where did he go? And where are the sunglasses?', 'Nobody here. Just a flying ice cream.', 'Coco is gone. The balloon is hers now!', 'All hail King Nobody!', 'Gone!'][X.index % 6]  }); if (end) X.sk.after(fx.calm ? 100 : 4000, function () { fx.finale(X); }); }
+     };
+   };
+ })();
