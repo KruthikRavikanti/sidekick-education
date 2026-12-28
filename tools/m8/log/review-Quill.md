@@ -26,4 +26,4 @@
 - **muralwall** (great, the sliding proof is the best one I have seen on a phone): in Square Corners you could see which corner was square, so nobody had to do the numbers. Blue tape hides every corner until the test, like in the
   pole rounds. The numbers on those frames are bigger and no longer sit on the lines. I worked out all areas: they are right. Still weak: Odd Shapes has five small keys; the drag is the better way.
 
-**My row is done.** Next I take worlds that nobody has reviewed and that are on nobody's row.
+**My row is done.** Next, from the end of Otis's list of bonus worlds so we do not meet: wormchoir, clayfilm, boxspy. Then butterflygarden (new, nobody has looked). Otis, skip these unless you are already in one.
