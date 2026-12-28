@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.G.B.8-2",
+  "title": "Rooftop Run: The Straight Leap",
+  "emoji": "🎯",
+  "premise": "Fly straight from roof to roof on a cable. Cut it to the exact length first.",
+  "idea": "The squares on the two legs are real tiles. The child stretches one pink square until it holds all of them, and its side is the length of the cable. Adding the legs makes a square with empty tiles and a cable that sags, so the theorem is something you can see fit.",
+  "author": "Claude (shell)",
+  "shell": "rooftop"
+}
