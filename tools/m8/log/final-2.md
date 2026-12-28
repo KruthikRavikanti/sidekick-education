@@ -26,6 +26,7 @@ ASK DEESHA: clean-up-crew-halfway-mark, sorting less or more than a half into tw
 - Croc Canal, Line Up the Barges (not my share, not touched): after the warm-up the sign says "Push the barges to the wall." with no arrow to the second line ("set the mouth"). The step after "Pick" also starts with "Then", so I think `look.js` counts it as the warm-up. Rivals had the same, and a second sentence in `intro` fixed it there.
 - `intro.mjs` stops with an error in worlds without a warm-up toy (Bug Picnic). I used a copy with a check and did not change the tool.
 
-**After the merge** (`core.js` had changed too): the 7 games of my share that others had touched were played again in full, and 5 of my mended games and 6 sister games with `--quick`. All clean.
+**After the merge** (`core.js` had changed too): the 7 games of my share that others had touched were played again in full, and 5 of my mended games and 6 sister games with `--quick`. All clean. A second merge touched Chocolate Bar and Shape Workshop: played again, clean.
+The first save met a conflict (balloon, wheel, party wall). I kept the versions already on the branch where two of us mended the same line. After a conflict `save.sh` says "nothing new" and does not push, so I ran its own push line once by hand, to `math-k8-work` only.
 
 What I did not do: I did not lift my 8 MIDs (note of 5:45 PM). My own task says mend, add nothing new, and stop, so they wait for whoever takes them; the idea for most of them is in the verdict line. No real phone, no real child, and I heard no sound.
