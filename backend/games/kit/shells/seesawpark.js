@@ -87,7 +87,7 @@
     var r = X.r, d = X.d, st = X.stage, t = THINGS[r.thing], V = K.view(X, 0, 24, 100, 80, 3), x0 = MID - t.L * U / 2, was = -6, sad = false, c = function () { return HUES[X.memo.kind]; };
     var ang = function () { return clampA((d.heavy - t.W) * 1.5, 6); }, keys = {}, cap = { long: 7, tall: 7, heavy: 8 };
     var step = function (w, dv) { return function () { if (d[w] + dv < 0 || d[w] + dv > cap[w]) { sound('no'); return; } d[w] += dv; d.moved = d.long + d.tall + d.heavy > 0; sad = false; sound(w === 'heavy' ? 'chop' : 'tick'); if (w === 'heavy' && dv > 0) { fx.boom(st, 'dust', 88, 80, { n: 8 }); if (d.heavy === t.W) { sound('ding'); fx.boom(st, 'star', 62, 84, { n: 10 }); } } }; };
-    ['long', 'tall', 'heavy'].forEach(function (w, i) { keys[w] = X.key(KEYOF[w], toolFace(w, X.teach >= 1), 13.5 + i * 24.3, 22.5, false, { long: 'Pull the ribbon: how long', tall: 'Raise the pole: how tall', heavy: 'Add a stone: how heavy' }[w], step(w, 1), 4.6, 111.5, 14); });
+    ['long', 'tall', 'heavy'].forEach(function (w, i) { keys[w] = X.key(KEYOF[w], toolFace(w, true), 13.5 + i * 24.3, 22.5, false, { long: 'Pull the ribbon: how long', tall: 'Raise the pole: how tall', heavy: 'Add a stone: how heavy' }[w], step(w, 1), 4.6, 111.5, 14); });
     X.key('undo', '↩', 87.5, 19, false, 'Put the tools back', function () { d.long = d.tall = d.heavy = 0; d.moved = false; sad = false; sound('pop'); }, 6, 111.5, 14);
     var live = function () { return X.started() && !X.won(); }, setTo = function (w) { return function (v) { d[w] = v; d.moved = d.long + d.tall + d.heavy > 0; sad = false; sound('tick'); X.say(X.askFor()); X.draw(); st.changed(); }; };
     K.touch(st, { x: 4, y: 88, w: 72, h: 13, z: 8, dir: 'h', on: live, at: function () { var q = turnAt(x0 + d.long * U + 3.5, PY + 5.6, ang(), PV, PY); return q; }, value: function () { return d.long; }, want: function (px) { return Math.max(0, Math.min(cap.long, Math.round((px - x0 - 2) / U))); }, set: setTo('long') });
@@ -111,7 +111,7 @@
         s += foot(PV, PY + 2.6, 11, '#e4793c') + swing(was, a, PV, PY, g); was = a;
         if (on) s += banner(r.ask, 74, 34);
         V.set(s);
-        ['long', 'tall', 'heavy'].forEach(function (k) { keys[k].set({ html: '<div class="lk-key' + ((X.teach >= 2 || X.help) && k === r.ask && !on ? ' on' : '') + '">' + toolFace(k, show) + '</div>', w: 22.5, h: 14 }); });
+        ['long', 'tall', 'heavy'].forEach(function (k) { keys[k].set({ html: '<div class="lk-key' + ((X.teach >= 2 || X.help) && k === r.ask && !on ? ' on' : '') + '">' + toolFace(k, true) + '</div>', w: 22.5, h: 14 }); });
       },
       point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved) || X.help)) return null; var other = ['long', 'tall', 'heavy'].some(function (k) { return k !== r.ask && d[k]; }); if (other || d[r.ask] > r.n) return [88, 116]; if (d[r.ask] === r.n) return null; return r.ask === 'long' ? [x0 + d.long * U + 6, 97] : r.ask === 'tall' ? [x0 - 5, PY - d.tall * U] : [64, 116]; },
       miss: function () {

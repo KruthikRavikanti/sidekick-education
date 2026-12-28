@@ -1,0 +1,9 @@
+{
+  "subskillId": "K.G.B.4-1",
+  "title": "Camp Sticks: Toast Every Corner",
+  "emoji": "🔥",
+  "premise": "Every corner needs one marshmallow. Every side needs one stick. How many should we bring?",
+  "idea": "A bare shape hangs over the campfire. The child touches each corner or side, which stays lit so it is not counted twice, and brings that many marshmallows or sticks. Then they jump into place: too few leaves a bare corner, and a corner counted twice leaves one spare that falls in the fire.",
+  "author": "Claude (shell)",
+  "shell": "campsticks"
+}
