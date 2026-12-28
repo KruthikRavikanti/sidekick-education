@@ -22,5 +22,16 @@
   boxstudio capsules choreo freethrow hypeindex marblemayhem piratecrew planelab rivals splashzone streamstats tastetest trackmeet.
 - check.py (full, without --quick) can report "The AudioContext was not allowed to start". It is only the browser's own notice in this machine, no game does anything about it. lesson.mjs skips it already.
 
-**Next for me** (acorncatapult and expedition have no shell yet, I look again later): the bonus worlds nobody has on a row, from the end of the list so Otis and I do not meet:
-capeshop hedgehog onetake planelab zerog goorun ghostpin splashzone goosetuba domino dewlock whaleband switchyard shadowsculpt clockwork boandflo.
+Bonus worlds, on nobody's row:
+- **capeshop** (great, real cloth, a real rival): nothing to mend. The jump against the goose is the best "same edge, more inside" picture I know.
+- **hedgehog** (great): nothing to mend. The sum on the board stays open until he rolls, so nobody can win by watching the number.
+- **onetake** (great, looks like a film): long rules ran into their letter badge, fixed. Every scene has its own short story now.
+- **planelab** (great): questions of three lines cut to two, the how-to line of round 1 shows both sentences.
+- **zerog** (great): Chair Pilot now says what waits in the hatch (pizza, cake). Nothing else to mend.
+- **boandflo** (great): nothing to mend. Every picture teaches without a word.
+
+FEEL: Zero-G Hall, Chair Pilot (`zero-g-hall-chair-pilot`): is steering by speed a thrill, or is it one thing too many to think about?
+FEEL: Seal Show, Hop Back (`seal-show-hop-back`), rounds 3 and 4: is it fun to guess where the seal lands and then watch, or did you miss doing the hops yourself?
+FEEL: Stair Castle, Follow the Rule (`stair-castle-follow-the-rule`): too many taps?
+
+**Next for me** (acorncatapult and expedition have no shell yet, I look again later): clockwork dewlock domino ghostpin goorun goosetuba shadowsculpt splashzone switchyard whaleband.

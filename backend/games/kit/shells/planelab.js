@@ -87,7 +87,7 @@
         return { t: t, s: s, m: m, mean: a, trap: trap, gust: o.gust == null ? -1 : o.gust, fair: o.gust == null };
       },
       data: function () { return { n: 0, at: 0 }; }, action: 'Throw five more', say: function () { return 'Flick the plane 5 times. Then slide the mat to where the next five will land.'; },
-      ask: function (r) { return r.fair ? 'Five calm throws. Where do you lay the mat for the next five?' : 'One throw will catch a gust of wind. Where do you lay the mat for the next five?'; },
+      ask: function (r) { return r.fair ? 'Five calm throws. Where do you lay the mat for the next five?' : 'One throw will catch a gust. Where will the next five land?'; },
       check: function (r, d) { return d.n === 5 && Math.abs(d.at - r.m) <= 1; }, trap: function (r, d) { return d.n === 5 && d.at === r.trap; }, ready: function (r, d) { return d.at > 0; },
       win: function (r) { return r.fair ? 'Nothing wild here, so mean ' + r.mean + ' and median ' + r.m + ' say the same.' : 'The median is ' + r.m + '. The gust dragged the mean to ' + r.mean + ', where hardly anything lands.'; }, why: function (r) { return r.fair ? 'That is only the last throw. Look at the middle of all five.' : 'That is the mean, and the one wild throw pulled it over. Put the mat where most of them land.'; },
       steps: function (r, slip) { var v = slip ? r.trap : r.m, out = [{ tap: 'toss', times: 5 }]; if (Math.floor(v / 5)) out.push({ tap: 'far', times: Math.floor(v / 5) }); if (v % 5) out.push({ tap: 'right', times: v % 5 }); return out; },
@@ -131,7 +131,7 @@
   S.shell.add('planelab', function (spec) {
     var of = function (G) { return KIND[G.r.kind]; };
     return K.build('planelab', spec, {
-      picks: ['⭐', '🌈', '🍀', '🪶', '🎯', '🌙'], pickKey: 'stickers', pickLabel: 'Put this sticker on the paper', lines: ['Pick a sticker for your paper.', 'Fold it! Tap 3 times.'], intro: 'Pick a sticker for your paper.', emoji: '✉️', done: 'All the mail is out.', last: 'Last flight. No help this time.', askSize: 3.9, cheerAt: [50, 34],
+      picks: ['⭐', '🌈', '🍀', '🪶', '🎯', '🌙'], pickKey: 'stickers', pickLabel: 'Put this sticker on the paper', lines: ['Pick a sticker for your paper.', 'Fold it! Tap 3 times.'], intro: 'Pick a sticker for your paper. Then fold a plane.', emoji: '✉️', done: 'All the mail is out.', last: 'Last flight. No help this time.', askSize: 3.9, cheerAt: [50, 34],
       read: function (o, n) { if (!KIND[o.kind]) fail('planelab', n + ' needs a `kind`: mail or mat'); var r = KIND[o.kind].read(o, n); r.kind = o.kind; return r; },
       data: function (G) { return of(G).data(G.r); }, say: function (G) { return of(G).say(G.r); }, ask: function (G) { return of(G).ask(G.r); }, action: function (G) { return of(G).action; }, win: function (G) { return of(G).win(G.r); }, why: function (G) { return of(G).why(G.r); }, steps: function (G, slip) { return of(G).steps(G.r, slip); },
       how: function (G) { return HOW[G.r.kind](G.r); }, lesson: function (G) { return TEACH[G.r.kind](G.r); },

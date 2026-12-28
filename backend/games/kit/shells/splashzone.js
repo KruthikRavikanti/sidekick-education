@@ -45,7 +45,7 @@
   S.shell.add('splashzone', function (spec) {
     sky = SKY[spec.sky] ? spec.sky : 'day';
     return K.build('splashzone', spec, {
-      picks: ['🦩', '🦆', '🐙', '🐬', '🍍', '🦀'], pickKey: 'floats', pickLabel: 'Put this float in the pool', lines: ['Pick a float for the pool.', 'Fill a balloon. Tap it 3 times.'], intro: 'Pick a float for the pool.', hostLabel: 'The roof captain', emoji: '💦', done: 'The pool is full. Everybody in!', last: 'Last balloon. No help this time.', askSize: 4, cheerAt: [50, 31],
+      picks: ['🦩', '🦆', '🐙', '🐬', '🍍', '🦀'], pickKey: 'floats', pickLabel: 'Put this float in the pool', lines: ['Pick a float for the pool.', 'Fill a balloon. Tap it 3 times.'], intro: 'Pick a float for the pool. Then fill a balloon.', hostLabel: 'The roof captain', emoji: '💦', done: 'The pool is full. Everybody in!', last: 'Last balloon. No help this time.', askSize: 4, cheerAt: [50, 31],
       read: function (o, nm) {
         var r = { m: o.m, b: o.b || 0, kind: o.big != null ? 'park' : 'pull', test: o.test || 0, notes: o.notes || [], towel: !!o.towel, trap: o.trap };
         if (!(o.m > 0) || (o.big == null) === (o.pool == null)) no(nm + ' needs `m` and one of `big` or `pool`');

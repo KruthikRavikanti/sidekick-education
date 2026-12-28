@@ -10,9 +10,9 @@ Sidekick.game(Sidekick.shell({
   tag: "rate_taken_for_start",
   rounds: [
     { marks: [[3, 1], [4, 2]], as: ["rule", "table"], t: 2 },
-    { marks: [[2, 4], [1, 6]], as: ["rule", "words"], words: [null, ["Basil waits on floor 6.", "Then he goes up", "1 floor each second."]], t: 3 },
-    { marks: [[-1, 9], [1, 3]], as: ["rule", "graph"], t: 4 },
-    { marks: [[4, 0], [2, 3]], as: ["rule", "table"], rows: [null, [1, 2, 3]], t: 2, why: "The table starts at second 1. Step back once to find second 0." },
+    { marks: [[2, 4], [1, 6]], as: ["rule", "words"], words: [null, ["Basil waits on floor 6.", "Then he goes up", "1 floor each second."]], t: 3, ask: "Basil only talks in sentences. Where does each one start?" },
+    { marks: [[-1, 9], [1, 3]], as: ["rule", "graph"], t: 4, ask: "Basil drew his script this time. Where does each one start?" },
+    { marks: [[4, 0], [2, 3]], as: ["rule", "table"], rows: [null, [1, 2, 3]], t: 2, ask: "The first page is missing. Where does each one start?", why: "The table starts at second 1. Step back once to find second 0." },
     { alt: [
       { marks: [[2, 5], [-2, 8]], as: ["table", "rule"], rows: [[1, 2], null], t: 2 },
       { marks: [[-3, 7], [2, 4]], as: ["words", "rule"], words: [["Olive starts on floor 7", "and goes down", "3 floors each second."], null], t: 2 },

@@ -10,13 +10,13 @@ Sidekick.game(Sidekick.shell({
   tag: "only_the_x_value",
   rounds: [
     { shot: [[2, 1], [-1, 7]] },
-    { shot: [[3, 0], [1, 4]] },
-    { shot: [[1, 1], [-2, 10]] },
-    { shot: [[1.5, 1], [0, 7]], why: "Basil waits on floor 7 the whole time. Olive must get there: when, and where." },
+    { shot: [[3, 0], [1, 4]], ask: "Olive is late, but fast. When do they meet, and on which floor?" },
+    { shot: [[1, 1], [-2, 10]], ask: "No lines in this script. When do they meet, and on which floor?" },
+    { shot: [[1.5, 1], [0, 7]], ask: "Basil will not move. When does Olive reach him, and where?", why: "Basil waits on floor 7 the whole time. Olive must get there: when, and where." },
     { alt: [
-      { shot: [[1, 1], [-1, 9]] },
-      { shot: [[2, 2], [-1, 8]] },
-      { shot: [[1, 3], [-2, 9]] }
+      { shot: [[1, 1], [-1, 9]], ask: "The final scene. No second take. When do they meet, and where?" },
+      { shot: [[2, 2], [-1, 8]], ask: "The final scene. No second take. When do they meet, and where?" },
+      { shot: [[1, 3], [-2, 9]], ask: "The final scene. No second take. When do they meet, and where?" }
     ] }
   ]
 }));
