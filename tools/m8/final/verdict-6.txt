@@ -17,7 +17,7 @@ ghost-pinball-aim-at-the-mirror | FAB | A bank shot at a reflection. The mirror 
 goat-climb-count-back | FAB | Hop down the ledges; an owl opens when you stop one hop early.
 growth-check-make-it-bend | GOOD | Shaping a film into a curve is clever. The long how-to line needs a reader.
 hotel-elevator-add-the-tens | FAB | was MID, you pull a glass elevator up a tall hotel, a floor is a ten, a penguin in the bath opens the other doors
-ice-palace-two-rooms | GOOD | Counted-twice cubes glow purple, wonderful. Two rooms and then a total are many controls.
+ice-palace-two-rooms | GOOD | Counted-twice cubes glow purple, wonderful. Round 1 is one room, round 2 both, and only then the total, which wakes up when the palace is covered.
 launch-line-write-the-rule | GOOD | Deesha likes it. The rule really launches, the tiles are plain.
 light-board-always-even | GOOD | Cut the wall, then every size is tested: a proof for kids. The words are hard.
 magic-carpet-loom-split-and-sew | FAB | Snip a big times problem into two easy ones, count empty mouse seats, fly.

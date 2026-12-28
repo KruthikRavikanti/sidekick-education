@@ -3,7 +3,7 @@
   "title": "Ice Palace: Two Rooms",
   "emoji": "🏰",
   "premise": "Every palace is two ice rooms stuck together. Fit a blue room and a pink room. Never count a cube twice!",
-  "idea": "The child stretches a blue room and a pink room over an L-shaped palace drawn in unit cubes. Cubes that lie in both rooms turn purple and say x2, so counting the shared part twice can be seen before the total is slid into place.",
+  "idea": "The child pulls one room, then two, over an L-shaped palace drawn in unit cubes, and only then slides the total. Cubes that lie in both rooms turn purple and say x2, so counting the shared part twice can be seen before the total is slid into place.",
   "author": "Claude (shell)",
   "shell": "icepalace"
 }

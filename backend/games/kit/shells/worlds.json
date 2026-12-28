@@ -13527,7 +13527,7 @@
     ]
    },
    "join": {
-    "does": "Stretch two rooms over an L-shaped palace with no cube in both, then slide to the total.",
+    "does": "Stretch two rooms over an L-shaped palace with no cube in both, then slide to the total. Round 1: `built: true, sum: false` (one room stands, the palace adds up). Round 2: `sum: false`. `rooms` names the two rooms.",
     "keys": [
      "kind",
      "a",
