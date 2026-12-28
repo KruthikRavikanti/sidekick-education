@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.SP.C.5-2",
+  "title": "Capsule Machine: Unlikely Is Not Never",
+  "emoji": "🛸",
+  "premise": "Every machine needs a word: impossible, unlikely, even chance, likely or certain. Tag them, then run them.",
+  "idea": "The child drags a word onto each machine by looking at how much of the dome is gold, or at a chance such as 0.1. Then the machines run. Tag 1 of 10 as impossible and the machine drops a gold capsule on the spot: unlikely things do happen.",
+  "author": "Claude (shell)",
+  "shell": "capsules"
+}
