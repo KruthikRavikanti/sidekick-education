@@ -3773,7 +3773,7 @@
     ]
    },
    "lanes": {
-    "does": "Set both ends of the second lane after a move, then see if the two lanes ever meet. Lanes sit 1 to 4 tiles apart.",
+    "does": "Set both ends of the second lane after a move, then see if the two beams ever cross. Lanes sit 1 to 4 tiles apart. `held: 1` leaves only one end loose, best for round 1.",
     "keys": [
      "lanes",
      "space",

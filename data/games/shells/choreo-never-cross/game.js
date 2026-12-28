@@ -10,7 +10,7 @@ Sidekick.game(Sidekick.shell({
   tag: "parallel_lines_cross",
   crews: ["🌊", "🔥", "⭐", "🌙", "🍉", "🌸"],
   rounds: [
-    { lanes: [[-5, 1], [-1, 1]], space: 3, move: { slide: [5, -5] }, trap: [3, 2] },
+    { lanes: [[-5, 1], [-1, 1]], space: 3, held: 1, move: { slide: [5, -5] }, trap: [3, 2] },
     { lanes: [[-5, 2], [-1, 2]], space: 2, move: { turn: 90, at: [0, 0] }, trap: [2, 3] },
     { lanes: [[-4, -3], [-1, 1]], space: 2, move: { flip: "v", at: 0 }, trap: [2, 1], why: "The flip leans both lanes the other way. They still start 2 apart and end 2 apart." },
     { lanes: [[-4, -4], [0, -4]], space: 3, move: { turn: 135, at: [0, 0] }, trap: [4, 3], why: "Both lanes turned by the same amount. Count the tiles between them at each end." },

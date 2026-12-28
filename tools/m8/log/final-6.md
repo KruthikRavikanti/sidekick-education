@@ -21,7 +21,7 @@ After that I played all 21 games of Cold Front, Melon Ninja, Penguin Pool, Rewin
 - `intro.mjs` stops with an error in Fence the Farm and Mountain Road, because their warm-up key is not called `play`. Only the camera, not the games.
 
 ## Still weak
-- UNCLEAR: choreo-never-cross, the keys say A−, A+, B−, B+, and a child would not get what A and B move before trying them.
+- MENDED (was unclear): choreo-never-cross, the keys said A−, A+, B−, B+. Now round 1 has one loose dancer, and each key is a picture of the dancer it moves with an arrow.
 - UNCLEAR: turtle-trek-equal-hops, three jobs in one round: how long is a hop, how many hops, then write the number.
 - UNCLEAR: ice-palace-two-rooms, a child stretches two rooms and then also dials a total. The total could wait until both rooms fit.
 - FEEL: stair-castle-follow-the-rule, is copy, press, next four times in a row fun or long?
