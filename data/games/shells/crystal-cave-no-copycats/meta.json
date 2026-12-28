@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.NF.B.3-2",
+  "title": "Crystal Cave: No Copycats",
+  "emoji": "💎",
+  "premise": "The cave friends eat crystals. They all get the same amount, but never the same pieces!",
+  "idea": "The same crystal, 5/6, lies in front of two friends. The child taps the lines between shards to crack each one, and the pieces write their own sum: 1/6 + 4/6 for Nib, 2/6 + 3/6 for Nub. Friends with the same pieces call each other copycats, so a second way has to be found.",
+  "author": "Claude (shell)",
+  "shell": "crystalcave"
+}

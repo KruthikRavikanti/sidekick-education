@@ -14,3 +14,11 @@
 - Weak: in Load Every Ferry the loads on 6 ferries are tiny colored blocks; the number on each ferry's board carries it.
 - Weak: in The Spyglass with 256 boats the blocks of ten are 3 units wide, so a finger lands near it and the +10 and -10 keys do the rest.
 - Weak: Full Boats Only is easy to finish by swiping until the boat will not go. That is the idea, but it does not ask the child to write r 3 alone.
+
+## Crystal Cave (crystalcave.js), 6 games
+- No Copycats (4.NF.B.3-2), Crack a Whole One (4.NF.B.3-3), Copy the Shard (4.NF.B.4-1), Tip the Carts (4.NF.B.4-2), One Cut Fits Both (5.NF.A.1-1), Same Shards First (5.NF.A.1-3).
+- My change to the plan: No Copycats is about three friends who eat the same amount but never the same pieces.
+- Weak: 1 + 4 and 4 + 1 count as the same way (the friend says copycat). A teacher could see it the other way.
+- Weak: in Tip the Carts the shards on a cart are drawn narrower than in the rack; only the rack is to scale. The rack is a choice of two.
+- Weak: One Cut Fits Both needs 19 to 23 taps in the last round; a slide over the picture turns the wheel faster. Any cut that fits both is right (12 or 24).
+- Same Shards First is the longest job of all my games: turn the wheel, then crack, then take out.
