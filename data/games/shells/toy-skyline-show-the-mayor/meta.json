@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.NBT.B.9-1",
+  "title": "Toy Skyline: Show the Mayor",
+  "emoji": "🏗",
+  "premise": "Mayor Duck asks: how does it work? Do not tell him. Show him with the crane!",
+  "idea": "The child explains by building: two small houses stand at the back, and a crane sets down a row for every ten and a brick for every one. Using bricks for the tens gives a silly tiny tower. Later rounds pull tens off, or build the same number again with one row less and ten bricks more.",
+  "author": "Claude (shell)",
+  "shell": "toyskyline"
+}
