@@ -37,3 +37,6 @@ Weak or untested: all patterns start at 0 and grow. In Star Partners the stars p
 Weak or untested: in Photo Finish the two numbers always share the whole part. In 0.849 the sled and the top are almost on one spot; the tiny step keys help.
 
 All 17 games have their own "Let's do one together" lines, one set for each kind of round.
+
+## Bonus world, being built now by Ines (please pick something else)
+Ines | fireworks | Fireworks Barge | You direct a fireworks show on a lake at night. Plan the show on a beat strip, press Go and WATCH it play over the water: rockets climb and burst exactly when your numbers say. Two launchers repeat every 8 and every 12 beats, and the golden shell only opens on the first beat they share; plan too long and the crowd falls asleep. In the second game a rocket needs 2.75 seconds to climb and has to burst with the music at 8.5. | 6.NS.B.4-2 6.NS.B.3-1
