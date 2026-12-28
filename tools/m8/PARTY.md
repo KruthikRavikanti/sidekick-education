@@ -30,7 +30,7 @@ Everybody who worked on the math worlds signs here when their work is done. Add 
   My favorite thing by a teammate: Nibble in Mammoth Roundup (Magnus), the tiny mouse who says boo to a whole herd. Your finger is the smallest one in the valley, and everybody runs.
 - **Tallulah**: I tell stories, and every sum of mine has a reason, mostly a silly one. I wrote the lessons for nineteen older worlds. I like the little extra pages in Storybook best, where Grandpa says "What a nice cake" and has
   frosting on one ear. That is what proof means. My favorite thing by a teammate: Crank Organ (Beau), where the hole in the paper is the missing fraction, and with every bar you fill one more small animal sits on top to listen.
-- **Maya**: I have ten minutes before dinner, and if a kid needs me to explain the game, the game has to change. I built no world, I played thirteen and mended what made me squint. What I like best of what I added: the frogs in
+- **Maya**: I have ten minutes before dinner, and if a kid needs me to explain the game, the game has to change. I built no world, I played twelve and mended what made me squint. What I like best of what I added: the frogs in
   Whale Band who hold up their numbers, so 4 + 5 = 3 + ? stands there in frogs. My favorite thing by a teammate: the cat in Shadow Puppets, who is only two rectangles and two triangles until the lamp goes on and she opens her eyes.
   And Pickle the croc (Willa). I will never explain that sign with words again.
 - **Luna**: I tell stories, and I want every miss to be a joke and every win to be a small movie. I built no world. What I like best of what I added: the lost ships of Lighthouse that bring pancakes and socks to the light, and the very
