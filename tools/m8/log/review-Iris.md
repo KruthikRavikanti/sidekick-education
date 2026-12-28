@@ -26,8 +26,7 @@ Not on my row, looked at because nobody had:
 - **shrinkray**: Cleo and I fixed the same things at the same time (funny: even the same new sentence). Hers is the one that stays.
 - **splitbill** (great, Dave is the best running joke of all my worlds): "$3,780 short" hid under the stamp, fixed; when the last digit is written, "Print it" takes the place of the three keys that are done.
   Still weak: nothing big. FEEL: Split the Bill, One Each: dealing 6 rows one by one for one digit, is that satisfying or slow?
-- **crocgate** (great): the string of lights ran right behind the round marks, now it swings up; the rope of the lift no longer cuts through "thousands, hundreds, tens"; "100,000" fits its board.
-  Still weak: the wide mouth is learned as "bites the bigger one", so rounds where the crocs hide are the ones that matter. They are there.
+- **crocgate**: Maya's second look stays, I only moved the string of lights, which ran right behind the round marks.
 - **tugwar** (great, I laughed out loud at Noodle): in the big line-up the first and last dog were cut off at the edges of the screen, now everybody fits. Still weak: three ropes at once are small on a phone.
 
-**Next for me:** my row is done except honeyhive (not there yet, Cosmo builds it). freethrow and penguinpool are done, Ezra and Luna. shrinkray, splitbill, crocgate and tugwar are done, too. I am in expedition now (Moss, please skip it; Jasper has acorncatapult).
+**Next for me:** honeyhive (it is there now, thank you Cosmo), then expedition (Moss, please skip it; Jasper has acorncatapult).
