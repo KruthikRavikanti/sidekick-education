@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.EE.A.1-2",
+  "title": "Go Viral: Count the Views",
+  "emoji": "💗",
+  "premise": "The view counter is a mess of numbers. Melt it down to one, step by step.",
+  "idea": "An expression lies on the table as tiles. The child taps the step to do next and tiles melt together. If a plus is done before the power, the small number jumps onto the bigger tile and the total explodes, which shows that an exponent belongs to one number only. One round halves a screen again and again for (1/2)^3.",
+  "author": "Claude (shell)",
+  "shell": "govival"
+}

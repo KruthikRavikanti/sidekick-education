@@ -24,3 +24,12 @@ The night sky over the city is the coordinate plane. A crowd by the river holds 
 - One Laser (6.G.A.3-1): one line through the listed corners and back; out of order it is a bow tie. Extra drones hover at swapped points.
 - Light Tubes (6.G.A.3-2): no grid; stretch a tube to fit between two coordinates. One too long pushes the other drone away.
 Weak: numbers on the axes are about 13 px on a small phone. In Lights On a child could aim for a nice shape instead of the numbers, but the lines only show after the lights go on.
+
+## Go Viral (govival.js, 4 games)
+A golden city at sunset and one silly post. A power is a wave of sharing: everyone who has it tells the same number of others.
+- Waves of Sharing (6.EE.A.1-1): "Everyone shares × 3" grows a tree of 81 phones, "Only I share + 3" stops at 12. Two rounds write a long product as a power.
+- Count the Views (6.EE.A.1-2): tap the step to do next, tiles melt together; add too early and the small number lands on the bigger tile. One round halves a screen for (1/2)³.
+- Join the Waves (8.EE.A.1-1): powers are film strips, one frame per factor; join them or undo frames. Hidden exponent 1 and an answer of 10¹ are in.
+- Rewind (8.EE.A.1-2): step back from 5² to 5⁰ and on into the screen; −9 phones are ghosts, 0 is "404".
+Weak: small raised figures above 3 use the phone's own font. The writing rounds of Waves of Sharing are two number wheels, the least hands-on part of the world.
+Lessons ("Let's do one together") are written for all kinds of rounds in my four worlds.
