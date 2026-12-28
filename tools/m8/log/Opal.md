@@ -12,3 +12,10 @@ One arcade cabinet after midnight. Long bars are x, squares are 1, hollow red ti
 - Flip the Box (7.EE.A.1-2): rounds 1 and 2 copy the box and sweep a minus beam over it (stop after the bars and the sign keeps the slip). From round 3 the child calls the answer first by pulling bars and squares to the minus or plus side of 0, with 5 - (2x + 3) in there.
 - One Rectangle (7.EE.A.1-3): fold bars and squares until both blocks have the same height and lock into one rectangle. Folding only the bars writes 3(2x + 9).
 - Weak or untested: in Shorter Signs the sign adds up the tubes for the child, so the arithmetic is done with the hands, not written. Only halves, no thirds or decimals. Flip the Box has no fraction outside the brackets.
+
+## Scout Report (scoutreport.js), grade 6, 3 games. The light one: a glass rooftop at sunrise
+The Midnight League plays Moonball. Every finished report signs one odd player (Moth, Echo, Socks, Tuesday, Glitch). Games are balls on a glass beam that really tips.
+- The Fair Share (6.SP.A.3-1): slide the pivot until the beam is level (mean), flag the tallest stack (mode), then build games with a given mean where that score never happened. After a win the balls slide to the mean: the fair share.
+- Steady or Wild (6.SP.A.3-2): close two glass walls on the lowest and highest game and read the tape; Echo scores the same every time, so 0. Then change the spread while the center stays.
+- One Wild Night (6.SP.B.5-4): drag one ball away and the mean chases it, the median stays. Then hang a mean or median tag on real number lines.
+- Weak or untested: spread is only the range here, no IQR or MAD. In the reports each line is a two-way choice (three lines together). A child can level the beam by trying, without adding up.
