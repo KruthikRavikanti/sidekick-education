@@ -65,7 +65,7 @@
 
   S.shell.add('choreo', function (spec) {
     return K.build('choreo', spec, {
-      picks: ['🔥', '⭐', '🌙', '🍉', '🌊', '🌸'], pickKey: 'crews', pickLabel: 'Pick this crew', lines: ['Pick your crew.', 'Drop the beat. Tap the record 3 times.'], intro: 'Pick your crew.', hostLabel: 'The choreographer', emoji: '🪩', done: 'The whole block saw that.', last: 'Last move. No help this time.', askSize: 4, cheerAt: [50, 31],
+      picks: ['🔥', '⭐', '🌙', '🍉', '🌊', '🌸'], pickKey: 'crews', pickLabel: 'Pick this crew', lines: ['Pick your crew.', 'Drop the beat. Tap the record 3 times.'], intro: 'Pick your crew. Then tap the record 3 times.', hostLabel: 'The choreographer', emoji: '🪩', done: 'The whole block saw that.', last: 'Last move. No help this time.', askSize: 4, cheerAt: [50, 31],
       read: function (o, nm) {
         var r = { kind: o.pole ? 'pole' : o.fan != null ? 'fan' : o.lanes ? 'lanes' : o.steps ? 'steps' : o.spin ? 'spin' : '', move: o.move, trap: o.trap }, i;
         if (!r.kind) no(nm + ' needs one of pole, fan, lanes, steps, spin');
@@ -119,7 +119,7 @@
           return last.slide ? ['Follow one dancer: from A to the teal A.', 'Count every tile A crosses: ' + w[0].slice(6) + '.', 'The others move the same way. That is the whole card.'] : last.flip ? ['A and the teal A sit the same distance from one line.', 'That line is the mirror. Here it is ' + w[0].slice(10) + '.', 'So the card says: ' + low(w[0]) + '.'] : ['Everyone swings round one point. Here it is ' + spot(last.at) + '.', 'A swings to the teal A: ' + Math.abs(last.turn) + '° ' + (last.turn > 0 ? 'counterclockwise' : 'clockwise') + '.', 'A turn needs all three: size, direction and center.'];
         }
         var way = ['right', 'up', 'left', 'down'], k = ((m.turn / 90) % 4 + 4) % 4, i = r.p[0] > 0 ? 0 : 2, j = r.p[1] > 0 ? 1 : 3, x = Math.abs(r.p[0]), y = Math.abs(r.p[1]);
-        return [spot(r.p) + ' means ' + (x ? x + ' ' + way[i] : '') + (x && y ? ', then ' : '') + (y ? y + ' ' + way[j] : '') + '.', 'The turn swings the whole L. ' + (x ? way[i].charAt(0).toUpperCase() + way[i].slice(1) + ' turns into ' + way[(i + k) % 4] + '. ' : '') + (y ? way[j].charAt(0).toUpperCase() + way[j].slice(1) + ' turns into ' + way[(j + k) % 4] + '.' : ''), 'So she lands ' + (x ? x + ' ' + way[(i + k) % 4] : '') + (x && y ? ' and ' : '') + (y ? y + ' ' + way[(j + k) % 4] : '') + ': ' + spot(a) + '.'];
+        return [spot(r.p) + ' means ' + (x ? x + ' ' + way[i] : '') + (x && y ? ', then ' : '') + (y ? y + ' ' + way[j] : '') + '.', 'The turn swings the whole L. ' + (x ? way[i].charAt(0).toUpperCase() + way[i].slice(1) + ' turns into ' + way[(i + k) % 4] + '. ' : '') + (y ? way[j].charAt(0).toUpperCase() + way[j].slice(1) + ' turns into ' + way[(j + k) % 4] + '.' : ''), 'So she lands ' + [[x, (i + k) % 4], [y, (j + k) % 4]].filter(function (q) { return q[0]; }).sort(function (p, q) { return p[1] % 2 - q[1] % 2; }).map(function (q) { return q[0] + ' ' + way[q[1]]; }).join(' and ') + ': ' + spot(a) + '.'];
       },
       steps: function (G, slip) {
         var r = G.r, out = [], add = function (id, n) { if (n > 0) out.push({ tap: id, times: n }); }, v = slip ? r.trap : r.ans, d0 = r.kind === 'fan' ? [10] : r.kind === 'lanes' ? (r.space > 2 ? [4, 1] : [1, 4]) : [1, 1];
@@ -300,7 +300,7 @@
       // the arm goes along the floor, then up or down: an L that turns as one piece
       var ell = function (a, op, t) {
         var o = pt([0, 0]), e = pt(rot([r.p[0], 0], a)), f = pt(rot(r.p, a)), s = D.line(o[0], o[1], e[0], e[1], '#ffb627', 1.5) + D.line(e[0], e[1], f[0], f[1], '#ff7ab8', 1.5), flat = Math.abs(e[1] - o[1]) < 1 && r.p[0] || Math.abs(e[1] - f[1]) > 1 && !r.p[0], g = a > 1 || a < -1;
-        var put = function (p, q, n, w, c, lie, sg) { return !n ? '' : D.text((p[0] + q[0]) / 2 + (lie ? 0 : sg * 1.7), (p[1] + q[1]) / 2 + (lie ? (sg > 0 ? 5.2 : -1.8) : 1.4), n + (g ? '' : ' ' + w), 3.7, c, lie ? 'middle' : sg > 0 ? 'start' : 'end', '#17081f'); };
+        var put = function (p, q, n, w, c, lie, sg) { if (n && lie && p === o && !g) { var rt = q[0] > p[0] ? 1 : -1; return D.text(p[0] + rt * 4.4, p[1] + (sg > 0 ? 5.2 : -1.8), n + ' ' + w, 3.7, c, rt > 0 ? 'start' : 'end', '#17081f'); } return !n ? '' : D.text((p[0] + q[0]) / 2 + (lie ? 0 : sg * 1.7), (p[1] + q[1]) / 2 + (lie ? (sg > 0 ? 5.2 : -1.8) : 1.4), n + (g ? '' : ' ' + w), 3.7, c, lie ? 'middle' : sg > 0 ? 'start' : 'end', '#17081f'); };
         if (t) s += put(o, e, Math.abs(r.p[0]), r.p[0] > 0 ? 'right' : 'left', '#ffb627', flat, e[1] + o[1] > f[1] + e[1] || !flat && e[0] > f[0] ? 1 : -1) + put(e, f, Math.abs(r.p[1]), r.p[1] > 0 ? 'up' : 'down', '#ff7ab8', !flat, flat ? (e[0] >= o[0] ? 1 : -1) : e[1] > o[1] ? 1 : -1);
         return '<g opacity="' + op + '">' + s + '</g>';
       };
@@ -321,6 +321,18 @@
       body.dance = function (won) { act = { k: 0 }; var goal = won ? 1 : 0.34; run(X, won ? 1300 : 900, function (k) { if (!act) return; act.k = k * goal; V.set(body.draw()); }, function () { if (!won && act) { fx.shake(st, 0.8); } }); };
       body.missLine = function () { return d.x === r.trap[0] && d.y === r.trap[1] && Math.abs(r.turn) !== 180 ? 'Spotlight on nobody. She is turning the other way.' : 'Spotlight on nobody. Watch which way the arm swings.'; };
     }
+
+    // the roof is alive: the pigeon, the pool and the two speakers answer a finger, any time
+    var ruf = function () { X.wave += 1; X.later(2300, function () { X.say(X.askFor()); }); };
+    st.el.addEventListener('pointerdown', function (e) {
+      if (X.demo || X.step() < 2) return; var b = st.el.getBoundingClientRect(), u = b.width / 100, x = (e.clientX - b.left) / u, y = (e.clientY - b.top) / u, bx = 90.5 + (X.index % 2) * 4, n;
+      if (Math.abs(x - bx) < 5 && Math.abs(y - 78.5) < 5.5) {
+        n = X.memo.coo = (X.memo.coo || 0) + 1; sound(n % 5 ? 'toot' : 'yes'); fx.boom(st, 'petal', bx, 77, { n: n % 5 ? 7 : 26, size: 0.9, colors: ['#8b9ab8', '#c3cde0', '#ffffff'] });
+        X.say(['Coo. That was a 4 out of 10.', 'The pigeon would like a solo.', 'The pigeon knows this dance. Badly.', 'Coo. Fine. 6 out of 10.', 'That was its cousin. Same attitude.'][(n - 1) % 5]); ruf();
+        if (n % 5 === 0) fx.fly(st, '', [bx, 78], [8, 32], { html: '<svg viewBox="-5 -5 10 10" style="width:100%;height:100%;overflow:visible">' + bird(0, 0, 1.2, -70, true) + '</svg>', size: 11, high: 22, ms: 1500 });
+      } else if (x > 87 && y > 32 && y < 70) { sound('pop'); fx.boom(st, 'splash', x, y, { n: 20, size: 0.8, colors: ['#c9fbff', '#ffffff', '#54e6dd'] }); }
+      else if (x < 12 && ((y > 37 && y < 47) || (y > 82.5 && y < 92))) { sound('chop'); fx.boom(st, 'ring', 4.6, y < 60 ? 42.5 : 88, { size: 0.8, colors: [C()] }); fx.boom(st, 'ring', 8.6, y < 60 ? 42.5 : 88, { size: 0.8, colors: [C()] }); fx.shake(st, 0.6); }
+    });
 
     /* ---------------------------------------------------------------- the frame */
     var deck = function () { var s = '', i, c = C(), on = X.step() === 1 ? taps : 0; s += D.rect(17, 31, 66, 63, 'rgba(15,0,18,.45)', 5) + D.rect(16, 30, 66, 62, '#241431', 5, 'stroke="#5e3a63" stroke-width=".8"'); for (i = 0; i < 16; i++) { var h = 2 + (on ? ((i * 7 + on * 5) % 6) * 1.1 * (0.5 + on * 0.25) : 0); s += D.rect(20 + i * 3.7, 89.4 - h, 2.4, h, i / 16 < on / 3 ? c : '#4b3556', 0.6); } s += D.circ(46, 58, 23.4, '#0f0616') + '<g' + (on ? ' class="k-spin" style="animation-duration:' + (5 - on) + 's"' : '') + '>' + D.circ(46, 58, 22.6, '#1a0d24'); for (i = 0; i < 6; i++) s += D.circ(46, 58, 10 + i * 2.2, 'none', 'stroke="rgba(255,255,255,' + (0.07 + (i % 2) * 0.05) + ')" stroke-width=".4"'); s += D.poly([[46, 58], [38, 37], [44, 35.4]], 'rgba(255,255,255,.12)') + D.poly([[46, 58], [54, 79], [48, 80.6]], 'rgba(255,255,255,.12)') + D.circ(46, 58, 7.6, c) + D.pic(X.pick(), 46, 57.4, 8) + '</g>'; return s + D.circ(75, 38, 3.4, '#5e4a68') + D.path('M75 38L74 60L' + (62 - on * 1.4) + ' 70', 'none', 'stroke="#e9dcf2" stroke-width="1.5"') + D.rect(59 - on * 1.4, 68.6, 5, 3, c, 0.8) + D.circ(75, 38, 1.6, '#e9dcf2'); };
