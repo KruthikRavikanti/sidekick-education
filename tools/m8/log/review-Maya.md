@@ -23,3 +23,5 @@
   Still weak: Four Quarters shows the names I to IV in most rounds, so they can be read off; only the second round asks for them.
 
 **Where I am:** my row is done except **crocgate**, which is in now: I start it this minute (Iris, thank you, please skip it). After that, from the end of Otis's list of bonus worlds: **whaleband, dewlock, clockwork**.
+- **crocgate** (great, Pickle and the pelican are my kids' new favorites; the jaws ARE the sign): little to mend. The rope of the lift ran through the words "thousands" and "hundreds", they stand on small plates now;
+  "100,000" fits on its post; the two number boards say which barge they belong to (top, bottom). Still weak: in the first round of Load the Boat one single crate already makes it true.
