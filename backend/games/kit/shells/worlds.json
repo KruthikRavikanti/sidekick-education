@@ -18486,14 +18486,16 @@
  },
  "oven": {
   "name": "Bakery Oven",
-  "oneLine": "Two dials show now and the goal. Set the difference on the oven and see if the bake comes out golden.",
+  "oneLine": "Turn the bakery clock with a cat hanging on the long hand while the dough rises, or feed a beaver the wood the oven does not need.",
   "actions": [
-   "add-one",
+   "turn",
+   "drag",
+   "split",
    "aim"
   ],
   "models": [
    "clock",
-   "number-line"
+   "place-value"
   ],
   "topics": [
    "time",
@@ -18507,24 +18509,33 @@
    "kitchen-food"
   ],
   "moods": [
-   "cozy"
+   "cozy",
+   "silly"
   ],
   "tone": "playful",
   "heroes": [
-   "baker"
+   "baker",
+   "a cat on the clock hand",
+   "a beaver"
   ],
   "things": [
-   "oven",
+   "brick oven",
    "clock",
-   "dial",
+   "egg timer",
+   "chick",
+   "dough",
    "bread loaf",
-   "croissant",
-   "cupcake",
-   "counting strip"
+   "thermometer",
+   "logs",
+   "sticks",
+   "twigs",
+   "saw",
+   "beaver",
+   "shop window"
   ],
-  "shows": "The difference is how far it is from one number, or one clock time, to the other.",
+  "shows": "Minutes are how far the long hand travels, over the full hour and on. What is left after feeding away the start is the difference.",
   "bestFor": "elapsed minutes across the hour, subtracting three-digit numbers with regrouping",
-  "notFor": "clock times off the fives, over 115 minutes, numbers over 999",
+  "notFor": "clock times off the fives, over 115 minutes, numbers over 999, sums",
   "swap": {
    "numbers": true,
    "story": true,
@@ -18532,18 +18543,17 @@
   },
   "kinds": {
    "in": {
-    "does": "Two clocks show when a bake goes in and comes out. Set the minutes in between, in fives and tens.",
+    "does": "Turn the long hand from the time the dough goes in to pick-up time. The egg timer counts along at first; later the child counts by fives and winds the egg.",
     "keys": [
      "in",
      "out"
     ],
     "actions": [
-     "add-one",
+     "turn",
      "aim"
     ],
     "models": [
-     "clock",
-     "number-line"
+     "clock"
     ],
     "topics": [
      "time"
@@ -18553,17 +18563,18 @@
     ]
    },
    "from": {
-    "does": "Two number dials show now and what is needed. Set how many more, in ones, tens and hundreds. The game's kind is 'number'.",
+    "does": "Heat is wood: logs 100, sticks 10, twigs 1. Feed the beaver what the oven has already, saw a big one into ten when there are too few, burn the rest. The game's kind is 'number'.",
     "keys": [
      "from",
      "to"
     ],
     "actions": [
-     "add-one",
-     "aim"
+     "drag",
+     "split",
+     "swap"
     ],
     "models": [
-     "number-line"
+     "place-value"
     ],
     "topics": [
      "subtraction"

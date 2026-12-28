@@ -1,5 +1,6 @@
 agent-id-lab-crack-the-case | FAB | Words become a number on real case wheels. Every round has its own job.
-bakery-oven-how-long | MID | Four plus and minus keys. FAB if the child turns the clock hand and minutes run.
+bakery-oven-how-long | FAB | was MID, the child turns the clock hand, a cat hangs on it, dough rises or a brick lands
+oven-heat-how-much-hotter | FAB | was plus and minus, now the child saws logs into sticks and feeds a beaver
 beetle-museum-the-measuring-bench | FAB | Blocks fill the space next to a sleeping beetle, so the difference is a thing you build.
 bug-picnic-same-on-both-blankets | MID | Plus and minus only. FAB if the child leads each ant to its ladybug partner.
 candy-factory-seal-a-box | MID | One tap packs ten, the rest is counters. FAB if the child tips the candies in.
