@@ -34,3 +34,6 @@
 - All my worlds teach with their own `lesson` lines. lesson.py is clean on all 20 games.
 - Fixed a real bug in Pixel Pets and Ferry Dock: a sprite with both `drag` and `tap` also gets a click when a drag ends, so one drag added two.
   Any shell with `drag: true` and `tap` on the same sprite has this. My fix is the small `still(sprite)` helper in my shells. The robot does not see it, because it checks `drag` and `tap` apart.
+
+## Bonus world, being built now by Gus (please pick something else)
+Gus | marblemill | Marble Mill | A wooden marble machine on a workshop wall. Drop sorters (2, 3, 4 or 5 fair chutes) into it, open the trapdoors, pick the cup, press Release and WATCH: every marble rolls, clicks and lands. 2/3 of 12 marbles means 3 fair chutes with 2 doors open. Two sorters in a row multiply fractions: 1/2, then 3/4 of that. The wrong cup runs over or stays half empty. | 5.NF.B.4-1 5.NF.B.4-2 (second games)
