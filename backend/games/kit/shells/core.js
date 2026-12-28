@@ -11,7 +11,7 @@
   'use strict';
   var root = typeof window !== 'undefined' ? window : globalThis;
   var S = root.Sidekick; if (!S) return;
-  var INK = '#054a29', EDGE = '#c9a27c', LINE = '#7d5535';
+  var INK = '#054a29', EDGE = '#c9a27c', LINE = '#7d5535', THEME = null;   // THEME is set by a sleek world (look.js)
 
   var fail = function (shell, text) { throw new Error('shell ' + shell + ': ' + text); };
   var str = function (v) { return String(v == null ? '' : v); };
@@ -74,7 +74,7 @@
   // a badge that pops up for a run of first-try wins
   var cheer = function (stage, sk, n, x, y) {
     if (n < 2) return;
-    var sp = stage.sprite({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:grid;place-items:center;background:#ff8a5c;border:.4cqw solid ' + EDGE + ';border-radius:99px;box-shadow:0 .8cqw 0 ' + EDGE + ';transform:rotate(-4deg);font:700 3.8cqw/1 Fredoka,sans-serif;color:#fff;white-space:nowrap">' + n + ' in a row!</div>', w: 34, h: 9, x: x, y: y, z: 45 });
+    var sp = stage.sprite({ html: '<div class="lk-cheer" style="width:100%;height:100%;box-sizing:border-box;display:grid;place-items:center;background:#ff8a5c;border:.4cqw solid ' + EDGE + ';border-radius:99px;box-shadow:0 .8cqw 0 ' + EDGE + ';transform:rotate(-4deg);font:700 3.8cqw/1 Fredoka,sans-serif;color:#fff;white-space:nowrap">' + n + ' in a row!</div>', w: 34, h: 9, x: x, y: y, z: 45 });
     sp.el.style.pointerEvents = 'none'; sp.pop(); sound('ding'); sk.after(2400, function () { sp.remove(); });
   };
   // a game may bring its own list for a theme (flavors, toys, crew...). A list that is not usable falls back to the shell's own.
@@ -107,7 +107,7 @@
   //        read(o, name, spec) -> r,  data(G) -> start state,  scene(X) -> { draw, point, miss, win, begin, picked },
   //        say(G), ask(G), win(G), action(G), height(G), why(G), steps(G, slip), check(r, d), trap(r, d), ready(r, d), star(G, k)
   //   The state lives in X.d, a plain object kept on a hidden sprite, so check and trap read exactly what the scene wrote.
-  var txt = function (x, y, s, size, fill, anchor, extra) { return '<text x="' + x + '" y="' + y + '" font-size="' + size + '" font-weight="700" text-anchor="' + (anchor || 'middle') + '" fill="' + (fill || INK) + '" font-family="Fredoka,sans-serif"' + (extra || '') + '>' + s + '</text>'; };
+  var txt = function (x, y, s, size, fill, anchor, extra) { return '<text x="' + x + '" y="' + y + '" font-size="' + size + '" font-weight="700" text-anchor="' + (anchor || 'middle') + '" fill="' + (fill || (THEME ? THEME.ink : INK)) + '" font-family="' + (THEME ? 'Lexend,' : '') + 'Fredoka,sans-serif"' + (extra || '') + '>' + s + '</text>'; };
   // lay word chips out in rows: returns [{x, y, w}] for each word, centered rows between x0 and x1
   function flow(words, o) {
     var x0 = o.x0 == null ? 6 : o.x0, x1 = o.x1 == null ? 94 : o.x1, k = o.k || 2.3, pad = o.pad == null ? 3.4 : o.pad, minW = o.minW || 10, gap = o.gap == null ? 1.6 : o.gap, rowH = o.rowH || 12.5, rows = [[]], wsum = 0, out = [], i, w;
@@ -115,6 +115,41 @@
     rows.forEach(function (row, ri) { var tot = row.reduce(function (a, b) { return a + b.w + gap; }, -gap), x = (x0 + x1) / 2 - tot / 2; row.forEach(function (c) { out[c.i] = { x: x + c.w / 2, y: o.y + ri * rowH, w: c.w, row: ri }; x += c.w + gap; }); });
     out.rows = rows.length; return out;
   }
+
+  // ------------------------------------------------------------------ drawing helpers for the newer worlds
+  // view(X, x, y, w, h, z): one picture on the stage, drawn in STAGE UNITS (the same x and y as everything else).
+  //   var V = K.view(X, 0, 26, 100, 68); V.set(svgString) in draw(). It never takes a tap. It is hidden until the play step is done, unless `always`.
+  function view(X, x, y, w, h, z, always) {
+    var sp = X.stage.sprite({ html: '', w: w, h: h, x: x + w / 2, y: y + h / 2, z: z || 3, label: 'The picture' }), was = null; sp.el.style.pointerEvents = 'none'; if (!always) X.g(sp);
+    return { sprite: sp, set: function (svg) { if (svg === was) return; was = svg; sp.set({ html: '<svg viewBox="' + [x, y, w, h].join(' ') + '" style="width:100%;height:100%;overflow:visible">' + svg + '</svg>', w: w, h: h }); } };
+  }
+  // hot(X, id, x, y, w, h, label, fn): a see-through button over a part of the picture. fn runs with the usual guards, then the scene is drawn again.
+  function hot(X, id, x, y, w, h, label, fn, z) { return X.g(X.stage.sprite({ id: id, html: '<div class="lk-hot"></div>', w: Math.max(9.6, w), h: Math.max(9.6, h), x: x, y: y, z: z || 10, label: label, tap: X.act(fn) })); }
+  // sign(text, sub, size): the face of the number sign, for a sprite's html
+  function sign(text, sub, size) { return '<div class="lk-num" style="font-size:' + (size || 5) + 'cqw"><span>' + text + '</span>' + (sub ? '<small>' + sub + '</small>' : '') + '</div>'; }
+  // readout(X, x, y, w, h): a number sign on the stage; .set(text, sub, size)
+  function readout(X, x, y, w, h, z) { var sp = X.g(X.stage.sprite({ html: '', w: w, h: h, x: x, y: y, z: z || 6, label: 'What you made' })); sp.el.style.pointerEvents = 'none'; return { sprite: sp, set: function (t, sub, size) { sp.set({ html: sign(t, sub, size), w: w, h: h }); } }; }
+  var fx2 = function (v) { return Math.round(v * 100) / 100; };
+  // small svg makers. Every one returns a string. `more` is extra attributes, such as 'class="k-pop"' or 'opacity=".5"'.
+  var D = {
+    line: function (x1, y1, x2, y2, c, w, more) { return '<line x1="' + fx2(x1) + '" y1="' + fx2(y1) + '" x2="' + fx2(x2) + '" y2="' + fx2(y2) + '" stroke="' + c + '" stroke-width="' + (w || 0.6) + '" stroke-linecap="round" ' + (more || '') + '/>'; },
+    rect: function (x, y, w, h, c, r, more) { return '<rect x="' + fx2(x) + '" y="' + fx2(y) + '" width="' + fx2(Math.max(0, w)) + '" height="' + fx2(Math.max(0, h)) + '" rx="' + (r || 0) + '" fill="' + c + '" ' + (more || '') + '/>'; },
+    circ: function (x, y, r, c, more) { return '<circle cx="' + fx2(x) + '" cy="' + fx2(y) + '" r="' + fx2(Math.max(0, r)) + '" fill="' + c + '" ' + (more || '') + '/>'; },
+    oval: function (x, y, rx, ry, c, more) { return '<ellipse cx="' + fx2(x) + '" cy="' + fx2(y) + '" rx="' + fx2(rx) + '" ry="' + fx2(ry) + '" fill="' + c + '" ' + (more || '') + '/>'; },
+    poly: function (pts, c, more) { return '<polygon points="' + pts.map(function (p) { return fx2(p[0]) + ',' + fx2(p[1]); }).join(' ') + '" fill="' + c + '" stroke-linejoin="round" ' + (more || '') + '/>'; },
+    path: function (d, c, more) { return '<path d="' + d + '" fill="' + (c || 'none') + '" stroke-linecap="round" stroke-linejoin="round" ' + (more || '') + '/>'; },
+    // words on a picture, with a soft halo so they can be read on anything
+    text: function (x, y, t, size, c, anchor, halo) { return '<g style="paint-order:stroke" stroke="' + (halo || (THEME ? THEME.bg1 : '#fffaf0')) + '" stroke-width="' + fx2((size || 5) * 0.2) + '" stroke-linejoin="round">' + txt(x, y, t, size || 5, c, anchor) + '</g>'; },
+    // a drawn picture (an emoji) inside the picture, centered at x, y
+    pic: function (e, x, y, s, more) { return '<g ' + (more || '') + '><text x="' + fx2(x) + '" y="' + fx2(y + s * 0.42) + '" font-size="' + fx2(s * 0.862) + '" text-anchor="middle">' + e + '</text></g>'; },
+    grad: function (id, stops, flat) { return '<linearGradient id="' + id + '" x1="0" y1="0" x2="' + (flat ? 1 : 0) + '" y2="' + (flat ? 0 : 1) + '">' + stops.map(function (c, i) { return '<stop offset="' + fx2(i / (stops.length - 1)) + '" stop-color="' + c + '"/>'; }).join('') + '</linearGradient>'; },
+    ball: function (id, c1, c2) { return '<radialGradient id="' + id + '" cx=".36" cy=".3" r=".85"><stop offset="0" stop-color="' + c1 + '"/><stop offset="1" stop-color="' + c2 + '"/></radialGradient>'; },
+    arrow: function (x1, y1, x2, y2, c, w, more) { var a = Math.atan2(y2 - y1, x2 - x1), k = (w || 0.8) * 3.2; return D.line(x1, y1, x2 - Math.cos(a) * k * 0.6, y2 - Math.sin(a) * k * 0.6, c, w || 0.8, more) + D.poly([[x2, y2], [x2 - k * Math.cos(a - 0.5), y2 - k * Math.sin(a - 0.5)], [x2 - k * Math.cos(a + 0.5), y2 - k * Math.sin(a + 0.5)]], c, more); },
+    // a stacked fraction centered at x, y
+    frac: function (x, y, a, b, size, c) { size = size || 5; var w = Math.max(String(a).length, String(b).length) * size * 0.62 + 0.8, col = c || (THEME ? THEME.ink : INK); return txt(x, y - size * 0.22, a, size, col) + D.line(x - w / 2, y + size * 0.1, x + w / 2, y + size * 0.1, col, size * 0.12) + txt(x, y + size * 1.02, b, size, col); },
+    // a number line from a to b; o: step (ticks), every (which ticks get a number), fmt(v), color, size, tick
+    numline: function (x, y, w, a, b, o) { o = o || {}; var st = o.step || 1, n = Math.round((b - a) / st), c = o.color || (THEME ? THEME.ink : INK), s = D.line(x, y, x + w, y, c, 0.7), i, v, px; for (i = 0; i <= n; i++) { v = nice(a + i * st); px = x + w * i / n; var big = i % (o.every || 1) === 0; s += D.line(px, y - (big ? 1.8 : 1.1), px, y + (big ? 1.8 : 1.1), c, 0.5); if (big) s += txt(px, y + 3 + (o.size || 4), o.fmt ? o.fmt(v) : v, o.size || 4, c); } return s; }
+  };
   function build(name, spec, cfg) {
     var rounds = Array.isArray(spec.rounds) ? spec.rounds : [];
     if (rounds.length < 3 || rounds.length > 6) fail(name, 'needs 3 to 6 rounds, got ' + rounds.length);
@@ -178,7 +213,7 @@
           };
           var dots = [];
           if (gate) PICKS.forEach(function (e, i) {
-            dots.push(stage.sprite({ id: 'pick' + (i + 1), html: '<div style="width:100%;height:100%;box-sizing:border-box;border-radius:50%;background:#ffffff;border:.4cqw solid ' + EDGE + ';box-shadow:0 .8cqw 0 ' + EDGE + ';display:flex;align-items:center;justify-content:center;font-size:8cqw;line-height:1;cursor:pointer">' + e + '</div>', w: 13.6, h: 13.6, x: 11.5 + i * 15.4, y: pickY, z: 12, label: cfg.pickLabel || 'Pick this one', tap: function () {
+            dots.push(stage.sprite({ id: 'pick' + (i + 1), html: '<div class="lk-pick" style="width:100%;height:100%;box-sizing:border-box;border-radius:50%;background:#ffffff;border:.4cqw solid ' + EDGE + ';box-shadow:0 .8cqw 0 ' + EDGE + ';display:flex;align-items:center;justify-content:center;font-size:8cqw;line-height:1;cursor:pointer">' + e + '</div>', w: 13.6, h: 13.6, x: 11.5 + i * 15.4, y: pickY, z: 12, label: cfg.pickLabel || 'Pick this one', tap: function () {
               if (step !== 0) return; memo.kind = i; step = 1; dots.forEach(function (q) { q.hide(); }); if (playSp) { playSp.show(); playSp.pop(); if (X.pip) X.pip(); } sound('ding'); ask.set(lines[1]); if (hooks.picked) hooks.picked(); X.draw();
             } }));
           });
@@ -221,7 +256,7 @@
     var again = 0, live = function () { return X.gate && X.step() === 1; };
     if (X.teach < 2 && !X.gate) X.g(X.stage.sprite({ id: 'again', emoji: '🎬', size: 8.8, x: 90, y: 15.5, z: 8, label: 'See the trick again, one picture a tap', tap: X.act(function (sp) { again = again >= caps.length ? 0 : again + 1; sound('tick'); sp.pop(); }) }));
     return { at: function () { return again ? again - 1 : Math.min(n, caps.length - 1); }, on: function () { return live() || again > 0; },
-      show: function () { var k = again ? again - 1 : Math.min(n, caps.length - 1); cap.set({ html: live() || again ? '<div style="width:100%;height:100%;box-sizing:border-box;display:grid;place-items:center;text-align:center;padding:0 2cqw;background:#fffdf2;border:.4cqw solid ' + EDGE + ';border-radius:2.6cqw;font:600 ' + (again ? 3.9 : 4.3) + 'cqw/1.15 Fredoka,sans-serif;color:' + INK + '"><span><b style="color:#e8590c">' + (k + 1) + ' of ' + caps.length + '. </b>' + caps[k] + (again ? ' <b style="color:#868e96">(🎬 ' + (again >= caps.length ? 'done' : 'next') + ')</b>' : '') + '</span></div>' : '', w: 94, h: 14 }); } };
+      show: function () { var k = again ? again - 1 : Math.min(n, caps.length - 1); cap.set({ html: live() || again ? '<div class="lk-cap" style="width:100%;height:100%;box-sizing:border-box;display:grid;place-items:center;text-align:center;padding:0 2cqw;background:#fffdf2;border:.4cqw solid ' + EDGE + ';border-radius:2.6cqw;font:600 ' + (again ? 3.9 : 4.3) + 'cqw/1.15 Fredoka,sans-serif;color:' + INK + '"><span><b style="color:#e8590c">' + (k + 1) + ' of ' + caps.length + '. </b>' + caps[k] + (again ? ' <b style="color:#868e96">(🎬 ' + (again >= caps.length ? 'done' : 'next') + ')</b>' : '') + '</span></div>' : '', w: 94, h: 14 }); } };
   }
   // dial(X, opts): the usual three keys that build a number in X.d.n: undo, + big, + small. opts: big (10), small (1), cap (99), y (108), after (fn)
   // touch(stage, o): hands on the picture. A drag, a swipe or a tap on a part of the stage presses the shell's own keys, so
@@ -254,7 +289,7 @@
       set: function (v) { o.set(v); d.n = v; d.moved = v > 0; sound('tick'); X.say(X.askFor()); X.draw(); X.stage.changed(); } });
   }
   // padNote(X, y, big, small): one quiet line under a number pad that says what its keys do
-  function padNote(X, y, big, small) { if (X.teach >= 2) return null; var sp = X.g(X.stage.sprite({ html: '<div style="width:100%;height:100%;display:grid;place-items:center;text-align:center;font:600 3.1cqw/1 Fredoka,sans-serif;color:#3f4c57">Slide the green sign, or tap +' + big + ' and +' + small + '. ↩ goes back.</div>', w: 98, h: 4.6, x: 50, y: y + 9.6, z: 26, label: 'How the number keys work' })); sp.el.style.pointerEvents = 'none'; return sp; }
+  function padNote(X, y, big, small) { if (X.teach >= 2) return null; var sp = X.g(X.stage.sprite({ html: '<div class="lk-note" style="width:100%;height:100%;display:grid;place-items:center;text-align:center;font:600 3.1cqw/1 Fredoka,sans-serif;color:#3f4c57">Slide the ' + (THEME ? '' : 'green ') + 'sign, or tap +' + big + ' and +' + small + '. ↩ goes back.</div>', w: 98, h: 4.6, x: 50, y: y + 9.6, z: 26, label: 'How the number keys work' })); sp.el.style.pointerEvents = 'none'; return sp; }
   function dial(X, opts) {
     opts = opts || {}; var hist = [], d = X.d, big = opts.big || 10, small = opts.small || 1, cap = opts.cap || 99, y = opts.y || 108, after = opts.after || function () {};
     var bump = function (dv) { return function () { if (d.n + dv > cap) { sound('no'); return; } hist.push(d.n); d.n += dv; d.moved = true; sound('pop'); after(); }; };
@@ -264,5 +299,7 @@
     return { point: function (ans) { return d.n === ans ? null : d.n > ans ? [15, y + 7] : ans - d.n >= big ? [48, y + 7] : [85, y + 7]; } };
   }
   function dialSteps(v, big, small) { big = big || 10; small = small || 1; var out = []; if (v >= big) out.push({ tap: 'ten', times: Math.floor(v / big) }); if (v % big) out.push({ tap: 'one', times: Math.round((v % big) / small) }); return out; }
-  S.shell.kit = { fail: fail, str: str, isNum: isNum, nice: nice, mix: mix, chip: chip, tile: tile, subset: subset, clock: clock, hm: hm, toMin: toMin, sound: sound, streak: streak, cheer: cheer, themed: themed, speak: speak, ear: ear, build: build, txt: txt, flow: flow, INK: INK, EDGE: '#c9a27c', LINE: '#7d5535', watch: watch, dial: dial, dialSteps: dialSteps, padNote: padNote, touch: touch, tape: tape };
+  S.shell.kit = { fail: fail, str: str, isNum: isNum, nice: nice, mix: mix, chip: chip, tile: tile, subset: subset, clock: clock, hm: hm, toMin: toMin, sound: sound, streak: streak, cheer: cheer, themed: themed, speak: speak, ear: ear, build: build, txt: txt, flow: flow, INK: INK, EDGE: '#c9a27c', LINE: '#7d5535', watch: watch, dial: dial, dialSteps: dialSteps, padNote: padNote, touch: touch, tape: tape, view: view, hot: hot, sign: sign, readout: readout, D: D,
+    // look(name, o): this world's own look. See KIT.md, "The look". A sleek world also sets the theme that txt and D use.
+    look: function (name, o) { THEME = S.shell.look.add(name, o) || null; S.shell.kit.T = THEME; return THEME; } };
 })();
