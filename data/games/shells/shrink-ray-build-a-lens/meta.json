@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.NF.B.5-2",
+  "title": "Shrink Ray: Build a Lens",
+  "emoji": "🔭",
+  "premise": "Smaller, bigger or just the same? Fill a lens with slices and make every wish come true!",
+  "idea": "Each pet holds a sign: smaller, the same or bigger. The child fills its lens with slices of one fourth. Three slices, 3/4, shrink the pet; four slices are a whole lens and change nothing; a fifth slice starts a second lens and the pet grows. So multiplying is seen as scaling, with 1 in the middle.",
+  "author": "Claude (shell)",
+  "shell": "shrinkray"
+}

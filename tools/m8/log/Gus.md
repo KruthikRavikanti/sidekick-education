@@ -45,3 +45,18 @@ Gus | marblemill | Marble Mill | A wooden marble machine on a workshop wall. Dro
 - Every question in my five worlds now has a reason (the circus is in town, the stew cooks for 3 hours, Frog gets 2/3 of the marbles), and each kind of round has its own `how` lines.
 - Checked last: check.py on all 22 games and lesson.py on all 22, clean. The opening example was looked at in 3 games (Two Sorters, Full Boats Only, The Soup Lift).
 - Not tested: a real phone, a real child, and sound (this machine has none).
+
+## Shrink Ray (shrinkray.js), 5 games
+Doctor Crumb, a hamster with wild hair, and an old movie ray. Load it, zap, and watch every lens do its step.
+- shrink-ray-tiny-doors (4.NBT.A.1-2): one ÷ 10 lens for every place. 700, 70, 7. A looking glass shows whether the pet fits its door.
+- shrink-ray-slab-strip-crumb (5.NBT.A.1-2): a slab is 1, a strip 0.1, a crumb 0.01, true to scale. Pick 1/10 or x 10.
+- shrink-ray-the-zero-hen (5.NBT.A.2-1): lenses slide the digits, Henrietta lays a 0 in each empty place. One round needs no egg.
+- shrink-ray-which-door (5.NF.B.5-1): every pet has a fraction lens. Send it to under, just or over BEFORE the zap.
+- shrink-ray-build-a-lens (5.NF.B.5-2): fill lenses slice by slice so each pet gets smaller, stays, or grows.
+Weak spots:
+- Tiny Doors: the snail is always drawn the same size at the start, 40 cm or 9,000 cm. After one lens it is a speck; that is honest (10 times) but small on a phone.
+- Tiny Doors and the hen can be solved by counting zeros; only the lesson and the slide say why.
+- Slab, Strip, Crumb: a crumb is about 5 pixels wide on a phone. A dashed ring marks the crumbs. "Gone?" is shown for smaller than a crumb.
+- Zero Hen: the green sign shows the finished number while the hen is still laying.
+- Which Door: four pets in one door stand on top of each other; the lens cards stay readable.
+- Build a Lens: any number of slices on the right side of a whole is accepted, on purpose.
