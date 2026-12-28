@@ -7653,7 +7653,7 @@
  },
  "drive": {
   "name": "City Driver",
-  "oneLine": "Drive a taxi block by block across a town grid to the corner a passenger names, like (3, 1).",
+  "oneLine": "Steer a taxi with a finger along the streets of a town grid to the corner a passenger names, like (3, 1).",
   "actions": [
    "steer"
   ],
@@ -7672,21 +7672,24 @@
    "roads-vehicles"
   ],
   "moods": [
-   "adventure"
+   "adventure",
+   "silly"
   ],
   "tone": "playful",
   "heroes": [
-   "a taxi driver",
-   "a passenger"
+   "a taxi with eyes",
+   "a passenger who wants to go home"
   ],
   "things": [
    "taxi",
    "street grid",
+   "street sign",
    "corner",
    "house",
-   "flag"
+   "painted road",
+   "octopus car wash"
   ],
-  "shows": "The first number goes across and the second goes up, so (3, 1) is not (1, 3).",
+  "shows": "Blue blocks go across and pink blocks go up, so (3, 1) is 3 blue and 1 pink, not (1, 3).",
   "bestFor": "finding a point from its two coordinates in the first quadrant",
   "notFor": "negative coordinates, numbers over 6, points with equal numbers, drawing lines or shapes",
   "swap": {
@@ -7696,7 +7699,7 @@
   },
   "kinds": {
    "only": {
-    "does": "Drive from a start corner to the goal corner on a grid of 4 to 7 corners a side, then drop off.",
+    "does": "Steer the taxi from a start corner to the goal corner on a grid of 4 to 7 corners a side, then drop off.",
     "keys": [
      "goal",
      "start",

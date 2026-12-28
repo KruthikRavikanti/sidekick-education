@@ -1,5 +1,5 @@
 // City Driver: Across, Then Up. Skill 5.G.A.2-1.
-// Graphing points in the first quadrant, played as a taxi in a town laid out on a grid.
+// Graphing points in the first quadrant: a finger steers the taxi through a town laid out on a grid. Blue blocks go across, pink blocks go up.
 // Swapping the two numbers, so (3, 5) lands where (5, 3) should be, is the known slip.
 Sidekick.game(Sidekick.shell({
   shell: "drive",
