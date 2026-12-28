@@ -5,7 +5,7 @@ import shutil
 
 import pytest
 
-from backend.games import frame, prompts, shelf
+from backend.games import checks, frame, prompts, shelf
 
 SHELLS = frame.KIT_DIR / 'shells'
 FILES = {path.stem for path in SHELLS.glob('*.js')} - {'core', 'look', 'pieces'}
@@ -120,7 +120,18 @@ def test_the_writer_gets_other_worlds_the_second_time_and_pieces_when_no_world_w
 
 def test_the_writer_reads_the_kit_without_the_notes_on_shells_it_was_not_offered():
     kit = prompts.kit_reference()
-    assert len(kit) < 30_000 and 'each shell' not in kit and 'What every shell understands' in kit and 'What the robot proves' in kit
+    assert len(kit) < 32_000 and 'each shell' not in kit and 'What every shell understands' in kit and 'What the robot proves' in kit
+
+
+def test_the_kits_own_scene_example_is_a_clean_game():
+    code = re.search(r'A complete own scene\..*?```js\n(.*?)```', prompts.kit_reference(), re.S)[1]
+    assert checks.static_issues(code) == [] and frame.shell_assets(code)
+
+
+def test_a_page_with_quarters_does_not_go_to_a_world_without_quarters():
+    page = {'questions': ['You have 2 quarters, 1 dime and 3 pennies. How many cents?', 'A sticker costs 65¢. Which coins can you use?']}
+    assert 'quarter' in shelf.shelf()['worlds']['bank']['notFor']
+    assert shelf.find(SKILLS['2.MD.C.8-2'], page)[0]['world'] == 'coinwash' and shelf.find(SKILLS['2.MD.C.8-2'])[0]['world'] == 'bank'
 
 
 def test_a_repair_knows_the_world_the_game_is_played_in():

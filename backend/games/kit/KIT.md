@@ -234,12 +234,44 @@ stage.add('<svg viewBox="0 0 100 80">' + P.water(0, 56, 100, 24) + P.boat(50, 62
 fx.boom(stage, 'confetti', 50, 30, { n: 20 });     // in onWin
 ```
 
-- `stage.add` returns the element and puts it on layer 1 (`z` changes that). Sprites are above it, so a picture never blocks a finger. To redraw, set the element's `innerHTML` to a new svg.
+- `stage.add` returns the element and puts it on layer 1 (`z` changes that). Layers: `stage.add` 1, zones 2, labels 3, controls 5, sprites 10 and up, so a picture never blocks a finger. To redraw, set the element's `innerHTML` to a new svg.
 - `P.boat(x, y, scale)` stands on (x, y), the middle of its bottom edge, and is 16 wide at scale 1. Each piece in the request says its own size. Colors are 6-digit hex (`'#e4572e'`).
 - Moods for `P.face`, `P.robot` and `P.monster`: `'happy'`, `'wow'`, `'sad'`, `'chew'`, `'sleep'`.
 - `fx.boom` kinds: spark confetti splash smoke star firework ring bubble petal dust ember coin. `fx.weather` kinds: snow rain petals leaves dust embers bubbles fireflies stars confetti.
 - Pieces are only pictures. The things a child moves are still `stage.sprite` and `stage.zone`, so the robot can play the game. A sprite can wear a piece: `{ html: '<svg viewBox="-10 -20 20 22">' + P.robot(0, 0, 0.9, '#58c07a', 'happy') + '</svg>' }`.
-- Fill the whole stage: sky or wall, floor, light, one big character that reacts to every move. Let the picture carry the question, and keep `say` under 14 words.
+- A label stays on one line unless it has a `w` (then it wraps to that width). An empty keypad gives `value` `''` and `number` `NaN`.
+- `P.jar(x, y, w, h, full, color, lid)`: `full` runs from 0 to 1.
+- Fill the whole stage: sky or wall, floor, light, one big character that reacts to every move. Let the picture carry the question, and keep `say` under 14 words (the robot refuses more than 34).
+- The `X` in a few kit notes exists only inside a shell. Pieces marked that way are not offered for an own scene.
+
+A complete own scene. Look at how little it says, and how one drawing is made again after every move:
+
+```js
+const K = Sidekick.shell.kit, { D, P, fx } = K;
+// One picture as big as the stage, drawn again after every move: the boat sinks a little with each crate.
+const sea = (n, mood) => '<svg viewBox="0 0 100 96">' + D.rect(0, 0, 100, 60, '#9fdcff', 0) + P.sun(84, 14, 6) + P.cloud(24, 14, 0.9)
+  + P.water(0, 56, 100, 40) + P.boat(50, 60 + n * 0.7, 2.6, '#e4572e') + P.robot(16, 57, 0.9, '#58c07a', mood) + '</svg>';
+const load = (id, phase, have, want, say, hints) => ({
+  id, phase, height: 96, action: 'Set sail!', say, hints, win: have + ' and ' + (want - have) + ' more make ' + want + '. Off it goes!',
+  setup(stage) {
+    const picture = stage.add(sea(have, 'happy'), { x: 0, y: 0, w: 100, h: 96, id: 'sea' });
+    stage.zone({ id: 'deck', x: 28, y: 22, w: 44, h: 24, look: 'box', color: 'sun', label: 'Deck', layout: 'grid', cols: 4, rows: 2, accepts: 'crate' });
+    stage.zone({ id: 'dock', x: 2, y: 76, w: 96, h: 14, look: 'tray', color: 'leaf', label: 'Dock', showLabel: false, layout: 'grid', cols: 8, rows: 1, accepts: 'crate' });
+    for (let i = 1; i <= have; i++) stage.sprite({ id: 'on' + i, emoji: '📦', size: 10, kind: 'crate', zone: 'deck' });
+    for (let i = 1; i <= 7; i++) stage.sprite({ id: 'c' + i, emoji: '📦', size: 10, kind: 'crate', drag: true, zone: 'dock', label: 'crate ' + i });
+    stage.on('change', () => { const n = stage.get('deck').count; picture.innerHTML = sea(n, n > want ? 'wow' : 'happy'); });
+  },
+  check: (stage) => stage.get('deck').count === want,
+  onWin(stage) { fx.boom(stage, 'splash', 50, 58, { n: 26 }); fx.boom(stage, 'confetti', 50, 30); },
+  solution: () => Array.from({ length: want - have }, (_, i) => ({ drag: 'c' + (i + 1), to: 'deck' })),
+  mistakes: [{ tag: 'counts_the_first_one_again', when: (stage) => stage.get('deck').count === want - 1, say: phase === 'guided' ? 'Start at ' + have + ' and count on for each new crate.' : undefined,
+    steps: () => Array.from({ length: want - have - 1 }, (_, i) => ({ drag: 'c' + (i + 1), to: 'deck' })) }],
+});
+Sidekick.game({ title: 'Captain Bolt\'s Crates', emoji: '⛵', premise: 'Captain Bolt sails when the deck holds just enough crates.', outro: 'Start from what is there and count on.', rounds: [
+  load('three', 'guided', 2, 5, 'Bolt needs 5 crates. 2 are on deck. Bring the rest!', ['Say 2, then count on: 3, 4, 5.']),
+  load('five', 'guided', 3, 7, 'Now 7 crates. 3 are on deck.', ['Start at 3 and count on.']),
+  load('solo', 'solo', 4, 8, 'Last trip: 8 crates. 4 are on deck.', undefined) ] });
+```
 
 ## Game shells: `Sidekick.shell`
 

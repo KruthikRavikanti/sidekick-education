@@ -45,6 +45,8 @@ _READING = [
 _NUMBERS = [('mixed-numbers', r'\d\s+\d+\s*/\s*\d|mixed number'), ('fractions', r'(?<![\d/])\d{1,2}/\d{1,3}(?![\d/])|fraction'), ('percents', r'%|percent'), ('decimals', r'\d\.\d|decimal'), ('negatives', r'(?:^|[\s(=,])[-−]\d|negative|integer'), ('degrees', r'°|degrees?\b'), ('powers', r'\^|exponent|squared|cubed|[²³]'), ('roots', r'√|root'), ('letters', r'\b\d*[xyn]\s*[=+\-−<>]|variable|solve for')]
 _SIZES = [('to-10', 10), ('to-20', 20), ('to-100', 100), ('to-1000', 1000), ('large', 10 ** 12)]
 _COURSES = {'algebra 1': 9, 'geometry': 10, 'algebra 2': 11, '9-10': 9, '11-12': 11}
+# Words that stand in many limits and on many pages without meaning the same thing.
+_VAGUE = set('answer whole over under other two three four five six digit place round length long unit side shape part line picture word story sentence set point table box row piece time group same kind size step left right start end sum total large small each single than real two-digit one-digit three-digit multi-digit two-step'.split())
 _LEAD = [24, 10, 7, 5, 4, 3]   # what a page is mostly about counts far more than what it also touches
 _GRADES = ['K', '1', '2', '3', '4', '5', '6', '7', '8']
 
@@ -125,6 +127,7 @@ def find(subskill=None, homework=None, *, topics=(), actions=(), models=(), numb
     want_topics = list(topics) or page['topics']
     want_numbers = list(numbers) or page['numbers']
     says = _words(words) | page['words']
+    says_all = _stems(page['words'])
     everything, found = shelf(), []
     for name, world in everything['worlds'].items():
         if name in avoid:
@@ -149,6 +152,10 @@ def find(subskill=None, homework=None, *, topics=(), actions=(), models=(), numb
             score += 6 * len(hits) - 7 * (len(want_numbers) - len(hits)) + sum(tag in card['numbers'] for tag in hits)
             if not why:
                 continue
+            # The world's own limits, in words: a page full of quarters does not go to a world that says it has none.
+            clash = says_all & (_stems(_words(world['notFor'])) - _stems(_words(f"{world['bestFor']} {card['does']}")) - _VAGUE)
+            if clash:
+                score, why = score - min(90, 50 + 20 * len(clash)), why + ['its limits rule out: ' + ', '.join(sorted(clash)[:3])]
             apart = _near(grade, card['grades'] or world['grades'])
             score -= 7 * apart if apart > 1 else 2 * apart
             if tone and world['tone'] != tone:
