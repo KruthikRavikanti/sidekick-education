@@ -4,7 +4,7 @@ Our testers were honest: most games are FAB or GOOD, and a small group is MID. N
 What is missing is the hands. **You give each world on your row new hands**: the child does the math on the thing itself, and something silly or beautiful happens because of it.
 
 Read first: `BRIEF.md` (how a shell is built, "Set up"), the top half of `NOTES.md` (what Deesha asked for), `backend/games/kit/KIT.md` from "A magnifying glass" to the end of "Game shells", and one or two worlds everybody loves for how they feel:
-`firefly.js`, `splashzone.js`, `skyline.js` (if the name differs, `shells/WORLDS.md` lists them), `lighthouse.js`, `cuckoo.js`. Then your worlds, their games, and their line in `tools/m8/final/verdict-*.txt`.
+`firefly.js`, `splashzone.js`, `toyskyline.js`, `lighthouse.js`, `cuckoo.js`. Then your worlds, their games, and their line in `tools/m8/final/verdict-*.txt`.
 
 ## What stays
 - The shell's name, its round keys and game keys, its games' skills and traps. Every game that uses the world must still work **with its `game.js` as it is**, or with small changes that make it better.
