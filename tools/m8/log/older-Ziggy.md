@@ -15,3 +15,6 @@
   and the win line spoke of a box when it was a case that got opened.
 - **Sub Shop** (3): the hand first puts the knife where the sub starts, then slides it, whole inches before the half. "Count the spaces, not the lines." For fourths: "4 steps make 1 whole. Do not stop!"
   A "how long is it" round has no twin in the games, so its lesson makes one from another order.
+- **Station Dispatcher and Mile Markers** (2): "The mark at 2:40 is 0 minutes. We did not go yet!", then the train hops one space, to the hour or the hundred, and on. When the round crosses an hour or a hundred, so does the example.
+- **Bug Picnic** (3): in the examples the hand really counts, one tap for each bug, before it packs treats. "It has a number? Then it is done. No seconds!" The two blankets got a reason: every bug needs a partner.
+- **Smoothie Bar** (2): "Halves and thirds? Different sizes!", then count by 2 and by 3 until both hit 6. For equal pieces: "Still fifths! Pouring does not make a piece smaller."

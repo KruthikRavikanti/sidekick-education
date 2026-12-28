@@ -42,16 +42,21 @@
       if (!whole(trap) || trap < 1 || trap > r.max || trap === r.ans || trap === r.start) fail('picnic', name + ' needs a `trap` from 1 to ' + r.max + ' that is not the answer');
       r.trap = trap; return r;
     }
-    function build(o, index, solo, name) {
-      var r = read(o, name), onDone = null, onMissed = null;
+    function build(o, index, solo, name, demo) {
+      var r = read(o, name), onDone = null, onMissed = null, again = false;
       var teach = solo ? 0 : (o.teach == null ? (index === 0 ? 2 : index === 1 ? 1 : 0) : +o.teach);
-      var gate = index === 0 && !solo && spec.play !== false, treat = TREATS[index % TREATS.length];
+      var gate = index === 0 && !solo && !demo && spec.play !== false, treat = TREATS[index % TREATS.length];
       var hints = solo ? [] : (Array.isArray(o.hints) ? o.hints : o.hint ? [o.hint] : Array.isArray(spec.hints) ? spec.hints : spec.hint ? [spec.hint] : []);
       if (!solo && !hints.length) fail('picnic', name + ' is a guided round with no hint');
       var tag = str(o.tag || spec.tag || 'known_slip');
-      var askText = str(o.ask || (r.count ? 'One ' + treat + ' for each bug!' : 'Make them the same!'));
+      var askText = str(o.ask || (r.count ? 'One ' + treat + ' for each bug!' : 'Every bug needs a partner. Make them the same!'));
       var dialTo = function (n) { var d = n - r.start; return d > 0 ? [{ tap: 'more', times: d }] : [{ tap: 'less', times: -d }]; };
-      var steps = function (n) { return (gate ? [{ tap: 'pick1' }] : []).concat(dialTo(n)); };
+      var tapAll = function () { return demo && r.count ? spots.map(function (p, i) { return { tap: 'bug' + (i + 1) }; }) : []; };   // an example counts the bugs first, one tap each
+      var steps = function (n) { return (gate && !again ? [{ tap: 'pick1' }] : []).concat(tapAll(), dialTo(n)); };
+      // the words of the opening example (`how`, what to do) and of a lesson after two misses (`lines`, why)
+      var a = r.ans, d0 = a - r.start, how = r.count ? ['Tap a bug. It gets a number.', { at: a, say: 'Now tap + for treats. One for each bug!' }] : ['The top blanket has ' + a + ' bugs.', { at: 1, say: 'Tap ' + (d0 > 0 ? '+' : '−') + ' until yours has ' + a + ' too.' }];
+      var lines = r.count ? ['Tap one bug, say one number.', a > 10 ? { at: 5, say: 'The row is done. Now the next row!' } : { at: 2, say: 'It has a number? Then it is done. No seconds!' }, { at: a, say: 'The last number was ' + a + '. That is how many!' }, { at: a + 1, say: 'So ' + a + ' treats. One for each.' }]
+        : ['Do not look at the space. Count! Top: ' + a + '. Yours: ' + r.start + '.', { at: 1, say: d0 > 0 ? 'Not enough yet. Call one more!' : 'Too many! One goes home.' }, { at: Math.abs(d0), say: a + ' and ' + a + '. Now every bug has a partner.' }];
       // where the bugs stand: up to ten are scattered, more than ten stand in rows
       var spots = (function () {
         var cells = [], c, row, n = r.ans, rows = n > 10 ? 4 : 3;
@@ -60,12 +65,13 @@
         return mix(cells, name + ':' + n + ':' + index).slice(0, n).map(function (p, i) { return [p[0] + ((i * 7) % 5) - 2, p[1] + ((i * 5) % 5) - 2]; });
       })();
       return {
+        how: how, lines: lines, askNow: function () { return askText; }, gated: gate, comeBack: function () { again = true; this.back = true; },   // after a lesson: no opening step this time, and the help stays on
         id: 'picnic' + (index + 1), phase: solo ? 'solo' : 'guided', action: r.count ? 'Picnic!' : 'Same!', scene: 'paper', height: 118,
         say: o.say || (solo ? 'Last picnic. You can do it!' : gate ? (r.count ? 'Pick your bug. Then one treat for each bug!' : 'Pick your bug. Then make them the same!') : r.count ? 'Tap each bug to count it. Then pack the treats!' : 'Same number on both blankets!'),
         hints: hints.slice(0, 3),
         win: solo ? '' : str(o.win || (r.count ? 'Yes! ' + r.ans + ' bugs.' : 'Yes! ' + r.ans + ' and ' + r.ans + '. The same!')),
         setup: function (stage, sk) {
-          var n = r.start, won = false, wave = 0, started = !gate, marks = [], help = false, lineup = false, fed = null, k;
+          var open = gate && !again, n = r.start, won = false, wave = 0, started = !open, marks = [], help = again, lineup = false, fed = null, k;
           var other = function () { return BUGS[(kind + 1) % BUGS.length]; };
           stage.block({ x: 0, y: 0, w: 100, h: 118, color: 'linear-gradient(#bfe9ff 0%, #dff5ff 18%, #a9dc8f 18%, #8fcf7a 100%)', round: 0, z: 1 });
           stage.sprite({ emoji: '🌼', size: 4.4, x: 5, y: 88, z: 2 }); stage.sprite({ emoji: '🌷', size: 4.6, x: 95, y: 87, z: 2 }); stage.sprite({ emoji: '☀️', size: 6, x: 8, y: 4.6, z: 2, float: true });
@@ -78,7 +84,7 @@
           var cloth = function (c1, c2) { return 'repeating-conic-gradient(' + c1 + ' 0% 25%, ' + c2 + ' 0% 50%) 0 0 / 12cqw 12cqw'; };
 
           // count: one blanket, and every bug is its own sprite so it can be tapped
-          var bugs = [], badge = function () { bugs.forEach(function (b, i) { var at = marks.indexOf(i); b.badge(fed ? (fed[i] ? treat : '') : at < 0 ? '' : (teach >= 1 || help) ? String(at + 1) : '✓'); }); };
+          var bugs = [], badge = function () { bugs.forEach(function (b, i) { var at = marks.indexOf(i); b.badge(fed ? (fed[i] ? treat : '') : at < 0 ? '' : (teach >= 1 || help) ? String(at + 1) : '✔'); }); };
           if (r.count) {
             stage.block({ x: 4, y: 27, w: 92, h: 57, color: cloth('#ffe1e1', '#fff6f6'), border: '#e2543f', round: 4, z: 2 });
             spots.forEach(function (p, i) {
@@ -114,17 +120,17 @@
           var more = stage.sprite({ id: 'more', html: tile('+', true, 5.6), w: 13, h: 13, x: 91, y: 102, z: 9, label: 'One more', tap: function () { turn(1); } });
           // the one choice: which bug. Picking one starts the picnic.
           var dots = [];
-          if (gate) BUGS.forEach(function (e, i) {
+          if (open) BUGS.forEach(function (e, i) {
             dots.push(stage.sprite({ id: 'pick' + (i + 1), html: '<div style="width:100%;height:100%;box-sizing:border-box;border-radius:50%;background:#ffffff;border:.4cqw solid ' + K.EDGE + ';box-shadow:0 .8cqw 0 ' + K.EDGE + ';display:flex;align-items:center;justify-content:center;font-size:8cqw;line-height:1;cursor:pointer">' + e + '</div>', w: 13.6, h: 13.6, x: 11.5 + i * 15.4, y: 102, z: 12, label: 'Pick this bug', tap: function () {
               if (started) return; kind = i; started = true; dots.forEach(function (d) { d.hide(); }); dial.show(); less.show(); more.show();
               bugs.forEach(function (b, j) { b.set({ emoji: BUGS[kind] }); sk.after(60 * j, function () { b.show(); b.pop(); }); });
-              sound('ding'); feel('😀'); ask.set(askText); draw();
+              sound('ding'); feel('😀'); ask.set(askText); draw(); if (made[index].started) made[index].started();
             } }));
           });
-          if (gate) { dial.hide(); less.hide(); more.hide(); }
+          if (open) { dial.hide(); less.hide(); more.hide(); }
 
           for (k = 0; k < total; k++) stage.sprite({ id: 'star' + k, emoji: tally[k] === undefined ? '⚪' : TREATS[k % TREATS.length], size: 3.8, x: 96.6 - (total - 1 - k) * 5, y: 4.4, z: 6, label: 'Picnic ' + (k + 1) });
-          var mark = function (good) { if (tally[index] === undefined) tally[index] = good; };
+          var mark = function (good) { if (demo) return; if (tally[index] === undefined) tally[index] = good; };
           var hand = stage.sprite({ emoji: '👆', size: 8, x: 50, y: 50, z: 25, float: true }); hand.el.style.pointerEvents = 'none'; hand.hide();
           var point = function () {
             if (solo || won || fed || lineup) { hand.hide(); return; }
@@ -132,7 +138,7 @@
             if (!started) at = [15, 110];
             else if (r.count && marks.length < (teach >= 1 ? r.ans : 1)) { for (i = 0; i < r.ans; i++) if (marks.indexOf(i) < 0) { at = [spots[i][0] + 3, spots[i][1] + 7]; break; } }
             else if (r.count ? n === 0 : (teach >= 1 ? n !== r.ans : !moved)) at = [(r.count || n < r.ans ? 91 : 9) + 4, 110];
-            if (at) { hand.show(); hand.moveTo(at[0], at[1]); } else hand.hide();
+            if (at && !demo) { hand.show(); hand.moveTo(at[0], at[1]); } else hand.hide();
           };
           var draw = function () {
             badge();
@@ -169,7 +175,7 @@
             if (r.count) { marks = []; fed = bugs.map(function () { return true; }); bugs.forEach(function (b, j) { sk.after(50 * j, function () { b.pop(); }); }); ask.set(r.ans + ' bugs. ' + r.ans + ' ' + treat + '. Yum!'); }
             else { lineup = true; ask.set(r.ans + ' and ' + r.ans + '. The same! 💃'); }
             draw(); stage.burst(50, 54, ['✨', treat, BUGS[kind]]);
-            K.cheer(stage, sk, K.streak(tally, index), 50, 30);
+            if (!demo) K.cheer(stage, sk, K.streak(tally, index), 50, 30);
             if (index === total - 1) sk.after(1700, function () { var first = tally.filter(function (v) { return v === true; }).length; ask.set('Picnic done! ' + first + ' of ' + total + ' first try.'); stage.burst(72, 6, ['🎉', '⭐', treat]); sk.confetti(); });
           };
         },
@@ -183,12 +189,17 @@
         ready: function (stage) { var d = stage.get('dial'); return !!(d && d.data.started && d.data.moved && d.data.n > 0); }
       };
     }
+    // a sister round for the opening example and for "Let's do one together": the same kind of picnic with other numbers (a small one, so the counting is short), full help, and nothing in it is counted
+    var used = [], sort = function (x) { return x.count ? 'count' : x.match[0] > x.match[1] ? 'more' : 'less'; }, sister = function (i) {
+      var me = used[i], pool = rounds.slice(0, last).concat(rounds[last].alt || []).filter(function (x) { return x !== me && used[0] !== x && sort(x) === sort(me); }).sort(function (x, y) { return (x.count || 0) - (y.count || 0); });
+      return build(Object.assign({}, pool[0] || me, { teach: 2 }), Math.min(i, last - 1), false, 'a lesson', true);
+    };
     var last = rounds.length - 1, made = rounds.map(function (o, i) {
       var solo = i === last, pick = solo && Array.isArray(o.alt) && o.alt.length ? S.pick(o.alt) : o;
       if (solo && Array.isArray(o.alt)) o.alt.forEach(function (v, k) { read(v, 'the last round, variant ' + (k + 1)); });
-      return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
+      used[i] = pick; return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
     });
-    return { title: spec.title, emoji: spec.emoji || '🐜', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🧺', rounds: made };
+    return { demo: sister, title: spec.title, emoji: spec.emoji || '🐜', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🧺', rounds: made };
   }
   S.shell.add('picnic', picnic);
 })();
