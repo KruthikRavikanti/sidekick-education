@@ -5,7 +5,7 @@
    It shows the first stop whose button is on the page (data-tour="..."), so it moves on by itself as
    the parent does each thing. It never blocks the page: clicks go through everywhere but its buttons.
    Only a family with no child yet starts it. Whether it is on lives in this browser (localStorage) and
-   is cleared on log out, so the next new account here gets it too. */
+   is cleared on the log in and sign up screens, so every new family that signs in here gets it. */
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
