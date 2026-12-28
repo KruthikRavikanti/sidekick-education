@@ -35,3 +35,7 @@ number written as 3^2 drops to the bottom line in it. Cause: that line is a flex
   The story of the first Mirror Line round fits on two lines, and the other rounds say what the x is for (it opens the gate). Still weak: Mirror Line has no story after round 1.
 
 **Where I am:** ridegate is done (Moss, skip it please). Now **butterflytwins** and **constellation** from Poppy's row. Poppy, if you are already in one of them, keep it and write it in your log; I look before I save.
+- **butterflytwins** (great, no change needed): Boing is a star, the leaves over the wings make you think before you count, and flowers that wake up show the slip better than words. All sums worked out by hand, all right.
+  Still weak: Moonlight Ball is odd or even, so a guess is right half the time; the lonely guest is the answer to a guess.
+- **constellation** (great): in Star Partners the thread ran through the middle of every pair, so (0, 0) looked like (0-0). Each pair stands on its own little plate now. The night balloon hid behind the question card when it flew high;
+  it is smaller and stays in the sky. "A adds 3" is "A: add 3", like the sign in the picture. Still weak: The Star Lens is two number dials; the towers that fit or do not fit carry it.
