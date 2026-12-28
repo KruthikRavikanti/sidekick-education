@@ -231,17 +231,15 @@ A game that builds its own scene with `Sidekick.game` can use the shared drawing
 const K = Sidekick.shell.kit, { D, P, fx } = K;
 // in setup: every P and D piece returns svg text in stage units, so put them in one svg as big as the stage
 stage.add('<svg viewBox="0 0 100 80">' + P.water(0, 56, 100, 24) + P.boat(50, 62, 1.6) + D.text(50, 12, '3 + 2', 6) + '</svg>', { x: 0, y: 0, w: 100, h: 80, id: 'sea' });
-fx.boom(stage, 'party', 50, 30, { n: 20 });     // in onWin
+fx.boom(stage, 'confetti', 50, 30, { n: 20 });     // in onWin
 ```
 
-`backend/games/kit/shells/pieces.json` lists every piece: what it shows, how to call it, where it stands and how big it is. `P.boat(x, y, scale)` stands on (x, y) and is 16 wide at scale 1.
-Pieces are only pictures. The things a child moves are still `stage.sprite` and `stage.zone`, so the robot can play the game. Pieces marked "inside a world" need a shell.
-
-### Finding a world, a round or a piece by its tags
-
-`backend/games/shelf.py` finds them. `shelf.find(skill, homework)` ranks the worlds for a skill and leans toward the wording and the numbers of the page, `shelf.card(world, kind)` gives the
-blanks of one kind of round with a real example, and `shelf.pieces('boat sea')` finds things to borrow. The tags are written by hand in `shells/worlds.json` and `shells/pieces.json`, with words from `shells/vocab.json`.
-After a new world or game: add its tags to `worlds.json` and run `python -m backend.games.shelf`. A test names every world, kind of round and game that has no tags.
+- `stage.add` returns the element and puts it on layer 1 (`z` changes that). Sprites are above it, so a picture never blocks a finger. To redraw, set the element's `innerHTML` to a new svg.
+- `P.boat(x, y, scale)` stands on (x, y), the middle of its bottom edge, and is 16 wide at scale 1. Each piece in the request says its own size. Colors are 6-digit hex (`'#e4572e'`).
+- Moods for `P.face`, `P.robot` and `P.monster`: `'happy'`, `'wow'`, `'sad'`, `'chew'`, `'sleep'`.
+- `fx.boom` kinds: spark confetti splash smoke star firework ring bubble petal dust ember coin. `fx.weather` kinds: snow rain petals leaves dust embers bubbles fireflies stars confetti.
+- Pieces are only pictures. The things a child moves are still `stage.sprite` and `stage.zone`, so the robot can play the game. A sprite can wear a piece: `{ html: '<svg viewBox="-10 -20 20 22">' + P.robot(0, 0, 0.9, '#58c07a', 'happy') + '</svg>' }`.
+- Fill the whole stage: sky or wall, floor, light, one big character that reacts to every move. Let the picture carry the question, and keep `say` under 14 words.
 
 ## Game shells: `Sidekick.shell`
 
@@ -265,6 +263,20 @@ Sidekick.game(Sidekick.shell({
 }));
 ```
 
+### What every shell understands
+
+The request's `worlds` list the shells that fit this skill, each with its own keys (`howToFill`) and a real example. Every shell also reads these round keys:
+
+- `ask`: what the character on the stage says, the question itself. One or two short sentences, under 70 characters, with the numbers in it. Leave it out and the shell writes its own.
+- `say`: the small instruction line at the top. Nearly always leave it out: the shell knows what the hands have to do.
+- `why`: the reason, said after the known slip and used in the example. It must be true for that slip and those numbers. `win`: one line after the right answer. `hints`: one to three nudges for a guided round, or once for the whole game.
+- `trap`: what a child with the known slip would make (the same kind of value as the answer), and `tag`: the slip's name in snake_case. The trap must never equal the answer.
+- `teach`: 2 shows full help, 1 a little, 0 none. Without it, round 1 has 2, round 2 has 1 and the others 0. `teachMe`: up to 3 short lines the example says in this round. They are said over the example's own numbers, so leave numbers out of them.
+- The last round is the solo round and may be `{ alt: [round, round] }`: one is picked at random.
+
+A shell writes its own `check`, `solution` and mistakes, so give it only its keys. Any emoji from the example's own theme keys has drawn art; other common ones do too.
+
+<!-- each shell: start -->
 **`shootout`: penalty kicks.** Each round is one kick. The answers hang in the goal. The child taps one to aim (the ball
 leans, the keeper edges over), then presses Kick. The right answer scores. The keeper always guards `trap`, so the known
 slip is saved in front of the child, and `why` is what the game says about it. A scoreboard counts goals scored on the
@@ -988,6 +1000,8 @@ in each place. Tapping the bake changes what is baking.
 
 A shell is a game loop, not a skill. It fits any skill where the child chooses one answer and one slip is common. The
 skill must still be the rule that wins: the question has to need the idea, and `trap` has to be the real slip.
+
+<!-- each shell: end -->
 
 ## What the robot proves before anyone plays
 

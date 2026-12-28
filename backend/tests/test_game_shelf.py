@@ -113,9 +113,22 @@ def test_the_writer_gets_other_worlds_the_second_time_and_pieces_when_no_world_w
     skill = SKILLS['7.RP.A.3-2']
     first = prompts.draft_user(skill)
     second = prompts.draft_user(skill, context=[{'title': 'A', 'premise': 'B', 'idea': 'C', 'world': item['shell']} for item in first['worlds']])
-    assert not {item['shell'] for item in first['worlds']} & {item['shell'] for item in second['worlds']} and 'pieces' not in first
+    assert not {item['shell'] for item in first['worlds']} & {item['shell'] for item in second['worlds'] if not item.get('usedBefore')} and 'pieces' not in first and len(second['worlds']) > 1
     algebra = prompts.draft_user({'subskill_id': 'A-REI.C.6-9', 'subject': 'Math', 'grade': 'Algebra 1', 'subskill': 'Solve systems of linear equations by graphing'}, homework={'questions': ['Two boats leave the harbor. When do they meet?']})
     assert algebra['worlds'] and any(item.get('piece') == 'P.boat' for item in algebra['pieces']) and all('inside a world' != shelf.shelf()['pieces'].get(item.get('piece'), {}).get('where') for item in algebra['pieces'])
+
+
+def test_the_writer_reads_the_kit_without_the_notes_on_shells_it_was_not_offered():
+    kit = prompts.kit_reference()
+    assert len(kit) < 30_000 and 'each shell' not in kit and 'What every shell understands' in kit and 'What the robot proves' in kit
+
+
+def test_a_repair_knows_the_world_the_game_is_played_in():
+    class Draft:
+        title, emoji, premise, idea, css, code = 'A', 'B', 'C', 'D', '', "Sidekick.game(Sidekick.shell({ shell: 'fence', rounds: [] }));"
+    assert 'Round keys' in prompts.repair_user(SKILLS['3.MD.D.8-1'], Draft, ['x'])['world']['howToFill'] and prompts.review_user(SKILLS['3.MD.D.8-1'], Draft, None)['world']['shell'] == 'fence'
+    Draft.code = 'Sidekick.game({});'
+    assert 'world' not in prompts.repair_user(SKILLS['3.MD.D.8-1'], Draft, ['x'])
 
 
 def test_a_game_with_its_own_scene_can_borrow_pieces():

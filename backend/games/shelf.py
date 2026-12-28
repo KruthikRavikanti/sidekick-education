@@ -24,7 +24,7 @@ _MATH = [
     ('probability', r'probab|likely|\bchances?\b|sample space|compound event'), ('statistics', r'\bmean\b|median|\bmode\b|quartile|deviation|\bsamples?\b|population|scatter|distribution|variability|outlier|measures? of center|statistical|random'),
     ('pythagorean', r'pythag|hypotenuse'), ('scientific-notation', r'scientific notation|× ?10\^|powers? of (?:ten|10)'), ('systems', r'systems? of|two equations|simultaneous|solve the system'),
     ('transformations', r'reflect|rotat|translat|dilat|transformation|congruen'), ('similarity-scale', r'\bsimilar|scale (?:drawing|factor|model)'), ('volume-surface-area', r'volume|surface area|cubic|unit cubes?'), ('circles', r'circumference|radius|diameter|\bpi\b|π|\bcircles?\b(?! (?:the|all|each|every|any|a|an|one|two|three|your|yes|if)\b)'),
-    ('order-of-operations', r'order of operations|parenthes|bracket|grouping symbol|pemdas|\d\s*[+\-−–]\s*\d+\s*[×÷*]\s*\d'), ('exponents-roots', r'exponent|square root|cube root|\bsquared\b|\bcubed\b|radical|√|\d\^\d|[²³]'), ('irrational-numbers', r'irrational'),
+    ('order-of-operations', r'order of operations|parenthes|bracket|grouping symbol|pemdas|\d\s*[+\-−–]\s*\d+\s*[×÷*]\s*\d'), ('exponents-roots', r'exponent|growth factor|(?:doubl|tripl)\w+ (?:every|each)|square root|cube root|\bsquared\b|\bcubed\b|radical|√|\d\^\d|[²³]'), ('irrational-numbers', r'irrational'),
     ('inequalities', r'inequalit|at least|at most'), ('linear-relationships', r'slope|y ?= ?-?\d*x|linear|y-intercept|rate of change'), ('functions', r'\bfunctions?\b|input|output'), ('coordinate-plane', r'coordinate|ordered pair|quadrant|[xy]-axis|plot (?:the |these )?points?|\(-?\d+, ?-?\d+\)'),
     ('percents', r'percent|%|discount|sales tax|\btip\b|markup'), ('proportions', r'proportion'), ('ratios-rates', r'\bratios?\b|unit rate|\brates?\b|\bper\b|for every'), ('negative-numbers', r'negative|integer|opposite|below zero|absolute value|(?:^|[\s(=])[-−]\d'),
     ('equivalent-fractions', r'equivalent fraction|equal fraction|simplif\w+ (?:the )?fraction|lowest terms|simplest form'), ('fractions', r'fraction|numerator|denominator|(?<![\d/])\d{1,2}/\d{1,3}(?![\d/])|\bone.half|\bthirds?\b|\bfourths?\b|quarter of|eighth|a/b|1/b'), ('decimals', r'decimal|tenths?\b|hundredths?\b|(?<!\$)\b\d+\.\d'),
@@ -32,7 +32,7 @@ _MATH = [
     ('area-perimeter', r'\barea\b|perimeter|square (?:units|feet|inches|meters|centimeters)'), ('money', r'\bcoins?\b|dollars?\b|\bcents?\b|penn(?:y|ies)|nickel|\bdimes?\b|\bquarters\b|¢|\$\s*\d|\bcosts?\b'), ('time', r'\bclock|o.clock|\bminutes?\b|\bhours?\b|elapsed|\ba\.?m\.?\b|\bp\.?m\.?\b|half past|digital time'),
     ('unit-conversion', r'convert|conversion'), ('weight-capacity', r'weigh|\bmass\b|\bgrams?\b|kilogram|\bpounds?\b|\bounces?\b|liters?\b|gallons?\b|capacity|\bpints?\b'), ('length', r'\blength|\blong(?:er|est)?\b|height|\btall|\binch|centimeter|\bruler|measure (?:the |each |an? )?(?:object|line|side)'),
     ('data-graphs', r'graph|\bplot\b|tally|\bdata\b|histogram|pictograph'), ('even-odd', r'\beven\b.{0,20}\bodd|\bodd\b.{0,20}\beven|(?:even|odd) numbers?'), ('rounding-estimating', r'\bround(?:ing|ed)?\b|estimat|nearest (?:ten|hundred|thousand)'), ('factors-multiples', r'factors?\b|multiples?\b|\bprime|composite|divisib'),
-    ('place-value', r'place value|tens and ones|hundreds|expanded form|(?<![-\w])digits?\b(?!-)|ten times'), ('shapes', r'\bshapes?\b(?! of (?:the )?data)|polygon|triangle|rectangle|quadrilateral|rhombus|hexagon|attribute|\bcubes?\b|\bcones?\b|cylinder|sphere|prism|pyramid'), ('patterns', r'pattern|sequence of numbers|what comes next'),
+    ('place-value', r'place value|tens and ones|hundreds|expanded form|(?<![-\w])digits?\b(?!-)|ten times'), ('shapes', r'\bshapes?\b(?! of (?:the )?data)|polygon|triangle|rectangle|quadrilateral|rhombus|hexagon|attribute|\bcubes?\b|\bcones?\b|cylinder|sphere|prism|pyramid'), ('patterns', r'pattern|sequence of numbers|what comes next|equal (?:differences|factors)|grows? by|(?:doubl|tripl)\w+ (?:every|each)'),
     ('division', r'divi[ds]|quotient|remainder|÷|share[ds]? (?:equally|fairly)|shared|split equally|\d\s+/\s+[\d?_]|\?\s*/'), ('multiplication', r'multipl(?!es?\b)|product|times as|\btimes\b|×|\d\s*x\s*[\d?_]|\barrays?\b|equal groups|\brows of|rows with'),
     ('subtraction', r'subtract|minus|difference|take[ns]? (?:away|from)|\bleft\b|fewer|gave away|[\d?_]\s+[-−–]\s+[\d?_]'), ('addition', r'\badd(?!itional)|\bsums?\b|\bplus\b|altogether|in all|\btotal\b|[\w?_]\s*\+\s*[\d?_]|make(?:s)? 10'),
     ('comparing', r'compar|greater|less than|\bfewer\b|\border (?:the )?(?:numbers|fractions|decimals)|<, ?>'), ('position-words', r'position words?|next to|in front of|beside|(?:above|below) the'), ('sorting', r'\bsort|classif|categor'), ('counting', r'\bcount|how many (?:are there|in the)|number words?'),
@@ -139,6 +139,8 @@ def find(subskill=None, homework=None, *, topics=(), actions=(), models=(), numb
             if hits:
                 score += sum(_LEAD[min(want_topics.index(tag), 5)] for tag in hits)
                 why.append('topic: ' + ', '.join(hits[:3]))
+                if card['topics'][0] not in want_topics:
+                    score -= 6   # it touches this topic, but is mostly about something else
             for wish, field, worth in ((models, 'models', 14), (actions, 'actions', 9), (places, 'places', 7), (moods, 'moods', 4)):
                 hits = [tag for tag in wish if tag in (card.get(field) or world.get(field) or ())]
                 if hits:
@@ -179,7 +181,8 @@ def card(world, kind=None):
     kind = kind or next(iter(item['kinds']))
     blank = item['kinds'][kind]
     return {'shell': world, 'kind': kind, 'name': item['name'], 'about': item['oneLine'], 'shows': item['shows'], 'goodFor': item['bestFor'], 'limits': item['notFor'], 'canChange': [key for key, yes in item['swap'].items() if yes],
-            'does': blank['does'], 'fill': blank['keys'], 'roundExample': blank.get('sample'), 'gameKeys': item.get('gameKeys', []), 'example': (blank['games'] or item['games'])[0], 'howToFill': note(world)}
+            'does': blank['does'], 'fill': blank['keys'], 'roundExample': blank.get('sample'), 'gameKeys': item.get('gameKeys', []), 'example': (blank['games'] or item['games'])[0], 'howToFill': note(world),
+            'otherRounds': [{'kind': name, 'does': other['does'], 'fill': other['keys']} for name, other in item['kinds'].items() if name != kind][:6]}
 
 
 def pieces(words='', *, tags=(), limit=12, anywhere=False):
