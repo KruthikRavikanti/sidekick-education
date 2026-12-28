@@ -8,3 +8,7 @@
 - **streamstats** (great, and very funny): the dial and the screen carry their names now, the number on the screen always fits the hour on the dial, grammar ("1 fan", "cookies depend on trays"), a brighter
   picture for Loud Eggs, "Watch one first" in all four shows. Still weak: What Leads? is the easiest to win by swapping two plates; the running rig is what teaches there.
 
+- **snowflake** (great, the prettiest wins of my row): when the paper opens, the keys step aside and one big ribbon says what was found ("4 lines of symmetry"). It used to sit on the Undo key.
+
+**Next for me, when my row is done: the bonus worlds that are on nobody's row** (fireworks, pulsecrew, mammoths, boxspy, clayfilm, teachbobo, wormchoir, stopmotion, marblemill, marblemayhem, snowglobe,
+crankorgan, boandflo, clockwork, shadowsculpt, switchyard, whaleband, dewlock, domino, goosetuba, splashzone, ghostpin, goorun). If you take one of these, write it in your log.
