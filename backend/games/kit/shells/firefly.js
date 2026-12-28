@@ -47,6 +47,15 @@
   // the fireflies that are still in the sky
   var bugs = function (F) { var came = F.fresh !== F.was; F.was = F.fresh; return F.list().map(function (a) { var b = bug(a[0], a[1], 1.7, false, 'class="k-bob" style="animation-delay:-' + (a[2] * 0.37).toFixed(2) + 's"'); return came && !a[2] && !fx.calm ? '<g class="k-pop" style="animation-delay:.3s">' + b + '</g>' : b; }).join(''); };
   var swarm = function (n, box, skip) { var s = '', i; for (i = 0; i < n; i++) { var x = box[0] + 4 + (i * 0.618 + 0.13) % 1 * (box[2] - 8), y = box[1] + 4 + (i * 0.7548 + 0.31) % 1 * (box[3] - 8); s += bug(x, y, 1.5, false, 'class="k-bob" style="animation-delay:-' + (i * 0.37).toFixed(2) + 's"'); } return s; };
+  // the owl has jokes, and once a night is won every touch lets a few fireflies out to dance
+  var alive = function (X) {
+    var st = X.stage, n = 0, hoo = X.memo.hoo || 0; st.el.addEventListener('pointerdown', function (e) {
+      if (X.demo || X.step() < 2) return; var b = st.el.getBoundingClientRect(), u = b.width / 100, x = (e.clientX - b.left) / u, y = (e.clientY - b.top) / u, i, j;
+      if (x < 19 && y > 6 && y < 25) { X.memo.hoo = hoo += 1; X.host.pop(); sound('toot'); fx.boom(st, 'star', 12, 15, { n: 9, size: 0.7 }); X.say(['Whoo? Me? Whoo? You!', 'Owl can turn his head all the way. Whee!', 'Owl is not sleepy. Owl is n... zzz.', 'Hoot! That is owl for hello.'][(hoo - 1) % 4]); soon(X, 2200); return; }
+      if (!X.won() || y < 27 || y > 104) return; n += 1; sound(n % 4 ? 'pop' : 'ding'); fx.boom(st, 'spark', x, y, { n: 12, colors: ['#fff59d', '#ffe082', '#ffffff'] });
+      for (i = 0; i < 4; i++) { j = i + n * 4; fx.fly(st, '', [x, y], [8 + (j * 37 + 11) % 84, 28 + (j * 23 + 5) % 34], { html: tiny(), size: 11, ms: 700 + i * 130, high: 10 + i * 5 }); } if (n === 6) X.say('Whoo turned on all these lights?');
+    });
+  };
   var soon = function (X, ms, fn) { X.later(ms || 4200, function () { if (fn) fn(); X.say(X.askFor()); }); };
 
   var MODES = {
@@ -176,7 +185,7 @@
         var add = function (f, max) { return function () { if (d[f] >= max) { sound('no'); X.say(f === 'a' ? 'Ten is full! No more fit here.' : 'Nine is the most for ones.'); return; } last = f; d[f] += 1; hist.push(f); d.moved = true; lit = false; sound('pop'); fx.fly(st, '', at0[f].at || [cx[f], 48], put(f, d[f] - 1), { html: tiny(), size: 12, ms: 360, high: 6 }); if (X.teach >= 1 || X.help) fx.note(st, put(f, d[f] - 1)[0], put(f, d[f] - 1)[1] - 4, d[f], '#ffe082'); if (f === 'a' && d.a === 10) { sound('ding'); fx.boom(st, 'ring', cx.a, ly + 12, { colors: ['#ffe082'], size: 1.7 }); } }; };
         K.hot(X, 'left', cx.a, 45, 9.6, 9.6, 'A firefly under the first digit', add('a', 10)); K.hot(X, 'right', cx.b, 45, 9.6, 9.6, 'A firefly under the second digit', add('b', 9));
         var FL = K.flock(X, 'left', [3, 27, 47, 37], 14), FR = K.flock(X, 'right', [53, 27, 44, 37], 13), at0 = { a: FL, b: FR };
-        X.key('free', 'Let one go', 50, 40, false, 'Let the last firefly go', function () { if (!hist.length) { sound('no'); return; } var f = hist.pop(); d[f] -= 1; d.moved = hist.length > 0; last = ''; lit = false; sound('tick'); fx.fly(st, '', put(f, d[f]), [cx[f], 46], { html: tiny(), size: 12, ms: 420, high: 4 }); }, 4.4, 108, 12);
+        X.key('free', 'Let one go', 50, 40, false, 'Let the last firefly go', function () { if (!hist.length) { sound('no'); return; } var f = hist.pop(); d[f] -= 1; d.moved = hist.length > 0; last = ''; lit = false; sound('tick'); fx.fly(st, '', put(f, d[f]), [cx[f], 46], { html: tiny(), size: 12, ms: 420, high: 4 }); }, 4.4, 110, 11.6);
         // a digit drawn with light
         var star = function (x, t, glow) { return P.glow(x, 38, 17, '#ffe9a8', glow ? 0.75 : 0.35) + '<g style="paint-order:stroke" stroke="#ffd54f" stroke-width="' + (glow ? 1.6 : 0.8) + '" stroke-linejoin="round">' + K.txt(x, 46, t, 23, '#fffbe6') + '</g>'; };
         return {
@@ -225,7 +234,7 @@
         K.hot(X, 'net', 50, 43.5, 9.6, 9.6, 'A firefly', function () { add(F.at); });
         X.key('free', 'Let one go', 50, 40, false, 'Let one firefly go', function () { if (d.n <= r.start) { sound('no'); return; } d.n -= 1; d.moved = d.n > r.start; lit = false; last = -1; sound('tick'); fx.fly(st, '', spot(d.n), sky(d.n), { html: '<svg viewBox="0 0 20 20" style="width:100%">' + bug(10, 11, 3, true) + '</svg>', size: 13, ms: 420, high: 6 }); }, 4.4, 107);
         var F = K.flock(X, 'net', [3, 27, 94, 33], 26);
-        fx.weather(st, 'fireflies', { rate: 0.5, z: 2 });
+        fx.weather(st, 'fireflies', { rate: 0.5, z: 2 }); alive(X);
         return {
           begin: wake(X),
           draw: function () {
@@ -245,7 +254,7 @@
           },
           point: function () { return X.teach >= 2 || (X.teach >= 1 && !d.moved) ? d.n < r.n ? [50, 48] : d.n > r.n ? [58, 112] : null : null; },
           miss: function () { lit = true; X.say(d.n < r.n ? 'Hmm, still dark! It needs more.' : 'Too bright! There are too many.'); fx.boom(st, 'smoke', 31, 66, { n: 10 }); X.later(3800, function () { lit = false; X.say(X.askFor()); }); },
-          win: function () { fx.punch(st, 31, 80, 1.1); for (var i = 0; i < 4; i++) (function (k) { X.sk.after(160 + k * 240, function () { fx.boom(st, 'firework', 18 + k * 21, 36 + (k % 2) * 12, { colors: ['#fff59d', '#ffe082', '#ffffff'], size: 0.9 }); }); })(i); X.say('The lantern lights the whole meadow!'); if (X.index === X.total - 1) fx.finale(X, ['#fff59d', '#ffab91', '#b39ddb']); }
+          win: function () { st.sprites.free.hide(); fx.punch(st, 31, 80, 1.1); for (var i = 0; i < 4; i++) (function (k) { X.sk.after(160 + k * 240, function () { fx.boom(st, 'firework', 18 + k * 21, 36 + (k % 2) * 12, { colors: ['#fff59d', '#ffe082', '#ffffff'], size: 0.9 }); }); })(i); X.say('The lantern lights the whole meadow!'); if (X.index === X.total - 1) fx.finale(X, ['#fff59d', '#ffab91', '#b39ddb']); }
         };
       }
     };
@@ -258,9 +267,9 @@
       if (!X.r.kind) return scene(X);
       var st = X.stage, V = K.view(X, 0, 26, 100, 90, 3, true), h, draw, win;
       X.play({ html: '<svg viewBox="0 0 20 20">' + bug(10, 11, 3.4, true) + '</svg>', w: 34, h: 34, x: 50, y: 62, label: 'A sleepy firefly', onTap: function (n) { fx.boom(st, 'spark', 50, 64, { n: 8 + n * 6 }); } });
-      h = MODES[X.r.kind].scene(X); fx.weather(st, 'fireflies', { rate: 0.4, z: 2 }); draw = h.draw; win = h.win;
+      h = MODES[X.r.kind].scene(X); alive(X); fx.weather(st, 'fireflies', { rate: 0.4, z: 2 }); draw = h.draw; win = h.win;
       h.begin = wake(X); h.draw = function () { V.set(X.started() ? draw() : X.step() ? '' : swarm(16, [3, 28, 94, 66])); };
-      h.win = function () { win(); if (X.index === X.total - 1) X.sk.after(700, function () { fx.finale(X, ['#fff59d', '#ffab91', '#b39ddb']); }); };
+      h.win = function () { ['free', 'ten', 'one'].forEach(function (id) { if (st.sprites[id]) st.sprites[id].hide(); }); win(); if (X.index === X.total - 1) X.sk.after(700, function () { fx.finale(X, ['#fff59d', '#ffab91', '#b39ddb']); }); };
       return h;
     };
     return K.build('firefly', spec, cfg);

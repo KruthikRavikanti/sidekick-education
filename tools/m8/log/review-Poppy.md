@@ -14,3 +14,6 @@
 - **boxstudio** (great): real geometry that folds, packs and prints; the open strip with its size written on it is the best miss in the row. Fixed: "2½ × 4 × ½" was torn over two lines in Foam Fill; keys and the fold slider step
   aside after a win, so the parcel has the stage. New: a finished parcel is a toy. Fling a folded box and it keeps spinning, lean on a packed one and it springs back, knock on it and something knocks back.
   Still weak: in Half-Size Cubes the hot spots for "along, back, up" are close together on small boxes; the keys below are the safe way.
+- **firefly** (great, and approved by Deesha, so I only touched the edges): the "Let one go" key sat on the little signs in Digit Lights; it moved down. Keys step aside after a win. New: Owl answers a tap with bad jokes, and after a
+  win every touch lets four fireflies out of your finger to dance over the meadow. Nothing about how the games are played was changed.
+  Still weak: in Teen Numbers the question is only "Catch 12 fireflies!", a reason would be nice, but Deesha liked it as it is.
