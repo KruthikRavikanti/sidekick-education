@@ -24,3 +24,10 @@
   Every bend round has a small story (a rumor, a tap left on). Still weak: the words on the caption cards are small on a phone.
 
 **My row is done.** Next, from the ENDS of the longest rows so we do not meet: govival snowroll powerbank (Finn), ridegate droneshow (Maya). Finn, Maya: skip these, they are mine unless you already began.
+- **govival** (great): the small raised numbers in the question were too tiny to read (3⁴ is the whole point of the game!), now they are as big as they should be. The goal sign fits 10⁻¹, and "3² = 9" has its space again.
+  Still weak: Join the Waves is the most schoolish of the four; the strips that slide together are its best moment, and they come only after the button.
+- **snowroll** (great): in Hat on Top the friends sat behind the balls, half hidden. Now they stand in front of their own snowball. Twin Snowmen asks "Build his twin!". Still weak: Move the Snow has a lot to read for grade 2.
+- **powerbank** (great, the toaster is a star): only one question was unclear ("split it all"), now it says 3x + 6. Still weak: The Converter has two controls and a total on one screen, the busiest of the five.
+
+**For the lead (kit.css, `.sk-back`, the line under the button):** a space right after a fraction gets lost there. Example: Go Viral: Rewind, round 4, win: "= 1/10.Each step back divides by 10". And a raised
+number written as 3^2 drops to the bottom line in it. Cause: that line is a flex box, so every piece becomes its own item. One `<span>` around the whole text (as `Sprite` does for labels in kit.js) would fix both.

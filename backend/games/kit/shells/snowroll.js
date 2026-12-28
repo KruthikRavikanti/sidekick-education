@@ -83,7 +83,7 @@
         return {
           draw: function () {
             var s = ruler(9, base, u), i, all = demo || X.won(), order = d.on.concat(all ? [0, 1, 2].filter(function (i) { return d.on.indexOf(i) < 0; }) : []), y = base, hy = base - d.n * u, top; s += D.oval(sx, base + 0.6, 13, 1.7, 'rgba(60,85,140,.28)');
-            for (i = 0; i < 3; i++) if (order.indexOf(i) < 0) { s += shade(home[i][0], home[i][1] + w[i] / 2, w[i] / 2) + D.pic(r.who[i], home[i][0] + (one ? 0 : i === 2 ? 0 : 0), home[i][1] - w[i] / 2 - 3.6, 8.6, 'class="k-bob" style="animation-delay:-' + i * 0.7 + 's"'); if (!heavy) sp[i].moveTo(home[i][0], home[i][1]); }
+            for (i = 0; i < 3; i++) if (order.indexOf(i) < 0) { s += shade(home[i][0], home[i][1] + w[i] / 2, w[i] / 2) + D.pic(r.who[i], home[i][0], one || i === 2 ? home[i][1] - w[i] / 2 - 3.6 : base + 5.4, 8.6, 'class="k-bob" style="animation-delay:-' + i * 0.7 + 's"'); if (!heavy) sp[i].moveTo(home[i][0], home[i][1]); }
             order.forEach(function (i) { y -= w[i] / 2; sp[i].moveTo(sx, y); y -= w[i] / 2; }); top = y; if (all) top = base - sum(w);
             s += D.line(11, hy, 52, hy, '#ef6f6c', 0.7, 'stroke-dasharray="1.8 1.4"') + tag(52, hy, d.n, 11, 5.4, true); if (all && !X.won()) s += D.line(sx, top, 60, top, '#5aa786', 0.6, 'stroke-dasharray="1 1"') + tag(63, Math.abs(top - hy) < 7.4 && top !== hy ? (top < hy ? hy - 7.6 : hy + 7.6) : top, r.ans, 11, 5.4); return s; },
           over: function () { var hy = base - d.n * u, s = D.pic(X.pick(), sx, hy - 3.6, 10.6, X.won() ? 'class="k-pop"' : ''); if (X.won()) { var i = d.on.concat([0, 1, 2].filter(function (i) { return d.on.indexOf(i) < 0; }))[2], h = w[i], y = base - r.ans * u + h / 2; s += D.circ(sx, y, h / 2 - 0.5, '#f4f8ff') + ball(sx, y, h / 2, { face: true }); } return s; },
@@ -131,7 +131,7 @@
       read: function (o, nm) { var n = o.nums, t = Array.isArray(n) ? sum(n) : 0; if (!Array.isArray(n) || n.length !== 3 || t > 20 || !(n.indexOf(o.keep) >= 0 || o.keep === 10) || !int(o.trap, 1, 18) || o.trap === t - o.keep) fail(nm + ' needs three `nums` (20 at most together), `keep` (one of them, or 10) and a `trap`'); return { nums: n, keep: o.keep, ans: t - o.keep, trap: o.trap, tot: t }; },
       data: function () { return { n: 0 }; },
       say: function () { return 'Swipe to roll a new snowball. Make both snowmen the same height!'; },
-      ask: function (G) { return G.r.nums.join(' + ') + ' = ' + G.r.keep + ' + ? Roll the missing ball!'; },
+      ask: function (G) { return 'Build his twin! ' + G.r.nums.join(' + ') + ' = ' + G.r.keep + ' + ?'; },
       action: function () { return 'Stack them!'; },
       win: function (G) { return G.r.nums.join(' + ') + ' = ' + G.r.keep + ' + ' + G.r.ans + '. Same snow, easier sum!'; },
       why: function (G) { var r = G.r; return r.keep + ' + ' + r.trap + ' is ' + (r.keep + r.trap) + '. The first snowman is ' + r.tot + '. Which two make 10?'; },
