@@ -145,7 +145,8 @@
       read: function (o, no) { var v = pair(o, 'horns', no, 5, 5), n = v[0] * v[1]; if (!int(o.trap, 1, 30) || o.trap === n) no('needs a `trap` from 1 to 30 that is not ' + n); return { rows: v[0], cols: v[1], n: n, trap: o.trap }; },
       data: function () { return { n: 0 }; }, say: function (G) { return G.teach >= 2 ? 'Tap a row to count it. Then slide over the shelf to load.' : 'Slide over the shelf to load.'; }, action: 'Play!',
       ask: function (r, G) { return r.rows + ' rows of ' + r.cols + '. One ' + WORD[G.PICKS[G.memo.kind]][0] + ' for each mouse!'; }, win: function (r) { return r.rows + ' rows of ' + r.cols + ' is ' + rep(r.rows, r.cols).join(' + ') + ' = ' + r.n + '.'; }, why: function (r) { return r.trap === r.rows ? r.trap + ' is how many rows. Count the mice in every row.' : 'Count every row. Each row has ' + r.cols + '.'; },
-      steps: function (r, slip) { var v = slip ? r.trap : r.n; return taps([{ tap: 'five', times: Math.floor(v / 5) }, { tap: 'more', times: v % 5 }]); },
+      steps: function (r, slip) { var v = slip ? r.trap : r.n; return (slip ? [] : rep(r.rows, 0).map(function (z, i) { return { tap: 'row' + (i + 1) }; })).concat(taps([{ tap: 'five', times: Math.floor(v / 5) }, { tap: 'more', times: v % 5 }])); },
+      lesson: function (r, G) { return [{ at: 0, say: 'Count row by row. Every row has ' + r.cols + ' mice.' }, { at: 1, say: rep(r.rows, r.cols).join(' + ') + ' is ' + r.n + ' mice.' }, { at: r.rows, say: r.n + ' mice need ' + r.n + ' ' + WORD[G.PICKS[G.memo.kind]][1] + '. Load ' + r.n + '!' }]; },
       check: function (r, d) { return d.n === r.n; }, trap: function (r, d) { return d.n === r.trap; }, ready: function (r, d) { return d.n > 0; },
       scene: function (X, V, B) {
         var r = X.r, d = X.d, st = X.stage, G = grid(r.rows, r.cols, { x: 12, y: 43, w: 53, h: 56 }), told = [], shown = false, kx = function (k) { return 73.600 + (k % 5) * 5.200; }, ky = function (k) { return 80 - Math.floor(k / 5) * 6.400; }, i, num = K.readout(X, 84, 91.500, 25, 9);
@@ -174,6 +175,7 @@
       data: function () { return { line: [] }; }, say: 'Drag drums up to the pole. One drum calls one row.', action: 'March!',
       ask: function (r) { return 'Wake ' + r.rows + ' rows of ' + r.cols + '. What do the drums say?'; }, win: function (r) { return r.ans.join(' + ') + ' = ' + r.n + '. One ' + r.cols + ' for each row.'; }, why: function (r) { return 'Every row has ' + r.cols + '. So every drum says ' + r.cols + '.'; },
       steps: function (r, slip) { return (slip ? r.trap : r.ans).map(function (v) { return { tap: 'drum' + v }; }); },
+      lesson: function (r) { return [{ at: 0, say: 'Row 1 has ' + r.cols + ' mice. So its drum says ' + r.cols + '.' }, { at: 1, say: 'The next row has ' + r.cols + ' too. It needs its own drum.' }, { at: r.rows, say: r.ans.join(' + ') + ' = ' + r.n + '. One ' + r.cols + ' for each row.' }]; },
       check: function (r, d) { return same(d.line, r.ans); }, trap: function (r, d) { return same(d.line, r.trap); }, ready: function (r, d) { return d.line.length > 0; },
       scene: function (X, V, B) {
         var r = X.r, d = X.d, st = X.stage, G = grid(r.rows, r.cols, { x: 16, y: 41.500, w: 72, h: 44.500 }), shown = false, dx = function (k) { return 10 + k * 15.200; }, last = -1;
@@ -204,6 +206,7 @@
       data: function () { return { f: [] }; }, say: 'Bring in floats. Then tap a float to put a mouse on.', action: 'Roll out!',
       ask: function (r) { return 'Show ' + r.a + ' × ' + r.b + ' with floats!'; }, win: function (r) { return r.a + ' floats with ' + r.b + ' on each: ' + r.a + ' × ' + r.b + ' = ' + r.n + '.'; }, why: function (r) { return 'The floats must be equal. Put ' + r.b + ' on every one.'; },
       steps: function (r, slip) { var v = slip ? r.trap : r.ans; return [{ tap: 'float', times: v.length }].concat(taps(v.map(function (n, i) { return { tap: 'f' + (i + 1), times: n }; }))); },
+      lesson: function (r) { return [{ at: 0, say: r.a + ' × ' + r.b + ' means ' + r.a + ' equal groups. Bring ' + r.a + ' floats.' }, { at: r.a, say: 'Every float gets the same: ' + r.b + ' mice.' }, { at: r.a + r.n - 1, say: r.ans.join(' + ') + ' = ' + r.n + '. So ' + r.a + ' × ' + r.b + ' = ' + r.n + '.' }]; },
       check: function (r, d) { return same(d.f, r.ans); }, trap: function (r, d) { return same(d.f, r.trap); }, ready: function (r, d) { return d.f.length > 0 && d.f.some(function (v) { return v > 0; }); },
       scene: function (X, V, B) {
         var r = X.r, d = X.d, st = X.stage, box = { x: 3, y: 42, w: 94, h: 58 }, rolled = false, hist = [], i, lay = function () { return fleet(Math.max(1, d.f.length), box, Math.max.apply(null, [3].concat(d.f))); };
@@ -231,6 +234,7 @@
       data: function () { return { a: 1, b: 2 }; }, say: 'Drag the rope corner. The mice line up in rows.', action: 'Line up!',
       ask: function (r) { return 'Show ' + r.a + ' × ' + r.b + ' in rows!'; }, win: function (r) { return r.a + ' rows of ' + r.b + ': ' + r.a + ' × ' + r.b + ' = ' + r.n + '.'; }, why: function (r) { return 'You need ' + r.a + ' rows with ' + r.b + ' in every row.'; },
       steps: function (r, slip) { var v = slip ? r.trap : [r.a, r.b]; return taps([{ tap: 'aMore', times: v[0] - 1 }, { tap: 'bMore', times: v[1] - 2 }, { tap: 'bLess', times: 2 - v[1] }]); },
+      lesson: function (r) { return [{ at: 0, say: 'The first number is the rows. Make ' + r.a + ' rows.' }, { at: r.a - 1, say: 'The next number is how many in each row: ' + r.b + '.' }, { at: r.a + r.b - 3, say: r.a + ' rows of ' + r.b + ' is ' + r.n + ' mice.' }]; },
       check: function (r, d) { return d.a === r.a && d.b === r.b; }, trap: function (r, d) { return d.a === r.trap[0] && d.b === r.trap[1]; }, ready: function (r, d) { return d.moved; },
       scene: function (X, V, B) {
         var r = X.r, d = X.d, st = X.stage, x0 = 16, y0 = 49, cw = 9.900, ch = 8.300, i, step = function (k, v, top) { return function () { if (d[k] + v < 1 || d[k] + v > top) { sound('no'); return; } d[k] += v; d.moved = true; sound(v > 0 ? 'pop' : 'tick'); }; };
@@ -254,6 +258,7 @@
       data: function () { return { hops: [], len: 1 }; }, say: 'Slide the spot to set the jump. Then press Boing!', action: 'Ta-da!',
       ask: function (r) { return 'Show ' + r.a + ' × ' + r.b + ' with jumps!'; }, win: function (r) { return rep(r.a, 0).map(function (z, i) { return (i + 1) * r.b; }).join(', ') + '. So ' + r.a + ' × ' + r.b + ' = ' + r.n + '.'; }, why: function (r) { return r.a + ' × ' + r.b + ' is ' + r.a + ' jumps. Every jump is ' + r.b + '.'; },
       steps: function (r, slip) { var v = slip ? r.trap : r.ans, out = [], at = 1, i = 0; while (i < v.length) { var n = 1; while (v[i + n] === v[i]) n += 1; if (v[i] !== at) out.push({ tap: v[i] > at ? 'longer' : 'shorter', times: Math.abs(v[i] - at) }); at = v[i]; out.push({ tap: 'hop', times: n }); i += n; } return out; },
+      lesson: function (r) { return [{ at: 0, say: 'Every jump must be the same: ' + r.b + ' long.' }, { at: r.b - 1, say: 'Now jump ' + r.a + ' times. Count by ' + r.b + ': ' + [1, 2, 3].map(function (k) { return k * r.b; }).join(', ') + '.' }, { at: r.b - 1 + r.a, say: r.a + ' jumps of ' + r.b + ' land on ' + r.n + '.' }]; },
       check: function (r, d) { return same(d.hops, r.ans); }, trap: function (r, d) { return same(d.hops, r.trap); }, ready: function (r, d) { return d.hops.length > 0; },
       scene: function (X, V, B) {
         var r = X.r, d = X.d, st = X.stage, x0 = 7, u = 86 / r.top, y = 86, pos = function () { return d.hops.reduce(function (a, b) { return a + b; }, 0); };
@@ -280,6 +285,7 @@
       data: function () { return { a: 1, b: 1, op: '?', t: 0, u: 0 }; }, say: function (G) { return 'Swipe the wheels. ' + (G.r.on === 'rows' ? 'Rows first. Then how many in each row.' : 'Floats first. Then how many on each.'); }, action: 'Light it!',
       ask: function (r) { return r.on === 'rows' ? 'Make the sign tell about these rows!' : 'Make the sign tell about these floats!'; }, win: function (r) { return r.a + (r.on === 'rows' ? ' rows of ' : ' floats of ') + r.b + ' is ' + r.a + ' × ' + r.b + ' = ' + r.n + '.'; }, why: function (r) { return r.a + ' + ' + r.b + ' lights only ' + r.sum + ' mice. Equal groups need ×.'; },
       steps: function (r, slip) { var t = slip ? r.sum : r.n; return taps([{ tap: 'aUp', times: r.a - 1 }, { tap: slip ? 'opDn' : 'opUp', times: 1 }, { tap: 'bUp', times: r.b - 1 }, { tap: 'tUp', times: Math.floor(t / 10) }, { tap: 'uUp', times: t % 10 }]); },
+      lesson: function (r) { var w = r.on === 'rows' ? 'row' : 'float'; return [{ at: 0, say: 'First count the ' + w + 's. There are ' + r.a + '.' }, { at: r.a - 1, say: 'Equal groups need ×. Every ' + w + ' has ' + r.b + '.' }, { at: r.a + r.b - 1, say: rep(Math.min(r.a, 5), r.b).join(' + ') + (r.a > 5 ? ' and so on' : '') + ' is ' + r.n + '.' }]; },
       check: function (r, d) { return d.op === '×' && d.a === r.a && d.b === r.b && d.t * 10 + d.u === r.n; }, trap: function (r, d) { return d.op === '+' && d.a === r.a && d.b === r.b && d.t * 10 + d.u === r.sum; }, ready: function (r, d) { return d.op !== '?' && d.t + d.u > 0; },
       scene: function (X, V, B) {
         var r = X.r, d = X.d, st = X.stage, rows = r.on === 'rows', G = rows ? grid(r.a, r.b, { x: 13, y: 41.500, w: 81, h: 46.500 }) : fleet(r.a, { x: 3, y: 41.500, w: 94, h: 47 }, r.b), lit = false, y = 103.500, spin = function (k, top, low) { return function (v) { lit = false; d[k] = d[k] + v > top ? low : d[k] + v < low ? top : d[k] + v; d.moved = true; sound('tick'); }; }, OPS = ['?', '×', '+'];
@@ -311,6 +317,7 @@
       data: function () { return { q: 0, t: 0, u: 0 }; }, say: 'Swipe the band to turn it. Then finish the sign.', action: 'Show time!',
       ask: function (r) { return r.blank === 'total' ? r.a + ' × ' + r.b + ' = ' + r.n + '. So what is ' + r.b + ' × ' + r.a + '?' : r.a + ' × ' + r.b + ' is the same as ' + r.b + ' × what?'; }, win: function (r) { return r.a + ' × ' + r.b + ' = ' + r.b + ' × ' + r.a + '. Both are ' + r.n + '.'; }, why: function () { return 'Turning the band does not add mice. Nobody left!'; },
       steps: function (r, slip) { var v = slip ? r.trap : r.ans; return taps([{ tap: 'turn', times: 1 }, { tap: 'tUp', times: Math.floor(v / 10) }, { tap: 'uUp', times: v % 10 }]); },
+      lesson: function (r) { return [{ at: 0, say: 'Here are ' + r.a + ' rows of ' + r.b + '. Watch them turn!' }, { at: 1, say: 'Now it is ' + r.b + ' rows of ' + r.a + '. Nobody left!' }, { at: 2, say: 'So ' + r.b + ' × ' + r.a + ' is ' + r.n + ' too.' }]; },
       check: function (r, d) { return d.t * 10 + d.u === r.ans; }, trap: function (r, d) { return d.t * 10 + d.u === r.trap; }, ready: function (r, d) { return d.t + d.u > 0; },
       scene: function (X, V, B) {
         var r = X.r, d = X.d, st = X.stage, box = { x: 13, y: 46, w: 70, h: 45 }, G0 = grid(r.a, r.b, box, 1.100), G1 = grid(r.b, r.a, box, 1.100), pay = 0, y = 107, one10 = r.blank === 'factor', spin = function (k, top) { return function (v) { pay = 0; d[k] = (d[k] + v + top + 1) % (top + 1); d.moved = true; sound('tick'); }; };
@@ -339,6 +346,7 @@
       data: function (G) { return { rows: G.r.start, got: [] }; }, say: 'Drag down for more rows. Snap every full rectangle!', action: 'That is all!',
       ask: function (r) { return 'Find every way to line up ' + r.n + ' mice!'; }, win: function (r) { return r.n + ' is ' + r.f.map(function (a) { return a + ' × ' + r.n / a; }).join(', ') + '.'; }, why: function (r) { return r.miss[0] === 1 ? 'One long line counts too: 1 × ' + r.n + '.' : 'Try every number of rows. ' + r.miss[0] + ' rows works too.'; },
       steps: function (r, slip) { var at = r.start, out = []; (slip ? r.trap : r.f).forEach(function (a) { if (a !== at) out.push({ tap: a > at ? 'more' : 'less', times: Math.abs(a - at) }); at = a; out.push({ tap: 'snap' }); }); return out; },
+      lesson: function (r) { var n = 0, at = r.start, marks = r.f.map(function (a) { n += Math.abs(a - at) + 1; at = a; return n; }); return [{ at: 0, say: 'One long line always works: 1 × ' + r.n + '.' }, { at: marks[0], say: 'Now 2 rows, 3 rows, 4 rows. Nobody left over? Snap!' }, { at: marks[marks.length - 1] - 1, say: r.f[r.f.length - 1] + ' × ' + r.n / r.f[r.f.length - 1] + ' is the last. After that they only swap.' }]; },
       check: function (r, d) { return same(d.got.slice().sort(function (a, b) { return a - b; }), r.f); }, trap: function (r, d) { return same(d.got.slice().sort(function (a, b) { return a - b; }), r.trap); }, ready: function (r, d) { return d.got.length > 0; },
       scene: function (X, V, B) {
         var r = X.r, d = X.d, st = X.stage, bomb = false, fresh = -1, move = function (v) { return function () { bomb = false; if (d.rows + v < 1 || d.rows + v > 10) { sound('no'); return; } d.rows += v; d.moved = true; sound(r.n % d.rows ? 'tick' : 'ding'); }; };
@@ -368,6 +376,7 @@
       ask: function (r) { return r.v.length > 1 ? 'Send each band down its street!' : 'Which street fits ' + r.v[0] + ' mice?'; },
       win: function (r) { return r.v.map(function (n, i) { return n + ' is ' + { solo: 'just 1, so neither', skinny: 'prime', wide: 'composite' }[r.ans[i]]; }).join('. ') + '.'; }, why: function (r) { var i, n; for (i = 0; i < r.v.length; i++) if (r.ans[i] !== r.trap[i]) { n = r.v[i]; return n === 1 ? '1 is not prime. It has only one factor.' : n + ' is odd, but ' + fac(n)[1] + ' × ' + n / fac(n)[1] + ' works. Try rows!'; } return 'Try rows of 2, 3, 5 and 7.'; },
       steps: function (r, slip) { var out = [], at = 1; r.v.forEach(function (n, i) { var go = (slip ? r.trap : r.ans)[i], want = go === 'wide' ? fac(n)[1] : at; if (want !== at) out.push({ tap: want > at ? 'more' : 'less', times: Math.abs(want - at) }); out.push({ tap: go }); at = 1; }); return out; },
+      lesson: function (r) { var n = 0; return r.v.map(function (v, i) { var at = n, f = fac(v)[1]; n += r.ans[i] === 'wide' ? f : 1; return { at: at, say: r.ans[i] === 'solo' ? '1 is all alone. It is not prime.' : r.ans[i] === 'skinny' ? v + ' never fills more rows. One line only: prime.' : v + ' makes ' + f + ' full rows of ' + v / f + '. That is composite.' }; }); },
       check: function (r, d) { return same(d.sent, r.ans); }, trap: function (r, d) { return same(d.sent, r.trap); }, ready: function (r, d) { return d.sent.length === r.v.length; },
       scene: function (X, V, B) {
         var r = X.r, d = X.d, st = X.stage, cur = function () { return d.sent.length < r.v.length ? r.v[d.sent.length] : 0; }, move = function (v) { return function () { if (!cur()) return; if (d.rows + v < 1 || d.rows + v > Math.min(8, cur())) { sound('no'); return; } d.rows += v; d.moved = true; sound(cur() % d.rows || d.rows >= cur() ? 'tick' : 'ding'); }; }, SX = { skinny: 17, wide: 50, solo: 83 };
@@ -405,7 +414,7 @@
       picks: ['🎺', '🎷', '🥁', '🪕', '🎻', '🎸'], pickKey: 'horns', pickLabel: 'The band plays this', lines: ['What does your band play?', 'Something is stuck in the tuba! Tap it!'], intro: 'Pick what the band plays. Then tap the tuba!',
       host: '🦭', hostLabel: 'Major Tusk, the drum major', emoji: '🎺', done: 'Main Street is wide awake!', last: 'Last song. You lead the band!', askSize: 4.500, cheerAt: [50, 34], pickY: 109, finale: 4600,
       read: function (o, name) { var k, job = ''; for (k in JOBS) if (o[k] != null) job = k; var no = function (m) { fail('marchingband', name + ' ' + m); }; if (!job) no('needs a job: ' + Object.keys(JOBS).join(', ')); var r = JOBS[job].read(o, no); r.job = job; return r; },
-      data: function (G) { return J(G).data(G); }, say: function (G) { var v = J(G).say; return typeof v === 'function' ? v(G) : v; }, ask: of('ask'), action: of('action'), win: of('win'), why: of('why'), steps: function (G, slip) { return J(G).steps(G.r, slip); },
+      data: function (G) { return J(G).data(G); }, say: function (G) { var v = J(G).say; return typeof v === 'function' ? v(G) : v; }, ask: of('ask'), action: of('action'), win: of('win'), why: of('why'), lesson: function (G) { return J(G).lesson(G.r, G); }, steps: function (G, slip) { return J(G).steps(G.r, slip); },
       check: function (r, d) { return JOBS[r.job].check(r, d); }, trap: function (r, d) { return JOBS[r.job].trap(r, d); }, ready: function (r, d) { return JOBS[r.job].ready(r, d); },
       scene: function (X) {
         var st = X.stage, street = K.view(X, 0, 22, 100, 20, 2, true), show = K.view(X, 0, 26, 100, 98, 3, true), V = K.view(X, 0, 26, 100, 98, 4), B = troupe(X, 5), woke = 0, H;
