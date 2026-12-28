@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.NBT.B.8-2",
+  "title": "Honey Hive: A Hundred on the Move",
+  "emoji": "🎈",
+  "premise": "Moving day by balloon! A whole hive has 100 bees. Move exactly one hundred.",
+  "idea": "A hive of a hundred, a comb of ten and one bee are three very different things to carry. The child brings one of them in by balloon, or drops one of them into the basket, and only that digit changes. A comb instead of a hive leaves 90 seats empty.",
+  "author": "Claude (shell)",
+  "shell": "honeyhive"
+}
