@@ -32,3 +32,4 @@ Milo | goorun | Goo Run | The game from the ads, but real. A crowd of little sli
 
 ## Added to my three worlds
 - `how` lines for "Watch one first!" and `lesson` lines for every kind of round, and a reason for every multiplication in Place the Point.
+- Taps land on the real thing: a row of bills, a row of coins, the pile of gear. Swipes still work anywhere on the table.
