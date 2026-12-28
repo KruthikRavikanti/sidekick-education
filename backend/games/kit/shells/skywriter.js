@@ -11,7 +11,14 @@
   var S = (typeof window !== 'undefined' ? window : globalThis).Sidekick; if (!S || !S.shell) return;
   var K = S.shell.kit, D = K.D, P = K.P, fx = K.fx, fail = K.fail, sound = K.sound;
 
-  K.look('skywriter', { world: 'sky|none|0||wood|0', host: '🐰', fx: 'whoosh', art: function (p) {
+  // Captain Clover, the rabbit in the tower: a leather flying cap, goggles up, and a red scarf
+  var bunny = function (m) {
+    var f = P.grad(['#ffffff', '#fdeee0', '#efd3bf'], 'ball'), c = P.grad(['#b9713f', '#8a4e2a']), eye = m === 'yay' ? '<path d="M31 63q6 -9 12 0M57 63q6 -9 12 0" fill="none" stroke="#3a2430" stroke-width="3.4" stroke-linecap="round"/>' : D.oval(37, 62, m === 'oh' ? 5.4 : 4.6, m === 'oh' ? 7 : 5.8, '#3a2430') + D.oval(63, 62, m === 'oh' ? 5.4 : 4.6, m === 'oh' ? 7 : 5.8, '#3a2430') + D.circ(38.6, 59.4, 1.8, '#fff') + D.circ(64.6, 59.4, 1.8, '#fff');
+    var ear = function (x, r) { return '<g transform="rotate(' + r + ' ' + x + ' 40)">' + D.oval(x, 20, 9.4, 23, '#f7e2d2') + D.oval(x, 21, 9, 22, '#fffaf4') + D.oval(x, 23, 4.4, 15, '#ffb3bf') + '</g>'; };
+    return f.def + c.def + ear(35, m === 'oh' ? -40 : -12) + ear(65, m === 'yay' ? 20 : m === 'oh' ? 34 : 10) + '<path d="M26 88q24 12 48 0l3 8q-27 12 -54 0z" fill="#ef4a3c"/><path d="M66 92l14 -2 3 9 -13 1z" fill="#c22f36"/>' + D.oval(50, 62, 33, 29, f.url) + '<path d="M17.6 58Q16 32 50 31.4T82.4 58Q74 47 50 47T17.6 58z" fill="' + c.url + '"/><path d="M17 57q-3 14 4 21 4 -10 2 -22zM83 57q3 14 -4 21 -4 -10 -2 -22z" fill="#8a4e2a"/>' + [38, 62].map(function (x) { return D.circ(x, 41, 9.4, '#f2b73a') + D.circ(x, 41, 7, '#7fd0fa') + '<path d="M' + (x - 4) + ' 43q0 -6 5 -6.6" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>'; }).join('') + D.rect(46, 39.4, 8, 3, '#c9862a', 1.4)
+      + eye + D.oval(28, 72, 5, 3.2, '#ff9fb0', 'opacity=".7"') + D.oval(72, 72, 5, 3.2, '#ff9fb0', 'opacity=".7"') + '<path d="M46.4 69.6h7.2l-3.6 4z" fill="#ff7f96"/>' + (m === 'oh' ? D.oval(50, 80, 3.4, 4.4, '#7a2f3e') : m === 'yay' ? '<path d="M41 75.4q9 3 18 0 -1 10 -9 10t-9 -10z" fill="#7a2f3e"/><rect x="46.6" y="76" width="6.8" height="4.4" rx="1" fill="#ffffff"/>' : '<path d="M42 75.6q4 4 8 -.6 4 4.6 8 .6" fill="none" stroke="#3a2430" stroke-width="2.2" stroke-linecap="round"/><rect x="47.4" y="77" width="5.2" height="4" rx="1" fill="#ffffff" stroke="#e6cfc0" stroke-width=".5"/>');
+  };
+  K.look('skywriter', { world: 'sky|none|0||wood|0', host: '🐰', fx: 'whoosh', face: bunny, art: function (p) {
     var g = P.grad(['#2fa4ea', '#7fd0fa', '#d9f3ff', '#fff3d2']), T = p.T, y = p.top + 82, i, s = g.def + '<rect width="100" height="' + T + '" fill="' + g.url + '"/>', far = P.grad(['#a9dcc8', '#8ccfae']), a = P.grad(['#f7dc7a', '#e9c257']), b = P.grad(['#9ad66b', '#6fbf57']), c = P.grad(['#7ccc5c', '#4ea84b']);
     s += P.sun(15, p.top - 5, 5.2) + P.face(15, p.top - 5.6, 0.62, 'happy', '#8a4b12');
     s += P.cloud(66, p.top + 30, 0.9, '#f3fbff', 'opacity=".55"') + P.cloud(8, p.top + 50, 1.1, '#f3fbff', 'opacity=".5"') + P.cloud(95, p.top + 60, 1.2, '#f3fbff', 'opacity=".5"');
@@ -38,7 +45,7 @@
   // the plane has a face of its own, and the pilot the child picked. Nose to the right, 22 wide, centered
   var plane = function (face, mood) {
     var r = P.grad(['#ff8a70', '#ef4a3c', '#c22f36']), c = P.grad(['#fff8e4', '#f2d9a4']);
-    return '<svg viewBox="-13 -11 26 20" style="width:100%;height:100%;overflow:visible">' + r.def + c.def + '<path d="M-4 -6.4q-4 -2.4 -8 -.6 2.6 .6 3.4 2 2.4 -1 4.6 0z" fill="#ffd23f"/>' + D.pic(face, -0.6, -6, 8.4) + '<path d="M-10.6 -2.6l-1.6 -5h3.4l3.2 4.4z" fill="' + r.url + '"/><path d="M-11.4 -2.2q5 -1.4 9.4 -1.2h7q5.6 .4 5.8 3.4 -.2 3.4 -5.4 3.8h-6q-6 -.6 -10.8 -6z" fill="' + r.url + '"/><path d="M-9.4 -.4q8 2.4 19.6 .9 -.8 2.8 -4.8 3.3h-6q-5 -.6 -8.8 -4.2z" fill="' + c.url + '" opacity=".95"/><rect x="-5" y="1.6" width="8.6" height="2.2" rx="1.1" fill="#ffd23f" stroke="#e0a52a" stroke-width=".3"/><path d="M0 4v1.8M4 3.8v2" stroke="#6b4a3a" stroke-width=".6"/><circle cx="0" cy="6.4" r="1.3" fill="#4a3459"/><circle cx="4" cy="6.4" r="1.3" fill="#4a3459"/>'
+    return '<svg viewBox="-13 -11 26 20" style="width:100%;height:100%;overflow:visible">' + r.def + c.def + '<path d="M-4 -6.4q-4 -2.4 -8 -.6 2.6 .6 3.4 2 2.4 -1 4.6 0z" fill="#ffd23f"/>' + (face ? D.pic(face, -0.6, -6, 8.4) : '') + '<path d="M-10.6 -2.6l-1.6 -5h3.4l3.2 4.4z" fill="' + r.url + '"/><path d="M-11.4 -2.2q5 -1.4 9.4 -1.2h7q5.6 .4 5.8 3.4 -.2 3.4 -5.4 3.8h-6q-6 -.6 -10.8 -6z" fill="' + r.url + '"/><path d="M-9.4 -.4q8 2.4 19.6 .9 -.8 2.8 -4.8 3.3h-6q-5 -.6 -8.8 -4.2z" fill="' + c.url + '" opacity=".95"/><rect x="-5" y="1.6" width="8.6" height="2.2" rx="1.1" fill="#ffd23f" stroke="#e0a52a" stroke-width=".3"/><path d="M0 4v1.8M4 3.8v2" stroke="#6b4a3a" stroke-width=".6"/><circle cx="0" cy="6.4" r="1.3" fill="#4a3459"/><circle cx="4" cy="6.4" r="1.3" fill="#4a3459"/>'
       + P.face(6.6, -1.2, 0.56, mood || 'happy') + '<ellipse cx="11.6" cy="0" rx=".8" ry="1.2" fill="#ffd23f"/><ellipse class="k-glow" style="animation-duration:.25s" cx="12" cy="0" rx=".9" ry="6" fill="#ffffff" opacity=".7"/></svg>';
   };
   var goose = function (x, y, s) { return P.at(x, y, s, '<ellipse cx="0" cy=".3" rx="2.6" ry="1.6" fill="#ffffff"/><path d="M-2.2 0l-1.8 -1 .8 1.8z" fill="#dfe9f2"/><path d="M-1 -.3q1 -2.6 -1.2 -3.8 3.2 -.2 3.4 3z" fill="#dfe9f2"/><path d="M1.6 .2q1.6 -.4 1.5 -2.4" fill="none" stroke="#ffffff" stroke-width="1.1" stroke-linecap="round"/><circle cx="3.1" cy="-2.5" r=".95" fill="#ffffff"/><path d="M3.8 -2.8l1.7 .5 -1.7 .5z" fill="#ff9f43"/><circle cx="3.3" cy="-2.7" r=".22" fill="#2b2d42"/>'); };
@@ -51,7 +58,7 @@
   S.shell.add('skywriter', function (spec) {
     return K.build('skywriter', spec, {
       picks: ['🐶', '🐱', '🐰', '🦊', '🐻', '🐷'], pickKey: 'pilots', pickLabel: 'This pilot flies the plane', lines: ['Who flies the plane?', 'Tap 3 times to start it!'], intro: 'Pick a pilot. Then start the plane!', ear: true,
-      host: '🐰', hostLabel: 'The rabbit in the tower', emoji: '✈️', done: 'The whole valley can read it!', last: 'Last one. You can do it!', askSize: 4.6, cheerAt: [50, 30],
+      host: '🐰', hostLabel: 'Captain Clover', emoji: '✈️', done: 'The whole valley can read it!', last: 'Last one. You can do it!', askSize: 4.6, cheerAt: [50, 30],
       read: function (o, name) {
         var int = function (v, a, b) { return typeof v === 'number' && v % 1 === 0 && v >= a && v <= b; }, kind = o.base != null ? 'park' : o.flags ? 'flags' : o.tens != null ? 'geese' : 'write', r = { kind: kind, n: o.n, trap: String(o.trap) };
         if (kind === 'geese') { if (!int(o.tens, 0, 6) || !int(o.ones, 0, 9) || o.tens + o.ones < 1) fail('skywriter', name + ' needs `tens` (0 to 6) and `ones` (0 to 9)'); r.tens = o.tens; r.ones = o.ones; r.n = o.tens * 10 + o.ones; r.first = o.first === 'ones' ? 'ones' : 'tens'; r.trap = String(o.ones * 10 + o.tens); }
@@ -66,6 +73,13 @@
       ask: function (G) { var r = G.r, a = r.tens + (r.tens === 1 ? ' flock' : ' flocks') + ' of ten', b = r.ones + (r.ones === 1 ? ' goose' : ' geese'); return r.kind === 'geese' ? (r.first === 'ones' ? b + ' and ' + a + '.' : a + (r.ones ? ' and ' + b + '.' : '. No more.')) + ' Show the number!' : (r.kind === 'write' ? 'Write ' : r.kind === 'flags' ? 'Hang up ' : 'Make ') + word(r.n) + '!'; },
       action: function (G) { return 'Read it!'; },
       win: function (G) { var r = G.r, t = Math.floor(r.n / 10); return r.kind === 'park' ? r.base + ' and ' + r.puffs[r.at[0][0]] + ' make ' + r.n + '.' : r.kind === 'geese' ? t + (t === 1 ? ' ten' : ' tens') + ' and ' + r.ones + (r.ones === 1 ? ' one' : ' ones') + ' is ' + r.n + '.' : r.n > 10 && r.n < 20 ? 'One ten and ' + (r.n - 10) + ' more. That is ' + r.n + '!' : 'Yes, that says ' + r.n + '!'; },
+      lesson: function (G) {
+        var r = G.r, t = Math.floor(r.n / 10), o = r.n % 10, w = word(r.n), W = w.charAt(0).toUpperCase() + w.slice(1);
+        if (r.kind === 'geese') return ['One raft holds ten geese. That is one ten.', r.tens + (r.tens === 1 ? ' raft goes' : ' rafts go') + ' on the left. That says ' + r.tens + ' tens.', { at: r.tens, say: r.ones ? 'Single geese go on the right: ' + r.ones + '. It says ' + r.n + '!' : 'No single geese. The right says 0. It is ' + r.n + '!' }];
+        if (r.kind === 'park') return [r.base.length > 2 ? 'One hundred has two zeros. Zeros are parking places.' : 'Forty has a zero. The zero is a parking place.', o && r.n % 100 < 10 || r.base.length < 3 ? o + ' needs one place. It parks on the last zero.' : r.n % 100 + ' needs two places. It parks on both zeros.', 'Now it says ' + w + '.'];
+        if (r.n < 10) return r.kind === 'flags' ? ['Look at the circle in the flag.', 'A 9 has its circle on top. A 6 has it below.', 'Turn the flag. Now it says ' + w + '!'] : ['Start at the green dot.', 'Follow the line. That is how ' + w + ' goes.'];
+        return t > 1 ? [W + ' is ' + ONES[t] + ' tens. The ' + t + ' comes first.', o ? 'Then the ' + o + '.' : 'No extra ones. So a 0 comes next.'] : [W + ' is one ten and ' + o + ' more.', 'The 1 is the ten. It always comes first!', 'Then the ' + o + '. It says ' + w + '.'];
+      },
       why: function (G) { var r = G.r; return r.kind === 'park' ? 'Too long! Park the gold cloud on top of the zeros.' : r.kind === 'geese' ? 'That says ' + r.trap + '. Flocks of ten go on the left.' : r.n > 9 ? 'That says ' + r.trap.toString().replace(/,|m/g, '') + '. ' + word(r.n).replace(/^./, function (c) { return c.toUpperCase(); }) + (r.n < 20 ? ' starts with the 1.' : ' starts with the ' + String(r.n)[0] + '.') : r.kind === 'flags' ? 'That says ' + r.trap + '. Tap the flag to turn it!' : 'It looks turned around. Start at the green dot!'; },
       steps: function (G, slip) {
         var r = G.r, out = [];
@@ -91,6 +105,10 @@
     X.memo.made = X.memo.made || []; X.memo.made.length = Math.min(X.memo.made.length, X.index); var pw = o.size || 23;
     var fly = X.g(st.sprite({ html: plane(X.pick(), 'happy'), w: pw, h: pw * 0.77, x: o.px, y: o.py, z: 14, label: 'The plane' })); fly.el.style.pointerEvents = 'none';
     X.play({ html: plane(X.pick(), 'sleep'), w: 46, h: 35.4, x: 50, y: 52, label: 'The sleepy plane', hand: [58, 62], onTap: function (n, sp) { fx.boom(st, 'smoke', 26, 58, { n: 8 + n * 5, size: 1 + n * 0.2 }); fx.shake(st, 0.4 * n); sound(n === 3 ? 'toot' : 'chop'); if (n < 3) sp.set({ html: plane(X.pick(), n === 1 ? 'chew' : 'wow'), w: 46, h: 35.4 }); } });
+    // before a pilot is picked, the plane sleeps on the grass
+    var nap = X.gate ? K.view(X, 0, 26, 100, 72, 3, true) : null, zzz = function (x, y, c) { return [0, 1, 2].map(function (i) { return '<g class="k-bob" style="animation-delay:-' + i * 0.6 + 's">' + K.txt(x + i * 5, y - i * 5, 'z', 5 + i * 1.6, c) + '</g>'; }).join(''); };
+    if (nap && X.step() === 0) nap.set(D.oval(50, 74, 22, 2.4, 'rgba(20,60,30,.25)') + P.at(50, 60, 1.8, plane('', 'sleep').replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '')) + zzz(70, 48, '#ffffff'));
+    T.picked = function () { if (nap) nap.set(''); var q = st.sprites.play; if (q) q.set({ html: plane(X.pick(), 'sleep'), w: 46, h: 35.4 }); };
     T.fly = fly; T.said = function () { return says; };
     T.begin = function () { fly.set({ html: plane(X.pick(), 'happy'), w: pw, h: pw * 0.77 }); };
     T.crowd = function () {
@@ -128,7 +146,7 @@
       X.key('wind', '💨 Blow away', 50, 40, false, 'The wind blows the last number away', function () { var i = d.last && d.a[d.last[0]].length ? d.last[0] : d.a[1].length ? 1 : 0; d.a[i] = []; d.last = null; after(); sound('chop'); fx.boom(st, 'smoke', cx[i], 54, { n: 26, size: 1.4 }); }, 4.2, 112);
       // the next dot on the way, for the green cloud and the hand
       var next = function () { for (var i = 0; i < w; i++) { if (read(i) === String(want[i])) continue; var path = PATHS[want[i]], ok = d.a[i].every(function (e) { return shape(path).split(',').indexOf(e) >= 0; }); if (!ok) return { i: i, wind: true }; if (!d.last || d.last[0] !== i) return { i: i, k: path[0], n: 0 }; for (var n = 1; n < path.length; n++) if (between(path[n - 1], path[n]).some(function (e) { return d.a[i].indexOf(e) < 0; })) return { i: i, k: d.last[1] === path[n - 1] ? path[n] : path[n - 1], n: n }; } return null; };
-      return { begin: C.begin,
+      return { begin: C.begin, picked: C.picked,
         draw: function () {
           var s = '', i, k, show = X.teach >= 2 || X.help, N = X.won() ? null : next();
           if (!X.started()) { V.set(''); return; }
@@ -150,12 +168,14 @@
     flags: function (X) {
       var r = X.r, d = X.d, st = X.stage, V = K.view(X, 0, 26, 100, 98, 2), C = common(X, { px: 86, py: 38, cy: 79 }), n = r.flags.length, hx = function (i) { return 50 + (i - (n - 1) / 2) * 24; }, rx = [18, 46], F = [], dropped = false;
       var body = function (i) { var c = FLAGS[i], g = P.grad([P.light(c, 0.2), c]); return '<svg viewBox="0 0 20 24">' + g.def + D.rect(0.6, 1.3, 18.8, 22.4, P.dark(c, 0.35), 2.4) + D.rect(0.6, 0.6, 18.8, 22.4, g.url, 2.4) + D.rect(2.4, 2.4, 15.2, 18.8, 'none', 1.4, 'stroke="#ffffff" stroke-width=".6" stroke-dasharray="1.6 1.2" opacity=".8"') + K.txt(10, 17.6, r.flags[i], 16.6, '#ffffff') + '</svg>'; };
-      rx.forEach(function (x, i) { st.zone({ id: 'r' + i, x: x - 12, y: 34, w: 24, h: 28, look: 'ghost', capacity: 1, swap: true, accepts: 'flag', layout: 'grid', cols: 1, rows: 1, pad: 0, showLabel: false, label: i ? 'Second place on the rope' : 'First place on the rope', z: 6, onDrop: function () { dropped = true; X.sk.after(0, function () { dropped = false; }); } }); });
-      r.flags.forEach(function (v, i) { d.up[i] = 1; F[i] = X.g(st.sprite({ id: 'f' + i, html: body(i), w: 20, h: 24, x: hx(i), y: 105, z: 11, drag: true, kind: 'flag', label: 'Flag ' + v, tap: function (sp) { if (dropped || X.won() || !X.started() || !sp.zone) return; st._pick(null); d.up[i] = d.up[i] ? 0 : 1; sp.turn(d.up[i] ? 0 : 180).pop(); sound('chop'); sync(true); } })); });
+      rx.forEach(function (x, i) { st.zone({ id: 'r' + i, x: x - 12, y: 34, w: 24, h: 28, look: 'ghost', capacity: 1, swap: true, accepts: 'flag', layout: 'grid', cols: 1, rows: 1, pad: 0, showLabel: false, label: i ? 'Second place on the rope' : 'First place on the rope', z: 6 }); });
+      r.flags.forEach(function (v, i) { d.up[i] = 1; F[i] = X.g(st.sprite({ id: 'f' + i, html: body(i), w: 20, h: 24, x: hx(i), y: 105, z: 11, drag: true, kind: 'flag', label: 'Flag ' + v, tap: function (sp) { if (dropped || X.won() || !X.started() || !sp.zone) return; st._pick(null); d.up[i] = d.up[i] ? 0 : 1; sp.turn(d.up[i] ? 0 : 180).pop(); sound('chop'); sync(true); } }));
+        // the click that ends a drag does not turn the flag
+        var from = [0, 0], el = F[i].el; el.addEventListener('pointerdown', function (e) { from = [e.clientX, e.clientY]; }); el.addEventListener('click', function (e) { dropped = e.detail > 0 && Math.hypot(e.clientX - from[0], e.clientY - from[1]) > 7; }, true); });
       var sync = function (force) { var was = d.f.join(), f = F.map(function (sp) { return sp.zone ? +sp.zone[1] : -1; }), s = ['', '']; if (!force && f.join() === was) return; d.f = f; f.forEach(function (z, i) { if (z < 0) { if (!d.up[i]) { d.up[i] = 1; F[i].turn(0); } return; } s[z] = d.up[i] ? String(r.flags[i]) : TURN[r.flags[i]] || '?'; }); d.got = s.join(''); d.moved = !!d.got; C.clear(); X.wave += 1; X.say(X.askFor()); if (!force) sound('pop'); X.draw(); };
       st.on('change', function () { if (X.started() && !X.won()) sync(false); });
       var next = function () { var q = r.plan[0], i; if (d.got === String(r.n)) return null; for (i = 0; i < q.length; i++) { var k = q[i][0]; if (d.f[k] !== i) return [k, i, 0]; if ((d.up[k] ? 0 : 1) !== q[i][1]) return [k, i, 1]; } return null; };
-      return { begin: C.begin,
+      return { begin: C.begin, picked: C.picked,
         draw: function () {
           if (!X.started()) { V.set(''); return; }
           var s = D.path('M4 36Q34 40 60 36T78 40', 'none', 'stroke="#8a5a34" stroke-width="1.1"'), i, N = X.won() ? null : next(), ghost = X.teach >= 2 || X.help, t = String(r.n);
@@ -180,7 +200,7 @@
       st.on('change', function () { if (X.started() && !X.won() && d.k >= 0 && F[d.k].zone !== 'sky') { d.k = -1; sync(); } });
       var slide = function (v) { return function () { if (d.k < 0 || d.p + v < 0 || d.p + v > L) { sound('no'); return; } d.p += v; sync(); sound('tick'); }; };
       X.key('left', '◀', 34, 24, false, 'Slide the gold cloud left', slide(-1), 6, 115, 11); X.key('right', '▶', 66, 24, false, 'Slide the gold cloud right', slide(1), 6, 115, 11);
-      return { begin: C.begin,
+      return { begin: C.begin, picked: C.picked,
         draw: function () {
           if (!X.started()) { V.set(''); return; }
           var s = '', i, show = X.teach >= 2 || X.help, a = r.at[0], t = r.puffs[a[0]];
@@ -205,15 +225,15 @@
       var sync = function () { var A = [d.tt, d.to, d.ot, d.oo].join(), Z = st.zones; d.tt = Z.ten.countOf('ten'); d.to = Z.ten.countOf('one'); d.ot = Z.one.countOf('ten'); d.oo = Z.one.countOf('one'); if ([d.tt, d.to, d.ot, d.oo].join() === A) return; d.moved = d.tt + d.to + d.ot + d.oo > 0; C.clear(); X.wave += 1; X.say(X.askFor()); [Z.ten, Z.one].forEach(function (z, i) { z.cols = z.count > 6 ? 5 : 3; z._layout(); if (z.count) z.sprites[z.count - 1].pop(); }); sound('pop'); X.draw(); };
       st.on('change', function () { if (X.started() && !X.won()) sync(); });
       var left = function () { return F.concat(O).filter(function (sp) { return !sp.zone; }); };
-      return { begin: C.begin,
+      return { begin: C.begin, picked: C.picked,
         draw: function () {
           if (!X.started()) { V.set(''); return; }
-          var s = '', i, L = [d.tt + d.to, d.ot + d.oo], show = X.teach >= 1 || X.help || X.won();
+          var s = '', i, L = [d.tt + d.to, d.ot + d.oo];
           s += D.path('M-2 126V94Q24 88 50 91T102 92V126Z', '#5cc0ea') + D.path('M-2 95Q24 89 50 92T102 93', 'none', 'stroke="#ffffff" stroke-width=".8" opacity=".8"') + D.path('M8 107q4 -1.4 8 0t8 0M70 106q4 -1.4 8 0t8 0M36 121q4 -1.4 8 0t8 0', 'none', 'stroke="#ffffff" stroke-width=".5" opacity=".6"');
           for (i = 0; i < 2; i++) {
             s += P.cloud(cx[i], 70, 2.9, '#ffffff') + D.rect(cx[i] - 22, 60, 44, 14, '#ffffff', 7);
             s += L[i] || L[1 - i] ? smoke(L[i], cx[i], 38.6, 21, L[i] ? (X.won() ? '#fff0a0' : '#ffffff') : 'rgba(255,255,255,.5)', 'class="k-pop"') : '';
-            if (show) s += P.ribbon(cx[i], 75.4, 20, i ? 'ones' : 'tens', i ? '#ff8a3d' : '#2f86c9', 4.4);
+            s += P.ribbon(cx[i], 75.4, 20, i ? 'ones' : 'tens', i ? '#ff8a3d' : '#2f86c9', 4.4);
           }
           V.set(s + C.crowd());
         },
