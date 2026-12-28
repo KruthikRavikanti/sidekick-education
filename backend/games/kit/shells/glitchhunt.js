@@ -67,11 +67,11 @@
   var landing = function (X, id, x, y, w, h, label, use) { return X.stage.zone({ id: id, x: x, y: y, w: w, h: h, look: 'ghost', layout: 'free', label: label, showLabel: false, onDrop: function (sp) { var px = sp.x, py = sp.y; sp.data.n = Date.now(); sp.home(); sp.moveTo(sp.homeX, sp.homeY, { jump: true }); X.act(function () { use(sp, px, py); })(sp); } }); };
 
   S.shell.add('glitchhunt', function (spec) {
-    var KINDS = { test: testKind, prove: proveKind, solve: solveKind, light: lightKind, plug: plugKind }, of = function (r) { return KINDS[r.kind]; }; LAMP = GLOW[spec.glow] ? spec.glow : 'green';
+    var KINDS = { test: testKind, prove: proveKind, solve: solveKind, light: lightKind, plug: plugKind }, of = function (r) { return KINDS[r.kind.split('/')[0]]; }; LAMP = GLOW[spec.glow] ? spec.glow : 'green';
     return K.build('glitchhunt', spec, {
       picks: ['👾', '🛸', '⚡', '🔋', '🧲', '📡'], pickKey: 'stickers', pickLabel: 'Stick this on your screen', lines: ['Pick a sticker for your screen.', 'The old screen is stuck. Whack it 3 times.'], intro: 'Pick a sticker. Then whack the old screen.', host: '👾', hostLabel: 'The night shift lead', emoji: '👾', done: 'Shift over.', last: 'Last case. No help this time.', askSize: 4, cheerAt: [50, 42],
-      read: function (o, name) { var no = function (m) { fail('glitchhunt', name + ': ' + m); }, kind = o.a ? 'test' : o.from ? 'prove' : o.solve ? 'solve' : o.light ? 'light' : o.plug ? 'plug' : ''; if (!kind) no('needs one of a, from, solve, light, plug'); var r = KINDS[kind].read(o, no); r.kind = kind; r.glow = GLOW[spec.glow] ? spec.glow : 'green'; return r; },
-      data: function (G) { return of(G.r).data(G.r); }, say: function (G) { return of(G.r).say(G.r); }, ask: function (G) { return of(G.r).ask(G.r); }, action: function (G) { return of(G.r).act || 'Close the case'; }, win: function (G) { return of(G.r).win(G.r); }, why: function (G) { return of(G.r).why(G.r); }, lesson: function (G) { return of(G.r).lesson(G.r); }, steps: function (G, slip) { return of(G.r).steps(G.r, slip); }, check: function (r, d) { return of(r).check(r, d); }, trap: function (r, d) { return of(r).trap(r, d); },
+      read: function (o, name) { var no = function (m) { fail('glitchhunt', name + ': ' + m); }, kind = o.a ? 'test' : o.from ? 'prove' : o.solve ? 'solve' : o.light ? 'light' : o.plug ? 'plug' : ''; if (!kind) no('needs one of a, from, solve, light, plug'); var r = KINDS[kind].read(o, no); r.kind = kind + (KINDS[kind].sort ? '/' + KINDS[kind].sort(r) : ''); r.glow = GLOW[spec.glow] ? spec.glow : 'green'; return r; },
+      data: function (G) { return of(G.r).data(G.r); }, say: function (G) { return of(G.r).say(G.r); }, ask: function (G) { return of(G.r).ask(G.r); }, action: function (G) { return of(G.r).act || 'Close the case'; }, win: function (G) { return of(G.r).win(G.r); }, why: function (G) { return of(G.r).why(G.r); }, lesson: function (G) { return of(G.r).lesson(G.r); }, how: function (G) { return of(G.r).how(G.r); }, steps: function (G, slip) { return of(G.r).steps(G.r, slip); }, check: function (r, d) { return of(r).check(r, d); }, trap: function (r, d) { return of(r).trap(r, d); },
       scene: function (X) {
         var st = X.stage, hits = 0, glow = X.r.glow; X.play({ html: '<div style="width:100%;height:100%"></div>', w: 62, h: 48, x: 50, y: 56, label: 'The old screen', hand: [62, 66], onTap: function (n) { hits = n; fx.shake(st, 0.7 + n * 0.3); sound(n < 3 ? 'chop' : 'ding'); fx.boom(st, 'spark', 40 + n * 6, 34, { n: 14, colors: ['#ffd84d', '#ffffff'] }); } });
         var shelf = K.view(X, 0, 113, 100, 11, 3), intro = K.view(X, 0, 26, 100, 98, 3, true), kind = of(X.r).scene(X, glow);
@@ -88,6 +88,8 @@
 
   /* ---- test: two screens, one x. Snap frames as proof */
   var testKind = {
+    how: function (r) { return ['Both screens use the same x. Compare the glowing blocks.', 'Slide x and snap a frame.', r.twins ? { at: 4, say: 'Three frames that match: twins.' } : { at: 2, say: 'One frame that splits: fake.' }]; },
+    sort: function (r) { return r.twins ? 'twins' : 'fake'; },
     lesson: function (r) { var a = r.A.val, b = r.B.val; if (r.twins) return ['Twins give the same number for every x.', 'One match could be luck. So we test three x.', 'x = ' + r.x + ': ' + a(r.x) + ' and ' + b(r.x) + '. The others match too. Twins!']; return ['At x = ' + r.x + ' both give ' + a(r.x) + '. That could be luck.', 'Try x = ' + r.split + ': ' + a(r.split) + ' and ' + b(r.split) + '. They split!', 'One split is enough. Snap it. It is a fake.']; },
     act: 'Close the case',
     read: function (o, no) { var a = parse(o.a), b = parse(o.b), hi = o.hi || 6, x, same = 0, max = 0, split = null; if (!a || !b) no('`a` and `b` are expressions in x'); for (x = 0; x <= hi; x++) { if (a.val(x) === b.val(x)) same += 1; else if (split == null && x) split = x; max = Math.max(max, a.cells(x).length, b.cells(x).length); } var twins = same === hi + 1; if (!twins && a.val(o.x) !== b.val(o.x)) no('a fake must match at the start x'); if (!twins && same > 2) no('too many lucky matches'); return { a: o.a, b: o.b, A: a, B: b, x: o.x, hi: hi, twins: twins, split: split, cols: max > 30 ? 7 : max > 20 ? 6 : 5, rows: Math.ceil(max / (max > 30 ? 7 : max > 20 ? 6 : 5)) }; },
@@ -133,6 +135,8 @@
   };
   var use = function (l, id, at) { var i, t = TOOLS[id], best = -1; for (i = 0; i < l.length; i++) if (t.ok(l, i) && (best < 0 || (at != null && Math.abs(i - at) < Math.abs(best - at)))) best = i; return best < 0 ? null : t.go(l, best); };
   var proveKind = {
+    how: function (r) { return ['Top: your screen. Below it: the line it has to match.', 'Drag a tool onto your screen. The tiles move, none get lost.', { at: r.list.length, say: r.fake ? 'As far as it goes, and still not the same. Fake.' : 'Now both lines are the same. Twins.' }]; },
+    sort: function (r) { return r.list[0] === 'pull' ? 'pull' : r.fake ? 'fake' : 'deal'; },
     lesson: function (r) { var g = r.from.filter(function (e) { return e.g; })[0], out = ['A rule changes how it looks, never what it is worth.']; if (r.list[0] === 'pull') { var e = r.from; return out.concat(e[0].n + ' divides ' + show(e[0]) + ' and also ' + show(e[1]) + '.', 'Pull the ' + e[0].n + ' out in front: ' + r.end + '.'); } if (g) out.push('The ' + g.g + ' multiplies both parts: ' + g.g + g.v + ' and ' + g.g * g.b + '.'); return out.concat(r.fake ? 'We get ' + r.end + ', not ' + r.to + '. Fake!' : r.list.indexOf('join') > 0 ? 'Swap brings like parts together. Then they join.' : 'Now it reads ' + r.end + '. Twins!'); },
     read: function (o, no) { var l = terms(o.from), to = line(terms(o.to)); String(o['do'] || '').split(' ').forEach(function (id) { if (!TOOLS[id]) no('`do` lists tools: swap deal join pull'); l = use(l, id, null); if (!l) no('the tool ' + id + ' does not fit there'); }); if ((line(l) === to) !== !o.fake) no('after the tools it reads ' + line(l) + ', and the twin is ' + to); return { from: terms(o.from), to: to, end: line(l), list: o['do'].split(' '), fake: !!o.fake, v: (terms(o.from).filter(function (e) { return e.v; })[0] || {}).v, a: line(terms(o.from)) }; },
     data: function (r) { return { l: r.from, say: '', log: '' }; }, say: function () { return 'Use the tools until your screen looks like the twin. No numbers to test.'; }, ask: function (r) { return 'Is ' + nb(r.a) + ' the same as ' + nb(r.to) + '? Prove it.'; }, win: function (r) { return r.fake ? r.a + ' is ' + r.end + ', not ' + r.to + '.' : r.a + ' = ' + r.to + '. It looks different. It is worth the same.'; }, why: function (r) { return r.fake ? 'The number in front multiplies both parts. Deal it out and look again.' : 'Looking different is not proof. Move the parts around first.'; },
@@ -168,6 +172,7 @@
   var putIn = function (t, x) { return t.replace(/(\d)x/, '$1 · x').replace('x', x == null ? 'x' : x); };
 
   var solveKind = {
+    how: function (r) { return ['The knob changes x. The two sides are right under the screen.', 'Stop when both sides are the same number.']; },
     lesson: function (r) { return ['Both sides have to be the same number.', 'Which number turns ' + r.e.l + ' into ' + r.e.R(r.ans) + '?', putIn(r.e.l, r.ans) + ' is ' + r.e.L(r.ans) + '. So x is ' + r.ans + '.']; },
     act: 'Lock it',
     read: function (o, no) { var e = sides(o.solve, no), hi = o.hi || 20, x, ans = []; for (x = 0; x <= hi; x++) if (e.ok(x)) ans.push(x); if (ans.length !== 1 || ans[0] === o.slip || !(o.slip >= 0 && o.slip <= hi)) no('needs one answer from 0 to ' + hi + ' and a different slip'); return { e: e, text: o.solve, ans: ans[0], slip: o.slip, hi: hi, art: o.art || 0 }; },
@@ -196,6 +201,7 @@
 
   /* ---- light: ten little screens, x from 0 to 9 */
   var lightKind = {
+    how: function (r) { return ['Every little screen is one x.', 'Switch on each x that makes ' + nb(r.text) + ' true.']; },
     lesson: function (r) { var no, yes, i; for (i = 0; i < 9; i++) if (r.e.ok(i) !== r.e.ok(i + 1)) { no = r.e.ok(i) ? i + 1 : i; yes = r.e.ok(i) ? i : i + 1; } var ln = function (v) { return putIn(r.e.l, v) + ' is ' + r.e.L(v) + '. ' + r.e.L(v) + ' ' + r.e.op + ' ' + r.e.R(v); }; return ['Put each x in and see if the sentence is true.', ln(no) + '? No. Leave it dark.', ln(yes) + '? Yes! Light it, and all the others like it.']; },
     act: 'Check the wall',
     read: function (o, no) { var e = sides(o.light, no), i, ans = []; for (i = 0; i <= 9; i++) if (e.ok(i)) ans.push(i); if (!ans.length || ans.length > 9 || !Array.isArray(o.slip) || o.slip.join() === ans.join()) no('needs 1 to 9 answers from 0 to 9 and another `slip`'); return { e: e, text: o.light, ans: ans, slip: o.slip, art: o.art || 0 }; },
@@ -222,6 +228,8 @@
   function fuse(l, i) { var a = +l[i - 1], b = +l[i + 1], v = { '·': a * b, '÷': a / b, '+': a + b, '−': a - b }[l[i]]; return l.slice(0, i - 1).concat(String(K.nice(v)), l.slice(i + 2)); }
   var opAt = function (l) { var out = []; l.forEach(function (t, i) { if (/^[·÷+−]$/.test(t)) out.push(i); }); return out; }, first = function (l) { var o = opAt(l), m = o.filter(function (i) { return /[·÷]/.test(l[i]); }); return m.length ? m[0] : o.length ? o[0] : -1; };
   var plugKind = {
+    how: function (r) { return ['The card says what x is. Drop it into every hole.', { at: r.n, say: 'Tap a sign to fuse two numbers. Multiply first.' }, 'One number left on each side? Then compare.']; },
+    sort: function (r) { return r.slip; },
     lesson: function (r) { return ['x is the same number everywhere: ' + r.x + '. Fill every hole.', r.L.concat(r.R).some(function (t) { return /[+−]/.test(t); }) ? 'Multiply first. Then add or take away.' : 'Then work it out until one number is left.', 'It says ' + r.a + ' ' + r.op + ' ' + r.b + '. That is ' + (r.ok ? 'true.' : 'not true.')]; },
     act: 'Close the case',
     read: function (o, no) { var m = /^(.*?)\s([=<>≤≥])\s(.*)$/.exec(o.plug); if (!m) no('write `plug` with spaces: 2 x + 1 > 12'); var L = toks(m[1]), R = toks(m[3]), end = function (l) { l = l.map(function (t) { return t === 'x' ? String(o.x) : t; }); while (l.length > 1) l = fuse(l, first(l)); return +l[0]; }; if (['left', 'early'].indexOf(o.slip) < 0) no('`slip` is left or early'); var a = end(L), b = end(R); return { text: o.plug.replace(/(\d) x/g, '$1x'), L: L, R: R, op: m[2], x: o.x, a: a, b: b, ok: REL[m[2]](a, b), slip: o.slip, n: L.concat(R).filter(function (t) { return t === 'x'; }).length }; },

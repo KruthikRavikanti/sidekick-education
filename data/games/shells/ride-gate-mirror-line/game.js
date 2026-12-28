@@ -10,7 +10,7 @@ Sidekick.game(Sidekick.shell({
   hint: "Undo the plus or minus first. Then the number in front of x.",
   tag: "forgets_to_turn_the_sign",
   rounds: [
-    { solve: "5x − 4 ≤ 21", at: 4, do: ["+ 4", "÷ 5"], cards: ["+ 4", "÷ 5", "− 4", "÷ −5"], hint: "Add 4 to both sides. Then divide by 5." },
+    { solve: "5x − 4 ≤ 21", at: 4, story: "5 rides, minus a coupon of 4, cost at most 21 coins. How much is one ride?", do: ["+ 4", "÷ 5"], cards: ["+ 4", "÷ 5", "− 4", "÷ −5"], hint: "Add 4 to both sides. Then divide by 5." },
     { solve: "−2x + 3 > 11", at: -5, do: ["− 3", "÷ −2"], cards: ["÷ −2", "+ 3", "− 3", "÷ 2"], hint: "Take away 3. Then divide by −2 and watch the flags." },
     { solve: "−3x ≤ 12", at: -2, do: ["÷ −3"], cards: ["+ 3", "÷ −3", "÷ 3", "− 12"], hint: "One move is enough. Is it a negative one?" },
     { solve: "4 − x < 9", at: -3, do: ["− 4", "÷ −1"], cards: ["− 4", "÷ −1", "+ 4", "− 9"], hint: "−x is −1 times x." },
