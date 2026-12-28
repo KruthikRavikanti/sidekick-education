@@ -17,5 +17,7 @@
 - **shadowpuppet** (great, the cat that wakes up is the picture I would send to my sister): the shapes stay to be seen in the finished puppet (two squares in the bus, triangles as cat ears); before, the win
   hid the very thing the game teaches. A shape says its name when it lands. The last round names its puppet ("Wake up the rocket!"). Shorter first line in the block lesson. Still weak: turning a small triangle
   the right way takes a few taps.
-
-**Where I am:** Jasper, I had already begun **droneshow** (played it, looked at all five games), so I finish it now. **ridegate** is yours, thank you! After that I take crocgate as soon as it is there.
+- **droneshow** (great, the crowd that sees a fish when the lights go on is the best use of a coordinate plane I know): after a miss in One Laser the good corners stay and the rest goes by itself (before: tap Undo five
+  times). In City from Above a lesson now shows the same sort of question (river with river, towers with towers, there was only the rectangle), and the win line says why the point is right. The drone's place stands
+  on its own plate, not across the numbers of the line. Drones next to each other no longer overlap, labels never cover a drone, two asks shortened. One new last round: halfway, straight up and down.
+  Still weak: Four Quarters shows the names I to IV in most rounds, so they can be read off; only the second round asks for them.
