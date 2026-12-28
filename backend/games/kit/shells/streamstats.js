@@ -279,7 +279,7 @@
     var W = SHOWS[spec.show]; if (!W) fail('streamstats', 'needs show: ' + Object.keys(SHOWS).join(', '));
     var on = function (f) { return typeof f === 'function' ? function (G) { return f(G.r); } : f; };
     return K.build('streamstats', spec, {
-      picks: ['🌵', '🦆', '🥔', '👾', '🐙', '🧦'], pickKey: 'mascots', pickLabel: 'Pick this mascot', lines: ['Pick a mascot for your channel.', 'Three taps and you are live.'], intro: 'Pick a mascot for your channel.', host: '🎧', hostLabel: 'Your producer', emoji: '📈', done: 'The stream is a hit.', last: 'Season finale. No help this time.', askSize: 4, cheerAt: [50, 40],
+      picks: ['🌵', '🦆', '🥔', '👾', '🐙', '🧦'], pickKey: 'mascots', pickLabel: 'Pick this mascot', lines: ['Pick a mascot for your channel.', 'Three taps and you are live.'], intro: 'Pick a mascot for your channel. Then go live!', host: '🎧', hostLabel: 'Your producer', emoji: '📈', done: 'The stream is a hit.', last: 'Season finale. No help this time.', askSize: 4, cheerAt: [50, 40],
       read: W.read, data: function (G) { return W.data(G.r); }, say: on(W.say), ask: on(W.ask), action: on(W.action), win: on(W.win), why: on(W.why), lesson: on(W.lesson), how: on(W.how), steps: function (G, slip) { return W.steps(G.r, slip); }, check: W.check, trap: W.trap, ready: W.ready,
       scene: function (X) {
         var st = X.stage, taps = 0, V = K.view(X, 0, 26, 100, 72, 3, true), i = X.index, M = { watch: WATCH[i], chat: OPEN[i % OPEN.length] };

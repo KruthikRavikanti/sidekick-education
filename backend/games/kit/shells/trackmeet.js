@@ -277,7 +277,7 @@
   S.shell.add('trackmeet', function (spec) {
     var of = function (f) { return function (G) { var v = KIND[G.r.kind][f]; return typeof v === 'function' ? v(G.r) : v; }; };
     return K.build('trackmeet', spec, {
-      picks: ['⚡', '🔥', '🐢', '🦩', '🌵', '🚀'], pickKey: 'badges', pickLabel: 'Pick this badge', lines: ['Pick your team badge.', 'Warm up! Tap 3 times.'], intro: 'Pick your team badge.', host: '🏁', hostLabel: 'The coach', emoji: '🏁', done: 'What a meet.', last: 'Final heat. No help this time.', askSize: 4, cheerAt: [50, 46],
+      picks: ['⚡', '🔥', '🐢', '🦩', '🌵', '🚀'], pickKey: 'badges', pickLabel: 'Pick this badge', lines: ['Pick your team badge.', 'Warm up! Tap 3 times.'], intro: 'Pick your team badge. Then warm up!', host: '🏁', hostLabel: 'The coach', emoji: '🏁', done: 'What a meet.', last: 'Final heat. No help this time.', askSize: 4, cheerAt: [50, 46],
       read: function (o, name, spec) { var k = KIND[o.kind || spec.kind]; if (!k) fail('trackmeet', name + ' needs kind: ' + Object.keys(KIND).join(', ')); return k.read(o, name); },
       data: of('data'), say: of('say'), ask: of('ask'), action: of('action'), win: of('win'), why: of('why'), lesson: of('lesson'), how: of('how'), steps: function (G, slip) { return KIND[G.r.kind].steps(G.r, slip); }, check: function (r, d) { return KIND[r.kind].check(r, d); }, trap: function (r, d) { return KIND[r.kind].trap(r, d); }, ready: function (r, d) { var f = KIND[r.kind].ready; return f ? f(r, d) : d.moved; },
       scene: function (X) {

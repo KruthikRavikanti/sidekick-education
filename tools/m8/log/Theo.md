@@ -49,3 +49,13 @@ Weak: Roll It Back hands the child the right undo gates among 3 or 4, so the ord
 comes out as 7.5 is shown to one decimal only. The physics is a timed roll, not a real simulation.
 
 ## All five worlds: `how` lines for "Watch one first!", and a small reason in most questions (a pizza box, a pet taxi, fans waiting for fries).
+
+## Stage Rig (trussrig.js): 2 games
+- Swing It Shut (7.G.A.2-1): two bars swing from a base like a compass; the truss locks only where the tips touch. Bars that cannot meet fall with a clang until one is traded. One round is built from two angles. Cases: too short, too long, and exactly flat (3 + 4 = 7).
+- One, Many or None (7.G.A.2-2): hang up every different truss that fits an order, then say that is all. The same truss again is refused as "only flipped over".
+Weak: the last round of One, Many or None never asks for "none", because moving a bar and stopping would win by luck; "none" is in round 3 only.
+"Many" is accepted after 2 different trusses. Three angles that do not add to 180 are not covered. The tips click together when they are close,
+so a child does not have to be exact.
+
+## Fixed in all my worlds: the opening line. With a one-sentence `intro` the sign skipped the first how-to sentence after the warm-up (and was empty when there was only one). `intro` needs two sentences.
+## Theo is done. 23 games: 6 worlds. Nothing half finished is left on the branch.

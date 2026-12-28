@@ -294,7 +294,7 @@
     var on = function (f) { return typeof f === 'function' ? function (G) { return f(G.r); } : f; };
     var NET = { solid: 'box' }, CROSS = [rect(1, 1, 1, 1), rect(1, 0, 1, 1), rect(0, 1, 1, 1), rect(2, 1, 1, 1), rect(1, 2, 1, 1), rect(1, 3, 1, 1)];
     return K.build('boxstudio', spec, {
-      picks: ['🌵', '🧦', '🧀', '🦆', '🥁', '🪩'], pickKey: 'cargo', pickLabel: 'Ship this', lines: ['Pick what we ship today.', 'Three taps to box it up.'], intro: 'Pick what we ship today.', host: '📦', hostLabel: 'The studio boss', emoji: '📦', done: 'Every order is out the door.', last: 'Last order of the day. No help this time.', askSize: 4, cheerAt: [50, 40],
+      picks: ['🌵', '🧦', '🧀', '🦆', '🥁', '🪩'], pickKey: 'cargo', pickLabel: 'Ship this', lines: ['Pick what we ship today.', 'Three taps to box it up.'], intro: 'Pick what we ship today. Then box it up!', host: '📦', hostLabel: 'The studio boss', emoji: '📦', done: 'Every order is out the door.', last: 'Last order of the day. No help this time.', askSize: 4, cheerAt: [50, 40],
       read: W.read, data: function (G) { return W.data(G.r); }, say: on(W.say), ask: on(W.ask), action: on(W.action), win: on(W.win), why: on(W.why), lesson: on(W.lesson), how: on(W.how), steps: function (G, slip) { return W.steps(G.r, slip); }, check: W.check, trap: W.trap, ready: W.ready,
       scene: function (X) {
         var st = X.stage, V = K.view(X, 0, 0, 100, 124, 3, true), k = 0, SH = K.view(X, 0, -1, 74, 9.4, 5, true), M = { ship: function () { sound('toot'); } };

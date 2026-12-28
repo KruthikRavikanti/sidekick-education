@@ -41,7 +41,7 @@
 
   S.shell.add('marblemayhem', function (spec) {
     return K.build('marblemayhem', spec, {
-      picks: ['🪐', '🔥', '🌵', '🧊', '🍉', '⚡'], pickKey: 'teams', pickLabel: 'Pick this team', lines: ['Pick your marble team.', 'Polish the marble. 3 taps.'], intro: 'Pick your marble team.', host: '🔧', hostLabel: 'The commentator', emoji: '🔧', done: 'The whole garage is cheering.', last: 'Final run. No help this time.', askSize: 4, cheerAt: [50, 47],
+      picks: ['🪐', '🔥', '🌵', '🧊', '🍉', '⚡'], pickKey: 'teams', pickLabel: 'Pick this team', lines: ['Pick your marble team.', 'Polish the marble. 3 taps.'], intro: 'Pick your marble team. Then polish the marble!', host: '🔧', hostLabel: 'The commentator', emoji: '🔧', done: 'The whole garage is cheering.', last: 'Final run. No help this time.', askSize: 4, cheerAt: [50, 47],
       read: function (o, name) {
         var bad = function (t) { return !t || !gate(t); }, back = o.run === 'back', n, w, r; if (!/^(home|back)$/.test(o.run) || !Array.isArray(o.gates) || o.gates.some(bad) || o.gates.length > 5 || !Array.isArray(o.trap)) fail('marblemayhem', name + ' needs run (home or back), gates (up to 5, such as "×9") and trap');
         if (back) {

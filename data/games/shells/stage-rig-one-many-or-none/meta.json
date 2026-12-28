@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.G.A.2-2",
+  "title": "Stage Rig: One, Many or None",
+  "emoji": "🎤",
+  "premise": "Every order for a truss is a riddle. Does it fit one truss, many, or none at all?",
+  "idea": "The child tries to build and hang up every different truss that fits an order. Three lengths that meet give one, and a second try is the same truss flipped. Three angles give as many sizes as you like. Bars that never meet give none. The number is found by building, not by choosing a word.",
+  "author": "Claude (shell)",
+  "shell": "trussrig"
+}
