@@ -23,3 +23,12 @@ service worker blocker into the sandboxed page and every game then "throws" one 
 - Weak: in True or Busted the card says whether the rumor is true, so the child shows why but does not judge it first. Rooms in Rooms is a lot of
   dragging in the last round (6 signs). Small marks on six guests in a row are only just big enough on a phone.
 - Secret: tap Bo. He scans your nose, then his sandwich.
+
+## Beat Lab (beatlab.js), 3 games, grade 6
+- 3 for Every 2 (6.RP.A.1-1), Part or Whole (6.RP.A.1-2), Line It Up (6.RP.A.1-3). Real drums made in the browser; everything the child builds loops
+  while they build it. Each round adds a layer (hats, bass, chords, lead), so round 5 is a whole track.
+- Weak: I could not listen to it, only read the code: someone with ears should check the mix and the volume next to the soft music (which it turns off).
+  The four number chips can be guessed one time in twelve. In Line It Up the numbers under the snare line are tight at the narrowest stretch.
+
+## Lessons and spinning
+- All 11 games made before the news now have their own lesson lines, and the ice blocks in Penguin Movers and Stretch the Stick can be spun with a finger.

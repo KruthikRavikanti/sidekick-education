@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.RP.A.1-2",
+  "title": "Beat Lab: Part or Whole",
+  "emoji": "💿",
+  "premise": "Cut a record out of kicks and snares. Every hit is one slice. All hits is the whole disc.",
+  "idea": "The child cuts a record where every hit is one equal slice, so all hits is the whole disc. Kicks to all hits, 3 to 5, is 3 yellow slices of 5; adding 5 snares instead makes a disc of 8. The same spinning record is then labeled part to whole and part to part.",
+  "author": "Claude (shell)",
+  "shell": "beatlab"
+}

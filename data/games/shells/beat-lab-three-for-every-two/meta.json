@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.RP.A.1-1",
+  "title": "Beat Lab: 3 for Every 2",
+  "emoji": "🥁",
+  "premise": "Program a drum machine with ratios. Swap the order and the drummer plays exactly that. Loudly.",
+  "idea": "A drum machine with eight steps. The child taps in kicks and snares so that there are 3 kicks for every 2 snares, and hears it loop. The hits fall into groups of 3 and 2 under the pads, so a swapped order or a leftover hit can be seen and heard. In other rounds a beat is playing and the child labels it in the order of the words.",
+  "author": "Claude (shell)",
+  "shell": "beatlab"
+}
