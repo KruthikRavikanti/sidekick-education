@@ -41,5 +41,5 @@ story-mole-write-it-in-stone | GOOD | The story in pictures becomes stones, and 
 sub-shop-past-one-whole | GOOD | You cut past the 1 and get a longer sub; the ruler is small
 tightrope-circus-big-jumps | GOOD | Big jumps and small jumps on a rope to scale; two keys
 track-meet-dot-plot-photo | GOOD | Runners become the dots, and empty marks stay empty
-wand-shop-count-the-change | MID | Coin keys beside a dark board. FAB if the paid wand cast something silly
+wand-shop-count-the-change | FAB | was MID; pull strings of coins, ten fuse into one, the paid wand turns his beard into spaghetti
 zero-g-hall-cans-off | FAB | Take a minus can off and it flies faster: minus a minus, felt

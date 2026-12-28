@@ -3,7 +3,7 @@
   "title": "Wand Shop: Pay for Both",
   "emoji": "🪄",
   "premise": "First day at magic school! Pay for two things with gold, silver and copper coins.",
-  "idea": "Adding decimals as coins: a gold coin is 1, a silver coin is 0.1, a copper coin is 0.01, and the child pays the total of two prices coin by coin. Round 1 writes the prices with the points lined up and empty places filled with 0. Lining the digits up on the right, so 1.4 + 0.75 comes out as 0.89 is the known slip.",
+  "idea": "Adding decimals as coins: a gold coin is 1, a silver coin is 0.1, a copper coin is 0.01, and each kind has its own lane. The child pulls strings of coins into the lanes for two prices, and ten silver coins fuse into one gold. Lining the digits up on the right, so 1.4 + 0.75 comes out as 0.89, is the known slip: too little money makes a tiny beard.",
   "author": "claude-stand-in",
   "shell": "wand"
 }

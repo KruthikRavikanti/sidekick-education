@@ -30045,13 +30045,15 @@
  },
  "wand": {
   "name": "Wand Shop",
-  "oneLine": "Pay for magic school supplies, or count out change, with coins worth 1, 0.1 and 0.01.",
+  "oneLine": "Pull strings of gold, silver and copper coins into their lanes. Ten small ones fuse into a bigger one, and the paid wand turns the beard of the shopkeeper into something silly.",
   "actions": [
-   "add-one"
+   "slide",
+   "swap"
   ],
   "models": [
    "money",
-   "place-value"
+   "place-value",
+   "ten-frame"
   ],
   "topics": [
    "decimals",
@@ -30068,8 +30070,8 @@
    "castle-magic"
   ],
   "moods": [
-   "wonder",
-   "cozy"
+   "silly",
+   "wonder"
   ],
   "tone": "playful",
   "heroes": [
@@ -30079,12 +30081,14 @@
    "gold coin",
    "silver coin",
    "copper coin",
+   "coin bowl",
    "wand",
-   "supply list",
-   "counter",
-   "owl"
+   "beard",
+   "price tag",
+   "school trunk",
+   "counter"
   ],
-  "shows": "Ones go with ones, tenths with tenths and hundredths with hundredths, because each has its own coin.",
+  "shows": "Ones go with ones, tenths with tenths and hundredths with hundredths, because each has its own lane, and ten of one make one of the next.",
   "bestFor": "adding two decimals, and change from a whole number",
   "notFor": "amounts over 9.99, more than two prices, thousandths, multiplying",
   "swap": {
@@ -30094,18 +30098,20 @@
   },
   "kinds": {
    "paid": {
-    "does": "Tap coins to count out the change from one price up to the whole number that was handed over.",
+    "does": "The price lies on the counter as coins. Pull up copper, silver and gold until every ten fuses and it says 5.00; what was added is the change. Later the price joins in only at the end.",
     "keys": [
      "buy",
      "paid",
      "trap"
     ],
     "actions": [
-     "add-one"
+     "slide",
+     "swap"
     ],
     "models": [
      "money",
-     "place-value"
+     "place-value",
+     "ten-frame"
     ],
     "topics": [
      "decimals",
@@ -30118,17 +30124,19 @@
     ]
    },
    "buy": {
-    "does": "Tap gold, silver and copper coins to pay the total of one or two prices.",
+    "does": "Pull strings of coins into the lanes for ones, tenths and hundredths to pay for one or two things. Ten in a lane fuse into one bigger coin.",
     "keys": [
      "buy",
      "trap"
     ],
     "actions": [
-     "add-one"
+     "slide",
+     "swap"
     ],
     "models": [
      "money",
-     "place-value"
+     "place-value",
+     "ten-frame"
     ],
     "topics": [
      "decimals",
