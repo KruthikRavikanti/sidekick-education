@@ -14,3 +14,12 @@
 - Tell It Again (K.OA.A.2-3): three pictures in a book: first, then, now. The child does not speak the story, only orders pictures.
 - Under the Snow Cloud (1.OA.A.1-2): act the story forward or back in time. A child can count to the end number without saying how many came; the win line says it.
 - The Ice Brick Story (1.OA.A.1-4): number sentence with a cloud. Any true sentence with the cloud in it wins, also 12 − 5 = cloud. Three-line stories were cut to two short lines.
+
+## Claw Machine (clawmachine.js), 6 games. Captain Pinch the crab runs it.
+- More, Fewer, Same (K.CC.C.6-3): add or take ducks until the word is true. Always changes the second group, never asks which group has more.
+- Count Each Column (K.MD.B.3-2): put the last prizes away, roll a number under each column.
+- Ask the Graph (GA-K-MDR.7.3-1): read a picture graph and pack that many. For most and fewest the child also has to count, a bit more than the skill asks.
+- One Place for Everything (1.MD.C.4-1): three columns, 6 to 8 prizes. A few could be argued (a bug is red with black dots).
+- Tip It All In (1.MD.C.4-2): tip columns into a tray of ten, roll how many. The tray groups by ten without naming it.
+- Lift Off the Extras (1.MD.C.4-3): partners are tied, extras go in the drawer. The number itself is only written after the win.
+- All three worlds have lessons ("Let's do one together"), own hosts, and names on the parts.

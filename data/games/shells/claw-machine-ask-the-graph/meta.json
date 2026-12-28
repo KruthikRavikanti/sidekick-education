@@ -1,0 +1,9 @@
+{
+  "subskillId": "GA-K-MDR.7.3-1",
+  "title": "Claw Machine: Ask the Graph",
+  "emoji": "🍌",
+  "premise": "Kids picked their favorite snack. Read the graph and pack the drawer!",
+  "idea": "A picture graph shows what kids picked. The child reads one column and lets the claw pack exactly that many, so the question decides where to look: this snack, the most, or the fewest.",
+  "author": "Claude (shell)",
+  "shell": "clawmachine"
+}
