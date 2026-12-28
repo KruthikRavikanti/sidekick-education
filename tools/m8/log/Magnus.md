@@ -27,3 +27,10 @@
 
 ## Claimed: my bonus world (nobody else please)
 mammoths | Mammoth Roundup | LIVE HERDING. A herd of huge woolly baby mammoths wanders in a snowy valley, and they are all scared of one tiny mouse. Your finger IS the mouse: they run from it, bump, squeeze through gates. Get the right number into each ice pen, then close the gates and count. | 3.OA.A.2-1 (fair shares) 5.NF.B.4-1 (a fraction of the herd)
+
+## Mammoth Roundup (mammoths.js): bonus world, 2 games, LIVE HERDING
+- The finger is a tiny mouse. The mammoths really run from it (flee, bump, slide along walls, squeeze through gates), about 60 frames a second in the test browser with 20 of them. Counts on the signs follow the herd live.
+- Fair Pens (3.OA.A.2-1): the whole herd in equal pens. "One each!" sends one to every pen while the round still helps. Part of the Herd (5.NF.B.4-1): 2/3 of 12. "Line up!" makes 3 equal rows, a tapped row marches in.
+- There is a quiet way for a child who cannot drag (and for the robot): tap a sign to call one in, tap a mammoth in a pen to send it out.
+- Weak or untested: only tried with a simulated finger, not by a child or on a real phone. Getting an exact number by herding alone takes a while with 20 mammoths; the signs and taps are there for the last ones. In Fair Pens a child can level the numbers by eye without thinking of the division. Pens 5 and up show only a number on the sign.
+- Reuse idea: the same herd can do odd or even (pens of two), tens and ones, or ratios by color.
