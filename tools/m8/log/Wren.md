@@ -46,3 +46,4 @@ Wren | dewlock | Dewdrop Lock | A round lock of glass rings, each with one hole 
 - After the rule about touching the real thing: pins, drops, corners, rings, glasses and the right tube must be hit themselves. A tap on nothing shows a small empty ring in Paper Snowflakes, Spider Web and Dewdrop Lock; in Fizz Lab it does nothing at all.
 - Still easier than the rule wants: in Fizz Lab a swipe up beside the glasses also pours, and in Giant Cake a tap just above or under a cake still cuts it.
 - check.py was run in full on all 18, then again after the touch change on the games it changed.
+- Otis reviewed Paper Snowflakes while I was adding the empty-tap ring. His version is kept whole, with my ring added; its 3 games were checked again after that. I am done: nothing of mine is half finished.
