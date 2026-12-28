@@ -37,6 +37,12 @@
 - Drop Day: Stack the Deals (7.RP.A.3-2, second game): two percents in a row; the second bar is as long as what the first one left. Half off twice is not free.
 - Weak: Trick Shot's mirror moves only 0.4 of a unit per 0.1 step on tall graphs, so the keys matter there. Stack the Deals has no cents.
 
-## Bonus world, being built now by Zuri (please pick something else): Switchyard (switchyard.js)
-Zuri | switchyard | Switchyard | A night subway yard with real switches. Trains wear numbers and the color of the station they belong to. The child builds the rule for each switch from plates (x, a sign, a number), presses Go and WATCHES all the trains run: each one is tested at the switch, the points flip, and it rolls to a station, the right one or a very confused one. | 6.NS.C.7-1 6.EE.B.5-1
+## Bonus world, done: Switchyard (switchyard.js), 3 games
+Zuri | switchyard | Switchyard | A night subway yard with real switches. Trains wear numbers and the color of the station they belong to. The child builds the rule for each switch from plates (x, a sign, a number), presses Go and WATCHES all the trains run: each one is tested at the switch, the points flip, and it rolls to a station, the right one or a very confused one. | 6.NS.C.7-1 6.EE.B.5-1 7.EE.B.4-3
 Every game in Launch Line, Drop Day, Power Bank and Clip Studio now has its own `lesson` lines (17 of 17 lessons clean).
+- Below Zero Line (6.NS.C.7-1): build x > −3 from plates, then watch −7 roll to the station of the smaller numbers. One round has two switches in a row.
+- True or Not (6.EE.B.5-1): paint the trains that make x + 7 = 12 true, or build a rule that only one train can pass.
+- Write It Short (7.EE.B.4-3): replace −2x + 3 > 11 by a short rule. Both signs are tested on every train, so a sign that was not turned around shows.
+- Any rule that sends every train home wins, not only the one in `ans`.
+- Weak: the run takes about 4 to 5 seconds and cannot be sped up. Next lights up at once, so a child can skip the run. Two-switch plates are small on a phone.
+  In Below Zero Line the colors can be matched by trying signs; the number is what needs thinking. Not tried with real fingers.

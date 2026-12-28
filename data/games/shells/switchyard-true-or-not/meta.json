@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.EE.B.5-1",
+  "title": "Switchyard: True or Not",
+  "emoji": "✔",
+  "premise": "The switch only opens for numbers that make its rule true. Guess who gets through, then press Go.",
+  "idea": "A rule such as x + 7 = 12 hangs on a subway switch. The child paints the trains that will make it true, or builds a rule that only one train can pass. Then every train runs and its number is put in for x at the switch: 5 + 7 = 12, true. Train 12 rolls right past.",
+  "author": "Claude (shell)",
+  "shell": "switchyard"
+}
