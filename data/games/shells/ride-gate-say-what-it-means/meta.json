@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.EE.B.4-4",
+  "title": "Ride Gate: Say What It Means",
+  "emoji": "🪧",
+  "premise": "A rule is only useful if people get it. Light the track, then hang the right words.",
+  "idea": "The rule c ≤ 8 comes from a story with 60 coins. The child lights the numbers that pass, sees what each number of rides would cost, and then hangs the words that say the same: at most 8 rides.",
+  "author": "Claude (shell)",
+  "shell": "ridegate"
+}

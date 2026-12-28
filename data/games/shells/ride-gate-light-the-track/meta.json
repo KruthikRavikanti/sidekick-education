@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.EE.B.8-3",
+  "title": "Ride Gate: Light the Track",
+  "emoji": "💡",
+  "premise": "The rule hangs over the gate. Light up exactly the piece of track where it is true.",
+  "idea": "A rule like x > 3 hangs over the gate and riders stand on every number of the track. The child drags the post, fills or opens its ring and turns the light, and every rider lights up or goes gray, so an open ring is a rider who stays gray.",
+  "author": "Claude (shell)",
+  "shell": "ridegate"
+}

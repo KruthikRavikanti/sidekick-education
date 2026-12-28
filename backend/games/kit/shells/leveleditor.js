@@ -61,7 +61,7 @@
       picks: ['🔴', '🔵', '🟢', '🟠', '🟣', '🟤'], pickKey: 'runners', pickLabel: 'Give your runner this cap', lines: ['Pick a cap for your runner.', 'Test the jump button. Tap 3 times.'], intro: 'Pick a cap. Then test the jump button.', host: '🎮', hostLabel: 'The level designer', emoji: '🎮', done: 'Level published.', last: 'Last screen. No help this time.', askSize: 4, cheerAt: [50, 42],
       read: function (o, name) { var kind = o.code ? 'code' : o.parts ? 'parts' : o.cut ? 'cut' : o.sum ? 'sum' : o.any ? 'any' : ''; if (!kind) fail('leveleditor', name + ' needs one of code, parts, cut, sum, any'); var r = KINDS[kind].read(o, function (m) { fail('leveleditor', name + ': ' + m); }); r.kind = kind; return r; },
       data: function (G) { return of(G.r).data(G.r); }, say: function (G) { return of(G.r).say(G.r); }, ask: function (G) { return of(G.r).ask(G.r); }, action: function (G) { return G.r.kind === 'sum' ? 'Run the stairs' : 'Run'; }, win: function (G) { return of(G.r).win(G.r); }, why: function (G) { return of(G.r).why(G.r); },
-      steps: function (G, slip) { return of(G.r).steps(G.r, slip); }, check: function (r, d) { return of(r).check(r, d); }, trap: function (r, d) { return of(r).trap(r, d); }, ready: function (r, d) { return of(r).ready ? of(r).ready(r, d) : d.moved; },
+      lesson: function (G) { return of(G.r).lesson(G.r); }, steps: function (G, slip) { return of(G.r).steps(G.r, slip); }, check: function (r, d) { return of(r).check(r, d); }, trap: function (r, d) { return of(r).trap(r, d); }, ready: function (r, d) { return of(r).ready ? of(r).ready(r, d) : d.moved; },
       scene: function (X) {
         var st = X.stage, cap = function () { return CAPS[X.memo.kind]; }, jump = 0;
         X.play({ html: '<div style="width:100%;height:100%"></div>', w: 64, h: 44, x: 50, y: 54, label: 'Jump', hand: [60, 68], onTap: function (n) { jump = n; fx.boom(st, 'smoke', 50, 72, { n: 10 }); fx.boom(st, 'coin', 50, 40, { n: 3 + n * 3 }); } });
@@ -79,6 +79,7 @@
 
   /* ---- code: snap blocks together, then Run slides the letter */
   var codeKind = {
+    lesson: function (r) { var n = r.at[1], a = run(r.code, env(r, n)), b = run(r.slip, env(r, n)), code = pretty(r.code), cap = function (t) { return t.charAt(0).toUpperCase() + t.slice(1); }; if (r.story) return ['Pretend ' + r.v + ' is ' + n + '. ' + cap(r.made) + ': ' + a + '.', 'The same rule works for any number. That is ' + code + '.', 'The letter ' + r.v + ' holds a number. It is not the thing itself.']; return ['Pretend ' + r.v + ' is ' + n + '. Then ' + r.words + ' is ' + a + '.', 'Do the same with the letter: ' + code + '.', b === null || b === a ? 'Now it works for every ' + r.v + '.' : pretty(r.slip) + ' would be ' + String(Math.round(b * 100) / 100).replace('-', '−') + '. Order matters!']; },
     read: function (o, no) {
       var r = { v: o.v, code: split(o.code), slip: split(o.slip), tray: split(o.tray), at: o.at, words: o.words, story: o.story, real: o.real, made: o.made || 'the answer', hops: o.hops, wide: Math.max(split(o.code).length, split(o.slip).length) };
       if (!isVar(o.v || '') || !Array.isArray(o.at) || o.at.length !== 3) no('needs a letter `v` and three values in `at`'); if (run(r.code, env(r, o.at[0])) === null) no('the code does not run'); if (same(r.code, r.slip, r.v, r.at)) no('the slip gives the same numbers'); if (!o.words && !o.story) no('needs `words` or `story`');
@@ -88,7 +89,7 @@
     data: function (r) { return { code: [], used: [], v: r.at[1] }; },
     say: function (r) { return r.story ? 'Snap blocks into the code. Then slide the number ' + r.v + '.' : 'Snap blocks into the code. The platform goes where the code says.'; },
     ask: function (r) { return r.story || 'Put the platform at ' + r.words + '.'; },
-    win: function (r) { return r.story ? r.code.length && pretty(r.code) + ' gives ' + r.made + ' for any number ' + r.v + '.' : (r.words.charAt(0).toUpperCase() + r.words.slice(1)) + ' is ' + pretty(r.code) + '.'; },
+    win: function (r) { return r.story ? pretty(r.code) + ' works for any number ' + r.v + '.' : (/^[a-z] /.test(r.words) ? r.words : r.words.charAt(0).toUpperCase() + r.words.slice(1)) + ' is ' + pretty(r.code) + '.'; },
     why: function (r) { return r.story ? (r.slip.some(function (t) { return !isOp(t) && !isNum(t) && !isVar(t); }) ? 'A picture block is a thing, not a number. The letter ' + r.v + ' holds how many.' : 'Try it with ' + r.v + ' = ' + r.at[0] + '. Does your code match the story?') : 'Try it with ' + r.v + ' = ' + r.at[1] + '. Say the words again. What do you start from?'; },
     steps: function (r, slip) { return order(r.tray, slip ? r.slip : r.code).map(function (i) { return { tap: 't' + i }; }); },
     check: function (r, d) { return same(d.code, r.code, r.v, r.at); }, trap: function (r, d) { return d.code.join(' ') === r.slip.join(' ') || same(d.code, r.slip, r.v, r.at); }, ready: function (r, d) { return d.moved && d.code.length > 0; },
@@ -164,6 +165,7 @@
 
   /* ---- parts: hang the right name on every part */
   var partsKind = {
+    lesson: function (r) { var w = r.want, at = function (name) { var z = Object.keys(w).filter(function (k) { return w[k] === name && k.charAt(0) === 'p'; })[0]; return z ? r.list[+z.slice(1)].t : ''; }, out = []; if (at('factor')) return ['Factors are things that multiply.', at('factor') + ' times all of the brackets. So those are the two factors.', 'Inside, ' + at('variable') + ' is the letter and ' + at('constant') + ' never changes.']; out.push('The ' + at('coefficient') + ' touches a letter. It says how many ' + at('variable') + '. Coefficient!'); out.push(at('constant') + ' has no letter. It never changes. Constant!'); out.push('The whole piece ' + at('coefficient') + at('variable') + ' is one term.'); return out; },
     read: function (o, no) {
       var x, list = split(o.parts).map(function (p) { var q = p.replace(/_/g, ' ').split(':'); return { t: q[0], name: q[1] || '' }; }), bars = o.bars ? split(o.bars).map(function (b) { var q = b.split(':'), m = q[0].split('-'); return { a: +m[0], b: +m[1], name: q[1] }; }) : [], W = 0;
       list.forEach(function (p) { p.w = isOp(p.t) || p.t === '(' || p.t === ')' ? 9 : 16; W += p.w; }); var space = Math.min(6, (92 - W) / Math.max(1, list.length - 1)); x = 50 - (W + space * (list.length - 1)) / 2; list.forEach(function (p) { p.x = x; x += p.w + space; });
@@ -196,6 +198,7 @@
 
   /* ---- cut: chop the code into its terms */
   var cutKind = {
+    lesson: function (r) { var g = /^\d+$/.test(r.list[0]) && !/^[+−]/.test(r.list[1] || '+') ? r.list[0] + r.list[1] : pieces(r, r.right).filter(function (t) { return /[a-z]/.test(t); })[0].replace('−', ''); return [g + ' means ' + g.replace(/[a-z]/, '') + ' times ' + g.replace(/\d+/, '') + '. They are glued. Do not chop there.', 'A plus or a minus starts a new term. Chop right before it.', 'That makes ' + r.n + ' terms.']; },
     read: function (o, no) { var list = split(o.cut), right = []; list.forEach(function (t, i) { if (i && /^[+−]/.test(t)) right.push(i - 1); }); if (!Array.isArray(o.slip) || o.slip.join() === right.join() || list.length > 6) no('needs up to 6 pieces and a `slip` that cuts other joints'); return { list: list, right: right, slip: o.slip.slice().sort(), pile: o.pile, n: right.length + 1, whys: o.why }; },
     data: function () { return { cuts: [] }; }, say: function () { return 'Swipe down between blocks to chop. Each piece must be one whole term.'; }, ask: function () { return 'Chop the code into its terms.'; }, win: function (r) { return r.n + ' terms: ' + pieces(r, r.right).join(', ') + '.'; }, why: function (r) { return r.whys || 'A number and its letter are glued: they multiply. Chop only in front of a plus or a minus.'; },
     steps: function (r, slip) { return (slip ? r.slip : r.right).map(function (j) { return { tap: 'c' + j }; }); }, check: function (r, d) { return d.cuts.join() === r.right.join(); }, trap: function (r, d) { return d.cuts.join() === r.slip.join(); },
@@ -222,6 +225,7 @@
 
   /* ---- sum: a stair for every pair with x + y = sum */
   var sumKind = {
+    lesson: function (r) { var p = r.pairs[0], t = r.vals[r.pairs.filter(function (q) { return q[0] === q[1]; })[0][0]]; return ['x and y are two numbers. Together they make ' + r.sum + '.', 'If x is ' + r.vals[p[0]] + ', then y is ' + r.vals[p[1]] + '. When x grows, y shrinks.', 'In the middle both are ' + t + '. Same number, and that is fine!']; },
     read: function (o, no) { var v = o.vals; if (!Array.isArray(v) || v.length < 4 || v.length > 7) no('needs `vals`, 4 to 7 numbers'); var pairs = []; v.forEach(function (x, i) { v.forEach(function (y, j) { if (K.nice(x + y) === o.sum) pairs.push([i, j]); }); }); if (!pairs.some(function (p) { return p[0] === p[1]; })) no('one pair must be twins'); return { sum: o.sum, vals: v, pairs: pairs, words: o.words }; },
     data: function () { return { on: {}, n: 0 }; }, say: function () { return 'Tap a square to set x and y. A stair only holds where x + y is right.'; }, ask: function (r) { return r.words || 'x + y = ' + r.sum + '. Build a stair for every pair.'; }, win: function (r) { var t = r.vals[r.pairs.filter(function (p) { return p[0] === p[1]; })[0][0]]; return 'x and y may be the same number. ' + t + ' + ' + t + ' = ' + r.sum + '.'; }, why: function (r) { return 'Two letters can hold the same number. Try x and y equal.'; },
     steps: function (r, slip) { return r.pairs.filter(function (p) { return !slip || p[0] !== p[1]; }).map(function (p) { return { tap: 'q' + p[0] + '_' + p[1] }; }); }, check: function (r, d) { return r.pairs.every(function (p) { return d.on[p.join('_')]; }); }, trap: function (r, d) { return r.pairs.every(function (p) { return p[0] === p[1] ? !d.on[p.join('_')] : d.on[p.join('_')]; }); },
@@ -251,6 +255,7 @@
 
   /* ---- any: feed the letter every number it can be */
   var anyKind = {
+    lesson: function (r) { var all = r.all.length === r.load.length; return [r.v + ' is an empty box. A number goes in and the code runs.', r.v + ' is ' + r.set + '. So ' + r.load.slice(0, 3).join(', ') + ' all fit.', all ? 'Big, small, zero, with a point: all of them are numbers.' : 'You cannot have ' + r.all.filter(function (v) { return r.load.indexOf(v) < 0; }).join(' or ').replace(/-/g, '−') + ' of them. Leave those out.']; },
     read: function (o, no) { var out = o.out || [], all = o.load.concat(out); if (!isVar(o.v || '') || all.length < 4 || all.length > 6 || run(split(o.any), env(o, o.load[0])) === null) no('needs `v`, code that runs, and 4 to 6 numbers in `load` and `out`'); return { v: o.v, code: split(o.any), set: o.set, load: o.load, all: K.mix(all, 'tray' + all.join()), words: o.words }; },
     data: function () { return { on: [] }; }, say: function (r) { return 'Load every number that ' + r.v + ' can be. The code runs for each one.'; }, ask: function (r) { return r.words || r.v + ' is ' + r.set + '. Load every number that fits.'; }, win: function (r) { return r.v + ' is not one secret number. It can be ' + r.load.slice(0, 3).join(', ') + ' and more.'; }, why: function (r) { return r.v + ' is ' + r.set + '. More than one number fits. Load them all.'; },
     steps: function (r, slip) { return (slip ? r.load.slice(0, 1) : r.load).map(function (v) { return { tap: 'a' + r.all.indexOf(v) }; }); }, check: function (r, d) { return d.on.length === r.load.length && r.load.every(function (v) { return d.on.indexOf(v) >= 0; }); }, trap: function (r, d) { return d.on.length === 1 && r.load.indexOf(d.on[0]) >= 0; },

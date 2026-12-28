@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.EE.B.8-1",
+  "title": "Ride Gate: Write the Rule",
+  "emoji": "🎢",
+  "premise": "Every ride has a rule, but the signs are blank. Set each one before the line gets here.",
+  "idea": "Riders stand beside a measuring pole, drawn to scale. The child slides a beam to the number, turns the sign and adds \"or equal\", and the riders who get in light up. The rider who is exactly 48 shows whether \"at least\" was read right.",
+  "author": "Claude (shell)",
+  "shell": "ridegate"
+}

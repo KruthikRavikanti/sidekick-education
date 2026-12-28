@@ -25,3 +25,13 @@ Weak: Twins/Fake and Yes/No are two-way switches; the proof that has to come fir
 Weak: x slides over whole numbers 0 to 6 only, so "every x" is shown by six cases plus 3 = 3. The three-way switch in one-none-or-every can be guessed for the "one" rounds if x is already on the answer. The cards already hold the right numbers, so the child picks a move but does not type one. Very long lines (4 terms) fit, 5 would not.
 
 After Airlock I gave each game of my first two worlds its own sky or room light, on the cover too (a variable the shell sets before the scenery is painted). Other builders can copy that trick.
+
+## Ride Gate (ridegate.js), grades 6 and 7, 5 games
+- write-the-rule (6.EE.B.8-1): riders drawn to scale beside a pole. Slide the beam, turn the sign, add "or equal". The rider who is exactly 48 tells you if "at least" was read right.
+- endless-riders (6.EE.B.8-2): seat numbers that pass, then zoom in to find seats between 5 and 6, or 7 and 7.1.
+- light-the-track (6.EE.B.8-3): post, ring, light. A rider stands on every number and lights up or goes gray. Two rules are written backwards (-3 <= x).
+- mirror-line (7.EE.B.4-3): two flags on a line with a mirror at 0. Dividing by a negative swaps them, so the sign has to turn.
+- say-what-it-means (7.EE.B.4-4): light the track for a story, then hang "at most", "at least", "less than" or "more than". A bar shows what each number costs.
+Weak: the track games have riders only on whole numbers, so 3.5 being lit is seen in the light, not on a rider. In mirror-line the flags follow one number that works, not all of them. In endless-riders the four seats can be filled with neighbors (5.1, 5.2, 5.3, 5.4) without much thought. Riders get close together at the small end of the pole.
+
+All my worlds have `lesson` lines for every kind of round (made from the numbers of the round). I read every one of them.
