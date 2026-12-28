@@ -92,7 +92,7 @@
       },
       steps: function (G, slip) {
         var r = G.r, out = [], add = function (id, n) { while (n > 0) { out.push({ tap: id, times: Math.min(20, n) }); n -= 20; } };
-        if (r.kind === 'zap') { add('w' + (slip ? r.trap : r.per), 1); add('zap', r.n); } else if (r.kind === 'fill') { add('more', (slip ? r.trap : r.per) / r.step); add('copy', r.n - 1); }
+        if (r.kind === 'zap') { add('w' + (slip ? r.trap : r.per), 1); for (var z = 0; z < r.n; z++) add('zap', 1); } else if (r.kind === 'fill') { add('more', (slip ? r.trap : r.per) / r.step); add('copy', r.n - 1); }
         else if (r.kind === 'table') { (slip ? r.trap : r.ans).forEach(function (v, i) { if (!i) return; var b = Math.floor(v / r.per), o = v % r.per; while (b-- > 0) out.push({ drag: 'sack', to: 'p' + i }); while (o-- > 0) out.push({ drag: 'pea', to: 'p' + i }); }); }
         else if (r.kind === 'slide') { var s = slip ? r.trap : r.ans; add(s > 0 ? 'left' : 'right', Math.abs(s)); } else { var v = slip ? r.trap : r.ans, order = r.bags.map(function (b, i) { return [b, i]; }), done = false; if (slip && r.down && v % 10 === 0) order.sort(function (a, b) { return (b[0] === 10) - (a[0] === 10) || b[0] - a[0]; }); else order.sort(function (a, b) { return b[0] - a[0]; }); order.forEach(function (b) { add('b' + b[1], Math.floor(v / b[0])); v %= b[0]; }); }
         return out;
@@ -109,10 +109,12 @@
 
         // ---- zap: three wands and a pile of big things
         var rows = r.n, pitch = k === 'zap' ? Math.min(15, 52 / rows) : 0, barH = Math.min(11, pitch - 3), rowY = function (i) { return 30 + i * pitch; };
+        // broke: which bars are in bits already, in the order they were tapped
+        var broke = [], aim = -1, nextBar = function () { for (var i = 0; i < rows; i++) if (broke.indexOf(i) < 0) return i; return -1; }, bars = function () { if (broke.length > d.n) broke.length = d.n; while (broke.length < Math.min(d.n, rows)) broke.push(nextBar()); };
         if (k === 'zap') {
           [10, 100, 1000].forEach(function (n, i) { key('w' + n, '<svg viewBox="0 0 26 8" style="width:23cqw;height:7cqw;display:block;margin:0 auto">' + D.line(3, 6.6, 16, 2.6, '#7a4a2a', 1.6) + D.circ(19.500, 2.8, 2.6, ['#7be0c3', '#ffb02e', '#b57bff'][i]) + D.path('M19.500 .4l.8 1.600 1.800 .2 -1.300 1.200 .3 1.800 -1.600 -.9 -1.600 .9 .3 -1.800 -1.300 -1.200 1.800 -.2z', '#ffffff') + '</svg>into ' + num(n), 18 + i * 32, 29, false, 'The wand that breaks things into ' + num(n), function () { d.p = n; d.n = 0; touched(); last = 'w'; sound('ding'); }, 4.6, 107, 14); });
-          hold(K.hot(X, 'zap', 50, 30 + (rows * pitch - 3) / 2, 94, rows * pitch, 'Zap the next one', function () { if (!d.p) { sound('no'); last = 'nope' + Math.random(); X.say('Pick a wand first!'); return; } if (d.n >= r.n) { sound('no'); return; } d.n += 1; touched(); last = 'z'; sound('chop'); var y = rowY(d.n - 1) + barH / 2; fx.flash(st, 'rgba(255,255,255,.35)'); fx.shake(st, 0.6); [20, 45, 70, 88].forEach(function (x) { fx.boom(st, 'spark', x, y, { n: 12, colors: brew() }); }); fx.note(st, 82, y, '+' + num(d.p), '#fff3b0'); }));
-          K.touch(st, { x: 3, y: 28, w: 94, h: rows * pitch, z: 11, on: function () { return free() && !show; }, tap: 'zap', left: 'zap', right: 'zap', up: 'zap', down: 'zap' });
+          hold(K.hot(X, 'zap', 56, rowY(0) + barH / 2, 74, barH, 'Zap the next one', function () { if (!d.p) { sound('no'); last = 'nope' + Math.random(); X.say('Pick a wand first!'); return; } bars(); if (d.n >= r.n) { sound('no'); return; } var hit = aim >= 0 && broke.indexOf(aim) < 0 ? aim : nextBar(); aim = -1; broke.push(hit); d.n += 1; touched(); last = 'z'; sound('chop'); var y = rowY(hit) + barH / 2; fx.flash(st, 'rgba(255,255,255,.35)'); fx.shake(st, 0.6); [20, 45, 70, 88].forEach(function (x) { fx.boom(st, 'spark', x, y, { n: 12, colors: brew() }); }); fx.note(st, 82, y, '+' + num(d.p), '#fff3b0'); }));
+          K.touch(st, { x: 3, y: 28, w: 94, h: rows * pitch, z: 11, on: function () { return free() && !show; }, tap: function (a, b) { bars(); for (var i = 0; i < rows; i++) if (a > 17 && a < 95 && b > rowY(i) - 1 && b < rowY(i) + barH + 1) { if (broke.indexOf(i) >= 0) return null; aim = i; return 'zap'; } return null; }, left: 'zap', right: 'zap', up: 'zap', down: 'zap' });
         }
         // ---- fill: one big unit true to scale, then copies of it
         var tray = r.pic === 'tray', tw = 84 / r.per, ox = 28, oy = 56;
@@ -164,7 +166,7 @@
               V.set(CSS + s); sign.sprite.hide(); return;
             }
             if (k === 'zap') {
-              for (i = 0; i < rows; i++) { var y = rowY(i), w = 74, z = i < d.n; s += K.txt(11, y + barH / 2 + 1.8, '1 ' + r.a, 4.8, '#fffaf0'); if (z) s += '<g ' + (i === d.n - 1 && last === 'z' && !fx.calm ? 'class="k-pop"' : '') + '>' + strip(19, y, w, barH, d.p, [b[0], P.light(b[0], 0.35)], id + 's' + i) + '</g>' + D.text(56, y + barH / 2 + 2, num(d.p), 5.4, '#4a2408'); else { var a = P.grad([P.light(b[0], 0.3), b[0], P.dark(b[0], 0.2)]); s += a.def + D.rect(19, y, w, barH, a.url, barH * 0.4, 'stroke="#fffaf0" stroke-width=".5"') + D.rect(22, y + 1.2, w - 6, 1.1, '#ffffff', 0.5, 'opacity=".55"') + D.pic(X.pick(), 56, y + barH / 2, barH * 0.8); } }
+              bars(); if (st.sprites.zap && d.n < rows) st.sprites.zap.moveTo(56, rowY(nextBar()) + barH / 2); for (i = 0; i < rows; i++) { var y = rowY(i), w = 74, z = broke.indexOf(i) >= 0; s += K.txt(11, y + barH / 2 + 1.8, '1 ' + r.a, 4.8, '#fffaf0'); if (z) s += '<g ' + (i === broke[broke.length - 1] && last === 'z' && !fx.calm ? 'class="k-pop"' : '') + '>' + strip(19, y, w, barH, d.p, [b[0], P.light(b[0], 0.35)], id + 's' + i) + '</g>' + D.text(56, y + barH / 2 + 2, num(d.p), 5.4, '#4a2408'); else { var a = P.grad([P.light(b[0], 0.3), b[0], P.dark(b[0], 0.2)]); s += a.def + D.rect(19, y, w, barH, a.url, barH * 0.4, 'stroke="#fffaf0" stroke-width=".5"') + D.rect(22, y + 1.2, w - 6, 1.1, '#ffffff', 0.5, 'opacity=".55"') + D.pic(X.pick(), 56, y + barH / 2, barH * 0.8); } }
               if (/^nope/.test(last)) s += '<g class="k-shake" data-n="' + last + '">' + D.rect(2, 98.6, 96, 17, '#fff6b0', 4, 'opacity=".85"') + '</g>'; else if (d.p) s += D.rect(18 + [10, 100, 1000].indexOf(d.p) * 32 - 16, 98.4, 32, 17.4, '#fff6b0', 4);
               // one small unit, true to size, under a magnifying glass
               var sx = 19, sy = 86; s += D.rect(4, sy - 5.6, 92, 9, 'rgba(255,250,240,.92)', 1.6) + D.circ(11, sy - 1, 3.6, '#e6f7ff', 'stroke="#c98a52" stroke-width="1"') + D.line(13.6, sy + 1.6, 16, sy + 4, '#c98a52', 1.4) + D.circ(11, sy - 1, 1.9, b[0]) + K.txt(18, sy + 0.8, lab ? '1 ' + NAME[r.a][0] + ' = ' + num(r.per) + ' ' + NAME[r.b][1] : 'very small: this is 1 ' + NAME[r.b][0], 4, lab ? '#c2255c' : '#4a2408', 'start') + (r.a === 'm' || r.a === 'cm' ? D.rect(86, sy - 2.4, 74 / r.per, 3, b[0], 0.1) : '');
@@ -218,7 +220,7 @@
           },
           point: function () {
             if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved)) || show) return null;
-            if (k === 'zap') return d.p !== r.per ? [18 + [10, 100, 1000].indexOf(r.per) * 32, 112] : d.n < r.n ? [50, rowY(d.n) + barH / 2] : null; if (k === 'fill') return d.p < r.per ? (d.p ? [38, 112] : tray ? [12, 42] : r.pic === 'clock' ? [ox + 6, oy - 18] : [ox, 76]) : d.p > r.per ? [12, 112] : d.n < r.n ? [71, 112] : d.n > r.n ? [93, 112] : null;
+            if (k === 'zap') return d.p !== r.per ? [18 + [10, 100, 1000].indexOf(r.per) * 32, 112] : d.n < r.n ? (bars(), [50, rowY(nextBar()) + barH / 2]) : null; if (k === 'fill') return d.p < r.per ? (d.p ? [38, 112] : tray ? [12, 42] : r.pic === 'clock' ? [ox + 6, oy - 18] : [ox, 76]) : d.p > r.per ? [12, 112] : d.n < r.n ? [71, 112] : d.n > r.n ? [93, 112] : null;
             if (k === 'table') { for (var i = 1; i < np; i++) if (d.v[i] !== r.ans[i]) return d.v[i] < r.ans[i] ? (d.sel === i ? [26, 112] : [px(i), 80]) : [81, 112]; return null; } if (k === 'slide') return d.s === r.ans ? null : d.s < r.ans ? [27, 112] : [73, 112]; var rest = r.ans - d.n, best = -1; r.bags.forEach(function (b, q) { if (b <= rest && (best < 0 || b > r.bags[best])) best = q; }); return rest < 0 ? [90, 112] : best >= 0 ? [14 + best * 25, 112] : null;
           },
           miss: function () {

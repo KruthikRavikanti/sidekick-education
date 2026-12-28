@@ -60,3 +60,9 @@ Weak spots:
 - Zero Hen: the green sign shows the finished number while the hen is still laying.
 - Which Door: four pets in one door stand on top of each other; the lens cards stay readable.
 - Build a Lens: any number of slices on the right side of a whole is accepted, on purpose.
+
+## Taps land on the real thing (Deesha's rule, 2:50 PM)
+Checked with real taps on the object and next to it: Zap It Small (the very bar you tap breaks), Tip the Carts (the very cart you tap tips, any order), Full Boats Only (the boat),
+Crystal Cave lamps (a whole crystal cracks, a loose shard comes out, only the open lamp takes a shard), the cutting wheels, the copy tray (tap a placed shard to take one off), Build a Lens (the lens).
+Shrink Ray warm-up: the ray itself, not the whole room. A swipe over the carts, bars or boat still works anywhere near them.
+Note for Dash: shrinkray is saved (5 games, all its skills). Nothing left to do there.

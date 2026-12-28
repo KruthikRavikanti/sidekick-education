@@ -130,7 +130,7 @@
         if (k === 'boat') {
           var send = function (n) { return function () { if (left() < n * r.d) { sound('no'); X.say(n > 1 ? 'There are not enough cars for 10 boats.' : left() ? 'Not full! It has room for ' + (r.d - left()) + ' more.' : 'Nobody is left. All across!'); fx.shake(st, 0.6); return; } keep(); d.n += n; d.moved = true; out = 0; last = 'go'; sound('toot'); fx.fly(st, '', [38, 48], [120, 46], { html: '<svg viewBox="-16 -24 32 26" style="width:100%">' + ferry(0, 0, 30, C[(d.n - 1) % 7], flag()) + '</svg>', size: 34, ms: 800, high: 1 }); fx.boom(st, 'splash', 26, 56, { n: 18 }); fx.note(st, 82, 33, '+' + n, '#fff3b0'); }; };
           K.hot(X, 'send', 40, 45, 62, 30, 'Send the boat', send(1)); X.key('back', '↩ call one back', 27, 42, false, 'Call one boat back', function () { if (d.n < 1) { sound('no'); return; } d.n -= 1; d.moved = true; hist = []; out = 0; last = ''; sound('tick'); }, 4.2, 107); X.key('ten', 'send 10 boats', 73, 42, false, 'Send ten full boats', send(10), 4.4, 107);
-          K.touch(st, { x: 6, y: 28, w: 88, h: 32, z: 11, on: open1, tap: 'send', right: 'send', left: 'back', up: 'send', down: 'back' });
+          K.touch(st, { x: 6, y: 28, w: 88, h: 32, z: 11, on: open1, tap: function (a, b) { return a > 7 && a < 68 && b > 33 ? 'send' : null; }, right: 'send', left: 'back', up: 'send', down: 'back' });
         }
         // ---- scope and deck: a tens part and a ones part
         var x0 = k === 'deck' ? 8 : 7, L = 80, UU = L / r.D, zu = L / (10 * r.d), capT = Math.floor(r.D * 1.14 / (10 * r.d)), wide = k === 'deck' ? Math.min(82 / (r.ans + 8), 34 / r.d) : 0, by = k === 'deck' ? 53 - r.d * wide / 2 : 0;
