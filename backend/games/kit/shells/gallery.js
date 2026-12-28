@@ -13,7 +13,8 @@
        canvas  paint squares on a grid, by tapping or sliding.   Round keys: cols, rows, ans, trap (how many squares).
        mirror  paint the mirror picture of a pattern.            Round keys: cols (even), rows, pattern [[col, row], ...] on the left half.
        till    tap coins to make the price.                      Round keys: coins [numbers], ans, trap, unit.
-     Every round also takes: station, ask (the problem, in words), why, win, say, hint or hints, tag.
+     Every round also takes: station, ask (the problem, in words), why, win, say, hint or hints, tag, and
+     block [wide, tall] when it is about a block of squares: then the hand paints it row by row and the lessons can say why.
      Game keys: title, emoji, premise, outro, hint or hints, tag, paints (which of 'sunset', 'ocean', 'garden'), rounds (3 to 6).
      The last round is the solo painting and may be { alt: [...] }. */
   function gallery(spec) {
@@ -40,6 +41,11 @@
     var scene = function (c) {
       return '<svg viewBox="0 0 34 26"><rect width="34" height="26" fill="#fffdf7"/><rect y="15" width="34" height="11" fill="' + c.ink + '" opacity=".85"/><circle cx="23" cy="11" r="6" fill="' + c.two + '"/><path d="M0 19q6-5 12 0t12 0 10-1v8H0Z" fill="' + c.ink + '"/></svg>';
     };
+    // the same painting with its squares drawn on it, `cols` wide and `rows` tall, so "3 squares wide and 5 tall" can be seen and counted
+    var tiled = function (c, cols, rows) {
+      var out = '', i; for (i = 1; i < cols; i++) out += '<path d="M' + i + ' 0V' + rows + '"/>'; for (i = 1; i < rows; i++) out += '<path d="M0 ' + i + 'H' + cols + '"/>';
+      return '<svg viewBox="0 0 ' + cols + ' ' + rows + '" preserveAspectRatio="none">' + scene(c).replace('<svg ', '<svg width="' + cols + '" height="' + rows + '" preserveAspectRatio="xMidYMid slice" ') + '<g stroke="#3b2a33" stroke-width=".07" opacity=".75">' + out + '</g></svg>';
+    };
     var frame = function (inner) {
       return '<div style="width:100%;height:100%;box-sizing:border-box;border:.9cqw solid #d9a441;border-radius:.8cqw;background:#3b2a33;box-shadow:0 .6cqw 0 rgba(0,0,0,.25);overflow:hidden;display:grid">' + (inner || '') + '</div>';
     };
@@ -64,7 +70,7 @@
       }
     }
 
-    function build(o, index, solo, name) {
+    function build(o, index, solo, name, demo) {
       shape(o, name, solo);
       var st = o.station, unit = o.unit != null ? str(o.unit) : (st === 'till' ? '¢' : ''), askText = str(o.ask), half = st === 'mirror' ? o.cols / 2 : 0;
       var keyOf = function (cells) { return cells.map(function (p) { return p[0] + ',' + p[1]; }).sort().join(';'); };
@@ -78,9 +84,10 @@
       var made = function (stage) { var b = stage.get('buyer'); return b ? b.data.made : null; };
       var path = function (right) {
         var want = menu[index % menu.length], steps = [], cells = [], k;
-        if (paint !== want) steps.push({ tap: 'tab-' + want });
+        if (!demo && paint !== want) steps.push({ tap: 'tab-' + want });
         if (st === 'till') subset(o.coins, right ? o.ans : o.trap).forEach(function (i) { steps.push({ tap: 'k' + i }); });
         else {
+          if (st === 'canvas' && right && o.block) { for (k = 0; k < o.block[1]; k++) steps.push({ paint: 'canvas', cells: new Array(o.block[0]).join('.').split('.').map(function (_, c) { return [c, k]; }) }); return steps; }
           if (st === 'mirror') cells = right ? flipped : slid;
           else for (k = 0; k < (right ? o.ans : o.trap); k++) cells.push([k % o.cols, Math.floor(k / o.cols)]);
           steps.push({ paint: 'canvas', cells: cells });
@@ -88,7 +95,15 @@
         return steps;
       };
 
+      // the words of the opening example (`how`, what to do) and of a lesson after two misses (`lines`, why)
+      var b = o.block, how = null, lines = null, count = [], n = st === 'till' ? subset(o.coins, o.ans).length : 0; for (var i = 1; b && i <= b[1]; i++) count.push(i * b[0]);
+      if (b) {
+        how = st === 'canvas' ? ['Tap squares to paint them. First one row: ' + b[0] + ' wide.', { at: 1, say: 'Then more rows, until it is ' + b[1] + ' tall.' }] : ['Every square in the painting costs 1' + unit + '.', { at: 1, say: 'Tap coins until they make the price.' }];
+        lines = st === 'canvas' ? [b[0] + ' wide means one row has ' + b[0] + ' squares.', { at: 1, say: b[1] + ' tall means ' + b[1] + ' rows like that. Count by ' + b[0] + '!' }, { at: b[1], say: count.join(', ') + '. ' + b[1] + ' rows of ' + b[0] + ' is ' + o.ans + ', not ' + b[1] + ' + ' + b[0] + '!' }]
+          : [b[1] + ' tall means ' + b[1] + ' rows. Every row has ' + b[0] + ' squares.', { at: 1, say: 'Count by ' + b[0] + ': ' + count.join(', ') + '.' }, { at: n, say: 'Every square is 1' + unit + '. So ' + o.ans + ' squares cost ' + o.ans + unit + '.' }];
+      }
       return {
+        how: how, lines: lines, askNow: function () { return askText; }, comeBack: function () { this.back = true; if (before !== undefined) paint = before; before = undefined; },   // the child still picks the paint after the opening example
         id: 'art' + (index + 1), phase: solo ? 'solo' : 'guided', action: 'Show it!', scene: 'paper', height: 124,
         say: o.say || (solo ? 'Last painting, all by yourself. Then press Show it.'
           : index === 0 ? (menu.length > 1 ? 'Pick your paint. Then make what the visitor asks for and press Show it.' : 'Make what the visitor asks for, then press Show it.')
@@ -96,6 +111,7 @@
         hints: hints.slice(0, 3), win: solo ? '' : str(o.win || 'Sold!'),
 
         setup: function (stage, sk) {
+          if (demo) { before = paint; paint = paint || menu[0]; }
           var opener = [], tabs = {}, parts = [], picked = [], frames = [], won = false, wave = 0, grid = null, k;
           var P = function () { return PAINT[paint || menu[0]]; };
           var drop = function (sp) { if (sp) sp.remove(); };
@@ -127,11 +143,11 @@
             live.set(st === 'till' ? 'On the counter: ' + nice(v) + unit : mine().length + (mine().length === 1 ? ' square painted' : ' squares painted'));
           };
           var paintTabs = function () { menu.forEach(function (p) { if (tabs[p]) tabs[p].set({ html: chip(p === paint), w: 13, h: 10.6 }); }); };
-          var picture = null;
+          var picture = null, squares = st === 'till' && !solo && o.block, side = squares ? Math.min(34 / squares[0], 28 / squares[1]) : 0, PW = squares ? side * squares[0] + 1.8 : 36, PH = squares ? side * squares[1] + 1.8 : 28, art = function () { return frame(squares ? tiled(P(), squares[0], squares[1]) : scene(P())); };
 
           // the station is built once. Changing the paint changes the colours around it.
           if (st === 'till') {
-            picture = stage.sprite({ html: frame(scene(P())), w: 36, h: 28, x: 50, y: 76, z: 4, kind: 'part', label: 'The painting' }); parts.push(picture);
+            picture = stage.sprite({ html: art(), w: PW, h: PH, x: 50, y: 76, z: 4, kind: 'part', label: 'The painting' }); parts.push(picture);
             o.coins.forEach(function (c, i) {
               picked.push(false);
               parts.push(stage.sprite({ id: 'k' + i, html: tile(nice(c) + unit, false, 3.8), w: 13.4, h: 11, x: 50 + (i - (o.coins.length - 1) / 2) * 15.2, y: 104, z: 9, kind: 'part', label: 'Coin ' + nice(c) + unit,
@@ -146,7 +162,7 @@
           var choose = function (p) {
             if (won || paint === p) return;
             paint = p; opener.forEach(drop); opener = [];
-            room.set({ color: P().room }); if (grid) grid.el.style.setProperty('--c', P().ink); if (picture) picture.set({ html: frame(scene(P())), w: 36, h: 28 });
+            room.set({ color: P().room }); if (grid) grid.el.style.setProperty('--c', P().ink); if (picture) picture.set({ html: art(), w: PW, h: PH });
             parts.forEach(function (t) { t.show(); }); mood.show(); if (grid) grid.el.style.visibility = ''; buyer.pop();
             paintTabs(); touched();
           };
@@ -167,7 +183,7 @@
           }
 
           var mark = function (good) {
-            if (tally[index] === undefined) tally[index] = good;
+            if (demo) return; if (tally[index] === undefined) tally[index] = good;
             var s = stage.get('star' + index); if (s) s.set({ emoji: tally[index] ? '⭐' : '🎨' }).pop();
           };
           onMissed = function () {
@@ -183,6 +199,7 @@
           onSold = function () {
             won = true; wave += 1; mark(sk.round.attempts <= 1); feel('😍');
             var last = index === total - 1, fxm = 50 + (index - (total - 1) / 2) * 15.4;
+            if (demo) { ask.set('I love it! Sold!'); cat.pop(); return; }   // an example is not hung on the wall
             sold[index] = st === 'till' ? scene(P()) : mini(o.cols, o.rows, grid.cells(), P().ink);
             ask.set(last ? 'I love it! Sold! That was your last painting.' : 'I love it! Sold!');
             // the wow moment: a SOLD stamp, coins from the visitor, and the painting flies up to hang on the wall
@@ -216,12 +233,17 @@
       };
     }
 
-    var last = rounds.length - 1, made = rounds.map(function (o, i) {
+    // a sister round for the opening example and for "Let's do one together": the same kind of problem with other numbers, full help, and nothing in it is counted
+    var used = [], sort = function (x) { return x.station; }, sister = function (i, easy) {
+      var me = used[i], list = rounds.slice(0, last), back = list.slice(0, i).reverse(), on = list.slice(i + 1), pool = easy ? on.concat(back) : back.concat((rounds[last].alt || []).filter(function (x) { return x !== me; }), on);
+      var best = pool.filter(function (x) { return sort(x) === sort(me); })[0], D = build(Object.assign({}, best || me, { teach: 2 }), Math.min(i, last - 1), false, 'a lesson', true); D.same = !best; return D;
+    };
+    var last = rounds.length - 1, before, made = rounds.map(function (o, i) {
       var solo = i === last, pick = solo && Array.isArray(o.alt) && o.alt.length ? S.pick(o.alt) : o;
       if (solo && Array.isArray(o.alt)) o.alt.forEach(function (v, k) { shape(v, 'the last round, variant ' + (k + 1), true); });
-      return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
+      used[i] = pick; return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
     });
-    return { title: spec.title, emoji: spec.emoji || '🖼️', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🏆', rounds: made };
+    return { demo: sister, title: spec.title, emoji: spec.emoji || '🖼️', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🏆', rounds: made };
   }
 
   S.shell.add('gallery', gallery);
