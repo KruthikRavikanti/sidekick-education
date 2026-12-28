@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.MD.B.4-1",
+  "title": "Beetle Museum: Tiny Beetles",
+  "emoji": "🐞",
+  "premise": "These beetles are measured in eighths of an inch! Hang the tags where they really belong.",
+  "idea": "The line is cut in eighths, and the child hangs 1/8, 1/4, 1/2 and 3/4 at their true distance from 0, then stacks the beetles above them. Spacing the tags evenly, one mark each, is the known slip: the real beetle lies down on the line and its nose reaches past the tag.",
+  "author": "Claude (shell)",
+  "shell": "beetlemuseum"
+}

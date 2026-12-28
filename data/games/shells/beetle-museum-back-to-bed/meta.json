@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.MD.B.4-2",
+  "title": "Beetle Museum: Back to Bed",
+  "emoji": "🪲",
+  "premise": "The beetles got loose at night! Put every beetle back above its length before the doors open.",
+  "idea": "The museum case is a line plot. The child hangs the number tags on a line with equal parts and puts each beetle back above its length. A beetle is drawn as long as it is, so when a tag hangs in the wrong place the real beetle lies down on the line and shows where 1/4 inch ends: before 1/2, not after it.",
+  "author": "Claude (shell)",
+  "shell": "beetlemuseum"
+}

@@ -19,5 +19,14 @@ Towers of scoops are the picture graph. The truck lost its song; every good serv
 - Changed from the plan: "line two cones up" became taking off, packing and growing, so all three play differently.
 - Weak or untested: in What a Scoop Means the box shelves line up with the scoops, so a child can match heights without reading the key. Graphs are towers, never rows. Keys used: 2, 4, 5, 6, 10, 20.
 
+## Beetle Museum (beetlemuseum.js): 4 games
+Night in the museum: the beetles got out, and every line plot is a case they sleep in. The windows go from midnight to morning over the rounds. Own host: Mothilda, a moth who guards the hall and cannot stop looking at the lamp. Beetles are drawn as long as they are, so a wrong place is answered by the real beetle lying down on the line.
+- Back to Bed (3.MD.B.4-2): hang the number tags, put beetles above their lengths, crown the length that comes most. One line goes to 2 inches.
+- Tiny Beetles (4.MD.B.4-1): the same in eighths, where evenly spaced tags are the slip.
+- The Measuring Bench (4.MD.B.4-2): read the plot, build the answer with 1/2, 1/4 and 1/8 blocks, then the beetles lie down next to them.
+- Nectar Night (5.MD.B.2-1): cups of nectar; the child cuts the line in half until every amount has a mark, then tags and cups.
+- Changed from the plan: no measuring with a ruler (that is 3.MD.B.4-1); the length is on the label and in the picture.
+- Weak or untested: with help on, the beetle on the line shows the place exactly, so round 1 can be won by copying. Cups in Nectar Night are small. Drag distances to 1/8 marks are 10 units apart, about a fingertip on a phone; tapping works too.
+
 ## Bonus world, being built by Hugo after his list (please pick something else): Domino Night (dominonight.js)
 Hugo | dominonight | Domino Night | A branching domino chain on a dark gym floor. Every domino knocks over the same number of new ones. Lay the chain (how many each one hits, how many waves), press Go and watch the waves run: 3, 9, 27, 81. The bell at the end only rings when the right number falls. 3 to the 4th is four waves of times 3, not 3 × 4 = 12. | 6.EE.A.1 exponents
