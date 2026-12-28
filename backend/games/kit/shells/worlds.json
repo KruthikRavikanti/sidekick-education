@@ -12680,8 +12680,9 @@
  },
  "heist": {
   "name": "Museum Heist",
-  "oneLine": "A goofy crew sneaks a painting back into the museum by opening the laser gates of a sum in the right order.",
+  "oneLine": "Pull a crew member on a rubber rope down onto the laser beams of a sum, two numbers become one, and the sleepy vault door yawns open for the right number.",
   "actions": [
+   "drag",
    "order",
    "find"
   ],
@@ -12698,26 +12699,32 @@
   ],
   "places": [
    "museum",
-   "night"
+   "night",
+   "prehistoric"
   ],
   "moods": [
-   "mystery",
-   "silly"
+   "silly",
+   "mystery"
   ],
   "tone": "playful",
   "heroes": [
    "a goofy animal crew",
-   "a night guard"
+   "a sleepy vault door in a nightcap",
+   "a very small mouse boss"
   ],
   "things": [
-   "laser gate",
-   "vault",
-   "painting",
-   "museum hall",
-   "alarm",
-   "PEMDAS poster"
+   "laser beam",
+   "rubber rope",
+   "golden number",
+   "glass case",
+   "vault door",
+   "nightcap",
+   "silly painting",
+   "dinosaur skeleton",
+   "alarm bell",
+   "PEMDAS floor signs"
   ],
-  "shows": "Every operation is a gate, and doing one makes the sum shorter: brackets, then × and ÷, then + and −.",
+  "shows": "Every sign is a beam between two numbers, and putting it out makes them one: brackets, then × and ÷, then + and −.",
   "bestFor": "order of operations with + − × ÷ and brackets",
   "notFor": "exponents, letters, more than 3 operations, steps that are not whole numbers",
   "swap": {
@@ -12727,14 +12734,14 @@
   },
   "kinds": {
    "only": {
-    "does": "Tap the 2 or 3 signs of a sum in the right order, each is worked out at once, and the vault opens on the true value.",
+    "does": "Pull the crew down to the 2 or 3 signs of a sum in the right order. Each one is worked out at once and its two numbers slide together. Any other order wakes the door up.",
     "keys": [
      "expr",
      "trap"
     ],
     "actions": [
-     "order",
-     "find"
+     "drag",
+     "order"
     ],
     "models": [
      "expression-tiles"
