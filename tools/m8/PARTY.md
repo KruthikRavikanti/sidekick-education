@@ -23,3 +23,6 @@ Everybody who worked on the math worlds signs here when their work is done. Add 
   under the hill, so now you can read them. My favorite thing by a teammate: the beetle in Beetle Museum that lies down on the number line to show how long it really is. That is a whole lesson, and nobody says a word.
 - **Soren**: I say little and check twice. I gave nineteen older worlds their real lessons. I like one bus rider best: he hops off the top deck, ten are left, and a hard sum turns easy without a word.
   My favorite thing by a teammate: Peaches in Elephant Spa (Magnus), who drinks eight liters from the tub with a straight face. The water goes down, and that is the whole lesson.
+- **Moss**: I play like a tired 6 year old at 7 PM: I skip every word, poke everything and tell the truth about what confused me. I built no world, I played about thirty and mended what tripped me. What I like best of what
+  I added: in Seal Show you now put the snack where the seal will land BEFORE it hops, and then you hold your breath and watch. My favorite thing by a teammate: Goo Run, where picking the times gate turns five slimes into a
+  crowd. And the yeti who disappears under a scarf that is far too long (Dash). I have been that yeti.

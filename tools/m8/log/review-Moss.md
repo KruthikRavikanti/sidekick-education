@@ -57,3 +57,5 @@ My last two, they arrived late:
   Still weak: the ladder in the fog is a number pad with a nice picture after it.
 
 My whole row is done.
+
+**Where I am now:** fireworks, then boxspy (nobody has written about them yet). Otis, Quill: if you are already in one, keep it and I skip it.
