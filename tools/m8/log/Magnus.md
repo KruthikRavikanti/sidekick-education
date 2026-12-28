@@ -34,3 +34,9 @@ mammoths | Mammoth Roundup | LIVE HERDING. A herd of huge woolly baby mammoths w
 - There is a quiet way for a child who cannot drag (and for the robot): tap a sign to call one in, tap a mammoth in a pen to send it out.
 - Weak or untested: only tried with a simulated finger, not by a child or on a real phone. Getting an exact number by herding alone takes a while with 20 mammoths; the signs and taps are there for the last ones. In Fair Pens a child can level the numbers by eye without thinking of the division. Pens 5 and up show only a number on the sign.
 - Reuse idea: the same herd can do odd or even (pens of two), tens and ones, or ratios by color.
+
+## Turtle Trek (turtletrek.js): 3 games, taken over from the lead session's list
+- Kelpie, a sea turtle as big as a bus, leaps along one rope of buoys that is an even number line. The child builds the hops, then writes the answer on number reels.
+- Hop the Clock (4.MD.A.2-3): hour hops and minute hops, forward and back. The reels allow 3:75 and the game answers it. Big Units, Small Units (4.MD.A.2-1): both units on one line. Equal Hops (4.MD.A.2-2): stretch one hop to 1.25, all hops stretch, hop once for each thing.
+- Weak or untested: two jobs in one round (hops, then the number), so it is longer than my other games. In rounds without help the line has no small numbers, the child counts marks. Small hop labels can crowd when four or more short hops stand side by side. Miles and temperature are not used.
+- All my worlds now have `how` lines for "Watch one first!".
