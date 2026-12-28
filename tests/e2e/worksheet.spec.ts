@@ -107,7 +107,7 @@ test("a PDF shows a preview of its first page and its page count, on the upload 
   // While a PDF is read: its pages are counted, and the Read step is the one going now.
   await expect(page.locator(".reading-page-count")).toHaveText("Page 1 of 3");
   const steps = page.getByRole("list", { name: "Steps" }).getByRole("listitem");
-  await expect(steps).toHaveText(["Read", "Check", "Play"]);
+  await expect(steps).toHaveText(["Read", "Check", "Learn", "Play"]);
   await expect(steps.nth(0)).toHaveAttribute("aria-current", "step");
   await page.screenshot({ path: path.join(screenshots, "pdf-reading.png"), fullPage: true });
   await assertNoHorizontalOverflow(page);
@@ -435,6 +435,124 @@ test("the results wait until every answer is checked, then show final verdicts, 
   await expect(page.locator(".problem-detail").getByText("Not correct", { exact: true })).toBeVisible();
   await expect(tiles.getByText("Checking…", { exact: true })).toHaveCount(0);
   await assertNoHorizontalOverflow(page);
+});
+
+type Card = "building" | "ready" | "none";
+// A page that has been read and checked, whose lesson and game are being made. Each card says what it is told to.
+async function pageBeingMade(page: Page) {
+  const fixture: Extraction = JSON.parse(await readFile(path.join(root, "fixtures/math.json"), "utf8"));
+  const cards: { lesson: Card; game: Card } = { lesson: "none", game: "none" };
+  const asked = { lesson: 0, game: 0 };
+  await page.route("**/api/extract", (route) => route.fulfill({
+    status: 200, headers: { "X-Sidekick-Upload-Id": "being-made" }, json: { ...fixture, source: "live" } }));
+  await page.route("**/api/learning/kid/uploads/being-made", (route) => route.fulfill({
+    status: 200, json: { id: "being-made", state: "completed", stage: "done", answers: fixture.problems.map(() => "correct"), extraction: { ...fixture, source: "live" } } }));
+  const lesson = { id: "lesson-1", title: "Number 2, one step further", skill: "Equivalent fractions", problem: "Number 2", minutes: 3 };
+  const skill = { id: "4.NF.A.1-1", name: "Equivalent fractions", subject: "math" };
+  const game = { id: "game-1", title: "Fraction Bridge", premise: "Build a bridge.", emoji: "🌉" };
+  // Until each is asked for it does not exist yet, as on the server.
+  await page.route("**/api/lessons/kid/suggestion?*", (route) => route.fulfill({ status: 200, json: {
+    enabled: true, state: asked.lesson ? cards.lesson : "none", reason: null, lesson: asked.lesson && cards.lesson === "ready" ? lesson : null, canRequest: !asked.lesson } }));
+  await page.route("**/api/games/kid/suggestion?*", (route) => route.fulfill({ status: 200, json: {
+    enabled: true, state: asked.game ? cards.game : "none", reason: null, forHomework: true, approval: false, targetSkill: skill,
+    game: asked.game && cards.game === "ready" ? game : null, canRequest: !asked.game, runId: null } }));
+  for (const key of ["lesson", "game"] as const)
+    await page.route(`**/api/${key}s/kid/request`, (route) => {
+      asked[key] += 1;
+      return route.fulfill({ status: 200, json: { queued: true, state: "building" } });
+    });
+  return { cards, asked, lesson, game };
+}
+async function readPage(page: Page) {
+  await page.getByLabel("Choose work image", { exact: true }).setInputFiles(path.join(root, "fixtures/pages/math-worksheet.png"));
+  await page.getByRole("button", { name: "Read my work", exact: true }).click();
+}
+
+test("the results wait for the lesson and the game, then open with both already there", async ({ page }) => {
+  const { cards, asked, lesson, game } = await pageBeingMade(page);
+  cards.lesson = cards.game = "building";
+  await readPage(page);
+  await expect(page.getByRole("heading", { name: "Making your lesson and game…", exact: true })).toBeVisible();
+  const step = (name: string) => page.getByRole("list", { name: "Steps" }).getByRole("listitem").filter({ hasText: name });
+  for (const [name, state] of [["Read", "is-done"], ["Check", "is-done"], ["Learn", "is-now"], ["Play", "is-now"]])
+    await expect(step(name)).toHaveClass(new RegExp(state));
+  await mkdir(screenshots, { recursive: true });
+  await page.screenshot({ path: path.join(screenshots, "making-both.png"), fullPage: true });
+  await assertNoHorizontalOverflow(page);
+
+  // The game is ready first. The results still wait for the lesson.
+  cards.game = "ready";
+  await expect(page.getByRole("heading", { name: "Making your lesson…", exact: true })).toBeVisible();
+  await expect(step("Play")).toHaveClass(/is-done/);
+  await expect(page.getByRole("heading", { name: "Nice work, Alex.", exact: true })).toHaveCount(0);
+  await page.screenshot({ path: path.join(screenshots, "making-lesson.png"), fullPage: true });
+
+  // Refreshing the page goes back to waiting, not to a half-finished page.
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "Making your lesson…", exact: true })).toBeVisible();
+  await expect(page.locator(".problem-tile")).toHaveCount(0);
+  await page.screenshot({ path: path.join(screenshots, "making-after-refresh.png"), fullPage: true });
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.screenshot({ path: path.join(screenshots, "making-laptop.png"), fullPage: true });
+
+  // From here on the cards are looked at only by the results page, and it opens with both in place.
+  cards.lesson = "ready";
+  await expect(page.getByRole("heading", { name: "Nice work, Alex.", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: lesson.title, exact: true })).toBeVisible({ timeout: 1 });
+  await expect(page.getByRole("heading", { name: game.title, exact: true })).toBeVisible({ timeout: 1 });
+  await expect(page).toHaveURL(/\/kid\/homework\?upload=being-made$/);
+  expect(asked).toEqual({ lesson: 1, game: 1 });
+});
+
+test("a lesson that is not coming leaves the row, and the results open with the game alone", async ({ page }) => {
+  const { cards, game } = await pageBeingMade(page);
+  cards.lesson = cards.game = "building";
+  await readPage(page);
+  await expect(page.getByRole("heading", { name: "Making your lesson and game…", exact: true })).toBeVisible();
+  cards.lesson = "none";
+  await expect(page.getByRole("heading", { name: "Making your game…", exact: true })).toBeVisible();
+  await expect(page.getByRole("list", { name: "Steps" }).getByRole("listitem")).toHaveText(["Read", "Check", "Play"]);
+  await page.screenshot({ path: path.join(screenshots, "making-game-only.png"), fullPage: true });
+  cards.game = "ready";
+  await expect(page.getByRole("heading", { name: game.title, exact: true })).toBeVisible();
+  await expect(page.locator(".lesson-suggestion")).toHaveCount(0);
+});
+
+test("a lesson that never finishes does not keep the child waiting for good", async ({ page }) => {
+  await page.clock.install();
+  const { cards, game } = await pageBeingMade(page);
+  cards.lesson = "building";
+  cards.game = "ready";
+  await readPage(page);
+  await expect(page.getByRole("heading", { name: "Making your lesson…", exact: true })).toBeVisible();
+  await page.clock.runFor(7 * 60_000);
+  await expect(page.getByRole("heading", { name: "Making your lesson…", exact: true })).toBeVisible();
+  await page.clock.runFor(75_000);
+  await expect(page.getByRole("heading", { name: game.title, exact: true })).toBeVisible();
+  await expect(page.getByRole("status", { name: "Looking for a short lesson", exact: true })).toBeVisible();
+});
+
+test("a lesson that cannot be asked about never holds the page back", async ({ page }) => {
+  const { cards, game } = await pageBeingMade(page);
+  cards.game = "ready";
+  await page.route("**/api/lessons/kid/suggestion?*", (route) => route.fulfill({ status: 404, json: { error: { code: "not_found", message: "Not found." } } }));
+  await readPage(page);
+  await expect(page.getByRole("heading", { name: game.title, exact: true })).toBeVisible();
+  await expect(page.locator(".lesson-suggestion")).toHaveCount(0);
+});
+
+test("cancelling while the lesson and game are made goes back to the upload screen", async ({ page }) => {
+  const { cards } = await pageBeingMade(page);
+  cards.lesson = cards.game = "building";
+  await readPage(page);
+  await expect(page.getByRole("heading", { name: "Making your lesson and game…", exact: true })).toBeVisible();
+  await expect(page).toHaveURL(/wait=1$/);
+  await page.getByRole("button", { name: "Cancel", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Read my work", exact: true })).toBeVisible();
+  await expect(page).toHaveURL(/\/kid\/homework$/);
+  cards.lesson = cards.game = "ready";
+  await page.waitForTimeout(3500);
+  await expect(page.getByRole("heading", { name: "Nice work, Alex.", exact: true })).toHaveCount(0);
 });
 
 test("a checked answer shows how far the work got and marks the child's own steps, in kind words only", async ({ page }) => {

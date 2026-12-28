@@ -7,13 +7,19 @@ import { api } from "@/lib/account-api";
 import type { LessonSuggestionData } from "@/lib/lesson-types";
 import { useAccountSession } from "./account-session";
 
+type LessonSuggestionProps = {
+  uploadId: string;
+  // What is already known when the page opens, so the card is there from the first moment.
+  initial?: LessonSuggestionData | null;
+};
+
 /**
  * The lesson card on a child's results page. A lesson is made from one problem on
  * the page that was just read, in the background. Most pages get none (nothing
  * needed teaching, or no lesson passed its checks), and then this shows nothing.
  */
-function LessonSuggestionContent({ uploadId }: { uploadId: string }) {
-  const [suggestion, setSuggestion] = useState<LessonSuggestionData | null>(null);
+function LessonSuggestionContent({ uploadId, initial }: LessonSuggestionProps) {
+  const [suggestion, setSuggestion] = useState<LessonSuggestionData | null>(initial ?? null);
   const requested = useRef(false);
 
   useEffect(() => {
@@ -109,7 +115,7 @@ function LessonSuggestionContent({ uploadId }: { uploadId: string }) {
   return null;
 }
 
-export function LessonSuggestion({ uploadId }: { uploadId: string }) {
+export function LessonSuggestion({ uploadId, initial }: LessonSuggestionProps) {
   const { session } = useAccountSession();
   // Only a child's own session can ask about their page.
   if (session?.mode !== "kid") return null;
@@ -117,6 +123,7 @@ export function LessonSuggestion({ uploadId }: { uploadId: string }) {
     <LessonSuggestionContent
       key={`${session.activeKidProfileId}:${uploadId}`}
       uploadId={uploadId}
+      initial={initial}
     />
   );
 }
