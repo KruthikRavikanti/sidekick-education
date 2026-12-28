@@ -46,3 +46,6 @@ Robots that shoot at sunset on a street court.
 - capsule-machine-curtain-call (7.SP.C.6-1): a hidden machine is turned ten times at a time; match its results with one of three machines. The first ten turns point at a different one on purpose.
 - taste-test-count-without-counting (7.SP.A.2-1): mark 20 beans, take a scoop, stretch the pot bar until blue has the same share. A step up from Soup for Everyone.
 - free-throw-lab-who-made-it-up (7.SP.C.6-2): 24 coin flips a robot; find the longest streaks and stamp the made-up list. Weak: with two sheets a guess on the stamp is one in two, so the streaks must be marked as well.
+
+## Bonus world, being built now by Nova (please pick something else): Paper Plane Lab (planelab.js)
+Nova | planelab | Paper Plane Lab | A world cut out of paper on a green cutting mat. Throw paper planes with a flick and WATCH them glide: every landing sticks in the floor, so the floor becomes the dot plot. Which plane can you trust to hit a window? And where do you lay the mat when one throw caught a gust? | 7.SP.B.4-1 6.SP.B.5-4
