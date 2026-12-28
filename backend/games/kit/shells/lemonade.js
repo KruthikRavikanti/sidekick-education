@@ -22,6 +22,7 @@
      Round keys: order (1 or 2 lines of [how many 1 to 8, price 1 to 9]), paid, trap, teach, ask, why, win, say, hint, tag.
      Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false), rounds (3 to 6), treats (six emoji). */
   var WHO = ['🧒', '👧', '👦', '👵', '👴', '👩', '🧑'], DECOR = ['🌻', '🎵', '🌈', '🪁', '🌟', '🏆'];
+  var hits = function (v) { return Math.floor(v / 10) + v % 10; };   // how many presses ring up v dollars
   S.shell.add('lemonade', function (spec) {
     return K.build('lemonade', spec, {
       picks: ['🍪', '🧁', '🥐', '🍦', '🍬', '🥧'], pickKey: 'treats', pickLabel: 'Sell this treat too', lines: ['Pick a treat to sell with your lemonade!', 'Squeeze 3 lemons! Tap 3 times.'], intro: 'Pick a treat to sell. Squeeze the lemons!',
@@ -39,7 +40,15 @@
       ask: function (G) { return G.r.paid ? 'I pay with $' + G.r.paid + '. What is my change?' : 'How much is my order?'; }, action: 'Ka-ching!',
       win: function (G) { var r = G.r, parts = r.order.map(function (q) { return q[0] + ' × $' + q[1]; }).join(' + '); return 'Yes! ' + parts + ' = $' + r.total + (r.paid ? ', and $' + r.paid + ' − $' + r.total + ' = $' + r.ans : '') + '.'; },
       why: function (G) { return G.r.paid ? 'First find what the order costs. Then take that away from the bill.' : G.r.order.length > 1 ? 'There are two parts to the order. Find each cost, then add them.' : 'Each one costs the same. Count the price once for every one.'; },
-      steps: function (G, slip) { var v = slip ? G.r.trap : G.r.ans, out = []; if (v >= 10) out.push({ tap: 'ten', times: Math.floor(v / 10) }); if (v % 10) out.push({ tap: 'one', times: v % 10 }); return out; },
+      // `how` says what to do in the opening example; `lesson` teaches why, after two misses
+      how: function (G) { var r = G.r, a = r.order[0]; return r.paid ? ['The tag is the price of one cup. They pay with $' + r.paid + '.', { at: 1, say: 'Ring up only what they get back.' }] : r.order.length > 1 ? ['Two rows, two prices. Ring up the cups first.', { at: hits(a[0] * a[1]), say: 'Now ring up the treats too. Same till!' }] : ['The yellow tag is the price of one cup.', { at: 1, say: 'Ring up every cup with + $10 and + $1.' }]; },
+      lesson: function (G) {
+        var r = G.r, a = r.order[0], b = r.order[1], c = a[0] * a[1], l = [], i; for (i = 1; i <= a[0]; i++) l.push(i * a[1]);
+        if (r.paid) return ['Two little jobs. First, the cups: ' + a[0] + ' × $' + a[1] + ' = $' + r.total + '.', { at: 1, say: 'They pay $' + r.paid + '. The stand keeps $' + r.total + '.' }, { at: hits(r.ans), say: 'The rest goes back: $' + r.paid + ' − $' + r.total + ' = $' + r.ans + '.' }];
+        if (b) return ['Two rows, so two little jobs. Cups: ' + a[0] + ' × $' + a[1] + ' = $' + c + '.', { at: hits(c), say: 'Not done yet! Treats: ' + b[0] + ' × $' + b[1] + ' = $' + b[0] * b[1] + '.' }, { at: hits(c) + hits(b[0] * b[1]), say: 'Both in one till: $' + c + ' + $' + b[0] * b[1] + ' = $' + r.total + '.' }];
+        return [a[0] + ' + ' + a[1] + '? Nope! You can not add cups to dollars.', { at: 1, say: 'Every cup costs $' + a[1] + '. Count by ' + a[1] + ', once for each cup.' }, { at: hits(c), say: l.join(', ') + '. That is ' + a[0] + ' × $' + a[1] + '.' }];
+      },
+      steps: function (G, slip) { var r = G.r, out = [], ringUp = function (v) { if (v >= 10) out.push({ tap: 'ten', times: Math.floor(v / 10) }); if (v % 10) out.push({ tap: 'one', times: v % 10 }); }; if (!slip && !r.paid) r.order.forEach(function (q) { ringUp(q[0] * q[1]); }); else ringUp(slip ? r.trap : r.ans); return out; },   // one row of the order after the other
       check: function (r, d) { return d.n === r.ans; }, trap: function (r, d) { return d.n === r.trap; },
       scene: function (X) {
         var r = X.r, st = X.stage, d = X.d, memo = X.memo, hist = [], face = '';

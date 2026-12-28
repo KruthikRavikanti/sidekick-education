@@ -7,3 +7,5 @@
   ("above the line: 6 holes under it: 0"); they stand apart now, and "8 left over" is no longer cut off at the edge.
 - **Comic Cutter** (2): every one of the 14 stories has its own three lines that say why that panel must come first ("Nobody takes a bath asleep!").
 - **Frosting Factory** (2): "A square with sides of 6 is 6 × 6 = 36. Not 2 × 6!", and for the edge "r only gets to the middle. Across is 3 + 3 = 6."
+- **Lemonade Stand** (2): "3 + 2? Nope! You can not add cups to dollars.", then count by the price. In orders with two rows the hand now rings up one row after the other.
+- **Laundry Day** (2): partners tell odd from even, not big or small. In Two Twins the hand deals turn by turn. One of the six things to wash (the tall boot) had no picture here: it is a flat shoe now.
