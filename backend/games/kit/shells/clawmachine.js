@@ -148,7 +148,7 @@
       var me = run += 1, k = X.memo.junk = (X.memo.junk || 0) + 1, junk = [['🧦', 'a sock?!'], ['👟', 'a shoe?!'], ['🧅', 'an onion?!']][(k - 1) % 3], h = M.home || 50;
       M.lost = true; X.say(t); fx.shake(st, 1); fx.boom(st, 'smoke', h, 58, { n: 8 });
       if (!fx.calm) { M.held = null; dress(true); to(h, 62, 260); X.sk.after(300, function () { if (me !== run) return; M.held = junk[0]; dress(false, 1.7); to(h, 40, 420); }); X.sk.after(760, function () { if (me === run) { fx.note(st, h, 72, junk[1], '#ff5d73'); sound('toot'); } }); X.sk.after(2500, function () { if (me !== run) return; M.held = null; dress(true); fx.fly(st, junk[0], [h, 50], [h + 30, 128], { size: 9, high: 12, ms: 700, spin: 400 }); M.rest(); }); } X.later(4200, function () { M.lost = false; X.say(X.askFor()); }); };
-    M.win = function (t) { run += 1; M.held = null; dress(true); to(50, 32, 200); fx.flash(st, 'rgba(255,240,170,.6)'); fx.punch(st, 50, 64, 1.06); [0, 1, 2, 3].forEach(function (k) { X.sk.after(100 + k * 200, function () { fx.boom(st, k % 2 ? 'coin' : 'star', 14 + k * 24, 60 + (k % 2) * 30, { n: 14 }); }); }); fx.boom(st, 'confetti', 50, 100, { n: 50 }); X.say(t); if (X.index === X.total - 1) fx.finale(X, ['#ffd23f', '#ff5d73', '#3bceac', '#ffffff']); };
+    M.win = function (t) { run += 1; M.held = null; dress(true); to(M.home || 50, 32, 200); fx.flash(st, 'rgba(255,240,170,.6)'); fx.punch(st, 50, 64, 1.06); [0, 1, 2, 3].forEach(function (k) { X.sk.after(100 + k * 200, function () { fx.boom(st, k % 2 ? 'coin' : 'star', 14 + k * 24, 60 + (k % 2) * 30, { n: 14 }); }); }); fx.boom(st, 'confetti', 50, 100, { n: 50 }); X.say(t); if (X.index === X.total - 1) fx.finale(X, ['#ffd23f', '#ff5d73', '#3bceac', '#ffffff']); };
     return M;
   }
   var uid = 0;

@@ -46,7 +46,7 @@
       ask: function (G) { var r = G.r; return r.kind === 'paint' ? 'Which trains make it true?' : r.old ? 'The old sign says ' + say(r.old) + ' ' + r.old[2] + ' ' + fmt(r.old[3]) + '. Write it short.' : 'Build the rule. Send every train to its color.'; }, action: 'Go',
       win: function (G) { var r = G.r; return r.kind === 'paint' ? 'Every painted train makes ' + say(r.lhs) + ' ' + r.rule[0] + ' ' + fmt(r.rule[1]) + ' true.' : 'Every train is home. The rule is true for exactly the right ones.'; }, why: function (G) { var r = G.r; return r.old && r.old[0] < 0 ? 'You divided by ' + fmt(r.old[0]) + '. That turns the sign around.' : G.r.kind === 'paint' ? 'Put each number in for x. Is it true then?' : 'Test one train. Put its number in for x.'; },
       how: function (G) {
-        var r = G.r; if (r.kind === 'paint') return ['x is the number on a train. Put it in the rule.', 'Yellow means true, blue means not true.', 'Paint them, then Go. The switch checks each one.'];
+        var r = G.r; if (r.kind === 'paint') return ['x is the number on a train. Put it in the rule.', { at: 1, say: 'True? Paint it yellow. The others stay blue.' }];
         if (r.old) return ['x is the number on a train. Write the old sign the short way.', 'Then Go. Every train is tested on both signs.'];
         return ['x is the number on a train. Drag a sign and a number in.', 'If the rule is true, the train goes to the yellow station.'];
       },

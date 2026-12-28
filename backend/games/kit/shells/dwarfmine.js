@@ -86,6 +86,8 @@
       for (i = 0; i < r.n; i++) { if (r.kind === 'add') out.push({ tap: 'tip' + i }); if (!(bad && r.slip === 'crate') && i < r.n - 1 && n[i] >= 10) { out.push({ drag: 'crate' + i, to: 'bin' + (i + 1) }); n[i] -= 10; n[i + 1] += 1; } }
       return out;
     };
+    // the lines follow the hand: smash when the first thing to do is a hammer, load when it is a dwarf
+    var takeHow = function (r) { var m = moves(r), hit = function (s) { return /^smash/.test(s.tap); }, first = m.map(hit).indexOf(true), then = m.map(hit).indexOf(false), top = 'Every dwarf holds up how many gems he wants.'; return first < 0 ? [top, 'Tap a dwarf to load him.'] : first === 0 ? [top, { at: 1, say: 'Too few gems? Hit a yellow hammer!' }, { at: Math.max(2, then), say: 'Now tap a dwarf to load him.' }] : [top, { at: 1, say: 'Tap a dwarf to load him.' }, { at: Math.max(2, first), say: 'Too few gems? Hit a yellow hammer!' }]; };
     return K.build('dwarfmine', spec, {
       picks: ['⭐', '💎', '🍄', '🔥', '🌙', '👑'], pickKey: 'charms', pickLabel: 'Put this on the helmets', lines: ['Pick a helmet charm!', 'Hit the rock 3 times!'], intro: 'Pick a charm for the helmets. Then hit the rock!',
       host: '🧔', hostLabel: 'Grumble, the boss of the mine', emoji: '⛏️', done: 'The whole mine is singing!', last: 'Last load. No help this time!', askSize: 4.3, cheerAt: [50, 27],
@@ -105,7 +107,7 @@
         var r = G.r, a = comma(r.a), b = comma(r.b), i = G.index % 5; return r.kind === 'take' ? ['We dug ' + a + ' gems. A dragon buys ' + b + '. What stays?', a + ' gems! The king takes ' + b + ' for his bathtub. What stays?', 'The mine has ' + a + ' gems. A giant wants ' + b + '. What stays?', a + ' gems, and ' + b + ' go into a birthday cake. What stays?', 'We dug ' + a + ' gems. The moon ordered ' + b + '. What stays?'][i]
           : ['A dragon wants a gem bed. We dug ' + a + ' and ' + b + '.', 'The king fills his bathtub: ' + a + ' gems, then ' + b + ' more.', 'A giant lost his marbles! Send him ' + a + ' and ' + b + ' gems.', 'The cake needs sparkle: ' + a + ' gems and ' + b + ' more.', 'Two loads for the moon: ' + a + ' and ' + b + ' gems.'][i];
       },
-      how: function (G) { return { add: ['Tap two carts. Their gems fall onto the track.', 'Ten gems make a crate. Drag it one track to the left.'], train: ['Drag the lower train until ones stand under ones.', 'Then tip the carts. Full crates go one track left.'], take: ['Every dwarf holds up how many gems he wants.', 'Tap a dwarf to load him. Too few gems? Hit a yellow hammer!'] }[G.r.kind]; },
+      how: function (G) { return { add: ['Tap two carts. Their gems fall onto the track.', 'Ten gems make a crate. Drag it one track to the left.'], train: ['Drag the lower train until ones stand under ones.', 'Then tip the carts. Full crates go one track left.'], take: takeHow(G.r) }[G.r.kind]; },
       action: function (G) { return G.r.kind === 'take' ? 'Send them off!' : 'Count the gems!'; },
       win: function (G) { var r = G.r; return comma(r.a) + (r.kind === 'take' ? ' − ' : ' + ') + comma(r.b) + ' = ' + comma(r.ans) + '. Rich!'; },
       why: function (G) { var r = G.r; return r.slip === 'crate' ? 'Ten gems make one bigger gem. Send that crate over!' : r.slip === 'park' ? 'Ones go under ones. Slide the train to the right.' : 'You cannot flip it. Smash a bigger gem to get ten.'; },
