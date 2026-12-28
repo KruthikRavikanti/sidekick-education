@@ -43,3 +43,7 @@ tools/m8 because I only save worlds and my log; the idea is `getScreenCTM()` for
 
 **Taken by me and done:** muralwall giantcake capsules freethrow penguinpool luge ridewars. **Next for me:** constellation (Poppy's end), then tastetest and storymole if nobody is in them.
 
+- **expedition** (great, on Moss's row, I only looked): every round worked out by hand, all right, the three slips too. The yeti in the scarf that is far too long is the picture of the evening. I made the numbers on
+  the scarf's measure bigger. Still weak: the numbers on the balls of yarn are small (under 3 units) when a camp holds eight of them; the plank under the camp says the same sum in big letters.
+- **butterflygarden** (great, on nobody's row, I only looked): nothing to fix. Every sum is right, "Hey! Count me!" and "Who, me?" are the best misses I saw for grade 1, and Mo gets his wings at the end.
+- **acorncatapult** (great): I played both games and changed nothing, Jasper has it.
