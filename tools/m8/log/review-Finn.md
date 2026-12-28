@@ -8,6 +8,9 @@
 - **penguinslide** (great, and Clementine made it greater while I was playing: swim rings and the little film): Snow Cloud said "Start with 2, 6 go. That makes 0!", which is not true: now "Only 2 at first? Then 6 cannot swim off!".
   A tap on a penguin sends it swimming, a tap on an empty spot calls one in. "Listen again" became "Look again" (no voice). The lesson after two misses showed a plus story for a minus round and a "how many came" story for
   a "how many at first" round: rounds carry a small mark now (minus, start, end) so the lesson picks the same sort. The clapper key sat on the last penguin at the end of Tell It Again, now it steps aside. Snow Drawings round 4 had a slip and a reason that did not fit each other.
+- **dwarfmine** (great, Smash the Big Ones is the best zeros lesson I have seen): Full Crates had an empty floor under the board. Now the carts are bigger and whoever ordered the gems waits there: a dragon who falls asleep on
+  them, a king in his bathtub, a giant (only his boots fit in the mine), a cake that goes crunch, the moon. A swipe used to tip the ones carts wherever you swiped, now it tips the cart under your finger. The lesson after two misses in
+  Smash showed a sum without zeros, now it shows one with zeros. Still weak: the gems in Line Up the Trains are small with five tracks.
 
 ## For the lead
 - `demo()` in core.js picks the sister round by `kind` and by the NAMES of the round's keys. When two sorts share a kind and keys (plus and minus stories, start unknown and change unknown), the lesson can teach the other sort.

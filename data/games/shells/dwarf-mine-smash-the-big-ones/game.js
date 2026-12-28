@@ -11,13 +11,13 @@ Sidekick.game(Sidekick.shell({
   cave: "ice",
   rounds: [
     { kind: "take", a: 4352, b: 1238, trap: 3126 },
-    { kind: "take", a: 7000, b: 2846, trap: 5846 },
-    { kind: "take", a: 60005, b: 23478, trap: 43473 },
-    { kind: "take", a: 5020, b: 1764, trap: 4744 },
+    { kind: "take", zeros: 1, a: 7000, b: 2846, trap: 5846 },
+    { kind: "take", zeros: 1, a: 60005, b: 23478, trap: 43473 },
+    { kind: "take", zeros: 1, a: 5020, b: 1764, trap: 4744 },
     { alt: [
-      { kind: "take", a: 8003, b: 3457, trap: 5454 },
-      { kind: "take", a: 40200, b: 16085, trap: 36285 },
-      { kind: "take", a: 9010, b: 4586, trap: 5576 },
+      { kind: "take", zeros: 1, a: 8003, b: 3457, trap: 5454 },
+      { kind: "take", zeros: 1, a: 40200, b: 16085, trap: 36285 },
+      { kind: "take", zeros: 1, a: 9010, b: 4586, trap: 5576 },
     ] },
   ],
 }));
