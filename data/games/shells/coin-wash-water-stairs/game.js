@@ -5,7 +5,7 @@ Sidekick.game(Sidekick.shell({
   title: "Coin Wash: Water Stairs",
   emoji: "🦆",
   sky: "snow",
-  premise: "Each jet shoots water as high as its coin is worth. Line them up so the duck can climb!",
+  premise: "Each jet shoots water as high as its coin is worth. Line them up so your bath toy can climb!",
   outro: "Penny 1, nickel 5, dime 10, quarter 25. Size does not tell you the cents.",
   hint: "Think of the cents, not the size. A tiny dime is 10 cents.",
   tag: "compares_by_coin_size",

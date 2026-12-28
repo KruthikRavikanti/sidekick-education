@@ -10,14 +10,14 @@ Sidekick.game(Sidekick.shell({
   hint: "Add pennies one by one. Watch the scale.",
   tag: "every_coin_is_one_cent",
   rounds: [
-    { kind: "scale", coin: "n", trap: 1 },
-    { kind: "scale", coin: "d", trap: 1 },
-    { kind: "scale", coin: "p", trap: 2 , why: "A penny is worth just 1 penny." },
-    { kind: "scale", coin: "d", back: true, trap: 4, why: "A dime is small, but it is worth 10 pennies." },
+    { kind: "scale", coin: "n", trap: 1, ask: "Nickel wants to swap for pennies. How many is fair?" },
+    { kind: "scale", coin: "d", trap: 1, ask: "Dime says: I am tiny but strong! How many pennies am I worth?" },
+    { kind: "scale", coin: "p", trap: 2, ask: "Penny wants a turn too! How many pennies is one penny worth?", why: "A penny is worth just 1 penny." },
+    { kind: "scale", coin: "d", back: true, trap: 4, ask: "Dime turned around! How many pennies is it worth now?", why: "A dime is small, but it is worth 10 pennies." },
     { alt: [
-      { kind: "scale", coin: "n", back: true, trap: 1 },
-      { kind: "scale", coin: "d", trap: 4 },
-      { kind: "scale", coin: "n", trap: 10 }
+      { kind: "scale", coin: "n", back: true, trap: 1, ask: "Nickel turned around! How many pennies is it worth now?" },
+      { kind: "scale", coin: "d", trap: 4, ask: "Dime wants to swap for pennies. How many is fair?" },
+      { kind: "scale", coin: "n", trap: 10, why: "A nickel is wide, but it is worth just 5 pennies.", ask: "Nickel wants to swap for pennies. How many is fair?" }
     ] }
   ],
 }));

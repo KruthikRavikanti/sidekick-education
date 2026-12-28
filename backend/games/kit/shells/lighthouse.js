@@ -42,9 +42,14 @@
   var pill = function (x, y, t, c, size) { size = size || 4.6; var w = String(t).length * size * 0.62 + 3.4; return D.rect(x - w / 2, y - size * 0.78, w, size * 1.56, '#ffffff', size * 0.7, 'stroke="' + c + '" stroke-width=".8"') + K.txt(x, y + size * 0.36, t, size, P.dark(c, 0.55)); };
   var BAY = ['🐳', '🦭', '⛵', '🐢', '🐙', '🐧', '🐬', '🐟', '🚤', '🦀', '🐠', '🦢'];
 
+  // what the ships bring. When the light is right, the cargo flies to Little Light. A miss shows somebody who did not want to be seen
+  var YUM = { '🥞': 'Yum! Pancakes for everyone!', '🧦': 'New socks! Lighthouses get cold feet.', '🍌': 'Bananas! Now the seals are happy.', '🎂': 'Cake! Is it my birthday?', '🍕': 'Pizza by boat! Best night ever.', '🧸': 'A teddy bear! Now I can sleep.', '🧀': 'Cheese! It smells like Grandpa.', '🍪': 'Cookies! Only two got wet.' };
+  var ferry = function (x, y, s, load, more) { return '<g ' + (more || '') + '>' + D.pic('⛵', x, y, s) + (load ? D.pic(load, x + s * 0.3, y - s * 0.36, s * 0.5) : '') + '</g>'; };
+  var deliver = function (X, from) { if (!X.r.load) return; X.sk.after(1100, function () { fx.fly(X.stage, X.r.load, from, [11, 15.5], { size: 9, high: 10, ms: 850, spin: 360, then: function () { sound('ding'); X.host.pop(); fx.boom(X.stage, 'star', 11, 18, { n: 12 }); X.say(YUM[X.r.load] || 'Thank you, captain!'); } }); }); };
+  var OOPS = [['🐳', 'a whale in his bath'], ['🐢', 'a turtle in pajamas'], ['🐙', 'an octopus in the shower'], ['🦭', 'a singing seal']];
   var KIND = {
     open: {
-      how: function (r) { return ['The blue lighthouse is Grandpa. The red one is you.', 'Drag the tip of your light and swing it ' + (r.to > r.a ? 'open.' : 'closed.')]; },
+      how: function (r) { var k = Math.abs(r.to - r.a) / 10; return ['The blue lighthouse is Grandpa. The red one is you.', { at: Math.ceil(k / 2), say: r.goal === 'same' ? 'Swing it until it is as wide as Grandpa\'s.' : r.goal === 'bigger' ? 'Swing it open, wider than Grandpa\'s.' : 'Close it, less wide than Grandpa\'s.' }]; },
       read: function (o, bad) { var ten = function (v, a, b) { return typeof v === 'number' && v % 10 === 0 && v >= a && v <= b; }, len = function (v) { return v === 14 || v === 18 || v === 22 || v === 26; }, goal = o.goal || 'same', to = goal === 'same' ? o.ref : o.to;
         if (!ten(o.ref, 20, 150) || !ten(o.a, 10, 160) || !len(o.refLen) || !len(o.len) || !ten(to, 10, 160)) bad('needs `ref`, `a` (tens of degrees), `refLen`, `len` (14, 18, 22, 26), and `to` when the goal is bigger or smaller');
         var ok = function (a) { return goal === 'same' ? a === o.ref : goal === 'bigger' ? a > o.ref : a < o.ref; }; if (!ok(to) || ok(o.a) || o.len === o.refLen) bad('starts solved, or the light starts as long as the other one'); return { ref: o.ref, refLen: o.refLen, a: o.a, len: o.len, goal: goal, to: to, tilt: o.tilt || 0, ok: ok }; },
@@ -85,7 +90,7 @@
       }
     },
     turn: {
-      how: function (r) { return ['We look down on the bay. The light starts at the top.', 'Every friend inside the yellow slice wakes up.']; },
+      how: function (r) { return ['We look down on the bay. The light starts at the top.', { at: 1, say: 'Turn it ' + (r.of ? '{' + r.of[0] + '/' + r.of[1] + '} of the circle' : r.deg + '°') + '. Who is in the light wakes up!' }]; },
       read: function (o, bad) { var deg = o.of ? 360 * o.of[0] / o.of[1] : o.deg, ok = function (v) { return typeof v === 'number' && v % 15 === 0 && v > 0 && v <= 360; }; if (!ok(deg) || !ok(o.trap) || o.trap === deg) bad('needs `of: [1, 4]` or `deg`, and a `trap`, both in steps of 15 degrees up to 360'); return { of: o.of || null, deg: deg, trap: o.trap }; },
       data: function () { return { n: 0 }; }, say: 'Drag the light around the bay.', action: 'Wake up!',
       ask: function (r) { return r.of ? 'Wake them up! Turn the light {' + r.of[0] + '/' + r.of[1] + '} of a circle.' : 'Wake them up! Turn the light ' + r.deg + ' degrees.'; },
@@ -125,7 +130,7 @@
       }
     },
     lamps: {
-      how: function (r) { return ['Each thin line is one lamp. One lamp is one degree.', 'Drag the flame around. The sign in the middle counts.']; },
+      how: function (r) { return ['Each little lamp is 1 degree.', { at: 1, say: r.n === 360 ? 'Go all the way round, back to the start.' : 'Stop at ' + r.n + (r.n === 1 ? ' lamp.' : ' lamps.') }]; },
       read: function (o, bad) { var from = o.from || 0, ok = function (v) { return typeof v === 'number' && v % 1 === 0 && v >= 0 && v <= 400; }; if (!ok(o.n) || !ok(o.trap) || !ok(from) || o.trap === o.n || o.n === from) bad('needs `n` and a different `trap`, whole degrees up to 400'); return { n: o.n, trap: o.trap, from: from, big: !!o.big, fog: !!o.fog }; },
       data: function (r) { return { n: r.from }; }, say: 'Drag the flame. Each lamp is one degree.', action: 'Check the ring',
       ask: function (r) { return r.n === 360 ? 'Ships are coming! Light the ring all the way around.' : 'Light ' + r.n + (r.n === 1 ? ' degree!' : ' degrees!'); },
@@ -153,7 +158,7 @@
             s += ray(cx, cy, R - 4.6, 90, '#ffffff', 0.7) + ray(cx, cy, R - 4.6, 90 - d.n, '#fff3a6', 1); if (d.n > 360) s += turnArc(cx, cy, R + 3, 90, 90 - (d.n - 360), '#ff7a7a', 1);
             if (!hide) { p = pt(cx, cy, R + 0.6, 90 - d.n); s += P.glow(p[0], p[1], 6, '#fff3a6', 0.8); }
             // the glass: what one lamp looks like up close
-            if (X.started() && !r.fog) { var gx = 86, gy = 91.5, on = Math.min(m, 9), a0 = m <= 5 ? 0 : m - 5; s += '<g>' + D.circ(gx, gy, 9.4, '#10123c', 'stroke="#e7b75a" stroke-width="1.2"') + D.line(gx - 6.8, gy - 6.8, gx - 9.6, gy - 9.6, '#e7b75a', 1.8); for (i = 0; i < 7; i++) { k = a0 + i; var hx = gx - 6.6 + i * 2.2; s += k >= 360 ? '' : D.line(hx, gy - 4.6 + Math.abs(i - 3) * 0.5, hx, gy + 1, k < m ? P.light(HUE[Math.floor(k / 30) % 12], 0.3) : '#4b4f8f', 1.3); } s += K.txt(gx, gy + 5.2, '1 lamp', 2.7, '#ffe9b8') + K.txt(gx, gy + 7.9, '= 1°', 2.7, '#ffe9b8') + '</g>'; }
+            if (X.started() && !r.fog) { var gx = 86, gy = 91.5, on = Math.min(m, 9), a0 = m <= 5 ? 0 : m - 5; s += '<g>' + D.circ(gx, gy, 9.4, '#10123c', 'stroke="#e7b75a" stroke-width="1.2"') + D.line(gx - 6.8, gy - 6.8, gx - 9.6, gy - 9.6, '#e7b75a', 1.8); for (i = 0; i < 7; i++) { k = a0 + i; var hx = gx - 6.6 + i * 2.2; s += k >= 360 ? '' : D.line(hx, gy - 4.6 + Math.abs(i - 3) * 0.5, hx, gy + 1, k < m ? P.light(HUE[Math.floor(k / 30) % 12], 0.3) : '#4b4f8f', 1.3); } s += K.txt(gx, gy + 4.7, '1 lamp', 3.2, '#ffe9b8') + K.txt(gx, gy + 7.9, '= 1°', 3.2, '#ffe9b8') + '</g>'; }
             if (r.fog && !done) s += fogs(cx, cy, R, hide ? 0.98 : 0.18);
             s += D.circ(cx, cy, 11.4, '#fff7dc', 'stroke="#e7b75a" stroke-width="1.2"') + K.txt(cx, cy + 1.4, d.n + '°', 7.4, '#4a2408') + K.txt(cx, cy + 6.2, d.n === 1 ? '1 lamp' : 'lamps', 3.1, '#8a5a2b');
             V.set(s);
@@ -165,8 +170,8 @@
       }
     },
     draw: {
-      how: function (r) { return ['Slide the brass tool until its center mark is on the pink corner.', { at: 5, say: 'Now turn the orange light to ' + r.deg + ' on the brass.' }]; },
-      read: function (o, bad) { if (typeof o.deg !== 'number' || o.deg % 5 || o.deg < 15 || o.deg > 165) bad('needs `deg`, 15 to 165 in fives'); return { deg: o.deg, left: !!o.left }; },
+      how: function (r) { return ['Slide the center mark onto the pink corner.', { at: 5, say: 'Now turn the light to ' + r.deg + ' on the brass.' }]; },
+      read: function (o, bad) { if (typeof o.deg !== 'number' || o.deg % 5 || o.deg < 15 || o.deg > 165) bad('needs `deg`, 15 to 165 in fives'); return { deg: o.deg, left: !!o.left, load: o.load || '' }; },
       data: function () { return { p: 5, n: 90 }; }, say: 'Slide the brass tool. Then turn the light.', action: 'Shine!',
       ask: function (r) { return 'Shine at ' + r.deg + ' degrees. Find the lost ship!'; },
       win: function (r) { return 'Corner on the center mark, light on ' + r.deg + '. That is ' + r.deg + '°.'; }, why: 'Put the center mark right on the corner first.',
@@ -175,7 +180,7 @@
       check: function (r, d) { return d.p === 0 && d.n === r.deg; }, trap: function (r, d) { return d.p === 5 && d.n === r.deg; },
       scene: function (X, V) {
         // the corner is the lamp on the pier. The first ray lies along the pier. `p` steps from the center mark, `n` is the reading on the tool
-        var r = X.r, d = X.d, st = X.stage, dir = r.left ? -1 : 1, ox = r.left ? 57 : 43, oy = 86, R = 30, U = R / 5, beam = false;
+        var r = X.r, d = X.d, st = X.stage, dir = r.left ? -1 : 1, ox = r.left ? 57 : 43, oy = 86, R = 30, U = R / 5, beam = false, seen = null;
         var cxOf = function () { return ox + dir * d.p * U; }, toA = function (n) { return dir > 0 ? n : 180 - n; }, mark = function () { return pt(cxOf(), oy, R, toA(d.n)); }, realOf = function (n) { var m = pt(cxOf(), oy, R, toA(n)); return Math.atan2(oy - m[1], (m[0] - ox) * dir) / RAD; }, real = function () { return realOf(d.n); }, hold = function () { var m = mark(); return pt(ox, oy, Math.sqrt(Math.pow(m[0] - ox, 2) + Math.pow(m[1] - oy, 2)) + 6.4, toA(real())); };
         var turn = function (dv) { return function () { var v = d.n + dv; if (v < 5 || v > 175) { sound('no'); return; } d.n = v; d.moved = true; beam = false; sound('tick'); }; }, slide = function (dv) { return function () { var v = d.p + dv; if (v < -5 || v > 5) { sound('no'); return; } d.p = v; d.moved = true; beam = false; sound(v === 0 ? 'ding' : 'pop'); if (v === 0) fx.boom(st, 'ring', ox, oy, { size: 0.8, colors: ['#ffe27a'] }); }; };
         X.key(r.left ? 'slideBack' : 'slide', '◀', 9.4, 15.6, !r.left, 'Slide the tool left', slide(-dir), 5, 110); X.key(r.left ? 'slide' : 'slideBack', '▶', 26, 15.6, r.left, 'Slide the tool right', slide(dir), 5, 110);
@@ -189,13 +194,13 @@
             var s = '', i, a, p, q, c = cxOf(), m = mark(), done = X.won(), true_ = real(), g = P.grad(['#ffe9a8', '#f3c25a', '#c98a2e']), ship = pt(ox, oy, 50, toA(r.deg)), on0 = d.p === 0;
             var sx = clip(ship[0], 8, 92), sy = clip(ship[1], 33, 80);
             if (done || beam) { q = toA(true_); s += light(ox, oy, 62, q - 5, q + 5, '255,247,180', 0.95); }
-            var boat = ''; if (done || beam || X.teach >= 2) boat = '<g opacity="' + (done ? 1 : beam ? 0.95 : 0.5) + '">' + D.pic('⛵', sx, sy, done ? 15 : 12, done ? 'class="k-bob"' : '') + '</g>'; else boat = puff(sx, sy, 1.15, '#e6ecff', 0.95) + K.txt(sx, sy + 1.6, '?', 6, '#5468a8');
+            var boat = ''; if (done || beam || X.teach >= 2) boat = '<g opacity="' + (done ? 1 : beam ? 0.95 : 0.5) + '">' + ferry(sx, sy, done ? 15 : 12, r.load, done ? 'class="k-bob"' : '') + '</g>'; else boat = puff(sx, sy, 1.15, '#e6ecff', 0.95) + K.txt(sx, sy + 1.6, '?', 6, '#5468a8');
             if (!(done || beam)) s += boat;
             // the brass half ring
             s += g.def + '<g opacity="' + (done ? 0.55 : 1) + '">' + D.path('M' + (c - R) + ' ' + oy + 'A' + R + ' ' + R + ' 0 0 1 ' + (c + R) + ' ' + oy + 'h-9A' + (R - 9) + ' ' + (R - 9) + ' 0 0 0 ' + (c - R + 9) + ' ' + oy + 'Z', g.url, 'opacity=".94" stroke="#8a5a1a" stroke-width=".5"') + D.rect(c - R, oy - 0.2, 2 * R, 3.4, g.url, 0.8, 'stroke="#8a5a1a" stroke-width=".5"');
             for (i = 0; i <= 180; i += 5) { a = toA(i); p = pt(c, oy, R - 0.4, a); q = pt(c, oy, R - (i % 30 === 0 ? 3.4 : i % 10 === 0 ? 2.6 : 1.5), a); s += D.line(p[0], p[1], q[0], q[1], '#5b3509', i % 30 === 0 ? 0.6 : 0.35); if (i % 30 === 0 && i > 0 && i < 180) { p = pt(c, oy, R - 6, a); s += K.txt(p[0], p[1] + 1.2, i, 3.5, '#5b3509'); } }
             p = pt(c, oy, R - 5, toA(0)); s += K.txt(p[0], oy - 1.2, '0', 3.5, '#5b3509'); p = pt(c, oy, R - 5, toA(180)); s += K.txt(p[0], oy - 1.2, '180', 3.2, '#5b3509') + '</g>';
-            if (!done) s += P.plank(c + (c > 50 ? -13 : 13) * (d.p === 0 ? 1 : 1), oy + 9, 17, 4.4, 'center mark', 2.7);
+            if (!done) s += P.plank(c + (c > 50 ? -16.5 : 16.5), oy + 8.6, 22, 5.2, 'center mark', 3.3);
             // the pier is the first ray; the light is the second one. Both start at the corner
             s += D.rect(0, oy + 3.2, 100, 3, '#5b6aa8', 0) + D.rect(0, oy + 3.2, 100, 0.8, '#8fa0dc', 0) + ray(ox, oy, 50, toA(0), '#ffffff', 1);
             q = Math.sqrt(Math.pow(m[0] - ox, 2) + Math.pow(m[1] - oy, 2)) < 2 ? null : toA(true_); if (q != null) s += ray(ox, oy, 44, q, '#ffb13d', 1.2) + turnArc(ox, oy, 8, toA(0), q, '#ffffff', 1.1);
@@ -204,32 +209,35 @@
             s += D.circ(ox, oy, 3, '#fff3a6', 'opacity=".6" class="k-glow"') + D.circ(ox, oy, 1.7, '#ff5d73', 'stroke="#ffffff" stroke-width=".6"');
             if (X.teach >= 2 || X.help) s += D.text(ox - dir * 11, oy - 3, 'corner', 3.4, '#ffffff', 'middle', '#26356e');
             if (beam || done) s += pill(ox - dir * 11, oy - 11, Math.round(true_) + '°', '#ff8a2a', 5);
-            if (done || beam) s += boat; V.set(s);
+            if (done || beam) s += boat;
+            if (beam && seen) { p = pt(ox, oy, 53, toA(true_)); p = [clip(p[0], 9, 91), clip(p[1], 35, 76)]; s += '<g class="k-pop">' + D.pic(seen[0], p[0], p[1], 15) + [[-6, 5, 2.6], [-1, 6.6, 3], [4.5, 5.4, 2.6], [7.4, 1, 1.4], [-8, -2, 1.2]].map(function (b) { return D.circ(p[0] + b[0], p[1] + b[1], b[2], 'rgba(255,255,255,.88)', 'stroke="#bfe6f5" stroke-width=".3"'); }).join('') + '</g>'; }
+            V.set(s);
           },
           point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null; if (d.p !== 0) return [d.p > 0 === (dir > 0) ? 12 : 29, 116]; var v = r.deg - d.n; return v === 0 ? null : Math.abs(v) >= 30 ? [v > 0 ? 94 : 78, 116] : [v > 0 ? 62 : 46, 116]; },
-          miss: function () { beam = true; X.say(d.p !== 0 ? 'Splash, no ship! The corner is off center.' : 'No ship there! Read ' + r.deg + ' on the brass.'); var q = pt(ox, oy, 44, toA(real())); fx.boom(st, 'splash', clip(q[0], 6, 94), clip(q[1], 32, 82), { n: 20 }); X.later(4600, function () { beam = false; X.say(X.askFor()); }); },
-          win: function () { X.say('Ship ahoy! The captain waves.'); fx.boom(st, 'spark', clip(pt(ox, oy, 50, toA(r.deg))[0], 8, 92), clip(pt(ox, oy, 50, toA(r.deg))[1], 33, 80), { n: 30, colors: ['#fff3a6', '#ffffff', '#ffb13d'] }); }
+          miss: function () { beam = true; X.memo.oops = (X.memo.oops || 0) + 1; seen = OOPS[(X.memo.oops - 1) % 4]; sound('toot'); X.say('Oops, ' + seen[1] + '! ' + (d.p !== 0 ? 'The corner is off center.' : 'Read ' + r.deg + ' on the brass.')); var q = pt(ox, oy, 44, toA(real())); fx.boom(st, 'splash', clip(q[0], 6, 94), clip(q[1], 32, 82), { n: 20 }); X.later(4600, function () { beam = false; X.say(X.askFor()); }); },
+          win: function () { deliver(X, [clip(pt(ox, oy, 50, toA(r.deg))[0], 8, 92), clip(pt(ox, oy, 50, toA(r.deg))[1], 33, 80)]); X.say('Ship ahoy! The captain waves.'); fx.boom(st, 'spark', clip(pt(ox, oy, 50, toA(r.deg))[0], 8, 92), clip(pt(ox, oy, 50, toA(r.deg))[1], 33, 80), { n: 30, colors: ['#fff3a6', '#ffffff', '#ffb13d'] }); }
         };
       }
     },
     walk: {
-      how: function (r) { return ['The white ray is the first ray. Put your friend on that end.', { at: 1, say: 'Now walk to the orange light. The sign counts.' }]; },
-      read: function (o, bad) { if (typeof o.deg !== 'number' || o.deg % 5 || o.deg < 15 || o.deg > 165 || o.deg === 90) bad('needs `deg`, 15 to 165 in fives, and not 90'); return { deg: o.deg, left: !!o.left, side: o.left ? -1 : 1 }; },
-      data: function () { return { s: 0, n: 0 }; }, say: 'Pick an end of the arch. Then walk to the light and count.', action: 'Measure!', ask: 'A ship asks: how wide does the light open?',
+      how: function (r) { return ['Start where the white ray is. Stand on 0 there.', { at: 1, say: 'Walk to the orange ray and read the number.' }]; },
+      read: function (o, bad) { if (typeof o.deg !== 'number' || o.deg % 5 || o.deg < 15 || o.deg > 165 || o.deg === 90) bad('needs `deg`, 15 to 165 in fives, and not 90'); return { deg: o.deg, left: !!o.left, side: o.left ? -1 : 1, load: o.load || '' }; },
+      data: function () { return { s: 0, n: 0 }; }, say: 'Pick an end of the arch. Then walk to the light and count.', action: 'Measure!', ask: 'How wide does the light open?',
       win: function (r) { return 'Start at 0 on the first ray. It opens ' + r.deg + '°.'; }, why: function (r) { return 'Two scales! Start where the first ray says 0. It is ' + (r.deg < 90 ? 'less' : 'more') + ' than 90.'; },
       lesson: function (r) { return ['The white ray on the pier is where we start.', { at: 1, say: 'Our friend stands on 0 there. Now walk to the light.' }, { at: 2, say: 'It is ' + (r.deg < 90 ? 'narrower' : 'wider') + ' than a square corner. So ' + r.deg + '°, not ' + (180 - r.deg) + '°.' }]; },
       steps: function (r, slip) { var v = slip ? 180 - r.deg : r.deg, right = (r.side > 0) !== !!slip, out = [{ tap: right ? 'right' : 'left' }]; if (Math.floor(v / 30)) out.push({ tap: 'far', times: Math.floor(v / 30) }); if (v % 30) out.push({ tap: 'step', times: v % 30 / 5 }); return out; },
       check: function (r, d) { return d.s === r.side && d.n === r.deg; }, trap: function (r, d) { return d.s === -r.side && d.n === 180 - r.deg; }, ready: function (r, d) { return d.n > 0; },
       scene: function (X, V) {
-        var r = X.r, d = X.d, st = X.stage, ox = 50, oy = 88, R = 40, look = false, dirA = function (s, n) { return s > 0 ? n : 180 - n; }, shipA = dirA(r.side, r.deg), here = function (rad) { return pt(ox, oy, rad, dirA(d.s, d.n)); };
+        var r = X.r, d = X.d, st = X.stage, ox = 50, oy = 88, R = 40, look = false, hey = 0, loose = false, dirA = function (s, n) { return s > 0 ? n : 180 - n; }, shipA = dirA(r.side, r.deg), here = function (rad) { return pt(ox, oy, rad, dirA(d.s, d.n)); };
         var stand = function (s) { return function () { d.s = s; d.n = 0; d.moved = true; look = false; sound('ding'); }; }, walk = function (dv) { return function () { if (!d.s) { sound('no'); X.say('Pick an end first: left or right?'); return; } var v = d.n + dv; if (v < 0 || v > 180) { sound('no'); return; } d.n = v; look = false; sound('tick'); }; };
         X.key('left', '◀ Left', 11.5, 19.5, false, 'Start at the left end', stand(-1), 4, 110); X.key('right', 'Right ▶', 32.5, 19.5, false, 'Start at the right end', stand(1), 4, 110); X.key('back', '−5°', 52.4, 16.4, false, 'Five degrees back', walk(-5), 4.4, 110); X.key('step', '+5°', 70.4, 16.4, false, 'Walk five degrees', walk(5), 4.4, 110); X.key('far', '+30°', 89, 17.4, true, 'Walk thirty degrees', walk(30), 4.4, 110);
-        K.touch(st, { x: 2, y: 27, w: 96, h: 73, dir: 'turn', on: function () { return X.started() && !X.won(); }, start: function (p) { if (!d.s || (d.n === 0 && Math.abs(p[0] - ox) > 18)) { d.s = p[0] < ox ? -1 : 1; d.n = 0; d.moved = true; } }, value: function () { return d.n; }, want: function (px, py) { var a = Math.atan2(Math.max(0, oy - py), px - ox) / RAD; return clip(Math.round((d.s > 0 ? a : 180 - a) / 5) * 5, 0, 180); }, set: function (v) { d.n = v; d.moved = true; look = false; sound('tick'); X.say(X.askFor()); X.draw(); st.changed(); } });
+        K.touch(st, { x: 2, y: 27, w: 96, h: 73, dir: 'turn', on: function () { return X.started() && !X.won(); }, start: function (p) { // the finger has to take the friend itself: one of the two at the ends first, then the one who walks
+            var end = Math.abs(p[1] - 82) < 13 ? (p[0] < 20 ? -1 : p[0] > 80 ? 1 : 0) : 0, h = d.s ? here(R + 5) : null; loose = false; if (end && (!d.s || d.n === 0)) { d.s = end; d.n = 0; d.moved = true; return; } if (h && Math.abs(p[0] - h[0]) < 15 && Math.abs(p[1] - h[1]) < 15) return; loose = true; hey += 1; K.nope(st, p[0], p[1]); X.draw(); }, value: function () { return d.n; }, want: function (px, py) { if (loose) return null; var a = Math.atan2(Math.max(0, oy - py), px - ox) / RAD; return clip(Math.round((d.s > 0 ? a : 180 - a) / 5) * 5, 0, 180); }, set: function (v) { d.n = v; d.moved = true; look = false; sound('tick'); X.say(X.askFor()); X.draw(); st.changed(); } });
         return {
           back: function () { var g = P.grad(['rgba(255,150,190,0)', 'rgba(255,140,170,.45)', 'rgba(255,200,140,.7)']); return g.def + D.rect(0, 40, 100, 50, g.url) + P.water(0, 88, 100, 40, '#2f7fae'); },
           draw: function () {
             var s = '', i, p, q, a, done = X.won(), g = P.grad(['#ffe9a8', '#f3c25a', '#c98a2e']), help = X.teach >= 2 || X.help || done, on, two = [[R - 5, 1, '#5b3509'], [R - 11.5, -1, '#1b5d86']], ship = pt(ox, oy, 53, shipA);
-            s += light(ox, oy, R + 7, dirA(r.side, 0), shipA, '255,240,150', 0.7, '', 0.5) + D.pic('⛵', clip(ship[0], 7, 93), clip(ship[1], 32, 80), 10, 'class="k-bob"');
+            s += light(ox, oy, R + 7, dirA(r.side, 0), shipA, '255,240,150', 0.7, '', 0.5) + ferry(clip(ship[0], 7, 93), clip(ship[1], 32, 80), 11, done ? '' : r.load, 'class="k-bob"');
             s += g.def + D.path('M' + (ox - R) + ' ' + oy + 'A' + R + ' ' + R + ' 0 0 1 ' + (ox + R) + ' ' + oy + 'h-16A' + (R - 16) + ' ' + (R - 16) + ' 0 0 0 ' + (ox - R + 16) + ' ' + oy + 'Z', g.url, 'stroke="#8a5a1a" stroke-width=".5" opacity=".93"') + D.path('M' + (ox - R + 8) + ' ' + oy + 'A' + (R - 8) + ' ' + (R - 8) + ' 0 0 1 ' + (ox + R - 8) + ' ' + oy, 'none', 'stroke="#8a5a1a" stroke-width=".3"');
             for (i = 0; i <= 180; i += 5) { p = pt(ox, oy, R, i); q = pt(ox, oy, R - (i % 30 ? 1.6 : 3), i); s += D.line(p[0], p[1], q[0], q[1], '#5b3509', i % 30 ? 0.35 : 0.6); }
             // the same arch, counted from both ends. The scale that belongs to the walk lights up
@@ -238,20 +246,20 @@
             if (help) s += D.line(ox, oy - 3, ox, oy - R + 17, '#ffffff', 0.5, 'stroke-dasharray="1.4 1.2"') + D.path('M' + ox + ' ' + (oy - 5) + 'h' + r.side * 5 + 'v5', 'none', 'stroke="#ffffff" stroke-width=".5" stroke-dasharray="1.2 1"');
             // the walk: glowing footprints from the end that was picked
             if (d.s) { for (i = 5; i < d.n; i += 5) { p = pt(ox, oy, R + 2, dirA(d.s, i)); s += D.circ(p[0], p[1], 0.85, d.s === r.side || (!look && !done) ? '#7dffc8' : '#ffb3c7'); } s += P.glow(here(R + 5)[0], here(R + 5)[1], 9, '#fff3a6', 0.8) + D.pic(X.pick(), here(R + 5)[0], here(R + 5)[1], 11); if (d.n) s += pill(50, oy - 17, d.n + '°', d.s > 0 ? '#c98a2e' : '#2f86b8', 6); }
-            else [[-1, '◀'], [1, '▶']].forEach(function (t) { s += P.glow(ox + t[0] * 44, oy - 4, 9, '#fff3a6', 0.7) + D.pic(X.pick(), ox + t[0] * 44, oy - 4, 10, 'class="k-bob"'); });
+            else [[-1, '◀'], [1, '▶']].forEach(function (t) { s += P.glow(ox + t[0] * 44, oy - 4, 9, '#fff3a6', 0.7) + '<g ' + (hey ? 'class="k-shake" data-k="' + hey + '"' : '') + '>' + D.pic(X.pick(), ox + t[0] * 44, oy - 4, hey ? 12 : 10, 'class="k-bob"') + '</g>'; });
             if (done) s += pill(50, oy - 17, r.deg + '°', '#12b88a', 6.6); V.set(s);
           },
           point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null; if (d.s !== r.side) return [r.left ? 14 : 35, 117]; var v = r.deg - d.n; return !v ? null : v >= 30 ? [92, 117] : v > 0 ? [73, 117] : [55, 117]; },
           miss: function () { look = true; var p = d.s ? here(R + 5) : [50, 60]; fx.boom(st, 'splash', clip(p[0], 6, 94), clip(p[1], 30, 90), { n: 16 }); X.say(d.s === r.side ? 'Good start! But stop right at the orange light.' : d.n === 180 - r.deg ? 'You walked in from the far side! That is the other part.' : 'Start at the white ray. It says 0 there.'); X.later(4800, function () { look = false; X.say(X.askFor()); }); },
-          win: function () { X.say(r.deg < 90 ? 'Measured! Narrower than a square corner.' : 'Measured! Wider than a square corner.'); var p = here(R + 5); fx.boom(st, 'spark', p[0], p[1], { n: 30, colors: ['#fff3a6', '#ffffff', '#7dffc8'] }); }
+          win: function () { X.say(r.deg < 90 ? 'Measured! Narrower than a square corner.' : 'Measured! Wider than a square corner.'); deliver(X, [clip(pt(ox, oy, 53, shipA)[0], 7, 93), clip(pt(ox, oy, 53, shipA)[1], 32, 80)]); var p = here(R + 5); fx.boom(st, 'spark', p[0], p[1], { n: 30, colors: ['#fff3a6', '#ffffff', '#7dffc8'] }); }
         };
       }
     },
     part: {
-      how: function (r) { return [r.known.join('° and ') + '° ' + (r.known.length > 1 ? 'are' : 'is') + ' lit already. The dark part is ours.', 'Drag the green light open until nothing is dark.']; },
+      how: function (r) { return [(r.known.length > 1 ? 'Two parts are' : 'One part is') + ' lit. The dark part is yours.', { at: 1, say: 'Open your light until no dark is left.' }]; },
       read: function (o, bad) { var k = o.known || [], sum = k.reduce(function (a, b) { return a + b; }, 0), ans = o.whole - sum, ok = function (v) { return typeof v === 'number' && v % 5 === 0 && v > 0 && v <= 360 - sum; }; if ([90, 180, 360].indexOf(o.whole) < 0 || !k.length || !ok(ans) || !ok(o.trap) || o.trap === ans) bad('needs `whole` (90, 180, 360), `known` (a list in fives) and a different `trap` that fits in the circle'); return { whole: o.whole, known: k, sum: sum, ans: ans, trap: o.trap, fog: !!o.fog }; },
       data: function () { return { n: 0 }; }, say: 'Open your light. Fill only the dark part.', action: 'Light it!',
-      ask: function (r) { return (r.whole === 90 ? 'The whole corner must shine: 90°.' : r.whole === 180 ? 'The whole wall must shine: 180°.' : 'The whole circle must shine: 360°.') + ' How big is the dark part?'; },
+      ask: function (r) { var w = r.whole === 90 ? 'The corner is 90°.' : r.whole === 180 ? 'The straight wall is 180°.' : 'The full circle is 360°.'; return r.fog ? 'Fog hides the dark part! ' + w + ' How big is it?' : r.whole === 360 ? w + ' How big is the dark part?' : 'Light the dark part, not the cat! ' + w; },
       win: function (r) { return r.whole + '° − ' + r.known.join('° − ') + '° = ' + r.ans + '°. No light wasted!'; }, why: function (r) { return r.trap === r.whole + r.sum ? 'That adds. The parts must fit inside ' + r.whole + '°.' : 'All the parts together make ' + r.whole + '°.'; },
       steps: function (r, slip) { var v = slip ? r.trap : r.ans, out = []; if (Math.floor(v / 30)) out.push({ tap: 'more', times: Math.floor(v / 30) }); if (v % 30) out.push({ tap: 'bit', times: v % 30 / 5 }); return out; },
       lesson: function (r) { return ['The whole ' + (r.whole === 90 ? 'corner' : r.whole === 180 ? 'wall' : 'circle') + ' is ' + r.whole + '°.', (r.known.length > 1 ? r.known.join(' + ') + ' = ' + r.sum : r.sum) + '° is lit already.', r.whole + ' − ' + r.sum + ' = ' + r.ans + '. So we open ' + r.ans + '°.']; },

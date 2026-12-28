@@ -9,10 +9,10 @@ Sidekick.game(Sidekick.shell({
   hint: "A full turn is 360 degrees. Cut the circle into equal parts.",
   tag: "turns_not_angles",
   rounds: [
-    { kind: "turn", of: [1, 4], trap: 45 },
-    { kind: "turn", of: [1, 2], trap: 90 },
-    { kind: "turn", deg: 90, trap: 180 },
-    { kind: "turn", deg: 270, trap: 90 },
-    { alt: [{ kind: "turn", deg: 180, trap: 90 }, { kind: "turn", of: [3, 4], trap: 90 }, { kind: "turn", deg: 360, trap: 180 }] }
+    { kind: "turn", of: [1, 4], trap: 45, ask: "Breakfast time! Turn the light {1/4} of a circle." },
+    { kind: "turn", of: [1, 2], trap: 90, ask: "Swim class! Turn the light {1/2} of a circle." },
+    { kind: "turn", deg: 90, trap: 180, ask: "Choir practice! Turn the light 90 degrees." },
+    { kind: "turn", deg: 270, trap: 90, ask: "Pillow fight! Turn the light 270 degrees." },
+    { alt: [{ kind: "turn", deg: 180, trap: 90, ask: "Moon party! Turn the light 180 degrees." }, { kind: "turn", of: [3, 4], trap: 90, ask: "Moon party! Turn the light {3/4} of a circle." }, { kind: "turn", deg: 360, trap: 180, ask: "Moon party! Turn the light 360 degrees." }] }
   ],
 }));

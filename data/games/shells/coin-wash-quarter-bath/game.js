@@ -12,11 +12,11 @@ Sidekick.game(Sidekick.shell({
   rounds: [
     { kind: "tub", use: ["d", "n", "p"], trap: 4 },
     { kind: "find", want: "q", pile: ["n", "q", "p", "d", "n"], trap: "n", why: "That one is a nickel. A quarter is the biggest coin." },
-    { kind: "tub", use: ["n"], trap: 5 },
-    { kind: "tub", use: ["d", "p"], start: 10, trap: 14, why: "That is only 14 cents. A quarter is 25 cents." },
+    { kind: "tub", use: ["n"], trap: 5, ask: "Only nickels are left today! Fill the tub with 25 cents." },
+    { kind: "tub", use: ["d", "p"], start: 10, trap: 14, ask: "A dime jumped in first! Fill up the rest, to 25 cents.", why: "That is only 14 cents. A quarter is 25 cents." },
     { alt: [
       { kind: "tub", use: ["d", "n"], trap: 5 },
-      { kind: "tub", use: ["d", "n", "p"], start: 5, trap: 9 },
+      { kind: "tub", use: ["d", "n", "p"], start: 5, trap: 9, ask: "A nickel jumped in first! Fill up the rest, to 25 cents." },
       { kind: "tub", use: ["n", "p"], trap: 4 }
     ] }
   ],
