@@ -16,6 +16,8 @@ class Settings:
     pin_lock_seconds: int = 5 * 60
     require_email_verification: bool | None = None
     password_signup_enabled: bool | None = None
+    # When set, only these emails can sign in or sign up. Empty means anyone can.
+    allowed_login_emails: tuple[str, ...] = ()
 
     def __post_init__(self):
         if self.password_policy not in {"dev", "strict"}:
@@ -45,6 +47,7 @@ class Settings:
             trusted_origins=tuple(x.strip().rstrip("/") for x in os.getenv("TRUSTED_ORIGINS", "http://localhost:3000" if local else "https://localhost").split(",") if x.strip()),
             require_email_verification=(os.getenv('REQUIRE_EMAIL_VERIFICATION', 'false' if local else 'true').strip().lower() == 'true'),
             password_signup_enabled=(os.getenv('PASSWORD_SIGNUP_ENABLED', 'true' if local else 'false').strip().lower() == 'true'),
+            allowed_login_emails=tuple(x.strip().casefold() for x in os.getenv('ALLOWED_LOGIN_EMAILS', '').split(',') if x.strip()),
         )
 
     @property

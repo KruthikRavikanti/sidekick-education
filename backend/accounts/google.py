@@ -10,7 +10,7 @@ from typing import Literal
 from urllib.parse import urlsplit
 
 from fastapi import APIRouter, Request, Response
-from fastapi.responses import RedirectResponse
+from fastapi.responses import HTMLResponse, RedirectResponse
 from starlette.concurrency import run_in_threadpool
 
 from .models import Model
@@ -214,6 +214,8 @@ async def callback(request: Request):
             raise AccountError('failed', 'Start Google sign-in again.')
         identity = await exchange_identity(settings, code, flow['code_verifier'], flow['nonce'])
         email = security.normalize_email(identity['email'])
+        if flow['intent'] == 'signin' and not security.login_allowed(email):
+            security.block_login(email, 'google')
         subject = identity['sub']
         token = None
         with security.db.transaction() as connection:
@@ -267,6 +269,9 @@ async def callback(request: Request):
         allowed = {'expired', 'cancelled', 'account_exists', 'account_mismatch', 'profile_changed'}
         code = exc.code if isinstance(exc, AccountError) and exc.code in allowed else 'failed'
         response = _redirect(settings, error_path + '?googleError=' + code)
+        if isinstance(exc, AccountError) and exc.code == 'not_found':
+            response = HTMLResponse('<!doctype html><title>404 Not Found</title><h1>404 Not Found</h1>', status_code=404,
+                                    headers={'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer'})
     if consumed:
         response.delete_cookie(_cookie_name(security), path='/', secure=security.settings.cookie_secure,
                                httponly=True, samesite='lax')
