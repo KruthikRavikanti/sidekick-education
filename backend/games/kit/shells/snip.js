@@ -76,7 +76,7 @@
         };
         return {
           draw: function () {
-            var out = '', f, shown = X.won() || (X.help && X.sk.round.attempts > 0);   // help is also on after the opening example, and that must not show the answer
+            var out = '', f, shown = X.help || X.won();
             if (W.on()) {
               f = W.at();
               if (f < 3) out += patch(5, 3, 2, false, f, 0, ['base b', 'height h'], [8, 6, 84, 42]) + (f === 2 ? K.txt(50, 58, 'area = base × height', 4.6, '#1c7ed6') : '');
