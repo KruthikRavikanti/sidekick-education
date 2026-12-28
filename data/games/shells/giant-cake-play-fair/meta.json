@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.NF.A.2-3",
+  "title": "Giant Cake, Mouse Cake: Play Fair",
+  "emoji": "🐭",
+  "premise": "Half of a giant cake is not half of a mouse cake! Make it fair.",
+  "idea": "Bo and Pip each eat a fraction of their own cake, and the cakes are not the same size. The child lines up pieces of mouse cake until they are as much as Bo ate, and pulls the small cake up to the size of the big one before crowning anybody. The same fraction of a small cake is plainly less cake.",
+  "author": "Claude (shell)",
+  "shell": "giantcake"
+}

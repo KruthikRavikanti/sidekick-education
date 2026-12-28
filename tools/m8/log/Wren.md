@@ -23,3 +23,13 @@
 
 ## Second pass on the first two worlds (after the news about naming parts)
 - Paper Snowflakes: own host (Pleat, a folded paper penguin); every win names the line of symmetry and how many. Spider Web: Dot is now the host everywhere; wins carry the word (parallel, perpendicular, right angles, trapezoid), trays are named.
+
+## Giant Cake, Mouse Cake (giantcake.js), 4 games. Bo the giant peeks over the table, Pip the mouse has a crown; poke Bo's nose
+- Crown the Share (4.NF.A.2-1): cut both cakes until the pieces match (same bottom or same top), then crown the bigger share. One round is a tie.
+- Play Fair (4.NF.A.2-3): how many mouse pieces are as much as 1/2 of the giant's cake; pull the small cake to the same size before crowning.
+- Tenths to Taste (4.NF.C.7-2): the same with decimals, and 0.4 = 0.40 iced on two square cakes.
+- Crumb Stories (4.NF.B.3-4): eat, run and take away on ONE cake or path; "Cut again" is the known slip (adding the bottoms).
+- Weak or untested: some alt rounds of Crown the Share can be crowned right by eye after a lucky cut. "Cut again" is a tool nobody needs, only a temptation. The cake pieces get thin at 16.
+
+## Lessons
+- All 16 games have their own "Let's do one together" words, one line per press. Checked with lesson.py. The voice was not listened to.

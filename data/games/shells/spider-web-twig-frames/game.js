@@ -11,9 +11,9 @@ Sidekick.game(Sidekick.shell({
   tag: "only_level_lines",
   rounds: [
     { side: "para", of: "door", gold: 3, trap: [0] },
-    { side: "perp", of: "rect", gold: 0, trap: [2], teach: 2, hint: "The leaf stands square on the gold side. Which sides line up with it?" },
+    { side: "perp", asPerp: true, of: "rect", tilt: 0, gold: 0, trap: [2], teach: 2, hint: "The leaf stands square on the gold side. Which sides line up with it?" },
     { side: "para", of: "para", tilt: 20, gold: 1, trap: [0] },
-    { side: "perp", of: "rtrap", tilt: -25, gold: 3, trap: [0], hint: "The leaf stands square on the gold side. Find every side it lines up with." },
-    { alt: [{ side: "para", of: "hexagon", tilt: 10, gold: 1, trap: [2] }, { side: "para", of: "rect", tilt: 35, gold: 1, trap: [0] }, { side: "perp", of: "rtri", tilt: 40, gold: 2, trap: [0] }] }
+    { side: "perp", asPerp: true, of: "rtrap", tilt: -25, gold: 3, trap: [0], hint: "The leaf stands square on the gold side. Find every side it lines up with." },
+    { alt: [{ side: "para", of: "hexagon", tilt: 10, gold: 1, trap: [2] }, { side: "para", of: "rect", tilt: 35, gold: 1, trap: [0] }, { side: "perp", asPerp: true, of: "rtri", tilt: 40, gold: 2, trap: [0] }] }
   ],
 }));

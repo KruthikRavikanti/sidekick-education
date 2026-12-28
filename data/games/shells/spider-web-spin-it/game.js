@@ -11,9 +11,9 @@ Sidekick.game(Sidekick.shell({
   tag: "ray_or_segment",
   rounds: [
     { spin: "segment", from: "A", via: "B", lay: 0, trap: "ray" },
-    { spin: "ray", from: "A", via: "B", lay: 1, trap: "segment", teach: 2 },
-    { spin: "line", from: "C", via: "B", lay: 2, trap: "segment", teach: 1 },
-    { spin: "ray", from: "D", via: "A", lay: 3, trap: "back", ask: "Spin ray DA!", hint: "The first letter is where the ray starts." },
-    { alt: [{ spin: "ray", from: "B", via: "C", lay: 0, trap: "segment", ask: "Start at B. Go past C and never stop!" }, { spin: "segment", from: "A", via: "C", lay: 1, trap: "ray", ask: "It has two ends, at A and C. Spin it!" }, { spin: "line", from: "A", via: "D", lay: 2, trap: "ray", ask: "It has no ends and goes through A and D!" }] }
+    { spin: "ray", asRay: true, from: "A", via: "B", lay: 1, trap: "segment", teach: 2 },
+    { spin: "line", asLine: true, from: "C", via: "B", lay: 2, trap: "segment", teach: 1 },
+    { spin: "ray", asRay: true, from: "D", via: "A", lay: 3, trap: "back", ask: "Spin ray DA!", hint: "The first letter is where the ray starts." },
+    { alt: [{ spin: "ray", asRay: true, from: "B", via: "C", lay: 0, trap: "segment", ask: "Start at B. Go past C and never stop!" }, { spin: "segment", from: "A", via: "C", lay: 1, trap: "ray", ask: "It has two ends, at A and C. Spin it!" }, { spin: "line", asLine: true, from: "A", via: "D", lay: 2, trap: "ray", ask: "It has no ends and goes through A and D!" }] }
   ],
 }));

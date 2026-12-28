@@ -107,13 +107,15 @@
   var strand = function (a, b, c, w) { return D.line(a[0], a[1] + 0.7, b[0], b[1] + 0.7, 'rgba(10,20,50,.25)', w) + D.line(a[0], a[1], b[0], b[1], c, w) + D.line(a[0], a[1], b[0], b[1], '#ffffff', w * 0.3, 'opacity=".6"'); };
   var NAMES = { rect: 'rectangle', tall: 'rectangle', para: 'slanted shape', arrowhead: 'arrowhead' };
 
+  // one line at a time in a lesson: a line for every press, and the ones left over after the last press
+  var pace = function (lines, steps) { var n = steps.reduce(function (a, q) { return a + (q.times || 1); }, 0), L = lines.length; return lines.map(function (l, q) { return typeof l === 'object' ? l : { at: q ? (n >= L ? Math.floor(q * n / L) : Math.min(n, q)) : 0, say: l }; }); };
   S.shell.add('snowflake', function (spec) {
     sky = SKIES[spec.sky] ? spec.sky : 'dusk';
     return K.build('snowflake', spec, {
       picks: ['❄', '🌸', '⭐', '🍀', '🦋', '🍓'], pickKey: 'papers', pickLabel: 'Fold with this paper', lines: ['Pick your paper!', 'Snip the paper 3 times!'], intro: 'Pick a paper. Then snip, snip, snip!',
       host: '🐧', hostLabel: 'The paper penguin', emoji: '❄️', done: 'Your window is full of lace!', last: 'Last paper. You can do it!', askSize: 4.6, cheerAt: [50, 32],
       read: function (o, name) {
-        var kind = o.turn ? 'turn' : o.snip ? 'snip' : o.thread ? 'thread' : o.fold ? 'fold' : '', key = o[kind], tilt = o.tilt || 0, R = o.size || 28.5, r = { kind: kind, name: NAMES[key] || key, tilt: tilt }, i, j, L, seen = [], no = [];
+        var kind = o.turn ? 'turn' : o.snip ? 'snip' : o.thread ? 'thread' : o.fold ? 'fold' : '', key = o[kind], tilt = o.tilt || 0, R = o.size || 28.5, r = { kind: kind, name: NAMES[key] || key, tilt: tilt, square: key === 'square', oblong: key === 'rect' || key === 'tall' }, i, j, L, seen = [], no = [];
         if (!kind || !(kind === 'turn' ? THINGS : kind === 'snip' ? KITS : FLAT)[key]) fail('snowflake', name + ' needs one of `turn`, `snip`, `thread`, `fold` with a shape this shell knows');
         if (kind === 'turn') {
           var T = THINGS[key]; r.c = T.c; r.polys = [turn(T.p, tilt, R)]; r.deco = T.d.map(function (q) { return { p: turn(q.p, tilt, R), c: q.c }; }); r.ans = ((90 + tilt) % 180 + 180) % 180 / 15; r.from = (o.from || 0) / 15; r.trap = o.trap / 15; r.lines = [[0, 0, r.ans * 15 * RAD]];
@@ -137,6 +139,15 @@
       action: function (G) { return G.r.kind === 'thread' ? 'Test them!' : G.r.kind === 'fold' ? 'Snip it!' : 'Fold it!'; },
       win: function (G) { var r = G.r, n = r.lines.length; return r.kind === 'turn' ? 'Both sides match! The fold is a line of symmetry.' : r.kind === 'snip' ? 'Now both sides match! It had no matching fold before.' : n === 0 ? 'Right! No fold of this shape matches.' : n === 1 ? 'This ' + r.name + ' has just 1 line of symmetry.' : 'This ' + r.name + ' has ' + n + ' lines of symmetry!'; },
       why: function (G) { var r = G.r, t = G.o.trap; return r.kind === 'turn' ? 'That fold is in the middle, but a corner sticks out.' : r.kind === 'snip' ? 'Fold it in your mind. What has no partner?' : t === 'diagonals' ? 'Corner to corner looks right, but the sides do not land together.' : t === 'oneoff' ? 'That fold leaves a corner sticking out.' : t === 'upright' ? 'Those match. Is there a slanted fold too?' : 'Good fold! It is not the only one. Look for more.'; },
+      // the words of "Let's do one together"
+      lesson: function (G) { return pace(this.words(G), this.steps(G, false)); },
+      words: function (G) {
+        var r = G.r, n = r.lines.length, out;
+        if (r.kind === 'turn') return ['The gold thread is where the paper will fold.', 'Turn it until both sides look like twins.', 'Now every part has a partner. That is a line of symmetry!'];
+        if (r.kind === 'snip') { out = r.parts.filter(function (q) { return !q.stay; }).map(function (q) { return q.id; }); return ['The gold thread is the fold.', 'Look for the ' + out.join(' and the ') + '. No partner on the other side!', 'Snip. Now both sides are twins.']; }
+        if (r.kind === 'thread') return !n ? ['Fold it corner to corner. A piece sticks out.', 'Fold it side to side. A piece sticks out again!', 'So this shape has no line of symmetry.'] : r.square ? ['Middle to middle matches. That is 2 lines.', 'All sides are the same, so corner to corner matches too.', '2 and 2 more. A square has 4 lines!'] : r.oblong ? ['Side to side matches. Top to bottom matches.', 'Corner to corner does not. A long side meets a short side.', 'So just 2 lines.'] : ['Each thread is a fold. Both sides must be twins.', n === 1 ? 'Only one fold makes twins here.' : 'Turn the shape in your mind. Look for the next twin fold.', n + (n === 1 ? ' line of symmetry.' : ' lines of symmetry!')];
+        return ['Put a corner on its partner. The paper folds.', 'Nothing sticks out, so the crease is a line of symmetry.', n === 1 ? 'No other fold makes twins. Just 1 line!' : 'Slanted folds count too. ' + n + ' folds in all!'];
+      },
       steps: function (G, slip) {
         var r = G.r; if (r.kind === 'turn') { var k = ((slip ? r.trap : r.ans) - r.from + 12) % 12; return k <= 6 ? [{ tap: 'more', times: k }] : [{ tap: 'less', times: 12 - k }]; }
         if (r.kind === 'snip') { var l = slip ? r.trap : r.parts.filter(function (q) { return !q.stay; }).map(function (q) { return q.id; }); return l.length ? l.map(function (id) { return { tap: 'p-' + id.split(' ')[0] }; }) : [{ tap: 'p-' + r.parts[1].id.split(' ')[0], times: 2 }]; }

@@ -8,6 +8,7 @@
      bend: 'two', fixed: [[2,1],[6,1],[6,5]], from: [4,4], to: [2,5], trap: [3,5]   pull the loose corner D of a twig frame on the dew grid
           (9 across, 8 down, counted from 0) until it has: 'one' or 'two' pairs of parallel sides, 'square' a square corner at C, 'rect' all square corners.
    Shapes for side and tuck: door rect para rtrap trap rtri tri hexagon house rhombus.
+   A marker such as asPerp: true tells "Let's do one together" which rounds teach the same idea.
    Round keys: one of the four above; teach, ask, why, win, say, hint or hints, tag.
    Game keys:  title, emoji, premise, outro, hint or hints, tag, sky ('dawn', 'noon', 'dusk', 'moon'), bows (six emoji), play (false: no warm-up), rounds (3 to 6). */
 (function () {
@@ -67,6 +68,8 @@
   var fits = function (want, q) { if (!convex(q)) return false; var n = pairs(q).length; return want === 'two' ? n === 2 : want === 'one' ? n === 1 : want === 'square' ? squareC(q) : n === 2 && squareC(q); };
   var both = function (a, b) { return a.length === b.length && a.every(function (v) { return b.indexOf(v) >= 0; }); };
 
+  // one line at a time in a lesson: a line for every press, and the ones left over after the last press
+  var pace = function (lines, steps) { var n = steps.reduce(function (a, q) { return a + (q.times || 1); }, 0), L = lines.length; return lines.map(function (l, q) { return typeof l === 'object' ? l : { at: q ? (n >= L ? Math.floor(q * n / L) : Math.min(n, q)) : 0, say: l }; }); };
   S.shell.add('spiderweb', function (spec) {
     sky = SKIES[spec.sky] ? spec.sky : 'dawn';
     return K.build('spiderweb', spec, {
@@ -97,6 +100,15 @@
       action: function (G) { return { spin: 'Go, ladybug!', side: 'Tie it!', tuck: 'Good night!', bend: 'Climb it!' }[G.r.kind]; },
       win: function (G) { var r = G.r, n = r.ans && r.ans.length; return r.kind === 'spin' ? { segment: 'A segment has two ends.', ray: 'A ray has one end. The other side goes on forever.', line: 'A line has no ends. It goes on both ways.' }[r.want] : r.kind === 'side' ? (r.want === 'para' ? 'Parallel sides stay the same distance apart.' : 'Perpendicular sides meet in a square corner.') : r.kind === 'tuck' ? (n ? 'Sweet dreams! ' + n + (n > 1 ? ' right angles.' : ' right angle.') : 'Right! This shape has no right angles.') : { two: '2 pairs of parallel sides: a parallelogram!', one: 'Just 1 pair of parallel sides: a trapezoid!', square: 'A right angle! Those sides are perpendicular.', rect: '4 right angles and 2 pairs: a rectangle!' }[r.want]; },
       why: function (G) { var r = G.r; return r.kind === 'spin' ? (r.want === 'ray' ? 'A ray has one end only. The other side never ends.' : r.want === 'line' ? 'A line has no ends at all.' : 'A segment has two ends. Knot them both.') : r.kind === 'side' ? (r.want === 'para' ? 'Parallel sides point the same way, even on a tilt.' : 'Look for a square corner with the gold side.') : r.kind === 'tuck' ? 'Not every corner is square. Let the leaf test each one.' : r.want === 'square' || r.want === 'rect' ? 'A right angle can be tilted too. Think of a turned book.' : 'Sides can be parallel on a slant. They do not have to be level.'; },
+      // the words of "Let's do one together"
+      lesson: function (G) { return pace(this.words(G), this.steps(G, false)); },
+      words: function (G) {
+        var r = G.r, a = r.label && r.label[0], b = r.label && r.label[1], n = r.ans && r.ans.length;
+        if (r.kind === 'spin') return r.want === 'segment' ? ['Pull silk from ' + a + ' to ' + b + '.', 'A segment stops at both drops. 2 ends, 2 knots.'] : r.want === 'ray' ? ['A ray starts at its first letter. Here that is ' + a + '.', { at: 2, say: 'Keep the knot at ' + a + '. Past ' + b + ' it runs on forever.' }] : ['A line goes through ' + a + ' and ' + b + '.', { at: 2, say: 'A line has no ends. So let both sides run on!' }];
+        if (r.kind === 'side') return r.want === 'para' ? ['The gold silk shows which way the gold side points.', 'Carry it over. It lies flat, so this side points the same way.', 'Same way, never meeting: parallel!'] : ['The leaf has a square corner. It stands on the gold side.', 'Carry it over. If a side lines up, they make a square corner.', 'Square corners mean perpendicular!'];
+        if (r.kind === 'tuck') return n ? ['The leaf has a perfect square corner.', 'Both edges touch the twigs. That is a right angle!', n > 1 ? 'Check every corner. Here ' + n + ' of them fit.' : 'The other corners are too thin or too wide.'] : ['The leaf has a perfect square corner.', 'Here every corner is too thin or too wide.', 'So no right angles at all.'];
+        return { two: ['Look at the side facing D. Which way does it lean?', 'Move D until its side leans just the same.', 'Now both pairs of facing sides are parallel.'], one: ['We want just 1 pair of parallel sides.', 'Lean one side at D like the side facing it.', 'Leave the other two apart. That is a trapezoid.'], square: ['Think of a square leaf in corner C.', 'Slide D until its side runs along the leaf.', 'Now C is a right angle, even on a tilt.'], rect: ['A rectangle needs 4 square corners.', 'Put D where both its sides lean like the ones facing them.', 'All 4 corners are square now.'] }[r.want];
+      },
       steps: function (G, slip) {
         var r = G.r, e, out; if (r.kind === 'spin') { e = slip ? r.trap : r.ans; out = [{ tap: 'c' + r.a }, { tap: 'c' + r.b }]; if (e[0]) out.push({ tap: 'enda' }); if (e[1]) out.push({ tap: 'endb' }); return out; }
         if (r.kind === 'bend') { e = slip ? r.trap : r.to; out = []; var dx = e[0] - r.from[0], dy = e[1] - r.from[1]; if (dx) out.push({ tap: dx > 0 ? 'right' : 'left', times: Math.abs(dx) }); if (dy) out.push({ tap: dy > 0 ? 'down' : 'up', times: Math.abs(dy) }); return out; }
