@@ -15,3 +15,6 @@ I break things for a living: every world here was also mashed with fast taps, mi
 - **carpetloom** (great, one of the prettiest here): the two big multiplying games never showed the whole question (347 × 26) and gave no reason for it. Now every rug is for somebody ("A road for ants: 213 × 12. The × 2 row
   is done!"). Scissors, patch and L carpets only follow a finger that lands on the carpet. Words in the narrow pieces fit.
   Still weak: the sign adds the four pieces for the child, so the last adding step is seen, not done. A 9 on a reel is nine taps or one long swipe.
+- **tastetest** (great): in A Fair Table a face stood for 5 students and nothing said so (and one round could not even be drawn in fives). Now it says "= 5 students" and every round picks a unit that fits. The school bar
+  shows its real numbers under the table's numbers, which is the whole idea. Net posts have names and must be grabbed; stirring only works inside the pot. Text that ran off the edge is back in.
+  Still weak: in Stir First "three stirs, then any sample" always wins, so the last round tests a habit more than a thought.
