@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.NS.B.2-1",
+  "title": "Split the Bill: One Each",
+  "emoji": "🧾",
+  "premise": "A long dinner, one bill, far too many people. Deal it out one place at a time.",
+  "idea": "The bill lies on the table in rows with one column for each person, so a full row gives everyone one. The child swipes rows away, and each swipe is counted in the quotient. What is left breaks into ten smaller bills each and the next digit comes down. When there is no full row, nobody gets one, and that place needs a 0. Leave it out and the digits slide together: 32 people paying $12 is only $384.",
+  "author": "Claude (shell)",
+  "shell": "splitbill"
+}
