@@ -10,6 +10,8 @@ async function signUp(page: Page) {
   await resetSignupLimit();
   const email = `tour-${Date.now()}-${Math.random().toString(36).slice(2)}@example.com`;
   await page.goto("/signup");
+  // This button comes once the page is ready: an email typed before that is cleared again.
+  await expect(page.getByRole("button", { name: "Continue with Google", exact: true })).toBeVisible();
   await page.getByLabel("Email", { exact: true }).fill(email);
   await page.getByLabel("Password", { exact: true }).fill(PASSWORD);
   await page.getByRole("button", { name: "Create account", exact: true }).click();

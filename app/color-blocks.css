@@ -283,8 +283,8 @@ section.kid-chat-placeholder input[disabled]::placeholder { color: var(--on-fore
 
 /* ---------- the reading screen ----------
    The child's own page is the star, shown clearly with the scan line moving over it; a PDF of several pages sits on
-   a stack of colour blocks and counts its pages. Under it, three steps in colour (Read, Check, Play): the one going
-   now glows, the ones done get a tick, the one to come waits in a darker green. No borders, no shadows. */
+   a stack of colour blocks and counts its pages. Under it, the steps in colour (Read, Check, Learn, Play): what is
+   going now glows, what is done gets a tick, what is to come waits in a darker green. No borders, no shadows. */
 .upload-card .reading-state { padding: 28px 24px 18px; }
 .upload-card .reading-picture {
   width: 216px; height: 280px; border: 0; border-radius: 18px; margin: 4px auto 30px; transform: rotate(-2deg);
@@ -300,7 +300,7 @@ section.kid-chat-placeholder input[disabled]::placeholder { color: var(--on-fore
 .upload-card .reading-state h2 { font-size: 26px; }
 .reading-steps {
   list-style: none; margin: 20px 0 14px; padding: 0;
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px;
 }
 .reading-step {
   display: flex; flex-direction: column; align-items: center; gap: 6px;
@@ -315,6 +315,8 @@ section.kid-chat-placeholder input[disabled]::placeholder { color: var(--on-fore
 .reading-step:is(.is-now, .is-done) .reading-step-icon { background: #ffffff66; }
 .reading-step.step-read:is(.is-now, .is-done) { background: var(--sun); }
 .reading-step.step-check:is(.is-now, .is-done) { background: var(--orange); }
+.reading-step.step-learn:is(.is-now, .is-done) { background: var(--cream); }
+.reading-step.step-learn:is(.is-now, .is-done) .reading-step-icon { background: var(--sand, #f3ecdb); }
 .reading-step.step-play:is(.is-now, .is-done) { background: var(--lime); }
 .reading-step.is-now { animation: step-glow 1.2s ease-in-out infinite alternate; }
 @keyframes step-glow { from { transform: scale(1); } to { transform: scale(1.05); } }

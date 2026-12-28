@@ -13,11 +13,13 @@ export type GameSuggestionState = GameSuggestionData["state"] | null;
 
 type GameSuggestionProps = {
   uploadId: string;
+  // What is already known when the page opens, so the card is there from the first moment.
+  initial?: GameSuggestionData | null;
   onStateChange?: (state: GameSuggestionState) => void;
 };
 
-function GameSuggestionContent({ uploadId, onStateChange }: GameSuggestionProps) {
-  const [suggestion, setSuggestion] = useState<GameSuggestionData | null>(null);
+function GameSuggestionContent({ uploadId, initial, onStateChange }: GameSuggestionProps) {
+  const [suggestion, setSuggestion] = useState<GameSuggestionData | null>(initial ?? null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const controller = useRef<AbortController | null>(null);
@@ -202,7 +204,7 @@ function GameSuggestionContent({ uploadId, onStateChange }: GameSuggestionProps)
   return null;
 }
 
-export function GameSuggestion({ uploadId, onStateChange }: GameSuggestionProps) {
+export function GameSuggestion({ uploadId, initial, onStateChange }: GameSuggestionProps) {
   const { session } = useAccountSession();
   const isKid = session?.mode === "kid";
   useEffect(() => {
@@ -213,6 +215,7 @@ export function GameSuggestion({ uploadId, onStateChange }: GameSuggestionProps)
     <GameSuggestionContent
       key={`${session.activeKidProfileId}:${uploadId}`}
       uploadId={uploadId}
+      initial={initial}
       onStateChange={onStateChange}
     />
   );

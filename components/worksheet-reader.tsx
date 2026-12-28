@@ -6,6 +6,7 @@ import {
   Camera,
   Check,
   ChevronLeft,
+  CirclePlay,
   Gamepad2,
   ImagePlus,
   ListChecks,
@@ -26,7 +27,8 @@ import {
   WORK_ACCEPT,
 } from "@/lib/upload-files";
 import { GameSuggestion, type GameSuggestionState } from "./game-suggestion";
-import { uploadPage } from "@/lib/kid-links";
+import { uploadPage, waitedUpload, waitingPage } from "@/lib/kid-links";
+import { waitForExtras, type Making, type PageExtras } from "@/lib/page-extras";
 import { LessonSuggestion } from "./lesson-suggestion";
 
 const MAX_BYTES = 10 * 1024 * 1024;
@@ -57,9 +59,15 @@ export function WorksheetReader({ initialUploadId }: { initialUploadId?: string 
   const [stage, setStage] = useState<"reading" | "checking">("reading");
   // True once the answers were already checked before the results were shown, so the results screen has nothing to wait for.
   const checkedRef = useRef(false);
+  // After that its lesson and game are made, and this says how each is going. The results open once both are here
+  // (or not coming), all at once.
+  const [making, setMaking] = useState<Making | null>(null);
+  const [extras, setExtras] = useState<PageExtras | null>(null);
   const [gameState, setGameState] = useState<GameSuggestionState>(null);
   // Opening the page for an upload that was already read (coming back from its lesson or game).
-  const [reopening, setReopening] = useState(!!initialUploadId);
+  // A page that was waiting for its lesson and game finds its upload in the address.
+  const [openId] = useState(() => initialUploadId ?? waitedUpload());
+  const [reopening, setReopening] = useState(!!openId);
   const [limits, setLimits] = useState({ maxBytes: MAX_BYTES, maxPages: 6 });
   const uploadRef = useRef<HTMLInputElement>(null);
   const cameraRef = useRef<HTMLInputElement>(null);
@@ -215,11 +223,11 @@ export function WorksheetReader({ initialUploadId }: { initialUploadId?: string 
   // /kid/homework?upload=ID shows that upload's page again, from what the server kept: what was read, the
   // verdicts, and its lesson and game cards. An upload that cannot be opened leaves the plain upload screen.
   useEffect(() => {
-    if (!initialUploadId) return;
+    if (!openId) return;
     const controller = new AbortController();
     void (async () => {
       try {
-        const response = await apiFetch(`/api/learning/kid/uploads/${encodeURIComponent(initialUploadId)}`, {
+        const response = await apiFetch(`/api/learning/kid/uploads/${encodeURIComponent(openId)}`, {
           signal: controller.signal,
         });
         const record = (await response.json().catch(() => null)) as UploadRecord | null;
@@ -232,8 +240,19 @@ export function WorksheetReader({ initialUploadId }: { initialUploadId?: string 
         checkedRef.current = record?.state === "completed" || record?.state === "failed";
         setAnswers(Array.isArray(record?.answers) ? record.answers : undefined);
         setWork(Array.isArray(record?.work) ? record.work : undefined);
+        if (waitedUpload() === openId) {
+          // The page was closed or refreshed while its lesson and game were being made: go back to waiting.
+          controllerRef.current = controller;
+          setStage("checking");
+          setPhase("reading");
+          setReopening(false);
+          const made = await waitForExtras(openId, controller.signal, setMaking);
+          if (controller.signal.aborted) return;
+          setExtras(made);
+          showUploadAddress(openId);
+        }
         setResult(read);
-        setUploadId(initialUploadId);
+        setUploadId(openId);
         setPhase("results");
       } catch {
         if (!controller.signal.aborted) showUploadAddress(null);
@@ -242,7 +261,7 @@ export function WorksheetReader({ initialUploadId }: { initialUploadId?: string 
       }
     })();
     return () => controller.abort();
-  }, [initialUploadId]);
+  }, [openId]);
 
   // Checking runs on the server after the page is read. Ask for the verdicts until every answer has one,
   // the work fails, or a few minutes pass; demo pages are never checked.
@@ -285,8 +304,8 @@ export function WorksheetReader({ initialUploadId }: { initialUploadId?: string 
   }, [phase, uploadId, result]);
 
   // The address names the upload on show, so leaving for its lesson or game and coming back lands here again.
-  function showUploadAddress(id: string | null) {
-    const target = uploadPage(id) ?? "/kid/homework";
+  function showUploadAddress(id: string | null, waiting = false) {
+    const target = id && waiting ? waitingPage(id) : (uploadPage(id) ?? "/kid/homework");
     if (window.location.pathname + window.location.search !== target) window.history.replaceState(null, "", target);
   }
 
@@ -309,6 +328,8 @@ export function WorksheetReader({ initialUploadId }: { initialUploadId?: string 
     setChecking(false);
     checkedRef.current = false;
     setStage("reading");
+    setMaking(null);
+    setExtras(null);
     setError(null);
     if (uploadRef.current) uploadRef.current.value = "";
     if (cameraRef.current) cameraRef.current.value = "";
@@ -322,6 +343,8 @@ export function WorksheetReader({ initialUploadId }: { initialUploadId?: string 
     controllerRef.current = controller;
     checkedRef.current = false;
     setStage("reading");
+    setMaking(null);
+    setExtras(null);
     setPagesRead(0);
     setPhase("reading");
     setError(null);
@@ -452,6 +475,11 @@ export function WorksheetReader({ initialUploadId }: { initialUploadId?: string 
           // A dropped connection while waiting does not lose the page that was read. Cancel is handled just below.
         }
         if (controller.signal.aborted || controllerRef.current !== controller) return;
+        // Its lesson and game come next, and the results wait for both, so everything is there at once.
+        showUploadAddress(savedId, true);
+        const made = await waitForExtras(savedId, controller.signal, setMaking);
+        if (controller.signal.aborted || controllerRef.current !== controller) return;
+        setExtras(made);
       }
       setAnswers(verdicts);
       setWork(progress);
@@ -511,10 +539,11 @@ export function WorksheetReader({ initialUploadId }: { initialUploadId?: string 
               next={
                 uploadId ? (
                   <>
-                    <LessonSuggestion key={`lesson:${uploadId}`} uploadId={uploadId} />
+                    <LessonSuggestion key={`lesson:${uploadId}`} uploadId={uploadId} initial={extras?.lesson} />
                     <GameSuggestion
                       key={`game:${uploadId}`}
                       uploadId={uploadId}
+                      initial={extras?.game}
                       onStateChange={setGameState}
                     />
                   </>
@@ -557,7 +586,7 @@ export function WorksheetReader({ initialUploadId }: { initialUploadId?: string 
                         <ScanLine size={29} aria-hidden="true" />
                       </div>
                     )}
-                    <div className="scan-beam" />
+                    {!making && <div className="scan-beam" />}
                     {pdfPages && pdfPages > 1 && (
                       <span className="reading-page-count">
                         {stage === "checking"
@@ -566,18 +595,29 @@ export function WorksheetReader({ initialUploadId }: { initialUploadId?: string 
                       </span>
                     )}
                   </div>
-                  <h2>{stage === "checking" ? "Checking your answers…" : "Reading your work…"}</h2>
-                  {/* Three steps in color: the one going now glows, the ones done get a tick. */}
+                  <h2>
+                    {making
+                      ? `Making your ${[making.lesson === "making" && "lesson", making.game === "making" && "game"].filter(Boolean).join(" and ")}…`
+                      : stage === "checking"
+                        ? "Checking your answers…"
+                        : "Reading your work…"}
+                  </h2>
+                  {making && <p>This takes a couple of minutes.</p>}
+                  {/* Steps in color: what is going now glows, what is done gets a tick. The lesson and the game are made
+                      side by side, and one that is not coming for this page leaves the row. */}
                   <ol className="reading-steps" aria-label="Steps">
                     {(
                       [
                         { key: "read", label: "Read", icon: <ScanLine size={22} aria-hidden="true" /> },
                         { key: "check", label: "Check", icon: <ListChecks size={22} aria-hidden="true" /> },
+                        { key: "learn", label: "Learn", icon: <CirclePlay size={22} aria-hidden="true" /> },
                         { key: "play", label: "Play", icon: <Gamepad2 size={22} aria-hidden="true" /> },
                       ] as const
                     ).map((step, i) => {
                       const now = stage === "checking" ? 1 : 0;
-                      const state = i < now ? "done" : i === now ? "now" : "next";
+                      const made = making && { read: "ready", check: "ready", learn: making.lesson, play: making.game }[step.key];
+                      if (made === "none") return null;
+                      const state = made ? (made === "ready" ? "done" : "now") : i < now ? "done" : i === now ? "now" : "next";
                       return (
                         <li
                           key={step.key}
@@ -596,6 +636,7 @@ export function WorksheetReader({ initialUploadId }: { initialUploadId?: string 
                     className="text-button"
                     onClick={() => {
                       controllerRef.current?.abort();
+                      showUploadAddress(null);
                       setPhase("upload");
                     }}
                   >
