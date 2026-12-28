@@ -12,3 +12,5 @@
 - **ferrydock** (great, five really different ways to divide): the ask in Load Every Ferry is a story now ("Share 484 cars onto 4 ferries") and the sum stands on the green sign; in The Spyglass the boat no
   longer hides the number of cars and the HONK has its own place; in Build the Deck the pull grip sits low, so it does not cover the 207; two asks shortened to two lines. Still weak: in the first round of
   Load Every Ferry nothing needs unloading, so the "100 → 10 tens" keys wait there without a job.
+- **gelato** (great, the mess when you pour too much is what a 13 year old will show a friend): sizes on the glass say what they are now ("r = 3", "h = 4", "6 across") so they match the formula in the win line;
+  the name tags hang near their glass; on the rack a tap has to hit the empty place (+) or the last cone. Still weak: only two games, and the small keys (1π, 4π, 12π) do not say why that size.
