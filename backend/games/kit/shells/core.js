@@ -293,7 +293,7 @@
     el.addEventListener('pointerdown', function (e) { if (!live()) return; e.preventDefault(); try { el.setPointerCapture(e.pointerId); } catch (x) { /* fine */ } down = at(e); walked = [0, 0]; if (o.start) o.start(down); if (o.want && !o.relative) follow(down); });
     el.addEventListener('pointermove', function (e) { if (!down) return; if (o.want) follow(at(e)); else if (o.scrub) scrub(at(e)); });
     var walked = [0, 0], scrub = function (p) { ['x', 'y'].forEach(function (ax, i) { var ids = o.scrub[ax], per = o.per || 6, dv; if (!ids) return; dv = (i ? down[1] - p[1] : p[0] - down[0]); while (Math.abs(dv - walked[i]) >= per) { var fwd = dv > walked[i]; walked[i] += fwd ? per : -per; if (!press(ids[fwd ? 1 : 0])) break; } }); };
-    var up = function (e) { if (!down) return; var a = down, b = at(e), dx = b[0] - a[0], dy = b[1] - a[1]; down = null; if (o.want) return; if (walked[0] || walked[1]) return; if (Math.max(Math.abs(dx), Math.abs(dy)) > 6 && (o.left || o.up)) { var id = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? o.right : o.left) : (dy > 0 ? o.down : o.up); if (id) press(id); } else if (o.tap) { var t = typeof o.tap === 'function' ? o.tap(b[0], b[1]) : o.tap; if (t) press(t); } };
+    var up = function (e) { if (!down) return; var a = down, b = at(e), dx = b[0] - a[0], dy = b[1] - a[1]; down = null; if (o.want) return; if (walked[0] || walked[1]) return; if (Math.max(Math.abs(dx), Math.abs(dy)) > 6 && (o.left || o.up)) { var id = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? o.right : o.left) : (dy > 0 ? o.down : o.up); if (id) press(id); } else if (o.tap) { var t = typeof o.tap === 'function' ? o.tap(b[0], b[1]) : o.tap; if (t) press(t); else if (t === null) nope(stage, b[0], b[1]); } };
     el.addEventListener('pointerup', up); el.addEventListener('pointercancel', function () { down = null; });
     return el;
   }
@@ -316,7 +316,29 @@
     return { point: function (ans) { return d.n === ans ? null : d.n > ans ? [15, y + 7] : ans - d.n >= big ? [48, y + 7] : [85, y + 7]; } };
   }
   function dialSteps(v, big, small) { big = big || 10; small = small || 1; var out = []; if (v >= big) out.push({ tap: 'ten', times: Math.floor(v / big) }); if (v % big) out.push({ tap: 'one', times: Math.round((v % big) / small) }); return out; }
-  S.shell.kit = { fail: fail, str: str, isNum: isNum, nice: nice, mix: mix, chip: chip, tile: tile, subset: subset, clock: clock, hm: hm, toMin: toMin, sound: sound, streak: streak, cheer: cheer, themed: themed, speak: speak, ear: ear, build: build, txt: txt, flow: flow, INK: INK, EDGE: '#c9a27c', LINE: '#7d5535', watch: watch, dial: dial, dialSteps: dialSteps, padNote: padNote, touch: touch, tape: tape, view: view, hot: hot, sign: sign, readout: readout, D: D,
+  // Deesha: "make it where they actually have to click on the correct object and not just anywhere on the screen". A tap beside the thing answers with a
+  // little empty ring and a puff of air, and does nothing else. In touch(), `tap: function (x, y)` returns the key id when a real thing is there, or null.
+  function nope(stage, x, y) { var e = document.createElement('i'); e.className = 'lk-nope'; e.style.left = 'calc(' + x + '*1cqw)'; e.style.top = 'calc(' + y + '*1cqw)'; stage.el.appendChild(e); sound('air'); setTimeout(function () { e.remove(); }, 480); }
+  // flock: things that must be touched themselves (fireflies, fish, falling leaves). n of them are spread over box [x, y, w, h]. Reaching one, with a tap or on a
+  // sweep, presses the key `id` (made with K.hot: it moves along to a thing that is still there, for keyboards, the robot and the lesson's hand).
+  //   f.at      the place of the one just touched, for fx.fly         f.sync(k)  call it in draw: k of them are left now
+  //   f.list()  [[x, y, number], ...] still there, to draw them (number 0 has just come over when f.fresh went up)       o.r        how near counts (6.5)      o.z  layer (11)
+  function flock(X, id, box, n, o) {
+    var st = X.stage, all = [], gone = [], i, el = document.createElement('div'), down = false, f = { at: null }; o = o || {}; var R = o.r || 6.5;
+    for (i = 0; i < n; i++) all.push([box[0] + 4 + (i * 0.618 + 0.13) % 1 * (box[2] - 8), box[1] + 4 + (i * 0.7548 + 0.31) % 1 * (box[3] - 8), i]);
+    var near = function (p) { var best = null, d = 1e9; f.list().forEach(function (a) { var e = Math.sqrt(Math.pow(a[0] - p[0], 2) + Math.pow(a[1] - p[1], 2)); if (e < d) { d = e; best = a; } }); return best ? { a: best, d: d } : null; };
+    var place = function () { var sp = st.sprites[id], a = f.list()[0]; if (sp && a && (sp.x !== a[0] || sp.y !== a[1])) sp.moveTo(a[0], a[1], { jump: true }); };
+    f.list = function () { return all.filter(function (a) { return gone.indexOf(a[2]) < 0; }); };
+    // the first place never empties: another one comes over to it
+    f.sync = function (k) { var l = f.list(); while (l.length > Math.max(1, k)) { var q = f.at ? near(f.at).a : l[0]; if (q === l[0]) { f.fresh = (f.fresh || 0) + 1; q = l[l.length - 1]; } gone.push(q[2]); f.at = null; l = f.list(); } while (l.length < k && gone.length) { gone.pop(); l = f.list(); } place(); };
+    var live = function () { return !st.locked && X.started() && !X.won() && (!o.on || o.on()); }, at = function (e) { var b = st.el.getBoundingClientRect(), u = b.width / 100; return [(e.clientX - b.left) / u, (e.clientY - b.top) / u]; };
+    var grab = function (p, first) { var q = near(p), sp = st.sprites[id]; if (!q || q.d > (first ? R : R * 0.8)) { if (first) nope(st, p[0], p[1]); return; } f.at = [q.a[0], q.a[1]]; if (sp && !sp.el.classList.contains('sk-hidden')) sp.el.click(); };
+    el.className = 'lk-touch'; el.setAttribute('aria-hidden', 'true'); el.style.cssText = 'left:calc(' + box[0] + '*1cqw);top:calc(' + box[1] + '*1cqw);width:calc(' + box[2] + '*1cqw);height:calc(' + box[3] + '*1cqw);z-index:' + (o.z || 11); st.el.appendChild(el); (X.areas = X.areas || []).push(el);
+    el.addEventListener('pointerdown', function (e) { if (!live()) return; e.preventDefault(); try { el.setPointerCapture(e.pointerId); } catch (x) { /* fine */ } down = true; grab(at(e), true); });
+    el.addEventListener('pointermove', function (e) { if (down && live()) grab(at(e), false); }); ['pointerup', 'pointercancel'].forEach(function (t) { el.addEventListener(t, function () { down = false; }); });
+    var tick = 0, look = function () { if (tick && !el.isConnected) { clearInterval(tick); return; } el.style.pointerEvents = live() ? 'auto' : 'none'; }; look(); tick = setInterval(look, 140); return f;
+  }
+  S.shell.kit = { nope: nope, flock: flock, fail: fail, str: str, isNum: isNum, nice: nice, mix: mix, chip: chip, tile: tile, subset: subset, clock: clock, hm: hm, toMin: toMin, sound: sound, streak: streak, cheer: cheer, themed: themed, speak: speak, ear: ear, build: build, txt: txt, flow: flow, INK: INK, EDGE: '#c9a27c', LINE: '#7d5535', watch: watch, dial: dial, dialSteps: dialSteps, padNote: padNote, touch: touch, tape: tape, view: view, hot: hot, sign: sign, readout: readout, D: D,
     // look(name, o): this world's own look. See KIT.md, "The look". A sleek world also sets the theme that txt and D use.
     look: function (name, o) { THEME = S.shell.look.add(name, o) || null; S.shell.kit.T = THEME; return THEME; } };
 })();

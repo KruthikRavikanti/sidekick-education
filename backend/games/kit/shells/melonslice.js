@@ -109,7 +109,7 @@
         return ['This piece is 1 of ' + r.of + ' equal parts.', 'So the whole melon has ' + r.of + ' of these pieces.', 'Lay ' + r.of + ' in a row. That long was the melon!'];
       },
       steps: function (G, slip) {
-        var r = G.r, s = size(r.shape), cy = 51, cx = r.kind === 'feed' ? 34 : 50, out = [], cut = function (c) { out.push({ drag: 'chop', toXY: c[0] === 'v' ? [cx + (c[1] / 8 - 0.5) * s[0], cy - s[1] / 2 - 1] : [cx - s[0] / 2 - 1, cy + (c[1] / 8 - 0.5) * s[1]] }); };
+        var r = G.r, s = size(r.shape), cy = 51, cx = r.kind === 'feed' ? 34 : 50, out = [], cut = function (c) { var vx = cx + (c[1] / 8 - 0.5) * s[0], hy = cy + (c[1] / 8 - 0.5) * s[1]; out.push(c[0] === 'v' ? { drag: 'chop', toXY: [vx, cy - s[1] / 2 - 1], show: [vx, cy - s[1] / 2 - 4, vx, cy + s[1] / 2 + 4] } : { drag: 'chop', toXY: [cx - s[0] / 2 - 1, hy], show: [cx - s[0] / 2 - 4, hy, cx + s[0] / 2 + 4, hy] }); };
         if (r.kind === 'cut') { if (!slip) (r.n === 2 ? [['v', 4]] : [['v', 4], ['h', 4]]).forEach(cut); else (r.n === 2 ? [['v', 2]] : [['v', 2], ['h', 4]]).forEach(cut); return out; }
         if (r.kind === 'feed') { cut(slip && r.n === 2 ? ['v', 2] : ['v', 4]); if (r.n === 4 && !slip) cut(['h', 4]); out.push({ tap: 'momo' }); return out; }
         if (r.kind === 'fix') { var to = slip ? (r.n === 2 ? [3] : [1, 4, 6]) : (r.n === 2 ? [4] : [2, 4, 6]); to.forEach(function (v, i) { if (v !== r.at[i] || slip) out.push({ drag: 'line' + i, toXY: [cx + (v / 8 - 0.5) * s[0], cy + 6] }); }); return out; }
