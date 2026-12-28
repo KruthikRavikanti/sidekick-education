@@ -1,11 +1,11 @@
 // Paint Shop: Same Color, Bigger Pot. Skill 6.RP.A.3-1.
-// Tables of equivalent ratios, played by mixing a bigger or smaller pot of paint that still matches a sample.
+// Tables of equivalent ratios, played by tipping real cans over a bigger or smaller pot until the mix hides a chameleon.
 // Adding the same amount to both paints (2 and 3 becomes 4 and 5) is the known slip.
 Sidekick.game(Sidekick.shell({
   shell: "mixer",
   title: "Paint Shop: Same Color, Bigger Pot",
   emoji: "🎨",
-  premise: "The town wants a mural. Every pot of paint has to match its sample exactly, whatever size the pot is.",
+  premise: "Norman the chameleon would like to vanish. Paint each wall exactly his color, whatever size the pot is.",
   outro: "To keep the color, make the whole recipe again and again. Do not just add the same to both.",
   hint: "How many times does the recipe fit? Make that many batches of both paints.",
   tag: "adds_instead_of_scaling",

@@ -17199,10 +17199,11 @@
  },
  "mixer": {
   "name": "Paint Shop",
-  "oneLine": "Mix two paints scoop by scoop until a bigger or smaller pot has the very same color as the sample jar.",
+  "oneLine": "Tip two real paint cans over a pot, scoop by scoop, until the mix is exactly the color that hides Norman the chameleon.",
   "actions": [
-   "add-one",
    "pour",
+   "group",
+   "drag",
    "find"
   ],
   "models": [
@@ -17220,19 +17221,21 @@
    "shop-market"
   ],
   "moods": [
-   "builder",
-   "calm"
+   "silly",
+   "cool"
   ],
-  "tone": "playful",
+  "tone": "sleek",
   "heroes": [
+   "Norman the chameleon",
    "a painter"
   ],
   "things": [
-   "paint pot",
-   "paint scoop",
-   "sample jar",
+   "paint can",
+   "glass pot",
+   "chameleon",
+   "hat",
    "paint tin",
-   "recipe card",
+   "paint roller",
    "mural"
   ],
   "shows": "Full batches of the recipe keep the color, and adding the same amount to both paints changes it.",
@@ -17245,14 +17248,14 @@
   },
   "kinds": {
    "make": {
-    "does": "One paint of the new pot is given. Add scoops of both until the color fits the recipe.",
+    "does": "One paint of the new pot is given. Tip in scoops of both, stir with a finger, and paint the wall in the recipe's color.",
     "keys": [
      "recipe",
      "make"
     ],
     "actions": [
-     "add-one",
-     "pour"
+     "pour",
+     "group"
     ],
     "models": [
      "ratio-table",
@@ -17267,12 +17270,14 @@
     ]
    },
    "pick": {
-    "does": "Three closed tins show their scoops. Tap the one that will match the sample. Never the last round.",
+    "does": "Three closed tins. A lifted tin lines its scoops up in batches; put the one that matches the recipe on the wall. Never the last round.",
     "keys": [
      "recipe",
      "pick"
     ],
     "actions": [
+     "drag",
+     "group",
      "find"
     ],
     "models": [

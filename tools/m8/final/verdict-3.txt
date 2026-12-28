@@ -24,7 +24,7 @@ luge-run-roll-to-the-flag | FAB | The hill decides: past halfway you slide on. Z
 marching-band-skinny-street | FAB | A prime band fits only the skinny street. The one left over is seen.
 monster-band-find-the-loop | FAB | You rope the part that repeats, and the band plays your loop.
 mystery-machine-build-the-rule | MID | Two dials at once and little to touch. FAB if the child builds the pipes.
-paint-shop-same-color | GOOD | The color itself shows a mix that is off. Small words, plus and minus.
+paint-shop-same-color | FAB | was GOOD: tip real cans, stir with a finger, and the right mix makes Norman vanish
 penguin-pool-lunch-for-every-row | GOOD | Hungry middle, fed edge: a lovely miss. Crates of ten by button.
 pit-stop-multiples | MID | Two jobs at once, much to read. FAB with tires first, fuel later.
 popcorn-boxes-mouse-and-bear | FAB | Mouse takes pieces, Bear takes boxes: the same sum, ten times bigger.
