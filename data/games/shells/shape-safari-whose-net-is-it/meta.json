@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.G.A.1-1",
+  "title": "Shape Safari: Whose Net Is It?",
+  "emoji": "🦏",
+  "premise": "Rhino collects rectangles. Rabbit collects rhombuses. Squirrel collects squares. Make each net for the right ones!",
+  "idea": "Four monkeys hold the corners of a net and three rangers claim it by its properties: 4 square corners, 4 equal sides, or both. The child makes a net that only Rhino can claim, one that only Rabbit can claim, and then one net for all three, which has to be a square. So a square is seen to be a rectangle and a rhombus at the same time.",
+  "author": "Claude (shell)",
+  "shell": "shapesafari"
+}

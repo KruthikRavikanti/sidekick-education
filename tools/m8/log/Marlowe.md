@@ -27,6 +27,17 @@
 - For the lead: the skill's own word for "in back of" is on the banned list, so the game says "in back of". If you want the real word, it needs an exception in check.py and in game-robot.mjs.
 - Weak or untested: the clue cards are words, with a small picture only in the first two rounds and after a miss. Left and right are not asked (beside works on either side).
 
-## Bonus world, being built now by Marlowe (please pick something else)
-Marlowe | snowglobe | Snow Globe | A tiny skier lives in a big snow globe with ledges inside. Lay turn cards on the stand (1/4 turn, 180°, 3/4 turn), press Go and watch: the whole globe turns, snow swirls, and the skier slides to a new ledge after every turn. She only gets home if the turns are right. A turn is a part of a full circle: 1/4 of 360 is 90. | 4.MD.C.5-2 (and maybe 4.MD.C.7-1)
-Also planned, second games in my own worlds: Whose Net Is It? (3.G.A.1-1), Line Up the Caterpillars (K.MD.A.2-1), Ten Mice Live Here (K.OA.A.4-2).
+## Bonus world: Snow Globe (snowglobe.js), 2 games. A maze that really turns.
+Marlowe | snowglobe | Snow Globe | A penguin lives in a giant snow globe with ledges of ice inside. Lay turn cards on the stand (1/4 turn, 180°, 3/4 turn), press the button and watch: the whole globe turns, snow swirls, and she slides to whatever is the floor now. | 4.MD.C.5-2 4.MD.C.7-1
+- snow-globe-turn-the-whole-world (4.MD.C.5-2): plan 1 to 3 turns. A card that says 50° for a half turn only makes her lean.
+- snow-globe-parts-of-a-turn (4.MD.C.7-1): pick the parts that turn a little door to the flag. Two rounds give one part and ask for the other.
+- Weak or untested: all turns go the way a clock goes; there is no turning back. Pom is small on a phone (about 25 px). The brass ring shows 90, 180 and 270 all the time, so a child can read some answers off it. Very old devices may not draw the swirling snow smoothly.
+
+## Second games in my own worlds, 3
+- shape-safari-whose-net-is-it (3.G.A.1-1): a net that only Rhino, only Rabbit, or all three rangers can claim. All three only works with a square.
+- seesaw-park-fair-start (K.MD.A.2-1): slide caterpillars back to one start line (or take crates from under giraffes), then crown the longest, shortest or tallest.
+- hide-and-squeak-ten-mice (K.OA.A.4-2): 10 mice live here, some are on the rug. One cheese for each hiding mouse.
+- Weak: Ten Mice uses plus and minus keys for the cheese (a tap or a swipe on the plate works too).
+
+## Lessons
+- All 18 games have their own `lesson` lines and pass lesson.py. In the toast game the hand now touches a corner and takes a marshmallow, one by one.

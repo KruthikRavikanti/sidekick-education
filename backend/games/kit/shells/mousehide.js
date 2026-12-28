@@ -3,6 +3,8 @@
    in front of it, or in back of it, where only ears stick out. Then the cat opens one eye. A mouse in another place gets spotted.
      thing: 'tub', clues: ['above', 'beside']                two mice, two clues.       trap: the first mouse goes to the opposite place
      thing: 'chair', clues: ['below'], trap: ['above']       one mouse
+   A second game in the same room, with the game key kind: 'ten':
+     thing: 'tub', see: 6, trap: 5                          10 mice live here, 6 are on the rug. Put out one cheese for each hiding mouse (4).
    Round keys: thing (chair, tub, piano, dresser), clues (1 to 3 of: above, below, beside, next, front, back), trap (the same number of places);
                teach, ask, why, win, say, hint or hints, tag.
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), scarves (six emoji), rounds (3 to 6).
@@ -44,7 +46,64 @@
   var cat = function (x, y, look) { var a = P.grad(['#ffc27a', '#f0923d', '#c96a22'], 'ball'); return P.at(x, y, 1, a.def + D.oval(1, 0.6, 15, 1.6, 'rgba(10,10,30,.4)') + '<g class="' + (look ? '' : 'k-bob') + '" style="animation-duration:3.2s">' + D.path('M-7 0q-3 -11 7 -12 13 -.6 14 8 .1 4 -3 4z', a.url) + D.path('M3 -11.7q1 3 .2 5M7 -10.8q1.200 2.5 .6 4.8M10.800 -8.6q1.200 2 .8 4', 'none', 'stroke="#a8541a" stroke-width="1.1"') + D.path('M13 -3q5 2.6 -2 3.4 -8 .8 -14 -.6 -1.5 -1.8 .6 -2.4 8 1.2 13 -.6 1.4 -.6 2.4 .2z', '#e07f2e') + D.path('M-13.6 -9.5l-.6 -5 4 2.3zM-4.2 -9.5l.6 -5 -4 2.3z', '#e07f2e') + D.oval(-9, -5.8, 6.2, 5.3, a.url) + D.path('M-9 -11v2.200M-11 -10.7l.5 1.9M-7 -10.7l-.5 1.9', 'none', 'stroke="#a8541a" stroke-width=".8"') + (look === 2 ? '<path d="M-12.8 -6q1.200 -1.6 2.4 0M-7.6 -6q1.200 -1.6 2.4 0" stroke="#3a1c08" stroke-width=".8" fill="none" stroke-linecap="round"/>' : '<path d="M-12.8 -6.4q1.200 1.2 2.4 0" stroke="#3a1c08" stroke-width=".8" fill="none" stroke-linecap="round"/>' + (look ? D.circ(-6.4, -6.3, 1.7, '#d8ff8a') + D.oval(-6.2, -6.2, 0.5, 1.4, '#1f2440') : '<path d="M-7.6 -6.4q1.200 1.2 2.4 0" stroke="#3a1c08" stroke-width=".8" fill="none" stroke-linecap="round"/>')) + D.oval(-9, -4.2, 0.8, 0.6, '#d94f6a') + (look === 2 ? D.path('M-10.6 -3.3q1.600 .6 3.2 0 -.3 2 -1.6 2t-1.6 -2z', '#7a2430') : D.path('M-9 -3.6q-.8 1.1 -1.8 .4M-9 -3.6q.8 1.1 1.8 .4', 'none', 'stroke="#3a1c08" stroke-width=".5"')) + '<path d="M-13.5 -4.2l-3 -.6M-13.5 -3.2l-3 .4M-4.5 -4.2l3 -.6M-4.5 -3.2l3 .4" stroke="#fff3dc" stroke-width=".3"/></g>'); };
   var cheese = function (x, y, r, n) { var i, s = D.oval(x, y + r * 0.95, r * 1.05, r * 0.14, 'rgba(10,5,25,.4)') + D.circ(x, y, r, 'rgba(255,255,255,.08)', 'stroke="#ffe9a8" stroke-width=".6" stroke-dasharray="1.6 1.3"'), g = P.grad(['#fff0a0', '#ffd23f', '#f0a91f']); s += g.def; for (i = 0; i < Math.min(5, n); i++) { var a = (-90 + i * 72) * Math.PI / 180, b = a + 72 * Math.PI / 180, m = (a + b) / 2; s += D.path('M' + x + ' ' + y + 'L' + (x + r * Math.cos(a)).toFixed(2) + ' ' + (y + r * Math.sin(a)).toFixed(2) + 'A' + r + ' ' + r + ' 0 0 1 ' + (x + r * Math.cos(b)).toFixed(2) + ' ' + (y + r * Math.sin(b)).toFixed(2) + 'Z', g.url, 'stroke="#fff8dc" stroke-width=".6"' + (i === n - 1 ? ' class="k-pop"' : '')) + D.circ(x + r * 0.62 * Math.cos(m), y + r * 0.62 * Math.sin(m), r * 0.12, '#e39a1a') + D.circ(x + r * 0.35 * Math.cos(m + 0.3), y + r * 0.35 * Math.sin(m + 0.3), r * 0.07, '#e39a1a'); } return s; };
 
+  // the room: window, moonlight, rug, sill, and the shelf with the cheese
+  var den = function (slices) {
+    var s = '', i, sky = P.grad(['#141a4a', '#3a3f8f', '#a06ba8', '#f0a98a']), wood = P.grad(['#b98254', '#8a5a36']);
+    // the window: a wide valley under the moon
+    s += sky.def + wood.def + D.rect(4, 25.5, 36, 32, wood.url, 2) + '<clipPath id="mhw"><rect x="6" y="27.5" width="32" height="28" rx="1"/></clipPath><g clip-path="url(#mhw)">' + D.rect(6, 27, 32, 30, sky.url); for (i = 0; i < 16; i++) s += D.circ(7 + (i * 37 % 31), 28 + (i * 23 % 13), 0.22 + (i % 3) * 0.1, '#fff', 'opacity=".8"'); s += P.moon(30, 34, 3.8) + '<g opacity=".9">' + P.mountain(12, 52, 22, 12, '#5a5fa0') + P.mountain(28, 52, 26, 9, '#6a6cae') + '</g>' + D.path('M4 50q8 -4 17 0t19 -1v10H4z', '#2f4a66') + P.house(14, 51.5, 0.2, '#ffe3b8', '#a84a3a', true) + P.house(19, 52.2, 0.16, '#ffe3b8', '#4a5a9a', true) + D.path('M4 54q10 -3 20 0t16 0v5H4z', '#233a52') + '</g>' + D.line(22, 27.5, 22, 55.5, '#9a6a42', 0.9) + D.line(6, 40, 38, 40, '#9a6a42', 0.9) + D.path('M3.500 25q2 13 -1.5 23M40.500 25q-2 13 1.5 23', 'none', 'stroke="#c9586e" stroke-width="4"') + D.rect(1.5, 23.5, 41, 2.3, '#e0b06a', 1.1);
+    // moonlight on the boards, a round rug, the sill
+    s += D.path('M8 74h28l26 32H-6z', '#cfd8ff', 'opacity=".1"') + D.oval(50, 89, 40, 12.5, '#8c4a78') + D.oval(50, 89, 36, 10.9, '#c9749a') + D.oval(50, 89, 32, 9.3, '#e9b0bd', 'opacity=".75"') + D.oval(50, 89, 40, 12.5, 'none', 'stroke="#ffe0e6" stroke-width=".5" stroke-dasharray="1 1.6"');
+    s += D.rect(2, 56.5, 40, 2.8, '#c98f5e', 1) + D.rect(2, 59, 40, 1, '#6b4326', 0.5);
+    // the shelf where the cheese grows, one slice for each good hide
+    s += D.rect(70, 52, 28, 2.4, wood.url, 0.8) + D.path('M74 54.4v3.500M94 54.4v3.500', 'none', 'stroke="#6b4326" stroke-width="1"') + cheese(84, 41, 10, slices);
+    return s;
+  };
+
+  // ---- ten mice live here: some are on the rug, the rest are hiding. One cheese for each of the hiding ones
+  function tenMice(spec) {
+    return K.build('mousehide', spec, {
+      picks: ['🎀', '🧣', '🎩', '👑', '🌸', '⭐'], pickKey: 'scarves', pickLabel: 'Bring this', lines: ['Pick a lucky charm!', 'Tickle the cat 3 times!'], intro: 'Pick a lucky charm. Then tickle the sleepy cat!',
+      host: '🐭', hostLabel: 'Nana Squeak', emoji: '🧀', done: 'All ten mice had their cheese!', last: 'Last one. You can do it!', askSize: 4.5, cheerAt: [50, 30],
+      read: function (o, nm) { var n = 10 - o.see, t = o.trap; if (!THING[o.thing] || !(o.see >= 1 && o.see <= 9 && o.see % 1 === 0) || !(t >= 1 && t <= 10) || t === n) fail('mousehide', nm + ' needs `see` (1 to 9), `thing`, and a `trap` that is not ' + n); return { thing: o.thing, see: o.see, n: n, trap: t }; },
+      data: function () { return { n: 0 }; }, say: function () { return 'Put out one cheese for each hiding mouse.'; }, ask: function (G) { return '10 mice live here. You see ' + G.r.see + '. How many are hiding?'; }, action: 'Come out, mice!',
+      win: function (G) { return G.r.see + ' and ' + G.r.n + ' make 10.'; }, why: function (G) { return 'Start at ' + G.r.see + ' and count up to 10. How many more?'; },
+      lesson: function (G) { var r = G.r, l = [], i; for (i = r.see + 1; i <= 10; i++) l.push(i); return ['10 mice live here. We see ' + r.see + '.', 'Count up from ' + r.see + ': ' + l.join(', ') + '.', { at: r.n, say: 'That is ' + r.n + ' more. So ' + r.n + (r.n === 1 ? ' is' : ' are') + ' hiding.' }]; },
+      steps: function (G, slip) { return [{ tap: 'more', times: slip ? G.r.trap : G.r.n }]; }, check: function (r, d) { return d.n === r.n; }, trap: function (r, d) { return d.n === r.trap; }, ready: function (r, d) { return d.n > 0; },
+      scene: function (X) {
+        var r = X.r, st = X.stage, d = X.d, T = THING[r.thing], room = K.view(X, 0, 0, 100, 124, 3, true), front = K.view(X, 0, 24, 100, 100, 8), out = false, tickles = 0, seen = [], live = function () { return X.started() && !X.won(); }, hue = function (i) { return TEAM[i % 3]; };
+        var rug = function (i) { var row = Math.floor(i / 5), k = row ? r.see - 5 : Math.min(5, r.see); return [50 + (i % 5 - (k - 1) / 2) * 12.5, 90.5 + row * 8.5]; }, peek = function (i) { var w = Math.min(9.5, 40 / r.n); return [50 + (i - (r.n - 1) / 2) * w, i % 2 ? 43 : 46]; }, spot = function (i) { return 9.5 + i * 9; };
+        X.play({ html: '<div style="width:100%;height:100%"></div>', w: 42, h: 34, x: 23, y: 46, label: 'The sleepy cat', hand: [22, 52], onTap: function (k) { tickles = k; fx.boom(st, 'star', 20, 48, { n: 6 + k * 4 }); if (k >= 3) sound('toot'); } });
+        for (var m = 0; m < r.see; m++) (function (i) { var p = rug(i); K.hot(X, 'mouse' + i, p[0], p[1], 10, 9.6, 'Mouse ' + (i + 1), function () { if (seen.indexOf(i) < 0) seen.push(i); sound('ding'); fx.note(st, p[0], p[1] - 4, seen.indexOf(i) + 1, '#ffe27a'); fx.boom(st, 'spark', p[0], p[1], { n: 6 }); }); })(m);
+        K.hot(X, 'hush', 50, 62, 30, 20, 'Knock on the ' + T.n, function () { sound('toot'); fx.shake(st, 0.4); X.say(['Hee hee! Nobody here!', 'Shh! Stop giggling, Dot!', 'We are not here. Go away!'][(X.memo.joke = (X.memo.joke || 0) + 1) % 3]); X.later(2000, function () { X.say(X.askFor()); }); });
+        var bump = function (dv) { return function () { if (d.n + dv < 0 || d.n + dv > 10) { sound('no'); return; } d.n += dv; d.moved = d.n > 0; out = false; sound(dv > 0 ? 'pop' : 'tick'); if (dv > 0) { fx.fly(st, '🧀', [84, 42], [spot(d.n - 1), 107], { size: 8, ms: 380, high: 10 }); if (X.teach >= 1 || X.help) fx.note(st, spot(d.n - 1), 102, r.see + d.n, '#ffe27a'); } }; };
+        X.key('less', '<span>− 🧀</span>', 28, 38, false, 'Take one cheese back', bump(-1), 5.6, 117.3, 11); X.key('more', '<span>+ 🧀</span>', 72, 42, true, 'One more cheese', bump(1), 5.6, 117.3, 11);
+        K.touch(st, { x: 3, y: 103, w: 94, h: 8, z: 8, on: live, scrub: { x: ['less', 'more'] }, per: 9, tap: 'more' }); fx.weather(st, 'dust', { rate: 0.5, z: 2 });
+        return {
+          draw: function () {
+            var on = X.won(), s = den(X.memo.slices || 0), i, p, show = X.teach >= 1 || X.help, up = out || on;
+            if (X.started()) {
+              s += D.oval(50, 86.5, 23, 1.9, 'rgba(30,8,30,.35)');
+              for (i = 0; up && i < r.n; i++) { p = peek(i); var fed = on || i < d.n; s += '<g class="k-rise" style="animation-duration:.01s"></g><g class="k-pop" style="animation-delay:' + i * 0.07 + 's"><svg x="' + (p[0] - 5.2) + '" y="' + (p[1] - 5.2) + '" width="10.4" height="10.4" viewBox="0 0 20 20">' + mouse(hue(i + r.see)[1], fed ? 'happy' : 'wow', hue(i + r.see)[2]) + '</svg></g>' + (fed ? D.pic('🧀', p[0] + 3, p[1] - 4, 4.6) : D.circ(p[0], p[1] - 5.5, 2.6, '#e4475b') + K.txt(p[0], p[1] - 4, '?', 4.4, '#ffffff')); }
+              // who lives here: a frame of ten. The empty places are the hiding mice
+              s += P.plank(84, 62.5, 28, 12.5) + K.txt(84, 62.3, '10 mice', 5.2, '#4a2408') + K.txt(84, 67, 'live here', 4, '#4a2408');
+              if (show || on) { s += D.rect(44.5, 24.5, 25, 11.5, '#fffdf4', 1.6, 'stroke="#c98a52" stroke-width=".6"'); for (i = 0; i < 10; i++) { var fx0 = 47.4 + (i % 5) * 4.8, fy = 27.7 + Math.floor(i / 5) * 5, full = i < r.see, now = i < r.see + (on ? r.n : d.n); s += D.circ(fx0, fy, 1.9, full ? hue(i)[1] : now ? '#ffd23f' : 'none', 'stroke="' + (full ? P.dark(hue(i)[1], 0.3) : '#c98a52') + '" stroke-width=".5"' + (now ? '' : ' stroke-dasharray="1 .7"')); } }
+            }
+            s += cat(24, 57, on && X.index === X.total - 1 ? 2 : X.step() === 1 && tickles ? 2 : out ? 1 : 0); room.set(s);
+            var f = '<g class="' + (on ? 'k-bob' : '') + '" style="animation-duration:.7s">' + T.draw() + '</g>' + (up ? '' : '<g class="k-bob">' + D.rect(52, 38, 17, 6, '#fffdf4', 2.6) + D.path('M58 43.6l1.5 2.6 1.5 -2.6z', '#fffdf4') + K.txt(60.5, 42.4, 'hee hee', 4, '#7a5a6a') + '</g>');
+            for (i = 0; i < r.see; i++) { p = rug(i); f += '<g class="' + (on ? 'k-bob' : '') + '" style="animation-duration:.6s;animation-delay:-' + i * 0.1 + 's"><svg x="' + (p[0] - 5) + '" y="' + (p[1] - 5.5) + '" width="10" height="10" viewBox="0 0 20 20">' + mouse(hue(i)[1], 'happy', hue(i)[2]) + (i ? '' : D.pic(X.pick(), 15.6, 2.6, 5.4)) + '</svg></g>'; }
+            f += D.rect(3.5, 104, 93, 7.4, 'rgba(20,8,30,.45)', 3) + D.rect(3.5, 103.2, 93, 7.4, '#fffdf4', 3, 'stroke="#ffd23f" stroke-width=".7"'); for (i = 0; i < 10; i++) f += (d.n || !live() ? D.circ(spot(i), 106.9, 1, '#e3d3ae') : '') + (i < d.n && !(up && i < r.n) ? D.pic('🧀', spot(i), 106.7, 7, out && i >= r.n ? 'class="k-shake"' : i === d.n - 1 ? 'class="k-pop" style="animation-delay:.3s"' : '') : ''); if (!d.n && live()) f += K.txt(50, 108.6, 'cheese for the hiding mice', 4.2, '#8a6a4a');
+            front.set(f);
+          },
+          point: function () { return X.teach >= 2 || (X.teach >= 1 && !d.moved) || X.help ? (d.n < r.n ? [74, 121] : d.n > r.n ? [30, 121] : null) : null; },
+          miss: function () { out = true; var k = d.n - r.n; X.say(k < 0 ? (k < -1 ? -k + ' mice have' : 'One mouse has') + ' no cheese! Count up from ' + r.see + ' to 10.' : (k > 1 ? k + ' cheeses are' : 'One cheese is') + ' left over! Count up from ' + r.see + ' to 10.'); sound('no'); X.later(5200, function () { out = false; X.say(X.askFor()); }); },
+          win: function () { X.memo.slices = (X.memo.slices || 0) + 1; for (var i = 0; i < r.n; i++) fx.fly(st, '🧀', [spot(i), 107], [peek(i)[0] + 3, peek(i)[1] - 4], { size: 7, ms: 420 + i * 60 }); fx.boom(st, 'confetti', 50, 80, { n: 44 }); fx.boom(st, 'coin', 84, 40, { n: 14 }); X.say('Peekaboo! ' + r.see + ' and ' + r.n + ' make 10!'); if (X.index === X.total - 1) fx.finale(X, ['#ffd23f', '#ff9db4', '#cfd8ff']); }
+        };
+      }
+    });
+  }
+
   S.shell.add('mousehide', function (spec) {
+    if (spec.kind === 'ten') return tenMice(spec);
     return K.build('mousehide', spec, {
       picks: ['🎀', '🧣', '🎩', '👑', '🌸', '⭐'], pickKey: 'scarves', pickLabel: 'Bring this', lines: ['Pick a lucky charm!', 'Tickle the cat 3 times!'], intro: 'Pick a lucky charm. Then tickle the sleepy cat!',
       host: '🐭', hostLabel: 'Nana Squeak', emoji: '🧀', done: 'The cat never found you!', last: 'Last hide. You can do it!', askSize: 4.5, cheerAt: [50, 30],
@@ -60,6 +119,7 @@
       win: function (G) { var r = G.r; return TEAM[0][0] + ' was ' + CLUE[r.clues[0]][0] + ' the ' + THING[r.thing].n + (r.clues.length > 1 ? '. ' + TEAM[1][0] + ' was ' + CLUE[r.clues[1]][0] + ' it.' : '.'); },
       why: function (G) { var r = G.r, i = 0, k = 0; for (i = 0; i < r.clues.length; i++) if (CLUE[r.clues[i]][1].indexOf(r.trap[i]) < 0) { k = i; break; } var c = r.clues[k]; return { above: 'Above means higher up, over it.', below: 'Below means lower down, under it.', beside: 'Beside means right at its side.', next: 'Next to means right at its side.', front: 'In front means closer to you. You see all of the mouse.', back: 'In back means farther away. Only the ears peek out.' }[c]; },
       steps: function (G, slip) { return (slip ? G.r.trap : G.r.sol).map(function (z, i) { return { drag: 'mouse' + i, to: 'z_' + z }; }); },
+      lesson: function (G) { var n = THING[G.r.thing].n, say = { above: 'Above means higher, over the ' + n + '.', below: 'Below means lower, under the ' + n + '.', beside: 'Beside means right at the side of it.', next: 'Next to means right at the side of it.', front: 'In front means close to you. We see all of the mouse.', back: 'In back means far away. The ' + n + ' covers most of the mouse.' }; return G.r.clues.map(function (c, i) { return { at: i, say: say[c] }; }); },
       check: function (r, d) { return r.clues.every(function (c, i) { return CLUE[c][1].indexOf(d.at[i]) >= 0; }); }, trap: function (r, d) { return r.clues.every(function (c, i) { return d.at[i]; }) && r.trap.every(function (z, i) { return d.at[i] === z; }); }, ready: function (r, d) { return d.at.every(function (z) { return z; }); },
       scene: function (X) {
         var r = X.r, st = X.stage, d = X.d, n = r.clues.length, T = THING[r.thing], room = K.view(X, 0, 0, 100, 124, 3, true), front = K.view(X, 0, 24, 100, 80, 8), cards = K.view(X, 0, 24, 100, 100, 9), over = K.view(X, 0, 24, 100, 100, 20), mice = [], look = 0, beam = '', tickles = 0, found = -1, live = function () { return X.started() && !X.won(); }, W = n > 2 ? 32 : n > 1 ? 48 : 62;
@@ -78,14 +138,8 @@
         var eye = [15, 49], shine = function (k) { var q = SPOT[k]; return P.beam(eye[0], eye[1], q.x, q.y, q.s * 1.5, '#f4ffb0') + P.glow(q.x, q.y, q.s * 0.95, '#f4ffb0', 0.55); };
         return {
           draw: function () {
-            var s = '', i, on = X.won(), show = X.teach >= 1 || X.help, sky = P.grad(['#141a4a', '#3a3f8f', '#a06ba8', '#f0a98a']), wood = P.grad(['#b98254', '#8a5a36']);
-            // the window: a wide valley under the moon
-            s += sky.def + wood.def + D.rect(4, 25.5, 36, 32, wood.url, 2) + '<clipPath id="mhw"><rect x="6" y="27.5" width="32" height="28" rx="1"/></clipPath><g clip-path="url(#mhw)">' + D.rect(6, 27, 32, 30, sky.url); for (i = 0; i < 16; i++) s += D.circ(7 + (i * 37 % 31), 28 + (i * 23 % 13), 0.22 + (i % 3) * 0.1, '#fff', 'opacity=".8"'); s += P.moon(30, 34, 3.8) + '<g opacity=".9">' + P.mountain(12, 52, 22, 12, '#5a5fa0') + P.mountain(28, 52, 26, 9, '#6a6cae') + '</g>' + D.path('M4 50q8 -4 17 0t19 -1v10H4z', '#2f4a66') + P.house(14, 51.5, 0.2, '#ffe3b8', '#a84a3a', true) + P.house(19, 52.2, 0.16, '#ffe3b8', '#4a5a9a', true) + D.path('M4 54q10 -3 20 0t16 0v5H4z', '#233a52') + '</g>' + D.line(22, 27.5, 22, 55.5, '#9a6a42', 0.9) + D.line(6, 40, 38, 40, '#9a6a42', 0.9) + D.path('M3.500 25q2 13 -1.5 23M40.500 25q-2 13 1.5 23', 'none', 'stroke="#c9586e" stroke-width="4"') + D.rect(1.5, 23.5, 41, 2.3, '#e0b06a', 1.1);
-            // moonlight on the boards, a round rug, the sill
-            s += D.path('M8 74h28l26 32H-6z', '#cfd8ff', 'opacity=".1"') + D.oval(50, 89, 40, 12.5, '#8c4a78') + D.oval(50, 89, 36, 10.9, '#c9749a') + D.oval(50, 89, 32, 9.3, '#e9b0bd', 'opacity=".75"') + D.oval(50, 89, 40, 12.5, 'none', 'stroke="#ffe0e6" stroke-width=".5" stroke-dasharray="1 1.6"');
-            s += D.rect(2, 56.5, 40, 2.8, '#c98f5e', 1) + D.rect(2, 59, 40, 1, '#6b4326', 0.5);
-            // the shelf where the cheese grows, one slice for each good hide
-            s += D.rect(70, 52, 28, 2.4, wood.url, 0.8) + D.path('M74 54.4v3.500M94 54.4v3.500', 'none', 'stroke="#6b4326" stroke-width="1"') + cheese(84, 41, 10, X.memo.slices || 0);
+            var s = '', i, on = X.won(), show = X.teach >= 1 || X.help;
+            s += den(X.memo.slices || 0);
             if (X.started()) { s += '<g opacity="' + (on ? 0 : 1) + '">'; Object.keys(SPOT).forEach(function (k) { if (d.at.indexOf(k) >= 0) return; var q = SPOT[k]; if (k === 'back') { s += [[55.2, 43.6], [62.8, 43.6]].map(function (e) { return D.circ(e[0], e[1], 2.7, 'rgba(255,255,255,.12)', 'stroke="#fff3c4" stroke-width=".6" stroke-dasharray="1.6 1.2" opacity=".85"'); }).join(''); return; } s += D.oval(q.x, q.y + (k === 'above' ? 0 : q.s * 0.3), q.s * 0.46, k === 'above' ? q.s * 0.4 : q.s * 0.2, 'rgba(255,255,255,.12)', 'stroke="#fff3c4" stroke-width=".6" stroke-dasharray="1.6 1.3" opacity=".85"'); }); s += '</g>' + D.oval(50, 86.5, 23, 1.9, 'rgba(30,8,30,.35)'); }
             s += cat(24, 57, on ? (X.index === X.total - 1 ? 2 : look) : X.step() === 1 && tickles ? 2 : look) + (look || on || (X.step() === 1 && tickles) ? '' : '<g class="k-bob">' + K.txt(34, 41, 'z', 4, '#ffffff') + K.txt(37.5, 36.5, 'z', 3, '#ffffff') + '</g>');
             room.set(s);
