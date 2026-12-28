@@ -36,5 +36,14 @@ Weak or untested:
 - In the last round of Find the Frame the film is always off, never true. A true last film could be won by three taps.
 - Turning the reel by hand was tried with a mouse in the test browser, not with a finger on a phone.
 
-## Bonus world, being built now by Delphine (please pick something else)
-Delphine | boxspy | Cardboard Spy | Stealth past searchlights. A secret agent sneaks through a museum at night under a cardboard box. The child reads the orders and drops the boxes on a coordinate floor, or draws his run as dots on a time and place graph, then presses Go and WATCHES: the lights sweep, he dashes, and wherever a dot is off he freezes and pretends to be a lamp. | 5.G.A.2-1 5.G.A.2-2
+## Bonus world: Cardboard Spy (`boxspy.js`), 2 games
+Delphine | boxspy | Cardboard Spy | Stealth past searchlights. Agent Carton sneaks through a museum under a cardboard box. The child drops boxes on a coordinate floor, or draws his run on a time and place graph, then presses Go and watches the run. Wherever the plan is off he stands in the light and plays a lamp. | 5.G.A.2-1 5.G.A.2-2
+Slugs: cardboard-spy-hide-and-dash (second game for 5.G.A.2-1), cardboard-spy-the-getaway-graph (second game for 5.G.A.2-2).
+Weak or untested:
+- The green line under the stage says the round is won while the run is still playing, so the end of the run is not a surprise on a win.
+- After a miss the run shows the true spot, so a second try can be copied from the picture.
+- The Getaway Graph switches between drawing a graph and reading one. The first reading round (round 2) is a new job without its own opening example.
+- A run that goes back and forth is only straight lines between dots, at whole seconds.
+
+## All worlds
+All 19 games pass check.py and lesson.py. Every world has `ask` stories, `how` and `lesson` lines. Nothing was played by a child or on a real phone.
