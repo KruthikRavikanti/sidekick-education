@@ -36,6 +36,13 @@
       ask: function (G) { return G.r.word === 'fact' ? 'Add the facts about my topic!' : 'Add the reasons for my opinion!'; }, action: 'Serve it!',
       win: function (G) { return 'Yes! ' + G.r.fits.length + ' good ' + G.r.word + 's make a full burger.'; },
       why: function (G) { return G.r.word === 'fact' ? 'A fact belongs only if it tells about the topic on the top bun.' : 'A reason has to say why the opinion is true. A true sentence about something else is not a reason.'; },
+      // the words of the opening example (how: what to do) and of "Let's do one together" (lesson: why it works)
+      how: function (G) { var r = G.r, f = r.word === 'fact'; return [f ? 'Read the top bun first. That is the topic.' : 'Read the top bun first. That is what I think.', { at: 1, say: f ? 'Tap each card that tells about it. It goes in!' : 'Tap each card that says WHY. It goes in!' }, { at: r.fits.length, say: 'The other cards stay out.' }]; },
+      lesson: function (G) {
+        var r = G.r, yes = r.cards[r.fits[0] - 1], no = r.cards[r.trap.concat(r.cards.map(function (c, i) { return i + 1; })).filter(function (v) { return r.fits.indexOf(v) < 0; })[0] - 1], low = function (t) { return (/^I /.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1)).replace(/[.!]$/, ''); }, about = /^All about /.test(r.top) ? low(r.top.slice(10)) : '';
+        if (r.word === 'fact') return ['The topic is ' + (about || 'on the top bun') + '. Is the card about that?', { at: 1, say: '“' + yes + '” Yes! In it goes.' }, { at: r.fits.length, say: '“' + no + '” True, but not about ' + (about || 'the topic') + '. Out!' }];
+        return ['Say the bun, then “because”, then a card.', { at: 1, say: '“Because ' + low(yes) + '.” Yes, that is why!' }, { at: r.fits.length, say: '“Because ' + low(no) + '”? No! That one stays out.' }];
+      },
       steps: function (G, slip) { return (slip ? G.r.trap : G.r.fits).map(function (v) { return { tap: 'c' + v }; }); },
       check: function (r, d) { return d.key === r.fits.join(','); }, trap: function (r, d) { return d.key === r.trap.join(','); },
       scene: function (X) {

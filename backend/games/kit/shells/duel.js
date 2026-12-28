@@ -40,6 +40,14 @@
       ask: function (G) { return G.r.small ? 'Go lower than ' + G.r.rival + '!' : 'Beat ' + G.r.rival + '!'; }, action: 'Duel!',
       win: function (G) { return 'Yes! ' + G.r.best + (G.r.small ? ' is less than ' : ' is greater than ') + G.r.rival + '.'; },
       why: function (G) { return (G.r.small ? 'Smallest' : 'Biggest') + ' digit goes in the place that is worth the most: the one on the left.'; },
+      // the words of the opening example (how: what to do) and of "Let's do one together" (lesson: why it works)
+      how: function (G) { var r = G.r; return ['The dinosaur shows ' + r.rival + '. Your number goes under it.', { at: 1, say: 'Tap a card. It takes the next empty spot.' }, { at: r.m, say: r.best + (r.small ? ' is lower than ' : ' beats ') + r.rival + '. Ready to duel!' }]; },
+      lesson: function (G) {
+        var r = G.r, b = String(r.best), v = String(r.rival), i = 0, top = PLACE[r.m - 1], n = function (d, p) { return d + ' ' + (d === '1' ? PLACE[p].slice(0, -1) : PLACE[p]); }; while (b.charAt(i) === v.charAt(i)) i += 1;
+        var p = r.m - 1 - i, one = b.charAt(i) === '1';
+        return ['The left spot counts ' + top + '. It is worth the most!', { at: 1, say: r.small ? 'So the smallest card goes there. Then the next smallest: ' + b.charAt(1) + '.' : 'So the biggest card goes there. Then the next biggest: ' + b.charAt(1) + '.' },
+          { at: r.m, say: (i ? r.best + ' and ' + r.rival + ' start the same. Then ' : '') + n(b.charAt(i), p) + (r.small ? ' is less than ' : one ? ' beats ' : ' beat ') + n(v.charAt(i), p) + '.' }];
+      },
       steps: function (G, slip) { return String(slip ? G.r.trap : G.r.best).split('').map(function (ch) { return { tap: 'k' + (G.r.cards.indexOf(+ch) + 1) }; }); },
       check: function (r, d) { return d.made === String(r.best); }, trap: function (r, d) { return d.made === String(r.trap); },
       ready: function (r, d) { return d.made.length === r.m; },
