@@ -63,7 +63,7 @@
         say: o.say || (solo ? 'Last bar. You can do it!' : opens ? 'First make the chocolate! Then cut it and share.' : 'Cut the bar with the knife. Tap the rows to give.'),
         hints: hints.slice(0, 3),
         win: solo ? '' : str(o.win || (part ? 'Yes! {' + r.a + '/' + r.b + '} of {' + r.c + '/' + r.d + '} is {' + (r.a * r.c) + '/' + (r.b * r.d) + '}.' : 'Yes! That is {' + r.a + '/' + r.b + '}.')),
-        talk: talk, askNow: function () { return askText; }, comeBack: function () { if (opens && !opened) return; again = this.back = true; },   // after a lesson: the opening step stays if the child has not had it yet, and the help stays on
+        talk: talk, askNow: function () { return askText; }, gated: opens, opening: 3, comeBack: function () { if (opens && !opened) return; again = this.back = true; },   // after a lesson: the opening step stays if the child has not had it yet, and the help stays on
         setup: function (stage, sk) {
           var gate = opens && !again, step = gate ? 0 : 3, scoops = 0, turns = 0, cuts = 1, give = [], won = false, wave = 0, help = again, k, BX = 50, BY = 59.5, BW = 80, BH = 61.2;
           var started = function () { return step === 3; };
@@ -94,7 +94,7 @@
               make.push(stage.sprite({ id: 'flavor' + (i + 1), html: '', w: 16, h: 16, x: 17 + i * 22, y: 104, z: 8, label: f[2] + ' chocolate', tap: function () {
                 if (step !== 2) { tell(step < 1 ? 'First the beans!' : 'First grind them!'); return; }
                 flavor = i; step = 3; sound('yes'); feel('🤩'); make.forEach(function (m) { m.hide(); }); bowl.hide();
-                tools.forEach(function (t) { t.show(); }); ask.set(askText); paint(); bar.pop(); stage.burst(BX, BY, ['✨', '🍫']); opened = true;
+                tools.forEach(function (t) { t.show(); }); ask.set(askText); paint(); bar.pop(); stage.burst(BX, BY, ['✨', '🍫']); opened = true; if (made[index].started) made[index].started();
               } }));
             });
           }

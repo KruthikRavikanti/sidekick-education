@@ -88,7 +88,7 @@
         id: 'stop' + (index + 1), phase: solo ? 'solo' : 'guided', action: 'Drive!', scene: 'paper', height: 126,
         say: o.say || (solo ? 'Last stop. You drive!'
           : gate0 ? 'Choose a color and ring the bell! ' + TODO : TODO),
-        comeBack: function () { if (!opened) return; again = this.back = true; if (!o.say) this.say = TODO; },   // after a lesson the opening step is not asked again, if the child has done it
+        gated: gate0, opening: 1, comeBack: function () { if (!opened) return; again = this.back = true; if (!o.say) this.say = TODO; },   // after a lesson the opening step is not asked again, if the child has done it
         hints: hints.slice(0, 3),
         win: solo ? '' : str(o.win || (r.on ? 'Yes! ' + r.a + ' + ' + r.b + ' = ' + r.ans + '.' + (r.ans > 10 ? ' Ten and ' + (r.ans - 10) + '.' : '') : 'Yes! ' + r.a + ' − ' + r.b + ' = ' + r.ans + '.')),
         setup: function (stage, sk) {
@@ -195,7 +195,7 @@
           // free play: a big bell sits where the ticket machine will be
           var bell = gate ? stage.sprite({ id: 'bell', html: '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:2cqw;background:#ffd45c;border:.4cqw solid ' + K.EDGE + ';border-radius:99px;box-shadow:0 1cqw 0 ' + K.EDGE + ';font:700 4.6cqw/1 Fredoka,sans-serif;color:' + INK + ';cursor:pointer"><span style="font-size:6.4cqw;animation:sk-wiggle .9s ease-in-out infinite">🔔</span>Ring the bell!</div>', w: 76, h: 13, x: 50, y: 115.5, z: 12, label: 'Ring the bell to start the route', tap: function () {
             if (started) return;
-            started = opened = true; bell.hide(); dots.forEach(function (d) { d.hide(); }); dial.show(); less.show(); more.show(); sound('ding'); feel('👀'); ask.set(askText); draw(); line.pop(); busSp.pop();
+            started = opened = true; bell.hide(); dots.forEach(function (d) { d.hide(); }); dial.show(); less.show(); more.show(); sound('ding'); feel('👀'); ask.set(askText); draw(); line.pop(); busSp.pop(); if (made[index].started) made[index].started();
           } }) : null;
           if (gate) { dial.hide(); less.hide(); more.hide(); }
 

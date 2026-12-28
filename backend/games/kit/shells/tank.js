@@ -76,7 +76,7 @@
         demo: !!demo, how: L.how, lines: L.lines, askNow: function () { return r.build ? 'A sea friend needs ' + r.room + ' cubes of water.' + (r.tall != null ? ' The tank must be ' + r.tall + ' tall.' : '') : 'How many cubes fill it?'; },
         id: 'tank' + (index + 1), phase: solo ? 'solo' : 'guided', action: r.build ? 'Fill it!' : 'Pour!', scene: 'paper', height: 124,
         say: o.say || (solo ? 'Last tank. You can do it!' : (gate0 ? 'Pick a friend. Feed it! Then ' : '') + (r.build ? (gate0 ? 'build' : 'Build') + ' a tank that holds the cubes.' : (gate0 ? 'buy' : 'Buy') + ' water for every cube.')),
-        comeBack: function () { if (!opened) return; again = this.back = true; if (!o.say) this.say = TODO; },   // after a lesson the opening step is not asked again, if the child has done it
+        gated: gate0, opening: 2, comeBack: function () { if (!opened) return; again = this.back = true; if (!o.say) this.say = TODO; },   // after a lesson the opening step is not asked again, if the child has done it
         hints: hints.slice(0, 3),
         win: solo ? '' : str(o.win || (r.build ? 'Yes! That tank holds ' + r.room + '.' : 'Yes! ' + r.dims[0] + ' × ' + r.dims[1] + ' × ' + r.dims[2] + ' = ' + r.ans + '.')),
         setup: function (stage, sk) {
@@ -110,7 +110,7 @@
           var pet = stage.sprite({ id: 'pet', emoji: FISH[kind], size: 9.6, x: 86, y: 34, z: 7, hidden: gate, float: true, label: 'Your sea friend', tap: function (sp) {
             if (step !== 1) { if (started() && !won) sp.pop(); return; }
             fed += 1; sp.pop(); sound('pop'); stage.burst(86, 30, ['💧']);
-            if (fed >= 3) { step = 2; opened = true; sound('ding'); feel('😍'); keys.forEach(function (s) { s.show(); }); ask.set(askFor()); } draw();
+            if (fed >= 3) { step = 2; opened = true; sound('ding'); feel('😍'); keys.forEach(function (s) { s.show(); }); ask.set(askFor()); if (made[index].started) made[index].started(); } draw();
           } });
           var keys = [], key = function (id, text, x, w, hot, label, fn, size) { var sp = stage.sprite({ id: id, html: tile(text, hot, size || 4.6), w: w, h: 12, x: x, y: 104, z: 9, hidden: gate, label: label, tap: function () { if (won || !started()) return; fn(); } }); keys.push(sp); return sp; };
           var outs = [];

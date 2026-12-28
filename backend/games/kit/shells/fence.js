@@ -61,7 +61,7 @@
         demo: !!demo, askNow: function () { return askText; }, how: L.how, lines: L.lines,
         id: 'pen' + (index + 1), phase: solo ? 'solo' : 'guided', action: r.around ? 'Build!' : 'Plant!', scene: 'paper', height: 124,
         say: o.say || (solo ? 'Last pen. You can do it!' : gate0 ? 'Pick an animal. Herd them in, then buy the ' + (r.around ? 'fence!' : 'grass!') : TODO),
-        comeBack: function () { if (!opened) return; again = this.back = true; if (!o.say) this.say = TODO; },   // after a lesson the opening step is not asked again, if the child has done it
+        gated: gate0, opening: 4, comeBack: function () { if (!opened) return; again = this.back = true; if (!o.say) this.say = TODO; },   // after a lesson the opening step is not asked again, if the child has done it
         hints: hints.slice(0, 3),
         win: solo ? '' : str(o.win || (r.around ? 'Yes! ' + r.w + ' + ' + r.h + ' + ' + r.w + ' + ' + r.h + ' = ' + r.ans + '.' : 'Yes! ' + r.h + ' × ' + r.w + ' = ' + r.ans + '.')),
         setup: function (stage, sk) {
@@ -98,7 +98,7 @@
           [0, 1, 2].forEach(function (i) {
             herd.push(stage.sprite({ id: 'herd' + (i + 1), emoji: ANIMALS[kind], size: 8.4, x: gate ? 16 + i * 12 : spots[i][0], y: gate ? 92 : spots[i][1], z: 6, hidden: gate, float: i === 1, data: { inPen: !gate }, label: 'An animal. Tap to herd it into the pen.', tap: function (sp) {
               if (step !== 1 || sp.data.inPen) return; sp.data.inPen = true; herded += 1; sp.moveTo(spots[i][0], spots[i][1]); sound('pop'); feel('😀');
-              if (herded >= 3) { step = 2; opened = true; sound('ding'); keys.forEach(function (s) { s.show(); }); ask.set(askText); } draw();
+              if (herded >= 3) { step = 2; opened = true; sound('ding'); keys.forEach(function (s) { s.show(); }); ask.set(askText); if (made[index].started) made[index].started(); } draw();
             } }));
           });
           var key = function (id, text, x, w, hot, label, fn) { return stage.sprite({ id: id, html: tile(text, hot, 4.4), w: w, h: 13, x: x, y: 101, z: 9, hidden: gate, label: label, tap: function () { if (won || !started()) return; fn(); } }); };

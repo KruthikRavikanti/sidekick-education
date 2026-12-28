@@ -94,7 +94,7 @@
         demo: !!demo, askNow: function () { return askFor().replace(/[{}]/g, ''); }, how: L.how, lines: L.lines,
         id: 'snail' + (index + 1), phase: solo ? 'solo' : 'guided', action: r.path ? 'Here!' : 'Race!', scene: 'paper', height: r.path ? 124 : 116,
         say: o.say || (solo ? 'Last one. You can do it!' : r.path ? (gate0 ? 'Pick a racer. Wake it up! Then hop' : 'Hop') + ' to the number on the card.' : (gate0 ? 'Pick a prize. Ring the bell! Then give' : 'Give') + ' the prize to the racer that goes the furthest.'),
-        comeBack: function () { if (!opened) return; again = this.back = true; if (!o.say) this.say = TODO; },   // after a lesson the opening step is not asked again, if the child has done it
+        gated: gate0, opening: 2, comeBack: function () { if (!opened) return; again = this.back = true; if (!o.say) this.say = TODO; },   // after a lesson the opening step is not asked again, if the child has done it
         hints: hints.slice(0, 3),
         win: solo ? '' : str(o.win || (r.path ? 'Yes! That is ' + fmt(r.go) + '.' : 'Yes! ' + fmt(r.vals[r.win]) + ' goes the furthest.')),
         setup: function (stage, sk) {
@@ -126,7 +126,7 @@
             var pet = stage.sprite({ id: 'pet', emoji: RACERS[kind], size: 9.8, x: px(0), y: 65.5, z: 7, hidden: gate, label: 'Your racer', tap: function (sp) {
               if (step !== 1) { if (started() && !won) sp.pop(); return; }
               taps += 1; sp.pop(); sound('pop'); stage.burst(px(0), 58, ['💤']);
-              if (taps >= 3) { step = 2; opened = true; sound('ding'); feel('😍'); keys.forEach(function (s) { s.show(); }); ask.set(askFor()); } draw();
+              if (taps >= 3) { step = 2; opened = true; sound('ding'); feel('😍'); keys.forEach(function (s) { s.show(); }); ask.set(askFor()); if (made[index].started) made[index].started(); } draw();
             } });
             var mini = stage.sprite({ emoji: RACERS[kind], size: 5.4, x: 10, y: 37.5, z: 6, hidden: gate }); mini.el.style.pointerEvents = 'none';
             var tell = stage.sprite({ html: '', w: 17, h: 7.4, x: 50, y: 54, z: 8, hidden: true, label: 'Where the racer is' }); tell.el.style.pointerEvents = 'none';
@@ -196,7 +196,7 @@
             })(k);
             var bell = stage.sprite({ id: 'bell', emoji: '🔔', size: 12, x: 50, y: 100, z: 9, hidden: true, label: 'The start bell', tap: function (sp) {
               if (step !== 1) return; taps += 1; sp.shake(); sound('ding'); runners.forEach(function (q) { q.pop(); });
-              if (taps >= 3) { step = 2; opened = true; sp.hide(); feel('😍'); cards.forEach(function (c) { c.show(); }); ask.set(askFor()); } draw();
+              if (taps >= 3) { step = 2; opened = true; sp.hide(); feel('😍'); cards.forEach(function (c) { c.show(); }); ask.set(askFor()); if (made[index].started) made[index].started(); } draw();
             } });
             begin = function () { runners.forEach(function (c) { c.show(); }); bell.show(); bell.pop(); };
             draw = function () {

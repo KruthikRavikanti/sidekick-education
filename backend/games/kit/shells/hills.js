@@ -61,7 +61,7 @@
         demo: !!demo, askNow: function () { return askText; }, how: L.how, lines: L.lines,
         id: 'road' + (index + 1), phase: solo ? 'solo' : 'guided', action: 'Let go!', scene: 'paper', height: 112,
         say: o.say || (solo ? 'Last road. You can do it!' : gate0 ? 'Pick a car. Rev it, then guess where it rolls!' : TODO),
-        comeBack: function () { if (!opened) return; again = this.back = true; if (!o.say) this.say = TODO; },   // after a lesson the opening step is not asked again, if the child has done it
+        gated: gate0, opening: 2, comeBack: function () { if (!opened) return; again = this.back = true; if (!o.say) this.say = TODO; },   // after a lesson the opening step is not asked again, if the child has done it
         hints: hints.slice(0, 3),
         win: solo ? '' : str(o.win || (r.n % r.step === r.step / 2 ? 'Yes! Halfway rolls forward, to ' + r.ans + '.' : 'Yes! ' + r.n + ' is closer to ' + r.ans + '.')),
         setup: function (stage, sk) {
@@ -91,7 +91,7 @@
           var carSp = stage.sprite({ id: 'car', emoji: CARS[car], size: 8.6, x: X(r.n), y: Y(r.n) - 5, z: 7, hidden: gate, label: 'The car', tap: function (sp) {
             if (step !== 1) { if (started() && !won) { sp.pop(); sound('toot'); } return; }
             revs += 1; sp.shake(); sound('chop'); stage.burst(X(r.n) - 5, Y(r.n) - 4, ['💨']);
-            if (revs >= 3) { step = 2; opened = true; sound('ding'); feel('😀'); signs.forEach(function (s) { s.show(); }); ask.set(askText); } draw();
+            if (revs >= 3) { step = 2; opened = true; sound('ding'); feel('😀'); signs.forEach(function (s) { s.show(); }); ask.set(askText); if (made[index].started) made[index].started(); } draw();
           } });
           var signs = [], signHtml = function (v) { var on = pick === v; return '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;background:' + (on ? '#ffd45c' : '#ffffff') + ';border:.4cqw solid ' + K.EDGE + ';border-radius:2.4cqw;box-shadow:0 .8cqw 0 ' + K.EDGE + ';font:700 ' + (r.step === 100 ? 3.8 : 4.4) + 'cqw/1 Fredoka,sans-serif;color:' + INK + ';cursor:pointer">' + (on ? '<span style="font-size:3.4cqw;line-height:1">🚩</span>' : '') + v + '</div>'; };
           r.valleys.forEach(function (v, i) {

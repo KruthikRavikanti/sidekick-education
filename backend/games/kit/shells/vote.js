@@ -65,7 +65,7 @@
         say: o.say || (solo ? 'Last vote. You can do it!' : opens ? 'Ring the bell! Then build the graph.' : r.scale > 1 ? 'Careful: one square is ' + r.scale + ' votes!' : 'Make a bar for each pet.'),
         hints: hints.slice(0, 3),
         win: solo ? '' : str(o.win || ('Yes! ' + pets.map(function (p, i) { return p + ' ' + r.votes[i]; }).join(', ') + '.')),
-        talk: talk, askNow: function () { return askText; }, comeBack: function () { if (opens && !opened) return; again = this.back = true; },   // after a lesson: the opening step stays if the child has not had it yet, and the help stays on
+        talk: talk, askNow: function () { return askText; }, gated: opens, opening: 1, comeBack: function () { if (opens && !opened) return; again = this.back = true; },   // after a lesson: the opening step stays if the child has not had it yet, and the help stays on
         setup: function (stage, sk) {
           var gate = opens && !again, rings = gate ? 0 : 3, h = [0, 0, 0], won = false, wave = 0, help = again, sorted = teach >= 2, moved = false, k, GX = [26, 50, 74], GB = 103, CH = 3.5;
           var started = function () { return rings >= 3; };
@@ -107,7 +107,7 @@
           K.touch(stage, { x: 14, y: 61, w: 74, h: 46, z: 8, on: function () { return started() && !won; }, tap: function (x, y) { var i = [0, 1, 2].filter(function (k) { return Math.abs(x - GX[k]) <= 7.5; })[0]; return i == null || y < 62 ? null : 'more' + (i + 1); } });
           var bell = gate ? stage.sprite({ id: 'bell', html: '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:2cqw;background:#ffd45c;border:.4cqw solid ' + K.EDGE + ';border-radius:99px;box-shadow:0 1cqw 0 ' + K.EDGE + ';font:700 4.6cqw/1 Fredoka,sans-serif;color:' + INK + ';cursor:pointer"><span style="font-size:6.4cqw;animation:sk-wiggle .9s ease-in-out infinite">🔔</span>Ring!</div>', w: 60, h: 14, x: 50, y: 114, z: 12, label: 'Ring the bell to call the voters', tap: function (sp) {
             if (started()) return; rings += 1; sp.pop(); sound('ding'); stage.burst(50, 41, [pets[rings - 1], pets[rings - 1]]); feel('😀');
-            if (started()) { sp.hide(); keys.forEach(function (s) { s.show(); }); ask.set(askText); } draw(); park.pop(); if (started()) opened = true;
+            if (started()) { sp.hide(); keys.forEach(function (s) { s.show(); }); ask.set(askText); } draw(); park.pop(); if (started()) { opened = true; if (made[index].started) made[index].started(); }
           } }) : null;
           for (k = 0; k < total; k++) stage.sprite({ id: 'star' + k, emoji: tally[k] === undefined ? '⚪' : crowns[k] || '📊', size: 3.8, x: 96.6 - (total - 1 - k) * 5, y: 4.4, z: 6, label: 'Vote ' + (k + 1) });
           var mark = function (good) { if (!example && tally[index] === undefined) tally[index] = good; };
