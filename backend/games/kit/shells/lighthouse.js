@@ -18,18 +18,18 @@
 
   // the northern lights: soft strips along a wave
   var aurora = function (y, amp, h, rgb, op, ph) { var g = P.grad(['rgba(' + rgb + ',0)', 'rgba(' + rgb + ',' + op * 0.5 + ')', 'rgba(' + rgb + ',' + op + ')', 'rgba(' + rgb + ',0)']), s = g.def, x, b, hh; for (x = -1; x < 101; x += 2) { b = y + amp * Math.sin(x * 0.07 + ph) + amp * 0.45 * Math.sin(x * 0.19 + ph * 2); hh = h * (0.68 + 0.32 * Math.sin(x * 0.41 + ph)); s += D.rect(x, b - hh, 2.3, hh, g.url); } return s; };
-  K.look('lighthouse', { world: 'night|none|0||bell|-5', host: '👵', fx: 'whoosh', art: function (p) {
-    var T = p.T, g = P.grad(['#171b5e', '#2c3f9c', '#3a7fb6', '#2b7a97', '#135069']), s = g.def + '<rect width="100" height="' + T + '" fill="' + g.url + '"/>', i;
-    for (i = 0; i < 46; i++) s += D.circ(p.rnd() * 100, p.rnd() * (p.top + 44), 0.14 + p.rnd() * 0.42, '#ffffff', 'opacity="' + (0.35 + p.rnd() * 0.65) + '"');
-    return s + aurora(p.top + 6, 6, 32, '120,255,200', 0.5, 0.4) + aurora(p.top + 16, 5, 26, '196,150,255', 0.4, 2.1);
-  } });
-
   // a lighthouse with a face. Its lamp sits 21.6 above its feet
   var LAMP = 21.6, tower = function (x, y, s, o) {
     var w = function (h) { return 4.7 - h / 17 * 1.5; }, band = function (a, b, c) { return D.poly([[-w(a), -a], [-w(b), -b], [w(b), -b], [w(a), -a]], c); }, g = P.grad(['#cdd9ef', '#ffffff', '#ffffff', '#b9c7e4'], 'flat'), lit = o.lit;
     return P.at(x, y, s, g.def + D.poly([[-4.7, 0], [-3.2, -17], [3.2, -17], [4.7, 0]], g.url) + band(1.8, 5, o.c) + band(14.6, 17, o.c) + (o.old ? band(6.6, 8, o.c) : '') + D.rect(-4.3, -18.7, 8.6, 1.9, '#2a3566', 0.6) + (lit ? D.circ(0, -LAMP, 5.4, '#fff3a6', 'opacity=".5"') : '') + D.rect(-2.8, -24.6, 5.6, 6, lit ? '#fff7c2' : '#50619c', 0.6, 'stroke="#2a3566" stroke-width=".5"') + D.poly([[-3.9, -24.3], [0, -29.6], [3.9, -24.3]], P.dark(o.c, 0.12)) + D.circ(0, -30, 0.8, '#ffd23f')
       + P.face(0, -11.6, 0.82, o.mood || 'happy') + (o.old ? '<path d="M0 -9.4q-1 -1.300 -3 -.5 -1 .5 -1.500 -.2 .2 2 2.400 1.800 1.500 -.2 2.100 -1.100 .6 .9 2.100 1.100 2.200 .2 2.400 -1.800 -.5 .7 -1.500 .2 -2 -.8 -3 .5z" fill="#ffffff" stroke="#c3cbe0" stroke-width=".2"/>' : D.oval(-3, -9.8, 0.8, 0.5, '#ff8fab', 'opacity=".7"') + D.oval(3, -9.8, 0.8, 0.5, '#ff8fab', 'opacity=".7"')), o.more);
   };
+  K.look('lighthouse', { world: 'night|none|0||bell|-5', host: '🌟', fx: 'whoosh', face: function (mood) { return D.circ(50, 32, 27, '#fff3a6', 'opacity="' + (mood === 'yay' ? 0.55 : 0.28) + '"') + tower(50, 108, 3.4, { c: '#ff5d73', lit: true, mood: mood === 'oh' ? 'wow' : 'happy' }); }, art: function (p) {
+    var T = p.T, g = P.grad(['#171b5e', '#2c3f9c', '#3a7fb6', '#2b7a97', '#135069']), s = g.def + '<rect width="100" height="' + T + '" fill="' + g.url + '"/>', i;
+    for (i = 0; i < 46; i++) s += D.circ(p.rnd() * 100, p.rnd() * (p.top + 44), 0.14 + p.rnd() * 0.42, '#ffffff', 'opacity="' + (0.35 + p.rnd() * 0.65) + '"');
+    return s + aurora(p.top + 6, 6, 32, '120,255,200', 0.5, 0.4) + aurora(p.top + 16, 5, 26, '196,150,255', 0.4, 2.1);
+  } });
+
   var rock = function (x, y, w, c) { return D.path('M' + (x - w / 2) + ' ' + (y + 6) + 'q0 -5 ' + w * 0.12 + ' -5.500q' + w * 0.1 + ' -2.500 ' + w * 0.3 + ' -2q' + w * 0.25 + ' -1 ' + w * 0.36 + ' 1.200q' + w * 0.2 + ' .6 ' + w * 0.22 + ' 6.300z', c || '#3c4a80') + D.path('M' + (x - w * 0.34) + ' ' + (y + 0.8) + 'q' + w * 0.2 + ' -2 ' + w * 0.5 + ' -.6', 'none', 'stroke="#7f92d0" stroke-width=".8"'); };
   // a slice of light from a0 to a1 (degrees), and its two bright rays
   var arc = function (x, y, r, a0, a1) { var p = pt(x, y, r, a0), q = pt(x, y, r, a1), d = Math.abs(a1 - a0); return 'L' + p[0].toFixed(2) + ' ' + p[1].toFixed(2) + 'A' + r + ' ' + r + ' 0 ' + (d > 180 ? 1 : 0) + ' ' + (a1 > a0 ? 0 : 1) + ' ' + q[0].toFixed(2) + ' ' + q[1].toFixed(2); };
@@ -71,7 +71,8 @@
             s += ray(gx, gy, r.refLen, c - r.ref / 2, '#ffd9a0') + ray(gx, gy, r.refLen, c + r.ref / 2, '#ffd9a0') + turnArc(gx, gy, 6.5, c - r.ref / 2, c + r.ref / 2, '#ff8a2a', 1.1) + D.circ(gx, gy, 1.5, '#ff8a2a');
             s += ray(mx, my, d.len, 90 - d.a / 2, '#d9fff2') + ray(mx, my, d.len, 90 + d.a / 2, '#d9fff2') + turnArc(mx, my, 6.5, 90 - d.a / 2, 90 + d.a / 2, '#12b88a', 1.1) + D.circ(mx, my, 1.5, '#12b88a');
             s = '<style>@keyframes lhland{from{transform:translate(' + (gx - mx) + 'px,' + (gy - my).toFixed(2) + 'px)}}</style>' + s;
-            if (show && X.started()) s += pill(gx, y0 - 0.6, r.ref + '°', '#ff8a2a', 4.4) + pill(mx, y0 - 0.6, d.a + '°', '#12b88a', 4.4);
+            s += P.plank(gx, y0 + 3.6, 19, 5, 'Grandpa', 3.5) + P.plank(mx, y0 + 3.6, 13, 5, 'you', 3.6);
+            if (show && X.started()) s += pill(gx, y0 - 2.4, r.ref + '°', '#ff8a2a', 4.4) + pill(mx, y0 - 2.4, d.a + '°', '#12b88a', 4.4);
             V.set(s);
           },
           point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved)) || r.ok(d.a)) return null; return d.a < r.to ? [41, 116] : [17, 116]; },
@@ -107,6 +108,7 @@
             // twelve sleepers: the light wakes the ones inside the slice
             for (i = 0; i < 12; i++) { a = i * 30 + 15; p = pt(cx, cy, 24.500, 90 - a); var up = a < d.n; s += '<g opacity="' + (up ? 1 : 0.72) + '">' + D.pic(BAY[i], p[0], p[1], up ? 9 : 7.4, up && (done || look) ? 'class="k-shake" style="animation-iteration-count:infinite"' : '') + '</g>' + (up ? '' : K.txt(p[0] + 4, p[1] - 3, 'z', 3, '#e4f6ff')); }
             s += turnArc(cx, cy, 11, 90, 90 - d.n, '#ff7a3d', 1.4) + ray(cx, cy, R - 1, 90, '#ffffff', 0.8) + ray(cx, cy, R - 1, 90 - d.n, '#fff3a6', 1.2);
+            s += D.text(cx - 6.6, cy - 13, 'start', 3.6, '#ffffff', 'middle', '#1a6a8c');
             // the lighthouse seen from above
             s += D.circ(cx, cy, 6.2, '#3c4a80') + D.circ(cx, cy, 5.2, '#ffffff') + D.circ(cx, cy, 4.2, '#ff5d73') + D.circ(cx, cy, 3, '#ffffff') + D.circ(cx, cy, 2, '#ffe27a', 'class="k-glow"');
             V.set(s); if (d.n > 0 && (show || r.of)) { sign.sprite.show(); sign.set(d.n + '°', show ? (part(d.n) === 'full' ? 'full turn' : part(d.n) ? part(d.n) + ' turn' : '') : '', 5); } else sign.sprite.hide();
@@ -184,6 +186,7 @@
             s += g.def + '<g opacity="' + (done ? 0.55 : 1) + '">' + D.path('M' + (c - R) + ' ' + oy + 'A' + R + ' ' + R + ' 0 0 1 ' + (c + R) + ' ' + oy + 'h-9A' + (R - 9) + ' ' + (R - 9) + ' 0 0 0 ' + (c - R + 9) + ' ' + oy + 'Z', g.url, 'opacity=".94" stroke="#8a5a1a" stroke-width=".5"') + D.rect(c - R, oy - 0.2, 2 * R, 3.4, g.url, 0.8, 'stroke="#8a5a1a" stroke-width=".5"');
             for (i = 0; i <= 180; i += 5) { a = toA(i); p = pt(c, oy, R - 0.4, a); q = pt(c, oy, R - (i % 30 === 0 ? 3.4 : i % 10 === 0 ? 2.6 : 1.5), a); s += D.line(p[0], p[1], q[0], q[1], '#5b3509', i % 30 === 0 ? 0.6 : 0.35); if (i % 30 === 0 && i > 0 && i < 180) { p = pt(c, oy, R - 6, a); s += K.txt(p[0], p[1] + 1.2, i, 3.5, '#5b3509'); } }
             p = pt(c, oy, R - 5, toA(0)); s += K.txt(p[0], oy - 1.2, '0', 3.5, '#5b3509'); p = pt(c, oy, R - 5, toA(180)); s += K.txt(p[0], oy - 1.2, '180', 3.2, '#5b3509') + '</g>';
+            if (!done) s += P.plank(c + (c > 50 ? -13 : 13) * (d.p === 0 ? 1 : 1), oy + 9, 17, 4.4, 'center mark', 2.7);
             // the pier is the first ray; the light is the second one. Both start at the corner
             s += D.rect(0, oy + 3.2, 100, 3, '#5b6aa8', 0) + D.rect(0, oy + 3.2, 100, 0.8, '#8fa0dc', 0) + ray(ox, oy, 50, toA(0), '#ffffff', 1);
             q = Math.sqrt(Math.pow(m[0] - ox, 2) + Math.pow(m[1] - oy, 2)) < 2 ? null : toA(true_); if (q != null) s += ray(ox, oy, 44, q, '#ffb13d', 1.2) + turnArc(ox, oy, 8, toA(0), q, '#ffffff', 1.1);
@@ -234,6 +237,7 @@
             if (done) { p = pt(ox, oy, R * 0.66, r.sum + r.ans / 2); s += D.text(p[0], p[1] + 1.8, r.ans + '°', 5.4, '#0b5a48', 'middle', '#eafff8'); }
             if (W === 90) s += cat(9.2, 50, over && d.n > 0); if (W === 180) s += cat(20, oy + 15, over);
             s += D.circ(ox, oy, 4.2, '#fff3a6', 'opacity=".5"') + D.circ(ox, oy, 2.4, '#ff5d73', 'stroke="#ffffff" stroke-width=".8"');
+            s += W === 360 ? '' : P.plank(W === 90 ? 70 : 82, oy + 3.6, 17, 4.6, 'all ' + W + '°', 3.2);
             // the number sign, where the corner leaves room
             p = [SX, SY]; if (fog) s += D.rect(SX - 16.500, SY - 8, 33, 22, 'rgba(255,247,220,.4)', 4) + K.txt(SX - 11, SY + 10.6, '◀', 4, '#ffffff') + K.txt(SX + 11, SY + 10.6, '▶', 4, '#ffffff'); s += D.rect(p[0] - 14, p[1] - 5.500, 28, 11, '#fff7dc', 2.4, 'stroke="#2ec7a0" stroke-width="1"') + K.txt(p[0], p[1] - 0.8, 'your light', 2.9, '#4a6b60') + K.txt(p[0], p[1] + 4, d.n + '°', 5, '#0b5a48');
             if (show) { q = r.known.concat([done ? r.ans : '?']).join(' + ') + ' = ' + W; s += D.text(W === 360 ? 82 : 50, W === 360 ? 95 : 97.200, q, W === 360 ? 3 : 4.200, '#ffffff', 'middle', '#26356e'); }
@@ -252,7 +256,7 @@
     var of = function (G) { return KIND[G.r.kind]; }, val = function (v, r) { return typeof v === 'function' ? v(r) : v; };
     return K.build('lighthouse', spec, {
       picks: ['🦭', '🐳', '🐧', '🦀', '🐙', '🐬'], pickKey: 'mates', pickLabel: 'Bring this friend', lines: ['Pick a friend for the night!', 'Wake the lighthouse! Tap it 3 times.'], intro: 'Pick a friend. Wake the lighthouse!',
-      host: '👵', hostLabel: 'Granny, the lighthouse keeper', emoji: '🌟', done: 'The sky is dancing for you!', last: 'Last light. You can do it!', askSize: 4.5, cheerAt: [50, 30],
+      host: '🌟', hostLabel: 'Little Light', emoji: '🌟', done: 'The sky is dancing for you!', last: 'Last light. You can do it!', askSize: 4.5, cheerAt: [50, 30],
       read: function (o, name) { if (!KIND[o.kind]) fail('lighthouse', name + ' needs a `kind`: ' + Object.keys(KIND).join(', ')); var r = KIND[o.kind].read(o, function (t) { fail('lighthouse', name + ' ' + t); }); r.kind = o.kind; return r; },
       data: function (G) { return of(G).data(G.r); }, say: function (G) { return val(of(G).say, G.r); }, ask: function (G) { return val(of(G).ask, G.r); }, action: function (G) { return of(G).action; }, win: function (G) { return val(of(G).win, G.r); }, why: function (G) { return val(of(G).why, G.r); },
       steps: function (G, slip) { return of(G).steps(G.r, slip); }, check: function (r, d) { return KIND[r.kind].check(r, d); }, trap: function (r, d) { return KIND[r.kind].trap(r, d); },

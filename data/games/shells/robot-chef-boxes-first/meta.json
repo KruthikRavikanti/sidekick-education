@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.OA.A.1-1",
+  "title": "Robot Chef: Boxes First",
+  "emoji": "🍽️",
+  "premise": "Bolt cooks what the card says. Push the foods together, but cook the inside box first!",
+  "idea": "Numbers are piles of real food, and parentheses, brackets and braces are lunchboxes inside lunchboxes. The child pushes two foods together to do that step. Pushing through a box wall breaks the box, and the pile at the end shows it: 22 crumbs in odd piles where three plates of 10 should be.",
+  "author": "Claude (shell)",
+  "shell": "robotchef"
+}
