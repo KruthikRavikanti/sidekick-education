@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.NBT.A.4-1",
+  "title": "Luge Run: Roll to the Flag",
+  "emoji": "🛷",
+  "premise": "Zoom until the flags are the right distance apart. Then push the sled down to the closest one!",
+  "idea": "The sled sits on a snowy hill between two flags. Zooming changes how far apart the flags are: one whole, one tenth or one hundredth. The top of each hill is halfway, so the closest flag is simply downhill. At another zoom the sled rolls to a real flag that answers another question.",
+  "author": "Claude (shell)",
+  "shell": "luge"
+}
