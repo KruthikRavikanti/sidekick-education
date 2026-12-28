@@ -16,7 +16,7 @@ Sidekick.game(Sidekick.shell({
     { kind: "grow", eq: "? = 3 + 6", trap: 3, ask: "Noodle is alone against 3 + 6. Stretch him!" },
     { alt: [
       { kind: "grow", eq: "4 + 5 = ? + 3", trap: 9, ask: "Noodle has a 3 with him. How long must he be?" },
-      { kind: "grow", eq: "6 = 6 + ?", trap: 6, ask: "The 6 has a 6 already. How long must Noodle be?" },
+      { kind: "grow", eq: "6 = 6 + ?", trap: 6, ask: "One 6 on each side already! How long must Noodle be?" },
       { kind: "grow", eq: "? + 4 = 2 + 6", trap: 8, ask: "Noodle has a 4 with him. How long must he be?" }
     ] }
   ],

@@ -135,7 +135,7 @@
     A.rest = function () { A.token += 1; A.phase = 'rest'; A.shift = 0; A.goal = 0; A.tense = 0; A.fall = 0; A.wet = 0; A.jolt = 0; A.lined = false; A.hedge = 0; if (cal) A.paint(); };
     // pull! diff is right take away left. done(sign) runs when it is over
     A.pull = function (diff, wait, done, line) {
-      var t = A.token += 1, on = function (ms, fn) { if (cal) { if (t === A.token) fn(); return; } X.sk.after(wait + ms, function () { if (t === A.token) fn(); }); }, s = Math.sign(diff), lose = A.dogs.filter(function (g) { return g.side === -s; })[0], W0 = lose ? Math.min(lose.n * A.u, 26) : 6;
+      A.rest(); var t = A.token += 1, on = function (ms, fn) { if (cal) { if (t === A.token) fn(); return; } X.sk.after(wait + ms, function () { if (t === A.token) fn(); }); }, s = Math.sign(diff), lose = A.dogs.filter(function (g) { return g.side === -s; })[0], W0 = lose ? Math.min(lose.n * A.u, 26) : 6;
       if (line) A.lined = true; A.hedge = 1; if (A.again) A.again(); var lag = line ? 900 : 0;
       on(lag + 40, function () { A.phase = 'hold'; sound('tick'); if (A.again) A.again(); });
       if (!s) { on(lag + 900, function () { A.phase = 'still'; A.tense = 1; A.lean = 0; if (A.again) A.again(); done(0); }); return; }
@@ -177,6 +177,8 @@
   var fun = function (X, A, extra) { var S0 = { mad: -1 }; S0.tap = function (x, y) { var i, hit = extra && extra(x, y); if (hit) return hit; for (i = 0; i <= Math.min(4, X.index); i++) if (!X.nocats && Math.abs(CATS[i][0] - x) < 5.5 && Math.abs(FENCE - 6 - y) < 5.5) { S0.mad = i; sound('no'); fx.note(X.stage, CATS[i][0], FENCE - 10, 'hiss!', '#ffd9a0'); X.sk.after(900, function () { S0.mad = -1; X.draw(); }); X.draw(); return undefined; }
     for (i = 0; i < A.length; i++) { var a = A[i], g; if (Math.abs(x - 50) < 9 * a.k && Math.abs(y - a.y - 1) < 7 * a.k) { sound('pop'); fx.boom(X.stage, 'bubble', x, y - 2, { n: 9 }); return undefined; } if (Math.abs(x - 50) < 7 && Math.abs(y - a.eq) < a.r + 2) { sound('ding'); a.lean = 9; return undefined; } g = a.dogs.filter(function (g) { var s = g.side * (x - 50) - a.g0 - g.p.x, y1 = a.y - g.p.y; return s > -3 && s < g.n * a.u + 1 && y > y1 - 15 * a.h && y < y1 + 2; })[0]; if (g) { sound('toot'); a.jolt = Math.max(a.jolt, 0.5); fx.note(X.stage, 50 + g.side * (a.g0 + g.p.x + g.n * a.u / 2), a.y - g.p.y - 15 * a.h, g.n > 6 ? 'WOOOOF!' : g.n > 2 ? 'woof!' : 'yip!', '#ffffff'); return undefined; } } return null; }; return S0; };
   var nap = function (X, to, k, then) { fx.fly(X.stage, '', [108, 30], to, { html: '<svg viewBox="-6 -6 12 12" style="width:100%">' + STYLE + fly(k) + '</svg>', size: 11, ms: 1100, high: 12, then: then }); };
+  // both sides pull the same, so both sides get the same prize
+  var prize = function (X, y) { [22, 78].forEach(function (x, i) { X.sk.after(250 + i * 200, function () { fx.fly(X.stage, X.pick(), [50, y - 34], [x, y - 12], { size: 11, ms: 700, high: 12, spin: 360, then: function () { sound('pop'); fx.boom(X.stage, 'star', x, y - 12, { n: 9 }); } }); }); }); };
   var int = function (v, a, b) { return typeof v === 'number' && v % 1 === 0 && v >= a && v <= b; };
 
   /* ------------------------------------------------------------ the four games */
@@ -222,7 +224,7 @@
           },
           point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved)) || state !== 'rest') return null; var sum = total(), i; if (sum === r.total) return null; i = sum < r.total ? r.good.filter(function (k) { return d.t.indexOf(k) < 0; })[0] : d.t[d.t.length - 1]; return i == null ? null : [spots[i][0] + 2, spots[i][1] + 5]; },
           miss: function () { var sum = total(); state = 'pull'; X.say(sum > r.total ? 'Your side pulls ' + sum + '. Way too strong!' : 'Your side pulls only ' + sum + '. Hold on!'); A.pull(sum - r.total, 0, function (s) { X.say(s > 0 ? 'Splash! The left side gets a bath.' : 'Splash! Your side gets a bath.'); X.draw(); }); X.later(5400, function () { still(); X.say(X.askFor()); }); },
-          win: function () { state = 'win'; X.say('Shh! Both sides pull ' + r.total + '. It stays so still...'); A.pull(0, 0, function () { nap(X, [50, EQ - 8.4], X.index + 1, function () { landed = true; A.extra = P.at(50, EQ - 8.4, 1, fly(X.index + 1, true)); sound('ding'); fx.boom(st, 'petal', 50, EQ - 6, { n: 26 }); fx.boom(st, 'ring', 50, EQ, { colors: ['#fff2b0'], size: 1.3 }); X.say('A butterfly can nap on it!'); X.draw(); }); }); X.memo.naps = (X.memo.naps || 0) + 1; }
+          win: function () { state = 'win'; X.say('Shh! Both sides pull ' + r.total + '. It stays so still...'); A.pull(0, 0, function () { nap(X, [50, EQ - 8.4], X.index + 1, function () { landed = true; A.extra = P.at(50, EQ - 8.4, 1, fly(X.index + 1, true)); sound('ding'); fx.boom(st, 'petal', 50, EQ - 6, { n: 26 }); fx.boom(st, 'ring', 50, EQ, { colors: ['#fff2b0'], size: 1.3 }); X.say('A butterfly can nap on it! A prize for both sides.'); X.draw(); prize(X, Y); }); }); X.memo.naps = (X.memo.naps || 0) + 1; }
         };
       }
     },
@@ -260,7 +262,7 @@
         var F = fun(X, A); K.touch(st, { x: 1, y: 27, w: 98, h: 72, z: 7, on: function () { return X.started() && !X.won(); }, tap: F.tap }); run(X, A);
         // all three ropes, one after the other
         var go = function (won) {
-          busy = true; shown = true; r.ropes.forEach(function (q, i) { A[i].pull(q.b - q.a, i * 1250, function (s) { seen[i] = s; X.say(s ? 'Splash! ' + show(q.l) + ' is not the same as ' + show(q.r) + '.' : 'Shh! ' + q.text + ' is so still.'); var sp = st.zones['lane' + i].sprites[0], p = perch(i); if (s) { if (sp) { sp.moveTo(50 - s * 30, p[1] + 2); sp.shake(); sound('no'); } } else { sound('ding'); if (sp) { sp.set({ html: '<svg viewBox="-6 -6 12 12" style="width:100%;height:100%;overflow:visible">' + STYLE + fly(B.indexOf(sp), true) + '</svg>', w: 11, h: 11 }); fx.boom(st, 'petal', p[0], p[1], { n: 12 }); } } X.draw(); }); });
+          calm(); busy = true; shown = true; r.ropes.forEach(function (q, i) { A[i].pull(q.b - q.a, i * 1250, function (s) { seen[i] = s; X.say(s ? 'Splash! ' + show(q.l) + ' is not the same as ' + show(q.r) + '.' : 'Shh! ' + q.text + ' is so still.'); var sp = st.zones['lane' + i].sprites[0], p = perch(i); if (s) { if (sp) { sp.moveTo(50 - s * 30, p[1] + 2); sp.shake(); sound('no'); } } else { sound('ding'); if (sp) { sp.set({ html: '<svg viewBox="-6 -6 12 12" style="width:100%;height:100%;overflow:visible">' + STYLE + fly(B.indexOf(sp), true) + '</svg>', w: 11, h: 11 }); fx.boom(st, 'petal', p[0], p[1], { n: 12 }); } } X.draw(); }); });
           return fx.calm ? 0 : 1250 * 2 + 1500;
         };
         return {
@@ -276,7 +278,7 @@
           },
           point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved)) || busy) return null; var i, k; for (i = 0; i < 3; i++) if (d.b[i] && !r.yes[i]) return [52, EQ[i] - 2]; for (i = 0; i < 3; i++) if (r.yes[i] && !d.b[i]) { for (k = 0; k < 3; k++) if (!B[k].zone) return [home[k][0] + 2, home[k][1] + 4]; } return null; },
           miss: function () { var ms = go(false); X.later(ms, function () { var over = r.ropes.filter(function (q, i) { return d.b[i] && !r.yes[i]; }).length; X.say(over ? 'A butterfly got splashed. It wants a still rope!' : 'One still rope has no butterfly yet.'); }); X.later(ms + 3600, function () { calm(); X.say(X.askFor()); }); },
-          win: function () { X.say('Here we go...'); X.sk.after(go(true) + 200, function () { X.say('Every butterfly has a quiet bed!'); fx.boom(st, 'petal', 50, 60, { n: 40, size: 1.3 }); }); X.memo.naps = (X.memo.naps || 0) + 1; }
+          win: function () { X.say('Here we go...'); X.sk.after(go(true) + 200, function () { X.say('Every butterfly has a quiet bed!'); fx.boom(st, 'petal', 50, 60, { n: 40, size: 1.3 }); prize(X, 74); }); X.memo.naps = (X.memo.naps || 0) + 1; }
         };
       }
     },
@@ -318,7 +320,7 @@
           },
           point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved)) || state !== 'rest' || d.n === r.ans) return null; var t = tail(); if (!d.moved && t) return [t[0] + 2, t[1] + 6]; return d.n < r.ans ? [76, 116] : [30, 116]; },
           miss: function () { var df = sum() - r.total; state = 'pull'; X.say('Noodle\'s side pulls ' + sum() + '. The other side pulls ' + r.total + '.'); A.pull(df * sg, 0, function () { X.say(df > 0 ? 'Splash! Noodle is too long.' : 'Splash! Noodle needs more stripes.'); X.draw(); }, r.rows); X.later(r.rows && !fx.calm ? 6400 : 5400, function () { still(); X.say(X.askFor()); }); },
-          win: function () { state = 'win'; X.say(r.rows ? 'Everybody in line! Let us see...' : 'Shh! ' + r.total + ' and ' + r.total + '. It stays so still...'); A.pull(0, 0, function () { var y = A.lined && !big ? Y - 30 : EQ; nap(X, [50, y - 8.4], X.index + 1, function () { landed = true; A.extra = P.at(50, y - 8.4, 1, fly(X.index + 1, true)); sound('ding'); fx.boom(st, 'petal', 50, y - 6, { n: 26 }); X.say('Good dog, Noodle! Exactly ' + r.ans + '.'); X.draw(); }); }, r.rows); X.memo.naps = (X.memo.naps || 0) + 1; }
+          win: function () { state = 'win'; X.say(r.rows ? 'Everybody in line! Let us see...' : 'Shh! ' + r.total + ' and ' + r.total + '. It stays so still...'); A.pull(0, 0, function () { var y = A.lined && !big ? Y - 30 : EQ; nap(X, [50, y - 8.4], X.index + 1, function () { landed = true; A.extra = P.at(50, y - 8.4, 1, fly(X.index + 1, true)); sound('ding'); fx.boom(st, 'petal', 50, y - 6, { n: 26 }); X.say('Good dog, Noodle! Exactly ' + r.ans + '.'); X.draw(); prize(X, Y); }); }, r.rows); X.memo.naps = (X.memo.naps || 0) + 1; }
         };
       }
     },
@@ -356,7 +358,7 @@
           },
           point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved)) || state !== 'rest' || d.n === r.ans) return null; return d.n < r.ans ? [40, 114] : [85, 115]; },
           miss: function () { var v = d.n * r.b, df = v - r.total; state = 'pull'; X.say('Everybody in line! ' + v + ' against ' + r.total + '.'); A.pull(df * sg, 0, function () { X.say(df > 0 ? 'Splash! Too many dogs.' : 'Splash! Not enough dogs.'); X.draw(); }, true); X.later(fx.calm ? 5400 : 6400, function () { still(); X.say(X.askFor()); }); },
-          win: function () { state = 'win'; X.say('Everybody in line! Let us see...'); A.pull(0, 0, function () { var y = Y - 30; nap(X, [50, y - 8.4], X.index + 1, function () { landed = true; A.extra = P.at(50, y - 8.4, 1, fly(X.index + 1, true)); sound('ding'); fx.boom(st, 'petal', 50, y - 6, { n: 26 }); X.say('Exactly as long! ' + r.total + ' and ' + r.total + '.'); X.draw(); }); }, true); X.memo.naps = (X.memo.naps || 0) + 1; }
+          win: function () { state = 'win'; X.say('Everybody in line! Let us see...'); A.pull(0, 0, function () { var y = Y - 30; nap(X, [50, y - 8.4], X.index + 1, function () { landed = true; A.extra = P.at(50, y - 8.4, 1, fly(X.index + 1, true)); sound('ding'); fx.boom(st, 'petal', 50, y - 6, { n: 26 }); X.say('Exactly as long! ' + r.total + ' and ' + r.total + '.'); X.draw(); prize(X, Y); }); }, true); X.memo.naps = (X.memo.naps || 0) + 1; }
         };
       }
     }
@@ -366,7 +368,7 @@
   S.shell.add('tugwar', function (spec) {
     SKY = LOOKS[spec.sky] ? spec.sky : 'park';
     var via = function (name) { return function (G, slip) { var v = MODES[G.r.kind][name]; return typeof v === 'function' ? v(G, slip) : v; }; };
-    return K.build('tugwar', spec, {
+    var cfg = {
       picks: STAR, pickKey: 'prizes', pickLabel: 'The winners get this', lines: ['What do the winners get?', 'Pull Noodle\'s tail 3 times!'], intro: 'Pick a prize. Then pull a tail!',
       host: '🐶', hostLabel: 'Noodle the very long dog', emoji: '🐶', done: 'Not one wiggle!', last: 'Last rope. You can do it!', askSize: 4.5, cheerAt: [50, 31],
       read: function (o, name) { if (!MODES[o.kind]) fail('tugwar', name + ' needs `kind`: ' + Object.keys(MODES).join(', ')); var r = MODES[o.kind].read(o, name); r.kind = o.kind; return r; },
@@ -376,14 +378,15 @@
         var st = X.stage, W = K.view(X, 0, 26, 100, 98, 4, true), tugs = 0, h, draw, win;
         // the warm-up: Noodle gets longer with every pull, until his tail comes back in on the other side
         X.play({ html: '<div style="width:100%;height:100%"></div>', w: 34, h: 30, x: 74, y: 76, label: 'Noodle the long dog', hand: [66, 84], onTap: function (n) { tugs = n; fx.boom(st, 'star', 74, 66, { n: 6 + n * 5 }); fx.note(st, 70, 54, ['longer!', 'looonger!', 'loooooong!'][n - 1], '#ffffff'); } });
-        h = MODES[X.r.kind].scene(X); fx.weather(st, SKY === 'snow' ? 'snow' : 'bubbles', { rate: SKY === 'snow' ? 0.5 : 0.35, z: 2 }); draw = h.draw; win = h.win;
+        h = MODES[X.r.kind].scene(X); var last = X.r.kind === 'judge' ? 4400 : X.r.rows ? 3900 : 2800; cfg.finale = last + 500; fx.weather(st, SKY === 'snow' ? 'snow' : 'bubbles', { rate: SKY === 'snow' ? 0.5 : 0.35, z: 2 }); draw = h.draw; win = h.win;
         h.draw = function () {
           if (X.started()) { W.set(''); draw(); return; } var big = X.step() === 1, n = [3, 6, 9, 13][tugs];
           W.set(STYLE + cats(X, 'rest', -1) + D.rect(-4, 88, 108, 4, (LOOKS[SKY] || LOOKS.park).dock[0], 0.6) + D.rect(-4, 91.4, 108, 2, P.dark((LOOKS[SKY] || LOOKS.park).dock[1], 0.3)) + '<g class="k-bob">' + P.at(big ? 62 - n * 4.4 * (n > 9 ? 0.72 : 1) : 26, 88, 1, dog(big ? n : 9, big ? 7.4 : 6.4, { h: 2.1, noodle: true, tag: false, mood: tugs > 2 ? 'wow' : tugs ? 'yay' : 'idle' })) + '</g>' + (tugs > 2 ? P.at(-28, 88, 1, dog(4, 7.4, { h: 2.1, noodle: true, tag: false }).replace(/<g class="tw-head">.*$/, '')) : '') + (X.step() ? D.pic(X.pick(), 84, 43, 10, 'class="k-bob"') : ''));
         };
-        h.win = function () { win(); if (X.index === X.total - 1) X.sk.after(2600, function () { fx.finale(X, ['#ff8fc0', '#7fd6ff', '#ffd23f']); [0, 1, 2, 3, 4].forEach(function (k) { fx.fly(st, '', [12 + k * 19, 50], [20 + k * 15, 20 - k % 2 * 10], { html: '<svg viewBox="-6 -6 12 12" style="width:100%">' + STYLE + fly(k) + '</svg>', size: 12, ms: 1800, high: 10 }); }); }); };
+        h.win = function () { win(); if (X.index === X.total - 1) X.sk.after(last, function () { fx.finale(X, ['#ff8fc0', '#7fd6ff', '#ffd23f']); [0, 1, 2, 3, 4].forEach(function (k) { fx.fly(st, '', [12 + k * 19, 50], [20 + k * 15, 20 - k % 2 * 10], { html: '<svg viewBox="-6 -6 12 12" style="width:100%">' + STYLE + fly(k) + '</svg>', size: 12, ms: 1800, high: 10 }); }); }); };
         return h;
       }
-    });
+    };
+    return K.build('tugwar', spec, cfg);
   });
 })();

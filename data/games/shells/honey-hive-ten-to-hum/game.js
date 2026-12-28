@@ -11,9 +11,9 @@ Sidekick.game(Sidekick.shell({
   tag: "takes_one_from_the_ones",
   rounds: [
     { kind: "hum", n: 62, ask: "62 bees are home. 10 go down to hum. How many stay?" },
-    { kind: "hum", n: 35, ask: "Mumble yawns, but no sleep. 35 bees are home. 10 go down!" },
-    { kind: "hum", n: 70, ask: "Now a mouse woke him up! 70 bees are home. 10 go down." },
-    { kind: "hum", n: 14, ask: "It is a small hive tonight: 14 bees. 10 go down to hum." },
+    { kind: "hum", n: 35, ask: "Still awake! 35 bees are home. 10 go down. How many stay?" },
+    { kind: "hum", n: 70, ask: "A mouse woke him! 70 bees are home. 10 go down. How many stay?" },
+    { kind: "hum", n: 14, ask: "A tiny hive! 14 bees are home. 10 go down. How many stay?" },
     { alt: [
       { kind: "hum", n: 91, ask: "91 bees are home. 10 go down to hum. How many stay?" },
       { kind: "hum", n: 48, ask: "48 bees are home. 10 go down to hum. How many stay?" },
