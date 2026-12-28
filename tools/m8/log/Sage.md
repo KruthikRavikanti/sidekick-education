@@ -44,3 +44,5 @@ spots in one frame and a glitchy twin pops up; leave a frame empty and it blinks
 Built, 2 games: One Frame, One Spot (8.F.A.1-1) and Catch the Twin (8.F.A.1-2). A child poses clay by tapping, dragging or squashing, presses Play and watches
 the film run twice. Smudge puts on one more thing to wear after every round.
 Weak: the film moves only up and down. Two of the five rounds in the first game follow a script, the other three are repairs.
+
+All my worlds are saved. In Salsa on the Receipt only a tap on the sign itself flips it now. Nothing of mine is half done.
