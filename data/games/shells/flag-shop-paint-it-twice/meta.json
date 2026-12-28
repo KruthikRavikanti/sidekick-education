@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.NF.B.4-2",
+  "title": "Flag Shop: Paint It Twice",
+  "emoji": "🚩",
+  "premise": "Roll yellow across. Roll blue down. Painted twice turns green! Nibbles the goat eats any flag with a silly tag.",
+  "idea": "The child rolls yellow paint across 2/3 of a flag and blue paint down 4/5 of it. The part painted twice turns green, 2 boxes wide and 4 tall out of 3 by 5. Then the number tiles of the two fractions are dragged onto the tag, so tops times tops is the green part and bottoms times bottoms is every box.",
+  "author": "Claude (shell)",
+  "shell": "flagshop"
+}
