@@ -35,3 +35,8 @@ Hugo | goosetuba | Goose in the Tuba | A goose is stuck in a giant tuba. Every v
 - Just the Right Length (5.NBT.B.7-1): add decimals to a tuba that has a length already; two rounds start with every loop open and need subtraction.
 - Big Loops, Tiny Loops (4.NF.C.5-2): tenths and hundredths of a meter as fractions.
 - Weak or untested: the synth was never heard by a person. Differences under 0.04 m would not show on the staff, so a small miss is drawn a bit bigger than it is. A child can also win by trying all the valves (16 to 32 ways).
+
+## After the 2:50 news
+- Taps now land on the real thing: a tower scoop in Ice Cream Truck, a hung drum and the band itself in Marching Band. The rope, the rows and the jump are dragged; a tap on empty ground does nothing.
+- For the lead: check.py sometimes says "The AudioContext was not allowed to start" when several checks run side by side. It also hits firefly and elephantspa, and it is gone when a game is checked alone. No game was changed for it.
+- Nothing claimed any more. All my worlds are saved.
