@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.G.A.1-3",
+  "title": "Choreo: Never Cross",
+  "emoji": "🚁",
+  "premise": "Two lanes of dancers move as one. Set lane 2 so the light beams never cross, even across the whole city.",
+  "idea": "After the move the child sets both ends of the second lane with counted light poles. Then the drone climbs and both lanes turn into beams across the city: equal ends never meet, unequal ends visibly crash, so parallel is something the child tests.",
+  "author": "Claude (shell)",
+  "shell": "choreo"
+}
