@@ -9,3 +9,4 @@
 - Round keys and all game keys work as before (flavors, maker, customers, rides). New: picks. Sums that make a case of 100 (add over 99) work too, but no game uses them yet.
 - Weak: the label is still two drums. They come last, they are big, and a finger rolls them, but it is a dial.
 - FEEL: candy-factory-seal-a-box, is one sweep of ten candies nice, or should they go in faster?
+- Checked: check.py twice on all four games, lesson.py, the opening examples (12 to 15 s), and real finger sweeps and drags by hand script.
