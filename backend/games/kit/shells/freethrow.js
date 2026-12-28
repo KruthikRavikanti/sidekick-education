@@ -161,7 +161,7 @@
     // ---------------------------------------------------------------- build the experiment
     sim: {
       read: function (o, n) { if (!(o.p > 0 && o.p < 1) || nice(o.p * 10) % 1 || !int(o.k) || o.k < 1 || o.k > 4 || !o.what) fail('freethrow', n + ' needs `p` in tenths, `k` (1 to 4) and `what`'); return { p: o.p, k: o.k, day: o.day || 'shot', what: o.what, icon: o.icon || '', c: nice(Math.pow(o.p, o.k)) }; },
-      TR: [3, 10, 50, 200], data: function (r) { return { p: r.p === 0.1 ? 0.3 : 0.1, k: r.k === 1 ? 2 : 1, t: 0 }; }, action: 'Run the simulation', say: function (r) { return 'Paint the wheel. Set the spins in one trial. Then set how many trials.'; },
+      TR: [3, 10, 50, 200], data: function (r) { return { p: r.p === 0.1 ? 0.3 : 0.1, k: r.k === 1 ? 2 : 1, t: 0 }; }, action: 'Run the trials', say: function (r) { return 'Paint the wheel. Set the spins in one trial. Then set how many trials.'; },
       ask: function (r, o) { return o.q || 'Build a simulation for this.'; },
       check: function (r, d) { return Math.abs(d.p - r.p) < 1e-6 && d.k === r.k && d.t >= 2; }, trap: function (r, d) { return Math.abs(d.p - r.p) < 1e-6 && d.k === r.k && d.t === 0; },
       win: function (r) { return 'One trial is ' + r.k + ' spins. Many trials make the answer steady: close to ' + f2(r.c) + '.'; }, why: function () { return 'The model is right, but 3 trials can say almost anything. Run at least 50.'; },
@@ -219,7 +219,7 @@
               var y = py(i), yb = by(i), k, l = KIND.fake.len(q, d.sel[i]), c = BOTS[(i + X.index) % 5], big1 = l === q.max; s += D.rect(2, y, 96, ph, PANEL, 2.2, 'stroke="' + (hurt === i ? T.warn : d.stamp === i ? '#ff4d4d' : 'rgba(255,255,255,.3)') + '" stroke-width="' + (d.stamp === i || hurt === i ? 0.9 : 0.3) + '"') + '<g' + (hurt === i ? ' class="k-shake"' : '') + '>' + P.robot(10, y + ph * 0.72, m === 2 ? 0.72 : 0.56, c, hurt === i ? 'sad' : X.won() ? (i === r.fk ? 'wow' : 'happy') : 'happy') + '</g>' + K.txt(10, y + ph - 2, r.names[i], 3.2, '#ffffff');
               if (l) s += D.rect(bx(d.sel[i]) - 1.9, yb - 3, (l - 1) * 3.24 + 3.8, 6, T.acc, 1.4, 'opacity="' + (big1 && show ? 0.95 : 0.6) + '"');
               for (k = 0; k < 24; k++) s += q.s.charAt(k) === '1' ? D.circ(bx(k), yb, 1.4, BALL, 'stroke="#ffffff" stroke-width=".25"') : D.circ(bx(k), yb, 1.25, '#1f2f55', 'stroke="#ffffff" stroke-width=".45"');
-              s += K.txt(19, y + ph - (m === 2 ? 6 : 3.4), l ? 'streak of ' + l : 'longest streak?', 3.7, l ? (big1 && show ? T.good : T.acc) : T.soft, 'start') + (i === 0 ? D.circ(20.6, y + 3.6, 1.2, BALL) + K.txt(22.8, y + 4.7, 'heads', 2.9, T.soft, 'start') + D.circ(36, y + 3.6, 1.1, '#1f2f55', 'stroke="#ffffff" stroke-width=".4"') + K.txt(38.2, y + 4.7, 'tails', 2.9, T.soft, 'start') : '');
+              s += K.txt(19, y + ph - (m === 2 ? 6 : 3.4), l ? 'streak of ' + l : 'longest streak?', 3.7, l ? (big1 && show ? T.good : T.acc) : T.soft, 'start') + (i === 0 ? D.circ(20.6, y + 3.6, 1.2, BALL) + K.txt(22.8, y + 4.7, 'heads', 3.3, T.soft, 'start') + D.circ(36, y + 3.6, 1.1, '#1f2f55', 'stroke="#ffffff" stroke-width=".4"') + K.txt(38.2, y + 4.7, 'tails', 3.3, T.soft, 'start') : '');
             }); V.set(s);
           },
           point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null; for (var i = 0; i < m; i++) if (KIND.fake.len(r.sheets[i], d.sel[i]) !== r.sheets[i].max) { var z = r.sheets[i].runs.filter(function (q) { return q[1] === r.sheets[i].max; })[0]; return [bx(z[0] + z[1] / 2) + 1, by(i) + 6]; } return d.stamp !== r.fk ? [56, 114] : null; },
@@ -268,7 +268,9 @@
             // the bench: one more robot shows up for every test that is done
             for (var s = '', i = 0, n = X.index + 1; i < n; i++) s += '<g' + (X.won() ? ' class="k-bob" style="animation-delay:-' + i * 0.3 + 's;animation-duration:.8s"' : '') + '>' + P.robot(50 + (i - (n - 1) / 2) * 12, 124.6, 0.42, BOTS[(i + 1) % 5], X.won() ? 'happy' : 'wow') + '</g>'; C.set(s); H.draw();
           },
-          point: H.point, miss: H.miss, win: function () { H.win(); if (X.index === X.total - 1) fx.finale(X, [BALL, T.acc, T.acc2, '#ffffff']); }
+          point: H.point, miss: H.miss, win: function () { H.win(); if (X.index !== X.total - 1) return; fx.finale(X, [BALL, T.acc, T.acc2, '#ffffff']); if (fx.calm) return;
+            // closing time: one robot after the other gets its dunk. The last one never comes down
+            [0, 1, 2, 3, 4].forEach(function (i) { var x = 50 + (i - 2) * 12, up = i === 4; X.sk.after(1500 + i * 420, function () { sound(up ? 'toot' : 'pop'); fx.fly(st, '', [x, 116], up ? [70, -22] : [84, 46], { size: 17, high: up ? 4 : 26, ms: up ? 1500 : 620, spin: up ? 0 : 360, html: '<svg viewBox="-9 -18 18 20" style="width:100%;height:100%;overflow:visible">' + P.robot(0, 0, 0.78, BOTS[(i + 1) % 5], 'wow') + D.circ(6, -17, 2.6, BALL) + (up ? D.path('M-2.4 0q2.4 9 2.4 9t2.4 -9z', '#ffb02e') : '') + '</svg>', then: function () { if (up) return; sound('chop'); fx.shake(st, 1.2); fx.boom(st, 'spark', 84, 46, { n: 18, colors: [BALL, '#ffffff'] }); fx.note(st, 78, 38, ['DUNK', 'BONK', 'SWISH', 'WHOOPS'][i], '#ffb11f'); } }); }); }); }
         };
       }
     });

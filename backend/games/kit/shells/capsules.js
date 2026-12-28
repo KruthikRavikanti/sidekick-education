@@ -247,7 +247,7 @@
         X.g(st.sprite({ id: 'badge', kind: 'badge', drag: true, zone: 'desk', x: 15, y: 107.4, z: 15, w: 11.4, h: 11.4, label: 'The detective badge', html: '<svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="5.600" fill="#ffffff" stroke="#14181f" stroke-width=".7"/><circle cx="5.200" cy="5" r="2.300" fill="#bfe0fb" stroke="#14181f" stroke-width=".8"/><path d="M6.900 6.800l2.300 2.500" stroke="#ff4f8b" stroke-width="1.300" stroke-linecap="round"/></svg>' }));
         X.key('crank', 'Crank 10 times', 63, 64, true, 'Turn the hidden machine ten times', function () { if (d.n >= 100) { sound('no'); X.say('A hundred turns! That is plenty. Who is it?'); return; } var from = d.n, i; d.n += 10; d.moved = true; open = false; blame = -1; sound('chop'); pop = r.list[d.n - 1]; for (i = 0; i < 5; i++) (function (j) { X.sk.after(j * 70, function () { fx.boom(st, 'spark', 50 + (j - 2) * 3, 55, { n: 4, colors: [COL[r.list[from + j * 2]], '#ffffff'], size: 0.8 }); }); })(i); }, 4.6, 107.4);
         K.touch(st, { x: 28, y: 27, w: 44, h: 31, z: 8, on: function () { return X.started() && !X.won(); }, tap: 'crank', up: 'crank', down: 'crank', left: 'crank', right: 'crank' });
-        var bar = function (c, t, x, y, w, h, words) { var a = x, s = ''; c.forEach(function (v, k) { var q = v / t * w; if (q > 0) s += D.rect(a, y, q, h, COL[k], 0.7) + (words && q > 7 ? K.txt(a + q / 2, y + h * 0.72, v, h * 0.62, '#ffffff') : ''); a += q; }); return s; };
+        var bar = function (c, t, x, y, w, h, words) { var a = x, s = ''; c.forEach(function (v, k) { var q = v / t * w; if (q > 0) s += D.rect(a, y, q, h, COL[k], 0.7) + (words && q > 7 ? K.txt(a + q / 2, y + h * (h < 5 ? 0.78 : 0.72), v, Math.max(3.2, h * 0.62), '#ffffff') : ''); a += q; }); return s; };
         return {
           draw: function () {
             if (!X.started()) { V.set(''); return; } var I = paints(), s = I.def, i, c = count(d.n), show = X.teach >= 1 || X.help || X.won(), done = X.won(), who = done ? r.real : -1, dr = P.grad(['#c3174f', '#8c0f3a', '#d42a62', '#8c0f3a', '#c3174f'], 'flat'), balls = function (m) { var l = [], k, j; m.forEach(function (v, q) { for (j = 0; j < v; j++) l.push(q); }); return l; };
@@ -305,7 +305,9 @@
             // the shelf: one opened capsule with a toy for every machine that works
             for (s = '', i = 0, n = X.index + (X.won() ? 1 : 0); i < n; i++) { var x = 50 + (i - (n - 1) / 2) * 14, c = [GOLD, BLUE, MINT, BODY, '#8a6bff'][i]; s += '<g' + (i === n - 1 && X.won() ? ' class="k-pop"' : '') + '>' + D.oval(x, 123.4, 5, 0.8, 'rgba(20,30,60,.2)') + D.pic(TOYS[(X.memo.kind + i) % 6], x, 117.6, 6.6) + '<path d="M' + (x - 4.4) + ' 119.400h8.800a4.400 4.400 0 0 1 -8.800 0z" fill="' + c + '" stroke="#ffffff" stroke-width=".5"/></g>'; } C.set(s); H.draw();
           },
-          point: H.point, miss: H.miss, win: function () { H.win(); if (X.index === X.total - 1) fx.finale(X, [GOLD, BLUE, BODY, '#ffffff']); }
+          point: H.point, miss: H.miss, win: function () { H.win(); if (X.index !== X.total - 1) return; fx.finale(X, [GOLD, BLUE, BODY, '#ffffff']);
+            // the last machine works: all five toys jump out of their capsules, twice, one after the other
+            for (var j = 0; j < 10; j++) (function (q) { var i = q % 5, x = 50 + (i - 2) * 14; X.sk.after(1300 + q * 150, function () { sound('pop'); fx.fly(st, TOYS[(X.memo.kind + i) % 6], [x, 117], [x, 117], { size: 15, high: q > 4 ? 62 : 40, spin: q > 4 ? 720 : 360, ms: 760 }); }); })(j); }
         };
       }
     });

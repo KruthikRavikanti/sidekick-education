@@ -27,3 +27,11 @@ Skip one of those when you see it here or in the git log.
 
 **A tool you may like** (for the lead): a robot that reads every word on the stage and lists the ones under 3 units, the ones that touch and the ones that run off the edge, in 4 seconds a game. It is not in
 tools/m8 because I only save worlds and my log; the idea is `getScreenCTM()` for the real size of each svg text, at the start, half way, at the answer and after the win of every round.
+- **giantcake** (great): the last cake ends the way giant parties end. Bo makes a wish, blows out his five candles one by one, and burps so loud that the table jumps. Pip says excuse him. Math and pictures needed nothing.
+- **capsules** (great, and honest about chance): Quill and I were here at the same time, the questions are Quill's. From me: the numbers on the three small bars of Curtain Call are readable, and when the last machine
+  works all five toys jump out of their capsules.
+- **freethrow** (great): closing time. In the last win one robot after the other gets its dunk (DUNK, BONK, SWISH, WHOOPS) and the last one never comes down. The button "Run the trials" fits next to Hint now, and heads
+  and tails can be read. Still weak: Build the Experiment starts with a small dark page and three pairs of keys; it is the driest of the five until you press the button.
+- **penguinpool** (great): "Good work ends in a cannonball", said the first line of the file, and nobody jumped. Now Captain Flip himself flies in with two somersaults and three honest judges hold up their points
+  (10, 10, 11). After the last pool the whole colony jumps in, one by one. Iris was in this
+  world at the same time and fixed its words and signs better than I did, I kept hers. FEEL: penguin-pool-no-holes-no-overlaps, is the splash too much when you want to go on quickly?

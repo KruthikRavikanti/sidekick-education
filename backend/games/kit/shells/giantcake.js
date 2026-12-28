@@ -76,7 +76,7 @@
     room = ROOMS[spec.room] ? spec.room : 'plum';
     return K.build('giantcake', spec, {
       picks: ['🍓', '🫐', '🍋', '🍏', '🍇', '🍊'], pickKey: 'tops', pickLabel: 'Top the cakes with this', lines: ['Pick a topping!', 'Tap to stack 3 layers!'], intro: 'Pick a topping. Then stack a cake!',
-      host: '🐭', hostLabel: 'Pip the mouse', emoji: '🍰', done: 'What a party!', last: 'Last cake. You can do it!', askSize: 4.300, cheerAt: [50, 60],
+      host: '🐭', hostLabel: 'Pip the mouse', emoji: '🍰', done: 'What a party!', finale: 4400, last: 'Last cake. You can do it!', askSize: 4.300, cheerAt: [50, 60],
       read: function (o, name) {
         var kinds = ['crown', 'fair', 'share', 'ice', 'story'], kind = kinds.filter(function (k) { return o[k] != null; })[0], r = { kind: kind, dec: !!o.dec }, no = function (t) { fail('giantcake', name + ' ' + t); }, isF = function (f) { return Array.isArray(f) && f[0] >= 1 && f[1] >= 2 && f[0] <= f[1] && f[1] <= 12; }, f = o[kind]; if (!kind) no('needs one of ' + kinds.join(', '));
         if (kind === 'crown' || kind === 'fair') {
@@ -130,7 +130,7 @@
       trap: function (r, d) { return r.kind === 'crown' ? d.w === r.trap : r.kind === 'fair' ? d.w === r.ans && d.s !== 5 : r.kind === 'story' ? (r.trap === 'cut' ? d.k === 2 && d.n === r.ans : d.k === 1 && d.n === r.trap) : d.n === r.trap; },
       ready: function (r, d) { return r.kind === 'crown' || r.kind === 'fair' ? d.w >= 0 : d.moved; },
       scene: function (X) {
-        var r = X.r, st = X.stage, d = X.d, kind = r.kind, V = K.view(X, 0, 20, 100, 104, 3, true), layers = 0, hold = null, run = 0, shown = false, munch = 0, look = 0, mood = '', guide = function () { return X.teach >= 2 || X.help; }, col = function () { return ICING[X.memo.kind][0]; }, col2 = function () { return ICING[X.memo.kind][1]; }, live = function () { return X.started() && !X.won(); }, press = function (id) { var sp = st.sprites[id]; if (sp) sp.el.click(); }, touched = function () { shown = false; run += 1; munch = 0; mood = ''; };
+        var r = X.r, st = X.stage, d = X.d, kind = r.kind, V = K.view(X, 0, 20, 100, 104, 3, true), layers = 0, hold = null, run = 0, shown = false, munch = 0, look = 0, mood = '', blown = 0, wish = '', guide = function () { return X.teach >= 2 || X.help; }, col = function () { return ICING[X.memo.kind][0]; }, col2 = function () { return ICING[X.memo.kind][1]; }, live = function () { return X.started() && !X.won(); }, press = function (id) { var sp = st.sprites[id]; if (sp) sp.el.click(); }, touched = function () { shown = false; run += 1; munch = 0; mood = ''; };
         X.play({ html: '<div style="width:100%;height:100%"></div>', w: 60, h: 42, x: 50, y: 80, label: 'The cake stand', hand: [60, 92], onTap: function (n) { layers = n; fx.boom(st, 'dust', 50, 94 - n * 8, { n: 14, colors: ['#ffffff', '#fff0d0'] }); fx.shake(st, 0.4); if (n === 3) fx.boom(st, 'star', 50, 70, { n: 20 }); } });
         var play = function (ms, fn, then) { var mine = run += 1, n = fx.calm ? 1 : Math.max(1, Math.round(ms / 40)), i = 0, go = function () { if (mine !== run) return; i += 1; fn(i / n); paint(); if (i < n) X.sk.after(40, go); else if (then) X.sk.after(20, function () { if (mine === run) then(); }); }; go(); };
         var crumbs = function (x, y, c) { fx.boom(st, 'petal', x, y, { n: 8, size: 0.7, colors: ['#e9b06c', '#fff0d0', c || col()] }); };
@@ -169,7 +169,7 @@
         }
 
         var paint = function () {
-          var s = '', i, won = X.won(), c = col(), c2 = col2(), g = guide(), see = shown || won, lit = X.memo.lit || 0, m = won ? 'yay' : shown ? 'oh' : mood || (munch ? 'yay' : 'idle');
+          var s = '', i, won = X.won(), c = col(), c2 = col2(), g = guide(), see = shown || won, lit = Math.max(0, (X.memo.lit || 0) - blown), m = won ? wish || 'yay' : shown ? 'oh' : mood || (munch ? 'yay' : 'idle');
           s += bo(X.step() < 2 ? (layers ? 'yay' : 'idle') : m, look, lit);
           if (X.step() < 2) { s += D.path('M36 98h28l-4 6h-20z', '#ffffff', 'stroke="#d9b36c" stroke-width=".6"') + D.oval(50, 97.500, 26, 2.600, '#ffffff', 'stroke="#d9b36c" stroke-width=".6"'); for (i = 0; i < layers; i++) s += '<g ' + (i === layers - 1 ? 'class="k-fall"' : '') + '>' + cake(28 + i * 5, 96 - i * 9.500, 44 - i * 10, 10, { d: 1, n: 1, c: i % 2 ? c2 : c }) + '</g>'; if (layers === 3) s += D.pic(X.pick(), 50, 64, 8); s += pip(84, 98, 1.100, layers ? 'yay' : 'idle', true); V.set(s); return; }
           if (kind === 'crown' || kind === 'fair') {
@@ -218,7 +218,10 @@
           },
           win: function () {
             shown = false; mood = ''; look = 0; X.memo.lit = Math.max(X.memo.lit || 0, X.index + 1); var c = [col(), col2(), '#ffffff', '#ffe08a']; X.say({ crown: r.ans === 1 ? 'A tie! They share the crown.' : r.ans ? 'Queen Pip! Bo takes a bow.' : 'King Bo! The table shakes.', fair: 'Same size cakes. That is fair!', share: 'Now they are both full!', ice: 'Lick, lick. Just the same!', story: r.path ? 'Pip did it! Puff, puff.' : 'Bo nods. Not a crumb missed!' }[kind]);
-            fx.boom(st, 'spark', 43 + X.index * 3.500, 26, { n: 14, colors: ['#ffe27a', '#ff9d2e', '#ffffff'] }); chew(4, function () { fx.boom(st, 'petal', 50, 74, { n: 26, colors: c }); fx.boom(st, 'star', 50, 74, { n: 14, colors: c }); sound('ding'); if (X.index === X.total - 1) fx.finale(X, c); });
+            fx.boom(st, 'spark', 43 + X.index * 3.500, 26, { n: 14, colors: ['#ffe27a', '#ff9d2e', '#ffffff'] }); chew(4, function () { fx.boom(st, 'petal', 50, 74, { n: 26, colors: c }); fx.boom(st, 'star', 50, 74, { n: 14, colors: c }); sound('ding'); if (X.index !== X.total - 1 || X.demo) return; fx.finale(X, c); if (fx.calm) return;
+              // the party ends the way giant parties end: five candles, one wish, one burp
+              X.sk.after(700, function () { wish = 'oh'; X.say('Shh! Bo makes a wish.'); paint(); }); [0, 1, 2, 3, 4].forEach(function (i) { X.sk.after(1300 + i * 170, function () { blown = i + 1; sound('air'); fx.boom(st, 'smoke', 57 - i * 3.5, 25, { n: 4, size: 0.5 }); paint(); }); });
+              X.sk.after(2700, function () { wish = 'yay'; X.say('BUUURP! Excuse him. That was a lot of cake.'); sound('toot'); fx.shake(st, 3); fx.flash(st, 'rgba(255,240,200,.6)'); fx.note(st, 50, 64, 'BUUURP!', '#ffd23f'); fx.boom(st, 'smoke', 50, 62, { n: 20, size: 1.5 }); fx.boom(st, 'confetti', 50, 70, { n: 60, colors: c }); paint(); }); });
           }
         };
       }

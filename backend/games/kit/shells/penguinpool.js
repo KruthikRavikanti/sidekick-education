@@ -242,6 +242,10 @@
           },
           win: function () {
             wet = true; fx.shake(st, 1); [0, 1, 2].forEach(function (k) { X.sk.after(120 + k * 300, function () { fx.boom(st, 'splash', 28 + k * 22, 66, { n: 34, size: 1.4 }); sound(k === 2 ? 'toot' : 'pop'); }); }); X.sk.after(500, function () { fx.boom(st, 'bubble', 50, 80, { n: 18 }); });
+            // the captain himself: a cannonball with two somersaults, and three honest judges. After the last pool the whole colony jumps in
+            var pg = geo(r), wetPool = r.kind !== 'unit' && !(r.kind === 'feed' && r.as !== 'tiles'), mid = r.kind === 'dig' ? [30, 60] : [pg.x + pg.W / 2, pg.y + pg.H * 0.62], dive = function (from, to, cap, big, then) { fx.fly(st, '', from, to, { size: big ? 17 : 10, high: big ? 24 : 16, ms: big ? 900 : 620, spin: big ? 720 : 360, html: '<svg viewBox="-8 -15 16 18" style="width:100%;height:100%;overflow:visible">' + peng(0, 0, 1, cap, { mood: 'yay' }) + '</svg>', then: then }); };
+            if (wetPool && !fx.calm) { X.sk.after(700, function () { sound('whoosh'); dive([11, 22], mid, CAPS[0], true, function () { sound('chop'); fx.shake(st, 2.4); fx.boom(st, 'splash', mid[0], mid[1], { n: 80, size: 1.9 }); ['10', '10', X.index % 2 ? '9' : '11'].forEach(function (n, k) { X.sk.after(260 + k * 230, function () { sound('ding'); fx.note(st, 30 + k * 20, 52, n, '#ffd23f'); }); }); }); });
+              if (X.index === X.total - 1 && !X.demo) for (var q = 0; q < 10; q++) (function (k) { X.sk.after(2300 + k * 190, function () { var to = [mid[0] + (k % 5 - 2) * 7, mid[1] + (k % 3 - 1) * 5]; dive([k % 2 ? 94 - k : 6 + k, 40], to, CAPS[k % CAPS.length], false, function () { sound('pop'); fx.boom(st, 'splash', to[0], to[1], { n: 18, size: 1.1 }); }); }); })(q); }
             X.say({ ropes: 'Cannonball! Every swimmer has the same room.', order: 'The floor is full. In they go!', dig: 'Splash! Just the right area.', cover: 'Not one drop leaks out!', unit: 'What a fine sign!', feed: r.as === 'tiles' ? 'Every spot is covered!' : 'Everybody has a fish!' }[r.kind]); if (X.index === X.total - 1) fx.finale(X, ['#4fc3ff', '#ffd23f', '#ff5d73']);
           }
         };
