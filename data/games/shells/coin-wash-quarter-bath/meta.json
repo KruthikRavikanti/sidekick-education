@@ -1,0 +1,9 @@
+{
+  "subskillId": "GA-1-MDR.6.3-1",
+  "title": "Coin Wash: The Quarter's Bath",
+  "emoji": "🛁",
+  "premise": "The quarter wants a bubble bath. It needs 25 cents of bubbles, and not one less!",
+  "idea": "The quarter waits by a tub with 25 places, five rows of five. Each coin the child pours in fills as many places as it is worth: a dime fills two rows, a nickel one, a penny one spot. Stopping at 4 leaves a nearly empty, chilly tub. One round is a muddy hunt for the quarter among smaller coins.",
+  "author": "Claude (shell)",
+  "shell": "coinwash"
+}
