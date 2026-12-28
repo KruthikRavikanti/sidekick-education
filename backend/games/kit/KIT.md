@@ -607,7 +607,8 @@ strips with cold spots. Every snug pet has a dream that joins the row at the top
 rocking it to sleep (`play: false` skips it). Blocks are numbered in rounds 1 and 2. Round keys: `long`, `shift`, `loose`,
 `trap` (how many blocks the slip lays with the row left at the edge; with `loose`, how many loose blocks reach the tail).
 
-**Reading aloud.** `S.shell.kit.speak(text)` reads a line with the device's own voice and does nothing where there is none.
+**No robot voice.** `S.shell.kit.speak(text)` is silent and speaker buttons are hidden unless `Sidekick.shell.voice = true`. Games talk with words, pictures, music and
+short signals, so never write a line that must be heard. With the voice on, `speak` reads a line with the device's own voice.
 `S.shell.kit.ear(stage, say)` puts a speaker button on the ask card that reads the current line again. `munch` and
 `blanket` use both, because their players are in kindergarten and Grade 1, and so do the reading shells of the
 December batch (`ear: true` in a shell built on `build` puts the speaker button on the ask card). Keep kid-facing text free of the word the
@@ -623,6 +624,15 @@ the opening choice and play step of round 1 (`play: false` skips it), the ask ca
 stickers, the cheer for a run of first-try rounds, and the robot's solution and known-slip steps. A shell supplies `read`
 (check one round's keys), `scene` (draw it, react to a miss and a win), `steps`, `check` and `trap`. Each shell file
 opens with a comment that lists every key with examples; the paragraphs here are a summary.
+
+**Worlds with their own look.** More than a hundred newer shells paint their own place and people; `shells/WORLDS.md` lists them all. When one fits the
+skill, the request carries it under `worlds`, with `howToFill` (its keys, examples and limits) and a finished `example`. Prefer it over a new design:
+keep `shell`, write 3 to 6 fresh rounds with this child's kind of numbers, a real or silly reason for every sum, and the known slip as `trap`.
+
+**Every shell game teaches.** It opens with "Watch one first!": a hand plays one example and shows the how-to line. After two misses in a round it says "Let's do
+one together": the hand plays a round of the same kind with other numbers, with 2 or 3 short lines, and then the child's own round comes back with help on. Nothing in
+it is counted. A shell brings its own lines (`lesson` and `how` in its `build` config); a game can give better ones for a round or for the whole game with
+`teachMe: ['The whole bar is $80. One tenth is $8.', '20% is 2 of those: $16.']`. Without either, the round's first hint is used.
 
 **Lesson shells** (`frosting`, `wheel`, `snip`, `jelly`, `corners`) teach an idea before they ask about it. `frosting` does it with
 the hands: slice, pull, lay the squares. In the other four the play step is a short picture lesson made with `S.shell.kit.watch(X, captions)`: one caption per picture, a fixed Next button,
