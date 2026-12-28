@@ -84,6 +84,15 @@
         else { var e = slip ? r.trap : r.p, dx = Math.round((e[0] - r.from[0]) / r.sx), dy = Math.round((e[1] - r.from[1]) / r.sy); t(dx > 0 ? 'right' : 'left', Math.abs(dx)); t(dy > 0 ? 'up' : 'down', Math.abs(dy)); }
         return out;
       },
+      how: function (G) {
+        var r = G.r, p = r.pts || [], q = p[0] || [0, 0], i;
+        if (r.kind === 'fly') return ['Each row is a drone. The first number goes across, the second goes up.', { at: 1, say: q[0] + ' across, then ' + q[1] + ' up. Now the next row.' }, 'All on one line? Then the laser can hit them all.'];
+        if (r.kind === 'aim') return ['The laser always starts at the pad. Turn it to a drone.', { at: Math.round(r.k / r.step), say: r.off.length ? 'It misses the others. Tap them in the list.' : 'It hits all of them. No tags needed.' }];
+        if (r.kind === 'mix') return ['Each tap adds one batch. The drone flies to its glow and water.', { at: r.wa + r.wb, say: 'Same water now! Crown the one that is higher.' }];
+        if (r.kind === 'shot') return ['You only set the mirror above 1. The laser stays hidden.', 'It must hit the drone at (' + r.p[0] + ', ' + r.p[1] + '). So how high at 1?', fmt(r.k) + ' high. Then fire!'];
+        if (r.kind === 'rule') return ['Drag the letters and the sign into the rule.', { at: 3, say: 'Now set the number. The drones fly your rule.' }, 'Every drone must land in its ring.'];
+        return r.hand === 'sky' ? ['Across is ' + r.axes[0] + '. Up is ' + r.axes[1] + '.', 'Go to ' + fmt(r.p[0]) + ' across, then up to the laser.'] : ['The glowing drone is at (' + fmt(r.p[0]) + ', ' + fmt(r.p[1]) + ').', 'Across is ' + r.axes[0] + ': set ' + fmt(r.p[0]) + '.', 'Up is ' + r.axes[1] + ': set ' + fmt(r.p[1]) + '.'];
+      },
       lesson: function (G) {
         var r = G.r, p = r.pts || [], l = p[p.length - 1], n;
         if (r.kind === 'fly') { n = l[0] / p[0][0]; return ['The first pair is ' + p[0][0] + ' across and ' + p[0][1] + ' up.', 'Every pair is that one, times something.', l[0] + ' is ' + n + ' × ' + p[0][0] + ', so go up ' + n + ' × ' + p[0][1] + '. That is ' + l[1] + '.']; }

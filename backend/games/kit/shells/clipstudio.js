@@ -68,6 +68,12 @@
       say: function (G) { return G.r.job ? val(G.r.job.say, G.r) : 'Build the new fraction. Only the second one flips.'; }, ask: function (G) { var r = G.r; return r.job ? r.job.ask(r) : words(r.a) + ' ÷ ' + words(r.b) + '. Build the answer.'; }, action: function (G) { return G.r.job ? G.r.job.action : 'Render'; },
       win: function (G) { var r = G.r, g = gcd(r.T, r.C); return words(r.a) + ' ÷ ' + words(r.b) + ' = ' + words([r.T / g, r.C / g]) + '.'; },
       why: function (G) { var r = G.r; return r.kind === 'div' ? { none: 'You multiplied without flipping. Flip the second fraction first.', first: 'You flipped the first fraction. Only the second one flips.', both: 'You flipped both. The first one stays as it is.' }[r.slip] : 'Count how many ' + words(r.b) + 's fit into ' + words(r.a) + '.'; },
+      how: function (G) {
+        var r = G.r, q = r.q, k = Math.floor(r.T / r.C), m = r.T % r.C;
+        if (r.kind === 'div') return ['White stays as it is: ' + q[0] + ' over, ' + q[1] + ' under.', { at: 2, say: 'Blue flips: ' + q[2] + ' goes under, ' + q[3] + ' goes over.' }];
+        if (r.kind === 'fit') return ['Yellow is the hole we have to fill.', k ? 'Lay clips in it, one after the other.' : 'One whole clip is too long, so go frame by frame.', m && k ? 'No room for a whole one. Trim it to fit.' : 'Full! Now read how many clips.'];
+        return [{ soup: 'Every tap fills one bowl from the pot.', trail: 'Every tap marks one part of the trail.', wall: 'Every tap paints as much as one can covers.' }[r.where], 'Go on until nothing is left.', 'Then count the ' + r.names[1] + '.'];
+      },
       lesson: function (G) {
         var r = G.r, q = r.q, k = Math.floor(r.T / r.C), m = r.T % r.C, g = gcd(r.T, r.C), ans = words([r.T / g, r.C / g]);
         if (r.kind === 'div') return ['The first fraction stays. ' + q[0] + ' goes over, ' + q[1] + ' goes under.', { at: 2, say: 'The second one flips. ' + q[2] + ' goes under, ' + q[3] + ' goes over.' }, 'Multiply across: ' + q[0] * q[3] + ' over ' + q[1] * q[2] + '.'];

@@ -45,6 +45,11 @@
       say: function (G) { return G.r.kind === 'paint' ? 'Tap a train to paint it. Paint the ones that make the rule true.' : 'Drag plates into the switch. Then press Go and watch.'; },
       ask: function (G) { var r = G.r; return r.kind === 'paint' ? 'Which trains make it true?' : r.old ? 'The old sign says ' + say(r.old) + ' ' + r.old[2] + ' ' + fmt(r.old[3]) + '. Write it short.' : 'Build the rule. Send every train to its color.'; }, action: 'Go',
       win: function (G) { var r = G.r; return r.kind === 'paint' ? 'Every painted train makes ' + say(r.lhs) + ' ' + r.rule[0] + ' ' + fmt(r.rule[1]) + ' true.' : 'Every train is home. The rule is true for exactly the right ones.'; }, why: function (G) { var r = G.r; return r.old && r.old[0] < 0 ? 'You divided by ' + fmt(r.old[0]) + '. That turns the sign around.' : G.r.kind === 'paint' ? 'Put each number in for x. Is it true then?' : 'Test one train. Put its number in for x.'; },
+      how: function (G) {
+        var r = G.r; if (r.kind === 'paint') return ['x is the number on a train. Put it in the rule.', 'Yellow means true, blue means not true.', 'Paint them, then Go. The switch checks each one.'];
+        if (r.old) return ['x is the number on a train. Write the old sign the short way.', 'Then Go. Every train is tested on both signs.'];
+        return ['x is the number on a train. Drag a sign and a number in.', 'If the rule is true, the train goes to the yellow station.'];
+      },
       lesson: function (G) {
         var r = G.r, u = r.rule || r.ans, i = r.home.indexOf(0), j = r.home.indexOf(1), v = r.x[i < 0 ? 0 : i], w = r.x[j < 0 ? 0 : j], t = function (x) { var a = val(r.lhs, x); return (r.lhs[0] === 1 && !r.lhs[1] ? '' : put(r.lhs, x) + ' is ' + fmt(a) + '. ') + 'Is ' + fmt(a) + ' ' + ({ '<': 'less than', '>': 'more than', '=': 'equal to', '≤': 'at most', '≥': 'at least' })[u[0]] + ' ' + fmt(u[1]) + '? '; };
         if (r.kind === 'paint') return ['Try the numbers in the rule, one by one.', 'Take ' + fmt(v) + '. ' + t(v) + 'Yes. Paint it.', 'Take ' + fmt(w) + '. ' + t(w) + 'No. Leave it.'];

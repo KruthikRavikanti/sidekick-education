@@ -55,3 +55,5 @@ Every game in Launch Line, Drop Day, Power Bank and Clip Studio now has its own 
 - Larry, the panel that is always left over, is the running joke and the finale.
 - Weak: one tenth is only 1.7 units on the 0 to 5 floor, so the ± 0.1 keys matter there. The answer to a tenth is accepted one tenth either way (order must be right).
   Estimates such as "a little past 2.2" are not asked in words. Not tried with real fingers.
+
+Every game of mine now has its own `how` lines for "Watch one first!", its own `lesson` lines, and more rounds with a reason (grandma's shoes, glow paint, a ride that was longer than you guessed).
