@@ -55,6 +55,7 @@
   var at = function (r, v) { return r.k === 'sum' ? [23.5 + (v % 10 - 1) * 12, 46.4 + (Math.floor(v / 10) - 1) * 8.6] : [CH.x0 + ((v - 1) % 10 + 0.5) * CH.w, CH.y0 + (Math.floor((v - 1) / 10) + 0.5) * CH.h]; };
   var show = function (r, v) { return r.k === 'sum' ? Math.floor(v / 10) + v % 10 : v; };
   var FIND = {
+    lesson: function (r) { var l = r.lit; return r.k === 'next' ? ['From ' + l[0] + ' to ' + l[1] + ' is a jump of ' + r.v + '. Every jump is ' + r.v + '!', { at: 0, say: l[l.length - 1] + ' and ' + r.v + ' more is ' + r.want[0] + '.' }, { at: 1, say: 'Then ' + r.want.slice(1).join(', then ') + '.' }] : r.k === 'cols' ? ['Read only the last digits: ' + l.map(function (v) { return v % 10; }).join(', ') + '.', { at: 1, say: 'Count on by ' + r.v + 's. The same last digits come back!' }, { at: r.want.length, say: 'So the ' + r.v + 's use only these columns.' }] : ['1 + ' + (r.v - 1) + ', then 2 + ' + (r.v - 2) + '. Both make ' + r.v + '.', { at: 0, say: 'One down, one to the left. It is a slide!' }]; },
     read: function (o, name) {
       var k = o.next ? 'next' : o.cols ? 'cols' : 'sum', v = o[k], i, all = [], r; if (k === 'sum') { if (!int(v, 4, 10)) fail('lightboard', name + ' needs `sum` from 4 to 10'); for (i = 1; i <= 6; i++) if (v - i >= 1 && v - i <= 6) all.push(i * 10 + v - i); var lit = o.lit || 2, mid = all.slice(lit); if (mid.length < 2) fail('lightboard', name + ' leaves fewer than 2 bulbs to light'); var last = all[lit - 1], t = []; for (i = 1; i <= mid.length && last + i * 10 < 70; i++) t.push(last + i * 10); return { k: k, v: v, lit: all.slice(0, lit), want: mid, trap: t }; }
       if (!int(v, 2, 10)) fail('lightboard', name + ' needs `' + k + '` from 2 to 10'); for (i = v; i <= 50; i += v) all.push(i);
@@ -105,6 +106,7 @@
 
   /* ------------------------------------------------------------ why is it always even? */
   var WALL = {
+    lesson: function (r) { return r.k === 'hunt' ? [r.rows + ' rows, 2 columns: ' + r.rows * 2 + ' bulbs. All in pairs.', { at: 1, say: '3 columns: ' + r.rows * 3 + ' bulbs. One has no partner!' }] : r.k === 'add' ? [r.a + ' is all pairs. ' + r.b + ' is all pairs.', { at: 1, say: 'Split every pair: one up, one down. Always the same!' }] : ['Share the rows. ' + r.rows + ' rows is ' + r.ans + ' rows and ' + r.ans + ' rows.', { at: 1, say: 'Every new column splits ' + r.ans + ' and ' + r.ans + ' too. Always!' }]; },
     read: function (o, name) {
       if (o.hunt) { if (!int(o.hunt, 3, 7) || o.hunt % 2 === 0) fail('lightboard', name + ' needs `hunt`: 3, 5 or 7 rows'); return { k: 'hunt', rows: o.hunt, n: 2 }; }
       if (o.add) { var a = o.add[0], b = o.add[1]; if (!int(a, 2, 12) || !int(b, 2, 12) || a % 2 || b % 2 || a === b || a + b > 18) fail('lightboard', name + ' needs `add`: two different even numbers, 18 at most in all'); return { k: 'add', a: a, b: b, rows: 2, n: (a + b) / 2, ans: 1, trap: a / 2 }; }
@@ -115,7 +117,7 @@
     ask: function (r) { return r.k === 'hunt' ? 'Is ' + r.rows + ' × a number always even? Find one that leaves a bulb alone!' : r.k === 'add' ? 'Even plus even. Cut it so both parts match, for any even numbers!' : 'Why is ' + r.rows + ' × any number even? Cut it so both parts always match!'; },
     win: function (r) { return r.k === 'hunt' ? r.rows + ' × an odd number leaves one alone. So ' + r.rows + ' × n is even only sometimes.' : r.k === 'add' ? 'Both numbers are made of pairs. So the total is all pairs too!' : r.rows + ' is ' + r.rows / 2 + ' and ' + r.rows / 2 + '. So it always splits into two equal parts!'; },
     why: function (r) { return r.k === 'hunt' ? 'Everyone has a partner there. Try the numbers next to it!' : r.k === 'add' ? 'That cut gives ' + r.a + ' and ' + r.b + '. Cut through the pairs!' : 'That works for ' + r.n + '. But what about ' + (r.n - 1) + '? Share the ROWS, not the columns.'; },
-    steps: function (r, slip) { return r.k === 'hunt' ? [{ tap: 'wide', times: slip ? 2 : 3 }] : [{ tap: slip ? 'v' + r.trap : 'h' + r.ans }]; },
+    steps: function (r, slip) { return r.k === 'hunt' ? [{ tap: 'wide', times: slip ? 2 : 1 }] : [{ tap: slip ? 'v' + r.trap : 'h' + r.ans }]; },
     check: function (r, d) { return r.k === 'hunt' ? d.moved && r.rows * d.n % 2 === 1 : d.dir === 'h' && d.at === r.ans; }, trap: function (r, d) { return r.k === 'hunt' ? d.n === 4 : d.dir === 'v' && d.at === r.trap; },
     scene: function (X) {
       var r = X.r, st = X.stage, d = X.d, V = K.view(X, 0, 24, 100, 100, 3, true), hunt = r.k === 'hunt', add = r.k === 'add', c = add ? Math.min(10.5, 79 / r.n) : Math.min(8.6, 43 / r.rows), bx = 15, by = 53.4 + (add ? 8 : (43 - r.rows * c) / 2), test = 0, tn = r.n, ta = r.a, beat = 0, flash = false, tests = 0, i, pick0 = null; warm(X);
@@ -173,12 +175,15 @@
     }
   };
 
+  // the voice cannot say × ÷ −, so a lesson uses words
+  function aloud(l) { var f = function (t) { t = t.replace(/\s*×\s*/g, ' times ').replace(/\s*÷\s*/g, ' divided by ').replace(/−\s*/g, 'minus ').replace(/^\s+/, ''); return t.charAt(0).toUpperCase() + t.slice(1); }; return l.map(function (q) { return typeof q === 'object' ? { at: q.at, say: f(q.say) } : f(q); }); }
+
   S.shell.add('lightboard', function (spec) {
     SET = SETS[spec.set] ? spec.set : 'mint'; var of = function (G) { return G.r.job === 'wall' ? WALL : FIND; }, run = function (key) { return function (G) { var v = of(G)[key]; return typeof v === 'function' ? v(G.r) : v; }; };
     return K.build('lightboard', spec, {
       picks: ['👟', '🎧', '🎵', '🌟', '🎀', '🍬'], pickKey: 'shoes', pickLabel: 'Pick this for Bulby', lines: ['Pick a lucky charm for the show!', 'Tap Bulby 3 times. Dance!'], intro: 'Pick a lucky charm for the show. Make Bulby dance!', host: '💡', hostLabel: 'Bulby', emoji: '💡', done: 'Bravo! What a show!', last: 'Last act. The big one!', askSize: 4.5, cheerAt: [50, 97],
       read: function (o, name) { var k = ['next', 'cols', 'sum', 'cut', 'add', 'hunt'].filter(function (q) { return o[q] != null; }), wall = /^(cut|add|hunt)$/.test(k[0]); if (k.length !== 1) fail('lightboard', name + ' needs one of `next`, `cols`, `sum`, `cut`, `add`, `hunt`'); var r = (wall ? WALL : FIND).read(o, name); r.job = wall ? 'wall' : 'find'; return r; },
-      data: run('data'), say: run('say'), ask: run('ask'), action: run('action'), win: run('win'), why: run('why'), steps: function (G, slip) { return of(G).steps(G.r, slip); },
+      lesson: function (G) { return aloud(of(G).lesson(G.r)); }, data: run('data'), say: run('say'), ask: run('ask'), action: run('action'), win: run('win'), why: run('why'), steps: function (G, slip) { return of(G).steps(G.r, slip); },
       check: function (r, d) { return (r.job === 'wall' ? WALL : FIND).check(r, d); }, trap: function (r, d) { return (r.job === 'wall' ? WALL : FIND).trap(r, d); }, ready: function (r, d) { return r.job === 'wall' ? d.moved : FIND.ready(r, d); },
       scene: function (X) { return (X.r.job === 'wall' ? WALL : FIND).scene(X); }
     });

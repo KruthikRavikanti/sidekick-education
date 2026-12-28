@@ -28,3 +28,26 @@ Bulby the host dims on a miss. Even bulbs are gold, odd ones pink. A letter of B
 - always-even (3.OA.D.9-2): cut the wall into two equal parts and the machine tests the cut on other widths. A cut down the middle works for 6 and breaks at 7.
   Weak: on the wall with 8 rows the bulbs and the cut handles are small. Swiping is easier than tapping there.
 - Not tested: how the rhythm really sounds.
+
+## Stair Castle (staircastle.js), 6 games
+Dot the dragon cannot fly yet, so she climbs the towers. An uneven step makes her bump her nose. She jumps higher after every round and flies after the last one.
+- what-is-the-step (GA-1-PAR.3.2-1): slide a flag up (add) or down (take away) until one step fits every tower. Weak: this one is a slider with keys.
+- keep-climbing (GA-1-PAR.3.2-2): put on or knock off a brick of 1, 2, 5 or 10. Weak: with steps of 10 the single bricks are too thin to see, only the tens are drawn.
+- build-your-own (GA-2-PAR.4.1-1): drag every tower, any step wins if it is always the same. Later the last tower is fixed.
+- the-crooked-tower (GA-2-PAR.4.1-2): set the rule and fix the one tower that breaks it. Weak: the crooked tower is always the fourth one, a sharp child may notice.
+- follow-the-rule (4.OA.C.5-1): stack copies of the last tower for ×, copy and add bricks for +. Weak: +6 needs many taps.
+- flags-in-the-clouds (4.OA.C.5-2): hang odd or even flags before the clouds blow away. Only odd and even, no other hidden features.
+
+## Bonus world: Pulse Crew (pulsecrew.js), 2 games, please pick something else
+pulsecrew | Pulse Crew | Draw the wire: a winding light strip on a stage grid, one square a meter. A pulse races along it in real time and the lamp must fire right on the drop,
+so the strip has to be speed × beats long. Two pulses with two speeds need two lengths. | 6.RP.A.3-3 7.RP.A.1-1
+- on-the-drop (6.RP.A.3-3): 6 m in 2 beats, drop on beat 5, so 15 m. Many ways to draw it. Weak: only constant speed, no unit price.
+- split-second (7.RP.A.1-1): 1/2 m in 1/4 beat. The lamp may be 2 squares away and still need 8 m.
+- Weak: a path can only have lengths that are odd or even like the shortest one, so the speeds are picked to fit. No diagonal lines.
+
+## Mini lessons
+Every kind of round in my five worlds has its own lines. I read all of them for every round and checked the numbers.
+
+## For the lead: the voice skips × ÷ −
+`speak` in core.js turns every character outside plain ASCII into a space, so "7 × 8 = 56" is read as "7 8 = 56", in lessons and on the speaker button, for all builders.
+In my lessons I say "times", "divided by" and "minus" instead. A real fix would be in `speak`: replace × ÷ − with words before the last replace.

@@ -72,6 +72,7 @@
   var JOB = {};
   // ---- deal the coins, then build the sentence on the plank
   JOB.write = {
+    lesson: function (r) { return r.bag ? ['Fill bags of ' + r.by + ' until the chest is empty.', { at: r.q, say: 'ALL the coins go first: ' + r.t + '.' }, { at: r.q + 1, say: 'We made groups of ' + r.by + ': ÷ ' + r.by + '.' }, { at: r.q + 2, say: 'That filled ' + r.q + ' bags. ' + r.t + ' ÷ ' + r.by + ' = ' + r.q + '.' }] : ['Everybody gets one coin, again and again.', { at: r.q, say: 'ALL the coins go first: ' + r.t + '.' }, { at: r.q + 1, say: r.by + ' pirates shared them: ÷ ' + r.by + '.' }, { at: r.q + 2, say: 'Each one has ' + r.q + '. ' + r.t + ' ÷ ' + r.by + ' = ' + r.q + '.' }]; },
     read: function (o, name) { var t = o.write[0], by = o.write[1], q = t / by; if (!int(t, 4, 80) || !int(by, 2, 10) || !int(q, 2, 10) || (o.bag ? q : by) > 8) fail('piratecrew', name + ' needs `write`: [coins, a number that shares them evenly], up to 8 pirates or bags'); return { t: t, by: by, q: q, bag: !!o.bag, n: o.bag ? q : by, each: o.bag ? by : q }; },
     data: function () { return { dealt: 0, a: 0, b: 0, c: 0 }; }, action: 'Read it, parrot!',
     say: function (r) { return r.bag ? 'Swipe the chest to fill bags. Then drag the numbers up!' : 'Swipe the chest to deal coins. Then drag the numbers up!'; },
@@ -129,6 +130,7 @@
   // ---- a fact family in rowboats. A boat floats level only when both sides of = are the same
   var OK = function (op, s) { return op === '×' ? s[2] === 't' : s[0] === 't'; };
   JOB.family = {
+    lesson: function (r) { var x = r.ops.filter(function (o, i) { return i >= r.given && o === '×'; }).length; return [r.a + ' rows of ' + r.b + ' coins is ' + r.t + ' coins in all.', x ? { at: 0, say: 'When we multiply, all the coins come last.' } : null, { at: x * 2, say: 'Dividing starts with all the coins. ' + r.t + ' sits first!' }].filter(Boolean); },
     read: function (o, name) { var a = o.family[0], b = o.family[1], g = o.given || 0, ops = a === b ? ['×', '÷'] : ['×', '×', '÷', '÷']; if (!int(a, 2, 10) || !int(b, 2, 10) || !int(g, 0, ops.length - 1)) fail('piratecrew', name + ' needs `family`: [two numbers from 2 to 10], and `given` smaller than the number of boats'); return { a: a, b: b, t: a * b, ops: ops, given: g, facts: a === b ? ['abt', 'tab'] : ['abt', 'bat', 'tab', 'tba'] }; },
     data: function (r) { return { s: r.ops.map(function (o, i) { return i < r.given ? r.facts[i].split('') : ['', '', '']; }) }; }, action: 'Push off!',
     say: function () { return 'Drag pirates into the boats. Make every boat float level!'; },
@@ -188,6 +190,7 @@
 
   // ---- how many each? The parrot climbs the mast to say it, then the coins are dealt
   JOB.each = {
+    lesson: function (r) { return r.q > 5 ? ['Think: ' + r.c + ' times what makes ' + r.t + '?', { at: 5, say: '5 each uses ' + r.c * 5 + ' coins. ' + (r.t - r.c * 5) + ' are left. Keep going!' }, { at: r.q, say: r.q + ' each: ' + r.c + ' × ' + r.q + ' = ' + r.t + '. All gone!' }] : ['Think: ' + r.c + ' times what makes ' + r.t + '?', { at: 1, say: '5 each would need ' + r.c * 5 + '. So stop at ' + (r.q === 5 ? 5 : 'less than 5') + '.' }, { at: r.q, say: r.c + ' × ' + r.q + ' = ' + r.t + '. Just right!' }]; },
     read: function (o, name) { var t = o.each[0], c = o.each[1], q = t / c; if (!int(t, 2, 100) || !int(c, 2, 10) || !int(q, 1, 10)) fail('piratecrew', name + ' needs `each`: [coins, pirates] that shares evenly, 1 to 10 each'); if (!int(o.trap, 1, 10) || o.trap === q) fail('piratecrew', name + ' needs a `trap` from 1 to 10 that is not the answer'); return { t: t, c: c, q: q, trap: o.trap }; },
     data: function () { return { n: 0 }; }, action: 'Deal!',
     say: function () { return 'Drag the parrot up the mast. Each step is one coin each.'; },
@@ -227,6 +230,7 @@
   // ---- measuring at sea: ropes end to end, planks to the island, buckets into a barrel
   var span = function (o, name, k) { var v = o[k], a = v[0], b = v[1], ans = k === 'rope' ? a * b : a / b, cap = k === 'rope' ? 60 : 12; if (!int(a, 2, 60) || !int(b, 2, 12) || !int(ans, 2, cap)) fail('piratecrew', name + ' needs `' + k + '`: two numbers with an answer from 2 to ' + cap); if (!int(o.trap, 1, cap) || o.trap === ans) fail('piratecrew', name + ' needs a `trap` from 1 to ' + cap + ' that is not the answer'); return { k: k, a: a, b: b, ans: ans, trap: o.trap, cap: cap, unit: o.unit || (k === 'pour' ? 'liters' : 'feet') }; };
   JOB.sea = {
+    lesson: function (r) { var l = [r.b, 2 * r.b, 3 * r.b].slice(0, Math.min(3, r.k === 'rope' ? r.a : r.ans)).join(', '); return r.k === 'rope' ? ['One rope is ' + feet(r, r.b) + '. The next one starts where it ends.', { at: 1, say: 'Every rope adds ' + r.b + ': ' + l + '...' }, { at: r.a, say: r.a + ' ropes of ' + r.b + ' is ' + r.a + ' × ' + r.b + ' = ' + r.ans + '.' }] : ['Every ' + (r.k === 'pour' ? 'bucket' : 'plank') + ' adds ' + r.b + '. Count by ' + r.b + 's up to ' + r.a + '.', { at: Math.min(3, r.ans), say: l + (r.ans > 3 ? '... keep going!' : '. We are at ' + r.a + '!') }, { at: r.ans, say: r.a + ' ÷ ' + r.b + ' = ' + r.ans + '. So ' + r.ans + ' of them.' }]; },
     data: function () { return { n: 0 }; },
     action: function (r) { return r.k === 'rope' ? 'Throw the ropes!' : r.k === 'pour' ? 'Pour!' : 'Build the bridge!'; },
     say: function (r) { return r.k === 'rope' ? 'Drag the flag to where the last rope will end.' : r.k === 'pour' ? 'Line up just enough buckets to fill the barrel.' : 'Stack just enough planks to reach the island.'; },
@@ -294,6 +298,9 @@
     }
   };
 
+  // the voice cannot say × ÷ −, so a lesson uses words
+  function aloud(l) { var f = function (t) { t = t.replace(/\s*×\s*/g, ' times ').replace(/\s*÷\s*/g, ' divided by ').replace(/−\s*/g, 'minus ').replace(/^\s+/, ''); return t.charAt(0).toUpperCase() + t.slice(1); }; return l.map(function (q) { return typeof q === 'object' ? { at: q.at, say: f(q.say) } : f(q); }); }
+
   S.shell.add('piratecrew', function (spec) {
     SEA = SEAS[spec.sea] ? spec.sea : 'noon'; var first = (spec.rounds || [])[0] || {}; DECK = !!(first.write || first.each);
     var of = function (G) { return JOB[G.r.job]; }, run = function (key) { return function (G) { var v = of(G)[key]; return typeof v === 'function' ? v(G.r) : v; }; };
@@ -303,7 +310,7 @@
         var k = ['write', 'family', 'each', 'rope', 'pour', 'plank'].filter(function (q) { return Array.isArray(o[q]) && o[q].length === 2; }); if (k.length !== 1) fail('piratecrew', name + ' needs one of `write`, `family`, `each`, `rope`, `pour`, `plank`: two numbers');
         var sea = /^(rope|pour|plank)$/.test(k[0]), r = sea ? span(o, name, k[0]) : JOB[k[0]].read(o, name); r.job = sea ? 'sea' : k[0]; return r;
       },
-      data: run('data'), say: run('say'), ask: run('ask'), action: run('action'), win: run('win'), why: run('why'), steps: function (G, slip) { return of(G).steps(G.r, slip); },
+      lesson: function (G) { return aloud(of(G).lesson(G.r)); }, data: run('data'), say: run('say'), ask: run('ask'), action: run('action'), win: run('win'), why: run('why'), steps: function (G, slip) { return of(G).steps(G.r, slip); },
       check: function (r, d) { return JOB[r.job].check(r, d); }, trap: function (r, d) { return JOB[r.job].trap(r, d); }, ready: function (r, d) { return JOB[r.job].ready ? JOB[r.job].ready(r, d) : d.moved; },
       scene: function (X) { return JOB[X.r.job].scene(X); }
     });

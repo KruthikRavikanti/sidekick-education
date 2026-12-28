@@ -78,6 +78,7 @@
   var JOB = {};
   // ---- a hard fact: paint the wheel in two easy colors, then set the bell
   JOB.cars = {
+    lesson: function (r) { var k = Math.min(5, r.c), m = r.c - k; return m ? [r.c + ' cars is hard. Split it: ' + k + ' cars and ' + m + (m === 1 ? ' car.' : ' cars.'), { at: 1, say: 'Gold: ' + k + ' × ' + r.s + ' = ' + k * r.s + '. Blue: ' + m + ' × ' + r.s + ' = ' + m * r.s + '.' }, { at: 2, say: k * r.s + ' and ' + m * r.s + ' make ' + r.ans + '. Bell to ' + r.ans + '!' }] : ['Every car brings ' + r.s + ' riders.', { at: 1, say: r.c + ' × ' + r.s + ' = ' + r.ans + '. Bell to ' + r.ans + '!' }]; },
     read: function (o, name) { var c = o.cars[0], s = o.cars[1]; if (!int(c, 3, 10) || !int(s, 2, 10)) fail('ferriswheel', name + ' needs `cars`: [cars 3 to 10, riders 2 to 10]'); if (!int(o.trap, 1, 100) || o.trap === c * s) fail('ferriswheel', name + ' needs a `trap` from 1 to 100 that is not the answer'); return { c: c, s: s, ans: c * s, trap: o.trap, cap: c * s > 80 || o.trap > 80 ? 100 : 80 }; },
     data: function () { return { k: 0, n: 0 }; }, action: 'Go, Turbo!',
     say: function () { return 'Swipe around the wheel to paint it. Then drag the bell!'; },
@@ -117,6 +118,7 @@
 
   // ---- three numbers: which two go first?
   JOB.order = {
+    lesson: function (r) { var a = r.f[r.best[0]], b = r.f[r.best[1]], c = r.ans / a / b; return ['Any two may go first. ' + a + ' × ' + b + ' = ' + a * b + ' is easy!', { at: 1, say: 'Same riders, now in ' + c + ' groups of ' + a * b + '.' }, { at: 2, say: c + ' × ' + a * b + ' = ' + r.ans + '. Bell to ' + r.ans + '!' }]; },
     read: function (o, name) { var f = o.order; if (f.length !== 3 || !f.every(function (v) { return int(v, 2, 10); }) || f[0] * f[1] * f[2] > 120) fail('ferriswheel', name + ' needs `order`: three numbers from 2 to 10, 120 at most when multiplied'); var ans = f[0] * f[1] * f[2]; if (!int(o.trap, 1, 120) || o.trap === ans) fail('ferriswheel', name + ' needs a `trap` that is not the answer'); var best = [[1, 2], [0, 2], [0, 1]].filter(function (q) { return f[q[0]] * f[q[1]] % 10 === 0; })[0] || [0, 1]; return { f: f, ans: ans, trap: o.trap, best: best, cap: Math.max(ans, o.trap) > 80 ? (Math.max(ans, o.trap) > 100 ? 120 : 100) : Math.max(ans, o.trap) > 60 ? 80 : 60 }; },
     data: function () { return { n: 0, j: '' }; }, action: 'Go, Turbo!',
     say: function () { return 'Drag one number onto another to do it first. Then drag the bell!'; },
@@ -158,6 +160,7 @@
 
   // ---- 9 × 80 is 9 × 8 tens: stretch the trains, then slide the number to its place
   JOB.tens = {
+    lesson: function (r) { return ['One car holds ten. So ' + r.b + ' riders need ' + r.k + ' cars.', { at: r.k, say: r.a + ' trains of ' + r.k + ' cars is ' + r.m + ' cars. ' + r.m + ' TENS!' }, { at: r.k + 1, say: 'Here it says ' + r.m + ' ones. We have ' + r.m + ' tens. One place more!' }]; },
     read: function (o, name) { var a = o.tens[0], b = o.tens[1]; if (!int(a, 2, 9) || !int(b, 20, 90) || b % 10) fail('ferriswheel', name + ' needs `tens`: [2 to 9, a multiple of ten from 20 to 90]'); return { a: a, b: b, k: b / 10, m: a * b / 10, ans: a * b }; },
     data: function () { return { c: 0, p: -1 }; }, action: 'All aboard!',
     say: function (r) { return 'Make every train long enough for ' + r.b + '. Then slide the big number to its place!'; },
@@ -199,6 +202,7 @@
 
   // ---- 42 tens make 4 full wheels and 2 cars: trade tens for hundreds, then write the number
   JOB.trade = {
+    lesson: function (r) { var h = Math.floor(r.m / 10), e = r.m % 10; return ['Every car holds ten. Ten cars fill a wheel: 100!', { at: r.a, say: r.m + ' tens fill ' + h + (h === 1 ? ' wheel. That is 1 hundred.' : ' wheels. That is ' + h + ' hundreds.') }, { at: r.a + h, say: e ? e + (e === 1 ? ' car is' : ' cars are') + ' left: ' + e + ' tens. And 0 ones.' : 'No cars are left. 0 tens and 0 ones.' }]; },
     read: function (o, name) { var a = o.trade[0], b = o.trade[1]; if (!int(a, 2, 9) || !int(b, 20, 90) || b % 10 || a * b > 600) fail('ferriswheel', name + ' needs `trade`: [2 to 9, a multiple of ten], 600 at most'); return { a: a, b: b, k: b / 10, m: a * b / 10, ans: a * b }; },
     data: function () { return { t: 0, h: 0, e: 0, o: 0 }; }, action: 'Start the ride!',
     say: function () { return 'Send every train up to the wheels. Then spin the number!'; },
@@ -233,12 +237,15 @@
     }
   };
 
+  // the voice cannot say × ÷ −, so a lesson uses words
+  function aloud(l) { var f = function (t) { t = t.replace(/\s*×\s*/g, ' times ').replace(/\s*÷\s*/g, ' divided by ').replace(/−\s*/g, 'minus ').replace(/^\s+/, ''); return t.charAt(0).toUpperCase() + t.slice(1); }; return l.map(function (q) { return typeof q === 'object' ? { at: q.at, say: f(q.say) } : f(q); }); }
+
   S.shell.add('ferriswheel', function (spec) {
     SKY = SKIES[spec.sky] ? spec.sky : 'plum'; var of = function (G) { return JOB[G.r.job]; }, run = function (key) { return function (G) { var v = of(G)[key]; return typeof v === 'function' ? v(G.r, G) : v; }; };
     return K.build('ferriswheel', spec, {
       picks: ['🍿', '🍭', '🍦', '🍩', '🎈', '🧃'], pickKey: 'snacks', pickLabel: 'Pick this snack', lines: ['Pick a snack for Turbo!', 'Tap Turbo 3 times!'], intro: 'Pick a snack for Turbo. Tap him to run!', host: '🐹', hostLabel: 'Turbo the hamster', emoji: '🎡', done: 'The whole fair is lit!', last: 'Last ride of the night!', askSize: 4.5, cheerAt: [50, 94],
       read: function (o, name) { var k = ['cars', 'order', 'tens', 'trade'].filter(function (q) { return Array.isArray(o[q]); }); if (k.length !== 1) fail('ferriswheel', name + ' needs one of `cars`, `order`, `tens`, `trade`'); var r = JOB[k[0]].read(o, name); r.job = k[0]; return r; },
-      data: run('data'), say: run('say'), ask: run('ask'), action: run('action'), win: run('win'), why: run('why'), steps: function (G, slip) { return of(G).steps(G.r, slip); },
+      lesson: function (G) { return aloud(of(G).lesson(G.r)); }, data: run('data'), say: run('say'), ask: run('ask'), action: run('action'), win: run('win'), why: run('why'), steps: function (G, slip) { return of(G).steps(G.r, slip); },
       check: function (r, d) { return JOB[r.job].check(r, d); }, trap: function (r, d) { return JOB[r.job].trap(r, d); }, ready: function (r, d) { return JOB[r.job].ready ? JOB[r.job].ready(r, d) : d.moved; },
       scene: function (X) { relight(X, X.index); return JOB[X.r.job].scene(X); }
     });

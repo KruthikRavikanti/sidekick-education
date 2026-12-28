@@ -1,0 +1,9 @@
+{
+  "subskillId": "GA-1-PAR.3.2-1",
+  "title": "Stair Castle: What Is the Step?",
+  "emoji": "🏰",
+  "premise": "Dot is too little to fly, so she needs stairs! Find the step that fits every tower.",
+  "idea": "Towers of bricks go 2, 4, 6, 8. The child slides a flag up to add or down to take away, and that many ghost bricks appear on every tower at once, so one rule has to fit all the steps. If it does not, Dot the dragon bumps her nose on the next tower.",
+  "author": "Claude (shell)",
+  "shell": "staircastle"
+}
