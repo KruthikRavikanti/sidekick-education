@@ -1,0 +1,45 @@
+agent-id-lab-no-empty-windows | FAB | Light shines through the empty window, so the missing zero is seen. Case closed!
+ballpark-double-play | GOOD | Runners slide to the closest base, but three rows of arrow keys are a lot.
+beetle-museum-tiny-beetles | FAB | The beetle lies down on the ruler and shows its own length.
+bus-stop-fill-the-bottom-deck | GOOD | Riders hop on and fill the deck. The ticket counter is only plus and minus.
+candy-factory-three-orders | MID | Mostly counters. FAB if the child tips the candies into boxes by hand.
+choreo-fan-flip | GOOD | The fan opens fold by fold and flips. Stylish, but one idea five times.
+clip-studio-how-many-clips-fit | FAB | Clips fill the film, and an empty bit plays as a black screen.
+cold-front-storm-ring | FAB | One ring grows both ways, so -7 and 7 are plainly the same distance.
+croc-canal-open-wide | FAB | You open the mouth yourself. The sign explains itself without words.
+deep-dive-where-zero-lives | GOOD | Moving zero changes every label. Clever, but only up and down.
+downhill-night-groomer | GOOD | The slope is the equation. Two numbers at once need the opening example.
+duck-pond-hats-one-hat-each | FAB | One hat for every duck. Two hats on one duck is the joke.
+fence-the-farm-all-the-way-round | GOOD | The sheep escape through the hole. FAB if the child dragged the fence round.
+firefly-night-ten-plus-some | FAB | The lantern of ten, and flowers that wake up. Gorgeous.
+free-throw-lab-build-the-experiment | MID | Three new settings at once, all plus and minus. See UNCLEAR in my log.
+gelato-lab-scoops | GOOD | The block pours into the ball. The formula still has to be known.
+go-viral-waves-of-sharing | FAB | Times spreads like a tree, plus is only you sharing. Seen at once.
+growth-check-film-the-story | GOOD | Start and each week make a film. Four plus and minus keys do the work.
+hot-air-balloon-throw-out-the-sandbags | GOOD | Best meaning of minus a negative. Plain picture beside our newer worlds.
+ice-palace-stretch-the-stick | FAB | Stick, square, cube: pulling it up shows why the unit is cubic.
+launch-line-what-the-point-says | GOOD | The dot answers the shop. Keys are small steps.
+level-the-towers-the-middle-one | MID | Tap in order, then a crown. FAB if ends hop away until one is left.
+magic-carpet-loom-l-shaped-floors | FAB | The mouse counted twice floats down on a parachute.
+marching-band-turn-it-sideways | FAB | One swipe turns the whole band. Same mice, other sum.
+monster-band-who-plays-beat-8 | FAB | Fold the road until the pattern lines up. You want to hear it.
+nap-time-nose-to-tail | MID | Blocks come from a plus key. FAB if the child lays each block.
+paper-plane-lab-one-wild-throw | FAB | One gust drags the mean away, the median stays. You throw it yourself.
+penguin-pool-rows-and-columns | FAB | Pull ropes, and squeezed penguins complain when parts are not equal.
+pixel-pets-bars-and-pixels | FAB | Tenths and hundredths wake up as a pet you keep.
+popcorn-boxes-tens-and-no-ones | GOOD | The popcorn flood is funny. Mostly one button many times.
+rewind-room-back-to-the-start | FAB | Turning the reel backward IS checking with adding. The chicken helps.
+robot-chef-boxes-first | GOOD | Pushing foods together is lovely. Five rule pages first are long.
+seal-show-honk-honk | FAB | Honk! Every ball gets its light. Any small child gets it.
+shape-club-rooms-in-rooms | FAB | A square stuck outside its own club says more than a rule.
+sheepdog-rope-pens-in-the-fog | GOOD | The wall stretches and grass counts itself. Biscuit is wonderful.
+slime-lab-jar-orders | GOOD | Jars full of air are a fine miss. Two settings, four keys.
+snow-globe-turn-the-whole-world | FAB | The whole world turns and Pom slides home. I would show this one.
+spider-web-tuck-them-in | FAB | A square leaf tests each corner. The baby rolls out if it is too wide.
+stair-castle-flags-in-the-clouds | GOOD | Guess before you see is strong. Three flags are quickly the same move.
+story-mole-draw-the-map | FAB | Drag the story into tunnels, then dig until the ends meet.
+stream-stats-what-leads | GOOD | Two plates to place, nearly a choice of two. The joke chat saves it.
+the-giants-shoe-shop-same-boot-two-numbers | FAB | Same boot, two rulers. Three inches makes a tiny boot.
+toy-skyline-trade-machine | FAB | Ten bricks in, one row out. The little 1 is a real thing.
+turtle-trek-big-units-small-units | GOOD | Hops are clear, then writing the number is a second job.
+word-train-load-the-letters | GOOD | Clear and calm, but plain beside our best. It is reading, not math.
