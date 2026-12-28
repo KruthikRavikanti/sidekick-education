@@ -11,9 +11,9 @@ Sidekick.game(Sidekick.shell({
   sky: 0,
   rounds: [
     { kind: "unit" },
-    { kind: "fill", size: [2, 2, 2] },
-    { kind: "floor", size: [3, 2, 2] },
-    { kind: "fill", size: [3, 2, 2], ask: "Find the volume of this room. Fill it up!" },
-    { alt: [{ kind: "fill", size: [2, 3, 2], ask: "How much does this room hold?" }, { kind: "fill", size: [4, 2, 2], ask: "Find the volume of this room!" }, { kind: "fill", size: [3, 3, 2], ask: "How many cubic units is this room?" }] }
+    { kind: "fill", size: [2, 2, 2], ask: "The queen’s closet must be full of ice. How much does it hold?" },
+    { kind: "floor", size: [3, 2, 2], ask: "She wants to slide! Cover only the floor. Do not fill the room." },
+    { kind: "fill", size: [3, 2, 2], ask: "Her bathtub must be full of ice. What is its volume?" },
+    { alt: [{ kind: "fill", size: [2, 3, 2], ask: "A room full of ice for her nap. How much does it hold?" }, { kind: "fill", size: [4, 2, 2], ask: "The ice cream room! Find its volume. Fill it to the top." }, { kind: "fill", size: [3, 3, 2], ask: "A room just for snowballs. How many cubic units is it?" }] }
   ],
 }));

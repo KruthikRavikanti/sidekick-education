@@ -10,10 +10,10 @@ Sidekick.game(Sidekick.shell({
   tag: "square_units_for_volume",
   sky: 2,
   rounds: [
-    { kind: "label", size: [4, 3, 2], unit: "cm" },
-    { kind: "label", size: [5, 3, 2], unit: "inch" },
-    { kind: "label", size: [2, 2, 2], unit: "foot" },
-    { kind: "label", size: [3, 2, 2], unit: "inch", count: true },
-    { alt: [{ kind: "label", size: [4, 2, 2], unit: "cm", count: true }, { kind: "label", size: [3, 2, 3], unit: "foot", count: true }, { kind: "label", size: [3, 3, 2], unit: "inch", count: true }] }
+    { kind: "label", size: [4, 3, 2], unit: "cm", ask: "An ice bed for an ant: 24 cubes, each 1 centimeter long. Label it!" },
+    { kind: "label", size: [5, 3, 2], unit: "inch", ask: "A lunch box of ice: 30 cubes, each 1 inch long. Label it!" },
+    { kind: "label", size: [2, 2, 2], unit: "foot", ask: "A dog house of ice: 8 cubes, each 1 foot long. Label it!" },
+    { kind: "label", size: [3, 2, 2], unit: "inch", count: true, ask: "A cold teapot! Each cube is 1 inch long. What is the volume?" },
+    { alt: [{ kind: "label", size: [4, 2, 2], unit: "cm", count: true, ask: "A bathtub for a bug! Its cubes are 1 centimeter long. Volume?" }, { kind: "label", size: [3, 2, 3], unit: "foot", count: true, ask: "A box for a whale snack! Its cubes are 1 foot long. Volume?" }, { kind: "label", size: [3, 3, 2], unit: "inch", count: true, ask: "A drum of ice! Each cube is 1 inch long. What is the volume?" }] }
   ],
 }));

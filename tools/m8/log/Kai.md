@@ -32,3 +32,13 @@ service worker blocker into the sandboxed page and every game then "throws" one 
 
 ## Lessons and spinning
 - All 11 games made before the news now have their own lesson lines, and the ice blocks in Penguin Movers and Stretch the Stick can be spun with a finger.
+
+## Bonus world: Worm Choir (wormchoir.js), 2 games. A song made of fractions.
+Kai | wormchoir | Worm Choir | A MUSIC MAKER WHERE FRACTIONS ARE NOTES. Singing worms are as long as their fraction. Lay them on a log, tap one to change its note, press Sing and WATCH: a bouncing ball runs along the log and every worm sings for exactly as long as it is. A hole in the bar is an awkward silence with crickets; a worm that hangs over the end slides off the log, screaming. Verse and chorus must last the same but may not be copies. | 4.NF.B.3-2 5.NF.A.1-2
+- worm-choir-verse-and-chorus (4.NF.B.3-2), worm-choir-end-together (5.NF.A.1-2, its second game).
+- Any two different sums win in Verse and Chorus; the same worms in another order count as a copy.
+- Weak or untested: I could not hear the voices, so someone with ears should check that the aah is funny and not harsh. Worms of 1/12 are small (7 units)
+  but they are only looked at, never dragged. In End Together a child can find the size by eye from the shining lines; the count still has to be made.
+
+## Second pass on my 15 earlier games
+- Every one has `how` and `lesson` lines now, and most asks tell a small story (snails who hide in green, an ice couch that needs moving).
