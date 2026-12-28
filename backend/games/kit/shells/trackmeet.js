@@ -52,6 +52,7 @@
     say: function () { return 'Slide the runner to the right mark and let go. The marks are evenly spaced.'; },
     ask: function () { return 'Make a dot plot. Send every runner to the mark for that number.'; },
     action: 'Take the photo',
+    how: function () { return ['The next runner waits on the left and wears a number.', 'Bring each one to the mark for that number.']; },
     lesson: function (r) { var s = sorted(r.v), m = 0, i; for (i = 0; i < r.n && !m; i++) if (s.indexOf(r.a + i * r.st) < 0) m = r.a + i * r.st; return ['The marks go up by ' + r.st + ': ' + r.a + ', ' + (r.a + r.st) + ', ' + (r.a + 2 * r.st) + ', ' + (r.a + 3 * r.st) + '. Every number has a mark.', 'Nobody wears ' + m + '. Its mark stays, but it stays empty.', 'So each runner stands on the mark for their own number.']; },
     win: function (r) { return 'Every number keeps its place on the line, even one that nobody has.'; },
     why: function (r) { return 'A number line never skips. Leave an empty mark for a number nobody has.'; },
@@ -86,6 +87,7 @@
     say: function () { return 'Drag the hurdles. Every bin must be equally wide. Then open the gate.'; },
     ask: function () { return 'Slide the hurdles until all the bins are the same width.'; },
     action: 'Open the gate',
+    how: function () { return ['The hurdles cut the number line into bins.', 'Move them until every bin is equally wide.']; },
     lesson: function (r) { var n = r.w.length + 1, t = r.hi - r.lo; return ['From ' + r.lo + ' to ' + r.hi + ' is ' + t + ' long. Share it by ' + n + ' bins.', t + ' ÷ ' + n + ' = ' + t / n + ', so every bin is ' + t / n + ' wide.', 'The hurdles go at ' + r.w.slice(0, -1).join(', ') + ' and ' + r.w[r.w.length - 1] + '.']; },
     win: function (r) { return 'Every bin is ' + (r.w[0] - r.lo) + ' wide, and the bars touch. That is a histogram.'; },
     why: function () { return 'A wide bin catches more runners just because it is wide. Equal bins are fair.'; },
@@ -122,6 +124,7 @@
     say: function () { return 'Drag every bar up to the number of runners in its bin.'; },
     ask: function () { return 'Build the histogram. How many runners go in each bin?'; },
     action: 'Send them in',
+    how: function (r) { return ['Every bar stands on a bin, such as ' + r.lo + ' to ' + (r.lo + r.w - 1) + '.', 'Raise it by 1 for each runner who belongs in that bin.']; },
     lesson: function (r) { return ['The first bin holds ' + r.lo + ' up to ' + (r.lo + r.w - 1) + '. ' + (r.lo + r.w) + ' starts the next bin.', 'Count the runners in each bin: ' + r.ans.join(', ') + '.', 'Each bar is as tall as its count. The bars touch.']; },
     win: function (r) { return 'The bars touch because the numbers run on with no break.'; },
     why: function (r) { return 'Look at the edge. ' + (r.lo + r.w) + ' starts a new bin, so it does not belong to the one before.'; },
@@ -156,6 +159,7 @@
     say: function () { return 'Drag the flags to the runners. The median goes first, right in the middle.'; },
     ask: function (r) { return r.ks.length === 5 ? 'Plant all five flags. The box plot draws itself.' : 'Plant the median, then Q1 and Q3 in the middle of each half.'; },
     action: 'Blow the horn',
+    how: function () { return ['They stand from smallest to largest. The median goes in the middle.', 'Q1 and Q3 go in the middle of each half.']; },
     lesson: function (r) { var g = function (k) { return KIND.box.at(r, r.pos[k]); }; return ['They stand in order. The middle is the median: ' + g('med') + '.', 'Each half has ' + r.half + ' runners. Its middle is Q1, ' + g('q1') + ', or Q3, ' + g('q3') + '.', 'The box goes from ' + g('q1') + ' to ' + g('q3') + '. That is the middle half.']; },
     win: function (r) { var g = function (k) { return KIND.box.at(r, r.pos[k]); }; return 'Min ' + g('min') + ', Q1 ' + g('q1') + ', median ' + g('med') + ', Q3 ' + g('q3') + ', max ' + g('max') + '. The box holds the middle half.'; },
     why: function () { return 'The box does not go from end to end. It goes from Q1 to Q3, the middle half.'; },
@@ -200,6 +204,7 @@
     say: function () { return 'Drag the spotlight to the center. Drag the frame to the lowest and highest runner. Then pick the shape.'; },
     ask: function () { return 'Show the center, the spread and the shape.'; },
     action: 'Roll the camera',
+    how: function () { return ['The spotlight goes where most of them are: the center.', 'The blue corners go to the lowest and the highest. Then pick the shape.']; },
     lesson: function (r) { return ['Most of them are near ' + nice(r.m) + '. That is the center.', 'The lowest is ' + r.a + ', the highest is ' + r.b + '. That is the spread.', r.shape === 'one hill' ? 'High in the middle, low on both sides: one hill.' : r.shape === 'tail right' ? 'One is far out on the right. That makes a tail right.' : r.shape === 'tail left' ? 'One is far out on the left. That makes a tail left.' : 'The white shape should cover the dots.']; },
     win: function (r) { return 'Center near ' + nice(r.m) + ', spread from ' + r.a + ' to ' + r.b + ', shape: ' + r.shape + '.'; },
     why: function (r) { return r.b + ' is only the highest value. Where are most of the runners?'; },
@@ -241,6 +246,7 @@
     say: function () { return 'Drag the props onto the track. A prop you do not need stays home.'; },
     ask: function () { return 'Mark the clusters, the empty stretches and any outlier.'; },
     action: 'Send the report',
+    how: function () { return ['The car marks a cluster. The tumbleweed marks an empty stretch.', 'The helicopter flies to anyone who is all alone.']; },
     lesson: function (r) { var h = r.segs.filter(function (s) { return s[0] === 'heli'; })[0], c = r.segs.filter(function (s) { return s[0] === 'car'; }); return ['Dots close together are a cluster, like ' + c[0][1] + ' to ' + c[0][2] + '.', 'Track with no dots at all is an empty stretch.', h ? 'One dot is far from everyone, at ' + h[1] + '. That is the outlier.' : 'Nobody stands alone here. The helicopter stays home.']; },
     win: function (r) { var n = { car: 0, weed: 0, heli: 0 }; r.segs.forEach(function (s) { n[s[0]] += 1; }); return n.car + (n.car > 1 ? ' clusters' : ' cluster') + ', ' + n.weed + ' empty stretch' + (n.weed > 1 ? 'es' : '') + (n.heli ? ', and ' + n.heli + ' outlier far from the rest.' : ', and no outlier.'); },
     why: function (r) { return r.segs.some(function (s) { return s[0] === 'heli'; }) ? 'One runner is far from everybody else. That is an outlier, and it counts.' : 'Two groups with nothing between them are two clusters.'; },
@@ -273,7 +279,7 @@
     return K.build('trackmeet', spec, {
       picks: ['⚡', '🔥', '🐢', '🦩', '🌵', '🚀'], pickKey: 'badges', pickLabel: 'Pick this badge', lines: ['Pick your team badge.', 'Warm up! Tap 3 times.'], intro: 'Pick your team badge.', host: '🏁', hostLabel: 'The coach', emoji: '🏁', done: 'What a meet.', last: 'Final heat. No help this time.', askSize: 4, cheerAt: [50, 46],
       read: function (o, name, spec) { var k = KIND[o.kind || spec.kind]; if (!k) fail('trackmeet', name + ' needs kind: ' + Object.keys(KIND).join(', ')); return k.read(o, name); },
-      data: of('data'), say: of('say'), ask: of('ask'), action: of('action'), win: of('win'), why: of('why'), lesson: of('lesson'), steps: function (G, slip) { return KIND[G.r.kind].steps(G.r, slip); }, check: function (r, d) { return KIND[r.kind].check(r, d); }, trap: function (r, d) { return KIND[r.kind].trap(r, d); }, ready: function (r, d) { var f = KIND[r.kind].ready; return f ? f(r, d) : d.moved; },
+      data: of('data'), say: of('say'), ask: of('ask'), action: of('action'), win: of('win'), why: of('why'), lesson: of('lesson'), how: of('how'), steps: function (G, slip) { return KIND[G.r.kind].steps(G.r, slip); }, check: function (r, d) { return KIND[r.kind].check(r, d); }, trap: function (r, d) { return KIND[r.kind].trap(r, d); }, ready: function (r, d) { var f = KIND[r.kind].ready; return f ? f(r, d) : d.moved; },
       scene: function (X) {
         var st = X.stage, CR = K.view(X, 0, 24, 100, 13, 3, true), V = K.view(X, 0, 26, 100, 72, 4, true), taps = 0, ph = 0.7, sweat = 0;
         X.play({ html: '<div style="width:100%;height:100%"></div>', w: 60, h: 56, x: 50, y: 66, label: 'The runner', hand: [58, 72], onTap: function (n) { taps = n; sweat = 1; fx.boom(st, 'dust', 48, 92, { n: 10 + n * 4 }); (function go(k) { ph += 0.42; X.draw(); if (k < 14 + n * 4 && !fx.calm && X.step() === 1) X.sk.after(30, function () { go(k + 1); }); })(0); } });

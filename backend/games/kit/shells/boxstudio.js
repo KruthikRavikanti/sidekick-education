@@ -93,7 +93,8 @@
     say: function () { return 'Drag a loose piece to an edge of the net. Then fold it up.'; },
     ask: function () { return 'Finish the net so it folds shut.'; },
     action: 'Fold it',
-    lesson: function (r) { return r.solid === 'pyramid' ? ['The square floor has 4 edges.', 'So it needs 4 triangles, one hanging on each edge.', 'They all lean in and meet at one tip.'] : r.solid === 'wedge' ? ['A triangular prism has 3 rectangles and 2 triangles.', 'The rectangles wrap around it.', 'One triangle closes each open end.'] : ['Pick a floor. Every other piece folds up from it.', 'A box has 6 sides, and each side needs its own piece.', 'So hang the loose piece where a side is still open.']; },
+    how: function () { return ['The pale piece is loose. Hang it on an edge of the net.', { at: 1, say: 'Then it all folds up, and every side has to close.' }]; },
+    lesson: function (r) { return r.solid === 'pyramid' ? ['The square floor has 4 edges.', 'So it needs 4 triangles, one hanging on each edge.', { at: 2, say: 'They all lean in and meet at one tip.' }] : r.solid === 'wedge' ? ['A triangular prism has 3 rectangles and 2 triangles.', { at: 1, say: 'The rectangles wrap around it, and a triangle closes each end.' }] : ['Pick a floor. Every other piece folds up from it.', { at: 1, say: 'A box has 6 sides, and each piece needs a side of its own.' }]; },
     win: function (r) { return r.solid === 'pyramid' ? 'One square floor and 4 triangles meet at the tip.' : r.solid === 'wedge' ? '3 rectangles and 2 triangles. That is 5 faces, all closed.' : '6 faces, and each one lands on its own side.'; },
     why: function (r) { return r.solid === 'box' ? 'Six pieces are not enough. Each one has to land on its own side.' : 'Count the faces of the solid. Each flap has to match its edge and its side.'; },
     steps: function (r, slip) { return (slip ? r.trap : r.solve).map(function (m) { return { drag: 'pc' + m[0], toXY: [r.o[0] + m[1] * r.u, r.o[1] - m[2] * r.u] }; }); },
@@ -143,6 +144,7 @@
     say: function () { return 'Pick a cube size. Then add cubes along, back and up.'; },
     ask: function (r) { return 'Fill the ' + r.b.map(num).join(' by ') + ' box. No empty space, nothing sticking out.'; },
     action: 'Close the lid',
+    how: function (r) { return [r.si ? 'First pick a cube that fits evenly. These are ' + num(r.s) + ' wide.' : 'These little cubes are ' + num(r.s) + ' wide.', { at: r.si ? 1 : 0, say: 'Along, back, up: each press adds one more row.' }]; },
     lesson: function (r) { var c = r.n[0] * r.n[1] * r.n[2]; return [r.sizes.length > 1 ? 'A cube must fit evenly along ' + r.b.map(num).join(', ') + '. A ' + num(r.s) + ' cube does.' : 'Each cube is ' + num(r.s) + ' wide. ' + r.n[0] + ' of them fit along the edge.', r.n[0] + ' along, ' + r.n[1] + ' back and ' + r.n[2] + ' up.', r.n.join(' × ') + ' = ' + c + ' cubes, and no empty space.']; },
     win: function (r) { var c = r.n[0] * r.n[1] * r.n[2], e = Math.round(1 / r.s); return r.n.join(' × ') + ' = ' + c + ' cubes. It takes ' + e * e * e + ' of them to make one whole cube.'; },
     why: function (r) { return 'Cubes do not have to be whole. A ' + num(r.s) + ' cube fits where a whole one cannot.'; },
@@ -190,6 +192,7 @@
     say: function () { return 'Slide the pump to choose how much foam. Then fill the box.'; },
     ask: function (r) { return 'How many cubic units of foam fill a ' + r.b.map(num).join(' × ') + ' box?'; },
     action: 'Pump it',
+    how: function () { return ['The tube holds your foam. Each big mark is 1 cubic unit.', 'Fill it with just as much as the box can hold.']; },
     lesson: function (r) { var f = num(nice(r.b[0] * r.b[1])); return ['First the floor: ' + num(r.b[0]) + ' × ' + num(r.b[1]) + ' = ' + f + ' squares.', 'The box is ' + num(r.b[2]) + ' tall, so we need ' + f + ' × ' + num(r.b[2]) + '.', 'That is ' + num(r.v) + ' cubic units of foam.']; },
     win: function (r) { return 'Floor ' + num(r.b[0]) + ' × ' + num(r.b[1]) + ' = ' + num(nice(r.b[0] * r.b[1])) + '. Times ' + num(r.b[2]) + ' tall is ' + num(r.v) + ' cubic units.'; },
     why: function () { return 'The part pieces have to be multiplied too. Find the whole floor first, then times the height.'; },
@@ -233,6 +236,7 @@
     say: function () { return 'Turn the shape until every layer would look the same. Then print the layers.'; },
     ask: function (r) { return r.vol ? 'This prism uses ' + r.vol + ' cubic cm. How tall is it?' : 'Print this solid prism. Every layer is 1 cm thick.'; },
     action: 'Finish the print',
+    how: function () { return ['The yellow sheet shows one layer. Turn the shape so it never changes.', { at: 1, say: 'Now each press prints one more layer, 1 cm thick.' }]; },
     lesson: function (r) { return ['The two ends have the same shape. That shape is the base.', 'Stand it on the base. One layer is ' + r.a + ' cubic cm.', r.vol ? r.vol + ' ÷ ' + r.a + ' = ' + r.L + ', so it takes ' + r.L + ' layers.' : r.L + ' layers: ' + r.a + ' × ' + r.L + ' = ' + r.a * r.L + ' cubic cm.']; },
     win: function (r) { return 'Base ' + r.a + ' × ' + r.L + ' layers = ' + r.a * r.L + ' cubic cm.'; },
     why: function (r) { return 'That face is a side. The base is the end shape that stays the same all the way through.'; },
@@ -291,7 +295,7 @@
     var NET = { solid: 'box' }, CROSS = [rect(1, 1, 1, 1), rect(1, 0, 1, 1), rect(0, 1, 1, 1), rect(2, 1, 1, 1), rect(1, 2, 1, 1), rect(1, 3, 1, 1)];
     return K.build('boxstudio', spec, {
       picks: ['🌵', '🧦', '🧀', '🦆', '🥁', '🪩'], pickKey: 'cargo', pickLabel: 'Ship this', lines: ['Pick what we ship today.', 'Three taps to box it up.'], intro: 'Pick what we ship today.', host: '📦', hostLabel: 'The studio boss', emoji: '📦', done: 'Every order is out the door.', last: 'Last order of the day. No help this time.', askSize: 4, cheerAt: [50, 40],
-      read: W.read, data: function (G) { return W.data(G.r); }, say: on(W.say), ask: on(W.ask), action: on(W.action), win: on(W.win), why: on(W.why), lesson: on(W.lesson), steps: function (G, slip) { return W.steps(G.r, slip); }, check: W.check, trap: W.trap, ready: W.ready,
+      read: W.read, data: function (G) { return W.data(G.r); }, say: on(W.say), ask: on(W.ask), action: on(W.action), win: on(W.win), why: on(W.why), lesson: on(W.lesson), how: on(W.how), steps: function (G, slip) { return W.steps(G.r, slip); }, check: W.check, trap: W.trap, ready: W.ready,
       scene: function (X) {
         var st = X.stage, V = K.view(X, 0, 0, 100, 124, 3, true), k = 0, SH = K.view(X, 0, -1, 74, 9.4, 5, true), M = { ship: function () { sound('toot'); } };
         X.play({ html: '<div style="width:100%;height:100%"></div>', w: 76, h: 60, x: 50, y: 62, label: 'The flat box', hand: [60, 74], onTap: function (n) { var a = k, b = n / 3; fx.boom(st, 'dust', 50, 78, { n: 8 }); if (fx.calm) k = b; else (function go(q) { k = a + (b - a) * ease(q); X.draw(); if (q < 1) X.sk.after(30, function () { go(Math.min(1, q + 0.12)); }); })(0); } });

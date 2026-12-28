@@ -39,5 +39,13 @@ In Equal Hurdles six small keys in the last round are tight on a phone; dragging
 
 ## All four worlds: lessons ("Let's do one together") for every kind of round, and the solids in Box Studio can be spun with a finger.
 
-## Bonus world, being built now by Theo (please pick something else)
-Theo | marblemayhem | Marble Mayhem | A marble run on a garage wall that does algebra. Hang gates (× 9, + 5) over the rails and let go: every gate changes the number on the marble, and it can only drop into the hole of its own number. Build one track that brings every marble home (6.EE.C.9-2), or roll a marble back through undo gates to find x and then once more forward as proof (7.EE.B.4-1).
+## Bonus world: Marble Mayhem (marblemayhem.js), 3 games
+A marble run on a garage wall that does algebra. Hang gates (× 9, + 5) over the rails and let go: every gate changes the number on the marble,
+and it can only drop into the hole of its own number. Wrong track: Biscuit the cat bats it off the wall.
+- Every Marble Home (6.EE.C.9-2, second game): one track for all the marbles, so the track is the equation. The slip brings home only the first one.
+- Roll It Back (7.EE.B.4-1, second game): undo gates on the way back, then the marble runs forward again as proof.
+- Same Holes, New Track (6.EE.A.3-1, second game): 3(x + 2) and 3x + 6 land every marble in the same holes.
+Weak: Roll It Back hands the child the right undo gates among 3 or 4, so the order is the real question, not finding the inverse. A marble that
+comes out as 7.5 is shown to one decimal only. The physics is a timed roll, not a real simulation.
+
+## All five worlds: `how` lines for "Watch one first!", and a small reason in most questions (a pizza box, a pet taxi, fans waiting for fries).

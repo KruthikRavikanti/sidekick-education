@@ -10,13 +10,13 @@ Sidekick.game(Sidekick.shell({
   tag: "only_whole_cubes",
   bench: "pack",
   rounds: [
-    { box: [2.5, 1, 1], sizes: [1, 1/2], s: 1/2, trap: [1, 2, 1, 1], ask: "This box is 2½ long. Fill it with no empty space." },
-    { box: [1, 1, 1], sizes: [1/2], s: 1/2, trap: [1/2, 2, 1, 1], ask: "How many ½ cubes fill a 1 by 1 by 1 box? Pack them.", hint: "Two fit along each edge. That is along, back and up.", why: "2 is only the first row. The box also goes back and up." },
-    { box: [1.5, 1, 0.5], sizes: [1, 1/2], s: 1/2, trap: [1, 1, 1, 1], hint: "This box is only ½ tall. A whole cube pokes out." },
-    { box: [4/3, 2/3, 1], sizes: [1, 1/2, 1/3], s: 1/3, trap: [1/2, 2, 1, 2], ask: "Only one cube size fits this box evenly. Find it and fill the box.", hint: "The edges are 1⅓, ⅔ and 1. Which cube fits all three?" },
+    { box: [2.5, 1, 1], sizes: [1, 1/2], s: 1/2, trap: [1, 2, 1, 1], ask: "A box for long pencils, 2½ units long. Pack it full of cubes." },
+    { box: [1, 1, 1], sizes: [1/2], s: 1/2, trap: [1/2, 2, 1, 1], ask: "One snow globe, one 1 by 1 by 1 box. How many ½ cubes fill it?", hint: "Two fit along each edge. That is along, back and up.", why: "2 is only the first row. The box also goes back and up." },
+    { box: [1.5, 1, 0.5], sizes: [1, 1/2], s: 1/2, trap: [1, 1, 1, 1], ask: "A sandwich box, 1½ by 1 by ½. Pack it full of cubes.", hint: "This box is only ½ tall. A whole cube pokes out." },
+    { box: [4/3, 2/3, 1], sizes: [1, 1/2, 1/3], s: 1/3, trap: [1/2, 2, 1, 2], ask: "A box for one tall teapot. Only one cube size fits it evenly. Find it.", hint: "The edges are 1⅓, ⅔ and 1. Which cube fits all three?" },
     { alt: [
-      { box: [2, 1.5, 1], sizes: [1, 1/2], s: 1/2, trap: [1, 2, 1, 1] },
-      { box: [1.25, 0.5, 1], sizes: [1/2, 1/4], s: 1/4, trap: [1/2, 2, 1, 2] },
-      { box: [5/3, 1, 1/3], sizes: [1, 1/2, 1/3], s: 1/3, trap: [1, 1, 1, 1] }] }
+      { box: [2, 1.5, 1], sizes: [1, 1/2], s: 1/2, trap: [1, 2, 1, 1], ask: "A box for two left shoes, 2 by 1½ by 1. Pack it full of cubes." },
+      { box: [1.25, 0.5, 1], sizes: [1/2, 1/4], s: 1/4, trap: [1/2, 2, 1, 2], ask: "A box for one comic book, 1¼ by ½ by 1. Pack it full of cubes." },
+      { box: [5/3, 1, 1/3], sizes: [1, 1/2, 1/3], s: 1/3, trap: [1, 1, 1, 1], ask: "A flat box for a poster, 1⅔ by 1 by ⅓. Pack it full of cubes." }] }
   ],
 }));
