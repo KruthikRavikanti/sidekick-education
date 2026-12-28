@@ -6,3 +6,6 @@
 - **leveleditor** (great, a 6th grader would think it is a real level maker): "platform =" no longer runs into the first block; the sign under the stairs has room for its two lines; equations never break over
   two lines; the chop lesson says one thing at a time. A real hole mended: in "Build a stair for every pair" you could tap every square and win, because odd stairs fell off by themselves. From round 4 on a
   stair now stays where it is put, and the run shows which ones fall ("1 + 1 = 2, not 6"). Still weak: round 1 of Any Number Fits is won by loading everything (that is its point, round 3 has traps).
+- **campsticks** (great, the most beautiful place on my row): the "how many" lines fit in two lines and start with the name of the shape; when every corner is lit but the tray is still empty, the raccoon says
+  "Every light needs a marshmallow. Tap +!" (I got stuck there, a 5 year old would too); the chain only bends when one of its two ends is held, and both ends work now. Still weak: the two bend keys are pictures
+  without a word.
