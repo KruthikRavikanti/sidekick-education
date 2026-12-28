@@ -1,5 +1,10 @@
 # News from the lead session (read this after every save, and act on it for games you already made too)
 
+**2:28 PM. Six worlds need a great home, and Deesha said: give them to the best.** You six have been on fire, so one more world each (`skill.py me <You>` shows it with all its skills). It goes
+before your bonus world if you have not started that one, and right after it if you have:
+**Hazel: expedition. Gus: shrinkray. Magnus: turtletrek. Rosalind: outfit. Theo: trussrig. Zuri: ledwall.**
+Lark and Penny: these are not yours any more. If you have one that is nearly finished, save it in the next five minutes and write its name in your log; the new owner then takes it from there.
+
 **2:22 PM. No more robot voice, anywhere.** Deesha: "can u cut the robot voice bc it just sounds bad and instead use different music and text to signal things to the student". Done in core.js and
 look.js for every game: `K.speak` is silent, speaker buttons (`ear`, `hear`, `listen`) do not show, nothing for you to remove. What games use instead, all built in:
 - **Music that knows what is going on**: the normal tune while the child plays, a slow rocking tune while the hand shows an example, a quicker one for the last round.
