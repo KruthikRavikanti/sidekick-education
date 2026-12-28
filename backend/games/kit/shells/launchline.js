@@ -1,10 +1,11 @@
 /* Sidekick game shell: launchline. Launch Line, a night drone show over the city (grades 6 and 7). It sits on core.js, look.js, pieces.js.
    The launch pad is at (0, 0). Every pair of numbers is a drone in the sky. When a relationship is proportional, ONE straight laser
    from the pad hits every drone. A straight row of drones that misses the pad is not proportional, and the laser shows it.
-   Five jobs, picked by the keys of the round:
+   Six jobs, picked by the keys of the round:
      fly: [[2, 3], [4, 6], [6, 9]], hide: 1       fly each drone to its pair. The last `hide` rows show "?".     trap: 7 (the last drone at (6, 7))
      mixes: [[2, 3], [3, 5]], top: 'A'            [glow, water] in one batch of A and B. Same water, then crown the brighter mix.   trap: crowns B
      drones: [[1, 3], [2, 5], [3, 7]], line       aim the laser (k); tap every drone it cannot reach. line: true hides the numbers. trap: [k, [tags]]
+     shot: [6, 15]                                a trick shot: set the mirror above 1, fire, hit the far drone. trap: 0.4 (across ÷ up)
      rule: 7, out: 't', by: 'n'                   build t = 7 x n from tiles; the drones fly the rule.            trap: t = n + 7
      point: [1, 2.5], hand: 'shop' or 'sky'       shop: act the point out at the stand. sky: fly to the point.    trap: [2.5, 1]
    Round keys: the job, grid [x max, y max, x step, y step], step (of the laser, the number or the stand), axes [x name, y name], heads,
@@ -24,7 +25,7 @@
     return s;
   } });
   var GLOW = [['#c9ff3b', '#5fd0ff', '#ff4f7b'], ['#ff9f43', '#ffe45e', '#ff5d73'], ['#5fd0ff', '#b7f5ff', '#7c9bff'], ['#ff7ad9', '#ffd1f3', '#a78bfa'], ['#4dffc3', '#d5ff7a', '#4dc3ff'], ['#ffffff', '#ffe45e', '#c9d6e8']];
-  var fmt = function (v) { return String(nice(v)); }, num = function (v) { return typeof v === 'number' && isFinite(v); };
+  var NAVY = '#04121d', fmt = function (v) { return String(nice(v)); }, num = function (v) { return typeof v === 'number' && isFinite(v); };
   // a little drone, 9 wide, its light on or off
   var drone = function (x, y, s, c, on, more) {
     return '<g ' + (more || '') + '>' + P.at(x, y, s, (on ? D.circ(0, 0.4, 5.4, c, 'opacity=".22"') : '') + D.line(-3.4, -1, 3.4, -1, '#dfe8ee', 0.7) + D.oval(-3.4, -1.9, 2.1, 0.45, 'rgba(255,255,255,.65)') + D.oval(3.4, -1.9, 2.1, 0.45, 'rgba(255,255,255,.65)') + D.rect(-3.75, -2, 0.7, 1.4, '#9fb3bf', 0.3) + D.rect(3.05, -2, 0.7, 1.4, '#9fb3bf', 0.3) + D.rect(-1.9, -1.9, 3.8, 3, '#f4f8fa', 1.3) + D.circ(0, 0.5, 1.5, on ? c : '#41606c') + (on ? D.circ(0, 0.5, 0.65, '#ffffff') : '')) + '</g>';
@@ -60,23 +61,25 @@
         if (o.fly) { r.kind = 'fly'; r.k = pts[0][1] / pts[0][0]; r.hide = o.hide || 0; r.trap = o.trap; if (!num(r.trap) || r.trap === pts[pts.length - 1][1]) bad('needs `trap`, the up number a slip gives the last drone'); my = Math.max(my, r.trap); }
         else if (o.drones) { r.kind = 'aim'; r.line = !!o.line; r.top = o.top || 6; r.trap = o.trap; if (!Array.isArray(o.trap) || !num(o.trap[0]) || !Array.isArray(o.trap[1])) bad('needs `trap`: [k, [positions tapped]]'); r.k = null; pts.forEach(function (q) { if (q[0] && r.k === null) r.k = nice(q[1] / q[0]); }); r.off = pts.map(function (q, j) { return Math.abs(q[1] - r.k * q[0]) > 1e-6 ? j : -1; }).filter(function (j) { return j >= 0; }); if (Math.abs(r.k / r.step - Math.round(r.k / r.step)) > 1e-6 || r.k > r.top) bad('the laser cannot reach ' + r.k); }
         else if (o.mixes) { r.kind = 'mix'; r.m = o.mixes; var a = r.m[0], b = r.m[1]; r.best = a[0] * b[1] > b[0] * a[1] ? 'A' : 'B'; r.trap = r.best === 'A' ? 'B' : 'A'; for (r.wa = 1; (r.wa * a[1]) % b[1]; ) r.wa += 1; r.wb = r.wa * a[1] / b[1]; mx = r.wa * a[1]; my = Math.max(r.wa * a[0], r.wb * b[0]); }
+        else if (Array.isArray(o.shot)) { r.kind = 'shot'; r.p = o.shot; r.k = nice(r.p[1] / r.p[0]); r.trap = o.trap; r.big = o.big || 1; mx = r.p[0]; my = r.p[1]; r.top = o.top || r.p[1]; if (Math.abs(r.k / r.step - Math.round(r.k / r.step)) > 1e-6 || !num(r.trap) || r.trap === r.k || r.trap > r.top) bad('needs a `trap`, and a `step` that can make ' + r.k); }
         else if (num(o.rule)) { r.kind = 'rule'; r.k = o.rule; r.out = o.out || 'y'; r.by = o.by || 'x'; r.pts = o.xs || [1, 2, 3]; r.big = o.big || r.step * 5; mx = Math.max.apply(null, r.pts); my = r.k * mx; if (Math.abs(r.k / r.step - Math.round(r.k / r.step)) > 1e-6) bad('`rule` must be steps of `step`'); r.hideTargets = !!o.secret; }
         else if (o.point) { r.kind = 'say'; r.p = o.point; r.k = o.k || (r.p[0] ? r.p[1] / r.p[0] : 2); r.hand = o.hand || 'shop'; r.trap = o.trap; r.from = o.from || [0, 0]; r.pre = o.pre || ['', '']; r.post = o.post || ['', '']; if (!Array.isArray(o.trap)) bad('needs `trap`: [across, up]'); mx = Math.max(r.p[0], r.trap[0]); my = Math.max(r.p[1], r.trap[1]); }
         else bad('needs one of fly, drones, mixes, rule, point');
         r.g = o.grid || [mx, my, 1, 1]; if (r.g[0] < mx - 1e-6 || r.g[1] < my - 1e-6) bad('`grid` is too small for ' + mx + ', ' + my); r.sx = o.sx || 1; r.sy = o.sy || 1;
         return r;
       },
-      data: function (G) { var r = G.r; return r.kind === 'fly' ? { at: r.pts.map(function () { return [0, 0]; }), on: 0 } : r.kind === 'aim' ? { k: 0, off: [] } : r.kind === 'mix' ? { a: 0, b: 0, top: '' } : r.kind === 'rule' ? { n: 1, a: '', b: '', op: '' } : { p: r.from.slice() }; },
-      say: function (G) { return { fly: 'Drag each drone to its pair. Across first, then up.', aim: 'Drag to aim the laser. Tap a drone it cannot reach.', mix: 'Add batches until the water matches. Then crown the brighter mix.', rule: 'Drag tiles into the rule. The drones will fly it.', say: G.r.hand === 'sky' ? 'Drag the drone to the right spot.' : 'Set the stand to match the glowing drone.' }[G.r.kind]; },
-      ask: function (G) { var r = G.r; return { fly: 'Fly every drone to its pair.', aim: 'Proportional? Aim one laser from the pad. Tag any drone it misses.', mix: 'Which mix glows more?', rule: 'Write the rule.', say: r.hand === 'sky' ? 'Fly the drone there.' : 'What does this drone say? Act it out.' }[r.kind]; },
-      action: function (G) { return { fly: 'Fire the laser', aim: 'Make the call', mix: 'Light it up', rule: 'Run the rule', say: 'Lock it in' }[G.r.kind]; },
-      win: function (G) { var r = G.r, l = r.pts && r.pts[r.pts.length - 1]; return { fly: 'One straight line, right through (0, 0). Every pair is the same ratio.', aim: r.off && r.off.length ? 'Not proportional. No single line from (0, 0) hits them all.' : 'Proportional! Up ÷ across is always ' + fmt(r.k) + '.', mix: r.m ? 'With the same water, mix ' + r.best + ' has more glow. Its line is steeper.' : '', rule: r.out + ' = ' + fmt(r.k) + r.by + '. Times ' + fmt(r.k) + ', every time.', say: r.p ? 'Across is ' + r.axes[0] + ', up is ' + r.axes[1] + '.' : '' }[r.kind] + (l ? '' : ''); },
-      why: function (G) { var r = G.r; return { fly: 'Times, not plus. Every drone must sit on one line from (0, 0).', aim: r.off && r.off.length ? 'Straight is not enough. The line has to start at the pad, (0, 0).' : 'Steps can be uneven. Check up ÷ across for each drone.', mix: 'More glow is not brighter if it also has more water. Match the water first.', rule: 'That rule adds ' + fmt(r.k || 0) + ' once. Each one costs ' + fmt(r.k || 0) + ', so multiply.', say: 'Read across first, then up. Across is ' + r.axes[0] + '.' }[r.kind]; },
+      data: function (G) { var r = G.r; return r.kind === 'fly' ? { at: r.pts.map(function () { return [0, 0]; }), on: 0 } : r.kind === 'aim' ? { k: 0, off: [] } : r.kind === 'mix' ? { a: 0, b: 0, top: '' } : r.kind === 'shot' ? { n: 0 } : r.kind === 'rule' ? { n: 1, a: '', b: '', op: '' } : { p: r.from.slice() }; },
+      say: function (G) { return { fly: 'Drag each drone to its pair. Across first, then up.', aim: 'Drag to aim the laser. Tap a drone it cannot reach.', mix: 'Add batches until the water matches. Then crown the brighter mix.', shot: 'Slide the mirror above 1. Then fire at the far drone.', rule: 'Drag tiles into the rule. The drones will fly it.', say: G.r.hand === 'sky' ? 'Drag the drone to the right spot.' : 'Set the stand to match the glowing drone.' }[G.r.kind]; },
+      ask: function (G) { var r = G.r; return { fly: 'Fly every drone to its pair.', aim: 'Proportional? Aim one laser from the pad. Tag any drone it misses.', mix: 'Which mix glows more?', shot: 'Hit the drone at (' + (r.p || [])[0] + ',\u00a0' + (r.p || [])[1] + '). How high is the laser at 1?', rule: 'Write the rule.', say: r.hand === 'sky' ? 'Fly the drone there.' : 'What does this drone say? Act it out.' }[r.kind]; },
+      action: function (G) { return { fly: 'Fire the laser', aim: 'Make the call', mix: 'Light it up', shot: 'Fire', rule: 'Run the rule', say: 'Lock it in' }[G.r.kind]; },
+      win: function (G) { var r = G.r, l = r.pts && r.pts[r.pts.length - 1]; return { fly: 'One straight line, right through (0, 0). Every pair is the same ratio.', aim: r.off && r.off.length ? 'Not proportional. No single line from (0, 0) hits them all.' : 'Proportional! Up ÷ across is always ' + fmt(r.k) + '.', mix: r.m ? 'With the same water, mix ' + r.best + ' has more glow. Its line is steeper.' : '', shot: r.p ? r.p[1] + ' ÷ ' + r.p[0] + ' = ' + fmt(r.k) + '. Up ' + fmt(r.k) + ' for every 1 across.' : '', rule: r.out + ' = ' + fmt(r.k) + r.by + '. Times ' + fmt(r.k) + ', every time.', say: r.p ? 'Across is ' + r.axes[0] + ', up is ' + r.axes[1] + '.' : '' }[r.kind] + (l ? '' : ''); },
+      why: function (G) { var r = G.r; return { fly: 'Times, not plus. Every drone must sit on one line from (0, 0).', aim: r.off && r.off.length ? 'Straight is not enough. The line has to start at the pad, (0, 0).' : 'Steps can be uneven. Check up ÷ across for each drone.', mix: 'More glow is not brighter if it also has more water. Match the water first.', shot: 'You divided across by up. Go up ÷ across: how high for 1?', rule: 'That rule adds ' + fmt(r.k || 0) + ' once. Each one costs ' + fmt(r.k || 0) + ', so multiply.', say: 'Read across first, then up. Across is ' + r.axes[0] + '.' }[r.kind]; },
       steps: function (G, slip) {
         var r = G.r, out = [], t = function (id, n) { if (n > 0) out.push({ tap: id, times: n }); };
         if (r.kind === 'fly') r.pts.forEach(function (q, i) { out.push({ tap: 'row' + i }); t('right', Math.round(q[0] / r.sx)); var y = slip && i === r.pts.length - 1 ? r.trap : q[1]; t('up', Math.round(y / r.sy)); });
         else if (r.kind === 'aim') { t('kUp', Math.round((slip ? r.trap[0] : r.k) / r.step)); (slip ? r.trap[1] : r.off).forEach(function (j) { t('row' + j, 1); }); }
         else if (r.kind === 'mix') { t('addA', slip ? 1 : r.wa); t('addB', slip ? 1 : r.wb); t('crown' + (slip ? r.trap : r.best), 1); }
+        else if (r.kind === 'shot') { var g = Math.round((slip ? r.trap : r.k) / r.step), bg = Math.round(r.big / r.step); t('moreBig', Math.floor(g / bg)); t('more', g % bg); }
         else if (r.kind === 'rule') { out.push({ drag: 'tOut', to: 'zA' }, { drag: 'tBy', to: 'zB' }, { drag: slip ? 'plus' : 'times', to: 'zO' }); var d = Math.round((r.k - 1) / r.step), b = Math.round(r.big / r.step); if (d < 0) t('less', -d); else { t('moreBig', Math.floor(d / b)); t('more', d % b); } }
         else { var e = slip ? r.trap : r.p, dx = Math.round((e[0] - r.from[0]) / r.sx), dy = Math.round((e[1] - r.from[1]) / r.sy); t(dx > 0 ? 'right' : 'left', Math.abs(dx)); t(dy > 0 ? 'up' : 'down', Math.abs(dy)); }
         return out;
@@ -85,19 +88,19 @@
         if (r.kind === 'fly') return r.pts.every(function (q, i) { return d.at[i][0] === q[0] && d.at[i][1] === q[1]; });
         if (r.kind === 'aim') { var miss = r.pts.map(function (q, i) { return Math.abs(q[1] - d.k * q[0]) > 1e-6 ? i : -1; }).filter(function (i) { return i >= 0; }), hit = r.pts.some(function (q, i) { return q[0] > 0 && miss.indexOf(i) < 0; }); return hit && miss.length === d.off.length && miss.every(function (i) { return d.off.indexOf(i) >= 0; }); }
         if (r.kind === 'mix') return d.a > 0 && d.a * r.m[0][1] === d.b * r.m[1][1] && d.top === r.best;
-        if (r.kind === 'rule') return d.a === r.out && d.b === r.by && d.op === 'x' && d.n === r.k;
+        if (r.kind === 'shot') return d.n === r.k; if (r.kind === 'rule') return d.a === r.out && d.b === r.by && d.op === 'x' && d.n === r.k;
         return d.p[0] === r.p[0] && d.p[1] === r.p[1];
       },
       trap: function (r, d) {
         if (r.kind === 'fly') return r.pts.every(function (q, i) { return d.at[i][0] === q[0] && d.at[i][1] === (i === r.pts.length - 1 ? r.trap : q[1]); });
         if (r.kind === 'aim') return d.k === r.trap[0] && d.off.slice().sort().join() === r.trap[1].slice().sort().join();
-        if (r.kind === 'mix') return d.top === r.trap; if (r.kind === 'rule') return d.a === r.out && d.b === r.by && d.op === '+' && d.n === r.k;
+        if (r.kind === 'shot') return d.n === r.trap; if (r.kind === 'mix') return d.top === r.trap; if (r.kind === 'rule') return d.a === r.out && d.b === r.by && d.op === '+' && d.n === r.k;
         return d.p[0] === r.trap[0] && d.p[1] === r.trap[1];
       },
       ready: function (r, d) { return r.kind === 'rule' ? !!(d.a && d.b && d.op) : r.kind === 'mix' ? !!d.top : r.kind === 'fly' ? d.at.every(function (q) { return q[0] || q[1]; }) : d.moved; },
       scene: function (X) {
         var r = X.r, st = X.stage, d = X.d, V = K.view(X, 0, 26, 100, 74, 3, true), power = 0, fired = false, C = GLOW[X.memo.kind], live = function () { return X.started() && !X.won(); }, kind = r.kind, i;
-        var q = kind === 'rule' ? plane(40, 91, 56, 41, r.g, r.axes) : kind === 'say' ? plane(14, 63.5, 82, 34, r.g, r.axes) : plane(39, 92, 57, 62, r.g, r.axes);
+        var q = kind === 'rule' ? plane(40, 91, 56, 41, r.g, r.axes) : kind === 'say' ? plane(14, 63.5, 82, 34, r.g, r.axes) : kind === 'shot' ? plane(13, 91, 83, 58, r.g, r.axes) : plane(39, 92, 57, 62, r.g, r.axes);
         var crowd = X.stage.sprite({ html: '', w: 56, h: 5, x: 36, y: 3.6, z: 6, label: 'People watching' }); crowd.el.style.pointerEvents = 'none';
         var seen = function () { var n = [0.4, 2.1, 6.8, 19, 52, 140][X.index + (X.won() ? 1 : 0)]; crowd.set({ html: '<div style="font:600 3.5cqw/1 Lexend,sans-serif;color:' + T.soft + ';display:flex;align-items:center;gap:1.4cqw;height:100%"><i style="width:2cqw;height:2cqw;border-radius:50%;background:' + T.acc2 + '"></i>LIVE&nbsp; ' + n + 'K watching</div>', w: 52, h: 5 }); };
         X.play({ html: '<div style="width:100%;height:100%"></div>', w: 70, h: 40, x: 50, y: 60, label: 'The first drone', hand: [60, 76], onTap: function (n) { power = n; fx.boom(st, 'spark', 50, 70 - n * 8, { colors: C, n: 10 + n * 10 }); } });
@@ -122,6 +125,10 @@
           X.key('kDown', '− ' + fmt(r.step), 26, 34, false, 'laser lower', go(function () { if (d.k <= 0) { sound('no'); return; } d.k = nice(d.k - r.step); d.moved = true; sound('tick'); }), 4.6, 109); X.key('kUp', '+ ' + fmt(r.step), 74, 34, false, 'laser higher', go(function () { if (d.k >= r.top) { sound('no'); return; } d.k = nice(d.k + r.step); d.moved = true; sound('tick'); }), 4.6, 109);
           r.pts.forEach(function (p, j) { K.hot(X, 'row' + j, 18.5, 47 + j * 12.5, 30, 11.6, 'Drone ' + (j + 1) + '. Tap when the laser cannot reach it', go(function () { var a = d.off.indexOf(j); if (a < 0) d.off.push(j); else d.off.splice(a, 1); d.moved = true; sound(a < 0 ? 'chop' : 'pop'); })); });
           K.touch(st, { x: q.x - 2, y: q.y - q.h - 2, w: q.w + 5, h: q.h + 5, z: 8, on: live, value: function () { return d.k; }, want: function (x, y) { var ax = (x - q.x) / q.w * q.g[0], ay = (q.y - y) / q.h * q.g[1]; if (ax < q.g[0] * 0.03) ax = q.g[0] * 0.03; return Math.max(0, Math.min(r.top, nice(Math.round(ay / ax / r.step) * r.step))); }, set: function (v) { d.k = v; d.moved = true; fired = false; sound('tick'); tell(); } });
+        }
+        if (kind === 'shot') {
+          [['lessBig', '− ' + fmt(r.big), -r.big], ['less', '− ' + fmt(r.step), -r.step], ['more', '+ ' + fmt(r.step), r.step], ['moreBig', '+ ' + fmt(r.big), r.big]].forEach(function (a, j) { X.key(a[0], a[1], 14 + j * 24, 21, false, 'mirror ' + a[1], go(function () { var v = nice(d.n + a[2]); if (v < 0 || v > r.top) { sound('no'); return; } d.n = v; d.moved = true; sound('tick'); }), 4.4, 109); });
+          K.touch(st, { x: 5, y: q.y - q.h - 2, w: 92, h: q.h + 6, z: 8, dir: 'v', on: live, relative: true, start: function (p) { r.n0 = d.n; r.y0 = p[1]; }, at: function () { return [q.px(1), Math.min(94, q.py(d.n) + 6.4)]; }, value: function () { return d.n; }, want: function (x, y) { return Math.max(0, Math.min(r.top, nice(Math.round((r.n0 + (r.y0 - y) / q.h * q.g[1]) / r.step) * r.step))); }, set: function (v) { d.n = v; d.moved = true; fired = false; sound('tick'); tell(); } });
         }
         if (kind === 'mix') ['A', 'B'].forEach(function (n, j) {
           var key = j ? 'b' : 'a', m = r.m[j], can = function (v) { return v >= 0 && v * m[1] <= r.g[0] && v * m[0] <= r.g[1]; }, add = function (dv) { return go(function () { if (!can(d[key] + dv)) { sound('no'); return; } d[key] += dv; d.moved = true; sound('pop'); if (dv > 0) fx.boom(st, 'spark', q.px(d[key] * m[1]), q.py(d[key] * m[0]), { n: 8, colors: [C[j]] }); }); };
@@ -167,6 +174,16 @@
             [1, 0].forEach(function (j) { var m = r.m[j], v = j ? d.b : d.a, x = v ? q.px(v * m[1]) : q.x + (j ? 5 : -1), y = v ? q.py(v * m[0]) : q.y - 2.4; s += (v && same ? P.glow(x, y, 6 + 26 * m[0] / m[1], C[j], 0.8) : '') + drone(x, y, 0.95, C[j], !!v) + (v ? D.text(x + (j ? 7 : -7), y + 1.6, 'AB'.charAt(j), 5.4, C[j], 'middle', '#04121d') : ''); });
             return s;
           },
+          shot: function (show) {
+            var done = X.won(), s = q.svg, c = C[0], x1 = q.px(1), my = q.py(d.n), tx = q.px(r.p[0]), ty = q.py(r.p[1]), hit = nice(d.n * r.p[0]);
+            if (show) { for (i = 1; i <= r.p[0]; i++) s += D.line(q.px(i), q.py(r.k * (i - 1)), q.px(i), q.py(r.k * i), C[1], 0.7, 'opacity=".8"') + D.line(q.px(i - 1), q.py(r.k * (i - 1)), q.px(i), q.py(r.k * (i - 1)), C[1], 0.4, 'opacity=".45"'); }
+            s += D.line(x1, q.y, x1, q.y - q.h, 'rgba(255,255,255,.55)', 0.5, 'stroke-dasharray="1.2 1"') + D.line(tx, q.y, tx, ty, C[2], 0.4, 'stroke-dasharray="1.2 1"') + D.line(q.x, ty, tx, ty, C[2], 0.4, 'stroke-dasharray="1.2 1"');
+            if ((fired || done) && d.n > 0) s += laser(q, d.n, done ? c : T.acc2, 'class="k-draw"') + (done || hit > q.g[1] ? '' : D.circ(tx, q.py(hit), 1.2, '#ffffff') + D.rect(Math.min(tx, 78) - 22, q.py(hit) - (hit < q.g[1] * 0.2 ? 8 : -2), 21, 6, NAVY, 1.2) + K.txt(Math.min(tx, 78) - 11.5, q.py(hit) - (hit < q.g[1] * 0.2 ? 3.7 : -6.3), 'passed at ' + fmt(hit), 3.2, '#ffb3c4'));
+            else s += '<g opacity=".9">' + D.line(q.x, q.y, x1, my, c, 1.1) + D.line(q.x, q.y, x1, my, '#ffffff', 0.4) + '</g>';
+            s += pad(q, c) + '<g transform="rotate(-28 ' + x1 + ' ' + my + ')">' + D.rect(x1 - 4.6, my - 1.1, 9.2, 2.2, '#dff7ff', 1, 'stroke="' + c + '" stroke-width=".5"') + '</g>' + D.rect(x1 + 4.5, my - 8.6, 19, 6.6, NAVY, 1.4, 'stroke="' + c + '" stroke-width=".4"') + K.txt(x1 + 14, my - 3.9, 'at 1: ' + fmt(d.n), 3.8, c);
+            s += (done ? P.glow(tx, ty, 13, c, 0.9) : D.circ(tx, ty, 6, 'none', 'stroke="' + C[2] + '" stroke-width=".6" stroke-dasharray="1.6 1" class="k-glow"')) + drone(tx, ty, 1.15, done ? c : C[2], done, fx.calm ? '' : 'class="k-bob"') + D.text(tx - 7.4, ty + 4.500, '(' + r.p[0] + ', ' + r.p[1] + ')', 4.4, '#ffffff', 'end', NAVY);
+            return s + pigeon(tx - 0.6, ty - 3.4, 0.85, done);
+          },
           rule: function (show) {
             var s = D.rect(4, 26.6, 92, 17, 'rgba(4,18,29,.74)', 2.4, 'stroke="' + T.line + '" stroke-width=".35"'), slot = function (x, full) { return full ? '' : D.rect(x, 28.8, 12.4, 12.4, 'rgba(255,255,255,.06)', 2, 'stroke="' + C[1] + '" stroke-width=".5" stroke-dasharray="1.6 1.2"'); }, done = X.won(), full = d.a && d.b && d.op, f = function (x) { var v = d.op === 'x' ? d.n * x : x + d.n; return d.a === r.out ? v : d.op === 'x' ? x / d.n : x - d.n; };
             s += slot(9.300, d.a) + slot(57.3, d.op) + slot(73.300, d.b) + K.txt(28, 37.400, '=', 8, T.ink) + D.rect(34, 28.8, 20, 12.4, 'rgba(201,255,59,.12)', 2, 'stroke="' + C[0] + '" stroke-width=".5"') + K.txt(44, 37.6, fmt(d.n), 7.6, C[0]);
@@ -201,19 +218,21 @@
             if (kind === 'fly') { for (i = 0; i < r.pts.length; i++) if (d.at[i][0] !== r.pts[i][0] || d.at[i][1] !== r.pts[i][1]) return i === d.on || !d.moved ? [q.px(r.pts[i][0]) + 2, q.py(r.pts[i][1]) + 6] : [24, 53 + i * 12.5]; return null; }
             if (kind === 'aim') { if (d.k !== r.k) return [q.px(r.pts[r.pts[0][0] ? 0 : 1][0]) + 3, q.py(r.pts[r.pts[0][0] ? 0 : 1][1]) + 6]; for (i = 0; i < r.off.length; i++) if (d.off.indexOf(r.off[i]) < 0) return [24, 53 + r.off[i] * 12.5]; return null; }
             if (kind === 'mix') return d.a < r.wa ? [40, y] : d.b < r.wb ? [88, y] : d.top !== r.best ? [24, r.best === 'A' ? 56 : 84] : null;
+            if (kind === 'shot') return d.n === r.k ? null : d.n < r.k ? [r.k - d.n >= r.big ? 88 : 64, y] : [d.n - r.k >= r.big ? 16 : 40, y];
             if (kind === 'rule') return d.a !== r.out ? [12, 58] : d.b !== r.by ? [12, 72] : d.op !== 'x' ? [12, 88] : d.n < r.k ? [r.k - d.n >= r.big ? 88 : 64, y] : d.n > r.k ? [r.k - d.n <= -r.big ? 16 : 40, y] : null;
             return d.p[0] !== r.p[0] ? [d.p[0] < r.p[0] ? 40 : 16, y] : d.p[1] !== r.p[1] ? [d.p[1] < r.p[1] ? 88 : 64, y] : null;
           },
           miss: function () {
             fired = true; fx.shake(st, 0.8); var off; if (kind === 'fly') { off = r.pts.filter(function (p, j) { return d.at[j][0] !== p[0] || d.at[j][1] !== p[1]; }).length; X.say(off > 1 ? 'The laser missed ' + off + ' drones. Read across, then up.' : 'The laser missed one drone. A pigeon got a tan.'); }
             if (kind === 'aim') { var n = r.pts.filter(function (p, j) { return p[0] && Math.abs(p[1] - d.k * p[0]) < 1e-6 && d.off.indexOf(j) < 0; }).length, left = r.pts.filter(function (p, j) { return Math.abs(p[1] - d.k * p[0]) > 1e-6 && d.off.indexOf(j) < 0; }).length; X.say(!n && !d.off.length ? 'The laser hit only a pigeon. Aim at a drone.' : left ? 'The laser flies right past ' + left + (left > 1 ? ' of them.' : ' of them.') + ' Tag what it misses.' : 'The laser does reach a drone you tagged. Untag it.'); }
+            if (kind === 'shot') X.say(nice(d.n * r.p[0]) > r.p[1] ? 'Too high! At ' + r.p[0] + ' it was already at ' + fmt(d.n * r.p[0]) + '. Lower the mirror.' : 'Too low. At ' + r.p[0] + ' it only reached ' + fmt(d.n * r.p[0]) + '. The pigeon yawns.');
             if (kind === 'mix') X.say(d.a * r.m[0][1] !== d.b * r.m[1][1] ? 'Not a fair test. Give both mixes the same water.' : 'Same water now. Which drone is higher?');
             if (kind === 'rule') X.say(d.op === '+' ? 'Plus just slides the line up. It misses the pad!' : d.a !== r.out ? 'Those letters are swapped. Which one gets bigger?' : 'Good shape. Now fix the number.');
             if (kind === 'say') X.say(d.p[0] === r.p[1] && d.p[1] === r.p[0] ? 'Flipped! Across is ' + r.axes[0] + ', up is ' + r.axes[1] + '.' : 'Look at the drone. Read across, then up.');
             X.later(4600, function () { fired = false; X.say(X.askFor()); });
           },
           win: function () {
-            fx.flash(st, 'rgba(255,255,255,.35)'); var end = X.index === X.total - 1, pts = kind === 'mix' ? [[d.a * r.m[0][1], d.a * r.m[0][0]], [d.b * r.m[1][1], d.b * r.m[1][0]]] : kind === 'say' ? [r.p] : kind === 'rule' ? r.pts.map(function (x) { return [x, r.k * x]; }) : r.pts;
+            fx.flash(st, 'rgba(255,255,255,.35)'); var end = X.index === X.total - 1, pts = kind === 'mix' ? [[d.a * r.m[0][1], d.a * r.m[0][0]], [d.b * r.m[1][1], d.b * r.m[1][0]]] : kind === 'say' || kind === 'shot' ? [r.p] : kind === 'rule' ? r.pts.map(function (x) { return [x, r.k * x]; }) : r.pts;
             pts.forEach(function (p, j) { X.sk.after(180 + j * 190, function () { sound('ding'); fx.boom(st, 'firework', q.px(p[0]), q.py(p[1]), { size: 0.62, colors: C }); }); }); X.say(end ? 'The whole city is watching. So is the pigeon.' : ['Clean launch!', 'The crowd is growing.', 'They are filming this.', 'Best seat in the city.'][X.index % 4]);
             if (end) { X.sk.after(1300, function () { swarm(X, C); }); X.sk.after(2900, function () { fx.finale(X, C); X.say('And the drones draw... the pigeon. Of course.'); }); }
           }

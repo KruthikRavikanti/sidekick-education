@@ -88,7 +88,7 @@
         var star = function (x, y, s, more) { return D.pic(X.pick(), x, y, s, more); };
         var draws = {
           fit: function (show, done, c) {
-            var m = place(5, 28.4, 56, 27, (X.memo.kind + X.index) % 6), k = Math.min(1, d.n / r.T), s, tl = timeline(r, 66, d.n, c, show, ['the space: ' + r.a[0] + '/' + r.a[1] + ' second' + (show ? ' = ' + r.T + ' frames' : ''), 'one clip']);
+            var m = place(5, 28.4, 56, 27, (X.memo.kind + X.index) % 6), k = Math.min(1, d.n / r.T), s, tl = timeline(r, 66, d.n, c, show, ['the space: ' + (r.a[0] > r.a[1] ? Math.floor(r.a[0] / r.a[1]) + ' ' + r.a[0] % r.a[1] + '/' + r.a[1] + ' seconds' : r.a[0] + '/' + r.a[1] + ' second') + (show ? ' = ' + r.T + ' frames' : ''), 'one clip']);
             if (r.a[1] === 1) tl = timeline(r, 66, d.n, c, show, ['the space: ' + r.a[0] + ' seconds' + (show ? ' = ' + r.T + ' frames' : ''), 'one clip']);
             var bg = D.rect(5, 48, 56, 9, 'rgba(12,13,16,.28)') + star(12 + k * 40, 44, 13, done && !fx.calm ? 'class="k-bob"' : '') + (d.n > r.T ? D.rect(5, 28.4, 56, 27, 'rgba(255,59,59,.28)') + K.txt(33, 44, 'too long!', 7, '#ffffff') : played && d.n < r.T ? D.rect(5, 28.4, 56, 27, NIGHT) + K.txt(33, 41, 'black screen', 6.4, '#ffffff') + K.txt(33, 48, (r.T - d.n) + (r.T - d.n > 1 ? ' frames short' : ' frame short'), 4, T.soft) : '') + thumb(59, 58, 0.55 + X.index * 0.16);
             s = m.def + m.wrap(bg) + D.rect(65, 27.200, 31, 29.4, NIGHT, 2.4, 'stroke="' + T.line + '" stroke-width=".4"') + K.txt(80.5, 33.4, 'clips used', 3.5, T.soft) + amount(80.5, 43.4, d.n, r.C, 14, c) + (show && d.n % r.C ? K.txt(80.5, 54, (d.n % r.C) + ' of ' + r.C + ' frames', 3.2, T.soft) : '');

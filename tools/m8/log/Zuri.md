@@ -31,3 +31,8 @@
 - Shoot the Story (6.NS.A.1-3): act out soup, trail and wall stories. In the last round the pot has a lid and the finish is hidden.
 - Weak: Flip the Second multiplies the tiles for the child and does not ask for simplest form (15/6 is shown as 2 1/2 beside it).
   In Shoot the Story the guided rounds can be won by filling until it is empty; the thinking comes in the last round. A thumb is the running joke.
+
+## Bonus games, 2
+- Launch Line: Trick Shot (7.RP.A.2-2, second game): set a mirror above 1, fire, hit the far drone. The pigeon rides the target. Shows nothing until you fire.
+- Drop Day: Stack the Deals (7.RP.A.3-2, second game): two percents in a row; the second bar is as long as what the first one left. Half off twice is not free.
+- Weak: Trick Shot's mirror moves only 0.4 of a unit per 0.1 step on tall graphs, so the keys matter there. Stack the Deals has no cents.

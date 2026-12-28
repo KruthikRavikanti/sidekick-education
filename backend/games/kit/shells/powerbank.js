@@ -93,7 +93,7 @@
             s += D.circ(cx, cy, R + 4.4, '#ffffff', 'stroke="' + INK + '" stroke-width=".9"') + D.circ(cx, cy, R, 'none', 'stroke="#ece8dc" stroke-width="6.4"'); for (i = 0; i < 20; i++) { var a = i / 20 * Math.PI * 2; s += D.line(cx + Math.sin(a) * (R + 3.6), cy - Math.cos(a) * (R + 3.6), cx + Math.sin(a) * (R + (i % 5 ? 2.6 : 1)), cy - Math.cos(a) * (R + (i % 5 ? 2.6 : 1)), INK, i % 5 ? 0.25 : 0.6); }
             if (d.on) s += arc(mis / (d.on === 'real' ? r.a : r.g), HOT, 6.2, R, fx.calm ? '' : 'class="k-draw"') + arc(d.n / 100, INK, 1.5, R - 4.4);
             s += big(cx, cy + 1.6, d.on ? d.n + '%' : '?', 9.6, d.on ? INK : T.soft, 'middle') + K.txt(cx, cy + 7.4, d.on ? 'full ring = ' + fmt(d.on === 'real' ? r.a : r.g) : 'plug me in', 3.2, T.soft);
-            s += K.txt(cx, 30.6, mis ? 'off by ' + fmt(mis) : 'off by nothing', 4.6, HOT);
+            s += K.txt(cx, 29.8, mis ? 'off by ' + fmt(mis) : 'off by nothing', 4.6, HOT);
             return s;
           },
           point: function () { return d.on !== 'real' ? (d.on ? [18, 92] : [56, 96]) : toward(r.ans - d.n, r); }, at: function () { return [cx, cy]; }, seat: [91, 96.5],

@@ -4,8 +4,9 @@
      price: 80, off: 25          25% off $80. The bar is cut at $60.                        trap: 55 (80 - 25)
      price: 40, add: 20          20% more. The bar grows to $48.                            trap: 60 (40 + 20)
      price: 60, part: 30         how much is 30% of $60? The bar is marked at $18.          trap: 30
-   Two more jobs, each with its own hands:
+   Three more jobs, each with its own hands:
      wall: 50, of: 30            the stock wall: spray 30% of the 50 boxes. Ten rows, so a row is 10%.   trap: 30
+     deal: 50, then: [-20, -10]  two deals in a row. The second one starts from the NEW price.            trap: 35 (30% off at once)
      was: 40, now: 50            resale day: hook the percent tape on a price and read the change on it.  trap: 20 (measured on the new price)
    Round keys: price (10 to 400), one of off, add, part; step (dollars a key press moves, default 1), trap; teach, ask, why, win, say, hint, tag.
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), kicks (six emoji), rounds (3 to 6). */
@@ -21,6 +22,7 @@
     return P.at(x, y, s, a.def + b.def + D.oval(0, 0.6, 21, 1.8, 'rgba(0,0,0,.4)') + '<path d="M-19 -5q-1 -9 1 -14 3 -2 8 0 1 4 5 4 4 -4 7 -5 5 8 14 9.6 5 1 5 6v1z" fill="' + a.url + '"/><path d="M-19 -5q-.6 -5 -.2 -8.6 5 1.4 8 5.6l1.6 5h-9.4z" fill="' + c[1] + '" opacity=".9"/><path d="M8 -5q1.5 -4 8 -5.2 4.6 1 5 5.4z" fill="' + c[1] + '" opacity=".9"/><path d="M-10 -6.4l5 -4.4 1.8 2.6 5.4 -4.6 1.6 2.6 5 -3.8 -4.6 6 -1.8 -2.4 -5.2 4.4 -1.8 -2.6z" fill="#ffffff"/><path d="M-4.6 -14.6h4.4M-3 -12.4h5M-.8 -10.2h5.4" stroke="#ffffff" stroke-width="1" stroke-linecap="round"/><path d="M-20 -5h41.5q1 2 0 3.6 -1 1.6 -3 1.6h-36q-2.6 0 -2.5 -5.2z" fill="' + b.url + '"/><path d="M-19 -2h39.5" stroke="' + c[0] + '" stroke-width=".9"/>', more);
   };
   var GRAN = ['Sold. A grandma took the first pair.', 'Grandma is back for a second pair.', 'Grandma brought a spreadsheet.', 'Grandma is running the resale chat now.'], LINE = ['40', '120', '310', '790', '1,600', '4,000'];
+  var money0 = function (v) { return '$' + v; };
   // the stock wall: ten rows, so every row is 10%. Boxes fill from the bottom row up
   var JOBS = {
     wall: {
@@ -47,6 +49,37 @@
           },
           point: function () { if (d.n === r.ans) return null; if (d.n > r.ans) return [d.n - r.ans >= r.cols ? 16 : 40, 114]; return [r.ans - d.n >= r.cols ? 88 : 64, 114]; },
           miss: function () { var pr = Math.round(d.n / r.n * 1000) / 10; X.say(d.n + ' boxes is ' + pr + '% of this wall. You need ' + r.pc + '%.'); }, at: function () { return [50, 60]; }
+        };
+      }
+    },
+    // two deals in a row: the second bar is as long as whatever the first one left
+    deal: {
+      read: function (o, no) { var t = o.then, a, b; if (!Array.isArray(t) || t.length !== 2 || !(o.deal >= 10 && o.deal <= 400)) no('needs `deal` (10 to 400) and `then`: two percents, minus for off'); a = K.nice(o.deal * (100 + t[0]) / 100); b = K.nice(a * (100 + t[1]) / 100); if (a % 1 || b % 1) no('must give whole dollars, not ' + a + ' and ' + b); if (!(o.trap % 1 === 0) || o.trap === b || o.trap < 0) no('needs a `trap` that is not ' + b); return { p: o.deal, t: t, a: a, ans: b, trap: o.trap, tags: o.tags || ['', ''], max: Math.max(o.deal, a, b, o.trap) * 1.14 }; },
+      data: function (r) { return { a: r.p, n: r.p, on: 0, did: [false, false] }; }, say: 'Set the first deal. Then set the second one on the NEW price.', action: 'Ring it up',
+      ask: function (r) { return money0(r.p) + ' pair. ' + r.t.map(function (v) { return Math.abs(v) + '% ' + (v < 0 ? 'off' : 'more'); }).join(', then ') + '. What do you pay?'; },
+      win: function (r) { return '$' + r.p + ' became $' + r.a + ', then $' + r.ans + '. The second deal used the $' + r.a + '.'; }, why: function (r) { return 'You took the second percent of the OLD $' + r.p + '. By then the price is $' + r.a + '.'; },
+      steps: function (r, slip) { var go = function (v) { var k = Math.abs(v), o = []; if (Math.floor(k / 10)) o.push({ tap: v > 0 ? 'moreBig' : 'lessBig', times: Math.floor(k / 10) }); if (k % 10) o.push({ tap: v > 0 ? 'more' : 'less', times: k % 10 }); return o; }; return go(r.a - r.p).concat([{ tap: 'bar1' }], go((slip ? r.trap : r.ans) - r.a)); },
+      check: function (r, d) { return d.a === r.a && d.n === r.ans; }, trap: function (r, d) { return d.a === r.a && d.n === r.trap; }, ready: function (r, d) { return d.did[0] && d.did[1]; },
+      scene: function (X, V) {
+        var r = X.r, d = X.d, st = X.stage, x0 = 24, u = 72 / r.max, Y = [42, 68], h = 11, live = function () { return X.started() && !X.won(); };
+        var put = function (i, v) { v = Math.max(0, Math.min(Math.floor(r.max), v)); if (i) d.n = v; else { d.a = v; d.n = v; d.did[1] = false; } d.did[i] = true; d.on = i; d.moved = true; }, now = function (i) { return i ? d.n : d.a; };
+        [['lessBig', '− $10', -10], ['less', '− $1', -1], ['more', '+ $1', 1], ['moreBig', '+ $10', 10]].forEach(function (a, j) { X.key(a[0], a[1], 14 + j * 24, 21, false, a[1] + ' on the lit bar', function () { var v = now(d.on) + a[2]; if (v < 0 || v > r.max) { sound('no'); return; } put(d.on, v); sound(Math.abs(a[2]) > 1 ? 'pop' : 'tick'); }, 4, 109); });
+        [0, 1].forEach(function (i) { K.hot(X, 'bar' + i, 11.5, Y[i] + 5.5, 17, 17, i ? 'The second deal' : 'The first deal', function () { d.on = i; sound('ding'); });
+          K.touch(st, { x: 21, y: Y[i] - 4, w: 78, h: 21, z: 9, dir: 'h', on: live, start: function () { d.on = i; }, at: function () { return d.on === i ? [x0 + now(i) * u, Y[i] + h + 4.6] : null; }, value: function () { return now(i); }, want: function (px) { return Math.max(0, Math.min(Math.floor(r.max), Math.round((px - x0) / u))); }, set: function (v) { put(i, v); sound('tick'); X.say(X.askFor()); X.draw(); st.changed(); } }); });
+        return {
+          draw: function () {
+            var c = INKS[X.memo.kind], done = X.won(), show = X.teach >= 2 || X.help || done, g = P.grad([P.light(c[0], 0.15), P.dark(c[0], 0.18)]), s = g.def, i, j;
+            for (i = 0; i < 2; i++) { var from = i ? d.a : r.p, to = now(i), t = r.t[i], y = Y[i], on = d.on === i && !done, W = from * u, w = to * u, sleep = i && !d.did[0] && !done;
+              s += '<g opacity="' + (sleep ? 0.4 : 1) + '">' + D.rect(3, y - 1, 16.4, h + 2, on ? c[0] : '#4a4170', 2.4) + K.txt(11.2, y + 7.200, (t < 0 ? '−' : '+') + Math.abs(t) + '%', 4.6, on ? '#14121f' : '#ffffff');
+              s += K.txt(x0, y - 2, (i ? 'then, from $' : 'first, from $') + from, 3.7, on ? '#ffffff' : T.soft, 'start') + D.rect(x0, y, W, h, 'rgba(255,255,255,.08)', 1.4, 'stroke="' + (on ? '#ffffff' : T.line) + '" stroke-width="' + (on ? 0.6 : 0.4) + '" stroke-dasharray="1.4 1"') + D.rect(x0, y, Math.min(W, w), h, g.url, 1.4) + (w > W ? D.rect(x0 + W + 0.3, y, w - W - 0.3, h, T.acc2, 1.2) : '');
+              for (j = 1; j < 10; j++) s += D.line(x0 + W * j / 10, y + 6.500, x0 + W * j / 10, y + h, 'rgba(255,255,255,.6)', 0.35);
+              if (show) s += D.rect(x0, y + h + 0.8, W / 10, 1, T.acc2) + K.txt(x0, y + h + 5.4, '10% = $' + K.nice(from / 10), 3.4, P.light(T.acc2, 0.4), 'start');
+              s += D.line(x0 + w, y - 1, x0 + w, y + h + 1.4, '#ffffff', 0.9) + (d.did[i] || done ? D.rect(Math.min(84, x0 + w + 1.4), y + 2, 13, 7, '#14121f', 1.4) + K.txt(Math.min(84, x0 + w + 1.4) + 6.5, y + 7.200, '$' + to, 4.6, '#ffffff') : '') + '</g>'; }
+            s += K.txt(4, 33.6, money0(r.p), 7, T.soft, 'start') + (d.did[0] ? D.line(3, 31.4, 9 + String(r.p).length * 4.6, 31.4, T.acc, 0.9) : '') + kick(82, 36, 0.6, c);
+            s += K.txt(4, 97, 'you pay', 4, T.soft, 'start') + K.txt(24, 97.600, '$' + d.n, 9, d.did[1] ? '#ffffff' : T.soft, 'start'); if (done) s += D.pic('👵', 90, 92, 14, 'class="k-pop"'); V.set(s);
+          },
+          point: function () { var t = d.a !== r.a ? 0 : 1, v = t ? r.ans - d.n : r.a - d.a; return !v ? null : d.on !== t ? [13, Y[t] + 8] : v >= 10 ? [88, 114] : v > 0 ? [64, 114] : v <= -10 ? [16, 114] : [40, 114]; },
+          miss: function () { X.say(d.a !== r.a ? 'Fix the first deal. What is ' + Math.abs(r.t[0]) + '% of $' + r.p + '?' : d.n === r.trap ? 'That is ' + Math.abs(r.t[1]) + '% of the old price. Use the second bar.' : 'First deal: perfect. Now ' + Math.abs(r.t[1]) + '% of $' + r.a + '.'); }, at: function () { return [x0 + d.n * u, Y[1] + 5]; }
         };
       }
     },
@@ -88,7 +121,7 @@
     return K.build('pricecut', spec, {
       picks: ['🧡', '💙', '💛', '💚', '🩷', '🩶'], pickKey: 'kicks', pickLabel: 'Pick this colorway', lines: ['Pick a colorway.', 'Lace them up. Tap 3 times.'], intro: 'Pick a colorway. Then lace them up.', host: '👟', hostLabel: 'The shop owner', emoji: '👟', done: 'Sold out.', last: 'Last pair. No help this time.', askSize: 4, cheerAt: [50, 34],
       read: function (o, name) {
-        var job = o.wall ? 'wall' : o.was ? 'was' : ''; if (job) { var jr = JOBS[job].read(o, function (m) { fail('pricecut', name + ' ' + m); }); jr.job = JOBS[job]; return jr; }
+        var job = o.wall ? 'wall' : o.was ? 'was' : o.deal ? 'deal' : ''; if (job) { var jr = JOBS[job].read(o, function (m) { fail('pricecut', name + ' ' + m); }); jr.job = JOBS[job]; return jr; }
         var kind = o.off != null ? 'off' : o.add != null ? 'add' : o.part != null ? 'part' : '', pc = o[kind], step = o.step || 1;
         if (!kind || !(o.price >= 10 && o.price <= 400) || !(pc > 0 && pc < 100)) fail('pricecut', name + ' needs `price` (10 to 400) and one of `off`, `add`, `part` (1 to 99)');
         var ans = K.nice(kind === 'off' ? o.price * (100 - pc) / 100 : kind === 'add' ? o.price * (100 + pc) / 100 : o.price * pc / 100), top = kind === 'add' ? o.price * 2 : o.price, ok = function (v) { return typeof v === 'number' && v >= 0 && v <= top && Math.abs(v / step - Math.round(v / step)) < 1e-6; };
