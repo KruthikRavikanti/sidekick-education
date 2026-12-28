@@ -11,7 +11,7 @@
   var S = (typeof window !== 'undefined' ? window : globalThis).Sidekick; if (!S || !S.shell) return;
   var K = S.shell.kit, D = K.D, P = K.P, fx = K.fx, fail = K.fail, sound = K.sound, NIGHT = '#0c0d10', GOLD = '#ffe14d';
   var T = K.look('clipstudio', { sound: 'wood|3', fx: 'snip', host: '🎬', sleek: { bg: ['#17181c', '#2b2d35'], acc: '#26d9f2', acc2: '#ffe14d', pattern: 'none', crew: { style: 'cap', gear: 'glasses', skin: '#5e3a26', top: '#ffe14d' } }, art: function (p) {
-    var y = p.top, i, s = '<text x="50" y="' + (y - 3.4) + '" font-size="13.2" font-weight="700" letter-spacing="-.5" text-anchor="middle" fill="#ffffff" font-family="Lexend,Fredoka,sans-serif">CLIP STUDIO</text>';
+    var y = p.top, i, s = p.H < 100 ? [0, 1, 2, 3, 4, 5].map(function (k) { var c = ['#ff5d8f', '#26d9f2', '#ffe14d', '#a78bfa', '#5ee0a0', '#ff9d4d'][k], q = ''; for (i = 0; i < 6; i++) q += D.rect(k * 17 - 0.6 + i * 2.7, 17.4, 1.3, 1.3, '#0c0d10', 0.3, 'opacity=".6"') + D.rect(k * 17 - 0.6 + i * 2.7, 34.300, 1.3, 1.3, '#0c0d10', 0.3, 'opacity=".6"'); return D.rect(k * 17 - 1.5, 16, 16.4, 21, c, 1.6) + D.rect(k * 17 - 0.4, 20.2, 14.2, 12.6, 'rgba(12,13,16,.22)', 1) + q; }).join('') : '<text x="50" y="' + (y - 3.4) + '" font-size="13.2" font-weight="700" letter-spacing="-.5" text-anchor="middle" fill="#ffffff" font-family="Lexend,Fredoka,sans-serif">CLIP STUDIO</text>';
     s += '<rect y="' + (y + 99.4) + '" width="100" height="60" fill="#0c0d10"/><rect y="' + (y + 98) + '" width="100" height="3.2" fill="#ffffff"/>'; for (i = -1; i < 14; i++) s += '<path d="M' + i * 8 + ' ' + (y + 101.2) + 'l3.200 -3.200h4l-3.200 3.200z" fill="#0c0d10"/>';
     for (i = 0; i < 17; i++) s += '<rect x="' + (1.4 + i * 6) + '" y="' + (y + 118.6) + '" width="3" height="3.400" rx=".8" fill="#ffffff" opacity=".14"/>';
     return s;
@@ -42,7 +42,7 @@
   var JOBS = {
     fit: {
       is: function (o) { return Array.isArray(o.space) && Array.isArray(o.clip); }, read: function (o) { return { a: o.space, b: o.clip, names: o.names || ['clip', 'clips', 'second'] }; },
-      say: function (r) { return 'Lay clips on the timeline. Trim the last one, frame by frame.'; }, action: 'Play it', ask: function (r) { return 'How many ' + words(r.b) + '-second clips fill ' + words(r.a) + ' of a second?'; }
+      say: function (r) { return 'Lay clips on the timeline, then trim the last one.'; }, action: 'Play it', ask: function (r) { return 'How many ' + words(r.b) + '-second clips fill ' + words(r.a) + ' of a second?'; }
     },
     story: {
       is: function (o) { return !!o.story; }, read: function (o) { return { a: o.have, b: o.each, where: o.story, names: o.names || { soup: ['bowl', 'bowls', 'cup'], trail: ['part', 'parts', 'mile'], wall: ['can', 'cans', 'wall'] }[o.story] || ['one', 'many', ''] }; },
@@ -65,7 +65,7 @@
         r.trap = o.trap[0] * r.C / o.trap[1]; if (r.trap % 1 || r.trap === r.T || r.trap < 1) no('`trap` must be whole frames and not the answer (use `fine`)'); r.max = Math.max(r.max, r.trap + 1); return r;
       },
       data: function (G) { return G.r.kind === 'div' ? { at: '----' } : { n: 0 }; },
-      say: function (G) { return G.r.job ? val(G.r.job.say, G.r) : 'Build the new fraction. Only the second one flips.'; }, ask: function (G) { var r = G.r; return r.job ? r.job.ask(r) : words(r.a) + ' ÷ ' + words(r.b) + '. Build the answer.'; }, action: function (G) { return G.r.job ? G.r.job.action : 'Render'; },
+      say: function (G) { return G.r.job ? val(G.r.job.say, G.r) : 'Drag each number over or under the line.'; }, ask: function (G) { var r = G.r; return r.job ? r.job.ask(r) : words(r.a) + ' ÷ ' + words(r.b) + '. Build the answer.'; }, action: function (G) { return G.r.job ? G.r.job.action : 'Render'; },
       win: function (G) { var r = G.r, g = gcd(r.T, r.C); return words(r.a) + ' ÷ ' + words(r.b) + ' = ' + words([r.T / g, r.C / g]) + '.'; },
       why: function (G) { var r = G.r; return r.kind === 'div' ? { none: 'You multiplied without flipping. Flip the second fraction first.', first: 'You flipped the first fraction. Only the second one flips.', both: 'You flipped both. The first one stays as it is.' }[r.slip] : 'Count how many ' + words(r.b) + 's fit into ' + words(r.a) + '.'; },
       how: function (G) {
@@ -103,7 +103,7 @@
             var m = place(5, 28.4, 56, 27, (X.memo.kind + X.index) % 6), k = Math.min(1, d.n / r.T), s, tl = timeline(r, 66, d.n, c, show, ['the space: ' + (r.a[0] > r.a[1] ? Math.floor(r.a[0] / r.a[1]) + ' ' + r.a[0] % r.a[1] + '/' + r.a[1] + ' seconds' : r.a[0] + '/' + r.a[1] + ' second') + (show ? ' = ' + r.T + ' frames' : ''), 'one clip']);
             if (r.a[1] === 1) tl = timeline(r, 66, d.n, c, show, ['the space: ' + r.a[0] + ' seconds' + (show ? ' = ' + r.T + ' frames' : ''), 'one clip']);
             var bg = D.rect(5, 48, 56, 9, 'rgba(12,13,16,.28)') + star(12 + k * 40, 44, 13, done && !fx.calm ? 'class="k-bob"' : '') + (d.n > r.T ? D.rect(5, 28.4, 56, 27, 'rgba(255,59,59,.28)') + K.txt(33, 44, 'too long!', 7, '#ffffff') : played && d.n < r.T ? D.rect(5, 28.4, 56, 27, NIGHT) + K.txt(33, 41, 'black screen', 6.4, '#ffffff') + K.txt(33, 48, (r.T - d.n) + (r.T - d.n > 1 ? ' frames short' : ' frame short'), 4, T.soft) : '') + thumb(59, 58, 0.55 + X.index * 0.16);
-            s = m.def + m.wrap(bg) + D.rect(65, 27.200, 31, 29.4, NIGHT, 2.4, 'stroke="' + T.line + '" stroke-width=".4"') + K.txt(80.5, 33.4, 'clips used', 3.5, T.soft) + amount(80.5, 43.4, d.n, r.C, 14, c) + (show && d.n % r.C ? K.txt(80.5, 54, (d.n % r.C) + ' of ' + r.C + ' frames', 3.2, T.soft) : '');
+            s = m.def + m.wrap(bg) + D.rect(65, 27.200, 31, 29.4, NIGHT, 2.4, 'stroke="' + T.line + '" stroke-width=".4"') + K.txt(80.5, 33.4, 'clips used', 3.5, T.soft) + amount(80.5, d.n % r.C ? 42.800 : 43.4, d.n, r.C, d.n % r.C ? 12 : 14, c) + (show && d.n % r.C ? K.txt(80.5, 55, (d.n % r.C) + ' of ' + r.C + ' frames', 3.2, T.soft) : '');
             s += tl.svg; if (!played || done) s += D.line(tl.end, 64.500, tl.end, 90.500, '#ffffff', 0.5); return s;
           },
           div: function (show, done, c) {

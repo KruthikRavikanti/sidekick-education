@@ -188,7 +188,7 @@
         r.good = K.subset(o.bench, r.total - r.base); r.bad = K.subset(o.bench, r.trap - r.base); if (!r.good) fail('tugwar', nm + ': the bench cannot make ' + r.total); if (!r.bad || r.trap === r.total) fail('tugwar', nm + ' needs a `trap`: another total the bench can make'); r.u = Math.min(3.9, 40.4 / Math.max(r.total, r.trap)); return r;
       },
       data: function () { return { t: [] }; },
-      say: function () { return 'Drag dogs to the rope. Make both sides pull the same!'; },
+      say: function () { return 'Drag dogs to the rope until both sides pull the same!'; },
       ask: function (G) { return 'The left side pulls ' + show(G.r.left) + '. Make your side pull the same!'; },
       action: 'Pull!',
       win: function (G) { return 'Not a wiggle! Both sides pull ' + G.r.total + '. That is what = means.'; },
@@ -268,7 +268,7 @@
             if (!X.started()) return; var s = '', c = LOOKS[SKY] || LOOKS.sunset, open = helper() || shown || X.won();
             r.ropes.forEach(function (q, i) { var a = A[i], y = Y[i], on = seen[i] !== null; a.hedge = open ? 1 : 0; if (i) s += D.rect(0, y - 21.4, 100, 0.7, c.tuft, 0, 'opacity=".25"');
               s += docks(y, r.u, a.g0, 1, 1, 9, H) + sign(on ? 22 : 24, EQ[i], show(q.l), 5) + sign(on ? 78 : 76, EQ[i], show(q.r), 5) + (on ? sign(5.6, EQ[i], q.a, 4, 8.6, true) + sign(94.4, EQ[i], q.b, 4, 8.6, true) : '');
-              a.extra = ''; if (seen[i] === 0 && !d.b[i]) a.extra = '<g class="k-glow">' + P.at(59, EQ[i] - 0.4, 0.9, '<g opacity=".5">' + fly(3) + '</g>') + '</g>' + sign(50, Y[i] + 2.6, 'free bed!', 3.6, 18, true);
+              a.extra = ''; if (seen[i] === 0 && !d.b[i]) a.extra = '<g class="k-glow">' + P.at(59, EQ[i] - 0.4, 0.9, '<g opacity=".5">' + fly(3) + '</g>') + '</g>' + sign(50, Y[i] - 0.4, 'free bed!', 3.6, 18, true);
               a.set(team(q.l, -1).concat(team(q.r, 1))); });
             // the flowers where the butterflies wait, and the ones that nap already
             home.forEach(function (h, k) { s += D.path('M' + h[0] + ' 121q-1 -4 0 -7', 'none', 'stroke="#4d9a4a" stroke-width="1"') + P.at(h[0], 121, 1.1, P.flower(0, 0, 1, ['#ff8fc0', '#7fb2ff', '#ffb84a'][k])); });
@@ -287,7 +287,7 @@
         if (r.ans < 0 || !int(o.trap, 0, 20) || o.trap === r.ans) fail('tugwar', nm + ' needs a `trap`: another length for Noodle'); r.cap = r.rows ? 20 : Math.max(12 - rest, r.trap, r.ans + 2); r.start = [3, 2, 4, 1].filter(function (v) { return v !== r.ans && v !== r.trap; })[0]; r.u = r.rows ? Math.min(3.4, 40 / Math.max(r.ans, r.trap, 12)) : Math.min(3.8, 37.5 / Math.max(r.total, r.trap + rest)); return r;
       },
       data: function (G) { return { n: G.r.start }; },
-      say: function () { return 'Pull Noodle\'s tail! Stretch him until both sides pull the same.'; },
+      say: function () { return 'Pull Noodle\'s tail until both sides pull the same!'; },
       ask: function (G) { return show(G.r.q[0]) + ' = ' + show(G.r.q[1]) + '. How long must Noodle be?'; },
       action: 'Pull!',
       win: function (G) { var r = G.r; return show(fill(r.q[0], r.ans)) + ' = ' + show(fill(r.q[1], r.ans)) + '. Both sides pull ' + r.total + '!'; },
@@ -328,7 +328,7 @@
         var q = sides(o.eq, nm), side = q[0].rows && q[0].a == null ? 0 : q[1].rows && q[1].a == null ? 1 : -1; if (side < 0) fail('tugwar', nm + ' needs `eq` with "? × b" on one side'); var b = q[side].b, t = worth(q[1 - side]), r = { q: q, side: side, b: b, total: t, ans: t / b, trap: o.trap, rows: true }; if (!int(r.ans, 1, 5)) fail('tugwar', nm + ': 1 to 5 whole dogs, please'); if (!int(o.trap, 1, 5) || o.trap === r.ans) fail('tugwar', nm + ' needs a `trap`: another number of dogs (1 to 5)'); r.u = Math.min(3.2, 40 / Math.max(t, r.trap * b)); return r;
       },
       data: function () { return { n: 0 }; },
-      say: function (G) { return 'Drag in more dogs. Each one pulls ' + G.r.b + '. Make both sides the same!'; },
+      say: function (G) { return 'Drag in dogs of ' + G.r.b + ' until both sides pull the same!'; },
       ask: function (G) { return show(G.r.q[0]) + ' = ' + show(G.r.q[1]) + '. How many dogs of ' + G.r.b + '?'; },
       action: 'Pull!',
       win: function (G) { var r = G.r; return show(fill(r.q[0], r.ans)) + ' = ' + show(fill(r.q[1], r.ans)) + '. Both sides pull ' + r.total + '!'; },

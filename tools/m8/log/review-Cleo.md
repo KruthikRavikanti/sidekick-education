@@ -22,3 +22,7 @@
 - **shrinkray** (great, the zap is a small movie every time): a crumb was five pixels wide, so a looking glass now shows what one crumb is while the plate stays true to scale. The fudge stories ran over three lines
   and out of their card; they are short now. "10 times smaller" no longer sits on its own lens, the door signs fit their words, and every how-to line ends with "then zap!".
   Still weak: Tiny Doors and the hen can be solved by counting zeros.
+- **clipstudio** (great, already on Deesha's list, so only small touches): on the cover the editor sat on top of the big name, now there is a strip of film there. "8 of 9 frames" no longer leans on the fraction above it.
+  Every ÷ in Flip the Second has a reason ("7/8 minute of bloopers, 1/4 minute for each joke"), and the how-to lines say what to do, not only "Build the new fraction."
+- **tugwar** (great, the best new world on my row: the = sign is a flag on a rope, and a butterfly naps on it when both sides are the same): how-to lines in one sentence, and the "free bed!" sign no longer covers the next = sign.
+  Still weak: on a small phone the number on a dog of 2 or 3 in Rows of Dogs is tiny; the bracket "4 rows of 3" does the work.
