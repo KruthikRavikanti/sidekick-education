@@ -20,5 +20,8 @@ if sys.argv[1:2] == ['me']:
         for k in sk.split():
             show(k); mine = [x for x in have.get(k, []) if x.startswith(sh + ':')]
             if mine: print('      DONE: ' + ', '.join(mine))
+elif sys.argv[1:2] == ['one']:
+    for k, m in M.items():
+        if m['subject'] == 'Math' and str(m['grade']) in sys.argv[2:] and len(have.get(k, [])) == 1: print(f"  {k}  {m['subskill']}  (has {have[k][0]})")
 else:
     for k in sys.argv[1:]: show(k)

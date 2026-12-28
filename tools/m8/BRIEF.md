@@ -86,7 +86,19 @@ does and why it teaches). 5 rounds: 4 guided, then a last one `{ alt: [3 variant
 5. One honest second pass: for each game, name its weakest point and fix it. Then `bash tools/m8/save.sh "<World>: n games"`.
 6. Add a few lines to `tools/m8/log/<YourName>.md`: the world, its games, what is weak or untested. Honest, no praise. Saved with the next save.
 
-## 5. Rules
+## 5. Think like a founder, not a bot
+Deesha said it best: "hmm, this thing I made is cool, and it can also do XYZ or make XYZ", and then you make those things.
+You own your worlds. Nobody is grading a checklist: a kid either begs for one more round or closes the app.
+- While building, keep asking: what is the coolest thing hiding in this world? What would a kid show a friend? What happens if I drag this
+  thing where it does not belong? Then build it: a secret reaction, a character with a running joke, a win you want on video.
+- If the plan's idea for a world is weaker than one you can see, use yours. The skills stay, the idea may change. Say so in your log.
+- When a world is done, ask what else it can do. Its best toy often teaches another skill too. After ALL your own worlds are saved, build
+  up to 4 bonus games: a second game for a K to 8 math skill that fits your world perfectly and has only one game so far
+  (`python3 tools/m8/skill.py one <grade>` lists those skills), or a bold new mode. Only if it is as good as your best one.
+- Cut what is not great. Five moments a kid remembers beat fifty features.
+
+## 6. Rules
+- `save.sh` prints NOTES.md, news from the lead session. Read it each time and act on it.
 - Save after EVERY world. Only `save.sh` pushes, and only to `math-k8-work`. Never push to, merge into or touch `main`, `game-shells-all` or any other branch.
 - Do not message Deesha, publish pages or artifacts, send notifications, use her connected apps, or spend money or credits on other services.
 - If `save.sh` says two people changed one file, keep the other person's version of files that are not yours.
