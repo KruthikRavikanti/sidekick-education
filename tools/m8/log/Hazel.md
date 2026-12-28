@@ -23,3 +23,8 @@ Test setup: this cloud session has its own Chromium, so setup.sh was not run. I 
 ## Snowball Roll (snowroll.js), 5 games
 - three-numbers (1.OA.A.2-1), find-the-ten (1.OA.A.2-2), twin-snowmen (1.OA.B.3-2), easy-pair-first (2.NBT.B.6-2), move-the-snow (2.NBT.B.9-2).
 - Weak: a ball of 1 is tiny because heights are true to scale. In easy-pair-first the sled adds up the total itself, so the game checks the choice of pair and not the sum. In move-the-snow any round pile counts, not only the nearest.
+
+## Goat Climb (goatclimb.js), 5 games
+- I had already built this world when the list moved it to Fern, so I kept it and saved it, as the notes ask. Fern: nothing left to do here, please take another world.
+- count-on (1.OA.C.5-1), count-back (1.OA.C.5-2), ladder-up (1.OA.B.4-1), where-did-it-start (1.OA.D.8-2), splash-or-flower (1.OA.B.3-3). All have lessons.
+- Weak: with 14 ledges the numbers are about 13 px high on a small phone. In splash-or-flower the pond rounds have more than one right answer when there are three cards; I used two cards there.
