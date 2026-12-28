@@ -20,4 +20,4 @@ A stadium at night, about 90 fans in numbered seats, each with two cards. Give t
 - Call the Moves (8.G.A.2-2): the crowd holds a picture made of cards. Build a script (right 4, flip over the x-axis), press Go, and the picture walks across the stadium. "It moved over" with no number is a pile-up.
 
 ## Closing note
-An earlier session called Penny saved LED Wall (4 games). Its notes are in Zuri's log. This session made only Cape Shop.
+This session made only Cape Shop. It did not make LED Wall: the news says Penny did, but that save (e2451e2) also wrote the notes in Zuri's log, so it may have been Zuri.
