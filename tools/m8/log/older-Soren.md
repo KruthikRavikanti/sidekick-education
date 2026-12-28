@@ -28,4 +28,6 @@
 - `intro.mjs` taps the warm-up exactly three times and only knows `pick1` and `play`. It stops at Museum Heist (four pages), Mountain Road, Fence, Aquarium and Snail (their own warm-up toys). `lesson.py` does test their openings.
 - `HANDS` in look.js still counts a tap anywhere for `tank`, `fence` and `rocket`. My shells lay a stricter area on top, so those three rows can go.
 - `KIT.md` does not know `rules` (heist), `sisters`, `teachMe` and `line` (shootout) yet. They are in the comment on top of each shell.
-- `intro.mjs` works again for a warm-up of any length if it reads the number of taps from `steps('solution')`.
+- `intro.mjs` would work for a warm-up of any length if it reads the number of taps from `steps('solution')`.
+
+Last check, on the finished files with the newest shared code: 47 of 47 games clean in `check.py --quick`, 47 of 47 in `lesson.py`. Not run: the long check on two seeds.
