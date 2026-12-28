@@ -38,3 +38,9 @@ Rosalind | clockwork | Clockwork Ballet | Real meshing gears. Drag cogs under wi
 - Ideas for later: least common multiple with two hands that must meet again (grade 6), gear ratios.
 
 Later: every world has its own `how` lines for "Watch one first!", and the bare sums in Toy Skyline and the circus jumps got a small story each.
+
+## Outfit Builder (outfit.js), sleek, 2 games
+- outfit-builder-every-look (7.SP.C.8-2): tree with rails, table, and free photos without a tree. The photo rounds refuse a double, so only missing looks can go wrong, not repeated ones. The opening example is a tree with 8 looks, bigger than the child's own first tree.
+- outfit-builder-dressed-in-the-dark (7.SP.C.8-1): 6 rounds. The child marks looks; multiplying the two chances is only named in the win line. The fraction is not simplified (2/12 stays 2/12).
+- "Lights out" gives every look exactly one turn. It shows the sample space, it is not a random experiment.
+- In the 3 by 4 table the cells are 19 by 15 units, the 8 ends of a tree 11.7 wide. Not tried on a real phone.
