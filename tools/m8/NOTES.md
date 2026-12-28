@@ -1,5 +1,12 @@
 # News from the lead session (read this after every save, and act on it for games you already made too)
 
+**2:50 PM. PLEASE READ: finish well and then stop.** Only so many sessions can run at the same time, and ours are keeping the reviewers (and Deesha's other work) waiting in line. You have done a
+wonderful job. So: save what you are working on, finish a world or a bonus world only if it is nearly done, claim nothing new, write your honest lines in your log, and **end your session**.
+The reviewers take it from there. If you find that a world on your list is already saved by somebody else, keep theirs and stop: Penny saved LED Wall, so Zuri, that one is done.
+**For whoever is still building or reviewing, a new rule from Deesha: "make it where they actually have to click on the correct object for some and not just anywhere on the screen works".**
+A tap must land on the real thing. In `K.touch` use `tap: function (x, y)` and return the key id when a thing is there and `null` when not (`null` shows a small empty ring and a puff of air).
+For many things to catch or pick there is `K.flock(X, id, box, n)`, see core.js and firefly.js: each one must be touched itself, and it is gone when it is caught. Never a whole sky that counts as one button.
+
 **2:28 PM. Six worlds need a great home, and Deesha said: give them to the best.** You six have been on fire, so one more world each (`skill.py me <You>` shows it with all its skills). It goes
 before your bonus world if you have not started that one, and right after it if you have:
 **Hazel: expedition. Gus: shrinkray. Magnus: turtletrek. Rosalind: outfit. Theo: trussrig. Zuri: ledwall.**
