@@ -4,6 +4,8 @@
      kind: 'jump', a: 40, b: 50, s: 5             set the stride to one MAD, then jump from mean to mean: 2 jumps                  trap: ten jumps of 1
      kind: 'award', A: [9 numbers], B: [9]        slide each flag to the middle player, then hand out two trophies                 trap: the best single player of each team
      kind: 'again', a: 80.2, b: 80, s: 8, wins: 'ABBABAAB'   play rematches, then crown a team or call it too close               trap: a crown after one day
+     kind: 'rope', v: [2, 4, 6, 12]               slide the pole to the mean (both sides pull the same), then share all the rope: the MAD is 3    trap: the longest rope, 6
+     kind: 'fold', v: [8 numbers, mixed]          line the players up, then box the middle half: the IQR                               trap: a box round an unsorted line
    Round keys: kind and its numbers; topic, unit, names (two), line [from, to, a number every], step; teach, ask, why, win, say, hint, tag.
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), signs (six emoji), rounds (3 to 6). */
 (function () {
@@ -150,6 +152,67 @@
         };
       }
     },
+    // ---------------------------------------------------------------- every player holds a rope to the mean. Share all the rope: that is the MAD
+    rope: {
+      read: function (o, n) { var v = o.v, t, m, d; if (!Array.isArray(v) || v.length < 4 || v.length > 6 || !v.every(num) || !Array.isArray(o.line)) fail('rivals', n + ' needs `v` (4 to 6 numbers) and `line`'); t = v.reduce(function (a, b) { return a + b; }, 0); m = nice(t / v.length); d = v.map(function (q) { return Math.abs(q - m); }); t = d.reduce(function (a, b) { return a + b; }, 0); var mad = nice(t / v.length), far = Math.max.apply(null, d); if (m % 1 || nice(mad * 2) % 1 || far === mad) fail('rivals', n + ': the mean must be a whole number and the MAD a step of 0.5'); return { v: v, m: m, mad: mad, far: far, line: o.line, from: Math.min.apply(null, v), top: far + 1 }; },
+      data: function (r) { return { pole: r.from, cut: 0 }; }, action: 'Tie it off',
+      say: function () { return 'Slide the pole until both sides pull the same. Then cut the long rope into equal shares.'; }, ask: function (r, o) { return (o.topic || 'Scores') + ': ' + r.v.join(', ') + '. Find the mean, then the MAD.'; },
+      check: function (r, d) { return d.pole === r.m && d.cut === r.mad; }, trap: function (r, d) { return d.pole === r.m && d.cut === r.far; }, ready: function (r, d) { return d.cut > 0; },
+      win: function (r) { return 'Mean ' + r.m + '. All ropes together are ' + nice(r.mad * r.v.length) + ' long. ' + nice(r.mad * r.v.length) + ' ÷ ' + r.v.length + ' = ' + r.mad + ', the MAD.'; }, why: function (r) { return 'That is only the longest rope. Share all the rope equally among the ' + r.v.length + ' players.'; },
+      steps: function (r, slip) { return [{ tap: 'poleR', times: r.m - r.from }, { tap: 'cutR', times: Math.round((slip ? r.far : r.mad) * 2) }]; },
+      scene: function (X, V, o) {
+        var r = X.r, d = X.d, st = X.stage, n = r.v.length, x0 = 8, w = 84, L = r.line, u = w / (L[1] - L[0]), px = function (v) { return x0 + (v - L[0]) * u; }, rh = 26 / n, ry = function (i) { return 31 + rh * (i + 0.5); }, snapd = false, dist = function () { return r.v.map(function (v) { return Math.abs(v - d.pole); }); }, tot = function () { return dist().reduce(function (a, b) { return a + b; }, 0); }, u2 = function () { return 84 / Math.max(tot(), 1); };
+        var pole = function (v) { d.pole = v; d.moved = true; snapd = false; sound(v === r.m ? 'ding' : 'tick'); if (v === r.m) fx.boom(st, 'spark', px(v), 44, { n: 14, colors: [T.acc, '#ffffff'] }); }, cut = function (v) { d.cut = v; d.moved = true; snapd = false; sound(v === r.mad ? 'pop' : 'tick'); };
+        [['poleL', '◀', 11, 15, 'The pole to the left', function () { if (d.pole <= L[0]) { sound('no'); return; } pole(d.pole - 1); }], ['poleR', '▶', 28, 15, 'The pole to the right', function () { if (d.pole >= L[1]) { sound('no'); return; } pole(d.pole + 1); }], ['cutL', '−', 70, 15, 'Shorter shares', function () { if (d.cut <= 0) { sound('no'); return; } cut(nice(d.cut - 0.5)); }], ['cutR', '+', 87, 15, 'Longer shares', function () { if (d.cut >= r.top) { sound('no'); return; } cut(nice(d.cut + 0.5)); }]].forEach(function (q) { X.key(q[0], q[1], q[2], q[3], false, q[4], q[5], 4.8, 108); });
+        K.touch(st, { x: 2, y: 28, w: 96, h: 39, z: 8, on: function () { return X.started() && !X.won(); }, at: function () { return [px(d.pole), 60.4]; }, value: function () { return d.pole; }, want: function (x) { return Math.max(L[0], Math.min(L[1], Math.round((x - x0) / u) + L[0])); }, set: function (v) { pole(v); X.say(X.askFor()); X.draw(); st.changed(); } });
+        K.touch(st, { x: 2, y: 72, w: 96, h: 27, z: 8, on: function () { return X.started() && !X.won() && tot() > 0; }, at: function () { return [8 + d.cut * u2(), 93]; }, value: function () { return d.cut; }, want: function (x) { return Math.max(0, Math.min(r.top, Math.round((x - 8) / u2() * 2) / 2)); }, set: function (v) { cut(v); X.say(X.askFor()); X.draw(); st.changed(); } });
+        return {
+          draw: function () {
+            var s = '', i, k = u2(), ds = dist(), a = 0, b = 0, x, show = X.teach >= 1 || X.help || X.won(), fair = d.pole === r.m, t = tot(), acc = 8; r.v.forEach(function (v, j) { if (v < d.pole) a += ds[j]; else b += ds[j]; }); var lean = Math.max(-7, Math.min(7, (b - a) * 0.9));
+            s += D.rect(2, 27.6, 96, 41, 'rgba(255,255,255,.06)', 2, 'stroke="' + T.line + '" stroke-width=".3"');
+            for (i = 0; i < n; i++) { x = px(r.v[i]); var col = r.v[i] < d.pole ? CA : CB; if (ds[i]) s += D.line(px(d.pole), ry(i), x, ry(i), P.light(col, 0.15), 1.1) + (ds[i] * u > 9 && show ? K.txt((px(d.pole) + x) / 2, ry(i) - 1, nice(ds[i]), 3, '#ffffff') : ''); s += '<g transform="translate(' + f2(x) + ' ' + f2(ry(i) - 0.4) + ') scale(1.350)">' + pawn(0, 0, P.light(col, 0.3), snapd ? ' class="k-shake"' : '') + '</g>'; }
+            s += '<g transform="rotate(' + f2(lean) + ' ' + f2(px(d.pole)) + ' 58)">' + D.line(px(d.pole), 58, px(d.pole), 29.4, fair ? T.good : '#ffffff', 1.4) + D.path('M' + f2(px(d.pole)) + ' 29.400l5.600 1.800l-5.600 1.800z', T.acc) + '</g>' + axis(r, x0, w, 58.6);
+            s += K.txt(4.4, 73.6, 'left ropes: ' + nice(a), 3.4, P.light(CA, 0.3), 'start') + K.txt(95.6, 73.6, 'right ropes: ' + nice(b), 3.4, P.light(CB, 0.3), 'end') + K.txt(50, 73.6, fair ? 'balanced!' : 'mean?', 3.5, fair ? T.good : T.acc);
+            // all the ropes tied into one, and the equal shares under it
+            s += D.rect(2, 76, 96, 22.4, 'rgba(255,255,255,.06)', 2, 'stroke="' + T.line + '" stroke-width=".3"') + K.txt(4.4, 80.4, 'all the rope: ' + nice(t), 3.3, T.ink, 'start'); r.v.map(function (v, j) { return j; }).filter(function (j) { return ds[j] > 0; }).forEach(function (j) { s += D.rect(acc, 82, ds[j] * k - 0.5, 3.4, r.v[j] < d.pole ? CA : CB, 1.4); acc += ds[j] * k; });
+            if (d.cut > 0) for (i = 0; i < n; i++) { var q = 8 + i * d.cut * k; if (q < 95) s += D.rect(q, 87, Math.max(0.4, Math.min(d.cut * k, 95 - q) - 0.6), 3.4, q + d.cut * k > 8 + t * k + 0.3 ? T.warn : T.acc, 1.2, 'opacity="' + (q + d.cut * k > 8 + t * k + 0.3 ? 0.7 : 1) + '"'); } s += K.txt(95.6, 80.4, n + ' equal shares of ' + d.cut, 3.3, d.cut === r.mad && fair && show ? T.good : T.acc, 'end');
+            s += K.txt(19.5, 101.4, 'mean ' + d.pole, 3.3, T.ink) + K.txt(78.5, 101.4, 'share ' + d.cut, 3.3, T.ink); V.set(s);
+          },
+          point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null; return d.pole < r.m ? [31, 114] : d.pole > r.m ? [14, 114] : d.cut < r.mad ? [90, 114] : d.cut > r.mad ? [73, 114] : null; },
+          miss: function () { snapd = true; X.say(d.pole !== r.m ? 'The pole leans! Slide it until both sides pull the same.' : d.cut > r.mad ? 'Not enough rope for ' + n + ' shares that long.' : 'There is rope left over. Make the shares longer.'); fx.shake(st, 0.8); },
+          win: function () { fx.boom(st, 'spark', 50, 88, { n: 40, colors: [T.acc, CA, CB] }); fx.punch(st, 50, 86, 1.07); X.say('Fair shares of rope. A typical player is ' + r.mad + ' away.'); }
+        };
+      }
+    },
+    // ---------------------------------------------------------------- line them up first, then fold: the middle half is the IQR
+    fold: {
+      read: function (o, n) { var v = o.v, so, k = 0, l; if (!Array.isArray(v) || v.length !== 8 || !v.every(num)) fail('rivals', n + ' needs `v`, 8 numbers in a mixed order'); so = v.slice().sort(function (a, b) { return a - b; }); l = v.slice(); var orders = [l.map(function (q, i) { return i; })]; while (k < 9) { var ord = orders[k].slice(), i, moved = false; for (i = 0; i < 7; i++) if (v[ord[i]] > v[ord[i + 1]]) { var t = ord[i]; ord[i] = ord[i + 1]; ord[i + 1] = t; moved = true; } if (!moved) break; orders.push(ord); k += 1; } if (!k || k > 6) fail('rivals', n + ': the line must need 1 to 6 passes, it needs ' + k); var q1 = nice((so[1] + so[2]) / 2), q3 = nice((so[5] + so[6]) / 2); return { v: v, so: so, orders: orders, need: k, q1: q1, q3: q3, med: nice((so[3] + so[4]) / 2) }; },
+      data: function () { return { p: 0, lo: 0, hi: 8 }; }, action: 'Fold it',
+      say: function () { return 'Swipe the line so the higher ones hop right. Then box the middle half.'; }, ask: function (r, o) { return (o.topic || 'Scores') + ': box the middle 4 of 8 players. How wide is the box?'; },
+      check: function (r, d) { return d.p >= r.need && d.lo === 2 && d.hi === 6; }, trap: function (r, d) { return d.p === 0 && d.lo === 2 && d.hi === 6; }, ready: function (r, d) { return d.lo > 0 || d.hi < 8; },
+      win: function (r) { return 'The box goes from ' + r.q1 + ' to ' + r.q3 + '. The IQR is ' + nice(r.q3 - r.q1) + ', and the median is ' + r.med + '.'; }, why: function () { return 'Nobody lined up first! The middle only means something when they stand in order.'; },
+      steps: function (r, slip) { return (slip ? [] : [{ tap: 'pass', times: r.need }]).concat([{ tap: 'loR', times: 2 }, { tap: 'hiL', times: 2 }]); },
+      scene: function (X, V, o) {
+        var r = X.r, d = X.d, st = X.stage, x0 = 6, cw = 11, base = 84, mx = Math.max.apply(null, r.v), mn = Math.min.apply(null, r.v), hh = function (v) { return 6 + 26 * (v - mn) / (mx - mn); }, was = -1, trip = false, gx = function (g) { return x0 + g * cw; }, grab = 'lo';
+        var edge = function (k, v) { d[k] = v; d.moved = true; trip = false; sound('tick'); }, step = function (k, dv) { return function () { var v = d[k] + dv; if (v < 0 || v > 8 || (k === 'lo' ? v >= d.hi : v <= d.lo)) { sound('no'); return; } edge(k, v); }; };
+        X.key('loL', '◀', 9, 13, false, 'Left edge to the left', step('lo', -1), 4.4, 108); X.key('loR', '▶', 23.4, 13, false, 'Left edge to the right', step('lo', 1), 4.4, 108); X.key('hiL', '◀', 76.6, 13, false, 'Right edge to the left', step('hi', -1), 4.4, 108); X.key('hiR', '▶', 91, 13, false, 'Right edge to the right', step('hi', 1), 4.4, 108);
+        X.key('pass', 'Line up', 50, 34, true, 'Walk along the line: the higher ones hop right', function () { if (d.p >= r.need) { sound('no'); X.say('They stand in order now. Set the box!'); return; } was = d.p; d.p += 1; d.moved = true; trip = false; sound(d.p === r.need ? 'ding' : 'pop'); fx.boom(st, 'dust', 50, base, { n: 14, size: 1.4 }); }, 4.2, 108);
+        K.touch(st, { x: 2, y: 28, w: 96, h: 52, z: 8, on: function () { return X.started() && !X.won(); }, scrub: { x: ['pass', 'pass'] }, per: 34, tap: 'pass' });
+        K.touch(st, { x: 2, y: 81, w: 96, h: 17, z: 9, on: function () { return X.started() && !X.won(); }, start: function (p) { grab = Math.abs(p[0] - gx(d.lo)) <= Math.abs(p[0] - gx(d.hi)) ? 'lo' : 'hi'; }, value: function () { return d[grab]; }, want: function (x) { var g = Math.round((x - x0) / cw); return grab === 'lo' ? Math.max(0, Math.min(d.hi - 1, g)) : Math.min(8, Math.max(d.lo + 1, g)); }, set: function (v) { edge(grab, v); X.say(X.askFor()); X.draw(); st.changed(); } });
+        return {
+          draw: function () {
+            var s = '', ord = r.orders[d.p], old = was >= 0 && !fx.calm ? r.orders[was] : null, show = X.teach >= 1 || X.help || X.won(), done = d.p >= r.need, g = P.grad(['#2d7f9a', '#1a4d66']), g2 = P.grad([P.light(T.acc, 0.2), P.dark(T.acc, 0.15)]);
+            s += g.def + g2.def + D.rect(gx(d.lo), 30, gx(d.hi) - gx(d.lo), base - 30, T.acc, 1.6, 'opacity=".17"');
+            ord.forEach(function (id, i) { var v = r.v[id], x = gx(i) + cw / 2, h = hh(v), inn = i >= d.lo && i < d.hi, from = old ? old.indexOf(id) : i; s += '<g>' + (from !== i ? '<animateTransform attributeName="transform" type="translate" from="' + (from - i) * cw + ' 0" to="0 0" dur=".42s" calcMode="spline" keyTimes="0;1" keySplines=".3 .1 .3 1"/>' : '') + '<g' + (trip ? ' class="k-shake"' : '') + '>' + D.rect(x - 4.3, base - h, 8.6, h, inn ? g2.url : g.url, 1) + '<g transform="translate(' + f2(x) + ' ' + f2(base - h - 3.4) + ') scale(1.700)">' + pawn(0, 0, inn ? '#ffffff' : P.light(CB, 0.2)) + '</g>' + K.txt(x, base - 1.8, v, 3.9, inn ? INKY : '#ffffff') + '</g></g>'; }); was = -1;
+            s += D.line(4, base + 0.6, 96, base + 0.6, 'rgba(255,255,255,.6)', 0.6); [d.lo, d.hi].forEach(function (e) { s += D.rect(gx(e) - 0.7, 29, 1.4, base - 27, T.acc, 0.7) + D.circ(gx(e), base + 4.6, 3.4, T.acc, 'stroke="#ffffff" stroke-width=".6"') + D.path('M' + f2(gx(e) - 1.6) + ' ' + (base + 4.6) + 'h3.200', 'none', 'stroke="' + INKY + '" stroke-width=".8"'); });
+            s += K.txt((x0 + gx(d.lo)) / 2, base + 11.6, d.lo || '', 3.8, T.soft) + K.txt((gx(d.lo) + gx(d.hi)) / 2, base + 11.6, (d.hi - d.lo) + ' in the box', 3.6, d.lo === 2 && d.hi === 6 && show ? T.good : T.acc) + K.txt((gx(d.hi) + 94) / 2, base + 11.6, 8 - d.hi || '', 3.8, T.soft) + K.txt(50, 101.4, done ? 'in order' : 'not in order yet', 3.2, done ? T.good : T.warn); if (X.won()) s += D.line(gx(4), 40, gx(4), base, '#ffffff', 0.7, 'stroke-dasharray="1.600 1.200"') + D.text(gx(4), 38, 'median ' + r.med, 3.4, '#ffffff', 'middle', INKY) + D.arrow(gx(4) - 6, 45, gx(2) + 1.2, 45, T.good, 0.8) + D.arrow(gx(4) + 6, 45, gx(6) - 1.2, 45, T.good, 0.8) + D.text(gx(4), 46.4, 'IQR ' + nice(r.q3 - r.q1), 4.2, T.good, 'middle', INKY); V.set(s);
+          },
+          point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null; return d.p < r.need ? [55, 114] : d.lo < 2 ? [26, 114] : d.lo > 2 ? [12, 114] : d.hi > 6 ? [80, 114] : d.hi < 6 ? [94, 114] : null; },
+          miss: function () { trip = true; X.say(d.p < r.need ? 'The box holds a random bunch! Line them up by number first.' : 'The middle half has 4 players, with 2 left out on each side.'); fx.shake(st, 0.8); },
+          win: function () { fx.boom(st, 'confetti', 50, 70, { n: 50, colors: [T.acc, CB, '#ffffff'] }); fx.punch(st, 50, 66, 1.07); X.say('The middle half is ' + nice(r.q3 - r.q1) + ' wide. Clean fold.'); }
+        };
+      }
+    },
     // ---------------------------------------------------------------- is the difference real? Play it again
     again: {
       read: function (o, n) { if (!num(o.a) || !num(o.b) || !(o.s > 0) || !Array.isArray(o.line) || !/^[AB]{6,8}$/.test(o.wins || '')) fail('rivals', n + ' needs `a`, `b`, `s`, `line` and `wins` such as "ABBABAAB"'); var c = o.wins.slice(1, 5).split('').concat(o.wins.charAt(0)).filter(function (q) { return q === 'A'; }).length, call = c === 5 ? 'pA' : c === 0 ? 'pB' : c === 2 || c === 3 ? 'pT' : ''; if (!call || (o.wins.charAt(0) === 'A') !== (o.a > o.b)) fail('rivals', n + ': the first five of `wins` must be all one team, or split 3 and 2, and day 1 goes to the higher mean'); return { a: o.a, b: o.b, s: o.s, line: o.line, wins: o.wins, call: call, dp: o.dp == null ? 1 : o.dp, day1: 'p' + o.wins.charAt(0) }; },
@@ -194,21 +257,34 @@
     }
   };
 
+  // "Let's do one together": what a good coach would say, with the numbers of the round
+  var TEACH = {
+    overlap: function (r) { return ['Spread ' + r.s + ' means most players stand within ' + r.s + ' of the center.', { at: Math.round(r.s / r.step) - 1, say: r.call === 'little' ? 'Now the bars hardly touch. Only a few get mixed up.' : 'Now the bars lie on top of each other. Many get mixed up.' }]; },
+    jump: function (r) { var g = nice(r.b - r.a), q = nice(r.half / 2); return ['One MAD is ' + r.s + '. Make one jump ' + r.s + ' long.', { at: r.s - 1, say: 'From ' + r.a + ' to ' + r.b + ' is ' + g + '. How many ' + r.s + 's fit in ' + g + '?' }, { at: r.s, say: g + ' ÷ ' + r.s + ' = ' + q + '. That is how far apart they are.' }]; },
+    award: function (r, o) { var t = function (w) { return w === 'tie' ? 'It is a tie.' : 'That goes to ' + o.names[w === 'laneA' ? 0 : 1] + '.'; }; return ['The middle player has 4 players on each side.', { at: 8, say: 'The middles are ' + r.m[0] + ' and ' + r.m[1] + '. ' + t(r.hi) }, { at: 9, say: 'Boxes: ' + r.iqr[0] + ' and ' + r.iqr[1] + ' wide. Shorter is steadier. ' + t(r.st) }]; },
+    rope: function (r) { return ['Slide the pole until both sides pull the same: ' + r.m + '.', { at: r.m - r.from, say: 'Now all the ropes make ' + nice(r.mad * r.v.length) + ' together.' }, { at: r.m - r.from + 1, say: 'Share it: ' + nice(r.mad * r.v.length) + ' ÷ ' + r.v.length + ' = ' + r.mad + ' for each player.' }]; },
+    fold: function (r) { return ['First they line up, low to high.', { at: r.need, say: 'Leave out 2 on each side. The middle half stays.' }, { at: r.need + 3, say: 'From ' + r.q1 + ' to ' + r.q3 + ' is ' + nice(r.q3 - r.q1) + '. That is the IQR.' }]; },
+    again: function (r, o) { return ['One day can be luck. So play it again.', { at: 4, say: r.call === 'pT' ? 'The winner keeps swapping. That is too close to call.' : 'It is ' + o.names[r.call === 'pA' ? 0 : 1] + ' every single day. That is a real difference.' }]; }
+  };
+
   S.shell.add('rivals', function (spec) {
     var of = function (G) { return KIND[G.r.kind]; }, opt = function (G) { return { topic: G.o.topic, names: G.o.names || spec.names || ['Volts', 'Tides'] }; };
     return K.build('rivals', spec, {
       picks: ['⚡', '🔥', '🌊', '🌟', '☄️', '🪐'], pickKey: 'signs', pickLabel: 'Put this on the fan signs', lines: ['Pick a fan sign.', 'Start the wave. Tap 3 times.'], intro: 'Pick a sign for the fans.', emoji: '🏆', done: 'Season over. What a crowd!', last: 'Last match. No help this time.', askSize: 3.9, cheerAt: [50, 44],
-      read: function (o, n) { if (!KIND[o.kind]) fail('rivals', n + ' needs a `kind`: overlap, jump, award or again'); var r = KIND[o.kind].read(o, n); r.kind = o.kind; return r; },
+      read: function (o, n) { if (!KIND[o.kind]) fail('rivals', n + ' needs a `kind`: overlap, jump, award, rope, fold or again'); var r = KIND[o.kind].read(o, n); r.kind = o.kind; return r; },
       data: function (G) { return of(G).data(G.r); }, say: function (G) { return of(G).say(G.r); }, ask: function (G) { return of(G).ask(G.r, opt(G)); }, action: function (G) { return of(G).action; }, win: function (G) { return of(G).win(G.r, opt(G)); }, why: function (G) { return of(G).why(G.r); }, steps: function (G, slip) { return of(G).steps(G.r, slip); },
+      lesson: function (G) { return TEACH[G.r.kind](G.r, opt(G)); },
       check: function (r, d) { return KIND[r.kind].check(r, d); }, trap: function (r, d) { return KIND[r.kind].trap(r, d); }, ready: function (r, d) { return KIND[r.kind].ready(r, d); },
       scene: function (X) {
-        var st = X.stage, V = K.view(X, 0, 26, 100, 76, 3, true), C = K.view(X, 0, 112, 100, 14, 12, true), wave = 0, n = 5 + X.index * 2, o = opt(X.G);
+        var st = X.stage, V = K.view(X, 0, 26, 100, 76, 3, true), C = K.view(X, 0, 112, 100, 14, 12, true), wave = 0, n = 5 + X.index * 2, o = opt(X.G), hey = false;
         X.play({ html: '<div style="width:100%;height:100%"></div>', w: 90, h: 44, x: 50, y: 62, label: 'The crowd', hand: [62, 66], onTap: function (k) { wave = k; fx.boom(st, 'confetti', 20 + k * 15, 76, { n: 14 + k * 8, colors: [CA, CB, T.acc] }); } });
+        // tap the crowd and it does the wave
+        K.touch(st, { x: 0, y: 114.6, w: 100, h: 9.4, z: 13, on: function () { return X.started() && !X.won(); }, tap: function () { hey = true; sound('toot'); fx.boom(st, 'confetti', 20 + Math.random() * 60, 118, { n: 12, colors: [CA, CB, T.acc] }); X.draw(); X.sk.after(1600, function () { hey = false; if (!X.won()) X.draw(); }); return null; } });
         var H = KIND[X.r.kind].scene(X, V, o), row = function (y, k, up, sd) { var s = P.crowd(1, y, 98, k, up, sd), i, x; for (i = 1; i < k; i += 3) { x = 1 + 98 * (i + 0.5) / k; s += D.line(x + 3, y + 2, x + 3, y - 5, '#caa57a', 0.6) + D.rect(x - 1.6, y - 10.6, 9.2, 6.6, '#ffffff', 1) + D.pic(X.pick(), x + 3, y - 7.3, 5); } return s; };
         return {
           draw: function () {
             if (!X.started()) { V.set(P.at(50, 74, 1.9, P.crowd(-24, 0, 48, 6, X.step() === 1, 4 + wave)) + (X.step() ? [18, 50, 82].map(function (x, i) { return '<g class="k-bob" style="animation-delay:-' + i * 0.5 + 's">' + D.line(x, 70, x, 50, '#caa57a', 1.2) + D.rect(x - 9, 38, 18, 13, '#ffffff', 2) + D.pic(X.pick(), x, 44.6, 10) + '</g>'; }).join('') : '')); C.set(''); return; }
-            C.set((X.won() ? row(119, n, true, 5) : P.crowd(1, 121.5, 98, n, false, 5))); H.draw();
+            C.set((X.won() || hey ? row(119, n, true, 5) : P.crowd(1, 121.5, 98, n, false, 5))); H.draw();
           },
           point: H.point, miss: H.miss, win: function () { H.win(); if (X.index === X.total - 1) fx.finale(X, [CA, CB, T.acc]); }
         };

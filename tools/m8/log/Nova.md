@@ -37,3 +37,12 @@ Robots that shoot at sunset on a street court.
 
 ## Changed after the first save
 - The trays in Rivals (Two Trophies) and Capsule Machine (word tags) now keep every piece in its own place, so nothing slides away under a finger.
+- Every kind of round in my four worlds now has its own `lesson` lines, made from the round's numbers. lesson.py says OK for all 20 games.
+- Small secrets: poke a capsule machine, a robot or the soup pot and it talks back; tap the crowd in Rivals and it does the wave. None of it touches the answer.
+
+## Bonus games
+- rivals-rope-and-fold (6.SP.B.5-3): every player holds a rope to a pole that stands straight only at the mean; share all the rope for the MAD. Or swipe a mixed line into order and box the middle half for the IQR.
+  The older game for this skill only covers the median. Weak: two ideas in one game, so each gets only two or three rounds.
+- capsule-machine-curtain-call (7.SP.C.6-1): a hidden machine is turned ten times at a time; match its results with one of three machines. The first ten turns point at a different one on purpose.
+- taste-test-count-without-counting (7.SP.A.2-1): mark 20 beans, take a scoop, stretch the pot bar until blue has the same share. A step up from Soup for Everyone.
+- free-throw-lab-who-made-it-up (7.SP.C.6-2): 24 coin flips a robot; find the longest streaks and stamp the made-up list. Weak: with two sheets a guess on the stamp is one in two, so the streaks must be marked as well.

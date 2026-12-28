@@ -5,6 +5,7 @@
      kind: 'sort', prop: 'die'|'hoop', of: 60, expect: 10, seq: [9, 12, 10, 7, 11, 13], sus: [13, 40, 8, 10], line: [0, 45, 5], what: 'fives'
                                                  test a good one again and again, then sort the others: fine or fishy        trap: everything that is not exactly 10 is fishy
      kind: 'sim', p: 0.5, k: 2, day: 'day', what: 'rain both days'    build a simulation: the wheel, how many spins, how many trials            trap: 3 trials
+     kind: 'fake', sheets: ['1101...', '0110...'], names: ['Rusty', 'Flip']     24 coin flips each, one list is made up: find the longest streaks, then stamp the made-up one   trap: the stamp on the longest streak
    Round keys: the kind and its numbers; teach, ask, why, win, say, hint, tag.
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), patches (six emoji), rounds (3 to 6). */
 (function () {
@@ -26,6 +27,9 @@
   var hoop = function (x, y, s, foot) { return D.rect(x + 7 * s, y - 10 * s, 2 * s, foot - y + 10 * s, '#cfd6e6', 0.6) + D.rect(x + 4.6 * s, y - 13 * s, 2.4 * s, 15 * s, '#ffffff', 0.6, 'stroke="#9aa6c0" stroke-width=".4"') + D.rect(x + 4.4 * s, y - 7 * s, 1 * s, 6 * s, '#e4572e', 0.3) + D.path('M' + (x - 5 * s) + ' ' + y + 'l1.600 ' + 7 * s + 'M' + (x - 2.4 * s) + ' ' + y + 'l.8 ' + 7.4 * s + 'M' + x + ' ' + y + 'l.2 ' + 7.6 * s + 'M' + (x + 2.6 * s) + ' ' + y + 'l-.6 ' + 7.4 * s + 'M' + (x + 4.6 * s) + ' ' + y + 'l-1.200 ' + 7 * s + 'M' + (x - 4.4 * s) + ' ' + (y + 3 * s) + 'h' + 8.4 * s + 'M' + (x - 3.8 * s) + ' ' + (y + 5.6 * s) + 'h' + 7.2 * s, 'none', 'stroke="#ffffff" stroke-width=".45" opacity=".9"') + D.oval(x, y, 5.2 * s, 1.1 * s, 'none', 'stroke="#ff5a2a" stroke-width="' + 1.1 * s + '"'); };
   var wheel = function (x, y, r, p, c, more) { var a = (p - 0.25) * 6.28318, s = D.circ(x, y, r + 0.9, '#ffffff') + D.circ(x, y, r, '#2c3a63'); if (p >= 0.999) s += D.circ(x, y, r, c); else if (p > 0) s += D.path('M' + x + ' ' + y + 'V' + (y - r) + 'A' + r + ' ' + r + ' 0 ' + (p > 0.5 ? 1 : 0) + ' 1 ' + f2(x + r * Math.cos(a)) + ' ' + f2(y + r * Math.sin(a)) + 'Z', c); for (var i = 0; i < 10; i++) { var b = i / 10 * 6.28318; s += D.line(x + r * 0.86 * Math.sin(b), y - r * 0.86 * Math.cos(b), x + r * Math.sin(b), y - r * Math.cos(b), '#ffffff', 0.35); } return '<g ' + (more || '') + '>' + s + D.poly([[x - r * 0.18, y - r - r * 0.34], [x + r * 0.18, y - r - r * 0.34], [x, y - r * 0.72]], '#ffffff', 'stroke="#1f2f55" stroke-width=".4"') + D.circ(x, y, r * 0.14, '#ffffff') + '</g>'; };
   var bot = function (x, y, s, c, mood, patch) { return P.robot(x, y, s, c, mood) + (patch ? D.pic(patch, x, y - 4 * s, 3.6 * s) : ''); };
+  // poke something with a face and it talks back. Only for fun: it never touches the answer
+  var poke = function (X, x, y, w, h, lines) { var P0 = { on: false }, k = 0; K.touch(X.stage, { x: x, y: y, w: w, h: h, z: 7, on: function () { return X.started() && !X.won(); }, tap: function () { X.wave += 1; P0.on = true; X.say(lines[k % lines.length]); k += 1; sound('toot'); X.draw(); var mine = X.wave; X.sk.after(2400, function () { P0.on = false; if (X.won()) return; if (mine === X.wave) X.say(X.askFor()); X.draw(); }); return null; } }); return P0; };
+  var CHAT = ['"I am not nervous. You are nervous."', '"My left arm is a toaster arm. Long story."', '"I practice in my sleep mode."', '"Please do not push the shiny robot."'];
   // the chance of one robot: its wheel on a dark sign
   var sign2 = function (r, more) { return D.rect(29, 28, 42, 25.4, PANEL, 2.4, 'stroke="rgba(255,255,255,.3)" stroke-width=".3"') + wheel(41, 41.6, 9, r.p, BALL, more) + K.txt(53, 37.4, r.name, 3.6, '#ffffff', 'start') + K.txt(53, 42, 'in: ' + r.p, 4.1, BALL, 'start') + K.txt(53, 46.8, 'out: ' + nice(1 - r.p), 3.6, P.light('#2c3a63', 0.62), 'start'); };
   var die = function (x, y, s, n) { var o = D.rect(x - s / 2, y - s / 2, s, s, '#ffffff', s * 0.2, 'stroke="#c3cbe0" stroke-width=".5"'); ({ 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 3, 6, 2, 5, 8] })[n].forEach(function (q) { o += D.circ(x + (q % 3 - 1) * s * 0.27, y + (Math.floor(q / 3) - 1) * s * 0.27, s * 0.09, '#1f2f55'); }); return o; };
@@ -45,6 +49,7 @@
         var r = X.r, d = X.d, st = X.stage, x0 = 14, w = 78, y0 = 93, h = 33, c = BOTS[X.index % 5], sign = K.readout(X, 47, 34, 30, 13), air = 0, early = false, side = r.prop === 'cup' ? 'on its side' : 'made', yy = function (v) { return y0 - v * h; }, px = function (n) { return x0 + w * n / r.of; };
         var cup = function (x, y, s, on) { return P.at(x, y, s, '<g transform="rotate(' + (on ? 90 : 0) + ')"><path d="M-2.600 -3.600h5.200l-1 7.200h-3.200z" fill="#ffffff"/><path d="M-2.500 -2.400h5l-.4 2.600h-4.200z" fill="#e4572e"/><ellipse cx="0" cy="-3.600" rx="2.600" ry=".7" fill="#dfe6f2"/></g>'); };
         var run = function (k) { return function () { if (d.n >= r.of) { sound('no'); X.say('That is every try for today. Now lay the bar on the line.'); return; } var from = d.n, i, me; d.n = Math.min(r.of, d.n + k); d.moved = true; early = false; sound('pop'); me = air += 1; for (i = 0; i < (k > 10 ? 6 : 4); i++) (function (j) { X.sk.after(j * 110, function () { if (me !== air || X.won()) return; var in1 = r.c[from + j + 1] > r.c[from + j]; if (r.prop === 'cup') fx.fly(st, '', [20, 40], [58 + j * 6, in1 ? 49.5 : 48], { html: '<svg viewBox="-5 -5 10 10" style="width:100%">' + cup(0, 0, 1, in1) + '</svg>', size: 8, high: 16, ms: 420, spin: in1 ? 720 : 360 }); else fx.fly(st, '', [19, 36], in1 ? [82, 36] : [76 + j * 3, 33 - j], { html: '<svg viewBox="-5 -5 10 10" style="width:100%">' + ball(0, 0, 4.8) + '</svg>', size: 6, high: 14, ms: 420, then: function () { if (in1) fx.boom(st, 'spark', 82, 40, { n: 5, colors: [BALL, '#ffffff'], size: 0.6 }); } }); }); })(i); }; };
+        var ouch = poke(X, 4, 33, 18, 20, CHAT);
         X.key('ten', 'Run 10', 14, 23, true, 'Ten more tries', run(10), 3.9, 107.4); X.key('fifty', 'Run 50', 39, 23, true, 'Fifty more tries', run(50), 3.9, 107.4);
         var bar = function (dv) { return function () { var v = nice(d.e + dv); if (v < 0 || v > 1) { sound('no'); return; } d.e = v; d.moved = true; early = false; sound('tick'); }; }; X.key('down', '▼ 0.05', 65, 22, false, 'Bar down', bar(-0.05), 3.7, 107.4); X.key('up', '▲ 0.05', 88.6, 21, false, 'Bar up', bar(0.05), 3.7, 107.4);
         K.touch(st, { x: 3, y: 54, w: 95, h: 44, z: 8, dir: 'v', on: function () { return X.started() && !X.won(); }, at: function () { return [94.6, yy(d.e)]; }, value: function () { return d.e; }, want: function (x, y) { return nice(Math.max(0, Math.min(1, Math.round((y0 - y) / h * 20) / 20))); }, set: function (v) { d.e = v; d.moved = true; early = false; sound('tick'); X.say(X.askFor()); X.draw(); st.changed(); } });
@@ -52,7 +57,7 @@
           draw: function () {
             var s = '', i, m = r.c[d.n], path = '', close = Math.abs(d.e - r.p) < 1e-6 && d.n >= 100;
             s += r.prop === 'cup' ? D.rect(48, 50.4, 48, 2, '#cfd6e6', 0.8) + D.rect(52, 52, 2, 3, '#9aa6c0') + D.rect(90, 52, 2, 3, '#9aa6c0') + (d.n ? cup(72, 49.2, 1.2, true) + cup(86, 46.4, 1.2, false) : cup(80, 46.4, 1.2, false)) : hoop(82, 37, 0.95, 53);
-            s += bot(13, 53, 0.95, c, X.won() ? 'happy' : early ? 'wow' : 'happy', X.pick()) + (r.prop === 'cup' ? '' : ball(20.6, 41, 2.6)) + D.text(23, 52, r.prop === 'cup' ? 'cup lab' : r.name, 3.5, '#ffffff', 'start', '#46314f');
+            s += bot(13, 53, 0.95, c, ouch.on ? 'chew' : early && !X.won() ? 'wow' : 'happy', X.pick()) + (r.prop === 'cup' ? '' : ball(20.6, 41, 2.6)) + D.text(23, 52, r.prop === 'cup' ? 'cup lab' : r.name, 3.5, '#ffffff', 'start', '#46314f');
             s += D.rect(2, 54.6, 96, 43.4, PANEL, 2.4, 'stroke="rgba(255,255,255,.25)" stroke-width=".3"') + [0, 0.25, 0.5, 0.75, 1].map(function (v) { return D.line(x0, yy(v), x0 + w, yy(v), 'rgba(255,255,255,' + (v % 0.5 ? 0.12 : 0.28) + ')', 0.3) + (v % 0.5 ? '' : K.txt(x0 - 1.8, yy(v) + 1.2, v, 3.4, T.soft, 'end')); }).join('') + K.txt(x0, y0 + 4, '0 tries', 3, T.soft, 'start') + K.txt(x0 + w, y0 + 4, r.of + ' tries', 3, T.soft, 'end') + K.txt(4.4, yy(1) - 1.6, 'share ' + side, 3, T.soft, 'start');
             // the bar the child lays down, and the line of the tries so far
             s += D.rect(x0, yy(d.e) - 1.1, w, 2.2, T.acc2, 1, 'opacity="' + (close && (X.teach >= 1 || X.won()) ? 0.95 : 0.6) + '"') + D.text(x0 + w - 5, yy(d.e) + (d.e > 0.9 ? 5 : -2.6), 'my estimate ' + d.e, 3.4, P.light(T.acc2, 0.4), 'end', '#10162c');
@@ -75,12 +80,13 @@
       steps: function (r, slip) { var v = slip ? r.trap : r.ans, a = Math.floor(v / r.b), out = []; if (a) out.push({ tap: 'moreBig', times: a }); if (v % r.b) out.push({ tap: 'more', times: Math.round(v % r.b / r.small) }); return out; },
       scene: function (X, V) {
         var r = X.r, d = X.d, st = X.stage, x0 = 5, cw = 9, c = BOTS[X.index % 5], real = false, sign = K.readout(X, 50, 60, 40, 11), go = function (dv) { return function () { var v = nice(d.v + dv); if (v < 0 || v > r.of) { sound('no'); return; } d.v = v; d.moved = v > 0; real = false; sound(Math.abs(dv) === r.b ? 'pop' : 'tick'); }; };
+        var ouch = poke(X, 4, 33, 18, 20, CHAT);
         X.key('lessBig', '− ' + r.b, 14, 21, false, r.b + ' less', go(-r.b), 4.2, 107.4); X.key('less', '− ' + r.small, 38, 21, false, r.small + ' less', go(-r.small), 4.2, 107.4); X.key('more', '+ ' + r.small, 62, 21, false, r.small + ' more', go(r.small), 4.2, 107.4); X.key('moreBig', '+ ' + r.b, 86, 21, false, r.b + ' more', go(r.b), 4.2, 107.4);
         K.touch(st, { x: 2, y: 67, w: 96, h: 30, z: 8, on: function () { return X.started() && !X.won(); }, at: function () { return [x0 + d.v / r.b * cw, 89]; }, value: function () { return d.v; }, want: function (x) { var q = r.b / 2 % r.small ? r.b : r.b / 2; return Math.max(0, Math.min(r.of, Math.round((x - x0) / cw * r.b / q) * q)); }, set: function (v) { d.v = v; d.moved = v > 0; real = false; sound('tick'); X.say(X.askFor()); X.draw(); st.changed(); } });
         return {
           draw: function () {
             var s = '', i, j, show = X.teach >= 1 || X.help || X.won(), wood = P.grad(['#e0a565', '#a86a35']);
-            s += hoop(84, 37, 0.95, 53) + bot(13, 53, 0.95, c, 'happy', X.pick()) + ball(20.6, 41, 2.6) + sign2(r, '');
+            s += hoop(84, 37, 0.95, 53) + bot(13, 53, 0.95, c, ouch.on ? 'chew' : 'happy', X.pick()) + ball(20.6, 41, 2.6) + sign2(r, '');
             s += D.rect(2, 66.6, 96, 31, PANEL, 2.4, 'stroke="rgba(255,255,255,.25)" stroke-width=".3"') + wood.def;
             for (i = 0; i < 10; i++) { var f = Math.max(0, Math.min(1, d.v / r.b - i)), x = x0 + i * cw; s += D.rect(x + 0.4, 69.6, cw - 0.8, 13.4, 'rgba(255,255,255,.08)', 0.8, 'stroke="' + (show && i < r.p * 10 - 0.01 && X.teach >= 2 ? BALL : 'rgba(255,255,255,.35)') + '" stroke-width=".5"'); for (j = 0; j < 9; j++) { var on = j < Math.round(f * 9 + (f > 0 && f < 0.06 ? 0.5 : 0)); if (on) s += D.circ(x + 2 + (j % 3) * 2.5, 80.6 - Math.floor(j / 3) * 3.7, 1.35, BALL, 'stroke="#7a3208" stroke-width=".25"'); } s += D.rect(x + 0.4, 83, cw - 0.8, 2.2, wood.url, 0.5) + (show ? K.txt(x + cw / 2, 94.6, big(r.b), 2.9, T.soft) : ''); }
             s += K.txt(x0, 89.6 + 5, show ? '' : '0', 3.3, T.soft, 'start') + (show ? '' : K.txt(x0 + 10 * cw, 94.6, big(r.of) + ' shots', 3.3, T.soft, 'end')) + D.line(x0 + d.v / r.b * cw, 68, x0 + d.v / r.b * cw, 85, '#ffffff', 0.7);
@@ -102,12 +108,13 @@
       steps: function (r, slip) { return [{ tap: 'more', times: Math.round((slip ? r.trap : r.p) * 10) }]; },
       scene: function (X, V) {
         var r = X.r, d = X.d, st = X.stage, x0 = 12, w = 76, c = BOTS[X.index % 5], shrug = false, n = r.last.length, go = function (dv) { return function () { var v = nice(d.v + dv); if (v < 0 || v > 1) { sound('no'); return; } d.v = v; d.moved = true; shrug = false; sound('tick'); }; };
+        var ouch = poke(X, 4, 33, 18, 20, CHAT);
         X.key('less', '− 0.1', 27, 42, false, 'One tenth less', go(-0.1), 4.6, 107.4); X.key('more', '+ 0.1', 73, 42, false, 'One tenth more', go(0.1), 4.6, 107.4);
         K.touch(st, { x: 3, y: 73, w: 94, h: 24, z: 8, on: function () { return X.started() && !X.won(); }, at: function () { return [x0 + d.v * w, 90]; }, value: function () { return d.v; }, want: function (x) { return nice(Math.max(0, Math.min(1, Math.round((x - x0) / w * 10) / 10))); }, set: function (v) { d.v = v; d.moved = true; shrug = false; sound('tick'); X.say(X.askFor()); X.draw(); st.changed(); } });
         return {
           draw: function () {
             var s = '', i, step = Math.min(11.4, 74 / (n + 1)), nx = 50 + (n / 2) * step;
-            s += hoop(84, 37, 0.95, 53) + bot(13, 53, 0.95, c, shrug ? 'wow' : 'happy', X.pick()) + sign2(r, X.won() && !fx.calm ? 'style="transform-box:view-box;transform-origin:41px 41.6px;animation:kspin .9s ease-out 1"' : '');
+            s += hoop(84, 37, 0.95, 53) + bot(13, 53, 0.95, c, ouch.on ? 'chew' : shrug ? 'wow' : 'happy', X.pick()) + sign2(r, X.won() && !fx.calm ? 'style="transform-box:view-box;transform-origin:41px 41.6px;animation:kspin .9s ease-out 1"' : '');
             s += D.rect(2, 54.6, 96, 17, PANEL, 2.4) + K.txt(5, 58.8, 'last ' + n + ' shots', 3.2, T.soft, 'start') + K.txt(nx, 58.8, 'next', 3.2, T.acc);
             for (i = 0; i < n; i++) s += r.last.charAt(i) === '1' ? ball(50 + (i - n / 2) * step, 65.4, 3.9) : ghost(50 + (i - n / 2) * step, 65.4, 3.9);
             s += D.circ(nx, 65.4, 5, 'rgba(255,177,31,.2)', 'stroke="' + T.acc + '" stroke-width=".7"') + (shrug ? ball(nx, 65.4, 4.8, 'chew') : K.txt(nx, 67.4, '?', 5.6, T.acc));
@@ -182,15 +189,64 @@
           win: function () { ran = best(); spin = true; fx.boom(st, 'spark', 50, 82, { n: 40, colors: [T.acc2, '#ffffff', BALL] }); X.say('Look at it settle. That is a real experiment.'); }
         };
       }
+    },
+    // ---------------------------------------------------------------- real luck has streaks. Fakers are afraid of them
+    fake: {
+      read: function (o, n) {
+        var L = o.sheets, nm = o.names || ['Rusty', 'Flip', 'Bolt'], out; if (!Array.isArray(L) || L.length < 2 || L.length > 3 || !L.every(function (s) { return /^[01]{24}$/.test(s); })) fail('freethrow', n + ' needs `sheets`, 2 or 3 lists of 24 flips');
+        out = L.map(function (s) { var l = [], i = 0, j; while (i < 24) { j = i; while (j < 24 && s.charAt(j) === s.charAt(i)) j += 1; l.push([i, j - i]); i = j; } var m = Math.max.apply(null, l.map(function (q) { return q[1]; })), best = l.filter(function (q) { return q[1] === m; }), near = l.filter(function (q) { return q[1] >= Math.max(2, m - 2); }); return { s: s, runs: l, max: m, near: near.slice(0, 5).concat(near.indexOf(best[0]) > 4 ? [best[0]] : []) }; });
+        var f = out.map(function (q) { return q.max; }), fk = f.indexOf(Math.min.apply(null, f)); if (f[fk] > 2 || f.some(function (v, i) { return i !== fk && v < 5; })) fail('freethrow', n + ': the made-up list has no streak over 2, the real ones have one of 5 or more'); return { sheets: out, names: nm, fk: fk, bait: f.indexOf(Math.max.apply(null, f)) };
+      },
+      data: function (r) { return { sel: r.sheets.map(function () { return -1; }), stamp: -1 }; }, action: 'Call them in',
+      say: function () { return 'Tap the longest streak on every sheet. Then stamp the made-up one.'; }, ask: function (r) { return (r.sheets.length === 2 ? 'Two' : 'Three') + ' robots had to flip a coin 24 times. One just made it up. Who?'; },
+      check: function (r, d) { return d.stamp === r.fk && r.sheets.every(function (q, i) { return KIND.fake.len(q, d.sel[i]) === q.max; }); }, len: function (q, at) { var l = q.runs.filter(function (z) { return z[0] === at; })[0]; return l ? l[1] : 0; }, trap: function (r, d) { return d.stamp === r.bait; }, ready: function (r, d) { return d.stamp >= 0; },
+      win: function (r) { return 'Real flips made a streak of ' + r.sheets[r.bait].max + '. The made-up list never goes past 2.'; }, why: function (r) { return 'A streak of ' + r.sheets[r.bait].max + ' looks odd, but real luck does that. Having no streaks at all is the odd part.'; },
+      steps: function (r, slip) { if (slip) return [{ drag: 'stamp', to: 'sheet' + r.bait }]; return r.sheets.map(function (q, i) { var k = 0; while (q.near[k][1] !== q.max) k += 1; return { tap: 'look' + i, times: k + 1 }; }).concat([{ drag: 'stamp', to: 'sheet' + r.fk }]); },
+      scene: function (X, V) {
+        var r = X.r, d = X.d, st = X.stage, m = r.sheets.length, ph = m === 2 ? 34 : 22.6, py = function (i) { return 27 + i * (ph + 1); }, bx = function (k) { return 20.6 + k * 3.24; }, by = function (i) { return py(i) + (m === 2 ? 14 : 8.8); }, hurt = -1;
+        var pick = function (i, at) { d.sel[i] = at; d.moved = true; hurt = -1; var l = KIND.fake.len(r.sheets[i], at); sound(l === r.sheets[i].max ? 'ding' : 'tick'); if (l === r.sheets[i].max) fx.boom(st, 'spark', bx(at + (l - 1) / 2), by(i), { n: 8 + l * 3, colors: [T.acc, '#ffffff'] }); };
+        r.sheets.forEach(function (q, i) {
+          st.zone({ id: 'sheet' + i, x: 2, y: py(i), w: 96, h: ph, look: 'ghost', layout: 'free', capacity: 1, showLabel: false, label: 'The sheet of ' + r.names[i], accepts: 'stamp', onDrop: function (sp) { d.stamp = i; d.moved = true; hurt = -1; sp.moveTo(80, py(i) + ph - (m === 2 ? 7.4 : 5.6)); sp.pop(); sound('chop'); fx.shake(st, 0.6); X.say(X.askFor()); X.draw(); } });
+          K.hot(X, 'look' + i, 10, py(i) + ph / 2, 15, ph - 2, 'Look for the next streak on the sheet of ' + r.names[i], function () { var l = q.near, k = -1, z; for (z = 0; z < l.length; z++) if (l[z][0] === d.sel[i]) k = z; pick(i, l[(k + 1) % l.length][0]); });
+          K.touch(st, { x: 18.6, y: by(i) - 5, w: 79, h: 10, z: 8, on: function () { return X.started() && !X.won(); }, value: function () { return d.sel[i]; }, want: function (x) { var k = Math.max(0, Math.min(23, Math.round((x - 20.6) / 3.24))), at = 0; q.runs.forEach(function (z) { if (k >= z[0]) at = z[0]; }); return at; }, set: function (v) { pick(i, v); X.say(X.askFor()); X.draw(); st.changed(); } });
+        });
+        var desk = st.zone({ id: 'desk', x: 3, y: 100, w: 94, h: 13.6, look: 'ghost', layout: 'free', capacity: 1, showLabel: false, label: 'The stamp', accepts: 'stamp', onDrop: function (sp, z) { z._layout(); d.stamp = -1; X.draw(); } }); desk._layout = function () { desk.sprites.forEach(function (sp) { sp.moveTo(50, 107); }); };
+        X.g(st.sprite({ id: 'stamp', kind: 'stamp', drag: true, zone: 'desk', x: 50, y: 107, z: 15, w: 30, h: 10.4, label: 'The stamp: made up', html: '<div style="width:100%;height:100%;box-sizing:border-box;display:grid;place-items:center;border:.8cqw solid #ff4d4d;border-radius:1.6cqw;background:#fff4ec;color:#d92626;font:700 4.4cqw/1 Lexend,sans-serif;letter-spacing:.04em;transform:rotate(-4deg)">MADE UP</div>' }));
+        return {
+          draw: function () {
+            if (!X.started()) { V.set(''); return; } var s = '', show = X.teach >= 1 || X.help || X.won();
+            r.sheets.forEach(function (q, i) {
+              var y = py(i), yb = by(i), k, l = KIND.fake.len(q, d.sel[i]), c = BOTS[(i + X.index) % 5], big1 = l === q.max; s += D.rect(2, y, 96, ph, PANEL, 2.2, 'stroke="' + (hurt === i ? T.warn : d.stamp === i ? '#ff4d4d' : 'rgba(255,255,255,.3)') + '" stroke-width="' + (d.stamp === i || hurt === i ? 0.9 : 0.3) + '"') + '<g' + (hurt === i ? ' class="k-shake"' : '') + '>' + P.robot(10, y + ph * 0.72, m === 2 ? 0.72 : 0.56, c, hurt === i ? 'sad' : X.won() ? (i === r.fk ? 'wow' : 'happy') : 'happy') + '</g>' + K.txt(10, y + ph - 2, r.names[i], 3.2, '#ffffff');
+              if (l) s += D.rect(bx(d.sel[i]) - 1.9, yb - 3, (l - 1) * 3.24 + 3.8, 6, T.acc, 1.4, 'opacity="' + (big1 && show ? 0.95 : 0.6) + '"');
+              for (k = 0; k < 24; k++) s += q.s.charAt(k) === '1' ? D.circ(bx(k), yb, 1.4, BALL, 'stroke="#ffffff" stroke-width=".25"') : D.circ(bx(k), yb, 1.25, '#1f2f55', 'stroke="#ffffff" stroke-width=".45"');
+              s += K.txt(19, y + ph - (m === 2 ? 6 : 3.4), l ? 'streak of ' + l : 'longest streak?', 3.7, l ? (big1 && show ? T.good : T.acc) : T.soft, 'start') + (i === 0 ? D.circ(20.6, y + 3.6, 1.2, BALL) + K.txt(22.8, y + 4.7, 'heads', 2.9, T.soft, 'start') + D.circ(36, y + 3.6, 1.1, '#1f2f55', 'stroke="#ffffff" stroke-width=".4"') + K.txt(38.2, y + 4.7, 'tails', 2.9, T.soft, 'start') : '');
+            }); V.set(s);
+          },
+          point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null; for (var i = 0; i < m; i++) if (KIND.fake.len(r.sheets[i], d.sel[i]) !== r.sheets[i].max) { var z = r.sheets[i].runs.filter(function (q) { return q[1] === r.sheets[i].max; })[0]; return [bx(z[0] + z[1] / 2) + 1, by(i) + 6]; } return d.stamp !== r.fk ? [56, 114] : null; },
+          miss: function () { if (d.stamp !== r.fk) { hurt = d.stamp; X.say(r.names[d.stamp] + ' is hurt. "My streak of ' + r.sheets[d.stamp].max + ' was real luck!"'); } else X.say('Good nose! Now show the longest streak on every sheet.'); fx.shake(st, 0.8); },
+          win: function () { fx.boom(st, 'smoke', 12, py(r.fk) + ph / 2, { n: 18 }); fx.punch(st, 40, py(r.fk) + ph / 2, 1.06); X.say(r.names[r.fk] + ' blushes. "I just typed. Streaks looked too fake."'); }
+        };
+      }
     }
+  };
+
+  // "Let's do one together": what a good coach would say, with the numbers of the round
+  var TEACH = {
+    settle: function (r) { return ['A few tries jump all over. So run every one.', { at: r.of / 50, say: r.made + ' of ' + r.of + ' is ' + r.made + ' ÷ ' + r.of + ' = ' + r.p + '.' }, { at: r.of / 50 + 1, say: 'The line went flat right there. Lay the bar on it.' }]; },
+    predict: function (r) { var c = nice(r.p * 10); return ['The wheel says ' + r.p + '. That is ' + c + ' of every 10 shots.', 'Ten crates share ' + big(r.of) + ' shots: ' + r.b + ' in each.', 'Fill ' + c + ' crates: ' + c + ' × ' + r.b + ' = ' + r.ans + '.']; },
+    streak: function (r) { return ['Look at the wheel. It still says ' + r.p + '.', 'The ball does not remember the last ' + r.last.length + ' shots.', 'So the next one has a chance of ' + r.p + ' again.']; },
+    sort: function (r) { return ['Even a good one is not exactly ' + r.expect + ' every time.', { at: 4, say: 'It wobbles from ' + r.lo + ' to ' + r.hi + '. That is normal.' }, { at: 5, say: 'Near the pile is fine. Way outside is fishy.' }]; },
+    fake: function (r) { var k = r.sheets.reduce(function (a, q) { var z = 0; while (q.near[z][1] !== q.max) z += 1; return a + z + 1; }, 0); return ['Find the longest streak on every sheet.', 'Real coins do not take turns. They make streaks.', { at: k, say: 'One sheet has no streak over 2. Nobody is that neat by luck.' }]; },
+    sim: function (r) { var a = Math.round(Math.abs(r.p - (r.p === 0.1 ? 0.3 : 0.1)) * 10), b = Math.abs(r.k - (r.k === 1 ? 2 : 1)); return ['The chance of one ' + r.day + ' is ' + r.p + '. Paint that much.', { at: a, say: r.k + ' in a row means ' + r.k + ' spins in one trial.' }, { at: a + b, say: 'Few trials are just luck. Run lots of them.' }]; }
   };
 
   S.shell.add('freethrow', function (spec) {
     var of = function (G) { return KIND[G.r.kind]; };
     return K.build('freethrow', spec, {
       picks: ['👟', '🎧', '🔋', '🧲', '🛞', '📣'], pickKey: 'patches', pickLabel: 'Put this patch on the robot', lines: ['Pick a patch for your robot.', 'Tap the robot 3 times. Let it shoot!'], intro: 'Pick a patch for your robot.', emoji: '🏀', done: 'The lab is closed for tonight.', last: 'Last test. No help this time.', askSize: 3.9, cheerAt: [50, 48],
-      read: function (o, n) { if (!KIND[o.kind]) fail('freethrow', n + ' needs a `kind`: settle, predict, streak, sort or sim'); var r = KIND[o.kind].read(o, n); r.kind = o.kind; return r; },
+      read: function (o, n) { if (!KIND[o.kind]) fail('freethrow', n + ' needs a `kind`: settle, predict, streak, sort, sim or fake'); var r = KIND[o.kind].read(o, n); r.kind = o.kind; return r; },
       data: function (G) { return of(G).data(G.r); }, say: function (G) { return of(G).say(G.r); }, ask: function (G) { return of(G).ask(G.r, G.o); }, action: function (G) { return of(G).action; }, win: function (G) { return of(G).win(G.r); }, why: function (G) { return of(G).why(G.r); }, steps: function (G, slip) { return of(G).steps(G.r, slip); },
+      lesson: function (G) { return TEACH[G.r.kind](G.r); },
       check: function (r, d) { return KIND[r.kind].check(r, d); }, trap: function (r, d) { return KIND[r.kind].trap(r, d); }, ready: function (r, d) { return KIND[r.kind].ready ? KIND[r.kind].ready(r, d) : d.moved; },
       scene: function (X) {
         var st = X.stage, V = K.view(X, 0, 26, 100, 78, 3, true), C = K.view(X, 0, 114, 100, 11, 2, true), taps = 0;

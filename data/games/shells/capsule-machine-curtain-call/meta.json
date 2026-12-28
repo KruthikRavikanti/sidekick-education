@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.SP.C.6-1",
+  "title": "Capsule Machine: Curtain Call",
+  "emoji": "🔎",
+  "premise": "One of three machines hides under a curtain. Crank it, watch what falls out, and catch it.",
+  "idea": "The child cranks a hidden machine ten turns at a time and compares the growing bar of results with three machines whose domes can be seen. The first ten turns look like a different machine on purpose, so the badge goes on the right one only after a long run.",
+  "shell": "capsules",
+  "author": "Claude (shell)"
+}

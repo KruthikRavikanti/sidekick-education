@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.SP.B.5-3",
+  "title": "Rivals: Rope and Fold",
+  "emoji": "🪢",
+  "premise": "How spread out is a team? Measure it with ropes, or line everybody up and fold the team in half.",
+  "idea": "Every player holds a rope to a pole. The pole stands straight only at the mean, where both sides pull the same; all the rope shared equally is the MAD. In the other rounds the child swipes a mixed line into order and boxes the middle half, which is the IQR.",
+  "author": "Claude (shell)",
+  "shell": "rivals"
+}

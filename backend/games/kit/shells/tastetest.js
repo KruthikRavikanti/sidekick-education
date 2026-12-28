@@ -4,6 +4,7 @@
                                                  mix it well, then take a sample before the time is up                              trap: the giant ladle and no stirring
      kind: 'scale', hit: 10, of: 40, all: 600, step: 10, soup: '#e4572e'    fill the big vat to the same share as the small glass    trap: 10 bowls
      kind: 'net', seq: [10, 13, 9, 11, 12, 12, 9, 11], of: 40, line: [0, 20, 5], max: 7   take samples, then stretch a net that catches the next 3   trap: a net for exactly 10
+     kind: 'marked', put: 20, scoop: 30, hit: 6, thing: 'beans'    20 blue ones went in. 6 of 30 in the scoop are blue. Stretch the pot bar until the shares match: 100    trap: 30
    Round keys: the kind and its numbers; topic, teach, ask, why, win, say, hint, tag.
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), spices (six emoji), rounds (3 to 6). */
 (function () {
@@ -21,6 +22,8 @@
   var HAIR = ['#2b1d16', '#6b3f1f', '#1d1a22', '#a5632a', '#3b2419'], SKIN = ['#8d5a3b', '#f0c3a0', '#c68a5e', '#5e3a26', '#e2ab82'];
   // a student: a head and a shirt in the color of the room, standing on y
   var kid = function (x, y, s, c, i, mood) { return P.at(x, y, s, '<path d="M-2.300 0q0 -3.200 2.300 -3.200t2.300 3.200z" fill="' + c + '"/>' + D.circ(0, -4.4, 1.75, SKIN[i % 5]) + '<path d="M-1.800 -4.600q-.1 -2 1.800 -2t1.800 2q-1.800 -1 -3.600 0z" fill="' + HAIR[(i * 3 + 1) % 5] + '"/>' + D.circ(-0.6, -4.2, 0.22, '#1d1a22') + D.circ(0.6, -4.2, 0.22, '#1d1a22') + '<path d="M-.6 -3.500q.6 ' + (mood === 'sad' ? '-.5' : '.5') + ' 1.200 0" fill="none" stroke="#1d1a22" stroke-width=".22" stroke-linecap="round"/>'); };
+  // poke something with a face and it talks back. Only for fun: it never touches the answer
+  var poke = function (X, x, y, w, h, lines) { var P0 = { on: false }, k = 0; K.touch(X.stage, { x: x, y: y, w: w, h: h, z: 7, on: function () { return X.started() && !X.won(); }, tap: function () { X.wave += 1; P0.on = true; X.say(lines[k % lines.length]); k += 1; sound('toot'); X.draw(); var mine = X.wave; X.sk.after(2400, function () { P0.on = false; if (X.won()) return; if (mine === X.wave) X.say(X.askFor()); X.draw(); }); return null; } }); return P0; };
   var steam = function (x, y, n) { if (fx.calm) return ''; var s = '', i; for (i = 0; i < (n || 3); i++) s += '<path class="k-bob" style="animation-delay:-' + i * 0.7 + 's" d="M' + (x + (i - 1) * 6) + ' ' + y + 'q-2.400 -3 0 -5.600t0 -5.600" fill="none" stroke="#ffffff" stroke-width="1.300" stroke-linecap="round" opacity=".7"/>'; return s; };
   var bowl = function (x, y, s, c, pic) { var g = P.grad(['#ffffff', '#dfe7ec']); return P.at(x, y, s, g.def + D.oval(0, 0.2, 5, 0.8, 'rgba(60,30,10,.2)') + '<path d="M-6 -4.600h12q-.6 4.600 -4 4.600h-4q-3.400 0 -4 -4.600z" fill="' + g.url + '"/>' + D.oval(0, -4.6, 6, 1.5, '#eef3f6') + (c ? D.oval(0, -4.6, 5.1, 1.1, c) : '') + (pic ? D.pic(pic, 0, -6, 4) : '')); };
   var ladle = function (x, y, s, c, wide) { return P.at(x, y, s, '<path d="M4 -15q2.600 -2 2.600 1l-2.600 13" fill="none" stroke="#7f8d97" stroke-width="1.500" stroke-linecap="round"/><path d="M-' + wide + ' -2h' + (wide + 4) + 'a' + (wide + 4) / 2 + ' ' + wide * 0.75 + ' 0 0 1 -' + (wide + 4) + ' 0z" fill="#aab7c0"/>' + D.oval((4 - wide) / 2, -2, (wide + 4) / 2, 0.9, c || '#dfe7ec')); };
@@ -171,6 +174,7 @@
       steps: function (r, slip) { if (slip) return [{ tap: 'scoop' }]; var out = [{ tap: 'scoop', times: 4 }]; if (r.seq[0] > r.lo) out.push({ tap: 'loDown', times: r.seq[0] - r.lo }); if (r.hi > r.seq[0]) out.push({ tap: 'hiUp', times: r.hi - r.seq[0] }); return out; },
       scene: function (X, V, o) {
         var r = X.r, d = X.d, st = X.stage, L = r.line, x0 = 7, w = 86, u = w / (L[1] - L[0]), px = function (v) { return x0 + (v - L[0]) * u; }, base = 82, end = 0, grab = 'hi', c = o.soup || '#e4572e', R = Math.max(1.55, Math.min(2.5, u * 0.46)), fell = false, pot = [50, 47];
+        var ouch = poke(X, 30, 32, 40, 24, ['The pot burps. "Excuse me."', 'The pot says: "I am full of surprises. And soup."', 'The pot says: "Same soup, new spoon."']);
         var post = function (k, dv) { return function () { var v = d[k] + dv; if (v < L[0] || v > L[1] || (k === 'lo' ? v > d.hi : v < d.lo)) { sound('no'); return; } d[k] = v; d.moved = true; end = 0; sound('tick'); }; };
         X.key('loDown', '◀', 9, 13, false, 'Left post, one to the left', post('lo', -1), 4.4, 107.4); X.key('loUp', '▶', 23.4, 13, false, 'Left post, one to the right', post('lo', 1), 4.4, 107.4); X.key('hiDown', '◀', 76.6, 13, false, 'Right post, one to the left', post('hi', -1), 4.4, 107.4); X.key('hiUp', '▶', 91, 13, false, 'Right post, one to the right', post('hi', 1), 4.4, 107.4);
         var stack = function (k) { var n = 0, i; for (i = 0; i < k; i++) if (r.seq[i] === r.seq[k]) n += 1; return n; }, spot = function (k) { return [px(r.seq[k]), base - R - 0.6 - stack(k) * R * 2.05]; };
@@ -180,7 +184,7 @@
           draw: function () {
             var s = '', i, k, g = P.grad(STEEL, 'flat'), a = px(d.lo) - u * 0.5, b = px(d.hi) + u * 0.5, show = X.teach >= 1 || X.help || X.won(), upTo = d.n, v, m;
             // the pot everything comes from
-            s += g.def + steam(50, 31, 3) + D.rect(26.4, 38, 5, 4.4, '#93a3ad', 1.8) + D.rect(68.6, 38, 5, 4.4, '#93a3ad', 1.8) + D.rect(29, 35.4, 42, 2.4, g.url, 1.2) + '<path d="M30 37h40v11q0 7 -7 7h-26q-7 0 -7 -7z" fill="' + g.url + '"/>' + D.oval(50, 37, 19, 2.2, c) + D.pic(X.pick(), 50, 46.6, 7) + label(24.6, 42, 'one pot', 3.3, T.ink, 'end') + label(75.4, 42, 'samples of ' + r.of, 3.3, T.ink, 'start');
+            s += g.def + steam(50, 31, 3) + D.rect(26.4, 38, 5, 4.4, '#93a3ad', 1.8) + D.rect(68.6, 38, 5, 4.4, '#93a3ad', 1.8) + D.rect(29, 35.4, 42, 2.4, g.url, 1.2) + '<path d="M30 37h40v11q0 7 -7 7h-26q-7 0 -7 -7z" fill="' + g.url + '"/>' + D.oval(50, 37, 19, 2.2, c) + (ouch.on ? P.face(50, 44, 1.7, 'wow') : D.pic(X.pick(), 50, 46.6, 7)) + label(24.6, 42, 'one pot', 3.3, T.ink, 'end') + label(75.4, 42, 'samples of ' + r.of, 3.3, T.ink, 'start');
             s += D.rect(3, 58.6, 94, 37.6, '#ffffff', 2.4, 'stroke="' + T.line + '" stroke-width=".3"');
             // the net, with room for every number from one post to the other
             s += D.rect(a, base - 20, b - a, 20, T.acc2, 1, 'opacity=".16"'); for (i = a + 1.5; i < b; i += 3) s += D.line(i, base - 20, i, base, T.acc2, 0.2, 'opacity=".6"'); for (i = 2; i < 20; i += 3) s += D.line(a, base - i, b, base - i, T.acc2, 0.2, 'opacity=".6"');
@@ -195,15 +199,56 @@
           win: function () { end = 1; [0, 1, 2].forEach(function (i) { X.sk.after(300 + i * 250, function () { sound('pop'); fx.boom(st, 'spark', px(r.seq[5 + i]), base - 6, { n: 14, colors: ['#ffc93c', '#ffffff', T.acc2] }); }); }); X.say('Caught all three! None had to be exactly ' + r.seq[0] + r.unit + '.'); }
         };
       }
+    },
+    // ---------------------------------------------------------------- how to count a pot without counting it
+    marked: {
+      read: function (o, n) { var t = nice(o.put * o.scoop / o.hit); if (!int(o.put) || !int(o.scoop) || !int(o.hit) || o.hit < 1 || o.hit >= o.scoop || !int(t) || t % 10 || o.put % 10 || o.scoop % 10 || t > 400 || t === o.scoop || o.scoop <= o.put) fail('tastetest', n + ' needs `put`, a bigger `scoop` (both tens) and `hit` that lead to a whole number of tens, at most 400, and not to the scoop itself'); return { top: Math.ceil(t * 1.7 / 50) * 50, put: o.put, scoop: o.scoop, hit: o.hit, ans: t, thing: o.thing || 'beans', col: o.col || '#c98a52' }; },
+      data: function (r) { return { v: r.put }; }, action: 'Count them all', say: function () { return 'Stretch the pot bar. Make blue the same share of both bars.'; },
+      ask: function (r) { return r.put + ' blue ' + r.thing + ' went in. A scoop of ' + r.scoop + ' has ' + r.hit + '. How many are in the pot?'; },
+      check: function (r, d) { return d.v === r.ans; }, trap: function (r, d) { return d.v === r.scoop; }, win: function (r) { return r.hit + ' of ' + r.scoop + ' is the same share as ' + r.put + ' of ' + r.ans + '. About ' + r.ans + ' ' + r.thing + '.'; },
+      why: function (r) { return r.scoop + ' is only the scoop. All ' + r.put + ' blue ones are in the pot, so the pot holds much more.'; },
+      steps: function (r, slip) { var v = (slip ? r.scoop : r.ans) - r.put, a = Math.abs(v), out = []; if (a >= 50) out.push({ tap: v > 0 ? 'moreBig' : 'lessBig', times: Math.floor(a / 50) }); if (a % 50) out.push({ tap: v > 0 ? 'more' : 'less', times: Math.round(a % 50 / 10) }); return out; },
+      scene: function (X, V) {
+        var r = X.r, d = X.d, st = X.stage, x0 = 17, w = 77, u = w / r.top, BLUE = '#2f7bff', real = false, sign = K.readout(X, 50, 69, 34, 10.6), rr = rng(r.ans * 7 + r.put), dots = [], i, sc = [], go = function (dv) { return function () { var v = d.v + dv; if (v < r.put || v > r.top) { sound('no'); return; } d.v = v; d.moved = true; real = false; sound(Math.abs(dv) > 10 ? 'pop' : 'tick'); }; };
+        for (i = 0; i < 74; i++) dots.push([17.6 + (i % 13) * 2.92 + (rr() - 0.5) * 1.3, 40.6 + Math.floor(i / 13) * 3 + (rr() - 0.5) * 1.2, rr() < r.hit / r.scoop]); for (i = 0; i < r.scoop; i++) sc.push(i < r.hit); sc.sort(function () { return rr() - 0.5; });
+        X.key('lessBig', '− 50', 14, 21, false, '50 less', go(-50), 4.2, 107.4); X.key('less', '− 10', 38, 21, false, '10 less', go(-10), 4.2, 107.4); X.key('more', '+ 10', 62, 21, false, '10 more', go(10), 4.2, 107.4); X.key('moreBig', '+ 50', 86, 21, false, '50 more', go(50), 4.2, 107.4);
+        K.touch(st, { x: 2, y: 75, w: 96, h: 24, z: 8, on: function () { return X.started() && !X.won(); }, at: function () { return [x0 + d.v * u, 90.4]; }, value: function () { return d.v; }, want: function (x) { return Math.max(r.put, Math.min(r.top, Math.round((x - x0) / u / 10) * 10)); }, set: function (v) { d.v = v; d.moved = true; real = false; sound('tick'); X.say(X.askFor()); X.draw(); st.changed(); } });
+        return {
+          draw: function () {
+            var s = '', g = P.grad(STEEL, 'flat'), L = d.v * u, a = r.put * u, b = L * r.hit / r.scoop, ok = Math.abs(a - b) < 0.02, show = X.teach >= 1 || X.help || X.won(), cols = r.scoop > 40 ? 12 : r.scoop > 30 ? 10 : r.scoop > 20 ? 8 : 6, cg = 24 / cols;
+            s += g.def + D.oval(35, 62.6, 23, 1.6, 'rgba(60,30,10,.2)') + D.rect(8.4, 42, 6, 4.4, '#93a3ad', 1.8) + D.rect(55.6, 42, 6, 4.4, '#93a3ad', 1.8) + '<path d="M13 35h44v19q0 8 -8 8h-28q-8 0 -8 -8z" fill="rgba(255,255,255,.6)" stroke="#93a3ad" stroke-width="1.100"/>' + D.rect(11.6, 33.4, 46.8, 2.6, g.url, 1.2) + steam(35, 31.4, 3);
+            dots.forEach(function (q, k) { s += D.oval(q[0], q[1], 1.6, 1.25, q[2] ? BLUE : r.col, 'stroke="#ffffff" stroke-width=".25" transform="rotate(' + (k * 47) % 180 + ' ' + f2(q[0]) + ' ' + f2(q[1]) + ')"'); });
+            s += D.path('M19 48q3 7 16 7t16 -7', 'none', 'stroke="#ffffff" stroke-width=".01"') + D.rect(22, 45.4, 26, 7.4, 'rgba(255,255,255,.92)', 1.6) + K.txt(35, 50.6, real || X.won() ? 'about ' + r.ans : 'how many?', 3.8, T.ink);
+            // the scoop, every piece of it
+            s += D.rect(65, 27.6, 32, 35, '#ffffff', 2.4, 'stroke="' + T.line + '" stroke-width=".3"') + K.txt(81, 32.4, 'the scoop', 3.3, T.ink); sc.forEach(function (q, k) { var row = Math.floor(k / cols); s += D.oval(69 + (k % cols + 0.5) * cg, 36.4 + row * Math.min(3.8, cg * 1.1), Math.min(1.5, cg * 0.42), Math.min(1.2, cg * 0.34), q ? BLUE : r.col); }); s += K.txt(81, 60, r.hit + ' blue of ' + r.scoop, 3.5, BLUE);
+            // both bars are stretched to the same length, so only the share can differ
+            s += D.rect(2, 75, 96, 24, '#ffffff', 2.4, 'stroke="' + T.line + '" stroke-width=".3"') + K.txt(94, 79, 'both bars are always the same length', 2.9, T.soft, 'end') + K.txt(15.4, 83.8, 'scoop', 3.2, T.ink, 'end') + K.txt(15.4, 90.2, 'pot', 3.2, T.ink, 'end') + D.rect(x0, 80.2, L, 4.4, r.col, 0.8) + D.rect(x0, 80.2, b, 4.4, BLUE, 0.8) + D.rect(x0, 86.6, L, 4.4, r.col, 0.8) + D.rect(x0, 86.6, a, 4.4, BLUE, 0.8) + K.txt(94, 96.4, ok && show ? 'the shares match!' : 'pot: ' + d.v + ' in all, ' + r.put + ' blue', 3.1, ok && show ? T.good : T.ink, 'end');
+            if (show || real) s += D.line(x0 + b, 78.8, x0 + b, 92.4, ok ? T.good : T.warn, 0.6, 'stroke-dasharray="1.200 .9"'); V.set(s); sign.set(big(d.v), r.thing, 4.8);
+          },
+          point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved)) || d.v === r.ans) return null; var far = Math.abs(d.v - r.ans) >= 50, up = d.v < r.ans; return [up ? (far ? 90 : 66) : far ? 18 : 42, 114]; },
+          miss: function () { real = false; X.say(d.v === r.scoop ? 'Only ' + d.v + '? There are ' + r.put + ' blue ones in there. Look at the bars!' : d.v < r.ans ? 'In your pot, blue is too big a share. Add more ' + r.thing + '.' : 'In your pot, blue is too small a share. Take some out.'); fx.shake(st, 0.8); },
+          win: function () { real = true; fx.boom(st, 'splash', 35, 40, { n: 40, colors: [BLUE, r.col, '#ffffff'], size: 1.2 }); X.say('Counted by hand: ' + (r.ans + (r.ans % 3 ? 3 : -2)) + '. You only looked at ' + r.scoop + '!'); }
+        };
+      }
     }
+  };
+
+  // "Let's do one together": what a good cook would say, with the numbers of the round
+  var TEACH = {
+    table: function (r) { var q = r.rooms[0]; return [q[0] + ' has ' + q[1] + ' of all ' + r.all + ' students. That is ' + r.want[0] + ' of every ' + r.ask + '.', 'So ' + r.want[0] + ' of the ' + r.ask + ' seats go to ' + q[0] + '.', 'Every room gets its own share. Then the bars match.']; },
+    stir: function (r) { return ['Right now ' + (r.thing === 'pot' ? 'the top is all ' + r.what[0] : r.thing === 'drum' ? 'only ' + r.what[0] + ' sit at the hatch' : 'the front is all ' + r.what[0]) + '.', 'Mix it, so every one has the same chance.', { at: 3, say: 'Now even a small sample looks like the whole.' }]; },
+    scale: function (r) { var g = r.of / r.k, a = r.hit / g, one = r.all / r.k; return [r.hit + ' of ' + r.of + ' is ' + a + ' out of every ' + r.k + '.', big(r.all) + ' students in ' + r.k + ' equal parts: ' + big(nice(one)) + ' each.', a === 1 ? 'So fill one part: ' + big(r.ans) + ' bowls.' : 'So fill ' + a + ' of the parts: ' + big(r.ans) + ' bowls.']; },
+    marked: function (r) { var q = nice(r.ans / r.put), a = nice(r.scoop / r.hit); return ['In the scoop, ' + r.hit + ' of ' + r.scoop + ' are blue. The scoop is ' + a + ' times its blue.', 'So the pot is ' + q + ' times its blue, too.', r.put + ' × ' + q + ' = ' + r.ans + ' ' + r.thing + '.']; },
+    net: function (r) { return ['Same pot, but samples are never all the same.', { at: 4, say: 'These went from ' + r.lo + r.unit + ' to ' + r.hi + r.unit + '. New ones land close by.' }, { at: 5, say: 'So stretch the net from ' + r.lo + r.unit + ' to ' + r.hi + r.unit + '.' }]; }
   };
 
   S.shell.add('tastetest', function (spec) {
     var of = function (G) { return KIND[G.r.kind]; };
     return K.build('tastetest', spec, {
       picks: ['🌶️', '🍄', '🥕', '🧅', '🌽', '🌿'], pickKey: 'spices', pickLabel: 'Make this the secret ingredient', lines: ['Pick a secret ingredient.', 'Drop it in. Tap the pot 3 times.'], intro: 'Pick a secret ingredient.', emoji: '🥄', done: 'The whole school is fed.', last: 'Last pot. No help this time.', askSize: 3.9, cheerAt: [50, 60],
-      read: function (o, n) { if (!KIND[o.kind]) fail('tastetest', n + ' needs a `kind`: table, stir, scale or net'); var r = KIND[o.kind].read(o, n); r.kind = o.kind; return r; },
+      read: function (o, n) { if (!KIND[o.kind]) fail('tastetest', n + ' needs a `kind`: table, stir, scale, net or marked'); var r = KIND[o.kind].read(o, n); r.kind = o.kind; return r; },
       data: function (G) { return of(G).data(G.r); }, say: function (G) { return of(G).say(G.r); }, ask: function (G) { return of(G).ask(G.r, G.o); }, action: function (G) { return of(G).action; }, win: function (G) { return of(G).win(G.r, G.o); }, why: function (G) { return of(G).why(G.r); }, steps: function (G, slip) { return of(G).steps(G.r, slip); },
+      lesson: function (G) { return TEACH[G.r.kind](G.r); },
       check: function (r, d) { return KIND[r.kind].check(r, d); }, trap: function (r, d) { return KIND[r.kind].trap(r, d); }, ready: function (r, d) { return KIND[r.kind].ready ? KIND[r.kind].ready(r, d) : d.moved; },
       scene: function (X) {
         var st = X.stage, V = K.view(X, 0, 26, 100, 76, 3, true), C = K.view(X, 0, 114, 100, 12, 2, true), taps = 0;
