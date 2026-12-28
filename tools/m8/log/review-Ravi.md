@@ -9,3 +9,6 @@ I break things for a living: every world here was also mashed with fast taps, mi
 - **launchline** (great, Deesha said yes to it, so I only touched details): in Proportional or Not the keys now say "lower" and "higher" and a number between them says what the laser does ("up 4 for each 1"), so the
   constant has a name on the screen. The stand keys say how much one tap is (½ mango, 50¢). One hint in Ratio Pairs talked about "plus 6" while the slip is plus 3. The pigeon can be poked and has opinions.
   Still weak: a child can find the laser by eye without dividing; the numbers under the rows do the dividing for them while help is on.
+- **duckhats** (great): a small finger that bounces on a duck no longer gives her two hats by accident (two taps in a third of a second are one). The wind blows when you swipe; a poke lands on a duck, who spins and
+  laughs, and a poke on water does nothing. The bridge the ducks talk about is really there now, and a tower that is too tall bumps into it. The numbers say what they count ("6 ducks", "hats", "wind").
+  After a lesson the cookie question came up before the hats were on: fixed. Still weak: in Cookie Count the biggest number can be found by looking, without counting.

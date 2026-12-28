@@ -117,7 +117,7 @@
   });
 
   function PLAY(X) {
-    var r = X.r, st = X.stage, d = X.d, kind = r.kind, n = r.n, V = K.view(X, 0, 26, 100, 72, 3, true), F = K.view(X, 0, 26, 100, 72, 11, true), style = function () { return X.memo.kind; }, tick = 0, show = '', order = [], tickles = 0, spots = kind === 'tower' ? [] : where(kind === 'wind' ? r.from : r.shape, n), ducks = [], size = n > 8 ? 0.9 : 1, busy = false, bare = [];
+    var r = X.r, st = X.stage, d = X.d, kind = r.kind, n = r.n, V = K.view(X, 0, 26, 100, 72, 3, true), F = K.view(X, 0, 26, 100, 72, 11, true), style = function () { return X.memo.kind; }, tick = 0, show = '', order = [], tickles = 0, lastDuck = -1, lastAt = 0, spots = kind === 'tower' ? [] : where(kind === 'wind' ? r.from : r.shape, n), ducks = [], size = n > 8 ? 0.9 : 1, busy = false, bare = [];
     if (kind === 'hat' && r.hide) spots[n - 1] = [91, 50];
     X.play({ html: '<div style="width:100%;height:100%"></div>', w: 56, h: 40, x: 50, y: 66, label: 'A duck. Tickle it', hand: [58, 76], onTap: function (k) { tickles = k; fx.boom(st, 'splash', 50, 82, { n: 16 + k * 8 }); fx.boom(st, 'petal', 46, 60, { n: 6, colors: ['#ffd84d', '#fff3b0'] }); X.say(['Hee hee!', 'Quack ha ha!', 'Quaaack! Stop! Hee hee!'][k - 1]); } });
     var face = function (i) { var k = d.on[i] || 0, o = { c: FEATHERS[i % 12], style: style(), mood: 'happy' }; if (kind === 'hat' || kind === 'bake') { o.hats = order.map(function (q, j) { return q === i ? j + 1 : null; }).filter(Boolean); if (k > 1) { o.mood = 'giggle'; o.tilt = 7; } if (kind === 'bake' && d.sent && order[d.sent - 1] === i) o.mood = 'wow'; } if (kind === 'wind') { o.hats = d.blown ? (show === 'thrown' ? bare[i] : []) : [i + 1]; if (show === 'thrown') o.mood = !o.hats.length ? 'sad' : o.hats.length > 1 ? 'giggle' : 'happy'; } if (show === 'check' && kind === 'hat') { if (!k) o.mood = 'sad'; } if (show === 'fed') { o.bun = order.indexOf(i) < d.sent; o.mood = o.bun ? 'chew' : 'sad'; } if (X.won()) o.mood = kind === 'bake' ? 'chew' : tick % 2 ? 'giggle' : 'happy'; return o; };
@@ -129,12 +129,12 @@
     });
     var hatOn = function (i) { order.push(i); d.on = d.on.map(function (v, j) { return j === i ? v + 1 : v; }); d.moved = true; show = ''; var k = order.length; sound('pop'); tell(String(k)); var x = ducks[i].x, y = ducks[i].y; fx.fly(st, '', [50, 28], [x + 1, y - 10], { html: '<svg viewBox="-7 -9 14 11" style="width:100%;overflow:visible">' + hat(style(), k, 0, k) + '</svg>', size: 14, ms: 260, high: 4 }); ducks[i].pop(); if (X.teach >= 1) fx.note(st, x + 3, y - 16, k, '#fff3b0'); if (d.on[i] > 1) { fx.note(st, x, y - 20, 'Hee hee!', '#ffb3c7'); sound('toot'); } else fx.boom(st, 'ring', x, y + 8, { size: 0.5 }); };
     var touchDuck = function (i) {
-      if (busy) return; if (kind === 'hat') { hatOn(i); return; }
+      if (busy) return; if (kind === 'hat') { var now = Date.now(), twice = i === lastDuck && now - lastAt < 330; lastDuck = i; lastAt = now; if (!twice) hatOn(i); return; }   // a small finger that bounces is not a second hat
       if (order.indexOf(i) < 0) { hatOn(i); if (order.length === n) { sound('ding'); ducks.forEach(function (sp) { sp.pop(); }); X.say(X.askFor()); } return; }
       if (order.length < n) { sound('no'); X.say('She has a hat. Who else needs one?'); return; }
       d.sent = order.indexOf(i) + 1; d.moved = true; show = ''; sound('ding'); tell(String(d.sent)); fx.fly(st, '', [ducks[i].x + 3, ducks[i].y - 10], [33, 108], { html: '<svg viewBox="-7 -9 14 11" style="width:100%;overflow:visible">' + hat(style(), d.sent, 0, d.sent) + '</svg>', size: 15, ms: 520, high: 16 });
     };
-    var sign = null, H = 4, TX = [15, 44, 77], base = 88; X.G.full = function () { return order.length === n; }; X.G.gone = function () { return d.blown > 0; };
+    var sign = null, H = 4, TX = [15, 44, 77], base = 88; X.G.full = function () { return order.length === n; }; X.G.gone = function () { return d.blown > 0; }; if (X.started()) X.say(X.askFor());   // after a lesson the question starts over
 
     if (kind === 'hat') { sign = K.readout(X, 82, 107, 26, 10.500, 9); X.key('back', '↩ Oops', 20, 28, false, 'Take the last hat back', function () { if (!order.length) { sound('no'); return; } var at = order.length - 1, q; for (q = at; q >= 0; q--) if (order.indexOf(order[q]) < q) { at = q; break; } var i = order.splice(at, 1)[0]; d.on = d.on.map(function (v, j) { return j === i ? v - 1 : v; }); d.moved = order.length > 0; show = ''; sound('tick'); fx.fly(st, '', [ducks[i].x + 3, ducks[i].y - 10], [50, 24], { html: '<svg viewBox="-7 -9 14 11" style="width:100%;overflow:visible">' + hat(style(), '', 0, 1) + '</svg>', size: 13, ms: 360 }); }, 4.600, 108); }
     if (kind === 'wind') {
@@ -142,7 +142,7 @@
       X.key('wind', '🌬️', 13, 20, true, 'Blow the wind', blow, 9, 108);
       var stack = function (dv) { return function () { if (!d.blown) { sound('no'); X.say('Blow the wind first!'); return; } if (d.n + dv < 0 || d.n + dv > 10) { sound('no'); return; } d.n += dv; d.moved = true; show = ''; sound(dv > 0 ? 'pop' : 'tick'); tell(String(d.n)); }; };
       X.key('less', '−', 81, 11, false, 'One hat less', stack(-1), 7, 105.500, 11); X.key('more', '+', 93, 11, true, 'One hat more', stack(1), 7, 105.500, 11);
-      K.touch(st, { x: 2, y: 42, w: 96, h: 56, z: 9, on: function () { return X.started() && !X.won() && !busy; }, left: 'wind', right: 'wind', up: 'wind', down: 'wind', tap: 'wind' });
+      K.touch(st, { x: 2, y: 42, w: 96, h: 56, z: 9, on: function () { return X.started() && !X.won() && !busy; }, left: 'wind', right: 'wind', up: 'wind', down: 'wind', tap: function (x, y) { for (var i = 0; i < n; i++) if (Math.abs(ducks[i].x - x) < 9 * size && Math.abs(ducks[i].y - y) < 10 * size) { ducks[i].spin(); sound('toot'); fx.note(st, ducks[i].x, ducks[i].y - 12, i % 2 ? 'Hee hee!' : 'Quack!', '#fff3b0'); return; } return null; } });
     }
     if (kind === 'tower') {
       var put = function (fn) { return function () { var v = fn(); if (v < 0 || v > 12) { sound('no'); return; } var up = v > d.n; d.n = v; d.moved = true; show = ''; sound(up ? 'pop' : 'tick'); tell(String(v)); fx.boom(st, up ? 'spark' : 'dust', TX[2] + 4, base - 17 - v * H, { n: 8 }); }; };
@@ -152,7 +152,7 @@
     var tower = function (x, k, c, mood, i, fall) { var s = '', j; for (j = 0; j < k; j++) { var hx = x + 3.400, hy = base - 13.200 - j * H; s += '<g transform="translate(' + hx + ' ' + hy + ') ' + (fall && j > 0 ? 'translate(' + (j * j * 0.24) + ' ' + (j * 0.5) + ') rotate(' + j * 4 + ')' : '') + ' scale(.9)">' + hat(style(), null, 0, j) + '</g>'; } return P.at(x, base, 1, duck({ c: c, mood: mood })) + s; };
     var plate = function (x, y, t, hot) { return D.rect(x - 7, y - 5, 14, 10, '#8a5530', 2.200) + D.rect(x - 6.200, y - 4.300, 12.400, 8.600, hot ? '#ffe27a' : '#fffaf0', 1.700) + K.txt(x, y + 2.900, t, 8, INK); };
     // the frog on the bank wears one more hat after every round
-    var pal = function () { var s = '', i, k = X.index + (X.won() ? 1 : 0), x = 30, y = 38; s += D.pic('🐸', x, y - 3.200, 7); for (i = 0; i < k; i++) s += '<g transform="translate(' + (x + (i % 2 ? 0.4 : -0.4)) + ' ' + (y - 6 - i * 2) + ') scale(.42)">' + hat(style(), null, 0, i + 1) + '</g>'; return s; };
+    var pal = function () { var s = '', i, k = X.index + (X.won() ? 1 : 0), x = 30, y = 39.5; s += D.pic('🐸', x, y - 3.200, 7); for (i = 0; i < k; i++) s += '<g transform="translate(' + (x + (i % 2 ? 0.4 : -0.4)) + ' ' + (y - 6 - i * 1.6) + ') scale(.42)">' + hat(style(), null, 0, i + 1) + '</g>'; return s; };
     if (pond === 'windy') fx.weather(st, 'leaves', { rate: 0.7, z: 2 }); else if (pond === 'sunset') fx.weather(st, 'fireflies', { rate: 0.5, z: 2 }); else fx.weather(st, 'petals', { rate: 0.2, z: 2 });
 
     return {
@@ -161,20 +161,21 @@
         var s = pal(), f = '', i, on = X.started();
         if (!on) { if (X.step() === 1) s += P.at(50, 86, 2.300, '<g ' + (tickles ? 'class="k-shake"' : 'class="k-bob"') + '>' + duck({ mood: tickles ? 'giggle' : 'happy', hats: tickles > 1 ? [''] : [], style: style() }) + '</g>'); else s += P.at(24, 68, 1.150, '<g class="k-bob">' + duck({ c: '#ffd84d' }) + '</g>') + P.at(52, 82, 1.150, '<g class="k-bob">' + duck({ c: '#ffffff' }) + '</g>') + P.at(78, 66, 1.150, '<g class="k-bob">' + duck({ c: '#ffb3c7' }) + '</g>'); }
         if (on && kind !== 'tower') paintDucks();
-        if (on && kind === 'hat') { if (r.hide) f += reed(84, 57, 1, '#4f9a45', -1.500) + reed(97, 58, 1, '#5aa24b', 1); sign.set(String(order.length), '', 7); }
+        if (on && kind === 'hat') { if (r.hide) f += reed(84, 57, 1, '#4f9a45', -1.500) + reed(97, 58, 1, '#5aa24b', 1); sign.set(String(order.length), order.length === 1 ? 'hat' : 'hats', 6); }
         if (on && kind === 'bake') {
           f += frog(12, 121.500, 0.92, show === 'fed' && !X.won() ? 'wow' : 'happy') + D.poly([[22, 107], [26, 104], [26, 111]], '#fffaf0') + D.rect(25, 100.500, 18, 17, '#fffaf0', 3) + (d.sent ? '<g transform="translate(34 115.500) scale(1.450)">' + hat(style(), d.sent, 0, d.sent) + '</g>' : K.txt(34, 113.500, '?', 12, '#c9b8a6'));
           f += D.oval(71, 120, 25, 2.200, 'rgba(40,20,10,.25)') + D.rect(47, 99.500, 48, 20.500, '#e9eef6', 3) + D.rect(48.300, 100.800, 45.400, 17.900, '#c8d3e4', 2.200); for (i = 0; i < 10; i++) { var bx = 53 + (i % 5) * 9, bz = i < 5 ? 105.500 : 114.500; f += i < d.sent && show !== 'fed' ? D.pic('🍪', bx, bz, 8.200, 'class="k-pop" style="animation-delay:' + (i * 0.05).toFixed(2) + 's"') : D.circ(bx, bz + 0.3, 2.600, '#b4c1d6'); }
         }
         if (on && kind === 'wind') {
-          if (!d.blown || X.teach >= 1 || X.help || X.won()) s += D.line(9, 50, 9, 40, '#8a5530', 1.600) + plate(9, 37.500, n, true);
-          f += D.rect(25, 100, 49, 21, 'rgba(90,50,20,.32)', 3); for (i = 0; i < 10; i++) f += '<g transform="translate(' + (31 + (i % 5) * 9.300) + ' ' + (i < 5 ? 109 : 119) + ') scale(.82)">' + (i < d.n && show !== 'thrown' ? hat(style(), null, 0, i) : D.oval(0, -0.6, 4.600, 1.100, 'rgba(255,255,255,.28)')) + '</g>'; f += P.plank(49.500, 98.500, 24, 5.600, 'new hats', 4) + plate(87, 118.500, d.n, false).replace(/rx="2.2"/, 'rx="2"');
+          if (!d.blown || X.teach >= 1 || X.help || X.won()) s += D.line(9, 51, 9, 40, '#8a5530', 1.600) + D.rect(1.6, 30.6, 15, 14, '#8a5530', 2.200) + D.rect(2.4, 31.4, 13.4, 12.4, '#ffe27a', 1.700) + K.txt(9.1, 38.600, n, 7.400, INK) + K.txt(9.1, 42.700, 'ducks', 3.500, INK);
+          f += D.rect(25, 100, 49, 21, 'rgba(90,50,20,.32)', 3); for (i = 0; i < 10; i++) f += '<g transform="translate(' + (31 + (i % 5) * 9.300) + ' ' + (i < 5 ? 109 : 119) + ') scale(.82)">' + (i < d.n && show !== 'thrown' ? hat(style(), null, 0, i) : D.oval(0, -0.6, 4.600, 1.100, 'rgba(255,255,255,.28)')) + '</g>'; f += P.plank(49.500, 98.500, 24, 5.600, 'new hats', 4) + P.plank(13, 118.400, 15, 5.400, 'wind', 3.800) + plate(87, 118.500, d.n, false).replace(/rx="2.2"/, 'rx="2"');
         }
         if (on && kind === 'tower') {
           var tall = show === 'check' && !X.won() ? d.n : 0, was = n - r.step, help = X.teach >= 1 || X.help || X.won();
           s += lily(TX[0], base + 1.500, 1.500) + lily(TX[1], base + 1.500, 1.500) + lily(TX[2], base + 1.500, 1.500);
           s += tower(TX[0], was, FEATHERS[2], 'happy', 0) + tower(TX[1], n, FEATHERS[0], 'happy', 1);
           if (help) { var ty = base - 13.200 - n * H, ny = base - 13.200 - (r.step > 0 ? n : n - 1) * H; s += D.line(TX[1] + 9, ty, 97, ty, '#ffffff', 0.6, 'stroke-dasharray="1.800 1.600"') + (d.n !== r.ans ? D.rect(TX[2] - 1.800, ny - H, 10.400, H, r.step > 0 ? 'rgba(255,255,255,.35)' : 'rgba(255,110,130,.28)', 1.200, 'stroke="#fff" stroke-width=".5" stroke-dasharray="1.200 1" class="k-glow"') : ''); }
+          if (r.step < 0 && (help || show === 'check')) { var by = base - 13.200 - (r.ans - 1) * H - 7.4; s += D.rect(63, by - 4.6, 3, base - by + 4, '#8a5530', 0.8) + D.rect(95.5, by - 4.6, 3, base - by + 4, '#8a5530', 0.8) + P.plank(80.700, by - 2.500, 37.400, 5, 'low bridge', 3.600); }
           s += tower(TX[2], d.n, FEATHERS[4], X.won() ? 'giggle' : tall ? (d.n > r.ans ? 'wow' : 'sad') : d.n ? 'happy' : 'wow', 2, tall > r.ans);
           f += plate(TX[0] + 2, base + 8, was, false) + plate(TX[1] + 2, base + 8, n, true) + plate(TX[2] + 2, base + 8, d.n || '?', false);
         }
