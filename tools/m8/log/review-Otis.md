@@ -43,4 +43,4 @@ What Leads?, Spot the Loner, Right on the Beat, Split Second).
 **For the lead (look.js, one small fault):** the sign at the top of round 1 takes the first TWO sentences of `say` as the opening (`gateN = 2`). A world whose `intro` is only one sentence ("Pick your crew.")
 loses the first sentence of its real how-to line in round 1, and if that line has only one sentence the sign stays empty (Marble Mayhem had that; its builder fixed it, like Stream Stats and Track Meet).
 Still one sentence today: capsules, choreo, freethrow, hypeindex, planelab, rivals, tastetest. Fix there: `intro: 'Pick your crew. Tap the record 3 times.'`, or count the sentences of `intro` in look.js.
-
+- **robotchef** again, after the new rule card: the film button took room from the question, so my stories wrapped to three lines. Shorter ones now ("Each tray loses 3 bags.").
