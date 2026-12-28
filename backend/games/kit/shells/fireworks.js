@@ -29,6 +29,7 @@
 
   var KIND = {
     meet: {
+      how: function (r) { return ['One coral block is ' + r.a + ' beats long. One blue block is ' + r.b + '.', 'Lay blocks until both rows end on the same beat.']; },
       read: function (o, bad) { var ok = function (v) { return typeof v === 'number' && v % 1 === 0 && v >= 2 && v <= 12; }; if (!ok(o.a) || !ok(o.b) || o.a === o.b) bad('needs two different numbers `a` and `b`, 2 to 12'); var x = o.a, y = o.b, t; while (y) { t = x % y; x = y; y = t; } var lcm = o.a * o.b / x, same = lcm === o.a * o.b; return { a: o.a, b: o.b, lcm: lcm, x: lcm / o.a, y: lcm / o.b, tx: same ? 1 : o.b, ty: same ? 1 : o.a, top: same ? Math.ceil(lcm * 1.25) : o.a * o.b, coprime: same }; },
       data: function () { return { x: 0, y: 0 }; }, say: 'Drag both rows until they end on the same beat. Make it the first one they share.', action: 'Go live',
       ask: function (r) { return 'Coral every ' + r.a + ' beats, blue every ' + r.b + '. When do they first burst together?'; }, win: function (r) { return 'Beat ' + r.lcm + '. The least common multiple of ' + r.a + ' and ' + r.b + ' is ' + r.lcm + '.'; },
@@ -65,6 +66,7 @@
       }
     },
     cue: {
+      how: function (r) { return r.add ? ['The rocket launches, climbs and waits. Then it crackles.', 'Turn the three wheels to that moment.'] : ['The gold line is the beat. The climb takes ' + r.txt[1] + ' seconds.', 'Turn the three wheels to the launch time.']; },
       read: function (o, bad) { var add = Array.isArray(o.parts), v = add ? o.parts.map(cents) : [cents(o.burst), cents(o.climb)], t = cents(o.trap); if (v.some(function (q) { return q == null; }) || t == null || (add && v.length !== 3)) bad('needs `burst` and `climb`, or three `parts`, and a `trap`, all as text with at most two places'); var ans = add ? v[0] + v[1] + v[2] : v[0] - v[1]; if (ans <= 0 || ans > 1250 || t === ans || t > 1299) bad('the answer must be between 0 and 12.5 seconds, and not the trap'); return { add: add, txt: add ? o.parts : [o.burst, o.climb], v: v, ans: ans, trap: t, from: add ? v[0] : null, up: add ? v[0] + v[1] : v[0], climb: v[1], end: add ? ans : v[0] }; },
       data: function () { return { o: 0, t: 0, h: 0 }; }, now: function (d) { return d.o * 100 + d.t * 10 + d.h; },
       say: function (r) { return r.add ? 'Set the clock for the drum. It must crash with the crackle.' : 'Set the launch time. The burst must land on the beat.'; }, action: 'Go live',
@@ -123,7 +125,7 @@
     return K.build('fireworks', spec, {
       picks: ['🌟', '✨', '💖', '❄️', '🌙', '🪩'], pickKey: 'shells', pickLabel: 'Load this finale shell', lines: ['Pick your finale shell.', 'Test the fuse. Tap 3 times.'], intro: 'Pick your finale shell. Test the fuse.', host: '🎆', hostLabel: 'The show director', emoji: '🎆', done: 'Standing ovation.', last: 'Last show. No rehearsal this time.', askSize: 3.9, cheerAt: [50, 30], finale: 7600,
       read: function (o, name) { if (!KIND[o.kind]) fail('fireworks', name + ' needs a `kind`: ' + Object.keys(KIND).join(', ')); var r = KIND[o.kind].read(o, function (t) { fail('fireworks', name + ' ' + t); }); r.kind = o.kind; return r; },
-      data: function (G) { return of(G).data(G.r); }, say: function (G) { return val(of(G).say, G.r); }, ask: function (G) { return of(G).ask(G.r); }, action: function (G) { return of(G).action; }, win: function (G) { return of(G).win(G.r); }, why: function (G) { return of(G).why(G.r); }, lesson: function (G) { return of(G).lesson(G.r); },
+      data: function (G) { return of(G).data(G.r); }, say: function (G) { return val(of(G).say, G.r); }, ask: function (G) { return of(G).ask(G.r); }, action: function (G) { return of(G).action; }, win: function (G) { return of(G).win(G.r); }, why: function (G) { return of(G).why(G.r); }, lesson: function (G) { return of(G).lesson(G.r); }, how: function (G) { return of(G).how(G.r); },
       steps: function (G, slip) { return of(G).steps(G.r, slip); }, check: function (r, d) { return KIND[r.kind].check(r, d); }, trap: function (r, d) { return KIND[r.kind].trap(r, d); }, ready: function (r, d) { return KIND[r.kind].ready(r, d); },
       scene: function (X) {
         var st = X.stage, V = K.view(X, 0, 26, 100, 78, 3, true), taps = 0, me = KIND[X.r.kind].scene(X, V);

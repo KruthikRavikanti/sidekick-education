@@ -36,7 +36,7 @@ Weak or untested: all patterns start at 0 and grow. In Star Partners the stars p
 - Build the Hill (5.NBT.A.4-2): the halfway flag is the top of the hill. Place it and the sled, let go, and it rolls the way it rounds. 0.849 is in.
 Weak or untested: in Photo Finish the two numbers always share the whole part. In 0.849 the sled and the top are almost on one spot; the tiny step keys help.
 
-All 17 games have their own "Let's do one together" lines, one set for each kind of round.
+All 20 games have their own `lesson` and `how` lines, one set for each kind of round, and the questions now give a reason (a star fell, the scoreboard shows tenths, ships are coming).
 
 ## Bonus world: Fireworks Barge (fireworks.js), 2 games, grade 6. Plan a show, press play, watch it over the water
 - Burst Together (6.NS.B.4-2): lay coral and blue cues on a beat strip until both rows end on the first shared beat. Go live plays the whole show.

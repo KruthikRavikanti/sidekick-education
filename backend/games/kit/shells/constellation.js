@@ -54,10 +54,11 @@
 
   var KIND = {
     rover: {
+      how: function (r) { return ['The orange line goes across. The blue line goes up.', 'Roll the rover across first. Then send the beam up.']; },
       lesson: function (r) { var t = r.to; return !t[0] && !t[1] ? ['The origin is the corner: (0, 0).', 'That is no steps across and no steps up.'] : ['Start at the corner, (0, 0).', 'The first number is ' + t[0] + '. ' + (t[0] ? 'Roll ' + t[0] + ' across.' : 'Do not roll at all.'), { at: t[0], say: 'The second number is ' + t[1] + '. ' + (t[1] ? 'Beam up ' + t[1] + '.' : 'So we stay down here.') }]; },
       read: function (o, bad) { var f = o.from || [0, 0], t = o.trap || twist(o.to || []); if (!spot(o.to) || !spot(f) || !spot(t) || !SKY[o.sky] || t.join() === o.to.join() || f.join() === o.to.join() || f.join() === t.join()) bad('needs `to` [across, up] from 0 to 8, a `sky`, and a start and trap that differ'); return { to: o.to, from: f, trap: t, sky: SKY[o.sky] }; },
       data: function (r) { return { x: r.from[0], y: r.from[1] }; }, say: 'Roll the rover across. Then beam up.', action: 'Light the star!',
-      ask: function (r) { return 'Put a star at (' + r.to[0] + ', ' + r.to[1] + ')!'; }, win: function (r) { return r.to[0] || r.to[1] ? '(' + r.to[0] + ', ' + r.to[1] + ') means ' + r.to[0] + ' across, then ' + r.to[1] + ' up.' : 'The origin is (0, 0). No steps across, no steps up.'; }, why: function (r) { return r.to[0] || r.to[1] ? 'The first number goes across. The second goes up.' : 'The origin is where the two lines start: (0, 0).'; },
+      ask: function (r) { return 'A star fell from (' + r.to[0] + ', ' + r.to[1] + '). Put it back!'; }, win: function (r) { return r.to[0] || r.to[1] ? '(' + r.to[0] + ', ' + r.to[1] + ') means ' + r.to[0] + ' across, then ' + r.to[1] + ' up.' : 'The origin is (0, 0). No steps across, no steps up.'; }, why: function (r) { return r.to[0] || r.to[1] ? 'The first number goes across. The second goes up.' : 'The origin is where the two lines start: (0, 0).'; },
       steps: function (r, slip) { var t = slip ? r.trap : r.to, a = t[0] - r.from[0], b = t[1] - r.from[1], out = []; if (a) out.push({ tap: a > 0 ? 'right' : 'left', times: Math.abs(a) }); if (b) out.push({ tap: b > 0 ? 'up' : 'down', times: Math.abs(b) }); return out; },
       check: function (r, d) { return d.x === r.to[0] && d.y === r.to[1]; }, trap: function (r, d) { return d.x === r.trap[0] && d.y === r.trap[1]; },
       scene: function (X, V) {
@@ -87,15 +88,16 @@
       }
     },
     plot: {
+      how: function (r) { return ['The big star fell off the map. Drag it over the lines.', { at: r.to[0][0] + r.to[0][1], say: 'It sits at (' + r.to[0].join(', ') + '). Now stick it on.' }]; },
       lesson: function (r) { var n = 0, out = []; r.to.forEach(function (q, i) { out.push({ at: n, say: '(' + q[0] + ', ' + q[1] + ') is ' + q[0] + ' steps across, then ' + q[1] + ' up.' }); n += q[0] + q[1] + 1; }); return ['Start at the corner. Count the steps you take.'].concat(out); },
       read: function (o, bad) { var sk = SKY[o.sky], m = o.miss || []; if (!sk || !m.length || m.length > 3 || !m.every(function (i) { return sk.p[i]; })) bad('needs a `sky` and `miss`, one to three star numbers of it'); var to = m.map(function (i) { return sk.p[i]; }), t = to.map(function (q) { return o.slip === 'one' ? [Math.max(0, q[0] - 1), Math.max(0, q[1] - 1)] : twist(q); }); if (t.join() === to.join()) bad('the slip makes the same stars'); return { sky: sk, miss: m, to: to, trapAt: t, slip: o.slip || 'swap', bare: !!o.bare }; },
       data: function () { return { x: 0, y: 0, put: [] }; }, say: 'Drag the star over the map. Then stick it on.', action: 'Join the stars!',
-      ask: function (r) { return 'Put the star at (' + r.to[0][0] + ', ' + r.to[0][1] + ')!'; }, win: function (r) { return 'You placed ' + r.to.map(function (q) { return '(' + q.join(', ') + ')'; }).join(' and ') + '.'; }, why: function (r) { return r.slip === 'one' ? 'Start at 0. Count the steps you take, not the lines.' : 'The first number goes across. The second goes up.'; },
+      ask: function (r) { return 'This star fell from (' + r.to[0][0] + ', ' + r.to[0][1] + '). Stick it back!'; }, win: function (r) { return 'You placed ' + r.to.map(function (q) { return '(' + q.join(', ') + ')'; }).join(' and ') + '.'; }, why: function (r) { return r.slip === 'one' ? 'Start at 0. Count the steps you take, not the lines.' : 'The first number goes across. The second goes up.'; },
       steps: function (r, slip) { var out = [], x = 0, y = 0; (slip ? r.trapAt : r.to).forEach(function (q) { var a = q[0] - x, b = q[1] - y; if (a) out.push({ tap: a > 0 ? 'right' : 'left', times: Math.abs(a) }); if (b) out.push({ tap: b > 0 ? 'up' : 'down', times: Math.abs(b) }); out.push({ tap: 'stick' }); x = 0; y = 0; }); return out; },
       check: function (r, d) { return d.put.join() === r.to.join(); }, trap: function (r, d) { return d.put.join() === r.trapAt.join(); }, ready: function (r, d) { return d.put.length === r.to.length; },
       scene: function (X, V) {
         var r = X.r, d = X.d, st = X.stage, M = map(19, 90, [7.6, 7], [8, 8], { size: 3.4, bare: r.bare }), n = r.to.length, look = false;
-        var now = function () { var q = r.to[d.put.length]; return q ? 'Put the star at (' + q[0] + ', ' + q[1] + ')!' : 'All stuck on. Join them!'; };
+        var now = function () { var q = r.to[d.put.length]; return q ? (d.put.length ? 'The next one fell from (' : 'This star fell from (') + q[0] + ', ' + q[1] + '). Stick it back!' : 'All stuck on. Join them!'; };
         var go = function (a, b) { return function () { var x = d.x + a, y = d.y + b; if (d.put.length >= n || x < 0 || x > 8 || y < 0 || y > 8) { sound('no'); X.say(now()); return; } d.x = x; d.y = y; look = false; sound('tick'); X.say(now()); }; }; arrows(X, go, true);
         X.key('stick', 'Stick it', 73, 21, true, 'Stick the star here', function () { if (d.put.length >= n) { sound('no'); X.say(now()); return; } var q = M.at(d.x, d.y); d.put.push([d.x, d.y]); d.x = 0; d.y = 0; d.moved = true; look = false; sound('ding'); fx.boom(st, 'star', q[0], q[1], { n: 12, size: 0.7 }); X.say(now()); }, 4, 107, 11.6);
         X.key('undo', '↩', 92.4, 13.6, false, 'Take the last star off', function () { if (!d.put.length) { sound('no'); X.say(now()); return; } d.put.pop(); d.moved = d.put.length > 0; look = false; sound('tick'); X.say(now()); }, 5, 107, 11.6);
@@ -119,6 +121,7 @@
       }
     },
     name: {
+      how: function (r) { return ['A star shines on the map. We write its two numbers.', 'Orange is how far across. Blue is how far up.']; },
       lesson: function (r) { return ['Start at the corner. Count steps, not lines.', 'The star is ' + r.to[0] + ' steps across. Write ' + r.to[0] + ' first.', { at: r.to[0], say: r.to[1] ? 'It is ' + r.to[1] + ' steps up. Write ' + r.to[1] + ' next.' : 'It is not up at all. So we write 0.' }]; },
       read: function (o, bad) { var t = o.trap || twist(o.to || []); if (!spot(o.to) || !spot(t) || t.join() === o.to.join()) bad('needs `to` [across, up] and a different `trap`'); return { to: o.to, trap: t, bare: !!o.bare }; },
       data: function () { return { x: 0, y: 0 }; }, say: 'Count from the origin. Write how far across, and how far up.', action: 'Beam it!', ask: 'A new star! Write its pair.',
@@ -144,6 +147,7 @@
       }
     },
     story: {
+      how: function (r) { return ['The star on the graph tells about the ' + r.sc.who + '.', 'Set the orange number: ' + r.sc.x + '.', { at: r.to[0], say: 'Then set the blue number: ' + r.sc.y + '.' }]; },
       lesson: function (r) { return ['One star tells two things.', 'Look straight down: ' + r.to[0] + ' ' + r.sc.x + '.', { at: r.to[0], say: 'Look straight left: ' + r.to[1] + ' ' + r.sc.y + '.' }]; },
       read: function (o, bad) { var sc = STORY[o.scene], m = o.max, st = o.step || 1, t = o.trap || twist(o.to || []); if (!sc || !Array.isArray(m) || !whole(m[0], 3, 12) || !whole(m[1], 3, 30) || !o.to || !whole(o.to[0], 1, m[0]) || !whole(o.to[1], 1, m[1]) || t.join() === o.to.join() || !whole(t[0], 0, m[0]) || !whole(t[1], 0, m[1]) || o.to[1] % st || t[1] % st) bad('needs a `scene` (' + Object.keys(STORY).join(', ') + '), `max` [across, up], `to` inside it, and a `trap` that fits too'); return { sc: sc, scene: o.scene, to: o.to, max: m, step: st, trap: t }; },
       data: function () { return { x: 0, y: 0 }; }, say: 'Read the star. Then make the picture match it.', action: 'Is it true?', ask: function (r) { return 'What does the star say about the ' + r.sc.who + '?'; },
@@ -175,6 +179,7 @@
       }
     },
     hops: {
+      how: function (r) { return ['The sign says how far each hop goes.', 'Pull the comet along that far. Then let it land.']; },
       lesson: function (r) { var one = Math.floor(r.a / 5) + r.a % 5 + 1; return ['Comet A adds ' + r.a + ' every time: ' + r.A.join(', ') + '.', { at: 3 * one, say: 'Comet B adds ' + r.b + ' every time: ' + r.B.join(', ') + '.' }]; },
       read: function (o, bad) { if (!whole(o.a, 1, 9) || !whole(o.b, 1, 9) || o.a === o.b || !whole(o.max, 9, 36) || o.a * 3 > o.max || o.b * 3 > o.max || (o.trap !== o.a && o.trap !== o.b)) bad('needs two different hops `a` and `b` (1 to 9), a `max` that holds 3 hops, and `trap`: one of the two hops'); var row = function (k) { return [k, 2 * k, 3 * k]; }; return { a: o.a, b: o.b, max: o.max, A: row(o.a), B: row(o.b), trapA: row(o.trap), trapB: row(o.trap) }; },
       data: function () { return { A: [], B: [], n: 0 }; }, say: 'Each comet has its own rule. Pull it along and let it land.', action: 'Check the trails',
@@ -208,6 +213,7 @@
       }
     },
     pairs: {
+      how: function (r) { return ['Orange numbers are A. Blue numbers are B.', 'Tie each A to its partner. Every pair makes a star below.']; },
       lesson: function (r) { return ['First goes with first: ' + r.A[0] + ' and ' + r.B[0] + '.', { at: 2, say: 'Second goes with second: ' + r.A[1] + ' and ' + r.B[1] + '.' }, { at: 4, say: 'Third goes with third. See, a straight line!' }]; },
       read: function (o, bad) { var n = o.n || 3; if (!whole(o.a, 1, 9) || !whole(o.b, 1, 12) || o.a === o.b || !whole(n, 3, 4)) bad('needs two different rules `a` and `b`, and `n` 3 or 4'); var A = [], B = [], i; for (i = 0; i < n; i++) { A.push(i * o.a); B.push(i * o.b); } return { a: o.a, b: o.b, n: n, A: A, B: B, mixed: !!o.mixed, order: o.mixed ? [n - 1, 0].concat(n > 3 ? [2, 1] : [1]) : A.map(function (v, j) { return j; }) }; },
       data: function (r) { return { to: r.A.map(function () { return -1; }), sel: -1 }; }, say: 'Pull a thread from each A number to its partner in B.', action: 'Join the stars!',
@@ -238,9 +244,10 @@
       }
     },
     lens: {
+      how: function (r) { return ['The thin orange beam is A. The dotted tower beside it is B.', 'Turn the lens until every tower is full.']; },
       lesson: function (r) { return ['Look at two pairs: ' + r.A[1] + ' and ' + r.B[1] + ', ' + r.A[2] + ' and ' + r.B[2] + '.', r.k + ' × ' + r.A[1] + ' = ' + r.B[1] + ', and ' + r.k + ' × ' + r.A[2] + ' = ' + r.B[2] + '.', 'So × ' + r.k + ' fits every beam.']; },
       read: function (o, bad) { var k = o.b / o.a; if (!whole(o.a, 1, 9) || !whole(o.b, 2, 24) || !whole(k, 2, 6)) bad('needs `a` and `b`, where b is 2 to 6 times a'); return { a: o.a, b: o.b, k: k, add: o.b - o.a, A: [0, o.a, 2 * o.a, 3 * o.a], B: [0, o.b, 2 * o.b, 3 * o.b] }; },
-      data: function () { return { m: 1, p: 0 }; }, say: 'Set one lens for every beam. Fill all the B towers.', action: 'Shine it!', ask: 'Turn every A into its B. One rule for all!',
+      data: function () { return { m: 1, p: 0 }; }, say: 'Set one lens for every beam. Fill all the B towers.', action: 'Shine it!', ask: 'Grow every A beam into its B tower. One rule for all!',
       win: function (r) { return 'B is always ' + r.k + ' times A. It works every time!'; }, why: function (r) { return '+ ' + r.add + ' fits one pair only. Find a rule that fits them all.'; },
       steps: function (r, slip) { return slip ? [{ tap: 'pMore', times: r.add }] : [{ tap: 'mMore', times: r.k - 1 }]; }, check: function (r, d) { return d.m === r.k && d.p === 0; }, trap: function (r, d) { return d.m === 1 && d.p === r.add; },
       scene: function (X, V) {
@@ -291,7 +298,7 @@
       host: '🌝', hostLabel: 'Luna, the sleepy moon', emoji: '⭐', done: 'The whole hill is cheering!', last: 'Last star. You can do it!', askSize: 4.5, cheerAt: [50, 30],
       read: function (o, name) { if (!KIND[o.kind]) fail('constellation', name + ' needs a `kind`: ' + Object.keys(KIND).join(', ')); var r = KIND[o.kind].read(o, function (t) { fail('constellation', name + ' ' + t); }); r.kind = o.kind; return r; },
       data: function (G) { return of(G).data(G.r); }, say: function (G) { return of(G).say; }, ask: function (G) { return val(of(G).ask, G.r); }, action: function (G) { return of(G).action; }, win: function (G) { return val(of(G).win, G.r); }, why: function (G) { return val(of(G).why, G.r); },
-      steps: function (G, slip) { return of(G).steps(G.r, slip); }, lesson: function (G) { return KIND[G.r.kind].lesson(G.r); }, check: function (r, d) { return KIND[r.kind].check(r, d); }, trap: function (r, d) { return KIND[r.kind].trap(r, d); }, ready: function (r, d) { var k = KIND[r.kind]; return k.ready ? k.ready(r, d) : d.moved; },
+      steps: function (G, slip) { return of(G).steps(G.r, slip); }, lesson: function (G) { return KIND[G.r.kind].lesson(G.r); }, how: function (G) { return KIND[G.r.kind].how(G.r); }, check: function (r, d) { return KIND[r.kind].check(r, d); }, trap: function (r, d) { return KIND[r.kind].trap(r, d); }, ready: function (r, d) { var k = KIND[r.kind]; return k.ready ? k.ready(r, d) : d.moved; },
       scene: function (X) {
         var st = X.stage, B = K.view(X, 0, 98, 100, 26, 2, true), V = K.view(X, 0, 26, 100, 74, 3, true), taps = 0, was = '', me = KIND[X.r.kind].scene(X, V), AT = [[50, 60], [30, 48], [70, 52], [50, 58]];
         X.play({ html: '<div style="width:100%;height:100%"></div>', w: 86, h: 52, x: 50, y: 57, label: 'A star that will not hold still', hand: [56, 68], onTap: function (n) { taps = n; sound(n === 3 ? 'toot' : 'pop'); fx.boom(st, 'star', AT[n - 1][0], AT[n - 1][1], { n: 10 + n * 8 }); } }); fx.weather(st, 'stars', { rate: 0.6, z: 2 });

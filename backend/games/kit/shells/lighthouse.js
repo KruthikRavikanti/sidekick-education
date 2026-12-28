@@ -44,6 +44,7 @@
 
   var KIND = {
     open: {
+      how: function (r) { return ['The blue lighthouse is Grandpa. The red one is you.', 'Drag the tip of your light and swing it ' + (r.to > r.a ? 'open.' : 'closed.')]; },
       read: function (o, bad) { var ten = function (v, a, b) { return typeof v === 'number' && v % 10 === 0 && v >= a && v <= b; }, len = function (v) { return v === 14 || v === 18 || v === 22 || v === 26; }, goal = o.goal || 'same', to = goal === 'same' ? o.ref : o.to;
         if (!ten(o.ref, 20, 150) || !ten(o.a, 10, 160) || !len(o.refLen) || !len(o.len) || !ten(to, 10, 160)) bad('needs `ref`, `a` (tens of degrees), `refLen`, `len` (14, 18, 22, 26), and `to` when the goal is bigger or smaller');
         var ok = function (a) { return goal === 'same' ? a === o.ref : goal === 'bigger' ? a > o.ref : a < o.ref; }; if (!ok(to) || ok(o.a) || o.len === o.refLen) bad('starts solved, or the light starts as long as the other one'); return { ref: o.ref, refLen: o.refLen, a: o.a, len: o.len, goal: goal, to: to, tilt: o.tilt || 0, ok: ok }; },
@@ -84,9 +85,10 @@
       }
     },
     turn: {
+      how: function (r) { return ['We look down on the bay. The light starts at the top.', 'Every friend inside the yellow slice wakes up.']; },
       read: function (o, bad) { var deg = o.of ? 360 * o.of[0] / o.of[1] : o.deg, ok = function (v) { return typeof v === 'number' && v % 15 === 0 && v > 0 && v <= 360; }; if (!ok(deg) || !ok(o.trap) || o.trap === deg) bad('needs `of: [1, 4]` or `deg`, and a `trap`, both in steps of 15 degrees up to 360'); return { of: o.of || null, deg: deg, trap: o.trap }; },
       data: function () { return { n: 0 }; }, say: 'Drag the light around the bay.', action: 'Wake up!',
-      ask: function (r) { return r.of ? 'Turn the light {' + r.of[0] + '/' + r.of[1] + '} of a circle!' : 'Turn the light ' + r.deg + ' degrees!'; },
+      ask: function (r) { return r.of ? 'Wake them up! Turn the light {' + r.of[0] + '/' + r.of[1] + '} of a circle.' : 'Wake them up! Turn the light ' + r.deg + ' degrees.'; },
       win: function (r) { var f = part(r.deg); return f === 'full' ? 'Yes! One full turn is 360°.' : 'Yes! ' + f + ' of a circle is ' + r.deg + '°.'; },
       why: function (r) { return r.of ? 'Cut the circle into ' + r.of[1] + ' equal parts. Light ' + r.of[0] + '.' : 'A full turn is 360°. How much of it is ' + r.deg + '°?'; },
       steps: function (r, slip) { var v = slip ? r.trap : r.deg, out = []; if (v >= 90) out.push({ tap: 'far', times: Math.floor(v / 90) }); if (v % 90) out.push({ tap: 'on', times: v % 90 / 15 }); return out; },
@@ -123,9 +125,10 @@
       }
     },
     lamps: {
+      how: function (r) { return ['Each thin line is one lamp. One lamp is one degree.', 'Drag the flame around. The sign in the middle counts.']; },
       read: function (o, bad) { var from = o.from || 0, ok = function (v) { return typeof v === 'number' && v % 1 === 0 && v >= 0 && v <= 400; }; if (!ok(o.n) || !ok(o.trap) || !ok(from) || o.trap === o.n || o.n === from) bad('needs `n` and a different `trap`, whole degrees up to 400'); return { n: o.n, trap: o.trap, from: from, big: !!o.big, fog: !!o.fog }; },
       data: function (r) { return { n: r.from }; }, say: 'Drag the flame. Each lamp is one degree.', action: 'Check the ring',
-      ask: function (r) { return r.n === 360 ? 'Light the ring all the way around!' : 'Light ' + r.n + (r.n === 1 ? ' degree!' : ' degrees!'); },
+      ask: function (r) { return r.n === 360 ? 'Ships are coming! Light the ring all the way around.' : 'Light ' + r.n + (r.n === 1 ? ' degree!' : ' degrees!'); },
       win: function (r) { return r.n === 360 ? 'All 360 lamps! A full circle is 360 degrees.' : r.n === 1 ? 'One tiny lamp! One degree is 1 out of 360.' : r.n + ' little lamps make ' + r.n + ' degrees.'; },
       why: function (r) { return r.n === 1 ? 'One degree is just one lamp out of 360.' : 'A full circle has 360 little lamps, not 100.'; },
       steps: function (r, slip) { var v = (slip ? r.trap : r.n) - r.from, out = [], a = Math.abs(v), h = Math.floor(a / 100), t = Math.floor(a % 100 / 10), o = a % 10; if (v < 0) { if (Math.ceil(a / 10)) out.push({ tap: 'back', times: Math.ceil(a / 10) }); if (a % 10) out.push({ tap: 'one', times: 10 - a % 10 }); return out; } if (h) out.push({ tap: 'hund', times: h }); if (t) out.push({ tap: 'ten', times: t }); if (o) out.push({ tap: 'one', times: o }); return out; },
@@ -162,6 +165,7 @@
       }
     },
     draw: {
+      how: function (r) { return ['Slide the brass tool until its center mark is on the pink corner.', { at: 5, say: 'Now turn the orange light to ' + r.deg + ' on the brass.' }]; },
       read: function (o, bad) { if (typeof o.deg !== 'number' || o.deg % 5 || o.deg < 15 || o.deg > 165) bad('needs `deg`, 15 to 165 in fives'); return { deg: o.deg, left: !!o.left }; },
       data: function () { return { p: 5, n: 90 }; }, say: 'Slide the brass tool. Then turn the light.', action: 'Shine!',
       ask: function (r) { return 'Shine at ' + r.deg + ' degrees. Find the lost ship!'; },
@@ -209,8 +213,9 @@
       }
     },
     walk: {
+      how: function (r) { return ['The white ray is the first ray. Put your friend on that end.', { at: 1, say: 'Now walk to the orange light. The sign counts.' }]; },
       read: function (o, bad) { if (typeof o.deg !== 'number' || o.deg % 5 || o.deg < 15 || o.deg > 165 || o.deg === 90) bad('needs `deg`, 15 to 165 in fives, and not 90'); return { deg: o.deg, left: !!o.left, side: o.left ? -1 : 1 }; },
-      data: function () { return { s: 0, n: 0 }; }, say: 'Pick an end of the arch. Then walk to the light and count.', action: 'Measure!', ask: 'How wide does the light open?',
+      data: function () { return { s: 0, n: 0 }; }, say: 'Pick an end of the arch. Then walk to the light and count.', action: 'Measure!', ask: 'A ship asks: how wide does the light open?',
       win: function (r) { return 'Start at 0 on the first ray. It opens ' + r.deg + '°.'; }, why: function (r) { return 'Two scales! Start where the first ray says 0. It is ' + (r.deg < 90 ? 'less' : 'more') + ' than 90.'; },
       lesson: function (r) { return ['The white ray on the pier is where we start.', { at: 1, say: 'Our friend stands on 0 there. Now walk to the light.' }, { at: 2, say: 'It is ' + (r.deg < 90 ? 'narrower' : 'wider') + ' than a square corner. So ' + r.deg + '°, not ' + (180 - r.deg) + '°.' }]; },
       steps: function (r, slip) { var v = slip ? 180 - r.deg : r.deg, right = (r.side > 0) !== !!slip, out = [{ tap: right ? 'right' : 'left' }]; if (Math.floor(v / 30)) out.push({ tap: 'far', times: Math.floor(v / 30) }); if (v % 30) out.push({ tap: 'step', times: v % 30 / 5 }); return out; },
@@ -243,9 +248,10 @@
       }
     },
     part: {
+      how: function (r) { return [r.known.join('° and ') + '° ' + (r.known.length > 1 ? 'are' : 'is') + ' lit already. The dark part is ours.', 'Drag the green light open until nothing is dark.']; },
       read: function (o, bad) { var k = o.known || [], sum = k.reduce(function (a, b) { return a + b; }, 0), ans = o.whole - sum, ok = function (v) { return typeof v === 'number' && v % 5 === 0 && v > 0 && v <= 360 - sum; }; if ([90, 180, 360].indexOf(o.whole) < 0 || !k.length || !ok(ans) || !ok(o.trap) || o.trap === ans) bad('needs `whole` (90, 180, 360), `known` (a list in fives) and a different `trap` that fits in the circle'); return { whole: o.whole, known: k, sum: sum, ans: ans, trap: o.trap, fog: !!o.fog }; },
       data: function () { return { n: 0 }; }, say: 'Open your light. Fill only the dark part.', action: 'Light it!',
-      ask: function (r) { return (r.whole === 90 ? 'The corner is 90°.' : r.whole === 180 ? 'The straight wall is 180°.' : 'The full circle is 360°.') + ' How big is the dark part?'; },
+      ask: function (r) { return (r.whole === 90 ? 'The whole corner must shine: 90°.' : r.whole === 180 ? 'The whole wall must shine: 180°.' : 'The whole circle must shine: 360°.') + ' How big is the dark part?'; },
       win: function (r) { return r.whole + '° − ' + r.known.join('° − ') + '° = ' + r.ans + '°. No light wasted!'; }, why: function (r) { return r.trap === r.whole + r.sum ? 'That adds. The parts must fit inside ' + r.whole + '°.' : 'All the parts together make ' + r.whole + '°.'; },
       steps: function (r, slip) { var v = slip ? r.trap : r.ans, out = []; if (Math.floor(v / 30)) out.push({ tap: 'more', times: Math.floor(v / 30) }); if (v % 30) out.push({ tap: 'bit', times: v % 30 / 5 }); return out; },
       lesson: function (r) { return ['The whole ' + (r.whole === 90 ? 'corner' : r.whole === 180 ? 'wall' : 'circle') + ' is ' + r.whole + '°.', (r.known.length > 1 ? r.known.join(' + ') + ' = ' + r.sum : r.sum) + '° is lit already.', r.whole + ' − ' + r.sum + ' = ' + r.ans + '. So we open ' + r.ans + '°.']; },
@@ -299,7 +305,7 @@
       host: '🌟', hostLabel: 'Little Light', emoji: '🌟', done: 'The sky is dancing for you!', last: 'Last light. You can do it!', askSize: 4.5, cheerAt: [50, 30],
       read: function (o, name) { if (!KIND[o.kind]) fail('lighthouse', name + ' needs a `kind`: ' + Object.keys(KIND).join(', ')); var r = KIND[o.kind].read(o, function (t) { fail('lighthouse', name + ' ' + t); }); r.kind = o.kind; return r; },
       data: function (G) { return of(G).data(G.r); }, say: function (G) { return val(of(G).say, G.r); }, ask: function (G) { return val(of(G).ask, G.r); }, action: function (G) { return of(G).action; }, win: function (G) { return val(of(G).win, G.r); }, why: function (G) { return val(of(G).why, G.r); },
-      steps: function (G, slip) { return of(G).steps(G.r, slip); }, lesson: function (G) { return KIND[G.r.kind].lesson(G.r); }, check: function (r, d) { return KIND[r.kind].check(r, d); }, trap: function (r, d) { return KIND[r.kind].trap(r, d); }, ready: function (r, d) { var k = KIND[r.kind]; return k.ready ? k.ready(r, d) : d.moved; },
+      steps: function (G, slip) { return of(G).steps(G.r, slip); }, lesson: function (G) { return KIND[G.r.kind].lesson(G.r); }, how: function (G) { return KIND[G.r.kind].how(G.r); }, check: function (r, d) { return KIND[r.kind].check(r, d); }, trap: function (r, d) { return KIND[r.kind].trap(r, d); }, ready: function (r, d) { var k = KIND[r.kind]; return k.ready ? k.ready(r, d) : d.moved; },
       scene: function (X) {
         var st = X.stage, B = K.view(X, 0, 0, 100, 124, 2, true), V = K.view(X, 0, 26, 100, 72, 3, true), taps = 0, seen = -1, me = KIND[X.r.kind].scene(X, V);
         X.play({ html: '<div style="width:100%;height:100%"></div>', w: 44, h: 62, x: 50, y: 66, label: 'The sleepy lighthouse', hand: [60, 74], onTap: function (n) { taps = n; sound(n === 3 ? 'toot' : 'pop'); fx.boom(st, 'spark', 50, 44, { n: 8 + n * 12, colors: ['#fff3a6', '#ffffff'] }); } });
