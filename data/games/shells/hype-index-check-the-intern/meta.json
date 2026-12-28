@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.SP.A.2-2",
+  "title": "Hype Index: Check the Intern",
+  "emoji": "🔎",
+  "premise": "The intern draws a line for every cloud, and loves to start at zero. Test each one. Fix it, or sign it off.",
+  "idea": "An intern has drawn a line on every cloud, often pinned to zero. The child presses a stretch test that shows each miss as a spring, reads the average miss, and either moves the pin or signs the line off as it is. The fix is judged by the dots, not by where the line starts.",
+  "author": "Claude (shell)",
+  "shell": "hypeindex"
+}

@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.SP.A.3-2",
+  "title": "Hype Index: What It Means",
+  "emoji": "💬",
+  "premise": "Say what the numbers in a model mean. The stairs on the wall do exactly what your sentence says.",
+  "idea": "The child drags tags such as 8 hours, 6 fans and 1 hour into a sentence, and a staircase on the wall obeys it. Put 6 hours where 1 hour belongs and the stairs go nearly flat and miss every dot, so the units of the slope can be seen.",
+  "author": "Claude (shell)",
+  "shell": "hypeindex"
+}
