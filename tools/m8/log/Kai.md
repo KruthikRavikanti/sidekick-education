@@ -16,3 +16,10 @@ service worker blocker into the sandboxed page and every game then "throws" one 
 - Weak: in Stretch the Stick the three sticks are not to scale with each other (a foot is 30 centimeters), so an ant, a coin and a shoe show the size.
   In Penguin Movers sliding to an exact number over 20 is fiddly with a big thumb; the + 1 and - 1 keys help. Blocks taller than 4 layers would get small.
 - Secret: pat the queen five times.
+
+## Shape Club (shapeclub.js), 4 games
+- Who Gets In? (5.G.B.3-1), True or Busted (5.G.B.3-2), All the Bands (5.G.B.4-1), Rooms in Rooms (5.G.B.4-2). Host: Bo the bouncer, shades and all.
+- A trapezoid means just 1 pair of parallel sides here, as in the sample answer of 5.G.B.4-1. If Sidekick ever uses the other definition, change `fits`.
+- Weak: in True or Busted the card says whether the rumor is true, so the child shows why but does not judge it first. Rooms in Rooms is a lot of
+  dragging in the last round (6 signs). Small marks on six guests in a row are only just big enough on a phone.
+- Secret: tap Bo. He scans your nose, then his sandwich.
