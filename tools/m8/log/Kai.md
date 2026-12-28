@@ -42,3 +42,7 @@ Kai | wormchoir | Worm Choir | A MUSIC MAKER WHERE FRACTIONS ARE NOTES. Singing 
 
 ## Second pass on my 15 earlier games
 - Every one has `how` and `lesson` lines now, and most asks tell a small story (snails who hide in green, an ice couch that needs moving).
+
+## Last check
+- All 17 games pass check.py on two seeds and lesson.py with the newest core.js and look.js. I read every win line and every slip line again and
+  mended two: a small patch no longer says "more than the whole mat", and Verse and Chorus no longer names worms the child did not use.
