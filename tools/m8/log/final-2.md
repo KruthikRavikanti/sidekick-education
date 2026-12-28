@@ -7,7 +7,7 @@ I looked at the picture sheet and the opening example of all 45. Two openings (P
 - Clean-Up Crew: two suns in one sky, now one. "drop here" is bigger. The tiles no longer start with pale yellow on pale basket.
 - Back in Place: the words on the axes (x, y, up is plus) were too small to read.
 - Food Truck, Ballpark Hatch: the example said "13 × 5 = 65, put the hatch there" and the hand went to 66. Now the hand parks on the estimate in every round.
-- Hot Air Balloon: "cliff top: 0" sat where the balloon floats. It is at the end of its line now.
+- Hot Air Balloon: "cliff top: 0" sat where the balloon floats. It is at the end of its line now. (Another tester made the same mend first; theirs is the one that stays.)
 - Ice Cream Truck: the key "10 cones" showed 5 cones. A key now shows as many cones as it says.
 - Paint Roller: with 2 or 3 turns the wheel rolled off the picture and "?" stood alone on a line.
 - Mystery Lunchbox: "all 2 trays" is "both trays".
@@ -26,4 +26,6 @@ ASK DEESHA: clean-up-crew-halfway-mark, sorting less or more than a half into tw
 - Croc Canal, Line Up the Barges (not my share, not touched): after the warm-up the sign says "Push the barges to the wall." with no arrow to the second line ("set the mouth"). The step after "Pick" also starts with "Then", so I think `look.js` counts it as the warm-up. Rivals had the same, and a second sentence in `intro` fixed it there.
 - `intro.mjs` stops with an error in worlds without a warm-up toy (Bug Picnic). I used a copy with a check and did not change the tool.
 
-What I did not do: no real phone, no real child, and I heard no sound.
+**After the merge** (`core.js` had changed too): the 7 games of my share that others had touched were played again in full, and 5 of my mended games and 6 sister games with `--quick`. All clean.
+
+What I did not do: I did not lift my 8 MIDs (note of 5:45 PM). My own task says mend, add nothing new, and stop, so they wait for whoever takes them; the idea for most of them is in the verdict line. No real phone, no real child, and I heard no sound.
