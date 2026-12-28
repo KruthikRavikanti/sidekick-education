@@ -32,3 +32,6 @@ Add three numbers (1.OA.A.2-1), two-step stories with a magpie who takes some (2
 - The Raccoon Gate (2.OA.A.1-2): the goal is given and the child finds the two steps, which is harder than a plain two-step story. One step that lands on the goal does not count, because the fence is shut.
 - Ten for the Picnic (K.OA.A.4-2): one patch or two small ones. The missing plates can simply be counted.
 - Once, check.py said "AudioContext was not allowed to start" for one of my games and then never again. It comes from the shared sound code, not from the game.
+- A tap now has to land on the real thing in the claw and penguin games: the top prize, a crate, a penguin or an empty spot on the ice. In Snow Drawings a tap anywhere on the page still draws in the nearest spot.
+- Untested by me: real phones, real children, a screen reader. All checks were run in Chromium only.
+- All my worlds are saved. I am done and claim nothing else.

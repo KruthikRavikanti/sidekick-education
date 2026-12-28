@@ -94,13 +94,13 @@
       },
       why: function (G) { var r = G.r; return r.kind === 'cmp' ? (r.want === 'fewer' ? 'Fewer means not as many. Take some away!' : r.want === 'more' ? 'More means some are left over. Add some!' : 'The same means nobody is left over.') : { count: 'That counts everybody. Count only one column!', sort: 'Every prize goes in one column. Look again!', pack: r.q === 'least' ? 'That is the tallest. The fewest is the shortest!' : r.q === 'most' ? 'The most is the tallest column.' : 'That is the tallest one. Look at the ' + (r.g ? r.g[r.k || 0][1] : '') + '!', tip: r.kind === 'tip' && r.t.length === 3 ? 'That is only a part. In all means every column.' : 'Tip only what the Captain asks for.', extra: 'Those with a partner stay. Lift only the extra ones.' }[r.kind]; },
       steps: function (G, slip) {
-        var r = G.r, out = [], t = function (id, n) { if (n > 0) out.push({ tap: id, times: n }); };
-        if (r.kind === 'cmp') { var v = (slip ? r.trap : r.n) - r.b; t(v > 0 ? 'pile' : 'c1', Math.abs(v)); }
+        var r = G.r, out = [], t = function (id, n) { if (n > 0) out.push({ tap: id, times: n }); }, each = function (id, n) { for (var i = 0; i < n; i++) out.push({ tap: id }); };
+        if (r.kind === 'cmp') { var v = (slip ? r.trap : r.n) - r.b; each(v > 0 ? 'pile' : 'c1', Math.abs(v)); }
         if (r.kind === 'count' || r.kind === 'sort') r.items.forEach(function (q, i) { var c = slip && r.kind === 'sort' && i === r.trap[0] ? r.trap[1] : q[1]; if (c < 0) return; t('g' + i, 1); t('c' + c, 1); });
         if (r.kind === 'count') r.n.forEach(function (n, i) { t('u' + i, slip ? r.all : n); });
         if (r.kind === 'pack') t('g' + (slip ? r.trap[0] : r.k), slip ? r.trap[1] : r.n);
         if (r.kind === 'tip') { (slip ? r.trap : r.t).forEach(function (i) { t('c' + i, 1); }); t('u0', slip ? r.trapN : r.n); }
-        if (r.kind === 'extra') t('c' + r.hi, slip ? r.trap : r.n);
+        if (r.kind === 'extra') each('c' + r.hi, slip ? r.trap : r.n);
         return out;
       },
       ready: function (r, d) { return d.moved && d.hold < 0; },
@@ -154,16 +154,18 @@
     cmp: function (X) {
       var r = X.r, d = X.d, st = X.stage, M = common(X), cx = [59, 81], w = 17, last = -1, tot = 8, px = function (i) { return [12 + (i % 4) * 9.4, 88.6 - Math.floor(i / 4) * 9.6]; };
       M.home = 47;
-      K.hot(X, 'pile', 26, 76, 40, 38, 'The pile of ' + r.my[1] + '. Take one', function () { if (d.b >= 7) { sound('no'); return; } var a = px(tot - d.b - 1), b = M.slot(cx[1], d.b); last = d.b; d.b += 1; d.moved = true; M.lost = false; sound('pop'); M.trip(a, b, r.my[0]); });
-      K.hot(X, 'c1', cx[1], 66, w, 58, 'The column of ' + r.my[1] + '. Take one away', function () { if (d.b <= 0) { sound('no'); return; } var a = M.slot(cx[1], d.b - 1), b = px(tot - d.b); d.b -= 1; last = -1; d.moved = true; M.lost = false; sound('chop'); M.trip(a, b, r.my[0]); });
+      K.hot(X, 'pile', 12, 88.6, 11, 11, 'The pile of ' + r.my[1] + '. Take one', function () { if (d.b >= 7) { sound('no'); return; } var a = px(tot - d.b - 1), b = M.slot(cx[1], d.b); last = d.b; d.b += 1; d.moved = true; M.lost = false; sound('pop'); M.trip(a, b, r.my[0]); });
+      K.hot(X, 'c1', cx[1], 90, w, 10, 'The column of ' + r.my[1] + '. Take one away', function () { if (d.b <= 0) { sound('no'); return; } var a = M.slot(cx[1], d.b - 1), b = px(tot - d.b); d.b -= 1; last = -1; d.moved = true; M.lost = false; sound('chop'); M.trip(a, b, r.my[0]); });
       K.hot(X, 'c0', cx[0], 66, w, 58, 'The column of ' + r.of[1], function () { sound('tick'); fx.note(st, cx[0], 48, '!', '#ffffff'); });
-      M.hands(function (x, y) { return x > cx[1] - w / 2 - 1.6 ? 'c1' : x > cx[0] - w / 2 - 1.6 ? 'c0' : y > 56 ? 'pile' : null; });
+      M.hands(function (x, y) { var i; if (Math.abs(x - cx[1]) < w / 2 + 1) return d.b && y > M.slot(0, d.b - 1)[1] - 6 ? 'c1' : null; if (Math.abs(x - cx[0]) < w / 2 + 1) return y > M.slot(0, r.a - 1)[1] - 6 ? 'c0' : null; for (i = 0; i < tot - d.b; i++) if (Math.hypot(px(i)[0] - x, px(i)[1] - y) < 7) return 'pile'; return null; });
+      // the keys sit on the prize that goes next
+      var sit = function () { var p = px(Math.max(0, tot - d.b - 1)), q = M.slot(cx[1], Math.max(0, d.b - 1)); st.sprites.pile.moveTo(p[0], p[1], { jump: true }); st.sprites.c1.moveTo(q[0], q[1], { jump: true }); };
       return { picked: M.picked, begin: M.begin,
         draw: function () {
-          var s = M.shelf(), i, show = X.teach >= 1 || X.help || X.won(), won = X.won(), p; if (!X.started()) { M.V.set(''); return; }
+          var s = M.shelf(), i, show = X.teach >= 1 || X.help || X.won(), won = X.won(), p; sit(); if (!X.started()) { M.V.set(''); return; }
           s += M.col(cx[0], w, r.of[1], r.a, { wide: 4 }) + M.col(cx[1], w, r.my[1], d.b, { wide: 4, hot: X.teach >= 2 && !won }) + P.plank(25, 104.4, 36, 7.4, 'pile', 4.2);
           // the word, and what it looks like: the first bar and mine
-          s += D.rect(8.6, 36.6, 34, 21, '#c2476f', 3) + D.rect(8.6, 35.8, 34, 21, '#fffdf4', 3) + K.txt(25.6, 43.4, r.want === 'same' ? 'the same' : r.want, 6.4, '#8a2f55');
+          s += D.rect(8.6, 36.6, 34, 21, '#c2476f', 3) + D.rect(8.6, 35.8, 34, 21, '#fffdf4', 3) + K.txt(r.want === 'same' ? 23.4 : 25.6, 43.2, r.want === 'same' ? 'the same' : r.want, r.want === 'same' ? 5.2 : 6.4, '#8a2f55');
           { var hb = r.want === 'same' ? 3 : r.want === 'more' ? 4 : 2; for (i = 0; i < 4; i++) { if (i < 3) s += D.rect(18.6, 53 - i * 2.5, 5.4, 2.1, '#b99bff', 0.5); if (i < hb) s += D.rect(27.2, 53 - i * 2.5, 5.4, 2.1, '#ffb52e', 0.5); } s += D.pic(r.of[0], 14.8, 51.6, 5) + D.pic(r.my[0], 36.6, 51.6, 5); }
           for (i = 0; i < 7; i++) { var A = i < r.a, B = i < d.b, ya = M.slot(cx[0], i)[1]; if (A && B && show) s += D.line(cx[0] + 4.6, ya, cx[1] - 4.6, ya, '#ffffff', 2.2) + D.line(cx[0] + 4.6, ya, cx[1] - 4.6, ya, '#8558ea', 0.9, 'stroke-dasharray=".1 1.8"'); if (A !== B && show) s += '<g class="k-glow">' + D.circ(A ? cx[0] : cx[1], ya, 5.2, '#fff27a') + '</g>'; }
           for (i = 0; i < r.a; i++) { p = M.slot(cx[0], i); s += M.item(r.of[0], p[0], p[1], won ? { cls: 'k-bob', style: 'animation-duration:.7s;animation-delay:-' + i * 0.1 + 's' } : {}); }
@@ -172,7 +174,7 @@
           if (won) s += '<g class="k-pop">' + P.ribbon(50, 116, 36, r.want === 'same' ? 'the same!' : r.want + '!', '#ff5d73', 5.4) + '</g>';
           M.V.set(s);
         },
-        point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved) || X.help) || r.ok(d.b)) return null; return d.b < r.n ? [28, 84] : [cx[1] + 4, 76]; },
+        point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved) || X.help) || r.ok(d.b)) return null; var p = px(Math.max(0, tot - d.b - 1)); return d.b < r.n ? [p[0] + 3, p[1] + 5] : [cx[1] + 4, M.slot(0, d.b - 1)[1] + 5]; },
         miss: function () { M.miss(d.b === r.a ? 'Now it is the same. I said ' + r.want + '!' : r.want === 'same' ? 'Someone has no partner!' : 'That is ' + (d.b > r.a ? 'more' : 'fewer') + '. I said ' + r.want + '!'); },
         win: function () { M.win(r.want === 'same' ? 'Snip snap! Everyone has a partner.' : 'Snip snap! That is ' + r.want + '.'); } };
     },
@@ -187,7 +189,7 @@
         if (d.hold >= 0) { if (height(c) >= 7) { sound('no'); return; } var i = d.hold, b = M.slot(cx[c], height(c)); d.at[i] = c; order = order.filter(function (v) { return v !== i; }).concat(i); d.hold = -1; d.moved = true; fresh = i; sound('chop'); M.drop(b); fx.boom(st, 'dust', b[0], b[1] + 4, { n: 5, size: 0.6 }); }
         else { var L = list(c); if (!L.length) { sound('no'); return; } var k = L[L.length - 1]; M.grab(M.slot(cx[c], height(c) - 1), r.items[k][0]); d.at[k] = -1; d.hold = k; fresh = -1; sound('pop'); } upd(); }); });
       K.hot(X, 'pit', 26, 48, 38, 12, 'Put it back in the pit', function () { if (d.hold < 0) { sound('tick'); return; } var i = d.hold; d.hold = -1; sound('tick'); M.drop(px(i)); upd(); });
-      M.hands(function (x, y, holding) { var c; if (x > cx[0] - w / 2 - 1.8) { for (c = 0; c < n; c++) if (x < cx[c] + w / 2 + (c === n - 1 ? 9 : 1.2)) return 'c' + c; } if (holding) return null; var best = null, m = 8.5; r.items.forEach(function (q, i) { if (d.at[i] >= 0) return; var p = px(i), h = Math.hypot(p[0] - x, p[1] - y); if (h < m) { m = h; best = 'g' + i; } }); return best; }, true);
+      M.hands(function (x, y, holding) { var c; if (x > cx[0] - w / 2 - 1.8) { for (c = 0; c < n; c++) if (x < cx[c] + w / 2 + (c === n - 1 ? 9 : 1.2)) return holding || list(c).length && y > M.slot(0, height(c) - 1)[1] - 6 ? 'c' + c : null; } if (holding) return null; var best = null, m = 8.5; r.items.forEach(function (q, i) { if (d.at[i] >= 0) return; var p = px(i), h = Math.hypot(p[0] - x, p[1] - y); if (h < m) { m = h; best = 'g' + i; } }); return best; }, true);
       if (cnt) M.rollers(R);
       var out = function () { return r.items.filter(function (q, i) { return d.at[i] < 0; }).length; };
       return { picked: M.picked, begin: M.begin,
@@ -212,7 +214,7 @@
       var r = X.r, d = X.d, st = X.stage, M = common(X), g = r.g, cx = [57, 72.4, 87.8].map(function (x) { return x - 1; }), w = 13.4, cy = [51, 67.6, 84.2], order = [], total = function () { return order.length; }, box = function (i) { return [13 + i * 10.6, 113.6]; }; M.home = 46;
       g.forEach(function (q, k) { K.hot(X, 'g' + k, 27, cy[k], 38, 15.4, 'The crate of ' + q[1] + '. Take one', function () { if (total() >= 8) { sound('no'); return; } order.push(k); d.box[k] += 1; d.moved = true; M.lost = false; sound('pop'); var b = box(total() - 1); M.trip([27, cy[k]], [Math.min(88, b[0]), 95], q[0]); }); });
       K.hot(X, 'back', 50, 113.6, 88, 16, 'The drawer. Take the last one out', function () { if (!order.length) { sound('no'); return; } var k = order.pop(); d.box[k] -= 1; d.moved = order.length > 0; M.lost = false; sound('tick'); fx.fly(st, g[k][0], box(order.length), [27, cy[k]], { size: 9, ms: 380 }); });
-      M.hands(function (x, y) { if (x > 50) return null; var k = Math.round((y - cy[0]) / 16.6); return y > 42 && k >= 0 && k < 3 ? 'g' + k : null; });
+      M.hands(function (x, y) { for (var k = 0; k < 3; k++) if (x > 6 && x < 47.6 && Math.abs(y - cy[k]) < 8.3) return 'g' + k; return null; });
       return { picked: M.picked, begin: M.begin,
         draw: function () {
           var s = M.shelf(), k, i, p, won = X.won(), show = X.teach >= 2 || X.help; if (!X.started()) { M.V.set(''); return; }
@@ -234,30 +236,32 @@
     tip: function (X) {
       var r = X.r, d = X.d, st = X.stage, M = common(X), g = r.g, cx = [18, 40, 62], w = 17, R = [[84, 64, 15]], fell = []; M.home = 40;
       var tray = function (i) { return [10.4 + (i % 10) * 8.8 + (i % 10 > 4 ? 0.6 : 0), 107.4 + Math.floor(i / 10) * 9.4]; };
-      g.forEach(function (q, c) { K.hot(X, 'c' + c, cx[c], 66, w, 58, 'The column of ' + q[1] + '. Tip it into the tray', function () { d.tip[c] = d.tip[c] ? 0 : 1; d.moved = true; M.lost = false; fell = d.tip[c] ? fell.concat(c) : fell.filter(function (v) { return v !== c; }); var at = fell.reduce(function (a, v) { return a + (v === c ? 0 : g[v][2]); }, 0), i; sound(d.tip[c] ? 'chop' : 'pop'); M.to(cx[c], 34, 160); X.sk.after(500, M.rest); if (d.tip[c]) for (i = 0; i < g[c][2]; i++) fx.fly(st, q[0], M.slot(cx[c], i), tray(at + i), { size: 8, ms: 300 + i * 50, high: 4 }); }); });
-      M.rollers(R); K.touch(st, { x: 7, y: 36, w: 66, h: 61, z: 12, on: M.live, tap: function (x) { return 'c' + Math.max(0, Math.min(2, Math.round((x - 18) / 22))); } });
+      g.forEach(function (q, c) { K.hot(X, 'c' + c, cx[c], 80, w, 16, 'The column of ' + q[1] + '. Tip it into the tray', function () { d.tip[c] = d.tip[c] ? 0 : 1; d.moved = true; M.lost = false; fell = d.tip[c] ? fell.concat(c) : fell.filter(function (v) { return v !== c; }); var at = fell.reduce(function (a, v) { return a + (v === c ? 0 : g[v][2]); }, 0), i; sound(d.tip[c] ? 'chop' : 'pop'); M.to(cx[c], 34, 160); X.sk.after(500, M.rest); if (d.tip[c]) for (i = 0; i < g[c][2]; i++) fx.fly(st, q[0], M.slot(cx[c], i), tray(at + i), { size: 8, ms: 300 + i * 50, high: 4 }); }); });
+      M.rollers(R); K.touch(st, { x: 7, y: 36, w: 66, h: 61, z: 12, on: M.live, tap: function (x, y) { for (var c = 0; c < 3; c++) if (Math.abs(x - cx[c]) < w / 2 + 0.6) return d.tip[c] ? (y > 48 && y < 70 ? 'c' + c : null) : y > M.slot(0, g[c][2] - 1)[1] - 6 ? 'c' + c : null; return null; } });
+      var sit = function () { g.forEach(function (q, c) { st.sprites['c' + c].moveTo(cx[c], d.tip[c] ? 60 : (M.slot(0, 0)[1] + M.slot(0, Math.max(0, q[2] - 1))[1]) / 2, { jump: true }); }); };
       return { picked: M.picked, begin: M.begin,
         draw: function () {
-          var s = M.shelf(), c, i, n = 0, won = X.won(), show = X.teach >= 2 || X.help; if (!X.started()) { M.V.set(''); return; }
+          var s = M.shelf(), c, i, n = 0, won = X.won(), show = X.teach >= 2 || X.help; sit(); if (!X.started()) { M.V.set(''); return; }
           for (c = 0; c < 3; c++) { s += M.col(cx[c], w, null, 0, { hot: show && !won && r.t.indexOf(c) >= 0 && !d.tip[c] }) + D.rect(cx[c] - w / 2, 95.2, w, 5.6, '#fff6e6', 1.2) + K.txt(cx[c], 99.4, g[c][1], g[c][1].length > 7 ? 3.6 : 4.2, INK); if (!d.tip[c]) for (i = 0; i < g[c][2]; i++) { var p = M.slot(cx[c], i); s += M.item(g[c][0], p[0], p[1] - 1, M.lost && r.t.indexOf(c) >= 0 ? { cls: 'k-shake' } : {}); } else s += '<g class="k-pop">' + D.path('M' + (cx[c] - 5) + ' 60l5 6 5 -6M' + cx[c] + ' 65v-14', 'none', 'stroke="#b99bcf" stroke-width="1.6"') + '</g>'; }
           s += D.rect(4.6, 101.8, 90.8, 20.8, '#3b2348', 2.6) + D.rect(5.6, 102.8, 88.8, 18.8, '#5c3a6e', 2); for (i = 0; i < 20; i++) { p = tray(i); s += D.circ(p[0], p[1], 3.9, 'rgba(255,255,255,.12)', 'stroke="rgba(255,255,255,.36)" stroke-width=".4"'); } s += D.line(50, 103.6, 50, 121, 'rgba(255,255,255,.35)', 0.5);
           fell.forEach(function (c, k) { for (i = 0; i < g[c][2]; i++) { p = tray(n); s += M.item(g[c][0], p[0], p[1], won ? { s: 8.2, cls: 'k-bob', style: 'animation-duration:.7s;animation-delay:-' + n * 0.07 + 's' } : k === fell.length - 1 && !fx.calm && !d.num[0] ? { s: 8.2, cls: 'k-pop', style: 'animation-delay:' + (0.28 + i * 0.05) + 's' } : { s: 8.2 }); n += 1; } });
           s += K.txt(83.6, 51, 'how many?', 3.6, BOOTH === 'night' ? '#ffffff' : INK) + M.roller(R[0], d.num[0], (show && n > 0 && !won && d.num[0] !== r.n) || won);
           M.V.set(s);
         },
-        point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved) || X.help)) return null; var c; for (c = 0; c < 3; c++) if (!!d.tip[c] !== (r.t.indexOf(c) >= 0)) return [cx[c] + 3, 80]; return d.num[0] === r.n ? null : [87, d.num[0] < r.n ? 62 : 73]; },
+        point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved) || X.help)) return null; var c; for (c = 0; c < 3; c++) if (!!d.tip[c] !== (r.t.indexOf(c) >= 0)) return [cx[c] + 3, 86]; return d.num[0] === r.n ? null : [87, d.num[0] < r.n ? 62 : 73]; },
         miss: function () { var ok = tipped(d, r.t); M.miss(!ok ? (r.t.length === 3 ? 'In all? Some are still up there!' : fell.length ? 'I did not ask for all of those!' : 'The tray is empty!') : 'Count the tray again. The top row holds ten.'); },
         win: function () { M.win('Snip snap! ' + r.n + (r.t.length === 3 ? ' in all.' : '!')); } };
     },
     // ------------------------------------------------ line two columns up and lift off the extra ones
     extra: function (X) {
       var r = X.r, d = X.d, st = X.stage, M = common(X), g = r.g, cx = [22, 50, 78], w = 19, order = [], box = function (i) { return [13 + i * 10.6, 113.6]; }; M.home = 36;
-      g.forEach(function (q, c) { K.hot(X, 'c' + c, cx[c], 66, w, 58, 'The column of ' + q[1] + '. Lift one off', function () { if (d.off[c] >= g[c][2] || order.length >= 8) { sound('no'); return; } var a = M.slot(cx[c], g[c][2] - d.off[c] - 1); d.off[c] += 1; order.push(c); d.moved = true; M.lost = false; sound('pop'); M.trip(a, [box(order.length - 1)[0], 95], q[0]); }); });
+      g.forEach(function (q, c) { K.hot(X, 'c' + c, cx[c], 80, w, 10, 'The column of ' + q[1] + '. Lift one off', function () { if (d.off[c] >= g[c][2] || order.length >= 8) { sound('no'); return; } var a = M.slot(cx[c], g[c][2] - d.off[c] - 1); d.off[c] += 1; order.push(c); d.moved = true; M.lost = false; sound('pop'); M.trip(a, [box(order.length - 1)[0], 95], q[0]); }); });
       K.hot(X, 'back', 50, 113.6, 88, 16, 'The drawer. Put the last one back', function () { if (!order.length) { sound('no'); return; } var c = order.pop(); d.off[c] -= 1; d.moved = order.length > 0; M.lost = false; sound('tick'); fx.fly(st, g[c][0], box(order.length), M.slot(cx[c], g[c][2] - d.off[c] - 1), { size: 8, ms: 380 }); });
-      M.hands(function (x, y) { return y > 36 ? 'c' + Math.max(0, Math.min(2, Math.round((x - 22) / 28))) : null; });
+      M.hands(function (x, y) { for (var c = 0; c < 3; c++) if (Math.abs(x - cx[c]) < w / 2 + 1) { var n = g[c][2] - d.off[c]; return n && y > M.slot(0, n - 1)[1] - 6 ? 'c' + c : null; } return null; });
+      var sit = function () { g.forEach(function (q, c) { st.sprites['c' + c].moveTo(cx[c], M.slot(0, Math.max(0, q[2] - d.off[c] - 1))[1], { jump: true }); }); };
       return { picked: M.picked, begin: M.begin,
         draw: function () {
-          var s = M.shelf(), c, i, p, won = X.won(), show = X.teach >= 1 || X.help || won, a = Math.min(r.hi, r.lo), b = Math.max(r.hi, r.lo), y = BASE - g[r.lo][2] * CELL; if (!X.started()) { M.V.set(''); return; }
+          var s = M.shelf(), c, i, p, won = X.won(), show = X.teach >= 1 || X.help || won, a = Math.min(r.hi, r.lo), b = Math.max(r.hi, r.lo), y = BASE - g[r.lo][2] * CELL; sit(); if (!X.started()) { M.V.set(''); return; }
           for (c = 0; c < 3; c++) s += '<g opacity="' + (show && c !== r.hi && c !== r.lo ? 0.45 : 1) + '">' + M.col(cx[c], w, null, 0, { hot: show && c === r.hi && !won }) + D.rect(cx[c] - w / 2, 95.2, w, 5.6, '#fff6e6', 1.2) + K.txt(cx[c], 99.4, g[c][1], g[c][1].length > 7 ? 3.8 : 4.4, INK) + '</g>';
           // partners are tied together; a line runs over the shorter column
           if (show) { for (i = 0; i < Math.min(g[r.lo][2], g[r.hi][2] - d.off[r.hi]); i++) { p = M.slot(0, i)[1] - 1; s += D.line(cx[a] + 5, p, cx[b] - 5, p, '#ffffff', 2.4) + D.line(cx[a] + 5, p, cx[b] - 5, p, '#8558ea', 1, 'stroke-dasharray=".1 2"'); } s += D.line(cx[a] - w / 2 - 2, y - 0.8, cx[b] + w / 2 + 2, y - 0.8, '#ff5d73', 0.9, 'stroke-dasharray="2.4 1.8"'); }
