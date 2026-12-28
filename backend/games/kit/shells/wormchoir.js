@@ -56,7 +56,7 @@
     for (i = 1; i < o.n; i++) s += D.path('M' + (x + w * i / o.n) + ' ' + (y - h / 2 + 0.4 + up) + 'q1.300 ' + h / 2 + ' 0 ' + (h - 0.8), 'none', 'stroke="' + P.dark(c, 0.4) + '" stroke-width=".7"');
     s += o.sleep ? '<path d="M' + (hx - 2) + ' ' + (y - 0.6) + 'q1 1 2 0M' + (hx + 0.6) + ' ' + (y - 0.6) + 'q1 1 2 0" fill="none" stroke="' + NIGHT + '" stroke-width=".6" stroke-linecap="round"/>' : D.circ(hx - 1.4 * k, y - 1.2 + up, 1.5 * k, '#fff') + D.circ(hx + 1.7 * k, y - 1.2 + up, 1.5 * k, '#fff') + D.circ(hx - 1.1 * k, y - 1.1 + up, 0.75 * k, NIGHT) + D.circ(hx + 2 * k, y - 1.1 + up, 0.75 * k, NIGHT);
     s += o.sleep ? '' : o.sing ? D.oval(hx + 0.2, y + 2 + up, 1.6 * k, 1.9 * k, '#5a1030') + D.oval(hx + 0.2, y + 3 + up, 1 * k, 0.7 * k, '#ff8fb0') : D.path('M' + (hx - 0.9 * k) + ' ' + (y + 1.5) + 'q' + 1.1 * k + ' ' + 1.1 * k + ' ' + 2.2 * k + ' 0', 'none', 'stroke="' + NIGHT + '" stroke-width=".6"'); if (o.hat && w > 9) s += D.pic(o.hat, hx, y - h / 2 - 1.2 + up, 5.6 * Math.max(0.8, k));
-    if (o.d) { var tx = w < 13 ? x + w / 2 : x + (w + 8.4 * k) / 2; s += w < 9 ? '' : w < 13 ? '' : D.frac(tx, y - 0.5 + up, o.n, o.d, w < 18 ? 3.1 : 3.7, NIGHT); } return s + '</g>';
+    if (o.d) { var tx = w < 13 ? x + w / 2 : x + (w + 8.4 * k) / 2; s += w < 13 ? '' : (o.n > 1 && !o.sleep ? D.rect(tx - 2.7, y - 3.9 + up, 5.4, 7.8, P.light(c, 0.35), 1.6) : '') + D.frac(tx, y - 0.5 + up, o.n, o.d, w < 18 ? 3.1 : 3.7, NIGHT); } return s + '</g>';
   };
 
   S.shell.add('wormchoir', function (spec) {
@@ -77,7 +77,7 @@
       },
       data: function (G) { return G.r.kind === 'twice' ? { one: [], two: [], notes: {} } : { size: 0, n: 0 }; },
       say: function (G) { return G.r.kind === 'twice' ? 'Drag worms onto both logs. Tap a worm to change its note!' : 'Tap little worms onto the log. They must all be the same size!'; },
-      ask: function (G) { var r = G.r; return r.kind === 'twice' ? 'Verse and chorus both last ' + fr(r.n, r.d) + '. But no copying!' : r.minus ? 'The big worm sings ' + fr(r.a[0], r.a[1]) + '. ' + fr(r.b[0], r.b[1]) + ' is asleep. Fill the rest!' : fr(r.a[0], r.a[1]) + ' and ' + fr(r.b[0], r.b[1]) + ' sing a duet. Make the little choir last as long!'; },
+      ask: function (G) { var r = G.r; return r.kind === 'twice' ? 'Verse and chorus both last ' + fr(r.n, r.d) + '. But no copying!' : r.minus ? 'The big worm sings ' + fr(r.a[0], r.a[1]) + '. Gray is ' + fr(r.b[0], r.b[1]) + ' long, but asleep. Fill the rest!' : fr(r.a[0], r.a[1]) + ' and ' + fr(r.b[0], r.b[1]) + ' sing a duet. Make the little choir last as long!'; },
       action: 'Sing!',
       win: function (G) { var r = G.r, g = gcd(r.n, r.d); return r.kind === 'twice' ? 'Yes! Two different ways, and both make ' + fr(r.n, r.d) + '.' : 'Yes! ' + fr(r.a[0], r.a[1]) + (r.minus ? ' − ' : ' + ') + fr(r.b[0], r.b[1]) + ' = ' + fr(r.n, r.d) + '.' + (g > 1 ? ' That is the same as ' + fr(r.n / g, r.d / g) + '.' : ''); },
       why: function (G) { var r = G.r; return r.kind === 'twice' ? 'That is the verse again! There is more than one way to make ' + fr(r.n, r.d) + '.' : 'Worms of ' + fr(1, r.td) + ' do not fit both. Do not ' + (r.minus ? 'take away' : 'add') + ' the bottoms!'; },
@@ -150,7 +150,7 @@
             s = ''; if (two) {
               end = X0 + r.n * U; s += log(Y[0], end, r.n, r.d, 'verse') + log(Y[1], end, r.n, r.d, 'chorus'); [[d.one, Y[0]], [d.two, Y[1]]].forEach(function (q) { s += note(end + 1, q[1] - 9, q[0].length ? plus(q[0], r.d) : r.n + '/' + r.d + ' long', q[0].length ? (sum(q[0]) === r.n ? '#c8ff9a' : '#ffffff') : 'rgba(255,255,255,.8)', q[0].length > 5 ? 3.2 : 4, 'end'); if (q[0].length && sum(q[0]) < r.n) s += D.rect(X0 + sum(q[0]) * U + 0.6, q[1] - 5, (r.n - sum(q[0])) * U - 1.2, 9, 'none', 4, 'stroke="#ffffff" stroke-width=".6" stroke-dasharray="1.8 1.4" opacity=".6"'); });
               s += D.path('M0 79q12 -3 25 0t25 0 25 0 25 0v46H0z', '#2f7a4a', 'opacity=".5"') + P.grass(0, 79.6, 100, '#5fc46a', 40); if (!X.won()) small.forEach(function (q) { s += D.frac(q[0], q[1] + 9, q[2], r.d, 3.4, '#ffffff'); }); ids.forEach(function (id) { sp[id].set({ html: face(id), w: sp[id].value * U, h: 11 }); });
-            } else { s += bigDuet(); r.sizes.forEach(function (q) { var w = LONG / q; st.sprites['s' + q].set({ html: '<div class="lk-key' + (d.size === q ? ' on' : '') + '" style="font-size:4cqw"><svg viewBox="0 0 22 17" style="width:100%;height:100%;overflow:visible">' + worm(11 - Math.min(19, w) / 2, 5.8, Math.min(19, w), { n: 1, hat: w > 9 ? hat() : '', color: SKIN[q % 8 + 1] }) + D.frac(11, 13, 1, q, 3.4, NIGHT) + '</svg></div>', w: 22, h: 17 }); }); }
+            } else { s += bigDuet(); r.sizes.forEach(function (q) { var w = LONG / q; st.sprites['s' + q].set({ html: '<div class="lk-key' + (d.size === q ? ' on' : '') + '" style="font-size:4cqw"><svg viewBox="0 0 22 17" style="width:100%;height:100%;overflow:visible">' + worm(11 - Math.min(19, w) / 2, 4.9, Math.min(19, w), { n: 1, hat: w > 9 ? hat() : '', color: SKIN[q % 8 + 1] }) + D.frac(11, 13.9, 1, q, 3.4, NIGHT) + '</svg></div>', w: 22, h: 17 }); }); }
             V.set(s + folk());
           },
           point: function () {

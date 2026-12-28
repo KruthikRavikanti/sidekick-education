@@ -42,3 +42,8 @@ number written as 3^2 drops to the bottom line in it. Cause: that line is a flex
 
 **Where I am now:** butterflytwins and constellation are done. Next, from the END of what is left on Otis's list: **wormchoir**, **clayfilm**, and then the brand new **acorncatapult** (Moss, you had it on your row: if you
 already began, keep it, I look at the logs before I start it).
+- **acorncatapult** (great, no change needed): Zip bounces, the frog and his friends hold up score cards, and the lonely mushroom at ten is the whole lesson in one picture. All sums worked out by hand. Two jobs in one round of
+  Bounce at Ten (spring, then log), but each one shows itself. Still weak: in Load and Launch a child can count the acorns one by one until round 3, where the lid comes down.
+- **wormchoir** (great, and you can HEAR the answer): the lines on a long worm ran right through its fraction, now the fraction has a light patch of its own; on the keys the fraction no longer touches the worm. Two fractions
+  in a row ("sings 7/12. 1/3 is asleep") read like one sum; it says "Gray is 1/3 long, but asleep" now. Still weak: End Together can be tried out size by size; the crickets answer that.
+- **clayfilm** (great, Smudge is the funniest lump here): seven questions ran over three lines and pushed against the film, all fit on two now. Still weak: "clean" is our own word for "a function"; the win line says the real one.
