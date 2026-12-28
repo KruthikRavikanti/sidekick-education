@@ -15,3 +15,11 @@ Playwright prints its own error when service workers are blocked inside the sand
 - Weak: How Far in One? has six small keys (dragging the flag and the pole is nicer). Lift Race has two small charts, so its labels sit close
   to the handles on a phone. Gary is small at the bottom right until the last round.
 - Untested: real fingers, sound, screen readers.
+
+## Ride Wars (`ridewars.js`), 4 games, grade 8
+- The Same-Price Spot (8.EE.C.8-1), Draw the Roads (8.EE.C.8-2), One Color Gone (8.EE.C.8-3), Write the Rules (8.EE.C.8-4).
+- Weak: Draw the Roads gives the start of each road and asks only for the tilt (Downhill: The Start Hut has both). Crossings land on
+  halves, so estimating to a tenth is not covered. In One Color Gone a wrong choice of add or take away is not scored as a miss.
+  In Write the Rules the price tiles go beside named vehicles, so the main trap is the two totals.
+- Same system with endless solutions (one road on top of the other) is not covered.
+- Untested: real fingers, sound.
