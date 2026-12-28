@@ -65,9 +65,9 @@
     return wrap(P.at(x, y, k, s + D.path('M' + (-r * 0.62) + ' ' + (-r * 0.42) + 'q' + (r * 0.22) + ' -' + (r * 0.36) + ' ' + (r * 0.62) + ' -' + (r * 0.4), 'none', 'stroke="#ffffff" stroke-width=".7" opacity=".85"')), more);
   };
   // mud with two worried eyes (happy ones once the wash is done). 3 is all covered, 1 is the last two spots
-  var mud = function (r, lv, mood) {
+  var mud = function (r, lv, mood, eyes) {   // eyes: [dx, dy] where it is looking, -1 to 1
     if (!lv) return ''; var a = P.grad(['#8a5c38', '#6b4226', '#53301a']), s = a.def, k = r * 1.1;
-    if (lv >= 3) s += '<path d="M0 ' + -k + 'q' + k * 0.5 + ' -' + k * 0.12 + ' ' + k * 0.74 + ' ' + k * 0.3 + 'q' + k * 0.5 + ' ' + k * 0.3 + ' ' + k * 0.26 + ' ' + k * 0.86 + 'q' + k * 0.06 + ' ' + k * 0.6 + ' -' + k * 0.52 + ' ' + k * 0.7 + 'q-' + k * 0.2 + ' ' + k * 0.4 + ' -' + k * 0.6 + ' ' + k * 0.12 + 'q-' + k * 0.62 + ' ' + k * 0.14 + ' -' + k * 0.74 + ' -' + k * 0.42 + 'q-' + k * 0.42 + ' -' + k * 0.4 + ' -' + k * 0.14 + ' -' + k * 0.86 + 'q' + k * 0.08 + ' -' + k * 0.6 + ' ' + k + ' -' + k * 0.7 + 'z" fill="' + a.url + '"/>' + D.oval(-k * 0.35, -k * 0.55, k * 0.26, k * 0.1, '#b98a60', 'opacity=".55" transform="rotate(-24)"') + P.face(0, -0.4, r / 7.4, mood || 'sad');
+    if (lv >= 3) s += '<path d="M0 ' + -k + 'q' + k * 0.5 + ' -' + k * 0.12 + ' ' + k * 0.74 + ' ' + k * 0.3 + 'q' + k * 0.5 + ' ' + k * 0.3 + ' ' + k * 0.26 + ' ' + k * 0.86 + 'q' + k * 0.06 + ' ' + k * 0.6 + ' -' + k * 0.52 + ' ' + k * 0.7 + 'q-' + k * 0.2 + ' ' + k * 0.4 + ' -' + k * 0.6 + ' ' + k * 0.12 + 'q-' + k * 0.62 + ' ' + k * 0.14 + ' -' + k * 0.74 + ' -' + k * 0.42 + 'q-' + k * 0.42 + ' -' + k * 0.4 + ' -' + k * 0.14 + ' -' + k * 0.86 + 'q' + k * 0.08 + ' -' + k * 0.6 + ' ' + k + ' -' + k * 0.7 + 'z" fill="' + a.url + '"/>' + D.oval(-k * 0.35, -k * 0.55, k * 0.26, k * 0.1, '#b98a60', 'opacity=".55" transform="rotate(-24)"') + P.face(0, -0.4, r / 7.4, mood || 'sad') + (eyes ? P.at(0, -0.4, r / 7.4, [-2.3, 2.3].map(function (x) { return D.circ(x, 0, 1.95, '#fff') + D.circ(x + eyes[0] * 0.8, eyes[1] * 0.8, 1.05, '#241a33') + D.circ(x + eyes[0] * 0.8 + 0.4, eyes[1] * 0.8 - 0.45, 0.38, '#fff'); }).join('')) : '');
     else { s += D.oval(-r * 0.5, r * 0.42, r * 0.5, r * 0.38, a.url) + D.oval(r * 0.56, -r * 0.5, r * 0.36, r * 0.3, a.url); if (lv === 2) s += D.oval(-r * 0.42, -r * 0.5, r * 0.46, r * 0.42, a.url) + D.oval(r * 0.4, r * 0.4, r * 0.52, r * 0.44, a.url) + D.circ(0, 0, r * 0.3, '#ffffff', 'opacity=".7"') + D.circ(r * 0.34, r * 0.02, r * 0.18, '#ffffff', 'opacity=".7"'); }
     return s;
   };
@@ -117,7 +117,7 @@
         var zone = st.zone({ id: 'towel', x: 12, y: 82, w: 76, h: 27, look: 'ghost', layout: 'flow', gap: 0, label: 'The towel', showLabel: false, onDrop: function () { sync(); sound('ding'); fx.boom(st, 'bubble', 50, 92, { n: 8 }); X.say(X.askFor()); X.draw(); } });
         var sync = function () { d.on = zone.sprites.map(function (q) { return +q.id.slice(1); }); d.moved = d.on.length > 0; };
         st.on('change', function () { var was = d.on.join(); sync(); if (was !== d.on.join()) X.draw(); });
-        var under = function (i) { var t = r.pile[i]; return coin(t, 0, 0, 1, side[i]) + mud(RAD[t], d.mud[i]); }, face = function (i) { return svg(under(i)); };
+        var eyes = [], under = function (i) { var t = r.pile[i]; return coin(t, 0, 0, 1, side[i]) + mud(RAD[t], d.mud[i], eyes[i] && !eyes[i][0] && !eyes[i][1] ? 'wow' : null, eyes[i]); }, face = function (i) { return svg(under(i)); };
         // a clean coin turns over when it is tapped: the picture on the back is a clue too
         var turn = function (i) { if (slid) return; side[i] = !side[i]; sound('tick'); sp[i].set({ html: face(i), w: 21, h: 21 }); var g = sp[i].el.firstChild; if (g && g.animate && !fx.calm) g.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 220, easing: 'ease-out' }); };
         var make = function (i) {
@@ -129,6 +129,10 @@
         r.pile.forEach(function (t, i) { make(i); });
         // rubbing a finger back and forth over a muddy coin scrubs it too
         st.el.addEventListener('pointermove', function (e) { if (!e.buttons && e.pointerType === 'mouse' || !X.started() || X.won()) { last = null; return; } var p = st.toUnits(e.clientX, e.clientY); if (last) { went += Math.abs(p.x - last.x) + Math.abs(p.y - last.y); } last = p; if (went < 6) return; went = 0; for (var i = 0; i < n; i++) { var q = at(i); if (d.mud[i] && Math.abs(q[0] - p.x) < 9 && Math.abs(q[1] - p.y) < 9) { sp[i].el.click(); return; } } });
+        // the muddy coins watch the glass while it is in the child's hand (p: where it is, null: put away)
+        var watch = function (p) { for (var i = 0; i < n; i++) { if (d.mud[i] < 3) continue; var q = at(i), a = p && Math.atan2(p[1] - q[1], p[0] - q[0]), e = !p ? null : Math.hypot(p[0] - q[0], p[1] - q[1]) < 5 ? [0, 0] : [Math.round(Math.cos(a) * 2) / 2, Math.round(Math.sin(a) * 2) / 2]; if (String(e) === String(eyes[i])) continue; eyes[i] = e; sp[i].set({ html: face(i), w: 21, h: 21 }); } }, turnNo = 0;
+        st.el.addEventListener('pointermove', function (e) { if (!lens || !lens.on || X.won()) return; var p = st.toUnits(e.clientX, e.clientY), f = e.pointerType === 'touch'; turnNo += 1; watch([p.x - (f ? 4 : 0), p.y - (f ? 20 : 0)]); }, true);
+        st.el.addEventListener('pointerup', function () { if (!lens || !lens.on) return; var k = turnNo += 1; X.sk.after(1000, function () { if (k === turnNo && !X.won()) watch(null); }); }, true);
         // the magnifying glass: hold it over a coin and the picture on it is big enough to tell
         lens = K.loupe(X, { x: 86.5, y: 48, r: 9.5, big: 16.5, zoom: 2.5, bg: '#fdf1da', spots: function () { return r.pile.map(function (t, i) { var on = d.on.indexOf(i) >= 0, q = on ? [sp[i].x, sp[i].y] : at(i); return { id: i, x: q[0], y: q[1], r: RAD[t], html: under(i) }; }); }, look: function (i) { if (X.won()) return; if (d.mud[i]) { if (!X.demo) X.say('Too muddy to see! Rub it first.'); return; } sound('ding'); if (!X.demo) { X.wave += 1; X.say(SEE[r.pile[i] + (side[i] ? 2 : 1)]); X.later(4200, function () { X.say(X.askFor()); }); } } });
         return {
