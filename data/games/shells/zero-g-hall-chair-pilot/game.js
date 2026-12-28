@@ -4,15 +4,19 @@ Sidekick.game(Sidekick.shell({
   shell: "zerog",
   title: "Zero-G Hall: Chair Pilot",
   emoji: "🧯",
-  premise: "You have an office chair, a fire extinguisher and no brakes. Get to the hatch and stop.",
+  premise: "You have an office chair and a fire extinguisher. One blast is one move. Where will you stop?",
   outro: "Adding a plus moves right. Adding a minus moves left.",
-  hint: "Your place changes by your speed every second. Plus goes right, minus goes left.",
+  hint: "Start at your place on the line. Plus goes right, minus goes left. Count the steps.",
   tag: "moves_wrong_way",
   rounds: [
-    { kind: "ride", x: -6, to: 0, plan: [2, 0, 0, -2], prize: "🍕", ask: "Pizza is in the hatch at 0! Stop there, with speed 0." },
-    { kind: "ride", x: 5, to: -4, plan: [-3, 0, 0, 3], prize: "🥪", ask: "A sandwich is in the hatch at −4! Stop there, with speed 0." },
-    { kind: "ride", x: -2, v: -2, to: 3, plan: [2, 1, 1, 0, -2], prize: "🎂", ask: "Cake is in the hatch at 3! Stop there, with speed 0." },
-    { kind: "ride", x: 7, v: -4, to: -6, plan: [1, 0, 0, 1, 0, 2], prize: "🍩", ask: "A donut is in the hatch at −6! Stop there, with speed 0." },
-    { alt: [{ kind: "ride", x: -8, v: 3, to: 4, plan: [0, 0, 0, 0, -3], prize: "🥨", ask: "A pretzel is in the hatch at 4! Stop there, with speed 0." }, { kind: "ride", x: 6, v: -2, to: -4, plan: [0, 0, 0, 0, 0, 2], prize: "🧀", ask: "Cheese is in the hatch at −4! Stop there, with speed 0." }, { kind: "ride", x: -3, v: -1, to: 5, plan: [3, 0, 0, 0, -2], prize: "🍌", ask: "A banana is in the hatch at 5! Stop there, with speed 0." }] }
+    { kind: "ride", x: -6, b: 4, prize: "🍕" },
+    { kind: "ride", x: 3, b: -7, prize: "🥪" },
+    { kind: "ride", x: -2, b: -5, prize: "🎂" },
+    { kind: "ride", x: 4, to: -5, prize: "🍩", ask: "You are at 4. A donut is at −5. Which blast gets you there?" },
+    { alt: [
+      { kind: "ride", x: -7, to: 5, prize: "🥨", ask: "You are at −7. A pretzel is at 5. Which blast gets you there?" },
+      { kind: "ride", x: 6, to: -3, prize: "🧀", ask: "You are at 6. Some cheese is at −3. Which blast gets you there?" },
+      { kind: "ride", x: -1, to: -8, prize: "🍌", ask: "You are at −1. A banana is at −8. Which blast gets you there?" }
+    ] }
   ],
 }));
