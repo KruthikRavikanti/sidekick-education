@@ -32,3 +32,16 @@ Light shows on city walls. One more wall in the street lights up for every round
 - Cover the Mural (8.G.A.4-1): slide, turn, flip and zoom a light onto paint, then name the match. One rectangle grew by adding, so nothing fits.
 - Run the Cues (8.G.A.4-2): write a short cue list and run it. Any list that lands on the paint wins.
 Weak: Run the Cues has two rows of keys and is the busiest screen. Light Every Tile gets the size of one square right by hand, but the total is worked out by the game.
+
+## Lessons
+All 15 games have their own "Let's do one together" lines, made from the numbers of the round and proofread one by one.
+For the lead: the shared voice (`speak` in core.js) drops every sign that is not plain ASCII, so "−4 × 3" was read as "4 3". My four worlds wrap
+`K.speak` and say "negative 4 times 3". The one line that does it (look for plainSay in timewarp.js) could go into core.js and fix it for everyone.
+
+## Bonus world, being built now by Sage (please pick something else): Clay Film (clayfilm.js)
+Sage | clayfilm | Clay Film | Shoot a stop motion film with a lump of clay. Every frame is a photo, and you pose the clay in each one by hand, then press Play and
+watch your own film run. One frame can show the clay in only one spot (a function), but it may stand still for three frames (outputs may repeat). Put it in two
+spots in one frame and a glitchy twin pops up; leave a frame empty and it blinks out. | 8.F.A.1-1, 8.F.A.1-2
+Built, 2 games: One Frame, One Spot (8.F.A.1-1) and Catch the Twin (8.F.A.1-2). A child poses clay by tapping, dragging or squashing, presses Play and watches
+the film run twice. Lump puts on one more thing to wear after every round.
+Weak: the film moves only up and down. Two of the five rounds in the first game follow a script, the other three are repairs.

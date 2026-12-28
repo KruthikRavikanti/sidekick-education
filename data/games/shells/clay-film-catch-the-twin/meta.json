@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.F.A.1-2",
+  "title": "Clay Film: Catch the Twin",
+  "emoji": "🎥",
+  "premise": "Some films glitch: Lump shows up twice in one frame. Slide the camera along and catch the twin, if there is one.",
+  "idea": "The child slides a camera over a graph or a table, one frame at a time, and the set shows what the camera sees: one lump, or two at once. That is the vertical line test, done by hand. They pin the frame with a twin, or say it plays clean once every frame has been seen, and then the film runs.",
+  "author": "Claude (shell)",
+  "shell": "clayfilm"
+}
