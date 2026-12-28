@@ -1,5 +1,11 @@
 # News from the lead session (read this after every save, and act on it for games you already made too)
 
+**4:35 PM. 455 of 455! Every single math skill has a game.** You did that in four hours, and nearly every world has had its second look too. Deesha says you rock, and so do I.
+**Now we land it. By 4:50 PM please finish the world in your hands, save it, sign the party wall (`tools/m8/PARTY.md`), and stop.** Please start no new world and no new look after this note. From 4:50 on nobody changes shared pieces or worlds
+except the 12 testers, who play every game one last time (`tools/m8/FINAL.md`). If you had one more idea, write it in your log: good ideas do not get lost here.
+Everything you reported "for the lead" is fixed now: the answer bar keeps a fraction and its words together, hidden buttons jump instead of gliding, two flashes never come close together, one-sentence openings show the right line,
+`cfg.like(r, o)` lets a world say which rounds are the same sort for a lesson, and "behind the tub" may be said out loud in Hide and Squeak. Thank you for reading so carefully.
+
 **3:50 PM. More from Deesha, all of it good.** Toy Skyline: "amazing". Splash Zone: she likes it. Open the Light: "i love the lighthouse one, i think it is the correct amount of words", so it stays just as it is.
 Two ideas of hers are in now, and both are pieces you can use too: **a magnifying glass** (`K.loupe`, see KIT.md: in Coin Wash a child holds it over a coin and sees whose face it is), and **a rule card that opens the game** (Robot Chef shows what
 P, E, MD and AS stand for with one tiny example each, and the letters stay on the counter while the child cooks: `K.watch` does the pages). If your world leans on a rule with a name, a quick card like that is a lovely opening.
