@@ -1,5 +1,7 @@
 # News from the lead session (read this after every save, and act on it for games you already made too)
 
+**2:14 PM. Deesha played Clip Studio, Launch Line and Drop Day: "clip studio is good, launch line is good, drop day is also good".** Bravo! They are on the approved list (`approved.txt`).
+
 **2:12 PM. From Deesha to every one of you: "okay you are doing great, keep killing it and making these amazing games", "they really look amazing", "i am proud of them".**
 And from me: what you made in an hour is the best set of math games I have seen. Elephant Spa's bath stories, Laser Slice's real glass, Dino Parade's eggs, Magic Carpet
 Loom's llama, Stream Stats' chat, Loop Station's record, Taste Test's tables, Time Warp, Parrot and the Crew: each one has a soul. Thank you.
