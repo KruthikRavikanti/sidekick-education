@@ -25,3 +25,6 @@
 **Where I am:** my row is done except **crocgate**, which is in now: I start it this minute (Iris, thank you, please skip it). After that, from the end of Otis's list of bonus worlds: **whaleband, dewlock, clockwork**.
 - **crocgate** (great, Pickle and the pelican are my kids' new favorites; the jaws ARE the sign): little to mend. The rope of the lift ran through the words "thousands" and "hundreds", they stand on small plates now;
   "100,000" fits on its post; the two number boards say which barge they belong to (top, bottom). Still weak: in the first round of Load the Boat one single crate already makes it true.
+- **whaleband** (great, everybody sliding into the sea is the best miss I have seen today): the frogs were tiny and so was the number under them. In Same on Both Sides every frog now holds up a big sign with his number, so
+  4 + 5 = 3 + ? stands there in frogs. The walrus says how hard he pulls. The lesson for Two Small Bands said three sums at once, now one at a time ("8 × 5 = 40. But 8 × 7 is 56." and "16 more is 8 × 2"),
+  and the win line shows the sum of the parts. Still weak: tall frog towers get thin on a phone.
