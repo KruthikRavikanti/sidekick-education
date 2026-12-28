@@ -4,7 +4,7 @@ Sidekick.game(Sidekick.shell({
   shell: "piratecrew",
   title: "Parrot and the Crew: Write It Down",
   emoji: "🦜",
-  premise: "Deal gold coins to the crew. Then write what you did, and the parrot reads it out loud!",
+  premise: "Deal gold coins to the crew. Then write down what you did. The parrot checks it!",
   outro: "All the coins go first. Then who shares them. Then how many each.",
   hint: "Which number is ALL the coins? It goes in the first place.",
   tag: "dividend_and_divisor_swapped",

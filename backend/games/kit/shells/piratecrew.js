@@ -71,6 +71,8 @@
   /* ------------------------------------------------------------ the jobs. Each has its own words, checks and scene */
   // a little reason for every sum. It changes from round to round
   var tale = function (G, l) { return l[G.index % l.length]; };
+  // a times, divide or equals sign that nobody can mix up with a plus
+  function opMark(x, y, op) { var s = D.circ(x, y, 4.3, '#14406b'), b = 'stroke-linecap="round"'; return s + (op === '=' ? D.line(x - 2, y - 1, x + 2, y - 1, '#fff', 1.1, b) + D.line(x - 2, y + 1.1, x + 2, y + 1.1, '#fff', 1.1, b) : op === '÷' ? D.line(x - 2.3, y, x + 2.3, y, '#fff', 1, b) + D.circ(x, y - 2.1, 0.85, '#fff') + D.circ(x, y + 2.1, 0.85, '#fff') : D.line(x - 1.7, y - 1.7, x + 1.7, y + 1.7, '#fff', 1.1, b) + D.line(x - 1.7, y + 1.7, x + 1.7, y - 1.7, '#fff', 1.1, b)); }
   var JOB = {};
   // ---- deal the coins, then build the sentence on the plank
   JOB.write = {
@@ -173,7 +175,7 @@
             SX.forEach(function (x, i) { if (!d.s[j][i] && !won) b += D.rect(x - 7, y - 6, 14, 12, 'rgba(255,255,255,.28)', 2.4, 'stroke="#fff" stroke-width=".5" stroke-dasharray="1.5 1.2"'); });
             if (j < r.given) d.s[j].forEach(function (l, i) { b += '<g transform="translate(' + (SX[i] - 7) + ' ' + (y - 6.6) + ')">' + body(l).replace(/^<svg[^>]*>|<\/svg>$/g, '') + '</g>'; });
             b += D.path('M1.500 ' + (y + 6) + 'h70q-2.500 6.400 -8 6.400h-52q-6 0 -10 -6.400z', g.url, 'stroke="rgba(40,15,5,.35)" stroke-width=".4"') + D.rect(1.5, y + 5.6, 70, 1.500, '#fff3d6', 0.7);
-            b += D.text(24, y + 3, op, 8.6, '#ffffff', 'middle', '#14406b') + D.text(49, y + 2.8, '=', 8.6, '#ffffff', 'middle', '#14406b');
+            b += opMark(24.5, y + 1.6, op) + opMark(49.5, y + 1.6, '=');
             o += g.def + '<g transform="rotate(' + a + ' 37 ' + (y + 8) + ')"' + '>' + b + '</g>' + D.path('M-1 ' + (y + 11.4) + 'q5 -1.700 10 0t10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0v3.400H-1z', 'rgba(255,255,255,.26)');
           });
           var R = turn ? r.b : r.a, C = turn ? r.a : r.b; o += grid(86.5, 57, R, C); o += D.text(86.5, 80.6, R + ' rows', 4.2, '#fff', 'middle', '#14406b') + D.text(86.5, 85.2, 'of ' + C, 4.2, '#fff', 'middle', '#14406b');
@@ -194,12 +196,12 @@
 
   // ---- how many each? The parrot climbs the mast to say it, then the coins are dealt
   JOB.each = {
-    lesson: function (r) { return r.q > 5 ? ['Think: ' + r.c + ' times what makes ' + r.t + '?', { at: 5, say: '5 each uses ' + r.c * 5 + ' coins. ' + (r.t - r.c * 5) + ' are left. Keep going!' }, { at: r.q, say: r.q + ' each: ' + r.c + ' × ' + r.q + ' = ' + r.t + '. All gone!' }] : ['Think: ' + r.c + ' times what makes ' + r.t + '?', { at: 1, say: '5 each would need ' + r.c * 5 + '. So stop at ' + (r.q === 5 ? 5 : 'less than 5') + '.' }, { at: r.q, say: r.c + ' × ' + r.q + ' = ' + r.t + '. Just right!' }]; },
+    lesson: function (r) { return r.q > 5 ? ['Think: ' + r.c + ' times what makes ' + r.t + '?', { at: 5, say: '5 each uses ' + r.c * 5 + ' coins. ' + (r.t - r.c * 5) + ' are left. Keep going!' }, { at: r.q, say: r.q + ' each: ' + r.c + ' × ' + r.q + ' = ' + r.t + '. All gone!' }] : ['Think: ' + r.c + ' times what makes ' + r.t + '?', { at: 1, say: '5 each would need ' + r.c * 5 + ' coins. ' + (r.q === 5 ? 'Stop there!' : 'Too many! Stay lower.') }, { at: r.q, say: r.c + ' × ' + r.q + ' = ' + r.t + '. Just right!' }]; },
     read: function (o, name) { var t = o.each[0], c = o.each[1], q = t / c; if (!int(t, 2, 100) || !int(c, 2, 10) || !int(q, 1, 10)) fail('piratecrew', name + ' needs `each`: [coins, pirates] that shares evenly, 1 to 10 each'); if (!int(o.trap, 1, 10) || o.trap === q) fail('piratecrew', name + ' needs a `trap` from 1 to 10 that is not the answer'); return { t: t, c: c, q: q, trap: o.trap }; },
     data: function () { return { n: 0 }; }, action: 'Deal!',
     say: function () { return 'Drag the parrot up the mast. Each step is one coin each.'; },
     how: function () { return ['The parrot shows how many coins EACH pirate gets.', { at: 2, say: 'One step up is one more coin for everybody.' }]; },
-    ask: function (r, G) { return r.c + ' pirates ' + tale(G, ['want new hats', 'cleaned the deck', 'found a cave', 'want ice cream', 'fixed the sail']) + '. They share ' + r.t + ' coins. How many each?'; },
+    ask: function (r, G) { return r.c + ' pirates ' + tale(G, ['want new hats', 'swept the deck', 'found a cave', 'want ice cream', 'fixed the sail']) + '. They share ' + r.t + ' coins. How many each?'; },
     win: function (r) { return r.t + ' ÷ ' + r.c + ' = ' + r.q + ', because ' + r.c + ' × ' + r.q + ' = ' + r.t + '.'; },
     why: function (r) { return 'Think: ' + r.c + ' times what is ' + r.t + '? ' + r.c + ' × 5 = ' + r.c * 5 + '. Now go ' + (r.q < 5 ? 'down.' : 'up.'); },
     steps: function (r, slip) { return [{ tap: 'up', times: slip ? r.trap : r.q }]; }, check: function (r, d) { return d.n === r.q; }, trap: function (r, d) { return d.n === r.trap; },
@@ -240,7 +242,7 @@
     action: function (r) { return r.k === 'rope' ? 'Throw the ropes!' : r.k === 'pour' ? 'Pour!' : 'Build the bridge!'; },
     say: function (r) { return r.k === 'rope' ? 'Drag the flag to where the last rope will end.' : r.k === 'pour' ? 'Line up just enough buckets to fill the barrel.' : 'Stack just enough planks to reach the island.'; },
     how: function (r) { return r.k === 'rope' ? ['This is one rope. We lay them end to end.', { at: 1, say: 'Put the flag where the LAST rope will stop.' }] : r.k === 'pour' ? ['The red line is full. The number on a bucket is what it pours.', { at: 1, say: 'Line up just enough buckets.' }] : ['The pirate wants to cross. This is one plank.', { at: 1, say: 'Stack just enough planks to reach the island.' }]; },
-    ask: function (r, G) { return r.k === 'rope' ? tale(G, ['Save the duck!', 'A tightrope to the party!', 'Save the duck!']) + ' ' + r.a + ' ropes, ' + feet(r, r.b) + ' each, end to end. How far?' : r.k === 'pour' ? tale(G, ['Bath day!', 'Lemonade!', 'Soup for all!', 'Whale bath!']) + ' ' + r.a + ' liters. A bucket pours ' + r.b + '. How many buckets?' : 'Cake on the island, ' + feet(r, r.a) + ' away! Planks are ' + feet(r, r.b) + '. How many?'; },
+    ask: function (r, G) { return r.k === 'rope' ? tale(G, ['Save the duck!', 'Party time!', 'Save the duck!']) + ' ' + r.a + ' ropes, ' + feet(r, r.b) + ' each, end to end. How far?' : r.k === 'pour' ? tale(G, ['Bath day!', 'Lemonade!', 'Soup for all!', 'Whale bath!']) + ' ' + r.a + ' liters. A bucket pours ' + r.b + '. How many buckets?' : 'Cake, ' + feet(r, r.a) + ' away! A plank is ' + feet(r, r.b) + '. How many planks?'; },
     win: function (r) { return r.k === 'rope' ? r.a + ' ropes of ' + r.b + ' is ' + r.a + ' × ' + r.b + ' = ' + feet(r, r.ans) + '.' : r.k === 'pour' ? feet(r, r.a) + ' ÷ ' + r.b + ' = ' + r.ans + ' buckets.' : feet(r, r.a) + ' ÷ ' + r.b + ' = ' + r.ans + ' planks.'; },
     why: function (r) { return r.k === 'rope' ? 'Every rope adds ' + r.b + ' more. Count ' + r.a + ' ropes, not ' + r.a + ' feet.' : r.k === 'pour' ? 'Every bucket adds ' + r.b + '. Count by ' + r.b + 's up to ' + r.a + '.' : 'Every plank adds ' + r.b + '. Count by ' + r.b + 's up to ' + r.a + '.'; },
     steps: function (r, slip) { var v = slip ? r.trap : r.ans, out = []; if (r.k !== 'rope') return [{ tap: 'more', times: v }]; if (Math.floor(v / r.b)) out.push({ tap: 'moreBig', times: Math.floor(v / r.b) }); if (v % r.b) out.push({ tap: 'more', times: v % r.b }); return out; },
@@ -254,7 +256,7 @@
       if (rope) { X.key('lessBig', '−' + r.b, 14, 21, false, r.b + ' less', move(-r.b), 5, 107); X.key('less', '−1', 38, 21, false, '1 less', move(-1), 5, 107); X.key('more', '+1', 62, 21, false, '1 more', move(1), 5, 107); X.key('moreBig', '+' + r.b, 86, 21, true, r.b + ' more, one rope', move(r.b), 5, 107);
         K.touch(st, { x: 5, y: 50, w: 93, h: 36, z: 8, on: function () { return X.started() && !X.won(); }, value: function () { return d.n; }, want: function (px) { return Math.max(0, Math.min(r.cap, Math.round((px - x0) / u))); }, set: function (v) { d.n = v; d.moved = v > 0; laid = 0; out = false; sound('tick'); X.wave += 1; X.say(X.askFor()); X.draw(); st.changed(); } }); }
       else { X.key('less', '−1', 30, 30, false, 'One less', move(-1), 5, 107); X.key('more', pour ? '+1 bucket' : '+1 plank', 68, 40, true, pour ? 'One more bucket' : 'One more plank', move(1), 4.8, 107);
-        K.touch(st, { x: pour ? 48 : 4, y: pour ? 40 : 80, w: pour ? 50 : 92, h: pour ? 54 : 18, z: 8, on: function () { return X.started() && !X.won(); }, tap: function () { return null; }, right: 'more', up: 'more', left: 'less', down: 'less' }); }
+        K.touch(st, { x: pour ? 48 : 4, y: pour ? 40 : 80, w: pour ? 50 : 92, h: pour ? 54 : 18, z: 8, on: function () { return X.started() && !X.won(); }, tap: function (x, y) { if (!pour) return Math.abs(x - 50) < r.b * u / 2 + 5 ? 'more' : null; var i, q; for (i = 0; i <= Math.min(d.n, 11); i++) { q = spot(i); if (Math.abs(x - q[0]) < 6.3 && Math.abs(y - q[1]) < 8) return i === d.n ? 'more' : i === d.n - 1 ? 'less' : null; } return null; }, right: 'more', up: 'more', left: 'less', down: 'less' }); }
       var plankAt = function (x, y, w, i, more) { return D.rect(x, y + 0.6, w, 2.8, '#6f3d18', 0.6, more) + D.rect(x, y, w, 2.6, i % 2 ? '#d89a57' : '#c2803f', 0.6, more) + D.circ(x + 1, y + 1.3, 0.3, '#5b2c10') + D.circ(x + w - 1, y + 1.3, 0.3, '#5b2c10'); };
       // a ship's bow on the left with a pirate on it. wx: where the pirate walks to
       var ship = function (x, y, z, mood, wx, wy) { return P.at(x, y, z, '<path d="M-3 -7h15q4 0 3 4 -3 9 -10 9h-8z" fill="#8a4f22"/><path d="M-3 -1h15.600M-3 3h12" stroke="#6f3d18" stroke-width=".5"/><path d="M-3 -8.200h18v2h-18z" fill="#d89a57"/><path d="M2 -8v-23" stroke="#6f3d18" stroke-width="1.300"/><path d="M3 -29q11 5 7 17H3z" fill="#fff6e0"/><path d="M3.600 -25q5 1.500 7.400 3.500M3.600 -20q5 1 8 2.600" stroke="' + CLOTH[X.memo.kind] + '" stroke-width="1.400" fill="none"/><path d="M2 -31l-5 1.800 5 1.800z" fill="' + CLOTH[X.memo.kind] + '"/>') + (wx == null ? pir(x + 9 * z, y - 8 * z, 0.86, 1, mood) : pir(wx, wy + 5, 0.95, 1, 'happy', 'class="k-bob" style="animation-duration:.5s"')); };
@@ -276,10 +278,11 @@
           } else if (pour) {
             // the glass barrel with its line, and the buckets on the pier
             var bx = 25, bw = 34, bot = 94, H = 50, lv = Math.min(1.12, (won ? r.a : laid * r.b) / r.a), ly = bot - 1 - H * 1, w1 = P.grad(['#8fe3ff', '#2f9fe0']); o += w1.def + D.rect(bx - bw / 2, bot - H - 9, bw, H + 9, 'rgba(255,255,255,.28)', 4, 'stroke="#fff" stroke-width=".9"') + (lv > 0 ? D.path('M' + (bx - bw / 2 + 1) + ' ' + (bot - 1 - H * lv) + 'q4 -1.600 8 0t8 0 8 0 8 0V' + (bot - 4) + 'q0 3 -3 3h-26q-3 0 -3 -3z', w1.url) : '');
-            o += D.rect(bx - bw / 2 - 1, bot - H - 10, bw + 2, 3, '#8a4f22', 1) + D.rect(bx - bw / 2 - 1, bot - 8, bw + 2, 2.4, '#8a4f22', 1) + D.line(bx - bw / 2 + 1, ly, bx + bw / 2 - 1, ly, '#ff5d73', 0.8, 'stroke-dasharray="2 1.4"') + D.text(bx, ly - 1.6, feet(r, r.a), 4.6, '#fff', 'middle', '#a8203a');
+            o += D.rect(bx - bw / 2 - 1, bot - H - 10, bw + 2, 3, '#8a4f22', 1) + D.rect(bx - bw / 2 - 1, bot - 8, bw + 2, 2.4, '#8a4f22', 1) + D.line(bx - bw / 2 + 1, ly, bx + bw / 2 - 1, ly, '#ff5d73', 0.8, 'stroke-dasharray="2 1.4"') + D.text(won ? bx + 5.4 : bx, ly - 1.8, feet(r, r.a), 4.6, '#fff', 'middle', '#a8203a');
             if (hlp || won || laid) for (i = 1; i < r.ans; i++) o += D.line(bx - bw / 2 + 1, bot - 1 - H * i / r.ans, bx - bw / 2 + 7, bot - 1 - H * i / r.ans, '#fff', 0.6) + (hlp || won ? D.text(bx - bw / 2 + 11.500, bot + 0.6 - H * i / r.ans, i * r.b, 3.8, '#fff', 'middle', '#14406b') : '');
-            if (won) o += '<g class="k-bob">' + D.pic(['🦆', '🍋', '🥕', '🐳'][X.index % 4], bx, bot - H - 5.6, 14) + '</g>';
+            if (won) o += '<g class="k-bob">' + D.pic(['🦆', '🍋', '🥕', '🐳'][X.index % 4], bx - 10.6, bot - H - 3.4, 12) + '</g>';
             for (i = 0; i < d.n; i++) { var q = spot(i), used = i < laid || won; o += '<g' + (used ? ' opacity=".45" transform="rotate(-70 ' + q[0] + ' ' + q[1] + ')"' : i === d.n - 1 && !fx.calm ? ' class="k-pop"' : '') + '>' + D.pic('🪣', q[0], q[1], 12) + (used ? '' : D.text(q[0], q[1] + 4.6, r.b, 4.6, '#fff', 'middle', '#14406b')) + '</g>'; }
+            if (!laid && !won && d.n < 12) { var nx = spot(d.n); o += D.rect(nx[0] - 5, nx[1] - 5.4, 10, 11, 'rgba(255,255,255,.22)', 2.4, 'stroke="#fff" stroke-width=".5" stroke-dasharray="1.4 1.1"') + D.line(nx[0] - 2, nx[1], nx[0] + 2, nx[1], '#fff', 1) + D.line(nx[0], nx[1] - 2, nx[0], nx[1] + 2, '#fff', 1); }
             sign.set(d.n + (d.n === 1 ? ' bucket' : ' buckets'), '', 4.8);
           } else {
             // ship on the left, island on the right, the water between is drawn to scale
@@ -306,8 +309,8 @@
     }
   };
 
-  // the voice cannot say × ÷ −, so a lesson uses words
-  function aloud(l) { var f = function (t) { t = t.replace(/\s*×\s*/g, ' times ').replace(/\s*÷\s*/g, ' divided by ').replace(/−\s*/g, 'minus ').replace(/^\s+/, ''); return t.charAt(0).toUpperCase() + t.slice(1); }; return l.map(function (q) { return typeof q === 'object' ? { at: q.at, say: f(q.say) } : f(q); }); }
+  // the lines of a lesson, each with a capital first
+  function aloud(l) { var f = function (t) { return t.charAt(0).toUpperCase() + t.slice(1); }; return l.map(function (q) { return typeof q === 'object' ? { at: q.at, say: f(q.say) } : f(q); }); }
 
   S.shell.add('piratecrew', function (spec) {
     SEA = SEAS[spec.sea] ? spec.sea : 'noon'; var first = (spec.rounds || [])[0] || {}; DECK = !!(first.write || first.each);
