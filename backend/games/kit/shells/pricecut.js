@@ -13,7 +13,7 @@
   'use strict';
   var S = (typeof window !== 'undefined' ? window : globalThis).Sidekick; if (!S || !S.shell) return;
   var K = S.shell.kit, D = K.D, P = K.P, fx = K.fx, fail = K.fail, sound = K.sound;
-  var T = K.look('pricecut', { sound: 'chip|-3', fx: 'whoosh', host: '👟', sleek: { bg: ['#14121f', '#2b2150'], acc: '#ff5a36', acc2: '#8f7bff', pattern: 'diag', crew: { style: 'beanie', gear: 'phones', skin: '#8d5a3b', top: '#8f7bff' } } });
+  var T = K.look('pricecut', { sound: 'chip|-3', fx: 'whoosh', host: '👟', sleek: { bg: ['#14121f', '#2b2150'], acc: '#ff5a36', acc2: '#8f7bff', pattern: 'diag', crew: { style: 'beanie', gear: 'phones', skin: '#8d5a3b', top: '#8f7bff' } }, art: function (p) { return '<text x="50" y="' + (p.top - 3.4) + '" font-size="13.2" font-weight="700" letter-spacing="-.4" text-anchor="middle" fill="#ff5a36" font-family="Lexend,Fredoka,sans-serif">DROP DAY</text>'; } });
   var INKS = [['#ff5a36', '#ffd9cf'], ['#36c5f0', '#d6f4ff'], ['#ffd23f', '#fff4cc'], ['#4ade80', '#dcfce7'], ['#f472b6', '#fde2f1'], ['#e5e7eb', '#6b7280']];
   // a drawn sneaker, side on: 40 wide, 22 tall, centered on x, standing on y
   var kick = function (x, y, s, c, more) {
@@ -103,7 +103,7 @@
       check: function (r, d) { return r.job ? r.job.check(r, d) : d.n === r.ans; }, trap: function (r, d) { return r.job ? r.job.trap(r, d) : d.n === r.trap; }, ready: function (r, d) { return r.job ? r.job.ready(r, d) : d.moved; },
       scene: function (X) {
         var r = X.r, st = X.stage, d = X.d, V = K.view(X, 0, 26, 100, 72, 3, true), laces = 0, cut = false, x0 = 9, full = 82, u = full / r.top, by = 74, sign = r.job ? null : K.readout(X, 50, 61, 44, 10);
-        var queue = st.sprite({ html: '', w: 52, h: 5, x: 29, y: 3.8, z: 6, label: 'People in line' }); queue.el.style.pointerEvents = 'none'; var crowd = function () { queue.set({ html: '<div style="font:600 3.5cqw/1 Lexend,sans-serif;color:' + T.soft + ';display:flex;align-items:center;gap:1.4cqw;height:100%"><i style="width:2cqw;height:2cqw;border-radius:50%;background:' + T.acc + '"></i>IN LINE&nbsp; ' + LINE[X.index + (X.won() ? 1 : 0)] + '</div>', w: 52, h: 5 }); };
+        var queue = st.sprite({ html: '', w: 52, h: 5, x: 34, y: 3.6, z: 6, label: 'People in line' }); queue.el.style.pointerEvents = 'none'; var crowd = function () { queue.set({ html: '<div style="font:600 3.5cqw/1 Lexend,sans-serif;color:' + T.soft + ';display:flex;align-items:center;gap:1.4cqw;height:100%"><i style="width:2cqw;height:2cqw;border-radius:50%;background:' + T.acc + '"></i>IN LINE&nbsp; ' + LINE[X.index + (X.won() ? 1 : 0)] + '</div>', w: 52, h: 5 }); };
         X.play({ html: '<div style="width:100%;height:100%"></div>', w: 70, h: 40, x: 50, y: 52, label: 'The sneaker', hand: [62, 58], onTap: function (n) { laces = n; fx.boom(st, 'spark', 46 + n * 3, 44, { colors: [INKS[X.memo.kind][0], '#ffffff'], n: 16 }); } });
         var H = r.job ? r.job.scene(X, V) : null;
         if (!H) {

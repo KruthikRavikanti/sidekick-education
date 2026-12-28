@@ -14,3 +14,13 @@
 - Resale Watch (7.RP.A.3-1): new job `was` / `now`. Hook a percent tape on the old or the new price and read the change on it. Up, down and 100% up.
 - Percent Off kept as it was, plus an "in line" counter and grandma lines for every game in the world.
 - Weak: on a 200-box wall a box is only 3.9 units wide, so a finger lands near, not on, the box (the + 1 and − 1 keys fix it). Resale Watch never goes past 100% up.
+
+## Power Bank (powerbank.js), 5 games
+- Find the Whole (6.RP.A.3-5): pull a battery until a fixed charge is the right percent of it. Too small and it pops.
+- Percent Error (7.RP.A.3-3): plug a ring into the guess or the real battery; the miss is an arc on it. A perfect guess (0%) is in there.
+- One Move (7.EE.A.2-1): p + 0.05p against one battery, 1.05p. Tap p to try other prices. Two rounds take the form apart again.
+- Pack It to Answer (7.EE.A.2-2): same modules, two packings, two forms; the question decides which packing.
+- The Converter (7.EE.B.3-1): slide to what 10% of $12 is, or to 1/2 of an inch, then set how many.
+- Magazine look: a masthead in the empty strip above the stage. Launch Line and Drop Day got one too.
+- Weak: The Converter does the last multiplication or division for the child. In One Move a child can match lengths by eye without reading the form.
+  Pack It has only two packings, so a second try after a miss is easy. A toaster is the running joke.

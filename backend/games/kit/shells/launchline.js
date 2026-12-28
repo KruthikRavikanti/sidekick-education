@@ -17,6 +17,7 @@
   var T = K.look('launchline', { sound: 'pluck|2', fx: 'zing', host: '🛰', sleek: { bg: ['#04121d', '#0c3a45'], acc: '#c9ff3b', acc2: '#ff4f7b', pattern: 'none', crew: { style: 'locs', gear: 'visor', skin: '#8d5a3b', top: '#ff4f7b' } }, art: function (p) {
     var T0 = p.T, y = p.top + 100, g = P.grad(['#04121d', '#0a2c3a', '#1f5a5c', '#ff7a5c']), s = g.def + '<rect width="100" height="' + T0 + '" fill="' + g.url + '" opacity=".75"/>', i, x = 0, w, h;
     s += '<g opacity=".05" font-family="Lexend,Fredoka,sans-serif" font-weight="700" fill="#ffffff"><text x="-2" y="' + (p.top + 62) + '" font-size="46" letter-spacing="-3">0,0</text></g>';
+    s += '<text x="50" y="' + (p.top - 3.4) + '" font-size="13.2" font-weight="700" letter-spacing="-.7" text-anchor="middle" fill="#ffffff" opacity=".94" font-family="Lexend,Fredoka,sans-serif">LAUNCH LINE</text>';
     for (i = 0; i < 46; i++) s += D.circ(p.rnd() * 100, p.rnd() * (p.top + 25), 0.12 + p.rnd() * 0.3, '#ffffff', 'opacity="' + (0.3 + p.rnd() * 0.6).toFixed(2) + '"');
     for (i = 0; x < 100; i++) { w = 6 + p.rnd() * 7; h = 5 + p.rnd() * 12; s += D.rect(x, y - h, w + 0.4, T0, '#12404c', 0.4); x += w; }
     x = -2; for (i = 0; x < 100; i++) { w = 7 + p.rnd() * 8; h = 1 + p.rnd() * 7; s += D.rect(x, y - h + 5, w + 0.3, T0, '#061a24', 0.4); for (var r = 0; r < 9; r++) for (var c = 0; c < Math.floor(w / 2.6); c++) if (p.rnd() < 0.3) s += D.rect(x + 1 + c * 2.5, y - h + 7 + r * 4, 1.1, 1.6, p.rnd() < 0.2 ? '#ff4f7b' : '#ffd98a', 0.2, 'opacity=".55"'); x += w; }
@@ -97,7 +98,7 @@
       scene: function (X) {
         var r = X.r, st = X.stage, d = X.d, V = K.view(X, 0, 26, 100, 74, 3, true), power = 0, fired = false, C = GLOW[X.memo.kind], live = function () { return X.started() && !X.won(); }, kind = r.kind, i;
         var q = kind === 'rule' ? plane(40, 91, 56, 41, r.g, r.axes) : kind === 'say' ? plane(14, 63.5, 82, 34, r.g, r.axes) : plane(39, 92, 57, 62, r.g, r.axes);
-        var crowd = X.stage.sprite({ html: '', w: 56, h: 5, x: 32, y: 3.6, z: 6, label: 'People watching' }); crowd.el.style.pointerEvents = 'none';
+        var crowd = X.stage.sprite({ html: '', w: 56, h: 5, x: 36, y: 3.6, z: 6, label: 'People watching' }); crowd.el.style.pointerEvents = 'none';
         var seen = function () { var n = [0.4, 2.1, 6.8, 19, 52, 140][X.index + (X.won() ? 1 : 0)]; crowd.set({ html: '<div style="font:600 3.5cqw/1 Lexend,sans-serif;color:' + T.soft + ';display:flex;align-items:center;gap:1.4cqw;height:100%"><i style="width:2cqw;height:2cqw;border-radius:50%;background:' + T.acc2 + '"></i>LIVE&nbsp; ' + n + 'K watching</div>', w: 52, h: 5 }); };
         X.play({ html: '<div style="width:100%;height:100%"></div>', w: 70, h: 40, x: 50, y: 60, label: 'The first drone', hand: [60, 76], onTap: function (n) { power = n; fx.boom(st, 'spark', 50, 70 - n * 8, { colors: C, n: 10 + n * 10 }); } });
         var go = function (fn) { return function () { fired = false; fn(); }; }, nudge = function (p, ax, dv, max) { var v = nice(p[ax] + dv); if (v < 0 || v > max) { sound('no'); return; } p[ax] = v; d.moved = true; sound('tick'); };
