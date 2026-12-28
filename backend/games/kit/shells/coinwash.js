@@ -77,6 +77,8 @@
     });
     return function (id, x, y, w, h, label) { st.zone({ id: id, x: x, y: y, w: w, h: h, look: 'ghost', layout: 'free', label: label, showLabel: false, onDrop: function (sp) { sp.home(); put(sp.kind, sp); X.draw(); } }); };
   };
+  // a touch area that is live the moment the warm-up ends (the shared timer would take up to 140 ms and could swallow a tap)
+  var touch = function (X, o) { var el = K.touch(X.stage, o); if (el) (X.areas = X.areas || []).push(el); return el; }, wake = function (X) { return function () { (X.areas || []).forEach(function (el) { el.style.pointerEvents = 'auto'; }); }; };
   var letters = function (l, ok) { return Array.isArray(l) && l.length && l.every(function (t) { return ok.indexOf(t) >= 0; }); };
 
   var MODES = {
@@ -139,7 +141,7 @@
         var pan = function (side) { return 78 + side * Math.sin(tilt() * Math.PI / 180) * 26; };
         K.hot(X, 'add', 73, 105.5, 44, 14, 'Add one penny', function () { if (d.n >= cap) { sound('no'); return; } last = d.n; d.n += 1; d.moved = true; free = false; sound('pop'); var q = spot(last); fx.fly(st, '', [73, 104], [q[0], pan(1) + q[1]], { html: svg(coin('p', 0, 0, 1)), size: 9, ms: 320, high: 10 }); if (X.teach >= 1 || X.help) fx.note(st, q[0], pan(1) + q[1] - 7, d.n, '#fff3b0'); });
         X.key('off', 'Take one off', 25, 38, false, 'Take one penny off', function () { if (!d.n) { sound('no'); return; } d.n -= 1; d.moved = d.n > 0; last = -1; free = false; sound('tick'); }, 4.2, 105.5, 13);
-        K.touch(st, { x: 52, y: 40, w: 45, h: 73, z: 11, on: function () { return X.started() && !X.won(); }, tap: function (x, y) { return y > 92 ? 'add' : 'off'; }, up: 'add', left: 'add', right: 'add', down: 'off' });
+        touch(X, { x: 52, y: 40, w: 45, h: 73, z: 11, on: function () { return X.started() && !X.won(); }, tap: function (x, y) { return y > 92 ? 'add' : 'off'; }, up: 'add', left: 'add', right: 'add', down: 'off' });
         return {
           draw: function () { if (!X.started()) return ''; var a = tilt(), i, wood = P.grad(['#d9a066', '#a86f3c']), brass = P.grad(['#ffe6a0', '#d9a43a']), L = pan(-1), R = pan(1), s = wood.def + brass.def;
             s += D.oval(50, 97, 24, 2, 'rgba(10,50,60,.3)') + D.path('M38 97q1 -5 9 -6v-39h6v39q8 1 9 6z', wood.url, 'stroke="#7a4a2a" stroke-width=".5"') + '<g transform="rotate(' + a.toFixed(2) + ' 50 50)">' + D.rect(22, 48.2, 56, 3.6, brass.url, 1.8, 'stroke="#9a6d1c" stroke-width=".4"') + '</g>' + D.circ(50, 50, 4, brass.url, 'stroke="#9a6d1c" stroke-width=".5"');
@@ -277,7 +279,7 @@
         X.play({ html: svg(coin(c, 0, 0, 1) + mud(RAD[c], 3), 9), w: 46, h: 46, x: 50, y: 66, label: 'A very muddy coin', hand: [58, 78], onTap: function (n, sp) { lv = 3 - n; sp.set({ html: svg(coin(c, 0, 0, 1) + mud(RAD[c], lv), 9), w: 46, h: 46 }); fx.boom(st, 'splash', 50, 64, { n: 22, colors: ['#8a5c38', '#6b4226', '#d7f5ff', '#ffffff'] }); fx.boom(st, 'bubble', 50, 66, { n: 10 }); } });
         hooks = MODES[X.r.kind].scene(X, V); fx.weather(st, SKY === 'snow' ? 'snow' : 'bubbles', { rate: 0.45, z: 2 });
         var draw = hooks.draw, win = hooks.win;
-        hooks.draw = function () { V.set(rope(X) + (X.started() ? draw() : X.step() ? D.oval(50, 86, 20, 2.4, 'rgba(10,50,60,.28)') : D.oval(50, 86, 20, 2.4, 'rgba(10,50,60,.28)') + '<g class="k-bob">' + P.at(50, 66, 2.55, mud(RAD.q, 3)) + '</g>' + D.circ(22, 80, 4, 'rgba(255,255,255,.5)', 'stroke="#fff" stroke-width=".4"') + D.circ(79, 74, 3, 'rgba(255,255,255,.5)', 'stroke="#fff" stroke-width=".4"') + D.circ(75, 82, 4.6, 'rgba(255,255,255,.5)', 'stroke="#fff" stroke-width=".4"'))); };
+        hooks.begin = wake(X); hooks.draw = function () { V.set(rope(X) + (X.started() ? draw() : X.step() ? D.oval(50, 86, 20, 2.4, 'rgba(10,50,60,.28)') : D.oval(50, 86, 20, 2.4, 'rgba(10,50,60,.28)') + '<g class="k-bob">' + P.at(50, 66, 2.55, mud(RAD.q, 3)) + '</g>' + D.circ(22, 80, 4, 'rgba(255,255,255,.5)', 'stroke="#fff" stroke-width=".4"') + D.circ(79, 74, 3, 'rgba(255,255,255,.5)', 'stroke="#fff" stroke-width=".4"') + D.circ(75, 82, 4.6, 'rgba(255,255,255,.5)', 'stroke="#fff" stroke-width=".4"'))); };
         hooks.win = function () { win(); if (X.index === X.total - 1) X.sk.after(900, function () { fx.finale(X, ['#8fdcff', '#fff3b0', '#ff9f7a']); }); };
         return hooks;
       }

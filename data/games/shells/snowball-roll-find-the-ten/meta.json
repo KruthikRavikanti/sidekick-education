@@ -1,0 +1,9 @@
+{
+  "subskillId": "1.OA.A.2-2",
+  "title": "Snowball Roll: Find the Ten",
+  "emoji": "✨",
+  "premise": "Roll two snowballs together. A pair that makes 10 turns to gold!",
+  "idea": "Three numbered snowballs lie in the snow, each with a ring of ten places partly filled. The child drags one into another. 7 and 3 close the ring and turn into one smooth gold 10; 7 and 5 make a lumpy 12 that wobbles. Balls can be broken apart, so trying is cheap and the 10 is worth hunting for.",
+  "author": "Claude (shell)",
+  "shell": "snowroll"
+}
