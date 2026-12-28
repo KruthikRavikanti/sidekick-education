@@ -63,7 +63,7 @@
       return {
         how: how, lines: lines, askNow: function () { return askText; }, gated: gate, comeBack: function () { again = true; this.back = true; },   // after a lesson: no opening step this time, and the help stays on
         id: 'order' + (index + 1), phase: solo ? 'solo' : 'guided', action: see ? 'Serve!' : 'Pour!', scene: 'paper', height: 126,
-        say: o.say || (solo ? 'Last order. You can do it!' : gate ? 'First make a smoothie! Then put the clip at the top.' : see ? 'Change the marks. Slide the clip to the top.' : 'Guess first! Set the clip, then pour.'),
+        say: o.say || (solo ? 'Last order. You can do it!' : gate ? 'Pick a fruit! Then blend it. Then change the marks. Slide the clip to the top.' : see ? 'Change the marks. Slide the clip to the top.' : 'Guess first! Set the clip, then pour.'),
         hints: hints.slice(0, 3),
         win: solo ? '' : str(o.win || ('Yes! {' + r.a + '/' + r.b + '} + {' + r.c + '/' + r.d + '} = {' + r.num + '/' + r.den + '}.')),
         setup: function (stage, sk) {
@@ -98,13 +98,14 @@
           var jugHtml = function () {
             var A = FRUITS[fruit], Bc = B(), ha = poured ? r.a / r.b * JH : 0, hb = poured ? r.c / r.d * JH : 0, i, marks = '', showClip = teach >= 1 || help;
             for (i = 0; i <= m; i++) marks += '<span style="position:absolute;left:0;right:0;bottom:' + (i / m * JH).toFixed(3) + 'cqw;height:0;border-top:.35cqw solid rgba(5,74,41,' + (i === 0 || i === m ? 0.9 : 0.55) + ')"></span>';
-            var lab = function (h, base, a, b) { return teach >= 2 && poured && h > 5 ? '<span style="position:absolute;left:50%;transform:translateX(-50%);bottom:' + (base + h / 2 - 2.6).toFixed(2) + 'cqw;color:#ffffff;text-shadow:0 .2cqw .4cqw rgba(0,0,0,.45)">' + frac(a, b, 3) + '</span>' : ''; };
+            // the name of each pour: dark on a white tag, above the marks, so it reads on every fruit
+            var lab = function (h, base, a, b) { var q = Math.min(3.6, (h - 2) / 2.5); return teach >= 2 && poured && h > 5 ? '<span style="position:absolute;left:50%;transform:translate(-50%,50%);bottom:' + (base + h / 2).toFixed(2) + 'cqw;padding:.4cqw 1.6cqw;border-radius:1.4cqw;background:#ffffff;color:' + INK + ';line-height:0">' + frac(a, b, q.toFixed(2)) + '</span>' : ''; };
             return '<div style="position:relative;width:100%;height:100%">'
               + '<div style="position:absolute;left:' + (38 - JW / 2) + 'cqw;top:4cqw;width:' + JW + 'cqw;height:' + JH + 'cqw;box-sizing:content-box;border:.5cqw solid ' + K.EDGE + ';border-top:none;border-radius:0 0 3cqw 3cqw;background:rgba(255,255,255,.75);overflow:hidden">'
               + '<span style="position:absolute;left:0;right:0;bottom:0;height:' + ha.toFixed(3) + 'cqw;background:' + A[1] + ';transition:height .7s ease"></span><span style="position:absolute;left:0;right:0;bottom:' + ha.toFixed(3) + 'cqw;height:' + hb.toFixed(3) + 'cqw;background:' + Bc[1] + ';transition:height .7s ease .35s, bottom .7s ease"></span>'
-              + lab(ha, 0, r.a, r.b) + lab(hb, ha, r.c, r.d) + marks + '</div>'
+              + marks + lab(ha, 0, r.a, r.b) + lab(hb, ha, r.c, r.d) + '</div>'
               // the clip: an arrow on the right of the jug, at mark k
-              + '<div style="position:absolute;left:' + (38 + JW / 2 + 1.2) + 'cqw;top:' + (4 + JH - k / m * JH - 4.2).toFixed(3) + 'cqw;height:8.4cqw;display:flex;align-items:center;transition:top .2s ease"><span style="width:0;height:0;border-top:2.6cqw solid transparent;border-bottom:2.6cqw solid transparent;border-right:4cqw solid #e2543f"></span><span style="min-width:8cqw;height:8.4cqw;padding:0 1.4cqw;box-sizing:border-box;border-radius:1.6cqw;background:#e2543f;color:#ffffff;display:flex;align-items:center;justify-content:center">' + (showClip ? frac(k, m, 3) : '') + '</span></div>'
+              + '<div style="position:absolute;left:' + (38 + JW / 2 + 1.2) + 'cqw;top:' + (4 + JH - k / m * JH - 4.2).toFixed(3) + 'cqw;height:8.4cqw;display:flex;align-items:center;transition:top .2s ease"><span style="width:0;height:0;border-top:2.6cqw solid transparent;border-bottom:2.6cqw solid transparent;border-right:4cqw solid #e2543f"></span><span style="min-width:8cqw;height:8.4cqw;padding:0 1.4cqw;box-sizing:border-box;border-radius:1.6cqw;background:#e2543f;color:#ffffff;display:flex;align-items:center;justify-content:center">' + (showClip ? frac(k, m, 3.4) : '') + '</span></div>'
               + '<div style="position:absolute;left:0;width:' + (38 - JW / 2 - 1.5) + 'cqw;top:4cqw;height:' + JH + 'cqw;display:flex;align-items:center;justify-content:flex-end"><span style="padding:.3cqw 1.6cqw .4cqw;border-radius:99px;background:#ffffff;border:.35cqw solid ' + INK + ';font:700 3.2cqw/1.2 Fredoka,sans-serif;color:' + INK + '">' + NAMES[m] + '</span></div></div>';
           };
           var set = function (dm, dk) {

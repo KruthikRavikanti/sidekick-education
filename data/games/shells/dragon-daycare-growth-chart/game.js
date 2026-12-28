@@ -5,7 +5,7 @@ Sidekick.game(Sidekick.shell({
   shell: "dragon",
   title: "Dragon Daycare: Growth Chart",
   emoji: "🦖",
-  premise: "Six hatchlings, six lengths. Put each one on the growth chart!",
+  premise: "Every hatchling wears its length on a tag. Put each one on the growth chart!",
   outro: "A line plot shows how many are each length.",
   hint: "Read a tag. Find that number on the chart. Put one X above it.",
   tag: "plots_the_order_not_the_length",

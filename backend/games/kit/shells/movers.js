@@ -93,7 +93,7 @@
           var H = count ? 100 : 116, A = { b: r.boxes, l: r.loose }, B = { b: 0, l: 0 }, num = [0, 0, 0], won = false, wave = 0, counted = teach >= 1 || again, lineup = false, askText = askFor(), k;
           stage.block({ x: 0, y: 0, w: 100, h: H, color: 'linear-gradient(#bfe6ff 0%, #e6f6ff 30%, #a7d99a 30%, #8fcf86 100%)', round: 0, z: 1 });
           stage.block({ x: 0, y: H - 10, w: 100, h: 10, color: '#8d99ae', round: 0, z: 1 });
-          stage.sprite({ id: 'home', emoji: HOMES[home], size: 11, x: 10, y: 10.6, z: 2, label: 'Where the toys are going. Tap to change it.', tap: function (sp) { if (won) return; home = (home + 1) % HOMES.length; sp.set({ emoji: HOMES[home] }).pop(); sound('pop'); } }); stage.sprite({ emoji: '🌳', size: 8, x: 25, y: 12, z: 2 }); stage.sprite({ emoji: '☀️', size: 7, x: 46, y: 8, z: 2, float: true }); stage.sprite({ emoji: '🌳', size: 6.4, x: 63, y: 12.8, z: 2 });
+          stage.sprite({ id: 'home', emoji: HOMES[home], size: 11, x: 10, y: 10.6, z: 2, label: 'Where the toys are going. Tap to change it.', tap: function (sp) { if (won) return; home = (home + 1) % HOMES.length; sp.set({ emoji: HOMES[home] }).pop(); sound('pop'); } }); stage.sprite({ emoji: '🌳', size: 8, x: 25, y: 12, z: 2 }); stage.sprite({ emoji: '🎈', size: 7, x: 46, y: 9, z: 2, float: true }); stage.sprite({ emoji: '🌳', size: 6.4, x: 63, y: 12.8, z: 2 });
           stage.block({ x: 3, y: 19, w: 94, h: 16.4, color: 'rgba(255,255,255,.97)', border: 'border', round: 3.6, z: 4 });
           var mover = stage.sprite({ id: 'mover', emoji: '👷', size: 9.6, x: 11, y: 27.2, z: 6, float: true, label: 'The mover. Tap to change the toys.', tap: function (s) { if (won) return; toy = (toy + 1) % TOYS.length; s.pop(); askText = askFor(); ask.set(askText); draw(); sound('pop'); } });
           var ask = stage.label({ id: 'ask', text: askText, x: 58, y: 27.2, w: 72, size: 3.3, z: 5 });
@@ -134,7 +134,7 @@
             var showA = count ? null : (teach >= 1 || lineup ? r.n + ' ' + TOYS[toy][1] : null), showB = teach === 2 || lineup || won ? (B.b * 10 + B.l) + ' ' + TOYS[toy][1] : teach === 1 ? '? ' + TOYS[toy][1] : null;
             ta.set({ html: truckHtml(A, '#3fb6a8', count ? 'The truck' : FRIEND + "'s truck", 0, count && won ? r.n + ' ' + TOYS[toy][1] : showA), w: 94, h: AH });
             if (tb) tb.set({ html: truckHtml(B, '#ff8a5c', 'Your truck · room for ' + r.cap + ' boxes', r.cap, showB), w: 94, h: BH });
-dialBox.forEach(function (sp, k) { var lead = num.slice(0, k + 1).every(function (v) { return v === 0; }) && k < 2; sp.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:grid;place-items:center;border:.4cqw solid ' + K.EDGE + ';border-radius:2cqw;background:#fffdf7;font:700 5.6cqw/1 Fredoka,sans-serif;color:' + (lead ? '#c9c0aa' : INK) + '"><div style="text-align:center">' + num[k] + '<div style="font:600 1.7cqw/1 Fredoka,sans-serif;color:#8a8170;margin-top:.4cqw">' + ['hundreds', 'tens', 'ones'][k] + '</div></div></div>', w: 10, h: 10.6 }); });
+dialBox.forEach(function (sp, k) { var lead = num.slice(0, k + 1).every(function (v) { return v === 0; }) && k < 2; sp.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:grid;place-items:center;border:.4cqw solid ' + K.EDGE + ';border-radius:2cqw;background:#fffdf7;font:700 6.4cqw/1 Fredoka,sans-serif;color:' + (lead ? '#c9c0aa' : INK) + '">' + num[k] + '</div>', w: 10, h: 10.6 }); });
             keys.forEach(function (q) { q.sp.set({ html: tile(q.text, q.live(), q.size), w: q.w, h: 10.4 }); });
             job.data.ab = A.b; job.data.al = A.l; job.data.bb = B.b; job.data.bl = B.l; job.data.pick = +num.join('');
           };
@@ -153,7 +153,7 @@ dialBox.forEach(function (sp, k) { var lead = num.slice(0, k + 1).every(function
               var turn = function (d) { if (won) return; num[k] = (num[k] + d + 10) % 10; did(dialBox[k]); sound('tick'); }, L = 'HTO'.charAt(k), name = ['hundreds', 'tens', 'ones'][k];
               stage.sprite({ id: 'down' + L, html: tile('▼', false, 3.8), w: 10.4, h: 10.6, x: x - 10.6, y: 90.4, z: 9, label: 'Turn the ' + name + ' digit down', tap: function () { turn(-1); } });
               stage.sprite({ id: 'up' + L, html: tile('▲', true, 3.8), w: 10.4, h: 10.6, x: x + 10.6, y: 90.4, z: 9, label: 'Turn the ' + name + ' digit up', tap: function () { turn(1); } });
-              var box = stage.sprite({ html: '', w: 10, h: 10.6, x: x, y: 90.4, z: 5, label: 'How many toys: the ' + name + ' digit' }); box.el.style.pointerEvents = 'none'; dialBox.push(box);
+              var box = stage.sprite({ html: '', w: 10, h: 10.6, x: x, y: 90.4, z: 5, label: 'How many toys: the ' + name + ' digit' }); box.el.style.pointerEvents = 'none'; dialBox.push(box); stage.label({ text: name, x: x, y: 97.7, size: 3.1, z: 6 }).el.style.textShadow = '0 0 .5cqw #ffffff, 0 0 .5cqw #ffffff';   // the name of each place, big enough to read
             });
           } else {
             var step = function (what, d) {
