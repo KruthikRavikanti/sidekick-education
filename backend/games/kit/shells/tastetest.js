@@ -184,7 +184,7 @@
           draw: function () {
             var s = '', i, k, g = P.grad(STEEL, 'flat'), a = px(d.lo) - u * 0.5, b = px(d.hi) + u * 0.5, show = X.teach >= 1 || X.help || X.won(), upTo = d.n, v, m;
             // the pot everything comes from
-            s += g.def + steam(50, 31, 3) + D.rect(26.4, 38, 5, 4.4, '#93a3ad', 1.8) + D.rect(68.6, 38, 5, 4.4, '#93a3ad', 1.8) + D.rect(29, 35.4, 42, 2.4, g.url, 1.2) + '<path d="M30 37h40v11q0 7 -7 7h-26q-7 0 -7 -7z" fill="' + g.url + '"/>' + D.oval(50, 37, 19, 2.2, c) + (ouch.on ? P.face(50, 44, 1.7, 'wow') : D.pic(X.pick(), 50, 46.6, 7)) + label(24.6, 42, 'one pot', 3.3, T.ink, 'end') + label(75.4, 42, 'samples of ' + r.of, 3.3, T.ink, 'start');
+            s += g.def + steam(50, 31, 3) + D.rect(26.4, 38, 5, 4.4, '#93a3ad', 1.8) + D.rect(68.6, 38, 5, 4.4, '#93a3ad', 1.8) + D.rect(29, 35.4, 42, 2.4, g.url, 1.2) + '<path d="M30 37h40v11q0 7 -7 7h-26q-7 0 -7 -7z" fill="' + g.url + '"/>' + D.oval(50, 37, 19, 2.2, c) + (ouch.on ? P.face(50, 44, 1.7, 'wow') : D.pic(X.pick(), 50, 46.6, 7)) + label(24.6, 42, 'one pot', 3.3, T.ink, 'end') + label(75.4, 40.2, 'samples', 3.3, T.ink, 'start') + label(75.4, 44.4, 'of ' + r.of, 3.3, T.ink, 'start');
             s += D.rect(3, 58.6, 94, 37.6, '#ffffff', 2.4, 'stroke="' + T.line + '" stroke-width=".3"');
             // the net, with room for every number from one post to the other
             s += D.rect(a, base - 20, b - a, 20, T.acc2, 1, 'opacity=".16"'); for (i = a + 1.5; i < b; i += 3) s += D.line(i, base - 20, i, base, T.acc2, 0.2, 'opacity=".6"'); for (i = 2; i < 20; i += 3) s += D.line(a, base - i, b, base - i, T.acc2, 0.2, 'opacity=".6"');
@@ -222,7 +222,7 @@
             // the scoop, every piece of it
             s += D.rect(65, 27.6, 32, 35, '#ffffff', 2.4, 'stroke="' + T.line + '" stroke-width=".3"') + K.txt(81, 32.4, 'the scoop', 3.3, T.ink); sc.forEach(function (q, k) { var row = Math.floor(k / cols); s += D.oval(69 + (k % cols + 0.5) * cg, 36.4 + row * Math.min(3.8, cg * 1.1), Math.min(1.5, cg * 0.42), Math.min(1.2, cg * 0.34), q ? BLUE : r.col); }); s += K.txt(81, 60, r.hit + ' blue of ' + r.scoop, 3.5, BLUE);
             // both bars are stretched to the same length, so only the share can differ
-            s += D.rect(2, 75, 96, 24, '#ffffff', 2.4, 'stroke="' + T.line + '" stroke-width=".3"') + K.txt(94, 79, 'both bars are always the same length', 2.9, T.soft, 'end') + K.txt(15.4, 83.8, 'scoop', 3.2, T.ink, 'end') + K.txt(15.4, 90.2, 'pot', 3.2, T.ink, 'end') + D.rect(x0, 80.2, L, 4.4, r.col, 0.8) + D.rect(x0, 80.2, b, 4.4, BLUE, 0.8) + D.rect(x0, 86.6, L, 4.4, r.col, 0.8) + D.rect(x0, 86.6, a, 4.4, BLUE, 0.8) + K.txt(94, 96.4, ok && show ? 'the shares match!' : 'pot: ' + d.v + ' in all, ' + r.put + ' blue', 3.1, ok && show ? T.good : T.ink, 'end');
+            s += D.rect(2, 75, 96, 24, '#ffffff', 2.4, 'stroke="' + T.line + '" stroke-width=".3"') + K.txt(94, 79, 'both bars are always the same length', 3.2, T.soft, 'end') + K.txt(15.4, 83.8, 'scoop', 3.2, T.ink, 'end') + K.txt(15.4, 90.2, 'pot', 3.2, T.ink, 'end') + D.rect(x0, 80.2, L, 4.4, r.col, 0.8) + D.rect(x0, 80.2, b, 4.4, BLUE, 0.8) + D.rect(x0, 86.6, L, 4.4, r.col, 0.8) + D.rect(x0, 86.6, a, 4.4, BLUE, 0.8) + K.txt(94, 96.4, ok && show ? 'the shares match!' : 'pot: ' + d.v + ' in all, ' + r.put + ' blue', 3.1, ok && show ? T.good : T.ink, 'end');
             if (show || real) s += D.line(x0 + b, 78.8, x0 + b, 92.4, ok ? T.good : T.warn, 0.6, 'stroke-dasharray="1.200 .9"'); V.set(s); sign.set(big(d.v), r.thing, 4.8);
           },
           point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved)) || d.v === r.ans) return null; var far = Math.abs(d.v - r.ans) >= 50, up = d.v < r.ans; return [up ? (far ? 90 : 66) : far ? 18 : 42, 114]; },
@@ -253,7 +253,7 @@
   S.shell.add('tastetest', function (spec) {
     var of = function (G) { return KIND[G.r.kind]; };
     return K.build('tastetest', spec, {
-      picks: ['🌶️', '🍄', '🥕', '🧅', '🌽', '🌿'], pickKey: 'spices', pickLabel: 'Make this the secret ingredient', lines: ['Pick a secret ingredient.', 'Drop it in. Tap the pot 3 times.'], intro: 'Pick a secret ingredient.', emoji: '🥄', done: 'The whole school is fed.', last: 'Last pot. No help this time.', askSize: 3.9, cheerAt: [50, 60],
+      picks: ['🌶️', '🍄', '🥕', '🧅', '🌽', '🌿'], pickKey: 'spices', pickLabel: 'Make this the secret ingredient', lines: ['Pick a secret ingredient.', 'Drop it in. Tap the pot 3 times.'], intro: 'Pick a secret ingredient. Then warm up the pot.', emoji: '🥄', done: 'The whole school is fed.', last: 'Last pot. No help this time.', askSize: 3.9, cheerAt: [50, 60],
       read: function (o, n) { if (!KIND[o.kind]) fail('tastetest', n + ' needs a `kind`: table, stir, scale, net or marked'); var r = KIND[o.kind].read(o, n); r.kind = o.kind; return r; },
       data: function (G) { return of(G).data(G.r); }, say: function (G) { return of(G).say(G.r); }, ask: function (G) { return of(G).ask(G.r, G.o); }, action: function (G) { return of(G).action; }, win: function (G) { return of(G).win(G.r, G.o); }, why: function (G) { return of(G).why(G.r); }, steps: function (G, slip) { return of(G).steps(G.r, slip); },
       how: function (G) { return HOW[G.r.kind](G.r); },

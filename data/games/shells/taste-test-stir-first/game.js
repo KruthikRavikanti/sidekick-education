@@ -10,7 +10,7 @@ Sidekick.game(Sidekick.shell({
   tag: "trusts_convenience_sample",
   rounds: [
     { kind: "stir", thing: "pot", A: 30, small: ["Spoon", 10, 1], big: ["Giant ladle", 24, 3], time: 4, what: ["carrots", "peas"], ask: "What is in this pot? Get a sample you can trust. You have 4 minutes." },
-    { kind: "stir", thing: "drum", A: 24, each: 20, small: ["100 names", 5, 1], big: ["500 names", 25, 3], time: 5, what: ["loud fans", "the rest"], col: ["#e4572e", "#2a9d8f"], ask: "The loudest fans crowd the hatch. Pick names that speak for the whole school." },
+    { kind: "stir", thing: "drum", A: 24, each: 20, small: ["100 names", 5, 1], big: ["500 names", 25, 3], time: 5, what: ["loud fans", "the rest"], col: ["#e4572e", "#2a9d8f"], ask: "Loud fans crowd the hatch. Pick names for the whole school." },
     { kind: "stir", thing: "line", A: 30, small: ["Ask 10", 10, 1], big: ["Ask 24", 24, 3], time: 4, what: ["Grade 8", "Grade 6"], col: ["#7a5cc0", "#f0a202"], ask: "Grade 8 always runs to the front of the line. Who do you ask?" },
     { kind: "stir", thing: "pot", A: 24, small: ["Spoon", 10, 1], big: ["Giant ladle", 24, 3], time: 6, what: ["tomato", "corn"], col: ["#d8432b", "#f5c02c"], ask: "You have 6 minutes this time. Get a sample you can trust." },
     { alt: [

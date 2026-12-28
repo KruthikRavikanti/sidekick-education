@@ -41,8 +41,8 @@
   var wall = function (W, A, B) {
     var o = { x: function (v) { return W.x0 + (W.x1 - W.x0) * v / A.top; }, y: function (v) { return W.y0 - (W.y0 - W.y1) * v / B.top; }, ix: function (p) { return (p - W.x0) / (W.x1 - W.x0) * A.top; }, iy: function (p) { return (W.y0 - p) / (W.y0 - W.y1) * B.top; }, W: W, A: A, B: B };
     var s = D.rect(2.6, W.y1 - 7, 94.8, W.y0 - W.y1 + 16, '#050806', 2.6) + D.rect(3.4, W.y1 - 6.2, 93.2, W.y0 - W.y1 + 14.4, SCREEN, 2, 'stroke="#3b5446" stroke-width=".6"'), i, n = Math.round(A.top / A.step), m = Math.round(B.top / B.step), ev = n > 10 ? 2 : 1, ew = m > 6 ? 2 : 1;
-    for (i = 0; i <= n; i++) { var x = o.x(i * A.step); s += D.line(x, W.y0, x, W.y1, 'rgba(198,255,61,.1)', 0.25) + (i % ev === 0 && i ? K.txt(x, W.y0 + 3.6, nice(i * A.step), 2.9, SOFT) : ''); }
-    for (i = 0; i <= m; i++) { var y = o.y(i * B.step); s += D.line(W.x0, y, W.x1, y, 'rgba(198,255,61,.1)', 0.25) + (i % ew === 0 ? K.txt(W.x0 - 1, y + 1, say(i * B.step, B), 2.7, SOFT, 'end') : ''); }
+    for (i = 0; i <= n; i++) { var x = o.x(i * A.step); s += D.line(x, W.y0, x, W.y1, 'rgba(198,255,61,.1)', 0.25) + (i % ev === 0 && i ? K.txt(x, W.y0 + 3.8, nice(i * A.step), 3.4, SOFT) : ''); }
+    for (i = 0; i <= m; i++) { var y = o.y(i * B.step); s += D.line(W.x0, y, W.x1, y, 'rgba(198,255,61,.1)', 0.25) + (i % ew === 0 ? K.txt(W.x0 - 1, y + 1.1, say(i * B.step, B), 3.2, SOFT, 'end') : ''); }
     s += D.line(W.x0, W.y0, W.x1 + 1, W.y0, '#dfeee2', 0.6) + D.line(W.x0, W.y0, W.x0, W.y1 - 1, '#dfeee2', 0.6) + K.txt(W.x0 - 7, W.y1 - 2.4, B.n + ' ↑', 3.2, INK, 'start') + K.txt(W.x1 + 1, W.y0 + 6.900, A.n + ' →', 3.2, INK, 'end'); o.svg = s; return o;
   };
   var dotAt = function (x, y, c, r, more) { return '<g ' + (more || '') + '>' + D.circ(x, y, (r || 1.5) * 2, c, 'opacity=".22"') + D.circ(x, y, r || 1.5, c) + D.circ(x - 0.4, y - 0.4, (r || 1.5) * 0.35, '#ffffff', 'opacity=".9"') + '</g>'; };
@@ -60,7 +60,7 @@
   /* one entry for each kind of round */
   var M = {
     plot: {
-      is: 'plot', say: 'Drag each pair to its hype and its price. Then snip the laces.', act: 'Open the doors', ask: function (r) { return 'Hang ' + r.pts.length + ' pairs where their tags say.'; },
+      is: 'plot', say: 'Drag each pair to its hype and its price. Then snip the laces.', act: 'Open the doors', ask: function (r) { return 'Doors open in a minute! Hang ' + r.pts.length + ' pairs where their tags say.'; },
       read: function (o, r, nm) { r.pts = o.plot; if (o.plot.length < 3 || o.plot.length > 5 || !o.plot.every(function (p) { return p[0] >= 0 && p[0] <= r.A.top && p[1] >= 0 && p[1] <= r.B.top && nice(p[0] / r.A.step) % 1 === 0 && nice(p[1] / r.B.step) % 1 === 0; })) no(nm + ' needs 3 to 5 points on the grid of the axes'); r.g = o.plot.map(function (p) { return [nice(p[0] / r.A.step), nice(p[1] / r.B.step)]; }); r.home = [Math.round(r.A.top / r.A.step / 2), Math.round(r.B.top / r.B.step / 2)]; },
       data: function (r) { return { p: r.pts.map(function () { return r.home.slice(); }), i: 0, up: 0, tied: 1 }; },
       steps: function (r, slip) { var out = [], add = function (id, n) { if (n > 0) out.push({ tap: id, times: n }); }; r.g.forEach(function (g) { var a = g[0] - r.home[0], b = g[1] - r.home[1]; add(a > 0 ? 'r' : 'l', Math.abs(a)); add(b > 0 ? 'u' : 'd', Math.abs(b)); out.push({ tap: 'hang' }); }); if (!slip) out.push({ tap: 'laces' }); return out; },
@@ -130,7 +130,7 @@
   S.shell.add('hypeindex', function (spec) {
     tone = spec.tone || 0;
     return K.build('hypeindex', spec, {
-      picks: ['🍋', '🧊', '🍒', '🥝', '🫐', '🌶️'], pickKey: 'kicks', pickLabel: 'Pick this colorway', lines: ['Pick a colorway.', 'Unbox your pair. Tap 3 times.'], intro: 'Pick a colorway.', hostLabel: 'The floor manager', emoji: '👟', done: 'The index closed at an all-time high.', last: 'Last call. No help this time.', askSize: 4, cheerAt: [50, 31],
+      picks: ['🍋', '🧊', '🍒', '🥝', '🫐', '🌶️'], pickKey: 'kicks', pickLabel: 'Pick this colorway', lines: ['Pick a colorway.', 'Unbox your pair. Tap 3 times.'], intro: 'Pick a colorway. Then unbox your pair.', hostLabel: 'The floor manager', emoji: '👟', done: 'The index closed at an all-time high.', last: 'Last call. No help this time.', askSize: 4, cheerAt: [50, 31],
       read: function (o, nm) { var kind = KINDS.filter(function (k) { return o[k] != null; })[0], r = { kind: kind, A: ax(o.x || spec.x, ['hype', 10, 1]), B: ax(o.y || spec.y, ['price', 100, 10, '$']) }; if (!kind) no(nm + ' needs one of ' + KINDS.join(', ')); var a = o.x || spec.x; if (a) { r.A.one = a[4]; r.A.many = a[5]; } M[kind].read(o, r, nm); return r; },
       data: function (G) { return M[G.r.kind].data(G.r); }, say: function (G) { return M[G.r.kind].say; }, ask: function (G) { return M[G.r.kind].ask(G.r); }, action: function (G) { return M[G.r.kind].act; }, win: function (G) { return M[G.r.kind].win(G.r); }, why: function (G) { return M[G.r.kind].why(G.r); }, lesson: function (G) { return M[G.r.kind].lesson(G.r); },
       // "Watch one first!": what the parts are and what to do
@@ -250,7 +250,7 @@
       var add = function (w) { return function () { if (w === 'b' ? d.b > 1 : d.k > 11) { sound('no'); return; } if (tot() + (w === 'b' ? r.b : r.m) > r.B.top * 1.12 || tot() + (w === 'b' ? r.b : r.m) < 0) { sound('no'); X.say(neg && !d.b ? 'Nothing to take from yet. Lay the start first.' : 'That would go through the roof.'); return; } d[w] += 1; d.h.push(w); d.moved = true; sound(w === 'b' ? 'ding' : 'pop'); }; };
       key('addb', small('+ ' + r.b, 'the start'), 43, 21, 'Add the start', add('b')); key('addm', small((neg ? '− ' : '+ ') + Mx, 'one step'), 66, 21, 'One step more', add('k')); key('undo', '↩', 88, 18, 'Take the last one back', function () { var w = d.h.pop(); if (!w) { sound('no'); return; } d[w] -= 1; sound('tick'); }, 6);
       body.draw = function () {
-        var s = W.svg, won = X.won(), k = act ? act.k : 0, X0 = W.W.x0, Y0 = W.W.y0, line = function (o) { return D.line(W.x(0), W.y(r.b), W.x(r.A.top), W.y(r.m * r.A.top + r.b), LIME, o ? 1.3 : 0.6, o ? '' : 'stroke-dasharray="1.4 1.2" opacity=".7"'); }, slotBox = function (x, w, on, name, v) { return D.rect(x, EY - 5.2, w, 10.4, on ? C2 : 'rgba(255,255,255,.07)', 1.8, 'stroke="' + (on ? C2 : '#dfeee2') + '" stroke-width=".6"' + (on ? '' : ' stroke-dasharray="1.6 1.2"')) + K.txt(x + w / 2, EY + (on ? 2.4 : 1.4), on ? v : name, on ? 6 : 4.2, on ? '#0b100d' : INK) + (on ? K.txt(x + w / 2, EY - 3.3, name, 2.5, '#0b100d') : ''); };
+        var s = W.svg, won = X.won(), k = act ? act.k : 0, X0 = W.W.x0, Y0 = W.W.y0, line = function (o) { return D.line(W.x(0), W.y(r.b), W.x(r.A.top), W.y(r.m * r.A.top + r.b), LIME, o ? 1.3 : 0.6, o ? '' : 'stroke-dasharray="1.4 1.2" opacity=".7"'); }, slotBox = function (x, w, on, name, v) { return D.rect(x, EY - 5.2, w, 10.4, on ? C2 : 'rgba(255,255,255,.07)', 1.8, 'stroke="' + (on ? C2 : '#dfeee2') + '" stroke-width=".6"' + (on ? '' : ' stroke-dasharray="1.6 1.2"')) + K.txt(x + w / 2, EY + (on ? 3.4 : 1.4), on ? v : name, on ? 6 : 4.2, on ? '#0b100d' : INK) + (on ? K.txt(x + w / 2, EY - 2.6, name, 3.1, '#0b100d') : ''); };
         s += D.rect(3.4, EY - 7.4, 93.2, 14.8, 'rgba(5,8,6,.94)', 2.4, 'stroke="#3b5446" stroke-width=".5"') + slotBox(5.6, 24, d.slot === 2, r.B.n, r.val) + K.txt(40, EY + 1.9, '= ' + (neg ? '−' : '') + Mx + ' ×', 5.4, INK) + slotBox(50.6, 23, d.slot === 1, r.A.n, r.val) + K.txt(84, EY + 1.9, '+ ' + r.b, 5.4, INK);
         if (help() || act) s += line(won || act);
         // the laser the ticket switches on

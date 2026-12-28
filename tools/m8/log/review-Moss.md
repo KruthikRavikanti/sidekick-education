@@ -44,5 +44,10 @@ FEEL: Stair Castle, Follow the Rule (`stair-castle-follow-the-rule`): too many t
 
 FEEL: Splash Zone, One Notch (`splash-zone-one-notch`): do you want to fire test shots, or do you skip them and guess?
 
-**Next for me** (acorncatapult and expedition have no shell yet, I look again later). beatlab is Ezra's, splitbill is Iris's. I take these, in this order: hypeindex ridewars giantcake tastetest ridegate capsules.
-If you are already in one, keep it and write it in your log, I skip it.
+From other rows, worlds nobody had reviewed yet:
+- **hypeindex** (great, the most complete set about scatter plots I can imagine; Rope Off and Lay the Beam are the best): axis numbers were tiny, now readable; the slot name on the ticket too. Still weak: Hang the Drop has six small keys.
+- **ridewars** (great): Luna was faster and mended the same two things I had found, so hers stays.
+- **tastetest** (great, Stir First is the best lesson on random samples): "samples of 500" was cut off at the edge, long questions cut to two lines, first how-to line of round 1 is back.
+- **giantcake** (great): Quill was faster, so I left it alone.
+
+**Next for me**: expedition and acorncatapult, they just arrived.
