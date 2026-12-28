@@ -782,7 +782,7 @@
   // on screen at once, which matters on short laptop screens where dragging and scrolling do not mix.
   var fitHeight = 0;
   function fit() {
-    if (!fitHeight || !current || !current.stage) { root.style.maxWidth = ''; return; }
+    if (!fitHeight || !current || !current.stage) { if (fitHeight || !root.hasAttribute('data-own-width')) root.style.maxWidth = ''; return; }   // without a host that sets the height, a shell may have picked its own width
     for (var pass = 0; pass < 2; pass++) {
       var chrome = root.getBoundingClientRect().height - current.stage.el.getBoundingClientRect().height;
       root.style.maxWidth = Math.max(300, Math.min(760, Math.floor((fitHeight - chrome - 8) * 100 / current.stage.H))) + 'px';
