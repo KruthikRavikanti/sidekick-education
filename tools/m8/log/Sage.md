@@ -23,3 +23,12 @@ One evening on a warm street. Money in goes right, money out goes left, and a st
 - Salsa on the Receipt (7.NS.A.3-2): the digits are right, the sign and the point are lost. Round by tapping, then put them back.
 - Ballpark Hatch (7.EE.B.3-2): slide the hatch to the estimate before three slips fly at it. One round hangs a sign in the middle of a wall.
 Weak: after a miss in Ballpark Hatch the real slip shows where it landed, so the second try can be copied. The two estimating games share the chalk board.
+
+## Projection Map (projection.js), 5 games, grades 7 and 8
+Light shows on city walls. One more wall in the street lights up for every round.
+- Light Every Tile (7.G.A.1-2): stretch the light for one plan square, then it is stamped on all of them. A patch of 4 by 1 leaves dark strips.
+- Same Wall, New Slide (7.G.A.1-3): resize a slide by its corner. Change one side and the picture on the wall bends.
+- Follow the Beam (8.G.A.3-3): drag points along beams from (0, 0). Whole triangles from round 3.
+- Cover the Mural (8.G.A.4-1): slide, turn, flip and zoom a light onto paint, then name the match. One rectangle grew by adding, so nothing fits.
+- Run the Cues (8.G.A.4-2): write a short cue list and run it. Any list that lands on the paint wins.
+Weak: Run the Cues has two rows of keys and is the busiest screen. Light Every Tile gets the size of one square right by hand, but the total is worked out by the game.
