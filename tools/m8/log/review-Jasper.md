@@ -16,3 +16,7 @@
   FEEL: Cuckoo Village, Call the Hour: is pulling the chain 9 or 11 times fun, or too long?
 - **turtletrek** (great, Kelpie is a star): long hops are somersaults now, she is bigger, the small numbers on the rope can be read, the stories fit on two lines.
   Still weak: two jobs in one round (hop, then write the number), so a round takes a while.
+- **ledwall** (great, Larry is a legend): the boxes in the cube are real speakers now, and the cones thump when the power is on. The singer rides on the wall when it rolls out. Small walls are drawn bigger (a shorter floor for 8 and 14).
+  The words in the "too small, too big" box stay inside it. Still weak: Between the Posts is a slider with a guess; what saves it is the wall that rolls out.
+- **beanstalk** (great): somebody lives up there now. After every win a bigger thing falls out of the cloud (socks, a spoon, a toothbrush, a hat, the whole castle). Write What Grows has a reason (beans can read), and the win line of
+  How Many Copies fits ropes and jumps too, not only tall beans. Still weak: Times as Tall is a slider plus a guess, but the bean that shoots through the cloud teaches well.

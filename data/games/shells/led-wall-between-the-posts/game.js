@@ -9,10 +9,10 @@ Sidekick.game(Sidekick.shell({
   hint: "Which square is just under the number? Which one is just over?",
   tag: "root_is_half",
   rounds: [
-    { area: 8, trap: 4, ask: "A tiny wall of 8 panels rolls out from 0. Where will the edge stop?" },
+    { area: 8, trap: 4, max: 7, ask: "A tiny wall of 8 panels rolls out from 0. Where will the edge stop?" },
     { area: 20, trap: 10, ask: "20 panels for the school band. Where will the edge stop?" },
     { area: 50, trap: 10, ask: "50 panels, but 50 is no perfect square. Where will the edge stop?", why: "10 × 10 is 100. That is twice as many as you have." },
-    { area: 14, trap: 7, ask: "14 panels for the drummer. Where will the edge stop?" },
+    { area: 14, trap: 7, max: 9, ask: "14 panels for the drummer. Where will the edge stop?" },
     { alt: [{ area: 22, trap: 11, max: 13, ask: "22 panels for the last song. Where will the edge stop?" }, { area: 60, trap: 6, ask: "60 panels for the last song. Where will the edge stop?" }, { area: 40, trap: 10, ask: "40 panels for the last song. Where will the edge stop?" }] },
   ],
 }));
