@@ -65,7 +65,7 @@
     }
     var KNIFE = '<svg viewBox="0 0 10 28"><rect x="3.1" y=".5" width="3.8" height="9.5" rx="1.7" fill="#6b4226" stroke="#3d2412" stroke-width=".4"/><circle cx="5" cy="3.4" r=".55" fill="#e8d3b0"/><circle cx="5" cy="7" r=".55" fill="#e8d3b0"/><path d="M3.6 10H6.4V24L5 27.4 3.6 24Z" fill="#dfe6ec" stroke="#7d8a96" stroke-width=".4"/><line x1="5" y1="10.6" x2="5" y2="26" stroke="#aab6c1" stroke-width=".35"/></svg>';
 
-    function build(o, index, solo, name) {
+    function build(o, index, solo, name, demo) {
       var r = read(o, name), unit = str(o.unit || spec.unit || 'inch'), eater = EATERS[index % EATERS.length], measure = !!o.measure, fav = index % TOPS.length, teach = solo || measure ? 0 : (o.teach == null ? (index === 0 ? 2 : index === 1 ? 1 : 0) : +o.teach);
       if (measure && solo) fail('deli', 'the last round cannot be a `measure` round');
       var opts = measure ? S.shuffle((Array.isArray(o.options) ? o.options : [r.len, r.trap, r.len + 1 === r.trap ? r.len - 1 : r.len + 1]).slice()) : [];
@@ -78,7 +78,15 @@
       var why = measure ? 'The piece ends at the ' + fmt(r.cut) + ', but it starts at the ' + fmt(r.from) + ', not at 0. Count the spaces in between.'
         : r.from > 0 ? 'The sub starts at the ' + fmt(r.from) + ', not at 0. From ' + fmt(r.from) + ' to ' + fmt(r.trap) + ' is only ' + units(r.trap - r.from, unit) + '.'
         : 'That piece is ' + units(r.trap, unit) + '. Each space on the ruler is one ' + (r.step === 1 ? unit : 'step') + '.';
+      // the words of the opening example (`how`, what to do) and of a lesson after two misses (`lines`, why)
+      var list = function (n) { for (var l = [], i = 1; i <= n; i++) l.push(i); return l.join(', '); }, w = Math.floor(r.len + 1e-6), rest = Math.round((r.len - w) / r.step), whole = 'inch' === unit, start = r.from > 0 ? 'The sub starts at the ' + fmt(r.from) + ', not at 0!' : 'This sub starts at 0.';
+      var stops = [r.from].concat(rest && w ? [r.from + w] : [], [r.cut]), at2 = stops.length - 1, how = measure ? ['Look where the piece starts and where it ends.', { at: 1, say: 'Then tap how long it is.' }] : ['Put the knife where the sub starts.', { at: 1, say: 'Now slide it along the sub. Every space counts.' }, { at: 3, say: 'That is ' + units(r.len, unit) + '. Chop!' }];
+      var lines = measure ? [(r.from > 0 ? 'It starts at the ' + fmt(r.from) + ', not at 0. ' : '') + 'Count the spaces: ' + list(w) + (rest ? ' and a half' : '') + '.', { at: 1, say: 'The ' + fmt(r.cut) + ' is just where it ends. It is ' + units(r.len, unit) + ' long.' }]
+        : !whole ? ['Every small step is one fourth of a ' + unit + '.', { at: 1, say: '4 steps make 1 whole. So ' + w + (w > 1 ? ' wholes are ' : ' whole is ') + 4 * w + '/4.' }, { at: at2, say: 'Do not stop! ' + (4 * w + rest) + '/4 is ' + rest + ' more ' + (rest > 1 ? 'steps' : 'step') + '.' }]
+        : rest ? [start + ' The knife goes there first.', { at: 1, say: 'Whole inches first: ' + list(w) + '.' }, { at: at2, say: 'Then one small mark more. That is the half!' }]
+        : [start + ' The knife goes there first.', { at: 1, say: 'Count the spaces, not the lines: ' + list(w) + '.' }, { at: 2, say: w + ' spaces, so ' + units(r.len, unit) + '. It ends at the ' + fmt(r.cut) + '.' }];
       return {
+        how: how, lines: lines, askNow: function () { return askText; }, comeBack: function () { if (!measure) teach = solo ? 1 : 2; this.back = true; },   // after a lesson the help stays on
         id: 'order' + (index + 1), phase: solo ? 'solo' : 'guided', scene: 'paper', height: 118,
         action: measure ? 'That long!' : 'Cut!',
         say: o.say || (solo ? 'Last order, all by yourself. Line up the knife, then cut.'
@@ -126,7 +134,7 @@
           });
           mood.set({ emoji: TOPS[fav][0] });   // what this customer is dreaming of
           for (k = 0; k < total; k++) stage.sprite({ id: 'star' + k, emoji: tally[k] === true ? '⭐' : tally[k] === false ? '🍽️' : '⚪', size: 3.8, x: 96.6 - (total - 1 - k) * 5, y: 4.4, z: 6, label: 'Order ' + (k + 1) });
-          var mark = function (good) { if (tally[index] === undefined) tally[index] = good; var s = stage.get('star' + index); if (s) s.set({ emoji: tally[index] ? '⭐' : '🍽️' }).pop(); };
+          var mark = function (good) { if (demo) return; if (tally[index] === undefined) tally[index] = good; var s = stage.get('star' + index); if (s) s.set({ emoji: tally[index] ? '⭐' : '🍽️' }).pop(); };
           onMissed = function () {
             if (won) return;
             var mine = (wave += 1), p = measure ? r.cut : knife.value, got = p - r.from;
@@ -167,19 +175,26 @@
           };
         },
         check: function (stage) { return made(stage) === (measure ? r.len : r.cut); },
-        solution: function () { return measure ? [{ tap: 'len' + opts.indexOf(r.len) }] : [{ slide: 'knife', value: r.cut }]; },
+        solution: function () { return measure ? [{ tap: 'len' + opts.indexOf(r.len) }] : stops.map(function (v) { return { slide: 'knife', value: v }; }); },   // from where the sub starts, whole pieces first
         mistakes: [{ tag: tag, when: function (stage) { return made(stage) === r.trap; }, say: str(o.why || why), steps: function () { return measure ? [{ tap: 'len' + opts.indexOf(r.trap) }] : [{ slide: 'knife', value: r.trap }]; } }],
         onWin: function () { if (onCut) onCut(); },
         onMiss: function () { if (onMissed) onMissed(); },
         ready: function (stage) { if (measure) { var w = stage.get('sub'); return !!(w && w.data.pick != null); } var kn = stage.get('knife'); return !!(kn && kn.data.moved); }
       };
     }
+    // a sister round for the opening example and for "Let's do one together": the same kind of order with other numbers, full help, and nothing in it is counted.
+    // A "how long is it" round has no twin in the games, so one is made from an order that does not start at 0.
+    var used = [], sort = function (x) { return (x.from > 0 ? 'late' : 'zero') + (x.length % 1 > 0); }, sister = function (i, easy) {
+      var me = used[i], list = rounds.slice(0, last), back = list.slice(0, i).reverse(), on = list.slice(i + 1), pool = (easy ? on.concat(back) : back.concat((rounds[last].alt || []).filter(function (x) { return x !== me; }), on)).filter(function (x) { return !x.measure; });
+      var best = pool.filter(function (x) { return me.measure ? x.from > 0 : sort(x) === sort(me); })[0] || pool[0], o = me.measure ? Object.assign({}, best, { measure: true, trap: null, ask: null, why: null, end: null }) : best;
+      return build(Object.assign({}, o, { teach: 2 }), Math.min(i, last - 1), false, 'a lesson', true);
+    };
     var last = rounds.length - 1, made = rounds.map(function (o, i) {
       var solo = i === last, pick = solo && Array.isArray(o.alt) && o.alt.length ? S.pick(o.alt) : o;
       if (solo && Array.isArray(o.alt)) o.alt.forEach(function (v, k) { read(v, 'the last round, variant ' + (k + 1)); });
-      return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
+      used[i] = pick; return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
     });
-    return { title: spec.title, emoji: spec.emoji || '🥪', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🏆', rounds: made };
+    return { demo: sister, title: spec.title, emoji: spec.emoji || '🥪', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🏆', rounds: made };
   }
   S.shell.add('deli', deli);
 })();

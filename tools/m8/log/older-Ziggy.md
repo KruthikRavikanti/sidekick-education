@@ -13,3 +13,5 @@
 - **Grow Lab** (4): "Each slot is worth 10 times the slot on its right.", every slide is one × 10, "The dot did not move. The digits did!" The example now opens after the lamp, and the pet the child picked stays.
 - **Candy Factory** (4): "The bag wants 8 loose. We have 3. Not enough!" and "So open a box. Same candy, now it is 10 loose ones." Two small faults mended: with three trays the words "10! Tap to pack" were cut off,
   and the win line spoke of a box when it was a case that got opened.
+- **Sub Shop** (3): the hand first puts the knife where the sub starts, then slides it, whole inches before the half. "Count the spaces, not the lines." For fourths: "4 steps make 1 whole. Do not stop!"
+  A "how long is it" round has no twin in the games, so its lesson makes one from another order.
