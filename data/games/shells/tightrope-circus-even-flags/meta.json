@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.MD.B.6-1",
+  "title": "Tightrope Circus: Even Flags",
+  "emoji": "🚩",
+  "premise": "Uneven flags make the rope wobble! Hang every number on its own spot.",
+  "idea": "The child drags numbered flags onto the rope. A bar shows how wide each space is, and Ella only makes it across when all of them match; a crowd of flags at one side makes the rope wobble and drops her in the net. Later one flag has to find its spot by counting spaces or by going halfway.",
+  "author": "Claude (shell)",
+  "shell": "tightrope"
+}

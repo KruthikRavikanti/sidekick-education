@@ -69,12 +69,22 @@
       action: function (G) { return { add: 'Open the house!', trade: 'All traded!', sell: 'Hand it over!' }[G.r.kind] || 'Show the mayor!'; },
       win: function (G) {
         var r = G.r, x = digits(r.a), y = digits(r.b), o = x[0] + y[0], t = x[1] + y[1];
-        if (r.kind === 'add') return r.a + ' + ' + r.b + ' = ' + r.ans + '. ' + (o >= 10 ? 'Ten bricks made a new row.' : 'Ten rows made a new floor.'); if (r.kind === 'trade') return o + ' bricks made 1 row and ' + many(o - 10, 0) + '. The little 1 is that row of ten!';
-        if (r.kind === 'sell') return r.a + ' − ' + r.b + ' = ' + r.ans + '. An opened ' + (y[0] > x[0] ? 'row is ten bricks.' : 'floor is ten rows.');
-        if (r.kind === 'tell') return x[1] * 10 + ' + ' + y[1] * 10 + ' = ' + t * 10 + ', ' + x[0] + ' + ' + y[0] + ' = ' + o + ', ' + t * 10 + ' + ' + o + ' = ' + r.ans + '.';
+        if (r.kind === 'add') return r.a + ' + ' + r.b + ' = ' + r.ans + '.' + (o >= 10 ? ' Ten bricks made a new row.' : '') + (t + (o >= 10 ? 1 : 0) >= 10 ? ' Ten rows made a new floor.' : ''); if (r.kind === 'trade') return o + ' bricks made 1 row and ' + many(o - 10, 0) + '. ' + (t + 1 >= 10 ? t + 1 + ' rows made 1 floor and ' + many(t - 9, 1) + '.' : 'The little 1 is that row of ten!');
+        if (r.kind === 'sell') return r.a + ' − ' + r.b + ' = ' + r.ans + '. ' + (y[0] > x[0] && !x[1] ? 'The floor gave ten rows. A row gave ten bricks.' : 'An opened ' + (y[0] > x[0] ? 'row is ten bricks.' : 'floor is ten rows.'));
+        if (r.kind === 'tell') return x[1] * 10 + ' + ' + y[1] * 10 + ' = ' + t * 10 + '. ' + x[0] + ' + ' + y[0] + ' = ' + o + '. ' + t * 10 + ' + ' + o + ' = ' + r.ans + '.';
         return r.kind === 'less' ? x[1] + ' tens take away ' + y[1] + ' tens is ' + (x[1] - y[1]) + ' tens. So ' + r.ans + '.' : r.b + ' rows and ' + (r.a - 10 * r.b) + ' bricks is ' + r.a + ' too.';
       },
       why: function (G) { return { add: 'Ten bricks are one more row. Ten rows are one more floor. Count the new ones too!', trade: 'The new piece is ten bricks long. It is a row, so it goes with the rows.', sell: 'Not enough bricks? Open a row in the machine. It gives ten bricks.', tell: 'A row is ten bricks. Use rows for the tens and bricks for the ones.', less: G.r.b + ' is ' + G.r.b / 10 + ' tens. Pull off rows, not bricks.', same: 'One row less means ten bricks more.' }[G.r.kind]; },
+      // "Let's do one together": the idea from zero, with this round's numbers
+      lesson: function (G) {
+        var r = G.r, x = digits(r.a), y = digits(r.b), o = x[0] + y[0], t = x[1] + y[1], c = o >= 10 ? 1 : 0, q = digits(r.ans), n = 0, L = [], k;
+        if (r.kind === 'add') { if (c) { L.push({ at: 0, say: x[0] + ' and ' + y[0] + ' bricks is ' + o + '. Ten of them click into a row.' }); n += 1; } if (t + c >= 10) { L.push({ at: n, say: 'Now there are ' + (t + c) + ' rows. Ten rows click into a floor.' }); n += 1; } L.push({ at: n, say: 'Now read the trays: ' + many(q[2], 2) + ', ' + many(q[1], 1) + ', ' + many(q[0], 0) + '.' }); return L; }
+        if (r.kind === 'trade') { L = [o + ' bricks are too many for the ones. Ten make 1 row.', { at: 1, say: 'The new block is a ten. So it goes with the tens.' }]; if (t + 1 >= 10) L.push({ at: 2, say: 'Now ten rows! They make 1 floor, one hundred.' }); L[0] = { at: 0, say: L[0] }; return L; }
+        if (r.kind === 'sell') { if (y[0] > x[0]) { if (!x[1]) { L.push({ at: 0, say: 'He wants ' + many(y[0], 0) + '. No rows to open! Open a floor first.' }); n = 2; } L.push({ at: n, say: (n ? 'Now open 1 row' : 'He wants ' + many(y[0], 0) + '. We have ' + x[0] + '. Open 1 row') + ': ten more bricks!' }); n += 2; } if (y[1] > x[1] - (y[0] > x[0] ? 1 : 0) + (n > 2 ? 10 : 0)) { L.push({ at: n, say: 'Not enough rows. Open 1 floor: ten more rows!' }); n += 2; } L.push({ at: n, say: 'Now there is enough. Give ' + y[2] + ', ' + y[1] + ' and ' + y[0] + '.' }); return L; }
+        if (r.kind === 'tell') return [{ at: 0, say: 'Tens first: ' + x[1] + ' tens and ' + y[1] + ' tens is ' + t + ' tens. That is ' + t + ' rows.' }, { at: t, say: 'Now the ones: ' + x[0] + ' and ' + y[0] + ' is ' + o + ' bricks.' }];
+        if (r.kind === 'less') return [r.b + ' is ' + r.b / 10 + ' tens. A ten is a row.', 'Pull off ' + r.b / 10 + ' rows. The bricks stay.'];
+        k = r.a - 10 * r.b; return [r.a + ' is ' + many(x[1], 1) + ' and ' + many(x[0], 0) + '.', 'Break ' + many(x[1] - r.b, 1) + ' into bricks. Now you need ' + k + ' bricks.'];
+      },
       steps: function (G, slip) {
         var r = G.r, d = digits(slip && r.trap ? r.trap : r.ans), out = [], x = digits(r.a), y = digits(r.b), p, i, n, tap = function (id, t) { for (; t > 0; t -= 20) out.push({ tap: id, times: Math.min(20, t) }); };
         if (r.kind === 'add') { if (!slip) { if (x[0] + y[0] >= 10) tap('snap0', 1); if (x[1] + y[1] + (x[0] + y[0] >= 10 ? 1 : 0) >= 10) tap('snap1', 1); } for (i = 2; i >= 0; i--) if (d[i] > 5) tap('dn' + i, 10 - d[i]); else tap('up' + i, d[i]); }

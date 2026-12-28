@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.OA.B.4-2",
+  "title": "Clockwork Ballet: Take a Bow",
+  "emoji": "🩰",
+  "premise": "The wheel turns once. Will every dancer end up facing us? Pick the right cogs!",
+  "idea": "Real gears: a cog of 6 teeth on a wheel of 24 goes round exactly 4 times, so the dancer ends facing us; a cog of 7 stops part way and she bows to the wall. The child fits cogs that go into the wheel, or picks the wheel that is a multiple of every cog, winds it up and watches.",
+  "author": "Claude (shell)",
+  "shell": "clockwork"
+}

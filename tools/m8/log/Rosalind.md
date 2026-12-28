@@ -21,3 +21,18 @@
 - the-giants-shoe-shop-made-to-size (2.MD.A.3-1): things are drawn pictures, so sizes next to the child are right to within about a tenth.
 - the-giants-shoe-shop-let-the-tape-fly (2.MD.A.3-2): a guess within a fifth (at least 1) wins. The unit is given, so mixing up units is only covered in made-to-size.
 - Not tried on a real phone.
+
+## Tightrope Circus (tightrope.js), 5 games
+- tightrope-circus-big-jumps (2.MD.B.5-2): jumps of 10 and 1 on a rope drawn to scale. On a rope to 90 the ones are under 1 unit wide, so the small arcs are hard to see one by one.
+- tightrope-circus-even-flags (2.MD.B.6-1): flags snap to a fine grid, and a flag counts as right within about 1/36 of the rope (1/28 for a halfway flag).
+- tightrope-circus-roll-to-the-nearer-side (3.NBT.A.1-3): the rope is a hill, my own twist on "jumps to the nearer platform". The top tips up because that is the rule, not because of the hill.
+- tightrope-circus-knots-and-spaces (3.NF.A.2-1): spaces are always equal here, the child only decides how many. Making them equal by hand is in even-flags.
+- tightrope-circus-hop-to-the-fraction (3.NF.A.2-2): one round goes past 1 (5/4), one variant ends at 4/4.
+- Not tried on a real phone. All four worlds have `lesson` lines for every kind of round.
+
+## Clockwork Ballet (clockwork.js), bonus world, 2 games
+Rosalind | clockwork | Clockwork Ballet | Real meshing gears. Drag cogs under wind-up dancers (Pickle, Egg, Toast) or drag the big wheel in, wind it up and watch: the wheel turns once, a cog that divides it brings its dancer round to face us, any other leaves her bowing to the wall. Every dancer paints one arc per twirl on the wheel; the rest is red. | 4.OA.B.4-2 3.OA.A.4-2
+- clockwork-ballet-take-a-bow (4.OA.B.4-2): exactly as many cogs fit as there are pegs, so no choice between several right sets. The words factor and multiple come in the win line, not in what the child does.
+- clockwork-ballet-count-the-twirls (3.OA.A.4-2): the twirls are counted only while it runs. Wheel rounds have 4 or 5 wheels, so one lucky pick is possible there; the last round is always two cogs.
+- Cogs of 3 and 4 teeth look more like stars than gears. The run takes about 3 seconds. Not tried on a real phone.
+- Ideas for later: least common multiple with two hands that must meet again (grade 6), gear ratios.

@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.OA.A.4-2",
+  "title": "Clockwork Ballet: Count the Twirls",
+  "emoji": "🎻",
+  "premise": "The poster says how often each dancer twirls. Find the cog, or the wheel, that does it!",
+  "idea": "The poster asks for a number of twirls: 18 ÷ ? = 3. The child fits a cog, winds the wheel up once and counts how often the dancer really goes round. For ? ÷ 4 = 5 the cog is given and the wheel has to be found, so the missing number is made and then seen to work.",
+  "author": "Claude (shell)",
+  "shell": "clockwork"
+}
