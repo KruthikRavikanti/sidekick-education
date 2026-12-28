@@ -96,7 +96,7 @@
         touch(X, { x: 26, y: 33, w: 52, h: 20, z: 11, on: function () { return X.started() && !X.won(); }, tap: function (x, y) { return x > 36 && x < 70 ? 'box' : null; }, down: 'box', up: 'undo', left: 'undo', right: 'box' });
         return {
           draw: function () { var s = cart(50, 53.4, 0.66, true, pull ? 60 : 0) + plank(3, 73.4, 94) + plank(3, 96, 94), i, show = X.teach >= 1 || X.help || X.won();
-            for (i = 0; i < 10; i++) { var a = at(i); if (i < d.t) s += tub(a[0], a[1], 12.4, 10, { t: show ? (i + 1) * 10 : '', pop: i === fresh }); else if (i < r.to / 10 && X.teach >= 2) s += ghost(a[0], a[1], 12.4); }
+            for (i = 0; i < 10; i++) { var a = at(i); if (i < d.t) s += tub(a[0], a[1], 12.4, 10, { t: show || i < r.start / 10 ? (i + 1) * 10 : '', pop: i === fresh }); else if (i < r.to / 10 && X.teach >= 2) s += ghost(a[0], a[1], 12.4); }
             if (d.o) { var q = at(Math.min(9, d.t)); for (i = 0; i < d.o; i++) s += corn(q[0] - 4 + (i % 3) * 3.6, q[1] - 2 - Math.floor(i / 3) * 3.2, 1.8, i === d.o - 1 ? 'class="k-pop"' : ''); if (show) s += tag(q[0], q[1] - 13.4, d.t * 10 + d.o, 12); }
             return s; },
           point: function () { return guide(X, k, [['t', r.to / 10], ['o', 0]]); },
@@ -140,7 +140,7 @@
     },
     // ---------------------------------------------------------------- how many boxes will hold it?
     pour: {
-      how: function (G) { var r = G.r; return [r.n + ' pieces will pour out of the cart.', { at: 1, say: 'Set out boxes first, so they all fit.' }]; },
+      how: function (G) { var t = G.r.n / 10; return ['A box holds ten. A cup holds one.', { at: 1, say: G.r.n + ' is ' + t + ' tens. Set out ' + t + ' boxes.' }]; },
       lesson: function (G) { var r = G.r; var t = r.n / 10; return ['A box holds ten. A cup holds just one.', { at: 1, say: 'The ' + t + ' in ' + r.n + ' means ' + t + ' tens. So ' + t + ' boxes!' }, { at: t, say: t + ' tens, and the 0 means no ones left over.' }]; },
       read: function (o, nm) { var t = pair(o, nm); if (!int(o.n, 10, 90) || o.n % 10 || t.length !== 2 || t[0] > 9 || t[1] > 9 || t[0] * 10 + t[1] === o.n) fail(nm + ' needs `n` (10 to 90, whole tens) and `trap` [boxes, cups] that does not hold n'); return { n: o.n, trap: t }; },
       data: function () { return { t: 0, o: 0 }; },
@@ -227,7 +227,7 @@
       read: function (o, nm) { var t = pair(o, nm); if (!int(o.a, 20, 90) || o.a % 10 || !int(o.b, 10, 80) || o.b % 10 || o.b >= o.a || t.length !== 2 || t[0] * 10 + t[1] === o.b) fail(nm + ' needs `a` and `b` (whole tens, b smaller) and `trap` [boxes, pieces] that is not b'); return { a: o.a, b: o.b, trap: t, mouse: !!o.mouse }; },
       data: function () { return { t: 0, o: 0 }; },
       say: function (G) { return G.r.mouse ? 'Mouse does it with pieces. You do it with boxes!' : 'Swipe boxes down to your hungry friend!'; },
-      ask: function (G) { var r = G.r, a = r.a / 10, b = r.b / 10; return r.mouse ? a + ' − ' + b + ' = ' + (a - b) + '. Now do ' + r.a + ' − ' + r.b + '!' : 'You have ' + r.a + '. Give away ' + r.b + '. Do ' + r.a + ' − ' + r.b + '!'; },
+      ask: function (G) { var r = G.r, a = r.a / 10, b = r.b / 10; return r.mouse ? a + ' − ' + b + ' = ' + (a - b) + '. Now do ' + r.a + ' − ' + r.b + '!' : 'Your friend wants ' + r.b + ' of your ' + r.a + '. How many are left?'; },
       action: function () { return 'Munch!'; },
       win: function (G) { var r = G.r; return r.a / 10 + ' tens − ' + r.b / 10 + ' tens = ' + (r.a - r.b) / 10 + ' tens. ' + r.a + ' − ' + r.b + ' = ' + (r.a - r.b) + '.'; },
       why: function (G) { return 'That was only ' + (G.r.trap[0] * 10 + G.r.trap[1]) + '. ' + G.r.b + ' is ' + G.r.b / 10 + ' whole boxes of ten.'; },
@@ -257,7 +257,7 @@
       read: function (o, nm) { var r = MODES.take.read({ a: o.a, b: o.b, trap: [0, 0], mouse: o.mouse }, nm), t = pair(o, nm); if (t.length !== 2 || t[0] * 10 + t[1] === r.a - r.b) fail(nm + ' needs `trap` [boxes, pieces] that is not what is left'); r.trap = t; return r; },
       data: function () { return { t: 0, o: 0 }; },
       say: function (G) { return G.r.mouse ? 'Mouse shows it with pieces. Build it with boxes below!' : 'Some boxes went in the tent and got eaten. Build what is left!'; },
-      ask: function (G) { var r = G.r, a = r.a / 10, b = r.b / 10; return r.mouse ? a + ' − ' + b + ' = ' + (a - b) + '. So build ' + r.a + ' − ' + r.b + '!' : r.a + ' went in. ' + r.b + ' got eaten. Build ' + r.a + ' − ' + r.b + '!'; },
+      ask: function (G) { var r = G.r, a = r.a / 10, b = r.b / 10; return r.mouse ? a + ' − ' + b + ' = ' + (a - b) + '. So build ' + r.a + ' − ' + r.b + '!' : r.a + ' went in. ' + r.b + ' got eaten. How many are left?'; },
       action: function (G) { return G.r.mouse ? 'Show them!' : 'Open the tent!'; },
       win: function (G) { return MODES.take.win(G); },
       why: function (G) { var r = G.r, v = r.trap[0] * 10 + r.trap[1]; return r.trap[0] ? 'That is ' + v + '. Take away ' + r.b / 10 + ' boxes, not ' + r.b / 10 + ' pieces.' : r.a / 10 + ' − ' + r.b / 10 + ' = ' + (r.a - r.b) / 10 + ', but these are boxes of ten.'; },
@@ -311,7 +311,7 @@
       picks: ['🐼', '🦊', '🐰', '🐨', '🐯', '🐷'], pickKey: 'guests', pickLabel: 'Invite this friend', lines: ['Who is hungry? Pick a friend!', 'Pop the corn! Tap 3 times!'], intro: 'Pick a hungry friend. Then pop the corn!',
       host: '🐻', hostLabel: 'Bear, who runs the popcorn cart', emoji: '🍿', done: 'All the lights are on!', last: 'Last order. You can do it!', ear: true, askSize: 4.3, cheerAt: [50, 38],
       read: function (o, name) { var m = MODES[o.kind]; if (!m) fail(name + ' needs a `kind`: ' + Object.keys(MODES).join(', ')); var r = m.read(o, name); r.kind = o.kind; return r; },
-      data: via('data'), say: via('say'), ask: via('ask'), action: via('action'), win: via('win'), why: via('why'), steps: via('steps'), lesson: via('lesson'), how: via('how'),
+      data: via('data'), say: via('say'), ask: function (G) { return MODES[G.r.kind].ask(G).replace(/ ([−=]) /g, '\u00a0$1\u00a0'); }, how: via('how'), action: via('action'), win: via('win'), why: via('why'), steps: via('steps'), lesson: via('lesson'),
       check: function (r, d) { return MODES[r.kind].check(r, d); }, trap: function (r, d) { return MODES[r.kind].trap(r, d); }, ready: function (r, d) { var m = MODES[r.kind]; return m.ready ? m.ready(r, d) : !!d.moved; },
       scene: function (X) {
         var st = X.stage, V = K.view(X, 0, 24, 100, 92, 3, true), n = 0, hooks;

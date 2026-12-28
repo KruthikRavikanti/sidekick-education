@@ -187,7 +187,7 @@
             // the bench: a ruler in eighths, the beetles in the upper lane, the blocks in the lower lane
             s += D.rect(3, 82.500, 94, 23, '#6b4424', 2) + D.rect(4.200, 83.600, 91.600, 20.600, '#f6e7c8', 1.400) + D.rect(B0, 99.600, 12 * u, 3.600, '#ffe9a8', 0.5, 'stroke="#a8741a" stroke-width=".4"'); for (j = 0; j <= 12; j++) { s += D.line(B0 + j * u, 99.600, B0 + j * u, 99.600 + (j % 8 === 0 ? 3.600 : j % 2 ? 1.400 : 2.200), '#7a4f10', j % 8 ? 0.35 : 0.7); if (j % 4 === 0) s += K.txt(B0 + j * u + (j ? j === 12 ? -2 : 0.8 : 0.9), 102.700, j / 8 % 1 ? '' : j / 8, 2.900, '#7a4f10', 'start') + (j === 4 ? K.txt(B0 + j * u + 0.8, 102.700, '1/2', 2.700, '#7a4f10', 'start') : ''); }
             var byK = function (k) { var i; for (i = 0; i < r.pins.length; i++) if (r.pins[i].k === k) return BUGS[i % 8]; return BUGS[0]; }, from = r.bench === 'diff' && on ? r.lo : 0;
-            if (on) { at = 0; if (r.bench === 'diff') { s += longBug(B0, 90.200, r.hi * u, byK(r.hi), { wear: X.pick() }) + D.line(B0 + r.hi * u, 84.500, B0 + r.hi * u, 99, '#c92a2a', 0.5, 'stroke-dasharray="1.200 .9"'); s += '<g transform="translate(' + B0 + ' 98.600) scale(1 .86)">' + longBug(0, 0, r.lo * u, byK(r.lo)) + '</g>'; } else { var idx = 0; r.pins.forEach(function (f, k) { if (r.bench === 'stack' && f.k === r.of.k) { s += longBug(B0 + at * u, 90.200, f.k * u, BUGS[k % 8], { sleep: true }); at += f.k; idx += 1; } }); if (r.bench === 'pair') { s += longBug(B0, 90.200, r.hi * u, byK(r.hi), { sleep: true }) + longBug(B0 + r.hi * u, 90.200, r.lo * u, byK(r.lo), { sleep: true }); at = r.hi + r.lo; } s += D.line(B0 + at * u, 84.500, B0 + at * u, 99, '#c92a2a', 0.5, 'stroke-dasharray="1.200 .9"'); } }
+            if (on) { at = 0; if (r.bench === 'diff') { s += '<g transform="translate(' + B0 + ' 90.200) scale(1 .84)">' + longBug(0, 0, r.hi * u, byK(r.hi), { wear: X.pick() }) + '</g>' + D.line(B0 + r.hi * u, 84.500, B0 + r.hi * u, 99, '#c92a2a', 0.5, 'stroke-dasharray="1.200 .9"'); s += '<g transform="translate(' + B0 + ' 98.600) scale(1 .86)">' + longBug(0, 0, r.lo * u, byK(r.lo)) + '</g>'; } else { var idx = 0; r.pins.forEach(function (f, k) { if (r.bench === 'stack' && f.k === r.of.k) { s += longBug(B0 + at * u, 90.200, f.k * u, BUGS[k % 8], { sleep: true }); at += f.k; idx += 1; } }); if (r.bench === 'pair') { s += longBug(B0, 90.200, r.hi * u, byK(r.hi), { sleep: true }) + longBug(B0 + r.hi * u, 90.200, r.lo * u, byK(r.lo), { sleep: true }); at = r.hi + r.lo; } s += D.line(B0 + at * u, 84.500, B0 + at * u, 99, '#c92a2a', 0.5, 'stroke-dasharray="1.200 .9"'); } }
             else s += K.txt(50, 89.300, r.bench === 'diff' ? 'longest and shortest, please' : r.bench === 'pair' ? 'one line, please' : 'all the ' + r.of.t + 's, please', 3.700, '#a98a5e');
             at = from; d.list.forEach(function (v, k) { x = B0 + at * u; if (at < 12) s += '<g' + (k === d.list.length - 1 && !X.won() ? ' class="k-pop"' : '') + '>' + block(x, 91.200, v, 7) + '</g>'; at += v; });
             if (d.n) s += brass(88.500, 87.200, 13, 7.200, 1.200) + (show ? K.txt(88.500, 88.800, d.n + '/8', 4.400, INK) : K.txt(88.500, 88.900, '?', 4.800, INK)); V.set(s);
@@ -202,7 +202,10 @@
 
   S.shell.add('beetlemuseum', function (spec) {
     NOW = VEL[spec.velvet] || VEL.green; DRINK = !!spec.drink;
-    var J = function (G) { return JOBS[G.r.job]; }, of = function (k) { return function (G) { var v = J(G)[k]; return typeof v === 'function' ? v(G.r) : v; }; };
+    // fractions in the words look like the ones on the brass tags: one number above the other
+    var pile = function (t) { return typeof t === 'string' ? t.replace(/(\d+)\/(\d+)/g, '{$1/$2}') : Array.isArray(t) ? t.map(pile) : t && t.say ? Object.assign({}, t, { say: pile(t.say) }) : t; }, tidy = function (o) { ['hint', 'why', 'win'].forEach(function (k) { if (o[k] && String(o[k]).indexOf('{') < 0) o[k] = pile(o[k]); }); (o.alt || []).forEach(tidy); };
+    tidy(spec); (spec.rounds || []).forEach(tidy);
+    var J = function (G) { return JOBS[G.r.job]; }, of = function (k) { return function (G) { var v = J(G)[k]; return pile(typeof v === 'function' ? v(G.r) : v); }; };
     return K.build('beetlemuseum', spec, {
       picks: ['👑', '🎩', '🎀', '🌸', '🧢', '🎧'], pickKey: 'wear', pickLabel: 'The beetles wear this', lines: ['What do your beetles wear?', 'Do not wake them! Do not tap the box!'], intro: 'Pick what the beetles wear. Then do NOT tap the box!',
       host: '🦋', hostLabel: 'Mothilda, the night guard', emoji: '🪲', done: 'The museum is open!', last: 'Last case. The sun is coming up!', askSize: 4.300, cheerAt: [50, 40], pickY: 112, finale: 4000,
@@ -212,6 +215,7 @@
       scene: function (X) {
         var st = X.stage, sky = K.view(X, 0, 22, 100, 22, 2, true), show = K.view(X, 0, 26, 100, 98, 3, true), V = K.view(X, 0, 26, 100, 98, 4), rap = 0, H;
         X.play({ html: '<div style="width:100%;height:100%"></div>', w: 60, h: 46, x: 50, y: 76, label: 'The box', hand: [58, 80], onTap: function (n) { rap = n; sound(n === 3 ? 'toot' : 'chop'); fx.shake(st, 0.4 + n * 0.4); fx.note(st, 50, 52, ['Zzz... huh?', 'Hey!', 'FREE!'][n - 1], '#ffe27a'); if (n === 3) [0, 1, 2, 3, 4, 5].forEach(function (k) { fx.fly(st, '', [50, 72], [k % 2 ? 108 : -8, 60 + k * 9], { html: '<svg viewBox="-6 -6 12 12" style="width:100%">' + topBug(0, 0, BUGS[k], { awake: true }) + '</svg>', size: 13, ms: 700 + k * 90, high: 22 - k * 2, spin: k % 2 ? 360 : -360 }); }); else fx.boom(st, 'dust', 50, 62, { n: 12 }); } });
+        var say = X.say; X.say = function (t) { say(pile(t)); };
         H = JOBS[X.r.job].scene(X, V);
         return {
           draw: function () {

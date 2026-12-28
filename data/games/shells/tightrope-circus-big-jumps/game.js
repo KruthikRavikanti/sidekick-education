@@ -9,10 +9,10 @@ Sidekick.game(Sidekick.shell({
   tag: "draws_without_a_scale",
   tent: "#2b2f6b",
   rounds: [
-    { jump: [24, 13], line: [0, 40], trap: 28 },
-    { jump: [26, 38], line: [0, 70], trap: 37, ask: "Ella rolls out 26 inches of rope, then 38 more. How long is it?" },
-    { jump: [45, 18], line: [0, 50], back: true, trap: 36, hint: "Jump back 10 once. Then jump back 1, eight times." },
-    { jump: [62, 25], line: [0, 70], back: true, trap: 55, ask: "The mice ate 25 inches of a 62 inch rope. Jump back!", hint: "Jump back 10 two times. Then five small jumps back." },
-    { alt: [{ jump: [37, 46], line: [0, 90], trap: 47 }, { jump: [35, 27], line: [0, 70], trap: 44 }, { jump: [74, 36], line: [0, 80], back: true, trap: 65 }] }
+    { jump: [24, 13], line: [0, 40], trap: 28, ask: "24 feet of rope. Tie on 13 more. How long?" },
+    { jump: [26, 38], line: [0, 70], trap: 37, ask: "One scarf is 26 inches, one is 38. How long together?" },
+    { jump: [45, 18], line: [0, 50], back: true, trap: 36, ask: "A 45 inch ribbon. Ella cuts off 18. What is left?", hint: "Jump back 10 once. Then jump back 1, eight times." },
+    { jump: [62, 25], line: [0, 70], back: true, trap: 55, ask: "A 62 inch ladder. The goat ate 25. What is left?", hint: "Jump back 10 two times. Then five small jumps back." },
+    { alt: [{ jump: [37, 46], line: [0, 90], trap: 47, ask: "37 feet of lights, then 46 more. How long?" }, { jump: [35, 27], line: [0, 70], trap: 44, ask: "A 35 foot slide joins a 27 foot slide. How long?" }, { jump: [74, 36], line: [0, 80], back: true, trap: 65, ask: "A 74 inch cake. The crowd eats 36. What is left?" }] }
   ],
 }));

@@ -175,10 +175,10 @@
       st.on('change', function () { var ch = false; r.ks.forEach(function (k) { if (!sp[k].zone && d.f[k] >= 0) { d.f[k] = -1; ch = true; } }); if (ch) X.draw(); });
       return {
         draw: function () {
-          var s = '', i, won = X.won(), show = X.teach >= 2 || X.help || won, F = d.f, all = r.ks.every(function (k) { return F[k] >= 0; }), got = {}; r.ks.forEach(function (k) { got[k] = F[k]; }); if (r.ks.length === 3) { got.min = 0; got.max = r.n - 1; }
+          var s = '', names = '', i, won = X.won(), show = X.teach >= 2 || X.help || won, F = d.f, all = r.ks.every(function (k) { return F[k] >= 0; }), got = {}; r.ks.forEach(function (k) { got[k] = F[k]; }); if (r.ks.length === 3) { got.min = 0; got.max = r.n - 1; }
           if (r.ks.every(function (k) { return F[k] < 0; })) s += plate(28, 41, 44, 6.6, 'rgba(255,255,255,.8)') + tx(50, 45.6, 'smallest to largest', 3.6);
           // the two halves on each side of the median light up
-          if (F.med >= 0 && show) { var L = Math.ceil(F.med) - 1, R = Math.floor(F.med) + 1; if (L >= 0) s += D.rect(xy(0) - step * 0.46, 53, xy(L) - xy(0) + step * 0.92, 21, 'rgba(19,138,114,.34)', 2) + tx((xy(0) + xy(L)) / 2, 73, 'lower half: ' + (L + 1), 3.1, WHITE); if (R < r.n) s += D.rect(xy(R) - step * 0.46, 53, xy(r.n - 1) - xy(R) + step * 0.92, 21, 'rgba(29,91,214,.34)', 2) + tx((xy(R) + xy(r.n - 1)) / 2, 73, 'upper half: ' + (r.n - R), 3.1, WHITE); }
+          if (F.med >= 0 && show) { var L = Math.ceil(F.med) - 1, R = Math.floor(F.med) + 1; if (L >= 0) s += D.rect(xy(0) - step * 0.46, 53, xy(L) - xy(0) + step * 0.92, 21, 'rgba(19,138,114,.34)', 2); if (L >= 0) names += D.text((xy(0) + xy(L)) / 2, 73.2, 'lower half: ' + (L + 1), 3.3, WHITE, 'middle', '#0d5c4b'); if (R < r.n) s += D.rect(xy(R) - step * 0.46, 53, xy(r.n - 1) - xy(R) + step * 0.92, 21, 'rgba(29,91,214,.34)', 2); if (R < r.n) names += D.text((xy(R) + xy(r.n - 1)) / 2, 73.2, 'upper half: ' + (r.n - R), 3.3, WHITE, 'middle', '#163f8f'); }
           r.v.forEach(function (v, j) { var inb = all && j >= F.q1 && j <= F.q3; s += '<g' + (jump && !fx.calm ? ' class="k-bob" style="animation-duration:.4s"' : '') + '>' + stand(xy(j), 69, 0.94, j, v, won || jump && inb) + '</g>'; });
           // strings from the flags down to the real number line, and the box between Q1 and Q3
           ['min', 'q1', 'med', 'q3', 'max'].forEach(function (k) { if (!(got[k] >= 0)) return; var a = xy(got[k]), b = x(val(got[k])); s += D.line(a, 69.8, b, k === 'min' || k === 'max' ? 79 : 75.6, FLAG[k][1], 0.5, 'stroke-dasharray="1.200 1" opacity=".9"'); });
@@ -186,7 +186,7 @@
           if (got.min >= 0) s += D.rect(x(val(got.min)) - 0.4, 76.4, 0.8, 7.2, NIGHT); if (got.max >= 0) s += D.rect(x(val(got.max)) - 0.4, 76.4, 0.8, 7.2, NIGHT);
           var a1 = F.q1 >= 0 ? x(val(F.q1)) : null, a3 = F.q3 >= 0 ? x(val(F.q3)) : null; if (a1 != null && a3 != null) { var l = Math.min(a1, a3), w = Math.abs(a3 - a1), k = fx.calm ? 1 : grow || 1; if (got.min >= 0) s += D.line(x(val(got.min)), 80, l, 80, NIGHT, 0.7); if (got.max >= 0) s += D.line(l + w, 80, x(val(got.max)), 80, NIGHT, 0.7); s += D.rect(l, 80 - 5 * k, w, 10 * k, 'rgba(255,210,63,.92)', 0.6, 'stroke="' + NIGHT + '" stroke-width=".8"'); } else [a1, a3].forEach(function (a) { if (a != null) s += D.rect(a - 0.45, 75, 0.9, 10, '#138a72'); });
           if (F.med >= 0) s += D.rect(x(val(F.med)) - 0.6, 75, 1.2, 10, RED);
-          V.set(s);
+          V.set(s + names);
           r.ks.forEach(function (k) { var on = d.f[k] >= 0; if (!on) sp[k].set({ html: art(k, false), w: 17, h: 11 }); if (on) { var same = r.ks.filter(function (j) { return d.f[j] === d.f[k]; }).indexOf(k), near = r.ks.filter(function (j) { return j !== k && d.f[j] >= 0 && Math.abs(d.f[j] - d.f[k]) * step < 12 && r.ks.indexOf(j) < r.ks.indexOf(k); }).length; sp[k].set({ html: art(k, true, same || near), w: 13, h: 11 }); sp[k].moveTo(xy(d.f[k]), 47.6 - (same ? same * 7.4 : near * 7.4)); } else if (!sp[k].zone) { sp[k].setHome(home(k), 107); sp[k].moveTo(home(k), 107); } });
         },
         point: function () { if (!(X.teach >= 2 || X.help || (X.teach >= 1 && !d.moved)) || jump) return null; var o = ['med', 'q1', 'q3', 'min', 'max'].filter(function (k) { return r.ks.indexOf(k) >= 0 && d.f[k] !== r.pos[k]; })[0]; return o ? [sp[o].x, sp[o].y] : null; },
