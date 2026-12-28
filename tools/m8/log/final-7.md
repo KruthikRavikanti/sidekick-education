@@ -33,3 +33,7 @@ ASK DEESHA: jelly-tower-any-base, pouring feels great in round 1 and then it is 
 ## Still weak
 - The seven MIDs: Block Zoo, Clock Tower, Downhill, Fence the Farm, Headline Desk, Jelly Tower, Track Meet. What would lift each one is in the verdict file.
 - I tested with a robot and with pictures, at phone size. No child and no real finger was part of it.
+
+## After the 5:45 PM note
+- Snail and Aquarium and the early help are mended by the lead now, thank you. I played the games of my share that changed again, and six more with the new core.js: all clean.
+- **I did not lift my seven MIDs, they are open for somebody else.** My own task said mend, no new features, and stop. The idea for each one is in `verdict-7.txt`. I would start with Fence the Farm (paint the grass with a finger) and Clock Tower (open with turning the hands).
