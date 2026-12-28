@@ -21,6 +21,9 @@
   The lesson in Find the Whole said "So 10% is 5 photos" without a reason, now it cuts the percent into equal pieces ("80% is 4 pieces of 20%. 40 ÷ 4 = 10 in each piece. 5 pieces fill it up"). The Converter says every step when it is done
   (it said "30% is 18. The answer is $84"). The last round of Pack It now says the answer. In One Move the test row no longer turns green before the child is sure in the rounds without help. The big name no longer runs through the face on the cover.
   Still weak: steps of 0.01 with the finger need a steady hand on a small phone; the plus and minus keys help.
+- **snowroll** (great; Jasper looked too, his fixes stay): "Let it slide!" and "Roll it home!" did not slide or roll. Now the sled really zooms off with penguin and your hat on top and comes round again, the golden ball rolls home and
+  bonks the house ("Bonk! The chimney sneezed."), and after a bumpy pair penguin sticks upside down in the snow. Shorter questions with a reason ("Snow for the party! 18 + 35 + 12. Which two ride first?"), how-to lines that fit on one line.
+  Still weak: 27 + 40 first is not a bad idea at all in round 2 of Easy Pair First; the game kindly insists on 27 + 13.
 
 ## For the lead
 - **Please fix in kit.js, it touches every game with a fraction in `win` or `why`:** the green and orange answer bar is a flex box, so a line such as `{3/11} loops, √2 never loops. Only ...` falls apart into columns.
