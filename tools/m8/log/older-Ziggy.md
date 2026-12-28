@@ -23,3 +23,5 @@
   New round key `block`.
 - **Clean-Up Crew** (1): the hand uses the Look closer box first, then "Half of 8 is 4. 3 is less." Two long sentences on the cover and at the end are shorter.
 - **Wand Shop** (2): "1.2 is 1 gold and 2 silver. The point tells you!" Change is now counted by climbing: from 1.20 up to 3.00, small coins first. The hand pays one thing after the other.
+- **Mystery Lunchbox: Open the Boxes** opens with the cook's rule now, P E M D A S, as Deesha asked: the four letters, then 3x + 2 done in that order (M before A). The letters stay on the table and the one that is up lights while
+  there is help; 🎬 shows the card again from round 2 on. The hand counts the boxes first and the loose ones after. The line under the keys said "slide the green sign", but that sign did not slide. Now it does.
