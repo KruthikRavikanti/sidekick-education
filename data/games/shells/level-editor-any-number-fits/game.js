@@ -15,9 +15,9 @@ Sidekick.game(Sidekick.shell({
     { any: "2 × k", v: "k", set: "how many friends come", load: [0, 1, 6, 40], out: [2.5, -3], ask: "k friends come. Load every number k can be.", hint: "Can 2 and a half friends come? Can nobody come?", win: "0, 1, 6 and 40 friends can come. Half a friend cannot.", why: "k is how many friends. 0 can happen. 40 can happen. Load them all." },
     { sum: 6, vals: [0, 1, 2, 3, 4, 5, 6], hint: "Go down one stair at a time. Do not jump over the middle." },
     { alt: [
-      { sum: 8, vals: [0, 2, 4, 6, 8], ask: "x and y are even. Build every x + y = 8." },
-      { sum: 5, vals: [1, 1.5, 2, 2.5, 3, 3.5, 4], ask: "Halves count too. Build every x + y = 5." },
-      { sum: 10, vals: [3, 4, 5, 6, 7], ask: "x and y go from 3 to 7. Build every x + y = 10." }
+      { sum: 8, vals: [0, 2, 4, 6, 8], ask: "x and y are even. Build every x\u00a0+\u00a0y\u00a0=\u00a08." },
+      { sum: 5, vals: [1, 1.5, 2, 2.5, 3, 3.5, 4], ask: "Halves count too. Build every x\u00a0+\u00a0y\u00a0=\u00a05." },
+      { sum: 10, vals: [3, 4, 5, 6, 7], ask: "x and y go from 3 to 7. Build every x\u00a0+\u00a0y\u00a0=\u00a010." }
     ] }
   ],
 }));
