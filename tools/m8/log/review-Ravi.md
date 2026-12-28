@@ -12,3 +12,6 @@ I break things for a living: every world here was also mashed with fast taps, mi
 - **duckhats** (great): a small finger that bounces on a duck no longer gives her two hats by accident (two taps in a third of a second are one). The wind blows when you swipe; a poke lands on a duck, who spins and
   laughs, and a poke on water does nothing. The bridge the ducks talk about is really there now, and a tower that is too tall bumps into it. The numbers say what they count ("6 ducks", "hats", "wind").
   After a lesson the cookie question came up before the hats were on: fixed. Still weak: in Cookie Count the biggest number can be found by looking, without counting.
+- **carpetloom** (great, one of the prettiest here): the two big multiplying games never showed the whole question (347 × 26) and gave no reason for it. Now every rug is for somebody ("A road for ants: 213 × 12. The × 2 row
+  is done!"). Scissors, patch and L carpets only follow a finger that lands on the carpet. Words in the narrow pieces fit.
+  Still weak: the sign adds the four pieces for the child, so the last adding step is seen, not done. A 9 on a reel is nine taps or one long swipe.
