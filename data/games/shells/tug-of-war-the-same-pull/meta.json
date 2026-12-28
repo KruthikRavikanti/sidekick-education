@@ -1,0 +1,9 @@
+{
+  "subskillId": "1.OA.D.7-1",
+  "title": "Tug of War: The Same Pull",
+  "emoji": "🐶",
+  "premise": "Very long dogs, one rope and a bubble bath. Make both sides pull the same, or somebody gets wet!",
+  "idea": "Sausage dogs in striped sweaters pull a rope over a bath. One stripe is 1, so a dog pulls as hard as it is long. The child drags dogs to the right side until it pulls the same as the left. Any team that is the same amount works, with a sum or with none, and the = sign on the rope only stays up when both sides are equal.",
+  "author": "Claude (shell)",
+  "shell": "tugwar"
+}

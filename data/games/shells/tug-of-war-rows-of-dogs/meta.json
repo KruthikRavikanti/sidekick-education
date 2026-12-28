@@ -1,0 +1,9 @@
+{
+  "subskillId": "GA-3-PAR.3.4-1",
+  "title": "Tug of War: Rows of Dogs",
+  "emoji": "🐶",
+  "premise": "Night race! Rows of dogs against rows of dogs. They line up, they pull, and somebody may get wet.",
+  "idea": "4 x 3 is four rows of 3 dogs, 6 + 6 is two dogs of 6. The rows line up into one long team, and the child sees that both teams are exactly as long. The child stretches a dog, brings in whole dogs, and puts butterflies on the equations that are true.",
+  "author": "Claude (shell)",
+  "shell": "tugwar"
+}
