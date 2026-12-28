@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.NF.A.1-2",
+  "title": "Fizz Lab: Cut Every Part",
+  "emoji": "✂️",
+  "premise": "Cut every part into more parts. Will the fizz go up, down, or stay?",
+  "idea": "The child swipes across a tube to cut every part into the same number of smaller parts, then slides a ribbon to where the fizz stands and reads its new name. From round 2 the glass fogs over after the cuts, so the child has to think: more parts, but no more fizz.",
+  "author": "Claude (shell)",
+  "shell": "fizzlab"
+}

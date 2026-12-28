@@ -12,3 +12,14 @@
 - Tuck Them In (GA-3-GSR.6.1-2): baby spiders on square leaves go into every right angle; too wide and too thin look different. One shape has none.
 - Pull a Corner (4.G.A.2-1): move one corner on a dew grid to make one pair, two pairs, or a right angle. Rungs of silk show if facing sides stay the same distance apart.
 - Weak or untested: in Twig Frames the square leaf with its long gold edge needs a moment to understand (round 2 guides it). In Pull a Corner round 3 has five right answers. The cover spider is drawn in the shell because the shared helper has no spider. Dewdrop letters are the smallest text in the world.
+
+## Fizz Lab (fizzlab.js), 5 games. Host: Doctor Quack, a rubber duck in goggles, drawn in the shell
+- Same Height (3.NF.A.3-1): pour a second tube, cut differently, to the same height; the duck swims across or plops. Round 3 lies on a number line, then the first tube is wrapped.
+- Whole Glasses (3.NF.A.3-3): pour fourths into whole glasses (4/4 = 1), whole pours (3 = 3/1), and put out just enough glasses for 6/3 or 8/2.
+- Low to High (3.NF.A.3-4): line up wrapped tubes, unwrap, the duck hops the steps. One round cuts a tube into fewer parts.
+- Pack the Crate (4.NF.A.1-1): whole packs keep the mix; loose bottles (adding the same number) push the taste tube off its line.
+- Cut Every Part (4.NF.A.1-2): cut every part, the glass fogs, clip the ribbon where the fizz must be.
+- Weak or untested: pouring is a slide or a key, not a real tilt. In Pack the Crate the words fruit and all are small. The step with few cuts in Low to High can be found by trying.
+
+## Second pass on the first two worlds (after the news about naming parts)
+- Paper Snowflakes: own host (Pleat, a folded paper penguin); every win names the line of symmetry and how many. Spider Web: Dot is now the host everywhere; wins carry the word (parallel, perpendicular, right angles, trapezoid), trays are named.

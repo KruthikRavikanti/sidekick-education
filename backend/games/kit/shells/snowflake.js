@@ -19,7 +19,13 @@
 
   /* ---------------------------------------------------------------- the place: a window, frost ferns, snow, a birch sill with paper scraps */
   var SKIES = { dusk: ['#1f2f63', '#4a5f9f', '#8fa9d8', '#dfe9f7'], dawn: ['#5b6bb0', '#c79ac9', '#f6bfc0', '#ffe9d6'], aurora: ['#0e1c3f', '#16406a', '#2a7f8c', '#a6dcd0'] };
-  K.look('snowflake', { world: 'night|none|0||bell|2', host: '🐧', fx: 'snip', art: function (p) {
+  // Pleat the penguin, folded from paper
+  var pleat = function (m) {
+    var tri = function (c, l) { return D.poly(l, c); }, eye = function (x) { return m === 'yay' ? '<path d="M' + (x - 6) + ' 50l6 -7 6 7" fill="none" stroke="#1e2c4f" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>' : D.circ(x, 48, m === 'oh' ? 7 : 5.6, '#1e2c4f') + D.circ(x + 1.8, 45.800, 2, '#ffffff'); };
+    return tri('#2f4a86', [[50, 6], [84, 32], [88, 78], [50, 100]]) + tri('#3f60a6', [[50, 6], [16, 32], [12, 78], [50, 100]]) + tri('#5478c4', [[50, 6], [16, 32], [38, 26]]) + tri('#3f60a6', [[50, 6], [84, 32], [62, 26]]) + tri('#ffffff', [[50, 36], [32, 25], [19, 44], [26, 70], [50, 84]]) + tri('#e6eefb', [[50, 36], [68, 25], [81, 44], [74, 70], [50, 84]]) + tri('#ffc7d6', [[22, 58], [33, 56], [27, 66]]) + tri('#ffb9cb', [[78, 58], [67, 56], [73, 66]]) + eye(36) + eye(64)
+      + (m === 'idle' ? tri('#ffb84a', [[50, 52], [61, 58], [39, 58]]) + tri('#f0912c', [[39, 58], [61, 58], [50, 68]]) : tri('#ffb84a', [[50, 50], [61, 57], [39, 57]]) + tri('#a8323f', [[41, 58], [59, 58], [50, 68]]) + tri('#f0912c', [[41, 60], [50, 73], [59, 60], [50, 68]])) + tri('#e8466b', [[18, 82], [50, 90], [82, 82], [78, 96], [50, 102], [22, 96]]) + tri('#ff7a96', [[18, 82], [50, 90], [50, 102], [22, 96]]) + tri('#ffd23f', [[50, 0], [53.500, 6.500], [60, 8], [53.500, 11], [50, 18], [46.500, 11], [40, 8], [46.500, 6.500]]);
+  };
+  K.look('snowflake', { world: 'night|none|0||bell|2', host: '🐧', fx: 'snip', face: function (m) { return pleat(m); }, art: function (p) {
     var c = SKIES[sky], g = P.grad(c), y = p.top + 88, T = p.T, s = g.def + D.rect(0, 0, 100, T, g.url), i, j, a = P.grad(['#ffffff', '#c3d3ec']), b = P.grad(['#e8d8c3', '#cdb494']);
     for (i = 0; i < 34; i++) s += D.circ(p.rnd() * 100, p.rnd() * (y - 40), 0.15 + p.rnd() * 0.35, '#fff', 'opacity="' + (0.4 + p.rnd() * 0.6) + '"');
     if (sky === 'aurora') [['#6dffc2', 20, 0], ['#7fe3ff', 34, 9], ['#d29bff', 47, 4]].forEach(function (v, k) { var id = p.uid + 'v' + k, d1 = 'M-4 ' + v[1], x; s += '<defs>' + (k ? '' : '<filter id="' + p.uid + 'b" x="-.1" y="-.1" width="1.2" height="1.2"><feGaussianBlur stdDeviation="1.5 .8"/></filter>') + '<linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + v[0] + '" stop-opacity="0"/><stop offset=".72" stop-color="' + v[0] + '" stop-opacity=".5"/><stop offset="1" stop-color="' + v[0] + '" stop-opacity="0"/></linearGradient></defs>'; s += '<g filter="url(#' + p.uid + 'b)">'; for (x = 0; x <= 104; x += 2) s += '<rect x="' + (x - 4) + '" y="' + (v[1] + 7 * Math.sin(x * 0.075 + v[2])).toFixed(1) + '" width="2.4" height="' + (24 + 8 * Math.sin(x * 0.19 + k)).toFixed(1) + '" fill="url(#' + id + ')" opacity="' + (0.62 + 0.38 * Math.sin(x * 0.7 + k * 2)).toFixed(2) + '"/>'; s += '</g>'; });
@@ -203,8 +209,10 @@
             if (hold && hold.far && kind === 'thread') top += strand(r.dots[hold.i], [hold.x - cx, hold.y - cy], hold.on >= 0 ? '#ffd23f' : '#9fb6e0', 1.3);
             if (!won) r.dots.forEach(function (p, j) { var on = sel === j || (hold && (hold.i === j || hold.on === j)); if (kind === 'fold' && hold && hold.far && hold.i === j) p = [hold.x - cx, hold.y - cy]; if (kind === 'fold' && k > 0) return; top += (on ? D.circ(p[0], p[1], 5.4, '#ffd23f', 'opacity=".45"') : '') + bead(p[0], p[1], kind === 'thread' ? 2.5 : 3.1, on ? '#ffd23f' : c, on ? '' : ''); });
             if (d.none) top += P.at(0, 0, 1, P.ribbon(0, -2, 34, 'No line', c, 5));
-            var n1 = d.cr.length, tx = kind === 'thread' ? 90 : 72, word = kind === 'thread' ? '' : n1 === 1 ? ' fold' : ' folds'; s += P.at(tx, 107, 1, D.rect(kind === 'thread' ? -6.6 : -17, -6, kind === 'thread' ? 13.2 : 34, 12, '#ffffff', 3, 'opacity=".94"') + K.txt(0, 2.2, n1 + word, 6, c)); if (badge) s += P.at(50, 97, 1, D.rect(-24, -4, 48, 7.4, '#ffffff', 3.4) + K.txt(0, 1.3, badge, 4, c));
+            var n1 = d.cr.length, tx = kind === 'thread' ? 90 : 72, word = kind === 'thread' ? '' : n1 === 1 ? ' fold' : ' folds'; s += P.at(tx, 107, 1, D.rect(kind === 'thread' ? -6.6 : -17, -6, kind === 'thread' ? 13.2 : 34, 12, '#ffffff', 3, 'opacity=".94"') + (kind === 'thread' ? K.txt(0, 0.7, n1, 6, c) + K.txt(0, 4.500, n1 === 1 ? 'line' : 'lines', 3.300, c) : K.txt(0, 2.2, n1 + word, 6, c))); if (badge) s += P.at(50, 97, 1, D.rect(-24, -4, 48, 7.4, '#ffffff', 3.4) + K.txt(0, 1.3, badge, 4, c));
           }
+          // name what was found
+          if (won && open && r.lines.length) { var nl = r.lines.length; if (kind === 'turn') top += D.line(-35 * Math.cos(r.lines[0][2]), -35 * Math.sin(r.lines[0][2]), 35 * Math.cos(r.lines[0][2]), 35 * Math.sin(r.lines[0][2]), '#ffd23f', 0.9, 'stroke-dasharray="2.4 1.800"'); top += P.ribbon(0, 34, nl > 1 ? 50 : 44, nl > 1 ? nl + ' lines of symmetry' : 'line of symmetry', c, 4.200); }
           V.set(s + P.at(cx, cy, 1, body + top));
         };
         return {

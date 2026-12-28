@@ -27,9 +27,10 @@
     return P.at(x, y, s, b.def + leg + D.circ(0, 0, 8.4, b.url) + D.oval(0, 5, 4.6, 2.6, '#ffffff', 'opacity=".22"') + D.circ(-1.9, -5, 0.75, '#33245a') + D.circ(1.9, -5, 0.75, '#33245a') + eye(-3, mood === 'oh' ? 2.5 : 2.1) + eye(3, mood === 'oh' ? 2.5 : 2.1) + D.oval(-5.6, 2, 1.4, 0.9, '#ff9ecb', 'opacity=".8"') + D.oval(5.6, 2, 1.4, 0.9, '#ff9ecb', 'opacity=".8"') + (mood === 'yay' ? '<path d="M-2 2.4q2 .6 4 0 -.3 2.6 -2 2.6t-2 -2.6z" fill="#7d2b55"/>' : mood === 'oh' ? '<ellipse cx="0" cy="3.7" rx="1" ry="1.3" fill="#7d2b55"/>' : '<path d="M-1.4 2.9q1.4 1.3 2.8 0" fill="none" stroke="#3a2a62" stroke-width=".7" stroke-linecap="round"/>') + (bow ? D.pic(bow, 0, -9.4, 7) : '')).replace(/^(.*)$/, more ? '<g ' + more + '>$1</g>' : '$1');
   };
   var face = function (bow) { return '<div class="lk-ch" data-m="idle"><svg viewBox="-17 -17 34 34"><g class="m-idle">' + dot(0, 0, 1, 'idle', bow) + '</g><g class="m-yay">' + dot(0, 0, 1, 'yay', bow) + '</g><g class="m-oh">' + dot(0, 0, 1, 'oh', bow) + '</g></svg></div>'; };
+  var tag = function (x, y, t, c, size) { size = size || 4.4; var w = String(t).length * size * 0.56 + 5; return D.rect(x - w / 2, y - size * 0.85, w, size * 1.66, c || '#2a4f6b', size * 0.7, 'stroke="#ffffff" stroke-width=".5"') + K.txt(x, y + size * 0.35, t, size, '#ffffff'); };
   var spokes = function (cx, cy, n, a0, r0, r1, rings, c, w) { var o = '', i, j, pt = function (i, r) { var a = a0 + i * 2 * Math.PI / n; return [cx + Math.cos(a) * r, cy + Math.sin(a) * r]; }; for (i = 0; i < n; i++) { o += 'M' + pt(i, r0).map(function (v) { return v.toFixed(1); }).join(' ') + 'L' + pt(i, r1).map(function (v) { return v.toFixed(1); }).join(' '); } rings.forEach(function (r) { for (j = 0; j < n; j++) { var a = pt(j, r), b = pt(j + 1, r), m = pt(j + 0.5, r * 0.9); o += 'M' + a[0].toFixed(1) + ' ' + a[1].toFixed(1) + 'Q' + m[0].toFixed(1) + ' ' + m[1].toFixed(1) + ' ' + b[0].toFixed(1) + ' ' + b[1].toFixed(1); } }); return D.path(o, 'none', 'stroke="' + (c || '#fff') + '" stroke-width="' + (w || 0.3) + '"'); };
 
-  K.look('spiderweb', { world: 'sky|none|0||pluck|2', host: '⚪', fx: 'zing', art: function (p) {
+  K.look('spiderweb', { world: 'sky|none|0||pluck|2', host: '🕷️', fx: 'zing', face: function (m) { return dot(50, 58, 2.9, m, '🎀'); }, art: function (p) {
     var c = SKIES[sky], T = p.T, g = P.grad(c.slice(0, 4)), y = p.top + 96, s = g.def + D.rect(0, 0, 100, T, g.url), i, x, z, dk = P.mix(c[0], '#0a2a22', 0.45), md = P.mix(c[1], '#2f6b45', 0.45);
     s += P.glow(74, p.H < 100 ? 30 : y - 34, 54, c[4], 0.75); for (i = 0; i < 26; i++) { z = 1.5 + p.rnd() * 5; s += D.circ(p.rnd() * 100, p.rnd() * T, z, i % 3 ? '#ffffff' : c[4], 'opacity="' + (0.05 + p.rnd() * 0.12).toFixed(2) + '"'); }
     if (sky === 'moon') { s += P.moon(74, p.top - 7, 5); for (i = 0; i < 30; i++) s += D.circ(p.rnd() * 100, p.rnd() * 60, 0.2 + p.rnd() * 0.3, '#fff', 'opacity=".7"'); }
@@ -42,7 +43,7 @@
     // grass blades in front, each with a drop
     for (i = 0; i < 34; i++) { x = i * 3 + p.rnd() * 3; z = 12 + p.rnd() * 20; s += D.path('M' + (x - 1.3).toFixed(1) + ' ' + T + 'q' + (p.rnd() * 4 - 1).toFixed(1) + ' ' + (-z * 0.6).toFixed(1) + ' ' + (p.rnd() * 6 - 2).toFixed(1) + ' ' + (-z).toFixed(1) + 'q1 ' + (z * 0.5).toFixed(1) + ' 1.6 ' + z.toFixed(1) + 'z', i % 3 ? md : dk, 'opacity=".92"'); }
     s += D.path('M0 ' + (T - 9) + 'Q26 ' + (T - 15) + ' 50 ' + (T - 9) + 'T100 ' + (T - 11) + 'V' + T + 'H0Z', dk); [[8, 11], [92, 12], [84, 8]].forEach(function (q, k) { s += p.pic(['🍄', '🌼', '🍄'][k], q[0], T - 6, q[1]); });
-    if (p.H < 100) s += spokes(50, 34, 14, 0.2, 0, 60, [14, 22, 30, 38, 46], '#ffffff', 0.34) + dot(50, 36, 1.55, 'idle', '🎀');
+    if (p.H < 100) s += spokes(50, 34, 14, 0.2, 0, 60, [14, 22, 30, 38, 46], '#ffffff', 0.34);
     return s;
   } });
 
@@ -70,7 +71,7 @@
     sky = SKIES[spec.sky] ? spec.sky : 'dawn';
     return K.build('spiderweb', spec, {
       picks: ['🎀', '🌸', '⭐', '🍀', '🌙', '🍓'], pickKey: 'bows', pickLabel: 'Dot wears this one', lines: ['Dress up Dot the spider!', 'Tap to drop 3 dewdrops!'], intro: 'Pick something for Dot to wear. Then tap to make dew!',
-      host: '🐞', hostLabel: 'Dot the spider', emoji: '🕸️', done: 'The garden sparkles!', last: 'Last web. You can do it!', askSize: 4.5, cheerAt: [50, 32],
+      host: '🕷️', hostLabel: 'Dot the spider', emoji: '🕸️', done: 'The garden sparkles!', last: 'Last web. You can do it!', askSize: 4.5, cheerAt: [50, 32],
       read: function (o, name) {
         var kind = o.spin ? 'spin' : o.side ? 'side' : o.tuck ? 'tuck' : o.bend ? 'bend' : '', r = { kind: kind, want: o[kind] }, i, n, no = function (t) { fail('spiderweb', name + ' ' + t); };
         if (!kind) no('needs one of `spin`, `side`, `tuck`, `bend`');
@@ -186,12 +187,14 @@
             if (kind === 'side') {
               s += silk(q1[r.gold], q1[(r.gold + 1) % n0], 2.4, '#ffd23f');
               d.on.forEach(function (j) { var ok = r.ans.indexOf(j) >= 0; if (judged && ok) { s += silk(q1[j], q1[(j + 1) % n0], 2.4, '#ffd23f'); if (r.want === 'para') s += ladder(rungs(q1[r.gold], q1[(r.gold + 1) % n0], q1[j], q1[(j + 1) % n0]), '#fff3c2'); else if (j === (r.gold + 1) % n0) s += mark(q1[j], r.u[j], [-r.u[r.gold][0], -r.u[r.gold][1]]); else if (r.gold === (j + 1) % n0) s += mark(q1[r.gold], r.u[r.gold], [-r.u[j][0], -r.u[j][1]]); } else s += '<g ' + (judged && !ok ? 'class="k-shake"' : '') + '>' + piece(spots[j], judged && !ok ? '#ff5a5f' : '') + '</g>'; });
-              if (!won) { s += D.oval(home[0], home[1] + 5.4, 19, 4.6, 'rgba(10,40,34,.45)') + D.oval(home[0], home[1] + 4.6, 18, 4, '#7cb65e') + D.path('M' + (home[0] - 15) + ' ' + (home[1] + 4.6) + 'h30', 'none', 'stroke="#c9ec9d" stroke-width=".6"'); if (back) s += piece(back); else if (!(hold && hold.far)) s += P.at(home[0], home[1], 1, '<g transform="scale(.72)">' + piece([0, 0]) + '</g>'); }
+              if (!won) { s += D.oval(home[0], home[1] + 5.4, 19, 4.6, 'rgba(10,40,34,.45)') + D.oval(home[0], home[1] + 4.6, 18, 4, '#7cb65e') + D.path('M' + (home[0] - 15) + ' ' + (home[1] + 4.6) + 'h30', 'none', 'stroke="#c9ec9d" stroke-width=".6"'); if (back) s += piece(back); else if (!(hold && hold.far)) s += P.at(home[0], home[1] - 3.500, 1, '<g transform="scale(.72)">' + piece([0, 0]) + '</g>'); }
+              if (won) s += tag(50, 95, r.want === 'para' ? 'parallel' : 'perpendicular'); else s += tag(home[0], 118.600, r.want === 'para' ? 'gold silk' : 'square leaf', '#2f6b45', 3.800);
               if (hold && hold.far) s += piece(hold.on >= 0 ? spots[hold.on] : [hold.x, hold.y], '#fff08a');
             } else {
               d.on.forEach(function (j) { s += bed(q1[j], r.u[j], [-r.u[j][1], r.u[j][0]], j, won ? 'sleep' : judged && r.ans.indexOf(j) < 0 ? 'oh' : won ? 'sleep' : 'yay', judged); });
               if (!won || !r.ans.length) { s += D.path('M' + (home[0] - 13) + ' 103h26q-1 12 -8 12h-10q-7 0 -8 -12z', '#c79a62', 'stroke="#8a6238" stroke-width=".7"') + D.path('M' + (home[0] - 11) + ' 107h22M' + (home[0] - 9) + ' 111h18', 'none', 'stroke="#8a6238" stroke-width=".6"'); if (!(hold && hold.far)) s += bed(back ? [back[0] - 6.5, back[1] - 6.5] : [home[0] - 6.5, 95.6], [1, 0], [0, 1], null, won ? 'sleep' : 'idle'); }
               if (hold && hold.far) { var on1 = hold.on; s += on1 >= 0 ? bed(q1[on1], r.u[on1], [-r.u[on1][1], r.u[on1][0]], on1, 'yay', g || X.teach) : bed([hold.x - 6.5, hold.y - 6.5], [1, 0], [0, 1], null, 'yay'); }
+              if (won && r.ans.length) s += tag(50, 97, r.ans.length > 1 ? r.ans.length + ' right angles' : '1 right angle');
               if (d.none) s += P.ribbon(50, 60, 40, 'No square corner', '#7a62b8', 3.8);
             }
           }
@@ -202,6 +205,7 @@
             if (r.want === 'square' || r.want === 'rect') { var cs = r.want === 'square' ? [2] : [0, 1, 2, 3]; cs.forEach(function (j) { var a1 = unit(sub(q2[(j + 1) % 4], q2[j])), b1 = unit(sub(q2[(j + 3) % 4], q2[j])), sq0 = Math.abs(dp(a1, b1)) < 0.001; if (sq0 && (g || shown || won)) s += mark(q2[j], a1, b1); else if (g || shown) { var n1 = [-b1[1], b1[0]], m1 = dp(n1, a1) > 0 ? n1 : [-n1[0], -n1[1]]; if (j === 2 || r.want === 'rect') s += D.poly([q2[j], [q2[j][0] + b1[0] * 9, q2[j][1] + b1[1] * 9], [q2[j][0] + (b1[0] + m1[0]) * 9, q2[j][1] + (b1[1] + m1[1]) * 9], [q2[j][0] + m1[0] * 9, q2[j][1] + m1[1] * 9]], 'rgba(150,215,100,.55)', 'stroke="#3f7f38" stroke-width=".6"'); } }); }
             q2.forEach(function (p, j) { var out = unit(sub(p, [(q2[0][0] + q2[2][0]) / 2, (q2[0][1] + q2[2][1]) / 2])), lx = p[0] + out[0] * 6, ly = p[1] + out[1] * 6; if (j === 3 && !won) s += D.circ(p[0], p[1], 7, '#ffe08a', 'opacity=".4" class="k-glow"') + D.circ(p[0], p[1] + 0.6, 4.6, 'rgba(5,30,40,.4)') + D.circ(p[0], p[1], 4.6, '#ff8fc2') + D.circ(p[0] - 1.4, p[1] - 1.6, 1.3, '#ffffff', 'opacity=".8"') + K.txt(p[0], p[1] + 1.9, 'D', 5.4, '#ffffff'); else s += '<g style="paint-order:stroke" stroke="#1c4a5e" stroke-width="1.2" stroke-linejoin="round">' + K.txt(lx, ly + 1.8, 'ABCD'[j], 5.2, '#ffffff') + '</g>'; });
           }
+          if (won && kind === 'bend') s += tag(50, 98, { two: 'parallelogram', one: 'trapezoid', square: 'perpendicular sides', rect: 'rectangle' }[r.want]);
           if (walk) s += walk.who === 'bug' ? P.at(walk.x, walk.y - 1, 1, '<g transform="rotate(' + (walk.a + 90).toFixed(0) + ')">' + D.pic('🐞', 0, 0, 11) + '</g>') : dot(walk.x, walk.y, 0.62, walk.who, bow());
           V.set(s);
         };
