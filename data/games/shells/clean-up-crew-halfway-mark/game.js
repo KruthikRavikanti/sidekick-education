@@ -6,8 +6,8 @@ Sidekick.game(Sidekick.shell({
   peek: "pie",
   title: "Clean-Up Crew: Halfway Mark",
   emoji: "♻️",
-  premise: "The park is covered in litter. Sort each batch by whether it is less or more than one half, and bring the park back.",
-  outro: "Compare the top number with half of the bottom number to see which side of one half a fraction is on.",
+  premise: "The park is covered in litter. Is each piece less or more than one half? Sort them all and bring the park back.",
+  outro: "Halve the bottom number. A smaller top is less than one half. A bigger top is more.",
   hint: "Half of the bottom number is the halfway point. Is the top number more or less than that?",
   tag: "no_sense_of_fraction_size",
   rounds: [

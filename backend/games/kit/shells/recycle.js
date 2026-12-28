@@ -42,7 +42,7 @@
       if (i < 0 || typeof t[1] !== 'number' || t[1] % 1 || t[1] < 0 || t[1] >= o.bins.length || t[1] === o.items[i][1]) fail('recycle', name + ' needs a `trap`: [an item label, a bin it does not belong in]');
     }
 
-    function build(o, index, solo, name) {
+    function build(o, index, solo, name, demo) {
       shape(o, name);
       var n = o.items.length, bins = o.bins.length, slipAt = o.items.map(function (it) { return str(it[0]); }).indexOf(str(o.trap[0]));
       var right = o.items.map(function (it) { return it[1]; }), slipped = right.map(function (b, i) { return i === slipAt ? o.trap[1] : b; });
@@ -53,7 +53,14 @@
       var made = function (stage) { var r = stage.get('ranger'); return r ? r.data.made : null; };
       var path = function (where) { return where.map(function (b, i) { return { drag: 'i' + i, to: 'bin' + b }; }); };
 
+      // the words of the opening example (`how`, what to do) and of a lesson after two misses (`lines`, why)
+      // when the bins are "less" and "more than one half" and there is a Look closer box, the hand first drops a piece in there
+      var look = (o.peek || spec.peek) === 'pie', two = [0, 1].map(function (i) { var m = /^\{(\d+)\/(\d+)\}$/.exec(str(o.items[i][0])); return m ? [+m[1], +m[2], m[0]] : null; }), halves = bins === 2 && o.bins.every(function (b) { return /\{1\/2\}/.test(b); }) && two[0] && two[1] && look;
+      var tell2 = function (f) { return 'Half of ' + f[1] + ' is ' + Math.floor(f[1] / 2) + (f[1] % 2 ? ' and a half' : '') + '. ' + f[0] + ' is ' + (2 * f[0] < f[1] ? 'less.' : 'more!'); };
+      var how = halves ? ['Not sure? Drop a piece in the Look closer box.', { at: 1, say: two[0][2] + ' is ' + (2 * two[0][0] < two[0][1] ? 'less than half. It goes left.' : 'more than half. It goes right.') }, { at: 2, say: two[1][2] + ' is ' + (2 * two[1][0] < two[1][1] ? 'less than half. It goes left.' : 'more than half. It goes right.') }] : null;
+      var lines = halves ? ['Is ' + two[0][2] + ' less or more than half? Let us look closer.', { at: 1, say: 'The red line is half. ' + tell2(two[0]) }, { at: 2, say: 'Now ' + two[1][2] + '. ' + tell2(two[1]) }, { at: 3, say: 'Same trick for all: halve the bottom, check the top.' }] : null;
       return {
+        how: how, lines: lines, askNow: function () { return askText; },
         id: 'batch' + (index + 1), phase: solo ? 'solo' : 'guided', action: 'Haul it away!', scene: 'paper', height: 124,
         say: o.say || (solo ? 'Last batch, all by yourself. Sort every piece, then press Haul it away.'
           : index === 0 ? 'Drag each piece into the bin where it belongs. Then press Haul it away.'
@@ -117,7 +124,7 @@
           stage.on('change', function () { lookAt(); if (!won) touched(); });
           touched(); feel('💭');
 
-          var mark = function (good) { if (tally[index] === undefined) tally[index] = good; };
+          var mark = function (good) { if (demo) return; if (tally[index] === undefined) tally[index] = good; };
           onMissed = function () {
             if (won) return;
             var mine = (wave += 1), w = where(), off = pieces.filter(function (p, i) { return w.charAt(i) !== String(right[i]); });
@@ -137,6 +144,7 @@
             ask.set(last ? 'Sorted! That was the very last batch.' : 'Sorted! The truck is on its way.');
             // the wow moment: the truck rolls through, the litter is gone and something living comes back
             pieces.forEach(function (p, i) { sk.after(50 * i, function () { p.pop(); }); });
+            if (demo) { ask.set('Sorted! Every piece is in its bin.'); return; }   // in an example the truck stays home
             var truck = stage.sprite({ emoji: '🚛', size: 16, x: -14, y: 96, z: 30 }); sk.after(120, function () { truck.moveTo(50, 96); });
             sk.after(760, function () { pieces.forEach(function (p) { p.hide(); }); truck.moveTo(120, 96); stage.burst(50, 94, ['♻️', '✨', '⭐']); });
             sk.after(900, function () {
@@ -151,7 +159,7 @@
         },
 
         check: function (stage) { return made(stage) === ans; },
-        solution: function () { return path(right); },
+        solution: function () { return (demo && halves ? [{ drag: 'i0', to: 'peek' }] : []).concat(path(right)); },
         mistakes: [{
           tag: tag,
           when: function (stage) { return made(stage) === trap; },
@@ -164,12 +172,17 @@
       };
     }
 
+    // a sister round for the opening example and for "Let's do one together": the same kind of problem with other numbers, full help, and nothing in it is counted
+    var used = [], sort = function (x) { return x.bins.join(); }, sister = function (i, easy) {
+      var me = used[i], list = rounds.slice(0, last), back = list.slice(0, i).reverse(), on = list.slice(i + 1), pool = easy ? on.concat(back) : back.concat((rounds[last].alt || []).filter(function (x) { return x !== me; }), on);
+      var best = pool.filter(function (x) { return sort(x) === sort(me); })[0], D = build(Object.assign({}, best || me, { teach: 2 }), Math.min(i, last - 1), false, 'a lesson', true); D.same = !best; return D;
+    };
     var last = rounds.length - 1, made = rounds.map(function (o, i) {
       var solo = i === last, pick = solo && Array.isArray(o.alt) && o.alt.length ? S.pick(o.alt) : o;
       if (solo && Array.isArray(o.alt)) o.alt.forEach(function (v, k) { shape(v, 'the last round, variant ' + (k + 1)); });
-      return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
+      used[i] = pick; return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
     });
-    return { title: spec.title, emoji: spec.emoji || '♻️', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🏆', rounds: made };
+    return { demo: sister, title: spec.title, emoji: spec.emoji || '♻️', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🏆', rounds: made };
   }
 
   S.shell.add('recycle', recycle);
