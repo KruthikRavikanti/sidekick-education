@@ -61,7 +61,10 @@
       win: function (G) { var r = G.r, n = r.kind === 'park' ? r.hold : r.ans; return 'Every notch is worth ' + r.m + ' m' + (r.b ? ', and it starts at ' + r.b + ' m. ' + r.b + ' + ' : '. ') + n + ' × ' + r.m + ' = ' + r.land + ' m.'; },
       why: function (G) { var r = G.r; return r.b && r.kind === 'pull' ? 'The slingshot does not stand at 0. Take the start away first.' : 'How many meters for 1 notch? Divide meters by notches, not notches by meters.'; },
       // "Watch one first!": what the parts are and what to do
-      how: function (G) { var r = G.r; return [r.test ? 'Pull the pouch back a little and press Test. Read the table.' : 'The table has two shots in it: the pull, and the meters.', r.kind === 'park' ? 'Then drag the pool to where the big shot will land.' : 'Then pull back far enough to reach the pool.']; },
+      how: function (G) {
+        var r = G.r; if (r.notes.length > 1 && r.kind === 'park') { var a = r.notes[0], z = r.notes[r.notes.length - 1], A = nice(r.m * a + r.b), Z = nice(r.m * z + r.b); return ['Pull ' + a + ' lands at ' + A + ' m. Pull ' + z + ' lands at ' + Z + ' m.', (z - a) + ' notches more, ' + nice(Z - A) + ' m more. So each notch is ' + r.m + ' m.', 'Pull ' + r.hold + ' is ' + (r.hold - z) + ' more notches. Park the pool at ' + r.land + ' m.']; }   // say where the number comes from
+        return [r.test ? 'Pull the pouch back a little and press Test. Read the table.' : 'The table has two shots in it: the pull, and the meters.', r.kind === 'park' ? 'Then drag the pool to where the big shot will land.' : 'Then pull back far enough to reach the pool.'];
+      },
       lesson: function (G) {
         var r = G.r, n = r.kind === 'park' ? r.hold : r.ans;
         if (r.notes.length > 1) { var a = r.notes[0], z = r.notes[r.notes.length - 1], A = nice(r.m * a + r.b), Z = nice(r.m * z + r.b); return ['From pull ' + a + ' to pull ' + z + ': ' + (z - a) + ' notches more, ' + nice(Z - A) + ' m more.', nice(Z - A) + ' ÷ ' + (z - a) + ' = ' + r.m + ' m a notch. Back at pull 0, it starts at ' + r.b + ' m.', r.kind === 'park' ? r.b + ' + ' + n + ' × ' + r.m + ' = ' + r.land + '. Park the pool at ' + r.land + ' m.' : r.spot + ' − ' + r.b + ' = ' + nice(r.spot - r.b) + '. That is ' + n + ' notches of ' + r.m + '.']; }

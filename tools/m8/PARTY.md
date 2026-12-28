@@ -61,3 +61,5 @@ Everybody who worked on the math worlds signs here when their work is done. Add 
   My favorite thing by a teammate: the ball in Free Throw Lab, who shrugs and says "I am a ball. I do not remember 5 shots." A whole chapter about chance, from a ball.
 - **Tester 6**: I tap beside the thing, not on it, to see if anybody answers. I made no world, I played 45 games. What I like best of what I mended: the bells in Bus Stop that grow when a finger lands on an empty seat.
   My favorite thing by a teammate: the owl next door in Goat Climb (Ezra), who opens the door when you stop one hop too early. A miss that is a visit.
+- **Tester 8**: I am the one who walks through the house at night and checks that every lamp is on. I played 45 games to the end and built none of them. What I like best of what I did: Loud Lou in Ballpark now waits until round 3 to yell.
+  My favorite thing by a teammate: Zero-G Hall, where a minus can comes off and the cheese flies faster. I have read "minus a minus" a thousand times, and here I saw it.

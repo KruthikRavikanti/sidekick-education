@@ -45,8 +45,9 @@
       why: function (G) { return G.r.cyc.indexOf(',') > 0 ? 'A comma goes after each thing in a list, so the reader can take a tiny breath.' : G.r.cyc.length > 1 ? 'A telling sentence ends with a period. An asking sentence ends with a question mark.' : 'The first word, names and the word I get a big letter.'; },
       // the words of the opening example (how: what to do) and of "Let's do one together" (lesson: why it works)
       how: function (G) {
-        var r = G.r; return r.cyc.indexOf(',') > 0 ? ['Tap the little card after a word. A comma pops up.', { at: 1, say: 'Tap it again to take the comma away.' }]
-          : r.cyc.length > 1 ? ['Tap the little card after a word. A mark pops up.', { at: 1, say: 'Tap it again and the mark changes.' }] : ['Tap a word. Its first letter grows big.', { at: 1, say: 'Tap it again to make it small.' }];
+        var r = G.r, many = r.want.filter(function (t, i) { return t.cap !== r.start[i].cap || t.mark !== r.start[i].mark; }).length > 1;   // with two things to mend the hand goes on to the next one, so the line does too
+        return r.cyc.indexOf(',') > 0 ? ['Tap the little card after a word. A comma pops up.', { at: 1, say: many ? 'Now the next one. A second tap takes it away.' : 'Tap it again to take the comma away.' }]
+          : r.cyc.length > 1 ? ['Tap the little card after a word. A mark pops up.', { at: 1, say: 'Tap it again and the mark changes.' }] : ['Tap a word. Its first letter grows big.', { at: 1, say: many ? 'Now the next one. A second tap makes it small.' : 'Tap it again to make it small.' }];
       },
       lesson: function (G) {   // one line for each fix, in the order of the steps
         var r = G.r, out = [], at = 0, from = 0, comma = r.cyc.indexOf(',') > 0, things = 1 + r.want.filter(function (t) { return t.mark === ','; }).length;
