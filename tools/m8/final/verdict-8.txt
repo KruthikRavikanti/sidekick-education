@@ -31,7 +31,7 @@ power-bank-pack-it-to-answer | GOOD | Same parts packed another way tell another
 ride-gate-light-the-track | GOOD | Riders light up when they may ride; three things to set at once
 robot-reader-big-letters | MID | Words on an empty table. FAB if the robot read your sentence funny when it is off
 seal-show-number-family | GOOD | Three bars fill four facts at once; clear in one look
-shape-muncher-any-way-up | MID | Tap all the squares. FAB if shapes flew into a big, picky mouth
+shape-muncher-any-way-up | FAB | was MID, shapes are tossed into a big mouth, a turned one turns itself upright
 sheepdog-rope-the-missing-side | GOOD | The rope is spent side by side while you pull; Biscuit runs it closed
 smoothie-bar-same-size-pours | GOOD | Marks that fit the pours, honest picture; four keys do the work
 snowball-roll-move-the-snow | GOOD | Snow changes sides, the flag never moves: that is the whole idea

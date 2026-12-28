@@ -3,7 +3,7 @@
   "title": "Shape Muncher: Any Way Up",
   "emoji": "🐸",
   "premise": "Some shapes are turned around! Feed the muncher every one that matches.",
-  "idea": "Naming a shape whatever way it is turned: the muncher's bib shows the shape upright and the child taps every plate that matches, including upside-down triangles and squares standing on a corner. A missed one is pointed out (\"A turned square is still a square!\"). Calling a turned square a diamond and leaving it is the known slip.",
+  "idea": "A huge muncher holds its mouth wide open and its bib shows what it eats. The child tosses every shape that matches into the mouth, also upside-down triangles and squares standing on a corner, then it chews. A shape that was left turns itself upright for a moment (\"A turned square is still a square!\"). Calling a turned square a diamond and leaving it on its plate is the known slip.",
   "author": "claude-stand-in",
   "shell": "munch"
 }

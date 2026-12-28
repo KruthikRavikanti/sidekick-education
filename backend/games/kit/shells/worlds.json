@@ -17684,9 +17684,10 @@
  },
  "munch": {
   "name": "Shape Muncher",
-  "oneLine": "A picky muncher eats only one shape, so tap every plate that has it, big, tiny or turned.",
+  "oneLine": "A huge picky muncher eats only one shape: toss every match into its mouth, big, tiny or turned, or it spits it back.",
   "actions": [
-   "tap-each",
+   "drag",
+   "sort",
    "find"
   ],
   "models": [
@@ -17707,10 +17708,11 @@
   ],
   "tone": "playful",
   "heroes": [
-   "dinosaur muncher",
-   "cook"
+   "a picky muncher",
+   "a cook"
   ],
   "things": [
+   "big mouth",
    "plate",
    "bib",
    "triangle",
@@ -17730,14 +17732,15 @@
   },
   "kinds": {
    "only": {
-    "does": "Read the bib, then tap every one of the 6 to 8 plates that matches and feed the muncher. name: true asks by word only.",
+    "does": "Read the bib, then toss every one of the 6 to 8 shapes that matches into the big mouth and let it munch. name: true shows only the word.",
     "keys": [
      "eat",
      "menu",
      "trap"
     ],
     "actions": [
-     "tap-each",
+     "drag",
+     "sort",
      "find"
     ],
     "models": [
