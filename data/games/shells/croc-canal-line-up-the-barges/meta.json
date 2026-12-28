@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.NBT.A.2-2",
+  "title": "Croc Canal: Line Up the Barges",
+  "emoji": "🌙",
+  "premise": "Two long barges glide in at night. Push them to the wall so the places line up. Then feed Pickle!",
+  "idea": "Two numbers float in as barges, one crate for each digit, with their fronts together so 9 sits under 1. The child pushes them to the wall until every place is under its own post, sees which one is longer or where they first differ, and sets the sign.",
+  "author": "Claude (shell)",
+  "shell": "crocgate"
+}

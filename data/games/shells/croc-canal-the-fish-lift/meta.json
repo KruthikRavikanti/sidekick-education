@@ -1,0 +1,9 @@
+{
+  "subskillId": "GA-3-NR.1.1-2",
+  "title": "Croc Canal: The Fish Lift",
+  "emoji": "🏬",
+  "premise": "Two towers full of fish! Ride the lift from the top floor. Bite where the floors are not the same.",
+  "idea": "Two towers show a number floor by floor: thousands on top, ones at the bottom. The child rides Pickle down until a floor is not the same on both sides, and opens her mouth to the bigger one there.",
+  "author": "Claude (shell)",
+  "shell": "crocgate"
+}
