@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.OA.B.2-1",
+  "title": "Butterfly Garden: Home to Bed",
+  "emoji": "🌷",
+  "premise": "Bedtime in the garden! Every butterfly has a flower with her total. Tap her and a dot hops over.",
+  "idea": "Three sleepy butterflies at a time, each a sum of two one-digit numbers. The child carries each one to the flower with her total. A tap makes one dot hop to the fuller wing until it holds ten, so 9 + 6 is seen to be 10 + 5 and nothing has to be counted. In the other beds the flower sneezes her out.",
+  "author": "Claude (shell)",
+  "shell": "butterflygarden"
+}
