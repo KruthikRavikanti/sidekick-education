@@ -76,6 +76,7 @@
       data: function (r) { return { i: r.from }; },
       ask: function (r) { return r.c + ' friends share ' + FR(1, r.b) + ' of a tank. How big is each cup?'; },
       win: function (r) { return '1/' + r.b + ' ÷ ' + r.c + ' = 1/' + r.b * r.c + '. It takes ' + r.b * r.c + ' of these cups to fill a tank.'; },
+      lesson: function (r) { return ['The slime is 1/' + r.b + ' of the tank. Cut it into ' + r.c + ' equal parts.', 'Cut the whole tank that way: ' + r.b + ' × ' + r.c + ' = ' + r.b * r.c + ' parts.', 'One cup is one part. That is 1/' + r.b * r.c + '.']; },
       why: function (r) { return 'Each cup is bigger than all the slime! A share must be smaller than 1/' + r.b + '.'; },
       steps: function (r, slip) { return slip ? [{ tap: 'bigger', times: r.from }] : [{ tap: 'smaller', times: r.ans - r.from }]; },
       check: function (r, d) { return d.i === r.ans; }, trap: function (r, d) { return d.i === 0; },
@@ -84,7 +85,7 @@
         var size = function () { return r.list[d.i][0] / r.list[d.i][1]; }, rest = function () { go = false; left = r.v; got = []; burp = 0; };
         var move = function (dv) { return function () { var i = d.i + dv; if (i < 0 || i >= r.list.length) { sound('no'); return; } d.i = i; d.moved = true; rest(); sound(dv > 0 ? 'tick' : 'pop'); }; };
         X.key('smaller', '▼ Smaller', 27, 42, false, 'Make every cup smaller', move(1), 4.8, 109); X.key('bigger', '▲ Bigger', 73, 42, false, 'Make every cup bigger', move(-1), 4.8, 109);
-        var i0 = 0, y0 = 0; K.touch(st, { x: tx + w + 1, y: 27, w: 98 - tx - w, h: 61, z: 14, dir: 'v', relative: true, on: function () { return X.started() && !X.won(); }, start: function (p) { i0 = d.i; y0 = p[1]; }, at: function () { return go ? null : [cx(n - 1) + w + 0.6, Math.max(43, by - size() * H)]; }, value: function () { return d.i; }, want: function (px, py) { return Math.max(0, Math.min(r.list.length - 1, i0 + Math.round((py - y0) / 4))); }, set: function (v) { X.wave += 1; d.i = v; d.moved = true; rest(); sound('tick'); X.say(X.askFor()); X.draw(); st.changed(); } });
+        var i0 = 0, y0 = 0; K.touch(st, { x: tx + w + 1, y: 27, w: 98 - tx - w, h: 61, z: 14, dir: 'v', relative: true, on: function () { return X.started() && !X.won(); }, start: function (p) { i0 = d.i; y0 = p[1]; }, at: function () { return go ? null : [Math.min(94.500, cx(n - 1) + w + 0.6), Math.max(43, by - size() * H)]; }, value: function () { return d.i; }, want: function (px, py) { return Math.max(0, Math.min(r.list.length - 1, i0 + Math.round((py - y0) / 4))); }, set: function (v) { X.wave += 1; d.i = v; d.moved = true; rest(); sound('tick'); X.say(X.askFor()); X.draw(); st.changed(); } });
         poke(X, tx + w / 2, by - H - 12);
         var pour = function () {
           rest(); go = true; var z = size(); seq(X, n, 330, function (i) { var q = Math.min(left, z); if (q < 1e-9) q = 0; got[i] = q; left -= q; if (left < 1e-9) left = 0; sound(q ? 'pop' : 'no'); if (q) { fx.fly(st, '', [tx + w / 2, by - r.v * H], [cx(i) + w / 2, by - q * H], { html: '<svg viewBox="0 0 10 10"><circle cx="5" cy="5" r="4" fill="' + c()[0] + '"/><circle cx="3.600" cy="3.600" r="1" fill="#fff" opacity=".7"/></svg>', size: 6, ms: 300, high: 22 }); fx.boom(st, 'splash', cx(i) + w / 2, by - q * H, { n: 12, size: 0.6, colors: [c()[0], P.light(c()[0], 0.5)] }); } }, function () { if (left > 0) { burp = left; left = 0; sound('toot'); fx.boom(st, 'bubble', tx + w / 2, 34, { n: 16 }); } });
@@ -127,6 +128,7 @@
       data: function () { return { n: 1, i: 0 }; },
       ask: function (r) { return r.count ? r.total + ' tubs of slime. ' + FR(1, r.q) + ' tub in each jar. How many jars?' : r.n + ' friends share ' + FR(1, r.part) + ' tub. How much does each get?'; },
       win: function (r) { return r.count ? r.total + ' ÷ 1/' + r.q + ' = ' + r.n + '. Each tub fills ' + r.q + ' jars.' : '1/' + r.part + ' ÷ ' + r.n + ' = 1/' + r.q + ' of a tub each.'; },
+      lesson: function (r) { var i = r.sizes.indexOf(r.q); return r.count ? ['Each jar holds 1/' + r.q + ' of a tub. Make the jar that small.', { at: i, say: 'One tub fills ' + r.q + ' jars. So ' + r.total + ' tubs fill ' + r.total + ' × ' + r.q + ' = ' + r.n + '.' }] : ['Cut the 1/' + r.part + ' into ' + r.n + ' parts, one for each friend.', 'A whole tub has ' + r.part + ' × ' + r.n + ' = ' + r.q + ' of those parts. So 1/' + r.q + '.', { at: i, say: 'Now set out ' + r.n + ' jars.' }]; },
       why: function (r) { return r.count ? r.tn + ' jars of 1/' + r.q + ' hold only ' + r.tn + '/' + r.q + ' of a tub. You have ' + r.total + ' tubs!' : r.n + ' jars of 1/' + r.part + ' need more slime than you have. Split the 1/' + r.part + '.'; },
       steps: function (r, slip) { var n = slip ? r.tn : r.n, i = r.sizes.indexOf(slip ? r.tq : r.q), out = []; if (i) out.push({ tap: 'smaller', times: i }); if (n > 1) out.push({ tap: 'more', times: n - 1 }); return out; },
       check: function (r, d) { return d.n === r.n && r.sizes[d.i] === r.q; }, trap: function (r, d) { return d.n === r.tn && r.sizes[d.i] === r.tq; },
@@ -189,6 +191,7 @@
       data: function () { return { e: 1, k: 0 }; },
       ask: function (r) { var f = function (v) { return K.nice(v * r.unit); }; return r.among ? 'Share ' + f(r.total) + ' liters over ' + r.n + ' pouches. Use every drop!' : f(r.total) + ' liters of slime. ' + f(r.each) + ' in each pouch. How many pouches?'; },
       win: function (r) { var f = function (v) { return K.nice(v * r.unit); }; return r.among ? r.total + ' drops ÷ ' + r.n + ' = ' + r.each + ' drops. So ' + f(r.total) + ' ÷ ' + r.n + ' = ' + f(r.each) + '.' : r.total + ' drops ÷ ' + r.each + ' drops = ' + r.n + '. So ' + f(r.total) + ' ÷ ' + f(r.each) + ' = ' + r.n + '.'; },
+      lesson: function (r) { var f = function (v) { return K.nice(v * r.unit); }, at = Math.floor((r.each - 1) / 10) + (r.each - 1) % 10; return r.among ? [f(r.total) + ' liters is ' + r.total + ' drops.', r.total + ' ÷ ' + r.n + ' = ' + r.each + '. So ' + r.each + ' drops go in each pouch.', { at: at, say: 'Now fill all ' + r.n + '. Every drop goes in.' }] : ['One drop is ' + f(1) + '. So ' + f(r.each) + ' is ' + r.each + ' drops.', { at: at, say: f(r.total) + ' is ' + r.total + ' drops. Take out ' + r.each + ' each time.' }, { at: at + r.n - 1, say: r.total + ' ÷ ' + r.each + ' = ' + r.n + ' pouches!' }]; },
       why: function (r) { return r.among ? 'Every drop must go in. Use bigger pouches!' : K.nice(r.each * r.unit) + ' is ' + r.each + ' drops. You put ' + r.te + ' in one pouch.'; },
       steps: function (r, slip) { var e = (slip ? r.te : r.each) - 1, out = []; if (Math.floor(e / 10)) out.push({ tap: 'up10', times: Math.floor(e / 10) }); if (e % 10) out.push({ tap: 'up1', times: e % 10 }); out.push({ tap: 'fill', times: slip ? (r.among ? r.n : Math.min(9, Math.ceil(r.total / r.te))) : r.n }); return out; },
       check: function (r, d) { return d.e === r.each && d.k === r.n; }, trap: function (r, d) { return d.e === r.te && d.k > 0; }, ready: function (r, d) { return d.k > 0; },
@@ -234,16 +237,16 @@
 
   S.shell.add('slimelab', function (spec) {
     room = ROOMS[spec.room] ? spec.room : 'cups';
-    var J = function (G) { return JOBS[G.r.kind]; };
+    var J = function (G) { return JOBS[G.r.job]; };
     return K.build('slimelab', spec, {
       picks: ['💚', '🩷', '💙', '💛', '💜', '🧡'], pickKey: 'slimes', pickLabel: 'Make the slime this color', lines: ['Pick a slime color!', 'Squish Blurp! Tap 3 times!'], intro: 'Pick a slime color. Then squish Blurp!',
       host: '🧪', hostLabel: 'Blurp the slime', emoji: '🧪', done: 'The lab is sparkling and Blurp is full!', last: 'Last batch. You can do it!', askSize: 4.1, cheerAt: [50, 42],
       read: function (o, name) {
-        var kind = Object.keys(JOBS).filter(function (k) { return o[k] != null; })[0], no = function (t) { fail('slimelab', name + ' ' + t); }; if (!kind) no('needs one of ' + Object.keys(JOBS).join(', ')); var r = JOBS[kind].read(o, no); r.kind = kind; return r;
+        var kind = Object.keys(JOBS).filter(function (k) { return o[k] != null; })[0], no = function (t) { fail('slimelab', name + ' ' + t); }; if (!kind) no('needs one of ' + Object.keys(JOBS).join(', ')); var r = JOBS[kind].read(o, no); r.job = kind; r.kind = kind + (r.count === false ? ' share' : '') + (r.among ? ' among' : '') + (r.unit || ''); return r;   // kind: a lesson picks a round of the same kind
       },
       data: function (G) { return J(G).data(G.r); }, say: function (G) { return J(G).say; }, ask: function (G) { return J(G).ask(G.r); }, action: function (G) { return J(G).action; },
-      win: function (G) { return J(G).win(G.r); }, why: function (G) { return J(G).why(G.r); }, steps: function (G, slip) { return J(G).steps(G.r, slip); },
-      check: function (r, d) { return JOBS[r.kind].check(r, d); }, trap: function (r, d) { return JOBS[r.kind].trap(r, d); }, ready: function (r, d) { return JOBS[r.kind].ready ? JOBS[r.kind].ready(r, d) : d.moved; },
+      lesson: function (G) { return J(G).lesson(G.r); }, win: function (G) { return J(G).win(G.r); }, why: function (G) { return J(G).why(G.r); }, steps: function (G, slip) { return J(G).steps(G.r, slip); },
+      check: function (r, d) { return JOBS[r.job].check(r, d); }, trap: function (r, d) { return JOBS[r.job].trap(r, d); }, ready: function (r, d) { return JOBS[r.job].ready ? JOBS[r.job].ready(r, d) : d.moved; },
       scene: function (X) {
         var st = X.stage, V = K.view(X, 0, 26, 100, 73, 3, true), Z = K.view(X, 0, 26, 100, 98, 30), hits = 0, C = function () { return SLIME[X.memo.kind]; };
         X.play({ html: '<div style="width:100%;height:100%"></div>', w: 60, h: 50, x: 50, y: 64, label: 'Blurp the slime', hand: [62, 76], onTap: function (n) { hits = n; fx.boom(st, 'splash', 50, 60, { n: 16 + n * 14, size: 0.8 + n * 0.25, colors: [C()[0], P.light(C()[0], 0.5), '#ffffff'] }); if (n === 3) fx.shake(st, 1); } });
