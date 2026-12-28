@@ -171,6 +171,7 @@
         id: name + (index + 1), phase: solo ? 'solo' : 'guided', action: val(cfg.action, G) || 'Check', scene: 'paper', height: val(cfg.height, G) || 124,
         say: o.say || (solo ? (cfg.last || 'Last one. You can do it!') : gate ? cfg.intro + ' Then ' + task.charAt(0).toLowerCase() + task.slice(1) : task),
         hints: hints.slice(0, 3), win: solo ? '' : str(o.win || val(cfg.win, G)),
+        gated: gate, how: demo && cfg.how ? [].concat(cfg.how(G)) : null,   // `how`: what to DO, for the example that opens the game (else the how-to line)
         lines: demo && cfg.lesson ? cfg.lesson(G) : null,   // the lesson's own words, made from the numbers on the screen
         askNow: function () { return X ? X.askFor() : task; },
         comeBack: function () { again = true; },   // after a lesson: no opening step this time, and the help stays on
@@ -207,7 +208,7 @@
               playSp = stage.sprite({ id: 'play', emoji: opts.emoji, html: opts.html, size: opts.size, w: opts.w, h: opts.h, x: opts.x, y: opts.y, z: opts.z || 9, hidden: gate ? step !== 1 : !opts.keep, label: opts.label || 'Tap me', tap: function (sp) {
                 if (step !== 1) { if (opts.after && !won) opts.after(sp); return; }
                 taps += 1; sp.pop(); sound('pop'); if (opts.onTap) opts.onTap(taps, sp); pip();
-                if (taps >= (cfg.playTaps || 3)) { step = 2; sound('ding'); feel('😍'); if (!opts.keep) sp.hide(); pip(); gated.forEach(function (q) { q.show(); }); ask.set(askFor()); if (cfg.ear) speak(askFor()); if (hooks.begin) hooks.begin(); }
+                if (taps >= (cfg.playTaps || 3)) { step = 2; sound('ding'); feel('😍'); if (!opts.keep) sp.hide(); pip(); gated.forEach(function (q) { q.show(); }); ask.set(askFor()); if (cfg.ear) speak(askFor()); if (hooks.begin) hooks.begin(); if (made[index].started) made[index].started(); }
                 X.draw();
               } });
               return playSp;
@@ -249,9 +250,9 @@
     };
     var made = rounds.map(function (o0, i) { return one(o0, i); });
     // a sister problem for a lesson in round i: the same kind of question with other numbers, one the child has already done or will not meet
-    var demo = function (i) {
+    var demo = function (i, easy) {   // easy: the example that opens the game, so a plain guided round comes before the ones kept for the end
       var me = used[i], pool = [], sig = function (o) { try { var r = cfg.read(o, 'a lesson', spec), k = r.kind || r.mode || r.type; return (typeof k === 'string' || typeof k === 'number' ? k + '|' : '') + Object.keys(o).filter(function (q) { return !/^(why|win|say|hint|hints|ask|tag|teach|teachMe|trap)$/.test(q); }).sort().join(); } catch (e) { return null; } };
-      if (Array.isArray(rounds[last].alt)) pool = pool.concat(rounds[last].alt.filter(function (o) { return used.indexOf(o) < 0; })); for (var j = 0; j < last; j++) if (j !== i) pool.splice(j < i ? 0 : pool.length, 0, rounds[j]);
+      if (Array.isArray(rounds[last].alt)) pool = pool.concat(rounds[last].alt.filter(function (o) { return used.indexOf(o) < 0; })); for (var j = 0; j < last; j++) if (j !== i) pool.splice(j < i ? 0 : pool.length, 0, rounds[j]); if (easy) pool = rounds.slice(i + 1, last).concat(pool);
       var mine = sig(me), kind = mine && mine.split('|')[0], best = pool.filter(function (o) { return sig(o) === mine; })[0] || pool.filter(function (o) { var q = sig(o); return q && mine && mine.indexOf('|') > 0 && q.split('|')[0] === kind; })[0], o = best || me;
       var D0 = one(Object.assign({}, o, { teach: 2 }), Math.min(i, last - 1), true); D0.same = !best; D0.lines = o.teachMe || D0.lines || spec.teachMe || null; return D0;
     };

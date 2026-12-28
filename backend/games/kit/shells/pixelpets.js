@@ -66,6 +66,14 @@
 
   // a dragged thing also sends a click when it is let go. still(sprite) is true only for a real tap
   var still = function (sp) { var x = 0, y = 0, far = false, on = false; sp.el.addEventListener('pointerdown', function (e) { x = e.clientX; y = e.clientY; far = false; on = true; }); sp.el.addEventListener('pointermove', function (e) { if (on && Math.abs(e.clientX - x) + Math.abs(e.clientY - y) > 7) far = true; }); sp.el.addEventListener('pointerup', function () { on = false; }); sp.still = function () { return !far; }; return sp; };
+  // every sum has a reason: what Pip is making, and what is a bit of what
+  var RUGS = ['rug', 'blanket', 'poster', 'banner', 'kite', 'flag'], BITS = [
+    function (a, b) { return a + ' of the cake is left. Pip eats ' + b + ' of that. How much of the cake?'; },
+    function (a, b) { return a + ' of the yard is grass. Rain wets ' + b + ' of that. How much is wet?'; },
+    function (a, b) { return a + ' of the wall is blue. Pip licks ' + b + ' of that. How much is licked?'; },
+    function (a, b) { return a + ' of the pizza is cheesy. Pip takes ' + b + ' of that. How much pizza?'; },
+    function (a, b) { return a + ' of the pond is deep. Ducks sit on ' + b + ' of that. How much is ducks?'; }];
+
   S.shell.add('pixelpets', function (spec) {
     SKY = SKIES[spec.sky] || SKIES.sunset; var int = function (v, a, b) { return typeof v === 'number' && v % 1 === 0 && v >= a && v <= b; };
     return K.build('pixelpets', spec, {
@@ -83,7 +91,9 @@
       },
       data: function (G) { var k = G.r.kind; return k === 'films' ? { n: 0, a: 0, b: 0, p: 0, hopped: false } : k === 'stamp' ? { n: 0, b: 0, bars: 0, px: 0 } : { n: 0 }; },
       say: function (G) { var k = G.r.kind; return k === 'paint' ? 'Slide your finger over the screen to light pixels!' : k === 'bars' ? 'Now the screen lights whole bars. Slide to light them!' : k === 'mix' ? 'Drag bars and pixels onto the screen!' : k === 'films' ? 'Pull the light across and down. Then hop the point!' : 'Pull the edge down. Then color the light with pixels or bars!'; },
-      ask: function (G) { var r = G.r, d1 = function (v) { return (v / 10).toFixed(v % 10 ? 1 : 0); }; return r.kind === 'paint' ? '{' + r.t + '/10} of the screen is how many hundredths?' : r.kind === 'bars' ? '{' + r.ans + '/100} is how many tenths?' : r.kind === 'mix' ? 'Make {' + r.t + '/10} + {' + r.h + '/100}!' : r.kind === 'films' ? 'Make ' + d1(r.a) + ' × ' + d1(r.b) + '. Where does the point go?' : (r.b === 10 ? 'Take all of 0.' + r.a : 'Take 0.' + r.b + ' of 0.' + r.a) + '. How much is it?'; },
+      ask: function (G) { var r = G.r, d1 = function (v) { return (v / 10).toFixed(v % 10 ? 1 : 0); }; return r.kind === 'paint' ? '{' + r.t + '/10} of the screen is how many hundredths?' : r.kind === 'bars' ? '{' + r.ans + '/100} is how many tenths?' : r.kind === 'mix' ? 'Make {' + r.t + '/10} + {' + r.h + '/100}!' : r.kind === 'films' ? 'Pip’s ' + RUGS[G.index % RUGS.length] + ' is ' + d1(r.a) + ' wide and ' + d1(r.b) + ' tall. ' + (r.W > 1 || r.H > 1 ? 'How many screens is that?' : 'How much of the screen is that?') : BITS[G.index % BITS.length](d1(r.a), r.b === 10 ? 'all' : d1(r.b)); },
+      // the opening example: what to do, and why
+      how: function (G) { var r = G.r, d1 = function (v) { return (v / 10).toFixed(v % 10 ? 1 : 0); }; return r.kind === 'films' ? ['The screen is Pip’s wall. Pull the light ' + d1(r.a) + ' across and ' + d1(r.b) + ' down.', { at: r.a + r.b, say: 'That is how much it covers. Now hop the point into place!' }] : r.kind === 'stamp' ? ['The blue part is the 0.' + r.a + '. Pull down to take ' + (r.b === 10 ? 'all' : '0.' + r.b) + ' of it.', { at: r.b, say: 'Now fill that part. Which fits, a bar or a pixel?' }] : r.kind === 'paint' ? ['The whole screen is 1. A tall bar is one tenth.', 'Light it up with bars or with pixels!'] : r.kind === 'bars' ? ['The whole screen is 1. This one lights bars only.', 'Count the pixels as they fill!'] : ['Drop bars for tenths and pixels for hundredths.', 'Then see how many pixels it makes!']; },
       action: 'Wake the pet!',
       win: function (G) { var r = G.r; return r.kind === 'paint' ? '{' + r.t + '/10} = {' + r.ans + '/100}. Each bar is 10 pixels!' : r.kind === 'bars' ? '{' + r.ans + '/100} = {' + r.ans / 10 + '/10}. 10 pixels make one bar!' : r.kind === 'mix' ? '{' + r.t * 10 + '/100} + {' + r.h + '/100} = {' + r.ans + '/100}.' : r.kind === 'films' ? r.ans + ' pixels. Each is a hundredth, so ' + (r.ans / 100).toFixed(2) + '!' : r.b === 10 ? 'All of 0.' + r.a + ' is still 0.' + r.a + '. That is ' + r.ans + ' hundredths.' : r.b + ' tenths of ' + r.a + ' tenths is ' + r.ans + ' hundredths: ' + (r.ans / 100).toFixed(2) + '.'; },
       // what a tutor would say while the hand plays the same kind of round

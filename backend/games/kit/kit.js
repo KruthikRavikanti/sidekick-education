@@ -796,7 +796,7 @@
   });
   window.__SK = {
     kit: KIT,
-    manifest: function () { return current ? current.manifest() : null; },
+    manifest: function () { window.__SK.driven = true; return current ? current.manifest() : null; },   // only a robot asks: no opening example for it
     state: function () { var g = current; if (!g) return null; return { screen: g.screen, index: g.index, failed: g.failed, solved: !!(g.record && g.record.solved), attempts: g.record ? g.record.attempts : 0, dirty: !!(g.stage && g.stage.dirty), checkHidden: g.checkButton.hidden, checkDisabled: g.checkButton.disabled, feedback: g.back.textContent, hintHidden: g.hintButton.hidden, log: g.log.slice(-60), result: g.result() }; },
     goto: function (index) { current.records = []; current.goto(index); },
     steps: function (kind, j) { var g = current, r = g.round, src = kind === 'solution' ? r.solution : ((r.mistakes || [])[j] || {}).steps; var out = typeof src === 'function' ? src(g.stage, g.sk) : src; if (!Array.isArray(out)) throw new Error(kind + ' steps must be an array'); return JSON.parse(JSON.stringify(out)); },

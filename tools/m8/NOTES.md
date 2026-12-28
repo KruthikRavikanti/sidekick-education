@@ -1,5 +1,15 @@
 # News from the lead session (read this after every save, and act on it for games you already made too)
 
+**2:12 PM. From Deesha to every one of you: "okay you are doing great, keep killing it and making these amazing games", "they really look amazing", "i am proud of them".**
+And from me: what you made in an hour is the best set of math games I have seen. Elephant Spa's bath stories, Laser Slice's real glass, Dino Parade's eggs, Magic Carpet
+Loom's llama, Stream Stats' chat, Loop Station's record, Taste Test's tables, Time Warp, Parrot and the Crew: each one has a soul. Thank you.
+Two ideas from Deesha that make great games even better (she loved Pixel Pets and wished it told her "why its .2 by .2"):
+1. **Give every sum a reason.** Not "Take 0.2 of 0.3" but "0.3 of the cake is left. Pip eats 0.2 of that. How much of the cake?" One short, real or silly reason a child cares about,
+   in `ask`, matching what the picture shows. See `RUGS` and `BITS` in pixelpets.js. A story that changes from round to round is the best.
+2. **"Watch one first!" is new and every game has it.** After the warm-up, the hand plays one example and says what to do; then it is the child's turn. It uses your `say` line. For something
+   better add `how: function (G) { return ['The blue part is the 0.3. Pull down to take 0.2 of it.', { at: r.b, say: 'Now fill that part.' }]; }`: what to DO and what the parts ARE, 2 or 3 short lines.
+   (`lesson` is still the one that teaches WHY, after two misses.) Look at it: `python3 tools/m8/lesson.py <slug>` and then `cd tools/m8 && node intro.mjs <slug>`: out/intro-<slug>.png.
+
 **1:52 PM. From Deesha, to all of you: "tell them all i am proud of them", "you guys rock", "these really look amazing".** 48 worlds and 186 games in under an hour.
 **And her next wish: "id love for there to be more interesting game shells".** So, once your list is done (or for a world you have not started):
 invent **one bonus world of your own whose way of PLAYING is brand new here**, not another number dial, slider or plus and minus keys. Something you would

@@ -455,45 +455,49 @@
   //   the words     cfg.lesson(G) in the world: 2 or 3 short lines made from the numbers in G.r (best); or teachMe: ['First ...', 'Then ...'] on a
   //                 round or on the game; or else the round's first hint. Lines are read while the steps play. A step may
   //                 carry its own line: { tap: 'tens', times: 3, say: 'Three tens.' }
-  var LESSON = { speed: 1, after: 2, voice: true };
+  var LESSON = { speed: 1, after: 2, voice: true, intro: true };
   function together(def, dressUp) {
-    var rec = null, n = 0, timer = null, down = false; doc.addEventListener('pointerdown', function () { down = true; }, true); ['pointerup', 'pointercancel'].forEach(function (t) { doc.addEventListener(t, function () { down = false; }, true); });
+    var rec = null, n = 0, timer = null, down = 0; doc.addEventListener('pointerdown', function () { down = Date.now(); }, true); ['pointerup', 'pointercancel', 'click'].forEach(function (t) { root.addEventListener(t, function () { down = 0; }, true); });
     var game = function () { return root.__SK && root.__SK.game && root.__SK.game(); };
     def.rounds.forEach(function (r, i) {
       var miss = r.onMiss;
       r.onMiss = function (stage, sk, info) {
         if (miss) miss.call(r, stage, sk, info); var g = game(); if (!g || !g.lesson || g.teaching) return; if (g.record !== rec) { rec = g.record; n = 0; } n += 1; if (n < LESSON.after) return;
         var mine = g.record; clearTimeout(timer); if (r.phase !== 'solo') { g.showMe = function () { start(g, i, r); }; g.hintButton.textContent = '🎬 Show me'; }
-        var go = function () { if (g.record !== mine || mine.solved || mine.gaveUp || g.teaching || g.stage !== stage) return; if (down) { timer = setTimeout(go, 500); return; } start(g, i, r); }; timer = setTimeout(go, 3000 / LESSON.speed);
+        var go = function () { if (g.record !== mine || mine.solved || mine.gaveUp || g.teaching || g.stage !== stage) return; if (down && Date.now() - down < 4000 / LESSON.speed) { timer = setTimeout(go, 400 / LESSON.speed); return; } start(g, i, r); }; timer = setTimeout(go, 3000 / LESSON.speed);
       };
     });
-    var start = function (g, i, r) {
+    // the first round opens with "Watch one first!": after the warm-up the hand plays one example and says what to do. Never when a robot plays.
+    var r0 = def.rounds[0], shown = false, intro = function (wait) { var g = game(); if (shown || !LESSON.intro || !g || !g.lesson || g.index !== 0 || g.teaching || root.__SK.driven) return; shown = true; setTimeout(function () { if (g.index === 0 && g.record && !g.record.attempts && !g.teaching && !root.__SK.driven) start(g, 0, r0, true); }, wait / LESSON.speed); };
+    if (r0 && r0.phase !== 'solo') { if (r0.gated) r0.started = function () { intro(900); }; else { var set0 = r0.setup; r0.setup = function (stage, sk) { var out = set0.call(r0, stage, sk); intro(1500); return out; }; } }
+    var start = function (g, i, r, first) {
       clearTimeout(timer); var demo = null, own = true, same = false, k;
-      if (def.demo) { try { demo = def.demo(i); dressUp(demo); same = !!demo.same; } catch (e) { demo = null; if (root.console) root.console.warn('lesson', e && e.message); } }
+      if (def.demo) { try { demo = def.demo(i, first); dressUp(demo); same = !!demo.same; } catch (e) { demo = null; if (root.console) root.console.warn('lesson', e && e.message); } }
       if (!demo) { own = false; for (k = i - 1; k >= 0 && !demo; k--) if (def.rounds[k].phase !== 'solo') demo = def.rounds[k]; for (k = i + 1; k < def.rounds.length && !demo; k++) if (def.rounds[k].phase !== 'solo') demo = def.rounds[k]; if (!demo) return; }
-      var T = g.lesson(demo, { back: 'Your turn!', keepHint: r.phase !== 'solo', hintLabel: '🎬 Show me', onEnd: function () { if (r.phase !== 'solo') g.showMe = function () { start(g, i, r); }; } }); if (!T) return; n = 0; g.hintButton.hidden = true;
+      var T = g.lesson(demo, { back: 'Your turn!', keepHint: !first && r.phase !== 'solo', hintLabel: '🎬 Show me', onEnd: function () { if (r.phase !== 'solo') g.showMe = function () { start(g, i, r); }; } }); if (!T) return; n = 0; g.hintButton.hidden = true;
       var ui = lessonUi(g, T), alive = function () { return g.teaching === T && g.stage === T.stage; }, pend = null, end0 = T.end; T.ui = ui;
       T.end = function () { ui.close(); pend = null; if (r.comeBack) r.comeBack(); duck(false); try { root.speechSynthesis.cancel(); } catch (e) { /* no voice here */ } end0(); sound('ding'); };
       ui.skip.addEventListener('click', function () { T.end(); });
-      var wait = function (ms, fn) { var id, go = function () { clearTimeout(id); if (pend !== go) return; pend = null; if (alive()) fn(); }; pend = go; id = setTimeout(go, ms / LESSON.speed); };
+      var wait = function (ms, fn) { var id, go = function () { clearTimeout(id); if (pend !== go) return; pend = null; if (alive()) fn(); }; pend = go; id = setTimeout(go, ms / LESSON.speed / (first ? 1.2 : 1)); };
       ui.shield.addEventListener('pointerdown', function () { if (pend && !T.done) pend(); });   // a tap turns the page
-      var say = function (line, then) { ui.say(line); if (!quiet && LESSON.voice) { duck(true); S.shell.kit.speak(line); } if (then) wait(Math.max(1900, 900 + String(line).split(/\s+/).length * 330), then); };
+      // a line is read aloud; the hand starts moving part way through it, and the next line waits until this one is over
+      var over = 0, long = function (line) { return Math.max(1900, 900 + String(line).split(/\s+/).length * 330); }, say = function (line, then, soon) { var ms = long(line); over = Date.now() + ms / LESSON.speed / (first ? 1.2 : 1); ui.say(line); if (!quiet && LESSON.voice) { duck(true); S.shell.kit.speak(line); } if (then) wait(soon ? Math.max(1300, ms * 0.5) : ms, then); }, quietly = function (fn) { var left = (over - Date.now()) * LESSON.speed * (first ? 1.2 : 1); if (left > 60) wait(left, fn); else fn(); };
       var plan = []; try { plan = typeof demo.solution === 'function' ? demo.solution(T.stage, g.sk) : demo.solution; } catch (e) { plan = []; } plan = (plan || []).slice();
       // the lines are spread over the presses: the first before the first press, the next one half way ... or exactly after `at` presses: { at: 10, say: 'Ten is full!' }
-      var idea = demo.lines ? [].concat(demo.lines) : (demo.hints || []).slice(0, 1), size = function (s) { return s && s.wait != null ? 0 : s && s.tap != null ? (s.times || 1) : 1; }, total = plan.reduce(function (n, s) { return n + size(s); }, 0), words = [], cut = [], seen = 0;
+      var idea = first ? (demo.how || sentences(demo.say).slice(0, 2)) : demo.lines ? [].concat(demo.lines) : (demo.hints || []).slice(0, 1), size = function (s) { return s && s.wait != null ? 0 : s && s.tap != null ? (s.times || 1) : 1; }, total = plan.reduce(function (n, s) { return n + size(s); }, 0), words = [], cut = [], seen = 0;
       var marks = plan.some(function (s) { return s && s.say; }) ? [] : idea.map(function (l, q) { return typeof l === 'object' ? { at: Math.max(0, Math.min(total, l.at || 0)), say: l.say } : { at: Math.floor(q * total / idea.length), say: l }; });
       plan.forEach(function (s) { var left = size(s), first = true; do { var line = marks.filter(function (m) { return !m.used && m.at <= seen && (left > 0 || m.at < seen); }).map(function (m) { m.used = true; return m.say; }).join(' '), nxt = marks.filter(function (m) { return !m.used && m.at > seen && m.at < seen + left; })[0], take = nxt ? nxt.at - seen : left; words.push([first && s && s.say, line].filter(Boolean).join(' ')); cut.push(take !== left || !first ? Object.assign({}, s, { times: take }) : s); seen += take; left -= take; first = false; } while (left > 0); });
       plan = cut; marks.forEach(function (m) { if (!m.used) { plan.push({ wait: 200 }); words.push(m.say); } });
       var step = function (q) {
-        if (q >= plan.length) { wait(350, press); return; } var run = function () { var list; try { list = root.__SK.act(plan[q]); } catch (e) { step(q + 1); return; } doAll(plan[q], list, 0, function () { wait(words[q + 1] ? 420 : 160, function () { step(q + 1); }); }); };
-        if (words[q]) say(words[q], run); else run();
+        if (q >= plan.length) { quietly(function () { wait(350, press); }); return; } var run = function () { var list; try { list = root.__SK.act(plan[q]); } catch (e) { step(q + 1); return; } doAll(plan[q], list, 0, function () { wait(words[q + 1] ? 420 : 160, function () { step(q + 1); }); }); };
+        if (words[q]) quietly(function () { say(words[q], run, true); }); else run();
       };
       // the hand: goes to the place, presses, and the real thing happens (the same taps and drags a child makes)
       var doAll = function (st, list, j, then) {
         var a = list[j]; if (!a) { then(); return; } var next = function (ms) { wait(ms, function () { doAll(st, list, j + 1, then); }); };
         if (a.type === 'wait') { next(a.ms); return; }
         if (a.type === 'click') { var el = st.tap != null ? ((T.stage.handles[st.tap] || {}).el || g.root && g.root.querySelector('[data-sk-id="' + st.tap + '"]') || doc.querySelector('[data-sk-id="' + st.tap + '"]')) : ui.under(a.at.x, a.at.y), quick = j > 0 && list.length > 3; if (!el) { next(0); return; }
-          var b = el.getBoundingClientRect(), x = st.tap != null ? b.left + b.width / 2 : a.at.x, y = st.tap != null ? b.top + b.height / 2 : a.at.y, move = ui.to(x, y, j ? 150 : 460); wait(j ? (move ? 170 : 20) : 480, function () { ui.press(); if (st.tap == null) ['pointerdown', 'pointerup'].forEach(function (t) { try { el.dispatchEvent(new root.PointerEvent(t, { bubbles: true, cancelable: true, pointerId: 77, pointerType: 'touch', isPrimary: true, button: 0, clientX: x, clientY: y })); } catch (e) { /* an old browser */ } }); el.click(); next(quick ? Math.max(130, 420 - j * 60) : 430); }); return; }
+          var b = el.getBoundingClientRect(), x = st.tap != null ? b.left + b.width / 2 : a.at.x, y = st.tap != null ? b.top + b.height / 2 : a.at.y, move = ui.to(x, y, j ? 150 : 460); wait(j ? (move ? 170 : 20) : 480, function () { ui.press(); ['pointerdown', 'pointerup'].forEach(function (t) { try { el.dispatchEvent(new root.PointerEvent(t, { bubbles: true, cancelable: true, pointerId: 77, pointerType: 'touch', isPrimary: true, button: 0, clientX: x, clientY: y })); } catch (e) { /* an old browser */ } }); el.dispatchEvent(new root.MouseEvent('click', { bubbles: true, cancelable: true, clientX: x, clientY: y })); next(quick ? Math.max(130, 420 - j * 60) : 430); }); return; }
         var sp = T.stage.sprites[st.drag != null ? st.drag : st.slide], de = sp && sp.el; if (!de) { next(0); return; }
         var fire = function (type, x2, y2) { var e; try { e = new root.PointerEvent(type, { bubbles: true, cancelable: true, pointerId: 77, pointerType: 'touch', isPrimary: true, button: 0, clientX: x2, clientY: y2 }); } catch (err) { return; } de.dispatchEvent(e); };
         ui.to(a.from.x, a.from.y, 420); wait(450, function () { ui.press(true); fire('pointerdown', a.from.x, a.from.y); var s = 0, N = LESSON.speed > 4 ? 4 : 16, glide = function () { s += 1; var f = s / N, e = f * f * (3 - 2 * f), x3 = a.from.x + (a.to.x - a.from.x) * e, y3 = a.from.y + (a.to.y - a.from.y) * e; ui.to(x3, y3, 0); fire('pointermove', x3, y3); if (s < N) wait(42, glide); else { fire('pointerup', a.to.x, a.to.y); ui.press(false); next(420); } }; glide(); });
@@ -503,7 +507,7 @@
           T.stage.lock(); if (ok) { T.stage.burst(50, T.stage.H / 2, ['⭐', '✨', '🎉']); if (own && demo.onWin) { try { demo.onWin(T.stage, g.sk); } catch (e2) { if (root.console) root.console.warn('lesson', e2 && e2.message); } } else sound('yes'); }
           wait(700, function () { say(demo.win || 'That is how it goes!'); wait(1500, function () { ui.done(); T.finish('Now you try!'); }); }); });
       };
-      say(same ? 'Let’s do this one together. Watch!' : 'Let’s do one together. Watch!', function () { var ask = demo.askNow ? demo.askNow() : sentences(demo.say).pop(); if (ask) say(ask, function () { step(0); }); else step(0); });
+      if (first) say('Watch one first!', function () { step(0); }); else say(same ? 'Let’s do this one together. Watch!' : 'Let’s do one together. Watch!', function () { var ask = demo.askNow ? demo.askNow() : sentences(demo.say).pop(); if (ask) say(ask, function () { step(0); }); else step(0); });
     };
     return start;
   }
