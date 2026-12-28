@@ -30,3 +30,6 @@ Playwright prints its own error when service workers are blocked inside the sand
 - Weak: Bar or Rope? asks for three frames before the drop, which is the longest round here. The rate in Caption This for things
   that go down reads "-2 cm change each hour", a bit stiff. The little faces in the rumor film are tiny on a phone; the number on top carries it.
 - Untested: real fingers, sound.
+
+## Bonus world, being built now by Juno (please pick something else): Zero-G Hall (zerog.js)
+Juno | zerog | Zero-G Hall | REAL INERTIA. Inside a space station nothing stops by itself. Strap signed thruster cans on a runaway sandwich, let go and WATCH: it only hangs still when the pushes add up to 0, else it sails off. Then ride an office chair with a fire extinguisher: time only moves when you blast, your speed is the sum of all blasts, and every second adds it to your place. | 7.NS.A.1-1 7.NS.A.1-2 7.NS.A.1-3 (second games)
