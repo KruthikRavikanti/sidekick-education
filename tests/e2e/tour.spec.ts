@@ -110,6 +110,16 @@ for (const [name, size, mobile] of [
     await context.close();
   });
 
+test("a new family gets the tour in a browser where another family is done with it", async ({ page, context }) => {
+  await signUp(page);
+  await card(page).getByRole("button", { name: "Skip tour", exact: true }).click();
+  await expect(card(page)).toHaveCount(0);
+  // The first family's sign-in ends without anyone pressing Log out.
+  await context.clearCookies();
+  await signUp(page);
+  await stop(page, "parent", 1, "Welcome!");
+});
+
 test("a new family can skip the tour; it comes back only while they still have no child", async ({ page }) => {
   const email = await signUp(page);
   const tour = card(page);

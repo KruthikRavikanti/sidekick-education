@@ -10,6 +10,7 @@ import { useAccountSession } from "./account-session";
 import { AccountShell, FormError } from "./account-ui";
 import { GoogleAuthButton, googleAuthError } from "./google-auth";
 import { RecoveryEmailPage } from "./email-account-pages";
+import { clearTour } from "./tour";
 
 export function AuthPage({ signup = false }: { signup?: boolean }) {
   const [email, setEmail] = useState("");
@@ -20,6 +21,9 @@ export function AuthPage({ signup = false }: { signup?: boolean }) {
   const [passwordSignup, setPasswordSignup] = useState(true);
   const { accept, checking } = useAccountSession();
   const router = useRouter();
+  // Whoever signs in next may be another family in this browser: a tour the last one skipped or
+  // finished is not theirs, however that sign-in ended.
+  useEffect(clearTour, []);
   useEffect(() => {
     setError(
       googleAuthError(new URLSearchParams(window.location.search).get("googleError")),
