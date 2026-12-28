@@ -57,9 +57,10 @@
             if (X.step() > 0) {
               s += g.def + (on || full ? P.glow(31, 80, 34, '#ffd54f', on ? 0.85 : 0.45) : '') + D.path('M22 66q9 -7 18 0', 'none', 'stroke="#d9b36c" stroke-width="1"') + D.rect(6, 66, 50, 4, g.url, 1.6) + D.rect(7.5, 70, 47, 21, on || full ? 'rgba(255,224,130,.42)' : 'rgba(255,255,255,.2)', 1.4, 'stroke="#fff" stroke-width=".5"') + D.rect(5, 90.5, 52, 4.4, g.url, 1.8);
               for (i = 0; i < 10; i++) { var a = spot(i); s += D.circ(a[0], a[1], 3.9, 'rgba(20,14,50,.34)', 'stroke="rgba(255,255,255,.6)" stroke-width=".4" stroke-dasharray="' + (i < d.n ? 'none' : '1.2 1') + '"'); if (i < d.n) s += bug(a[0], a[1], 2, true, i === last && !fx.calm ? 'class="k-pop" style="animation-delay:.34s"' : ''); }
-              s += D.pic(X.pick(), 31, 92.6, 6);
+              s += P.plank(31, 92.7, 26, 5.6, d.n >= 10 ? 'ten!' : 'ten', 4) + D.pic(X.pick(), 31, 61.6, 6);
               // the little jar, once ten are not enough
-              if (!r.start) { s += P.jar(80, 94.6, 32, 17.4, 0, '#fff', '#8d6e4a'); for (i = 10; i < Math.min(20, d.n); i++) { var b = spot(i); s += bug(b[0], b[1], 1.5, true, i === last && !fx.calm ? 'class="k-pop" style="animation-delay:.34s"' : ''); } }
+              if (!r.start) { s += P.jar(80, 94.6, 32, 17.4, 0, '#fff', '#8d6e4a'); for (i = 10; i < Math.min(20, d.n); i++) { var b = spot(i); s += bug(b[0], b[1], 1.5, true, i === last && !fx.calm ? 'class="k-pop" style="animation-delay:.34s"' : ''); }
+                s += P.plank(80, 93.4, 17, 5, 'ones', 3.8); if (full && d.n === 10 && !X.won()) s += '<g class="k-glow">' + D.arrow(58.5, 80, 66, 84, '#ffe082', 1.5) + '</g>'; }
             }
             V.set(s);
             if (X.teach >= 2 || X.help || X.won()) { sign.sprite.show(); sign.set(d.n > 10 ? '10 + ' + (d.n - 10) + ' = ' + d.n : String(d.n), '', 4.6); } else sign.sprite.hide(); if (!X.started()) sign.sprite.hide();
