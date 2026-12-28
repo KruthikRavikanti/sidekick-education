@@ -35,4 +35,4 @@ Not on my row, looked at because nobody had:
 sees two different things under the finger and the tap is lost. It can only happen in the first 0.14 s of a round, so a child will hardly ever meet it, but it makes the robot fail about 1 time in 16 on a busy machine
 (honey-hive-tuck-in-ten, "round 1 wins"; twice OK alone). Smallest fix: also run `place()` / `look()` once at the moment the round starts, in the third tap of the warm-up and in setup.
 
-**Next for me:** honeyhive, the last world on my row. Then I sign the wall.
+**Next for me:** honeyhive, the last world on my row. Cosmo is still polishing it, so I wait until it has been quiet for 15 minutes. Then I sign the wall.
