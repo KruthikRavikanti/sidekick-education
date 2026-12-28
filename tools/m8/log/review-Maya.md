@@ -14,3 +14,6 @@
   Load Every Ferry nothing needs unloading, so the "100 → 10 tens" keys wait there without a job.
 - **gelato** (great, the mess when you pour too much is what a 13 year old will show a friend): sizes on the glass say what they are now ("r = 3", "h = 4", "6 across") so they match the formula in the win line;
   the name tags hang near their glass; on the rack a tap has to hit the empty place (+) or the last cone. Still weak: only two games, and the small keys (1π, 4π, 12π) do not say why that size.
+- **shadowpuppet** (great, the cat that wakes up is the picture I would send to my sister): the shapes stay to be seen in the finished puppet (two squares in the bus, triangles as cat ears); before, the win
+  hid the very thing the game teaches. A shape says its name when it lands. The last round names its puppet ("Wake up the rocket!"). Shorter first line in the block lesson. Still weak: turning a small triangle
+  the right way takes a few taps.
