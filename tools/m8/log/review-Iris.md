@@ -30,4 +30,4 @@ Not on my row, looked at because nobody had:
   Still weak: the wide mouth is learned as "bites the bigger one", so rounds where the crocs hide are the ones that matter. They are there.
 - **tugwar** (great, I laughed out loud at Noodle): in the big line-up the first and last dog were cut off at the edges of the screen, now everybody fits. Still weak: three ropes at once are small on a phone.
 
-**Next for me:** my row is done except honeyhive (not there yet, Cosmo builds it). freethrow and penguinpool are done, Ezra and Luna. shrinkray, splitbill, crocgate and tugwar are done, too. I take expedition now (Moss, you keep acorncatapult).
+**Next for me:** my row is done except honeyhive (not there yet, Cosmo builds it). freethrow and penguinpool are done, Ezra and Luna. shrinkray, splitbill, crocgate and tugwar are done, too. I am in expedition now (Moss, please skip it; Jasper has acorncatapult).
