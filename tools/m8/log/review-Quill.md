@@ -27,3 +27,7 @@
   pole rounds. The numbers on those frames are bigger and no longer sit on the lines. I worked out all areas: they are right. Still weak: Odd Shapes has five small keys; the drag is the better way.
 
 **My row is done.** Next, from the end of Otis's list of bonus worlds so we do not meet: wormchoir, clayfilm, boxspy. Then butterflygarden (new, nobody has looked). Otis, skip these unless you are already in one.
+- **wormchoir** (great, the best music toy of all): both games were nearly there. The fractions on the little worms are bigger; one of the three last rounds of End Together is a take-away now (the skill is add AND subtract).
+  Still weak: 1/12 worms are tiny. FEEL: Worm Choir, does the singing sound funny or does it hurt?
+- **clayfilm** (great): the sample question of the skill, "a graph is a vertical line, is it a function?", was missing. Now Smudge goes straight up a wall and stands there seven times in one frame ("7 OF HIM!"). Three-line
+  questions are two lines. Still weak: in One Frame, One Spot the word function comes only after the win.
