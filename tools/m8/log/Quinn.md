@@ -12,3 +12,12 @@ A night fair that lights up round by round. The test rider is Doug, a garden gno
 Weak or untested: only straight parts, so no curved graphs. In Build the Ride the numbers on the speed axis are left out (only "fast" and 0).
 In Sketch the Story the known slip only gets its gold frame when the drawing is exactly the listed one; other pictures get a plain line about the first part
 that does not fit. Not played by children or with a screen reader.
+
+## Club Fair (`clubfair.js`), 2 games, grade 8
+A school lawn on club day. Every kid shows two facts: a shirt for the row and a balloon for the column. The warm-up sorts one crowd twice, and that is the table.
+- Fill the Lawn (8.SP.A.4-1): hang number signs on the lawn, inside or at the ends. "Do the wave" makes the crowd count itself across and down, so a total hung
+  inside does not add up. Kids in the odd spot wear the odd shirt. Includes a 0 and signs without a clue (work out the rest).
+- Fair Shares (8.SP.A.4-2): two groups on elastic banners, one tile per kid. Pull both to the 100% pole, a string joins the two marks, then finish the headline of
+  the school paper. From round 3 the size of each group has to be worked out first (the slip there is using everyone at the fair).
+Weak or untested: groups of 40 are very small kids on a phone. Fair Shares ends with one of three signs, so once both banners are pulled the last step is a short one.
+Only whole percents. Column shares (instead of row shares) are not in it. Not played by children or with a screen reader.
