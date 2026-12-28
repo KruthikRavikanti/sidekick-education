@@ -22,5 +22,13 @@ A school lawn on club day. Every kid shows two facts: a shirt for the row and a 
 Weak or untested: groups of 40 are very small kids on a phone. Fair Shares ends with one of three signs, so once both banners are pulled the last step is a short one.
 Only whole percents. Column shares (instead of row shares) are not in it. Not played by children or with a screen reader.
 
-## Bonus world, being built now by Quinn (please pick something else)
+## Bonus world, done: Stop Motion (`stopmotion.js`), 2 games, grade 5 (please pick something else)
 Quinn | stopmotion | Stop Motion | A shoebox film set under a desk lamp. Lump, a lump of clay, has to reach the pie in exactly 4 snaps, with every step the same. The child cuts the floor tiles, drags Lump one step, shouts Action, and the camera clicks: hop, hop, hop, hop. Then the film really plays, on a screen, with an audience. 3 tiles in 4 snaps is 3/4 of a tile each. Too big and he walks off the set. Every scene is kept and the last round shows the whole movie. | 5.NF.B.3-1 5.NF.B.7-2 (second games)
+- Same-Size Steps (5.NF.B.3-1): cut the tiles, drag one step, shout Action. The slip 4/3 walks Lump off the table into the cocoa. Equal steps in another cut (1/2 for 3/6) win too.
+- Enough Film (5.NF.B.7-2): the step is 1/3 of a tile, pull out one film square for every step. Too little film and the scene stops early.
+- After a win the scene really plays on a screen, the toys in the audience grow by one, and the last round plays all five scenes.
+- Weak or untested: at most 20 snaps, so only small numbers. In Same-Size Steps a child can also find the step by trying (each try costs a splash). Enough Film has + and − keys next to
+  the film; pulling the film with a finger is nicer. With reduced motion on the device the hops and the movie jump to their end. Not played by children.
+- Reuse idea: the same set could do equal steps of decimals, or two stars that have to arrive together (common multiples).
+
+All four games of Coaster Graph and Club Fair have their own `how` and `lesson` lines.
