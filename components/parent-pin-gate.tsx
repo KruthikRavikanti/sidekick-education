@@ -94,7 +94,10 @@ function PinContent() {
 
   return (
     <AccountShell backHref="/profiles">
-      <section className="account-card pin-card">
+      <section
+        className="account-card pin-card"
+        data-tour={!gate || needsGoogle ? undefined : setup || reset ? "pin-new" : "pin"}
+      >
         <div className="account-section-icon">
           <ShieldCheck size={26} aria-hidden="true" />
         </div>

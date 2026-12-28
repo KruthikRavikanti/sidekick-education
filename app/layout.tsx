@@ -8,6 +8,7 @@ import "./color-blocks.css";
 import "./portal.css";
 import "./tour.css";
 import { AccountSessionProvider } from "@/components/account-session";
+import { TourGuide } from "@/components/tour";
 
 export const metadata: Metadata = {
   title: "Sidekick · Little steps, big possibilities",
@@ -22,6 +23,7 @@ export default function RootLayout({
     <html lang="en" data-scroll-behavior="smooth">
       <body>
         <AccountSessionProvider>{children}</AccountSessionProvider>
+        <TourGuide />
       </body>
     </html>
   );

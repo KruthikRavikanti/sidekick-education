@@ -1,29 +1,35 @@
-/* The quick tour (components/tour.tsx): a sun ring around the button to press, and a forest card
-   beside it. The card lets every click through except on its own buttons, so it never blocks the page. */
+/* The quick tour (components/tour.tsx): a sun ring around the button to press, and one small forest
+   pop-up that points at it. Clicks go through both, except on the pop-up's own buttons. */
 .tour-ring {
-  position: fixed; z-index: 60; border-radius: 28px; border: 4px solid var(--sun);
-  box-shadow: 0 0 0 6px rgba(255, 212, 92, 0.35); pointer-events: none;
+  position: absolute; z-index: 60; box-sizing: border-box; border: 4px solid var(--sun); pointer-events: none;
   animation: tour-pulse 1.6s ease-in-out infinite;
-  transition: top 0.2s, left 0.2s, width 0.2s, height 0.2s;
+  transition: top 0.35s ease, left 0.35s ease, width 0.35s ease, height 0.35s ease, border-radius 0.35s ease;
 }
-@keyframes tour-pulse { 50% { box-shadow: 0 0 0 13px rgba(255, 212, 92, 0.12); } }
+@keyframes tour-pulse { 0%, 100% { box-shadow: 0 0 0 4px rgba(255, 212, 92, 0.4); } 50% { box-shadow: 0 0 0 10px rgba(255, 212, 92, 0.12); } }
+/* The cream edge keeps the pop-up a box of its own on the forest tiles. */
 .tour-card {
-  position: fixed; z-index: 61; width: min(320px, calc(100vw - 24px)); box-sizing: border-box;
-  background: var(--forest); color: var(--cream); border-radius: 24px; padding: 18px 20px 16px;
-  pointer-events: none; transition: top 0.2s, left 0.2s;
+  position: absolute; z-index: 61; box-sizing: border-box; width: max-content; min-width: 200px; max-width: min(270px, calc(100vw - 24px));
+  padding: 14px 18px 16px; border-radius: 22px; background: var(--forest); color: var(--cream);
+  box-shadow: 0 0 0 3px var(--cream); pointer-events: none; overflow-wrap: anywhere;
+  animation: tour-in 0.25s ease-out; transition: top 0.35s ease, left 0.35s ease;
 }
-.tour-card button { pointer-events: auto; }
-.tour-count { margin: 0 0 6px; font-size: 12px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--lime); }
-.tour-card h2 { margin: 0 0 6px; font-size: 22px; color: var(--cream); }
-.tour-card p:not(.tour-count) { margin: 0; font-size: 15px; line-height: 1.45; font-weight: 600; }
-.tour-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
-.tour-next {
-  border: 0; border-radius: 999px; padding: 9px 20px; cursor: pointer;
-  background: var(--sun); color: var(--forest); font: 600 17px Fredoka, Nunito, sans-serif;
+@keyframes tour-in { from { opacity: 0; transform: translateY(8px); } }
+.tour-wait { visibility: hidden; top: 0; left: 0; }
+.tour-below::before, .tour-right::before {
+  content: ""; position: absolute; width: 16px; height: 16px; border-radius: 4px 0 0 0; background: var(--forest);
 }
-.tour-next:hover { transform: translateY(-1px); }
-.tour-skip { border: 0; background: none; padding: 6px 4px; cursor: pointer; color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; opacity: 0.85; }
-.tour-skip:hover { opacity: 1; }
+.tour-below::before { top: -8px; left: calc(var(--tour-arrow) - 8px); transform: rotate(45deg); }
+.tour-right::before { left: -8px; top: calc(50% - 8px); transform: rotate(-45deg); }
+.tour-top { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 24px; margin-bottom: 4px; }
+.tour-dots { display: inline-flex; gap: 5px; }
+.tour-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--cream); opacity: 0.28; transition: opacity 0.3s, background 0.3s; }
+.tour-dots i.on { background: var(--sun); opacity: 1; }
+.tour-card h2 { margin: 0; font-size: 21px; line-height: 1.2; color: var(--cream); }
+.tour-card p { margin: 3px 0 0; font-size: 15px; line-height: 1.4; font-weight: 600; }
+.tour-card button { pointer-events: auto; cursor: pointer; border: 0; }
+.tour-skip { margin: -8px -8px -8px 0; padding: 8px; background: none; color: inherit; font-size: 13px; font-weight: 700; opacity: 0.8; }
+.tour-skip:hover { opacity: 1; text-decoration: underline; text-underline-offset: 3px; }
+.tour-done { margin-top: 11px; padding: 7px 20px; border-radius: 999px; background: var(--sun); color: var(--forest); font: 600 16px Fredoka, Nunito, sans-serif; }
 @media (prefers-reduced-motion: reduce) {
-  .tour-ring, .tour-card { animation: none; transition: none; }
+  .tour-ring, .tour-card, .tour-dots i { animation: none; transition: none; }
 }

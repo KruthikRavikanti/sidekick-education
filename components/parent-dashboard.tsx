@@ -35,14 +35,15 @@ import {
   FormError,
   LogoutButton,
 } from "./account-ui";
-import { TourSpot, advanceTour } from "./tour";
 
 function ChildEditor({
   profile,
+  first,
   onSaved,
   onCancel,
 }: {
   profile: KidProfile | null;
+  first: boolean;
   onSaved: (id?: string) => Promise<void>;
   onCancel: () => void;
 }) {
@@ -74,7 +75,7 @@ function ChildEditor({
     }
   }
   return (
-    <form className="child-editor" onSubmit={submit}>
+    <form className="child-editor" data-tour={first ? "child-form" : undefined} onSubmit={submit}>
       <h3>
         {profile
           ? `Edit ${profile.firstName}’s profile`
@@ -180,7 +181,7 @@ function ProfileManagement({
         {!editor && (
           <button
             className="button secondary"
-            data-tour="add-child"
+            data-tour={profiles.length ? undefined : "add-child"}
             disabled={profiles.length >= 6}
             onClick={() => setEditor("new")}
           >
@@ -194,11 +195,8 @@ function ProfileManagement({
         <ChildEditor
           key={editor === "new" ? "new" : editor.id}
           profile={editor === "new" ? null : editor}
-          onSaved={async (id) => {
-            await reload(id);
-            // The tour moves on once the first child is added.
-            if (editor === "new") advanceTour("add-child", "switch");
-          }}
+          first={profiles.length === 0}
+          onSaved={reload}
           onCancel={() => setEditor(null)}
         />
       )}
@@ -606,9 +604,6 @@ function ParentContent({ initialView, initialChild }: { initialView?: View; init
       .catch(() => undefined);
     return () => controller.abort();
   }, [selected, view, session?.version]);
-  useEffect(() => {
-    if (profiles.length) advanceTour("add-child", "switch");
-  }, [profiles.length]);
   const shown: View = loaded && profiles.length === 0 ? "family" : view;
   const loading = !error && (
     <p className="dashboard-loading" role="status">
@@ -617,7 +612,7 @@ function ParentContent({ initialView, initialChild }: { initialView?: View; init
   );
   return (
     // The top bar is the one every child screen has, so the logo and Switch profile never move.
-    <AccountShell kind="parent">
+    <AccountShell kind="parent" tourSwitch={profiles.length > 0}>
       <div
         className="portal"
         onPointerDown={(event) => {
@@ -655,7 +650,6 @@ function ParentContent({ initialView, initialChild }: { initialView?: View; init
               <button
                 type="button"
                 key={item.key}
-                data-tour={`nav-${item.key}`}
                 className={shown === item.key ? "selected" : ""}
                 aria-current={shown === item.key ? "page" : undefined}
                 onClick={() => setView(item.key)}
@@ -681,18 +675,6 @@ function ParentContent({ initialView, initialChild }: { initialView?: View; init
         </aside>
         <div className="portal-main">
           <FormError message={error} />
-          {shown === "family" ? (
-            <TourSpot step="add-child" at={2} target='[data-tour="add-child"]' title="Add your child">
-              Tap Add child, then give a first name or nickname, their grade and a picture.
-            </TourSpot>
-          ) : (
-            <TourSpot step="add-child" at={2} target='[data-tour="nav-family"]' title="Add your child">
-              Open Family and settings. That’s where you add a child.
-            </TourSpot>
-          )}
-          <TourSpot step="switch" at={3} target='[data-tour="switch"]' title="Open their space">
-            Your child is ready. Tap Switch profile, then tap their picture.
-          </TourSpot>
           {shown === "family" ? (
             <>
               <ProfileManagement
