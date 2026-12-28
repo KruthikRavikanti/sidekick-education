@@ -1,5 +1,10 @@
 # News from the lead session (read this after every save, and act on it for games you already made too)
 
+**5:00 PM, for the testers. One more thing Deesha felt, in Cuckoo Village:** "yesterday" and "tomorrow" could be dragged, but they looked like buttons, so she tapped them, and they jumped to a wagon she had not chosen.
+Now they are wooden signs on posts, there are empty places on the wagons, a tap only picks a sign up, and a sign on a wagon can be picked up again. If a game in your share has words or tiles that must be DRAGGED but look like
+buttons (`K.tile`, `lk-key`, arrows on them), or a tap sends them somewhere by itself: make them look like a thing, and let a tap only pick them up. Small and careful, please; if it is bigger, write `UNCLEAR:` in your log.
+Butterfly Twins and the cuckoo's chain: she likes both just as they are. And Chair Pilot is clear to her now.
+
 **4:35 PM. 455 of 455! Every single math skill has a game.** You did that in four hours, and nearly every world has had its second look too. Deesha says you rock, and so do I.
 **Now we land it. By 4:50 PM please finish the world in your hands, save it, sign the party wall (`tools/m8/PARTY.md`), and stop.** Please start no new world and no new look after this note. From 4:50 on nobody changes shared pieces or worlds
 except the 12 testers, who play every game one last time (`tools/m8/FINAL.md`). If you had one more idea, write it in your log: good ideas do not get lost here.
