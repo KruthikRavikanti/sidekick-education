@@ -560,6 +560,7 @@
       every: function (ms, fn) { return game.stage ? game.stage.every(ms, fn) : null; },
       say: function (text, tone) { game.feedback(text, tone || 'tip'); },
       confetti: function () { game.confetti(); },
+      lesson: function (demo, opts) { return game.lesson(demo, opts); },
       frac: function (n, d) { return '{' + n + '/' + d + '}'; },
       gcd: gcd, parse: parseNumber, color: color,
       get round() { return { index: game.index, phase: game.round ? game.round.phase : null, attempts: game.record ? game.record.attempts : 0 }; },
@@ -612,6 +613,7 @@
     var round = this.rounds[index]; if (!round) return this.finish();
     this.intro.hidden = true; this.final.hidden = true; this.play.hidden = false; this.screen = 'round';
     if (this.stage) this.stage.destroy();
+    this.teaching = null; this.showMe = null; this.hintButton.textContent = '💡 Hint';
     this.index = index; this.round = round;
     this.record = { id: String(round.id || index), phase: round.phase, attempts: 0, hints: 0, solved: false, firstTry: null, mistakes: [] };
     this.records[index] = this.record;
@@ -633,7 +635,7 @@
     this.event('round', { index: index, id: this.record.id, phase: round.phase });
   };
   Game.prototype.onChange = function () {
-    if (this.screen !== 'round' || this.record.solved) return;
+    if (this.screen !== 'round' || this.record.solved || this.teaching) return;
     // a round may say when there is something worth checking; until then the button waits
     var isReady = true; if (typeof this.round.ready === 'function') { try { isReady = !!this.round.ready(this.stage, this.sk); } catch (error) { return this.fail(error); } }
     this.checkButton.disabled = !isReady;
@@ -641,6 +643,7 @@
   };
   Game.prototype.pressMain = function () {
     if (this.failed || this.screen !== 'round') return;
+    if (this.teaching) { if (this.teaching.done) this.teaching.end(); return; }
     if (this.record.solved || this.record.gaveUp) return this.goto(this.index + 1);
     this.check();
   };
@@ -677,9 +680,27 @@
     if (typeof round.onWin === 'function') { try { round.onWin(this.stage, this.sk); } catch (error) { this.fail(error); } }
   };
   Game.prototype.hint = function () {
+    if (this.teaching) { this.teaching.end(); return; }
+    if (this.showMe) { this.showMe(); return; }
     var hints = this.round.hints || []; if (!hints.length || this.round.phase === 'solo') return;
     var text = hints[Math.min(this.hintIndex, hints.length - 1)]; this.hintIndex += 1; this.record.hints += 1;
     this.feedback(text, 'tip'); this.event('hint', { index: this.index, n: this.record.hints });
+  };
+  // A small lesson in the middle of a round: the round steps aside, a second round (`demo`) is set up on a fresh stage for the game to play
+  // by itself, and then the child's own round comes back, ready to try again. Attempts and results stay exactly as they were.
+  // Returns { stage, finish(label), end() }, or null when it is not a good moment. The shells use it (look.js, "Let's do one together").
+  Game.prototype.lesson = function (demo, opts) {
+    var game = this, home = this.round, record = this.record, stage, T; opts = opts || {};
+    if (this.failed || this.screen !== 'round' || this.teaching || record.solved || record.gaveUp) return null;
+    var fresh = function (round) { if (game.stage) game.stage.destroy(); game.round = round; stage = game.stage = new Stage(game); stage.size(round.height || game.def.height || 70); stage.scene(round.scene || game.def.scene || ''); game.wrap.textContent = ''; game.wrap.appendChild(stage.el); round.setup(stage, game.sk); stage.dirty = false; fit(); return stage; };
+    T = this.teaching = { done: false, stage: null,
+      finish: function (label) { T.done = true; game.checkButton.textContent = label || 'Now you try!'; game.checkButton.className = 'sk-check next'; game.checkButton.disabled = false; game.hintButton.hidden = true; },
+      end: function () { if (game.teaching !== T) return; game.teaching = null; game.record = record; try { fresh(home); } catch (error) { game.fail(error); return; } game.checkButton.textContent = home.action || 'Check'; game.checkButton.className = 'sk-check'; game.checkButton.disabled = true; game.hintButton.textContent = opts.hintLabel || '💡 Hint'; game.hintButton.hidden = !opts.keepHint; game.feedback(opts.back || 'Your turn!', 'tip'); game.event('lesson_end', { index: game.index }); if (opts.onEnd) opts.onEnd(); } };
+    this.record = { id: 'lesson', phase: 'guided', attempts: 1, hints: 0, solved: false, firstTry: null, mistakes: [] };
+    record.lessons = (record.lessons || 0) + 1; this.event('lesson', { index: this.index, n: record.lessons });
+    try { T.stage = fresh(demo); } catch (error) { this.teaching = null; this.record = record; this.fail(error); return null; }
+    this.checkButton.textContent = demo.action || 'Check'; this.checkButton.className = 'sk-check'; this.checkButton.disabled = true; this.hintButton.textContent = 'Skip'; this.hintButton.hidden = false; this.feedback('', '');
+    return T;
   };
   Game.prototype.result = function () {
     var solo = null; this.records.forEach(function (r) { if (r && r.phase === 'solo') solo = r; });
@@ -782,6 +803,8 @@
     peek: function () { var g = current; if (!g.round || !g.stage) return false; var res = g.round.check(g.stage, g.sk); return res === true || !!(res && res.ok === true); },
     mistakeMatches: function (j) { var g = current, m = (g.round.mistakes || [])[j]; return !!(m && typeof m.when === 'function' && m.when(g.stage, g.sk)); },
     plan: function (step) { return lowLevel(current, step); },
+    game: function () { return current; },
+    act: function (step) { return lowLevel(current, step); },
     randomStep: function (seed) { return randomStep(current, rng(seed)); },
     layout: function () {
       var g = current, st = g.stage, issues = [], view = document.documentElement.clientWidth;

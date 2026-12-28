@@ -153,25 +153,29 @@
   function build(name, spec, cfg) {
     var rounds = Array.isArray(spec.rounds) ? spec.rounds : [];
     if (rounds.length < 3 || rounds.length > 6) fail(name, 'needs 3 to 6 rounds, got ' + rounds.length);
-    var total = rounds.length, last = total - 1, tally = [], memo = { kind: 0, wins: 0 };
+    var total = rounds.length, last = total - 1, tally = [], memo0 = { kind: 0, wins: 0 }, used = [];
     var PICKS = themed(spec[cfg.pickKey || 'picks'], cfg.picks), val = function (v, G) { return typeof v === 'function' ? v(G) : v; };
-    var made = rounds.map(function (o0, index) {
-      var solo = index === last, nm = solo ? 'the last round' : 'round ' + (index + 1);
+    // one round. `demo` is the same kind of round for "Let's do one together": full help, nothing it does is counted, and what the world keeps stays as it was
+    var one = function (o0, index, demo) {
+      var solo = !demo && index === last, nm = solo ? 'the last round' : 'round ' + (index + 1);
       if (solo && Array.isArray(o0.alt)) o0.alt.forEach(function (x, j) { cfg.read(x, 'the last round, variant ' + (j + 1), spec); });
-      var o = solo && Array.isArray(o0.alt) && o0.alt.length ? S.pick(o0.alt) : o0, r = cfg.read(o, nm, spec);
-      var teach = solo ? 0 : (o.teach == null ? (index === 0 ? 2 : index === 1 ? 1 : 0) : +o.teach);
-      var gate = index === 0 && !solo && spec.play !== false && cfg.play !== false;
+      var o = solo && Array.isArray(o0.alt) && o0.alt.length ? S.pick(o0.alt) : o0, r = cfg.read(o, nm, spec), again = false; if (!demo) used[index] = o; var memo = memo0; if (demo) { try { memo = JSON.parse(JSON.stringify(memo0)); } catch (e) { memo = Object.assign({}, memo0); } }
+      var teach = demo ? 2 : solo ? 0 : (o.teach == null ? (index === 0 ? 2 : index === 1 ? 1 : 0) : +o.teach);
+      var gate = !demo && index === 0 && !solo && spec.play !== false && cfg.play !== false;
       var hints = solo ? [] : (Array.isArray(o.hints) ? o.hints : o.hint ? [o.hint] : Array.isArray(spec.hints) ? spec.hints : spec.hint ? [spec.hint] : []);
       if (!solo && !hints.length) fail(name, nm + ' is a guided round with no hint');
       var G = { r: r, o: o, spec: spec, index: index, total: total, solo: solo, teach: teach, gate: gate, memo: memo, PICKS: PICKS, tally: tally };
-      var pre = function () { return gate ? [{ tap: 'pick1' }, { tap: 'play', times: cfg.playTaps || 3 }] : []; };
+      var pre = function () { return gate && !again ? [{ tap: 'pick1' }, { tap: 'play', times: cfg.playTaps || 3 }] : []; };
       var askFor = function () { return str(o.ask || val(cfg.ask, G)); }, task = str(val(cfg.say, G)), hooks = {}, won = false, X = null, lines = cfg.lines || ['Pick one!', 'Tap 3 times!'];
       return {
         id: name + (index + 1), phase: solo ? 'solo' : 'guided', action: val(cfg.action, G) || 'Check', scene: 'paper', height: val(cfg.height, G) || 124,
         say: o.say || (solo ? (cfg.last || 'Last one. You can do it!') : gate ? cfg.intro + ' Then ' + task.charAt(0).toLowerCase() + task.slice(1) : task),
         hints: hints.slice(0, 3), win: solo ? '' : str(o.win || val(cfg.win, G)),
+        lines: demo && cfg.lesson ? cfg.lesson(G) : null,   // the lesson's own words, made from the numbers on the screen
+        askNow: function () { return X ? X.askFor() : task; },
+        comeBack: function () { again = true; },   // after a lesson: no opening step this time, and the help stays on
         setup: function (stage, sk) {
-          var step = gate ? 0 : 2, taps = 0, gated = [], k, d, playSp = null, playAt = null, pickY = cfg.pickY || 106; won = false;
+          var gate = G.gate && !again, step = gate ? 0 : 2, taps = 0, gated = [], k, d, playSp = null, playAt = null, pickY = cfg.pickY || 106; won = false;
           stage.block({ x: 0, y: 0, w: 100, h: 160, color: val(cfg.bg, G) || '#fffaf0', round: 0, z: 1 });
           stage.block({ x: 3, y: 8, w: 94, h: 15, color: 'rgba(255,255,255,.97)', border: 'border', round: 3.6, z: 4 });
           var host = stage.sprite({ emoji: val(cfg.host, G) || '🤖', size: 9, x: 11, y: 15.5, z: 6, float: true, label: cfg.hostLabel || 'Your helper' });
@@ -185,7 +189,7 @@
           var hand = stage.sprite({ emoji: '👆', size: 8, x: 50, y: 50, z: 25, float: true }); hand.el.style.pointerEvents = 'none'; hand.hide();
           var starOf = function (j) { return cfg.star ? cfg.star(G, j) : PICKS[memo.kind]; };
           for (k = 0; k < total; k++) stage.sprite({ id: 'star' + k, emoji: tally[k] === undefined ? '⚪' : starOf(k), size: 3.8, x: 96.6 - (total - 1 - k) * 5, y: 4.4, z: 6, label: 'Round ' + (k + 1) });
-          X = { stage: stage, sk: sk, G: G, r: r, d: d, teach: teach, solo: solo, gate: gate, index: index, total: total, memo: memo, PICKS: PICKS, wave: 0, busy: false, help: false,
+          X = { stage: stage, sk: sk, G: G, r: r, d: d, teach: teach, solo: solo, gate: gate, index: index, total: total, memo: memo, PICKS: PICKS, wave: 0, busy: false, help: again, demo: !!demo,
             started: function () { return step === 2; }, step: function () { return step; }, won: function () { return won; }, pick: function () { return PICKS[memo.kind]; },
             ask: ask, say: function (t) { ask.set(t); }, askFor: askFor, feel: feel, host: host, hand: hand,
             // a sprite that only shows once the play step is done
@@ -223,17 +227,18 @@
             if (hooks.draw) hooks.draw(); d.started = step === 2;
             var at = null;
             if (!solo && !won && !X.busy) { if (step === 0) at = [15, pickY + 7]; else if (step === 1) at = playAt; else if (hooks.point) at = hooks.point(); }
-            if (at) { hand.show(); hand.moveTo(at[0], at[1]); } else hand.hide();
+            if (at && !demo) { hand.show(); hand.moveTo(at[0], at[1]); } else hand.hide();
           };
           X.draw(); if (step === 2 && cfg.ear) speak(askFor());
-          X.mark = function (good) { if (tally[index] === undefined) tally[index] = good; };
+          X.mark = function (good) { if (!demo && tally[index] === undefined) tally[index] = good; };
         },
         check: function (stage) { var s = stage.get('state'); return !!(s && s.data.started && cfg.check(r, s.data)); },
         solution: function () { return pre().concat(cfg.steps(G, false)); },
         mistakes: [{ tag: str(o.tag || spec.tag || 'known_slip'), when: function (stage) { var s = stage.get('state'); return !!(s && s.data.started && cfg.trap(r, s.data)); }, say: str(o.why || val(cfg.why, G)), steps: function () { return pre().concat(cfg.steps(G, true)); } }],
         onWin: function () {
           if (!X) return; won = true; X.wave += 1; X.help = true; var firstTry = X.sk.round.attempts <= 1; X.mark(firstTry); if (firstTry) memo.wins += 1;
-          X.feel('🎉'); sound('yes'); X.hand.hide(); var st = X.stage.get('star' + index); if (st) st.set({ emoji: cfg.star ? cfg.star(G, index) : PICKS[memo.kind] }).pop();
+          X.feel('🎉'); sound('yes'); X.hand.hide(); if (demo) { if (hooks.win) hooks.win(); if (hooks.draw) hooks.draw(); X.hand.hide(); return; }
+          var st = X.stage.get('star' + index); if (st) st.set({ emoji: cfg.star ? cfg.star(G, index) : PICKS[memo.kind] }).pop();
           if (hooks.win) hooks.win(); if (hooks.draw) hooks.draw(); X.hand.hide();
           var at = cfg.cheerAt || [50, 30]; cheer(X.stage, X.sk, streak(tally, index), at[0], at[1]);
           if (index === total - 1) X.sk.after(cfg.finale || 2200, function () { var n1 = tally.filter(function (v) { return v === true; }).length; X.say((cfg.done || 'All done!') + ' ' + n1 + ' of ' + total + ' first try.'); X.stage.burst(72, 6, ['🎉', '⭐', '✨']); X.sk.confetti(); });
@@ -241,8 +246,16 @@
         onMiss: function () { if (!X || won) return; X.wave += 1; X.help = true; X.mark(false); sound('no'); X.feel('🤔'); X.host.shake(); if (hooks.miss) hooks.miss(); X.draw(); },
         ready: function (stage) { var s = stage.get('state'); return !!(s && s.data.started && (cfg.ready ? cfg.ready(r, s.data) : s.data.moved)); }
       };
-    });
-    return { title: spec.title, emoji: spec.emoji || cfg.emoji || '🎮', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || cfg.emoji || '🎉', rounds: made };
+    };
+    var made = rounds.map(function (o0, i) { return one(o0, i); });
+    // a sister problem for a lesson in round i: the same kind of question with other numbers, one the child has already done or will not meet
+    var demo = function (i) {
+      var me = used[i], pool = [], sig = function (o) { try { var r = cfg.read(o, 'a lesson', spec), k = r.kind || r.mode || r.type; return (typeof k === 'string' || typeof k === 'number' ? k + '|' : '') + Object.keys(o).filter(function (q) { return !/^(why|win|say|hint|hints|ask|tag|teach|teachMe|trap)$/.test(q); }).sort().join(); } catch (e) { return null; } };
+      if (Array.isArray(rounds[last].alt)) pool = pool.concat(rounds[last].alt.filter(function (o) { return used.indexOf(o) < 0; })); for (var j = 0; j < last; j++) if (j !== i) pool.splice(j < i ? 0 : pool.length, 0, rounds[j]);
+      var mine = sig(me), kind = mine && mine.split('|')[0], best = pool.filter(function (o) { return sig(o) === mine; })[0] || pool.filter(function (o) { var q = sig(o); return q && mine && mine.indexOf('|') > 0 && q.split('|')[0] === kind; })[0], o = best || me;
+      var D0 = one(Object.assign({}, o, { teach: 2 }), Math.min(i, last - 1), true); D0.same = !best; D0.lines = o.teachMe || D0.lines || spec.teachMe || null; return D0;
+    };
+    return { demo: demo, title: spec.title, emoji: spec.emoji || cfg.emoji || '🎮', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || cfg.emoji || '🎉', rounds: made };
   }
   // ---- lesson helpers, for shells that teach an idea before the game
   // watch(X, caps): the play step of round 1 becomes a short picture lesson. There is one caption per picture; a fixed

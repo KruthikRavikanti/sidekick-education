@@ -79,6 +79,12 @@
       ask: function (G) { var r = G.r; return r.mode === 'cut' ? 'Cut ' + A[r.name] + ' out of the ' + the(r) + '.' : r.mode === 'pour' ? 'Turn the glass until the water’s top is ' + A[r.name] + '.' : 'What slice will this laser cut? Bend the neon to match.'; },
       action: function (G) { return G.r.mode === 'pour' ? 'Look from above' : 'Fire the laser'; },
       win: function (G) { var r = G.r, a = r.mode === 'neon' ? r.at : r.to; return r.mode === 'pour' ? 'Seen from above, the water’s top is ' + A[r.name] + '.' : (a[0] === 0 ? 'Level' : a[0] === 90 ? 'Straight down' : 'On a slant') + ' through the ' + the(r) + ', the slice is ' + A[r.name] + '.'; },
+      lesson: function (G) {
+        var r = G.r, a = r.mode === 'neon' ? r.at : r.to, it = the(r), way = a[0] === 0 ? 'level' : a[0] === 90 ? 'straight down' : 'on a slant';
+        if (r.mode === 'pour') return ['Water stays level, however the glass leans.', (way === 'level' ? 'Stand the glass up' : way === 'straight down' ? 'Lay the glass on its side' : 'Lean the glass') + '. The top turns into ' + A[r.name] + '.'];
+        var see = { square: 'It meets all four sides at the same width.', rectangle: 'It meets four sides: two long edges, two short ones.', triangle: 'It goes through the tip, so two edges meet in a point.', trapezoid: 'It misses the tip, so the top edge is short, not a point.', circle: 'It is as wide one way as the other, all around.', oval: 'The slant stretches the circle into an oval.', arch: 'Flat along the base, curved over the top.' }[r.name];
+        return ['The sheet goes ' + way + ' through the ' + it + '.', see];
+      },
       why: function (G) { return ADVICE[G.r.name]; },
       steps: function (G, slip) {
         var r = G.r, out = [], go = function (dn, up, v) { if (v) out.push({ tap: v > 0 ? up : dn, times: Math.abs(v) }); };

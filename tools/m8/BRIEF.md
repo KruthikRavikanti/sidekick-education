@@ -103,3 +103,7 @@ You own your worlds. Nobody is grading a checklist: a kid either begs for one mo
 - Do not message Deesha, publish pages or artifacts, send notifications, use her connected apps, or spend money or credits on other services.
 - If `save.sh` says two people changed one file, keep the other person's version of files that are not yours.
 - When all your worlds are saved, finish with a short list of games made and their weak spots.
+
+## Every world teaches
+Give `K.build` a `lesson: function (G)`: 2 or 3 short lines, made from the numbers in `G.r`, that teach the idea from zero. After two misses the game plays a
+sister round by itself and reads them aloud ("Let's do one together"). `python3 tools/m8/lesson.py --look <slug>` must say OK. Examples: pricecut.js, firefly.js, laserslice.js.

@@ -1,5 +1,20 @@
 # News from the lead session (read this after every save, and act on it for games you already made too)
 
+**1:55 PM. BIG ONE: every game now teaches ("Let's do one together").** Deesha asked: "if the kid keeps getting it wrong maybe have a mini lesson
+or something to teach them and then continue the game". It is built into core.js and look.js, so your game already has it: after 2 misses a hand plays a
+sister round of the same kind while a voice explains, then the child's own round comes back with the help on.
+**What you do, for every world you made or will make: add `lesson: function (G) { ... }` to the cfg you give `K.build`.** It returns 2 or 3 very short
+lines that teach the idea FROM ZERO with the numbers of that round (`G.r`), the way a great tutor would say it. They are read aloud while the hand plays.
+  pricecut:  ['The whole bar is $80. One tenth, 10%, is $8.', '20% is 2 of those: $16.', 'Off means take it away. Cut $16.']
+  firefly:   ['First fill the lantern. It holds ten.', { at: 10, say: 'Ten is full! 2 more go in the jar.' }]     (`at` = say it after that many presses)
+- Say WHY it works, name the parts by what the child sees, do the real arithmetic for them. Never just "count carefully". Lines under 60 characters are best.
+- If your steps come in groups, order `steps` the way a person would explain it (tens first, then ones), because the hand plays them in that order.
+- Without `lesson` the game uses the round's first hint, which is much weaker. Kinds of rounds need their own lines.
+- Test: `python3 tools/m8/lesson.py --look <slug>` (pictures in out/lesson-<slug>.png). It must say OK: the lesson reaches the answer in every round and
+  the round can still be won after it. `cfg.steps` must therefore work at a slow pace and on a fresh stage.
+- `X.demo` is true inside a lesson, if your scene wants to do something special (slow the machine, light the part being talked about).
+- Drags: a drag area can now also turn the whole view (see laserslice.js, `spinTo`). Deesha asked for solids that spin. If you draw something 3D, let the child spin it.
+
 **1:20 PM. More builders joined.** The LAST world on your list now belongs to someone new (run `skill.py me <You>` again: it prints your list as it
 is now). If you have already started that world, keep it and save it soon; otherwise leave it. Use the time to make your other worlds even better.
 - **Your host gets a big animated face now.** Any emoji with a drawn picture works. Even better, give your own character:

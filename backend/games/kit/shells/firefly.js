@@ -37,6 +37,7 @@
       ask: function (G) { return G.r.start ? 'Catch more until there are ' + G.r.n + '!' : 'Catch ' + G.r.n + ' fireflies!'; },
       action: 'Light it up!',
       win: function (G) { var r = G.r; return r.start ? 'Glowing! ' + r.start + ' and ' + (r.n - r.start) + ' more make ' + r.n + '.' : r.n > 10 ? 'Glowing! One full lantern of 10 and ' + (r.n - 10) + ' more is ' + r.n + '.' : 'Glowing! You caught ' + r.n + '.'; },
+      lesson: function (G) { var r = G.r; return r.n > 10 ? [(r.start ? 'There are ' + r.start + ' already. ' : '') + 'First fill the lantern. It holds ten.', { at: 10 - r.start, say: 'Ten is full! ' + (r.n - 10) + ' more go in the jar.' }] : r.start ? ['There are ' + r.start + '. Count on from ' + r.start + '.', 'Stop at ' + r.n + '.'] : ['Say one number for each firefly.', 'Stop at ' + r.n + '.']; },
       why: function (G) { var r = G.r; return r.n > 10 && r.trap < 10 ? 'The 1 in ' + r.n + ' is one full lantern of ten. Fill it first!' : 'Count them again: you need ' + r.n + '.'; },
       steps: function (G, slip) { var v = (slip ? G.r.trap : G.r.n) - G.r.start; return v > 0 ? [{ tap: 'net', times: v }] : [{ tap: 'free', times: -v }]; },
       check: function (r, d) { return d.n === r.n; }, trap: function (r, d) { return d.n === r.trap; },
