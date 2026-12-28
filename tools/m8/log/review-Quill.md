@@ -38,3 +38,6 @@
 **Finished.** Ideas I did not do, so they do not get lost: Flocks of Ten could let the child write the two digits; Counting Rope could ask for a number between the two fish; Rope and Grass could let the child lay the rope by hand.
 What I did not do: I looked at pictures and pressed keys with scripts. I did not play on a real phone, and I heard no sound at all.
 
+**Last run, all 50 games of my 13 worlds, on the branch as it is now: 49 clean at once, 1 not.** `pearl-divers-two-towers` lost a round once in the robot. Alone it is clean 3 of 3. With three robots at the same time it slipped in 1 of 12 runs.
+I did not find the reason for certain. **For the lead / the testers (a guess, not proven):** in `K.touch` the hands-on area wakes up on a 140 ms tick. If it wakes between a finger going down and coming up, that one tap is lost. It would hit any game,
+only in the first moment of a round on a slow device. If a tester sees "said Not yet" there again, run it alone before changing the game.
