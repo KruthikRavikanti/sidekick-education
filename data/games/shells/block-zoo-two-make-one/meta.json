@@ -3,7 +3,7 @@
   "title": "Block Zoo: Two Make One",
   "emoji": "🧸",
   "premise": "The block animal has an empty tummy! Fill it with triangle blocks.",
-  "idea": "Combining two shapes to make a new shape: a block animal's tummy is made of squares and the child fills it with triangle blocks, two to a square. The animal comes alive only when no holes are left. Using one triangle for each square, so half of every square stays empty is the known slip.",
+  "idea": "Combining two shapes to make a new shape: a wooden animal is asleep because its tummy is a row of empty square rooms. The child turns a triangle block on the turntable and drops it in; one triangle has one eye and fills half a room, a second one turned around clicks in and together they are a square with two eyes and a smile. A block turned the other way goes bonk. Using one triangle for each square, so half of every square stays empty, is the known slip: a baby mouse moves into every hole.",
   "author": "claude-stand-in",
   "shell": "blockzoo"
 }

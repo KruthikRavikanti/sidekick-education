@@ -1,6 +1,6 @@
 agent-id-lab-say-the-name | GOOD | your words become a number out loud; "2, 40. Who is that?" is lovely
 ballpark-loud-lou | GOOD | bats laid on the line show the sum; two jobs, hang bats and then judge
-block-zoo-two-make-one | MID | one plus key does it all; let the child turn and drop the triangles
+block-zoo-two-make-one | FAB | was MID, the child turns and drops the triangles; mice move into the holes
 bus-stop-top-deck-first | GOOD | riders hop off, ten stays downstairs; tickets are a plain plus key
 cape-shop-pull-the-hem | FAB | pull the cape longer, then watch him fly or fall
 choreo-same-pole-new-spot | GOOD | stretch the pole, the crew dances it; a strong picture for a rule

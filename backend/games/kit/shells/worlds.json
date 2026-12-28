@@ -1622,8 +1622,10 @@
  },
  "blockzoo": {
   "name": "Block Zoo",
-  "oneLine": "A block animal has an empty tummy of squares; fill it with square and triangle blocks and it comes alive.",
+  "oneLine": "A wooden animal sleeps until its hollow tummy is full: turn the triangle blocks and drop them in until no hole is left.",
   "actions": [
+   "drag",
+   "turn",
    "build"
   ],
   "models": [
@@ -1641,19 +1643,21 @@
    "animals"
   ],
   "moods": [
-   "cozy",
+   "silly",
    "builder"
   ],
   "tone": "playful",
   "heroes": [
-   "a block animal",
-   "a block builder"
+   "a sleeping block animal",
+   "a mouse zoo keeper"
   ],
   "things": [
    "square block",
    "triangle block",
+   "turntable",
    "tummy outline",
-   "block animal"
+   "block animal",
+   "baby mouse"
   ],
   "shows": "Two triangles together make one square, and a shape is full only when no hole is left.",
   "bestFor": "putting small shapes together to fill a bigger shape",
@@ -1665,13 +1669,15 @@
   },
   "kinds": {
    "tri": {
-    "does": "Fill every square of the tummy with triangle blocks, two to a square.",
+    "does": "Turn triangle blocks and drop them into the square rooms of the tummy, two to a room.",
     "keys": [
      "hole",
      "with",
      "trap"
     ],
     "actions": [
+     "drag",
+     "turn",
      "build"
     ],
     "models": [
@@ -1686,13 +1692,14 @@
     ]
    },
    "sq": {
-    "does": "Fill the tummy with square blocks only, one for each empty box.",
+    "does": "Drag one square block into every empty room of the tummy.",
     "keys": [
      "hole",
      "with",
      "trap"
     ],
     "actions": [
+     "drag",
      "build"
     ],
     "models": [
@@ -1707,13 +1714,15 @@
     ]
    },
    "mix": {
-    "does": "Fill the tummy with square and triangle blocks; both kinds must be used.",
+    "does": "Fill the tummy with square and triangle blocks, turning the triangles to fit; both kinds must be used.",
     "keys": [
      "hole",
      "with",
      "trap"
     ],
     "actions": [
+     "drag",
+     "turn",
      "build"
     ],
     "models": [
