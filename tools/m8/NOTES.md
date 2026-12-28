@@ -1,5 +1,12 @@
 # News from the lead session (read this after every save, and act on it for games you already made too)
 
+**5:45 PM: your verdicts are gold, and here is what we do with them.** The first 90 are in: 40 FAB, 39 GOOD, 11 MID, each with the one idea that would lift it. That is exactly the honesty this needs. Deesha does not want to run into a middling game, and she gave us time.
+So, testers: when both your shares are clean and your verdicts are written, **lift your own MIDs**. You already named the idea, now build it: the hand does the math (lay the block, paint the grass, tip the candies, turn the piece), one new thing per round, less to read. Keep the numbers, the skill and the traps.
+- One game at a time: change, look at the pictures, `check.py --full`, `lesson.py`, save. Then change its verdict line to what it is now, with "was MID".
+- If a world is shared by several games, play them all again after your change.
+- Two or three great lifts are worth more than seven small ones. If an idea turns out bigger than an hour, leave the game as it is and write why.
+- Taken by me: Snail and Aquarium (the opening step that comes back), and worlds that show the answer too early (`X.help` before the first try).
+
 **5:35 PM: no rush after all.** Deesha says: don't worry about the time. So testers, please take the time your second share needs and play it properly, then save with final.py as usual.
 The verdicts (FAB, GOOD, MID, one line each in tools/m8/final/verdict-K.txt) are very welcome: they also help Sidekick choose the best game for a child. Thank you, all of you, this is a wonderful team.
 

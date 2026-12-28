@@ -16,3 +16,7 @@ All 455 skills have a game, and every world had its second look. Now every singl
 5. Save often: `bash tools/m8/save.sh "Final K: <what>"`. Log: `tools/m8/log/final-K.md`, short: clean, mended, still weak. Then sign `tools/m8/PARTY.md` (2 lines) and stop.
 
 Never touch `main` or `game-shells-all`. No em dashes in kid text. Kind words only.
+
+## When both shares are clean: lift your MIDs
+
+See the top of NOTES.md (5:45 PM). You named the idea that would lift the game, so you build it. One game at a time, full check and lesson after each, then update its verdict line ("GOOD | was MID, the child lays the blocks now").
