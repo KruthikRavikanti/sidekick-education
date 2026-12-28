@@ -10,10 +10,10 @@ Sidekick.game(Sidekick.shell({
   tag: "cannot_divide_a_negative",
   hour: "night",
   rounds: [
-    { kind: "divide", v: 9, at: -36, trap: 4, ask: "A star fell at −36. We fly right 9 a second. When were we there? −36 ÷ 9 = ?" },
-    { kind: "divide", v: -6, at: -48, trap: -8, ask: "The next star is at −48. We fly left 6 a second. When? −48 ÷ (−6) = ?" },
-    { kind: "divide", v: -7, at: 35, trap: 5, ask: "A comet passed 35. We fly left 7 a second. When? 35 ÷ (−7) = ?" },
-    { kind: "divide", v: 2, at: -7, step: 0.5, trap: 3.5, ask: "A firefly blinked at −7. We creep right 2 a second. When? −7 ÷ 2 = ?" },
-    { alt: [{ kind: "divide", v: 8, at: -44, step: 0.5, trap: 5.5, ask: "The last star is at −44. We fly right 8 a second. When? −44 ÷ 8 = ?" }, { kind: "divide", v: -4, at: -30, step: 0.5, trap: -7.5, ask: "The last star is at −30. We fly left 4 a second. When? −30 ÷ (−4) = ?" }, { kind: "divide", v: -6, at: 27, step: 0.5, trap: 4.5, ask: "The last star is at 27. We fly left 6 a second. When? 27 ÷ (−6) = ?" }] }
+    { kind: "divide", v: 9, at: -36, trap: 4, ask: "A star fell at −36. We fly right 9 a second. When? −36 ÷ 9 = ?" },
+    { kind: "divide", v: -6, at: -48, trap: -8, ask: "The next star is at −48. We fly left 6 a second. When? −48 ÷ (−6) = ?" },
+    { kind: "divide", v: -7, at: 35, trap: 5, ask: "A comet passed 35. We fly left 7 a second. When? 35 ÷ (−7) = ?" },
+    { kind: "divide", v: 2, at: -7, step: 0.5, trap: 3.5, ask: "A firefly blinked at −7. We creep right 2 a second. When? −7 ÷ 2 = ?" },
+    { alt: [{ kind: "divide", v: 8, at: -44, step: 0.5, trap: 5.5, ask: "The last star is at −44. We fly right 8 a second. When? −44 ÷ 8 = ?" }, { kind: "divide", v: -4, at: -30, step: 0.5, trap: -7.5, ask: "The last star is at −30. We fly left 4 a second. When? −30 ÷ (−4) = ?" }, { kind: "divide", v: -6, at: 27, step: 0.5, trap: 4.5, ask: "The last star is at 27. We fly left 6 a second. When? 27 ÷ (−6) = ?" }] }
   ],
 }));
