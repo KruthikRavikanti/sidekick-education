@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.SP.A.1-1",
+  "title": "Podcast Poll: Worth Asking?",
+  "emoji": "📻",
+  "premise": "Your late-night show polls ten callers about anything. Find the questions that are worth it.",
+  "idea": "The child rolls the two halves of a question, or loads question tapes, and then puts them on air. Ten callers answer. A question about one thing makes ten identical answers in one bored stack; a question about a group makes answers that spread out. So statistical means that the answers vary.",
+  "author": "Claude (shell)",
+  "shell": "podpoll"
+}

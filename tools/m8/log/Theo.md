@@ -18,3 +18,12 @@ while it is being dragged, only when it lands. Small graph cards are tight on a 
 - Layer Printer (7.G.B.6-2): stand the prism on its base, print 1 cm layers inside its glass outline. A yellow scanner shows what each layer would look like.
 Weak: Foam Fill asks for a number on a gauge, so a child can also find it by trying again and again. Fold It Shut has no drawing from nothing: the child
 finishes nets. In Half-Size Cubes the three edge grips are hard to tell apart for a finger, the + keys are easier. Layer Printer shows sq cm and cubic cm as words, not as cm with a small 2 or 3.
+
+## Podcast Poll (podpoll.js): 4 games
+- Worth Asking? (6.SP.A.1-1): roll the two halves of a question, or load two tapes out of four; then ten callers answer and the answers spread or make one bored stack.
+- Call It First (6.SP.A.1-2): drop ten callers on the answers you expect, then the real answers rain down next to yours. Any guess with at least 3 different answers wins.
+- One Chair Each (6.SP.B.5-1): chairs for a list, a dot plot, a table and a sentence. An answer of 0 needs a chair too.
+- 150 What? (6.SP.B.5-2): cards for what, unit and how; a picture shows what listeners imagine (a sunflower 150 miles tall).
+- Secret: the red telephone on the desk is always Gary.
+Weak: in Worth Asking the build rounds can be won by rolling to the only group question. 150 What? chooses from two cards per blank, so it is
+the closest of my games to a quiz. Some tape texts are small on a phone. "Answers vary" uses invented poll results.
