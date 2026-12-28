@@ -30372,13 +30372,15 @@
  },
  "wheel": {
   "name": "Paint Roller Road",
-  "oneLine": "A wheel with wet paint rolls down a road and paints a stripe as long as the way round it.",
+  "oneLine": "A wheel with wet paint rolls down a road and paints a stripe as long as the way round it. Plant the flag where it stops.",
   "actions": [
-   "turn",
-   "write"
+   "drag",
+   "slide",
+   "measure"
   ],
   "models": [
    "circle",
+   "number-line",
    "ruler"
   ],
   "topics": [
@@ -30405,6 +30407,8 @@
    "wheel",
    "paint stripe",
    "road",
+   "flag",
+   "hamster",
    "diameter line"
   ],
   "shows": "One full turn paints a stripe a bit longer than three wheels: π times the way across.",
@@ -30417,7 +30421,7 @@
   },
   "kinds": {
    "stripe": {
-    "does": "The painted stripe is given; work back to the radius or the diameter.",
+    "does": "The painted stripe is given; pull the wheel to the radius or the diameter that paints it.",
     "keys": [
      "stripe",
      "find",
@@ -30425,8 +30429,8 @@
      "trap"
     ],
     "actions": [
-     "write",
-     "turn"
+     "slide",
+     "measure"
     ],
     "models": [
      "circle",
@@ -30442,18 +30446,19 @@
     ]
    },
    "d": {
-    "does": "The way across is given; roll the wheel 1 to 5 turns and fill in the number with π.",
+    "does": "The way across is given; plant a flag where the wheel stops after 1 to 5 turns, on a road marked in steps of π.",
     "keys": [
      "d",
      "turns",
      "trap"
     ],
     "actions": [
-     "turn",
-     "write"
+     "drag",
+     "measure"
     ],
     "models": [
      "circle",
+     "number-line",
      "ruler"
     ],
     "topics": [
@@ -30466,18 +30471,19 @@
     ]
    },
    "r": {
-    "does": "The radius is given; roll the wheel and fill in the number with π.",
+    "does": "The radius is given; plant a flag where the wheel stops after 1 to 5 turns.",
     "keys": [
      "r",
      "turns",
      "trap"
     ],
     "actions": [
-     "turn",
-     "write"
+     "drag",
+     "measure"
     ],
     "models": [
      "circle",
+     "number-line",
      "ruler"
     ],
     "topics": [
