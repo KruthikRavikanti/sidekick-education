@@ -6,3 +6,4 @@ Round 1 has a glass mold (you see each layer), then the molds are copper: no pee
 - Weak: in the glass mold of round 1 a child can just pour until it is full, without counting. That is meant as the way in. In Round Molds the drops in the pan are small for a phone (four rows of ten); the number on the plank helps.
 - Round Molds: every drop is worth π. A 13-year-old may find Penguin young, but the sums are right for them.
 - ASK DEESHA: jelly-tower-layer-by-layer, is tapping the mold four times fun, or would you rather carry the pan up each time? (Carrying works too.)
+- For the lead: the three lines about `jelly` in KIT.md ("A lesson shell ...", "What each shell can host") still describe the old dial. Its keys did not change.
