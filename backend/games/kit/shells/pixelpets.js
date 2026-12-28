@@ -57,7 +57,9 @@
     var g = pet(n), s = ''; g.at.forEach(function (a, i) { var f = from && from(i); s += px(x + a[0] * u, y + a[1] * u, u, tone(a[2], c), f ? 'class="pp-hop" style="--dx:' + (f[0] - x - a[0] * u).toFixed(1) + 'px;--dy:' + (f[1] - y - a[1] * u).toFixed(1) + 'px;animation-delay:' + (i * 0.009).toFixed(3) + 's"' : ''); });
     g.eyes.forEach(function (e) { s += D.rect(x + (e[0] + 0.3) * u, y + (e[1] + 0.18) * u, u * 0.42, u * 0.6, '#1b1740', u * 0.1, from ? 'class="pp-eye"' : ''); }); return s;
   };
-  var CSS = '<style>.pp-hop{animation:pphop .8s cubic-bezier(.4,0,.2,1) backwards}@keyframes pphop{from{transform:translate(var(--dx),var(--dy))}50%{transform:translate(calc(var(--dx)*.5),calc(var(--dy)*.5 - 9px))}}.pp-eye{animation:ppeye .2s 1.5s backwards}@keyframes ppeye{from{opacity:0}}</style>';
+  // the same pet without its stars, standing on y, big enough to be seen when it walks about
+  var walker = function (n, y, c) { var g = pet(n), l = g.at.filter(function (a) { return a[2] !== 's'; }), top = Math.min.apply(null, l.map(function (a) { return a[1]; })), x0 = Math.min.apply(null, l.map(function (a) { return a[0]; })), x1 = Math.max.apply(null, l.map(function (a) { return a[0]; })) + 1, u = Math.min(2, 9.4 / (10 - top)), mx = -(x0 + x1) / 2 * u, s = ''; l.forEach(function (a) { s += D.rect(mx + a[0] * u, y - (10 - a[1]) * u, u * 0.96, u * 0.96, tone(a[2], c), u * 0.12); }); g.eyes.forEach(function (e) { s += D.rect(mx + (e[0] + 0.28) * u, y - (10 - e[1] - 0.16) * u, u * 0.45, u * 0.64, '#1b1740', u * 0.1); }); return s; };
+  var CSS = '<style>.pp-hop{animation:pphop .8s cubic-bezier(.4,0,.2,1) backwards}@keyframes pphop{from{transform:translate(var(--dx),var(--dy))}50%{transform:translate(calc(var(--dx)*.5),calc(var(--dy)*.5 - 9px))}}.pp-walk{animation:ppwalk linear infinite}@keyframes ppwalk{0%{transform:translate(-14px,0)}49.9%{transform:translate(114px,0)}50%{transform:translate(114px,0) scale(-1,1)}100%{transform:translate(-14px,0) scale(-1,1)}}.pp-eye{animation:ppeye .2s 1.5s backwards}@keyframes ppeye{from{opacity:0}}</style>';
   // a stacked fraction for the number sign, and a small one for a key
   var fr = function (a, b) { return '<span style="display:inline-grid;text-align:center;line-height:1.02;vertical-align:middle"><span style="border-bottom:.45cqw solid;padding:0 .8cqw">' + a + '</span><span style="padding:0 .8cqw">' + b + '</span></span>'; };
   var icon = function (bar) { return '<svg viewBox="0 0 10 10" style="width:8cqw;height:8cqw;vertical-align:-2.2cqw">' + (bar ? D.rect(3.4, 0.2, 3.2, 9.6, '#ff9e5e', 0.6) + D.rect(4, 0.8, 0.8, 8, '#fff', 0.4, 'opacity=".6"') : D.rect(3.2, 3.2, 3.6, 3.6, '#36c5f0', 0.6) + D.rect(3.9, 3.8, 1.6, 0.8, '#fff', 0.4, 'opacity=".7"')) + '</svg>'; };
@@ -68,17 +70,17 @@
   var still = function (sp) { var x = 0, y = 0, far = false, on = false; sp.el.addEventListener('pointerdown', function (e) { x = e.clientX; y = e.clientY; far = false; on = true; }); sp.el.addEventListener('pointermove', function (e) { if (on && Math.abs(e.clientX - x) + Math.abs(e.clientY - y) > 7) far = true; }); sp.el.addEventListener('pointerup', function () { on = false; }); sp.still = function () { return !far; }; return sp; };
   // every sum has a reason: what Pip is making, and what is a bit of what
   var RUGS = ['rug', 'blanket', 'poster', 'banner', 'kite', 'flag'], BITS = [
-    function (a, b) { return a + ' of the cake is left. Pip eats ' + b + ' of that. How much of the cake?'; },
-    function (a, b) { return a + ' of the yard is grass. Rain wets ' + b + ' of that. How much is wet?'; },
-    function (a, b) { return a + ' of the wall is blue. Pip licks ' + b + ' of that. How much is licked?'; },
-    function (a, b) { return a + ' of the pizza is cheesy. Pip takes ' + b + ' of that. How much pizza?'; },
-    function (a, b) { return a + ' of the pond is deep. Ducks sit on ' + b + ' of that. How much is ducks?'; }];
+    function (a, b) { return a + ' of the cake is left. Pip eats ' + b + ' of that. How much cake?'; },
+    function (a, b) { return a + ' of a yard is grass. Rain wets ' + b + ' of that. How much yard?'; },
+    function (a, b) { return a + ' of a wall is blue. Pip licks ' + b + ' of that. How much wall?'; },
+    function (a, b) { return a + ' of a pizza is cheesy. Pip eats ' + b + ' of that. How much pizza?'; },
+    function (a, b) { return a + ' of a pond is deep. Ducks fill ' + b + ' of that. How much pond?'; }];
 
   S.shell.add('pixelpets', function (spec) {
     SKY = SKIES[spec.sky] || SKIES.sunset; var int = function (v, a, b) { return typeof v === 'number' && v % 1 === 0 && v >= a && v <= b; };
     return K.build('pixelpets', spec, {
       picks: ['🩷', '💙', '💛', '💚', '💜', '🧡'], pickKey: 'hearts', pickLabel: 'Pixels in this color', lines: ['Pick your pixel color!', 'Tap the egg 3 times!'], intro: 'Pick your pixel color. Then tap the egg!',
-      host: '🤖', hostLabel: 'Pip the pixel cat', emoji: '👾', done: 'Your pixel pets are all awake!', last: 'Last pet. You can do it!', askSize: 4.6, cheerAt: [50, 36],
+      host: '🤖', hostLabel: 'Pip the pixel cat', emoji: '👾', done: 'Your pixel pets are all awake!', last: 'Last pet. You can do it!', askSize: 4.4, cheerAt: [50, 36],
       read: function (o, name) {
         var kind = o.tenths != null ? 'paint' : o.hund != null ? 'bars' : o.add ? 'mix' : o.across != null ? 'films' : o.of ? 'stamp' : '', r = { kind: kind, trap: o.trap };
         if (kind === 'paint') { if (!int(o.tenths, 1, 10)) fail('pixelpets', name + ': `tenths` is 1 to 10'); r.t = o.tenths; r.ans = o.tenths * 10; if (r.trap == null) r.trap = o.tenths; }
@@ -91,7 +93,7 @@
       },
       data: function (G) { var k = G.r.kind; return k === 'films' ? { n: 0, a: 0, b: 0, p: 0, hopped: false } : k === 'stamp' ? { n: 0, b: 0, bars: 0, px: 0 } : { n: 0 }; },
       say: function (G) { var k = G.r.kind; return k === 'paint' ? 'Slide your finger over the screen to light pixels!' : k === 'bars' ? 'Now the screen lights whole bars. Slide to light them!' : k === 'mix' ? 'Drag bars and pixels onto the screen!' : k === 'films' ? 'Pull the light across and down. Then hop the point!' : 'Pull the edge down. Then color the light with pixels or bars!'; },
-      ask: function (G) { var r = G.r, d1 = function (v) { return (v / 10).toFixed(v % 10 ? 1 : 0); }; return r.kind === 'paint' ? 'This pet fills {' + r.t + '/10} of the screen. How many hundredths?' : r.kind === 'bars' ? 'This pet fills {' + r.ans + '/100} of the screen. How many tenths?' : r.kind === 'mix' ? 'This pet is {' + r.t + '/10} + {' + r.h + '/100} of the screen. Build it!' : r.kind === 'films' ? 'Pip’s ' + RUGS[G.index % RUGS.length] + ' is ' + d1(r.a) + ' wide and ' + d1(r.b) + ' tall. ' + (r.W > 1 || r.H > 1 ? 'How many screens is that?' : 'How much of the screen is that?') : BITS[G.index % BITS.length](d1(r.a), r.b === 10 ? 'all' : d1(r.b)); },
+      ask: function (G) { var r = G.r, d1 = function (v) { return (v / 10).toFixed(v % 10 ? 1 : 0); }; return r.kind === 'paint' ? 'This pet fills {' + r.t + '/10} of the screen. How many hundredths?' : r.kind === 'bars' ? 'This pet fills {' + r.ans + '/100} of the screen. How many tenths?' : r.kind === 'mix' ? 'This pet is {' + r.t + '/10} + {' + r.h + '/100} of the screen. Build it!' : r.kind === 'films' ? 'Pip’s ' + RUGS[G.index % RUGS.length] + ' is ' + d1(r.a) + ' wide, ' + d1(r.b) + ' tall. ' + (r.W > 1 || r.H > 1 ? 'How many screens is that?' : 'How much of the screen?') : BITS[G.index % BITS.length](d1(r.a), r.b === 10 ? 'all' : d1(r.b)); },
       // the opening example: what to do, and why
       how: function (G) { var r = G.r, d1 = function (v) { return (v / 10).toFixed(v % 10 ? 1 : 0); }; return r.kind === 'films' ? ['The screen is Pip’s wall. Pull the light ' + d1(r.a) + ' across and ' + d1(r.b) + ' down.', { at: r.a + r.b, say: 'That is how much it covers. Now hop the point into place!' }] : r.kind === 'stamp' ? ['The blue part is the 0.' + r.a + '. Pull down to take ' + (r.b === 10 ? 'all' : '0.' + r.b) + ' of it.', { at: r.b, say: 'Now fill that part. Which fits, a bar or a pixel?' }] : r.kind === 'paint' ? ['The whole screen is 1. A tall bar is one tenth.', 'Light it up with bars or with pixels!'] : r.kind === 'bars' ? ['The whole screen is 1. This one lights bars only.', 'Count the pixels as they fill!'] : ['Drop bars for tenths and pixels for hundredths.', 'Then see how many pixels it makes!']; },
       action: 'Wake the pet!',
@@ -154,6 +156,8 @@
           K.touch(st, { x: k === 'stamp' ? sx + r.a * u : sx - 4, y: sy - 3, w: k === 'stamp' ? (10 - r.a) * u + 4 : W * 10 * u + 8, h: H * 10 * u + 6, z: 8, on: live, dir: k === 'stamp' ? 'v' : 'h', at: function () { return [sx + (k === 'stamp' ? r.a / 2 + 5 : Math.max(d.a, 0.6)) * u, sy + Math.max(d.b, 0.6) * u]; }, value: function () { return (k === 'stamp' ? 0 : d.a * 100) + d.b; }, want: function (a, b) { var y = Math.max(0, Math.min(maxB, Math.round((b - sy) / u))); return (k === 'stamp' ? 0 : Math.max(0, Math.min(maxA, Math.round((a - sx) / u))) * 100) + y; }, set: function (v) { if (k !== 'stamp') d.a = Math.floor(v / 100); else d.bars = d.px = d.n = 0; d.b = v % 100; touched(); sound('tick'); X.say(X.askFor()); X.draw(); st.changed(); } });
         }
 
+        // ---- the pets that are awake go for a walk along the floor, under the keys
+        var F = K.view(X, 0, 112, 100, 12, 4), stroll = function () { var s = ''; pets.forEach(function (p, i) { if (!p || (i === X.index && X.won())) return; var t = 15 + i * 4.3; s += '<g ' + (fx.calm ? 'transform="translate(' + (12 + i * 19) + ' 0)"' : 'class="pp-walk" style="animation-duration:' + t + 's;animation-delay:-' + (t * (0.12 + i * 0.27)).toFixed(1) + 's"') + '><g class="k-bob" style="animation-duration:.5s">' + walker(p[0], 122.6, PAL[p[1]]) + '</g></g>'; }); return s; };
         // ---- where pixel i sits right now, so it can hop into its place in the pet
         var home = function (i) { if (k === 'films' || k === 'stamp') { var h = k === 'films' ? d.b : r.b; return [sx + Math.floor(i / h) * u, sy + (i % h) * u]; } return [sx + Math.floor(i / 10) * u, sy + (i % 10) * u]; };
         return {
@@ -180,13 +184,13 @@
               if (d.a) s += D.rect(sx, sy, d.a * u, h, '#4dabf7', 0.6, 'opacity=".42"'); if (d.b) s += D.rect(sx, sy, w, d.b * u, '#ffa94d', 0.6, 'opacity=".42"');
               for (i = 0; i < d.a; i++) for (j = 0; j < d.b; j++) s += px(sx + i * u, sy + j * u, u, c[0]);
               if (lab && !d.b && !d.a) s += D.rect(sx, sy, r.a * u, r.b * u, 'none', 0.8, 'stroke="#fff6b0" stroke-width=".7" stroke-dasharray="1.8 1.3"');
-              if (d.a) s += D.text(sx + d.a * u / 2, sy - 1.6, (d.a / 10).toFixed(1), 4.6, '#0b5cad'); if (d.b) s += D.text(sx - 5, sy + d.b * u / 2 + 1.6, (d.b / 10).toFixed(1), 4.6, '#c2410c');
+              if (d.a) s += D.text(sx + d.a * u / 2, sy - 1.6, (d.a / 10).toFixed(1), 4.6, '#0b5cad'); if (d.b) s += D.text(sx - 4.3, sy + d.b * u / 2 + 1.6, (d.b / 10).toFixed(1), 4.2, '#c2410c');
             } else if (k === 'stamp') {
               for (i = 0; i < r.a; i++) s += D.rect(sx + i * u + 0.2, sy + 0.2, u - 0.4, h - 0.4, '#4dabf7', 0.8, 'opacity=".55"') + D.rect(sx + i * u + 0.9, sy + 1, 0.8, h - 2, '#ffffff', 0.4, 'opacity=".35"');
               if (d.b) { s += D.rect(sx, sy, w, d.b * u, '#ffa94d', 0.6, 'opacity=".28"') + D.rect(sx, sy, r.a * u, d.b * u, '#fff3b0', 0.8, 'opacity=".85"'); for (i = 0; i < r.a; i++) for (j = 0; j < d.b; j++) s += D.rect(sx + i * u + 0.5, sy + j * u + 0.5, u - 1, u - 1, 'none', 0.6, 'stroke="#c98a2b" stroke-width=".35" stroke-dasharray="1 .7"'); s += D.line(sx - 1.4, sy + d.b * u, sx + w + 1.4, sy + d.b * u, '#ff922b', 0.9); }
               for (i = 0; i < d.bars; i++) s += D.rect(sx + i * u + 0.3, sy + 0.3, u - 0.6, h - 0.6, '#ff9248', 0.8, 'stroke="#fff" stroke-width=".45" opacity=".86"' + (i === d.bars - 1 && !fx.calm ? ' class="k-pop"' : ''));
               for (i = 0; i < d.px; i++) { var q0 = d.b, a1 = i < r.a * q0 ? [Math.floor(i / q0), i % q0] : [r.a + Math.floor((i - r.a * q0) / 10), (i - r.a * q0) % 10]; if (a1[0] < 10) s += px(sx + a1[0] * u, sy + a1[1] * u, u, c[0], i === last ? 'class="k-pop"' : ''); }
-              s += D.text(sx + r.a * u / 2, sy - 1.6, '0.' + r.a, 4.6, '#0b5cad'); if (d.b) s += D.text(sx - (d.b === 10 ? 4.6 : 5), sy + d.b * u / 2 + 1.6, (d.b / 10).toFixed(d.b % 10 ? 1 : 0), 4.6, '#c2410c');
+              s += D.text(sx + r.a * u / 2, sy - 1.6, '0.' + r.a, 4.6, '#0b5cad'); if (d.b) s += D.text(sx - 4.3, sy + d.b * u / 2 + 1.6, (d.b / 10).toFixed(d.b % 10 ? 1 : 0), 4.2, '#c2410c');
             } else {
               for (i = 0; i < d.n; i++) { if (k === 'bars' || (k === 'mix' && i < d.n - d.n % 10)) { if (i % 10 === 0) s += D.rect(sx + i / 10 * u + 0.25, sy + 0.3, u - 0.5, h - 0.6, c[0], 0.9, i >= last && last >= 0 && !fx.calm ? 'class="k-pop"' : '') + D.rect(sx + i / 10 * u + 0.9, sy + 1.2, 0.9, h - 2.6, '#ffffff', 0.45, 'opacity=".5"'); } else s += px(sx + Math.floor(i / 10) * u, sy + (i % 10) * u, u, i % 20 < 10 ? c[0] : P.light(c[0], 0.16)); }
               if (!d.n) [[2, 4], [3, 4], [6, 4], [7, 4], [4, 6], [5, 6]].forEach(function (a) { s += px(sx + a[0] * u, sy + a[1] * u, u, '#434a94', 'class="k-glow" style="animation-duration:3.4s"'); });
@@ -201,7 +205,7 @@
             if (on && (k === 'paint' || k === 'bars') && (!X.solo || X.help)) s += D.rect(2.4, 73.400, 21, 25, '#fffaf0', 2, 'stroke="#d9b98a" stroke-width=".5"') + D.rect(5.4, 75.2, 3.2, 13, '#ff9248', 0.8) + D.frac(16, 80.200, 1, 10, 3.900, '#3b2a6b') + px(5, 90.800, 4, '#4cc9f0') + D.frac(16, 91.600, 1, 100, 3.900, '#3b2a6b');
             // the pets so far, on the shelf at the right
             if (on && !big) { s += D.rect(88.5, 27, 11, 67.6, wood.url, 1.6, 'stroke="#7a4a2a" stroke-width=".5"'); for (i = 0; i < X.total; i++) { var bh = 65 / X.total, by = 28.4 + i * bh; s += D.rect(89.4, by, 9.2, bh - 1.4, '#1f1b45', 0.8); if (pets[i]) s += '<g class="k-bob" style="animation-delay:-' + i * 0.5 + 's">' + drawPet(pets[i][0], 89.8, by + bh - 1.8 - 8.4, 0.84, PAL[pets[i][1]]) + '</g>'; } }
-            V.set(s);
+            V.set(s); F.set(on ? CSS + stroll() : '');
             // the number sign
             if (k === 'films') { var pt = point(d.a * d.b, d.p); sign.set(d.a && d.b ? '<span style="letter-spacing:.6cqw">' + pt[0] + '</span><span style="display:inline-block;width:2.2cqw;height:2.2cqw;border-radius:50%;background:#ff6b6b;box-shadow:0 0 1.4cqw #ff6b6b;margin:0 .5cqw"></span><span style="letter-spacing:.6cqw">' + pt[1] + '</span>' : '· · ·', '', 6.4); }
             else if (k === 'bars') sign.set(fr(d.n / 10, 10), '', 4); else if (k === 'stamp') sign.set(d.n ? (d.n / 100).toFixed(2) : '0', d.n ? (d.bars ? d.bars + ' tenths' : '') + (d.bars && d.px ? ' and ' : '') + (d.px ? d.px + ' hundredths' : '') : '', 4.6); else sign.set(fr(d.n, 100) + (k === 'paint' && lab && d.n % 10 === 0 && d.n ? ' = ' + fr(d.n / 10, 10) : ''), '', 4);
