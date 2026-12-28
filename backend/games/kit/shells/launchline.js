@@ -117,7 +117,7 @@
       },
       ready: function (r, d) { return r.kind === 'rule' ? !!(d.a && d.b && d.op) : r.kind === 'mix' ? !!d.top : r.kind === 'fly' ? d.at.every(function (q) { return q[0] || q[1]; }) : d.moved; },
       scene: function (X) {
-        var r = X.r, st = X.stage, d = X.d, V = K.view(X, 0, 26, 100, 74, 3, true), power = 0, fired = false, C = GLOW[X.memo.kind], live = function () { return X.started() && !X.won(); }, kind = r.kind, i;
+        var r = X.r, st = X.stage, d = X.d, V = K.view(X, 0, 26, 100, 74, 3, true), power = 0, coo = 0, fired = false, C = GLOW[X.memo.kind], live = function () { return X.started() && !X.won(); }, kind = r.kind, i;
         var q = kind === 'rule' ? plane(40, 91, 56, 41, r.g, r.axes) : kind === 'say' ? plane(14, 63.5, 82, 34, r.g, r.axes) : kind === 'shot' ? plane(13, 91, 83, 58, r.g, r.axes) : plane(39, 92, 57, 62, r.g, r.axes);
         var crowd = X.stage.sprite({ html: '', w: 56, h: 5, x: 36, y: 3.6, z: 6, label: 'People watching' }); crowd.el.style.pointerEvents = 'none';
         var seen = function () { var n = [0.4, 2.1, 6.8, 19, 52, 140][X.index + (X.won() ? 1 : 0)]; crowd.set({ html: '<div style="font:600 3.5cqw/1 Lexend,sans-serif;color:' + T.soft + ';display:flex;align-items:center;gap:1.4cqw;height:100%"><i style="width:2cqw;height:2cqw;border-radius:50%;background:' + T.acc2 + '"></i>LIVE&nbsp; ' + n + 'K watching</div>', w: 52, h: 5 }); };
@@ -127,8 +127,9 @@
 
         // ---- the hands of each job
         if (kind === 'fly' || kind === 'say') {
-          var P0 = function () { return kind === 'fly' ? d.at[d.on] : d.p; }, w0 = kind === 'say' && r.hand === 'shop';
-          [['left', w0 ? '− ' + r.pic : '◀', 0, -r.sx], ['right', w0 ? '+ ' + r.pic : '▶', 0, r.sx], ['down', w0 ? '− ' + (r.pre[1] || r.axes[1].slice(0, 3)) : '▼', 1, -r.sy], ['up', w0 ? '+ ' + (r.pre[1] || r.axes[1].slice(0, 3)) : '▲', 1, r.sy]].forEach(function (a, j) { X.key(a[0], a[1], 14 + j * 24, 21, false, ['less across', 'more across', 'less up', 'more up'][j], go(function () { nudge(P0(), a[2], a[3], r.g[a[2]]); }), 4.6, 109); });
+          var P0 = function () { return kind === 'fly' ? d.at[d.on] : d.p; }, w0 = kind === 'say' && r.hand === 'shop', much = !w0 ? '' : r.pre[1] === '$' && r.sy === 0.5 ? '50¢' : r.pre[1] || r.axes[1].slice(0, 3), bit = (r.sx === 0.5 ? '½ ' : '') + r.pic;
+          [['left', w0 ? '− ' + bit : '◀', 0, -r.sx], ['right', w0 ? '+ ' + bit : '▶', 0, r.sx], ['down', w0 ? '− ' + much : '▼', 1, -r.sy], ['up', w0 ? '+ ' + much : '▲', 1, r.sy]].forEach(function (a, j) { X.key(a[0], a[1], 14 + j * 24, 21, false, ['less across', 'more across', 'less up', 'more up'][j], go(function () { nudge(P0(), a[2], a[3], r.g[a[2]]); }), w0 ? 4.2 : 4.6, 109); });
+          if (kind === 'fly') K.touch(st, { x: 19, y: 85, w: 15, h: 13, z: 8, on: live, tap: function () { coo += 1; sound('toot'); fx.note(st, 27, 84, ['Coo.', 'My best side.', 'No autographs.'][coo % 3], '#ffffff'); X.draw(); } });
         }
         if (kind === 'fly') {
           r.pts.forEach(function (p, j) { K.hot(X, 'row' + j, 18.5, 47 + j * 12.5, 30, 11.6, 'Drone ' + (j + 1) + ', the pair ' + p[0] + ' and ' + (j >= r.pts.length - r.hide ? 'a missing number' : p[1]), go(function () { d.on = j; sound('tick'); })); });
@@ -140,7 +141,7 @@
           else [0, 1].forEach(function (ax) { var v0 = 0, x0 = 0, sp = ax ? r.sy : r.sx; K.touch(st, { x: ax ? 51 : 4, y: 70, w: 45, h: 29, z: 8, on: live, relative: true, start: function (p) { v0 = d.p[ax]; x0 = p[0]; }, value: function () { return d.p[ax]; }, want: function (x) { return Math.max(0, Math.min(r.g[ax], nice(v0 + Math.round((x - x0) / 5) * sp))); }, set: function (v) { d.p[ax] = v; d.moved = true; sound('tick'); tell(); } }); });
         }
         if (kind === 'aim') {
-          X.key('kDown', '− ' + fmt(r.step), 26, 34, false, 'laser lower', go(function () { if (d.k <= 0) { sound('no'); return; } d.k = nice(d.k - r.step); d.moved = true; sound('tick'); }), 4.6, 109); X.key('kUp', '+ ' + fmt(r.step), 74, 34, false, 'laser higher', go(function () { if (d.k >= r.top) { sound('no'); return; } d.k = nice(d.k + r.step); d.moved = true; sound('tick'); }), 4.6, 109);
+          X.key('kDown', '▼ lower', 21, 32, false, 'laser lower', go(function () { if (d.k <= 0) { sound('no'); return; } d.k = nice(d.k - r.step); d.moved = true; sound('tick'); }), 4.6, 109); X.key('kUp', '▲ higher', 79, 32, false, 'laser higher', go(function () { if (d.k >= r.top) { sound('no'); return; } d.k = nice(d.k + r.step); d.moved = true; sound('tick'); }), 4.6, 109);
           r.pts.forEach(function (p, j) { K.hot(X, 'row' + j, 18.5, 47 + j * 12.5, 30, 11.6, 'Drone ' + (j + 1) + '. Tap when the laser cannot reach it', go(function () { var a = d.off.indexOf(j); if (a < 0) d.off.push(j); else d.off.splice(a, 1); d.moved = true; sound(a < 0 ? 'chop' : 'pop'); })); });
           K.touch(st, { x: q.x - 2, y: q.y - q.h - 2, w: q.w + 5, h: q.h + 5, z: 8, on: live, value: function () { return d.k; }, want: function (x, y) { var ax = (x - q.x) / q.w * q.g[0], ay = (q.y - y) / q.h * q.g[1]; if (ax < q.g[0] * 0.03) ax = q.g[0] * 0.03; return Math.max(0, Math.min(r.top, nice(Math.round(ay / ax / r.step) * r.step))); }, set: function (v) { d.k = v; d.moved = true; fired = false; sound('tick'); tell(); } });
         }
@@ -174,14 +175,14 @@
             s += q.svg + (done || fired || show ? laser(q, r.k, C[0], done || fired ? 'class="k-draw"' : 'opacity=".45"') : '') + cross + pad(q, C[0]);
             d.at.forEach(function (e, j) { var home = !e[0] && !e[1]; s += home ? '' : drone(q.px(e[0]), q.py(e[1]), 0.95, C[j % 3], true, done && !fx.calm ? 'class="k-bob"' : ''); });
             var wait = d.at.filter(function (e) { return !e[0] && !e[1]; }).length; if (wait) s += drone(q.x, q.y - 2.6, 0.95, C[d.on % 3], false, fx.calm ? '' : 'class="k-bob"');
-            return s + pigeon(26, 95.6, 1.15, X.index > 1 || done);
+            return s + '<g class="' + (coo ? 'k-pop' : '') + '">' + pigeon(26, 95.6, 1.15, coo ? coo % 2 : X.index > 1 || done) + '</g>';
           },
           aim: function (show) {
             var s = r.line ? K.txt(18.5, 38.6, 'Tap to tag', 3.7, C[1]) : head(r.heads[0], r.heads[1], 38.6), done = X.won(), e = 0;
             if (r.line) { var a = r.pts[0], b = r.pts[1], m = (b[1] - a[1]) / (b[0] - a[0]); if (r.pts.every(function (p) { return Math.abs(p[1] - a[1] - m * (p[0] - a[0])) < 1e-6; })) { e = a[1] - m * a[0]; } else e = null; }
             r.pts.forEach(function (p, j) { var off = d.off.indexOf(j) >= 0, y = 41.2 + j * 12.5, hit = Math.abs(p[1] - d.k * p[0]) < 1e-6; s += card(y, 11.6, off || (d.moved && hit), off ? T.acc2 : T.good) + D.circ(5.2, y + 1.7, 1.1, C[j % 3]) + (r.line ? K.txt(20, y + 5.2, 'Drone ' + (j + 1), 4.2) : K.txt(12, y + 5.8, fmt(p[0]), 5) + K.txt(27, y + 5.8, fmt(p[1]), 5)) + K.txt(18.5, y + 10, off ? 'OFF THE LINE' : show && p[0] && !r.line ? fmt(p[1]) + ' ÷ ' + fmt(p[0]) + ' = ' + fmt(Math.round(p[1] / p[0] * 100) / 100) : d.moved && hit ? 'hit!' : 'tap if it misses', 3, off ? '#ffb3c4' : T.soft); });
             s += q.svg; if (r.line && e !== null) s += D.line(q.px(0), q.py(e), q.px(q.g[0]), q.py(Math.min(q.g[1], e + (r.pts[1][1] - r.pts[0][1]) / (r.pts[1][0] - r.pts[0][0]) * q.g[0])), '#ffffff', 0.6, 'stroke-dasharray="1.4 1.4" opacity=".6"');
-            s += laser(q, d.k, d.off.length ? T.acc2 : C[0], done || fired ? 'class="k-draw"' : '') + pad(q, C[0]);
+            s += laser(q, d.k, d.off.length ? T.acc2 : C[0], done || fired ? 'class="k-draw"' : '') + pad(q, C[0]) + K.txt(50, 108.6, 'up ' + fmt(d.k), 5, C[0]) + K.txt(50, 113.2, 'for each 1', 3.4, T.ink);
             r.pts.forEach(function (p, j) { var off = d.off.indexOf(j) >= 0, hit = Math.abs(p[1] - d.k * p[0]) < 1e-6; s += (hit && d.moved ? D.circ(q.px(p[0]), q.py(p[1]), 5.6, 'none', 'stroke="' + T.good + '" stroke-width=".7"') : '') + (off ? D.circ(q.px(p[0]), q.py(p[1]), 5.6, 'rgba(255,79,123,.25)', 'stroke="' + T.acc2 + '" stroke-width=".7" stroke-dasharray="1.6 1"') : '') + (fired && !hit && !done ? D.line(q.px(p[0]), q.py(p[1]), q.px(p[0]), q.py(Math.min(q.g[1], d.k * p[0])), '#ffffff', 0.5, 'stroke-dasharray="1 .8"') : '') + drone(q.px(p[0]), q.py(p[1]), 0.95, C[j % 3], hit && d.moved); });
             var yes = !d.off.length; if (!d.moved) return s + D.rect(3.5, 81, 30, 11.6, 'rgba(255,255,255,.07)', 1.8) + K.txt(18.5, 88.4, 'My call: ?', 4.2, T.soft); return s + D.rect(3.5, 81, 30, 11.6, yes ? 'rgba(94,224,160,.18)' : 'rgba(255,79,123,.2)', 1.8) + K.txt(18.5, 86, yes ? 'My call:' : 'My call: not', 3.4, T.soft) + K.txt(18.5, 90.4, 'proportional', 4.2, yes ? T.good : '#ffb3c4');
           },

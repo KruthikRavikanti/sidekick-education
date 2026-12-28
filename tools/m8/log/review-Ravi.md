@@ -6,3 +6,6 @@ I break things for a living: every world here was also mashed with fast taps, mi
   tall as its number, a line for each hundred (or ten), the mayor on the newest roof. Floors have a light edge, so five floors can be counted. Houses at the back never stand under anything any more.
   Taps land on the real thing: only the ten blocks click together, blocks are pulled off the tower itself, and the mayor quacks when you poke him. Trays have names in the monster orders too.
   Still weak: a child who adds in the head can roll the number without clicking a block; many drags (9) in the last monster order.
+- **launchline** (great, Deesha said yes to it, so I only touched details): in Proportional or Not the keys now say "lower" and "higher" and a number between them says what the laser does ("up 4 for each 1"), so the
+  constant has a name on the screen. The stand keys say how much one tap is (½ mango, 50¢). One hint in Ratio Pairs talked about "plus 6" while the slip is plus 3. The pigeon can be poked and has opinions.
+  Still weak: a child can find the laser by eye without dividing; the numbers under the rows do the dividing for them while help is on.
