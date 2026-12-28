@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.G.A.2-1",
+  "title": "Penguin Pool: Rows and Columns",
+  "emoji": "🐧",
+  "premise": "Swim class starts soon! Pull lane ropes so every penguin gets a square of the same size.",
+  "idea": "The child pulls ropes over a pool: ropes down make columns, ropes across make rows. One rope makes two parts, so 3 columns need 2 ropes. Then a penguin jumps into each square: one that got a tiny square looks squeezed, one with a big square looks lost.",
+  "author": "Claude (shell)",
+  "shell": "penguinpool"
+}

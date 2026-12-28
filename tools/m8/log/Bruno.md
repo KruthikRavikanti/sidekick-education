@@ -23,3 +23,13 @@ The mosaic also asks that each color stays in one piece; that rule only shows up
 - hidden-blocks: a tower in clay of one color; rebuild it from named cubes, boxes, cylinders and cones. A block on a cone slides off.
 Weak or untested: turning is by tap only (a small sign says so). The right triangles have no mirror image, they only turn. Blocks are drawn, not spinnable.
 Lesson lines are in for all three worlds.
+
+## Penguin Pool Tiles (penguinpool.js), 6 games
+- rows-and-columns: pull lane ropes over a pool; a penguin jumps into every square and shows if it got enough room.
+- tiles-under-the-snow: only the first row and column can be seen; load rows (or columns) and see if the floor gets full.
+- square-units: dig squares out of the ice; the length and the area are both written on the picture. Two rounds match a long thin pool.
+- no-holes-no-overlaps: slide loose tiles until each spot is covered once. One round has a tile too many.
+- say-the-square: lay the rows, then hang "square" and the unit on a sign.
+- lunch-for-every-row: arrays up to 9 by 9; the number that goes round the edge feeds only the edge. A rope splits the rows into easier facts.
+Weak or untested: say-the-square gives the number for free (rows are laid with one key), the work is in the words. Lunch uses crates of ten and ones, which is
+close to a number pad. Penguins in a 7 by 8 colony are small on a phone.

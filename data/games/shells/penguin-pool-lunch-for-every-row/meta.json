@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.OA.A.3-2",
+  "title": "Penguin Pool: Lunch for Every Row",
+  "emoji": "🐟",
+  "premise": "The whole colony sits in rows. Load just enough fish, and do not forget the middle!",
+  "idea": "A colony sits in rows, or a floor waits for tiles. The child works out rows times seats and loads crates of ten and ones. A number that goes round the edge feeds only the edge and the middle stays hungry. A rope between two rows shows easier facts: 5 rows of 8 and 2 rows of 8.",
+  "author": "Claude (shell)",
+  "shell": "penguinpool"
+}
