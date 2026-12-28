@@ -1,0 +1,836 @@
+{
+ "about": "Every shared piece a game may use, by its real name in the code, with tags to find it by. `args` shows how to call it, `spot` where it stands and how big it is (measured in a browser). `where`: 'any game' can use it after `const K = Sidekick.shell.kit, { D, P, fx } = K`, 'inside a world' needs a shell. Pieces draw in stage units: the stage is 100 wide.",
+ "hands": {
+  "K.touch": {
+   "does": "Hands on the picture: a drag, a swipe or a tap on a part of the stage moves a value or presses a key.",
+   "args": "(stage, { x, y, w, h, value, want, inc, dec, at, on })",
+   "tags": [
+    "slide",
+    "swipe",
+    "drag",
+    "number-line",
+    "dial",
+    "steer"
+   ],
+   "where": "any game"
+  },
+  "K.flock": {
+   "does": "Many things that must each be touched themselves, such as fireflies, fish or leaves.",
+   "args": "(X, id, [x, y, w, h], n, o)",
+   "tags": [
+    "tap-each",
+    "counting",
+    "catch",
+    "counters"
+   ],
+   "where": "inside a world"
+  },
+  "K.loupe": {
+   "does": "A magnifying glass to pick up and hold over things. What is under it shows big, live.",
+   "args": "(X, { x, y, r, big, zoom, bg, spots, look })",
+   "tags": [
+    "find",
+    "inspect",
+    "zoom",
+    "coins",
+    "detail",
+    "ruler"
+   ],
+   "where": "inside a world"
+  },
+  "K.dial": {
+   "does": "Three keys that build a number: undo, one big step, one small step.",
+   "args": "(X, { big, small, cap, y, after })",
+   "tags": [
+    "add-one",
+    "write",
+    "number",
+    "tens-ones"
+   ],
+   "where": "inside a world"
+  },
+  "K.tape": {
+   "does": "A number sign that a finger can slide up and down.",
+   "args": "(X, y, o)",
+   "tags": [
+    "slide",
+    "write",
+    "number"
+   ],
+   "where": "inside a world"
+  },
+  "K.hot": {
+   "does": "A see-through button over a part of the picture, so the real thing is what gets tapped.",
+   "args": "(X, id, x, y, w, h, label, fn)",
+   "tags": [
+    "tap-each",
+    "button"
+   ],
+   "where": "inside a world"
+  },
+  "K.watch": {
+   "does": "A few picture pages before round 1, one short line each. Good for a rule with a name, such as PEMDAS.",
+   "args": "(X, lines, y)",
+   "tags": [
+    "explain",
+    "rule-card",
+    "opening",
+    "lesson"
+   ],
+   "where": "inside a world"
+  },
+  "K.view": {
+   "does": "One big drawing in stage units, redrawn after every move.",
+   "args": "(X, x, y, w, h, z, always)",
+   "tags": [
+    "picture",
+    "scene"
+   ],
+   "where": "inside a world"
+  },
+  "K.readout": {
+   "does": "A number sign on the stage that shows what the child made.",
+   "args": "(X, x, y, w, h, z)",
+   "tags": [
+    "number",
+    "sign",
+    "equation"
+   ],
+   "where": "inside a world"
+  },
+  "X.key": {
+   "does": "A key under the picture.",
+   "args": "(id, text, x, w, hot, label, fn, size, y, h)",
+   "tags": [
+    "add-one",
+    "button"
+   ],
+   "where": "inside a world"
+  },
+  "X.go": {
+   "does": "Puts the main button (Check, Next) in the picture, where the finger already is.",
+   "args": "([x, y, w, h], text)",
+   "tags": [
+    "button",
+    "flow"
+   ],
+   "where": "inside a world"
+  },
+  "X.say": {
+   "does": "One short line from the helper at the top.",
+   "args": "(text)",
+   "tags": [
+    "text",
+    "hint"
+   ],
+   "where": "inside a world"
+  },
+  "stage.sprite": {
+   "does": "A thing on the stage: a picture, a word or your own svg. drag: true makes it a thing to carry, tap makes it answer.",
+   "args": "({ id, emoji | html | text, x, y, w, h, drag, tap })",
+   "tags": [
+    "drag",
+    "thing",
+    "card",
+    "sign"
+   ],
+   "where": "any game"
+  },
+  "stage.zone": {
+   "does": "A place things can be dropped on.",
+   "args": "({ id, x, y, w, h, accepts, onDrop })",
+   "tags": [
+    "drop",
+    "sort",
+    "place",
+    "slot"
+   ],
+   "where": "any game"
+  }
+ },
+ "draw": {
+  "D.line": {
+   "does": "A line.",
+   "args": "(x1, y1, x2, y2, color, width)",
+   "tags": [
+    "shape"
+   ],
+   "where": "any game"
+  },
+  "D.rect": {
+   "does": "A box with round corners.",
+   "args": "(x, y, w, h, color, round)",
+   "tags": [
+    "shape",
+    "bar-model",
+    "area-model"
+   ],
+   "where": "any game"
+  },
+  "D.circ": {
+   "does": "A circle.",
+   "args": "(x, y, r, color)",
+   "tags": [
+    "shape",
+    "circle",
+    "counters"
+   ],
+   "where": "any game"
+  },
+  "D.oval": {
+   "does": "An oval or a soft shadow.",
+   "args": "(x, y, rx, ry, color)",
+   "tags": [
+    "shape",
+    "shadow"
+   ],
+   "where": "any game"
+  },
+  "D.poly": {
+   "does": "Any straight-sided shape.",
+   "args": "([[x, y], ...], color)",
+   "tags": [
+    "shape",
+    "flat-shape",
+    "polygon"
+   ],
+   "where": "any game"
+  },
+  "D.path": {
+   "does": "Any svg path.",
+   "args": "(d, fill, more)",
+   "tags": [
+    "shape",
+    "curve"
+   ],
+   "where": "any game"
+  },
+  "D.text": {
+   "does": "Words or numbers with a halo, readable on any picture.",
+   "args": "(x, y, text, size, color, anchor)",
+   "tags": [
+    "text",
+    "number"
+   ],
+   "where": "any game"
+  },
+  "D.pic": {
+   "does": "One of 1,101 drawn pictures, by its emoji. See `pictures`.",
+   "args": "(emoji, x, y, size)",
+   "tags": [
+    "picture",
+    "character",
+    "food",
+    "animal"
+   ],
+   "where": "any game"
+  },
+  "D.arrow": {
+   "does": "An arrow.",
+   "args": "(x1, y1, x2, y2, color, width)",
+   "tags": [
+    "arrow",
+    "vector",
+    "open-jumps"
+   ],
+   "where": "any game"
+  },
+  "D.frac": {
+   "does": "A stacked fraction.",
+   "args": "(x, y, top, bottom, size, color)",
+   "tags": [
+    "fractions",
+    "number"
+   ],
+   "where": "any game"
+  },
+  "D.numline": {
+   "does": "A number line with ticks and labels.",
+   "args": "(x, y, w, from, to, o)",
+   "tags": [
+    "number-line",
+    "ruler",
+    "fractions",
+    "decimals",
+    "negatives"
+   ],
+   "where": "any game"
+  },
+  "K.clock": {
+   "does": "A clock face with both hands.",
+   "args": "(minutes, r, rim)",
+   "tags": [
+    "clock",
+    "time"
+   ],
+   "where": "any game"
+  },
+  "K.txt": {
+   "does": "Plain words in a drawing.",
+   "args": "(x, y, text, size, color, anchor)",
+   "tags": [
+    "text"
+   ],
+   "where": "any game"
+  }
+ },
+ "paint": {
+  "P.tree": {
+   "does": "A round tree.",
+   "args": "(x, y, scale, color)",
+   "tags": [
+    "tree",
+    "forest",
+    "nature"
+   ],
+   "spot": "Stands on (x, y). At scale 1 it is 17 wide and 21 tall.",
+   "where": "any game"
+  },
+  "P.pine": {
+   "does": "A pine tree.",
+   "args": "(x, y, scale, color)",
+   "tags": [
+    "tree",
+    "forest",
+    "mountain",
+    "snow"
+   ],
+   "spot": "Stands on (x, y). At scale 1 it is 12 wide and 18 tall.",
+   "where": "any game"
+  },
+  "P.bush": {
+   "does": "A bush.",
+   "args": "(x, y, scale, color)",
+   "tags": [
+    "bush",
+    "nature",
+    "garden"
+   ],
+   "spot": "Stands on (x, y). At scale 1 it is 15 wide and 9 tall.",
+   "where": "any game"
+  },
+  "P.flower": {
+   "does": "A flower.",
+   "args": "(x, y, scale, color)",
+   "tags": [
+    "flower",
+    "garden",
+    "spring"
+   ],
+   "spot": "Stands on (x, y). At scale 1 it is 8 wide and 10 tall.",
+   "where": "any game"
+  },
+  "P.grass": {
+   "does": "A strip of grass blades.",
+   "args": "(x, y, w, color, n)",
+   "tags": [
+    "grass",
+    "meadow",
+    "farm-garden"
+   ],
+   "spot": "Grows on the line from (x, y) to the right.",
+   "where": "any game"
+  },
+  "P.mountain": {
+   "does": "A mountain, with snow if you like.",
+   "args": "(x, y, w, h, color, snow)",
+   "tags": [
+    "mountain",
+    "snow"
+   ],
+   "spot": "Stands on (x, y).",
+   "where": "any game"
+  },
+  "P.cloud": {
+   "does": "A cloud.",
+   "args": "(x, y, scale, color)",
+   "tags": [
+    "cloud",
+    "sky",
+    "weather"
+   ],
+   "spot": "Centered on (x, y). At scale 1 it is 16 wide and 10 tall.",
+   "where": "any game"
+  },
+  "P.sun": {
+   "does": "A sun with a glow.",
+   "args": "(x, y, r, color)",
+   "tags": [
+    "sun",
+    "sky",
+    "day"
+   ],
+   "spot": "Centered on (x, y).",
+   "where": "any game"
+  },
+  "P.moon": {
+   "does": "A moon.",
+   "args": "(x, y, r)",
+   "tags": [
+    "moon",
+    "night",
+    "space"
+   ],
+   "spot": "Centered on (x, y).",
+   "where": "any game"
+  },
+  "P.water": {
+   "does": "Water with a moving surface.",
+   "args": "(x, y, w, h, color)",
+   "tags": [
+    "water",
+    "sea",
+    "river-pond",
+    "capacity"
+   ],
+   "spot": "Starts at its top left corner (x, y).",
+   "where": "any game"
+  },
+  "P.house": {
+   "does": "A house with lit windows.",
+   "args": "(x, y, scale, wall, roof, lit)",
+   "tags": [
+    "house",
+    "home",
+    "city"
+   ],
+   "spot": "Stands on (x, y). At scale 1 it is 16 wide and 17 tall.",
+   "where": "any game"
+  },
+  "P.tower": {
+   "does": "A tall building with windows.",
+   "args": "(x, y, w, h, color, lit, seed)",
+   "tags": [
+    "building",
+    "city",
+    "bar-graph"
+   ],
+   "spot": "Stands on (x, y).",
+   "where": "any game"
+  },
+  "P.lamp": {
+   "does": "A street lamp, on or off.",
+   "args": "(x, y, scale, on)",
+   "tags": [
+    "lamp",
+    "light",
+    "night",
+    "city"
+   ],
+   "spot": "Stands on (x, y). At scale 1 it is 12 wide and 22 tall.",
+   "where": "any game"
+  },
+  "P.tent": {
+   "does": "A tent.",
+   "args": "(x, y, scale, color)",
+   "tags": [
+    "tent",
+    "camp",
+    "fair-circus"
+   ],
+   "spot": "Stands on (x, y). At scale 1 it is 18 wide and 19 tall.",
+   "where": "any game"
+  },
+  "P.flag": {
+   "does": "A flag on a pole.",
+   "args": "(x, y, scale, color)",
+   "tags": [
+    "flag",
+    "goal",
+    "marker",
+    "race-track"
+   ],
+   "spot": "The pole stands on (x, y), the cloth flies to the right. At scale 1 it is 10 wide and 14 tall.",
+   "where": "any game"
+  },
+  "P.jar": {
+   "does": "A glass jar filled to any height.",
+   "args": "(x, y, w, h, full, color, lid)",
+   "tags": [
+    "jar",
+    "glass",
+    "capacity",
+    "pour",
+    "fractions"
+   ],
+   "spot": "Stands on (x, y).",
+   "where": "any game"
+  },
+  "P.crate": {
+   "does": "A wooden crate.",
+   "args": "(x, y, w, h, color)",
+   "tags": [
+    "box",
+    "crate",
+    "equal-groups",
+    "shop-market"
+   ],
+   "spot": "Stands on (x, y).",
+   "where": "any game"
+  },
+  "P.barrel": {
+   "does": "A barrel.",
+   "args": "(x, y, scale, color)",
+   "tags": [
+    "barrel",
+    "capacity"
+   ],
+   "spot": "Stands on (x, y). At scale 1 it is 9 wide and 12 tall.",
+   "where": "any game"
+  },
+  "P.chest": {
+   "does": "A treasure chest, open or shut.",
+   "args": "(x, y, scale, open)",
+   "tags": [
+    "treasure",
+    "reward",
+    "sea"
+   ],
+   "spot": "Stands on (x, y). At scale 1 it is 16 wide and 13 tall.",
+   "where": "any game"
+  },
+  "P.coin": {
+   "does": "A coin with any words on it.",
+   "args": "(x, y, r, text, color)",
+   "tags": [
+    "coin",
+    "money",
+    "reward"
+   ],
+   "spot": "Centered on (x, y).",
+   "where": "any game"
+  },
+  "P.gem": {
+   "does": "A gem.",
+   "args": "(x, y, r, color)",
+   "tags": [
+    "gem",
+    "treasure",
+    "reward"
+   ],
+   "spot": "Centered on (x, y).",
+   "where": "any game"
+  },
+  "P.block": {
+   "does": "A block of any size.",
+   "args": "(x, y, w, h, color, round)",
+   "tags": [
+    "block",
+    "stack",
+    "bar-model",
+    "building-site"
+   ],
+   "spot": "Starts at its top left corner (x, y).",
+   "where": "any game"
+  },
+  "P.cube": {
+   "does": "A cube seen from a corner.",
+   "args": "(x, y, size, color)",
+   "tags": [
+    "cube",
+    "unit-cubes",
+    "volume-surface-area",
+    "place-value"
+   ],
+   "spot": "Starts at its front left bottom corner (x, y). Size is one edge in units.",
+   "where": "any game"
+  },
+  "P.balloon": {
+   "does": "A balloon with any words on it.",
+   "args": "(x, y, scale, color, text)",
+   "tags": [
+    "balloon",
+    "party",
+    "sky"
+   ],
+   "spot": "Floats with its middle on (x, y), the string below. At scale 1 it is 10 wide and 22 tall.",
+   "where": "any game"
+  },
+  "P.gear": {
+   "does": "A gear wheel.",
+   "args": "(x, y, r, color)",
+   "tags": [
+    "gear",
+    "machine",
+    "factory-workshop",
+    "turn"
+   ],
+   "spot": "Centered on (x, y).",
+   "where": "any game"
+  },
+  "P.belt": {
+   "does": "A moving belt.",
+   "args": "(x, y, w, offset, color)",
+   "tags": [
+    "belt",
+    "machine",
+    "factory-workshop",
+    "sort"
+   ],
+   "spot": "Starts at its top left corner (x, y).",
+   "where": "any game"
+  },
+  "P.rocket": {
+   "does": "A rocket, with fire if you like.",
+   "args": "(x, y, scale, color, fire)",
+   "tags": [
+    "rocket",
+    "space",
+    "launch"
+   ],
+   "spot": "Stands on (x, y). At scale 1 it is 12 wide and 18 tall.",
+   "where": "any game"
+  },
+  "P.car": {
+   "does": "A car.",
+   "args": "(x, y, scale, color)",
+   "tags": [
+    "car",
+    "roads-vehicles",
+    "race-track"
+   ],
+   "spot": "Stands on (x, y). At scale 1 it is 18 wide and 11 tall.",
+   "where": "any game"
+  },
+  "P.boat": {
+   "does": "A boat.",
+   "args": "(x, y, scale, color)",
+   "tags": [
+    "boat",
+    "sea",
+    "river-pond"
+   ],
+   "spot": "Stands on (x, y). At scale 1 it is 16 wide and 17 tall.",
+   "where": "any game"
+  },
+  "P.robot": {
+   "does": "A robot with a mood.",
+   "args": "(x, y, scale, color, mood)",
+   "tags": [
+    "robot",
+    "character",
+    "arcade-tech"
+   ],
+   "spot": "Stands on (x, y). At scale 1 it is 14 wide and 22 tall.",
+   "where": "any game"
+  },
+  "P.monster": {
+   "does": "A friendly monster with a mood.",
+   "args": "(x, y, scale, color, mood, kind)",
+   "tags": [
+    "monster",
+    "character",
+    "silly"
+   ],
+   "spot": "Stands on (x, y). At scale 1 it is 16 wide and 20 tall.",
+   "where": "any game"
+  },
+  "P.fish": {
+   "does": "A fish.",
+   "args": "(x, y, scale, color, left)",
+   "tags": [
+    "fish",
+    "sea",
+    "animals"
+   ],
+   "spot": "Centered on (x, y). At scale 1 it is 15 wide and 8 tall.",
+   "where": "any game"
+  },
+  "P.crowd": {
+   "does": "A crowd that can cheer.",
+   "args": "(x, y, w, n, up)",
+   "tags": [
+    "crowd",
+    "sports-field",
+    "music-stage"
+   ],
+   "spot": "A row that starts at (x, y).",
+   "where": "any game"
+  },
+  "P.beam": {
+   "does": "A beam of light.",
+   "args": "(x, y, toX, toY, w, color)",
+   "tags": [
+    "light",
+    "music-stage",
+    "laser"
+   ],
+   "spot": "Shines from (x, y) to (toX, toY).",
+   "where": "any game"
+  },
+  "P.glow": {
+   "does": "A soft glow.",
+   "args": "(x, y, r, color, strength)",
+   "tags": [
+    "light",
+    "glow",
+    "magic"
+   ],
+   "spot": "Centered on (x, y).",
+   "where": "any game"
+  },
+  "P.screen": {
+   "does": "A glass screen.",
+   "args": "(x, y, w, h, color)",
+   "tags": [
+    "screen",
+    "arcade-tech",
+    "film-studio"
+   ],
+   "spot": "Starts at its top left corner (x, y).",
+   "where": "any game"
+  },
+  "P.plank": {
+   "does": "A wooden sign with words.",
+   "args": "(x, y, w, h, text, size)",
+   "tags": [
+    "sign",
+    "label",
+    "text"
+   ],
+   "spot": "Centered on (x, y).",
+   "where": "any game"
+  },
+  "P.ribbon": {
+   "does": "A ribbon with words.",
+   "args": "(x, y, w, text, color, size)",
+   "tags": [
+    "sign",
+    "label",
+    "win"
+   ],
+   "spot": "Centered on (x, y).",
+   "where": "any game"
+  },
+  "P.bunting": {
+   "does": "A row of party flags.",
+   "args": "(x, y, w, n, colors)",
+   "tags": [
+    "party",
+    "fair-circus"
+   ],
+   "spot": "Starts at its top left corner (x, y).",
+   "where": "any game"
+  },
+  "P.face": {
+   "does": "A face for any thing, with a mood.",
+   "args": "(x, y, scale, mood, color)",
+   "tags": [
+    "face",
+    "character",
+    "mood"
+   ],
+   "spot": "Sits just under (x, y): draw it on the front of a thing. At scale 1 it is 8 wide and 8 tall.",
+   "where": "any game"
+  },
+  "P.grad": {
+   "does": "A soft color blend for your own shapes.",
+   "args": "(colors, kind)",
+   "tags": [
+    "color"
+   ],
+   "where": "any game"
+  },
+  "P.at": {
+   "does": "Puts any drawing at a place and size.",
+   "args": "(x, y, size, body)",
+   "tags": [
+    "layout"
+   ],
+   "where": "any game"
+  }
+ },
+ "effects": {
+  "fx.boom": {
+   "does": "One burst. Kinds: spark, confetti, splash, smoke, star, firework, ring, bubble, petal, dust, ember, coin.",
+   "args": "(stage, kind, x, y, { n, size, colors })",
+   "tags": [
+    "burst",
+    "win",
+    "miss",
+    "confetti",
+    "splash",
+    "smoke",
+    "firework"
+   ],
+   "where": "any game"
+  },
+  "fx.weather": {
+   "does": "Something always in the air. Kinds: snow, rain, petals, leaves, dust, embers, bubbles, fireflies, stars, confetti.",
+   "args": "(stage, kind, o)",
+   "tags": [
+    "weather",
+    "snow",
+    "rain",
+    "mood"
+   ],
+   "where": "any game"
+  },
+  "fx.fly": {
+   "does": "A thing flies from one place to another in an arc.",
+   "args": "(stage, emoji, [x, y], [x, y], { ms, high, spin, then })",
+   "tags": [
+    "fly",
+    "throw",
+    "launch",
+    "aim"
+   ],
+   "where": "any game"
+  },
+  "fx.note": {
+   "does": "A word or number pops up and floats away.",
+   "args": "(stage, x, y, text, color)",
+   "tags": [
+    "number",
+    "feedback",
+    "count"
+   ],
+   "where": "any game"
+  },
+  "fx.shake": {
+   "does": "The whole stage jolts.",
+   "args": "(stage, power)",
+   "tags": [
+    "miss",
+    "crash"
+   ],
+   "where": "any game"
+  },
+  "fx.punch": {
+   "does": "A quick zoom toward a place.",
+   "args": "(stage, x, y, zoom)",
+   "tags": [
+    "win",
+    "drama"
+   ],
+   "where": "any game"
+  },
+  "fx.finale": {
+   "does": "The big ending after the last round.",
+   "args": "(X, colors)",
+   "tags": [
+    "win",
+    "finale"
+   ],
+   "where": "inside a world"
+  },
+  "K.sound": {
+   "does": "A sound. Kinds: pop, tick, chop, no, ding, toot, yes, start, page, watch, turn, ready, go, air. Counting pops climb a scale.",
+   "args": "(kind)",
+   "tags": [
+    "sound",
+    "feedback"
+   ],
+   "where": "any game"
+  },
+  "K.cheer": {
+   "does": "A cheer for a win, bigger with every win in a row.",
+   "args": "(stage, sk, n, x, y)",
+   "tags": [
+    "win",
+    "streak"
+   ],
+   "where": "any game"
+  }
+ }
+}

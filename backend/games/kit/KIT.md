@@ -223,6 +223,26 @@ and the tests in the brief still apply: the skill must be the rule that wins.
 
 A child who has just pressed a key should not have to hunt for the next button at the bottom of the screen. When a world's keys have nothing left to do, put the main button in their place: `X.go([x, y, w, h], 'All aboard!')` in `draw`. It is the same button (Check, then Next), only moved into the picture, so checks and robots work as before, and it stays hidden until the round is ready. `X.go(null)` puts it back under the picture. Goo Run shows it: two gates and "Stop here", then one wide "All aboard!".
 
+### Borrow pieces for your own scene
+
+A game that builds its own scene with `Sidekick.game` can use the shared drawings, effects and touch helpers. Naming `Sidekick.shell.kit` is enough to load them.
+
+```js
+const K = Sidekick.shell.kit, { D, P, fx } = K;
+// in setup: every P and D piece returns svg text in stage units, so put them in one svg as big as the stage
+stage.add('<svg viewBox="0 0 100 80">' + P.water(0, 56, 100, 24) + P.boat(50, 62, 1.6) + D.text(50, 12, '3 + 2', 6) + '</svg>', { x: 0, y: 0, w: 100, h: 80, id: 'sea' });
+fx.boom(stage, 'party', 50, 30, { n: 20 });     // in onWin
+```
+
+`backend/games/kit/shells/pieces.json` lists every piece: what it shows, how to call it, where it stands and how big it is. `P.boat(x, y, scale)` stands on (x, y) and is 16 wide at scale 1.
+Pieces are only pictures. The things a child moves are still `stage.sprite` and `stage.zone`, so the robot can play the game. Pieces marked "inside a world" need a shell.
+
+### Finding a world, a round or a piece by its tags
+
+`backend/games/shelf.py` finds them. `shelf.find(skill, homework)` ranks the worlds for a skill and leans toward the wording and the numbers of the page, `shelf.card(world, kind)` gives the
+blanks of one kind of round with a real example, and `shelf.pieces('boat sea')` finds things to borrow. The tags are written by hand in `shells/worlds.json` and `shells/pieces.json`, with words from `shells/vocab.json`.
+After a new world or game: add its tags to `worlds.json` and run `python -m backend.games.shelf`. A test names every world, kind of round and game that has no tags.
+
 ## Game shells: `Sidekick.shell`
 
 A play pattern is one mechanic. A shell is a whole small game: a place, something to do with your hands, a world that

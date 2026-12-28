@@ -42,13 +42,17 @@ _SHELL_NAME = re.compile(r"""\bshell\s*:\s*['"]([a-z][a-z0-9_]{0,30})['"]""")
 
 
 def shell_assets(code):
-    """The game shells a game names (Sidekick.shell), with their shared core. Empty for every other game."""
+    """The game shells a game names (Sidekick.shell), with their shared core. Empty for every other game.
+
+    A game that builds its own scene can borrow the shared pieces too: naming `Sidekick.shell.kit` loads them without a shell.
+    """
     shells = KIT_DIR / 'shells'
     names = sorted({name for name in _SHELL_NAME.findall(code or '') if name not in ('core', 'look', 'pieces') and (shells / f'{name}.js').is_file()})
-    if not names or 'Sidekick.shell' not in code:
+    borrows = 'Sidekick.shell.kit' in (code or '')
+    if not borrows and (not names or 'Sidekick.shell' not in code):
         return ''
     source = {name: (shells / f'{name}.js').read_text(encoding='utf-8') for name in ['core', 'look', 'pieces', *names]}
-    if not any(re.search(r'\bK\.(?:fx|P)\b', source[name]) for name in names):
+    if not borrows and not any(re.search(r'\bK\.(?:fx|P)\b', source[name]) for name in names):
         source.pop('pieces')   # effects and painted things, only for a shell that uses them
     fonts = _sleek_fonts() if any('sleek:' in source[name] for name in names) else ''
     return '\n'.join([fonts, _shell_art(source, names, code), *source.values()])

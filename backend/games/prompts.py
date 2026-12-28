@@ -3,6 +3,7 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
+from . import shelf
 from .frame import KIT_DIR, ROOT
 
 EXAMPLES_DIR = ROOT / 'data' / 'games' / 'examples'
@@ -161,25 +162,27 @@ def _shell_games():
     return tuple(_load(ROOT / 'data' / 'games' / 'shells'))
 
 
-def worlds_for(subskill, count=3):
-    """The game shells that already teach this skill (then the same standard): how to fill each one, and a finished game in it.
+MIN_FIT = 18
 
-    The kit has far too many shells to describe in every prompt, so a writer sees only the ones made for the skill at hand.
-    A shell's own opening comment lists its keys and limits. The writer keeps the world and picks the numbers for the child.
+
+def worlds_for(subskill, homework=None, count=3, avoid=()):
+    """The game shells that fit this skill and this page: how to fill each one, and a finished game in it.
+
+    The kit has far too many shells to describe in every prompt, so a writer sees only the few that fit. `shelf.find` ranks them by their
+    tags: made for this very skill first, then the same standard, then the same topic, kinds of number and grade.
+    The writer keeps the world and picks the numbers for the child.
     """
-    target = str(subskill.get('subskill_id') or '')
-    if not target:
+    if not subskill.get('subskill_id'):
         return []
-    exact = [item for item in _shell_games() if item['subskillId'] == target]
-    near = [item for item in _shell_games() if item['subskillId'] != target and item['subskillId'].rsplit('-', 1)[0] == target.rsplit('-', 1)[0]]
-    picked, shells = [], set()
-    for item in exact + near:
-        if item['shell'] in shells or len(picked) >= count:
-            continue
-        shells.add(item['shell'])
-        source = (KIT_DIR / 'shells' / f"{item['shell']}.js").read_text(encoding='utf-8')
-        note = source[source.find('/*') + 2:source.find('*/')] if source.startswith('/*') else ''
-        picked.append({'shell': item['shell'], 'madeFor': item['subskillId'], 'howToFill': ' '.join(note.split())[:2600], 'example': item['code'][:4000]})
+    code = {item['slug']: item['code'] for item in _shell_games()}
+    picked = []
+    for hit in shelf.find(subskill, homework_brief(homework), limit=count, avoid=avoid):
+        if hit['score'] < MIN_FIT:
+            continue   # a world that only brushes the topic makes a worse game than a scene of its own
+        item = shelf.card(hit['world'], hit['kind'])
+        made_for = shelf.shelf()['worlds'][hit['world']]['kinds'][hit['kind']]['skills'] or shelf.shelf()['worlds'][hit['world']]['skills']
+        picked.append({'shell': item['shell'], 'madeFor': subskill['subskill_id'] if subskill['subskill_id'] in made_for else made_for[0], 'why': hit['why'], 'kind': item['kind'], 'does': item['does'], 'shows': item['shows'], 'goodFor': item['goodFor'], 'limits': item['limits'],
+                       'canChange': item['canChange'], 'fill': item['fill'], 'roundExample': item['roundExample'], 'howToFill': item['howToFill'][:2600], 'example': code.get(item['example'], '')[:4000]})
     return picked
 
 
@@ -211,13 +214,34 @@ def homework_brief(homework):
             'questions': [str(item)[:300] for item in homework.get('questions', [])][:4]}
 
 
+STAPLES = ('fx.boom', 'P.face', 'P.robot', 'P.jar', 'P.crate', 'P.cube', 'P.tree', 'P.sun', 'D.numline', 'D.text')
+
+
+def pieces_for(subskill, homework=None, limit=12):
+    """Drawn things and helpers from the shared kit for a game that builds its own scene: first what fits the wording of the skill and the page, then a few that fit anywhere."""
+    page = shelf.read_page(subskill, homework_brief(homework))
+    found = shelf.pieces(' '.join(page['words']), tags=page['topics'], limit=limit - 4, anywhere=True)
+    names = {item.get('piece') for item in found}
+    staples = [{'piece': name, 'does': item['does'], 'call': name + item['args'], **({'spot': item['spot']} if item.get('spot') else {})}
+               for name, item in ((name, shelf.shelf()['pieces'][name]) for name in STAPLES if name not in names)]
+    return found + staples[:limit - len(found)]
+
+
 def draft_user(subskill, context=None, homework=None):
     payload = {'task': 'Design and write one game for this skill.', 'skill': skill_brief(subskill)}
-    worlds = worlds_for(subskill)
+    used = {item.get('world') for item in context or [] if item.get('world')}
+    worlds = worlds_for(subskill, homework, avoid=used)
     if worlds:
-        payload['task'] += (' `worlds` holds game shells made for this skill. Use one with `Sidekick.shell`: read `howToFill`, start from'
-                            ' `example`, and write fresh rounds with numbers, hints and a story for this child.')
+        payload['task'] += (' `worlds` holds ready game shells, the best fit first (`why` says why). Use one with `Sidekick.shell`: `fill` names the keys of one'
+                            ' round, `roundExample` is a real one, `limits` says what does not fit, `howToFill` explains every key. Start from `example`,'
+                            ' and write fresh rounds with numbers, hints and a story for this child.')
         payload['worlds'] = worlds
+    if not any('made for this skill' in world['why'] for world in worlds) and subskill.get('subskill_id'):
+        pieces = pieces_for(subskill, homework)
+        if pieces:
+            payload['task'] += (' No world was made for exactly this skill. If none of them carries the idea well, build your own scene and borrow from'
+                                ' `pieces` (see "Borrow pieces for your own scene" in the kit).')
+            payload['pieces'] = pieces
     if homework_brief(homework):
         payload['task'] += (' A child just worked on the problems under `homework`. Climb from the building block to that kind of'
                             ' problem, and make the last round the same kind of problem with fresh numbers.')
