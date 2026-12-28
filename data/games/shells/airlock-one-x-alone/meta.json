@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.EE.B.7-2",
+  "title": "Airlock: One x Alone",
+  "emoji": "🧑‍🚀",
+  "premise": "The hatch only opens when one x is alone. Whatever you do to one chamber happens to the other.",
+  "idea": "4x = 36 is four orange canisters against 36 balls of air. The child picks a move and slides its number, and both glass chambers change together: share by 4 lines up one canister with 9 air in every row, while taking away 4 leaves four canisters still in there.",
+  "author": "Claude (shell)",
+  "shell": "airlock"
+}

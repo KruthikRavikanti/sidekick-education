@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.EE.C.7-1",
+  "title": "Airlock: One, None or Every",
+  "emoji": "🚪",
+  "premise": "Some doors open for one number. Some open for every number. Some never open. Which is this?",
+  "idea": "Two pressure columns rise and fall while the child slides x. They meet once, stay level for every x, or never meet at all. Venting x from both sides leaves 3 = 5 or 3 = 3, and the child sees what that line really says.",
+  "author": "Claude (shell)",
+  "shell": "airlock"
+}

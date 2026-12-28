@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.EE.C.7-3",
+  "title": "Airlock: Unpack the Pods",
+  "emoji": "📦",
+  "premise": "Cargo is stuck in sealed pods. Unpack every pod the right way, then get x alone.",
+  "idea": "3(x − 2) is three pods with the same thing in each. The child hands the 3 to every part inside, opens the pods, then plays cards that act on both chambers until x is alone. Skipping a part gives an x that breaks the first line, and the chambers show both totals.",
+  "author": "Claude (shell)",
+  "shell": "airlock"
+}

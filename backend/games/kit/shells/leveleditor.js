@@ -24,17 +24,17 @@
   var cloud = function (x, y, u, o) { return '<g opacity="' + (o || 0.95) + '">' + pix(['...WWWW....', '.WWWWWWWW..', 'WWWWWWWWWWW', 'GGGGGGGGGGG'], x, y, u, { W: '#ffffff', G: '#d5ecfb' }) + '</g>'; };
   var gem = function (x, y, u, c) { return pix(['.AAA.', 'ABBBA', 'ABBCA', '.ACA.', '..A..'], x - 2.5 * u, y - 2.5 * u, u, { A: c || '#0ea5e9', B: '#ffffff', C: P.light(c || '#0ea5e9', 0.45) }); };
   var steps = function (y0, amp, c, seed) { var s = '', x = 0, r = seed; while (x < 100) { r = (r * 73 + 41) % 101; var w = 5 + r % 5, h = amp * (0.45 + (r % 50) / 90); s += D.rect(x, y0 - h, w + 0.1, 130, c); x += w; } return s; };
-  var LAND = { day: ['#7fd0ff', '#c9efff', '#fff3cf', '#8ed081', '#5fb760', '#f1c48a', '#dca565'], sunset: ['#7fd0ff', '#ffc9b0', '#ffd98a', '#e59aa8', '#b86f93', '#f3b48b', '#d98f6a'], cave: ['#7fd0ff', '#f6dfb4', '#edcf9d', '#e3bd84', '#d5a969', '#e9c591', '#c9985a'], snow: ['#7fd0ff', '#d9f0ff', '#ffffff', '#c4dcf0', '#a7c8e4', '#eef6fc', '#cfe1f0'] };
+  var SKY = 'day', LAND = { day: ['#7fd0ff', '#c9efff', '#fff3cf', '#8ed081', '#5fb760', '#f1c48a', '#dca565'], sunset: ['#ff9e8f', '#ffc7a6', '#ffe29a', '#e59aa8', '#b86f93', '#f3b48b', '#d98f6a'], cave: ['#7fd0ff', '#f6dfb4', '#edcf9d', '#e3bd84', '#d5a969', '#e9c591', '#c9985a'], snow: ['#8fb8ff', '#cfe3ff', '#ffffff', '#c4dcf0', '#a7c8e4', '#eef6fc', '#cfe1f0'] };
   // the whole place, h tall, its stage starting at `top`
   function land(kind, h, top) {
-    var L = LAND[kind] || LAND.day, g = P.grad([top ? L[0] : P.mix('#7fd0ff', '#c9efff', 0.36), L[1], L[2]]), y = top + 71, s = g.def + D.rect(0, 0, 100, h, g.url), i, r = 7;
+    var L = LAND[kind] || LAND.day, g = P.grad([L[0], L[1], L[2]]), y = top + 71, s = g.def + D.rect(0, 0, 100, h, g.url), i, r = 7;
     if (kind === 'cave') { s += D.rect(0, top + 24, 100, h, L[1]) + '<g transform="translate(0 ' + (top + 24) + ')">' + pix(['GgGgGgGgGgGgGgGgGgGg', 'DDDDDDDDDDDDDDDDDDDD', 'D.DDD.DD..DDDD.DDD.D', '..DD...D...DD...D...', '..D........D........'], 0, 0, 5, { G: '#8ed081', g: '#79c06d', D: L[5] }).replace(/height="5.04"/g, 'height="2.6"').replace(/y="(\d+)\.00"/g, function (m, v) { return 'y="' + (v / 2).toFixed(2) + '"'; }) + '</g>'; for (i = 0; i < 9; i++) { r = (r * 73 + 41) % 101; s += '<g opacity=".5">' + gem(3 + (i % 2 ? 90 : 0) + r % 6, top + 44 + i * 9, 0.62, ['#0ea5e9', '#ff4f5e', '#12b886'][i % 3]) + '</g>'; } }
     else { s += D.rect(64, top + 27, 9, 9, kind === 'sunset' ? '#ff7a59' : '#ffd23f') + D.rect(62.4, top + 28.6, 12.2, 5.8, kind === 'sunset' ? '#ff7a59' : '#ffd23f') + D.rect(65.6, top + 25.4, 5.8, 12.2, kind === 'sunset' ? '#ff7a59' : '#ffd23f') + cloud(4, top - 20, 1.3, 0.8) + cloud(52, top - 12, 1.6, 0.7) + cloud(8, top + 28, 1.1, 0.9) + cloud(80, top + 38, 0.9, 0.8) + steps(y - 1, 26, L[3], 11) + steps(y + 1, 13, L[4], 29); }
     s += D.rect(0, y, 100, h - y, L[5]); for (i = 0; i < 46; i++) { r = (r * 73 + 41) % 101; s += D.rect((i * 13 + r) % 100, y + 5 + (i * 7) % (h - y - 6), 2.4, 1.2, L[6], 0, 'opacity=".45"'); }
     if (kind !== 'cave') for (i = 0; i < 20; i++) s += D.rect(i * 5, y, 5.05, 2.6 + (i * 3) % 4 * 0.5, i % 2 ? (kind === 'snow' ? '#ffffff' : '#6cc46a') : kind === 'snow' ? '#e6f2fb' : '#7ed07a');
     return s;
   }
-  var T = K.look('leveleditor', { sound: 'pluck|-1', fx: 'coin', host: '🎮', sleek: { bg: ['#7fd0ff', '#c9efff'], acc: '#ff4f5e', acc2: '#2f6fed', light: true, pattern: 'none', crew: { style: 'curls', gear: 'phones', skin: '#c68a5e', hair: '#3b2419', top: '#ff9f1c' } }, art: function (p) { return land('day', p.T, p.top); } });
+  var T = K.look('leveleditor', { sound: 'pluck|-1', fx: 'coin', host: '🎮', sleek: { bg: ['#7fd0ff', '#c9efff'], acc: '#ff4f5e', acc2: '#2f6fed', light: true, pattern: 'none', crew: { style: 'curls', gear: 'phones', skin: '#c68a5e', hair: '#3b2419', top: '#ff9f1c' } }, art: function (p) { return land(SKY, p.T, p.top); } });
 
   /* ---- the little language: numbers, one letter, + − × ÷, brackets, and picture blocks that are not numbers */
   var isOp = function (t) { return /^[+−×÷]$/.test(t); }, isNum = function (t) { return /^\d+(\.\d+)?$/.test(t); }, isVar = function (t) { return /^[a-z]$/.test(t); }, split = function (s) { return String(s).trim().split(/\s+/); };
@@ -53,17 +53,17 @@
   var tile = function (w, h, t, size, dim) { return '<svg viewBox="-.6 -.6 ' + (w + 1.2) + ' ' + (h + 2) + '" style="width:100%;height:100%">' + block(0, 0, w, h - 0.6, t, size, dim) + '</svg>'; };
   // a thing you can drag into a zone or just tap; it always goes back to its place
   var supply = function (X, o) { var sp = X.g(X.stage.sprite({ id: o.id, html: o.html, w: o.w, h: o.h, x: o.x, y: o.y, z: 9, drag: true, kind: o.kind, data: { n: 0 }, label: o.label, tap: function () { X.stage._pick(null); if (Date.now() - sp.data.n < 350) return; X.act(function () { o.use(null); })(sp); } })); sp.use = o.use; return sp; };
-  var landing = function (X, id, x, y, w, h, label, use) { return X.stage.zone({ id: id, x: x, y: y, w: w, h: h, look: 'ghost', label: label, showLabel: false, onDrop: function (sp) { sp.data.n = Date.now(); sp.home(); X.act(function () { use(sp); })(sp); } }); };
+  var landing = function (X, id, x, y, w, h, label, use) { return X.stage.zone({ id: id, x: x, y: y, w: w, h: h, look: 'ghost', label: label, showLabel: false, onDrop: function (sp) { sp.data.n = Date.now(); sp.home(); sp.moveTo(sp.homeX, sp.homeY, { jump: true }); X.act(function () { use(sp); })(sp); } }); };
 
   S.shell.add('leveleditor', function (spec) {
-    var KINDS = { code: codeKind, parts: partsKind, cut: cutKind, sum: sumKind, any: anyKind }, of = function (r) { return KINDS[r.kind]; }, sky = spec.sky || 'day';
+    var KINDS = { code: codeKind, parts: partsKind, cut: cutKind, sum: sumKind, any: anyKind }, of = function (r) { return KINDS[r.kind]; }; SKY = LAND[spec.sky] ? spec.sky : 'day';
     return K.build('leveleditor', spec, {
       picks: ['🔴', '🔵', '🟢', '🟠', '🟣', '🟤'], pickKey: 'runners', pickLabel: 'Give your runner this cap', lines: ['Pick a cap for your runner.', 'Test the jump button. Tap 3 times.'], intro: 'Pick a cap. Then test the jump button.', host: '🎮', hostLabel: 'The level designer', emoji: '🎮', done: 'Level published.', last: 'Last screen. No help this time.', askSize: 4, cheerAt: [50, 42],
       read: function (o, name) { var kind = o.code ? 'code' : o.parts ? 'parts' : o.cut ? 'cut' : o.sum ? 'sum' : o.any ? 'any' : ''; if (!kind) fail('leveleditor', name + ' needs one of code, parts, cut, sum, any'); var r = KINDS[kind].read(o, function (m) { fail('leveleditor', name + ': ' + m); }); r.kind = kind; return r; },
       data: function (G) { return of(G.r).data(G.r); }, say: function (G) { return of(G.r).say(G.r); }, ask: function (G) { return of(G.r).ask(G.r); }, action: function (G) { return G.r.kind === 'sum' ? 'Run the stairs' : 'Run'; }, win: function (G) { return of(G.r).win(G.r); }, why: function (G) { return of(G.r).why(G.r); },
       steps: function (G, slip) { return of(G.r).steps(G.r, slip); }, check: function (r, d) { return of(r).check(r, d); }, trap: function (r, d) { return of(r).trap(r, d); }, ready: function (r, d) { return of(r).ready ? of(r).ready(r, d) : d.moved; },
       scene: function (X) {
-        var st = X.stage, cap = function () { return CAPS[X.memo.kind]; }, jump = 0; if (sky !== 'day') K.view(X, 0, 0, 100, 124, 2, true).set(land(sky, 124, 0));
+        var st = X.stage, cap = function () { return CAPS[X.memo.kind]; }, jump = 0;
         X.play({ html: '<div style="width:100%;height:100%"></div>', w: 64, h: 44, x: 50, y: 54, label: 'Jump', hand: [60, 68], onTap: function (n) { jump = n; fx.boom(st, 'smoke', 50, 72, { n: 10 }); fx.boom(st, 'coin', 50, 40, { n: 3 + n * 3 }); } });
         // the level so far: one little screen for every round that is done
         var map = K.view(X, 0, 113.5, 100, 10.5, 3), intro = K.view(X, 0, 26, 100, 98, 3, true), kind = of(X.r).scene(X, { cap: cap });
