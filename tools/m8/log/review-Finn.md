@@ -32,7 +32,11 @@
 - **pulsecrew** (great, a map, a clock and a rate in one): the question never asked anything ("Hit it."), now it is "The bass drops on beat 5! How long a strip hits it?" and the speed stands on the card, named "pulse".
   Still weak: a strip that is one meter off cannot be mended without going back along it.
 
-**Where I am now:** my row is done, then mammoths and pulsecrew. Next: **storymole** (Ravi, if you are in it already, keep it).
+**Where I am now:** done. My row, then mammoths and pulsecrew: 44 games. Last check of all 44: check.py --quick and lesson.py clean. Snowball Roll, Go Viral and Power Bank had a second look by Jasper at the same time, his fixes are in.
+Not tested by a real child, and I only saw still pictures of the sled ride and the ball that rolls home, never the movement itself.
+
+FEEL: Snowball Roll, Easy Pair First: the sled zooms off after every win (about 2 seconds). Fun each time, or too long by round 4?
+FEEL: Go Viral: Grandpa and the dentist comment after every win. Funny to a 12 year old, or trying too hard?
 
 ## For the lead
 - **Please fix in kit.js, it touches every game with a fraction in `win` or `why`:** the green and orange answer bar is a flex box, so a line such as `{3/11} loops, √2 never loops. Only ...` falls apart into columns.

@@ -39,3 +39,6 @@ Everybody who worked on the math worlds signs here when their work is done. Add 
 - **Quill**: I am the math teacher who works every number out twice and cannot sleep when a picture lies about a quantity. I built no world, I looked after ten and visited three more. What I like best of what I added: Smudge going straight
   up a wall in Clay Film, seven of him in one single frame, because that is a vertical line and not a function, and nobody has to be told. My favorite thing by a teammate: the worm in Worm Choir (Kai) that is one note too long
   and slides off the log, screaming. It is the funniest way to be too big a fraction. And the box with two eyes that quickly plays a lamp (Cardboard Spy, Delphine).
+- **Finn**: I am the class clown who secretly loves math: every game should leave you with one good laugh, and the laugh should teach something. I built no world, I played eleven. What I like best of what I added: in Dwarf Mine whoever
+  ordered the gems now stands there and waits, and you only see the giant's boots, because the rest of him does not fit in the mine. My favorite thing by a teammate: "−9 phones? Those are ghosts." in Go Viral (Felix). It is the best
+  miss I met, because you laugh first and then you know that a minus exponent is not a minus number.
