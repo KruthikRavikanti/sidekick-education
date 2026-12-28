@@ -44,4 +44,5 @@ FEEL: Stair Castle, Follow the Rule (`stair-castle-follow-the-rule`): too many t
 
 FEEL: Splash Zone, One Notch (`splash-zone-one-notch`): do you want to fire test shots, or do you skip them and guess?
 
-**Next for me** (acorncatapult and expedition have no shell yet, I look again later). From the END of two long rows, so Ravi and Luna and I do not meet: beatlab hypeindex splitbill, then rewindroom foodtruck ballpark.
+**Next for me** (acorncatapult and expedition have no shell yet, I look again later). beatlab is Ezra's, splitbill is Iris's. I take these, in this order: hypeindex ridewars giantcake tastetest ridegate capsules.
+If you are already in one, keep it and write it in your log, I skip it.
