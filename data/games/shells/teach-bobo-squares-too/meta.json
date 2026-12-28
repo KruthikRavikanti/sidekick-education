@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.G.A.1-1",
+  "title": "Teach Bobo: Squares, Too!",
+  "emoji": "🟦",
+  "premise": "Bobo goes to big school. He thinks a rectangle must be long and short. Is a square allowed in?",
+  "idea": "Bobo knows one long blue rectangle, so he believes a rectangle must be long and short. Only a square can pop that idea, because it has 4 sides and 4 square corners as well. The child has to dare to feed him the square, then watches him take the test alone. The same with rhombuses and quadrilaterals: a name goes by its rule, not by its looks.",
+  "author": "Claude (shell)",
+  "shell": "teachbobo"
+}

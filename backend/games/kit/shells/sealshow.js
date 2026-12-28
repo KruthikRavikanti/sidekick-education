@@ -23,7 +23,7 @@
     ice: [['#6fb4e8', '#f2fbff'], ['#e3f6ff', '#a9d8f2'], ['#eef8ff', '#b4d3ea'], '#4a90d2', '#fff6b8'],
     circus: [['#e0453f', '#fff1dc'], ['#ffe6c7', '#f4bd8a'], ['#b5653a', '#7d3f22'], '#e0453f', '#fff3a8']
   };
-  K.look('sealshow', { world: 'none|none|0||chip|1', host: '🐧', fx: 'bell', art: function (p) {
+  K.look('sealshow', { world: 'none|none|0||chip|1', host: '🐧', fx: 'bell', face: function (m) { return '<svg width="100" height="100" viewBox="-14.500 -31 30 32">' + seal(0, 0, 1, { c: G, mood: m === 'yay' ? 'yay' : m === 'oh' ? 'wow' : 'happy' }) + (m === 'oh' ? ball(12.500, -4, 3.600, A) : ball(8.600, -27.300 - (m === 'yay' ? 0.4 : 0), 3.600, A)) + '</svg>'; }, art: function (p) {
     var L = LOOKS[tent] || LOOKS.pool, T = p.T, w = P.grad(L[1]), f = P.grad(L[2]), y = T > 130 ? T - 28 : T - 12, s = w.def + f.def + '<rect width="100" height="' + T + '" fill="' + w.url + '"/>', i, r = Math.min(p.top - 2, T * 0.3);
     s += P.glow(50, y - 26, 62, '#ffffff', tent === 'night' ? 0.28 : 0.6) + P.beam(6, r, 34, y, 34, '#fffbe0') + P.beam(94, r, 66, y, 34, '#fffbe0');
     if (tent === 'night') for (i = 0; i < 40; i++) s += D.circ(p.rnd() * 100, r + p.rnd() * (y - r - 8), 0.2 + p.rnd() * 0.4, '#ffffff', 'opacity="' + (0.3 + p.rnd() * 0.5) + '"');
@@ -63,7 +63,7 @@
     tent = LOOKS[spec.tent] ? spec.tent : 'pool';
     return K.build('sealshow', spec, {
       picks: ['🐟', '🍦', '🍕', '🍉', '🧁', '🦐'], pickKey: 'treats', pickLabel: 'The seals get this', lines: ['Pick a treat for the seals!', 'Tap the ball 3 times. Boing!'], intro: 'Pick a treat for the seals. Then bounce the ball!',
-      host: '🐧', hostLabel: 'The show penguin', emoji: '🦭', done: 'What a show!', last: 'Last act! You can do it.', askSize: 5, cheerAt: [50, 42],
+      host: '🐧', hostLabel: 'The star of the show', emoji: '🦭', done: 'What a show!', last: 'Last act! You can do it.', askSize: 5, cheerAt: [50, 42],
       read: function (o, name) {
         var kinds = ['split', 'write', 'add', 'back', 'swap', 'whole', 'facts'].filter(function (q) { return o[q] != null; }), kind = kinds[0], v = o[kind], r = { kind: kind, trap: o.trap }, two = Array.isArray(v) && v.length === 2; if (kinds.length !== 1) fail('sealshow', name + ' needs one of `split`, `write`, `add`, `back`, `swap`, `whole`, `facts`');
         if (kind !== 'write' && !(two && int(v[0], 1, 20) && int(v[1], 1, 20))) fail('sealshow', name + ' needs two whole numbers');
@@ -80,6 +80,15 @@
       action: function (G) { return { split: 'Ta-da!', write: 'Ta-da!', add: 'Hats off!', back: 'Drumroll!', swap: 'Open the curtain!', whole: 'Ta-da!', facts: 'Ta-da!' }[G.r.kind]; },
       win: function (G) { var r = G.r; return r.kind === 'split' ? r.n + ' = ' + r.a + ' + ' + r.ans + '. All ' + r.n + ' balls are in the show!' : r.kind === 'write' ? 'Yes! Both parts together make ' + r.n + '. There are more ways!' : r.kind === 'add' ? r.a + ' + ' + r.b + ' = ' + r.ans + '. Honk honk!' : r.kind === 'back' ? r.n + ' − ' + r.b + ' = ' + r.ans + '. Ba-dum tss!' : r.kind === 'swap' ? r.b + ' + ' + r.a + ' = ' + r.ans + ' too. Same balls, new order!' : r.a + ', ' + r.b + ' and ' + r.ans + ' are one family. ' + r.ans + ' is the whole.'; },
       why: function (G) { var r = G.r; return r.kind === 'split' ? r.n + ' is all the balls together, on both seals.' : r.kind === 'write' ? r.n + ' is all of them. Each card is just one seal.' : r.kind === 'add' ? 'Start at ' + Math.max(r.a, r.b) + '. Then honk ' + Math.min(r.a, r.b) + ' more.' : r.kind === 'back' ? 'The first hop goes from ' + r.n + ' to ' + (r.n - 1) + '. Do ' + r.b + ' hops!' : r.kind === 'swap' ? 'No ball came and no ball left. It is still ' + r.ans + '.' : 'The whole is the biggest number. It is both parts together.'; },
+      lesson: function (G) {
+        var r = G.r, l = r.n - r.toss, up = function (a, n) { var o = [], i; for (i = 1; i <= n; i++) o.push(a + i); return o.join(', '); };
+        if (r.kind === 'split') return ['The show has ' + r.n + ' balls. ' + r.a + ' of them are here.', 'Count on from ' + r.a + ': ' + up(r.a, r.ans) + '. That is ' + r.ans + ' more!'];
+        if (r.kind === 'write') return ['Some balls stay, some go over. Any way is fine.', { at: r.toss, say: 'This seal has ' + l + ' now. So its card says ' + l + '.' }, { at: r.toss + l, say: 'The other one has ' + r.toss + '. ' + l + ' and ' + r.toss + ' make ' + r.n + '!' }];
+        if (r.kind === 'add') return [r.a + ' here. One honk for each ball.', { at: r.a, say: 'Now ' + r.b + ' more: ' + up(r.a, r.b) + '. ' + r.a + ' and ' + r.b + ' make ' + r.ans + '!' }];
+        if (r.kind === 'back') return ['The seal starts on ' + r.n + '. That is not a hop yet.', { at: 1, say: r.b === 1 ? 'One hop. It lands on ' + r.ans + '!' : 'That was one hop. Now it is on ' + (r.n - 1) + '.' }].concat(r.b > 1 ? [{ at: r.b, say: r.b + ' hops. ' + r.n + ' take away ' + r.b + ' is ' + r.ans + '!' }] : []);
+        if (r.kind === 'swap') return [r.a + ' and ' + r.b + ' end at ' + r.ans + '. Now they change places.', { at: 1, say: 'No ball came, no ball left. It still ends at ' + r.ans + '!' }];
+        return r.kind === 'whole' ? ['The longest bar is the whole: ' + r.ans + '.', { at: 1, say: r.a + ' and ' + r.b + ' are the parts. Together they are just as long!' }] : [r.a + ' and ' + r.b + ' are the parts. ' + r.ans + ' is the whole.', { at: 2, say: 'Take away starts with the whole: ' + r.ans + '.' }];
+      },
       steps: function (G, slip) {
         var r = G.r, out = [], v = slip ? r.trap : r.ans;
         if (r.kind === 'split') return [{ tap: 'toss', times: v }]; if (r.kind === 'add') return [{ tap: 'honk', times: v }]; if (r.kind === 'back') return [{ tap: 'hop', times: r.n - v }]; if (r.kind === 'swap') return [{ tap: 'swap' }, { wait: 300 }, { tap: 'more', times: v }];
@@ -180,7 +189,7 @@
       var rail = function (y, a, b, ca, cb, open, end) { var s = D.rect(2, y + 3.300, 96, 1.500, '#8a5a34', 0.7), i; for (i = 1; i <= cap; i++) s += D.line(x0 + i * u, y + 3.400, x0 + i * u, y + (i % 5 ? 5 : 6.200), '#8a5a34', i % 5 ? 0.4 : 0.8) + (i % 5 ? '' : K.txt(x0 + i * u, y + 10, i, 4.200, y > 80 ? '#fff3d6' : INK)); if (open) for (i = 1; i <= a + b; i++) s += ball(px(i), y + 3.300 - br, br, i <= a ? ca : cb, open === 2 ? 'class="k-pop" style="animation-delay:' + (i * 0.07).toFixed(2) + 's"' : ''); if (end) s += D.line(x0 + end * u, y + 3, x0 + end * u, y - 6.500, '#7a4a2a', 0.8); return s; };
       var flag = function (n, y, c) { var x = x0 + n * u, k = x > 88 ? -1 : 1; return D.path('M' + x + ' ' + (y - 9.500) + 'h' + 9 * k + 'l' + -2 * k + ' 3.200 ' + 2 * k + ' 3.200h' + -9 * k + 'z', c) + K.txt(x + 3.900 * k, y - 4.600, n, 5, '#ffffff'); };
       return { draw: function () {
-        var k = d.swapped % 2, open = X.won() || show === 'check', s = rail(y1, r.a, r.b, A, B, 1, r.ans) + flag(r.ans, y1, '#23a37c'); s += K.txt(50, 71, '+', 12, tent === 'night' ? '#fff' : INK); s += rail(y2, k ? r.b : r.a, k ? r.a : r.b, k ? B : A, k ? A : B, open ? 2 : 0, 0);
+        var k = d.swapped % 2, open = X.won() || show === 'check', s = rail(y1, r.a, r.b, A, B, 1, r.ans) + flag(r.ans, y1, '#23a37c'); s += card(50, 69, 24, 10, (k ? r.b + ' + ' + r.a : r.a + ' + ' + r.b), 6.500, L[3]); s += rail(y2, k ? r.b : r.a, k ? r.a : r.b, k ? B : A, k ? A : B, open ? 2 : 0, 0);
         if (!open) { var i; for (i = 0; i < 12; i++) s += D.path('M' + (3 + i * 7.850) + ' ' + (y2 - 5) + 'h7.850v6.600a3.925 2.400 0 0 1 -7.850 0z', L[0][i % 2]); s += D.rect(2, y2 - 6, 96, 1.800, P.dark(L[0][0], 0.2), 0.9); }
         if (d.swapped || d.n) s += D.line(x0 + d.n * u, y2 + 4, x0 + d.n * u, y2 - 10, '#5d3608', 1) + flag(d.n, y2, open && d.n !== r.ans ? '#8d86a8' : '#d9542f'); if (X.won()) s += D.line(x0 + r.ans * u, y1 + 4, x0 + r.ans * u, y2 - 9, '#fff3a0', 0.9, 'stroke-dasharray="2 1.600"'); return s; },
         point: function () { return !(d.swapped % 2) ? [26, 114] : d.n !== r.ans ? [Math.min(94, x0 + (d.n < 1 ? 2 : d.n) * u), y2 + 2] : null; },
@@ -207,7 +216,7 @@
     /* the four facts of one family, with holes */
     if (kind === 'facts') M = (function () {
       var Q = facts(r.a, r.b), nums = K.mix([r.a, r.b, r.ans], 'nums' + r.ans), ry = function (i) { return 42.500 + i * 12.200; }, cx = [21, 50, 81], C = {}; C[r.ans] = '#f2a02c'; C[r.a] = A; C[r.b] = B;
-      HOLES.forEach(function (h, i) { var q = st.zone({ id: 'hole' + i, x: cx[h[1]] - 9, y: ry(h[0]) - 6, w: 18, h: 12, label: 'A hole in fact ' + (h[0] + 1), showLabel: false, look: 'ghost', layout: 'free', accepts: 'num', onDrop: function (sp) { d.f = d.f.map(function (v, j) { return j === i ? sp.value : v; }); moved(); fresh = i; sound('chop'); tell(String(sp.value)); sp.home(); X.say(X.askFor()); X.sk.after(15, function () { X.draw(); st.changed(); }); } }); q.el.style.opacity = 0; });
+      HOLES.forEach(function (h, i) { var q = st.zone({ id: 'hole' + i, x: cx[h[1]] - 9, y: ry(h[0]) - 6, w: 18, h: 12, label: 'A hole in fact ' + (h[0] + 1), showLabel: false, look: 'ghost', layout: 'free', accepts: 'num', onDrop: function (sp) { d.f = d.f.map(function (v, j) { return j === i ? sp.value : v; }); moved(); fresh = i; sound('chop'); tell(String(sp.value)); sp.home(); X.say(X.askFor()); X.draw(); X.sk.after(15, function () { st.changed(); }); } }); q.el.style.opacity = 0; });
       var chips = {}; nums.forEach(function (n, i) { chips[n] = X.g(st.sprite({ id: 'num' + n, html: '<svg viewBox="-8 -8 16 16" style="width:100%;height:100%;overflow:visible">' + ball(0, 0, 7.600, C[n]) + D.circ(0, 0, 5, '#fffaf0') + K.txt(0, 2.700, n, 7.400, INK) + '</svg>', w: 17, h: 17, x: 26 + i * 24, y: 112, z: 12, drag: true, kind: 'num', value: n, label: 'Number ' + n })); });
       return { draw: function () {
         var s = '', i, j, bad = show === 'check', u = 80 / r.ans; Q.forEach(function (q, row) { var y = ry(row), vals = [q[0], q[2], q[3]]; s += D.rect(7, y - 5.700, 86, 11.600, 'rgba(47,35,71,.2)', 3) + D.rect(7, y - 6.200, 86, 11.600, '#fffdf4', 3, 'stroke="' + ['#ff8a70', '#4fb3e8', '#7ccf6b', '#b48aea'][row] + '" stroke-width="1"') + K.txt(35.500, y + 3, q[1], 8, INK) + K.txt(65.500, y + 3, '=', 8, INK);

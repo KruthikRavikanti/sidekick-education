@@ -20,7 +20,7 @@
   };
   var reed = function (x, y, s, c, lean) { var i, o = ''; for (i = -1; i <= 1; i++) o += '<path d="M' + i * 1.500 + ' 0Q' + (i * 1.700 + lean * 0.4) + ' -8 ' + (i * 2.600 + lean) + ' ' + (-14 + Math.abs(i) * 3) + '" stroke="' + (i ? c : P.dark(c, 0.15)) + '" stroke-width="1" fill="none" stroke-linecap="round"/>' + D.rect(i * 2.600 + lean - 0.9, -17.500 + Math.abs(i) * 3, 1.800, 5, '#8a5a34', 0.9); return P.at(x, y, s, o + '<path d="M-2 0Q-6 -5 -6.500 -9 -3 -6 -1 0zM2 0Q6 -4 7 -8 3.500 -5.500 1 0z" fill="' + c + '"/>'); };
   var lily = function (x, y, s, bloom) { return P.at(x, y, s, D.oval(0, 0.5, 6, 2.200, 'rgba(10,50,80,.2)') + '<path d="M0 0L5.600 -.9A6 2.200 0 1 1 4 -1.700z" fill="#63b65a"/><path d="M0 0L-4 -1M0 0L-3 1.300M0 0L1 1.800" stroke="#8fd27d" stroke-width=".3"/>' + (bloom ? '<g transform="translate(-1 -1)"><path d="M0 0q-3 -.6 -3.400 -3 2 .2 3.400 3zM0 0q3 -.6 3.400 -3 -2 .2 -3.400 3zM0 0q-1.800 -2 0 -4.400 1.800 2.400 0 4.400z" fill="#ffc2dc" stroke="#f191bb" stroke-width=".25"/></g>' : '')); };
-  K.look('duckhats', { world: 'none|none|0||bubble|2', host: '🦆', fx: 'splash', art: function (p) {
+  K.look('duckhats', { world: 'none|none|0||bubble|2', host: '🦆', fx: 'splash', face: function (m) { return '<svg width="100" height="100" viewBox="-10 -23 23 25">' + duck({ c: '#ffffff', mood: m === 'yay' ? 'giggle' : m === 'oh' ? 'wow' : 'happy', style: 5, hats: [''], tilt: m === 'yay' ? 10 : 0 }) + '</svg>'; }, art: function (p) {
     var L = LOOKS[pond] || LOOKS.morning, T = p.T, y = Math.min(p.top + 26, T * 0.52), sky = P.grad(L[0]), bank = P.grad([P.light(L[2], 0.2), L[2]]), w = P.grad([L[3], L[4]]), s = sky.def + bank.def + w.def, i, eve = pond === 'sunset';
     s += '<rect width="100" height="' + T + '" fill="' + sky.url + '"/>' + (eve ? P.sun(76, y - 9, 6, '#ffb95e') : P.sun(88, 15, 5)) + P.cloud(20, 14, 0.8, eve ? '#ffd3dc' : '#ffffff') + P.cloud(58, 20, 0.7, eve ? '#ffd3dc' : '#ffffff');
     for (i = 0; i < 9; i++) s += D.circ(i * 13 - 2, y - 1 + (i % 3) * 1.500, 7 + (i * 5) % 4, i % 2 ? L[1] : P.light(L[1], 0.14));
@@ -94,6 +94,10 @@
       action: function (G) { return { hat: 'Quack!', bake: 'Cookie time!', wind: 'Throw the hats!', tower: 'Ta-da!' }[G.r.kind]; },
       win: function (G) { var r = G.r; return r.kind === 'hat' ? 'Quack! ' + r.n + ' ducks, ' + r.n + ' hats.' : r.kind === 'bake' ? 'Yum! The last number was ' + r.n + '. So there are ' + r.n + ' ducks.' : r.kind === 'wind' ? 'Still ' + r.n + '! Nobody came and nobody left.' : 'One ' + (r.step > 0 ? 'more' : 'less') + ' than ' + r.n + ' is ' + r.ans + '.'; },
       why: function (G) { var r = G.r; return r.kind === 'hat' ? (r.trap > r.n ? 'One duck got two hats. Tap every duck just once.' : 'One duck got no hat. Look all around the pond!') : r.kind === 'bake' ? 'The last number you counted tells how many. Find that hat!' : r.kind === 'wind' ? 'They only swam around. No duck came, no duck left.' : r.step > 0 ? 'One more: make it the same, then add one hat.' : 'One less: make it the same, then take one hat off.'; },
+      lesson: function (G) {
+        var r = G.r, n = r.n; return r.kind === 'hat' ? ['One tap, one hat, one number.', 'Every duck has one hat now? Then we stop. That is ' + n + '!'] : r.kind === 'bake' ? ['First we count: one hat for each duck.', { at: n, say: 'The last number was ' + n + '. So there are ' + n + ' ducks!' }]
+          : r.kind === 'wind' ? ['Here are ' + n + ' ducks. Watch them swim around!', { at: 1, say: 'No duck came. No duck left. Still ' + n + ', so ' + n + ' hats!' }] : ['First make it the same: ' + n + ' hats.', { at: 1, say: r.step > 0 ? 'One more on top. One more than ' + n + ' is ' + r.ans + '!' : 'Now take one off. One less than ' + n + ' is ' + r.ans + '!' }];
+      },
       steps: function (G, slip) {
         var r = G.r, out = [], i, v = slip ? r.trap : r.ans;
         if (r.kind === 'hat') { for (i = 0; i < Math.min(v, r.n); i++) out.push({ tap: 'duck' + i }); if (v > r.n) out.push({ tap: 'duck1' }); return out; }
@@ -160,7 +164,7 @@
         }
         if (on && kind === 'wind') {
           if (!d.blown || X.teach >= 1 || X.help || X.won()) s += D.line(9, 50, 9, 40, '#8a5530', 1.600) + plate(9, 37.500, n, true);
-          f += D.rect(25, 100, 49, 21, 'rgba(90,50,20,.32)', 3); for (i = 0; i < 10; i++) f += '<g transform="translate(' + (31 + (i % 5) * 9.300) + ' ' + (i < 5 ? 109 : 119) + ') scale(.82)">' + (i < d.n && show !== 'thrown' ? hat(style(), null, 0, i) : D.oval(0, -0.6, 4.600, 1.100, 'rgba(255,255,255,.28)')) + '</g>'; f += plate(87, 118.500, d.n, false).replace(/rx="2.2"/, 'rx="2"');
+          f += D.rect(25, 100, 49, 21, 'rgba(90,50,20,.32)', 3); for (i = 0; i < 10; i++) f += '<g transform="translate(' + (31 + (i % 5) * 9.300) + ' ' + (i < 5 ? 109 : 119) + ') scale(.82)">' + (i < d.n && show !== 'thrown' ? hat(style(), null, 0, i) : D.oval(0, -0.6, 4.600, 1.100, 'rgba(255,255,255,.28)')) + '</g>'; f += P.plank(49.500, 98.500, 24, 5.600, 'new hats', 4) + plate(87, 118.500, d.n, false).replace(/rx="2.2"/, 'rx="2"');
         }
         if (on && kind === 'tower') {
           var tall = show === 'check' && !X.won() ? d.n : 0, was = n - r.step, help = X.teach >= 1 || X.help || X.won();

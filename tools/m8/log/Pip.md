@@ -26,3 +26,20 @@
 ## Second pass on all worlds
 - After a miss the part that does not fit goes away by itself (dinos run back to their eggs, spat-out pearls stay out), so nobody has to undo step by step.
 - The helping hand comes back after a miss in every guided round.
+
+## After the news: lessons, names in the picture, own faces
+- All four worlds have a lesson for every kind of round, their own face for the host, and words on the parts (tens, ones, tens paint, new hats, less, greater).
+- In Hungry Clams a clam with too many pearls waits for a tap and spits them out. It used to empty itself, which could win the round for the child.
+
+## Bonus world, being built now by Pip (please pick something else)
+- Teach Bobo (teachbobo.js): a baby monster who has to learn what a triangle is. The child is the teacher: feed him a few examples, watch the ideas in his
+  thought bubble pop ("not always red!"), then press Go and see him pick by himself what he learned. If all examples were red and pointed up, he sends a
+  small blue upside-down triangle away and stays hungry. Skill 1.G.A.1-1 (and maybe 3.G.A.1-1).
+
+## Teach Bobo (teachbobo.js), my bonus world, 2 games
+- What Is a Triangle? (1.G.A.1-1), Squares, Too! (3.G.A.1-1).
+- plan line: Pip | teachbobo | Teach Bobo | A baby monster learns only from the shapes the child feeds him. His thought bubble shows what he believes; a shape that is different pops an idea. Then he takes a test by himself and does exactly what he was taught. | 1.G.A.1-1 3.G.A.1-1
+- What he believes is worked out from what he ate, nothing is staged. Every test holds at least one shape that shows each possible slip (the shell checks that).
+- Weak: "Squares, Too!" says rhombus and quadrilateral, long words for a grade 3 reader; the bubble and the voice carry them. The words on the badges are small on a phone (3.4 units), the little pictures on them help.
+- Weak: after a second miss the lesson starts before Bobo has finished his test.
+- Tap Bobo for a giggle; every fifth time he hiccups.
