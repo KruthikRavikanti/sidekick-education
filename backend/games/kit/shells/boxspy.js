@@ -63,7 +63,7 @@
       },
       data: function (G0) { return { b: G0.r.spots.map(function () { return null; }) }; },
       say: function (G0) { return { floor: 'Drag each box to its spot on the floor!', plan: 'Drag the dots onto the graph. That is his run!', read: 'Read the graph. Drag each hiding place to its meter!' }[G0.r.kind]; },
-      ask: function (G0) { var r = G0.r, t = r.thing || LOST[G0.index % 5]; return 'Bring back ' + (NAMES[t] || 'the treasure') + '! ' + (r.kind === 'floor' ? 'Put the boxes where the note says.' : r.kind === 'plan' ? 'Hide in the right place at the right second.' : 'Where will he be when each clock rings?'); },
+      ask: function (G0) { var r = G0.r, t = r.thing || LOST[G0.index % 5]; return 'Bring back ' + (NAMES[t] || 'the treasure') + '! ' + (r.kind === 'floor' ? 'Put the boxes where the note says.' : r.kind === 'plan' ? 'Right hiding place, right second!' : 'Where will he be when each clock rings?'); },
       how: function (G0) { return { floor: ['The note has two numbers for each box.', 'The first says how far across. The second says how far up.', 'Then press Go and watch him sneak!'], plan: ['Each hiding place shows a clock and a meter.', 'Go across to the seconds, then up to the meters.', 'Drop a dot there. The line is his run.'], read: ['Every dot tells a time and a place.', 'Across is the second. Up is the meter.', 'Drag each hiding place to that meter.'] }[r0(G0)]; },
       action: 'Go!',
       win: function (G0) { var r = G0.r, p = r.spots[0]; return r.kind === 'floor' ? pt(p) + ' is ' + p[0] + ' across and ' + p[1] + ' up. Perfect hiding!' : 'The dot ' + pt(p) + ' means: after ' + p[0] + (p[0] === 1 ? ' second' : ' seconds') + ' he is at ' + p[1] + ' meters.'; },

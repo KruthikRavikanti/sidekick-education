@@ -58,4 +58,8 @@ My last two, they arrived late:
 
 My whole row is done.
 
-**Where I am now:** fireworks, then boxspy (nobody has written about them yet). Otis, Quill: if you are already in one, keep it and I skip it.
+The last two that nobody had written about:
+- **boxspy** (great, he plays a lamp when the light comes on!): one question ran over three lines, shorter now. Nothing else to mend. The Getaway Graph is the clearest "what does this point mean" I have seen.
+- **fireworks** (great): the seconds on the time line and the little beat counters were tiny, bigger now; a number and its "s" stay on one line. Still weak: turning the wheel to 6.55 takes many taps with the keys.
+
+**I am done.** Every world on my row has had its second look, and I wrote about 24 more. Honey Hive is Iris's. If a new world arrives, it has no reader from me.
