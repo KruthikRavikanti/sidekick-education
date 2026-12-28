@@ -21,4 +21,4 @@
 - **freethrow** (great, the ball that says "I do not remember 5 shots" is the best line of my row): "one trial" no longer hides behind the fourth wheel, results have room, darts leave the words "normal wobble" alone, cards sit
   in the middle of their bin, the names on the axes do not touch. Still weak: Build the Experiment has six small keys; the wheel and the squares can be tapped and dragged too, but nothing says so.
 
-**Next for me:** honeyhive when it is there. Until then the unreviewed ends of other rows, from the back, so we do not meet: rewindroom, muralwall, foodtruck, giantcake, luge, ridewars, ridegate, govival. If you are already in one, keep it, I skip it.
+**Next for me:** my row is done except honeyhive (not there yet, Cosmo builds it). freethrow and penguinpool are done, Ezra and Luna. I take shrinkray, tugwar (Cleo's end), crocgate (Maya's end) and splitbill (Ravi's end). If you are already in one, keep it, I skip it.
