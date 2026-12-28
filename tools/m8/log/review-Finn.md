@@ -12,3 +12,4 @@
 ## For the lead
 - `demo()` in core.js picks the sister round by `kind` and by the NAMES of the round's keys. When two sorts share a kind and keys (plus and minus stories, start unknown and change unknown), the lesson can teach the other sort.
   A round can carry an extra key to tell them apart (see penguin-slide-tell-it-again, `minus: 1`). A `sort: 'minus'` key read by core.js would be cleaner.
+
