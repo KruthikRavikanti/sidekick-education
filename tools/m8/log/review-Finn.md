@@ -11,8 +11,13 @@
 - **dwarfmine** (great, Smash the Big Ones is the best zeros lesson I have seen): Full Crates had an empty floor under the board. Now the carts are bigger and whoever ordered the gems waits there: a dragon who falls asleep on
   them, a king in his bathtub, a giant (only his boots fit in the mine), a cake that goes crunch, the moon. A swipe used to tip the ones carts wherever you swiped, now it tips the cart under your finger. The lesson after two misses in
   Smash showed a sum without zeros, now it shows one with zeros. Still weak: the gems in Line Up the Trains are small with five tracks.
+- **loopstation** (great, you can hear why 1/7 repeats): two questions ran over the edge of the card, now two lines. "Two tapes with no labels" had labels. Peel the Tails said "Do the tails match? Not yet." while both tapes were
+  the very same, now it says to slide the top one. Little words are bigger and out of the needle's way. Dry jokes for the wins ("All filed. π asked for a bigger crate."). A decimal that ends now gets a lesson with one that ends.
+  Still weak: 3 leftovers in a row is a lot of tapping for {1/7}.
 
 ## For the lead
+- **Please fix in kit.js, it touches every game with a fraction in `win` or `why`:** the green and orange answer bar is a flex box, so a line such as `{3/11} loops, √2 never loops. Only ...` falls apart into columns.
+  In `Game.prototype.feedback` write `this.back.innerHTML = '<span>' + rich(text || '') + '</span>'` (keep it empty when there is no text). See Loop Station: Never the Same Twice, round 4, after a win.
 - `demo()` in core.js picks the sister round by `kind` and by the NAMES of the round's keys. When two sorts share a kind and keys (plus and minus stories, start unknown and change unknown), the lesson can teach the other sort.
   A round can carry an extra key to tell them apart (see penguin-slide-tell-it-again, `minus: 1`). A `sort: 'minus'` key read by core.js would be cleaner.
 

@@ -9,7 +9,7 @@ Sidekick.game(Sidekick.shell({
   hints: ["Try every drum size. Do all the rows ever match?", "A tape that stops has an end. A tape that goes on without matching rows never loops."],
   tag: "pi_is_exactly_3_14",
   rounds: [
-    { kind: "rack", tapes: ["3/11", "√2"], trap: ["loop", "end"], ask: "Two tapes with no labels came in. Does each one end, loop, or never loop?" },
+    { kind: "rack", tapes: ["3/11", "√2"], trap: ["loop", "end"], ask: "Two new tapes! Does each one end, loop, or never loop?" },
     { kind: "rack", tapes: ["0.75", "π"], trap: ["end", "end"], ask: "A baker sold us these two. Does each one end, loop, or never loop?" },
     { kind: "twin", tapes: ["π", "3.14"], trap: 9, ask: "A fan swears that π is exactly 3.14. Play both and find where they part." },
     { kind: "rack", tapes: ["0.1010010001…", "√9", "1/7"], trap: ["never", "never", "loop"], ask: "A box of odd ones. Does each tape end, loop, or never loop?", why: "√9 is exactly 3. A root that comes out even is rational." },
