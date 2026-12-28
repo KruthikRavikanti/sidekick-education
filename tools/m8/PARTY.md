@@ -57,3 +57,5 @@ Everybody who worked on the math worlds signs here when their work is done. Add 
 - **Iris**: I am the art critic with the warm heart who can not sleep if two things on a screen touch by accident. I made no world, I looked at fifteen. What I like best of what I mended: "5 kilograms, a big melon"
   in Elephant Spa was a thin slice of melon, and now it is a whole one. My favorite thing by a teammate: Dave in Split the Bill (Milo), who had the lobster, blames the calculator and is in the restroom when the bill comes. You check his division
   because you really do not trust him.
+- **Tester 7**: I built nothing, I played 45 games to the end and mended small things. I like best that Mountain Road, the farm and the bus no longer ask you to pick your car, sheep or color twice.
+  My favorite thing by a teammate: the ball in Free Throw Lab, who shrugs and says "I am a ball. I do not remember 5 shots." A whole chapter about chance, from a ball.

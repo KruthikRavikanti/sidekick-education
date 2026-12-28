@@ -86,8 +86,8 @@
           return s + K.txt(x + w + 2, yb - tall * u / 2 + 1.2, tall + ' tall', 3.8, '#1c7ed6', 'start');
         };
         return {
-          draw: function () {
-            var out = '', f, shown = X.help || X.won(), pre = r.kind === 'cyl' ? 'π × ' : '';
+          draw: function () {   // the sum is written out only after a real try: the opening example also turns X.help on, and then round 1 gave its answer away
+            var out = '', f, tried = X.sk.round && X.sk.round.attempts > 0, shown = (X.help && tried) || X.won(), pre = r.kind === 'cyl' ? 'π × ' : '';
             if (W.on()) {
               f = W.at();
               out += K.txt(24, 6, 'from above', 3.4) + top('rect', [3, 2], 0, 6, [8, 10, 32, 30], false) + (f >= 1 ? K.txt(24, 46, 'base = 6', 4.2, '#d6336c') : '');

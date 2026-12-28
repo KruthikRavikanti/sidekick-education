@@ -75,25 +75,24 @@
     function build(o, index, solo, name, demo) {   // demo: a round the hand plays in a lesson. Full help, and nothing in it is counted
       var r = read(o, name), onDone = null, onMissed = null;
       var teach = demo ? 2 : solo ? 0 : (o.teach == null ? (index === 0 ? 2 : index === 1 ? 1 : 0) : +o.teach);
-      var gate = index === 0 && !solo && !demo && spec.play !== false;      // free play before the first question
+      var gate0 = index === 0 && !solo && !demo && spec.play !== false, opened = false, again = false;      // free play before the first question
       var stop = STOPS[index % STOPS.length];
       var hints = solo ? [] : (Array.isArray(o.hints) ? o.hints : o.hint ? [o.hint] : Array.isArray(spec.hints) ? spec.hints : spec.hint ? [spec.hint] : []);
       if (!solo && !hints.length) fail('bus', name + ' is a guided round with no hint');
       var tag = str(o.tag || spec.tag || 'known_slip');
       var askText = str(o.ask || (r.on ? (r.a ? r.a + ' on the bus. ' + r.b + ' hop on. How many now?' : r.b + ' hop on. How many now?') : r.a + ' on the bus. ' + r.b + (r.b === 1 ? ' hops' : ' hop') + ' off. How many now?'));
-      var steps = function (n) { return (gate ? [{ tap: 'bell' }] : []).concat(r.on ? [{ tap: 'line', times: r.b }] : new Array(r.b + 1).join('.').split('').map(function () { return { tap: 'hop' }; }), [{ tap: 'more', times: n }]); };
-      var L = teachIt(r);
+      var steps = function (n) { return (gate0 && !again ? [{ tap: 'bell' }] : []).concat(r.on ? [{ tap: 'line', times: r.b }] : new Array(r.b + 1).join('.').split('').map(function () { return { tap: 'hop' }; }), [{ tap: 'more', times: n }]); };
+      var L = teachIt(r), TODO = r.on ? 'Tap the line. Riders hop on!' : 'Tap the ones with a bell. They hop off!';
       return {
         demo: !!demo, askNow: function () { return askText; }, how: L.how, lines: L.lines,
         id: 'stop' + (index + 1), phase: solo ? 'solo' : 'guided', action: 'Drive!', scene: 'paper', height: 126,
         say: o.say || (solo ? 'Last stop. You drive!'
-          : gate ? 'Pick a color. Then ring the bell!'
-          : r.on ? 'Tap the line. Riders hop on!'
-          : 'Tap the ones with a bell. They hop off!'),
+          : gate0 ? 'Choose a color and ring the bell! ' + TODO : TODO),
+        comeBack: function () { if (!opened) return; again = this.back = true; if (!o.say) this.say = TODO; },   // after a lesson the opening step is not asked again, if the child has done it
         hints: hints.slice(0, 3),
         win: solo ? '' : str(o.win || (r.on ? 'Yes! ' + r.a + ' + ' + r.b + ' = ' + r.ans + '.' + (r.ans > 10 ? ' Ten and ' + (r.ans - 10) + '.' : '') : 'Yes! ' + r.a + ' − ' + r.b + ' = ' + r.ans + '.')),
         setup: function (stage, sk) {
-          var moved = 0, n = 0, won = false, wave = 0, started = !gate, counted = false, short = 0, loud = false, air = {}, k, BX = 2, BY = 27, PITCH = 8, WIN = 7.2;
+          var gate = gate0 && !again, moved = 0, n = 0, won = false, wave = 0, started = !gate, counted = false, short = 0, loud = false, air = {}, k, BX = 2, BY = 27, PITCH = 8, WIN = 7.2;
           var ride = function () { return r.on ? r.a + moved : r.a - moved; }, done = function () { return moved === r.b; };
           var face = function (i) { return CROWDS[crowd][i % 10]; };
 
@@ -196,7 +195,7 @@
           // free play: a big bell sits where the ticket machine will be
           var bell = gate ? stage.sprite({ id: 'bell', html: '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:2cqw;background:#ffd45c;border:.4cqw solid ' + K.EDGE + ';border-radius:99px;box-shadow:0 1cqw 0 ' + K.EDGE + ';font:700 4.6cqw/1 Fredoka,sans-serif;color:' + INK + ';cursor:pointer"><span style="font-size:6.4cqw;animation:sk-wiggle .9s ease-in-out infinite">🔔</span>Ring the bell!</div>', w: 76, h: 13, x: 50, y: 115.5, z: 12, label: 'Ring the bell to start the route', tap: function () {
             if (started) return;
-            started = true; bell.hide(); dots.forEach(function (d) { d.hide(); }); dial.show(); less.show(); more.show(); sound('ding'); feel('👀'); ask.set(askText); draw(); line.pop(); busSp.pop();
+            started = opened = true; bell.hide(); dots.forEach(function (d) { d.hide(); }); dial.show(); less.show(); more.show(); sound('ding'); feel('👀'); ask.set(askText); draw(); line.pop(); busSp.pop();
           } }) : null;
           if (gate) { dial.hide(); less.hide(); more.hide(); }
 

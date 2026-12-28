@@ -50,21 +50,22 @@
     function build(o, index, solo, name, demo) {   // demo: a round the hand plays in a lesson ('how' opens the game, 'why' teaches). Full help, and nothing in it is counted
       var r = read(o, name, index), onDone = null, onMissed = null;
       var teach = demo ? 2 : solo ? 0 : (o.teach == null ? (index === 0 ? 2 : index === 1 ? 1 : 0) : +o.teach);
-      var gate = index === 0 && !solo && !demo && spec.play !== false;
+      var gate0 = index === 0 && !solo && !demo && spec.play !== false, opened = false, again = false, TODO = 'Tap the valley it will roll to.';
       var hints = solo ? [] : (Array.isArray(o.hints) ? o.hints : o.hint ? [o.hint] : Array.isArray(spec.hints) ? spec.hints : spec.hint ? [spec.hint] : []);
       if (!solo && !hints.length) fail('hills', name + ' is a guided round with no hint');
       var tag = str(o.tag || spec.tag || 'known_slip');
       var askText = str(o.ask || (r.n + '. Where will it roll?'));
-      var steps = function (v) { return (gate ? [{ tap: 'pick1' }, { tap: 'car', times: 3 }] : []).concat([{ tap: 'v' + (r.valleys.indexOf(v) + 1) }]); };
+      var steps = function (v) { return (gate0 && !again ? [{ tap: 'pick1' }, { tap: 'car', times: 3 }] : []).concat([{ tap: 'v' + (r.valleys.indexOf(v) + 1) }]); };
       var L = teachIt(r);
       return {
         demo: !!demo, askNow: function () { return askText; }, how: L.how, lines: L.lines,
         id: 'road' + (index + 1), phase: solo ? 'solo' : 'guided', action: 'Let go!', scene: 'paper', height: 112,
-        say: o.say || (solo ? 'Last road. You can do it!' : gate ? 'Pick a car. Rev it! Then guess where it rolls.' : 'Tap the valley it will roll to.'),
+        say: o.say || (solo ? 'Last road. You can do it!' : gate0 ? 'Pick a car. Rev it, then guess where it rolls!' : TODO),
+        comeBack: function () { if (!opened) return; again = this.back = true; if (!o.say) this.say = TODO; },   // after a lesson the opening step is not asked again, if the child has done it
         hints: hints.slice(0, 3),
         win: solo ? '' : str(o.win || (r.n % r.step === r.step / 2 ? 'Yes! Halfway rolls forward, to ' + r.ans + '.' : 'Yes! ' + r.n + ' is closer to ' + r.ans + '.')),
         setup: function (stage, sk) {
-          var step = gate ? 0 : 2, revs = 0, pick = null, won = false, wave = 0, help = false, at = r.n, k, BASE = 76, AMP = 20;
+          var gate = gate0 && !again, step = gate ? 0 : 2, revs = 0, pick = null, won = false, wave = 0, help = false, at = r.n, k, BASE = 76, AMP = 20;
           var started = function () { return step === 2; }, fog = function () { return teach < 1 && !help; };
           var X = function (v) { return 10 + (v - r.start) / (4 * r.step) * 80; };
           var Y = function (v) { return fog() ? BASE - AMP * 0.5 : BASE - AMP * (1 - Math.cos(2 * Math.PI * (v - r.start) / r.step)) / 2; };
@@ -90,7 +91,7 @@
           var carSp = stage.sprite({ id: 'car', emoji: CARS[car], size: 8.6, x: X(r.n), y: Y(r.n) - 5, z: 7, hidden: gate, label: 'The car', tap: function (sp) {
             if (step !== 1) { if (started() && !won) { sp.pop(); sound('toot'); } return; }
             revs += 1; sp.shake(); sound('chop'); stage.burst(X(r.n) - 5, Y(r.n) - 4, ['💨']);
-            if (revs >= 3) { step = 2; sound('ding'); feel('😀'); signs.forEach(function (s) { s.show(); }); ask.set(askText); } draw();
+            if (revs >= 3) { step = 2; opened = true; sound('ding'); feel('😀'); signs.forEach(function (s) { s.show(); }); ask.set(askText); } draw();
           } });
           var signs = [], signHtml = function (v) { var on = pick === v; return '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;background:' + (on ? '#ffd45c' : '#ffffff') + ';border:.4cqw solid ' + K.EDGE + ';border-radius:2.4cqw;box-shadow:0 .8cqw 0 ' + K.EDGE + ';font:700 ' + (r.step === 100 ? 3.8 : 4.4) + 'cqw/1 Fredoka,sans-serif;color:' + INK + ';cursor:pointer">' + (on ? '<span style="font-size:3.4cqw;line-height:1">🚩</span>' : '') + v + '</div>'; };
           r.valleys.forEach(function (v, i) {

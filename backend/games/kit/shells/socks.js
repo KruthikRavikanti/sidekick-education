@@ -71,8 +71,9 @@
           X.key('pair', '+ pair', 20, 30, true, 'Hang up two more socks, as a pair', add(2), 4.4, 99.5, 11); X.key('one', '+ 1 sock', 53, 30, true, 'Hang up one more sock', add(1), 4.4, 99.5, 11);
           X.key('undo', '↩', 84, 16, false, 'Take the last socks back down', function () { if (!d.h.length) { no(); return; } d.n -= d.h.pop(); sound('tick'); }, 5.6, 99.5, 11);
           var pickPar = function (p) { return function () { d.par = p; d.moved = true; sound('tick'); }; };
-          X.key('even', wordy ? 'EVEN: all in pairs' : 'EVEN', 27, 44, false, 'Say the number is even', pickPar('even'), wordy ? 3.5 : 4.6, 113, 11);
-          X.key('odd', wordy ? 'ODD: one left over' : 'ODD', 73, 44, false, 'Say the number is odd', pickPar('odd'), wordy ? 3.5 : 4.6, 113, 11);
+          var EV = wordy ? 'EVEN: all in pairs' : 'EVEN', OD = wordy ? 'ODD: one left over' : 'ODD', kf = wordy ? 3.5 : 4.6;
+          var evenKey = X.key('even', EV, 27, 44, false, 'Say the number is even', pickPar('even'), kf, 113, 11);
+          var oddKey = X.key('odd', OD, 73, 44, false, 'Say the number is odd', pickPar('odd'), kf, 113, 11);
         }
         X.play({ emoji: '🧺', size: 18, x: 50, y: 60, label: 'The laundry basket', onTap: function () { st.burst(50, 48, ['🫧']); } });
         var sock = function (x, y, size) { return '<text x="' + x + '" y="' + y + '" font-size="' + (size || 7.8) + '" text-anchor="middle">' + (X.pick() || '🧦') + '</text>'; };
@@ -97,6 +98,7 @@
           draw: function () {
             var txt = '', sub = '', pairs = Math.floor(d.n / 2), show = X.teach >= 2 || X.help;
             pic.set({ html: X.started() ? (r.twins ? twins() : line()) : '', w: 92, h: 50 });
+            if (evenKey) { evenKey.set({ html: K.tile(EV, d.par === 'even', kf), w: 44, h: 11 }); oddKey.set({ html: K.tile(OD, d.par === 'odd', kf), w: 44, h: 11 }); }   // the pressed one lights up
             if (r.twins) txt = show ? d.l + ' + ' + d.r + ' = ' + (d.l + d.r) : X.teach >= 1 ? '? + ? = ' + r.n : d.l + ' and ' + d.r;
             else { txt = 'socks: ' + d.n + (d.par ? '   →   ' + d.par.toUpperCase() : ''); sub = show && d.n ? pairs + (pairs === 1 ? ' pair' : ' pairs') + (d.n % 2 ? ' and 1 left over' : ', none left over') : ''; }
             note.set({ html: X.started() ? '<div style="width:100%;height:100%;display:grid;place-items:center;text-align:center;font:700 4.6cqw/1.1 Fredoka,sans-serif;color:' + INK + '"><div>' + txt + (sub ? '<div style="font:600 3.3cqw/1.2 Fredoka,sans-serif;color:#5a6b7b">' + sub + '</div>' : '') + '</div></div>' : '', w: 90, h: 11 });
