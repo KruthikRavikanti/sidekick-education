@@ -14,6 +14,6 @@ Sidekick.game(Sidekick.shell({
     { hunt: 3, hint: "Try the wall one column wider. Does somebody lose a partner?" },
     { add: [6, 8], hint: "Each number is made of pairs. Cut so every pair is split." },
     { cut: 6, n: 4 },
-    { alt: [{ cut: 8, n: 6 }, { cut: 4, n: 8 }, { cut: 6, n: 8 }, { add: [4, 10] }, { hunt: 5 }] }
+    { alt: [{ cut: 8, n: 6 }, { cut: 4, n: 8 }, { cut: 6, n: 8 }, { add: [4, 10] }] }
   ],
 }));

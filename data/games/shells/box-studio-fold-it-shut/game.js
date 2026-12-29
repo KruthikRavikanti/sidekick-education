@@ -20,7 +20,6 @@ Sidekick.game(Sidekick.shell({
       ask: "Now a pyramid with a square floor. Finish the net.", hint: "Every wall of a pyramid leans in to one tip." },
     { alt: [
       { solid: "box", u: 12, o: [26, 82], fixed: [[1, 1, 1, 1], [1, 0, 1, 1], [0, 0, 1, 1], [2, 1, 1, 1]], loose: [{ s: [1, 1], home: [14, 46] }, { s: [1, 1], home: [84, 84] }], solve: [[0, 2.5, 2.5], [1, 3.5, 2.5]], trap: [[0, 0.5, 1.5], [1, 2.5, 0.5]], ask: "Two squares are loose. Make a net that folds into a cube." },
-      { solid: "box", u: 8.6, o: [8, 78], fixed: [[1, 1, 3, 2], [1, 0, 3, 1], [1, 3, 3, 1], [0, 1, 1, 2]], loose: [{ s: [1, 2], home: [62, 88] }, { s: [3, 2], home: [78, 40] }, { s: [2, 2], home: [82, 84] }], solve: [[0, 4.5, 2], [1, 2.5, 5]], trap: [[0, 4.5, 2], [2, 6, 2]], ask: "Two sides of this box are missing. Find them and hang them." },
-      { solid: "wedge", u: 12, o: [20, 86], fixed: [[0, 1.5, 3, 1.5], [0, 0, 3, 1.5], [0, 3, 3, 1.5], [[0, 1.5], [0, 3], [-1.299038, 2.25]]], loose: [{ tri: [1.5, 1.299038], home: [86, 44] }, { s: [1.5, 1.5], home: [86, 74] }], solve: [[0, 3.433013, 2.25]], trap: [[1, 3.75, 2.25]], ask: "This one folds into a triangular prism. Finish the net." }] }
+      { solid: "box", u: 8.6, o: [8, 78], fixed: [[1, 1, 3, 2], [1, 0, 3, 1], [1, 3, 3, 1], [0, 1, 1, 2]], loose: [{ s: [1, 2], home: [62, 88] }, { s: [3, 2], home: [78, 40] }, { s: [2, 2], home: [82, 84] }], solve: [[0, 4.5, 2], [1, 2.5, 5]], trap: [[0, 4.5, 2], [2, 6, 2]], ask: "Two sides of this box are missing. Find them and hang them." }] }
   ],
 }));
