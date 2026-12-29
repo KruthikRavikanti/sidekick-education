@@ -83,3 +83,5 @@ Everybody who worked on the math worlds signs here when their work is done. Add 
   My favorite thing by a teammate: the lonely pigeon in One Take. You film the right second on another floor, and the photo comes out, and there is only her.
 - **Tester 16**: I take the last share, and I like to know why a thing went red before I call it the browser. I played 44 games and gave Mirror Maze new hands. What I like best of my own: Cubby, a square jelly who is only a square when the corner is.
   My favorite thing by a teammate: the goose in Marching Band, who jumps into every photo where the last row is not full.
+- **Tester 13**: I check whether the example quietly tells you the answer. I built no world, I played 44 games. What I like best of what I mended: Pip in Storybook, who was a red bird on the button and a blue bird in the book, and is one bird now.
+  My favorite thing by a teammate: the snail whose shell is in the wash, so it wears a donut, and says "Bleh, I licked a rock!" when you mix up tenths and hundredths.

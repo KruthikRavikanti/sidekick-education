@@ -249,10 +249,10 @@
       }
     },
     lens: {
-      how: function (r) { return ['The thin orange beam is A. The dotted tower beside it is B.', 'Turn the lens until every tower is full.']; },
+      how: function (r) { return ['The thin orange beam is A. The dotted tower beside it is B.', 'Make them all grow until they are full. You can pull one up, too!']; },
       lesson: function (r) { return ['Look at two pairs: ' + r.A[1] + ' and ' + r.B[1] + ', ' + r.A[2] + ' and ' + r.B[2] + '.', r.k + ' × ' + r.A[1] + ' = ' + r.B[1] + ', and ' + r.k + ' × ' + r.A[2] + ' = ' + r.B[2] + '.', 'So × ' + r.k + ' fits every beam.']; },
       read: function (o, bad) { var k = o.b / o.a; if (!whole(o.a, 1, 9) || !whole(o.b, 2, 24) || !whole(k, 2, 6)) bad('needs `a` and `b`, where b is 2 to 6 times a'); return { a: o.a, b: o.b, k: k, add: o.b - o.a, A: [0, o.a, 2 * o.a, 3 * o.a], B: [0, o.b, 2 * o.b, 3 * o.b] }; },
-      data: function () { return { m: 1, p: 0 }; }, say: 'Set one lens for every beam. Fill all the B towers.', action: 'Shine it!', ask: 'Grow every A beam into its B tower. One rule for all!',
+      data: function () { return { m: 1, p: 0 }; }, say: 'Pull a tower up. All of them grow! Fill every B tower.', action: 'Shine it!', ask: 'Grow every A beam into its B tower. One rule for all!',
       win: function (r) { return 'B is always ' + r.k + ' times A. It works every time!'; }, why: function (r) { return '+ ' + r.add + ' fits one pair only. Find a rule that fits them all.'; },
       steps: function (r, slip) { return slip ? [{ tap: 'pMore', times: r.add }] : [{ tap: 'mMore', times: r.k - 1 }]; }, check: function (r, d) { return d.m === r.k && d.p === 0; }, trap: function (r, d) { return d.m === 1 && d.p === r.add; },
       scene: function (X, V) {
@@ -260,6 +260,10 @@
         var go = function (k, dv, lo, hi) { return function () { var v = d[k] + dv; if (v < lo || v > hi) { sound('no'); return; } d[k] = v; d.moved = true; look = false; sound(k === 'm' ? 'ding' : 'pop'); if (r.A.every(function (a, i) { return a * d.m + d.p === r.B[i]; })) fx.boom(st, 'ring', 50, 60, { size: 2, colors: ['#ffe27a'] }); }; };
         X.key('mLess', '−', 8.4, 12.6, false, 'Fewer times', go('m', -1, 1, 6), 6, 110); X.key('mMore', '+', 40, 12.6, true, 'More times', go('m', 1, 1, 6), 6, 110); X.key('pLess', '−', 60, 12.6, false, 'Add less', go('p', -1, 0, 20), 6, 110); X.key('pMore', '+', 91.600, 12.6, true, 'Add more', go('p', 1, 0, 20), 6, 110);
         var h0 = 0, p0 = 0, knob = function (k, x, lo, hi, per) { K.touch(st, { x: x, y: 103, w: 17, h: 14, z: 12, relative: true, dir: 'h', on: function () { return X.started() && !X.won(); }, start: function (p) { h0 = d[k]; p0 = p; }, value: function () { return d[k]; }, want: function (px, py) { return clip(h0 + Math.round((px - p0[0] + p0[1] - py) / per), lo, hi); }, set: function (v) { d[k] = v; d.moved = true; look = false; sound('tick'); X.say(X.askFor()); X.draw(); st.changed(); } }); }; knob('m', 15.700, 1, 6, 5); knob('p', 67.300, 0, 20, 2.4);
+        // hands on the towers: pull any tower up. It grows by whole copies of its own A, and every other tower follows the same rule
+        var pull = 3, topOf = function () { return base - Math.min(62, (r.A[pull] * d.m + d.p) * u); };
+        K.touch(st, { x: 12, y: 34, w: 86, h: 58, z: 7, dir: 'v', on: function () { return X.started() && !X.won(); }, at: function () { return [CX(pull) + 1, Math.min(base - 3, topOf() + 3.6)]; }, start: function (p) { var i = Math.round((p[0] - 23) / 21.5); pull = clip(i, 1, 3); },
+          value: function () { return d.m; }, want: function (px, py) { return clip(Math.round((base - d.p * u - py) / (r.A[pull] * u)), 1, 6); }, inc: 'mMore', dec: 'mLess' });
         var W = K.view(X, 0, 100, 100, 24, 10);
         return {
           draw: function () {
@@ -275,7 +279,7 @@
             s += D.text(11, 33, 'A', 5, XC, 'middle', INK) + D.text(17, 33, 'to', 3.4, '#ffffff', 'middle', INK) + D.text(23, 33, 'B', 5, YC, 'middle', INK); V.set(s);
             W.set(D.rect(15.4, 104, 17.6, 12, '#fffaf0', 3, 'stroke="' + XC + '" stroke-width="1"') + K.txt(24.2, 111.800, '× ' + d.m, 6.400, '#b96700') + K.txt(24.2, 121, 'times', 3.4, '#ffffff') + D.rect(67, 104, 17.6, 12, '#fffaf0', 3, 'stroke="#43c97e" stroke-width="1"') + K.txt(75.8, 111.800, '+ ' + d.p, 6.400, '#0c6b3d') + K.txt(75.8, 121, 'add', 3.4, '#ffffff'));
           },
-          point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null; return d.p ? [63, 117] : d.m < r.k ? [43, 117] : d.m > r.k ? [11, 117] : null; },
+          point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null; return d.p ? [63, 117] : d.m < r.k ? [CX(pull) + 5, Math.min(base + 2, topOf() + 9)] : d.m > r.k ? [11, 117] : null; },
           miss: function () { look = true; X.say(d.m === 1 && d.p ? '+' + d.p + ' fits one beam. What about the others?' : 'Some towers do not match. Try another lens.'); X.later(5000, function () { look = false; X.say(X.askFor()); }); },
           win: function () { X.say('Every beam fits. One rule for all!'); r.B.forEach(function (b, i) { X.sk.after(120 * i + 80, function () { fx.boom(st, 'spark', CX(i) + 1, base - b * u, { n: 14, colors: ['#ffe27a', '#ffffff'] }); }); }); }
         };

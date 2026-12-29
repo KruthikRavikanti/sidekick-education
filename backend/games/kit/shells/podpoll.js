@@ -244,9 +244,8 @@
     var of = function (f, more) { return function (G) { var v = KIND[G.r.kind][f]; return typeof v === 'function' ? v(G.r, more) : v; }; };
     return K.build('podpoll', spec, {
       picks: ['🎙️', '🦔', '🧀', '🌋', '🛸', '🦖'], pickKey: 'covers', pickLabel: 'Pick this cover', lines: ['Pick the cover of your podcast.', 'Mic check. Tap it 3 times.'], intro: 'Pick the cover of your podcast. Then check the mic!', host: '🎙️', hostLabel: 'Your co-host', emoji: '🎙️', done: 'That was a great episode.', last: 'Last question tonight. No help this time.', askSize: 4, cheerAt: [50, 40],
-      like: function (r, o) { return (o.kind || r.kind) + (o.goal || o.as || ''); },   // answers that spread out and one answer for everybody are opposite jobs
+      like: function (r, o) { return (o.kind || r.kind) + (o.goal || o.as || '') + (r.kind === 'expect' && r.one >= 0 ? '-one' : ''); },   // answers that spread out and one answer for everybody are opposite jobs
       read: function (o, name, spec) { var k = KIND[o.kind || spec.kind]; if (!k) fail('podpoll', name + ' needs kind: ' + Object.keys(KIND).join(', ')); return k.read(o, name); },
-      like: function (r) { return r.kind + (r.kind === 'expect' && r.one >= 0 ? '-one' : ''); },
       data: of('data'), say: of('say'), ask: of('ask'), action: of('action'), win: of('win'), why: of('why'), lesson: of('lesson'), how: of('how'), steps: function (G, slip) { return KIND[G.r.kind].steps(G.r, slip); }, check: function (r, d) { return KIND[r.kind].check(r, d); }, trap: function (r, d) { return KIND[r.kind].trap(r, d); }, ready: function (r, d) { var f = KIND[r.kind].ready; return f ? f(r, d) : d.moved; },
       scene: function (X) {
         var st = X.stage, V = K.view(X, 0, 26, 100, 72, 3, true), TN = K.view(X, 22, -1, 50, 9.4, 3, true), taps = 0, wob = 0, M = { tune: function () { sound('toot'); } };

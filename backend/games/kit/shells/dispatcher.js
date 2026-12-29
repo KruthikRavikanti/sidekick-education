@@ -138,7 +138,7 @@
 
     var clock = function (v) {
       if (!U.NUM) return D.rect(48.7, 23.6, 2.6, 4, '#8a5a34') + D.circ(50, 36.9, 9.7, 'rgba(60,30,10,.25)') + K.clock(v, 9.4, '#c9773a').replace('<svg ', '<svg x="40" y="26" width="20" height="20" ');
-      return D.rect(38, 28.8, 24, 15, 'rgba(60,30,10,.25)', 2) + D.rect(38, 28, 24, 15, '#c9773a', 2) + D.rect(39.4, 29.4, 21.2, 12.2, '#24303f', 1.2) + K.txt(50, 33.2, U.unit ? 'at ' + (/s$/.test(U.unit) ? U.unit.slice(0, -1) : U.unit) : 'at', 3.2, '#a9c0d6') + K.txt(50, 40, U.val(v), 6.4, '#ffe08a');
+      return D.rect(38, 28.8, 24, 15, 'rgba(60,30,10,.25)', 2) + D.rect(38, 28, 24, 15, '#c9773a', 2) + D.rect(39.4, 29.4, 21.2, 12.2, '#24303f', 1.2) + K.txt(50, 33.2, U.unit ? 'at ' + (/s$/.test(U.unit) ? U.unit.slice(0, -1) : U.unit) : 'at', 3.2, '#a9c0d6') + K.txt(50, 40, U.val(r.step % 1 ? v : Math.round(v)), 6.4, '#ffe08a');
     };
     var track = function () {
       var s = '', i, a = Math.min(r.home, d.k), b = Math.max(r.home, d.k), v, big, x, know = help(), small = function (t) { return Math.min(3.8, u / (String(t).length * 0.62 + 0.3)); };
