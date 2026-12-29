@@ -4,7 +4,7 @@
 I looked at the pictures of all 44 games. I watched the opening of 39: `intro.mjs` could not film Mini Golf, Frosting Factory only partly, and I did not film Snow Day, Lemonade, Museum Heist and Treasure Scale.
 Verdicts: `final/verdict-14.txt`, 41 games: 18 FAB, 19 GOOD, 4 MID. Lemonade, Museum Heist and Treasure Scale have their lines from the lifters, so I gave none.
 
-## Lifted (were MID, both my own work, so please let somebody else judge them too)
+## Lifted (were MID, both my own work, so please let somebody else judge them too. Sweeper 6 looked at Rocket Fuel and says FAB; Skate Ramp is still only my word)
 - **Rocket Fuel, Ten Tens:** no pumps here any more. The child pulls bars of ten into a tank with room for ten and pushes the full pile over. It closes up into one hundred of exactly the same size. The other way round a hundred opens into ten tens, because Gulp the moon worm wants just one.
   Ten left in the tens tank: the window has room for one digit, and the rocket gets the hiccups. A whole hundred for Gulp: he blows up like a balloon.
   It only opens when every round is about whole tens (`tens: 14`, or `boost` by tens). The other three games keep the pumps of tester 12.
@@ -17,6 +17,7 @@ Verdicts: `final/verdict-14.txt`, 41 games: 18 FAB, 19 GOOD, 4 MID. Lemonade, Mu
 - **Time Warp, Flip the Whole Reel:** clip 2 waits until clip 1 is stretched. The opening names the two clips by their numbers.
 - **Claw Machine, One Place for Everything:** the bread looked like a cardboard box and the blueberries were purple in a game about blue. Now a banana, a whale and trousers.
 - **Flag Shop, Big Banners:** "3 yards" and "4 yards" touched on the long strip.
+- **Taste Test, No Two Spoons:** in the last round the bowls stood on the words "left post" and "right post" (sweeper 6 saw it, I had missed it).
 All other games of these worlds were played once more after the change: clean (one seed).
 
 ## Still weak

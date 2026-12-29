@@ -268,7 +268,7 @@
           draw: function () {
             if (!X.started()) { var g = P.grad(STEEL, 'flat'); V.set(g.def + steam(50, 48, 3) + D.oval(50, 95.6, 27, 2.2, 'rgba(60,30,10,.22)') + D.rect(19, 64, 9, 6, g.url, 2.4) + D.rect(72, 64, 9, 6, g.url, 2.4) + '<path d="M25 57h50v28q0 11 -11 11h-28q-11 0 -11 -11z" fill="' + g.url + '"/>' + D.oval(50, 57, 25, 4.2, '#8a98a3') + D.oval(50, 57.6, 23, 3.2, '#ff9d5c') + (taps ? D.pic(X.pick(), 44, 56.6, 5) + (taps > 1 ? D.pic(X.pick(), 57, 57.4, 5) : '') : '') + (X.step() ? P.face(50, 73, 2.6, taps ? 'wow' : 'happy') : '')); C.set(''); return; }
             // one more bowl on the counter for every round that is done
-            for (var s = '', i = 0, n = X.index + (X.won() ? 1 : 0); i < n; i++) s += '<g' + (i === n - 1 && X.won() ? ' class="k-pop"' : '') + '>' + bowl(50 + (i - (n - 1) / 2) * 15, 123.4, 0.95, RC[i % 4], X.pick()) + '</g>'; C.set(s); H.draw();
+            for (var s = '', i = 0, n = X.index + (X.won() ? 1 : 0); i < n; i++) s += '<g' + (i === n - 1 && X.won() ? ' class="k-pop"' : '') + '>' + bowl(50 + (i - (n - 1) / 2) * (X.won() ? 15 : 12.2), 123.4, 0.95, RC[i % 4], X.pick()) + '</g>'; C.set(s); H.draw();
           },
           point: H.point, miss: H.miss, win: function () { H.win(); if (X.index === X.total - 1) fx.finale(X, RC); }
         };
