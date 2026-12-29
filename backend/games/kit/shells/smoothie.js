@@ -1,176 +1,185 @@
-/* Sidekick game shell: smoothie. It sits on core.js and the kit's public API. See KIT.md, "Game shells". */
+/* Sidekick game shell: smoothie. A smoothie bar, for adding fractions. It sits on core.js, look.js, pieces.js. See KIT.md, "Game shells".
+   Two glasses hold a pour each, the third one is empty, and all three are the same size. The same marks run across all of them.
+   The child pulls the cord: more marks come down, and the pieces get smaller. A glass smiles when a mark lands right on the top of its pour.
+   Marks that make BOTH glasses smile are a common bottom number. Now all the pieces are the same size, so they can be counted together.
+   Then a swimmer in a rubber ring is hung on the mark where the top will be. Pour! Both glasses go into the third one:
+   the swimmer floats, or it goes under (blub), or it is a long way down (splash).
+     add: [[1, 2], [1, 3]]    1/2 cup and 1/3 cup in one glass. Marks: sixths. The swimmer goes on mark 5.      trap: [5, 2] (fifths, mark 2: tops and bottoms added)
+     add: [[1, 5], [2, 5]]    the pieces are the same size already. Fifths, mark 3.                             trap: [10, 3] (the bottoms added too)
+   Any marks that land on the top are right (3/6 for 1/2), so equal fractions come for free.
+   Teaching fades. teach 2 (round 1): the pieces are numbered, the tags say 1/2 = 3/6, the hook reads out its fraction. teach 1 (round 2): tags and hook.
+   In those two rounds a pale picture shows where the pours will be (`see: true` or `false` on a round overrides this). From round 3 the child has to count.
+   Round keys: add (two fractions with bottoms from 2 to 12, adding up to 1 or less, with a common bottom of 12 or less), trap ([marks, mark of the swimmer]),
+               see, teach, ask, why, win, say, hint or hints, tag.
+   Game keys:  title, emoji, premise, outro, hint or hints, tag, bar ('sunny' or 'evening'), play (false: no blender), rounds (3 to 6). The last round may be { alt: [...] }. */
 (function () {
   'use strict';
   var S = (typeof window !== 'undefined' ? window : globalThis).Sidekick; if (!S || !S.shell) return;
-  var K = S.shell.kit, fail = K.fail, str = K.str, tile = K.tile, sound = K.sound, INK = '#054a29';
+  var K = S.shell.kit, D = K.D, P = K.P, fx = K.fx, fail = K.fail, sound = K.sound, PI = Math.PI;
+  var INK = '#3c2440', RED = '#e4413c', GREEN = '#2fa35c', BASE = 89, H = 56, WG = 18, XA = 29, XB = 50, XC = 75, bar = 'sunny';
+  var FRUIT = { '🍓': '#f2647c', '🍌': '#f7d55a', '🥭': '#f5973a', '🫐': '#8475dd', '🥝': '#97cc55', '🍑': '#f9a98d' }, LIST = ['🍓', '🍌', '🥭', '🫐', '🥝', '🍑'];
+  var NAMES = ['', '', 'halves', 'thirds', 'fourths', 'fifths', 'sixths', 'sevenths', 'eighths', 'ninths', 'tenths', 'elevenths', 'twelfths'];
+  var SWIM = [['🐥', 'chick'], ['🐸', 'frog'], ['🐧', 'penguin'], ['🐷', 'pig'], ['🐹', 'hamster'], ['🐙', 'octopus']];
+  var f2 = function (v) { return Math.round(v * 100) / 100; }, lim = function (v, a, b) { return Math.max(a, Math.min(b, v)); }, One = function (s) { return s.charAt(0).toUpperCase() + s.slice(1); };
+  var whole = function (v) { return typeof v === 'number' && v % 1 === 0; }, gcd = function (a, b) { return b ? gcd(b, a % b) : a; }, yOf = function (f) { return BASE - H * f; }, cordY = function (m) { return 36 + (m - 2) * 4.8; };
 
-  /* ------------------------------------------------------------------ smoothie
-     A smoothie bar, for adding fractions. The game starts with making a smoothie, before any math: pick a
-     fruit and run the blender. Then orders come in.
+  K.look('smoothie', { world: 'sky|none|0||bubble|4', host: '🐻', fx: 'splash', art: function (p) {
+    var t = p.top, T = p.T, eve = bar === 'evening', wall = P.grad(eve ? ['#3d2a66', '#6a3f86', '#a8578f'] : ['#ffd9a0', '#ffe7c0', '#fff3dc']), top = P.grad(eve ? ['#2f8f9d', '#1f6677'] : ['#5fcdc0', '#38a79d']), s = wall.def + top.def + D.rect(0, 0, 100, T, wall.url), i, k, x;
+    // big soft rays on the wall, tiles behind the counter
+    for (i = 0; i < 12; i++) s += D.poly([[50, t + 74], [50 + 130 * Math.cos(PI + i * PI / 12), t + 74 + 130 * Math.sin(PI + i * PI / 12)], [50 + 130 * Math.cos(PI + (i + 0.5) * PI / 12), t + 74 + 130 * Math.sin(PI + (i + 0.5) * PI / 12)]], eve ? '#ff9ecb' : '#ffffff', 'opacity="' + (eve ? 0.09 : 0.36) + '"');
+    for (i = 0; i < 4; i++) for (k = 0; k < 14; k++) s += D.rect(k * 7.4 - (i % 2 ? 3.7 : 0) + 0.3, t + 69 + i * 5, 6.8, 4.4, eve ? '#7d4a94' : k % 3 ? '#fffaf0' : '#ffeccb', 0.7, 'opacity=".75"');
+    if (eve) { s += D.path('M0 ' + (t - 8) + 'Q25 ' + (t + 2) + ' 50 ' + (t - 6) + 'T100 ' + (t - 8), 'none', 'stroke="#2a1848" stroke-width=".6"'); for (i = 0; i < 12; i++) { x = 4 + i * 8.4; s += D.circ(x, t - 4.6 + Math.sin(x / 16) * 2.4, 2.6, ['#ffd45c', '#ff8ac2', '#7fe0ff'][i % 3], 'opacity=".3"') + D.circ(x, t - 4.6 + Math.sin(x / 16) * 2.4, 1.1, ['#ffe9a8', '#ffc4e2', '#d1f6ff'][i % 3]); } }
+    else { s += D.path('M0 0h100v' + (t - 9) + 'q-5 5 -10 0t-10 0 -10 0 -10 0 -10 0 -10 0 -10 0 -10 0 -10 0 -10 0z', '#ff8d6b') + D.path('M0 0h100v' + (t - 13) + 'q-5 5 -10 0t-10 0 -10 0 -10 0 -10 0 -10 0 -10 0 -10 0 -10 0 -10 0z', '#ffb27f', 'opacity=".7"'); }
+    // the counter
+    s += D.rect(0, t + 86, 100, T, top.url) + D.rect(0, t + 85.4, 100, 2.2, eve ? '#e9b7d6' : '#fffaf0') + D.rect(0, t + 87.6, 100, 0.9, 'rgba(40,20,50,.18)'); for (i = 0; i < 6; i++) s += D.oval(10 + i * 17, t + 106 + (i % 2) * 5, 9, 0.7, '#ffffff', 'opacity=".13"');
+    return s;
+  } });
 
-       add: [[a, b], [c, d]]    "1/2 cup and 1/3 cup. How full?" Two pours go into one tall jug, one on top of the
-                                other. The jug has a ruler the child re-rules (halves, thirds ... twelfths) and a
-                                clip that slides up and down the marks. The answer is where the clip sits: the clip
-                                has to be at the top of the smoothie. Nothing is typed.
+  // a glass, one cup high up to its line. It stands on (0, 0). o.layers: [[how much, color], ...], o.mood, o.face
+  var glass = function (x, y, o) {
+    var w = WG, id = 'sg' + (glass.n = (glass.n || 0) + 1), d = 'M' + -w / 2 + ' ' + (-H - 2.6) + 'V-3q0 3 3 3h' + (w - 6) + 'q3 0 3 -3V' + (-H - 2.6), s = '', at = 0;
+    s += '<clipPath id="' + id + '"><path d="' + d + 'z"/></clipPath>' + D.path(d + 'z', bar === 'evening' ? 'rgba(255,250,255,.72)' : 'rgba(255,255,255,.5)') + '<g clip-path="url(#' + id + ')">';
+    (o.layers || []).forEach(function (l) { var h = l[0] * H, y0 = o.pour ? -H - 2.6 + at : -at - h; if (h > 0.05) s += D.rect(-w / 2, y0, w, h + (o.pour ? 0 : 0.4), l[1]) + D.rect(-w / 2, y0, w, Math.min(1, h), P.light(l[1], 0.45)) + D.circ(-4 + (at * 7) % 9, y0 + h * 0.55, Math.min(1, h * 0.16), P.light(l[1], 0.35), 'opacity=".8"') + D.circ(5 - (at * 5) % 8, y0 + h * 0.3, Math.min(0.7, h * 0.12), P.light(l[1], 0.35), 'opacity=".8"'); at += h; });
+    s += '</g>' + (o.inner || '') + D.path(d, 'none', 'stroke="' + (o.glow || '#8a7a9c') + '" stroke-width="' + (o.glow ? 1.1 : 0.7) + '"') + D.line(-w / 2 + 2, -H + 3, -w / 2 + 2, -7, '#ffffff', 1, 'opacity=".75"') + (o.face ? P.at(0, -8.2, 1.05, P.face(0, 0, 1, o.face)) : '');
+    return '<g transform="translate(' + f2(x) + ' ' + f2(y) + ')' + (o.turn ? ' rotate(' + f2(o.turn) + ')' : '') + (o.s ? ' scale(' + f2(o.s) + ')' : '') + '">' + (o.turn ? '' : D.oval(0, 0.3, w * 0.56, 1, 'rgba(40,20,50,.22)')) + s + '</g>';
+  };
+  // a swimmer in a rubber ring, its water line at y
+  var swimmer = function (e, x, y, o) {
+    o = o || {}; var i, ring = '', s = '<g transform="translate(' + f2(x) + ' ' + f2(y) + ')' + (o.turn ? ' rotate(' + f2(o.turn) + ')' : '') + '">'; for (i = 0; i < 6; i++) ring += '<path d="M' + f2(6.6 * Math.cos(PI * i / 6)) + ' ' + f2(2.3 * Math.sin(PI * i / 6)) + 'A6.600 2.300 0 0 1 ' + f2(6.6 * Math.cos(PI * (i + 1) / 6)) + ' ' + f2(2.3 * Math.sin(PI * (i + 1) / 6)) + '" fill="none" stroke="' + (i % 2 ? '#ffffff' : RED) + '" stroke-width="2.600"/>';
+    s += '<ellipse cx="0" cy="0" rx="6.600" ry="2.300" fill="none" stroke="#b8322e" stroke-width="2.400"/>' + D.pic(e, 0, -3.6, 9.2) + ring + (o.shades ? D.pic('🕶', 0, -4.6, 6.4) : '') + (o.goo ? D.path('M-4 -6.500q-.5 -3.600 4 -3.800t4.200 3.600q-.6 2.400 -1.600 .4 -1 -1.200 -1.800 .6 -.9 2 -1.700 0 -1 -1.400 -1.600 .2 -.8 1.600 -1.500 -1z', o.goo, 'stroke="#ffffff" stroke-width=".4"') : ''); return s + '</g>';
+  };
+  var roll = function (X, ms, step, done) { if (fx.calm) { step(1); if (done) done(); return; } var t0 = null, tick = function (t) { if (!X.stage.el.isConnected) return; if (t0 == null) t0 = t; var k = Math.min(1, (t - t0) / ms); if (step(k) === false) return; if (k < 1) window.requestAnimationFrame(tick); else if (done) done(); }; window.requestAnimationFrame(tick); };
 
-     Rounds 1 and 2 pour first, so the child can see the top and has to find marks that land on it: that is what
-     a common bottom number is. From round 3 the jug is empty and the child sets the marks and the clip first, then
-     pours to find out (`see: true` or `false` on a round overrides this).
-     A miss plays out: the smoothie rises to where it really ends, above or below the clip.
-     Any marks that land on the top are right (3/6 for 1/2), so equal fractions come for free.
-     Something to keep: every order adds a cup to the row at the top.
-
-     Teaching fades. `teach: 2` (round 1): the clip reads out its fraction and each pour is labeled. `teach: 1`
-     (round 2): the clip only. After that the clip says nothing until a miss.
-
-     Round keys: add (two fractions with bottoms from 2 to 12, adding up to 1 or less, with a common bottom of 12 or less),
-                 trap ([marks, clip] in the known slip), see, teach, ask, why, win, say, hint or hints, tag.
-     Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no smoothie making), rounds (3 to 6).
-     The last round is the solo one and may be { alt: [...] }. */
-  function smoothie(spec) {
-    var rounds = Array.isArray(spec.rounds) ? spec.rounds : [];
-    if (rounds.length < 3 || rounds.length > 6) fail('smoothie', 'needs 3 to 6 rounds, got ' + rounds.length);
-    var total = rounds.length, tally = [], fruit = 0;
-    var FRUITS = [['🍓', '#f2647c'], ['🍌', '#f7d55a'], ['🥭', '#f5a03a'], ['🫐', '#7b6fd6'], ['🥝', '#93c95a'], ['🍑', '#f7a58d']];
-    var NAMES = ['', '', 'halves', 'thirds', 'fourths', 'fifths', 'sixths', 'sevenths', 'eighths', 'ninths', 'tenths', 'elevenths', 'twelfths'];
-    var whole = function (v) { return typeof v === 'number' && v % 1 === 0; };
-    var gcd = function (a, b) { return b ? gcd(b, a % b) : a; };
-
-    function read(o, name) {
-      var f = o.add, ok = Array.isArray(f) && f.length === 2;
-      if (ok) f.forEach(function (x) { if (!Array.isArray(x) || !whole(x[0]) || !whole(x[1]) || x[1] < 2 || x[1] > 12 || x[0] < 1 || x[0] >= x[1]) ok = false; });
-      if (!ok) fail('smoothie', name + ' needs `add`: [[a, b], [c, d]], two fractions less than 1');
-      var a = f[0][0], b = f[0][1], c = f[1][0], d = f[1][1], den = b * d / gcd(b, d), num = a * den / b + c * den / d, t = o.trap;
-      if (den > 12 || num > den) fail('smoothie', name + ' must add up to 1 or less, with a common bottom number of 12 or less');
-      if (!Array.isArray(t) || !whole(t[0]) || !whole(t[1]) || t[0] < 2 || t[0] > 12 || t[1] < 1 || t[1] > t[0] || t[1] * den === num * t[0]) fail('smoothie', name + ' needs a `trap`: [marks, clip] that is not the answer');
-      return { a: a, b: b, c: c, d: d, den: den, num: num, trap: t };
-    }
-    function build(o, index, solo, name, demo) {
-      var r = read(o, name), onDone = null, onMissed = null, again = false;
-      var teach = solo ? 0 : (o.teach == null ? (index === 0 ? 2 : index === 1 ? 1 : 0) : +o.teach);
-      var gate = index === 0 && !solo && !demo && spec.play !== false, see = o.see == null ? index < 2 && !solo : !!o.see;
-      var hints = solo ? [] : (Array.isArray(o.hints) ? o.hints : o.hint ? [o.hint] : Array.isArray(spec.hints) ? spec.hints : spec.hint ? [spec.hint] : []);
-      if (!solo && !hints.length) fail('smoothie', name + ' is a guided round with no hint');
-      var tag = str(o.tag || spec.tag || 'known_slip');
-      var askText = str(o.ask || ('{' + r.a + '/' + r.b + '} and {' + r.c + '/' + r.d + '} cup. How full?'));
-      var play = function (m, k) { var out = []; if (m > 2) out.push({ tap: 'marksMore', times: m - 2 }); if (k > 0) out.push({ tap: 'up', times: k }); return out; };
-      var steps = function (m, k) { return (gate && !again ? [{ tap: 'pick1' }, { tap: 'play', times: 4 }] : []).concat(play(m, k)); };
-      // the words of the opening example (`how`, what to do) and of a lesson after two misses (`lines`, why)
-      var fr = function (a, b) { return '{' + a + '/' + b + '}'; }, by = function (n) { for (var l = [], v = n; v <= r.den; v += n) l.push(v); return l.join(', '); }, cuts = r.den - 2, A = r.a * r.den / r.b, C2 = r.c * r.den / r.d, all = cuts + r.num, One = function (s) { return s.charAt(0).toUpperCase() + s.slice(1); };
-      var how = ['Two pours are in the jug. Tap + marks to cut it in equal parts.', { at: cuts, say: 'Now slide the red clip up to the top.' }];
-      var lines = r.b === r.d ? ['Both pours are ' + NAMES[r.b] + '. The pieces are the same size!', { at: 1, say: 'So cut the jug in ' + NAMES[r.b] + ' too.' }, { at: cuts, say: 'Count the pieces: ' + r.a + ' + ' + r.c + ' = ' + r.num + '.' }, { at: all, say: 'Still ' + NAMES[r.b] + '! Pouring does not make a piece smaller.' }].filter(function (l) { return cuts > 1 || l.at !== 1 || /^Count/.test(l.say); })
-        : [One(NAMES[r.b]) + ' and ' + NAMES[r.d] + '? Different sizes! Find marks that fit both.', { at: 1, say: 'Count by ' + r.b + ': ' + by(r.b) + '. By ' + r.d + ': ' + by(r.d) + '. Both hit ' + r.den + '!' }, { at: cuts, say: fr(r.a, r.b) + ' is ' + A + ' small ' + (A > 1 ? 'pieces' : 'piece') + '. ' + fr(r.c, r.d) + ' is ' + C2 + '.' }, { at: all, say: A + ' + ' + C2 + ' = ' + r.num + ' pieces. So ' + fr(r.num, r.den) + ' of the jug.' }];
-      return {
-        how: how, lines: lines, askNow: function () { return askText; }, gated: gate, comeBack: function () { again = true; this.back = true; },   // after a lesson: no opening step this time, and the help stays on
-        id: 'order' + (index + 1), phase: solo ? 'solo' : 'guided', action: see ? 'Serve!' : 'Pour!', scene: 'paper', height: 126,
-        say: o.say || (solo ? 'Last order. You can do it!' : gate ? 'Pick a fruit! Then blend it. Then change the marks. Slide the clip to the top.' : see ? 'Change the marks. Slide the clip to the top.' : 'Guess first! Set the clip, then pour.'),
-        hints: hints.slice(0, 3),
-        win: solo ? '' : str(o.win || ('Yes! {' + r.a + '/' + r.b + '} + {' + r.c + '/' + r.d + '} = {' + r.num + '/' + r.den + '}.')),
-        setup: function (stage, sk) {
-          var open = gate && !again, step = open ? 0 : 2, whirs = 0, m = 2, k = 0, moved = false, won = false, wave = 0, help = again, poured = see, k2, JX = 50, JT = 30, JH = 58, JW = 30;
-          var started = function () { return step === 2; }, B = function () { return FRUITS[(fruit + 1) % FRUITS.length]; };
-          stage.block({ x: 0, y: 0, w: 100, h: 126, color: 'linear-gradient(#fff1d6 0%, #ffe6bd 74%, #7fc9c0 74%, #68b8ae 100%)', round: 0, z: 1 });
-          stage.block({ x: 3, y: 8, w: 94, h: 15, color: 'rgba(255,255,255,.97)', border: 'border', round: 3.6, z: 4 });
-          var host = stage.sprite({ emoji: '🐻', size: 9, x: 11, y: 15.5, z: 6, float: true, label: 'The customer' });
-          var mood = stage.sprite({ emoji: '💭', size: 4.2, x: 17.5, y: 10.4, z: 7 }), feel = function (e) { mood.set({ emoji: e }).pop(); };
-          var LINES = ['Pick a fruit!', 'Blend it!'];
-          var ask = stage.label({ id: 'ask', text: started() ? askText : LINES[step], x: 58, y: 15.5, w: 72, size: 4.4, z: 5 });
-          var tell = function (text, ms) { var mine = (wave += 1); ask.set(text); sk.after(ms || 2400, function () { if (mine !== wave || won) return; ask.set(started() ? askText : LINES[step]); }); };
-          var state = stage.sprite({ id: 'state', html: '', w: 1, h: 1, x: 1, y: 1, z: 1, data: { m: 2, k: 0, moved: false, started: started() } }); state.el.style.pointerEvents = 'none';
-          var frac = function (a, b, size) { return '<span style="display:inline-flex;flex-direction:column;align-items:center;font:700 ' + size + 'cqw/1 Fredoka,sans-serif"><span>' + a + '</span><span style="width:100%;height:.35cqw;background:currentColor;margin:.25cqw 0"></span><span>' + b + '</span></span>'; };
-
-          // ---- making a smoothie: pick a fruit, then run the blender
-          var blender = stage.sprite({ id: 'play', html: '', w: 44, h: 50, x: 50, y: 58, z: 8, hidden: !open, label: 'The blender. Tap to blend.', tap: function (sp) {
-            if (step !== 1) { tell('Pick a fruit first!'); return; }
-            whirs += 1; sp.shake(); sound('chop'); stage.burst(50, 44, [FRUITS[fruit][0]]);
-            if (whirs >= 4) { step = 2; sound('yes'); feel('😋'); sp.hide(); tools.forEach(function (t) { t.show(); }); ask.set(askText); stage.burst(50, 56, ['🥤', '✨']); if (made[index].started) made[index].started(); }
-            paint();
-          } });
-          var dots = [];
-          if (open) FRUITS.forEach(function (f, i) {
-            dots.push(stage.sprite({ id: 'pick' + (i + 1), html: '<div style="width:100%;height:100%;box-sizing:border-box;border-radius:50%;background:#ffffff;border:.4cqw solid ' + K.EDGE + ';box-shadow:0 .8cqw 0 ' + K.EDGE + ';display:flex;align-items:center;justify-content:center;font-size:8cqw;line-height:1;cursor:pointer">' + f[0] + '</div>', w: 13.6, h: 13.6, x: 11.5 + i * 15.4, y: 104, z: 12, label: 'Pick this fruit', tap: function () {
-              if (step !== 0) return; fruit = i; step = 1; dots.forEach(function (d) { d.hide(); }); sound('ding'); feel('😀'); ask.set(LINES[1]); paint();
-            } }));
-          });
-
-          // ---- the jug, its ruler and the clip
-          var jug = stage.sprite({ html: '', w: 76, h: JH + 8, x: JX, y: JT + JH / 2, z: 3, hidden: open, label: 'The jug' }); jug.el.style.pointerEvents = 'none';
-          var jugHtml = function () {
-            var A = FRUITS[fruit], Bc = B(), ha = poured ? r.a / r.b * JH : 0, hb = poured ? r.c / r.d * JH : 0, i, marks = '', showClip = teach >= 1 || help;
-            for (i = 0; i <= m; i++) marks += '<span style="position:absolute;left:0;right:0;bottom:' + (i / m * JH).toFixed(3) + 'cqw;height:0;border-top:.35cqw solid rgba(5,74,41,' + (i === 0 || i === m ? 0.9 : 0.55) + ')"></span>';
-            // the name of each pour: dark on a white tag, above the marks, so it reads on every fruit
-            var lab = function (h, base, a, b) { var q = Math.min(3.6, (h - 2) / 2.5); return teach >= 2 && poured && h > 5 ? '<span style="position:absolute;left:50%;transform:translate(-50%,50%);bottom:' + (base + h / 2).toFixed(2) + 'cqw;padding:.4cqw 1.6cqw;border-radius:1.4cqw;background:#ffffff;color:' + INK + ';line-height:0">' + frac(a, b, q.toFixed(2)) + '</span>' : ''; };
-            return '<div style="position:relative;width:100%;height:100%">'
-              + '<div style="position:absolute;left:' + (38 - JW / 2) + 'cqw;top:4cqw;width:' + JW + 'cqw;height:' + JH + 'cqw;box-sizing:content-box;border:.5cqw solid ' + K.EDGE + ';border-top:none;border-radius:0 0 3cqw 3cqw;background:rgba(255,255,255,.75);overflow:hidden">'
-              + '<span style="position:absolute;left:0;right:0;bottom:0;height:' + ha.toFixed(3) + 'cqw;background:' + A[1] + ';transition:height .7s ease"></span><span style="position:absolute;left:0;right:0;bottom:' + ha.toFixed(3) + 'cqw;height:' + hb.toFixed(3) + 'cqw;background:' + Bc[1] + ';transition:height .7s ease .35s, bottom .7s ease"></span>'
-              + marks + lab(ha, 0, r.a, r.b) + lab(hb, ha, r.c, r.d) + '</div>'
-              // the clip: an arrow on the right of the jug, at mark k
-              + '<div style="position:absolute;left:' + (38 + JW / 2 + 1.2) + 'cqw;top:' + (4 + JH - k / m * JH - 4.2).toFixed(3) + 'cqw;height:8.4cqw;display:flex;align-items:center;transition:top .2s ease"><span style="width:0;height:0;border-top:2.6cqw solid transparent;border-bottom:2.6cqw solid transparent;border-right:4cqw solid #e2543f"></span><span style="min-width:8cqw;height:8.4cqw;padding:0 1.4cqw;box-sizing:border-box;border-radius:1.6cqw;background:#e2543f;color:#ffffff;display:flex;align-items:center;justify-content:center">' + (showClip ? frac(k, m, 3.4) : '') + '</span></div>'
-              + '<div style="position:absolute;left:0;width:' + (38 - JW / 2 - 1.5) + 'cqw;top:4cqw;height:' + JH + 'cqw;display:flex;align-items:center;justify-content:flex-end"><span style="padding:.3cqw 1.6cqw .4cqw;border-radius:99px;background:#ffffff;border:.35cqw solid ' + INK + ';font:700 3.2cqw/1.2 Fredoka,sans-serif;color:' + INK + '">' + NAMES[m] + '</span></div></div>';
-          };
-          var set = function (dm, dk) {
-            if (won || !started()) return;
-            var nm = m + dm, nk = dm ? 0 : k + dk; if (nm < 2 || nm > 12 || nk < 0 || nk > nm) { jug.shake(); sound('no'); return; }
-            m = nm; k = nk; moved = true; if (!see) poured = false; wave += 1; ask.set(askText); paint(); sound(dm ? 'chop' : 'tick');
-          };
-          var key = function (id, text, x, w, hot, label, fn) { return stage.sprite({ id: id, html: tile(text, hot, 4.4), w: w, h: 13, x: x, y: 104, z: 9, hidden: open, label: label, tap: fn }); };
-          var tools = [jug, key('marksLess', '− marks', 13, 22, false, 'Fewer marks on the jug', function () { set(-1, 0); }), key('marksMore', '+ marks', 37, 22, true, 'More marks on the jug', function () { set(1, 0); }),
-            key('down', '▼', 66, 15, false, 'Slide the clip down one mark', function () { set(0, -1); }), key('up', '▲', 86, 15, true, 'Slide the clip up one mark', function () { set(0, 1); })];
-          for (k2 = 0; k2 < total; k2++) stage.sprite({ id: 'star' + k2, emoji: tally[k2] === undefined ? '⚪' : '🥤', size: 3.8, x: 96.6 - (total - 1 - k2) * 5, y: 4.4, z: 6, label: 'Order ' + (k2 + 1) });
-          var mark = function (good) { if (demo) return; if (tally[index] === undefined) tally[index] = good; };
-          var hand = stage.sprite({ emoji: '👆', size: 8, x: 50, y: 50, z: 25, float: true }); hand.el.style.pointerEvents = 'none'; hand.hide();
-          var paint = function () {
-            if (open && step < 2) blender.set({ html: '<div style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;opacity:' + (step === 1 ? 1 : 0.4) + ';cursor:pointer"><div style="width:26cqw;height:30cqw;box-sizing:border-box;border:.5cqw solid ' + K.EDGE + ';border-radius:2cqw 2cqw 5cqw 5cqw;background:linear-gradient(0deg,' + FRUITS[fruit][1] + ' ' + (whirs * 25) + '%,rgba(255,255,255,.8) ' + (whirs * 25) + '%);display:flex;align-items:center;justify-content:center;font-size:11cqw;line-height:1">' + (step === 1 && whirs < 4 ? FRUITS[fruit][0] : '') + '</div><div style="width:32cqw;height:9cqw;box-sizing:border-box;border:.5cqw solid ' + K.EDGE + ';border-radius:2cqw;background:#5d6b7a;display:flex;align-items:center;justify-content:center;color:#ffd45c;font:700 4cqw/1 Fredoka,sans-serif">' + (step === 1 ? '●○○○○'.slice(0, 0) + new Array(whirs + 1).join('●') + new Array(5 - whirs).join('○') : '') + '</div></div>', w: 44, h: 50 });
-            jug.set({ html: jugHtml(), w: 76, h: JH + 8 });
-            state.data.m = m; state.data.k = k; state.data.moved = moved; state.data.started = started();
-            var at = null, need = m * r.num % r.den !== 0;
-            if (!solo && !won) {
-              if (step === 0) at = [15, 111]; else if (step === 1) at = [56, 74];
-              else if (teach >= 2 ? need : !moved) at = [41, 111];
-              else if (teach >= 2 ? k * r.den !== r.num * m : k === 0) at = [(teach >= 2 && k * r.den > r.num * m ? 66 : 86) + 3, 111];
-            }
-            if (at && !demo) { hand.show(); hand.moveTo(at[0], at[1]); } else hand.hide();
-          };
-          paint();
-
-          onMissed = function () {
-            if (won) return;
-            var mine = (wave += 1), high = k * r.den > r.num * m;
-            mark(false); help = true; feel('🤔'); host.shake(); poured = true; paint(); sound(see ? 'no' : 'tick');
-            sk.after(see ? 0 : 900, function () { if (mine !== wave || won) return; if (!see) sound('no'); });
-            ask.set(solo ? (high ? 'Too high!' : 'Too low!') : high ? 'Your clip is too high!' : 'Your clip is too low!');
-            sk.after(4400, function () { if (mine !== wave || won) return; if (!see) poured = false; paint(); ask.set(askText); });
-          };
-          onDone = function () {
-            won = true; wave += 1; help = true; poured = true; mark(sk.round.attempts <= 1); feel('😋'); hand.hide(); paint();
-            var sticker = stage.get('star' + index); if (sticker) sticker.set({ emoji: '🥤' }).pop();
-            sk.after(see ? 0 : 900, function () { sound('yes'); stage.burst(JX, JT + 10, ['🥤', '✨', FRUITS[fruit][0]]); });
-            ask.set('{' + k + '/' + m + '} cup. Slurp!');
-            if (!demo) K.cheer(stage, sk, K.streak(tally, index), 50, 30);
-            if (index === total - 1) sk.after(1900, function () { var first = tally.filter(function (x) { return x === true; }).length; ask.set('All served! ' + first + ' of ' + total + ' first try.'); stage.burst(72, 6, ['🎉', '🥤', '⭐']); sk.confetti(); });
-          };
-        },
-        check: function (stage) { var d = stage.get('state'); return !!(d && d.data.started && d.data.k > 0 && d.data.k * r.den === r.num * d.data.m); },
-        solution: function () { return steps(r.den, r.num); },
-        mistakes: [{ tag: tag, when: function (stage) { var d = stage.get('state'); return !!(d && d.data.started && d.data.m === r.trap[0] && d.data.k === r.trap[1]); },
-          say: str(o.why || (r.b === r.d ? 'The pieces are the same size. Only count how many.' : 'The pieces are different sizes. Find marks that fit both.')),
-          steps: function () { return steps(r.trap[0], r.trap[1]); } }],
-        onWin: function () { if (onDone) onDone(); },
-        onMiss: function () { if (onMissed) onMissed(); },
-        ready: function (stage) { var d = stage.get('state'); return !!(d && d.data.started && d.data.moved && d.data.k > 0); }
-      };
-    }
-    // a sister round for the opening example and for "Let's do one together": the same kind of problem with other numbers, full help, and nothing in it is counted
-    var used = [], sort = function (x) { return x.add[0][1] === x.add[1][1]; }, sister = function (i, easy) {
-      var me = used[i], list = rounds.slice(0, last), back = list.slice(0, i).reverse(), on = list.slice(i + 1), pool = easy ? on.concat(back) : back.concat((rounds[last].alt || []).filter(function (x) { return x !== me; }), on);
-      var best = pool.filter(function (x) { return sort(x) === sort(me); })[0], D = build(Object.assign({}, best || me, { teach: 2, see: true }), Math.min(i, last - 1), false, 'a lesson', true); D.same = !best; return D;
-    };
-    var last = rounds.length - 1, made = rounds.map(function (o, i) {
-      var solo = i === last, pick = solo && Array.isArray(o.alt) && o.alt.length ? S.pick(o.alt) : o;
-      if (solo && Array.isArray(o.alt)) o.alt.forEach(function (x, j) { read(x, 'the last round, variant ' + (j + 1)); });
-      used[i] = pick; return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
+  S.shell.add('smoothie', function (spec) {
+    bar = spec.bar === 'evening' ? 'evening' : 'sunny'; var fr = function (a, b) { return '{' + a + '/' + b + '}'; }, by = function (n, top) { for (var l = [], v = n; v <= top; v += n) l.push(v); return l.join(', '); };
+    return K.build('smoothie', spec, {
+      picks: LIST, pickLabel: 'Pick this fruit', lines: ['Pick a fruit!', 'Blend it! Tap 3 times.'], intro: 'Pick a fruit! Then blend it.', host: '🐻', hostLabel: 'The customer', emoji: '🥤', done: 'All served!', last: 'Last order. You can do it!', askSize: 4.4, cheerAt: [50, 31],
+      star: function () { return '🥤'; }, like: function (r) { return r.b === r.d ? 'same' : 'mixed'; },
+      read: function (o, name) {
+        var f = o.add, ok = Array.isArray(f) && f.length === 2;
+        if (ok) f.forEach(function (x) { if (!Array.isArray(x) || !whole(x[0]) || !whole(x[1]) || x[1] < 2 || x[1] > 12 || x[0] < 1 || x[0] >= x[1]) ok = false; });
+        if (!ok) fail('smoothie', name + ' needs `add`: [[a, b], [c, d]], two fractions less than 1');
+        var a = f[0][0], b = f[0][1], c = f[1][0], d = f[1][1], den = b * d / gcd(b, d), num = a * den / b + c * den / d, t = o.trap;
+        if (den > 12 || num > den) fail('smoothie', name + ' must add up to 1 or less, with a common bottom number of 12 or less');
+        if (!Array.isArray(t) || !whole(t[0]) || !whole(t[1]) || t[0] < 2 || t[0] > 12 || t[1] < 1 || t[1] > t[0] || t[1] * den === num * t[0]) fail('smoothie', name + ' needs a `trap`: [marks, mark of the swimmer] that is not the answer');
+        return { a: a, b: b, c: c, d: d, den: den, num: num, trap: t, A: a * den / b, C: c * den / d };
+      },
+      data: function () { return { m: 2, k: 0 }; },
+      say: function (G) { return 'Pull the cord until the marks fit both glasses. Then hang the ' + SWIM[G.index % 6][1] + ' where the top will be.'; },
+      ask: function (G) { var r = G.r; return fr(r.a, r.b) + ' cup and ' + fr(r.c, r.d) + ' cup in one glass. How full?'; },
+      action: 'Pour!',
+      win: function (G) { var r = G.r; return 'Yes! ' + fr(r.a, r.b) + ' + ' + fr(r.c, r.d) + ' = ' + fr(r.num, r.den) + '.'; },
+      why: function (G) { var r = G.r; return r.b === r.d ? 'The pieces are the same size. Pouring does not make them smaller. Only count how many.' : 'The pieces are different sizes. First find marks that fit both.'; },
+      how: function (G) { var r = G.r, w = SWIM[G.index % 6][1], z = r.den === 2 ? 0 : 1; return ['Pull the cord down. Stop when both glasses smile.', { at: z, say: 'Every piece is the same size now. Count ' + r.A + ' ...' }, { at: z + 1, say: '... and ' + r.C + ' more. The ' + w + ' waits at the top!' }]; },
+      lesson: function (G) {
+        var r = G.r, z = r.den === 2 ? 0 : 1, few = function (n) { return n + (n === 1 ? ' piece' : ' pieces'); };
+        if (r.b === r.d) return ['Both are ' + NAMES[r.b] + '. The pieces are the same size!', { at: z, say: 'So we only count them. ' + few(r.a) + ' here ...' }, { at: z + 1, say: '... and ' + r.c + ' more: ' + r.num + '. Still ' + NAMES[r.b] + '!' }, { at: z + 2, say: 'Pouring does not make a piece smaller. ' + fr(r.num, r.den) + ' cup.' }];
+        return [One(NAMES[r.b]) + ' and ' + NAMES[r.d] + ' are different sizes. Find marks that fit both.', { at: z, say: 'Count by ' + r.b + ': ' + by(r.b, r.den) + '. By ' + r.d + ': ' + by(r.d, r.den) + '. Both hit ' + r.den + '!' }, { at: z + 1, say: fr(r.a, r.b) + ' is ' + few(r.A) + ' now. ' + fr(r.c, r.d) + ' is ' + r.C + '.' }, { at: z + 2, say: r.A + ' + ' + r.C + ' = ' + few(r.num) + '. So ' + fr(r.num, r.den) + ' cup.' }];
+      },
+      // first the marks, then the swimmer: up over the first pour, and on over the second one
+      steps: function (G, slip) { var r = G.r, m = slip ? r.trap[0] : r.den, k = slip ? r.trap[1] : r.num, out = []; if (m !== 2) out.push({ drag: 'cord', toXY: [9, cordY(m)] }); if (!slip && r.A < k) out.push({ drag: 'swimmer', toXY: [XC + 6, yOf(r.A / m)] }); out.push({ drag: 'swimmer', toXY: [XC + 6, yOf(k / m)] }); return out; },
+      check: function (r, d) { return d.k > 0 && d.k * r.den === r.num * d.m; }, trap: function (r, d) { return d.m === r.trap[0] && d.k === r.trap[1]; }, ready: function (r, d) { return d.k > 0; },
+      scene: function (X) { return scene(X); }
     });
-    return { demo: sister, title: spec.title, emoji: spec.emoji || '🥤', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🥤', rounds: made };
-  }
-  S.shell.add('smoothie', smoothie);
+  });
+
+  var scene = function (X) {
+    var r = X.r, st = X.stage, d = X.d, memo = X.memo, o = X.G.o, see = o.see == null ? X.index < 2 && !X.solo : !!o.see, who = SWIM[X.index % 6], act = null, ids = 0, whirs = 0, spin = 0, held = '', hy = null, wig = 0; if (X.demo) see = true; memo.done = memo.done || [];
+    var e1 = LIST[memo.kind] || LIST[0], colorA = function () { return FRUIT[LIST[memo.kind]]; }, colorB = function () { return FRUIT[LIST[(memo.kind + 1) % 6]]; };
+    var Vb = K.view(X, 0, 24, 100, 84, 3), Vw = K.view(X, 0, 24, 100, 84, 2, true), Vs = K.view(X, 0, 24, 100, 100, 5), know = function () { return X.teach >= 1 || X.help; }, open = function () { return !X.solo || X.help; };
+    var fitA = function () { return d.m * r.a % r.b === 0; }, fitB = function () { return d.m * r.c % r.d === 0; }, fa = r.a / r.b, fb = r.c / r.d, top = r.num / r.den;
+    X.play({ html: '<div style="width:100%;height:100%"></div>', w: 50, h: 62, x: 50, y: 66, label: 'The blender', hand: [58, 78], onTap: function (n) { whirs = n; sound('chop'); roll(X, 420, function (k) { spin = k < 1 ? k : 0; if (X.step() === 1) X.draw(); }); fx.boom(st, 'splash', 50, 44, { n: 10 + n * 6, colors: [colorA(), P.light(colorA(), 0.4), '#ffffff'] }); if (n >= 3) memo.splat = colorA(); } });
+
+    // ---- two things to hold: the cord and the swimmer. See-through handles; the picture follows them while the finger moves
+    var stop = function () { if (act) { ids += 1; act = null; } X.wave += 1; X.say(X.askFor()); };
+    var setM = function (m) { m = lim(m, 2, 12); if (m === d.m) return; if (act) stop(); var was = [fitA(), fitB()], up = m > d.m; d.k = Math.round(d.k / d.m * m); d.m = m; sound(up ? 'chop' : 'tick'); wig += 1; if (open()) { if (fitA() && fitB() && !(was[0] && was[1])) { sound('ding'); if (!X.solo) [XA, XB].forEach(function (x, i) { fx.boom(st, 'star', x, yOf(i ? fb : fa), { n: 6 }); }); } else if (fitA() && !was[0] || fitB() && !was[1]) sound('pop'); } };
+    var setK = function (k) { k = lim(k, 0, d.m); if (k === d.k) return; if (act) stop(); sound(k > d.k ? 'pop' : 'tick'); d.k = k; d.moved = true; };
+    var grip = function (id, w, h, label, move, key) {
+      var sp = X.g(st.sprite({ id: id, html: '<div class="lk-hot" style="cursor:grab"></div>', w: w, h: h, x: 50, y: 60, z: 14, drag: 'free', label: label }));
+      sp.el.addEventListener('pointermove', function () { if (st.locked || !sp.el.classList.contains('sk-held')) return; if (!held) { X.wave += 1; X.say(X.askFor()); if (act) stop(); } held = id; hy = sp.y; move(sp.y); X.draw(); });
+      ['pointerup', 'pointercancel'].forEach(function (t) { sp.el.addEventListener(t, function () { if (held) { held = ''; hy = null; seat(); X.draw(); } }); });
+      sp.el.addEventListener('keydown', function (e) { var v = e.key === 'ArrowUp' ? 1 : e.key === 'ArrowDown' ? -1 : 0; if (!v || st.locked || !X.started() || X.won()) return; e.preventDefault(); key(v); X.draw(); st.changed(); }); return sp;
+    };
+    var cord = grip('cord', 17, 11, 'The cord. Pull it down for more marks, push it up for fewer.', function (y) { setM(Math.round((y - 36) / 4.8) + 2); }, function (v) { setM(d.m - v); });
+    var swim = grip('swimmer', 28, 13, 'The ' + who[1] + '. Hang it on the mark where the top will be.', function (y) { setK(Math.round((BASE - y) / H * d.m)); }, function (v) { setK(d.k + v); });
+    var seat = function () { if (held) return; [[cord, 9, cordY(d.m)], [swim, XC + 6, yOf(d.k / d.m)]].forEach(function (a) { if (a[0].x !== a[1] || Math.abs(a[0].y - a[2]) > 0.01) { a[0].moveTo(a[1], a[2], { jump: true }); a[0].setHome(a[1], a[2]); } }); };
+    st.on('change', function () { if (X.started()) { seat(); X.draw(); } });
+
+    // ---- pour the first glass, then the second one, and see where the swimmer ends up
+    var play = function (end) {
+      var id = (ids += 1); act = { a: 0, b: 0, ta: 0, tb: 0, up: 0, over: false }; var mine = function () { return id === ids && act; };
+      var one = function (q, then) { roll(X, 330, function (k) { if (!mine()) return false; act['t' + q] = k; X.draw(); }, function () { if (!mine()) return; sound('go'); roll(X, 750, function (k) { if (!mine()) return false; act[q] = k; var L = act.a * fa + act.b * fb; if (!act.over && L > d.k / d.m + 0.012) { act.over = true; sound('air'); fx.boom(st, 'bubble', XC, yOf(d.k / d.m), { n: 12 }); } X.draw(); }, function () { if (!mine()) return; roll(X, 260, function (k) { if (!mine()) return false; act['t' + q] = 1 - k; X.draw(); }, function () { if (mine()) then(); }); }); }); };
+      one('a', function () { one('b', function () { act.done = true; X.sk.after(180, function () { if (!mine()) return; end(); X.draw(); }); }); });
+    };
+    var settle = function (ms, then) { var id = ids; roll(X, ms, function (k) { if (id !== ids || !act) return false; act.up = k; X.draw(); }, function () { if (id === ids && act) { then(); X.draw(); } }); };
+
+    var tag = function (x, a, b, eq) { var w = eq ? 16.6 : 10.5, y = 97.6, s = D.rect(x - w / 2, y - 4.8, w, 10.4, 'rgba(40,20,50,.22)', 2) + D.rect(x - w / 2, y - 5.4, w, 10.4, '#fffdf6', 2, 'stroke="' + INK + '" stroke-width=".45"'); return s + (a == null ? K.txt(x, y + 1.9, '?', 6.4, INK) : eq ? D.frac(x - 4.9, y - 0.6, a, b, 3.9, INK) + K.txt(x - 0.1, y + 1.3, '=', 5, INK) + D.frac(x + 4.7, y - 0.6, eq[0], eq[1], 3.9, GREEN) : D.frac(x, y - 0.6, a, b, 4.2, INK)); };
+    // the same marks in every glass; a mark that lands on the top of the pour turns green
+    var marks = function (x, hit, count) { var s = '', i, y; for (i = 1; i <= d.m; i++) { y = -H * i / d.m; s += D.line(-WG / 2 + 0.3, y, WG / 2 - 0.3, y, hit === i ? GREEN : INK, hit === i ? 1.5 : 0.42, hit === i ? '' : 'opacity=".62"'); } if (count) for (i = 1; i <= count[1]; i++) { y = -H * (i - 0.5) / d.m; if (H / d.m > 4) s += K.txt(6.7, f2(y + 1.3), count[0] + i, Math.min(4, H / d.m * 0.72), INK); } return s; };
+    var pose = function (x, t) { return { x: x + (XC - 3 - x) * t, y: BASE + (39 - BASE) * t - Math.sin(t * PI) * 5, turn: 82 * t, s: 1 - 0.42 * t }; };
+    var pouring = function (x, f, c, t, k, opt) { var q = pose(x, t); if (t < 0.02) return glass(x, BASE, Object.assign({ layers: [[f * (1 - k), c]] }, opt)); return glass(q.x - H * q.s * Math.sin(q.turn * PI / 180) * t, q.y, { layers: [[f * (1 - k), c]], turn: q.turn, s: q.s, pour: t > 0.6 }); };
+    return {
+      draw: function () {
+        var s = '', i, won = X.won(), c1 = colorA(), c2 = colorB();
+        if (memo.splat) s += '<g opacity=".8">' + D.path('M88 30q4 -3 6 1t3 5q-1 4 -5 2t-6 1 -2 -5q1 -3 4 -4z', memo.splat) + D.circ(84, 40, 1.2, memo.splat) + D.circ(96, 46, 0.9, memo.splat) + D.path('M91 38q.6 7 1.200 9t-1.800 .2z', memo.splat) + '</g>';
+        if (!X.started()) {
+          // the blender: a face, a lid that jumps, and more and more smoothie
+          var n = X.step() === 1 ? whirs : 0, z = spin ? Math.sin(spin * 60) * 1.4 * (1 - spin) : 0, fruit = LIST[memo.kind], cp = 'bl' + (scene.n = (scene.n || 0) + 1), jar = 'M35 42h30l-3 34q-.4 3 -3.400 3h-17.200q-3 0 -3.400 -3z'; e1 = fruit;
+          s += D.oval(50, 95, 22, 2, 'rgba(40,20,50,.22)') + '<g transform="translate(' + f2(z) + ' 0)">' + D.path('M64 48q10 0 9 9t-10 10', 'none', 'stroke="#c9bfd6" stroke-width="3"') + '<clipPath id="' + cp + '"><path d="' + jar + '"/></clipPath>' + D.path(jar, 'rgba(255,255,255,.6)') + '<g clip-path="url(#' + cp + ')">' + (n ? D.rect(34, 79 - n * 10.5, 32, 40, c1) + D.rect(34, 79 - n * 10.5, 32, 1.4, P.light(c1, 0.45)) : '') + '</g>' + (X.step() === 0 ? '' : n < 3 ? D.pic(fruit, 44 + z, 68 - n * 2, 11 - n * 2) + D.pic(fruit, 56 - z, 66 - n * 2, 11 - n * 2) + D.pic(fruit, 50, 57 - n, 10 - n * 2) : '') + D.path(jar, 'none', 'stroke="#8a7a9c" stroke-width=".9"') + D.line(39, 47, 41, 72, '#ffffff', 1.3, 'opacity=".8"') + D.rect(34, 37.4 - (spin ? Math.sin(spin * PI) * 7 : 0), 32, 4.6, INK, 1.6) + D.rect(46, 34.4 - (spin ? Math.sin(spin * PI) * 7 : 0), 8, 3.6, INK, 1.2)
+            + D.path('M34 95l3.400 -15h25.200l3.400 15z', RED) + D.rect(33, 93, 34, 3, '#b8322e', 1.4) + P.at(50, 86.6, 1.5, P.face(0, 0, 1, spin ? 'wow' : n ? 'happy' : 'happy')) + '</g>'; Vw.set(s); X.go(null); return;
+        }
+        Vw.set(s); X.go(X.demo ? null : [50, 116, 56, 11.8], 'Pour!'); seat();
+        var A = fitA(), B = fitB(), both = A && B, show = open(), L = act ? act.a * fa + act.b * fb : 0, num2 = X.teach >= 2 && both && !act || X.help && both && !act, m = d.m;
+        // the roller the marks come down from, and pale lines from glass to glass
+        var eve = bar === 'evening', knob = eve ? '#ffd45c' : '#6d4481', point = eve ? '#ffd45c' : RED; s = D.rect(15.5, 26, 71, 4.2, eve ? '#e58ac0' : '#8a5f9e', 2.1) + D.rect(15.5, 26, 71, 1.5, eve ? '#ffc4e2' : '#b48cc6', 0.8) + D.circ(15.5, 28.1, 2.5, knob) + D.circ(86.5, 28.1, 2.5, knob);
+        for (i = 1; i <= m; i++) s += D.line(XA - 10.5, yOf(i / m), XC + 10.5, yOf(i / m), '#ffffff', 0.35, 'opacity=".75" stroke-dasharray=".6 1.100"');
+        s += D.line(9, 26, 9, cordY(m) - 4, knob, 0.8) + D.line(9, 28, 15, 28, knob, 1.4);
+        // the third glass, empty, with the pale picture of what will be in it
+        var ghost = see && !act && !won || X.help && !act && !won, hitTop = m * top % 1 < 1e-6 || m * top % 1 > 1 - 1e-6;
+        s += glass(XC, BASE, { layers: act ? [[act.a * fa, c1], [act.b * fb, c2]] : [], inner: (ghost ? D.rect(-WG / 2 + 0.6, -H * fa, WG - 1.2, H * fa - 1, c1, 0, eve ? 'opacity=".5"' : 'opacity=".28"') + D.rect(-WG / 2 + 0.6, -H * top, WG - 1.2, H * fb, c2, 0, eve ? 'opacity=".5"' : 'opacity=".32"') + D.line(-WG / 2 + 0.6, -H * top, WG / 2 - 0.6, -H * top, eve ? '#ffffff' : INK, 0.6, 'stroke-dasharray="1.200 1"') : '') + marks(XC, (won || ghost && show || X.help) && hitTop ? Math.round(m * top) : 0) });
+        // the two pours
+        var mood = function (fit) { return !show ? 'happy' : act ? 'happy' : fit ? 'happy' : d.m === 2 && !wig ? 'happy' : 'sad'; };
+        s += pouring(XB, fb, c2, act ? act.tb : 0, act ? act.b : 0, { face: mood(B), glow: show && B && wig ? GREEN : '', inner: marks(XB, show && B ? Math.round(m * fb) : 0, num2 ? [Math.round(m * fa), Math.round(m * fb)] : null) });
+        s += pouring(XA, fa, c1, act ? act.ta : 0, act ? act.a : 0, { face: mood(A), glow: show && A && wig ? GREEN : '', inner: marks(XA, show && A ? Math.round(m * fa) : 0, num2 ? [0, Math.round(m * fa)] : null) });
+        ['a', 'b'].forEach(function (q) { if (act && act['t' + q] > 0.97 && act[q] < 0.995) s += D.path('M' + (XC - 1) + ' 40V' + f2(yOf(L)), 'none', 'stroke="' + (q === 'a' ? c1 : c2) + '" stroke-width="2.600"'); });
+        // the sum under the glasses
+        var eq = know() && show || won; s += tag(XA, r.a, r.b, eq && A && m !== r.b ? [m * fa, m] : null) + K.txt((XA + XB) / 2, 99.2, '+', 5.6, '#ffffff') + tag(XB, r.c, r.d, eq && B && m !== r.d ? [m * fb, m] : null) + K.txt((XB + XC) / 2 + 1, 99.4, '=', 6, '#ffffff') + tag(XC, won ? d.k : null, m);
+        Vb.set(s);
+        // the cord's handle, the swimmer on its hook, and the smoothies that are ready
+        s = ''; var by = held === 'cord' && hy != null ? lim(hy, 34, 86) : cordY(m); s += D.rect(0.8, by - 4, 16.4, 8.8, 'rgba(40,20,50,.25)', 4.4) + D.rect(0.8, by - 4.7, 16.4, 8.8, '#ffd45c', 4.4, 'stroke="' + INK + '" stroke-width=".5"') + K.txt(9, f2(by + 1), NAMES[m], NAMES[m].length > 8 ? 2.9 : NAMES[m].length > 7 ? 3.2 : 3.7, INK) + D.path('M7.600 ' + f2(by - 5.8) + 'l1.400 -1.500 1.400 1.500M7.600 ' + f2(by + 5.6) + 'l1.400 1.500 1.400 -1.500', 'none', 'stroke="' + (eve ? '#ffffff' : INK) + '" stroke-width=".9"');
+        var kf = d.k / m, hook = yOf(kf), sy = hook, turn = 0, under = act && act.over && !(act.up > 0);
+        if (act && act.done) { var g = act.up, e = kf < top ? 1 - Math.pow(1 - g, 3) : g * g; sy = yOf(kf + (top - kf) * e); turn = Math.abs(kf - top) > 1e-6 && g < 1 ? (kf < top ? Math.sin(g * 9) * 14 : g * 360) : 0; }
+        if (held === 'swimmer' && hy != null) sy = lim(hy, yOf(1) - 1, BASE);
+        var hang = !(act && (act.up > 0 || won && act.done));
+        s += D.line(XC + WG / 2, hook, XC + 13, hook, RED, 1.4) + D.poly([[XC + 9.6, hook], [XC + 13.4, hook - 3.4], [XC + 13.4, hook + 3.4]], RED) + D.rect(XC + 12.6, hook - 5.2, 11.6, 10.4, RED, 2) + (know() || won ? D.frac(XC + 18.4, hook - 0.6, d.k, m, 3.8, '#ffffff') : K.txt(XC + 18.4, f2(hook + 1.9), '?', 5.4, '#ffffff'));
+        if (hang) s += D.line(XC + 6, sy - 0.6, XC + WG / 2, held === 'swimmer' ? sy : hook, '#ffffff', 0.7);
+        s += '<g' + (under ? ' opacity=".55"' : '') + '>' + swimmer(who[0], XC, sy, { turn: turn, shades: won && act && act.done, goo: act && act.done && act.up >= 1 && kf < top - 1e-6 ? c2 : '' }) + '</g>';
+        if (act && !won && act.up >= 1 && kf > top + 1e-6) s += D.pic('💫', XC, sy - 11, 7);
+        if (won && act && act.done) s += D.line(XC - 6, 27, XC - 3, yOf(0.08), '#ffffff', 1.3) + D.line(XC - 6, 27, XC - 3, yOf(0.08), RED, 1.3, 'stroke-dasharray="1.500 1.500"');
+        memo.done.forEach(function (q, k) { var x = [7, 16, 84, 93, 7][k] || 93, y = 122; s += D.path('M' + (x - 3) + ' ' + (y - 9) + 'h6l-.7 9h-4.600z', q[1], 'stroke="#ffffff" stroke-width=".6"') + D.pic(q[0], x, y - 11.4, 5.6); });
+        if (!act && !won) {
+          if (!wig && d.m === 2 && r.den !== 2) s += '<g class="k-glow">' + D.arrow(9, by + 9, 9, by + 21, point, 1.5) + '</g>';
+          else if (!d.k && (both || X.solo)) s += '<g class="k-glow">' + D.arrow(XC, hook - 11, XC, hook - 23, point, 1.5) + '</g>';
+        }
+        Vs.set(s);
+      },
+      point: function () { if (act || held || !(X.teach >= 2 || X.help || X.teach >= 1 && !d.k)) return null; if (!(fitA() && fitB())) return [9, cordY(d.m) + 2]; return d.k * r.den === r.num * d.m ? null : [XC + 2, yOf(d.k / d.m) + 1]; },
+      miss: function () {
+        X.say('Here it comes!');
+        play(function () {
+          var kf = d.k / d.m, low = kf < top, fits = fitA() && fitB(); sound('no');
+          if (low) { fx.boom(st, 'bubble', XC, yOf(kf), { n: 14 }); settle(700, function () { sound('toot'); fx.boom(st, 'splash', XC, yOf(top), { n: 22, colors: [colorB(), P.light(colorB(), 0.4), '#ffffff'] }); }); }
+          else settle(520, function () { sound('chop'); fx.shake(st, 1); fx.boom(st, 'splash', XC, yOf(top), { n: 34, size: 1.2, colors: [colorB(), P.light(colorB(), 0.4), '#ffffff'] }); });
+          X.say(X.solo ? (low ? 'Blub! The ' + who[1] + ' went under.' : 'Splash! That was a long way down.') : (low ? 'Blub! The ' + who[1] + ' went under. ' : 'Splash! A long way down. ') + (fits ? 'Count the pieces again.' : 'Do the marks fit both glasses?'));
+        });
+        X.later(8600, function () { ids += 1; act = null; X.say(X.askFor()); });
+      },
+      win: function () {
+        var end = X.index === X.total - 1; X.say('Here it comes!');
+        play(function () {
+          memo.done.push([who[0], colorB()]); sound('ding'); fx.boom(st, 'confetti', XC, yOf(top), { n: 36 }); fx.punch(st, XC, 60, 1.05); X.say('{' + d.k + '/' + d.m + '} cup. ' + (end ? 'Pool party!' : ['Slurp!', 'The ' + who[1] + ' floats!', 'Just right!', 'Ahh, lovely!'][X.index % 4])); if (end) fx.finale(X, [colorA(), colorB(), '#ffffff', '#ffd45c']);
+        });
+      }
+    };
+  };
 })();

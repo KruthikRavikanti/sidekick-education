@@ -1,11 +1,12 @@
 // Smoothie Bar: Mix Two Sizes. Skill 5.NF.A.1-2.
-// Adding fractions with different bottom numbers, played as two pours into a jug whose marks the child re-rules.
+// Adding fractions with different bottom numbers: the child pulls a cord until the same marks fit both glasses, then hangs a swimmer where the top will be, and pours.
 // Adding tops and bottoms (1/2 + 1/3 = 2/5) is the known slip.
 Sidekick.game(Sidekick.shell({
   shell: "smoothie",
+  bar: "evening",
   title: "Smoothie Bar: Mix Two Sizes",
   emoji: "🥤",
-  premise: "Make a smoothie! This time the two pours are different sizes.",
+  premise: "Two pours of different sizes go in one glass. Find marks that fit both. Keep the swimmer dry!",
   outro: "Different sizes? Find marks that fit both.",
   hint: "Try more marks. Which marks land on the top of both pours?",
   tag: "adds_tops_and_bottoms",

@@ -1,11 +1,11 @@
 // Smoothie Bar: Same Size Pours. Skill 4.NF.B.3-1.
-// Adding fractions with the same bottom number, played as two pours into one jug with a clip that marks the top.
+// Adding fractions with the same bottom number: two glasses are poured into one, and the child hangs a swimmer where the top will be.
 // Adding the bottom numbers too (1/5 + 2/5 = 3/10) is the known slip.
 Sidekick.game(Sidekick.shell({
   shell: "smoothie",
   title: "Smoothie Bar: Same Size Pours",
   emoji: "🥤",
-  premise: "Make a smoothie! Then pour two cups into the jug. How full is it?",
+  premise: "Two pours go in one glass. How full will it be? Hang the swimmer right at the top!",
   outro: "Same size pieces. Just count how many.",
   hint: "The pieces are the same size. How many pieces in all?",
   tag: "adds_the_bottom_numbers",

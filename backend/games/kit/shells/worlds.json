@@ -24881,10 +24881,11 @@
  },
  "smoothie": {
   "name": "Smoothie Bar",
-  "oneLine": "Two pours of smoothie go into one tall jug, and the child finds marks that land right on the top.",
+  "oneLine": "The same marks run across two glasses: pull the cord until they fit both pours, hang a swimmer where the top will be, and pour.",
   "actions": [
    "split",
    "slide",
+   "aim",
    "pour"
   ],
   "models": [
@@ -24904,32 +24905,35 @@
    "shop-market"
   ],
   "moods": [
+   "silly",
    "cozy"
   ],
   "tone": "playful",
   "heroes": [
-   "bear customer"
+   "a bear",
+   "a swimmer in a rubber ring",
+   "glasses with faces"
   ],
   "things": [
-   "jug",
-   "blender",
+   "glass",
    "smoothie",
-   "red clip",
-   "fruit",
-   "cup",
-   "marks on glass"
+   "cord with marks",
+   "rubber ring",
+   "red hook",
+   "blender",
+   "fruit"
   ],
-  "shows": "Pieces must be the same size before you can count them, so the jug needs marks that fit both pours.",
+  "shows": "Pieces must be the same size before you can count them: marks that make both glasses smile fit both pours.",
   "bestFor": "adding two fractions with like or unlike bottom numbers",
   "notFor": "sums over 1, common bottom numbers over 12, subtracting, mixed numbers, three fractions",
   "swap": {
    "numbers": true,
    "story": true,
-   "theme": false
+   "theme": true
   },
   "kinds": {
    "only": {
-    "does": "Change the marks on the jug and slide the clip to the top of the two pours; later guess first, then pour.",
+    "does": "Pull the marks until they fit both glasses, hang the swimmer on the mark where the top of both pours will be, then pour: it floats, goes under or falls.",
     "keys": [
      "add",
      "trap"
@@ -24937,6 +24941,7 @@
     "actions": [
      "split",
      "slide",
+     "aim",
      "pour"
     ],
     "models": [
