@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var S = (typeof window !== 'undefined' ? window : globalThis).Sidekick; if (!S || !S.shell) return;
-  var K = S.shell.kit, fail = K.fail, str = K.str, tile = K.tile, mix = K.mix, sound = K.sound, INK = '#054a29';
+  var K = S.shell.kit, fail = K.fail, str = K.str, tile = K.tile, mix = K.mix, sound = K.sound, fx = K.fx, INK = '#054a29';
 
   /* ------------------------------------------------------------------ rocket
      The launch pad. A rocket has one fuel tank for each place: ones, tens and hundreds. Every tank holds ten
@@ -106,7 +106,7 @@
         else lines.push({ at: at, say: !b[p] ? 'No ' + low(p) + ' in this number. That tank stays empty: 0.' : r.show !== 'digits' ? (p ? '' : 'Look for the ' + low(p) + ': ') + b[p] * w + ' is ' + b[p] + ' ' + (b[p] === 1 ? one(p) : low(p)) + '.' : 'The ' + b[p] + ' sits in the ' + low(p) + ' place. It is worth ' + (w === 1 ? 'just ' : '') + b[p] * w + '.' });
         at += size(cost);
       }
-      how = r.job === 'read' ? ['Count the cells in a tank. Turn its gauge to match.', { at: size(plan), say: 'An empty tank reads 0.' }] : ['Each tank has its own pump. Look at one digit at a time.', { at: b[0] || 1, say: 'Next digit, next tank.' }];
+      how = r.job === 'read' ? ['Count the cells in a tank. Push its gauge up to match.', { at: size(plan), say: 'An empty tank reads 0.' }] : ['Each digit has its own tank. Pull its fuel up to that number.', { at: b[0] || 1, say: 'Next digit, next tank.' }];
       return { plan: plan, how: how, lines: lines };
     }
     function build(o, index, solo, name, demo) {   // demo: a round the hand plays in a lesson. Full help, and nothing in it is counted
@@ -124,20 +124,20 @@
       return {
         demo: !!demo, how: L.how, lines: L.lines,
         askNow: function () { return fill ? (r.from ? 'The tanks hold ' + r.from + '. We need ' + r.ans + '.' : 'Load ' + shown + ' fuel cells.') : r.job === 'boost' ? 'The tanks hold ' + r.from + '. ' + mag + (r.change > 0 ? ' more go in.' : ' go out.') + ' What will they read?' : 'How many fuel cells are in the tanks?'; },
-        id: 'launch' + (index + 1), phase: solo ? 'solo' : 'guided', action: 'Launch!', scene: 'paper', height: 104,
+        id: 'launch' + (index + 1), phase: solo ? 'solo' : 'guided', action: 'Launch!', scene: 'paper', height: 117,
         say: o.say || (solo ? 'Last launch, all by yourself. Get it exactly right and lift off.'
-          : fill ? (teach === 2 ? 'Tap a tank to pump in fuel. Load the mission number, one digit in each tank.'
+          : fill ? (teach === 2 ? 'Pull the fuel up in a tank with your finger. Load the mission number, one digit in each tank.'
             : teach === 1 ? 'Load the mission number. The tank names are gone now.'
             : 'Load the mission number. The gauges are dark, so count the cells.')
           : r.job === 'boost' ? 'Turn each gauge to what it WILL read. The pumps are locked until you launch. Then watch them run!'
           : 'The tanks have fuel but the gauges are dark. Read each tank and turn its gauge to match.'),
         hints: hints.slice(0, 3),
-        win: solo ? '' : str(o.win || (fill ? 'Lift off! ' + r.ans + ' is ' + split(r.ans).map(function (v, p) { return v + ' ' + NAMES[p].toLowerCase(); }).join(', ') + '.'
+        win: solo ? '' : str(o.win || (fill ? 'Lift off! ' + r.ans + ' is ' + split(r.ans).map(function (v, p) { return v + ' ' + NAMES[p].toLowerCase().slice(0, v === 1 ? -1 : 9); }).join(', ') + '.'
           : r.job === 'boost' ? 'Lift off! ' + r.from + (r.change > 0 ? ' + ' : ' − ') + mag + ' = ' + r.ans + '.' : 'Lift off! The tanks hold ' + r.ans + '.')),
         setup: function (stage, sk) {
           var v = r.from, guess = fill ? null : split(start), won = false, wave = 0, lit = fill ? teach >= 1 : false, named = teach === 2, askText = askFor(), k;
-          stage.block({ x: 0, y: 0, w: 100, h: 104, color: 'linear-gradient(#0b1630 0%, #1d2f5e 62%, #32406a 82%, #4a5568 82%)', round: 0, z: 1 });
-          var sky = '', pts = [[6, 7], [19, 13], [30, 5], [44, 11], [52, 39], [63, 44], [70, 8], [78, 41], [91, 16], [96, 46], [3, 44], [69, 60], [97, 66]];
+          stage.block({ x: 0, y: 0, w: 100, h: 117, color: 'linear-gradient(#0b1630 0%, #1d2f5e 55%, #32406a 73%, #4a5568 73%)', round: 0, z: 1 });
+          var sky = '', pts = [[6, 7], [19, 13], [30, 5], [44, 11], [69, 50], [71, 66], [70, 8], [78, 41], [91, 16], [96, 46], [3, 44], [69, 60], [97, 66]];
           pts.forEach(function (s, i) { sky += '<circle cx="' + s[0] + '" cy="' + s[1] + '" r="' + (i % 3 ? 0.35 : 0.6) + '" fill="#fff" opacity="' + (i % 2 ? 0.9 : 0.6) + '"/>'; });
           var stars = stage.sprite({ html: '<svg viewBox="0 0 100 104" preserveAspectRatio="none" style="width:100%;height:100%;display:block">' + sky + '</svg>', w: 100, h: 104, x: 50, y: 52, z: 1 }); stars.el.style.pointerEvents = 'none';
           var planet = stage.sprite({ emoji: stop[0], size: 7, x: 62, y: 9.8, z: 2, float: true, label: 'Where this rocket is going: ' + stop[1] });
@@ -147,7 +147,7 @@
           mission.el.style.pointerEvents = 'none';
           stage.block({ x: 3, y: 19, w: 94, h: 16.4, color: 'rgba(255,255,255,.97)', border: 'border', round: 3.6, z: 4 });
           var pilot = stage.sprite({ id: 'pilot', emoji: CREW[crew], size: 9.6, x: 11, y: 27.2, z: 6, float: true, label: 'The astronaut. Tap to swap the crew.', tap: function (s) { if (won) return; crew = (crew + 1) % CREW.length; s.set({ emoji: CREW[crew] }).pop(); sound('pop'); } });
-          var ask = stage.label({ id: 'ask', text: askText, x: 58, y: 27.2, w: 72, size: 3.4, z: 5 });
+          var ask = stage.label({ id: 'ask', text: askText, x: 57, y: 27.2, w: 76, size: 4, z: 5 });
           var tell = function (text, ms) { var mine = (wave += 1); ask.set(text); sk.after(ms || 3600, function () { if (mine !== wave || won) return; ask.set(askText); }); };
 
           // the tanks: ten slots each, filled from the bottom
@@ -157,7 +157,7 @@
             var out = '', i;
             for (i = 0; i < 10; i++) out += '<span style="flex:1;border-radius:.8cqw;background:' + (i < cells ? (glow ? '#ffd45c' : COLORS[p]) : 'rgba(255,255,255,.08)') + (i < cells ? ';box-shadow:inset 0 .5cqw 0 rgba(255,255,255,.35)' : '') + '"></span>';
             return '<div style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;gap:.6cqw">'
-              + '<div style="height:3.4cqw;font:600 2.7cqw/3.4cqw Fredoka,sans-serif;color:#cfe2ff">' + (named ? NAMES[p] : '') + '</div>'
+              + '<div style="height:3.8cqw;font:700 3.5cqw/3.8cqw Fredoka,sans-serif;color:#ffffff;white-space:nowrap">' + (named ? NAMES[p] : '') + '</div>'
               + '<div style="flex:1;width:11.4cqw;box-sizing:border-box;border:.6cqw solid ' + (glow ? '#ffd45c' : '#cfe2ff') + ';border-radius:2.6cqw;background:rgba(255,255,255,.07);display:flex;flex-direction:column-reverse;gap:.35cqw;padding:.55cqw' + (glow ? ';box-shadow:0 0 0 1.1cqw rgba(255,212,92,.45)' : '') + '">' + out + '</div>'
               + (guess && !won ? '<div style="width:9.6cqw;height:6.2cqw;box-sizing:border-box;border-radius:1.6cqw;background:#e9fbff;border:.6cqw solid #3fd0c0;color:' + INK + ';font:700 4.6cqw/1 Fredoka,sans-serif;display:grid;place-items:center">' + guess[p] + '</div></div>'
                 : '<div style="width:9.6cqw;height:6.2cqw;box-sizing:border-box;border-radius:1.6cqw;background:#081022;border:.5cqw solid ' + (lit ? '#ffd45c' : '#56617d') + ';color:#ffd45c;font:700 4.6cqw/1 Fredoka,sans-serif;display:grid;place-items:center">' + (lit ? digit : '') + '</div></div>');
@@ -180,23 +180,32 @@
             v = nv; wave += 1; ask.set(askText); sound('tick'); roll(old, p);
           };
           var dial = function (p, d) { if (won) return; guess[p] = (guess[p] + d + 10) % 10; wave += 1; ask.set(askText); draw(); tanks[p].pop(); sound('tick'); };
+          var KW = P === 3 ? 20 : 23;
           TX.forEach(function (x, p) {
             var amt = unit(p);
-            stage.sprite({ id: 'less' + LET[p], html: tile(fill ? '−' + amt : '▼', false, fill ? (amt >= 100 ? 2.9 : 3.4) : 3.8), w: 10.4, h: 10.4, x: x - 5.5, y: 93.4, z: 9, label: fill ? 'Take out ' + amt : 'Turn the ' + NAMES[p].toLowerCase() + ' gauge down', tap: function () { if (fill) pump(p, -1); else dial(p, -1); } });
-            stage.sprite({ id: 'more' + LET[p], html: tile(fill ? '+' + amt : '▲', true, fill ? (amt >= 100 ? 2.9 : 3.4) : 3.8), w: 10.4, h: 10.4, x: x + 5.5, y: 93.4, z: 9, label: fill ? 'Pump in ' + amt : 'Turn the ' + NAMES[p].toLowerCase() + ' gauge up', tap: function () { if (fill) pump(p, 1); else dial(p, 1); } });
+            stage.sprite({ id: 'less' + LET[p], html: tile(fill ? '−' + amt : '▼', false, fill ? 5 : 4.8), w: KW, h: 11, x: x, y: 109.6, z: 9, label: fill ? 'Take out ' + amt : 'Turn the ' + NAMES[p].toLowerCase() + ' gauge down', tap: function () { if (fill) pump(p, -1); else dial(p, -1); } });
+            stage.sprite({ id: 'more' + LET[p], html: tile(fill ? '+' + amt : '▲', true, fill ? 5 : 4.8), w: KW, h: 11, x: x, y: 97, z: 9, label: fill ? 'Pump in ' + amt : 'Turn the ' + NAMES[p].toLowerCase() + ' gauge up', tap: function () { if (fill) pump(p, 1); else dial(p, 1); } });
           });
-          // a tap on a tank works its pump or its gauge. It has to land on the glass
-          K.touch(stage, { x: 4, y: 37, w: 62, h: 49, z: 9, on: function () { return !won; }, tap: function (x, y) { var hit = null; TX.forEach(function (tx, p) { if (Math.abs(x - tx) < 6.6 && y > 40.5) hit = 'more' + LET[p]; }); return hit; } });
+          // the finger is the pump: pull the fuel up or down in a tank and it stays where the finger is. (The tenth cell needs a tap: that is the one that spills over.)
+          // A gauge is a wheel: push it up or down, one number at a time
+          var TOP = 42.6, LOW = 78.4, cell = (LOW - TOP) / 10;
+          TX.forEach(function (tx, p) {
+            var o = { x: tx - 7.5, y: 41, w: 15, h: 45, z: 9, on: function () { return !won; } };
+            if (fill) { o.dir = 'v'; o.value = function () { return split(v)[p]; }; o.want = function (x, y) { return Math.max(0, Math.min(9, Math.round((LOW - y) / cell + 0.35))); }; o.inc = 'more' + LET[p]; o.dec = 'less' + LET[p]; o.at = function () { return named || !demo ? [tx, Math.min(LOW - 2.6, LOW - split(v)[p] * cell)] : null; }; }
+            else { o.scrub = { y: ['less' + LET[p], 'more' + LET[p]] }; o.per = 6; o.up = 'more' + LET[p]; o.down = 'less' + LET[p]; o.tap = function () { return 'more' + LET[p]; }; }
+            K.touch(stage, o);
+          });
           // the rocket on its pad
           stage.block({ x: RX - 11, y: 84.4, w: 22, h: 2.4, color: '#8d99ae', round: 1, z: 3 });
           var craft = stage.sprite({ id: 'ship', emoji: SHIPS[ship], size: 17, x: RX, y: 74.6, z: 5, turn: SHIPS[ship] === '🚀' ? -45 : 0, label: 'The rocket. Tap to swap the ship.', tap: function (sp) { if (won) return; ship = (ship + 1) % SHIPS.length; sp.set({ emoji: SHIPS[ship] }); if (typeof sp.turn === 'function') sp.turn(SHIPS[ship] === '🚀' ? -45 : 0); sp.pop(); sound('pop'); } });
           for (k = 0; k < total; k++) stage.sprite({ id: 'star' + k, emoji: tally[k] === true ? '⭐' : tally[k] === false ? '🛰️' : '⚪', size: 3.8, x: 96.6 - (total - 1 - k) * 5, y: 4.6, z: 6, label: 'Launch ' + (k + 1) });
           var mark = function (good) { if (demo) return; if (tally[index] === undefined) tally[index] = good; var s = stage.get('star' + index); if (s) s.set({ emoji: tally[index] ? '⭐' : '🛰️' }).pop(); };
-          draw();
+          draw(); if (stage.main && !demo) stage.main(P === 3 ? [83.500, 103.400, 28, 21] : [79.500, 103.400, 36, 21], 'Launch!');   // the big button stands under the rocket
           var place = P - 1 - Math.round(Math.log(mag >= 100 ? 100 : mag >= 10 ? 10 : 1) / Math.LN10);   // the tank a boost goes into
+          var cough = function () { var y0 = 74.6; craft.shake(); if (!fx) return; sound('toot'); fx.boom(stage, 'smoke', RX, 84, { n: 16, colors: ['#ffffff', '#cfd6e6', '#8d99ae'] }); if (fx.calm) return; craft.moveTo(RX, y0 - 7); sk.after(420, function () { if (won) return; craft.moveTo(RX, y0); fx.boom(stage, 'dust', RX, 84, { n: 14, colors: ['#8d99ae', '#cfd6e6'] }); fx.note(stage, RX, 58, 'Pfff!', '#ffd45c'); }); };
           onMissed = function () {
             if (won) return;
-            mark(false); sound('no'); craft.shake();
+            mark(false); sound('no'); cough();
             if (solo) { tell(fill ? 'Hmm. That is not what mission control asked for.' : 'Hmm. That is not what the gauges should read.', 4200); return; }
             if (fill) {
               // the gauges light up so the child's own number can be read against the mission
@@ -220,7 +229,7 @@
               ['3', '2', '1'].forEach(function (n, i) { sk.after(i * 330, function () { var c = stage.sprite({ html: '<div style="width:100%;height:100%;display:grid;place-items:center;font:700 13cqw/1 Fredoka,sans-serif;color:#ffd45c;text-shadow:0 .6cqw 0 #0b1630">' + n + '</div>', w: 16, h: 16, x: RX, y: 52, z: 40 }); c.el.style.pointerEvents = 'none'; c.pop(); sound('tick'); sk.after(300, function () { c.remove(); }); }); });
               sk.after(1000, function () {
                 sound('toot'); ask.set(index === total - 1 ? 'The last rocket is away!' : 'Lift off! Next stop: ' + stop[1] + '.');
-                stage.burst(RX, 82, ['🔥', '💨']); craft.moveTo(62, demo ? 14 : 9.8); pilot.pop();
+                stage.burst(RX, 82, ['🔥', '💨']); if (fx) { fx.boom(stage, 'ember', RX, 84, { n: 30 }); fx.boom(stage, 'smoke', RX, 86, { n: 18, size: 1.2 }); } craft.moveTo(62, demo ? 14 : 9.8); pilot.pop();
                 sk.after(700, function () { planet.pop(); stage.burst(62, 10, ['✨', '⭐']); craft.hide(); });
                 if (!demo) K.cheer(stage, sk, K.streak(tally, index), 24, 10.4);
                 if (index === total - 1) sk.after(1900, function () {

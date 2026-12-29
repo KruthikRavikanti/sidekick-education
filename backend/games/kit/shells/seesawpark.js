@@ -77,7 +77,7 @@
     if (/^light/.test(w)) return P.at(x, y, 1, t('style="font-weight:500"', s, '#2f7fb8') + '<g fill="#ffffff" stroke="#7fbfe8" stroke-width=".25"><path d="M' + -L * 0.56 + ' ' + -s * 0.4 + 'q-3 -2.4 -3.6 .3 .2 1.7 3.4 1.3z"/><path d="M' + L * 0.56 + ' ' + -s * 0.4 + 'q3 -2.4 3.6 .3 -.2 1.7 -3.4 1.3z"/></g>');
     return P.at(x, y, 1, t(''));
   };
-  var banner = function (w, x, y) { return '<g class="k-pop">' + D.rect(x - 17, y - 6.6, 34, 11, '#fffdf4', 3, 'stroke="#c98a52" stroke-width=".8"') + word(w, x, y + 0.6, 6.2) + '</g>'; };
+  var banner = function (w, x, y) { return '<g class="k-pop">' + D.rect(x - 17, y - 6.6, 34, 11, '#fffdf4', 3, 'stroke="#c98a52" stroke-width=".8"') + word(w, x, /^tall/.test(w) ? y + 2 : y + 0.6, /^tall/.test(w) ? 5 : 6.2) + '</g>'; };
   // the friends that have had their turn wait on the hill
   var friends = function (X, n) { var l = X.memo.done || [], s = ''; l.slice(-4).forEach(function (key, i) { var big = THINGS[key] ? animal(key, 58 + i * 10.5, 58 + (i % 2) * 1.5, key === 'giraffe' ? 0.32 : 0.24) : fit(TH2[key].e, 58 + i * 10.5, 58 + (i % 2) * 1.5, 8, 8); s += '<g class="k-bob" style="animation-delay:-' + i * 0.6 + 's">' + big + '</g>'; }); return s; };
 

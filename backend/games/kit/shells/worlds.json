@@ -10447,10 +10447,11 @@
  },
  "frog": {
   "name": "Frog Hops",
-  "oneLine": "A frog takes equal jumps along numbered lily pads to land right on a fly.",
+  "oneLine": "Drag a frog from pad to pad in equal jumps until he sits under the bug, then slurp. Mist hides the pads later on.",
   "actions": [
-   "aim",
-   "write",
+   "drag",
+   "slide",
+   "swipe",
    "find"
   ],
   "models": [
@@ -10471,19 +10472,23 @@
    "animals"
   ],
   "moods": [
-   "cozy"
+   "cozy",
+   "silly"
   ],
   "tone": "playful",
   "heroes": [
    "a frog",
    "a second frog",
-   "an owl"
+   "an owl",
+   "a smug bug"
   ],
   "things": [
    "lily pad",
-   "fly",
+   "bug",
    "pond",
-   "flag"
+   "mist",
+   "long tongue",
+   "wet sock"
   ],
   "shows": "Dividing asks how many equal jumps fit, or how big each jump must be.",
   "bestFor": "missing factors, division as equal jumps, least common multiple",
@@ -10495,15 +10500,14 @@
   },
   "kinds": {
    "hops": {
-    "does": "The number of jumps is given; set how big each jump must be to reach the fly.",
+    "does": "The number of jumps is given; pull the first jump longer and the others copy it, until the last one lands under the bug.",
     "keys": [
      "fly",
      "hops",
      "trap"
     ],
     "actions": [
-     "aim",
-     "write"
+     "slide"
     ],
     "models": [
      "open-jumps",
@@ -10519,15 +10523,15 @@
     ]
    },
    "jump": {
-    "does": "The size of a jump is given; set how many jumps reach the fly.",
+    "does": "The size of a jump is given; drag the frog along, jump by jump, and stop him under the bug.",
     "keys": [
      "fly",
      "jump",
      "trap"
     ],
     "actions": [
-     "aim",
-     "write"
+     "drag",
+     "swipe"
     ],
     "models": [
      "open-jumps",
@@ -10543,14 +10547,15 @@
     ]
    },
    "meet": {
-    "does": "Two frogs jump by different sizes; put a flag on the first pad both will land on.",
+    "does": "Two frogs jump by different sizes; hop both until they share a pad for the first time.",
     "keys": [
      "meet",
      "trap"
     ],
     "actions": [
-     "find",
-     "aim"
+     "drag",
+     "swipe",
+     "find"
     ],
     "models": [
      "open-jumps",
@@ -14167,8 +14172,10 @@
  },
  "ladybug": {
   "name": "Ladybug Spots",
-  "oneLine": "A ladybug wants a number of spots in all, shared over her two wings.",
+  "oneLine": "Dab spots on a ladybug's wings with a fingertip until the two parts make her number, then watch her fly or plop.",
   "actions": [
+   "tap-each",
+   "paint",
    "add-one"
   ],
   "models": [
@@ -14192,15 +14199,15 @@
   ],
   "tone": "playful",
   "heroes": [
-   "ladybug",
-   "butterfly"
+   "a ladybug who wants to fly"
   ],
   "things": [
    "ladybug spot",
    "wing",
-   "flower",
-   "mushroom",
-   "tulip"
+   "pot of paint",
+   "sponge",
+   "twig",
+   "leaf"
   ],
   "shows": "Two parts make one whole, and the same number can be split in many ways.",
   "bestFor": "number pairs, making ten, finding the missing part",
@@ -14212,13 +14219,15 @@
   },
   "kinds": {
    "whole": {
-    "does": "One wing has some spots. Give the other wing the rest of the whole, which is 2 to 10.",
+    "does": "One wing has some spots. Dab the rest of the whole, which is 2 to 10, on the other wing.",
     "keys": [
      "whole",
      "part",
      "trap"
     ],
     "actions": [
+     "tap-each",
+     "paint",
      "add-one"
     ],
     "models": [
@@ -14234,12 +14243,14 @@
     ]
    },
    "split": {
-    "does": "Both wings are empty. Find two parts that make the number, in a way not used yet in this game.",
+    "does": "Both wings are empty. Dab two parts that make the number, in a way that is not on the twig yet.",
     "keys": [
      "split",
      "trap"
     ],
     "actions": [
+     "tap-each",
+     "paint",
      "add-one"
     ],
     "models": [
@@ -22510,8 +22521,10 @@
  },
  "rocket": {
   "name": "Rocket Fuel",
-  "oneLine": "Pump fuel into tanks of ones, tens and hundreds; ten cells in one tank roll over into the next.",
+  "oneLine": "Pull fuel up in tanks of ones, tens and hundreds with a finger; ten cells in one tank roll over into the next.",
   "actions": [
+   "slide",
+   "pour",
    "add-one",
    "turn"
   ],
@@ -22557,7 +22570,7 @@
   },
   "kinds": {
    "fill": {
-    "does": "Pump ones, tens and hundreds until the tanks hold a number given in digits, words or expanded form.",
+    "does": "Pull the fuel up in the tanks of ones, tens and hundreds until they hold a number given in digits, words or expanded form.",
     "keys": [
      "fill",
      "from",
@@ -22565,6 +22578,8 @@
      "trap"
     ],
     "actions": [
+     "slide",
+     "pour",
      "add-one"
     ],
     "models": [

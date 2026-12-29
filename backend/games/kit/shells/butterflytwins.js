@@ -245,7 +245,7 @@
           if (d.m) { q = boingAt(); s += '<g ' + (on && !fx.calm ? 'class="k-bob" style="animation-duration:.4s"' : '') + '>' + stand(q[0], q[1] + 7, 0.95, on ? (won ? 'yay' : 'oh') : 'yay', X.pick()) + '</g>'; if (on && !r.odd && t > 0.6) s += D.pic('🍰', q[0] - 0.4, q[1] + 4.6, 7); }
           else if (on && won) s += D.pic('🍰', 27, 109, 9, 'class="k-bob"');
           // what the child is saying about the number
-          var said = d.a || d.b; s += D.rect(35, 103.4, 50, 12.4, '#fffaf0', 3, 'stroke="#d9b36c" stroke-width=".8"') + K.txt(60, 109.8, r.n + ' is ' + (said ? (d.m ? 'odd' : 'even') : '?'), 6.4, INK) + K.txt(60, 114, said ? (d.m ? 'Boing dances' : 'Boing rests') : 'odd or even?', 3.4, '#6d5a80'); return s;
+          var said = d.m || (d.b ? d.p.length >= r.need && (X.teach < 2 || !r.odd) : d.a && X.teach < 2); s += D.rect(35, 103.4, 50, 12.4, '#fffaf0', 3, 'stroke="#d9b36c" stroke-width=".8"') + K.txt(60, 109.8, r.n + ' is ' + (said ? (d.m ? 'odd' : 'even') : '?'), 6.4, INK) + K.txt(60, 114, said ? (d.m ? 'Boing dances' : 'Boing rests') : 'odd or even?', 3.4, '#6d5a80'); return s;
         };
         return {
           draw: function () { var live = X.step() === 2; hots.forEach(function (h, i) { if (live && d.b && d.p.indexOf(i) < 0) h.show(); else h.hide(); }); if (live && !d.m && !(X.won() && go)) bs.show(); else bs.hide(); if (live && d.m) back.show(); else back.hide(); show(); },

@@ -1,11 +1,11 @@
 // Frog Hops: Meet on a Pad. Skill 6.NS.B.4-2.
-// Least common multiple: two frogs jump by different sizes and the child flags the first pad both will land on.
+// Least common multiple: two frogs jump by different sizes and the child hops both until they share a pad for the first time.
 // The known slip: multiplying the two jump sizes every time, which is a shared pad but not always the first
 Sidekick.game(Sidekick.shell({
   shell: "frog",
   title: "Frog Hops: Meet on a Pad",
   emoji: "🦆",
-  premise: "Two frogs jump at different sizes. Flag the first pad they both land on!",
+  premise: "Two frogs, two sizes of jump. Hop them until they share a pad for the first time!",
   outro: "The first pad both land on is the least common multiple.",
   hint: "Count by one jump size, then by the other. Which number comes up in both lists first?",
   tag: "multiplies_the_two_numbers",

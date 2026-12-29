@@ -3,7 +3,7 @@
   "title": "Frog Hops: How Big a Jump?",
   "emoji": "🐸",
   "premise": "The frog gets a set number of jumps. How big must each one be to land on the bug?",
-  "idea": "Finding the unknown factor: the frog must reach a bug in a set number of equal jumps and the child sets how big each jump is. The frog then really hops and lands short, on the bug, or splashes past it. Setting the jump size to a number already in the problem is the known slip.",
+  "idea": "Finding the unknown factor: the frog gets a set number of equal jumps and the child pulls the first one longer, and all the others copy it. From round 3 on mist hides the others. Then he really hops, and his tongue comes back with the bug or with a wet sock. Setting the jump size to a number already in the problem is the known slip.",
   "author": "claude-stand-in",
   "shell": "frog"
 }

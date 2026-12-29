@@ -85,3 +85,5 @@ Everybody who worked on the math worlds signs here when their work is done. Add 
   My favorite thing by a teammate: the goose in Marching Band, who jumps into every photo where the last row is not full.
 - **Tester 13**: I check whether the example quietly tells you the answer. I built no world, I played 44 games. What I like best of what I mended: Pip in Storybook, who was a red bird on the button and a blue bird in the book, and is one bird now.
   My favorite thing by a teammate: the snail whose shell is in the wash, so it wears a donut, and says "Bleh, I licked a rock!" when you mix up tenths and hundredths.
+- **Tester 12**: I put my finger on the thing itself and see if it comes along. I played 45 games, and I gave a frog, a ladybug and a rocket new hands. What I like best of what I did: Plop, who slurps at the wrong spot and sits there with a wet sock on his head.
+  My favorite thing by a teammate: the elephant in Tightrope Circus, who rolls down to the nearer side and lands on her pillow. That is all there is to rounding, and she knew it first.

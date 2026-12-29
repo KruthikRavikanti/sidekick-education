@@ -125,7 +125,7 @@
         if (job === 'split') [g, o.trap].forEach(function (v) { [2, 3, 5].forEach(function (k) { while (v % k === 0) v /= k; }); if (v !== 1) no('can only be cut with 2, 3 and 5'); }); return r;
       },
       data: function (G) { var r = G.r; return r.job === 'label' ? { n: r.start[0], p: r.start[1], q: r.start[2] } : r.job === 'split' ? { n: 1, path: [] } : { n: 0 }; },
-      say: function (G) { return { pack: 'Slide the rack. Every pack must match.', split: 'Drag a cutter onto the bags. It splits every bag.', label: 'Fill one pack, then stretch the stack of copies.' }[G.r.job]; },
+      say: function (G) { return { pack: 'Slide the rack. Every pack must match.', split: 'Drag a cutter onto the bags. It splits every bag.', label: 'Pull down more packs. Then fill the first one.' }[G.r.job]; },
       ask: function (G) { var r = G.r; return r.job === 'label' ? 'Pack ' + r.a + ' stickers and ' + r.b + ' pins. Make the most packs you can.' : r.a + ' stickers, ' + r.b + ' pins. Make the most matching packs, nothing left over.'; },
       action: function (G) { return G.r.job === 'label' ? 'Light the label' : 'Sell the packs'; },
       win: function (G) { var r = G.r, g = r.g; return r.job === 'label' ? r.a + ' + ' + r.b + ' = ' + g + '(' + r.a / g + ' + ' + r.b / g + '). The ' + g + ' goes into both.' : 'The greatest common factor of ' + r.a + ' and ' + r.b + ' is ' + g + '.'; },

@@ -3,7 +3,7 @@
   "title": "Frog Hops: How Many Jumps?",
   "emoji": "🐢",
   "premise": "Every jump is the same size. How many jumps to the bug?",
-  "idea": "Division as an unknown factor: every jump is a set size and the child sets how many jumps reach the bug, which is 32 ÷ 8 seen as 8 × ? = 32. The frog then really hops. Answering with the jump size, not the number of jumps is the known slip.",
+  "idea": "Division as an unknown factor: every jump is a set size and the child drags the frog from pad to pad until he sits under the bug, which is 32 ÷ 8 seen as 8 × ? = 32. From round 3 on mist hides the pads and only the number of jumps shows, so the skip counting happens in the head. Answering with the jump size, not the number of jumps, is the known slip.",
   "author": "claude-stand-in",
   "shell": "frog"
 }
