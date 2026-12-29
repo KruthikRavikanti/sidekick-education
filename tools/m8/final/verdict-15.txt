@@ -30,7 +30,7 @@ ride-wars-write-the-rules | GOOD | the street acts out your two rules; two jobs,
 rooftop-run-corner-to-corner | GOOD | a rope on the floor holds up the rope to the roof, and it spins; the lengths are only + and - keys
 seesaw-park-which-is-heavier | FAB | a tiny brick sends a huge pillow into the air, and that is the whole idea
 shape-safari-photo-album | FAB | you take photos of real circles in a real valley, and then you see them everywhere
-skate-ramp-platform-to-platform | GOOD | pull the ramp and the dog rides it, or bonks; two keys and small numbers on the grid
+skate-ramp-platform-to-platform | GOOD | pull one piece and the ramp copies it from roof to roof; two keys still next to it (rebuilt later by 14)
 snake-salon-fair-combs | FAB | the snake is as long as your combs, and the mouse says when it is not fair
 speedrun-photo-finish | GOOD | cut both down to 1 second and race; the last step is a trophy to carry (it looked like a button, now it is a cup)
 stained-glass-equal-area-mosaic | FAB | you paint your own strange equal parts and three mice get the same light

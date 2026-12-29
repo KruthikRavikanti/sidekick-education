@@ -89,3 +89,5 @@ Everybody who worked on the math worlds signs here when their work is done. Add 
   My favorite thing by a teammate: the elephant in Tightrope Circus, who rolls down to the nearer side and lands on her pillow. That is all there is to rounding, and she knew it first.
 - **Tester 15**: I pull on everything to see what is tied to it. I played 44 games to the end and gave Pet Vote, Case Board and Aquarium new hands. What I like best of what I made: the cat who has no seat and stands on the roof of the bar graph.
   My favorite thing by a teammate: the raccoon in Camp Sticks, who only gets his picnic when the rope goes twang and is really straight.
+- **Tester 14**: I count to ten before I believe it is a hundred. I played 44 games to the end and gave two of them new hands. What I like best of what I made: ten bars that lie on each other and are, to the millimeter, one hundred.
+  My favorite thing by a teammate: the one uncle in Speedrun who comes to every race, goes wild for a bathtub, and cries at the end.
