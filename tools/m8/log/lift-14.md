@@ -18,3 +18,18 @@ was cut: one bite for every space on the ruler. The back feet stay where the sub
   The key `options` is not needed any more (it may stay in a game, nothing reads it). For the lead: KIT.md still describes toppings to tap and options to pick.
 - Gone: tapping the toppings on and off during a round. The filling is now picked and piled up once, before round 1.
 - Weak: tenths work, but no game uses them, so nobody has looked at 24 marks on a phone.
+
+**Corner Tear** (2 games). Built from zero, same round keys. A desk at night. The straight line of 180 is now a ROAD between two piles of books, and an origami owl on a
+skateboard tries it out. Rip the known corners off the paper, lay them on the road, swing the green corner open (it says its degrees), press Ride.
+Less than 180: she rolls into the hole. More: it is a ramp, she flies off and lands on her head. 180: a trick, and the half circle goes up on the wall.
+- The four-picture lesson is gone. The child does it: three taps rip off three corners, they fly down, the road is flat, the owl rides.
+- Rounds 1 and 2 tear and swing by eye. From round 3 on the known corners stay on the paper, so the number has to be worked out first; at Ride they fly in.
+  After a miss everything lies on the road and can be mended there. The answer is not written on the triangle after a miss any more, only at the win.
+- Two matching corners swing open together, on both sides of the top.
+- Its verdicts are in `final/verdict-lift-14.txt` (there were no lines yet, the games are in shares 15 and 16).
+- Weak: the triangles are small on the mat when they are steep. For the lead: KIT.md still says "dial" for this world.
+- ASK DEESHA: corner-tear-the-third-corner, is an owl on a skateboard cool enough for grade 8, or too young?
+
+For everybody with `X.go`: in a lesson the button stayed hidden and the pointing hand flew to the top left corner. One line in `draw` helps:
+`if (X.demo && st.game) st.game.checkButton.disabled = !ready;` (see the three worlds above).
+Row 14 is done.

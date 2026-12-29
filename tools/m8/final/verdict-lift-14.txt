@@ -1,0 +1,2 @@
+corner-tear-the-third-corner | FAB | no line before; tear real corners, they become a road, and the owl rides, falls in or flies off
+corner-tear-special-triangles | FAB | no line before; the two matching corners swing open together like wings

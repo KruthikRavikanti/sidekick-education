@@ -190,7 +190,7 @@
             var full = sub(14, 86, 0, F), cid = 'dls' + X.index; s += '<g transform="translate(0 56) scale(1 1.5)"><clipPath id="' + cid + 'a"><rect x="0" y="-2" width="100" height="6.6"/></clipPath><clipPath id="' + cid + 'b"><rect x="0" y="4.6" width="100" height="20"/></clipPath><g clip-path="url(#' + cid + 'b)">' + full + '</g><g transform="translate(0 ' + -gap + ')"><g clip-path="url(#' + cid + 'a)">' + full + '</g></g></g>';
             if (step === 1) for (i = 0; i < piled * 5; i++) s += D.pic(F, 20 + (i * 37 % 60), 57 - (i % 3) * 2 - (3 - piled) * 2, 7); V.set(s); E.set(''); return;
           }
-          if (st.sprites.play) st.sprites.play.remove();   // the open sub of the warm-up is gone
+          var rest = st.sprites.play; if (rest && rest.y !== 15) { rest.el.style.setProperty('--w', 10); rest.el.style.setProperty('--h', 10); rest.moveTo(50, 15, { jump: true }); }   // the open sub of the warm-up is out of the way
           // the cutting board
           var top = r.twin ? 53 : 49.5; s += D.rect(1.6, top + 1.4, 96.8, 102.4 - top, 'rgba(60,25,8,.35)', 4) + D.rect(1.6, top, 96.8, 102 - top, '#e2ad6e', 4) + D.rect(2.8, top + 1.2, 94.4, 99.6 - top, '#efc48d', 3.2) + D.path('M8 ' + (top + 5) + 'q40 3 84 0M6 98q40 -3 88 .5', 'none', 'stroke="#d9a562" stroke-width=".5"') + ruler(RY, 12.6);
           // the sub, or what is left of it
@@ -208,7 +208,7 @@
             s += D.line(66, 24, 66, 28, '#7a4a2a', 0.6) + D.line(92, 24, 92, 28, '#7a4a2a', 0.6) + D.rect(59, 27, 38, 20.500, '#8a5a2a', 2) + D.rect(60.2, 28.2, 35.6, 18.1, '#2c4a44', 1.4);
             if (r.step === 0.25) s += D.frac(70, 36.6, Math.round(r.len * 4), 4, 6.6, '#ffffff') + K.txt(85, 36.4, 'of a', 4.2, '#ffe9a8') + K.txt(85, 41.4, r.unit, 4.6, '#ffe9a8'); else s += K.txt(78, 38.4, fmt(r.len), 10, '#ffffff') + K.txt(78, 44, r.unit + (r.len === 1 ? '' : r.unit === 'inch' ? 'es' : 's'), 4.6, '#ffe9a8');
           }
-          V.set(s); paintEat(); place(); if (X.started()) X.go(r.twin ? [79, 111, 38, 13] : [50, 111, 60, 13], 'Chop!');
+          V.set(s); paintEat(); place(); if (X.started()) X.go(r.twin ? [79, 111, 38, 13] : [50, 111, 60, 13], 'Chop!'); if (X.demo && st.game) st.game.checkButton.disabled = !(d.moved && d.k > r.start && d.k <= r.end);   // in a lesson the hand presses the same button
           if (won || act >= 2) knife.hide(); else if (X.started()) knife.show();
         };
         // chop, then eat bite by bite. to: how far it gets, after: what comes then

@@ -1,5 +1,5 @@
 // Corner Tear: The Third Corner. Skill 8.G.A.5-1.
-// The triangle angle sum by tearing corners: a four-picture lesson (three colored corners, torn off, put point to point, a straight line), then the child tears the two known corners off a triangle and dials the opening that is left.
+// The triangle angle sum by tearing corners: the child rips three corners off and they make a flat road, then the child tears the two known corners off a triangle and swings the third one open until the road is flat.
 // The known slip: adding the two known corners and stopping there, or expecting a bigger triangle to have a bigger sum
 Sidekick.game(Sidekick.shell({
   shell: "corners",

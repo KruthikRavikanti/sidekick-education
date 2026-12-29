@@ -235,7 +235,7 @@
         return {
           draw: function () {
             arrange(); if (!knife.el.classList.contains('sk-held')) { var x = kx(hold == null ? d.s : hold); if (knife.x !== x || knife.y !== KY) knife.moveTo(x, KY); knife.setHome(x, KY); } if (X.won()) knife.hide();
-            pic(); if (X.started()) X.go([72, 113, 46, 14], 'Box it!');
+            pic(); if (X.started()) X.go([72, 113, 46, 14], 'Box it!'); if (X.demo && st.game) st.game.checkButton.disabled = !d.give;   // in a lesson the hand presses the same button
           },
           point: function () {
             if (hold != null || !(X.teach >= 2 || X.help || (X.teach >= 1 && !d.moved))) return null; var n = X.teach >= 1 || X.help;

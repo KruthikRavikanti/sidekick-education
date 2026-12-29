@@ -5613,9 +5613,10 @@
  },
  "corners": {
   "name": "Corner Tear",
-  "oneLine": "Tear the known corners off a paper triangle, lay them on a straight line and dial the one that is left.",
+  "oneLine": "Tear the known corners off a paper triangle, lay them on a road and swing the last one open. An owl on a skateboard finds out if it is flat.",
   "actions": [
-   "slide",
+   "drag",
+   "turn",
    "split"
   ],
   "models": [
@@ -5632,23 +5633,28 @@
    "degrees"
   ],
   "places": [
-   "abstract"
+   "home",
+   "night"
   ],
   "moods": [
-   "calm",
+   "cool",
+   "silly",
    "wonder"
   ],
   "tone": "playful",
   "heroes": [
-   "owl"
+   "origami owl on a skateboard"
   ],
   "things": [
    "paper triangle",
    "torn corner",
-   "straight line",
-   "angle wedge"
+   "road",
+   "skateboard",
+   "pile of books",
+   "cutting mat",
+   "half circle on the wall"
   ],
-  "shows": "The three corners of any triangle, big or small, always make a straight line of 180 degrees.",
+  "shows": "The three corners of any triangle, big or small, make a flat road of 180 degrees. Less leaves a hole, more makes a ramp.",
   "bestFor": "the missing angle of a triangle",
   "notFor": "angles that are not multiples of 5, outside angles, shapes other than triangles",
   "swap": {
@@ -5658,7 +5664,7 @@
   },
   "kinds": {
    "two": {
-    "does": "Two corners are known. Find the third as what is left of 180.",
+    "does": "Two corners are known. Lay them on the road and swing the third open, or work it out from the numbers first, then the owl rides.",
     "keys": [
      "two",
      "trap",
@@ -5666,7 +5672,8 @@
      "small"
     ],
     "actions": [
-     "slide",
+     "drag",
+     "turn",
      "split"
     ],
     "models": [
@@ -5684,13 +5691,14 @@
     ]
    },
    "right": {
-    "does": "A right triangle: one corner is a square corner and one is known. Find the third.",
+    "does": "A right triangle: one corner is a square corner and one is known. Swing the third open so the road is flat.",
     "keys": [
      "right",
      "trap"
     ],
     "actions": [
-     "slide",
+     "drag",
+     "turn",
      "split"
     ],
     "models": [
@@ -5708,13 +5716,14 @@
     ]
    },
    "iso": {
-    "does": "Two corners match and the top is known. Find the size of each matching corner.",
+    "does": "The top is known and the two green corners match: they swing open together and share what is left.",
     "keys": [
      "iso",
      "trap"
     ],
     "actions": [
-     "slide",
+     "drag",
+     "turn",
      "split"
     ],
     "models": [
