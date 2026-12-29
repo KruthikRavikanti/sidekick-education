@@ -120,7 +120,7 @@
 
   /* ---- story: two keys. The equation and the plain numbers make the same moves */
   var storyKind = {
-    how: function (r) { return ['Key 1 is the equation. Put the story numbers in it.', { at: 3, say: 'Key 2 is plain numbers. Every move works on both keys.' }, 'Undo the story until ' + r.v + ' is alone.']; },
+    how: function (r) { return ['Key 1 is the equation. Put the story numbers in it.', { at: 3, say: 'Key 2 is plain numbers. Every move works on both keys.' }, { at: 4, say: 'Undo the story until ' + r.v + ' is alone.' }]; },
     sort: function (r) { return r.sg === '+' ? 'plus' : 'minus'; },
     lesson: function (r) { var rest = r.ans * r.b, eq = r.lead ? r.a + ' + ' + r.b + r.v + ' = ' + r.t : r.b + r.v + ' ' + r.sg + ' ' + r.a + ' = ' + r.t; return [r.b + r.v + ' means ' + r.b + ' times ' + r.v + '. The ' + r.a + ' comes ' + (r.sg === '+' ? 'on top, once.' : 'off, once.'), 'So the story says ' + eq + '.', { at: 4, say: (r.sg === '+' ? 'Take the ' + r.a + ' off: ' : 'Put the ' + r.a + ' back: ') + rest + '. Then ' + rest + ' ÷ ' + r.b + ' is ' + r.ans + '.' }]; },
     act: 'Turn both keys',

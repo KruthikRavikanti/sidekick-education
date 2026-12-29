@@ -33,7 +33,7 @@
   var ways = function (a, b) { return [[0, 0, 0, b, -b, -a, a, 0], [b, a, -a, 0, 0, 0, 0, -b], [0, a, 0, 0, -b, 0, a, -b], [b, 0, -a, b, 0, -a, 0, 0]]; };
 
   S.shell.add('muralwall', function (spec) {
-    return K.build('muralwall', spec, {
+    var cfg = {
       picks: ['🟥', '🟧', '🟨', '🟩', '🟦', '🟪'], pickKey: 'paints', pickLabel: 'Pick this paint', lines: ['Pick your paint.', 'Test the spray can. Tap 3 times.'], intro: 'Pick your paint. Then test the spray can.', host: '🎨', hostLabel: 'The crew boss', emoji: '🎨', done: 'The whole street looks better. You were never here.', last: 'Last wall. Your call, boss.', askSize: 4, cheerAt: [50, 118],
       read: function (o, name) {
         var bad = function (t) { fail('muralwall', name + ': ' + t); }, m = ['cover', 'order', 'slide', 'pour', 'hinge', 'third', 'poles', 'sort'].filter(function (k) { return o[k]; })[0], v = o[m], r = { mode: m, v: v, trap: o.trap, dims: o.dims || [] }, num = function (x) { return typeof x === 'number' && x > 0; };
@@ -219,6 +219,12 @@
           }
         };
       }
-    });
+    }, def = K.build('muralwall', spec, cfg), demo = def.demo, rounds = spec.rounds || [], last = rounds.length - 1;
+    // a frame with one loose side comes only once in a game. Its example and its lesson get a twin with other numbers, so the child's own answer is never shown first
+    def.demo = function (i, first) {
+      var me = rounds[i]; if (!me || !me.third || rounds.slice(0, last).filter(function (o) { return o.third; }).length > 1) return demo(i, first);
+      return K.build('muralwall', Object.assign({}, spec, { rounds: [me, me.third[0] === 3 ? { third: [5, 12], trap: 14 } : { third: [3, 4], trap: 6 }, rounds[last]] }), cfg).demo(0, first);
+    };
+    return def;
   });
 })();

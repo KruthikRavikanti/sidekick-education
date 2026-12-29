@@ -1,0 +1,317 @@
+diff --git a/backend/games/kit/shells/frog.js b/backend/games/kit/shells/frog.js
+index f53af4b..3f1de9e 100644
+--- a/backend/games/kit/shells/frog.js
++++ b/backend/games/kit/shells/frog.js
+@@ -10,17 +10,111 @@
+ 
+        fly: 24, hops: 4       the frog takes 4 jumps. How big must each jump be? (the child sets the jump: 6)
+        fly: 32, jump: 8       each jump is 8. How many jumps to the fly? (the child sets the hops: 4)
+-       meet: [4, 6]           two frogs jump by 4 and by 6. The child puts a flag on the first pad both land on (12)
+-       trap: 8                the number the known slip sets
++       meet: [4, 6]           two friends hop by 4 and by 6. The child makes them hop until both stand on the first pad they share (12)
++       meet: [4, 6], flag: true   the picnic goes on that pad first. Then both hop by themselves and show if it was right
++       trap: 8                the number the known slip sets (in a meet round: a later pad they share)
+ 
+-     A miss plays out: the frog really hops, and lands short of the fly or splashes past it. In a meet round both
+-     frogs hop and the pads each one touches light up. The game starts with play: pick a frog friend and feed it
++     A miss plays out: the frog really hops, and lands short of the fly or splashes past it. In a meet round every
++     friend leaves its color on the pads it touches, ten pads in a row, and the first pad with both colors is where they meet. The game starts with play: pick a frog friend and feed it
+      three flies (`play: false` skips it). Teaching fades: round 1 shows where the frog would land as the number
+      changes, round 2 numbers every fifth pad, then only 0 and the fly are numbered until a miss.
+ 
+-     Round keys: fly (up to 40) with hops or jump (2 to 10); or meet ([a, b], first shared pad up to 40); trap;
++     Round keys: fly (up to 40) with hops or jump (2 to 10); or meet ([a, b], first shared pad up to 40) and flag; trap;
+                  teach, ask, why, win, say, hint or hints, tag.
+      Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false), rounds (3 to 6), frogs (six emoji). */
++
++  /* Two friends hop, each by its own size, and leave their color on every pad they touch. The pads are the numbers 1 to 40, ten in a row, so the child sees
++     two lists of numbers grow and finds the first pad that is on both. Rounds with `flag: true` turn it round: the picnic is set out first, then they hop. */
++  var fx = K.fx, D = K.D, ROSE = '#ff7d9c', SUN = '#ffc53d', NAMES = { '🐸': 'Frog', '🐢': 'Turtle', '🦆': 'Duck', '🦀': 'Crab', '🐟': 'Fish', '🐌': 'Snail' };
++  var pad = function (v) { return v < 1 ? [0, 33] : [9.5 + (v - 1) % 10 * 9, 47 + Math.floor((v - 1) / 10) * 15.2]; };
++  function pals(G) { var a = G.PICKS[G.memo.kind] || '🐸', b = a === '🐸' ? '🐢' : '🐸'; return { a: a, b: b, an: NAMES[a] || 'One', bn: NAMES[a] ? NAMES[b] : 'The other' }; }
++  function meetSteps(r, v) { var a = 0, b = 0, out = [], put = function (id) { var l = out[out.length - 1]; if (l && l.tap === id) l.times += 1; else out.push({ tap: id, times: 1 }); }; if (r.flag) return [{ drag: 'picnic', toXY: [pad(v)[0], pad(v)[1]] }]; while (a < v || b < v) { if (a <= b && a < v) { a += r.a; put('hopa'); } else { b += r.b; put('hopb'); } } return out; }
++  function meetScene(X) {
++    var r = X.r, st = X.stage, d = X.d, V = K.view(X, 0, 26, 100, 98, 3, true), run = {}, hist = [], land = 0, tour = 0, bloom = 0, ate = false, big = [50, 66];
++    var w = pals(X.G), home = [[12, 31.5], [27, 31.5]], G = X.G;
++    // the pond before the game: one big pad, and the friend who wants a snack
++    X.play({ emoji: X.pick(), size: 13, x: big[0], y: big[1] - 9, label: 'Your pond friend', onTap: function (n) { fx.fly(st, ['🐞', '🍓', '🍪'][n - 1] || '🐞', [92, 40], [50, 56], { size: 8, high: 14, ms: 380, then: function () { st.burst(50, 50, ['😋']); } }); } });
++    var body = function (id, e, i, label) { return X.g(st.sprite({ id: id, emoji: e, size: 9.6, x: home[i][0], y: home[i][1], z: 8 + i, label: label, tap: r.flag ? undefined : X.act(function () { hop(i); }) })); };
++    var A = body('frienda', w.a, 0, 'Friend one'), B = body('friendb', w.b, 1, 'Friend two'), pal = [A, B], size = [r.a, r.b];
++    var at = function () { return [d.i * r.a, d.j * r.b]; };
++    // where a friend stands: a little to the side when the other one is on the same pad
++    var spot = function (i, p) { var v = p[i], q; if (!v) return home[i]; q = pad(v); return p[0] === p[1] ? [Math.max(5.4, Math.min(94.6, q[0] + (i ? 4.6 : -4.6))), q[1] - 5.4] : [q[0], q[1] - 5.4]; };
++    var move = function (i, to, high, ms, then) {
++      var sp = pal[i], from = [sp.x, sp.y], me = run[i] = (run[i] || 0) + 1, t0 = Date.now(); if (fx.calm) { sp.moveTo(to[0], to[1], { jump: true }); if (then) then(); return; }
++      (function go() { if (run[i] !== me) return; var k = Math.min(1, (Date.now() - t0) / ms); sp.moveTo(from[0] + (to[0] - from[0]) * k, from[1] + (to[1] - from[1]) * k - Math.sin(Math.PI * k) * high, { jump: true }); if (k < 1) X.sk.after(24, go); else if (then) then(); })();
++    };
++    var settle = function (p, i, high) { move(i, spot(i, p), high, high > 4 ? 360 : 200, function () { if (high > 4 && p[i]) fx.boom(st, 'ring', pad(p[i])[0], pad(p[i])[1], { colors: ['#ffffff', i ? SUN : ROSE] }); }); move(1 - i, spot(1 - i, p), 0, 200); };
++    function hop(i) {
++      var p = at(), v = p[i] + size[i]; if (v > 40) { sound('no'); pal[i].shake(); X.say('The pond ends at 40!'); return; }
++      tour += 1; land = 0; bloom = 0; hist.push(i); d[i ? 'j' : 'i'] += 1; d.moved = true; p = at(); sound('pop'); settle(p, i, 9 + Math.min(6, size[i]));
++      if (p[0] === p[1] && (X.teach >= 1 || X.help)) { sound('ding'); X.sk.after(fx.calm ? 1 : 380, function () { st.burst(pad(p[0])[0], pad(p[0])[1] - 12, ['💗']); }); }
++    }
++    var key = function (id, e, n, x, c, label, fn) { X.g(st.sprite({ id: id, html: '<div class="lk-key" style="font-size:5cqw;gap:1cqw;background:linear-gradient(#ffffff,' + c + ')"><span style="font-size:6.6cqw;line-height:1">' + e + '</span><span>+ ' + n + '</span></div>', w: 38, h: 12.5, x: x, y: 112.5, z: 9, label: label, tap: X.act(fn) })); }, basket = null;
++    if (!r.flag) {
++      key('hopa', w.a, r.a, 22, ROSE, w.an + ' hops ' + r.a + ' pads', function () { hop(0); }); key('hopb', w.b, r.b, 78, SUN, w.bn + ' hops ' + r.b + ' pads', function () { hop(1); });
++      X.key('undo', '↩', 50, 13, false, 'Take the last hop back', function () { if (!hist.length) { sound('no'); return; } var i = hist.pop(); tour += 1; land = 0; bloom = 0; d[i ? 'j' : 'i'] -= 1; d.moved = d.i + d.j > 0; sound('tick'); settle(at(), i, 3); }, 5, 112.5);
++    } else {
++      st.zone({ id: 'pond', x: 3, y: 38, w: 94, h: 62, look: 'ghost', layout: 'free', showLabel: false, label: 'The pond', accepts: 'picnic', z: 4, onDrop: function (sp) { put(sp.x, sp.y); } });
++      basket = X.g(st.sprite({ id: 'picnic', emoji: '🧺', size: 13, x: 50, y: 112, z: 11, drag: true, kind: 'picnic', label: 'The picnic' }));
++    }
++    var back = function () { tour += 1; land = 0; bloom = 0; [0, 1].forEach(function (i) { move(i, home[i], 6, 300); }); };
++    // the picnic snaps to the pad it was put down on
++    function put(x, y) { var c = Math.max(0, Math.min(9, Math.round((x - 9.5) / 9))), w0 = Math.max(0, Math.min(3, Math.round((y - 47) / 15.2))); X.act(function () { d.n = w0 * 10 + c + 1; d.moved = true; ate = false; sound('pop'); if (land) back(); basket.moveTo(pad(d.n)[0], pad(d.n)[1] - 3.6); })(basket); }
++    // both hop by themselves, pad after pad, as far as `end`
++    var show = function (end, then) {
++      var all = [], me = tour += 1, v; for (v = 1; v <= end; v++) { if (v % r.a === 0) all.push([0, v]); if (v % r.b === 0) all.push([1, v]); } if (!all.length) { if (then) then(); return; }
++      var p = [0, 0], gap = fx.calm ? 0 : Math.max(170, Math.min(330, 3000 / all.length)); land = fx.calm ? end : 0.5;
++      var one = function (q) { if (tour !== me) return; var e = all[q]; if (!e) { if (then) then(); return; } p[e[0]] = e[1]; if (!fx.calm) land = e[1]; if (e[1] === end && p[0] === p[1]) { settle(p, 0, 9); settle(p, 1, 9); } else move(e[0], spot(e[0], [p[0], p[1]]), 9, gap * 0.9); sound('tick'); X.draw(); if (fx.calm) one(q + 1); else X.sk.after(gap, function () { one(q + 1); }); };
++      one(0);
++    };
++    var lily = function (x, y, k, a, b, n, mark) {
++      var s = '<g transform="translate(' + x + ' ' + y + ') scale(' + k + ')">' + D.oval(0, 1.2, 4.35, 3.5, 'rgba(10,70,80,.28)') + D.path('M4.25 -.6A4.350 3.600 0 1 1 3.300 -2.300L.6 -.4z', '#8fdc7a', 'stroke="#3f9d57" stroke-width=".35"');
++      if (a) s += D.path('M0 -3.600A4.350 3.600 0 0 0 0 3.600z', ROSE, 'opacity=".95"'); if (b) s += D.path('M0 -3.600A4.350 3.600 0 0 1 0 3.600z', SUN, 'opacity=".95"'); if (mark) s += D.oval(0, 0, 4.9, 4.2, 'none', 'stroke="#ffffff" stroke-width=".8" class="k-glow"');
++      return s + '</g>' + (n ? K.txt(x, y + 1.5, n, 4.2, '#0b3d2a') : '');
++    };
++    var flower = function (x, y, k, more) { var s = '<g transform="translate(' + x + ' ' + y + ') scale(' + k + ')"><g ' + (more || '') + '>', i; for (i = 0; i < 7; i++) s += D.oval(0, -2.6, 1.2, 2.7, i % 2 ? '#ffd3e2' : '#ffa9c6', 'transform="rotate(' + (i * 60 - 180) + ')"'); return s + D.circ(0, 0, 1.3, '#ffd23f') + '</g></g>'; };
++    X.memo.met = X.memo.met || [];
++    return {
++      picked: function () { w = pals(G); if (st.sprites.play) st.sprites.play.set({ emoji: w.a }); A.set({ emoji: w.a }); B.set({ emoji: w.b }); [['hopa', w.a, r.a], ['hopb', w.b, r.b]].forEach(function (q) { var sp = st.sprites[q[0]], t = sp && sp.el.querySelector('.lk-key span'); if (t) t.textContent = q[1]; }); },
++      begin: function () { move(0, home[0], 8, 300); move(1, home[1], 8, 300); },
++      draw: function () {
++        var s = '', v, i, p = at(), far = r.flag ? (X.demo && !land && !X.won() ? 40 : Math.floor(land)) : 0, q, a, b, lcm = r.ans, both;
++        for (i = 0; i < 9; i++) s += D.path('M' + (4 + i * 37 % 88) + ' ' + (40 + i * 23 % 62) + 'q2 -1 4 0t4 0', 'none', 'stroke="#ffffff" stroke-width=".5" opacity=".5"');
++        if (!X.started()) { s += lily(50, 70, 5.4) + lily(15, 88, 1.7) + lily(86, 84, 1.9) + lily(22, 48, 1.3) + flower(29, 87, 1.6) + flower(78, 51, 1.2); V.set(s); return; }
++        // the log where they start, and a flower for every pad they have met on
++        s += D.rect(3, 35, 33, 4.4, '#8a5a34', 2.2) + D.rect(3, 35, 33, 1.6, '#b37a49', 0.8) + D.circ(34, 37.2, 2.2, '#e6bd8c', 'stroke="#8a5a34" stroke-width=".5"') + K.txt(19.5, 38.7, 'start', 3.1, '#fff6e6');
++        X.memo.met.forEach(function (n, j) { var x = 93 - (X.memo.met.length - 1 - j) * 11; s += flower(x, 33.5, 1.15) + K.txt(x, 41, n, 3.8, '#0b3d2a'); });
++        for (v = 1; v <= 40; v++) {
++          q = pad(v); a = v % r.a === 0 && v <= (r.flag ? far : p[0]); b = v % r.b === 0 && v <= (r.flag ? far : p[1]); both = a && b && (X.teach >= 1 || X.help || X.won()) && v === lcm;
++          s += lily(q[0], q[1], 1, a, b, v, bloom === v || (r.flag && d.n === v)); if (both || bloom === v) s += flower(q[0], q[1] + 5.2, X.won() ? 1.1 : 0.72, X.won() ? 'class="k-spin"' : 'class="k-grow"');
++        }
++        V.set(s);
++      },
++      point: function () {
++        if (!(X.teach >= 2 || X.help || (X.teach >= 1 && !d.moved))) return null; if (r.flag) return d.n ? null : [55, 118]; var p = at();
++        if (p[0] === p[1] && p[0]) return p[0] > r.ans ? [53, 119] : null; return p[0] <= p[1] ? [28, 119] : [84, 119];
++      },
++      miss: function () {
++        var p = at(), n = r.flag ? d.n : 0;
++        if (!r.flag) {
++          if (p[0] === p[1]) { if (!X.solo) bloom = r.ans; X.say(X.solo ? 'They share this pad. But was it the FIRST one?' : 'They met before that! Look at pad ' + r.ans + '.'); }
++          else { [0, 1].forEach(function (i) { pal[i].shake(); }); X.say(w.an + ' is on ' + p[0] + '. ' + w.bn + ' is on ' + p[1] + '. Not the same pad yet!'); }
++          X.later(5200, function () { bloom = 0; X.say(X.askFor()); }); return;
++        }
++        var ha = n % r.a === 0, hb = n % r.b === 0;
++        show(n, function () {
++          if (ha && hb) { if (!X.solo) bloom = r.ans; X.say(X.solo ? 'Hm. They shared a pad before that one!' : 'They met on ' + r.ans + ' already! No picnic there.'); }
++          else { st.burst(pad(n)[0], pad(n)[1] - 10, ha || hb ? ['😋'] : ['🐜', '🐜', '🐜']); X.say(ha || hb ? (ha ? w.bn : w.an) + ' hopped right over it!' : 'Nobody lands on ' + n + '. The ants say thank you!'); } X.draw();
++        });
++        X.sk.after(fx.calm ? 5200 : 8200, function () { if (!X.won() && land && !X.busy) { back(); X.say(X.askFor()); X.draw(); } });
++      },
++      win: function () {
++        var q = pad(r.ans), end = function () { settle([r.ans, r.ans], 0, 7); settle([r.ans, r.ans], 1, 7); fx.boom(st, 'petal', q[0], q[1] - 6, { n: 16 }); st.burst(q[0], q[1] - 13, ['💗', '💗', '✨']); if (basket) { basket.set({ emoji: '🥪' }); basket.pop(); } X.say(X.solo ? 'The best pond party ever!' : w.an + ' and ' + w.bn + ' meet on pad ' + r.ans + '!'); };
++        if (!X.demo && X.memo.met.indexOf(r.ans) < 0) X.memo.met.push(r.ans); if (r.flag) show(r.ans, function () { land = r.ans; X.draw(); end(); }); else end();
++      }
++    };
++  }
++
+   S.shell.add('frog', function (spec) {
+     return K.build('frog', spec, {
+       picks: ['🐸', '🐢', '🦆', '🦀', '🐟', '🐌'], pickKey: 'frogs', pickLabel: 'Pick this pond friend', lines: ['Pick a pond friend!', 'Feed it! Tap 3 times.'], intro: 'Pick a pond friend. Feed it!',
+@@ -30,73 +124,69 @@
+         if (Array.isArray(o.meet)) {
+           var a = o.meet[0], b = o.meet[1], l = int(a) && int(b) && a > 1 && b > 1 ? a * b / gcd(a, b) : 0;
+           if (!l || l > 40 || a === b || !int(o.trap) || o.trap < 1 || o.trap > 40 || o.trap === l) fail('frog', name + ' needs `meet`: two different jumps whose first shared pad is 40 or less, and a `trap` pad that is not it');
+-          return { kind: 'meet', a: a, b: b, ans: l, max: 40, trap: o.trap };
++          if (!o.flag && (o.trap % a || o.trap % b)) fail('frog', name + ': without `flag` the `trap` must be a later pad that both land on');
++          return { kind: 'meet', a: a, b: b, ans: l, max: 40, trap: o.trap, flag: !!o.flag };
+         }
+         var known = o.hops != null ? o.hops : o.jump, ans = o.fly / known;
+         if (!int(o.fly) || o.fly < 4 || o.fly > 40 || !int(known) || known < 2 || known > 10 || !int(ans) || ans < 1 || ans > 10 || !int(o.trap) || o.trap < 1 || o.trap > 10 || o.trap === ans) fail('frog', name + ' needs `fly` (up to 40) with `hops` or `jump` (2 to 10) that divides it, and a `trap` from 1 to 10 that is not the answer');
+         return { kind: o.hops != null ? 'jump' : 'hops', fly: o.fly, known: known, ans: ans, max: Math.min(40, Math.ceil((o.fly + 6) / 5) * 5), trap: o.trap };
+       },
+-      data: function () { return { n: 0 }; },
+-      say: function (G) { var r = G.r; return r.kind === 'meet' ? 'Two frogs jump. Drag the flag to the FIRST pad where they both land.' : r.kind === 'jump' ? 'The frog wants the bug. Drag to set how big ONE jump is.' : 'The frog wants the bug. Tap + jump until it can reach it.'; },
+-      ask: function (G) { var r = G.r; return r.kind === 'meet' ? 'One jumps by ' + r.a + '. One jumps by ' + r.b + '. Where do they meet first?' : r.kind === 'jump' ? r.known + ' jumps to get to pad ' + r.fly + '. How big is each jump?' : 'Each jump is ' + r.known + ' pads. How many jumps to pad ' + r.fly + '?'; }, action: 'Hop!',
+-      win: function (G) { var r = G.r; return r.kind === 'meet' ? 'Yes! ' + r.ans + ' is the first pad both frogs land on.' : 'Yes! ' + (r.kind === 'jump' ? r.known + ' × ' + r.ans : r.ans + ' × ' + r.known) + ' = ' + r.fly + '.'; },
+-      why: function (G) { var r = G.r; return r.kind === 'meet' ? 'Count by ' + r.a + '. Count by ' + r.b + '. Which number is on both lists first?' : 'Think: ' + (r.kind === 'jump' ? r.known + ' × ? = ' + r.fly : '? × ' + r.known + ' = ' + r.fly) + '. Skip count to check.'; },
++      data: function (G) { return G.r.kind === 'meet' ? { i: 0, j: 0, n: 0 } : { n: 0 }; },
++      like: function (r) { return r.kind === 'meet' && r.flag ? 'picnic' : r.kind; },
++      say: function (G) { var r = G.r; return r.kind === 'meet' ? (r.flag ? 'Drag the picnic to the FIRST pad they will share. Then watch them hop!' : 'Tap a friend to make it hop. Stop on the FIRST pad they share!') : r.kind === 'jump' ? 'The frog wants the bug. Drag to set how big ONE jump is.' : 'The frog wants the bug. Tap + jump until it can reach it.'; },
++      ask: function (G) { var r = G.r; var w = r.kind === 'meet' ? pals(G) : 0; return w ? (r.flag ? 'Picnic! ' : '') + w.an + ' hops by ' + r.a + ', ' + w.bn + ' by ' + r.b + '. Where do they meet first?' : r.kind === 'jump' ? r.known + ' jumps to get to pad ' + r.fly + '. How big is each jump?' : 'Each jump is ' + r.known + ' pads. How many jumps to pad ' + r.fly + '?'; }, action: function (G) { return G.r.kind === 'meet' && !G.r.flag ? 'They meet here!' : 'Hop!'; },
++      win: function (G) { var r = G.r; return r.kind === 'meet' ? 'Yes! ' + r.ans + ' is the first pad they both land on.' : 'Yes! ' + (r.kind === 'jump' ? r.known + ' × ' + r.ans : r.ans + ' × ' + r.known) + ' = ' + r.fly + '.'; },
++      why: function (G) { var r = G.r; return r.kind === 'meet' ? 'They both land there, but not for the first time. Count by ' + r.a + ' and by ' + r.b + '. Which pad comes first on both?' : 'Think: ' + (r.kind === 'jump' ? r.known + ' × ? = ' + r.fly : '? × ' + r.known + ' = ' + r.fly) + '. Skip count to check.'; },
+       // the words of the opening example (how: what to do) and of "Let's do one together" (lesson: why it works)
+       how: function (G) {
+-        var r = G.r; return r.kind === 'meet' ? ['The top one jumps by ' + r.a + '. The bottom one jumps by ' + r.b + '.', { at: 1, say: 'Move the flag to the first pad they BOTH touch.' }]
++        var r = G.r; var w = r.kind === 'meet' ? pals(G) : 0; return w ? (r.flag ? ['Pink pads are ' + w.an + '. Yellow pads are ' + w.bn + '.', { at: 99, say: 'The picnic goes on the first pad with both colors.' }] : ['Tap ' + w.an + ' to hop ' + r.a + '. Tap ' + w.bn + ' to hop ' + r.b + '.', { at: 2, say: 'Keep going until they share a pad.' }])
+           : r.kind === 'jump' ? ['The frog gets ' + r.known + ' jumps, all the same size.', { at: 1, say: 'Make them longer until the last one lands on the bug.' }]
+           : ['Each arch is one jump of ' + r.known + ' pads.', { at: 1, say: 'Add jumps until the last one lands on the bug.' }];
+       },
+       lesson: function (G) {
+         var r = G.r, by = function (j, n) { var l = [], i; for (i = 1; i <= n; i++) l.push(i * j); return l.join(', '); }, div = /÷/.test(G.o.ask || '');
+-        if (r.kind === 'meet') return ['The top one counts by ' + r.a + ': ' + by(r.a, r.ans / r.a) + '.', 'The bottom one counts by ' + r.b + ': ' + by(r.b, r.ans / r.b) + '.', { at: 99, say: r.ans + ' is the first number on both lists.' }];
++        if (r.kind === 'meet') { var w = pals(G); return [w.an + ' lands on ' + by(r.a, r.ans / r.a) + '.', { at: r.flag ? 0 : 1, say: w.bn + ' lands on ' + by(r.b, r.ans / r.b) + '.' }, { at: 99, say: r.ans + ' is the first pad on both lists.' }]; }
+         if (r.kind === 'jump') return [r.fly + ' pads, shared by ' + r.known + ' equal jumps.', { at: 1, say: 'Jumps of 1 only get to ' + r.known + '. Make them longer!' }, { at: r.ans, say: by(r.ans, r.known) + '. So ' + (div ? r.fly + ' ÷ ' + r.known + ' = ' + r.ans : r.known + ' × ' + r.ans + ' = ' + r.fly) + '.' }];
+         return ['How many ' + r.known + 's fit in ' + r.fly + '? Count by ' + r.known + '.', { at: 1, say: 'One jump gets to ' + r.known + '. Keep counting!' }, { at: r.ans, say: by(r.known, r.ans) + '. ' + r.ans + ' jumps, so ' + r.fly + ' ÷ ' + r.known + ' = ' + r.ans + '.' }];
+       },
+-      steps: function (G, slip) { var v = slip ? G.r.trap : G.r.ans, out = []; if (G.r.kind === 'meet') { if (v >= 5) out.push({ tap: 'more5', times: Math.floor(v / 5) }); if (v % 5) out.push({ tap: 'more', times: v % 5 }); } else out.push({ tap: 'more', times: v }); return out; },
+-      check: function (r, d) { return d.n === r.ans; }, trap: function (r, d) { return d.n === r.trap; },
+-      ready: function (r, d) { return d.n > 0; },
++      steps: function (G, slip) { var v = slip ? G.r.trap : G.r.ans; return G.r.kind === 'meet' ? meetSteps(G.r, v) : [{ tap: 'more', times: v }]; },
++      check: function (r, d) { return r.kind === 'meet' && !r.flag ? d.i * r.a === r.ans && d.j * r.b === r.ans : d.n === r.ans; }, trap: function (r, d) { return r.kind === 'meet' && !r.flag ? d.i * r.a === r.trap && d.j * r.b === r.trap : d.n === r.trap; },
++      ready: function (r, d) { return r.kind === 'meet' && !r.flag ? d.i > 0 && d.j > 0 : d.n > 0; },
+       scene: function (X) {
+-        var r = X.r, st = X.stage, d = X.d, meet = r.kind === 'meet', max = r.max, px = function (v) { return 6 + v / max * 88; }, PY = 62, land = -1, arcs = '';
++        if (X.r.kind === 'meet') return meetScene(X);
++        var r = X.r, st = X.stage, d = X.d, max = r.max, px = function (v) { return 6 + v / max * 88; }, PY = 62, land = -1, arcs = '';
+         var pond = X.g(st.sprite({ html: '', w: 100, h: 50, x: 50, y: 58, z: 3, label: 'The lily pads' })); pond.el.style.pointerEvents = 'none';
+         var frog = X.play({ emoji: X.pick(), size: 9, x: px(0), y: PY - 5, keep: true, label: 'Your pond friend', onTap: function () { st.burst(px(0), PY - 14, ['😋']); }, after: function (sp) { sp.pop(); if (r.kind === 'hops' && st.sprites.more) st.sprites.more.el.click(); } });
+-        var two = meet ? X.g(st.sprite({ emoji: '🐸', size: 7, x: px(0), y: PY + 9, z: 7 })) : null; if (two) two.el.style.pointerEvents = 'none';
+-        var fly = meet ? null : X.g(st.sprite({ emoji: '🐞', size: 6.4, x: px(r.fly), y: PY - 12, z: 6, float: true, label: 'The bug on pad ' + r.fly })); if (fly) fly.el.style.pointerEvents = 'none';
++        var fly = X.g(st.sprite({ emoji: '🐞', size: 6.4, x: px(r.fly), y: PY - 12, z: 6, float: true, label: 'The bug on pad ' + r.fly })); fly.el.style.pointerEvents = 'none';
+         var read = X.g(st.sprite({ html: '', w: 60, h: 11, x: 50, y: 90, z: 6, label: 'What is set' })); read.el.style.pointerEvents = 'none';
+-        var turn = function (dv) { return function () { var v = d.n + dv, cap = meet ? max : 10; if (v < 0 || v > cap) { sound('no'); read.shake(); return; } d.n = v; d.moved = true; land = -1; arcs = ''; sound(dv > 0 ? 'pop' : 'tick'); frog.moveTo(px(0), PY - 5, { jump: true }); if (two) two.moveTo(px(0), PY + 9, { jump: true }); if (fly) fly.show(); }; };
+-        if (meet) { X.key('less5', '−5', 9, 14, false, 'Flag back 5 pads', turn(-5), 4.6); X.key('less', '−1', 25, 14, false, 'Flag back 1 pad', turn(-1), 4.6); X.key('more', '+1', 73, 16, true, 'Flag on 1 pad', turn(1), 4.6); X.key('more5', '+5', 90, 16, true, 'Flag on 5 pads', turn(5), 4.6); }
+-        else { var jk = r.kind === 'jump'; X.key('less', jk ? '− shorter' : '− jump', 17, 30, false, jk ? 'Make each jump one pad shorter' : 'One jump fewer', turn(-1), 4.4); X.key('more', jk ? '+ longer' : '+ jump', 83, 30, true, jk ? 'Make each jump one pad longer' : 'One more jump', turn(1), 4.4); }
+-        if (!meet && r.kind !== 'jump') K.touch(st, { x: 4, y: PY - 14, w: 92, h: 26, z: 5, on: function () { return X.started() && !X.won() && land < 0; }, tap: function (x, y) { return Math.abs(y - PY - 1.5) > 6 ? null : x > px(d.n * r.known) ? 'more' : 'less'; }, right: 'more', left: 'less', up: 'more', down: 'less' });
+-        if (meet || r.kind === 'jump') K.touch(st, { x: 4, y: PY - 14, w: 92, h: 26, z: 5, on: function () { return X.started() && !X.won() && land < 0; }, value: function () { return d.n; }, inc: 'more', dec: 'less', dir: 'h', at: function () { return [px(d.n || 1), PY + 1]; }, want: function (x) { return Math.max(1, Math.min(meet ? max : 10, Math.round((x - 6) / 88 * max))); } });
++        var turn = function (dv) { return function () { var v = d.n + dv, cap = 10; if (v < 0 || v > cap) { sound('no'); read.shake(); return; } d.n = v; d.moved = true; land = -1; arcs = ''; sound(dv > 0 ? 'pop' : 'tick'); frog.moveTo(px(0), PY - 5, { jump: true }); fly.show(); }; };
++        var jk = r.kind === 'jump'; X.key('less', jk ? '− shorter' : '− jump', 17, 30, false, jk ? 'Make each jump one pad shorter' : 'One jump fewer', turn(-1), 4.4); X.key('more', jk ? '+ longer' : '+ jump', 83, 30, true, jk ? 'Make each jump one pad longer' : 'One more jump', turn(1), 4.4);
++        if (!jk) K.touch(st, { x: 4, y: PY - 14, w: 92, h: 26, z: 5, on: function () { return X.started() && !X.won() && land < 0; }, tap: function (x, y) { return Math.abs(y - PY - 1.5) > 6 ? null : x > px(d.n * r.known) ? 'more' : 'less'; }, right: 'more', left: 'less', up: 'more', down: 'less' });
++        if (jk) K.touch(st, { x: 4, y: PY - 14, w: 92, h: 26, z: 5, on: function () { return X.started() && !X.won() && land < 0; }, value: function () { return d.n; }, inc: 'more', dec: 'less', dir: 'h', at: function () { return [px(d.n || 1), PY + 1]; }, want: function (x) { return Math.max(1, Math.min(10, Math.round((x - 6) / 88 * max))); } });
+         var hopPath = function (jump, count, y, color) { var out = '', i; for (i = 0; i < count; i++) { var a = px(i * jump), b = px((i + 1) * jump); if ((i + 1) * jump > max) break; out += '<path d="M' + a + ' ' + y + ' Q' + (a + b) / 2 + ' ' + (y - Math.min(13, (b - a) * 0.6 + 3)) + ' ' + b + ' ' + y + '" fill="none" stroke="' + color + '" stroke-width=".7" stroke-dasharray="1.6 1"/>'; } return out; };
+         return {
+           picked: function () { frog.set({ emoji: X.pick() }); },
+           draw: function () {
+-            var out = '', v, y = 29, jump = meet ? 0 : r.kind === 'jump' ? d.n : r.known, hops = meet ? 0 : r.kind === 'jump' ? r.known : d.n, lab = X.teach >= 1 || X.help;
+-            out += '<rect x="2" y="' + (y - 2) + '" width="96" height="' + (meet ? 18 : 7) + '" rx="3.5" fill="#8fd3f4" opacity=".7"/>';
++            var out = '', v, y = 29, jump = jk ? d.n : r.known, hops = jk ? r.known : d.n, lab = X.teach >= 1 || X.help;
++            out += '<rect x="2" y="' + (y - 2) + '" width="96" height="7" rx="3.5" fill="#8fd3f4" opacity=".7"/>';
+             for (v = 0; v <= max; v++) {
+-              var big = v % 5 === 0, far = X.demo && meet && !X.won() ? d.n : land, on = meet && far >= 0 && (v % r.a === 0 || v % r.b === 0) && v > 0 && v <= far, both = meet && far >= 0 && v % r.a === 0 && v % r.b === 0 && v > 0 && v <= far;   // in a lesson the pads light up as the flag goes by
+-              out += '<circle cx="' + px(v) + '" cy="' + (y + 1.5) + '" r="' + (big ? 1.5 : 0.9) + '" fill="' + (both ? '#e8590c' : on ? '#ffd45c' : '#3f9d57') + '"/>';
+-              if (v === 0 || (!meet && v === r.fly) || (lab && (X.demo && meet ? on : big && Math.abs(v - (meet ? d.n : r.fly)) !== 1)) || (meet && v === d.n && v > 0)) out += K.txt(px(v), y + (meet ? 20.5 : 9.6), v, v === r.fly || v === d.n ? 3.8 : 3, INK);
++              var big = v % 5 === 0;
++              out += '<circle cx="' + px(v) + '" cy="' + (y + 1.5) + '" r="' + (big ? 1.5 : 0.9) + '" fill="#3f9d57"/>';
++              if (v === 0 || v === r.fly || (lab && big && Math.abs(v - r.fly) !== 1)) out += K.txt(px(v), y + 9.6, v, v === r.fly || v === d.n ? 3.8 : 3, INK);
+             }
+-            if (!meet && (X.teach >= 2 || X.help) && d.n > 0 && land < 0) out += hopPath(jump, hops, y + 1.5, '#2f7d46');
+-            if (X.demo && meet && !X.won()) out += hopPath(r.a, Math.floor(d.n / r.a), y + 1.5, '#2f7d46') + hopPath(r.b, Math.floor(d.n / r.b), y + 9, '#b3541e');
++            if ((X.teach >= 2 || X.help) && d.n > 0 && land < 0) out += hopPath(jump, hops, y + 1.5, '#2f7d46');
+             out += arcs;
+-            if (meet && d.n > 0) out += '<path d="M' + px(d.n) + ' ' + (y - 9) + 'v10" stroke="' + K.LINE + '" stroke-width=".6"/><path d="M' + px(d.n) + ' ' + (y - 9) + 'l5 2 -5 2z" fill="#e8590c" stroke="' + K.LINE + '" stroke-width=".3"/>';
+             pond.set({ html: X.started() ? '<svg viewBox="0 0 100 50" style="width:100%;height:100%">' + out + '</svg>' : '', w: 100, h: 50 });
+-            read.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:grid;place-items:center;background:#245a3e;box-shadow:0 0 0 .6cqw #c98a52,0 1.3cqw 1.6cqw rgba(84,40,10,.26);border-radius:99px;font:700 4.6cqw/1 Fredoka,sans-serif;color:#ffd45c">' + (meet ? 'flag on pad ' + (d.n || '?') : r.kind === 'jump' ? r.known + ' jumps of ' + (d.n || '?') : (d.n || '?') + ' jumps of ' + r.known) + '</div>', w: 60, h: 11 });
++            read.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:grid;place-items:center;background:#245a3e;box-shadow:0 0 0 .6cqw #c98a52,0 1.3cqw 1.6cqw rgba(84,40,10,.26);border-radius:99px;font:700 4.6cqw/1 Fredoka,sans-serif;color:#ffd45c">' + (jk ? r.known + ' jumps of ' + (d.n || '?') : (d.n || '?') + ' jumps of ' + r.known) + '</div>', w: 60, h: 11 });
+           },
+-          point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved)) || d.n === r.ans) return null; return d.n < r.ans ? [meet ? (r.ans - d.n >= 5 ? 93 : 76) : 91, 113] : [meet ? 28 : 15, 113]; },
++          point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved)) || d.n === r.ans) return null; return d.n < r.ans ? [91, 113] : [15, 113]; },
+           miss: function () {
+-            if (meet) { land = d.n; arcs = hopPath(r.a, Math.floor(d.n / r.a), 30.5, '#2f7d46') + hopPath(r.b, Math.floor(d.n / r.b), 38, '#b3541e'); frog.moveTo(px(Math.floor(d.n / r.a) * r.a), PY - 5); two.moveTo(px(Math.floor(d.n / r.b) * r.b), PY + 9);
+-              X.say(X.solo ? 'That is not the first pad they share.' : d.n % r.a || d.n % r.b ? 'Only ' + (d.n % r.a ? (d.n % r.b ? 'neither frog' : 'one frog') : 'one frog') + ' lands on ' + d.n + '.' : 'They both land on ' + d.n + ', but they met before that!'); }
+-            else { var jump = r.kind === 'jump' ? d.n : r.known, hops = r.kind === 'jump' ? r.known : d.n, at = jump * hops; land = at; arcs = hopPath(jump, hops, 30.5, '#2f7d46'); frog.el.style.transition = 'left .9s ease-in-out, top .3s'; frog.moveTo(px(Math.min(at, max)), PY - 5); if (at > r.fly) st.burst(px(Math.min(at, max)), PY - 6, ['💦']);
++            { var jump = r.kind === 'jump' ? d.n : r.known, hops = r.kind === 'jump' ? r.known : d.n, at = jump * hops; land = at; arcs = hopPath(jump, hops, 30.5, '#2f7d46'); frog.el.style.transition = 'left .9s ease-in-out, top .3s'; frog.moveTo(px(Math.min(at, max)), PY - 5); if (at > r.fly) st.burst(px(Math.min(at, max)), PY - 6, ['💦']);
+               X.say(X.solo ? (at < r.fly ? 'Too short! The bug got away.' : 'Splash! Too far.') : 'You landed on ' + at + '. The bug is on ' + r.fly + '!'); }
+-            X.later(4800, function () { land = -1; arcs = ''; frog.moveTo(px(0), PY - 5, { jump: true }); if (two) two.moveTo(px(0), PY + 9, { jump: true }); X.say(X.askFor()); });
++            X.later(4800, function () { land = -1; arcs = ''; frog.moveTo(px(0), PY - 5, { jump: true }); X.say(X.askFor()); });
+           },
+           win: function () {
+-            if (meet) { land = r.ans; arcs = hopPath(r.a, r.ans / r.a, 30.5, '#2f7d46') + hopPath(r.b, r.ans / r.b, 38, '#b3541e'); frog.moveTo(px(r.ans), PY - 5); two.moveTo(px(r.ans), PY + 9); st.burst(px(r.ans), PY - 12, ['💖', '✨']); X.say('They meet on pad ' + r.ans + '!'); }
+-            else { arcs = hopPath(r.kind === 'jump' ? r.ans : r.known, r.kind === 'jump' ? r.known : r.ans, 30.5, '#2f7d46'); frog.el.style.transition = 'left .9s ease-in-out, top .3s'; frog.moveTo(px(r.fly), PY - 5); X.sk.after(900, function () { if (fly) fly.hide(); st.burst(px(r.fly), PY - 12, ['😋', '✨']); }); X.say('Gulp! Right on pad ' + r.fly + '.'); }
++            { arcs = hopPath(r.kind === 'jump' ? r.ans : r.known, r.kind === 'jump' ? r.known : r.ans, 30.5, '#2f7d46'); frog.el.style.transition = 'left .9s ease-in-out, top .3s'; frog.moveTo(px(r.fly), PY - 5); X.sk.after(900, function () { if (fly) fly.hide(); st.burst(px(r.fly), PY - 12, ['😋', '✨']); }); X.say('Gulp! Right on pad ' + r.fly + '.'); }
+           }
+         };
+       }
+diff --git a/backend/games/kit/shells/worlds.json b/backend/games/kit/shells/worlds.json
+index 308b39f..328605c 100644
+--- a/backend/games/kit/shells/worlds.json
++++ b/backend/games/kit/shells/worlds.json
+@@ -10403,11 +10403,12 @@
+  },
+  "frog": {
+   "name": "Frog Hops",
+-  "oneLine": "A frog takes equal jumps along numbered lily pads to land right on a fly.",
++  "oneLine": "A frog takes equal jumps along numbered lily pads to land right on a fly, or two friends hop until they share a pad.",
+   "actions": [
+    "aim",
+    "write",
+-   "find"
++   "find",
++   "drag"
+   ],
+   "models": [
+    "open-jumps",
+@@ -10439,7 +10440,7 @@
+    "lily pad",
+    "fly",
+    "pond",
+-   "flag"
++   "picnic basket"
+   ],
+   "shows": "Dividing asks how many equal jumps fit, or how big each jump must be.",
+   "bestFor": "missing factors, division as equal jumps, least common multiple",
+@@ -10499,13 +10500,15 @@
+     ]
+    },
+    "meet": {
+-    "does": "Two frogs jump by different sizes; put a flag on the first pad both will land on.",
++    "does": "Make two friends hop by different sizes; each colors the pads it lands on, and the child stops them on the first pad both share. With flag: true the picnic goes on that pad first, then they hop.",
+     "keys": [
+      "meet",
+-     "trap"
++     "trap",
++     "flag"
+     ],
+     "actions": [
+      "find",
++     "drag",
+      "aim"
+     ],
+     "models": [
+diff --git a/data/games/shells/frog-hops-meet-on-a-pad/game.js b/data/games/shells/frog-hops-meet-on-a-pad/game.js
+index 6084c54..437002d 100644
+--- a/data/games/shells/frog-hops-meet-on-a-pad/game.js
++++ b/data/games/shells/frog-hops-meet-on-a-pad/game.js
+@@ -1,19 +1,20 @@
+ // Frog Hops: Meet on a Pad. Skill 6.NS.B.4-2.
+-// Least common multiple: two frogs jump by different sizes and the child flags the first pad both will land on.
++// Least common multiple: the child makes two friends hop by different sizes until both stand on the first pad they share.
++// From round 4 on the picnic goes on that pad first, and then they hop.
+ // The known slip: multiplying the two jump sizes every time, which is a shared pad but not always the first
+ Sidekick.game(Sidekick.shell({
+   shell: "frog",
+   title: "Frog Hops: Meet on a Pad",
+   emoji: "🦆",
+-  premise: "Two frogs jump at different sizes. Flag the first pad they both land on!",
++  premise: "Two friends hop by different sizes. Find the first pad they both land on!",
+   outro: "The first pad both land on is the least common multiple.",
+-  hint: "Count by one jump size, then by the other. Which number comes up in both lists first?",
++  hint: "Count by one hop size, then by the other. Which number comes up in both lists first?",
+   tag: "multiplies_the_two_numbers",
+   rounds: [
+     { meet: [2, 4], trap: 8 },
+     { meet: [4, 6], trap: 24 },
+     { meet: [3, 9], trap: 27 },
+-    { meet: [4, 10], trap: 40 },
+-    { alt: [{ meet: [6, 9], trap: 36 }, { meet: [2, 6], trap: 12 }, { meet: [3, 6], trap: 18 }, { meet: [4, 8], trap: 32 }, { meet: [6, 4], trap: 24 }] },
++    { meet: [4, 10], flag: true, trap: 40 },
++    { alt: [{ meet: [6, 9], flag: true, trap: 36 }, { meet: [2, 6], flag: true, trap: 12 }, { meet: [3, 6], flag: true, trap: 18 }, { meet: [4, 8], flag: true, trap: 32 }, { meet: [6, 4], flag: true, trap: 24 }] },
+   ],
+ }));
+diff --git a/data/games/shells/frog-hops-meet-on-a-pad/meta.json b/data/games/shells/frog-hops-meet-on-a-pad/meta.json
+index 253d75d..ae0a9aa 100644
+--- a/data/games/shells/frog-hops-meet-on-a-pad/meta.json
++++ b/data/games/shells/frog-hops-meet-on-a-pad/meta.json
+@@ -2,8 +2,8 @@
+   "subskillId": "6.NS.B.4-2",
+   "title": "Frog Hops: Meet on a Pad",
+   "emoji": "🦆",
+-  "premise": "Two frogs jump at different sizes. Flag the first pad they both land on!",
+-  "idea": "Least common multiple: two frogs jump by different sizes and the child flags the first pad both will land on. Both frogs then hop and the pads each one touches light up. Multiplying the two jump sizes every time, which is a shared pad but not always the first is the known slip.",
++  "premise": "Two friends hop by different sizes. Find the first pad they both land on!",
++  "idea": "Least common multiple: the child makes two pond friends hop by different sizes. Each one colors the pads it touches, so two lists of multiples grow, and the first pad with both colors is the answer. From round 4 on the picnic goes on that pad first and the hops test it. Taking a later shared pad (the product of the two sizes) is the known slip.",
+   "author": "claude-stand-in",
+   "shell": "frog"
+ }

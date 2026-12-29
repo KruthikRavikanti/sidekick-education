@@ -37,6 +37,8 @@
     var LEVEL = { early: [5.2, 30], middle: [4.4, 36], upper: [4, 40] }[spec.level || 'middle'] || [4.4, 36], FONT = LEVEL[0], CPL = LEVEL[1];
     var cast = function (list, fallback) { var l = Array.isArray(list) && list.length >= 1 ? list : fallback; return l.map(function (c) { return [str(c[0]), str(c[1])]; }); };
     var HEROES = cast(spec.heroes, [['Mila', '🦊'], ['Otis', '🐻'], ['Zuri', '🐰']]), BUDDIES = cast(spec.buddies, [['Pip', '🐦'], ['Dot', '🐞'], ['Bo', '🐢']]), THINGS = cast(spec.things, [['kite', '🪁'], ['boat', '⛵'], ['ball', '⚽']]);
+    // a friend on a button and on the last page wears the same drawn face as in the picture
+    var face = function (e, w, f) { var h = S.shell.look && S.shell.look.helper(e); return h ? '<span style="width:' + w + 'cqw;height:' + w + 'cqw;flex:none;display:inline-block">' + h + '</span>' : '<span style="font-size:' + f + 'cqw">' + e + '</span>'; };
     var total = rounds.length, tally = [], pick = { hero: 0, buddy: 0, thing: 0 }, CAST = spec.cast !== false;   // cast: false is a classic tale with its own fixed characters
     var SKY = { day: 'linear-gradient(#aee0ff, #e3f5ff 70%, #9bd88f 70%)', sunset: 'linear-gradient(#f79a6b, #ffd9a0 70%, #8cc47d 70%)', night: 'linear-gradient(#1b2550, #3a4a8a 70%, #3f6b4f 70%)', rain: 'linear-gradient(#8fa3b8, #c6d3df 70%, #7fae7a 70%)', inside: 'linear-gradient(#f6e3c3, #f1d7ad 70%, #b98a54 70%)' };
     // the picture behind the characters: a sky, a sun or moon, two hills and the path the story walks along
@@ -172,7 +174,7 @@
           // the three casting buttons. Changing one rewrites the story.
           var pickers = (CAST ? [['hero', HEROES, 18], ['buddy', BUDDIES, 50], ['thing', THINGS, 82]] : []).map(function (g) {
             var sp = stage.sprite({ id: g[0], html: '', w: 30, h: 9.8, x: g[2], y: PIC + 9.6, z: 9, label: 'Change the ' + (g[0] === 'buddy' ? 'friend' : g[0]), tap: function (s) { if (won) return; pick[g[0]] = (pick[g[0]] + 1) % g[1].length; s.pop(); ask.set(fillIn(o.ask)); render(); sound('pop'); } });
-            return function () { var c = g[1][pick[g[0]]]; sp.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:1cqw;background:#fff;border:.4cqw solid ' + K.EDGE + ';border-radius:99px;box-shadow:0 .6cqw 0 ' + K.EDGE + ';font:600 3.3cqw/1 Fredoka,sans-serif;color:' + INK + ';cursor:pointer"><span style="font-size:4.6cqw">' + c[1] + '</span>' + c[0] + ' ⟳</div>', w: 30, h: 9.8 }); };
+            return function () { var c = g[1][pick[g[0]]]; sp.set({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:1cqw;background:#fff;border:.4cqw solid ' + K.EDGE + ';border-radius:99px;box-shadow:0 .6cqw 0 ' + K.EDGE + ';font:600 3.3cqw/1 Fredoka,sans-serif;color:' + INK + ';cursor:pointer">' + face(c[1], 6.4, 4.6) + c[0] + ' ⟳</div>', w: 30, h: 9.8 }); };
           });
           if (r.job === 'order') {
             // drag and drop: a list with a numbered place for each card. Dropping a card on a place moves the others along.
@@ -220,7 +222,7 @@
             if (index === total - 1 && !example) sk.after(1300, function () {
               var first = tally.filter(function (v) { return v === true; }).length, h = HEROES[pick.hero], b = BUDDIES[pick.buddy];
               // the book closes on the child's own cover
-              stage.sprite({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6cqw;background:#7a4b9d;border:1cqw solid #ffd45c;border-radius:4cqw;color:#fff;font-family:Fredoka,sans-serif;text-align:center;padding:3cqw;box-shadow:0 1.4cqw 0 ' + K.EDGE + '"><div style="font-size:11cqw;line-height:1">' + h[1] + b[1] + '</div><div style="font:700 5cqw/1.15 Fredoka,sans-serif">' + str(spec.title) + '</div><div style="font:500 3.6cqw/1.2 Fredoka,sans-serif">starring ' + h[0] + ' and ' + b[0] + '</div><div style="font:600 3.4cqw/1.2 Fredoka,sans-serif;color:#ffd45c">The End · ' + first + ' of ' + total + ' pages right the first time</div></div>', w: 78, h: 62, x: 50, y: Math.min(height - 34, 62), z: 40 }).pop();
+              stage.sprite({ html: '<div style="width:100%;height:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6cqw;background:#7a4b9d;border:1cqw solid #ffd45c;border-radius:4cqw;color:#fff;font-family:Fredoka,sans-serif;text-align:center;padding:3cqw;box-shadow:0 1.4cqw 0 ' + K.EDGE + '"><div style="display:flex;gap:2cqw;align-items:center;font-size:11cqw;line-height:1">' + face(h[1], 17, 11) + face(b[1], 14, 11) + '</div><div style="font:700 5cqw/1.15 Fredoka,sans-serif">' + str(spec.title) + '</div><div style="font:500 3.6cqw/1.2 Fredoka,sans-serif">starring ' + h[0] + ' and ' + b[0] + '</div><div style="font:600 3.4cqw/1.2 Fredoka,sans-serif;color:#ffd45c">The End · ' + first + ' of ' + total + ' pages right the first time</div></div>', w: 78, h: 62, x: 50, y: Math.min(height - 34, 62), z: 40 }).pop();
               sk.confetti();
             });
           };

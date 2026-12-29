@@ -131,7 +131,7 @@
           s += fanPic(r.ans) + mist(fog, 1 - k); a = r.kind === 'line' ? 180 : r.kind === 'corner' ? 90 : 20;
           for (i = 0; i < kn.length; i++) { var hid = i === kn.length - 1 && r.kind !== 'cross' && k < 0.5; s += deg(o[0], o[1], a + dirn * (hid ? Math.min(kn[i] / 2, 14) : kn[i] / 2), hid ? R * 1.02 : kn[i] < 40 ? R * 0.8 + 6.5 : R * 0.55, kn[i] + '°', '#fff3c4', 5.2); a += dirn * kn[i]; }
           s += D.circ(o[0], o[1], 1.8, '#ffffff'); var all = kn.concat(d.n), tx = r.kind === 'cross' ? kn.join('° + ') + '° and ' + d.n + '°' : all.join('° + ') + '° = ' + sum(all) + '°';
-          if (X.teach >= 1 || X.help || X.won()) s += tag(r.kind === 'cross' ? 50 : 50, 94, tx, 56, X.won() ? T.good : null); var tell = X.teach >= 1 || X.help || X.won(); s += r.kind === 'line' ? K.txt(3, 77, tell ? 'straight: 180°' : 'straight', 3.6, T.ink, 'start') : r.kind === 'corner' ? K.txt(39, 34, tell ? 'square: 90°' : 'square', 3.6, T.ink, 'end') : ''; return s;
+          if (X.teach >= 1 || X.help || X.won()) s += tag(r.kind === 'cross' ? 50 : 50, 94, tx, 56, X.won() ? T.good : null); var tell = X.teach >= 1 || X.help || X.won(); s += r.kind === 'line' ? K.txt(3, tell ? 72.6 : 77, 'straight', 3.6, T.ink, 'start') + (tell ? K.txt(3, 77.2, '180°', 3.6, T.ink, 'start') : '') : r.kind === 'corner' ? K.txt(39, 34, tell ? 'square: 90°' : 'square', 3.6, T.ink, 'end') : ''; return s;
         };
         var railPic = function () {
           var s = '', k = r.fan ? clear() : 1, u = r.tilt, i, q = corner(r.known), t = corner(r.to), L = 46, x2 = r.to[0] === 't' ? C2.t : C2.b, mv = X.won() ? show : 0, dd = r.tilt + r.th;

@@ -129,7 +129,7 @@
           : fill ? (teach === 2 ? 'Each tank holds ten cells at most. Pump fuel in with the plus buttons. Watch what happens when a tank gets its tenth cell.'
             : teach === 1 ? 'The tank names are gone. Pump until the gauges show the mission number.'
             : 'The gauges are dark now. Count the cells in each tank yourself.')
-          : r.job === 'boost' ? 'The pumps are locked. Turn each gauge with its arrows to what it will read, then launch and watch the pump run.'
+          : r.job === 'boost' ? 'Turn each gauge to what it WILL read. The pumps are locked until you launch. Then watch them run!'
           : 'The tanks have fuel but the gauges are dark. Read each tank and turn its gauge to match.'),
         hints: hints.slice(0, 3),
         win: solo ? '' : str(o.win || (fill ? 'Lift off! ' + r.ans + ' is ' + split(r.ans).map(function (v, p) { return v + ' ' + NAMES[p].toLowerCase(); }).join(', ') + '.'

@@ -32,7 +32,7 @@ Sidekick.game(Sidekick.shell({
       lines: ["{hero} had a {thing}.", { kite: "The kite went up, up, up!", boat: "The boat went splash, splash!", ball: "The ball went bounce, bounce!" }, "{buddy} clapped."],
       ask: "WHO clapped? Tap the sentence that tells you.", answer: 2, trap: 0,
       hint: "Who means a person or an animal. Find the word clapped.",
-      why: "That one tells what the hero had. Find the sentence with the word clapped.", win: "Yes! The story says who clapped. Turn the page." },
+      why: "That one does not say who clapped. Find the word clapped.", win: "Yes! The story says who clapped. Turn the page." },
     { job: "word", sky: "day", props: ["🌿", "🪵", "🐸"], then: ["💦"],
       lines: ["A green frog sat on a log.", "The frog jumped in. Splash!", "{hero} laughed."],
       ask: "WHAT did the frog do? Pick the words that finish the sentence.", fill: "The frog ____.", options: ["jumped in", "ate a bug", "went to bed"], answer: "jumped in", trap: "ate a bug",
