@@ -18,10 +18,10 @@ lighthouse-brass-protractor | FAB | A real brass tool to lay on the corner, and 
 mammoth-roundup-part-of-the-herd | FAB | A mouse chases a herd into equal rows, and two of three rows get soup.
 melon-ninja-more-shares-smaller-shares | GOOD | The scale proves that more shares are smaller shares. FAB if a swipe did the cutting.
 neon-tiles-one-rectangle | FAB | Fold two rows into one rectangle, and its height jumps out in front of the bracket.
-paragraph-burger-real-reasons | MID | Tap the cards that fit: a quiz in costume. FAB if reasons are stacked by hand and the odd one slides out.
+paragraph-burger-real-reasons | FAB | was MID. Reasons stack up under "because", and what is no reason jumps out alive.
 penguin-slide-bump-and-break | FAB | Push ice for plus, break ice for minus. A child who cannot read can play it.
 power-bank-percent-error | FAB | The plug decides which battery is the 100%, and the ring shows it at once.
-robot-reader-comma-pause | MID | Words on an empty table. FAB if the robot really read it in one breath and turned blue.
+robot-reader-comma-pause | FAB | was MID. Drag the tiny breaths in; without them a catadog walks onto the stage.
 seal-show-swap-places | GOOD | The seals swap, the row stays as long. The curtain is a lovely wait. Plus and minus set the flag.
 shrink-ray-build-a-lens | GOOD | Over one grows, under one shrinks, and you see it on a snail. Three lenses of plus slice.
 snowball-roll-three-numbers | GOOD | A hat on his tummy is a funny miss. Balls can be stacked, the opening never showed it.
