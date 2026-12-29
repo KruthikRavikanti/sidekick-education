@@ -7,3 +7,13 @@
 - The four letters P, E, MD, AS open the game (three pages now, with the real beams) and lie on the floor.
 - Still weak: the game does the arithmetic, the child only picks the order (as before). After a miss only the part after the slip has to be done again, so a third try is short.
 - ASK DEESHA: museum-heist-times-before-plus, does the raccoon on the rubber rope feel bouncy enough, or should he stretch more?
+
+## Snack Machine (vending), 2 games, built from zero, same keys, now in the grown-up look (grade 8)
+- **The hand now:** a night bus platform at 2:07. The child drops a coin into a slot, light runs down the wires, and the snack falls into the hatch. A slot with two wires drops two snacks at once: they wedge, smoke, LED face with crosses for eyes. Pull a plug out of its socket (the wire follows the finger) and the jam comes loose. No scissors, no buttons.
+- **Table:** the coin goes on an x, every column with that x lights up (the columns are mixed, so the double x has to be found). Pull a column up and out. **Graph:** the coin goes on an x and a light shines straight up through the dots, the vertical line test by hand. Pull a dot off the grid.
+- **The silly thing:** a possum eats everything that comes out and gets rounder and rounder. In the end it cannot move.
+- **The slip:** the machine serves the queue slot by slot until one gives nothing, and the two that shared a snack are joined with "sharing is fine".
+- In round 1 the plugs sleep until something has jammed, so there is one job at a time.
+- One game changed its title: "One Coin, One Snack" (was "One Button, One Snack"), because there are no buttons any more. The slug is the same.
+- Still weak: with five slots the wires cross a lot. Pulling both plugs of one slot is possible, the arrow only shows the way back when help is on.
+- ASK DEESHA: snack-machine-one-button-one-snack, is the possum funny for a 13 year old, or too cute?

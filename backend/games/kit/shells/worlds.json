@@ -30051,10 +30051,11 @@
  },
  "vending": {
   "name": "Snack Machine",
-  "oneLine": "A snack machine works only when every button gives just one snack, and the child snips the extra wires.",
+  "oneLine": "Drop a coin into a snack machine at 2 a.m.: a slot with two wires drops two snacks at once and jams, so pull a plug until every slot gives just one.",
   "actions": [
+   "drag",
    "find",
-   "tap-each"
+   "aim"
   ],
   "models": [
    "function-machine",
@@ -30070,25 +30071,32 @@
   ],
   "places": [
    "shop-market",
-   "arcade-tech"
+   "night",
+   "railway"
   ],
   "moods": [
+   "cool",
    "silly"
   ],
-  "tone": "playful",
+  "tone": "sleek",
   "heroes": [
-   "repair robot"
+   "a machine with an LED face",
+   "a hungry possum",
+   "a repair person on the night shift"
   ],
   "things": [
    "snack machine",
-   "button",
+   "coin",
+   "coin slot",
    "wire",
+   "plug",
+   "hatch",
    "cookie",
    "juice box",
    "pretzel",
-   "scissors"
+   "possum"
   ],
-  "shows": "One button may give only one snack, but two buttons may share the same snack.",
+  "shows": "One input may give only one output: two at once jam the hatch. Two inputs may well share the same output.",
   "bestFor": "telling functions from non-functions in machines, tables and dots",
   "notFor": "rules such as y = 2x, slope, x or y over 5, negatives, curves",
   "swap": {
@@ -30098,14 +30106,14 @@
   },
   "kinds": {
    "table": {
-    "does": "Pairs stand in a table of x and y: cross out the extra y until every x has just one.",
+    "does": "Pairs stand in a table of x and y. Drop the coin on an x, every column with that x lights up, and two y at once jam: pull a column out until every x has just one.",
     "keys": [
      "table",
      "pairs"
     ],
     "actions": [
-     "find",
-     "tap-each"
+     "drag",
+     "find"
     ],
     "models": [
      "table"
@@ -30118,14 +30126,14 @@
     ]
    },
    "graph": {
-    "does": "Pairs are dots on a grid: take dots away until no two stand above each other.",
+    "does": "Pairs are dots on a grid. Drop the coin on an x, a light shines straight up, and two dots in it jam: pull dots off until no two stand above each other.",
     "keys": [
      "graph",
      "pairs"
     ],
     "actions": [
-     "find",
-     "tap-each"
+     "drag",
+     "find"
     ],
     "models": [
      "coordinate-grid"
@@ -30139,12 +30147,12 @@
     ]
    },
    "pairs": {
-    "does": "Press the buttons to try them and snip wires until each gives just one snack (3 to 8 pairs).",
+    "does": "Drop the coin into a slot and watch what falls out. Two snacks at once wedge in the hatch: pull out one plug (3 to 8 pairs).",
     "keys": [
      "pairs"
     ],
     "actions": [
-     "tap-each",
+     "drag",
      "find"
     ],
     "models": [
