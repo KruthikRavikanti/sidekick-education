@@ -30,3 +30,5 @@ I had a lift of `frog-hops-meet-on-a-pad` finished before I saw that the frog wo
 - **The example can be the child's own round.** I compared the first picture of the example with round 1 in all 44: only Mural Wall and the old Mile Markers were the same. The other shares are not tested for this.
 - Snail Trail: with a longer sentence ("Mmm, I smell dinner at 42/100") the fraction goes to a second line and touches the edge of the card.
 - No real finger on a real phone has tried any of this. The pulling in Constellation was tried with a mouse in the test browser.
+
+(Played to the end and saved. Done.)
