@@ -27,3 +27,4 @@
 
 Row 4 is done. Every game played with check.py (full) and lesson.py, all OK. Pictures looked at: all rounds, misses, wins, opening example, lesson.
 For the lead: the shelf has to be built again (tags of hotel, clocktower and socks changed), and KIT.md still describes the three old worlds.
+Played again after the last merge: 6 of 6 games and 6 of 6 lessons clean.
