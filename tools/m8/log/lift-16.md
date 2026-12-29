@@ -22,3 +22,15 @@
 - FEEL: story-stage-two-part-story, is pulling a whole chain of puppets out of the curtain fun, or would you rather have them one by one?
 
 For the lead: `X.go` hides the main button in a lesson (it is asleep there), so the hand pressed at the corner of the stage. In my worlds a small `press` helper shows it. It would be nice in `core.js` for the other worlds with `X.go`.
+
+## Art Gallery (gallery), 1 game (3 stations)
+- **What the hand does now.** Canvas: hold a paint roller and pull. To the right it gets wider, down it rolls row after row, and the whole block is there in one move (3, 6, 9, 12). Till: take coins out of the visitor's purse and lay them on the painting; a 5¢ coin turns into a penny on 5 squares. Mirror (no game uses it yet): paint the other half with a finger, then the paper folds.
+- **The slip is a scene.** 3 + 4 is paint along the top and down the side. The visitor claps its gold frame on and looks out through the holes in the middle: "Peekaboo! My frame has 6 holes." At the till squares stay without a penny.
+- **The win.** The painting comes alive, the visitor loves it so much that it jumps in, and it goes up on the gallery wall with the visitor living in it. After the last round everybody has moved in.
+- `game.js`: numbers and traps are as they were. What the visitors say is shorter ("My frame is 3 wide and 4 tall."), and the two long how-to lines are gone.
+- New: `block` on a canvas checks the shape now, not only how many squares. Paints: six to pick from, `paints: [...]` still works.
+- Tested with odd rounds too: no `block`, dollars, 8 by 6, one paint only.
+- Weak: in the canvas rounds a child can win by matching 3 and 4 without ever thinking of 12; the number comes from the rows while painting and from the two till rounds. A new skill that asks "how many squares?" would fit well here.
+- ASK DEESHA: art-gallery-rows-and-columns, the visitor jumps into its painting and lives there. Silly in a good way?
+
+Row 16 is done. `KIT.md` still describes the old hands of snail, stage and gallery (keys, curtains to tap, squares to tap): three short paragraphs for the lead.

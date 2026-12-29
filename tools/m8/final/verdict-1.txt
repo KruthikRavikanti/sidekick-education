@@ -1,5 +1,5 @@
 acorn-catapult-bounce-at-ten | FAB | Zip bounces off the ten mushroom, and the acorns show how many steps are left
-art-gallery-rows-and-columns | GOOD | clear rows, but it is tapping squares one by one; FAB: drag out the whole block
+art-gallery-rows-and-columns | FAB | was GOOD (tapping squares), one pull with the paint roller makes the block, visitors peek through the holes and jump in
 beat-lab-three-for-every-two | FAB | you program a drum beat and the ratio is what you hear, group by group
 box-studio-layer-printer | FAB | turn the solid until every layer is the same, then print it
 camp-sticks-toast-every-corner | GOOD | lovely camp, faces on toasted marshmallows; mostly + and −

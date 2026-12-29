@@ -10667,10 +10667,11 @@
  },
  "gallery": {
   "name": "Art Gallery",
-  "oneLine": "Visitors ask for paintings: the child paints squares on a canvas, mirrors a pattern or counts out the price.",
+  "oneLine": "Pull a paint roller over the canvas until the block fits the visitor's frame, or lay a penny on every square; then the visitor jumps into the painting.",
   "actions": [
    "paint",
-   "find",
+   "slide",
+   "drag",
    "flip"
   ],
   "models": [
@@ -10697,25 +10698,33 @@
    "museum"
   ],
   "moods": [
-   "calm",
-   "builder"
+   "silly",
+   "builder",
+   "wonder"
   ],
   "tone": "playful",
   "heroes": [
-   "panda visitor",
    "fox visitor",
-   "lion visitor"
+   "panda visitor",
+   "lion visitor",
+   "koala visitor",
+   "tiger visitor"
   ],
   "things": [
+   "paint roller",
    "canvas",
    "easel",
-   "picture frame",
+   "gold frame",
+   "purse",
    "coin",
-   "paint pot"
+   "penny",
+   "sponge",
+   "living painting",
+   "sold sign"
   ],
-  "shows": "A block is rows of the same length, so its area is one row counted again and again.",
-  "bestFor": "area as rows times columns, and mirror pictures on a grid",
-  "notFor": "canvases over 8 wide or 6 tall, fractions, perimeter, checking the shape painted",
+  "shows": "To the right is how wide, down is how many rows, so a block is one row again and again, and adding the two sides leaves holes in the middle.",
+  "bestFor": "area as rows times columns, counting by rows, unit squares with a price, and mirror pictures on a grid",
+  "notFor": "canvases over 8 wide or 6 tall, fractions, perimeter",
   "swap": {
    "numbers": true,
    "story": true,
@@ -10723,7 +10732,7 @@
   },
   "kinds": {
    "canvas": {
-    "does": "Paint as many squares as the visitor asks for on a grid of up to 8 by 6 (it counts squares, not their shape).",
+    "does": "Pull a paint roller right and down to paint a block of squares, up to 8 by 6; with block: [wide, tall] the visitor's frame has to fit on it.",
     "keys": [
      "station",
      "cols",
@@ -10734,7 +10743,8 @@
      "trap"
     ],
     "actions": [
-     "paint"
+     "paint",
+     "slide"
     ],
     "models": [
      "array",
@@ -10750,7 +10760,7 @@
     ]
    },
    "mirror": {
-    "does": "Paint the mirror picture of a pattern on the other side of the red line.",
+    "does": "Paint the other half of a butterfly print with a finger; then the paper folds on the red line.",
     "keys": [
      "station",
      "cols",
@@ -10775,7 +10785,7 @@
     ]
    },
    "till": {
-    "does": "Tap some of 3 to 6 coins so they add up to the price.",
+    "does": "Take some of 3 to 6 coins out of the purse and lay them on the painting; with block they turn into a penny for every square.",
     "keys": [
      "station",
      "coins",
@@ -10784,7 +10794,7 @@
      "trap"
     ],
     "actions": [
-     "find"
+     "drag"
     ],
     "models": [
      "money"
