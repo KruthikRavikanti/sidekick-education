@@ -12,12 +12,12 @@ I looked at the pictures of all 45, and at the openings of all but the nine whos
 - **Mural Wall:** the opening example asked "Was that luck? Try again" before anything had happened.
 
 ## Lifted: my three MIDs
-None of these worlds was in a row of LIFT.md. All their games stay as they are, only words and `idea` changed.
+None of these worlds was in a row of LIFT.md. The numbers, skills and traps of their games are the same, only words and `idea` changed.
 - **`frog`, Frog Hops (4 games):** the finger is the jump. Drag Plop and he hops after it to the nearest pad, always the same size. When the size is the question, pull the first jump and the others copy it. Two frogs meet by being hopped, no flag any more.
   From round 3 on mist hides the pads, so the counting happens in the head. Slurp: the bug, or a wet sock on his head. In Fill the Blank the number drops into the equation (tester 10's idea).
   Tester 13 had a lift of Meet on a Pad ready and took it out for mine. Thank you! It is in `log/final-13-frog-meet.patch`, and its picnic, where the child guesses the pad first and the hops test it, is a better last round than my mist. Somebody could still add it.
 - **`ladybug`, Ladybug Spots (3 games):** a fingertip dabs the spots on and wipes them off. The right number and she flies, any other and she plops on her back. The ones who can fly sit on a twig with their two parts, so "a new way" can be seen (tester 10's idea too).
-- **`rocket`, Rocket Fuel (4 games):** a finger pulls the fuel up in each tank, keys are twice as big, the launch button stands under the rocket, and a launch that is off goes "Pfff!".
+- **`rocket`, Rocket Fuel (3 games; Ten Tens has its own fuel yard by tester 14 now, and it is lovely):** a finger pulls the fuel up in each tank, keys are twice as big, the launch button stands under the rocket, and a launch that is off goes "Pfff!".
 
 FAB for Frog Hops and Ladybug Spots is my own word about my own work. Please let somebody else look before you believe it.
 
@@ -25,7 +25,7 @@ FAB for Frog Hops and Ladybug Spots is my own word about my own work. Please let
 - UNCLEAR: ride-wars-draw-the-roads, three jobs (tilt pink, tilt teal, set the pin), and the keys change in the middle. A key "never!" shows up without a word about it. Idea: give the slopes in round 1, so the child only sets the pin.
 - UNCLEAR: one-take-first-positions, the star next to the two lifts is a third job, and a child sees what it is for only in the example. Idea: the star comes in from round 3 on.
 - Star Mail: rows and engines are two jobs on one screen, with six small keys. The handles in the picture work, so the keys could go.
-- Rocket Fuel: in the rounds with locked pumps (Ten More, Ten Less and Ten Tens) the gauge is still turned one number at a time. The tenth cell needs a tap, because a pull stops at nine. That is why it is GOOD and not FAB.
+- Rocket Fuel: in the rounds with locked pumps (Ten More, Ten Less) the gauge is still turned one number at a time. The tenth cell needs a tap, because a pull stops at nine. That is why it is GOOD and not FAB.
 - Frog Hops, How Big a Jump: in the mist the child sets one number and then watches. Right for the skill, but less for the hand than its sisters.
 
 ## For the lead
