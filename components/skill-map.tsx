@@ -1,10 +1,13 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import Link from "next/link";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { KidProfile } from "@/lib/account-types";
 import type { GameHistoryItem } from "@/lib/game-types";
 import type { LearningSkill } from "@/lib/learning-types";
+import { parentLesson } from "@/lib/parent-links";
 import { outcome } from "./game-history";
+import { testDay } from "./practice/parent-tests";
 
 export const learningLabels = {
   unassessed: "Not enough evidence",
@@ -37,7 +40,7 @@ type Area = {
 
 function tone(skill: LearningSkill): Tone {
   if (skill.status !== "unassessed") return skill.status;
-  return skill.evidence?.length ? "seen" : "unseen";
+  return skill.evidence?.length || skill.practiceTests?.length ? "seen" : "unseen";
 }
 
 function gradeLabel(grade: string) {
@@ -130,15 +133,21 @@ function reason(skill: LearningSkill) {
   if (!skill.closedGap) return null;
   return skill.basis === "mixed"
     ? `Earlier work showed a gap. Since then, it was shown right on ${days} different days, in newer work and in games done well without hints.`
-    : `Earlier work showed a gap. Newer uploaded work showed it right on ${days} different days.`;
+    : `Earlier work showed a gap. Newer schoolwork and practice tests showed it right on ${days} different days.`;
 }
 
 function SkillCard({
   skill,
   games,
+  kidId,
+  name,
+  onTest,
 }: {
   skill: LearningSkill;
   games: GameHistoryItem[];
+  kidId: string;
+  name: string;
+  onTest: (id: string) => void;
 }) {
   const shown = tone(skill);
   const played = games.filter(
@@ -146,8 +155,14 @@ function SkillCard({
   );
   const open = shown !== "unseen";
   const why = reason(skill);
+  const tests = skill.practiceTests ?? [];
+  // The newest miss came from a practice test: say which one, instead of what an older page showed.
+  const noticed = skill.practiceNoticed
+    ? `On a practice test on ${testDay(skill.practiceNoticed.at)}, ${name} got ${skill.practiceNoticed.right} of ${skill.practiceNoticed.asked} right.`
+    : skill.observedPattern;
+  const based = tests.length + (skill.evidence?.length ?? 0);
   return (
-    <article className={`skill-card skill-card-${skill.status}`}>
+    <article className={`skill-card skill-card-${skill.status}`} data-skill={skill.id}>
       <span className={`skill-status skill-${skill.status}`}>
         {shown === "seen" ? LEGEND.seen : learningLabels[skill.status]}
       </span>
@@ -165,20 +180,33 @@ function SkillCard({
               <p>{why}</p>
             </div>
           )}
-          {skill.observedPattern && (
+          {noticed && (
             <div className="skill-story-block skill-story-noticed">
               <h5>
                 {skill.status === "on_track"
                   ? "What we noticed earlier"
                   : "What we noticed"}
               </h5>
-              <p>{skill.observedPattern}</p>
+              <p>{noticed}</p>
             </div>
           )}
           {skill.homeTip && skill.status !== "on_track" && (
             <div className="skill-story-block skill-story-try">
               <h5>Try at home</h5>
               <p>{skill.homeTip}</p>
+            </div>
+          )}
+          {skill.lessons && skill.lessons.length > 0 && (
+            <div className="skill-story-block skill-story-played">
+              <h5>Lessons</h5>
+              {skill.lessons.map((lesson) => (
+                <p key={lesson.id}>
+                  <Link href={parentLesson(kidId, lesson.id)} prefetch={false}>
+                    {lesson.title}
+                  </Link>
+                  . {lesson.watchedAt ? `Watched ${testDay(lesson.watchedAt)}` : "Not watched yet"}.
+                </p>
+              ))}
             </div>
           )}
           {played.length > 0 && (
@@ -196,10 +224,17 @@ function SkillCard({
               <strong>What this skill is:</strong> {skill.parentExplanation}
             </p>
           )}
-          {skill.evidence && skill.evidence.length > 0 && (
-            <details className="gap-details">
-              <summary>Uploaded evidence ({skill.evidence.length})</summary>
-              {skill.evidence.map((event, index) => (
+          {based > 0 && (
+            <details className="gap-details" open={tests.length > 0 && skill.status === "needs_support"}>
+              <summary>What this is based on ({based})</summary>
+              {tests.map((test) => (
+                <p key={test.testId}>
+                  <button type="button" className="skill-test-link" onClick={() => onTest(test.testId)}>
+                    Practice test, {testDay(test.at)}: {test.right} of {test.asked} right
+                  </button>
+                </p>
+              ))}
+              {(skill.evidence ?? []).map((event, index) => (
                 <p key={index}>{evidenceLine(event)}</p>
               ))}
             </details>
@@ -211,11 +246,18 @@ function SkillCard({
 }
 
 export function SkillMap({
+  kidId,
+  focus,
+  onTest,
   profile,
   skills,
   games,
   onUpload,
 }: {
+  kidId: string;
+  // A skill to open the map on, from a practice test.
+  focus?: string | null;
+  onTest: (id: string) => void;
   profile: KidProfile;
   skills: LearningSkill[];
   games: GameHistoryItem[];
@@ -238,9 +280,14 @@ export function SkillMap({
       }
     return null;
   }, [areas]);
-  const [chosen, setChosen] = useState<string | null>(null);
+  const [chosen, setChosen] = useState<string | null>(
+    () => (focus && areas.find((area) => area.skills.some((skill) => skill.id === focus))?.key) || null,
+  );
   const [query, setQuery] = useState("");
   const panel = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (focus) panel.current?.querySelector(`[data-skill="${CSS.escape(focus)}"]`)?.scrollIntoView({ block: "center" });
+  }, [focus]);
   function pick(key: string) {
     setChosen(key);
     setQuery("");
@@ -271,7 +318,7 @@ export function SkillMap({
           </p>
           <h1>One dot for every skill.</h1>
           <p>
-            A dot lights up when {name}’s own uploaded work shows that skill.
+            A dot lights up when {name}’s own schoolwork or a practice test shows that skill.
             Tap an area to see what is in it.
           </p>
         </div>
@@ -359,7 +406,7 @@ export function SkillMap({
               {matches.length === 0 && <p>No matching skills yet.</p>}
               <div className="skill-list">
                 {matches.slice(0, 30).map((skill) => (
-                  <SkillCard key={skill.id} skill={skill} games={games} />
+                  <SkillCard key={skill.id} skill={skill} games={games} kidId={kidId} name={name} onTest={onTest} />
                 ))}
               </div>
               {matches.length > 30 && (
@@ -379,16 +426,17 @@ export function SkillMap({
               <h3>{picked.name}</h3>
               {picked.counts.unseen === picked.skills.length && (
                 <p>
-                  None of these has shown up in {name}’s uploaded work yet, so
-                  there is nothing to say either way. Upload a page that covers
-                  this area and the dots will start to fill in.
+                  None of these has shown up in {name}’s schoolwork or practice
+                  tests yet, so there is nothing to say either way. Upload a page
+                  that covers this area, or send a practice test, and the dots
+                  will start to fill in.
                 </p>
               )}
               <div className="skill-list">
                 {picked.skills
                   .filter((skill) => tone(skill) !== "unseen")
                   .map((skill) => (
-                    <SkillCard key={skill.id} skill={skill} games={games} />
+                    <SkillCard key={skill.id} skill={skill} games={games} kidId={kidId} name={name} onTest={onTest} />
                   ))}
               </div>
               {picked.counts.unseen > 0 && (

@@ -7,6 +7,7 @@ import { api } from "@/lib/account-api";
 import type { KidProfile } from "@/lib/account-types";
 import type { LessonHistoryItem } from "@/lib/lesson-types";
 import { parentLesson } from "@/lib/parent-links";
+import { testDay } from "./practice/parent-tests";
 
 function day(value: number) {
   const date = new Date(value * 1000);
@@ -32,8 +33,11 @@ export function watchedLine(item: LessonHistoryItem) {
 export function ParentLessonHistory({
   kidId,
   profile,
+  onTest,
 }: {
   kidId: string;
+  // Opens the practice test a lesson came from.
+  onTest?: (id: string) => void;
   // With the child's profile, the page opens with a banner for that child, like the other portal pages.
   profile?: KidProfile;
 }) {
@@ -72,7 +76,7 @@ export function ParentLessonHistory({
   const watched = lessons.filter((item) => item.watched > 0).length;
   const name = profile?.firstName;
   const about =
-    "Each lesson is made from a question on your child’s own page. Watching one is practice: it never changes a skill by itself.";
+    "Each lesson is made from a question on your child’s own page or a practice test. Watching one is practice: it never changes a skill by itself.";
   return (
     <>
       {profile && (
@@ -105,7 +109,7 @@ export function ParentLessonHistory({
         </div>
         {lessons.length === 0 ? (
           <p className="game-history-note">
-            No lessons yet. A lesson is made after a page of work is uploaded.
+            No lessons yet. A lesson is made after a page of work is uploaded or a practice test is finished.
           </p>
         ) : (
           <ul className="game-history-list lesson-history-list">
@@ -119,7 +123,13 @@ export function ParentLessonHistory({
                   <span>
                     {[item.problem, item.skill].filter(Boolean).join(" · ")}
                   </span>
-                  {item.fromRightAnswer ? (
+                  {item.practiceTestId ? (
+                    <span>
+                      <button type="button" className="skill-test-link" onClick={() => onTest?.(item.practiceTestId!)}>
+                        From a practice test{item.practicedAt ? `, ${testDay(item.practicedAt)}` : ""}
+                      </button>
+                    </span>
+                  ) : item.fromRightAnswer ? (
                     <span>Built on a question {name ?? "they"} got right, taken one step further</span>
                   ) : item.fromUnanswered ? (
                     <span>Built on a question with no answer Sidekick could read, worked out from the start</span>

@@ -22,14 +22,20 @@ export type LessonPractice = {
   items: (LessonCard & { watched: boolean })[];
 };
 export type LessonView = LessonCard & {
-  uploadId: string;
+  // Where it came from: an upload, or a finished set of practice puzzles.
+  uploadId: string | null;
+  practiceTestId: string | null;
+  skillId: string;
   messageToken: string;
   frameVersion: string;
 };
 // One of a child's lessons in the parent portal, and how the child watched it.
 export type LessonHistoryItem = LessonCard & {
   createdAt: number;
-  uploadId: string;
+  uploadId: string | null;
+  practiceTestId: string | null;
+  // When that practice test was finished.
+  practicedAt: number | null;
   // Built on a question the child got right, taken one step further.
   fromRightAnswer: boolean;
   fromUnanswered: boolean;
@@ -43,6 +49,7 @@ export type LessonHistoryItem = LessonCard & {
 };
 // One of a child's lessons, for a parent to watch.
 export type ParentLessonView = LessonCard & {
-  uploadId: string;
+  uploadId: string | null;
+  practiceTestId: string | null;
   frameVersion: string;
 };

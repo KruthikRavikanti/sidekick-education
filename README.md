@@ -137,12 +137,14 @@ Persistent uploads checkpoint extraction, grading, mapping, signatures, and evid
 
 ## Parent portal
 
-The parent portal is built around a **skill map**: one dot for every skill in the child's grade (in high school, their grade's usual course and reading band), grouped into a few plainly named areas (Fractions, Place value, Functions, Reading stories, and so on; see [`backend/gap/areas.py`](backend/gap/areas.py)). High school math domains are folded into the same kind of plain names, three to seven per course. A dot lights up only when the child's own uploaded work shows that skill. The top bar is the one every child screen has (logo on the left, **Switch profile** on the right, plus a **Parent mode** label), so the frame does not move when a parent comes in. Under it, a side panel (a strip at the top on a phone) switches between children and between four pages:
+The parent portal is built around a **skill map**: one dot for every skill in the child's grade (in high school, their grade's usual course and reading band), grouped into a few plainly named areas (Fractions, Place value, Functions, Reading stories, and so on; see [`backend/gap/areas.py`](backend/gap/areas.py)). High school math domains are folded into the same kind of plain names, three to seven per course. A dot lights up only when the child's own uploaded work shows that skill. The top bar is the one every child screen has (logo on the left, **Switch profile** on the right, plus a **Parent mode** label), so the frame does not move when a parent comes in. Under it, a side panel (a strip at the top on a phone) switches between children and between these pages:
 
 | Page | What it shows |
 | --- | --- |
 | **Skill map** | The dots, a count of skills that need support, are on track, or have too little evidence, and a search by skill name or Common Core code. Picking an area lists its skills: what was noticed in the work, something to try at home, the game played for that skill, and the uploaded evidence. |
 | **Work** | Questions read, correct answers, and questions not graded yet, followed by the five newest uploads (older ones behind **Show older uploads**). **View work** opens an upload right under its row, with a one-line count of correct, not correct, and not checked answers, and **Hide work** folds it away. |
+| **Lessons** | Lessons made for the child, where each came from, and how it was watched. |
+| **Tests** | Send the child 10 practice puzzles on any unit, take them back, and read every finished practice test. See [Practice puzzles](#practice-puzzles). |
 | **Games** | Games finished and how the last round went. Reviewers also get a **Review games** link here and in the side panel. |
 | **Family and settings** | Child profiles, the parent PIN, the password, and log out. |
 
@@ -162,17 +164,40 @@ The rules live in [`backend/gap/reducer.py`](backend/gap/reducer.py) and walk on
 - **Closing a gap takes repeated mastery.** After the latest incorrect work, the skill has to be shown on **two different days** (`success_days_to_close_gap`). A day counts when it has a game done well without hints or a later upload with at least two correct responses and none incorrect. One game done well, or one clean page, is never enough, however good: a game today and a clean page tomorrow close it, two games today do not. Correct answers on the same page as the incorrect one never count. The skill card shows the progress ("shown right on 1 of the 2 different days").
 - **Games done well without hints.** A finished game counts when its last, unaided round was solved on the first try with no hint in any unaided round (hints in the guided rounds are the game coaching and do not count against it). With no gap open, games done well on two different days show the skill `on_track`. Play never marks `needs_support`, and adds no evidence rows of its own.
 - **Newer incorrect work reopens a gap** and starts the count again, and play or work from before it stops counting.
+- **Practice puzzles count like uploads.** A finished set of 10 is one group, on the day it was finished: a miss marks the skill (`practice_errors_for_support`), and two right with none wrong is a day toward closing a gap. "I haven't learned this yet" counts for nothing.
 - The same question counts once, the first time it is seen, so sending the same page again changes nothing.
 
 The parent's skill card says why a skill is on track when that is not plain from the uploaded evidence (a gap that newer work closed, or play). Game results come from the child's browser. Requiring the unaided round, two different days, and letting newer uploaded work win is what keeps one lucky or tampered result from deciding a status.
 
-`backend/gap/config.json` contains the application timezone, the mapping confidence threshold, the number of incorrect responses in an upload needed for a support observation (`homework_errors_for_support`), the correct responses a later upload needs to count as a day toward closing a gap (`correct_to_close_gap`), the different days a gap needs before it closes (`success_days_to_close_gap`), and the number of different days of strong play that show an untouched skill on track (`strong_plays_for_on_track`).
+`backend/gap/config.json` contains the application timezone, the mapping confidence threshold, the number of incorrect responses in an upload needed for a support observation (`homework_errors_for_support`), the same for a finished set of practice puzzles (`practice_errors_for_support`), the correct responses a later upload needs to count as a day toward closing a gap (`correct_to_close_gap`), the different days a gap needs before it closes (`success_days_to_close_gap`), and the number of different days of strong play that show an untouched skill on track (`strong_plays_for_on_track`).
 
 A repeated upload of the same question does not create a second observation. Ungraded or unmapped outcomes remain available for review without affecting skill states. The dashboard includes the source student work and any observed error pattern, parent explanation, and home tip. It does not initiate diagnostic checks, prerequisite quizzes, practice sessions, or scheduled rechecks. Student work alone does not award mastery.
 
 The top of the parent Work page shows **Questions read**, **Correct answers**, and **Not graded yet** from stored student work problems. Questions are deduplicated by child-scoped problem fingerprint. Each distinct question uses its first usable correct/incorrect grade in chronological order; if it has no usable grade, it stays ungraded. Mapping eligibility determines skill observations separately, so an unmapped but confidently graded problem can still count as a correct answer. Session counts, time spent, and retired practice totals are not presented as progress. Games have their own parent history. Server timestamps and the configured application timezone, **`America/New_York`**, are retained.
 
-The earlier check, practice and adult-review workflow is gone, along with its routes and the Practice URL. Old pending work was retired by migration; historical records are retained privately and nothing reads them.
+The earlier check, practice and adult-review workflow is gone, along with its routes. Old pending work was retired by migration; historical records are retained privately and nothing reads them. Today's practice puzzles are a new feature with their own tables, below.
+
+## Practice puzzles
+
+A child with no homework to upload taps **Let's practice from our question bank** on their home, picks a grade and a topic, and gets 10 hands-on puzzles to drag, sort, match and build. It covers kindergarten to grade 7 math: 214 topics, 66 units and 10,188 questions. **Find my spot** asks 10 mixed puzzles and names the topic to learn next. A parent can send 10 puzzles on any unit from the **Tests** page. Kid screens say puzzles, never test or quiz, and never show right or wrong before the end.
+
+**It feeds what is already there.** A finished set counts for the child's skills like one upload (`backend/gap/reducer.py`). Each set has one **focus skill**, the one missed most: its game is offered on the results page and in Keep practicing, a guided lesson is made from a puzzle the child got wrong on it, and from the next day the home card says "Try {topic} again" until the skill no longer needs support.
+
+**The question bank** is plain JSON in `backend/practice/data/`: one file for each topic and unit, read when it is needed, with nothing to import. `topics.json` has the grades, units and topics in teaching order, `find-my-spot.json` the topics to ask from each starting point, and `lesson-starters.json` plain problems a lesson can work out from the start. Question ids never change, and a finished set keeps its own copy of every question, so a wrong question can be fixed at any time or taken out of new sets with `"off": true`. The pictures are in `public/practice/pictures/`. `backend/tests/test_practice.py` checks every question in the bank.
+
+**Answers are checked on the server** with exact fractions and no model (`backend/practice/check.py`, `answers.py`). The browser gets one question at a time, without its right answer. The first answer to a puzzle wins, so a double tap or a second device changes nothing.
+
+**The elements** are in `components/practice/boards/`: 38 ways to answer, each with a `start` (how the board opens), an `answer` (what it saves, or null until it is ready) and a `Board`. `components/practice/drag.tsx` is the one way to move things: drag, tap and tap, or Tab and Enter. To add an element, add its three parts there, its answer shape in `answers.py`, and how it reads in words in `check.py`.
+
+**Lessons from practice** use the same builder as uploads (`practice_test_id` on `lessons` and `lesson_jobs`). Practice gets at most two a day for a family (`LESSONS_PER_DAY` in `backend/practice/followup.py`), inside the family's own daily limit. The lesson's answer key has to agree with the question bank, or the lesson is held back and `lesson answer_mismatch question=...` is logged so a person can look at that question. Skills with no arithmetic to re-work (sorting shapes, say) get a game but no lesson.
+
+| Route under `/api/practice` | Purpose |
+| --- | --- |
+| `GET /kid/home`, `GET /kid/topics?grade=` | The practice card and any sets a parent sent, and a grade's units, topics and latest scores |
+| `POST /kid/tests` | Start 10 puzzles on a topic, or Find my spot. `replace` drops a half finished set the child chose to leave |
+| `GET /kid/tests/{id}`, `POST /kid/tests/{id}/answers` | The next puzzle, and saving one answer |
+| `GET /kid/tests/{id}/results`, `GET /kid/tests/{id}/answers` | After the tenth puzzle: how it went, the lesson and the game, and every answer |
+| `GET`, `POST /parent/{kidId}/tests`, `POST .../{id}/take-back`, `GET .../{id}` | The Tests page: units and finished tests, send, take back, and one finished test |
 
 ## From uploaded work to a game
 

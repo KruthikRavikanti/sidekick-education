@@ -5,8 +5,9 @@ import { LoaderCircle } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { api, errorMessage } from "@/lib/account-api";
-import { gamePage, uploadPage } from "@/lib/kid-links";
+import { gamePage, practiceDone, uploadPage } from "@/lib/kid-links";
 import type { GameRun, GameSuggestionData } from "@/lib/game-types";
+import type { PracticeResults } from "@/lib/practice-types";
 import type { LessonView } from "@/lib/lesson-types";
 import { RequireMode } from "./account-session";
 import { AccountShell, FormError } from "./account-ui";
@@ -27,6 +28,8 @@ function LessonContent({ lessonId, fromHome = false }: { lessonId: string; fromH
   const [starting, setStarting] = useState(false);
   const controller = useRef<AbortController | null>(null);
   const startKey = useRef<string | null>(null);
+  // The skill of the game that goes with a lesson made from practice puzzles.
+  const practiceSkill = useRef<string | null>(null);
   const router = useRouter();
 
   useEffect(() => {
@@ -69,11 +72,20 @@ function LessonContent({ lessonId, fromHome = false }: { lessonId: string; fromH
     // read, watching again and going home still work.
     let game = false;
     try {
-      const suggestion = await api<GameSuggestionData>(
-        `/api/games/kid/suggestion?uploadId=${encodeURIComponent(lesson.uploadId)}`,
-        { signal },
-      );
-      game = suggestion.enabled && suggestion.state === "ready" && !!suggestion.game;
+      if (lesson.uploadId) {
+        const suggestion = await api<GameSuggestionData>(
+          `/api/games/kid/suggestion?uploadId=${encodeURIComponent(lesson.uploadId)}`,
+          { signal },
+        );
+        game = suggestion.enabled && suggestion.state === "ready" && !!suggestion.game;
+      } else if (lesson.practiceTestId) {
+        const results = await api<PracticeResults>(
+          `/api/practice/kid/tests/${encodeURIComponent(lesson.practiceTestId)}/results`,
+          { signal },
+        );
+        game = !!results.game;
+        practiceSkill.current = results.game?.skillId ?? null;
+      }
     } catch {
       game = false;
     }
@@ -89,7 +101,10 @@ function LessonContent({ lessonId, fromHome = false }: { lessonId: string; fromH
     try {
       const run = await api<GameRun>("/api/games/kid/start", {
         method: "POST",
-        body: { uploadId: lesson.uploadId, idempotencyKey: startKey.current },
+        body: {
+          ...(lesson.uploadId ? { uploadId: lesson.uploadId } : { subskillId: practiceSkill.current }),
+          idempotencyKey: startKey.current,
+        },
         signal,
       });
       if (!signal.aborted) router.push(gamePage(run.id, lesson.uploadId));
@@ -108,7 +123,7 @@ function LessonContent({ lessonId, fromHome = false }: { lessonId: string; fromH
 
   // Back goes to the page this lesson came from (what was read, its lesson and game), or home without one.
   // Opened from the home screen, it goes home.
-  const myPage = fromHome ? null : uploadPage(lesson?.uploadId);
+  const myPage = fromHome ? null : lesson?.practiceTestId ? practiceDone(lesson.practiceTestId) : uploadPage(lesson?.uploadId);
   const back = myPage ?? "/kid";
   const backLabel = myPage ? "Back to my page" : "Back home";
 

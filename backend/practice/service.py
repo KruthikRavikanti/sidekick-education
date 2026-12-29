@@ -140,7 +140,7 @@ def _question(test, plan, position):
     if test['kind'] == 'spot':
         topic_id = plan['topics'][position - 1]
         return bank.spot_question(topic_id, test['set_number'])
-    found = bank.question(plan['questions'][position - 1], topic_id=test['topic_id'], unit_id=test['unit_id'])
+    found = bank.question(plan['questions'][position - 1])
     if found:
         return found
     # The question left the bank while this set was open: carry on with another from the same place.

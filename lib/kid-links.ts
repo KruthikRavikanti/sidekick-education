@@ -26,3 +26,11 @@ export function lessonPage(lessonId: string, from?: "home"): string {
   const path = `/kid/lessons/${encodeURIComponent(lessonId)}`;
   return from ? `${path}?from=${from}` : path;
 }
+
+/** Practice puzzles: pick a grade, pick a topic, find my spot, one set, and how it went. */
+export const PRACTICE = "/kid/practice";
+export const practiceGrade = (grade: string) => `${PRACTICE}/${encodeURIComponent(grade)}`;
+export const practiceSpot = (grade: string) => `${practiceGrade(grade)}/spot`;
+export const practiceTest = (testId: string) => `${PRACTICE}/test/${encodeURIComponent(testId)}`;
+export const practiceDone = (testId: string) => `${practiceTest(testId)}/done`;
+export const practiceAnswers = (testId: string) => `${practiceTest(testId)}/answers`;

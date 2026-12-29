@@ -111,12 +111,15 @@ def spot_question(topic_id, number):
     return next((question for question in found if question['set'] == number), found[0])
 
 
-def question(question_id, topic_id=None, unit_id=None):
-    """One question by id, from its topic's file or its unit's."""
-    if unit_id:
-        pool = _unit_file(unit_id)
+def question(question_id):
+    """One question by id. The id says which file it is in: "3.OA.A.1_set2_q04" is a topic's, "unit3-4_test1_q02" a unit's."""
+    home = question_id.partition('_')[0]
+    if home.startswith('unit') and home[4:] in units():
+        pool = _unit_file(home[4:])
+    elif home in topics():
+        pool = [*_topic_file(home)['practice'], *_topic_file(home)['spot']]
     else:
-        pool = [*_topic_file(topic_id)['practice'], *_topic_file(topic_id)['spot']]
+        return None
     return next((entry for entry in pool if entry['id'] == question_id), None)
 
 

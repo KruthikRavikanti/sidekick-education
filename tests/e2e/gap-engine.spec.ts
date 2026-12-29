@@ -57,7 +57,7 @@ test("one incorrect student work response suggests support without assigning a d
     .first();
   await expect(card.getByText("Needs support", { exact: true })).toBeVisible();
   await expect(card.getByText("Try at home", { exact: true })).toBeVisible();
-  await card.getByText("Uploaded evidence (1)", { exact: true }).click();
+  await card.getByText("What this is based on (1)", { exact: true }).click();
   await expect(card.locator(".gap-details p")).toHaveCount(1);
   // The map opens on the area that needs support and counts it in the banner.
   await page.getByRole("searchbox", { name: "Find a skill" }).fill("");
@@ -118,7 +118,6 @@ test("child uploads remain available and nothing offers the old practice questio
       exact: true,
     }),
   ).toBeVisible();
-  await expect(page.locator('a[href="/kid/practice"]')).toHaveCount(0);
   await expect(
     page.getByRole("heading", { name: "Practice my skills", exact: true }),
   ).toHaveCount(0);

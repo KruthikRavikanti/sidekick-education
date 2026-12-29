@@ -101,6 +101,7 @@ def test_the_whole_bank_is_there_and_every_listed_answer_is_marked_right():
         ids.add(q['id'])
         elements.add(q['element'])
         pictures.update(filter(None, [q.get('picture'), *(c.get('picture') for cards in ('cards', 'left', 'right') for c in q['setup'].get(cards, []) if isinstance(c, dict))]))
+        assert bank.question(q['id']) == q
         kept = answers.accept(q, solve(q))
         assert check.is_right(q, kept) is True, q['id']
         assert check.in_words(q, kept), q['id']
@@ -110,6 +111,35 @@ def test_the_whole_bank_is_there_and_every_listed_answer_is_marked_right():
     on_disk = {f'pictures/{path.name}' for path in (ROOT / 'public' / 'practice' / 'pictures').glob('*.svg')}
     assert pictures <= on_disk and len(on_disk) == 1204
     assert set(bank.starters()) == set(bank.skills())
+
+
+def test_every_sliding_board_has_a_stop_at_its_right_answer():
+    """A marker that only stops at 20 and 40 can't show 30, however well a child works it out."""
+    stuck = []
+    for q in everything():
+        s, right, kind = q['setup'], q['right'][0] if q['check'] == 'one of' else q['right'], q['element']
+        n = lambda value: Fraction(str(value))
+        if kind in ('number_line', 'cards_on_line'):
+            spots = [right[0]] if kind == 'number_line' else right.values()
+            at, most = [(n(spot) - n(s['from'])) / n(s['step']) for spot in spots], (n(s['to']) - n(s['from'])) / n(s['step'])
+        elif kind == 'double_line':
+            # The board adds a stop halfway when the question asks about one.
+            each = (n(s['ask']) / n(s['top']['step'])).denominator
+            at, most = [n(right[0]) / n(s['bottom']['step']) * each], (s['marks'] - 1) * each
+            assert each <= 2, q['id']
+        elif kind == 'ruler':
+            at, most = [n(right[0]) / n(s['step'])], None
+        elif kind in ('angle', 'fold_line', 'fill_to'):
+            at, most = [(n(right if kind == 'fold_line' else right[0]) - n(s['start'])) / n(s['step'])], None
+        elif kind == 'clock':
+            at, most = [Fraction(int(right.split(':')[1]) - int(s['start'].split(':')[1]), s['minuteStep'])], None
+        elif kind == 'bar_graph':
+            at, most = [(n(high) - n(s['start'][name])) / n(s['step']) for name, high in right.items()], None
+        else:
+            continue
+        if any(stop.denominator != 1 or (most is not None and not 0 <= stop <= most) for stop in at):
+            stuck.append(q['id'])
+    assert stuck == []
 
 
 def test_every_topic_unit_and_find_my_spot_row_gives_ten():

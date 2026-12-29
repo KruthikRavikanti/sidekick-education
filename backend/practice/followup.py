@@ -117,10 +117,11 @@ def topic_name(skill_id):
 
 # ------------------------------------------------------------------ the lesson
 
-def lessons_on():
+def lessons_on(making=False):
+    """Whether lessons are shown, and with `making`, whether a new one can be made."""
     from backend.lessons.config import LessonSettings, model_configured
     settings = LessonSettings.from_env()
-    return settings.enabled and settings.autobuild and 'math' in settings.subjects and model_configured()
+    return settings.enabled and (not making or (settings.autobuild and 'math' in settings.subjects and model_configured()))
 
 
 def lesson_skill(missed):
@@ -149,7 +150,7 @@ def plan_lesson(conn, security, account_id, kid_id, test_id, missed):
     from backend.lessons import library
     from backend.lessons.config import LessonSettings
     skill = lesson_skill(missed)
-    if not skill or not lessons_on():
+    if not skill or not lessons_on(making=True):
         return {}
     waiting = _unwatched(conn, kid_id, skill)
     if waiting:

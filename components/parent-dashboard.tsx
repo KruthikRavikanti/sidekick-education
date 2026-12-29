@@ -26,6 +26,7 @@ import { RequireMode, useAccountSession } from "./account-session";
 import { HomeworkUploads } from "./homework-uploads";
 import { ParentGameHistory } from "./game-history";
 import { ParentLessonHistory } from "./lesson-history";
+import { ParentPracticeTests } from "./practice/parent-tests";
 import { SkillMap } from "./skill-map";
 import { GoogleAuthButton } from "./google-auth";
 import {
@@ -459,12 +460,13 @@ function ParentSettings() {
   );
 }
 
-export type View = "map" | "work" | "games" | "lessons" | "family";
+export type View = "map" | "work" | "games" | "lessons" | "tests" | "family";
 const views: { key: View; label: string }[] = [
   { key: "map", label: "Skill map" },
   { key: "work", label: "Work" },
   { key: "games", label: "Games" },
   { key: "lessons", label: "Lessons" },
+  { key: "tests", label: "Tests" },
   { key: "family", label: "Family and settings" },
 ];
 
@@ -503,11 +505,14 @@ function WorkSummary({ data }: { data: DashboardData }) {
   );
 }
 
-function ParentContent({ initialView, initialChild }: { initialView?: View; initialChild?: string }) {
+function ParentContent({ initialView, initialChild, initialTest }: { initialView?: View; initialChild?: string; initialTest?: string }) {
   const { session, accept, activity } = useAccountSession();
   const [profiles, setProfiles] = useState<KidProfile[]>([]);
   const [selected, setSelected] = useState("");
   const [view, setView] = useState<View>(initialView ?? "map");
+  // The practice test that is open on the Tests page, and the skill to open the map on.
+  const [test, setTest] = useState<string | null>(initialTest ?? null);
+  const [focus, setFocus] = useState<string | null>(null);
   const [data, setData] = useState<DashboardData | null>(null);
   const [games, setGames] = useState<GameHistoryItem[]>([]);
   const [review, setReview] = useState<{
@@ -605,6 +610,11 @@ function ParentContent({ initialView, initialChild }: { initialView?: View; init
     return () => controller.abort();
   }, [selected, view, session?.version]);
   const shown: View = loaded && profiles.length === 0 ? "family" : view;
+  const openTest = useCallback((id: string | null) => {
+    setTest(id);
+    setView("tests");
+    window.scrollTo({ top: 0 });
+  }, []);
   const loading = !error && (
     <p className="dashboard-loading" role="status">
       Gathering the little details…
@@ -632,7 +642,11 @@ function ParentContent({ initialView, initialChild }: { initialView?: View; init
                   key={profile.id}
                   className="portal-child"
                   aria-pressed={profile.id === selected}
-                  onClick={() => setSelected(profile.id)}
+                  onClick={() => {
+                    setSelected(profile.id);
+                    setTest(null);
+                    setFocus(null);
+                  }}
                 >
                   <span aria-hidden="true">
                     <Avatar avatar={profile.avatarKey} size="small" />
@@ -652,7 +666,11 @@ function ParentContent({ initialView, initialChild }: { initialView?: View; init
                 key={item.key}
                 className={shown === item.key ? "selected" : ""}
                 aria-current={shown === item.key ? "page" : undefined}
-                onClick={() => setView(item.key)}
+                onClick={() => {
+                  setView(item.key);
+                  setTest(null);
+                  setFocus(null);
+                }}
               >
                 {item.label}
               </button>
@@ -700,6 +718,21 @@ function ParentContent({ initialView, initialChild }: { initialView?: View; init
                 key={`lessons:${selected}`}
                 kidId={selected}
                 profile={profiles.find((profile) => profile.id === selected)}
+                onTest={openTest}
+              />
+            ) : null
+          ) : shown === "tests" ? (
+            selected ? (
+              <ParentPracticeTests
+                key={`tests:${selected}`}
+                kidId={selected}
+                test={test}
+                onTest={openTest}
+                onSkill={(id) => {
+                  setFocus(id);
+                  setView("map");
+                }}
+                onGames={() => setView("games")}
               />
             ) : null
           ) : shown === "work" ? (
@@ -715,7 +748,10 @@ function ParentContent({ initialView, initialChild }: { initialView?: View; init
             ) : null
           ) : data ? (
             <SkillMap
-              key={selected}
+              key={`${selected}:${focus ?? ""}`}
+              kidId={selected}
+              focus={focus}
+              onTest={openTest}
               profile={data.profile}
               skills={data.skills}
               games={games}
@@ -730,10 +766,10 @@ function ParentContent({ initialView, initialChild }: { initialView?: View; init
   );
 }
 
-export function ParentDashboard({ initialView, initialChild }: { initialView?: View; initialChild?: string } = {}) {
+export function ParentDashboard({ initialView, initialChild, initialTest }: { initialView?: View; initialChild?: string; initialTest?: string } = {}) {
   return (
     <RequireMode mode="parent">
-      <ParentContent initialView={initialView} initialChild={initialChild} />
+      <ParentContent initialView={initialView} initialChild={initialChild} initialTest={initialTest} />
     </RequireMode>
   );
 }

@@ -1,4 +1,10 @@
 export type LearningStatus = "unassessed" | "on_track" | "needs_support";
+export interface SkillPractice {
+  testId: string;
+  at: number;
+  right: number;
+  asked: number;
+}
 export interface LearningSkill {
   id: string;
   name: string;
@@ -20,6 +26,11 @@ export interface LearningSkill {
   observedPattern?: string;
   homeTip?: string;
   evidence?: unknown[];
+  // Finished practice tests that asked about this skill, newest first, and the one the newest miss came from.
+  practiceTests?: SkillPractice[];
+  practiceNoticed?: SkillPractice | null;
+  // Lessons made for the child on this skill, newest first.
+  lessons?: { id: string; title: string; watchedAt: number | null }[];
 }
 // How far along a right path a child's work goes, and the mark on one written step.
 export type WorkReached = "finished" | "most" | "some" | "start" | "none";
