@@ -229,7 +229,7 @@
           busy(); var s = '', k, g = X.started(), w = wide(d.l, d.r, r.n), eq = d.l === d.r, dif = Math.abs(d.l - d.r), won = X.won(), sad = ev === 'no'; if (g && !hold) seat();
           s += D.path('M3 27.500q46 5 94 0', 'none', 'stroke="#ffffff" stroke-width=".7"') + D.rect(1.500, 26, 1.600, 30, '#a86f3f', 0.600) + D.rect(96.900, 26, 1.600, 30, '#a86f3f', 0.600) + [['👕', 58], ['👖', 71], ['🧣', 83]].map(function (q, i) { return D.rect(q[1] - 2.400, 28.700, 0.900, 2.400, '#c98a52', 0.300) + D.rect(q[1] + 1.800, 28.700, 0.900, 2.400, '#c98a52', 0.300) + D.pic(q[0], q[1], 35, 10.500, 'opacity=".92"'); }).join(''); if (g) for (k = 0; k < Math.min(12, fly); k++) s += butterfly(10 + (k * 34 + 6) % 82, 27 + (k % 3) * 4, 0.340, k % 2 ? SKYB : PINK, k % 2 ? '🎩' : '🎀', X.pick());
           if (!g) { s += pillar(14, 110, 3, 7.200, { c: PINK, bow: '🎀', mood: 'wow', e: X.pick() }) + pillar(66, 110, 3, 7.200, { c: SKYB, bow: '🎩', mood: 'wow', e: X.pick() }); V.set(s); X.go(null); return; }
-          if (cocoon >= 2) s += butterfly(26, 54, 2.100, PINK, '🎀', X.pick()) + butterfly(68, 104, 2.100, SKYB, '🎩', X.pick(), 'class="k-bob" style="animation-delay:-.6s"');
+          if (cocoon >= 2) s += butterfly(26, 54, 1.800, PINK, '🎀', X.pick()) + butterfly(68, 107, 1.800, SKYB, '🎩', X.pick(), 'class="k-bob" style="animation-delay:-.6s"');
           else {
             var full = d.l + d.r === r.n; s += pillar(10.500, MIL, d.l, w, { c: PINK, bow: '🎀', e: X.pick(), last: last === 'l' ? d.l - 1 : -1, cold: sad ? Math.max(0, d.r - d.l) : 0, mood: tickle === 'l' ? 'sleep' : won || (full && eq) ? 'happy' : sad ? (d.l < d.r ? 'sad' : 'wow') : hold ? 'wow' : 'happy', dance: won || tickle === 'l' });
             s += pillar(10.500, TIL, d.r, w, { c: SKYB, bow: '🎩', e: X.pick(), last: last === 'r' ? d.r - 1 : -1, cold: sad ? Math.max(0, d.l - d.r) : 0, mood: tickle === 'r' ? 'sleep' : won || (full && eq) ? 'happy' : sad ? (d.r < d.l ? 'sad' : 'wow') : hold ? 'wow' : 'happy', dance: won || tickle === 'r' }); if (tickle) s += '<g class="k-pop">' + D.rect(20, (tickle === 'l' ? MIL : TIL) - 21, 22, 8.400, '#ffffff', 4) + D.path('M22 ' + ((tickle === 'l' ? MIL : TIL) - 14) + 'l-4 3 7 -1.400z', '#ffffff') + K.txt(31, (tickle === 'l' ? MIL : TIL) - 15, 'Hihihi!', 5, INK) + '</g>';
@@ -249,7 +249,7 @@
         win: function () {
           var lastOne = !X.demo && X.index === X.total - 1; X.say(d.l + ' and ' + d.r + '. Just as long as each other!'); if (!X.demo) X.memo.fly = (X.memo.fly || 0) + 2; sound('ding'); [0, 1, 2, 3].forEach(function (i) { X.sk.after(150 * i, function () { fx.boom(st, 'petal', 20 + i * 20, i % 2 ? 46 : 100, { n: 10 }); }); });
           // the end: two caterpillars who had enough warm socks
-          if (lastOne) X.sk.after(1700, function () { cocoon = 2; X.say('They had such warm feet ... look!'); fx.flash(st, 'rgba(255,255,255,.8)'); fx.boom(st, 'star', 26, 54, { n: 24 }); fx.boom(st, 'star', 68, 104, { n: 24 }); X.draw(); fx.finale(X, ['#ffb3d1', '#a9d4ff', '#ffd45c', '#ffffff']); });
+          if (lastOne) X.sk.after(1700, function () { cocoon = 2; X.say('They had such warm feet ... look!'); fx.flash(st, 'rgba(255,255,255,.8)'); fx.boom(st, 'star', 26, 54, { n: 24 }); fx.boom(st, 'star', 68, 107, { n: 24 }); X.draw(); fx.finale(X, ['#ffb3d1', '#a9d4ff', '#ffd45c', '#ffffff']); });
         }
       };
     }
