@@ -152,7 +152,15 @@
     r.den.forEach(function (q, i) { for (var k = 1; k <= 9; k++) (function (k) { handles.push({ i: i, k: k, sp: hidden(q.L + k, H.many(i, k) + ' for Ka-Ching', function () { if (d.w[i] >= k) chomp({ i: i, k: k, from: 'table' }); }, k === 1) }); })(k); });
     var ham = hidden('hammer', 'The hammer: crack the biggest coin that helps', function () { for (var i = r.cols - 2; i >= 0; i--) if (d.w[i] && d.w[i + 1] < 9) { bonk(at(r, d.w, i).x); return; } sound('no'); }, true);
     // the second job: roll what is left
-    if (r.ask) r.den.forEach(function (q, k) { var x = reelX(r, k), turn = function (dv) { return function () { if (!two()) return; var v = d.r[k]; v = v < 0 ? (dv > 0 ? 0 : 9) : (v + dv + 10) % 10; d.r[k] = v; d.moved = true; mood = 'happy'; sound('tick'); X.say(ASK2); }; }; [['up', -6.500, 1], ['dn', 6.500, -1]].forEach(function (b) { handles.push({ reel: true, sp: K.hot(X, b[0] + q.L, x, 52 + b[1], 17, 13, (b[2] > 0 ? 'More ' : 'Fewer ') + q.many + ' left', turn(b[2]), 14) }); }); K.touch(st, { x: x - 8.500, y: 39, w: 17, h: 26, z: 15, on: function () { return X.started() && !X.won() && two(); }, scrub: { y: ['dn' + q.L, 'up' + q.L] }, per: 4.500, tap: function (px, py) { return (py < 52 ? 'up' : 'dn') + q.L; } }); });
+    // (a tap on the upper or lower half, or a swipe, all on the same two pieces: nothing has to wake up first)
+    if (r.ask) r.den.forEach(function (q, k) {
+      var x = reelX(r, k), turn = function (dv) { if (!two() || X.won()) return; var v = d.r[k]; v = v < 0 ? (dv > 0 ? 0 : 9) : (v + dv + 10) % 10; d.r[k] = v; d.moved = true; mood = 'happy'; sound('tick'); X.say(ASK2); };
+      [['up', -6.500, 1], ['dn', 6.500, -1]].forEach(function (b) {
+        var y0 = null, swept = false, sp = K.hot(X, b[0] + q.L, x, 52 + b[1], 17, 13, (b[2] > 0 ? 'More ' : 'Fewer ') + q.many + ' left', function () { if (swept) { swept = false; return; } turn(b[2]); }, 14); handles.push({ reel: true, sp: sp }); sp.el.style.touchAction = 'none';
+        sp.el.addEventListener('pointerdown', function (e) { y0 = pos(e).y; swept = false; try { sp.el.setPointerCapture(e.pointerId); } catch (err) { /* fine */ } });
+        sp.el.addEventListener('pointermove', function (e) { if (y0 == null || st.locked) return; var dy = y0 - pos(e).y, s = dy > 0 ? 1 : -1; while (Math.abs(dy) >= 4.500) { turn(s); y0 -= s * 4.500; dy -= s * 4.500; swept = true; } if (swept) { X.draw(); st.changed(); } }); ['pointerup', 'pointercancel'].forEach(function (t) { sp.el.addEventListener(t, function () { y0 = null; }); });
+      });
+    });
     X.G.two = false; X.play({ html: '<div style="width:100%;height:100%"></div>', w: 56, h: 46, x: 50, y: 72, label: 'Your piggy bank', hand: [60, 80], onTap: function (n) { shakes = n; sound('ding'); fx.shake(st, 0.6 + n * 0.3); fx.boom(st, 'coin', 50, 86, { n: 6 + n * 8 }); } });
 
     /* ---------- pictures */

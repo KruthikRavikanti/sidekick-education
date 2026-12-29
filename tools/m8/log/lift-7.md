@@ -28,3 +28,6 @@
 - FEEL: free-throw-lab-build-the-experiment, are the robots who quarrel funny enough for grade 7?
 
 Row 7 is done: 3 of 3 worlds. The shelf test `test_the_shelf_is_up_to_date` waits for the lead's build.
+
+## After the merge
+- Piggy Bank: once in a while the first tap on a number wheel was lost in the lesson test, because the wheel lay under a touch layer that was just waking up. The wheels now take taps and swipes themselves. Eight lesson runs in a row are clean.
