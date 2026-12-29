@@ -1,8 +1,8 @@
 # Final 10 of 16
 
-**45 of 45 games clean on the first run** (`final.py 10 16`). I looked at the picture sheet and the opening example of the 36 games that nobody is rebuilding, and wrote a verdict for each: `tools/m8/final/verdict-10.txt`, 21 FAB, 13 GOOD, 2 MID.
+**45 of 45 games clean on the first run** (`final.py 10 16`), and 45 of 45 again at the end, on the branch with everybody's lifts merged in. I looked at the picture sheet and the opening example of the 36 games that nobody is rebuilding, and wrote a verdict for each: `tools/m8/final/verdict-10.txt`, 21 FAB, 13 GOOD, 2 MID.
 
-**Mended, all small** (every game of the worlds I touched was played with `--quick` and its lesson: 25 of 25 clean, and Shrink Ray's four in full)
+**Mended, all small** (every game of the worlds I touched was played again: 28 with `--quick` and its lesson, Shrink Ray's five in full with their lessons. All clean)
 - Hype Index, Check the Intern: the opening said four lines at once, and its example needed no fix, so a child never saw the pin move. Now the example is a line that needs mending, two short lines (`like` in hypeindex.js).
 - Dwarf Mine, taking away: the words said "tap a dwarf" while the hand hit a hammer. The words now follow the hand.
 - Switchyard, painting: the opening was five lines in tiny print. Now two short ones.
@@ -28,3 +28,5 @@ All five played in full, lessons and openings looked at, and tried with touch ev
 - No real phone, no real child, and I heard no sound.
 
 ASK DEESHA: robot-reader-comma-pause, the catadog: funny, or does it make a child leave the comma out on purpose to meet it?
+
+One save met a conflict in `verdict-8.txt` (two of us changed lines next to each other). I kept the other tester's line for Ride Gate and my own for Robot Reader, and `save.sh` pushed it.
