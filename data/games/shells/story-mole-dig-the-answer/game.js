@@ -16,12 +16,12 @@ Sidekick.game(Sidekick.shell({
     { kind: "dig", a: 16, b: 25, op: "all", dark: true, line: "41 − 16 = 25", cards: [["🐦", "?", "on a fence"], ["🐦", 16, "flew off"], ["🐦", 25, "still sit"]],
       ask: "Birds sat on a fence. 16 flew off, 25 stay. How many before?", no: "Only 9 birds before? But 25 still sit there!" },
     { kind: "dig", a: 53, b: 15, op: "rest", line: "38 + 15 = 53", cards: [["🎴", 53, "Max has #"], ["🎴", 15, "more than Jo"], ["🎴", "?", "Jo has #"]],
-      ask: "Max has 53 cards. That is 15 more than Jo. How many has Jo?", no: "Max has more, so Jo has less than 53!" },
+      ask: "Max has 53 cards. That is 15 more than Jo. How many does Jo have?", no: "Max has more, so Jo has less than 53!" },
     { alt: [
       { kind: "dig", a: 34, b: 61, op: "rest", dark: true, line: "34 + 27 = 61", cards: [["🐜", 34, "ants came"], ["🐜", "?", "more came"], ["🐜", 61, "now"]],
         ask: "34 ants came to the picnic. More came. Now 61! How many more?", no: "95 more? There are only 61 ants now!" },
       { kind: "dig", a: 26, b: 17, op: "all", dark: true, cards: [["🧦", 26, "Snail has #"], ["🧦", 17, "fewer than Slug"], ["🧦", "?", "Slug has #"]],
-        ask: "Snail has 26 socks. That is 17 fewer than Slug. How many has Slug?", no: "Snail has fewer, so Slug has more than 26!" },
+        ask: "Snail has 26 socks. That is 17 fewer than Slug. How many does Slug have?", no: "Snail has fewer, so Slug has more than 26!" },
       { kind: "dig", a: 58, b: 33, op: "rest", dark: true, cards: [["🪱", 58, "worms dance"], ["🪱", "?", "go to bed"], ["🪱", 33, "still dance"]],
         ask: "58 worms dance. Some go to bed. 33 still dance. How many in bed?", no: "91 in bed? There were only 58 worms!" }
     ] }

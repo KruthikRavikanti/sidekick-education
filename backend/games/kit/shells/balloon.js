@@ -115,7 +115,7 @@
         return { kind: gust ? 'gust' + gust.length : o.zero ? 'zero' : key, heat: o.heat, bags: o.bags, from: from, zero: !!o.zero, gust: gust, sum: sum, op: o.op, n: o.n || 0, ans: ans, trap: o.trap, key: key, times: Math.abs(ans - from) };
       },
       data: function (G) { return { h: G.r.from, heat: G.r.heat, bags: G.r.bags }; },
-      say: function (G) { return G.r.gust ? 'Our customer is looking for a wallet. The wind must not move us. Load the opposite.' : G.r.zero ? 'Go back to 0, the street. You can only put things on.' : 'A little balloon lifts us 1. A sandbag sinks us 1. Plus puts on. Minus takes off.'; },
+      say: function (G) { return G.r.gust ? 'Our customer is looking for a wallet. The wind must not move us. Load the opposite.' : G.r.zero ? 'Go back to 0, the street. You can only put things on.' : (/^bag/.test(G.r.key) ? 'A sandbag sinks us 1. A little balloon lifts us 1.' : 'A little balloon lifts us 1. A sandbag sinks us 1.') + ' Plus puts on. Minus takes off.'; },
       ask: function (G) {
         var r = G.r, how = { heatIn: 'Tie on ' + some(r.times), bagIn: 'Hang on ' + some(r.times, true), heatOut: 'Pull off ' + some(r.times), bagOut: 'Throw out ' + some(r.times, true) }[r.key];
         if (r.gust) return (r.gust.length > 1 ? 'Two gusts: ' + push(r.gust[0]) + ', then ' + push(r.gust[1]) + '.' : 'The wind will push us ' + push(r.sum) + '.') + (G.teach >= 2 ? ' ' + how + '!' : ' Stay\u00a0at\u00a0door\u00a0' + neg(r.from) + '!');
