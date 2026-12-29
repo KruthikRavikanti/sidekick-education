@@ -28184,10 +28184,11 @@
  },
  "tank": {
   "name": "Aquarium",
-  "oneLine": "Build a tank for a sea friend cube by cube, or buy a cube of water for every cube in it.",
+  "oneLine": "A glass tank of cubes for a whole family of sea friends: pull it to size, or pull its layers apart, and one friend moves into every cube.",
   "actions": [
+   "slide",
    "build",
-   "add-one"
+   "group"
   ],
   "models": [
    "unit-cubes",
@@ -28203,24 +28204,28 @@
   ],
   "places": [
    "sea",
-   "animals"
+   "animals",
+   "home"
   ],
   "moods": [
    "cozy",
+   "silly",
    "builder"
   ],
   "tone": "playful",
   "heroes": [
-   "a sea animal",
+   "a family of sea animals",
    "a dolphin"
   ],
   "things": [
-   "fish tank",
-   "water cube",
+   "glass tank",
+   "cube of water",
    "layer of cubes",
-   "lift button"
+   "bubble",
+   "net",
+   "suitcase"
   ],
-  "shows": "Volume is the number of cubes that fill a box, hidden ones too: wide times deep times tall.",
+  "shows": "Volume is the number of cubes that fill a box, hidden ones too: somebody lives in every cube, so wide times deep times tall is how many can move in.",
   "bestFor": "volume of a box with unit cubes",
   "notFor": "boxes bigger than 5 by 4 by 5, fractions, other solids, surface area",
   "swap": {
@@ -28230,13 +28235,14 @@
   },
   "kinds": {
    "room": {
-    "does": "Set how wide, deep and tall a tank is so it holds a given number of cubes; any fit is right.",
+    "does": "Pull a glass tank wide, deep and tall until it has a cube for each of a given number of friends; any fit is right.",
     "keys": [
      "room",
      "tall",
      "trap"
     ],
     "actions": [
+     "slide",
      "build"
     ],
     "models": [
@@ -28252,13 +28258,14 @@
     ]
    },
    "count": {
-    "does": "Count all the cubes of a full tank, hidden ones too, and buy that many in tens and ones.",
+    "does": "Pull the layers of a tank apart, count every cube, hidden ones too, and pull a net over that many friends.",
     "keys": [
      "count",
      "trap"
     ],
     "actions": [
-     "add-one"
+     "slide",
+     "group"
     ],
     "models": [
      "unit-cubes",

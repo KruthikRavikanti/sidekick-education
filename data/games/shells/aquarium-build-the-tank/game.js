@@ -1,12 +1,12 @@
 // Aquarium: Build the Tank. Skill 5.MD.C.5-1.
-// Volume: a tank holds wide x deep x tall cubes. The child builds a tank for a number of cubes.
+// Volume: a tank holds wide x deep x tall cubes. The child pulls a glass tank wide, deep and tall, and one friend moves into every cube.
 // Adding the three sides (5 + 4 + 3 for 12) is the known slip.
 Sidekick.game(Sidekick.shell({
   shell: "tank",
   title: "Aquarium: Build the Tank",
   emoji: "🐟",
-  premise: "Your sea friend needs a home! Build a tank that holds just enough water.",
-  outro: "Wide times deep times tall. That is how much a tank holds.",
+  premise: "A whole family moves in! Pull a glass tank to size: one cube for everybody.",
+  outro: "Wide times deep times tall. That is how many cubes a tank holds.",
   hint: "Count the cubes in the bottom layer. Then times how many layers tall.",
   tag: "adds_the_sides",
   rounds: [

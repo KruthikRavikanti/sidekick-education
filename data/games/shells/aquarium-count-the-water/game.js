@@ -5,9 +5,9 @@ Sidekick.game(Sidekick.shell({
   shell: "tank",
   title: "Aquarium: Count the Water",
   emoji: "🐢",
-  premise: "The tank is ready! Buy a cube of water for every cube in it.",
+  premise: "The tank is ready! Everybody gets a cube of water. How many can move in?",
   outro: "Some cubes hide inside. Count a layer, then every layer.",
-  hint: "Tap Lift to see inside. Count one layer. Then count how many layers.",
+  hint: "Pull the layers apart. Count one layer. Then count how many layers.",
   tag: "counts_what_shows",
   rounds: [
     { count: [2, 2, 2], trap: 7 },
