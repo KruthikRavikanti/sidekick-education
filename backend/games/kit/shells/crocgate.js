@@ -317,7 +317,7 @@
   S.shell.add('crocgate', function (spec) {
     PLACE = LOOKS[spec.place] ? spec.place : 'morning'; L = LOOKS[PLACE];
     var of = function (name) { return function (G, slip) { return MODES[G.r.kind][name](G, slip); }; }, cfg = {
-      picks: ['🎀', '🎩', '👑', '🧢', '🌸', '🎓'], pickKey: 'hats', pickLabel: 'Put this on Pickle', lines: ['Pick a hat for Pickle!', 'Tickle her tummy 3 times!'], intro: 'Pick a hat for Pickle the croc.',
+      picks: ['🎀', '🎩', '👑', '🧢', '🌸', '🎓'], pickKey: 'hats', pickLabel: 'Put this on Pickle', lines: ['Pick a hat for Pickle!', 'Tickle her tummy 3 times!'], intro: 'Pick a hat for Pickle the croc. Tickle her tummy.',
       host: '🐊', hostLabel: 'Pickle the baby croc', emoji: '🐊', done: 'Pickle has a mouth full of teeth!', last: 'Last snack. You can do it!', askSize: 4.7, cheerAt: /floors|barge/.test((spec.rounds && spec.rounds[0] || {}).kind) ? [50, 116] : [20, 30],
       read: function (o, name) { var k = o.kind || 'jaw'; if (!MODES[k]) fail(name + ' has an unknown `kind`'); var m = MODES[k].read(o, name); m.kind = k; return m; },
       check: function (r, d) { return MODES[r.kind].check(r, d); }, trap: function (r, d) { return MODES[r.kind].trap(r, d); }, ready: function (r, d) { var m = MODES[r.kind]; return m.ready ? m.ready(r, d) : !!d.moved; },

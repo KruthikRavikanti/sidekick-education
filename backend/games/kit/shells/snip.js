@@ -81,8 +81,9 @@
 
   // where everything lies: one unit u for the patch, the new cloth and the lines on the mat
   var lay = function (r) {
-    var wide = r.b + r.k, yB = 112, u = Math.min(84 / Math.max(wide, r.wide), 72 / (r.h + r.top), 9.6), x0 = lim(50 - wide * u / 2, 8, 40), yA = yB - r.top * u - 9.5, g = { u: u, x0: x0, yA: yA, yB: yB };
-    if (yA - r.h * u > 34) { g.yA = yA = yA - (yA - r.h * u - 34) / 2; } g.at = function (x, y) { return [f2(x0 + x * u), f2(yA - y * u)]; }; g.pin = g.at((r.b + r.k) / 2, r.h / 2); g.grab = g.at((r.b + r.k) * 0.17, r.h * 0.17); return g;
+    var wide = r.b + r.k, yB = 112, hi = r.tri ? 34 : 36,   // a slanted patch lies a little lower: the scissors stand on top of it
+      u = Math.min(84 / Math.max(wide, r.wide), (r.tri ? 72 : 66.5) / (r.h + r.top), 9.6), x0 = lim(50 - wide * u / 2, 8, 40), yA = yB - r.top * u - 9.5, g = { u: u, x0: x0, yA: yA, yB: yB };
+    if (yA - r.h * u > hi) { g.yA = yA = yA - (yA - r.h * u - hi) / 2; } g.at = function (x, y) { return [f2(x0 + x * u), f2(yA - y * u)]; }; g.pin = g.at((r.b + r.k) / 2, r.h / 2); g.grab = g.at((r.b + r.k) * 0.17, r.h * 0.17); return g;
   };
 
   var scene = function (X) {
@@ -168,7 +169,7 @@
       if (E.seek && !E.out && !E.sew) grips().forEach(function (q) { s += '<g class="k-glow">' + D.circ(q[1], q[2], 6.6, 'none', 'stroke="' + GOLD + '" stroke-width="1.300"') + '</g>'; });   // an empty place was touched: here are the things to hold
       if (E.out && !won && (!r.tri || !k)) { // the new cloth, laid over the patch from the top: what sticks out, what is missing
         var W = Math.max(d.w, B), Z = Math.max(d.h, H), nw = d.w, nh = d.h; for (i = 0; i < W; i++) for (j = 0; j < Z; j++) { var on1 = i < nw && j < nh, on2 = i < B && j < H; if (!on1 && !on2 || g.yA + (j - H + 1) * u > 81) continue; q = A(k + i, H - j); s += on1 && on2 ? D.rect(q[0] + 0.3, q[1] + 0.3, u - 0.6, u - 0.6, c[(i + j) % 2], 0.6, 'opacity=".8"') : on1 ? D.rect(q[0] + 0.3, q[1] + 0.3, u - 0.6, u - 0.6, c[(i + j) % 2], 0.6, 'stroke="#ffe08a" stroke-width=".9"') : D.rect(q[0] + 0.5, q[1] + 0.5, u - 1, u - 1, '#0b2a2d', 0.6, 'stroke="#ffffff" stroke-width=".5" stroke-dasharray="1 .8"'); }
-        s += label([A(k + B / 2, 0)[0], g.yA - 1.6], B, ROSE) + label([A(k, 0)[0] + 3.6, A(0, H / 2)[1] + 2], H, '#9fd4ff'); }
+        if (!r.tri) s += label([A(k + B / 2, 0)[0], g.yA - 1.6], B, ROSE) + label([A(k, 0)[0] + 3.6, A(0, H / 2)[1] + 2], H, '#9fd4ff'); }
       if (E.out) { var done = []; for (i = 0; i < CLOTH.length; i++) if (i < X.index + 1) done.push(CLOTH[(X.memo.kind + i) % CLOTH.length]); if (done.length < 2) done.push(['#d7e2df', '#b9c9c5']); s += '<g ' + (E.k < 0.02 ? 'class="k-pop"' : '') + '>' + bed(E.out === 'ok' ? 'ok' : E.out === 'hole' ? 'hole' : 'ghost', done, E.t, X.pick()) + '</g>'; if (won) s += tagTxt(50, g.yA + 6 > 78 ? 78 : g.yA + 13 > 79 ? 77.5 : g.yA + 13, B + ' × ' + H + (r.tri ? ' ÷ 2' : '') + ' = ' + r.ans, GOLD, 5.4); }
       V.set(s); if (!job) seat();
     };

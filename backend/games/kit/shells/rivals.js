@@ -106,7 +106,7 @@
           },
           point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.half))) return null; return d.s < r.s ? [30, 113] : d.s > r.s ? [13, 113] : d.half < r.half ? (r.half - d.half >= 2 ? [88, 113] : [65, 113]) : null; },
           miss: function () { wet = true; var v = nice(at()); if (v !== r.b) fx.boom(st, 'splash', px(at()), base - 2, { n: 24 }); X.say(v < r.b ? 'Short! The jumper needs to land on ' + r.b + '.' : v > r.b ? 'Whoa, too far! Land on ' + r.b + '.' : 'Nice landing, but a stride of ' + d.s + ' is not one MAD.'); X.later(4200, function () { wet = false; X.say(X.askFor()); }); },
-          win: function () { fx.boom(st, 'spark', px(r.b), base - 8, { n: 36, colors: [T.acc, '#ffffff', CB] }); fx.punch(st, px(r.b), 66, 1.1); X.say(r.half >= 4 ? 'That is a big difference for these teams.' : r.half <= 2 ? 'Less than you would think. They overlap a lot.' : 'Some overlap, but you can see two teams.'); }
+          win: function () { fx.boom(st, 'spark', px(r.b), base - 8, { n: 36, colors: [T.acc, '#ffffff', CB] }); fx.punch(st, px(r.b), 66, 1.1); X.say(r.half >= 4 ? 'That is a big difference for these two.' : r.half <= 2 ? 'Less than you would think. They overlap a lot.' : 'Some overlap, but you can see two teams.'); }
         };
       }
     },

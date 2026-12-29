@@ -218,7 +218,7 @@
             var by = TB - ph - 1.4, bh = ph + 2.4, fit = served === 'fit', tint = ['#ffd98a', '#d9a441', '#a8740c'];
             if (act < 2) {
               s += '<g ' + (fx.calm ? '' : 'class="k-pop"') + '>' + D.rect(X0 - 1.6, by, boxW + 3.2, bh, tint[1], 1.4) + D.rect(X0 - 0.6, by + 0.8, boxW + 1.2, bh - 1.6, '#fff3d6', 1) + '</g>';
-              if (served === 'short') { var g0 = d.give * w; s += D.rect(X0 + g0 + 0.6, by + 1.4, Math.max(1, boxW - g0 - 0.8), bh - 2.8, '#ffe3a6', 1, 'stroke="' + tint[2] + '" stroke-width=".6" stroke-dasharray="1.600 1.200"'); if (boxW - g0 > 17) s += tag(X0 + (g0 + boxW) / 2, TB - ph / 2 + 1.8, 'room left', Math.min(4.2, (boxW - g0) / 4.6), '#8a5a10'); }
+              if (served === 'short') { var g0 = d.give * w; s += D.rect(X0 + g0 + 0.6, by + 1.4, Math.max(1, boxW - g0 - 0.8), bh - 2.8, '#ffe3a6', 1, 'stroke="' + tint[2] + '" stroke-width=".6" stroke-dasharray="1.600 1.200"'); if (boxW - g0 > 17) s += tag(X0 + (g0 + boxW) / 2, TB - ph / 2 + 1.8, 'room left', Math.min(4.2, (boxW - g0) / 6), '#8a5a10'); }
               if (served === 'long') front += '<g ' + (act === 1.5 ? 'transform="translate(' + (X0 + boxW + 12) + ' ' + (by - 3) + ') rotate(38)"' : 'class="k-shake"') + '>' + D.rect(act === 1.5 ? -boxW * 0.2 : X0 - 2, act === 1.5 ? -2 : by - 4.4, act === 1.5 ? boxW * 0.4 : boxW + 4, 4.2, tint[0], 1.4, 'stroke="' + tint[2] + '" stroke-width=".5"') + '</g>'; if (served === 'long') s += D.line(X0 + boxW + 1.6, by - 2, X0 + boxW + 1.6, TB + 1, '#d9364f', 1);
               if (fit) front += '<g class="k-fall">' + D.rect(X0 - 2, by - 1.6, boxW + 4, 4.4, tint[0], 1.4, 'stroke="' + tint[2] + '" stroke-width=".5"') + '</g><g class="k-pop" style="animation-delay:.45s">' + D.rect(X0 + boxW / 2 - 1.3, by - 1.6, 2.6, bh + 1.6, '#e2364f') + D.path('M' + (X0 + boxW / 2) + ' ' + (by - 1.6) + 'q-8 -7 -9 -1t9 1q8 -7 9 -1t-9 1z', '#ff5d73', 'stroke="#a71f38" stroke-width=".5"') + '</g>';
               var fx1 = X0 + boxW + 7.4; if (fx1 < 95) front += '<g class="k-pop">' + D.rect(fx1 - 4.4, TB - 14.4, 8.8, 13.6, '#fffdf2', 1.6, 'stroke="' + tint[2] + '" stroke-width=".6"') + D.frac(fx1, TB - 8, r.a, r.b, 4.6, '#5b1d33') + '</g>'; else front += '<g class="k-pop">' + D.rect(X0 + boxW / 2 - 4.4, by - 10.6, 8.8, 13, '#fffdf2', 1.6, 'stroke="' + tint[2] + '" stroke-width=".6"') + D.frac(X0 + boxW / 2, by - 4.6, r.a, r.b, 4.4, '#5b1d33') + '</g>';
@@ -249,11 +249,12 @@
             X.later(5600, function () { served = null; act = 0; mood = null; X.say(X.askFor()); });
           },
           win: function () {
-            served = 'fit'; act = 1; mood = 'yum'; var go = function (ms, fn) { X.sk.after(ms, function () { fn(); X.draw(); }); }, t0 = r.part ? 900 + r.a * r.c * 90 : 0; X.say(r.part ? 'It fits! Now count the little squares.' : 'Click! It fits the box.'); sound('ding');
+            served = 'fit'; act = 1; mood = 'yum'; if (!X.demo) PHOTOS[X.index] = [who, fl()];   // right away: a child who taps Next early still finds the photo on the wall
+            var go = function (ms, fn) { X.sk.after(ms, function () { fn(); X.draw(); }); }, t0 = r.part ? 900 + r.a * r.c * 90 : 0; X.say(r.part ? 'It fits! Now count the little squares.' : 'Click! It fits the box.'); sound('ding');
             go(1300 + t0, function () { act = 2; mood = 'look'; var i, n = tray.sprites.length; for (i = 0; i < n; i++) (function (i) { X.sk.after(i * 130, function () { fx.fly(st, '🍫', [X0 + (i + 0.5) * pw(), TB - ph / 2], [GX, GY + 5], { size: 9, high: 6, ms: 380, html: '<svg viewBox="0 0 10 10" style="width:100%">' + slab(10, 10, 1, fl()) + '</svg>', then: function () { sound('chop'); fx.boom(st, 'dust', GX, GY + 5, { n: 5, size: 0.6, colors: [FLAV[fl()][0]] }); } }); }); })(i); });
             go(1900 + t0, function () { mood = 'chew'; X.say('Munch, munch, munch!'); });
             go(2900 + t0, function () { act = 3; mood = 'yum'; sound('pop'); X.say('Say chocolate!'); fx.boom(st, 'spark', GX, GY + 4, { n: 10 }); });
-            go(3600 + t0, function () { act = 4; if (!X.demo) PHOTOS[X.index] = [who, fl()]; fx.flash(st, '#ffffff'); sound('ding'); });
+            go(3600 + t0, function () { act = 4; fx.flash(st, '#ffffff'); sound('ding'); });
             if (X.index < X.total - 1) go(5200 + t0, function () { act = 5; X.say('Up on the wall it goes!'); });
             if (X.index === X.total - 1 && !X.demo) X.sk.after(700, function () { fx.finale(X); });
           }
