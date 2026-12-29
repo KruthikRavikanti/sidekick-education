@@ -118,9 +118,10 @@
       el.addEventListener('pointerup', function () { if (on && !slid && ok()) { st._pick(null); go(o.get() + 1); } on = false; sp.lay(); });
       el.addEventListener('keydown', function (e) { var k = { ArrowRight: 1, ArrowUp: o.up ? 1 : -1, ArrowLeft: -1, ArrowDown: o.up ? -1 : 1 }[e.key]; if (k && ok()) { e.preventDefault(); go(o.get() + k); sp.lay(); } }); sp.go = go; return sp;
     };
+    var extras = function () { return awake() && !r.rule && (d.k > 0 || d.e > 0 || !q.slip[0]); };   // the second handle waits until the first one was used
     if (!r.rule) {
       hands.raft = pull('raft', 34, 10, { label: 'Pull the raft down: one more row of pads', cap: Math.min(q.rows, Math.floor(99 / r.q)), on: awake, get: function () { return d.k; }, set: function (n) { d.k = n; d.n = r.q * d.k + d.e; }, at: function (n) { return raftAt(r, n); }, of: function (x, y) { return Math.round((y - PY - 1.6) / q.rh); } });
-      hands.string = pull('string', 11, 10.4, { label: 'Pull out extra pads', cap: q.cap, on: awake, get: function () { return d.e; }, set: function (n) { d.e = n; d.n = r.q * d.k + d.e; }, at: function (n) { return stringAt(r, n); }, of: function (x) { return Math.round((x - 20.6) / q.step); } });
+      hands.string = pull('string', 11, 10.4, { label: 'Pull out extra pads', cap: q.cap, on: extras, get: function () { return d.e; }, set: function (n) { d.e = n; d.n = r.q * d.k + d.e; }, at: function (n) { return stringAt(r, n); }, of: function (x) { return Math.round((x - 20.6) / q.step); } });
       K.touch(st, { x: 5, y: PY - 4, w: 90, h: 31, z: 9, on: function () { return live() && awake(); }, value: function () { return d.k; }, want: function (x, y) { return Math.max(0, Math.min(q.rows, Math.floor(99 / r.q), Math.round((y - PY - 0.6) / q.rh))); }, set: function (v) { hands.raft.go(v); } });
     } else {
       var hasP = function () { return awake() && (d.part === 'both' || d.part === 'P'); }, hasT = function () { return awake() && (d.part === 'T' || (d.part === 'both' && (d.m > 1 || d.b > 0 || r.trap[0] === 1))); };
@@ -160,7 +161,7 @@
       for (j = 0; j < d.k; j++) for (i = 0; i < r.q; i++) s += pad(q.x0 + (i + 0.5) * q.cw, PY + (j + 0.5) * q.rh + 1.2, w, j === d.k - 1 && !won && landed < 0 ? 'class="k-pop"' : '');
       var a = raftAt(r, d.k); if (!won && landed < 0) s += D.rect(q.x0 - 1, a[1] - 0.8, r.q * q.cw + 2, 1.9, '#7a4a2a', 0.9) + D.rect(q.x0 - 1, a[1] - 1, r.q * q.cw + 2, 0.7, '#c98a52', 0.35) + knob(a[0], a[1], 'v', !d.k);
       // the extras on their string
-      s += D.rect(3, EY - 4.4, 13.4, 7.6, RUST, 1.6) + D.rect(3, EY - 5, 13.4, 7.6, '#d29a5c', 1.6) + K.txt(9.7, EY, 'extra', 4, '#4a2408') + D.line(16.4, EY, 22 + d.e * q.step, EY, '#fff6e2', 0.6); for (i = 0; i < d.e; i++) s += pad(20.6 + (i + 0.2) * q.step + 0.6, EY + 1.2, Math.min(8, q.step * 0.96), i === d.e - 1 && !won && landed < 0 ? 'class="k-pop"' : ''); var b = stringAt(r, d.e); if (!won && landed < 0) s += knob(b[0] + (d.e ? 0.6 : 0), b[1], 'h', !!d.k && !d.e && X.teach >= 1 && !!r.b);
+      if (extras()) { s += D.rect(3, EY - 4.4, 13.4, 7.6, RUST, 1.6) + D.rect(3, EY - 5, 13.4, 7.6, '#d29a5c', 1.6) + K.txt(9.7, EY, 'extra', 4, '#4a2408') + D.line(16.4, EY, 22 + d.e * q.step, EY, '#fff6e2', 0.6); for (i = 0; i < d.e; i++) s += pad(20.6 + (i + 0.2) * q.step + 0.6, EY + 1.2, Math.min(8, q.step * 0.96), i === d.e - 1 && !won && landed < 0 ? 'class="k-pop"' : ''); var b = stringAt(r, d.e); if (!won && landed < 0) s += knob(b[0] + (d.e ? 0.6 : 0), b[1], 'h', !!d.k && !d.e && X.teach >= 1 && !!r.b); }
       var sit = won ? r.ans : Math.max(0, landed); for (i = 0; i < Math.min(sit, d.n); i++) { var p = spotAt(i); s += D.pic(who(), p[0], p[1] - 1.4, Math.min(6.6, w * 0.86, 8), won ? 'class="k-bob" style="animation-delay:' + (i % 6) * 0.12 + 's"' : ''); }
       if (landed >= r.ans && !won) for (i = r.ans; i < d.n; i++) { var p2 = spotAt(i); s += K.txt(p2[0], p2[1] + 1.4, '?', Math.min(5, w * 0.6), '#ffffff'); } for (i = 0; i < Math.min(wet, 7); i++) s += '<g class="k-bob" style="animation-delay:' + i * 0.2 + 's">' + D.pic(who(), wetAt(i)[0], wetAt(i)[1], 7.4) + D.path('M' + (wetAt(i)[0] - 5) + ' ' + (wetAt(i)[1] + 1.6) + 'q2.500 -1.500 5 0t5 0v3.400h-10z', dusk ? '#3b7fa8' : '#3ba9bf') + D.path('M' + (wetAt(i)[0] - 5) + ' ' + (wetAt(i)[1] + 1.6) + 'q2.500 -1.500 5 0t5 0', 'none', 'stroke="#ffffff" stroke-width=".5"') + '</g>'; return s;
     };
@@ -185,7 +186,7 @@
 
     return {
       draw: function () {
-        G.woke = awake(); cups.forEach(function (sp) { var got = d.fed.indexOf(sp.value) >= 0; if (sp.done !== got) { sp.done = got; sp.set({ html: cup(sp.value, got), w: 10.4, h: 11 }); } }); Object.keys(hands).forEach(function (k) { hands[k].lay(); });
+        G.woke = awake(); cups.forEach(function (sp, i) { var got = d.fed.indexOf(sp.value) >= 0; if (X.started() && i > 1) { if (X.teach >= 2 && !awake()) sp.hide(); else sp.show(); } if (sp.done !== got) { sp.done = got; sp.set({ html: cup(sp.value, got), w: 10.4, h: 11 }); } }); Object.keys(hands).forEach(function (k) { hands[k].lay(); });
         if (parts.P) ['P', 'T'].forEach(function (k) { if (X.started() && awake() && d.part !== k && !X.won()) parts[k].show(); else parts[k].hide(); if (parts[k].who !== who()) { parts[k].who = who(); parts[k].set({ html: partArt(k, who()), w: 20, h: 26 }); } }); paint();
       },
       point: function () {

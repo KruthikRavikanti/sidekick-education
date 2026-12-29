@@ -23,4 +23,5 @@
 - Weak: a five tire car is a long car, the free hub at its end sits close to the jack.
 
 Checked for all three: six games clean (full check and lessons), five made-up games with odd and very large numbers clean too. Tags in worlds.json are new, the shelf build is for the lead.
+After the 6:40 note: Gulp starts round 1 with two cups, the other two come later, and the string of extra pads waits until the first row is pulled.
 Row 8 is done.
