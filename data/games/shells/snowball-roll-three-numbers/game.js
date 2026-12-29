@@ -11,7 +11,7 @@ Sidekick.game(Sidekick.shell({
   tag: "adds_only_two_numbers",
   rounds: [
     { kind: "hat", nums: [4, 6, 3], trap: 10, who: ["🦊", "🐻", "🐰"], ask: "Fox rolled 4, Bear 6, Rabbit 3. How high is the hat?" },
-    { kind: "hat", nums: [5, 2, 8], trap: 7, who: ["🐱", "🐶", "🐟"], ask: "5 cats, 2 dogs, 8 fish. One ball each kind. How high?" },
+    { kind: "hat", nums: [5, 2, 8], trap: 7, who: ["🐱", "🐶", "🐟"], ask: "Cat rolled 5, Dog 2, Fish 8. How high is the hat?" },
     { kind: "hat", nums: [3, 9, 4], trap: 12, who: ["🐸", "🐼", "🐭"], ask: "Frog rolled 3, Panda 9, Mouse 4. How high is the hat?" },
     { kind: "hat", nums: [6, 6, 5], trap: 12, who: ["🐨", "🐷", "🦉"] },
     { alt: [

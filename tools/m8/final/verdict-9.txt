@@ -29,3 +29,14 @@ split-the-bill-one-each | FAB | Long division with real bills in rows, and a pla
 switchyard-left-or-right | FAB | Write a rule on the switch and watch each train test it. The line shows left is less.
 tightrope-circus-even-flags | FAB | Uneven flags make the rope wobble and Ella falls in the net. Even spaces matter.
 zero-g-hall-chair-pilot | FAB | Start plus blast is where you stop, on an office chair in space. One idea at a time.
+digit-duel-tens-first | FAB | The cards have eyes and squash each other from the tens down. Limbo turns the rule around.
+dragon-daycare-half-inches | FAB | Pull a bed from nose to tail. Too long, and geese move into the empty half inches.
+free-throw-lab-who-made-it-up | GOOD | You tap streaks and stamp the faker, and he blushes. 24 small coins a row are small for a thumb.
+jelly-tower-round-molds | FAB | Drops of π fill one layer, pour it per layer. Take the way across and jelly buries Penguin.
+moving-day-same-toys-fewer-boxes | FAB | The last box does not fit, so ten bears ride loose. Leave them and they call "Wait for us!"
+pizza-party-how-many-pizzas | FAB | Each pizza you pull deals its slices round the table, so you see 12 thirds become 4.
+ride-gate-mirror-line | GOOD | The flags swap sides at the mirror, so the sign must turn. Six keys are many for round 1.
+shape-muncher-big-and-small | FAB | Toss shapes into a huge mouth. A child who cannot read can play it from the bib.
+stair-castle-what-is-the-step | GOOD | One flag builds every step and Dot bonks on the odd one. It is one slider all the way.
+track-meet-equal-hurdles | GOOD | Drag hurdles until the widths match, then runners pile up into bars. Clear, a little dry.
+wand-shop-pay-for-both | FAB | Gold, silver and copper have their own bowls, and paying too little gives him a tiny beard.
