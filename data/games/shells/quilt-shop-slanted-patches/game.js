@@ -1,11 +1,11 @@
 // Quilt Shop: Slanted Patches. Skill 6.G.A.1-3.
-// The area of a parallelogram by cutting and moving: a four-picture lesson (base and straight-up height, snip the corner, slide it over, a rectangle), then the child snips and slides a patch by hand and counts the cloth.
+// The area of a parallelogram by cutting and moving: the child cuts down the height, slides the corner over, and pulls new cloth off the roll: base wide, height tall.
 // The known slip: multiplying the base by the slanted side instead of the straight-up height
 Sidekick.game(Sidekick.shell({
   shell: "snip",
   title: "Quilt Shop: Slanted Patches",
   emoji: "✂️",
-  premise: "The quilt needs slanted patches. How many squares of cloth does each one take?",
+  premise: "A very large dog needs his quilt mended. How many squares of cloth does each slanted patch take?",
   outro: "Snip and slide: a slanted patch is a rectangle in disguise. Base × height.",
   hint: "Which number goes straight up? That is the height. The slanted side does not count.",
   tag: "uses_the_slanted_side",

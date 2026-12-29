@@ -25282,11 +25282,11 @@
  },
  "snip": {
   "name": "Quilt Shop",
-  "oneLine": "Snip a corner off a slanted patch and slide it over, or give a triangle its twin, then count the cloth.",
+  "oneLine": "Cut a slanted patch and slide its corner over, or swing a triangle's twin round a pin, then pull just as much new cloth off the roll for a very large dog.",
   "actions": [
    "split",
    "slide",
-   "write",
+   "turn",
    "build"
   ],
   "models": [
@@ -25304,23 +25304,29 @@
    "shop-market"
   ],
   "moods": [
-   "cozy",
-   "builder"
+   "builder",
+   "silly"
   ],
-  "tone": "playful",
+  "tone": "sleek",
   "heroes": [
-   "a quilt maker"
+   "a quilt maker",
+   "a very large dog"
   ],
   "things": [
-   "cloth patch",
+   "cutting mat",
+   "squares",
    "scissors",
-   "squared paper",
+   "cloth patch",
+   "twin triangle",
+   "pin",
+   "roll of cloth",
+   "sewing machine",
    "quilt",
-   "ball of yarn"
+   "dog"
   ],
   "shows": "A slanted patch is a rectangle in disguise, and a triangle is half of a slanted patch.",
   "bestFor": "the area of parallelograms and triangles from base and straight-up height",
-  "notFor": "trapezoids, circles, bases over 10, heights over 8, areas that are not whole",
+  "notFor": "trapezoids, circles, bases over 10, heights over 8, leans over 4, areas that are not whole",
   "swap": {
    "numbers": true,
    "story": true,
@@ -25328,7 +25334,7 @@
   },
   "kinds": {
    "para": {
-    "does": "Find how many squares of cloth a parallelogram takes: snip, slide, then base × height.",
+    "does": "Find how many squares of cloth a parallelogram takes: cut down the height, slide the corner over, pull new cloth base wide and height tall.",
     "keys": [
      "para",
      "lean",
@@ -25337,7 +25343,7 @@
     "actions": [
      "split",
      "slide",
-     "write"
+     "build"
     ],
     "models": [
      "area-model",
@@ -25352,15 +25358,16 @@
     ]
    },
    "tri": {
-    "does": "Find how many squares a triangle takes: half of base × height. With peak 0 it is a right triangle.",
+    "does": "Find how many squares a triangle takes: swing its twin round a pin, pull base × height of new cloth, cut it in half. With peak 0 it is a right triangle.",
     "keys": [
      "tri",
      "peak",
      "trap"
     ],
     "actions": [
+     "turn",
      "build",
-     "write"
+     "split"
     ],
     "models": [
      "area-model",

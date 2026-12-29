@@ -29,7 +29,7 @@ paper-plane-lab-air-mail | FAB | You test the planes yourself and choose the ste
 penguin-pool-no-holes-no-overlaps | FAB | Slide tiles, fill the pool, and water squirts out of every hole.
 pixel-pets-a-bit-of-a-bit | FAB | A bit of a bit is the pink corner, and the pixels turn into a pet.
 popcorn-boxes-take-away-tens | GOOD | Boxes slide to a hungry panda, then hide in the tent. Cute and quick.
-quilt-shop-triangle-patches | MID | The twin is a key, the area is +10 and +1. Let hands turn the twin.
+quilt-shop-triangle-patches | FAB | was MID, the twin swings round a pin, the new cloth is cut in half by hand
 rivals-two-trophies | GOOD | Two trophies, two stories. Flags, two teams and two cups are much at once.
 scout-report-the-fair-share | GOOD | The beam is a true balance. Round 1 is only the mean; from round 2 the mode flag drops in once the beam is level.
 shape-club-all-the-bands | FAB | A square wears five bands and the bouncer nods. Nobody forgets that.

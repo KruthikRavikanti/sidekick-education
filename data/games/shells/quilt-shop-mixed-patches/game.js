@@ -5,7 +5,7 @@ Sidekick.game(Sidekick.shell({
   shell: "snip",
   title: "Quilt Shop: Mixed Patches",
   emoji: "✂️",
-  premise: "Corners, slants and triangles, all mixed up. Which patches get halved?",
+  premise: "Corners, slants and triangles for the dog's quilt, all mixed up. Which ones take only half?",
   outro: "Slanted patch: base × height. Triangle: half of that.",
   hint: "Is it a triangle? Then it is half. Find the straight-up height first.",
   tag: "forgets_to_halve",
