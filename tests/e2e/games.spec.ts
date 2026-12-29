@@ -407,7 +407,7 @@ test("work with no reliably matched skill shows the reading and no game card", a
 test("the next game button shows loading, ignores a second tap, and opens the child's game", async ({ page, context }) => {
   const family = await createFamily(context);
   const uploadId = await uploadWork(page, "game-math-work.png");
-  const loaded = await readAndLoadGame(family.kid.id, uploadId, "approved");
+  const loaded = await readAndLoadGame(family.kid.id, uploadId, "approved", "world");
   let requests = 0;
   let release!: () => void;
   const ready = new Promise<void>((resolve) => { release = resolve; });
