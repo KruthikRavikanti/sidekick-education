@@ -247,7 +247,8 @@
           if (out) { V.set(''); X.go([73, 116, 38, 12]); return; } V.set(waiting() + visit() + cloudy() + craft() + hint() + deck() + lens());
           var spare = live && !busy; if (spare && spareOn('bag')) H.bagIn.lay(15.5, 114, sack(6, 7.500, 1.5, true)); else H.bagIn.hide(); if (spare && spareOn('heat')) H.heatIn.lay(84.5, 113, little(6, 6.500, 5.6, '#ff8a4c', true)); else H.heatIn.hide();
           if (spare && !shown && canOff('bag') && d.bags <= 18) { a = hook(d.bags - 1); H.bagOut.lay(a[0], BY + a[1], sack(6, 7.500, 0.9)); } else H.bagOut.hide(); if (spare && !shown && canOff('heat') && d.heat <= 18) { a = tie(d.heat - 1); H.heatOut.lay(a[0], BY + a[1], little(6, 7, 3.75, ['#ff8a4c', '#ff6f61', '#ffb347'][(d.heat - 1) % 3])); } else H.heatOut.hide();
-          X.go(X.step() === 2 ? [50, 115, 38, 13] : null, X.G.r.gust ? 'Let go!' : r.zero ? 'Land!' : 'Knock!');
+          // after the last win Finish goes to its last place at once, so it never jumps away under a finger
+          X.go(X.step() !== 2 ? null : X.won() && !X.demo && X.index === X.total - 1 ? [73, 116, 38, 12] : [50, 115, 38, 13], X.G.r.gust ? 'Let go!' : r.zero ? 'Land!' : 'Knock!');
         };
         // the end: the camera pulls back and every door that got something is lit
         var pullBack = function () {
