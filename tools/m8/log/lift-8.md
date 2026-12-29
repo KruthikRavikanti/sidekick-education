@@ -15,3 +15,12 @@
 - Weak: numbers over about 40 make small frogs. In Crack the Rule any pads that add up to the right number win, also 1 row and 6 extra for × 2.
 - FEEL: mystery-machine-crack-the-rule, is it clear that one pull down means "one more for every bean"?
 
+**pitstop (Pit Stop), built new in its own file.** The race car is made of pieces: every tire the child rolls onto it makes it one piece longer, and a tire is as big as its number.
+- Round 1 is tires only. From round 2 on the jack is the second step: pull it, the car drops, the rack makes room for the fuel pipe (a number line to fill). Only one job can be seen at a time.
+- On Go every tire says how many sixes are in it (2 × 6). A factor is tiny, says "only 2" and goes flat. A forgotten tire: the car wobbles and the crew chief names it. Too little fuel: put put, stop. A good stop: the car roars off, passes one rival on the strip at the top, and the signs 6 = 1 × 6, 12 = 2 × 6, 18 = 3 × 6 stay on the road. The last stop brings the cup.
+- `fuel` may be left out now, new round key `by: 6` (count by 6: flags, hops on the fuel pipe, signs). Old rounds without them work as before. `demo` is not needed any more. The child picks the driver, a dog, a frog or a dinosaur (game key `drivers`).
+- Small changes in the game file: round 1 lost its fuel job, `by` in every round.
+- Weak: a five tire car is a long car, the free hub at its end sits close to the jack.
+
+Checked for all three: six games clean (full check and lessons), five made-up games with odd and very large numbers clean too. Tags in worlds.json are new, the shelf build is for the lead.
+Row 8 is done.

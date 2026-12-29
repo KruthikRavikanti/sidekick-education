@@ -146,7 +146,7 @@
 
     /* ---------- one treat for every gull */
     if (!r.tidy) {
-      var q = ropes(r), nb = r.boxes, bs = nb > 5 ? 1.02 : nb > 4 ? 1.12 : 1.25, bw = 10.6 * bs, lw = r.loose ? (Math.ceil(r.loose / 2) * 5.6 + 2) : 0, bx = function (i) { return 44 - (nb * bw + lw) / 2 + (i + 0.5) * bw; }, lx = function (i) { return 44 - (nb * bw + lw) / 2 + nb * bw + 4.6 + Math.floor(i / 2) * 5.6; }, ly = function (i) { return CY - 2.4 - (i % 2) * 4.8; };
+      var q = ropes(r), nb = r.boxes, lw = r.loose ? (Math.ceil(r.loose / 2) * 5.6 + 2) : 0, bs = Math.min(nb > 5 ? 1.02 : nb > 4 ? 1.12 : 1.25, (86 - lw) / (nb * 10.6)), bw = 10.6 * bs, bx = function (i) { return 44 - (nb * bw + lw) / 2 + (i + 0.5) * bw; }, lx = function (i) { return 44 - (nb * bw + lw) / 2 + nb * bw + 4.6 + Math.floor(i / 2) * 5.6; }, ly = function (i) { return CY - 2.4 - (i % 2) * 4.8; };
       var chief = pull('lead', 10, 10, { label: 'The first gull of the flock. Pull it along the ropes', cap: Math.min(99, q.n * 10), row: 10, get: function () { return d.n; }, set: function (n) { d.n = n; }, at: function (n) { return lead(r, n); }, of: function (x, y) { return seat(r, x, y); } });
       K.touch(st, { x: 2, y: q.y - 8, w: 96, h: (q.n - 1) * q.rh + 10, z: 9, on: function () { return X.started() && !X.won() && !(W && W.on()); }, value: function () { return d.n; }, want: function (x, y) { return seat(r, x, y); }, set: function (v) { chief.go(v); } });
       var serve = function (then) { // the lids pop, and one treat flies to every gull that has a seat
@@ -160,7 +160,7 @@
         var s = '', i, won = X.won(), all = nb * r.x;
         for (i = 0; i < 2; i++) s += D.rect(i ? 92.6 : 4.4, q.y - 5, 4, CY - q.y + 5, '#b98250', 0.8) + D.rect(i ? 92.6 : 4.4, q.y - 5, 1.2, CY - q.y + 5, '#dba56f', 0.6) + D.rect(i ? 92 : 3.8, q.y - 6, 5.2, 1.8, '#ffffff', 0.7);
         for (i = 0; i < q.n; i++) s += D.path('M7 ' + (q.y + i * q.rh + 0.5) + 'q43.500 3.200 87 0', 'none', 'stroke="#fff6e2" stroke-width=".9"') + D.path('M7 ' + (q.y + i * q.rh + 0.9) + 'q43.500 3.200 87 0', 'none', 'stroke="#8d6a45" stroke-width=".25"');
-        for (i = 0; i < Math.floor(d.n / 10); i++) s += D.rect(91.6, q.y + i * q.rh - 5.6, 7.4, 4.8, CREAM, 1.1, 'stroke="' + TEAL + '" stroke-width=".5"') + K.txt(95.3, q.y + i * q.rh - 1.9, 10, 3.6, NAVY);
+        for (i = 0; i < Math.floor(d.n / 10); i++) s += P.at(95.3, q.y + i * q.rh - 0.8, Math.min(1, q.rh / 5.6), D.rect(-3.7, -4.8, 7.4, 4.8, CREAM, 1.1, 'stroke="' + TEAL + '" stroke-width=".5"') + K.txt(0, -1.1, 10, 3.6, NAVY));
         if (X.started()) s += tint(); if (!d.n) s += (X.started() ? D.circ(6.6, q.y - 9, 6, '#ffffff', 'opacity=".5" class="k-glow"') : '') + gull(6.4, q.y - 6, 0.78, '', { cap: true, more: 'class="k-bob"' });
         for (i = 0; i < d.n; i++) { var a = perch(r, i), got = i < fed, lst = i === d.n - 1; s += gull(a[0], a[1] + 0.4, q.s * (lst ? 1.12 : 1), got ? 'yum' : stare ? 'stare' : '', { cap: lst, treat: got ? treat() : '', left: !got && !stare && i % 7 === 3, more: got && won ? 'class="k-bob" style="animation-delay:' + (i % 5) * 0.13 + 's"' : stare && !got ? 'class="k-pop"' : '' }); }
         // the counter, the boxes and the loose ones

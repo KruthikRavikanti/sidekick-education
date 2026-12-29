@@ -123,7 +123,7 @@
       hands.string = pull('string', 11, 10.4, { label: 'Pull out extra pads', cap: q.cap, on: awake, get: function () { return d.e; }, set: function (n) { d.e = n; d.n = r.q * d.k + d.e; }, at: function (n) { return stringAt(r, n); }, of: function (x) { return Math.round((x - 20.6) / q.step); } });
       K.touch(st, { x: 5, y: PY - 4, w: 90, h: 31, z: 9, on: function () { return live() && awake(); }, value: function () { return d.k; }, want: function (x, y) { return Math.max(0, Math.min(q.rows, Math.floor(99 / r.q), Math.round((y - PY - 0.6) / q.rh))); }, set: function (v) { hands.raft.go(v); } });
     } else {
-      var hasP = function () { return awake() && (d.part === 'both' || d.part === 'P'); }, hasT = function () { return awake() && (d.part === 'T' || (d.part === 'both' && (d.m > 1 || d.b > 0))); };
+      var hasP = function () { return awake() && (d.part === 'both' || d.part === 'P'); }, hasT = function () { return awake() && (d.part === 'T' || (d.part === 'both' && (d.m > 1 || d.b > 0 || r.trap[0] === 1))); };
       hands.pipes = pull('pipes', 24, 10, { label: 'Pull down: one more pipe', min: 1, cap: q.m, on: hasP, get: function () { return d.m; }, set: function (n) { d.m = n; }, at: function (n) { return pipeAt(r, n); }, of: function (x, y) { return 1 + Math.round((y - 4.4 - q.py) / q.sp); } });
       hands.tube = pull('tube', 16, 10, { label: 'Pull up: one more extra', up: true, cap: 9, on: hasT, get: function () { return d.b; }, set: function (n) { d.b = n; }, at: function (n) { return tubeAt(r, n); }, of: function (x, y) { return Math.round((q.ty - 3.4 - y) / q.ts); } });
       if (q.one) {
