@@ -11,5 +11,6 @@
 - **One Treat Each and Big Picnic (counting)**: drag the basket over the bugs, or tap them: each gets one treat and will not take a second. Then Wiggle the caterpillar crawls in and the child pulls his tail: one seat for each bug, ten in a row, every fifth one orange. They hop on. No seat: a bug with a suitcase. An empty seat: an elephant drops onto it. After the last picnic Wiggle turns into a butterfly and everybody rides on the wings.
   Big Picnic now has rings too (8 and 13 bugs around a cake), because the skill says row, array or circle.
 - **Same on Both Blankets (matching)**: drag each bug to a partner, extra ones go home to the hill, more come out of the hill. No partner: it dances with a broom or a cactus. A band grows, one player a round.
+- All six bugs can be picked, and each round has its own treat.
 - Weak: ants are dark on a small phone, the ladybug and the bee are easier to see. Twenty bugs are 20 taps if a child does not sweep.
 - ASK DEESHA: bug-picnic-one-treat-each, is an elephant on a caterpillar the right kind of silly, or too much?
