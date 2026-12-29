@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ChevronLeft, LockKeyhole, ShieldCheck } from "lucide-react";
 import { api, errorMessage } from "@/lib/account-api";
@@ -9,7 +9,7 @@ import { RequireMode, useAccountSession } from "./account-session";
 import { AccountShell, FormError, FormSuccess } from "./account-ui";
 import { GoogleAuthButton, googleAuthError } from "./google-auth";
 
-function PinContent() {
+function PinContent({ shown }: { shown: React.RefObject<boolean> }) {
   const { session, accept } = useAccountSession();
   const router = useRouter();
   const [gate, setGate] = useState<PinGate | null>(null);
@@ -30,6 +30,12 @@ function PinContent() {
       setMessage("Google is connected. Enter your parent PIN to continue.");
     else if (params.get("google") === "verified")
       setMessage("Google account verified. Choose your new parent PIN.");
+    // This screen was already up when parent mode opened: the PIN was entered in another tab.
+    // Asking for it again here would lock that tab too.
+    if (session?.mode === "parent" && shown.current) {
+      router.replace("/parent/dashboard");
+      return;
+    }
     (async () => {
       if (session?.mode === "parent")
         accept(
@@ -41,7 +47,9 @@ function PinContent() {
       const next = await api<PinGate>("/api/parent/gate", {
         signal: controller.signal,
       });
-      if (active) setGate(next);
+      if (!active) return;
+      shown.current = true;
+      setGate(next);
     })().catch((caught) => {
       if (active) setError(errorMessage(caught));
     });
@@ -244,9 +252,11 @@ function PinContent() {
 }
 
 export function ParentPinGate() {
+  // Outlives PinContent, which is taken down and put back while the session is checked.
+  const shown = useRef(false);
   return (
     <RequireMode>
-      <PinContent />
+      <PinContent shown={shown} />
     </RequireMode>
   );
 }
