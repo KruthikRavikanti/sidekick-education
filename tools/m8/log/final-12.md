@@ -1,6 +1,6 @@
 # Final test, share 12 of 16 (45 games)
 
-**45 of 45 clean** (`final/12.json`) on the merged branch, and so are the sister games of the three worlds I lifted (full check and lesson). The first run had one FIX: Gift Wrap, because the check found no drawn picture for its elf. Its lifter has mended that since.
+**45 of 45 clean** (`final/12.json`) on the merged branch, and so are the sister games of the three worlds I lifted (full check and lesson, at 2:20 in the night). The first run had one FIX: Gift Wrap, because the check found no drawn picture for its elf. Its lifter has mended that since.
 I looked at the pictures of all 45, and at the openings of all but the nine whose worlds are being rebuilt. Verdicts: `final/verdict-12.txt`, 36 games. Not judged: Egg Farm, Gift Wrap, Shape Muncher, Snail Trail, Space Junk, Story Stage, Treasure Scale, Zip Line, Plan the Day.
 
 ## Mended
