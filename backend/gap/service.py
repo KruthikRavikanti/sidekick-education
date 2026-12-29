@@ -63,12 +63,17 @@ def _strong_plays(conn, kid_id, subskill_id=None):
 
 
 def _homework_state(conn, kid_id, subskill_id, plays=None):
-    """One skill's status from retained uploaded work, grouped by upload, and from play done well."""
+    """One skill's status from retained uploaded work and finished practice sets, grouped by upload or set, and from play done well."""
     events = [dict(row) | {'seq': row['id'], 'group': row['upload_id']} for row in conn.execute(
         """SELECT e.*, p.upload_id AS upload_id FROM learning_evidence e
            LEFT JOIN homework_problems p ON p.id=e.source_ref AND p.kid_id=e.kid_id
            WHERE e.kid_id=? AND e.subskill_id=? AND e.source='homework' ORDER BY e.id""",
         (kid_id, subskill_id))]
+    from backend.practice.followup import events as practice_events
+    practiced = practice_events(conn, kid_id, subskill_id)
+    if practiced:
+        # Finished practice sets sit beside uploads, in the order they happened.
+        events = [event | {'seq': index} for index, event in enumerate(sorted([*events, *practiced], key=lambda event: event['created_at']), 1)]
     if plays is None:
         plays = _strong_plays(conn, kid_id, subskill_id).get(subskill_id, [])
     return reduce_state(None, events, config=CONFIG, plays=plays)[0]
@@ -166,6 +171,17 @@ def _homework_metrics(conn, kid_id):
                 problemsUngraded=list(questions.values()).count('ungraded'))
 
 
+def _lessons_by_skill(conn, kid_id):
+    """The lessons made for this child, newest first, by skill, and when each was last watched."""
+    from backend.lessons.config import LessonSettings
+    found = {}
+    if LessonSettings.from_env().enabled:
+        for row in conn.execute("""SELECT l.id,l.title,l.subskill_id,(SELECT MAX(v.created_at) FROM lesson_views v WHERE v.lesson_id=l.id AND v.kid_id=l.kid_id) AS watched
+                FROM lessons l WHERE l.kid_id=? ORDER BY l.created_at DESC,l.id""", (kid_id,)):
+            found.setdefault(row['subskill_id'], []).append(dict(id=row['id'], title=row['title'], watchedAt=row['watched']))
+    return found
+
+
 def parent_dashboard(security, account_id, kid_id, *, expected_session=None):
     with security.db.transaction() as conn:
         authorize(security, conn, kid_id, expected_session, 'parent' if expected_session else None)
@@ -176,24 +192,33 @@ def parent_dashboard(security, account_id, kid_id, *, expected_session=None):
         math, ela = grade_labels('Math', profile.grade), grade_labels('Reading/ELA', profile.grade)
         rows = conn.execute(f"""SELECT s.* FROM catalog_subskills s WHERE (s.active=1 AND ((s.subject='Math' AND s.grade IN ({','.join('?' for _ in math)}))
             OR (s.subject='Reading/ELA' AND s.grade IN ({','.join('?' for _ in ela)}))))
-            OR EXISTS(SELECT 1 FROM learning_evidence e WHERE e.kid_id=? AND e.subskill_id=s.id AND e.source='homework') ORDER BY s.subject,s.skill_id,s.subskill_order""",
-            (*math, *ela, kid_id)).fetchall()
+            OR EXISTS(SELECT 1 FROM learning_evidence e WHERE e.kid_id=? AND e.subskill_id=s.id AND e.source='homework')
+            OR s.id IN (SELECT a.skill_id FROM practice_answers a JOIN practice_tests t ON t.id=a.test_id WHERE t.kid_id=? AND t.state='finished' AND a.result!='not_learned')
+            ORDER BY s.subject,s.skill_id,s.subskill_order""", (*math, *ela, kid_id, kid_id)).fetchall()
         skills = []
         plays = _strong_plays(conn, kid_id)
+        from backend.practice.followup import evidence as practice_evidence
+        practiced, lessons = practice_evidence(conn, kid_id), _lessons_by_skill(conn, kid_id)
         for row in rows:
             raw = decode(row['raw_json'], {})
             state = _homework_state(conn, kid_id, row['id'], plays.get(row['id'], []))
-            evidence, pattern = [], None
+            evidence, pattern, missed_at = [], None, None
             for event in conn.execute("SELECT * FROM learning_evidence WHERE kid_id=? AND subskill_id=? AND source='homework' ORDER BY id DESC LIMIT 10", (kid_id, row['id'])):
                 signature = decode(event['signature_json'])
+                if missed_at is None and event['eligible'] and event['correctness'] == 'incorrect':
+                    missed_at = event['created_at']
                 if not pattern and event['eligible'] and event['correctness'] == 'incorrect' and isinstance(signature, dict):
                     pattern = signature.get('explanation') or signature.get('status')
                 evidence.append(dict(id=str(event['id']), problemId=event['source_ref'], question=event['question'], correctness=event['correctness'], eligible=bool(event['eligible']), createdAt=event['created_at']))
+            sets = practiced.get(row['id'], [])
+            # The newest miss came from a practice test: the parent is told about that one.
+            noticed = next((entry for entry in sets if entry['right'] < entry['asked'] and entry['at'] >= (missed_at or 0)), None)
             skills.append(dict(id=row['id'], subskillId=row['id'], name=raw.get('subskill') or row['name'], subject='math' if row['subject'] == 'Math' else 'ela', commonCoreCode=raw.get('ccss_substandard') or row['skill_id'], status=state['status'],
                                area=area_for(raw, row['id'], row['subject']),
                                basis=state.get('basis'), closedGap=bool(state.get('closed_gap')), strongPlays=int(state.get('strong_plays') or 0),
                                shownDays=int(state.get('shown_days') or 0), shownDaysNeeded=CONFIG.success_days_to_close_gap,
-                               parentExplanation=raw.get('parent_explain'), observedPattern=pattern, homeTip=raw.get('home_tip'), evidence=evidence))
+                               parentExplanation=raw.get('parent_explain'), observedPattern=pattern, homeTip=raw.get('home_tip'), evidence=evidence,
+                               practiceTests=sets[:10], practiceNoticed=noticed, lessons=lessons.get(row['id'], [])))
         priority = {'needs_support': 0, 'on_track': 1, 'unassessed': 2}
         skills.sort(key=lambda skill: priority[skill['status']])
         analytics = _homework_metrics(conn, kid_id)

@@ -76,3 +76,42 @@ def test_a_migration_that_needs_foreign_keys_off_rolls_back_if_it_would_orphan_r
         assert not conn.execute("SELECT 1 FROM schema_migrations WHERE version='999_bad.sql'").fetchone()
     finally:
         conn.close()
+
+
+def test_lessons_survive_when_they_can_also_come_from_practice_puzzles(tmp_path):
+    database = database_before(tmp_path, '017_blocked_logins.sql')
+    with database.transaction() as conn:
+        conn.execute("INSERT INTO accounts(id,email,password_hash,created_at) VALUES('a1','parent@example.com','x',1)")
+        conn.execute("INSERT INTO kid_profiles VALUES('k1','a1','Alex','3','fox',1)")
+        conn.execute("INSERT INTO homework_uploads(id,kid_id,content_hash,file_ref,mime,pages_json,source,state,stage,created_at,updated_at) VALUES('u1','k1','h','f','image/png','[]','live','completed','completed',1,1)")
+        conn.execute("INSERT INTO lessons VALUES('l1','k1','u1','p1','3.NF.A.1-2','Halves','{}','js','lesson-1','token','m','v1','silent','{}',NULL,2)")
+        conn.execute("INSERT INTO lesson_audio VALUES('l1','c1',x'00ff')")
+        conn.execute("INSERT INTO lesson_jobs(id,kid_id,upload_id,status,lesson_id,created_at,updated_at) VALUES('j1','k1','u1','done','l1',1,2)")
+        conn.execute("INSERT INTO lesson_views VALUES('v1','l1','k1','key',1,9,'[]',3)")
+        conn.execute("INSERT INTO lesson_kit_requests VALUES('r1','u1','3.NF.A.1-2','{}',2)")
+        before = {table: [dict(row) for row in conn.execute(f'SELECT * FROM {table}')] for table in ('lessons', 'lesson_audio', 'lesson_jobs', 'lesson_views', 'lesson_kit_requests')}
+
+    database.migrate()
+
+    conn = database.connect()
+    try:
+        assert conn.execute("SELECT 1 FROM schema_migrations WHERE version='018_practice_tests.sql'").fetchone()
+        for table, rows in before.items():
+            after = [dict(row) for row in conn.execute(f'SELECT * FROM {table}')]
+            assert [{key: row[key] for key in rows[0]} for row in after] == rows, table
+        assert conn.execute('PRAGMA foreign_key_check').fetchall() == []
+        conn.execute("INSERT INTO practice_tests(id,kid_id,kind,grade,topic_id,set_number,state,plan_json,created_at) VALUES('t1','k1','topic','3','3.NF.A.1',1,'finished','{}',4)")
+        conn.execute("INSERT INTO lesson_jobs(id,kid_id,practice_test_id,status,created_at,updated_at) VALUES('j2','k1','t1','queued',4,4)")
+        for pair in ("'u1','t1'", 'NULL,NULL'):   # from an upload or from practice, never both and never neither
+            with pytest.raises(sqlite3.IntegrityError):
+                conn.execute(f"INSERT INTO lesson_jobs(id,kid_id,upload_id,practice_test_id,status,created_at,updated_at) VALUES('j3','k1',{pair},'queued',4,4)")
+        conn.execute("INSERT INTO practice_tests(id,kid_id,kind,grade,topic_id,set_number,state,plan_json,created_at) VALUES('t2','k1','topic','3','3.NF.A.1',1,'open','{}',4)")
+        with pytest.raises(sqlite3.IntegrityError):   # one unfinished set of the child's own at a time
+            conn.execute("INSERT INTO practice_tests(id,kid_id,kind,grade,topic_id,set_number,state,plan_json,created_at) VALUES('t3','k1','topic','3','3.NF.A.1',1,'open','{}',4)")
+        # Deleting still cascades: the upload takes its lesson, and the child takes everything.
+        conn.execute("DELETE FROM homework_uploads WHERE id='u1'")
+        assert [conn.execute(f'SELECT COUNT(*) FROM {table}').fetchone()[0] for table in before] == [0, 0, 1, 0, 0]
+        conn.execute("DELETE FROM kid_profiles WHERE id='k1'")
+        assert conn.execute('SELECT COUNT(*) FROM practice_tests').fetchone()[0] == 0 and conn.execute('SELECT COUNT(*) FROM lesson_jobs').fetchone()[0] == 0
+    finally:
+        conn.close()

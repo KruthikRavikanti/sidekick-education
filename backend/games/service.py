@@ -133,17 +133,28 @@ PRACTICE_LIMIT = 3
 
 
 def _pool(conn, security, kid_id, active):
-    """Every skill the child's own uploads reliably point at, newest upload first, as {skill id: skill}.
+    """Every skill the child's own uploads and finished practice puzzles reliably point at, newest first, as {skill id: skill}.
 
     This is what a child may start a game for without a new upload. It uses the same rules as the
     game offered after an upload, so nothing can be played that their work did not lead to.
     """
     authorize(security, conn, kid_id, active, 'kid')
-    found = {}
-    for upload in conn.execute("SELECT id FROM homework_uploads WHERE kid_id=? AND state='completed' ORDER BY created_at DESC, id", (kid_id,)).fetchall():
+    from backend.practice.followup import skill_pool
+    practiced, found = skill_pool(conn, kid_id), {}
+
+    def add_practice(since):
+        while practiced and practiced[0][0] >= since:
+            for skill in practiced.pop(0)[1]:
+                target = None if skill in found else get_subskill(conn, skill)
+                if target and target['active'] and library.grade_number(target) is not None:
+                    found[skill] = target
+
+    for upload in conn.execute("SELECT id,created_at FROM homework_uploads WHERE kid_id=? AND state='completed' ORDER BY created_at DESC, id", (kid_id,)).fetchall():
+        add_practice(upload['created_at'])
         candidates, _ = targets.candidates(conn, security, kid_id, upload['id'], active, grade_of=library.grade_number)
         for _, target, _ in sorted(candidates, key=lambda item: item[0]):
             found.setdefault(target['subskill_id'], target)
+    add_practice(float('-inf'))
     return found
 
 
@@ -275,7 +286,7 @@ def start(security, kid_id, body, active):
         if earlier:
             return _run_view(conn, conn.execute('SELECT * FROM game_runs WHERE id=?', (earlier['run_id'],)).fetchone())
         if body.subskillId:
-            # Straight from the practice list or "play again": the skill must come from this child's own uploads.
+            # Straight from the practice list or "play again": the skill must come from this child's own uploads or practice puzzles.
             target = _pool(conn, security, kid_id, active).get(body.subskillId)
             if not target:
                 raise AccountError('not_found', 'That game was not found.', 404)
