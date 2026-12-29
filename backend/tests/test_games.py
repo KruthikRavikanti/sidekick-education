@@ -17,6 +17,7 @@ from backend.tests.account_helpers import create_child, mutate, picker, select_c
 
 EXAMPLES = {item['slug']: item for item in prompts.load_examples()}
 SHIPPED = {item['slug']: item for item in prompts.load_library()}
+GIVEN = {item['slug']: item for item in prompts.load_shipped()}   # what `seed` loads: the painted worlds first
 LIBRARY = {slug: item for slug, item in SHIPPED.items() if slug not in EXAMPLES}
 FROG = EXAMPLES['froggys-bridge']['code']
 PASSING = {'passed': True, 'kit': 'kit-1', 'stats': {}, 'manifest': {'rounds': [{'id': 'a', 'phase': 'solo', 'say': 'Go', 'mistakes': [{'tag': 't'}]}]},
@@ -244,12 +245,12 @@ def test_seed_examples_wait_for_review_and_skip_games_the_robot_rejects(family, 
 
     def robot(code, css):
         seen.append(code)
-        return failing('boots') if 'Choco Factory' in code else PASSING
+        return failing('boots') if code == GIVEN['ghost-pinball-aim-at-the-mirror']['code'] else PASSING
     report = library.seed_examples(security_context.db, 5.0, robot=robot)
-    assert {item['slug']: item['result'] for item in report}['choco-factory'] == 'robot_failed'
+    assert {item['slug']: item['result'] for item in report}['ghost-pinball-aim-at-the-mirror'] == 'robot_failed'
     with security_context.db.transaction() as conn:
         rows = conn.execute('SELECT status,origin FROM game_versions').fetchall()
-    assert len(rows) == len(SHIPPED) - 1 and all(row['status'] == 'verified' and row['origin'] == 'seed_example' for row in rows)
+    assert len(rows) == len(GIVEN) - 1 and all(row['status'] == 'verified' and row['origin'] == 'seed_example' for row in rows)
     assert all(item['result'] in {'unchanged', 'robot_failed'} for item in library.seed_examples(security_context.db, 6.0, robot=robot))
 
 
@@ -264,7 +265,7 @@ def test_every_grade_in_the_skill_map_has_a_game_grade_number():
 
 def test_seeding_can_be_narrowed_run_in_parallel_and_resumed(family, security_context):
     catalog = {item['subskill_id']: item for item in json.loads((prompts.ROOT / 'data' / 'sidekick_skill_map_v2.json').read_text(encoding='utf-8'))}
-    k_math = {slug for slug, game in SHIPPED.items() if catalog[game['subskillId']]['subject'] == 'Math' and str(catalog[game['subskillId']]['grade']) == 'K'}
+    k_math = {slug for slug, game in GIVEN.items() if catalog[game['subskillId']]['subject'] == 'Math' and str(catalog[game['subskillId']]['grade']) == 'K'}
     assert len(k_math) >= 5
     plays, heard = [], []
 
@@ -284,6 +285,31 @@ def test_seeding_can_be_narrowed_run_in_parallel_and_resumed(family, security_co
     assert [(item['slug'], item['result']) for item in one] == [('froggys-bridge', 'added')]
     with security_context.db.transaction() as conn:
         assert conn.execute('SELECT COUNT(*) FROM game_versions').fetchone()[0] == len(k_math) + 5
+
+
+def test_children_get_the_painted_worlds_and_the_first_library_fills_in(family, security_context):
+    """A game in a painted world takes over from the first library's game for its skill, also where that one was loaded long ago."""
+    skills = {item['subskill_id'] for item in json.loads((prompts.ROOT / 'data' / 'sidekick_skill_map_v2.json').read_text(encoding='utf-8'))}
+    worlds = {item['slug']: item for item in prompts.load_worlds()}
+    covered = {item['subskillId'] for item in worlds.values()}
+    assert not set(worlds) & set(SHIPPED) and {item['subskillId'] for item in GIVEN.values()} == skills
+    assert all(slug in worlds or item['subskillId'] not in covered for slug, item in GIVEN.items())
+    robot = lambda code, css: PASSING  # noqa: E731
+    # Two new games teach this skill, and testers liked the ghost pinball more.
+    old = next(item for item in SHIPPED.values() if item['subskillId'] == '8.G.A.3-1')
+    plain = next(item for item in SHIPPED.values() if item['subskillId'] not in covered)
+    library.seed_examples(security_context.db, 5.0, robot=robot, only=[old['slug'], plain['slug']])
+
+    def offered(skill):
+        with security_context.db.transaction() as conn:
+            return library.playable(conn, skill, False)['title']
+    assert offered('8.G.A.3-1') == old['title']
+    library.seed_examples(security_context.db, 1000.0, robot=robot)
+    assert offered('8.G.A.3-1') == worlds['ghost-pinball-aim-at-the-mirror']['title']
+    assert offered(plain['subskillId']) == plain['title']
+    with security_context.db.transaction() as conn:
+        for skill in sorted(covered):
+            assert 'Sidekick.shell' in library.playable(conn, skill, False)['code'], skill
 
 
 def test_a_browser_that_cannot_start_skips_one_game_and_a_rerun_tries_it_again(family, security_context):

@@ -169,13 +169,27 @@ def load_examples():
 
 
 def load_library():
-    """Every game shipped with the repo: the examples plus the wider library."""
+    """The first library: the examples plus one game for every skill in the map."""
     return _load(EXAMPLES_DIR) + _load(LIBRARY_DIR)
 
 
 @lru_cache(maxsize=1)
 def _shell_games():
     return tuple(_load(ROOT / 'data' / 'games' / 'shells'))
+
+
+def load_worlds():
+    """The finished games played in the painted worlds. A skill can have several; the ones testers liked most come last."""
+    path = KIT_DIR / 'shells' / 'verdicts.json'
+    liked = json.loads(path.read_text(encoding='utf-8')) if path.is_file() else {}
+    return sorted(_shell_games(), key=lambda item: {'FAB': 1, 'MID': -1}.get(liked.get(item['slug']), 0))
+
+
+def load_shipped():
+    """The games children are given: every game in the painted worlds, and one from the first library for each skill that has none there."""
+    worlds = load_worlds()
+    covered = {item['subskillId'] for item in worlds}
+    return [item for item in load_library() if item['subskillId'] not in covered] + worlds
 
 
 MIN_FIT = 18

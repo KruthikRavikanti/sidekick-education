@@ -248,10 +248,14 @@ Settings, all in `backend/.env.example`: `SIDEKICK_GAMES_ENABLED` (default `true
 
 **Loading the library.** `games:seed` skips games that are already stored, so it can be stopped and run again. The robot takes a few seconds per game, so the whole library is roughly an hour with `--workers 4`; loading one grade at a time (`--subject math --grades 3`) takes a few minutes and is the natural way to feed the review queue. `python -m backend.games verify` is the same robot without the database, for checking the shipped files after a kit change.
 
-**The shipped library.** `data/games/` holds 1,533 games, one for every skill in the skill map, kindergarten through high school:
+**What children are given.** `data/games/shells/` holds 716 finished games in 216 painted worlds, at least one for every K to 8 math skill and for 22 reading skills. `games:seed` loads all of them, and from the first library below only the 903 games for skills no world covers yet, so every skill has a game. On a database that already holds the first library, the new games take over as soon as they are loaded, because the newest game of a skill is the one offered. Nothing is deleted. `--only <folder>` can still load any single game. `backend/games/kit/shells/WORLDS.md` lists the worlds.
+
+**The first library.** `examples/` and `library/` hold 1,533 games, one for every skill in the skill map, kindergarten through high school:
 
 - `examples/` (5): unit fractions, rectangle area, unit price, irregular plurals, facts within 10. These are the few-shot examples the model is shown.
-- `library/` (1,528): 863 math games and 665 reading, writing and language games. `data/games/COVERAGE.md` lists every one and counts them by subject, grade, author and mechanic.
+- `library/` (1,528): 863 math games and 665 reading, writing and language games.
+
+`data/games/COVERAGE.md` lists the games children are given and counts them by subject, grade, author and how they are built.
 
 Most are built with **play patterns**: `Sidekick.play` (in `backend/games/kit/play.js`, documented in `KIT.md`) turns a short description into a full game using one of ten tested mechanics (`sort`, `row`, `fill`, `pick`, `build`, `dial`, `line`, `paint`, `plot`, `type`), with views for graphs, shapes, number lines, tables, matrices and more. A pattern supplies the stage, the live reaction, the win rule, the worked solution and the known slips; the game supplies the world, the words, the numbers and the misconception. 77 games are built by hand on the kit, and each `meta.json` records which pattern a game uses.
 

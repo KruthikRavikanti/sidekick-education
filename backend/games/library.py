@@ -95,6 +95,9 @@ def seed_examples(db, now, *, robot=run_robot, approve=False, workers=1, only=No
     `grades` as the skill map writes them, `limit` on robot runs) and the robot can play several
     games at once (`workers`). Games already stored are skipped, so a run can be repeated or resumed.
     `progress` is called with each finished entry.
+
+    A game in the painted worlds takes the place of the first library's game for its skill: the newest game of a skill
+    is the one offered (`playable`), so each game is stored a moment after the one before it. `only` can still name an older game.
     """
     only, grades = set(only or ()), {str(g) for g in (grades or ())}
     out, todo = [], []
@@ -104,7 +107,8 @@ def seed_examples(db, now, *, robot=run_robot, approve=False, workers=1, only=No
         if progress:
             progress(entry)
 
-    items = [item for item in prompts.load_library() if not only or item['slug'] in only]
+    items = [item for item in (prompts.load_library() + prompts.load_worlds() if only else prompts.load_shipped()) if not only or item['slug'] in only]
+    place = {item['slug']: index / 1000 for index, item in enumerate(items)}
     with db.transaction() as conn:
         # One read for the whole pass: the library has a game for every skill.
         looked = [(item, get_subskill(conn, item['subskillId']),
@@ -138,7 +142,7 @@ def seed_examples(db, now, *, robot=run_robot, approve=False, workers=1, only=No
         if not report.get('passed'):
             return {'slug': item['slug'], 'result': 'robot_failed', 'problems': failures(report)}
         with db.transaction() as conn:
-            version_id, _ = save_version(conn, now, subskill, title=item['title'], emoji=item.get('emoji', '🎮'), premise=item['premise'], idea=item.get('idea', ''),
+            version_id, _ = save_version(conn, now + place[item['slug']], subskill, title=item['title'], emoji=item.get('emoji', '🎮'), premise=item['premise'], idea=item.get('idea', ''),
                                          code=item['code'], css=item['css'], report=report, review=None, origin=PREMADE_ORIGIN,
                                          model=item.get('author', 'hand-written'), status='approved' if approve else 'verified')
         return {'slug': item['slug'], 'result': 'added', 'id': version_id}

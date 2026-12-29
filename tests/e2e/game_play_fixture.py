@@ -4,7 +4,8 @@ The browser performs the real upload, authentication and session requests. This 
 the model decisions (which skill the question is about) and the slow robot run, with no test
 endpoint and no production bypass.
 
-Usage: game_play_fixture.py <database-url> <kid-id> <upload-id> [waiting|approved]
+Usage: game_play_fixture.py <database-url> <kid-id> <upload-id> [waiting|approved] [world]
+`world` loads the game children are given now, in a painted world, instead of the first library's game.
 """
 import asyncio
 import json
@@ -45,10 +46,11 @@ class SyntheticDecisions:
 
 
 async def main():
-    if len(sys.argv) not in {4, 5}:
+    if len(sys.argv) not in {4, 5, 6}:
         raise RuntimeError('Provide a test database, child, upload, and optionally waiting or approved.')
     database_url, kid_id, upload_id = sys.argv[1:4]
-    status = sys.argv[4] if len(sys.argv) == 5 else 'approved'
+    status = sys.argv[4] if len(sys.argv) > 4 else 'approved'
+    pool = prompts.load_worlds() if sys.argv[5:] == ['world'] else prompts.load_library()
     if status not in {'waiting', 'approved'}:
         raise RuntimeError('The game must be waiting or approved.')
     database_path = Path(database_url.removeprefix('sqlite:///'))
@@ -77,7 +79,7 @@ async def main():
     # Load the shipped game for that skill. The real robot is exercised by the backend tests and
     # `games verify`; a stand-in report keeps this browser test quick.
     skill = TARGETS[question]
-    game = next(item for item in prompts.load_library() if item['subskillId'] == skill)
+    game = next(item for item in pool if item['subskillId'] == skill)
     seeded = library.seed_examples(security.db, time.time(), robot=lambda code, css: REPORT, only=[game['slug']], approve=status == 'approved')
     assert [item['result'] for item in seeded] in (['added'], ['unchanged'])
     with security.db.transaction() as conn:

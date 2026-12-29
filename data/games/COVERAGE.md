@@ -3,7 +3,7 @@
 Written by `python -m backend.games coverage`. A skill counts as covered when a game for it ships in this repo
 and passes the robot. Every other skill is waiting for `python -m backend.games generate --missing`.
 
-**1533 of 1533 skills have a game** (1533 games).
+**1533 of 1533 skills have a game** (1619 games).
 
 | Subject | Grade | Skills | With a game |
 |---|---|---|---|
@@ -39,637 +39,723 @@ Every shipped game still waits for a person in the review page before a child ca
 
 | Author | Games |
 |---|---|
-| claude-stand-in | 1532 |
-| claude-stand-in, written through the generation pipeline | 1 |
+| claude-stand-in | 1077 |
+| Claude (shell) | 542 |
 
 A game that mixes patterns across its rounds is counted under each one.
 
 | How it is built | Games |
 |---|---|
-| play pattern: fill | 589 |
-| play pattern: sort | 404 |
-| play pattern: type | 285 |
-| play pattern: pick | 192 |
-| play pattern: row | 108 |
-| play pattern: dial | 85 |
-| built by hand on the kit | 77 |
-| play pattern: plot | 37 |
-| play pattern: line | 26 |
-| play pattern: build | 13 |
-| play pattern: paint | 8 |
+| played in a painted world | 716 |
+| play pattern: fill | 433 |
+| play pattern: sort | 298 |
+| play pattern: pick | 150 |
+| play pattern: type | 106 |
+| play pattern: row | 62 |
+| built by hand on the kit | 27 |
+| play pattern: dial | 21 |
+| play pattern: plot | 17 |
+| play pattern: build | 1 |
+| play pattern: line | 1 |
 
 ## Games
 
 | Skill | Grade | Game | What the child does |
 |---|---|---|---|
-| `GA-K-MDR.7.3-1` Answer questions using a simple graph or sorted objects | K | 📊 Snack Graph | The class made a graph of their favorites. Read one bar at a time to answer each question. |
-| `GA-K-NR.1.4-1` Identify pennies, nickels, and dimes by look | K | 🪙 Coin Detective | Three coins, three looks. Study the color and the size of each coin, then name it. |
-| `GA-K-NR.1.4-2` Know the name and value of each coin | K | 🐷 Piggy Bank | The piggy bank knows what every coin is worth. Match the coins to their values, then feed the pig. |
-| `GA-K-PAR.6.1-1` Find the unit that repeats (AB, ABB, ABC) | K | 🥁 Pattern Parade | The parade marches in a pattern that keeps starting over. Find the part that repeats and build it once. |
-| `GA-K-PAR.6.1-2` Extend and create repeating patterns with shapes and numbers | K | 📿 Bead Necklace | Each necklace repeats a little group of beads. Add the beads that come next. |
-| `GA-K-PAR.6.2-1` Describe the order of daily events with time words | K | 🌞 Sunrise to Moonrise | A day has an order, and so do the days. Sort what happens when, then line the days up. |
-| `K.CC.A.1-1` Say the counting sequence 1 to 20 without skipping | K | 🪨 Stepping Stones | The stones across the pond lost their order. Put the numbers back so the frog can hop across. |
-| `K.CC.A.1-2` Count by ones from 20 to 100, crossing each decade | K | 🚂 Caboose Count | The train cars are numbered, but they got unhooked right where the tens change. Hook them up in counting order. |
-| `K.CC.A.1-3` Count by tens to 100 | K | 🦕 Dino Stomp | The dinosaur takes giant steps of ten. Lay down its footprints so every step is ten more. |
-| `K.CC.A.2-1` Start counting forward from a given number instead of 1 | K | 🐸 Frog Hops On | The frog is already sitting on a lily pad. Count on from there to find where it lands. |
-| `K.CC.A.2-2` Count forward across a decade from a given start (e.g. from 37 to 43) | K | 🐌 Snail Trail | The snail is partway down its trail. Slide it on, right past the place where the tens change. |
-| `K.CC.A.3-1` Recognize numerals 0 to 20 | K | 📬 Number Mail | The mail carrier has number cards to deliver. Drop each one in the right mailbox. |
-| `K.CC.A.3-2` Write numerals 0 to 20 | K | 🖋️ Number Stamps | The owl says a teen number out loud. Stamp its two digits in the right order. |
-| `K.CC.A.3-3` Match a numeral to a set of objects, including 0 for an empty set | K | 🧺 Basket Tags | Each basket needs a number tag that tells how many are inside. One basket is empty! |
-| `K.CC.B.4-1` Touch each object exactly once while saying one number name | K | ✨ Firefly Count | Little bugs are out in the night garden. Tap each one the mission names, just one time. |
-| `K.CC.B.4-2` Know the last number said tells how many are in the set | K | 🫙 Jar Labels | Every jar on the shelf needs a label that tells how many are inside. Count, then set the label. |
-| `K.CC.B.4-3` Understand the count stays the same no matter the order or arrangement | K | 🐑 Spread-Out Sheep | Some flocks huddle close and some spread out wide. Sort each flock by how many sheep it really has. |
-| `K.CC.B.4-4` Know each next number is one more | K | 🍇 One More Grape | The fruit bowl needs just the right number of grapes. Each one you add makes one more. |
-| `K.CC.B.5-1` Count up to 20 objects in a line, array, or circle | K | 🌟 Star Rows | The stargazer drew the stars in rows. Count every star and key in how many. |
-| `K.CC.B.5-2` Count up to 10 scattered objects by keeping track of what is counted | K | 🪙 Coin Puddles | Coins spilled all over the sidewalk in messy puddles. Count each puddle and give it a tag. |
-| `K.CC.B.5-3` Count out a requested number of objects from a larger group | K | 🏗️ Block Delivery | The builders ask for an exact number of blocks. Load just that many, then stop. |
-| `K.CC.C.6-1` Compare groups by matching objects one to one | K | 🎩 Party Hats | Every pup wants a party hat. Match them up to see which group has more. |
-| `K.CC.C.6-2` Compare groups by counting each | K | 🐜 Tiny but Many | Big animals and tiny ones are having a picnic. Find the groups with the most by counting, not by size. |
-| `K.CC.C.6-3` Use the words more, fewer, and the same | K | 🧁 More, Fewer, Same | The baker lines up treats in two groups. Drop in the words that tell how the groups compare. |
-| `K.CC.C.7-1` Use counting order to tell which number is greater | K | 🐦 Higher Perch | Two perches have numbers on them. Fly the bird to the perch with the greater number. |
-| `K.CC.C.7-2` Compare numerals by picturing the amounts | K | 🏮 Dot Lantern | The lantern lights one dot for every number you give it. Light up the greater number to see how much it really is. |
-| `K.G.A.1-1` Name shapes seen in everyday objects | K | 🏠 Shape Hunt at Home | Shapes are hiding in everyday things around the house. Sort each thing by the shape you see in it. |
-| `K.G.A.1-2` Use position words: above, below, beside, in front of, behind, next to | K | 🐝 Where Is the Bee? | The bee wants to rest near the flower. Listen to where, then tap that spot. |
-| `K.G.A.2-1` Name a shape regardless of size | K | 🔺 Big and Small Shapes | Some shapes are huge and some are tiny. Sort them by their name, no matter how big they are. |
-| `K.G.A.2-2` Name a shape regardless of orientation | K | 🛸 Shape Sorter | Shapes are tumbling off the space belt. Sort each one into its bin, even when it is turned. |
-| `K.G.A.3-1` Tell flat shapes from solid shapes | K | 📦 Flat or Solid? | Some shapes are flat like paper. Others are solid and you can hold them. Sort them out. |
-| `K.G.A.3-2` Name common solids: cube, cone, cylinder, sphere | K | 🏪 Solid Shop | Everything in this shop is a solid shape. Put the right name tag on each one. |
-| `K.G.B.4-1` Count sides and corners of shapes | K | 📐 Corner Count | Count the sides of each shape, touching each side just once. Then drop it in the right box. |
-| `K.G.B.4-2` Describe how two shapes are alike and different | K | 🔍 Same and Different | Two shapes sit side by side. Sort the clues: which are true for both, and which are different? |
-| `K.G.B.5-1` Build shapes from sticks and clay | K | 🪵 Stick and Clay | Build shapes from sticks, with a ball of clay to join every corner. A shape is only done when it is closed. |
-| `K.G.B.5-2` Draw shapes with the right number of sides | K | 🎨 Grid Artist | Draw shapes on the grid with straight sides and square corners. Follow how far across and how far down. |
-| `K.G.B.6-1` Combine two shapes to make a new shape | K | 🧩 Shape Mash | Push two shapes together and a new shape appears. Match each pair to the shape it makes. |
-| `K.G.B.6-2` Fill an outline with smaller shapes | K | 🔷 Fill the Outline | An empty outline is waiting for blocks. Add blocks until it is full, with none left over. |
-| `K.MD.A.1-1` Name attributes like length, height, and weight | K | 📏 Measure Words | Big is not the only measuring word. Give each thing the word that tells what kind of big we mean. |
-| `K.MD.A.1-2` Describe several attributes of one object | K | 🧴 Measure It! | One thing can be measured in more than one way. Tap every way you could measure it. |
-| `K.MD.A.2-1` Line up ends to compare which is longer or taller | K | 🥕 Longest Carrot | Bunny gives a crown to the longest carrot. Stand them on the table to compare fairly. |
-| `K.MD.A.2-2` Compare weights by holding or using a balance | K | ⚖️ Seesaw Sort | Some things push the seesaw down and some barely move it. Sort them by weight, not by size. |
-| `K.MD.A.2-3` Use comparison words: longer, shorter, heavier, lighter | K | 🎪 Compare Fair | At the fair, everything gets compared. Drop in the word that tells how the first thing compares to the second. |
-| `K.MD.B.3-1` Sort objects into given categories | K | 🧸 Toy Shelf | Tidy the shelf by one rule at a time. Once you pick a rule, keep it for every single thing. |
-| `K.MD.B.3-2` Count how many are in each category | K | 🫙 Marble Jars | The marbles are all mixed up. Count how many there are of each color and tag each color. |
-| `K.MD.B.3-3` Order categories by count (most to fewest) | K | 🍊 Fruit Stand Tally | The fruit stand counted what it sold today. Line the fruits up from the most sold to the fewest. |
-| `K.NBT.A.1-1` Show a teen number as a full ten frame plus extra ones | K | 🥚 Egg Cartons | Hen sells eggs in cartons of ten. Pack each order with full cartons and loose eggs. |
-| `K.NBT.A.1-2` Write a teen number as 10 + ones (16 = 10 + 6) | K | 🔟 Ten and Some More | Every teen number is a ten and some more. Drop in the missing piece of each number sentence. |
-| `K.NBT.A.1-3` Build a teen number from a ten and ones | K | 🧮 Rod and Cubes | Build teen numbers with one long ten rod and some little ones cubes. |
-| `K.OA.A.1-1` Act out putting together and taking apart with objects or fingers | K | 🕊️ Bird Wire | Birds land on the wire and birds fly away. Act out each story so the wire shows who is there now. |
-| `K.OA.A.1-2` Show addition and subtraction with drawings | K | 🖍️ Chalk Dots | Draw each little story with chalk dots. Your picture should show what happened, not just the numbers. |
-| `K.OA.A.1-3` Connect an action to a simple expression like 3 + 2 | K | 🐠 Fish Tank Math | Fish swim in and fish swim away. Match what happens in each tank to its number sentence. |
-| `K.OA.A.2-1` Solve 'add to' and 'take from' problems with objects or drawings | K | 🚌 Bus Stop | Riders get on the bus and riders get off. Slide the bus to show how many are riding now. |
-| `K.OA.A.2-2` Solve 'put together' problems (total unknown) | K | 🛍️ Apple Bag | Red apples and green apples go into one bag. Key in how many apples are in the bag in all. |
-| `K.OA.A.2-3` Retell what is happening in the story before solving | K | 🦆 Pond Stories | Every little story changes how many there are. Decide what happened: are there more now, or fewer? |
-| `K.OA.A.3-1` Find one way to split a number into two parts with objects | K | 🐿️ Two Nests | The squirrel hides its acorns in two nests. Share them out so every acorn has a home. |
-| `K.OA.A.3-2` Find several ways to split the same number (5 = 4 + 1 = 3 + 2) | K | 💎 Treasure Pairs | The treasure chest only opens for pairs of numbers that make the secret total. Find them all. |
-| `K.OA.A.3-3` Record splits with a drawing or equation | K | 📿 Bead Sentence | Each string has beads in two colors. Build the number sentence that tells the whole string and its two parts. |
-| `K.OA.A.4-1` Use a ten frame to find how many more make 10 | K | 🚌 Bus to Ten | The bus only leaves when all 10 seats are full. Call just enough kids. |
-| `K.OA.A.4-2` Find the number that makes 10 with any number 1 to 9 | K | 🥚 Egg Carton | The carton holds 10 eggs. Some are already in. Add eggs until every spot is full. |
-| `K.OA.A.5-1` Know addition facts within 5 without counting every object | K | 🐝 Fact Hive | Each bee carries a little adding fact. Fly every bee to the hive cell that shows its total. |
-| `K.OA.A.5-2` Know subtraction facts within 5 | K | 🐧 Penguin Slide | The penguin slides back down the ice hill to take away. Each slide back is one less. |
-| `1.G.A.1-1` Tell defining attributes (3 sides, closed) from non-defining ones (color, size) | 1 | ⛰️ Triangle Club | Only true members get into the club. Size and the way a shape is turned do not matter: the sides do. |
-| `1.G.A.1-2` Build and draw shapes with given attributes | 1 | 🔒 Closed Shape Checker | A real shape is closed all the way around, with straight sides that meet. Check every drawing. |
-| `1.G.A.2-1` Combine 2D shapes into a composite shape | 1 | ✂️ Shape Split | Big shapes are hiding smaller shapes inside them. Match each big shape to the two pieces that make it. |
-| `1.G.A.2-2` Combine 3D shapes into a composite shape | 1 | 🧊 Solid Builders | Everyday things are built from solid shapes stuck together. Name the two solids in each one. |
-| `1.G.A.3-1` Split circles and rectangles into 2 and 4 equal shares | 1 | 🍕 Fair Shares | Friends want to share fairly. Find the shapes that are cut into shares of exactly the same size. |
-| `1.G.A.3-2` Use words: halves, fourths, quarters, half of | 1 | 🍰 Halves and Fourths | The bakery cuts its cakes into halves and fourths. Sort each cake by how it is cut. |
-| `1.G.A.3-3` Know more equal shares means smaller shares | 1 | 🍫 Brownie Plates | Each guest gets one piece that fits their plate. Choose how many equal pieces to cut. |
-| `1.MD.A.1-1` Order three objects by length | 1 | 🧵 Line Them Up | Three things, three lengths. Line them up from the shortest to the longest. |
-| `1.MD.A.1-2` Compare two lengths using a third object | 1 | 🪢 String Detective | Two things are too far apart to hold side by side. A piece of string helps you compare them anyway. |
-| `1.MD.A.2-1` Lay units end to end with no gaps or overlaps | 1 | 🖇️ Clip Line | Measure by laying paper clips end to end, from one end of the thing to the other. No spaces, no extras. |
-| `1.MD.A.2-2` Count the units to give a length | 1 | 🐛 Inchworm Measure | The inchworms have lined up under each thing. Count the worms to say how long it is. |
-| `1.MD.A.2-3` Use same-size units only | 1 | 📎 Fair Measure | Not every way of measuring is fair. Sort the good measuring from the measuring that needs a fix. |
-| `1.MD.B.3-1` Read the hour on an analog clock | 1 | 🦉 Wake the Owl | Owl sleeps all day and needs an alarm. Read the clock and set the right hour. |
-| `1.MD.B.3-2` Read half past the hour | 1 | 🕢 Tick Tock Reader | The clock shows a time at half past the hour. Read the hands and set the same time in numbers. |
-| `1.MD.B.3-3` Match analog and digital times | 1 | 🕰️ Clock Twins | Every clock with hands has a twin that shows the same time in numbers. Match each pair. |
-| `1.MD.C.4-1` Sort data into up to 3 categories | 1 | 🗂️ Three Baskets | Everything gets sorted into one of three baskets. Each thing belongs in just one. |
-| `1.MD.C.4-2` Answer how many in each and in all | 1 | 🗳️ Class Vote | The class voted and made a chart. Use it to answer how many in one group and how many in all. |
-| `1.MD.C.4-3` Compare categories (how many more or less) | 1 | 📶 How Many More? | Two bars stand side by side. Find how much taller one is than the other. |
-| `1.NBT.A.1-1` Count to 120 from any starting number | 1 | 🌉 Hundred Bridge | The bridge crosses right over one hundred. Lay the number planks in counting order so cars can cross. |
-| `1.NBT.A.1-2` Read and write numerals to 120 | 1 | 🔢 Number Speller | The parrot says a big number. Spell it with digits, using just the right number of them. |
-| `1.NBT.A.1-3` Represent a number of objects with a numeral | 1 | 🎒 Marble Bags | Every bag holds exactly 10 marbles, and a few marbles are loose. Write how many marbles there are. |
-| `1.NBT.B.2-1` Think of 10 ones as one ten | 1 | 🔄 Trade for a Ten | Ten little cubes can be traded for one ten rod. Show each number with the fewest blocks you can. |
-| `1.NBT.B.2-2` Know 11 to 19 are a ten and some ones | 1 | 🕵️ Teen Spotter | One teen number can show up in many disguises. Tap every card that shows the number. |
-| `1.NBT.B.2-3` Know 10, 20, ..., 90 are groups of tens with 0 ones | 1 | 🗼 Tens Tower | Build each number with ten rods standing side by side. These numbers need no loose ones at all. |
-| `1.NBT.B.2-4` Name the value of each digit in a two-digit number | 1 | 🔎 Digit Detective | A digit is worth more when it sits in the tens place. Find out what each digit is really worth. |
-| `1.NBT.B.3-1` Compare tens first, then ones | 1 | 🥇 Tens Come First | The runners wear two-digit numbers. Line them up from least to greatest by looking at the tens first. |
-| `1.NBT.B.3-2` Use the symbols >, =, < correctly | 1 | 🐊 Hungry Gator | The gator always opens its mouth toward the bigger number. Drop the right sign between each pair. |
-| `1.NBT.C.4-1` Add a two-digit and a one-digit number | 1 | 🧱 Cube Adder | Add a few ones to a bigger number by building the total with rods and cubes. Ones join ones. |
-| `1.NBT.C.4-2` Add a two-digit number and a multiple of 10 | 1 | 🚄 Ten Rod Express | The express train only carries whole tens. Add tens to a number and watch which place changes. |
-| `1.NBT.C.4-3` Compose a new ten when ones add to 10 or more | 1 | 🏭 Ten Factory | When the ones pile up past ten, the factory packs ten of them into a new ten. Key in the total. |
-| `1.NBT.C.4-4` Explain the strategy with models or drawings | 1 | 📝 Show Your Steps | A good helper can show how the adding was done. Put the steps with the blocks in the order they happen. |
-| `1.NBT.C.5-1` Find 10 more than a two-digit number without counting | 1 | 🦘 Chart Hopper | Roo hops ten at a time. Tap the tile where each big hop lands. |
-| `1.NBT.C.5-2` Find 10 less than a two-digit number | 1 | 🧃 Take a Ten Away | A number is already built with rods and cubes. Make it exactly ten less. |
-| `1.NBT.C.6-1` Subtract tens from tens (70 - 30) | 1 | 🎳 Tens Take Away | The pins stand in packs of ten. Knock down some packs and key in how many pins are still standing. |
-| `1.NBT.C.6-2` Relate tens subtraction to single-digit facts | 1 | 📣 Fact Echo | Shout a small fact into the canyon and it echoes back in tens. Use the little fact to find the big one. |
-| `1.OA.A.1-1` Solve add-to and take-from problems with the result unknown | 1 | 📒 Sticker Stories | Every story hides a number. Read what really happens before you choose to add or take away. |
-| `1.OA.A.1-2` Solve problems with the change or start unknown (5 + ? = 12) | 1 | 🚗 Toy Garage | Some cars are parked and more drive in. Add cars until the garage holds the number in the story. |
-| `1.OA.A.1-3` Solve compare problems (how many more, how many fewer) | 1 | 🐚 Shell Lines | Two friends line up their shells side by side. Find how many more one friend has than the other. |
-| `1.OA.A.1-4` Write an equation with a symbol for the unknown | 1 | 📦 Mystery Box Math | Each story has a number nobody knows yet. Build a number sentence with a box for the mystery number. |
-| `1.OA.A.2-1` Add three numbers with a sum up to 20 | 1 | 🎈 Balloon Bunch | Three colors of balloons are tied into one bunch. Add all three groups to find the whole bunch. |
-| `1.OA.A.2-2` Look for a pair that makes 10 first | 1 | 🎯 Ten First | Adding three numbers is quicker when two of them make a ten. Spot the ten, then see what is left. |
-| `1.OA.B.3-1` Switch the order of addends (3 + 8 = 8 + 3) | 1 | 🩴 Flip Flop Facts | Flip the two numbers in an adding fact and the total stays the same. Finish each flipped fact. |
-| `1.OA.B.3-2` Group addends to make tens (2 + 6 + 4 = 2 + 10) | 1 | 🚋 Ten Train | Hook two cars together to make a ten, and the adding gets easy. Group the numbers that make ten. |
-| `1.OA.B.3-3` Know subtraction is not commutative | 1 | 🔀 Switcheroo | Some facts work in any order and some do not. Sort the ones you can switch from the ones you cannot. |
-| `1.OA.B.4-1` Solve 10 - 8 by thinking 8 + ? = 10 | 1 | 💭 Think Addition | A taking-away fact is an adding fact in disguise. Use the adding fact to solve its partner. |
-| `1.OA.B.4-2` Use fact families to check answers | 1 | 🏡 Fact Family House | Three numbers live together in a fact family. Tap every fact that truly belongs in their house. |
-| `1.OA.C.5-1` Count on from the larger addend | 1 | 🦘 Kangaroo Count On | The kangaroo starts on the bigger number and hops on. No need to start way back at zero. |
-| `1.OA.C.5-2` Count back to subtract small numbers | 1 | 🐇 Backward Bunny | The bunny hops backward to take away. Each hop back is one less. |
-| `1.OA.C.6-1` Add and subtract within 10 fluently | 1 | 🐝 Busy Bee Hive | Bees keep flying in and out of the hive. Help the queen know how many are home. |
-| `1.OA.C.6-2` Make ten to add (8 + 6 = 8 + 2 + 4) | 1 | 🚎 Fill the Ten | The tram has 10 seats. Move just enough riders on to fill it, and let the rest wait outside. |
-| `1.OA.C.6-3` Use doubles and near doubles (6 + 7 = 6 + 6 + 1) | 1 | 👯 Double Trouble | If you know a double, the fact next door is just one more. Use the doubles to find their neighbors. |
-| `1.OA.C.6-4` Use known facts to subtract (13 - 4 = 13 - 3 - 1) | 1 | 🛑 Stop at Ten | Taking away is easier with a rest stop at 10. Slide back to 10 first, then slide the rest of the way. |
-| `1.OA.D.7-1` Know = means 'the same amount as' | 1 | 🎠 Equal Seesaw | The seesaw only sits level when both sides hold the same amount. Load the right side to match the left. |
-| `1.OA.D.7-2` Judge equations true or false (6 = 6, 5 + 2 = 2 + 5) | 1 | ✅ True or Not? | A number sentence is true when both sides are the same amount, no matter which side the sum is on. |
-| `1.OA.D.7-3` Read equations written in different formats | 1 | 🎚️ Both Sides Balance | There is adding on both sides of this balance. Set the box so the two sides weigh the same. |
-| `1.OA.D.8-1` Find the unknown in a + ? = c | 1 | 🚀 Missing Number Rocket | The rocket will not launch until the missing number is keyed in. What goes in the box? |
-| `1.OA.D.8-2` Find the unknown in ? - b = c | 1 | 🐾 Where Did It Start? | The fox walked back some steps and stopped at the flag. Follow its tracks to find where it started. |
-| `GA-1-MDR.6.3-1` Identify the quarter and its value | 1 | 🍬 Gumball Quarter | The gumball machine only takes the right coins. Learn what the quarter is worth, then pay. |
-| `GA-1-MDR.6.3-2` Compare values of pennies, nickels, dimes, quarters | 1 | 🪙 Toy Machine | The toy machine counts cents, not coins. Drop in exactly the right amount. |
-| `GA-1-PAR.3.1-1` Predict what comes later in a repeating pattern | 1 | 🔮 Pattern Peek Ahead | The pattern keeps going, even past what you can see. Work out what comes later, not just next. |
-| `GA-1-PAR.3.2-1` Describe how a pattern grows or shrinks | 1 | 🌱 Grow or Shrink | Some patterns grow, some shrink and some just repeat. Give each number pattern its rule. |
-| `GA-1-PAR.3.2-2` Extend skip-counting patterns forward and backward | 1 | 🦗 Cricket Jumps | The cricket always jumps the same distance, forward or backward. Fill in where it lands next. |
-| `2.G.A.1-1` Identify triangles, quadrilaterals, pentagons, hexagons, and cubes | 2 | 🐑 Critter Corral | Every critter orders a pen by its shape name. Set the fence posts to build it. |
-| `2.G.A.1-2` Draw shapes with a given number of angles or faces | 2 | 🔻 Angle Hunter | Every corner of a shape is an angle. Count carefully and tap the shapes with just the right number. |
-| `2.G.A.2-1` Partition a rectangle into rows and columns of same-size squares | 2 | 🍫 Chocolate Bar | Score the chocolate bar into rows and columns of same-size squares, just the way the order says. |
-| `2.G.A.2-2` Count to find the total number of squares | 2 | 🪡 Quilt Squares | Grandma sews her quilt in rows of squares. Key in how many squares are in the whole quilt. |
-| `2.G.A.3-1` Split circles and rectangles into 2, 3, or 4 equal shares | 2 | 🥧 Thirds Bakery | Three friends want the same amount of pie. Find the shapes that are cut into shares of the same size. |
-| `2.G.A.3-2` Describe shares with halves, thirds, fourths, a third of | 2 | 🥮 Name That Share | One share of each cake is shaded. Give the shaded share its proper name. |
-| `2.G.A.3-3` Know a whole is 2 halves, 3 thirds, 4 fourths | 2 | 🌕 Full Moon Pie | Shade one share at a time until the whole bar is covered. How many shares make a whole? |
-| `2.G.A.3-4` Know equal shares of the same whole can look different | 2 | 🪄 Same Size, New Shape | A square can be cut in half in more than one way. The halves look different but are still the same amount. |
-| `2.MD.A.1-1` Choose a ruler, yardstick, meter stick, or tape | 2 | 🧰 Pick the Tool | Short things and long things need different measuring tools. Hand the builder the right tool for each job. |
-| `2.MD.A.1-2` Start measuring at 0 | 2 | 🐛 Inchworm | How long is each worm? Measure from 0, or count the spaces if the worm will not move. |
-| `2.MD.A.2-1` Measure the same object in two units | 2 | 🪑 Two Rulers | Measure one thing with long sticks, then again with short sticks. The thing stays the same, but the number changes. |
-| `2.MD.A.2-2` Explain why a smaller unit gives a bigger number | 2 | 🔬 Small Units, Big Numbers | Measure the same rope with two different units. One unit will always give the bigger number. Which one? |
-| `2.MD.A.3-1` Use benchmark lengths (an inch, a foot, a meter) | 2 | 🤔 About How Long? | An inch, a foot and a meter each have things that are just about their size. Sort each thing by its best match. |
-| `2.MD.A.3-2` Estimate in inches, feet, centimeters, and meters | 2 | 🧐 Good Guess | A good estimate sounds right when you picture it. Give each thing the length that makes sense. |
-| `2.MD.A.4-1` Measure two objects and find the difference | 2 | 🎀 Ribbon Race | Two ribbons lie side by side. Key in how much longer one is than the other. |
-| `2.MD.A.4-2` Express the difference in a standard unit | 2 | 🏷️ Name the Unit | A length is not finished until it has its unit. Give each difference its number and its unit. |
-| `2.MD.B.5-1` Solve add and subtract length problems with same units | 2 | 🧶 Yarn Shop | The yarn shop cuts and joins lengths all day. Read each order and key in the new length. |
-| `2.MD.B.5-2` Use drawings like rulers to solve | 2 | 🪚 Board Walk | The carpenter uses a long ruler line to add and cut boards. Start at the first length and slide to the answer. |
-| `2.MD.B.6-1` Place whole numbers on a number line with equal spacing | 2 | 📍 Find the Spot | This number line only has names on its two ends. Count the equal spaces to find where each number lives. |
-| `2.MD.B.6-2` Show sums and differences as jumps on a number line | 2 | 🦌 Deer Leaps | The deer leaps forward to add and back to take away. Each leap moves it one whole space. |
-| `2.MD.C.7-1` Read the minute hand in 5-minute steps | 2 | ⏱️ Five-Minute Hops | The long hand hops five minutes for every number it passes. Read the clock and set the time in numbers. |
-| `2.MD.C.7-2` Use a.m. and p.m. | 2 | 🌗 Morning or Night? | The same time comes twice a day. Sort each thing that happens into a.m. or p.m. |
-| `2.MD.C.8-1` Know the value of pennies, nickels, dimes, quarters, and dollar bills | 2 | 💰 Coin Values | Every coin and bill has its own value, and size does not tell you what it is worth. Match each one. |
-| `2.MD.C.8-2` Count a mix of coins | 2 | 🏦 Bank Teller | Coins slide across the counter in a mix. Count them up by their values and key in the total. |
-| `2.MD.C.8-3` Solve money word problems with $ and cents | 2 | 🛒 Snack Money | You have some money and a story about spending or earning. Put in the purse what you have at the end. |
-| `2.MD.D.10-1` Draw a picture graph and a bar graph with up to 4 categories | 2 | 📈 Graph Maker | Turn a list of counts into a bar graph. Raise each bar to just the right height. |
-| `2.MD.D.10-2` Solve put-together, take-apart, and compare problems from a graph | 2 | 🐹 Pet Graph Puzzles | The class graphed its pets. Read the bars carefully to answer each puzzle. |
-| `2.MD.D.9-1` Measure several objects to the nearest unit | 2 | 🧷 Close Enough Clips | Things do not always end right on a mark. Measure each one to the nearest whole unit. |
-| `2.MD.D.9-2` Show the data on a line plot | 2 | ❌ X Marks the Length | Each thing you measured gets one X above its length. Build the line plot from the list. |
-| `2.NBT.A.1-1` Think of 10 tens as one hundred | 2 | 💯 Trade for a Hundred | Ten ten-rods can be traded for one hundred flat. Show each number with the fewest blocks. |
-| `2.NBT.A.1-2` Know 100, 200, ..., 900 are hundreds with no tens or ones | 2 | 🟨 Hundred Flats | Build numbers like 300 and 600 with big hundred flats. No rods and no cubes needed. |
-| `2.NBT.A.1-3` Name the value of each digit in a 3-digit number | 2 | 🔐 Place Value Vault | The vault opens when you know what each digit is really worth. Hundreds, tens and ones all count differently. |
-| `2.NBT.A.1-4` Understand zero as a placeholder (406) | 2 | 🕹️ Score Blocks | The arcade board needs each score in digits. Type it and watch the blocks build your number. |
-| `2.NBT.A.2-1` Count by ones within 1000 across hundreds | 2 | 🚙 Odometer Roll | The car counter is about to roll over to a new hundred. Put the numbers in order as it rolls. |
-| `2.NBT.A.2-2` Skip-count by 5s, 10s, and 100s | 2 | 🏃 Hundred Hurdles | The runner skip counts right over a hundred without breaking stride. Fill in the next two steps. |
-| `2.NBT.A.3-1` Read and write numerals to 1000 | 2 | ✍️ Write It in Digits | The owl reads a number out loud. Write it with exactly three digits. |
-| `2.NBT.A.3-2` Write numbers in word form | 2 | 🗣️ Say It in Words | Turn each number into words. Every place gets its say, especially the hundreds. |
-| `2.NBT.A.3-3` Write numbers in expanded form (352 = 300 + 50 + 2) | 2 | 🪗 Stretch the Number | Pull a number apart to show what each digit is worth. Drop in the piece that is missing. |
-| `2.NBT.A.4-1` Compare hundreds, then tens, then ones | 2 | 🏔️ Biggest Place First | To compare big numbers, start at the biggest place. Line the numbers up from least to greatest. |
-| `2.NBT.A.4-2` Use >, =, < correctly | 2 | 🦈 Shark Bite Signs | The shark always bites toward the bigger number. Drop the right sign between each pair. |
-| `2.NBT.B.5-1` Add two-digit numbers using place value | 2 | 🤖 Robot Fuel | The robot runs on numbers. Key in the right total to fuel it up. |
-| `2.NBT.B.5-2` Subtract two-digit numbers using place value | 2 | ⛵ Borrow Bay | Sometimes there are not enough ones to take away. Break a ten into ones first, then key in the answer. |
-| `2.NBT.B.5-3` Use the relationship of addition and subtraction to check | 2 | 🔁 Check It Back | Adding undoes taking away. Use that to check each answer: does it really add back to the start? |
-| `2.NBT.B.6-1` Add three or four two-digit numbers | 2 | 🥞 Triple Stack | Three or four numbers are stacked up to add. Keep track of every new ten as you go. |
-| `2.NBT.B.6-2` Use properties to choose an easy order | 2 | 🤝 Friendly Pairs | You may add in any order you like. Find the two numbers that go together easily and add them first. |
-| `2.NBT.B.7-1` Add 3-digit numbers, composing tens and hundreds | 2 | 🚧 Carry Crew | When a place fills up past nine, the crew carries a ten or a hundred to the next place. Key in the total. |
-| `2.NBT.B.7-2` Subtract 3-digit numbers, decomposing tens and hundreds | 2 | 🌁 Zero Bridge | There is a zero in the way and nothing to trade from. Reach across to the hundreds, then key in the answer. |
-| `2.NBT.B.7-3` Show the work with models and drawings | 2 | 🪜 Trade Up Steps | Show where the new ten and the new hundred come from. Put the steps of the adding in order. |
-| `2.NBT.B.8-1` Add or subtract 10 to a 3-digit number | 2 | 🛗 Tens Elevator | A number is already built. Ride the tens up or down by exactly one ten. |
-| `2.NBT.B.8-2` Add or subtract 100 to a 3-digit number | 2 | 🦙 Llama Leaps a Hundred | A number is already built. Leap it up or down by exactly one hundred. |
-| `2.NBT.B.9-1` Explain a strategy using place value | 2 | 💬 Tens and Ones Talk | Explain how the adding works by putting the steps in order: split, add each place, then put it back together. |
-| `2.NBT.B.9-2` Explain a strategy using properties of operations | 2 | 🤲 Give and Take | Slide a little from one number to the other to make a tidy ten. The total stays the same. |
-| `2.OA.A.1-1` Solve one-step problems with all unknown positions | 2 | 🍎 Apple Cart Tape | Every story has a missing piece. The two bars must end up the same length. Key in the piece that makes them match. |
-| `2.OA.A.1-2` Solve two-step problems | 2 | 👣 Two-Step Trail | These stories take two steps to solve. Follow the trail all the way to the end before you answer. |
-| `2.OA.A.1-3` Draw a bar or tape diagram to show the story | 2 | 🟦 Match the Bars | A bar model shows a whole and its parts. Stretch the missing part until the parts match the whole. |
-| `2.OA.A.1-4` Write equations with a symbol for the unknown | 2 | ❓ Question Mark Math | Turn each story into a number sentence. The question mark stands where the unknown number is in the story. |
-| `2.OA.B.2-1` Recall sums of two one-digit numbers | 2 | 🎆 Fact Fireworks | Each rocket carries an adding fact. Send every rocket to the cloud that shows its sum. |
-| `2.OA.B.2-2` Use mental strategies to subtract within 20 | 2 | 🏰 Take-Away Tower | Each brick has a take-away fact. Stack every brick on the tower floor that shows its answer. |
-| `2.OA.C.3-1` Pair objects to decide odd or even | 2 | 🧦 Sock Pairs | Laundry day! Pair up the socks and find out which numbers leave one sock alone. |
-| `2.OA.C.3-2` Write an even number as a sum of two equal addends | 2 | 🧦 Even Split | Even numbers split into two equal piles with nothing left over. Share the socks so both piles match. |
-| `2.OA.C.3-3` Use the ones digit to tell odd or even | 2 | 🎲 Ones Digit Decides | Odd or even? Only one digit gets to decide, and it is not the first one. |
-| `2.OA.C.4-1` Find the total in an array up to 5 by 5 | 2 | 🍪 Cookie Tray | The baker lines up cookies in neat rows. Key in how many cookies are on the whole tray. |
-| `2.OA.C.4-2` Write the total as a sum of equal addends | 2 | 🚜 Row by Row | The farmer plants in equal rows. Write the adding sentence that adds up one row after another. |
-| `GA-2-GSR.7.2-1` Find a line that splits an object into matching halves | 2 | 🦋 Fold Line | Fold a shape on the dashed line. If the two sides land right on each other, you found a matching fold. |
-| `GA-2-PAR.4.1-1` Create number patterns that add or subtract the same amount | 2 | 🪷 Lily Pad Hops | Froggy always hops the same distance. Tap the lily pads where the hops land. |
-| `GA-2-PAR.4.1-2` Explain the rule of a pattern | 2 | 🧪 Rule Finder | Each number pattern follows one rule from start to finish. Test the rule on every step, not just the last one. |
-| `3.G.A.1-1` Know rhombuses, rectangles, and squares are quadrilaterals | 3 | 🏠 Shape Clubs | Each club has one rule. Let in every shape that fits it, whatever the shape is called. |
-| `3.G.A.1-2` Draw quadrilaterals that are not in those categories | 3 | 🔶 Other Four-Siders | Not every shape with four sides is a square or a rectangle. Meet the other quadrilaterals. |
-| `3.G.A.2-1` Partition a shape into parts with equal area | 3 | 🟧 Equal Area Parts | A shape can be cut into parts that cover the same amount. Sort the cuts that are fair from the ones that are not. |
-| `3.G.A.2-2` Name each part as a unit fraction of the whole | 3 | 🎫 Unit Fraction Tags | One equal part of each shape is shaded. Give the shaded part its fraction name. |
-| `3.MD.A.1-1` Tell and write time to the nearest minute | 3 | ⌚ To the Minute | Now the long hand stops between the numbers. Count by fives, then count the little marks, to read the exact minute. |
-| `3.MD.A.1-2` Find elapsed time in minutes | 3 | ⏳ How Long Was It? | Something starts at one time and ends at another. Work out how many minutes went by. |
-| `3.MD.A.1-3` Solve time problems with a number line | 3 | 🕓 Time Line | Time can be a number line. Start at the starting time and jump ahead by how long it lasts. |
-| `3.MD.A.2-1` Estimate and measure in grams, kilograms, and liters | 3 | 🏋️ Gram or Kilogram? | Light things are weighed in grams and heavy things in kilograms. Liquids are measured in liters. |
-| `3.MD.A.2-2` Solve one-step problems with mass and volume | 3 | ⚗️ Kilos and Liters | The kitchen lab weighs and pours all day. Read each problem and key in the amount. |
-| `3.MD.B.3-1` Draw a scaled bar graph (each square = 5) | 3 | 🏟️ Scaled Graph | On this graph, each line going up stands for 5 votes, not 1. Read the bars with the scale in mind. |
-| `3.MD.B.3-2` Read a scaled picture graph with half symbols | 3 | 🎟️ Picture Graph Key | In a picture graph, one picture can stand for many. The key tells you how many. A half picture is worth half as much. |
-| `3.MD.B.3-3` Answer how many more and how many less from a graph | 3 | 🗳️ More Votes | The graph counts by fives. Compare two bars to find how many more or how many fewer. |
-| `3.MD.B.4-1` Read a ruler to the nearest half and quarter inch | 3 | 🔩 Quarter Inch Detective | The ruler has little marks between the inches for halves and quarters. Slide the pointer to where the thing ends. |
-| `3.MD.B.4-2` Show measurements on a line plot | 3 | 📌 Fraction Line Plot | Lengths with halves and quarters go on a line plot too. First put the lengths in order, then stack the marks. |
-| `3.MD.C.5-1` Know a unit square has one square unit of area | 3 | ⬛ Units or Square Units? | Length is measured along a line. Area is the space something covers. Sort each job by what it measures. |
-| `3.MD.C.5-2` Cover a figure with n unit squares with no gaps or overlaps | 3 | 🪟 Cover It Exactly | Cover the outline with unit squares: every spot filled, nothing doubled up. Then you know its area. |
-| `3.MD.C.6-1` Count unit squares to find area | 3 | 🟩 Count the Squares | The rectangle is drawn on grid paper. Count every square inside it to find its area. |
-| `3.MD.C.6-2` Use square cm, m, in, ft | 3 | 🔖 Label the Area | An area is counted in squares, so its label has to say square. Pick the right label for each area. |
-| `3.MD.C.7-1` Tile a rectangle and show area = side x side | 3 | 🍫 Choco Factory | Every chocolate bar is rows of squares. Tell the machine how many squares to pour. |
-| `3.MD.C.7-2` Multiply side lengths to find area in word problems | 3 | 🌻 Garden Plots | Each garden is a rectangle. Multiply its length by its width to find how much ground it covers. |
-| `3.MD.C.7-3` Use area to show the distributive property | 3 | 🧮 Split the Rectangle | Cut a rectangle into two smaller ones along the orange line. Their areas add up to the whole. |
-| `3.MD.C.7-4` Find area of L-shapes by splitting into rectangles | 3 | 🛋️ L-Shaped Rooms | These rooms are shaped like the letter L. Cut each one into two rectangles and add their areas. |
-| `3.MD.D.8-1` Find perimeter by adding side lengths | 3 | 🐄 Fence It In | The cows need a fence all the way around their field. Add up every side to find how much fence to buy. |
-| `3.MD.D.8-2` Find an unknown side from the perimeter | 3 | 🖼️ Missing Side | You know the distance all the way around the frame, and one side. Work back to find the side that is missing. |
-| `3.MD.D.8-3` Show rectangles with the same perimeter can have different areas | 3 | 🌼 Same Fence, New Garden | You have one length of fence. Bend it into different rectangles and watch the space inside change. |
-| `3.NBT.A.1-1` Find the two tens or hundreds a number is between | 3 | 🚏 Between the Tens | Every number sits between two tens, and between two hundreds. Plant a flag on each neighbor. |
-| `3.NBT.A.1-2` Use the halfway point to decide which is closer | 3 | 🔵 Marble Hill | Each marble rolls to the nearest town. The flag on the hill marks halfway. |
-| `3.NBT.A.1-3` Use a number line to show rounding | 3 | ⚽ Roll to the Nearest Ten | The ball sits on a number between two tens. Roll it to the ten it is closer to. |
-| `3.NBT.A.2-1` Add 3-digit numbers with regrouping | 3 | 🏎️ Regroup Rally | Adding big numbers means carrying tens and hundreds over to the next lane. Make sure every one of them crosses over. |
-| `3.NBT.A.2-2` Subtract 3-digit numbers with regrouping, including across zeros | 3 | 🕳️ Across the Zeros | A zero has nothing to lend. Reach across it to the next place, then finish the subtraction. |
-| `3.NBT.A.2-3` Use the relationship of addition and subtraction to check | 3 | 🧾 Proof by Adding | Every subtraction can be proved by adding back. Sort the answers whose proof really lands on the starting number. |
-| `3.NBT.A.3-1` Think of 9 x 80 as 9 x 8 tens | 3 | ✖️ Tens Times | Multiplying by 80 is really multiplying by 8 tens. Count in tens and the big fact gets small. |
-| `3.NBT.A.3-2` Use place value to explain the product | 3 | 📚 Stack of Tens | A product like 5 × 30 is a pile of ten rods. Build it with blocks to see why it is so big. |
-| `3.NF.A.1-1` Know 1/b is one of b equal parts of a whole | 3 | 🧀 One Equal Part | A fraction only counts when all the parts are the same size. Find the pictures that really show the fraction. |
-| `3.NF.A.1-2` Know a/b is a copies of 1/b | 3 | 🐸 Froggy's Bridge | Froggy can only hop on planks. Build a bridge that stops right at the berry. |
-| `3.NF.A.1-3` Identify the whole for a fraction | 3 | 🎂 Which Whole? | Half of a huge cake and half of a cupcake are both halves, but not the same amount. It depends on the whole. |
-| `3.NF.A.2-1` Split 0 to 1 into b equal parts to find 1/b | 3 | 🐞 First Jump | The line from 0 to 1 is cut into equal parts. The ladybug takes one jump from zero to land on a unit fraction. |
-| `3.NF.A.2-2` Mark a/b by counting a lengths of 1/b from 0 | 3 | 🦎 Fraction Hops | The lizard hops along the line one equal part at a time. Count the hops from zero to land on the fraction. |
-| `3.NF.A.2-3` Place fractions greater than 1 on the number line | 3 | 🪂 Past One | Fractions do not stop at 1. Keep hopping the same size parts and you sail right past it. |
-| `3.NF.A.3-1` Know equivalent fractions name the same point or size | 3 | 🪞 Same Amount, New Name | Cut the same amount into smaller pieces and it gets a new name, but it is still the same amount. |
-| `3.NF.A.3-2` Generate simple equivalent fractions (1/2 = 2/4) with models | 3 | 🧱 Match the Top Bar | The top bar shows a fraction. The bottom bar is cut into more pieces. Shade it until both bars cover the same amount. |
-| `3.NF.A.3-3` Write whole numbers as fractions (3 = 3/1, 4/4 = 1) | 3 | 🥸 Whole in Disguise | Some fractions are whole numbers wearing a costume. Unmask them and sort them by what they are worth. |
-| `3.NF.A.3-4` Compare fractions with the same numerator or denominator | 3 | 🧇 Smaller Pieces | Cut a waffle into more pieces and each piece gets smaller. Compare the fractions and drop in the sign. |
-| `3.OA.A.1-1` Read 5 x 7 as 5 groups of 7 | 3 | 🌱 Seed Planter | The planter makes equal rows. Read each order as rows of seeds and plant it. |
-| `3.OA.A.1-2` Show products with equal groups, arrays, and skip counting | 3 | 🌷 Equal Groups Garden | Plant flowers in equal groups to show a multiplication fact. The first number is how many groups. |
-| `3.OA.A.1-3` Write a multiplication equation for a picture | 3 | ⭐ Star Rows Equation | Stars shine in neat rows. Write the multiplication sentence that tells how many stars there are. |
-| `3.OA.A.2-1` Read 56 / 8 as sharing 56 into 8 equal groups | 3 | 🍩 Donut Share | Share the donuts so every kid gets the same number. That is what dividing means. |
-| `3.OA.A.2-2` Read 56 / 8 as how many groups of 8 are in 56 | 3 | 🥡 Bag It Up | This time you know how many go in each bag. Add bags until all the fruit is packed. |
-| `3.OA.A.2-3` Write a division equation for a picture | 3 | ✏️ Pencil Boxes | Things get packed into equal groups. Write the division sentence that tells the story in order. |
-| `3.OA.A.3-1` Solve equal-groups problems | 3 | 🍽️ Set the Tables | The party has equal groups everywhere: chairs at tables, apples in bags. Find each total. |
-| `3.OA.A.3-2` Solve array and area problems | 3 | 🥬 Garden Rows | The farmer plants in rows. Count the plants inside the garden, not the path around it. |
-| `3.OA.A.3-3` Solve measurement-quantity problems | 3 | 🎗️ End to End | Lengths and amounts come in equal pieces. Decide whether to multiply or divide, then key in the answer. |
-| `3.OA.A.3-4` Draw a diagram and write an equation with a symbol for the unknown | 3 | 🃏 Deal the Cards | Each story is about equal groups. Build the number sentence, with a ? for what you need to find. |
-| `3.OA.A.4-1` Find the unknown factor in 8 x ? = 48 | 3 | 🗝️ Key to the Factor | A number is missing from each multiplication fact. Find the factor that unlocks it. |
-| `3.OA.A.4-2` Find the unknown in ? / 3 = 5 and 18 / ? = 3 | 3 | 🔦 Flashlight Find | Part of each division fact is hidden in the dark. Shine the light on the number that belongs there. |
-| `3.OA.B.5-1` Use the commutative property (6 x 4 = 4 x 6) | 3 | 🔃 Turn the Array | Turn an array on its side and the rows become columns, but nothing is added or lost. |
-| `3.OA.B.5-2` Use the associative property (3 x 5 x 2 = 3 x 10) | 3 | 🫧 Group to Multiply | With three numbers to multiply, you choose which two go first. Look for a pair that makes ten. |
-| `3.OA.B.5-3` Use the distributive property (8 x 7 = 8 x 5 + 8 x 2) | 3 | 🪓 Split and Multiply | A hard fact can be chopped into two easy ones. Split one factor, multiply both parts, then add. |
-| `3.OA.B.6-1` Solve 32 / 8 by finding 8 x ? = 32 | 3 | 🧠 Think Multiplication | Every division fact has a multiplication fact hiding inside. Use the times fact to solve it. |
-| `3.OA.B.6-2` Write related multiplication and division facts | 3 | 🌳 Times Family Tree | Three numbers make a family of multiplication and division facts. Tap every fact that truly belongs. |
-| `3.OA.C.7-1` Know multiplication facts for 0, 1, 2, 5, 10 | 3 | 🦸 Zero the Hero | Times zero wipes everything out, and times one changes nothing. Send each fact to its product. |
-| `3.OA.C.7-2` Know facts for 3, 4, 6 using known facts (6 x 7 = 5 x 7 + 7) | 3 | ➕ One More Group | A fact you do not know is often one group more than a fact you do know. Build it from there. |
-| `3.OA.C.7-3` Know facts for 7, 8, 9 | 3 | 🥊 Tough Facts Arena | The sevens, eights and nines are the champions of tricky. Send each fact to its product. |
-| `3.OA.C.7-4` Know division facts by thinking multiplication | 3 | 🏁 Division Dash | Each race car carries a division fact. Park every car in the lane that shows its answer. |
-| `3.OA.D.8-1` Choose the operations for each step | 3 | ♟️ Two Moves | These problems take two moves, and each move may need a different operation. Finish both. |
-| `3.OA.D.8-2` Write an equation with a letter for the unknown | 3 | 🔤 Letter for the Unknown | A whole two-step story can fit in one equation. Use the letter for the number you want to find. |
-| `3.OA.D.8-3` Check answers with mental math and estimation | 3 | 🤨 Does It Make Sense? | A quick estimate tells you whether an answer is even close. Sort the claims that make sense from the ones that are way off. |
-| `3.OA.D.9-1` Find patterns in the addition and multiplication tables | 3 | 🕸️ Table Patterns | The times table is full of patterns. Look at one row and tap everything that is true about every number in it. |
-| `3.OA.D.9-2` Explain patterns using properties (4 x n is always even) | 3 | 🎭 Always Even? | Some products come out even every single time. Find out which ones, and why. |
-| `GA-3-GSR.6.1-1` Find parallel and perpendicular segments in polygons | 3 | 🛤️ Tilted but Parallel | Parallel lines never meet, even when they lean. Perpendicular lines make a square corner, even when turned. |
-| `GA-3-GSR.6.1-2` Identify right angles | 3 | 📐 Corner Checker | Check every corner of the shape. Mark only the ones that are square corners. |
-| `GA-3-GSR.6.3-1` Draw lines of symmetry in polygons | 3 | ❄️ Mirror Lines | A line of symmetry is a fold that makes two matching halves. Some shapes have several. Some lines only look like one. |
-| `GA-3-NR.1.1-1` Read and write 4-digit numbers in standard and expanded form | 3 | 🏛️ Thousands Speller | Four-digit numbers need all four places filled, even when a place is empty. Write each number with digits. |
-| `GA-3-NR.1.1-2` Compare 4-digit numbers with >, =, < | 3 | 🦖 Dino Bite Signs | The dinosaur always bites toward the bigger number. Compare from the thousands down. |
-| `GA-3-PAR.3.4-1` Decide if two expressions are equal (4 x 3 = 6 + 6) | 3 | 🟰 Both Sides Equal | An equation is true when the two sides are worth the same, even if they look nothing alike. |
-| `4.G.A.1-1` Draw points, lines, segments, rays | 4 | ➡️ Point, Line, Segment, Ray | A line goes on forever both ways. A ray starts at a point and goes on forever one way. A segment stops at both ends. |
-| `4.G.A.1-2` Draw right, acute, obtuse angles | 4 | 🦈 Acute, Right or Obtuse | A right angle is a square corner, exactly 90 degrees. Acute angles are smaller and obtuse angles are bigger. |
-| `4.G.A.1-3` Draw perpendicular and parallel lines | 4 | 🚂 Railroad Tracks | Parallel lines never meet, like railroad tracks. Perpendicular lines cross at square corners. |
-| `4.G.A.2-1` Classify 2D figures by parallel or perpendicular lines | 4 | 🕵️ Side Detective | Look closely at the sides of each shape. Parallel sides can hide when the shape is turned. |
-| `4.G.A.2-2` Classify by angle size; identify right triangles | 4 | ⛰️ Right Triangle Hunt | A right triangle has one square corner. It is still a right triangle when the square corner is on its roof or its side. |
-| `4.G.A.3-1` Identify lines of symmetry | 4 | 📄 Fold Shop | The fold shop only makes folds where both halves match. Find every fold that works. |
-| `4.G.A.3-2` Draw lines of symmetry | 4 | 🦋 Every Fold Line | A line of symmetry can be straight up, flat, or slanted. Find every fold that makes the two halves match. |
-| `4.MD.A.1-1` Know relationships within metric units (1 m = 100 cm) | 4 | 🔬 Metric Shrink Ray | Zap a measurement into a smaller unit. Smaller units means you need more of them. |
-| `4.MD.A.1-2` Know relationships within customary units and time (1 ft = 12 in) | 4 | 🧮 Twelve, Sixty, Sixteen | Feet, hours and pounds do not go by tens. Each one has its own special number. |
-| `4.MD.A.1-3` Make conversion tables | 4 | 📋 Conversion Table | A conversion table lists the same lengths in two units. Every pair in it follows the same rule. |
-| `4.MD.A.2-1` Solve problems with distance, time, volume, mass, and money | 4 | 🪢 Mixed Unit Mix-Up | These stories mix two different units. Change everything to the same unit before you add or subtract. |
-| `4.MD.A.2-2` Solve problems with fractions or decimals of units | 4 | ⏳ Half Hours and Quarters | Measurements often come with halves and decimals. Take care with what half of each unit really is. |
-| `4.MD.A.2-3` Show measurements on a number line | 4 | 🧭 Measure on the Line | A number line can show time, liquid or length. Each small step is the same size, so count the steps with care. |
-| `4.MD.A.3-1` Apply A = l x w and P = 2l + 2w | 4 | 🐶 Puppy Yard | Build yards for the puppies. Fence goes around the edge and grass covers the inside. |
-| `4.MD.A.3-2` Find an unknown side from area or perimeter | 4 | 🚪 Work Back to the Side | You know the area or the distance around, and one side. Work backward to find the side that is missing. |
-| `4.MD.B.4-1` Make a line plot with measurements in 1/2, 1/4, 1/8 | 4 | 🐛 Eighths Line Plot | The bug lengths are measured in halves, quarters and eighths. Put them on a line plot, one X each. |
-| `4.MD.B.4-2` Solve add and subtract problems using the line plot | 4 | 🐞 Bug Plot Questions | The line plot shows how long each bug is. Read it with care: the tallest stack is not the longest bug. |
-| `4.MD.C.5-1` Know an angle is two rays with a shared endpoint | 4 | 🐊 Which Opens Wider? | An angle is two rays that share an endpoint. Its size is how wide it opens, not how long its sides are. |
-| `4.MD.C.5-2` Measure an angle as a fraction of a circle | 4 | 🎡 Turn the Arm | An angle is a turn. A full turn goes all the way around the circle, and every other angle is a fraction of that. |
-| `4.MD.C.5-3` Know one degree is 1/360 of a circle | 4 | 🧿 One Tiny Degree | Cut a full turn into 360 equal tiny turns. Each one is one degree. Degrees measure turning, not length. |
-| `4.MD.C.6-1` Measure angles with a protractor | 4 | 📐 Protractor Reader | A protractor has two rows of numbers. Decide first if the angle is smaller or bigger than a square corner, then pick the number that fits. |
-| `4.MD.C.6-2` Sketch angles of a given measure | 4 | 🦾 Angle Maker | Swing the arm open until it points at the right mark on the protractor. No number will help you, so read the marks. |
-| `4.MD.C.7-1` Know an angle's measure is the sum of its parts | 4 | 🍕 Angle Wedges | Angles that sit side by side add up, just like slices of pizza make a bigger slice. |
-| `4.MD.C.7-2` Find unknown angles in diagrams | 4 | 🔎 Missing Angle | You know the whole angle and one of its parts. Work out the part that is hidden. |
-| `4.NBT.A.1-1` Know a digit is worth 10 times as much one place to the left | 4 | 🛗 Digit Elevator | Each floor is a place in a number. Ride digits up or down to change what they are worth. |
-| `4.NBT.A.1-2` Use division to compare place values (700 / 70 = 10) | 4 | 🏢 Ten Times the Place | Each floor of the place value building is worth ten times the floor to its right. Use division to see it. |
-| `4.NBT.A.2-1` Read and write numbers to 1,000,000 in standard, word, and expanded form | 4 | 🛰️ Million Speller | Mission control reads out a big number. Key it in digit by digit, with a zero for every empty place. |
-| `4.NBT.A.2-2` Compare multi-digit numbers using place value | 4 | 🐋 Count the Places | Before comparing big numbers, count how many places each one has. More places means a bigger number. |
-| `4.NBT.A.3-1` Round multi-digit numbers to any place | 4 | 🛞 Round It Once | To round, look at just one digit: the one right after the place you are rounding to. Then round one time only. |
-| `4.NBT.A.3-2` Use rounding to estimate | 4 | ⚾ Ballpark Sums | You do not always need the exact answer. Round each number, then add or subtract in your head. |
-| `4.NBT.B.4-1` Add multi-digit numbers with the standard algorithm | 4 | 🚢 Cargo Ship Sums | Big numbers are loaded place by place. When a place overflows, the extra is carried to the next one. |
-| `4.NBT.B.4-2` Subtract with the standard algorithm, including across zeros | 4 | 🏜️ Zero Canyon | A row of zeros stretches across the number like a canyon. Trade your way across it, one place at a time. |
-| `4.NBT.B.5-1` Multiply up to 4-digit by 1-digit using place value | 4 | 🧗 Climb the Product | Multiply one place at a time, from the ones up. Carry the extra with you as you climb. |
-| `4.NBT.B.5-2` Multiply two 2-digit numbers with an area model | 4 | 🏘️ Four Rooms | Split each number into tens and ones and you get a house with four rooms. Every room is part of the product. |
-| `4.NBT.B.5-3` Connect partial products to the area model | 4 | 🗃️ Partial Products | The box is drawn, but its rooms are empty. Fill each room with the product of its row and its column. |
-| `4.NBT.B.6-1` Divide up to 4-digit by 1-digit using place value | 4 | 🍱 Share the Hundreds | Share out the hundreds, then the tens, then the ones. When a place has too few to share, a zero keeps its spot. |
-| `4.NBT.B.6-2` Use partial quotients or area models | 4 | 🥖 Chunk It Out | Take away big friendly chunks of the divisor, one at a time. Add up the chunks to get the answer. |
-| `4.NBT.B.6-3` Write and explain remainders | 4 | 🧆 Leftovers | Sometimes a few are left after sharing equally. The leftover must be too small to make another group. |
-| `4.NF.A.1-1` Multiply numerator and denominator by the same number | 4 | 🎀 Ribbon Shop | Cut dyed ribbon into smaller equal parts. The dyed length has to stay exactly the same. |
-| `4.NF.A.1-2` Explain with a model why the size stays the same | 4 | 🧈 Cut It Smaller | Cut every piece into smaller pieces and the fraction gets a new name, but the amount of butter has not changed. |
-| `4.NF.A.2-1` Compare by finding a common denominator or numerator | 4 | ⛳ Same Size Pieces First | You cannot compare fractions until their pieces are the same size. Rename one, then decide. |
-| `4.NF.A.2-2` Compare using a benchmark like 1/2 | 4 | 🚩 Halfway Mark | One half is a handy landmark. Decide whether each fraction falls short of it or goes past it. |
-| `4.NF.A.2-3` Know comparisons only work with the same whole | 4 | 🫓 Same Whole Rule | Comparing fractions only makes sense when they are parts of the same size whole. Check the wholes first. |
-| `4.NF.B.3-1` Add and subtract as joining and separating parts of the same whole | 4 | 🧩 Fifths Join Up | Adding fractions joins pieces of the same size. The pieces do not change size when you join them. |
-| `4.NF.B.3-2` Decompose a fraction into a sum of unit fractions in more than one way | 4 | 🍫 Break It Two Ways | A fraction can be broken into smaller parts in many different ways. Find every way that works. |
-| `4.NF.B.3-3` Add and subtract mixed numbers with like denominators | 4 | 🥣 Mixed Number Mixer | Add the wholes and add the parts. When the parts make a whole, trade them in. |
-| `4.NF.B.3-4` Solve word problems with like-denominator fractions | 4 | 🥾 Trail Mix Miles | Story problems with fractions work like any other: join or take away pieces of the same whole. |
-| `4.NF.B.4-1` Know a/b is a x 1/b | 4 | 🧱 Unit Fraction Stack | Every fraction is built from copies of one small piece. Three fourths is three copies of one fourth. |
-| `4.NF.B.4-2` Multiply a fraction by a whole number (3 x 2/5 = 6/5) | 4 | 🖨️ Copy Machine Fractions | The copy machine makes copies of a fraction. More copies means more pieces, but the pieces stay the same size. |
-| `4.NF.B.4-3` Solve word problems multiplying a fraction by a whole number | 4 | 🥪 Sandwich Party | Everyone at the party gets the same fraction. Work out how much food that is altogether. |
-| `4.NF.C.5-1` Rewrite tenths as hundredths (3/10 = 30/100) | 4 | 🟧 Hundred Tile Floor | A floor of 100 tiles has 10 columns. Each column is one tenth, and each tile is one hundredth. |
-| `4.NF.C.5-2` Add tenths and hundredths | 4 | 🪙 Tenths Meet Hundredths | Tenths and hundredths are different size pieces. Rename the tenths as hundredths, then add. |
-| `4.NF.C.6-1` Write tenths and hundredths as decimals | 4 | 💧 Decimal Point Drop | A decimal is another way to write tenths and hundredths. The first place after the point is tenths, the second is hundredths. |
-| `4.NF.C.6-2` Place decimals on a number line | 4 | ⛵ Decimal Dock | Every decimal has a spot on the number line. Sail the boat to the right dock. |
-| `4.NF.C.7-1` Compare decimals to hundredths by size | 4 | 🐧 Decimal Lineup | The penguins line up from least to greatest. A longer decimal is not always a bigger one. |
-| `4.NF.C.7-2` Know comparisons need the same whole | 4 | 🥤 Same Cup, Same Amount? | 0.3 of a small cup and 0.3 of a big cup are not the same amount. Check the wholes before you compare. |
-| `4.OA.A.1-1` Read 35 = 5 x 7 as '35 is 5 times as many as 7' | 4 | 🐘 Times as Many | A multiplication fact is also a comparison. One amount is so many times as big as another. |
-| `4.OA.A.1-2` Write comparison statements as equations | 4 | 🖊️ Say It as an Equation | Turn each comparison in words into an equation. Times as many means multiply. |
-| `4.OA.A.2-1` Solve 'times as many' problems with multiplication | 4 | 🪩 Marble Multiplier | One friend has some. The other has several times as many. Key in the bigger amount. |
-| `4.OA.A.2-2` Solve 'how many times as many' problems with division | 4 | 🧣 Ribbon Copies | How many copies of the short one fit along the long one? Key in a number and watch the copies line up. |
-| `4.OA.A.2-3` Tell multiplicative from additive comparison | 4 | 🆚 More Than or Times As Many? | Five more and five times as many sound alike but are very different. Decide which operation each story needs. |
-| `4.OA.A.3-1` Solve multistep problems with all four operations | 4 | 🏫 Supply Room | The school supply room has many-step problems. Keep track of each step until the very end. |
-| `4.OA.A.3-2` Interpret remainders in context | 4 | ⛺ Tent Trip | Pack for the camping trip. Work out how many tents and canoes the group really needs. |
-| `4.OA.A.3-3` Use estimation to check reasonableness | 4 | 🚦 Traffic Light Check | Before you trust an answer, estimate. Green light for answers that are close, red light for ones that cannot be right. |
-| `4.OA.B.4-1` Find all factor pairs of a number 1 to 100 | 4 | 🎣 Factor Pair Fishing | Every number hides pairs of factors that multiply to make it. Catch all of them, and leave the fakes in the water. |
-| `4.OA.B.4-2` Know a number is a multiple of each of its factors | 4 | 🧬 Factor or Multiple? | Factors go into a number. Multiples are what you get when you count by it. Sort them out. |
-| `4.OA.B.4-3` Tell prime from composite | 4 | 👑 Prime Time | A prime number has exactly two factors: 1 and itself. Everything else bigger than 1 can be broken into smaller factors. |
-| `4.OA.C.5-1` Generate a number or shape pattern from a rule | 4 | ⚙️ Rule Machine | Feed the machine a starting number and a rule. It prints the pattern one number at a time. |
-| `4.OA.C.5-2` Find features not stated in the rule (odd/even) | 4 | 🎩 Hidden Pattern | A rule makes a pattern, and the pattern has secrets the rule never mentioned. Find what else is true. |
-| `4.OA.C.5-3` Use input-output tables | 4 | 📠 In and Out Machine | A number goes in, the rule does its work, and a number comes out. Fill in whichever one is missing. |
-| `5.G.A.1-1` Know axes, origin, and ordered pairs | 5 | 🗺️ Across, Then Up | A treasure map uses two numbers for every spot. The first says how far across, the second says how far up. |
-| `5.G.A.1-2` Locate points from ordered pairs | 5 | 🌟 Star Chart | Each star has an address made of two numbers. Count the steps from the origin to put each star in its place. |
-| `5.G.A.2-1` Graph points in the first quadrant | 5 | 🗺️ Treasure Map | The parrot calls out where X marks the spot. Walk across, climb up, and dig. |
-| `5.G.A.2-2` Interpret coordinates in context | 5 | 🌻 What the Point Says | A sunflower is measured every week. Each point on its graph tells two things: which week, and how tall. |
-| `5.G.B.3-1` Know subcategories share all attributes of their category | 5 | 👪 Family Rules | Shapes belong to families. Whatever is true for the whole family is true for every member of it. |
-| `5.G.B.3-2` Explain with examples (all rectangles have 4 right angles) | 5 | ⚖️ Prove It With a Property | Shapes are sorted by their properties, not by how they look. Give the real reason each time. |
-| `5.G.B.4-1` Classify figures in a hierarchy | 5 | 🎟️ Every Name That Fits | One shape can wear many name tags at once. Tap every name that is true for it. |
-| `5.G.B.4-2` Draw a hierarchy diagram | 5 | 🌳 Shape Family Tree | The biggest family is at the top of the tree. Each branch below it is a smaller, more special group. |
-| `5.MD.A.1-1` Convert within metric units | 5 | 🧪 Metric Slide | Changing metric units means multiplying or dividing by 10, 100 or 1,000. Decide first if the number should grow or shrink. |
-| `5.MD.A.1-2` Convert within customary units | 5 | 🧰 Inches, Ounces, Quarts | Customary units each have their own number: 12 inches in a foot, 16 ounces in a pound, 4 quarts in a gallon. |
-| `5.MD.A.1-3` Use conversions in multistep problems | 5 | 🪚 Convert, Then Solve | In these jobs the measurements come in two different units. Get everything into one unit, then finish the problem. |
-| `5.MD.B.2-1` Make a line plot of fraction measurements | 5 | ⚗️ Beaker Line Plot | The science class measured liquid in beakers. Put each measurement on the line plot, one X each. |
-| `5.MD.B.2-2` Use operations to answer questions about the data | 5 | 🧫 Level the Beakers | Pour all the beakers together, then share the liquid out again so every beaker holds the same amount. |
-| `5.MD.C.3-1` Know a unit cube has one cubic unit of volume | 5 | 📦 Flat or Filled? | Area covers a flat surface with squares. Volume fills a space with cubes. Decide which one each job needs. |
-| `5.MD.C.3-2` Know volume is the number of unit cubes that fill a solid | 5 | 🧊 Hidden Cubes | Some cubes are hiding in the middle and at the back of the box. Count them by layers so none are missed. |
-| `5.MD.C.4-1` Count unit cubes to find volume | 5 | 🏗️ Cube Builder | Build a box out of unit cubes, then count how many it took. Count whole cubes, not the little squares on the outside. |
-| `5.MD.C.4-2` Use cubic cm, in, ft | 5 | 🏷️ Label the Volume | A measurement needs the right label. Lengths get plain units, areas get square units and volumes get cubic units. |
-| `5.MD.C.5-1` Pack a prism and show V = l x w x h | 5 | 📦 Crate Packer | Pack each crate full of cubes, one layer at a time. Order exactly enough. |
-| `5.MD.C.5-2` Apply V = l x w x h and V = B x h | 5 | 🐟 Fill the Tank | Volume is length × width × height. If you already know the area of the base, just multiply it by the height. |
-| `5.MD.C.5-3` Find volume of figures made of two prisms | 5 | 🏬 Two Box Building | A building made of two boxes has the volume of both boxes together. Find each one, then add. |
-| `5.NBT.A.1-1` Know a digit is 10 times the place to its right | 5 | 🪜 Ten Times, Every Step | Each step to the left on the place value ladder is worth ten times more. The ladder keeps going past the decimal point. |
-| `5.NBT.A.1-2` Know a digit is 1/10 of the place to its left | 5 | 🏘️ One Tenth of the Neighbor | Move one place to the right and a digit shrinks to one tenth of what it was. |
-| `5.NBT.A.2-1` Explain zeros in products when multiplying by powers of 10 | 5 | 🚀 Power of Ten Launch | Multiplying by 10, 100 or 1,000 shifts every digit to a bigger place. It is not just about sticking zeros on the end. |
-| `5.NBT.A.2-2` Explain how the decimal point moves when multiplying or dividing by powers of 10 | 5 | 🛝 Slide the Point | Multiply by 10 and the number gets bigger. Divide by 10 and it gets smaller. The decimal point shows which way. |
-| `5.NBT.A.2-3` Use whole-number exponents for powers of 10 | 5 | 🎈 Tiny Raised Number | The small raised number tells how many tens are multiplied together. 10³ is three tens multiplied, not 10 times 3. |
-| `5.NBT.A.3-1` Read and write decimals in standard, word, and expanded form | 5 | 🔤 Thousandths in Words | Read a decimal by its last place. 0.305 ends in the thousandths place, so it is counted in thousandths. |
-| `5.NBT.A.3-2` Compare decimals to thousandths | 5 | 🐌 Critter Race | Three slow critters raced along a one meter track. Hand out the medals by distance. |
-| `5.NBT.A.4-1` Round decimals to any place | 5 | 🎳 Round the Decimal | Rounding decimals works like rounding whole numbers. Find the place, look one digit to the right. |
-| `5.NBT.A.4-2` Use a number line to justify | 5 | 🚩 Closer To Which End? | Zoom in on the number line. A decimal rounds to whichever end it sits closer to. |
-| `5.NBT.B.5-1` Multiply multi-digit numbers fluently | 5 | 🏗️ Second Row Zero | When you multiply by the tens digit, you are multiplying by tens. That row needs a zero to hold the ones place. |
-| `5.NBT.B.5-2` Estimate to check products | 5 | 🎈 Ten Times Too Big | One slipped digit makes a product ten times too big or too small. A quick estimate catches it. |
-| `5.NBT.B.6-1` Divide up to 4-digit by 2-digit numbers | 5 | 🚚 Divide by Two Digits | Dividing by a two-digit number takes good guesses. Estimate each digit of the answer, then check by multiplying. |
-| `5.NBT.B.6-2` Explain with area models or equations | 5 | 🧀 Easy Chunks | Break a hard division into easy chunks. Take away friendly multiples of the divisor, then add up how many you took. |
-| `5.NBT.B.7-1` Add and subtract decimals | 5 | 🎯 Line Up the Points | When adding decimals, the decimal points must line up so tenths meet tenths and ones meet ones. |
-| `5.NBT.B.7-2` Multiply decimals | 5 | 🧇 Tenths Times Tenths | A waffle of 100 squares shows what happens when tenths multiply tenths: you get hundredths. |
-| `5.NBT.B.7-3` Divide decimals | 5 | 🧵 How Many Fit? | Dividing by a decimal asks how many of that small piece fit. Lots of small pieces can fit in a short length. |
-| `5.NBT.B.7-4` Explain the strategy with models | 5 | 💡 Why the Point Goes There | Say the decimals as tenths and hundredths, and it is clear where the decimal point has to go. |
-| `5.NF.A.1-1` Find a common denominator | 5 | 🤝 Common Ground | Thirds and fourths cannot be added until they are cut into the same size pieces. Find a size that works for both. |
-| `5.NF.A.1-2` Add and subtract with unlike denominators | 5 | 🧃 Juice Jug | Pour two juices into one jug, then label exactly how full it is. |
-| `5.NF.A.1-3` Add and subtract mixed numbers with unlike denominators | 5 | 🫙 Mixed and Unlike | These mixed numbers have different size pieces. Rename the fraction parts first, then add or subtract. |
-| `5.NF.A.2-1` Solve add and subtract fraction word problems | 5 | 🚶 Fraction Stories | Read the story, decide whether the amounts are joined or taken away, then rename the fractions and compute. |
-| `5.NF.A.2-2` Use benchmarks to check reasonableness | 5 | 🤔 Benchmark Check | Before you trust a fraction answer, compare it with one half and with one whole. Some answers cannot be right. |
-| `5.NF.B.3-1` Know a/b = a / b | 5 | ➗ Fraction Bar Means Divide | A fraction and a division are the same thing written two ways. 3 ÷ 4 is three fourths. |
-| `5.NF.B.3-2` Solve sharing problems with fraction answers | 5 | 🍕 Share It All | When things are shared fairly, nothing is left on the table. The leftovers get cut up and shared too. |
-| `5.NF.B.4-1` Find a fraction of a whole number or fraction | 5 | 🍓 Fraction of a Bunch | To find a fraction of a bunch, split the bunch into equal groups and take some of the groups. |
-| `5.NF.B.4-2` Multiply two fractions | 5 | 🪜 Straight Across | To multiply two fractions, go straight across: top times top, and bottom times bottom. |
-| `5.NF.B.4-3` Find area of rectangles with fraction sides | 5 | 🌱 Fraction Garden Plot | A garden plot can be less than one foot on each side. Its area is still length times width. |
-| `5.NF.B.5-1` Compare product size to factor size without multiplying | 5 | 🎚️ Bigger or Smaller Than 20? | Multiplying does not always make a number bigger. Look at the fraction: is it more than 1, less than 1, or exactly 1? |
-| `5.NF.B.5-2` Know multiplying by a fraction less than 1 makes it smaller | 5 | 🐜 Shrinking Times | Multiply by a fraction smaller than 1 and the number shrinks. Half of 8 is less than 8. |
-| `5.NF.B.6-1` Solve problems multiplying fractions and mixed numbers | 5 | 🥞 Half the Recipe | To take a fraction of a mixed number, first turn the mixed number into one fraction. Then multiply. |
-| `5.NF.B.6-2` Use models to represent the problem | 5 | 🧁 Part of a Part | Two thirds OF three fourths means: first mark three fourths, then take two thirds of just that part. |
-| `5.NF.B.7-1` Divide a unit fraction by a whole number (1/3 / 4) | 5 | 🍰 Slice the Slice | Share one third of a cake among 4 friends. Each piece is a slice of a slice, so it is smaller. |
-| `5.NF.B.7-2` Divide a whole number by a unit fraction (4 / 1/5) | 5 | 🧩 How Many Little Pieces? | 4 ÷ one fifth asks: how many fifths are in 4 wholes? Every whole holds 5 of them. |
-| `5.NF.B.7-3` Solve word problems with this division | 5 | 🥜 Bag the Nuts | How many small bags can you fill? How big is each share? Division stories with unit fractions come in both kinds. |
-| `5.OA.A.1-1` Use parentheses, brackets, and braces | 5 | 🥚 Parentheses First | Parentheses are like an eggshell around part of a problem. Crack that part open and work it out first. |
-| `5.OA.A.1-2` Evaluate expressions with grouping symbols | 5 | 🫧 Bubble First | The number machine squishes two numbers at a time. Anything inside the bubble goes first. |
-| `5.OA.A.2-1` Write an expression for a calculation in words | 5 | 📝 Words to Expression | Turn a sentence into numbers and symbols. Parentheses keep a sum or difference together. |
-| `5.OA.A.2-2` Interpret an expression without evaluating it | 5 | 🔭 No Need to Solve | You can tell a lot about an expression without working it out. Look at what is done to the part in parentheses. |
-| `5.OA.B.3-1` Generate two patterns from two rules | 5 | 🐇 Two Rule Race | The rabbit and the turtle each follow their own rule. Write the first numbers of each pattern. |
-| `5.OA.B.3-2` Form ordered pairs from corresponding terms and graph them | 5 | 🪁 Pattern Pairs | Take one number from each pattern, in order, and you get a point. Plot the pairs and watch them line up. |
-| `5.OA.B.3-3` Describe how the terms are related | 5 | 🧶 How the Patterns Fit | Two patterns grow side by side. Look across, from one to the other, to see how they are tied together. |
-| `6.EE.A.1-1` Write repeated multiplication with exponents | 6 | 🦠 Germ Lab | Germs multiply by splitting. Use exponents to say how many will fill the dish. |
-| `6.EE.A.1-2` Evaluate expressions with whole-number exponents | 6 | ⚡ Powers Go First | An exponent sticks only to the number it sits on. Work out powers before you multiply or add. |
-| `6.EE.A.2-1` Write expressions from words ('5 less than y' = y - 5) | 6 | 🔤 Words Into Algebra | Phrases turn into expressions. Watch the order: 5 less than y starts from y. |
-| `6.EE.A.2-2` Name parts of an expression: term, factor, coefficient | 6 | 🧩 Parts of an Expression | Expressions have named parts. A coefficient multiplies a variable. A term is a piece joined by plus or minus. |
-| `6.EE.A.2-3` Evaluate expressions and formulas for given values | 6 | 🔌 Plug It In | A letter next to a number means multiply. To evaluate, swap the letter for its value and compute. |
-| `6.EE.A.2-4` Use order of operations, including exponents | 6 | 🪜 Order With Letters | Once the letters become numbers, the order of operations still rules. Powers first, then multiply, then add. |
-| `6.EE.A.3-1` Apply the distributive property (3(2 + x) = 6 + 3x) | 6 | 🎁 Share With Everyone Inside | The number outside the parentheses multiplies every term inside, not just the first one. |
-| `6.EE.A.3-2` Combine like terms (y + y + y = 3y) | 6 | 🍎 Like Terms Only | You can add apples to apples. Terms with the same variable combine. A plain number and an x term do not. |
-| `6.EE.A.4-1` Test expressions with values to see if they are equivalent | 6 | 🧪 Test More Than Once | Two expressions are equivalent if they give the same value for EVERY number. One lucky match does not prove it. |
-| `6.EE.A.4-2` Explain equivalence with properties | 6 | 📜 Name the Property | You do not have to test numbers to know two expressions are equal. A property guarantees it. |
-| `6.EE.B.5-1` Know a solution makes an equation or inequality true | 6 | 🗝️ Make It True | A solution is a value that makes the equation or inequality a true statement. Try each one. |
-| `6.EE.B.5-2` Substitute values to check | 6 | 🔍 Substitute and See | To check a possible solution, put it in and compute the WHOLE left side. Then compare. |
-| `6.EE.B.6-1` Use a variable for an unknown number | 6 | 🎟️ Letter for a Number | A variable stands for a number you do not know yet. It is not a label for an object. |
-| `6.EE.B.6-2` Know a variable can stand for any number in a set | 6 | 🎲 Any Number Will Do | In an expression like n + 5, the letter n can be any number from the set you are working in. |
-| `6.EE.B.7-1` Solve x + p = q | 6 | ⚖️ Undo the Adding | An equation is a balanced scale. To find x, undo what was added to it, on both sides. |
-| `6.EE.B.7-2` Solve px = q | 6 | 🧮 Undo the Multiplying | 4x means 4 times x. To find x, undo the multiplying by dividing both sides. |
-| `6.EE.B.7-3` Write and solve one-step equations from word problems | 6 | 💵 Story to Equation | A word problem hides an equation. Let a letter stand for the unknown, write the equation, then solve it. |
-| `6.EE.B.8-1` Write x > c or x < c for a constraint | 6 | 🎢 At Least, At Most | Rules and limits are written as inequalities. At least means that number or more. At most means that number or less. |
-| `6.EE.B.8-2` Know an inequality has infinitely many solutions | 6 | ♾️ So Many Solutions | An equation like x + 2 = 7 has one solution. An inequality like x > 5 has more solutions than you could ever list. |
-| `6.EE.B.8-3` Graph inequalities on a number line | 6 | ⭕ Open or Closed Circle | An inequality is graphed with a circle and an arrow. The circle is open when the number itself is not included. |
-| `6.EE.C.9-1` Name which quantity depends on the other | 6 | ⏱️ Which Depends on Which? | When two quantities are linked, one depends on the other. Pay depends on hours worked, not the other way around. |
-| `6.EE.C.9-2` Write an equation relating two variables | 6 | 🧾 Two Variable Equation | An equation with two variables shows how one quantity is found from the other. |
-| `6.EE.C.9-3` Connect the equation to a table and graph | 6 | 🔗 Equation, Table, Graph | An equation, a table and a graph are three views of one relationship. Each one can be made from the others. |
-| `6.G.A.1-1` Find area of right triangles as half a rectangle | 6 | ⛵ Sail Maker | Cut cloth for triangle sails. Order exactly the squares of cloth each sail covers. |
-| `6.G.A.1-2` Find area of any triangle with base and height | 6 | 🔺 Height Not Slant | A triangle is half of a rectangle with the same base and height. The height goes straight up, never along a slanted side. |
-| `6.G.A.1-3` Find area of parallelograms, trapezoids, and polygons by decomposing | 6 | ✂️ Split the Shape | Any polygon can be cut into rectangles and triangles. Find each piece once, then add them all. |
-| `6.G.A.2-1` Pack a prism with fractional unit cubes | 6 | 🧊 Half-Cube Packing | When a box has fraction edges, pack it with smaller cubes. Half-unit cubes fit along any edge measured in halves. |
-| `6.G.A.2-2` Apply V = l x w x h with fractions | 6 | 📦 Fraction Box Volume | Volume is still length times width times height, even when an edge is a fraction. |
-| `6.G.A.3-1` Draw polygons from vertex coordinates | 6 | 📍 Connect the Corners | A polygon can be given by the coordinates of its corners. Plot them, then join them in order around the shape. |
-| `6.G.A.3-2` Find side lengths with the same x or y coordinate | 6 | 📏 Count the Units Between | When two corners share a coordinate, the side between them runs straight along the grid. Its length is the difference of the other coordinates. |
-| `6.G.A.4-1` Draw nets of prisms and pyramids | 6 | 🎲 Will It Fold? | A net is a flat pattern that folds into a solid. A cube needs six squares, but not every six-square pattern folds up. |
-| `6.G.A.4-2` Find surface area from nets | 6 | 🎁 Unfold and Add | Surface area is the wrapping paper. Unfold the box into its six faces and add up their areas. |
-| `6.NS.A.1-1` Explain fraction division with models (how many 3/4 are in 2/3) | 6 | 🍨 Scoop Shop | A tub holds a few cups of ice cream. Work out how many scoops it will serve. |
-| `6.NS.A.1-2` Compute quotients of fractions | 6 | 🔃 Flip the Second One | To divide by a fraction, multiply by its flip. Only the second fraction, the one you divide by, gets flipped. |
-| `6.NS.A.1-3` Solve word problems with fraction division | 6 | 🍲 Soup Servings | How many servings fit in the pot? That is a division question, even when the serving is a fraction. |
-| `6.NS.B.2-1` Use the standard long division algorithm | 6 | 🧮 Zero Holds the Place | In long division, when the divisor does not fit into a place, that place still needs a digit: zero. |
-| `6.NS.B.2-2` Check quotients with multiplication | 6 | ✅ Multiply to Check | Every division can be checked. Multiply the answer by the divisor and you should get back where you started. |
-| `6.NS.B.3-1` Add and subtract multi-digit decimals | 6 | 🧾 Decimal Stack | Adding a column of decimals works only when the decimal points sit in one straight line. |
-| `6.NS.B.3-2` Multiply decimals with the standard algorithm | 6 | ✖️ Count the Decimal Places | When multiplying decimals, the answer has as many decimal places as both factors put together. |
-| `6.NS.B.3-3` Divide decimals, including by a decimal divisor | 6 | ➗ Shift Both Points | To divide by a decimal, slide the point in the divisor until it is a whole number. Slide the other point the same way. |
-| `6.NS.B.4-1` Find the greatest common factor of two numbers up to 100 | 6 | 🔑 Greatest Common Factor | A common factor divides both numbers. The greatest one is the biggest number that goes into both. |
-| `6.NS.B.4-2` Find the least common multiple of two numbers up to 12 | 6 | 🚌 Least Common Multiple | Two buses leave together, then on their own schedules. The least common multiple is when they next leave together. |
-| `6.NS.B.4-3` Use the distributive property to factor out a GCF (36 + 8 = 4(9 + 2)) | 6 | 📦 Factor It Out | A sum of two numbers can be rewritten as their common factor times a smaller sum. Both numbers get divided. |
-| `6.NS.C.5-1` Use signed numbers for real situations (temperature, elevation, money) | 6 | 🌊 Above and Below Zero | Negative numbers describe real things: depths below sea level, temperatures below zero, money owed. |
-| `6.NS.C.5-2` Explain what 0 means in each situation | 6 | 🌡️ What Zero Means | Zero is not always nothing. On a scale with negatives, zero is a meaningful starting line. |
-| `6.NS.C.6-1` Know opposite numbers are on opposite sides of 0; -(-3) = 3 | 6 | 🪞 Mirror Across Zero | Every number has an opposite the same distance from zero on the other side. The opposite of an opposite brings you back. |
-| `6.NS.C.6-2` Use signs of coordinates to name quadrants | 6 | 🧭 Quadrant Sorter | The signs of a point tell which quarter of the plane it is in. Count the quadrants from the upper right, going left around. |
-| `6.NS.C.6-3` Place integers and rational numbers on horizontal and vertical number lines | 6 | ❄️ Between the Negatives | Negative numbers count leftward from zero. So −3.5 is past −3, not before it. |
-| `6.NS.C.6-4` Plot rational-number pairs on the coordinate plane | 6 | 🌌 Four Quadrant Star Map | With negative numbers the plane has four quarters. The first number still goes across, the second still goes up or down. |
-| `6.NS.C.7-1` Read inequalities as positions on a number line | 6 | ⬅️ Left Is Less | On a number line, whatever is farther left is less. That is true for negative numbers too. |
-| `6.NS.C.7-2` Write and explain order statements in context | 6 | 🥶 Coldest to Warmest | The lower the temperature, the colder it is. A bigger number after the minus sign means colder. |
-| `6.NS.C.7-3` Know absolute value is distance from 0 | 6 | 📏 Distance From Zero | Absolute value asks one thing: how far is this number from zero? A distance is never negative. |
-| `6.NS.C.7-4` Tell absolute value comparisons from order | 6 | 💳 Debt and Depth | A balance of −30 is LESS than a balance of −10. But a debt of 30 is MORE than a debt of 10. Order and size are different ideas. |
-| `6.NS.C.8-1` Graph points in all four quadrants to solve problems | 6 | 📐 Corner Finder | Plot corner points in all four quadrants and a shape appears. Count from the right axis each time. |
-| `6.NS.C.8-2` Find distances between points with the same x or y | 6 | ↔️ Across the Axis | When two points share a coordinate, the distance between them is a straight count, even across an axis. |
-| `6.RP.A.1-1` Describe a ratio relationship in words (3 to 2, 3 for every 2) | 6 | 🔴 Marble Ratio Words | A ratio compares two amounts. 3 red to 2 blue means for every 3 red marbles there are 2 blue ones. |
-| `6.RP.A.1-2` Tell part-to-part from part-to-whole ratios | 6 | 🔵 Part or Whole? | Some ratios compare one part with another part. Others compare a part with the whole group. Read which one is asked. |
-| `6.RP.A.1-3` Represent ratios with tape diagrams and double number lines | 6 | 🧃 Juice Tape | A tape diagram shows a ratio with equal-size boxes. Build the recipe one box at a time. |
-| `6.RP.A.2-1` Find the unit rate a/b for a ratio a:b | 6 | 🍏 Price Per Pound | A unit rate tells how much for just ONE. Divide the amount by the number of units. |
-| `6.RP.A.2-2` Use rate language ('per', 'for each') | 6 | 🥣 Per and For Each | Rate language uses per and for each. It always tells what ONE unit gets. |
-| `6.RP.A.3-1` Make tables of equivalent ratios and find missing values | 6 | 🍚 Ratio Table | Every column of a ratio table is the same recipe made bigger. Multiply both amounts by the same number. |
-| `6.RP.A.3-2` Plot ratio pairs on the coordinate plane and compare ratios | 6 | 📈 Ratio Line Up | Plot pairs from a ratio table. Equivalent ratios always fall on one straight line through the origin. |
-| `6.RP.A.3-3` Solve unit price and constant speed problems | 6 | 🥤 Smoothie Run | You run a smoothie stand. Shop smart: find what ONE fruit costs before you buy. |
-| `6.RP.A.3-4` Find a percent of a quantity as a rate per 100 | 6 | 💯 Percent of It | Percent means per hundred. 30% of 50 is 30 for every 100, so it is less than 30. |
-| `6.RP.A.3-5` Find the whole given a part and the percent | 6 | 🧩 Find the Whole | Sometimes you know the part and the percent, and the whole is hidden. Work backward to find it. |
-| `6.RP.A.3-6` Convert measurement units with ratios | 6 | 📏 Unit Swap | A conversion is a ratio. Decide whether you need more of the new unit or fewer, then multiply or divide. |
-| `6.SP.A.1-1` Tell statistical questions from non-statistical ones | 6 | 🚚 Survey Truck | The survey truck collects data. Send it out only for questions whose answers will vary. |
-| `6.SP.A.1-2` Know statistical questions expect variability | 6 | 📋 Will the Answers Vary? | A statistical question expects many different answers. You need data to answer it, because the answers vary. |
-| `6.SP.A.2-1` Describe a distribution by center, spread, and shape | 6 | 📊 Center, Spread, Shape | A set of data has a center, a spread and a shape. Describing all three tells the whole story. |
-| `6.SP.A.2-2` Recognize clusters, gaps, and outliers | 6 | 🔭 Cluster, Break, Outlier | Data often bunches into a cluster. An outlier sits far away from the rest, across an empty stretch. |
-| `6.SP.A.3-1` Know a measure of center summarizes with one number | 6 | 🎯 One Number for the Middle | A measure of center sums up a whole data set with one number. The mean is the fair share, not the most common value. |
-| `6.SP.A.3-2` Know a measure of variability describes spread | 6 | ↔️ How Spread Out? | A measure of spread tells how stretched out the data is. The range is the greatest value minus the least. |
-| `6.SP.A.3-3` Find the mean as a fair share | 6 | 🧱 Level the Towers | The mean is a fair share. Move blocks from tall towers to short ones until every tower is the same height. |
-| `6.SP.B.4-1` Make a dot plot | 6 | ✖️ Dot Plot Builder | A dot plot stacks one mark for each data value above an evenly spaced number line. A value with no data keeps its empty space. |
-| `6.SP.B.4-2` Make a histogram with equal intervals | 6 | 📶 Histogram Bins | A histogram groups data into bins. Every bin must be the same width, and the bars touch. |
-| `6.SP.B.4-3` Make a box plot from the five-number summary | 6 | 🗃️ Build the Box Plot | A box plot shows five numbers. The box holds the middle half of the data: from the first quartile to the third. |
-| `6.SP.B.5-1` Report the number of observations | 6 | 🔢 How Many Observations? | Each data value is one observation. The number of observations is how many values there are, not what they add up to. |
-| `6.SP.B.5-2` Describe what was measured and how | 6 | 🏷️ What Was Measured? | Numbers alone mean little. A good data report says what was measured, how, and in what unit. |
-| `6.SP.B.5-3` Find median, mean, IQR, and mean absolute deviation | 6 | 🪜 Order First, Then Middle | The median is the middle value, but only after the data is put in order. Other measures have their own steps. |
-| `6.SP.B.5-4` Choose measures that fit the shape of the data | 6 | 🏠 Mean or Median? | One extreme value drags the mean far from what is typical. The median stays put, so it fits lopsided data better. |
-| `7.EE.A.1-1` Combine like terms with rational coefficients | 7 | 📦 Crate Count | Each x is a sealed crate of apples. Tidy the dock by counting crates and loose apples separately. |
-| `7.EE.A.1-2` Expand expressions with negative coefficients | 7 | ➖ Negative Outside | A negative in front of a bracket changes the sign of every term inside when you multiply through. |
-| `7.EE.A.1-3` Factor linear expressions (6x + 9 = 3(2x + 3)) | 7 | 🧲 Pull Out the Factor | Factoring is distributing in reverse. Find the number that divides every term and pull it out front. |
-| `7.EE.A.2-1` Explain what an equivalent form reveals (a + 0.05a = 1.05a) | 7 | 🏷️ One Multiplier | A price plus 5% of itself is the same as 1.05 times the price. Rewriting shows the whole change as one multiplication. |
-| `7.EE.A.2-2` Choose a form that answers the question | 7 | 🧰 Best Form for the Job | Two equivalent expressions can tell different stories. Pick the form that shows what the question asks about. |
-| `7.EE.B.3-1` Convert between forms to solve (fractions, decimals, percents) | 7 | 💼 Raise and Discount | Problems mix percents, fractions and decimals. Change them into one form you can compute with. |
-| `7.EE.B.3-2` Estimate to check reasonableness | 7 | 🚪 Does the Estimate Fit? | Round the numbers and work it out in your head. An exact answer far from your estimate needs another look. |
-| `7.EE.B.4-1` Solve px + q = r and p(x + q) = r | 7 | ⚖️ Two-Step Balance | A two-step equation is unwrapped in reverse. Undo the adding or subtracting first, then undo the multiplying. |
-| `7.EE.B.4-2` Compare algebraic and arithmetic solutions | 7 | 🏋️ Two Ways to Solve | A story problem can be solved with an equation or by working backward with arithmetic. Both use the same steps in the same order. |
-| `7.EE.B.4-3` Solve px + q > r | 7 | 🔀 Flip the Sign | Solving an inequality works like solving an equation, with one twist. Multiply or divide by a negative and the sign flips. |
-| `7.EE.B.4-4` Graph and interpret the solution set | 7 | 🎚️ Graph the Solution Set | The solutions of an inequality fill part of the number line. The graph shows where they start and which way they go. |
-| `7.G.A.1-1` Find actual lengths from a scale drawing | 7 | 🏗️ Blueprint Builder | The blueprint is small and the building is big. Use the scale to find each real length. |
-| `7.G.A.1-2` Find actual areas from a scale drawing | 7 | 🗺️ Scale It Squared | On a scale drawing, each side grows by the scale. So the area grows by the scale twice: once for length, once for width. |
-| `7.G.A.1-3` Redraw at a different scale | 7 | 📐 Redraw the Plan | To redraw at a new scale, every length changes by the same factor. Stretch only one side and the shape is no longer the same. |
-| `7.G.A.2-1` Draw triangles from given angle or side measures | 7 | 🥢 Can It Close? | Three sticks make a triangle only if the two shorter ones together are longer than the longest. |
-| `7.G.A.2-2` Know when conditions give one, many, or no triangle | 7 | 🔺 One, Many or None | Three sides pin down exactly one triangle. Three angles pin down the shape but not the size. Some conditions cannot be met at all. |
-| `7.G.A.3-1` Describe 2D shapes from slicing prisms and pyramids | 7 | 🔪 Slice the Solid | Cut straight through a solid and look at the flat face you made. Its shape depends on the solid and on the direction of the cut. |
-| `7.G.A.3-2` Describe slices of cylinders, cones, spheres | 7 | 🥫 Slice the Round Ones | Round solids hide surprising shapes. A can cut level gives a circle, cut straight down gives a rectangle, and cut at a tilt gives an oval. |
-| `7.G.B.4-1` Relate radius, diameter, and circumference | 7 | ⭕ Around the Circle | The diameter goes all the way across a circle. The radius is half of it. The distance around is about 3.14 diameters. |
-| `7.G.B.4-2` Use C = 2(pi)r and A = (pi)r^2 | 7 | 🍕 Circle Formulas | Two formulas, two jobs. C = 2πr measures the edge. A = πr² measures the space inside. |
-| `7.G.B.4-3` Derive the area formula informally | 7 | 🧀 Wedges to Rectangle | Cut a circle into thin wedges and line them up, tips up and tips down. They make a shape that is almost a rectangle. |
-| `7.G.B.5-1` Use supplementary, complementary, vertical, and adjacent angle facts | 7 | 📐 Angle Partners | Some angles come in pairs. Supplementary angles make a straight line, 180°. Complementary angles make a square corner, 90°. Vertical angles are equal. |
-| `7.G.B.5-2` Write and solve equations for unknown angles | 7 | ✏️ Angle Equations | An angle fact turns into an equation. Equal angles go on two sides of the equals sign. Angles on a line add to 180. |
-| `7.G.B.6-1` Find area of composite 2D figures | 7 | 🏠 House Shape Area | A complicated shape is simple shapes joined together. Split it so no piece overlaps, find each area, and add. |
-| `7.G.B.6-2` Find volume of right prisms | 7 | 🧀 Prism Volume: Base First | A prism is its base shape stacked up along its length. Volume is the area of that base times how far it is stacked. |
-| `7.G.B.6-3` Find surface area of prisms and cylinders | 7 | 🎀 Wrap Every Face | Surface area covers every face, including the ones you cannot see from the front. |
-| `7.NS.A.1-1` Know opposites combine to 0 | 7 | 🐸 Zero Pairs | A number and its opposite cancel out. Five steps left and five steps right bring you back to zero. |
-| `7.NS.A.1-2` Show p + q as moving |q| from p on a number line | 7 | 🚤 Deep Dive | Steer the submarine along the number line. Adding a negative number sends it left. |
-| `7.NS.A.1-3` Rewrite subtraction as adding the opposite | 7 | 🔁 Add the Opposite | Subtracting a number is the same as adding its opposite. Change BOTH things: the minus becomes plus, and the number flips sign. |
-| `7.NS.A.1-4` Find distance as absolute value of the difference | 7 | 📍 How Far Apart? | The distance between two numbers is how many steps apart they are. Subtract them, then take the absolute value. |
-| `7.NS.A.1-5` Add and subtract rational numbers fluently | 7 | 🧾 Signed Decimal Sums | Adding two negatives gives a bigger negative. The rule about two negatives making a positive is only for multiplying and for subtracting a negative. |
-| `7.NS.A.2-1` Know the sign rules for multiplication | 7 | ✖️ Sign Rules | When you multiply, matching signs give a positive and different signs give a negative. |
-| `7.NS.A.2-2` Divide integers and know the quotient is rational | 7 | ➗ Dividing Negatives | Negative numbers can be divided just like positives. Sharing a debt of 36 among 9 people gives each a debt of 4. |
-| `7.NS.A.2-3` Use properties to multiply and divide rational numbers | 7 | 🪢 Keep the Sign | When a negative number multiplies a bracket, it multiplies every term inside, sign and all. |
-| `7.NS.A.2-4` Convert fractions to decimals with long division; terminating or repeating | 7 | 🔂 Ends or Repeats? | Divide the upper number by the lower one. Some decimals stop. Others repeat the same digits forever. |
-| `7.NS.A.3-1` Solve real problems with all four operations on rational numbers | 7 | 🤿 Deep Dive Math | Real problems mix operations with negative numbers. Keep track of the sign at every step. |
-| `7.NS.A.3-2` Use estimation to check | 7 | 🧐 Sign and Size Check | Before trusting an answer, estimate. Is the sign sensible? Is the size about right? |
-| `7.RP.A.1-1` Compute unit rates from ratios of fractions | 7 | 🚶 Fraction Speed | A unit rate can come from two fractions. Divide the amount by the time, even when both are fractions. |
-| `7.RP.A.1-2` Interpret the unit rate in context | 7 | 🚿 Rate With Units | A rate is not finished until it has units. Say what is being counted per one of what. |
-| `7.RP.A.2-1` Decide if a relationship is proportional from a table or graph | 7 | 🔬 Line Lab | Test each graph in the lab. Mark only the ones that show a proportional relationship. |
-| `7.RP.A.2-2` Find the constant of proportionality | 7 | 🔑 Find the Constant | In a proportional relationship, y is always the same number times x. That number is k, and k = y ÷ x. |
-| `7.RP.A.2-3` Write equations y = kx | 7 | 🎟️ The y = kx Rule | A proportional relationship is always written y = kx. The constant multiplies. It is never added. |
-| `7.RP.A.2-4` Explain what (0,0) and (1, r) mean on the graph | 7 | 📈 Read the Rate Graph | On the graph of a proportional relationship, two points are special: (0, 0) and (1, r). The r is the unit rate. |
-| `7.RP.A.3-1` Solve percent increase and decrease problems | 7 | 📉 Percent Change | Percent change compares how much something changed with where it STARTED. Always divide by the original amount. |
-| `7.RP.A.3-2` Solve tax, tip, discount, interest problems | 7 | 🧥 Tip, Tax, Discount | A percent off is a percent OF the price, not that many dollars. Find the percent amount first, then add or subtract it. |
-| `7.RP.A.3-3` Find percent error | 7 | 🎯 Percent Error | Percent error tells how far off an estimate was, compared with the ACTUAL value. |
-| `7.SP.A.1-1` Know a sample can represent a population | 7 | 🗳️ Who Did You Ask? | A sample stands in for a whole population only if it looks like that population. Who you ask matters more than how many. |
-| `7.SP.A.1-2` Know random sampling gives representative samples | 7 | 🎩 Random Beats Convenient | Random sampling gives every member the same chance of being picked. That is what makes a sample trustworthy. |
-| `7.SP.A.2-1` Estimate a population value from a sample | 7 | 🎒 Scale Up the Sample | A random sample is a small copy of the population. The fraction in the sample is your best guess for the fraction in the whole group. |
-| `7.SP.A.2-2` Use multiple samples to judge variation | 7 | 🎲 Samples Wobble | Two random samples from the same population rarely match exactly. A little wobble is normal and expected. |
-| `7.SP.B.3-1` Judge overlap of two distributions | 7 | 🏀 How Much Overlap? | Two groups can have different averages and still overlap a lot. It depends on how spread out each group is. |
-| `7.SP.B.3-2` Express the difference in centers as a multiple of spread | 7 | 📏 How Many Spreads Apart? | To judge how different two groups are, measure the distance between their centers in units of spread. |
-| `7.SP.B.4-1` Use measures of center and variability to compare two samples | 7 | 🏫 Compare Two Groups | To compare two groups fairly, use a measure of center and a measure of spread. One standout value proves little. |
-| `7.SP.B.4-2` Draw informal conclusions | 7 | ⚖️ Fair Conclusion? | Data supports some conclusions and not others. A tiny difference from a small sample does not prove much. |
-| `7.SP.C.5-1` Express probability as a number from 0 to 1 | 7 | 🔴 Marble Bag | Reach into the bag without looking. Say the chance of pulling out a red marble. |
-| `7.SP.C.5-2` Interpret near 0, near 1/2, near 1 | 7 | 🌦️ Chance Scale | Probability runs from 0 to 1. Near 0 is unlikely, near 1 is likely. Only exactly 0 is impossible. |
-| `7.SP.C.6-1` Estimate probability from long-run frequency | 7 | 🎡 Long Run Chance | Do something many times and count. The fraction of times an outcome happens is a good estimate of its probability. |
-| `7.SP.C.6-2` Predict frequencies from probabilities | 7 | 🔮 Expect About How Many? | A probability lets you predict about how often something will happen in many tries. It never says what the very next try will be. |
-| `7.SP.C.7-1` Build a uniform model (equally likely outcomes) | 7 | 🎲 Equally Likely | When every outcome is equally likely, probability is a count: outcomes you want over all outcomes. |
-| `7.SP.C.7-2` Build a model from observed frequencies | 7 | 🪙 Let the Data Decide | Some things are not fair. For a bent coin or a lopsided spinner, build the probability model from what actually happened. |
-| `7.SP.C.7-3` Compare theoretical and experimental results | 7 | 🧪 Chance or Problem? | Experiments never match the theory exactly. Small differences are chance. Huge differences mean the model may not fit. |
-| `7.SP.C.8-1` Know a compound probability is the fraction of outcomes in the sample space | 7 | 🪙 Count the Outcomes | For two things happening together, list every combined outcome. The probability is the fraction of the list you want. |
-| `7.SP.C.8-2` List sample spaces with tables and tree diagrams | 7 | 📝 List Them All | A sample space lists every possible outcome. Order matters: heads then tails is not the same as tails then heads. |
-| `7.SP.C.8-3` Design simulations for compound events | 7 | 🌧️ Design a Simulation | A simulation acts out a chance situation with coins, dice or spinners. Run it many times to estimate a probability. |
-| `8.EE.A.1-1` Apply product and quotient rules | 8 | 🗼 Power Towers | Each power is a tower of the same factor. Stack or cut towers and name the new height. |
-| `8.EE.A.1-2` Use zero and negative exponents | 8 | 🔻 Zero and Negative Powers | Each step down in the exponent divides by the base. Keep stepping past 1 and you get fractions, never negative numbers. |
-| `8.EE.A.2-1` Solve x^2 = p and x^3 = p | 8 | 🟦 Both Square Roots | Two different numbers square to the same thing. Both 7 and −7 give 49, so x² = 49 has two solutions. |
-| `8.EE.A.2-2` Know perfect squares and cubes | 8 | 🧱 Root Finder | A square root asks which number times itself makes this. It is not the same as halving. |
-| `8.EE.A.3-1` Write very large and small numbers in scientific notation | 8 | 🔬 Scientific Notation | Scientific notation writes huge and tiny numbers as a number from 1 up to 10, times a power of 10. |
-| `8.EE.A.3-2` Compare quantities as multiples of powers of 10 | 8 | 🪐 How Many Times as Large? | To compare numbers in scientific notation, divide the first factors and compare the powers of 10. The powers matter most. |
-| `8.EE.A.4-1` Multiply and divide in scientific notation | 8 | 🚀 Multiply the Powers | To multiply in scientific notation, multiply the first factors and add the exponents. To divide, divide and subtract. |
-| `8.EE.A.4-2` Add and subtract in scientific notation | 8 | 🛰️ Match the Powers First | You can only add numbers in scientific notation when their powers of 10 match. Rewrite one of them first. |
-| `8.EE.A.4-3` Read calculator scientific notation (E notation) | 8 | 🖩 Calculator E | A calculator shows scientific notation with an E. The number after E is the power of 10. |
-| `8.EE.B.5-1` Graph proportional relationships and read the unit rate as slope | 8 | ⛰️ Unit Rate Is the Slope | On the graph of a proportional relationship, the steepness of the line is the unit rate. Slope is rise over run. |
-| `8.EE.B.5-2` Compare proportional relationships given in different forms | 8 | 🏎️ Which Is Faster? | One rate is an equation, the other is a sentence. Turn both into the same kind of unit rate before you compare. |
-| `8.EE.B.6-1` Use similar triangles to show slope is constant | 8 | 📐 Same Slope Everywhere | Pick any two points on a line and draw the slope triangle. Big or small, the triangles are similar, so rise over run never changes. |
-| `8.EE.B.6-2` Derive y = mx for lines through the origin | 8 | 🎯 Lines Through the Origin | A line through the origin is a proportional relationship. Its equation is y = mx, where m is the slope. |
-| `8.EE.B.6-3` Derive y = mx + b for lines with intercept b | 8 | 📈 Slope and Intercept | In y = mx + b, the m is the slope and the b is where the line crosses the y-axis. |
-| `8.EE.C.7-1` Know equations can have one, infinitely many, or no solutions | 8 | 🧮 One, None or All | Most equations have one solution. Some have none, and some are true for every number. |
-| `8.EE.C.7-2` Solve equations with variables on both sides | 8 | ⚖️ x on Both Sides | When x is on both sides, take the same amount of x off each pan. Whatever you do to one side, do to the other. |
-| `8.EE.C.7-3` Solve equations needing distribution and combining like terms | 8 | 🧩 Distribute, Combine, Solve | Longer equations need tidying first. Multiply through the brackets, gather like terms, and then solve. |
-| `8.EE.C.7-4` Solve equations with fraction and decimal coefficients | 8 | 🧹 Clear the Fractions | Fractions in an equation can be cleared by multiplying EVERY term by the denominator. Miss a term and the scale tips. |
-| `8.EE.C.8-1` Know a solution is where two lines intersect | 8 | ✖️ Where the Lines Meet | A system is two equations at once. Its solution is the one point that sits on both lines. |
-| `8.EE.C.8-2` Solve systems by graphing and estimation | 8 | 📉 Graph to Solve | To solve a system by graphing, draw both lines carefully and read where they cross. |
-| `8.EE.C.8-3` Solve systems by substitution and elimination | 8 | 🔄 Swap It In | If one equation says what y equals, put that in place of y in the OTHER equation. Then there is only x to solve for. |
-| `8.EE.C.8-4` Write and solve systems from word problems | 8 | 🎟️ Ticket Booth System | A story with two unknowns needs two equations: one counts things, the other counts money. |
-| `8.F.A.1-1` Know a function gives exactly one output per input | 8 | 🥤 Snack Machine | A good snack machine gives one sure snack for each button. Pick the machines that work. |
-| `8.F.A.1-2` Tell functions from non-functions in tables and graphs | 8 | 🎰 One Output Each | A function gives each input exactly one output. Two inputs may share an output, but one input can never have two. |
-| `8.F.A.2-1` Compare rates of change across tables, graphs, equations, words | 8 | 🏁 Which Changes Faster? | A rate of change tells how much y grows for each step of x. It can be read from an equation, a table or a sentence. |
-| `8.F.A.2-2` Compare initial values | 8 | 🚦 Who Starts Higher? | The initial value is where a function starts: its output when x is 0. Do not mix it up with the rate. |
-| `8.F.A.3-1` Know y = mx + b graphs as a line | 8 | 〰️ Line or Curve? | An equation of the form y = mx + b always graphs as a straight line. An x with an exponent bends the graph. |
-| `8.F.A.3-2` Give examples of nonlinear functions | 8 | 🎢 Bends in the Path | Not every function is a line. If equal steps across give unequal steps up, the graph bends. |
-| `8.F.B.4-1` Find rate of change and initial value from two points or a table | 8 | 🧗 Rate From Two Points | Two points are enough to find a rate of change. Divide the change in y by the change in x. |
-| `8.F.B.4-2` Write a linear function from a description | 8 | 🔧 Story to Function | A fee plus a rate makes a linear function. The amount per hour multiplies x. The one-time amount stands alone. |
-| `8.F.B.4-3` Interpret rate and initial value in context | 8 | 💬 What the Numbers Mean | Every number in a linear model means something in the story. Say it with its units. |
-| `8.F.B.5-1` Describe where a graph increases, decreases, or stays constant | 8 | 🚶 Read the Story Graph | A distance-time graph is not a picture of a hill. Going up means getting farther away. Flat means standing still. |
-| `8.F.B.5-2` Sketch a graph from a story | 8 | ✏️ Sketch the Story | Turn a story into a graph. Across is time. Up is distance from home. Mark the moments when something changes. |
-| `8.G.A.1-1` Know rigid motions keep lines and lengths | 8 | 🗝️ Move Makers | The key must stay exactly its size to fit the lock. Sort the moves that keep it that way. |
-| `8.G.A.1-2` Know rigid motions keep angle measures | 8 | 🪞 Angles Stay Put | Slides, flips and turns move a figure without bending it. Every angle keeps its exact measure. |
-| `8.G.A.1-3` Know parallel lines stay parallel | 8 | 🛤️ Still Parallel | Slide, flip or turn a pair of parallel lines and they stay parallel. Test it yourself. |
-| `8.G.A.2-1` Show two figures are congruent with a sequence of rigid motions | 8 | 🧩 Same Size, Same Shape | Two figures are congruent if slides, flips and turns can carry one exactly onto the other. |
-| `8.G.A.2-2` Describe the sequence precisely | 8 | 🧭 Name the Move | Saying a shape moved is not enough. Name the motion exactly: how far, which way, or over which line. |
-| `8.G.A.3-1` Find coordinates after translations and reflections | 8 | 📍 Slide and Flip Points | A translation adds to the coordinates. Left and right change x. Up and down change y. A reflection flips one sign. |
-| `8.G.A.3-2` Find coordinates after rotations | 8 | 🔄 Quarter Turns | A quarter turn counterclockwise about the origin sends (x, y) to (−y, x). The point swings to the next quadrant on the left. |
-| `8.G.A.3-3` Find coordinates after dilations | 8 | 🔍 Stretch From the Origin | A dilation from the origin multiplies both coordinates by the scale factor. The point moves out along a straight ray. |
-| `8.G.A.4-1` Show figures are similar with rigid motions and dilations | 8 | 🔎 Congruent or Just Similar? | Similar figures have the same shape. They may be different sizes. A dilation changes size and keeps shape. |
-| `8.G.A.4-2` Describe the sequence of transformations | 8 | 📏 Do Not Skip the Dilation | When two similar figures are different sizes, a dilation has to be part of the story. Then a rigid motion puts it in place. |
-| `8.G.A.5-1` Explain the triangle angle sum | 8 | 🔺 Triangle Angle Sum | Tear off the three corners of any triangle and they line up into a straight angle. The total is always 180°. |
-| `8.G.A.5-2` Use angles formed by parallel lines and a transversal | 8 | 🛤️ Parallel Line Angles | When a line crosses two parallel lines, it makes the same set of angles at both crossings. Only two sizes appear, and they add to 180°. |
-| `8.G.A.5-3` Use AA to show triangles are similar | 8 | 👯 Two Angles Are Enough | If two angles of one triangle match two angles of another, the third angles match as well. The triangles are similar. |
-| `8.G.B.6-1` Explain a proof of the Pythagorean Theorem | 8 | 🟧 Squares on the Sides | Build a square on each side of a right triangle. The two smaller squares together cover exactly as much as the big one. |
-| `8.G.B.6-2` Explain the converse | 8 | 📐 Is It a Right Triangle? | The theorem works backward too. If the two shorter sides squared add up to the longest side squared, the triangle has a right angle. |
-| `8.G.B.7-1` Find a missing side of a right triangle | 8 | 🪜 Find the Missing Side | With two sides of a right triangle you can find the third. Add the squares to find the longest side. Subtract to find a leg. |
-| `8.G.B.7-2` Use it in 3D problems | 8 | 📦 Corner to Corner | The longest stick that fits in a box runs corner to opposite corner. Find it with two right triangles: one on the floor, one standing up. |
-| `8.G.B.8-1` Draw a right triangle between two points | 8 | 📍 Triangle Between Points | Any two points on the grid are the ends of a slanted line. Draw a right triangle under it and its legs follow the grid. |
-| `8.G.B.8-2` Apply the theorem to find distance | 8 | 🧭 Distance on the Grid | The distance between two points is the longest side of the right triangle between them. Square the legs, add, and take the root. |
-| `8.G.C.9-1` Use V = (pi)r^2h for cylinders | 8 | 🥫 Fill the Can | A cylinder is a circle stacked up. Its volume is the area of the circle times the height. Use the radius, not the diameter. |
-| `8.G.C.9-2` Use V = 1/3(pi)r^2h for cones | 8 | 🍦 Cone Is a Third | A cone holds exactly one third of the cylinder it fits inside. Three cones of water fill the can. |
-| `8.G.C.9-3` Use V = 4/3(pi)r^3 for spheres | 8 | 🏀 Volume of a Ball | A sphere fills space in three directions, so its radius is cubed, not squared. |
-| `8.NS.A.1-1` Know irrational numbers have non-repeating decimals | 8 | ♾️ Rational or Irrational? | A rational number can be written as a fraction. Its decimal ends or repeats. An irrational number goes on forever with no repeating pattern. |
-| `8.NS.A.1-2` Convert repeating decimals to fractions | 8 | 🔁 Repeating to Fraction | Every repeating decimal is a fraction in disguise. One digit repeating forever is that digit over 9. |
-| `8.NS.A.2-1` Estimate square roots between whole numbers | 8 | 🌻 Square Garden | Lay a square garden from a pile of tiles. Find the biggest whole side that the pile can cover. |
-| `8.NS.A.2-2` Place irrational numbers on a number line | 8 | 🌱 Roots on the Line | An irrational number still has an exact place on the number line. Estimate it to see where it sits. |
-| `8.SP.A.1-1` Make scatter plots for two variables | 8 | 🔵 Scatter Plot Maker | A scatter plot shows two measurements for each person as one dot. The dots stay separate. Together they show a pattern. |
-| `8.SP.A.1-2` Describe association: positive, negative, none, linear, nonlinear | 8 | 🌱 Scatter Garden | Each dot is a plant: water along the bottom, height up the side. Sort the plots by their trend. |
-| `8.SP.A.1-3` Identify clusters and outliers | 8 | 🛸 Spot the Stray Dot | Most dots in a scatter plot follow a pattern. An outlier sits far away from the pattern. |
-| `8.SP.A.2-1` Draw a line that fits the data informally | 8 | 📏 Fit the Line | A line of fit runs through the middle of the cloud of dots, with about as many above as below. It does not have to touch any dot. |
-| `8.SP.A.2-2` Judge how well the line fits | 8 | 🎯 How Good Is the Fit? | A line fits well when the dots hug it. Forcing the line through the origin, or leaving dots far away, makes a poor fit. |
-| `8.SP.A.3-1` Predict with the equation of a linear model | 8 | 🔮 Predict With the Model | A linear model is a rule for predicting. Put the input where it belongs in the equation and work it out. |
-| `8.SP.A.3-2` Interpret slope and intercept in context | 8 | 💡 Slope and Start in Context | In a model, the slope tells how much the output changes for each extra unit of input. The intercept is the output at zero. |
-| `8.SP.A.4-1` Make two-way frequency tables | 8 | 🧮 Two-Way Table Totals | A two-way table sorts people by two questions at once. Row totals go at the end of rows. Column totals go under columns. |
-| `8.SP.A.4-2` Use relative frequencies to find associations | 8 | 📊 Compare the Percents | To see whether two things are linked, compare percents, not counts. A bigger group can have more people and still a smaller share. |
+| `GA-K-MDR.7.3-1` Answer questions using a simple graph or sorted objects | K | 🍌 Claw Machine: Ask the Graph | Kids picked their favorite snack. Read the graph and pack the drawer! |
+| `GA-K-NR.1.4-1` Identify pennies, nickels, and dimes by look | K | 🫧 Coin Wash: Who Is Under the Mud? | Raccoon's wash is full of muddy coins. Rub off the mud and see who is hiding! |
+| `GA-K-NR.1.4-2` Know the name and value of each coin | K | 🪙 Coin Wash: The Coin Scale | The old scale has one coin on it. Pile up pennies until both sides are worth the same. |
+| `GA-K-PAR.6.1-1` Find the unit that repeats (AB, ABB, ABC) | K | 🥁 Monster Band: Find the Loop | The monsters play the same piece again and again. Rope that piece and hear if it fits! |
+| `GA-K-PAR.6.1-2` Extend and create repeating patterns with shapes and numbers | K | 🎷 Monster Band: Keep It Going | The band stops in the middle of a song! Send the right players so the beat goes on. |
+| `GA-K-PAR.6.2-1` Describe the order of daily events with time words | K | 🌞 Cuckoo Village: Day by Day | Bear's day is all mixed up! Hang every picture where it belongs. Then start the day. |
+| `K.CC.A.1-1` Say the counting sequence 1 to 20 without skipping | K | 🦕 Dino Parade: One to Twenty | Baby dinos hatch and march in counting order. Tap the eggs one by one. Do not skip anybody! |
+| `K.CC.A.1-2` Count by ones from 20 to 100, crossing each decade | K | 🥚 Dino Parade: A New Ten | Turn two number wheels and hatch the next dino. After 9 ones comes a brand new ten! |
+| `K.CC.A.1-3` Count by tens to 100 | K | 🍿 Popcorn Boxes: Count by Tens | Bear's popcorn cart fills ten at a time. Count by tens and light up the fair! |
+| `K.CC.A.2-1` Start counting forward from a given number instead of 1 | K | 🐢 Dino Parade: Turtle Stones | Baby dino wants to cross the river. The turtles are stepping stones. Keep counting from where she is! |
+| `K.CC.A.2-2` Count forward across a decade from a given start (e.g. from 37 to 43) | K | 🎨 Dino Parade: Paint the Tens | The rain washed off some numbers! Paint the tens back on, so the dinos count in order. |
+| `K.CC.A.3-1` Recognize numerals 0 to 20 | K | 🚩 Sky Writer: Hang the Number | The plane pulls a rope of flags. Hang the number the rabbit calls! |
+| `K.CC.A.3-2` Write numerals 0 to 20 | K | ✈️ Sky Writer: Smoke Numbers | Write big numbers in the sky with smoke. The whole valley is watching! |
+| `K.CC.A.3-3` Match a numeral to a set of objects, including 0 for an empty set | K | 🐚 Pearl Divers: Hungry Clams | Each clam wants just as many pearls as its number says. And 0 wants none at all! |
+| `K.CC.B.4-1` Touch each object exactly once while saying one number name | K | 🦆 Duck Pond Hats: One Hat Each | Every duck wants one hat. Tap each duck just once, and count them all! |
+| `K.CC.B.4-2` Know the last number said tells how many are in the set | K | 🍪 Duck Pond Hats: Cookie Count | Frog bakes one cookie for each duck. Count the ducks with hats, then show him how many! |
+| `K.CC.B.4-3` Understand the count stays the same no matter the order or arrangement | K | 🌬️ Duck Pond Hats: Windy Day | Whoosh! Blow the ducks around the pond. Their hats fly off. How many new hats do they need? |
+| `K.CC.B.4-4` Know each next number is one more | K | 🎩 Duck Pond Hats: One More Hat | These ducks love tall hats. Each one wants one more than the last. Or one less! |
+| `K.CC.B.5-1` Count up to 20 objects in a line, array, or circle | K | 🐜 Bug Picnic: Big Picnic | So many bugs came! One treat for each. Then everybody rides home on Wiggle the caterpillar. |
+| `K.CC.B.5-2` Count up to 10 scattered objects by keeping track of what is counted | K | 🐜 Bug Picnic: One Treat Each | The bugs are hungry! One treat for each. Then they all ride home on Wiggle the caterpillar. |
+| `K.CC.B.5-3` Count out a requested number of objects from a larger group | K | 🦔 Firefly Night: Wake Just Enough | Hedgehog wants a night light. Wake up just enough fireflies, then stop! |
+| `K.CC.C.6-1` Compare groups by matching objects one to one | K | 🐜 Bug Picnic: Same on Both Blankets | The bugs want to dance! Give everybody one partner, so nobody is left over. |
+| `K.CC.C.6-2` Compare groups by counting each | K | 👑 Pearl Divers: Line Them Up | Huge pearls here, tiny pearls there. Line them up one by one, then crown the clam with more! |
+| `K.CC.C.6-3` Use the words more, fewer, and the same | K | 🧸 Claw Machine: More, Fewer, Same | Captain Pinch wants more ducks. No, fewer! Can the claw keep up? |
+| `K.CC.C.7-1` Use counting order to tell which number is greater | K | 🐡 Pearl Divers: Counting Rope | Two puffer fish shout two numbers. Dive down the rope to the greater one. Do not trust the big fish! |
+| `K.CC.C.7-2` Compare numerals by picturing the amounts | K | 🏰 Pearl Divers: Two Towers | Two numbers, two glass towers. Fill each with that many pearls, then crown the greater one! |
+| `K.G.A.1-1` Name shapes seen in everyday objects | K | 📷 Shape Safari: Photo Album | Ride through the valley with a camera. Snap real things that have the right shape! |
+| `K.G.A.1-2` Use position words: above, below, beside, in front of, behind, next to | K | 🐭 Hide and Squeak: Where Is the Mouse? | The cat is asleep. Put every mouse in the place on its card before she opens one eye! |
+| `K.G.A.2-1` Name a shape regardless of size | K | 🦖 Shape Muncher: Big and Small | The muncher eats just one shape. Feed it every one, big or tiny! |
+| `K.G.A.2-2` Name a shape regardless of orientation | K | 🐸 Shape Muncher: Any Way Up | Some shapes are turned around! Feed the muncher every one that matches. |
+| `K.G.A.3-1` Tell flat shapes from solid shapes | K | 🐻 Shape Muncher: Flat or Solid | Some shapes are flat. Some are solid! Feed the muncher the right kind. |
+| `K.G.A.3-2` Name common solids: cube, cone, cylinder, sphere | K | 🦖 Shape Muncher: Name the Solids | Today the muncher eats solid shapes only. A cube is not a square! |
+| `K.G.B.4-1` Count sides and corners of shapes | K | 🔥 Camp Sticks: Toast Every Corner | Every corner needs one marshmallow. Every side needs one stick. How many should we bring? |
+| `K.G.B.4-2` Describe how two shapes are alike and different | K | 🔎 Shape Safari: Binoculars | Two shapes sit in the binoculars. Hang each clue where it is true: on one, or on both! |
+| `K.G.B.5-1` Build shapes from sticks and clay | K | 🍡 Camp Sticks: Close the Chain | Join sticks with marshmallows. Curl the chain until its two ends meet. Then it toasts! |
+| `K.G.B.5-2` Draw shapes with the right number of sides | K | ⛺ Camp Sticks: Pull the Rope Tight | Make a picnic cloth from a loop of rope. Hook the corners, then pull the sides straight! |
+| `K.G.B.6-1` Combine two shapes to make a new shape | K | 🧸 Block Zoo: Two Make One | The block animal has an empty tummy! Fill it with triangle blocks. |
+| `K.G.B.6-2` Fill an outline with smaller shapes | K | 🐻 Block Zoo: No Holes | Use square blocks and triangle blocks. Leave no holes! |
+| `K.MD.A.1-1` Name attributes like length, height, and weight | K | 🐊 Seesaw Park: Long, Tall or Heavy? | The park animals want to be measured. Pull a ribbon, lift a pole, or stack stones on the seesaw! |
+| `K.MD.A.1-2` Describe several attributes of one object | K | 🪣 Seesaw Park: What Can We Measure? | Lost things sit on the old stump. Drag tools onto them. Which tools can give a number? |
+| `K.MD.A.2-1` Line up ends to compare which is longer or taller | K | 🐱 Nap Time: Start at the Nose | The pet is not at the edge of the mat! Find its nose and start there. |
+| `K.MD.A.2-1` Line up ends to compare which is longer or taller | K | 👑 Seesaw Park: A Fair Start | Who is the longest caterpillar? Some of them start ahead! Line them all up, then give the crown. |
+| `K.MD.A.2-2` Compare weights by holding or using a balance | K | 🐘 Seesaw Park: Which Is Heavier? | The elephant pulls heavy things. The balloons lift light things. Weigh each parcel on the seesaw first! |
+| `K.MD.A.2-3` Use comparison words: longer, shorter, heavier, lighter | K | 🐛 Seesaw Park: Longer or Shorter? | Stretch the caterpillars and load the seesaw. Then hang the word flags! |
+| `K.MD.B.3-1` Sort objects into given categories | K | 🛰 Space Junk Sort: Keep the Rule | The planet is a mess! Throw the junk to the hungry rockets. The sign shows what each one eats. |
+| `K.MD.B.3-2` Count how many are in each category | K | 🐸 Claw Machine: Count Each Column | Some prizes are still loose! Put them away, then count every column. |
+| `K.MD.B.3-3` Order categories by count (most to fewest) | K | 🤖 Space Junk Sort: Which Has Most? | Throw the junk to the hungry rockets. Then crown the one that ate the most! |
+| `K.NBT.A.1-1` Show a teen number as a full ten frame plus extra ones | K | ✨ Firefly Night: Teen Numbers | Catch fireflies to light the meadow. The lantern holds ten. The rest go in the jar! |
+| `K.NBT.A.1-2` Write a teen number as 10 + ones (16 = 10 + 6) | K | 🏮 Firefly Night: Ten Plus Some | Dark flowers are waiting for light. Hang a lantern, then catch the rest! |
+| `K.NBT.A.1-3` Build a teen number from a ten and ones | K | 📦 Moving Day: Teen Numbers | Toys on the move! Pack ten in one box. Then lay the little number on the zero and see the teen number. |
+| `K.OA.A.1-1` Act out putting together and taking apart with objects or fingers | K | 🐟 Penguin Slide: Lunch on the Ice | Penguins slide on and splash off. Then it is lunch time: one fish each! |
+| `K.OA.A.1-2` Show addition and subtraction with drawings | K | ✏️ Penguin Slide: Snow Drawings | Draw the penguins in the snow. Did some swim away? Cross them out! |
+| `K.OA.A.1-3` Connect an action to a simple expression like 3 + 2 | K | 🧊 Penguin Slide: Bump and Break | The sign says plus? Push the ice together. Minus? Break a piece off! |
+| `K.OA.A.2-1` Solve 'add to' and 'take from' problems with objects or drawings | K | 🚌 Bus Stop: Hop On, Hop Off | You drive the bus! Riders hop on and off. |
+| `K.OA.A.2-2` Solve 'put together' problems (total unknown) | K | 🎭 Story Stage: Put Together | Some puppets are on stage. More are coming. Act it out and see how many there are. |
+| `K.OA.A.2-3` Retell what is happening in the story before solving | K | 📖 Penguin Slide: Tell It Again | Grandma penguin tells a story. Put her pictures in the book: first, then, now! |
+| `K.OA.A.3-1` Find one way to split a number into two parts with objects | K | 🦭 Bo and Flo: Share the Balls | Bo and Flo juggle on the pier. Flick the balls to them and find new ways to share! |
+| `K.OA.A.3-1` Find one way to split a number into two parts with objects | K | 🦭 Seal Show: Toss the Rest | Two seals share the balls. One seal has some already. Toss the rest to the other one! |
+| `K.OA.A.3-2` Find several ways to split the same number (5 = 4 + 1 = 3 + 2) | K | 🐞 Ladybug Spots: A New Way | Both wings are empty! Make the number, then make it a new way. |
+| `K.OA.A.3-3` Record splits with a drawing or equation | K | 📝 Seal Show: Make a Poster | Share the balls between two seals any way you like. Then make the number cards match! |
+| `K.OA.A.3-3` Record splits with a drawing or equation | K | 🦭 Bo and Flo: Light the Sign | The big sign tells the seals what to do. Turn the numbers and switch on the lights! |
+| `K.OA.A.4-1` Use a ten frame to find how many more make 10 | K | 🌙 Firefly Night: Fill the Ten | The lantern shines when all ten spots are full. Catch just enough fireflies! |
+| `K.OA.A.4-2` Find the number that makes 10 with any number 1 to 9 | K | 🍓 Hedgehog Roll: Ten for the Picnic | Ten plates, and Prickles has only a few berries. Roll through the rest! |
+| `K.OA.A.4-2` Find the number that makes 10 with any number 1 to 9 | K | 🧀 Hide and Squeak: Ten Mice | Ten mice live here, but you only see some of them. Put out one cheese for each hiding mouse! |
+| `K.OA.A.4-2` Find the number that makes 10 with any number 1 to 9 | K | 🦋 Ladybug Spots: Make Ten | Every ladybug here wants 10 spots. How many more does she need? |
+| `K.OA.A.5-1` Know addition facts within 5 without counting every object | K | 🎩 Bo and Flo: Pups and the Hat | Two balls and three balls go in the magic hat. Call one pup to catch each ball! |
+| `K.OA.A.5-1` Know addition facts within 5 without counting every object | K | 📯 Seal Show: Honk Honk | Honk once for every ball. But look out: big hats drop on top of them! |
+| `K.OA.A.5-2` Know subtraction facts within 5 | K | 🦭 Bo and Flo: Hop Down, Bo! | Bo hops down the stairs and drops a ball with every hop. Put his pillow where he lands! |
+| `K.OA.A.5-2` Know subtraction facts within 5 | K | 🥁 Seal Show: Hop Back | A seal sits high up on a drum. Hop it back down. Then guess where it will land! |
+| `1.G.A.1-1` Tell defining attributes (3 sides, closed) from non-defining ones (color, size) | 1 | 🦊 Shape Muncher: The Real Ones | Careful! Some plates only look right. Feed the muncher the real ones. |
+| `1.G.A.1-1` Tell defining attributes (3 sides, closed) from non-defining ones (color, size) | 1 | 👾 Teach Bobo: What Is a Triangle? | Baby monster Bobo thinks all triangles are red. You are his teacher! Feed him shapes, then test him. |
+| `1.G.A.1-2` Build and draw shapes with given attributes | 1 | 🌟 Camp Sticks: Star Shapes | Draw lines from star to star. Close the shape and a star friend wakes up! |
+| `1.G.A.2-1` Combine 2D shapes into a composite shape | 1 | 🎭 Shadow Puppets: Shapes in Shapes | The tent is dark and the crowd is waiting. Fill each outline with shapes and the shadow wakes up! |
+| `1.G.A.2-2` Combine 3D shapes into a composite shape | 1 | 🏰 Shadow Puppets: Hidden Blocks | Luna covered her block towers with clay. Which solid blocks are hiding inside? Build them again! |
+| `1.G.A.3-1` Split circles and rectangles into 2 and 4 equal shares | 1 | 🍉 Melon Ninja: Fair Shares | Hungry guests sit on springs. Slice the melon into equal shares, or somebody goes boing! |
+| `1.G.A.3-2` Use words: halves, fourths, quarters, half of | 1 | 😋 Melon Ninja: Half and Quarter | Momo the monster is hungry. He only says a word: half, fourth or quarter. Slice and feed him! |
+| `1.G.A.3-3` Know more equal shares means smaller shares | 1 | 🥝 Melon Ninja: The Melon Press | The melon press can cut 2, 3, 4 or more equal shares. Which cut gives a bigger share? Weigh it! |
+| `1.MD.A.1-1` Order three objects by length | 1 | 🐍 Snake Salon: Line Up the Tails | Three snakes want the right couch. Pull the tails to the wall, then see who is long! |
+| `1.MD.A.1-2` Compare two lengths using a third object | 1 | 🎀 Snake Salon: The Traveling Ribbon | Shh! Two snakes sleep far apart. A ribbon can travel. Find out who is longest! |
+| `1.MD.A.2-1` Lay units end to end with no gaps or overlaps | 1 | 🐶 Nap Time: Squish Together | Teddy laid the pillows apart! Push them together so nobody gets cold. |
+| `1.MD.A.2-2` Count the units to give a length | 1 | 💤 Nap Time: Nose to Tail | A very long pet wants to lie down! Lay pillows from its nose to its tail. |
+| `1.MD.A.2-3` Use same-size units only | 1 | 🪮 Snake Salon: Fair Combs | Big combs, small combs, what a mess! Measure each snake with combs of one size. |
+| `1.MD.B.3-1` Read the hour on an analog clock | 1 | 🕰 Cuckoo Village: Call the Hour | Kiki the cuckoo cannot see her own clock. Read it for her and pull the chain! |
+| `1.MD.B.3-2` Read half past the hour | 1 | 🌇 Cuckoo Village: Half Past | Kiki also calls once when the long hand is half way round. Help her find half past! |
+| `1.MD.B.3-3` Match analog and digital times | 1 | ⛄ Cuckoo Village: Hands and Numbers | Snow blew all the number signs off the clock houses. Hang each one back on the right clock! |
+| `1.MD.C.4-1` Sort data into up to 3 categories | 1 | 🐶 Claw Machine: One Place for Everything | What a mess in the pit! Find the right column for every prize. |
+| `1.MD.C.4-2` Answer how many in each and in all | 1 | 🍇 Claw Machine: Tip It All In | Tip the columns into the tray and count. But which ones does the Captain want? |
+| `1.MD.C.4-3` Compare categories (how many more or less) | 1 | 🕹️ Claw Machine: Lift Off the Extras | Two columns, not the same! Lift off the extra ones to see how many more. |
+| `1.NBT.A.1-1` Count to 120 from any starting number | 1 | 🧺 Dino Parade: Berry Baskets | Each new dino carries one more berry. Ten berries fill a basket. Ten baskets fill a crate! |
+| `1.NBT.A.1-2` Read and write numerals to 120 | 1 | ☁️ Sky Writer: Park on the Zeros | Slide a gold cloud onto a big white one. Can the valley read your number? |
+| `1.NBT.A.1-3` Represent a number of objects with a numeral | 1 | 🪿 Sky Writer: Flocks of Ten | Geese fly in flocks of ten. Land them on the clouds and the plane writes how many! |
+| `1.NBT.B.2-1` Think of 10 ones as one ten | 1 | 🚚 Moving Day: Same Toys, Fewer Boxes | Sam's truck broke down! Carry all the toys to your truck. It has room for one box fewer, but nobody may stay there. |
+| `1.NBT.B.2-2` Know 11 to 19 are a ten and some ones | 1 | 🌟 Firefly Night: Digit Lights | Two digits glow in the sky. Give each one the light it is worth! |
+| `1.NBT.B.2-3` Know 10, 20, ..., 90 are groups of tens with 0 ones | 1 | 📦 Popcorn Boxes: Tens and No Ones | Here comes the popcorn! Set out the boxes before it pours, or it will flood. |
+| `1.NBT.B.2-4` Name the value of each digit in a two-digit number | 1 | 🐸 Hotel Elevator: Find the Room | Take the snack to the right room! The first digit is the floor. |
+| `1.NBT.B.3-1` Compare tens first, then ones | 1 | 🦊 Digit Duel: Tens First | A duel on the beach! Send two of your three cards to beat Rex the dinosaur. |
+| `1.NBT.B.3-2` Use the symbols >, =, < correctly | 1 | 🐊 Croc Canal: Open Wide! | Pickle is a baby croc with no teeth yet. Open her mouth to the bigger pile of fish! |
+| `1.NBT.C.4-1` Add a two-digit and a one-digit number | 1 | 🐝 Honey Hive: Bring the Bees Home | Bedtime at the hive! Lead a line of sleepy bees home and give every one a bed. |
+| `1.NBT.C.4-2` Add a two-digit number and a multiple of 10 | 1 | 🐻 Hotel Elevator: Add the Tens | Add tens by riding up the floors! |
+| `1.NBT.C.4-3` Compose a new ten when ones add to 10 or more | 1 | 📦 Moving Day: Pack Ten | The toys are moving into a giant tree house! Pack ten loose toys in a box. Then make the number for the truck. |
+| `1.NBT.C.4-4` Explain the strategy with models or drawings | 1 | 🍯 Honey Hive: Tuck In Ten | Some bees will not go to bed. Send them in, and pull a blanket over every ten! |
+| `1.NBT.C.5-1` Find 10 more than a two-digit number without counting | 1 | 🔔 Hotel Elevator: Ten More, Ten Less | Ten rooms on every floor! Up one floor is 10 more. |
+| `1.NBT.C.5-2` Find 10 less than a two-digit number | 1 | 🐻 Honey Hive: Ten to Hum | Mumble the bear cannot sleep. He needs exactly 10 bees to hum for him! |
+| `1.NBT.C.6-1` Subtract tens from tens (70 - 30) | 1 | 🎪 Popcorn Boxes: Munch the Tens | Hungry friends eat whole boxes. Work out how much popcorn is left! |
+| `1.NBT.C.6-2` Relate tens subtraction to single-digit facts | 1 | 🐭 Popcorn Boxes: Mouse and Bear | Mouse has single pieces. You have whole boxes. Do the same trick with tens! |
+| `1.OA.A.1-1` Solve add-to and take-from problems with the result unknown | 1 | 🎭 Story Stage: What Happens Next? | A puppet show! Read the tiny story and act it out. |
+| `1.OA.A.1-2` Solve problems with the change or start unknown (5 + ? = 12) | 1 | 🌨️ Penguin Slide: Under the Snow Cloud | A snow cloud hides part of the story. Slide penguins on or off to find it! |
+| `1.OA.A.1-3` Solve compare problems (how many more, how many fewer) | 1 | 🎭 Story Stage: How Many More? | It is a dance! Whoever has no partner dances with a broom. How many brooms? |
+| `1.OA.A.1-4` Write an equation with a symbol for the unknown | 1 | 🧱 Penguin Slide: The Ice Brick Story | Build the story with ice bricks. The cloud goes where nobody knows the number! |
+| `1.OA.A.2-1` Add three numbers with a sum up to 20 | 1 | ⛄ Snowball Roll: Hat on Top | Three friends rolled snowballs. How tall is the snowman? Get the hat ready! |
+| `1.OA.A.2-1` Add three numbers with a sum up to 20 | 1 | 🦔 Hedgehog Roll: Three Patches | Draw a path through the berries. Prickles rolls along and they all stick! |
+| `1.OA.A.2-2` Look for a pair that makes 10 first | 1 | ✨ Snowball Roll: Find the Ten | Roll two snowballs together. A pair that makes 10 turns to gold! |
+| `1.OA.B.3-1` Switch the order of addends (3 + 8 = 8 + 3) | 1 | 🚩 Seal Show: Swap Places | 8 balls and 3 balls make a row of 11. Swap the seals. Where will the new row end? |
+| `1.OA.B.3-1` Switch the order of addends (3 + 8 = 8 + 3) | 1 | 🦭 Bo and Flo: Twirl the Baton | Flo wants a baton just like Bo's, but hers starts at the other end. Build it, then twirl! |
+| `1.OA.B.3-2` Group addends to make tens (2 + 6 + 4 = 2 + 10) | 1 | ☃️ Snowball Roll: Twin Snowmen | This snowman has three balls. Build his twin with only two! |
+| `1.OA.B.3-3` Know subtraction is not commutative | 1 | 💦 Goat Climb: Splash or Flower | The same two cards can lead to a flower, or right into the pond! |
+| `1.OA.B.4-1` Solve 10 - 8 by thinking 8 + ? = 10 | 1 | 🪜 Goat Climb: Ladder to the Kid | A little goat is stuck on a high ledge. Build a ladder just long enough! |
+| `1.OA.B.4-2` Use fact families to check answers | 1 | 🧮 Seal Show: Number Family | Three numbers, one family. Find the whole and its two parts, and four facts light up! |
+| `1.OA.B.4-2` Use fact families to check answers | 1 | 👑 Bo and Flo: Family Photos | It is photo day and the seal family stands in a muddle. Swap them until every photo is true! |
+| `1.OA.C.5-1` Count on from the larger addend | 1 | 🍎 Goat Climb: Count On Up | There is an apple on the mountain! Put the goat on a ledge and hop up to it. |
+| `1.OA.C.5-2` Count back to subtract small numbers | 1 | 🏡 Goat Climb: Hop Back Down | The goat is up high and wants to go home. Count each hop on the way down! |
+| `1.OA.C.6-1` Add and subtract within 10 fluently | 1 | 🌰 Acorn Catapult: Load and Launch | Zip wants the snack in the floating log. Every acorn throws her one step. Park the log where she will land! |
+| `1.OA.C.6-2` Make ten to add (8 + 6 = 8 + 2 + 4) | 1 | 🚌 Bus Stop: Fill the Bottom Deck | Ten seats downstairs. The rest ride on top! |
+| `1.OA.C.6-3` Use doubles and near doubles (6 + 7 = 6 + 6 + 1) | 1 | 🦋 Butterfly Garden: One Gold Dot | Paint a dot on one wing. Pop! The other wing copies it. The gold dot has no twin. |
+| `1.OA.C.6-3` Use doubles and near doubles (6 + 7 = 6 + 6 + 1) | 1 | 🦋 Butterfly Twins: Double and One | Stamp a double on her wings. Add the one dot that has no twin. How many flowers wake up? |
+| `1.OA.C.6-4` Use known facts to subtract (13 - 4 = 13 - 3 - 1) | 1 | 🚌 Bus Stop: Top Deck First | The bus is packed. The top deck gets off first! |
+| `1.OA.D.7-1` Know = means 'the same amount as' | 1 | 🐶 Tug of War: The Same Pull | Very long dogs, one rope and a bubble bath. Make both sides pull the same, or somebody gets wet! |
+| `1.OA.D.7-2` Judge equations true or false (6 = 6, 5 + 2 = 2 + 5) | 1 | 🦋 Tug of War: Still or Splash? | Butterflies nap on ropes that stay still. Find the ropes where both sides pull the same! |
+| `1.OA.D.7-3` Read equations written in different formats | 1 | 🐶 Tug of War: Stretch Noodle | Noodle is the stretchiest dog in the world. Pull his tail until both sides pull the same! |
+| `1.OA.D.7-3` Read equations written in different formats | 1 | 🐸 Whale Band: Same on Both Sides | Two frogs here, two frogs there. Both sides must pull the same, or it is bath time! |
+| `1.OA.D.8-1` Find the unknown in a + ? = c | 1 | 🐞 Ladybug Spots: How Many More? | One wing has its spots. Give the other wing the rest! |
+| `1.OA.D.8-1` Find the unknown in a + ? = c | 1 | ⚖️ Treasure Scale: Missing Coins | Captain Clawdia drinks her tea on a beam. Keep it level and find the hidden coins! |
+| `1.OA.D.8-2` Find the unknown in ? - b = c | 1 | 🚩 Goat Climb: Where Did It Start? | You see where the goat landed. Can you find the ledge it jumped from? |
+| `GA-1-MDR.6.3-1` Identify the quarter and its value | 1 | 🛁 Coin Wash: The Quarter's Bath | The quarter wants a bubble bath. It needs 25 cents of bubbles, and not one less! |
+| `GA-1-MDR.6.3-2` Compare values of pennies, nickels, dimes, quarters | 1 | 🦆 Coin Wash: Water Stairs | Each jet shoots water as high as its coin is worth. Line them up so your bath toy can climb! |
+| `GA-1-PAR.3.1-1` Predict what comes later in a repeating pattern | 1 | 🌟 Monster Band: Who Plays Beat 8? | A spotlight shines far down the road. Fold the road and find out who will stand in it! |
+| `GA-1-PAR.3.2-1` Describe how a pattern grows or shrinks | 1 | 🏰 Stair Castle: What Is the Step? | Dot is too little to fly, so she needs stairs! Find the step that fits every tower. |
+| `GA-1-PAR.3.2-2` Extend skip-counting patterns forward and backward | 1 | 🧱 Stair Castle: Keep Climbing | The stairs stop too soon! Build the next towers so Dot can keep hopping, up or down. |
+| `2.G.A.1-1` Identify triangles, quadrilaterals, pentagons, hexagons, and cubes | 2 | 🐢 Shape Safari: Paint the Tortoise | The tortoise wants a new coat for her photo. Paint the plates that match each paint pot! |
+| `2.G.A.1-2` Draw shapes with a given number of angles or faces | 2 | 🔷 Shape Workshop: Count the Sides | Stretch a band round the pegs and make a shape pet! |
+| `2.G.A.2-1` Partition a rectangle into rows and columns of same-size squares | 2 | 🐧 Penguin Pool: Rows and Columns | Swim class starts soon! Pull lane ropes so every penguin gets a square of the same size. |
+| `2.G.A.2-2` Count to find the total number of squares | 2 | ❄️ Penguin Pool: Tiles Under the Snow | Snow hides the pool floor. Only the first row and the first column peek out. How many tiles does it take? |
+| `2.G.A.3-1` Split circles and rectangles into 2, 3, or 4 equal shares | 2 | 🪟 Stained Glass: Equal Panes | The castle hall is dark. Lay lead strips so every mouse gets the same patch of light! |
+| `2.G.A.3-2` Describe shares with halves, thirds, fourths, a third of | 2 | 🎨 Stained Glass: Paint a Third | Blaze gets orders with one word: half, a third, a fourth. Set the panes and paint the right share! |
+| `2.G.A.3-3` Know a whole is 2 halves, 3 thirds, 4 fourths | 2 | 🍊 Melon Ninja: Whole Again | Oops! The ninja sneezed and the melons fell apart. Put the slices back until each melon is whole. |
+| `2.G.A.3-4` Know equal shares of the same whole can look different | 2 | 🔷 Stained Glass: Same Amount, New Shape | A piece fell out of the window! Find glass that is just as much, even if it looks different. |
+| `2.MD.A.1-1` Choose a ruler, yardstick, meter stick, or tape | 2 | 📏 The Giant's Shoe Shop: The Right Tool | The giant must measure a pencil, a door and a hallway. Hand him the right tool, please! |
+| `2.MD.A.1-2` Start measuring at 0 | 2 | 🐲 Dragon Daycare: Nose to Tail | Every baby dragon needs a bed that is just right. Measure from nose to tail! |
+| `2.MD.A.1-2` Start measuring at 0 | 2 | 🥪 Sub Shop: Measure the Cut | It is the lunch rush at the sub shop. Cut every sub to just the length each customer asks for. |
+| `2.MD.A.2-1` Measure the same object in two units | 2 | 🥾 The Giant's Shoe Shop: Same Boot, Two Numbers | One boot, two ways to measure. Did the boot grow? Lay the pieces and find out! |
+| `2.MD.A.2-2` Explain why a smaller unit gives a bigger number | 2 | 🔍 The Giant's Shoe Shop: The Shoe Shrinker | A machine makes shoes bigger or smaller. How many will fit on the red carpet? |
+| `2.MD.A.3-1` Use benchmark lengths (an inch, a foot, a meter) | 2 | 📎 The Giant's Shoe Shop: Made to Size | A paper clip of 1 foot? Set the unit for every order and see how big it comes out! |
+| `2.MD.A.3-2` Estimate in inches, feet, centimeters, and meters | 2 | 🎯 The Giant's Shoe Shop: Let the Tape Fly | Guess how long it is, wind up the tape and let go. Watch out for the big nose! |
+| `2.MD.A.4-1` Measure two objects and find the difference | 2 | 🧣 Snake Salon: The Extra Scarf | The short snake wants to be as long as her friend. Knit a scarf for the extra part! |
+| `2.MD.A.4-2` Express the difference in a standard unit | 2 | 🍌 Snake Salon: The Hair Order | The hair machine needs a number and a unit. Forget the unit and you get bananas! |
+| `2.MD.B.5-1` Solve add and subtract length problems with same units | 2 | 🚒 Fire Rescue: Longer or Shorter | Hiccup the baby dragon has the hiccups. Hic! Every hic makes fire. Bring him a drink of water! |
+| `2.MD.B.5-2` Use drawings like rulers to solve | 2 | 🐘 Tightrope Circus: Big Jumps | Ella jumps along the rope. Big jumps are 10, small jumps are 1. Where does she land? |
+| `2.MD.B.6-1` Place whole numbers on a number line with equal spacing | 2 | 🚩 Tightrope Circus: Even Flags | Uneven flags make the rope wobble! Hang every number on its own spot. |
+| `2.MD.B.6-2` Show sums and differences as jumps on a number line | 2 | 🚂 Train Trip: Count the Jumps | Ride the train to the big city. At every stop, work out where the train or its load should end up. |
+| `2.MD.C.7-1` Read the minute hand in 5-minute steps | 2 | 🕰️ Clock Tower: Count by Fives | The town clock has stopped and the shops are asleep. Set the clock right to wake them up. |
+| `2.MD.C.7-2` Use a.m. and p.m. | 2 | 🌗 Plan the Day: AM or PM? | Every clock time comes twice a day. Carry each thing to the right one, or it is pancakes in the bath! |
+| `2.MD.C.8-1` Know the value of pennies, nickels, dimes, quarters, and dollar bills | 2 | 🚙 Coin Wash: Pay for the Wash | Muddy cars are lined up. Pay the exact price with the exact number of coins! |
+| `2.MD.C.8-2` Count a mix of coins | 2 | 🐷 Piggy Bank: Exact Change | Ka-Ching the cash register eats exact prices only. Too few pennies? Crack a dime with the hammer! |
+| `2.MD.C.8-3` Solve money word problems with $ and cents | 2 | 💵 Piggy Bank: Break a Dollar | Bigger toys, bigger prices! Your piggy bank has dollars now. Ka-Ching still eats exact prices only. |
+| `2.MD.D.10-1` Draw a picture graph and a bar graph with up to 4 categories | 2 | 📊 Pet Vote: Build the Graph | The pets are voting! Pull up a seat for every voter. |
+| `2.MD.D.10-2` Solve put-together, take-apart, and compare problems from a graph | 2 | 🍦 Ice Cream Truck: The Extra Scoops | The truck lost its song! Read the ice cream towers, serve the right scoops, and bring the notes back. |
+| `2.MD.D.9-1` Measure several objects to the nearest unit | 2 | 💤 Snake Salon: Bedtime for Babies | Five wiggly babies need a bed. Measure each one and put it over its number! |
+| `2.MD.D.9-2` Show the data on a line plot | 2 | 🐲 Dragon Daycare: Growth Chart | Baby dragons hatch and lie down along the ruler. Carry each one to its length on the growth chart! |
+| `2.NBT.A.1-1` Think of 10 tens as one hundred | 2 | 🚀 Rocket Fuel: Ten Tens | A sleepy rocket needs fuel. Pull the tens into the tank and push ten of them over! |
+| `2.NBT.A.1-2` Know 100, 200, ..., 900 are hundreds with no tens or ones | 2 | 🛷 Popcorn Boxes: Crates of 100 | Ten boxes fill a crate. Load the sled for the next town with nothing loose! |
+| `2.NBT.A.1-3` Name the value of each digit in a 3-digit number | 2 | 🛰️ Rocket Fuel: Same Digits, New Places | Three missions use the same three digits. The fuel is different every time. Why? |
+| `2.NBT.A.1-4` Understand zero as a placeholder (406) | 2 | 🚀 Rocket Fuel: Hundreds, Tens, Ones | A rocket has three tanks: hundreds, tens and ones. Load exactly what mission control asks for. |
+| `2.NBT.A.2-1` Count by ones within 1000 across hundreds | 2 | 🌋 Dino Parade: Lava Wheels | Big dinos hatch by the volcano. Turn the stone wheel, and carry the hot balls to the next wheel! |
+| `2.NBT.A.2-2` Skip-count by 5s, 10s, and 100s | 2 | 🔔 Domino Night: Skip-Count Clatter | Stand up dominoes by 5s, 10s and 100s. Push the first one and watch! |
+| `2.NBT.A.2-2` Skip-count by 5s, 10s, and 100s | 2 | 🚂 Mile Markers: Count by Tens | The night train is wound up. There is a post every 10 miles. Where will it stop? |
+| `2.NBT.A.3-1` Read and write numerals to 1000 | 2 | 🪪 Agent ID Lab: Stack the Cards | Every agent has a secret number. Stack the see-through cards to make it! |
+| `2.NBT.A.3-2` Write numbers in word form | 2 | 🎙️ Agent ID Lab: Say the Name | The door only opens for a voice. Put the right words on the tape! |
+| `2.NBT.A.3-3` Write numbers in expanded form (352 = 300 + 50 + 2) | 2 | 🔎 Agent ID Lab: Pull It Apart | A number is hiding its zeros! Pull each card long to find them. |
+| `2.NBT.A.4-1` Compare hundreds, then tens, then ones | 2 | 🏆 Digit Duel: Beat the Rival | Rex the dinosaur sends a number into the ring. Build a bigger one and he gets a pie! |
+| `2.NBT.A.4-2` Use >, =, < correctly | 2 | 🚢 Croc Canal: Load the Boat | Pickle's mouth is stuck! Load the other boat with fish until the sign is true. |
+| `2.NBT.B.5-1` Add two-digit numbers using place value | 2 | 🍬 Candy Factory: Pack a Box | Two candy orders come in at once. A box holds 10. Sweep the candies in, then write the label. Pockets the raccoon takes what is not on it! |
+| `2.NBT.B.5-2` Subtract two-digit numbers using place value | 2 | 🍬 Candy Factory: Open a Box | Hungry customers! Fill each bag with what they ask for. Too few loose candies? Turn a box upside down: ten tumble out. |
+| `2.NBT.B.5-3` Use the relationship of addition and subtraction to check | 2 | 📽️ Rewind Room: Back to the Start | He jumped back and landed on THE END. Is that true? Rewind the film! |
+| `2.NBT.B.6-1` Add three or four two-digit numbers | 2 | 🍭 Candy Factory: Three Orders | A busy day! Many candy orders come in at once. Pack every ten and write the label. Pockets the raccoon is watching! |
+| `2.NBT.B.6-2` Use properties to choose an easy order | 2 | 🛷 Snowball Roll: Easy Pair First | Load the sled for a night ride. A pair that ends in 0 rides smoothly! |
+| `2.NBT.B.7-1` Add 3-digit numbers, composing tens and hundreds | 2 | 🏙 Toy Skyline: Snap and Stack | Mayor Duck is building a toy city. Click the blocks together and find each house number! |
+| `2.NBT.B.7-2` Subtract 3-digit numbers, decomposing tens and hundreds | 2 | 🍭 Candy Factory: Open a Case | Big orders today! A case is ten boxes, a box is ten candies. Sometimes a whole shelf is empty. Then tip out a bigger one. |
+| `2.NBT.B.7-3` Show the work with models and drawings | 2 | ⚙ Toy Skyline: The Trade Machine | Ten bricks go in, one row comes out. Burp! Find out what the little 1 really is. |
+| `2.NBT.B.8-1` Add or subtract 10 to a 3-digit number | 2 | 🛰️ Rocket Fuel: Ten More, Ten Less | Mission control keeps changing the fuel by ten. Say what the gauge will read, then watch the pump prove it. |
+| `2.NBT.B.8-2` Add or subtract 100 to a 3-digit number | 2 | 🎈 Honey Hive: A Hundred on the Move | Moving day by balloon! A whole hive has 100 bees. Move exactly one hundred. |
+| `2.NBT.B.9-1` Explain a strategy using place value | 2 | 🏗 Toy Skyline: Show the Mayor | Mayor Duck asks: how does it work? Do not tell him. Show him with the crane! |
+| `2.NBT.B.9-2` Explain a strategy using properties of operations | 2 | 🧣 Snowball Roll: Move the Snow | Move snow from one pile to the other. The total never changes! |
+| `2.OA.A.1-1` Solve one-step problems with all unknown positions | 2 | ⛏️ Story Mole: Dig the Answer | Digby the mole digs stories! Find the tunnel that is missing and dig until the ends meet. |
+| `2.OA.A.1-2` Solve two-step problems | 2 | 🦝 Hedgehog Roll: The Raccoon Gate | Berries stick to Prickles, but every way home goes past a hungry raccoon! |
+| `2.OA.A.1-2` Solve two-step problems | 2 | 🎭 Story Stage: Two-Part Story | This show has two parts. Act out both! |
+| `2.OA.A.1-3` Draw a bar or tape diagram to show the story | 2 | 🗺️ Story Mole: Draw the Map | Every story needs a map! Hang all of them on the long tunnel and the parts below. Then dig the ?. |
+| `2.OA.A.1-4` Write equations with a symbol for the unknown | 2 | 🪨 Story Mole: Write It in Stone | Hang stones on the roots to write the story as one line. The ? stands for what nobody told us! |
+| `2.OA.B.2-1` Recall sums of two one-digit numbers | 2 | 🌷 Butterfly Garden: Home to Bed | Bedtime in the garden! Every butterfly has a flower with her total. Tap her and a dot hops over. |
+| `2.OA.B.2-1` Recall sums of two one-digit numbers | 2 | 🫐 Butterfly Twins: Tip to Ten | Tip the wings and the berries roll. Then stretch Boing until every berry has a seat! |
+| `2.OA.B.2-2` Use mental strategies to subtract within 20 | 2 | 🍄 Acorn Catapult: Bounce at Ten | Zip has to go back a long way. There is a bouncy mushroom at ten. Boing! Where does she land? |
+| `2.OA.C.3-1` Pair objects to decide odd or even | 2 | 🧦 Laundry Day: Odd or Even? | The penguins have cold feet! Pair up the socks. Does one foot stay cold? |
+| `2.OA.C.3-2` Write an even number as a sum of two equal addends | 2 | 🧺 Laundry Day: Two Twins | Caterpillar twins grow one piece for every sock. Make them just as long as each other! |
+| `2.OA.C.3-3` Use the ones digit to tell odd or even | 2 | 🎻 Butterfly Garden: The Meadow Ball | The meadow ball begins! Dots dance in pairs. Send a gold partner to every odd number. |
+| `2.OA.C.3-3` Use the ones digit to tell odd or even | 2 | 🌙 Butterfly Twins: Moonlight Ball | The guests dance in twos. If one is left alone, Boing must dance! Which digit tells you? |
+| `2.OA.C.4-1` Find the total in an array up to 5 by 5 | 2 | 🎺 Marching Band: One for Every Mouse | Main Street is asleep. Give every mouse something to play, then wake the whole street up! |
+| `2.OA.C.4-2` Write the total as a sum of equal addends | 2 | 🥁 Marching Band: Drums That Add | The band is fast asleep. One drum wakes one row. Hang the right drums and march! |
+| `GA-2-GSR.7.2-1` Find a line that splits an object into matching halves | 2 | ❄️ Paper Snowflakes: Fold to Match | Turn the thread and fold the paper. If both sides match, snip! It opens into lace. |
+| `GA-2-PAR.4.1-1` Create number patterns that add or subtract the same amount | 2 | 👷 Stair Castle: Build Your Own | You are the builder! Pick a step and use it every time, up or down. Will Dot make it? |
+| `GA-2-PAR.4.1-2` Explain the rule of a pattern | 2 | 🔧 Stair Castle: The Crooked Tower | Oh no, one tower is crooked! Say the rule with the flag, then fix the tower that breaks it. |
+| `3.G.A.1-1` Know rhombuses, rectangles, and squares are quadrilaterals | 3 | 🔷 Shape Workshop: Square Corners | The robot is picky! It wants pets with just the right corners and sides. |
+| `3.G.A.1-1` Know rhombuses, rectangles, and squares are quadrilaterals | 3 | 🦏 Shape Safari: Whose Net Is It? | Rhino collects rectangles. Rabbit collects rhombuses. Squirrel collects squares. Make each net for the right ones! |
+| `3.G.A.1-1` Know rhombuses, rectangles, and squares are quadrilaterals | 3 | 🟦 Teach Bobo: Squares, Too! | Bobo goes to big school. He thinks a rectangle must be long and short. Is a square allowed in? |
+| `3.G.A.1-2` Draw quadrilaterals that are not in those categories | 3 | 🐵 Shape Safari: The Net Nobody Owns | Three rangers collect squares, rectangles and rhombuses. Stretch a net that none of them can claim! |
+| `3.G.A.2-1` Partition a shape into parts with equal area | 3 | 🧩 Stained Glass: Equal Area Mosaic | Every color gets the same area of glass. The parts may be long, bent or zigzag! |
+| `3.G.A.2-2` Name each part as a unit fraction of the whole | 3 | 🏷️ Stained Glass: Name the Pane | Every pane needs a name plate. Stamp copies of the red pane. How many fill the window? |
+| `3.MD.A.1-1` Tell and write time to the nearest minute | 3 | 🚂 Cuckoo Village: The Minute Train | The board at the little station is stuck. Write the exact time so the goat gets his train! |
+| `3.MD.A.1-2` Find elapsed time in minutes | 3 | 🥖 Bakery Oven: How Long? | Customers are coming to pick up their orders. Set the oven timer so each bake is golden right when they arrive. |
+| `3.MD.A.1-3` Solve time problems with a number line | 3 | 🚉 Station Dispatcher: Hop the Time Line | The toy train is wound up, and the station has legs. Work out where each train will stop. |
+| `3.MD.A.2-1` Estimate and measure in grams, kilograms, and liters | 3 | 🐘 Elephant Spa: Gram, Kilogram, Liter | Peaches the elephant weighs her guests and fills their baths. Guess first, then let go! |
+| `3.MD.A.2-2` Solve one-step problems with mass and volume | 3 | 🛁 Elephant Spa: Bath Time Stories | Big baths, small guests! Help Peaches balance, pour and share. Then watch the water. |
+| `3.MD.B.3-1` Draw a scaled bar graph (each square = 5) | 3 | 📊 Pet Vote: Two Votes a Square | So many voters! Two of them share a bench, so one square is 2 votes. |
+| `3.MD.B.3-2` Read a scaled picture graph with half symbols | 3 | 🍨 Ice Cream Truck: What a Scoop Means | One scoop is not one kid! Check the key, then pack one cone for every kid in line. |
+| `3.MD.B.3-3` Answer how many more and how many less from a graph | 3 | 🚐 Ice Cream Truck: Catch Up | The short tower wants to be as tall! Send the right number of kids, then watch it grow. |
+| `3.MD.B.4-1` Read a ruler to the nearest half and quarter inch | 3 | 🐲 Dragon Daycare: Half Inches | Camping with baby dragons! Some of them end between two numbers. Measure to the half inch. |
+| `3.MD.B.4-1` Read a ruler to the nearest half and quarter inch | 3 | 🥪 Sub Shop: Half Inches | The snack-size subs are back. These customers order by the half inch, so watch the small marks. |
+| `3.MD.B.4-2` Show measurements on a line plot | 3 | 🪲 Beetle Museum: Back to Bed | The beetles got loose at night! Put every beetle back above its length before the doors open. |
+| `3.MD.C.5-1` Know a unit square has one square unit of area | 3 | 🧊 Penguin Pool: Square Units | Dig pools out of the ice! Each square of ice is one square unit. How much floor is inside? |
+| `3.MD.C.5-2` Cover a figure with n unit squares with no gaps or overlaps | 3 | 💦 Penguin Pool: No Holes, No Overlaps | Somebody threw the tiles in a hurry! Slide them until the pool holds water. |
+| `3.MD.C.6-1` Count unit squares to find area | 3 | 🐑 Fence the Farm: Count the Squares | The pen needs grass all over, also under the napping animals. Fill every square! |
+| `3.MD.C.6-2` Use square cm, m, in, ft | 3 | 🪧 Penguin Pool: Say the Square | Every floor needs a sign. Lay the tiles, then hang the number and the right words! |
+| `3.MD.C.7-1` Tile a rectangle and show area = side x side | 3 | 🖼️ Art Gallery: Rows and Columns | You run an art gallery. Pull the paint roller and make what each visitor wants. They love it so much, they jump in! |
+| `3.MD.C.7-2` Multiply side lengths to find area in word problems | 3 | 🐑 Fence the Farm: Grass for the Pen | The pen is bare dirt! Bring one square of grass for every square inside. |
+| `3.MD.C.7-3` Use area to show the distributive property | 3 | 🧶 Magic Carpet Loom: Split and Sew | Lulu the llama weaves flying carpets. Snip them, sew them, and fill every seat! |
+| `3.MD.C.7-4` Find area of L-shapes by splitting into rectangles | 3 | 🏰 Magic Carpet Loom: L-Shaped Floors | These cloud rooms are shaped like an L. Cover each floor with two carpets, with no double layer! |
+| `3.MD.D.8-1` Find perimeter by adding side lengths | 3 | 🐑 Fence the Farm: All the Way Round | The animals want out! Pull a fence all the way round the pen. |
+| `3.MD.D.8-2` Find an unknown side from the perimeter | 3 | 🐑 Sheepdog Rope: The Missing Side | Biscuit runs a rope round the sheep. Pull the wall until the rope closes just right! |
+| `3.MD.D.8-3` Show rectangles with the same perimeter can have different areas | 3 | 🪿 Cape Shop: Beat the Goose | Baron Goose jumps too! Same gold trim, but who has more cloth? More cloth floats longer. |
+| `3.MD.D.8-3` Show rectangles with the same perimeter can have different areas | 3 | 🌿 Sheepdog Rope: Same Rope, More Grass | One rope can make long pens and fat pens. Pull the wall and watch the grass change! |
+| `3.NBT.A.1-1` Find the two tens or hundreds a number is between | 3 | ⛰️ Mountain Road: Nearest Hundred | Bigger hills, muddy valleys at the hundreds! Put the hay where the car will roll. |
+| `3.NBT.A.1-2` Use the halfway point to decide which is closer | 3 | ⛰️ Mountain Road: Nearest Ten | The valleys are full of mud! Put soft hay where the car will roll. |
+| `3.NBT.A.1-3` Use a number line to show rounding | 3 | 🛞 Tightrope Circus: Roll to the Nearer Side | The rope is a hill. Which side will Ella roll down to? Put the pillow there! |
+| `3.NBT.A.2-1` Add 3-digit numbers with regrouping | 3 | 💎 Dwarf Mine: Full Crates | Tip the carts and hear the gems fall! Ten gems fill a crate. |
+| `3.NBT.A.2-2` Subtract 3-digit numbers with regrouping, including across zeros | 3 | 🔥 Oven Heat: How Much Hotter? | The oven is warm. The recipe wants it hotter! Chip the beaver eats the wood you do not need. |
+| `3.NBT.A.2-3` Use the relationship of addition and subtraction to check | 3 | 🎞️ Rewind Room: Find the Frame | Did he forget a jump? Rewind the film jump by jump and catch it! |
+| `3.NBT.A.3-1` Think of 9 x 80 as 9 x 8 tens | 3 | 🚂 Ferris Wheel: Trains of Ten | Every car holds ten riders! Pull the trains longer, then slide the number to its place. |
+| `3.NBT.A.3-2` Use place value to explain the product | 3 | 🎢 Ferris Wheel: Ten Tens | Ten cars of ten fill one big wheel. Send the trains up and spin the number! |
+| `3.NF.A.1-1` Know 1/b is one of b equal parts of a whole | 3 | 🍫 Chocolate Bar: Equal Pieces | A friend wants ONE fair piece. Cut the bar into equal pieces first. |
+| `3.NF.A.1-2` Know a/b is a copies of 1/b | 3 | 🍫 Chocolate Bar: A Fair Piece | Make your own chocolate, cut it up, and share. Watch out for moustaches! |
+| `3.NF.A.1-3` Identify the whole for a fraction | 3 | 🍋 Melon Ninja: Half of What? | A giant melon and a baby melon. Cut the same fraction off both, then find the melon a piece came from. |
+| `3.NF.A.2-1` Split 0 to 1 into b equal parts to find 1/b | 3 | 🪢 Tightrope Circus: Knots and Spaces | Tie knots to cut the rope into equal spaces. Careful: count the spaces, not the knots! |
+| `3.NF.A.2-2` Mark a/b by counting a lengths of 1/b from 0 | 3 | 🩰 Tightrope Circus: Hop to the Fraction | Ella hops from 0. Each hop is one equal space. Stop her at the right fraction! |
+| `3.NF.A.2-3` Place fractions greater than 1 on the number line | 3 | 🥖 Sub Shop: Past One Whole | These customers are hungry. They want more than one whole meter of sub, in quarter steps. |
+| `3.NF.A.3-1` Know equivalent fractions name the same point or size | 3 | 🧪 Fizz Lab: Same Height | Two tubes, different marks. Pour until the duck can swim straight across! |
+| `3.NF.A.3-2` Generate simple equivalent fractions (1/2 = 2/4) with models | 3 | 🥁 Crank Organ: Same Time, Small Notes | The bear holds long, sleepy notes. Fill the same time with quick little ones and crank the organ! |
+| `3.NF.A.3-2` Generate simple equivalent fractions (1/2 = 2/4) with models | 3 | 🍽️ Order Up: Same Amount | Every guest toasts a snack with hot breath! Make the same amount of the dish hot. No more, no less. |
+| `3.NF.A.3-3` Write whole numbers as fractions (3 = 3/1, 4/4 = 1) | 3 | 🥤 Fizz Lab: Whole Glasses | Pour part by part and fill whole glasses. How many parts does it take? |
+| `3.NF.A.3-4` Compare fractions with the same numerator or denominator | 3 | 🦆 Fizz Lab: Low to High | The tubes are wrapped. Line them up from low to high, then unwrap! |
+| `3.OA.A.1-1` Read 5 x 7 as 5 groups of 7 | 3 | 🌻 Garden Plots: Rows Of | Bunnies come to lunch! Pull the bed until every bunny has its own row. |
+| `3.OA.A.1-2` Show products with equal groups, arrays, and skip counting | 3 | 🎷 Marching Band: Floats, Rows and Jumps | Three ways to show one times fact. Load floats, line up rows, and boing down the street! |
+| `3.OA.A.1-3` Write a multiplication equation for a picture | 3 | 🎸 Marching Band: The Big Sign | It is the night show! Spin the big sign until it tells how many mice are in the band. |
+| `3.OA.A.2-1` Read 56 / 8 as sharing 56 into 8 equal groups | 3 | 🫖 Domino Night: Fair Spaces | Pull the row apart like an accordion. The last domino has to reach the end! |
+| `3.OA.A.2-1` Read 56 / 8 as sharing 56 into 8 equal groups | 3 | 🥚 Egg Farm: Fair Shares | Granny Hen is full of eggs, and all the birds want some. Share them so it is fair! |
+| `3.OA.A.2-1` Read 56 / 8 as sharing 56 into 8 equal groups | 3 | 🦣 Mammoth Roundup: Fair Pens | Huge mammoths are scared of one tiny mouse. You are the mouse! Chase them into warm pens. |
+| `3.OA.A.2-2` Read 56 / 8 as how many groups of 8 are in 56 | 3 | 🍞 Domino Night: How Many Reach It? | Each domino covers a few inches when it falls. Take just enough to reach the end! |
+| `3.OA.A.2-2` Read 56 / 8 as how many groups of 8 are in 56 | 3 | 🥚 Egg Farm: Fill the Boxes | The egg truck is waiting! Every box holds the same number of eggs. |
+| `3.OA.A.2-3` Write a division equation for a picture | 3 | 🦜 Parrot and the Crew: Write It Down | Deal gold coins to the crew. Then write down what you did. The parrot checks it! |
+| `3.OA.A.3-1` Solve equal-groups problems | 3 | 🩺 Clinic: Equal Groups | The waiting room is full. Count out or weigh the right amount for each patient. |
+| `3.OA.A.3-1` Solve equal-groups problems | 3 | 🍋 Lemonade Stand: Lemons for Every Cup | Thirsty animals are lining up! Every cup takes the same number of lemons. Get them all. |
+| `3.OA.A.3-2` Solve array and area problems | 3 | 🐟 Penguin Pool: Lunch for Every Row | The whole colony sits in rows. Load just enough fish, and do not forget the middle! |
+| `3.OA.A.3-3` Solve measurement-quantity problems | 3 | 🪢 Parrot and the Crew: Ropes and Buckets | Ropes to join, barrels to fill, a bridge to build. How many? How far? Then watch it happen! |
+| `3.OA.A.3-4` Draw a diagram and write an equation with a symbol for the unknown | 3 | 🚪 Story Mole: Rooms for Everyone | Dig equal rooms and fill them from the cart. Then write the line that tells it. |
+| `3.OA.A.4-1` Find the unknown factor in 8 x ? = 48 | 3 | 🐸 Frog Hops: How Big a Jump? | The frog gets a set number of jumps. How big must each one be to land on the bug? |
+| `3.OA.A.4-1` Find the unknown factor in 8 x ? = 48 | 3 | 🐳 Whale Band: The Missing Place | A frog band balances on a whale! Find the place where they pull just as hard as the walrus. |
+| `3.OA.A.4-2` Find the unknown in ? / 3 = 5 and 18 / ? = 3 | 3 | 🎻 Clockwork Ballet: Count the Twirls | The poster says how often each dancer twirls. Find the cog, or the wheel, that does it! |
+| `3.OA.A.4-2` Find the unknown in ? / 3 = 5 and 18 / ? = 3 | 3 | 🐸 Frog Hops: Fill the Blank | A division with a hole in it. The frog can find the missing number by jumping. |
+| `3.OA.B.5-1` Use the commutative property (6 x 4 = 4 x 6) | 3 | 🎻 Marching Band: Turn It Sideways | Swipe the whole band sideways. Did anybody leave? Finish the sign and find out! |
+| `3.OA.B.5-2` Use the associative property (3 x 5 x 2 = 3 x 10) | 3 | 🎟️ Ferris Wheel: Easy Order | Three numbers to multiply. Which two go first? Join them and watch the riders regroup! |
+| `3.OA.B.5-3` Use the distributive property (8 x 7 = 8 x 5 + 8 x 2) | 3 | 🌻 Garden Plots: Fence It | This bed is big! A little fence cuts it into two easy beds. |
+| `3.OA.B.5-3` Use the distributive property (8 x 7 = 8 x 5 + 8 x 2) | 3 | 🎺 Whale Band: Two Small Bands | One big band on the left. Two small bands on the right must pull just as hard together! |
+| `3.OA.B.6-1` Solve 32 / 8 by finding 8 x ? = 32 | 3 | 🐢 Frog Hops: How Many Jumps? | Every jump is the same size. How many jumps to the bug? |
+| `3.OA.B.6-2` Write related multiplication and division facts | 3 | 🚣 Parrot and the Crew: Four Little Boats | Three number pirates, four rowboats. Seat them so every boat floats level! |
+| `3.OA.C.7-1` Know multiplication facts for 0, 1, 2, 5, 10 | 3 | 🌷 Garden Plots: Twos and Fives | Rows of 2 and rows of 5. Count by twos or by fives, then send the bunnies out to sow. |
+| `3.OA.C.7-2` Know facts for 3, 4, 6 using known facts (6 x 7 = 5 x 7 + 7) | 3 | 🌻 Garden Plots: Seed Count | Every bunny has its own row. Get one seed ready for every hole! |
+| `3.OA.C.7-3` Know facts for 7, 8, 9 | 3 | 🎡 Ferris Wheel: Ring the Bell | How many riders fit on the wheel? Set the bell. Then Turbo runs and the puck flies up! |
+| `3.OA.C.7-4` Know division facts by thinking multiplication | 3 | 🦜 Parrot and the Crew: Up the Mast | How many coins will each pirate get? Send the parrot up the mast to say it. Then deal! |
+| `3.OA.D.8-1` Choose the operations for each step | 3 | 🏃 Goo Run: Pick the Gate | You know this game from the ads. This one is real! Run the slimes through the right gates to the bus. |
+| `3.OA.D.8-1` Choose the operations for each step | 3 | 🍪 Lemonade Stand: Two-Part Orders | The orders have two parts now. And a goat wants the lemons that are left over! |
+| `3.OA.D.8-2` Write an equation with a letter for the unknown | 3 | 📜 Story Mole: One Long Line | Two things happen in this story. Write both in one long line. A letter stands for the answer! |
+| `3.OA.D.8-3` Check answers with mental math and estimation | 3 | 🦜 Ballpark: Loud Lou | Fog is on the field and Lou yells answers all day. Is he right? |
+| `3.OA.D.9-1` Find patterns in the addition and multiplication tables | 3 | 💡 Light Board: Hear the Pattern | A wall of number bulbs! Find the pattern, light what comes next, and hear it play. |
+| `3.OA.D.9-2` Explain patterns using properties (4 x n is always even) | 3 | 🎚️ Light Board: Always Even? | Why is 4 times any number even? Cut the wall in two, then test it on every number! |
+| `GA-3-GSR.6.1-1` Find parallel and perpendicular segments in polygons | 3 | 🌿 Spider Web: Twig Frames | Dot needs strong frames. Carry the gold silk to find sides that match. |
+| `GA-3-GSR.6.1-2` Identify right angles | 3 | 🍃 Spider Web: Tuck Them In | Baby spiders sleep on square leaves. Find every corner where the leaf fits. |
+| `GA-3-GSR.6.3-1` Draw lines of symmetry in polygons | 3 | 🧵 Paper Snowflakes: Thread the Lines | Pull a thread from pin to pin. Every matching fold makes more lace. |
+| `GA-3-NR.1.1-1` Read and write 4-digit numbers in standard and expanded form | 3 | 🔦 Agent ID Lab: No Empty Windows | Light is leaking out of the lab! Cover every window with a digit. |
+| `GA-3-NR.1.1-2` Compare 4-digit numbers with >, =, < | 3 | 🏬 Croc Canal: The Fish Lift | Two towers full of fish! Ride the lift from the top floor. Bite where the floors are not the same. |
+| `GA-3-PAR.3.4-1` Decide if two expressions are equal (4 x 3 = 6 + 6) | 3 | 🐶 Tug of War: Rows of Dogs | Night race! Rows of dogs against rows of dogs. They line up, they pull, and somebody may get wet. |
+| `4.G.A.1-1` Draw points, lines, segments, rays | 4 | 🕸️ Spider Web: Spin It | Dot spins silk from drop to drop. Will it stop, or run on forever? |
+| `4.G.A.1-2` Draw right, acute, obtuse angles | 4 | 🌟 Mirror Maze: Kinds of Angle | Cubby is a square jelly between two beams of light. Turn one and see what it does to him! |
+| `4.G.A.1-3` Draw perpendicular and parallel lines | 4 | ⭐ Mirror Maze: Twin Lasers | Cubby's wagon only rolls when both rails lean the same way. Turn the second one until they do! |
+| `4.G.A.2-1` Classify 2D figures by parallel or perpendicular lines | 4 | 🕷️ Spider Web: Pull a Corner | Pull the loose corner of the frame until its sides are just right. |
+| `4.G.A.2-2` Classify by angle size; identify right triangles | 4 | 📐 Shape Workshop: Right Triangles | The robot wants triangle pets with one square corner. Any way up! |
+| `4.G.A.3-1` Identify lines of symmetry | 4 | 💎 Mirror Maze: The Other Wing | Half a glass butterfly is lit. Light the other half so it matches in the mirror! |
+| `4.G.A.3-2` Draw lines of symmetry | 4 | ✂️ Paper Snowflakes: Corner to Corner | Drag a corner onto a corner to fold the paper. More matching folds, more lace! |
+| `4.MD.A.1-1` Know relationships within metric units (1 m = 100 cm) | 4 | 🍲 Wizard Kitchen: Zap It Small | Pick a wand and zap big things into tiny ones. Then see who climbs out of the pot! |
+| `4.MD.A.1-2` Know relationships within customary units and time (1 ft = 12 in) | 4 | 🍲 Wizard Kitchen: Fill One, Copy It | Fill one foot with inches, right to the end. Then wave the wand and copy it! |
+| `4.MD.A.1-3` Make conversion tables | 4 | 🍲 Wizard Kitchen: The Recipe Scroll | The scroll has blank spots! Drop sacks into the pots and the scroll writes the numbers. |
+| `4.MD.A.2-1` Solve problems with distance, time, volume, mass, and money | 4 | 🐢 Turtle Trek: Big Units, Small Units | Ropes, melons and movies! Kelpie hops in big units and small units on one long line. |
+| `4.MD.A.2-2` Solve problems with fractions or decimals of units | 4 | 💰 Turtle Trek: Equal Hops | One hop for each thing you buy or fill. Stretch the hop to the right size and go! |
+| `4.MD.A.2-3` Show measurements on a number line | 4 | 🕰️ Turtle Trek: Hop the Clock | Kelpie the giant turtle leaps along a rope of buoys. Big hops are hours. Small hops are minutes! |
+| `4.MD.A.3-1` Apply A = l x w and P = 2l + 2w | 4 | 🪢 Sheepdog Rope: Rope and Grass | Each pen needs rope to go round and grass to fill it. Don't mix them up! |
+| `4.MD.A.3-2` Find an unknown side from area or perimeter | 4 | 🌫️ Sheepdog Rope: Pens in the Fog | Fog hides one side of every pen. Use the clue, rope or grass, to find it! |
+| `4.MD.A.3-2` Find an unknown side from area or perimeter | 4 | 🧵 Cape Shop: Pull the Hem | Madame Moth sews capes for tiny superheroes. Pull the cloth to the right size, then watch them fly! |
+| `4.MD.B.4-1` Make a line plot with measurements in 1/2, 1/4, 1/8 | 4 | 🐞 Beetle Museum: Tiny Beetles | These beetles are measured in eighths of an inch! Hang the tags where they really belong. |
+| `4.MD.B.4-2` Solve add and subtract problems using the line plot | 4 | 📏 Beetle Museum: The Measuring Bench | Read the case, then build the answer with blocks. How much longer? How long all together? |
+| `4.MD.C.5-1` Know an angle is two rays with a shared endpoint | 4 | 🌟 Lighthouse: Open the Light | Grandpa Light opens his beam. Open yours just as wide. Long or short does not matter! |
+| `4.MD.C.5-2` Measure an angle as a fraction of a circle | 4 | 💧 Dewdrop Lock: Parts of a Turn | A flower sleeps inside a lock of glass. Spin the rings, then let the dewdrop fall! |
+| `4.MD.C.5-2` Measure an angle as a fraction of a circle | 4 | 🌟 Lighthouse: Turn the Light | Sea friends sleep around the bay. Turn the light part of a circle to wake them! |
+| `4.MD.C.5-2` Measure an angle as a fraction of a circle | 4 | 🐧 Snow Globe: Turn the Whole World | Pom the penguin lives in a giant snow globe. Plan the turns, press the button, and watch her slide home! |
+| `4.MD.C.5-3` Know one degree is 1/360 of a circle | 4 | 🌟 Lighthouse: 360 Little Lamps | A ring of little lamps, one for each degree. Drag the flame and light them up! |
+| `4.MD.C.6-1` Measure angles with a protractor | 4 | 🌟 Lighthouse: Walk the Arch | A brass protractor has two rows of numbers. Walk your friend along it and find the right one! |
+| `4.MD.C.6-1` Measure angles with a protractor | 4 | ⛳ Mini Golf: Putt the Angle | Turn your club to the angle and putt. The ball bounces off everything! |
+| `4.MD.C.6-2` Sketch angles of a given measure | 4 | 🌟 Lighthouse: Brass Protractor | A ship is lost in the clouds. Set the brass protractor and shine at the right angle! |
+| `4.MD.C.7-1` Know an angle's measure is the sum of its parts | 4 | ⛳ Mini Golf: Turn Some More | Your putter is already turned. Turn it some more, then putt! |
+| `4.MD.C.7-1` Know an angle's measure is the sum of its parts | 4 | 🌷 Dewdrop Lock: Turn and Turn Again | One spin, and then one more. Where does the ring stop? Let the drop find out! |
+| `4.MD.C.7-1` Know an angle's measure is the sum of its parts | 4 | 🚪 Snow Globe: Parts of a Turn | There is a little door in the snow globe. Turn it part by part until it stops right at the flag! |
+| `4.MD.C.7-2` Find unknown angles in diagrams | 4 | 🌟 Lighthouse: The Dark Part | One light fills part of the corner. Fill the dark part. Do not wake the cat! |
+| `4.NBT.A.1-1` Know a digit is worth 10 times as much one place to the left | 4 | 🧪 Grow Lab: Ten Times as Much | The grow ray makes a pet ten times as big. Slide its digits to show the new size. |
+| `4.NBT.A.1-2` Use division to compare place values (700 / 70 = 10) | 4 | 🔭 Shrink Ray: Tiny Doors | Too big for the door! Load the ray with lenses, zap, and see if it fits. |
+| `4.NBT.A.2-1` Read and write numbers to 1,000,000 in standard, word, and expanded form | 4 | 💼 Agent ID Lab: Crack the Case | A locked case, six wheels and one secret number. Dial it in! |
+| `4.NBT.A.2-2` Compare multi-digit numbers using place value | 4 | 🌙 Croc Canal: Line Up the Barges | Two long barges glide in at night. Push them to the wall so the places line up. Then feed Pickle! |
+| `4.NBT.A.3-1` Round multi-digit numbers to any place | 4 | 🏟️ Ballpark: Slide to the Base | The runner is stuck between two bases. Which one is closer? Slide! |
+| `4.NBT.A.3-2` Use rounding to estimate | 4 | ⚾ Ballpark: Double Play | Two runners, two bases, one big hit. How far does it all go? |
+| `4.NBT.B.4-1` Add multi-digit numbers with the standard algorithm | 4 | ⛏️ Dwarf Mine: Line Up the Trains | Two trains full of gems! Park the ones over the ones. Then tip! |
+| `4.NBT.B.4-2` Subtract with the standard algorithm, including across zeros | 4 | 🔨 Dwarf Mine: Smash the Big Ones | The dwarfs came to load gems. Track empty? Smash a bigger gem! |
+| `4.NBT.B.5-1` Multiply up to 4-digit by 1-digit using place value | 4 | ⭐ Sticker Shop: Pack the Box | Oh no, the cows lost their spots! Every cow wants the same number of stickers. Pull out enough for all of them. |
+| `4.NBT.B.5-2` Multiply two 2-digit numbers with an area model | 4 | 🧵 Magic Carpet Loom: Four Pieces | A giant carpet is cut at the tens, so it has four pieces. Every piece needs the right ball of yarn! |
+| `4.NBT.B.5-3` Connect partial products to the area model | 4 | 🌈 Sticker Shop: Two Piles | The cows lost their spots! Pull out one row of strips and one row of singles. Then the two rows join. |
+| `4.NBT.B.6-1` Divide up to 4-digit by 1-digit using place value | 4 | ⛴️ Ferry Dock: Load Every Ferry | Share the cars so every ferry gets the same. Trucks of 100 first, then buses, then cars! |
+| `4.NBT.B.6-2` Use partial quotients or area models | 4 | ⛴️ Ferry Dock: Send the Fleet | Too many cars! Send 100 boats, 10 boats or just 1. Watch the line get shorter! |
+| `4.NBT.B.6-3` Write and explain remainders | 4 | ⛴️ Ferry Dock: Full Boats Only | Only a full boat may sail. Send them out until the cars left cannot fill one more! |
+| `4.NF.A.1-1` Multiply numerator and denominator by the same number | 4 | 🍾 Fizz Lab: Pack the Crate | Every pack has the same mix. Pack a bigger crate that tastes just the same! |
+| `4.NF.A.1-2` Explain with a model why the size stays the same | 4 | ✂️ Fizz Lab: Cut Every Part | Cut every part into more parts. Will the fizz go up, down, or stay? |
+| `4.NF.A.2-1` Compare by finding a common denominator or numerator | 4 | 👑 Giant Cake, Mouse Cake: Crown the Share | Bo the giant and Pip the mouse both had cake. Who had more? Cut, then crown! |
+| `4.NF.A.2-2` Compare using a benchmark like 1/2 | 4 | ♻️ Clean-Up Crew: Halfway Mark | The picnic is over and the bins are hungry. One wants less than half, one wants more. Feed them and the park comes back. |
+| `4.NF.A.2-3` Know comparisons only work with the same whole | 4 | 🐭 Giant Cake, Mouse Cake: Play Fair | Half of a giant cake is not half of a mouse cake! Make it fair. |
+| `4.NF.B.3-1` Add and subtract as joining and separating parts of the same whole | 4 | 🥤 Smoothie Bar: Same Size Pours | Two pours go in one glass. How full will it be? Hang the swimmer right at the top! |
+| `4.NF.B.3-2` Decompose a fraction into a sum of unit fractions in more than one way | 4 | 💎 Crystal Cave: No Copycats | The cave friends eat crystals. They all get the same amount, but never the same pieces! |
+| `4.NF.B.3-2` Decompose a fraction into a sum of unit fractions in more than one way | 4 | 🎶 Worm Choir: Verse and Chorus | Worms sing for as long as they are. Fill two logs with worms and hear your own song! |
+| `4.NF.B.3-3` Add and subtract mixed numbers with like denominators | 4 | 💎 Crystal Cave: Crack a Whole One | Fill the cave lamps, or empty them. Not enough shards? Crack a whole crystal! |
+| `4.NF.B.3-4` Solve word problems with like-denominator fractions | 4 | 🧁 Giant Cake, Mouse Cake: Crumb Stories | Pip nibbles, Bo gulps. Show how much of the cake each story tells! |
+| `4.NF.B.4-1` Know a/b is a x 1/b | 4 | 💎 Crystal Cave: Copy the Shard | The press can copy one shard as often as you like. Copy it until it fills the shape! |
+| `4.NF.B.4-2` Multiply a fraction by a whole number (3 x 2/5 = 6/5) | 4 | 💎 Crystal Cave: Tip the Carts | Every mine cart brings the same shards. Pick a rack, tip the carts and light the lamps! |
+| `4.NF.B.4-3` Solve word problems multiplying a fraction by a whole number | 4 | 🍅 Pizza Party: How Many Pizzas? | Every friend eats the same part of a pizza. Order just enough! |
+| `4.NF.C.5-1` Rewrite tenths as hundredths (3/10 = 30/100) | 4 | 👾 Pixel Pets: Tenths in Pixels | Light the screen to wake a pixel pet. Every pet is made of the pixels you light! |
+| `4.NF.C.5-2` Add tenths and hundredths | 4 | 🎵 Goose in the Tuba: Big Loops, Tiny Loops | Some loops of the tuba are huge. Some are tiny! Open the right ones and blow the goose out. |
+| `4.NF.C.5-2` Add tenths and hundredths | 4 | 👾 Pixel Pets: Bars and Pixels | Drop bars and pixels on the screen to build a pet. Ten pixels click into one bar! |
+| `4.NF.C.6-1` Write tenths and hundredths as decimals | 4 | 🐢 Snail Trail: Fraction Cards | The snail smells a fraction! Pull its nose to the same spot on the path. |
+| `4.NF.C.6-2` Place decimals on a number line | 4 | 🐌 Snail Trail: Find the Leaf | A leaf hides on the path! Pull the snail's nose to the right spot. Boing! |
+| `4.NF.C.7-1` Compare decimals to hundredths by size | 4 | 🏆 Snail Race: Who Goes Furthest? | Race day! Pull each snail's nose as far as its number. Who gets the prize? |
+| `4.NF.C.7-2` Know comparisons need the same whole | 4 | 🍰 Giant Cake, Mouse Cake: Tenths to Taste | 0.3 of a giant cake and 0.3 of a mouse cake. Is that the same? Taste and see! |
+| `4.OA.A.1-1` Read 35 = 5 x 7 as '35 is 5 times as many as 7' | 4 | 🏠 Tiny House: Times Smaller | A tiny family lives under Gran's floor! Pull each tiny thing to just the right size. |
+| `4.OA.A.1-2` Write comparison statements as equations | 4 | 🌱 Beanstalk: Write What Grows | Beans grow on the back of a giant tortoise. Write the sign, and the bean does what it says! |
+| `4.OA.A.2-1` Solve 'times as many' problems with multiplication | 4 | ☁️ Beanstalk: Times as Tall | Slide the cloud to where the bean will stop. Then watch it grow, one copy at a time! |
+| `4.OA.A.2-2` Solve 'how many times as many' problems with division | 4 | 🫘 Beanstalk: How Many Copies? | One bean is small, one is very tall. Stack small ones until they are the same height! |
+| `4.OA.A.2-3` Tell multiplicative from additive comparison | 4 | 🌿 Beanstalk: More or Times? | Two pots, two orders. One bean gets a few more leaves. One gets whole copies! |
+| `4.OA.A.2-3` Tell multiplicative from additive comparison | 4 | 🎈 Goo Run: More or Times | The balloon boat has just enough seats. Read the captain's order, then run for it! |
+| `4.OA.A.3-1` Solve multistep problems with all four operations | 4 | 🧣 Expedition: Scarf for a Yeti | Nana Yak sends yarn up the mountain. Goats take some on the way. What is left for Yeti? |
+| `4.OA.A.3-2` Interpret remainders in context | 4 | 🥚 Egg Farm: Leftover Eggs | The eggs do not come out even. What do you do with the extras? |
+| `4.OA.A.3-3` Use estimation to check reasonableness | 4 | 🧤 Ballpark: Under the Pop Fly | The ball is lost in the fog! Work out about where it lands. |
+| `4.OA.B.4-1` Find all factor pairs of a number 1 to 100 | 4 | 📸 Marching Band: Every Rectangle | Photo day! Line the mice up in every full rectangle you can find. Keep the goose out! |
+| `4.OA.B.4-2` Know a number is a multiple of each of its factors | 4 | 🩰 Clockwork Ballet: Take a Bow | The wheel turns once. Will every dancer end up facing us? Pick the right cogs! |
+| `4.OA.B.4-2` Know a number is a multiple of each of its factors | 4 | 🏎️ Pit Stop: Multiples | It is race day and you start at the back. Every good pit stop gains one place! |
+| `4.OA.B.4-3` Tell prime from composite | 4 | 🎶 Marching Band: Skinny Street | Some bands fit in full rows. Some only fit in one long line. Send each one down its street! |
+| `4.OA.C.5-1` Generate a number or shape pattern from a rule | 4 | 📜 Stair Castle: Follow the Rule | The rule hangs over the castle. Use it on the last tower, again and again. Watch × go wild! |
+| `4.OA.C.5-2` Find features not stated in the rule (odd/even) | 4 | 🚩 Stair Castle: Flags in the Clouds | Some towers are hiding in the clouds. Will they be odd or even? Hang the flags first, then look! |
+| `4.OA.C.5-3` Use input-output tables | 4 | 🏭 Mystery Machine: Crack the Rule | Gulp eats beans, and little friends jump out. How many? It always follows one rule! |
+| `5.G.A.1-1` Know axes, origin, and ordered pairs | 5 | ⭐ Constellation: Star Rover | Roll the rover across, then beam up. Put the missing star where it belongs! |
+| `5.G.A.1-2` Locate points from ordered pairs | 5 | ⭐ Constellation: Sky Map | Some stars fell off the map. Stick them back on and see what picture they make! |
+| `5.G.A.2-1` Graph points in the first quadrant | 5 | 📦 Cardboard Spy: Hide and Dash | Agent Carton sneaks through a museum at night. Give him boxes to hide in! |
+| `5.G.A.2-1` Graph points in the first quadrant | 5 | 🚕 City Driver: Across, Then Up | You drive the town taxi. Each passenger names a corner by its two numbers. Get them home. |
+| `5.G.A.2-2` Interpret coordinates in context | 5 | ⭐ Constellation: What the Star Says | Every star on the graph tells a tiny story. Make the picture match it! |
+| `5.G.A.2-2` Interpret coordinates in context | 5 | ⏰ Cardboard Spy: The Getaway Graph | Plan his run on a graph. Will he hide in time? Press Go and watch! |
+| `5.G.B.3-1` Know subcategories share all attributes of their category | 5 | 🪩 Shape Club: Who Gets In? | Bo the bouncer checks the rule, not the look. Let in every guest who keeps the rule! |
+| `5.G.B.3-2` Explain with examples (all rectangles have 4 right angles) | 5 | 🔎 Shape Club: True or Busted | Rumors fly around the club. Prove the true ones with a tool. Bust the others with a shape! |
+| `5.G.B.4-1` Classify figures in a hierarchy | 5 | 🎟️ Shape Club: All the Bands | Every club has its own wristband. Give each guest all the bands that fit, not just one! |
+| `5.G.B.4-2` Draw a hierarchy diagram | 5 | 🗺️ Shape Club: Rooms in Rooms | The club has rooms inside rooms. Hang the signs so every shape can find its way in! |
+| `5.MD.A.1-1` Convert within metric units | 5 | 🍲 Wizard Kitchen: Slide the Snake | Same snake, other units! Slide the digits, cook it and see how long the snake comes out. |
+| `5.MD.A.1-2` Convert within customary units | 5 | 🍲 Wizard Kitchen: The Soup Lift | Send the soup upstairs! Hang sacks that weigh the same as the pot, then let go and watch. |
+| `5.MD.A.1-3` Use conversions in multistep problems | 5 | 🧊 Expedition: Over the Ice | The ice has cracks! Crack the meters into centimeters and pull a ladder that fits just right. |
+| `5.MD.B.2-1` Make a line plot of fraction measurements | 5 | 🍯 Beetle Museum: Nectar Night | Who drank how much nectar? Cut the line, hang the tags and line up the cups before sunrise. |
+| `5.MD.B.2-2` Use operations to answer questions about the data | 5 | 🦫 Level the Towers: Even It Out | The beavers carry towers of blocks, and it is not fair! Move blocks until every tower is the same. |
+| `5.MD.C.3-1` Know a unit cube has one cubic unit of volume | 5 | 🧊 Ice Palace: Fill the Room | Queen Brrr wants rooms packed with ice, right to the top. Squares cover. Cubes fill! |
+| `5.MD.C.3-2` Know volume is the number of unit cubes that fill a solid | 5 | 🐢 Aquarium: Count the Water | The tank is ready! Everybody gets a cube of water. How many can move in? |
+| `5.MD.C.3-2` Know volume is the number of unit cubes that fill a solid | 5 | 🔦 Shadow Sculptor: The Hidden Cubes | Mole only sees shadows. Build statues for him out of real cubes, then switch on the lamps! |
+| `5.MD.C.4-1` Count unit cubes to find volume | 5 | 🐧 Ice Palace: Penguin Movers | Every penguin carries one cube. Lift the layers, look inside, and call just enough penguins! |
+| `5.MD.C.4-2` Use cubic cm, in, ft | 5 | 📏 Ice Palace: Stretch the Stick | Pull a stick into a square. Pull the square into a cube. That is the unit for every ice box! |
+| `5.MD.C.5-1` Pack a prism and show V = l x w x h | 5 | 🐟 Aquarium: Build the Tank | A whole family moves in! Pull a glass tank to size: one cube for everybody. |
+| `5.MD.C.5-1` Pack a prism and show V = l x w x h | 5 | 🍮 Jelly Tower: Layer by Layer | Penguin wants to bounce! Fill the pan for one layer, then pour it in layer by layer. |
+| `5.MD.C.5-2` Apply V = l x w x h and V = B x h | 5 | 🍮 Jelly Tower: Any Base | Penguin found odd molds: a crooked one, a slice of cake. The trick with the layers still works! |
+| `5.MD.C.5-2` Apply V = l x w x h and V = B x h | 5 | 🧊 Shadow Sculptor: Fill the Glass | A crowd of cubes wants to stand in the glass. Pull it to the right size, then let them in! |
+| `5.MD.C.5-3` Find volume of figures made of two prisms | 5 | 🏰 Ice Palace: Two Rooms | Every palace is two ice rooms stuck together. Fit a blue room and a pink room. Never count a cube twice! |
+| `5.NBT.A.1-1` Know a digit is 10 times the place to its right | 5 | 🔬 Grow Lab: Across the Point | Tiny pets this time. Ten times bigger or ten times smaller: slide the digits past the point. |
+| `5.NBT.A.1-2` Know a digit is 1/10 of the place to its left | 5 | 🔭 Shrink Ray: Slab, Strip, Crumb | A slab of fudge, a thin strip, a tiny crumb. Pick the lens that makes just the right bite! |
+| `5.NBT.A.2-1` Explain zeros in products when multiplying by powers of 10 | 5 | 🔭 Shrink Ray: The Zero Hen | Lenses slide the digits. Henrietta the hen lays a 0 in every empty place. How many eggs? |
+| `5.NBT.A.2-2` Explain how the decimal point moves when multiplying or dividing by powers of 10 | 5 | 💡 Grow Lab: Slide the Digits | Zap your pet bigger or smaller! Slide the digits to set its new size. |
+| `5.NBT.A.2-3` Use whole-number exponents for powers of 10 | 5 | 🤖 Grow Lab: Powers of Ten | The zapper now says 10² and 10³! Slide the digits to match. |
+| `5.NBT.A.3-1` Read and write decimals in standard, word, and expanded form | 5 | 🔬 Agent ID Lab: Tiny Print | These agents are smaller than one. Read the tiny print! |
+| `5.NBT.A.3-2` Compare decimals to thousandths | 5 | 🛷 Luge Run: Photo Finish | Two sleds stopped far down the track. Zoom in with three cameras. Who went further? |
+| `5.NBT.A.4-1` Round decimals to any place | 5 | 🛷 Luge Run: Roll to the Flag | Zoom until the flags are the right distance apart. Then push the sled down to the closest one! |
+| `5.NBT.A.4-2` Use a number line to justify | 5 | 🛷 Luge Run: Build the Hill | Put the halfway flag and the sled on the line. Then let go and watch which way it rolls! |
+| `5.NBT.B.5-1` Multiply multi-digit numbers fluently | 5 | 🪡 Magic Carpet Loom: The Second Row | Big carpets, big numbers! Set the reels for each row and watch the carpet fill up. |
+| `5.NBT.B.5-2` Estimate to check products | 5 | 🚀 Ballpark: Out of the Park | Every zero sends the ball ten times as far. Too many? Hello, moon! |
+| `5.NBT.B.6-1` Divide up to 4-digit by 2-digit numbers | 5 | ⛴️ Ferry Dock: The Spyglass | Big boats, big numbers! Pull the rope along the pier, then zoom in on what is left. |
+| `5.NBT.B.6-2` Explain with area models or equations | 5 | ⛴️ Ferry Dock: Build the Deck | Build a deck just wide enough for every car. First the tens part, then the ones part! |
+| `5.NBT.B.7-1` Add and subtract decimals | 5 | 🪿 Goose in the Tuba: Just the Right Length | A goose lives in a giant tuba! Open the right loops of pipe, blow, and he lands on his note. |
+| `5.NBT.B.7-1` Add and subtract decimals | 5 | 🪄 Wand Shop: Pay for Both | First day at magic school! Pay for two things with gold, silver and copper coins. |
+| `5.NBT.B.7-2` Multiply decimals | 5 | 👾 Pixel Pets: Pull the Light | Pull a light across and down. The lit pixels are the answer. Then hop the point into place! |
+| `5.NBT.B.7-3` Divide decimals | 5 | 💧 Slime Lab: Drop by Drop | Slime comes in tiny drops. Size a pouch, then fill pouches until the tubes are empty! |
+| `5.NBT.B.7-4` Explain the strategy with models | 5 | 👾 Pixel Pets: A Bit of a Bit | Pip only wants a bit of a bit! Color it in to see how much of the whole thing it is. |
+| `5.NF.A.1-1` Find a common denominator | 5 | 💎 Crystal Cave: One Cut Fits Both | Two crystals, two shard sizes. Turn the wheel to find light cuts that fit them both! |
+| `5.NF.A.1-2` Add and subtract with unlike denominators | 5 | 🎶 Crank Organ: Fill the Bar | Nino's old organ plays paper songs. Fill the hole in every bar, turn the crank, and it is your song! |
+| `5.NF.A.1-2` Add and subtract with unlike denominators | 5 | 🥤 Smoothie Bar: Mix Two Sizes | Two pours of different sizes go in one glass. Find marks that fit both. Keep the swimmer dry! |
+| `5.NF.A.1-2` Add and subtract with unlike denominators | 5 | 🎵 Worm Choir: End Together | Two big worms sing a duet. Build a little choir, all one size, that ends at the very same moment! |
+| `5.NF.A.1-3` Add and subtract mixed numbers with unlike denominators | 5 | 💎 Crystal Cave: Same Shards First | Halves and thirds do not mix. Cut them to the same shards, then fill or empty the lamps! |
+| `5.NF.A.2-1` Solve add and subtract fraction word problems | 5 | 🗺️ Expedition: String on the Map | Real explorers measure a trail with string. Lay every part on the ruler, on or back, then walk it! |
+| `5.NF.A.2-2` Use benchmarks to check reasonableness | 5 | 🏆 Ballpark: Half Way Home | Lay two fraction bats end to end. Does Lou get it right this time? |
+| `5.NF.B.3-1` Know a/b = a / b | 5 | 🍕 Pizza Party: Fractions Are Division | Fewer pizzas than friends! Share them anyway and see what each friend gets. |
+| `5.NF.B.3-1` Know a/b = a / b | 5 | 🎬 Stop Motion: Same-Size Steps | Make a clay movie! Lump must reach the prop in time, with every step the same size. |
+| `5.NF.B.3-2` Solve sharing problems with fraction answers | 5 | 🍽 Pizza Party: Share It All | More friends than pizzas! Cut and share so everyone gets the same and nothing is left. |
+| `5.NF.B.4-1` Find a fraction of a whole number or fraction | 5 | 🍫 Chocolate Bar: Part of a Part | Make your own chocolate! Only part of the bar is yours. Share a part of your part. |
+| `5.NF.B.4-1` Find a fraction of a whole number or fraction | 5 | 🐭 Mammoth Roundup: Part of the Herd | Only part of the herd fits in the warm pen. You are the tiny mouse. Chase in just the right part! |
+| `5.NF.B.4-1` Find a fraction of a whole number or fraction | 5 | 🔨 Marble Mill: Fair Chutes | Build a marble machine! Drop in a sorter and open the doors. Which cup will be just full? |
+| `5.NF.B.4-2` Multiply two fractions | 5 | 🚩 Flag Shop: Paint It Twice | Roll yellow across. Roll blue down. Painted twice turns green! Nibbles the goat eats any flag with a silly tag. |
+| `5.NF.B.4-2` Multiply two fractions | 5 | 🔨 Marble Mill: Two Sorters | One sorter feeds the next one. Build both, pick the cup and let the marbles roll! |
+| `5.NF.B.4-3` Find area of rectangles with fraction sides | 5 | ✂️ Flag Shop: Cut a Patch | The mat is 1 square foot. Cut a patch. Then lay its tiles on the strip. How big is it? |
+| `5.NF.B.5-1` Compare product size to factor size without multiplying | 5 | 🔭 Shrink Ray: Which Door? | Every pet has its own lens. Will it shrink, stay or grow? Send it to the right door! |
+| `5.NF.B.5-2` Know multiplying by a fraction less than 1 makes it smaller | 5 | 🔭 Shrink Ray: Build a Lens | Smaller, bigger or just the same? Fill a lens with slices and make every wish come true! |
+| `5.NF.B.6-1` Solve problems multiplying fractions and mixed numbers | 5 | 🎏 Flag Shop: Big Banners | Some banners are longer than one flag. Roll paint down every piece, then lay the paint on the strip! |
+| `5.NF.B.6-2` Use models to represent the problem | 5 | ✨ Flag Shop: Glitter Coat | Glitter only sticks to paint! Cut the flag into equal parts. Then rub glitter on some of the paint! |
+| `5.NF.B.7-1` Divide a unit fraction by a whole number (1/3 / 4) | 5 | 🧪 Slime Lab: Tiny Cups | Friends came for slime! Make the cups just the right size so everyone gets the same. |
+| `5.NF.B.7-2` Divide a whole number by a unit fraction (4 / 1/5) | 5 | 🧀 Pizza Party: One Slice Each | The pizzas are cut. Everyone gets one slice. How many friends can come? |
+| `5.NF.B.7-2` Divide a whole number by a unit fraction (4 / 1/5) | 5 | 🎞️ Stop Motion: Enough Film | Lump takes tiny steps. Pull out enough film so the camera never runs out! |
+| `5.NF.B.7-3` Solve word problems with this division | 5 | 🫙 Slime Lab: Jar Orders | Orders are pouring in! Read each one, set out the jars, and use up every drop of slime. |
+| `5.OA.A.1-1` Use parentheses, brackets, and braces | 5 | 🍽️ Robot Chef: Boxes First | Bolt cooks what the card says. Push the foods together, but cook the inside box first! |
+| `5.OA.A.1-2` Evaluate expressions with grouping symbols | 5 | 🦖 Museum Heist: Brackets First | Sneak the dinosaur's bones BACK in! Brackets are a glass case. What is inside goes first. |
+| `5.OA.A.2-1` Write an expression for a calculation in words | 5 | 🍽️ Robot Chef: Write the Order | Bolt can only read numbers and signs. Turn the guest's words into an order card! |
+| `5.OA.A.2-2` Interpret an expression without evaluating it | 5 | 🍽️ Robot Chef: Do Not Solve It | The box of food stays shut. Build the order anyway! |
+| `5.OA.B.3-1` Generate two patterns from two rules | 5 | ⭐ Constellation: Comet Hops | Two comets, two rules. Pull each one along by its own rule and let it land! |
+| `5.OA.B.3-2` Form ordered pairs from corresponding terms and graph them | 5 | ⭐ Constellation: Star Partners | Tie each number in A to its partner in B. Every pair turns into a star! |
+| `5.OA.B.3-3` Describe how the terms are related | 5 | ⭐ Constellation: The Star Lens | Set the lens and shine it on every A beam at once. Can one rule make them all match B? |
+| `6.EE.A.1-1` Write repeated multiplication with exponents | 6 | 💗 Go Viral: Waves of Sharing | You post something silly. You tell 3 friends, each of them tells 3, and off it goes. |
+| `6.EE.A.1-2` Evaluate expressions with whole-number exponents | 6 | 💗 Go Viral: Count the Views | The view counter is a mess of numbers. Melt it down to one, step by step. |
+| `6.EE.A.2-1` Write expressions from words ('5 less than y' = y - 5) | 6 | 🎮 Level Editor: Write the Code | You design the level. Turn words into code, and the platform moves by itself. |
+| `6.EE.A.2-2` Name parts of an expression: term, factor, coefficient | 6 | 🏷️ Level Editor: Name the Parts | Deep in the mine, the code lost its name tags. Hang them back and chop it into terms. |
+| `6.EE.A.2-3` Evaluate expressions and formulas for given values | 6 | 🎁 Mystery Lunchbox: Open the Boxes | Every lunchbox hides the same number of treats. We call it x. Seat one gull for every treat! |
+| `6.EE.A.2-4` Use order of operations, including exponents | 6 | 🖼 Museum Heist: Times Before Plus | Sneak the paintings BACK in! Every sign is a laser beam. Put them out in the right order. |
+| `6.EE.A.3-1` Apply the distributive property (3(2 + x) = 6 + 3x) | 6 | 🧰 Marble Mayhem: Same Holes, New Track | The old track adds first, then multiplies. Build a new one that multiplies first and lands the same. |
+| `6.EE.A.3-1` Apply the distributive property (3(2 + x) = 6 + 3x) | 6 | 🎁 Mystery Lunchbox: The Same for Everyone | Every gull wants the same order. Pack ONE tray for all of them. |
+| `6.EE.A.3-2` Combine like terms (y + y + y = 3y) | 6 | 🎁 Mystery Lunchbox: One Label | Two gulls, two orders, ONE tray. How many boxes, and how many loose ones? |
+| `6.EE.A.4-1` Test expressions with values to see if they are equivalent | 6 | 👾 Glitch Hunt: Twins or Fake | Two screens should show the same number for every x. One bug is faking it. Catch it on film. |
+| `6.EE.A.4-2` Explain equivalence with properties | 6 | 🧲 Glitch Hunt: Prove It | Two expressions look different. Are they secretly the same? Use the tools and prove it. |
+| `6.EE.B.5-1` Know a solution makes an equation or inequality true | 6 | 📡 Glitch Hunt: Lock the Signal | Something is hiding in the static. Tune x until both sides are the same and see what it is. |
+| `6.EE.B.5-1` Know a solution makes an equation or inequality true | 6 | ✔ Switchyard: True or Not | The switch only opens for numbers that make its rule true. Guess who gets through, then press Go. |
+| `6.EE.B.5-2` Substitute values to check | 6 | 🔌 Glitch Hunt: Plug It In | Someone says this number is a solution. Plug it into every x and find out. |
+| `6.EE.B.6-1` Use a variable for an unknown number | 6 | 🎟️ Level Editor: Mystery Number | Every gate has a price, but nobody knows how many will come. Write code that works for any number. |
+| `6.EE.B.6-2` Know a variable can stand for any number in a set | 6 | 🧮 Level Editor: Any Number Fits | The letters are hungry for numbers. Feed them everything that fits, then build the stairs. |
+| `6.EE.B.7-1` Solve x + p = q | 6 | ⚖️ Treasure Scale: What Is x? | Captain Clawdia drinks her tea on a balance beam. Keep it level, and you can work out what is in the chest. |
+| `6.EE.B.7-2` Solve px = q | 6 | 🧑‍🚀 Airlock: One x Alone | The hatch only opens when one x is alone. Whatever you do to one chamber happens to the other. |
+| `6.EE.B.7-3` Write and solve one-step equations from word problems | 6 | ⚖️ Treasure Scale: Story Problems | A tiny story hides a number. Put the story on the scale and find it. |
+| `6.EE.B.8-1` Write x > c or x < c for a constraint | 6 | 🎢 Ride Gate: Write the Rule | Every ride has a rule, but the signs are blank. Set each one before the line gets here. |
+| `6.EE.B.8-2` Know an inequality has infinitely many solutions | 6 | 🔎 Ride Gate: Endless Riders | The rule lets in more riders than anyone can count. Find some, even in the tiny spaces. |
+| `6.EE.B.8-3` Graph inequalities on a number line | 6 | 💡 Ride Gate: Light the Track | The rule hangs over the gate. Light up exactly the piece of track where it is true. |
+| `6.EE.C.9-1` Name which quantity depends on the other | 6 | 🎛️ Stream Stats: What Leads? | Your tiny channel runs on a homemade rig. Wire it so one thing leads and the other follows. |
+| `6.EE.C.9-2` Write an equation relating two variables | 6 | 🔮 Marble Mayhem: Every Marble Home | A marble run on the garage wall. Hang the gates, let go, and watch the numbers change. |
+| `6.EE.C.9-2` Write an equation relating two variables | 6 | 🤖 Mystery Machine: Build the Rule | Feed Gulp and read the board. Then build a machine that does the same! |
+| `6.EE.C.9-3` Connect the equation to a table and graph | 6 | 🎆 Stream Stats: Drone Show | Tonight the stream ends with a drone show. One rule tells every drone where to fly. |
+| `6.G.A.1-1` Find area of right triangles as half a rectangle | 6 | ✂️ Quilt Shop: Mixed Patches | Corners, slants and triangles for the dog's quilt, all mixed up. Which ones take only half? |
+| `6.G.A.1-2` Find area of any triangle with base and height | 6 | ✂️ Quilt Shop: Triangle Patches | A very large dog needs his quilt mended. Every triangle has a twin that helps you measure it. |
+| `6.G.A.1-3` Find area of parallelograms, trapezoids, and polygons by decomposing | 6 | ✂️ Quilt Shop: Slanted Patches | A very large dog needs his quilt mended. How many squares of cloth does each slanted patch take? |
+| `6.G.A.2-1` Pack a prism with fractional unit cubes | 6 | 🧊 Box Studio: Half-Size Cubes | Some boxes are two and a half units long. Find the cubes that pack them with no empty strip. |
+| `6.G.A.2-2` Apply V = l x w x h with fractions | 6 | 🫧 Box Studio: Foam Fill | Fragile cargo needs foam. Pump in exactly enough to fill the box to the brim. |
+| `6.G.A.3-1` Draw polygons from vertex coordinates | 6 | 🛸 Drone Show: One Laser | One laser, one line, no jumping. Draw each shape round its corners, in order. |
+| `6.G.A.3-2` Find side lengths with the same x or y coordinate | 6 | 🛸 Drone Show: Light Tubes | Cut each light tube so it fits exactly between two drones. The sky has no grid tonight. |
+| `6.G.A.4-1` Draw nets of prisms and pyramids | 6 | 📦 Box Studio: Fold It Shut | The studio ships strange cargo in handmade boxes. Finish each flat net so it folds shut. |
+| `6.G.A.4-2` Find surface area from nets | 6 | 🎁 Gift Wrap: Cover Every Face | These gifts are alive, and they want to stay a surprise. Cut paper for every side of the box. |
+| `6.NS.A.1-1` Explain fraction division with models (how many 3/4 are in 2/3) | 6 | 🎬 Clip Studio: How Many Fit | There is a hole in the timeline. Fill it with clips, and trim the last one if you have to. |
+| `6.NS.A.1-2` Compute quotients of fractions | 6 | 🎞 Clip Studio: Flip the Second | Four numbers, one line. Put each number over or under it, then play your answer on the timeline. |
+| `6.NS.A.1-3` Solve word problems with fraction division | 6 | 🍲 Clip Studio: Shoot the Story | Every story problem is a scene. Shoot it one serving at a time and count what you used. |
+| `6.NS.B.2-1` Use the standard long division algorithm | 6 | 🧾 Split the Bill: One Each | A long dinner, one bill, far too many people. Deal it out one place at a time. |
+| `6.NS.B.2-2` Check quotients with multiplication | 6 | 🫙 Split the Bill: Trust Nobody | Dave did the division on a napkin. Before anyone pays, multiply it back. |
+| `6.NS.B.3-1` Add and subtract multi-digit decimals | 6 | 🎆 Fireworks Barge: Right on the Beat | Every rocket needs time to climb. Set the clock to the hundredth so the sky hits the music. |
+| `6.NS.B.3-1` Add and subtract multi-digit decimals | 6 | 🪄 Wand Shop: Count the Change | You paid with big gold coins. Count out the change the shopkeeper owes you. |
+| `6.NS.B.3-2` Multiply decimals with the standard algorithm | 6 | 🍜 Split the Bill: Place the Point | The register knows the digits but lost the decimal point. The kitchen cooks whatever you say. |
+| `6.NS.B.3-3` Divide decimals, including by a decimal divisor | 6 | 🪙 Split the Bill: Same Coins | The gumball machine by the door only takes whole coins. Change your money and the price, then buy. |
+| `6.NS.B.4-1` Find the greatest common factor of two numbers up to 100 | 6 | 🎸 Merch Table: Most Packs | Loud Toast needs a van that runs. Turn the leftover stickers and pins into packs and sell them all. |
+| `6.NS.B.4-2` Find the least common multiple of two numbers up to 12 | 6 | 🎆 Fireworks Barge: Burst Together | Two launchers, two rhythms. Plan the show so the golden shell opens the first time they burst together. |
+| `6.NS.B.4-2` Find the least common multiple of two numbers up to 12 | 6 | 🦆 Frog Hops: Meet on a Pad | Two frogs, two sizes of jump. Hop them until they share a pad for the first time! |
+| `6.NS.B.4-3` Use the distributive property to factor out a GCF (36 + 8 = 4(9 + 2)) | 6 | 🏷️ Merch Table: Write the Label | Every box needs a neon label that says what is inside. Fill one pack, copy it, light it up. |
+| `6.NS.C.5-1` Use signed numbers for real situations (temperature, elevation, money) | 6 | 🌊 Deep Dive: Above and Below 0 | A glass tower goes on under the sea. Write each order and the pod really goes there. |
+| `6.NS.C.5-2` Explain what 0 means in each situation | 6 | 🌊 Deep Dive: Where Zero Lives | Every scale in the tower lost its 0. Put it back where it belongs, then switch it on. |
+| `6.NS.C.6-1` Know opposite numbers are on opposite sides of 0; -(-3) = 3 | 6 | 🌊 Deep Dive: Mirror Floors | The sea is a mirror. Every minus sign flips the pod over it. Light the floor where it lands. |
+| `6.NS.C.6-2` Use signs of coordinates to name quadrants | 6 | 🛸 Drone Show: Four Quarters | The sky has four quarters. Send every drone to the right one before the lights go on. |
+| `6.NS.C.6-3` Place integers and rational numbers on horizontal and vertical number lines | 6 | 🌊 Deep Dive: Land on the Spot | Doors under the sea open only at the exact spot. Park the pods and the boats right on their numbers. |
+| `6.NS.C.6-4` Plot rational-number pairs on the coordinate plane | 6 | 🛸 Drone Show: Lights On | Two drones are missing from the picture. Fly them to their points, then switch the lights on. |
+| `6.NS.C.7-1` Read inequalities as positions on a number line | 6 | ❄ Cold Front: Roll the Snowball | Two cities, two thermometers, one snowball. It always rolls down from the higher number. |
+| `6.NS.C.7-1` Read inequalities as positions on a number line | 6 | 🚇 Switchyard: Below Zero Line | Every train has a number and a home station. Write the rule on the switch, press Go and watch them run. |
+| `6.NS.C.7-2` Write and explain order statements in context | 6 | ❄ Cold Front: Coldest First | The snow is coming. Draw the cold front across the map, then write the headline. |
+| `6.NS.C.7-3` Know absolute value is distance from 0 | 6 | ❄ Cold Front: Storm Ring | The radio tower stands at 0. Grow the ring until it just reaches the city. |
+| `6.NS.C.7-4` Tell absolute value comparisons from order | 6 | ❄ Cold Front: Two Questions | Same three numbers, two questions. Hang each tag where it belongs before the report goes out. |
+| `6.NS.C.8-1` Graph points in all four quadrants to solve problems | 6 | 🛸 Drone Show: City from Above | The city lies below like a map. Fly to the one point that finishes each picture. |
+| `6.NS.C.8-2` Find distances between points with the same x or y | 6 | ⚽ Across the Axis: Penalty Kicks | A night game, lots of fog, and a goal that pops up out of the grass. Walk the distance, then kick it that far. |
+| `6.RP.A.1-1` Describe a ratio relationship in words (3 to 2, 3 for every 2) | 6 | 🥁 Beat Lab: 3 for Every 2 | Program a drum machine with ratios. Swap the order and the drummer plays exactly that. Loudly. |
+| `6.RP.A.1-2` Tell part-to-part from part-to-whole ratios | 6 | 💿 Beat Lab: Part or Whole | Cut a record out of kicks and snares. Every hit is one slice. All hits is the whole disc. |
+| `6.RP.A.1-3` Represent ratios with tape diagrams and double number lines | 6 | 🎚️ Beat Lab: Line It Up | Two tapes, one song. Every box must be the same length, or the drummers drift apart. |
+| `6.RP.A.2-1` Find the unit rate a/b for a ratio a:b | 6 | 🏁 Speedrun: One Second Flat | It's speed trial day on the salt flats. Set the laser gate where each racer will be after one second. |
+| `6.RP.A.2-2` Use rate language ('per', 'for each') | 6 | 📻 Speedrun: Pit Talk | The pit crew only listens to the radio. Deal out the gear, then say what each one gets. |
+| `6.RP.A.3-1` Make tables of equivalent ratios and find missing values | 6 | 🎨 Paint Shop: Same Color, Bigger Pot | Norman the chameleon would like to vanish. Paint each wall exactly his color, whatever size the pot is. |
+| `6.RP.A.3-2` Plot ratio pairs on the coordinate plane and compare ratios | 6 | 🛰 Launch Line: Ratio Pairs | Tonight you run the drone show. Fly each pair of numbers to its spot, then fire the laser. |
+| `6.RP.A.3-3` Solve unit price and constant speed problems | 6 | 📸 Speedrun: Photo Finish | Two racers, two totals, one winner. Cut each run down to a single second and let the judges look. |
+| `6.RP.A.3-3` Solve unit price and constant speed problems | 6 | 🎧 Pulse Crew: On the Drop | You wire the lights for a sold-out show. Draw the strips so every lamp fires right on the drop. |
+| `6.RP.A.3-4` Find a percent of a quantity as a rate per 100 | 6 | 📦 Drop Day: Percent of the Wall | The stock wall needs its limited boxes marked. Spray the right share before the doors open. |
+| `6.RP.A.3-5` Find the whole given a part and the percent | 6 | 🔋 Power Bank: Find the Whole | You know how much charge is in there and what percent that is. Build the battery it came from. |
+| `6.RP.A.3-6` Convert measurement units with ratios | 6 | 🪵 Speedrun: Plank the Crack | The salt flat has cracks, and the planks come in other units. Build a bridge that just reaches. |
+| `6.SP.A.1-1` Tell statistical questions from non-statistical ones | 6 | 📻 Podcast Poll: Worth Asking? | Your late-night show polls ten callers about anything. Find the questions that are worth it. |
+| `6.SP.A.1-2` Know statistical questions expect variability | 6 | ☎️ Podcast Poll: Call It First | Ten callers are on the line. Guess where their answers will land before you open the lines. |
+| `6.SP.A.2-1` Describe a distribution by center, spread, and shape | 6 | 🎥 Track Meet: Camera Crew | Your crew films the race. Light up the crowd first, then learn to show the whole story in one shot. |
+| `6.SP.A.2-2` Recognize clusters, gaps, and outliers | 6 | 🚁 Track Meet: Spot the Loner | From above, the whole field makes sense. Mark the clusters, the empty stretches and the outlier. |
+| `6.SP.A.3-1` Know a measure of center summarizes with one number | 6 | 📋 Scout Report: The Fair Share | The Midnight League needs players. Boil every rookie down to one honest number and sign the team. |
+| `6.SP.A.3-2` Know a measure of variability describes spread | 6 | 🌙 Scout Report: Steady or Wild | Two players can have the same middle and be nothing alike. Measure who is steady and who is wild. |
+| `6.SP.A.3-3` Find the mean as a fair share | 6 | 🦫 Level the Towers: Fair Share | The beavers want to carry the same load. Share the blocks, and later say it before you do it! |
+| `6.SP.B.4-1` Make a dot plot | 6 | 📸 Track Meet: Dot Plot Photo | The number line is painted on the track. Send every runner to the right mark, then take the photo. |
+| `6.SP.B.4-2` Make a histogram with equal intervals | 6 | 📊 Track Meet: Equal Hurdles | Runners drop from the gate into bins. Set the hurdles so that every bin is fair. |
+| `6.SP.B.4-3` Make a box plot from the five-number summary | 6 | 📦 Track Meet: Box of Runners | Runners stand in order. Plant the flags and a box plot draws itself on the track. |
+| `6.SP.B.5-1` Report the number of observations | 6 | 🪑 Podcast Poll: One Chair Each | Everyone who answered the poll is coming to the studio. Lead every guest to a chair. |
+| `6.SP.B.5-2` Describe what was measured and how | 6 | 🏷️ Podcast Poll: 150 What? | The intern wrote down numbers and nothing else. Finish the report before you read it on air. |
+| `6.SP.B.5-3` Find median, mean, IQR, and mean absolute deviation | 6 | 🪢 Rivals: Rope and Fold | How spread out is a team? Measure it with ropes, or line everybody up and fold the team in half. |
+| `6.SP.B.5-3` Find median, mean, IQR, and mean absolute deviation | 6 | 👑 Level the Towers: The Middle One | The beavers have a parade! Line them up, shortest to tallest, and crown the one in the middle. |
+| `6.SP.B.5-4` Choose measures that fit the shape of the data | 6 | 🌬️ Paper Plane Lab: One Wild Throw | Whoosh! One throw catches the wind. Lay the landing mat where the next five planes will really come down. |
+| `6.SP.B.5-4` Choose measures that fit the shape of the data | 6 | ☄️ Scout Report: One Wild Night | One strange game can make a whole report lie. Find out which number to trust, then file it. |
+| `7.EE.A.1-1` Combine like terms with rational coefficients | 7 | 🕹️ Neon Tiles: Shorter Signs | Oz pays for every glowing letter. Join the tiles, zap the opposites and make his signs shorter. |
+| `7.EE.A.1-2` Expand expressions with negative coefficients | 7 | 👾 Neon Tiles: Flip the Box | A box of tiles, a minus beam and a high score to beat. Copy the box, then flip everything in it. |
+| `7.EE.A.1-3` Factor linear expressions (6x + 9 = 3(2x + 3)) | 7 | 🟦 Neon Tiles: One Rectangle | Fold the bars, fold the squares, and lock them into one glowing rectangle. Gary never got this far. |
+| `7.EE.A.2-1` Explain what an equivalent form reveals (a + 0.05a = 1.05a) | 7 | ⚡ Power Bank: One Move | Two pieces or one battery? Fuse the price and its boost, then test it on any price you like. |
+| `7.EE.A.2-2` Choose a form that answers the question | 7 | 🧳 Power Bank: Pack It to Answer | Same parts, different packing. Pack the cases so the answer to the question is right there. |
+| `7.EE.B.3-1` Convert between forms to solve (fractions, decimals, percents) | 7 | 🔌 Power Bank: The Converter | Percents, fractions, decimals: every plug is different. Convert first, then finish the job. |
+| `7.EE.B.3-2` Estimate to check reasonableness | 7 | 🥡 Food Truck Night: Ballpark Hatch | Slide the hatch to where the answer should land. The right slip flies in. The silly ones go splat. |
+| `7.EE.B.4-1` Solve px + q = r and p(x + q) = r | 7 | 🧲 Marble Mayhem: Roll It Back | A marble went through two gates and came out as 20. Roll it back to see what it was. |
+| `7.EE.B.4-1` Solve px + q = r and p(x + q) = r | 7 | ⚖️ Treasure Scale: Two Steps | Now there is more than one chest, and every chest holds the same. Two steps will crack them. |
+| `7.EE.B.4-2` Compare algebraic and arithmetic solutions | 7 | 🗝️ Airlock: Two Keys | This hatch has two locks. One wants an equation, one wants plain numbers. Turn both. |
+| `7.EE.B.4-3` Solve px + q > r | 7 | 🪞 Ride Gate: Mirror Line | Get x alone, but watch the mirror at zero. Some moves swap the two sides. |
+| `7.EE.B.4-3` Solve px + q > r | 7 | ✂ Switchyard: Write It Short | The old switch sign is far too long. Write a short one that sends every train the same way. |
+| `7.EE.B.4-4` Graph and interpret the solution set | 7 | 🪧 Ride Gate: Say What It Means | A rule is only useful if people get it. Light the track, then hang the right words. |
+| `7.G.A.1-1` Find actual lengths from a scale drawing | 7 | 🏠 Tiny House: The Real Size | The tiny family drew a plan. Carry it upstairs, lay it end to end, and build the real thing! |
+| `7.G.A.1-2` Find actual areas from a scale drawing | 7 | 💡 Projection Map: Light Every Tile | The plan is tiny. The wall is huge. Find out how many tiles of light it takes to cover the real thing. |
+| `7.G.A.1-3` Redraw at a different scale | 7 | 🎞️ Projection Map: Same Wall, New Slide | New projector, new scale. Redraw the slide so the picture on the wall stays exactly the same. |
+| `7.G.A.2-1` Draw triangles from given angle or side measures | 7 | 🎪 Stage Rig: Swing It Shut | The Loud Librarians play tonight. Build the light trusses from bars and corners, or it stays dark. |
+| `7.G.A.2-2` Know when conditions give one, many, or no triangle | 7 | 🎤 Stage Rig: One, Many or None | Every order for a truss is a riddle. Does it fit one truss, many, or none at all? |
+| `7.G.A.3-1` Describe 2D shapes from slicing prisms and pyramids | 7 | 🔴 Laser Slice: Boxes and Pyramids | The glass museum is closed. You have a laser and until sunrise. Cut five perfect slices. |
+| `7.G.A.3-2` Describe slices of cylinders, cones, spheres | 7 | 🔵 Laser Slice: Round Glass | Tonight it is the round room: tubes, cones and one very smug glass ball. Slice them all. |
+| `7.G.B.4-1` Relate radius, diameter, and circumference | 7 | 🛞 Paint Roller Road: Turn After Turn | A wheel with wet paint, and a hamster on top. Plant the flag where it will stop! |
+| `7.G.B.4-1` Relate radius, diameter, and circumference | 7 | 🛞 Paint Roller Road: One Full Turn | A wheel with wet paint rolls down the road. How long a stripe does one turn paint? |
+| `7.G.B.4-2` Use C = 2(pi)r and A = (pi)r^2 | 7 | 🍪 Frosting Factory: Frosting or Sprinkles | Frosting covers the top. Sprinkles go round the edge. Which number goes with which? |
+| `7.G.B.4-3` Derive the area formula informally | 7 | 🍪 Frosting Factory: Radius Squares | How much frosting covers a round cookie? Watch the trick, then try it. |
+| `7.G.B.5-1` Use supplementary, complementary, vertical, and adjacent angle facts | 7 | 🎤 Laser Harp: Angle Pairs | Your harp has strings made of light. Fog hides one of them. Find its angle and strum. |
+| `7.G.B.5-2` Write and solve equations for unknown angles | 7 | 📐 Corner Tear: Special Triangles | Square corners and matching corners. The straight-line trick still finds the missing ones! |
+| `7.G.B.6-1` Find area of composite 2D figures | 7 | 🎨 Mural Wall: Odd Shapes | The city gave you five odd walls. Cover each one exactly once and buy just enough paint. |
+| `7.G.B.6-2` Find volume of right prisms | 7 | 🖨️ Box Studio: Layer Printer | Odd parcels need odd boxes. Stand each shape on its base and print it one layer at a time. |
+| `7.G.B.6-3` Find surface area of prisms and cylinders | 7 | 🎁 Gift Wrap: The Faces You Cannot See | Someone looks out of every bare side of this box. Even the sides you cannot see need paper! |
+| `7.NS.A.1-1` Know opposites combine to 0 | 7 | 🎈 Hot Air Balloon: Cancel the Gust | The customer cannot find the wallet, and the wind is coming. Load the basket so you do not move at all. |
+| `7.NS.A.1-1` Know opposites combine to 0 | 7 | 🥪 Zero-G Hall: Stop the Sandwich | In space, nothing stops by itself. Strap thruster cans on a runaway sandwich and let go. |
+| `7.NS.A.1-2` Show p + q as moving |q| from p on a number line | 7 | 🎈 Hot Air Balloon: Heavy Sandbags | Parcels for the canyon town! A little balloon is +1 and lifts you. A sandbag is −1 and sinks you. |
+| `7.NS.A.1-2` Show p + q as moving |q| from p on a number line | 7 | 🧯 Zero-G Hall: Chair Pilot | You have an office chair and a fire extinguisher. One blast is one move. Where will you stop? |
+| `7.NS.A.1-3` Rewrite subtraction as adding the opposite | 7 | 🎈 Hot Air Balloon: Throw Out the Sandbags | Every door in this canyon has a number. Minus means take something off. What happens when you throw out a sandbag? |
+| `7.NS.A.1-3` Rewrite subtraction as adding the opposite | 7 | 🥨 Zero-G Hall: Cans Off | Someone strapped far too many thrusters on the snacks. Pull cans off until the claw can catch them. |
+| `7.NS.A.1-4` Find distance as absolute value of the difference | 7 | 🎬 Time Warp: How Far Apart | Two camera drones hover over the film set. Join them with a strip of film that is just long enough. |
+| `7.NS.A.1-5` Add and subtract rational numbers fluently | 7 | 🎈 Hot Air Balloon: Mixed Moves | Plus or minus, balloons or sandbags. Read both signs, then find the right door. |
+| `7.NS.A.2-1` Know the sign rules for multiplication | 7 | 🎞️ Time Warp: Roll It Backward | The drone flies left or right. The film runs forward or in reverse. Put the landing pad where it ends up. |
+| `7.NS.A.2-2` Divide integers and know the quotient is rational | 7 | 📽️ Time Warp: Find the Frame | We need the frame where the drone passed the star. Turn the wheel to find that second, before or after the start. |
+| `7.NS.A.2-3` Use properties to multiply and divide rational numbers | 7 | 📼 Time Warp: Flip the Whole Reel | A pie in the face, played backward! Grab the film and flip it over, every piece of it. |
+| `7.NS.A.2-4` Convert fractions to decimals with long division; terminating or repeating | 7 | 🎹 Loop Station: Catch the Loop | Every fraction hides a tune. Print it one digit at a time, and find out if it ends or loops forever. |
+| `7.NS.A.3-1` Solve real problems with all four operations on rational numbers | 7 | 🌮 Food Truck Night: Close the Till | Money comes in, money goes out, and the freezer has a mind of its own. Follow every ticket to the end of the night. |
+| `7.NS.A.3-2` Use estimation to check | 7 | 🌶️ Food Truck Night: Salsa on the Receipt | Salsa got on the printer. It hid the sign and the decimal point. Use a quick estimate to put them back. |
+| `7.RP.A.1-1` Compute unit rates from ratios of fractions | 7 | 🎚️ Pulse Crew: Split Second | The crew only timed a part of a beat. How far does the pulse run in a whole one? Wire it up! |
+| `7.RP.A.1-1` Compute unit rates from ratios of fractions | 7 | ⏱ Speedrun: The Full Hour | Endurance day. You only saw a piece of the drive. Build the road for one full hour. |
+| `7.RP.A.1-2` Interpret the unit rate in context | 7 | 🪧 Speedrun: Build the Sign | The rate signs blew away in the night. Work out what each machine does and build its sign again. |
+| `7.RP.A.2-1` Decide if a relationship is proportional from a table or graph | 7 | 🛰 Launch Line: Proportional or Not | One laser. One launch pad. Find out which drone crews really fly in proportion. |
+| `7.RP.A.2-2` Find the constant of proportionality | 7 | 🛹 Skate Ramp: How Steep? | Build a ramp up to the roof! Set how far UP it goes for every 1 step OVER. |
+| `7.RP.A.2-2` Find the constant of proportionality | 7 | 🎯 Launch Line: Trick Shot | One mirror, one laser, one faraway drone. You only get to set the height above 1. |
+| `7.RP.A.2-2` Find the constant of proportionality | 7 | 💦 Splash Zone: One Notch | A giant slingshot, a roof full of friends, one paddling pool. Test it short, then go for the big shot. |
+| `7.RP.A.2-3` Write equations y = kx | 7 | 🛰 Launch Line: Write the Rule | Program the drones with one short rule. Get it right and they all fly into the rings. |
+| `7.RP.A.2-4` Explain what (0,0) and (1, r) mean on the graph | 7 | 🛰 Launch Line: What the Point Says | Every glowing drone is a message. Read it, then act it out at the rooftop stand. |
+| `7.RP.A.3-1` Solve percent increase and decrease problems | 7 | 📈 Drop Day: Resale Watch | Resale prices jump all day. Measure each jump and post the percent before the chat does. |
+| `7.RP.A.3-2` Solve tax, tip, discount, interest problems | 7 | 🎟 Drop Day: Stack the Deals | Two deals on one pair. Grandma says half off twice means free. Is she right? |
+| `7.RP.A.3-2` Solve tax, tip, discount, interest problems | 7 | 👟 Drop Day: Percent Off | It's release day at the sneaker shop. Set every price right before the line gets in. |
+| `7.RP.A.3-3` Find percent error | 7 | 🎯 Power Bank: Percent Error | The toaster guesses everything. You check how far off each guess really was. |
+| `7.SP.A.1-1` Know a sample can represent a population | 7 | 🍲 Taste Test: A Fair Table | The kitchen can ask only a few students what to cook. Seat a table that speaks for the whole school. |
+| `7.SP.A.1-2` Know random sampling gives representative samples | 7 | 🥄 Taste Test: Stir First | All the carrots float on top. Mix the pot before you dip, or your spoon will tell a fib. |
+| `7.SP.A.2-1` Estimate a population value from a sample | 7 | 🫘 Taste Test: Count Without Counting | How many beans are in the pot? Nobody wants to count them. Drop in some blue ones and take a scoop. |
+| `7.SP.A.2-1` Estimate a population value from a sample | 7 | 🍅 Taste Test: Soup for Everyone | You asked a few students. Now cook for the whole school: not one bowl short, no soup on the ceiling. |
+| `7.SP.A.2-2` Use multiple samples to judge variation | 7 | 🥕 Taste Test: No Two Spoons | Same pot, new spoon, new number. See how much samples wobble, then catch the next three in a net. |
+| `7.SP.B.3-1` Judge overlap of two distributions | 7 | 🏆 Rivals: Mixed or Clear | Two teams, one line. Pull each hill to its real spread and see how many players get mixed up. |
+| `7.SP.B.3-2` Express the difference in centers as a multiple of spread | 7 | 🤖 Rivals: Spread Jumps | A robot jumps from one team's mean to the other. Each jump is exactly one spread long. |
+| `7.SP.B.4-1` Use measures of center and variability to compare two samples | 7 | 🎯 Rivals: Two Trophies | Two trophies tonight: one for the higher team, one for the steadier team. Star players do not count double. |
+| `7.SP.B.4-1` Use measures of center and variability to compare two samples | 7 | ✉️ Paper Plane Lab: Air Mail | Three paper planes, one important letter. Test them, watch where they land, and pick the one you trust. |
+| `7.SP.B.4-2` Draw informal conclusions | 7 | 👑 Rivals: Rematch | One team is ahead today. Would it win again tomorrow? Run rematches before you hand over the crown. |
+| `7.SP.C.5-1` Express probability as a number from 0 to 1 | 7 | 🔮 Capsule Machine: Never to Always | You are the mechanic of a machine with a face. Set the chance of gold on a tube from 0 to 1. |
+| `7.SP.C.5-2` Interpret near 0, near 1/2, near 1 | 7 | 🛸 Capsule Machine: Unlikely Is Not Never | Every machine needs a word: impossible, unlikely, even chance, likely or certain. Tag them, then run them. |
+| `7.SP.C.6-1` Estimate probability from long-run frequency | 7 | 🔎 Capsule Machine: Curtain Call | One of three machines hides under a curtain. Crank it, watch what falls out, and catch it. |
+| `7.SP.C.6-1` Estimate probability from long-run frequency | 7 | 🏀 Free Throw Lab: The Line Settles | How good is this robot, really? Run shot after shot until the jumpy line calms down. |
+| `7.SP.C.6-2` Predict frequencies from probabilities | 7 | 🕵️ Free Throw Lab: Who Made It Up? | The robots had to flip a coin 24 times. One was lazy and just typed a list. Catch the faker. |
+| `7.SP.C.6-2` Predict frequencies from probabilities | 7 | 🤖 Free Throw Lab: No Shot Is Due | Predict hundreds of shots from one little wheel. Then face a losing streak and keep your cool. |
+| `7.SP.C.7-1` Build a uniform model (equally likely outcomes) | 7 | 🎡 Capsule Machine: Fair Slices | Turn a dome of capsules into a wheel. Every capsule gets one slice, and all slices are the same size. |
+| `7.SP.C.7-2` Build a model from observed frequencies | 7 | 👾 Capsule Machine: Mystery Twin | Somebody painted the dome black. You only know what came out. Build a twin that behaves the same. |
+| `7.SP.C.7-3` Compare theoretical and experimental results | 7 | 🎲 Free Throw Lab: Fine or Fishy | Someone sneaked bad dice and bad robots into the lab. Find them, but do not blame the good ones. |
+| `7.SP.C.8-1` Know a compound probability is the fraction of outcomes in the sample space | 7 | 🕶 Outfit Builder: Dressed in the Dark | The power is out and the stylist grabs clothes at random. Mark the looks that fit and read the chance. |
+| `7.SP.C.8-2` List sample spaces with tables and tree diagrams | 7 | 👗 Outfit Builder: Every Look | Fashion week. Send every possible look down the runway. Forget one, and somebody walks out with no pants. |
+| `7.SP.C.8-3` Design simulations for compound events | 7 | 🌧️ Free Throw Lab: Build the Experiment | Two shots in a row? Rain all weekend? Build a machine that plays it out hundreds of times. |
+| `8.EE.A.1-1` Apply product and quotient rules | 8 | 💗 Go Viral: Join the Waves | Every wave of sharing is one frame of film. Join the strips, or undo a few frames. |
+| `8.EE.A.1-2` Use zero and negative exponents | 8 | 💗 Go Viral: Rewind | The post is everywhere. Rewind it, back to the first phone, and then further still. |
+| `8.EE.A.2-1` Solve x^2 = p and x^3 = p | 8 | 🎤 LED Wall: Both Sides of Zero | The stage floor is a number line. Tape every spot where the singer lights up exactly the right wall. |
+| `8.EE.A.2-2` Know perfect squares and cubes | 8 | 🎤 LED Wall: Use Every Panel | The truck is full of panels and the doors open soon. Build one perfect square and leave nothing over. |
+| `8.EE.A.3-1` Write very large and small numbers in scientific notation | 8 | 🚀 Star Mail: Shipping Labels | Space mail only takes short labels. Slide the point until one digit is in front, and let the engine carry the rest. |
+| `8.EE.A.3-2` Compare quantities as multiples of powers of 10 | 8 | 🪐 Star Mail: How Many Times? | The space post measures worlds. Grow a tiny one until it fits the giant, and match engines before you compare. |
+| `8.EE.A.4-1` Multiply and divide in scientific notation | 8 | 🔥 Star Mail: Join the Engines | Two ships become one. Multiply the cargo, join the engines, and launch. |
+| `8.EE.A.4-2` Add and subtract in scientific notation | 8 | 📦 Star Mail: Match, Then Add | Load two parcels on one rocket. First match their engines, then close the nose cone on the cargo. |
+| `8.EE.A.4-3` Read calculator scientific notation (E notation) | 8 | 🧮 Star Mail: Calculator Code | The old mail scanner has a tiny screen. It writes 2.5E6. Pull the tape to print the number the long way. |
+| `8.EE.B.5-1` Graph proportional relationships and read the unit rate as slope | 8 | 🚠 Downhill: How Far in One? | New lifts are going up. How far does each one climb in just one second? |
+| `8.EE.B.5-2` Compare proportional relationships given in different forms | 8 | 🥇 Downhill: Lift Race | One lift has a rule, one has a table. Tilt both hills to the same scale and see who really wins. |
+| `8.EE.B.6-1` Use similar triangles to show slope is constant | 8 | ⛷️ Downhill: Gates in the Fog | The run is one straight line, but fog hides the next gate. Find its height from the gates you can see. |
+| `8.EE.B.6-2` Derive y = mx for lines through the origin | 8 | 🌙 Downhill: Night Groomer | After dark the groomer drives any rule you give it. Write the rule that starts at (0, 0) and hits every gate. |
+| `8.EE.B.6-3` Derive y = mx + b for lines with intercept b | 8 | 🛖 Downhill: The Start Hut | Every run has a start hut and a tilt. Set both, read the rule, and drop in. |
+| `8.EE.C.7-1` Know equations can have one, infinitely many, or no solutions | 8 | 🚪 Airlock: One, None or Every | Some doors open for one number. Some open for every number. Some never open. Which is this? |
+| `8.EE.C.7-2` Solve equations with variables on both sides | 8 | ⚖️ Treasure Scale: Both Sides | Now there are chests on both sides of the scale. Every chest still holds the same. |
+| `8.EE.C.7-3` Solve equations needing distribution and combining like terms | 8 | 📦 Airlock: Unpack the Pods | Cargo is stuck in sealed pods. Unpack every pod the right way, then get x alone. |
+| `8.EE.C.7-4` Solve equations with fraction and decimal coefficients | 8 | 🚀 Airlock: Clear the Fractions | Half cans, thirds, loose decimals. One booster can make them all whole, if everybody gets it. |
+| `8.EE.C.8-1` Know a solution is where two lines intersect | 8 | 📍 Ride Wars: The Same-Price Spot | Two ride apps, two price rules. Drop the pin where both rides cost exactly the same. |
+| `8.EE.C.8-1` Know a solution is where two lines intersect | 8 | 🎬 One Take: Both in the Frame | Two window lifts pass on a hotel wall in the rain. You get one take to film the hand-over. |
+| `8.EE.C.8-2` Solve systems by graphing and estimation | 8 | 🗺️ Ride Wars: Draw the Roads | The map lost both roads. Tilt each one to fit its rule, then pin the spot where they cross. |
+| `8.EE.C.8-3` Solve systems by substitution and elimination | 8 | 🎟️ Ride Wars: One Color Gone | Two mystery ticket prices, two receipts. Make one color vanish and the rest is easy. |
+| `8.EE.C.8-4` Write and solve systems from word problems | 8 | 🧾 Ride Wars: Write the Rules | The boss only talks in stories. Turn each one into two rules, and the street acts them out. |
+| `8.F.A.1-1` Know a function gives exactly one output per input | 8 | 🎬 Clay Film: One Frame, One Spot | Pose a lump of clay frame by frame, press Play, and watch your own film. Every frame needs Smudge in exactly one spot. |
+| `8.F.A.1-1` Know a function gives exactly one output per input | 8 | 🥨 Snack Machine: One Coin, One Snack | 2:07 a.m. The snack machine jams. Feed it a coin, find the slot with two wires, and pull a plug. |
+| `8.F.A.1-2` Tell functions from non-functions in tables and graphs | 8 | 🎥 Clay Film: Catch the Twin | Some films glitch: Smudge shows up twice in one frame. Slide the camera along and catch the twin, if there is one. |
+| `8.F.A.1-2` Tell functions from non-functions in tables and graphs | 8 | 📈 Snack Machine: Tables and Dots | The same machines, written as a table and as dots on a grid. Find the ones that jam. |
+| `8.F.A.2-1` Compare rates of change across tables, graphs, equations, words | 8 | 🏁 Stream Stats: Growth Race | Rival channels are climbing. Rank them by how fast they grow, then run the race. |
+| `8.F.A.2-2` Compare initial values | 8 | 🎬 One Take: First Positions | Two actors, two scripts written in different ways. Put both on their first mark, then roll. |
+| `8.F.A.2-2` Compare initial values | 8 | 📼 Stream Stats: Head Start | Every channel says it began with nothing. Rewind the tape to hour 0 and check. |
+| `8.F.A.3-1` Know y = mx + b graphs as a line | 8 | 🎬 Growth Check: Bar or Rope? | Film a rule frame by frame. Then drop a steel bar on the tops and see if it lies flat. |
+| `8.F.A.3-2` Give examples of nonlinear functions | 8 | 🎞️ Growth Check: Make It Bend | The director is tired of straight lines. Shape films that grow, but never in a line. |
+| `8.F.B.4-1` Find rate of change and initial value from two points or a table | 8 | 🛹 Skate Ramp: Platform to Platform | This ramp starts on a low roof. Count the CHANGE: how far over, how far up? |
+| `8.F.B.4-1` Find rate of change and initial value from two points or a table | 8 | 🩱 Splash Zone: Where It Starts | The slingshot stands partway along the tape. A shot with no pull just plops down there. And the big one? |
+| `8.F.B.4-2` Write a linear function from a description | 8 | 🕯️ Growth Check: Film the Story | Every story hides a rule. Set how it starts and how it changes, then play the film. |
+| `8.F.B.4-3` Interpret rate and initial value in context | 8 | 💬 Growth Check: Caption This | The film has a rule but no captions. Say what each number means, then play it back. |
+| `8.F.B.5-1` Describe where a graph increases, decreases, or stays constant | 8 | 🎢 Coaster Graph: Build the Ride | Each ride comes with a graph and no track. Build a track that makes the same graph. |
+| `8.F.B.5-2` Sketch a graph from a story | 8 | 🎡 Coaster Graph: Sketch the Story | Your finger is the remote control. Draw a line, and Doug the gnome does what it says. |
+| `8.G.A.1-1` Know rigid motions keep lines and lengths | 8 | 🪩 Choreo: Same Pole, New Spot | A rooftop crew dances with glow poles. Set the landing pole to the right length before they arrive. |
+| `8.G.A.1-2` Know rigid motions keep angle measures | 8 | 🪭 Choreo: Fan Flip | The crew dances with giant folding fans. Each fold is 10 degrees. Open the landing fan to match. |
+| `8.G.A.1-3` Know parallel lines stay parallel | 8 | 🚁 Choreo: Never Cross | Two lanes of dancers move as one. Set lane 2 so the light beams never cross, even across the whole city. |
+| `8.G.A.2-1` Show two figures are congruent with a sequence of rigid motions | 8 | 🧸 Back in Place: Turn and Flip | The toy is the right shape, but it is facing another way. Turn it, flip it, slide it home! |
+| `8.G.A.2-2` Describe the sequence precisely | 8 | 📝 Choreo: Copy the Steps | Another crew wants your routine. Write step cards so exact that they land on every teal mark. |
+| `8.G.A.3-1` Find coordinates after translations and reflections | 8 | 🧸 Back in Place: Slide by the Rule | The toys came alive! Someone is coming. Slide each toy to its place by the rule. |
+| `8.G.A.3-1` Find coordinates after translations and reflections | 8 | 👻 Ghost Pinball: Aim at the Mirror | A polite ghost is stuck in this pinball table. Bounce the ball off the mirror and light up his five letters. |
+| `8.G.A.3-2` Find coordinates after rotations | 8 | 💿 Choreo: Spin to the Spot | The floor spins like a record. Light the tile where the dancer will land. |
+| `8.G.A.3-2` Find coordinates after rotations | 8 | 💿 Ghost Pinball: The Spinning Disc | The letters ride on a spinning disc. Launch the ball at the spot where each one will stop. |
+| `8.G.A.3-3` Find coordinates after dilations | 8 | 🔦 Projection Map: Follow the Beam | The projector stands at (0, 0). Drag every light to the spot where its beam lands on the wall. |
+| `8.G.A.4-1` Show figures are similar with rigid motions and dilations | 8 | 🎨 Projection Map: Cover the Mural | Move the light onto the painted shape. Slide it, turn it, flip it, zoom it. Then say what kind of match it is. |
+| `8.G.A.4-2` Describe the sequence of transformations | 8 | 📽️ Projection Map: Run the Cues | Write the cue list: zoom, slide, turn, flip. Then run the show and see if the light lands on the paint. |
+| `8.G.A.5-1` Explain the triangle angle sum | 8 | 📐 Corner Tear: The Third Corner | Tear the corners off a paper triangle and something surprising happens. Watch! |
+| `8.G.A.5-2` Use angles formed by parallel lines and a transversal | 8 | 🎹 Laser Harp: Parallel Rails | One string crosses two parallel rails of light. Know one angle and you know all eight. |
+| `8.G.A.5-3` Use AA to show triangles are similar | 8 | 🎸 Laser Harp: Same Shape | The big triangle over the stage needs a small twin. Swing two beams until the shape matches. |
+| `8.G.B.6-1` Explain a proof of the Pythagorean Theorem | 8 | 🟦 Mural Wall: The Sliding Proof | Four tiles, one square frame. Slide them around and an old, famous rule proves itself. |
+| `8.G.B.6-2` Explain the converse | 8 | 📐 Mural Wall: Square Corners | A crooked frame ruins a mural. Use three numbers to tell if a corner is really square. |
+| `8.G.B.7-1` Find a missing side of a right triangle | 8 | 🪢 Zip Line Rescue: How Long a Rope? | Somebody is on the roof again. Run a zip line over the pool, just long enough to reach the landing pad. |
+| `8.G.B.7-1` Find a missing side of a right triangle | 8 | 🪢 Zip Line Rescue: The Missing Side | The rope is cut already. Slide the landing pad, or pull the roof up, until the rope just fits. |
+| `8.G.B.7-2` Use it in 3D problems | 8 | 🏙️ Rooftop Run: Corner to Corner | Stretch a rope through a glass tower, from the bottom corner to the far top corner. Then swing some ladders. |
+| `8.G.B.8-1` Draw a right triangle between two points | 8 | 🪁 Rooftop Run: Plank and Ladder | Cross the city without touching the street. Lay a plank along and a ladder up, each exactly long enough. |
+| `8.G.B.8-2` Apply the theorem to find distance | 8 | 🎯 Rooftop Run: The Straight Leap | Fly straight from roof to roof on a cable. Cut it to the exact length first. |
+| `8.G.C.9-1` Use V = (pi)r^2h for cylinders | 8 | 🍮 Jelly Tower: Round Molds | Round molds! One layer is a circle: π × r × r. Then stack the layers. |
+| `8.G.C.9-2` Use V = 1/3(pi)r^2h for cones | 8 | 🍦 Gelato Lab: Cones | At the Gelato Lab every pour is measured in π. Fill the cones, not the floor. |
+| `8.G.C.9-3` Use V = 4/3(pi)r^3 for spheres | 8 | 🍨 Gelato Lab: Perfect Scoops | The lab wants perfectly round scoops. Shape a block of gelato, melt it, and fill the ball. |
+| `8.NS.A.1-1` Know irrational numbers have non-repeating decimals | 8 | 📼 Loop Station: Never the Same Twice | Some tapes end. Some loop. A few go on forever and never loop. Wrap each one round the drum to find out. |
+| `8.NS.A.1-2` Convert repeating decimals to fractions | 8 | 💿 Loop Station: Peel the Tails | This decimal goes on forever. Slide a copy of it, peel off the endless tails, and fit it into one fraction. |
+| `8.NS.A.2-1` Estimate square roots between whole numbers | 8 | 📏 LED Wall: Between the Posts | A square wall rolls out from 0 and stops who knows where. Catch its edge between two posts. |
+| `8.NS.A.2-2` Place irrational numbers on a number line | 8 | 💡 LED Wall: Hang the Lights | Every light has a strange number: √5, π, √10. Hang each one over its exact spot before the show. |
+| `8.SP.A.1-1` Make scatter plots for two variables | 8 | 👟 Hype Index: Hang the Drop | Hang every pair on the light wall at its hype and its price. Then see to the laces. |
+| `8.SP.A.1-2` Describe association: positive, negative, none, linear, nonlinear | 8 | 🌶️ Hype Index: Wrap the Cloud | Shape a glowing tube around the cloud of dots, as tight as it goes. Its shape tells you what the dots do. |
+| `8.SP.A.1-3` Identify clusters and outliers | 8 | 🎯 Hype Index: Rope Off | The crowd has split into groups. Rope off each one, and spot the pair that belongs to nobody. |
+| `8.SP.A.2-1` Draw a line that fits the data informally | 8 | ⚡ Hype Index: Lay the Beam | Lay a beam of light through a cloud of dots. Every dot pulls on it. Find the spot where it hangs still. |
+| `8.SP.A.2-2` Judge how well the line fits | 8 | 🔎 Hype Index: Check the Intern | The intern draws a line for every cloud, and loves to start at zero. Test each one. Fix it, or sign it off. |
+| `8.SP.A.3-1` Predict with the equation of a linear model | 8 | 📣 Hype Index: Call the Price | The model knows what a pair will sell for. Drop the ticket in the right slot and build the number. |
+| `8.SP.A.3-2` Interpret slope and intercept in context | 8 | 💬 Hype Index: What It Means | Say what the numbers in a model mean. The stairs on the wall do exactly what your sentence says. |
+| `8.SP.A.4-1` Make two-way frequency tables | 8 | 📣 Club Fair: Fill the Lawn | The school lawn is a giant two-way table. Hang each number where those kids really stand. |
+| `8.SP.A.4-2` Use relative frequencies to find associations | 8 | 🗞️ Club Fair: Fair Shares | The school paper needs a true headline. Pull both groups to 100%, then compare the shares. |
 | `A-APR.A.1-1` Add and subtract polynomials | Algebra 1 | ➖ Subtract Every Term | Subtracting a polynomial means subtracting every one of its terms. The minus sign reaches all the way through the bracket. |
 | `A-APR.A.1-2` Multiply polynomials | Algebra 1 | 🔳 Multiply Every Pair | To multiply two brackets, every term in the first meets every term in the second. Four products, then combine. |
 | `A-APR.A.1-3` Know polynomials are closed under these operations | Algebra 1 | 🔒 Stays a Polynomial | Add, subtract or multiply polynomials and you always get a polynomial. Division is the one that can break out. |
@@ -935,7 +1021,7 @@ A game that mixes patterns across its rounds is counted under each one.
 | `L.K.1-4` Understand question words (who, what, where, when, why, how) | K | 🗝️ Question Word Keys | Each question word opens a different kind of answer. Who is for people, where is for places, when is for time. |
 | `L.K.1-5` Use common prepositions (to, from, in, out, on, off) | K | 📦 In, On, To | Little words like in, on, to and off tell where things are and where they go. |
 | `L.K.1-6` Speak and write complete sentences in shared language activities | K | ✅ Whole Sentence Check | A whole sentence tells who and what they do. Just a few words are not enough. |
-| `L.K.2-1` Capitalize the first word of a sentence and the pronoun I | K | 🚂 Sentence Train | The word train cannot leave until its capital letters are right. Tap a car to fix it. |
+| `L.K.2-1` Capitalize the first word of a sentence and the pronoun I | K | 🤖 Robot Reader: Big Letters | The reader reads just what you write! Give the right words a big first letter. |
 | `L.K.2-2` Recognize and name end punctuation | K | ❓ End Mark Machine | Every sentence ends with a mark. Telling gets a period, asking gets a question mark, and shouting gets an exclamation point. |
 | `L.K.2-3` Write a letter for most consonant and short vowel sounds | K | 🧩 Missing Middle | Every little word has a vowel sound in the middle. Listen for it and drop in the letter. |
 | `L.K.2-4` Spell simple words phonetically | K | 🐖 Spell It by Sound | Say the word slowly and stretch it out. Then put down one letter for each sound you hear. |
@@ -954,7 +1040,7 @@ A game that mixes patterns across its rounds is counted under each one.
 | `RF.K.2-2` Count, say, blend, and segment syllables | K | 👏 Clap the Beats | Words have beats. Say the word slowly and clap once for each beat you hear. |
 | `RF.K.2-3` Blend and segment onsets and rimes (c-at) | K | 🧲 Snap the Word Together | A word has a first sound and a rest. Snap the two parts together to name the picture. |
 | `RF.K.2-4` Isolate first, middle, and last sounds in CVC words | K | 👂 Same Sound Hunt | Say each picture word out loud and listen. Which ones start, or end, with the same sound? |
-| `RF.K.2-5` Add or change sounds to make new words (cat to bat) | K | 🔁 Swap One Sound | Change just one sound and you get a brand new word. Swap the first letter to match the new picture. |
+| `RF.K.2-5` Add or change sounds to make new words (cat to bat) | K | 🚂 Word Train: Change One Car | The train spells a word. Change one car to make a new word! |
 | `RF.K.3-1` Know the most common sound for each consonant | K | 🎣 First Letter Fishing | Each picture word starts with one sound. Catch the letter that makes that first sound. |
 | `RF.K.3-2` Know long and short sounds for the five vowels | K | 🎵 Short or Long Vowel | Vowels have two sounds. The long sound says the letter name, like the a in cake. The short sound is quick, like the a in cat. |
 | `RF.K.3-3` Read common high-frequency words by sight (the, of, to, you) | K | 🕶️ Sight Word Spotter | Some little words show up all the time. Spot them fast, just by how they look. |
@@ -971,11 +1057,11 @@ A game that mixes patterns across its rounds is counted under each one.
 | `RI.K.7-1` Describe how illustrations relate to the text | K | 🕸️ Fact and Picture | In a fact book, the pictures show what the words are teaching. Match each fact to its picture. |
 | `RI.K.8-1` Identify the reasons an author gives to support points | K | 🦵 Because Why? | An author says something, then gives a reason for it. The reason tells you why it is true. |
 | `RI.K.9-1` Name basic similarities and differences between two texts on the same topic | K | 📚 Two Frog Books | Two books on the same topic share some facts. Each one also tells something the other does not. |
-| `RL.K.1-1` Answer who, what, where questions about key details with prompting | K | 🐻 Who, What, Where | After a story, good readers can say who was in it, what happened, and where it took place. |
+| `RL.K.1-1` Answer who, what, where questions about key details with prompting | K | 📖 Storybook: Pond Day | Pick who is in your book. Then read each page and answer to turn it. |
 | `RL.K.1-2` Ask questions about a story | K | 🪁 Question Kite | Good readers wonder about the story. A good question is about what is happening in the book. |
 | `RL.K.10-1` Engage in group reading activities with purpose and understanding | K | 🐸 Join In Line | Some books say one line again and again. When you spot it, you can join in and read along. |
 | `RL.K.2-1` Retell a story with key details in order | K | 🌱 Tell It Again | Retelling a story means telling the big things that happened, in the same order as the book. |
-| `RL.K.2-2` Tell beginning, middle, and end | K | 🚂 Start, Middle, End | A story is like a train with three cars: the beginning, the middle and the end. |
+| `RL.K.2-2` Tell beginning, middle, and end | K | 📖 Storybook: Snow Day | Pick who is in your book. Then read it and tell what happened in order. |
 | `RL.K.3-1` Name the characters and setting | K | 🏰 Who and Where | Characters are who the story is about. The setting is where and when the story happens. |
 | `RL.K.3-2` Identify major events in a story | K | ⛈️ Big Things That Happened | Stories have big events and tiny details. The big events are the ones the story could not do without. |
 | `RL.K.4-1` Ask and answer questions about unknown words in a text | K | 🕵️ New Word Detective | When you meet a word you do not know, stop and be a detective. The words around it give clues. |
@@ -987,7 +1073,7 @@ A game that mixes patterns across its rounds is counted under each one.
 | `W.K.1-2` Give a reason for the opinion | K | 🎈 Because Balloon | When you say what you like, tell why. A reason makes other people understand. |
 | `W.K.2-1` Name what they are writing about | K | ✏️ What Is It About? | When you write to teach, you start by naming what you are writing about. That is your topic. |
 | `W.K.2-2` Supply some information about the topic | K | 🐕 Add a True Fact | One word is only a label. Writers add true facts so the reader learns something. |
-| `W.K.3-1` Tell about one or more events in order | K | 🌅 First, Next, Last | When you write about your day, tell things in the order they happened. |
+| `W.K.3-1` Tell about one or more events in order | K | 📖 Comic Cutter: What Comes First? | The comic is all mixed up! Lay it in order and watch it play. |
 | `W.K.3-2` React to what happened | K | 😊 How Did It Feel? | A good ending tells how you felt about what happened. It lets the reader feel it too. |
 | `W.K.5-1` Respond to questions and add details to strengthen writing | K | 🖍️ Add the Detail | A friend asks a question about your writing. Make it stronger by adding the answer. |
 | `W.K.6-1` Use digital tools to produce and publish writing with adults | K | ⌨️ Key Finder | Writers can type their words with keys. Find each letter key, in order, to type the word. |
@@ -1004,8 +1090,8 @@ A game that mixes patterns across its rounds is counted under each one.
 | `L.1.1-8` Use determiners (a, an, this, that) | 1 | 🍎 A or An | Use an before a word that starts with a vowel sound. Use a before all the others. |
 | `L.1.1-9` Use common prepositions (during, beyond, toward) | 1 | 🌉 Across the Bridge | Words like across, toward, during and beyond tell where, which way, or when. |
 | `L.1.2-1` Capitalize dates and names of people | 1 | 🚓 Capital Letter Patrol | Names of people, days and months get a capital letter. So does the first word of a sentence. |
-| `L.1.2-2` Use end punctuation correctly | 1 | ❗ Mark the End | Each sentence needs the right end mark: a period to tell, a question mark to ask, an exclamation point for strong feeling. |
-| `L.1.2-3` Use commas in dates and lists | 1 | 🐾 Comma Keeper | Commas go between the things in a list, and between the day and the year in a date. Keep the commas that belong. |
+| `L.1.2-2` Use end punctuation correctly | 1 | 🦜 Robot Reader: Stop or Ask? | The reader needs marks to know when to stop! Put the right mark at the end. |
+| `L.1.2-3` Use commas in dates and lists | 1 | 🦉 Robot Reader: Little Pauses | Lists need little pauses! Put a comma after each thing in the list. |
 | `L.1.2-4` Spell common spelling patterns and irregular high-frequency words | 1 | 🐝 Spell the Tricky Ones | Some words are not spelled the way they sound. Learn how they look so you can spell them right. |
 | `L.1.2-5` Spell untaught words phonetically | 1 | 💦 Stretch and Spell | For a word you have not learned, stretch it out and write the sounds in order. Do not forget the vowel. |
 | `L.1.4-1` Use sentence context as a clue | 1 | 🐕 Clue in the Sentence | When a word is new, the rest of the sentence helps. Look for the clue hiding nearby. |
@@ -1022,7 +1108,7 @@ A game that mixes patterns across its rounds is counted under each one.
 | `RF.1.2-3` Isolate and say initial, medial vowel, and final sounds | 1 | 🚢 First, Middle, Last | Every short word has a first sound, a vowel sound in the middle, and a last sound. |
 | `RF.1.2-4` Segment words into each sound | 1 | 🔵 Sound Dots | Break a word into every little sound. Push up one dot for each sound you say. |
 | `RF.1.3-1` Know common consonant digraphs (sh, ch, th, wh, ck) | 1 | 🧀 Two Letters, One Sound | Some letter pairs team up to make one new sound: sh, ch, th, wh and ck. |
-| `RF.1.3-2` Decode regularly spelled one-syllable words | 1 | 🚩 Read Every Letter | Two words can start the same way. Read all the way to the last letter to be sure. |
+| `RF.1.3-2` Decode regularly spelled one-syllable words | 1 | 🐸 Word Train: Load the Letters | Say what you see. Load its letters onto the train, first to last! |
 | `RF.1.3-3` Know final -e and vowel team patterns for long vowels | 1 | 🦸 Quiet E Changes It | An e at the end of a word stays quiet, but it makes the vowel say its name. Cap becomes cape. |
 | `RF.1.3-4` Know every syllable has a vowel sound | 1 | 🐰 Count the Beats | Every beat in a word has a vowel sound in it. Say the word and count how many beats you hear. |
 | `RF.1.3-5` Decode two-syllable words by breaking them into syllables | 1 | 🧲 Syllable Snap | A long word is just two short parts snapped together. Read each part, then say them fast. |
@@ -1033,7 +1119,7 @@ A game that mixes patterns across its rounds is counted under each one.
 | `RF.1.4-3` Use context to confirm or self-correct, rereading as needed | 1 | 🐴 Does That Make Sense? | Sometimes a word comes out not quite right. Stop when it does not make sense, look again, and fix it. |
 | `RI.1.1-1` Answer questions using key details in a text | 1 | 🐜 Ant Book Answers | A book about ants has the answers inside it. Find each answer in what the book says. |
 | `RI.1.10-1` Read informational texts of grade 1 complexity with support | 1 | 🐧 Penguin Page | Read a page from a fact book all by yourself. Then check what you learned from it. |
-| `RI.1.2-1` Identify the main topic | 1 | 🏷️ Name the Topic | The main topic is what the whole page is about. One fun fact is only a small part of it. |
+| `RI.1.2-1` Identify the main topic | 1 | 📰 Headline Desk: What Is It About? | You run the paper! Cut the headline out of the story. |
 | `RI.1.2-2` Retell key details | 1 | 🦉 Tell Two Details | After you name the topic, tell the key details. They are the facts the page gives about the topic. |
 | `RI.1.3-1` Describe the connection between two individuals, events, ideas, or pieces of information | 1 | 🔗 This Leads to That | In a fact book, one thing often leads to another. Connect each fact to what it makes happen. |
 | `RI.1.4-1` Ask and answer questions to clarify words and phrases | 1 | 🛟 Word Helper | Fact books explain their hard words. The meaning is often right after the word. |
@@ -1042,13 +1128,13 @@ A game that mixes patterns across its rounds is counted under each one.
 | `RI.1.7-1` Use illustrations and details to describe key ideas | 1 | 🐞 Diagram Detective | A fact book teaches with words and with diagrams. Use both to get the whole idea. |
 | `RI.1.8-1` Identify reasons that support points in a text | 1 | 🪱 Reasons Why | An author makes a point, then backs it up with reasons. Find the reasons the book gives. |
 | `RI.1.9-1` Identify basic similarities and differences between two texts on the same topic | 1 | 📗 Two Ant Books | Two books about ants say some of the same things. Each one also says something new. |
-| `RL.1.1-1` Answer questions using key details from the story | 1 | 🦷 Tooth Story Details | The answers to questions about a story are in its details. Go back and find them. |
+| `RL.1.1-1` Answer questions using key details from the story | 1 | 🗝 Case Board: Who Did It? | A mystery! Read the notes and pull a string from the proof to the right photo. |
 | `RL.1.1-2` Ask questions about key details | 1 | 🦊 Why and How Questions | Some questions only get a yes or a no. Why and how questions make you think more about the story. |
 | `RL.1.10-1` Read prose and poetry of appropriate complexity for grade 1 with support | 1 | 🪵 Poem on a Log | Read a little poem. Listen for the words that rhyme and think about what the poem is about. |
 | `RL.1.2-1` Retell stories with key details | 1 | 🐶 Most Important Parts | A retell is short. It tells only the most important parts of the story, not every little thing. |
 | `RL.1.2-2` Show understanding of the central message or lesson | 1 | 🐜 What the Story Teaches | Many stories teach a lesson. The lesson is a big idea you can use in your own life. |
 | `RL.1.3-1` Describe characters, settings, and major events using key details | 1 | 🥪 What Are They Like? | You can tell what a character is like from what they do and say, not just from how they look. |
-| `RL.1.4-1` Find words and phrases that suggest feelings or appeal to the senses | 1 | ✨ Sense Sparks | Some words wake up your senses. Tap the words in each sentence that give a spark. |
+| `RL.1.4-1` Find words and phrases that suggest feelings or appeal to the senses | 1 | 💭 Feelings HQ: Find the Clues | Read what happened. Make the face, then paint the clues that show the feeling! |
 | `RL.1.5-1` Explain differences between books that tell stories and books that give information | 1 | 🍯 Story or Fact Book? | Some books tell a made-up story. Other books teach true information. You can tell by what is inside. |
 | `RL.1.6-1` Identify who is telling the story at various points | 1 | 🗣️ Who Is Talking? | In a story, different characters take turns telling what happens. The words said and asked show who is talking. |
 | `RL.1.7-1` Use illustrations and details to describe characters, setting, events | 1 | 😢 Picture Plus Words | Use the picture AND the words together. The two of them tell you how a character feels. |
@@ -1057,7 +1143,7 @@ A game that mixes patterns across its rounds is counted under each one.
 | `W.1.1-2` Provide a sense of closure | 1 | 🎀 Wrap Up Your Opinion | Opinion writing needs an ending. A good ending tells the reader your opinion one more time. |
 | `W.1.2-1` Name a topic and supply some facts | 1 | 🐸 Fact Finder | Writing that teaches needs facts. A fact is true for everyone. An opinion is what one person thinks. |
 | `W.1.2-2` Provide closure | 1 | 📘 Close the Fact Book | Writing that teaches needs an ending too. The ending tells the reader that you are done. |
-| `W.1.3-1` Recount two or more sequenced events with details | 1 | 🎢 Trip in Order | A story about a trip tells what happened in order. Time words like first, then and last help. |
+| `W.1.3-1` Recount two or more sequenced events with details | 1 | 🦊 Comic Cutter: Four-Panel Stories | Four pictures, all mixed up! Lay the story in order and watch it play. |
 | `W.1.3-2` Use time words to show order (first, next, then) | 1 | 🤖 Robot Chef | Robo follows time words exactly. Label each step so the robot does them in order. |
 | `W.1.3-3` Provide closure | 1 | 🌙 Story Endings | A story should not just stop. A good ending tells how things turned out or how someone felt. |
 | `W.1.5-1` Respond to feedback and add details | 1 | ❔ Reader Questions | A reader asks questions about your story. Answer each one by adding a detail to your sentence. |
@@ -1077,7 +1163,7 @@ A game that mixes patterns across its rounds is counted under each one.
 | `L.2.2-5` Check spellings with beginning dictionaries | 2 | 📔 Dictionary Check | When you are not sure how to spell a word, look it up. A dictionary lists words in ABC order. |
 | `L.2.3-1` Compare formal and informal uses of English | 2 | 🎩 Formal or Casual? | You talk one way to a friend and another way to a teacher or in a letter. Both are fine in the right place. |
 | `L.2.4-1` Use sentence context as a clue | 2 | 🥾 Narrow Path Clues | The words around a new word explain it. Read the whole sentence and look for the clue. |
-| `L.2.4-2` Use prefixes to find meaning (happy/unhappy) | 2 | 🔋 Prefix Power | A prefix is a small part at the front of a word. It changes the meaning in the same way every time. |
+| `L.2.4-2` Use prefixes to find meaning (happy/unhappy) | 2 | 🏭 Word Lab: Front Parts | Click a part onto the front of the word. Run the machine, and the new word does what it says! |
 | `L.2.4-3` Use a known root to find meaning of an unknown word (addition/additional) | 2 | 🌱 Find the Root | A big word often has a smaller word you know hiding inside it. That root word is a clue. |
 | `L.2.4-4` Use parts of compound words (birdhouse) | 2 | 🏠 Compound Word Maker | Two small words can join to make one new word. A house for a bird is a birdhouse. |
 | `L.2.4-5` Use glossaries and dictionaries | 2 | 📒 Glossary Lookup | A glossary at the back of a book lists special words and what they mean. Look a word up when you are not sure. |
@@ -1107,8 +1193,8 @@ A game that mixes patterns across its rounds is counted under each one.
 | `RL.2.1-1` Answer who, what, where, when, why, and how questions about key details | 2 | 🗝️ Six Question Words | Who, what, where, when, why and how each ask for a different kind of answer. A why question needs a reason. |
 | `RL.2.10-1` Read literature in the grades 2-3 complexity band with support | 2 | 📖 Chapter Book Page | Chapter books have longer pages with more to think about. Read a page and show you understood it. |
 | `RL.2.2-1` Recount fables and folktales from diverse cultures | 2 | 🦁 Lion and Mouse | Fables are short tales that teach a lesson. Retell one by putting its key events in order. |
-| `RL.2.2-2` Determine the central message, lesson, or moral | 2 | 🪨 Story Stones | Each old tale ends at a stone. Carve the lesson the story teaches, not just what happened. |
-| `RL.2.3-1` Describe how characters respond to major events and challenges | 2 | ⛈️ How Did They React? | When something big happens in a story, watch what the character does next. That shows who they are. |
+| `RL.2.2-2` Determine the central message, lesson, or moral | 2 | 📖 Storybook: The Tortoise and the Hare | A very old story about a race. Read it, then work out what it is trying to teach. |
+| `RL.2.3-1` Describe how characters respond to major events and challenges | 2 | 🤖 Feelings HQ: How They Take It | Something happens. How does the character take it? Make the face and paint the clues! |
 | `RL.2.4-1` Describe how beats, rhyme, repeated lines, and alliteration add meaning | 2 | 🥁 Sound of a Poem | Poets choose words for how they sound. Rhyme, a steady beat, and repeated sounds make a poem feel like music. |
 | `RL.2.5-1` Describe how the beginning introduces and the ending concludes the action | 2 | 🎬 Beginning and Ending Jobs | A story has a shape. The beginning sets things up. The ending wraps things up. |
 | `RL.2.6-1` Notice characters' different points of view and use voices when reading dialogue | 2 | 🐺 Two Points of View | Two characters can see the same thing in different ways. Each one has a point of view. |
@@ -1117,7 +1203,7 @@ A game that mixes patterns across its rounds is counted under each one.
 | `W.2.1-1` Introduce the topic and state an opinion | 2 | 📣 Say What You Think | Opinion writing starts by naming the topic and saying clearly what you think about it. |
 | `W.2.1-2` Give reasons and use linking words (because, and, also) | 2 | 🔗 Because and Also | One reason is a start. Two reasons are stronger. Words like because and also link them together. |
 | `W.2.1-3` Provide a concluding statement | 2 | 🍔 Opinion Burger | Stack an opinion burger: the opinion first, reasons in the middle, and an ending to hold it together. |
-| `W.2.2-1` Introduce a topic and use facts and definitions to develop points | 2 | 🐧 Stay on the Topic | Informative writing introduces a topic, then gives facts about that topic. Facts about other things do not belong. |
+| `W.2.2-1` Introduce a topic and use facts and definitions to develop points | 2 | 🐻 Paragraph Burger: Stick to the Topic | The top bun is a topic! Add only the facts about it. |
 | `W.2.2-2` Provide a concluding statement | 2 | 🔚 Closing Sentence | Informative writing ends with a sentence that wraps up the topic. It should not add a brand new fact. |
 | `W.2.3-1` Recount a well-elaborated event or short sequence | 2 | 🎁 And Then, And Then | A story that only says and then, and then is flat. Details let the reader see what happened. |
 | `W.2.3-2` Include actions, thoughts, and feelings | 2 | 💭 Act, Think, Feel | Strong stories tell what the character did, what they thought, and how they felt. |
@@ -1141,7 +1227,7 @@ A game that mixes patterns across its rounds is counted under each one.
 | `L.3.3-1` Choose words and phrases for effect | 3 | 🐕 Vivid Verb Swap | Went is a tired verb. Dashed, crept and wandered each show a different picture. |
 | `L.3.3-2` Recognize spoken vs written standard English | 3 | 🦈 Talking or Writing? | We talk one way with friends and write another way for a school report. A report uses complete, clear sentences. |
 | `L.3.4-1` Use sentence context as a clue | 3 | 🏺 Fragile Vase Clues | When you meet a new word, the sentence around it often explains it. Hunt for the clue. |
-| `L.3.4-2` Use known affixes (agreeable/disagreeable) | 3 | 🧷 Front and Back Clues | Parts added to the front or back of a word change its meaning. Dis- means not. -less means without. -ful means full of. |
+| `L.3.4-2` Use known affixes (agreeable/disagreeable) | 3 | 🐼 Word Lab: End Parts | Now there are parts for the end of the word too. Run the machine, and the new word does what it says! |
 | `L.3.4-3` Use known root words (company/companion) | 3 | 🌳 Shared Roots | Words that share a root are like cousins. Knowing one helps you work out the other. |
 | `L.3.4-4` Use glossaries and dictionaries | 3 | 🦉 Dictionary Entry | A dictionary entry tells what a word means. Some words have more than one meaning listed. |
 | `L.3.5-1` Tell literal and nonliteral meanings (take steps) | 3 | 🪜 Literal or Not? | Literal words mean exactly what they say. Nonliteral words mean something else. Take steps can mean climb, or it can mean act. |
@@ -1158,7 +1244,7 @@ A game that mixes patterns across its rounds is counted under each one.
 | `RI.3.1-1` Ask and answer questions referring explicitly to the text | 3 | 🌍 Prove It From the Article | When you answer a question about an article, find the exact sentence that gives the answer. |
 | `RI.3.10-1` Read informational texts at the high end of the grades 2-3 band independently | 3 | 🐙 Article on Your Own | Read a short article by yourself. Then say its main idea in one sentence. |
 | `RI.3.2-1` Determine the main idea | 3 | ⛰️ Main Idea Mountain | The main idea sits on top like a mountain peak. All the details are the slopes that hold it up. |
-| `RI.3.2-2` Recount key details and explain how they support the main idea | 3 | 🏛️ Details That Hold It Up | Key details are like pillars under a roof. Each one helps hold up the main idea. |
+| `RI.3.2-2` Recount key details and explain how they support the main idea | 3 | 🦉 Headline Desk: Back It Up | Read the headline. Lay the facts about it on the page. Toss the rest! |
 | `RI.3.3-1` Describe relationships between events, ideas, or steps using time, sequence, cause and effect words | 3 | 🧪 Domino Lab | Line up the event cards so each one makes the next one happen. Then tip the first. |
 | `RI.3.4-1` Determine meanings of general academic and domain-specific words | 3 | 🦎 Science Word Meanings | Science words can look like everyday words but mean something special. The text tells you which meaning. |
 | `RI.3.5-1` Use text features and search tools (key words, sidebars, hyperlinks) to find information | 3 | 🛰️ Scan, Do Not Read It All | To find one fact quickly, use the tools on the page: headings, sidebars, key words and links. |
@@ -1166,12 +1252,12 @@ A game that mixes patterns across its rounds is counted under each one.
 | `RI.3.7-1` Use maps, photos, and diagrams along with the words to show understanding | 3 | 🦋 Map and Words Together | An article gives some facts in words and others in a map, photo or diagram. You need both. |
 | `RI.3.8-1` Describe connections between sentences and paragraphs (comparison, cause/effect, first/second/third) | 3 | 🔗 How the Sentences Connect | Sentences in a text are linked. Signal words tell you how: in order, by cause, or by comparing. |
 | `RI.3.9-1` Compare and contrast the most important points and details of two texts on the same topic | 3 | 🗞️ Big Points in Two Articles | Two articles on one topic share big points. Compare the big points, not the tiny details. |
-| `RL.3.1-1` Ask and answer questions, referring explicitly to the text | 3 | 👉 Show Me Where It Says | A good answer comes with proof. Point to the sentence in the story that shows your answer is right. |
+| `RL.3.1-1` Ask and answer questions, referring explicitly to the text | 3 | 🦉 Case Board: Pin the Proof | Knowing who it was is not enough. Pull a string from every note that proves it! |
 | `RL.3.1-2` Tell the difference between what the text says and what they think | 3 | 🚪 Text Says or I Think | Some things are written right in the story. Other things are your own ideas about it. Keep the two apart. |
 | `RL.3.10-1` Read literature at the high end of the grades 2-3 band independently | 3 | 🏔️ Chapter Summary | After reading a chapter on your own, sum it up in a sentence or two. A summary is short and covers the whole thing. |
 | `RL.3.2-1` Recount fables, folktales, and myths | 3 | ☀️ Myth in Five Sentences | A myth is an old story that explains something. Recount one with just its key events, in order. |
 | `RL.3.2-2` Determine the central message and explain how key details convey it | 3 | 🐢 Message and Proof | The central message is the big idea of a story. The key details in the story are what prove it. |
-| `RL.3.3-1` Describe characters' traits, motivations, and feelings | 3 | 🎻 Trait, Want, Feeling | To understand a character, ask three things: what are they like, what do they want, and how do they feel? |
+| `RL.3.3-1` Describe characters' traits, motivations, and feelings | 3 | 📖 Storybook: The Big Hill | Pick who is in your book. Then read how they feel, page by page. |
 | `RL.3.3-2` Explain how characters' actions drive events | 3 | ⛓️ Choice and Chain | What a character chooses to do sets off what happens next, like the first link in a chain. |
 | `RL.3.4-1` Determine meanings of words and phrases in a text | 3 | 🍰 Piece of Cake | Stories use phrases that do not mean what the words say. A piece of cake can mean something easy. |
 | `RL.3.4-2` Tell literal from nonliteral language | 3 | 🧞 Genie Sayings | The genie takes every word for real. Keep the sayings out of the lamp! |
@@ -1181,7 +1267,7 @@ A game that mixes patterns across its rounds is counted under each one.
 | `RL.3.7-1` Explain how illustrations contribute to mood or emphasize aspects of a character or setting | 3 | 🕯️ Picture Sets the Mood | An illustration adds feeling to a story. Dark colors, bright sun or a tiny figure all change the mood. |
 | `RL.3.9-1` Compare themes, settings, and plots of stories by the same author about the same characters | 3 | 🕵️ Same Author, Two Books | An author may write many books about the same characters. The stories share some things and change others. |
 | `W.3.1-1` Introduce the topic, state an opinion, organize reasons | 3 | 📐 Opinion Blueprint | An opinion paragraph has a plan: say your opinion, give your reasons in order, then close. |
-| `W.3.1-2` Provide reasons that support the opinion | 3 | 🏗️ Reasons That Support | A reason only helps if it backs up your opinion. A fact about something else does not count. |
+| `W.3.1-2` Provide reasons that support the opinion | 3 | 🍽 Paragraph Burger: Real Reasons | The top bun is an opinion! Add only the reasons that back it up. |
 | `W.3.1-3` Use linking words (because, therefore, since) | 3 | 🌉 Bridge Words | Two ideas stand on two cliffs. Lay down the linking word that joins them. |
 | `W.3.1-4` Provide a concluding statement | 3 | 🎁 Wrap Up the Opinion | A concluding statement ties the paragraph together. It reminds the reader of your opinion in fresh words. |
 | `W.3.2-1` Introduce a topic and group related information | 3 | 🗂️ Group the Facts | Good informative writing keeps facts that go together in the same paragraph. |
@@ -1233,7 +1319,7 @@ A game that mixes patterns across its rounds is counted under each one.
 | `RI.4.8-1` Explain how an author uses reasons and evidence to support points | 4 | ♻️ Point and Evidence | Authors back up each point with reasons and evidence. Link each piece of evidence to the point it supports. |
 | `RI.4.9-1` Integrate information from two texts on the same topic to write or speak knowledgeably | 4 | 🧩 Combine Two Sources | To know a topic well, put together what two texts say. The best statements use information from both. |
 | `RL.4.1-1` Refer to details and examples when explaining what the text says | 4 | 🔍 Detail Detective | When you explain what a story says, back it up with a detail or example from the text. |
-| `RL.4.1-2` Make inferences supported by the text | 4 | 📦 Read Between the Lines | Authors do not say everything outright. An inference is a smart conclusion you draw from clues in the text. |
+| `RL.4.1-2` Make inferences supported by the text | 4 | 📖 Storybook: The Night Visitor | Pick who is in your book. Then be the detective: what do the clues in the story prove? |
 | `RL.4.10-1` Read literature in the grades 4-5 band with support at the high end | 4 | 📘 Novel Chapter | A chapter from a novel has more going on. Track who wants what and what changes by the end. |
 | `RL.4.2-1` Determine a theme from details in the text | 4 | 🧵 Topic or Theme? | A topic is one word, like friendship. A theme is a full message about it, like true friends stay loyal in hard times. |
 | `RL.4.2-2` Summarize the text | 4 | ✂️ Four Sentence Summary | A summary keeps the main events and leaves out the small stuff. Cut until only the important parts remain. |

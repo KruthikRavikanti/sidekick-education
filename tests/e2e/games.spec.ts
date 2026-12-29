@@ -9,7 +9,7 @@ const execute = promisify(execFile);
 type Loaded = { skill: string; title: string; slug: string; statuses: string[] };
 
 // Finish reading the uploaded test page (the skill decision is synthetic) and load the game for its skill.
-async function readAndLoadGame(kidId: string, uploadId: string, status: "waiting" | "approved") {
+async function readAndLoadGame(kidId: string, uploadId: string, status: "waiting" | "approved", ...world: "world"[]) {
   const database = process.env.SIDEKICK_E2E_DATABASE_URL;
   expect(database, "Playwright must provide its isolated database URL").toBeTruthy();
   const { stdout } = await execute("backend/.venv/bin/python", [
@@ -18,6 +18,7 @@ async function readAndLoadGame(kidId: string, uploadId: string, status: "waiting
     kidId,
     uploadId,
     status,
+    ...world,
   ]);
   return JSON.parse(stdout) as Loaded;
 }
@@ -111,14 +112,15 @@ async function playToTheEnd(page: Page) {
 
   const box = async () => (await element.boundingBox())!;
   const view = async () => {
-    await element.evaluate((node) => node.scrollIntoView({ block: "start" }));
-    await page.evaluate(() => window.scrollBy(0, -70));
+    // At once, not smoothly: the app glides the game into view when play starts, and the two would fight.
+    await element.evaluate((node) => node.scrollIntoView({ block: "start", behavior: "instant" }));
     await page.waitForTimeout(200);
   };
   const tap = async (id: string) => {
+    await game.evaluate((key) => document.querySelector(`[data-sk-id="${key}"]`)!.scrollIntoView({ block: "nearest" }), id);
+    await page.waitForTimeout(400); // the page may glide to it
     const point = await game.evaluate((key) => {
       const node = document.querySelector(`[data-sk-id="${key}"]`)!;
-      node.scrollIntoView({ block: "nearest" });
       const rect = node.getBoundingClientRect();
       return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
     }, id);
@@ -292,6 +294,28 @@ test("a waiting game stays hidden until a parent approves it, then the child pla
   await expect(page.getByLabel("Skill picture").locator("dd")).toHaveText(["1", "0", /^\d+$/]);
   expect(pageErrors).toEqual([]);
 });
+
+for (const size of [{ width: 390, height: 844 }, { width: 1366, height: 768 }])
+  test(`a game in a painted world plays to the end in the app, ${size.width} wide`, async ({ page, context }) => {
+    test.setTimeout(120_000);
+    await page.setViewportSize(size);
+    const family = await createFamily(context);
+    const pageErrors: string[] = [];
+    page.on("pageerror", (error) => pageErrors.push(error.message));
+    const uploadId = await uploadWork(page, "game-math-work.png");
+    const loaded = await readAndLoadGame(family.kid.id, uploadId, "approved", "world");
+    const card = page.getByRole("region", { name: "A game for this skill", exact: true });
+    await expect(card.getByRole("heading", { name: loaded.title, exact: true })).toBeVisible({ timeout: 20_000 });
+    await card.getByRole("button", { name: "Play", exact: true }).click();
+    await expect(page).toHaveURL(new RegExp(`/kid/games/[0-9a-f]+\\?upload=${uploadId}$`));
+    const runId = new URL(page.url()).pathname.split("/").pop()!;
+    await playToTheEnd(page);
+    await expect
+      .poll(async () => (await (await context.request.get(`/api/games/kid/runs/${runId}`)).json()).status)
+      .toBe("completed");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+    expect(pageErrors).toEqual([]);
+  });
 
 test("a reading and words page leads to its own game", async ({ page, context }) => {
   test.setTimeout(120_000);
