@@ -12,7 +12,7 @@ Sidekick.game(Sidekick.shell({
   rounds: [
     { plot: [[2, 30], [5, 50], [8, 90]] },
     { plot: [[1, 90], [3, 60], [5, 50], [8, 20]], x: ["day", 10, 1], hint: "Day goes along. Price goes up. The dots may fall. That is fine." },
-    { plot: [[3, 20], [3, 70], [6, 40], [9, 80]], hint: "Two pairs can share a hype. Hang one right above the other." },
+    { plot: [[3, 20], [3, 70], [8, 40]], hint: "Two pairs can share a hype. Hang one right above the other." },
     { plot: [[0, 180], [2, 120], [6, 60], [9, 40]], x: ["day", 10, 1], y: ["stock", 200, 20], hint: "Day 0 sits right on the up line. Each line up is 20." },
     { alt: [
       { plot: [[1, 60], [2, 70], [3, 80], [5, 20]] },

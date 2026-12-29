@@ -126,9 +126,9 @@
         askNow: function () { return fill ? (r.from ? 'The tanks hold ' + r.from + '. We need ' + r.ans + '.' : 'Load ' + shown + ' fuel cells.') : r.job === 'boost' ? 'The tanks hold ' + r.from + '. ' + mag + (r.change > 0 ? ' more go in.' : ' go out.') + ' What will they read?' : 'How many fuel cells are in the tanks?'; },
         id: 'launch' + (index + 1), phase: solo ? 'solo' : 'guided', action: 'Launch!', scene: 'paper', height: 104,
         say: o.say || (solo ? 'Last launch, all by yourself. Get it exactly right and lift off.'
-          : fill ? (teach === 2 ? 'Each tank holds ten cells at most. Pump fuel in with the plus buttons. Watch what happens when a tank gets its tenth cell.'
-            : teach === 1 ? 'The tank names are gone. Pump until the gauges show the mission number.'
-            : 'The gauges are dark now. Count the cells in each tank yourself.')
+          : fill ? (teach === 2 ? 'Tap a tank to pump in fuel. Load the mission number, one digit in each tank.'
+            : teach === 1 ? 'Load the mission number. The tank names are gone now.'
+            : 'Load the mission number. The gauges are dark, so count the cells.')
           : r.job === 'boost' ? 'Turn each gauge to what it WILL read. The pumps are locked until you launch. Then watch them run!'
           : 'The tanks have fuel but the gauges are dark. Read each tank and turn its gauge to match.'),
         hints: hints.slice(0, 3),

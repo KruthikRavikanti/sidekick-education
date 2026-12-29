@@ -12,10 +12,10 @@ Sidekick.game(Sidekick.shell({
     { run: "back", eq: "3x + 5 = 20", machine: ["×3", "+5"], out: 20, gates: ["÷3", "+5", "−5"], fix: ["−5", "÷3"], trap: ["÷3", "−5"], ask: "3 tacos and a $5 drink cost $20.\n3x + 5 = 20", hint: "The + 5 came last. Take it away first." },
     { run: "back", eq: "2x + 4 = 18", machine: ["×2", "+4"], out: 18, gates: ["÷2", "−4", "+4", "×2"], fix: ["−4", "÷2"], trap: ["÷2", "−4"], ask: "2 tickets and a $4 popcorn cost $18.\n2x + 4 = 18" },
     { run: "back", eq: "4(x − 2) = 28", machine: ["−2", "×4"], out: 28, gates: ["+2", "÷4", "−2", "×4"], fix: ["÷4", "+2"], trap: ["+2", "÷4"], ask: "4 shirts, each $2 off, cost $28.\n4(x − 2) = 28", hint: "Here × 4 came last, because x − 2 was in the box." },
-    { run: "back", eq: "5x − 3 = 32", machine: ["×5", "−3"], out: 32, gates: ["÷5", "−3", "+3", "×5"], fix: ["+3", "÷5"], trap: ["÷5", "+3"], ask: "5 games minus a $3 coupon cost $32.\n5x − 3 = 32", hint: "The undo of − 3 is + 3." },
+    { run: "back", eq: "5x − 3 = 32", machine: ["×5", "−3"], out: 32, gates: ["÷5", "−3", "+3", "×5"], fix: ["+3", "÷5"], trap: ["÷5", "+3"], ask: "5 games, one $3 coupon: $32.\n5x − 3 = 32", hint: "The undo of − 3 is + 3." },
     { alt: [
       { run: "back", eq: "3(x + 4) = 27", machine: ["+4", "×3"], out: 27, gates: ["−4", "÷3", "+4", "×3"], fix: ["÷3", "−4"], trap: ["−4", "÷3"], ask: "3 burgers, a $4 side each, cost $27.\n3(x + 4) = 27" },
-      { run: "back", eq: "4x − 6 = 22", machine: ["×4", "−6"], out: 22, gates: ["÷4", "−6", "+6", "×4"], fix: ["+6", "÷4"], trap: ["÷4", "+6"], ask: "4 posters minus a $6 coupon cost $22.\n4x − 6 = 22" },
+      { run: "back", eq: "4x − 6 = 22", machine: ["×4", "−6"], out: 22, gates: ["÷4", "−6", "+6", "×4"], fix: ["+6", "÷4"], trap: ["÷4", "+6"], ask: "4 posters, one $6 coupon: $22.\n4x − 6 = 22" },
       { run: "back", eq: "x ÷ 2 + 3 = 8", machine: ["÷2", "+3"], out: 8, max: 15, gates: ["×2", "+3", "−3", "÷2"], fix: ["−3", "×2"], trap: ["×2", "−3"], ask: "Half a pizza and a $3 drink cost $8.\nx ÷ 2 + 3 = 8" }] }
   ],
 }));

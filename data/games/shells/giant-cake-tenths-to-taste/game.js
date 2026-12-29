@@ -14,6 +14,6 @@ Sidekick.game(Sidekick.shell({
     { ice: 40, trap: 4, teach: 2, hint: "Bo has 4 strips. Ice 4 strips of little squares." },
     { fair: [[4, 10], [6, 10]], size: 2, teach: 1, dec: true, ask: "Bo ate 0.4. Pip ate 0.6. Make it fair, then crown!", hint: "Pull the small cake to the same size first." },
     { ice: 70, trap: 7 },
-    { alt: [{ share: [2, 10], of: 2, by: 10, trap: 2, dec: true }, { ice: 30, trap: 3 }, { ice: 90, trap: 9 }] }
+    { alt: [{ share: [2, 10], of: 2, by: 10, trap: 2, dec: true }, { share: [4, 10], of: 2, by: 10, trap: 4, dec: true }, { ice: 30, trap: 3 }, { ice: 90, trap: 9 }] }
   ],
 }));

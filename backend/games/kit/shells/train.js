@@ -27,7 +27,7 @@
     var LINE = {
       steam: { icon: '🚂', name: 'Steam train', stop: '🏡', end: '🏰', pal: '🐄', land: 'linear-gradient(#bfe6ff 0%, #e9f7ff 36%, #8fd28f 36%, #7cc47d 100%)',
         far: '<path d="M0 30Q14 8 30 24T58 20T84 22T100 16V40H0Z" fill="#6fbf73"/><path d="M0 34Q20 20 40 30T80 28T100 30V40H0Z" fill="#8fd28f"/>' },
-      bullet: { icon: '🚄', name: 'Bullet train', stop: '🏢', end: '🏙️', pal: '🤖', land: 'linear-gradient(#2b2a5a 0%, #6a5aa0 36%, #3b3b55 36%, #34344c 100%)',
+      bullet: { icon: '🚄', name: 'Bullet train', stop: '🏢', end: '🏙️', pal: '🤖', bed: '#e9e6f6', land: 'linear-gradient(#2b2a5a 0%, #6a5aa0 36%, #3b3b55 36%, #34344c 100%)',
         far: '<path d="M0 40V24h6v-8h5v12h6V10h7v18h5v-9h6v14h6V14h8v16h5v-8h7v10h6V8h7v22h6v-7h7v17Z" fill="#4a4380"/><g fill="#ffe066"><rect x="19" y="14" width="1.4" height="1.4"/><rect x="44" y="18" width="1.4" height="1.4"/><rect x="72" y="12" width="1.4" height="1.4"/><rect x="86" y="26" width="1.4" height="1.4"/></g>' },
       mountain: { icon: '🚞', name: 'Mountain train', stop: '🛖', end: '🏔️', pal: '🐐', land: 'linear-gradient(#cfe9ff 0%, #f4fbff 36%, #e3eef5 36%, #d6e6ef 100%)',
         far: '<path d="M0 40L16 12l10 14 12-20 14 22 10-12 14 18 10-10 14 16Z" fill="#9db7cc"/><path d="M38 6l-5 8 5-2 4 3 3-2Z M16 12l-4 7 4-2 3 2 2-1Z M62 16l-4 6 4-2 4 2Z" fill="#ffffff"/>' }
@@ -89,11 +89,13 @@
         return out.concat([{ wait: 200, say: st === 'order' ? 'All the cars are in order.' : easy ? 'That is enough. All aboard!' : 'Start counting after the ' + nice(o.crates[+go.filter(function (s) { return s.drag; })[0].drag.slice(1)]) + '. All in all: ' + nice(o.ans) + unit + '.' }]);
       };
 
+      // what a miss looks like. A train that rolls back goes too far when its number is too small
+      var off = function (v) { return st === 'load' ? (v > o.ans ? 'That is too heavy.' : 'That is too light.') : (o.ans < o.from ? v < o.ans : v > o.ans) ? 'That is too far.' : 'That is not far enough.'; };
       return {
         id: 'stop' + (index + 1), phase: solo ? 'solo' : 'guided', action: 'All aboard!', scene: 'paper', height: 124,
         say: o.say || (solo ? 'Last stop before the city, all by yourself. Then press All aboard.'
           : index === 0 ? (menu.length > 1 ? 'Pick your train. Then do the job and press All aboard.' : 'Do the job, then press All aboard.')
-          : 'Next stop! Do the job, then press All aboard.'),
+          : st === 'line' ? 'Slide the train to where it stops.' : st === 'load' ? 'Drag crates into the wagon.' : 'Bring the cars onto the track in order.'),
         hints: hints.slice(0, 3), win: solo ? '' : str(o.win || 'Off we go!'),
 
         talk: talk, askNow: function () { return askText; }, comeBack: function () { if (lent) { ride = null; lent = false; return; } this.back = true; },   // the example only borrowed a train: the child still picks one
@@ -107,6 +109,8 @@
           // far layer: the land and the sky. Middle: the railway, which is also the number line. Near: the animal by the track.
           var land = stage.block({ x: 0, y: 0, w: 100, h: 124, color: L().land.replace(/36%/g, '62%'), round: 0, z: 1 });
           var far = stage.sprite({ html: '<svg viewBox="0 0 100 40" preserveAspectRatio="none">' + L().far + '</svg>', w: 100, h: 34, x: 50, y: 60, z: 1 });
+          // the railway is the number line, so at night it runs over a light platform: dark numbers on dark ground can not be read
+          var bed = st === 'line' ? stage.block({ x: 3, y: RY - 3.8, w: 94, h: 10.6, color: L().bed || 'transparent', round: 2.4, z: 2 }) : null;
           stage.sprite({ html: rails, w: 100, h: 4.4, x: 50, y: RY + 1.6, z: 2 });
           var clouds = [stage.sprite({ html: cloud, w: 18, h: 8, x: 24, y: 42, z: 1 }), stage.sprite({ html: cloud, w: 13, h: 5.8, x: 74, y: 47, z: 1 })], drift = 1;
           sk.every(3000, function () { drift = -drift; clouds[0].moveTo(24 + drift * 6, 42); clouds[1].moveTo(74 - drift * 5, 47); });
@@ -155,7 +159,7 @@
           var choose = function (t) {
             if (won || ride === t) return;
             ride = t; opener.forEach(drop); opener = [];
-            land.set({ color: L().land.replace(/36%/g, '62%') }); far.set({ html: '<svg viewBox="0 0 100 40" preserveAspectRatio="none">' + L().far + '</svg>', w: 100, h: 34 });
+            land.set({ color: L().land.replace(/36%/g, '62%') }); if (bed) bed.set({ color: L().bed || 'transparent' }); far.set({ html: '<svg viewBox="0 0 100 40" preserveAspectRatio="none">' + L().far + '</svg>', w: 100, h: 34 });
             towns.forEach(function (s, i) { s.set({ emoji: i === towns.length - 1 ? L().end : L().stop }); }); pal.set({ emoji: L().pal });
             engine.set({ emoji: L().icon });
             parts.forEach(function (p) { p.show(); }); mood.show(); engine.pop();
@@ -188,7 +192,7 @@
             clearGuide(); mark(false); feel('🤔');
             parts.forEach(function (p) { if (p.kind === 'part' || p === engine) p.shake(); });
             if (!ride) return;
-            ask.set(solo ? 'Not ready to go yet.' : st === 'order' ? 'Hmm, the cars are not in order yet.' : v > o.ans ? 'Whoa, that is too far.' : 'Hmm, that is not far enough.');
+            ask.set(solo ? 'Not ready to go yet.' : st === 'order' ? 'Hmm, the cars are not in order yet.' : off(v));
             if (!solo) {
               // the miss shows on the child's own work: a signal where the train should stop, or a note on the wagon
               if (st === 'line') guide = stage.sprite({ html: '<svg viewBox="0 0 6 20"><line x1="3" x2="3" y1="5" y2="20" stroke="' + K.LINE + '" stroke-width="1.2" stroke-dasharray="2.4 1.6"/><circle cx="3" cy="3" r="2.6" fill="#ffd45c" stroke="' + K.LINE + '" stroke-width=".8"/></svg>', w: 6, h: 20, x: track.at(o.ans), y: RY - 9, z: 30 });
@@ -221,7 +225,7 @@
         mistakes: [{
           tag: tag,
           when: function (stage) { return made(stage) === trap; },
-          say: (st === 'order' ? '' : o.trap > o.ans ? 'That is too far. ' : 'That is not far enough. ') + str(o.why || 'Read the job again.'),
+          say: (st === 'order' ? '' : off(o.trap) + ' ') + str(o.why || 'Read the job again.'),
           steps: function () { return path(o.trap); }
         }],
         onWin: function () { if (onGo) onGo(); },
