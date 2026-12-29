@@ -12,7 +12,7 @@ for d in ('w', 't'): (OUT / d).mkdir(parents=True, exist_ok=True)
 TH.mkdir(parents=True, exist_ok=True)
 SK = {s['subskill_id']: s for s in json.load(open(R / 'data/sidekick_skill_map_v2.json'))}
 read = lambda p: Path(p).read_text(encoding='utf-8')
-new = {p.stem for p in SH.glob('*.js') if p.stem not in ('core', 'look', 'pieces') and re.search(r'\bK\.look\(', read(p))}
+new = {p.stem for p in SH.glob('*.js') if p.stem not in ('core', 'look', 'pieces')}   # every world: the older ones have new hands too
 who = {}
 for l in read(HERE / 'plan.txt').splitlines():
     if not l.startswith('#'): b, sh, w = [t.strip() for t in l.split('|')[:3]]; who[sh] = (b, re.sub(r'\s*\(this world exists.*', '', w))
@@ -51,8 +51,8 @@ for k, ws in packs.items():
 function load(src,then){var s=document.createElement('script');s.src=src;s.onload=then;s.onerror=function(){document.getElementById('sk-root').textContent='This game did not load. Try again.'};document.body.appendChild(s)}
 if(/^p\\d\\d$/.test(p[2]))load('w/'+p[2]+'.js',function(){window.__PACK[world]();load('kit.js',function(){window.__WORLD();window.__GAMES[slug]()})})})();
 </script></body></html>''', encoding='utf-8')
-grade = lambda s: str(SK[s]['grade']); order = ['K', '1', '2', '3', '4', '5', '6', '7', '8']; E = html.escape
-data = {s: [g['title'], ('Kindergarten' if grade(g['subskillId']) == 'K' else 'Grade ' + grade(g['subskillId'])), SK[g['subskillId']]['subskill'], g['shell'], grade(g['subskillId']), pack(g['shell'])] for s, g in games.items()}
+grade = lambda s: str(SK[s]['grade']) if SK[s]['subject'] == 'Math' else 'Reading'; order = ['K', '1', '2', '3', '4', '5', '6', '7', '8', 'Reading']; E = html.escape
+data = {s: [g['title'], ('Kindergarten' if str(SK[g['subskillId']]['grade']) == 'K' else 'Grade ' + str(SK[g['subskillId']]['grade'])), SK[g['subskillId']]['subskill'], g['shell'], grade(g['subskillId']), pack(g['shell'])] for s, g in games.items()}
 def tile(s):
     g = games[s]; fam, _, name = g['title'].partition(': '); k, i, j, c, n = spot[s]; d = data[s]
     return f'<button class="tile" type="button" data-g="{s}" aria-pressed="false"><i class="pic" style="background-image:url(t/{k}.webp);background-size:{c * 100}% {n * 100}%;background-position:{(100 * i / (c - 1)) if c > 1 else 0:.3f}% {(100 * j / (n - 1)) if n > 1 else 0:.3f}%"></i><b>{E(fam)}</b><span>{E(name)}</span><small>{E(d[2])}</small></button>'
@@ -60,7 +60,7 @@ panels = tabs = ''
 have = [g for g in order if any(d[4] == g for d in data.values())]
 for g in have:
     ss = sorted((s for s in games if data[s][4] == g), key=lambda s: (list(who).index(games[s]['shell']) if games[s]['shell'] in who else 999, s))
-    tabs += f'<button type="button" data-c="{g}" aria-pressed="false">{"K" if g == "K" else "Grade " + g} <i>{len(ss)}</i></button>'; panels += f'<section class="grid" data-p="{g}" hidden>' + ''.join(map(tile, ss)) + '</section>'
+    tabs += f'<button type="button" data-c="{g}" aria-pressed="false">{g if g in ("K", "Reading") else "Grade " + g} <i>{len(ss)}</i></button>'; panels += f'<section class="grid" data-p="{g}" hidden>' + ''.join(map(tile, ss)) + '</section>'
 page = read(HERE / 'preview.html').replace('%%TABS%%', tabs).replace('%%PANELS%%', panels).replace('%%N%%', str(len(games))).replace('%%W%%', str(len(worlds))).replace('%%DATA%%', json.dumps({s: d for s, d in data.items()}, ensure_ascii=False).replace('</', '<\\/'))
 (OUT / 'index.html').write_text(page, encoding='utf-8')
 print(len(games), 'games', len(worlds), 'worlds', round(sum(f.stat().st_size for f in OUT.rglob('*') if f.is_file()) / 1e6, 1), 'MB', sum(1 for f in OUT.rglob('*') if f.is_file()), 'files')
