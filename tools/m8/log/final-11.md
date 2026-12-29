@@ -32,7 +32,7 @@ crashed in Hang the Drop, Rope Off and Call the Price. I saw it on the shared br
 - `intro.mjs` stops at Egg Farm and Snail (no warm-up toy) and then films nothing after them. That is the tool, as FINAL2.md says.
 
 **Being rebuilt, so played but without a verdict:** egg-farm-fair-shares, snail-race-who-goes-furthest, space-junk-sort-keep-the-rule, story-stage-two-part-story, zip-line-rescue-how-long-a-rope, pizza-party-share-it-all,
-shape-muncher-name-the-solids, ride-gate-write-the-rule. All clean. Shape Muncher, Pizza Party, Snail Race and Zip Line were already the new versions in my last run; the other four were the old ones, so their stamps open again when the new ones land.
+shape-muncher-name-the-solids, ride-gate-write-the-rule. All clean. Shape Muncher, Pizza Party, Snail Race, Zip Line and Egg Farm were already the new versions in my last run; Space Junk, Story Stage and Ride Gate were not lifted yet, so their stamps open again if new ones land.
 Ride Gate was changed in another game of its world, the note below still holds.
 
 UNCLEAR: ride-gate-write-the-rule, the number, the sign and "or equal" are all there from the first second. The words come in order, but the sign could wait until the beam is on the number.
@@ -42,4 +42,3 @@ FEEL: hype-index-hang-the-drop, 24 seconds of watching before the first own turn
 **Still weak:** Rocket Fuel is a MID and stands in no row of LIFT.md (4 games: this one, same-digits-new-places, ten-more-ten-less, ten-tens). Six tiny keys do everything, and the words are the smallest of my share.
 The idea: pull the fuel up in each tank with a finger, and the tenth cell spills over into the next tank. I left it, because it is a new pair of hands for four games and not a small mend.
 **What I did not do:** I lifted none of my MIDs. I played with the robot, with scripts and by looking at pictures. No real phone, no real child, and I heard no sound.
-Saved with the work of the others merged in, 01:39:14.
