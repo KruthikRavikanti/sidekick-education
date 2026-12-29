@@ -1434,12 +1434,12 @@ A lighthouse with a face turns its light under the northern lights and leaves a 
 
 ## Mini Golf (`golf`), grade 4
 
-Turn the putter open to the angle a gopher calls, then putt at a hidden hole.
+Turn the golf club open to the angle, then watch the ball bounce off rails and windmills to a silly hole.
 
 - What it shows: An angle is a turn from a starting line, and two turns one after the other add up.
 - Good for: reading a protractor with two rows of numbers, and adding two angles. Not for: angles over 175°, angles that are not multiples of 5, naming shapes.
 - Hands: turn, aim, measure. The math as: protractor, angle.
-- Rounds: `aim` Open the putter from 0 to an angle from 5° to 175° and putt. `turn` The putter starts at one angle. Turn it a given number of degrees more, then putt.
+- Rounds: `hole` Turn the club open from 0 to an angle. The ball rolls and bounces, and only that angle reaches the gopher, the frog, the windmill, the cannon or the volcano. `aim` Open the putter from 0 to an angle from 5° to 175° and putt. `turn` The putter starts at one angle. Turn it a given number of degrees more, then putt.
 - Game: Mini Golf: Putt the Angle: Measure angles with a protractor (`4.MD.C.6-1`)
 - Game: Mini Golf: Turn Some More: Know an angle's measure is the sum of its parts (`4.MD.C.7-1`)
 
@@ -2061,8 +2061,8 @@ A late-night show asks its listeners odd questions, and ten callers show whether
 
 - What it shows: A statistical question gets answers that spread out, and every single answer counts as one person.
 - Good for: telling statistical questions apart, counting answers, saying what was measured. Not for: finding means or medians, over 30 answers, box plots, histograms.
-- Hands: drag, build, add-one, find, aim, match. The math as: dot-plot, table, text, counters.
-- Rounds: `build` Roll the two halves of a question until its answers vary (or are all the same), then put it on air. `load` Load the two question tapes out of four that need a poll. The other two have just one answer. `expect` Drop ten callers on the answers you expect, 5 to 8 columns, then open the lines and see the real ones. `seats` Set out one chair for every answer (30 at most) in a list, dot plot, table or sentence. `label` Drag cards into three blanks: what was measured, in what unit, and with what tool.
+- Hands: drag, swipe, build, add-one, find, aim, match. The math as: dot-plot, table, text, counters.
+- Rounds: `build` Roll the two halves of a question until its answers vary (or are all the same), then put it on air. `load` Load the two question tapes out of four that need a poll. The other two have just one answer. `expect` Drop ten callers on the answers you expect, 5 to 8 columns, then open the lines and see the real ones. `seats` Lead each guest from the answer to a chair. Pull too far and more chairs fold out: a guest naps on them, or ducks sit down. A list, dot plot, table or sentence. `label` Drag cards into three blanks: what was measured, in what unit, and with what tool.
 - Game: Podcast Poll: Call It First: Know statistical questions expect variability (`6.SP.A.1-2`)
 - Game: Podcast Poll: One Chair Each: Report the number of observations (`6.SP.B.5-1`)
 - Game: Podcast Poll: 150 What?: Describe what was measured and how (`6.SP.B.5-2`)
@@ -2431,12 +2431,12 @@ A school kitchen where one spoon has to speak for the whole pot, and a few taste
 
 ## Time Warp (`timewarp`), grade 7
 
-A film drone flies left or right, and the film runs forward or in reverse along a number line.
+A film drone flies left or right, and the child swings the film over: a pie in the face plays backward along a number line.
 
 - What it shows: A flight to the left played in reverse goes right, so a negative times a negative is positive.
 - Good for: multiplying and dividing negatives, distance between two numbers. Not for: answers past 55, points past 20 apart from zero, thirds, more than three factors.
-- Hands: slide, turn. The math as: number-line.
-- Rounds: `dist` Pull film from one drone to the other to find the distance between two numbers from -20 to 20. `times` Set the landing pad for speed times time, each forward or backward. `divide` Turn a wheel to the time, 10 seconds at most either way, when the drone was at a place. `reel` One number multiplies a sum of two. Stretch both new arrows and see where they end. `chain` Multiply three signed numbers in any order and set the pad where the clip ends.
+- Hands: slide, turn, flip. The math as: number-line.
+- Rounds: `dist` Pull film from one drone to the other to find the distance between two numbers from -20 to 20. `times` Set the landing pad for speed times time, each forward or backward. `divide` Turn a wheel to the time, 10 seconds at most either way, when the drone was at a place. `reel` One number multiplies a sum of two. Swing both films over their pins and pull each to its new size. A film that was forgotten still runs forward. `chain` Multiply three signed numbers. Each minus swings the film over once, so two flips are none. Then pull it to its size.
 - Game: Time Warp: Find the Frame: Divide integers and know the quotient is rational (`7.NS.A.2-2`)
 - Game: Time Warp: Flip the Whole Reel: Use properties to multiply and divide rational numbers (`7.NS.A.2-3`)
 - Game: Time Warp: How Far Apart: Find distance as absolute value of the difference (`7.NS.A.1-4`)
