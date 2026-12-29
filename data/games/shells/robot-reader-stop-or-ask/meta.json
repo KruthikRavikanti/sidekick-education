@@ -3,7 +3,7 @@
   "title": "Robot Reader: Stop or Ask?",
   "emoji": "🦜",
   "premise": "The reader needs marks to know when to stop! Put the right mark at the end.",
-  "idea": "End punctuation: the child taps the little card after a word to put a period or a question mark there, and the reader reads the sentence as written. With no stop it runs out of breath. Putting a period on a question is the known slip.",
+  "idea": "End punctuation: the child drags a period or a question mark to the end of each sentence and a reader on a stage acts it as written. A period on a question and nobody answers, only a cricket; with no stop the reader runs out of breath and falls over. Putting a period on a question is the known slip.",
   "author": "claude-stand-in",
   "shell": "reader"
 }

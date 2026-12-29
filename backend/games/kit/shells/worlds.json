@@ -21256,9 +21256,11 @@
  },
  "reader": {
   "name": "Robot Reader",
-  "oneLine": "A robot reads a sentence just as it is written, so a missing stop leaves it out of breath.",
+  "oneLine": "A reader on a small stage acts a sentence just as it is written, so a missing stop makes it faint and a missing comma brings in a catadog.",
   "actions": [
-   "find"
+   "drag",
+   "find",
+   "aim"
   ],
   "models": [
    "text"
@@ -21279,17 +21281,18 @@
   "tone": "playful",
   "heroes": [
    "robot",
+   "parrot",
    "teacher",
-   "parrot"
+   "animal crowd"
   ],
   "things": [
-   "robot",
-   "word card",
-   "mark card",
-   "wind-up key",
-   "speech bubble"
+   "theater stage",
+   "board with words",
+   "letter you pull up",
+   "period, question mark and comma to drag",
+   "roses"
   ],
-  "shows": "Capital letters, stops and commas tell a reader how to say the sentence.",
+  "shows": "Capital letters, stops and commas tell a reader how to say the sentence. Each slip looks different on the stage.",
   "bestFor": "capital letters, end marks and commas in a list",
   "notFor": "sentences over 9 words, spelling, quotation marks, long texts, numbers",
   "swap": {
@@ -21299,7 +21302,7 @@
   },
   "kinds": {
    "only": {
-    "does": "Tap words that need a capital, or the small cards between words for a period, question mark or comma.",
+    "does": "Pull a first letter up to make it big, or drag a period, question mark or comma to the place after a word. Then the reader acts the sentence.",
     "keys": [
      "want",
      "start",
@@ -21307,6 +21310,7 @@
      "trap"
     ],
     "actions": [
+     "drag",
      "find"
     ],
     "models": [
