@@ -28,3 +28,6 @@
 - An example is short now: most pieces are in already, the hand does the two that matter.
 - Still weak: in Keep the Rule a miss takes the wrong piece out by itself, so the second try is nearly always right and "Let's do one together" rarely starts. Throwing was only tried with a robot's finger, not a thumb.
 - FEEL: space-junk-sort-keep-the-rule, do the pieces fly far enough when you throw them, and is it easy to hit a mouth?
+
+## Row 15 is done
+All six games played again after the last merge: check.py (full) and lesson.py. The verdicts in `final/verdict-lift-15.txt` are my own: no tester had graded these six before, and no child or grown-up has played the new versions yet. A second pair of eyes is welcome.
