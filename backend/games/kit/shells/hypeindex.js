@@ -264,7 +264,7 @@
       body.point = function () { return d.slot !== r.slot ? (X.index === 0 && !d.slot ? [18, 112] : r.slot === 1 ? [64, 40] : [19, 40]) : !d.b ? [46, 113] : d.k < r.k ? [69, 113] : d.k > r.k || d.b > 1 ? [91, 113] : null; };
       body.go = function () { play(900); };
       body.miss = function () { if (d.slot !== r.slot) return r.given === 'x' ? 'You set the ' + r.B.n + ' to ' + say(r.val, r.B) + '. The question gave the ' + r.A.n + '.' : r.A.n.charAt(0).toUpperCase() + r.A.n.slice(1) + ' ' + r.val + '? The wall stops at ' + r.A.top + '.'; if (d.b !== 1) return d.b ? 'The start only counts once.' : 'The tower forgot its start. Everything starts at ' + r.b + '.'; return r.given === 'x' ? 'Not on the line. ' + r.A.n.charAt(0).toUpperCase() + r.A.n.slice(1) + ' ' + r.val + ' means ' + r.val + ' steps.' : d.k < r.k ? 'The tower does not reach the laser yet.' : 'The tower goes past the laser.'; };
-      body.yay = ['Called it. To the dollar.', 'The board flashes. The traders gasp.', 'The model never blinks.', 'Right on the line.'];
+      body.yay = ['Called it. Spot on.', 'The board flashes. The traders gasp.', 'The model never blinks.', 'Right on the line.'];
     }
 
     /* ------------------------------------------------ what the numbers mean */

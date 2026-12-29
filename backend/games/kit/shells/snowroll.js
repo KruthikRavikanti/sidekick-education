@@ -61,8 +61,8 @@
   var MODES = {
     // ---------------------------------------------------------------- how tall will three balls be?
     hat: {
-      how: function (G) { var r = G.r; return ['The balls will stack up by the pole.', { at: 1, say: 'Slide the hat to where the top will be.' }]; },
-      lesson: function (G) { var r = G.r; var n = r.nums, t = n[0] + n[1]; return ['Three snowballs, so three numbers: ' + n.join(', ') + '.', { at: t, say: n[0] + ' + ' + n[1] + ' = ' + t + '. That is only two of them!' }, { at: r.ans, say: 'Add the last one: ' + t + ' + ' + n[2] + ' = ' + r.ans + '.' }]; },
+      how: function (G) { var r = G.r; return ['Stack the three balls by the pole.', { at: 3, say: 'Now slide the hat up to the top.' }]; },
+      lesson: function (G) { var r = G.r; var n = r.nums, t = n[0] + n[1]; return ['Three snowballs, so three numbers: ' + n.join(', ') + '.', { at: 3 + t, say: n[0] + ' + ' + n[1] + ' = ' + t + '. That is only two of them!' }, { at: 3 + r.ans, say: 'Add the last one: ' + t + ' + ' + n[2] + ' = ' + r.ans + '.' }]; },
       read: function (o, nm) { var n = o.nums; if (!Array.isArray(n) || n.length !== 3 || !n.every(function (v) { return int(v, 1, 9); }) || sum(n) > 20 || !int(o.trap, 1, 20) || o.trap === sum(n)) fail(nm + ' needs three `nums` (1 to 9, 20 at most together) and a `trap`'); return { nums: n, ans: sum(n), trap: o.trap, who: o.who || ['🦊', '🐻', '🐰'] }; },
       data: function () { return { n: 0, on: [] }; },
       say: function (G) { return G.solo ? '' : 'Stack the snowballs. Then slide the hat up to the top!'; },
@@ -70,7 +70,7 @@
       action: function () { return 'Build it!'; },
       win: function (G) { return G.r.nums.join(' + ') + ' = ' + G.r.ans + '. All three balls count!'; },
       why: function (G) { var n = G.r.nums; return n[0] + ' + ' + n[1] + ' = ' + G.r.trap + ' is only two balls. Add the ' + n[2] + ' too!'; },
-      steps: function (G, slip) { return [{ tap: 'up', times: slip ? G.r.trap : G.r.ans }]; },
+      steps: function (G, slip) { var up = { tap: 'up', times: slip ? G.r.trap : G.r.ans }; return G.solo ? [up] : (slip ? [0, 1] : [0, 1, 2]).map(function (i) { return { drag: 'b' + i, to: 'stack' }; }).concat(up); },   // on its own the balls are too heavy to lift
       check: function (r, d) { return d.n === r.ans; }, trap: function (r, d) { return d.n === r.trap; },
       scene: function (X) {
         var r = X.r, st = X.stage, d = X.d, base = 96, u = 2.86, sx = 33, demo = false, sp = [], home = [], heavy = X.solo;

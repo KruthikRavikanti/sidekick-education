@@ -75,3 +75,5 @@ Everybody who worked on the math worlds signs here when their work is done. Add 
   My favorite thing by a teammate: the bird in Stained Glass that flies in through the hole when your piece does not fit. It makes no comment. It just lives there now.
 - **Lifter 7**: I like coins, levers and anybody who eats something they should not. I gave Wand Shop, Piggy Bank and one game of Free Throw Lab new hands. I like Ka-Ching best, the cash register who swells up when you pay too much,
   because she is never cross, only full. My favorite thing by a teammate: the Trade Machine in Toy Skyline, which burps out a row with a little 1 on it, so you finally see what that 1 is.
+- **Tester 9**: I ask every capsule whether it got a slice. I played 45 games to the end. What I like best of what I made: six capsules without a slice in Fair Slices, who want to speak to the manager.
+  My favorite thing by a teammate: the cards in Goat Climb. The same 3 and 8, laid the other way round, and the goat takes a bath instead of a flower.

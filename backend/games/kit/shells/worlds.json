@@ -3190,6 +3190,7 @@
    "find",
    "drag",
    "split",
+   "turn",
    "paint"
   ],
   "models": [
@@ -3306,12 +3307,13 @@
     ]
    },
    "wheel": {
-    "does": "Cut a wheel into equal slices and paint some gold, so it has the same chance as a dome (`caps`), a die (`die`) or an uneven wheel (`parts` and `want`).",
+    "does": "Pull a knob round the rim to cut a wheel into equal slices and tap the gold ones, so it has the same chance as a dome (`caps`) or a die (`die`). With `parts` and `want` the wheel is uneven and a knife cuts it until every slice is equal.",
     "keys": [
      "kind",
      "caps"
     ],
     "actions": [
+     "turn",
      "split",
      "paint"
     ],
