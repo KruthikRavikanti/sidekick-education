@@ -3,6 +3,7 @@
 // Adding q instead of taking it away before sharing (2x + 3 = 11 gives 7) is the known slip.
 Sidekick.game(Sidekick.shell({
   shell: "scale",
+  sky: "night",
   title: "Treasure Scale: Two Steps",
   emoji: "⚖️",
   premise: "Now there is more than one chest, and every chest holds the same. Two steps will crack them.",

@@ -22717,10 +22717,12 @@
  },
  "scale": {
   "name": "Treasure Scale",
-  "oneLine": "Mystery chests and loose coins balance a pile of coins; take off the same from both sides to find x.",
+  "oneLine": "Pull coins and chests off both pans so the crab captain's tea stays level, cut the rest into fair shares, and lay what is in one chest.",
   "actions": [
+   "drag",
    "balance",
-   "write"
+   "split",
+   "slide"
   ],
   "models": [
    "scale-balance",
@@ -22741,25 +22743,28 @@
   ],
   "places": [
    "beach",
-   "sea"
+   "sea",
+   "night"
   ],
   "moods": [
-   "adventure",
-   "mystery"
+   "silly",
+   "adventure"
   ],
   "tone": "playful",
   "heroes": [
-   "a parrot",
-   "pirates"
+   "Captain Clawdia, a crab who drinks tea"
   ],
   "things": [
+   "balance beam",
    "treasure chest",
    "coin",
-   "balance scale",
+   "pirate sword",
+   "tea cup",
+   "name tag with x",
    "equals sign",
-   "name tag with x"
+   "rubber duck"
   ],
-  "shows": "Taking the same off both sides keeps the scale level until the chest stands alone.",
+  "shows": "Take from one side and the beam tips; take the same from the other and it is level again, until the chest stands alone.",
   "bestFor": "missing addends, one-step and two-step equations",
   "notFor": "negatives, fractions, minus in the equation, totals over 20, over 3 chests",
   "swap": {
@@ -22769,7 +22774,7 @@
   },
   "kinds": {
    "rboxes": {
-    "does": "Chests stand on both sides; take chests and coins off both until one side has chests only.",
+    "does": "Chests stand on both pans. Lift chests and coins off both sides until one side has chests only, then cut fair shares.",
     "keys": [
      "boxes",
      "rboxes",
@@ -22780,8 +22785,10 @@
      "ask"
     ],
     "actions": [
+     "drag",
      "balance",
-     "write"
+     "split",
+     "slide"
     ],
     "models": [
      "scale-balance",
@@ -22797,7 +22804,7 @@
     ]
    },
    "boxes": {
-    "does": "One to three equal chests plus 0 to 10 loose coins balance a pile; find the coins in one chest.",
+    "does": "One to three equal chests plus 0 to 10 loose coins balance a pile. Pull the same off both pans, cut fair shares, lay the coins of one chest.",
     "keys": [
      "boxes",
      "extra",
@@ -22807,8 +22814,10 @@
      "ask"
     ],
     "actions": [
+     "drag",
      "balance",
-     "write"
+     "split",
+     "slide"
     ],
     "models": [
      "scale-balance",

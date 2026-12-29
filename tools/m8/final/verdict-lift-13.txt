@@ -1,0 +1,5 @@
+treasure-scale-missing-coins | FAB | new hands: pull coins off both pans, the crab with the tea slides when it tips
+treasure-scale-what-is-x | FAB | new hands: the beam really swings, and the chest gets the name x in front of the child
+treasure-scale-two-steps | FAB | new hands: a pirate sword cuts the coins into fair shares, one for each chest
+treasure-scale-both-sides | FAB | new hands: chests are lifted off both pans, then coins, then the sword
+treasure-scale-story-problems | GOOD | same lovely beam, but the story already lies on the scale: FAB if the child puts it there

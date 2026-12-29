@@ -2,8 +2,8 @@
   "subskillId": "1.OA.D.8-1",
   "title": "Treasure Scale: Missing Coins",
   "emoji": "⚖️",
-  "premise": "Some coins are hiding in the chest. The scale is level, so both sides have the same.",
-  "idea": "Finding the unknown in a + ? = c: a chest and a few loose coins balance a pile of coins. The child takes coins off both sides until the chest is alone, then sets how many are inside. Adding the two numbers you can see is the known slip.",
+  "premise": "Captain Clawdia drinks her tea on a beam. Keep it level and find the hidden coins!",
+  "idea": "Finding the unknown in a + ? = c: a chest and a few loose coins balance a pile of coins. The child pulls coins off both pans until the chest is alone, sees the beam swing when only one side changes, and then lays the coins that are inside. Adding the two numbers you can see is the known slip.",
   "author": "claude-stand-in",
   "shell": "scale"
 }

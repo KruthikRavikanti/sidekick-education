@@ -3,6 +3,7 @@
 // Adding the chests together instead of taking the same number off both sides (3x + 2 = x + 10 gives 2) is the known slip.
 Sidekick.game(Sidekick.shell({
   shell: "scale",
+  sky: "cave",
   title: "Treasure Scale: Both Sides",
   emoji: "⚖️",
   premise: "Now there are chests on both sides of the scale. Every chest still holds the same.",
