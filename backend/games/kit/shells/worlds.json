@@ -24883,14 +24883,15 @@
  },
  "snail": {
   "name": "Snail Trail",
-  "oneLine": "Garden racers move along a path from 0 to 1, by big hops of a tenth and small steps of a hundredth.",
+  "oneLine": "Pull the chewing gum nose of a snail along a path from 0 to 1, and its donut shell rolls after it.",
   "actions": [
    "slide",
-   "find",
-   "aim"
+   "aim",
+   "measure"
   ],
   "models": [
-   "number-line"
+   "number-line",
+   "place-value"
   ],
   "topics": [
    "decimals",
@@ -24907,26 +24908,28 @@
    "animals"
   ],
   "moods": [
-   "calm",
-   "silly"
+   "silly",
+   "cozy"
   ],
   "tone": "playful",
   "heroes": [
-   "snail",
-   "turtle",
-   "ladybug",
-   "crab"
+   "snail with a donut shell",
+   "hungry caterpillar",
+   "ladybug fans"
   ],
   "things": [
-   "garden path",
-   "lens",
+   "snail with a gum neck",
+   "donut shell",
+   "ten stones",
+   "ten pebbles",
+   "magnifying glass",
    "leaf",
-   "number card",
+   "butterfly",
    "trophy",
-   "checkered flag",
-   "tulip"
+   "little bed",
+   "start bell"
   ],
-  "shows": "Tenths are big hops and hundredths are small steps, so more digits does not mean further.",
+  "shows": "One tenth is a big stone and one hundredth a tiny pebble in it, so 0.3 is far away and 0.03 is hardly a step.",
   "bestFor": "placing and comparing tenths and hundredths, fractions over 10 or 100 as decimals",
   "notFor": "decimals over 1, thousandths, adding decimals, other fractions",
   "swap": {
@@ -24936,16 +24939,18 @@
   },
   "kinds": {
    "go": {
-    "does": "Move a racer to a decimal from 0.01 to 0.99. show: 'fraction' writes it as tenths or hundredths.",
+    "does": "Pull the nose over ten stones (0.1) and, in a magnifying glass, over the ten pebbles of one stone (0.01), to a decimal from 0.01 to 0.99. show: 'fraction' writes it as tenths or hundredths.",
     "keys": [
      "go",
      "trap"
     ],
     "actions": [
-     "slide"
+     "slide",
+     "measure"
     ],
     "models": [
-     "number-line"
+     "number-line",
+     "place-value"
     ],
     "topics": [
      "decimals",
@@ -24958,13 +24963,13 @@
     ]
    },
    "race": {
-    "does": "Give the prize to the racer whose decimal goes furthest, out of 3 or 4. ends: true asks for last place too.",
+    "does": "Pull each of 3 or 4 noses as far as its decimal says; the longest gets the prize, then they race to their real places. ends: true gives the last one a bed.",
     "keys": [
      "race",
      "trap"
     ],
     "actions": [
-     "find",
+     "slide",
      "aim"
     ],
     "models": [

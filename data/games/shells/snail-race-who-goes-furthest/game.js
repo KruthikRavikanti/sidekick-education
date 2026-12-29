@@ -1,11 +1,11 @@
 // Snail Race: Who Goes Furthest? Skill 4.NF.C.7-1.
-// Comparing decimals: every racer slides as far as its number, so 0.5 (0.50) beats 0.25.
+// Comparing decimals: every racer rolls as far as its number, so 0.5 (0.50) beats 0.25.
 // Thinking the longer decimal is greater is the known slip.
 Sidekick.game(Sidekick.shell({
   shell: "snail",
   title: "Snail Race: Who Goes Furthest?",
   emoji: "🏆",
-  premise: "Race day! Every racer goes as far as its number. Who gets the prize?",
+  premise: "Race day! Pull each snail's nose as far as its number. Who gets the prize?",
   outro: "Read both in hundredths. 0.5 is 0.50.",
   hint: "More digits is not more. 0.5 is 0.50. Now which is bigger?",
   tag: "longer_is_bigger",

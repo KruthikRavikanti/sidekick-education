@@ -1,13 +1,13 @@
 // Snail Trail: Find the Leaf. Skill 4.NF.C.6-2.
-// Decimals on a number line: tenths are big hops, hundredths are small steps inside one tenth.
+// Decimals on a number line: tenths are big stones, hundredths are tiny pebbles inside one stone.
 // Taking tenths for hundredths (0.3 placed at 0.03) is the known slip.
 Sidekick.game(Sidekick.shell({
   shell: "snail",
   title: "Snail Trail: Find the Leaf",
   emoji: "🐌",
-  premise: "A leaf hides on the path! Hop and step to the number on the card.",
-  outro: "Big hops are tenths. Small steps are hundredths.",
-  hint: "The first digit after the point is big hops. The next digit is small steps.",
+  premise: "A leaf hides on the path! Pull the snail's nose to the right spot. Boing!",
+  outro: "The first digit counts tenths. The next digit counts hundredths.",
+  hint: "The first digit after the point counts stones. The next digit counts pebbles.",
   tag: "mixes_tenths_and_hundredths",
   rounds: [
     { go: 0.3, trap: 0.03 },

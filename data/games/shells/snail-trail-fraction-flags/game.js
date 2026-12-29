@@ -1,13 +1,13 @@
 // Snail Trail: Fraction Cards. Skill 4.NF.C.6-1.
-// Tenths and hundredths as decimals: 7/100 is seven small steps (0.07), 7/10 is seven big hops (0.7).
+// Tenths and hundredths as decimals: 7/100 is seven tiny pebbles (0.07), 7/10 is seven big stones (0.7).
 // Writing 0.7 for 7/100 is the known slip.
 Sidekick.game(Sidekick.shell({
   shell: "snail",
   title: "Snail Trail: Fraction Cards",
   emoji: "🐢",
-  premise: "The card shows a fraction! Hop and step to the same spot on the path.",
-  outro: "Tenths are big hops. Hundredths are small steps.",
-  hint: "Look under the line. Tenths are big hops. Hundredths are small steps.",
+  premise: "The snail smells a fraction! Pull its nose to the same spot on the path.",
+  outro: "7/10 is 0.7. 7/100 is only 0.07.",
+  hint: "Look under the line. Tenths are stones. Hundredths are tiny pebbles.",
   tag: "tenths_for_hundredths",
   rounds: [
     { go: 0.3, show: "fraction", trap: 0.03 },
