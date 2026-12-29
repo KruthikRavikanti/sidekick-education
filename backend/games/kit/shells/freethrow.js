@@ -4,7 +4,9 @@
      kind: 'streak', p: 0.5, last: '00000', trap: 0.8       set the chance of the next shot. The ball has no memory
      kind: 'sort', prop: 'die'|'hoop', of: 60, expect: 10, seq: [9, 12, 10, 7, 11, 13], sus: [13, 40, 8, 10], line: [0, 45, 5], what: 'fives'
                                                  test a good one again and again, then sort the others: fine or fishy        trap: everything that is not exactly 10 is fishy
-     kind: 'sim', p: 0.5, k: 2, day: 'day', what: 'rain both days'    build a simulation: the wheel, how many spins, how many trials            trap: 3 trials
+     kind: 'sim', p: 0.5, k: 2, day: 'day', what: 'rain both days'    build a simulation: hang up a wheel for every day, paint the chance on it, and pull the
+                                                 lever: a longer pull runs more trials. Round 1 opens only the trials, round 2 the paint, round 3 the wheels, then
+                                                 all of it (or say it yourself with set: ['wheel', 'spins'])                 trap: under 50 trials
      kind: 'fake', sheets: ['1101...', '0110...'], names: ['Rusty', 'Flip']     24 coin flips each, one list is made up: find the longest streaks, then stamp the made-up one   trap: the stamp on the longest streak
    Round keys: the kind and its numbers; teach, ask, why, win, say, hint, tag.
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), patches (six emoji), rounds (3 to 6). */
@@ -159,34 +161,104 @@
       }
     },
     // ---------------------------------------------------------------- build the experiment
+    // Three things to set, and every round of a game hands over one more of them: how many trials, then the paint on the wheel, then how many wheels hang on
+    // the rail. What is not open yet is built already. The lever runs the trials: a short pull is one trial, slowly, so a child sees what a trial IS; a long
+    // pull is fifty. In the end three robots hold up what each of them got. After 3 trials they quarrel, after 100 they nearly agree.
     sim: {
-      read: function (o, n) { if (!(o.p > 0 && o.p < 1) || nice(o.p * 10) % 1 || !int(o.k) || o.k < 1 || o.k > 4 || !o.what) fail('freethrow', n + ' needs `p` in tenths, `k` (1 to 4) and `what`'); return { p: o.p, k: o.k, day: o.day || 'shot', what: o.what, icon: o.icon || '', c: nice(Math.pow(o.p, o.k)) }; },
-      TR: [3, 10, 50, 200], data: function (r) { return { p: r.p === 0.1 ? 0.3 : 0.1, k: r.k === 1 ? 2 : 1, t: 0 }; }, action: 'Run the trials', say: function (r) { return 'Paint the wheel. Set the spins in one trial. Then set how many trials.'; },
+      ICON: function (day, what) { return /rain/.test(what) ? ['🌧', '☀'] : /snow/.test(what) ? ['🌨', '☀'] : /bus/.test(day) ? ['🐌', '🚌'] : /game/.test(day) ? ['🏆', '🙈'] : /shot/.test(day) ? ['🏀', '💨'] : ['⭐', '💨']; },
+      read: function (o, n) { if (!(o.p > 0 && o.p < 1) || nice(o.p * 10) % 1 || !int(o.k) || o.k < 1 || o.k > 4 || !o.what) fail('freethrow', n + ' needs `p` in tenths, `k` (1 to 4) and `what`'); if (o.set && (!Array.isArray(o.set) || !o.set.every(function (q) { return /^(trials|wheel|spins)$/.test(q); }))) fail('freethrow', n + ': `set` is a list of trials, wheel, spins'); return { p: o.p, k: o.k, day: o.day || 'shot', what: o.what, icon: KIND.sim.ICON(o.day || 'shot', o.what), c: nice(Math.pow(o.p, o.k)) }; },
+      open: function (G) { var l = G.o.set || (G.solo ? ['wheel', 'spins'] : [[], ['wheel'], ['spins'], ['wheel', 'spins']][Math.min(3, G.index)]); return { wheel: l.indexOf('wheel') >= 0, spins: l.indexOf('spins') >= 0 }; },
+      days: function (r) { return r.day === 'bus' ? 'buses' : r.day + 's'; },
+      data: function (r, G) { var q = KIND.sim.open(G); return { p: q.wheel ? 0 : r.p, k: q.spins ? 0 : r.k, n: 0 }; }, action: 'Report the answer',
+      say: function (r, G) { var q = KIND.sim.open(G); return (q.spins ? 'Hang up one wheel for every ' + r.day + '. ' : '') + (q.wheel ? 'Paint the wheel with the chance. ' : '') + 'Pull the lever. A longer pull runs more trials.'; },
       ask: function (r, o) { return o.q || 'Build a simulation for this.'; },
-      check: function (r, d) { return Math.abs(d.p - r.p) < 1e-6 && d.k === r.k && d.t >= 2; }, trap: function (r, d) { return Math.abs(d.p - r.p) < 1e-6 && d.k === r.k && d.t === 0; },
-      win: function (r) { return 'One trial is ' + r.k + ' spins. Many trials make the answer steady: close to ' + f2(r.c) + '.'; }, why: function () { return 'The model is right, but 3 trials can say almost anything. Run at least 50.'; },
-      steps: function (r, slip) { var s = r.p === 0.1 ? 0.3 : 0.1, a = Math.round((r.p - s) * 10), k0 = r.k === 1 ? 2 : 1, out = []; if (a) out.push({ tap: a > 0 ? 'pUp' : 'pDown', times: Math.abs(a) }); if (r.k !== k0) out.push({ tap: r.k > k0 ? 'kUp' : 'kDown', times: Math.abs(r.k - k0) }); if (!slip) out.push({ tap: 'tUp', times: 3 }); return out; },
+      check: function (r, d) { return Math.abs(d.p - r.p) < 1e-6 && d.k === r.k && d.n >= 50; }, trap: function (r, d) { return Math.abs(d.p - r.p) < 1e-6 && d.k === r.k && d.n > 0 && d.n < 50; }, ready: function (r, d) { return d.n > 0; },
+      win: function (r) { return 'One trial is ' + r.k + ' spins. Many trials make the answer steady: close to ' + f2(r.c) + '.'; }, why: function () { return 'The model is right, but a few trials can say almost anything. Run at least 50.'; },
+      peg: function (i, k, spins) { return [spins ? 13 + i * 19 : 50 + (i - (k - 1) / 2) * 23, 44]; }, rim: function (at, p, r) { var a = p * 6.28318; return [at[0] + Math.sin(a) * r, at[1] - Math.cos(a) * r]; }, LEV: [90.5, 72], NOTCH: [[9, 1], [20, 10], [31, 50]],
+      steps: function (r, slip, G) { var q = KIND.sim, w = q.open(G), out = [], i, L = q.LEV, pull = function (n) { return { drag: 'lever', toXY: [L[0], L[1] + q.NOTCH[n][0]] }; }; if (w.spins) for (i = 0; i < r.k; i++) out.push({ drag: 'spare', toXY: q.peg(i, 4, true) }); if (w.wheel) out.push({ drag: 'brush', toXY: q.rim(q.peg(0, r.k, w.spins), r.p, 8.6) }); return out.concat(slip ? [pull(0), pull(0), pull(0)] : G.demo ? [pull(0), pull(2), pull(2)] : [pull(2), pull(2)]); },
       scene: function (X, V) {
-        var r = X.r, d = X.d, st = X.stage, TR = KIND.sim.TR, ran = 0, wild = false, spin = false, bump = function (key, dv, lo, hi) { return function () { var v = nice(d[key] + dv); if (v < lo || v > hi) { sound('no'); return; } d[key] = v; d.moved = true; ran = 0; wild = false; sound(key === 't' ? 'pop' : 'tick'); }; };
-        [['pDown', '−', 9.6, 'p', -0.1, 0.1, 0.9, 'Paint less of the wheel'], ['pUp', '+', 23.6, 'p', 0.1, 0.1, 0.9, 'Paint more of the wheel'], ['kDown', '−', 43, 'k', -1, 1, 4, 'One spin less in a trial'], ['kUp', '+', 57, 'k', 1, 1, 4, 'One spin more in a trial'], ['tDown', '−', 76.4, 't', -1, 0, 3, 'Fewer trials'], ['tUp', '+', 90.4, 't', 1, 0, 3, 'More trials']].forEach(function (q) { X.key(q[0], q[1], q[2], 13, false, q[7], bump(q[3], q[4], q[5], q[6]), 5.4, 108.4); });
-        K.touch(st, { x: 3, y: 28, w: 94, h: 32, z: 8, on: function () { return X.started() && !X.won(); }, scrub: { x: ['kDown', 'kUp'], y: ['pDown', 'pUp'] }, per: 9, tap: function (x, y) { for (var i = 0; i < d.k; i++) if (Math.hypot(x - 50 - (i - (d.k - 1) / 2) * 23, y - 44.8) < 11) return 'pUp'; return null; } }); K.touch(st, { x: 3, y: 63, w: 94, h: 34, z: 8, on: function () { return X.started() && !X.won(); }, scrub: { x: ['tDown', 'tUp'] }, per: 18, tap: function (x, y) { return y > 69 && y < 93 && Math.abs(x - 50) < [21, 29, 36, 44][d.t] ? 'tUp' : null; } });
-        // made-up trials: every one really spins the wheel k times
-        var hits = function (seed) { var g = rng(seed * 977 + r.k * 31 + Math.round(r.p * 100)), l = [], i, j, ok; for (i = 0; i < 7; i++) g(); for (i = 0; i < TR[d.t]; i++) { for (ok = true, j = 0; j < d.k; j++) if (g() >= d.p) ok = false; l.push(ok); } return l; }, count = function (l) { return l.filter(Boolean).length; };
-        var best = function () { var i, b = 1, e = 9, q; for (i = 1; i < 60; i++) { q = Math.abs(count(hits(i)) / TR[d.t] - r.c); if (q < e) { e = q; b = i; } } return b; }, three = function () { var a = [], i, q; for (i = 1; i < 90 && a.length < 3; i++) { q = count(hits(i)); if (a.indexOf(q) < 0) a.push(q); } return a; };
+        var r = X.r, d = X.d, st = X.stage, Q = KIND.sim, open = Q.open(X.G), LX = Q.LEV[0], LY = Q.LEV[1], MAX = 200, RR = 8.6, O = K.view(X, 0, 26, 100, 98, 20), held = null, token = 0, vis = 0, rot = [0, 0, 0, 0], res = null, tell = null, seen = [], signs = null, blur = false, hurt = '', nag = 0, seq = null, key = '';
+        var peg = function (i) { return Q.peg(i, open.spins ? 4 : d.k, open.spins); }, ready = function () { return d.k > 0 && d.p > 0; }, live = function () { return !st.locked && X.started() && !X.won(); };
+        // the trials of this machine: every one really spins its wheels. A machine that is built differently gets its own, and the first few are always a bit wild
+        var trials = function (seed, n) { var g = rng(seed * 977 + d.k * 31 + Math.round(d.p * 100)), l = [], i, j, u; for (i = 0; i < 7; i++) g(); for (i = 0; i < n; i++) { u = []; for (j = 0; j < d.k; j++) u.push(g()); l.push(u); } return l; }, hit = function (u) { return u.every(function (v) { return v < d.p; }); }, share = function (l, n) { for (var i = 0, k = 0; i < n; i++) if (hit(l[i])) k += 1; return k / n; };
+        var list = function () { var id = d.p + '|' + d.k, c = Math.pow(d.p, d.k), s, l, best = null, e = 9, q; if (key === id) return seq; key = id; for (s = 1; s < 220; s++) { l = trials(s, MAX); q = Math.abs(share(l, 50) - c) * 1.2 + Math.abs(share(l, 100) - c) + Math.abs(share(l, 150) - c) + Math.abs(share(l, 200) - c) + (Math.abs(share(l, 3) - c) < 0.16 ? 0.4 : 0); if (q < e) { e = q; best = l; } } return seq = best; };
+        var others = function (n, far) { var c = Math.pow(d.p, d.k), out = [], s, q, few = n < 50; for (s = 300; s < 900 && out.length < 3; s++) { q = f2(share(trials(s, n), n)); if (few ? out.indexOf(q) < 0 && (out.length || q !== 0) : Math.abs(q - c) < 0.045 && out.indexOf(q) < 0) out.push(q); } while (out.length < 3) out.push(f2(c)); return out; };
+        var tween = function (ms, fn, then) { if (fx.calm) { fn(1); if (then) then(); return; } var me = token, t0 = null, last = 0, f = function (t) { if (me !== token || !st.el.isConnected) return; if (t0 == null) t0 = t; var k = Math.min(1, (t - t0) / ms); if (t - last > 32 || k === 1) { last = t; fn(k); } if (k < 1) window.requestAnimationFrame(f); else if (then) then(); }; window.requestAnimationFrame(f); };
+        var settle = function () { token += 1; vis = d.n; blur = false; res = null; tell = null; O.set(''); }, fresh = function () { if (d.n) X.say('A new machine. The count starts over.'); else X.say(X.askFor()); d.n = 0; seen = []; signs = null; hurt = ''; rot = [0, 0, 0, 0]; settle(); };
+        var paintTo = function (v) { v = nice(Math.max(0.1, Math.min(0.9, v))); if (v === d.p) return; d.p = v; d.moved = true; X.wave += 1; fresh(); sound('tick'); X.draw(); st.changed(); };
+        var hang = function (dv) { if (d.k + dv < 0 || d.k + dv > 4) { sound('no'); return; } d.k += dv; d.moved = true; X.wave += 1; fresh(); sound(dv > 0 ? 'chop' : 'tick'); if (dv > 0) fx.boom(st, 'spark', peg(d.k - 1)[0], 35, { n: 8, colors: ['#ffffff', T.acc2] }); X.draw(); st.changed(); };
+        var pull = function (n) {
+          settle(); if (!ready()) { sound('no'); X.say(d.k ? 'A blank wheel can not land on anything. Paint it first.' : 'No wheels, no trial. Hang one up.'); X.draw(); return; } if (d.n >= MAX) { sound('no'); X.say(MAX + ' trials. The needle hardly moves any more. Report it!'); return; }
+          var from = d.n, l = list(), i; n = Math.min(n, MAX - from); d.n += n; d.moved = true; signs = null; hurt = ''; X.wave += 1; X.say(X.askFor()); for (i = 1; i <= n; i++) if (from + i <= 12 || (from + i) % 10 === 0) seen.push(f2(share(l, from + i))); st.changed();
+          if (fx.calm) { settle(); X.draw(); return; } vis = from; var u = l[from], r0 = rot.slice(); sound('pop');
+          if (n === 1) { // one trial, so slow that every spin can be seen
+            tween(520 + d.k * 260, function (k) { res = []; for (var j = 0; j < d.k; j++) { var t = Math.max(0, Math.min(1, k * (520 + d.k * 260) / (520 + j * 260))), e = 1 - Math.pow(1 - t, 3), end = Math.floor(r0[j]) + 2 + (1 - u[j]); rot[j] = r0[j] + (end - r0[j]) * e; if (t >= 1) res[j] = u[j] < d.p; } V.set(draw()); }, function () { for (var j = 0; j < d.k; j++) res[j] = u[j] < d.p; tell = hit(u); vis = d.n; sound(tell ? 'ding' : 'tick'); fx.boom(st, tell ? 'star' : 'dust', 50, 60, { n: tell ? 12 : 6 }); X.draw(); });
+          } else { blur = true; tween(n > 10 ? 1300 : 900, function (k) { vis = from + Math.floor(k * n); for (var j = 0; j < 4; j++) rot[j] = r0[j] + k * (5 + j) * (n > 10 ? 2 : 1); V.set(draw()); }, function () { sound('ding'); settle(); X.draw(); }); for (i = 0; i < 6; i++) X.sk.after(120 + i * 170, function () { if (blur) sound('tick'); }); }
+          X.draw();
+        };
+
+        /* ---------- hands: a spare wheel to hang up, a brush on the rim, a lever to pull */
+        var thing = function (id, w, h, x, y, label, o) {
+          var fin = false, sp = X.g(st.sprite({ id: id, html: '<div class="lk-hot" style="touch-action:none;cursor:grab"></div>', w: w, h: h, x: x, y: y, z: 12, label: label, tap: function () { if (fin) { fin = false; return; } if (live()) o.key(); } })), el = sp.el; el.style.touchAction = 'none';
+          el.addEventListener('pointerdown', function (e) { if (!live()) return; fin = true; var q = st.toUnits(e.clientX, e.clientY); held = { id: id, x0: q.x, y0: q.y, x: q.x, y: q.y }; try { el.setPointerCapture(e.pointerId); } catch (err) { /* fine */ } sound('tick'); o.move(q, held); X.draw(); });
+          el.addEventListener('pointermove', function (e) { if (!held || held.id !== id) return; var q = st.toUnits(e.clientX, e.clientY); held.x = q.x; held.y = q.y; if (Math.abs(q.x - held.x0) + Math.abs(q.y - held.y0) > 2) held.far = true; o.move(q, held); }); ['pointerup', 'pointercancel'].forEach(function (t) { el.addEventListener(t, function () { if (!held || held.id !== id) return; var h = held; held = null; O.set(''); if (live()) o.drop(h); X.draw(); }); }); return sp;
+        };
+        var frac = function (q, c) { var a = Math.atan2(q.x - c[0], c[1] - q.y) / 6.28318; if (a < 0) a += 1; var v = Math.round(a * 10) / 10; if (v < 0.1 || v > 0.9) v = d.p > 0.5 ? 0.9 : 0.1; return v; }, spare = null, brush = null, off = null;
+        if (open.spins) {
+          spare = thing('spare', 17, 21, 89, 44, 'A spare wheel. Hang it on the rail', { key: function () { hang(1); }, move: function (q, h) { O.set(disc(q.x, q.y, RR, d.p, 0, true)); }, drop: function (h) { if (!h.far) { X.say('Drag it onto the rail.'); return; } if (h.x < 80 && h.y > 26 && h.y < 64) hang(1); else sound('no'); } });
+          off = thing('off', 9.6, 9.6, 13, 44, 'The last wheel. Take it off the rail', { key: function () { hang(-1); }, move: function (q, h) { if (h.far) O.set(disc(q.x, q.y, RR, d.p, 0, true)); }, drop: function (h) { if (Math.hypot(h.x - h.x0, h.y - h.y0) > 9) hang(-1); } });
+        }
+        if (open.wheel) {
+          brush = thing('brush', 10.5, 10.5, 50, 34, 'The paint brush. Drag it round the wheel to paint the chance', { key: function () { paintTo(d.p >= 0.9 ? 0.1 : d.p + 0.1); }, move: function (q, h) { if (h.far) paintTo(frac(q, peg(0))); }, drop: function (h) { if (!h.far) X.say('Drag the brush round the rim.'); } });
+          K.touch(st, { x: 3, y: 34, w: open.spins ? 76 : 94, h: 21, z: 8, on: function () { return live() && d.k > 0; }, value: function () { return d.p; }, want: function (x, y) { for (var i = 0; i < d.k; i++) { var c = peg(i); if (Math.hypot(x - c[0], y - c[1]) < 11.5) return frac({ x: x, y: y }, c); } return null; }, set: paintTo });
+        }
+        var how = function (dy) { var i, n = 0; for (i = 0; i < 3; i++) if (dy >= Q.NOTCH[i][0] - 4.5) n = Q.NOTCH[i][1]; return n; };
+        var lever = thing('lever', 16, 13, LX, LY, 'The lever: pull it down to run trials', { key: function () { pull(10); }, move: function (q, h) { h.n = h.far ? how(q.y - h.y0) : 0; if (h.n !== nag) { nag = h.n; sound('tick'); } V.set(draw()); }, drop: function (h) { nag = 0; if (!h.n) { X.say('Pull it down. Further is more.'); return; } pull(h.n); } });
+
+        /* ---------- pictures */
+        var disc = function (x, y, R, p, turn, loose) { // a wheel: the painted part is the chance. The pointer stays, the wheel turns
+          var a = (p - 0.25) * 6.28318, s = D.circ(0, 0, R + 1, '#ffffff') + D.circ(0, 0, R, '#2c3a63'), i; if (p > 0) s += D.path('M0 0V' + -R + 'A' + R + ' ' + R + ' 0 ' + (p > 0.5 ? 1 : 0) + ' 1 ' + f2(R * Math.cos(a)) + ' ' + f2(R * Math.sin(a)) + 'Z', T.acc2); for (i = 0; i < 10; i++) { var b = i / 10 * 6.28318; s += D.line(R * 0.84 * Math.sin(b), -R * 0.84 * Math.cos(b), R * Math.sin(b), -R * Math.cos(b), '#ffffff', 0.4); }
+          return '<g transform="translate(' + f2(x) + ' ' + f2(y) + ') rotate(' + f2(turn % 1 * 360) + ')"' + (blur ? ' opacity=".9"' : '') + '>' + s + '</g>' + D.circ(x, y, R * 0.16, '#ffffff') + (loose ? '' : D.poly([[x - 1.9, y - R - 3.6], [x + 1.9, y - R - 3.6], [x, y - R + 1.4]], T.acc, 'stroke="#1f2f55" stroke-width=".5"'));
+        };
+        var board = function (x, y, t, c, more) { return '<g ' + (more || '') + '>' + D.line(x, y + 3, x, y + 9, '#cfd6e6', 1) + D.rect(x - 9, y - 4.6, 18, 8.8, '#ffffff', 1.6, 'stroke="' + c + '" stroke-width="1"') + K.txt(x, y + 1.9, t, 5.2, '#1f2f55') + '</g>'; };
+        var draw = function () {
+          var s = '', i, n = vis, l = d.n ? list() : null, x, now = n ? share(l, n) : 0, won = X.won(), say1 = '', dy = held && held.id === 'lever' ? Math.max(0, Math.min(34, held.y - held.y0)) : 0, x0 = 8, w = 68;
+          // the rail with its wheels: one trial
+          s += D.rect(2, 26.6, 96, 36, PANEL, 2.4, 'stroke="' + (hurt === 'k' || hurt === 'p' ? T.warn : 'rgba(255,255,255,.25)') + '" stroke-width="' + (hurt === 'k' || hurt === 'p' ? 0.9 : 0.3) + '"') + K.txt(5, 31, 'one trial', 3.6, T.acc, 'start') + D.line(5, 35.4, open.spins ? 80 : 95, 35.4, '#7f8bb0', 0.9);
+          if (d.p && open.wheel) s += K.txt(open.spins ? 78 : 95, 31, 'painted: ' + d.p, 3.6, hurt === 'p' ? T.warn : T.acc2, 'end'); else if (!open.wheel) s += K.txt(open.spins ? 78 : 95, 31, 'chance: ' + r.p, 3.6, T.acc2, 'end');
+          if (open.spins) for (i = d.k; i < 4; i++) { x = peg(i); s += D.circ(x[0], x[1], RR, 'rgba(255,255,255,.05)', 'stroke="rgba(255,255,255,.5)" stroke-width=".5" stroke-dasharray="1.400 1.200"' + (i === d.k && held && held.id === 'spare' ? ' class="k-glow"' : '')); }
+          for (i = 0; i < d.k - (held && held.id === 'off' && held.far ? 1 : 0); i++) { x = peg(i); s += disc(x[0], x[1], RR, d.p, rot[i]) + (res && res[i] != null ? '<g class="k-pop">' + D.pic(r.icon[res[i] ? 0 : 1], x[0] - 4.600, 58.6, 5.6) + '</g>' + K.txt(x[0] + 0.6, 60, r.day + ' ' + (i + 1), 3.2, T.ink, 'start') : K.txt(x[0], 60, r.day + ' ' + (i + 1), 3.3, T.ink)); }
+          if (open.spins) s += D.line(81.4, 29, 81.4, 60, 'rgba(255,255,255,.25)', 0.4) + (d.k < 4 ? disc(90, 45.2, RR * 0.82, d.p, 0, true) + disc(88.8, 44, RR * 0.82, d.p, 0, true) : '') + K.txt(89.5, 60, 'spare', 3.3, T.soft) + (d.k < 1 && !(held && held.id === 'spare') ? '<g class="k-glow">' + D.arrow(78, 44, 70, 44, T.acc, 1.2) + '</g>' : '');
+          if (tell != null) { var word = tell ? 'yes: ' + r.what + '!' : 'not this time', ww = 7 + word.length * 2.250, wx = n <= 12 ? 41 : 48, wy = n <= 12 ? 81 : 27.6; say1 = '<g class="k-pop">' + D.rect(wx - ww / 2, wy, ww, 7.6, tell ? T.acc2 : '#46536f', 2.6, 'stroke="#ffffff" stroke-width=".7"') + K.txt(wx, wy + 5.300, word, 4.2, tell ? '#10162c' : '#ffffff') + '</g>'; }
+          if (brush && d.k) { x = Q.rim(peg(0), d.p + rot[0], RR); s += (d.p || held ? '' : D.circ(x[0], x[1], 7, T.acc, 'opacity=".4" class="k-glow"')) + D.circ(x[0], x[1], 4.6, '#ffffff', 'stroke="' + T.acc + '" stroke-width="1"') + D.path('M' + f2(x[0] - 2.3) + ' ' + f2(x[1] + 1.2) + 'a2.500 2.500 0 1 1 3.700 .9', 'none', 'stroke="#1b8fc4" stroke-width="1.100"') + D.poly([[x[0] + 2.7, x[1] + 0.4], [x[0] + 2.4, x[1] + 3.4], [x[0] - 0.3, x[1] + 2]], '#1b8fc4'); }
+          // the wall: a small tile for every trial, and the needle that says what they add up to
+          s += D.rect(2, 64.4, 78, 36.4, PANEL, 2.4, 'stroke="' + (hurt === 'n' ? T.warn : 'rgba(255,255,255,.25)') + '" stroke-width="' + (hurt === 'n' ? 0.9 : 0.3) + '"') + K.txt(5, 69.2, n + (n === 1 ? ' trial' : ' trials'), 4, n >= 50 ? T.good : n ? T.acc : T.soft, 'start') + D.rect(74.6, 66.4, 2.4, 2.4, T.acc2, 0.5) + K.txt(73.4, 69, r.what, 3.4, T.acc2, 'end');
+          var few = n <= 12, Z = few ? [12, 5.7, 5.2, 74] : n <= 60 ? [15, 4.55, 4, 71.6] : [25, 2.72, 1.95, 71.4], q = Z[2], up1 = few ? 6 : n <= 60 ? 4.3 : 2.2; for (i = 0; i < n; i++) { var tx = x0 + (i % Z[0]) * Z[1], ty = Z[3] + Math.floor(i / Z[0]) * up1; s += D.rect(tx, ty, q, q, hit(l[i]) ? T.acc2 : 'rgba(255,255,255,.2)', q * 0.2, i === n - 1 && n === d.n && few ? 'class="k-pop"' : ''); }
+          s += D.line(x0, 96, x0 + w, 96, T.soft, 0.6) + [0, 0.25, 0.5, 0.75, 1].map(function (v) { return D.line(x0 + v * w, 95, x0 + v * w, 97, T.soft, 0.5); }).join('') + K.txt(x0, 100, '0', 3.3, T.soft) + K.txt(x0 + w / 2, 100, 'half', 3.3, T.soft) + K.txt(x0 + w, 100, 'always', 3.3, T.soft, 'end');
+          seen.slice(0, -1).slice(-14).forEach(function (v) { s += D.line(x0 + v * w, 93.2, x0 + v * w, 95.6, T.acc, 0.5, 'opacity=".45"'); }); if (n) { x = x0 + now * w; s += D.poly([[x, 96], [x - 1.8, 91.6], [x + 1.8, 91.6]], T.acc, n < 50 && !fx.calm ? 'class="k-shake"' : '') + D.text(Math.max(13, Math.min(71, x)), 90.6, f2(now), 4.6, '#ffffff', 'middle', '#10162c'); }
+          s += say1;
+          // the lever, with its three notches
+          s += D.rect(82, 64.4, 16, 48.6, PANEL, 2.4, 'stroke="rgba(255,255,255,.25)" stroke-width=".3"') + D.rect(LX - 5.5, LY - 2, 2, 36, 'rgba(255,255,255,.18)', 1); Q.NOTCH.forEach(function (z) { var on = held && held.id === 'lever' && held.n === z[1]; s += D.line(LX - 6.5, LY + z[0], LX - 2.500, LY + z[0], on ? T.acc : '#ffffff', 0.8) + K.txt(LX + 2.6, LY + z[0] + 1.7, z[1], on ? 6 : 4.8, on ? T.acc : '#ffffff'); });
+          s += D.line(LX - 4.5, LY + 34, LX - 4.5, LY + dy, '#cfd6e6', 1.6) + '<g' + (ready() ? '' : ' opacity=".45"') + '>' + D.rect(LX - 6.8, LY - 3.4 + dy, 13.6, 6.8, T.acc, 3.4, 'stroke="#ffffff" stroke-width=".6"') + K.txt(LX, LY + 1.4 + dy, 'pull', 3.9, T.panel ? '#1f2f55' : '#1f2f55') + '</g>'; if (ready() && !d.n && !held) s += '<g class="k-glow">' + D.arrow(LX + 5.500, LY + 5, LX + 5.500, LY + 12, T.acc, 1.1) + '</g>';
+          s += K.txt(LX, 110.6, 'trials', 3.6, T.soft);
+          // three robots ran the same experiment. Do they agree?
+          var row = [13, 37.5, 62]; row.forEach(function (bx, j) { var m = !signs ? 'happy' : won ? 'happy' : j % 2 ? 'wow' : 'sad', b = signs ? (won ? 'class="k-bob" style="animation-duration:.6s"' : 'class="k-shake" style="animation-iteration-count:9;animation-delay:-' + j * 0.13 + 's"') : ''; if (signs) s += board(bx + 9, 107, signs[j], won ? T.good : T.warn, b); s += '<g ' + b + '>' + bot(bx - 3, 123.4, 0.86, BOTS[(j + X.index) % 5], m, j === 0 ? X.pick() : '') + '</g>'; });
+          return s;
+        };
         return {
+          bench: false,
           draw: function () {
-            var s = '', i, n = TR[d.t], cols = [3, 5, 10, 25][d.t], rows = Math.ceil(n / cols), W = [42, 58, 72, 88][d.t], H = 20.4, cw = W / cols, ch = H / rows, l = ran ? hits(ran) : null, q = Math.min(cw, ch) * 0.86, rr = 8.6;
-            if (!X.started()) { V.set(''); return; }
-            s += D.rect(2, 27, 96, 34, PANEL, 2.4, 'stroke="rgba(255,255,255,.25)" stroke-width=".3"') + K.txt(5, 31, 'one trial', 3.3, T.acc, 'start');
-            for (i = 0; i < d.k; i++) { var x = 50 + (i - (d.k - 1) / 2) * 23; s += wheel(x, 44.8, rr, d.p, T.acc2, spin && !fx.calm ? 'style="transform-box:view-box;transform-origin:' + x + 'px 44.8px;animation:kspin ' + (0.7 + i * 0.25) + 's ease-out 1"' : '') + K.txt(x, 58.6, r.day + ' ' + (i + 1), 3.2, T.ink); }
-            s += D.rect(2, 63, 96, 33.6, PANEL, 2.4, 'stroke="rgba(255,255,255,.25)" stroke-width=".3"') + K.txt(5, 67.6, n + ' trials', 3.6, n >= 50 ? T.ink : T.acc, 'start') + K.txt(95, 67.6, r.what, 3.2, T.acc2, 'end');
-            for (i = 0; i < n; i++) s += D.rect(50 - W / 2 + (i % cols) * cw + (cw - q) / 2, 69.8 + Math.floor(i / cols) * ch + (ch - q) / 2, q, q, l && l[i] ? T.acc2 : 'rgba(255,255,255,' + (l ? 0.22 : 0.1) + ')', q * 0.2, 'stroke="rgba(255,255,255,.4)" stroke-width=".25"');
-            if (l) { var k = count(l); s += K.txt(50, 94.6, k + ' of ' + n + ' is ' + f2(k / n), 3.8, wild ? T.warn : T.good); } else if (wild) s += K.txt(50, 94.6, '3 trials said: ' + three().map(function (v) { return f2(v / 3); }).join(', then '), 3.8, T.warn);
-            s += D.text(16.6, 101, 'wheel ' + d.p, 3.4, '#ffffff', 'middle', '#5c2320') + D.text(50, 101, d.k + (d.k === 1 ? ' spin' : ' spins'), 3.4, '#ffffff', 'middle', '#5c2320') + D.text(83.4, 101, n + ' trials', 3.4, '#ffffff', 'middle', '#5c2320'); V.set(s); spin = false;
+            if (!X.started()) { V.set(''); O.set(''); return; } var on = live(); if (spare) { if (on && d.k < 4) spare.show(); else spare.hide(); if (on && d.k) { off.show(); off.moveTo(peg(d.k - 1)[0], 44, { jump: true }); } else off.hide(); }
+            if (brush) { if (on && d.k) { brush.show(); if (!held || held.id !== 'brush') { var b = Q.rim(peg(0), d.p + rot[0], RR); brush.moveTo(b[0], b[1], { jump: true }); } } else brush.hide(); } if (on) lever.show(); else lever.hide(); V.set(draw());
           },
-          point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null; return d.p < r.p - 1e-6 ? [27, 115] : d.p > r.p + 1e-6 ? [12, 115] : d.k < r.k ? [60, 115] : d.k > r.k ? [46, 115] : d.t < 2 ? [93, 115] : null; },
-          miss: function () { spin = true; var okP = Math.abs(d.p - r.p) < 1e-6, okK = d.k === r.k; if (okP && okK) { wild = true; X.say(d.t === 0 ? 'Three runs, three answers! That is far too few trials.' : 'Ten trials still wobble a lot. Go for 50 or more.'); if (d.t) { wild = false; ran = 2; } } else X.say(!okP ? 'The painted part of the wheel should be the chance of one ' + r.day + '.' : 'One trial needs one spin for every ' + r.day + '.'); fx.shake(st, 0.8); },
-          win: function () { ran = best(); spin = true; fx.boom(st, 'spark', 50, 82, { n: 40, colors: [T.acc2, '#ffffff', BALL] }); X.say('Look at it settle. That is a real experiment.'); }
+          point: function () { if (held || !(X.teach >= 2 || (X.teach >= 1 && !d.moved) || (X.help && !d.moved))) return null; if (d.k < r.k) return [90, 48]; if (d.k > r.k) return [peg(d.k - 1)[0] + 1, 46]; if (Math.abs(d.p - r.p) > 1e-6) { var b = Q.rim(peg(0), d.p + rot[0], RR); return [b[0] + 1, b[1] + 1]; } return d.n < 50 ? [LX + 1, LY + 3] : null; },
+          miss: function () {
+            settle(); var okP = Math.abs(d.p - r.p) < 1e-6, okK = d.k === r.k; fx.shake(st, 0.8);
+            if (!okK) { hurt = 'k'; X.say(d.k < r.k ? 'Your machine plays only ' + d.k + (d.k === 1 ? ' ' + r.day : ' ' + Q.days(r)) + '. Hang up one wheel for each.' : 'That is one ' + r.day + ' too many. One wheel for each.'); return; } if (!okP) { hurt = 'p'; X.say('This wheel says ' + Math.round(d.p * 100) + '%. Paint the chance of one ' + r.day + '.'); return; }
+            hurt = 'n'; signs = others(d.n); sound('toot'); X.say(d.n < 10 ? 'Three robots, ' + d.n + (d.n === 1 ? ' trial' : ' trials') + ' each. Three answers! Who is right?' : d.n + ' trials, and they still quarrel. Go for 50 or more.'); X.sk.after(300, function () { fx.note(st, 28, 101, 'No, mine!', '#ffffff'); }); X.sk.after(1100, function () { if (signs && !X.won()) fx.note(st, 58, 101, 'Nonsense!', '#ffffff'); });
+          },
+          win: function () { settle(); signs = others(d.n); hurt = ''; fx.boom(st, 'spark', 8 + r.c * 68, 94, { n: 40, colors: [T.acc2, '#ffffff', BALL] }); [0, 1, 2].forEach(function (j) { X.sk.after(200 + j * 220, function () { fx.boom(st, 'star', 25 + j * 25, 106, { n: 12 }); }); }); X.say('Three robots, nearly the same answer. Now you can trust it.');
+            if (/rain|snow/.test(r.what)) { fx.weather(st, /rain/.test(r.what) ? 'rain' : 'snow', { rate: 0.7 }); X.sk.after(2400, function () { fx.weather(st, null); }); } else [0, 1, 2].forEach(function (j) { X.sk.after(300 + j * 260, function () { fx.fly(st, r.icon[0], [10 + j * 24.5, 112], [16 + j * 24.5, 112], { size: 10, high: 58, ms: 1100, spin: 360 }); }); }); }
         };
       }
     },
@@ -237,7 +309,7 @@
     streak: function () { return ['The wheel shows the chance of every single shot.', 'Set the orange bar for the next one.']; },
     sort: function () { return ['Test the good one first. Each test drops a dot.', { at: 4, say: 'Now sort. Near the dots is fine, far off is fishy.' }]; },
     fake: function (r) { var k = r.sheets.reduce(function (a, q) { var z = 0; while (q.near[z][1] !== q.max) z += 1; return a + z + 1; }, 0); return ['Tap the longest streak on every sheet.', { at: k, say: 'Now stamp the sheet that hardly has any.' }]; },
-    sim: function (r) { var a = Math.round(Math.abs(r.p - (r.p === 0.1 ? 0.3 : 0.1)) * 10), b = Math.abs(r.k - (r.k === 1 ? 2 : 1)); return ['Left keys: paint the chance of one ' + r.day + ' on the wheel.', { at: a, say: 'Middle keys: one spin for every ' + r.day + '.' }, { at: a + b, say: 'Right keys: many, many trials.' }]; }
+    sim: function (r, G) { var q = KIND.sim.open(G), a = q.spins ? r.k : 0, b = a + (q.wheel ? 1 : 0), out = []; if (q.spins) out.push('One wheel for every ' + r.day + '. That is one trial.'); if (q.wheel) out.push({ at: a, say: 'Paint the chance of one ' + r.day + ': ' + Math.round(r.p * 100) + '%.' });  return out.concat([{ at: b, say: 'A short pull is one trial: one spin for each ' + r.day + '.' }, { at: b + 1, say: 'A long pull is fifty. The needle calms down!' }]); }
   };
   // "Let's do one together": what a good coach would say, with the numbers of the round
   var TEACH = {
@@ -246,7 +318,7 @@
     streak: function (r) { return ['Look at the wheel. It still says ' + r.p + '.', 'The ball does not remember the last ' + r.last.length + ' shots.', 'So the next one has a chance of ' + r.p + ' again.']; },
     sort: function (r) { return ['Even a good one is not exactly ' + r.expect + ' every time.', { at: 4, say: 'It wobbles from ' + r.lo + ' to ' + r.hi + '. That is normal.' }, { at: 5, say: 'Near the pile is fine. Way outside is fishy.' }]; },
     fake: function (r) { var k = r.sheets.reduce(function (a, q) { var z = 0; while (q.near[z][1] !== q.max) z += 1; return a + z + 1; }, 0); return ['Find the longest streak on every sheet.', 'Real coins do not take turns. They make streaks.', { at: k, say: 'One sheet has no streak over 2. Nobody is that neat by luck.' }]; },
-    sim: function (r) { var a = Math.round(Math.abs(r.p - (r.p === 0.1 ? 0.3 : 0.1)) * 10), b = Math.abs(r.k - (r.k === 1 ? 2 : 1)); return ['The chance of one ' + r.day + ' is ' + r.p + '. Paint that much.', { at: a, say: r.k + ' in a row means ' + r.k + ' spins in one trial.' }, { at: a + b, say: 'Few trials are just luck. Run lots of them.' }]; }
+    sim: function (r, G) { var q = KIND.sim.open(G), a = q.spins ? r.k : 0, b = a + (q.wheel ? 1 : 0), out = q.wheel && !q.spins ? [] : [{ at: 0, say: q.spins ? r.k + ' ' + KIND.sim.days(r) + ' in a row: ' + r.k + ' wheels make one trial.' : 'One spin for every ' + r.day + '. Blue on all ' + r.k + ' counts.' }]; if (q.wheel) out.push({ at: a, say: Math.round(r.p * 100) + '% is ' + nice(r.p * 10) + ' of the 10 parts. Paint those.' }); return out.concat([q.wheel || q.spins ? { at: b, say: 'Here is one trial. One says nothing yet.' } : { at: 1, say: 'That was one trial. One says nothing yet.' }, { at: b + (q.wheel || q.spins ? 1 : 2), say: 'Run fifty, and fifty more. Now the needle stays put.' }]); }
   };
 
   S.shell.add('freethrow', function (spec) {
@@ -254,9 +326,9 @@
     return K.build('freethrow', spec, {
       picks: ['👟', '🎧', '🔋', '🧲', '🛞', '📣'], pickKey: 'patches', pickLabel: 'Put this patch on the robot', lines: ['Pick a patch for your robot.', 'Tap the robot 3 times. Let it shoot!'], intro: 'Pick a patch for your robot. Then tap it 3 times.', emoji: '🏀', done: 'The lab is closed for tonight.', last: 'Last test. No help this time.', askSize: 3.9, cheerAt: [50, 48],
       read: function (o, n) { if (!KIND[o.kind]) fail('freethrow', n + ' needs a `kind`: settle, predict, streak, sort, sim or fake'); var r = KIND[o.kind].read(o, n); r.kind = o.kind; return r; },
-      data: function (G) { return of(G).data(G.r); }, say: function (G) { return of(G).say(G.r); }, ask: function (G) { return of(G).ask(G.r, G.o); }, action: function (G) { return of(G).action; }, win: function (G) { return of(G).win(G.r); }, why: function (G) { return of(G).why(G.r); }, steps: function (G, slip) { return of(G).steps(G.r, slip); },
-      how: function (G) { return HOW[G.r.kind](G.r); },
-      lesson: function (G) { return TEACH[G.r.kind](G.r); },
+      data: function (G) { return of(G).data(G.r, G); }, say: function (G) { return of(G).say(G.r, G); }, ask: function (G) { return of(G).ask(G.r, G.o); }, action: function (G) { return of(G).action; }, win: function (G) { return of(G).win(G.r); }, why: function (G) { return of(G).why(G.r); }, steps: function (G, slip) { return of(G).steps(G.r, slip, G); },
+      how: function (G) { return HOW[G.r.kind](G.r, G); },
+      lesson: function (G) { return TEACH[G.r.kind](G.r, G); },
       check: function (r, d) { return KIND[r.kind].check(r, d); }, trap: function (r, d) { return KIND[r.kind].trap(r, d); }, ready: function (r, d) { return KIND[r.kind].ready ? KIND[r.kind].ready(r, d) : d.moved; },
       scene: function (X) {
         var st = X.stage, V = K.view(X, 0, 26, 100, 78, 3, true), C = K.view(X, 0, 114, 100, 11, 2, true), taps = 0;
@@ -266,7 +338,7 @@
           draw: function () {
             if (!X.started()) { V.set(hoop(77, 54, 1.7, 98) + bot(26, 98, 2.1, BOTS[0], taps ? 'happy' : 'wow', X.step() ? X.pick() : '') + (taps < 3 ? ball(43, 74, 5) : '')); C.set(''); return; }
             // the bench: one more robot shows up for every test that is done
-            for (var s = '', i = 0, n = X.index + 1; i < n; i++) s += '<g' + (X.won() ? ' class="k-bob" style="animation-delay:-' + i * 0.3 + 's;animation-duration:.8s"' : '') + '>' + P.robot(50 + (i - (n - 1) / 2) * 12, 124.6, 0.42, BOTS[(i + 1) % 5], X.won() ? 'happy' : 'wow') + '</g>'; C.set(s); H.draw();
+            for (var s = '', i = 0, n = X.index + 1; i < n; i++) s += '<g' + (X.won() ? ' class="k-bob" style="animation-delay:-' + i * 0.3 + 's;animation-duration:.8s"' : '') + '>' + P.robot(50 + (i - (n - 1) / 2) * 12, 124.6, 0.42, BOTS[(i + 1) % 5], X.won() ? 'happy' : 'wow') + '</g>'; C.set(H.bench === false ? '' : s); H.draw();
           },
           point: H.point, miss: H.miss, win: function () { H.win(); if (X.index !== X.total - 1) return; fx.finale(X, [BALL, T.acc, T.acc2, '#ffffff']); if (fx.calm) return;
             // closing time: one robot after the other gets its dunk. The last one never comes down

@@ -73,3 +73,5 @@ Everybody who worked on the math worlds signs here when their work is done. Add 
   My favorite thing by a teammate: the bananas in Snake Salon (Rosalind). You order "5" and forget to say 5 what, and the machine guesses bananas. Nobody forgets the unit twice.
 - **Tester 3**: I look at the very first second, before anybody has touched anything. I made no world, I played 45 games. What I like best of what I mended: the penguin in Luge Run no longer has to pick the closest flag from the exact top of the hill.
   My favorite thing by a teammate: the bird in Stained Glass that flies in through the hole when your piece does not fit. It makes no comment. It just lives there now.
+- **Lifter 7**: I like coins, levers and anybody who eats something they should not. I gave Wand Shop, Piggy Bank and one game of Free Throw Lab new hands. I like Ka-Ching best, the cash register who swells up when you pay too much,
+  because she is never cross, only full. My favorite thing by a teammate: the Trade Machine in Toy Skyline, which burps out a row with a little 1 on it, so you finally see what that 1 is.

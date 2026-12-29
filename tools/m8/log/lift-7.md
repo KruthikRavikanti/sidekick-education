@@ -14,3 +14,17 @@
 - **Less on the screen:** a kind of coin that a round does not need stays away, the Break and Join keys and all the small sums are gone. What is left is a second job that only comes when the price is paid (`left: true`).
 - **For the lead:** `left` is now off unless a round asks for it. Before, it was on from round 3. I set it for the last two rounds of Break a Dollar. `KIT.md` still says "Default: true once teaching has faded", and that tapping a pile pays: please change it when you do the shelf. The second slip (`smaller_from_larger`, on the dials) is gone.
 - Still weak: joining ten pennies back into a dime is not possible any more (it is never needed). On a small phone a coin in a stack is 13 pixels high, so a child may take 6 instead of 5; the number in the bubble says so, and coins can be pulled back out.
+
+## Free Throw Lab, only `free-throw-lab-build-the-experiment` (`sim` rounds in `freethrow`)
+- **The hand:** hang one wheel on the rail for every day or shot, drag a brush round the rim to paint the chance, pull a lever: a short pull is ONE trial, slow enough to see what a trial is, a long pull is fifty.
+- **One new thing per round:** round 1 opens only the lever, round 2 the paint, round 3 the wheels, rounds 4 and 5 all of it. A round can also say it itself: `set: ['wheel', 'spins']`. The lever stays grey until the machine can run.
+- **The slip in the picture:** a needle shows the answer so far. It jumps after every early trial and calms down after 50. Report after 3 trials, and three robots hold up three different answers and quarrel. After 100 they nearly agree. Rain and snow fall when a rain or snow round is won.
+- The other four games of the world are as they were; all five played again, clean.
+- Still weak: the four empty places on the rail say "up to four". The panels are dark, so round 1 looks a little empty before the first pull.
+
+## Questions
+- ASK DEESHA: piggy-bank-exact-change, you grab a stack of coins low to take more of them at once. Is that clear with your finger, or do you want to take them one by one?
+- ASK DEESHA: wand-shop-pay-for-both, the further you pull, the more coins come out of the bowl. Fun, or too fiddly when you need exactly 7?
+- FEEL: free-throw-lab-build-the-experiment, are the robots who quarrel funny enough for grade 7?
+
+Row 7 is done: 3 of 3 worlds. The shelf test `test_the_shelf_is_up_to_date` waits for the lead's build.

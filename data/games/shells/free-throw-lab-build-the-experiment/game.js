@@ -1,4 +1,5 @@
 // Free Throw Lab: Build the Experiment. Skill 7.SP.C.8-3. Design a simulation: a wheel, the spins in one trial, and many trials.
+// Round 1 opens only the lever (how many trials), round 2 the paint on the wheel, round 3 the number of wheels, rounds 4 and 5 all of it.
 // The known slip: running it only a few times.
 Sidekick.game(Sidekick.shell({
   shell: "freethrow",
@@ -6,7 +7,7 @@ Sidekick.game(Sidekick.shell({
   emoji: "🌧️",
   premise: "Two shots in a row? Rain all weekend? Build a machine that plays it out hundreds of times.",
   outro: "Match the wheel to the chance, one spin for each part, and run many trials.",
-  hints: ["Paint the wheel with the chance of one single part.", "One trial needs a spin for every day or shot. Then run 50 trials or more."],
+  hints: ["Every wheel shows the chance of one single part.", "One trial needs one wheel for every part. Then run 50 trials or more."],
   tag: "too_few_trials",
   rounds: [
     { kind: "sim", p: 0.5, k: 2, day: "day", what: "rain on both days", q: "Rain: a 50% chance on each of 2 days. How often on both?" },

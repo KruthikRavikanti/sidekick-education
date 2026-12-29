@@ -10208,7 +10208,9 @@
    "sort",
    "find",
    "add-one",
-   "build"
+   "build",
+   "paint",
+   "drag"
   ],
   "models": [
    "chance-model",
@@ -10249,7 +10251,8 @@
    "crate",
    "die",
    "stamp",
-   "cup"
+   "cup",
+   "lever"
   ],
   "shows": "After a few tries the share of makes jumps about, after hundreds it settles, and streaks are normal.",
   "bestFor": "long run chance, expected results, fair or fishy data, and designing simulations",
@@ -10357,15 +10360,18 @@
     ]
    },
    "sim": {
-    "does": "Build a simulation: the wheel, how many spins make one trial, and how many trials to run.",
+    "does": "Build a simulation with real parts: hang up a wheel for every day or shot, paint the chance on the rim, and pull a lever that runs 1, 10 or 50 trials. Three robots then quarrel or agree.",
     "keys": [
      "kind",
      "p",
      "k",
-     "what"
+     "what",
+     "set"
     ],
     "actions": [
      "build",
+     "drag",
+     "paint",
      "aim"
     ],
     "models": [
