@@ -42,3 +42,4 @@ FEEL: hype-index-hang-the-drop, 24 seconds of watching before the first own turn
 **Still weak:** Rocket Fuel is a MID and stands in no row of LIFT.md (4 games: this one, same-digits-new-places, ten-more-ten-less, ten-tens). Six tiny keys do everything, and the words are the smallest of my share.
 The idea: pull the fuel up in each tank with a finger, and the tenth cell spills over into the next tank. I left it, because it is a new pair of hands for four games and not a small mend.
 **What I did not do:** I lifted none of my MIDs. I played with the robot, with scripts and by looking at pictures. No real phone, no real child, and I heard no sound.
+Saved with the work of the others merged in, 01:39:14.
