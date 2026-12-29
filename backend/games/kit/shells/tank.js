@@ -26,7 +26,8 @@
 
   // ------------------------------------------------------------ the tank, seen from a corner. g: { u, x, y, gap } y: the back corner of the floor
   var at = function (g, a, b, c, j) { return [g.x + (a - b) * g.u * 0.87, g.y + (a + b) * g.u * 0.5 - c * g.u - (j || 0) * g.gap]; };
-  var BUILD = { u: 6.600, x: 46.500, y: 61.500, gap: 0 };
+  // a build round: the front corner stands still at 52.2, 91.2. Wide grows to the left and deep to the right, so the number at the end of an edge is the number of cubes a child counts on it
+  var BU = 6.600, built = function (t) { return { u: BU, gap: 0, x: 52.200 - (t[0] - t[1]) * BU * 0.87, y: 91.200 - (t[0] + t[1]) * BU * 0.5 }; };
   // a count round: closed (o = 0) or pulled apart (o = 1). It always fits between the card and the friends
   var spread = function (t, o) { var w = t[0], d = t[1], h = t[2], u1 = Math.min(9.500, 54 / ((w + d) * 0.5 + h), 66 / (0.87 * (w + d))), u2 = Math.min(u1, (54 - (h - 1) * 1.2) / ((w + d) * 0.5 * (1 + (h - 1) * 0.9) + h)), u = u1 + (u2 - u1) * o, gap = o * ((w + d) * u * 0.45 + 1.2), H = (w + d) * u * 0.5 + h * u + (h - 1) * gap; return { u: u, gap: gap, x: 50 + (d - w) * u * 0.435, y: 56 + H / 2 - (w + d) * u * 0.5 }; };
   // one cube. what: 'glass' (not used yet), 'water', 'bare' (nobody moved in); who: the friend inside
@@ -51,8 +52,8 @@
 
   S.shell.add('tank', function (spec) {
     var whole = function (v) { return typeof v === 'number' && v % 1 === 0; }, dims = function (t) { return Array.isArray(t) && t.length === 3 && t.every(whole) && t[0] >= 1 && t[0] <= MW && t[1] >= 1 && t[1] <= MD && t[2] >= 1 && t[2] <= MH; }, vol = function (t) { return t[0] * t[1] * t[2]; };
-    // where the three grips sit: on the glass, in the middle of an edge
-    var grip = function (t, n) { var g = BUILD, q = n === 0 ? at(g, t[0], t[1] / 2, 0) : n === 1 ? at(g, t[0] / 2, t[1], 0) : at(g, t[0] / 2, t[1] / 2, t[2]); return n === 0 ? [q[0] + 5.400, q[1] + 3] : n === 1 ? [q[0] - 5.400, q[1] + 3] : [q[0], q[1] - 6.200]; };
+    // where the three grips sit: wide and deep at the far end of their own edge, tall on the top
+    var grip = function (t, n) { var g = built(t), q = n === 0 ? at(g, 0, t[1], 0) : n === 1 ? at(g, t[0], 0, 0) : at(g, t[0] / 2, t[1] / 2, t[2]); return n === 0 ? [q[0] - 5.200, q[1] - 3] : n === 1 ? [q[0] + 5.200, q[1] - 3] : [q[0], q[1] - 6.200]; };
     var pull = function (t) { var c = [1, 1, 1], out = []; [0, 1, 2].forEach(function (n) { if (t[n] === c[n]) return; c[n] = t[n]; out.push({ drag: 'grip' + (n + 1), toXY: grip(c, n) }); }); return out; };
     return K.build('tank', spec, {
       picks: ['🦀', '🐠', '🐢', '🐙', '🦐', '🐟'], pickKey: 'fish', pickLabel: 'Pick this sea friend', lines: ['Pick a sea friend!', 'Feed it! Tap 3 times.'], intro: 'Pick a sea friend. Feed it!',
@@ -97,7 +98,7 @@
         if (!X.memo.tanks) X.memo.tanks = [];
         // the cubes in the order they fill up. Count rounds: first the ones that show, then the ones that hide
         var order = function () { var l = [], h = [], t = dm, i, j, k, n = 0; for (j = 0; j < t[2]; j++) for (k = 0; k < t[1]; k++) for (i = 0; i < t[0]; i++) { (r.build || i === t[0] - 1 || k === t[1] - 1 || j === t[2] - 1 ? l : h).push([i, k, j, n]); n += 1; } return l.concat(h); };
-        var geo = function () { return r.build ? BUILD : spread(dm, open); };
+        var geo = function () { return r.build ? built(dm) : spread(dm, open); };
         // ---- the friends
         var pals = [], m; for (m = 0; m < L.cap; m++) { var c0 = cell(L, m); pals.push({ x: c0[0], y: c0[1], s: L.s, hop: 0, p: null, home: false, out: false }); }
         var nodes = null, was = '';
@@ -128,7 +129,7 @@
           var g = geo(), t = dm, e = X.pick(), a = t[0] * t[1], won = X.won(), lab = X.teach >= 1 || X.help || won, s = foot(g, t), i, q, f;
           if (!X.started()) { glass.set(''); return; }
           s += stack(g, t, function (i, k, j, n) { return !run ? [r.build ? 'glass' : 'water'] : run.full[n] ? ['water', e] : [run.done ? 'bare' : r.build ? 'glass' : 'water']; }, party ? 'class="k-bob"' : '');
-          if (r.build && r.tall != null) { q = at(g, 0, 0, r.tall); s += D.line(q[0] - 23, q[1], q[0] + 22, q[1], '#16a34a', 0.7, 'stroke-dasharray="1.600 1.400"') + D.text(q[0] + 23, q[1] + 1.300, r.tall + ' tall', 3.900, '#0b7a36', 'start', '#fff3e0'); }
+          if (r.build && r.tall != null) { q = at(g, 0, 0, r.tall); s += D.line(27, q[1], 71, q[1], '#16a34a', 0.7, 'stroke-dasharray="1.600 1.400"') + D.text(75, q[1] + 1.300, r.tall + ' tall', 3.900, '#0b7a36', 'start', '#fff3e0'); }
           if (!r.build && open > 0.6 && (lab || X.demo)) for (i = 0; i < t[2]; i++) { q = at(g, t[0], 0, i + 0.5, i); f = won || X.demo || (X.help && !X.solo) ? a * (i + 1) : a; s += D.text(q[0] + 3, q[1] + 1.400, f, 5, INK, 'start', '#fff3e0'); }
           glass.set(s);
         };
@@ -147,7 +148,7 @@
         var size = function (n, v) { var lim = [MW, MD, MH][n]; v = Math.max(1, Math.min(lim, v)); if (v === dm[n]) return; sound(v > dm[n] ? 'pop' : 'tick'); dm[n] = v; d.key = String(dm); d.moved = true; X.draw(); st.changed(); };
         var net = function (n) { n = Math.max(0, Math.min(L.cap, n)); if (n === d.n) return; sound(n > d.n ? 'pop' : 'tick'); d.n = n; d.moved = n > 0; X.draw(); st.changed(); };
         if (r.build) {
-          var U = BUILD.u, AX = [[0.87 * U, 0.5 * U], [-0.87 * U, 0.5 * U], [0, -U]];
+          var U = BU, AX = [[-0.87 * U, -0.5 * U], [0.87 * U, -0.5 * U], [0, -U]];
           [0, 1, 2].forEach(function (n) { pullable('grip' + (n + 1), 'Pull the glass ' + WORD[n], 14, function (p, h) { var a = AX[n]; size(n, h.dm[n] + Math.round(((p.x - h.x) * a[0] + (p.y - h.y) * a[1]) / (a[0] * a[0] + a[1] * a[1]))); }).nudge = function (v) { size(n, dm[n] + v); }; });
         } else {
           var under = function (x, y) { var row = Math.max(0, Math.min(L.rows - 1, Math.round((y - L.y0) / L.py))); return row * L.per + Math.max(0, Math.min(L.per, Math.round((x - 4) / L.px))); };
@@ -171,7 +172,7 @@
             if (r.build) {
               n = next(); glow = live() && !run && !X.demo && !fits() ? (X.teach >= 2 ? n : X.teach >= 1 && !d.moved ? 0 : -1) : -1;
               grips.forEach(function (sp, i) { sp.set({ html: knob(HUE[i], dm[i], [120, 240, 0][i], glow === i), w: 10, h: 10 }); });
-              if (!won) [0, 1, 2].forEach(function (i) { q = grip(dm, i); f += D.text(q[0] + [6.200, -6.200, 6.400][i], q[1] + [3.400, 3.400, -0.300][i], WORD[i], 3.900, P.dark(HUE[i], 0.35), i === 1 ? 'end' : 'start', '#fff3e0'); });
+              if (!won) [0, 1, 2].forEach(function (i) { q = grip(dm, i); f += D.text(q[0] + [-5.800, 5.800, 6.400][i], q[1] + [2.900, 2.900, -0.300][i], WORD[i], 3.900, P.dark(HUE[i], 0.35), i === 0 ? 'end' : 'start', '#fff3e0'); });
               if (lab) f += P.plank(18, 33.500, 31, 7.600, dm.join(' × ') + (X.teach >= 2 || X.help || won ? ' = ' + vol(dm) : ''), 4.300);
             } else {
               glow = live() && !run && !X.demo ? (X.teach >= 1 && !seen && goal < 0.5 ? 1 : X.teach >= 2 && d.n !== r.ans ? 0 : -1) : -1;
@@ -193,7 +194,7 @@
           },
           win: function () {
             var N = vol(dm), t = dm.join(' × '); X.say(t + ' = ' + N + '! Everybody has a cube.');
-            swim(function () { if (!r.build) apart(1); party = true; if (!X.demo) X.memo.tanks.push(dm.slice()); X.draw(); fx.boom(st, 'bubble', 50, 56, { n: 34 }); fx.boom(st, 'confetti', 50, 44, { n: 30 }); });
+            swim(function () { if (!r.build) apart(1); party = true; if (!X.demo) X.memo.tanks.push(dm.slice()); X.draw(); fx.boom(st, 'bubble', 50, r.build ? 74 : 56, { n: 34 }); fx.boom(st, 'confetti', 50, r.build ? 58 : 44, { n: 30 }); });
             if (!X.demo && X.index === X.total - 1) X.sk.after(2600, function () { fx.finale(X, ['#ffd23f', '#6cc8f2', '#ff8fb3', '#ffffff']); });
           }
         };
