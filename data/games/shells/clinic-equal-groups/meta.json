@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.OA.A.3-1",
+  "title": "Clinic: Equal Groups",
+  "emoji": "🩺",
+  "premise": "The waiting room is full. Count out or weigh the right amount for each patient.",
+  "idea": "Equal-groups problems played in a clinic: the child drags the right number of things into a tray or puts weights on a scale for each patient. Adding the two numbers in the story is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "clinic"
+}

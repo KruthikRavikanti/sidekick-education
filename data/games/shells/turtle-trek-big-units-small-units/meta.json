@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.MD.A.2-1",
+  "title": "Turtle Trek: Big Units, Small Units",
+  "emoji": "🐢",
+  "premise": "Ropes, melons and movies! Kelpie hops in big units and small units on one long line.",
+  "idea": "One long line carries both units: buoys for meters, small marks for centimeters. The turtle starts at 3 meters and hops back 120 centimeters, and the child writes what is left in centimeters. Taking 3 from 120 gives a number that is nowhere near where she floats.",
+  "author": "Claude (shell)",
+  "shell": "turtletrek"
+}

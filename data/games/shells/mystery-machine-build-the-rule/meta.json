@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.EE.C.9-2",
+  "title": "Mystery Machine: Build the Rule",
+  "emoji": "🤖",
+  "premise": "Feed Gulp and read the board. Then build a machine that does the same!",
+  "idea": "Writing the rule that relates two quantities: after feeding the machine and reading its board, the child builds a second machine with pipes that split every bean (times) and a tube with extras (plus), and its plate writes the rule: in × 3 + 1 = out. Rounds 1 and 2 need one part, later rounds both. On Test both machines eat the same cups, row by row. Building a rule that fits only the first row is the known slip: row 1 gets a check mark, row 2 does not, and the extra ones sit on the machine's head.",
+  "author": "claude-stand-in",
+  "shell": "machine"
+}

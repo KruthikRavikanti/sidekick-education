@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.NF.A.3-2",
+  "title": "Order Up: Same Amount",
+  "emoji": "🍽️",
+  "premise": "Every guest toasts a snack with hot breath! Make the same amount of the dish hot. No more, no less.",
+  "idea": "Generating equivalent fractions with a model: the order shows a fraction, and a finger lays hot peppers on a pizza, fills a glass with hot sauce or frosts a cake that is cut into smaller parts. The guest eats it and breathes fire exactly as far as the dish was hot, so 1/2 and 2/4 reach the very same spot. Adding the same number to top and bottom is the known slip, and it burns the snack.",
+  "author": "claude-stand-in",
+  "shell": "kitchen"
+}

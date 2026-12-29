@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.F.A.1-2",
+  "title": "Snack Machine: Tables and Dots",
+  "emoji": "📈",
+  "premise": "The same machines, written as a table and as dots on a grid. Find the ones that jam.",
+  "idea": "Telling functions from non-functions in tables and graphs: the snack machine comes back as a table of x and y and as dots on a grid. The child drops a coin on an x: in the table every column with that x lights up, in the graph a light shines straight up and every dot in it gives its y. Two y at once jam the hatch, until a column or a dot is pulled out. A level row of dots is a function, and one round is exactly that. Checking for two dots side by side (a level line) instead of two dots above each other is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "vending"
+}

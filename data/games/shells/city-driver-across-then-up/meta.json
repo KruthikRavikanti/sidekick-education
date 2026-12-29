@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.G.A.2-1",
+  "title": "City Driver: Across, Then Up",
+  "emoji": "🚕",
+  "premise": "You drive the town taxi. Each passenger names a corner by its two numbers. Get them home.",
+  "idea": "Graphing points in the first quadrant: the child steers a taxi with a finger along the streets of a town laid out on a coordinate grid. The road is painted blue for every block across and pink for every block up, so the two numbers can be seen. Swapping them, the known slip, ends at the octopus car wash.",
+  "author": "claude-stand-in",
+  "shell": "drive"
+}

@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.NBT.B.7-2",
+  "title": "Candy Factory: Open a Case",
+  "emoji": "🍭",
+  "premise": "Big orders today! A case is ten boxes, a box is ten candies. Sometimes a whole shelf is empty. Then tip out a bigger one.",
+  "idea": "Subtracting three-digit numbers, also across a zero. The child fills the customer's bag by hand. With too few loose candies a box is carried to the tray and turns upside down; with no boxes on the shelf a case has to be tipped out first, so a hundred becomes ten tens before a ten becomes ten ones. Then the label: how many are left? Getting stuck at a zero is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "candy"
+}

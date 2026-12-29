@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.NF.C.5-1",
+  "title": "Pixel Pets: Tenths in Pixels",
+  "emoji": "👾",
+  "premise": "Light the screen to wake a pixel pet. Every pet is made of the pixels you light!",
+  "idea": "The order shows 3 tall bars out of 10. The child slides a finger over a 10 by 10 screen, and every bar fills with ten pixels. The pixels that were lit hop together into a pet of exactly that size, so 3 pixels make a tiny speck and 30 pixels make a chick.",
+  "author": "Claude (shell)",
+  "shell": "pixelpets"
+}

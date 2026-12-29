@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.EE.A.4-2",
+  "title": "Star Mail: Match, Then Add",
+  "emoji": "📦",
+  "premise": "Load two parcels on one rocket. First match their engines, then close the nose cone on the cargo.",
+  "idea": "Cargo blocks are drawn to scale, so two blocks of a thousand are slivers beside three blocks of ten thousand. The child turns the small engine until both match, and closes the nose cone where the cargo really ends: 3.2, not 5. A zoom strip shows that one small block is one tenth.",
+  "author": "Claude (shell)",
+  "shell": "starmail"
+}

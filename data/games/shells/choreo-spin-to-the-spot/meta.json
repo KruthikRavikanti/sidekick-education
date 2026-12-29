@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.G.A.3-2",
+  "title": "Choreo: Spin to the Spot",
+  "emoji": "💿",
+  "premise": "The floor spins like a record. Light the tile where the dancer will land.",
+  "idea": "The dancer rides an arm from the DJ deck at (0, 0). The child drags a light to the landing tile, then the floor turns. The way to the dancer is an L, so many along and so many up, and the L turns as one piece: along becomes up.",
+  "author": "Claude (shell)",
+  "shell": "choreo"
+}

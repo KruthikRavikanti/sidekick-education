@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.NBT.A.3-1",
+  "title": "Ballpark: Slide to the Base",
+  "emoji": "🏟️",
+  "premise": "The runner is stuck between two bases. Which one is closer? Slide!",
+  "idea": "A number like 8,249 stands at its true spot between 8,200 and 8,300. The child slides it to the closer base. Double rounding would send it up by way of 8,250, but the runner stands just before the halfway flag. In the last rounds fog hides the spot, and a tie runs up.",
+  "author": "Claude (shell)",
+  "shell": "ballpark"
+}

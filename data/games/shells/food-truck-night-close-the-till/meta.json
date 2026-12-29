@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.NS.A.3-1",
+  "title": "Food Truck Night: Close the Till",
+  "emoji": "🌮",
+  "premise": "Money comes in, money goes out, and the freezer has a mind of its own. Follow every ticket to the end of the night.",
+  "idea": "A night at a food truck is a row of tickets. For each one the child drags the money along a line through 0 and stamps it, so 2 refunds of $5 are two jumps to the left. Sales, refunds, pay and a bill split 3 ways cover all four operations, and the freezer does the same with degrees. A miss goes back to the ticket that turned the other way.",
+  "author": "Claude (shell)",
+  "shell": "foodtruck"
+}

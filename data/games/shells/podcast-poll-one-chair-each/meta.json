@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.SP.B.5-1",
+  "title": "Podcast Poll: One Chair Each",
+  "emoji": "🪑",
+  "premise": "Everyone who answered the poll is coming to the studio. Lead every guest to a chair.",
+  "idea": "The child leads each guest from their answer to a chair, and folding chairs come out along the way. A guest who said 7 and gets 7 chairs takes a long nap on them, and ducks sit down on chairs that belong to no answer. The poll is a list, a dot plot, a small table or a sentence. A repeated answer and an answer of 0 each bring a person too.",
+  "author": "Claude (shell)",
+  "shell": "podpoll"
+}

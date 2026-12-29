@@ -99,6 +99,8 @@ def signup(body: Credentials, request: Request, response: Response, background_t
     # transaction: duplicate-email failures cannot roll the attempt counter back.
     with security.db.transaction() as connection:
         security.rate_limit(connection, 'signup', request.client.host if request.client else 'local', 20)
+    if not security.login_allowed(security.normalize_email(body.email)):
+        security.block_login(security.normalize_email(body.email), 'password')
     if not security.settings.password_signups_enabled:
         raise AccountError('password_signup_disabled', 'Create your account with Google. Password sign-in is still available for existing accounts.', 503)
     email = security.normalize_email(body.email)
@@ -127,18 +129,21 @@ def login(body: Credentials, request: Request, response: Response):
         email = security.normalize_email(body.email)
     except AccountError:
         email = body.email.strip().casefold()
+    allowed = security.login_allowed(email)
     valid = False
     with security.db.transaction() as connection:
         security.rate_limit(connection, 'login-email', email, 10)
         security.rate_limit(connection, 'login-ip', request.client.host if request.client else 'local', 40)
         account = connection.execute('SELECT * FROM accounts WHERE email=?', (email,)).fetchone()
-        valid = security.verify_secret(account['password_hash'] if account and account['password_auth_enabled'] else None, body.password)
+        valid = allowed and security.verify_secret(account['password_hash'] if account and account['password_auth_enabled'] else None, body.password)
         valid = valid and bool(account and account['password_auth_enabled'])
         if account and valid:
             if security.hasher.check_needs_rehash(account['password_hash']):
                 connection.execute('UPDATE accounts SET password_hash=? WHERE id=?', (security.hash_secret(body.password), account['id']))
             revoke_current(connection, request, security)
             token = security.new_session(connection, account['id'])
+    if not allowed:
+        security.block_login(email, 'password')
     if not account or not valid:
         raise AccountError('invalid_credentials', 'Email or password is incorrect.', 401)
     return security.install_session(request, response, token)

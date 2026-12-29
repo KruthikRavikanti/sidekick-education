@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.SP.A.2-2",
+  "title": "Taste Test: No Two Spoons",
+  "emoji": "🥕",
+  "premise": "Same pot, new spoon, new number. See how much samples wobble, then catch the next three in a net.",
+  "idea": "The child takes sample after sample from one pot and watches the results pile up close together on a line. Then a net is stretched to catch the next three: a net for exactly 10 misses, a net for everything says nothing. Bigger samples need a smaller net.",
+  "author": "Claude (shell)",
+  "shell": "tastetest"
+}

@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.NBT.A.1-1",
+  "title": "Grow Lab: Ten Times as Much",
+  "emoji": "🧪",
+  "premise": "The grow ray makes a pet ten times as big. Slide its digits to show the new size.",
+  "idea": "A digit is worth ten times as much one place to the left: the child slides whole numbers one slot left (ten times as much) or right (a tenth as much) and watches 7 become 70 and 70 become 700. Thinking 700 is 7 more than 70 is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "zap"
+}

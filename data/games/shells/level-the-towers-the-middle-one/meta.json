@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.SP.B.5-3",
+  "title": "Level the Towers: The Middle One",
+  "emoji": "👑",
+  "premise": "The beavers have a parade! Line them up, shortest to tallest, and crown the one in the middle.",
+  "idea": "The median as the middle tower once they stand in order: the child carries the beavers into a line, shortest to tallest, and puts the crown on the middle one. Then the ends sit down in pairs, the shortest with the tallest, until one is left. Crown the middle of the jumble and the beavers line up by themselves, and the crown has to sit down with one of the ends: that is the known slip.",
+  "author": "Claude (shell)",
+  "shell": "towers"
+}

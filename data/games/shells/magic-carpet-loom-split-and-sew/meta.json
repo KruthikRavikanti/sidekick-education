@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.MD.C.7-3",
+  "title": "Magic Carpet Loom: Split and Sew",
+  "emoji": "🧶",
+  "premise": "Lulu the llama weaves flying carpets. Snip them, sew them, and fill every seat!",
+  "idea": "Pull the missing patch of a carpet to its full size, or snip a carpet into two easy parts and say how many mice can ride, one on each square. Adding only the leftover side leaves a hole or empty seats, so the child sees that the second part is a whole rectangle too.",
+  "author": "Claude (shell)",
+  "shell": "carpetloom"
+}

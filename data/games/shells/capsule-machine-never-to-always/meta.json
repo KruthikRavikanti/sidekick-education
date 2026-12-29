@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.SP.C.5-1",
+  "title": "Capsule Machine: Never to Always",
+  "emoji": "🔮",
+  "premise": "You are the mechanic of a machine with a face. Set the chance of gold on a tube from 0 to 1.",
+  "idea": "The child sets the chance of gold on a glass tube that ends at 1, or loads the dome until it has the chance on the sign. Push the arrow past 1 and the cork pops off, because nothing is more than always. A chance of 1 is a dome full of gold, not one capsule.",
+  "author": "Claude (shell)",
+  "shell": "capsules"
+}

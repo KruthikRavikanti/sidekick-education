@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.MD.C.5-3",
+  "title": "Lighthouse: 360 Little Lamps",
+  "emoji": "🌟",
+  "premise": "A ring of little lamps, one for each degree. Drag the flame and light them up!",
+  "idea": "A ring of exactly 360 little lamps, one per degree, that light up in rainbow colors as the flame is dragged. A small ring and a giant ring both take 360. Then fog hides the ring and only the counter is left, so the child has to know what a full circle, a half and a quarter are.",
+  "author": "Claude (shell)",
+  "shell": "lighthouse"
+}

@@ -1,0 +1,9 @@
+{
+  "subskillId": "1.G.A.3-1",
+  "title": "Melon Ninja: Fair Shares",
+  "emoji": "🍉",
+  "premise": "Hungry guests sit on springs. Slice the melon into equal shares, or somebody goes boing!",
+  "idea": "The child swipes across a round or a box melon to slice it. Each share goes to a guest on a spring: equal shares keep all guests level, a bigger share makes one sink and another bounce up. One melon comes with a chalk line in an unfair place that has to be slid to the middle.",
+  "author": "Claude (shell)",
+  "shell": "melonslice"
+}

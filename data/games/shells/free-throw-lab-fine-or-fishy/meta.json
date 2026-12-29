@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.SP.C.7-3",
+  "title": "Free Throw Lab: Fine or Fishy",
+  "emoji": "🎲",
+  "premise": "Someone sneaked bad dice and bad robots into the lab. Find them, but do not blame the good ones.",
+  "idea": "First the child tests a die or a robot that is known to be good and sees its results pile up around the expected number, not on it. Then four other results are dragged to Fine or Fishy. 13 fives in 60 rolls sits inside the pile; 40 does not.",
+  "author": "Claude (shell)",
+  "shell": "freethrow"
+}

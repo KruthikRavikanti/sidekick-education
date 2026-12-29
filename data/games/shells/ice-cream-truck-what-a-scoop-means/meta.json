@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.MD.B.3-2",
+  "title": "Ice Cream Truck: What a Scoop Means",
+  "emoji": "🍨",
+  "premise": "One scoop is not one kid! Check the key, then pack one cone for every kid in line.",
+  "idea": "The key on the truck says how many kids one scoop stands for. The child packs one cone per kid into a box whose shelves are as wide as one scoop, so 3 and a half scoops fill three shelves and half of the next. Counting scoops gives 4 lonely cones in a huge box. Two rounds go the other way: stack scoops, and half a scoop, for a number.",
+  "author": "Claude (shell)",
+  "shell": "icetruck"
+}

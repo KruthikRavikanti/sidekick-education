@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.NS.C.6-1",
+  "title": "Deep Dive: Mirror Floors",
+  "emoji": "🌊",
+  "premise": "The sea is a mirror. Every minus sign flips the pod over it. Light the floor where it lands.",
+  "idea": "The water line is a mirror at 0. The child sets a landing light, then each minus sign flips the pod over the water. For -(-3) the pod splashes over twice and lands on 3, while a light on -3 is seen to be only half of the trip.",
+  "author": "Claude (shell)",
+  "shell": "deepdive"
+}

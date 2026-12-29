@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.G.B.4-1",
+  "title": "Shape Club: All the Bands",
+  "emoji": "🎟️",
+  "premise": "Every club has its own wristband. Give each guest all the bands that fit, not just one!",
+  "idea": "Each group of shapes has its own wristband. The child slides every band that fits onto the arm of one guest, so a square ends up with four bands and more, not one. A band that is left out makes the guest point at the rule it does keep.",
+  "author": "Claude (shell)",
+  "shell": "shapeclub"
+}

@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.OA.A.1-2",
+  "title": "Beanstalk: Write What Grows",
+  "emoji": "🌱",
+  "premise": "Beans grow on the back of a giant tortoise. Write the sign, and the bean does what it says!",
+  "idea": "Drag number tiles and a times or plus sign onto a wooden sign, and the bean grows exactly as the sign says. 3 + 6 grows only 9 tall and never reaches the cloud at 18, while 3 × 6 stacks three whole copies of the small bean.",
+  "author": "Claude (shell)",
+  "shell": "beanstalk"
+}

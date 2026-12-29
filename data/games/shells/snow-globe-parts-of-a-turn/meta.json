@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.MD.C.7-1",
+  "title": "Snow Globe: Parts of a Turn",
+  "emoji": "🚪",
+  "premise": "There is a little door in the snow globe. Turn it part by part until it stops right at the flag!",
+  "idea": "A door in the rim of a snow globe has to stop at a flag on the ring. The child picks the parts of the turn, such as 50° and 65° for a flag at 115°, and watches them being laid side by side on the ring while the globe turns. In some rounds one part is already there and the other has to be found by taking it away from the whole.",
+  "author": "Claude (shell)",
+  "shell": "snowglobe"
+}

@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.G.C.9-2",
+  "title": "Gelato Lab: Cones",
+  "emoji": "🍦",
+  "premise": "At the Gelato Lab every pour is measured in π. Fill the cones, not the floor.",
+  "idea": "The child pours three cones into one cup of the same width and height, then measures gelato in that cup and sends it through a glass tube into the cone. Forget the one third and three times too much floods the counter. Later they line up cones for a taller cup and stretch a cone until it holds a given amount.",
+  "author": "Claude (shell)",
+  "shell": "gelato"
+}

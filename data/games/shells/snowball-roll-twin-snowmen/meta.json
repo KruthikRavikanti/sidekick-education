@@ -1,0 +1,9 @@
+{
+  "subskillId": "1.OA.B.3-2",
+  "title": "Snowball Roll: Twin Snowmen",
+  "emoji": "☃️",
+  "premise": "This snowman has three balls. Build his twin with only two!",
+  "idea": "A snowman stands there made of three balls, 2, 6 and 4. His twin already has the 2, and the child swipes to roll one new ball as big as the other two together. A board across both heads tips if the heights differ, so 2 + 6 + 4 = 2 + 10 is something the child can see and test.",
+  "author": "Claude (shell)",
+  "shell": "snowroll"
+}

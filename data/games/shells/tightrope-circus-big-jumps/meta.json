@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.MD.B.5-2",
+  "title": "Tightrope Circus: Big Jumps",
+  "emoji": "🐘",
+  "premise": "Ella jumps along the rope. Big jumps are 10, small jumps are 1. Where does she land?",
+  "idea": "The rope is a ruler with every number the same step apart. Ella stands on the first length and the child adds the second one in jumps of ten and one, drawn to scale, or jumps back to take away. Treating every jump as a small one leaves her far too early.",
+  "author": "Claude (shell)",
+  "shell": "tightrope"
+}

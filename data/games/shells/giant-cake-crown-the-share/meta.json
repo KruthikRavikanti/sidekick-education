@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.NF.A.2-1",
+  "title": "Giant Cake, Mouse Cake: Crown the Share",
+  "emoji": "👑",
+  "premise": "Bo the giant and Pip the mouse both had cake. Who had more? Cut, then crown!",
+  "idea": "Two cakes of the same size show two shares. The child cuts every piece smaller until both cakes have the same size pieces (a common denominator), or the same number of pieces (a common numerator), and then crowns the bigger share. A crown on cakes with different pieces wobbles.",
+  "author": "Claude (shell)",
+  "shell": "giantcake"
+}

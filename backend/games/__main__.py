@@ -79,7 +79,8 @@ def _verify(args):
     """Play every shipped game with the robot. This is the gate a game passes before review."""
     from concurrent.futures import ThreadPoolExecutor
     scope = _skill_scope(args)
-    games = [g for g in prompts.load_library() if (not args.only or g['slug'] in args.only) and (scope is None or g['subskillId'] in scope)]
+    shipped = prompts.load_library() + prompts.load_worlds() if args.only else prompts.load_shipped()
+    games = [g for g in shipped if (not args.only or g['slug'] in args.only) and (scope is None or g['subskillId'] in scope)]
     if not games:
         print('no games match')
         return 1
@@ -124,7 +125,7 @@ def _coverage(args):
     """Compare the shipped games with the whole skill map, and write the map to data/games/COVERAGE.md."""
     catalog = json.loads((ROOT / 'data' / 'sidekick_skill_map_v2.json').read_text(encoding='utf-8'))
     games = collections.defaultdict(list)
-    for game in prompts.load_library():
+    for game in prompts.load_shipped():
         games[game['subskillId']].append(game)
     known = {item['subskill_id'] for item in catalog}
     cells = collections.defaultdict(lambda: [0, 0])
@@ -144,7 +145,7 @@ def _coverage(args):
         lines.append(f'| {subject} | {grade} | {total} | {have} |')
     everything = [game for group in games.values() for game in group]
     authors = collections.Counter(game.get('author', 'hand-written') for game in everything)
-    built = collections.Counter(kind for game in everything for kind in (['built by hand on the kit'] if not game.get('play') else sorted({'play pattern: ' + k for k in game['play'].split('+')})))
+    built = collections.Counter(kind for game in everything for kind in (['played in a painted world'] if game.get('shell') else ['built by hand on the kit'] if not game.get('play') else sorted({'play pattern: ' + k for k in game['play'].split('+')})))
     lines += ['', '## Who wrote them, and how', '',
               'Every shipped game still waits for a person in the review page before a child can play it.',
               '`claude-stand-in` means Claude wrote the game while standing in for the model the app will call; no live model run produced it.', '',
@@ -185,7 +186,7 @@ async def _generate(args, database):
             # unless the shipped games are switched off: then only games the model wrote count.
             # The shipped set is filtered here, not in SQL: it is far larger than a query's parameter limit on older SQLite.
             premade = GameSettings.from_env().premade
-            shipped = {game['subskillId'] for game in prompts.load_library()} if premade else set()
+            shipped = {game['subskillId'] for game in prompts.load_shipped()} if premade else set()
             targets = [row[0] for row in conn.execute(
                 f"""SELECT s.id FROM catalog_subskills s WHERE s.active=1{marks}
                     AND NOT EXISTS (SELECT 1 FROM game_versions v WHERE v.subskill_id=s.id AND v.status!='retired'{library.origin_filter(premade, 'v.origin')})

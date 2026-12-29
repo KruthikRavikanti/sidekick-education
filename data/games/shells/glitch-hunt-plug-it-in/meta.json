@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.EE.B.5-2",
+  "title": "Glitch Hunt: Plug It In",
+  "emoji": "🔌",
+  "premise": "Someone says this number is a solution. Plug it into every x and find out.",
+  "idea": "The number is a cartridge and every x is an empty slot. The child plugs it into both sides, fuses the numbers in the right order until one is left on each side, and only then says if the sentence is true.",
+  "author": "Claude (shell)",
+  "shell": "glitchhunt"
+}

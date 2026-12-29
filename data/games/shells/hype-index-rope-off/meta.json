@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.SP.A.1-3",
+  "title": "Hype Index: Rope Off",
+  "emoji": "🎯",
+  "premise": "The crowd has split into groups. Rope off each one, and spot the pair that belongs to nobody.",
+  "idea": "The child swipes a velvet rope around the dots that belong together. A rope pulled out to a far dot stretches across empty space and twangs, so an outlier is felt as the one that does not fit, and two bunches turn out to be two clusters.",
+  "author": "Claude (shell)",
+  "shell": "hypeindex"
+}

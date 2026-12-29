@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.G.A.5-3",
+  "title": "Laser Harp: Same Shape",
+  "emoji": "🎸",
+  "premise": "The big triangle over the stage needs a small twin. Swing two beams until the shape matches.",
+  "idea": "The child swings two beams on a short base and projects the small triangle onto the big one, where any other shape sticks out. One round keeps one matching angle and asks for a different shape, so they build their own proof that one angle is not enough. Later the third angle has to be found first.",
+  "author": "Claude (shell)",
+  "shell": "laserharp"
+}

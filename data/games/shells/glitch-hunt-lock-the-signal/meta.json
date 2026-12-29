@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.EE.B.5-1",
+  "title": "Glitch Hunt: Lock the Signal",
+  "emoji": "📡",
+  "premise": "Something is hiding in the static. Tune x until both sides are the same and see what it is.",
+  "idea": "A picture is hidden in the static. It gets sharp only when the x the child tunes in makes both sides of the equation the same, so a solution is felt as the number that makes it true. For an inequality a whole row of screens wakes up.",
+  "author": "Claude (shell)",
+  "shell": "glitchhunt"
+}

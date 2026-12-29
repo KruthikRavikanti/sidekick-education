@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.OA.C.3-2",
+  "title": "Laundry Day: Two Twins",
+  "emoji": "🧺",
+  "premise": "Caterpillar twins grow one piece for every sock. Make them just as long as each other!",
+  "idea": "An even number is a sum of two equal addends: the child throws an even number of socks to caterpillar twins, who grow one piece for every sock, until the basket is empty and both are just as long as each other, and the sign says 6 + 6 = 12. When one is longer, the other has cold bare feet. Handing out all the socks but not the same number to each is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "socks"
+}

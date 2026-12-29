@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.NBT.A.3-1",
+  "title": "Agent ID Lab: Tiny Print",
+  "emoji": "🔬",
+  "premise": "These agents are smaller than one. Read the tiny print!",
+  "idea": "Decimals in three disguises. On the voice tape the last word sets the size of the pieces: 305 with no size is 305 whole squares, 305 thousandths fills part of one. In the windows 62 thousandths needs a 0 after the point. Pulled cards must reach the point: 0.06, not 0.6.",
+  "author": "Claude (shell)",
+  "shell": "agentcards"
+}

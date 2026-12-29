@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.OA.A.2-3",
+  "title": "Beanstalk: More or Times?",
+  "emoji": "🌿",
+  "premise": "Two pots, two orders. One bean gets a few more leaves. One gets whole copies!",
+  "idea": "Two pots and two tools: a whole copy of the small bean, or a single leaf. Grow one bean that is 5 more and one that is 5 times as tall, side by side, so adding and multiplying look nothing alike. One round shows both ways reaching the same height.",
+  "author": "Claude (shell)",
+  "shell": "beanstalk"
+}

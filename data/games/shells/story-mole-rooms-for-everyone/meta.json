@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.OA.A.3-4",
+  "title": "Story Mole: Rooms for Everyone",
+  "emoji": "🚪",
+  "premise": "Dig equal rooms and fill them from the cart. Then write the line that tells it.",
+  "idea": "The child draws the story by digging rooms and dealing from a cart, one for every room each time, so 42 cards become 6 rooms of 7. Then the same story is written with stones: 42 ÷ 6 = ?. A line with minus tips 36 cards into one big heap.",
+  "author": "Claude (shell)",
+  "shell": "storymole"
+}

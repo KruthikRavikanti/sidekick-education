@@ -1,0 +1,9 @@
+{
+  "subskillId": "1.OA.A.2-1",
+  "title": "Snowball Roll: Hat on Top",
+  "emoji": "⛄",
+  "premise": "Three friends rolled snowballs. How tall is the snowman? Get the hat ready!",
+  "idea": "Three friends bring snowballs as tall as their numbers. The child stacks them by a measuring pole and slides a hat up to where the top will be. Adding only two of the numbers leaves the hat on the snowman's tummy. In the last round the balls are too big to lift, so the sum has to be done first.",
+  "author": "Claude (shell)",
+  "shell": "snowroll"
+}

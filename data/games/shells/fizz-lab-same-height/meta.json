@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.NF.A.3-1",
+  "title": "Fizz Lab: Same Height",
+  "emoji": "🧪",
+  "premise": "Two tubes, different marks. Pour until the duck can swim straight across!",
+  "idea": "One tube shows a fraction. The child fills a second tube, cut into a different number of equal parts, to the same height, so 1/2 and 2/4 are seen as one amount with two names. Then the tubes lie down on a number line, and later the first tube is wrapped in paper.",
+  "author": "Claude (shell)",
+  "shell": "fizzlab"
+}

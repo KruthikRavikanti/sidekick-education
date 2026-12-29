@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.NBT.A.1-2",
+  "title": "Shrink Ray: Tiny Doors",
+  "emoji": "🔭",
+  "premise": "Too big for the door! Load the ray with lenses, zap, and see if it fits.",
+  "idea": "A snail 700 cm tall has a door of 70 cm. Each lens in the ray makes it 10 times smaller, and the zap is played one lens at a time: 700, 70, 7. With one lens it walks in; with two it is a speck on the floor. So 700 ÷ 70 is seen as one place, ten times.",
+  "author": "Claude (shell)",
+  "shell": "shrinkray"
+}

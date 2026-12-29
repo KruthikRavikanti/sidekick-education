@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.RP.A.3-2",
+  "title": "Drop Day: Stack the Deals",
+  "emoji": "🎟",
+  "premise": "Two deals on one pair. Grandma says half off twice means free. Is she right?",
+  "idea": "Two price bars sit one under the other. The second bar is exactly as long as whatever the first deal left, so its 10% is a smaller piece. The child cuts or stretches both, and sees that 20% off and then 10% off is not 30% off.",
+  "author": "Claude (shell)",
+  "shell": "pricecut"
+}

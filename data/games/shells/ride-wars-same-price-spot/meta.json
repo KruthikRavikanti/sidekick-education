@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.EE.C.8-1",
+  "title": "Ride Wars: The Same-Price Spot",
+  "emoji": "📍",
+  "premise": "Two ride apps, two price rules. Drop the pin where both rides cost exactly the same.",
+  "idea": "Each price rule is a road over a chart of miles and dollars. The child drags one pin, and it needs both a mile number and a price to sit on both roads. In later rounds the roads are gone and only the two rules can tell if a spot works in both.",
+  "author": "Claude (shell)",
+  "shell": "ridewars"
+}

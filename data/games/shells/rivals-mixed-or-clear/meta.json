@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.SP.B.3-1",
+  "title": "Rivals: Mixed or Clear",
+  "emoji": "🏆",
+  "premise": "Two teams, one line. Pull each hill to its real spread and see how many players get mixed up.",
+  "idea": "Two teams stand in two hills on one number line. The child pulls the hills as wide as their spread, sees players land on the other team's side, and calls the overlap. The same 10 between centers is clear with a small spread and a big mix with a large one.",
+  "author": "Claude (shell)",
+  "shell": "rivals"
+}

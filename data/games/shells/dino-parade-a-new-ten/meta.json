@@ -1,0 +1,9 @@
+{
+  "subskillId": "K.CC.A.1-2",
+  "title": "Dino Parade: A New Ten",
+  "emoji": "🥚",
+  "premise": "Turn two number wheels and hatch the next dino. After 9 ones comes a brand new ten!",
+  "idea": "A hatching machine has a tens wheel and a ones wheel. Turning past 9 shows a wobbly 10 on the ones wheel; pushing the tens wheel swallows it with a clunk, and 29 becomes 30. A child who hatches it too early gets a twenty-ten dino whose number is too long, so it falls over.",
+  "author": "Claude (shell)",
+  "shell": "dinoparade"
+}

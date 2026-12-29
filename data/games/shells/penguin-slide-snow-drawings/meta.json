@@ -1,0 +1,9 @@
+{
+  "subskillId": "K.OA.A.1-2",
+  "title": "Penguin Slide: Snow Drawings",
+  "emoji": "✏️",
+  "premise": "Draw the penguins in the snow. Did some swim away? Cross them out!",
+  "idea": "The child draws one doodle for each penguin in the snow, then draws more or crosses some out to show what happened. The drawings that are left wake up and walk, so the picture has to show the action, not just two numbers.",
+  "author": "Claude (shell)",
+  "shell": "penguinslide"
+}

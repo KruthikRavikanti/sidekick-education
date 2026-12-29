@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.SP.C.7-2",
+  "title": "Capsule Machine: Mystery Twin",
+  "emoji": "👾",
+  "premise": "Somebody painted the dome black. You only know what came out. Build a twin that behaves the same.",
+  "idea": "A machine with a painted dome was turned 100 times. The child loads a twin so that each color has the same share as in the results, then both machines race and their bars are laid side by side. Equal numbers of each color make bars that do not match.",
+  "author": "Claude (shell)",
+  "shell": "capsules"
+}

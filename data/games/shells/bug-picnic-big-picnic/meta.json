@@ -1,0 +1,9 @@
+{
+  "subskillId": "K.CC.B.5-1",
+  "title": "Bug Picnic: Big Picnic",
+  "emoji": "🐜",
+  "premise": "So many bugs came! One treat for each. Then everybody rides home on Wiggle the caterpillar.",
+  "idea": "Counting up to 20 objects in rows and in a ring: the child gives every bug one treat, so no bug is counted twice or skipped, and then pulls a caterpillar long until it has one seat for each bug. Too few seats and a bug stands there with its suitcase, too many and an elephant sits down on the empty one. Skipping a bug, or going round the ring again, is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "picnic"
+}

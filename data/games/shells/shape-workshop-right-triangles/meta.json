@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.G.A.2-2",
+  "title": "Shape Workshop: Right Triangles",
+  "emoji": "📐",
+  "premise": "The robot wants triangle pets with one square corner. Any way up!",
+  "idea": "Right triangles in any position: the child stretches a band round three pegs to make a triangle with exactly one square corner, then one with none, then right triangles standing on a corner with no side straight across or straight up. Thinking a right triangle must sit flat on one side, so the tilted one is not built is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "shapes"
+}

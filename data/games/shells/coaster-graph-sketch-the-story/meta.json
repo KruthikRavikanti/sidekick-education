@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.F.B.5-2",
+  "title": "Coaster Graph: Sketch the Story",
+  "emoji": "🎡",
+  "premise": "Your finger is the remote control. Draw a line, and Doug the gnome does what it says.",
+  "idea": "A finger draws the line on a lit board and the scene obeys it live: up walks Doug away, flat makes him wait, steep makes him hurry. Any line that tells the story wins. A picture of the hill or the tank gets a gold frame, so the child sees they drew the place and not the number.",
+  "author": "Claude (shell)",
+  "shell": "coastergraph"
+}

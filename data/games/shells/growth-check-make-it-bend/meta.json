@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.F.A.3-2",
+  "title": "Growth Check: Make It Bend",
+  "emoji": "🎞️",
+  "premise": "The director is tired of straight lines. Shape films that grow, but never in a line.",
+  "idea": "First the child sets the frame a straight line would need, and then the real one shows up somewhere else. After that the child shapes whole films with a finger: any film works, as long as its steps are not all equal. They leave with functions they made themselves that are not linear.",
+  "author": "Claude (shell)",
+  "shell": "growthcheck"
+}

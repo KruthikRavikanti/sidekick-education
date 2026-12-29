@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.MD.A.3-2",
+  "title": "Cape Shop: Pull the Hem",
+  "emoji": "🧵",
+  "premise": "Madame Moth sews capes for tiny superheroes. Pull the cloth to the right size, then watch them fly!",
+  "idea": "The cape is real moving cloth, square by square. One side is fixed by the bar. The child pulls the other side until the cape has the squares it takes to fly, or until the gold trim goes exactly round. Too few squares drops the hero in the fountain, too many blows him to the moon, an open edge unravels in the air and left over trim gets stuck on the flagpole, so area and edge each have their own result.",
+  "author": "Claude (shell)",
+  "shell": "capeshop"
+}

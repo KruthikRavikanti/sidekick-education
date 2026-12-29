@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.G.A.2-1",
+  "title": "Stage Rig: Swing It Shut",
+  "emoji": "🎪",
+  "premise": "The Loud Librarians play tonight. Build the light trusses from bars and corners, or it stays dark.",
+  "idea": "One bar lies on the stage and two more swing from its ends like a compass. The child swings them until the tips touch and the truss locks, or sets two corners in degrees. Bars such as 3 and 4 over a 9 never meet, even lying flat, and fall with a clang until a longer one is swapped in.",
+  "author": "Claude (shell)",
+  "shell": "trussrig"
+}

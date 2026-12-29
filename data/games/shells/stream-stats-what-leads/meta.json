@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.EE.C.9-1",
+  "title": "Stream Stats: What Leads?",
+  "emoji": "🎛️",
+  "premise": "Your tiny channel runs on a homemade rig. Wire it so one thing leads and the other follows.",
+  "idea": "The child drags two name plates into a rig: one on the dial (what you set) and one on the screen (what follows), and leaves the number that never changes out. Then the rig runs. Wired the right way, hours turn and pay climbs. Wired the other way, the dial turns and nothing happens, so depending on something is seen as a direction.",
+  "author": "Claude (shell)",
+  "shell": "streamstats"
+}

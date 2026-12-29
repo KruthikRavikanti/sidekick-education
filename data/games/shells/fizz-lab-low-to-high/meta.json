@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.NF.A.3-4",
+  "title": "Fizz Lab: Low to High",
+  "emoji": "🦆",
+  "premise": "The tubes are wrapped. Line them up from low to high, then unwrap!",
+  "idea": "Paper hides the fizz and shows only a fraction. The child lines the tubes up from low to high and unwraps them: the duck hops up the steps, or tumbles if they go up and down. In other rounds the child cuts a tube into fewer or more parts to make one part stand higher.",
+  "author": "Claude (shell)",
+  "shell": "fizzlab"
+}

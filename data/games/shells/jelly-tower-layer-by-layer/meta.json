@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.MD.C.5-1",
+  "title": "Jelly Tower: Layer by Layer",
+  "emoji": "🍮",
+  "premise": "Penguin wants to bounce! Fill the pan for one layer, then pour it in layer by layer.",
+  "idea": "Volume of a box as layers: the child sweeps cubes into a pan for one layer, pours the pan in once for every layer, and lifts the mold off. In round 1 the mold is glass, later it is tin. Penguin only bounces when the jelly is full to the top. Adding the three side lengths instead of multiplying is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "jelly"
+}

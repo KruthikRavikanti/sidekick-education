@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.NS.A.1-3",
+  "title": "Clip Studio: Shoot the Story",
+  "emoji": "🍲",
+  "premise": "Every story problem is a scene. Shoot it one serving at a time and count what you used.",
+  "idea": "A word problem becomes a scene the child films: ladle 3/4-cup bowls out of 6 cups of soup, mark a trail, paint a wall. The scene ends when the pot is empty, so the child sees that the story asks how many servings fit, and a last part of a serving counts too.",
+  "author": "Claude (shell)",
+  "shell": "clipstudio"
+}

@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.NF.A.1-2",
+  "title": "Crank Organ: Fill the Bar",
+  "emoji": "🎶",
+  "premise": "Nino's old organ plays paper songs. Fill the hole in every bar, turn the crank, and it is your song!",
+  "idea": "One bar of paper is one whole. The child picks a gear that cuts the bar into equal clicks; only a common denominator meets the end of every note. Then the child pulls a paper note out click by click to fill the hole and cranks the organ. Holes wheeze, long notes jam, and all bars together become the child's own song.",
+  "author": "Claude (shell)",
+  "shell": "crankorgan"
+}

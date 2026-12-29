@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.NBT.A.2-1",
+  "title": "Agent ID Lab: Crack the Case",
+  "emoji": "💼",
+  "premise": "A locked case, six wheels and one secret number. Dial it in!",
+  "idea": "Six wheels sit in two groups of three, with the comma as the hinge. The child hears a number in words or expanded form and turns every wheel, zeros too. An empty wheel closes up, so 304,056 turns into 30,456. Two rounds go the other way: from digits to words and to expanded form.",
+  "author": "Claude (shell)",
+  "shell": "agentcards"
+}

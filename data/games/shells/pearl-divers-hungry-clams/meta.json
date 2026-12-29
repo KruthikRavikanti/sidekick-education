@@ -1,0 +1,9 @@
+{
+  "subskillId": "K.CC.A.3-3",
+  "title": "Pearl Divers: Hungry Clams",
+  "emoji": "🐚",
+  "premise": "Each clam wants just as many pearls as its number says. And 0 wants none at all!",
+  "idea": "Clams with numbers on their shells sit open on the sand. The child drops pearls in until each number is met, and the clam that says 0 has to stay empty. In other rounds the pearls are there already and the child drags the right number onto each clam, 0 onto the empty one. Too many pearls get spat out.",
+  "author": "Claude (shell)",
+  "shell": "pearldive"
+}

@@ -1,0 +1,9 @@
+{
+  "subskillId": "GA-2-PAR.4.1-1",
+  "title": "Stair Castle: Build Your Own",
+  "emoji": "👷",
+  "premise": "You are the builder! Pick a step and use it every time, up or down. Will Dot make it?",
+  "idea": "The child builds a whole staircase by dragging towers up and down. Any step is fine, as long as it is the same every time. Later the last tower is already there, so the child has to find the one step that gets from 4 to 20 evenly. If the step changes partway, Dot bumps into it.",
+  "author": "Claude (shell)",
+  "shell": "staircastle"
+}

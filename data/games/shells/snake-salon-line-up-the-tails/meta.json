@@ -1,0 +1,9 @@
+{
+  "subskillId": "1.MD.A.1-1",
+  "title": "Snake Salon: Line Up the Tails",
+  "emoji": "🐍",
+  "premise": "Three snakes want the right couch. Pull the tails to the wall, then see who is long!",
+  "idea": "The child drags three snakes onto couches from shortest to longest. The tails start at different spots, so the nose that sticks out most is not the longest snake; only when every tail touches the gold wall do the noses tell the truth.",
+  "author": "Claude (shell)",
+  "shell": "snakesalon"
+}

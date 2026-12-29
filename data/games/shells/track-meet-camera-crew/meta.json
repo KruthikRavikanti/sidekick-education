@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.SP.A.2-1",
+  "title": "Track Meet: Camera Crew",
+  "emoji": "🎥",
+  "premise": "Your crew films the race. Light up the crowd first, then learn to show the whole story in one shot.",
+  "idea": "Round 1 is only the spotlight: aim it at the center of the dots. Round 2 adds a camera frame from the lowest to the highest runner, round 3 adds the shape. Each thing comes out when the one before is placed. A child who points at the highest value lights up one lonely runner. So a distribution is described by center, spread and shape together.",
+  "author": "Claude (shell)",
+  "shell": "trackmeet"
+}

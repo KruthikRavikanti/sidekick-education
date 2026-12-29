@@ -1,0 +1,9 @@
+{
+  "subskillId": "K.OA.A.5-1",
+  "title": "Seal Show: Honk Honk",
+  "emoji": "📯",
+  "premise": "Honk once for every ball. But look out: big hats drop on top of them!",
+  "idea": "Two little piles of balls sit on drums, then big hats drop over them and only the numbers show. The child honks a horn once for every ball, and a row of five lights fills up. With the balls out of sight there is nothing to count one by one, so the child has to know 2 + 3 or count on from 3. Then the hats come off.",
+  "author": "Claude (shell)",
+  "shell": "sealshow"
+}

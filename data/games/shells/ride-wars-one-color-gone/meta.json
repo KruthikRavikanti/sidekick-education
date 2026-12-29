@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.EE.C.8-3",
+  "title": "Ride Wars: One Color Gone",
+  "emoji": "🎟️",
+  "premise": "Two mystery ticket prices, two receipts. Make one color vanish and the rest is easy.",
+  "idea": "Tickets are bars as wide as their price, and each receipt is a bar they must fill. The child trades a teal ticket for the pink ones it is worth, or adds or takes away whole receipts, until only one color is left. Then the first price goes back in to find the second.",
+  "author": "Claude (shell)",
+  "shell": "ridewars"
+}

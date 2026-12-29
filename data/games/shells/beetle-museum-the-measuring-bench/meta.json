@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.MD.B.4-2",
+  "title": "Beetle Museum: The Measuring Bench",
+  "emoji": "📏",
+  "premise": "Read the case, then build the answer with blocks. How much longer? How long all together?",
+  "idea": "The child reads lengths off a line plot and builds the answer on a bench with blocks of 1/2, 1/4 and 1/8 inch: how much longer the longest beetle is, or how long a stack of beetles is in one line. Then the beetles come and lie next to the blocks, so adding instead of taking away sticks out past the nose.",
+  "author": "Claude (shell)",
+  "shell": "beetlemuseum"
+}

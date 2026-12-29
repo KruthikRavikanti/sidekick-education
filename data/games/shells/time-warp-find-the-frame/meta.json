@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.NS.A.2-2",
+  "title": "Time Warp: Find the Frame",
+  "emoji": "📽️",
+  "premise": "We need the frame where the drone passed the star. Turn the wheel to find that second, before or after the start.",
+  "idea": "The drone passes 0 at the start of the film and flies the same distance each second. The child turns a big wheel to run time forward or back until the drone is at the star. So −36 ÷ 9 is a real time, 4 seconds before the start, and −7 ÷ 2 lands between two whole seconds.",
+  "author": "Claude (shell)",
+  "shell": "timewarp"
+}

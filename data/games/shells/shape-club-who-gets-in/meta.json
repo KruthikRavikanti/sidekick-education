@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.G.B.3-1",
+  "title": "Shape Club: Who Gets In?",
+  "emoji": "🪩",
+  "premise": "Bo the bouncer checks the rule, not the look. Let in every guest who keeps the rule!",
+  "idea": "A neon room has one rule on its sign, such as 4 right angles. The child drags in every guest who keeps the rule, whatever it is called or however it is turned. A square left outside puts up its hand: it has 4 right angles too, so it belongs in the rectangle room.",
+  "author": "Claude (shell)",
+  "shell": "shapeclub"
+}

@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.NS.C.7-1",
+  "title": "Switchyard: Below Zero Line",
+  "emoji": "🚇",
+  "premise": "Every train has a number and a home station. Write the rule on the switch, press Go and watch them run.",
+  "idea": "The child builds an inequality such as x > −3 on a subway switch from a sign and a number. Then all the trains run: each number is tested and the points send it left or on. Believing −7 is more than −3 sends −7 to the station of the bigger numbers, in front of everybody.",
+  "author": "Claude (shell)",
+  "shell": "switchyard"
+}

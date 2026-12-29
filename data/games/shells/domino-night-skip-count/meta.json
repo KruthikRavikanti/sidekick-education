@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.NBT.A.2-2",
+  "title": "Domino Night: Skip-Count Clatter",
+  "emoji": "🔔",
+  "premise": "Stand up dominoes by 5s, 10s and 100s. Push the first one and watch!",
+  "idea": "Dominoes stand on a number track in a warm cabin, and each one is exactly as tall as one count. The child slides new dominoes to the next numbers, then pushes the first one and watches. If every jump is the same the whole row clatters down and sets off a bell or a toaster. If the pattern is lost at the hundred, the row stops right there.",
+  "author": "Claude (shell)",
+  "shell": "domino"
+}

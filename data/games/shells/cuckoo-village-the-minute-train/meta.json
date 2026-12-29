@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.MD.A.1-1",
+  "title": "Cuckoo Village: The Minute Train",
+  "emoji": "🚂",
+  "premise": "The board at the little station is stuck. Write the exact time so the goat gets his train!",
+  "idea": "The child reads a clock with every minute mark and turns the station board to the hour and the minutes, or turns the hands to a time on the board. After a miss the child's own time appears as purple hands on the same clock, so 4:07 and 4:37 can be compared.",
+  "author": "Claude (shell)",
+  "shell": "cuckoo"
+}

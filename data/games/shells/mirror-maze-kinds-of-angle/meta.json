@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.G.A.1-2",
+  "title": "Mirror Maze: Kinds of Angle",
+  "emoji": "🌟",
+  "premise": "Cubby is a square jelly between two beams of light. Turn one and see what it does to him!",
+  "idea": "Right, acute and obtuse angles: two beams leave one point and the child turns one of them with a finger. Cubby, a jelly made of light, sits between them and his body is drawn from the angle: squeezed is acute, a real square is right, leaning back is obtuse. The last rounds ask for the biggest acute angle and the smallest obtuse one, a click either side of a square corner. Judging an angle by how wide it looks without checking it against a square corner is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "mirror"
+}

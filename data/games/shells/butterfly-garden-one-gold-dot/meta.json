@@ -1,0 +1,9 @@
+{
+  "subskillId": "1.OA.C.6-3",
+  "title": "Butterfly Garden: One Gold Dot",
+  "emoji": "🦋",
+  "premise": "Paint a dot on one wing. Pop! The other wing copies it. The gold dot has no twin.",
+  "idea": "Sweep a finger over one wing and the other wing copies every dot, so the double is painted and the tag counts it by twos. Then one gold drop lands on one wing only, and the child rolls the tag on: 6 + 7 is 6 + 6 and 1 more. Stop at the double and the gold dot shouts to be counted.",
+  "author": "Claude (shell)",
+  "shell": "butterflygarden"
+}

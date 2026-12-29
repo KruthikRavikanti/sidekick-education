@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.MD.C.5-1",
+  "title": "Lighthouse: Open the Light",
+  "emoji": "🌟",
+  "premise": "Grandpa Light opens his beam. Open yours just as wide. Long or short does not matter!",
+  "idea": "Two lighthouses with faces. The child swings the little light open, or pulls it longer, to match Grandpa's angle. Making it longer never opens it, and on a check Grandpa's opening slides over and lands on the child's own corner, so the two openings are compared and the lengths do not count.",
+  "author": "Claude (shell)",
+  "shell": "lighthouse"
+}

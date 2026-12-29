@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.SP.B.5-4",
+  "title": "Scout Report: One Wild Night",
+  "emoji": "☄️",
+  "premise": "One strange game can make a whole report lie. Find out which number to trust, then file it.",
+  "idea": "The child drags one ball far away and watches the pivot of the beam (the mean) chase it while the median does not move. Then real reports: a mean or median tag is dropped on each number line, lands at its true value, and shows how many of the numbers are near it. A mean dragged away by one far-off number sits with nobody.",
+  "author": "Claude (shell)",
+  "shell": "scoutreport"
+}

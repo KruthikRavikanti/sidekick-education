@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.RP.A.3-2",
+  "title": "Drop Day: Percent Off",
+  "emoji": "👟",
+  "premise": "It's release day at the sneaker shop. Set every price right before the line gets in.",
+  "idea": "The price of a pair of sneakers is a long bar, and the whole bar is 100%. The child drags a blade to where the sale price ends and cuts, so a percent off is seen as a slice of the bar and not a number of dollars.",
+  "author": "Claude (shell)",
+  "shell": "pricecut"
+}

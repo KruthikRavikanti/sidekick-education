@@ -1,0 +1,9 @@
+{
+  "subskillId": "1.OA.C.5-2",
+  "title": "Goat Climb: Hop Back Down",
+  "emoji": "🏡",
+  "premise": "The goat is up high and wants to go home. Count each hop on the way down!",
+  "idea": "The goat stands on ledge 12 and the child swipes it down, one hop at a time, sending pebbles tumbling. Each hop leaves an arc. The little hut shows up only when the child says stop, so counting 12, 11, 10 as three hops leaves the goat one ledge too high.",
+  "author": "Claude (shell)",
+  "shell": "goatclimb"
+}

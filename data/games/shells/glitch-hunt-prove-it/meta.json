@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.EE.A.4-2",
+  "title": "Glitch Hunt: Prove It",
+  "emoji": "🧲",
+  "premise": "Two expressions look different. Are they secretly the same? Use the tools and prove it.",
+  "idea": "The child turns one expression into another with four tools: swap, deal out, join and pull out. The tiles under it move but their number never changes, so two expressions that look different are proved to be the same by rules and not by testing.",
+  "author": "Claude (shell)",
+  "shell": "glitchhunt"
+}

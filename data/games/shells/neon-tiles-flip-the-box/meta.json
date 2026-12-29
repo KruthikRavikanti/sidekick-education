@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.EE.A.1-2",
+  "title": "Neon Tiles: Flip the Box",
+  "emoji": "👾",
+  "premise": "A box of tiles, a minus beam and a high score to beat. Copy the box, then flip everything in it.",
+  "idea": "The child pulls down copies of a box of tiles and sweeps a minus beam across it. Every tile the beam passes flips, so a beam that stops after the bars leaves the squares as they were, which is the dropped sign. Later the child calls the answer first by pulling bars and squares to the plus or minus side of zero.",
+  "author": "Claude (shell)",
+  "shell": "neontiles"
+}

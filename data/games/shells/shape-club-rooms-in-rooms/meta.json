@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.G.B.4-2",
+  "title": "Shape Club: Rooms in Rooms",
+  "emoji": "🗺️",
+  "premise": "The club has rooms inside rooms. Hang the signs so every shape can find its way in!",
+  "idea": "The child draws the hierarchy as rooms inside rooms, then as wires of light, by hanging the name signs. If the square sign hangs on the front door, only squares can get in and everyone else is stuck outside, which shows why the most general group goes first.",
+  "author": "Claude (shell)",
+  "shell": "shapeclub"
+}

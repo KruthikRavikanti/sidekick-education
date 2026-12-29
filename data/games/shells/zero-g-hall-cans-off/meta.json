@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.NS.A.1-3",
+  "title": "Zero-G Hall: Cans Off",
+  "emoji": "🥨",
+  "premise": "Someone strapped far too many thrusters on the snacks. Pull cans off until the claw can catch them.",
+  "idea": "The cans are on already and each one is a part of the speed. The child pulls cans off. Taking off a can that pushes left makes the thing go more to the right, so 4 - (-3) is seen as 4 + 3. The claw catches only when the speed fits.",
+  "author": "Claude (shell)",
+  "shell": "zerog"
+}

@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.NF.A.1-2",
+  "title": "Worm Choir: End Together",
+  "emoji": "🎵",
+  "premise": "Two big worms sing a duet. Build a little choir, all one size, that ends at the very same moment!",
+  "idea": "Two big worms, 1/2 and 1/3, sing one after the other. The child builds a choir of little worms that are all the same size and must end at the same moment. Only a size that fits both parts lands on both shining lines: five worms of 1/6. Two worms of 1/5, from adding tops and bottoms, stop far too soon.",
+  "author": "Claude (shell)",
+  "shell": "wormchoir"
+}

@@ -1,0 +1,9 @@
+{
+  "subskillId": "1.NBT.C.6-2",
+  "title": "Popcorn Boxes: Mouse and Bear",
+  "emoji": "🐭",
+  "premise": "Mouse has single pieces. You have whole boxes. Do the same trick with tens!",
+  "idea": "Mouse acts out 8 − 5 = 3 with single pieces. Right below, piece over box, the child does the same trick with boxes of ten and gets 80 − 50. Taking 5 pieces instead of 5 boxes barely makes a dent, so the small fact and the big one are seen as the same move.",
+  "author": "Claude (shell)",
+  "shell": "popcornbox"
+}

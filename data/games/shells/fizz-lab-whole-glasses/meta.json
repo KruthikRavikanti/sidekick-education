@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.NF.A.3-3",
+  "title": "Fizz Lab: Whole Glasses",
+  "emoji": "🥤",
+  "premise": "Pour part by part and fill whole glasses. How many parts does it take?",
+  "idea": "Every pour is one unit fraction. Four fourths fill one glass and a cork pops: 4/4 = 1. With glasses that have no marks each pour is one whole, so 3 is 3/1. Then it turns around: the child puts out just enough glasses for 6/3 or 8/4 of fizz, and extra fizz spills.",
+  "author": "Claude (shell)",
+  "shell": "fizzlab"
+}

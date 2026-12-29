@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.NBT.B.5-1",
+  "title": "Candy Factory: Pack a Box",
+  "emoji": "🍬",
+  "premise": "Two candy orders come in at once. A box holds 10. Sweep the candies in, then write the label. Pockets the raccoon takes what is not on it!",
+  "idea": "Adding two-digit numbers with regrouping, by hand. Two orders roll in, each in its own color. The child sweeps loose candies into an open box; the tenth one makes it snap shut and it hops onto the pile of boxes. Then a label rolls out and the child writes the total: boxes are the tens, loose candies the ones. Whatever is not on the label is taken by Pockets the raccoon, so leaving out the new ten (the known slip) costs exactly one box of ten, in plain sight.",
+  "author": "claude-stand-in",
+  "shell": "candy"
+}

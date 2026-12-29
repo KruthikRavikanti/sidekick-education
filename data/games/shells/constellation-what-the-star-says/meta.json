@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.G.A.2-2",
+  "title": "Constellation: What the Star Says",
+  "emoji": "⭐",
+  "premise": "Every star on the graph tells a tiny story. Make the picture match it!",
+  "idea": "One star sits on a graph beside a living picture: a moon flower, a balloon, a tank or a fox on a trail. The child pulls the picture and the time until they show what the star means, and a sentence writes itself in the two colors of the axes: after 2 weeks the flower is 6 cm tall.",
+  "author": "Claude (shell)",
+  "shell": "constellation"
+}

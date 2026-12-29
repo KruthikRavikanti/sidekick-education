@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.NF.B.5-1",
+  "title": "Shrink Ray: Which Door?",
+  "emoji": "🔭",
+  "premise": "Every pet has its own lens. Will it shrink, stay or grow? Send it to the right door!",
+  "idea": "Three pets of 20 cm wait under the ray, each with a lens such as 5/4 or 3/5. Before anything is worked out the child sends each one to a door: under 20, just 20 or over 20. Then the ray goes off, every pet changes to its true new size and walks in, or bonks its head.",
+  "author": "Claude (shell)",
+  "shell": "shrinkray"
+}

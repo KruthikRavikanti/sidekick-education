@@ -1,0 +1,9 @@
+{
+  "subskillId": "1.OA.C.6-1",
+  "title": "Acorn Catapult: Load and Launch",
+  "emoji": "🌰",
+  "premise": "Zip wants the snack in the floating log. Every acorn throws her one step. Park the log where she will land!",
+  "idea": "A basket of acorns hangs over a seesaw with a squirrel on the other end. More acorns drop in, or a jay carries some off, and every acorn left throws her one step farther. The child parks the floating log where she will land, pulls the ring and watches. The basket is two rows of five, and later it has a lid, so knowing the sum is quicker than counting.",
+  "author": "Claude (shell)",
+  "shell": "acorncatapult"
+}

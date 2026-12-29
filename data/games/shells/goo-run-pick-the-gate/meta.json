@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.OA.D.8-1",
+  "title": "Goo Run: Pick the Gate",
+  "emoji": "🏃",
+  "premise": "You know this game from the ads. This one is real! Run the slimes through the right gates to the bus.",
+  "idea": "A two-step story plays out on a road in the sky. The child steers a crowd of slimes through one of two gates for each step: × 4 or + 4, then − 5 or + 5. The crowd really turns into that many, in packs of 6 or with 4 new ones, and then every slime looks for a seat on a bus with just enough seats. Stopping after one step brings 24 slimes to 19 seats, and the bus is squashed flat.",
+  "author": "Claude (shell)",
+  "shell": "goorun"
+}

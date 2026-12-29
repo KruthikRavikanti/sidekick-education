@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.G.A.2-1",
+  "title": "Cardboard Spy: Hide and Dash",
+  "emoji": "📦",
+  "premise": "Agent Carton sneaks through a museum at night. Give him boxes to hide in!",
+  "idea": "The museum floor is a grid. The child reads orders like (3, 5) and (5, 3) and drops a numbered box on each spot, then presses Go and watches Agent Carton dash from spot to spot while the searchlights sweep. If the two numbers were swapped there is no box where he stops, and he has to play a lamp.",
+  "author": "Claude (shell)",
+  "shell": "boxspy"
+}

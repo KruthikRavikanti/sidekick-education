@@ -1,0 +1,9 @@
+{
+  "subskillId": "K.OA.A.4-1",
+  "title": "Firefly Night: Fill the Ten",
+  "emoji": "🌙",
+  "premise": "The lantern shines when all ten spots are full. Catch just enough fireflies!",
+  "idea": "A lantern is a ten frame with some fireflies inside. The child catches a number of fireflies in a leaf net first, then lets them all in at once. Catching as many as are already there sends the extra ones bonking against the glass, so the empty spots are what has to be counted.",
+  "author": "Claude (shell)",
+  "shell": "firefly"
+}

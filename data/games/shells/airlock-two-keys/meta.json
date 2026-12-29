@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.EE.B.4-2",
+  "title": "Airlock: Two Keys",
+  "emoji": "🗝️",
+  "premise": "This hatch has two locks. One wants an equation, one wants plain numbers. Turn both.",
+  "idea": "This airlock needs two keys. One key is the equation the child writes from the story, the other is plain arithmetic. Every move, take away the 20, then share by 5, steps both at once, so the child sees that solving the equation and undoing the story are the same thing.",
+  "author": "Claude (shell)",
+  "shell": "airlock"
+}

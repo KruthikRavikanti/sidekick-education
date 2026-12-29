@@ -1,0 +1,9 @@
+{
+  "subskillId": "K.CC.C.7-1",
+  "title": "Pearl Divers: Counting Rope",
+  "emoji": "🐡",
+  "premise": "Two puffer fish shout two numbers. Dive down the rope to the greater one. Do not trust the big fish!",
+  "idea": "A rope hangs into the deep, with a knot for every counting number. Two puffer fish show two numbers, and the smaller number is often written huge. The child drags the submarine down knot by knot, passing the smaller number first, and stops at the greater or the lesser one. A treasure waits there. At the other one there is only a sock.",
+  "author": "Claude (shell)",
+  "shell": "pearldive"
+}

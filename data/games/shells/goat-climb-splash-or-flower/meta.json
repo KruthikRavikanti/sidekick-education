@@ -1,0 +1,9 @@
+{
+  "subskillId": "1.OA.B.3-3",
+  "title": "Goat Climb: Splash or Flower",
+  "emoji": "💦",
+  "premise": "The same two cards can lead to a flower, or right into the pond!",
+  "idea": "The child fills _ − _ with number cards: where the goat starts and how many ledges it hops down. 8 − 3 ends at a flower on ledge 5. The same cards swapped, 3 − 8, run out of ledges and end in the pond, which is just what a muddy goat needs in the next round.",
+  "author": "Claude (shell)",
+  "shell": "goatclimb"
+}

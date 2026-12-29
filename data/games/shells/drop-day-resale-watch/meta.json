@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.RP.A.3-1",
+  "title": "Drop Day: Resale Watch",
+  "emoji": "📈",
+  "premise": "Resale prices jump all day. Measure each jump and post the percent before the chat does.",
+  "idea": "Two price bars show what a pair was and what it is now. The child hooks a percent tape onto one of them. The tape stretches so that bar is 100%, and the change is laid on it. Hooked on the new price, the same change reads a different percent, so the child sees why the old price is the one to use.",
+  "author": "Claude (shell)",
+  "shell": "pricecut"
+}

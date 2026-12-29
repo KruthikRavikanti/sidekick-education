@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.NF.B.3-1",
+  "title": "Smoothie Bar: Same Size Pours",
+  "emoji": "🥤",
+  "premise": "Two pours go in one glass. How full will it be? Hang the swimmer right at the top!",
+  "idea": "Adding fractions with the same bottom number: two glasses hold 1/5 and 2/5 cup, and the same marks run across both. The child pulls a cord until the marks fit, counts the pieces, hangs a swimmer on the mark where the top will be, and pours both into one glass: the swimmer floats, goes under, or has a long way down. Adding the bottom numbers too (1/5 + 2/5 = 3/10) is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "smoothie"
+}

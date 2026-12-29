@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.NBT.A.2-1",
+  "title": "Shrink Ray: The Zero Hen",
+  "emoji": "🔭",
+  "premise": "Lenses slide the digits. Henrietta the hen lays a 0 in every empty place. How many eggs?",
+  "idea": "The number 47 sits in its places. Every lens slides all digits one place to the left, and then a hen hops along and lays a 0 in each empty place. For 47 x 1,000 she needs three eggs, for 5.6 x 100 only one, and for 3.2 x 10 none: the extra egg rolls away.",
+  "author": "Claude (shell)",
+  "shell": "shrinkray"
+}

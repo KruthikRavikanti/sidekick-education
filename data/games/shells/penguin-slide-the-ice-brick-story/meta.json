@@ -1,0 +1,9 @@
+{
+  "subskillId": "1.OA.A.1-4",
+  "title": "Penguin Slide: The Ice Brick Story",
+  "emoji": "🧱",
+  "premise": "Build the story with ice bricks. The cloud goes where nobody knows the number!",
+  "idea": "The child builds a number sentence out of ice bricks. A cloud brick stands for the number nobody saw, and it can be at the start, in the middle or at the end, just like in the story.",
+  "author": "Claude (shell)",
+  "shell": "penguinslide"
+}

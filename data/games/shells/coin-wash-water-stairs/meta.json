@@ -1,0 +1,9 @@
+{
+  "subskillId": "GA-1-MDR.6.3-2",
+  "title": "Coin Wash: Water Stairs",
+  "emoji": "🦆",
+  "premise": "Each jet shoots water as high as its coin is worth. Line them up so your bath toy can climb!",
+  "idea": "The child drags coins onto water jets, and each jet shoots up exactly as high as its coin is worth. In value order the water makes stairs and a rubber duck walks up. In size order the big nickel gets less water than the tiny dime, the stairs break, and the duck tumbles into a splash.",
+  "author": "Claude (shell)",
+  "shell": "coinwash"
+}

@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.G.A.1-1",
+  "title": "Choreo: Same Pole, New Spot",
+  "emoji": "🪩",
+  "premise": "A rooftop crew dances with glow poles. Set the landing pole to the right length before they arrive.",
+  "idea": "A drone films dancers holding a glow pole made of one lit piece per tile. The child stretches a second pole at the landing place, then the crew really turns, flips or slides into it: only the same length fits, even when the pole leans across fewer tiles.",
+  "author": "Claude (shell)",
+  "shell": "choreo"
+}

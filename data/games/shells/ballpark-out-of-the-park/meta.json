@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.NBT.B.5-2",
+  "title": "Ballpark: Out of the Park",
+  "emoji": "🚀",
+  "premise": "Every zero sends the ball ten times as far. Too many? Hello, moon!",
+  "idea": "The child rounds both factors, multiplies the front digits and pulls the bat one notch for every zero. Each notch is ten times as far: dirt, grass, fence, parking lot, moon. 347 × 26 lands at 9,000, so the answer 90,220 is seen out in the parking lot.",
+  "author": "Claude (shell)",
+  "shell": "ballpark"
+}

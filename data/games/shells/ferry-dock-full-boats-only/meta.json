@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.NBT.B.6-3",
+  "title": "Ferry Dock: Full Boats Only",
+  "emoji": "⛴️",
+  "premise": "Only a full boat may sail. Send them out until the cars left cannot fill one more!",
+  "idea": "A boat with 8 seats waits at the dock and the next cars roll in. When every seat is taken the child swipes it out to sea and the next boat comes. Stop too soon and the boat at the dock is still full, so the child sees that what is left over must be less than one boat holds.",
+  "author": "Claude (shell)",
+  "shell": "ferrydock"
+}

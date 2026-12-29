@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.EE.C.7-4",
+  "title": "Airlock: Clear the Fractions",
+  "emoji": "🚀",
+  "premise": "Half cans, thirds, loose decimals. One booster can make them all whole, if everybody gets it.",
+  "idea": "A canister that is only two thirds full is hard to work with. The child hands a booster like times 3 to every term on both sides, so the fractions turn into whole things, and then solves with cards. A term that was skipped breaks the balance.",
+  "author": "Claude (shell)",
+  "shell": "airlock"
+}

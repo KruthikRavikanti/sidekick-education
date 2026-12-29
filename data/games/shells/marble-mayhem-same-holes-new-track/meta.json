@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.EE.A.3-1",
+  "title": "Marble Mayhem: Same Holes, New Track",
+  "emoji": "🧰",
+  "premise": "The old track adds first, then multiplies. Build a new one that multiplies first and lands the same.",
+  "idea": "The old track, 3(x + 2), adds 2 and then multiplies by 3. The child builds a second track that multiplies first and still drops every marble into the same holes. After × 3 a + 2 is too little, because the 2 was multiplied as well, so 3(x + 2) and 3x + 6 are seen as two roads to the same place.",
+  "author": "Claude (shell)",
+  "shell": "marblemayhem"
+}

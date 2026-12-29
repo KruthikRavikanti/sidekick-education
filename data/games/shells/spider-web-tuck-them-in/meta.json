@@ -1,0 +1,9 @@
+{
+  "subskillId": "GA-3-GSR.6.1-2",
+  "title": "Spider Web: Tuck Them In",
+  "emoji": "🍃",
+  "premise": "Baby spiders sleep on square leaves. Find every corner where the leaf fits.",
+  "idea": "Each baby spider lies on a leaf with a perfect square corner. The child tucks leaves into the corners of twig shapes: in a right angle both edges touch the twigs, in a wide corner there is room to roll out, in a thin corner the leaf pokes through. One shape has no right angle at all.",
+  "author": "Claude (shell)",
+  "shell": "spiderweb"
+}

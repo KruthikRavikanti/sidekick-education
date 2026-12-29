@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.G.B.5-1",
+  "title": "Laser Harp: Angle Pairs",
+  "emoji": "🎤",
+  "premise": "Your harp has strings made of light. Fog hides one of them. Find its angle and strum.",
+  "idea": "Beams of light meet on a straight beam, in a square corner or in an X, all drawn to scale. Fog hides the last string, so the child works out the partner angle, opens a fan of light to it and strums. The fog lifts and the fan fits, spills over the string or leaves a dark slice. Mixing up 90 and 180 is a huge miss they can see.",
+  "author": "Claude (shell)",
+  "shell": "laserharp"
+}

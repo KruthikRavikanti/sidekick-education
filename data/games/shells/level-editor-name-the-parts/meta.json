@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.EE.A.2-2",
+  "title": "Level Editor: Name the Parts",
+  "emoji": "🏷️",
+  "premise": "Deep in the mine, the code lost its name tags. Hang them back and chop it into terms.",
+  "idea": "The code is a row of blocks over a mine full of boxes and coins. The child hangs name tags on the parts and chops the code into terms with a swipe, so a term is a whole piece you can lift out and a coefficient is only the number glued in front of a letter.",
+  "author": "Claude (shell)",
+  "shell": "leveleditor"
+}

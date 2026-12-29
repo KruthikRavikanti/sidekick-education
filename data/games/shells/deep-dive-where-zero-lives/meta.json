@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.NS.C.5-2",
+  "title": "Deep Dive: Where Zero Lives",
+  "emoji": "🌊",
+  "premise": "Every scale in the tower lost its 0. Put it back where it belongs, then switch it on.",
+  "idea": "Each scale lost its 0. The child drags the line of 0 to a mark and switches it on: every reading is then counted from that line. With 0 at the bottom a beach day reads 90 °C and owing 30 dollars reads 0, so the picture itself shows that 0 is a chosen place, not simply nothing.",
+  "author": "Claude (shell)",
+  "shell": "deepdive"
+}

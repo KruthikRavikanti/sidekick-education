@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.NS.A.2-2",
+  "title": "LED Wall: Hang the Lights",
+  "emoji": "💡",
+  "premise": "Every light has a strange number: √5, π, √10. Hang each one over its exact spot before the show.",
+  "idea": "The child hangs lights such as √5 and π over a number line, to the nearest tenth. Then square walls of 5 and 10 roll out from 0 and their edges show where the roots really are. Squaring the spot tells how close it is.",
+  "author": "Claude (shell)",
+  "shell": "ledwall"
+}

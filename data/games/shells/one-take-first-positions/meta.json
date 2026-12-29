@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.F.A.2-2",
+  "title": "One Take: First Positions",
+  "emoji": "🎬",
+  "premise": "Two actors, two scripts written in different ways. Put both on their first mark, then roll.",
+  "idea": "Each actor has a script in another form: a rule, a table, a few words or a graph. The child drags both lifts to their starting floors and gives the star to the higher start. When the film rolls, each lift moves at its own speed and must end in a lit window; a lift that started on its speed number ends up in the dark.",
+  "author": "Claude (shell)",
+  "shell": "onetake"
+}

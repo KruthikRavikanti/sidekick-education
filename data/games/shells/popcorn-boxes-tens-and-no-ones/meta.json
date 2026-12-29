@@ -1,0 +1,9 @@
+{
+  "subskillId": "1.NBT.B.2-3",
+  "title": "Popcorn Boxes: Tens and No Ones",
+  "emoji": "📦",
+  "premise": "Here comes the popcorn! Set out the boxes before it pours, or it will flood.",
+  "idea": "A number of pieces is about to pour. The child sets out empty boxes that hold ten and cups that hold one, then pours. Five boxes catch all of 50 with nothing left over. Five cups catch five pieces and the rest is a popcorn flood, so 5 tens and 5 ones look nothing alike.",
+  "author": "Claude (shell)",
+  "shell": "popcornbox"
+}

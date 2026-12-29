@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.OA.D.9-2",
+  "title": "Light Board: Always Even?",
+  "emoji": "🎚️",
+  "premise": "Why is 4 times any number even? Cut the wall in two, then test it on every number!",
+  "idea": "A wall has 4 rows of bulbs and any width. The child swipes a cut that makes two equal parts, and then the machine stretches the wall to other widths with the cut still in place. A cut between the rows (2 and 2) stays equal every time, so 4 × n is always even. A cut down the middle works for 6 columns and breaks at 7: one example is not a reason. With 3 rows the child hunts for a width that leaves one bulb alone.",
+  "author": "Claude (shell)",
+  "shell": "lightboard"
+}

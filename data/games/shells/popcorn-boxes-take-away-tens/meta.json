@@ -1,0 +1,9 @@
+{
+  "subskillId": "1.NBT.C.6-1",
+  "title": "Popcorn Boxes: Munch the Tens",
+  "emoji": "🎪",
+  "premise": "Hungry friends eat whole boxes. Work out how much popcorn is left!",
+  "idea": "First the child swipes boxes of ten off a shelf to a hungry friend. Then the boxes go into a tent, some get eaten, and the child builds what is left with boxes of ten or single pieces. When the tent opens, 4 small pieces stand under 4 whole boxes, so 4 and 40 can be seen side by side.",
+  "author": "Claude (shell)",
+  "shell": "popcornbox"
+}

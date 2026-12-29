@@ -1,0 +1,9 @@
+{
+  "subskillId": "K.OA.A.2-3",
+  "title": "Penguin Slide: Tell It Again",
+  "emoji": "📖",
+  "premise": "Grandma penguin tells a story. Put her pictures in the book: first, then, now!",
+  "idea": "The child hears a small story and retells it by hanging three pictures in a book: how it started, what happened, and how many there are now. If the picture in the middle shows penguins coming when they left, the end does not fit.",
+  "author": "Claude (shell)",
+  "shell": "penguinslide"
+}

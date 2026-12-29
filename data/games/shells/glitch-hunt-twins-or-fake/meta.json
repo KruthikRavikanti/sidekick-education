@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.EE.A.4-1",
+  "title": "Glitch Hunt: Twins or Fake",
+  "emoji": "👾",
+  "premise": "Two screens should show the same number for every x. One bug is faking it. Catch it on film.",
+  "idea": "Two screens run two expressions for the same x, as walls of glowing pixels. The child slides x and snaps frames as proof. Some fakes match at the first x by luck, so one frame is never enough and the split has to be caught on film.",
+  "author": "Claude (shell)",
+  "shell": "glitchhunt"
+}

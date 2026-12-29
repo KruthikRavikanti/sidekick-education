@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.NBT.B.6-1",
+  "title": "Ferry Dock: Load Every Ferry",
+  "emoji": "⛴️",
+  "premise": "Share the cars so every ferry gets the same. Trucks of 100 first, then buses, then cars!",
+  "idea": "Cars wait as trucks of 100, buses of 10 and single cars. The child gives one of a kind to every ferry at a time and unloads a truck or a bus only when there are too few. The number on each ferry grows by place, so 1,836 shared by 6 reads 306, with nothing on the tens deck, and 36 leaves 1,620 cars honking.",
+  "author": "Claude (shell)",
+  "shell": "ferrydock"
+}

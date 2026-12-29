@@ -1,0 +1,9 @@
+{
+  "subskillId": "1.OA.C.5-1",
+  "title": "Goat Climb: Count On Up",
+  "emoji": "🍎",
+  "premise": "There is an apple on the mountain! Put the goat on a ledge and hop up to it.",
+  "idea": "Two flags stand on a stair of numbered ledges, one for each number. The child puts the goat on a flag and hops it up; starting on the bigger number means fewer hops. Every hop leaves an arc in the air. If the starting ledge is counted as a hop, the goat ends one ledge under the apple.",
+  "author": "Claude (shell)",
+  "shell": "goatclimb"
+}

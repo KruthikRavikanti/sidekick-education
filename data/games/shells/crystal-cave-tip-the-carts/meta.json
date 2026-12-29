@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.NF.B.4-2",
+  "title": "Crystal Cave: Tip the Carts",
+  "emoji": "💎",
+  "premise": "Every mine cart brings the same shards. Pick a rack, tip the carts and light the lamps!",
+  "idea": "Three carts each carry 2 shards of 1/5. The child chooses a rack with 5 slots in a crystal or one with 15, then tips every cart. The shards tumble in at their true size, so 6 of them fill one crystal of 5 and start another: 6/5. In the rack of 15 they rattle, because tipping more carts never makes a shard thinner.",
+  "author": "Claude (shell)",
+  "shell": "crystalcave"
+}

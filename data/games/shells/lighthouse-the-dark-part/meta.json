@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.MD.C.7-2",
+  "title": "Lighthouse: The Dark Part",
+  "emoji": "🌟",
+  "premise": "One light fills part of the corner. Fill the dark part. Do not wake the cat!",
+  "idea": "Walls make a right angle, a straight line or a full circle. One light already fills a part with its size on it, and the child opens a second light to fill exactly what is dark. Adding instead of taking away swings the light past the wall and into the window of a sleeping cat. In later rounds fog hides the dark part, so it has to be worked out.",
+  "author": "Claude (shell)",
+  "shell": "lighthouse"
+}

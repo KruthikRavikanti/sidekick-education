@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.NBT.A.2-1",
+  "title": "Dino Parade: Lava Wheels",
+  "emoji": "🌋",
+  "premise": "Big dinos hatch by the volcano. Turn the stone wheel, and carry the hot balls to the next wheel!",
+  "idea": "Three stone wheels show hundreds, tens and ones. A wheel that reaches 10 glows and gives a hot ball, which the child drags onto the next wheel. After 199 it takes two balls: ten ones make a ten, ten tens make a hundred. Stopping halfway hatches a one hundred one hundred dino, 1100, that falls over.",
+  "author": "Claude (shell)",
+  "shell": "dinoparade"
+}

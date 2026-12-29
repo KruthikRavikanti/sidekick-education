@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.EE.B.8-2",
+  "title": "Ride Gate: Endless Riders",
+  "emoji": "🔎",
+  "premise": "The rule lets in more riders than anyone can count. Find some, even in the tiny spaces.",
+  "idea": "The child moves a rider along a number line and drops every number that passes x > 5. Then all seats must be numbers below 6, so the child zooms in and finds 5.1, 5.2 and 5.3, and later 5.01. There is always room for one more.",
+  "author": "Claude (shell)",
+  "shell": "ridegate"
+}

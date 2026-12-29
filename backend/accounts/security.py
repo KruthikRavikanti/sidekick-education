@@ -79,6 +79,18 @@ class SecurityContext:
         except EmailNotValidError:
             raise AccountError('invalid_email', 'Enter a valid email address.') from None
 
+    def login_allowed(self, email: str):
+        allowed = self.settings.allowed_login_emails
+        return not allowed or email in allowed
+
+    def block_login(self, email: str, method: str):
+        # Its own transaction, so the record is kept when the sign-in is refused.
+        with self.db.transaction() as connection:
+            now = self.clock.now()
+            connection.execute('''INSERT INTO blocked_logins(email,method,first_at,last_at) VALUES (?,?,?,?)
+                ON CONFLICT(email,method) DO UPDATE SET attempts=attempts+1,last_at=excluded.last_at''', (email, method, now, now))
+        raise AccountError('not_found', '404 Not Found', 404)
+
     def validate_password(self, value: str):
         if self.settings.password_policy == 'dev':
             if not value:

@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.OA.B.3-1",
+  "title": "Constellation: Comet Hops",
+  "emoji": "⭐",
+  "premise": "Two comets, two rules. Pull each one along by its own rule and let it land!",
+  "idea": "Two comets start at 0 and each has a rule on its sign. The child pulls a comet along its line and lets it land, three times each, so both patterns grow as trails of arcs. Using one rule for both makes two trails that look the same.",
+  "author": "Claude (shell)",
+  "shell": "constellation"
+}

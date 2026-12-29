@@ -1,0 +1,9 @@
+{
+  "subskillId": "K.NBT.A.1-2",
+  "title": "Firefly Night: Ten Plus Some",
+  "emoji": "🏮",
+  "premise": "Dark flowers are waiting for light. Hang a lantern, then catch the rest!",
+  "idea": "Sixteen sleeping flowers need light, and the sign says 16 = __ + __. The child hangs either a full lantern of ten or a single firefly on the hook, then sweeps more fireflies into a jar. 1 + 6 wakes only 7 flowers and leaves a dark row, so the 1 in 16 has to be the ten.",
+  "author": "Claude (shell)",
+  "shell": "firefly"
+}

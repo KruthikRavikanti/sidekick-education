@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.RP.A.3-4",
+  "title": "Drop Day: Percent of the Wall",
+  "emoji": "📦",
+  "premise": "The stock wall needs its limited boxes marked. Spray the right share before the doors open.",
+  "idea": "The stock is a wall of shoe boxes in ten rows, so each row is 10%. The child sprays boxes with a finger. 30% of a half wall is 15 boxes, while 30 boxes covers more than half of it, so a percent is seen as so many out of every 100.",
+  "author": "Claude (shell)",
+  "shell": "pricecut"
+}

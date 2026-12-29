@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.EE.C.9-2",
+  "title": "Marble Mayhem: Every Marble Home",
+  "emoji": "🔮",
+  "premise": "A marble run on the garage wall. Hang the gates, let go, and watch the numbers change.",
+  "idea": "Each marble carries a number and drops only into the hole of its own number. The child hangs gates such as × 9 and + 6 over the rails, so the track becomes an equation with two variables, p = 9h. A gate that suits only the first marble brings that one home while the others roll off and the cat bats them away.",
+  "author": "Claude (shell)",
+  "shell": "marblemayhem"
+}

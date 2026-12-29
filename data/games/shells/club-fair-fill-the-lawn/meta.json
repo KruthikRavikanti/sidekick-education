@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.SP.A.4-1",
+  "title": "Club Fair: Fill the Lawn",
+  "emoji": "📣",
+  "premise": "The school lawn is a giant two-way table. Hang each number where those kids really stand.",
+  "idea": "Every kid shows two facts, a shirt for the row and a balloon for the column. The child hangs number signs on the lawn, inside or at the ends, and the crowd does the wave: it counts across each row and down each column, so a total hung inside is seen not to add up.",
+  "author": "Claude (shell)",
+  "shell": "clubfair"
+}

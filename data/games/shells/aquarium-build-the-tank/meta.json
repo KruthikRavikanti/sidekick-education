@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.MD.C.5-1",
+  "title": "Aquarium: Build the Tank",
+  "emoji": "🐟",
+  "premise": "A whole family moves in! Pull a glass tank to size: one cube for everybody.",
+  "idea": "Volume as wide times deep times tall: the child picks a sea animal, and its whole family waits in bubbles. The child takes hold of a glass tank and pulls it wide, deep and tall. Any tank with the right number of cubes is right. Then everybody swims in, one in each cube: too small a tank leaves some outside with a suitcase, too big a one stays half empty. Adding the three sides instead of multiplying is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "tank"
+}

@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.EE.A.2-1",
+  "title": "LED Wall: Both Sides of Zero",
+  "emoji": "🎤",
+  "premise": "The stage floor is a number line. Tape every spot where the singer lights up exactly the right wall.",
+  "idea": "The singer walks on a number line and a square wall grows between 0 and her spot. At 7 it has 49 panels, and at −7 it has 49 too, so the child finds both answers of x² = 49 by walking to the other side. With cubes the other side gives −27, so x³ = 27 has only one.",
+  "author": "Claude (shell)",
+  "shell": "ledwall"
+}

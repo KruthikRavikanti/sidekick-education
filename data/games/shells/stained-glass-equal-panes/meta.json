@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.G.A.3-1",
+  "title": "Stained Glass: Equal Panes",
+  "emoji": "🪟",
+  "premise": "The castle hall is dark. Lay lead strips so every mouse gets the same patch of light!",
+  "idea": "The child carries lead strips onto a window. In a box window they stand side by side, in a round window they turn like the hands of a clock. Then the sun comes in and throws each pane on the floor, with a mouse in every patch: unequal panes give one mouse a tiny light.",
+  "author": "Claude (shell)",
+  "shell": "stainedglass"
+}

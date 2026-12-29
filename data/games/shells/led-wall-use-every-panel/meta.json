@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.EE.A.2-2",
+  "title": "LED Wall: Use Every Panel",
+  "emoji": "🎤",
+  "premise": "The truck is full of panels and the doors open soon. Build one perfect square and leave nothing over.",
+  "idea": "A square wall of side 12 uses 12 rows of 12 panels, so the side of 144 is 12. The child pulls the corner, presses Power on, and the panels fill the frame row by row. Half of 144 makes a frame as big as the arena with only two rows lit. Cubes of speakers do the same for cube roots.",
+  "author": "Claude (shell)",
+  "shell": "ledwall"
+}

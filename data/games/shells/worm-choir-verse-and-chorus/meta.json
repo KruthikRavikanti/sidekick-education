@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.NF.B.3-2",
+  "title": "Worm Choir: Verse and Chorus",
+  "emoji": "🎶",
+  "premise": "Worms sing for as long as they are. Fill two logs with worms and hear your own song!",
+  "idea": "Fractions are notes: every worm sings for exactly as long as its fraction. The child lays worms head to tail on two logs, so verse and chorus both last 5/6 but are not copies, changes their notes by tapping them, and then hears the song. A hole in the bar is filled by crickets, a worm that is too long slides off the log.",
+  "author": "Claude (shell)",
+  "shell": "wormchoir"
+}

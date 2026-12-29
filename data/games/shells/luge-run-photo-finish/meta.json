@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.NBT.A.3-2",
+  "title": "Luge Run: Photo Finish",
+  "emoji": "🛷",
+  "premise": "Two sleds stopped far down the track. Zoom in with three cameras. Who went further?",
+  "idea": "The blue sled is already on the ice. The child parks a red sled on three tracks, each one a zoom into a single step of the one above: tenths, hundredths, thousandths. Once both sleds are on the ice, the longer number is easy to see lying behind, and the child spins the sign to > or = or <.",
+  "author": "Claude (shell)",
+  "shell": "luge"
+}

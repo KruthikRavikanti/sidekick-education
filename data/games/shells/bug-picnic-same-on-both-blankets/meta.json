@@ -1,0 +1,9 @@
+{
+  "subskillId": "K.CC.C.6-1",
+  "title": "Bug Picnic: Same on Both Blankets",
+  "emoji": "🐜",
+  "premise": "The bugs want to dance! Give everybody one partner, so nobody is left over.",
+  "idea": "Comparing two groups by matching one to one: one blanket has bugs spread out wide, the other has bugs packed close. The child leads each bug to a partner, sends the extra ones home, or fetches more from the hill, until nobody is left over. Leftover bugs have to dance with a broom or a cactus. Going by how much space a group takes up is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "picnic"
+}

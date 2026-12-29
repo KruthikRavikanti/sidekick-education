@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.MD.C.3-2",
+  "title": "Aquarium: Count the Water",
+  "emoji": "🐢",
+  "premise": "The tank is ready! Everybody gets a cube of water. How many can move in?",
+  "idea": "Volume as the number of unit cubes that fill a solid: the child picks a sea animal, and its whole family waits in bubbles. The child pulls the layers of the tank apart like an accordion, so the hidden cubes show, and pulls a net over as many friends as there are cubes. The cubes that show fill up first, so counting only those leaves empty cubes in the back. Counting only the cubes that show from outside is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "tank"
+}

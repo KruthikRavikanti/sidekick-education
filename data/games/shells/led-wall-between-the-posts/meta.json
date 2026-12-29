@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.NS.A.2-1",
+  "title": "LED Wall: Between the Posts",
+  "emoji": "📏",
+  "premise": "A square wall rolls out from 0 and stops who knows where. Catch its edge between two posts.",
+  "idea": "A wall with an area of 50 rolls out along the floor from 0. Its side is √50. The child sets two posts on whole numbers, presses Power on and watches the edge stop: 7 × 7 is 49 and 8 × 8 is 64, so it stops just past 7. Halving puts the posts where the wall never gets.",
+  "author": "Claude (shell)",
+  "shell": "ledwall"
+}

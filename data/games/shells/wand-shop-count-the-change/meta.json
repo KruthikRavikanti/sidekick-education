@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.NS.B.3-1",
+  "title": "Wand Shop: Count the Change",
+  "emoji": "🪄",
+  "premise": "You paid with big gold coins. Count out the change the shopkeeper owes you.",
+  "idea": "Subtracting a decimal from a whole number as change: the price 2.35 lies on the counter as coins, and the child pulls up copper, silver and gold coins until ten of each fuse and it says 5.00. What was added is the change, 2.65. From round 3 the child makes the change first, and then the price comes down on top to show what both make. Putting the whole number under the last digit, so 5 - 2.35 is worked as 2.35 - 0.05, is the known slip: it leaves loose coins and 4.65.",
+  "author": "claude-stand-in",
+  "shell": "wand"
+}

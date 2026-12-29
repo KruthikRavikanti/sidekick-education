@@ -1,0 +1,9 @@
+{
+  "subskillId": "K.CC.A.1-3",
+  "title": "Popcorn Boxes: Count by Tens",
+  "emoji": "🍿",
+  "premise": "Bear's popcorn cart fills ten at a time. Count by tens and light up the fair!",
+  "idea": "The child pulls a lever and every pull fills one striped box with ten pieces, so the count goes 10, 20, 30 up to 100. Then the wind blows the number tags off and the child hangs them back. A loose piece makes 21, and it looks tiny next to a whole box.",
+  "author": "Claude (shell)",
+  "shell": "popcornbox"
+}

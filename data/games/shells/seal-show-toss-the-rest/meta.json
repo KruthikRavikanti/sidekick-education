@@ -1,0 +1,9 @@
+{
+  "subskillId": "K.OA.A.3-1",
+  "title": "Seal Show: Toss the Rest",
+  "emoji": "🦭",
+  "premise": "Two seals share the balls. One seal has some already. Toss the rest to the other one!",
+  "idea": "The sign says 5 = 3 + ?. One seal balances 3 balls on its nose and the child tosses balls to the other seal until all five are in the show. Five lights fill up in two colors, so the whole and its two parts are seen at once. Too many balls and the tower tips over. The same whole comes back split another way.",
+  "author": "Claude (shell)",
+  "shell": "sealshow"
+}

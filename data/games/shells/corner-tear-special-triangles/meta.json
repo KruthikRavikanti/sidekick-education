@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.G.B.5-2",
+  "title": "Corner Tear: Special Triangles",
+  "emoji": "📐",
+  "premise": "Square corners and matching corners. The straight-line trick still finds the missing ones!",
+  "idea": "Unknown angles in right and isosceles triangles. The child tears the known corners off a paper triangle, lays them on a road and swings the green corner open until the road is flat: 180. The square corner is 90 without being told, and two matching corners swing open together and share what is left. An owl on a skateboard tries the road out. Forgetting the square corner, or giving all that is left to one of two matching corners, is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "corners"
+}

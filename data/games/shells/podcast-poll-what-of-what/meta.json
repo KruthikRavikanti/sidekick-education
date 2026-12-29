@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.SP.B.5-2",
+  "title": "Podcast Poll: 150 What?",
+  "emoji": "🏷️",
+  "premise": "The intern wrote down numbers and nothing else. Finish the report before you read it on air.",
+  "idea": "The child drags cards into three blanks: what was measured, in what unit, and with what tool. A picture shows what listeners at home imagine. Without a unit they guess miles, spoons or years; with the wrong unit the sunflower grows taller than the house.",
+  "author": "Claude (shell)",
+  "shell": "podpoll"
+}

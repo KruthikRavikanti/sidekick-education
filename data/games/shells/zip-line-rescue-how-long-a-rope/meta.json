@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.G.B.7-1",
+  "title": "Zip Line Rescue: How Long a Rope?",
+  "emoji": "🪢",
+  "premise": "Somebody is on the roof again. Run a zip line over the pool, just long enough to reach the landing pad.",
+  "idea": "The Pythagorean theorem at a water park. The tower has 3 × 3 windows, the pool 4 × 4 tiles, and the rope carries a square sail that needs a patch for every one of them. The child pulls the rope out along the ground with a finger. The known slip, adding the sides, just touches the pad, down the wall and over the water, and then it sags into the pool.",
+  "author": "claude-stand-in",
+  "shell": "zip"
+}

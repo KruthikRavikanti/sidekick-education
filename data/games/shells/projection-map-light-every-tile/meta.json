@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.G.A.1-2",
+  "title": "Projection Map: Light Every Tile",
+  "emoji": "💡",
+  "premise": "The plan is tiny. The wall is huge. Find out how many tiles of light it takes to cover the real thing.",
+  "idea": "The child stretches a patch of light until it covers one square of the plan at full size. Then that patch is stamped on every plan square. A patch that is 4 wide and only 1 tall leaves dark strips all over the wall, so it can be seen that area grows by 4 times 4.",
+  "author": "Claude (shell)",
+  "shell": "projection"
+}

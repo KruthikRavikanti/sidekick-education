@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.RP.A.2-1",
+  "title": "Speedrun: One Second Flat",
+  "emoji": "🏁",
+  "premise": "It's speed trial day on the salt flats. Set the laser gate where each racer will be after one second.",
+  "idea": "A bathtub covers 20 meters in 4 seconds. The child drags a laser gate to where it will be at exactly 1 second, then lets it run in real time. At 1.0 the picture freezes, so the unit rate is a place on the road. Dividing the wrong way puts the gate at 0.2, right at the start, and the tub is long gone. One round is dollars per liter and one is a snail that goes less than a meter.",
+  "author": "Claude (shell)",
+  "shell": "speedrun"
+}

@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.RP.A.1-1",
+  "title": "Speedrun: The Full Hour",
+  "emoji": "⏱",
+  "premise": "Endurance day. You only saw a piece of the drive. Build the road for one full hour.",
+  "idea": "A clock face is one whole hour, and a piece of road goes with a piece of the clock. The child lays the same stretch again until the clock is full: 1/2 mile in 1/4 hour takes 4 pieces, so 2 miles per hour. For 2/3 of an hour the stretch is first cut in 2. Multiplying the fractions leaves a tiny stub of road and a clock that has hardly moved.",
+  "author": "Claude (shell)",
+  "shell": "speedrun"
+}

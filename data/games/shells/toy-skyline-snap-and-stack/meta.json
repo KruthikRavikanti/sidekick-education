@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.NBT.B.7-1",
+  "title": "Toy Skyline: Snap and Stack",
+  "emoji": "🏙",
+  "premise": "Mayor Duck is building a toy city. Click the blocks together and find each house number!",
+  "idea": "The floors, rows and bricks of two houses lie in three trays. The child clicks ten bricks into a row and ten rows into a floor, then rolls a number plate whose wheels only hold 0 to 9, so 14 bricks can never be written in one place.",
+  "author": "Claude (shell)",
+  "shell": "toyskyline"
+}

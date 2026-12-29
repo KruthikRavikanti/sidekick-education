@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.NS.A.1-4",
+  "title": "Time Warp: How Far Apart",
+  "emoji": "🎬",
+  "premise": "Two camera drones hover over the film set. Join them with a strip of film that is just long enough.",
+  "idea": "Two drones hover over a number line and the child pulls film from one to the other. Each frame is one meter, so the distance is counted out by hand, and it counts up from 1 whichever way the film is pulled. In the fog only the two numbers are left, so the difference has to be worked out.",
+  "author": "Claude (shell)",
+  "shell": "timewarp"
+}

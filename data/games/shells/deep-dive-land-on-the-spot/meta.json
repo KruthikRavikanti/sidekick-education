@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.NS.C.6-3",
+  "title": "Deep Dive: Land on the Spot",
+  "emoji": "🌊",
+  "premise": "Doors under the sea open only at the exact spot. Park the pods and the boats right on their numbers.",
+  "idea": "The child drives a pod down a scale or a ferry along the coast to numbers such as -3.5 and -1/2. A door opens or an anchor finds treasure only at the exact place; stopping between -3 and -2 meets a locked door, so the part after the whole number is felt as going further from 0.",
+  "author": "Claude (shell)",
+  "shell": "deepdive"
+}

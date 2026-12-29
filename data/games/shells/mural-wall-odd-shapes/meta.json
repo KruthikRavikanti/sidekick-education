@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.G.B.6-1",
+  "title": "Mural Wall: Odd Shapes",
+  "emoji": "🎨",
+  "premise": "The city gave you five odd walls. Cover each one exactly once and buy just enough paint.",
+  "idea": "The child stretches stencil papers over the parts of an odd wall, cuts one in half for a roof, and stops before two papers overlap. Then they order paint for whole walls and pour it: the paint fills the true area, so paying twice for a shared part floods the street and forgetting a part leaves bare wall.",
+  "author": "Claude (shell)",
+  "shell": "muralwall"
+}

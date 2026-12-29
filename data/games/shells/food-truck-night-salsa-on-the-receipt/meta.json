@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.NS.A.3-2",
+  "title": "Food Truck Night: Salsa on the Receipt",
+  "emoji": "🌶️",
+  "premise": "Salsa got on the printer. It hid the sign and the decimal point. Use a quick estimate to put them back.",
+  "idea": "The digits of the answer are right, but the sign and the decimal point are under the salsa. The child rounds the two numbers by tapping them, estimates, then flips the sign and slides the point until a little truck parks near the estimate. An answer with the other sign, or ten times too big, drives off to the other end of the road.",
+  "author": "Claude (shell)",
+  "shell": "foodtruck"
+}

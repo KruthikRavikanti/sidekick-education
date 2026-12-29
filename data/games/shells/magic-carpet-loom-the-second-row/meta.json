@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.NBT.B.5-1",
+  "title": "Magic Carpet Loom: The Second Row",
+  "emoji": "🪡",
+  "premise": "Big carpets, big numbers! Set the reels for each row and watch the carpet fill up.",
+  "idea": "The standard algorithm next to the carpet it stands for: 347 by 26 is 6 rows and 20 rows. The child sets number reels for each row and the strip fills to scale, so 694 in the second row weaves only 2 of the 20 rows and the missing zero is a huge hole.",
+  "author": "Claude (shell)",
+  "shell": "carpetloom"
+}

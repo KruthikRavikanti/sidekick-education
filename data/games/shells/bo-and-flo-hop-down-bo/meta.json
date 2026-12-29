@@ -1,0 +1,9 @@
+{
+  "subskillId": "K.OA.A.5-2",
+  "title": "Bo and Flo: Hop Down, Bo!",
+  "emoji": "🦭",
+  "premise": "Bo hops down the stairs and drops a ball with every hop. Put his pillow where he lands!",
+  "idea": "Bo stands on step 5 with 5 balls and hops down 2. The child slides a pillow to the step where he will land. Counting step 5 as the first hop puts the pillow one step too high, and Bo lands next to it. Zero is a tub of water.",
+  "author": "Claude (shell)",
+  "shell": "boandflo"
+}

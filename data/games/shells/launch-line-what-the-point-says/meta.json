@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.RP.A.2-4",
+  "title": "Launch Line: What the Point Says",
+  "emoji": "🛰",
+  "premise": "Every glowing drone is a message. Read it, then act it out at the rooftop stand.",
+  "idea": "A drone hangs on the price line. The child sets the stand to what the point says: how many pounds, how many dollars. Set (1, 2.5) as 2.5 pounds for 1 dollar and a second drone shows up far off the line. (0, 0) means an empty stand and nothing to pay.",
+  "author": "Claude (shell)",
+  "shell": "launchline"
+}

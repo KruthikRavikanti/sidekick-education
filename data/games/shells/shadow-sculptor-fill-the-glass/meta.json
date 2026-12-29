@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.MD.C.5-2",
+  "title": "Shadow Sculptor: Fill the Glass",
+  "emoji": "🧊",
+  "premise": "A crowd of cubes wants to stand in the glass. Pull it to the right size, then let them in!",
+  "idea": "The floor of a glass is given, square by square, and so is the number of cubes. The child pulls the glass up in 3D and lets the cubes rain in: one full layer is all the squares of the floor. Use only one side of the floor and the glass is far too tall, use too few layers and the rest must stay outside.",
+  "author": "Claude (shell)",
+  "shell": "shadowsculpt"
+}

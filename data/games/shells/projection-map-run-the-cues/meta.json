@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.G.A.4-2",
+  "title": "Projection Map: Run the Cues",
+  "emoji": "📽️",
+  "premise": "Write the cue list: zoom, slide, turn, flip. Then run the show and see if the light lands on the paint.",
+  "idea": "The child writes a short program of cues and runs it. The light then does each cue in turn and lands on the paint or beside it. With only a slide it reaches the right spot at the old size, so the missing dilation is plain to see. Any list that lands is right.",
+  "author": "Claude (shell)",
+  "shell": "projection"
+}

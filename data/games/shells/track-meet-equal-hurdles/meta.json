@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.SP.B.4-2",
+  "title": "Track Meet: Equal Hurdles",
+  "emoji": "📊",
+  "premise": "Runners drop from the gate into bins. Set the hurdles so that every bin is fair.",
+  "idea": "The child drags hurdles along the number line until every bin is equally wide, and then the runners fall in and stack into touching bars. In other rounds the bins are set and the child raises each bar, with a runner right on an edge. A bin that is twice as wide visibly swallows more runners.",
+  "author": "Claude (shell)",
+  "shell": "trackmeet"
+}

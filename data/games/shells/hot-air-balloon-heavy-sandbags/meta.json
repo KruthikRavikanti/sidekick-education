@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.NS.A.1-2",
+  "title": "Hot Air Balloon: Heavy Sandbags",
+  "emoji": "🎈",
+  "premise": "Parcels for the canyon town! A little balloon is +1 and lifts you. A sandbag is −1 and sinks you.",
+  "idea": "Adding positive and negative numbers as delivering parcels in a canyon town with a door for every height: the child ties on little balloons (+1) or hangs on sandbags (−1) by hand, and the town slides by one door for each. Moving the wrong way for a negative number, so 3 + (−5) ends at 8 is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "balloon"
+}

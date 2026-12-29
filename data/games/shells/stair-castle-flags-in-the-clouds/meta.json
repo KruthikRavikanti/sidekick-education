@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.OA.C.5-2",
+  "title": "Stair Castle: Flags in the Clouds",
+  "emoji": "🚩",
+  "premise": "Some towers are hiding in the clouds. Will they be odd or even? Hang the flags first, then look!",
+  "idea": "Every tower is built two bricks wide, so an even number ends flat and an odd number ends in a point. The rule never says so, but the tops make a pattern of their own. The child hangs even or odd flags on towers that are still hidden in clouds, then the clouds blow away. 3, 7, 11, 15 stays pointy forever; 1, 4, 7, 10 takes turns; 3, 6, 12 turns flat and stays flat.",
+  "author": "Claude (shell)",
+  "shell": "staircastle"
+}

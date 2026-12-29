@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.EE.C.8-1",
+  "title": "One Take: Both in the Frame",
+  "emoji": "🎬",
+  "premise": "Two window lifts pass on a hotel wall in the rain. You get one take to film the hand-over.",
+  "idea": "The child directs a film: a camera is set on a floor (y) and a flash at a second (x), then Action. Two lifts move by their rules, draw their own lines and are photographed. With only the right second the camera shows a pigeon on the ground floor, so the solution is felt as one point with two numbers. Later the lines stay hidden until the film runs.",
+  "author": "Claude (shell)",
+  "shell": "onetake"
+}

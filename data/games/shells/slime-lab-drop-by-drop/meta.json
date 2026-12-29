@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.NBT.B.7-3",
+  "title": "Slime Lab: Drop by Drop",
+  "emoji": "💧",
+  "premise": "Slime comes in tiny drops. Size a pouch, then fill pouches until the tubes are empty!",
+  "idea": "Slime sits in test tubes of ten drops, and a drop is 0.1 of a liter. The child slides over the drops to size one pouch and then fills pouches until the tubes are empty. 7.2 is 72 drops and 0.8 is 8 drops, so 9 pouches come out. A child who loses the point makes a pouch of 8 whole tubes, and all the slime cannot fill even one. One round shares 4.8 among 4 pouches, and one uses drops of 0.01.",
+  "author": "Claude (shell)",
+  "shell": "slimelab"
+}

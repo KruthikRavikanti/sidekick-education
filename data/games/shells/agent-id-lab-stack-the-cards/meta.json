@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.NBT.A.3-1",
+  "title": "Agent ID Lab: Stack the Cards",
+  "emoji": "🪪",
+  "premise": "Every agent has a secret number. Stack the see-through cards to make it!",
+  "idea": "The child hears a number in words and drags see-through cards (300, 50, 2) onto a light table. On top of each other they read 352. Next to each other they read 30,052, which is the slip, and the badge shows it at once.",
+  "author": "Claude (shell)",
+  "shell": "agentcards"
+}

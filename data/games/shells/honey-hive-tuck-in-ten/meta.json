@@ -1,0 +1,9 @@
+{
+  "subskillId": "1.NBT.C.4-4",
+  "title": "Honey Hive: Tuck In Ten",
+  "emoji": "🍯",
+  "premise": "Some bees will not go to bed. Send them in, and pull a blanket over every ten!",
+  "idea": "The bees that are still up fly to their beds. A comb has ten beds, so after ten the next ones pile up on top. The child pulls a blanket over the full comb, it slides over to the tens, and the bees that are left start a new comb. 36 + 8 is seen as 36 + 4 + 4.",
+  "author": "Claude (shell)",
+  "shell": "honeyhive"
+}

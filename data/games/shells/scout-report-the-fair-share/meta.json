@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.SP.A.3-1",
+  "title": "Scout Report: The Fair Share",
+  "emoji": "📋",
+  "premise": "The Midnight League needs players. Boil every rookie down to one honest number and sign the team.",
+  "idea": "A player's games are balls standing on a glass beam that really tips. Round 1 is only the pivot: slide it until the beam is level (the mean). In round 2 a flag drops in once it is level, for the tallest stack (the mode). Then the child builds games with a given mean where that score never happened. Putting the pivot under the most common score makes the beam crash to one side.",
+  "author": "Claude (shell)",
+  "shell": "scoutreport"
+}

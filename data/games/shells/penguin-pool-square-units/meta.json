@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.MD.C.5-1",
+  "title": "Penguin Pool: Square Units",
+  "emoji": "🧊",
+  "premise": "Dig pools out of the ice! Each square of ice is one square unit. How much floor is inside?",
+  "idea": "The child rubs squares out of the ice. Each one is 1 unit long, 1 unit wide and 1 square unit of area. The pool is two squares wide from the start, so a pool of area 6 is only 3 units long: a child who thinks area is length digs 6 long and gets 12. In two rounds a long thin pool has to be matched by a short one.",
+  "author": "Claude (shell)",
+  "shell": "penguinpool"
+}

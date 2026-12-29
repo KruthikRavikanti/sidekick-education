@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.SP.A.3-1",
+  "title": "Hype Index: Call the Price",
+  "emoji": "📣",
+  "premise": "The model knows what a pair will sell for. Drop the ticket in the right slot and build the number.",
+  "idea": "The model is written on the wall with two empty slots. The child drags a ticket into the slot it belongs in, which switches on a laser at that hype or that price, and then builds a tower from the start and the steps. In the wrong slot the laser lands somewhere silly.",
+  "author": "Claude (shell)",
+  "shell": "hypeindex"
+}

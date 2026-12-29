@@ -1,0 +1,9 @@
+{
+  "subskillId": "1.G.A.1-1",
+  "title": "Teach Bobo: What Is a Triangle?",
+  "emoji": "👾",
+  "premise": "Baby monster Bobo thinks all triangles are red. You are his teacher! Feed him shapes, then test him.",
+  "idea": "Bobo has seen one red triangle, so he believes a triangle is always red, big and pointing up. The child is the teacher: feeding him a small blue upside-down one makes those ideas pop out of his thought bubble, and only 3 sides and closed stay. Then he takes a test alone and does exactly what he was taught, so more of the same leaves him sending good triangles away.",
+  "author": "Claude (shell)",
+  "shell": "teachbobo"
+}

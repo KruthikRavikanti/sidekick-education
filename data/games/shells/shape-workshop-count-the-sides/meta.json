@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.G.A.1-2",
+  "title": "Shape Workshop: Count the Sides",
+  "emoji": "🔷",
+  "premise": "Stretch a band round the pegs and make a shape pet!",
+  "idea": "Building shapes with a given number of sides: a pegboard and a stretchy band. A robot asks for a pet with 3, 4, 5 or 6 sides and the child taps pegs to stretch the band into one. Any shape with that many sides is right. After a miss the robot counts the sides out loud. The game opens with free play on the board. Miscounting the sides is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "shapes"
+}

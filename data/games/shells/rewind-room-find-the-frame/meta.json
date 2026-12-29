@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.NBT.A.2-3",
+  "title": "Rewind Room: Find the Frame",
+  "emoji": "🎞️",
+  "premise": "Did he forget a jump? Rewind the film jump by jump and catch it!",
+  "idea": "A film of 731 − 256 has four frames and three jumps: 200, 50 and 6. The child rewinds jump by jump, which means adding each one back. Where 531 + 50 does not give 531, the star forgot to jump. The child cuts the film there and shoots that frame again.",
+  "author": "Claude (shell)",
+  "shell": "rewindroom"
+}

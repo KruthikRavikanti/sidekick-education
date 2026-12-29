@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.MD.A.1-1",
+  "title": "Wizard Kitchen: Slide the Snake",
+  "emoji": "🍲",
+  "premise": "Same snake, other units! Slide the digits, cook it and see how long the snake comes out.",
+  "idea": "The digits of 3.5 sit in their places and the child swipes them toward bigger or smaller places while the point stays put. Then the pot cooks a snake of that length and lays it beside the one that was ordered: 350 cm matches, 0.035 cm is shorter than an ant, and 3,500 cm runs out of the kitchen.",
+  "author": "Claude (shell)",
+  "shell": "wizardkitchen"
+}

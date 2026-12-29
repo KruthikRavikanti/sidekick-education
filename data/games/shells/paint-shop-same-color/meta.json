@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.RP.A.3-1",
+  "title": "Paint Shop: Same Color, Bigger Pot",
+  "emoji": "🎨",
+  "premise": "Norman the chameleon would like to vanish. Paint each wall exactly his color, whatever size the pot is.",
+  "idea": "Equivalent ratios: Norman the chameleon is one color, made from a recipe of two paints. The child tips real cans over a glass pot (one glug is one scoop), stirs with a finger and paints the wall. The scoops line up in batches, which is the ratio table. The same recipe hides him, only his eyes and hat are left. Adding the same amount to both paints is the known slip, and it leaves him in plain sight.",
+  "author": "claude-stand-in",
+  "shell": "mixer"
+}

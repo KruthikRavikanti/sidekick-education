@@ -1,0 +1,9 @@
+{
+  "subskillId": "K.OA.A.4-2",
+  "title": "Hide and Squeak: Ten Mice",
+  "emoji": "🧀",
+  "premise": "Ten mice live here, but you only see some of them. Put out one cheese for each hiding mouse!",
+  "idea": "Ten mice live in a moonlit room. Some stand on the rug and the rest giggle out of sight. The child counts up from the ones in view to 10 and puts out that many pieces of cheese. Then the hidden mice pop up and each one takes a piece, so a guess leaves a mouse with none or a piece left over.",
+  "author": "Claude (shell)",
+  "shell": "mousehide"
+}

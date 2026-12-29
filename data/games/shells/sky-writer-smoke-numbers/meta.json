@@ -1,0 +1,9 @@
+{
+  "subskillId": "K.CC.A.3-2",
+  "title": "Sky Writer: Smoke Numbers",
+  "emoji": "✈️",
+  "premise": "Write big numbers in the sky with smoke. The whole valley is watching!",
+  "idea": "Drag a little plane from dot to dot and its smoke writes the numeral. If 17 comes out as 71, or a 3 comes out turned around, the crowd on the hill reads out what it really says.",
+  "author": "Claude (shell)",
+  "shell": "skywriter"
+}

@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.NF.A.2-2",
+  "title": "Tightrope Circus: Hop to the Fraction",
+  "emoji": "🩰",
+  "premise": "Ella hops from 0. Each hop is one equal space. Stop her at the right fraction!",
+  "idea": "A fraction is a number of equal hops from 0. The child lets Ella hop and stops her at three fourths; saying \"one\" at 0 leaves her a hop short. Later the child ties the knots first, and one rope is 2 long, so five fourths lies past 1.",
+  "author": "Claude (shell)",
+  "shell": "tightrope"
+}

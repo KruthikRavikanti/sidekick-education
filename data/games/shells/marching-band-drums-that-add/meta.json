@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.OA.C.4-2",
+  "title": "Marching Band: Drums That Add",
+  "emoji": "🥁",
+  "premise": "The band is fast asleep. One drum wakes one row. Hang the right drums and march!",
+  "idea": "The child hangs numbered drums on a pole and builds an addition sentence. Each drum calls one row and wakes that many mice, so 3 rows of 4 needs 4 + 4 + 4. With 3 + 4 one mouse sleeps in row one and the whole third row never wakes up.",
+  "author": "Claude (shell)",
+  "shell": "marchingband"
+}

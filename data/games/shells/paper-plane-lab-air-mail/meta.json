@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.SP.B.4-1",
+  "title": "Paper Plane Lab: Air Mail",
+  "emoji": "✉️",
+  "premise": "Three paper planes, one important letter. Test them, watch where they land, and pick the one you trust.",
+  "idea": "The child flicks three paper planes and every landing sticks in the floor, so the floor becomes three dot plots. One plane has a dream first throw, one is steady but lands in the wrong place, one has the right middle and a small spread. Then five real letters fly and the choice plays itself out.",
+  "author": "Claude (shell)",
+  "shell": "planelab"
+}

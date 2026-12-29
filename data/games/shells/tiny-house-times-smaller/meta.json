@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.OA.A.1-1",
+  "title": "Tiny House: Times Smaller",
+  "emoji": "🏠",
+  "premise": "A tiny family lives under Gran's floor! Pull each tiny thing to just the right size.",
+  "idea": "Times as many as a length: the big thing is 5 times as long as the tiny copy, and the child pulls the tiny one bigger or smaller with a finger, then 5 copies of it march along the big one. Round 1 shows the 5 equal parts. Too short and the neighbor runs off the end, too long and the copies break through the wall. Reading \"5 times as long\" as \"5 longer\", so a big 20 gives a tiny 15 is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "tiny"
+}

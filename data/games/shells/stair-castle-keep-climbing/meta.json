@@ -1,0 +1,9 @@
+{
+  "subskillId": "GA-1-PAR.3.2-2",
+  "title": "Stair Castle: Keep Climbing",
+  "emoji": "🧱",
+  "premise": "The stairs stop too soon! Build the next towers so Dot can keep hopping, up or down.",
+  "idea": "A new tower starts as a copy of the last one. The child puts one brick on top, or knocks one off: a 1, a 2, a 5 or a 10. After 5, 10, 15 only the 5-brick keeps the steps even. Adding ones makes a tiny step, and Dot trips over it.",
+  "author": "Claude (shell)",
+  "shell": "staircastle"
+}

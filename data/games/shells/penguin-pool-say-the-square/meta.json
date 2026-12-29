@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.MD.C.6-2",
+  "title": "Penguin Pool: Say the Square",
+  "emoji": "🪧",
+  "premise": "Every floor needs a sign. Lay the tiles, then hang the number and the right words!",
+  "idea": "A tile shows how long its sides are: 1 foot, 1 inch, 1 centimeter or 1 meter, next to a thing of that size. The child lays the floor row by row and hangs words on a sign. A sign without the word square gets a red line under the floor: that is what 12 feet would be.",
+  "author": "Claude (shell)",
+  "shell": "penguinpool"
+}

@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.MD.B.2-1",
+  "title": "Beetle Museum: Nectar Night",
+  "emoji": "🍯",
+  "premise": "Who drank how much nectar? Cut the line, hang the tags and line up the cups before sunrise.",
+  "idea": "Beetles drank fractions of a cup. The child makes the line plot from nothing: cuts the line in half again and again until every amount has a mark, hangs the tags and lines up the cups. Putting 1/2, 1/4, 1/8 in that order is the known slip, and the nectar in a long tube shows that 1/8 is the smallest.",
+  "author": "Claude (shell)",
+  "shell": "beetlemuseum"
+}

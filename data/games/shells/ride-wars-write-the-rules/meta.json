@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.EE.C.8-4",
+  "title": "Ride Wars: Write the Rules",
+  "emoji": "🧾",
+  "premise": "The boss only talks in stories. Turn each one into two rules, and the street acts them out.",
+  "idea": "The child drags the numbers of a story into two rules, one that counts rides and one that counts dollars, and the street fills with exactly what the rules say. Then bikes are swapped for vans, one at a time, until the money fits. Mixed-up totals make a silly street.",
+  "author": "Claude (shell)",
+  "shell": "ridewars"
+}

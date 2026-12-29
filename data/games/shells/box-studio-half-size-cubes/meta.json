@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.G.A.2-1",
+  "title": "Box Studio: Half-Size Cubes",
+  "emoji": "🧊",
+  "premise": "Some boxes are two and a half units long. Find the cubes that pack them with no empty strip.",
+  "idea": "The child picks a cube size and stacks rows along, back and up inside a glass box drawn to scale. Whole cubes leave a thin strip or poke out of the top; half-size cubes fill every corner. Counting them shows that 8 half-size cubes are one whole cube.",
+  "author": "Claude (shell)",
+  "shell": "boxstudio"
+}

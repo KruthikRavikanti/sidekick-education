@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.NBT.A.1-1",
+  "title": "Mountain Road: Nearest Hundred",
+  "emoji": "⛰️",
+  "premise": "Bigger hills, muddy valleys at the hundreds! Put the hay where the car will roll.",
+  "idea": "Rounding to the nearest hundred as rolling downhill: the road is a number line with a valley at every hundred and a hilltop at every fifty. The child drives the car to a three-digit number with a finger, then drags a bale of hay into the valley where it will roll. A right guess is a soft landing, a miss is a splash in the mud. A car right on the hilltop is pushed forward by a goat, because halfway rounds up. From round 3 the hills are hidden in clouds. Rounding down when the number is at or past the halfway point is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "hills"
+}

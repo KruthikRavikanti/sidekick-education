@@ -1,0 +1,9 @@
+{
+  "subskillId": "K.CC.B.4-2",
+  "title": "Duck Pond Hats: Cookie Count",
+  "emoji": "🍪",
+  "premise": "Frog bakes one cookie for each duck. Count the ducks with hats, then show him how many!",
+  "idea": "The child counts the ducks by giving each a numbered hat. Then one hat has to tell the frog baker how many ducks there are. He bakes just as many cookies as the hat says, so sending hat 1 leaves nearly everybody hungry, and only the last number feeds them all.",
+  "author": "Claude (shell)",
+  "shell": "duckhats"
+}

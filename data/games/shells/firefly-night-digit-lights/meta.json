@@ -1,0 +1,9 @@
+{
+  "subskillId": "1.NBT.B.2-2",
+  "title": "Firefly Night: Digit Lights",
+  "emoji": "🌟",
+  "premise": "Two digits glow in the sky. Give each one the light it is worth!",
+  "idea": "The digits of 15 hang in the night sky, one over a lantern and one over a jar. The child sweeps fireflies under each digit to show what it is worth: ten under the 1, five under the 5. One firefly under the 1 lights up 6, not 15. In 11 the two 1s look the same and are not worth the same.",
+  "author": "Claude (shell)",
+  "shell": "firefly"
+}

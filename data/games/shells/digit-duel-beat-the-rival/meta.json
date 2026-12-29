@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.NBT.A.4-1",
+  "title": "Digit Duel: Beat the Rival",
+  "emoji": "🏆",
+  "premise": "Rex the dinosaur sends a number into the ring. Build a bigger one and he gets a pie!",
+  "idea": "Comparing three-digit numbers by hundreds, then tens, then ones: the child drags digit cards onto mats, one for each place, to beat Rex, whose number is the second best the cards can make. Then the cards bump place by place, the biggest place first. Same digits bounce back, the first place that is not the same decides it, and the smaller places fall asleep. One round is a limbo round where the lowest number wins. Putting a big digit in a place that is worth less is the known slip.",
+  "author": "Claude (shell)",
+  "shell": "duel"
+}

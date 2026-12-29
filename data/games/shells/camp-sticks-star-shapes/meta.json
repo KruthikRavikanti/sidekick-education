@@ -1,0 +1,9 @@
+{
+  "subskillId": "1.G.A.1-2",
+  "title": "Camp Sticks: Star Shapes",
+  "emoji": "🌟",
+  "premise": "Draw lines from star to star. Close the shape and a star friend wakes up!",
+  "idea": "The child draws in the night sky by dragging from star to star. Any closed shape with the right number of straight sides wins, so long thin and tilted triangles count too. If the last line does not go back to the start, star dust leaks out of the open ends and nobody wakes up.",
+  "author": "Claude (shell)",
+  "shell": "campsticks"
+}

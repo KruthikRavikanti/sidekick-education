@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.NBT.A.1-2",
+  "title": "Shrink Ray: Slab, Strip, Crumb",
+  "emoji": "🔭",
+  "premise": "A slab of fudge, a thin strip, a tiny crumb. Pick the lens that makes just the right bite!",
+  "idea": "One whole fudge is a big square slab, 0.1 is a strip and 0.01 is a crumb, all drawn to scale. A lens for one tenth turns 6 strips into 6 crumbs, so 1/10 of 0.6 is 0.06; the other lens makes it ten times bigger and a monster slab fills the plate.",
+  "author": "Claude (shell)",
+  "shell": "shrinkray"
+}

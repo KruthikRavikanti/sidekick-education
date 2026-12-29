@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.NF.B.7-3",
+  "title": "Slime Lab: Jar Orders",
+  "emoji": "🫙",
+  "premise": "Orders are pouring in! Read each one, set out the jars, and use up every drop of slime.",
+  "idea": "Each order is a short story. Sometimes it gives the size of a jar and asks how many, and sometimes it gives how many and asks the size. The child sets both with swipes and pours. Jars are drawn as true slices of a tub and keep the color of the tub they came from, so 3 tubs in 1/4 jars is seen as 4, 4 and 4. Multiplying sets out 3 jars, which hold only 3/4 of one tub, and Blurp drinks the rest.",
+  "author": "Claude (shell)",
+  "shell": "slimelab"
+}

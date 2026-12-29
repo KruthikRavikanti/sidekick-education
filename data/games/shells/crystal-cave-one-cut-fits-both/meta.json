@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.NF.A.1-1",
+  "title": "Crystal Cave: One Cut Fits Both",
+  "emoji": "💎",
+  "premise": "Two crystals, two shard sizes. Turn the wheel to find light cuts that fit them both!",
+  "idea": "Two crystals, 2/3 and 1/4 of the same whole, lie under one set of light beams. The child turns a brass wheel to add cuts. Four cuts match the fourths but slice past the edge of 2/3, which gets a red ring; with 12 both edges are hit and the shards read 8/12 and 3/12.",
+  "author": "Claude (shell)",
+  "shell": "crystalcave"
+}
