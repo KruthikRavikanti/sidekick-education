@@ -7,6 +7,7 @@ import { BookOpen, ChevronLeft, MessageCircle, Play, Users } from "lucide-react"
 import { AccountShell, Avatar } from "./account-ui";
 import { RequireMode, useAccountSession } from "./account-session";
 import { KeepPracticing, startNextGame } from "./keep-practicing";
+import { PracticeCard, SentPuzzles, usePracticeHome } from "./practice/home";
 import { WorksheetReader } from "./worksheet-reader";
 import { finishTour } from "./tour";
 
@@ -14,6 +15,7 @@ function KidContent() {
   const { session } = useAccountSession();
   const child = session!.activeKid!;
   const router = useRouter();
+  const puzzles = usePracticeHome();
   const [finding, setFinding] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const controller = useRef<AbortController | null>(null);
@@ -66,6 +68,7 @@ function KidContent() {
       </section>
       <KeepPracticing />
       <div className="kid-actions">
+        <SentPuzzles home={puzzles} />
         <Link
           className="kid-action-card homework-action"
           data-tour="upload"
@@ -82,6 +85,7 @@ function KidContent() {
             ↗
           </span>
         </Link>
+        <PracticeCard home={puzzles} />
       </div>
       <section className="kid-chat-placeholder">
         <MessageCircle size={20} aria-hidden="true" />

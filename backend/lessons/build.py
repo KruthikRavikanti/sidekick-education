@@ -16,6 +16,7 @@ still applies to the lesson that uses it.
 """
 import asyncio
 import copy
+import re
 import tempfile
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -54,6 +55,12 @@ class LessonResult:
         return self.outcome == 'built'
 
 
+# Goes in the brief of a lesson made from practice puzzles, so the writer and the second reader know where the problem is from.
+PRACTICE_NOTE = ('This problem comes from a set of practice puzzles the child did on the screen, not from a page of schoolwork. Everything in the instructions '
+                 'holds, but say "your puzzle" where they say "your page". Never mention a page, a worksheet, homework or paper.')
+PRACTICE_START = ' The child has not seen this problem before: it is a new one on the same skill, to work out together. Never say it is one they did.'
+
+
 def prepare(script, brief):
     """The writer's script with the parts code owns put in: its id, the child's own answer and the right answer
     (copied from the brief, so they cannot be changed), and the answer key's arithmetic among the facts."""
@@ -72,6 +79,13 @@ def prepare(script, brief):
     else:
         source.pop('open', None)
     source.setdefault('problem', str(brief['item'].get('problem', ''))[:120])
+    if brief.get('practice'):
+        # Made from practice puzzles on the screen: there is no page of the child's to point at.
+        number = re.fullmatch(r'puzzle (\d+)', str(brief['item'].get('n') or ''))
+        source['label'] = f'Puzzle {number[1]} from your practice' if number else 'From your practice'
+        for part in lesson['parts']:
+            if isinstance(part, dict) and part.get('name') == 'Your page':
+                part['name'] = 'Your puzzle'
     lesson['source'] = source
     facts = [str(fact) for fact in lesson.get('facts') or [] if isinstance(fact, (str, int, float))]
     if brief['item'].get('check') and brief['item']['check'] not in facts:
@@ -170,6 +184,8 @@ async def build_lesson(found, adapter, voice, *, robot=run_robot, review=True, l
         return result
     brief, kit_md = picked['target'], picked['kit_md']
     brief.pop('kid', None)   # the grade is in the skill; nothing else about the child is needed
+    if found.get('practice'):
+        brief['practice'] = PRACTICE_NOTE + (PRACTICE_START if brief.get('mode') == 'from_start' else '')
     result.brief = brief
     shown = ['write'] + list(brief['pieces']['suggested'])
 

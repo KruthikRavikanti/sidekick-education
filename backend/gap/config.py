@@ -10,6 +10,8 @@ from zoneinfo import ZoneInfo
 class LearningConfig:
     timezone: str = 'America/New_York'
     homework_errors_for_support: int = 1
+    # The same for one finished set of practice puzzles (backend/practice).
+    practice_errors_for_support: int = 1
     # Correct answers, with none incorrect, that a later upload needs to count toward closing a gap.
     correct_to_close_gap: int = 2
     # With no gap open: different days on which a game on the skill was done well without hints.

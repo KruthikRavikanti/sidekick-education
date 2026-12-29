@@ -1,6 +1,6 @@
 """Lessons a child can watch: the card on their results page, the lesson page, and the record that it was finished.
 
-A lesson belongs to one child and one upload. Finishing one is kept for the family's history and changes
+A lesson belongs to one child and one upload, or one finished set of practice puzzles. Finishing one is kept for the family's history and changes
 nothing else: it never moves a skill's status and creates no evidence about the child's work.
 """
 import hmac
@@ -111,7 +111,8 @@ def _owned(conn, security, kid_id, lesson_id, active):
 def lesson_view(security, kid_id, lesson_id, active):
     with security.db.transaction() as conn:
         lesson = _owned(conn, security, kid_id, lesson_id, active)
-        return dict(**_card(conn, lesson), uploadId=lesson['upload_id'], messageToken=lesson['message_token'], frameVersion=lesson['frame_version'])
+        return dict(**_card(conn, lesson), uploadId=lesson['upload_id'], practiceTestId=lesson['practice_test_id'], skillId=lesson['subskill_id'],
+                    messageToken=lesson['message_token'], frameVersion=lesson['frame_version'])
 
 
 def lesson_frame(security, kid_id, lesson_id, active):
@@ -176,7 +177,9 @@ def history(security, kid_id, active):
             last = views[-1] if views else None
             turns = [turn for turn in (library.decode(last['turns_json'], []) or []) if isinstance(turn, dict)] if last else []
             script = library.decode(row['lesson_json'], {}) or {}
+            practiced = conn.execute('SELECT finished_at FROM practice_tests WHERE id=?', (row['practice_test_id'],)).fetchone() if row['practice_test_id'] else None
             out.append(dict(**_card(conn, row), createdAt=row['created_at'], uploadId=row['upload_id'],
+                            practiceTestId=row['practice_test_id'], practicedAt=practiced['finished_at'] if practiced else None,
                             fromRightAnswer=bool((script.get('source') or {}).get('right')), fromUnanswered=bool((script.get('source') or {}).get('open')),
                             watched=len(views), lastWatchedAt=last['created_at'] if last else None,
                             fromStart=bool(last['whole']) if last else False, minutesWatched=round(last['ms'] / 60000) if last else 0,
@@ -188,7 +191,7 @@ def parent_lesson(security, kid_id, lesson_id, active):
     """One of the child's lessons, for a parent to watch."""
     with security.db.transaction() as conn:
         lesson = _parent_lesson(conn, security, kid_id, lesson_id, active)
-        return dict(**_card(conn, lesson), uploadId=lesson['upload_id'], frameVersion=lesson['frame_version'])
+        return dict(**_card(conn, lesson), uploadId=lesson['upload_id'], practiceTestId=lesson['practice_test_id'], frameVersion=lesson['frame_version'])
 
 
 def parent_frame(security, kid_id, lesson_id, active):

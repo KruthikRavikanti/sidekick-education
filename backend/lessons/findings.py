@@ -192,6 +192,14 @@ def key_request(findings, refs=None):
 _NUMBER = r'-?\d+(?:\.\d+)?(?:\s+\d+/\d+|/\d+)?'
 
 
+def _agrees(answer, expected):
+    """The same answer, where one may carry a unit or a word round its number ("30 cm" and "30")."""
+    if same(answer, expected):
+        return True
+    found = re.findall(_NUMBER, str(answer).replace(',', '').replace('−', '-'))
+    return num(expected) is not None and len(found) == 1 and same(found[0], expected)
+
+
 def apply_key(findings, key_items, refs=None):
     """Put the answer key on the problems it was asked for (only those in `refs`, when given). Returns notes on anything that did not fit.
 
@@ -220,6 +228,14 @@ def apply_key(findings, key_items, refs=None):
             item['hold'] = True
             notes.append(f"item {item['n']}: no answer key that code can re-work; held back")
             continue
+        if item.get('expected'):
+            # A practice puzzle comes with the question bank's own right answer. The lesson's key has to say the same.
+            if not _agrees(item['answer'], item['expected']):
+                item['hold'] = True
+                findings.setdefault('mismatch', []).append(item['ref'])
+                notes.append(f"item {item['n']}: the answer key and the question bank disagree; held back")
+                continue
+            item['answer'] = item['expected']
         if item.get('mode') == 'from_start':
             continue   # nothing of the child's to compare; intake.brief re-works the key's own arithmetic
         if item.get('mode') == 'got_it':
@@ -248,7 +264,7 @@ def apply_key(findings, key_items, refs=None):
 
 def engine_findings(findings):
     """The findings as the lesson engine reads them: no private values, no bookkeeping fields."""
-    items = [{key: value for key, value in item.items() if key not in {'ask', 'choices', 'context', 'kid_answer_as_written', 'right_ok', 'open_ok'}} for item in findings['items']]
+    items = [{key: value for key, value in item.items() if key not in {'ask', 'choices', 'context', 'kid_answer_as_written', 'right_ok', 'open_ok', 'expected'}} for item in findings['items']]
     out = {'kid': findings['kid'], 'page': findings['page'], 'items': items, 'lesson_id': findings.get('lesson_id')}
     if findings.get('mode'):
         out['mode'] = findings['mode']

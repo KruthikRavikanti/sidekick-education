@@ -33,6 +33,7 @@ from .accounts.security import AccountError, require_kid_context, assert_kid_con
 from .gap.uploads import router as homework_router
 from .games.api import router as games_router
 from .lessons.api import router as lessons_router
+from .practice.api import router as practice_router
 from .gap.homework import persist_ingest, resume_upload
 from .gap.storage import max_upload_bytes
 MAX_IMAGE_BYTES = 10 * 1024 * 1024
@@ -161,6 +162,7 @@ app.include_router(google_router)
 app.include_router(homework_router)
 app.include_router(games_router)
 app.include_router(lessons_router)
+app.include_router(practice_router)
 app.add_middleware(BoundedBodyMiddleware)
 app.add_middleware(SessionSecurityMiddleware)
 app.add_middleware(CORSMiddleware,

@@ -44,7 +44,8 @@ def reduce_state(current, events, completed_assignments=None,
 
     The same question counts once, the first time it is seen, so re-uploading a page changes
     nothing. Each event may carry `group` (its upload) and `created_at`; an event without a
-    group stands alone. Historical check/practice/recheck events are ignored. This is an
+    group stands alone. A finished set of practice puzzles (source 'practice_test') counts like one
+    upload, with its own threshold. Historical check/practice/recheck events are ignored. This is an
     observation of recent work, not a diagnostic confirmation or a mastery judgment.
     """
     state = initial_state() | deepcopy(current or {})
@@ -54,7 +55,7 @@ def reduce_state(current, events, completed_assignments=None,
         if event['seq'] <= state['last_event_seq']:
             continue
         state['last_event_seq'] = event['seq']
-        if event.get('source') != 'homework' or not event.get('eligible'):
+        if event.get('source') not in ('homework', 'practice_test') or not event.get('eligible'):
             continue
         if event.get('correctness') not in ('correct', 'incorrect'):
             continue
@@ -64,7 +65,7 @@ def reduce_state(current, events, completed_assignments=None,
                 continue
             observations[identity] = event['correctness']
         key = event.get('group') or f"event:{event['seq']}"
-        group = groups.setdefault(key, dict(seq=event['seq'], at=0, correct=0, incorrect=0))
+        group = groups.setdefault(key, dict(seq=event['seq'], at=0, correct=0, incorrect=0, practice=event['source'] == 'practice_test'))
         group[event['correctness']] += 1
         group['at'] = max(group['at'], float(event.get('created_at') or 0))
     state['observations'] = observations
@@ -80,12 +81,12 @@ def reduce_state(current, events, completed_assignments=None,
     for _, kind, _, item in sorted(timeline, key=lambda value: value[:3]):
         day = item.get('day') or config.date(float(item['at']))
         if kind == 0:
-            if item['incorrect'] >= config.homework_errors_for_support:
+            if item['incorrect'] >= (config.practice_errors_for_support if item['practice'] else config.homework_errors_for_support):
                 status, basis, closed = 'needs_support', 'work', False
                 days.clear()
                 shown.clear()
             elif status == 'needs_support':
-                if item['correct'] >= config.correct_to_close_gap:
+                if item['correct'] >= config.correct_to_close_gap and not item['incorrect']:
                     shown.setdefault(day, set()).add('work')
             elif item['correct']:
                 status, basis = 'on_track', 'work'

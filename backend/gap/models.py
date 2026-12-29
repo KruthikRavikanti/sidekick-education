@@ -8,6 +8,19 @@ class Input(BaseModel):
     model_config = ConfigDict(extra='forbid', strict=True)
 
 
+class SkillPractice(Input):
+    testId: str
+    at: float
+    right: int
+    asked: int
+
+
+class SkillLesson(Input):
+    id: str
+    title: str
+    watchedAt: float | None = None
+
+
 class ParentSkill(Input):
     id: str
     subskillId: str
@@ -30,6 +43,11 @@ class ParentSkill(Input):
     parentExplanation: str | None = None
     observedPattern: str | None = None
     homeTip: str | None = None
+    # Finished practice puzzles that asked about this skill, newest first, and the one the newest miss came from.
+    practiceTests: list[SkillPractice] = Field(default_factory=list)
+    practiceNoticed: SkillPractice | None = None
+    # Lessons made for the child on this skill, newest first.
+    lessons: list[SkillLesson] = Field(default_factory=list)
     evidence: list[dict[str, Any]] = Field(default_factory=list)
 
 

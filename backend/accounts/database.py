@@ -76,6 +76,17 @@ class Database:
                         connection.execute(statement)
                 connection.execute("INSERT INTO schema_migrations VALUES (?)", (migration.name,))
 
+    @staticmethod
+    def _copy_to(connection, path):
+        """The database as it is now, readable by its owner only. It holds real families' work, so delete it once nobody needs it."""
+        path.touch(mode=0o600)
+        path.chmod(0o600)
+        copy = sqlite3.connect(path)
+        try:
+            connection.backup(copy)
+        finally:
+            copy.close()
+
     def _migrate_without_foreign_keys(self, name, text):
         """Run a migration that rebuilds a table other tables point at.
 
@@ -83,13 +94,16 @@ class Database:
         on, dropping it would first delete every row that points at it (a child's uploads, evidence and games), and
         SQLite only lets foreign keys be switched off outside a transaction. So they are switched off for this one
         connection, the migration refuses to run if SQLite kept them on, and it rolls back if any row is left
-        pointing at nothing that was not already.
+        pointing at nothing that was not already. Once families use the app, the whole file is copied first.
         """
         connection = self.connect()
         try:
             connection.execute("PRAGMA foreign_keys=OFF")
             if connection.execute("PRAGMA foreign_keys").fetchone()[0] != 0:
                 raise RuntimeError(f"{name} needs foreign keys off, and SQLite kept them on. Nothing was changed.")
+            done = connection.execute("SELECT 1 FROM schema_migrations WHERE version=?", (name,)).fetchone()
+            if not done and connection.execute("SELECT 1 FROM accounts LIMIT 1").fetchone():
+                self._copy_to(connection, self.path.with_name(f"{self.path.stem}-before-{name.removesuffix('.sql')}{self.path.suffix}"))
             connection.execute("BEGIN IMMEDIATE")
             try:
                 if connection.execute("SELECT 1 FROM schema_migrations WHERE version=?", (name,)).fetchone():

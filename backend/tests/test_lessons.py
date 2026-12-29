@@ -1686,7 +1686,7 @@ def test_a_parent_sees_each_lesson_and_how_it_was_watched_and_can_watch_it(famil
     # The parent can watch it too. Their frame has a token of its own and no button at the end, so their watch is never
     # kept as the child's.
     assert client.get(f'{path}/{lesson_id}').json() == {**{k: entry[k] for k in ('id', 'title', 'skill', 'problem', 'minutes')},
-                                                         'uploadId': upload_id, 'frameVersion': 'lesson-1'}
+                                                         'uploadId': upload_id, 'practiceTestId': None, 'frameVersion': 'lesson-1'}
     page = client.get(f'{path}/{lesson_id}/frame')
     assert page.status_code == 200 and 'sandbox allow-scripts' in page.headers['content-security-policy']
     assert view['messageToken'] not in page.text and '"next":null' in page.text and 'Alex' not in page.text

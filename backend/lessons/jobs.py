@@ -27,21 +27,38 @@ def where(error):
     return f'{Path(ours[-1].filename).name}:{ours[-1].lineno}:{ours[-1].name}' if ours else ''
 
 
+def question_of(db, ref):
+    """The question bank id behind a practice puzzle's ref ("{set}:{position}"), or the ref itself for a plain starter problem."""
+    test_id, _, position = str(ref).partition(':')
+    with db.transaction() as conn:
+        row = conn.execute('SELECT question_id FROM practice_answers WHERE test_id=? AND position=?', (test_id, position if position.isdigit() else -1)).fetchone()
+        skill = conn.execute('SELECT result_json FROM practice_tests WHERE id=?', (test_id,)).fetchone()
+    return row['question_id'] if row else f"starter:{(library.decode(skill['result_json'], {}) if skill else {}).get('lessonSkill')}:{position}"
+
+
 async def build_one(db, clock, job, adapter=None, voice=None, robot=None, settings=None):
     """Run one claimed job to the end and record what happened. Returns (lesson id or None, outcome)."""
     settings = settings or LessonSettings.from_env()
     lesson_id, status, outcome, result = None, 'failed', {'code': 'processing_failed'}, None
     shipped = {}   # the lesson that went out before its polish, if one did
+    test_id = job['practice_test_id']   # set when the lesson comes from finished practice puzzles instead of an upload
+
+    def read(conn):
+        if test_id:
+            from backend.practice.followup import findings as practice_findings
+            return practice_findings(conn, job['kid_id'], test_id)
+        return findings.page_findings(conn, job['kid_id'], job['upload_id'], settings.subjects, settings.when_all_right, settings.when_unanswered)
+
     try:
         with db.transaction() as conn:
-            found = findings.page_findings(conn, job['kid_id'], job['upload_id'], settings.subjects, settings.when_all_right, settings.when_unanswered)
+            found = read(conn)
         # An answer key still being worked out from the upload (earlykey.py) is waited for a little, not asked for twice.
         waited = 0
         while found and any(clock.now() - at < earlykey.PENDING_SECONDS for at in (found.get('pending') or {}).values()) and waited < earlykey.WAIT_SECONDS:
             await asyncio.sleep(1)
             waited += 1
             with db.transaction() as conn:
-                found = findings.page_findings(conn, job['kid_id'], job['upload_id'], settings.subjects, settings.when_all_right, settings.when_unanswered)
+                found = read(conn)
         if found is None:
             status, outcome = 'none', {'code': 'upload_gone'}
         else:
@@ -57,13 +74,15 @@ async def build_one(db, clock, job, adapter=None, voice=None, robot=None, settin
                 # The lesson passed everything but polish: the child gets it now, and the polish replaces it if it passes too.
                 with db.transaction() as conn:
                     now = clock.now()
-                    library.save_lesson(conn, now, job['kid_id'], job['upload_id'], first, lesson_id=lesson_id, model=getattr(adapter, 'model', '') or 'unknown')
+                    library.save_lesson(conn, now, job['kid_id'], job['upload_id'], first, lesson_id=lesson_id, model=getattr(adapter, 'model', '') or 'unknown', practice_test_id=test_id)
                     library.close_job(conn, job['id'], now, 'done', lesson_id=lesson_id, outcome={'code': 'built', 'early': True, 'modelCalls': first.model_calls, 'robotRuns': first.robot_runs,
                                                                                                 'stages': [str(entry.get('stage', ''))[:12] for entry in first.history][:12]})
                 shipped['lesson'] = first.lesson
                 log('ready', job=job['id'][:8], before='polish', model_calls=first.model_calls, robot_runs=first.robot_runs)
             result = await build_lesson(found, adapter, voice, robot=robot or run_robot, review=settings.review, lesson_id=lesson_id, new_pieces=settings.new_pieces, ship=ship,
-                                       when_all_right=settings.when_all_right, when_unanswered=settings.when_unanswered)
+                                       when_all_right=settings.when_all_right and not test_id, when_unanswered=settings.when_unanswered or bool(test_id))
+            for ref in found.get('mismatch') or []:   # the bank's answer and the lesson's own key differ: a person should look at this puzzle
+                log('answer_mismatch', question=question_of(db, ref))
             # The steps that sent the script back, in order (checks, robot, review, polish, voice): names only, never the reasons.
             outcome = {'code': result.outcome, 'modelCalls': result.model_calls, 'robotRuns': result.robot_runs,
                        'stages': [str(entry.get('stage', ''))[:12] for entry in result.history][:12]}
@@ -103,9 +122,9 @@ async def build_one(db, clock, job, adapter=None, voice=None, robot=None, settin
                 if outcome['polished']:
                     library.replace_lesson(conn, lesson_id, result, model=getattr(adapter, 'model', '') or 'unknown')
             elif status == 'done':
-                library.save_lesson(conn, now, job['kid_id'], job['upload_id'], result, lesson_id=lesson_id, model=getattr(adapter, 'model', '') or 'unknown')
+                library.save_lesson(conn, now, job['kid_id'], job['upload_id'], result, lesson_id=lesson_id, model=getattr(adapter, 'model', '') or 'unknown', practice_test_id=test_id)
             elif result is not None and result.outcome == 'kit_request' and result.kit_request:
-                library.save_kit_request(conn, now, job['upload_id'], str((result.brief or {}).get('skill', {}).get('subskill_id') or ''), result.kit_request)
+                library.save_kit_request(conn, now, job['upload_id'], str((result.brief or {}).get('skill', {}).get('subskill_id') or ''), result.kit_request, practice_test_id=test_id)
             library.close_job(conn, job['id'], now, status, lesson_id=lesson_id if status == 'done' else None, outcome=outcome)
     except sqlite3.IntegrityError:
         # The upload (or the child) was deleted while the lesson was being built. There is nothing to keep.
