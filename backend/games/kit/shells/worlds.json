@@ -8929,10 +8929,11 @@
  },
  "feelings": {
   "name": "Feelings HQ",
-  "oneLine": "The child reads a few lines, sets the feelings desk to how the character feels and taps the lines that show it.",
+  "oneLine": "The child pulls the brows and the mouth of a big face to what the story says, then paints the lines that show the feeling, and the body acts them out.",
   "actions": [
-   "find",
-   "turn"
+   "slide",
+   "paint",
+   "find"
   ],
   "models": [
    "text"
@@ -8958,11 +8959,11 @@
    "desk chief"
   ],
   "things": [
-   "feelings desk",
+   "round window",
    "story line card",
-   "arrow button",
+   "brows and mouth",
    "big button",
-   "speaker button"
+   "highlighter"
   ],
   "shows": "Feelings show in what a face, a body or a voice does, not in what happened.",
   "bestFor": "naming how a character feels and finding the words that show it",
@@ -8974,7 +8975,7 @@
   },
   "kinds": {
    "only": {
-    "does": "Read 3 or 4 lines, set the feeling (happy, sad, mad, scared, surprised, sleepy) and tap the lines that prove it.",
+    "does": "Read 3 or 4 short lines, pull a face into the feeling (happy, sad, mad, scared, surprised, sleepy) and paint the lines that show it.",
     "keys": [
      "who",
      "name",
@@ -8985,8 +8986,9 @@
      "tell"
     ],
     "actions": [
-     "find",
-     "turn"
+     "slide",
+     "paint",
+     "find"
     ],
     "models": [
      "text"

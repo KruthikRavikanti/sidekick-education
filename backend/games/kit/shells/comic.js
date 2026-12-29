@@ -241,6 +241,7 @@
             V.set(s);
             cards.forEach(function (c) { var slot = where[c.story] === undefined ? -1 : where[c.story], played = !!(result && slot >= 0 && result[slot]), sg = [slot, played, k, joke && slot === n - 1, played ? (hatsAt[slot] || []).join('') : ''].join('|'); if (c.sig === sg) return; c.sig = sg; var f = face(c, slot, played); c.face = f; c.sp.set({ html: f.html, w: f.w, h: f.h }); c.sp.turn(slot >= 0 ? 0 : [-3, 2, -2, 3][c.i]); if (slot < 0) c.sp.moveTo(LX(c.i), LY); if (played && playing === slot && !(joke && slot === n - 1)) run(c.sp.el, f.scene); else rest(c.sp.el, f.scene); });
             d.order = BOX.map(function (b, j) { return used[j] ? used[j].story : 0; }).join(',');
+            if (Object.keys(used).length < n) st.mainAt = '';   // the kit keeps the last place of the big button in mind, even after it was put back
             X.go(Object.keys(used).length === n ? [50, 113, 72, 15] : null, X.won() ? null : 'Play it!');
           },
           point: function () {

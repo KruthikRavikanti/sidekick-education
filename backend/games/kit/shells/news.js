@@ -173,7 +173,8 @@
               else { p = [39, 104.500]; w = 71; h = 15; html = '<div class="k-pop" style="width:100%;height:100%;box-sizing:border-box;background:#fff;border:.5cqw solid ' + INK + ';border-bottom:1cqw dashed #cfc6b2;display:grid;place-items:center;text-align:center;padding:0 2cqw;font:600 5.200cqw/1.1 Fredoka,sans-serif;color:' + INK + ';box-shadow:0 1cqw 1.600cqw rgba(60,30,10,.35)">' + t + '</div>'; }
               var sg = where + '|' + p + stamp; if (sp.sg !== sg) { sp.sg = sg; sp.set({ html: html, w: w, h: h }); } sp.setHome(p[0], p[1]); if (st.picked !== sp) sp.moveTo(p[0], p[1]);
             }); stamp = -1;
-            var full = d.t > 0 && d.a > 0 && d.left === 0; paint(); X.go(X.won() || !full || photo ? null : f ? [39, 105, 70, 14.500] : [34, 113.300, 50, 15], X.won() ? null : 'Print it!');
+            var full = d.t > 0 && d.a > 0 && d.left === 0; paint(); if (!full || photo) st.mainAt = '';   // the kit keeps the last place of the big button in mind, even after it was put back
+            X.go(X.won() || !full || photo ? null : f ? [39, 105, 70, 14.500] : [34, 113.300, 50, 15], X.won() ? null : 'Print it!');
           },
           point: function () {
             if (photo || !(X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null; var b;

@@ -11,7 +11,7 @@ croc-canal-load-the-boat | FAB | You load the boat, the croc's mouth answers. In
 deep-dive-mirror-floors | FAB | A minus is a flip over the water, and two flips really bring you home.
 downhill-lift-race | GOOD | Steeper is faster, and you feel it. Two cards and four keys at the start.
 duck-pond-hats-cookie-count | FAB | Every hat is a number, and the last hat says how many cookies to bake.
-feelings-hq-how-they-take-it | MID | Tap lines, pick a word. FAB if the child sets the face and the clues change it.
+feelings-hq-how-they-take-it | FAB | was MID, the child sets the face; a line without a feeling says "I am just the rain"
 firefly-night-teen-numbers | FAB | Swipe real fireflies into the lantern. Ten is full, the rest are ones.
 food-truck-night-salsa-on-the-receipt | GOOD | Estimate first, then fix sign and point. Funny, but a lot to read.
 gelato-lab-cones | FAB | You pour, and it fits, stays hollow or floods. One third is right there in the cup.

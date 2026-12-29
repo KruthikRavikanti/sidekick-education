@@ -10,7 +10,7 @@ croc-canal-line-up-the-barges | FAB | Barges line up by place, and the empty pla
 deep-dive-land-on-the-spot | GOOD | Pod and boats land on the exact spot. Four keys do the work.
 downhill-gates-in-the-fog | FAB | A bent run is a bent slope. The fog lifts and you see it.
 drop-day-stack-the-deals | GOOD | The second bar starts where the first one ends. Dollar keys do the work.
-feelings-hq-find-the-clues | GOOD | Tapping the clue lines is real reading. A quiet picture, no big moment.
+feelings-hq-find-the-clues | FAB | was GOOD, pull a big face into the feeling, paint the clues and the lip shakes
 firefly-night-fill-the-ten | FAB | Empty places in the lantern are the answer. Touch each firefly. Gorgeous.
 food-truck-night-close-the-till | GOOD | Jumps past zero show owing and having. Tickets and five keys are a lot.
 garden-plots-twos-and-fives | FAB | was MID, lead the bunnies, count by twos and fives, jungle if too many
