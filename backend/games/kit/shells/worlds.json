@@ -20156,6 +20156,7 @@
   "oneLine": "A late-night show asks its listeners odd questions, and ten callers show whether the answers vary.",
   "actions": [
    "drag",
+   "swipe",
    "build",
    "add-one",
    "find",
@@ -20197,7 +20198,8 @@
    "question reel",
    "cassette tape",
    "answer column",
-   "chair",
+   "folding chair",
+   "rubber duck",
    "report card",
    "sunflower"
   ],
@@ -20289,16 +20291,18 @@
     ]
    },
    "seats": {
-    "does": "Set out one chair for every answer (30 at most) in a list, dot plot, table or sentence.",
+    "does": "Lead each guest from the answer to a chair. Pull too far and more chairs fold out: a guest naps on them, or ducks sit down. A list, dot plot, table or sentence.",
     "keys": [
      "kind",
      "as",
      "name",
      "vals",
-     "trap"
+     "trap",
+      "text"
     ],
     "actions": [
-     "add-one",
+     "drag",
+      "swipe",
      "match"
     ],
     "models": [
