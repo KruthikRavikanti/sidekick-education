@@ -3556,8 +3556,9 @@
  },
  "casefile": {
   "name": "Case Board",
-  "oneLine": "A small mystery: read four notes, tap who did it, and pin the notes that prove it.",
+  "oneLine": "A detective's cork board: the child pulls a red string from every note that proves something to the photo it points to.",
   "actions": [
+   "connect",
    "find",
    "explain"
   ],
@@ -3571,10 +3572,11 @@
    "none"
   ],
   "places": [
-   "abstract"
+   "night"
   ],
   "moods": [
-   "mystery"
+   "mystery",
+   "silly"
   ],
   "tone": "playful",
   "heroes": [
@@ -3583,12 +3585,13 @@
   ],
   "things": [
    "note",
-   "pin",
-   "suspect card",
-   "case file",
-   "stamp"
+   "red string",
+   "push pin",
+   "photo",
+   "cork board",
+   "case file"
   ],
-  "shows": "An answer needs proof: the pinned notes all point to one suspect, and a true note can still prove nothing.",
+  "shows": "An answer needs proof: the strings all lead to one photo, and a true note can still prove nothing.",
   "bestFor": "finding proof for an answer in a very short text",
   "notFor": "long passages, more than four notes or three suspects, any math",
   "swap": {
@@ -3598,7 +3601,7 @@
   },
   "kinds": {
    "only": {
-    "does": "Read four short notes, pin the ones that prove it, and tap one of three suspects. `tell` gives the tutor lines.",
+    "does": "Read four short notes and pull a string from each one that proves it to one of three photos. `tell` gives the tutor lines.",
     "keys": [
      "q",
      "suspects",
@@ -3608,6 +3611,7 @@
      "trap"
     ],
     "actions": [
+     "connect",
      "find",
      "explain"
     ],
@@ -30229,10 +30233,11 @@
  },
  "vote": {
   "name": "Pet Vote",
-  "oneLine": "Three kinds of pets turn up to vote in one mixed crowd, and the child builds the bar graph.",
+  "oneLine": "An election on the village green: the child pulls up a tower of seats for each kind of pet, and everybody runs to sit down.",
   "actions": [
-   "add-one",
-   "build"
+   "slide",
+   "build",
+   "group"
   ],
   "models": [
    "bar-graph",
@@ -30253,17 +30258,18 @@
   ],
   "tone": "playful",
   "heroes": [
-   "voting pet",
-   "robot vote counter"
+   "voting pets",
+   "panda who counts the votes"
   ],
   "things": [
    "bar graph",
+   "seats",
    "bell",
    "crown",
    "crowd",
    "bunting"
   ],
-  "shows": "Each bar is as tall as its count, and a square can be worth one vote or two.",
+  "shows": "Every square of a bar is a seat, so too short a bar leaves somebody standing on the roof and too tall a bar has empty seats. A square can also be a bench for two.",
   "bestFor": "building bar graphs from a crowd, first scaled graphs by twos",
   "notFor": "more than three groups, counts over 10, squares worth 5, questions about a graph",
   "swap": {
@@ -30273,14 +30279,15 @@
   },
   "kinds": {
    "only": {
-    "does": "Count each kind of pet, 1 to 10 of each, and raise three bars to match. scale: 2 makes every square worth two votes.",
+    "does": "Count each kind of pet, 1 to 10 of each, and pull three towers of seats up to match. scale: 2 makes every square a bench for two votes.",
     "keys": [
      "votes",
      "trap"
     ],
     "actions": [
-     "add-one",
-     "build"
+     "slide",
+     "build",
+     "group"
     ],
     "models": [
      "bar-graph",

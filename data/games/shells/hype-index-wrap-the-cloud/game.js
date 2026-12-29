@@ -17,7 +17,7 @@ Sidekick.game(Sidekick.shell({
     { alt: [
       { wrap: "down", loose: true, seed: 7, ask: "Do old drops get cheaper next door too? Wrap them tight.", x: ["days", 10, 1] },
       { wrap: "up", loose: true, seed: 4, ask: "Does hype move prices next door too? Wrap them tight." },
-      { wrap: "soar", seed: 6, ask: "What if the hype explodes? Wrap the dots tight.", trap: [1, 0, 2] }
+      { wrap: "soar", seed: 6, x: ["hype", 10, 1], y: ["price", 100, 10, "$"], ask: "What if the hype explodes? Wrap the dots tight.", trap: [1, 0, 2] }
     ] }
   ],
 }));

@@ -5,9 +5,9 @@ Sidekick.game(Sidekick.shell({
   shell: "vote",
   title: "Pet Vote: Build the Graph",
   emoji: "📊",
-  premise: "The pets are voting! Count them and build the graph.",
+  premise: "The pets are voting! Pull up a seat for every voter.",
   outro: "One square for each vote. Count each kind.",
-  hint: "Count one kind of pet at a time. Make its bar that tall.",
+  hint: "Count one kind of pet at a time. Pull its bar up that many squares.",
   tag: "miscounts_a_category",
   rounds: [
     { votes: [3, 5, 2], trap: [3, 4, 2] },

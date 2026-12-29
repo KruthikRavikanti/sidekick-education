@@ -335,7 +335,7 @@
       read: function (o, name) { if (!MODES[o.kind]) halt(name + ' has an unknown `kind`'); var m = MODES[o.kind].read(o, name); m.kind = o.kind; m.tray = trayOf(m); return m; },
       check: function (r, d) { return MODES[r.kind].check(r, d); }, trap: function (r, d) { return MODES[r.kind].trap(r, d); }, ready: function (r, d) { var m = MODES[r.kind]; return m.ready ? m.ready(r, d) : !!d.moved; },
       scene: function (X) {
-        var st = X.stage, V = K.view(X, 0, 48, 100, 76, 3, true), toy = function (n) { return '<svg viewBox="-38 -54 76 60" style="width:100%;height:100%;overflow:visible">' + hill(0, 0, 1, n ? 'yay' : 'idle', X.pick()) + '</svg>'; };
+        var st = X.stage, V = K.view(X, 0, 48, 100, 76, 3, true), toy = function (n) { return '<svg viewBox="-38 -54 76 60" style="width:100%;height:100%;overflow:visible;pointer-events:none">' + hill(0, 0, 1, n ? 'yay' : 'idle', X.pick()) + '</svg>'; };
         X.play({ html: toy(0), w: 60, h: 47.4, x: 50, y: 59, label: 'Digby the mole', hand: [58, 66], onTap: function (n, sp) { sp.set({ html: toy(n), w: 60, h: 47.4 }); crumbs(X, 38 + n * 6, 74, 16); fx.shake(st, 0.5); fx.note(st, 50 + (n % 2 ? 24 : -24), 48, ['', 'Huh?', 'Story time?', 'Let me dig!'][n] || 'Dig!', '#fff3b0'); } });
         var h = MODES[X.r.kind].scene(X), draw = h.draw, win = h.win;
         h.begin = function () { (X.areas || []).forEach(function (f) { f(); }); };

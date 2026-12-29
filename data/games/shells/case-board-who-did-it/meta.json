@@ -2,8 +2,8 @@
   "subskillId": "RL.1.1-1",
   "title": "Case Board: Who Did It?",
   "emoji": "🗝",
-  "premise": "A mystery! Read the notes, find out who it was, and pin the proof.",
-  "idea": "Answering questions from key details: a small mystery with three suspects and four notes. The child taps who did it and pins the notes that prove it. A suspect with no note pointing at it has an alibi. Answering from what usually happens in stories, not from what these notes say is the known slip.",
+  "premise": "A mystery! Read the notes and pull a string from the proof to the right photo.",
+  "idea": "Answering questions from key details: a small mystery with three suspects and four notes. The child pulls a red string from each note that proves something to the photo it points to. Somebody no note points to has an alibi: I was in the bath! Answering from what usually happens in stories, not from what these notes say is the known slip.",
   "author": "claude-stand-in",
   "shell": "casefile"
 }

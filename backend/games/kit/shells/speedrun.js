@@ -186,7 +186,8 @@
           // pull the first cut along the road: a shorter first part means more parts
           K.touch(st, { x: 4, y: Y[i] + 7, w: 80, h: 11, z: 8, dir: 'h', on: live, at: function () { return go ? null : [x0 + r.v[i][0] * u / d[k], Y[i] + 12.500]; }, value: function () { return d[k]; }, want: function (qx) { return Math.max(1, Math.min(10, Math.round(r.v[i][0] * u / Math.max(2, qx - x0)))); }, set: function (v) { X.wave += 1; set(k, v); X.say(X.askFor()); X.draw(); st.changed(); } });
         });
-        X.g(st.sprite({ id: 'flag', kind: 'flag', drag: true, w: 62, h: 12, x: 50, y: 109.500, z: 13, label: 'The winner trophy', html: '<div class="lk-key on" style="font-size:4.300cqw"><span>🏆 Drag to the ' + (r.min ? 'better buy' : 'faster one') + '</span></div>' }));
+        X.g(st.sprite({ id: 'flag', kind: 'flag', drag: true, w: 18, h: 18, x: 25, y: 111, z: 13, label: 'The winner trophy', html: '<svg viewBox="0 0 18 18" style="width:100%;height:100%;overflow:visible">' + D.oval(9, 16.600, 7.500, 1.500, 'rgba(29,34,48,.28)') + D.pic('🏆', 9, 8.500, 15.500) + '</svg>' }));
+        var F = K.view(X, 0, 100, 100, 22, 4);
         return {
           draw: function () {
             var s = '', won = X.won(), show = X.teach >= 1 || X.help || won, i, j;
@@ -199,9 +200,10 @@
             // the judges' strip: one unit of each from the same start line
             s += card(3, 76, 94, 23.500, '#1b2130') + K.txt(6, 80.200, 'JUST 1 ' + r.w[0].toUpperCase(), 3.200, '#aebbd0', 'start') + D.rect(29.300, 81.500, 0.8, 16.500, '#ffffff');
             [0, 1].forEach(function (q) { var y = 82.500 + q * 8.200, on = d[key[q]] === r.v[q][1], w = r.rate[q] * u2; s += K.txt(27.500, y + 4.800, r.short[q], 3.200, '#ffffff', 'end') + (on ? '<g class="' + (fx.calm ? '' : 'k-grow') + '">' + D.rect(30, y, w, 6.400, TINT[q ? 2 : 0], 0.8) + '</g>' + (show || go ? K.txt(28.500 + w, y + 4.700, m(r.rate[q]), 4, '#1d2230', 'end') : '') : D.rect(30, y, 40, 6.400, 'none', 0.8, 'stroke="#5c6a86" stroke-width=".4" stroke-dasharray="1.500 1.200"') + K.txt(50, y + 4.300, 'cut it to 1 ' + r.w[0], 3.100, '#8f9db5')); });
+            F.set(won || !X.started() ? '' : K.txt(38, 109.500, 'Drag the trophy', 4.600, '#1d2230', 'start') + K.txt(38, 115.500, r.min ? 'to the better buy' : 'to the faster one', 4.600, '#e23a10', 'start'));
             V.set(s); if (!go) C.set('');
           },
-          point: function () { if (go || !(X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null; return d.a !== r.v[0][1] ? [92, Y[0] + (d.a < r.v[0][1] ? 10 : 22)] : d.b !== r.v[1][1] ? [92, Y[1] + (d.b < r.v[1][1] ? 10 : 22)] : d.pick !== r.best ? [56, 116] : null; },
+          point: function () { if (go || !(X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null; return d.a !== r.v[0][1] ? [92, Y[0] + (d.a < r.v[0][1] ? 10 : 22)] : d.b !== r.v[1][1] ? [92, Y[1] + (d.b < r.v[1][1] ? 10 : 22)] : d.pick !== r.best ? [29, 116] : null; },
           miss: function () { var cut = d.a === r.v[0][1] && d.b === r.v[1][1]; X.say(d.pick === r.best ? 'Maybe. Show the judges just 1 ' + r.w[0] + ' of each first.' : cut ? 'Look at the strip. ' + (r.min ? 'The shorter bar costs less.' : 'The longer bar goes further.') : 'You compared totals. Cut both down to 1 ' + r.w[0] + '.'); fx.shake(st, 0.8); X.later(6000, function () { X.say(X.askFor()); }); },
           win: function () { go = true; if (st.sprites.flag) st.sprites.flag.hide(); if (!r.min) drive(C, '<g transform="translate(0 0)">' + '</g>' + ride(r.rides[r.best === 'a' ? 0 : 1], 32, r.best === 'a' ? 88.500 : 96.700, 0.36, { driver: X.pick(), fire: true }), [[0, 0], [1, r.rate[r.best === 'a' ? 0 : 1] * u2 + 7]], 1500); fx.boom(st, 'star', 34, r.best === 'a' ? 32 : 56, { n: 26 }); return r.min ? 'Cheaper by the ' + r.w[0] + '. The uncle buys twelve.' : null; }
         };

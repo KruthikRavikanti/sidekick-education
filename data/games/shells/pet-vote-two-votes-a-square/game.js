@@ -5,7 +5,7 @@ Sidekick.game(Sidekick.shell({
   shell: "vote",
   title: "Pet Vote: Two Votes a Square",
   emoji: "📊",
-  premise: "So many voters! On this graph, one square is 2 votes.",
+  premise: "So many voters! Two of them share a bench, so one square is 2 votes.",
   outro: "Look at the side numbers. One square is 2.",
   hint: "Read the numbers up the side. They count by 2.",
   tag: "counts_each_square_as_one",

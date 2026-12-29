@@ -5,7 +5,7 @@ Sidekick.game(Sidekick.shell({
   shell: "casefile",
   title: "Case Board: Who Did It?",
   emoji: "🗝",
-  premise: "A mystery! Read the notes, find out who it was, and pin the proof.",
+  premise: "A mystery! Read the notes and pull a string from the proof to the right photo.",
   outro: "The answer is in the notes, not in your head.",
   hint: "Read each note. Does it point to one of the three?",
   tag: "answers_from_memory",

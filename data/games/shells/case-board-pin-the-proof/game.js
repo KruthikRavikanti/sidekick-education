@@ -1,11 +1,11 @@
 // Case Board: Pin the Proof. Skill RL.3.1-1.
-// Referring explicitly to the text: the right suspect is not enough; the child also pins the two notes that, put together, prove it.
+// Referring explicitly to the text: the right suspect is not enough; the child also strings up the two notes that, put together, prove it.
 // The known slip: naming the right answer without pointing to where the text says so
 Sidekick.game(Sidekick.shell({
   shell: "casefile",
   title: "Case Board: Pin the Proof",
   emoji: "🦉",
-  premise: "Knowing who did it is not enough. Pin the notes that prove it!",
+  premise: "Knowing who it was is not enough. Pull a string from every note that proves it!",
   outro: "Point to where the text says so.",
   hint: "Which two notes, put together, point to just one person?",
   tag: "no_text_evidence",

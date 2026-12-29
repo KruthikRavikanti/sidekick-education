@@ -323,7 +323,7 @@
       check: function (r, d) { return MODES[r.kind].check(r, d); }, trap: function (r, d) { return MODES[r.kind].trap(r, d); }, ready: function (r, d) { var m = MODES[r.kind]; return m.ready ? m.ready(r, d) : !!d.moved; },
       scene: function (X) {
         var st = X.stage, V = K.view(X, 0, 26, 100, 98, 3, true), giggle = 0;
-        var toy = function (n) { return '<svg viewBox="-22 -26 44 70" style="width:100%;height:100%;overflow:visible"><g transform="translate(0 9)">' + body(34, 0, 'green', n % 2 ? 1 : n ? -1 : 0) + '</g>' + head({ p: n ? (n % 2 ? 9 : 0) : null, mood: n ? 'yay' : 'idle', wear: X.pick(), teeth: 0 }) + '</svg>'; };
+        var toy = function (n) { return '<svg viewBox="-22 -26 44 70" style="width:100%;height:100%;overflow:visible;pointer-events:none"><g transform="translate(0 9)">' + body(34, 0, 'green', n % 2 ? 1 : n ? -1 : 0) + '</g>' + head({ p: n ? (n % 2 ? 9 : 0) : null, mood: n ? 'yay' : 'idle', wear: X.pick(), teeth: 0 }) + '</svg>'; };
         X.play({ html: toy(0), w: 44, h: 70, x: 50, y: 66, label: 'Pickle, a ticklish baby croc', hand: [56, 88], onTap: function (n, sp) { giggle = n; sp.set({ html: toy(n), w: 44, h: 70 }); fx.boom(st, 'bubble', 50, 60, { n: 10 }); fx.note(st, 50 + (n % 2 ? 22 : -22), 50, ['', 'hee!', 'hee hee!', 'ha!'][n] || 'ha!', '#fff3b0'); } });
         var h = MODES[X.r.kind].scene(X), draw = h.draw, win = h.win;
         h.begin = function () { (X.areas || []).forEach(function (el) { el.style.pointerEvents = 'auto'; }); };

@@ -313,7 +313,9 @@
       check: function (r, d) { return MODES[r.kind].check(r, d); }, trap: function (r, d) { return MODES[r.kind].trap(r, d); }, ready: function (r, d) { var m = MODES[r.kind]; return m.ready ? m.ready(r, d) : !!d.moved; },
       scene: function (X) {
         var st = X.stage, V = K.view(X, 0, 26, 100, 92, 3, true), lv = 3, c = 'q', hooks;
-        X.play({ html: svg(coin(c, 0, 0, 1) + mud(RAD[c], 3), 9), w: 46, h: 46, x: 50, y: 66, label: 'A very muddy coin', hand: [58, 78], onTap: function (n, sp) { lv = 3 - n; sp.set({ html: svg(coin(c, 0, 0, 1) + mud(RAD[c], lv), 9), w: 46, h: 46 }); fx.boom(st, 'splash', 50, 64, { n: 22, colors: ['#8a5c38', '#6b4226', '#d7f5ff', '#ffffff'] }); fx.boom(st, 'bubble', 50, 66, { n: 10 }); } });
+        // the drawing itself never takes the tap: it is drawn again on every rub, and the sign above the picture has to see which thing was tapped
+        var still = function (q) { return '<div style="width:100%;height:100%;pointer-events:none">' + svg(q, 9) + '</div>'; };
+        X.play({ html: still(coin(c, 0, 0, 1) + mud(RAD[c], 3)), w: 46, h: 46, x: 50, y: 66, label: 'A very muddy coin', hand: [58, 78], onTap: function (n, sp) { lv = 3 - n; sp.set({ html: still(coin(c, 0, 0, 1) + mud(RAD[c], lv)), w: 46, h: 46 }); fx.boom(st, 'splash', 50, 64, { n: 22, colors: ['#8a5c38', '#6b4226', '#d7f5ff', '#ffffff'] }); fx.boom(st, 'bubble', 50, 66, { n: 10 }); } });
         hooks = MODES[X.r.kind].scene(X, V); fx.weather(st, SKY === 'snow' ? 'snow' : 'bubbles', { rate: 0.45, z: 2 });
         var draw = hooks.draw, win = hooks.win;
         hooks.begin = wake(X); hooks.draw = function () { V.set(rope(X) + (X.started() ? draw() : X.step() ? D.oval(50, 86, 20, 2.4, 'rgba(10,50,60,.28)') : D.oval(50, 86, 20, 2.4, 'rgba(10,50,60,.28)') + '<g class="k-bob">' + P.at(50, 66, 2.55, mud(RAD.q, 3)) + '</g>' + D.circ(22, 80, 4, 'rgba(255,255,255,.5)', 'stroke="#fff" stroke-width=".4"') + D.circ(79, 74, 3, 'rgba(255,255,255,.5)', 'stroke="#fff" stroke-width=".4"') + D.circ(75, 82, 4.6, 'rgba(255,255,255,.5)', 'stroke="#fff" stroke-width=".4"'))); };
