@@ -11,8 +11,8 @@ Sidekick.game(Sidekick.shell({
   tag: "compares_from_the_right",
   rounds: [
     { kind: "floors", a: 4089, b: 4809, ask: "The lift starts at the ones. Is that a good place to look?" },
-    { kind: "floors", a: 7302, b: 7239, ask: "Pickle smells fish on every floor. Which tower has more?" },
-    { kind: "floors", a: 987, b: 1023, ask: "One tower has an empty floor. Which tower has more?" },
+    { kind: "floors", a: 7302, b: 7239, ask: "Pickle smells a lot of fish. Which tower has more?" },
+    { kind: "floors", a: 987, b: 1023, ask: "Each tower has an empty floor. Which tower has more?" },
     { kind: "floors", a: 5060, b: 5060, ask: "These towers look like twins. Are they? Check!" },
     { alt: [
       { kind: "floors", a: 6418, b: 6179, ask: "Last ride! Which tower has more fish?" },

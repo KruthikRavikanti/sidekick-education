@@ -13,7 +13,7 @@ Sidekick.game(Sidekick.shell({
     { kind: "plan", spots: [[2, 3], [5, 7]] },
     { kind: "read", spots: [[3, 2], [6, 8]] },
     { kind: "plan", spots: [[1, 4], [3, 4], [7, 6]] },
-    { kind: "read", spots: [[2, 5], [4, 1], [8, 6]] },
+    { kind: "read", spots: [[2, 5], [4, 1], [7, 6]] },
     { alt: [
       { kind: "plan", spots: [[2, 7], [5, 7], [6, 1]] },
       { kind: "plan", spots: [[1, 3], [4, 8], [7, 2]] },
