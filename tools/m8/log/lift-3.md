@@ -10,3 +10,17 @@
 - Weak: the label is still two drums. They come last, they are big, and a finger rolls them, but it is a dial.
 - FEEL: candy-factory-seal-a-box, is one sweep of ten candies nice, or should they go in faster?
 - Checked: check.py twice on all four games, lesson.py, the opening examples (12 to 15 s), and real finger sweeps and drags by hand script.
+
+**FOR THE LEAD, a small thing in kit.js:** `Stage.main` keeps `mainAt` after `X.go(null)`. When a world later calls `X.go` with the very same place in the same round, the button gets no
+style and sits at the top left corner. One line mends it for everybody: `this.mainAt = null;` where the button is put back. Until then my worlds step 0.01 to the side (movers.js, stickers.js).
+Every world that takes the button away and brings it back (undo to zero, a second try) may show this.
+
+## Moving Day (movers.js, new from zero, 3 games)
+- Hands: sweep ten toys (they have faces) into a box with ten seats, pull the tape across, and it is one more box. The tape stops at the first empty seats: "room for 4 more".
+- The number is made with two cards: a big one for the boxes (40), a little one for the loose toys (4), laid ON the zero: 44. The slips of both skills can be made by hand:
+  14 on the zero of 30 reads 314, and a 3 next to 10 reads 103. The cook makes one pancake for every toy on the sign, so then it storms pancakes.
+- Same Toys, Fewer Boxes: Sam's truck broke down, carry everything over. The box that has no room is dropped on the bench and bursts into ten toys. Forget it, and ten toys shout "Wait for us!".
+- Every truck fills one cabin of a giant tree house, from morning to night.
+- Small changes in the games: Teen Numbers has the traps 103, 106 ... now (it was 31, 61 ...), because that is what the skill map says children write.
+- Verdicts from me: moving-day-pack-ten FAB, moving-day-teen-numbers FAB, moving-day-same-toys-fewer-boxes FAB (it needs little thinking once you know the trick, but that trick is the skill).
+- ASK DEESHA: moving-day-pack-ten, is the pancake storm funny enough, or should it be even bigger?

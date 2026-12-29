@@ -2,8 +2,8 @@
   "subskillId": "1.NBT.B.2-1",
   "title": "Moving Day: Same Toys, Fewer Boxes",
   "emoji": "🚚",
-  "premise": "Sam's truck is packed and ready. Your truck is a little smaller: it fits one box fewer. It still has to carry just as many toys.",
-  "idea": "Ten ones are one ten: a friend's truck is packed the usual way and the child loads a second truck with the same number of toys using one box fewer, so ten toys ride loose. After a miss both loads are lined up in rows of ten to compare by eye. Leaving the missing box's ten toys behind is the known slip.",
+  "premise": "Sam's truck broke down! Carry all the toys to your truck. It has room for one box fewer, but nobody may stay there.",
+  "idea": "Ten ones are one ten. A friend's truck broke down and the child carries everything over to a truck with room for one box fewer. The last box does not fit on the shelf, so it is dropped on the bench, bursts open, and ten toys ride along loose: 52 is 5 tens and 2 ones, and also 4 tens and 12 ones. Leaving that box where it was is the known slip, and then ten toys wave and shout to wait for them.",
   "author": "claude-stand-in",
   "shell": "movers"
 }

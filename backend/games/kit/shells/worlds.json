@@ -17653,11 +17653,12 @@
  },
  "movers": {
   "name": "Moving Day",
-  "oneLine": "Toys travel on trucks in boxes of ten and as loose toys, and ten loose ones fill one more box.",
+  "oneLine": "Sweep ten toys into a box and tape it shut, then lay the little number on the zero of the big one.",
   "actions": [
-   "add-one",
+   "swipe",
+   "drag",
    "group",
-   "write"
+   "build"
   ],
   "models": [
    "place-value",
@@ -17675,25 +17676,31 @@
   ],
   "places": [
    "roads-vehicles",
-   "home"
+   "home",
+   "forest"
   ],
   "moods": [
+   "silly",
    "cozy"
   ],
   "tone": "playful",
   "heroes": [
    "mover",
-   "dog"
+   "toys with faces",
+   "dog who drives",
+   "pancake cook"
   ],
   "things": [
-   "truck",
-   "box of ten",
-   "ball",
-   "toy block",
-   "house",
-   "number dial"
+   "truck with an open side",
+   "box with ten seats",
+   "tape roll",
+   "number card that hides the zero",
+   "bear",
+   "duck",
+   "stack of pancakes",
+   "giant tree house"
   ],
-  "shows": "Ten loose toys are one box of ten, so the same number can be packed in two ways.",
+  "shows": "Ten loose toys are one box of ten, and 40 and 4 is 44 because the 4 sits on the zero.",
   "bestFor": "making a new ten, and teen numbers as ten and some ones",
   "notFor": "numbers over 99, under ten loose toys, hundreds, taking away",
   "swap": {
@@ -17703,13 +17710,15 @@
   },
   "kinds": {
    "count": {
-    "does": "A truck has 0 to 8 boxes of ten and 10 to 19 loose toys: pack ten, then dial how many toys there are.",
+    "does": "Sweep ten of 10 to 19 loose toys into a box, pull the tape, then lay the card of the loose ones on the zero.",
     "keys": [
      "count"
     ],
     "actions": [
+     "swipe",
+     "drag",
      "group",
-     "write"
+     "build"
     ],
     "models": [
      "place-value",
@@ -17727,13 +17736,14 @@
     ]
    },
    "match": {
-    "does": "Load a truck that fits one or two boxes fewer with the same number of toys (20 to 99).",
+    "does": "Carry all toys (20 to 99) to a truck with room for one or two boxes fewer; a box dropped on the bench bursts into ten.",
     "keys": [
      "match"
     ],
     "actions": [
-     "add-one",
-     "group"
+     "drag",
+     "swipe",
+     "swap"
     ],
     "models": [
      "place-value",
