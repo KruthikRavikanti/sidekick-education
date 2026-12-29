@@ -22840,7 +22840,7 @@
     ]
    },
    "boxes": {
-    "does": "One to three equal chests plus 0 to 10 loose coins balance a pile. Pull the same off both pans, cut fair shares, lay the coins of one chest.",
+    "does": "One to three equal chests plus 0 to 10 loose coins balance a pile. Pull the same off both pans, cut fair shares, lay the coins of one chest. With `story: true` the pans start empty and the child puts a tiny story on them first.",
     "keys": [
      "boxes",
      "extra",

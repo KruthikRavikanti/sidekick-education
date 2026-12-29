@@ -4,6 +4,7 @@
 Sidekick.game(Sidekick.shell({
   shell: "scale",
   sky: "dusk",
+  story: true,
   title: "Treasure Scale: Story Problems",
   emoji: "⚖️",
   premise: "A tiny story hides a number. Put the story on the scale and find it.",

@@ -16,5 +16,8 @@ A miss plays out on the beam: every chest turns to glass and holds what the chil
 - The five games have five skies now (day, lagoon, dusk, night, a crystal cave): new game key `sky`. Also new: `cakes` (six emoji for the first pick). All old keys work as before. Two thumbs at once work, one on each pan.
 - The number sentence is still the scale itself (signs under the pans, = on the post), and x still drops onto the chest as a name tag in round 2.
 - In the example and the lesson the hand pulls, cuts and lays like a child, it does not press plus.
-- Still weak: with 3 chests and 10 loose coins the coins get small. In Story Problems the story already lies on the scale; I am going to try to let the child put it there next.
+- **Story Problems got a step of its own**: the pans are empty, and the parts of the story lie on the sand: a chest called x, the 6 coins from the boot, the 13 coins in the end. The child puts them on the two pans, and that is the equation.
+  Both numbers on one side (the slip of this skill) and the beam crashes down. Turned around (13 = x + 6) is right too. New key `story: true`. The stories say chests now, not bags, and they are a little sillier.
+- Still weak: with 3 chests and 10 loose coins the coins get small. In Story Problems round 1 has three small jobs one after the other (put, lift, lay); each one only shows when the one before is done.
+- ASK DEESHA: treasure-scale-missing-coins, first graders: is one coin at a time nicer, or do you like pulling a whole string of coins?
 - For the lead: KIT.md still tells of Left -1, Both -1 and Put back keys and a parrot for `scale`.
