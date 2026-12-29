@@ -22,7 +22,7 @@ After that I played all 21 games of Cold Front, Melon Ninja, Penguin Pool, Rewin
 
 ## Still weak
 - MENDED (was unclear): choreo-never-cross, the keys said A−, A+, B−, B+. Now round 1 has one loose dancer, and each key is a picture of the dancer it moves with an arrow.
-- UNCLEAR: turtle-trek-equal-hops, three jobs in one round: how long is a hop, how many hops, then write the number.
+- MENDED (was unclear): turtle-trek-equal-hops had three jobs in one round. Now round 1 is only hopping (the sign adds up by itself), round 2 adds the hop size, round 3 the number. The number reels sleep until the first hop.
 - MENDED (was unclear): ice-palace-two-rooms, a child stretched two rooms and also dialed a total at once. Now round 1 is one room, round 2 two rooms, and from round 3 the total wakes up once the palace is covered.
 - FEEL: stair-castle-follow-the-rule, is copy, press, next four times in a row fun or long?
 - The five MID games are in `final/verdict-6.txt`, each with what would make it better: Block Zoo, Fence the Farm, Hotel Elevator, Mountain Road, Stair Castle.

@@ -10,7 +10,7 @@ Sidekick.game(Sidekick.shell({
   hint: "What one pile gets, the other pile gives.",
   tag: "changes_one_number_only",
   rounds: [
-    { kind: "shift", a: 38, b: 25, trap: [40, 25] },
+    { kind: "shift", a: 38, b: 25, fresh: false, trap: [35, 28], tag: "stops_before_the_ten" },
     { kind: "match", left: [19, 6], first: 20, trap: 6 },
     { kind: "shift", a: 47, b: 36, trap: [50, 36] },
     { kind: "match", left: [38, 25], first: 40, trap: 25 },

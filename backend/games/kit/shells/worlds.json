@@ -21762,7 +21762,7 @@
     ]
    },
    "track": {
-    "does": "Graph a rule on a number line: move the ring, fill or open it and turn the light.",
+    "does": "Graph a rule on a number line: move the post, fill or open its ring and turn the light. `hands: ['post']` leaves only the post to set (round 1), `['post', 'ring']` comes next.",
     "keys": [
      "track",
      "slip",
@@ -25679,7 +25679,7 @@
     ]
    },
    "shift": {
-    "does": "Slide the scarf to move snow from one pile to the other until one is a round number.",
+    "does": "Slide the scarf to move snow from one pile to the other until one is a round number. Round 1: `fresh: false` (only the scarf, no new snow key; `trap` is then a stop too soon, two piles of the same snow).",
     "keys": [
      "kind",
      "a",
@@ -29953,7 +29953,7 @@
   },
   "kinds": {
    "time": {
-    "does": "Hop hours and minutes on from a clock time (`plus`) or back (`minus`), then write the new time.",
+    "does": "Hop hours and minutes on from a clock time (`plus`) or back (`minus`), then write the new time. Round 1: `write: false`, the clock runs along by itself and `trap` is a time other hops reach.",
     "keys": [
      "time",
      "plus",
@@ -30015,7 +30015,7 @@
     ]
    },
    "each": {
-    "does": "Stretch one hop to its size in halves or quarters, hop up to 12 times, then write the total, or count hops to `fill` a whole.",
+    "does": "Stretch one hop to its size in halves or quarters, hop up to 12 times, then write the total, or count hops to `fill` a whole. Round 1: `sized: true, write: false` (only hop), round 2: `write: false`. `pic` puts the thing on every hop.",
     "keys": [
      "each",
      "q",

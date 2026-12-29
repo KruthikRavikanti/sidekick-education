@@ -41,5 +41,5 @@ story-mole-one-long-line | GOOD | The burrow plays your equation as rooms. Ten s
 sub-shop-half-inches | FAB | Slide the knife from where the sub starts, not from zero. One move, whole skill.
 the-giants-shoe-shop-the-right-tool | FAB | A ruler laid down a hallway again and again is funny, and that is the lesson.
 track-meet-box-of-runners | GOOD | A box plot grows out of runners standing in a row. The picture explains itself.
-turtle-trek-equal-hops | GOOD | Equal hops on a rope are clear. Hop size, hops and then digits: three jobs.
+turtle-trek-equal-hops | GOOD | Equal hops on a rope are clear. Round 1 is only hopping, round 2 adds the hop size, round 3 the digits.
 worm-choir-end-together | FAB | Both choirs must end together, so you hunt for the size that fits both.

@@ -10,9 +10,9 @@ Sidekick.game(Sidekick.shell({
   hint: "Put the border number itself into the rule. Is it true?",
   tag: "filled_ring_for_strict",
   rounds: [
-    { track: "x > 3", slip: "x ≥ 3", hint: "Is 3 more than 3? No. So the ring stays open." },
-    { track: "x ≤ −1", slip: "x < −1", hint: "The line under the sign means or equal. And smaller is to the left." },
-    { track: "x < 2", slip: "x > 2", hint: "Which numbers are less than 2? Look left, past zero too.", why: "Try 5. Is 5 < 2? No. Light the side where the numbers are smaller." },
+    { track: "x > 3", slip: "x > 4", hands: ["post"], tag: "starts_one_too_far", hint: "Is 4 more than 3? Yes. So rider 4 needs light too." },
+    { track: "x ≤ −1", slip: "x < −1", hands: ["post", "ring"], hint: "The line under the sign means or equal. So does −1 itself get in?" },
+    { track: "x < 2", slip: "x > 2", say: "New: now you can turn the light too!", hint: "Which numbers are less than 2? Look left, past zero too.", why: "Try 5. Is 5 < 2? No. Light the side where the numbers are smaller." },
     { track: "−3 ≤ x", slip: "x ≤ −3", ask: "This one is written backwards. Light −3\u00a0≤\u00a0x.", hint: "Read it from x: x is −3 or more.", why: "Read it from x. −3 is the smaller one, so x is bigger.", win: "−3 ≤ x is the same as x ≥ −3. Filled ring, light to the right." },
     { alt: [
       { track: "x ≥ −4", slip: "x > −4" },

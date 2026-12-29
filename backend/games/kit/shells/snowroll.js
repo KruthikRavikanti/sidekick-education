@@ -5,6 +5,7 @@
      kind: 'same', nums: [2, 6, 4], keep: 2, trap: 8     2 + 6 + 4 = 2 + _. Roll one new ball so both snowmen are equally tall
      kind: 'sled', nums: [18, 35, 12]               load two-digit balls on a sled. A first pair that ends in 0 rides smoothly.   trap: written order
      kind: 'shift', a: 38, b: 25, trap: [40, 25]    move snow from one pile to the other until one is a round number. trap: brings new snow
+                                                    fresh: false  no new snow key, only the scarf (a first round; trap is then a stop too soon, [35, 28])
      kind: 'match', left: [19, 6], first: 20, trap: 6    19 + 6 = 20 + _ on a see-saw
    Round keys: the ones above; teach, ask, why, win, say, hint or hints, tag.
    Game keys:  title, emoji, premise, outro, hint or hints, tag, sky ('gold' | 'blue' | 'rose' | 'aurora' | 'dusk'), hats (six emoji), rounds (3 to 6). */
@@ -38,7 +39,7 @@
   var rim = function (x, y, r, n, c) { var i, s = ''; for (i = 0; i < 10; i++) { var a = (i * 36 - 84) * Math.PI / 180, b = a + 28 * Math.PI / 180; s += '<path d="M' + (x + Math.cos(a) * r).toFixed(2) + ' ' + (y + Math.sin(a) * r).toFixed(2) + 'A' + r + ' ' + r + ' 0 0 1 ' + (x + Math.cos(b) * r).toFixed(2) + ' ' + (y + Math.sin(b) * r).toFixed(2) + '" fill="none" stroke="' + (i < n ? c || '#ff8f5a' : '#d3dff2') + '" stroke-width="' + (r * 0.17).toFixed(2) + '" stroke-linecap="round"/>'; } return s; };
   // one snowball centered at (x, y). o: t (label), ring, gold, lump, face, size
   var ball = function (x, y, r, o) {
-    o = o || {}; var g = P.grad(o.gold ? ['#fffef6', '#fff0c4', '#f0c67c'] : ['#ffffff', '#eaf2ff', '#a9c1e8'], 'ball'), s = g.def, i, e = o.gold ? '#d9a13c' : '#7f9ccf';
+    o = o || {}; var g = P.grad(o.gold ? ['#fffef6', '#fff0c4', '#f0c67c'] : o.warm ? ['#ffffff', '#ffeedd', '#f0b98c'] : ['#ffffff', '#eaf2ff', '#a9c1e8'], 'ball'), s = g.def, i, e = o.gold ? '#d9a13c' : o.warm ? '#d9975f' : '#7f9ccf';
     if (o.lump) { for (i = 0; i < 9; i++) { var a = i * 0.7; s += D.circ(x + Math.cos(a) * r * 0.86, y + Math.sin(a) * r * 0.86, r * (0.24 + (i * 7 % 4) * 0.05), '#dbe7fa', 'stroke="' + e + '" stroke-width=".5"'); } }
     s += D.circ(x, y, r, g.url, 'stroke="' + e + '" stroke-width=".6"'); if (o.ring != null) s += rim(x, y, r * 0.82, Math.min(10, o.ring), o.gold ? '#f2a63a' : null);
     if (o.ring > 10) for (i = 0; i < o.ring - 10; i++) s += D.circ(x + Math.cos(i * 0.42 - 1.4) * r * 1.12, y + Math.sin(i * 0.42 - 1.4) * r * 1.12, r * 0.1, '#ff8f5a');
@@ -193,32 +194,35 @@
     },
     // ---------------------------------------------------------------- move snow, keep the total
     shift: {
-      how: function (G) { var r = G.r; return ['This long bar is all the snow. The scarf splits it.', { at: 1, say: 'Slide the scarf until one pile ends in 0.' }]; },
+      how: function (G) { return ['The long bar is all the snow. The scarf splits it.', { at: 1, say: 'Slide the scarf until one pile ends in 0.' }]; },
       lesson: function (G) { var r = G.r; var k = Math.abs(r.k), up = r.k > 0; return [up ? r.a + ' is almost ' + (r.a + k) + '. It needs ' + k + ' more.' : r.a + ' is ' + k + ' more than ' + (r.a - k) + '.', { at: 1, say: up ? 'Take the ' + k + ' from the other pile, not from outside.' : 'Give the ' + k + ' to the other pile.' }, { at: k, say: (r.a + r.k) + ' + ' + (r.b - r.k) + ' = ' + r.tot + '. The same snow!' }]; },
-      read: function (o, nm) { if (!int(o.a, 11, 89) || !int(o.b, 11, 89) || o.a + o.b > 99 || !(o.a % 10) || !(o.b % 10) || !Array.isArray(o.trap) || o.trap[1] !== o.b || !int(o.trap[0] - o.a, 1, 9)) fail(nm + ' needs `a` and `b` (two-digit, not round, 99 at most together) and `trap` [a and a bit more, b]'); var up = (10 - o.a % 10), dn = o.a % 10, k = up <= dn ? up : -dn; return { a: o.a, b: o.b, k: k, tot: o.a + o.b, trap: o.trap }; },
-      data: function (G) { return { a: G.r.a, b: G.r.b }; },
-      say: function () { return 'Slide the scarf to move snow. Make one pile end in 0!'; },
-      ask: function (G) { return G.r.a + ' + ' + G.r.b + ' is hard. Move snow until one pile ends in 0!'; },
+      read: function (o, nm) { var tr = o.trap, own = o.fresh === false; if (!int(o.a, 11, 89) || !int(o.b, 11, 89) || o.a + o.b > 99 || !(o.a % 10) || !(o.b % 10) || !Array.isArray(tr) || (own ? tr[0] + tr[1] !== o.a + o.b || tr[0] === o.a || !(tr[0] % 10) || !(tr[1] % 10) || !int(tr[0], 1, 98) || tr[1] < 1 : tr[1] !== o.b || !int(tr[0] - o.a, 1, 9))) fail(nm + ' needs `a` and `b` (two-digit, not round, 99 at most together) and `trap` [a and a bit more, b], or with fresh: false two piles of the same snow that are not round'); var up = (10 - o.a % 10), dn = o.a % 10, k = up <= dn ? up : -dn; return { a: o.a, b: o.b, k: k, tot: o.a + o.b, trap: o.trap, own: own }; },
+      // the example that opens the game has no new snow when its first round has none
+      data: function (G) { if (G.demo && G.index === 0) G.r.own = G.spec.rounds[0].fresh === false; return { a: G.r.a, b: G.r.b }; },
+      say: function () { return 'Slide the scarf until one pile ends in 0!'; },
+      ask: function (G) { return G.r.a + ' + ' + G.r.b + ' is hard to add. Make one pile end in 0!'; },
       action: function () { return 'Done moving!'; },
       win: function (G) { var r = G.r; return r.a + ' + ' + r.b + ' = ' + (r.a + r.k) + ' + ' + (r.b - r.k) + '. Both make ' + r.tot + '.'; },
-      why: function (G) { var r = G.r; return r.trap[0] + ' + ' + r.b + ' has new snow in it. What one pile gets, the other gives.'; },
-      steps: function (G, slip) { return slip ? [{ tap: 'fresh', times: G.r.trap[0] - G.r.a }] : [{ tap: G.r.k > 0 ? 'toA' : 'toB', times: Math.abs(G.r.k) }]; },
+      why: function (G) { var r = G.r; return r.own ? r.trap[0] + ' and ' + r.trap[1] + ' do not end in 0 yet. Slide a bit more!' : r.trap[0] + ' + ' + r.b + ' has new snow in it. What one pile gets, the other gives.'; },
+      steps: function (G, slip) { var m = G.r.trap[0] - G.r.a; return slip && G.r.own ? [{ tap: m > 0 ? 'toA' : 'toB', times: Math.abs(m) }] : slip ? [{ tap: 'fresh', times: G.r.trap[0] - G.r.a }] : [{ tap: G.r.k > 0 ? 'toA' : 'toB', times: Math.abs(G.r.k) }]; },
       check: function (r, d) { return d.a + d.b === r.tot && (d.a % 10 === 0 || d.b % 10 === 0); }, trap: function (r, d) { return d.a === r.trap[0] && d.b === r.trap[1]; },
       scene: function (X) {
         var r = X.r, st = X.stage, d = X.d, x0 = 7, u = 86 / Math.max(r.tot + 9, 60), by = 78, shaky = false, rad = function (v) { return 4 + Math.sqrt(v) * 1.42; };
         var mv = function (k) { return function () { if (k > 0 && d.b <= 1 || k < 0 && d.a <= 1) { sound('no'); return; } d.a += k; d.b -= k; d.moved = d.a !== r.a || d.b !== r.b; shaky = false; var round = d.a % 10 === 0 || d.b % 10 === 0; sound(round ? 'ding' : 'tick'); fx.fly(st, '', k > 0 ? [72, 50] : [28, 50], k > 0 ? [28, 48] : [72, 48], { html: '<svg viewBox="-3 -3 6 6" style="width:100%">' + ball(0, 0, 2.4) + '</svg>', size: 5, ms: 300, high: 9 }); if (round) fx.boom(st, 'star', d.a % 10 === 0 ? 27 : 73, 50, { n: 12 }); }; };
-        X.key('toA', '⬅ 1', 17, 27, true, 'Move one snowball to the left pile', mv(1), 5, 108); X.key('toB', '1 ➡', 47, 27, true, 'Move one snowball to the right pile', mv(-1), 5, 108); X.key('fresh', 'New snow', 80, 33, false, 'Scoop one new snowball onto the left pile', function () { if (d.a + d.b >= r.tot + 9) { sound('no'); X.say('That is a lot of new snow!'); return; } d.a += 1; d.moved = true; shaky = false; sound('pop'); fx.boom(st, 'dust', 27, 60, { n: 10, colors: ['#ffffff', '#dbe7fa'] }); }, 4.4, 108);
+        // each key shows the scarf and the way it slides, so finger, key and picture agree
+        var slide = function (dir) { var a = 13.5 + dir * 3, b = 13.5 + dir * 9.5; return '<svg viewBox="0 0 27 12" style="width:27cqw;height:12cqw;display:block">' + D.rect(12.3 - dir * 3, 1.4, 2.8, 9.2, '#ef6f6c', 1.2, 'stroke="#ffffff" stroke-width=".5"') + D.line(12.4 - dir * 3, 4.4, 15 - dir * 3, 4.4, '#ffffff', 0.7) + D.line(12.4 - dir * 3, 7.6, 15 - dir * 3, 7.6, '#ffffff', 0.7) + D.arrow(a, 6, b, 6, INK, 1.3) + '</svg>'; };
+        X.key('toB', slide(-1), r.own ? 27 : 17, r.own ? 42 : 27, false, 'Slide the scarf left. One snowball goes to the right pile', mv(-1), 5, 108); X.key('toA', slide(1), r.own ? 73 : 47, r.own ? 42 : 27, false, 'Slide the scarf right. One snowball goes to the left pile', mv(1), 5, 108); if (!r.own) X.key('fresh', 'New snow', 80, 33, false, 'Scoop one new snowball onto the left pile', function () { if (d.a + d.b >= r.tot + 9) { sound('no'); X.say('That is a lot of new snow!'); return; } d.a += 1; d.moved = true; shaky = false; sound('pop'); fx.boom(st, 'dust', 27, 60, { n: 10, colors: ['#ffffff', '#dbe7fa'] }); }, 4.4, 108);
         touch(X, { x: 3, y: by - 7, w: 94, h: 23, z: 11, dir: 'h', on: function () { return X.started() && !X.won(); }, value: function () { return d.a; }, want: function (px) { var t = d.a + d.b; return Math.max(1, Math.min(t - 1, Math.round((px - x0) / u))); }, relative: true, inc: 'toA', dec: 'toB', at: function () { return [x0 + d.a * u, by + 12.6]; } });
         return {
           draw: function () {
             var s = '', t = d.a + d.b, i, end = x0 + r.tot * u, over = t - r.tot, cut = x0 + d.a * u, g1 = P.grad(['#ffffff', '#c3d8f5']), g2 = P.grad(['#fff6ec', '#f7cfb0']), show = X.teach >= 1 || X.help || X.won(), ra = d.a % 10 === 0, rb = d.b % 10 === 0;
-            s += shade(27, 49 + rad(d.a), rad(d.a)) + ball(27, 49, rad(d.a), { t: d.a, gold: ra, size: 8 }) + shade(73, 49 + rad(d.b), rad(d.b)) + ball(73, 49, rad(d.b), { t: d.b, gold: rb, size: 8 }) + K.txt(50, 52, '+', 9, INK);
+            s += shade(27, 49 + rad(d.a), rad(d.a)) + ball(27, 49, rad(d.a), { t: d.a, gold: ra, size: 8 }) + shade(73, 49 + rad(d.b), rad(d.b)) + ball(73, 49, rad(d.b), { t: d.b, gold: rb, warm: true, size: 8 }) + K.txt(50, 52, '+', 9, INK);
             // all the snow in one long bar: moving snow slides the scarf, new snow makes the bar too long
             s += g1.def + g2.def + D.rect(x0, by, d.a * u, 8, g1.url, 1.4, 'stroke="#7f9ccf" stroke-width=".5"') + D.rect(cut, by, d.b * u, 8, g2.url, 1.4, 'stroke="#d9975f" stroke-width=".5"'); if (over > 0) s += D.rect(end, by, over * u, 8, 'rgba(239,111,108,.55)', 0.8);
             for (i = 10; i < t; i += 10) s += D.line(x0 + i * u, by + (i % 50 ? 5.4 : 3.4), x0 + i * u, by + 8, '#5d7fbd', 0.4) + (show && Math.abs(x0 + i * u - cut) > 3.4 ? K.txt(x0 + i * u, by + 12.4, i, 3.2, INK) : '');
             s += D.line(end, by - 7, end, by + 9.4, '#5aa786', 0.9) + D.poly([[end, by - 7.2], [end - 9, by - 5], [end, by - 2.8]], '#5aa786') + tag(Math.min(90, end), by - 10.6, r.tot, 12, 5) + D.rect(cut - 1.1, by - 2.4, 2.2, 12.6, '#ef6f6c', 1) + D.line(cut - 1.1, by + 1.6, cut + 1.1, by + 1.6, '#ffffff', 0.6) + D.line(cut - 1.1, by + 5, cut + 1.1, by + 5, '#ffffff', 0.6);
             if (show || shaky) s += tag(28, by - 10.6, d.a + ' + ' + d.b + ' = ' + t, 42, 4.8, t === r.tot); return shaky ? '<g class="k-shake">' + s + '</g>' : s; },
-          point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved)) || (d.a % 10 === 0 || d.b % 10 === 0) && d.a + d.b === r.tot) return null; return d.a + d.b > r.tot ? null : r.k > 0 ? [20, 114] : [50, 114]; },
+          point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved)) || (d.a % 10 === 0 || d.b % 10 === 0) && d.a + d.b === r.tot) return null; return d.a + d.b > r.tot ? null : [x0 + d.a * u + 2, by + 19]; },
           miss: function () { shaky = true; var t = d.a + d.b; X.say(t > r.tot ? 'Past the flag! New snow made it ' + t + '. Move it, do not add it.' : 'No round pile yet. Slide until one ends in 0.'); if (t > r.tot) fx.boom(st, 'splash', x0 + t * u, by, { n: 16, colors: ['#ef6f6c', '#ffffff'] }); soon(X, 5200, function () { shaky = false; if (d.a + d.b > r.tot) { d.a = r.a; d.b = r.b; d.moved = false; } }); },
           win: function () { fx.boom(st, 'star', d.a % 10 === 0 ? 27 : 73, 49, { n: 20 }); fx.punch(st, 50, 60, 1.05); X.say(d.a + ' + ' + d.b + ' = ' + r.tot + '. The same as ' + r.a + ' + ' + r.b + '!'); }
         };

@@ -17,8 +17,8 @@ Every world whose file changed was played again, all its games: Crystal Cave, Mo
 ## Still weak
 - 12 games are MID, each with one idea to make it FAB: see `final/verdict-8.txt`. The plainest ones are Headline Desk, Hotel Elevator, Laundry Day and Digit Duel.
 - UNCLEAR: splash-zone-where-it-starts, a hidden start and a size per notch are two new ideas at once. The lines explain it now, but a child who skips them only sees two rows of numbers.
-- UNCLEAR: ride-gate-light-the-track, post, ring and light are three things to set in round 1. Starting with the ring already right would leave two.
-- UNCLEAR: snowball-roll-move-the-snow, the key "← 1" moves snow to the left, but the red scarf moves to the right.
+- MENDED (was unclear): ride-gate-light-the-track, post, ring and light were three things to set in round 1. Now round 1 is only the post, round 2 adds the ring, round 3 the light. The ring key says what it does: "○ 3 stays out".
+- MENDED (was unclear): snowball-roll-move-the-snow, the key "← 1" moved snow to the left while the red scarf moved to the right. Now each key shows the scarf and the way it slides, the piles have the colors of their part of the bar, and round 1 has no new snow key.
 - Sub Shop: the small badge on the knife still says 1½ meters while the bear asks for 6/4.
 
 ## For the lead

@@ -10,7 +10,7 @@ Sidekick.game(Sidekick.shell({
   tag: "minutes_past_60",
   sky: "day",
   rounds: [
-    { time: "2:30", plus: [1, 45], line: [2, 5], trap: "3:75", ask: "It is 2:30. Kelpie swims 1 hour 45 minutes. When does she land?" },
+    { time: "2:30", plus: [1, 45], line: [2, 5], write: false, tag: "only_the_hours", trap: "3:30", hint: "One hour hop. Then 45 minutes in small hops.", ask: "It is 2:30. Kelpie swims 1 hour 45 minutes. When does she land?" },
     { time: "10:50", plus: [0, 25], line: [10, 12], trap: "10:75", ask: "It is 10:50. Lunch is in 25 minutes. What time is lunch?", hint: "10 minutes reach 11:00. Then 15 more." },
     { time: "1:20", minus: [0, 45], line: [12, 14], trap: "1:25", ask: "The boat came at 1:20. It took 45 minutes. When did it leave?", hint: "Go back 20 minutes to 1:00. Then 25 more." },
     { time: "3:40", plus: [2, 35], line: [3, 7], trap: "5:75", ask: "The show starts at 3:40. It lasts 2 hours 35 minutes. When is it over?", hint: "2 hours later is 5:40. 20 minutes reach 6:00." },
