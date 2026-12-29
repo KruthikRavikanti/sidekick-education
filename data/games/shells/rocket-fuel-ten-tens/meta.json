@@ -2,8 +2,8 @@
   "subskillId": "2.NBT.A.1-1",
   "title": "Rocket Fuel: Ten Tens",
   "emoji": "🚀",
-  "premise": "The tens tank is nearly full. One more ten is coming. What will the tanks read?",
-  "idea": "Ten tens are one hundred: the tens tank holds 9 and mission control adds or takes out one ten, so the child has to predict the roll-over on the gauges before the pump shows it. Leaving ten tens in the tens place instead of trading them for one hundred is the known slip.",
+  "premise": "A sleepy rocket needs fuel. Pull the tens into the tank and push ten of them over!",
+  "idea": "The child moves the fuel by hand. Ten bars of ten lie on each other as one square, and that square is just as big as a hundred, because it is one: push the pile over and it closes up. Going back, a hundred opens into ten tens. Leaving ten tens in the tens tank is the known slip: a window has room for one digit, so the rocket gets the hiccups.",
   "author": "claude-stand-in",
   "shell": "rocket"
 }

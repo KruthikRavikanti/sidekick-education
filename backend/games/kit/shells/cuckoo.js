@@ -270,7 +270,7 @@
   var kindOf = function (o) { return Object.keys(KIND).filter(function (n) { return o[n] != null; })[0]; }, of = function (name) { return function (G) { var v = KIND[G.r.kind][name]; return typeof v === 'function' ? v(G) : v; }; };
   S.shell.add('cuckoo', function (spec) {
     place = SKY[spec.place] ? spec.place : 'village';
-    return K.build('cuckoo', spec, {
+    var cfg = {
       picks: ['🥨', '🧀', '🍪', '🌷', '🎈', '🍎'], pickKey: 'treats', pickLabel: 'Pick this treat for Kiki', lines: ['Pick a treat for Kiki the cuckoo!', 'Knock on her door 3 times!'], intro: 'Pick a treat for Kiki. Then knock on her door!',
       host: '🐦', hostLabel: 'Kiki the cuckoo', emoji: '🐦', done: 'The whole village is on time!', last: 'Last one. You can do it!', askSize: 4.500, cheerAt: [20, 32],
       read: function (o, name) { var k = kindOf(o), bad = function (t) { fail('cuckoo', name + ' ' + t); }; if (!k) bad('needs one of ' + Object.keys(KIND).join(', ')); var r = KIND[k].read(o, bad); r.kind = k; return r; },
@@ -294,6 +294,12 @@
         H.miss = function () { E.back = function () { E.fresh(); X.say(X.askFor()); }; H.run(false); }; H.win = function () { H.run(true); }; H.begin = function () { E.fresh(); };
         return H;
       }
-    });
+    }, def = K.build('cuckoo', spec, cfg), demo = def.demo, rounds = spec.rounds || [], last = rounds.length - 1, TWIN = { day: [{ day: ['⏰', '🍝', '🌟'], trap: ['🌟', '🍝', '⏰'] }, { day: ['🥞', '🥪', '🛏'], trap: ['🛏', '🥪', '🥞'] }], row: [{ row: ['🌱', '🌿', '🌻'], trap: ['🌿', '🌱', '🌻'] }, { row: ['🥚', '🐣', '🐥'], trap: ['🐣', '🥚', '🐥'] }] };
+    // a day or a first-next-last story comes only once in a game. Its example and its lesson get a twin with other pictures, so the child's own answer is never shown first
+    def.demo = function (i, first) {
+      var me = rounds[i], k = me && (me.day ? 'day' : me.row ? 'row' : ''); if (!k || i >= last || rounds.slice(0, last).filter(function (o) { return o[k]; }).length > 1) return demo(i, first);
+      var twin = TWIN[k][me[k].indexOf(TWIN[k][0][k][0]) < 0 ? 0 : 1]; return K.build('cuckoo', Object.assign({}, spec, { rounds: [me, twin, rounds[last]] }), cfg).demo(0, first);
+    };
+    return def;
   });
 })();

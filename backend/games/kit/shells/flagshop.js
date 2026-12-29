@@ -196,7 +196,7 @@
         var stripArt = function (col) { // the strip of boxes: one whole after another
           var s = '', i, u = L.w / r.cap, on3 = d.n, wh = r.cap / r.m; s += D.rect(L.x - 1.2, L.y - 1.2, L.w + 2.4, L.h + 2.4, 'rgba(255,255,255,.16)', 1.6) + D.rect(L.x, L.y, L.w, L.h, '#fffaf0', 0.6);
           for (i = 0; i < on3; i++) s += D.rect(L.x + i * u + 0.12, L.y + 0.12, u - 0.24, L.h - 0.24, i >= r.m && kind === 'patch' ? '#ff5d43' : col, 0.4, i === on3 - 1 && fresh === -2 ? 'class="k-pop"' : ''); for (i = 1; i < r.cap; i++) s += D.line(L.x + i * u, L.y, L.x + i * u, L.y + L.h, 'rgba(42,23,70,.35)', 0.25);
-          for (i = 0; i <= wh; i++) s += D.line(L.x + i * r.m * u, L.y - 2.2, L.x + i * r.m * u, L.y + L.h + 0.6, i ? '#ffe14d' : '#ffffff', 1); for (i = 1; i <= wh; i++) s += K.txt(L.x + i * r.m * u + (i === wh ? 0.8 : 0), L.y - 3.4, kind === 'patch' ? (i > 1 ? i : '1 square ' + r.unit) : i > 1 ? i + ' ' + r.unit + 's' : '1 ' + r.unit, wh > 2 ? 3.3 : 3.7, '#ffe14d', i === wh ? 'end' : 'middle'); return s;
+          for (i = 0; i <= wh; i++) s += D.line(L.x + i * r.m * u, L.y - 2.2, L.x + i * r.m * u, L.y + L.h + 0.6, i ? '#ffe14d' : '#ffffff', 1); for (i = 1; i <= wh; i++) s += K.txt(L.x + i * r.m * u + (i === wh ? 0.8 : 0), L.y - 3.4, kind === 'patch' ? (i > 1 ? i : '1 square ' + r.unit) : i > 1 ? (wh > 3 && i < wh ? i : i + ' ' + r.unit + 's') : wh > 3 ? 1 : '1 ' + r.unit, wh > 2 ? 3.3 : 3.7, '#ffe14d', i === wh ? 'end' : 'middle'); return s;
         };
         var sparkle = function (x, y, w, h, k) { var s = '', i; for (i = 0; i < 6; i++) s += D.circ(x + w * ((i * 37 + k * 11) % 90 + 5) / 100, y + h * ((i * 53 + k * 29) % 84 + 8) / 100, 0.4 + (i % 3) * 0.16, i % 2 ? '#ffffff' : '#ffe14d'); return s; };
         var paint = {

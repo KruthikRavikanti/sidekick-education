@@ -172,7 +172,7 @@
   var putIn = function (t, x) { return t.replace(/(\d)x/, '$1 · x').replace('x', x == null ? 'x' : x); };
 
   var solveKind = {
-    how: function (r) { return ['The knob changes x. The two sides are right under the screen.', 'Stop when both sides are the same number.']; },
+    how: function (r) { return ['The knob changes x. Watch the two sides under the screen.', { at: 1, say: 'Stop when both sides are the same number.' }]; },
     lesson: function (r) { return ['Both sides have to be the same number.', 'Which number turns ' + r.e.l + ' into ' + r.e.R(r.ans) + '?', putIn(r.e.l, r.ans) + ' is ' + r.e.L(r.ans) + '. So x is ' + r.ans + '.']; },
     act: 'Lock it',
     read: function (o, no) { var e = sides(o.solve, no), hi = o.hi || 20, x, ans = []; for (x = 0; x <= hi; x++) if (e.ok(x)) ans.push(x); if (ans.length !== 1 || ans[0] === o.slip || !(o.slip >= 0 && o.slip <= hi)) no('needs one answer from 0 to ' + hi + ' and a different slip'); return { e: e, text: o.solve, ans: ans[0], slip: o.slip, hi: hi, art: o.art || 0 }; },

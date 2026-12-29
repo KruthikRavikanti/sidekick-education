@@ -5,9 +5,9 @@ Sidekick.game(Sidekick.shell({
   shell: "ramp",
   title: "Skate Ramp: How Steep?",
   emoji: "🛹",
-  premise: "Build a ramp up to the platform! Set how far UP it goes for every 1 step OVER.",
+  premise: "Build a ramp up to the roof! Set how far UP it goes for every 1 step OVER.",
   outro: "Steepness is how far up for every 1 over: up ÷ over.",
-  hint: "How far over is the platform? How far up? Share the up by the over.",
+  hint: "How far over is the house? How far up? Share the up by the over.",
   tag: "divides_wrong_order",
   rounds: [
     { to: [4, 8], trap: 0.5 },

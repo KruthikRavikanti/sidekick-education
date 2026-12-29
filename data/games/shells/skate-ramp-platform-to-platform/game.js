@@ -5,9 +5,9 @@ Sidekick.game(Sidekick.shell({
   shell: "ramp",
   title: "Skate Ramp: Platform to Platform",
   emoji: "🛹",
-  premise: "This ramp starts on a low platform. Count the CHANGE: how far over, how far up?",
+  premise: "This ramp starts on a low roof. Count the CHANGE: how far over, how far up?",
   outro: "Count from where the ramp starts: change in up ÷ change in over.",
-  hint: "Start at the low platform. How many steps over to the flag? How many up?",
+  hint: "Start at the low roof. How many steps over to the flag? How many up?",
   tag: "ignores_the_start",
   rounds: [
     { from: [2, 2], to: [4, 8], trap: 2 },

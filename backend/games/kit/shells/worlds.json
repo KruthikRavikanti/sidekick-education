@@ -21240,7 +21240,7 @@
  },
  "ramp": {
   "name": "Skate Ramp",
-  "oneLine": "Build a skate ramp by setting how far up it goes for every 1 over, then let the skater roll.",
+  "oneLine": "Pull up one wooden ramp piece; the whole ramp copies it, and the skater lands on the roof, bonks into the wall or sails over.",
   "actions": [
    "slide",
    "aim"
@@ -21260,22 +21260,26 @@
    "to-10"
   ],
   "places": [
-   "sports-field"
+   "sports-field",
+   "city"
   ],
   "moods": [
-   "fast"
+   "fast",
+   "silly"
   ],
-  "tone": "playful",
+  "tone": "sleek",
   "heroes": [
    "a skater",
    "a skate coach"
   ],
   "things": [
    "skate ramp",
-   "platform",
+   "roof",
    "skateboard",
    "finish flag",
-   "ramp piece"
+   "ramp piece",
+   "house with floors",
+   "pigeon"
   ],
   "shows": "Steepness is how far up for every 1 over, and the ramp is that same piece again and again.",
   "bestFor": "unit rate as slope, and slope between two points",
@@ -21287,7 +21291,7 @@
   },
   "kinds": {
    "only": {
-    "does": "The ramp starts on the ground corner. Set how far up it goes for every 1 over to reach the platform.",
+    "does": "The ramp starts on the ground corner. Pull up one piece (how far up for every 1 over) so that the ramp reaches the roof. A floor of the house is 1 up.",
     "keys": [
      "to",
      "trap"
@@ -21311,7 +21315,7 @@
     ]
    },
    "from": {
-    "does": "The ramp starts on a low platform. Count the change over and up, then set the steepness.",
+    "does": "The ramp starts on a low roof. Count the change over and up, then pull the piece to that steepness.",
     "keys": [
      "from",
      "to",
@@ -22536,7 +22540,10 @@
    "slide",
    "pour",
    "add-one",
-   "turn"
+   "turn",
+   "drag",
+   "group",
+   "split"
   ],
   "models": [
    "place-value"
@@ -22568,7 +22575,9 @@
    "gauge",
    "moon",
    "planet",
-   "countdown"
+   "countdown",
+   "bars of ten",
+   "moon worm"
   ],
   "shows": "A digit is worth what its tank is worth, and a tenth cell always rolls over into the next tank.",
   "bestFor": "value of digits, zero in the middle, ten more or ten less",
@@ -22604,7 +22613,7 @@
     ]
    },
    "boost": {
-    "does": "The tanks hold a number and 1, 10 or 100 (or up to 9 of them) comes or goes. Turn the gauges to the result.",
+    "does": "The tanks hold a number and 1, 10 or 100 (or up to 9 of them) comes or goes. Turn the gauges to the result. When every round of the game is `tens` or a boost of whole tens, the child moves bars of ten by hand instead: ten bars become a hundred, a hundred opens into ten bars.",
     "keys": [
      "boost",
      "trap"
@@ -22642,6 +22651,25 @@
     ],
     "numbers": [
      "to-100",
+     "to-1000"
+    ]
+   },
+   "tens": {
+    "does": "10 to 19 loose tens lie on a buggy. Pull them into the tens tank and push the full ten over: they close up into 1 hundred.",
+    "keys": [
+     "tens"
+    ],
+    "actions": [
+     "drag",
+     "group"
+    ],
+    "models": [
+     "place-value"
+    ],
+    "topics": [
+     "place-value"
+    ],
+    "numbers": [
      "to-1000"
     ]
    }
