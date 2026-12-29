@@ -14,6 +14,9 @@
 - **Snowball Roll, Hat on Top:** the line said "stack the snowballs", but the example only slid the hat. Now the hand stacks the three balls first.
 - **Hype Index, Call the Price:** "Called it. To the dollar." also came up for fans in a line and pairs in stock. Now "Spot on."
 
+- **Hype Index, after the merges:** my replay found a crash in the opening example of Call the Price, Hang the Drop and Rope Off (`G.r.ans[1]` was read for every kind of round, and most kinds have no `ans`). Tester 11 had found and fixed it at the same time, so theirs is in.
+  Worth knowing: the quick check says OK to this, only `lesson.py` sees it. After any change to `how` or `lesson`, run `lesson.py` for all games of the world.
+
 ## Still weak
 - Fair Slices: the opening example takes 18 seconds, the lesson after two misses about 30. The numbers under the dome ("3 gold, 5 blue") are small on a phone. In the last round the line under the lopsided wheel says "equal slices" as soon as they are equal, a small giveaway.
 - Paragraph Burger and Robot Reader are my two MIDs. Tester 10 is lifting both, so I left them alone.
