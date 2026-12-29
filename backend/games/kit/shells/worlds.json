@@ -30844,10 +30844,11 @@
  },
  "wordlab": {
   "name": "Word Lab",
-  "oneLine": "A word machine holds a root word, and the child snaps on front and end parts to build the word asked for.",
+  "oneLine": "Drag word parts onto a root word until they click, run the machine, and the new word does what it says in the glass dome.",
   "actions": [
+   "drag",
    "build",
-   "find"
+   "aim"
   ],
   "models": [
    "text"
@@ -30860,11 +30861,11 @@
    "none"
   ],
   "places": [
-   "lab",
-   "school"
+   "lab"
   ],
   "moods": [
-   "silly"
+   "silly",
+   "wonder"
   ],
   "tone": "playful",
   "heroes": [
@@ -30873,14 +30874,17 @@
   ],
   "things": [
    "word machine",
-   "word tile",
+   "word block",
+   "glass dome",
    "crank",
-   "lab shelf",
-   "printed word card"
+   "treasure chest",
+   "eggs",
+   "potion shelf",
+   "word cards"
   ],
-  "shows": "Every word part has a meaning, so a new part makes a new word.",
+  "shows": "Every word part has a meaning: unlock opens, relock locks again, careless drops the eggs.",
   "bestFor": "prefixes and suffixes: un, re, pre, mis, dis, ful, less, er, able, ly, est",
-  "notFor": "roots that change spelling, other word parts, long texts, numbers",
+  "notFor": "roots that change spelling or have over 9 letters, other word parts, long texts, numbers",
   "swap": {
    "numbers": false,
    "story": true,
@@ -30888,7 +30892,7 @@
   },
   "kinds": {
    "only": {
-    "does": "Snap a part on the front, on the end or both, to build the word for a given meaning.",
+    "does": "Drag a part onto the front, the end or both, to build the word for a given meaning. Whatever is built acts out its own meaning.",
     "keys": [
      "root",
      "pre",
@@ -30898,8 +30902,9 @@
      "trap"
     ],
     "actions": [
+     "drag",
      "build",
-     "find"
+     "aim"
     ],
     "models": [
      "text"

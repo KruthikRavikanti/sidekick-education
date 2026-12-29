@@ -2,8 +2,8 @@
   "subskillId": "L.2.4-2",
   "title": "Word Lab: Front Parts",
   "emoji": "🏭",
-  "premise": "The word machine needs a new part on the front! Build the word that fits.",
-  "idea": "Prefixes change what a word means: a machine holds a root word and the child snaps on the front part that makes the meaning a creature asks for. The machine prints the word that was built and says what its part means. Picking a prefix without thinking about what it means is the known slip.",
+  "premise": "Click a part onto the front of the word. Run the machine, and the new word does what it says!",
+  "idea": "Prefixes change what a word means. A machine holds a root word, and the child drags a front part onto it until it clicks. Then the new word does what it says in the glass dome: unlock opens the chest, relock locks it again. So a word that was not asked for shows its own meaning. Picking a prefix without thinking about what it means is the known slip.",
   "author": "claude-stand-in",
   "shell": "wordlab"
 }

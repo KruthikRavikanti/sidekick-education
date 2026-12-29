@@ -1,11 +1,11 @@
 // Word Lab: End Parts. Skill L.3.4-2.
-// Suffixes and prefixes together: the child snaps an end part, and later a front part too, onto a root word to build the word a creature asks for by meaning.
+// Suffixes and prefixes together: the child drags an end part, and later a front part too, onto a root word, and the new word does what it says.
 // The known slip: using only one of the parts the meaning needs
 Sidekick.game(Sidekick.shell({
   shell: "wordlab",
   title: "Word Lab: End Parts",
   emoji: "🐼",
-  premise: "Now the machine has parts for the end of the word too! Build the word that fits.",
+  premise: "Now there are parts for the end of the word too. Run the machine, and the new word does what it says!",
   outro: "ful means full of, less means without, er means a person who.",
   hint: "Say the word with each end part. Which one means what I asked for?",
   tag: "ignores_the_affix",

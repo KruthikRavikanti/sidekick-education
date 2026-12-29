@@ -42,5 +42,5 @@ stream-stats-growth-race | FAB | The race shows it: small start, bigger steps, s
 the-giants-shoe-shop-let-the-tape-fly | FAB | The tape flies out, and a guess too long hits his nose.
 toy-skyline-show-the-mayor | FAB | Rows and bricks become a house as tall as its number. Quack!
 tug-of-war-stretch-noodle | FAB | Stretch the dog until both sides pull the same. Or splash.
-word-lab-front-parts | MID | Pick one part of three: a quiz in costume. FAB if parts are dragged on and click.
+word-lab-front-parts | FAB | was MID, parts click on by hand and every word, also a miss, does what it says
 order-up-same-amount | FAB | lift: lay on hot peppers, and the flame reaches exactly as far as the dish was hot

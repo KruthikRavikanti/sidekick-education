@@ -1,88 +1,168 @@
-/* Sidekick game shell: wordlab. It sits on core.js and the kit's public API. See KIT.md, "Game shells". */
+/* Sidekick game shell: wordlab. Word Lab, for prefixes and suffixes (grades 2 to 5). It sits on core.js, look.js, pieces.js. See KIT.md, "Game shells".
+   A word machine holds a root word. The child drags word parts onto it: orange ones click on in front, blue ones at the end. "Run it!" and the new word does what it says, up in the
+   glass dome: unlock opens the chest, relock locks it again, careless drops all the eggs, helpful buries the helper in helping hands. A word that was not asked for does what IT says.
+     root: 'lock', pre: ['re', 'un', 'pre'], means: 'open what was locked', want: { pre: 'un' }, trap: { pre: 're' }
+     root: 'care', suf: ['ful', 'less', 'er'], means: 'without care', want: { suf: 'less' }, trap: { suf: 'ful' }
+     root: 'help', pre: ['un', 're'], suf: ['ful', 'less'], means: 'not full of help', want: { pre: 'un', suf: 'ful' }, trap: { suf: 'less' }
+   Roots with their own scene: lock, read, heat, spell, tie, fill, pay, kind, care, help, teach, wash, break. Any other root is played by the word itself, a block with a face and feet.
+   Teaching fades: round 1 has a tag with its meaning under every part, round 2 only under the part on the word, then nothing until a miss.
+   Parts the shell can play: un, re, pre, mis, dis, ful, less, er, able, ly, est. Pick roots that need no spelling change (care + ful, not happy + ness).
+   Round keys: root, pre (up to 3 parts), suf (up to 3 parts), means, want, trap, teach, ask, why, win, say, hint, tag.
+   Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), rounds (3 to 6), helpers (six emoji). */
 (function () {
   'use strict';
   var S = (typeof window !== 'undefined' ? window : globalThis).Sidekick; if (!S || !S.shell) return;
-  var K = S.shell.kit, fail = K.fail, sound = K.sound, INK = K.INK;
+  var K = S.shell.kit, D = K.D, P = K.P, fx = K.fx, fail = K.fail, sound = K.sound, INK = '#43291c', FRONT = '#ff9f45', END = '#58b4f5', FY = 66, SLOT = 81.5;
+  var MEAN = { un: 'not, or undo', re: 'again', pre: 'before', mis: 'badly', dis: 'not', ful: 'full of', less: 'without', er: 'a person who', able: 'can be', ly: 'in that way', est: 'the most' }, ADJ = /^(kind|happy|fair|safe|even|real|lucky|true|clear|able|fit|well|like|clean|sure|wise)$/;
+  var lim = function (v, a, b) { return Math.max(a, Math.min(b, v)); }, ease = function (v) { v = lim(v, 0, 1); return v * v * (3 - 2 * v); }, part = function (t, a, b) { return ease((t - a) / (b - a)); };
+  var tagOf = function (r, p) { return p === 'un' ? (ADJ.test(r.root) || r.suf.length && /^not/.test(r.means) ? 'not' : 'undo') : p === 'er' ? 'a person' : MEAN[p]; };
+  // what a built word says, in plain words
+  var says = function (root, pre, suf) {
+    var s = suf ? { ful: 'full of ' + root, less: 'without ' + root, er: 'a person who can ' + root, able: 'you can ' + root + ' it', ly: 'in a ' + root + ' way', est: 'the most ' + root + ' of all' }[suf] : root;
+    if (!pre) return s; if (pre === 'un' || pre === 'dis') return suf === 'able' ? 'you can not ' + root + ' it' : suf || pre === 'dis' || ADJ.test(root) ? 'not ' + s : 'undo the ' + root; return pre === 're' ? s + ' again' : pre === 'pre' ? s + ' before' : s + ' badly';
+  };
 
-  /* ------------------------------------------------------------------ wordlab
-     Word Lab, for prefixes and suffixes. A word machine holds a root word. The child snaps a word part on the
-     front, on the end, or both, to build the word a creature asks for by its meaning.
+  K.look('wordlab', { world: 'wall:#c9eee0:tiles|none|27||bell|2', host: '👩‍🔬', art: function (p) {
+    var t = p.top, T = p.T, g = P.grad(['#a9ddcd', '#d6f3e6', '#fdf5df']), s = g.def + D.rect(0, 0, 100, T, g.url), i, col = ['#ff7d7d', '#ffc531', '#7ac96b', '#6db7f2', '#b58ae8', '#ff9f45'], tb = P.grad(['#f3cf9d', '#dca066', '#b97c46']);
+    for (i = 0; i < 9; i++) s += D.line(0, 4 + i * 11, 100, 4 + i * 11, '#ffffff', 0.5, 'opacity=".45"'); for (i = 0; i < 10; i++) s += D.line(5 + i * 10.5, 0, 5 + i * 10.5, t + 90, '#ffffff', 0.5, 'opacity=".45"');
+    // a shelf of potions, pipes on both sides
+    s += D.rect(20, t - 3.4, 62, 2, '#b07a48', 0.8) + D.rect(20, t - 1.4, 62, 0.8, 'rgba(60,30,10,.2)'); for (i = 0; i < 6; i++) { var x = 25 + i * 10, h = 8 + (i * 5) % 6; s += i % 2 ? D.path('M' + (x - 1.2) + ' ' + (t - 12) + 'h2.400v3.500l2.600 4.900h-7.600l2.600 -4.900z', '#ffffff', 'opacity=".75"') + D.path('M' + (x - 2.4) + ' ' + (t - 6) + 'h4.800l1.200 2.500h-7.200z', col[i]) : D.rect(x - 2.2, t - 3.6 - h, 4.4, h, '#ffffff', 1.4, 'opacity=".75"') + D.rect(x - 2.2, t - 3.6 - h * 0.6, 4.4, h * 0.6, col[i], 1.2) + D.rect(x - 1.4, t - 4.8 - h, 2.8, 1.6, '#b07a48', 0.4); }
+    [[-1, 1], [101, -1]].forEach(function (q) { s += D.path('M' + q[0] + ' ' + (t + 34) + 'h' + 5 * q[1] + 'v44', 'none', 'stroke="#a8683a" stroke-width="4.600"') + D.path('M' + q[0] + ' ' + (t + 33.5) + 'h' + 5 * q[1] + 'v44', 'none', 'stroke="#e6a566" stroke-width="3"') + D.circ(q[0] + 5 * q[1], t + 50, 3.4, '#c9834b') + D.circ(q[0] + 5 * q[1], t + 50, 2, '#ff7d5c'); });
+    return s + tb.def + D.rect(0, t + 90, 100, 60, tb.url) + D.rect(0, t + 90, 100, 1.2, '#ffe6bd') + D.line(4, t + 104, 60, t + 104.6, '#a86c3a', 0.3, 'opacity=".5"') + D.line(40, t + 113, 97, t + 112.6, '#a86c3a', 0.3, 'opacity=".5"');
+  } });
 
-       root: 'lock', pre: ['re', 'un', 'pre'], means: 'open what was locked', want: { pre: 'un' }, trap: { pre: 're' }
-       root: 'care', suf: ['ful', 'less', 'er'], means: 'without care', want: { suf: 'less' }, trap: { suf: 'ful' }
-       root: 'help', pre: ['un', 're'], suf: ['ful', 'less'], means: 'not full of help', want: { pre: 'un', suf: 'ful' }, trap: { suf: 'less' }
+  // ------------------------------------------------------------ the blocks
+  var block = function (t, w, kind, size) { var c = kind === 'front' ? FRONT : kind === 'end' ? END : '#fff4d9', g = P.grad([P.light(c, 0.35), c]), b = kind === 'front' ? [0, w - 2] : kind === 'end' ? [2, w - 2] : [0, w], knob = kind === 'front' ? D.circ(w - 2.2, 6.5, 2.1, P.dark(c, 0.06)) : kind === 'end' ? D.circ(2.2, 6.5, 2.1, P.dark(c, 0.06)) : ''; return g.def + D.rect(b[0], 1.2, b[1], 12, P.dark(c, 0.32), 2.4) + knob + D.rect(b[0], 0, b[1], 12, g.url, 2.4) + D.rect(b[0] + 1.2, 0.9, b[1] - 2.4, 1.2, '#ffffff', 0.6, 'opacity=".55"') + K.txt(b[0] + b[1] / 2, 6.3 + size * 0.34, t, size, INK); };
+  var widthOf = function (t, size) { return Math.max(11, t.length * size * 0.6 + 5.4); };
 
-     A miss plays out: the machine prints the word that was built and says what its part means ("re" means again).
-     The game starts with play: pick a lab helper and crank the machine three times (`play: false` skips it).
-     Teaching fades: round 1 shows what every part means, round 2 only the parts on the word, then nothing until a miss.
+  // ------------------------------------------------------------ the helper and the things in the dome. Everything stands on (0, 0)
+  var buddy = function (x, y, s, who, o) {
+    o = o || {}; var a = o.arms, arm = function (k) { return a === 'up' ? D.line(3 * k, -9, 6.4 * k, -13.5, '#ffffff', 2) + D.circ(6.6 * k, -14, 1.3, '#ffd9b3') : a === 'out' && k > 0 ? D.line(3, -8.4, 8, -8.8, '#ffffff', 2) + D.circ(8.6, -8.8, 1.3, '#ffd9b3') : D.line(3 * k, -8.6, 4.8 * k, -4.6, '#ffffff', 2) + D.circ(5 * k, -4, 1.2, '#ffd9b3'); };
+    return '<g transform="translate(' + x.toFixed(2) + ' ' + y.toFixed(2) + ') rotate(' + (o.tilt || 0) + ') scale(' + s + ')">' + (o.air ? '' : D.oval(0, 0, 5.4, 1, 'rgba(40,40,60,.22)')) + D.rect(-2.7, -2.4, 2.2, 2.2, '#5a6a8a', 0.8) + D.rect(0.5, -2.4, 2.2, 2.2, '#5a6a8a', 0.8) + arm(-1) + D.path('M-3.600 -10.600h7.200l1.200 8.600h-9.600z', '#ffffff') + D.path('M-3.600 -10.600h7.200l1.200 8.600h-9.600z', 'none', 'stroke="#c9d6e2" stroke-width=".4"') + D.line(0, -9, 0, -2.4, '#c9d6e2', 0.4) + D.circ(1.2, -7, 0.4, '#7f93a8') + D.circ(1.2, -4.8, 0.4, '#7f93a8') + arm(1) + D.pic(who, 0, -15.4, 12.6) + (o.hat ? D.pic(o.hat, 0.4, -22, 7.6) : '') + (o.cry ? D.oval(-3, -13, 0.7, 1.1, '#59b8f0') + D.oval(3.2, -12.2, 0.7, 1.1, '#59b8f0') : '') + '</g>' + (o.say ? D.circ(x + 9 * s, y - 24 * s, 5.4, '#ffffff', 'stroke="#c9d6e2" stroke-width=".5"') + D.circ(x + 5 * s, y - 18.4 * s, 1.1, '#ffffff') + (/^[?!]/.test(o.say) ? K.txt(x + 9 * s, y - 24 * s + 2.4, o.say, 7, INK) : D.pic(o.say, x + 9 * s, y - 24 * s, 7.4)) : '');
+  };
+  var steam = function (x, y, c, t) { var s = '', i; for (i = 0; i < 3; i++) s += D.path('M' + (x - 5 + i * 5) + ' ' + y + 'q-2 -2.500 0 -5t0 -5', 'none', 'stroke="' + c + '" stroke-width="1.500" opacity="' + (0.5 + 0.4 * Math.sin((t || 0) * 20 + i)).toFixed(2) + '"'); return s; };
+  // k: 0 not done yet, 1 done. c: bad (done badly), no (it can not be done), crash, sad, t
+  var PROP = {
+    lock: function (k, c) { return P.chest(0, 0, 1.65, k < 0.5) + (k < 0.5 ? D.pic('🍰', 0, -17 - (0.5 - k) * 8, 10) + D.pic('🔓', 11, -4, 8) : D.pic('🔒', 0, -8.5 + (c.bad ? 3 : 0), 10, c.bad ? 'transform="rotate(35 0 -8)"' : '')) + (c.bad ? D.pic('🔑', 12, -3, 8, 'class="k-shake"') : ''); },
+    read: function (k, c) { return D.path('M0 -1q-8 -4.500 -16 -1v-15q8 -3.500 16 1z', '#fffdf4') + D.path('M0 -1q8 -4.500 16 -1v-15q-8 -3.500 -16 1z', '#fffaea') + D.path('M0 -1q-8 -4.500 -16 -1v-15q8 -3.500 16 1zM0 -1q8 -4.500 16 -1v-15q-8 -3.500 -16 1z', 'none', 'stroke="#c98a52" stroke-width="1"') + D.rect(-14, -13, 12 * lim(k, 0, 1), 6.5, '#ffe27a', 1, 'opacity=".9"') + K.txt(-8, -8, 'cat', 6, INK) + [0, 1, 2].map(function (i) { return D.line(3, -13 + i * 3.4, 13, -13.6 + i * 3.4, '#c9b896', 0.8); }).join('') + (k > 0.75 ? D.circ(0, -25, 6.4, '#ffffff', 'stroke="#c9d6e2" stroke-width=".6"') + D.circ(-5, -18.6, 1.2, '#ffffff') + D.pic(c.bad ? '🦇' : '🐱', 0, -25, 9) : ''); },
+    heat: function (k, c) { var w = P.mix('#46506e', '#ff8a2a', lim(k, 0, 1)); return D.rect(-12, -22, 24, 22, '#f2f5fa', 2, 'stroke="#aab8cc" stroke-width=".7"') + D.rect(-9, -15, 18, 12, c.bad ? '#2a1d1d' : w, 1.6, 'stroke="#8495ad" stroke-width=".8"') + (k > 0.5 && !c.bad ? D.rect(-7, -5.6, 14, 1.2, '#ffe27a', 0.6) : '') + D.rect(-8, -19.6, 16, 2.6, '#dfe6ef', 1.3) + D.rect(-8, -19.6, 16 * lim(k, 0.04, 1), 2.6, '#ff5d4a', 1.3) + (c.bad ? D.pic('🔥', 0, -9, 10) + steam(0, -23, '#4a4a4a', c.t) : k > 0.7 ? steam(0, -23, '#ffffff', c.t) : ''); },
+    spell: function (k, c) { var n = Math.round(lim(k, 0, 1) * 3), w = c.bad ? 'ktz' : 'cat'; return D.rect(-16, -21, 32, 18, '#2f6b52', 1.6, 'stroke="#b5793f" stroke-width="1.400"') + D.line(-9, -3, -12, 0, '#b5793f', 1.2) + D.line(9, -3, 12, 0, '#b5793f', 1.2) + [0, 1, 2].map(function (i) { return i < n ? '<g transform="rotate(' + (c.bad ? [-18, 14, 200][i] : 0) + ' ' + (-9 + i * 6) + ' -12)">' + K.txt(-9 + i * 6, -9, w.charAt(i), 8.5, c.bad ? '#ffb38a' : '#ffffff') + '</g>' : D.line(-11 + i * 6, -7, -7 + i * 6, -7, '#7fb59c', 0.7); }).join('') + D.pic('🐱', 11, -12, 8.5); },
+    tie: function (k, c) { return D.pic('👟', 0, -11, 23) + (c.bad ? D.path('M-3 -14q-14 -12 -20 -2t-10 8q8 6 16 -4t12 4 8 -12 -6 -8', 'none', 'stroke="#ff5d8f" stroke-width="1.300"') : k > 0.5 ? D.pic('🎀', -1, -16, 6 + 5 * k) : D.path('M-1 -14q-7 -9 -11 -1M-1 -14q5 -10 11 -4', 'none', 'stroke="#ff5d8f" stroke-width="1.500"')); },
+    fill: function (k, c) { return c.bad ? D.oval(-4, 0, 19, 2.6, '#ffa640') + '<g transform="rotate(-64 4 -4)">' + P.jar(4, 0, 13, 20, 0.12, '#ffa640', false) + '</g>' : P.jar(0, 0, 14, 22, lim(k, 0, 1), '#ffa640', false) + D.line(3, -4, 7, -27, '#ff5d73', 1.2) + (k > 0.02 && k < 0.96 && c.pour ? D.path('M-2 -31v' + (31 - 22 * k), 'none', 'stroke="#ffa640" stroke-width="2.200"') + D.pic('🥤', -4, -33, 9, 'transform="rotate(-50 -4 -33)"') : ''); },
+    pay: function (k, c) { var x = -26 + 26 * lim(k, 0, 1), y = -9 - Math.sin(lim(k, 0, 1) * Math.PI) * 12 - 6 * lim(k, 0, 1); return D.rect(-9, -13, 18, 13, '#ff7d5c', 2) + D.rect(-9, -13, 18, 3, '#e0593a', 1.4) + D.rect(-4, -12.2, 8, 1.3, '#4a1c10', 0.6) + K.txt(0, -3, '$', 7, '#fff4d9') + (k < 0.98 || c.bad ? D.pic(c.bad ? '🍌' : '🪙', c.bad ? 0 : x, c.bad ? -17 : y, 8) : c.first ? '' : D.pic('🍦', 0, -19, 11)); },
+    kind: function (k, c) { return D.pic('🐭', 10, -8, 15) + (c.sad ? D.oval(6, -4, 0.8, 1.3, '#59b8f0') + D.oval(14, -3, 0.8, 1.3, '#59b8f0') : '') + D.pic('🌷', -26 + 27 * k, -10 - Math.sin(lim(k, 0, 1) * Math.PI) * 6, 10) + (k > 0.9 && !c.sad ? D.pic('💗', 12, -20, 7, 'class="k-bob"') : ''); },
+    care: function (k, c) { if (c.crash) return [[-15, -1, 1], [0, 0, 1.25], [14, -1.5, 1]].map(function (q) { return P.at(q[0], q[1], q[2], D.path('M-6 0q-1 -2.600 2 -2.800 2 -2 4.500 -.8 4 -.2 5 2.200 1.500 2.400 -2 2.600 -6 1.600 -9.500 -1.200z', '#ffffff', 'stroke="#e3dccb" stroke-width=".4"') + D.oval(0, -1.500, 2.300, 1.500, '#ffc21a') + D.oval(-0.6, -2, 0.8, 0.4, '#ffe58a') + D.path('M-8 1.500l1.200 -3 1 1.300 1.200 -1 .6 2.700z', '#d9945a')); }).join('') + D.path('M-6 -8l-3 -5M4 -8l2 -6M10 -8l5 -4', 'none', 'stroke="#ffffff" stroke-width="1"'); return D.rect(-11, -5, 22, 5, '#ff8fb3', 2.4) + D.rect(-10, -4.4, 20, 1.2, '#ffc4d6', 0.6) + D.pic('🥚', -6, -9, 9) + D.pic('🥚', 6, -9, 9) + D.pic('🥚', 0, -16 + (c.fall || 0) * 6, 9, c.fall ? 'transform="rotate(' + 40 * c.fall + ' 0 -14)"' : ''); },
+    help: function (k, c) { var y = -k * 9; return D.pic('📦', -2, -9 + y, 19) + D.pic('🐥', 12, -5, 11) + (k > 0.1 ? D.line(9, -6, 6, -4 + y, '#ffc531', 1.5) : D.text(12, -14, '!', 6, '#ff5d4a')); },
+    teach: function (k, c) { return D.rect(-15, -23, 26, 17, '#2f6b52', 1.6, 'stroke="#b5793f" stroke-width="1.400"') + K.txt(-2, -12, k > 0.55 ? '1 + 1 = 2' : '1 + 1 = ?', 5.4, '#ffffff') + D.pic('🐥', 13, -4.8, 10) + (k > 0.85 ? D.pic('🎓', 13, -11.4, 8) : D.text(13, -13, '?', 5.4, '#ff8a2a')); },
+    wash: function (k, c) { var r = 4.6 * (1 - lim(k, 0, 1)); return D.line(-19, -24, 19, -24, '#a8683a', 0.9) + D.pic('👕', 0, -13.5, 24) + (r > 0.3 ? D.path('M' + -r + ' -12q-1 -' + r + ' ' + r * 0.6 + ' -' + r + 't' + r * 1.2 + ' ' + r * 0.5 + ' -' + r * 0.4 + ' ' + r + ' -' + r * 1.4 + ' -' + r * 0.3 + 'z', '#7a4a24') : '') + (c.no ? D.circ(-1.4, -13.4, 0.9, '#fff') + D.circ(1.4, -13.4, 0.9, '#fff') + D.circ(-1.2, -13.2, 0.4, '#000') + D.circ(1.6, -13.2, 0.4, '#000') + D.path('M-1.500 -11q1.500 1.500 3 0', 'none', 'stroke="#fff" stroke-width=".6"') : k > 0.05 ? D.pic('🫧', -9, -20 + k * 3, 8) + D.pic('🫧', 9, -9 - k * 4, 7) : ''); },
+    break: function (k, c) { var hit = lim(k * 2, 0, 1), done = k > 0.5; return (done ? D.poly([[-9, 0], [-3, -7], [1, 0]], '#d9824a') + D.poly([[2, 0], [6, -9], [10, 0]], '#c9703a') + D.poly([[-3, 0], [1, -5], [4, 0]], '#e89a62') + D.pic('💥', 0, -12, 10) : D.pic('🏺', 0, -9.5, 20)) + (c.no ? D.line(-20, -1, -12, -1, '#a8683a', 1.8) + D.rect(-9, -26, 6, 4, '#7f8ba0', 1, 'transform="rotate(40 -6 -24)"') : '<g transform="rotate(' + (-60 + 70 * hit) + ' -20 -2)">' + D.line(-20, -2, -20, -17, '#a8683a', 1.8) + D.rect(-24.5, -21, 9, 5, '#7f8ba0', 1.2) + '</g>'); }
+  };
+  // a word with no scene of its own plays itself: a block with a face and two feet
+  var itself = function (root) { return function (k, c) { var w = widthOf(root, 7), y = -Math.abs(Math.sin(lim(k, 0, 1) * Math.PI * 2)) * 8, m = c.bad || c.sad ? 'sad' : k > 0.6 ? 'happy' : 'wow'; return D.oval(0, 0, w * 0.42, 1.2, 'rgba(40,40,60,.22)') + '<g transform="translate(0 ' + y.toFixed(2) + ')' + (c.bad ? ' rotate(168 0 -10)' : '') + '">' + D.rect(-w / 4 - 1, -3, 3, 3, '#5a6a8a', 1) + D.rect(w / 4 - 2, -3, 3, 3, '#5a6a8a', 1) + '<g transform="translate(' + -w / 2 + ' -15.500)">' + block(root, w, '', 7) + '</g>' + P.face(0, -20, 0.9, m) + '</g>'; }; };
+  var STUFF = { care: '💗', help: '🖐', wash: '🫧', teach: '⭐', kind: '🌷', break: '💥', read: '📖', lock: '🔒', heat: '🔥', spell: '✏', tie: '🎀', fill: '🥤', pay: '🪙' }, AFTER = { heat: '🎂', pay: '🍦', read: '🐥', fill: '🎉', lock: '🐭', spell: '🐥', tie: '🎈' }, HATS = { teach: '🎓', help: '🧢', wash: '🎩', care: '👑' };
+  var stamp = function (x, y, t, c, k) { var w = t.length * 3.7 + 6, s = 1 + (1 - lim(k, 0, 1)) * 1.6; return k <= 0 ? '' : '<g transform="translate(' + x + ' ' + y + ') rotate(-9) scale(' + s.toFixed(2) + ')" opacity="' + lim(k * 1.5, 0, 1).toFixed(2) + '">' + D.rect(-w / 2, -5, w, 10, '#ffffff', 2, 'stroke="' + c + '" stroke-width="1.200"') + K.txt(0, 2.1, t, 6, c) + '</g>'; };
+  // the word does what it says. t runs from 0 to 1; at 1 the last picture tells the whole story
+  var play = function (root, pre, suf, t, who) {
+    var draw = PROP[root] || itself(root), px = 62, hx = 29, thing = function (k, c, s, x) { c = c || {}; c.t = t; return P.at(x == null ? px : x, FY, s || 1, draw(k, c)); }, me = function (o, x, s) { return buddy(x == null ? hx : x, FY, s || 1, who, o); }, E = ease(t), not = pre === 'un' || pre === 'dis', z = '', i, k, icon = STUFF[root] || '⭐';
+    var pile = function (n, f) { var a = '', q, x, y; for (q = 0; q < n; q++) { x = 15 + (q * 0.618 + 0.2) % 1 * 70; y = FY - 3 - Math.floor(q / 8) * 6.6 - q % 3; var p = f(q / n); if (p == null) continue; a += D.pic(icon, x + (p.x || 0), y + (p.y || 0), 8.6); } return a; };
+    if (suf === 'ful') {
+      if (!not) { var drop = function (lo, hi) { return pile(26, function (q) { var g = part(t, q * 0.6, q * 0.6 + 0.3); return g <= 0 || q < lo || q >= hi ? null : { y: -(1 - g) * 50 }; }); }; return thing(E) + drop(0.55, 1) + me({ arms: 'up' }, 38) + drop(0, 0.55); }
+      z = pile(16, function (q) { var g = part(t, q * 0.3, q * 0.3 + 0.15), h = part(t, 0.45 + q * 0.15, 0.7 + q * 0.15); return g <= 0 || h >= 1 ? null : { x: h * 60, y: -(1 - g) * 50 - h * 40 }; });
+      return (root === 'help' ? D.pic('🐥', 62, FY - 4, 10) + D.pic('📦', 62, FY - 13, 13) + (t > 0.5 ? buddy(62, FY - 18, 0.62, who, { arms: 'up', air: true }) + D.oval(55, FY - 7, 0.8, 1.3, '#59b8f0') + D.oval(69, FY - 6, 0.8, 1.3, '#59b8f0') : me({}, 34)) : thing(0, { sad: true }) + me({ arms: 'down' })) + z + stamp(28, 45, 'NOT', '#e0453a', part(t, 0.72, 0.85));
+    }
+    if (suf === 'less') {
+      z = pile(24, function (q) { var g = part(t, q * 0.3, q * 0.3 + 0.25); return g >= 1 ? null : { x: g * (88 - 50), y: -g * 44 }; }); k = part(t, 0.55, 0.75);
+      return (root === 'care' ? thing(0, { fall: k, crash: t > 0.76 }) + me(t > 0.76 ? { arms: 'up', say: '?' } : { arms: 'down' }, hx + 4) : root === 'help' ? D.pic('📦', 60, FY - 9, 20) + (t > 0.55 ? '<g>' + D.rect(56, FY - 27 + Math.sin(t * 60), 2.8, 12, '#5a6a8a', 1.1) + D.rect(54.4, FY - 29 + Math.sin(t * 60), 5, 3, '#ff5d4a', 1.4) + D.rect(61.5, FY - 26 - Math.sin(t * 60), 2.8, 11, '#5a6a8a', 1.1) + D.rect(60.6, FY - 28 - Math.sin(t * 60), 5, 3, '#ff5d4a', 1.4) + '</g>' + D.text(75, FY - 24, 'Help?', 6, '#ffffff', 'middle', INK) : me({}, 40)) : thing(0, { sad: true }) + me({ say: '?' })) + z + (t > 0.8 && root !== 'help' ? D.pic('🦗', 84, FY - 3, 7) : '');
+    }
+    if (suf === 'er') return P.beam(50, 30, 46, FY + 2, 46, '#fff6c9') + thing(E, {}, 0.78, 73) + me({ arms: 'up', hat: t > 0.35 ? HATS[root] || '👑' : null }, 40, 1.28) + (t > 0.35 ? D.rect(27, FY - 5, 26, 7, '#ffd23f', 1.6, 'stroke="#ffffff" stroke-width=".7"') + K.txt(40, FY + 0.1, (not ? 'not a ' : '') + (pre && !not ? pre : '') + root + 'er', Math.min(5, 40 / (root.length + 2)), INK) : '');
+    if (suf === 'able') { k = not ? 0.3 * Math.abs(Math.sin(lim(t / 0.66, 0, 1) * Math.PI * 3)) : part(t, 0.12, 0.6); return thing(k, { no: not && t > 0.66, pour: true }) + me(not && t > 0.66 ? { arms: 'up', say: '!' } : { arms: 'out' }) + stamp(not ? 64 : 66, 40, not ? 'NO WAY!' : 'YOU CAN!', not ? '#e0453a' : '#2f9e5f', part(t, 0.7, 0.84)); }
+    if (suf === 'est') { [[22, 0.5], [42, 0.7], [70, 1]].forEach(function (q, j) { var g = part(t, j * 0.22, j * 0.22 + 0.25); if (g > 0) z += P.at(q[0], FY, q[1] * g, draw(1, { t: t })); }); return z + (t > 0.72 ? D.pic('👑', 71, 38, 11, 'class="k-pop"') : ''); }
+    if (suf === 'ly' || (!suf && not && ADJ.test(root))) { if (not) { k = t < 0.35 ? part(t, 0, 0.35) * 0.86 : 0.86 - part(t, 0.45, 0.8) * 0.86; return thing(k, { sad: t > 0.5 }) + me({ arms: t > 0.45 ? 'down' : 'out' }) + stamp(44, 41, 'NOT', '#e0453a', part(t, 0.78, 0.9)); } return thing(E) + me({ arms: 'out' }, 22 + 8 * E); }
+    if (pre === 'un' || pre === 'dis') return thing(1 - part(t, 0.12, 0.7), { sad: pre === 'dis' }) + me({ arms: pre === 'dis' ? 'down' : t > 0.65 ? 'up' : 'out' }) + (pre === 'dis' ? stamp(44, 41, 'NOT', '#e0453a', part(t, 0.74, 0.88)) : '') + '<g transform="rotate(' + (-360 * E).toFixed(0) + ' ' + px + ' 50)" opacity="' + (t > 0.72 ? 0 : 0.9) + '">' + D.path('M' + (px + 19) + ' 50a19 19 0 1 0 -6 13.500', 'none', 'stroke="#ffffff" stroke-width="1.800"') + '</g>';
+    if (pre === 're') { k = t < 0.36 ? ease(t / 0.36) : t < 0.5 ? 1 - ease((t - 0.36) / 0.14) : ease((t - 0.5) / 0.4); i = t < 0.5 ? 1 : 2; return thing(k, { pour: true }) + me({ arms: 'out' }) + D.circ(px + 19, 41, 5.4, i === 1 ? '#ffffff' : '#ffd23f', 'stroke="#ff8a2a" stroke-width="1"') + K.txt(px + 19, 43.4, i, 7, INK) + (i === 2 ? D.text(px - 19, 39, 'again!', 6, '#ffffff', 'middle', INK) : ''); }
+    if (pre === 'pre') { k = part(t, 0, 0.45); i = part(t, 0.55, 0.82); return thing(k, { pour: true, first: true }, 1, 52) + me({ arms: 'out' }, 23) + (i > 0 ? D.pic(AFTER[root] || '🎉', 112 - 32 * i, FY - 8, 15) : '') + (t > 0.3 ? D.rect(43, 34.5, 18, 6.6, '#ffd23f', 1.8) + K.txt(52, 39.2, 'first', 4.8, INK) : '') + (i > 0.5 ? D.rect(71, 42.5, 18, 6.6, '#ffffff', 1.8) + K.txt(80, 47.2, 'then', 4.8, INK) : ''); }
+    if (pre === 'mis') { k = part(t, 0, 0.5); return '<g transform="rotate(' + (t > 0.45 && t < 0.8 ? Math.sin(t * 70) * 5 : 0).toFixed(1) + ' ' + px + ' ' + FY + ')">' + thing(k, { bad: t > 0.5 }) + '</g>' + me({ arms: 'up', say: t > 0.6 ? '!' : null }) + (t > 0.5 ? D.text(px + 16, 43, 'oops!', 6, '#ffffff', 'middle', INK) : ''); }
+    return thing(E, { pour: true }) + me({ arms: 'out' });
+  };
 
-     Round keys: root, pre (up to 3 parts), suf (up to 3 parts), means, want, trap, teach, ask, why, win, say, hint, tag.
-     Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false), rounds (3 to 6), helpers (six emoji).
-     Parts the shell can explain: un, re, pre, mis, dis, ful, less, er, able, ly, est. Pick roots that need no
-     spelling change (care + ful, not happy + ness). */
-  var MEAN = { un: 'not, or undo', re: 'again', pre: 'before', mis: 'badly', dis: 'not', ful: 'full of', less: 'without', er: 'a person who', able: 'can be', ly: 'in that way', est: 'the most' };
   S.shell.add('wordlab', function (spec) {
     return K.build('wordlab', spec, {
-      picks: ['🐸', '🦊', '🐼', '🐨', '🦉', '🐯'], pickKey: 'helpers', pickLabel: 'Pick this helper', lines: ['Pick a lab helper!', 'Crank the machine! Tap 3 times.'], intro: 'Pick a helper. Crank the machine!',
-      ear: true, host: '👩‍🔬', hostLabel: 'The word scientist', bg: 'linear-gradient(#eafbf3 0%, #cdeedd 100%)', emoji: '🏭', done: 'The word lab is closed for today!', last: 'Last word. You can do it!',
+      picks: ['🐸', '🦊', '🐼', '🐨', '🦉', '🐯'], pickKey: 'helpers', pickLabel: 'Pick this helper', lines: ['Who helps in the lab today?', 'Turn the crank! Tap 3 times.'], intro: 'Pick a helper. Turn the crank!',
+      host: '👩‍🔬', hostLabel: 'The word scientist', emoji: '🏭', done: 'The word lab is closed for today!', last: 'Last word. You can do it!', askSize: 4.5, cheerAt: [50, 29],
+      like: function (r) { var w = r.want.split('|'); return w[0] && w[1] ? 'both' : w[0] ? 'front' : 'end'; },
       read: function (o, name) {
         var pre = o.pre || [], suf = o.suf || [], w = o.want || {}, t = o.trap || {}, ok = function (l) { return Array.isArray(l) && l.length <= 3 && l.every(function (p) { return MEAN[p]; }); };
-        if (typeof o.root !== 'string' || !o.root || !ok(pre) || !ok(suf) || pre.length + suf.length < 2) fail('wordlab', name + ' needs a `root` and at least two parts in `pre` and `suf` (parts it knows: ' + Object.keys(MEAN).join(', ') + ')');
+        if (typeof o.root !== 'string' || !o.root || o.root.length > 9 || !ok(pre) || !ok(suf) || pre.length + suf.length < 2) fail('wordlab', name + ' needs a `root` (up to 9 letters) and at least two parts in `pre` and `suf` (parts it knows: ' + Object.keys(MEAN).join(', ') + ')');
         var norm = function (q) { var p = q.pre || '', s = q.suf || ''; if ((p && pre.indexOf(p) < 0) || (s && suf.indexOf(s) < 0)) fail('wordlab', name + ' uses a part that is not offered'); return p + '|' + s; };
         if (!o.means || norm(w) === '|' || norm(t) === '|' || norm(w) === norm(t)) fail('wordlab', name + ' needs `means`, a `want` and a different `trap`, each with at least one part');
         return { root: o.root, pre: pre, suf: suf, means: o.means, want: norm(w), trap: norm(t) };
       },
-      data: function () { return { key: '|' }; },
-      say: function () { return 'Snap the right word part onto the word. Then run the machine.'; },
-      ask: function (G) { return 'Make the word for: ' + G.r.means + '.'; }, action: 'Run it!',
-      win: function (G) { var p = G.r.want.split('|'); return 'Yes! "' + p[0] + G.r.root + p[1] + '" means ' + G.r.means + '.'; },
-      why: function (G) { var p = G.r.want.split('|'), out = []; if (p[0]) out.push('"' + p[0] + '" means ' + MEAN[p[0]]); if (p[1]) out.push('"' + p[1] + '" means ' + MEAN[p[1]]); return out.join(', and ') + '.'; },
+      data: function () { return { key: '|', pre: '', suf: '' }; },
+      say: function (G) { return G.r.pre.length && G.r.suf.length ? 'Drag parts onto the word: orange in front, blue at the end.' : 'Drag the right part onto the word. Then run it!'; },
+      ask: function (G) { return 'Make a word that means: ' + G.r.means + '.'; }, action: 'Run it!',
+      win: function (G) { var p = G.r.want.split('|'); return 'Yes! “' + p[0] + G.r.root + p[1] + '” means ' + G.r.means + '.'; },
+      why: function (G) { var p = G.r.want.split('|'), out = []; if (p[0]) out.push('“' + p[0] + '” means ' + MEAN[p[0]]); if (p[1]) out.push('“' + p[1] + '” means ' + MEAN[p[1]]); return out.join(', and ') + '.'; },
       // the words of the opening example (how: what to do) and of "Let's do one together" (lesson: why it works)
-      how: function (G) { var r = G.r, p = r.want.split('|'); return ['The machine holds “' + r.root + '”. Tap a part to snap it on.', { at: p[0] && p[1] ? 2 : 1, say: 'Read it: “' + p[0] + r.root + p[1] + '”. That is our word!' }]; },
+      how: function (G) { var r = G.r, p = r.want.split('|'); return ['The machine holds “' + r.root + '”. Drag a part onto it.', { at: p[0] && p[1] ? 2 : 1, say: 'Click! “' + p[0] + r.root + p[1] + '”. Now run it and watch.' }]; },
       lesson: function (G) {
-        var r = G.r, p = r.want.split('|'), says = function (q) { return '“' + (q === 'un' ? (/undo|open/.test(r.means) ? 'undo' : 'not') : MEAN[q]) + '”'; }, two = p[0] && p[1];
-        return ['Each part has a meaning. We need ' + (p[1] ? says(p[1]) + ': -' + p[1] : says(p[0]) + ': ' + p[0] + '-') + '.'].concat(two ? [{ at: 1, say: 'Now we have “' + r.root + p[1] + '”. Put ' + says(p[0]) + ' in front: ' + p[0] + '-.' }] : [])
+        var r = G.r, p = r.want.split('|'), q = function (t) { return '“' + (t === 'un' ? tagOf(r, 'un') : MEAN[t]) + '”'; }, two = p[0] && p[1];
+        return ['Each part has a meaning. We need ' + (p[1] ? q(p[1]) + ': -' + p[1] : q(p[0]) + ': ' + p[0] + '-') + '.'].concat(two ? [{ at: 1, say: 'Now we have “' + r.root + p[1] + '”. Put ' + q(p[0]) + ' in front: ' + p[0] + '-.' }] : [])
           .concat([{ at: two ? 2 : 1, say: [p[0], r.root, p[1]].filter(Boolean).join(' + ') + ' = ' + r.means + '.' }]);
       },
       // the end part first, then the front one: "helpful", and then "not helpful"
-      steps: function (G, slip) { var r = G.r, p = (slip ? r.trap : r.want).split('|'), out = []; if (p[1]) out.push({ tap: 'x' + (r.suf.indexOf(p[1]) + 1) }); if (p[0]) out.push({ tap: 'p' + (r.pre.indexOf(p[0]) + 1) }); return out; },
-      check: function (r, d) { return d.key === r.want; }, trap: function (r, d) { return d.key === r.trap; },
-      scene: function (X) {
-        var r = X.r, st = X.stage, d = X.d, pre = '', suf = '', printed = '', chips = [];
-        var word = X.g(st.sprite({ html: '', w: 92, h: 20, x: 50, y: 44, z: 5, label: 'The word on the machine' })); word.el.style.pointerEvents = 'none';
-        var note = X.g(st.sprite({ html: '', w: 92, h: 10, x: 50, y: 61, z: 5 })); note.el.style.pointerEvents = 'none';
-        var helper = X.g(st.sprite({ emoji: X.pick(), size: 9, x: 90, y: 30, z: 6 })); helper.el.style.pointerEvents = 'none';
-        var chip = function (id, part, i, n, y, front) {
-          var x = 50 + (i - (n - 1) / 2) * 29;
-          chips.push({ part: part, front: front, x: x, y: y, sp: X.g(st.sprite({ id: id, html: '', w: 26, h: 12.5, x: x, y: y, z: 6, label: (front ? 'Front part ' : 'End part ') + part, tap: X.act(function (sp) { if (front) pre = pre === part ? '' : part; else suf = suf === part ? '' : part; d.moved = true; printed = ''; sound('pop'); sp.pop(); word.pop(); }) })) });
-        };
-        r.pre.forEach(function (p, i) { chip('p' + (i + 1), p, i, r.pre.length, r.suf.length ? 77 : 84, true); });
-        r.suf.forEach(function (p, i) { chip('x' + (i + 1), p, i, r.suf.length, r.pre.length ? 93 : 84, false); });
-        X.play({ emoji: '🏭', size: 17, x: 50, y: 62, label: 'The word machine', onTap: function () { st.burst(50, 50, ['💨']); } });
-        var block = function (t, bg) { return t ? '<span style="display:inline-block;padding:1.4cqw 2.2cqw;margin:0 .3cqw;background:' + bg + ';border:.4cqw solid ' + K.EDGE + ';border-radius:2.2cqw;box-shadow:0 .8cqw 0 ' + K.EDGE + '">' + t + '</span>' : ''; };
-        return {
-          picked: function () { helper.set({ emoji: X.pick() }); },
-          draw: function () {
-            word.set({ html: '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font:700 ' + ((pre + r.root + suf).length > 10 ? 6.4 : 8) + 'cqw/1 Fredoka,sans-serif;color:' + INK + '">' + block(pre, '#ffb38a') + block(r.root, '#ffffff') + block(suf, '#9fd3ff') + '</div>', w: 92, h: 20 });
-            var parts = X.teach >= 2 || X.help ? r.pre.concat(r.suf) : X.teach >= 1 ? [pre, suf].filter(Boolean) : [];
-            note.set({ html: printed ? '<div style="width:100%;height:100%;display:grid;place-items:center;font:600 4.4cqw/1.1 Fredoka,sans-serif;color:' + INK + '">' + printed + '</div>' : parts.length ? '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;gap:1cqw 3cqw;flex-wrap:wrap;font:600 4cqw/1.15 Fredoka,sans-serif;color:' + INK + '">' + parts.map(function (p) { return '<span><b>' + p + '</b> = ' + MEAN[p] + '</span>'; }).join('') + '</div>' : '', w: 94, h: 12 });
-            chips.forEach(function (c) { var on = c.front ? pre === c.part : suf === c.part; c.sp.set({ html: K.tile(c.front ? c.part + '-' : '-' + c.part, on, 5), w: 26, h: 12.5 }); });
-            d.key = pre + '|' + suf;
-          },
-          point: function () {
-            var w = r.want.split('|'), c, i;
-            if (X.teach >= 2) { for (i = 0; i < chips.length; i++) { c = chips[i]; var need = (c.front ? w[0] : w[1]) === c.part, has = (c.front ? pre : suf) === c.part; if (need !== has && (need || !(c.front ? w[0] : w[1]))) return [c.x + 5, c.y + 8]; } return null; }
-            return null; // never point at a part that does not fit
-          },
-          miss: function () {
-            var made = pre + r.root + suf, w = r.want.split('|'), off = pre !== w[0] ? pre || w[0] : suf || w[1];
-            printed = 'You made "' + made + '".'; word.shake(); st.burst(50, 36, ['💨']);
-            X.say(X.solo ? 'That is not the word I asked for.' : '"' + off + '" means ' + MEAN[off] + '.');
-            X.later(5000, function () { printed = ''; X.say(X.askFor()); });
-          },
-          win: function () { printed = '"' + pre + r.root + suf + '" = ' + r.means; word.pop(); helper.spin(); st.burst(50, 36, ['✨', '⭐']); X.say('The machine printed it!'); }
-        };
-      }
+      steps: function (G, slip) { var r = G.r, p = (slip ? r.trap : r.want).split('|'), out = []; if (p[1]) out.push({ drag: 'x' + (r.suf.indexOf(p[1]) + 1), to: 'end' }); if (p[0]) out.push({ drag: 'p' + (r.pre.indexOf(p[0]) + 1), to: 'front' }); return out; },
+      check: function (r, d) { return d.key === r.want; }, trap: function (r, d) { return d.key === r.trap; }, ready: function (r, d) { return d.key !== '|'; },
+      scene: function (X) { return scene(X); }
     });
   });
+
+  var scene = function (X) {
+    var r = X.r, st = X.stage, d = X.d, V = K.view(X, 0, 24, 100, 100, 3, true), t = 0, on = false, crank = 0, taps = 0, want = r.want.split('|'), BIG = 7.6, all = [], size = 6.4, near = '';
+    var add = function (id, p, front) { all.push({ id: id, p: p, front: front, w: widthOf(front ? p + '-' : '-' + p, size) }); }; r.pre.forEach(function (p, i) { add('p' + (i + 1), p, true); }); r.suf.forEach(function (p, i) { add('x' + (i + 1), p, false); });
+    var sum = all.reduce(function (a, c) { return a + c.w + 1.8; }, -1.8), q = Math.min(1, 95 / sum), x0 = 50 - sum * q / 2, rw = widthOf(r.root, BIG) + (r.pre.length ? 1.6 : 0) + (r.suf.length ? 1.6 : 0), rx = 50; if (q < 1) { size *= q; all.forEach(function (c) { c.w = Math.max(10, c.w * q); }); } all.forEach(function (c) { c.x = x0 + c.w / 2; x0 += c.w + 1.8 * q; c.y = 99.5; });
+    // ---- the parts on the bench: a hand picks one up, and it clicks onto the word
+    var isOn = function (c) { return (c.front ? d.pre : d.suf) === c.p; }, held = function (c) { return c.sp.el.classList.contains('sk-held'); };
+    var dress = function (c) { var f = isOn(c), w = f ? widthOf(c.p, BIG) - 1.5 : c.w, k = f + '|' + c.front; if (c.was === k) return; c.was = k; c.sp.set({ html: '<svg viewBox="0 0 ' + w + ' 13.200" style="width:100%;height:100%;overflow:visible">' + block(f ? c.p : c.front ? c.p + '-' : '-' + c.p, w, c.front ? 'front' : 'end', f ? BIG : size) + '</svg>', w: Math.max(9.8, w), h: 13.2 }); };
+    var seat = function () { var a = all.filter(function (c) { return c.front && isOn(c); })[0], b = all.filter(function (c) { return !c.front && isOn(c); })[0], wa = a ? widthOf(a.p, BIG) - 2.6 : 0, wb = b ? widthOf(b.p, BIG) - 2.6 : 0; rx = 50 + (wa - wb) / 2; all.forEach(function (c) { var at = !isOn(c) ? [c.x, c.y] : c.front ? [rx - rw / 2 - wa / 2 + 0.6, SLOT] : [rx + rw / 2 + wb / 2 - 0.6, SLOT]; c.sp.setHome(at[0], at[1]); if (!c.sp.zoneRef && !held(c) && (c.sp.x !== at[0] || c.sp.y !== at[1])) c.sp.moveTo(at[0], at[1]); }); };
+    var rest = function () { if (on || t) { on = false; t = 0; X.wave += 1; } };
+    var put = function (c, side) {
+      rest(); if (side && (side === 'front') !== c.front) { sound('no'); fx.shake(st, 0.6); X.say(c.front ? '“' + c.p + '-” clicks on in front of the word.' : '“-' + c.p + '” clicks on at the end of the word.'); return; }
+      if (c.front) d.pre = side ? c.p : d.pre === c.p ? '' : d.pre; else d.suf = side ? c.p : d.suf === c.p ? '' : d.suf; d.key = d.pre + '|' + d.suf; d.moved = true; sound(side ? 'ding' : 'tick'); if (side) { seat(); fx.boom(st, 'spark', c.front ? rx - rw / 2 : rx + rw / 2, SLOT, { n: 14 }); }
+    };
+    all.forEach(function (c) { c.sp = X.g(st.sprite({ id: c.id, kind: 'part', value: c.id, drag: true, html: '', w: c.w, h: 13.2, x: c.x, y: c.y, z: 11, label: (c.front ? 'Front part ' : 'End part ') + c.p })); dress(c); c.sp.el.addEventListener('pointermove', function () { if (!held(c)) return; if (on || t) { rest(); } var n = Math.abs(c.sp.y - SLOT) < 11 ? (c.sp.x < rx ? 'front' : 'end') : ''; if (n !== near) { near = n; X.draw(); } }); });
+    var zone = function (id, x, y, w, h, side) { st.zone({ id: id, x: x, y: y, w: w, h: h, look: 'ghost', showLabel: false, label: side ? 'The ' + side + ' of the word' : 'The bench', layout: 'free', accepts: 'part', z: 4, onDrop: function (sp) { var c = all.filter(function (q) { return q.id === sp.value; })[0]; near = ''; X.act(function () { put(c, side); })(sp); dress(c); seat(); sp.home(); } }).el.style.opacity = 0; };
+    zone('front', 2, 71, 48, 20, 'front'); zone('end', 50, 71, 48, 20, 'end'); zone('bench', 2, 93.5, 96, 18, '');
+    X.play({ html: '<div style="width:100%;height:100%"></div>', w: 44, h: 30, x: 50, y: 81, label: 'The crank', hand: [62, 90], onTap: function (n) { taps = n; sound('chop'); fx.boom(st, 'smoke', 14, 42, { n: 6, size: 0.7 }); run(420, function (k) { crank = (n - 1 + k) * 120; if (X.step() === 1) V.set(draw()); }); } });
+    var run = function (ms, step, done) { if (fx.calm) { step(1); if (done) done(); return; } var a = null, mine = X.wave, tick = function (now) { if (!st.el.isConnected || mine !== X.wave) return; if (a == null) a = now; var k = Math.min(1, (now - a) / ms); step(k); if (k < 1) window.requestAnimationFrame(tick); else if (done) done(); }; window.requestAnimationFrame(tick); };
+    var act = function (then) { var beat = 0; on = true; t = 0.001; X.wave += 1; run(2700, function (k) { t = Math.max(0.001, k); if (Math.floor(k * 6) > beat) { beat = Math.floor(k * 6); sound('tick'); } V.set(draw()); }, function () { t = 1; on = false; then(); X.draw(); }); };
+
+    var machine = function () {
+      var s = '', g = P.grad(['#ff9a78', '#f0694a', '#c94a34']), i, busy = on || (X.step() === 1 && crank % 120), w = X.started() ? 1 : 0; s += P.gear(5, 63, 7, '#d9a45c', busy ? 'class="k-spin"' : '') + P.gear(95, 62, 8, '#c98a4b', busy ? 'class="k-spin"' : '');
+      // the dome, with the scene in it
+      s += '<defs><clipPath id="dome"><path d="M9 69V47Q9 32 26 32H74Q91 32 91 47V69z"/></clipPath></defs>' + D.path('M9 69V47Q9 32 26 32H74Q91 32 91 47V69z', on || t === 1 ? '#bfe9ff' : '#d9f3ff') + '<g clip-path="url(#dome)">' + P.glow(50, 50, 36, '#ffffff', 0.7) + D.oval(50, FY + 2, 44, 5, '#9fd6a8') + inside() + '</g>';
+      s += D.path('M9 69V47Q9 32 26 32H74Q91 32 91 47V69z', 'none', 'stroke="#ffffff" stroke-width="1.600"') + D.path('M13.500 60V48Q14 37.500 25 36.500', 'none', 'stroke="#ffffff" stroke-width="2" opacity=".75"') + D.circ(50, 32, 2.4, '#ffd23f') + D.circ(49.4, 31.4, 0.8, '#ffffff');
+      s += D.oval(50, 91.6, 49, 2, 'rgba(60,30,10,.3)') + g.def + D.rect(3, 68, 94, 24, g.url, 5) + D.rect(5, 67, 90, 3.4, '#ffd98f', 1.7) + D.rect(7, 73, 86, 16.8, '#4a2430', 4, 'stroke="#ffd98f" stroke-width="1"'); for (i = 0; i < 9; i++) s += D.circ(9 + i * 10.25, 68.7, 0.9, on ? (Math.floor(t * 20) + i) % 2 ? '#ffffff' : '#ff5d4a' : i % 2 ? '#ff8a5c' : '#e0593a');
+      return s;
+    };
+    var inside = function () {
+      if (!X.started()) return taps || X.step() === 1 ? buddy(50, FY, 0.7 + taps * 0.22, X.pick(), { arms: taps % 2 ? 'up' : 'out' }) : D.text(50, 55, '?', 16, '#ffffff', 'middle', '#8fc9b8');
+      if (t) return play(r.root, d.pre, d.suf, t, X.pick()); var k0 = want[0] === 'un' && !want[1] && !ADJ.test(r.root) ? 1 : 0; return (want[1] === 'est' ? '' : P.at(62, FY, 1, (PROP[r.root] || itself(r.root))(ADJ.test(r.root) ? 0 : k0, {}))) + buddy(29, FY, 1, X.pick(), { say: '?' });
+    };
+    var draw = function () {
+      var s = '', words = X.memo.words || [], i; s += D.path('M2 25.500Q50 31 98 25.500', 'none', 'stroke="#a8683a" stroke-width=".5"'); words.forEach(function (w, j) { var x = 11 + j * 19.5, y = 25.8 + Math.sin(x / 100 * Math.PI) * 2.6; s += '<g transform="rotate(' + (j % 2 ? 4 : -4) + ' ' + x + ' ' + y + ')">' + D.rect(x - 9.4, y, 18.8, 6.4, '#fffdf4', 0.8, 'stroke="#e2cfa8" stroke-width=".3"') + D.rect(x - 1, y - 1.2, 2, 2.4, '#ff7d5c', 0.5) + K.txt(x, y + 4.8, w, Math.min(4.2, 31 / w.length), INK) + '</g>'; });
+      s += machine(); if (!X.started()) return s + '<g transform="rotate(' + crank + ' 50 81.500)">' + D.circ(50, 81.5, 8.4, '#ffd98f') + D.circ(50, 81.5, 6.4, '#e6a566') + D.line(50, 81.5, 50, 71, '#ffd98f', 3) + '</g>' + '<g transform="rotate(' + crank + ' 50 81.500)">' + D.circ(50, 70.5, 3.6, '#ff5d4a') + D.circ(49, 69.5, 1, '#ffffff') + '</g>' + D.circ(50, 81.5, 2, '#fff4d9') + D.path('M61 74q6 7 0 15', 'none', 'stroke="#ffffff" stroke-width="1.200"') + D.poly([[58.8, 90.6], [62.8, 90], [60, 86.8]], '#ffffff');
+      // empty places where a part can click on, then the root with its two sockets
+      var hole = function (front) { var w = 15, x = front ? rx - rw / 2 - w - 1.4 : rx + rw / 2 + 1.4, hot = near === (front ? 'front' : 'end'); return D.rect(x, SLOT - 5.6, w, 11.6, hot ? 'rgba(255,210,63,.45)' : 'rgba(255,255,255,.1)', 2.2, 'stroke="' + (front ? FRONT : END) + '" stroke-width="' + (hot ? 1.2 : 0.8) + '" stroke-dasharray="1.800 1.300"'); };
+      if (!d.pre && r.pre.length && !X.won()) s += hole(true); if (!d.suf && r.suf.length && !X.won()) s += hole(false);
+      s += '<g transform="translate(' + (rx - rw / 2).toFixed(2) + ' ' + (SLOT - 6.6) + ')">' + block(r.root, rw, '', BIG) + (r.pre.length ? D.circ(1.6, 6.5, 2.2, '#4a2430', d.pre ? 'opacity="0"' : '') : '') + (r.suf.length ? D.circ(rw - 1.6, 6.5, 2.2, '#4a2430', d.suf ? 'opacity="0"' : '') : '') + '</g>';
+      // what the parts mean: under all of them, or only for the one on the word
+      all.forEach(function (c) { var f = isOn(c), show = X.teach >= 2 || X.help || (X.teach >= 1 && f); if (f) s += D.rect(c.x - c.w / 2, 94, c.w, 11.6, 'rgba(90,50,20,.16)', 2.2); if (!show) return; var m = tagOf(r, c.p), w = Math.min(c.w + 1.4, Math.max(11, m.length * 2.1 + 3)); s += D.line(c.x, 104, c.x, 107, '#8a5a34', 0.5) + D.rect(c.x - w / 2, 106.4, w, 5, '#fffdf4', 1.2, 'stroke="' + (c.front ? FRONT : END) + '" stroke-width=".6"') + K.txt(c.x, 110.1, m, Math.min(3.7, w / (m.length * 0.56)), INK); }); return s;
+    };
+    return {
+      draw: function () { all.forEach(dress); seat(); if (X.started()) X.go([50, 117.8, 60, 11.4], 'Run it!'); V.set(draw()); },
+      point: function () { if (on || t || (X.teach < 1 && !X.help) || (X.teach === 1 && d.moved && !X.help)) return null; var i, c; for (i = all.length - 1; i >= 0; i--) { c = all[i]; if (isOn(c) && (c.front ? want[0] : want[1]) !== c.p) return [c.sp.homeX + 3, SLOT + 7]; } for (i = all.length - 1; i >= 0; i--) { c = all[i]; if (!isOn(c) && (c.front ? want[0] : want[1]) === c.p) return X.teach >= 2 || X.help ? [c.x + 3, c.y + 6] : null; } return null; },
+      miss: function () { var w = d.pre + r.root + d.suf; X.say('“' + w + '”? Let us see what it does.'); act(function () { sound('no'); X.say('“' + w + '” is: ' + says(r.root, d.pre, d.suf) + '. Not our word!'); X.later(5200, function () { t = 0; X.say(X.askFor()); }); }); },
+      win: function () { var w = want[0] + r.root + want[1], end = X.index === X.total - 1; if (!X.demo) X.memo.words = (X.memo.words || []).concat([w]).slice(-5); X.say('“' + w + '”! Now watch.'); act(function () { X.say(end ? '“' + w + '”! ' + ({ 3: 'Three', 4: 'Four', 6: 'Six' }[X.total] || 'Five') + ' new words, and the lab still stands.' : ['It does what it says!', 'That is what I call a word!', 'Look at it go!', 'A brand new word!'][X.index % 4]); sound('yes'); fx.boom(st, 'confetti', 50, 60, { n: 36, colors: [FRONT, END, '#ffd23f', '#ff7d5c', '#ffffff'] }); if (end) fx.finale(X, [FRONT, END, '#ffd23f', '#7ac96b']); }); }
+    };
+  };
 })();

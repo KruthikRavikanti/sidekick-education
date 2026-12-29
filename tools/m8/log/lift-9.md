@@ -10,4 +10,8 @@ ASK DEESHA: across-the-axis-shootout, is the thick fog in the last three rounds 
   - Round 1 has 4 pieces and round 2 has 5 now (they had 6), so it does not drag on. Same numbers, same slips.
   - Other rules (even and odd, nouns and verbs, 2 or 3 bins) work too, tested with a throwaway game.
   - Weak: it is still a choice between two bins, the skill asks for that. With 6 dishes in one mouth the numbers overlap a little.
-- **Word Lab**: next, being built now.
+- **Word Lab** (`word-lab-front-parts`, `word-lab-end-parts`, new file). Word parts are blocks with a knob: the child drags one onto the word in the machine and it clicks on. "Run it!" and the word does what it says in the glass dome: unlock opens the chest and there is cake, careless drops all the eggs, unwashable is a stain with a face. A miss does what THAT word says (relock locks it again), so the picture tells the child what the part means. Finished words hang on a string above the machine.
+  - 13 roots have their own scene. Any other root plays itself, a word block with eyes and feet, and that is plainer. The words of our two games all have a scene.
+  - A front part dropped at the end does not click on, and the scientist says where it goes.
+  - Weak: "helpful" and "careful" fill the dome with hands and hearts. That is a picture of "full of", not of a helpful frog.
+ASK DEESHA: word-lab-end-parts, in "unhelpful" the frog sits on the box that the chick has to carry. Funny enough?

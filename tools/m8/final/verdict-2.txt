@@ -42,4 +42,4 @@ stream-stats-drone-show | FAB | Rule, table and drones are one thing, and the li
 teach-bobo-what-is-a-triangle | FAB | You teach a monster, his silly ideas pop, and then he takes the test.
 tiny-house-times-smaller | FAB | was MID, pull the tiny one to size, then 5 copies march along the big one
 tug-of-war-still-or-splash | FAB | The = sign holds still only when both sides pull the same. A splash if not.
-word-lab-end-parts | MID | Pick one of three or four word parts: a quiz in costume. A reading game, not math.
+word-lab-end-parts | FAB | was MID, parts click on by hand and the new word acts itself out: careless drops the eggs

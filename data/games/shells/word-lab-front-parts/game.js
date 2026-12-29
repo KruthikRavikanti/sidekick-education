@@ -1,11 +1,11 @@
 // Word Lab: Front Parts. Skill L.2.4-2.
-// Prefixes change what a word means: a machine holds a root word and the child snaps on the front part that makes the meaning a creature asks for.
+// Prefixes change what a word means: a machine holds a root word and the child drags a front part onto it, and the new word does what it says.
 // The known slip: picking a prefix without thinking about what it means
 Sidekick.game(Sidekick.shell({
   shell: "wordlab",
   title: "Word Lab: Front Parts",
   emoji: "🏭",
-  premise: "The word machine needs a new part on the front! Build the word that fits.",
+  premise: "Click a part onto the front of the word. Run the machine, and the new word does what it says!",
   outro: "un means not, re means again, pre means before, mis means badly.",
   hint: "Look at what each front part means. Which one makes the meaning I asked for?",
   tag: "ignores_the_prefix",
