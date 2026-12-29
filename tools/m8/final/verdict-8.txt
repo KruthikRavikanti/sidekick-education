@@ -43,3 +43,8 @@ tightrope-circus-big-jumps | GOOD | Big jumps and small jumps on a rope to scale
 track-meet-dot-plot-photo | GOOD | Runners become the dots, and empty marks stay empty
 wand-shop-count-the-change | FAB | was MID; pull strings of coins, ten fuse into one, the paid wand turns his beard into spaghetti
 zero-g-hall-cans-off | FAB | Take a minus can off and it flies faster: minus a minus, felt
+garden-plots-fence-it | FAB | you lead every bunny along its row, a fence makes 6 × 7 into 5 × 7 and 7 more, and a hungry row shows the slip
+mystery-lunchbox-one-label | FAB | boxes and loose fries go on one tray; call it 7x and a gull finds one fry and a moth in the box
+pulse-crew-on-the-drop | FAB | you draw a light strip just long enough for the beat; bends are free, so every child draws another one
+rivals-mixed-or-clear | GOOD | pull the hills wide and players land on the other side; two cards of numbers to read first
+sticker-shop-pack-the-box | FAB | strips and singles pulled off a roll for white cows; ten singles snap into a strip, and one cow stays cold
