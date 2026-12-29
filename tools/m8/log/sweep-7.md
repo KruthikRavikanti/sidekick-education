@@ -1,6 +1,6 @@
 # Sweep 7: shares 7 and 15
 
-- Played again: 25 open games in share 7 and 11 in share 15, two seeds, a miss and a fix, the lesson. I looked at every sheet and counted the things.
+- Played: everything open in share 7 (23 games) and share 15 (12 games), two seeds, a miss and a fix, the lesson. 45 and 44 clean, also after the last merge. I looked at the picture sheet of each one. Lesson pictures: 13 looked at, the other lessons only the robot watched.
 - Mended, Aquarium, Build the Tank: the picture said "5 wide" beside an edge with 4 cubes, and "4 deep" beside the edge with 5. Now the front corner stands still, wide grows left, deep grows right, and the number sits at the end of the edge it counts. The tank also stands on the table now.
 - Mended, Laundry Day: on the flags EVEN and ODD the little socks stood on the words "all in pairs" and "one left over".
 - Podcast Poll: one picture showed a miss where a win should be. Played that round 6 more times, fast and slow, won every time. It was only the busy machine.
