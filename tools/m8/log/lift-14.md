@@ -9,3 +9,12 @@ A share that fits gives the guest a chocolate moustache, and the photo hangs on 
   says "rows" and "taps the rows" (save.sh does not take KIT.md, so I left it).
 - Weak: fifths and sixths are only 3 units apart for the finger, so the numbers on the pieces (rounds 1 and 2) help a lot there.
 - ASK DEESHA: chocolate-bar-fair-piece, is it fun that one slide cuts the whole bar, or would you rather make every cut yourself?
+
+**Sub Shop** (3 games). Built from zero, same round keys. The knife follows the finger anywhere on the real sub, the board or the ruler. Chop, and the customer eats what
+was cut: one bite for every space on the ruler. The back feet stay where the sub starts, so the animal gets just as long as the piece, with a numbered stripe for each bite.
+"Only 3! My tummy wants 5." Too long: full before the end. Right: BOING, and a burp. Everybody who ate stands on the shelf, as long as they got.
+- Half inches: the last bite is a half bite. Past one whole: bites of a fourth, and every whole has its own color on the sweater.
+- `measure: true` was "pick one of three". Now it is twins: one has a piece from 3 to 7, cut the new sub just as long, both eat in step and lie down side by side.
+  The key `options` is not needed any more (it may stay in a game, nothing reads it). For the lead: KIT.md still describes toppings to tap and options to pick.
+- Gone: tapping the toppings on and off during a round. The filling is now picked and piled up once, before round 1.
+- Weak: tenths work, but no game uses them, so nobody has looked at 24 marks on a phone.

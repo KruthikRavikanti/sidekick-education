@@ -6618,12 +6618,11 @@
  },
  "deli": {
   "name": "Sub Shop",
-  "oneLine": "Slide a knife along a ruler and cut a sub to the length a hungry customer ordered.",
+  "oneLine": "The knife follows the finger along a real sub. The customer eats what was cut, bite by bite, and gets exactly as long as the piece.",
   "actions": [
    "slide",
    "measure",
-   "split",
-   "find"
+   "split"
   ],
   "models": [
    "ruler",
@@ -6648,19 +6647,23 @@
   ],
   "tone": "playful",
   "heroes": [
-   "hungry customers"
+   "bear",
+   "rabbit",
+   "fox twins",
+   "panda",
+   "frog",
+   "koala"
   ],
   "things": [
    "sub sandwich",
    "knife",
    "ruler",
    "cutting board",
-   "lettuce",
-   "tomato",
-   "cheese",
-   "bacon"
+   "stretchy sweater",
+   "chalk board",
+   "order"
   ],
-  "shows": "A length is the spaces from start to end, so the number under the knife is not always the answer.",
+  "shows": "A length is the spaces from start to end: one bite and one numbered stripe for every space. So the number under the knife is not always the answer.",
   "bestFor": "reading a ruler from any start, and fractions past 1 on a number line",
   "notFor": "rulers over 24 marks, parts other than halves, fourths or tenths, adding many pieces",
   "swap": {
@@ -6670,15 +6673,16 @@
   },
   "kinds": {
    "measure": {
-    "does": "A customer hands back a piece that does not start at 0. Pick how long it is. Never the last round.",
+    "does": "Twins: one has a piece that does not start at 0. Cut the new sub just as long, then both eat in step and lie down side by side. Never the last round.",
     "keys": [
      "measure",
      "length",
      "from"
     ],
     "actions": [
+     "slide",
      "measure",
-     "find"
+     "split"
     ],
     "models": [
      "ruler",
@@ -6694,7 +6698,7 @@
     ]
    },
    "length": {
-    "does": "Slide the knife to where the cut must go so the piece has the ordered length, in wholes, halves, fourths or tenths.",
+    "does": "Slide the knife along the sub so the piece has the ordered length, in wholes, halves, fourths or tenths. The customer eats it space by space.",
     "keys": [
      "length",
      "from"

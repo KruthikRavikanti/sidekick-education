@@ -38,7 +38,7 @@ snowball-roll-move-the-snow | GOOD | Snow changes sides, the flag never moves: t
 splash-zone-where-it-starts | GOOD | Round 1 counts hops from a start you can see; the towel hides it from round 3, and the last rounds still need a careful reader
 stair-castle-the-crooked-tower | GOOD | One crooked step shows at once; Dot climbs what you fixed
 story-mole-write-it-in-stone | GOOD | The story in pictures becomes stones, and Digby plays what you wrote
-sub-shop-past-one-whole | GOOD | You cut past the 1 and get a longer sub; the ruler is small
+sub-shop-past-one-whole | FAB | was GOOD, nine fourth-bites, and each whole has its own color on the sweater
 tightrope-circus-big-jumps | GOOD | Big jumps and small jumps on a rope to scale; two keys
 track-meet-dot-plot-photo | GOOD | Runners become the dots, and empty marks stay empty
 wand-shop-count-the-change | FAB | was MID; pull strings of coins, ten fuse into one, the paid wand turns his beard into spaghetti

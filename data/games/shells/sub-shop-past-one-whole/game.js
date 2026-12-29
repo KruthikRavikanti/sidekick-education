@@ -13,10 +13,10 @@ Sidekick.game(Sidekick.shell({
   max: 4,
   step: 0.25,
   rounds: [
-    { length: 1.25, from: 0, step: 0.25, unit: "meter", trap: 1, ask: "Cut me 5/4 of a meter. Count 5 small steps.", win: "Perfect cut! 5/4 is 1 whole and 1/4 more.", why: "That stops at 1 whole, which is only 4 fourths. 5/4 is one more step." },
-    { length: 1.5, from: 0, step: 0.25, unit: "meter", trap: 1, ask: "Cut me 6/4 of a meter. Count 6 small steps.", win: "Perfect cut! 6/4 is 1 whole and 2/4 more." },
-    { length: 1.75, from: 0, step: 0.25, unit: "meter", trap: 0.75, ask: "Cut me 7/4 of a meter.", win: "Perfect cut! 7/4 is 1 whole and 3/4 more." },
-    { length: 2.25, from: 0, step: 0.25, unit: "meter", trap: 2, ask: "Cut me 9/4 of a meter.", win: "Perfect cut! 9/4 is 2 wholes and 1/4 more." },
-    { alt: [{ length: 2.5, from: 0, step: 0.25, unit: "meter", trap: 2, ask: "Cut me 10/4 of a meter." }, { length: 1.25, from: 0, step: 0.25, unit: "meter", trap: 0.25, ask: "Cut me 5/4 of a meter." }, { length: 2.75, from: 0, step: 0.25, unit: "meter", trap: 2, ask: "Cut me 11/4 of a meter." }, { length: 1.75, from: 0, step: 0.25, unit: "meter", trap: 1, ask: "Cut me 7/4 of a meter." }, { length: 2.25, from: 0, step: 0.25, unit: "meter", trap: 1.25, ask: "Cut me 9/4 of a meter." }] }
+    { length: 1.25, from: 0, step: 0.25, unit: "meter", trap: 1, ask: "Cut me {5/4} of a meter. Count 5 small steps.", win: "Perfect cut! {5/4} is 1 whole and {1/4} more.", why: "That stops at 1 whole, which is only 4 fourths. {5/4} is one more step." },
+    { length: 1.5, from: 0, step: 0.25, unit: "meter", trap: 1, ask: "Cut me {6/4} of a meter. Count 6 small steps.", win: "Perfect cut! {6/4} is 1 whole and {2/4} more." },
+    { length: 1.75, from: 0, step: 0.25, unit: "meter", trap: 0.75, ask: "Cut me {7/4} of a meter.", win: "Perfect cut! {7/4} is 1 whole and {3/4} more." },
+    { length: 2.25, from: 0, step: 0.25, unit: "meter", trap: 2, ask: "Cut me {9/4} of a meter.", win: "Perfect cut! {9/4} is 2 wholes and {1/4} more." },
+    { alt: [{ length: 2.5, from: 0, step: 0.25, unit: "meter", trap: 2, ask: "Cut me {10/4} of a meter." }, { length: 1.25, from: 0, step: 0.25, unit: "meter", trap: 0.25, ask: "Cut me {5/4} of a meter." }, { length: 2.75, from: 0, step: 0.25, unit: "meter", trap: 2, ask: "Cut me {11/4} of a meter." }, { length: 1.75, from: 0, step: 0.25, unit: "meter", trap: 1, ask: "Cut me {7/4} of a meter." }, { length: 2.25, from: 0, step: 0.25, unit: "meter", trap: 1.25, ask: "Cut me {9/4} of a meter." }] }
   ],
 }));
