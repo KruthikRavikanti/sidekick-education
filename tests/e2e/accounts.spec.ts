@@ -440,6 +440,50 @@ test("profile management enforces six children, edits names, and confirms deleti
   ).toBeFalsy();
 });
 
+// Another Sidekick tab follows when this one opens parent mode. It used to lock parent mode again on
+// the way, which threw the parent back to the profiles a moment after a correct PIN.
+for (const [where, address] of [["the PIN screen", "/parent/unlock"], ["the profiles", "/profiles"]])
+  for (const update of [false, true])
+    test(`the PIN opens parent mode and it stays open with another tab on ${where}${update ? ", even after an update" : ""}`, async ({
+      page,
+      context,
+    }) => {
+      await createFamily(context);
+      await mutate(context.request, "/api/session/picker");
+      const other = await context.newPage();
+      if (update)
+        // A tab from before an update can't use the new page's data, so Next.js loads the whole page instead.
+        await other.route("**/parent/dashboard*", (route) =>
+          route.request().headers().rsc
+            ? route.fulfill({ status: 200, contentType: "text/html", body: "<p>newer</p>" })
+            : route.continue(),
+        );
+      await other.goto(address);
+      await expect(
+        where === "the profiles"
+          ? other.getByRole("heading", { name: "Who’s learning today?" })
+          : other.getByLabel("Parent PIN", { exact: true }),
+      ).toBeVisible();
+      await page.goto("/profiles");
+      let locked = 0;
+      context.on("request", (request) => {
+        if (request.url().endsWith("/api/session/picker")) locked += 1;
+      });
+      await enterParent(page);
+      await expect(other).toHaveURL(/\/parent\/dashboard$/);
+      await expect(other.getByText("Parent mode", { exact: true })).toBeVisible();
+      await page.waitForTimeout(1500);
+      expect(locked).toBe(0);
+      await expect(page).toHaveURL(/\/parent\/dashboard$/);
+      await expect(page.getByText("Parent mode", { exact: true })).toBeVisible();
+      expect((await context.request.get("/api/parent/profiles")).status()).toBe(200);
+      // Refreshing still asks for the PIN again, in the tab that followed too.
+      await other.reload();
+      await expect(other).toHaveURL(/\/parent\/unlock$/);
+      expect((await context.request.get("/api/parent/profiles")).status()).toBe(403);
+      await other.close();
+    });
+
 test("switching children in another tab clears the old photo and delayed results", async ({
   page,
   context,

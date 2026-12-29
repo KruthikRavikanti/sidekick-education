@@ -45,6 +45,24 @@ function sessionDestination(session: SessionView | null) {
   return session.mode === "kid" ? "/kid" : "/profiles";
 }
 const storageKey = "sidekick-session-change";
+// Set in a tab that is about to follow another tab into parent mode. If that takes a full page load
+// (the tab is from before an update), the new page must not lock the parent mode it came to join.
+const followKey = "sidekick-follow-parent";
+function follow(yes: boolean) {
+  try {
+    if (yes) sessionStorage.setItem(followKey, String(Date.now()));
+    else sessionStorage.removeItem(followKey);
+  } catch {}
+}
+function following() {
+  try {
+    const since = Date.now() - Number(sessionStorage.getItem(followKey) ?? NaN);
+    follow(false);
+    return since >= 0 && since < 10000;
+  } catch {
+    return false;
+  }
+}
 function pausePrivateUI() {
   document.documentElement.setAttribute("data-session-paused", "true");
 }
@@ -62,6 +80,7 @@ export function AccountSessionProvider({
   const channel = useRef<BroadcastChannel | null>(null);
   const generation = useRef(0);
   const initializing = useRef(true);
+  const followed = useRef<boolean | null>(null);
   const lastInteraction = useRef(0);
   const router = useRouter();
 
@@ -106,6 +125,7 @@ export function AccountSessionProvider({
           });
         if (ticket !== generation.current) return;
         initializing.current = false;
+        if (external) follow(next.mode === "parent");
         if (fingerprint(sessionRef.current) !== fingerprint(next)) {
           clearPrivateRequests();
           setDestination(
@@ -197,7 +217,9 @@ export function AccountSessionProvider({
     window.addEventListener("pagehide", hide);
     window.addEventListener("sidekick-auth-recheck", authorizationChanged);
     // A fresh document never restores a parent unlock from browser history or a reload.
-    void synchronize(true);
+    followed.current ??= following();
+    if (followed.current) initializing.current = false;
+    void synchronize(!followed.current);
     const poll = setInterval(() => {
       if (document.visibilityState === "visible")
         void synchronize(false, false);
@@ -341,6 +363,7 @@ export function RequireMode({
     else if (session.verificationRequired) router.replace("/verify-email");
     else if (mode && session.mode !== mode)
       router.replace(destination || sessionDestination(session));
+    else if (mode === "parent") follow(false); // arrived without a page load
   }, [checking, connectionError, session, mode, router, destination]);
   if (connectionError)
     return (
