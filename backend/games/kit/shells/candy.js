@@ -120,7 +120,7 @@
         var r = G.r, n = r.nums, w = PARTY[G.index % PARTY.length], i = G.index;
         if (G.writing) return r.kind === 'add' ? 'How many candies is that in all? Write the label!' : 'How many are left for the shop? Write the label!';
         if (r.kind === 'take') return nameOf(i) + ' wants ' + n[1] + ' of our ' + n[0] + ' candies. Fill the bag!';
-        return n.length === 2 ? w[0] + ' want ' + n[0] + ' candies, ' + w[1] + ' ' + n[1] + '. Pack every ten!' : n.length === 3 ? w[0] + ' ' + n[0] + ', ' + w[1] + ' ' + n[1] + ', ' + w[2] + ' ' + n[2] + '. Pack every ten!' : 'Four orders: ' + n.slice(0, 3).join(', ') + ' and ' + n[3] + '. Pack every ten!';
+        return n.length === 2 ? w[0] + (/queen|circus/.test(w[0]) ? ' wants ' : ' want ') + n[0] + ' candies, ' + w[1] + ' ' + n[1] + '. Pack every ten!' : n.length === 3 ? w[0] + ' ' + n[0] + ', ' + w[1] + ' ' + n[1] + ', ' + w[2] + ' ' + n[2] + '. Pack every ten!' : 'Four orders: ' + n.slice(0, 3).join(', ') + ' and ' + n[3] + '. Pack every ten!';
       },
       action: function (G) { return G.r.kind === 'add' ? 'Ship it!' : 'All done!'; },
       win: function (G) {
