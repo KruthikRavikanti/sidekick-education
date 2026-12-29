@@ -22201,11 +22201,12 @@
     ]
    },
    "rope": {
-    "does": "Slide the pole to the mean of 4 to 6 numbers, then share all the rope equally: that is the MAD.",
+    "does": "Slide the pole to the mean of 4 to 6 numbers (`only: 'mean'` stops there), then share all the rope equally: the MAD.",
     "keys": [
      "kind",
      "v",
-     "line"
+     "line",
+     "only"
     ],
     "actions": [
      "slide",
@@ -22225,10 +22226,11 @@
     ]
    },
    "fold": {
-    "does": "Swipe 8 mixed numbers into order, then box the middle half: the IQR.",
+    "does": "Swipe 8 mixed numbers into order (`lined: true` skips that), then box the middle half: the IQR.",
     "keys": [
      "kind",
-     "v"
+     "v",
+     "lined"
     ],
     "actions": [
      "swipe",

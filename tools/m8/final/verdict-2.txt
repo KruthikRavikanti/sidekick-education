@@ -29,7 +29,7 @@ pearl-divers-two-towers | FAB | Pearls rise in glass, and you put the crown on t
 piggy-bank-exact-change | FAB | was MID; BONK, a dime is ten pennies, and a hungry register eats the exact price
 popcorn-boxes-hundreds | GOOD | Crates on a sled in the snow. Every round is close to the last one, zeros and all.
 quilt-shop-mixed-patches | GOOD | Snip and slide is lovely. Then the answer is typed with +10 and +1.
-rivals-rope-and-fold | GOOD | Ropes to the mean is a great idea, but one screen holds two jobs: mean, then MAD.
+rivals-rope-and-fold | GOOD | Ropes to the mean is a great idea. Round 1 is only the mean; in round 2 the ropes come down to be shared once the pole stands.
 scout-report-one-wild-night | FAB | Drag one wild game and see the mean follow it while the median stays home.
 shadow-sculptor-fill-the-glass | FAB | You pull the glass and the cubes rain in: too full, half empty, or perfect.
 shape-workshop-count-the-sides | GOOD | A band on pegs becomes a pet with eyes. Rounds differ only in the number.

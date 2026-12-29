@@ -17,7 +17,7 @@ I looked at the picture sheet and the opening example of all 45. Two openings (P
 - Stream Stats: a lonely "t" on its own line.
 
 **Still weak** (reasons in `tools/m8/final/verdict-2.txt`: 23 FAB, 14 GOOD, 8 MID)
-UNCLEAR: rivals-rope-and-fold, the mean and the MAD are still both on one screen. The words help, but hiding the ropes at the bottom until the pole stands straight would be better.
+UNCLEAR: rivals-rope-and-fold, the mean and the MAD are still both on one screen. The words help, but hiding the ropes at the bottom until the pole stands straight would be better. (Mended: they come down then, round 1 has only the mean, and the first fold round is lined up already.)
 UNCLEAR: paint-roller-turn-after-turn, turns, π and "across" come at the same time, and in round 3 the wheel becomes the unknown.
 UNCLEAR: candy-factory-open-a-box, fill the bag and then set two dials: a child may think the first job was the whole job.
 ASK DEESHA: clean-up-crew-halfway-mark, sorting less or more than a half into two bins: is that hands-on enough for you, or a quiz in costume?
