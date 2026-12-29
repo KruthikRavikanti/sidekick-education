@@ -2,7 +2,7 @@ agent-id-lab-no-empty-windows | FAB | Light shines through the empty window, so 
 ballpark-double-play | GOOD | Runners slide to the closest base, but three rows of arrow keys are a lot.
 beetle-museum-tiny-beetles | FAB | The beetle lies down on the ruler and shows its own length.
 bus-stop-fill-the-bottom-deck | GOOD | Riders hop on and fill the deck. The ticket counter is only plus and minus.
-candy-factory-three-orders | FAB | was MID, candies of three colors swept into box after box, then one label
+candy-factory-three-orders | FAB | Second eyes: sweep ten in, gulp, a box. Forget one and Pockets the raccoon walks off with it.
 choreo-fan-flip | GOOD | The fan opens fold by fold and flips. Stylish, but one idea five times.
 clip-studio-how-many-clips-fit | FAB | Clips fill the film, and an empty bit plays as a black screen.
 cold-front-storm-ring | FAB | One ring grows both ways, so -7 and 7 are plainly the same distance.
@@ -10,20 +10,20 @@ croc-canal-open-wide | FAB | You open the mouth yourself. The sign explains itse
 deep-dive-where-zero-lives | GOOD | Moving zero changes every label. Clever, but only up and down.
 downhill-night-groomer | GOOD | The slope is the equation. Two numbers at once need the opening example.
 duck-pond-hats-one-hat-each | FAB | One hat for every duck. Two hats on one duck is the joke.
-fence-the-farm-all-the-way-round | FAB | was GOOD, pull the fence round; too short and the sheep leave
+fence-the-farm-all-the-way-round | FAB | Second eyes: round 1 needs no reading, pull the roll round. Too short, and a sheep leaves with the hat.
 firefly-night-ten-plus-some | FAB | The lantern of ten, and flowers that wake up. Gorgeous.
-free-throw-lab-build-the-experiment | FAB | was MID; one new part per round, a lever that runs trials, and three robots who quarrel over 3 trials
+free-throw-lab-build-the-experiment | FAB | Second eyes: one new part per round, and three robots who quarrel over 3 trials show why 100 are better.
 gelato-lab-scoops | GOOD | The block pours into the ball. The formula still has to be known.
 go-viral-waves-of-sharing | FAB | Times spreads like a tree, plus is only you sharing. Seen at once.
 growth-check-film-the-story | GOOD | Start and each week make a film. Four plus and minus keys do the work.
-hot-air-balloon-throw-out-the-sandbags | FAB | was GOOD, you heave the bags over the side and rise a door each time
+hot-air-balloon-throw-out-the-sandbags | FAB | Second eyes: heave out a bag, rise a door. You feel why minus a minus goes up.
 ice-palace-stretch-the-stick | FAB | Stick, square, cube: pulling it up shows why the unit is cubic.
 launch-line-what-the-point-says | GOOD | The dot answers the shop. Keys are small steps.
-level-the-towers-the-middle-one | FAB | was MID, a beaver parade, the ends sit down in pairs until one is left
+level-the-towers-the-middle-one | FAB | Second eyes: carry the beavers into a line, the ends sit down in pairs, the middle keeps the crown.
 magic-carpet-loom-l-shaped-floors | FAB | The mouse counted twice floats down on a parachute.
 marching-band-turn-it-sideways | FAB | One swipe turns the whole band. Same mice, other sum.
 monster-band-who-plays-beat-8 | FAB | Fold the road until the pattern lines up. You want to hear it.
-nap-time-nose-to-tail | FAB | was MID, lay pillows under a very long pet; it sags where one is missing
+nap-time-nose-to-tail | FAB | Second eyes: tap under the nose, pillow by pillow. One too many and a rooster moves in.
 paper-plane-lab-one-wild-throw | FAB | One gust drags the mean away, the median stays. You throw it yourself.
 penguin-pool-rows-and-columns | FAB | Pull ropes, and squeezed penguins complain when parts are not equal.
 pixel-pets-bars-and-pixels | FAB | Tenths and hundredths wake up as a pet you keep.
