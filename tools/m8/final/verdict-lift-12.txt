@@ -1,2 +1,4 @@
 station-dispatcher-time-line | FAB | no line before, only a train on a ruler; now the child walks a station with legs, one rail a space, and the cat boops the train
 mile-markers-count-by-tens | FAB | no line before; same railway at night, posts count by tens, the counter rolls 390, 400, 410
+lemonade-stand-ring-it-up | FAB | no line before, only a till with +10 and +1; now the finger sweeps lemons, the jug pours cup by cup, faces go sweet, watery or SOUR
+lemonade-stand-two-part-orders | FAB | no line before; cups and cookies share one jug, and a goat gets what is left over

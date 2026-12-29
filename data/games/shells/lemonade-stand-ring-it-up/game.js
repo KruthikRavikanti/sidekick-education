@@ -1,13 +1,13 @@
-// Lemonade Stand: Ring It Up. Skill 3.OA.A.3-1.
-// Equal-groups problems: an order shows several of the same thing with a price tag on each, and the child rings up the total on the till.
-// The known slip: adding how many and the price together (3 cups at $2 as 5)
+// Lemonade Stand: Lemons for Every Cup. Skill 3.OA.A.3-1.
+// Equal-groups problems: every cup takes the same number of lemons. The child sweeps the lemons for all the cups out of the crate, pours, and everybody tastes.
+// The known slip: adding the two numbers (3 cups with 2 lemons as 5). Then the last cup is water.
 Sidekick.game(Sidekick.shell({
   shell: "lemonade",
-  title: "Lemonade Stand: Ring It Up",
-  emoji: "🥤",
-  premise: "Customers are lining up! Ring up what each order costs.",
-  outro: "So many, at the same price each: that is times.",
-  hint: "Count the price once for every cup you see.",
+  title: "Lemonade Stand: Lemons for Every Cup",
+  emoji: "🍋",
+  premise: "Thirsty animals are lining up! Every cup takes the same number of lemons. Get them all.",
+  outro: "So many cups, the same number in each: that is times.",
+  hint: "Count the lemons once for every cup you see.",
   tag: "adds_the_two_numbers",
   rounds: [
     { order: [[3, 2]], trap: 5 },

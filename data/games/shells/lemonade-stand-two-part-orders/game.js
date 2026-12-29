@@ -1,13 +1,14 @@
 // Lemonade Stand: Two-Part Orders. Skill 3.OA.D.8-1.
-// Two-step word problems: an order has two different things, each with its own price, or the customer pays with a bill and needs change.
+// Two-step word problems: the order has cups and treats, and each takes its own number of lemons; or the crate holds 20 lemons and the goat gets what the cups leave over.
 // The known slip: doing the first step and stopping there
 Sidekick.game(Sidekick.shell({
   shell: "lemonade",
+  place: "beach",
   title: "Lemonade Stand: Two-Part Orders",
   emoji: "🍪",
-  premise: "Now orders have two parts, and some customers need change!",
+  premise: "The orders have two parts now. And a goat wants the lemons that are left over!",
   outro: "Do one step, then the next.",
-  hint: "Find what the first part costs. Then the second part. Then put them together.",
+  hint: "Find the lemons for the first part. Then the second part. Then put them together.",
   tag: "stops_after_one_step",
   rounds: [
     { order: [[3, 2], [1, 4]], trap: 6 },

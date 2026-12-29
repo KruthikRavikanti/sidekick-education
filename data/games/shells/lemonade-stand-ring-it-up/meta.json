@@ -1,9 +1,9 @@
 {
   "subskillId": "3.OA.A.3-1",
-  "title": "Lemonade Stand: Ring It Up",
-  "emoji": "🥤",
-  "premise": "Customers are lining up! Ring up what each order costs.",
-  "idea": "Equal-groups problems: an order shows several of the same thing with a price tag on each, and the child rings up the total on the till. The customer checks the till and says too much or too little. Adding how many and the price together (3 cups at $2 as 5) is the known slip.",
+  "title": "Lemonade Stand: Lemons for Every Cup",
+  "emoji": "🍋",
+  "premise": "Thirsty animals are lining up! Every cup takes the same number of lemons. Get them all.",
+  "idea": "Equal-groups problems: 3 animals wait and every cup takes 2 lemons. The child sweeps the lemons for all the cups out of a crate with rows of ten, then the jug walks down the row and fills cup after cup, and everybody tastes: sweet, water or sour. Adding how many and how much together (3 cups with 2 lemons as 5) is the known slip: the last cup is water.",
   "author": "claude-stand-in",
   "shell": "lemonade"
 }

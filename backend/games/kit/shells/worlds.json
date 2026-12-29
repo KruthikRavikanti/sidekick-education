@@ -14965,18 +14965,19 @@
  },
  "lemonade": {
   "name": "Lemonade Stand",
-  "oneLine": "Customers order drinks and treats with price tags, and the child rings up the total or the change on the till.",
+  "oneLine": "Every cup takes the same number of lemons: sweep them out of the crate for all the cups together, pour, and everybody tastes.",
   "actions": [
-   "add-one"
+   "swipe",
+   "pour",
+   "share"
   ],
   "models": [
    "equal-groups",
-   "money"
+   "counters"
   ],
   "topics": [
    "word-problems",
    "multiplication",
-   "money",
    "addition",
    "subtraction"
   ],
@@ -14986,29 +14987,32 @@
    "to-100"
   ],
   "places": [
-   "shop-market"
+   "shop-market",
+   "farm-garden",
+   "beach"
   ],
   "moods": [
+   "silly",
    "cozy"
   ],
   "tone": "playful",
   "heroes": [
-   "child customer",
-   "grandparent customer"
+   "thirsty pigs, frogs, bears, bunnies, cats and ducks",
+   "a hungry goat"
   ],
   "things": [
-   "lemonade cup",
-   "price tag",
-   "till",
-   "coin jar",
+   "lemon",
+   "crate with rows of ten",
+   "glass jug",
+   "cup",
+   "sack of ten lemons",
    "cookie",
    "cupcake",
-   "lemon squeezer",
-   "dollar bill"
+   "lemon squeezer"
   ],
-  "shows": "Several things at one price are equal groups, and a second row is a second small job.",
-  "bestFor": "equal-groups stories and two-step money stories",
-  "notFor": "over 8 of a thing, prices over $9, totals over $99, cents, division",
+  "shows": "So many cups with the same number in each: every cup fills in turn, and the last ones stay empty when you only add the two numbers.",
+  "bestFor": "equal-groups stories and two-step stories, with adding or taking away",
+  "notFor": "over 8 cups in a row, over 9 in a cup, totals over 99, money, division",
   "swap": {
    "numbers": true,
    "story": true,
@@ -15016,22 +15020,22 @@
   },
   "kinds": {
    "only": {
-    "does": "Ring up an order of one or two rows, each so many things at one price.",
+    "does": "One or two rows of cups and treats, each takes so many lemons: sweep out the lemons for the whole order.",
     "keys": [
      "order",
      "trap"
     ],
     "actions": [
-     "add-one"
+     "swipe",
+     "pour"
     ],
     "models": [
      "equal-groups",
-     "money"
+     "counters"
     ],
     "topics": [
      "word-problems",
      "multiplication",
-     "money",
      "addition"
     ],
     "numbers": [
@@ -15040,22 +15044,23 @@
     ]
    },
    "paid": {
-    "does": "The customer pays with a bill: find the cost, then ring up the change.",
+    "does": "The crate holds so many lemons (paid or have): the goat gets what the cups leave over.",
     "keys": [
      "order",
      "paid",
      "trap"
     ],
     "actions": [
-     "add-one"
+     "swipe",
+     "share",
+     "pour"
     ],
     "models": [
      "equal-groups",
-     "money"
+     "counters"
     ],
     "topics": [
      "word-problems",
-     "money",
      "subtraction",
      "multiplication"
     ],
