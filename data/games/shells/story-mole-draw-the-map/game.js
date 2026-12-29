@@ -10,7 +10,7 @@ Sidekick.game(Sidekick.shell({
   hint: "Which number is all of them? That one goes on the long tunnel.",
   tag: "bars_do_not_match_the_story",
   rounds: [
-    { kind: "map", a: 62, b: 35, op: "rest", cards: [["🧒", 62, "kids in all"], ["🧒", 35, "are girls"], ["🧒", "?", "are boys"]],
+    { kind: "map", a: 62, b: 35, op: "rest", cards: [["🧒", 62, "kids in all"], ["👧", 35, "are girls"], ["👦", "?", "are boys"]],
       ask: "62 kids in all. 35 are girls. The rest are boys. Map it!", no: "97 kids? The story says 62 in all!" },
     { kind: "map", a: 28, b: 24, op: "all", cards: [["🌷", 28, "red tulips"], ["🌷", 24, "pink tulips"], ["🌷", "?", "in the garden"]],
       ask: "28 red tulips and 24 pink ones. How many in the garden?", no: "The garden has both kinds! So the ? is the long one." },

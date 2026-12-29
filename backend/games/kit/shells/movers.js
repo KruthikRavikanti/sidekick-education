@@ -111,7 +111,7 @@
       scene: function (X) {
         var r = X.r, st = X.stage, d = X.d, M = X.memo, count = r.job === 'count', V = K.view(X, 0, 22, 100, 102, 3, true), T = function () { return TOYS[(M.kind || 0) % TOYS.length]; }, i;
         var CX = 4, CW = 69, uid = 0, BOX = [], LOOSE = [], SEAT = [], MINE = [], RIDE = [], rain = null, left = false, reveal = false, honk = 0, bang = 0, jig = 0, poke = 0, held = -1, go = false, again = 0; M.tree = M.tree || [];
-        X.G.help = X.help; X.G.packed = false;
+        X.G.help = X.help; if (X.G.packed) { X.G.packed = false; X.say(X.askFor()); }   // back from a lesson: nothing is packed yet, so the first question comes back
         /* ---------- places. The first truck: boxes on the top shelf, loose toys on the floor. Your own truck (match) is below it */
         var AY = 28, AH = count ? 34 : 27, BY = 70, BH = 33, bs = count ? (r.boxes < 6 ? 11 : 68 / (r.boxes + 1.3)) : Math.min(10, 67 / r.boxes), ts = count ? 6.8 : 6.4;
         var shelf = function (i, n, y, z) { return [CX + 1.5 + z * 0.56 + i * Math.min(z * 1.07, 67 / Math.max(1, n)), y]; };

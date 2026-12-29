@@ -262,6 +262,7 @@
           s += D.path('M37 47q4 -7 11 -8', 'none', 'stroke="#ffffff" stroke-width="2" opacity=".9"') + D.rect(40, 34, 20, 5, P.dark(c[1], 0.2), 2) + D.circ(43, 89, 1.6, INK) + D.circ(57, 89, 1.6, INK) + '<path d="M46 91q4 ' + (crank % 2 ? 6 : 3) + ' 8 0" fill="' + (crank % 2 ? '#7a1d2a' : 'none') + '" stroke="' + INK + '" stroke-width="1" stroke-linecap="round"/>'; return s + '<g transform="rotate(' + (crank % 2 ? 60 : 0) + ' 68 88)">' + D.line(68, 88, 78, 74, INK, 2) + D.circ(78.6, 73, 3.4, GOLD) + '</g>' + D.circ(68, 88, 2.4, INK); };
 
         X.play({ html: '<div style="width:100%;height:100%"></div>', w: 56, h: 66, x: 53, y: 67, label: 'The candy machine', hand: [80, 80], onTap: function (n) { crank = n; sound('chop'); K.sound('toot'); fx.boom(st, 'star', 50, 92, { n: 8, colors: [F(0)[1], F(1)[1], F(2)[1]] }); for (var q = 0; q < 3; q++) fx.fly(st, '', [50, 92], [24 + q * 26, 122], { html: pic(0, q), size: 9, high: 22, ms: 560, spin: 400 }); fx.note(st, 50, 40, ['Clonk!', 'Clonk clonk!', 'Candy!'][n - 1], '#ffd63b'); } });
+        if (X.G.writing) { X.G.writing = false; X.say(X.askFor()); }   // back from a lesson: the candies are loose again, so the first question comes back too
         return {
           draw: function () {
             var j = job(r, d), s = '', k, q; if (reveal) { if (!station.svg) station.svg = station(); V.set(station.svg); grab.forEach(function (g) { if (g) g.hide(); }); return; }
