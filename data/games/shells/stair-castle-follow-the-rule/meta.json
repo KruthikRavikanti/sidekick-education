@@ -3,7 +3,7 @@
   "title": "Stair Castle: Follow the Rule",
   "emoji": "📜",
   "premise": "The rule hangs over the castle. Use it on the last tower, again and again. Watch × go wild!",
-  "idea": "The rule says + 4, − 3 or × 3 and the child builds the next towers from the last one: copy it and add bricks, or stack three whole copies of it. With × 3 the towers go 2, 6, 18, 54 and shoot into the sky. Using the rule once and then counting by ones leaves a tiny step, and Dot trips.",
+  "idea": "The rule says + 4, − 3 or × 3 and hangs over the castle. The next tower waits as a see-through copy of the last one: the child pulls it up or pushes it down by the rule, and it changes brick by brick. For × 3 every tap stacks one more whole copy, so the towers go 2, 6, 18, 54 and shoot into the sky. Using the rule once and then counting by ones leaves a tiny step, and Dot trips.",
   "author": "Claude (shell)",
   "shell": "staircastle"
 }

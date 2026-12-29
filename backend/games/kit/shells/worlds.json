@@ -26915,13 +26915,14 @@
     ]
    },
    "rule": {
-    "does": "Follow a rule such as +4, -3 or x3 and build the next 2 to 5 towers, 64 at most.",
+    "does": "Follow a rule such as +4, -3 or x3: pull the next 2 to 5 towers up or down, or stack copies of the last one, 64 at most.",
     "keys": [
      "rule",
      "start",
      "n"
     ],
     "actions": [
+     "slide",
      "build",
      "add-one"
     ],
