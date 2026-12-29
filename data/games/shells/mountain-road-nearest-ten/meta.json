@@ -2,8 +2,8 @@
   "subskillId": "3.NBT.A.1-2",
   "title": "Mountain Road: Nearest Ten",
   "emoji": "⛰️",
-  "premise": "The car is parked on a hill. Let go of the brake! Where will it roll?",
-  "idea": "Rounding to the nearest ten as rolling downhill: the road has a valley at every ten and a hilltop at every five. A car is parked at a number, the child taps the valley it will roll to, and then the car rolls. From round 3 the hills are hidden in fog. Always rounding down is the known slip.",
+  "premise": "The valleys are full of mud! Put soft hay where the car will roll.",
+  "idea": "Rounding to the nearest ten as rolling downhill: the road is a number line with a valley at every ten and a hilltop at every five. The child drives the car over the hills with a finger and stops at the number, and feels how it rolls away when it is let go too early. Then the child drags a bale of hay into the valley where the car will roll. A right guess is a soft landing, a miss is a splash in the mud. From round 3 the hills are hidden in clouds. Always rounding down is the known slip.",
   "author": "claude-stand-in",
   "shell": "hills"
 }

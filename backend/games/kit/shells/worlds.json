@@ -12800,9 +12800,10 @@
  },
  "hills": {
   "name": "Mountain Road",
-  "oneLine": "A car parked on a hill rolls down to the nearest ten or hundred; guess the valley first.",
+  "oneLine": "Drive a car full of goats to a number on a hilly road, then put hay in the muddy valley it will roll to.",
   "actions": [
-   "find",
+   "steer",
+   "drag",
    "aim"
   ],
   "models": [
@@ -12819,25 +12820,28 @@
   ],
   "places": [
    "mountain",
-   "roads-vehicles"
+   "roads-vehicles",
+   "animals"
   ],
   "moods": [
+   "silly",
    "adventure"
   ],
   "tone": "playful",
   "heroes": [
-   "a car",
+   "goats on a car roof",
    "a mountain goat"
   ],
   "things": [
-   "hill",
-   "valley",
+   "hilly road",
+   "valley full of mud",
    "car",
-   "flag",
-   "fog"
+   "bale of hay",
+   "cloud",
+   "hilltop sign"
   ],
-  "shows": "The halfway point is a hilltop, so a number rolls to the closer valley, and a tie rolls up.",
-  "bestFor": "rounding to the nearest ten or hundred",
+  "shows": "Halfway is a hilltop, so a number rolls down to the closer valley, and a tie gets pushed forward.",
+  "bestFor": "rounding to the nearest ten or hundred, and finding the two tens or hundreds around a number",
   "notFor": "rounding to thousands or bigger, decimals, numbers over 9,000, numbers already round",
   "swap": {
    "numbers": true,
@@ -12846,14 +12850,15 @@
   },
   "kinds": {
    "only": {
-    "does": "Tap one of five valleys for a number to round to, then let the car roll there.",
+    "does": "Drive a car to a number on a hilly number line, then drag hay into the valley it will roll to and let go.",
     "keys": [
      "roll",
      "to",
      "trap"
     ],
     "actions": [
-     "find",
+     "steer",
+     "drag",
      "aim"
     ],
     "models": [

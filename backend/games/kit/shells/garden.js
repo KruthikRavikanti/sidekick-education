@@ -76,7 +76,7 @@
       steps: function (G, slip) {
         var r = G.r, g = geo(r, byHand(G)), out = [], v = slip ? r.trap : r.p, i, q = by(r), k = r.fence || (r.r > 5 ? 5 : 0);
         if (r.grow) { q = slip ? r.trap : [r.r, r.c]; if (G.demo) { if (q[0] > 1) out.push({ drag: 'knob', toXY: g.knob(q[0], 1) }); if (q[1] > 1) out.push({ drag: 'knob', toXY: g.knob(q[0], q[1]) }); return out; } return [{ drag: 'knob', toXY: g.knob(q[0], q[1]) }]; }
-        if (byHand(G)) { for (i = 0; i < Math.floor(v / r.c); i++) { k = g.y + (i + 0.5) * g.c + (r.fence && i >= r.fence ? g.split : 0); out.push(G.demo ? { tap: 'b' + (i + 1), show: [g.x - 5, k, g.x + g.W, k] } : { tap: 'b' + (i + 1) }); } for (i = Math.floor(v / r.c) * r.c; i < v; i++) out.push({ tap: 'c' + i }); return out; }
+        if (byHand(G)) { for (i = 0; i < Math.floor(v / r.c); i++) { k = g.y + (i + 0.5) * g.c + (r.fence && i >= r.fence ? g.split : 0); out.push(G.demo && i < 2 ? { tap: 'b' + (i + 1), show: [g.x - 5, k, g.x + g.W, k] } : { tap: 'b' + (i + 1) }); } for (i = Math.floor(v / r.c) * r.c; i < v; i++) out.push({ tap: 'c' + i }); return out; }
         if (!G.demo) return [{ tap: 't' + v }]; if (k) { if (!r.fence) out.push({ tap: 'cut' }); return out.concat([{ tap: 't' + k * r.c }, { tap: 't' + r.p }]); } return list(q.n, r.p).map(function (n) { return { tap: 't' + n }; });
       },
       check: function (r, d) { return r.grow ? d.rows === r.r && d.cols === r.c : d.n === r.p; }, trap: function (r, d) { return r.grow ? d.rows === r.trap[0] && d.cols === r.trap[1] : d.n === r.trap; },

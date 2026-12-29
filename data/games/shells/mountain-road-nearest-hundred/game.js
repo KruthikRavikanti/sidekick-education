@@ -5,7 +5,7 @@ Sidekick.game(Sidekick.shell({
   shell: "hills",
   title: "Mountain Road: Nearest Hundred",
   emoji: "⛰️",
-  premise: "Bigger hills! The valleys are at the hundreds now.",
+  premise: "Bigger hills, muddy valleys at the hundreds! Put the hay where the car will roll.",
   outro: "Find the two hundreds. Which is closer?",
   hint: "The hilltop is halfway, at the 50. Which side is the car on?",
   tag: "rounds_down_past_halfway",

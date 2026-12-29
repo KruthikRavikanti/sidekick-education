@@ -15,3 +15,17 @@
 - `garden-plots-fence-it` has no verdict line anywhere yet, so I did not write one. I would call it FAB now.
 - Weak: in a bed of 6 rows of 9 the holes are small (5 units), because the tray of tens needs its place, too. A child can still count the holes one by one instead of multiplying.
 - For the lead: KIT.md still tells the old story of `fence` and `garden` (buying in tens and ones). I may not touch it.
+
+## Mountain Road (hills), 2 games
+- **What the hand does now.** First drive the car over the hills with a finger and stop at the number: uphill it is heavy, and if the child lets go too early it rolls away. Then a goat puts a stone under the wheel, and the child drags a bale of hay into the valley where the car will roll. "Let go!" shows it.
+- **The slip is a scene.** The hay is in the other valley: splash, car and goats are brown with mud, and a goat eats the hay. Right on the hilltop (65, 350) the car rocks to and fro until a goat bonks it forward: halfway goes to the bigger number.
+- **The win.** Poof, soft, and one more goat jumps on the roof. After five roads there is a tower of goats.
+- Rounds 3 to 5 lie in the clouds: only a number line can be seen and the car shows "?", so the child has to read the line. The clouds go when the car rolls.
+- The road shows 4 valleys now, not 5, so everything on it is bigger. Numbers and traps in the two `game.js` files are as they were. A stop one step beside the number counts.
+- Weak: the child drives to the number in all five rounds. I like it, but I cannot feel if the fourth time is still fun.
+- ASK DEESHA: mountain-road-nearest-ten, is driving the car to the number fun in every round, or long after round 2?
+- For the lead: KIT.md still tells the old story of `hills`, too (tap a valley, a flag goes up).
+
+## All three
+- The pictures were looked at frame by frame, with drags on the car, the bed corner, the bunnies, the roll and the truck. No real thumb has touched them yet.
+- Row 1 is done.

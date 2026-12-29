@@ -5,7 +5,7 @@ Sidekick.game(Sidekick.shell({
   shell: "hills",
   title: "Mountain Road: Nearest Ten",
   emoji: "⛰️",
-  premise: "The car is parked on a hill. Let go of the brake! Where will it roll?",
+  premise: "The valleys are full of mud! Put soft hay where the car will roll.",
   outro: "Past the hilltop, it rolls forward.",
   hint: "Where is the hilltop? Is the car before it or past it?",
   tag: "always_rounds_down",
