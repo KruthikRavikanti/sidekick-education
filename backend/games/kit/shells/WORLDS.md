@@ -4,12 +4,12 @@
 
 ## Block Zoo (`blockzoo`), grade K
 
-A block animal has an empty tummy of squares; fill it with square and triangle blocks and it comes alive.
+A wooden animal sleeps until its hollow tummy is full: turn the triangle blocks and drop them in until no hole is left.
 
 - What it shows: Two triangles together make one square, and a shape is full only when no hole is left.
 - Good for: putting small shapes together to fill a bigger shape. Not for: other shapes than squares and triangles, more than 6 squares, area with units.
-- Hands: build. The math as: flat-shape, part-whole.
-- Rounds: `tri` Fill every square of the tummy with triangle blocks, two to a square. `sq` Fill the tummy with square blocks only, one for each empty box. `mix` Fill the tummy with square and triangle blocks; both kinds must be used.
+- Hands: drag, turn, build. The math as: flat-shape, part-whole.
+- Rounds: `tri` Turn triangle blocks and drop them into the square rooms of the tummy, two to a room. `sq` Drag one square block into every empty room of the tummy. `mix` Fill the tummy with square and triangle blocks, turning the triangles to fit; both kinds must be used.
 - Game: Block Zoo: No Holes: Fill an outline with smaller shapes (`K.G.B.6-2`)
 - Game: Block Zoo: Two Make One: Combine two shapes to make a new shape (`K.G.B.6-1`)
 
@@ -30,12 +30,12 @@ Two circus seals share balls, hop down steps and twirl batons, so a number is se
 
 ## Bug Picnic (`picnic`), grade K
 
-Bugs sit on a picnic blanket, and the child counts each one and packs exactly one treat for everybody.
+Feed every bug one treat, then pull a caterpillar long until it has one seat for each. Or lead every bug to a dance partner.
 
-- What it shows: Every bug gets one number and one treat, and how far apart they sit does not change how many there are.
-- Good for: counting objects to 20 and making two groups the same. Not for: counting past 20, matching groups over 10, written sums.
-- Hands: tap-each, add-one, balance. The math as: counters.
-- Rounds: `count` Tap each bug once to count it (1 to 20; more than ten stand in rows), then pack that many treats. `match` Send bugs in or out until both blankets (1 to 10 each) have the same number, however spread out they are.
+- What it shows: Every bug gets one treat, one number and one seat, and the last number is how many. How far apart they sit does not change how many there are.
+- Good for: counting objects to 20 and making two groups the same. Not for: counting past 20, rings over 14, matching groups over 10, written sums.
+- Hands: tap-each, drag, slide, match. The math as: counters, array.
+- Rounds: `count` Give each bug one treat (1 to 20, scattered, in rows, or in a ring with as: 'ring'), then pull the caterpillar long: one seat for each bug. An empty seat gets an elephant. `match` Lead each bug to a partner on the other blanket (1 to 10 each), send the extra ones home or fetch more from the hill until nobody is left over.
 - Game: Bug Picnic: Big Picnic: Count up to 20 objects in a line, array, or circle (`K.CC.B.5-1`)
 - Game: Bug Picnic: One Treat Each: Count up to 10 scattered objects by keeping track of what is counted (`K.CC.B.5-2`)
 - Game: Bug Picnic: Same on Both Blankets: Compare groups by matching objects one to one (`K.CC.C.6-1`)
@@ -96,12 +96,12 @@ A raccoon washes muddy coins; find them, weigh their worth, line them up and pay
 
 ## Comic Cutter (`comic`), grades K, 1
 
-Mixed-up comic panels go into a strip marked First, Next, Then, Last, and the comic plays in that order.
+The child lays cut-up pictures on a comic page, and the comic plays itself: nonsense out of order, a joke in order.
 
 - What it shows: A story only works when each thing comes after what has to happen before it.
 - Good for: putting 3 or 4 events of a tiny story in order. Not for: numbers, long texts, more than 4 events, spelling, grammar.
-- Hands: order. The math as: timeline, text.
-- Rounds: `only` Tap 3 or 4 picture panels into the strip in story order, then play the comic.
+- Hands: drag, order. The math as: timeline, text.
+- Rounds: `only` Drag 3 or 4 pictures onto the comic page in story order, then watch the comic act itself out.
 - Game: Comic Cutter: Four-Panel Stories: Recount two or more sequenced events with details (`W.1.3-1`)
 - Game: Comic Cutter: What Comes First?: Tell about one or more events in order (`W.K.3-1`)
 
@@ -186,12 +186,12 @@ Mice hide around one big piece of furniture in a moonlit room before the sleepy 
 
 ## Ladybug Spots (`ladybug`), grades K, 1
 
-A ladybug wants a number of spots in all, shared over her two wings.
+Dab spots on a ladybug's wings with a fingertip until the two parts make her number, then watch her fly or plop.
 
 - What it shows: Two parts make one whole, and the same number can be split in many ways.
 - Good for: number pairs, making ten, finding the missing part. Not for: totals over 10, three or more parts, take-away stories.
-- Hands: add-one. The math as: part-whole, counters.
-- Rounds: `whole` One wing has some spots. Give the other wing the rest of the whole, which is 2 to 10. `split` Both wings are empty. Find two parts that make the number, in a way not used yet in this game.
+- Hands: tap-each, paint, add-one. The math as: part-whole, counters.
+- Rounds: `whole` One wing has some spots. Dab the rest of the whole, which is 2 to 10, on the other wing. `split` Both wings are empty. Dab two parts that make the number, in a way that is not on the twig yet.
 - Game: Ladybug Spots: A New Way: Find several ways to split the same number (5 = 4 + 1 = 3 + 2) (`K.OA.A.3-2`)
 - Game: Ladybug Spots: How Many More?: Find the unknown in a + ? = c (`1.OA.D.8-1`)
 - Game: Ladybug Spots: Make Ten: Find the number that makes 10 with any number 1 to 9 (`K.OA.A.4-2`)
@@ -210,24 +210,24 @@ Monsters on a street corner play a beat; find the piece that repeats, keep it go
 
 ## Moving Day (`movers`), grades K, 1
 
-Toys travel on trucks in boxes of ten and as loose toys, and ten loose ones fill one more box.
+Sweep ten toys into a box and tape it shut, then lay the little number on the zero of the big one.
 
-- What it shows: Ten loose toys are one box of ten, so the same number can be packed in two ways.
+- What it shows: Ten loose toys are one box of ten, and 40 and 4 is 44 because the 4 sits on the zero.
 - Good for: making a new ten, and teen numbers as ten and some ones. Not for: numbers over 99, under ten loose toys, hundreds, taking away.
-- Hands: add-one, group, write. The math as: place-value, ten-frame, counters.
-- Rounds: `count` A truck has 0 to 8 boxes of ten and 10 to 19 loose toys: pack ten, then dial how many toys there are. `match` Load a truck that fits one or two boxes fewer with the same number of toys (20 to 99).
+- Hands: swipe, drag, group, build. The math as: place-value, ten-frame, counters.
+- Rounds: `count` Sweep ten of 10 to 19 loose toys into a box, pull the tape, then lay the card of the loose ones on the zero. `match` Carry all toys (20 to 99) to a truck with room for one or two boxes fewer; a box dropped on the bench bursts into ten.
 - Game: Moving Day: Pack Ten: Compose a new ten when ones add to 10 or more (`1.NBT.C.4-3`)
 - Game: Moving Day: Same Toys, Fewer Boxes: Think of 10 ones as one ten (`1.NBT.B.2-1`)
 - Game: Moving Day: Teen Numbers: Build a teen number from a ten and ones (`K.NBT.A.1-3`)
 
 ## Nap Time (`blanket`), grades K, 1
 
-Lay blocks end to end under a very long sleepy pet, and a blanket is cut to that length.
+Lay pillows from nose to tail under a very long sleepy pet, then it lies down and shows how well you measured.
 
-- What it shows: A length is the number of same-size blocks from nose to tail, starting at the nose and touching each other.
-- Good for: first measuring with blocks: line up the start, then count the units. Not for: rulers, inches or centimeters, half units, lengths over 11 blocks.
-- Hands: add-one, measure, slide. The math as: ruler, counters.
-- Rounds: `shift` The pet lies away from the edge. Slide the row of blocks to its nose, then count to the tail. `loose` The blocks land with spaces between them. Squish them together, then lay more until they reach the tail. `long` Lay blocks under the pet from nose to tail and count them.
+- What it shows: A length is the number of same-size pillows from nose to tail, starting at the nose and touching each other.
+- Good for: first measuring with same-size units: start at the nose, no holes, count them. Not for: rulers, inches or centimeters, half units, lengths over 11 units.
+- Hands: measure, drag, slide. The math as: ruler, counters.
+- Rounds: `shift` The pet stands away from the edge. Lay the first pillow under its nose and go on to the tail. `loose` The pillows lie there with spaces between. An elephant pushes them together, then lay more until they reach the tail. `long` Lay pillows under the pet from nose to tail. It sags where one is missing, a rooster takes an extra one.
 - Game: Nap Time: Nose to Tail: Count the units to give a length (`1.MD.A.2-2`)
 - Game: Nap Time: Squish Together: Lay units end to end with no gaps or overlaps (`1.MD.A.2-1`)
 - Game: Nap Time: Start at the Nose: Line up ends to compare which is longer or taller (`K.MD.A.2-1`)
@@ -276,12 +276,12 @@ At a snowy night fair ten pieces of popcorn fill a striped box and ten boxes fil
 
 ## Robot Reader (`reader`), grades K, 1
 
-A robot reads a sentence just as it is written, so a missing stop leaves it out of breath.
+A reader on a small stage acts a sentence just as it is written, so a missing stop makes it faint and a missing comma brings in a catadog.
 
-- What it shows: Capital letters, stops and commas tell a reader how to say the sentence.
+- What it shows: Capital letters, stops and commas tell a reader how to say the sentence. Each slip looks different on the stage.
 - Good for: capital letters, end marks and commas in a list. Not for: sentences over 9 words, spelling, quotation marks, long texts, numbers.
-- Hands: find. The math as: text.
-- Rounds: `only` Tap words that need a capital, or the small cards between words for a period, question mark or comma.
+- Hands: drag, find, aim. The math as: text.
+- Rounds: `only` Pull a first letter up to make it big, or drag a period, question mark or comma to the place after a word. Then the reader acts the sentence.
 - Game: Robot Reader: Big Letters: Capitalize the first word of a sentence and the pronoun I (`L.K.2-1`)
 - Game: Robot Reader: Little Pauses: Use commas in dates and lists (`L.1.2-3`)
 - Game: Robot Reader: Stop or Ask?: Use end punctuation correctly (`L.1.2-2`)
@@ -317,12 +317,12 @@ In a green valley with one big seesaw, find out who is long, tall or heavy, and 
 
 ## Shape Muncher (`munch`), grades K, 1
 
-A picky muncher eats only one shape, so tap every plate that has it, big, tiny or turned.
+A huge picky muncher eats only one shape: toss every match into its mouth, big, tiny or turned, or it spits it back.
 
 - What it shows: A shape keeps its name in any size, any color and any turn.
 - Good for: naming flat shapes and solids, and spotting look-alikes. Not for: pentagons, ovals, pyramids, squares on a rectangle menu, writing how many sides.
-- Hands: tap-each, find. The math as: flat-shape, solid.
-- Rounds: `only` Read the bib, then tap every one of the 6 to 8 plates that matches and feed the muncher. name: true asks by word only.
+- Hands: drag, sort, find. The math as: flat-shape, solid.
+- Rounds: `only` Read the bib, then toss every one of the 6 to 8 shapes that matches into the big mouth and let it munch. name: true shows only the word.
 - Game: Shape Muncher: Any Way Up: Name a shape regardless of orientation (`K.G.A.2-2`)
 - Game: Shape Muncher: Big and Small: Name a shape regardless of size (`K.G.A.2-1`)
 - Game: Shape Muncher: Flat or Solid: Tell flat shapes from solid shapes (`K.G.A.3-1`)
@@ -358,23 +358,23 @@ A little plane writes numbers in the sky with smoke, flags, clouds and geese, an
 
 ## Space Junk Sort (`junk`), grade K
 
-A little robot holds up space junk one piece at a time, and the child sorts it into bins by one rule.
+Space junk floats around a dirty little planet: grab it, throw it into the hungry rocket that eats its kind, and send the rockets off.
 
-- What it shows: Things can be sorted by shape or by color, and the bin that looks fullest may not hold the most.
+- What it shows: Things can be sorted by shape or by color, and the rocket that looks fullest may not hold the most.
 - Good for: sorting by one rule, then finding the group with the most. Not for: over nine pieces, over three bins, drawing graphs, putting groups in order.
-- Hands: sort, find. The math as: counters.
-- Rounds: `only` Sort 5 to 9 pieces into 2 or 3 bins, by shape or by color, and keep the rule to the end. `most` Sort the pieces, then tap the bin that holds the most, even when big pieces make another look fuller.
+- Hands: sort, drag, aim, find. The math as: counters.
+- Rounds: `only` Carry or throw 5 to 9 floating pieces into 2 or 3 rockets, by shape or by color, and keep the rule to the end. The wrong food is sneezed out again. `most` Sort the pieces, touch them to count, then give the crown to the rocket that ate the most, even when big pieces make another look fuller.
 - Game: Space Junk Sort: Keep the Rule: Sort objects into given categories (`K.MD.B.3-1`)
 - Game: Space Junk Sort: Which Has Most?: Order categories by count (most to fewest) (`K.MD.B.3-3`)
 
 ## Story Stage (`stage`), grades K, 1, 2
 
-The child acts out a tiny story with puppets, and the stage at the end is the answer.
+Act a tiny story out with floppy puppets on strings: pull them out of the curtain, carry them down to the seats, or find everybody a partner for the dance.
 
-- What it shows: Coming in makes more, going away makes fewer, and who has no partner is how many more.
-- Good for: one-step and two-step add and take away stories, how many more. Not for: over 20 puppets, comparing rows over 8, missing start or change, multiplying.
-- Hands: add-one, tap-each, match. The math as: counters, part-whole.
-- Rounds: `acts` Bring puppets in or send them off, one or two story lines long (0 to 20 on stage at any time). `more` Two rows of puppets: put a spotlight on everyone without a partner (up to 8 in a row).
+- What it shows: Newcomers in yellow come in and make more, others go down to the seats and leave fewer, and whoever dances with a broom is how many more.
+- Good for: one-step and two-step add and take away stories, put together, how many more. Not for: over 20 puppets, comparing rows over 8, missing start or change, multiplying.
+- Hands: slide, drag, match. The math as: counters, part-whole, equation.
+- Rounds: `acts` Pull puppets out of the curtain hand in hand, or carry them down to the seats, one or two story parts long (0 to 20 on stage at any time). Hats fall for the right number at the end. `more` A dance with two kinds of puppets: lead each one to a partner and bring a broom to everybody who has none (up to 8 in a row).
 - Game: Story Stage: How Many More?: Solve compare problems (how many more, how many fewer) (`1.OA.A.1-3`)
 - Game: Story Stage: Put Together: Solve 'put together' problems (total unknown) (`K.OA.A.2-2`)
 - Game: Story Stage: Two-Part Story: Solve two-step problems (`2.OA.A.1-2`)
@@ -442,12 +442,12 @@ Stamp doubles on butterfly wings, tip berries to make ten, and pair up dancers w
 
 ## Case Board (`casefile`), grades 1, 3
 
-A small mystery: read four notes, tap who did it, and pin the notes that prove it.
+A detective's cork board: the child pulls a red string from every note that proves something to the photo it points to.
 
-- What it shows: An answer needs proof: the pinned notes all point to one suspect, and a true note can still prove nothing.
+- What it shows: An answer needs proof: the strings all lead to one photo, and a true note can still prove nothing.
 - Good for: finding proof for an answer in a very short text. Not for: long passages, more than four notes or three suspects, any math.
-- Hands: find, explain. The math as: text.
-- Rounds: `only` Read four short notes, pin the ones that prove it, and tap one of three suspects. `tell` gives the tutor lines.
+- Hands: connect, find, explain. The math as: text.
+- Rounds: `only` Read four short notes and pull a string from each one that proves it to one of three photos. `tell` gives the tutor lines.
 - Game: Case Board: Pin the Proof: Ask and answer questions, referring explicitly to the text (`RL.3.1-1`)
 - Game: Case Board: Who Did It?: Answer questions using key details from the story (`RL.1.1-1`)
 
@@ -466,23 +466,23 @@ A baby croc's two jaws are the sign; open her mouth to the bigger number, or lay
 
 ## Digit Duel (`duel`), grades 1, 2
 
-Lay digit cards into slots to make the biggest or the smallest number and beat a rival.
+Digit cards with arms and legs step onto place mats and bump bellies with a dinosaur's cards, the biggest place first.
 
-- What it shows: The place on the left is worth the most, so it decides which number is bigger.
+- What it shows: The place on the left bumps first, so the first place that is not the same decides which number is bigger.
 - Good for: comparing two, three or four-digit numbers by place value. Not for: zeros, the same digit twice, writing < and >, decimals, five digits.
-- Hands: order. The math as: place-value.
-- Rounds: `only` Pick from 2 to 4 different digit cards and lay them in the slots to beat the rival's number. slots leaves cards over, goal: 'small' asks for the smallest.
+- Hands: drag, order, build, aim. The math as: place-value.
+- Rounds: `only` Drag 2 to 4 different digit cards onto the place mats to beat Rex's number, then watch the places bump from the left. slots leaves cards over, goal: 'small' is a limbo round where the lowest number wins.
 - Game: Digit Duel: Beat the Rival: Compare hundreds, then tens, then ones (`2.NBT.A.4-1`)
 - Game: Digit Duel: Tens First: Compare tens first, then ones (`1.NBT.B.3-1`)
 
 ## Feelings HQ (`feelings`), grades 1, 2
 
-The child reads a few lines, sets the feelings desk to how the character feels and taps the lines that show it.
+The child pulls the brows and the mouth of a big face to what the story says, then paints the lines that show the feeling, and the body acts them out.
 
 - What it shows: Feelings show in what a face, a body or a voice does, not in what happened.
 - Good for: naming how a character feels and finding the words that show it. Not for: numbers, long texts, more than 4 lines, feelings outside its six.
-- Hands: find, turn. The math as: text.
-- Rounds: `only` Read 3 or 4 lines, set the feeling (happy, sad, mad, scared, surprised, sleepy) and tap the lines that prove it.
+- Hands: slide, paint, find. The math as: text.
+- Rounds: `only` Read 3 or 4 short lines, pull a face into the feeling (happy, sad, mad, scared, surprised, sleepy) and paint the lines that show it.
 - Game: Feelings HQ: Find the Clues: Find words and phrases that suggest feelings or appeal to the senses (`RL.1.4-1`)
 - Game: Feelings HQ: How They Take It: Describe how characters respond to major events and challenges (`RL.2.3-1`)
 
@@ -502,12 +502,12 @@ A mountain goat hops up numbered ledges to add and down to take away, with a col
 
 ## Headline Desk (`news`), grades 1, 3
 
-Run a kid newspaper: read a short article and build the headline that tells what it is about.
+Run a kid newspaper: cut the headline out of the story with scissors, lay the facts about it on the page, and see the photo it prints.
 
 - What it shows: A headline fits only when every sentence is about it.
 - Good for: main topic, main idea and the details that back it up. Not for: long passages, stories with characters, articles over 4 sentences, open writing.
-- Hands: build, find. The math as: text.
-- Rounds: `facts` Build the headline, then pin the 1 to 3 fact cards out of four that back it up. `story` Read 2 to 4 sentences, then pick who or what and what about it to build the headline.
+- Hands: split, find. The math as: text.
+- Rounds: `facts` The headline is printed (given: true) or cut out first. Four facts come out of a machine one by one: lay the 1 to 3 that are about it on the page, crumple the others into the basket. `story` Read 2 to 4 short lines and cut the headline out with scissors: who or what they are all about, then what they tell about it (half: true prints that second part).
 - Game: Headline Desk: Back It Up: Recount key details and explain how they support the main idea (`RI.3.2-2`)
 - Game: Headline Desk: What Is It About?: Identify the main topic (`RI.1.2-1`)
 
@@ -526,12 +526,12 @@ Put bees to bed in combs of ten, hum a bear to sleep, and move whole hives of a 
 
 ## Hotel Elevator (`hotel`), grade 1
 
-A bellhop brings snacks to rooms 0 to 99 in a hotel with ten rooms on each of its ten floors.
+Take hold of a glass elevator and pull it up a hotel ten floors tall: one floor is ten rooms, one door is one.
 
-- What it shows: One floor up is ten more and one door along is one more, like a hundred chart.
+- What it shows: One floor up is ten more and one door along is one more. The way you rode stays on the wall as +10 and +1.
 - Good for: tens and ones, ten more, ten less, adding whole tens. Not for: numbers over 99, regrouping by packing tens, fractions, decimals.
-- Hands: steer, swipe. The math as: place-value, number-line, table.
-- Rounds: `to` Find a room: ride to its floor (the tens), then walk to its door (the ones). `add` Start at a room, add or take away tens or ones, and ride to the answer room (0 to 99).
+- Hands: steer, slide, drag. The math as: place-value, number-line, table.
+- Rounds: `to` Pull the elevator up to the floor (the tens), slide it to the door (the ones), and knock. `add` A guest moved: pull the elevator from her old room up or down by tens, and knock at the new one (0 to 99).
 - Game: Hotel Elevator: Add the Tens: Add a two-digit number and a multiple of 10 (`1.NBT.C.4-2`)
 - Game: Hotel Elevator: Find the Room: Name the value of each digit in a two-digit number (`1.NBT.B.2-4`)
 - Game: Hotel Elevator: Ten More, Ten Less: Find 10 more than a two-digit number without counting (`1.NBT.C.5-1`)
@@ -583,7 +583,7 @@ On a snowy hill every snowball is as tall as its number, and an easy pair rolls 
 - What it shows: Three balls make the same snowman in any order, so look for the pair that makes a ten.
 - Good for: adding three numbers, making ten first, moving ones to a round number. Not for: sums over 99, taking away, only two small numbers, fractions, decimals.
 - Hands: slide, drag, stack, balance, find, add-one. The math as: ten-frame, place-value, scale-balance, equation, bar-model, number-line.
-- Rounds: `hat` Three balls (1 to 9, 20 at most together) get stacked: slide the hat to where the top will be. `pair` Drag one of three balls into another; the pair that makes 10 turns gold. `same` Roll one new ball so that the twin snowman is just as tall, as in 2 + 6 + 4 = 2 + 10. `sled` Load 3 or 4 two-digit balls on a sled, first the two whose sum ends in 0 (99 at most). `shift` Slide the scarf to move snow from one pile to the other until one is a round number. `match` Roll the last ball so the see-saw is level, as in 19 + 6 = 20 + 5.
+- Rounds: `hat` Three balls (1 to 9, 20 at most together) get stacked: slide the hat to where the top will be. `pair` Drag one of three balls into another; the pair that makes 10 turns gold. `same` Roll one new ball so that the twin snowman is just as tall, as in 2 + 6 + 4 = 2 + 10. `sled` Load 3 or 4 two-digit balls on a sled, first the two whose sum ends in 0 (99 at most). `shift` Slide the scarf to move snow from one pile to the other until one is a round number. Round 1: `fresh: false` (only the scarf, no new snow key; `trap` is then a stop too soon, two piles of the same snow). `match` Roll the last ball so the see-saw is level, as in 19 + 6 = 20 + 5.
 - Game: Snowball Roll: Easy Pair First: Use properties to choose an easy order (`2.NBT.B.6-2`)
 - Game: Snowball Roll: Find the Ten: Look for a pair that makes 10 first (`1.OA.A.2-2`)
 - Game: Snowball Roll: Move the Snow: Explain a strategy using properties of operations (`2.NBT.B.9-2`)
@@ -597,7 +597,7 @@ Build brick towers with equal steps so a tiny dragon can hop up the stairs and l
 - What it shows: Drawn to scale, a pattern is a staircase: one rule must fit every step, or the dragon bumps her nose.
 - Good for: finding, continuing, fixing and making number patterns. Not for: numbers over 100, steps over 12, two-step rules, shape patterns, decimals.
 - Hands: build, slide, add-one, drag, find. The math as: counters, equal-groups.
-- Rounds: `step` Slide a flag to add or take away until one step, 10 at most, fits 3 to 6 towers. `skip` Build the next 1 to 3 towers of a skip count by 1, 2, 5 or 10, forward or back, within 100. `make` Make your own pattern from a start up to 40, or find the equal step that reaches a given last tower. `fix` One tower in the middle was built crooked. Set the rule and drag it right, 40 at most. `rule` Follow a rule such as +4, -3 or x3 and build the next 2 to 5 towers, 64 at most. `hide` The next towers are in the clouds. Hang an even or an odd flag on each one.
+- Rounds: `step` Slide a flag to add or take away until one step, 10 at most, fits 3 to 6 towers. `skip` Build the next 1 to 3 towers of a skip count by 1, 2, 5 or 10, forward or back, within 100. `make` Make your own pattern from a start up to 40, or find the equal step that reaches a given last tower. `fix` One tower in the middle was built crooked. Set the rule and drag it right, 40 at most. `rule` Follow a rule such as +4, -3 or x3: pull the next 2 to 5 towers up or down, or stack copies of the last one, 64 at most. `hide` The next towers are in the clouds. Hang an even or an odd flag on each one.
 - Game: Stair Castle: Build Your Own: Create number patterns that add or subtract the same amount (`GA-2-PAR.4.1-1`)
 - Game: Stair Castle: Flags in the Clouds: Find features not stated in the rule (odd/even) (`4.OA.C.5-2`)
 - Game: Stair Castle: Follow the Rule: Generate a number or shape pattern from a rule (`4.OA.C.5-1`)
@@ -618,12 +618,12 @@ Bobo the baby monster eats shapes, learns what they have in common and then take
 
 ## Treasure Scale (`scale`), grades 1, 6, 7, 8
 
-Mystery chests and loose coins balance a pile of coins; take off the same from both sides to find x.
+Pull coins and chests off both pans so the crab captain's tea stays level, cut the rest into fair shares, and lay what is in one chest.
 
-- What it shows: Taking the same off both sides keeps the scale level until the chest stands alone.
+- What it shows: Take from one side and the beam tips; take the same from the other and it is level again, until the chest stands alone.
 - Good for: missing addends, one-step and two-step equations. Not for: negatives, fractions, minus in the equation, totals over 20, over 3 chests.
-- Hands: balance, write. The math as: scale-balance, equation, part-whole.
-- Rounds: `rboxes` Chests stand on both sides; take chests and coins off both until one side has chests only. `boxes` One to three equal chests plus 0 to 10 loose coins balance a pile; find the coins in one chest.
+- Hands: drag, balance, split, slide. The math as: scale-balance, equation, part-whole.
+- Rounds: `rboxes` Chests stand on both pans. Lift chests and coins off both sides until one side has chests only, then cut fair shares. `boxes` One to three equal chests plus 0 to 10 loose coins balance a pile. Pull the same off both pans, cut fair shares, lay the coins of one chest. With `story: true` the pans start empty and the child puts a tiny story on them first.
 - Game: Treasure Scale: Both Sides: Solve equations with variables on both sides (`8.EE.C.7-2`)
 - Game: Treasure Scale: Missing Coins: Find the unknown in a + ? = c (`1.OA.D.8-1`)
 - Game: Treasure Scale: Story Problems: Write and solve one-step equations from word problems (`6.EE.B.7-3`)
@@ -672,12 +672,12 @@ A raccoon chief runs a spy lab where every agent has a number for a name, told i
 
 ## Candy Factory (`candy`), grade 2
 
-A candy shop packs ten loose candies into a box and ten boxes into a case, then counts the piles.
+Sweep ten loose candies into a hungry box, or tip a box out into ten, then write the label.
 
-- What it shows: Ten ones become one ten and a ten opens back into ten ones, and nothing is lost.
+- What it shows: Ten ones become one ten and a ten tips out into ten ones, and nothing is lost.
 - Good for: adding and subtracting with regrouping to 999, also across zeros. Not for: sums with nothing to regroup, totals over 999, decimals, more than four numbers.
-- Hands: group, swap, write. The math as: place-value, ten-frame.
-- Rounds: `add` Two to four orders pile up. Tap every full tray of ten to pack a box, then read the piles on the dials. `take` Give a customer candies from the shelf, open a box or a case when a pile runs out, then set what is left.
+- Hands: swipe, drag, group, write. The math as: place-value, ten-frame.
+- Rounds: `add` Two to four orders roll in. Sweep every ten loose candies into the box until it snaps shut, then write how many in all. `take` Fill a monster's bag by hand, turn a box or a case upside down when a pile runs out, then write what is left.
 - Game: Candy Factory: Open a Box: Subtract two-digit numbers using place value (`2.NBT.B.5-2`)
 - Game: Candy Factory: Open a Case: Subtract 3-digit numbers, decomposing tens and hundreds (`2.NBT.B.7-2`)
 - Game: Candy Factory: Pack a Box: Add two-digit numbers using place value (`2.NBT.B.5-1`)
@@ -685,12 +685,12 @@ A candy shop packs ten loose candies into a box and ten boxes into a case, then 
 
 ## Clock Tower (`clocktower`), grade 2
 
-The town clock has stopped, and every right time rings the bell and wakes one more shop.
+Turn the big iron hands of the town clock, and the whole town does what the clock says: sun, moon, dog, cat and shops.
 
-- What it shows: The short hand tells the hour, and each number the long hand passes is five more minutes.
-- Good for: setting and reading a clock in 5-minute steps. Not for: elapsed time, a.m. and p.m., seconds, word problems with numbers other than times.
-- Hands: turn, find. The math as: clock.
-- Rounds: `read` The clock shows a time: pick which of 3 or 4 times it says (never the last round). `time` Set the short hand and the long hand to the time that was called, then ring the bell.
+- What it shows: The short hand tells the hour. Behind the long hand 60 little lamps light up, five from each number to the next.
+- Good for: setting and reading a clock in 5-minute steps, counting by fives round the clock. Not for: elapsed time, a.m. and p.m., seconds, word problems with numbers other than times.
+- Hands: turn, drag, write. The math as: clock, counters.
+- Rounds: `read` The clock is right: roll the numbers of the shop sign until it says the same, then lamps run to check it (never the last round). `time` Turn the short hand to the hour and the long hand to the minutes (or only the long one, when start has the right hour), then ring the bell.
 - Game: Clock Tower: Count by Fives: Read the minute hand in 5-minute steps (`2.MD.C.7-1`)
 
 ## Domino Night (`domino`), grades 2, 3
@@ -707,24 +707,24 @@ In a log cabin at night, stand dominoes with even spaces, push the first one and
 
 ## Dragon Daycare (`dragon`), grades 2, 3
 
-Measure baby dragons nose to tail on a ruler for a saddle, or chart the lengths of the hatchlings.
+Baby dragons lie down along a ruler; pull out a bed as long as each one, or carry them to their length on a chart.
 
 - What it shows: The length is from nose to tail, even when the nose does not lie at 0 on the ruler.
 - Good for: measuring to a whole or half inch, and making a line plot. Not for: quarter inches, lengths over 10, plots with more than 8 numbers or fractions.
-- Hands: measure, add-one, build. The math as: ruler, dot-plot.
-- Rounds: `long` Set the saddle to the length of a dragon that lies on a ruler, in whole or half inches. `plot` Read 5 to 8 length tags and tap an X above the right number for every hatchling.
+- Hands: measure, slide, drag, build. The math as: ruler, dot-plot.
+- Rounds: `long` Pull a bed out, in whole or half inches, until it is as long as the dragon on the ruler; then it hops in. `plot` 5 to 8 hatchlings roll out along a ruler, one by one; read each length and carry the baby to its number on the line plot.
 - Game: Dragon Daycare: Growth Chart: Show the data on a line plot (`2.MD.D.9-2`)
 - Game: Dragon Daycare: Half Inches: Read a ruler to the nearest half and quarter inch (`3.MD.B.4-1`)
 - Game: Dragon Daycare: Nose to Tail: Start measuring at 0 (`2.MD.A.1-2`)
 
 ## Fire Rescue (`rescue`), grade 2
 
-Raise a ladder along a ruler, join hose pieces or pump water to put out a fire floor by floor.
+A baby dragon has fiery hiccups. Pull a real ladder to his window, lay hose or fill a tank to bring him a drink.
 
-- What it shows: Longer means add and shorter means take away, seen as a ladder that goes up or down a ruler.
+- What it shows: Higher or longer means add, lower or shorter means take away, seen as a ladder that leaves from where the story starts.
 - Good for: add and take away stories about length in one unit. Not for: rulers over 12 steps, more than 6 hose pieces, changing units, multiplying.
-- Hands: slide, drag, pour, build, add-one. The math as: ruler, part-whole, fraction-pieces, capacity.
-- Rounds: `ladder` Raise or lower a ladder along a ruler of 2 to 12 steps to the length the story asks for. `hose` Join some of 3 to 6 hose pieces so they make exactly the length that is needed. `tank` Pump water into a tank of 2 to 10 equal parts, one part a tap, to match a fraction.
+- Hands: slide, drag, build, pour. The math as: ruler, number-line, part-whole, fraction-pieces, capacity.
+- Rounds: `ladder` Pull a ladder up or down a ruler of 2 to 12 steps, from where the story starts (`from`) to the height it asks for. `hose` Some hose is out already (`out`). Lay 1 to 6 more pieces end to end so that it just reaches the dragon. `tank` Pull a duck up a tank of 2 to 10 equal parts, and the water follows, to match a fraction.
 - Game: Fire Rescue: Longer or Shorter: Solve add and subtract length problems with same units (`2.MD.B.5-1`)
 
 ## Ice Cream Truck (`icetruck`), grades 2, 3
@@ -741,12 +741,12 @@ Moo the cow sells ice cream, and the towers of scoops in her truck are a picture
 
 ## Laundry Day (`socks`), grade 2
 
-Hang the washing up in pairs and see if one sock is left alone, or deal it out fairly to two twins.
+Pull socks together into pairs for penguins with cold feet, or throw them to caterpillar twins who grow a piece for every sock.
 
-- What it shows: Even means everyone has a partner. Odd means one is left over.
+- What it shows: Even means everyone has a partner, or two twins just as long. Odd means one is left over, and one foot stays cold.
 - Good for: odd and even numbers, doubles, an even number as two equal parts. Not for: numbers over 20, sharing among three or more, skip-counting.
-- Hands: group, share, find, add-one. The math as: equal-groups, counters.
-- Rounds: `socks` Hang up 3 to 19 socks in pairs, then say if the number is even or odd. `twins` Deal an even number of socks, 4 to 20, to two twins until both have the same.
+- Hands: drag, group, share, match. The math as: equal-groups, counters.
+- Rounds: `socks` Pull 3 to 19 socks onto each other, two by two, until the penguins have them on. Then raise the flag: even, or odd when one foot stays cold. `twins` Throw an even number of socks, 4 to 20, up and down to two caterpillar twins until both are just as long.
 - Game: Laundry Day: Odd or Even?: Pair objects to decide odd or even (`2.OA.C.3-1`)
 - Game: Laundry Day: Two Twins: Write an even number as a sum of two equal addends (`2.OA.C.3-2`)
 
@@ -780,12 +780,12 @@ Fold a paper shape on a line; when both sides match, scissors snip and it opens 
 
 ## Paragraph Burger (`burger`), grades 2, 3
 
-Tap the sentence cards that belong under the top bun and each one becomes a filling.
+Drag sentences on food into the burger: the bun rides up, and what does not belong jumps out alive.
 
-- What it shows: A sentence can be true and still not belong: it must be a reason for the bun, or about its topic.
+- What it shows: A sentence can be true and still not belong: it must be a reason for the bun, or about its topic. The full burger reads like a paragraph.
 - Good for: reasons for an opinion, facts that stay on one topic. Not for: long texts, putting sentences in order, more than 6 cards, any math.
-- Hands: sort, find. The math as: text.
-- Rounds: `only` Without `kind`: the bun is an opinion. Tap the 2 to 4 cards, of 5 or 6, that are reasons for it. `facts` The bun is a topic. Tap the 2 to 4 cards, of 5 or 6, that are facts about it.
+- Hands: drag, sort, stack. The math as: text.
+- Rounds: `only` Without `kind`: the bun is an opinion. Drag in the 2 to 4 cards, of 5 or 6, that are reasons for it. The word "because" hangs under the bun. `facts` The bun is a topic. Drag in the 2 to 4 cards, of 5 or 6, that are facts about it.
 - Game: Paragraph Burger: Real Reasons: Provide reasons that support the opinion (`W.3.1-2`)
 - Game: Paragraph Burger: Stick to the Topic: Introduce a topic and use facts and definitions to develop points (`W.2.2-1`)
 
@@ -806,34 +806,34 @@ Captain Flip builds swimming pools on the ice, and every pool is a floor of squa
 
 ## Pet Vote (`vote`), grades 2, 3
 
-Three kinds of pets turn up to vote in one mixed crowd, and the child builds the bar graph.
+An election on the village green: the child pulls up a tower of seats for each kind of pet, and everybody runs to sit down.
 
-- What it shows: Each bar is as tall as its count, and a square can be worth one vote or two.
+- What it shows: Every square of a bar is a seat, so too short a bar leaves somebody standing on the roof and too tall a bar has empty seats. A square can also be a bench for two.
 - Good for: building bar graphs from a crowd, first scaled graphs by twos. Not for: more than three groups, counts over 10, squares worth 5, questions about a graph.
-- Hands: add-one, build. The math as: bar-graph, counters.
-- Rounds: `only` Count each kind of pet, 1 to 10 of each, and raise three bars to match. scale: 2 makes every square worth two votes.
+- Hands: slide, build, group. The math as: bar-graph, counters.
+- Rounds: `only` Count each kind of pet, 1 to 10 of each, and pull three towers of seats up to match. scale: 2 makes every square a bench for two votes.
 - Game: Pet Vote: Build the Graph: Draw a picture graph and a bar graph with up to 4 categories (`2.MD.D.10-1`)
 - Game: Pet Vote: Two Votes a Square: Draw a scaled bar graph (each square = 5) (`3.MD.B.3-1`)
 
 ## Piggy Bank (`bank`), grade 2
 
-Pay the exact price for a toy with dollars, dimes and pennies, breaking a bigger coin when the small ones run out.
+Ka-Ching the cash register eats exact prices only: carry stacks of dollars, dimes and pennies to her mouth, and crack a bigger coin with a hammer when the small ones run out.
 
 - What it shows: One dollar is ten dimes and one dime is ten pennies, so breaking a coin never changes what you have.
 - Good for: regrouping with coins in exact-price money problems. Not for: nickels or quarters, amounts over $9.99, prices that need no breaking.
-- Hands: add-one, swap, write. The math as: money, place-value.
-- Rounds: `only` Pay a price in cents exactly from the coins you have, break a coin when a pile runs short, then set what is left.
+- Hands: drag, split, swap, write. The math as: money, place-value.
+- Rounds: `only` Grab coins off the stacks, a few at a time, and feed the exact price to the cash register. Hammer a dime into ten pennies when there are too few. With left: true, roll what is left at the end.
 - Game: Piggy Bank: Break a Dollar: Solve money word problems with $ and cents (`2.MD.C.8-3`)
 - Game: Piggy Bank: Exact Change: Count a mix of coins (`2.MD.C.8-2`)
 
 ## Plan the Day (`dayline`), grade 2
 
-Tap the hour when something happens and watch the kid's day turn from stars to sunrise to sunset.
+Carry pancakes, a ball or a bed time story over the hill of one whole day and hang each one at the right hour.
 
-- What it shows: Every clock time comes twice a day, once before noon and once after.
+- What it shows: Every clock number comes twice a day: once on the way up to noon and once on the way down to midnight.
 - Good for: telling a.m. from p.m. in everyday life, also noon and midnight. Not for: minutes, reading clock hands, elapsed time, times that are not on the hour.
-- Hands: find. The math as: timeline.
-- Rounds: `only` Read what happens and at what hour, then tap that hour on the AM row or the PM row.
+- Hands: drag, find. The math as: timeline, clock.
+- Rounds: `only` Read what happens and at what hour, then carry it to that hour on the AM side or the PM side of the day.
 - Game: Plan the Day: AM or PM?: Use a.m. and p.m. (`2.MD.C.7-2`)
 
 ## Rewind Room (`rewindroom`), grades 2, 3
@@ -849,12 +849,12 @@ A tiny old cinema where every film is a take-away, and running it backward check
 
 ## Rocket Fuel (`rocket`), grade 2
 
-Pump fuel into tanks of ones, tens and hundreds; ten cells in one tank roll over into the next.
+Pull fuel up in tanks of ones, tens and hundreds with a finger; ten cells in one tank roll over into the next.
 
 - What it shows: A digit is worth what its tank is worth, and a tenth cell always rolls over into the next tank.
 - Good for: value of digits, zero in the middle, ten more or ten less. Not for: numbers over 999, adding two many-digit numbers, decimals.
-- Hands: add-one, turn. The math as: place-value.
-- Rounds: `fill` Pump ones, tens and hundreds until the tanks hold a number given in digits, words or expanded form. `boost` The tanks hold a number and 1, 10 or 100 (or up to 9 of them) comes or goes. Turn the gauges to the result. `read` The tanks are full and the gauges are dark. Turn each gauge to the number the tanks hold.
+- Hands: slide, pour, add-one, turn, drag, group, split. The math as: place-value.
+- Rounds: `fill` Pull the fuel up in the tanks of ones, tens and hundreds until they hold a number given in digits, words or expanded form. `boost` The tanks hold a number and 1, 10 or 100 (or up to 9 of them) comes or goes. Turn the gauges to the result. When every round of the game is `tens` or a boost of whole tens, the child moves bars of ten by hand instead: ten bars become a hundred, a hundred opens into ten bars. `read` The tanks are full and the gauges are dark. Turn each gauge to the number the tanks hold. `tens` 10 to 19 loose tens lie on a buggy. Pull them into the tens tank and push the full ten over: they close up into 1 hundred.
 - Game: Rocket Fuel: Hundreds, Tens, Ones: Understand zero as a placeholder (406) (`2.NBT.A.1-4`)
 - Game: Rocket Fuel: Same Digits, New Places: Name the value of each digit in a 3-digit number (`2.NBT.A.1-3`)
 - Game: Rocket Fuel: Ten More, Ten Less: Add or subtract 10 to a 3-digit number (`2.NBT.B.8-1`)
@@ -888,12 +888,12 @@ Blaze the glass dragon needs new castle windows with equal panes, so every mouse
 
 ## Station Dispatcher (`dispatcher`), grades 2, 3
 
-The child drags a train along a line of clock times or numbers to where it lands or where it started.
+A wind-up toy train runs exactly so far; the child walks the little station along the line, one wooden rail a space, to where it will stop.
 
-- What it shows: What counts is the spaces the train rides over, not the marks it touches.
+- What it shows: Rails are spaces: count the rails, not the posts, or the train runs off the end and the cat gets it.
 - Good for: elapsed time in 5-minute steps, and skip counting jumps on a line. Not for: minutes that are not fives, trips over 55 minutes, jumps over 11 spaces.
-- Hands: slide. The math as: number-line, open-jumps, timeline.
-- Rounds: `trip` The board gives a leaving time and a trip length: drag the train to when it gets there. `arrives` The board gives the arriving time and the trip: drag the train back to when it must leave (find: 'leaves'). `jump` Plain numbers (game key kind: 'number'): start here, go so far, drag the train to where it stops. `end` Plain numbers (game key kind: 'number'): the end and the jump are given, drag back to the start (find: 'start').
+- Hands: slide, build, aim. The math as: number-line, open-jumps, timeline.
+- Rounds: `trip` The train leaves at a time and is wound up for some minutes: walk the station to where it will stop, one rail every 5 minutes. `arrives` The station stands at the arriving time (find: 'leaves'): pull the train back, rail by rail, to when it has to leave. `jump` Plain numbers (game key kind: 'number'): the train starts here and runs so far; walk the station to where it stops. `end` Plain numbers (game key kind: 'number', find: 'start'): it stops here after so far; pull the train back to where it started.
 - Game: Mile Markers: Count by Tens: Skip-count by 5s, 10s, and 100s (`2.NBT.A.2-2`)
 - Game: Station Dispatcher: Hop the Time Line: Solve time problems with a number line (`3.MD.A.1-3`)
 
@@ -913,12 +913,12 @@ A story hangs on a clothes line, and under the grass Digby the mole digs it as l
 
 ## Sub Shop (`deli`), grades 2, 3
 
-Slide a knife along a ruler and cut a sub to the length a hungry customer ordered.
+The knife follows the finger along a real sub. The customer eats what was cut, bite by bite, and gets exactly as long as the piece.
 
-- What it shows: A length is the spaces from start to end, so the number under the knife is not always the answer.
+- What it shows: A length is the spaces from start to end: one bite and one numbered stripe for every space. So the number under the knife is not always the answer.
 - Good for: reading a ruler from any start, and fractions past 1 on a number line. Not for: rulers over 24 marks, parts other than halves, fourths or tenths, adding many pieces.
-- Hands: slide, measure, split, find. The math as: ruler, number-line.
-- Rounds: `measure` A customer hands back a piece that does not start at 0. Pick how long it is. Never the last round. `length` Slide the knife to where the cut must go so the piece has the ordered length, in wholes, halves, fourths or tenths.
+- Hands: slide, measure, split. The math as: ruler, number-line.
+- Rounds: `measure` Twins: one has a piece that does not start at 0. Cut the new sub just as long, then both eat in step and lie down side by side. Never the last round. `length` Slide the knife along the sub so the piece has the ordered length, in wholes, halves, fourths or tenths. The customer eats it space by space.
 - Game: Sub Shop: Half Inches: Read a ruler to the nearest half and quarter inch (`3.MD.B.4-1`)
 - Game: Sub Shop: Measure the Cut: Start measuring at 0 (`2.MD.A.1-2`)
 - Game: Sub Shop: Past One Whole: Place fractions greater than 1 on the number line (`3.NF.A.2-3`)
@@ -975,33 +975,33 @@ Slide a train along a number line, load crates to a total, or put train cars in 
 
 ## Word Lab (`wordlab`), grades 2, 3
 
-A word machine holds a root word, and the child snaps on front and end parts to build the word asked for.
+Drag word parts onto a root word until they click, run the machine, and the new word does what it says in the glass dome.
 
-- What it shows: Every word part has a meaning, so a new part makes a new word.
-- Good for: prefixes and suffixes: un, re, pre, mis, dis, ful, less, er, able, ly, est. Not for: roots that change spelling, other word parts, long texts, numbers.
-- Hands: build, find. The math as: text.
-- Rounds: `only` Snap a part on the front, on the end or both, to build the word for a given meaning.
+- What it shows: Every word part has a meaning: unlock opens, relock locks again, careless drops the eggs.
+- Good for: prefixes and suffixes: un, re, pre, mis, dis, ful, less, er, able, ly, est. Not for: roots that change spelling or have over 9 letters, other word parts, long texts, numbers.
+- Hands: drag, build, aim. The math as: text.
+- Rounds: `only` Drag a part onto the front, the end or both, to build the word for a given meaning. Whatever is built acts out its own meaning.
 - Game: Word Lab: End Parts: Use known affixes (agreeable/disagreeable) (`L.3.4-2`)
 - Game: Word Lab: Front Parts: Use prefixes to find meaning (happy/unhappy) (`L.2.4-2`)
 
 ## Art Gallery (`gallery`), grade 3
 
-Visitors ask for paintings: the child paints squares on a canvas, mirrors a pattern or counts out the price.
+Pull a paint roller over the canvas until the block fits the visitor's frame, or lay a penny on every square; then the visitor jumps into the painting.
 
-- What it shows: A block is rows of the same length, so its area is one row counted again and again.
-- Good for: area as rows times columns, and mirror pictures on a grid. Not for: canvases over 8 wide or 6 tall, fractions, perimeter, checking the shape painted.
-- Hands: paint, find, flip. The math as: array, area-model, money, transformation, flat-shape.
-- Rounds: `canvas` Paint as many squares as the visitor asks for on a grid of up to 8 by 6 (it counts squares, not their shape). `mirror` Paint the mirror picture of a pattern on the other side of the red line. `till` Tap some of 3 to 6 coins so they add up to the price.
+- What it shows: To the right is how wide, down is how many rows, so a block is one row again and again, and adding the two sides leaves holes in the middle.
+- Good for: area as rows times columns, counting by rows, unit squares with a price, and mirror pictures on a grid. Not for: canvases over 8 wide or 6 tall, fractions, perimeter.
+- Hands: paint, slide, drag, flip. The math as: array, area-model, money, transformation, flat-shape.
+- Rounds: `canvas` Pull a paint roller right and down to paint a block of squares, up to 8 by 6; with block: [wide, tall] the visitor's frame has to fit on it. `mirror` Paint the other half of a butterfly print with a finger; then the paper folds on the red line. `till` Take some of 3 to 6 coins out of the purse and lay them on the painting; with block they turn into a penny for every square.
 - Game: Art Gallery: Rows and Columns: Tile a rectangle and show area = side x side (`3.MD.C.7-1`)
 
 ## Bakery Oven (`oven`), grade 3
 
-Two dials show now and the goal. Set the difference on the oven and see if the bake comes out golden.
+Turn the bakery clock with a cat hanging on the long hand while the dough rises, or feed a beaver the wood the oven does not need.
 
-- What it shows: The difference is how far it is from one number, or one clock time, to the other.
-- Good for: elapsed minutes across the hour, subtracting three-digit numbers with regrouping. Not for: clock times off the fives, over 115 minutes, numbers over 999.
-- Hands: add-one, aim. The math as: clock, number-line.
-- Rounds: `in` Two clocks show when a bake goes in and comes out. Set the minutes in between, in fives and tens. `from` Two number dials show now and what is needed. Set how many more, in ones, tens and hundreds. The game's kind is 'number'.
+- What it shows: Minutes are how far the long hand travels, over the full hour and on. What is left after feeding away the start is the difference.
+- Good for: elapsed minutes across the hour, subtracting three-digit numbers with regrouping. Not for: clock times off the fives, over 115 minutes, numbers over 999, sums.
+- Hands: turn, drag, split, aim. The math as: clock, place-value.
+- Rounds: `in` Turn the long hand from the time the dough goes in to pick-up time. The egg timer counts along at first; later the child counts by fives and winds the egg. `from` Heat is wood: logs 100, sticks 10, twigs 1. Feed the beaver what the oven has already, saw a big one into ten when there are too few, burn the rest. The game's kind is 'number'.
 - Game: Bakery Oven: How Long?: Find elapsed time in minutes (`3.MD.A.1-2`)
 - Game: Oven Heat: How Much Hotter?: Subtract 3-digit numbers with regrouping, including across zeros (`3.NBT.A.2-2`)
 
@@ -1031,12 +1031,12 @@ Pull the hem of a real cloth cape until it has the squares or the trim a hero ne
 
 ## Chocolate Bar (`choco`), grades 3, 5
 
-The child makes a chocolate bar, cuts it into equal rows and gives away the fraction that was asked for.
+The child slides a cutter along a bar of chocolate, it zips on and cuts equal pieces, and the child drags the share that was asked for to a guest.
 
-- What it shows: The bottom number says how many equal pieces to cut, the top number how many to give.
+- What it shows: The first piece decides all the others: one fourth is the piece that fits 4 times. The box is made to scale for the share.
 - Good for: naming a fraction of a whole, and a fraction of a fraction. Not for: fractions of 1 or more, bottom numbers over 6, adding or dividing fractions.
-- Hands: split, tap-each. The math as: fraction-pieces, area-model.
-- Rounds: `only` Cut the bar into equal rows and tap the rows to give: 3/4 of the bar, or 2/3 of the 3/4 that is yours.
+- Hands: slide, split, drag. The math as: fraction-pieces, area-model.
+- Rounds: `only` Slide the cutter to where the first piece ends: the bar is cut in pieces of that size. Drag the share down: 3/4 of the bar, or 2/3 of the 3/4 that is yours.
 - Game: Chocolate Bar: Equal Pieces: Know 1/b is one of b equal parts of a whole (`3.NF.A.1-1`)
 - Game: Chocolate Bar: A Fair Piece: Know a/b is a copies of 1/b (`3.NF.A.1-2`)
 - Game: Chocolate Bar: Part of a Part: Find a fraction of a whole number or fraction (`5.NF.B.4-1`)
@@ -1087,12 +1087,12 @@ Tip carts of gems onto place value tracks, drag full crates one track over, or s
 
 ## Egg Farm (`eggs`), grades 3, 4
 
-Share eggs fairly into nests, or pack them into boxes, and see if everything comes out even.
+Lead Granny Hen along the nests and she lays one egg in each, or fill egg boxes for the truck.
 
-- What it shows: Dividing is sharing among nests or filling boxes, and leftovers need a decision.
+- What it shows: One walk along the nests is one more each; one box takes a boxful away; leftovers need a decision.
 - Good for: first division as sharing or grouping, and what to do with leftovers. Not for: more than 24 eggs, answers over 6, dividing by more than 6.
-- Hands: share, group, add-one. The math as: equal-groups, counters.
-- Rounds: `share` Give every nest the same number of spots, then the eggs are shared out. `pack` Set out enough boxes for the eggs. With leftovers, `spare` says if they need one more box.
+- Hands: share, drag, group. The math as: equal-groups, counters.
+- Rounds: `share` Drag Granny Hen along the nests: one egg in each on every walk, until all have the same and none are left. `pack` Drag one box after the other under the eggs. With leftovers, `spare` says if they need one more box.
 - Game: Egg Farm: Fair Shares: Read 56 / 8 as sharing 56 into 8 equal groups (`3.OA.A.2-1`)
 - Game: Egg Farm: Fill the Boxes: Read 56 / 8 as how many groups of 8 are in 56 (`3.OA.A.2-2`)
 - Game: Egg Farm: Leftover Eggs: Interpret remainders in context (`4.OA.A.3-2`)
@@ -1110,12 +1110,12 @@ An elephant runs a mountain spa; weigh guests, fill tubs and share water, guess 
 
 ## Fence the Farm (`fence`), grade 3
 
-Buy just enough fence to go round a farm pen, or just enough grass to cover it.
+Pull a fence round a farm pen, or throw in one square of grass for every square inside.
 
-- What it shows: Fence goes round the outside, grass fills the inside: two different numbers for one pen.
-- Good for: telling perimeter from area on rectangles. Not for: pens over 8 wide or 5 tall, missing sides, L-shapes, fractions.
-- Hands: add-one. The math as: array, area-model.
-- Rounds: `around` Buy one fence piece for every step round the outside of a pen, in tens and ones. `inside` Buy one square of grass for every square inside a pen, in tens and ones.
+- What it shows: Fence is the way round, bent out of one straight line. Grass is every square inside, the hidden middle ones too.
+- Good for: telling perimeter from area on rectangles, counting unit squares, area as rows times columns. Not for: pens over 8 wide or 5 tall, missing sides, L-shapes, fractions.
+- Hands: draw, paint, slide, aim. The math as: area-model, array, ruler.
+- Rounds: `around` Pull a roll of fence round the pen step by step; later pull it off the roll first and watch it wrap round. `inside` Paint grass on every square of a pen; later load a truck with that many squares and watch it throw them in.
 - Game: Fence the Farm: All the Way Round: Find perimeter by adding side lengths (`3.MD.D.8-1`)
 - Game: Fence the Farm: Count the Squares: Count unit squares to find area (`3.MD.C.6-1`)
 - Game: Fence the Farm: Grass for the Pen: Multiply side lengths to find area in word problems (`3.MD.C.7-2`)
@@ -1149,12 +1149,12 @@ In a glass house full of tubes, how high the fizz stands is the fraction, drawn 
 
 ## Frog Hops (`frog`), grades 3, 6
 
-A frog takes equal jumps along numbered lily pads to land right on a fly.
+Drag a frog from pad to pad in equal jumps until he sits under the bug, then slurp. Mist hides the pads later on.
 
 - What it shows: Dividing asks how many equal jumps fit, or how big each jump must be.
 - Good for: missing factors, division as equal jumps, least common multiple. Not for: numbers over 40, jumps over 10, remainders, fractions.
-- Hands: aim, write, find. The math as: open-jumps, number-line, equal-groups.
-- Rounds: `hops` The number of jumps is given; set how big each jump must be to reach the fly. `jump` The size of a jump is given; set how many jumps reach the fly. `meet` Two frogs jump by different sizes; put a flag on the first pad both will land on.
+- Hands: drag, slide, swipe, find. The math as: open-jumps, number-line, equal-groups.
+- Rounds: `hops` The number of jumps is given; pull the first jump longer and the others copy it, until the last one lands under the bug. `jump` The size of a jump is given; drag the frog along, jump by jump, and stop him under the bug. `meet` Two frogs jump by different sizes; hop both until they share a pad for the first time.
 - Game: Frog Hops: Fill the Blank: Find the unknown in ? / 3 = 5 and 18 / ? = 3 (`3.OA.A.4-2`)
 - Game: Frog Hops: How Big a Jump?: Find the unknown factor in 8 x ? = 48 (`3.OA.A.4-1`)
 - Game: Frog Hops: How Many Jumps?: Solve 32 / 8 by finding 8 x ? = 32 (`3.OA.B.6-1`)
@@ -1162,12 +1162,12 @@ A frog takes equal jumps along numbered lily pads to land right on a fly.
 
 ## Garden Plots (`garden`), grade 3
 
-Plant a bed in equal rows, or buy exactly the seeds it needs and split it with a fence.
+Bunnies come to lunch, one for every row: pull the bed to size, or get the seeds ready and let them sow.
 
-- What it shows: Rows of the same size are times, and a big bed can be cut into two easier beds.
+- What it shows: Times is equal rows, one bunny for each. A big bed pulled apart is two easy facts added up.
 - Good for: multiplication as rows, facts to 6 × 9, splitting a fact in two. Not for: more than 6 rows or 9 in a row, division, missing factors.
-- Hands: build, add-one, split. The math as: array, equal-groups.
-- Rounds: `grow` Add rows and plants in a row until the bed is the one asked for, such as 3 rows of 4. `seeds` Buy a seed for every hole in tens and ones. A fence can cut the bed into two smaller beds.
+- Hands: slide, draw, split, aim. The math as: array, equal-groups, ten-frame.
+- Rounds: `grow` Pull the corner of a bed until it has the rows and the plants in a row asked for, such as 3 × 4. `seeds` Lead bunnies along the rows to sow; later put all the seeds on a tray of tens and watch. A fence can cut the bed.
 - Game: Garden Plots: Fence It: Use the distributive property (8 x 7 = 8 x 5 + 8 x 2) (`3.OA.B.5-3`)
 - Game: Garden Plots: Rows Of: Read 5 x 7 as 5 groups of 7 (`3.OA.A.1-1`)
 - Game: Garden Plots: Seed Count: Know facts for 3, 4, 6 using known facts (6 x 7 = 5 x 7 + 7) (`3.OA.C.7-2`)
@@ -1186,13 +1186,13 @@ A crowd of slimes runs through × and + gates to a bus with exactly enough seats
 
 ## Lemonade Stand (`lemonade`), grade 3
 
-Customers order drinks and treats with price tags, and the child rings up the total or the change on the till.
+Every cup takes the same number of lemons: sweep them out of the crate for all the cups together, pour, and everybody tastes.
 
-- What it shows: Several things at one price are equal groups, and a second row is a second small job.
-- Good for: equal-groups stories and two-step money stories. Not for: over 8 of a thing, prices over $9, totals over $99, cents, division.
-- Hands: add-one. The math as: equal-groups, money.
-- Rounds: `only` Ring up an order of one or two rows, each so many things at one price. `paid` The customer pays with a bill: find the cost, then ring up the change.
-- Game: Lemonade Stand: Ring It Up: Solve equal-groups problems (`3.OA.A.3-1`)
+- What it shows: So many cups with the same number in each: every cup fills in turn, and the last ones stay empty when you only add the two numbers.
+- Good for: equal-groups stories and two-step stories, with adding or taking away. Not for: over 8 cups in a row, over 9 in a cup, totals over 99, money, division.
+- Hands: swipe, pour, share. The math as: equal-groups, counters.
+- Rounds: `only` One or two rows of cups and treats, each takes so many lemons: sweep out the lemons for the whole order. `paid` The crate holds so many lemons (paid or have): the goat gets what the cups leave over.
+- Game: Lemonade Stand: Lemons for Every Cup: Solve equal-groups problems (`3.OA.A.3-1`)
 - Game: Lemonade Stand: Two-Part Orders: Choose the operations for each step (`3.OA.D.8-1`)
 
 ## Light Board (`lightboard`), grade 3
@@ -1232,23 +1232,23 @@ Your finger is a tiny mouse, and a herd of woolly mammoths runs from it into the
 
 ## Mountain Road (`hills`), grade 3
 
-A car parked on a hill rolls down to the nearest ten or hundred; guess the valley first.
+Drive a car full of goats to a number on a hilly road, then put hay in the muddy valley it will roll to.
 
-- What it shows: The halfway point is a hilltop, so a number rolls to the closer valley, and a tie rolls up.
-- Good for: rounding to the nearest ten or hundred. Not for: rounding to thousands or bigger, decimals, numbers over 9,000, numbers already round.
-- Hands: find, aim. The math as: number-line.
-- Rounds: `only` Tap one of five valleys for a number to round to, then let the car roll there.
+- What it shows: Halfway is a hilltop, so a number rolls down to the closer valley, and a tie gets pushed forward.
+- Good for: rounding to the nearest ten or hundred, and finding the two tens or hundreds around a number. Not for: rounding to thousands or bigger, decimals, numbers over 9,000, numbers already round.
+- Hands: steer, drag, aim. The math as: number-line.
+- Rounds: `only` Drive a car to a number on a hilly number line, then drag hay into the valley it will roll to and let go.
 - Game: Mountain Road: Nearest Hundred: Find the two tens or hundreds a number is between (`3.NBT.A.1-1`)
 - Game: Mountain Road: Nearest Ten: Use the halfway point to decide which is closer (`3.NBT.A.1-2`)
 
 ## Order Up (`kitchen`), grade 3
 
-A hungry customer orders a fraction, and the child covers the same amount of a pizza, a smoothie or a cake.
+Make 1/2 of a pizza, a glass or a cake hot; the guest eats it and breathes fire exactly that far, to toast a snack.
 
-- What it shows: The same amount of food has another name when it is cut into more pieces.
+- What it shows: The same amount of a dish has another name when it is cut into more pieces, and it sends the flame to the very same spot.
 - Good for: equal fractions with a model, and showing a fraction of a whole. Not for: dishes cut into over 10 parts, fractions over 1, adding fractions, bare number facts.
-- Hands: tap-each, pour. The math as: fraction-pieces, capacity.
-- Rounds: `only` Read the fraction on the order and cover that much of a dish cut into 2 to 10 equal parts.
+- Hands: paint, pour, match. The math as: fraction-pieces, capacity, number-line, bar-model.
+- Rounds: `only` Read the fraction on the order and lay peppers, pour or frost that much of a dish cut into 2 to 10 equal parts. The flame reaches as far as the dish was hot.
 - Game: Order Up: Same Amount: Generate simple equivalent fractions (1/2 = 2/4) with models (`3.NF.A.3-2`)
 
 ## Parrot and the Crew (`piratecrew`), grade 3
@@ -1320,12 +1320,12 @@ Bean plants grow by whole copies or by single leaves on the back of a giant tort
 
 ## Clean-Up Crew (`recycle`), grade 4
 
-Drag every marked piece of litter from the belt into the right bin, and a plant or animal comes back.
+The picnic is over and two hungry bins snap at the leftovers: carry each dish to the bin that wants it, and watch them eat or spit.
 
-- What it shows: Each piece belongs on one side of a rule, such as less than half or more than half.
-- Good for: comparing fractions with one half, or sorting number cards by one rule. Not for: working out an answer, more than 3 bins, more than 8 pieces.
-- Hands: sort, drag. The math as: fraction-pieces.
-- Rounds: `only` Sort 4 to 8 labels into 2 or 3 bins by any rule. peek: 'pie' lets a child see a fraction on a circle.
+- What it shows: A plate with a red line at half: the slices are laid round, and stop before the line or go past it.
+- Good for: comparing fractions with one half, or sorting number or word cards by one rule. Not for: working out an answer, more than 3 bins, more than 8 pieces, labels over 8 letters.
+- Hands: drag, sort. The math as: fraction-pieces.
+- Rounds: `only` Carry 4 to 8 pieces into 2 or 3 bins by any rule. Fractions are leftovers in dishes; peek: 'pie' adds the plate with the half line.
 - Game: Clean-Up Crew: Halfway Mark: Compare using a benchmark like 1/2 (`4.NF.A.2-2`)
 
 ## Crystal Cave (`crystalcave`), grades 4, 5
@@ -1445,35 +1445,35 @@ Turn the putter open to the angle a gopher calls, then putt at a hidden hole.
 
 ## Mirror Maze (`mirror`), grade 4
 
-Light the other half of a tile butterfly, or turn a laser until it makes the angle or lines asked for.
+Turn a beam of light and see what it does to Cubby, a square jelly who gets squeezed or leans back; lay rails for his wagon; light a butterfly's other wing.
 
-- What it shows: Folded on the mirror line, both halves land on each other; angles are checked against a square corner.
+- What it shows: Cubby is a square only at a square corner: smaller squeezes him, wider lets him lean back. Rails that are not parallel come together. Folded wings must match.
 - Good for: kinds of angle, parallel and perpendicular lines, mirror halves. Not for: reading degrees, turns finer than 15 degrees, wings over 4 rows by 3 tiles.
 - Hands: turn, paint. The math as: angle, flat-shape, transformation.
-- Rounds: `wing` Half of a butterfly of 2 to 4 rows is lit. Tap tiles so the other half mirrors it. `parallel` One laser leans at a fixed angle. Turn a second one until the two are parallel. `perp` One laser leans at a fixed angle. Turn a second one until they would cross at a square corner. `right` Turn one of two rays from a point until they make a right angle. `acute` Turn one ray to make any acute angle, or the biggest one with `edge`. `obtuse` Turn one ray to make any obtuse angle, or the smallest one with `edge`.
+- Rounds: `wing` Half of a butterfly of 2 to 4 rows is lit. Sweep a finger over the glass so the other half mirrors it. `parallel` One rail leans at a fixed angle. Turn a second one until the two are parallel and Cubby's wagon can roll on both. `perp` One beam leans at a fixed angle. Turn a second one until they cross at four square corners. `right` Turn one of two beams from a point until Cubby between them is a real square: a right angle. `acute` Turn one beam to make any acute angle, or the biggest one with `edge`. `obtuse` Turn one beam to make any obtuse angle, or the smallest one with `edge`.
 - Game: Mirror Maze: Kinds of Angle: Draw right, acute, obtuse angles (`4.G.A.1-2`)
 - Game: Mirror Maze: The Other Wing: Identify lines of symmetry (`4.G.A.3-1`)
 - Game: Mirror Maze: Twin Lasers: Draw perpendicular and parallel lines (`4.G.A.1-3`)
 
 ## Mystery Machine (`machine`), grades 4, 6
 
-Feed numbers to a machine with a hidden rule, read the table, then crack the rule.
+Feed cups of beans to Gulp, a hungry machine with a hidden rule. Frogs or ducklings jump out, and the child lays the pads or builds a second machine.
 
-- What it shows: One rule turns every number that goes in into the number that comes out.
+- What it shows: One rule turns every number that goes in into the number that comes out: so many for every bean, and always the same extra.
 - Good for: input and output tables, rules with times and plus. Not for: minus or divide rules, times or plus over 9, answers over 99, fractions.
-- Hands: find, write. The math as: function-machine, table.
-- Rounds: `q` Feed the machine, read its table, then dial what comes out for a new number. `find` Feed the machine, then build its rule on two dials, times and plus. Write find: 'rule'.
+- Hands: drag, slide, build. The math as: function-machine, table.
+- Rounds: `q` Drag cups into the machine, read the board, then pull out rows of lily pads (times) and extra pads (plus) for a new cup. `find` Drag cups into the machine, then build a second one that does the same: pipes that split (times), a tube of extras (plus). Write find: 'rule'.
 - Game: Mystery Machine: Build the Rule: Write an equation relating two variables (`6.EE.C.9-2`)
 - Game: Mystery Machine: Crack the Rule: Use input-output tables (`4.OA.C.5-3`)
 
 ## Pit Stop (`pitstop`), grade 4
 
-At every pit stop, bolt on the tires that fit the rule and pump just the right fuel to gain a place.
+Roll the tires that fit the rule onto a race car that grows longer with every one, then drop it off the jack and pull in just the right fuel to gain a place.
 
-- What it shows: Some numbers on the rack belong to the rule and some do not, and the next one can be worked out.
+- What it shows: A multiple of 6 is made of whole sixes: on Go every tire shows how many are in it, and one that is not goes flat.
 - Good for: picking all multiples or factors, or any number rule plus one answer. Not for: more than 6 numbers to pick from, fractions, fuel over 30 without setting tank.
-- Hands: tap-each, slide. The math as: number-line.
-- Rounds: `only` Two jobs at once: tap every tire that fits the rule and slide the pump to one number. Both must be right.
+- Hands: drag, sort, slide. The math as: number-line.
+- Rounds: `only` Roll every tire that fits the rule onto the car. With `fuel` a second job follows: drop the car and fill the pipe to one number.
 - Game: Pit Stop: Multiples: Know a number is a multiple of each of its factors (`4.OA.B.4-2`)
 
 ## Pixel Pets (`pixelpets`), grades 4, 5
@@ -1491,12 +1491,12 @@ Light bars and pixels on a 10 by 10 screen, and the lit pixels hop together into
 
 ## Pizza Party (`pizza`), grades 4, 5
 
-Cut pizzas, deal the slices to friends, and see if everyone gets the same with nothing left over.
+Roll the wheel to cut the pizzas, pull the pan past your friends, and leave no slice for the gull.
 
 - What it shows: 3 pizzas for 4 friends is 3/4 each: a fraction is a division you can eat.
 - Good for: fractions as fair shares, a fraction of many, and dividing by a unit fraction. Not for: over 5 pizzas shared, over 8 friends sharing, adding fractions, unlike denominators.
-- Hands: split, share, add-one. The math as: fraction-pieces, equal-groups.
-- Rounds: `share` Set the cuts for each pizza and the slices for each friend so that 1 to 5 pizzas are shared fairly by 2 to 8 friends. `eat` Every friend eats the same fraction of a pizza. Order just enough pizzas, a whole number up to 10. `feed` Pizzas are cut in equal slices, one slice each. Say how many friends can eat, up to 16.
+- Hands: split, share, drag, slide. The math as: fraction-pieces, equal-groups.
+- Rounds: `share` Roll the pizza wheel to cut 1 to 5 pizzas into equal slices, then pull the pan past 2 to 8 friends so everyone gets the same and nothing is left. `eat` Every friend eats the same fraction of a pizza. Pull just enough pizzas out of the oven, a whole number up to 10. `feed` Pizzas are cut in equal slices, one slice each. Pull in a line of friends, one for every slice, up to 16.
 - Game: Pizza Party: Fractions Are Division: Know a/b = a / b (`5.NF.B.3-1`)
 - Game: Pizza Party: How Many Pizzas?: Solve word problems multiplying a fraction by a whole number (`4.NF.B.4-3`)
 - Game: Pizza Party: One Slice Each: Divide a whole number by a unit fraction (4 / 1/5) (`5.NF.B.7-2`)
@@ -1518,23 +1518,23 @@ Doctor Crumb, a hamster with wild hair, loads lenses into an old movie ray to ma
 
 ## Smoothie Bar (`smoothie`), grades 4, 5
 
-Two pours of smoothie go into one tall jug, and the child finds marks that land right on the top.
+The same marks run across two glasses: pull the cord until they fit both pours, hang a swimmer where the top will be, and pour.
 
-- What it shows: Pieces must be the same size before you can count them, so the jug needs marks that fit both pours.
+- What it shows: Pieces must be the same size before you can count them: marks that make both glasses smile fit both pours.
 - Good for: adding two fractions with like or unlike bottom numbers. Not for: sums over 1, common bottom numbers over 12, subtracting, mixed numbers, three fractions.
-- Hands: split, slide, pour. The math as: fraction-pieces, capacity.
-- Rounds: `only` Change the marks on the jug and slide the clip to the top of the two pours; later guess first, then pour.
+- Hands: split, slide, aim, pour. The math as: fraction-pieces, capacity.
+- Rounds: `only` Pull the marks until they fit both glasses, hang the swimmer on the mark where the top of both pours will be, then pour: it floats, goes under or falls.
 - Game: Smoothie Bar: Mix Two Sizes: Add and subtract with unlike denominators (`5.NF.A.1-2`)
 - Game: Smoothie Bar: Same Size Pours: Add and subtract as joining and separating parts of the same whole (`4.NF.B.3-1`)
 
 ## Snail Trail (`snail`), grade 4
 
-Garden racers move along a path from 0 to 1, by big hops of a tenth and small steps of a hundredth.
+Pull the chewing gum nose of a snail along a path from 0 to 1, and its donut shell rolls after it.
 
-- What it shows: Tenths are big hops and hundredths are small steps, so more digits does not mean further.
+- What it shows: One tenth is a big stone and one hundredth a tiny pebble in it, so 0.3 is far away and 0.03 is hardly a step.
 - Good for: placing and comparing tenths and hundredths, fractions over 10 or 100 as decimals. Not for: decimals over 1, thousandths, adding decimals, other fractions.
-- Hands: slide, find, aim. The math as: number-line.
-- Rounds: `go` Move a racer to a decimal from 0.01 to 0.99. show: 'fraction' writes it as tenths or hundredths. `race` Give the prize to the racer whose decimal goes furthest, out of 3 or 4. ends: true asks for last place too.
+- Hands: slide, aim, measure. The math as: number-line, place-value.
+- Rounds: `go` Pull the nose over ten stones (0.1) and, in a magnifying glass, over the ten pebbles of one stone (0.01), to a decimal from 0.01 to 0.99. show: 'fraction' writes it as tenths or hundredths. `race` Pull each of 3 or 4 noses as far as its decimal says; the longest gets the prize, then they race to their real places. ends: true gives the last one a bed.
 - Game: Snail Race: Who Goes Furthest?: Compare decimals to hundredths by size (`4.NF.C.7-1`)
 - Game: Snail Trail: Find the Leaf: Place decimals on a number line (`4.NF.C.6-2`)
 - Game: Snail Trail: Fraction Cards: Write tenths and hundredths as decimals (`4.NF.C.6-1`)
@@ -1552,23 +1552,23 @@ Turn a giant snow globe with cards, so a penguin slides home or a little door st
 
 ## Sticker Shop (`stickers`), grade 4
 
-Pack a box with hundreds, strips of ten and single stickers, enough for a row of equal sheets.
+The cows lost their spots. Pull strips of ten and single stickers off the rolls, enough for every cow.
 
-- What it shows: Ten singles snap into a strip, so carrying a ten can be seen.
-- Good for: one digit times two or three digits with place value. Not for: two-digit times two-digit, more than 6 sheets, products over 999, decimals.
-- Hands: add-one, build. The math as: equal-groups, place-value.
-- Rounds: `parts` Keep two piles apart, strips and singles, so 4 × 23 is seen as 80 + 12. `sheets` Add hundreds, tens and ones until the box holds 2 to 6 sheets of 11 to 399.
+- What it shows: Every cow gets the same strips and singles, and ten singles snap into one more strip.
+- Good for: one digit times two or three digits with place value. Not for: two-digit times two-digit, more than 6 cows, products over 999, decimals.
+- Hands: slide, drag, build. The math as: equal-groups, place-value.
+- Rounds: `parts` Pull a row of strips and a row of singles for all cows, so 4 × 23 is seen as 80 + 12. `sheets` Pull hundreds, strips and singles off the rolls until 2 to 6 cows can have 11 to 399 stickers each.
 - Game: Sticker Shop: Pack the Box: Multiply up to 4-digit by 1-digit using place value (`4.NBT.B.5-1`)
 - Game: Sticker Shop: Two Piles: Connect partial products to the area model (`4.NBT.B.5-3`)
 
 ## Tiny House (`tiny`), grades 4, 7
 
-Tiny people under the floor copy the things of the big house, some number of times smaller.
+Gran lives upstairs, a tiny family under her floor: pull a tiny copy to size, or lay the plan end to end.
 
 - What it shows: 5 times as long means five copies end to end, not 5 more.
 - Good for: times as many or as long, and real lengths from a scale. Not for: areas, fraction scales, scales over 10, big things over 99 long.
-- Hands: add-one, build. The math as: bar-model, equal-groups, scale-drawing.
-- Rounds: `real` The big thing is so many times as long as the tiny one. Build the tiny copy block by block. Big length up to 30. `tiny` The tiny drawing has a length and a scale. Set the real length with tens and ones, up to 99.
+- Hands: slide, drag, build, measure. The math as: bar-model, equal-groups, scale-drawing.
+- Rounds: `real` A big thing is so many times as long as the tiny one. Pull the tiny one to size, copies march along the big one. `tiny` The plan has a length and a scale. Carry copies of the plan upstairs, end to end, until the real length is there.
 - Game: Tiny House: The Real Size: Find actual lengths from a scale drawing (`7.G.A.1-1`)
 - Game: Tiny House: Times Smaller: Read 35 = 5 x 7 as '35 is 5 times as many as 7' (`4.OA.A.1-1`)
 
@@ -1579,7 +1579,7 @@ A sea turtle as big as a bus leaps along a rope of buoys that is an even number 
 - What it shows: Big hops and small hops on one even line reach the answer, and 75 minutes is 1 hour and 15 more.
 - Good for: time, money and measurement stories shown on a number line. Not for: times not on five minutes, answers over four digits, thirds or fifths.
 - Hands: slide, write. The math as: number-line, open-jumps, double-line, timeline.
-- Rounds: `time` Hop hours and minutes on from a clock time (`plus`) or back (`minus`), then write the new time. `have` Start at a big unit and hop back the small ones (`less`), or change a mixed measure to small units (`go`), then write it. `each` Stretch one hop to its size in halves or quarters, hop up to 12 times, then write the total, or count hops to `fill` a whole.
+- Rounds: `time` Hop hours and minutes on from a clock time (`plus`) or back (`minus`), then write the new time. Round 1: `write: false`, the clock runs along by itself and `trap` is a time other hops reach. `have` Start at a big unit and hop back the small ones (`less`), or change a mixed measure to small units (`go`), then write it. `each` Stretch one hop to its size in halves or quarters, hop up to 12 times, then write the total, or count hops to `fill` a whole. Round 1: `sized: true, write: false` (only hop), round 2: `write: false`. `pic` puts the thing on every hop.
 - Game: Turtle Trek: Big Units, Small Units: Solve problems with distance, time, volume, mass, and money (`4.MD.A.2-1`)
 - Game: Turtle Trek: Equal Hops: Solve problems with fractions or decimals of units (`4.MD.A.2-2`)
 - Game: Turtle Trek: Hop the Clock: Show measurements on a number line (`4.MD.A.2-3`)
@@ -1611,12 +1611,12 @@ Lay singing worms on a log; each worm is as long as its fraction and must fill t
 
 ## Aquarium (`tank`), grade 5
 
-Build a tank for a sea friend cube by cube, or buy a cube of water for every cube in it.
+A glass tank of cubes for a whole family of sea friends: pull it to size, or pull its layers apart, and one friend moves into every cube.
 
-- What it shows: Volume is the number of cubes that fill a box, hidden ones too: wide times deep times tall.
+- What it shows: Volume is the number of cubes that fill a box, hidden ones too: somebody lives in every cube, so wide times deep times tall is how many can move in.
 - Good for: volume of a box with unit cubes. Not for: boxes bigger than 5 by 4 by 5, fractions, other solids, surface area.
-- Hands: build, add-one. The math as: unit-cubes, solid.
-- Rounds: `room` Set how wide, deep and tall a tank is so it holds a given number of cubes; any fit is right. `count` Count all the cubes of a full tank, hidden ones too, and buy that many in tens and ones.
+- Hands: slide, build, group. The math as: unit-cubes, solid.
+- Rounds: `room` Pull a glass tank wide, deep and tall until it has a cube for each of a given number of friends; any fit is right. `count` Pull the layers of a tank apart, count every cube, hidden ones too, and pull a net over that many friends.
 - Game: Aquarium: Build the Tank: Pack a prism and show V = l x w x h (`5.MD.C.5-1`)
 - Game: Aquarium: Count the Water: Know volume is the number of unit cubes that fill a solid (`5.MD.C.3-2`)
 
@@ -1633,12 +1633,12 @@ A secret agent in a cardboard box dashes past museum searchlights along the plan
 
 ## City Driver (`drive`), grade 5
 
-Drive a taxi block by block across a town grid to the corner a passenger names, like (3, 1).
+Steer a taxi with a finger along the streets of a town grid to the corner a passenger names, like (3, 1).
 
-- What it shows: The first number goes across and the second goes up, so (3, 1) is not (1, 3).
+- What it shows: Blue blocks go across and pink blocks go up, so (3, 1) is 3 blue and 1 pink, not (1, 3).
 - Good for: finding a point from its two coordinates in the first quadrant. Not for: negative coordinates, numbers over 6, points with equal numbers, drawing lines or shapes.
 - Hands: steer. The math as: coordinate-grid.
-- Rounds: `only` Drive from a start corner to the goal corner on a grid of 4 to 7 corners a side, then drop off.
+- Rounds: `only` Steer the taxi from a start corner to the goal corner on a grid of 4 to 7 corners a side, then drop off.
 - Game: City Driver: Across, Then Up: Graph points in the first quadrant (`5.G.A.2-1`)
 
 ## Constellation (`constellation`), grade 5
@@ -1676,7 +1676,7 @@ Pack, lift and join clear ice in unit cubes to build a palace for a yeti queen.
 - What it shows: Cubes fill a room to the top while flat squares only cover its floor; layers show the hidden cubes.
 - Good for: first volume lessons: unit cubes, cubic units, two rooms joined. Not for: sides over 5, fractions, surface area, shapes that are not boxes.
 - Hands: build, swipe, slide, split, add-one, find. The math as: unit-cubes, solid, flat-shape, ruler, part-whole.
-- Rounds: `unit` Stretch a sheet of ice until it is 1 wide, 1 deep and 1 tall: one unit cube. `fill` Pick cubes, not flat squares, and pack a glass room, sides 1 to 5, to the top. `floor` Pick flat squares and cover only the floor of the room: area, not volume. `count` Lift the layers apart and send in one penguin for every cube, 30 cubes at most. `label` Pick the cm, inch or foot stick, pull it into a square and then a cube to name the cubic unit. `join` Stretch two rooms over an L-shaped palace with no cube in both, then slide to the total.
+- Rounds: `unit` Stretch a sheet of ice until it is 1 wide, 1 deep and 1 tall: one unit cube. `fill` Pick cubes, not flat squares, and pack a glass room, sides 1 to 5, to the top. `floor` Pick flat squares and cover only the floor of the room: area, not volume. `count` Lift the layers apart and send in one penguin for every cube, 30 cubes at most. `label` Pick the cm, inch or foot stick, pull it into a square and then a cube to name the cubic unit. `join` Stretch two rooms over an L-shaped palace with no cube in both, then slide to the total. Round 1: `built: true, sum: false` (one room stands, the palace adds up). Round 2: `sum: false`. `rooms` names the two rooms.
 - Game: Ice Palace: Fill the Room: Know a unit cube has one cubic unit of volume (`5.MD.C.3-1`)
 - Game: Ice Palace: Penguin Movers: Count unit cubes to find volume (`5.MD.C.4-1`)
 - Game: Ice Palace: Stretch the Stick: Use cubic cm, in, ft (`5.MD.C.4-2`)
@@ -1684,24 +1684,24 @@ Pack, lift and join clear ice in unit cubes to build a palace for a yeti queen.
 
 ## Jelly Tower (`jelly`), grades 5, 8
 
-Pour equal layers of jelly into molds of any base and fill in how much the mold holds.
+Fill a pan with cubes for one layer, pour it into the mold once for every layer, lift the mold and bounce.
 
 - What it shows: Volume is one layer, as big as the base, times the number of layers.
 - Good for: volume of boxes, prisms and cylinders as base times height. Not for: cones, spheres, fractions, volumes over 99, more than 9 layers.
-- Hands: pour, write. The math as: solid, unit-cubes, circle.
-- Rounds: `base` A box with a rectangle base; pour the layers and fill in the cubes. `area` A mold with an odd base whose area is given; pour the layers and fill in the volume. `tri` A mold with a triangle base, half of base times height; pour and fill in the volume. `cyl` A round mold with its radius or the way across; fill in the number that goes with π.
+- Hands: pour, group, build. The math as: solid, unit-cubes, equal-groups, circle.
+- Rounds: `base` A box mold: put one layer of cubes in the pan, pour it once for every layer, lift the mold. `area` A mold with an odd base whose squares are given: that many cubes in the pan, poured once for every layer. `tri` A cake slice mold, half of base times height: fill the pan for one layer and pour once for every layer. `cyl` A round mold with its radius or the way across: every drop in the pan is worth π, poured once for every layer.
 - Game: Jelly Tower: Any Base: Apply V = l x w x h and V = B x h (`5.MD.C.5-2`)
 - Game: Jelly Tower: Layer by Layer: Pack a prism and show V = l x w x h (`5.MD.C.5-1`)
 - Game: Jelly Tower: Round Molds: Use V = (pi)r^2h for cylinders (`8.G.C.9-1`)
 
 ## Level the Towers (`towers`), grades 5, 6
 
-Friends built block towers of different heights; even them out for the mean, or line them up for the middle one.
+Beavers in hard hats carry block towers; share the blocks until all carry the same, or crown the one in the middle.
 
-- What it shows: The mean is the height when all blocks are shared evenly, and the median is the middle one in order.
+- What it shows: The mean is what everybody has when all blocks are shared evenly, and the median is the one left when the ends pair off.
 - Good for: mean as a fair share and the median. Not for: heights over 9, more than 7 towers, means that are not whole, mode.
-- Hands: slide, order. The math as: bar-graph, counters.
-- Rounds: `towers` Move a level line until the blocks above it exactly fill the holes under it: the mean. `line` Tap 3, 5 or 7 towers from shortest to tallest; the crown lands on the median.
+- Hands: share, drag, slide, order, aim. The math as: bar-graph, counters.
+- Rounds: `towers` Carry blocks from tall towers to short ones until every beaver has the same: the mean. With call: true the child first pulls a laser line to the height all towers will have, then the blocks fly. `line` Carry 3, 5 or 7 beavers into a line, shortest to tallest, and crown the middle one; then the ends sit down in pairs until one is left: the median.
 - Game: Level the Towers: Even It Out: Use operations to answer questions about the data (`5.MD.B.2-2`)
 - Game: Level the Towers: Fair Share: Find the mean as a fair share (`6.SP.A.3-3`)
 - Game: Level the Towers: The Middle One: Find median, mean, IQR, and mean absolute deviation (`6.SP.B.5-3`)
@@ -1731,12 +1731,12 @@ Build a wooden marble machine that sends on a fraction of the marbles, then pick
 
 ## Museum Heist (`heist`), grades 5, 6
 
-A goofy crew sneaks a painting back into the museum by opening the laser gates of a sum in the right order.
+Pull a crew member on a rubber rope down onto the laser beams of a sum, two numbers become one, and the sleepy vault door yawns open for the right number.
 
-- What it shows: Every operation is a gate, and doing one makes the sum shorter: brackets, then × and ÷, then + and −.
+- What it shows: Every sign is a beam between two numbers, and putting it out makes them one: brackets, then × and ÷, then + and −.
 - Good for: order of operations with + − × ÷ and brackets. Not for: exponents, letters, more than 3 operations, steps that are not whole numbers.
-- Hands: order, find. The math as: expression-tiles.
-- Rounds: `only` Tap the 2 or 3 signs of a sum in the right order, each is worked out at once, and the vault opens on the true value.
+- Hands: drag, order, find. The math as: expression-tiles.
+- Rounds: `only` Pull the crew down to the 2 or 3 signs of a sum in the right order. Each one is worked out at once and its two numbers slide together. Any other order wakes the door up.
 - Game: Museum Heist: Brackets First: Evaluate expressions with grouping symbols (`5.OA.A.1-2`)
 - Game: Museum Heist: Times Before Plus: Use order of operations, including exponents (`6.EE.A.2-4`)
 
@@ -1801,12 +1801,12 @@ Film a lump of clay that crosses tiles in small steps, where every snap of the c
 
 ## Wand Shop (`wand`), grades 5, 6
 
-Pay for magic school supplies, or count out change, with coins worth 1, 0.1 and 0.01.
+Pull strings of gold, silver and copper coins into their lanes. Ten small ones fuse into a bigger one, and the paid wand turns the beard of the shopkeeper into something silly.
 
-- What it shows: Ones go with ones, tenths with tenths and hundredths with hundredths, because each has its own coin.
+- What it shows: Ones go with ones, tenths with tenths and hundredths with hundredths, because each has its own lane, and ten of one make one of the next.
 - Good for: adding two decimals, and change from a whole number. Not for: amounts over 9.99, more than two prices, thousandths, multiplying.
-- Hands: add-one. The math as: money, place-value.
-- Rounds: `paid` Tap coins to count out the change from one price up to the whole number that was handed over. `buy` Tap gold, silver and copper coins to pay the total of one or two prices.
+- Hands: slide, swap. The math as: money, place-value, ten-frame.
+- Rounds: `paid` The price lies on the counter as coins. Pull up copper, silver and gold until every ten fuses and it says 5.00; what was added is the change. Later the price joins in only at the end. `buy` Pull strings of coins into the lanes for ones, tenths and hundredths to pay for one or two things. Ten in a lane fuse into one bigger coin.
 - Game: Wand Shop: Count the Change: Add and subtract multi-digit decimals (`6.NS.B.3-1`)
 - Game: Wand Shop: Pay for Both: Add and subtract decimals (`5.NBT.B.7-1`)
 
@@ -1927,12 +1927,12 @@ Plan a fireworks show on a lake, press play, and see if the bursts land on the b
 
 ## Gift Wrap (`giftwrap`), grades 6, 7
 
-A box has to be wrapped, and the child buys just enough paper squares for all six faces.
+Shy gifts are alive in their boxes: cut patterned paper with scissors until no eyes look out of any side.
 
-- What it shows: A box has six faces in three pairs, and the hidden ones need paper too.
+- What it shows: A box has six sides in three pairs of twins; each sheet is as many squares as its side.
 - Good for: surface area of a rectangular box, from a net or folded. Not for: sides over 6, over 99 squares, volume, cylinders, triangular prisms, fractions.
-- Hands: add-one. The math as: net, solid.
-- Rounds: `only` Read the box (long, wide, tall, 1 to 6 each) and dial how many paper squares cover the outside.
+- Hands: drag, measure, turn. The math as: net, solid, area-model.
+- Rounds: `only` Pull the scissors to a sheet that fits each side (long, wide, tall, 1 to 6 each), turn the box and find the bare twins.
 - Game: Gift Wrap: Cover Every Face: Find surface area from nets (`6.G.A.4-2`)
 - Game: Gift Wrap: The Faces You Cannot See: Find surface area of prisms and cylinders (`7.G.B.6-3`)
 
@@ -2014,24 +2014,24 @@ Pack stickers and pins into matching bags for a band until nothing is left on th
 
 ## Mystery Lunchbox (`lunchbox`), grade 6
 
-Every pink lunchbox hides the same number of treats, called x, with loose treats lying next to the boxes.
+A lunch stand on a windy pier: every red lunchbox hides the same number of treats, called x, and the customers are gulls who stare when they get nothing.
 
-- What it shows: x is how many treats one closed box holds, so boxes and loose treats are counted apart.
+- What it shows: x is how many treats one closed box holds, so boxes and loose treats are packed apart, and one gull eats one treat.
 - Good for: like terms, the distributive property, and putting a number in for x. Not for: negative terms, exponents, two letters, fractions, over 9 boxes, solving for x.
-- Hands: add-one, write. The math as: expression-tiles, equal-groups.
-- Rounds: `only` Push 2 or 3 trays together and build one label for them all, such as 3x + 5. `times` Two to four friends each get the same tray: build the label for all of it, 3(x + 2) = 3x + 6. `boxes` The boxes open and each holds x: dial how many treats there are in all, as in 3x + 2 with x = 4.
+- Hands: drag, slide, group, sort. The math as: expression-tiles, equal-groups.
+- Rounds: `only` Pack one tray for 2 or 3 orders: carry the boxes and the loose treats to their own lanes until it reads 3x + 5. `times` Two to four gulls each want the same order: pull boxes and loose treats onto one tray for all of them, 3(x + 2) = 3x + 6. `boxes` Seat one gull for every treat on ropes of ten, as in 3x + 2 with x = 4, then the boxes pop open and feed them.
 - Game: Mystery Lunchbox: One Label: Combine like terms (y + y + y = 3y) (`6.EE.A.3-2`)
 - Game: Mystery Lunchbox: Open the Boxes: Evaluate expressions and formulas for given values (`6.EE.A.2-3`)
 - Game: Mystery Lunchbox: The Same for Everyone: Apply the distributive property (3(2 + x) = 6 + 3x) (`6.EE.A.3-1`)
 
 ## Paint Shop (`mixer`), grade 6
 
-Mix two paints scoop by scoop until a bigger or smaller pot has the very same color as the sample jar.
+Tip two real paint cans over a pot, scoop by scoop, until the mix is exactly the color that hides Norman the chameleon.
 
 - What it shows: Full batches of the recipe keep the color, and adding the same amount to both paints changes it.
 - Good for: equivalent ratios and finding a missing value in a ratio table. Not for: more than 16 scoops of a paint, three parts, fractions, percents, unit rates.
-- Hands: add-one, pour, find. The math as: ratio-table, equal-groups.
-- Rounds: `make` One paint of the new pot is given. Add scoops of both until the color fits the recipe. `pick` Three closed tins show their scoops. Tap the one that will match the sample. Never the last round.
+- Hands: pour, group, drag, find. The math as: ratio-table, equal-groups.
+- Rounds: `make` One paint of the new pot is given. Tip in scoops of both, stir with a finger, and paint the wall in the recipe's color. `pick` Three closed tins. A lifted tin lines its scoops up in batches; put the one that matches the recipe on the wall. Never the last round.
 - Game: Paint Shop: Same Color, Bigger Pot: Make tables of equivalent ratios and find missing values (`6.RP.A.3-1`)
 
 ## Paper Plane Lab (`planelab`), grades 6, 7
@@ -2047,12 +2047,12 @@ Throw paper planes, watch the landings pile up as a dot plot, and decide what to
 
 ## Penalty Kicks (`shootout`), grade 6
 
-Tap the right answer hanging in the goal to aim, then kick the ball past a diving keeper.
+Walk a pair of boots along the grid from the ball to where the goal will pop up, then the kick flies exactly that far.
 
-- What it shows: A distance across zero is two parts: from one point to zero, then on to the other point.
-- Good for: quick questions with one short answer, such as distances across zero. Not for: no graph is drawn; answers must be short; nothing to build or measure.
-- Hands: aim, find. The math as: number-line.
-- Rounds: `only` Read a question, tap one of 4 to 6 answers in the goal, then kick. The keeper saves the common slip.
+- What it shows: The way across zero is two parts: the paces to zero, then the paces past it. On one side of zero it is what is left.
+- Good for: distance between two points that share one coordinate, across zero or on one side of it. Not for: slanted distances, coordinates over 12, paths of more than 18 paces.
+- Hands: drag, measure, aim. The math as: coordinate-grid, number-line.
+- Rounds: `from` Walk from one point to another, pace by pace, and kick the ball that far. The slip lands in the keeper's gloves. `q` Any short question: pull the ball toward one of 4 to 6 answers in the goal. The keeper saves the slip.
 - Game: Across the Axis: Penalty Kicks: Find distances between points with the same x or y (`6.NS.C.8-2`)
 
 ## Podcast Poll (`podpoll`), grade 6
@@ -2088,19 +2088,19 @@ Draw a winding light strip so the pulse racing along it reaches the lamp exactly
 
 - What it shows: Distance is speed times time, so equal strips do not fire together when speeds differ.
 - Good for: unit rates and constant speed, also from fractions. Not for: strips over 32 meters, more than 8 beats, answers that are not whole, graphs.
-- Hands: draw, aim. The math as: ruler, ratio-table.
-- Rounds: `only` Find the speed of 1 or 2 pulses and draw a strip that is speed times beats long.
+- Hands: draw, aim. The math as: ruler, ratio-table, fraction-pieces.
+- Rounds: `only` Find how far 1 or 2 pulses run in one beat (drop 1 asks just that), then draw a strip that is speed times beats long.
 - Game: Pulse Crew: On the Drop: Solve unit price and constant speed problems (`6.RP.A.3-3`)
 - Game: Pulse Crew: Split Second: Compute unit rates from ratios of fractions (`7.RP.A.1-1`)
 
 ## Quilt Shop (`snip`), grade 6
 
-Snip a corner off a slanted patch and slide it over, or give a triangle its twin, then count the cloth.
+Cut a slanted patch and slide its corner over, or swing a triangle's twin round a pin, then pull just as much new cloth off the roll for a very large dog.
 
 - What it shows: A slanted patch is a rectangle in disguise, and a triangle is half of a slanted patch.
-- Good for: the area of parallelograms and triangles from base and straight-up height. Not for: trapezoids, circles, bases over 10, heights over 8, areas that are not whole.
-- Hands: split, slide, write, build. The math as: area-model, flat-shape.
-- Rounds: `para` Find how many squares of cloth a parallelogram takes: snip, slide, then base × height. `tri` Find how many squares a triangle takes: half of base × height. With peak 0 it is a right triangle.
+- Good for: the area of parallelograms and triangles from base and straight-up height. Not for: trapezoids, circles, bases over 10, heights over 8, leans over 4, areas that are not whole.
+- Hands: split, slide, turn, build. The math as: area-model, flat-shape.
+- Rounds: `para` Find how many squares of cloth a parallelogram takes: cut down the height, slide the corner over, pull new cloth base wide and height tall. `tri` Find how many squares a triangle takes: swing its twin round a pin, pull base × height of new cloth, cut it in half. With peak 0 it is a right triangle.
 - Game: Quilt Shop: Mixed Patches: Find area of right triangles as half a rectangle (`6.G.A.1-1`)
 - Game: Quilt Shop: Slanted Patches: Find area of parallelograms, trapezoids, and polygons by decomposing (`6.G.A.1-3`)
 - Game: Quilt Shop: Triangle Patches: Find area of any triangle with base and height (`6.G.A.1-2`)
@@ -2112,7 +2112,7 @@ Every ride in the park has a rule like h ≥ 48; set it, light it on the track a
 - What it shows: The border may or may not get in, and dividing by a negative turns the sign.
 - Good for: writing, graphing, reading and solving inequalities. Not for: two inequalities at once, x on both sides, tracks over 14 steps, fractions.
 - Hands: slide, flip, find, match. The math as: number-line, equation, ruler, bar-model.
-- Rounds: `words` Graph the rule of a story, then hang the words at most, at least, more than or less than. `sign` Turn words such as at least 48 into a rule: set the number, turn the sign, add or equal. `many` Fill 3 to 5 seats with numbers that pass, also with decimals between two whole numbers. `track` Graph a rule on a number line: move the ring, fill or open it and turn the light. `solve` Play move cards until x is alone, and turn the sign when you divide by a negative.
+- Rounds: `words` Graph the rule of a story, then hang the words at most, at least, more than or less than. One new job a round: `hands: ['post']` (the words hang already), `['post', 'words']`, `['post', 'ring', 'words']`, then leave `hands` out. `sign` Turn words such as at least 48 into a rule: set the number, turn the sign, add or equal. `many` Fill 3 to 5 seats with numbers that pass, also with decimals between two whole numbers. `track` Graph a rule on a number line: move the post, fill or open its ring and turn the light. `hands: ['post']` leaves only the post to set (round 1), `['post', 'ring']` comes next. `solve` Play move cards until x is alone, and turn the sign when you divide by a negative.
 - Game: Ride Gate: Endless Riders: Know an inequality has infinitely many solutions (`6.EE.B.8-2`)
 - Game: Ride Gate: Light the Track: Graph inequalities on a number line (`6.EE.B.8-3`)
 - Game: Ride Gate: Mirror Line: Solve px + q > r (`7.EE.B.4-3`)
@@ -2126,7 +2126,7 @@ In a night arena two teams' numbers stand on one line, and the child decides if 
 - What it shows: How far apart two centers are means little until you count it in spreads.
 - Good for: comparing two groups by center and spread: median, IQR, mean, MAD. Not for: mode, standard deviation, choosing a sample, data lists over 9 numbers a team.
 - Hands: slide, add-one, order, find, drag, share, balance, swipe. The math as: dot-plot, number-line, box-plot, scale-balance, open-jumps, bar-graph.
-- Rounds: `overlap` Pull both hills as wide as their spread, then call it: mixed a little or a lot. `jump` Set the stride to one MAD, then jump from mean to mean and count the MADs (whole or half, 5 at most). `award` Slide a flag to the middle of nine players in each team, then give a trophy for higher and one for steadier. `again` Play rematches of the same two teams, then crown a team or call it too close. `rope` Slide the pole to the mean of 4 to 6 numbers, then share all the rope equally: that is the MAD. `fold` Swipe 8 mixed numbers into order, then box the middle half: the IQR.
+- Rounds: `overlap` Pull both hills as wide as their spread, then call it: mixed a little or a lot. `jump` Set the stride to one MAD, then jump from mean to mean and count the MADs (whole or half, 5 at most). `award` Slide a flag to the middle of nine players in each team, then give a trophy for higher and one for steadier. `again` Play rematches of the same two teams, then crown a team or call it too close. `rope` Slide the pole to the mean of 4 to 6 numbers (`only: 'mean'` stops there), then share all the rope equally: the MAD. `fold` Swipe 8 mixed numbers into order (`lined: true` skips that), then box the middle half: the IQR.
 - Game: Rivals: Mixed or Clear: Judge overlap of two distributions (`7.SP.B.3-1`)
 - Game: Rivals: Rematch: Draw informal conclusions (`7.SP.B.4-2`)
 - Game: Rivals: Rope and Fold: Find median, mean, IQR, and mean absolute deviation (`6.SP.B.5-3`)
@@ -2140,7 +2140,7 @@ Games of an odd sport stand as balls on a glass beam that really tips, and the c
 - What it shows: The beam is level only over the mean, spread is another number, and one far-off game drags the mean, not the median.
 - Good for: mean, median, mode, range, and which one fits the data. Not for: means that are not whole, scores over 40, quartiles, mean absolute deviation.
 - Hands: balance, slide, drag, match, measure. The math as: dot-plot, scale-balance, number-line.
-- Rounds: `level` Slide the pivot until 3 to 8 whole scores are level: the mean. With `mode` also flag the most common score. `build` The pivot is locked at a mean. Move the balls until it is level, with no ball there (`never`) or with a set `mode`. `span` Close two glass walls on the lowest and the highest score: the tape between them is the range. `tune` Keep the center where it is and move the balls until the spread is a new number. `wild` Drag one of 3, 5 or 7 scores until the mean says the number asked for, and see the median stay. `report` Hang a mean tag or a median tag on 2 or 3 data lines, at least one with a far-off number.
+- Rounds: `level` Slide the pivot until 3 to 8 whole scores are level: the mean. With `mode` a flag for the most common score drops in once it is level. `build` The pivot is locked at a mean. Move the balls until it is level, with no ball there (`never`) or with a set `mode`. `span` Close two glass walls on the lowest and the highest score: the tape between them is the range. `tune` Keep the center where it is and move the balls until the spread is a new number. `wild` Drag one of 3, 5 or 7 scores until the mean says the number asked for, and see the median stay. `report` Hang a mean tag or a median tag on 2 or 3 data lines, at least one with a far-off number.
 - Game: Scout Report: One Wild Night: Choose measures that fit the shape of the data (`6.SP.B.5-4`)
 - Game: Scout Report: Steady or Wild: Know a measure of variability describes spread (`6.SP.A.3-2`)
 - Game: Scout Report: The Fair Share: Know a measure of center summarizes with one number (`6.SP.A.3-1`)
@@ -2205,7 +2205,7 @@ In a sunny stadium the data are runners who line up as dot plots, histograms and
 - What it shows: Every number is one runner on an even line, so the middle, the spread and the loners can be seen.
 - Good for: making dot plots, histograms and box plots, describing center, spread and shape. Not for: working out the mean, big data sets, comparing two groups, probability.
 - Hands: drag, slide, find, split. The math as: dot-plot, histogram, box-plot, number-line.
-- Rounds: `dots` Send 4 to 12 runners to their marks on an evenly spaced line of at most 8 marks. Empty marks stay. `bins` Slide two or three hurdles so that every bin is equally wide, then the runners drop in. `bars` The bins are set. Raise 3 to 5 bars to the number of runners in each, up to 7. At most 14 runners. `box` Plant the median and both quartiles among 5 to 9 runners in order, and a box plot draws itself. flags: 5 adds min and max. `crew` Aim a spotlight at the center, stretch a frame over the spread and pick the shape of the dots. `tags` Drag a pace car to every cluster, a tumbleweed to every empty stretch and a helicopter to an outlier.
+- Rounds: `dots` Send 4 to 12 runners to their marks on an evenly spaced line of at most 8 marks. Empty marks stay. `bins` Slide two or three hurdles so that every bin is equally wide, then the runners drop in. `bars` The bins are set. Raise 3 to 5 bars to the number of runners in each, up to 7. At most 14 runners. `box` Plant the median and both quartiles among 5 to 9 runners in order, and a box plot draws itself. flags: 5 adds min and max. `crew` Aim a spotlight at the center, then stretch a frame over the spread, then pick the shape. `parts` keeps a round to the first one or two. `tags` Drag a pace car to every cluster, a tumbleweed to every empty stretch and a helicopter to an outlier.
 - Game: Track Meet: Box of Runners: Make a box plot from the five-number summary (`6.SP.B.4-3`)
 - Game: Track Meet: Camera Crew: Describe a distribution by center, spread, and shape (`6.SP.A.2-1`)
 - Game: Track Meet: Dot Plot Photo: Make a dot plot (`6.SP.B.4-1`)
@@ -2218,8 +2218,8 @@ A toy machine with a face and a glass dome of capsules, where the child is the m
 
 - What it shows: A chance is the share of gold in the dome, from 0 (never) to 1 (always), and long runs settle near it.
 - Good for: chance from 0 to 1, fair models, and chances from many tries. Not for: domes over 20 capsules, wheels over 12 slices, two events together, chances as percents.
-- Hands: add-one, slide, match, find, drag, split, paint. The math as: chance-model, bar-model, number-line, fraction-pieces.
-- Rounds: `gauge` Set the glass tube from 0 to 1 to the chance of gold in the dome. `load` Load gold capsules until the dome has the chance on the sign. `tags` Hang a word on three or four machines: impossible, unlikely, even chance, likely, certain. One must be unlikely. `wheel` Cut a wheel into equal slices and paint some gold, so it has the same chance as a dome (`caps`), a die (`die`) or an uneven wheel (`parts` and `want`). `clone` Read the results of many turns, then load a twin machine with the same share of each color. `curtain` Crank a hidden machine many times and find which of three machines it is.
+- Hands: add-one, slide, match, find, drag, split, turn, paint. The math as: chance-model, bar-model, number-line, fraction-pieces.
+- Rounds: `gauge` Set the glass tube from 0 to 1 to the chance of gold in the dome. `load` Load gold capsules until the dome has the chance on the sign. `tags` Hang a word on three or four machines: impossible, unlikely, even chance, likely, certain. One must be unlikely. `wheel` Pull a knob round the rim to cut a wheel into equal slices and tap the gold ones, so it has the same chance as a dome (`caps`) or a die (`die`). With `parts` and `want` the wheel is uneven and a knife cuts it until every slice is equal. `clone` Read the results of many turns, then load a twin machine with the same share of each color. `curtain` Crank a hidden machine many times and find which of three machines it is.
 - Game: Capsule Machine: Curtain Call: Estimate probability from long-run frequency (`7.SP.C.6-1`)
 - Game: Capsule Machine: Fair Slices: Build a uniform model (equally likely outcomes) (`7.SP.C.7-1`)
 - Game: Capsule Machine: Mystery Twin: Build a model from observed frequencies (`7.SP.C.7-2`)
@@ -2228,12 +2228,12 @@ A toy machine with a face and a glass dome of capsules, where the child is the m
 
 ## Corner Tear (`corners`), grades 7, 8
 
-Tear the known corners off a paper triangle, lay them on a straight line and dial the one that is left.
+Tear the known corners off a paper triangle, lay them on a road and swing the last one open. An owl on a skateboard finds out if it is flat.
 
-- What it shows: The three corners of any triangle, big or small, always make a straight line of 180 degrees.
+- What it shows: The three corners of any triangle, big or small, make a flat road of 180 degrees. Less leaves a hole, more makes a ramp.
 - Good for: the missing angle of a triangle. Not for: angles that are not multiples of 5, outside angles, shapes other than triangles.
-- Hands: slide, split. The math as: angle, flat-shape, part-whole.
-- Rounds: `two` Two corners are known. Find the third as what is left of 180. `right` A right triangle: one corner is a square corner and one is known. Find the third. `iso` Two corners match and the top is known. Find the size of each matching corner.
+- Hands: drag, turn, split. The math as: angle, flat-shape, part-whole.
+- Rounds: `two` Two corners are known. Lay them on the road and swing the third open, or work it out from the numbers first, then the owl rides. `right` A right triangle: one corner is a square corner and one is known. Swing the third open so the road is flat. `iso` The top is known and the two green corners match: they swing open together and share what is left.
 - Game: Corner Tear: Special Triangles: Write and solve equations for unknown angles (`7.G.B.5-2`)
 - Game: Corner Tear: The Third Corner: Explain the triangle angle sum (`8.G.A.5-1`)
 
@@ -2255,8 +2255,8 @@ Robots shoot hoops at sunset, and the child runs hundreds of tries to find out w
 
 - What it shows: After a few tries the share of makes jumps about, after hundreds it settles, and streaks are normal.
 - Good for: long run chance, expected results, fair or fishy data, and designing simulations. Not for: exact sample spaces, tree diagrams, chances that are not steps of 0.05 or 0.1.
-- Hands: aim, slide, sort, find, add-one, build. The math as: chance-model, line-graph, dot-plot, number-line, bar-model.
-- Rounds: `settle` Run shots until the wobbling line goes flat, then lay the estimate on it. 100 to 400 tries. `predict` Fill crates, a tenth of the shots each, with the makes to expect in the long run. `streak` After a streak, set the chance of the very next shot. It has not changed. `sort` Test a good die or robot again and again, then sort four results: fine or fishy. `sim` Build a simulation: the wheel, how many spins make one trial, and how many trials to run. `fake` Find the longest streak in two or three lists of 24 coin flips, then stamp the made-up one.
+- Hands: aim, slide, sort, find, add-one, build, paint, drag. The math as: chance-model, line-graph, dot-plot, number-line, bar-model.
+- Rounds: `settle` Run shots until the wobbling line goes flat, then lay the estimate on it. 100 to 400 tries. `predict` Fill crates, a tenth of the shots each, with the makes to expect in the long run. `streak` After a streak, set the chance of the very next shot. It has not changed. `sort` Test a good die or robot again and again, then sort four results: fine or fishy. `sim` Build a simulation with real parts: hang up a wheel for every day or shot, paint the chance on the rim, and pull a lever that runs 1, 10 or 50 trials. Three robots then quarrel or agree. `fake` Find the longest streak in two or three lists of 24 coin flips, then stamp the made-up one.
 - Game: Free Throw Lab: Build the Experiment: Design simulations for compound events (`7.SP.C.8-3`)
 - Game: Free Throw Lab: Fine or Fishy: Compare theoretical and experimental results (`7.SP.C.7-3`)
 - Game: Free Throw Lab: No Shot Is Due: Predict frequencies from probabilities (`7.SP.C.6-2`)
@@ -2276,12 +2276,12 @@ Stretch a square of frosting to the radius, pour it on a round cookie, or lay sp
 
 ## Hot Air Balloon (`balloon`), grade 7
 
-A balloon over a canyon goes up 1 for a puff of heat and down 1 for a sandbag.
+Deliver parcels in a canyon town: tie on a little balloon and rise one door, throw out a sandbag and rise too.
 
-- What it shows: Adding a negative sinks the balloon, taking a negative away lifts it, and opposites leave it at 0.
+- What it shows: A little balloon is +1, a sandbag is −1: throwing out a −1 lifts the balloon just like adding a +1.
 - Good for: adding and subtracting negative numbers, and opposites that make 0. Not for: heights outside −10 to 10, fractions, decimals, multiplying or dividing negatives.
-- Hands: add-one, aim. The math as: number-line, counters.
-- Rounds: `op` Do a sum such as 2 − (−4): put heat or sandbags in for plus, take them out for minus, then land. `zero` Bring the balloon back to 0 by putting in the opposite. Nothing can be taken out. `gust` One or two gusts will push the balloon. Load the opposite so that it stays in its place.
+- Hands: drag, aim. The math as: number-line, counters.
+- Rounds: `op` Do a sum such as 2 − (−4) by hand: tie on little balloons or sandbags for plus, throw them off for minus, then knock. `zero` Bring the balloon back to 0, the street, by dragging the opposite on. Nothing can be taken off. `gust` One or two gusts will push the balloon. Hang the opposite on, let go of the rope and stay at the door.
 - Game: Hot Air Balloon: Cancel the Gust: Know opposites combine to 0 (`7.NS.A.1-1`)
 - Game: Hot Air Balloon: Heavy Sandbags: Show p + q as moving |q| from p on a number line (`7.NS.A.1-2`)
 - Game: Hot Air Balloon: Mixed Moves: Add and subtract rational numbers fluently (`7.NS.A.1-5`)
@@ -2359,12 +2359,12 @@ It is fashion week: the child finds every possible look from the clothes rails, 
 
 ## Paint Roller Road (`wheel`), grade 7
 
-A wheel with wet paint rolls down a road and paints a stripe as long as the way round it.
+A wheel with wet paint rolls down a road and paints a stripe as long as the way round it. Plant the flag where it stops.
 
 - What it shows: One full turn paints a stripe a bit longer than three wheels: π times the way across.
 - Good for: circumference from radius or diameter, and back again. Not for: area of circles, decimal answers with π, radius over 9, over 5 turns.
-- Hands: turn, write. The math as: circle, ruler.
-- Rounds: `stripe` The painted stripe is given; work back to the radius or the diameter. `d` The way across is given; roll the wheel 1 to 5 turns and fill in the number with π. `r` The radius is given; roll the wheel and fill in the number with π.
+- Hands: drag, slide, measure. The math as: circle, number-line, ruler.
+- Rounds: `stripe` The painted stripe is given; pull the wheel to the radius or the diameter that paints it. `d` The way across is given; plant a flag where the wheel stops after 1 to 5 turns, on a road marked in steps of π. `r` The radius is given; plant a flag where the wheel stops after 1 to 5 turns.
 - Game: Paint Roller Road: One Full Turn: Relate radius, diameter, and circumference (`7.G.B.4-1`)
 - Game: Paint Roller Road: Turn After Turn: Relate radius, diameter, and circumference (`7.G.B.4-1`)
 
@@ -2384,12 +2384,12 @@ Light shows on city walls at night: a projector makes every length bigger or sma
 
 ## Skate Ramp (`ramp`), grades 7, 8
 
-Build a skate ramp by setting how far up it goes for every 1 over, then let the skater roll.
+Pull up one wooden ramp piece; the whole ramp copies it, and the skater lands on the roof, bonks into the wall or sails over.
 
 - What it shows: Steepness is how far up for every 1 over, and the ramp is that same piece again and again.
 - Good for: unit rate as slope, and slope between two points. Not for: negative slopes, slopes not in half steps, points past 9 over, 8 up.
 - Hands: slide, aim. The math as: slope-triangle, coordinate-grid.
-- Rounds: `only` The ramp starts on the ground corner. Set how far up it goes for every 1 over to reach the platform. `from` The ramp starts on a low platform. Count the change over and up, then set the steepness.
+- Rounds: `only` The ramp starts on the ground corner. Pull up one piece (how far up for every 1 over) so that the ramp reaches the roof. A floor of the house is 1 up. `from` The ramp starts on a low roof. Count the change over and up, then pull the piece to that steepness.
 - Game: Skate Ramp: How Steep?: Find the constant of proportionality (`7.RP.A.2-2`)
 - Game: Skate Ramp: Platform to Platform: Find rate of change and initial value from two points or a table (`8.F.B.4-1`)
 
@@ -2472,7 +2472,7 @@ A drone films a dance crew on a rooftop as it slides, flips and turns without ch
 - What it shows: Slides, flips and turns move a shape but keep every length, every angle and every parallel pair.
 - Good for: rigid motions, writing the steps of a move, coordinates after a turn. Not for: resizing, coordinates past 6, side lengths over 8, angles that are not tens.
 - Hands: slide, drag, build, turn. The math as: transformation, coordinate-grid, angle.
-- Rounds: `pole` Stretch a second pole to the length the first one will have after the move. One or two poles, whole lengths 2 to 8. `fan` Open the landing fan as wide as the first fan. Each fold is 10 degrees, from 20 to 170. `lanes` Set both ends of the second lane after a move, then see if the two lanes ever meet. Lanes sit 1 to 4 tiles apart. `steps` Write one or two step cards, slide, flip or turn, that take a triangle of dancers to the teal marks. `spin` Drag a light to the tile where a dancer lands after quarter turns round the middle of the floor.
+- Rounds: `pole` Stretch a second pole to the length the first one will have after the move. One or two poles, whole lengths 2 to 8. `fan` Open the landing fan as wide as the first fan. Each fold is 10 degrees, from 20 to 170. `lanes` Set both ends of the second lane after a move, then see if the two beams ever cross. Lanes sit 1 to 4 tiles apart. `held: 1` leaves only one end loose, best for round 1. `steps` Write one or two step cards, slide, flip or turn, that take a triangle of dancers to the teal marks. `spin` Drag a light to the tile where a dancer lands after quarter turns round the middle of the floor.
 - Game: Choreo: Copy the Steps: Describe the sequence precisely (`8.G.A.2-2`)
 - Game: Choreo: Fan Flip: Know rigid motions keep angle measures (`8.G.A.1-2`)
 - Game: Choreo: Never Cross: Know parallel lines stay parallel (`8.G.A.1-3`)
@@ -2519,7 +2519,7 @@ A ski mountain is the graph: tilt the line and the skier rides exactly what was 
 - What it shows: Slope is the height gained for each step of one, and it stays the same all the way down a straight run.
 - Good for: unit rate as slope, y = mx and y = mx + b. Not for: rates that are not whole or half, curves, solving for x, large axes.
 - Hands: slide, turn, find. The math as: line-graph, slope-triangle, coordinate-grid, table, equation.
-- Rounds: `rate` Plant the flag from a story, then raise the pole at 1 to the unit rate (whole or half, 12 up at most). `race` Tilt two hills to match a rule, a table or a sentence, then pick the steeper or the cheaper one. `fog` Two gates are clear. Slide the third one so the slope stays the same (height 0 to 7). `groom` Turn the wheels of y = mx + b until the track starts at (0, 0) and runs through the gates. `hut` Slide the start hut to b and tilt the run to m, from words, a rule or two gates.
+- Rounds: `rate` Raise the pole at 1 to the rope: the unit rate (whole or half, 12 up at most). `given: true` first; without it the child plants the flag before. `race` Tilt two hills to match a rule, a table or a sentence, then pick the steeper or the cheaper one. `fog` Two gates are clear. Slide the third one so the slope stays the same (height 0 to 7). `groom` Turn the wheels of y = mx + b until the track starts at (0, 0) and runs through the gates. `hut` Slide the start hut to b and tilt the run to m, from words, a rule or two gates.
 - Game: Downhill: Gates in the Fog: Use similar triangles to show slope is constant (`8.EE.B.6-1`)
 - Game: Downhill: Lift Race: Compare proportional relationships given in different forms (`8.EE.B.5-2`)
 - Game: Downhill: Night Groomer: Derive y = mx for lines through the origin (`8.EE.B.6-2`)
@@ -2628,13 +2628,13 @@ Parkour across a city drawn to scale: plank along, ladder up, and the straight l
 
 ## Snack Machine (`vending`), grade 8
 
-A snack machine works only when every button gives just one snack, and the child snips the extra wires.
+Drop a coin into a snack machine at 2 a.m.: a slot with two wires drops two snacks at once and jams, so pull a plug until every slot gives just one.
 
-- What it shows: One button may give only one snack, but two buttons may share the same snack.
+- What it shows: One input may give only one output: two at once jam the hatch. Two inputs may well share the same output.
 - Good for: telling functions from non-functions in machines, tables and dots. Not for: rules such as y = 2x, slope, x or y over 5, negatives, curves.
-- Hands: find, tap-each. The math as: function-machine, table, coordinate-grid.
-- Rounds: `table` Pairs stand in a table of x and y: cross out the extra y until every x has just one. `graph` Pairs are dots on a grid: take dots away until no two stand above each other. `pairs` Press the buttons to try them and snip wires until each gives just one snack (3 to 8 pairs).
-- Game: Snack Machine: One Button, One Snack: Know a function gives exactly one output per input (`8.F.A.1-1`)
+- Hands: drag, find, aim. The math as: function-machine, table, coordinate-grid.
+- Rounds: `table` Pairs stand in a table of x and y. Drop the coin on an x, every column with that x lights up, and two y at once jam: pull a column out until every x has just one. `graph` Pairs are dots on a grid. Drop the coin on an x, a light shines straight up, and two dots in it jam: pull dots off until no two stand above each other. `pairs` Drop the coin into a slot and watch what falls out. Two snacks at once wedge in the hatch: pull out one plug (3 to 8 pairs).
+- Game: Snack Machine: One Coin, One Snack: Know a function gives exactly one output per input (`8.F.A.1-1`)
 - Game: Snack Machine: Tables and Dots: Tell functions from non-functions in tables and graphs (`8.F.A.1-2`)
 
 ## Star Mail (`starmail`), grade 8
@@ -2653,11 +2653,11 @@ A post office in deep space where huge and tiny numbers travel in short form: a 
 
 ## Zip Line Rescue (`zip`), grade 8
 
-A friend is stuck on a tower, and the child sets how long the zip line to the pad must be.
+A llama is on the roof of a water park. Pull out the zip line, slide the pad or raise the tower until the squares fit.
 
-- What it shows: The rope cuts the corner, so tower squared and ground squared together make the rope squared.
+- What it shows: Every side carries its square: the windows and the pool tiles together are exactly the patches of the sail on the rope.
 - Good for: finding a missing side of a right triangle. Not for: sides over 20, sides that are not whole, coordinates, slanted drawings.
-- Hands: add-one, aim. The math as: right-triangle.
-- Rounds: `only` Give two of tower, ground (`far`) and rope. The child sets the third side, and the rope shows if it fits.
+- Hands: slide, aim, measure. The math as: right-triangle, area-model.
+- Rounds: `only` Give two of tower, ground (`far`) and rope. The child pulls the rope out, slides the pad or raises the tower to make the third.
 - Game: Zip Line Rescue: How Long a Rope?: Find a missing side of a right triangle (`8.G.B.7-1`)
 - Game: Zip Line Rescue: The Missing Side: Find a missing side of a right triangle (`8.G.B.7-1`)
