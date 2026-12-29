@@ -217,7 +217,7 @@
     var gullEyes = function (x, y) { return D.circ(x - 1.7, y, 1.6, '#ffe27a', 'stroke="#14324a" stroke-width=".4"') + D.circ(x + 1.7, y, 1.6, '#ffe27a', 'stroke="#14324a" stroke-width=".4"') + D.circ(x - 1.7, y, 0.5, '#14202c') + D.circ(x + 1.7, y, 0.5, '#14202c'); };
     var paintT = function () {
       var s = '', i, g = got(), won = X.won();
-      if (!X.started()) { s = pier(88) + jar(88, 113) + D.oval(50, 92, 24, 2.4, 'rgba(90,45,15,.3)') + (taps ? gull(taps > 1 ? 66 : 63.5, taps > 1 ? 60 : 63, 1.5, taps > 1 ? 'stare' : '', { more: 'opacity="' + (taps > 1 ? 1 : 0) + '"' }) : '') + tin(50, 92, 3.5, { t: '?', more: 'class="' + (taps ? 'k-shake' : 'k-bob') + '" data-n="' + taps + '"' }); V.set(s); return; }
+      if (!X.started()) { s = pier(88) + (X.step() ? jar(88, 113) : '') + D.oval(50, 92, 24, 2.4, 'rgba(90,45,15,.3)') + (taps ? gull(taps > 1 ? 66 : 63.5, taps > 1 ? 60 : 63, 1.5, taps > 1 ? 'stare' : '', { more: 'opacity="' + (taps > 1 ? 1 : 0) + '"' }) : '') + tin(50, 92, 3.5, { t: '?', more: 'class="' + (taps ? 'k-shake' : 'k-bob') + '" data-n="' + taps + '"' }); V.set(s); return; }
       s += pier(59.4); for (i = 0; i < m; i++) s += board(i, g[i]);
       // the stock on the left, the big tray with its two lanes
       var tr = P.grad(['#8a5327', '#6d3f1c']); s += tr.def + D.rect(16.6, 61, 82, 36.8, 'rgba(60,25,5,.35)', 2.4) + D.rect(16.6, 60.2, 82, 36.6, tr.url, 2.4) + D.rect(17.8, 61.4, 79.6, 17, '#c98d52', 1.4) + D.rect(17.8, 79.8, 79.6, 15.9, '#dba76b', 1.4);

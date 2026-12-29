@@ -1,10 +1,10 @@
 acorn-catapult-load-and-launch | FAB | The squirrel really flies the sum, and lands in the log or in the river.
 back-in-place-slide-by-the-rule | GOOD | The toy slides by the rule on a grid. Clear, but plain next to the new worlds.
 beetle-museum-back-to-bed | FAB | You carry each beetle to its length, and it goes to sleep there.
-bug-picnic-big-picnic | FAB | was GOOD, treats for all, then a caterpillar pulled long, an elephant takes the empty seat
-candy-factory-open-a-box | FAB | was MID, a box turns upside down over the tray and ten candies tumble out
-chocolate-bar-fair-piece | FAB | was GOOD, slide the cutter, hand the pieces out, every guest gets a chocolate moustache
-clean-up-crew-halfway-mark | FAB | was MID, hungry bins eat the leftovers, spit out what does not fit, and burp
+bug-picnic-big-picnic | FAB | Swipe a treat to every bug, pull the caterpillar just as long. One seat too many: an elephant sits down.
+candy-factory-open-a-box | FAB | A box turns upside down and ten candies tumble out. The raccoon takes what the label forgets.
+chocolate-bar-fair-piece | FAB | Slide the cutter, count the pieces, fill the box. Too little rattles, too much goes bonk.
+clean-up-crew-halfway-mark | GOOD | The plate with the half line shows why and the bins are a laugh, but it is still sorting in two.
 coin-wash-water-stairs | FAB | The tiny dime shoots higher than the big nickel, and the duck climbs or falls.
 crank-organ-small-notes | FAB | Two paper strips end at the same place, and you see it when you crank.
 deep-dive-above-and-below-zero | FAB | The sign is a direction: the pod goes up the tower or down under the sea.
@@ -13,23 +13,23 @@ drop-day-resale-watch | FAB | Hook the tape on the old price or the new one, and
 expedition-string-on-the-map | FAB | String on a ruler, then the goat walks exactly that far. Cocoa all over the map.
 firefly-night-digit-lights | FAB | The 1 in 15 fills a whole lantern. Place value you can catch.
 food-truck-night-ballpark-hatch | GOOD | Silly answers go splat. The keys do most of the work until then.
-garden-plots-seed-count | FAB | was MID, bunnies sow the rows; one row short, one bunny without lunch
+garden-plots-seed-count | FAB | One row short and one bunny stands there without lunch. Tray numbers are easy to read now.
 go-viral-count-the-views | GOOD | Each step melts the sum and the dots show it. Tapping steps is close to choosing.
 grow-lab-ten-times-as-much | GOOD | Digits slide, the frog grows. Only two keys, and the lab is a little empty.
-hot-air-balloon-cancel-the-gust | FAB | was GOOD, bags are hung on by hand, the wind cloud blows, the flamingo finds its wallet
+hot-air-balloon-cancel-the-gust | FAB | Hang on bags until the wind cannot move you. A miss knocks at a very funny door.
 ice-cream-truck-what-a-scoop-means | GOOD | A clear key and real cones to pack, but the packing is adding on a board.
 launch-line-proportional-or-not | FAB | One laser from the pad hits the crew or flies right past. The picture is the rule.
 level-editor-write-the-code | FAB | You write the rule, the platform moves, and the runner lands or drops.
 luge-run-photo-finish | FAB | Three cameras zoom into tenths, hundredths, thousandths. The photo has an uninvited seal.
 marching-band-one-for-every-mouse | GOOD | A lovely street and mice who hum without a trumpet. Loading is mostly +1 and +5.
-mirror-maze-twin-lasers | FAB | was GOOD, a wagon rolls on your rails, or gets stuck where they come together
-mystery-lunchbox-the-same-for-everyone | FAB | was MID, the child pulls boxes and treats onto one tray, and gulls that got none stare
-paint-roller-turn-after-turn | FAB | One turn is painted, where does turn 2 end? Flag on the road, then the wheel shows it. Later the child makes the wheel itself.
+mirror-maze-twin-lasers | FAB | The wagon rolls on your rails or gets stuck where they cross. Four square corners, four happy Cubbies.
+mystery-lunchbox-the-same-for-everyone | FAB | Forget the loose ones and gull 2 stares at you like an owl. That is 2(x + 3).
+paint-roller-turn-after-turn | GOOD | Round 1 is clear now, one turn painted, where does turn 2 end. Pi, turns and across is still much.
 pearl-divers-two-towers | FAB | Pearls rise in glass, and you put the crown on the greater tower.
-piggy-bank-exact-change | FAB | was MID; BONK, a dime is ten pennies, and a hungry register eats the exact price
+piggy-bank-exact-change | FAB | BONK, a dime is ten pennies, and the hungry register sticks out its tongue for the rest.
 popcorn-boxes-hundreds | GOOD | Crates on a sled in the snow. Every round is close to the last one, zeros and all.
-quilt-shop-mixed-patches | FAB | was GOOD, cut, slide or swing the twin, pull the cloth, a paw comes out of the hole
-rivals-rope-and-fold | GOOD | Ropes to the mean is a great idea. Round 1 is only the mean; in round 2 the ropes come down to be shared once the pole stands.
+quilt-shop-mixed-patches | FAB | Cut the corner, slide it over, a rectangle. Too much cloth and the dog is a ghost.
+rivals-rope-and-fold | GOOD | The pole stands straight at the mean, a lovely picture. Two different games in one, and much to read.
 scout-report-one-wild-night | FAB | Drag one wild game and see the mean follow it while the median stays home.
 shadow-sculptor-fill-the-glass | FAB | You pull the glass and the cubes rain in: too full, half empty, or perfect.
 shape-workshop-count-the-sides | GOOD | A band on pegs becomes a pet with eyes. Rounds differ only in the number.
@@ -40,6 +40,6 @@ stained-glass-paint-a-third | FAB | You cut the window, paint a share, and the s
 stop-motion-enough-film | FAB | One snap, one step. Too little film and Lump stops in the middle of the scene.
 stream-stats-drone-show | FAB | Rule, table and drones are one thing, and the line runs through them all.
 teach-bobo-what-is-a-triangle | FAB | You teach a monster, his silly ideas pop, and then he takes the test.
-tiny-house-times-smaller | FAB | was MID, pull the tiny one to size, then 5 copies march along the big one
+tiny-house-times-smaller | FAB | Five copies march along the big bed, or through the wall, where a cow looks in.
 tug-of-war-still-or-splash | FAB | The = sign holds still only when both sides pull the same. A splash if not.
-word-lab-end-parts | FAB | was MID, parts click on by hand and the new word acts itself out: careless drops the eggs
+word-lab-end-parts | FAB | Careless drops the eggs, helpless puts legs in a box. The word does what it says.
