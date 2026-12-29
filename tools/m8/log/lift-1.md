@@ -28,4 +28,5 @@
 
 ## All three
 - The pictures were looked at frame by frame, with drags on the car, the bed corner, the bunnies, the roll and the truck. No real thumb has touched them yet.
+- After merging with everybody else's work I played all nine again: 9 of 9 clean (one seed), 9 of 9 lessons clean. In the merge I kept the new Nap Time verdicts of row 5 and only my own lines.
 - Row 1 is done.
