@@ -5314,8 +5314,9 @@
  },
  "comic": {
   "name": "Comic Cutter",
-  "oneLine": "Mixed-up comic panels go into a strip marked First, Next, Then, Last, and the comic plays in that order.",
+  "oneLine": "The child lays cut-up pictures on a comic page, and the comic plays itself: nonsense out of order, a joke in order.",
   "actions": [
+   "drag",
    "order"
   ],
   "models": [
@@ -5338,13 +5339,13 @@
   ],
   "tone": "playful",
   "heroes": [
-   "comic maker",
+   "the star the child picks",
    "fox",
    "panda"
   ],
   "things": [
    "comic panel",
-   "comic strip",
+   "comic page",
    "cardboard box",
    "comic book"
   ],
@@ -5358,13 +5359,14 @@
   },
   "kinds": {
    "only": {
-    "does": "Tap 3 or 4 picture panels into the strip in story order, then play the comic.",
+    "does": "Drag 3 or 4 pictures onto the comic page in story order, then watch the comic act itself out.",
     "keys": [
      "panels",
      "mix",
      "trap"
     ],
     "actions": [
+     "drag",
      "order"
     ],
     "models": [
