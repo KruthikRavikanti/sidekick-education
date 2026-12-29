@@ -28980,10 +28980,13 @@
  },
  "towers": {
   "name": "Level the Towers",
-  "oneLine": "Friends built block towers of different heights; even them out for the mean, or line them up for the middle one.",
+  "oneLine": "Beavers in hard hats carry block towers; share the blocks until all carry the same, or crown the one in the middle.",
   "actions": [
+   "share",
+   "drag",
    "slide",
-   "order"
+   "order",
+   "aim"
   ],
   "models": [
    "bar-graph",
@@ -28998,23 +29001,28 @@
    "to-10"
   ],
   "places": [
-   "building-site"
+   "building-site",
+   "animals"
   ],
   "moods": [
    "builder",
-   "calm"
+   "silly"
   ],
   "tone": "playful",
   "heroes": [
-   "a building buddy"
+   "beavers in hard hats",
+   "Dumpy the hungry dumpster"
   ],
   "things": [
    "block tower",
-   "level line",
    "block",
-   "crown"
+   "hard hat",
+   "laser line",
+   "crown",
+   "dumpster",
+   "crane"
   ],
-  "shows": "The mean is the height when all blocks are shared evenly, and the median is the middle one in order.",
+  "shows": "The mean is what everybody has when all blocks are shared evenly, and the median is the one left when the ends pair off.",
   "bestFor": "mean as a fair share and the median",
   "notFor": "heights over 9, more than 7 towers, means that are not whole, mode",
   "swap": {
@@ -29024,14 +29032,18 @@
   },
   "kinds": {
    "towers": {
-    "does": "Move a level line until the blocks above it exactly fill the holes under it: the mean.",
+    "does": "Carry blocks from tall towers to short ones until every beaver has the same: the mean. With call: true the child first pulls a laser line to the height all towers will have, then the blocks fly.",
     "keys": [
      "towers",
      "trap",
+     "call",
      "ask"
     ],
     "actions": [
-     "slide"
+     "share",
+     "drag",
+     "slide",
+     "aim"
     ],
     "models": [
      "bar-graph",
@@ -29046,12 +29058,13 @@
     ]
    },
    "line": {
-    "does": "Tap 3, 5 or 7 towers from shortest to tallest; the crown lands on the median.",
+    "does": "Carry 3, 5 or 7 beavers into a line, shortest to tallest, and crown the middle one; then the ends sit down in pairs until one is left: the median.",
     "keys": [
      "line"
     ],
     "actions": [
-     "order"
+     "order",
+     "drag"
     ],
     "models": [
      "bar-graph"

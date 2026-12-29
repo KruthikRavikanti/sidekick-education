@@ -1,9 +1,9 @@
 {
   "subskillId": "6.SP.A.3-3",
   "title": "Level the Towers: Fair Share",
-  "emoji": "🧱",
-  "premise": "The friends built towers of different heights. Make it fair: every tower the same!",
-  "idea": "The mean as a fair share: the child moves a level line until the blocks above it exactly fill the holes under it. Round 1 counts both live; a miss tumbles the blocks and shows what is left over or which holes stay empty. Taking the most common height or the middle tower instead of sharing all the blocks out is the known slip.",
-  "author": "claude-stand-in",
+  "emoji": "🦫",
+  "premise": "The beavers want to carry the same load. Share the blocks, and later say it before you do it!",
+  "idea": "The mean as a fair share: in rounds 1 and 2 the child carries blocks from tall towers to short ones until every beaver has the same. From round 3 on the child says it first: a laser line shows how tall every tower will be, and then the blocks above it fly into the holes under it. Too low and Dumpy the dumpster eats what is left over, too high and some holes stay empty. Taking the most common height or the middle tower instead of sharing all the blocks out is the known slip.",
+  "author": "Claude (shell)",
   "shell": "towers"
 }

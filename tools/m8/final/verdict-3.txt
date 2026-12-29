@@ -19,7 +19,7 @@ growth-check-bar-or-rope | FAB | A steel bar lies flat only on a straight rule. 
 hot-air-balloon-heavy-sandbags | FAB | was GOOD, haul each sandbag on and the canyon town slides by, one door each
 ice-palace-fill-the-room | FAB | Flat ice leaves the room empty, and the tongue sticks. Volume at one look.
 launch-line-ratio-pairs | FAB | The laser hits all drones only if the mix is the same.
-level-the-towers-even-it-out | GOOD | Blocks above the line fill the holes under it. Clear, a little plain.
+level-the-towers-even-it-out | FAB | was GOOD, you share blocks between beavers and a dumpster burps up leftovers
 luge-run-roll-to-the-flag | FAB | The hill decides: past halfway you slide on. Zoom is the place value.
 marching-band-skinny-street | FAB | A prime band fits only the skinny street. The one left over is seen.
 monster-band-find-the-loop | FAB | You rope the part that repeats, and the band plays your loop.

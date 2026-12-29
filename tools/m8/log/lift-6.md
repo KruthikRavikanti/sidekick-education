@@ -14,3 +14,12 @@
   hops in: too long and geese move into the empty inches, too short and the bed tips over.
   Still weak: seven hatchlings in rounds 4 and 5 are seven carries, a quick child may find that long. The two arrow keys next to the sign stay for keyboards, a child may use them and not the bed.
   FEEL: dragon-daycare-growth-chart, are 5 to 7 babies a round cozy or too many?
+- **Level the Towers** (even-it-out, fair-share, the-middle-one), built from zero, same keys and one new one (`call: true`). Beavers in hard hats carry the towers on their heads, and it is not fair: one sweats, one
+  whistles. Even It Out: the child takes blocks off the tall towers and puts them on the short ones, every block keeps its color, so you see who gave what. Dumpy the dumpster sleeps in the corner and eats every
+  block he gets. "Is it fair?" and he burps them all out again. Fair Share: two rounds by hand, then the child says it first: a laser line, and the blocks above it fly into the holes under it.
+  The Middle One: a parade. Carry the beavers into a line, put the crown on the middle one, and then the ends sit down in pairs, the shortest with the tallest, until one is left. Crown the middle of the
+  jumble and they line up by themselves, and the crown has to sit down too.
+  Still weak: in Fair Share the slip "two for everybody" is eight blocks for Dumpy, no child will do all that. The new key `call` is not in KIT.md or in the shelf yet, that is for the lead.
+  ASK DEESHA: level-the-towers-even-it-out, children will want to feed Dumpy just for fun. Is that good fun, or does it lead them away from the job?
+
+All 8 games of row 6 are clean in check.py (full) and lesson.py, and the opening examples take 12 to 15 seconds.
