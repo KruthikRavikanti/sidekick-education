@@ -1,1 +1,3 @@
 city-driver-across-then-up | FAB | only arrow keys before, the finger steers now, blue across and pink up, and a miss ends at cow yoga
+zip-line-rescue-how-long-a-rope | FAB | was +5 and +1; now a square sail grows on the rope and must have no holes
+zip-line-rescue-the-missing-side | FAB | was +5 and +1; now you slide the pad or pull the tower up until every tile is lit

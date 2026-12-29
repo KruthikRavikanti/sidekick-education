@@ -31329,13 +31329,15 @@
  },
  "zip": {
   "name": "Zip Line Rescue",
-  "oneLine": "A friend is stuck on a tower, and the child sets how long the zip line to the pad must be.",
+  "oneLine": "A llama is on the roof of a water park. Pull out the zip line, slide the pad or raise the tower until the squares fit.",
   "actions": [
-   "add-one",
-   "aim"
+   "slide",
+   "aim",
+   "measure"
   ],
   "models": [
-   "right-triangle"
+   "right-triangle",
+   "area-model"
   ],
   "topics": [
    "pythagorean"
@@ -31344,24 +31346,28 @@
    "to-20"
   ],
   "places": [
-   "river-pond"
+   "night",
+   "fair-circus"
   ],
   "moods": [
-   "adventure"
+   "cool",
+   "silly"
   ],
-  "tone": "playful",
+  "tone": "sleek",
   "heroes": [
-   "an animal stuck on a tower",
-   "a rescue chief"
+   "a llama on the roof",
+   "a dry night guard"
   ],
   "things": [
-   "tower",
+   "tower with windows",
    "zip line",
    "rope",
+   "square sail",
+   "pool tiles",
    "landing pad",
-   "pond"
+   "big wheel"
   ],
-  "shows": "The rope cuts the corner, so tower squared and ground squared together make the rope squared.",
+  "shows": "Every side carries its square: the windows and the pool tiles together are exactly the patches of the sail on the rope.",
   "bestFor": "finding a missing side of a right triangle",
   "notFor": "sides over 20, sides that are not whole, coordinates, slanted drawings",
   "swap": {
@@ -31371,18 +31377,20 @@
   },
   "kinds": {
    "only": {
-    "does": "Give two of tower, ground (`far`) and rope. The child sets the third side, and the rope shows if it fits.",
+    "does": "Give two of tower, ground (`far`) and rope. The child pulls the rope out, slides the pad or raises the tower to make the third.",
     "keys": [
      "tower",
      "far",
      "trap"
     ],
     "actions": [
-     "add-one",
-     "aim"
+     "slide",
+     "aim",
+     "measure"
     ],
     "models": [
-     "right-triangle"
+     "right-triangle",
+     "area-model"
     ],
     "topics": [
      "pythagorean"
