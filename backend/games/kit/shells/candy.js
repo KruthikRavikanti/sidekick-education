@@ -169,7 +169,7 @@
           var now = job(r, d), to; gulp = 0;
           if (now === 'give' && k === 0) { if (BAG[0].length >= r.need[0]) { sound('no'); fx.note(st, 16, 72, 'No more!', '#ffffff'); X.say('No more loose ones, thank you!'); return false; } to = slot(0, BAG[0].length); BAG[0].push(q); }
           else if (now === 'pack' + k) { to = dent(IN.length, k); IN.push(q); d.at = k; } else { sound('no'); return false; }
-          var from = [q.x, q.y], end = t.length > 1 ? t[t.length - 1] : null; if (q === t[0] && end && !end.wait) { t.splice(0, 1); t.unshift(t.pop()); end.i = q.i; end.x = q.x; end.y = q.y; } else t.splice(t.indexOf(q), 1);   // the first place never empties: the next one rolls over to it
+          var from = [q.x, q.y], end = t.filter(function (z) { return z !== q && !z.wait; }).pop(); if (q === t[0] && end) { t.splice(0, 1); t.splice(t.indexOf(end), 1); t.unshift(end); end.i = q.i; end.x = q.x; end.y = q.y; } else t.splice(t.indexOf(q), 1);   // the first place never empties: the next one rolls over to it
           still(); sync(); d.moved = true; sound('pop'); fx.fly(st, '', from, [to[0], to[1]], { html: pic(k, q.c), size: SIZE[k].s, ms: 260, high: 9, spin: 200 });
           if (X.teach >= 2 || X.help) fx.note(st, to[0], to[1] - 5, now === 'give' ? BAG[0].length : IN.length, '#ffffff');
           if (IN.length === 10) shut(k); return true;
@@ -192,7 +192,7 @@
         var sweep = function (k) { // the finger sweeps over the things themselves
           var got = 0, key = 'one' + k, a = AREA[k]; f[k] = { want: null };
           f[k].hot = K.hot(X, key, a[0] + 5, TOP + 20, 10, 10, k ? 'One box into the case' : 'One loose candy', function () { if (scoop(k)) got += 1; });
-          var near = function (x, y) { var best = null, e = 1e9, R = Math.max(5, SIZE[k].s * 0.8); T[k].forEach(function (q) { var v = Math.hypot(q.x - x, q.y - y); if (v < e) { e = v; best = q; } }); return best && e <= R ? best : null; };
+          var near = function (x, y) { var best = null, e = 1e9, R = Math.max(5, SIZE[k].s * 0.8); T[k].forEach(function (q) { var v = Math.hypot(q.x - x, q.y - y); if (v < e && !q.wait) { e = v; best = q; } }); return best && e <= R ? best : null; };
           K.touch(st, { x: a[0] - (k ? 1 : 4), y: TOP - 2, w: a[1] + (k ? 2 : 8), h: HIGH + 7, z: 11,   // always listening, so no touch is lost when the job changes
             on: function () { return !X.won() && !st.picked; }, inc: key, dec: key, value: function () { return got; }, start: function (p) { if (!X.started()) { if (X.step() === 1) st.sprites.play.el.click(); return; } if (live(k)() && near(p[0], p[1])) return; K.nope(st, p[0], p[1]); jig += 1; T[k].forEach(function (q) { q.turn = -q.turn + (jig % 2 ? 24 : -24); }); X.draw(); }, want: function (x, y) { var q = live(k)() ? near(x, y) : null; if (!q) return got; f[k].want = q.id; return got + 1; } });
         };
