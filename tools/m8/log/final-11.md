@@ -18,8 +18,8 @@ Verdicts are in `final/verdict-11.txt`: 37 games, 23 FAB, 12 GOOD, 2 MID. The ot
 - **Merch Table, Airlock (One, None or Every)**: one clearer line each in the example.
 
 The 30 sister games of the ten worlds I changed (they are in other shares) were played with `--quick` and with lesson.py: 30 of 30 clean.
-**After the merge:** six games of my share had been changed by others or by the merge and were played again in full, all clean. Tester 10 and I both gave Hype Index a `like` rule for its examples. Both rules are in now, in one line,
-and the ten sister games of Hype Index and Airlock were played once more: clean.
+**After the merge:** fourteen times a game of my share had been changed by others or by a merge, and it was played again in full, all clean. Tester 10 and I both gave Hype Index a `like` rule for its examples. Both rules are in now, in one line,
+and the ten sister games of Hype Index and Airlock were played once more: clean. In Rocket Fuel tester 13 and I changed neighbouring lines, both are in, and its three sister games are clean too.
 
 **For the lead**
 - `play.mjs` can show a miss in the box called "win" and check.py still says OK. Look at the sheet of `shrink-ray-the-zero-hen`: the robot drags again after 20 ms, while the lens is still flying home, so every second drag is lost.
@@ -28,7 +28,8 @@ and the ten sister games of Hype Index and Airlock were played once more: clean.
 - `intro.mjs` stops at Egg Farm and Snail (no warm-up toy) and then films nothing after them. That is the tool, as FINAL2.md says.
 
 **Being rebuilt, so played but without a verdict:** egg-farm-fair-shares, snail-race-who-goes-furthest, space-junk-sort-keep-the-rule, story-stage-two-part-story, zip-line-rescue-how-long-a-rope, pizza-party-share-it-all,
-shape-muncher-name-the-solids, ride-gate-write-the-rule. All clean when I played them (Shape Muncher already in its new version). When the other new ones land, their stamps open again: their builders test them.
+shape-muncher-name-the-solids, ride-gate-write-the-rule. All clean. Shape Muncher, Pizza Party, Snail Race and Zip Line were already the new versions in my last run; the other four were the old ones, so their stamps open again when the new ones land.
+Ride Gate was changed in another game of its world, the note below still holds.
 
 UNCLEAR: ride-gate-write-the-rule, the number, the sign and "or equal" are all there from the first second. The words come in order, but the sign could wait until the beam is on the number.
 UNCLEAR: crystal-cave-same-shards-first, turn the wheel, add wholes, add shards, and crack a whole one from round 2 on. The cart helps, but the + and − keys could wait until both pieces have the same shards.
