@@ -1,0 +1,1 @@
+shape-muncher-real-triangles | FAB | no line before; look-alikes with curved or open sides get spat out, and real ones become spots on its face
