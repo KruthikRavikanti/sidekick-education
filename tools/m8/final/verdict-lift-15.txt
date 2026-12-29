@@ -1,5 +1,5 @@
 museum-heist-times-before-plus | FAB | a raccoon on a rope puts out the beams, two numbers become one, the sleepy door wakes up
-museum-heist-brackets-first | FAB | same rope, brackets are a glass case, a dinosaur gets its bones back and dances
+museum-heist-brackets-first | FAB | was MID; swept: what is in the glass case goes first, the sleepy door wakes at a miss, a dinosaur is built bone by bone
 snack-machine-one-button-one-snack | FAB | drop a coin, two snacks jam the hatch, pull the plug, the possum eats it
 snack-machine-tables-and-dots | FAB | the coin sends light up a graph or down a table, pull the extra out
 space-junk-sort-keep-the-rule | FAB | junk really floats, you throw it into hungry rockets, the wrong food gets sneezed out

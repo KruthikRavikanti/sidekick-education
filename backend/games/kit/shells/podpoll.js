@@ -192,7 +192,7 @@
           V.set(s); R.set(d.n, d.n === 1 ? 'chair' : 'chairs', 5.4);
         },
         point: function () { if (!(X.teach >= 2 || X.help || (X.teach >= 1 && !d.moved)) || q != null || d.n === r.n) return null; var up = d.n < r.n, big = Math.abs(d.n - r.n) >= 10; return [up ? (big ? 89 : 71) : big ? 14 : 33, 112]; },
-        miss: function () { var over = d.n > r.n; enter(function () { if (over) { sound('no'); fx.fly(st, '🌵', [2, 80], [98, 84], { size: 8, high: 5, ms: 1500, spin: 720 }); } else fx.shake(st, 0.8); }); X.say(over ? (d.n === r.trap ? 'You added the answers. ' : '') + 'So many empty chairs. Awkward.' : 'Somebody is standing. Every answer needs a chair.'); X.later(5600, function () { q = null; X.say(X.askFor()); }); },
+        miss: function () { var over = d.n > r.n; enter(function () { if (over) { sound('no'); fx.fly(st, '🌵', [2, 80], [98, 84], { size: 8, high: 5, ms: 1500, spin: 720 }); } else fx.shake(st, 0.8); }); X.say(over ? (d.n === r.trap ? (r.as === 'words' ? 'That is how tall, not how many. ' : 'You added the answers. ') : '') + 'So many empty chairs. Awkward.' : 'Somebody is standing. Every answer needs a chair.'); X.later(5600, function () { q = null; X.say(X.askFor()); }); },
         win: function () { enter(function () { M.tune(); fx.boom(st, 'confetti', 50, 72, { n: 40, colors: WHO }); }); X.say('One chair each. Welcome to the show!'); }
       };
     }
