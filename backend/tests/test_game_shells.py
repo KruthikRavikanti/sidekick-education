@@ -8,10 +8,10 @@ from backend.games import checks, frame, prompts
 from backend.games.robot import RobotUnavailable, failures, run_robot
 
 SHELL_GAMES = {item['slug']: item for item in prompts._load(prompts.ROOT / 'data' / 'games' / 'shells')}
-# Playing all of them takes about 28 minutes, longer than CI has. By default the robot plays one game from every third shell;
+# Playing all of them takes about two hours, longer than CI has. By default the robot plays one game from every ninth shell;
 # set SIDEKICK_GAMES_VERIFY_LIBRARY=1 to play every game, as after any change to a shell, core.js, look.js or the kit.
 FIRST_OF_SHELL = {SHELL_GAMES[slug]['shell']: slug for slug in sorted(SHELL_GAMES, reverse=True)}
-SAMPLE = {FIRST_OF_SHELL[shell] for shell in sorted(FIRST_OF_SHELL)[::3]}
+SAMPLE = {FIRST_OF_SHELL[shell] for shell in sorted(FIRST_OF_SHELL)[::9]}
 PLAY_ALL = bool(os.environ.get('SIDEKICK_GAMES_VERIFY_LIBRARY'))
 
 
