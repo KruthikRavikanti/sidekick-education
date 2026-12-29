@@ -85,7 +85,7 @@
   // x, y is its middle, in stage units. It is the same button, so every guard and every test stays the same. While it is not ready it does not show. main(null) puts it back.
   Stage.prototype.main = function (at, text) {
     var g = this.game, b = g.checkButton, own = document.activeElement === b; if (!b) return;
-    if (!at) { if (b.hasAttribute('data-in')) { b.removeAttribute('data-in'); b.style.cssText = ''; if (g.bar) g.bar.insertBefore(b, g.bar.firstChild); if (own) b.focus(); } return; }
+    if (!at) { this.mainAt = null; if (b.hasAttribute('data-in')) { b.removeAttribute('data-in'); b.style.cssText = ''; if (g.bar) g.bar.insertBefore(b, g.bar.firstChild); if (own) b.focus(); } return; }
     if (b.parentNode !== this.el) { this.el.appendChild(b); b.setAttribute('data-in', ''); if (own) b.focus(); }
     var c = 'left:' + (at[0] - at[2] / 2) + 'cqw;top:' + (at[1] - at[3] / 2) + 'cqw;width:' + at[2] + 'cqw;height:' + at[3] + 'cqw'; if (this.mainAt !== c) { this.mainAt = c; b.style.cssText = c; }
     if (text && !b.classList.contains('next') && b.textContent !== text) b.textContent = text;
