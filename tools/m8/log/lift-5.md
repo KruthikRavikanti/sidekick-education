@@ -21,3 +21,6 @@ Round 1 has a glass mold (you see each layer), then the molds are copper: no pee
 - Weak: 11 pillows are 11 taps for a slow finger. A sweep over the floor lays them all, but nobody tells the child that. The blanket only comes when it is right.
 - ASK DEESHA: nap-time-squish-together, the good-night button is there from the start, so a child can try Teddy's loose pillows first and see the tummy sag. Is that funny, or a trick?
 - For the lead: KIT.md still describes the old `tiny` and `blanket` too.
+
+Row 5 is done. After the last merge all 8 games were played again: 8 of 8 clean, 8 of 8 lessons clean. Tried by hand too: sweeping the pan, carrying it to the mold, sweeping pillows, a pillow out of the basket, pulling the tiny bathtub longer and back.
+Jelly Tower: Round Molds has no line in the verdict files; I would call it GOOD (many small drops in the pan).
