@@ -115,6 +115,7 @@
             if (hold || out || !(X.teach >= 2 || (X.teach === 1 && !d.moved))) return null; var i, k; for (i = 0; i < r.clues.length; i++) { k = r.clues[i] - 1; if (to[k] !== r.who) return [spot(slot(k))[0] + 12, spot(slot(k))[1] + 4]; } return null;
           },
           miss: function () {
+            if (!d.who) { out = null; limp = []; X.say(X.askFor()); fx.shake(st, 0.6); X.draw(); return; }   // pressed again right after a miss: no photo has a string yet
             var bad = [], left = 0, i, fit, q = r.suspects[d.who - 1].n, al;
             for (i = 0; i < 4; i++) { fit = r.clues.indexOf(i + 1) >= 0; if (to[i] && !fit) bad.push(i); if (fit && to[i] !== r.who) left += 1; }
             if (d.who !== r.who) { al = ALIBI[(X.index + d.who) % ALIBI.length]; out = [d.who, al[1]]; X.say(q + ': “' + al[0] + '”' + (X.solo ? '' : ' Read the notes again.')); to = to.map(function (s) { return s === d.who ? 0 : s; }); }

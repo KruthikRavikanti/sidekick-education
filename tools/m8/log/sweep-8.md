@@ -10,3 +10,4 @@ Share 8: every game clean. Mended while looking:
 Share 16: every game clean. Mended while looking:
 - **Garden Plots**: flowers grew on the 20, 40 and 50 beside the seed tray. Another sweeper mended the same spot with white tags, so I kept theirs.
 - **Podcast Poll**: long questions touched the edge of their tape. They sit in two even lines now.
+- **Case Board, a real crash**: a miss with the wrong animal, then "Case closed!" pressed again, and the child saw "This game needs a little fix". Mended in casefile.js. The robot only presses once after a slip, so it could not see this.
