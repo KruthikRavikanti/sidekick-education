@@ -2,8 +2,8 @@
   "subskillId": "K.MD.B.3-3",
   "title": "Space Junk Sort: Which Has Most?",
   "emoji": "🤖",
-  "premise": "Sort the junk, then find the bin with the most pieces!",
-  "idea": "Ordering categories by count: after sorting, the child taps the bin that holds the most. Some pieces are big, so a bin with fewer pieces can look fuller. On a miss the bins are counted. Picking the bin that looks fullest without counting is the known slip.",
+  "premise": "Throw the junk to the hungry rockets. Then crown the one that ate the most!",
+  "idea": "Ordering categories by count: after sorting, the child gives a crown to the rocket that ate the most. A piece that is touched is counted. Some pieces are big, so a rocket with fewer pieces can look fuller. On a miss all pieces line up, one against one, and the ones that are left over glow. Picking the one that looks fullest without counting is the known slip.",
   "author": "claude-stand-in",
   "shell": "junk"
 }

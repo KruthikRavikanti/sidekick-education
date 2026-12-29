@@ -17,3 +17,14 @@
 - One game changed its title: "One Coin, One Snack" (was "One Button, One Snack"), because there are no buttons any more. The slug is the same.
 - Still weak: with five slots the wires cross a lot. Pulling both plugs of one slot is possible, the arrow only shows the way back when help is on.
 - ASK DEESHA: snack-machine-one-button-one-snack, is the possum funny for a 13 year old, or too cute?
+
+## Space Junk Sort (junk), 2 games, built from zero, same keys
+- **The hand now:** the junk floats for real (it drifts, bumps, bounces off the edges). The child grabs a piece and carries it, or throws it, into the open mouth of a rocket with eyes. The eyes follow the finger. A throw goes to the rocket it points at. A piece in a glass tummy can be pulled out again.
+- **The rule is a picture:** by shape all rockets are the same and the sign shows a gray shape, by color the whole rocket has that color.
+- **Which Has Most:** when all is sorted a crown floats in. Touching a piece counts it (1, 2, 3). The wrong crown: all pieces line up one against one, and the ones that are left over glow with +1. A big piece takes one place, like a small one.
+- **The slip:** a rocket with the wrong food inside goes "Ah... ah... ACHOO!" and the piece flies back out into space.
+- **Builds up:** the rockets blast off, the planet comes up, one spot cleaner each round, with a new tree or flower. In the end it wears sunglasses.
+- In round 1 only three pieces are near, the others wait far away. A rocket with the wrong food looks ill, but only in round 1.
+- An example is short now: most pieces are in already, the hand does the two that matter.
+- Still weak: in Keep the Rule a miss takes the wrong piece out by itself, so the second try is nearly always right and "Let's do one together" rarely starts. Throwing was only tried with a robot's finger, not a thumb.
+- FEEL: space-junk-sort-keep-the-rule, do the pieces fly far enough when you throw them, and is it easy to hit a mouth?

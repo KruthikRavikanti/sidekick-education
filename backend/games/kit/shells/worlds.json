@@ -13967,9 +13967,11 @@
  },
  "junk": {
   "name": "Space Junk Sort",
-  "oneLine": "A little robot holds up space junk one piece at a time, and the child sorts it into bins by one rule.",
+  "oneLine": "Space junk floats around a dirty little planet: grab it, throw it into the hungry rocket that eats its kind, and send the rockets off.",
   "actions": [
    "sort",
+   "drag",
+   "aim",
    "find"
   ],
   "models": [
@@ -13988,22 +13990,27 @@
    "space"
   ],
   "moods": [
+   "silly",
    "adventure"
   ],
   "tone": "playful",
   "heroes": [
-   "a little robot",
+   "hungry rockets with eyes",
+   "a little planet with a face",
    "the captain"
   ],
   "things": [
-   "sorting bin",
+   "rocket",
+   "space junk",
    "star",
    "ring",
    "bolt",
    "cube",
-   "space junk"
+   "round sign",
+   "crown",
+   "planet"
   ],
-  "shows": "Things can be sorted by shape or by color, and the bin that looks fullest may not hold the most.",
+  "shows": "Things can be sorted by shape or by color, and the rocket that looks fullest may not hold the most.",
   "bestFor": "sorting by one rule, then finding the group with the most",
   "notFor": "over nine pieces, over three bins, drawing graphs, putting groups in order",
   "swap": {
@@ -14013,14 +14020,16 @@
   },
   "kinds": {
    "only": {
-    "does": "Sort 5 to 9 pieces into 2 or 3 bins, by shape or by color, and keep the rule to the end.",
+    "does": "Carry or throw 5 to 9 floating pieces into 2 or 3 rockets, by shape or by color, and keep the rule to the end. The wrong food is sneezed out again.",
     "keys": [
      "items",
      "by",
      "trap"
     ],
     "actions": [
-     "sort"
+     "sort",
+     "drag",
+     "aim"
     ],
     "models": [
      "counters"
@@ -14035,7 +14044,7 @@
     ]
    },
    "most": {
-    "does": "Sort the pieces, then tap the bin that holds the most, even when big pieces make another look fuller.",
+    "does": "Sort the pieces, touch them to count, then give the crown to the rocket that ate the most, even when big pieces make another look fuller.",
     "keys": [
      "most",
      "items",
@@ -14044,6 +14053,7 @@
     ],
     "actions": [
      "sort",
+     "drag",
      "find"
     ],
     "models": [

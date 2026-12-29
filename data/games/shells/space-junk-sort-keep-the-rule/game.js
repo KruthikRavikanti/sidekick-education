@@ -1,13 +1,13 @@
 // Space Junk Sort: Keep the Rule. Skill K.MD.B.3-1.
-// Sorting into given categories: a robot holds one piece of junk at a time and the child taps the bin it belongs in.
+// Sorting into given categories: junk floats in space, and the child carries or throws each piece into the rocket that eats its kind.
 // The known slip: switching from the rule on the bins to the other attribute partway through
 Sidekick.game(Sidekick.shell({
   shell: "junk",
   title: "Space Junk Sort: Keep the Rule",
   emoji: "🛰",
-  premise: "The planet is a mess! Help the robot sort the junk into the right bins.",
+  premise: "The planet is a mess! Throw the junk to the hungry rockets. The sign shows what each one eats.",
   outro: "Pick one rule and keep it for every piece.",
-  hint: "Look at the picture on the bins. Is it about shape or about color?",
+  hint: "Look at the round signs. Do they show a shape or a color?",
   tag: "changes_the_rule_partway",
   rounds: [
     { items: ["star red", "ring blue", "star blue", "ring red", "star red", "ring blue"], by: "shape", trap: { item: 3, bin: 2 } },

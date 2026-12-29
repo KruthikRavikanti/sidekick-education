@@ -288,7 +288,7 @@
             var same = mine && !g.depth && RANK[g.s] === RANK[mine.s]; hint = same ? { arrow: true } : sneaky != null ? { key: s.cur[sneaky].key } : { arrow: false };
             crew.moveTo(HX, HY); crew.turn(0); skin('statue');
             X.say(X.solo ? 'He woke up! Quick, play statue! ' + got + ' is not his number.' : same ? 'He woke up! Play statue! Same team? Go left to right.' : g.depth ? 'He woke up! Play statue! The glass case goes first.' : 'He woke up! Play statue! ' + s.cur[q[0]].v + '\u00a0' + g.s + '\u00a0' + s.cur[q[1]].v + ' go together first.');
-            X.later(5600, function () { alarm = false; mood = 'sleep'; X.say(X.askFor()); });
+            X.sk.after(40, function () { st.changed(); }); X.later(5600, function () { alarm = false; mood = 'sleep'; X.say(X.askFor()); });
           },
           win: function () {
             var end = X.index === X.total - 1 && !X.demo; calmDown(); mood = 'yawn'; X.say('Yaaawn! ' + r.value + ' is right. Come in!'); crew.moveTo(HX, HY); VH.set(''); VR.set(''); crew.hide();

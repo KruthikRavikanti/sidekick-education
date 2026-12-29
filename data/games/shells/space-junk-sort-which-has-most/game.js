@@ -1,13 +1,13 @@
 // Space Junk Sort: Which Has Most?. Skill K.MD.B.3-3.
-// Ordering categories by count: after sorting, the child taps the bin that holds the most.
+// Ordering categories by count: after sorting, the child gives the crown to the rocket that ate the most.
 // The known slip: picking the bin that looks fullest without counting
 Sidekick.game(Sidekick.shell({
   shell: "junk",
   title: "Space Junk Sort: Which Has Most?",
   emoji: "🤖",
-  premise: "Sort the junk, then find the bin with the most pieces!",
+  premise: "Throw the junk to the hungry rockets. Then crown the one that ate the most!",
   outro: "Count them. Big pieces still count as one.",
-  hint: "Touch and count each piece in a bin. Do not go by how full it looks.",
+  hint: "Touch each piece in a rocket to count it. Do not go by how full it looks.",
   tag: "goes_by_how_full_it_looks",
   rounds: [
     { items: ["star red big", "ring blue", "ring blue", "star red big", "ring blue", "ring blue"], by: "shape", most: true, trap: { most: 1 } },
