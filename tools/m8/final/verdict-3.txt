@@ -1,7 +1,7 @@
 across-the-axis-shootout | FAB | was MID, the child walks ghost boots through the fog and kicks exactly that far
 back-in-place-turn-and-flip | GOOD | A real shape turns and flips onto its outline. Six arrow keys, plain room.
 beetle-museum-nectar-night | FAB | The child cuts the line, and nectar fills a tube up to the mark.
-bug-picnic-one-treat-each | GOOD | One berry for each bug, the bird takes the extra. Hands only press plus.
+bug-picnic-one-treat-each | FAB | was GOOD, one treat and one seat each, the caterpillar ends as a butterfly
 candy-factory-open-a-case | FAB | was MID, a case tips out ten boxes, a box ten candies, all carried by hand
 chocolate-bar-part-of-a-part | FAB | was GOOD, cut across your part and the sister's foil, count the little squares
 clinic-equal-groups | GOOD | Bones in a tray, weights on a scale. Sweet patients, much to read.

@@ -1,7 +1,7 @@
 acorn-catapult-load-and-launch | FAB | The squirrel really flies the sum, and lands in the log or in the river.
 back-in-place-slide-by-the-rule | GOOD | The toy slides by the rule on a grid. Clear, but plain next to the new worlds.
 beetle-museum-back-to-bed | FAB | You carry each beetle to its length, and it goes to sleep there.
-bug-picnic-big-picnic | GOOD | One tap, one bug. After that it is only + for treats; dealing them out would make it FAB.
+bug-picnic-big-picnic | FAB | was GOOD, treats for all, then a caterpillar pulled long, an elephant takes the empty seat
 candy-factory-open-a-box | FAB | was MID, a box turns upside down over the tray and ten candies tumble out
 chocolate-bar-fair-piece | FAB | was GOOD, slide the cutter, hand the pieces out, every guest gets a chocolate moustache
 clean-up-crew-halfway-mark | FAB | was MID, hungry bins eat the leftovers, spit out what does not fit, and burp

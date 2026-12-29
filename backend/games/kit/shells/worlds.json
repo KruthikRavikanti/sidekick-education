@@ -19239,14 +19239,16 @@
  },
  "picnic": {
   "name": "Bug Picnic",
-  "oneLine": "Bugs sit on a picnic blanket, and the child counts each one and packs exactly one treat for everybody.",
+  "oneLine": "Feed every bug one treat, then pull a caterpillar long until it has one seat for each. Or lead every bug to a dance partner.",
   "actions": [
    "tap-each",
-   "add-one",
-   "balance"
+   "drag",
+   "slide",
+   "match"
   ],
   "models": [
-   "counters"
+   "counters",
+   "array"
   ],
   "topics": [
    "counting",
@@ -19261,24 +19263,33 @@
    "animals"
   ],
   "moods": [
+   "silly",
    "cozy"
   ],
   "tone": "playful",
   "heroes": [
    "bugs",
-   "a pigeon"
+   "Wiggle the caterpillar",
+   "an elephant"
   ],
   "things": [
    "picnic blanket",
    "basket",
    "treat",
-   "ant",
+   "caterpillar",
+   "seat",
+   "elephant",
    "ladybug",
-   "bird"
+   "ant",
+   "hill",
+   "broom",
+   "cactus",
+   "disco ball",
+   "butterfly"
   ],
-  "shows": "Every bug gets one number and one treat, and how far apart they sit does not change how many there are.",
+  "shows": "Every bug gets one treat, one number and one seat, and the last number is how many. How far apart they sit does not change how many there are.",
   "bestFor": "counting objects to 20 and making two groups the same",
-  "notFor": "counting past 20, matching groups over 10, written sums",
+  "notFor": "counting past 20, rings over 14, matching groups over 10, written sums",
   "swap": {
    "numbers": true,
    "story": true,
@@ -19286,17 +19297,19 @@
   },
   "kinds": {
    "count": {
-    "does": "Tap each bug once to count it (1 to 20; more than ten stand in rows), then pack that many treats.",
+    "does": "Give each bug one treat (1 to 20, scattered, in rows, or in a ring with as: 'ring'), then pull the caterpillar long: one seat for each bug. An empty seat gets an elephant.",
     "keys": [
      "count",
+     "as",
      "trap"
     ],
     "actions": [
      "tap-each",
-     "add-one"
+     "slide"
     ],
     "models": [
-     "counters"
+     "counters",
+     "array"
     ],
     "topics": [
      "counting"
@@ -19307,14 +19320,14 @@
     ]
    },
    "match": {
-    "does": "Send bugs in or out until both blankets (1 to 10 each) have the same number, however spread out they are.",
+    "does": "Lead each bug to a partner on the other blanket (1 to 10 each), send the extra ones home or fetch more from the hill until nobody is left over.",
     "keys": [
      "match",
      "trap"
     ],
     "actions": [
-     "add-one",
-     "balance"
+     "drag",
+     "match"
     ],
     "models": [
      "counters"

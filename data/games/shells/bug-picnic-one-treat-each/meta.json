@@ -2,8 +2,8 @@
   "subskillId": "K.CC.B.5-2",
   "title": "Bug Picnic: One Treat Each",
   "emoji": "🐜",
-  "premise": "The bugs are hungry! Pack one treat for each bug.",
-  "idea": "Counting up to 10 scattered objects by keeping track: bugs wander on a picnic blanket, and tapping a bug marks it with its number so it is not counted twice. The child packs that many treats, and they are handed out one each. Counting a bug twice (one treat too many) is the known slip.",
+  "premise": "The bugs are hungry! One treat for each. Then they all ride home on Wiggle the caterpillar.",
+  "idea": "Counting up to 10 scattered objects by keeping track: a bug that got its treat is done and will not take a second one. Then the child pulls a caterpillar long until it has one seat for each bug, and they all hop on. Counting a bug twice (one seat too many, an elephant takes it) is the known slip.",
   "author": "claude-stand-in",
   "shell": "picnic"
 }
