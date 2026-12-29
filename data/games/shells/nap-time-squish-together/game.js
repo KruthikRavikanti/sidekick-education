@@ -1,13 +1,13 @@
 // Nap Time: Squish Together. Skill 1.MD.A.2-1.
-// Units go end to end and touch: loose blocks have to be pushed together before they are counted.
-// Leaving spaces between units (so fewer blocks seem to fit) is the known slip.
+// Units go end to end and touch: loose pillows have to be pushed together before they are counted.
+// Leaving spaces between units (so fewer pillows seem to fit) is the known slip.
 Sidekick.game(Sidekick.shell({
   shell: "blanket",
   title: "Nap Time: Squish Together",
   emoji: "🐶",
-  premise: "These blocks land apart! Squish them together before you tuck in.",
-  outro: "Blocks must touch. No spaces, no cold spots.",
-  hint: "Tap the squish button so the blocks touch. Then add more to reach the tail.",
+  premise: "Teddy laid the pillows apart! Push them together so nobody gets cold.",
+  outro: "Pillows must touch. No spaces, no cold spots.",
+  hint: "Drag the elephant so the pillows touch. Then lay more to reach the tail.",
   tag: "leaves_spaces_between_units",
   rounds: [
     { long: 6, loose: true, trap: 4 },

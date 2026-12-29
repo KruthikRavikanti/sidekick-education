@@ -1506,10 +1506,10 @@
  },
  "blanket": {
   "name": "Nap Time",
-  "oneLine": "Lay blocks end to end under a very long sleepy pet, and a blanket is cut to that length.",
+  "oneLine": "Lay pillows from nose to tail under a very long sleepy pet, then it lies down and shows how well you measured.",
   "actions": [
-   "add-one",
    "measure",
+   "drag",
    "slide"
   ],
   "models": [
@@ -1535,18 +1535,21 @@
   "tone": "playful",
   "heroes": [
    "a very long sleepy pet",
-   "a nap teddy"
+   "a nap teddy",
+   "an elephant that pushes",
+   "a rooster"
   ],
   "things": [
-   "block",
-   "blanket",
-   "mat",
-   "row of blocks",
-   "dream"
+   "pillow",
+   "mat with places",
+   "basket",
+   "bunk bed",
+   "dream",
+   "cradle"
   ],
-  "shows": "A length is the number of same-size blocks from nose to tail, starting at the nose and touching each other.",
-  "bestFor": "first measuring with blocks: line up the start, then count the units",
-  "notFor": "rulers, inches or centimeters, half units, lengths over 11 blocks",
+  "shows": "A length is the number of same-size pillows from nose to tail, starting at the nose and touching each other.",
+  "bestFor": "first measuring with same-size units: start at the nose, no holes, count them",
+  "notFor": "rulers, inches or centimeters, half units, lengths over 11 units",
   "swap": {
    "numbers": true,
    "story": true,
@@ -1554,16 +1557,15 @@
   },
   "kinds": {
    "shift": {
-    "does": "The pet lies away from the edge. Slide the row of blocks to its nose, then count to the tail.",
+    "does": "The pet stands away from the edge. Lay the first pillow under its nose and go on to the tail.",
     "keys": [
      "long",
      "shift",
      "trap"
     ],
     "actions": [
-     "slide",
-     "add-one",
-     "measure"
+     "measure",
+     "drag"
     ],
     "models": [
      "ruler",
@@ -1579,14 +1581,13 @@
     ]
    },
    "loose": {
-    "does": "The blocks land with spaces between them. Squish them together, then lay more until they reach the tail.",
+    "does": "The pillows lie there with spaces between. An elephant pushes them together, then lay more until they reach the tail.",
     "keys": [
      "long",
      "loose",
      "trap"
     ],
     "actions": [
-     "add-one",
      "slide",
      "measure"
     ],
@@ -1604,14 +1605,14 @@
     ]
    },
    "long": {
-    "does": "Lay blocks under the pet from nose to tail and count them.",
+    "does": "Lay pillows under the pet from nose to tail. It sags where one is missing, a rooster takes an extra one.",
     "keys": [
      "long",
      "trap"
     ],
     "actions": [
-     "add-one",
-     "measure"
+     "measure",
+     "drag"
     ],
     "models": [
      "ruler",

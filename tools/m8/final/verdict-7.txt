@@ -23,7 +23,7 @@ light-board-hear-the-pattern | GOOD | a switch lights a whole column and the pat
 magic-carpet-loom-the-second-row | FAB | a missing zero is a hole, and a mouse floats down through it
 melon-ninja-half-and-quarter | FAB | one swipe cuts, Momo eats exactly the share you made
 mountain-road-nearest-ten | GOOD | the hill does the rounding; the child only picks a valley
-nap-time-start-at-the-nose | GOOD | the blanket is as long as your blocks; arrows and plus, no dragging
+nap-time-start-at-the-nose | FAB | was GOOD, the first pillow goes under the nose; roosters take the empty ones
 paper-snowflakes-fold-to-match | FAB | the dashed ghost shows the fold before you fold, then lace
 penguin-pool-square-units | FAB | rub the ice away and the squares count themselves
 pixel-pets-tenths-in-pixels | FAB | a finger paints 3/10 and it is 30 pixels

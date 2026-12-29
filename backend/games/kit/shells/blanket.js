@@ -1,182 +1,218 @@
-/* Sidekick game shell: blanket. It sits on core.js and the kit's public API. See KIT.md, "Game shells". */
+/* Sidekick game shell: blanket. Nap Time, for measuring a length with same-size units. It sits on core.js, look.js, pieces.js. See KIT.md, "Game shells".
+   A very long, very sleepy pet wants to lie down. The child lays pillows under it, one for every place on the mat, from its nose to its tail.
+   Then the pet flops down on them, and the picture shows how good the measuring was: where a pillow is missing, the pet sags down to the cold floor.
+   On an empty pillow a rooster sits down and crows. All pillows are the same size, so the number of pillows is how long the pet is.
+     long: 6                 the pet is 6 pillows long and stands at the edge of the mat
+     long: 5, shift: 3       the pet stands 3 places in from the edge. The pillows have to start under its nose, not at the edge.
+     long: 6, loose: true    Teddy has laid the pillows already, but with space in between, so only a few of them reach the tail (the trap says how
+                             many). An elephant pushes them together, and then the child sees that more are needed.
+   The child taps or sweeps the floor, or drags a pillow out of the basket. A tap on a pillow takes it away again.
+   Teaching fades: round 1 (teach 2) numbers the pillows, shows where the nose and the tail are and points at the next place. Round 2 numbers them.
+   After that they are plain until a miss. Every pet that sleeps well has a dream, and at the end all of them sleep in one big bunk bed.
+   Round keys: long (2 to 11), shift (0 to 6; long + shift up to 12), loose (not with shift; the trap is how many loose pillows lie there, 2 or more, fewer than long),
+               trap (how many pillows the known slip lays, starting at the edge; not a right answer), teach, ask, why, win, say, hint or hints, tag.
+   Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), rounds (3 to 6), pets (six emoji). */
 (function () {
   'use strict';
   var S = (typeof window !== 'undefined' ? window : globalThis).Sidekick; if (!S || !S.shell) return;
-  var K = S.shell.kit, fail = K.fail, str = K.str, tile = K.tile, sound = K.sound, INK = '#054a29';
+  var K = S.shell.kit, D = K.D, P = K.P, fx = K.fx, fail = K.fail, sound = K.sound, PI = Math.PI;
+  var N = 12, U = 7, X0 = 8, FLOOR = 77.5, TOP = 71, STAND = 50, HUE = ['#ff8fb1', '#6ec6ff', '#ffc83d', '#58d6c9', '#b48cf2', '#ffa25c'], DREAMS = ['🍪', '🐟', '🧀', '🥕', '🍦', '🧁'];
+  var KIND = { '🐱': ['cat', '#f7b45f'], '🐶': ['dog', '#cf985f'], '🐻': ['bear', '#b27c4f'], '🐰': ['rabbit', '#f4ece6'], '🦊': ['fox', '#f28d4c'], '🐸': ['frog', '#92d36e'] };
+  var n2 = function (v) { return Math.round(v * 100) / 100; }, lim = function (v, a, b) { return Math.max(a, Math.min(b, v)); }, whole = function (v) { return typeof v === 'number' && v % 1 === 0; };
+  var run = function (X, ms, step, done) { if (fx.calm) { step(1); if (done) done(); return; } var t0 = null, tick = function (t) { if (!X.stage.el.isConnected) return; if (t0 == null) t0 = t; var k = Math.min(1, (t - t0) / ms); if (step(k) === false) return; if (k < 1) window.requestAnimationFrame(tick); else if (done) done(); }; window.requestAnimationFrame(tick); };
 
-  /* ------------------------------------------------------------------ blanket
-     A nap room, for measuring length with same-size units. A very long, sleepy pet lies on a mat. The child lays
-     blocks end to end under it, from nose to tail, and a blanket is cut as long as the row of blocks.
+  /* ---------------------------------------------------------------- the place: a bedroom at night, with the moon in the window */
+  K.look('blanket', { world: 'wall:#6f74b8:none|none|0||bell|-3', host: '🧸', fx: 'snip', art: function (p) {
+    var t = p.top, T = p.T, w = P.grad(['#5257a0', '#8587cc', '#a9a3dd']), sk = P.grad(['#1c2358', '#3c4a93', '#7a7fc6']), fl = P.grad(['#c9915f', '#a86f45']), rug = P.grad(['#8f7bd1', '#6f5bb5']), s = w.def + sk.def + fl.def + rug.def + '<rect width="100" height="' + T + '" fill="' + w.url + '"/>', i, x, y;
+    for (i = 0; i < 40; i++) { x = (i % 8) * 13.4 + (Math.floor(i / 8) % 2) * 6.7; y = 4 + Math.floor(i / 8) * 17; s += '<path d="M0 -1.300L.35 -.35 1.300 0 .35 .35 0 1.300 -.35 .35 -1.300 0 -.35 -.35z" transform="translate(' + n2(x) + ' ' + y + ')" fill="#ffffff" opacity=".22"/>'; }
+    // the window: a big moon that sleeps too
+    s += D.rect(56, t + 25.6, 34, 29, '#f3e3d0', 2) + D.rect(58, t + 27.6, 30, 25, sk.url, 1); for (i = 0; i < 16; i++) s += D.circ(59 + p.rnd() * 28, t + 28.6 + p.rnd() * 20, 0.18 + p.rnd() * 0.3, '#ffffff');
+    s += P.moon(79, t + 36, 5.4) + '<path d="M76.400 ' + (t + 35.6) + 'q1 1 2 0M80 ' + (t + 35.6) + 'q1 1 2 0M78.200 ' + (t + 38) + 'q1 .8 2 0" fill="none" stroke="#b8975a" stroke-width=".5" stroke-linecap="round"/><path d="M58 ' + (t + 49) + 'q8 -5 16 -1.500t14 -.5v5.600h-30z" fill="#2b3a78"/>' + D.rect(72.2, t + 27.6, 1.4, 25, '#f3e3d0') + D.rect(58, t + 39.6, 30, 1.2, '#f3e3d0') + D.rect(54.6, t + 54, 36.8, 2, '#e6cfb4', 1);
+    // a night light, a picture and a string of paper stars
+    s += '<path d="M2 ' + (t + 26) + 'q24 9 50 1" fill="none" stroke="#d8d3f2" stroke-width=".4"/>'; for (i = 0; i < 5; i++) s += '<path d="M0 -2.400L.7 -.8 2.400 -.7 1.100 .4 1.500 2.100 0 1.200 -1.500 2.100 -1.100 .4 -2.400 -.7 -.7 -.8z" transform="translate(' + (7 + i * 10) + ' ' + n2(t + 29.6 + Math.sin((i + 0.5) / 5 * PI) * 3) + ')" fill="' + ['#ffd98a', '#ff9fb8', '#9fe3d0', '#ffd98a', '#a8c8ff'][i] + '"/>';
+    s += P.glow(16, t + 48, 17, '#ffd98a', 0.75) + '<path d="M11.500 ' + (t + 48.6) + 'l2 -7h5l2 7z" fill="#ffe9b8"/>' + D.rect(15.2, t + 48.6, 1.6, 6.4, '#8a5a3a') + D.oval(16, t + 55.4, 3.4, 1, '#8a5a3a') + D.rect(8, t + 56, 17, 1.8, '#8a5a3a', 0.6) + D.rect(9.4, t + 57.8, 1.4, 6, '#7a4c30') + D.rect(22.2, t + 57.8, 1.4, 6, '#7a4c30') + D.rect(33, t + 40, 12.4, 10, '#f3e3d0', 1) + D.rect(34.2, t + 41.2, 10, 7.6, '#ffe0d0', 0.5) + p.pic('🧸', 39.2, t + 45, 6.4);
+    // the floor and a soft rug
+    s += D.rect(0, t + 62, 100, T, fl.url) + D.rect(0, t + 61, 100, 1.6, '#f3e3d0'); for (i = 0; i < 6; i++) s += D.line(0, t + 67 + i * 10.6, 100, t + 67 + i * 10.6, '#8a5735', 0.35, 'opacity=".5"');
+    s += D.oval(50, t + 77, 56, 11.5, rug.url) + D.oval(50, t + 77, 53, 10.2, 'none', 'stroke="#cdbff5" stroke-width=".7" stroke-dasharray="2 1.600"');
+    return s;
+  } });
 
-       long: 6                 the pet is 6 blocks long and starts at the edge of the mat
-       long: 5, shift: 3       the pet lies 3 blocks in from the edge. The row of blocks starts at the edge, so the
-                               child first slides the row to line up with the nose, then counts to the tail.
+  /* ---------------------------------------------------------------- the pets: a head for each, and one very long body */
+  var head = function (pet, x, y, s, mood, cap) {
+    var k = KIND[pet]; if (!k) return D.pic(pet, x, y, 11.5 * s);
+    var c = k[1], t = k[0], dk = P.dark(c, 0.28), g = P.grad([P.light(c, 0.22), c, P.dark(c, 0.08)]), ink = '#33222b', o = '', ey = t === 'frog' ? -4.2 : -0.6, ex = t === 'frog' ? 2.9 : 2.2, m = '';
+    var pair = function (f) { return f(-1) + f(1); };
+    if (t === 'cat' || t === 'fox') o += pair(function (d) { return '<path d="M' + d * 5.2 + ' -1.500L' + d * 5 + ' -7.600L' + d * 1.2 + ' -4.800z" fill="' + (t === 'fox' ? dk : c) + '" stroke="' + (t === 'fox' ? dk : c) + '" stroke-width=".8" stroke-linejoin="round"/><path d="M' + d * 4.4 + ' -3.400L' + d * 4.4 + ' -6.200L' + d * 2.4 + ' -4.700z" fill="#ffc2cc"/>'; });
+    if (t === 'bear') o += pair(function (d) { return D.circ(d * 4.1, -4.3, 2, c) + D.circ(d * 4.1, -4.3, 1.1, P.light(c, 0.4)); });
+    if (t === 'rabbit') o += pair(function (d) { return '<g transform="rotate(' + d * (mood === 'sleep' ? 62 : 12) + ' ' + d * 2 + ' -4)">' + D.oval(d * 2.1, -8.2, 1.5, 4.4, c, 'stroke="#d9ccc4" stroke-width=".3"') + D.oval(d * 2.1, -8, 0.7, 3, '#ffc2cc') + '</g>'; });
+    if (t === 'frog') o += pair(function (d) { return D.circ(d * 2.9, -4.2, 2.2, c); });
+    o += D.oval(0, 0, 5.6, 5.1, g.url, t === 'rabbit' ? 'stroke="#d9ccc4" stroke-width=".3"' : '');
+    if (t === 'dog') o += pair(function (d) { return '<path d="M' + d * 3.6 + ' -4.400q' + d * 3.6 + ' -.4 ' + d * 3 + ' 5.400q' + d * -1.6 + ' 1.600 ' + d * -2.6 + ' -1.200z" fill="' + dk + '"/>'; });
+    if (t === 'fox') o += '<path d="M-5.300 1.200q2.600 -.6 3.700 .8l1.600 2.900q-4.200 .3 -5.300 -3.700zM5.300 1.200q-2.600 -.6 -3.700 .8l-1.600 2.900q4.200 .3 5.300 -3.700z" fill="#ffffff"/>';
+    if (t === 'cat') o += '<path d="M-1 -4.900l.3 1.500M.9 -4.900l-.2 1.500M0 -5v1.900" stroke="' + dk + '" stroke-width=".55" stroke-linecap="round"/>' + pair(function (d) { return '<path d="M' + d * 3.6 + ' 1.400l' + d * 3 + ' -.5M' + d * 3.6 + ' 2.100l' + d * 2.900 + ' .5" stroke="#ffffff" stroke-width=".3" stroke-linecap="round"/>'; });
+    if (t !== 'frog') o += D.oval(0, 2.1, t === 'rabbit' ? 1.7 : 2.3, 1.6, t === 'bear' || t === 'dog' ? P.light(c, 0.5) : '#ffffff', t === 'fox' ? 'opacity="0"' : '');
+    // eyes and mouth
+    if (mood === 'sleep' || mood === 'yawn') m += pair(function (d) { return '<path d="M' + n2(d * ex - 1) + ' ' + ey + 'q1 1.200 2 0" fill="none" stroke="' + ink + '" stroke-width=".55" stroke-linecap="round"/>'; });
+    else if (mood === 'wow') m += pair(function (d) { return D.circ(d * ex, ey, 1.6, '#ffffff', 'stroke="' + ink + '" stroke-width=".2"') + D.circ(d * ex, ey, 0.6, ink); });
+    else m += pair(function (d) { return D.circ(d * ex, ey, 1.05, ink) + D.circ(d * ex + 0.35, ey - 0.35, 0.36, '#ffffff') + '<path d="M' + n2(d * ex - 1.3) + ' ' + n2(ey - 1.5) + 'q1.300 -.6 2.600 0" fill="none" stroke="' + P.dark(c, 0.3) + '" stroke-width=".4" stroke-linecap="round"/>' ; });
+    if (t !== 'frog') m += D.oval(0, 1.1, 0.9, 0.65, t === 'cat' || t === 'rabbit' ? '#ff8fa3' : ink);
+    m += mood === 'wow' ? D.oval(0, 3.3, 1.2, 1.4, '#8c2f3a') : mood === 'yawn' ? D.oval(0, 3.1, 1.6, 1.8, '#8c2f3a') + D.oval(0, 4.1, 0.9, 0.6, '#ff9fb0') : t === 'frog' ? '<path d="M-3 1.500q3 2.400 6 0" fill="none" stroke="' + ink + '" stroke-width=".5" stroke-linecap="round"/>' : '<path d="M-1.300 2.400q.65 .8 1.300 0 .65 .8 1.300 0" fill="none" stroke="' + ink + '" stroke-width=".45" stroke-linecap="round"/>';
+    m += pair(function (d) { return D.circ(d * 4, 1.6, 0.8, '#ff8fa3', 'opacity=".5"'); });
+    if (cap) m += '<path d="M-4.600 -3.400q3.400 -6.600 10.400 -3.600 2.600 1.400 2.200 4.400 -2 -2.200 -3.600 -1.600z" fill="' + cap + '"/><path d="M-5 -2.900q4.800 -2.600 9.600 -.6" fill="none" stroke="#ffffff" stroke-width="1.500" stroke-linecap="round"/>' + D.circ(8, -2.2, 1.1, '#ffffff');
+    return P.at(x, y, s, g.def + o + m);
+  };
+  // the long body along a list of points [[x, y], ...], with a pattern of its own and a tail that curls up at the end
+  var body = function (pet, pts, stand, wag) {
+    var k = KIND[pet] || ['pet', '#f0a868'], c = k[1], dk = P.dark(c, 0.26), t = k[0], d = 'M' + n2(pts[0][0]) + ' ' + n2(pts[0][1]), i, e = pts[pts.length - 1], s = '', rim = t === 'rabbit' ? '#d3c4ba' : dk;
+    for (i = 1; i < pts.length - 1; i++) d += 'Q' + n2(pts[i][0]) + ' ' + n2(pts[i][1]) + ' ' + n2((pts[i][0] + pts[i + 1][0]) / 2) + ' ' + n2((pts[i][1] + pts[i + 1][1]) / 2); d += 'L' + n2(e[0]) + ' ' + n2(e[1]);
+    // the tail
+    s += t === 'rabbit' ? D.circ(e[0] + 2.6, e[1] - 3.6, 2.5, '#ffffff', 'stroke="' + rim + '" stroke-width=".3"') : t === 'frog' ? '' : t === 'bear' ? D.circ(e[0] + 2.8, e[1] - 3.4, 2, dk) : '<g transform="rotate(' + n2(wag || 0) + ' ' + n2(e[0] + 1) + ' ' + n2(e[1] - 2) + ')"><path d="M' + n2(e[0] + 0.6) + ' ' + n2(e[1] - 1.6) + 'q5.600 -5.500 1.600 -12" fill="none" stroke="' + rim + '" stroke-width="' + (t === 'fox' ? 5.4 : 3.6) + '" stroke-linecap="round"/><path d="M' + n2(e[0] + 0.6) + ' ' + n2(e[1] - 1.6) + 'q5.600 -5.500 1.600 -12" fill="none" stroke="' + c + '" stroke-width="' + (t === 'fox' ? 4.6 : 2.8) + '" stroke-linecap="round"/>' + (t === 'fox' ? D.circ(e[0] + 2, e[1] - 13.4, 2.2, '#ffffff') : '') + '</g>';
+    if (stand) [pts[0][0] + 3.4, pts[0][0] + 7.2, e[0] - 5.4, e[0] - 1.6].forEach(function (x, j) { if (j === 1 && e[0] - pts[0][0] < 14) return; var y = e[1]; s += D.rect(x - 1.5, y + 2, 3, stand - y - 2.4, j % 2 ? dk : P.dark(c, 0.12), 1.4) + D.oval(x - 0.4, stand - 0.8, 2.1, 1.1, P.light(c, 0.35)); });
+    s += D.path(d, 'none', 'stroke="' + rim + '" stroke-width="10" opacity=".9"') + D.path(d, 'none', 'stroke="' + c + '" stroke-width="9.200"');
+    for (i = 2; i < pts.length - 1; i += t === 'dog' ? 5 : t === 'frog' ? 3 : 2) { var x = pts[i][0], y = pts[i][1]; if (x < pts[0][0] + 6) continue; if (t === 'cat') s += D.line(x, y - 4, x + 0.5, y - 1.4, dk, 1, 'opacity=".7"'); else if (t === 'dog') s += D.oval(x, y - 1.8, 2.6, 1.9, dk, 'opacity=".6"'); else if (t === 'frog') s += D.circ(x, y - 2, 1, dk, 'opacity=".5"'); }
+    return s + '<g transform="translate(0 2.700)">' + D.path(d, 'none', 'stroke="' + P.light(c, 0.5) + '" stroke-width="2.600" opacity=".55"') + '</g>';
+  };
+  var pillow = function (x, y, h, c, num, more) { var g = P.grad([P.light(c, 0.5), P.light(c, 0.08), P.dark(c, 0.06)]), w = U - 0.3, a = x + 0.15, t = y - h; return '<g ' + (more || '') + '>' + g.def + '<path d="M' + n2(a + 0.6) + ' ' + n2(t + 0.3) + 'q' + n2(w / 2 - 0.6) + ' -1.300 ' + n2(w - 1.2) + ' 0 1 .2 .5 1.600q-.7 ' + n2(h / 2 - 1.6) + ' 0 ' + n2(h - 3.2) + 'q.4 1.400 -.5 1.500q' + n2(-w / 2 + 0.6) + ' .9 ' + n2(-w + 1.2) + ' 0q-.9 -.1 -.5 -1.500q.7 ' + n2(-h / 2 + 1.6) + ' 0 ' + n2(-h + 3.2) + 'q-.5 -1.400 .5 -1.600z" fill="' + g.url + '" stroke="' + P.dark(c, 0.22) + '" stroke-width=".4"/>' + D.line(a + 1.6, t + 1.3, a + w - 2.2, t + 1.2, '#ffffff', 0.6, 'opacity=".7"') + '</g>' + (num ? K.txt(x + U / 2, y - h / 2 + 1.8, num, 4.8, '#4a2b55') : ''); };
 
-       long: 6, loose: true    the blocks land loose, with a gap after each one, so fewer of them reach the tail.
-                               A squish button pushes them together; then the child sees more are needed.
-
-     A miss plays out: a blanket as long as the blocks is laid on the pet from its nose. Too short and the tail
-     sticks out, too long and it drags on the floor. Loose blocks make a blanket in strips, with cold gaps. The game starts with play: pick a pet and rock it to sleep with three
-     taps (`play: false` skips it). Something to keep: every snug pet has a dream, and the dreams line up on the row at the top.
-     The ask is read aloud where the device has a voice, and a speaker button repeats it.
-
-     Teaching fades. `teach: 2` (round 1): the blocks are numbered and a hand points at the next button.
-     `teach: 1` (round 2): the blocks are numbered. After that the blocks are plain until a miss.
-
-     Round keys: long (2 to 11), shift (0 to 6; long + shift up to 12), loose (not with shift; the trap is then
-                 how many loose blocks reach the tail, so the gaps come out right),
-                 trap (how many blocks the known slip lays, with the row left at the edge; not a right answer),
-                 teach, ask, why, win, say, hint or hints, tag.
-     Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false), rounds (3 to 6).
-                 To re-theme: pets ['🐱', ...] (six).
-     The last round is the solo one and may be { alt: [...] }. */
-  var N = 12, U = 7, X0 = 8, HUE = ['#ff8fb1', '#6ec6ff', '#ffc83d', '#58d6c9', '#b48cf2', '#ffa25c'], FUR = ['#f4b860', '#c98f5a', '#b9825a', '#f6f1e7', '#f08a4b', '#8fd16a'], DREAMS = ['🍪', '🐟', '🧀', '🥕', '🍦', '🧁'];
-  function blanket(spec) {
-    var rounds = Array.isArray(spec.rounds) ? spec.rounds : [];
-    if (rounds.length < 3 || rounds.length > 6) fail('blanket', 'needs 3 to 6 rounds, got ' + rounds.length);
-    var total = rounds.length, tally = [], used = [], kind = 0, PETS = K.themed(spec.pets, ['🐱', '🐶', '🐻', '🐰', '🦊', '🐸']);
-    var whole = function (v) { return typeof v === 'number' && v % 1 === 0; }, taps = function (id, n) { return n > 0 ? [{ tap: id, times: n }] : []; };
-
-    function read(o, name) {
-      var sh = o.shift == null ? 0 : o.shift;
-      if (!whole(o.long) || o.long < 2 || o.long > 11 || !whole(sh) || sh < 0 || sh > 6 || o.long + sh > N) fail('blanket', name + ' needs `long` (2 to 11) and `shift` (0 to 6) that fit on a mat of 12');
-      if (!whole(o.trap) || o.trap < 1 || o.trap > N || (sh === 0 && o.trap === o.long)) fail('blanket', name + ' needs a `trap`: a number of blocks, 1 to 12, that is not a right answer');
-      if (o.loose && (sh || o.trap >= o.long || o.trap < 2)) fail('blanket', name + ' with `loose` needs no shift and a `trap` smaller than `long`');
-      return { long: o.long, shift: sh, trap: o.trap, loose: !!o.loose };
-    }
-    // what a tutor would say while the hand plays the same kind of round
-    function tell(r) {
-      var n = r.long + (r.long === 1 ? ' block' : ' blocks');
-      if (r.loose) return ['These blocks land apart. Cold air gets in!', { at: r.trap, say: 'Squish! Now they touch, and there is room for more.' }, { at: 99, say: 'No cold spots. ' + n + ', nose to tail.' }];
-      if (r.shift) return ['The first block lands at the edge. The nose is not there!', { at: 1, say: 'Slide it under the nose, so both start together.' }, { at: 1 + r.shift, say: 'Now count on, up to the tail.' }, { at: 99, say: n + ' from nose to tail. Nothing extra.' }];
-      return ['Start at the nose. Every block is the same size.', { at: r.long - 1, say: 'Look at the tail. One more block fits.' }, { at: 99, say: 'It ends right at the tail. Stop! ' + n + '.' }];
-    }
-    // demo: the same kind of round for the example that opens the game and for "Let's do one together". Nothing in it is counted
-    function build(o, index, solo, name, demo) {
-      var r = read(o, name), onDone = null, onMissed = null, again = false, me = null; if (!demo) used[index] = o;
-      var teach = solo ? 0 : (o.teach == null ? (index === 0 ? 2 : index === 1 ? 1 : 0) : +o.teach);
-      var gate0 = !demo && index === 0 && !solo && spec.play !== false;
-      var hints = solo ? [] : (Array.isArray(o.hints) ? o.hints : o.hint ? [o.hint] : Array.isArray(spec.hints) ? spec.hints : spec.hint ? [spec.hint] : []);
-      if (!solo && !hints.length) fail('blanket', name + ' is a guided round with no hint');
-      var tag = str(o.tag || spec.tag || 'known_slip');
-      var askFor = function () { return str(o.ask || 'How long am I? Lay the blocks!'); };
-      var steps = function (slip) { return (gate0 && !again ? [{ tap: 'pick1' }, { tap: 'play', times: 3 }] : []).concat(slip ? taps('more', r.trap) : (r.loose ? taps('more', r.trap).concat([{ tap: 'squish' }], taps('more', r.long - r.trap)) : r.shift ? taps('more', 1).concat(taps('east', r.shift), taps('more', r.long - 1)) : taps('more', r.long))); };
-      me = {
-        gated: gate0, askNow: askFor, comeBack: function () { again = true; this.back = true; }, lines: tell(r),
-        how: r.loose ? ['The + key lays a block, but they land apart.', { at: r.trap, say: 'Squish them with the arrows. Then lay more!' }] : r.shift ? ['The + key lays a block. The arrow keys slide the row.', { at: 1, say: 'Put the first block under the nose.' }, { at: 1 + r.shift, say: 'Then lay blocks up to the tail.' }] : ['The + key lays one block. Start at the nose.', { at: r.long - 1, say: 'Stop when the blocks reach the tail.' }],
-        id: 'blanket' + (index + 1), phase: solo ? 'solo' : 'guided', action: 'Tuck in!', scene: 'paper', height: 124,
-        say: o.say || (solo ? 'Last nap. You can do it!' : (gate0 ? 'Pick a pet. Rock it to sleep! Then lay' : 'Lay') + ' blocks from its nose to its tail.' + (r.loose ? ' They must touch!' : '')),
-        hints: hints.slice(0, 3),
-        win: solo ? '' : str(o.win || 'Yes! ' + r.long + ' blocks, nose to tail.'),
-        setup: function (stage, sk) {
-          var gate = gate0 && !again, step = gate ? 0 : 2, rocks = 0, p = 0, c = 0, tight = !r.loose, pitch = r.loose ? (r.long - 1) / (r.trap - 1) : 1, moved = false, won = false, wave = 0, help = again, laid = false, k;
-          var started = function () { return step === 2; };
-          stage.block({ x: 0, y: 0, w: 100, h: 124, color: 'linear-gradient(#e3ecff 0%, #cfdcfb 100%)', round: 0, z: 1 });
-          stage.block({ x: 3, y: 8, w: 94, h: 15, color: 'rgba(255,255,255,.97)', border: 'border', round: 3.6, z: 4 });
-          var host = stage.sprite({ emoji: '🧸', size: 9, x: 11, y: 15.5, z: 6, float: true, label: 'The nap teddy' });
-          var mood = stage.sprite({ emoji: '💭', size: 4.2, x: 17.5, y: 10.4, z: 7 }), feel = function (e) { mood.set({ emoji: e }).pop(); };
-          var LINES = ['Pick a pet!', 'Rock it to sleep! Tap 3 times.'];
-          var ask = stage.label({ id: 'ask', text: started() ? askFor() : LINES[step], x: 53, y: 15.5, w: 62, size: 4.4, z: 5 });
-          K.ear(stage, function () { return started() ? askFor() : LINES[step]; }); if (started()) K.speak(askFor());
-          var state = stage.sprite({ id: 'state', html: '', w: 1, h: 1, x: 1, y: 1, z: 1, data: { p: 0, c: 0, tight: !r.loose, moved: false, started: started() } }); state.el.style.pointerEvents = 'none';
-          var view = stage.sprite({ html: '', w: 100, h: 60, x: 50, y: 62, z: 3, label: 'The pet on its mat and the row of blocks' }); view.el.style.pointerEvents = 'none';
-          var hand = stage.sprite({ emoji: '👆', size: 8, x: 50, y: 50, z: 25, float: true }); hand.el.style.pointerEvents = 'none'; hand.hide();
-          for (k = 0; k < total; k++) stage.sprite({ id: 'star' + k, emoji: tally[k] === undefined ? '⚪' : DREAMS[k % DREAMS.length], size: 3.8, x: 96.6 - (total - 1 - k) * 5, y: 4.4, z: 6, label: 'Nap ' + (k + 1) });
-          var mark = function (good) { if (!demo && tally[index] === undefined) tally[index] = good; };
-          var headX = X0 + r.shift * U + 6.8, pet = stage.sprite({ id: 'play', emoji: PETS[kind], size: 11.5, x: gate ? 50 : headX, y: gate ? 56 : 52, z: 7, hidden: gate, label: 'Your long pet', tap: function (sp) {
-            if (step !== 1) { if (!won) sp.pop(); return; }
-            rocks += 1; sp.shake(); sound('pop'); stage.burst(50, 46, ['💤']);
-            if (rocks >= 3) { step = 2; sp.el.classList.remove('lk-big'); sound('ding'); feel('😴'); sp.moveTo(headX, 52); keys.forEach(function (q) { q.show(); }); ask.set(askFor()); K.speak(askFor()); if (me.started) me.started(); } draw();
-          } });
-          var slide = r.shift > 0, keys = [], key = function (id, text, x, w, hot, label, fn, size) { keys.push(stage.sprite({ id: id, html: tile(text, hot, size || 5), w: w, h: 12, x: x, y: 106, z: 9, hidden: gate, label: label, tap: function () { if (won || !started()) return; wave += 1; laid = false; ask.set(askFor()); fn(); draw(); } })); };
-          var bump = function () { view.shake(); sound('no'); };
-          if (slide) {
-            key('west', '◀', 10, 14, false, 'Slide the row of blocks left', function () { if (p <= 0) return bump(); p -= 1; moved = true; sound('tick'); });
-            key('east', '▶', 26, 14, false, 'Slide the row of blocks right', function () { if (p + Math.max(c, 1) >= N) return bump(); p += 1; moved = true; sound('tick'); });
-          }
-          key('less', '−', slide ? 50 : r.loose ? 14 : 20, slide || r.loose ? 18 : 26, false, 'Take a block away', function () { if (c <= 0) return bump(); c -= 1; moved = c > 0 || p > 0; sound('tick'); }, 7);
-          key('more', '+', slide ? 79 : r.loose ? 43 : 66, slide ? 32 : r.loose ? 30 : 48, true, 'Lay one more block', function () { if (tight ? p + c >= N : c * pitch + 1 > N) return bump(); c += 1; moved = true; sound('pop'); }, 7);
-          if (r.loose) key('squish', '▶◀', 80, 30, false, 'Squish the blocks together so they touch', function () { if (tight || c < 2) return bump(); tight = true; sound('ding'); view.pop(); }, 5.4);
-          if (gate) pet.el.classList.add('lk-big');   // big until it sleeps
-          var dots = [];
-          if (gate) PETS.forEach(function (e, i) {
-            dots.push(stage.sprite({ id: 'pick' + (i + 1), html: '<div style="width:100%;height:100%;box-sizing:border-box;border-radius:50%;background:#ffffff;border:.4cqw solid ' + K.EDGE + ';box-shadow:0 .8cqw 0 ' + K.EDGE + ';display:flex;align-items:center;justify-content:center;font-size:8cqw;line-height:1;cursor:pointer">' + e + '</div>', w: 13.6, h: 13.6, x: 11.5 + i * 15.4, y: 106, z: 12, label: 'Pick this pet', tap: function () {
-              if (step !== 0) return; kind = i; step = 1; dots.forEach(function (dd) { dd.hide(); }); pet.set({ emoji: PETS[kind] }); pet.show(); pet.pop(); sound('ding'); ask.set(LINES[1]); draw();
-            } }));
-          });
-          var draw = function () {
-            var out = '', i, fur = FUR[kind % FUR.length], bx = X0 + r.shift * U, bw = r.long * U, num = teach >= 1 || help, hue = HUE[kind % HUE.length];
-            if (started()) {
-              out += '<rect x="4" y="27" width="92" height="5" rx="2.5" fill="#b9c6e6"/>';                                                     // the mat
-              out += '<path d="M' + (bx + bw - 1) + ' 20 q5 -7 2.2 -12" fill="none" stroke="' + K.LINE + '" stroke-width="3.4" stroke-linecap="round"/><path d="M' + (bx + bw - 1) + ' 20 q5 -7 2.2 -12" fill="none" stroke="' + fur + '" stroke-width="2.4" stroke-linecap="round"/>';   // the tail
-              out += '<rect x="' + bx + '" y="15" width="' + bw + '" height="12" rx="6" fill="' + fur + '" stroke="' + K.LINE + '" stroke-width=".55"/>';
-              var step1 = tight ? 1 : pitch, bxs = function (i) { return X0 + (p + i * step1) * U; };
-              if (laid && c > 0) for (i = 0; i < (tight ? 1 : c); i++) {                                                                      // the blanket, laid from the nose; loose blocks make strips
-                var qx = bx + (tight ? 0 : i * step1 * U), qw = Math.min(tight ? c * U : U, 96 - qx);
-                out += '<rect x="' + qx + '" y="12.5" width="' + qw + '" height="16.5" rx="2.5" fill="' + hue + '" fill-opacity=".92" stroke="' + K.LINE + '" stroke-width=".55"/><path d="M' + qx + ' 18h' + qw + 'M' + qx + ' 23.5h' + qw + '" stroke="#ffffff" stroke-width="1.1" opacity=".7"/>';
-              }
-              out += '<line x1="' + X0 + '" y1="36" x2="' + X0 + '" y2="47" stroke="' + K.LINE + '" stroke-width=".4" stroke-dasharray="1 1"/>';
-              for (i = 0; i < c; i++) {
-                out += '<rect x="' + (bxs(i) + 0.25) + '" y="37" width="' + (U - 0.5) + '" height="8.6" rx="1.3" fill="#6ec6ff" stroke="' + K.LINE + '" stroke-width=".5"/>';
-                if (num) out += '<text x="' + (bxs(i) + U / 2) + '" y="43.2" font-size="4.4" font-weight="700" text-anchor="middle" fill="' + INK + '" font-family="Fredoka,sans-serif">' + (i + 1) + '</text>';
-              }
-              if (num || help) out += '<path d="M' + bx + ' 29v7M' + (bx + bw) + ' 29v7" stroke="#e8590c" stroke-width=".6" stroke-dasharray="1.2 1"/>';   // nose and tail lines
-            }
-            view.set({ html: '<svg viewBox="0 0 100 60" style="width:100%;height:100%">' + out + '</svg>', w: 100, h: 60 });
-            state.data.p = p; state.data.c = c; state.data.tight = tight; state.data.moved = moved; state.data.started = started();
-            var at = null, xs = slide ? { west: 12, east: 28, less: 52, more: 82 } : r.loose ? { less: 16, more: 46, squish: 83 } : { less: 23, more: 70 };
-            if (!solo && !won && !laid) {
-              if (step === 0) at = [15, 113]; else if (step === 1) at = [54, 64];
-              else if (teach >= 2) { if (slide && c < 1) at = [xs.more, 113]; else if (p < r.shift) at = [xs.east, 113]; else if (p > r.shift) at = [xs.west, 113]; else if (!tight && c >= r.trap) at = [xs.squish, 113]; else if (c < r.long) at = [xs.more, 113]; else if (c > r.long) at = [xs.less, 113]; }
-              else if (!moved) at = [xs.more, 113];
-            }
-            if (at && !demo) { hand.show(); hand.moveTo(at[0], at[1]); } else hand.hide();
-          };
-          draw();
-
-          onMissed = function () {
-            if (won) return;
-            var mine = (wave += 1), tail = r.shift + r.long;
-            mark(false); sound('no'); help = true; laid = true; feel('🤔'); host.shake(); draw(); view.pop();
-            var edge = p !== r.shift, cold = function (x) { stage.burst(x, 46, ['🥶']); pet.shake(); };
-            if (!tight) { ask.set(solo ? 'Brr! Cold spots!' : 'Brr! Cold spots! Squish the blocks together.'); cold(X0 + (r.shift + r.long / 2) * U); }
-            else if (c < r.long) { ask.set(solo ? 'Brr! Too short!' : 'Brr! My tail sticks out. ' + (edge ? 'Start at my nose!' : (r.long - c) + ' more!')); cold(X0 + tail * U); }
-            else if (c > r.long) ask.set(solo ? 'Too long! It drags.' : 'Too long! ' + (edge && p < r.shift ? 'Start at my nose, not the edge.' : (c - r.long) + ' too many.'));
-            else ask.set(solo ? 'Line up the blocks first!' : 'Slide the blocks under my nose to be sure!');
-            sk.after(4600, function () { if (mine !== wave || won) return; laid = false; draw(); ask.set(askFor()); });
-          };
-          onDone = function () {
-            won = true; wave += 1; help = true; laid = true; mark(sk.round.attempts <= 1); feel('🎉'); sound('yes'); hand.hide();
-            var dream = DREAMS[index % DREAMS.length], sticker = stage.get('star' + index); if (sticker && !demo) sticker.set({ emoji: dream }).pop();
-            draw(); view.pop(); stage.burst(X0 + (r.shift + r.long / 2) * U, 44, ['💤', '✨', '💤']);
-            var cloud = stage.sprite({ emoji: '💭', size: 13, x: Math.min(86, headX + 11), y: 37, z: 12, float: true }), wish = stage.sprite({ emoji: dream, size: 6, x: Math.min(86, headX + 11.4), y: 35.6, z: 13, float: true }); cloud.el.style.pointerEvents = 'none'; wish.el.style.pointerEvents = 'none'; cloud.pop();
-            ask.set(r.long + ' blocks! Sweet dreams. 💤'); if (demo) return; K.cheer(stage, sk, K.streak(tally, index), 50, 34);
-            if (index === total - 1) sk.after(1700, function () { var first = tally.filter(function (x) { return x === true; }).length; ask.set('Everyone is asleep! ' + first + ' of ' + total + ' first try.'); stage.burst(72, 6, ['🎉', '💤', '⭐']); sk.confetti(); });
-          };
-        },
-        check: function (stage) { var d = stage.get('state'); return !!(d && d.data.started && d.data.p === r.shift && d.data.c === r.long && d.data.tight); },
-        solution: function () { return steps(false); },
-        mistakes: [{ tag: tag, when: function (stage) { var d = stage.get('state'); return !!(d && d.data.started && d.data.p === 0 && d.data.c === r.trap && (!r.loose || !d.data.tight)); },
-          say: str(o.why || (r.loose ? 'Blocks must touch, with no space between. Squish them, then see how many more fit.' : r.shift ? 'Line the first block up with the nose. Then count blocks to the tail.' : 'Lay blocks until they reach the tail. Then stop.')),
-          steps: function () { return steps(true); } }],
-        onWin: function () { if (onDone) onDone(); },
-        onMiss: function () { if (onMissed) onMissed(); },
-        ready: function (stage) { var d = stage.get('state'); return !!(d && d.data.started && d.data.moved && d.data.c > 0); }
-      };
-      return me;
-    }
-    var last = rounds.length - 1, made = rounds.map(function (o, i) {
-      var solo = i === last, pick = solo && Array.isArray(o.alt) && o.alt.length ? S.pick(o.alt) : o;
-      if (solo && Array.isArray(o.alt)) o.alt.forEach(function (x, j) { read(x, 'the last round, variant ' + (j + 1)); });
-      return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
+  S.shell.add('blanket', function (spec) {
+    return K.build('blanket', spec, {
+      picks: ['🐱', '🐶', '🐻', '🐰', '🦊', '🐸'], pickKey: 'pets', pickLabel: 'Pick this pet', lines: ['Who is sleepy?', 'Rock it to sleep! Tap 3 times.'], intro: 'Pick a pet. Rock it to sleep!',
+      host: '🧸', hostLabel: 'The nap teddy', emoji: '💤', done: 'Shh! Everyone is asleep.', last: 'Last nap. You can do it!', askSize: 4.4, cheerAt: [26, 30], finale: 5200, pickY: 108,
+      star: function (G, k) { return DREAMS[k % DREAMS.length]; },
+      read: function (o, name) {
+        var sh = o.shift == null ? 0 : o.shift;
+        if (!whole(o.long) || o.long < 2 || o.long > 11 || !whole(sh) || sh < 0 || sh > 6 || o.long + sh > N) fail('blanket', name + ' needs `long` (2 to 11) and `shift` (0 to 6) that fit on a mat of 12');
+        if (!whole(o.trap) || o.trap < 1 || o.trap > N || (sh === 0 && o.trap === o.long)) fail('blanket', name + ' needs a `trap`: a number of pillows, 1 to 12, that is not a right answer');
+        if (o.loose && (sh || o.trap >= o.long || o.trap < 2)) fail('blanket', name + ' with `loose` needs no shift and a `trap` smaller than `long`');
+        return { long: o.long, shift: sh, trap: o.trap, loose: !!o.loose, pitch: o.loose ? (o.long - 1) / (o.trap - 1) : 1 };
+      },
+      like: function (r) { return r.loose ? 'loose' : r.shift ? 'shift' : 'long'; },
+      data: function (G) { var r = G.r, i, on = []; if (r.loose) for (i = 0; i < r.trap; i++) on.push(i * r.pitch); return { on: on, tight: !r.loose }; },
+      say: function (G) { var r = G.r; return r.loose ? 'Push the pillows together. Then lay more, up to the tail.' : r.shift ? 'Start under the nose. Lay pillows up to the tail.' : 'Lay pillows from its nose to its tail.'; },
+      ask: function (G) { var r = G.r; return r.loose ? 'Teddy laid my pillows. Are they good for a nap?' : r.shift ? 'I am so sleepy! Start the pillows at my nose.' : 'I am so long! How many pillows do I need?'; },
+      action: 'Good night!',
+      win: function (G) { return 'Yes! ' + G.r.long + ' pillows, nose to tail.'; },
+      why: function (G) { var r = G.r; return r.loose ? 'Pillows must touch, with no space between. Push them, then see how many more fit.' : r.shift ? 'Put the first pillow under the nose. Then count to the tail.' : 'Lay pillows until they reach the tail. Then stop.'; },
+      // the opening example (how: what to do) and "Let's do one together" (lesson: why it works)
+      how: function (G) { var r = G.r; return r.loose ? ['There are holes! Push the pillows together.', { at: 1, say: 'Now lay more, up to the tail.' }] : r.shift ? ['The nose is here! Tap the floor under it.', { at: 1, say: 'Lay pillows up to the tail. Then stop.' }] : ['Tap the floor under the nose. A pillow lands there.', { at: r.long - 1, say: 'Stop when you reach the tail.' }]; },
+      lesson: function (G) {
+        var r = G.r, n = r.long + ' pillows'; if (r.loose) return ['There are holes. The cold floor comes through!', { at: 1, say: 'Now they touch, and there is room for more.' }, { at: 99, say: 'No holes. ' + n + ', nose to tail.' }];
+        if (r.shift) return ['Do not start at the edge. Look for the nose!', { at: 1, say: 'One under the nose. Now count up to the tail.' }, { at: 99, say: n + ', nose to tail. No empty ones.' }];
+        return ['Start at the nose. All pillows are the same size.', { at: r.long - 1, say: 'Look at the tail. One more fits.' }, { at: 99, say: 'Stop at the tail! ' + n + ' long.' }];
+      },
+      steps: function (G, slip) {
+        var r = G.r, out = [], i, a = slip ? 0 : r.shift, n = slip ? r.trap : r.long; if (r.loose && slip) return [{ tap: 'pet' }];
+        if (r.loose) { out.push({ drag: 'push', toXY: [X0 + r.trap * U + 4, 73] }); a = r.trap; n = r.long - r.trap; } for (i = 0; i < n; i++) out.push({ tap: 's' + (a + i) }); return out;
+      },
+      check: function (r, d) { return d.on.length === r.long && d.on.every(function (v, i) { return Math.abs(v - r.shift - i) < 0.01; }); },
+      trap: function (r, d) { return d.on.length === r.trap && (r.loose ? !d.tight : d.on.every(function (v, i) { return Math.abs(v - i) < 0.01; })); },
+      ready: function (r, d) { return r.loose || d.on.length > 0; },
+      scene: function (X) { return scene(X); }
     });
-    // a sister round for the lesson: the same kind of question, or else the round itself
-    var sister = function (i, easy) {
-      var mine = used[i], pool = rounds.slice(0, i).reverse().concat((rounds[last].alt || []).filter(function (o) { return used.indexOf(o) < 0; }), rounds.slice(i + 1, last)); if (easy) pool = (rounds[last].alt || []).filter(function (o) { return used.indexOf(o) < 0 && o.long !== mine.long; }).sort(function (a, b) { var w = function (o) { return o.long; }; return w(a) - w(b); }).concat(rounds.slice(i + 1, last), pool);   // the example at the start: a small one that the game will not ask
-      var by = function (f) { return pool.filter(function (o) { return f(o) === f(mine); })[0]; };
-      var o = by(function (o) { return !!o.shift + '' + !!o.loose; }) || mine, D = build(Object.assign({}, o, { teach: 2 }), Math.min(i, last - 1), false, 'a lesson', true); D.same = o === mine; return D;
+  });
+
+  function scene(X) {
+    var r = X.r, st = X.stage, d = X.d, V = K.view(X, 0, 24, 100, 100, 3, true), pet = X.PICKS[(X.memo.kind + (X.demo ? 3 : X.index)) % X.PICKS.length], A = X0 + r.shift * U, B = A + r.long * U, act = null, rock = 0, taps = 0, tilt = 0, mode = 'lay', last = -1, fresh = -1, gone = false;
+    var hue = function (i) { return HUE[i % HUE.length]; }, tight = function () { return d.on.every(function (v, i) { return Math.abs(v - i) < 0.01; }); }, stop = function () { act = null; };
+    var has = function (i) { return d.on.some(function (v) { return Math.abs(v - i) < 0.99; }); };
+
+    // ---- the warm-up: a cradle. Every tap rocks it, and the yawns get bigger
+    X.play({ html: '<div style="width:100%;height:100%"></div>', w: 60, h: 50, x: 50, y: 66, label: 'Rock the cradle', hand: [60, 78], onTap: function (n) { taps = n; var mine = n; fx.note(st, 50, 38, ['Yaaawn', 'Zzz', 'Zzzzzz'][Math.min(2, n - 1)], '#fff3c4'); run(X, 900, function (k) { if (mine !== taps || X.step() !== 1) return false; rock = Math.sin(k * PI * 4) * (1 - k) * 11; V.set(cradle()); }); } });
+    var cradle = function () {
+      var p = X.pick(), q = HUE[X.memo.kind % HUE.length];
+      return D.oval(50, 88, 25, 3, 'rgba(30,15,40,.3)') + '<g transform="rotate(' + n2(rock) + ' 50 96)">' + D.rect(26, 60, 3, 22, '#d9a066', 1.4) + D.rect(71, 60, 3, 22, '#d9a066', 1.4) + D.oval(50, 71, 21, 5, '#fff7ec') + head(p, 50, 63.5, 2, taps ? (taps > 1 ? 'sleep' : 'yawn') : 'calm', taps > 1 ? q : '') + '<path d="M27 71q23 9 46 0v11q-23 5 -46 0z" fill="' + q + '"/><path d="M27 75.500q23 9 46 0M27 79.500q23 6 46 0" fill="none" stroke="#ffffff" stroke-width="1.200" opacity=".6"/><path d="M22 82q28 13 56 0l-2 4q-26 10 -52 0z" fill="#b97a48"/></g>';
     };
-    return { demo: sister, title: spec.title, emoji: spec.emoji || '💤', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '💤', rounds: made };
+
+    // ---- the floor: tap or sweep to lay a pillow, tap a pillow to take it away
+    var sort = function () { d.on.sort(function (a, b) { return a - b; }); };
+    var lay = function (i, how) {
+      if (r.loose && !d.tight) { sound('no'); X.say('Push them together first!'); fx.shake(st, 0.4); return; } stop(); var on = has(i), m = how || (on ? 'take' : 'lay'); if (i < 0 || i >= N || (m === 'lay') === on) return;
+      if (m === 'lay') { d.on.push(i); fresh = i; sound('pop'); if (!fx.calm) fx.fly(st, '', [20, 98], [X0 + (i + 0.5) * U, FLOOR - 3], { html: '<svg viewBox="0 0 8 8">' + pillow(0.5, 7, 6, hue(i)) + '</svg>', size: 8, ms: 230, high: 9 }); fx.boom(st, 'dust', X0 + (i + 0.5) * U, FLOOR, { n: 4, size: 0.5, colors: ['#ffffff', '#efe6ff'] }); }
+      else { d.on = d.on.filter(function (v) { return Math.abs(v - i) >= 0.99; }); fresh = -1; sound('tick'); }
+      sort(); d.moved = true;
+    };
+    for (var i = 0; i < N; i++) (function (i) { K.hot(X, 's' + i, X0 + (i + 0.5) * U, 74, 9.6, 13, 'Place ' + (i + 1) + ' on the mat', function () { lay(i); }, 9); })(i);
+    var mat = K.touch(st, { x: X0 - 1, y: 66, w: N * U + 2, h: 15, z: 11, on: function () { return X.started() && !X.won(); }, start: function (p) { last = -1; mode = has(lim(Math.floor((p[0] - X0) / U), 0, N - 1)) ? 'take' : 'lay'; }, value: function () { return last; }, want: function (x) { return lim(Math.floor((x - X0) / U), 0, N - 1); },
+      set: function (v) { var a = last < 0 ? v : last + (v > last ? 1 : -1), s = v >= a ? 1 : -1, k; X.wave += 1; X.say(X.askFor()); for (k = a; s > 0 ? k <= v : k >= v; k += s) lay(k, mode); last = v; X.draw(); st.changed(); } });
+    st.zone({ id: 'floor', x: X0 - 3, y: 58, w: N * U + 6, h: 25, look: 'ghost', layout: 'free', label: 'The mat', showLabel: false, accepts: 'pillow', onDrop: function (sp, z) { var x = sp.x, k = lim(Math.floor((x - X0) / U), 0, N - 1), j; sp.home(); sp.moveTo(sp.homeX, sp.homeY, { jump: true }); if (X.won() || !X.started()) return; X.wave += 1; X.say(X.askFor()); if (has(k)) { for (j = 0; j < N && has(j) || j < r.shift && has(r.shift) === false && j < N; j++) { /* look for the next free place */ } k = j; } lay(k, 'lay'); X.draw(); } });
+    var one = X.g(st.sprite({ id: 'pillow', html: '<svg viewBox="-1 -1 9 8" style="width:100%;height:100%;overflow:visible">' + pillow(0, 6.4, 6, HUE[X.index % HUE.length]) + '</svg>', w: 12, h: 10.6, x: 20, y: 95.5, z: 14, drag: true, kind: 'pillow', label: 'A pillow. Drag it under the pet' }));
+    K.hot(X, 'pet', (A + B) / 2, 51, Math.max(14, r.long * U), 13, 'Pat the sleepy pet', function () { stop(); sound('tick'); fx.boom(st, 'star', A + 5, 42, { n: 5, size: 0.6 }); fx.note(st, A + 6, 40, 'Purr', '#fff3c4'); }, 9);
+
+    // ---- the elephant pushes loose pillows together
+    var push = null, held = false, front = function () { return X0 + (d.on[d.on.length - 1] + 1) * U; };
+    if (r.loose) {
+      push = X.g(st.sprite({ id: 'push', emoji: '🐘', size: 13, x: Math.min(94, front() + 6), y: 71.5, z: 15, drag: 'free', label: 'The elephant. Drag it to push the pillows' }));
+      var seat = function () { push.moveTo(Math.min(94, front() + 6), 71.5, { jump: true }); };
+      var shove = function () {
+        var edge = (push.x - 6 - X0) / U, k, lim1 = edge - 1, was = d.tight; X.wave += 1; stop(); for (k = d.on.length - 1; k >= 0; k--) { d.on[k] = Math.max(k, Math.min(d.on[k], lim1)); lim1 = d.on[k] - 1; } d.tight = tight(); if (d.tight) d.on = d.on.map(function (v, i) { return i; });
+        if (d.on[d.on.length - 1] !== last) { last = d.on[d.on.length - 1]; if (Math.random() < 0.3) sound('tick'); } d.moved = true; if (d.tight && !was) { sound('ding'); fx.boom(st, 'dust', front(), FLOOR - 3, { n: 14 }); fx.note(st, front() - 8, 60, 'Squish!', '#ffffff'); X.say('Now they touch! Is there room for more?'); } X.draw();
+      };
+      push.el.addEventListener('pointerdown', function () { held = true; }); push.el.addEventListener('pointermove', function () { if (!held || X.won() || d.tight || !push.el.classList.contains('sk-held')) return; push.moveTo(lim(push.x, X0 + r.trap * U + 6, 94), 71.5, { jump: true }); shove(); });
+      ['pointerup', 'pointercancel'].forEach(function (t) { push.el.addEventListener(t, function () { if (!held) return; held = false; if (!X.won()) seat(); X.draw(); }); });
+      push.el.addEventListener('keydown', function (e) { if (e.key !== 'ArrowLeft' || X.won() || !X.started() || d.tight) return; e.preventDefault(); push.moveTo(X0 + r.trap * U + 6, 71.5, { jump: true }); shove(); st.changed(); });
+      st.on('change', function () { if (!held && !X.won()) seat(); });
+    }
+
+    // ---- where the body is: straight while it stands, and on the pillows (or down on the floor) when it lies
+    var line = function (k, shake) {
+      var a = 0.68, b = r.long - 0.68, m = Math.max(4, Math.round((b - a) * 4)), h = [], i, pass, out = []; for (i = 0; i <= m; i++) { var t = r.shift + a + (b - a) * i / m, up = d.on.some(function (v) { return t >= v - 0.02 && t < v + 1.02; }); h.push((up ? TOP : FLOOR + 0.6) - 4.6); }
+      for (pass = 0; pass < (r.loose ? 2 : 4); pass++) h = h.map(function (v, i) { return i === 0 || i === m ? v : (h[i - 1] + v * 2 + h[i + 1]) / 4; });
+      for (i = 0; i <= m; i++) out.push([X0 + (r.shift + a + (b - a) * i / m) * U + (shake || 0), STAND + (h[i] - STAND) * k + (1 - k) * (0.7 * Math.sin(i / m * PI)) - Math.sin(k * PI) * 9]); return out;
+    };
+    var ends = function () { var e = []; d.on.forEach(function (v) { if (v + 1 <= r.shift + 0.01 || v >= r.shift + r.long - 0.01) e.push(v); }); return e; };
+    var bare = function () { var n = 0, t; for (t = 0.06; t < r.long; t += 0.125) if (!d.on.some(function (v) { return r.shift + t >= v - 0.02 && r.shift + t <= v + 1.02; })) n += 1; return n / 8; };
+    var TT = 3400, night = function (kind) {
+      var me = act = { kind: kind, ms: 0 }, a = 0, who = ends(); sound('toot');
+      run(X, TT, function (k) { if (act !== me) return false; me.ms = k * TT; V.set(pic());
+        if (a < 1 && me.ms > 560) { a = 1; sound('chop'); fx.shake(st, 0.6); fx.boom(st, 'dust', (A + B) / 2, FLOOR, { n: 16, size: 1.1, colors: ['#ffffff', '#efe6ff'] }); if (kind !== 'win' && bare() > 0.2) { fx.note(st, (A + B) / 2, 56, 'Brrr!', '#c9f0ff'); st.burst(B - 6, 60, ['🥶']); } }
+        if (a < 2 && me.ms > 1150) { a = 2; if (who.length && kind !== 'win') { sound('toot'); fx.note(st, 50, 46, 'Cock-a-doodle-doo!', '#ffe066'); } if (kind === 'win') { sound('ding'); st.burst(A + 8, 52, ['💤', '✨', '💤']); } } }, function () { if (act === me) { me.still = true; V.set(pic()); } });
+    };
+
+    // ---- the picture
+    var pic = function () {
+      if (X.step() < 2) return cradle(); if (act && act.kind === 'dorm') return '';
+      var s = '', i, num = X.teach >= 1 || X.help, ms = act ? act.ms : 0, k = act ? lim(ms / 560, 0, 1) : 0, win = X.won(), who = act && !win ? ends() : [], cold = act && !win && bare() > 0.2, wake = act && !win && (who.length && ms > 1000 || cold && ms > 600), cap = hue(X.memo.kind);
+      // the mat has a place for every pillow
+      s += D.rect(X0 - 0.8, FLOOR - 1.6, N * U + 1.6, 4.4, '#fff3e0', 1) ; for (i = 0; i < N; i++) s += D.rect(X0 + i * U + 0.2, FLOOR - 1.1, U - 0.4, 3.4, i % 2 ? '#ffd9b0' : '#ffe6c8', 0.6);
+      if ((X.teach >= 2 || X.help) && !act && d.tight) for (i = 0; i < r.long; i++) if (!has(r.shift + i)) s += D.rect(A + i * U + 0.5, FLOOR - 6.4, U - 1, 5.8, 'rgba(255,255,255,.12)', 1.6, 'stroke="#fff3c4" stroke-width=".5" stroke-dasharray="1.300 1.100"');
+      if ((num || r.shift) && k < 0.2) s += [A, B].map(function (x, j) { return D.line(x, STAND + 1, x, FLOOR + 3, '#ffe066', 0.6, 'stroke-dasharray="1.500 1.200"'); }).join('');
+      d.on.forEach(function (v, j) { var flat = k >= 1 && v + 1 > r.shift + 0.05 && v < r.shift + r.long - 0.05, shown = num && !win ? j + 1 : win && ms > 700 + j * 130 ? j + 1 : 0; s += pillow(X0 + v * U, FLOOR, flat ? 5.2 : 6.2, hue(Math.round(v)), 0, v === fresh && !fx.calm && !act ? 'class="k-pop" style="animation-delay:.16s"' : ''); });
+      var jig = cold && ms > 600 && ms < 2400 ? Math.sin(ms / 28) * 0.5 : 0, pts = line(k < 1 ? k * k : 1, jig), stand = k < 0.5 ? STAND + 13 - k * 6 : 0, hy = pts[0][1] - 1.6 - (wake ? Math.abs(Math.sin(ms / 150)) * 1.6 * (ms < 2600 ? 1 : 0) : 0), breath = win && k >= 1 ? Math.sin(ms / 420) * 0.5 : 0;
+      if (breath) pts = pts.map(function (p, i) { return [p[0], p[1] - (breath + 0.5) * Math.sin(i / (pts.length - 1) * PI)]; });
+      s += (stand ? D.oval((A + B) / 2, STAND + 13, r.long * U / 2, 1.4, 'rgba(30,15,40,.25)') : '') + body(pet, pts, stand, act ? 0 : 0);
+      // the blanket slides over when everything is right
+      if (win && ms > 700) { var q2 = lim((ms - 700) / 700, 0, 1), from = Math.min(pts.length - 2, Math.max(2, Math.round(7.4 / (r.long * U) * pts.length + 1))), to = from + Math.round((pts.length - 1 - from) * q2), dd = ''; for (i = to; i >= from; i--) dd += (dd ? 'L' : 'M') + n2(pts[i][0] + (i === pts.length - 1 ? 3.6 : 0)) + ' ' + n2(pts[i][1] - 0.6); if (to > from) s += D.path(dd, 'none', 'stroke="' + P.dark(cap, 0.18) + '" stroke-width="12" style="stroke-linecap:butt"') + D.path(dd, 'none', 'stroke="' + cap + '" stroke-width="11.200" style="stroke-linecap:butt"') + '<g transform="translate(0 -2.600)">' + D.path(dd, 'none', 'stroke="#ffffff" stroke-width="1" opacity=".65" style="stroke-linecap:butt"') + '</g><g transform="translate(0 1.600)">' + D.path(dd, 'none', 'stroke="#ffffff" stroke-width="1" opacity=".65" style="stroke-linecap:butt"') + '</g>'; }
+      s += head(pet, A + 5.4, hy, 1.06, win && k >= 1 ? 'sleep' : wake ? 'wow' : act ? 'yawn' : d.on.length && !r.loose ? 'calm' : 'yawn', win ? cap : '');
+      // who takes the empty pillows
+      who.forEach(function (v, j) { if (ms < 760) return; var q = lim((ms - 760) / 300, 0, 1); s += D.pic('🐓', X0 + (v + 0.5) * U, FLOOR - 11 - (1 - q) * 14 - (ms > 1100 ? Math.abs(Math.sin(ms / 110 + j)) * 1.6 : 0), 11); });
+      if (num || win) d.on.forEach(function (v, j) { if (win ? ms > 700 + j * 130 : true) s += D.circ(X0 + (v + 0.5) * U, FLOOR + 5.2, 2.7, '#fffaf0', 'stroke="#6f5bb5" stroke-width=".4"') + K.txt(X0 + (v + 0.5) * U, FLOOR + 6.8, j + 1, 4.2, '#4a2b55'); });
+      // the dream
+      if (win && ms > 1500) { var cx = lim(A + 22, 30, 74), dr = DREAMS[X.index % DREAMS.length]; s += D.circ(A + 11, 57, 1, '#ffffff') + D.circ(A + 14, 53, 1.5, '#ffffff') + P.at(cx, 47, lim((ms - 1500) / 350, 0.05, 1), P.cloud(0, 0, 1.5) + D.pic(dr, 0, -3.4, 8)); }
+      // the basket
+      s += D.oval(20, 113, 14, 1.8, 'rgba(30,15,40,.3)') + pillow(9.5, 101, 6, HUE[(X.index + 2) % 6]) + pillow(23.5, 101.4, 6, HUE[(X.index + 4) % 6]) + '<path d="M7 100h26l-2.600 13h-20.800z" fill="#c98f55"/><path d="M7.600 103h24.800M8.200 106.200h23.600M8.900 109.400h22.200M12 100l1.600 13M17 100l.8 13M23 100l-.8 13M28 100l-1.600 13" stroke="#8f5c30" stroke-width=".5" fill="none"/>' + D.rect(6, 98.6, 28, 2.6, '#e0ab72', 1.3);
+      return s;
+    };
+    // the end: one big bunk bed, and everybody snores in turn
+    var dorm = function () {
+      var all = X.PICKS.slice(0, 5), me = act = { kind: 'dorm' }; X.go(null); one.hide(); if (push) push.hide(); fx.boom(st, 'star', 50, 50, { n: 30 });
+      run(X, 7000, function (k) {
+        if (act !== me) return false; var s = D.rect(5, 27, 3, 84, '#d9a066', 1.4) + D.rect(92, 27, 3, 84, '#d9a066', 1.4), i, t = k * 22; for (i = 0; i < all.length; i++) {
+          var y = 41 + i * 16.4, w = [58, 66, 50, 70, 62][i], x = 13 + (i % 2) * 6, b = Math.max(0, Math.sin(t - i * 0.9)) * 1.1, pts = [], j, c = hue(i + 1); for (j = 0; j <= 10; j++) pts.push([x + 5 + (w - 6) * j / 10, y - 4.6 - b * Math.sin(j / 10 * PI)]);
+          s += D.rect(6, y + 2.6, 88, 2.4, '#e9c08c', 0.8) + D.rect(9, y - 0.4, 82, 3.2, '#fff7ec', 1.4) + body(all[i], pts, 0, 0) + '<path d="M' + n2(x + 16) + ' ' + n2(y + 1) + 'v-9.600q' + n2((w - 14) / 2) + ' ' + n2(-1.6 - b * 2) + ' ' + n2(w - 14) + ' 0v9.600z" fill="' + c + '"/><path d="M' + n2(x + 16) + ' ' + n2(y - 5) + 'q' + n2((w - 14) / 2) + ' ' + n2(-1.6 - b * 2) + ' ' + n2(w - 14) + ' 0M' + n2(x + 16) + ' ' + n2(y - 1.6) + 'h' + n2(w - 14) + '" fill="none" stroke="#ffffff" stroke-width=".9" opacity=".6"/>' + head(all[i], x + 6, y - 5.4, 1, 'sleep', c);
+          if (b > 0.5) s += K.txt(x + 14 + b * 3, y - 11 - b * 2, 'z', 3.4 + b * 1.6, '#fff3c4'); }
+        s += D.pic('🧸', 82, 33.4, 11, 'class="k-bob"'); V.set(s);
+      });
+    };
+
+    return {
+      picked: function () { pet = X.PICKS[X.memo.kind]; V.set(pic()); }, begin: function () { if (mat) mat.style.pointerEvents = 'auto'; pet = X.PICKS[(X.memo.kind + X.index) % X.PICKS.length]; V.set(pic()); },
+      draw: function () { X.go(X.started() && !(act && act.kind === 'dorm') && !X.demo ? [67, 103, 52, 13] : null, X.won() ? 'Next' : 'Good night!'); if (push) { if (d.tight || X.won() || !X.started()) push.hide(); else push.show(); } if (one) { if (r.loose && !d.tight || X.won()) one.hide(); else if (X.started()) one.show(); } if (act && act.kind === 'dorm') return; if (!act || act.still || act.ms === 0) V.set(pic()); },
+      point: function () { if (act || !(X.teach >= 2 || X.teach >= 1 && !d.moved)) return null; if (r.loose && !d.tight) return push ? [push.x, 74] : null; var i, e = ends(); for (i = 0; i < r.long; i++) if (!has(r.shift + i)) return [A + (i + 0.5) * U, FLOOR - 2]; return e.length ? [X0 + (e[0] + 0.5) * U, FLOOR - 2] : null; },
+      miss: function () {
+        var e = ends(), b = bare(), kind = e.length ? 'extra' : 'short'; night(kind);
+        X.say(!d.tight ? 'Brrr! Cold air comes up between the pillows.' : e.length && b > 0.2 ? 'Brrr! And a rooster on my pillow!' : e.length ? (e[0] < r.shift ? 'A rooster! Start at my nose, not at the edge.' : 'A rooster took the empty pillow!') : has(r.shift + r.long - 1) ? 'Brrr! There is a hole under my tummy.' : 'Brrr! My tail is on the cold floor.'); X.later(5200, function () { stop(); X.say(X.askFor()); });
+      },
+      win: function () { night('win'); X.say(r.long + ' pillows long. Sweet dreams!'); if (!X.demo && X.index === X.total - 1) X.sk.after(4000, dorm); }
+    };
   }
-  S.shell.add('blanket', blanket);
 })();

@@ -1,13 +1,13 @@
 // Nap Time: Start at the Nose. Skill K.MD.A.2-1.
-// Line up the starting ends before measuring: the first block goes under the nose, not at the edge of the mat.
+// Line up the starting ends before measuring: the first pillow goes under the nose, not at the edge of the mat.
 // Measuring from the edge (not aligning the start) is the known slip.
 Sidekick.game(Sidekick.shell({
   shell: "blanket",
   title: "Nap Time: Start at the Nose",
   emoji: "🐱",
-  premise: "The pet is not at the edge of the mat! Line the blocks up with its nose first.",
+  premise: "The pet is not at the edge of the mat! Find its nose and start there.",
   outro: "Line up the start. Then measure.",
-  hint: "Slide the blocks until the first one sits under the nose. Then add to the tail.",
+  hint: "Put the first pillow under the nose. Then lay more up to the tail.",
   tag: "starts_at_the_edge",
   rounds: [
     { long: 4, shift: 2, trap: 6 },

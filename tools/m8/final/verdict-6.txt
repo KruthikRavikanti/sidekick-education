@@ -23,7 +23,7 @@ light-board-always-even | GOOD | Cut the wall, then every size is tested: a proo
 magic-carpet-loom-split-and-sew | FAB | Snip a big times problem into two easy ones, count empty mouse seats, fly.
 melon-ninja-fair-shares | FAB | One swipe, and springs tell you if it was fair. Show this one to a friend.
 mountain-road-nearest-hundred | MID | The rolling car is right, but the child only taps one of five numbers.
-nap-time-squish-together | GOOD | Squishing blocks together is the idea itself. The room is a bit empty.
+nap-time-squish-together | FAB | was GOOD, an elephant pushes the pillows together, then there is room for more
 paper-snowflakes-corner-to-corner | FAB | Fold real corners, and the last snip turns your folds into lace.
 penguin-pool-say-the-square | GOOD | Hanging the word square makes sense. The row key fills the floor very fast.
 pixel-pets-pull-the-light | FAB | Pull light across a screen, the overlap is the answer and becomes a pet.
