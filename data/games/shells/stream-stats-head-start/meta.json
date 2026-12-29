@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.F.A.2-2",
+  "title": "Stream Stats: Head Start",
+  "emoji": "📼",
+  "premise": "Every channel says it began with nothing. Rewind the tape to hour 0 and check.",
+  "idea": "Two channels are told in two different ways. The child slides each one to where it was at hour 0 and then rewinds the tape: both roll back hour by hour and land on their true starts. A child who gives the growth instead sees the channel land somewhere else.",
+  "author": "Claude (shell)",
+  "shell": "streamstats"
+}

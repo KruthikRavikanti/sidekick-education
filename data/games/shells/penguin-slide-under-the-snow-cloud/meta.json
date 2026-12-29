@@ -1,0 +1,9 @@
+{
+  "subskillId": "1.OA.A.1-2",
+  "title": "Penguin Slide: Under the Snow Cloud",
+  "emoji": "🌨️",
+  "premise": "A snow cloud hides part of the story. Slide penguins on or off to find it!",
+  "idea": "Five sat, some came, now there are twelve: the child slides penguins on until the end of the story is true. When the start is hidden the story is played backward, so the ones who swam off come back.",
+  "author": "Claude (shell)",
+  "shell": "penguinslide"
+}

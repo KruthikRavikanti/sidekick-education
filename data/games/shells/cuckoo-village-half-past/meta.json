@@ -1,0 +1,9 @@
+{
+  "subskillId": "1.MD.B.3-2",
+  "title": "Cuckoo Village: Half Past",
+  "emoji": "🌇",
+  "premise": "Kiki also calls once when the long hand is half way round. Help her find half past!",
+  "idea": "The child turns the long hand half way round and sees the short hand creep half way to the next number. Then the child reads clocks: half past which hour? After a miss the clock turns back half a turn, and the short hand lands on the hour it had already passed.",
+  "author": "Claude (shell)",
+  "shell": "cuckoo"
+}

@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.SP.A.2-1",
+  "title": "Hype Index: Lay the Beam",
+  "emoji": "⚡",
+  "premise": "Lay a beam of light through a cloud of dots. Every dot pulls on it. Find the spot where it hangs still.",
+  "idea": "The child drags both ends of a light beam through a cloud of dots, and each dot pulls on it with a spring. The line from the first dot to the last leaves most dots on one side, so the springs drag it away. Any line that balances both halves is accepted.",
+  "author": "Claude (shell)",
+  "shell": "hypeindex"
+}

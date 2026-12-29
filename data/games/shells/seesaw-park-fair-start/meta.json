@@ -1,0 +1,9 @@
+{
+  "subskillId": "K.MD.A.2-1",
+  "title": "Seesaw Park: A Fair Start",
+  "emoji": "👑",
+  "premise": "Who is the longest caterpillar? Some of them start ahead! Line them all up, then give the crown.",
+  "idea": "Caterpillars lie at different distances from a white start line, so a short one can stick out the farthest. The child slides each one back to the line and then puts a crown on the longest or the shortest. In other rounds giraffes stand on crates, and the crates have to go before anyone can be the tallest.",
+  "author": "Claude (shell)",
+  "shell": "seesawpark"
+}

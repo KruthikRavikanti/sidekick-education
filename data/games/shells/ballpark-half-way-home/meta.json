@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.NF.A.2-2",
+  "title": "Ballpark: Half Way Home",
+  "emoji": "🏆",
+  "premise": "Lay two fraction bats end to end. Does Lou get it right this time?",
+  "idea": "Two bats, drawn to scale with their equal parts, go end to end on a line with bases at 0, one half, 1, one and a half and 2. The child puts a glove between the right bases. Half a bat plus more must pass the base at one half, so two fifths cannot be right.",
+  "author": "Claude (shell)",
+  "shell": "ballpark"
+}

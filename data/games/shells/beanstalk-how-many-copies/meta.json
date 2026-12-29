@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.OA.A.2-2",
+  "title": "Beanstalk: How Many Copies?",
+  "emoji": "🫘",
+  "premise": "One bean is small, one is very tall. Stack small ones until they are the same height!",
+  "idea": "Stack copies of the small bean next to the tall one until both are the same height, and the number of copies is the answer. In later rounds the tops hide in the clouds, so the child has to divide. Taking away builds a tower to the moon.",
+  "author": "Claude (shell)",
+  "shell": "beanstalk"
+}

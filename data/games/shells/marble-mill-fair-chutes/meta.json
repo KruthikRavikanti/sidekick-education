@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.NF.B.4-1",
+  "title": "Marble Mill: Fair Chutes",
+  "emoji": "🔨",
+  "premise": "Build a marble machine! Drop in a sorter and open the doors. Which cup will be just full?",
+  "idea": "To send 2/3 of 12 marbles the child drops in a sorter with 3 fair chutes, opens 2 of the 3 trapdoors and picks the cup that will be full to the top. Then every marble rolls: 4 land in each chute, 4 stay behind the shut door and 8 fill the cup, or run over a cup that is too small.",
+  "author": "Claude (shell)",
+  "shell": "marblemill"
+}

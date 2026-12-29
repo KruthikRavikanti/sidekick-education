@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.OA.D.9-1",
+  "title": "Light Board: Hear the Pattern",
+  "emoji": "💡",
+  "premise": "A wall of number bulbs! Find the pattern, light what comes next, and hear it play.",
+  "idea": "The numbers of a table are bulbs on a wall: even ones glow gold, odd ones pink. The child lights the bulbs that come next in the 4s, flips a switch under every column the 5s will ever use (last digits 5 and 0), and lights a whole slide of 7s in an adding table. Then a player runs over the wall. A steady pattern makes a steady beat, and a bulb that does not fit goes clunk.",
+  "author": "Claude (shell)",
+  "shell": "lightboard"
+}

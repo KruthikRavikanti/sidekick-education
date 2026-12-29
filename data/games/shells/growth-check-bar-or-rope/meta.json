@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.F.A.3-1",
+  "title": "Growth Check: Bar or Rope?",
+  "emoji": "🎬",
+  "premise": "Film a rule frame by frame. Then drop a steel bar on the tops and see if it lies flat.",
+  "idea": "The film strip is the graph. The child grows each frame to the height the rule gives, sees the steps from frame to frame, and drops a straight steel bar or a bendy rope on the tops. With y = x² daylight shows under the bar: a rule with changing steps is not a line.",
+  "author": "Claude (shell)",
+  "shell": "growthcheck"
+}

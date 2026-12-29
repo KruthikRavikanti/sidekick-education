@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.EE.A.1-2",
+  "title": "Go Viral: Rewind",
+  "emoji": "💗",
+  "premise": "The post is everywhere. Rewind it, back to the first phone, and then further still.",
+  "idea": "The child rewinds a post. Every step back divides the phones by the big number: 25, 5, 1. At exponent 0 one phone is left, and further back the camera dives into its screen: 1 of 3 parts, 1 of 9 parts. Ghost phones appear for -9 and \"404\" for 0, so negative exponents are read as small parts.",
+  "author": "Claude (shell)",
+  "shell": "govival"
+}

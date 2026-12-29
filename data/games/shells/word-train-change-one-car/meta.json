@@ -1,0 +1,9 @@
+{
+  "subskillId": "RF.K.2-5",
+  "title": "Word Train: Change One Car",
+  "emoji": "🚂",
+  "premise": "The train spells a word. Change one car to make a new word!",
+  "idea": "Changing one sound to make a new word: the train is loaded with a word and the child hears a new one that differs by one sound. They unload that one car and load the right letter. On a miss the train reads back the word that was built. Changing more of the word than the one sound that differs is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "wordtrain"
+}

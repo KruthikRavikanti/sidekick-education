@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.MD.A.2-1",
+  "title": "Elephant Spa: Gram, Kilogram, Liter",
+  "emoji": "🐘",
+  "premise": "Peaches the elephant weighs her guests and fills their baths. Guess first, then let go!",
+  "idea": "Drag gram or kilogram weights to the empty pan, then the elephant lets go. A kilogram against a paper clip launches the clip across the spa, and a 100 liter barrel in a water bottle floods the stage, so the size of each unit is felt. One round reads a tub marked in steps of 2 liters.",
+  "author": "Claude (shell)",
+  "shell": "elephantspa"
+}

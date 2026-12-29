@@ -1,0 +1,9 @@
+{
+  "subskillId": "1.OA.D.7-2",
+  "title": "Tug of War: Still or Splash?",
+  "emoji": "🦋",
+  "premise": "Butterflies nap on ropes that stay still. Find the ropes where both sides pull the same!",
+  "idea": "Three ropes, each with an equation such as 7 = 3 + 4 on it. The child puts a butterfly on every rope that will stay still, then all ropes are pulled one after the other. A true equation does not move at all, whichever side the plain number is on. An equation that is not true ends in the bubble bath.",
+  "author": "Claude (shell)",
+  "shell": "tugwar"
+}

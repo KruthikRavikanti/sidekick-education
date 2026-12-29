@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.NBT.A.4-2",
+  "title": "Croc Canal: Load the Boat",
+  "emoji": "🚢",
+  "premise": "Pickle's mouth is stuck! Load the other boat with fish until the sign is true.",
+  "idea": "The sign is given and the child makes the other number: hundreds, tens and single fish go on a boat until 518 < ? is true, or both sides are the same. Then the child sets the signs alone.",
+  "author": "Claude (shell)",
+  "shell": "crocgate"
+}

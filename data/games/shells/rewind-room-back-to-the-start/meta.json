@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.NBT.B.5-3",
+  "title": "Rewind Room: Back to the Start",
+  "emoji": "📽️",
+  "premise": "He jumped back and landed on THE END. Is that true? Rewind the film!",
+  "idea": "A film shows 63 − 28 = 35 as one jump back from START to THE END. The child turns a reel to run it backward: a full turn is ten, a notch is one. If 35 + 28 brings the star home to 63, the film is true. If he lands somewhere else, the child moves THE END until he comes home.",
+  "author": "Claude (shell)",
+  "shell": "rewindroom"
+}

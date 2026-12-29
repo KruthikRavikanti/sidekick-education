@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.MD.C.8-2",
+  "title": "Piggy Bank: Exact Change",
+  "emoji": "🐷",
+  "premise": "Ka-Ching the cash register eats exact prices only. Too few pennies? Crack a dime with the hammer!",
+  "idea": "Counting a mix of coins: every coin on the table says what it is worth, and the child carries the exact price to a hungry cash register, a few coins at a time. When there are not enough pennies, a hammer cracks a dime into ten. Her display counts along in rounds 1 and 2 and goes blank after that. Paying only with the coins already there is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "bank"
+}

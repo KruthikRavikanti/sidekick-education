@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.F.B.4-2",
+  "title": "Growth Check: Film the Story",
+  "emoji": "🕯️",
+  "premise": "Every story hides a rule. Set how it starts and how it changes, then play the film.",
+  "idea": "The child pulls frame 0 to the start of the story and then sets what one more frame changes. The film fills itself in and the rule writes itself. Pressing play lays the real film over it, so swapping the start and the change is seen at once.",
+  "author": "Claude (shell)",
+  "shell": "growthcheck"
+}

@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.SP.C.8-1",
+  "title": "Outfit Builder: Dressed in the Dark",
+  "emoji": "🕶",
+  "premise": "The power is out and the stylist grabs clothes at random. Mark the looks that fit and read the chance.",
+  "idea": "Every possible look stands in a table or at the end of a tree, all equally likely. The child marks the looks that have both things, and the fraction builds itself: marked out of all. Adding the chances would light a whole row and a whole column; only where they cross are both things true. Then the lights go out and every look gets its turn.",
+  "author": "Claude (shell)",
+  "shell": "outfit"
+}

@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.NF.B.7-2",
+  "title": "Stop Motion: Enough Film",
+  "emoji": "🎞️",
+  "premise": "Lump takes tiny steps. Pull out enough film so the camera never runs out!",
+  "idea": "Every snap is one step of 1/3 of a tile, and one square of film. The child pulls film out for the whole walk, so 4 ÷ 1/3 is seen as how many thirds fit in 4 tiles. Divide the plain numbers and the film runs out before the clay star gets anywhere.",
+  "author": "Claude (shell)",
+  "shell": "stopmotion"
+}

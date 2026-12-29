@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.F.A.2-1",
+  "title": "Stream Stats: Growth Race",
+  "emoji": "🏁",
+  "premise": "Rival channels are climbing. Rank them by how fast they grow, then run the race.",
+  "idea": "Three channels are told in different ways: a rule, a table, a graph, a sentence. The child drags the cards into order of growth and then runs the race, where every hour adds one block to a bar. A channel with a big start gets passed by one with longer blocks, so rate is seen as the size of the step and not the size of the number.",
+  "author": "Claude (shell)",
+  "shell": "streamstats"
+}

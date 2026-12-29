@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.NS.B.3-3",
+  "title": "Split the Bill: Same Coins",
+  "emoji": "🪙",
+  "premise": "The gumball machine by the door only takes whole coins. Change your money and the price, then buy.",
+  "idea": "Moving the decimal point is changing coins: $9.60 is 96 dimes and $1.20 is 12 dimes. The child taps the two purses until the price is a whole number of coins and the money is in the same coin, then swipes away rows of 12 and counts gumballs. Change only the price and the machine wants 12 dollars for one gumball, so $9.60 buys 0.8 of it.",
+  "author": "Claude (shell)",
+  "shell": "splitbill"
+}

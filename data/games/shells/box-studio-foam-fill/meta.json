@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.G.A.2-2",
+  "title": "Box Studio: Foam Fill",
+  "emoji": "🫧",
+  "premise": "Fragile cargo needs foam. Pump in exactly enough to fill the box to the brim.",
+  "idea": "The box is drawn to scale with a line at every whole unit, so the part squares on its floor can be seen. The child sets the pump in cubic units and lets it run. Too little stops short; too much erupts over the top. Multiplying the whole numbers and tacking the fractions on never fills the box.",
+  "author": "Claude (shell)",
+  "shell": "boxstudio"
+}

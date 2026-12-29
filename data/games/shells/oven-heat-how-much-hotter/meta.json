@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.NBT.A.2-2",
+  "title": "Oven Heat: How Much Hotter?",
+  "emoji": "🔥",
+  "premise": "The oven is warm. The recipe wants it hotter! Chip the beaver eats the wood you do not need.",
+  "idea": "Subtracting 3-digit numbers with regrouping: heat is wood, a log is 100, a stick 10, a twig 1. The wood for the whole recipe lies there; the child feeds the beaver what the oven has already, saws a log or a stick into ten when there are too few, and burns the rest. Too much wood gives a brick, too little gives sleepy dough. Taking the smaller digit from the larger in each column is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "oven"
+}

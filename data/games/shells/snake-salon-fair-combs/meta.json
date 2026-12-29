@@ -1,0 +1,9 @@
+{
+  "subskillId": "1.MD.A.2-3",
+  "title": "Snake Salon: Fair Combs",
+  "emoji": "🪮",
+  "premise": "Big combs, small combs, what a mess! Measure each snake with combs of one size.",
+  "idea": "The child lays combs end to end under a snake. Two sizes are in the box, and a mixed row gives a number that means nothing: the combs start to argue. Later the child fixes a mixed row, and measures a second snake with the same comb the first one got.",
+  "author": "Claude (shell)",
+  "shell": "snakesalon"
+}

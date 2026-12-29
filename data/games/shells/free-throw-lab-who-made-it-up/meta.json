@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.SP.C.6-2",
+  "title": "Free Throw Lab: Who Made It Up?",
+  "emoji": "🕵️",
+  "premise": "The robots had to flip a coin 24 times. One was lazy and just typed a list. Catch the faker.",
+  "idea": "Each robot hands in 24 coin flips and one list is made up. The child marks the longest streak on every sheet and stamps the faker. Real flips have streaks of 5, 6 or 7; the made-up list never goes past 2, because its writer thought the other side was due.",
+  "author": "Claude (shell)",
+  "shell": "freethrow"
+}

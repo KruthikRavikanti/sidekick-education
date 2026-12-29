@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.SP.A.4-2",
+  "title": "Club Fair: Fair Shares",
+  "emoji": "🗞️",
+  "premise": "The school paper needs a true headline. Pull both groups to 100%, then compare the shares.",
+  "idea": "Two groups stand on elastic banners, one tile per kid. The child pulls both banners to the 100% pole, a string joins the two marks, and the headline can be finished: more, just as or less likely. A longer row of balloons can turn out to be the smaller share.",
+  "author": "Claude (shell)",
+  "shell": "clubfair"
+}

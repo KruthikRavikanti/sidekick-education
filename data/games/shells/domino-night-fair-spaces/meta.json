@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.OA.A.2-1",
+  "title": "Domino Night: Fair Spaces",
+  "emoji": "🫖",
+  "premise": "Pull the row apart like an accordion. The last domino has to reach the end!",
+  "idea": "Six dominoes have to share 24 inches of table fairly. The child pulls one of them and the whole row stretches like an accordion, always with equal spaces. Too narrow and the row stops before the kettle; too wide and the dominoes cannot reach each other. Only 24 ÷ 6 inches makes it all the way.",
+  "author": "Claude (shell)",
+  "shell": "domino"
+}

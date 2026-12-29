@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.OA.B.5-1",
+  "title": "Marching Band: Turn It Sideways",
+  "emoji": "🎻",
+  "premise": "Swipe the whole band sideways. Did anybody leave? Finish the sign and find out!",
+  "idea": "The child swipes the whole band a quarter turn and watches 6 rows of 4 become 4 rows of 6 while every mouse keeps its own coat. Nobody joined and nobody left, so the second times fact needs no new counting. A different total makes mice go missing or brings in the goose.",
+  "author": "Claude (shell)",
+  "shell": "marchingband"
+}

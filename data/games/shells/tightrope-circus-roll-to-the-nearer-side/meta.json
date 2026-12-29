@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.NBT.A.1-3",
+  "title": "Tightrope Circus: Roll to the Nearer Side",
+  "emoji": "🛞",
+  "premise": "The rope is a hill. Which side will Ella roll down to? Put the pillow there!",
+  "idea": "The rope is a hill with its top exactly halfway between two tens. The child puts Ella on the right step, lays the pillow where she will roll, and lets go: from 43 she rolls down to 40, from 47 to 50, and from the very top she tips up. Later the child sets the two platforms too, and rounds to hundreds.",
+  "author": "Claude (shell)",
+  "shell": "tightrope"
+}

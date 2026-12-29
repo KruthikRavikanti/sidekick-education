@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.MD.C.8-3",
+  "title": "Piggy Bank: Break a Dollar",
+  "emoji": "💵",
+  "premise": "Bigger toys, bigger prices! Your piggy bank has dollars now. Ka-Ching still eats exact prices only.",
+  "idea": "Money problems with dollars and cents: the child carries stacks of dollars, dimes and pennies to a cash register that eats exact prices only. A hammer cracks a dollar into ten dimes and a dime into ten pennies, and when a pile is empty the next bigger one is cracked first. In the last two rounds the child also rolls what is left, written with a dollar sign. Paying with what is there and getting stuck at an empty pile is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "bank"
+}

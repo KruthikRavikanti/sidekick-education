@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.G.A.3-1",
+  "title": "Back in Place: Slide by the Rule",
+  "emoji": "🧸",
+  "premise": "The toys came alive! Someone is coming. Slide each toy to its place by the rule.",
+  "idea": "A translation as a rule on the coordinates: \"x + 3, y − 2\" means 3 right and 2 down, and the child slides the toy there with the outline hidden. Changing the wrong coordinate, so the x number moves it up or down and the y number moves it sideways is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "toys"
+}

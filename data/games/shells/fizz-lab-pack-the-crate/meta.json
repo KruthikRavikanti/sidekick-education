@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.NF.A.1-1",
+  "title": "Fizz Lab: Pack the Crate",
+  "emoji": "🍾",
+  "premise": "Every pack has the same mix. Pack a bigger crate that tastes just the same!",
+  "idea": "A pack of 3 bottles has 2 fruit ones. Adding whole packs multiplies the fruit bottles and all the bottles by the same number, so the taste tube stays on its line: 2/3 = 8/12. Adding the same number of loose bottles instead pushes the mix up, which is the known slip.",
+  "author": "Claude (shell)",
+  "shell": "fizzlab"
+}

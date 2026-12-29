@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.OA.C.3-1",
+  "title": "Laundry Day: Odd or Even?",
+  "emoji": "🧦",
+  "premise": "The penguins have cold feet! Pair up the socks. Does one foot stay cold?",
+  "idea": "Odd and even by pairing: the child pulls one sock onto another, and every pair flies to a penguin with cold feet (so 9 is 4 pairs and one foot that stays cold). Then the child raises a flag, even when every sock has a partner and odd when one is left over, and all of them jump into the water. Thinking odd means 'strange' or that big numbers are even is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "socks"
+}

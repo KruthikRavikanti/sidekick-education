@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.MD.A.3-2",
+  "title": "The Giant's Shoe Shop: Let the Tape Fly",
+  "emoji": "🎯",
+  "premise": "Guess how long it is, wind up the tape and let go. Watch out for the big nose!",
+  "idea": "The child sees one unit next to a thing, guesses how many would fit, winds that much tape on a reel and lets it fly. A guess that is close enough lands at the end; a guess that is far off hits the giant on the nose.",
+  "author": "Claude (shell)",
+  "shell": "giantshoes"
+}

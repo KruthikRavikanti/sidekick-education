@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.NBT.B.4-1",
+  "title": "Dwarf Mine: Line Up the Trains",
+  "emoji": "⛏️",
+  "premise": "Two trains full of gems! Park the ones over the ones. Then tip!",
+  "idea": "The second number is a train the child rolls along the tracks. Parked under the right places, 8,406 + 795 fills 9,201. Parked one track too far left, the same carts make 16,356. Then every full crate of ten has to be dragged over.",
+  "author": "Claude (shell)",
+  "shell": "dwarfmine"
+}

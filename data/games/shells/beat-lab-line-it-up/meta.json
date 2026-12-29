@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.RP.A.1-3",
+  "title": "Beat Lab: Line It Up",
+  "emoji": "🎚️",
+  "premise": "Two tapes, one song. Every box must be the same length, or the drummers drift apart.",
+  "idea": "The child draws a ratio as two tapes by setting how many boxes there are and how long one box is; boxes of different sizes make the two drummers drift apart. Then the same amount goes into every box, and a double number line is stretched until 2 snares sit right under 3 kicks and every later pair lines up.",
+  "author": "Claude (shell)",
+  "shell": "beatlab"
+}

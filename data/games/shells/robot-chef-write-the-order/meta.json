@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.OA.A.2-1",
+  "title": "Robot Chef: Write the Order",
+  "emoji": "🍽️",
+  "premise": "Bolt can only read numbers and signs. Turn the guest's words into an order card!",
+  "idea": "A guest orders in words. The child lays number and sign tiles on a card and drags a box around the part that goes first. The robot then cooks exactly what is written, so 2 × 8 + 7 gives two plates of 8 and 7 loose berries, right next to the guest's dream of two plates with 8 and 7 on each.",
+  "author": "Claude (shell)",
+  "shell": "robotchef"
+}

@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.NF.B.6-2",
+  "title": "Flag Shop: Glitter Coat",
+  "emoji": "✨",
+  "premise": "Glitter only sticks to paint! Cut the flag into equal parts. Then rub glitter on some of the paint!",
+  "idea": "The child draws the area model by hand: cut the flag one way, paint 3/4, cut it the other way, then rub glitter on 2/3 of the painted boxes. Glitter does not stick to bare cloth, so taking 2/3 of the whole flag shows at once as a different picture from 2/3 of the paint.",
+  "author": "Claude (shell)",
+  "shell": "flagshop"
+}

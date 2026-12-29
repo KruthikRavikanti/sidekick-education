@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.G.A.2-1",
+  "title": "Spider Web: Pull a Corner",
+  "emoji": "🕷️",
+  "premise": "Pull the loose corner of the frame until its sides are just right.",
+  "idea": "A twig frame has one loose corner on a grid of dew. The child pulls it until the shape has exactly one pair, or two pairs, of parallel sides, or a right angle. Rungs of silk stretch between facing sides: equal rungs mean parallel, on any slant. The finished shape is then named by its sides.",
+  "author": "Claude (shell)",
+  "shell": "spiderweb"
+}

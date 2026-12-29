@@ -1,0 +1,9 @@
+{
+  "subskillId": "RL.3.3-1",
+  "title": "Storybook: The Big Hill",
+  "emoji": "📖",
+  "premise": "Pick who is in your book. Then read how they feel, page by page.",
+  "idea": "Describing characters' feelings and traits, for ages 7 to 8: a five-page book the child casts. Pages ask for the sentence that shows a feeling, or the word the story supports. Describing how a character looks when asked how they feel is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "storybook"
+}

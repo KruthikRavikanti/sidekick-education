@@ -1,0 +1,9 @@
+{
+  "subskillId": "GA-3-GSR.6.1-1",
+  "title": "Spider Web: Twig Frames",
+  "emoji": "🌿",
+  "premise": "Dot needs strong frames. Carry the gold silk to find sides that match.",
+  "idea": "One side of a twig frame is wrapped in gold. The child carries a copy of it over to the other sides: where it lies flat the sides are parallel, where it crosses they are not. For perpendicular sides a square leaf stands on the gold side and is carried along. The frames tilt, so level and upright stop being a clue.",
+  "author": "Claude (shell)",
+  "shell": "spiderweb"
+}

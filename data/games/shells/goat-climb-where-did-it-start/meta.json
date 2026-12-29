@@ -1,0 +1,9 @@
+{
+  "subskillId": "1.OA.D.8-2",
+  "title": "Goat Climb: Where Did It Start?",
+  "emoji": "🚩",
+  "premise": "You see where the goat landed. Can you find the ledge it jumped from?",
+  "idea": "The goat has already hopped down 3 and is munching on ledge 5. The child slides a flag to the ledge where it must have begun, then plays the hops back. From 8 it lands right on the hay. From 2, which is 5 − 3, the goat runs out of ledges and splashes into the pond.",
+  "author": "Claude (shell)",
+  "shell": "goatclimb"
+}

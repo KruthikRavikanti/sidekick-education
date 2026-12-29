@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.NF.A.2-1",
+  "title": "Tightrope Circus: Knots and Spaces",
+  "emoji": "🪢",
+  "premise": "Tie knots to cut the rope into equal spaces. Careful: count the spaces, not the knots!",
+  "idea": "The child ties knots in a rope from 0 to 1 and the spaces always stay equal. Every space carries its own number, so four knots are seen to make five spaces, one too many. Then the unit fraction flag goes on the first knot after 0.",
+  "author": "Claude (shell)",
+  "shell": "tightrope"
+}

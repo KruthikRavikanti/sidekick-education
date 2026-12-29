@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.NBT.B.6-2",
+  "title": "Snowball Roll: Easy Pair First",
+  "emoji": "🛷",
+  "premise": "Load the sled for a night ride. A pair that ends in 0 rides smoothly!",
+  "idea": "The child loads two-digit snowballs onto a sled one at a time, and the load shows as ice bars of ten and loose snowballs. 18 and 12 fuse into three tidy bars, 30, and the rest is easy. Loading in written order leaves a heap of loose bits and a bumpy ride.",
+  "author": "Claude (shell)",
+  "shell": "snowroll"
+}

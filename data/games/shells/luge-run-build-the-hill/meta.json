@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.NBT.A.4-2",
+  "title": "Luge Run: Build the Hill",
+  "emoji": "🛷",
+  "premise": "Put the halfway flag and the sled on the line. Then let go and watch which way it rolls!",
+  "idea": "The child builds the number line that proves a rounding. The halfway flag is the top of a hill, and the hill moves with it. The sled goes on its own number, and then gravity decides: past the top it rolls to one flag, before the top it rolls back to the other.",
+  "author": "Claude (shell)",
+  "shell": "luge"
+}

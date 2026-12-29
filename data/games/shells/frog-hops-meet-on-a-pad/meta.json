@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.NS.B.4-2",
+  "title": "Frog Hops: Meet on a Pad",
+  "emoji": "🦆",
+  "premise": "Two frogs, two sizes of jump. Hop them until they share a pad for the first time!",
+  "idea": "Least common multiple: two frogs jump by different sizes. The child hops both, always the one that is not as far yet, until they share a pad for the first time. From round 3 on mist hides the pads, so the child counts both lists in the head. Multiplying the two jump sizes every time, which is a shared pad but not always the first, is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "frog"
+}

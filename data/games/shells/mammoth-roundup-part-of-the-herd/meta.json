@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.NF.B.4-1",
+  "title": "Mammoth Roundup: Part of the Herd",
+  "emoji": "🐭",
+  "premise": "Only part of the herd fits in the warm pen. You are the tiny mouse. Chase in just the right part!",
+  "idea": "Live herding with a fraction: chase 2/3 of 12 mammoths into the pen. A whistle lines the herd up in 3 equal rows, each row one third, and a tapped row marches in, so the bottom number is seen as equal groups and the top number as how many of them. Later rounds have no whistle.",
+  "author": "Claude (shell)",
+  "shell": "mammoths"
+}

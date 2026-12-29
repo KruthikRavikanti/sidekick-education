@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.SP.A.2-2",
+  "title": "Track Meet: Spot the Loner",
+  "emoji": "🚁",
+  "premise": "From above, the whole field makes sense. Mark the clusters, the empty stretches and the outlier.",
+  "idea": "The child drags props onto the dot plot: a pace car for a cluster, a tumbleweed for an empty stretch and a helicopter for an outlier. Each prop reacts to where it lands, and one that is not needed stays home. A runner far from the rest cannot be left out.",
+  "author": "Claude (shell)",
+  "shell": "trackmeet"
+}

@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.RP.A.3-3",
+  "title": "Pulse Crew: On the Drop",
+  "emoji": "🎧",
+  "premise": "You wire the lights for a sold-out show. Draw the strips so every lamp fires right on the drop.",
+  "idea": "The student draws a winding light strip on a stage grid, one square a meter, and then a pulse races along it in real time. A pulse that runs 6 m in 2 beats needs 15 m to land on beat 5, so the length has to be speed times time. Two pulses with two speeds need two different lengths; equal strips flash one after the other, and the crowd goes quiet.",
+  "author": "Claude (shell)",
+  "shell": "pulsecrew"
+}

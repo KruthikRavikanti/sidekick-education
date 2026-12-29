@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.RP.A.2-2",
+  "title": "Launch Line: Trick Shot",
+  "emoji": "🎯",
+  "premise": "One mirror, one laser, one faraway drone. You only get to set the height above 1.",
+  "idea": "The laser starts at the pad and bounces past a mirror that stands above 1. The child knows where the far drone is and has to work out how high the line is at 1 before firing. That height is the constant of proportionality. Dividing the wrong way round sends the laser far too low.",
+  "author": "Claude (shell)",
+  "shell": "launchline"
+}

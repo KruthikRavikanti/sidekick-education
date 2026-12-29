@@ -1,0 +1,9 @@
+{
+  "subskillId": "K.MD.B.3-2",
+  "title": "Claw Machine: Count Each Column",
+  "emoji": "🐸",
+  "premise": "Some prizes are still loose! Put them away, then count every column.",
+  "idea": "The claw puts the last loose prizes into their columns. Then the child rolls a number under each column, like on an old counter, so every kind gets its own count.",
+  "author": "Claude (shell)",
+  "shell": "clawmachine"
+}

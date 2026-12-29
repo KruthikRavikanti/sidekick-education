@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.MD.B.3-3",
+  "title": "Ice Cream Truck: Catch Up",
+  "emoji": "🚐",
+  "premise": "The short tower wants to be as tall! Send the right number of kids, then watch it grow.",
+  "idea": "How many more kids picked mint than lemon? The child sends vans of kids to the short tower, opens the window and watches it grow. Each full van makes one scoop. Sending 4 kids for 4 missing scoops grows only a sliver, so the known slip can be seen; too many and the tower tips over.",
+  "author": "Claude (shell)",
+  "shell": "icetruck"
+}

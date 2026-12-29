@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.G.A.1-2",
+  "title": "Choreo: Fan Flip",
+  "emoji": "🪭",
+  "premise": "The crew dances with giant folding fans. Each fold is 10 degrees. Open the landing fan to match.",
+  "idea": "An angle is a folding fan with one fold for every 10 degrees. The child drags a second fan open at the landing place, and then the first fan really flips, turns or slides on top of it, so folds that are missing or extra can be seen and counted.",
+  "author": "Claude (shell)",
+  "shell": "choreo"
+}

@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.MD.A.2-1",
+  "title": "The Giant's Shoe Shop: Same Boot, Two Numbers",
+  "emoji": "🥾",
+  "premise": "One boot, two ways to measure. Did the boot grow? Lay the pieces and find out!",
+  "idea": "The child lays big units under a boot, then small units under a paper copy that grows with every piece. Only when both rows end at the same toe are the two boots the same, so 2 feet and 24 inches are seen as one length with two numbers.",
+  "author": "Claude (shell)",
+  "shell": "giantshoes"
+}

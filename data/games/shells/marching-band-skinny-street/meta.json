@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.OA.B.4-3",
+  "title": "Marching Band: Skinny Street",
+  "emoji": "🎶",
+  "premise": "Some bands fit in full rows. Some only fit in one long line. Send each one down its street!",
+  "idea": "The child tries to line each band up in full rows. A composite band makes a rectangle and takes Wide Street. A prime band only ever fits in one long line, so it takes Skinny Street. One mouse alone is neither. Odd numbers like 9, 15 and 51 come back, standing in the rows that fit.",
+  "author": "Claude (shell)",
+  "shell": "marchingband"
+}

@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.OA.C.7-2",
+  "title": "Garden Plots: Seed Count",
+  "emoji": "🌻",
+  "premise": "Every bunny has its own row. Get one seed ready for every hole!",
+  "idea": "Multiplication facts for 3, 4 and 6. First the child leads bunnies along their rows and each one sows its row, while the count jumps row by row. After that the child puts all the seeds on a tray of tens first and lets the bunnies run. A bed of 6 rows can be cut with a little fence into 5 rows and 1 row, so a known fact helps. Stopping one row short leaves the last bunny without lunch, and that is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "garden"
+}

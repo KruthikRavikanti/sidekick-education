@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.OA.B.6-2",
+  "title": "Parrot and the Crew: Four Little Boats",
+  "emoji": "🚣",
+  "premise": "Three number pirates, four rowboats. Seat them so every boat floats level!",
+  "idea": "Three numbers sit in four rowboats, two with × and two with ÷. A boat is a real balance: it floats level only when both sides of = are the same, so 6 ÷ 42 = 7 tips over with a splash. A tray of coins turns to show 6 rows of 7 and 7 rows of 6 are the same coins.",
+  "author": "Claude (shell)",
+  "shell": "piratecrew"
+}

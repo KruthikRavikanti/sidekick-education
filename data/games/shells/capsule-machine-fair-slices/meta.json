@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.SP.C.7-1",
+  "title": "Capsule Machine: Fair Slices",
+  "emoji": "🎡",
+  "premise": "Turn a dome of capsules into a wheel. Every capsule gets one slice, and all slices are the same size.",
+  "idea": "The child pulls a knob round the rim, and every click is one more slice, all of them equal. Capsules or die faces hop onto the slices, and the gold ones get painted. With only two slices for 3 gold and 5 blue capsules, six capsules stand in front and complain that they have no slice. A lopsided wheel is cut by hand until no slice is bigger.",
+  "author": "Claude (shell)",
+  "shell": "capsules"
+}

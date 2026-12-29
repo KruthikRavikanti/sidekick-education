@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.NF.A.2-1",
+  "title": "Expedition: String on the Map",
+  "emoji": "🗺️",
+  "premise": "Real explorers measure a trail with string. Lay every part on the ruler, on or back, then walk it!",
+  "idea": "Every part of the story is a string, cut to scale. The child lays it on the ruler: on from the end of the string before, or back over it. That choice is the operation. Then the hiker walks what was laid. If a part that is taken away was put on, the cocoa runs over the map or the hiker ends up far too far.",
+  "author": "Claude (shell)",
+  "shell": "expedition"
+}

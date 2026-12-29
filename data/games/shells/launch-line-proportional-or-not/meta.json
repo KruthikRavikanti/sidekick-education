@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.RP.A.2-1",
+  "title": "Launch Line: Proportional or Not",
+  "emoji": "🛰",
+  "premise": "One laser. One launch pad. Find out which drone crews really fly in proportion.",
+  "idea": "The child turns one laser that always starts at the launch pad (0, 0). If it can hit every drone the relationship is proportional. If not, the child tags the drones it can never reach, so a straight row that misses the pad is seen to be not proportional.",
+  "author": "Claude (shell)",
+  "shell": "launchline"
+}

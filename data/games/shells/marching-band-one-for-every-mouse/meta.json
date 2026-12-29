@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.OA.C.4-1",
+  "title": "Marching Band: One for Every Mouse",
+  "emoji": "🎺",
+  "premise": "Main Street is asleep. Give every mouse something to play, then wake the whole street up!",
+  "idea": "Mice stand in rows with empty hands. The child counts row by row and loads a shelf with one instrument for each mouse, then the band plays: too few and the rest hum, too many and the goose takes them. Counting only the rows leaves almost everyone humming, so the total of an array is seen as every mouse in every row.",
+  "author": "Claude (shell)",
+  "shell": "marchingband"
+}

@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.EE.A.2-1",
+  "title": "Level Editor: Write the Code",
+  "emoji": "🎮",
+  "premise": "You design the level. Turn words into code, and the platform moves by itself.",
+  "idea": "The child snaps number, letter and sign blocks into a line of code, and a platform sits at whatever the code is worth. Sliding the letter moves it, so 5 − y runs the opposite way to y − 5 and misses the gems that fall at 5 less than y.",
+  "author": "Claude (shell)",
+  "shell": "leveleditor"
+}

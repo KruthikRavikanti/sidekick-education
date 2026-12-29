@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.NS.C.7-1",
+  "title": "Cold Front: Roll the Snowball",
+  "emoji": "❄",
+  "premise": "Two cities, two thermometers, one snowball. It always rolls down from the higher number.",
+  "idea": "The child drags two thermometers to their numbers and turns the sign between them. A snowball then rolls from the higher level to the lower one and only gets through a sign that opens toward it, so -7 > -3 ends in a bonk and an inequality is read as two positions.",
+  "author": "Claude (shell)",
+  "shell": "coldfront"
+}

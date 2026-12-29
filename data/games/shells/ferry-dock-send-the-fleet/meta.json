@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.NBT.B.6-2",
+  "title": "Ferry Dock: Send the Fleet",
+  "emoji": "⛴️",
+  "premise": "Too many cars! Send 100 boats, 10 boats or just 1. Watch the line get shorter!",
+  "idea": "Every boat holds 6 cars. The child drags 100, 10 or 1 boats out to sea, the line of 852 cars shrinks to scale, and the captain's log writes the partial quotients 100, 40 and 2 beside the cars they took. A fleet that is too big does not sail and says how many cars it would need.",
+  "author": "Claude (shell)",
+  "shell": "ferrydock"
+}

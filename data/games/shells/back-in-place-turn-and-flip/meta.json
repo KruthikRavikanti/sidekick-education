@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.G.A.2-1",
+  "title": "Back in Place: Turn and Flip",
+  "emoji": "🧸",
+  "premise": "The toy is the right shape, but it is facing another way. Turn it, flip it, slide it home!",
+  "idea": "Congruence by a sequence of rigid motions: the toy has to be turned, flipped and slid until it sits exactly on its outline, and the child chooses the motions. Turning when the outline is a mirror picture and needs a flip (or the other way round) is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "toys"
+}

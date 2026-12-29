@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.NS.A.1-1",
+  "title": "Clip Studio: How Many Fit",
+  "emoji": "🎬",
+  "premise": "There is a hole in the timeline. Fill it with clips, and trim the last one if you have to.",
+  "idea": "Dividing by a fraction is asking how many clips of one length fill a space. The child lays clips end to end and trims frame by frame. Both lengths are cut into frames of the same size, so 2/3 divided by 3/4 is seen as 8 frames of a 9-frame clip.",
+  "author": "Claude (shell)",
+  "shell": "clipstudio"
+}

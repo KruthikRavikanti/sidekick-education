@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.G.A.1-1",
+  "title": "Constellation: Star Rover",
+  "emoji": "⭐",
+  "premise": "Roll the rover across, then beam up. Put the missing star where it belongs!",
+  "idea": "A little rover rolls along the bottom line, then sends a beam of light straight up. Across is always orange and up is always blue, on the lines and in the pair, so the order of the two numbers is something the child drives. The star that was missing completes a picture in the sky.",
+  "author": "Claude (shell)",
+  "shell": "constellation"
+}

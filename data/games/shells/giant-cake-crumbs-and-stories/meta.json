@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.NF.B.3-4",
+  "title": "Giant Cake, Mouse Cake: Crumb Stories",
+  "emoji": "🧁",
+  "premise": "Pip nibbles, Bo gulps. Show how much of the cake each story tells!",
+  "idea": "Word problems acted out on one cake, or on one path. The child eats 3 eighths and then 2 eighths more by sliding along the same cake, so the pieces stay eighths. A knife is always there: cutting again gives sixteenths, which is what adding the bottom numbers would mean, and Bo is not fooled.",
+  "author": "Claude (shell)",
+  "shell": "giantcake"
+}

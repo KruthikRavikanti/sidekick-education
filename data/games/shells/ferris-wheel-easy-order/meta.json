@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.OA.B.5-2",
+  "title": "Ferris Wheel: Easy Order",
+  "emoji": "🎟️",
+  "premise": "Three numbers to multiply. Which two go first? Join them and watch the riders regroup!",
+  "idea": "Three number carts: 3 wheels, 5 cars, 2 riders. The child drags one number onto another to do that pair first and all the riders regroup: into full, golden tens, or into messy fifteens. It is always the same riders, so any order works, and a ten makes the last step easy. Then the bell is set on the tower and the groups push the puck up.",
+  "author": "Claude (shell)",
+  "shell": "ferriswheel"
+}

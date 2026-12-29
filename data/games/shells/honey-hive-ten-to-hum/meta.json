@@ -1,0 +1,9 @@
+{
+  "subskillId": "1.NBT.C.5-2",
+  "title": "Honey Hive: Ten to Hum",
+  "emoji": "🐻",
+  "premise": "Mumble the bear cannot sleep. He needs exactly 10 bees to hum for him!",
+  "idea": "A bear needs ten bees to hum him to sleep. The child pulls one whole comb of ten off its sticky honey (it stretches and pulls back until it snaps) and carries it down. The tens digit goes down by one and the ones stay in bed. One single bee is so quiet that the bear cannot even hear it.",
+  "author": "Claude (shell)",
+  "shell": "honeyhive"
+}

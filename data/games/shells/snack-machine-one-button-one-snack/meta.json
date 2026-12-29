@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.F.A.1-1",
+  "title": "Snack Machine: One Coin, One Snack",
+  "emoji": "🥨",
+  "premise": "2:07 a.m. The snack machine jams. Feed it a coin, find the slot with two wires, and pull a plug.",
+  "idea": "A function gives exactly one output per input. The child drops a coin into a slot and watches the snack fall: a slot with two wires drops two snacks at once and they wedge in the hatch, until one plug is pulled out. Two slots may share a snack, and one machine already works, so every slot has to be tested. Thinking two slots that give the same snack break the rule is the known slip: then one slot gives nothing, and a possum goes hungry.",
+  "author": "claude-stand-in",
+  "shell": "vending"
+}

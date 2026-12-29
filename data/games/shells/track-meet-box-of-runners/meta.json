@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.SP.B.4-3",
+  "title": "Track Meet: Box of Runners",
+  "emoji": "📦",
+  "premise": "Runners stand in order. Plant the flags and a box plot draws itself on the track.",
+  "idea": "The child plants the median flag in the middle of the lined-up runners and then Q1 and Q3 in the middle of each half. Strings run down to a true number line and a box stretches between Q1 and Q3. A box from min to max swallows everybody, so the box is seen to hold only the middle half.",
+  "author": "Claude (shell)",
+  "shell": "trackmeet"
+}

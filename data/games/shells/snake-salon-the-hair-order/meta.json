@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.MD.A.4-2",
+  "title": "Snake Salon: The Hair Order",
+  "emoji": "🍌",
+  "premise": "The hair machine needs a number and a unit. Forget the unit and you get bananas!",
+  "idea": "The child pulls new hair from the nose of the short snake to the nose of the long one, then drags a unit onto the order form. With no unit the machine guesses bananas; with another unit it makes hair of quite another length, drawn to scale.",
+  "author": "Claude (shell)",
+  "shell": "snakesalon"
+}

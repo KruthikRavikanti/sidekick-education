@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.G.A.2-2",
+  "title": "Choreo: Copy the Steps",
+  "emoji": "📝",
+  "premise": "Another crew wants your routine. Write step cards so exact that they land on every teal mark.",
+  "idea": "The child writes step cards (slide, flip or turn, each with its own distance, line or center) and a copy crew does exactly what the cards say. A vague card sends them to the wrong tiles, off the floor or into the pool. The last rounds need two steps.",
+  "author": "Claude (shell)",
+  "shell": "choreo"
+}

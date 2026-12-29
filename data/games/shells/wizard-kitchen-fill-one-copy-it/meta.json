@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.MD.A.1-2",
+  "title": "Wizard Kitchen: Fill One, Copy It",
+  "emoji": "🍲",
+  "premise": "Fill one foot with inches, right to the end. Then wave the wand and copy it!",
+  "idea": "A tray is exactly one foot long. The child lays inches in it until it is full, and 10 leaves a hole that anyone can see; 12 fit. A wand copies the full tray four times: 12, 24, 36, 48. The same with a clock and its minutes, a pound jar and its ounces, and a gallon and its quarts.",
+  "author": "Claude (shell)",
+  "shell": "wizardkitchen"
+}

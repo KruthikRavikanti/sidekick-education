@@ -1,0 +1,9 @@
+{
+  "subskillId": "1.MD.C.4-2",
+  "title": "Claw Machine: Tip It All In",
+  "emoji": "🍇",
+  "premise": "Tip the columns into the tray and count. But which ones does the Captain want?",
+  "idea": "The child tips columns of a graph into a tray with rows of ten. How many in all needs every column, how many grapes needs only one. The number is rolled by hand after counting the tray.",
+  "author": "Claude (shell)",
+  "shell": "clawmachine"
+}

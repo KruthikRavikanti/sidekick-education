@@ -1,0 +1,9 @@
+{
+  "subskillId": "GA-3-GSR.6.3-1",
+  "title": "Paper Snowflakes: Thread the Lines",
+  "emoji": "🧵",
+  "premise": "Pull a thread from pin to pin. Every matching fold makes more lace.",
+  "idea": "A polygon is pinned to the window and the child strings a thread from pin to pin for every line of symmetry. Each thread is then tested by folding: a rectangle's diagonal leaves a striped corner sticking out, a square's diagonal does not, and one slanted shape has no line at all.",
+  "author": "Claude (shell)",
+  "shell": "snowflake"
+}

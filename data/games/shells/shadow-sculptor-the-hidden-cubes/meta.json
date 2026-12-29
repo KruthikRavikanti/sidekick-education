@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.MD.C.3-2",
+  "title": "Shadow Sculptor: The Hidden Cubes",
+  "emoji": "🔦",
+  "premise": "Mole only sees shadows. Build statues for him out of real cubes, then switch on the lamps!",
+  "idea": "The child stacks real 3D cubes on a stage they can spin, and two lamps throw two shadows on paper screens. The same shadows can come from different numbers of cubes, because some hide. In other rounds every cube of a statue hops into a glass box the child made: forget the hidden ones and they stand there without a seat.",
+  "author": "Claude (shell)",
+  "shell": "shadowsculpt"
+}

@@ -1,0 +1,9 @@
+{
+  "subskillId": "L.1.2-3",
+  "title": "Robot Reader: Little Pauses",
+  "emoji": "🦉",
+  "premise": "Lists need little pauses! Put a comma after each thing in the list.",
+  "idea": "Commas in a list: the child drags a comma to the place after a word, and the reader takes a tiny breath there. Where a comma is missing the things melt into one, and a catadog walks onto the stage. Leaving a comma out of the list is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "reader"
+}

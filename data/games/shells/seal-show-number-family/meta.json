@@ -1,0 +1,9 @@
+{
+  "subskillId": "1.OA.B.4-2",
+  "title": "Seal Show: Number Family",
+  "emoji": "🧮",
+  "premise": "Three numbers, one family. Find the whole and its two parts, and four facts light up!",
+  "idea": "Three number bars, as long as their numbers, have to fit in a frame: the whole on top, two parts below. Four facts write themselves from the frame, so a part on top makes silly facts like 13 + 6 = 7 and the bars stick out. Then the child fills the holes in all four facts of a family with its three numbers.",
+  "author": "Claude (shell)",
+  "shell": "sealshow"
+}

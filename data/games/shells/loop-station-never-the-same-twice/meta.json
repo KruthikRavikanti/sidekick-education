@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.NS.A.1-1",
+  "title": "Loop Station: Never the Same Twice",
+  "emoji": "📼",
+  "premise": "Some tapes end. Some loop. A few go on forever and never loop. Wrap each one round the drum to find out.",
+  "idea": "Each number is a tape of digits. The child wraps it round a drum and changes the size. Digits that loop fall into matching rows, digits that end run out, and the digits of π and √2 never line up at any size. Then a needle runs along π and 3.14 to find the digit where they part.",
+  "author": "Claude (shell)",
+  "shell": "loopstation"
+}

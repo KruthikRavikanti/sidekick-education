@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.RP.A.3-5",
+  "title": "Power Bank: Find the Whole",
+  "emoji": "🔋",
+  "premise": "You know how much charge is in there and what percent that is. Build the battery it came from.",
+  "idea": "The charge inside never changes: 12 songs. The child pulls the battery longer and the same charge becomes a smaller percent, until it fills exactly 25% of it. Multiplying by the percent makes a battery too small to hold its own charge.",
+  "author": "Claude (shell)",
+  "shell": "powerbank"
+}

@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.NF.B.7-2",
+  "title": "Pizza Party: One Slice Each",
+  "emoji": "🧀",
+  "premise": "The pizzas are cut. Everyone gets one slice. How many friends can come?",
+  "idea": "Dividing a whole number by a unit fraction: pizzas are cut into equal slices and each friend gets one. The child pulls a line of friends in through the door, one for every slice; each empty pizza says how many ate from it. A gull steals the slices nobody came for. Counting the slices in one pizza only is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "pizza"
+}

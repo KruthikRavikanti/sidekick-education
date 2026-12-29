@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.OA.A.2-2",
+  "title": "Domino Night: How Many Reach It?",
+  "emoji": "🍞",
+  "premise": "Each domino covers a few inches when it falls. Take just enough to reach the end!",
+  "idea": "A bell stands 20 inches away and one falling domino covers 5. The child takes dominoes from the box and pushes. Four of them reach the bell, three stop short with a dull clack, and 15, which is 20 − 5, ends in a heap that falls off the table. Division is seen as how many groups fit.",
+  "author": "Claude (shell)",
+  "shell": "domino"
+}

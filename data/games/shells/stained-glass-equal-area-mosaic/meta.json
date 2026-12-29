@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.G.A.2-1",
+  "title": "Stained Glass: Equal Area Mosaic",
+  "emoji": "🧩",
+  "premise": "Every color gets the same area of glass. The parts may be long, bent or zigzag!",
+  "idea": "The window is made of little panes. One part is already there, often bent, so the others cannot all copy it. The child paints the rest so that every color covers the same area. When the sun comes in, a color with too much area makes a taller bar of light.",
+  "author": "Claude (shell)",
+  "shell": "stainedglass"
+}

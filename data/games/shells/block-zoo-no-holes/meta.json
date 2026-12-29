@@ -1,0 +1,9 @@
+{
+  "subskillId": "K.G.B.6-2",
+  "title": "Block Zoo: No Holes",
+  "emoji": "🐻",
+  "premise": "Use square blocks and triangle blocks. Leave no holes!",
+  "idea": "Filling an outline with smaller shapes: the child drags square blocks and triangle blocks into the hollow tummy of a sleeping wooden animal, and both kinds must be used. A triangle has to be turned until it fits the half that is left. With no hole left the animal wakes up and joins the zoo. Stopping with half a square still empty is the known slip: a baby mouse moves into the hole.",
+  "author": "claude-stand-in",
+  "shell": "blockzoo"
+}

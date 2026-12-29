@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.G.A.1-1",
+  "title": "Spider Web: Spin It",
+  "emoji": "🕸️",
+  "premise": "Dot spins silk from drop to drop. Will it stop, or run on forever?",
+  "idea": "The child pulls silk between two dewdrops (points) and then decides what each end does: knot it, or let it run off the picture forever. A ladybug walks the silk and shows it: it stops at the knots of a segment, leaves one end of a ray, and never finds an end on a line.",
+  "author": "Claude (shell)",
+  "shell": "spiderweb"
+}

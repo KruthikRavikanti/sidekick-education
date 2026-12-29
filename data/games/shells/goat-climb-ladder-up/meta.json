@@ -1,0 +1,9 @@
+{
+  "subskillId": "1.OA.B.4-1",
+  "title": "Goat Climb: Ladder to the Kid",
+  "emoji": "🪜",
+  "premise": "A little goat is stuck on a high ledge. Build a ladder just long enough!",
+  "idea": "The goat is on ledge 8 and a kid goat waits on ledge 10. The child pulls up a ladder with one rung for every ledge between them, so 10 − 8 is the length of the ladder and 8 + ? = 10 is the way to find it. Later a cloud hides the top and the ladder has to be planned.",
+  "author": "Claude (shell)",
+  "shell": "goatclimb"
+}

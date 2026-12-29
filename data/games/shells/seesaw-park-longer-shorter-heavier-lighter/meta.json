@@ -1,0 +1,9 @@
+{
+  "subskillId": "K.MD.A.2-3",
+  "title": "Seesaw Park: Longer or Shorter?",
+  "emoji": "🐛",
+  "premise": "Stretch the caterpillars and load the seesaw. Then hang the word flags!",
+  "idea": "The child makes comparison words true: stretch a caterpillar until it is longer than a log, take stones away until the pig is lighter than the goat, then hang longer, shorter, heavier and lighter on the two things they fit. Opposite words come out as opposite pictures.",
+  "author": "Claude (shell)",
+  "shell": "seesawpark"
+}

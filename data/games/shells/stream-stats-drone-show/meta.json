@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.EE.C.9-3",
+  "title": "Stream Stats: Drone Show",
+  "emoji": "🎆",
+  "premise": "Tonight the stream ends with a drone show. One rule tells every drone where to fly.",
+  "idea": "Every column of the table has a drone hovering right above it, and the drone's height is the number in the table. The child flies the drones until they follow the rule, then a laser is fired through them. When the rule, the table and the graph agree it is one straight beam; a table that has nothing to do with the rule makes a crooked one.",
+  "author": "Claude (shell)",
+  "shell": "streamstats"
+}

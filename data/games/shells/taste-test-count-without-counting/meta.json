@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.SP.A.2-1",
+  "title": "Taste Test: Count Without Counting",
+  "emoji": "🫘",
+  "premise": "How many beans are in the pot? Nobody wants to count them. Drop in some blue ones and take a scoop.",
+  "idea": "20 blue beans are mixed into a full pot. A scoop of 30 has 6 blue ones. The child stretches the pot bar until blue takes the same share of the pot as of the scoop, and the length of the bar is the number of beans that nobody counted.",
+  "shell": "tastetest",
+  "author": "Claude (shell)"
+}

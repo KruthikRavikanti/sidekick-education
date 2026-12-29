@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.G.B.3-2",
+  "title": "Shape Club: True or Busted",
+  "emoji": "🔎",
+  "premise": "Rumors fly around the club. Prove the true ones with a tool. Bust the others with a shape!",
+  "idea": "The child explains by doing. A true rumor (every square is a rectangle) is proven by testing all four corners with a corner tool. A rumor that is not true (every rectangle is a square) is busted by stretching a rubber shape on pegs into an example. Saying that it looks like one proves nothing.",
+  "author": "Claude (shell)",
+  "shell": "shapeclub"
+}

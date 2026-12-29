@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.NS.B.4-3",
+  "title": "Merch Table: Write the Label",
+  "emoji": "🏷️",
+  "premise": "Every box needs a neon label that says what is inside. Fill one pack, copy it, light it up.",
+  "idea": "The child pulls stickers and pins into one open pack and stretches a stack of copies. A neon label writes itself: packs out front, one pack inside the brackets. With 4(9 + 8) the copies need 32 pins and only 8 exist, so 24 of them are dashed outlines, and the child sees why both numbers must be divided.",
+  "author": "Claude (shell)",
+  "shell": "merchtable"
+}

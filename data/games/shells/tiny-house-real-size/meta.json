@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.G.A.1-1",
+  "title": "Tiny House: The Real Size",
+  "emoji": "🏠",
+  "premise": "The tiny family drew a plan. Carry it upstairs, lay it end to end, and build the real thing!",
+  "idea": "Finding an actual length from a scale drawing: the tiny drawing is 10 long, the real thing is 5 times as long, and the child carries the plan upstairs and lays it end to end until the real length is there. Then the real thing is built: every 1 on the plan is 5 up there. Too short and Gran misses the seat, too long and it breaks through the wall. Using the scale backwards, dividing when the real thing is bigger is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "tiny"
+}

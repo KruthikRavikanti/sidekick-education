@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.G.A.2-2",
+  "title": "Cardboard Spy: The Getaway Graph",
+  "emoji": "⏰",
+  "premise": "Plan his run on a graph. Will he hide in time? Press Go and watch!",
+  "idea": "A graph with seconds across and meters up is the plan for a run through a hallway. The child turns \"after 2 seconds, at 6 meters\" into the dot (2, 6), or reads a finished graph and puts the hiding places where he will be. Then the clock runs, the agent does exactly what the graph says, and the lights go on at each time.",
+  "author": "Claude (shell)",
+  "shell": "boxspy"
+}

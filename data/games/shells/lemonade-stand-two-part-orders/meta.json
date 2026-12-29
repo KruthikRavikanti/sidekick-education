@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.OA.D.8-1",
+  "title": "Lemonade Stand: Two-Part Orders",
+  "emoji": "🍪",
+  "premise": "The orders have two parts now. And a goat wants the lemons that are left over!",
+  "idea": "Two-step word problems: the order has cups and treats, each with its own number of lemons, or the crate holds 20 lemons and the goat gets what the cups leave over. The child sweeps out exactly so many lemons, then the jug pours and everybody tastes. Doing the first step and stopping there is the known slip: the cookie gets no lemon at all, or the goat eats what the cups needed.",
+  "author": "claude-stand-in",
+  "shell": "lemonade"
+}

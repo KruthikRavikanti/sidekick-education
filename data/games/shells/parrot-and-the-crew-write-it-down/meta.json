@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.OA.A.2-3",
+  "title": "Parrot and the Crew: Write It Down",
+  "emoji": "🦜",
+  "premise": "Deal gold coins to the crew. Then write down what you did. The parrot checks it!",
+  "idea": "The child swipes a treasure chest to deal coins round by round to pirates, or bag by bag. The numbers of that very picture then become tiles to drag onto a plank: all the coins ÷ the sharers = how many each. Writing 5 ÷ 30 is played for real: five coins and thirty grumpy pirates.",
+  "author": "Claude (shell)",
+  "shell": "piratecrew"
+}

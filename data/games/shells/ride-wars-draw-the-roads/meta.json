@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.EE.C.8-2",
+  "title": "Ride Wars: Draw the Roads",
+  "emoji": "🗺️",
+  "premise": "The map lost both roads. Tilt each one to fit its rule, then pin the spot where they cross.",
+  "idea": "The child tilts two roads until each fits its rule, then pins the crossing and reads it down to miles and across to dollars. Crossings can sit between the grid lines, and two roads with the same tilt never meet, which is an answer too.",
+  "author": "Claude (shell)",
+  "shell": "ridewars"
+}

@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.G.B.6-2",
+  "title": "Box Studio: Layer Printer",
+  "emoji": "🖨️",
+  "premise": "Odd parcels need odd boxes. Stand each shape on its base and print it one layer at a time.",
+  "idea": "A prism lies on its side in a 3D printer. The child turns it until every layer would have the same shape, then prints layers up to its length. Printed from a side face, the layers stick out of the outline; printed from the base they fill it, so volume is seen as base area times how many layers.",
+  "author": "Claude (shell)",
+  "shell": "boxstudio"
+}

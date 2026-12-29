@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.EE.A.4-3",
+  "title": "Star Mail: Calculator Code",
+  "emoji": "🧮",
+  "premise": "The old mail scanner has a tiny screen. It writes 2.5E6. Pull the tape to print the number the long way.",
+  "idea": "The scanner shows 2.5E6. The child pulls a paper tape under a fixed print head, one place per pull, and red zeros fill in. E6 is felt as six places the point moves, and E-3 as three places the other way.",
+  "author": "Claude (shell)",
+  "shell": "starmail"
+}

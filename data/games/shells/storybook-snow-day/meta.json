@@ -1,0 +1,9 @@
+{
+  "subskillId": "RL.K.2-2",
+  "title": "Storybook: Snow Day",
+  "emoji": "📖",
+  "premise": "Pick who is in your book. Then read it and tell what happened in order.",
+  "idea": "Telling the beginning, middle and end in order, for ages 5 to 7: a four-page book the child casts. Pages ask what came first and last, then to tap the events of a page in order, and the last page asks for the whole story in order from memory. Mixing up the order is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "storybook"
+}

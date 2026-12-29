@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.NF.C.7-2",
+  "title": "Giant Cake, Mouse Cake: Tenths to Taste",
+  "emoji": "🍰",
+  "premise": "0.3 of a giant cake and 0.3 of a mouse cake. Is that the same? Taste and see!",
+  "idea": "Decimals of two different cakes: 0.3 of the giant cake takes six tenths of mouse cake to match. On two square cakes of the same size the child ices hundredths until 0.4 is matched, and finds that 0.40 is the same amount. Decimals can only be compared when the wholes are the same.",
+  "author": "Claude (shell)",
+  "shell": "giantcake"
+}

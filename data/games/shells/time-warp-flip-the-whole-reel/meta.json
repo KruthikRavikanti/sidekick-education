@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.NS.A.2-3",
+  "title": "Time Warp: Flip the Whole Reel",
+  "emoji": "📼",
+  "premise": "A pie in the face, played backward! Grab the film and flip it over, every piece of it.",
+  "idea": "Two films hang on pins along a number line. A minus is a half turn: the child grabs a film, swings it over its pin, and the star on it hangs upside down and runs the other way, while the screen plays the take in reverse. The size is pulled by hand. A film that was forgotten still runs forward, so the slime comes down. One round has two minus signs: two flips, right way up again.",
+  "author": "Claude (shell)",
+  "shell": "timewarp"
+}

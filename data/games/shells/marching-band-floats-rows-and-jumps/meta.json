@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.OA.A.1-2",
+  "title": "Marching Band: Floats, Rows and Jumps",
+  "emoji": "🎷",
+  "premise": "Three ways to show one times fact. Load floats, line up rows, and boing down the street!",
+  "idea": "The child shows a product three ways with their hands: equal groups of mice on parade floats, rows inside a rope they drag, and equal jumps along the street that count by 5s. Floats that are not equal tip and wobble, even when the total is right.",
+  "author": "Claude (shell)",
+  "shell": "marchingband"
+}

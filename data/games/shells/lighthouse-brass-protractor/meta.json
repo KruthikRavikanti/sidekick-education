@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.MD.C.6-2",
+  "title": "Lighthouse: Brass Protractor",
+  "emoji": "🌟",
+  "premise": "A ship is lost in the clouds. Set the brass protractor and shine at the right angle!",
+  "idea": "The child slides a brass protractor along a pier until its center mark sits on the corner, then turns the light to a number on the scale. The light always leaves from the corner, so with the corner at the edge of the tool the beam really points somewhere else and splashes into empty sea.",
+  "author": "Claude (shell)",
+  "shell": "lighthouse"
+}

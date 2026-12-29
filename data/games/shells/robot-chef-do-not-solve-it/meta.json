@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.OA.A.2-2",
+  "title": "Robot Chef: Do Not Solve It",
+  "emoji": "🍽️",
+  "premise": "The box of food stays shut. Build the order anyway!",
+  "idea": "The part in parentheses is a closed, locked box with a big sum on its lid. The child builds the whole expression from it: more boxes for times, a cutter for divided by, single crumbs for plus. On a check the real order stands next to the child's tower, so 3 times as much and 3 more look nothing alike.",
+  "author": "Claude (shell)",
+  "shell": "robotchef"
+}

@@ -1,0 +1,9 @@
+{
+  "subskillId": "K.CC.B.4-1",
+  "title": "Duck Pond Hats: One Hat Each",
+  "emoji": "🦆",
+  "premise": "Every duck wants one hat. Tap each duck just once, and count them all!",
+  "idea": "The child taps each duck once; a hat with the next number lands on it. A second tap puts a second hat on the same duck, who giggles; a duck that was skipped sulks under a small cloud. Lines first, then a ring, a crowd and a duckling hiding in the reeds.",
+  "author": "Claude (shell)",
+  "shell": "duckhats"
+}

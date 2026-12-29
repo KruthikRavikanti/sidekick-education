@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.EE.B.6-2",
+  "title": "Level Editor: Any Number Fits",
+  "emoji": "🧮",
+  "premise": "The letters are hungry for numbers. Feed them everything that fits, then build the stairs.",
+  "idea": "The child loads every number a letter can hold, and the code runs for each one. Then x and y share a staircase: every pair with x + y = 6 is a stair, and leaving out 3 and 3 leaves a hole the runner falls into.",
+  "author": "Claude (shell)",
+  "shell": "leveleditor"
+}

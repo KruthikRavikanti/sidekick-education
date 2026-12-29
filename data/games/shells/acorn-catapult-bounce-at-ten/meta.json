@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.OA.B.2-2",
+  "title": "Acorn Catapult: Bounce at Ten",
+  "emoji": "🍄",
+  "premise": "Zip has to go back a long way. There is a bouncy mushroom at ten. Boing! Where does she land?",
+  "idea": "16 take away 9 is two easy jumps. The child presses a spring until the first jump lands on the mushroom at ten (6), sees how many steps are left (3), parks the log where that ends (7) and lets go. When the numbers are close together the jump goes up instead: 12 take away 9 is how far it is from 9 to 12.",
+  "author": "Claude (shell)",
+  "shell": "acorncatapult"
+}

@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.G.A.3-2",
+  "title": "Paper Snowflakes: Corner to Corner",
+  "emoji": "✂️",
+  "premise": "Drag a corner onto a corner to fold the paper. More matching folds, more lace!",
+  "idea": "Real origami: the child pulls a corner across the paper and the sheet folds live under the finger. When corners land on corners and nothing sticks out, the crease is a line of symmetry. Every slanted, level and upright fold has to be found before the scissors turn the paper into lace.",
+  "author": "Claude (shell)",
+  "shell": "snowflake"
+}

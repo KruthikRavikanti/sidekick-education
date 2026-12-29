@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.SP.C.6-1",
+  "title": "Free Throw Lab: The Line Settles",
+  "emoji": "🏀",
+  "premise": "How good is this robot, really? Run shot after shot until the jumpy line calms down.",
+  "idea": "The child runs 10, 50 or hundreds of shots and watches the share of makes jump about and then go flat. A blue bar is laid where the line settled. After 10 shots the line often sits near one half, which is exactly where it does not stay.",
+  "author": "Claude (shell)",
+  "shell": "freethrow"
+}

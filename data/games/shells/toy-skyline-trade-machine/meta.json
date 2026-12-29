@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.NBT.B.7-3",
+  "title": "Toy Skyline: The Trade Machine",
+  "emoji": "⚙",
+  "premise": "Ten bricks go in, one row comes out. Burp! Find out what the little 1 really is.",
+  "idea": "The child feeds ten bricks to a burping machine, a new row with a little 1 on it comes out, and the child drags it to the tray where it belongs while the written sum keeps up. When taking away, the same machine opens a row into ten bricks or a floor into ten rows, even across an empty tray.",
+  "author": "Claude (shell)",
+  "shell": "toyskyline"
+}

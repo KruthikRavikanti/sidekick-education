@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.NBT.A.1-2",
+  "title": "Popcorn Boxes: Crates of 100",
+  "emoji": "🛷",
+  "premise": "Ten boxes fill a crate. Load the sled for the next town with nothing loose!",
+  "idea": "The child loads a sled with crates of 100, boxes of 10 and loose pieces, so 300 is three crates and two empty bays. In other rounds the crates are on the sled and the child spins three number wheels to write 600. Writing 60 means six boxes, which is plainly not what is on the sled.",
+  "author": "Claude (shell)",
+  "shell": "popcornbox"
+}

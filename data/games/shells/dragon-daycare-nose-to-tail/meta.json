@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.MD.A.1-2",
+  "title": "Dragon Daycare: Nose to Tail",
+  "emoji": "🐲",
+  "premise": "Every baby dragon needs a bed that is just right. Measure from nose to tail!",
+  "idea": "Measuring when the object does not start at zero: a baby dragon lies on a ruler with its nose a few inches in, and the child pulls a bed out, inch by inch, until it is as long as the dragon. Then the dragon hops into it: in a bed that is too long a goose moves into the empty inches, a bed that is too short tips over. Reading the number at the tail without checking where the nose is is the known slip.",
+  "author": "Claude (shell)",
+  "shell": "dragon"
+}

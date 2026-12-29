@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.MD.C.5-2",
+  "title": "Penguin Pool: No Holes, No Overlaps",
+  "emoji": "💦",
+  "premise": "Somebody threw the tiles in a hurry! Slide them until the pool holds water.",
+  "idea": "Tiles lie on the pool floor, some on top of each other, some half a step off. The child slides them until every spot is covered once. A hole squirts water, a double tile trips a penguin. In one round there is a tile too many: 7 tiles lie there, but the area is only 6.",
+  "author": "Claude (shell)",
+  "shell": "penguinpool"
+}

@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.MD.A.1-2",
+  "title": "Bakery Oven: How Long?",
+  "emoji": "🥖",
+  "premise": "Customers are coming to pick up their orders. Set the oven timer so each bake is golden right when they arrive.",
+  "idea": "Elapsed time in minutes: two clocks show when a bake goes in and comes out, and the child sets the oven timer to the minutes in between. Too short comes out doughy, too long too toasty. Subtracting the times like plain numbers is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "oven"
+}

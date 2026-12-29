@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.NS.C.6-4",
+  "title": "Drone Show: Lights On",
+  "emoji": "🛸",
+  "premise": "Two drones are missing from the picture. Fly them to their points, then switch the lights on.",
+  "idea": "The child flies two drones to points such as (-4.5, 2.5). When the lights go on, a line runs through all drones and the crowd sees a paper plane, a crown or a rocket. With x and y swapped the picture is bent out of shape, so the order of the two numbers shows in the sky.",
+  "author": "Claude (shell)",
+  "shell": "droneshow"
+}

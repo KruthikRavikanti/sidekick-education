@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.NBT.B.5-2",
+  "title": "Candy Factory: Open a Box",
+  "emoji": "🍬",
+  "premise": "Hungry customers! Fill each bag with what they ask for. Too few loose candies? Turn a box upside down: ten tumble out.",
+  "idea": "Subtracting two-digit numbers with regrouping, by hand. A hungry customer holds a bag open. The child sweeps in loose candies and carries boxes over; when the loose ones run out, a box is carried to the tray, turns upside down and ten candies tumble out. Then the label: how many are left? Taking the smaller digit from the larger is the known slip: the label then says ten too many and everybody looks at Pockets the raccoon, who did not eat them.",
+  "author": "claude-stand-in",
+  "shell": "candy"
+}

@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.OA.B.3-2",
+  "title": "Constellation: Star Partners",
+  "emoji": "⭐",
+  "premise": "Tie each number in A to its partner in B. Every pair turns into a star!",
+  "idea": "The numbers of two patterns float above a graph. The child pulls a thread from each A number to its partner in B, and each thread drops a star at that pair. Right partners make a straight line of stars; a pair that is mixed up puts a clear kink in it. Later the B numbers float out of order.",
+  "author": "Claude (shell)",
+  "shell": "constellation"
+}

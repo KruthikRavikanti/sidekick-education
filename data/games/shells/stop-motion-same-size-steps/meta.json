@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.NF.B.3-1",
+  "title": "Stop Motion: Same-Size Steps",
+  "emoji": "🎬",
+  "premise": "Make a clay movie! Lump must reach the prop in time, with every step the same size.",
+  "idea": "The child makes a real stop motion film. A clay star must cross 3 tiles in exactly 4 snaps, so the child cuts the tiles and drags one step of 3/4. The camera clicks, he hops, and the film plays on a screen. A step of 4/3 walks him off the table into the cocoa.",
+  "author": "Claude (shell)",
+  "shell": "stopmotion"
+}

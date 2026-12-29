@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.MD.A.1-2",
+  "title": "Sub Shop: Measure the Cut",
+  "emoji": "🥪",
+  "premise": "It is the lunch rush at the sub shop. Cut every sub to just the length each customer asks for.",
+  "idea": "Measuring from where a thing starts: a sub lies above a ruler and does not always start at 0. The child slides the knife along it and cuts the length that was ordered. The customer eats the piece space by space and gets a numbered stripe for each, so the length shows as spaces, not as the number at the end. Reading the end number without checking the start is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "deli"
+}

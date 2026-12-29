@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.EE.A.2-1",
+  "title": "Power Bank: One Move",
+  "emoji": "⚡",
+  "premise": "Two pieces or one battery? Fuse the price and its boost, then test it on any price you like.",
+  "idea": "A price p and its boost 0.05p lie end to end. The child pulls one solid battery until it matches both, and its label reads 1.05p. Tapping p tries other prices and the two rows always agree. Later the child takes 1.12p apart again, so the form itself says \"12% more\".",
+  "author": "Claude (shell)",
+  "shell": "powerbank"
+}

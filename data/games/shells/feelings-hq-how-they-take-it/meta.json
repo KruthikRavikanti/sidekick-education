@@ -1,0 +1,9 @@
+{
+  "subskillId": "RL.2.3-1",
+  "title": "Feelings HQ: How They Take It",
+  "emoji": "🤖",
+  "premise": "Something happens. How does the character take it? Make the face and paint the clues!",
+  "idea": "How characters respond to events: one line tells what happened and the others show what the character did about it. The child pulls the brows and the mouth of a big face until it feels right, then paints only the lines that show the response, and the body acts out each painted line. Painting the line that tells what happened makes that thing pop up: I am just the rain, I feel nothing. That is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "feelings"
+}

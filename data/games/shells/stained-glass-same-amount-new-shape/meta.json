@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.G.A.3-4",
+  "title": "Stained Glass: Same Amount, New Shape",
+  "emoji": "🔷",
+  "premise": "A piece fell out of the window! Find glass that is just as much, even if it looks different.",
+  "idea": "A window has a hole. Two other windows of the same size offer their glass: one share is the same amount but another shape, the other has the shape of the hole and is too small. The child hangs one and swings its loose corner round a hinge: the triangle becomes the box, so both are half.",
+  "author": "Claude (shell)",
+  "shell": "stainedglass"
+}

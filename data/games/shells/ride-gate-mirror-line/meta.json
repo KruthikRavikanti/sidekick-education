@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.EE.B.4-3",
+  "title": "Ride Gate: Mirror Line",
+  "emoji": "🪞",
+  "premise": "Get x alone, but watch the mirror at zero. Some moves swap the two sides.",
+  "idea": "Two flags show what each side is worth for one number that works. Moves that add, take away or divide by a positive keep them in order. Dividing by a negative sends both through the mirror at zero and they land swapped, so the child has to turn the sign.",
+  "author": "Claude (shell)",
+  "shell": "ridegate"
+}

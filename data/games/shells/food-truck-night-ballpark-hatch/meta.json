@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.EE.B.3-2",
+  "title": "Food Truck Night: Ballpark Hatch",
+  "emoji": "🥡",
+  "premise": "Slide the hatch to where the answer should land. The right slip flies in. The silly ones go splat.",
+  "idea": "The child rounds the numbers by tapping them, then slides a serving hatch along a price line to where the answer should be. Only then do three answer slips fly: the real one goes through the hatch and the unreasonable ones splat on the wall. One round hangs a sign in the middle of a wall, so the leftover space has to be split in two.",
+  "author": "Claude (shell)",
+  "shell": "foodtruck"
+}

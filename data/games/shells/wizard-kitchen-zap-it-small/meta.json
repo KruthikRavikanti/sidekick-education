@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.MD.A.1-1",
+  "title": "Wizard Kitchen: Zap It Small",
+  "emoji": "🍲",
+  "premise": "Pick a wand and zap big things into tiny ones. Then see who climbs out of the pot!",
+  "idea": "Three meters lie on the table. The child picks a wand that breaks things into 10, 100 or 1,000 and zaps each meter; it bursts into exactly that many pieces, drawn to scale, and the count runs 100, 200, 300. Then the pot shows what the answer does: too few pieces make a teeny guest, too many make it boil over.",
+  "author": "Claude (shell)",
+  "shell": "wizardkitchen"
+}

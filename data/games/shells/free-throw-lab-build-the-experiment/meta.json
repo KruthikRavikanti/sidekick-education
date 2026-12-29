@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.SP.C.8-3",
+  "title": "Free Throw Lab: Build the Experiment",
+  "emoji": "🌧️",
+  "premise": "Two shots in a row? Rain all weekend? Build a machine that plays it out hundreds of times.",
+  "idea": "The child designs a simulation with real parts: hangs one wheel on the rail for every day or shot, paints the chance on the rim, and pulls a lever that runs trials, further for more. Each round opens one more part. A needle shows the answer so far: it jumps after 3 trials and calms down after 50. In the end three robots hold up their own answers and quarrel, or nearly agree. Running only a few trials is the known slip.",
+  "author": "Claude (shell)",
+  "shell": "freethrow"
+}

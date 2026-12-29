@@ -1,0 +1,9 @@
+{
+  "subskillId": "K.G.B.5-1",
+  "title": "Camp Sticks: Close the Chain",
+  "emoji": "🍡",
+  "premise": "Join sticks with marshmallows. Curl the chain until its two ends meet. Then it toasts!",
+  "idea": "Sticks are joined by soft marshmallows into a floppy chain. The child adds the right number of sticks and pulls the loose end round until it clicks onto the start. A closed shape glows and toasts; an open one drips. Three sticks can only close as a triangle and four equal ones as a square.",
+  "author": "Claude (shell)",
+  "shell": "campsticks"
+}

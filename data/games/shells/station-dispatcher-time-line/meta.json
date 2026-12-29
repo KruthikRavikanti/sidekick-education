@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.MD.A.1-3",
+  "title": "Station Dispatcher: Hop the Time Line",
+  "emoji": "🚉",
+  "premise": "The toy train is wound up, and the station has legs. Work out where each train will stop.",
+  "idea": "Time problems on a number line: a toy train is wound up for the trip (20 minutes), and the child walks the little station along the time line, laying one wooden rail for every 5 minutes, or pulls the train back to when it has to leave. Then the train really runs and counts its minutes: too few rails and it runs off the end, where the cat gets it. Counting the posts instead of the spaces is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "dispatcher"
+}

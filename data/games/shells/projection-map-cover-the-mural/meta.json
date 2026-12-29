@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.G.A.4-1",
+  "title": "Projection Map: Cover the Mural",
+  "emoji": "🎨",
+  "premise": "Move the light onto the painted shape. Slide it, turn it, flip it, zoom it. Then say what kind of match it is.",
+  "idea": "The child lays a shape of light on a painted shape with slides, quarter turns, flips and a zoom. If it fits after a zoom, the shapes are similar. If it fits with no zoom, they are congruent too. One painted shape grew by the same amount on each side, and no zoom will ever cover it.",
+  "author": "Claude (shell)",
+  "shell": "projection"
+}

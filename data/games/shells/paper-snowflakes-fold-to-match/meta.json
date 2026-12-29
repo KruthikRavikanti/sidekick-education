@@ -1,0 +1,9 @@
+{
+  "subskillId": "GA-2-GSR.7.2-1",
+  "title": "Paper Snowflakes: Fold to Match",
+  "emoji": "❄️",
+  "premise": "Turn the thread and fold the paper. If both sides match, snip! It opens into lace.",
+  "idea": "The child turns a golden thread across a paper heart, fish or butterfly and folds the paper on it. A matching fold gets snipped and opens as lace; any other line through the middle leaves a striped corner sticking out. On the letter F no fold matches, so the child snips off the part with no partner.",
+  "author": "Claude (shell)",
+  "shell": "snowflake"
+}

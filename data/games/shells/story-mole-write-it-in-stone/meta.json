@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.OA.A.1-4",
+  "title": "Story Mole: Write It in Stone",
+  "emoji": "🪨",
+  "premise": "Hang stones on the roots to write the story as one line. The ? stands for what nobody told us!",
+  "idea": "The child hangs number stones, a purple ? stone and a plus or minus mushroom on roots, in the order of the story. The tunnels below show at once what the line says, so 45 + 27 = ? grows far longer than the 45 apples in the shop. Any true line counts.",
+  "author": "Claude (shell)",
+  "shell": "storymole"
+}

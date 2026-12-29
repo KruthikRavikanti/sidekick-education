@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.NF.B.4-3",
+  "title": "Flag Shop: Cut a Patch",
+  "emoji": "✂️",
+  "premise": "The mat is 1 square foot. Cut a patch. Then lay its tiles on the strip. How big is it?",
+  "idea": "The child drags the corner of a patch on a cutting mat that is exactly 1 square foot, so 1/2 foot by 3/4 foot covers 3 of 8 equal tiles. The tiles are then laid on a strip that is 1 square foot long. Adding the sides runs past the end of the whole mat, which cannot be right for a patch cut from it.",
+  "author": "Claude (shell)",
+  "shell": "flagshop"
+}

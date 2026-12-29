@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.MD.A.3-1",
+  "title": "Sheepdog Rope: Rope and Grass",
+  "emoji": "🪢",
+  "premise": "Each pen needs rope to go round and grass to fill it. Don't mix them up!",
+  "idea": "Order two things for one pen: rope for the way round and grass for the squares inside. Then the dog runs and the grass is laid, so swapped numbers wrap the rope round nearly twice and leave half the ground bare.",
+  "author": "Claude (shell)",
+  "shell": "sheepdog"
+}

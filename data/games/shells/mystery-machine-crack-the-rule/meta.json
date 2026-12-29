@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.OA.C.5-3",
+  "title": "Mystery Machine: Crack the Rule",
+  "emoji": "🏭",
+  "premise": "Gulp eats beans, and little friends jump out. How many? It always follows one rule!",
+  "idea": "Input-output tables: a hungry machine follows a hidden rule. The child drags cups of beans into its mouth, counts who jumps out on the board, and then lays lily pads for the next cup: one pull down gives every bean one more pad (times), one pull sideways adds extra pads (plus). Adding the same amount where the rule multiplies is the known slip: somebody ends up in the water, or pads stay empty.",
+  "author": "claude-stand-in",
+  "shell": "machine"
+}

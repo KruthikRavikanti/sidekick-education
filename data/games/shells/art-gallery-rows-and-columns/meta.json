@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.MD.C.7-1",
+  "title": "Art Gallery: Rows and Columns",
+  "emoji": "🖼️",
+  "premise": "You run an art gallery. Pull the paint roller and make what each visitor wants. They love it so much, they jump in!",
+  "idea": "Area as rows times columns, played in an art gallery: the child pulls a paint roller to the right (how wide) and down (how many rows), and the whole block of squares appears, 3, 6, 9, 12. Or the child lays coins on a painting that costs 1¢ a square, and they turn into a penny for every square. After a miss the visitor looks through the holes in its frame, or squares stay without a penny. Adding the two side lengths is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "gallery"
+}

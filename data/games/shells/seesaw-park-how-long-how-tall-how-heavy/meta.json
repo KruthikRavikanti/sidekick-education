@@ -1,0 +1,9 @@
+{
+  "subskillId": "K.MD.A.1-1",
+  "title": "Seesaw Park: Long, Tall or Heavy?",
+  "emoji": "🐊",
+  "premise": "The park animals want to be measured. Pull a ribbon, lift a pole, or stack stones on the seesaw!",
+  "idea": "An animal stands on a seesaw with three tools on it: a ribbon that pulls from tail to nose, a pole that rises to the top of its head, and a basket for stones that brings the seesaw level. The word in the question decides which tool to use, so long, tall and heavy become three different things to do, not one word \"big\".",
+  "author": "Claude (shell)",
+  "shell": "seesawpark"
+}

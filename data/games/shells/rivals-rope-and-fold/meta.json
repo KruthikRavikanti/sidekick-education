@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.SP.B.5-3",
+  "title": "Rivals: Rope and Fold",
+  "emoji": "🪢",
+  "premise": "How spread out is a team? Measure it with ropes, or line everybody up and fold the team in half.",
+  "idea": "Every player holds a rope to a pole. Round 1 is only that pole: it stands straight at the mean, where both sides pull the same. In round 2 all the rope then comes down to be shared equally, which is the MAD. Round 3 boxes the middle half of a line in order, the IQR, and round 4 starts with a mixed line that has to be put in order first.",
+  "author": "Claude (shell)",
+  "shell": "rivals"
+}

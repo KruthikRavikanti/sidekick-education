@@ -1,0 +1,9 @@
+{
+  "subskillId": "RL.K.1-1",
+  "title": "Storybook: Pond Day",
+  "emoji": "📖",
+  "premise": "Pick who is in your book. Then read each page and answer to turn it.",
+  "idea": "Who, what and where questions about key details, for ages 5 to 6: a short picture book the child casts by picking the hero, the friend and what they bring. Each page asks the child to tap the sentence that answers a question, or pick the words that finish one. Answering from what you already know, not from the story, is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "storybook"
+}

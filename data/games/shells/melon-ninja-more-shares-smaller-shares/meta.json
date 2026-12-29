@@ -1,0 +1,9 @@
+{
+  "subskillId": "1.G.A.3-3",
+  "title": "Melon Ninja: The Melon Press",
+  "emoji": "🥝",
+  "premise": "The melon press can cut 2, 3, 4 or more equal shares. Which cut gives a bigger share? Weigh it!",
+  "idea": "Two melons of the same size lie side by side. Tutu has cut hers. The child sets a press to more or fewer equal shares to make one share that is smaller, or bigger, than hers. Both shares land on a balance and the heavy one sinks.",
+  "author": "Claude (shell)",
+  "shell": "melonslice"
+}

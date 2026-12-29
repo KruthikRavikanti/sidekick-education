@@ -1,0 +1,9 @@
+{
+  "subskillId": "1.MD.C.4-3",
+  "title": "Claw Machine: Lift Off the Extras",
+  "emoji": "🕹️",
+  "premise": "Two columns, not the same! Lift off the extra ones to see how many more.",
+  "idea": "The child lines two columns up and lets the claw lift off only the ones with no partner. What lies in the drawer is how many more. Lifting the whole column leaves the others alone, and they say so.",
+  "author": "Claude (shell)",
+  "shell": "clawmachine"
+}

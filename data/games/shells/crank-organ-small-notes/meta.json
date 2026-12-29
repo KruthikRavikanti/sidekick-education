@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.NF.A.3-2",
+  "title": "Crank Organ: Same Time, Small Notes",
+  "emoji": "🥁",
+  "premise": "The bear holds long, sleepy notes. Fill the same time with quick little ones and crank the organ!",
+  "idea": "The child pulls out small paper notes under one long note until both end at the same place, so 1/2 and 2/4 are the same length of time. Turning the crank plays both together; if the small ones stop early or go on too long, it can be heard and seen.",
+  "author": "Claude (shell)",
+  "shell": "crankorgan"
+}

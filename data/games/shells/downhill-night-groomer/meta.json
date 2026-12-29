@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.EE.B.6-2",
+  "title": "Downhill: Night Groomer",
+  "emoji": "🌙",
+  "premise": "After dark the groomer drives any rule you give it. Write the rule that starts at (0, 0) and hits every gate.",
+  "idea": "The child writes the rule by turning two wheels: what x is multiplied by and what is added. A snow cat drives exactly that rule through the night. Adding lifts the track off (0, 0), so only multiplying can pass the start and all the gates: y = mx.",
+  "author": "Claude (shell)",
+  "shell": "downhill"
+}

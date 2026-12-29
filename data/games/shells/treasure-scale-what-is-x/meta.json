@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.EE.B.7-1",
+  "title": "Treasure Scale: What Is x?",
+  "emoji": "⚖️",
+  "premise": "Captain Clawdia drinks her tea on a balance beam. Keep it level, and you can work out what is in the chest.",
+  "idea": "Solving x + p = q: a mystery chest and some loose coins balance a pile of coins. The child lifts coins off one pan and the beam swings, lifts the same off the other pan and it is level again. In round 2 the chest gets the name x, and the sign under each pan says what lies on it. Then the child lays the coins that are inside. Adding p instead of taking it away is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "scale"
+}

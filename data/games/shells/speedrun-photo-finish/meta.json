@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.RP.A.3-3",
+  "title": "Speedrun: Photo Finish",
+  "emoji": "📸",
+  "premise": "Two racers, two totals, one winner. Cut each run down to a single second and let the judges look.",
+  "idea": "Each run or price is a bar. The child pulls a cut line until one part is worth exactly 1 second (or 1 can). Those single parts line up on a judges' strip from the same start line, so 7 meters beats 6 even though 30 is more than 28. In other rounds the child cuts out one part and lays as many as the question needs: 10 meters in 4 seconds becomes 6 parts of 2.5.",
+  "author": "Claude (shell)",
+  "shell": "speedrun"
+}

@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.RP.A.1-2",
+  "title": "Speedrun: Build the Sign",
+  "emoji": "🪧",
+  "premise": "The rate signs blew away in the night. Work out what each machine does and build its sign again.",
+  "idea": "The child winds a clock from 1/6 of an hour to a whole one and watches the tanks fill to 4. Then number and unit plates are dragged onto a road sign: 4 tanks per hour. The sign is tested by what it means. 4 hours per tank gives only a quarter of a tank in an hour, drawn right under the real 4. The other true sign, 1/4 hour per tank, is accepted too.",
+  "author": "Claude (shell)",
+  "shell": "speedrun"
+}

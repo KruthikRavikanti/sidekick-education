@@ -1,0 +1,9 @@
+{
+  "subskillId": "K.CC.A.1-1",
+  "title": "Dino Parade: One to Twenty",
+  "emoji": "🦕",
+  "premise": "Baby dinos hatch and march in counting order. Tap the eggs one by one. Do not skip anybody!",
+  "idea": "Eggs with numbers lie mixed up in the grass. The child cracks them in counting order; each dino joins the line with its number on its tummy. A skipped number leaves an empty spot, the parade bumps into it, and the forgotten egg wiggles and shouts. Four rounds hatch the whole count from 1 to 20.",
+  "author": "Claude (shell)",
+  "shell": "dinoparade"
+}

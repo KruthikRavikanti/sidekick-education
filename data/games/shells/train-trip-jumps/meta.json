@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.MD.B.6-2",
+  "title": "Train Trip: Count the Jumps",
+  "emoji": "🚂",
+  "premise": "Ride the train to the big city. At every stop, work out where the train or its load should end up.",
+  "idea": "Sums and differences as jumps on a number line, played as a train trip: the child slides the train along the line or drags crates into a wagon to a total. Counting the starting tick as the first jump is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "train"
+}

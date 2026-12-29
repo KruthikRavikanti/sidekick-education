@@ -1,0 +1,9 @@
+{
+  "subskillId": "K.MD.B.3-1",
+  "title": "Space Junk Sort: Keep the Rule",
+  "emoji": "🛰",
+  "premise": "The planet is a mess! Throw the junk to the hungry rockets. The sign shows what each one eats.",
+  "idea": "Sorting into given categories: space junk floats around a dirty little planet, and the child carries or throws each piece into the open mouth of the rocket that eats its kind. Every piece has both a shape and a color, but the signs show only one of them. A rocket with the wrong food inside sneezes it out again. Switching from the rule on the signs to the other attribute partway through is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "junk"
+}

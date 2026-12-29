@@ -1,0 +1,9 @@
+{
+  "subskillId": "1.OA.D.7-3",
+  "title": "Tug of War: Stretch Noodle",
+  "emoji": "🐶",
+  "premise": "Noodle is the stretchiest dog in the world. Pull his tail until both sides pull the same!",
+  "idea": "The missing number is a dog that stretches. The child pulls his tail, stripe by stripe, until both teams are exactly as long. The ? is on the left, on the right, alone or inside a sum, so an equation is read as two amounts and not as a question with an answer at the end.",
+  "author": "Claude (shell)",
+  "shell": "tugwar"
+}

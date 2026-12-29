@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.OA.A.2-2",
+  "title": "Egg Farm: Fill the Boxes",
+  "emoji": "🥚",
+  "premise": "The egg truck is waiting! Every box holds the same number of eggs.",
+  "idea": "Division as how many groups: a basket of eggs and boxes that each hold the same number. The child drags one box after the other under the basket, each takes one boxful away, and the truck shows how many boxes it took. Too few boxes and eggs run after the truck; too many and a frog sits in an empty one. Answering with how many go in a box instead of how many boxes is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "eggs"
+}

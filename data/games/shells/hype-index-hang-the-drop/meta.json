@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.SP.A.1-1",
+  "title": "Hype Index: Hang the Drop",
+  "emoji": "👟",
+  "premise": "Hang every pair on the light wall at its hype and its price. Then see to the laces.",
+  "idea": "Every pair of sneakers has a tag with two numbers, and the child drags it to that spot on a wall of light. The laces of all the pairs are tied together, like a line graph: leave them tied and one tug brings the whole wall down, because each dot is its own pair.",
+  "author": "Claude (shell)",
+  "shell": "hypeindex"
+}

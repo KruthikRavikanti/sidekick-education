@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.RP.A.2-3",
+  "title": "Launch Line: Write the Rule",
+  "emoji": "🛰",
+  "premise": "Program the drones with one short rule. Get it right and they all fly into the rings.",
+  "idea": "The child builds an equation like t = 7n from tiles: which letter comes out, times or plus, which letter goes in, and the number. The drones fly the rule at once, so t = n + 7 is seen as a line that misses the launch pad.",
+  "author": "Claude (shell)",
+  "shell": "launchline"
+}

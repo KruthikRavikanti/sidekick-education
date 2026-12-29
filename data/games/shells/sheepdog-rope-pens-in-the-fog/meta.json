@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.MD.A.3-2",
+  "title": "Sheepdog Rope: Pens in the Fog",
+  "emoji": "🌫️",
+  "premise": "Fog hides one side of every pen. Use the clue, rope or grass, to find it!",
+  "idea": "Pull a hidden wall out of the fog. The clue is either the rope round the pen or the squares of grass inside, and Biscuit then lays exactly that much: use the rope rule on a grass clue and the ground stays bare.",
+  "author": "Claude (shell)",
+  "shell": "sheepdog"
+}

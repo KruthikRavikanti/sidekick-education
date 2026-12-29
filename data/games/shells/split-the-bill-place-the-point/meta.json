@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.NS.B.3-2",
+  "title": "Split the Bill: Place the Point",
+  "emoji": "🍜",
+  "premise": "The register knows the digits but lost the decimal point. The kitchen cooks whatever you say.",
+  "idea": "The digits of 3.6 × 0.25 are done: 900. The child slides the point along them, and the kitchen shows that many bowls at once: a truckload, a tray of 90, 9, or most of one. Hops are colored by the factor they come from, 1 and 2, so counting decimal places is seen and can be checked against the size of the order. Lining the point up with 3.6 serves 90 bowls.",
+  "author": "Claude (shell)",
+  "shell": "splitbill"
+}

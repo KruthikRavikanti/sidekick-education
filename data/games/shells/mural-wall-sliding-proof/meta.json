@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.G.B.6-1",
+  "title": "Mural Wall: The Sliding Proof",
+  "emoji": "🟦",
+  "premise": "Four tiles, one square frame. Slide them around and an old, famous rule proves itself.",
+  "idea": "Four right triangle tiles sit in a square frame with one tilted square of bare wall between them. The child slides the tiles until the bare wall is two squares instead: same frame, same tiles, so a² + b² = c². In another round they swing a hinge and see that the two small squares only fill the big one at 90 degrees.",
+  "author": "Claude (shell)",
+  "shell": "muralwall"
+}

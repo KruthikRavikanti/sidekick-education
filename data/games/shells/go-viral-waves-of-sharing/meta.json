@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.EE.A.1-1",
+  "title": "Go Viral: Waves of Sharing",
+  "emoji": "💗",
+  "premise": "You post something silly. You tell 3 friends, each of them tells 3, and off it goes.",
+  "idea": "The child sends a post out in waves. \"Everyone shares\" multiplies the last row of phones, \"Only I share\" just adds a few more. 3^4 grows into a tree of 81 phones while adding stops at 12, so a power is seen as repeated multiplying. Then a long product is written as a power with a big and a small number.",
+  "author": "Claude (shell)",
+  "shell": "govival"
+}

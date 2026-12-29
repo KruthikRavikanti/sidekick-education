@@ -1,0 +1,9 @@
+{
+  "subskillId": "1.G.A.3-2",
+  "title": "Melon Ninja: Half and Quarter",
+  "emoji": "😋",
+  "premise": "Momo the monster is hungry. He only says a word: half, fourth or quarter. Slice and feed him!",
+  "idea": "A monster orders with a word only: half, a fourth, a quarter. The child slices the melon to match the word, then taps one share to feed him. A piece from unequal slices, or a half when he wanted a quarter, gets a burp and a shower of seeds.",
+  "author": "Claude (shell)",
+  "shell": "melonslice"
+}

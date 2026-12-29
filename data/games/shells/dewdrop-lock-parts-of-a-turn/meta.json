@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.MD.C.5-2",
+  "title": "Dewdrop Lock: Parts of a Turn",
+  "emoji": "💧",
+  "premise": "A flower sleeps inside a lock of glass. Spin the rings, then let the dewdrop fall!",
+  "idea": "Each glass ring hides one hole under frost. The tag says how far to spin it, such as 1/4 of a turn, and the ring reads out in degrees (or the other way round). Then the child lets a dewdrop go and watches: it falls through every hole and wakes the flower, or splats on the ring that is off, where the melted frost shows how far the hole was from the top.",
+  "author": "Claude (shell)",
+  "shell": "dewlock"
+}

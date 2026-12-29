@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.NS.B.2-2",
+  "title": "Split the Bill: Trust Nobody",
+  "emoji": "🫙",
+  "premise": "Dave did the division on a napkin. Before anyone pays, multiply it back.",
+  "idea": "Dave says what each person pays. The child lets them pay into a glass jar in tens and ones, so 14 × 30 is built as 10 × 30 and 4 × 30 on the receipt. The jar has a line at the bill. $420 against a line at $4,200 is a puddle, and $1,872 is just short of $1,896. Then the receipt gets a stamp: PAID or NOT YET. A stamp on an empty jar does not count, even when Dave is right.",
+  "author": "Claude (shell)",
+  "shell": "splitbill"
+}

@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.MD.C.8-1",
+  "title": "Coin Wash: Pay for the Wash",
+  "emoji": "🚙",
+  "premise": "Muddy cars are lined up. Pay the exact price with the exact number of coins!",
+  "idea": "Each muddy car has a price on the board and a money box with an exact number of round spots. The child drags pennies, nickels, dimes, quarters and a dollar bill in, and only the right values start the brushes. Swapping the big nickel for the small dime leaves the car dripping mud.",
+  "author": "Claude (shell)",
+  "shell": "coinwash"
+}

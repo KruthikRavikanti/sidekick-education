@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.G.B.8-1",
+  "title": "Rooftop Run: Plank and Ladder",
+  "emoji": "🪁",
+  "premise": "Cross the city without touching the street. Lay a plank along and a ladder up, each exactly long enough.",
+  "idea": "Two roofs are two points on a grid. The child pulls out a plank for along and a ladder for up, one piece for each unit, and the runner uses exactly those. Counting points makes both one too long, and the runner ends up in the air beside the roof.",
+  "author": "Claude (shell)",
+  "shell": "rooftop"
+}

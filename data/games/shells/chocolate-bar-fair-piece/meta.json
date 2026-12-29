@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.NF.A.1-2",
+  "title": "Chocolate Bar: A Fair Piece",
+  "emoji": "🍫",
+  "premise": "Make your own chocolate, cut it up, and share. Watch out for moustaches!",
+  "idea": "A fraction a/b as a copies of 1/b: the child pours a chocolate bar, slides a cutter so the bar falls into b equal pieces, and drags a of them onto the tray. The box for the share is drawn to scale: too little rattles, too much pops the lid. Cutting by the top number instead of the bottom number is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "choco"
+}

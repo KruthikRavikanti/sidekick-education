@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.MD.C.3-1",
+  "title": "Ice Palace: Fill the Room",
+  "emoji": "🧊",
+  "premise": "Queen Brrr wants rooms packed with ice, right to the top. Squares cover. Cubes fill!",
+  "idea": "The child stretches a flat sheet of ice until it is one unit cube, then packs glass rooms. Flat squares only cover the floor and leave the room full of air; cubes fill it to the top. The label changes with the ice: square units for covering, cubic units for filling.",
+  "author": "Claude (shell)",
+  "shell": "icepalace"
+}

@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.EE.B.3-1",
+  "title": "Power Bank: The Converter",
+  "emoji": "🔌",
+  "premise": "Percents, fractions, decimals: every plug is different. Convert first, then finish the job.",
+  "idea": "A strip stands for what the percent or fraction is OF: 12 dollars, or 1 inch. The child slides to 10% and reads 1.20 on it, then sets how many hours. Reading 10% as 0.10 shows up as a slice that is far too thin.",
+  "author": "Claude (shell)",
+  "shell": "powerbank"
+}

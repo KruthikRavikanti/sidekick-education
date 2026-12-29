@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.EE.B.6-1",
+  "title": "Downhill: Gates in the Fog",
+  "emoji": "⛷️",
+  "premise": "The run is one straight line, but fog hides the next gate. Find its height from the gates you can see.",
+  "idea": "Two gates and the step triangle between them are clear; the third gate stands in fog. The child slides it until the second triangle is just as steep. When the fog lifts, the small triangle slides up the hill and grows until it covers the big one: similar triangles, one slope.",
+  "author": "Claude (shell)",
+  "shell": "downhill"
+}

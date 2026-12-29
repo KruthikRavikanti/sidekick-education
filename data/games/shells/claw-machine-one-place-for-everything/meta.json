@@ -1,0 +1,9 @@
+{
+  "subskillId": "1.MD.C.4-1",
+  "title": "Claw Machine: One Place for Everything",
+  "emoji": "🐶",
+  "premise": "What a mess in the pit! Find the right column for every prize.",
+  "idea": "The claw lifts one prize at a time and the child decides which of three columns it belongs to. A prize can only be in one place, and the pit has to be empty at the end. The columns turn into a graph.",
+  "author": "Claude (shell)",
+  "shell": "clawmachine"
+}

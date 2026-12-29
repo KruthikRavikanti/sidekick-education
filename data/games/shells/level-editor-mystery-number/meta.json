@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.EE.B.6-1",
+  "title": "Level Editor: Mystery Number",
+  "emoji": "🎟️",
+  "premise": "Every gate has a price, but nobody knows how many will come. Write code that works for any number.",
+  "idea": "A story sets a price or an age, and the child snaps together code that works for any number. The tray also holds a picture block of the ticket itself. A picture cannot be counted, so the meter stays dead until the letter stands for how many.",
+  "author": "Claude (shell)",
+  "shell": "leveleditor"
+}

@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.NBT.B.9-2",
+  "title": "Snowball Roll: Move the Snow",
+  "emoji": "🧣",
+  "premise": "Move snow from one pile to the other. The total never changes!",
+  "idea": "All the snow of 38 + 25 lies in one long bar with a scarf between the two parts. Sliding the scarf turns it into 40 + 23 and the bar still ends at the flag for 63. Scooping new snow pushes it past the flag. In other rounds a see-saw is level only when 19 + 6 meets 20 + 5.",
+  "author": "Claude (shell)",
+  "shell": "snowroll"
+}

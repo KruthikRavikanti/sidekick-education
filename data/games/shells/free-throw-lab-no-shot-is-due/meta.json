@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.SP.C.6-2",
+  "title": "Free Throw Lab: No Shot Is Due",
+  "emoji": "🤖",
+  "premise": "Predict hundreds of shots from one little wheel. Then face a losing streak and keep your cool.",
+  "idea": "A robot's chance is a painted wheel. The child fills crates, each a tenth of all shots, to predict the makes in 500 shots. In the streak rounds the wheel has not changed after five misses, so the chance of the next shot has not changed, and the ball says so itself.",
+  "author": "Claude (shell)",
+  "shell": "freethrow"
+}

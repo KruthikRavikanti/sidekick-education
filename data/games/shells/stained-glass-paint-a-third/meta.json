@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.G.A.3-2",
+  "title": "Stained Glass: Paint a Third",
+  "emoji": "🎨",
+  "premise": "Blaze gets orders with one word: half, a third, a fourth. Set the panes and paint the right share!",
+  "idea": "An order says only a word. The child turns a crank until the window has the right number of equal panes and paints the share. Painting three panes for a third fills the whole window red. Later orders have a color for each share.",
+  "author": "Claude (shell)",
+  "shell": "stainedglass"
+}

@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.F.B.5-1",
+  "title": "Coaster Graph: Build the Ride",
+  "emoji": "🎢",
+  "premise": "Each ride comes with a graph and no track. Build a track that makes the same graph.",
+  "idea": "The child drags track pieces under the parts of a graph, then the train really rides that track and draws its own graph over the target. A track shaped like the graph makes the opposite graph, so increasing, decreasing and constant get tied to what the label says, not to hills.",
+  "author": "Claude (shell)",
+  "shell": "coastergraph"
+}

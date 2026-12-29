@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.OA.B.3-3",
+  "title": "Constellation: The Star Lens",
+  "emoji": "⭐",
+  "premise": "Set the lens and shine it on every A beam at once. Can one rule make them all match B?",
+  "idea": "Four A beams stand beside four B towers. The child has one lens for all of them, with a times ring and an add ring. Adding 3 fits the pair 3 and 6 but leaves the next towers too short and spills over the 0; times 2 fills every tower at once.",
+  "author": "Claude (shell)",
+  "shell": "constellation"
+}

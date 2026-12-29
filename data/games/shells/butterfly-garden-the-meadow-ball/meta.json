@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.OA.C.3-3",
+  "title": "Butterfly Garden: The Meadow Ball",
+  "emoji": "🎻",
+  "premise": "The meadow ball begins! Dots dance in pairs. Send a gold partner to every odd number.",
+  "idea": "Every number sends its dots out to dance in pairs. A ten is always five pairs, so the tens never leave anybody alone and only the ones digit decides. The child sends a gold partner to every number where one dot would dance alone, then starts the music and watches who is left over.",
+  "author": "Claude (shell)",
+  "shell": "butterflygarden"
+}

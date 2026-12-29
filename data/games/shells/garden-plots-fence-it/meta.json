@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.OA.B.5-3",
+  "title": "Garden Plots: Fence It",
+  "emoji": "🌻",
+  "premise": "This bed is big! A little fence cuts it into two easy beds.",
+  "idea": "The distributive property: a little fence pulls a bed of 6 rows apart into 5 rows and 1 row, so 6 x 7 becomes 5 x 7 and 1 x 7. The child leads the bunnies along the rows, then gets the seeds for both beds ready on a tray of tens, and at the end pulls the fence down alone. Every seed is sown. Finding the seeds for only one of the two parts leaves the bunny at the small bed without lunch, and that is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "garden"
+}

@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.EE.A.3-1",
+  "title": "Mystery Lunchbox: The Same for Everyone",
+  "emoji": "🎁",
+  "premise": "Every gull wants the same order. Pack ONE tray for all of them.",
+  "idea": "The distributive property as the same order for every gull: 3(x + 2) is three orders, and the child pulls boxes and loose treats onto one tray until it reads 3x + 6. Then the tray is dealt out. Multiplying only the boxes, so 3(x + 2) becomes 3x + 2, is the known slip: the first gull has lunch, and the others get no loose ones and stare.",
+  "author": "claude-stand-in",
+  "shell": "lunchbox"
+}

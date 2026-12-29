@@ -1,0 +1,9 @@
+{
+  "subskillId": "GA-K-PAR.6.1-1",
+  "title": "Monster Band: Find the Loop",
+  "emoji": "🥁",
+  "premise": "The monsters play the same piece again and again. Rope that piece and hear if it fits!",
+  "idea": "The child hears a beat played by monsters and pulls a rope round the piece that repeats. The band plays that piece over and over under the row: the right loop fits every beat, a loop that is too short trips at the exact place where it stops fitting.",
+  "author": "Claude (shell)",
+  "shell": "monsterband"
+}

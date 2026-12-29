@@ -1,0 +1,9 @@
+{
+  "subskillId": "K.OA.A.3-3",
+  "title": "Seal Show: Make a Poster",
+  "emoji": "📝",
+  "premise": "Share the balls between two seals any way you like. Then make the number cards match!",
+  "idea": "All 8 balls start on one seal. The child swipes balls over to the other seal, any split is fine, and then turns two number cards until they say what is on each nose: 8 = 5 + 3. Later rounds ask for a new way, not the one on the poster. A card that says 8 again does not match its seal.",
+  "author": "Claude (shell)",
+  "shell": "sealshow"
+}

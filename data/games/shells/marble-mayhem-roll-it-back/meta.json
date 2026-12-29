@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.EE.B.4-1",
+  "title": "Marble Mayhem: Roll It Back",
+  "emoji": "🧲",
+  "premise": "A marble went through two gates and came out as 20. Roll it back to see what it was.",
+  "idea": "The equation 3x + 5 = 20 is a machine with two gates on a rail. The child hangs undo gates on the way back, where the marble meets the last step first. The marble rolls home to x and then once more through the machine as proof. Undone in the wrong order it comes out as a different number, in front of the cat.",
+  "author": "Claude (shell)",
+  "shell": "marblemayhem"
+}

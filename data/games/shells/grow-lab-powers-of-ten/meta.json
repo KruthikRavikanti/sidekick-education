@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.NBT.A.2-3",
+  "title": "Grow Lab: Powers of Ten",
+  "emoji": "🤖",
+  "premise": "The zapper now says 10² and 10³! Slide the digits to match.",
+  "idea": "Whole-number exponents for powers of ten: the zapper is labeled 10² or 10³ and the child slides the pet's size digits that many place value slots, then zaps to see the pet grow or shrink. Treating 10² as just 10 (one slide) is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "zap"
+}

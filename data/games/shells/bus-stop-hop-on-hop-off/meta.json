@@ -1,0 +1,9 @@
+{
+  "subskillId": "K.OA.A.2-1",
+  "title": "Bus Stop: Hop On, Hop Off",
+  "emoji": "🚌",
+  "premise": "You drive the bus! Riders hop on and off.",
+  "idea": "Add-to and take-from within 10, acted out: riders hop onto a bus or ring the bell and hop off, and the child prints one ticket for each rider still on board. Round 1 opens with free play (dress the bus, then ring the bell). Adding the two numbers in a take-away stop is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "bus"
+}

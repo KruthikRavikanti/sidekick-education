@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.NBT.A.1-3",
+  "title": "Rocket Fuel: Same Digits, New Places",
+  "emoji": "🛰️",
+  "premise": "Three missions use the same three digits. The fuel is different every time. Why?",
+  "idea": "The value of a digit depends on its place: the same three digits come back as different missions (482, 248, 824), so the child pumps in 4 hundreds one time and 4 tens the next and sees the fuel change. Saying the 4 in 482 is worth 4 is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "rocket"
+}

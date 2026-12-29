@@ -1,0 +1,9 @@
+{
+  "subskillId": "GA-2-PAR.4.1-2",
+  "title": "Stair Castle: The Crooked Tower",
+  "emoji": "🔧",
+  "premise": "Oh no, one tower is crooked! Say the rule with the flag, then fix the tower that breaks it.",
+  "idea": "Five towers should follow one rule, but one was built crooked. The child sets the rule on a flag and drags the crooked tower until that rule fits every step. Looking only at the last step gives the rule 5 where all the others say 4, and Dot bumps into the first step that does not match.",
+  "author": "Claude (shell)",
+  "shell": "staircastle"
+}

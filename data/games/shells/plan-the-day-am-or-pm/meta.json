@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.MD.C.7-2",
+  "title": "Plan the Day: AM or PM?",
+  "emoji": "🌗",
+  "premise": "Every clock time comes twice a day. Carry each thing to the right one, or it is pancakes in the bath!",
+  "idea": "Using a.m. and p.m.: one whole day is a path over a hill, up from midnight to noon and down to midnight again, with every clock number on it twice. The child carries each thing along it while the sky, the clock and the kid in the house follow. The other half of the day, the known slip, plays out: pancakes in the tub, soccer in bed.",
+  "author": "claude-stand-in",
+  "shell": "dayline"
+}

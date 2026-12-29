@@ -1,0 +1,9 @@
+{
+  "subskillId": "GA-K-NR.1.4-2",
+  "title": "Coin Wash: The Coin Scale",
+  "emoji": "🪙",
+  "premise": "The old scale has one coin on it. Pile up pennies until both sides are worth the same.",
+  "idea": "A nickel or a dime sits on one side of a wooden scale that weighs worth, not size. The child drops pennies on the other side until the beam is level, so 5 and 10 cents are seen and counted. Later a sleepy peg holds the beam still until the child lets go.",
+  "author": "Claude (shell)",
+  "shell": "coinwash"
+}

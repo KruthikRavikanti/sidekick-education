@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.EE.B.4-3",
+  "title": "Switchyard: Write It Short",
+  "emoji": "✂",
+  "premise": "The old switch sign is far too long. Write a short one that sends every train the same way.",
+  "idea": "An old sign such as −2x + 3 > 11 must be replaced by a short rule, x and a number. Then every train is tested on both signs while it runs. Keeping the sign after dividing by a negative makes the two signs disagree about every single train, so the flip is seen and not just remembered.",
+  "author": "Claude (shell)",
+  "shell": "switchyard"
+}

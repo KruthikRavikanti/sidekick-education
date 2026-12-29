@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.NS.A.1-2",
+  "title": "Clip Studio: Flip the Second",
+  "emoji": "🎞",
+  "premise": "Four numbers, one line. Put each number over or under it, then play your answer on the timeline.",
+  "idea": "The four numbers of a division like 2/3 ÷ 3/4 are tiles. The child drags each one over or under the fraction line. The first fraction keeps its order and the second one flips. The timeline then plays the answer, so a flip in the wrong place runs too long or stops too soon.",
+  "author": "Claude (shell)",
+  "shell": "clipstudio"
+}

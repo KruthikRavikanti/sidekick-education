@@ -1,0 +1,9 @@
+{
+  "subskillId": "1.OA.A.1-3",
+  "title": "Story Stage: How Many More?",
+  "emoji": "🎭",
+  "premise": "It is a dance! Whoever has no partner dances with a broom. How many brooms?",
+  "idea": "Compare stories (how many more): two kinds of puppets come to a dance. The child leads each one to a partner and brings a broom to everybody who has nobody left to dance with. The brooms are the answer. After a miss everybody pairs up and the brooms nobody needs fall down. Adding the two groups together is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "stage"
+}

@@ -1,0 +1,9 @@
+{
+  "subskillId": "5.G.A.1-2",
+  "title": "Constellation: Sky Map",
+  "emoji": "⭐",
+  "premise": "Some stars fell off the map. Stick them back on and see what picture they make!",
+  "idea": "The child drags fallen stars onto a sky map from their pairs, and writes the pair of a star that is already there. In later rounds the axes have no numbers, so the steps from 0 have to be counted. When the stars are joined, a star that is one step off makes a very funny fox.",
+  "author": "Claude (shell)",
+  "shell": "constellation"
+}

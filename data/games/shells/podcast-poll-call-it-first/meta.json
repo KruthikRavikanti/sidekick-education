@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.SP.A.1-2",
+  "title": "Podcast Poll: Call It First",
+  "emoji": "☎️",
+  "premise": "Ten callers are on the line. Guess where their answers will land before you open the lines.",
+  "idea": "The child drops ten callers onto the answers they expect, like chips into columns, and then the real answers rain down next to them. Putting everybody on one answer works only when the question has one answer. For a question about a group the answers spread, and the picture shows it.",
+  "author": "Claude (shell)",
+  "shell": "podpoll"
+}

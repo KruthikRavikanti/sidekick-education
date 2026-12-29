@@ -1,0 +1,9 @@
+{
+  "subskillId": "7.SP.A.1-2",
+  "title": "Taste Test: Stir First",
+  "emoji": "🥄",
+  "premise": "All the carrots float on top. Mix the pot before you dip, or your spoon will tell a fib.",
+  "idea": "The child has a few minutes to spend on mixing or on a giant ladle. Without mixing, even the giant ladle meets only the top layer, the loudest fans or the front of the line. After three stirs a small spoon has the same mix as the pot.",
+  "author": "Claude (shell)",
+  "shell": "tastetest"
+}

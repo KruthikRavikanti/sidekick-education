@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.RP.A.3-2",
+  "title": "Launch Line: Ratio Pairs",
+  "emoji": "🛰",
+  "premise": "Tonight you run the drone show. Fly each pair of numbers to its spot, then fire the laser.",
+  "idea": "Each ratio pair is a drone. The child flies it across and up to its point, and a laser from the pad at (0, 0) runs through every pair of the same ratio. To compare two mixes the child adds batches until the water matches and sees which drone is higher.",
+  "author": "Claude (shell)",
+  "shell": "launchline"
+}

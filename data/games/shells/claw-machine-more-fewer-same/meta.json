@@ -1,0 +1,9 @@
+{
+  "subskillId": "K.CC.C.6-3",
+  "title": "Claw Machine: More, Fewer, Same",
+  "emoji": "🧸",
+  "premise": "Captain Pinch wants more ducks. No, fewer! Can the claw keep up?",
+  "idea": "The child makes the words true: the claw adds ducks or takes them away until there are more, fewer or the same as the bears. Partners are tied together, so the one that is left over can be seen.",
+  "author": "Claude (shell)",
+  "shell": "clawmachine"
+}

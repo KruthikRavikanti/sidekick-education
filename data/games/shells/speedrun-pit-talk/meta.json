@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.RP.A.2-2",
+  "title": "Speedrun: Pit Talk",
+  "emoji": "📻",
+  "premise": "The pit crew only listens to the radio. Deal out the gear, then say what each one gets.",
+  "idea": "The child swipes to deal the tires, one to every car each time, until none are left. Then two word plates go into a radio sentence: 4 tires per car. The game draws what the sentence says, so 4 cars per tire shows one tire with four cars on it. Per is used next to for each, and minutes and laps take turns being the one that gets a share.",
+  "author": "Claude (shell)",
+  "shell": "speedrun"
+}

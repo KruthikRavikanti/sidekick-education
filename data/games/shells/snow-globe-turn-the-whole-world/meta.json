@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.MD.C.5-2",
+  "title": "Snow Globe: Turn the Whole World",
+  "emoji": "🐧",
+  "premise": "Pom the penguin lives in a giant snow globe. Plan the turns, press the button, and watch her slide home!",
+  "idea": "A penguin slides through an ice maze inside a snow globe, and the only way to move her is to turn the whole globe. The child plans the turns with cards, some written as parts of a turn and some in degrees, and then watches the globe really turn by that much. A half turn is 180 degrees, so a card that says 50 only makes her lean.",
+  "author": "Claude (shell)",
+  "shell": "snowglobe"
+}

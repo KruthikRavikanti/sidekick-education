@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.G.A.3-3",
+  "title": "Projection Map: Follow the Beam",
+  "emoji": "🔦",
+  "premise": "The projector stands at (0, 0). Drag every light to the spot where its beam lands on the wall.",
+  "idea": "A projector at (0, 0) sends a beam through each point. The child drags the light to where it should land. Adding the scale factor puts the light off the beam, which can be seen at once. Points grow, shrink, sit under 0, and whole triangles open up along three beams.",
+  "author": "Claude (shell)",
+  "shell": "projection"
+}

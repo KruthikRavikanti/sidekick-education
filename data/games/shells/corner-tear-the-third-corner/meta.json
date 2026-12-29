@@ -1,0 +1,9 @@
+{
+  "subskillId": "8.G.A.5-1",
+  "title": "Corner Tear: The Third Corner",
+  "emoji": "📐",
+  "premise": "Tear the corners off a paper triangle and something surprising happens. Watch!",
+  "idea": "The angle sum of a triangle by tearing corners: laid point to point they make a straight road of 180 degrees. The child tears off the two known corners and swings the third one open, first by eye, then from the numbers alone, with giant and tiny triangles. Too little leaves a hole, too much is a ramp, and the owl on the skateboard shows it. Adding the two known corners and stopping there is the known slip.",
+  "author": "claude-stand-in",
+  "shell": "corners"
+}

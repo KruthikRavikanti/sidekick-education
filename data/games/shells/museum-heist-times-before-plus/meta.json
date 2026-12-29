@@ -1,0 +1,9 @@
+{
+  "subskillId": "6.EE.A.2-4",
+  "title": "Museum Heist: Times Before Plus",
+  "emoji": "🖼",
+  "premise": "Sneak the paintings BACK in! Every sign is a laser beam. Put them out in the right order.",
+  "idea": "Order of operations as a hall of laser beams: the child pulls a crew member on a rope down to a sign, that sign is worked out at once and its two numbers slide together into one, and the sleepy vault door yawns open only for the true value. Working left to right, so 2 + 3 × 4 comes out as 20, is the known slip: it wakes the door up, and the number that sneaked into the times says \"Me too!\".",
+  "author": "claude-stand-in",
+  "shell": "heist"
+}

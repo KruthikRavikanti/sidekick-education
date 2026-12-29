@@ -1,0 +1,9 @@
+{
+  "subskillId": "2.G.A.2-2",
+  "title": "Penguin Pool: Tiles Under the Snow",
+  "emoji": "❄️",
+  "premise": "Snow hides the pool floor. Only the first row and the first column peek out. How many tiles does it take?",
+  "idea": "Snow lies on the floor and only the first row and the first column can be seen, which is where children add 3 + 4. The child loads whole rows, or single tiles, on a sled and lets them fly: with 7 tiles for 3 rows of 4 the floor is full of holes.",
+  "author": "Claude (shell)",
+  "shell": "penguinpool"
+}

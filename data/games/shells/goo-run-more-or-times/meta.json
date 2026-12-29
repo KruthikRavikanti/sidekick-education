@@ -1,0 +1,9 @@
+{
+  "subskillId": "4.OA.A.2-3",
+  "title": "Goo Run: More or Times",
+  "emoji": "🎈",
+  "premise": "The balloon boat has just enough seats. Read the captain's order, then run for it!",
+  "idea": "Every order mixes the two kinds of comparing: 5 times as many, then 3 more. The child steers the crowd through × 5 or + 5 and sees the difference at once: × 5 copies the whole team of 4 five times, each pack in its own color, and + 5 brings five new ones. Using plus both times fills 12 of 23 seats, and the balloon boat waits.",
+  "author": "Claude (shell)",
+  "shell": "goorun"
+}

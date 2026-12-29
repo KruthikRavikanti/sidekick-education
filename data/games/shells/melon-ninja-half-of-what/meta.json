@@ -1,0 +1,9 @@
+{
+  "subskillId": "3.NF.A.1-3",
+  "title": "Melon Ninja: Half of What?",
+  "emoji": "🍋",
+  "premise": "A giant melon and a baby melon. Cut the same fraction off both, then find the melon a piece came from.",
+  "idea": "Two long melons of different sizes: the child slides a chalk line on each to cut off the same fraction, and sees that the shares are not the same length. In other rounds only a piece is left, with its fraction on a sign, and the child pulls the melon out to the length it had.",
+  "author": "Claude (shell)",
+  "shell": "melonslice"
+}
