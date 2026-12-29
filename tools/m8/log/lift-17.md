@@ -22,3 +22,18 @@ FEEL: fire-rescue-longer-or-shorter, do you want to spray the wrong windows on p
 - − and + stay as small keys in the corners: with a 15, 8, 17 triangle one meter is 8 pixels on a phone.
 - Still weak: rounds 3 to 5 need squares up to 289 and a root, and there is no place to write. A child will want paper.
 ASK DEESHA: zip-line-rescue-how-long-a-rope, is the llama funny enough for a 13 year old, or should it be a couch?
+
+**Plan the Day** (`dayline`, 1 game). Built from zero as a small toy theater.
+- One whole day is one path over a hill, up from midnight to noon (AM) and down to midnight again (PM), with every clock number on it twice. The two rows with their explanations are gone.
+- The hand carries the thing itself along that path. The sky goes from stars to sunrise to blue to sunset, the clock on the house turns (and looks just the same at 7 AM and 7 PM), and in the house you see what happens at that hour.
+- Hang it on the wrong half and it happens then: pancakes in the bath tub, soccer in bed, spaghetti with the alarm clock. The right things stay on the path, and at the end the whole day runs by in five seconds.
+- From round 3 on the front of the house is closed until the child decides, only the sky helps. After a miss it is open again. Tapping the sleeper gets an answer.
+- ◀ and ▶ appear only once the thing hangs, for keyboards and shaky fingers.
+- Still weak: the first question says "7:00 AM" outright, so round 1 is about finding the side. That was so before, and it is a soft start. The numbers on the stones are small on a phone (about 15 pixels), the sign with the time is big.
+FEEL: plan-the-day-am-or-pm, is it fun to carry the pancakes through the whole night just to look?
+
+**For the lead**
+- `KIT.md` still describes the four worlds the old way (arrow pad, pump, dial, two rows of buttons). New keys worth telling the game writer: `from` for a ladder round (where the story starts) and `out` for a hose round (hose that lies there already). Both are in `worlds.json`. The old keys all still work.
+- Two of the four worlds had no line in a verdict file yet, so City Driver, both Zip Line games and Plan the Day are in `final/verdict-lift-17.txt`.
+- A small trick that was useful four times: an unseen `drag: 'free'` sprite over the thing, with my own pointermove listener. The finger, the robot and the lesson's hand all do the same real drag (see `handle` in the four files). It could live in core.js one day.
+- Not tested: a real phone and a real child. Everything else (robot on two seeds, lessons, opening examples, odd numbers, each crew of Fire Rescue alone) is clean.

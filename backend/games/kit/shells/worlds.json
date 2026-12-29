@@ -6408,12 +6408,14 @@
  },
  "dayline": {
   "name": "Plan the Day",
-  "oneLine": "Tap the hour when something happens and watch the kid's day turn from stars to sunrise to sunset.",
+  "oneLine": "Carry pancakes, a ball or a bed time story over the hill of one whole day and hang each one at the right hour.",
   "actions": [
+   "drag",
    "find"
   ],
   "models": [
-   "timeline"
+   "timeline",
+   "clock"
   ],
   "topics": [
    "time"
@@ -6422,24 +6424,30 @@
    "to-20"
   ],
   "places": [
-   "home"
+   "home",
+   "night"
   ],
   "moods": [
-   "cozy"
+   "cozy",
+   "silly"
   ],
   "tone": "playful",
   "heroes": [
-   "a kid"
+   "a small animal and its day"
   ],
   "things": [
-   "alarm clock",
-   "hour button",
-   "sun",
-   "moon",
+   "path of 24 hours",
+   "sky",
    "house",
-   "backpack"
+   "clock",
+   "bed",
+   "bath tub",
+   "breakfast table",
+   "school bus",
+   "sun",
+   "moon"
   ],
-  "shows": "Every clock time comes twice a day, once before noon and once after.",
+  "shows": "Every clock number comes twice a day: once on the way up to noon and once on the way down to midnight.",
   "bestFor": "telling a.m. from p.m. in everyday life, also noon and midnight",
   "notFor": "minutes, reading clock hands, elapsed time, times that are not on the hour",
   "swap": {
@@ -6449,17 +6457,19 @@
   },
   "kinds": {
    "only": {
-    "does": "Read what happens and at what hour, then tap that hour on the AM row or the PM row.",
+    "does": "Read what happens and at what hour, then carry it to that hour on the AM side or the PM side of the day.",
     "keys": [
      "what",
      "icon",
      "at"
     ],
     "actions": [
+     "drag",
      "find"
     ],
     "models": [
-     "timeline"
+     "timeline",
+     "clock"
     ],
     "topics": [
      "time"

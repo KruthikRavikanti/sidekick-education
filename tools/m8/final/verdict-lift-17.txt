@@ -1,3 +1,4 @@
 city-driver-across-then-up | FAB | only arrow keys before, the finger steers now, blue across and pink up, and a miss ends at cow yoga
 zip-line-rescue-how-long-a-rope | FAB | was +5 and +1; now a square sail grows on the rope and must have no holes
 zip-line-rescue-the-missing-side | FAB | was +5 and +1; now you slide the pad or pull the tower up until every tile is lit
+plan-the-day-am-or-pm | FAB | was 24 round buttons; now you carry pancakes over the hill of the day, and at 7 PM they land in the bath
