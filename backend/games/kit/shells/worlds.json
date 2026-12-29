@@ -18263,9 +18263,9 @@
  },
  "news": {
   "name": "Headline Desk",
-  "oneLine": "Run a kid newspaper: read a short article and build the headline that tells what it is about.",
+  "oneLine": "Run a kid newspaper: cut the headline out of the story with scissors, lay the facts about it on the page, and see the photo it prints.",
   "actions": [
-   "build",
+   "split",
    "find"
   ],
   "models": [
@@ -18282,7 +18282,7 @@
    "city"
   ],
   "moods": [
-   "calm"
+   "silly"
   ],
   "tone": "playful",
   "heroes": [
@@ -18291,9 +18291,9 @@
   ],
   "things": [
    "newspaper page",
-   "headline chip",
-   "fact card",
-   "pin",
+   "scissors",
+   "front page photo",
+   "paper basket",
    "news bell"
   ],
   "shows": "A headline fits only when every sentence is about it.",
@@ -18306,7 +18306,7 @@
   },
   "kinds": {
    "facts": {
-    "does": "Build the headline, then pin the 1 to 3 fact cards out of four that back it up.",
+    "does": "The headline is printed (given: true) or cut out first. Four facts come out of a machine one by one: lay the 1 to 3 that are about it on the page, crumple the others into the basket.",
     "keys": [
      "story",
      "topic",
@@ -18317,8 +18317,8 @@
      "trap"
     ],
     "actions": [
-     "build",
-     "find"
+     "drag",
+     "sort"
     ],
     "models": [
      "text"
@@ -18332,7 +18332,7 @@
     ]
    },
    "story": {
-    "does": "Read 2 to 4 sentences, then pick who or what and what about it to build the headline.",
+    "does": "Read 2 to 4 short lines and cut the headline out with scissors: who or what they are all about, then what they tell about it (half: true prints that second part).",
     "keys": [
      "story",
      "topic",
@@ -18341,7 +18341,7 @@
      "trap"
     ],
     "actions": [
-     "build",
+     "split",
      "find"
     ],
     "models": [

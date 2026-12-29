@@ -2,8 +2,8 @@
   "subskillId": "RI.1.2-1",
   "title": "Headline Desk: What Is It About?",
   "emoji": "📰",
-  "premise": "You run the paper! Build the headline: who or what the story is about, and what it says about it.",
-  "idea": "Main topic of a short text: the child reads a three-sentence story and builds its headline from two rows of chips, who or what every sentence is about and what the sentences tell about it. A topic that is too narrow is stamped \"not the topic\" and one small part is stamped \"too small\". Naming the most interesting fact as the topic is the known slip.",
+  "premise": "You run the paper! Cut the headline out of the story.",
+  "idea": "Main topic of a short text: scissors follow the child's finger and cut the headline out of a three-line story. First who or what all the lines are about; from round 3 on also what they tell about it. A headline that fits only one line prints a silly photo of just that thing, and the lines it leaves out go gray. Naming the most interesting fact as the topic is the known slip.",
   "author": "claude-stand-in",
   "shell": "news"
 }
