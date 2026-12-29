@@ -21,6 +21,9 @@ The 30 sister games of the ten worlds I changed (they are in other shares) were 
 **After the merge:** fourteen times a game of my share had been changed by others or by a merge, and it was played again in full, all clean. Tester 10 and I both gave Hype Index a `like` rule for its examples. Both rules are in now, in one line,
 and the ten sister games of Hype Index and Airlock were played once more: clean. In Rocket Fuel tester 13 and I changed neighbouring lines, both are in, and its three sister games are clean too.
 
+**A real bug, found after a merge and mended:** a small change to the Wrap the Cloud example in `hypeindex.js` (share 15, saved while I was testing) read `G.r.ans[1]` in every kind of round, but most kinds have no `ans`. So "Watch one first!" and "Let's do one together"
+crashed in Hang the Drop, Rope Off and Call the Price. I saw it on the shared branch without my changes too. It is one small guard now, the idea of tester 15 stays, and all seven Hype Index games are clean.
+
 **For the lead**
 - `play.mjs` can show a miss in the box called "win" and check.py still says OK. Look at the sheet of `shrink-ray-the-zero-hen`: the robot drags again after 20 ms, while the lens is still flying home, so every second drag is lost.
   I measured it: with 20 and 80 ms between two drags one is lost, from 150 ms on none is. No child is that fast, so **the game is fine**. But the tool should wait about 150 ms after a drag, and say FIX when the "win" picture is not a win.
