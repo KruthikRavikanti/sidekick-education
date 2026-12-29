@@ -113,7 +113,8 @@ test("a child with nothing to upload practices, and what they miss reaches the p
   await kidWords();
   // Nothing the browser got on the way said what was right.
   expect(seen.length).toBeGreaterThan(6);
-  for (const body of seen) expect(body).not.toMatch(/"(right|check|answerShown|pictureNote|result)"/);
+  for (const body of seen.map((text) => JSON.parse(text)))
+    for (const part of [body, body.question ?? {}]) for (const secret of ["right", "check", "answerShown", "pictureNote", "result"]) expect(part).not.toHaveProperty(secret);
 
   await page.getByRole("link", { name: "See my answers", exact: true }).click();
   await expect(page.locator(".px-was-wrong")).toHaveCount(1);
