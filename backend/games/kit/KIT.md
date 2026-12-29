@@ -598,7 +598,12 @@ just the share that was asked for: too little rattles, too much pops the lid. Ro
 points the way, round 2 says how many, then nothing until a miss. Round keys: `of` (fractions less than 1 with bottom
 numbers from 2 to 6), `trap` (`[pieces cut, pieces given]` in the slip), `teach`, `ask`.
 
-**`golf`: mini golf, for angles.** The hole is hidden. `aim: 60` is "Putt at 60°": the putter starts flat at 0° and the child
+**`golf`: mini golf, for angles.** Give every round a `hole` and it is a real course: the child drags the arrow, the club
+turns open from 0° on a protractor on the lawn, and the ball rolls and bounces. `hole: 'hills'` hides a gopher in one of five
+molehills, `'bank'` is one bounce into a frog's mouth, `'mill'` goes through a windmill's door, `'zigzag'` is two bounces to a
+cannon, and in the last round a volcano full of donuts wakes up. Only the right angle gets there; the angle from the other row
+of numbers lands next door, in somebody's bath. Round keys: `hole`, `aim`, `trap` (the head of `golf.js` lists the angles that
+fit each hole). Without `hole` it is the plain green: the hole is hidden. `aim: 60` is "Putt at 60°": the putter starts flat at 0° and the child
 turns it open with three buttons (10° more, 5° more, 5° back) along a half-circle of marks around the tee, then putts. A
 yellow wedge opens as the putter turns, so the angle is a turn the child makes. `turn: [30, 45]` is "Start at 30°. Turn 45°
 more": a blue line stays at 30° and the child turns on from there, so the two wedges are parts of one angle. After the putt a

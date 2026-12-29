@@ -11926,7 +11926,7 @@
  },
  "golf": {
   "name": "Mini Golf",
-  "oneLine": "Turn the putter open to the angle a gopher calls, then putt at a hidden hole.",
+  "oneLine": "Turn the golf club open to the angle, then watch the ball bounce off rails and windmills to a silly hole.",
   "actions": [
    "turn",
    "aim",
@@ -11952,15 +11952,18 @@
   ],
   "tone": "playful",
   "heroes": [
-   "a gopher"
+   "a gopher",
+   "a hungry frog"
   ],
   "things": [
-   "golf ball",
-   "putter",
-   "half-circle of marks",
-   "flag",
-   "golf hole",
-   "putting green"
+   "golf club",
+   "bouncing ball",
+   "protractor",
+   "molehills",
+   "windmill",
+   "cannon",
+   "volcano",
+   "flag"
   ],
   "shows": "An angle is a turn from a starting line, and two turns one after the other add up.",
   "bestFor": "reading a protractor with two rows of numbers, and adding two angles",
@@ -11971,6 +11974,30 @@
    "theme": false
   },
   "kinds": {
+   "hole": {
+    "does": "Turn the club open from 0 to an angle. The ball rolls and bounces, and only that angle reaches the gopher, the frog, the windmill, the cannon or the volcano.",
+    "keys": [
+     "hole",
+     "aim",
+     "trap"
+    ],
+    "actions": [
+     "turn",
+     "aim",
+     "measure"
+    ],
+    "models": [
+     "protractor",
+     "angle"
+    ],
+    "topics": [
+     "angles"
+    ],
+    "numbers": [
+     "to-100",
+     "degrees"
+    ]
+   },
    "aim": {
     "does": "Open the putter from 0 to an angle from 5° to 175° and putt.",
     "keys": [
