@@ -76,7 +76,7 @@
       why: function (G) { var r = G.r; return { fly: 'Times, not plus. Every drone must sit on one line from (0, 0).', aim: r.off && r.off.length ? 'Straight is not enough. The line has to start at the pad, (0, 0).' : 'Steps can be uneven. Check up ÷ across for each drone.', mix: 'More glow is not brighter if it also has more water. Match the water first.', shot: 'You divided across by up. Go up ÷ across: how high for 1?', rule: 'That rule adds ' + fmt(r.k || 0) + ' once. Each one costs ' + fmt(r.k || 0) + ', so multiply.', say: 'Read across first, then up. Across is ' + r.axes[0] + '.' }[r.kind]; },
       steps: function (G, slip) {
         var r = G.r, out = [], t = function (id, n) { if (n > 0) out.push({ tap: id, times: n }); };
-        if (r.kind === 'fly') r.pts.forEach(function (q, i) { out.push({ tap: 'row' + i }); t('right', Math.round(q[0] / r.sx)); var y = slip && i === r.pts.length - 1 ? r.trap : q[1]; t('up', Math.round(y / r.sy)); });
+        if (r.kind === 'fly') { var sky = plane(39, 92, 57, 62, r.g, r.axes); r.pts.forEach(function (q, i) { out.push({ drag: 'lift', toXY: [sky.px(q[0]), sky.py(slip && i === r.pts.length - 1 ? r.trap : q[1])] }); }); }
         else if (r.kind === 'aim') { t('kUp', Math.round((slip ? r.trap[0] : r.k) / r.step)); (slip ? r.trap[1] : r.off).forEach(function (j) { t('row' + j, 1); }); }
         else if (r.kind === 'mix') { t('addA', slip ? 1 : r.wa); t('addB', slip ? 1 : r.wb); t('crown' + (slip ? r.trap : r.best), 1); }
         else if (r.kind === 'shot') { var g = Math.round((slip ? r.trap : r.k) / r.step), bg = Math.round(r.big / r.step); t('moreBig', Math.floor(g / bg)); t('more', g % bg); }
@@ -86,7 +86,7 @@
       },
       how: function (G) {
         var r = G.r, p = r.pts || [], q = p[0] || [0, 0], i;
-        if (r.kind === 'fly') return ['Each row is a drone. The first number goes across, the second goes up.', { at: 1, say: q[0] + ' across, then ' + q[1] + ' up. Now the next row.' }, 'All on one line? Then the laser can hit them all.'];
+        if (r.kind === 'fly') return [r.axes[0].charAt(0).toUpperCase() + r.axes[0].slice(1) + ' goes across, ' + r.axes[1] + ' goes up.', { at: 1, say: 'Same mix, so all sit on one line from the pad.' }];
         if (r.kind === 'aim') return ['The laser always starts at the pad. Turn it to a drone.', { at: Math.round(r.k / r.step), say: r.off.length ? 'It misses the others. Tap them in the list.' : 'It hits all of them. No tags needed.' }];
         if (r.kind === 'mix') return ['Each tap adds one batch. The drone flies to its glow and water.', { at: r.wa + r.wb, say: 'Same water now! Crown the one that is higher.' }];
         if (r.kind === 'shot') return ['You only set the mirror above 1. The laser stays hidden.', 'It must hit the drone at (' + r.p[0] + ', ' + r.p[1] + '). So how high at 1?', fmt(r.k) + ' high. Then fire!'];
@@ -133,8 +133,13 @@
         }
         if (kind === 'fly') {
           r.pts.forEach(function (p, j) { K.hot(X, 'row' + j, 18.5, 47 + j * 12.5, 30, 11.6, 'Drone ' + (j + 1) + ', the pair ' + p[0] + ' and ' + (j >= r.pts.length - r.hide ? 'a missing number' : p[1]), go(function () { d.on = j; sound('tick'); })); });
-          K.touch(st, { x: q.x - 3, y: q.y - q.h - 2, w: q.w + 6, h: q.h + 6, z: 8, on: live, start: function (p) { var a = q.at(p[0], p[1], r.sx, r.sy), near = -1; d.at.forEach(function (e, j) { if ((e[0] || e[1]) && Math.abs(q.px(e[0]) - p[0]) < 4.5 && Math.abs(q.py(e[1]) - p[1]) < 4.5) near = j; }); if (near >= 0) d.on = near; else if (d.at[d.on][0] || d.at[d.on][1]) { var free = d.at.map(function (e, j) { return e[0] || e[1] ? -1 : j; }).filter(function (j) { return j >= 0; }); if (free.length && a) d.on = free[0]; } },
-            value: function () { var e = d.at[d.on]; return e[0] * 1000 + e[1]; }, want: function (x, y) { var a = q.at(x, y, r.sx, r.sy); return a[0] * 1000 + a[1]; }, set: function (v) { var a = Math.floor(v / 1000 + 1e-9); d.at[d.on] = [a, nice(v - a * 1000)]; d.moved = true; fired = false; sound('tick'); tell(); } });
+          var grab = function (p) { var a = q.at(p[0], p[1], r.sx, r.sy), near = -1; d.at.forEach(function (e, j) { if ((e[0] || e[1]) && Math.abs(q.px(e[0]) - p[0]) < 4.5 && Math.abs(q.py(e[1]) - p[1]) < 4.5) near = j; }); if (near >= 0) d.on = near; else if (d.at[d.on][0] || d.at[d.on][1]) { var free = d.at.map(function (e, j) { return e[0] || e[1] ? -1 : j; }).filter(function (j) { return j >= 0; }); if (free.length && a) d.on = free[0]; } }, flyTo = function (a) { d.at[d.on] = a; d.moved = true; fired = false; sound('tick'); tell(); };
+          K.touch(st, { x: q.x - 3, y: q.y - q.h - 2, w: q.w + 6, h: q.h + 6, z: 8, on: live, start: grab, value: function () { var e = d.at[d.on]; return e[0] * 1000 + e[1]; }, want: function (x, y) { var a = q.at(x, y, r.sx, r.sy); return a[0] * 1000 + a[1]; }, set: function (v) { var a = Math.floor(v / 1000 + 1e-9); flyTo([a, nice(v - a * 1000)]); } });
+          // the drone that waits on the pad can be picked up right there. The hand of an example does it too
+          var lift = K.hot(X, 'lift', q.x, q.y - 2.6, 9.6, 9.6, 'The next drone, on the pad', function () { sound('tick'); }).el, held = false; lift.style.touchAction = 'none';
+          lift.addEventListener('pointerdown', function (e) { if (!live() || st.locked) return; var p = st.toUnits(e.clientX, e.clientY); held = true; grab([p.x, p.y]); try { lift.setPointerCapture(e.pointerId); } catch (x) { /* the hand of an example */ } });
+          lift.addEventListener('pointermove', function (e) { if (!held) return; var p = st.toUnits(e.clientX, e.clientY), a = q.at(p.x, p.y, r.sx, r.sy), was = d.at[d.on]; if (!a || a[0] === was[0] && a[1] === was[1]) return; X.wave += 1; flyTo([a[0], a[1]]); });
+          ['pointerup', 'pointercancel'].forEach(function (t) { lift.addEventListener(t, function () { held = false; }); });
         }
         if (kind === 'say') {
           if (r.hand === 'sky') K.touch(st, { x: q.x - 3, y: q.y - q.h - 1, w: q.w + 5, h: q.h + 4, z: 8, on: live, value: function () { return d.p[0] * 1e4 + d.p[1]; }, want: function (x, y) { var a = q.at(x, y, r.sx, r.sy); return a[0] * 1e4 + a[1]; }, set: function (v) { var x = Math.floor(v / 1e4 / r.sx + 1e-9) * r.sx; d.p = [nice(x), nice(v - x * 1e4)]; d.moved = true; sound('tick'); tell(); } });

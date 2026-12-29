@@ -70,16 +70,22 @@
   /* 1. grow the film by the rule, then try the steel bar */
   M.test = {
     read: function (o, name) { var l = Array.isArray(o.rule), R = l ? null : RULE[o.rule], f, i, h = []; if (!l && !R) bad(name + ' needs `rule`: [slope, start], "x2", "down2" or "double"'); f = l ? function (x) { return o.rule[0] * x + o.rule[1]; } : R[0]; for (i = 0; i < 5; i++) h.push(f(i)); if (h.some(function (v) { return v < 0 || v > 16 || v % 1; })) bad(name + ': every frame must be a whole number from 0 to 16, got ' + h.join(', ')); return { h: h, flat: isLine(h), look: o.look || 'plant', text: o.name || (l ? line(o.rule[0], o.rule[1]) : R[1]), m: l ? o.rule : null, id: l ? 'line' : o.rule }; },
-    data: function (r) { return { h: [r.h[0], r.h[1], r.h[1], r.h[1], r.h[1]], v: 0, sel: 2 }; }, action: 'Drop it', say: function () { return 'Pull each frame to the height the rule gives. Then pick the bar or the rope.'; },
+    data: function (r, G) { var d = { h: [r.h[0], r.h[1], r.h[1], r.h[1], r.h[1]], v: 0, sel: 2 }; if (G.demo) { d.h[2] = r.h[2]; d.sel = 3; } return d; }, action: 'Drop it', say: function () { return 'Pull each frame to the height the rule gives. Then pick the bar or the rope.'; },
     ask: function (r) { return 'Film ' + r.text + '. Then: does a steel bar lie flat on every top?'; },
     win: function (r) { var s = steps(r.h).map(sg).join(', '); return r.flat ? 'Every step is ' + sg(r.h[1] - r.h[0]) + '. Equal steps make a line, so the rule is linear.' : 'The steps are ' + s + '. They keep changing, so it is not linear.'; },
     why: function (r) { return r.flat ? 'Look at the steps. They are all the same, so it is a line.' : 'Look at the steps. They keep changing, so no straight bar can touch every top.'; },
     lesson: function (r) { var s = steps(r.h); return ['Put each x in the rule: ' + [2, 3, 4].map(function (x) { return 'x = ' + x + ' gives ' + r.h[x]; }).join(', ') + '.', 'Now look from frame to frame: ' + s.map(sg).join(', ') + '.', r.flat ? 'Always the same step. That is a line, so the bar fits.' : 'The step keeps changing. It bends, so take the rope.']; },
-    steps: function (r, slip) { var out = []; if (!slip) [2, 3, 4].forEach(function (i) { out.push({ tap: 'f' + i }); out = out.concat(walk('low', 'high', r.h[i] - r.h[1])); }); return out.concat([{ tap: r.flat !== !!slip ? 'bar' : 'rope' }]); },
+    steps: function (r, slip, G) { var out = []; if (!slip) (G.demo ? [3, 4] : [2, 3, 4]).forEach(function (i) { out.push({ drag: 'f' + i, toXY: [3 + (i + 0.5) * 18.8, 95.4 - (r.h[i] - r.h[1]) * 2.75] }); }); return out.concat([{ tap: r.flat !== !!slip ? 'bar' : 'rope' }]); },
     check: function (r, d) { return d.v === (r.flat ? 1 : 2) && r.h.every(function (v, i) { return d.h[i] === v; }); }, trap: function (r, d) { return !!d.v && d.v !== (r.flat ? 1 : 2); }, ready: function (r, d) { return d.v > 0; },
     scene: function (X, r, d, st) {
       var F = film(5, 88, 16, 2.75, r.look), fall = -1, roll = -1, live = function () { return X.started() && !X.won(); }, put = function (i, v) { d.h[i] = v; d.sel = i; d.moved = true; fall = -1; };
-      [2, 3, 4].forEach(function (i) { K.hot(X, 'f' + i, F.X(i), 95.4, F.W - 1, 9.8, 'Frame ' + i, function () { d.sel = i; sound('tick'); }, 9); });
+      // the foot of a frame: a tap picks it, and a pull from there lifts it
+      [2, 3, 4].forEach(function (i) {
+        var el = K.hot(X, 'f' + i, F.X(i), 95.4, F.W - 1, 9.8, 'Frame ' + i, function () { d.sel = i; sound('tick'); }, 9).el, hold = null; el.style.touchAction = 'none';
+        el.addEventListener('pointerdown', function (e) { if (!live() || st.locked) return; hold = { y: st.toUnits(e.clientX, e.clientY).y, v: d.h[i] }; try { el.setPointerCapture(e.pointerId); } catch (x) { /* the hand of an example */ } });
+        el.addEventListener('pointermove', function (e) { if (!hold) return; var v = Math.max(0, Math.min(16, Math.round(hold.v + (hold.y - st.toUnits(e.clientX, e.clientY).y) / 2.75))); if (v === d.h[i]) return; put(i, v); X.wave += 1; sound('tick'); X.say(X.askFor()); X.draw(); st.changed(); });
+        ['pointerup', 'pointercancel'].forEach(function (t) { el.addEventListener(t, function () { hold = null; }); });
+      });
       var at = keys(X, [['low', 'shorter', 'One shorter', function () { if (d.h[d.sel] < 1) { sound('no'); return; } put(d.sel, d.h[d.sel] - 1); sound('tick'); }], ['high', 'taller', 'One taller', function () { if (d.h[d.sel] > 15) { sound('no'); return; } put(d.sel, d.h[d.sel] + 1); sound('pop'); }], ['bar', 'steel bar', 'Drop a straight steel bar on the tops', function () { d.v = 1; d.moved = true; fall = -1; sound('ding'); }], ['rope', 'rope', 'Lay a rope on the tops', function () { d.v = 2; d.moved = true; fall = -1; sound('ding'); }]]);
       K.touch(st, { x: 3 + 2 * F.W, y: 38, w: 3 * F.W, h: 52, z: 8, on: live, start: function (p) { d.sel = Math.max(2, F.at(p[0])); }, value: function () { return d.h[d.sel]; }, want: function (x, y) { return Math.max(0, Math.min(16, Math.round((88 - y) / 2.75))); }, set: function (v) { put(d.sel, v); sound('tick'); X.say(X.askFor()); X.draw(); st.changed(); } });
       // where the tool lies. The bar rests on its two highest points; the rope follows every top
@@ -217,7 +223,7 @@
 
   // "Watch one first!": what the hand does, and what the parts are
   var HOWTO = {
-    test: function (r) { var n = 3 + [2, 3, 4].reduce(function (s, i) { return s + Math.abs(r.h[i] - r.h[1]); }, 0); return ['Frame 2: put 2 in for x. The rule gives ' + r.h[2] + '. Pull it up.', { at: 1 + Math.abs(r.h[2] - r.h[1]), say: 'Now the same for frames 3 and 4.' }, { at: n, say: r.flat ? 'Every step is the same. A steel bar will lie flat.' : 'The steps change. That takes a rope.' }]; },
+    test: function (r) { return ['x is 3, so y is ' + r.h[3] + '. Pull it ' + (r.h[3] < r.h[1] ? 'down.' : 'up.'), { at: 1, say: r.flat ? 'Every step is ' + sg(r.h[1] - r.h[0]) + ', so a steel bar lies flat.' : 'The steps keep changing, so it bends: rope!' }]; },   // in an example frame 2 is filmed already
     level: function (r) { return ['From frame 1 to frame 2 it grew by ' + (r.two[1] - r.two[0]) + '.', 'Let frame 3 grow by just as much.']; },
     bend: function () { return ['Pull each frame up or down.', 'The green numbers are the steps. Do not make them all equal.']; },
     write: function (r) { var n = r.b / r.by[0]; return ['Frame 0 is the start of the story: ' + r.b + '.', { at: n, say: 'Frame 1 is one ' + r.every + ' later: ' + sg(r.m) + '. The others follow.' }]; },
@@ -229,7 +235,7 @@
     return K.build('growthcheck', spec, {
       picks: ['🌻', '🌵', '🍄', '🧁', '🐌', '🧊'], pickKey: 'stars', pickLabel: 'Film this one', lines: ['Pick a star for the first shot.', 'Tap 3 times. A week for each tap.'], intro: 'Pick a star. Let it grow.', host: '🎬', hostLabel: 'The director', emoji: '🎬', done: 'That is a wrap.', last: 'Last film. No help this time.', askSize: 4, cheerAt: [50, 48],
       read: function (o, name) { var m = M[o.kind], r; if (!m) bad(name + ' needs a `kind`: ' + Object.keys(M).join(', ')); r = m.read(o, name); r.kind = o.kind; return r; },
-      data: of('data'), say: of('say'), ask: of('ask'), action: of('action'), win: of('win'), why: of('why'), lesson: function (G) { return M[G.r.kind].lesson(G.r); }, how: function (G) { return HOWTO[G.r.kind](G.r); }, steps: function (G, slip) { return M[G.r.kind].steps(G.r, slip); },
+      data: of('data'), say: of('say'), ask: of('ask'), action: of('action'), win: of('win'), why: of('why'), lesson: function (G) { return M[G.r.kind].lesson(G.r); }, how: function (G) { return HOWTO[G.r.kind](G.r); }, steps: function (G, slip) { return M[G.r.kind].steps(G.r, slip, G); },
       check: function (r, d) { return M[r.kind].check(r, d); }, trap: function (r, d) { return M[r.kind].trap(r, d); }, ready: function (r, d) { var f = M[r.kind].ready; return f ? f(r, d) : d.moved; },
       scene: function (X) {
         var r = X.r, st = X.stage, d = X.d, B = K.view(X, 0, 106, 100, 18, 2, true), V = K.view(X, 0, 20, 100, 84, 3, true), size = 0, A = M[r.kind].scene(X, r, d, st), n = X.memo.kevin || 0;
