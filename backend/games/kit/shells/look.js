@@ -257,7 +257,7 @@
   var ac = null, bus = null, musicBus = null, quiet = false, inst = 'bell', key0 = 0, run = 0, lastPop = 0, clockId = null;
   var SCALE = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24], hz = function (n) { return 392 * Math.pow(2, (n + key0) / 12); };
   function audio() {
-    var A = root.AudioContext || root.webkitAudioContext; if (!A) return null;
+    var A = root.AudioContext || root.webkitAudioContext, touched = root.navigator && root.navigator.userActivation; if (!A || (touched && !touched.hasBeenActive)) return null;   // no browser plays a sound before the first tap
     if (!ac) { ac = new A(); bus = ac.createGain(); bus.gain.value = quiet ? 0 : 1.3; var comp = ac.createDynamicsCompressor ? ac.createDynamicsCompressor() : null; if (comp) { bus.connect(comp); comp.connect(ac.destination); } else bus.connect(ac.destination); musicBus = ac.createGain(); musicBus.gain.value = .26; musicBus.connect(bus); }
     if (ac.state === 'suspended' && ac.resume) ac.resume(); return ac;
   }

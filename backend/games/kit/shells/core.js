@@ -57,7 +57,7 @@
   function sound(kind) {
     if (S.shell.look) { S.shell.look.sound(kind); return; }
     try {
-      var A = window.AudioContext || window.webkitAudioContext, tune = TUNES[kind]; if (!A || !tune) return;
+      var A = window.AudioContext || window.webkitAudioContext, tune = TUNES[kind], touched = navigator.userActivation; if (!A || !tune || (touched && !touched.hasBeenActive)) return;
       actx = actx || new A(); if (actx.state === 'suspended' && actx.resume) actx.resume();
       var t = actx.currentTime;
       tune.forEach(function (n) {
