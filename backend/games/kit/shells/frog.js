@@ -131,7 +131,7 @@
         var big = function (n) { return '<svg viewBox="-16 -26 32 32" style="width:100%;height:100%;overflow:visible;pointer-events:none">' + leaf(0, 0.6, 14, '#58b877') + frog(0, 0, 1.25 + n * 0.12, { fat: n * 1.6, mood: n > 2 ? 'yay' : n ? 'oh' : 'idle', rider: X.pick() }) + '</svg>'; };
         X.play({ html: big(0), w: 56, h: 56, x: 50, y: 66, label: 'Plop the frog', hand: [58, 74], onTap: function (n, sp) { sp.set({ html: big(n), w: 56, h: 56 }); X.say(['Rrribbit.', 'RRRIBBIT.', 'Rrr... SPLASH!'][n - 1]); fx.boom(st, 'splash', 50, 78, { n: 8 + n * 10, size: 0.5 + n * 0.25 }); if (n === 3) sound('toot'); } });
 
-        var sign = meet ? LANE.map(function (L, i) { return K.readout(X, i ? 72 : 28, 96.500, 40, 8.600); }) : [K.readout(X, 50, 95, 60, 10.500)];
+        var eq = /(\d+|\?) ÷ (\d+|\?) = (\d+|\?)/.exec(X.G.o.ask || ''), sign = meet ? LANE.map(function (L, i) { return K.readout(X, i ? 72 : 28, 96.500, 40, 8.600); }) : [K.readout(X, 50, 95, 60, 10.500)];
         var line = function (L, y, lab) {   // one row of pads, with a lily on every pad where this frog has been
           var s = '', v, n = hops(L), j = r.kind === 'jump' ? d.n : L.j, seen = r.kind === 'jump' ? (lab >= 2 || shown ? Math.min(shown || 99, r.known) : d.n ? 1 : 0) : foggy() ? 0 : n;
           for (v = 0; v <= r.max; v++) s += leaf(px(v), y, Math.min(v % 5 ? 2 : 2.5, step * (v % 5 ? 0.47 : 0.6)), v % 5 ? '#7bd195' : '#3f9d68');
@@ -182,7 +182,10 @@
         return {
           draw: function () { if (!X.started()) return; if (X.help && fogOn && !busy && !X.won()) { fogOn = false; clear = 1; } paint(); paint2(); place();
             if (meet) { LANE.forEach(function (L, i) { var n = hops(L), lab = !foggy() || X.won(); sign[i].set(many(n, 'jump') + ' of ' + L.j, '', 3.9); }); X.go([50, 110, 60, 12], 'Same pad!'); }
-            else { var n = d.n, t = r.kind === 'jump' ? r.known + ' jumps of ' + (n || '?') : many(n || 0, 'jump') + ' of ' + r.known, sub = r.kind === 'hops' && n && !foggy() && n * r.known <= r.max && (X.teach >= 1 || X.help || X.won()) ? list(r.known, n) : r.kind === 'jump' && n && (X.teach >= 2 || X.help || X.won()) && n * r.known <= r.max ? list(n, r.known) : ''; sign[0].set(t, sub ? '<span style="font-size:3.5cqw;letter-spacing:.1cqw;opacity:1">' + sub + '</span>' : '', sub ? 4.2 : 4.8); X.go(r.kind === 'jump' ? [66, 110, 58, 12] : [58, 110, 76, 12], r.kind === 'jump' ? 'Hop and slurp!' : 'Slurp!'); } },
+            else { var n = d.n, t = r.kind === 'jump' ? r.known + ' jumps of ' + (n || '?') : many(n || 0, 'jump') + ' of ' + r.known, sub = r.kind === 'hops' && n && !foggy() && n * r.known <= r.max && (X.teach >= 1 || X.help || X.won()) ? list(r.known, n) : r.kind === 'jump' && n && (X.teach >= 2 || X.help || X.won()) && n * r.known <= r.max ? list(n, r.known) : ''; sign[0].set(t, sub ? '<span style="font-size:3.5cqw;letter-spacing:.1cqw;opacity:1">' + sub + '</span>' : '', sub ? 4.2 : 4.8); 
+              // a question with a hole in it, like 15 ÷ ? = 3: the number the child is making drops into the hole. It keeps its question mark until the bug is eaten
+              if (eq) sign[0].set(eq[0].replace('?', '<span style="display:inline-block;min-width:7cqw;padding:0 1cqw;border-radius:1.6cqw;background:#ffd45c;color:#143b3a;text-align:center">' + (n ? n + (X.won() ? '' : '?') : '?') + '</span>'), '<span style="font-size:3.5cqw;opacity:1">' + (sub || t) + '</span>', 5.2);
+              X.go(r.kind === 'jump' ? [66, 110, 58, 12] : [58, 110, 76, 12], r.kind === 'jump' ? 'Hop and slurp!' : 'Slurp!'); } },
           point: function () {
             if (busy || !(X.teach >= 2 || (X.teach >= 1 && !d.moved) || X.help)) return null;
             if (meet) { if (d.a === r.na && d.b === r.nb) return null; if (d.a * r.a > r.ans) return [12, 116]; if (d.b * r.b > r.ans) return [94, 116]; var g = d.a < r.na && (d.a * r.a <= d.b * r.b || d.b >= r.nb), p = spot(g ? 0 : 1); return [p[0] + 5, (g ? 58 : 85) - 1]; }

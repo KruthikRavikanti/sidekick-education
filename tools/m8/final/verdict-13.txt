@@ -12,7 +12,7 @@ drone-show-light-tubes | GOOD | Cut the tube, hang it, click. Clean and right, b
 egg-farm-leftover-eggs | FAB | Played after its lift: boxes fill under the eggs, the truck drives off, and the last egg calls "Wait for me!"
 ferry-dock-full-boats-only | FAB | Swipe full boats out to sea. Cars honk if a full boat stays home.
 fizz-lab-whole-glasses | GOOD | Pour and pop, 4/4 is one whole glass. Only two buttons do the work.
-frog-hops-meet-on-a-pad | MID | Plus and minus move a flag, and half the pond is empty. FAB if the child makes both friends hop. (Tester 12 is lifting it.)
+frog-hops-meet-on-a-pad | FAB | was MID, now the child hops both frogs until they share a pad. (Lifted and judged by 12.)
 gift-wrap-the-faces-you-cannot-see | FAB | Played after its lift: cut paper for every side, or a cold penguin looks out of the bare back.
 goose-in-the-tuba-big-loops-tiny-loops | FAB | Pipes are to scale and a goose flies out. Tenths and hundredths you can hear.
 hide-and-squeak-ten-mice | FAB | One cheese for each hiding mouse. One left over, and the cat opens an eye.
@@ -29,7 +29,7 @@ penguin-slide-the-ice-brick-story | GOOD | Three story pictures, one covered by 
 podcast-poll-call-it-first | FAB | You bet on ten callers, then they call in. Ten times 7 for days in a week is a joke that teaches.
 projection-map-light-every-tile | FAB | One plan square becomes one big light tile, stamped over a whole wall.
 ride-wars-one-color-gone | GOOD | Trade teal tickets for pink and one letter is gone. Real algebra, but dense.
-rocket-fuel-ten-more-ten-less | MID | Six tiny keys and small print. FAB if the child carries a tank of ten in, and a full tank rolls over.
+rocket-fuel-ten-more-ten-less | GOOD | was MID, big keys, gauges you push up. Still a dial, no tank of ten to carry. (Lifted and judged by 12.)
 seesaw-park-longer-shorter-heavier-lighter | FAB | The heavy one goes down, the light one flies. Nobody has to read.
 shape-safari-binoculars | FAB | Looking through binoculars for corners feels like a real safari.
 shrink-ray-which-door | FAB | Zap, the pets grow or shrink, and then they must fit their door. Bonk!
