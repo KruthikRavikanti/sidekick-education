@@ -93,6 +93,16 @@ def test_lessons_survive_when_they_can_also_come_from_practice_puzzles(tmp_path)
 
     database.migrate()
 
+    # The file as it was is kept beside it, for the owner only, in case anything has to be put back.
+    kept = database.path.with_name(f'{database.path.stem}-before-018_practice_tests{database.path.suffix}')
+    assert kept.stat().st_mode & 0o777 == 0o600
+    old = sqlite3.connect(kept)
+    try:
+        assert old.execute('SELECT upload_id FROM lessons').fetchall() == [('u1',)]
+        assert not old.execute("SELECT 1 FROM schema_migrations WHERE version='018_practice_tests.sql'").fetchone()
+    finally:
+        old.close()
+
     conn = database.connect()
     try:
         assert conn.execute("SELECT 1 FROM schema_migrations WHERE version='018_practice_tests.sql'").fetchone()
