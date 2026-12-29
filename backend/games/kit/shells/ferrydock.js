@@ -66,7 +66,7 @@
     };
     return K.build('ferrydock', spec, {
       picks: ['⚓', '⭐', '🐠', '🌺', '🦀', '🐙'], pickKey: 'flags', pickLabel: 'Fly this flag', lines: ['Pick a flag for your ferry!', 'Toot the horn! Tap 3 times!'], intro: 'Pick a flag. Then toot the horn!',
-      host: '🐦', hostLabel: 'Captain Gull', emoji: '⛴️', done: 'Every car is across!', last: 'Last crossing. You can do it, captain!', askSize: 4.2, cheerAt: [50, 30],
+      host: '🐦', hostLabel: 'Captain Gull', emoji: '⛴️', done: 'What a day on the water!', last: 'Last crossing. You can do it, captain!', askSize: 4.2, cheerAt: [50, 30],
       read: function (o, name) {
         var kind = ['share', 'fleet', 'boat', 'scope', 'deck'].filter(function (k) { return o[k] != null; })[0], d = o[kind], r = { kind: kind, D: o.cars, d: d, trap: o.trap, start: o.start || 0 };
         if (!kind || !int(o.cars, 2, 9999) || !int(d, 2, 99)) fail('ferrydock', name + ' needs `cars` and one of share, fleet, boat, scope, deck'); r.ans = Math.floor(o.cars / d); r.left = o.cars % d;

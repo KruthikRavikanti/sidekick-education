@@ -104,7 +104,7 @@
         return ['One box takes ' + r.d + ' eggs. Then start a new one.', { at: 1, say: 'Count by ' + r.d + 's: ' + list.join(', ') + '.' }, { at: r.ans, say: 'All ' + r.n + ' eggs are in. That took ' + r.ans + ' boxes.' }];
       },
       win: function (G) { var r = G.r, b = r.ans + (r.ans === 1 ? ' box' : ' boxes'); return r.share ? 'Yes! ' + r.n + ' shared by ' + r.d + ' is ' + r.ans + ' each.' : 'Yes! ' + b + ' of ' + r.d + '.' + (r.rem ? (r.box ? ' One is not full.' : ' ' + r.rem + ' left.') : ''); },
-      why: function (G) { var r = G.r; return r.share ? 'Every nest gets the same. Go along the nests until no eggs are left.' : r.box ? 'The left over eggs need a box too.' : r.rem ? 'Only full boxes count. The rest stay with Granny.' : 'Count how many boxes of ' + r.d + ' you can fill.'; },
+      why: function (G) { var r = G.r; return r.share ? 'Every nest gets the same. Go along the nests until no eggs are left.' : r.box ? 'The leftover eggs need a box too.' : r.rem ? 'Only full boxes count. The rest stay with Granny.' : 'Count how many boxes of ' + r.d + ' you can fill.'; },
       steps: function (G, slip) {
         var r = G.r, out = [], at = 0, i, q, go = function (to) { out.push({ drag: 'granny', toXY: [Math.round(stop(r, to) * 100) / 100, 52] }); at = to; }; if (!r.share) { for (i = 0; i < (slip ? r.trap : r.ans); i++) out.push({ drag: 'box', to: 'mouth' }); return out; }
         if (!slip) { for (i = 0; i < r.ans; i++) go(at ? 0 : r.d); return out; }

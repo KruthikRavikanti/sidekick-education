@@ -6,8 +6,8 @@ Sidekick.game(Sidekick.shell({
   title: "Egg Farm: Leftover Eggs",
   emoji: "🥚",
   premise: "The eggs do not come out even. What do you do with the extras?",
-  outro: "Look at the left over eggs. What does the story need?",
-  hint: "Pack the full boxes first. Then look: do the left over eggs need a box?",
+  outro: "Look at the leftover eggs. What does the story need?",
+  hint: "Pack the full boxes first. Then look: do the leftover eggs need a box?",
   tag: "ignores_the_remainder",
   rounds: [
     { pack: [13, 4], trap: 4 },
