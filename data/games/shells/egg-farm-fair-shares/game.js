@@ -1,13 +1,13 @@
 // Egg Farm: Fair Shares. Skill 3.OA.A.2-1.
-// Division as sharing (12 shared by 4 is 3 each), played as giving every bird the same number of eggs.
+// Division as sharing (12 shared by 4 is 3 each), played as leading Granny Hen along the nests: she lays one egg in each nest on every walk, until none are left.
 // Answering with the number of birds, not how many each one gets (12 eggs, 4 birds, "4"), is the known slip.
 Sidekick.game(Sidekick.shell({
   shell: "eggs",
   title: "Egg Farm: Fair Shares",
   emoji: "🥚",
-  premise: "The birds want eggs for their nests. Share them so it is fair!",
+  premise: "Granny Hen is full of eggs, and all the birds want some. Share them so it is fair!",
   outro: "Sharing means everyone gets the same.",
-  hint: "Give each nest one more spot. Are there enough eggs for all of them?",
+  hint: "One more egg for every nest. Does Granny still have enough?",
   tag: "groups_for_size",
   rounds: [
     { share: [8, 2], trap: 2 },

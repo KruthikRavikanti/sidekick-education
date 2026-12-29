@@ -1,5 +1,5 @@
 // Egg Farm: Leftover Eggs. Skill 4.OA.A.3-2.
-// Interpreting a remainder (13 eggs, 4 in a box), played as setting out egg boxes when the eggs do not come out even.
+// Interpreting a remainder (13 eggs, 4 in a box), played as filling egg boxes for a truck when the eggs do not come out even.
 // Ignoring what the story needs: counting a box that is not full, or leaving eggs with no box, is the known slip.
 Sidekick.game(Sidekick.shell({
   shell: "eggs",

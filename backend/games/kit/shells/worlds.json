@@ -8378,11 +8378,11 @@
  },
  "eggs": {
   "name": "Egg Farm",
-  "oneLine": "Share eggs fairly into nests, or pack them into boxes, and see if everything comes out even.",
+  "oneLine": "Lead Granny Hen along the nests and she lays one egg in each, or fill egg boxes for the truck.",
   "actions": [
    "share",
-   "group",
-   "add-one"
+   "drag",
+   "group"
   ],
   "models": [
    "equal-groups",
@@ -8400,22 +8400,27 @@
    "animals"
   ],
   "moods": [
+   "silly",
    "cozy"
   ],
   "tone": "playful",
   "heroes": [
+   "Granny Hen",
    "farm birds",
-   "a farmer",
-   "a chick"
+   "a raccoon",
+   "chicks"
   ],
   "things": [
    "egg",
    "nest",
    "egg box",
+   "truck",
+   "fence",
+   "basket",
    "chick",
-   "big nest"
+   "hen"
   ],
-  "shows": "Dividing is sharing among nests or filling boxes, and leftovers need a decision.",
+  "shows": "One walk along the nests is one more each; one box takes a boxful away; leftovers need a decision.",
   "bestFor": "first division as sharing or grouping, and what to do with leftovers",
   "notFor": "more than 24 eggs, answers over 6, dividing by more than 6",
   "swap": {
@@ -8425,14 +8430,14 @@
   },
   "kinds": {
    "share": {
-    "does": "Give every nest the same number of spots, then the eggs are shared out.",
+    "does": "Drag Granny Hen along the nests: one egg in each on every walk, until all have the same and none are left.",
     "keys": [
      "share",
      "trap"
     ],
     "actions": [
      "share",
-     "add-one"
+     "drag"
     ],
     "models": [
      "equal-groups",
@@ -8446,14 +8451,14 @@
     ]
    },
    "pack": {
-    "does": "Set out enough boxes for the eggs. With leftovers, `spare` says if they need one more box.",
+    "does": "Drag one box after the other under the eggs. With leftovers, `spare` says if they need one more box.",
     "keys": [
      "pack",
      "trap"
     ],
     "actions": [
      "group",
-     "add-one"
+     "drag"
     ],
     "models": [
      "equal-groups",
@@ -11456,13 +11461,16 @@
  },
  "giftwrap": {
   "name": "Gift Wrap",
-  "oneLine": "A box has to be wrapped, and the child buys just enough paper squares for all six faces.",
+  "oneLine": "Shy gifts are alive in their boxes: cut patterned paper with scissors until no eyes look out of any side.",
   "actions": [
-   "add-one"
+   "drag",
+   "measure",
+   "turn"
   ],
   "models": [
    "net",
-   "solid"
+   "solid",
+   "area-model"
   ],
   "topics": [
    "volume-surface-area",
@@ -11473,23 +11481,30 @@
   ],
   "places": [
    "shop-market",
+   "night",
    "party"
   ],
   "moods": [
-   "cozy"
+   "cozy",
+   "silly"
   ],
-  "tone": "playful",
+  "tone": "sleek",
   "heroes": [
-   "gift-wrap elf"
+   "shy animals in boxes",
+   "a shop cat",
+   "a gift wrapper"
   ],
   "things": [
    "gift box",
    "wrapping paper",
-   "ribbon",
+   "scissors",
+   "bow",
+   "cat",
+   "turntable",
    "unfolded box",
-   "paper square"
+   "paper slip"
   ],
-  "shows": "A box has six faces in three pairs, and the hidden ones need paper too.",
+  "shows": "A box has six sides in three pairs of twins; each sheet is as many squares as its side.",
   "bestFor": "surface area of a rectangular box, from a net or folded",
   "notFor": "sides over 6, over 99 squares, volume, cylinders, triangular prisms, fractions",
   "swap": {
@@ -11499,17 +11514,20 @@
   },
   "kinds": {
    "only": {
-    "does": "Read the box (long, wide, tall, 1 to 6 each) and dial how many paper squares cover the outside.",
+    "does": "Pull the scissors to a sheet that fits each side (long, wide, tall, 1 to 6 each), turn the box and find the bare twins.",
     "keys": [
      "box",
      "trap"
     ],
     "actions": [
-     "add-one"
+     "drag",
+     "measure",
+     "turn"
     ],
     "models": [
      "net",
-     "solid"
+     "solid",
+     "area-model"
     ],
     "topics": [
      "volume-surface-area",
