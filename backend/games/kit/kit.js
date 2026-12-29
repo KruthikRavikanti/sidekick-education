@@ -33,6 +33,7 @@
   function rich(text) {
     return esc(text == null ? '' : text)
       .replace(/\{\s*([^{}\/]{1,12}?)\s*\/\s*([^{}\/]{1,12}?)\s*\}/g, '<span class="sk-frac"><span>$1</span><span>$2</span></span>')
+      .replace(/((?:[$\d−-]+)?<span class="sk-frac"><span>[^<]*<\/span><span>[^<]*<\/span><\/span>[.,?!;:%)’]+)/g, '<span style="white-space:nowrap">$1</span>')   // a period never starts a line by itself
       .replace(/\^\{([^{}]{1,12})\}/g, '<sup>$1</sup>').replace(/\^\(([^()<>]{1,14})\)/g, '<sup>$1</sup>').replace(/\^(−?-?(?:[0-9]{1,3}|[A-Za-z]))/g, '<sup>$1</sup>')
       .replace(/\n/g, '<br>');
   }
@@ -80,7 +81,16 @@
   Stage.prototype.lock = function (value) { this.locked = value !== false; if (this.locked && this.picked) this._pick(null); return this; };
   Stage.prototype.after = function (ms, fn) { var st = this; var t = setTimeout(function () { try { fn(); } catch (error) { st.game.fail(error); } }, reduced ? Math.min(ms, 60) : ms); this.timers.push(function () { clearTimeout(t); }); return t; };
   Stage.prototype.every = function (ms, fn) { var st = this; var t = setInterval(function () { try { fn(); } catch (error) { st.game.fail(error); } }, Math.max(100, ms)); this.timers.push(function () { clearInterval(t); }); return t; };
-  Stage.prototype.destroy = function () { this.timers.forEach(function (stop) { stop(); }); this.timers = []; this.listeners = []; if (this.el.parentNode) this.el.parentNode.removeChild(this.el); };
+  // the round's main button (Check, Next, Now you try!) can sit in the picture, right where the child's finger already is: main([x, y, w, h], text).
+  // x, y is its middle, in stage units. It is the same button, so every guard and every test stays the same. While it is not ready it does not show. main(null) puts it back.
+  Stage.prototype.main = function (at, text) {
+    var g = this.game, b = g.checkButton, own = document.activeElement === b; if (!b) return;
+    if (!at) { this.mainAt = null; if (b.hasAttribute('data-in')) { b.removeAttribute('data-in'); b.style.cssText = ''; if (g.bar) g.bar.insertBefore(b, g.bar.firstChild); if (own) b.focus(); } return; }
+    if (b.parentNode !== this.el) { this.el.appendChild(b); b.setAttribute('data-in', ''); if (own) b.focus(); }
+    var c = 'left:' + (at[0] - at[2] / 2) + 'cqw;top:' + (at[1] - at[3] / 2) + 'cqw;width:' + at[2] + 'cqw;height:' + at[3] + 'cqw'; if (this.mainAt !== c) { this.mainAt = c; b.style.cssText = c; }
+    if (text && !b.classList.contains('next') && b.textContent !== text) b.textContent = text;
+  };
+  Stage.prototype.destroy = function () { this.main(null); this.timers.forEach(function (stop) { stop(); }); this.timers = []; this.listeners = []; if (this.el.parentNode) this.el.parentNode.removeChild(this.el); };
   Stage.prototype.handle = function (id, el, kind, ref) { el.setAttribute('data-sk-id', id); this.handles[id] = { id: id, el: el, kind: kind || 'tap', ref: ref || null }; return el; };
   // Any custom element (SVG, canvas, HTML) can join the stage. Give it an id and onTap to make it playable and testable.
   Stage.prototype.add = function (el, opts) {
@@ -560,6 +570,7 @@
       every: function (ms, fn) { return game.stage ? game.stage.every(ms, fn) : null; },
       say: function (text, tone) { game.feedback(text, tone || 'tip'); },
       confetti: function () { game.confetti(); },
+      lesson: function (demo, opts) { return game.lesson(demo, opts); },
       frac: function (n, d) { return '{' + n + '/' + d + '}'; },
       gcd: gcd, parse: parseNumber, color: color,
       get round() { return { index: game.index, phase: game.round ? game.round.phase : null, attempts: game.record ? game.record.attempts : 0 }; },
@@ -587,7 +598,7 @@
     this.rounds.forEach(function () { game.dots.appendChild(h('span', 'sk-dot')); });
     var say = h('div', 'sk-say'); var guide = h('div', 'sk-guide'); guide.setAttribute('aria-hidden', 'true'); this.mission = h('div', 'sk-mission'); say.appendChild(guide); say.appendChild(this.mission); this.play.appendChild(say);
     this.wrap = h('div', 'sk-stage-wrap'); this.play.appendChild(this.wrap);
-    var bar = h('div', 'sk-bar');
+    var bar = this.bar = h('div', 'sk-bar');
     this.checkButton = h('button', 'sk-check', 'Check'); this.checkButton.type = 'button'; this.checkButton.setAttribute('data-sk-id', 'sk-check');
     this.hintButton = h('button', 'sk-hint', '💡 Hint'); this.hintButton.type = 'button'; this.hintButton.hidden = true; this.hintButton.setAttribute('data-sk-id', 'sk-hint');
     this.back = h('div', 'sk-back'); this.back.setAttribute('data-sk-id', 'sk-feedback');
@@ -598,7 +609,7 @@
     if (window.ResizeObserver) { var ro = new ResizeObserver(function () { post('resize', { height: Math.ceil(root.getBoundingClientRect().height) + 8 }); }); ro.observe(root); }
   };
   Game.prototype.event = function (kind, data) { var entry = { kind: kind, at: Date.now() - this.startedAt }; for (var key in data || {}) entry[key] = data[key]; this.log.push(entry); if (this.log.length > 400) this.log.shift(); post('event', { event: entry }); };
-  Game.prototype.feedback = function (text, tone) { this.back.className = 'sk-back' + (tone ? ' ' + tone : ''); this.back.innerHTML = rich(text || ''); this.live.textContent = plain(text || ''); };
+  Game.prototype.feedback = function (text, tone) { this.back.className = 'sk-back' + (tone ? ' ' + tone : ''); this.back.innerHTML = text ? '<span>' + rich(text) + '</span>' : ''; this.live.textContent = plain(text || ''); };
   Game.prototype.showIntro = function () {
     var game = this, def = this.def; this.screen = 'intro'; this.intro.textContent = '';
     var art = h('div', 'sk-art', def.emoji || '🎮'); var title = h('h1'); title.innerHTML = rich(def.title || 'Game'); var p = h('p'); p.innerHTML = rich(def.premise || '');
@@ -612,6 +623,7 @@
     var round = this.rounds[index]; if (!round) return this.finish();
     this.intro.hidden = true; this.final.hidden = true; this.play.hidden = false; this.screen = 'round';
     if (this.stage) this.stage.destroy();
+    this.teaching = null; this.showMe = null; this.hintButton.textContent = '💡 Hint';
     this.index = index; this.round = round;
     this.record = { id: String(round.id || index), phase: round.phase, attempts: 0, hints: 0, solved: false, firstTry: null, mistakes: [] };
     this.records[index] = this.record;
@@ -633,12 +645,15 @@
     this.event('round', { index: index, id: this.record.id, phase: round.phase });
   };
   Game.prototype.onChange = function () {
-    if (this.screen !== 'round' || this.record.solved) return;
-    this.checkButton.disabled = false;
+    if (this.screen !== 'round' || this.record.solved || this.teaching) return;
+    // a round may say when there is something worth checking; until then the button waits
+    var isReady = true; if (typeof this.round.ready === 'function') { try { isReady = !!this.round.ready(this.stage, this.sk); } catch (error) { return this.fail(error); } }
+    this.checkButton.disabled = !isReady;
     if (this.round.autoCheck && this.round.phase !== 'solo') { var ok = false; try { var res = this.round.check(this.stage, this.sk); ok = res === true || !!(res && res.ok === true); } catch (error) { return this.fail(error); } if (ok) this.win(); }
   };
   Game.prototype.pressMain = function () {
     if (this.failed || this.screen !== 'round') return;
+    if (this.teaching) { if (this.teaching.done) this.teaching.end(); return; }
     if (this.record.solved || this.record.gaveUp) return this.goto(this.index + 1);
     this.check();
   };
@@ -661,6 +676,8 @@
       this.feedback(say || 'Not yet. Look again and try something different.', 'try');
       if ((round.hints || []).length) this.hintButton.hidden = false;
     }
+    // the world's turn to react to a check that did not win
+    if (typeof round.onMiss === 'function') { try { round.onMiss(stage, this.sk, { attempts: record.attempts, mistake: tag }); } catch (error) { this.fail(error); } }
   };
   Game.prototype.win = function () {
     var record = this.record, round = this.round, last = this.index === this.rounds.length - 1;
@@ -673,9 +690,27 @@
     if (typeof round.onWin === 'function') { try { round.onWin(this.stage, this.sk); } catch (error) { this.fail(error); } }
   };
   Game.prototype.hint = function () {
+    if (this.teaching) { this.teaching.end(); return; }
+    if (this.showMe) { this.showMe(); return; }
     var hints = this.round.hints || []; if (!hints.length || this.round.phase === 'solo') return;
     var text = hints[Math.min(this.hintIndex, hints.length - 1)]; this.hintIndex += 1; this.record.hints += 1;
     this.feedback(text, 'tip'); this.event('hint', { index: this.index, n: this.record.hints });
+  };
+  // A small lesson in the middle of a round: the round steps aside, a second round (`demo`) is set up on a fresh stage for the game to play
+  // by itself, and then the child's own round comes back, ready to try again. Attempts and results stay exactly as they were.
+  // Returns { stage, finish(label), end() }, or null when it is not a good moment. The shells use it (look.js, "Let's do one together").
+  Game.prototype.lesson = function (demo, opts) {
+    var game = this, home = this.round, record = this.record, stage, T; opts = opts || {};
+    if (this.failed || this.screen !== 'round' || this.teaching || record.solved || record.gaveUp) return null;
+    var fresh = function (round) { if (game.stage) game.stage.destroy(); game.round = round; stage = game.stage = new Stage(game); stage.size(round.height || game.def.height || 70); stage.scene(round.scene || game.def.scene || ''); game.wrap.textContent = ''; game.wrap.appendChild(stage.el); round.setup(stage, game.sk); stage.dirty = false; fit(); return stage; };
+    T = this.teaching = { done: false, stage: null,
+      finish: function (label) { T.done = true; game.checkButton.textContent = label || 'Now you try!'; game.checkButton.className = 'sk-check next'; game.checkButton.disabled = false; game.hintButton.hidden = true; },
+      end: function () { if (game.teaching !== T) return; game.teaching = null; game.record = record; try { fresh(home); } catch (error) { game.fail(error); return; } game.checkButton.textContent = home.action || 'Check'; game.checkButton.className = 'sk-check'; game.checkButton.disabled = true; game.hintButton.textContent = opts.hintLabel || '💡 Hint'; game.hintButton.hidden = !opts.keepHint; game.feedback(opts.back || 'Your turn!', 'tip'); game.event('lesson_end', { index: game.index }); if (opts.onEnd) opts.onEnd(); } };
+    this.record = { id: 'lesson', phase: 'guided', attempts: 1, hints: 0, solved: false, firstTry: null, mistakes: [] };
+    record.lessons = (record.lessons || 0) + 1; this.event('lesson', { index: this.index, n: record.lessons });
+    try { T.stage = fresh(demo); } catch (error) { this.teaching = null; this.record = record; this.fail(error); return null; }
+    this.checkButton.textContent = demo.action || 'Check'; this.checkButton.className = 'sk-check'; this.checkButton.disabled = true; this.hintButton.textContent = 'Skip'; this.hintButton.hidden = false; this.feedback('', '');
+    return T;
   };
   Game.prototype.result = function () {
     var solo = null; this.records.forEach(function (r) { if (r && r.phase === 'solo') solo = r; });
@@ -757,7 +792,7 @@
   // on screen at once, which matters on short laptop screens where dragging and scrolling do not mix.
   var fitHeight = 0;
   function fit() {
-    if (!fitHeight || !current || !current.stage) { root.style.maxWidth = ''; return; }
+    if (!fitHeight || !current || !current.stage) { if (fitHeight || !root.hasAttribute('data-own-width')) root.style.maxWidth = ''; return; }   // without a host that sets the height, a shell may have picked its own width
     for (var pass = 0; pass < 2; pass++) {
       var chrome = root.getBoundingClientRect().height - current.stage.el.getBoundingClientRect().height;
       root.style.maxWidth = Math.max(300, Math.min(760, Math.floor((fitHeight - chrome - 8) * 100 / current.stage.H))) + 'px';
@@ -771,13 +806,15 @@
   });
   window.__SK = {
     kit: KIT,
-    manifest: function () { return current ? current.manifest() : null; },
+    manifest: function () { window.__SK.driven = true; return current ? current.manifest() : null; },   // only a robot asks: no opening example for it
     state: function () { var g = current; if (!g) return null; return { screen: g.screen, index: g.index, failed: g.failed, solved: !!(g.record && g.record.solved), attempts: g.record ? g.record.attempts : 0, dirty: !!(g.stage && g.stage.dirty), checkHidden: g.checkButton.hidden, checkDisabled: g.checkButton.disabled, feedback: g.back.textContent, hintHidden: g.hintButton.hidden, log: g.log.slice(-60), result: g.result() }; },
     goto: function (index) { current.records = []; current.goto(index); },
     steps: function (kind, j) { var g = current, r = g.round, src = kind === 'solution' ? r.solution : ((r.mistakes || [])[j] || {}).steps; var out = typeof src === 'function' ? src(g.stage, g.sk) : src; if (!Array.isArray(out)) throw new Error(kind + ' steps must be an array'); return JSON.parse(JSON.stringify(out)); },
     peek: function () { var g = current; if (!g.round || !g.stage) return false; var res = g.round.check(g.stage, g.sk); return res === true || !!(res && res.ok === true); },
     mistakeMatches: function (j) { var g = current, m = (g.round.mistakes || [])[j]; return !!(m && typeof m.when === 'function' && m.when(g.stage, g.sk)); },
     plan: function (step) { return lowLevel(current, step); },
+    game: function () { return current; },
+    act: function (step) { return lowLevel(current, step); },
     randomStep: function (seed) { return randomStep(current, rng(seed)); },
     layout: function () {
       var g = current, st = g.stage, issues = [], view = document.documentElement.clientWidth;

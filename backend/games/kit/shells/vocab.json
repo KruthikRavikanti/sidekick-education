@@ -1,0 +1,30 @@
+{
+  "about": "The words TAGS.json may use. A tag that is not here is a mistake (backend/tests/test_game_shelf.py). Add a word here first, with its meaning.",
+  "actions": {
+    "drag": "carry a thing to a place", "slide": "move a thing along a line, a rail or a dial", "swipe": "one quick stroke", "tap-each": "touch every single thing once",
+    "add-one": "press to add or take one at a time", "build": "put parts together into a whole", "stack": "pile things up", "split": "cut or break a whole into parts", "group": "gather things into equal groups or packs",
+    "share": "deal things out fairly", "sort": "put each thing where its kind belongs", "order": "line things up in order", "match": "bring two things that belong together to each other", "pour": "fill or empty something",
+    "balance": "make two sides even", "turn": "rotate a thing", "flip": "turn over or mirror a thing", "draw": "draw a line, a path or a shape", "paint": "color cells or parts", "aim": "set something up, then let it go and watch",
+    "measure": "lay a measure along a thing", "steer": "guide something that moves", "connect": "join things with a line", "write": "enter a number or an expression", "swap": "trade one thing for others of the same worth", "find": "look for the thing that fits", "explain": "pick or build the reason"
+  },
+  "models": {
+    "counters": "single things to count", "ten-frame": "a frame or pack of ten", "place-value": "ones, tens, hundreds or decimal places as things", "number-line": "places on a line", "open-jumps": "jumps along a line", "array": "rows and columns", "equal-groups": "groups of the same size",
+    "area-model": "a rectangle whose area is the product", "bar-model": "bars or tapes that show parts and wholes", "part-whole": "two parts that make a whole", "fraction-pieces": "a whole cut in equal parts", "hundred-grid": "a square of 100",
+    "ratio-table": "pairs that grow together", "double-line": "two number lines side by side", "function-machine": "in goes a number, out comes another", "table": "rows of numbers or data", "coordinate-grid": "points on two axes", "line-graph": "a line or a curve on axes", "slope-triangle": "rise over run",
+    "bar-graph": "bars or pictures that show how many", "dot-plot": "dots over a line", "histogram": "bars over intervals", "box-plot": "median, quartiles and range", "scatter-plot": "pairs of data as dots", "chance-model": "spinner, dice, bag or a long run of tries",
+    "scale-balance": "both sides weigh the same", "equation": "an equation the child builds or solves", "expression-tiles": "terms as pieces", "clock": "hands on a clock", "money": "coins and bills", "ruler": "length with units", "capacity": "how much fits in", "weight": "how heavy",
+    "angle": "a turn or an opening", "protractor": "degrees on an arc", "flat-shape": "shapes in the plane", "solid": "shapes in space", "net": "a solid unfolded", "unit-cubes": "cubes that fill a space", "scale-drawing": "a drawing with a scale", "transformation": "slide, turn, mirror, resize",
+    "right-triangle": "legs and hypotenuse", "circle": "radius, diameter, around, inside", "powers": "repeated multiplying", "timeline": "before and after", "pattern": "a row or a rule that repeats or grows", "text": "words, sentences or a page to read"
+  },
+  "topics": {
+    "counting": "", "comparing": "", "place-value": "", "addition": "", "subtraction": "", "multiplication": "", "division": "", "factors-multiples": "", "even-odd": "", "rounding-estimating": "", "word-problems": "", "patterns": "",
+    "fractions": "", "equivalent-fractions": "", "decimals": "", "percents": "", "ratios-rates": "", "proportions": "", "negative-numbers": "", "order-of-operations": "", "exponents-roots": "", "scientific-notation": "", "irrational-numbers": "",
+    "expressions": "", "equations": "", "inequalities": "", "systems": "", "functions": "", "linear-relationships": "", "shapes": "", "symmetry": "", "area-perimeter": "", "volume-surface-area": "", "angles": "", "circles": "", "transformations": "", "similarity-scale": "", "pythagorean": "",
+    "length": "", "weight-capacity": "", "time": "", "money": "", "unit-conversion": "", "coordinate-plane": "", "sorting": "putting things in groups by what they are", "position-words": "above, below, beside, between", "data-graphs": "", "statistics": "", "probability": "",
+    "phonics-words": "", "vocabulary": "", "grammar": "", "main-idea": "", "story-elements": "", "text-evidence": "", "writing": ""
+  },
+  "numbers": { "to-10": "", "to-20": "", "to-100": "", "to-1000": "", "large": "over 1,000", "fractions": "", "mixed-numbers": "", "decimals": "", "percents": "", "negatives": "", "degrees": "angles, to 360", "powers": "", "roots": "", "letters": "unknowns such as x", "none": "no numbers to swap" },
+  "places": { "space": "", "sea": "", "beach": "", "river-pond": "", "sky": "", "forest": "", "mountain": "", "farm-garden": "", "desert": "", "snow": "", "kitchen-food": "", "home": "", "school": "", "shop-market": "", "city": "", "factory-workshop": "", "building-site": "", "castle-magic": "", "lab": "", "museum": "", "music-stage": "", "film-studio": "", "arcade-tech": "", "sports-field": "", "race-track": "", "fair-circus": "", "party": "", "animals": "animals are the heroes", "prehistoric": "", "railway": "", "roads-vehicles": "", "underground": "", "night": "", "abstract": "no place, just the idea" },
+  "moods": { "cozy": "", "silly": "", "wonder": "", "adventure": "", "cool": "sleek, for older kids", "calm": "", "fast": "", "mystery": "", "builder": "you make something that stays" },
+  "tone": { "playful": "for kindergarten to grade 5", "sleek": "a grown-up look for grades 6 to 8" }
+}

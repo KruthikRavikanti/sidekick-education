@@ -132,6 +132,8 @@ sup { font-size: .62em; line-height: 0; vertical-align: super; font-weight: 600;
 .sk-check:active { transform: translateY(3px); box-shadow: 0 2px 0 #02321b; }
 .sk-check.next { background: var(--sk-orange); box-shadow: 0 5px 0 #c9652c; }
 .sk-check[disabled] { opacity: .45; cursor: default; }
+.sk-check[data-in] { position: absolute; z-index: 44; margin: 0; padding: 0 1cqw; min-height: 0 !important; max-width: none !important; box-sizing: border-box; font-size: 5.6cqw !important; line-height: 1; white-space: nowrap; }
+.sk-check[data-in][disabled] { display: none; }
 .sk-check.sk-shake { animation: sk-shake .4s ease-in-out; }
 .sk-hint { font-family: "Nunito", sans-serif; font-weight: 800; font-size: 15px; min-height: 44px; padding: 6px 16px; border-radius: 999px; border: 2px solid var(--sk-forest); background: #fff; color: var(--sk-forest); cursor: pointer; }
 .sk-hint[hidden] { display: none; }
