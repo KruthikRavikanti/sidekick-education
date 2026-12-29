@@ -34,6 +34,6 @@ FEEL: plan-the-day-am-or-pm, is it fun to carry the pancakes through the whole n
 
 **For the lead**
 - `KIT.md` still describes the four worlds the old way (arrow pad, pump, dial, two rows of buttons). New keys worth telling the game writer: `from` for a ladder round (where the story starts) and `out` for a hose round (hose that lies there already). Both are in `worlds.json`. The old keys all still work.
-- Two of the four worlds had no line in a verdict file yet, so City Driver, both Zip Line games and Plan the Day are in `final/verdict-lift-17.txt`.
+- Three of the four worlds had no line in a verdict file yet, so City Driver, both Zip Line games and Plan the Day are in `final/verdict-lift-17.txt`.
 - A small trick that was useful four times: an unseen `drag: 'free'` sprite over the thing, with my own pointermove listener. The finger, the robot and the lesson's hand all do the same real drag (see `handle` in the four files). It could live in core.js one day.
 - Not tested: a real phone and a real child. Everything else (robot on two seeds, lessons, opening examples, odd numbers, each crew of Fire Rescue alone) is clean.
