@@ -38,6 +38,50 @@ def kit_assets(version=KIT_VERSION):
     return css, (KIT_DIR / 'kit.js').read_text(encoding='utf-8') + '\n' + (KIT_DIR / 'play.js').read_text(encoding='utf-8')
 
 
+_SHELL_NAME = re.compile(r"""\bshell\s*:\s*['"]([a-z][a-z0-9_]{0,30})['"]""")
+
+
+def shell_assets(code):
+    """The game shells a game names (Sidekick.shell), with their shared core. Empty for every other game.
+
+    A game that builds its own scene can borrow the shared pieces too: naming `Sidekick.shell.kit` loads them without a shell.
+    """
+    shells = KIT_DIR / 'shells'
+    names = sorted({name for name in _SHELL_NAME.findall(code or '') if name not in ('core', 'look', 'pieces') and (shells / f'{name}.js').is_file()})
+    borrows = 'Sidekick.shell.kit' in (code or '')
+    if not borrows and (not names or 'Sidekick.shell' not in code):
+        return ''
+    source = {name: (shells / f'{name}.js').read_text(encoding='utf-8') for name in ['core', 'look', 'pieces', *names]}
+    if not borrows and not any(re.search(r'\bK\.(?:fx|P)\b', source[name]) for name in names):
+        source.pop('pieces')   # effects and painted things, only for a shell that uses them
+    fonts = _sleek_fonts() if any('sleek:' in source[name] for name in names) else ''
+    return '\n'.join([fonts, _shell_art(source, names, code), *source.values()])
+
+
+_EMOJI = re.compile('[\U0001F000-\U0001FAFF\u2300-\u23FF\u2600-\u27BF\u2B00-\u2BFF](?:\uFE0F?\u200D[\U0001F000-\U0001FAFF\u2600-\u27BF])*')
+
+
+@lru_cache(maxsize=1)
+def _art():
+    path = KIT_DIR / 'shells' / 'art.json'
+    return json.loads(path.read_text(encoding='utf-8')) if path.is_file() else {}
+
+
+@lru_cache(maxsize=1)
+def _sleek_fonts():
+    """Lexend (SIL Open Font License) for the grown-up look. Only a game in a sleek world carries it."""
+    files = {weight: ROOT / 'public' / 'fonts' / f'lexend-latin-{weight}.woff2' for weight in (400, 500, 600, 700)}
+    return 'window.__SK_SLEEK_FONTS = ' + json.dumps({w: base64.b64encode(p.read_bytes()).decode('ascii') for w, p in files.items() if p.is_file()}) + ';'
+
+
+def _shell_art(source, names, code):
+    """The drawn pictures (art.json) for the emoji this game can show, and no others, so a game stays small."""
+    worlds = '\n'.join(line for line in source['look'].splitlines() for name in names if line.startswith(f'    {name}: '))
+    seen = set(_EMOJI.findall('\n'.join([source['core'], worlds, code, *(source[name] for name in names)])))
+    art = {key: _art()[key] for key in sorted({emoji.replace('\uFE0F', '') for emoji in seen}) if key in _art()}
+    return 'window.__SK_SHELL_ART = ' + json.dumps(art, ensure_ascii=False) + ';'
+
+
 def content_security_policy(nonce, *, header=True):
     policy = _FETCH_POLICY.format(nonce=nonce)
     # `sandbox` and `frame-ancestors` only work as a response header, not in <meta>.
@@ -64,6 +108,9 @@ def _inline_script(source):
 def build_document(code, css='', *, seed=None, title='Sidekick game', kit_version=KIT_VERSION, nonce=None, token=None):
     """Return (html, nonce). `code` and `css` must already have passed checks.static_issues."""
     kit_css, kit_js = kit_assets(kit_version)
+    extra = shell_assets(code)
+    if extra:
+        kit_js = kit_js + '\n' + extra
     nonce = nonce or secrets.token_urlsafe(18)
     token = token or secrets.token_urlsafe(24)
     if not all(ch.isalnum() or ch in '-_' for ch in token):

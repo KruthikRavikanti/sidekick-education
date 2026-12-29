@@ -1,7 +1,10 @@
 """What the model is told. The kit reference and two real games do most of the talking."""
 import json
+import re
+from functools import lru_cache
 from pathlib import Path
 
+from . import shelf
 from .frame import KIT_DIR, ROOT
 
 EXAMPLES_DIR = ROOT / 'data' / 'games' / 'examples'
@@ -24,7 +27,9 @@ Three good ways to tie a skill to play:
 - The skill is the strategy: the only way to win the mission is to use the idea.
 - The game makes the numbers: the child's own actions create the quantities they then reason about.
 
-Make each game its own world. Choose a setting, characters and verbs that fit this skill. Do not reuse the settings of the examples.
+When the request offers `worlds`, build in one of them: they are drawn, animated and tested, and look far better than a new scene.
+Make the game its own through the story, the numbers, the characters and the theme keys. Only when no offered world can carry the
+idea, build your own scene and choose a setting, characters and verbs that fit this skill. Do not reuse the settings of the examples.
 Use color and emoji generously. Keep words few: the play carries the idea.
 
 Language for children: short sentences, warm and plain. Say "not yet", never "wrong", "incorrect" or "fail".
@@ -51,7 +56,8 @@ Engineering rules:
   one must never be findable by its position or its color.
 - A safety check reads the whole source as text, including the words a child reads. It refuses these words anywhere:
   location, parent, navigator, clipboard, notification, opener, caches. Say it another way ("spot", "grown-up").
-  It also refuses any HTML tag, `-->`, `href` and any web address.
+  It also refuses the HTML tags script, iframe, object, embed, link, meta, base, form, input, select, textarea and a, and
+  `-->`, `href` and any web address. An `<svg>` with shapes in it is fine.
 
 Building toward the child's homework. When `homework` is given, it holds the directions and question wording from a page a
 child just worked on (questions only, no answers). The game exists to get the child to the point of solving that kind of problem:
@@ -59,7 +65,8 @@ child just worked on (questions only, no answers). The game exists to get the ch
   For solving proportions like 7.5/1.9 = x/5.5 that is equal ratios with small whole numbers. Each next round adds one thing
   the homework needs: the unknown in another place, decimals, the rounding the directions ask for, and so on.
 - The last round is a problem of the same kind, form and difficulty as the homework questions, with fresh numbers.
-  A child who wins it can do the homework. If the homework asks for an answer rounded to the nearest tenth, so does the last round.
+  A child who wins it can do the homework. If a world's `limits` are smaller than the homework's numbers, take the next world that fits,
+  or keep the same kind of problem with the largest numbers the world allows. If the homework asks for an answer rounded to the nearest tenth, so does the last round.
 - The world still carries the idea: a recipe that must stay in proportion, a map scale, a machine that keeps a ratio.
 - Never copy a homework question's numbers or wording into any round, and never mention the homework, a worksheet or the child.
 
@@ -126,7 +133,18 @@ _SKILL_KEYS = ('subskill_id', 'subject', 'grade', 'domain', 'topic', 'skill', 's
 
 
 def kit_reference():
-    return (KIT_DIR / 'KIT.md').read_text(encoding='utf-8')
+    """The kit as a writer needs it. The long notes on every single shell stay out: the shells that fit come with the request, each with its own note."""
+    text = (KIT_DIR / 'KIT.md').read_text(encoding='utf-8')
+    return re.sub(r'<!-- each shell: start -->.*?<!-- each shell: end -->\n*', '', text, flags=re.S)
+
+
+def world_note(code):
+    """What the shell of a finished draft does and how it is filled, for the steps that repair or review it. None for a game with its own scene."""
+    name = shelf.world_of(code)
+    if not name:
+        return None
+    item = shelf.shelf()['worlds'][name]
+    return {'shell': name, 'about': item['oneLine'], 'limits': item['notFor'], 'howToFill': shelf.note(name)}
 
 
 def skill_brief(subskill):
@@ -153,6 +171,35 @@ def load_examples():
 def load_library():
     """Every game shipped with the repo: the examples plus the wider library."""
     return _load(EXAMPLES_DIR) + _load(LIBRARY_DIR)
+
+
+@lru_cache(maxsize=1)
+def _shell_games():
+    return tuple(_load(ROOT / 'data' / 'games' / 'shells'))
+
+
+MIN_FIT = 18
+
+
+def worlds_for(subskill, homework=None, count=3, avoid=()):
+    """The game shells that fit this skill and this page: how to fill each one, and a finished game in it.
+
+    The kit has far too many shells to describe in every prompt, so a writer sees only the few that fit. `shelf.find` ranks them by their
+    tags: made for this very skill first, then the same standard, then the same topic, kinds of number and grade.
+    The writer keeps the world and picks the numbers for the child.
+    """
+    if not subskill.get('subskill_id'):
+        return []
+    code = {item['slug']: item['code'] for item in _shell_games()}
+    picked = []
+    for hit in shelf.find(subskill, homework_brief(homework), limit=count, avoid=avoid):
+        if hit['score'] < MIN_FIT:
+            continue   # a world that only brushes the topic makes a worse game than a scene of its own
+        item = shelf.card(hit['world'], hit['kind'])
+        made_for = shelf.shelf()['worlds'][hit['world']]['kinds'][hit['kind']]['skills'] or shelf.shelf()['worlds'][hit['world']]['skills']
+        picked.append({'shell': item['shell'], 'madeFor': subskill['subskill_id'] if subskill['subskill_id'] in made_for else made_for[0], 'why': hit['why'], 'kind': item['kind'], 'does': item['does'], 'shows': item['shows'], 'goodFor': item['goodFor'], 'limits': item['limits'],
+                       'canChange': item['canChange'], 'fill': item['fill'], 'roundExample': item['roundExample'], 'otherRounds': item['otherRounds'], 'howToFill': item['howToFill'][:2600], 'example': code.get(item['example'], '')[:4000]})
+    return picked
 
 
 def _is_math(subskill_id):
@@ -183,8 +230,37 @@ def homework_brief(homework):
             'questions': [str(item)[:300] for item in homework.get('questions', [])][:4]}
 
 
+STAPLES = ('fx.boom', 'P.face', 'P.robot', 'P.jar', 'P.crate', 'P.cube', 'P.tree', 'P.sun', 'D.numline', 'D.text')
+
+
+def pieces_for(subskill, homework=None, limit=12):
+    """Drawn things and helpers from the shared kit for a game that builds its own scene: first what fits the wording of the skill and the page, then a few that fit anywhere."""
+    page = shelf.read_page(subskill, homework_brief(homework))
+    found = shelf.pieces(' '.join(page['words']), tags=page['topics'], limit=limit - 4, anywhere=True)
+    names = {item.get('piece') for item in found}
+    staples = [{'piece': name, 'does': item['does'], 'call': name + item['args'], **({'spot': item['spot']} if item.get('spot') else {})}
+               for name, item in ((name, shelf.shelf()['pieces'][name]) for name in STAPLES if name not in names)]
+    return found + staples[:limit - len(found)]
+
+
 def draft_user(subskill, context=None, homework=None):
     payload = {'task': 'Design and write one game for this skill.', 'skill': skill_brief(subskill)}
+    used = {item.get('world') for item in context or [] if item.get('world')}
+    worlds = worlds_for(subskill, homework, avoid=used)
+    if used and not any('same standard' in item['why'] or 'made for this skill' in item['why'] for item in worlds):
+        # The world made for this skill was used before and nothing else is close: offer it again, for a new story and another kind of round.
+        worlds = ([{**item, 'usedBefore': True} for item in worlds_for(subskill, homework, count=1)] + worlds)[:3]
+    if worlds:
+        payload['task'] += (' `worlds` holds ready game shells, the best fit first (`why` says why). Use one with `Sidekick.shell`: `fill` names the keys of one'
+                            ' round, `roundExample` is a real one, `otherRounds` are the other kinds of round this world can play, `limits` says what does not fit,'
+                            ' `howToFill` explains every key. Start from `example`, and write fresh rounds with numbers, hints and a story for this child.')
+        payload['worlds'] = worlds
+    if not any('made for this skill' in world['why'] for world in worlds) and subskill.get('subskill_id'):
+        pieces = pieces_for(subskill, homework)
+        if pieces:
+            payload['task'] += (' No world was made for exactly this skill. Use one all the same if one of its kinds of round can carry the idea. Only if none can,'
+                                ' build your own scene and borrow from `pieces` (see "Borrow pieces for your own scene" in the kit).')
+            payload['pieces'] = pieces
     if homework_brief(homework):
         payload['task'] += (' A child just worked on the problems under `homework`. Climb from the building block to that kind of'
                             ' problem, and make the last round the same kind of problem with fresh numbers.')
@@ -192,7 +268,7 @@ def draft_user(subskill, context=None, homework=None):
     if context:
         # Games that already exist for the skill. A new build is asked for to get a different one.
         payload['task'] += (' Games for this skill already exist and are listed under `alreadyMade`.'
-                            ' Make a different game: another world, another mission and another way to play.')
+                            ' Make a different game: another world if you can (one marked `usedBefore` needs another kind of round), another mission and another way to play.')
         payload['alreadyMade'] = [{key: str(item.get(key) or '')[:320] for key in ('title', 'premise', 'idea')} for item in context][:6]
     return payload
 
@@ -200,6 +276,8 @@ def draft_user(subskill, context=None, homework=None):
 def repair_user(subskill, draft, problems, homework=None):
     payload = {'skill': skill_brief(subskill), 'problems': [str(item)[:400] for item in problems][:20],
                'game': {'title': draft.title, 'emoji': draft.emoji, 'premise': draft.premise, 'idea': draft.idea, 'code': draft.code, 'css': draft.css}}
+    if world_note(draft.code):
+        payload['world'] = world_note(draft.code)
     if homework_brief(homework):
         payload['homework'] = homework_brief(homework)
     return payload
@@ -209,6 +287,8 @@ def review_user(subskill, draft, manifest, earlier=None, homework=None):
     rounds = [{'id': r.get('id'), 'phase': r.get('phase'), 'say': r.get('say'), 'hints': r.get('hints'), 'win': r.get('win'),
                'mistakes': [{'tag': m.get('tag'), 'say': m.get('say')} for m in r.get('mistakes', [])]} for r in (manifest or {}).get('rounds', [])]
     payload = {'skill': skill_brief(subskill), 'game': {'title': draft.title, 'premise': draft.premise, 'idea': draft.idea, 'rounds': rounds, 'code': draft.code}}
+    if world_note(draft.code):
+        payload['world'] = world_note(draft.code)
     if earlier:
         payload['earlierBlockers'] = [str(item)[:400] for item in earlier][:12]
     if homework_brief(homework):

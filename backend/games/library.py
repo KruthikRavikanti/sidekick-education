@@ -8,7 +8,7 @@ from backend.gap.targets import subject_for
 
 from .config import PROMPT_VERSION
 from .frame import KIT_VERSION
-from . import prompts
+from . import prompts, shelf
 from .robot import RobotUnavailable, failures, run_robot
 
 FAILED_RETRY_SECONDS = 24 * 3600   # after the checks turned a game down
@@ -172,8 +172,9 @@ def submitted_at(conn, kid_id, upload_id):
 
 def already_made(conn, subskill_id, limit=6):
     """The games that exist for a skill, newest first, so a new build can be asked for something different."""
-    rows = conn.execute("SELECT title,premise,idea FROM game_versions WHERE subskill_id=? AND status!='retired' ORDER BY created_at DESC, id LIMIT ?", (subskill_id, limit)).fetchall()
-    return [{'title': row['title'], 'premise': row['premise'], 'idea': row['idea']} for row in rows]
+    rows = conn.execute("SELECT title,premise,idea,code FROM game_versions WHERE subskill_id=? AND status!='retired' ORDER BY created_at DESC, id LIMIT ?", (subskill_id, limit)).fetchall()
+    # `world` is the game shell it is played in, so the writer is offered other worlds this time.
+    return [{'title': row['title'], 'premise': row['premise'], 'idea': row['idea'], 'world': shelf.world_of(row['code'])} for row in rows]
 
 
 def playable(conn, subskill_id, require_approval, premade=True, since=None):
