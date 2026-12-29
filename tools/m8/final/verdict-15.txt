@@ -1,5 +1,4 @@
 aquarium-build-the-tank | FAB | was MID, now you pull a glass tank to size and a crab moves into every cube
-aquarium-count-the-water | FAB | lifted with it; pull the layers apart, and the empty cubes are the ones that hid in the back
 beat-lab-line-it-up | GOOD | 4 to 1 is only true when every box is the same size, and you see it; quiet to look at
 box-studio-fold-it-shut | FAB | hang the loose square, slide, and a flat net really folds into a box you can spin
 camp-sticks-pull-the-rope-tight | FAB | a curvy rope goes twang and is straight, and a raccoon gets his picnic
@@ -14,7 +13,7 @@ ferry-dock-send-the-fleet | GOOD | the line of cars gets shorter with every flee
 flag-shop-cut-a-patch | GOOD | cut the patch by its corner, then count the tiles; small numbers on the mat
 frosting-factory-radius-squares | FAB | stretch a square of frosting; a square too small leaves a bare ring on the cookie
 glitch-hunt-plug-it-in | GOOD | the number drops into every x and the signs fuse; the end is a yes or no key
-grow-lab-across-the-point | MID | two slide keys do it all in an empty lab; let a finger take the digits and pull them past the dot
+grow-lab-across-the-point | GOOD | was MID, the digits follow your finger past the dot now (tester 16); the lab is still a bit empty
 honey-hive-hundred-on-the-move | GOOD | a whole hive flies in or out and nothing else changes; round 1 is pick a balloon
 hype-index-wrap-the-cloud | FAB | you bend a glowing tube around the dots and the words at the top change with it
 laser-harp-same-shape | GOOD | swing two beams, and the third angle comes by itself; four small keys next to it
@@ -25,7 +24,6 @@ mini-golf-turn-some-more | GOOD | the first turn stays blue, the new one is yell
 outfit-builder-every-look | FAB | hang a rail on every branch and all the looks walk out in a row; nobody can skip one
 pearl-divers-counting-rope | FAB | deeper is greater, and the big fish can have the small number
 pet-vote-build-the-graph | FAB | was MID, now one square is one seat; too few and a cat stands on the roof
-pet-vote-two-votes-a-square | FAB | was MID, now a square is a bench for two, so the slip leaves half the seats to the cobwebs
 podcast-poll-what-of-what | GOOD | "185... what?" and the listeners picture spoons; the hands only carry word cards
 projection-map-same-wall-new-slide | FAB | pull the slide by its corner until the octopus fills the wall that never changes
 ride-wars-write-the-rules | GOOD | the street acts out your two rules; two jobs, first the numbers, then the vans

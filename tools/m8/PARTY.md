@@ -87,3 +87,5 @@ Everybody who worked on the math worlds signs here when their work is done. Add 
   My favorite thing by a teammate: the snail whose shell is in the wash, so it wears a donut, and says "Bleh, I licked a rock!" when you mix up tenths and hundredths.
 - **Tester 12**: I put my finger on the thing itself and see if it comes along. I played 45 games, and I gave a frog, a ladybug and a rocket new hands. What I like best of what I did: Plop, who slurps at the wrong spot and sits there with a wet sock on his head.
   My favorite thing by a teammate: the elephant in Tightrope Circus, who rolls down to the nearer side and lands on her pillow. That is all there is to rounding, and she knew it first.
+- **Tester 15**: I pull on everything to see what is tied to it. I played 44 games to the end and gave Pet Vote, Case Board and Aquarium new hands. What I like best of what I made: the cat who has no seat and stands on the roof of the bar graph.
+  My favorite thing by a teammate: the raccoon in Camp Sticks, who only gets his picnic when the rope goes twang and is really straight.
