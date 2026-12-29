@@ -21743,7 +21743,7 @@
   },
   "kinds": {
    "words": {
-    "does": "Graph the rule of a story, then hang the words at most, at least, more than or less than.",
+    "does": "Graph the rule of a story, then hang the words at most, at least, more than or less than. One new job a round: `hands: ['post']` (the words hang already), `['post', 'words']`, `['post', 'ring', 'words']`, then leave `hands` out.",
     "keys": [
      "track",
      "slip",
