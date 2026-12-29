@@ -1,13 +1,9 @@
-# Sweep 8 (shares 8 and 16)
+# Sweep 8 (shares 8 and 16): both clean
 
-Share 8: every game clean. Mended while looking:
-- **Laundry Day**: the Finish button sat on the face of the second butterfly. Both twins are seen now, and they are the same size.
-- **Comic Cutter**: the joke of the last picture covered the sandwich that was being eaten. It hangs over the animal who says it now.
-- **Splash Zone**: half numbers looked out from under the pool's tag (13 m stood between a 1 and a 6). The tape leaves those numbers out now.
-- **Track Meet**: a shiny spot lay on the numbers in the dots, so a 4 looked smudged. Dots with a number have no shine now.
-- **Headline Desk**: "what the job is" was wider than its card, and the scissors lay on the last word of the story. Both fit now.
-
-Share 16: every game clean. Mended while looking:
-- **Garden Plots**: flowers grew on the 20, 40 and 50 beside the seed tray. Another sweeper mended the same spot with white tags, so I kept theirs.
-- **Podcast Poll**: long questions touched the edge of their tape. They sit in two even lines now.
-- **Case Board, a real crash**: a miss with the wrong animal, then "Case closed!" pressed again, and the child saw "This game needs a little fix". Mended in casefile.js. The robot only presses once after a slip, so it could not see this.
+- **Case Board, a real crash, mended**: a miss with the wrong animal, then "Case closed!" pressed again, and the child saw "This game needs a little fix". I then pressed Check three times after a slip in one game of all 216 worlds (with animations turned down): no other world stops.
+- **Laundry Day**: the Finish button sat on the second butterfly's face. **Comic Cutter**: the last joke covered the sandwich. **Headline Desk**: long cards ran over their edge, the scissors lay on a word.
+- **Splash Zone**: half numbers looked out from under the pool's tag. **Track Meet**: a shiny spot smudged the numbers in the dots. **Podcast Poll**: questions touched the edge of the tape.
+- Garden Plots: another sweeper and I mended the same tray numbers. Theirs is nicer, so I kept it.
+- Verdicts: 5 new ones in `verdict-8.txt`. The rebuilt games I looked at deserve the line they have.
+- Still weak: Storybook: The Night Visitor (picking sentences), Rivals: Mixed or Clear (two cards of numbers to read before the first pull).
+- For the lead: the robot and `lesson.py` press Check only once after a slip, and `lesson.py --look` says OK even when the picture shows the "little fix" card. A second press in `lesson.mjs` would catch this kind.
