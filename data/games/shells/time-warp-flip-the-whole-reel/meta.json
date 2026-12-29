@@ -2,8 +2,8 @@
   "subskillId": "7.NS.A.2-3",
   "title": "Time Warp: Flip the Whole Reel",
   "emoji": "📼",
-  "premise": "The cut has two clips. A warp stretches and flips every clip in it. Build the new cut, sign and all.",
-  "idea": "A cut is two arrows, tip to tail. A warp of −2 doubles and flips the whole cut, so both arrows must flip. The child stretches each new arrow by hand and sees where the cut ends. Two rounds chain warps in any order, so the easy pair can go first.",
+  "premise": "A pie in the face, played backward! Grab the film and flip it over, every piece of it.",
+  "idea": "Two films hang on pins along a number line. A minus is a half turn: the child grabs a film, swings it over its pin, and the star on it hangs upside down and runs the other way, while the screen plays the take in reverse. The size is pulled by hand. A film that was forgotten still runs forward, so the slime comes down. One round has two minus signs: two flips, right way up again.",
   "author": "Claude (shell)",
   "shell": "timewarp"
 }

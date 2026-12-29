@@ -28850,10 +28850,11 @@
  },
  "timewarp": {
   "name": "Time Warp",
-  "oneLine": "A film drone flies left or right, and the film runs forward or in reverse along a number line.",
+  "oneLine": "A film drone flies left or right, and the child swings the film over: a pie in the face plays backward along a number line.",
   "actions": [
    "slide",
-   "turn"
+   "turn",
+   "flip"
   ],
   "models": [
    "number-line"
@@ -28879,6 +28880,7 @@
   ],
   "moods": [
    "cool",
+   "silly",
    "adventure"
   ],
   "tone": "sleek",
@@ -28893,7 +28895,10 @@
    "star",
    "film reel",
    "lighthouse",
-   "boat"
+   "boat",
+   "banana suit",
+   "pie",
+   "slime bucket"
   ],
   "shows": "A flight to the left played in reverse goes right, so a negative times a negative is positive.",
   "bestFor": "multiplying and dividing negatives, distance between two numbers",
@@ -28982,7 +28987,7 @@
     ]
    },
    "reel": {
-    "does": "One number multiplies a sum of two. Stretch both new arrows and see where they end.",
+    "does": "One number multiplies a sum of two. Swing both films over their pins and pull each to its new size. A film that was forgotten still runs forward.",
     "keys": [
      "kind",
      "k",
@@ -28992,6 +28997,7 @@
      "trap"
     ],
     "actions": [
+     "flip",
      "slide"
     ],
     "models": [
@@ -29009,7 +29015,7 @@
     ]
    },
    "chain": {
-    "does": "Multiply three signed numbers in any order and set the pad where the clip ends.",
+    "does": "Multiply three signed numbers. Each minus swings the film over once, so two flips are none. Then pull it to its size.",
     "keys": [
      "kind",
      "f",
@@ -29017,6 +29023,7 @@
      "trap"
     ],
     "actions": [
+     "flip",
      "slide"
     ],
     "models": [

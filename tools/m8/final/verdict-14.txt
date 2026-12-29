@@ -37,5 +37,5 @@ stage-rig-swing-it-shut | FAB | You swing two bars and they meet or they never c
 star-mail-shipping-labels | GOOD | Slide the point, each hop lights an engine. Clear and pretty, the same job each round.
 storybook-snow-day | MID | Good reading in your own book, but tap, pick and order. FAB if the picture acted out your order.
 taste-test-no-two-spoons | FAB | Spoons land a little apart, so you set a net and see if the next three fall in.
-time-warp-flip-the-whole-reel | MID | Clip 2 waits now, but still arrows, a warp and an end to read. FAB if hands flip the film.
+time-warp-flip-the-whole-reel | FAB | was MID, hands swing the film over its pin now, and pie and slime play backward.
 wizard-kitchen-slide-the-snake | FAB | Digits slide, the pot cooks what you said, and a bad one boils over.
