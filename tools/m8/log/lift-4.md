@@ -15,3 +15,15 @@
 - One thing per round: 1 only the long hand, 2 the short hand and then the long one wakes up, 3 write the time on the shop sign (three rollers, the lamps run to check it), 4 both, 5 alone.
 - The miss: too late and the bread is burnt, the ice cream melted; too early and the baker is in pajamas. In the end the clock goes wild and a whole day and night rush by.
 - Still weak: the long hand never goes past 12, so it does not show how a new hour starts (Cuckoo Village does that). When the hands lie on top of each other the short one is hard to see, like on a real clock.
+
+**Laundry Day** (socks.js, built from zero; two games, only their opening words changed)
+- Odd or Even: the child pulls one sock onto another, a pair, and it flies onto the cold feet of a penguin. One long sweep makes pair after pair and leaves a track in the snow. The last sock may find nobody: one foot stays cold. Only then two flags come up, EVEN and ODD, and everybody jumps into the ice water.
+- The miss: EVEN with a cold foot says BRRR with an ice cube on the toes. ODD when all are warm: Rocco the raccoon stands there with a sock too many on his nose, "Whose is it?". A right ODD gives the cold foot a cupcake, a teapot, a carrot ...
+- Two Twins: Milly and Tilly are caterpillars who grow one piece for every sock. Throw up, throw down, or hold a sock over one of them and she takes more and more. Pull a sock off one and give it to her sister. Not equal: the short one has bare, cold feet and a line shows where she ends. Stroke them and they giggle. In the end they are butterflies in socks.
+- The picture on the socks is the child's choice. The old sock emoji showed two socks for one, so socks are drawn now.
+- Lessons and the opening example use at most 9 socks, so they stay short.
+- Still weak: even or odd is still a choice of two flags (the pairs are made by hand, the word is picked). With 19 socks the heap is full.
+- ASK DEESHA: laundry-day-odd-or-even, is it fun or a bit too easy that one long sweep can make all the pairs at once?
+
+Row 4 is done. Every game played with check.py (full) and lesson.py, all OK. Pictures looked at: all rounds, misses, wins, opening example, lesson.
+For the lead: the shelf has to be built again (tags of hotel, clocktower and socks changed), and KIT.md still describes the three old worlds.

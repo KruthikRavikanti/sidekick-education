@@ -25829,12 +25829,12 @@
  },
  "socks": {
   "name": "Laundry Day",
-  "oneLine": "Hang the washing up in pairs and see if one sock is left alone, or deal it out fairly to two twins.",
+  "oneLine": "Pull socks together into pairs for penguins with cold feet, or throw them to caterpillar twins who grow a piece for every sock.",
   "actions": [
+   "drag",
    "group",
    "share",
-   "find",
-   "add-one"
+   "match"
   ],
   "models": [
    "equal-groups",
@@ -25851,6 +25851,8 @@
    "to-20"
   ],
   "places": [
+   "snow",
+   "farm-garden",
    "home"
   ],
   "moods": [
@@ -25860,16 +25862,18 @@
   "tone": "playful",
   "heroes": [
    "raccoon",
-   "twins"
+   "penguins with cold feet",
+   "caterpillar twins"
   ],
   "things": [
    "sock",
-   "washing line",
+   "flag",
    "laundry basket",
-   "glove",
-   "shoe"
+   "washing machine",
+   "ice water",
+   "butterfly"
   ],
-  "shows": "Even means everyone has a partner. Odd means one is left over.",
+  "shows": "Even means everyone has a partner, or two twins just as long. Odd means one is left over, and one foot stays cold.",
   "bestFor": "odd and even numbers, doubles, an even number as two equal parts",
   "notFor": "numbers over 20, sharing among three or more, skip-counting",
   "swap": {
@@ -25879,13 +25883,14 @@
   },
   "kinds": {
    "socks": {
-    "does": "Hang up 3 to 19 socks in pairs, then say if the number is even or odd.",
+    "does": "Pull 3 to 19 socks onto each other, two by two, until the penguins have them on. Then raise the flag: even, or odd when one foot stays cold.",
     "keys": [
      "socks"
     ],
     "actions": [
+     "drag",
      "group",
-     "find"
+     "match"
     ],
     "models": [
      "equal-groups",
@@ -25901,13 +25906,13 @@
     ]
    },
    "twins": {
-    "does": "Deal an even number of socks, 4 to 20, to two twins until both have the same.",
+    "does": "Throw an even number of socks, 4 to 20, up and down to two caterpillar twins until both are just as long.",
     "keys": [
      "twins"
     ],
     "actions": [
      "share",
-     "add-one"
+     "drag"
     ],
     "models": [
      "equal-groups",
