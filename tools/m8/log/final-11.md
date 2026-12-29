@@ -28,6 +28,7 @@ crashed in Hang the Drop, Rope Off and Call the Price. I saw it on the shared br
 - `play.mjs` can show a miss in the box called "win" and check.py still says OK. Look at the sheet of `shrink-ray-the-zero-hen`: the robot drags again after 20 ms, while the lens is still flying home, so every second drag is lost.
   I measured it: with 20 and 80 ms between two drags one is lost, from 150 ms on none is. No child is that fast, so **the game is fine**. But the tool should wait about 150 ms after a drag, and say FIX when the "win" picture is not a win.
   Other games with the same piece dragged twice may have the same wrong picture.
+- `save.sh` after a conflict: finish the rebase, then change one more line and run it again, because without a new change it says "nothing new" and does not push. And do not pipe it into `head`: that stops git halfway (my own mistake, nothing was lost).
 - `intro.mjs` stops at Egg Farm and Snail (no warm-up toy) and then films nothing after them. That is the tool, as FINAL2.md says.
 
 **Being rebuilt, so played but without a verdict:** egg-farm-fair-shares, snail-race-who-goes-furthest, space-junk-sort-keep-the-rule, story-stage-two-part-story, zip-line-rescue-how-long-a-rope, pizza-party-share-it-all,
