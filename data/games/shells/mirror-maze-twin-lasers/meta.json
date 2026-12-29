@@ -2,8 +2,8 @@
   "subskillId": "4.G.A.1-3",
   "title": "Mirror Maze: Twin Lasers",
   "emoji": "⭐",
-  "premise": "Turn the second laser. Make it parallel to the first, or make a square corner!",
-  "idea": "Parallel and perpendicular lines: one laser crosses the hall at a fixed lean and the child turns a second one, 15 degrees a tap, until the two are parallel or perpendicular. On a miss the beams are run on so the child sees them cross. Stopping when the lasers only look about right is the known slip.",
+  "premise": "Cubby's wagon only rolls when both rails lean the same way. Turn the second one until they do!",
+  "idea": "Parallel and perpendicular lines: one rail lies at a fixed lean and the child turns a second one, 15 degrees at a time. Cubby's wagon rolls only when the rails stay the same way apart; if not, they come together and it gets stuck. Perpendicular beams give four Cubbies four square corners. Stopping when the lines only look about right is the known slip.",
   "author": "claude-stand-in",
   "shell": "mirror"
 }

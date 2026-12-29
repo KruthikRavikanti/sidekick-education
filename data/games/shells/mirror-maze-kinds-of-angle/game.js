@@ -5,15 +5,15 @@ Sidekick.game(Sidekick.shell({
   shell: "mirror",
   title: "Mirror Maze: Kinds of Angle",
   emoji: "🌟",
-  premise: "Turn the laser to make the angle the light keeper asks for!",
+  premise: "Cubby is a square jelly between two beams of light. Turn one and see what it does to him!",
   outro: "Right is a square corner. Acute is smaller. Obtuse is wider.",
-  hint: "Use the dotted square corner to check.",
+  hint: "Look at Cubby. Squeezed is acute, square is right, leaning back is obtuse.",
   tag: "judges_by_the_look",
   rounds: [
     { beam: "right", trap: 75 },
     { beam: "acute", trap: 105 },
     { beam: "obtuse", trap: 75 },
     { beam: "acute", edge: true, trap: 90 },
-    { alt: [{ beam: "obtuse", edge: true, trap: 90 }, { beam: "acute", edge: true, trap: 90 }, { beam: "obtuse", edge: true, trap: 75 }, { beam: "perp", fixed: 150, trap: 75 }] },
+    { alt: [{ beam: "obtuse", edge: true, trap: 90 }, { beam: "acute", edge: true, trap: 90 }, { beam: "obtuse", edge: true, trap: 75 }, { beam: "acute", edge: true, trap: 105 }] },
   ],
 }));

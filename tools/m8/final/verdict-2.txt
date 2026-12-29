@@ -22,7 +22,7 @@ launch-line-proportional-or-not | FAB | One laser from the pad hits the crew or 
 level-editor-write-the-code | FAB | You write the rule, the platform moves, and the runner lands or drops.
 luge-run-photo-finish | FAB | Three cameras zoom into tenths, hundredths, thousandths. The photo has an uninvited seal.
 marching-band-one-for-every-mouse | GOOD | A lovely street and mice who hum without a trumpet. Loading is mostly +1 and +5.
-mirror-maze-twin-lasers | GOOD | Turn a laser until it is parallel. Clear, but the room is bare and the win is short.
+mirror-maze-twin-lasers | FAB | was GOOD, a wagon rolls on your rails, or gets stuck where they come together
 mystery-lunchbox-the-same-for-everyone | FAB | was MID, the child pulls boxes and treats onto one tray, and gulls that got none stare
 paint-roller-turn-after-turn | FAB | One turn is painted, where does turn 2 end? Flag on the road, then the wheel shows it. Later the child makes the wheel itself.
 pearl-divers-two-towers | FAB | Pearls rise in glass, and you put the crown on the greater tower.

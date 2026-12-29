@@ -17179,7 +17179,7 @@
  },
  "mirror": {
   "name": "Mirror Maze",
-  "oneLine": "Light the other half of a tile butterfly, or turn a laser until it makes the angle or lines asked for.",
+  "oneLine": "Turn a beam of light and see what it does to Cubby, a square jelly who gets squeezed or leans back; lay rails for his wagon; light a butterfly's other wing.",
   "actions": [
    "turn",
    "paint"
@@ -17199,25 +17199,29 @@
    "degrees"
   ],
   "places": [
-   "lab",
+   "castle-magic",
    "night"
   ],
   "moods": [
-   "mystery",
-   "calm"
+   "silly",
+   "wonder"
   ],
   "tone": "playful",
   "heroes": [
+   "Cubby the square jelly",
+   "glass butterfly",
    "light keeper"
   ],
   "things": [
-   "laser",
-   "mirror line",
+   "light beam",
+   "jelly",
+   "rail",
+   "wagon",
+   "crystal",
    "glass butterfly",
-   "gem",
-   "light tile"
+   "gem"
   ],
-  "shows": "Folded on the mirror line, both halves land on each other; angles are checked against a square corner.",
+  "shows": "Cubby is a square only at a square corner: smaller squeezes him, wider lets him lean back. Rails that are not parallel come together. Folded wings must match.",
   "bestFor": "kinds of angle, parallel and perpendicular lines, mirror halves",
   "notFor": "reading degrees, turns finer than 15 degrees, wings over 4 rows by 3 tiles",
   "swap": {
@@ -17227,7 +17231,7 @@
   },
   "kinds": {
    "wing": {
-    "does": "Half of a butterfly of 2 to 4 rows is lit. Tap tiles so the other half mirrors it.",
+    "does": "Half of a butterfly of 2 to 4 rows is lit. Sweep a finger over the glass so the other half mirrors it.",
     "keys": [
      "wing",
      "trap"
@@ -17247,7 +17251,7 @@
     ]
    },
    "parallel": {
-    "does": "One laser leans at a fixed angle. Turn a second one until the two are parallel.",
+    "does": "One rail leans at a fixed angle. Turn a second one until the two are parallel and Cubby's wagon can roll on both.",
     "keys": [
      "beam",
      "fixed",
@@ -17268,7 +17272,7 @@
     ]
    },
    "perp": {
-    "does": "One laser leans at a fixed angle. Turn a second one until they would cross at a square corner.",
+    "does": "One beam leans at a fixed angle. Turn a second one until they cross at four square corners.",
     "keys": [
      "beam",
      "fixed",
@@ -17289,7 +17293,7 @@
     ]
    },
    "right": {
-    "does": "Turn one of two rays from a point until they make a right angle.",
+    "does": "Turn one of two beams from a point until Cubby between them is a real square: a right angle.",
     "keys": [
      "beam",
      "trap"
@@ -17309,7 +17313,7 @@
     ]
    },
    "acute": {
-    "does": "Turn one ray to make any acute angle, or the biggest one with `edge`.",
+    "does": "Turn one beam to make any acute angle, or the biggest one with `edge`.",
     "keys": [
      "beam",
      "edge",
@@ -17330,7 +17334,7 @@
     ]
    },
    "obtuse": {
-    "does": "Turn one ray to make any obtuse angle, or the smallest one with `edge`.",
+    "does": "Turn one beam to make any obtuse angle, or the smallest one with `edge`.",
     "keys": [
      "beam",
      "edge",

@@ -22,7 +22,7 @@ laser-slice-round-glass | FAB | tilt a glass of water and the top becomes an ova
 level-editor-name-the-parts | GOOD | names hang on real boxes and coins; at heart it is matching words
 luge-run-build-the-hill | FAB | you build the hill with halfway on top, and rounding is the way down
 marching-band-floats-rows-and-jumps | GOOD | equal groups ride on floats and a shop wakes up; many taps
-mirror-maze-other-wing | GOOD | clear with almost no words; the lower part of the screen is empty
+mirror-maze-other-wing | GOOD | sweep light into the glass wing and she flaps off; still tiles on a grid
 mystery-lunchbox-open-the-boxes | FAB | was GOOD, a finger seats one gull for every treat; read 3x as 34 and 22 gulls stare at you
 paint-roller-one-full-turn | FAB | three pages now, then plant the flag where the hamster and the wheel will stop; nothing to type
 pearl-divers-line-them-up | FAB | big pearls, small pearls, and the line shows who has more

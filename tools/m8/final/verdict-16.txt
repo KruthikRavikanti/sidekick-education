@@ -19,7 +19,7 @@ laser-slice-boxes-and-pyramids | FAB | You turn light through real glass and the
 level-editor-mystery-number | GOOD | Your code runs for any number and the picture block does nothing: honest and clear
 loop-station-peel-the-tails | GOOD | Peeling two endless tails off is lovely; the tiles after it are a second job
 marching-band-every-rectangle | FAB | Every full rectangle is a photo, and a goose jumps into the ones that are not
-mirror-maze-kinds-of-angle | MID | One line on a bare wall, and the gem never really lights up. FAB if the beam hits things as it turns
+mirror-maze-kinds-of-angle | FAB | was MID, a square jelly sits in the angle: squeezed is acute, square is right, leaning back is obtuse
 pearl-divers-hungry-clams | FAB | Clams with faces eat exactly their number, 0 stays hungry and happy, and one burps
 pet-vote-two-votes-a-square | MID | Six plus and minus keys. FAB if the pets climb on each other two by two to make the bar
 podcast-poll-worth-asking | GOOD | Ten callers fall in one dull stack or all over the wall; quick and funny
