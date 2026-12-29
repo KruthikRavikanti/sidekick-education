@@ -34,3 +34,9 @@
 - Still weak: taking away (7/8 - 3/8) is part of the first skill, and this world only adds. The idea for it: a straw. The child sets how far a guest may drink, and the swimmer sinks with the smoothie.
 - ASK DEESHA: smoothie-bar-mix-two-sizes, does pulling the cord feel good, or would you rather grab the marks themselves?
 - For the lead, new text for `smoothie` in KIT.md: "Two glasses hold a pour each, a third one is empty, and the same marks run across all of them. The child pulls a cord to change the marks (halves to twelfths) until a mark lands on the top of both pours (the glasses smile), then hangs a swimmer on the mark where the top will be, and pours. Any marks that land on the top are right (3/6 for 1/2). In rounds 1 and 2 a pale picture shows where the pours will be (`see` on a round overrides this). Round keys: add, trap (`[marks, mark of the swimmer]`), see. Game key: bar ('sunny' or 'evening'). The game opens with a blender: pick a fruit, tap three times."
+
+## Row 12 is done
+- All six games were played again together after the last merge: check.py (full) 6 of 6, lesson.py 6 of 6. The shelf tests pass too when the shelf is made in memory from today's tags; the real `shelf.json` is left for the lead.
+- The numbers were also tried at their ends (8 cups of 9, 96 lemons in one order, 11/12 + 1/12, elevenths), and the robot is happy.
+- What no robot can tell: how these feel under a real finger on a real tablet. I only had pictures and a mouse.
+- `station-dispatcher-time-line`, `mile-markers-count-by-tens` and both Lemonade games had no line in the verdict files, so theirs are in `final/verdict-lift-12.txt`. The FAB in there is my own opinion of my own work, so a second pair of eyes would be good.
