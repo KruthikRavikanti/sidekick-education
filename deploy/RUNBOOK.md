@@ -58,6 +58,9 @@ uploads, Google client secrets, SMTP accounts or model keys into staging.
    email in production, and password recovery needs delivery even while new
    password signup is disabled. Set `PASSWORD_SIGNUP_ENABLED=true` only after
    SMTP delivery, verification and recovery have passed a real staging check.
+   To close the app to everyone but named people, set `ALLOWED_LOGIN_EMAILS` to
+   their emails, separated by commas. Anyone else gets a 404 and is recorded in
+   the `blocked_logins` table. Leave it unset to let anyone in.
 5. Approve child-data consent, privacy notices, provider terms, retention periods,
    deletion/export policy, and backup retention/off-site encryption. A Google
    login or parent PIN does not by itself implement parental consent. This
