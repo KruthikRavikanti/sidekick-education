@@ -81,3 +81,5 @@ Everybody who worked on the math worlds signs here when their work is done. Add 
   My favorite thing by a teammate: the giant in Giant Cake, Mouse Cake, whose whole head does not fit behind the table, so you believe at once that half of his cake is not half of yours.
 - **Tester 11**: I look twice, because the first time I only see what I expect. I built no world, I played 45 games to the end. What I like best of what I mended: at night the numbers under the train in Train Trip were dark on dark, and now a child can read where it stops.
   My favorite thing by a teammate: the lonely pigeon in One Take. You film the right second on another floor, and the photo comes out, and there is only her.
+- **Tester 16**: I take the last share, and I like to know why a thing went red before I call it the browser. I played 44 games and gave Mirror Maze new hands. What I like best of my own: Cubby, a square jelly who is only a square when the corner is.
+  My favorite thing by a teammate: the goose in Marching Band, who jumps into every photo where the last row is not full.

@@ -104,7 +104,8 @@
             s += dv; moved = true; wave += 1; shown = teach >= 2 ? s : 0; ask.set(askFor()); draw(); sound(dv > 0 ? 'pop' : 'tick');
           } })); };
           key('west', '◀ Slide', 27, 'Slide every digit one slot to the left', 1); key('east', 'Slide ▶', 73, 'Slide every digit one slot to the right', -1);
-          K.touch(stage, { x: 3, y: 48, w: 94, h: 50, z: 8, on: function () { return started() && !won; }, left: 'west', right: 'east' });
+          var grab = 0, held = 0; K.touch(stage, { x: 3, y: 56, w: 94, h: 34, z: 8, relative: true, on: function () { return started() && !won; }, start: function (p) { grab = p[0]; held = s; }, value: function () { return s; }, inc: 'west', dec: 'east',   // the digits follow the finger, slot by slot, as far as there are slots
+            want: function (x) { var n = held - Math.round((x - grab) / 12.5), lo = -3 - r.p.e, hi = 4 - r.p.m.length - r.p.e; return Math.max(lo, Math.min(hi, n)); } });
           var lamp = stage.sprite({ id: 'play', emoji: '💡', size: 12, x: 50, y: 100, z: 9, hidden: true, label: 'The zap lamp', tap: function (sp) {
             if (step !== 1) return; lit += 1; sp.pop(); sound('ding'); shown = lit % 2 ? 2 : -2; stage.burst(PX, 34, ['✨']);
             if (lit >= 3) { step = 2; shown = 0; sp.hide(); sp.el.classList.remove('lk-big'); feel('😍'); keys.forEach(function (q) { q.show(); }); digits.forEach(function (q) { q.show(); }); tagc.show(); goal.show(); ask.set(askFor()); if (made[index].started) made[index].started(); } draw();
@@ -121,7 +122,7 @@
             if (started()) {
               for (pw = 3; pw >= -3; pw--) {
                 out += '<rect x="' + (XS[pw] - 5.5) + '" y="10.5" width="11" height="15" rx="2" fill="#fffdf7" stroke="' + K.LINE + '" stroke-width=".45"/>';
-                if (lab) out += txt(XS[pw], 7.6, NAMES[pw], pw < -1 ? 2.3 : 2.7);
+                if (lab) out += txt(XS[pw], pw % 2 ? 8.8 : 5.2, NAMES[pw], 3.3);
                 if ((pw < e && pw >= 0) || (pw > top && pw <= 0)) out += txt(XS[pw], 21, '0', 7.4, '#7a6aa8', 0.9);     // zeros that hold the places
               }
               out += '<circle cx="55.5" cy="24" r="1.5" fill="' + INK + '"/>';
@@ -135,7 +136,7 @@
             var at = null;
             if (!solo && !won) {
               if (step === 0) at = [15, 113]; else if (step === 1) at = [56, 106];
-              else if (teach >= 2) { if (s !== r.k) at = [s < r.k ? 30 : 76, 113]; } else if (!moved) at = [50, 114];
+              else if (teach >= 2) { if (s !== r.k) at = [s < r.k ? 30 : 76, 113]; } else if (!moved) at = [XS[r.p.e + r.p.m.length - 1] + 3, 79];
             }
             if (at && !demo) { hand.show(); hand.moveTo(at[0], at[1]); } else hand.hide();
           };

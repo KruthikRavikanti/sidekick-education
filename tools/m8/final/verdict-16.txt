@@ -1,8 +1,8 @@
-aquarium-count-the-water | MID | Clear, but the hands press ×10 and 1. FAB if the child pours real water layer by layer and the fish swims in it
+aquarium-count-the-water | FAB | was MID (lifted by tester 15), every crab gets a cube and the ones you did not count stay empty in the back
 beat-lab-part-or-whole | GOOD | You press the record you ordered and hear the ratio go round; two keys do the work
 box-studio-half-size-cubes | GOOD | Real cubes fill the box and a thin empty strip says too big; keys more than hands
 camp-sticks-star-shapes | FAB | Draw from star to star, close the shape, and an animal made of light wakes up
-case-board-who-did-it | MID | Tap notes, tap a face, half the desk is empty. FAB if you pull red string from proof to suspect
+case-board-who-did-it | FAB | was MID (lifted by tester 15), you pull red string from the proof to the photo and the dog confesses
 clay-film-catch-the-twin | GOOD | A clay blob that needs two bodies in one frame: a function you can see; ends in two buttons
 coin-wash-penny-nickel-dime | FAB | You scrub mud with a worried face, hold a real glass over it, and Lincoln looks back
 cuckoo-village-hands-and-numbers | GOOD | Signs go back under their clocks; a sign that is off draws its own purple hands
@@ -12,7 +12,7 @@ expedition-over-the-ice | FAB | Crack a meter into 100 centimeters with one tap,
 ferry-dock-the-spyglass | GOOD | Tens on the pier, ones in the spyglass; the glass now sleeps until it is needed
 flag-shop-glitter-coat | FAB | Glitter sticks only to paint, so a part of a part is something you rub on
 glitch-hunt-prove-it | GOOD | Four rules move the tiles and none get lost; a lot to look at in round 1
-grow-lab-powers-of-ten | MID | Two slide keys do it all and the place names are tiny. FAB if the finger pulls the digits and the pet really grows
+grow-lab-powers-of-ten | GOOD | was MID, a finger pulls the digits slot by slot now; the lab is still plain. FAB if the pet broke the roof
 honey-hive-ten-to-hum | FAB | Pull a sticky comb of ten to a bear who cannot sleep; the ones never move
 ice-cream-truck-catch-up | GOOD | Four kids make only a sliver of a scoop: the slip in one look; vans are keys
 laser-slice-boxes-and-pyramids | FAB | You turn light through real glass and the cut face swings round to you
@@ -21,7 +21,7 @@ loop-station-peel-the-tails | GOOD | Peeling two endless tails off is lovely; th
 marching-band-every-rectangle | FAB | Every full rectangle is a photo, and a goose jumps into the ones that are not
 mirror-maze-kinds-of-angle | FAB | was MID, a square jelly sits in the angle: squeezed is acute, square is right, leaning back is obtuse
 pearl-divers-hungry-clams | FAB | Clams with faces eat exactly their number, 0 stays hungry and happy, and one burps
-pet-vote-two-votes-a-square | MID | Six plus and minus keys. FAB if the pets climb on each other two by two to make the bar
+pet-vote-two-votes-a-square | FAB | was MID (lifted by tester 15), two pets share a bench, so empty benches show a bar that is too tall
 podcast-poll-worth-asking | GOOD | Ten callers fall in one dull stack or all over the wall; quick and funny
 rooftop-run-plank-and-ladder | GOOD | Plank along, ladder up, and he runs exactly what you laid; two bars, small numbers
 shadow-puppets-hidden-blocks | GOOD | Look into the clay, stack what you see, and the lamp shows if it was true
