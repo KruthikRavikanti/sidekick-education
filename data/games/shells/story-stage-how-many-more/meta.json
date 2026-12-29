@@ -2,8 +2,8 @@
   "subskillId": "1.OA.A.1-3",
   "title": "Story Stage: How Many More?",
   "emoji": "🎭",
-  "premise": "Two kinds of puppets! Which ones have no partner?",
-  "idea": "Compare stories (how many more): two rows of puppets stand on a stage, and the child taps the ones with no partner so each gets a spotlight. The spotlights are the answer. After a miss the rows pair off and the ones left over bounce. Adding the two groups together is the known slip.",
+  "premise": "It is a dance! Whoever has no partner dances with a broom. How many brooms?",
+  "idea": "Compare stories (how many more): two kinds of puppets come to a dance. The child leads each one to a partner and brings a broom to everybody who has nobody left to dance with. The brooms are the answer. After a miss everybody pairs up and the brooms nobody needs fall down. Adding the two groups together is the known slip.",
   "author": "claude-stand-in",
   "shell": "stage"
 }

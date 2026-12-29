@@ -26645,15 +26645,16 @@
  },
  "stage": {
   "name": "Story Stage",
-  "oneLine": "The child acts out a tiny story with puppets, and the stage at the end is the answer.",
+  "oneLine": "Act a tiny story out with floppy puppets on strings: pull them out of the curtain, carry them down to the seats, or find everybody a partner for the dance.",
   "actions": [
-   "add-one",
-   "tap-each",
+   "slide",
+   "drag",
    "match"
   ],
   "models": [
    "counters",
-   "part-whole"
+   "part-whole",
+   "equation"
   ],
   "topics": [
    "word-problems",
@@ -26677,18 +26678,22 @@
   "heroes": [
    "frog puppet",
    "rabbit puppet",
-   "owl teacher"
+   "owl who tells the story"
   ],
   "things": [
-   "puppet",
-   "stage",
+   "puppet on strings",
    "red curtain",
-   "spotlight",
+   "theater seats",
+   "popcorn",
+   "top hat",
+   "broom",
+   "barrel of brooms",
+   "mirror ball",
    "rose",
-   "wooden floor"
+   "stage steps"
   ],
-  "shows": "Coming in makes more, going away makes fewer, and who has no partner is how many more.",
-  "bestFor": "one-step and two-step add and take away stories, how many more",
+  "shows": "Newcomers in yellow come in and make more, others go down to the seats and leave fewer, and whoever dances with a broom is how many more.",
+  "bestFor": "one-step and two-step add and take away stories, put together, how many more",
   "notFor": "over 20 puppets, comparing rows over 8, missing start or change, multiplying",
   "swap": {
    "numbers": true,
@@ -26697,17 +26702,19 @@
   },
   "kinds": {
    "acts": {
-    "does": "Bring puppets in or send them off, one or two story lines long (0 to 20 on stage at any time).",
+    "does": "Pull puppets out of the curtain hand in hand, or carry them down to the seats, one or two story parts long (0 to 20 on stage at any time). Hats fall for the right number at the end.",
     "keys": [
      "acts",
      "trap"
     ],
     "actions": [
-     "add-one"
+     "slide",
+     "drag"
     ],
     "models": [
      "counters",
-     "part-whole"
+     "part-whole",
+     "equation"
     ],
     "topics": [
      "word-problems",
@@ -26721,17 +26728,18 @@
     ]
    },
    "more": {
-    "does": "Two rows of puppets: put a spotlight on everyone without a partner (up to 8 in a row).",
+    "does": "A dance with two kinds of puppets: lead each one to a partner and bring a broom to everybody who has none (up to 8 in a row).",
     "keys": [
      "more",
      "trap"
     ],
     "actions": [
-     "tap-each",
+     "drag",
      "match"
     ],
     "models": [
-     "counters"
+     "counters",
+     "equation"
     ],
     "topics": [
      "word-problems",

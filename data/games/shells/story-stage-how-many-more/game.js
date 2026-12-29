@@ -1,12 +1,12 @@
 // Story Stage: How Many More?. Skill 1.OA.A.1-3.
-// "How many more" stories, played by putting a spotlight on every puppet that has no partner.
+// "How many more" stories, played as a dance: every puppet that has no partner gets a broom.
 // Adding the two groups (6 frogs, 4 rabbits, "10 more") is the known slip.
 Sidekick.game(Sidekick.shell({
   shell: "stage",
   title: "Story Stage: How Many More?",
   emoji: "🎭",
-  premise: "Two kinds of puppets! Which ones have no partner?",
-  outro: "More means the ones with no partner.",
+  premise: "It is a dance! Whoever has no partner dances with a broom. How many brooms?",
+  outro: "More means the ones with no partner. Those are the brooms.",
   hint: "Give each one in the top row a partner below. Who is left?",
   tag: "adds_to_compare",
   rounds: [

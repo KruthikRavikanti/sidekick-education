@@ -109,7 +109,7 @@
         if (r.path) { v = slip ? r.trap : r.go; n = live ? live.n : 0; t = Math.floor(v / 10); h = v % 10; if (v === 100) t = 10; if (Math.floor(n / 10) !== t) out.push({ drag: 'nose', toXY: [PX(t * 10 + n % 10), 43] }); if (n % 10 !== h) out.push({ drag: 'nose2', toXY: [LX(h), 79] }); return out; }
         // the slip reads the digits as a whole number: 0.25 is 25, 0.5 is only 5. Places that are nearly the same are pulled apart a little
         n = r.vals.length; var seen = slip ? r.vals.map(function (q, k) { return (+fmt(q).slice(2) || 100) + k / 10; }) : r.vals.slice(), sorted = function (l) { return l.slice().sort(function (x, y) { return x - y; }); }; if (slip && rank(seen).first !== r.trap) { seen = r.vals.slice(); seen[r.trap] = 200; }
-        v = slip ? seen.map(function (q) { return [12, 30, 52, 80][sorted(seen).indexOf(q) + 4 - n]; }) : seen; if (!slip) sorted(seen).reduce(function (was, q) { var to = Math.max(q, was + 4); v[r.vals.indexOf(q)] = to; return to; }, 1);
+        v = slip ? seen.map(function (q) { return [12, 30, 52, 80][sorted(seen).indexOf(q) + 4 - n]; }) : seen; if (!slip) { var up = sorted(seen), was = 1; up = up.map(function (q) { was = Math.max(q, was + 4); return was; }); for (var j = n - 1, most = 100; j >= 0; j--) { most = Math.min(up[j], most); v[r.vals.indexOf(sorted(r.vals)[j])] = most; most -= 4; } }
         for (var i = 0; i < n; i++) out.push({ drag: 'n' + (i + 1), toXY: [RX(v[i]), lane(i, n) - 4] }); return out;
       },
       check: function (r, d) { return r.path ? d.n === r.go : d.first === r.win && (!r.ends || d.last === r.lose); }, trap: function (r, d) { return r.path ? d.n === r.trap : d.first === r.trap; },
@@ -131,6 +131,8 @@
   /* ---- where things are. The path: ten stones from x 12 to 92. The glass: ten pebbles from x 20 to 92 */
   var PX = function (n) { return 12 + n * 0.8; }, LX = function (h) { return 20 + h * 7.2; }, Y1 = 47.5, Y2 = 88, S1 = 1, S2 = 1.62;
   var RX = function (n) { return 33 + n * 0.59; }, lane = function (i, n) { return n > 3 ? 40.5 + i * 17.8 : 44 + i * 23; }, rank = function (v) { var a = v.slice().sort(function (x, y) { return x - y; }), n = a.length, all = a[1] > 0; return { first: all && a[n - 1] > a[n - 2] ? v.indexOf(a[n - 1]) : -1, last: all && a[0] < a[1] ? v.indexOf(a[0]) : -1 }; };
+  // the main button in the picture. In a lesson it shows as soon as there is something to check, so the hand has something to press
+  var press = function (X, at, t, on) { X.go(at, t); var b = X.demo && X.stage.game && X.stage.game.checkButton; if (b) b.style.display = on ? 'block' : ''; };
   // a clock for one movement; it stops when another one starts (job changes)
   var mover = function (X) { var me = { job: 0 }; me.run = function (ms, step, done) { var mine = me.job; if (fx.calm) { step(1); if (done) done(); return; } var t0 = null, tick = function (t) { if (!X.stage.el.isConnected || mine !== me.job) return; if (t0 == null) t0 = t; var k = Math.min(1, (t - t0) / ms); step(k); if (k < 1) window.requestAnimationFrame(tick); else if (done) done(); }; window.requestAnimationFrame(tick); }; me.wait = function (ms, fn) { var mine = me.job; X.sk.after(ms, function () { if (mine === me.job && X.stage.el.isConnected) fn(); }); }; return me; };
   // a nose to hold: a sprite that can be dragged anywhere, and a stretch of path under it that calls the nose over. on: pull(x, y), drop(), key(-1 or 1)
@@ -211,7 +213,7 @@
         if (ate && ate < 4) { s += '<g>' + D.pic('🥬', PX(r.go) + 4, Y1 - 3.8, 8 - ate * 1.9) + '</g><g>' + D.pic('🥬', LX(r.go - a) + (r.go - a > 8 ? -2 : 7), Y2 - 7, 17 - ate * 4) + '</g>'; }
         s += D.path('M1 118q14 -5 30 -1.500t18 -1q-6 6 -20 6.500t-28 -4z', '#6fbc52', 'stroke="#4f9a3c" stroke-width=".5"') + D.path('M2 118q22 -2 46 -2.500', 'none', 'stroke="#4f9a3c" stroke-width=".5"');
         if (X.memo.fly === 2) s += '<g class="k-bob">' + D.pic('🦋', r.go > 50 ? 24 : 76, 36, 17) + '</g>'; if (!X.memo.fly) s += wiggly(8, 118.4, fat(), X.won() ? 'chew' : 'happy');
-        FRONT.set(s); show(); place(); X.go([73, 113, 46, 13], 'Munch!');
+        FRONT.set(s); show(); place(); press(X, [73, 113, 46, 13], 'Munch!', d.moved);
       },
       point: function () {
         var t = Math.floor(r.go / 10), h = r.go % 10, n = d.n, T = Math.floor(n / 10), H = n % 10, go = swing % 2; if (X.teach < 2 && d.moved || top.held() || low.held()) return null;
@@ -274,7 +276,7 @@
         if (!ran && d.moved) { if (d.first >= 0) s += hang(X.pick(), d.first, d.at[d.first]); if (r.ends && d.last >= 0) s += hang('🛏️', d.last, d.at[d.last]); }
         if (end) { s += hang(X.pick(), r.win, r.vals[r.win], 9); if (r.ends) s += hang('🛏️', r.lose, r.vals[r.lose], 8); }
         for (i = 0; i <= (X.memo.fans || 0); i++) s += '<g class="k-bob" style="animation-delay:-' + f(i * 0.37) + 's;animation-duration:' + (ran ? '.5s' : '2.4s') + '">' + D.pic(FANS[i % 6], 6.500 + i * 7.6, 115.500 - (i % 2) * 1.500, 7) + '</g>';
-        FRONT.set(s); show(); place(); X.go([73, 113.5, 46, 12], 'Race!');
+        FRONT.set(s); show(); place(); press(X, [73, 113.5, 46, 12], 'Race!', d.moved);
       },
       point: function () { if (ran || R.some(function (o) { return o.nose.held(); })) return null; var i, k = -1; for (i = 0; i < n && k < 0; i++) if (!d.at[i]) k = i; if (k < 0 || X.teach < 2 && k > 0) return null; return [RX(0) + (swing % 2 ? (X.teach >= 2 ? r.vals[k] * 0.59 : 14) : 0), R[k].y - 3]; },
       picked: function () { sound('pop'); fx.boom(st, 'spark', 50, 60, { n: 14 }); },
