@@ -2313,10 +2313,11 @@
  },
  "burger": {
   "name": "Paragraph Burger",
-  "oneLine": "Tap the sentence cards that belong under the top bun and each one becomes a filling.",
+  "oneLine": "Drag sentences on food into the burger: the bun rides up, and what does not belong jumps out alive.",
   "actions": [
+   "drag",
    "sort",
-   "find"
+   "stack"
   ],
   "models": [
    "text"
@@ -2337,17 +2338,17 @@
   ],
   "tone": "playful",
   "heroes": [
-   "cook",
-   "hungry customer"
+   "hungry monster",
+   "cook"
   ],
   "things": [
    "burger",
    "bun",
-   "filling",
-   "sentence card",
-   "grill"
+   "food with a sentence on it",
+   "cutting board",
+   "frying pan"
   ],
-  "shows": "A sentence can be true and still not belong: it must be a reason for the bun, or about its topic.",
+  "shows": "A sentence can be true and still not belong: it must be a reason for the bun, or about its topic. The full burger reads like a paragraph.",
   "bestFor": "reasons for an opinion, facts that stay on one topic",
   "notFor": "long texts, putting sentences in order, more than 6 cards, any math",
   "swap": {
@@ -2357,7 +2358,7 @@
   },
   "kinds": {
    "only": {
-    "does": "Without `kind`: the bun is an opinion. Tap the 2 to 4 cards, of 5 or 6, that are reasons for it.",
+    "does": "Without `kind`: the bun is an opinion. Drag in the 2 to 4 cards, of 5 or 6, that are reasons for it. The word \"because\" hangs under the bun.",
     "keys": [
      "top",
      "cards",
@@ -2365,8 +2366,8 @@
      "trap"
     ],
     "actions": [
-     "sort",
-     "find"
+     "drag",
+     "sort"
     ],
     "models": [
      "text"
@@ -2379,7 +2380,7 @@
     ]
    },
    "facts": {
-    "does": "The bun is a topic. Tap the 2 to 4 cards, of 5 or 6, that are facts about it.",
+    "does": "The bun is a topic. Drag in the 2 to 4 cards, of 5 or 6, that are facts about it.",
     "keys": [
      "kind",
      "top",
@@ -2388,8 +2389,8 @@
      "trap"
     ],
     "actions": [
-     "sort",
-     "find"
+     "drag",
+     "sort"
     ],
     "models": [
      "text"

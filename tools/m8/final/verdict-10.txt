@@ -22,7 +22,7 @@ lighthouse-open-the-light | FAB | Grandpa's light slides over yours. Longer neve
 marble-mayhem-every-marble-home | FAB | One gate suits one marble, the cat gets the others.
 melon-ninja-whole-again | FAB | Close the melon and it opens its eyes. An open one drips.
 neon-tiles-shorter-signs | FAB | Drag tubes together, zap opposites, and the sign writes itself shorter.
-paragraph-burger-stick-to-the-topic | MID | Tap the right cards: a quiz. FAB: drag food in, and a frog hops out.
+paragraph-burger-stick-to-the-topic | FAB | was MID. You stack the paragraph yourself, and a frog jumps out of the owl burger.
 penguin-slide-lunch-on-the-ice | FAB | One swipe, one penguin. Who swims away gets no fish.
 power-bank-the-converter | GOOD | 10% of what, seen on a strip. Two jobs and four small step keys.
 robot-reader-stop-or-ask | MID | Word cards on an empty table. FAB if the robot acts out every mark.

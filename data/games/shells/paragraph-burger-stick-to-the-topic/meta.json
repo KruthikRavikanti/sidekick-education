@@ -3,7 +3,7 @@
   "title": "Paragraph Burger: Stick to the Topic",
   "emoji": "🐻",
   "premise": "The top bun is a topic! Add only the facts about it.",
-  "idea": "Facts that develop one topic: the top bun names a topic and the child taps only the fact cards about it. A fact about something else slides out when the burger is served. Adding a fact about a different thing is the known slip.",
+  "idea": "Facts that develop one topic: the top bun names a topic and the child drags only the food that tells about it into the burger, until the burger reads like a paragraph. A fact about something else comes alive and jumps out when the burger is served. Adding a fact about a different thing is the known slip.",
   "author": "claude-stand-in",
   "shell": "burger"
 }
