@@ -1,6 +1,6 @@
 # Final test, share 9 of 16 (tester 9)
 
-**45 of 45 clean on the first run**, no FIX at all. I looked at the picture sheet and the opening of the 31 games whose worlds nobody was rebuilding. Verdicts: 18 FAB, 10 GOOD, 3 MID. After the lift below: 19, 10 and 2.
+**45 of 45 clean on the first run**, no FIX at all, and 45 of 45 clean again at the end with everybody's mends and lifts merged in. I looked at the picture sheet and the opening of the 31 games whose worlds nobody was rebuilding. Verdicts: 18 FAB, 10 GOOD, 3 MID. After the lift below: 19, 10 and 2.
 14 of my 45 have no verdict from me, because their worlds are being rebuilt or made clearer: duel, dragon, freethrow, jelly, movers, pizza, ridegate, munch, staircastle, trackmeet, wand, and from the 6:23 PM list drive, vending and stage.
 
 ## Lifted: Capsule Machine, Fair Slices (was MID, four plus and minus keys)
