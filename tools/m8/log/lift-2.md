@@ -16,3 +16,14 @@
 - In "name" rounds the bib shows only the word. Tapping the bib peeks, as before. It uses `K.build` now, so lessons, sister rounds and streaks come from the common frame. All five game.js files as they were.
 - **Still weak:** after a miss the spat shapes are back on their plates, so a second "Munch!" can win without a new idea (it was like that before). Six faces are drawn; any other emoji a game asks for gets a purple monster with that emoji on its head, which I have not seen in a real game.
 - FEEL: shape-muncher-any-way-up, is the burp funny or one burp too many after five rounds?
+
+## Pizza Party (share-it-all, fractions-are-division, how-many-pizzas, one-slice-each)
+- **The hands now:** three jobs, three gestures. *Share:* roll a pizza wheel along the rim (the wider the turn, the fewer slices), cut, then pull the pan past the friends: everyone it passes takes one slice. *How many pizzas:* pull a long paddle out of the oven. *How many friends:* pull a line of friends in through the door by the first one's hand.
+- **To scale:** big pizza, small pizzas, slices and plates. The slices lie together on the plate, so 3 slices of 1/5 are 3/5 of a pizza to look at, and 5/4 is a whole one and a quarter.
+- **The slip:** a gull steals what is left over. A friend who has less cries and looks at the others. After a win there is a disco with the sum on the wall, and the gull sits on the tower of empty boxes, which grows every round.
+- Any fair way is still right (cut in 8 for 4 friends). I also played odd slips that no game uses yet ([2, 1], [1, 1], 13 friends for 12 slices).
+- **Still weak:** 7 and 8 slices are close together on the rim (the label and the snap help). In "how many pizzas" the solo round is one pull, so the thinking is in the head and on the plates, not in the fingers.
+- FEEL: pizza-party-share-it-all, is it clear that the pan has to go PAST the friends, or do you want to drop it on one?
+
+## For the lead
+- `KIT.md` still describes the old hands of blockzoo, munch and pizza (tap a key, tap a plate, + cut). The round keys are the same. save.sh does not take KIT.md, so I left it.

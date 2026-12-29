@@ -26,7 +26,7 @@ moving-day-pack-ten | MID | Packing ten is right, but dials give the answer. FAB
 neon-tiles-flip-the-box | FAB | The beam passes, every tile flips its sign, nobody forgets the second one
 paper-snowflakes-thread-the-lines | FAB | The paper folds on your thread, and four true folds turn into lace
 penguin-pool-tiles-under-the-snow | GOOD | Rows go in, penguins jump in; hands press one key
-pizza-party-fractions-are-division | MID | Two pairs of plus and minus. FAB if slices were carried to each friend
+pizza-party-fractions-are-division | FAB | was MID, roll the wheel for a fifth, pull the pan past five friends
 power-bank-pack-it-to-answer | GOOD | Same parts packed another way tell another story; real packing
 ride-gate-light-the-track | GOOD | Riders light up when they may ride; round 1 is only the post, round 2 adds the ring, round 3 the light
 robot-reader-big-letters | MID | Words on an empty table. FAB if the robot read your sentence funny when it is off

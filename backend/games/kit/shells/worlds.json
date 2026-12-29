@@ -19775,11 +19775,12 @@
  },
  "pizza": {
   "name": "Pizza Party",
-  "oneLine": "Cut pizzas, deal the slices to friends, and see if everyone gets the same with nothing left over.",
+  "oneLine": "Roll the wheel to cut the pizzas, pull the pan past your friends, and leave no slice for the gull.",
   "actions": [
    "split",
    "share",
-   "add-one"
+   "drag",
+   "slide"
   ],
   "models": [
    "fraction-pieces",
@@ -19798,7 +19799,8 @@
   ],
   "places": [
    "kitchen-food",
-   "party"
+   "party",
+   "sea"
   ],
   "moods": [
    "cozy",
@@ -19806,16 +19808,19 @@
   ],
   "tone": "playful",
   "heroes": [
-   "friends at a party",
-   "a pizza cook"
+   "hungry little monsters",
+   "a tomato cook"
   ],
   "things": [
    "pizza",
+   "pizza wheel",
    "pizza slice",
+   "pan",
    "plate",
-   "table",
-   "topping",
-   "dough"
+   "oven",
+   "line of friends",
+   "gull",
+   "disco ball"
   ],
   "shows": "3 pizzas for 4 friends is 3/4 each: a fraction is a division you can eat.",
   "bestFor": "fractions as fair shares, a fraction of many, and dividing by a unit fraction",
@@ -19827,7 +19832,7 @@
   },
   "kinds": {
    "share": {
-    "does": "Set the cuts for each pizza and the slices for each friend so that 1 to 5 pizzas are shared fairly by 2 to 8 friends.",
+    "does": "Roll the pizza wheel to cut 1 to 5 pizzas into equal slices, then pull the pan past 2 to 8 friends so everyone gets the same and nothing is left.",
     "keys": [
      "share",
      "trap"
@@ -19835,7 +19840,7 @@
     "actions": [
      "split",
      "share",
-     "add-one"
+     "drag"
     ],
     "models": [
      "fraction-pieces",
@@ -19851,13 +19856,14 @@
     ]
    },
    "eat": {
-    "does": "Every friend eats the same fraction of a pizza. Order just enough pizzas, a whole number up to 10.",
+    "does": "Every friend eats the same fraction of a pizza. Pull just enough pizzas out of the oven, a whole number up to 10.",
     "keys": [
      "eat",
      "trap"
     ],
     "actions": [
-     "add-one"
+     "slide",
+     "share"
     ],
     "models": [
      "fraction-pieces",
@@ -19874,13 +19880,14 @@
     ]
    },
    "feed": {
-    "does": "Pizzas are cut in equal slices, one slice each. Say how many friends can eat, up to 16.",
+    "does": "Pizzas are cut in equal slices, one slice each. Pull in a line of friends, one for every slice, up to 16.",
     "keys": [
      "feed",
      "trap"
     ],
     "actions": [
-     "add-one"
+     "slide",
+     "share"
     ],
     "models": [
      "fraction-pieces",
