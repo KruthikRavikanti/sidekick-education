@@ -1,13 +1,13 @@
 // Sticker Shop: Two Piles. Skill 4.NBT.B.5-3.
-// Partial products: the strips pile is sheets x tens, the singles pile is sheets x ones, and the two join.
+// Partial products: one row holds the strips for all cows (cows x tens), one the singles (cows x ones), and the two join.
 // Multiplying only the tens (4 x 23 as 80 + 3) is the known slip.
 Sidekick.game(Sidekick.shell({
   shell: "stickers",
   title: "Sticker Shop: Two Piles",
   emoji: "🌈",
-  premise: "Make a pile of strips and a pile of singles for all the sheets!",
-  outro: "Two piles, then join them. 80 and 12 make 92.",
-  hint: "How many strips on one sheet? Add them for every sheet. Then do the singles.",
+  premise: "The cows lost their spots! Pull out one row of strips and one row of singles. Then the two rows join.",
+  outro: "Two rows, then join them. 80 and 12 make 92.",
+  hint: "How many strips on one cow? Pull out that many for every cow. Then the singles.",
   tag: "times_one_part_only",
   rounds: [
     { sheets: [3, 14], parts: true, trap: 34 },

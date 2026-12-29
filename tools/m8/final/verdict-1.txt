@@ -37,7 +37,7 @@ sky-writer-hang-the-number | FAB | a 6 flag turned around is a 9
 snake-salon-the-extra-scarf | FAB | the scarf is the difference, knitted on the spot
 speedrun-plank-the-crack | GOOD | planks to scale and a real fall; one tap can win a round
 stained-glass-name-the-pane | FAB | stamp copies until the window is full, then the name makes sense
-sticker-shop-two-piles | MID | press 10 and press 1; FAB: let the strips fly out of the sheets
+sticker-shop-two-piles | FAB | was MID, pull strips and singles off the rolls for cows who lost their spots
 storybook-tortoise-and-hare | MID | good reading, but it is picking sentences; not one of the math worlds
 teach-bobo-squares-too | FAB | the child is the teacher, and mixed-up ideas pop
 tiny-house-real-size | FAB | was MID, carry the plan upstairs, lay it end to end, and the real thing is built

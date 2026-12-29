@@ -2,8 +2,8 @@
   "subskillId": "4.NBT.B.5-3",
   "title": "Sticker Shop: Two Piles",
   "emoji": "🌈",
-  "premise": "Make a pile of strips and a pile of singles for all the sheets!",
-  "idea": "Partial products tied to a picture: the child builds two piles for a row of equal sheets, one of strips (4 lots of 20) and one of singles (4 lots of 3), and the box reads 80 + 12 until a win joins them into 92. On a miss the box is shared over the sheets. Multiplying only one part (4 x 23 as 80 + 3) is the known slip.",
+  "premise": "The cows lost their spots! Pull out one row of strips and one row of singles. Then the two rows join.",
+  "idea": "Partial products tied to a picture. Every cow wants the same stickers, such as 2 strips of ten and 3 singles. The child pulls the strips for all cows off one roll (4 lots of 20) and the singles for all cows off another (4 lots of 3), and the label reads 80 + 12 until a win snaps the rows together into 92. Pulling the singles for only one cow (80 + 3) is the known slip, and then the other cows shiver with bald patches.",
   "author": "claude-stand-in",
   "shell": "stickers"
 }

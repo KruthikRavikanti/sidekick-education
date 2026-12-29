@@ -27292,9 +27292,10 @@
  },
  "stickers": {
   "name": "Sticker Shop",
-  "oneLine": "Pack a box with hundreds, strips of ten and single stickers, enough for a row of equal sheets.",
+  "oneLine": "The cows lost their spots. Pull strips of ten and single stickers off the rolls, enough for every cow.",
   "actions": [
-   "add-one",
+   "slide",
+   "drag",
    "build"
   ],
   "models": [
@@ -27310,25 +27311,33 @@
    "to-1000"
   ],
   "places": [
-   "shop-market"
+   "farm-garden",
+   "shop-market",
+   "animals"
   ],
   "moods": [
+   "silly",
    "cozy"
   ],
   "tone": "playful",
   "heroes": [
-   "a sticker maker"
+   "cow",
+   "a sticker maker",
+   "pig"
   ],
   "things": [
-   "sticker sheet",
+   "cow without spots",
+   "roll of stickers",
    "strip of ten",
-   "square of a hundred",
+   "sheet of a hundred",
    "single sticker",
-   "box"
+   "cutting mat",
+   "sticker album",
+   "bath tub"
   ],
-  "shows": "Ten singles snap into a strip, so carrying a ten can be seen.",
+  "shows": "Every cow gets the same strips and singles, and ten singles snap into one more strip.",
   "bestFor": "one digit times two or three digits with place value",
-  "notFor": "two-digit times two-digit, more than 6 sheets, products over 999, decimals",
+  "notFor": "two-digit times two-digit, more than 6 cows, products over 999, decimals",
   "swap": {
    "numbers": true,
    "story": true,
@@ -27336,14 +27345,15 @@
   },
   "kinds": {
    "parts": {
-    "does": "Keep two piles apart, strips and singles, so 4 × 23 is seen as 80 + 12.",
+    "does": "Pull a row of strips and a row of singles for all cows, so 4 × 23 is seen as 80 + 12.",
     "keys": [
      "sheets",
      "parts",
      "trap"
     ],
     "actions": [
-     "add-one",
+     "slide",
+     "drag",
      "build"
     ],
     "models": [
@@ -27360,13 +27370,14 @@
     ]
    },
    "sheets": {
-    "does": "Add hundreds, tens and ones until the box holds 2 to 6 sheets of 11 to 399.",
+    "does": "Pull hundreds, strips and singles off the rolls until 2 to 6 cows can have 11 to 399 stickers each.",
     "keys": [
      "sheets",
      "trap"
     ],
     "actions": [
-     "add-one",
+     "slide",
+     "drag",
      "build"
     ],
     "models": [
