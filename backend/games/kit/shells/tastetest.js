@@ -34,10 +34,10 @@
   (function () { var r = rng(41), i, a, q, ord = [4, 5, 3, 6, 2, 7, 1, 8, 0, 9], l = []; for (i = 0; i < N; i++) SPOTS.pot.push([15.2 + ord[i % 10] * 5 + (r() - 0.5) * 1.6, 52 + Math.floor(i / 10) * 5.5 + (r() - 0.5) * 1.8]);
     for (i = 0; i < N; i++) { a = i * 2.39996; q = 21.5 * Math.sqrt((i + 0.5) / N); l.push([37 + q * Math.cos(a), 58 + q * Math.sin(a)]); } SPOTS.drum = l.sort(function (u, v) { return v[1] - u[1]; });
     for (i = 0; i < N; i++) { a = Math.floor(i / 12); q = i % 12; SPOTS.line.push([a % 2 ? 63 - q * 4.7 : 11.300 + q * 4.7, 86 - a * 10.2]); } })();
-  function mixes(o) { // find a mixing that is honest: layered at first, close to the whole after 3 stirs
+  function mixes(o) { // find a mixing that is honest: layered at first, close to the whole after 3 stirs, and right on it for the small sample at stir 3
     var g, best = null, na = o.A, t = na / N, share = function (l, n) { var c = 0, i; for (i = 0; i < n; i++) if (l[i] < na) c += 1; return c / n; };
     for (g = 3; g < 4000 && !best; g++) { var r = rng(g * 77 + na), l = [], all, m, k, i, j, x, ok = true; for (i = 0; i < N; i++) l.push(i); all = [l.slice()]; for (m = 1; m <= 6; m++) { for (k = 0; k < (m === 1 ? 18 : 44); k++) { i = Math.floor(r() * N); j = Math.floor(r() * N); x = l[i]; l[i] = l[j]; l[j] = x; } all.push(l.slice()); }
-      [o.small[1], o.big[1]].forEach(function (n) { if (share(all[0], n) < t + 0.25 || share(all[1], n) < t + 0.15) ok = false; for (m = 3; m <= 6; m++) if (Math.abs(share(all[m], n) - t) > (n < 8 ? 0.13 : 0.101)) ok = false; }); if (share(all[2], o.small[1]) < t + 0.12) ok = false; if (ok) best = all; }
+      [o.small[1], o.big[1]].forEach(function (n) { if (share(all[0], n) < t + 0.25 || share(all[1], n) < t + 0.15) ok = false; for (m = 3; m <= 6; m++) if (Math.abs(share(all[m], n) - t) > (n < 8 ? 0.13 : 0.101)) ok = false; }); if (share(all[2], o.small[1]) < t + 0.12 || Math.abs(share(all[3], o.small[1]) - t) > 0.051) ok = false; if (ok) best = all; }
     return best;
   }
 
@@ -254,6 +254,7 @@
     var of = function (G) { return KIND[G.r.kind]; };
     return K.build('tastetest', spec, {
       picks: ['🌶️', '🍄', '🥕', '🧅', '🌽', '🌿'], pickKey: 'spices', pickLabel: 'Make this the secret ingredient', lines: ['Pick a secret ingredient.', 'Drop it in. Tap the pot 3 times.'], intro: 'Pick a secret ingredient. Then warm up the pot.', emoji: '🥄', done: 'The whole school is fed.', last: 'Last pot. No help this time.', askSize: 3.9, cheerAt: [50, 60],
+      like: function (r) { return r.kind === 'stir' ? 'stir ' + r.thing : r.kind; },   // a pot is shown with a pot, not with a drum of names
       read: function (o, n) { if (!KIND[o.kind]) fail('tastetest', n + ' needs a `kind`: table, stir, scale, net or marked'); var r = KIND[o.kind].read(o, n); r.kind = o.kind; return r; },
       data: function (G) { return of(G).data(G.r); }, say: function (G) { return of(G).say(G.r); }, ask: function (G) { return of(G).ask(G.r, G.o); }, action: function (G) { return of(G).action; }, win: function (G) { return of(G).win(G.r, G.o); }, why: function (G) { return of(G).why(G.r); }, steps: function (G, slip) { return of(G).steps(G.r, slip); },
       how: function (G) { return HOW[G.r.kind](G.r); },

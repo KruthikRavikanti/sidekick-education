@@ -57,6 +57,7 @@
     return K.build('wizardkitchen', spec, {
       picks: ['🍄', '⭐', '🌶️', '🍋', '🫐', '🥕'], pickKey: 'herbs', pickLabel: 'Cook with this', lines: ['Pick a secret ingredient!', 'Stir the pot! Tap it 3 times!'], intro: 'Pick a secret ingredient. Then stir the pot!',
       host: '🍲', hostLabel: 'Soup, the wizard\'s cat', emoji: '🍲', done: 'The feast is ready!', last: 'Last recipe. You can do it!', askSize: 4.2, cheerAt: [50, 32],
+      like: function (r) { return r.kind + (r.rope ? ' rope' : '') + (r.kind === 'lift' ? (r.down ? ' down' : ' up') : ''); },   // a lift is shown with a lift, a well with a well
       read: function (o, name) {
         var bad = function (t) { fail('wizardkitchen', name + ' ' + t); }, u = o.unit || [], r = { trap: o.trap, a: u[0], b: u[1] }, down = PER[u[0] + ' ' + u[1]], up = PER[u[1] + ' ' + u[0]]; if (!down && !up) bad('needs `unit`: two units this kitchen knows, such as [\'ft\', \'in\']'); r.per = down || up; r.down = !!down;
         if (o.zap) { r.kind = 'zap'; r.n = o.zap; if (!down || !int(r.n, 2, 5) || [10, 100, 1000].indexOf(r.per) < 0) bad('`zap` is 2 to 5 big metric units'); if (r.trap == null) r.trap = r.per === 10 ? 100 : 10; if ([10, 100, 1000].indexOf(r.trap) < 0 || r.trap === r.per) bad('needs a `trap` wand: 10, 100 or 1000'); r.ans = r.n * r.per; }

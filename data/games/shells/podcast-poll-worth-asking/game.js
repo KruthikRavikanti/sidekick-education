@@ -15,6 +15,7 @@ Sidekick.game(Sidekick.shell({
     { kind: "load", tapes: [["How old is the mayor today?", "52"], ["What shoe size does each caller wear?"], ["How many inches are in a foot?", "12"], ["How many minutes did each caller wait?"]], trap: [0, 2] },
     { alt: [
       { kind: "build", what: ["How old", "How tall"], who: ["is this tree?", "is the oldest oak here?", "are the trees in our park?", "was this tree in May?"], data: [[30, 60, [10, 10, 20, 20, 20, 30, 40, 40, 50, 60], 30], [20, 50, [10, 20, 20, 30, 30, 30, 40, 40, 50, 60], 20]], cols: [[10, 20, 30, 40, 50, 60], [10, 20, 30, 40, 50, 60]], goal: "many", units: ["years", "feet"], start: [0, 0], trap: [1, 1] },
+      { kind: "build", what: ["How old", "How tall"], who: ["is my dog?", "is Gary's dog?", "are the dogs in our town?", "is the mayor's dog?"], data: [[4, 10, [2, 2, 4, 4, 6, 6, 8, 8, 10, 12], 8], [20, 10, [10, 10, 15, 15, 20, 20, 20, 25, 25, 30], 30]], cols: [[2, 4, 6, 8, 10, 12], [10, 15, 20, 25, 30]], goal: "many", units: ["years", "inches"], start: [0, 0], trap: [1, 1] },
       { kind: "load", tapes: [["How many legs does this chair have?", "4"], ["How many hours did each student sleep?"], ["How old am I?", "34"], ["How old are the students in my school?"]], trap: [1, 2] },
       { kind: "load", tapes: [["How long is this pencil?", "6 inches"], ["How long are the pencils in our desks?"], ["How many states are in the US?", "50"], ["How many states has each caller visited?"]], trap: [0, 3] }] }
   ],
