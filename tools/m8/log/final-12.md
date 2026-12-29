@@ -7,7 +7,6 @@ I looked at the pictures of all 45, and at the openings of all but the nine whos
 - **Airlock:** passing ÷ 3 the equation said "1.333333x = 12". Now it is written as a fraction, and "1 left over" does not touch the line next to it.
 - **Butterfly Twins, Moonlight Ball:** the sign said "27 is even" before anybody was paired. Now it asks until the child has looked.
 - **Capsule Machine:** the words that must be dragged looked like buttons (the 5:00 PM note). They are paper tags on a string now.
-- **Constellation:** the shooting star flew by with a dark square around it. It is a star with a tail now.
 - **Seesaw Park:** at the win the word "tall" was cut off at the top of its sign.
 - **LED Wall:** the opening said the answer before the hand was there. **Merch Table:** the how-to line had the two steps in the other order than the hand. **Hype Index:** "until the two numbers match" is also true for a flat beam, so now it says to tilt it the way the dots go.
 - **Mural Wall:** the opening example asked "Was that luck? Try again" before anything had happened.
@@ -31,7 +30,7 @@ FAB for Frog Hops and Ladybug Spots is my own word about my own work. Please let
 
 ## For the lead
 - `KIT.md` still tells of the old Frog Hops (a flag, `frogs` as the jumper). New: `mist` (true or false), and `frogs` are who rides on Plop. `worlds.json` is up to date for frog, ladybug and rocket.
-- The drawn picture 🌠 has a dark square of night in it. Fine on a button, odd when it flies.
+- The drawn picture 🌠 has a dark square of night in it. Fine on a button, odd when it flies. In Constellation a teammate mended it at the same time as I did, and theirs is in.
 - The robot did not see that Plop stopped one hop short when he was dragged right under the bug. I found it with a slow pointer in a small script. Worlds with `scrub` in `K.touch` count only full steps, so the thing can lag behind the finger. Worth a look in others.
 - Not tried by me: a real phone, a real child, any sound, a screen reader.
 
