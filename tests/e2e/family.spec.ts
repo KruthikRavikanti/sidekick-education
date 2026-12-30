@@ -378,11 +378,16 @@ test("on a small phone the title and the first item of every parent page show wi
   for (const [name, item] of Object.entries(first)) {
     await tab(page, name).click();
     await expect(item).toBeVisible();
-    expect(await page.evaluate(() => window.scrollY), name).toBe(0);
-    const title = (await page.locator(".portal-main :is(h1, h2)").first().boundingBox())!;
-    expect(title.y + title.height, `${name}: title`).toBeLessThan(667);
-    const box = (await item.boundingBox())!;
-    expect(box.y + Math.min(box.height, 60), `${name}: first item`).toBeLessThanOrEqual(667);
+    // The page is drawn again once its data is there, and for a moment the title is gone. Measure when both are back.
+    await expect(async () => {
+      expect(await page.evaluate(() => window.scrollY), name).toBe(0);
+      const title = await page.locator(".portal-main :is(h1, h2)").first().boundingBox({ timeout: 1_000 });
+      expect(title, `${name}: title`).not.toBeNull();
+      expect(title!.y + title!.height, `${name}: title`).toBeLessThan(667);
+      const box = await item.boundingBox({ timeout: 1_000 });
+      expect(box, `${name}: first item`).not.toBeNull();
+      expect(box!.y + Math.min(box!.height, 60), `${name}: first item`).toBeLessThanOrEqual(667);
+    }).toPass({ timeout: 10_000 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), name).toBeLessThanOrEqual(0);
     // The menu is one row, and every page is one tap away.
     const tops = await page.locator(".portal-nav button:not(.portal-nav-family)").evaluateAll((all) => all.map((one) => Math.round(one.getBoundingClientRect().top)));
