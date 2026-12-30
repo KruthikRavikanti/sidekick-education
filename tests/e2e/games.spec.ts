@@ -341,7 +341,7 @@ test("a reading and words page leads to its own game", async ({ page, context })
   await expect
     .poll(async () => (await (await context.request.get(`/api/games/kid/runs/${runId}`)).json()).status)
     .toBe("completed");
-  // "All done" offers the next step: play again, or done for today.
+  // "All done" offers the next step: play one more, or done for today.
   const frame = page.frames().find((item) => item.url().includes("/frame"))!;
   const done = await frame.evaluate(() => {
     const node = document.querySelector('[data-sk-id="sk-done"]')!;
@@ -357,7 +357,7 @@ test("a reading and words page leads to its own game", async ({ page, context })
   await expect(next.getByRole("button", { name: /^Next game:/ })).toHaveCount(0);
   // Opened from the child's page, it leads back there: what was read, its lesson and its game.
   await expect(next.getByRole("link", { name: "Back to my page", exact: true })).toHaveAttribute("href", `/kid/homework?upload=${uploadId}`);
-  await next.getByRole("button", { name: "Play again", exact: true }).click();
+  await next.getByRole("button", { name: "Play one more", exact: true }).click();
   await expect.poll(() => new URL(page.url()).pathname.split("/").pop()).not.toBe(runId);
   // A game played again still remembers the page it came from.
   await expect(page).toHaveURL(new RegExp(`/kid/games/[0-9a-f]+\\?upload=${uploadId}$`));

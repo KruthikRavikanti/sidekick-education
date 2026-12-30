@@ -281,7 +281,7 @@
     how: function () { return ['The report has three blanks: what, unit and how.', 'Drag a card into each one. The picture shows what listeners see.']; },
     lesson: function (r) { return ['A number alone could be miles, spoons or years.', 'Say what it is: ' + r.c.what[0][0] + '. Say the unit: ' + r.c.unit[0][0] + '.', 'And say how it was measured: with a ' + r.c.how[0][0] + '.']; },
     win: function (r) { return 'What was measured, the unit, and how. Now the numbers mean something.'; },
-    why: function (r) { return r.nums.split(',')[0] + ' of what? A report needs the unit too.'; },
+    why: function (r) { var n = r.nums.split(',')[0]; return n.charAt(0).toUpperCase() + n.slice(1) + ' of what? A report needs the unit too.'; },
     steps: function (r, slip) { var o = [{ drag: 'what0', to: 'zwhat' }]; if (!slip) o.push({ drag: 'unit0', to: 'zunit' }); o.push({ drag: 'how0', to: 'zhow' }); return o; },
     check: function (r, d) { return d.what === 'what0' && d.unit === 'unit0' && d.how === 'how0'; }, trap: function (r, d) { return d.what === 'what0' && !d.unit && d.how === 'how0'; }, ready: function (r, d) { return !!(d.what || d.unit || d.how); },
     scene: function (X, M, V) {

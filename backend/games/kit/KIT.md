@@ -304,7 +304,7 @@ The request's `worlds` list the shells that fit this skill, each with its own ke
 - `why`: the reason, said after the known slip and used in the example. It must be true for that slip and those numbers. `win`: one line after the right answer. `hints`: one to three nudges for a guided round, or once for the whole game.
 - `trap`: what a child with the known slip would make (the same kind of value as the answer), and `tag`: the slip's name in snake_case. The trap must never equal the answer.
 - `teach`: 2 shows full help, 1 a little, 0 none. Without it, round 1 has 2, round 2 has 1 and the others 0. `teachMe`: up to 3 short lines the example says in this round. They are said over the example's own numbers, so leave numbers out of them.
-- The last round is the solo round and may be `{ alt: [round, round] }`: one is picked at random.
+- The last round is the solo round and should be `{ alt: [round, round, round] }`: the first play gets one of them, and the opening example and a second play use the others (see "Fresh puzzles"). Write three or more, each the same kind of round with other numbers and another answer than every round above.
 
 A shell writes its own `check`, `solution` and mistakes, so give it only its keys. Any emoji from the example's own theme keys has drawn art; other common ones do too.
 
@@ -738,7 +738,7 @@ theme lists with `S.shell.kit.themed`, which falls back to the shell's own list 
 
 **The December batch: 36 shells on one frame.** Every shell below is a few lines of drawing and rules on top of
 `S.shell.kit.build(name, spec, cfg)` in `shells/core.js`. The frame does the parts that were copied from shell to shell
-before: 3 to 6 rounds with the last one solo (`{ alt: [...] }` picks one variant), teaching that fades (`teach` 2, 1, 0),
+before: 3 to 6 rounds with the last one solo (`{ alt: [...] }`, see "Fresh puzzles"), teaching that fades (`teach` 2, 1, 0),
 the opening choice and play step of round 1 (`play: false` skips it), the ask card with its host, the hand, the row of
 stickers, the cheer for a run of first-try rounds, and the robot's solution and known-slip steps. A shell supplies `read`
 (check one round's keys), `scene` (draw it, react to a miss and a win), `steps`, `check` and `trap`. Each shell file
@@ -752,6 +752,23 @@ keep `shell`, write 3 to 6 fresh rounds with this child's kind of numbers, a rea
 one together": the hand plays a round of the same kind with other numbers, with 2 or 3 short lines, and then the child's own round comes back with help on. Nothing in
 it is counted. A shell brings its own lines (`lesson` and `how` in its `build` config); a game can give better ones for a round or for the whole game with
 `teachMe: ['The whole bar is $80. One tenth is $8.', '20% is 2 of those: $16.']`. Without either, the round's first hint is used.
+
+**Fresh puzzles.** The opening example must never give away a round, and a second play must not be the same puzzles. `shells/core.js` deals every
+play from the puzzles a game brings (`deal`), and `sister` picks the example. First play: the rounds as written, one of the `alt` puzzles at the end, and a
+spare one for the example. A spare is a puzzle of the same kind as a round: the other `alt` puzzles, and for a shipped game that had none, the entry
+for its slug in `shells/spares.json` (`{ "game-slug": [round, ...] }`, tied to the exact `game.js`, so a changed or a model-written game never gets
+somebody else's puzzle). An example that would end on the very sentence of a round still to come is passed over, and when nothing safe is left there is no
+example. Second play and later (`play` in the frame's start values): the next `alt` puzzle at the end and the left-over spares in earlier rounds of the same
+kind. A shell with its own frame calls `K.deal(spec, kinds)` and `K.sister(T, i, first, make)`. A game can bring its own example with `example: { a round }`; then its
+rounds are always played as written.
+
+**After three misses in the last round** the child can go on trying. Check stays, a smaller **Finish** shows up next to it, and in a shell game so does
+**Show me**, which plays a twin of the round. A right answer on try four or later counts as solved, not as first try, so it never counts as a game done well
+without hints. The last card says what happened: "You did it! You kept trying, and you got it." or "Good trying!" with the game's `outro` as the thing to remember.
+
+**True lines.** `why` is said whenever `trap` is true, so it has to fit every wrong answer that `trap` lets through. When one line cannot, give the shell a
+`tell(G, d)`: it makes the line from what the child really built, and comes before `why`. A number that can be 1 may be written with the plural ("1 rows"):
+the frame turns it into "1 row".
 
 **Lesson shells** (`frosting`, `wheel`, `snip`, `jelly`, `corners`) teach an idea before they ask about it. `frosting`,
 `snip` and `jelly` do it with the hands: slice, pull, lay the squares; cut, slide, swing the twin round; fill one layer

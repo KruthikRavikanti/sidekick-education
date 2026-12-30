@@ -217,8 +217,10 @@ The child sees a card with the game for that skill and taps **Play**. If the ski
 A child does not need a new upload to play again.
 
 - **On the home screen**, a **Keep practicing** row offers up to three games (`GET /api/games/kid/practice`). They come from the skills the child's earlier uploads reliably pointed at, by the same rules as above. Skills that need support come first, the least practiced first, then the most recent work. A skill that is on track drops off the row. Only games a child may be offered appear, so the approval rule still holds.
-- **After a game**, "All done" leads to a next step: **Play again**, **Next game** (the first game on the row for a different skill, when there is one), or **Done for today**.
+- **After a game**, "All done" leads to a next step: **Play one more**, **Next game** (the first game on the row for a different skill, when there is one), or **Done for today**.
 - A game starts from a skill with `POST /api/games/kid/start` and `subskillId` in place of `uploadId`. The skill has to come from that child's own uploads. A game left half played is picked up again instead of starting a second one.
+- When a skill has more than one game, the child gets one they have not finished yet, the testers' favorites first, and then the one they finished longest ago. A game written for that very upload always comes first.
+- A game played a second time deals other puzzles: the next version of the last round, and spare puzzles of the same kind in as many earlier rounds as it has spares for (see "Fresh puzzles" in `backend/games/kit/KIT.md`).
 - The child is shown the game and never a status. "Needs support" is a parent's word.
 
 These plays count toward the skill's status like any other (see [How a skill's status moves](#how-a-skills-status-moves)).

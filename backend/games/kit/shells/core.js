@@ -17,6 +17,19 @@
   var str = function (v) { return String(v == null ? '' : v); };
   var isNum = function (v) { return typeof v === 'number' || /^-?\d+(\.\d+)?$/.test(str(v).trim()); };
   var nice = function (x) { return Number(Number(x).toFixed(6)); };
+  // "1 rows" becomes "1 row", "1 more boxes" "1 more box" and "1 plates are full" "1 plate is full". A world writes a number and then the thing it counts, and the number can be 1.
+  // Only things that can be counted are on the list, so "1 lands on 8" and "The 1 means tens" stay as they are
+  var COUNTED = new RegExp('\\b1( more | whole | full | equal | empty | |\\u00a0)(acorns|ants|apples|babies|bags|balloons|balls|bands|barrels|bars|bats|beads|beams|beans|bears|beavers|bees|beetles|bells|berries|bikes|bins|birds|bits|blocks|boats|bobas|bolts|books|bottles|bowls|bows|boxes|branches|bricks|brooms|buckets|bugs|bulbs|bunnies|burgers|burritos|buses|cabs|cakes|candies|canisters|cans|capsules|cards|carrots|cars|carts|cases|cats|cells|centimeters|cents|chairs|chests|chicks|chutes|circles|clams|clips|clubs|coins|columns|cookies|copies|corners|cows|crabs|crates|crayons|crumbs|cubes|cups|days|degrees|dewdrops|digits|dimes|dogs|dollars|dominoes|doors|dots|drinks|drones|drummers|ducks|dumplings|edges|eggs|eighths|engines|eyes|faces|fans|feet|fifths|figs|fireflies|flags|flowers|folds|fourths|frames|friends|frogs|gallons|games|gems|glasses|goals|goats|grams|groups|gumballs|halves|hamsters|hats|hearts|hedgehogs|horses|hours|hundreds|hundredths|inches|jars|jobs|jugs|keys|kids|kilograms|kilometers|kites|kits|knots|lamps|laps|layers|lefties|lemons|lengths|letters|liters|lobsters|logs|mammoths|maps|marbles|meters|mice|miles|milliliters|millimeters|minutes|monkeys|nests|noodles|notches|notes|numbers|nuts|ones|ounces|packs|pads|pages|pairs|pancakes|panels|panes|parcels|parrots|parts|patches|peanuts|pearls|pebbles|pegs|pencils|penguins|pennies|people|pets|photos|pictures|pieces|pigs|pillows|pins|pipes|pirates|pixels|pizzas|planks|plants|plates|players|points|pots|pounds|puppets|pups|quarters|quarts|rabbits|rails|riders|righties|rings|robots|rockets|rods|rooms|ropes|rows|rungs|runners|sacks|samples|sandbags|scoops|scooters|seats|seconds|seeds|shapes|shards|sheets|shells|ships|shirts|shoes|shots|sides|singers|sixths|slabs|slices|slots|snails|snakes|socks|songs|spaces|spoons|spots|squares|stairs|stamps|stars|steps|stickers|sticks|stones|straws|strips|students|tacos|tanks|taps|tens|tenths|thirds|thousands|thousandths|tickets|tiles|tires|toads|tons|towers|toys|tracks|trains|trays|treats|triangles|trucks|trumpets|tubs|turtles|twirls|units|weeks|whales|wheels|wholes|windows|words|worms|yards|years|zeros)(?![\\w’-])(?: (are|were|have|fill|need|make|fit|hide|stay)\\b)?', 'g');
+  var ODD = { feet: 'foot', mice: 'mouse', people: 'person', halves: 'half', cookies: 'cookie', lefties: 'lefty', dominoes: 'domino' }, ONE_DOES = { are: 'is', were: 'was', have: 'has' };
+  var one1 = function (t) {
+    if (typeof t !== 'string') return t;
+    if (/\b[Aa] (?:8|1[18]\b)/.test(t)) t = t.replace(/(^|[^\w×÷+−=·\/] ?|[a-z] )([Aa]) (8\d{0,2}|1[18])(?=[ .,!?-])(?! ?[,.]\d)/g, '$1$2n $3');   // an 8, an 11, an 18, an 80
+    return t.indexOf('1') < 0 ? t : t.replace(COUNTED, function (all, gap, w, v, at) {
+      var before = t.slice(Math.max(0, at - 6), at); if (/[\d.,\/−-]$|\d,? $|\d (?:and|or|\+) $/.test(before)) return all;   // 0.1 tenths, 2/1 cups, 10, 5, 1 cents, 4 and 1 balls
+      return '1' + gap + (ODD[w] || (/ies$/.test(w) ? w.slice(0, -3) + 'y' : /(?:x|ch|sh|ss)es$/.test(w) || w === 'buses' ? w.slice(0, -2) : w.slice(0, -1))) + (v ? ' ' + (ONE_DOES[v] || v + 's') : '');
+    });
+  };
+  var tidy = function (l) { return typeof l === 'string' ? one1(l) : Array.isArray(l) ? l.map(tidy) : l && typeof l.say === 'string' ? Object.assign({}, l, { say: one1(l.say) }) : l; };
   // a stable shuffle for guided rounds, so a round looks the same every time it is played
   function mix(list, key) {
     var a = 2166136261, i, out = list.slice();
@@ -111,7 +124,7 @@
   //        say(G), ask(G), win(G), action(G), height(G), why(G), steps(G, slip), check(r, d), trap(r, d), ready(r, d), star(G, k), tell(G, d)
   //   `why` is said whenever `trap` is true, so it must fit every stage that `trap` lets through. When it cannot, `tell` makes the line from what the child built.
   //   The state lives in X.d, a plain object kept on a hidden sprite, so check and trap read exactly what the scene wrote.
-  var txt = function (x, y, s, size, fill, anchor, extra) { return '<text x="' + x + '" y="' + y + '" font-size="' + size + '" font-weight="700" text-anchor="' + (anchor || 'middle') + '" fill="' + (fill || (THEME ? THEME.ink : INK)) + '" font-family="' + (THEME ? 'Lexend,' : '') + 'Fredoka,sans-serif"' + (extra || '') + '>' + s + '</text>'; };
+  var txt = function (x, y, s, size, fill, anchor, extra) { return '<text x="' + x + '" y="' + y + '" font-size="' + size + '" font-weight="700" text-anchor="' + (anchor || 'middle') + '" fill="' + (fill || (THEME ? THEME.ink : INK)) + '" font-family="' + (THEME ? 'Lexend,' : '') + 'Fredoka,sans-serif"' + (extra || '') + '>' + one1(s) + '</text>'; };
   // lay word chips out in rows: returns [{x, y, w}] for each word, centered rows between x0 and x1
   function flow(words, o) {
     var x0 = o.x0 == null ? 6 : o.x0, x1 = o.x1 == null ? 94 : o.x1, k = o.k || 2.3, pad = o.pad == null ? 3.4 : o.pad, minW = o.minW || 10, gap = o.gap == null ? 1.6 : o.gap, rowH = o.rowH || 12.5, rows = [[]], wsum = 0, out = [], i, w;
@@ -130,7 +143,7 @@
   // hot(X, id, x, y, w, h, label, fn): a see-through button over a part of the picture. fn runs with the usual guards, then the scene is drawn again.
   function hot(X, id, x, y, w, h, label, fn, z) { return X.g(X.stage.sprite({ id: id, html: '<div class="lk-hot"></div>', w: Math.max(9.6, w), h: Math.max(9.6, h), x: x, y: y, z: z || 10, label: label, tap: X.act(fn) })); }
   // sign(text, sub, size): the face of the number sign, for a sprite's html
-  function sign(text, sub, size) { return '<div class="lk-num" style="font-size:' + (size || 5) + 'cqw"><span>' + text + '</span>' + (sub ? '<small>' + sub + '</small>' : '') + '</div>'; }
+  function sign(text, sub, size) { return '<div class="lk-num" style="font-size:' + (size || 5) + 'cqw"><span>' + one1(text) + '</span>' + (sub ? '<small>' + (String(text) === '1' ? one1('1 ' + sub).slice(2) : one1(sub)) + '</small>' : '') + '</div>'; }
   // readout(X, x, y, w, h): a number sign on the stage; .set(text, sub, size)
   function readout(X, x, y, w, h, z) { var sp = X.g(X.stage.sprite({ html: '', w: w, h: h, x: x, y: y, z: z || 6, label: 'What you made' })); sp.el.style.pointerEvents = 'none'; return { sprite: sp, set: function (t, sub, size) { sp.set({ html: sign(t, sub, size), w: w, h: h }); } }; }
   var fx2 = function (v) { return Math.round(v * 100) / 100; };
@@ -228,13 +241,13 @@
       if (!solo && !hints.length) fail(name, nm + ' is a guided round with no hint');
       var G = { r: r, o: o, spec: spec, demo: !!demo, index: index, total: total, solo: solo, teach: teach, gate: gate, memo: memo, PICKS: PICKS, tally: tally };
       var pre = function () { return gate && !again ? [{ tap: 'pick1' }, { tap: 'play', times: cfg.playTaps || 3 }] : []; };
-      var askFor = function () { return str(o.ask || val(cfg.ask, G)); }, task = str(val(cfg.say, G)), hooks = {}, won = false, X = null, lines = cfg.lines || ['Pick one!', 'Tap 3 times!'];
+      var askFor = function () { return one1(str(o.ask || val(cfg.ask, G))); }, task = one1(str(val(cfg.say, G))), hooks = {}, won = false, X = null, lines = cfg.lines || ['Pick one!', 'Tap 3 times!'];
       return {
         id: name + (index + 1), phase: solo ? 'solo' : 'guided', action: val(cfg.action, G) || 'Check', scene: 'paper', height: val(cfg.height, G) || 124,
         say: o.say || (solo ? (cfg.last || 'Last one. You can do it!') : gate ? cfg.intro + ' Then ' + task.charAt(0).toLowerCase() + task.slice(1) : task),
-        hints: hints.slice(0, 3), win: solo ? '' : str(o.win || val(cfg.win, G)),
-        gated: gate, how: demo && cfg.how ? [].concat(cfg.how(G)) : null,   // `how`: what to DO, for the example that opens the game (else the how-to line)
-        lines: demo && cfg.lesson ? cfg.lesson(G) : null,   // the lesson's own words, made from the numbers on the screen
+        hints: hints.slice(0, 3), win: solo ? '' : one1(str(o.win || val(cfg.win, G))),
+        gated: gate, how: demo && cfg.how ? tidy([].concat(cfg.how(G))) : null,   // `how`: what to DO, for the example that opens the game (else the how-to line)
+        lines: demo && cfg.lesson ? tidy(cfg.lesson(G)) : null,   // the lesson's own words, made from the numbers on the screen
         askNow: function () { return X ? X.askFor() : task; },
         comeBack: function () { again = true; this.back = true; },   // after a lesson: no opening step this time, and after a miss the help stays on
         setup: function (stage, sk) {
@@ -255,7 +268,7 @@
           X = { stage: stage, sk: sk, G: G, r: r, d: d, teach: teach, solo: solo, gate: gate, index: index, total: total, memo: memo, PICKS: PICKS, wave: 0, busy: false, help: again && !!(sk && sk.round && sk.round.attempts), demo: !!demo,   // help after a real try, not after the example that opens the game: some worlds write the answer out then
            
             started: function () { return step === 2; }, step: function () { return step; }, won: function () { return won; }, pick: function () { return PICKS[memo.kind]; },
-            ask: ask, say: function (t) { ask.set(t); }, askFor: askFor, feel: feel, host: host, hand: hand,
+            ask: ask, say: function (t) { ask.set(one1(t)); }, askFor: askFor, feel: feel, host: host, hand: hand,
             // a sprite that only shows once the play step is done
             g: function (sp) { gated.push(sp); if (step < 2) sp.hide(); return sp; },
             // a tap handler with the usual guards: nothing before the round starts or after a win; the ask line goes back to the question
@@ -300,7 +313,7 @@
         },
         check: function (stage) { var s = stage.get('state'); return !!(s && s.data.started && cfg.check(r, s.data)); },
         solution: function () { return pre().concat(cfg.steps(G, false)); },
-        mistakes: [{ tag: str(o.tag || spec.tag || 'known_slip'), when: function (stage) { var s = stage.get('state'); return !!(s && s.data.started && cfg.trap(r, s.data)); }, say: str(o.why || val(cfg.why, G)), steps: function () { return pre().concat(cfg.steps(G, true)); } }],
+        mistakes: [{ tag: str(o.tag || spec.tag || 'known_slip'), when: function (stage) { var s = stage.get('state'); return !!(s && s.data.started && cfg.trap(r, s.data)); }, say: one1(str(o.why || val(cfg.why, G))), steps: function () { return pre().concat(cfg.steps(G, true)); } }],
         onWin: function () {
           if (!X) return; won = true; X.wave += 1; X.help = true; var firstTry = X.sk.round.attempts <= 1; X.mark(firstTry); if (firstTry) memo.wins += 1;
           X.feel('🎉'); sound('yes'); X.hand.hide(); if (demo) { if (hooks.win) hooks.win(); if (hooks.draw) hooks.draw(); X.hand.hide(); return; }
@@ -310,7 +323,7 @@
           if (index === total - 1) X.sk.after(cfg.finale || 2200, function () { var n1 = tally.filter(function (v) { return v === true; }).length; X.say((cfg.done || 'All done!') + ' ' + n1 + ' of ' + total + ' first try.'); X.stage.burst(72, 6, ['🎉', '⭐', '✨']); X.sk.confetti(); });
         },
         onMiss: function () { if (!X || won) return; X.wave += 1; X.help = true; X.mark(false); sound('no'); X.feel('🤔'); X.host.shake(); if (hooks.miss) hooks.miss(); X.draw(); },
-        tell: function (stage) { var s = stage.get('state'); return cfg.tell && s ? cfg.tell(G, s.data) : null; },   // a line about what the child really built. It comes before `why`
+        tell: function (stage) { var s = stage.get('state'); return cfg.tell && s ? one1(cfg.tell(G, s.data)) : null; },   // a line about what the child really built. It comes before `why`
         ready: function (stage) { var s = stage.get('state'); return !!(s && s.data.started && (cfg.ready ? cfg.ready(r, s.data) : s.data.moved)); }
       };
     };

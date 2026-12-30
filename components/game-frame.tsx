@@ -35,6 +35,10 @@ export function GameFrame({
 }) {
   const frame = useRef<HTMLIFrameElement>(null);
   const [height, setHeight] = useState(560);
+  // Nothing in the frame is shown until the game itself has said hello. If the page could not
+  // be loaded, what comes back is a plain message for programs, and a child should never see it.
+  const [ready, setReady] = useState(false);
+  const heard = useRef(false);
   const loads = useRef(0);
   const lastBeat = useRef(0);
   const fitRef = useRef<() => void>(() => undefined);
@@ -53,6 +57,10 @@ export function GameFrame({
       if (token && data.token !== token) return;
       if (typeof data.type !== "string") return;
       lastBeat.current = Date.now();
+      if (!heard.current) {
+        heard.current = true;
+        setReady(true);
+      }
       if (data.type === "resize") {
         const next = Number(data.height);
         if (Number.isFinite(next))
@@ -95,7 +103,7 @@ export function GameFrame({
       if (
         document.visibilityState === "visible" &&
         lastBeat.current &&
-        Date.now() - lastBeat.current > 9000
+        Date.now() - lastBeat.current > (heard.current ? 9000 : 5000)
       )
         handlers.current.onStopped("stalled");
     }, 2000);
@@ -117,7 +125,7 @@ export function GameFrame({
       referrerPolicy="no-referrer"
       allow=""
       loading="eager"
-      style={{ height }}
+      style={{ height, opacity: ready ? 1 : 0 }}
       onLoad={() => {
         loads.current += 1;
         lastBeat.current = Date.now();

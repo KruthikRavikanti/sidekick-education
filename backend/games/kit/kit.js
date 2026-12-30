@@ -31,7 +31,7 @@
   function esc(text) { return String(text).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   // Kid-facing text is escaped. {3/4} becomes a stacked fraction; x^2, 10^{-3} and 2^(3t) become raised exponents.
   function rich(text) {
-    return esc(text == null ? '' : text)
+    return esc(text == null ? '' : text).replace(/\{(\{[^{}]*\})\}/g, '$1')   // {{3/4}} is one fraction, not a fraction in braces
       .replace(/\{\s*([^{}\/]{1,12}?)\s*\/\s*([^{}\/]{1,12}?)\s*\}/g, '<span class="sk-frac"><span>$1</span><span>$2</span></span>')
       .replace(/((?:[$\d−-]+)?<span class="sk-frac"><span>[^<]*<\/span><span>[^<]*<\/span><\/span>[.,?!;:%)’]+)/g, '<span style="white-space:nowrap">$1</span>')   // a period never starts a line by itself
       .replace(/\^\{([^{}]{1,12})\}/g, '<sup>$1</sup>').replace(/\^\(([^()<>]{1,14})\)/g, '<sup>$1</sup>').replace(/\^(−?-?(?:[0-9]{1,3}|[A-Za-z]))/g, '<sup>$1</sup>')
