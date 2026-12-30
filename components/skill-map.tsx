@@ -110,7 +110,9 @@ function areaNote(area: Area) {
 function reason(skill: LearningSkill, name: string) {
   const needed = skill.shownDaysNeeded ?? 2;
   if (skill.status === "check_again")
-    return `${name} missed one of these. It could be a slip, so this isn’t marked as a gap. It clears as ${name} gets more of these right.`;
+    return (skill.missed ?? 1) > 1
+      ? `So far, ${name} got ${skill.gotRight ?? 0} of these right and missed ${skill.missed}. The latest miss came on its own, so this isn’t marked as a gap. It clears as ${name} gets more of these right.`
+      : `${name} missed one of these. It could be a slip, so this isn’t marked as a gap. It clears as ${name} gets more of these right.`;
   if (skill.status === "new_to_them")
     return `${name} said “I haven’t learned this yet.” That’s okay. A short lesson or the tip below is a good first step.`;
   if (skill.status === "needs_support") {

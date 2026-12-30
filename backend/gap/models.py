@@ -41,6 +41,9 @@ class ParentSkill(Input):
     # and how many it takes to close a gap.
     shownDays: int = 0
     shownDaysNeeded: int = 2
+    # Every answer that counted on this skill so far, so a parent is never told "missed one" about many.
+    missed: int = 0
+    gotRight: int = 0
     parentExplanation: str | None = None
     observedPattern: str | None = None
     homeTip: str | None = None

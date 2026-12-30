@@ -25,6 +25,9 @@ export interface LearningSkill {
   // Since the work that marked a gap: different days that showed the skill, and how many a gap needs to close.
   shownDays?: number;
   shownDaysNeeded?: number;
+  // Every answer that counted on this skill so far, in uploaded work and practice sets.
+  missed?: number;
+  gotRight?: number;
   parentExplanation?: string;
   observedPattern?: string;
   homeTip?: string;
