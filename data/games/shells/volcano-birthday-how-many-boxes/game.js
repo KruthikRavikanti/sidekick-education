@@ -11,9 +11,9 @@ Sidekick.game(Sidekick.shell({
   tag: "counts_ones_not_tens",
   rounds: [
     { kind: "order", n: 100 },
-    { kind: "cut", n: 14 },
+    { kind: "cut", n: 14, tag: "does_not_trade_ten_tens" },
     { kind: "order", n: 200 },
-    { kind: "cut", n: 17 },
+    { kind: "cut", n: 17, tag: "does_not_trade_ten_tens" },
     { alt: [
       { kind: "order", n: 130 },
       { kind: "order", n: 160 },
@@ -24,8 +24,8 @@ Sidekick.game(Sidekick.shell({
     { kind: "order", n: 120 },
     { kind: "order", n: 70 },
     { kind: "order", n: 150 },
-    { kind: "cut", n: 12 },
-    { kind: "cut", n: 19 },
-    { kind: "cut", n: 15 }
+    { kind: "cut", n: 12, tag: "does_not_trade_ten_tens" },
+    { kind: "cut", n: 19, tag: "does_not_trade_ten_tens" },
+    { kind: "cut", n: 15, tag: "does_not_trade_ten_tens" }
   ]
 }));

@@ -1,0 +1,138 @@
+{
+ "3.OA.C.7-1": [
+  {
+   "id": "adds_instead_of_groups",
+   "about": "Counting equal groups, not adding the two numbers",
+   "belief": "Adds the two numbers of a multiplication fact, so 9 × 5 becomes 14",
+   "from": "picked by hand",
+   "game": "garden-plots-twos-and-fives",
+   "comesFrom": "3.OA.A.1-1",
+   "comesFromWhy": "9 × 5 has to mean 9 groups of 5 before the fact can be learned.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "9 x 5 = ?",
+     "child": "14",
+     "answer": "45",
+     "check": "9 × 5 = 45"
+    },
+    {
+     "problem": "Find the product: 8 × 10",
+     "child": "18",
+     "answer": "80",
+     "check": "8 × 10 = 80"
+    },
+    {
+     "problem": "There are 7 bikes with 2 wheels each. How many wheels?",
+     "child": "9",
+     "answer": "14",
+     "check": "7 × 2 = 14"
+    }
+   ]
+  },
+  {
+   "id": "times_zero_keeps_the_number",
+   "about": "What groups with nothing in them add up to",
+   "belief": "Thinks a number times 0 stays the number, as if 0 did nothing, so 7 × 0 is 7",
+   "from": "skill map",
+   "newWorld": "Hat Trick",
+   "comesFrom": "3.OA.A.1-1",
+   "comesFromWhy": "7 × 0 is 7 groups of 0. Who sees the empty groups sees that nothing is there.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "7 x 0 = ?",
+     "child": "7",
+     "answer": "0",
+     "check": "7 × 0 = 0"
+    },
+    {
+     "problem": "Multiply. 0 × 9",
+     "child": "9",
+     "answer": "0",
+     "check": "0 × 9 = 0"
+    },
+    {
+     "problem": "Mia has 6 jars with 0 marbles in each jar. How many marbles does she have?",
+     "child": "6",
+     "answer": "0",
+     "check": "6 × 0 = 0"
+    },
+    {
+     "problem": "What is the product of 10 and 0?",
+     "child": "10",
+     "answer": "0",
+     "check": "10 × 0 = 0"
+    }
+   ]
+  }
+ ],
+ "3.OA.C.7-4": [
+  {
+   "id": "skip_count_lost_track",
+   "about": "Starting from a fact you know",
+   "belief": "Counts up by the divisor from 0 every time and ends one step off",
+   "from": "skill map",
+   "game": "parrot-and-the-crew-up-the-mast",
+   "comesFrom": "3.OA.C.7-3",
+   "comesFromWhy": "42 ÷ 7 is quick for a child who knows 6 × 7 = 42.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "42 ÷ 7 = ?",
+     "child": "5",
+     "answer": "6",
+     "check": "42 ÷ 7 = 6"
+    },
+    {
+     "problem": "What is 72 ÷ 9?",
+     "child": "7",
+     "answer": "8",
+     "check": "72 ÷ 9 = 8"
+    },
+    {
+     "problem": "32 crayons go into boxes of 4. How many boxes are filled?",
+     "child": "9",
+     "answer": "8",
+     "check": "32 ÷ 4 = 8"
+    }
+   ]
+  },
+  {
+   "id": "takes_one_group_away",
+   "about": "Dividing asks how many groups there are",
+   "belief": "Takes the second number away once and gives what is left, so 42 ÷ 7 becomes 35",
+   "from": "picked by hand",
+   "newWorld": "Hat Trick",
+   "comesFrom": "3.OA.A.2-2",
+   "comesFromWhy": "42 ÷ 7 has to mean how many sevens are in 42 before the fact can be learned.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "42 ÷ 7 = ?",
+     "child": "35",
+     "answer": "6",
+     "check": "42 ÷ 7 = 6"
+    },
+    {
+     "problem": "What is 72 ÷ 9?",
+     "child": "63",
+     "answer": "8",
+     "check": "72 ÷ 9 = 8"
+    },
+    {
+     "problem": "30 stickers are put on pages, 5 on every page. How many pages are used?",
+     "child": "25",
+     "answer": "6",
+     "check": "30 ÷ 5 = 6"
+    },
+    {
+     "problem": "Divide 56 by 8.",
+     "child": "48",
+     "answer": "7",
+     "check": "56 ÷ 8 = 7"
+    }
+   ]
+  }
+ ]
+}

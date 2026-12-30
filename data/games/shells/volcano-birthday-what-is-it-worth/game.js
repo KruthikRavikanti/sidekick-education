@@ -12,7 +12,7 @@ Sidekick.game(Sidekick.shell({
     { kind: "light", n: 352, w: 0 },
     { kind: "light", n: 647, w: 1 },
     { kind: "blow", n: 555, w: 1 },
-    { kind: "place", digits: [2, 6, 4], want: { 6: 60, 2: 200 } },
+    { kind: "place", digits: [6, 4, 2], want: { 6: 60, 2: 200 } },
     { alt: [
       { kind: "light", n: 434, w: [0, 2] },
       { kind: "light", n: 525, w: [0, 2] },

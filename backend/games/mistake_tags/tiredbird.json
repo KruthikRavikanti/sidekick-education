@@ -1,0 +1,126 @@
+{
+ "6.RP.A.3-2": [
+  {
+   "id": "ratio_points_not_one_line",
+   "about": "Equal ratios on one straight line",
+   "belief": "Does not see that equal ratio pairs lie on one line from (0, 0)",
+   "from": "skill map",
+   "game": "launch-line-ratio-pairs",
+   "comesFrom": "6.RP.A.3-1",
+   "comesFromWhy": "Every pair in a ratio table is the same step taken again.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "Plot (2, 3), (4, 6), (6, 9). What do you notice?",
+     "child": "They are not on a line",
+     "answer": "They lie on a straight line through (0, 0)",
+     "check": ""
+    },
+    {
+     "problem": "The points (3, 1), (6, 2) and (9, 3) show a ratio. Are they on one straight line through the origin?",
+     "child": "No",
+     "answer": "Yes",
+     "check": ""
+    },
+    {
+     "problem": "Do (1, 4), (2, 8), (5, 20) lie on the same line through (0, 0)?",
+     "child": "no, they are all different",
+     "answer": "Yes, every pair is 1 to 4",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "bigger_amount_is_stronger",
+   "about": "Comparing two mixes fairly",
+   "belief": "Picks the mix or rate with the bigger first number and does not look at the other number",
+   "from": "skill map",
+   "newWorld": "Tired Bird Air",
+   "comesFrom": "6.RP.A.3-1",
+   "comesFromWhy": "A table of equal ratios brings both mixes to the same amount of water.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "Mix A is 2 juice to 3 water. Mix B is 3 juice to 5 water. Which tastes juicier?",
+     "child": "Mix B",
+     "answer": "Mix A",
+     "check": ""
+    },
+    {
+     "problem": "Paint A uses 4 cups of blue for 6 cups of white. Paint B uses 3 cups of blue for 4 cups of white. Which paint is bluer?",
+     "child": "A because it has more blue",
+     "answer": "Paint B",
+     "check": ""
+    },
+    {
+     "problem": "Recipe 1: 5 spoons of cocoa and 8 cups of milk. Recipe 2: 3 spoons of cocoa and 4 cups of milk. Which is more chocolatey?",
+     "child": "Recipe 1",
+     "answer": "Recipe 2",
+     "check": ""
+    }
+   ]
+  }
+ ],
+ "6.RP.A.3-5": [
+  {
+   "id": "percent_of_the_part_again",
+   "about": "The part is known, the whole is not",
+   "belief": "Takes the percent of the number that is already the part",
+   "from": "skill map",
+   "game": "power-bank-find-the-whole",
+   "comesFrom": "6.RP.A.3-4",
+   "comesFromWhy": "First know which number a percent is taken of.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "15 is 30% of what number?",
+     "child": "4.5",
+     "answer": "50",
+     "check": ""
+    },
+    {
+     "problem": "12 is 25% of what number?",
+     "child": "3",
+     "answer": "48",
+     "check": ""
+    },
+    {
+     "problem": "Mia read 40 pages. That is 20% of her book. How many pages does the book have?",
+     "child": "8 pages",
+     "answer": "200 pages",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "one_thing_for_every_percent",
+   "about": "What one percent stands for",
+   "belief": "Takes the missing percent for that many things: 15 is 30%, so 70 more",
+   "from": "skill map, another skill, Eedi 27425",
+   "newWorld": "Tired Bird Air",
+   "comesFrom": "6.RP.A.3-4",
+   "comesFromWhy": "30% is 30 for every 100, so how much it is depends on the whole.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "15 is 30% of what number?",
+     "child": "85",
+     "answer": "50",
+     "check": ""
+    },
+    {
+     "problem": "A bus is 25% full with 12 people on it. How many people fit on the bus?",
+     "child": "87",
+     "answer": "48",
+     "check": ""
+    },
+    {
+     "problem": "Leo has saved $18. That is 40% of the price of a game. What does the game cost?",
+     "child": "$78",
+     "answer": "$45",
+     "check": ""
+    }
+   ]
+  }
+ ]
+}

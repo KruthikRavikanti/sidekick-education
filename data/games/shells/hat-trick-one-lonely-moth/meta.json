@@ -1,0 +1,10 @@
+{
+  "subskillId": "3.OA.C.7-1",
+  "title": "Hat Trick: One Lonely Moth",
+  "emoji": "🎩",
+  "premise": "Barnaby pulls long chains of rabbits out of his hats. Well, out of some of his hats.",
+  "idea": "A poster says how many hats there are and how many rabbits sit in each one. The child tosses bunches of 10, 5 and 1 carrots on the plates, one carrot for each rabbit, and then every hat gives up its whole chain of rabbits. The facts for 1, 2, 5 and 10 come out as columns of the same height. Hats with 0 in each give one moth, so a plate with a carrot for every hat rains down on the magician. That shows why 7 × 0 is 0 and not 7.",
+  "author": "Claude (shell)",
+  "shell": "hattrick",
+  "mistake": "times_zero_keeps_the_number"
+}

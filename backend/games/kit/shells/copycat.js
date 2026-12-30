@@ -37,7 +37,7 @@
     o = o || {}; var cols = n < 5 ? 2 : 3, rows = Math.ceil(n / cols), i, s = '', z = n < 5 ? 5.700 : 4.300, dx = n < 5 ? 6 : 4.500, dy = n < 5 ? 6.400 : 4.900;
     s += D.rect(-7.200, -8.500, 15, 18, 'rgba(40,40,80,.2)', 0.8) + D.path('M-7.500 -9h12l3 3v15h-15z', o.tint || '#ffffff', 'stroke="' + (o.edge || '#c9cfe0') + '" stroke-width="' + (o.edge ? 1 : 0.4) + '"') + D.path('M4.500 -9v3h3z', '#dfe4f0');
     for (i = 0; i < n; i++) s += D.pic(e, ((i % cols) - (Math.min(cols, n - Math.floor(i / cols) * cols) - 1) / 2) * dx, 0.6 + (Math.floor(i / cols) - (rows - 1) / 2) * dy, z);
-    return P.at(x, y, 1, o.turn ? '<g transform="rotate(' + o.turn + ')">' + s + '</g>' : s, o.more);
+    return P.at(x, y, 1, o.more ? '<g ' + o.more + '>' + s + '</g>' : s);
   };
   var peg = function (x, y) { return D.rect(x - 0.8, y - 11.400, 1.600, 4, '#ff7a59', 0.5); };
   // the copier. open: how far the lid is up (0 to 1). glow: the light runs under it. show: what stands on its screen
@@ -91,7 +91,7 @@
         var snap = function () { if (busy) busy(); glow = true; busy = tween(X, 420, function (k) { open = k < 0.35 ? 1 - k / 0.35 : (k - 0.35) / 0.65; paw = open < 0.5 ? 9 : 0; glow = k < 0.8; paint(); }, function () { open = 1; glow = false; paw = 0; paint(); }); };
         var slam = function () {
           if (r.blank && !d.m) { sound('toot'); snap(); fx.boom(st, 'smoke', 30, 80, { n: 6 }); X.say('Nothing to copy yet! Stamp on the first sheet.'); return; } if (d.s >= 10) { sound('no'); X.say('The line is full!'); return; } if (out) back(); d.s += 1; d.moved = true; sound('chop'); var q = spot(d.s - 1); snap();
-          fx.shake(st, 0.5); fx.fly(st, '', [30, 86], q, { html: box(), size: 19, ms: 440, high: 12 }); fx.boom(st, 'spark', 24, 82, { n: 12, colors: ['#d8ff8a', '#ffffff'] }); if (X.teach >= 1 || X.help) fx.note(st, q[0], q[1], d.s, '#33405f');
+          fx.shake(st, 0.5); fx.fly(st, '', [30, 86], q, { html: box(), size: 19, ms: 440, high: 12 }); fx.boom(st, 'spark', 24, 82, { n: 12, colors: ['#d8ff8a', '#ffffff'] }); if (X.help || X.demo) fx.note(st, q[0], q[1], d.s, '#33405f');
         };
         var shred = function () { if (d.s <= 1) { if (r.blank && d.m) { d.m -= 1; d.moved = d.m > 0; sound('tick'); fx.boom(st, 'dust', 12, 38, { n: 6 }); return; } sound('no'); X.say('Yuck! Leave him the last sheet.'); return; } if (out) back(); var q = spot(d.s - 1); d.s -= 1; d.moved = d.s !== r.have || r.blank; sound('toot'); bite = 1; fx.fly(st, '', q, [89, 98], { html: box(), size: 17, ms: 380, high: 6, then: function () { fx.boom(st, 'confetti', 89, 104, { n: 22, colors: ['#ffffff', '#e8ecf6', '#c9cfe0'] }); } }); X.sk.after(700, function () { bite = 0; paint(); }); };
         K.hot(X, 'lid', 25, 74, 40, 18, 'The lid of the copier. It makes one more sheet', slam); K.hot(X, 'shred', 89, 104, 17, 20, 'The shredder. It takes one sheet away', shred, 12);
@@ -99,7 +99,7 @@
         // the finger pulls the lid down by its red handle
         K.touch(st, { x: 3, y: 60, w: 42, h: 27, z: 11, on: function () { return X.started() && !X.won(); }, down: 'lid', up: 'lid', left: 'lid', right: 'lid', tap: 'lid' });
         var paint = function () {
-          var s = ropes(Math.max(d.s, out ? r.n : 0)), i, q, n = d.s, help = X.teach >= 2 || X.help || X.won(), done = out || X.won();
+          var s = ropes(Math.max(d.s, out ? r.n : 0)), i, q, n = d.s, help = X.help || X.demo || X.won(), done = out || X.won();
           for (i = 0; i < n; i++) { q = spot(i); s += sheet(q[0], q[1], out && i >= r.n ? 0 : d.m, e, { edge: r.blank && !d.m ? '#ff9f43' : null, more: done && i >= r.n ? 'class="k-shake"' : '' }) + peg(q[0], q[1]); if (help && !done) s += D.circ(q[0] - 6.500, q[1] - 8, 2.700, '#33405f') + K.txt(q[0] - 6.500, q[1] - 6.700, i + 1, 3.800, '#ffffff'); }
           if (r.blank && !d.m && !done) s += K.txt(12, 41, 'tap', 4.600, '#e8762b', 'middle', ' class="k-glow"');
           if (done) for (i = 0; i < r.n; i++) { if (i >= n) { q = spot(i); s += D.rect(q[0] - 7.500, q[1] - 9, 15, 18, 'rgba(255,255,255,.25)', 1, 'stroke="#ff7a59" stroke-width=".8" stroke-dasharray="1.600 1.200"') + K.txt(q[0], q[1] + 2.600, '?', 9, '#ff7a59'); } s += crew(i, i >= n || d.m !== r.size); }
@@ -107,7 +107,7 @@
           V.set(s);
         };
         return { draw: paint,
-          point: function () { if (!X.help && !(X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null; if (r.blank && d.s === 1 && d.m < r.size) return [15, 43]; return d.s < r.n ? [38, 66] : d.s > r.n ? [92, 107] : null; },
+          point: function () { if (!X.help && !X.demo && (!X.teach || d.moved)) return null; if (r.blank && d.s === 1 && d.m < r.size) return [15, 43]; return d.s < r.n ? [38, 66] : d.s > r.n ? [92, 107] : null; },
           miss: function () { var more = d.s - r.n; out = true; mood = 'wow'; if (d.m !== r.size) X.say('Everybody wanted ' + r.size + ' on a sheet. They got ' + d.m + '!'); else if (more > 0) { X.say(more === 1 ? 'One sheet is left. The ' + name(r) + ' hop off and run!' : sheets(more) + ' are left. The ' + name(r) + ' hop off and run!'); hop(X, spot(d.s - 1), e, 0, Math.min(10, more * r.size)); wig = true; fx.fly(st, X.pick(), [72, 86], [110, 70], { size: 9, ms: 1200, high: 14 }); fx.shake(st, 1); } else X.say(-more === 1 ? 'Oh no, somebody has no sheet!' : -more + ' of us have no sheet!'); X.later(5600, function () { back(); X.say(X.askFor()); }); },
           win: function () { mood = 'yay'; for (var i = 0; i < r.n; i++) (function (i) { X.sk.after(200 + i * 160, function () { sound('pop'); fx.boom(st, 'spark', spot(i)[0], spot(i)[1], { n: 10 }); }); })(i); X.sk.after(500 + r.n * 160, function () { hop(X, [50, 45], e, 0, 9); free(X, r); paint(); }); } };
       }
@@ -139,7 +139,7 @@
         };
         var copierSmall = function (x, y) { return D.rect(x - 11, y - 10, 22, 10, '#8fa0c4', 1.400) + D.rect(x - 12, y - 12.500, 24, 3.600, '#eef2fa', 1.200) + D.rect(x - 11.500, y - 15, 18, 2.600, '#c4cde2', 1) + D.rect(x - 8, y - 6.500, 16, 2, '#4f5d85', 0.7) + (X.won() ? P.glow(x, y - 12, 14, '#d8ff8a', 0.9) : ''); };
         return { draw: paint,
-          point: function () { if (!X.help && !(X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null; var w = [r.n, r.size, r.all], i; for (i = 0; i < 3; i++) if (d.v[i] !== w[i]) return [15 + r.stamps.indexOf(w[i]) * 19, 113]; return null; },
+          point: function () { if (!X.help && !X.demo) return X.teach >= 2 && !d.moved ? [BX[0] + 3, BY + 3] : null; var w = [r.n, r.size, r.all], i; for (i = 0; i < 3; i++) if (d.v[i] !== w[i]) return [15 + r.stamps.indexOf(w[i]) * 19, 113]; return null; },
           miss: function () { var v = d.v; if (v[0] === r.n && v[1] === r.size) { mood = 'wow'; X.say('Right sheets! But ' + v[2] + ' ' + name(r, v[2]) + ' in all? Count again.'); } else { out = true; mood = 'wow'; X.say(v[0] === 0 ? '0 sheets? The line is empty!' : 'The form says ' + sheets(v[0]) + ' with ' + v[1] + ' on each. Oh no!'); fx.shake(st, 0.8); for (var i = r.n; i < Math.min(10, v[0]); i++) hop(X, spot(i), e, 0, 2); } X.draw(); X.later(6400, function () { back(); X.say(X.askFor()); }); },
           win: function () { mood = 'yay'; for (var i = 0; i < r.n; i++) (function (i) { X.sk.after(200 + i * 160, function () { sound('pop'); fx.boom(st, 'spark', spot(i)[0], spot(i)[1], { n: 10 }); if (r.size) fx.note(st, spot(i)[0], spot(i)[1], (i + 1) * r.size, '#33405f'); }); })(i); X.sk.after(600 + r.n * 160, function () { if (r.size) hop(X, [50, 45], e, 0, 9); }); } };
       }
@@ -157,7 +157,7 @@
       how: function (G) { return of(G).how(G.r); }, lesson: function (G) { return of(G).lesson(G.r); }, steps: function (G, slip) { return of(G).steps(G.r, slip); }, check: function (r, d) { return KIND[r.kind].check(r, d); }, trap: function (r, d) { return KIND[r.kind].trap(r, d); }, ready: function (r, d) { return KIND[r.kind].ready(r, d); },
       scene: function (X) {
         var V = K.view(X, 0, 24, 100, 100, 3), H = KIND[X.r.kind].scene(X, V), win = H.win, toy = function (m) { return '<svg viewBox="-24 -42 48 46" style="width:100%;height:100%;overflow:visible">' + cat(0, 0, 1.050, m, { hat: X.pick() }) + '</svg>'; };
-        X.play({ html: toy('calm'), w: 58, h: 56, x: 50, y: 66, label: 'Copy Cat', hand: [57, 58], onTap: function (k, s) { X.sk.after(10, function () { s.set({ html: toy(k < 3 ? (k % 2 ? 'wow' : 'calm') : 'yay'), w: 58, h: 56 }); }); sound(k < 3 ? 'toot' : 'ding'); fx.boom(X.stage, 'dust', 50, 60, { n: 6 + k * 4, colors: ['#f59a45', '#ffd9a8'] }); fx.punch(X.stage, 50, 66, 1.030); } });
+        X.play({ html: toy('calm'), w: 58, h: 56, x: 50, y: 66, label: 'Copy Cat', hand: [57, 58], onTap: function (k, s) { if (k < 3) s.set({ html: toy(k < 3 ? (k % 2 ? 'wow' : 'calm') : 'yay'), w: 58, h: 56 }); sound(k < 3 ? 'toot' : 'ding'); fx.boom(X.stage, 'dust', 50, 60, { n: 6 + k * 4, colors: ['#f59a45', '#ffd9a8'] }); fx.punch(X.stage, 50, 66, 1.030); } });
         var V0 = K.view(X, 0, 24, 100, 100, 3, true), draw = H.draw; H.draw = function () { V0.set(X.step() === 0 ? cat(50, 92, 1.400, 'calm', {}) : ''); draw(); };
         H.picked = function () { var s = X.stage.sprites.play; if (s) s.set({ html: toy('calm'), w: 58, h: 56 }); };
         H.win = function () { win(); if (X.solo) fx.finale(X, ['#ffb057', '#8fa3e8', '#58c08a', '#ff7a59']); };

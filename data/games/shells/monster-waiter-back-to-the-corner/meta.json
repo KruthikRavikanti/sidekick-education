@@ -1,0 +1,10 @@
+{
+  "subskillId": "5.G.A.1-2",
+  "title": "Monster Waiter: Back to the Corner",
+  "emoji": "🌙",
+  "premise": "A foggy night at the castle hotel. Count Nelly's strokes and floors, and find each window in the dark.",
+  "idea": "Fog hides all the numbers on the axes, so the child counts: every swipe to the right is one stroke along the water, every swipe up is one floor of neck. Nelly has just been at (2, 1), and now the order says (4, 3). A child who goes on from there ends at (6, 4), where a bear is in the bath, and the fog lifts to show the numbers. Home takes her back to the corner, (0, 0), where every pair begins.",
+  "author": "Claude (shell)",
+  "shell": "monsterwaiter",
+  "mistake": "counts_from_the_last_point"
+}

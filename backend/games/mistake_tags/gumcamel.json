@@ -1,0 +1,162 @@
+{
+ "2.NBT.B.7-1": [
+  {
+   "id": "leaves_out_the_new_ten",
+   "about": "The new ten has to be added too",
+   "belief": "Writes the last digit of each sum and forgets the ten or the hundred it made",
+   "from": "skill map",
+   "game": "toy-skyline-snap-and-stack",
+   "seenIn": "answer",
+   "comesFrom": "2.NBT.B.5-1",
+   "comesFromWhy": "The same new ten comes up first when two-digit numbers are added.",
+   "examples": [
+    {
+     "problem": "358 + 276 = ?",
+     "child": "524",
+     "answer": "634",
+     "check": "358 + 276 = 634"
+    },
+    {
+     "problem": "Add. 467 + 285",
+     "child": "642",
+     "answer": "752",
+     "check": "467 + 285 = 752"
+    },
+    {
+     "problem": "A school has 245 girls and 138 boys. How many children are there?",
+     "child": "373",
+     "answer": "383",
+     "check": "245 + 138 = 383"
+    },
+    {
+     "problem": "What is the sum of 364 and 258?",
+     "child": "612",
+     "answer": "622",
+     "check": "364 + 258 = 622"
+    }
+   ]
+  },
+  {
+   "id": "writes_two_digits_in_one_place",
+   "about": "Ten ones make a new ten",
+   "belief": "Adds each place alone and writes the whole sum there, so 12 tens and 14 ones become 51214",
+   "from": "skill map",
+   "newWorld": "Bubblegum Camel",
+   "seenIn": "answer",
+   "comesFrom": "1.NBT.C.4-3",
+   "comesFromWhy": "Trading ten ones for a ten starts with sums like 27 + 6.",
+   "examples": [
+    {
+     "problem": "358 + 276 = ?",
+     "child": "51214",
+     "answer": "634",
+     "check": "358 + 276 = 634"
+    },
+    {
+     "problem": "467 + 285 = ?",
+     "child": "61,412",
+     "answer": "752",
+     "check": ""
+    },
+    {
+     "problem": "Add. 245 + 138",
+     "child": "3713",
+     "answer": "383",
+     "check": "245 + 138 = 383"
+    },
+    {
+     "problem": "There are 465 red beads and 72 blue beads. How many beads are there in all?",
+     "child": "4137",
+     "answer": "537",
+     "check": "465 + 72 = 537"
+    },
+    {
+     "problem": "Find the sum: 358 + 276",
+     "child": "5134",
+     "answer": "634",
+     "check": ""
+    }
+   ]
+  }
+ ],
+ "2.NBT.B.7-2": [
+  {
+   "id": "stuck_at_zero",
+   "about": "No tens there? Open a hundred first",
+   "belief": "Does not know what to do at a zero: writes 0 there, or takes from the hundreds and forgets that a ten went on to the ones",
+   "from": "skill map",
+   "game": "candy-factory-open-a-case",
+   "seenIn": "answer",
+   "comesFrom": "2.NBT.A.1-1",
+   "comesFromWhy": "One hundred has to be ten tens before it can be opened.",
+   "examples": [
+    {
+     "problem": "403 - 156 = ?",
+     "child": "257",
+     "answer": "247",
+     "check": "403 - 156 = 247"
+    },
+    {
+     "problem": "500 - 238 = ?",
+     "child": "272",
+     "answer": "262",
+     "check": ""
+    },
+    {
+     "problem": "There are 602 seats. 347 are taken. How many are free?",
+     "child": "265",
+     "answer": "255",
+     "check": "602 - 347 = 255"
+    },
+    {
+     "problem": "Subtract. 403 - 156",
+     "child": "300",
+     "answer": "247",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "takes_smaller_from_larger",
+   "about": "Too few? Open the next bigger one",
+   "belief": "Turns a place around when the top digit is too small: for 3 take away 6 the child writes 3",
+   "from": "skill map",
+   "newWorld": "Bubblegum Camel",
+   "seenIn": "answer",
+   "comesFrom": "2.NBT.B.5-2",
+   "comesFromWhy": "The same turn shows up first with two digits, as in 52 - 37 = 25.",
+   "examples": [
+    {
+     "problem": "403 - 156 = ?",
+     "child": "353",
+     "answer": "247",
+     "check": "403 - 156 = 247"
+    },
+    {
+     "problem": "500 - 238 = ?",
+     "child": "338",
+     "answer": "262",
+     "check": ""
+    },
+    {
+     "problem": "Subtract. 342 - 126",
+     "child": "224",
+     "answer": "216",
+     "check": ""
+    },
+    {
+     "problem": "A baker made 628 rolls and sold 364. How many rolls are left?",
+     "child": "344",
+     "answer": "264",
+     "check": "628 - 364 = 264"
+    },
+    {
+     "problem": "What is the difference of 716 and 42?",
+     "child": "734",
+     "answer": "674",
+     "check": ""
+    }
+   ]
+  }
+ ]
+}

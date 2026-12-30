@@ -109,12 +109,12 @@
       why: function (r) { var g = dig(r.n), k = r.w[0]; return 'That ' + g[k] + ' stands in the ' + ['hundreds', 'tens', 'ones'][k] + '. It is worth ' + g[k] * UNIT[k] + ', not ' + g[k] * UNIT[beside(k)] + '.'; },
       tell: function (r, d) { return same(d.v, r.t) ? null : r.w.length > 1 ? 'Read the number from the back: ones, tens, hundreds.' : 'Which place is the digit in? Then count: how many of that cake?'; },
       how: function (r) { var g = dig(r.n), k = r.w[0]; return ['The ' + g[k] + ' burns. Its place is the ' + ['hundreds', 'tens', 'ones'][k] + '.', { at: 1, say: 'So light ' + g[k] + ' cakes with ' + UNIT[k] + '.' }]; },
-      lesson: function (r) { var g = dig(r.n), k = r.w[0]; return ['From the back: ' + g[2] + ' ones, ' + g[1] + ' tens, ' + g[0] + ' hundreds.', { at: 1, say: g[k] + ' ' + ['hundreds', 'tens', 'ones'][k] + ' are ' + g[k] * UNIT[k] + ' candles.' }].concat(r.w.length > 1 ? [{ at: g[k] + 1, say: 'And the ' + g[r.w[1]] + ' at the end is ' + g[r.w[1]] + ' ones.' }] : []); },
+      lesson: function (r) { var g = dig(r.n), k = r.w[0]; return ['From the back: ' + g.map(function (v, j) { return v + ' ' + ['hundred', 'ten', 'one'][j] + (v === 1 ? '' : 's'); }).reverse().join(', ') + '.', { at: 1, say: g[k] + ' ' + ['hundreds', 'tens', 'ones'][k] + ' are ' + g[k] * UNIT[k] + ' candles.' }].concat(r.w.length > 1 ? [{ at: g[k] + 1, say: 'And the ' + g[r.w[1]] + ' at the end is ' + g[r.w[1]] + ' ones.' }] : []); },
       steps: function (r, slip) { return taps(slip ? r.t : r.c); },
       check: function (r, d) { return same(d.v, r.c); }, trap: function (r, d) { return same(d.v, r.t); }, ready: function (r, d) { return d.moved && tot(d.v) > 0; },
       scene: function (X, V) {
         var r = X.r, d = X.d, B = table(X, V, { lit: function (won) { return [0, 1, 2].map(function (k) { return won || r.w.indexOf(k) >= 0; }); } }), sum = worth(r).reduce(function (a, b) { return a + b; }, 0);
-        return { draw: B.draw, point: function () { if (!X.help && !(X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null; for (var k = 0; k < 3; k++) if (cnt(d.v[k]) < r.c[k]) return [CX(d.v[k].indexOf(0)) + 2, ROWY[k] + 3]; return null; },
+        return { draw: B.draw, point: function () { if (!X.help && !X.demo) return null; for (var k = 0; k < 3; k++) if (cnt(d.v[k]) < r.c[k]) return [CX(d.v[k].indexOf(0)) + 2, ROWY[k] + 3]; return null; },
           miss: function () { var n = tot(d.v); B.over(n > sum ? 1500 : n, n > sum ? 'wow' : 'calm'); fx.boom(X.stage, 'smoke', 19, 45, { n: 14 }); X.say(n > sum ? n + ' candles? Too hot! Now it rains on the party.' : isAged(n)); if (n > sum) fx.shake(X.stage, 0.900); X.later(6000, function () { B.back(); X.say(X.askFor()); }); }, win: B.win };
       }
     },
@@ -133,7 +133,7 @@
       check: function (r, d) { return same(d.v, r.c); }, trap: function (r, d) { return same(d.v, r.t); }, ready: function (r, d) { return d.moved; },
       scene: function (X, V) {
         var r = X.r, d = X.d, w = r.w[0], B = table(X, V, { only: 0, gone: w, lit: function () { return [0, 1, 2].map(function (k) { return k !== w; }); } }), redo = function () { d.v = dig(r.n).map(full); d.moved = false; };
-        return { draw: B.draw, point: function () { if (!X.help && !(X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null; var i = d.v[w].indexOf(1); return i < 0 ? null : [CX(i) + 2, ROWY[w] + 3]; },
+        return { draw: B.draw, point: function () { if (!X.help && !X.demo) return null; var i = d.v[w].indexOf(1); return i < 0 ? null : [CX(i) + 2, ROWY[w] + 3]; },
           miss: function () { var n = tot(d.v); B.over(n, 'wow'); fx.shake(X.stage, 0.700); X.say(n + ' candles still burn. The number shows ' + (r.n - worth(r)[0]) + '! All lit again.'); X.later(4200, function () { B.back(); redo(); X.say(X.askFor()); X.stage.changed(); }); },
           win: function () { fx.boom(X.stage, 'smoke', 47 + w * 15, 40, { n: 12 }); B.win(); } };
       }
@@ -161,7 +161,7 @@
           SX.forEach(function (x, k) { var v = d.s[k]; s += D.oval(x, 81.500, 10, 2.600, '#ffffff', 'stroke="#ff9ec1" stroke-width=".8"' + (v ? '' : ' stroke-dasharray="2 1.500"')); if (v) s += wax(x, 81.500, v, done, WAX[r.digits.indexOf(v)], { more: out && r.want[v] && r.want[v] !== v * UNIT[k] ? 'class="k-shake"' : '' }); if (done) s += K.txt(x, 92.600, v * UNIT[k], 5, '#ffffff'); else if (help) s += K.txt(x, 92.600, ['hundreds', 'tens', 'ones'][k], 4.200, '#ffffff'); });
           s += D.rect(14, 97.500, 72, 20, 'rgba(255,255,255,.55)', 4); r.digits.forEach(function (v, i) { if (sp[i]) sp[i].el.style.opacity = d.s.indexOf(v) >= 0 ? 0.250 : 1; }); V.set(s + (X.memo.come || []).map(function (e, i) { return D.pic(e, 6 + (i % 2) * 88, 104 + Math.floor(i / 2) * 7, 6.500, 'class="k-bob"'); }).join(''));
         };
-        return { draw: paint, point: function () { if (!X.help && !(X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null; for (var k = 0; k < 3; k++) if (d.s[k] !== r.at[k]) return [30 + r.digits.indexOf(r.at[k]) * 22, 112]; return null; },
+        return { draw: paint, point: function () { if (!X.help && !X.demo) return null; for (var k = 0; k < 3; k++) if (d.s[k] !== r.at[k]) return [30 + r.digits.indexOf(r.at[k]) * 22, 112]; return null; },
           miss: function () { out = true; mood = 'wow'; var a = r.ks.filter(function (v) { return d.s.indexOf(v) !== r.at.indexOf(v); })[0]; fx.shake(st, 0.700); fx.boom(st, 'ember', 50, 32, { n: 22 }); X.say('Whoosh! That is ' + num() + '. The ' + a + ' is worth ' + a * UNIT[d.s.indexOf(a)] + ' there.'); X.draw(); X.later(6000, function () { back(); X.say(X.askFor()); }); },
           win: function () { mood = 'yay'; SX.forEach(function (x, k) { X.sk.after(150 + k * 260, function () { sound('pop'); fx.boom(st, 'spark', x, 68, { n: 14 }); fx.note(st, x, 58, d.s[k] * UNIT[k]); }); }); } };
       }
@@ -194,7 +194,7 @@
           s += guests(X, 23.500 + 42); V.set(s);
         };
         var pour = function (n, then) { tween(X, Math.min(2200, 250 * n), function (k) { var q = Math.round(k * n); if (q !== rows) { rows = q; if (q <= 20) { sound('pop'); fx.boom(st, 'spark', 60, 30 + (q % 10) * 3, { n: 5 }); } paint(); } }, then); };
-        return { draw: paint, point: function () { if (!X.help && !(X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null; if (r.ans.indexOf(d.s) !== 0) return [86, 82]; var c = r.ans.charAt(d.s.length); return c ? [14 + (+c % 5) * 19.500, (+c < 5 ? 100 : 115)] : null; },
+        return { draw: paint, point: function () { if (!X.help && !X.demo) return X.teach >= 2 && !d.moved ? [54, 81] : null; if (r.ans.indexOf(d.s) !== 0) return [86, 82]; var c = r.ans.charAt(d.s.length); return c ? [14 + (+c % 5) * 19.500, (+c < 5 ? 100 : 115)] : null; },
           miss: function () { var n = +d.s, m = n * 10; out = true; mood = 'wow'; if (m > r.n) { X.say(n + ' boxes hold ' + (m >= 1000 ? m.toLocaleString('en-US') : m) + ' candles. ' + (n > 30 ? 'Help, we are full of boxes!' : 'Too many!')); rows = r.n / 10; fx.shake(st, 1); tween(X, 1200, function (k) { pile = Math.round(k * Math.min(99, n - r.n / 10)); paint(); }); } else { mood = 'calm'; X.say(n + (n === 1 ? ' box fills ' : ' boxes fill ') + (n === 1 ? '1 row' : n + ' rows') + '. That is only ' + m + '!'); pour(n); } X.later(6400, function () { back(); X.say(X.askFor()); }); },
           win: function () { mood = 'yay'; pour(r.n / 10, function () { fx.boom(st, 'confetti', 65, 40, { n: 30 }); sound('ding'); }); } };
       }
@@ -227,7 +227,7 @@
           s += guests(X, 68); V.set(s);
         };
         var pour = function (n, then) { tween(X, 160 * n + 100, function (k) { var q = Math.round(k * n); if (q !== rows) { rows = q; sound('pop'); fx.boom(st, 'spark', 69, 29 + Math.min(10, q) * 3, { n: 5 }); paint(); } }, then); };
-        return { draw: paint, point: function () { if (!X.help && !(X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null; return d.k < 10 ? [88, 113] : d.k > 10 ? [16, 113] : null; },
+        return { draw: paint, point: function () { if (!X.help && !X.demo && (!X.teach || d.moved)) return null; return d.k < 10 ? [88, 113] : d.k > 10 ? [16, 113] : null; },
           miss: function () { var k = d.k; out = true; mood = k > 10 ? 'wow' : 'calm'; if (k > 10) { X.say('The cake is full after 10 boxes! ' + (k - 10 === 1 ? 'One falls' : k - 10 + ' fall') + ' in the sea.'); pour(10, function () { for (var i = 10; i < k; i++) (function (i) { X.sk.after((i - 10) * 140, function () { sound('toot'); fx.fly(st, '', [84, 40], [104, 58 + i], { html: '<svg viewBox="-6 -8 12 16">' + box(0, 0, 1) + '</svg>', size: 11, ms: 800, high: 14, spin: 300, then: function () { fx.boom(st, 'splash', 97, 58, { n: 10 }); } }); }); })(i); }); } else { X.say(k === 1 ? 'Only 1 row burns. That is 10, not a hundred yet!' : 'Only ' + k + ' rows burn. That is ' + k * 10 + ', not a hundred yet!'); pour(k); } X.draw(); X.later(6600, function () { back(); X.say(X.askFor()); }); },
           win: function () { mood = 'yay'; pour(10, function () { fx.boom(st, 'confetti', 69, 42, { n: 30 }); sound('ding'); }); } };
       }

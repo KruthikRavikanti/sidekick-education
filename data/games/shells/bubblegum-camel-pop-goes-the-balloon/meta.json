@@ -1,0 +1,10 @@
+{
+  "subskillId": "2.NBT.B.7-2",
+  "title": "Bubblegum Camel: Pop Goes the Balloon",
+  "emoji": "🌵",
+  "premise": "An order has holes for gum. Too few gumballs? Pop a bubble with the cactus: ten new ones!",
+  "idea": "The shelves hold 3 balloons, 4 bubbles and 2 gumballs, and under each shelf is a paper with holes for 126. The child swipes the gum down. 2 gumballs cannot fill 6 holes. A child who turns it around, 6 take away 2, leaves 4 empty holes, and the lizard counts the holes as if they were gum: 224. One tap with the cactus pops a bubble into ten gumballs, and across a zero a balloon has to pop first. Then all holes are full and what is still on the shelves is the answer.",
+  "author": "Claude (shell)",
+  "shell": "gumcamel",
+  "mistake": "takes_smaller_from_larger"
+}

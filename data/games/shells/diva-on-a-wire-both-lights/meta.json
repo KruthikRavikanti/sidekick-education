@@ -1,0 +1,10 @@
+{
+  "subskillId": "8.EE.C.8-2",
+  "title": "Diva on a Wire: Both Lights",
+  "emoji": "🎭",
+  "premise": "Gloria sings only when both spotlights hit her. Aim the lights, then fly her in on her wire.",
+  "idea": "The stage is a graph and every rule is a spotlight. The child slides two rings to the heights the rule gives, the light shoots through them, and then the child flies an opera diva to the one spot both lights hit. On the floor, where a line meets the x-axis, one light ends alone and she is lit on one side only. Parallel lights never meet, so she goes to her dressing room.",
+  "author": "Claude (shell)",
+  "shell": "divawire",
+  "mistake": "solution_on_the_axis"
+}

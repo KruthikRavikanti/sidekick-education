@@ -1214,6 +1214,122 @@
    }
   }
  },
+ "divawire": {
+  "name": "Diva on a Wire",
+  "oneLine": "Fly an opera diva to the one spot two spotlights share, or stretch a rubber drummer until gong and cymbal ring in one bang.",
+  "actions": [
+   "steer",
+   "slide",
+   "drag",
+   "build"
+  ],
+  "models": [
+   "coordinate-grid",
+   "line-graph",
+   "number-line",
+   "equation"
+  ],
+  "topics": [
+   "systems",
+   "linear-relationships",
+   "equations",
+   "coordinate-plane",
+   "rounding-estimating"
+  ],
+  "numbers": [
+   "to-20",
+   "negatives",
+   "decimals"
+  ],
+  "places": [
+   "music-stage"
+  ],
+  "moods": [
+   "silly",
+   "cool"
+  ],
+  "tone": "sleek",
+  "heroes": [
+   "Gloria the diva",
+   "Lars the rubber drummer",
+   "a conductor with a wig"
+  ],
+  "things": [
+   "spotlight",
+   "ring",
+   "gong",
+   "cymbal",
+   "cardboard moon",
+   "number line",
+   "wig"
+  ],
+  "shows": "A pair solves a system only when both rules are true at once: both lights, or both hits.",
+  "bestFor": "systems of two linear equations by graphing, estimating, substitution and elimination",
+  "notFor": "numbers over 16, writing equations from stories, fractions as answers in the drum rounds, infinitely many solutions",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": true
+  },
+  "kinds": {
+   "lights": {
+    "does": "Slide rings to the heights a rule gives, then fly the diva to where both lights meet, or send her home if they never do.",
+    "keys": [
+     "kind",
+     "a",
+     "b",
+     "rings"
+    ],
+    "actions": [
+     "steer",
+     "slide"
+    ],
+    "models": [
+     "coordinate-grid",
+     "line-graph",
+     "equation"
+    ],
+    "topics": [
+     "systems",
+     "linear-relationships",
+     "coordinate-plane",
+     "rounding-estimating"
+    ],
+    "numbers": [
+     "to-10",
+     "negatives",
+     "decimals"
+    ]
+   },
+   "bang": {
+    "does": "Roll a drummer to x and pull his arms to y, or drag 2x onto his arm, until both rules are true.",
+    "keys": [
+     "kind",
+     "sum",
+     "diff",
+     "rule",
+     "from",
+     "dark"
+    ],
+    "actions": [
+     "slide",
+     "drag"
+    ],
+    "models": [
+     "number-line",
+     "equation"
+    ],
+    "topics": [
+     "systems",
+     "equations"
+    ],
+    "numbers": [
+     "to-20",
+     "negatives"
+    ]
+   }
+  }
+ },
  "echocave": {
   "name": "Echo Cave",
   "oneLine": "Pick a tool for the story: a horn calls whole groups of bats, a rope one, a lamp sends one off.",
@@ -1654,6 +1770,202 @@
      "area-perimeter",
      "multiplication",
      "addition"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   }
+  }
+ },
+ "gumcamel": {
+  "name": "Bubblegum Camel",
+  "oneLine": "A camel chews ten gumballs into one bubble, a cactus pops one back into ten, and a lizard paints the number.",
+  "actions": [
+   "swap",
+   "swipe",
+   "drag",
+   "group"
+  ],
+  "models": [
+   "place-value",
+   "ten-frame"
+  ],
+  "topics": [
+   "addition",
+   "subtraction",
+   "place-value"
+  ],
+  "numbers": [
+   "to-100",
+   "to-1000"
+  ],
+  "places": [
+   "desert",
+   "shop-market"
+  ],
+  "moods": [
+   "silly"
+  ],
+  "tone": "playful",
+  "heroes": [
+   "camel",
+   "lizard"
+  ],
+  "things": [
+   "gumball",
+   "gum bubble",
+   "balloon",
+   "sack",
+   "cactus",
+   "sign",
+   "order with holes"
+  ],
+  "shows": "Ten of one kind become one of the next bigger kind, and back, so every place holds one digit.",
+  "bestFor": "adding and subtracting to 1000 with new tens and hundreds, also across a zero",
+  "notFor": "sums over 999, sums or differences with nothing to trade, decimals",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": true
+  },
+  "kinds": {
+   "add": {
+    "does": "Drag sacks to the right shelves, then send ten up to the camel until every place holds one digit.",
+    "keys": [
+     "a",
+     "b"
+    ],
+    "actions": [
+     "drag",
+     "swap",
+     "swipe"
+    ],
+    "models": [
+     "place-value"
+    ],
+    "topics": [
+     "addition",
+     "place-value"
+    ],
+    "numbers": [
+     "to-100",
+     "to-1000"
+    ]
+   },
+   "sub": {
+    "does": "Pop balloons and bubbles into ten smaller ones until all the holes on an order can be filled.",
+    "keys": [
+     "a",
+     "b"
+    ],
+    "actions": [
+     "swap",
+     "swipe"
+    ],
+    "models": [
+     "place-value"
+    ],
+    "topics": [
+     "subtraction",
+     "place-value"
+    ],
+    "numbers": [
+     "to-100",
+     "to-1000"
+    ]
+   }
+  }
+ },
+ "hattrick": {
+  "name": "Hat Trick",
+  "oneLine": "Barnaby the badger pulls chains of rabbits out of a row of hats, or makes a whole crowd vanish.",
+  "actions": [
+   "drag",
+   "swipe",
+   "add-one",
+   "tap-each"
+  ],
+  "models": [
+   "equal-groups",
+   "array",
+   "equation"
+  ],
+  "topics": [
+   "multiplication",
+   "division"
+  ],
+  "numbers": [
+   "to-100"
+  ],
+  "places": [
+   "music-stage"
+  ],
+  "moods": [
+   "silly",
+   "wonder"
+  ],
+  "tone": "playful",
+  "heroes": [
+   "Barnaby the badger magician",
+   "rabbits",
+   "a moth"
+  ],
+  "things": [
+   "top hat",
+   "carrot",
+   "plate",
+   "poster",
+   "wall of hats",
+   "magic wand",
+   "stage curtain"
+  ],
+  "shows": "Every hat holds the same number, so hats with 0 give nothing, and dividing asks how many hats fill up.",
+  "bestFor": "facts with 0, 1, 2, 5 and 10, and division facts",
+  "notFor": "remainders, more than 10 hats or 100 rabbits, a pull round without a 0",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": true
+  },
+  "kinds": {
+   "pull": {
+    "does": "Toss one carrot for each rabbit on the plate of every trick, then the hats give up their chains.",
+    "keys": [
+     "pull"
+    ],
+    "actions": [
+     "drag",
+     "add-one"
+    ],
+    "models": [
+     "equal-groups",
+     "array"
+    ],
+    "topics": [
+     "multiplication"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   },
+   "hide": {
+    "does": "Sweep just enough hats off a wall, and the rabbits jump in, the same number in each.",
+    "keys": [
+     "hide",
+     "rows"
+    ],
+    "actions": [
+     "swipe",
+     "add-one"
+    ],
+    "models": [
+     "equal-groups",
+     "array",
+     "equation"
+    ],
+    "topics": [
+     "division",
+     "multiplication"
     ],
     "numbers": [
      "to-100"
@@ -2281,6 +2593,98 @@
     ],
     "numbers": [
      "fractions"
+    ]
+   }
+  }
+ },
+ "monsterwaiter": {
+  "name": "Monster Waiter",
+  "oneLine": "Nelly the lake monster swims along a castle hotel and stretches her neck to the window that an ordered pair names.",
+  "actions": [
+   "slide",
+   "swipe",
+   "find"
+  ],
+  "models": [
+   "coordinate-grid",
+   "open-jumps"
+  ],
+  "topics": [
+   "coordinate-plane"
+  ],
+  "numbers": [
+   "to-10"
+  ],
+  "places": [
+   "castle-magic",
+   "river-pond",
+   "night"
+  ],
+  "moods": [
+   "silly",
+   "wonder"
+  ],
+  "tone": "playful",
+  "heroes": [
+   "lake monster",
+   "duck",
+   "bear in a bath tub"
+  ],
+  "things": [
+   "castle",
+   "window",
+   "tray",
+   "tower",
+   "buoy",
+   "bath tub"
+  ],
+  "shows": "The water line is the x-axis, the tower is the y-axis, and every pair counts from their corner.",
+  "bestFor": "ordered pairs, the axes and the origin in the first quadrant",
+  "notFor": "negative numbers, numbers over 8, fractions, scales that skip",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": true
+  },
+  "kinds": {
+   "pull": {
+    "does": "Pull her head along the water and up the wall to the point, also when one number is 0.",
+    "keys": [
+     "orders"
+    ],
+    "actions": [
+     "slide",
+     "find"
+    ],
+    "models": [
+     "coordinate-grid"
+    ],
+    "topics": [
+     "coordinate-plane"
+    ],
+    "numbers": [
+     "to-10"
+    ]
+   },
+   "strokes": {
+    "does": "In the fog, count strokes to the right and floors up, starting at the corner for every order.",
+    "keys": [
+     "orders",
+     "from"
+    ],
+    "actions": [
+     "swipe",
+     "add-one"
+    ],
+    "models": [
+     "coordinate-grid",
+     "open-jumps"
+    ],
+    "topics": [
+     "coordinate-plane"
+    ],
+    "numbers": [
+     "to-10"
     ]
    }
   }
@@ -3866,6 +4270,154 @@
     ],
     "numbers": [
      "fractions"
+    ]
+   }
+  }
+ },
+ "tiredbird": {
+  "name": "Tired Bird Air",
+  "oneLine": "An airline for birds who are tired of flying: board the plane that climbs more, or fill every seat to 100%.",
+  "actions": [
+   "drag",
+   "slide",
+   "group",
+   "aim"
+  ],
+  "models": [
+   "coordinate-grid",
+   "equal-groups",
+   "bar-model"
+  ],
+  "topics": [
+   "ratios-rates",
+   "percents",
+   "proportions",
+   "coordinate-plane"
+  ],
+  "numbers": [
+   "to-20",
+   "to-100",
+   "percents"
+  ],
+  "places": [
+   "sky",
+   "roads-vehicles",
+   "animals"
+  ],
+  "moods": [
+   "silly",
+   "cool"
+  ],
+  "tone": "sleek",
+  "heroes": [
+   "sleepy birds with neck pillows",
+   "a giant blow-up chicken"
+  ],
+  "things": [
+   "plane",
+   "chicken",
+   "ring",
+   "chart",
+   "cabin",
+   "rope",
+   "seat"
+  ],
+  "shows": "A ratio is a straight path from (0, 0), and a percent is a number of equal cabins.",
+  "bestFor": "comparing two ratios, and finding the whole from a part and a percent",
+  "notFor": "ratios over 16 to 14, percents that are not whole cabins, percent change",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": false
+  },
+  "kinds": {
+   "climb": {
+    "does": "Board the plane that climbs more for its distance and hang rings on its straight path.",
+    "keys": [
+     "job",
+     "planes",
+     "rings"
+    ],
+    "actions": [
+     "drag",
+     "slide"
+    ],
+    "models": [
+     "coordinate-grid"
+    ],
+    "topics": [
+     "ratios-rates",
+     "coordinate-plane"
+    ],
+    "numbers": [
+     "to-20"
+    ]
+   },
+   "fuel": {
+    "does": "Two syrup and water mixes: board the plane with the stronger one and hang its rings.",
+    "keys": [
+     "job",
+     "planes",
+     "rings"
+    ],
+    "actions": [
+     "drag",
+     "slide"
+    ],
+    "models": [
+     "coordinate-grid"
+    ],
+    "topics": [
+     "ratios-rates"
+    ],
+    "numbers": [
+     "to-20"
+    ]
+   },
+   "dots": {
+    "does": "Each plane was seen once as a point: find the steeper path from (0, 0).",
+    "keys": [
+     "job",
+     "planes",
+     "rings"
+    ],
+    "actions": [
+     "drag",
+     "slide"
+    ],
+    "models": [
+     "coordinate-grid"
+    ],
+    "topics": [
+     "ratios-rates",
+     "coordinate-plane"
+    ],
+    "numbers": [
+     "to-20"
+    ]
+   },
+   "seats": {
+    "does": "Rope off as many birds as one cabin holds and send a group into every empty cabin.",
+    "keys": [
+     "job",
+     "birds",
+     "percent",
+     "cabins",
+     "who"
+    ],
+    "actions": [
+     "slide",
+     "group"
+    ],
+    "models": [
+     "equal-groups",
+     "bar-model"
+    ],
+    "topics": [
+     "percents"
+    ],
+    "numbers": [
+     "to-100"
     ]
    }
   }

@@ -131,7 +131,7 @@
           s += D.rect(33.500, 101, 33, 14, '#ffffff', 3.500, 'stroke="#8a5230" stroke-width=".9"') + K.txt(50, 108.500, count(r.n, d.e), count(r.n, d.e).length > 5 ? 6.800 : 8, INK) + K.txt(50, 113, d.e < 0 ? 'of a flea' : 'fleas', 3.700, '#8a5230'); V.set(s);
         };
         return { draw: paint,
-          point: function () { if (!X.help && !(X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null; return d.e < r.e ? [86, 115] : d.e > r.e ? [20, 115] : null; },
+          point: function () { if (!X.help && !X.demo) return null; return d.e < r.e ? [86, 115] : d.e > r.e ? [20, 115] : null; },
           miss: function () {
             out = true; mood = 'wow'; if (d.e < 0) { X.say(d.e === -1 ? 'That is one leg of a flea. It cannot carry a thing!' : d.e === -2 ? 'That is just one shoe. Nobody is in it!' : 'That is one shoe lace. Not even a shoe!'); fx.boom(st, 'smoke', 50, 80, { n: 10 }); sound('toot'); }
             else if (d.e < r.e) { X.say(r.what === 'lemonade' ? 'They drink and drink. Look how much is still there!' : 'Heave! Only this much goes up.'); tween(X, 500, function (k) { lift = 5 * Math.sin(k * 1.570); if (out) paint(); }); fx.shake(st, 0.6); }
@@ -173,11 +173,11 @@
           s += D.rect(x - 1.500, y - h / 2 - 0.700, 3.200, h + 1.400, '#ffffff', 1.200, 'stroke="' + P.dark(c, 0.150) + '" stroke-width=".4"') + D.circ(x + Math.max(2.500, w) + 0.800, y, h * 0.260, '#ffffff', 'stroke="' + P.dark(c, 0.100) + '" stroke-width=".4"'); if (lines) for (k = 1; k < n; k++) s += D.line(x + k * UW, y - h / 2 + 0.400, x + k * UW, y + h / 2 - 0.400, '#ffffff', 1); return s;
         };
         var paint = function () {
-          var s = D.rect(2, 26.500, 96, 9 + H * N, 'rgba(255,252,240,.8)', 3, 'stroke="#8a5230" stroke-width=".8"') + D.rect(2, 26.500, 17, 8, '#8a5230', 3) + D.rect(81, 26.500, 17, 8, '#8a5230', 3) + K.txt(10.500, 32, u.big[1], 4.300, '#ffffff') + K.txt(89.500, 32, u.small, 4.300, '#ffffff'), i, y, L, v, h = food ? 5.600 : N > 3 ? 7 : 8.500, help = X.teach >= 2 || X.help || X.won(), show = out || X.won(), k, bad;
+          var s = D.rect(2, 26.500, 96, 9 + H * N, 'rgba(255,252,240,.8)', 3, 'stroke="#8a5230" stroke-width=".8"') + D.rect(2, 26.500, 17, 8, '#8a5230', 3) + D.rect(81, 26.500, 17, 8, '#8a5230', 3) + K.txt(10.500, 32, u.big[1], 4.300, '#ffffff') + K.txt(89.500, 32, u.small, 4.300, '#ffffff'), i, y, L, v, h = food ? 5.600 : N > 3 ? 7 : 8.500, help = X.help || X.demo || X.won(), show = out || X.won(), k, bad;
           for (i = 0; i < N; i++) {
             y = yc(i); L = r.left[i] * UW; v = d.v[i] / r.k * UW; bad = show && d.v[i] !== r.ans[i]; if (i) s += D.line(4, y - H / 2, 96, y - H / 2, '#d9c0a0', 0.500, 'stroke-dasharray="1.500 1.500"');
-            if (help) for (k = 1; k <= r.left[i]; k++) s += D.line(A + k * UW, y + h / 2 + 0.800, A + k * UW, y + h / 2 + 2.600, '#8a5230', 0.500) + (N < 4 || k === r.left[i] ? K.txt(A + (k - 0.500) * UW, y + h / 2 + (N > 3 ? 3.200 : 3.600), k, 3, '#8a5230') : '');
-            if (X.teach >= 2 && i >= r.give && !show) s += D.rect(A, y - h / 2, L, h, 'none', h / 2, 'stroke="#c9a27a" stroke-width=".6" stroke-dasharray="1.500 1.200"');
+            if (help || (X.teach && i < r.give)) for (k = 1; k <= r.left[i]; k++) s += D.line(A + k * UW, y + h / 2 + 0.800, A + k * UW, y + h / 2 + 2.600, '#8a5230', 0.500) + (N < 4 || k === r.left[i] ? K.txt(A + (k - 0.500) * UW, y + h / 2 + (N > 3 ? 3.200 : 3.600), k, 3, '#8a5230') : '');
+            if ((X.help || X.demo) && i >= r.give && !show) s += D.rect(A, y - h / 2, L, h, 'none', h / 2, 'stroke="#c9a27a" stroke-width=".6" stroke-dasharray="1.500 1.200"');
             // the dog: his back end with the tail, or his hungry face
             var body = '';
             if (food) body = D.pic('🐶', 8, y - 1, N > 3 ? 12 : 13.500, bad ? 'class="k-shake"' : show ? 'class="k-bob"' : '');
@@ -194,7 +194,7 @@
           V.set(s);
         };
         return { draw: paint,
-          point: function () { if (!X.help && !(X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null; for (var i = r.give; i < N; i++) if (d.v[i] !== r.ans[i]) return X.demo ? [92, yc(i) + 5] : [A + Math.max(d.v[i] / r.k * UW, 3) + 6, yc(i) + 7]; return null; },
+          point: function () { if (!X.help && !X.demo && (!X.teach || d.moved)) return null; for (var i = r.give; i < N; i++) if (d.v[i] !== r.ans[i]) return X.demo ? [92, yc(i) + 5] : [A + Math.max(d.v[i] / r.k * UW, 3) + 6, yc(i) + 7]; return null; },
           miss: function () { out = true; var i, lo = 0, hi = 0; for (i = r.give; i < N; i++) { if (d.v[i] < r.ans[i]) lo += 1; if (d.v[i] > r.ans[i]) hi += 1; } X.say(lo ? (food ? 'Still hungry! He looks at your lunch now.' : 'Brrr! A cold tail pokes out.') : food ? 'Too much! He needs a nap and bigger pants.' : 'Too long! He trips over his own sock.'); fx.shake(st, 0.8); if (!food && lo) fx.boom(st, 'bubble', 70, yc(N - 1), { n: 10, colors: ['#ffffff', '#c9f0ff'] }); X.later(5600, function () { back(); X.say(X.askFor()); }); },
           win: function () { wag = true; for (var i = 0; i < N; i++) (function (i) { X.sk.after(150 + i * 180, function () { sound('pop'); fx.boom(st, food ? 'star' : 'spark', A + r.left[i] * UW, yc(i), { n: 12 }); fx.note(st, A + r.left[i] * UW * 0.500, yc(i) - 6, r.left[i] + ' × ' + r.k, '#8a5230'); }); })(i); X.say(food ? 'Burp! That was just right.' : 'Warm tails! Wag, wag, wag.'); } };
       }

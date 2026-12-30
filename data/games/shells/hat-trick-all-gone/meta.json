@@ -1,0 +1,10 @@
+{
+  "subskillId": "3.OA.C.7-4",
+  "title": "Hat Trick: All Gone",
+  "emoji": "🐇",
+  "premise": "Too many rabbits! Take just enough hats off the wall and make every one of them vanish.",
+  "idea": "42 rabbits have to vanish and 7 fit in every hat. The child sweeps hats off a wall where they hang in fives, so 5 hats, 35 rabbits, is the place to start from. Then the rabbits jump in seven at a time while the hats count 7, 14, 21 up to 6 × 7 = 42. Taking 7 away once gives 35 hats: six fill up and the other 29 bury the magician. So 42 ÷ 7 asks how many sevens, not what is left.",
+  "author": "Claude (shell)",
+  "shell": "hattrick",
+  "mistake": "takes_one_group_away"
+}

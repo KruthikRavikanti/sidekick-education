@@ -1,0 +1,10 @@
+{
+  "subskillId": "6.RP.A.3-2",
+  "title": "Tired Bird Air: Mind the Chicken",
+  "emoji": "🐔",
+  "premise": "An airline for birds who are tired of flying. Pick the plane that clears the giant blow-up chicken.",
+  "idea": "Two planes climb by a ratio, or run on syrup and water. The child carries the flock to one of them and hangs rings on its path, which is a straight line from (0, 0). The plane with the bigger up number often needs more across for it, so it is lower at the same distance and bonks into a giant blow-up chicken.",
+  "author": "Claude (shell)",
+  "shell": "tiredbird",
+  "mistake": "bigger_amount_is_stronger"
+}

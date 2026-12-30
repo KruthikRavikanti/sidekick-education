@@ -2,7 +2,7 @@
  "4.MD.A.1-1": [
   {
    "id": "wrong_power_of_ten",
-   "about": "100 centimeters in a meter, 1,000 grams in a kilogram",
+   "about": "A meter is 100 centimeters, a kilogram 1,000 grams",
    "belief": "Knows that metric units go by tens, but takes 10, 100 or 1,000 by feel, so 5 kilograms is 500 grams",
    "from": "picked by hand",
    "game": "wizard-kitchen-zap-it-small",

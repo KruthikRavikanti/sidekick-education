@@ -1,0 +1,10 @@
+{
+  "subskillId": "2.NBT.B.7-1",
+  "title": "Bubblegum Camel: Ten to Chew",
+  "emoji": "🐪",
+  "premise": "Camilla sells gum in the desert. She chews ten and blows one big one. The sign must be right!",
+  "idea": "Gumballs are ones, bubbles are tens and balloons are hundreds. The child drags the sacks of the second number to their shelves, and now 12 bubbles and 14 gumballs lie there. A lizard paints what he sees in each place: 5, 12, 14, a sign that says 51,214 and falls on him. So the child swipes ten gumballs up to the camel, she chews them and blows one bubble, and ten bubbles become one balloon. Then every place holds one digit, and the sign is right.",
+  "author": "Claude (shell)",
+  "shell": "gumcamel",
+  "mistake": "writes_two_digits_in_one_place"
+}

@@ -1,0 +1,150 @@
+{
+ "5.G.A.1-1": [
+  {
+   "id": "reverses_x_y",
+   "about": "Across comes first, then up",
+   "belief": "Mixes up which number is across and which is up",
+   "from": "skill map",
+   "game": "constellation-star-rover",
+   "seenIn": "answer",
+   "comesFrom": "",
+   "comesFromWhy": "The order of the two numbers is an agreement that is learned right here.",
+   "examples": [
+    {
+     "problem": "In the point (3, 5), which number tells how far to go across?",
+     "child": "5",
+     "answer": "3",
+     "check": ""
+    },
+    {
+     "problem": "What is the x-coordinate of (7, 2)?",
+     "child": "2",
+     "answer": "7",
+     "check": ""
+    },
+    {
+     "problem": "In (4, 9), which number tells how far up to go?",
+     "child": "4",
+     "answer": "9",
+     "check": ""
+    },
+    {
+     "problem": "A point is 6 units right and 1 unit up from the origin. What are its coordinates?",
+     "child": "(1, 6)",
+     "answer": "(6, 1)",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "zero_picks_the_wrong_axis",
+   "about": "A 0 means no steps that way",
+   "belief": "Hears x = 0 and puts the point on the x-axis, so (0, 4) sits on the bottom line",
+   "from": "picked by hand",
+   "newWorld": "Monster Waiter",
+   "seenIn": "answer",
+   "comesFrom": "2.MD.B.6-2",
+   "comesFromWhy": "0 has to mean no jump at all along that number line.",
+   "examples": [
+    {
+     "problem": "Is the point (0, 4) on the x-axis or the y-axis?",
+     "child": "x-axis",
+     "answer": "y-axis",
+     "check": ""
+    },
+    {
+     "problem": "On which axis does (6, 0) lie?",
+     "child": "the y-axis",
+     "answer": "the x-axis",
+     "check": ""
+    },
+    {
+     "problem": "Which axis is the point (0, 9) on?",
+     "child": "x",
+     "answer": "y",
+     "check": ""
+    },
+    {
+     "problem": "A point is on the y-axis, 5 units from the origin. Write its ordered pair.",
+     "child": "(5, 0)",
+     "answer": "(0, 5)",
+     "check": ""
+    },
+    {
+     "problem": "Which of these points lies on the x-axis: (3, 0) or (0, 3)?",
+     "child": "(0, 3)",
+     "answer": "(3, 0)",
+     "check": ""
+    }
+   ]
+  }
+ ],
+ "5.G.A.1-2": [
+  {
+   "id": "counts_lines_not_units",
+   "about": "Count the steps, not the lines",
+   "belief": "Calls the first line 1 instead of 0, so every number comes out one too big",
+   "from": "skill map",
+   "game": "constellation-sky-map",
+   "seenIn": "answer",
+   "comesFrom": "2.MD.B.6-2",
+   "comesFromWhy": "On a number line the start is 0, and only the jumps are counted.",
+   "examples": [
+    {
+     "problem": "A point is 2 units right and 6 units up from the origin. Write its ordered pair.",
+     "child": "(3, 7)",
+     "answer": "(2, 6)",
+     "check": ""
+    },
+    {
+     "problem": "A point is 7 right and 0 up. Ordered pair?",
+     "child": "(8, 1)",
+     "answer": "(7, 0)",
+     "check": ""
+    },
+    {
+     "problem": "Start at the origin. Move 4 units to the right and 3 units up. What are the coordinates?",
+     "child": "(5, 4)",
+     "answer": "(4, 3)",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "counts_from_the_last_point",
+   "about": "Every point starts at (0, 0) again",
+   "belief": "Counts the next point from the last one, so after (2, 1) the pair (4, 3) lands at (6, 4)",
+   "from": "picked by hand",
+   "newWorld": "Monster Waiter",
+   "seenIn": "answer",
+   "comesFrom": "5.G.A.1-1",
+   "comesFromWhy": "The origin has to be the start of every ordered pair.",
+   "examples": [
+    {
+     "problem": "Point A is 2 units right and 1 unit up from the origin. Point B is 4 units right and 3 units up from the origin. What is the ordered pair for B?",
+     "child": "(6, 4)",
+     "answer": "(4, 3)",
+     "check": ""
+    },
+    {
+     "problem": "Plot (3, 2). Then plot the point that is 5 right and 1 up from the origin. What are the coordinates of the second point?",
+     "child": "(8, 3)",
+     "answer": "(5, 1)",
+     "check": ""
+    },
+    {
+     "problem": "A tree is 1 right and 5 up from the origin. A bench is 6 right and 0 up from the origin. Where is the bench?",
+     "child": "(7, 5)",
+     "answer": "(6, 0)",
+     "check": ""
+    },
+    {
+     "problem": "Plot A at (2, 2) and B at (4, 5). Where on the grid did you put B?",
+     "child": "(6, 7)",
+     "answer": "(4, 5)",
+     "check": ""
+    }
+   ]
+  }
+ ]
+}

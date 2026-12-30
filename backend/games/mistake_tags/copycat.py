@@ -42,4 +42,5 @@ def _(w): q, said = groups(w), re.fullmatch(r'(\d+) ?\+ ?(\d+)(?: ?= ?\d+)?', w.
 @rule('groups_and_size_swapped')
 def _(w):
     q, said = groups(w), re.fullmatch(rf'(\d+) ?{_TIMES} ?(\d+)(?: ?= ?(\d+))?', w.words.strip())
+    if q and re.search(rf'\b{q[1]} ?{_TIMES} ?{q[0]}\b', w.answer.casefold()): return False   # the answer key takes both orders
     return bool(q and said and _writes(w)) and not re.search(rf'\d ?{_TIMES} ?\d', w.text) and q[0] != q[1] and (int(said[1]), int(said[2])) == (q[1], q[0]) and (not said[3] or int(said[3]) == q[0] * q[1])

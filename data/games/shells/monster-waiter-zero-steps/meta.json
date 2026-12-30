@@ -1,0 +1,10 @@
+{
+  "subskillId": "5.G.A.1-1",
+  "title": "Monster Waiter: Zero Steps",
+  "emoji": "🛎️",
+  "premise": "Nelly the lake monster brings dinner to a castle hotel. Swim across, stretch up, and mind the 0!",
+  "idea": "A castle hotel stands in a lake: the water line is the x-axis, the tower is the y-axis, and there is a window at every point. The child pulls the head of a lake monster, her body swims along and her neck stretches. The order says (0, 4). A child who hears x = 0 and goes to the x-axis swims to 4, and a duck wears the dinner. Not one stroke across, four floors up the tower: that is the y-axis. (5, 0), the origin and points in the middle of the wall follow.",
+  "author": "Claude (shell)",
+  "shell": "monsterwaiter",
+  "mistake": "zero_picks_the_wrong_axis"
+}

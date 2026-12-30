@@ -1,0 +1,144 @@
+{
+ "8.EE.C.8-2": [
+  {
+   "id": "reads_y_before_x",
+   "about": "Reading a crossing point: x first, then y",
+   "belief": "Finds the crossing but writes the height before the distance across",
+   "from": "skill map",
+   "game": "ride-wars-draw-the-roads",
+   "comesFrom": "5.G.A.1-1",
+   "comesFromWhy": "An ordered pair goes across first and then up. That comes long before systems.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "Graph y = x + 1 and y = -x + 5. Where do they cross?",
+     "child": "(3, 2)",
+     "answer": "(2, 3)",
+     "check": ""
+    },
+    {
+     "problem": "Solve the system by graphing: y = 2x - 3 and y = -x + 9",
+     "child": "(5, 4)",
+     "answer": "(4, 5)",
+     "check": ""
+    },
+    {
+     "problem": "Lines x + y = 7 and y = x + 1 are drawn on a grid. Name the point where they meet.",
+     "child": "x = 4, y = 3",
+     "answer": "(3, 4)",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "solution_on_the_axis",
+   "about": "The solution is where both lines meet",
+   "belief": "Thinks the solutions are the points where each line meets the x-axis",
+   "from": "skill map, Eedi 16176",
+   "newWorld": "Diva on a Wire",
+   "comesFrom": "8.EE.C.8-1",
+   "comesFromWhy": "A solution must lie on both lines. On the axis there is only one of them.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "Graph y = x + 1 and y = -x + 5. Where do they cross?",
+     "child": "(-1, 0) and (5, 0)",
+     "answer": "(2, 3)",
+     "check": ""
+    },
+    {
+     "problem": "Solve by graphing: y = 2x - 4, y = -x + 5",
+     "child": "x = 2 and x = 5",
+     "answer": "(3, 2)",
+     "check": ""
+    },
+    {
+     "problem": "Use a graph to estimate the solution of y = x - 2 and y = -0.5x + 6.",
+     "child": "(2, 0)",
+     "answer": "about (5.3, 3.3)",
+     "check": ""
+    },
+    {
+     "problem": "Draw x + y = 8 and x - y = 2 on one grid. What is the solution of the system?",
+     "child": "(8, 0) and (2, 0)",
+     "answer": "(5, 3)",
+     "check": ""
+    }
+   ]
+  }
+ ],
+ "8.EE.C.8-3": [
+  {
+   "id": "stops_after_one_value",
+   "about": "Finding both numbers, x and y",
+   "belief": "Finds one value and thinks the system is solved",
+   "from": "skill map",
+   "game": "ride-wars-one-color-gone",
+   "comesFrom": "8.EE.C.8-1",
+   "comesFromWhy": "A solution is a point, so it takes two numbers.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "Solve y = 2x and x + y = 12.",
+     "child": "x = 4",
+     "answer": "(4, 8)",
+     "check": ""
+    },
+    {
+     "problem": "Solve x + y = 10 and x - y = 4.",
+     "child": "7",
+     "answer": "(7, 3)",
+     "check": ""
+    },
+    {
+     "problem": "Use elimination to solve the system 2x + y = 11, x + y = 7",
+     "child": "x = 4",
+     "answer": "(4, 3)",
+     "check": ""
+    },
+    {
+     "problem": "Solve by substitution: y = x - 5 and 2x + y = 1",
+     "child": "y = -3",
+     "answer": "(2, -3)",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "works_in_one_equation",
+   "about": "Both equations have to be true at once",
+   "belief": "Thinks any pair that works in one of the equations solves the system",
+   "from": "skill map, Eedi 16315",
+   "newWorld": "Diva on a Wire",
+   "comesFrom": "8.EE.C.8-1",
+   "comesFromWhy": "The solution belongs to both lines, so it has to fit both equations.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "Solve y = 2x and x + y = 12.",
+     "child": "(6, 6)",
+     "answer": "(4, 8)",
+     "check": ""
+    },
+    {
+     "problem": "Solve x + y = 10 and x - y = 4.",
+     "child": "x = 6, y = 4",
+     "answer": "(7, 3)",
+     "check": ""
+    },
+    {
+     "problem": "Use elimination to solve the system 3x + y = 14, x - y = 2",
+     "child": "(5, 3)",
+     "answer": "(4, 2)",
+     "check": ""
+    },
+    {
+     "problem": "Find the solution by substitution: y = x + 3 and 2x + y = 15",
+     "child": "(5, 5)",
+     "answer": "(4, 7)",
+     "check": ""
+    }
+   ]
+  }
+ ]
+}

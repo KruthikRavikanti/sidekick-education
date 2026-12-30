@@ -31,10 +31,16 @@ def tens_asked(w):
     return numbers[0] if asks else None
 
 
+def meant(w):
+    """The amount the child wrote: 40, '4 tens' or '40 candles'. '4 hundreds' is 400, so it is never taken for a 4."""
+    said = re.fullmatch(r'(?:it is |the )?(\d+) (hundred|ten|one)s?\.?', w.words.strip())
+    return int(said[1]) * _PLACE[said[2] + 's'] if said else w.k
+
+
 @rule('digit_worth_its_face')
-def _(w): q = digit(w); return bool(q) and q[1] > 1 and w.says(q[0])
+def _(w): q, k = digit(w), meant(w); return bool(q) and q[1] > 1 and k == q[0] != w.right
 @rule('digit_one_place_off')
-def _(w): q = digit(w); return bool(q) and w.says(q[0] * q[1] * 10, q[0] * q[1] // 10 if q[1] == 100 else None)
+def _(w): q, k = digit(w), meant(w); return bool(q) and k is not None and k != w.right and k in (q[0] * q[1] * 10, q[0] * q[1] // 10 if q[1] == 100 else None)
 @rule('does_not_trade_ten_tens')
 def _(w):
     have = re.search(r'\b(1[0-9]|[2-9]\d) tens\b', w.text)

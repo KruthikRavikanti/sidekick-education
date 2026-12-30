@@ -89,7 +89,7 @@
       lesson: function (G) {
         var r = G.r, pick = function (v) { return r.t.filter(function (t) { return !!t.v === v; }); }, line = function (v) { return pick(v).map(word).join(''); };
         if (r.job === 'route') return ['The sign in front belongs to the move. Move them together.', { at: 0, say: 'Slides: ' + line(true) + ' = ' + say(short(r.a, 0, r.v).slice(0, 1)) + '.' }, { at: Math.round(abs(r.a) / r.u), say: 'Steps: ' + line(false) + ' = ' + num2(r.b) + '.' }];
-        return [abs(r.k) + ' is not in front of the brackets. Just ' + abs(r.k) + ' steps' + (r.k < 0 ? ' back.' : '.'), { at: abs(r.k), say: (r.one ? 'A lone ' + (r.m < 0 ? MINUS : '+') + ' means 1 turn' : r.n + ' turns') + (r.m < 0 ? ' back' : '') + ': ' + say(short(r.m * r.p[0], 0, r.v).slice(0, 1)) + ' and ' + num2(r.m * r.p[1]) + '.' }, { at: abs(r.k) + abs(r.m), say: num2(r.k) + (r.m * r.p[1] < 0 ? ' ' + MINUS + ' ' : ' + ') + abs(r.m * r.p[1]) + ' = ' + num2(r.b) + ' steps.' }];
+        return [abs(r.k) + ' does not touch the brackets. Just ' + abs(r.k) + (abs(r.k) === 1 ? ' step' : ' steps') + (r.k < 0 ? ' back.' : '.'), { at: abs(r.k), say: (r.one ? 'A lone ' + (r.m < 0 ? MINUS : '+') + ' means 1 turn' : r.n + ' turns') + (r.m < 0 ? ' back' : '') + ': ' + say(short(r.m * r.p[0], 0, r.v).slice(0, 1)) + ' and ' + num2(r.m * r.p[1]) + '.' }, { at: abs(r.k) + abs(r.m), say: num2(r.k) + (r.m * r.p[1] < 0 ? ' ' + MINUS + ' ' : ' + ') + abs(r.m * r.p[1]) + ' = ' + num2(r.b) + ' steps.' }];
       },
       steps: function (G, slip) {
         var r = G.r, out = [], go = function (n, dn, up) { if (n) out.push({ tap: n > 0 ? up : dn, times: abs(n) }); };
@@ -139,7 +139,7 @@
 
     /* ---- the note, Otis's short way, and the wall of fame */
     var paper = function () {
-      var s = D.rect(3, 26.6, 94, 10, '#fff4cf', 1.6, 'stroke="#ffcf4a" stroke-width=".7"') + D.circ(6, 31.6, 0.8, '#17555a') + D.circ(94, 31.6, 0.8, '#17555a'), help = X.teach >= 2 || X.help || X.won(), I = '#1c2a33', i, q;
+      var s = D.rect(3, 26.6, 94, 10, '#fff4cf', 1.6, 'stroke="#ffcf4a" stroke-width=".7"') + D.circ(6, 31.6, 0.8, '#17555a') + D.circ(94, 31.6, 0.8, '#17555a'), help = X.help || X.demo || X.won(), I = '#1c2a33', i, q;
       if (route) { q = ink(r.t, NOTEX, 33.7, Z, I, function (t, i) { return help || shown[i] ? '#d13b2b' : I; }); q.box.forEach(function (b, i) { if (!(help || shown[i] || (go && go.card === i))) return; s += D.rect(b[0] + 0.3, 27.6, b[1] - 0.2, 8, go && go.card === i ? '#ffcf4a' : r.t[i].v ? '#ffd9cc' : '#cdeee4', 1.6); }); return s + q.svg; }
       var a = [{ s: sg(r.k), c: abs(r.k), v: '' }], wa = inkW(a, Z), wp = inkW(r.t, Z), nw = r.one ? 0 : Z * 0.6, all = wa + Z * 1.3 + nw + Z * 0.7 + wp, x = 50 - all / 2, c = go ? go.card : -1; var x1 = x + wa, x2 = x1 + Z * 1.3 + nw;
       if (help || go) s += D.rect(x - 1.2, 27.6, wa + 2.2, 8, c === 0 ? '#ffcf4a' : '#cdeee4', 1.6) + D.rect(x1 + 1.3, 27.6, x2 - x1 - 1.1, 8, c === 1 ? '#ffcf4a' : '#e3d5ff', 1.6) + D.rect(x2 + 0.3, 27.6, wp + Z * 0.72, 8, c === 1 ? '#ffcf4a' : '#ffd9cc', 1.6);
@@ -213,7 +213,7 @@
     };
     return {
       draw: function () { if (X.memo.won == null) X.memo.won = 0; V.set((go ? race() : setup()) + paper() + wall()); if (fx.calm) frame(go ? 0 : 1); },
-      point: function () { if (go || !(X.teach >= 2 || (X.teach >= 1 && !d.moved) || X.help)) return null; if (route) { if (d.a !== r.a) return [d.a < r.a ? 41 : 16, 112]; if (d.b !== r.b) return [d.b < r.b ? 90 : 66, 112]; return null; } if (d.loose !== r.k) return [d.loose < r.k ? 31 : 12, 112]; if (d.turns !== r.m) return [d.turns < r.m ? 74 : 52, 112]; return pairs(r, d) > d.mop ? [93, 112] : null; },
+      point: function () { if (go || !(X.help || X.demo || (route && X.teach >= 2 && !d.moved))) return null; if (route) { if (d.a !== r.a) return [d.a < r.a ? 41 : 16, 112]; if (d.b !== r.b) return [d.b < r.b ? 90 : 66, 112]; return null; } if (d.loose !== r.k) return [d.loose < r.k ? 31 : 12, 112]; if (d.turns !== r.m) return [d.turns < r.m ? 74 : 52, 112]; return pairs(r, d) > d.mop ? [93, 112] : null; },
       miss: function () { demo = null; launch(r.far, false, false); X.later(7600, function () { home(); }); },
       win: function () { demo = null; if (!X.demo) X.memo.won = X.index + 1; launch(r.x[0], true, false); go.then = function () { X.sk.after(1100, function () { launch(r.x[1], true, true); if (X.solo && !X.demo) go.then = function () { fx.finale(X, ['#ffcf4a', '#ff7a59', '#5fe3c0']); }; }); }; },
       begin: function () { X.draw(); }

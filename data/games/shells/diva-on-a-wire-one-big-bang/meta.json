@@ -1,0 +1,10 @@
+{
+  "subskillId": "8.EE.C.8-3",
+  "title": "Diva on a Wire: One Big Bang",
+  "emoji": "🥁",
+  "premise": "Lars the rubber drummer has two things to hit and only one bang. Find the x and y that fit both rules.",
+  "idea": "Lars sits at x and both his arms are y long, so he reaches x + y on one side and x − y on the other. The child rolls him and stretches his arms until gong and cymbal ring in one bang, or drags 2x onto his arm so that it turns into copies of x. A pair that fits only one rule hits one thing, and the other stick takes the conductor's wig off. Later the stage is dark, so the child has to solve it first.",
+  "author": "Claude (shell)",
+  "shell": "divawire",
+  "mistake": "works_in_one_equation"
+}

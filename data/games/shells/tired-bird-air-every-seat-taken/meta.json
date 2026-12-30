@@ -1,0 +1,10 @@
+{
+  "subskillId": "6.RP.A.3-5",
+  "title": "Tired Bird Air: Every Seat Taken",
+  "emoji": "🧳",
+  "premise": "Some tired birds are on board, and the sign says how full it is. Fill the plane so every seat is taken.",
+  "idea": "A plane has 4, 5 or 10 cabins of the same size. The child works out how many birds one full cabin holds, ropes off a group of that size and sends one into every empty cabin until the plane is at 100%. Sending one bird for every percent makes the birds sit on each other's laps and pile up through the roof.",
+  "author": "Claude (shell)",
+  "shell": "tiredbird",
+  "mistake": "one_thing_for_every_percent"
+}

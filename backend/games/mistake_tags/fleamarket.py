@@ -27,7 +27,8 @@ def metric(w):
     want = re.findall(rf'(?:how many|[=] ?(?:[?_]+)?|[?_]+|\bto|\bin|\binto) ?{_UNIT}', w.text)
     if len(have) != 1 or len(set(map(_size, want))) != 1:
         return None
-    (kind, size), (other, small) = _size(have[0][1]), _size(want[0])
+    (kind, size), (other, small) = _size(have[0][1]), _size(want[0]); own = re.search(rf'\d ?{_UNIT}', w.words)
+    if own and _size(own[1]) != (other, small): return None   # 3,000 mm for 3 meters in centimeters is another way to say it
     return (F(have[0][0]), size / small) if kind == other and size > small else None
 
 

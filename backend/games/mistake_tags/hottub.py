@@ -37,7 +37,8 @@ def _(w):
     if not s or not re.search(r'\bcent(?:er|re)|\btypical|\bdescribe', w.text) or not _asks_about_all(w): return False
     half, mean = (s[0] + s[-1]) / 2, sum(s, Fraction(0)) / len(s)
     # where the halfway spot could be meant as the median, the mean or a value that is really there, nothing is claimed
-    if half in (_median(s), mean, round(mean)) or half in s or half == w.right: return False
+    if any(abs(half - other) < (s[-1] - s[0]) / 10 for other in (_median(s), mean)) or half in s or half == w.right: return False
+    if 'spread' in w.text and half == s[-1] - s[0]: return False   # it may be the range
     return _center_said(w) == half
 
 
