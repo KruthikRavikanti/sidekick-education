@@ -425,6 +425,81 @@ def test_a_skill_without_puzzles_gets_its_stored_game_even_with_the_fallback_off
     assert view['state'] == 'ready' and view['game']['id'] == shipped and view['puzzles'] is None
 
 
+def cut_off(client, upload_id, monkeypatch):
+    """Ask for a game, with the server stopping right after its building began: the job is started and nobody is on it."""
+    from backend.games import jobs
+
+    async def stopped(db, clock, *_):
+        with db.transaction() as conn:
+            library.claim_next(conn, clock.now())
+    monkeypatch.setattr(jobs, 'drain', stopped)
+    assert request(client, upload_id) == {'queued': True, 'state': 'building'}
+
+
+def test_a_game_cut_off_by_a_restart_never_leaves_a_child_waiting(family, security_context, homework_games, clock, monkeypatch):
+    from backend.lessons import after_upload
+    child, client = family
+    shipped = store(security_context, status='approved', subskill='6.RP.A.3-1', code=FROG + '\n// shipped')
+    clock.advance(60)
+    problems = [('6.RP.A.3-1', PROPORTION, '217.1')]
+    upload_id = page(security_context, child, problems)
+    with monkeypatch.context() as patch:
+        cut_off(client, upload_id, patch)
+    clock.advance(2 * 24 * 3600)
+    assert suggestion(client, upload_id)['state'] == 'building'   # nothing here ends it: two days later it is still "on the way"
+    # The server starts again: the usual game is there at once, for this child and for the next one on the skill.
+    after_upload.close_games(security_context, starting=True)
+    view = suggestion(client, upload_id)
+    assert view['state'] == 'ready' and view['game']['id'] == shipped and view['canRequest'] is False
+    assert suggestion(client, page(security_context, child, problems))['state'] != 'building'
+    # A few minutes later a page may ask for its own game again, and gets it.
+    clock.advance(library.UNAVAILABLE_RETRY_SECONDS + 1)
+    assert suggestion(client, upload_id)['canRequest'] is True
+    monkeypatch.setitem(main.app.state._state, 'game_adapter', Writer())
+    monkeypatch.setitem(main.app.state._state, 'game_robot', lambda code, css: PASSING)
+    assert request(client, upload_id)['queued'] is True
+    assert suggestion(client, upload_id)['state'] == 'ready' and suggestion(client, upload_id)['forHomework'] is True
+    # What is finished stays as it is.
+    after_upload.close_games(security_context, starting=True)
+    with security_context.db.transaction() as conn:
+        assert [row[0] for row in conn.execute('SELECT status FROM game_jobs ORDER BY created_at')] == ['failed', 'done']
+
+
+def test_only_games_nobody_is_building_are_closed_while_the_server_runs(security_context, clock, monkeypatch):
+    from backend.games import jobs
+    from backend.lessons import after_upload
+    seed_catalog(security_context.db)
+
+    def states():
+        with security_context.db.transaction() as conn:
+            return dict(conn.execute('SELECT subskill_id,status FROM game_jobs').fetchall())
+    with security_context.db.transaction() as conn:
+        library.enqueue(conn, '6.RP.A.3-1', clock.now())
+        library.claim_next(conn, clock.now())
+        clock.advance(library.JOB_LEASE_SECONDS - 10)
+        library.enqueue(conn, '3.OA.A.3-2', clock.now())
+    after_upload.close_games(security_context)
+    assert states() == {'6.RP.A.3-1': 'running', '3.OA.A.3-2': 'queued'}   # one still has time, one was only just asked for
+    clock.advance(11)
+
+    async def while_building():
+        async with jobs._drain_lock:
+            after_upload.close_games(security_context)
+    asyncio.run(while_building())
+    assert states() == {'6.RP.A.3-1': 'running', '3.OA.A.3-2': 'queued'}   # this server is still at it
+    after_upload.close_games(security_context)
+    assert states() == {'6.RP.A.3-1': 'failed', '3.OA.A.3-2': 'queued'}
+    clock.advance(library.JOB_LEASE_SECONDS)
+    monkeypatch.setattr(after_upload, 'LOOK_SECONDS', .01)
+
+    async def a_while():   # the server looks by itself
+        task = asyncio.create_task(after_upload.tend(security_context))
+        await asyncio.sleep(.3)
+        task.cancel()
+    asyncio.run(a_while())
+    assert states() == {'6.RP.A.3-1': 'failed', '3.OA.A.3-2': 'failed'}
+
+
 # ------------------------------------------------------------------ the game follows what the child needs
 
 SOUP = 'Maya shares 8 cups of soup equally into 5 bowls. Then she adds 1 1/4 cups to her bowl. How much soup is in her bowl?'

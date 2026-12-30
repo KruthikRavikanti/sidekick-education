@@ -71,11 +71,25 @@ def _build(security, drain):
         _later(drain(security.db, security.clock))
 
 
+def close_games(security, starting=False):
+    """Without a separate worker: close games whose building stopped halfway (a restart, say), so no child waits for one that
+    is not coming. A game that is being built here right now, and those in line behind it, are left alone."""
+    from backend.games import jobs as game_jobs, library as games
+    if game_jobs.building():
+        return
+    with security.db.transaction() as conn:
+        closed = games.close_abandoned(conn, security.clock.now(), starting)
+    if closed:
+        _log(games_closed=closed)
+
+
 async def tend(security):
-    """Without a separate worker: make the lessons that were kept for a new day, also when no child is there to ask."""
+    """Without a separate worker: make the lessons that were kept for a new day, also when no child is there to ask, and close
+    games that nobody is building any more."""
     while True:
         await asyncio.sleep(LOOK_SECONDS)
         try:
+            close_games(security)
             await jobs.drain(security.db, security.clock)
         except Exception as error:   # the next look may work
             _log(background='stopped', error=type(error).__name__)
