@@ -231,21 +231,16 @@ test("parent uploads show saved processing progress, authorize the private origi
   const upload = await savedResponse.json();
   expect(["pending", "processing", "completed"]).toContain(upload.state);
   await expect(
-    page.getByRole("heading", { name: "Work processing", exact: true }),
+    page.getByRole("heading", { name: "What we read", exact: true }),
   ).toBeVisible();
   // The work opens right under its own row, without the child's greeting, and folds away again.
   const entry = page.locator(".homework-entry").first();
   await expect(entry.locator(".homework-details .problem-card").first()).toBeVisible();
-  // The parent's compact results retain the full list and the original JSON export.
+  // The parent's compact results retain the full list, and offer no file meant for a computer.
   await expect(entry.locator(".homework-details .problem-card")).toHaveCount(4);
   await expect(entry.locator(".problem-tile")).toHaveCount(0);
-  const pendingDownload = page.waitForEvent("download");
-  await entry.getByRole("button", { name: "Download JSON", exact: true }).click();
-  const download = await pendingDownload;
-  expect(download.suggestedFilename()).toBe("sidekick-worksheet.json");
-  const downloaded = JSON.parse(await readFile((await download.path())!, "utf8"));
-  const fixture = JSON.parse(await readFile(path.join(process.cwd(), "fixtures/math.json"), "utf8"));
-  expect(downloaded).toEqual({ ...fixture, source: "fixture" });
+  await expect(entry.getByText(/JSON|download/i)).toHaveCount(0);
+  await expect(entry).not.toContainText(/extraction|analysis|pending|processing/i);
   await expect(
     entry.getByRole("button", { name: "Hide work", exact: true }).first(),
   ).toHaveAttribute("aria-expanded", "true");
@@ -254,7 +249,7 @@ test("parent uploads show saved processing progress, authorize the private origi
   ).toHaveCount(0);
   const privateFile = `${base}/${upload.id}/file`;
   await expect(
-    page.getByRole("link", { name: "Open private original", exact: true }),
+    page.getByRole("link", { name: "Open the original", exact: true }),
   ).toHaveAttribute("href", privateFile);
   const original = await context.request.get(privateFile);
   expect(original.status()).toBe(200);
@@ -296,9 +291,9 @@ test("parent uploads show saved processing progress, authorize the private origi
     .click();
   await expect(
     page.getByRole("alertdialog", { name: "Delete uploaded work" }),
-  ).toBeVisible();
+  ).toContainText("any lesson made from it. The skill map will change too. You can’t undo this.");
   await page
-    .getByRole("button", { name: "Confirm delete upload", exact: true })
+    .getByRole("button", { name: "Yes, delete it", exact: true })
     .click();
   await expect(
     page.getByText("No work has been uploaded for this child yet.", {

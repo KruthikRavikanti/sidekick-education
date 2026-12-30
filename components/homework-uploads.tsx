@@ -1,17 +1,24 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { api, apiFetch, errorMessage } from "@/lib/account-api";
+import { api, apiFetch, errorMessage, FriendlyError, serverMessage } from "@/lib/account-api";
 import type { UploadRecord } from "@/lib/learning-types";
 import { normalizeUploadFile, WORK_ACCEPT } from "@/lib/upload-files";
 import { FormError } from "./account-ui";
 import { ExtractionResults } from "./extraction-results";
 
-const STATES: Record<string, string> = {
-  completed: "read",
-  processing: "reading now",
-  pending: "waiting to be read",
-  failed: "could not be read",
-};
+// While something is being read the list looks again often, and slower if it goes on for a while. The rest of the time
+// it still looks now and then, for work sent in from another device.
+const BUSY_MS = 2500;
+const SLOW_MS = 10_000;
+const IDLE_MS = 20_000;
+/** Where an upload is, in a few words for its row. */
+function progress(item: UploadRecord) {
+  if (item.state === "completed") return "read";
+  if (item.error) return item.working ? "trying again soon" : item.title || item.extraction ? "not finished" : "couldn’t be read";
+  if (!item.working) return "read";
+  if (item.stage === "analysis" || item.stage === "analysis_pending") return "checking the answers";
+  return item.state === "processing" ? "reading now" : "waiting to be read";
+}
 function uploadedAt(seconds?: number) {
   if (!seconds) return "Uploaded work";
   return new Date(seconds * 1000).toLocaleString(undefined, {
@@ -55,72 +62,94 @@ export function HomeworkUploads({
 }) {
   const [uploads, setUploads] = useState<UploadRecord[]>([]);
   const [selected, setSelected] = useState<UploadRecord | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  // `at`: the upload the message is about, so it shows on that row. null is the page itself, "list" its first load.
+  const [trouble, setTrouble] = useState<{ at: string | null; text: string } | null>(null);
   const [busy, setBusy] = useState(false);
   const [deleting, setDeleting] = useState<string | null>(null);
   const [showAll, setShowAll] = useState(false);
+  const [loaded, setLoaded] = useState(false);
+  const again = useRef<() => void>(() => undefined);
   const base = `/api/learning/parent/${kidId}/uploads`;
   // Kept in a ref so a new callback from the page never restarts loading.
   const changed = useRef(onChange);
   useEffect(() => {
     changed.current = onChange;
   });
-  const selectedId = selected?.id;
-  const demoAnalysis =
-    selected?.stage === "analysis_pending" &&
-    selected?.extraction?.source === "fixture";
-  const processing =
-    (selected?.state === "pending" || selected?.state === "processing") &&
-    !demoAnalysis;
+  // Read by the timer below without starting it over.
+  const opened = useRef<UploadRecord | null>(null);
+  useEffect(() => {
+    opened.current = selected;
+  });
+  const last = useRef("");
   const load = useCallback(
     async (signal?: AbortSignal) => {
-      const result = await api<{ uploads: UploadRecord[] } | UploadRecord[]>(
+      const result = await api<{ uploads: UploadRecord[] }>(
         `/api/learning/parent/${kidId}/uploads`,
         { signal },
       );
-      if (signal?.aborted) return;
-      setUploads(Array.isArray(result) ? result : result.uploads);
-      changed.current?.();
+      if (signal?.aborted) return result.uploads;
+      setUploads(result.uploads);
+      setLoaded(true);
+      // The page around the list reads its own numbers again only when something here moved on.
+      const seen = JSON.stringify(result.uploads.map((item) => [item.id, item.state, item.stage, item.updatedAt]));
+      if (last.current && last.current !== seen) changed.current?.();
+      last.current = seen;
+      return result.uploads;
     },
     [kidId],
   );
+  // The list keeps itself up to date: every upload in it, not only the one that is open.
   useEffect(() => {
     const c = new AbortController();
+    const started = Date.now();
+    let timer: ReturnType<typeof setTimeout>;
     setSelected(null);
     setUploads([]);
-    void load(c.signal).catch((e) => {
-      if (!c.signal.aborted) setError(errorMessage(e));
-    });
-    return () => c.abort();
-  }, [load]);
-  useEffect(() => {
-    if (!selectedId || !processing) return;
-    const controller = new AbortController();
-    let timer: ReturnType<typeof setTimeout>;
-    async function poll() {
+    setLoaded(false);
+    async function look() {
+      let next = IDLE_MS;
       try {
-        const record = await api<UploadRecord>(`${base}/${selectedId}`, {
-          signal: controller.signal,
-        });
-        if (controller.signal.aborted) return;
-        setSelected(record);
-        await load(controller.signal);
-        if (record.state === "pending" || record.state === "processing")
-          timer = setTimeout(() => void poll(), 1500);
+        if (document.visibilityState === "visible" || !last.current) {
+          const list = await load(c.signal);
+          if (c.signal.aborted) return;
+          setTrouble((now) => (now?.at === "list" ? null : now));
+          const open = opened.current;
+          const row = open && list.find((item) => item.id === open.id);
+          if (row && (row.state !== open.state || row.stage !== open.stage || row.working)) {
+            const record = await api<UploadRecord>(`${base}/${open.id}`, { signal: c.signal });
+            if (!c.signal.aborted && opened.current?.id === record.id) setSelected(record);
+          }
+          if (list.some((item) => item.working))
+            next = Date.now() - started < 3 * 60_000 ? BUSY_MS : SLOW_MS;
+        }
       } catch (caught) {
-        if (!controller.signal.aborted) setError(errorMessage(caught));
+        if (c.signal.aborted) return;
+        // Only the first look has nothing else to show. After that the list stays, and the next look catches up.
+        if (!last.current) setTrouble({ at: "list", text: errorMessage(caught) });
+        next = BUSY_MS;
       }
+      timer = setTimeout(() => void look(), next);
     }
-    timer = setTimeout(() => void poll(), 1000);
-    return () => {
-      controller.abort();
+    again.current = () => {
       clearTimeout(timer);
+      timer = setTimeout(() => void look(), BUSY_MS);
     };
-  }, [base, selectedId, processing, load]);
+    const back = () => {
+      if (document.visibilityState === "visible") again.current();
+    };
+    document.addEventListener("visibilitychange", back);
+    void look();
+    return () => {
+      c.abort();
+      clearTimeout(timer);
+      document.removeEventListener("visibilitychange", back);
+    };
+  }, [base, load]);
   async function upload(file: File | undefined) {
     if (!file) return;
     setBusy(true);
-    setError(null);
+    setTrouble(null);
+    const known = new Set(uploads.map((item) => item.id));
     try {
       const body = new FormData();
       body.append("file", normalizeUploadFile(file));
@@ -129,37 +158,44 @@ export function HomeworkUploads({
         body,
         headers: { "Idempotency-Key": crypto.randomUUID() },
       });
-      const data = await response.json();
+      const data = await response.json().catch(() => null);
       if (!response.ok)
-        throw new Error(
-          data.error?.message || "The uploaded work couldn’t be processed.",
-        );
+        throw new FriendlyError(serverMessage(data, response.status));
+      if (!data?.id) throw new TypeError("Not a Sidekick reply");
       setSelected(data);
       await load();
+      again.current();
     } catch (e) {
-      setError(errorMessage(e));
+      setTrouble({ at: null, text: errorMessage(e) });
+      // The page may have arrived and only the reply got lost. Then it is in the list, and nothing went wrong.
+      const list = await load().catch(() => []);
+      if (list.some((item) => !known.has(item.id))) {
+        setTrouble(null);
+        again.current();
+      }
     } finally {
       setBusy(false);
     }
   }
   async function show(id: string) {
-    setError(null);
+    setTrouble(null);
     try {
       setSelected(await api<UploadRecord>(`${base}/${id}`));
     } catch (e) {
-      setError(errorMessage(e));
+      setTrouble({ at: id, text: errorMessage(e) });
     }
   }
   async function retry(id: string) {
     setBusy(true);
-    setError(null);
+    setTrouble(null);
     try {
-      setSelected(
-        await api<UploadRecord>(`${base}/${id}/retry`, { method: "POST" }),
-      );
-      await load();
+      const record = await api<UploadRecord>(`${base}/${id}/retry`, { method: "POST" });
+      if (selected?.id === id) setSelected(record);
+      // Shown as being read again at once. The next look at the list has the rest.
+      setUploads((list) => list.map((item) => (item.id === id ? { ...item, state: "pending", working: true, error: null } : item)));
+      again.current();
     } catch (e) {
-      setError(errorMessage(e));
+      setTrouble({ at: id, text: errorMessage(e) });
     } finally {
       setBusy(false);
     }
@@ -167,19 +203,21 @@ export function HomeworkUploads({
   async function remove() {
     if (!deleting) return;
     setBusy(true);
+    setTrouble(null);
     try {
       await api(`${base}/${deleting}`, { method: "DELETE" });
       setSelected(null);
       setDeleting(null);
       await load();
     } catch (e) {
-      setError(errorMessage(e));
+      setTrouble({ at: deleting, text: errorMessage(e) });
     } finally {
       setBusy(false);
     }
   }
   // The newest uploads show first; older ones wait behind a button so the list stays short.
   const visible = showAll ? uploads : uploads.slice(0, RECENT);
+  const processing = !!selected?.working;
   const summary = selected ? checkSummary(selected.answers, processing) : null;
   const details = selected && (
     <section
@@ -187,36 +225,21 @@ export function HomeworkUploads({
       id={`upload-${selected.id}`}
       aria-label="Uploaded work details"
     >
-      <h3>Work processing</h3>
-      <p role="status" aria-live="polite">
-        {selected.state} · {selected.stage}
-        {processing ? " · Reading continues in the background…" : ""}
-      </p>
-      {summary && <p className="homework-check-summary">{summary}</p>}
-      {selected.error && (
-        <p>
-          {typeof selected.error === "string"
-            ? selected.error
-            : selected.error.message}
+      <h3>What we read</h3>
+      {processing && !selected.error && (
+        <p role="status" aria-live="polite">
+          {selected.extraction ? "Checking the answers now." : "Reading this now."} This page updates by itself.
         </p>
       )}
+      {summary && <p className="homework-check-summary">{summary}</p>}
       <a
         className="account-link"
         href={`${base}/${selected.id}/file`}
         target="_blank"
         rel="noreferrer"
       >
-        Open private original
+        Open the original
       </a>
-      {selected.state !== "completed" && !demoAnalysis && (
-        <button
-          className="text-button"
-          disabled={busy}
-          onClick={() => void retry(selected.id)}
-        >
-          Retry processing
-        </button>
-      )}
       {selected.extraction && (
         <ExtractionResults
           result={selected.extraction}
@@ -254,46 +277,46 @@ export function HomeworkUploads({
     >
       <h3>Delete this upload?</h3>
       <p>
-        The private file and its linked work records will be removed. Learning
-        states will be recalculated from remaining evidence.
+        This deletes the photo or PDF, what Sidekick read, and any lesson made
+        from it. The skill map will change too. You can’t undo this.
       </p>
-      <button
-        className="button danger"
-        disabled={busy}
-        onClick={() => void remove()}
-      >
-        Confirm delete upload
-      </button>
-      <button className="text-button" onClick={() => setDeleting(null)}>
-        Cancel
-      </button>
+      {trouble && trouble.at === deleting && <FormError message={trouble.text} />}
+      <div className="form-actions">
+        <button
+          className="button danger"
+          disabled={busy}
+          onClick={() => void remove()}
+        >
+          {busy ? "Deleting…" : "Yes, delete it"}
+        </button>
+        <button className="text-button" disabled={busy} onClick={() => setDeleting(null)}>
+          Keep it
+        </button>
+      </div>
     </div>
   );
   return (
     <section className="dashboard-section">
       <div className="section-heading">
         <div>
-          <h2>Uploaded work, in order.</h2>
-          <p>
-            Add a worksheet, quiz, test, or other schoolwork as a photo or PDF.
-            Original writing stays separate from grading and skill observations.
-          </p>
+          <h2>Uploads</h2>
+          <p>Add a worksheet, quiz, test or any schoolwork, as a photo or PDF.</p>
         </div>
+        <label className="button secondary upload-file-label">
+          {busy ? "Saving work…" : "Upload work"}
+          <input
+            className="visually-hidden"
+            type="file"
+            accept={WORK_ACCEPT}
+            disabled={busy}
+            onChange={(e) => {
+              void upload(e.target.files?.[0]);
+              e.target.value = "";
+            }}
+          />
+        </label>
       </div>
-      <label className="button secondary upload-file-label">
-        {busy ? "Saving work…" : "Upload work"}
-        <input
-          className="visually-hidden"
-          type="file"
-          accept={WORK_ACCEPT}
-          disabled={busy}
-          onChange={(e) => {
-            void upload(e.target.files?.[0]);
-            e.target.value = "";
-          }}
-        />
-      </label>
-      <FormError message={error} />
+      <FormError message={trouble && (trouble.at === null || trouble.at === "list") ? trouble.text : null} />
       <div className="homework-history">
         {/* Work that was just sent in opens here until the list catches up. */}
         {selected && !uploads.some((item) => item.id === selected.id) && details}
@@ -305,9 +328,19 @@ export function HomeworkUploads({
                 <div>
                   <strong>{uploadedAt(item.createdAt)}</strong>
                   <p>
-                    {pageCount(item)} · {STATES[item.state] ?? item.state}
+                    {pageCount(item)} · {progress(item)}
                   </p>
+                  {item.error && <p className="homework-problem">{item.error.message}</p>}
                 </div>
+                {item.error?.canRetry && (
+                  <button
+                    className="text-button"
+                    disabled={busy}
+                    onClick={() => void retry(item.id)}
+                  >
+                    Try again
+                  </button>
+                )}
                 <button
                   className="text-button"
                   aria-expanded={open}
@@ -325,7 +358,7 @@ export function HomeworkUploads({
                   Delete upload
                 </button>
               </article>
-              {deleting === item.id && confirmation}
+              {deleting === item.id ? confirmation : trouble?.at === item.id && <FormError message={trouble.text} />}
               {open && details}
             </div>
           );
@@ -350,9 +383,10 @@ export function HomeworkUploads({
             : `Show ${uploads.length - RECENT} older ${uploads.length - RECENT === 1 ? "upload" : "uploads"}`}
         </button>
       )}
-      {uploads.length === 0 && !busy && (
+      {loaded && uploads.length === 0 && !busy && (
         <p>No work has been uploaded for this child yet.</p>
       )}
+      {!loaded && !trouble && <p role="status">One moment…</p>}
     </section>
   );
 }

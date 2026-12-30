@@ -2,7 +2,6 @@
 
 import {
   AlertCircle,
-  ArrowDownToLine,
   Check,
   ChevronDown,
   ChevronUp,
@@ -297,17 +296,6 @@ function ProblemCard({
       </div>
     </article>
   );
-}
-
-function downloadJSON(result: Extraction) {
-  const url = URL.createObjectURL(
-    new Blob([JSON.stringify(result, null, 2)], { type: "application/json" }),
-  );
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = "sidekick-worksheet.json";
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 // What the child sees above and on the problem tiles is trimmed to what helps them find their place on the page.
@@ -671,11 +659,6 @@ export function ExtractionResults({
         <div className="worksheet-tags">
           <span className="subject-tag">
             {subject}
-            {worksheet.subject_uncertain
-              ? " · uncertain"
-              : worksheet.subject !== "unknown"
-                ? " · detected"
-                : ""}
           </span>
           {(worksheet.printed_grade.text !== null ||
             worksheet.printed_grade.uncertain) && (
@@ -729,10 +712,6 @@ export function ExtractionResults({
             <RotateCcw size={18} aria-hidden="true" />
           )}
           {resetLabel}
-        </button>
-        <button className="text-button" onClick={() => downloadJSON(result)}>
-          <ArrowDownToLine size={17} aria-hidden="true" />
-          Download JSON
         </button>
       </div>
     </div>
