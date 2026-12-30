@@ -1,0 +1,10 @@
+{
+  "subskillId": "4.NF.A.1-2",
+  "title": "Pigeon Court: The Tiny Pieces Case",
+  "emoji": "🕊️",
+  "premise": "Gus the pigeon says he was cheated, because his pieces are so small. You are the judge!",
+  "idea": "A courtroom on a rooftop. Gus got 3/6 of a loaf and Bea got 1/2, and he shouts that small pieces are less. The child pushes the pans of a big scale to how it will stand, then the bags open and the real bread swings it: level. In other cases the small pieces are even more. In between, the child lays small pieces until Gus has just as much as Bea, and one extra piece sticks out past her bread.",
+  "mistake": "smaller_pieces_is_less",
+  "author": "Claude (shell)",
+  "shell": "pigeoncourt"
+}

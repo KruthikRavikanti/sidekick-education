@@ -1,0 +1,10 @@
+{
+  "subskillId": "3.OA.A.3-2",
+  "title": "Gnome Mower: Inside or Around?",
+  "emoji": "🌷",
+  "premise": "The neighbors send the gnome strange jobs. Read the story and pick up the tool that fits. Then pull it out over the field.",
+  "idea": "Which math is this? The child reads a short story and picks up a tool: a seed rake that plants rows, a fence with a post for every step of the edge, or a vase for two bunches. Then a finger stretches it out to the numbers of the story. 7 rows of 8 frogs need 56 flowers. A child who counts the way around builds 30 posts, and then the choir hops in and everybody in the middle has nothing. The same 7 and 8 come back for a fence that keeps the cat out.",
+  "author": "Claude (shell)",
+  "shell": "gnomemower",
+  "mistake": "around_instead_of_inside"
+}

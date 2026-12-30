@@ -1,0 +1,10 @@
+{
+  "subskillId": "2.MD.B.5-1",
+  "title": "Noodle Bar: The Giant Noodle",
+  "emoji": "🍜",
+  "premise": "A noodle as long as a bus lies in the street. Make it fit the story, then pull out a box for it!",
+  "idea": "A story about lengths in feet or inches lies in the street as one giant noodle, drawn to scale. The child drags the scissors onto it or a lump of dough, and the noodle really gets shorter or longer. Then the child pulls out a box in tens and ones that fits. The noodle of the story goes into that box: with the other tool a cat moves into the empty half, or the noodle pops out and a chicken jumps. The same two lengths come back in a story that needs the other tool.",
+  "author": "Claude (shell)",
+  "shell": "noodlebar",
+  "mistake": "wrong_math_for_the_story"
+}

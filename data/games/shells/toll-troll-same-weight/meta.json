@@ -1,0 +1,10 @@
+{
+  "subskillId": "4.NF.C.5-1",
+  "title": "Toll Troll: Same Weight",
+  "emoji": "🧌",
+  "premise": "The bridge lies on a troll's head. Fill the baskets so both sides weigh the same, and everybody gets over.",
+  "idea": "A bridge lies on a troll's head like a seesaw. On one end hang 3 silver coins, each {1/10} of a gold coin. The child drops coppers, each {1/100}, in the other basket, by scoops of ten or one by one. A silver is drawn exactly as big as ten coppers. A child who thinks 30 is more than 3 pays 3 coppers for 3 silvers, and the goat slides into the river. With 30 coppers the bridge is level: {3/10} = {30/100}. Later the child pays in silver, or mends a basket with some coppers in it.",
+  "author": "Claude (shell)",
+  "shell": "tolltroll",
+  "mistake": "thirty_is_more_than_three"
+}

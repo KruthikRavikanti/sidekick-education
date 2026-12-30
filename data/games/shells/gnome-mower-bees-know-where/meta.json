@@ -1,0 +1,10 @@
+{
+  "subskillId": "5.NF.B.6-2",
+  "title": "Gnome Mower: Bees Know Where",
+  "emoji": "🐝",
+  "premise": "Flowers need short grass and water. Mow, water, then put a bee on every part where flowers will come.",
+  "idea": "The child builds the area model with a mower and a sprinkler: mow {3/4} of the lawn one way, water {2/3} of it the other way. Flowers grow only where the grass is short and wet. Before they grow, the child puts a bee on every part where flowers will come. A child who counts every colored square sends out 11 bees, and 5 of them sit on dry or tall grass with a question mark. The 6 parts where both meet bloom: {2/3} of {3/4} is {6/12}.",
+  "author": "Claude (shell)",
+  "shell": "gnomemower",
+  "mistake": "counts_every_colored_square"
+}

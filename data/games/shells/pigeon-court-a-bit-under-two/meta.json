@@ -1,0 +1,10 @@
+{
+  "subskillId": "5.NF.A.2-2",
+  "title": "Pigeon Court: A Bit Under Two",
+  "emoji": "🌻",
+  "premise": "Two jars of seeds, both not quite full. Which birds in court cannot be right?",
+  "idea": "Two jars of seeds that are both not quite full. The child puts a perch at the tall glass where the seeds will end, then the jars are poured: a child who rounds everything up sits Gus over 2, and he gets no lunch. What is missing in each jar is marked in red. At the end three pigeons swear to an answer on three trapdoors, and the ones that cannot be right drop onto pillows.",
+  "mistake": "rounds_everything_up",
+  "author": "Claude (shell)",
+  "shell": "pigeoncourt"
+}

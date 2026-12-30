@@ -1,0 +1,10 @@
+{
+  "subskillId": "5.NF.B.7-1",
+  "title": "Blanket Bears: Tiny Shares",
+  "emoji": "🧸",
+  "premise": "The cubs share the very last piece of the blanket. How small is one share?",
+  "idea": "Two cubs share the last fourth of a long rolled-up blanket. The child unrolls it, sees that every fourth holds 2 shares, and turns the name tag to 8. The tailor then cuts a piece as big as the tag says, true to size: a child who takes 2 away from 4 orders 1/2 of the whole blanket, more than the piece the cubs had. Other nights the child cuts one share with scissors, or tucks in cubs until the shares are as thin as a ribbon.",
+  "mistake": "takes_it_from_the_bottom",
+  "author": "Claude (shell)",
+  "shell": "blanketbears"
+}

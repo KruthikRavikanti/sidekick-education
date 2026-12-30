@@ -1,0 +1,199 @@
+diff --git a/backend/games/library.py b/backend/games/library.py
+index e33967f..616f007 100644
+--- a/backend/games/library.py
++++ b/backend/games/library.py
+@@ -9,7 +9,7 @@ from backend.gap.targets import subject_for
+ 
+ from .config import PROMPT_VERSION
+ from .frame import KIT_VERSION
+-from . import prompts, shelf
++from . import mistakes, prompts, shelf
+ from .robot import RobotUnavailable, failures, run_robot
+ 
+ FAILED_RETRY_SECONDS = 24 * 3600   # after the checks turned a game down
+@@ -222,7 +222,7 @@ def _choices(conn, subskill_id, require_approval, premade):
+     return rows
+ 
+ 
+-def fresh_for(conn, kid_id, version, require_approval, premade=True):
++def fresh_for(conn, kid_id, version, require_approval, premade=True, upload_id=None):
+     """The game to give this child for the skill of `version`: that one, or another for the same skill once they finished it.
+ 
+     A game they have not finished comes first, in the usual order, so every finished game gets its turn. When they have
+@@ -230,11 +230,15 @@ def fresh_for(conn, kid_id, version, require_approval, premade=True):
+     """
+     if version is None:
+         return None
++    # The game about the mistake this child made comes before the one testers liked most (mistakes.py).
++    choices, skill = _choices(conn, version['subskill_id'], require_approval, premade), version['subskill_id']
++    if len(choices) > 1 and skill in mistakes.tags():
++        choices = mistakes.prefer(choices, skill, mistakes.misses(conn, kid_id, skill, upload_id))
++        version = choices[0]
+     done = {row['title']: row['at'] for row in conn.execute("""SELECT v.title, MAX(r.completed_at) AS at FROM game_runs r JOIN game_versions v ON v.id=r.game_version_id
+         WHERE r.kid_id=? AND r.subskill_id=? AND r.status='completed' GROUP BY v.title""", (kid_id, version['subskill_id']))}
+     if version['title'] not in done:
+         return version
+-    choices = _choices(conn, version['subskill_id'], require_approval, premade)
+     return next((row for row in choices if row['title'] not in done), None) or min(choices, key=lambda row: done[row['title']], default=version)
+ 
+ 
+diff --git a/backend/games/prompts.py b/backend/games/prompts.py
+index b45f9cb..9fd5acd 100644
+--- a/backend/games/prompts.py
++++ b/backend/games/prompts.py
+@@ -261,6 +261,10 @@ def draft_user(subskill, context=None, homework=None):
+     payload = {'task': 'Design and write one game for this skill.', 'skill': skill_brief(subskill)}
+     used = {item.get('world') for item in context or [] if item.get('world')}
+     worlds = worlds_for(subskill, homework, avoid=used)
++    slip = (homework or {}).get('mistake')
++    if slip and not any(item['shell'] == slip['shell'] for item in worlds[:1]):
++        # The world that plays out the very mistake this child made goes first, when it is on the shelf.
++        worlds = ([item for item in worlds_for(subskill, homework, count=12) if item['shell'] == slip['shell']] + [item for item in worlds if item['shell'] != slip['shell']])[:3]
+     if used and not any('same standard' in item['why'] or 'made for this skill' in item['why'] for item in worlds):
+         # The world made for this skill was used before and nothing else is close: offer it again, for a new story and another kind of round.
+         worlds = ([{**item, 'usedBefore': True} for item in worlds_for(subskill, homework, count=1)] + worlds)[:3]
+@@ -279,6 +283,8 @@ def draft_user(subskill, context=None, homework=None):
+         payload['task'] += (' A child just worked on the problems under `homework`. Climb from the building block to that kind of'
+                             ' problem, and make the last round the same kind of problem with fresh numbers.')
+         payload['homework'] = homework_brief(homework)
++    if slip:
++        payload['task'] += f" What this child needs to see most: {slip['mistake']}. Let every round turn on that idea."
+     if context:
+         # Games that already exist for the skill. A new build is asked for to get a different one.
+         payload['task'] += (' Games for this skill already exist and are listed under `alreadyMade`.'
+diff --git a/backend/games/service.py b/backend/games/service.py
+index 1873bcb..af14162 100644
+--- a/backend/games/service.py
++++ b/backend/games/service.py
+@@ -15,7 +15,7 @@ from backend.gap.service import authorize, refresh_after_play, skill_state
+ 
+ from backend.gap.vision import redact
+ 
+-from . import library
++from . import library, mistakes
+ from .config import GameSettings
+ from .frame import build_document, frame_headers
+ 
+@@ -45,9 +45,9 @@ def _can_write(conn, security, active, settings):
+     return allows(conn, security, active.account_id, 'game_builds', Limits.from_env(security).game_builds)
+ 
+ 
+-def _fresh(conn, kid_id, version, settings, since=None):
++def _fresh(conn, kid_id, version, settings, since=None, upload_id=None):
+     """The game to give: one written for this very upload stays, any other makes room for one the child has not finished yet."""
+-    return version if _for_homework(version, since) else library.fresh_for(conn, kid_id, version, settings.require_approval, settings.premade)
++    return version if _for_homework(version, since) else library.fresh_for(conn, kid_id, version, settings.require_approval, settings.premade, upload_id)
+ 
+ 
+ def _page_skills(conn, upload_id):
+@@ -250,7 +250,7 @@ def suggestion(security, kid_id, upload_id, active):
+         return off
+     with security.db.transaction() as conn:
+         target, version, reason, since = _pick(conn, security, kid_id, upload_id, active, settings)
+-        version = _fresh(conn, kid_id, version, settings, since)
++        version = _fresh(conn, kid_id, version, settings, since, upload_id)
+         if not target:
+             return {**off, 'enabled': True, 'state': 'none', 'reason': reason}
+         now, skill = security.clock.now(), target['subskill_id']
+@@ -297,10 +297,13 @@ def request_build(security, kid_id, upload_id, active):
+             return dict(queued=False, state='none')
+         from backend.lessons.service import need_for_upload
+         need = need_for_upload(conn, upload_id, security.clock.now())
++        # Which world plays out the mistake this child made, and what it is about in a few plain words. Never the answer.
++        slip = mistakes.world(target['subskill_id'], mistakes.misses(conn, kid_id, target['subskill_id'], upload_id))
+         # The job names the skill and carries the page's question wording (no answers, names or emails), so the
+         # game builds toward the kind of problem the child actually brought. Nothing else about the child goes to the model.
+         job_id = library.enqueue(conn, target['subskill_id'], security.clock.now(), since,
+-                                 homework=homework_examples(conn, kid_id, upload_id, target['subskill_id'], problem_id=need['problemId'] if need and need['skillId'] == target['subskill_id'] else None))
++                                 homework={**(homework_examples(conn, kid_id, upload_id, target['subskill_id'], problem_id=need['problemId'] if need and need['skillId'] == target['subskill_id'] else None) or {}),
++                                           **({'mistake': slip} if slip else {})} or None)
+         if job_id:
+             from backend.usage import Limits, consume
+             consume(conn, security, active.account_id, 'game_builds', Limits.from_env(security).game_builds)
+@@ -355,7 +358,7 @@ def start(security, kid_id, body, active):
+             version, since = library.playable(conn, body.subskillId, settings.require_approval, settings.premade), None
+         else:
+             target, version, _, since = _pick(conn, security, kid_id, body.uploadId, active, settings)
+-        version = _fresh(conn, kid_id, version, settings, since)
++        version = _fresh(conn, kid_id, version, settings, since, None if body.subskillId else body.uploadId)
+         if not target or not version:
+             raise AccountError('no_game_ready', 'No game is ready for this skill yet.', 409)
+         return _start_selected(conn, security, kid_id, target, version, body.idempotencyKey,
+diff --git a/backend/tests/test_game_mistake_first.py b/backend/tests/test_game_mistake_first.py
+new file mode 100644
+index 0000000..b6eb708
+--- /dev/null
++++ b/backend/tests/test_game_mistake_first.py
+@@ -0,0 +1,72 @@
++"""A child gets the game about the mistake they made, not only a game on the skill."""
++import json
++
++import pytest
++
++from backend import main
++from backend.games import library, mistakes, prompts
++from backend.gap.catalog import get_subskill
++from backend.tests.test_games_fit_homework import Writer, PASSING, family, mark, page, request, start, suggestion, writer_on  # noqa: F401
++from backend.tests.test_games_practice import practice
++
++SHARING = '5.NF.B.3-2'
++PIZZA, SOUP = 'Pizza Party: Share It All', 'Soup Dragon: Fair Bowls'
++PROBLEMS = [(SHARING, '3 pies are shared equally by 4 friends. How much does each get?', None), (SHARING, '9 pounds of rice are split equally into 4 bags. How much in each?', None)]
++KEYS = [('3/4', '3 ÷ 4 = 3/4'), ('9/4', '9 ÷ 4 = 9/4')]
++
++
++@pytest.fixture
++def two_games(security_context, monkeypatch):
++    """Two finished games on sharing: testers liked the pizza one best, and the soup one is about choosing to share."""
++    worlds = prompts.load_worlds()
++    monkeypatch.setattr(prompts, 'load_worlds', lambda: [*worlds, {'slug': 'soup-dragon-fair-bowls', 'title': SOUP, 'subskillId': SHARING, 'shell': 'slimelab', 'mistake': 'shares_with_other_math'}])
++    mistakes.games.cache_clear()
++    with security_context.db.transaction() as conn:
++        for at, title in enumerate((SOUP, PIZZA)):
++            library.save_version(conn, 1000 + at, get_subskill(conn, SHARING), title=title, emoji='🥣', premise='p', idea='i', code=f'// {title}', css='', report={'passed': True}, review=None, origin='model_generated', model='test', status='approved')
++    yield
++    mistakes.games.cache_clear()
++
++
++def hand_in(security, child, answers):
++    upload_id = page(security, child, [(skill, problem, said) for (skill, problem, _), said in zip(PROBLEMS, answers)], directions='')
++    mark(security, child, upload_id, wrong=(0, 1))
++    with security.db.transaction() as conn:
++        for order, (answer, check) in enumerate(KEYS):
++            ref = conn.execute('SELECT id FROM homework_problems WHERE upload_id=? AND problem_order=?', (upload_id, order)).fetchone()['id']
++            conn.execute('UPDATE homework_problems SET lesson_key_json=? WHERE id=?', (json.dumps({'item': {'id': ref, 'answer': answer, 'check': check, 'slip': ''}, 'at': 0}), ref))
++    return upload_id
++
++
++@pytest.mark.parametrize('answers,title', [(('7', '5'), SOUP), (('0 remainder 3', '2 remainder 1'), PIZZA), (('100', '200'), PIZZA)],
++                         ids=['took away or added', 'left the rest on the table', 'nothing we know: the favorite'])
++def test_the_same_skill_gives_the_game_for_the_childs_own_mistake(family, security_context, two_games, answers, title):
++    child, client = family
++    upload_id = hand_in(security_context, child, answers)
++    view = suggestion(client, upload_id)
++    assert view['targetSkill']['id'] == SHARING and view['game']['title'] == title
++    assert start(client, upload_id)['game']['title'] == title          # the card and the Play button agree
++    assert practice(client)['items'][0]['game']['title'] == title             # and so does "keep practicing"
++
++
++def test_the_game_writer_starts_from_the_world_that_plays_out_the_mistake(family, security_context, writer_on, monkeypatch):
++    child, client = family
++    worlds = prompts.load_worlds()
++    monkeypatch.setattr(prompts, 'load_worlds', lambda: [*worlds, {'slug': 'soup-dragon-fair-bowls', 'title': SOUP, 'subskillId': SHARING, 'shell': 'slimelab', 'mistake': 'shares_with_other_math'}])
++    mistakes.games.cache_clear()
++    try:
++        told = []
++        for answers in (('7', '5'), ('0 remainder 3', '2 remainder 1')):
++            writer = Writer()
++            monkeypatch.setitem(main.app.state._state, 'game_adapter', writer)
++            monkeypatch.setitem(main.app.state._state, 'game_robot', lambda code, css: PASSING)
++            upload_id = hand_in(security_context, child, answers)
++            with security_context.db.transaction() as conn:
++                conn.execute('DELETE FROM game_versions')
++            assert request(client, upload_id)['queued'] is True
++            told.append(writer.told[0])
++        assert [each['worlds'][0]['shell'] for each in told] == ['slimelab', 'pizza']
++        assert 'Sharing equally means dividing' in told[0]['task'] and 'Share the leftovers too' in told[1]['task']
++        assert all('remainder 3' not in json.dumps(each) for each in told)    # still no answers of the child's
++    finally:
++        mistakes.games.cache_clear()

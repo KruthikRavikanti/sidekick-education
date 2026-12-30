@@ -1,0 +1,10 @@
+{
+  "subskillId": "3.MD.C.7-2",
+  "title": "Gnome Mower: Which Machine?",
+  "emoji": "🚜",
+  "premise": "A mower, a rose cart and a digger. Read what the neighbor wants, pick a machine and drive it over the yard.",
+  "idea": "Which math is this? A neighbor has a yard of 8 by 5 meters and a wish. The child picks a machine and drives it: the mower covers all the squares row by row (40), the rose cart plants one rose for every meter of the edge (26), the digger goes down two sides (13). A child who counts the way around plants 26 roses for a rabbit who wants to dance, and only her ears show in a jungle of grass. Then the same 8 and 5 are for a cat who has to stay out.",
+  "author": "Claude (shell)",
+  "shell": "gnomemower",
+  "mistake": "around_instead_of_inside"
+}

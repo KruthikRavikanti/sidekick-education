@@ -1,0 +1,10 @@
+{
+  "subskillId": "4.NF.C.6-1",
+  "title": "Toll Troll: The Price with a Point",
+  "emoji": "🪙",
+  "premise": "Spin three stone wheels to write the toll. The coins you write really drop on the cart, so mind the bridge!",
+  "idea": "The troll wants {3/10} of a gold coin and reads only prices with a point. The child spins three stone wheels: gold, silver, copper. Every turn drops the real coin on a cart, drawn to size, so 0.3 is three small silvers. A child who uses the top and the bottom as digits writes 3.10, and three coins as big as cart wheels crash through the bridge. {7/100} needs a 0 in the silver place, and {20/100} is the same as 2 silvers.",
+  "author": "Claude (shell)",
+  "shell": "tolltroll",
+  "mistake": "top_and_bottom_as_digits"
+}

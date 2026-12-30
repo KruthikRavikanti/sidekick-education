@@ -1,0 +1,30 @@
+// Gnome Mower: Which Machine? Skill 3.MD.C.7-2. Which math is this: the whole inside, the whole edge, or two sides?
+// The known slip: counting the way around in place of the inside. A garden 8 by 5 gets 26 in place of 40.
+Sidekick.game(Sidekick.shell({
+  shell: "gnomemower",
+  title: "Gnome Mower: Which Machine?",
+  emoji: "🚜",
+  premise: "A mower, a rose cart and a digger. Read what the neighbor wants, pick a machine and drive it over the yard.",
+  outro: "All the grass inside is area: 5 rows of 8 is 40 square meters. The edge is only 26 meters.",
+  hint: "Where is the job? On all the grass, or only on the edge?",
+  tag: "around_instead_of_inside",
+  rounds: [
+    { kind: "yard", across: 8, down: 5, want: "mower", trap: "roses", who: "🐇", ask: "Rabbit wants to dance, but the grass is up to her ears!", oops: "Roses only cover the edge: 26. All 40 squares inside are still tall!" },
+    { kind: "yard", across: 8, down: 5, want: "roses", trap: "mower", who: "🐈", ask: "Cat naps in this yard every day. Prickly roses would stop him!", oops: "Now the inside is short and cozy. Roses on the edge would stop Cat!" },
+    { kind: "yard", across: 9, down: 3, want: "mower", trap: "roses", who: "🐖", ask: "Pig lost his glasses somewhere in the tall grass.", oops: "Roses only cover the edge: 24. The glasses are in the grass inside!" },
+    { kind: "yard", across: 9, down: 3, want: "tunnel", trap: "roses", who: "🦔", ask: "Hedgehog walks 9 meters, turns, then 3 more to his house. He hates rain!", oops: "That goes all the way around. Hedgehog only walks two sides!" },
+    { alt: [
+      { kind: "yard", across: 7, down: 6, want: "mower", trap: "roses", who: "🐭", ask: "The mice play soccer on Sunday, and nobody can find the ball!", oops: "Roses only cover the edge: 26. The field inside is still tall!" },
+      { kind: "yard", across: 9, down: 5, want: "mower", trap: "roses", who: "🐻", ask: "Bear rolls when he sleeps. He wants short grass wherever he rolls!", oops: "Roses only cover the edge: 28. Ouch! Bear rolls on the inside." },
+      { kind: "yard", across: 7, down: 5, want: "mower", trap: "roses", who: "🦆", ask: "Duck has a picnic rug as big as the yard. Tall grass tickles!", oops: "Roses only cover the edge: 24. Under the rug it still tickles!" }
+    ] }
+  ],
+  spares: [
+    { kind: "yard", across: 6, down: 5, want: "mower", trap: "roses", who: "🐸", ask: "Frog lands anywhere when he hops, and tall grass itches!", oops: "Roses only cover the edge: 22. Frog lands on the inside!" },
+    { kind: "yard", across: 8, down: 4, want: "mower", trap: "roses", who: "🐔", ask: "Hen lost an egg. It could be anywhere in the grass!", oops: "Roses only cover the edge: 24. The egg is in the grass inside!" },
+    { kind: "yard", across: 7, down: 3, want: "roses", trap: "mower", who: "🐕", ask: "Dog digs holes in here at night. He does not like thorns!", oops: "Now the inside is short, and easy to dig. Roses on the edge would stop Dog!" },
+    { kind: "yard", across: 6, down: 2, want: "roses", trap: "mower", who: "🦊", ask: "Fox comes in from every side for the berries. He hates thorns!", oops: "Now the inside is short. Fox still gets in from every side!" },
+    { kind: "yard", across: 8, down: 6, want: "tunnel", trap: "roses", who: "🐹", ask: "Hamster goes 8 meters, turns, then 6 more to his house. Hide him!", oops: "That goes all the way around. Hamster only walks two sides!" },
+    { kind: "yard", across: 6, down: 4, want: "tunnel", trap: "roses", who: "🐭", ask: "Mouse runs 6 meters, turns, then 4 more to her house. Cat is watching!", oops: "That goes all the way around. Mouse only runs two sides!" }
+  ]
+}));

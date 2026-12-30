@@ -1,0 +1,10 @@
+{
+  "subskillId": "3.NF.A.2-1",
+  "mistake": "uneven_spaces",
+  "title": "Wobble Bridge: Even Spaces",
+  "emoji": "🐐",
+  "premise": "Goat wants to cross, but the bridge is wobbly. Flamingos can hold it up. Where should they stand?",
+  "idea": "A rope bridge hangs from 0 to 1, and the child carries flamingos under it by hand, anywhere at all. Every space hangs as deep as it is wide, so tiny spaces at the start and a huge one at the end can be seen at once, and the goat falls into the river exactly there. Only even spaces hold. Then the carrot goes one space from 0, at the unit fraction. Later the flamingos start all crowded near 0, or some sleep at their places and the others have to halve the rest.",
+  "author": "Claude (shell)",
+  "shell": "wobblebridge"
+}

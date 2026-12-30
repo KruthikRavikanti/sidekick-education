@@ -1,0 +1,10 @@
+{
+  "subskillId": "3.NF.A.1-3",
+  "mistake": "colored_parts_counted_twice",
+  "title": "Lights Out Lane: Milk Round",
+  "emoji": "🐌",
+  "premise": "The snail brings a late snack. Cookies for the rooms that are awake, milk for every room!",
+  "idea": "The child packs a tray that is itself the fraction: cookies for the awake rooms on the top shelf, one milk for every room on the shelf below. Whoever counts the awake rooms twice sends too many milks, and the cats of the lane come for the ones left on the step. Two rounds ask which house is the whole.",
+  "author": "Claude (shell)",
+  "shell": "lightsoutlane"
+}

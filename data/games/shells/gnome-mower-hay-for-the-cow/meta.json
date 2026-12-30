@@ -1,0 +1,10 @@
+{
+  "subskillId": "5.NF.B.4-3",
+  "title": "Gnome Mower: Hay for the Cow",
+  "emoji": "🐄",
+  "premise": "Mow the patch from the order. Then set out one box for every part you mowed. The cow is hungry!",
+  "idea": "The child drives a gnome on a mower over a patch {3/4} yard by {1/2} yard. The whole lawn shows its 8 equal parts, 3 mowed and 5 still tall. Then the child sets out boxes for the hay that was cut. A child who gives the part that is not covered sets out 5 boxes. Three rolls of hay fly in, two boxes stay empty, and the tall grass wiggles: it still stands. So {3/8} is the part that was mowed.",
+  "author": "Claude (shell)",
+  "shell": "gnomemower",
+  "mistake": "gives_the_uncovered_part"
+}

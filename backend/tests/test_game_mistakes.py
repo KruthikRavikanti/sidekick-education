@@ -1,0 +1,99 @@
+"""The mistake behind a wrong answer, and the game that is about it. See backend/games/mistakes.py."""
+import json
+from pathlib import Path
+
+import pytest
+
+from backend.games import mistakes, prompts
+from backend.tests.test_games_fit_homework import family, mark, page  # noqa: F401  (fixtures and helpers)
+
+ROOT = prompts.ROOT
+SKILLS = {row['subskill_id']: row for row in json.loads((ROOT / 'data' / 'sidekick_skill_map_v2.json').read_text(encoding='utf-8'))}
+TAGS = [(skill, tag) for skill, items in mistakes.tags().items() for tag in items]
+EXAMPLES = [(skill, tag['id'], example) for skill, tag in TAGS for example in tag.get('examples', [])]
+
+
+@pytest.mark.parametrize('skill,name,example', EXAMPLES, ids=[f'{skill}-{name}-{example["child"][:18]}' for skill, name, example in EXAMPLES])
+def test_the_childs_answer_names_its_mistake_and_the_right_answer_names_none(skill, name, example):
+    assert mistakes.spot(skill, example['problem'], example['child'], example['answer'], example['check']) == [name]
+    if example['answer']:
+        assert mistakes.spot(skill, example['problem'], example['answer'], example['answer'], example['check']) == []
+        assert mistakes.spot(skill, example['problem'], example['answer'], '', example['check']) == []   # also before there is an answer key
+
+
+def test_every_tag_is_complete():
+    slugs = {item['slug']: item for item in prompts.load_worlds()}
+    for skill, tag in TAGS:
+        assert skill in SKILLS and tag['about'] and tag['belief'] and tag['from'], (skill, tag['id'])
+        assert (tag['seenIn'] == 'drawing') == (tag['id'] not in mistakes.RULES) == (not tag.get('examples')), (skill, tag['id'])
+        assert ('game' in tag) != ('newWorld' in tag), (skill, tag['id'])
+        if 'game' in tag:
+            assert slugs[tag['game']]['subskillId'] == skill
+        assert not any(word in (tag['about'] + ' ').casefold() for word in ('wrong', 'fail', '—')), tag['about']
+    for skill, items in mistakes.tags().items():
+        assert len({tag['id'] for tag in items}) == len(items)
+    assert set(mistakes.RULES) == {tag['id'] for _, tag in TAGS if tag['seenIn'] == 'answer'}
+
+
+def test_a_game_that_names_a_mistake_names_one_its_skill_has():
+    for item in prompts.load_worlds():
+        if item.get('mistake'):
+            assert item['mistake'] in {tag['id'] for tag in mistakes.tags().get(item['subskillId'], [])}, item['slug']
+
+
+def test_no_right_answer_in_the_skill_map_or_the_question_bank_is_called_a_mistake():
+    import re
+    plain = lambda text: re.sub(r'\{(\d+)\|(\d+)\}', r'\1/\2', str(text or ''))
+    pairs = [(skill, SKILLS[skill][slot + '_q'], SKILLS[skill][slot + '_a']) for skill in mistakes.tags() for slot in ('p1', 'p2')]
+    for file in (ROOT / 'backend' / 'practice' / 'data' / 'questions').glob('*.json'):
+        bank = json.loads(file.read_text(encoding='utf-8'))
+        pairs += [(q['skill'], plain(q['prompt']), plain(q.get('answerShown'))) for q in bank.get('practice', []) + bank.get('spot', []) if q.get('skill') in mistakes.tags()]
+    assert len(pairs) > 800
+    assert [pair for pair in pairs if mistakes.spot(*pair)] == []
+
+
+def test_an_answer_that_fits_no_mistake_or_two_claims_nothing():
+    assert mistakes.spot('5.NF.B.3-2', '5 pizzas are shared equally by 4 friends. How much does each get?', '17', '5/4', '5 ÷ 4 = 5/4') == []
+    assert mistakes.spot('5.NF.B.3-2', '5 pizzas are shared equally by 4 friends. How much does each get?', '', '5/4', '5 ÷ 4 = 5/4') == []
+    # Five less four is 1, and so is "one whole pizza each": either could be behind it.
+    assert mistakes.spot('5.NF.B.3-2', '5 pizzas are shared equally by 4 friends. How much does each get?', '1', '5/4', '5 ÷ 4 = 5/4') == []
+    assert mistakes.spot('K.CC.A.1-1', 'Count on from 7.', '9', '8') == []
+
+
+def test_the_game_about_the_childs_own_mistake_comes_first(monkeypatch):
+    first, second = {'title': 'Pizza Party: Share It All'}, {'title': 'Soup Dragon: Fair Bowls'}
+    slugs = [{'slug': 'pizza-party-share-it-all', 'title': first['title'], 'subskillId': '5.NF.B.3-2', 'shell': 'pizza'},
+             {'slug': 'soup-dragon-fair-bowls', 'title': second['title'], 'subskillId': '5.NF.B.3-2', 'shell': 'soupdragon', 'mistake': 'shares_with_other_math'}]
+    monkeypatch.setattr(prompts, 'load_worlds', lambda: slugs)
+    mistakes.games.cache_clear()
+    try:
+        rows = [first, second]
+        assert mistakes.prefer(rows, '5.NF.B.3-2', ['shares_with_other_math']) == [second, first]
+        assert mistakes.prefer(rows, '5.NF.B.3-2', ['only_the_remainder']) == [first, second]
+        assert mistakes.prefer(rows, '5.NF.B.3-2', []) == rows and mistakes.prefer(rows, '3.OA.A.2-1', ['shares_with_other_math']) == rows
+        assert mistakes.world('5.NF.B.3-2', ['shares_with_other_math']) == {'shell': 'soupdragon', 'example': 'soup-dragon-fair-bowls', 'mistake': 'Sharing equally means dividing'}
+        assert mistakes.world('5.NF.B.3-2', []) is None
+    finally:
+        mistakes.games.cache_clear()
+
+
+def test_the_mistakes_are_read_from_the_childs_own_page(family, security_context):
+    child, _ = family
+    sharing = [('5.NF.B.3-2', '3 pies are shared equally by 4 friends. How much does each get?', '7'), ('5.NF.B.3-2', '5 yards of ribbon are cut into 8 equal parts. How long is each?', '40'),
+               ('5.NF.B.3-2', '9 pounds of rice are split equally into 4 bags. How much in each?', '2 remainder 1')]
+    keys = [('3/4', '3 ÷ 4 = 3/4'), ('5/8', '5 ÷ 8 = 5/8'), ('9/4', '9 ÷ 4 = 9/4')]
+    upload_id = page(security_context, child, sharing, directions='')
+    mark(security_context, child, upload_id, wrong=(0, 1, 2))
+    with security_context.db.transaction() as conn:
+        for order, (answer, check) in enumerate(keys):
+            ref = conn.execute('SELECT id FROM homework_problems WHERE upload_id=? AND problem_order=?', (upload_id, order)).fetchone()['id']
+            conn.execute('UPDATE homework_problems SET lesson_key_json=? WHERE id=?', (json.dumps({'item': {'id': ref, 'answer': answer, 'check': check, 'slip': ''}, 'at': 0}), ref))
+        assert mistakes.misses(conn, child['id'], '5.NF.B.3-2', upload_id) == ['shares_with_other_math', 'only_the_remainder']
+        assert mistakes.misses(conn, child['id'], '5.NF.B.3-2') == ['shares_with_other_math', 'only_the_remainder']
+        assert mistakes.misses(conn, child['id'], '5.NF.A.1-2') == []
+        assert mistakes.misses(conn, 'somebody-else', '5.NF.B.3-2', upload_id) == []
+
+
+def test_the_file_holds_plain_text():
+    raw = Path(mistakes.FILE).read_text(encoding='utf-8')
+    assert '—' not in raw and json.loads(raw)['skills']

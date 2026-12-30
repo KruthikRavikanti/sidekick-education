@@ -1,0 +1,10 @@
+{
+  "subskillId": "3.NF.A.1-1",
+  "title": "Blanket Bears: Fair Folds",
+  "emoji": "🐻",
+  "premise": "Sleepy bears share one long blanket. Fold it fair, or somebody gets cold toes!",
+  "idea": "One long blanket, a few sleepy bears. The child presses the fold lines in by hand and slides them, on a long bed and on a round one, and nothing snaps to fair by itself. At Good night every part drops onto one bear: 4 parts of different sizes leave toes in the cold, so 4 parts alone are not fourths. Once Pip has one of 4 uneven pieces, and only copies of it show that it is 1/6.",
+  "mistake": "parts_need_not_be_equal",
+  "author": "Claude (shell)",
+  "shell": "blanketbears"
+}

@@ -1,0 +1,10 @@
+{
+  "subskillId": "4.NF.B.4-3",
+  "title": "Soup Dragon: Which Tool?",
+  "emoji": "🍲",
+  "premise": "Chili the dragon cooks for hungry knights. Read the story, grab the tool that fits, and make the soup!",
+  "idea": "The child reads a story and hangs one of three tools on the stove: the big pot (put together), the copy scoop (the same amount again) or the fair bowls (share). Then the story is played out with that tool. For 4 knights with 3/4 liter each, the copy scoop goes four times and the soup climbs to 3 liters, a band for every scoop. A child who adds in every story puts 4 knights and 3/4 liter in one pot, and the knights take a bath in it. The next story has the same 4 and 3/4, and there the pot is just right.",
+  "author": "Claude (shell)",
+  "shell": "soupdragon",
+  "mistake": "adds_in_every_story"
+}

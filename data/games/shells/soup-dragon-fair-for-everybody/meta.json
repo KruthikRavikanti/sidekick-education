@@ -1,0 +1,10 @@
+{
+  "subskillId": "5.NF.B.3-2",
+  "title": "Soup Dragon: Fair for Everybody",
+  "emoji": "🥣",
+  "premise": "It is dinner time in the castle. You hand out the soup. Will it be fair for every knight?",
+  "idea": "One liter jugs stand on a shelf and hungry knights sit under it. Where the child puts a jug is the math: into one glass, into the rain pan that splits it equally over all glasses, or into the dragon. For 3 liters and 4 knights, one jug each leaves the fourth knight with a spoon and no soup, but every jug in the pan gives each knight one fourth, so 3 jugs make 3/4. The same 5 liters and 4 knights come back in three stories: each drinks 1 (1 is left), they share it all (5/4 each), and the dragon gulps 3 first (2/4 each).",
+  "author": "Claude (shell)",
+  "shell": "soupdragon",
+  "mistake": "shares_with_other_math"
+}

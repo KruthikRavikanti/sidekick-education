@@ -1,0 +1,10 @@
+{
+  "subskillId": "3.NF.A.1-2",
+  "mistake": "three_and_four",
+  "title": "Lights Out Lane: Build It, Light It",
+  "emoji": "🌙",
+  "premise": "Moon needs a house to sleep on. Build it room by room, then pull the lamp chains!",
+  "idea": "The child builds the whole first: one room for every part the bottom number counts. Then lamp chains light as many rooms as the top number says. Building 3 lit and 4 dark rooms makes a house of 7, the door plate reads 3/7, and it is so dark that the Moon bonks into the chimney.",
+  "author": "Claude (shell)",
+  "shell": "lightsoutlane"
+}

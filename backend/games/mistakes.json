@@ -1,0 +1,1707 @@
+{
+ "about": "The mistakes behind each skill, and the finished game that is about each one. backend/games/mistakes.py reads them, and backend/tests/test_game_mistakes.py runs every example. `about` is safe to show a family, `belief` is for the team. `game` names a game from before December 30, 2026; a newer game names its mistake itself, with \"mistake\" in its meta.json. `seenIn: drawing` means a written answer can not show it.",
+ "skills": {
+  "3.NF.A.1-1": [
+   {
+    "id": "wrong_number_of_pieces",
+    "about": "Cutting the right number of pieces",
+    "belief": "Cuts a number of pieces that does not match the bottom number",
+    "from": "skill map",
+    "game": "chocolate-bar-equal-pieces",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "A circle is cut into 6 equal parts. What fraction is one part?",
+      "child": "1/5",
+      "answer": "1/6",
+      "check": ""
+     }
+    ]
+   },
+   {
+    "id": "parts_need_not_be_equal",
+    "about": "Making the parts equal",
+    "belief": "Thinks the parts do not have to be the same size",
+    "from": "skill map, Eedi 18350",
+    "newWorld": "Blanket Bears",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "A rectangle is cut into 4 parts that are NOT equal. One part is shaded. Is 1/4 shaded?",
+      "child": "Yes, 1/4",
+      "answer": "No, the parts must be equal",
+      "check": ""
+     },
+     {
+      "problem": "A bar is cut into 3 uneven pieces. What fraction is one piece?",
+      "child": "1/3",
+      "answer": "",
+      "check": ""
+     }
+    ]
+   }
+  ],
+  "3.NF.A.1-2": [
+   {
+    "id": "top_and_bottom_swapped",
+    "about": "What the top and the bottom number say",
+    "belief": "Mixes up the top and the bottom number",
+    "from": "skill map, Eedi 14092",
+    "game": "chocolate-bar-fair-piece",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "How many 1/4 pieces make 3/4?",
+      "child": "4",
+      "answer": "3",
+      "check": ""
+     },
+     {
+      "problem": "5 copies of 1/8 is what fraction?",
+      "child": "8/5",
+      "answer": "5/8",
+      "check": ""
+     }
+    ]
+   },
+   {
+    "id": "three_and_four",
+    "about": "Counting all the parts, not only the plain ones",
+    "belief": "Reads 3/4 as 3 and 4: three colored and four plain",
+    "from": "skill map",
+    "newWorld": "Lights Out Lane",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "A house has 4 equal rooms. 3 are lit. What fraction of the house is lit?",
+      "child": "3/1",
+      "answer": "3/4",
+      "check": ""
+     },
+     {
+      "problem": "What does 3/4 mean?",
+      "child": "3 and 4",
+      "answer": "3 fourths",
+      "check": ""
+     }
+    ]
+   }
+  ],
+  "3.NF.A.1-3": [
+   {
+    "id": "same_fraction_same_amount",
+    "about": "Half of what?",
+    "belief": "Thinks a half is always the same amount",
+    "from": "skill map",
+    "game": "melon-ninja-half-of-what",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "Half of a large pizza and half of a small pizza: are they the same amount?",
+      "child": "Yes",
+      "answer": "No, the wholes are different sizes",
+      "check": ""
+     }
+    ]
+   },
+   {
+    "id": "colored_parts_counted_twice",
+    "about": "Counting every part of the whole once",
+    "belief": "Counts the colored parts twice, so 3 of 4 becomes 3/7",
+    "from": "skill map, Eedi 18655",
+    "newWorld": "Lights Out Lane",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "A bar has 4 equal parts. 3 are shaded. What fraction is shaded?",
+      "child": "3/7",
+      "answer": "3/4",
+      "check": ""
+     },
+     {
+      "problem": "2 of 5 squares are blue. What fraction is blue?",
+      "child": "2/7",
+      "answer": "2/5",
+      "check": ""
+     }
+    ]
+   }
+  ],
+  "3.NF.A.2-1": [
+   {
+    "id": "counts_marks",
+    "about": "Counting spaces, not marks",
+    "belief": "Counts the marks, not the spaces",
+    "from": "skill map",
+    "game": "tightrope-circus-knots-and-spaces",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "A line from 0 to 1 is split into 6 equal parts. What is the first mark after 0?",
+      "child": "1/7",
+      "answer": "1/6",
+      "check": ""
+     }
+    ]
+   },
+   {
+    "id": "uneven_spaces",
+    "about": "Making the spaces even",
+    "belief": "Draws the first spaces tiny and the last one huge",
+    "from": "picked by hand",
+    "newWorld": "Wobble Bridge",
+    "seenIn": "drawing"
+   }
+  ],
+  "3.NF.A.2-2": [
+   {
+    "id": "counts_zero_as_one",
+    "about": "Starting to count after 0",
+    "belief": "Counts 0 as one, and stops a step early",
+    "from": "skill map",
+    "game": "tightrope-circus-hop-to-the-fraction",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "Mark 3/4 on a number line from 0 to 1.",
+      "child": "2/4",
+      "answer": "3/4",
+      "check": ""
+     }
+    ]
+   },
+   {
+    "id": "cuts_by_the_top_number",
+    "about": "The bottom number says how many spaces",
+    "belief": "Cuts the line by the top number: 3 parts for 3/4",
+    "from": "skill map, Eedi 18904",
+    "newWorld": "Wobble Bridge",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "You want to mark 3/4 between 0 and 1. How many equal parts do you make?",
+      "child": "3",
+      "answer": "4",
+      "check": ""
+     }
+    ]
+   }
+  ],
+  "3.NF.A.2-3": [
+   {
+    "id": "fractions_stop_at_one",
+    "about": "Going past 1",
+    "belief": "Thinks a fraction is always less than 1",
+    "from": "skill map",
+    "game": "sub-shop-past-one-whole",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "Is 7/4 less than 1, between 1 and 2, or more than 2?",
+      "child": "less than 1",
+      "answer": "Between 1 and 2",
+      "check": ""
+     }
+    ]
+   },
+   {
+    "id": "whole_line_is_one",
+    "about": "Finding where 1 is",
+    "belief": "Treats the whole line as 1, even when it goes on to 2 or 3",
+    "from": "skill map, Eedi 18806",
+    "newWorld": "Cable Car",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "A line goes from 0 to 2. What number is at the point 3/4?",
+      "child": "1 1/2",
+      "answer": "3/4",
+      "check": ""
+     },
+     {
+      "problem": "A number line goes from 0 to 3. An arrow points to 3/2. Where is it?",
+      "child": "4 1/2",
+      "answer": "3/2",
+      "check": ""
+     }
+    ]
+   }
+  ],
+  "3.NF.A.3-1": [
+   {
+    "id": "bigger_numbers_are_more",
+    "about": "Same size, different names",
+    "belief": "Thinks 2/4 is more than 1/2 because its numbers are bigger",
+    "from": "skill map",
+    "game": "fizz-lab-same-height",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "Are 1/2 and 2/4 the same amount of the same whole?",
+      "child": "No, 2/4 is bigger",
+      "answer": "Yes",
+      "check": ""
+     },
+     {
+      "problem": "Are 1/2 and 2/4 the same amount?",
+      "child": "2/4",
+      "answer": "Yes",
+      "check": ""
+     }
+    ]
+   },
+   {
+    "id": "look_alike_is_equal",
+    "about": "Same size, not just same look",
+    "belief": "Thinks 2/4 and 2/8 are equal because both have 2 parts colored",
+    "from": "skill map, Eedi 22640 and 23864",
+    "newWorld": "Twin Tails",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "Are 2/4 and 2/8 the same amount?",
+      "child": "Yes",
+      "answer": "No",
+      "check": ""
+     },
+     {
+      "problem": "Do 3/4 and 3/6 name the same size?",
+      "child": "yes, they are equal",
+      "answer": "No",
+      "check": ""
+     }
+    ]
+   }
+  ],
+  "3.NF.A.3-3": [
+   {
+    "id": "whole_as_its_top",
+    "about": "A full set of parts is 1 whole",
+    "belief": "Says 4/4 is 4, or not a whole",
+    "from": "skill map",
+    "game": "fizz-lab-whole-glasses",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "4/4 = ?",
+      "child": "4",
+      "answer": "1",
+      "check": ""
+     }
+    ]
+   },
+   {
+    "id": "three_as_three_thirds",
+    "about": "3 wholes and 3 thirds",
+    "belief": "Writes 3 as 3/3",
+    "from": "picked by hand",
+    "newWorld": "Mouse Moon",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "Write 3 as a fraction.",
+      "child": "3/3",
+      "answer": "3/1",
+      "check": ""
+     },
+     {
+      "problem": "Write 5 as a fraction.",
+      "child": "1/5",
+      "answer": "5/1",
+      "check": ""
+     }
+    ]
+   }
+  ],
+  "3.NF.A.3-4": [
+   {
+    "id": "bigger_bottom_is_bigger",
+    "about": "More parts, smaller parts",
+    "belief": "Thinks 1/8 is more than 1/4 because 8 is more than 4",
+    "from": "skill map",
+    "game": "fizz-lab-low-to-high",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "Which is greater: 1/8 or 1/4?",
+      "child": "1/8",
+      "answer": "1/4",
+      "check": ""
+     }
+    ]
+   },
+   {
+    "id": "smaller_top_is_bigger",
+    "about": "Same parts: count how many",
+    "belief": "Turns the rule round: the smaller number always wins, so 3/8 beats 5/8",
+    "from": "picked by hand",
+    "newWorld": "Anteater Open",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "Which is greater: 3/8 or 5/8?",
+      "child": "3/8",
+      "answer": "5/8",
+      "check": ""
+     }
+    ]
+   }
+  ],
+  "4.NF.A.1-1": [
+   {
+    "id": "adds_the_same_number",
+    "about": "Times the same number, top and bottom",
+    "belief": "Adds the same number to the top and the bottom",
+    "from": "skill map",
+    "game": "fizz-lab-pack-the-crate",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "2/3 = ?/12",
+      "child": "11",
+      "answer": "8",
+      "check": ""
+     },
+     {
+      "problem": "3/4 = 9/?",
+      "child": "10",
+      "answer": "12",
+      "check": ""
+     }
+    ]
+   },
+   {
+    "id": "only_doubles",
+    "about": "Equal fractions by any number",
+    "belief": "Thinks equal fractions only come from doubling",
+    "from": "skill map, another skill, Eedi 22341 and 27641",
+    "newWorld": "Bubble Bath",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "2/3 = ?/12",
+      "child": "4",
+      "answer": "8",
+      "check": ""
+     },
+     {
+      "problem": "3/4 = 9/?",
+      "child": "8",
+      "answer": "12",
+      "check": ""
+     },
+     {
+      "problem": "2/5 = ?/15",
+      "child": "not possible",
+      "answer": "6",
+      "check": ""
+     }
+    ]
+   }
+  ],
+  "4.NF.A.1-2": [
+   {
+    "id": "more_pieces_is_more",
+    "about": "More pieces, same amount",
+    "belief": "Thinks more pieces means more",
+    "from": "skill map",
+    "game": "fizz-lab-cut-every-part",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "Which is more: 1/2 or 3/6?",
+      "child": "3/6",
+      "answer": "They are equal",
+      "check": ""
+     },
+     {
+      "problem": "Is 1/2 the same as 3/6? Explain.",
+      "child": "3/6 is more because there are more pieces",
+      "answer": "Yes",
+      "check": ""
+     }
+    ]
+   },
+   {
+    "id": "smaller_pieces_is_less",
+    "about": "Smaller pieces, same amount",
+    "belief": "Turns it round: thinks smaller pieces must be less",
+    "from": "picked by hand",
+    "newWorld": "Pigeon Court",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "Which is more: 1/2 or 3/6?",
+      "child": "1/2",
+      "answer": "They are equal",
+      "check": ""
+     },
+     {
+      "problem": "Is 1/2 the same as 3/6? Explain.",
+      "child": "3/6 is less because the pieces are smaller",
+      "answer": "Yes",
+      "check": ""
+     }
+    ]
+   }
+  ],
+  "4.NF.A.2-1": [
+   {
+    "id": "compares_only_tops",
+    "about": "Making the pieces the same size to compare",
+    "belief": "Looks at the top numbers only, or says both are one piece away",
+    "from": "skill map",
+    "game": "giant-cake-crown-the-share",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "Which is greater: 2/3 or 3/4?",
+      "child": "2/3",
+      "answer": "3/4",
+      "check": ""
+     },
+     {
+      "problem": "Which is greater: 2/3 or 3/4?",
+      "child": "They are equal",
+      "answer": "3/4",
+      "check": ""
+     }
+    ]
+   },
+   {
+    "id": "cannot_change_the_bottom",
+    "about": "Giving a fraction a new bottom number",
+    "belief": "Thinks the bottom number can not be changed, so the two can not be compared",
+    "from": "skill map, Eedi 22633",
+    "newWorld": "Anteater Open",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "Which is greater: 2/3 or 3/4?",
+      "child": "You can't tell, the bottoms are different",
+      "answer": "3/4",
+      "check": ""
+     }
+    ]
+   }
+  ],
+  "4.NF.A.2-2": [
+   {
+    "id": "no_feel_for_half",
+    "about": "More or less than half",
+    "belief": "Has no picture of how big the fraction is",
+    "from": "skill map",
+    "game": "clean-up-crew-halfway-mark",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "Which is greater: 4/7 or 3/8? Use 1/2 to help.",
+      "child": "3/8",
+      "answer": "4/7",
+      "check": ""
+     },
+     {
+      "problem": "Is 2/9 more or less than 1/2?",
+      "child": "more",
+      "answer": "Less",
+      "check": ""
+     }
+    ]
+   },
+   {
+    "id": "half_is_always_five",
+    "about": "Half of the bottom number",
+    "belief": "Thinks half is always 5, whatever the bottom number is",
+    "from": "picked by hand",
+    "newWorld": "Tippy Canoe",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "Is 5/12 more or less than 1/2?",
+      "child": "It is the same as 1/2",
+      "answer": "Less",
+      "check": ""
+     },
+     {
+      "problem": "Is 4/7 more or less than 1/2?",
+      "child": "less",
+      "answer": "More",
+      "check": ""
+     },
+     {
+      "problem": "Is 7/16 more or less than 1/2?",
+      "child": "more",
+      "answer": "Less",
+      "check": ""
+     }
+    ]
+   }
+  ],
+  "4.NF.A.2-3": [
+   {
+    "id": "same_fraction_same_amount",
+    "about": "The wholes have to match",
+    "belief": "Compares fractions of two different wholes",
+    "from": "skill map",
+    "game": "giant-cake-play-fair",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "Jo ate 1/2 of a small pizza. Lee ate 1/3 of a large pizza. Can you say Jo ate more?",
+      "child": "Yes",
+      "answer": "No, the wholes are different sizes",
+      "check": ""
+     }
+    ]
+   },
+   {
+    "id": "whole_shrank",
+    "about": "Half of what is left",
+    "belief": "Does not see that the whole got smaller: half, then half of the rest, is everything",
+    "from": "picked by hand",
+    "newWorld": "High Tide",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "The tide takes 1/2 of a sand wall. Then it takes 1/2 of what is left. How much is still there?",
+      "child": "0",
+      "answer": "1/4",
+      "check": "1/2 × 1/2 = 1/4"
+     },
+     {
+      "problem": "Sam eats 1/3 of a pie, then 1/3 of the rest. How much is left?",
+      "child": "1/3",
+      "answer": "4/9",
+      "check": "2/3 × 2/3 = 4/9"
+     }
+    ]
+   }
+  ],
+  "4.NF.B.3-1": [
+   {
+    "id": "adds_the_bottoms",
+    "about": "Count the pieces, keep their size",
+    "belief": "Adds the bottom numbers too",
+    "from": "skill map",
+    "game": "smoothie-bar-same-size-pours",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "1/5 + 2/5 = ?",
+      "child": "3/10",
+      "answer": "3/5",
+      "check": ""
+     }
+    ]
+   },
+   {
+    "id": "takes_away_but_adds_bottoms",
+    "about": "Taking pieces away, same size pieces",
+    "belief": "Takes the tops away but adds the bottoms",
+    "from": "skill map, another skill, Eedi 15931",
+    "newWorld": "High Tide",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "7/8 - 3/8 = ?",
+      "child": "4/16",
+      "answer": "4/8",
+      "check": ""
+     },
+     {
+      "problem": "5/6 − 1/6 = ?",
+      "child": "4/12",
+      "answer": "4/6",
+      "check": ""
+     }
+    ]
+   }
+  ],
+  "4.NF.B.3-3": [
+   {
+    "id": "small_part_from_big_part",
+    "about": "Breaking a whole when you need more parts",
+    "belief": "Takes the smaller part from the bigger one instead of breaking a whole",
+    "from": "skill map",
+    "game": "crystal-cave-crack-a-whole-one",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "3 1/4 - 1 3/4 = ?",
+      "child": "2 2/4",
+      "answer": "1 2/4",
+      "check": ""
+     }
+    ]
+   },
+   {
+    "id": "digits_run_together",
+    "about": "2 3/5 is 2 wholes and 3 fifths",
+    "belief": "Reads 2 3/5 as 23/5",
+    "from": "skill map, another skill, Eedi 26035",
+    "newWorld": "Mouse Moon",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "2 3/5 + 1 4/5 = ?",
+      "child": "37/5",
+      "answer": "4 2/5",
+      "check": ""
+     },
+     {
+      "problem": "Write 2 3/5 as an improper fraction.",
+      "child": "23/5",
+      "answer": "13/5",
+      "check": ""
+     }
+    ]
+   }
+  ],
+  "4.NF.B.3-4": [
+   {
+    "id": "adds_the_bottoms",
+    "about": "The parts keep their size in a story",
+    "belief": "Adds the bottom numbers too",
+    "from": "skill map",
+    "game": "giant-cake-crumbs-and-stories",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "Mia ran 3/8 mile and then 4/8 mile. How far in all?",
+      "child": "7/16",
+      "answer": "7/8",
+      "check": "3/8 + 4/8 = 7/8"
+     }
+    ]
+   },
+   {
+    "id": "adds_in_every_story",
+    "about": "Which math does the story need?",
+    "belief": "Adds in every story, also when something is taken away",
+    "from": "skill map, another skill, Eedi 22169",
+    "newWorld": "Monkey Vine",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "A jug has 5/6 liter. You pour out 2/6 liter. How much is left?",
+      "child": "7/6",
+      "answer": "3/6",
+      "check": "5/6 - 2/6 = 3/6"
+     }
+    ]
+   }
+  ],
+  "4.NF.B.4-1": [
+   {
+    "id": "top_and_bottom_swapped",
+    "about": "How many copies of which piece",
+    "belief": "Swaps the number of copies and the size",
+    "from": "skill map",
+    "game": "crystal-cave-copy-the-shard",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "3/4 = ? x 1/4",
+      "child": "4",
+      "answer": "3",
+      "check": ""
+     }
+    ]
+   },
+   {
+    "id": "every_mark_is_one_step",
+    "about": "How far is one step?",
+    "belief": "Counts every mark as one step, also when a step covers two marks",
+    "from": "skill map, Eedi 18777",
+    "newWorld": "Cable Car",
+    "seenIn": "drawing"
+   }
+  ],
+  "4.NF.B.4-2": [
+   {
+    "id": "multiplies_top_and_bottom",
+    "about": "More pieces, same size",
+    "belief": "Multiplies the top and the bottom",
+    "from": "skill map",
+    "game": "crystal-cave-tip-the-carts",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "3 x 2/5 = ?",
+      "child": "6/15",
+      "answer": "6/5",
+      "check": ""
+     }
+    ]
+   },
+   {
+    "id": "times_as_a_mixed_number",
+    "about": "3 times 2/5, not 3 and 2/5",
+    "belief": "Reads 3 × 2/5 as 3 2/5",
+    "from": "skill map, another skill, Eedi 26193",
+    "newWorld": "Mouse Moon",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "3 x 2/5 = ?",
+      "child": "3 2/5",
+      "answer": "6/5",
+      "check": ""
+     },
+     {
+      "problem": "4 × 3/8 = ?",
+      "child": "4 3/8",
+      "answer": "12/8",
+      "check": ""
+     }
+    ]
+   }
+  ],
+  "4.NF.B.4-3": [
+   {
+    "id": "a_whole_for_everyone",
+    "about": "Everybody takes only a part",
+    "belief": "Gives everybody a whole one",
+    "from": "skill map",
+    "game": "pizza-party-how-many-pizzas",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "Each of 5 kids eats 3/4 of a sandwich. How many sandwiches are eaten?",
+      "child": "5",
+      "answer": "15/4",
+      "check": "5 × 3/4 = 15/4"
+     }
+    ]
+   },
+   {
+    "id": "adds_in_every_story",
+    "about": "Which math does the story need?",
+    "belief": "Adds the two numbers instead of multiplying",
+    "from": "skill map, Eedi 14095",
+    "newWorld": "Soup Dragon",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "Each of 5 kids eats 3/4 of a sandwich. How many sandwiches are eaten?",
+      "child": "5 3/4",
+      "answer": "15/4",
+      "check": "5 × 3/4 = 15/4"
+     }
+    ]
+   }
+  ],
+  "4.NF.C.5-1": [
+   {
+    "id": "tenths_as_hundredths",
+    "about": "One tenth is ten hundredths",
+    "belief": "Writes 3/10 as 3/100",
+    "from": "skill map",
+    "game": "pixel-pets-tenths-in-pixels",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "3/10 = ?/100",
+      "child": "3",
+      "answer": "30",
+      "check": ""
+     }
+    ]
+   },
+   {
+    "id": "thirty_is_more_than_three",
+    "about": "30 hundredths and 3 tenths are the same",
+    "belief": "Thinks 30/100 is more than 3/10 because 30 is more than 3",
+    "from": "skill map",
+    "newWorld": "Toll Troll",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "Which is greater, 3/10 or 30/100?",
+      "child": "30/100",
+      "answer": "They are equal",
+      "check": ""
+     },
+     {
+      "problem": "Are 7/10 and 70/100 the same amount?",
+      "child": "No",
+      "answer": "Yes",
+      "check": ""
+     }
+    ]
+   }
+  ],
+  "4.NF.C.6-1": [
+   {
+    "id": "hundredths_as_tenths",
+    "about": "The first place is tenths, the next is hundredths",
+    "belief": "Writes 0.7 for 7/100",
+    "from": "skill map",
+    "game": "snail-trail-fraction-flags",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "Write 7/100 as a decimal.",
+      "child": "0.7",
+      "answer": "0.07",
+      "check": ""
+     }
+    ]
+   },
+   {
+    "id": "top_and_bottom_as_digits",
+    "about": "What the digits of a decimal are worth",
+    "belief": "Uses the top and the bottom number as the digits: 3/10 becomes 3.10",
+    "from": "skill map, another skill, Eedi 26026",
+    "newWorld": "Toll Troll",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "Write 3/10 as a decimal.",
+      "child": "3.10",
+      "answer": "0.3",
+      "check": ""
+     },
+     {
+      "problem": "Write 7/100 as a decimal.",
+      "child": "7.100",
+      "answer": "0.07",
+      "check": ""
+     }
+    ]
+   }
+  ],
+  "4.NF.C.6-2": [
+   {
+    "id": "mixes_tenths_and_hundredths",
+    "about": "Big steps are tenths, tiny steps are hundredths",
+    "belief": "Mixes up tenths and hundredths",
+    "from": "skill map",
+    "game": "snail-trail-find-the-leaf",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "What number is at 0.3 on the line from 0 to 1?",
+      "child": "0.03",
+      "answer": "0.3",
+      "check": ""
+     }
+    ]
+   },
+   {
+    "id": "point_five_after_five",
+    "about": "0.5 is less than 1",
+    "belief": "Puts 0.5 between 5 and 6",
+    "from": "skill map",
+    "newWorld": "Cable Car",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "Where does 0.5 go on a number line?",
+      "child": "between 5 and 6",
+      "answer": "Halfway between 0 and 1",
+      "check": ""
+     }
+    ]
+   }
+  ],
+  "4.NF.C.7-1": [
+   {
+    "id": "longer_is_bigger",
+    "about": "More digits is not more",
+    "belief": "Thinks the decimal with more digits is greater",
+    "from": "skill map",
+    "game": "snail-race-who-goes-furthest",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "Which is greater: 0.5 or 0.25?",
+      "child": "0.25",
+      "answer": "0.5",
+      "check": ""
+     }
+    ]
+   },
+   {
+    "id": "shorter_is_bigger",
+    "about": "Read both in hundredths",
+    "belief": "Turns it round: thinks the shorter decimal is greater",
+    "from": "skill map, Eedi 19263",
+    "newWorld": "Anteater Open",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "Which is greater: 0.3 or 0.45?",
+      "child": "0.3",
+      "answer": "0.45",
+      "check": ""
+     }
+    ]
+   }
+  ],
+  "4.NF.C.7-2": [
+   {
+    "id": "end_zero_makes_more",
+    "about": "0.4 and 0.40 are the same",
+    "belief": "Thinks a zero at the end makes it more",
+    "from": "skill map",
+    "game": "giant-cake-tenths-to-taste",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "Put <, >, or = : 0.40 __ 0.4",
+      "child": ">",
+      "answer": "=",
+      "check": ""
+     }
+    ]
+   },
+   {
+    "id": "zeros_never_matter",
+    "about": "Where the zero stands matters",
+    "belief": "Thinks zeros never matter, so 0.4 and 0.04 are the same",
+    "from": "picked by hand",
+    "newWorld": "Toll Troll",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "Put <, >, or = : 0.4 __ 0.04",
+      "child": "=",
+      "answer": ">",
+      "check": ""
+     }
+    ]
+   }
+  ],
+  "5.NF.A.1-1": [
+   {
+    "id": "changes_only_the_bottom",
+    "about": "Change the top along with the bottom",
+    "belief": "Changes the bottom numbers only",
+    "from": "skill map",
+    "game": "crystal-cave-one-cut-fits-both",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "Rewrite 2/3 and 1/4 with a common denominator.",
+      "child": "2/12 and 1/12",
+      "answer": "8/12 and 3/12",
+      "check": ""
+     }
+    ]
+   },
+   {
+    "id": "only_the_smallest_common_bottom",
+    "about": "More than one number fits both",
+    "belief": "Thinks only the smallest common bottom number is allowed",
+    "from": "skill map, Eedi 15520",
+    "newWorld": "Zipper Monster",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "Is 24 a common denominator for 2/3 and 1/4?",
+      "child": "No",
+      "answer": "Yes",
+      "check": ""
+     }
+    ]
+   }
+  ],
+  "5.NF.A.1-3": [
+   {
+    "id": "small_part_from_big_part",
+    "about": "Breaking a whole when you need more parts",
+    "belief": "Takes the smaller part from the bigger one instead of breaking a whole",
+    "from": "skill map",
+    "game": "crystal-cave-same-shards-first",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "3 1/4 - 1 2/3 = ?",
+      "child": "2 5/12",
+      "answer": "1 7/12",
+      "check": ""
+     }
+    ]
+   },
+   {
+    "id": "loses_the_new_whole",
+    "about": "Parts can make a new whole",
+    "belief": "Loses the extra whole that the parts make",
+    "from": "picked by hand",
+    "newWorld": "Zipper Monster",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "2 1/2 + 1 2/3 = ?",
+      "child": "3 1/6",
+      "answer": "4 1/6",
+      "check": ""
+     },
+     {
+      "problem": "1 3/4 + 2 1/2 = ?",
+      "child": "3 1/4",
+      "answer": "4 1/4",
+      "check": ""
+     }
+    ]
+   }
+  ],
+  "5.NF.A.2-1": [
+   {
+    "id": "add_and_take_away_mixed_up",
+    "about": "Does the story get longer or shorter?",
+    "belief": "Adds when the story takes away, or the other way round",
+    "from": "skill map",
+    "game": "expedition-string-on-the-map",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "A bottle had 7/8 liter. You drank 1/2 liter. How much is left?",
+      "child": "11/8",
+      "answer": "3/8",
+      "check": "7/8 - 1/2 = 3/8"
+     }
+    ]
+   },
+   {
+    "id": "part_of_or_part_more",
+    "about": "A third more, or a third of it?",
+    "belief": "Mixes up \"1/3 meter more\" and \"1/3 of it\"",
+    "from": "skill map, made sharper",
+    "newWorld": "Monkey Vine",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "A vine is 3/4 meter long. A snake naps on 1/3 of it. How much of a meter does the snake use?",
+      "child": "5/12",
+      "answer": "1/4",
+      "check": "3/4 × 1/3 = 1/4"
+     },
+     {
+      "problem": "A vine is 3/4 meter long. You tie on 1/3 meter more. How long is it now?",
+      "child": "1/4",
+      "answer": "13/12",
+      "check": "3/4 + 1/3 = 13/12"
+     }
+    ]
+   }
+  ],
+  "5.NF.A.2-2": [
+   {
+    "id": "tops_and_bottoms_look_fine",
+    "about": "A sum is more than each part",
+    "belief": "Thinks 1/2 + 1/3 = 2/5 looks fine",
+    "from": "skill map",
+    "game": "ballpark-half-way-home",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "Is 1/2 + 1/3 = 2/5 reasonable? Explain.",
+      "child": "Yes",
+      "answer": "No",
+      "check": ""
+     }
+    ]
+   },
+   {
+    "id": "rounds_everything_up",
+    "about": "A bit less than 1, and a bit less than 1",
+    "belief": "Rounds everything up, so two parts under 1 make 2 or more",
+    "from": "skill map, another skill, Eedi 22351",
+    "newWorld": "Pigeon Court",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "Is 7/8 + 5/6 more or less than 2?",
+      "child": "More",
+      "answer": "Less",
+      "check": ""
+     }
+    ]
+   }
+  ],
+  "5.NF.B.3-2": [
+   {
+    "id": "only_the_remainder",
+    "about": "Share the leftovers too",
+    "belief": "Gives whole ones and leaves the rest on the table",
+    "from": "skill map",
+    "game": "pizza-party-share-it-all",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "5 pizzas are shared equally by 4 friends. How much does each get?",
+      "child": "1 remainder 1",
+      "answer": "5/4",
+      "check": "5 ÷ 4 = 5/4"
+     }
+    ]
+   },
+   {
+    "id": "shares_with_other_math",
+    "about": "Sharing equally means dividing",
+    "belief": "Does not see that sharing equally means dividing: takes away, adds or multiplies",
+    "from": "live test, issue 113",
+    "newWorld": "Soup Dragon",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "5 pizzas are shared equally by 4 friends. How much does each get?",
+      "child": "9",
+      "answer": "5/4",
+      "check": "5 ÷ 4 = 5/4"
+     },
+     {
+      "problem": "Maya shares 8 cups of soup equally into 5 bowls. Then she adds 1 1/4 cups to her bowl. How much soup is in her bowl?",
+      "child": "4 1/4",
+      "answer": "2 17/20",
+      "check": "8 ÷ 5 + 1 1/4 = 2 17/20"
+     }
+    ]
+   }
+  ],
+  "5.NF.B.4-3": [
+   {
+    "id": "adds_the_sides",
+    "about": "Area is the space inside",
+    "belief": "Adds the sides",
+    "from": "skill map",
+    "game": "flag-shop-cut-a-patch",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "A rectangle is 1/2 foot by 3/4 foot. What is its area?",
+      "child": "5/4",
+      "answer": "3/8",
+      "check": "1/2 × 3/4 = 3/8"
+     }
+    ]
+   },
+   {
+    "id": "gives_the_uncovered_part",
+    "about": "The part that is covered",
+    "belief": "Answers with the part that is not covered",
+    "from": "skill map, Eedi 25871",
+    "newWorld": "Gnome Mower",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "A rectangle is 1/2 foot by 3/4 foot. What is its area?",
+      "child": "5/8",
+      "answer": "3/8",
+      "check": "1/2 × 3/4 = 3/8"
+     }
+    ]
+   }
+  ],
+  "5.NF.B.5-1": [
+   {
+    "id": "times_always_makes_bigger",
+    "about": "Times less than 1 makes it smaller",
+    "belief": "Thinks multiplying always makes a number bigger",
+    "from": "skill map",
+    "game": "shrink-ray-which-door",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "Is 3/5 x 40 more or less than 40?",
+      "child": "More",
+      "answer": "Less",
+      "check": ""
+     }
+    ]
+   },
+   {
+    "id": "a_fraction_always_makes_smaller",
+    "about": "Times more than 1 makes it bigger",
+    "belief": "Turns it round: thinks times a fraction always makes it smaller",
+    "from": "picked by hand",
+    "newWorld": "Balloon Zoo",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "Without calculating: is 5/4 x 20 more or less than 20?",
+      "child": "Less",
+      "answer": "More",
+      "check": ""
+     }
+    ]
+   }
+  ],
+  "5.NF.B.5-2": [
+   {
+    "id": "times_always_makes_bigger",
+    "about": "Times less than 1 makes it smaller",
+    "belief": "Is surprised that 1/2 × 8 is less than 8",
+    "from": "skill map",
+    "game": "shrink-ray-build-a-lens",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "Is 1/2 x 8 greater than, less than, or equal to 8?",
+      "child": "Greater than",
+      "answer": "Less than (4)",
+      "check": ""
+     }
+    ]
+   },
+   {
+    "id": "times_a_part_as_take_it_away",
+    "about": "Keep a part, not take it away",
+    "belief": "Reads 8 × 1/4 as taking a fourth away, so 6",
+    "from": "picked by hand",
+    "newWorld": "Balloon Zoo",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "1/4 × 8 = ?",
+      "child": "6",
+      "answer": "2",
+      "check": ""
+     },
+     {
+      "problem": "1/4 × 12 = ?",
+      "child": "9",
+      "answer": "3",
+      "check": ""
+     }
+    ]
+   }
+  ],
+  "5.NF.B.6-1": [
+   {
+    "id": "only_the_fraction_part",
+    "about": "A part of all of it",
+    "belief": "Takes the part of the last piece only",
+    "from": "skill map",
+    "game": "flag-shop-big-banners",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "A recipe uses 2 1/2 cups of flour. How much for 1/2 of the recipe?",
+      "child": "2 1/4",
+      "answer": "5/4",
+      "check": "2 1/2 × 1/2 = 5/4"
+     }
+    ]
+   },
+   {
+    "id": "mixed_number_as_times",
+    "about": "2 1/2 is 2 and a half",
+    "belief": "Reads 2 1/2 as 2 × 1/2",
+    "from": "skill map, Eedi 26193",
+    "newWorld": "Mouse Moon",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "A recipe uses 2 1/2 cups of flour. How much for 1/2 of the recipe?",
+      "child": "1/2",
+      "answer": "5/4",
+      "check": "2 1/2 × 1/2 = 5/4"
+     }
+    ]
+   }
+  ],
+  "5.NF.B.6-2": [
+   {
+    "id": "part_of_the_wrong_whole",
+    "about": "A part of the painted part",
+    "belief": "Takes 2/3 of a new whole instead of 2/3 of the 3/4",
+    "from": "skill map",
+    "game": "flag-shop-glitter-coat",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "Draw a model for 2/3 of 3/4 and give the answer.",
+      "child": "2/3",
+      "answer": "1/2",
+      "check": ""
+     }
+    ]
+   },
+   {
+    "id": "counts_every_colored_square",
+    "about": "Only where the two colors meet",
+    "belief": "Counts every colored square, not only the ones colored twice",
+    "from": "skill map, another skill, Eedi 18138",
+    "newWorld": "Gnome Mower",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "Draw a model for 2/3 of 3/4 and give the answer.",
+      "child": "11/12",
+      "answer": "1/2",
+      "check": ""
+     }
+    ]
+   }
+  ],
+  "5.NF.B.7-1": [
+   {
+    "id": "dividing_makes_bigger",
+    "about": "Sharing a small part makes it smaller",
+    "belief": "Thinks the answer has to be bigger",
+    "from": "skill map",
+    "game": "slime-lab-tiny-cups",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "1/3 ÷ 4 = ?",
+      "child": "4/3",
+      "answer": "1/12",
+      "check": ""
+     },
+     {
+      "problem": "1/3 ÷ 4 = ?",
+      "child": "12",
+      "answer": "1/12",
+      "check": ""
+     }
+    ]
+   },
+   {
+    "id": "takes_it_from_the_bottom",
+    "about": "How small is a share of a share?",
+    "belief": "Takes the whole number away from the bottom number",
+    "from": "skill map, Eedi 26136",
+    "newWorld": "Blanket Bears",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "1/5 ÷ 2 = ?",
+      "child": "1/3",
+      "answer": "1/10",
+      "check": ""
+     }
+    ]
+   }
+  ],
+  "5.NF.B.7-3": [
+   {
+    "id": "multiplies_to_divide",
+    "about": "Small jars, many jars",
+    "belief": "Multiplies instead of dividing",
+    "from": "skill map",
+    "game": "slime-lab-jar-orders",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "You have 3 pounds of nuts and put 1/4 pound in each bag. How many bags?",
+      "child": "3/4",
+      "answer": "12",
+      "check": "3 ÷ 1/4 = 12"
+     }
+    ]
+   },
+   {
+    "id": "divides_the_other_way",
+    "about": "How many, or how much for each?",
+    "belief": "Divides the other way round",
+    "from": "skill map, Eedi 26052",
+    "newWorld": "Squid Ink",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "You have 3 pounds of nuts and put 1/4 pound in each bag. How many bags?",
+      "child": "1/12",
+      "answer": "12",
+      "check": "3 ÷ 1/4 = 12"
+     },
+     {
+      "problem": "1/2 gallon of juice is shared equally by 4 kids. How much does each get?",
+      "child": "8",
+      "answer": "1/8",
+      "check": "1/2 ÷ 4 = 1/8"
+     }
+    ]
+   }
+  ],
+  "K.OA.A.2-1": [
+   {
+    "id": "wrong_math_for_the_story",
+    "about": "Which math does the story need?",
+    "belief": "Adds whenever there are two numbers",
+    "from": "skill map",
+    "newWorld": "Puppy Hotel",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "You have 8 grapes. You eat 3. How many are left?",
+      "child": "11",
+      "answer": "5",
+      "check": "8 - 3 = 5"
+     }
+    ]
+   }
+  ],
+  "1.OA.A.1-1": [
+   {
+    "id": "wrong_math_for_the_story",
+    "about": "Which math does the story need?",
+    "belief": "Picks the math from one word",
+    "from": "skill map",
+    "newWorld": "Puppy Hotel",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "Mia has 9 stickers. She gets 6 more. How many stickers now?",
+      "child": "3",
+      "answer": "15",
+      "check": "9 + 6 = 15"
+     }
+    ]
+   }
+  ],
+  "1.OA.A.1-2": [
+   {
+    "id": "wrong_math_for_the_story",
+    "about": "Which math does the story need?",
+    "belief": "Adds the two numbers in the story",
+    "from": "skill map",
+    "newWorld": "Puppy Hotel",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "Sam had 5 cars. He got some more. Now he has 12. How many did he get?",
+      "child": "17",
+      "answer": "7",
+      "check": "12 - 5 = 7"
+     }
+    ]
+   }
+  ],
+  "1.OA.A.1-3": [
+   {
+    "id": "wrong_math_for_the_story",
+    "about": "Which math does the story need?",
+    "belief": "Adds when it says \"more\"",
+    "from": "skill map",
+    "newWorld": "Noodle Bar",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "Ana has 11 shells. Ben has 7 shells. How many more shells does Ana have?",
+      "child": "18",
+      "answer": "4",
+      "check": "11 - 7 = 4"
+     }
+    ]
+   }
+  ],
+  "2.OA.A.1-1": [
+   {
+    "id": "wrong_math_for_the_story",
+    "about": "Which math does the story need?",
+    "belief": "Adds whenever it says \"more\"",
+    "from": "skill map",
+    "newWorld": "Noodle Bar",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "A shop had 45 apples. It sold some and has 27 left. How many did it sell?",
+      "child": "72",
+      "answer": "18",
+      "check": "45 - 27 = 18"
+     }
+    ]
+   }
+  ],
+  "2.MD.B.5-1": [
+   {
+    "id": "wrong_math_for_the_story",
+    "about": "Which math does the story need?",
+    "belief": "Adds when a piece is cut off",
+    "from": "skill map",
+    "newWorld": "Noodle Bar",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "A rope is 45 feet long. 18 feet are cut off. How long is the rope now?",
+      "child": "63",
+      "answer": "27",
+      "check": "45 - 18 = 27"
+     }
+    ]
+   }
+  ],
+  "3.OA.A.3-3": [
+   {
+    "id": "wrong_math_for_the_story",
+    "about": "Which math does the story need?",
+    "belief": "Picks the math from one word",
+    "from": "skill map",
+    "newWorld": "Space Donuts",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "Each ribbon is 6 inches long. How long are 9 ribbons end to end?",
+      "child": "15",
+      "answer": "54",
+      "check": "6 × 9 = 54"
+     }
+    ]
+   }
+  ],
+  "3.MD.A.2-2": [
+   {
+    "id": "wrong_math_for_the_story",
+    "about": "Which math does the story need?",
+    "belief": "Adds the two amounts",
+    "from": "skill map",
+    "newWorld": "Space Donuts",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "A cat weighs 4 kilograms and a dog weighs 9 kilograms. How much heavier is the dog?",
+      "child": "13",
+      "answer": "5",
+      "check": "9 - 4 = 5"
+     }
+    ]
+   }
+  ],
+  "4.OA.A.2-1": [
+   {
+    "id": "wrong_math_for_the_story",
+    "about": "Which math does the story need?",
+    "belief": "Adds for \"times as many\"",
+    "from": "skill map",
+    "newWorld": "Echo Cave",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "Jay has 6 marbles. Kim has 4 times as many. How many does Kim have?",
+      "child": "10",
+      "answer": "24",
+      "check": "6 × 4 = 24"
+     }
+    ]
+   }
+  ],
+  "4.OA.A.2-2": [
+   {
+    "id": "wrong_math_for_the_story",
+    "about": "Which math does the story need?",
+    "belief": "Takes away for \"how many times as many\"",
+    "from": "skill map",
+    "newWorld": "Echo Cave",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "A red ribbon is 28 inches. A blue ribbon is 7 inches. How many times as long is the red ribbon?",
+      "child": "21",
+      "answer": "4",
+      "check": "28 ÷ 7 = 4"
+     }
+    ]
+   }
+  ],
+  "4.OA.A.3-1": [
+   {
+    "id": "wrong_math_for_the_story",
+    "about": "Which math does the story need?",
+    "belief": "Uses another operation in one of the steps",
+    "from": "skill map",
+    "newWorld": "Breakfast Machine",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "Tia earns 15 dollars a week for 8 weeks and spends 45 dollars. How much is left?",
+      "child": "165",
+      "answer": "75",
+      "check": "15 × 8 - 45 = 75"
+     }
+    ]
+   }
+  ],
+  "5.MD.B.2-2": [
+   {
+    "id": "forgets_to_share",
+    "about": "Add them up, then share",
+    "belief": "Finds the total but does not share it out",
+    "from": "skill map",
+    "newWorld": "Breakfast Machine",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "Four beakers hold 1/4, 1/4, 1/2, and 1 cup. If the liquid is shared equally, how much is in each?",
+      "child": "2",
+      "answer": "1/2",
+      "check": "(1/4 + 1/4 + 1/2 + 1) ÷ 4 = 1/2"
+     }
+    ]
+   }
+  ],
+  "3.OA.A.3-2": [
+   {
+    "id": "around_instead_of_inside",
+    "about": "Inside, or around?",
+    "belief": "Counts the way around instead of the inside",
+    "from": "skill map",
+    "newWorld": "Gnome Mower",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "A garden has 7 rows with 8 plants in each row. How many plants?",
+      "child": "30",
+      "answer": "56",
+      "check": "7 × 8 = 56"
+     }
+    ]
+   }
+  ],
+  "3.MD.C.7-2": [
+   {
+    "id": "around_instead_of_inside",
+    "about": "Inside, or around?",
+    "belief": "Counts the way around instead of the inside",
+    "from": "skill map",
+    "newWorld": "Gnome Mower",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "A garden is 8 meters long and 5 meters wide. What is its area?",
+      "child": "26",
+      "answer": "40",
+      "check": "8 × 5 = 40"
+     }
+    ]
+   }
+  ],
+  "6.NS.A.1-3": [
+   {
+    "id": "multiplies_to_divide",
+    "about": "How many fit?",
+    "belief": "Multiplies instead of dividing",
+    "from": "skill map",
+    "game": "clip-studio-shoot-the-story",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "How many 3/4-cup servings are in 6 cups of soup?",
+      "child": "4 1/2",
+      "answer": "8",
+      "check": "6 ÷ 3/4 = 8"
+     }
+    ]
+   },
+   {
+    "id": "divides_the_other_way",
+    "about": "How many, or how much for each?",
+    "belief": "Divides the other way round",
+    "from": "skill map, Eedi 26052",
+    "newWorld": "Squid Ink",
+    "seenIn": "answer",
+    "examples": [
+     {
+      "problem": "How many 3/4-cup servings are in 6 cups of soup?",
+      "child": "1/8",
+      "answer": "8",
+      "check": "6 ÷ 3/4 = 8"
+     }
+    ]
+   }
+  ]
+ }
+}

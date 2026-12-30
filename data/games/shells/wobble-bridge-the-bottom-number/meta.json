@@ -1,0 +1,10 @@
+{
+  "subskillId": "3.NF.A.2-2",
+  "mistake": "cuts_by_the_top_number",
+  "title": "Wobble Bridge: The Bottom Number",
+  "emoji": "🏮",
+  "premise": "It is dark under the bridge. Somebody wants to read in bed. Hang the lamp at the right place!",
+  "idea": "The flamingos are a drill team now: the child pulls their captain along the bridge from 0 to 1, and all of them stand evenly by themselves. More spaces make each one smaller. For 3/4 the bottom number asks for 4 spaces; three spaces have no flamingo over the frog at 3/4, and the lamp wakes a crocodile instead. After the spaces are right, the lamp is carried 3 of them from 0. Any equal fraction counts.",
+  "author": "Claude (shell)",
+  "shell": "wobblebridge"
+}

@@ -1,0 +1,10 @@
+{
+  "subskillId": "1.OA.A.1-3",
+  "title": "Noodle Bar: Side by Side",
+  "emoji": "🍜",
+  "premise": "Chef Octo makes noodles as long as the numbers in a story. Lay them the way the story goes!",
+  "idea": "There is no plus and no minus button. A noodle with 11 shrimp lies on the bamboo mat and a loose one with 7 waits. The child lays it side by side or end to end, and that is the math. Then the child pulls out an orange noodle for the answer and the story is laid out with it: 7 and 18 more flops right off the mat and lands on a duck. The same numbers come back in a new story that also says more, so the word alone does not help.",
+  "author": "Claude (shell)",
+  "shell": "noodlebar",
+  "mistake": "wrong_math_for_the_story"
+}

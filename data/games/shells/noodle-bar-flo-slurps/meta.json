@@ -1,0 +1,10 @@
+{
+  "subskillId": "2.OA.A.1-1",
+  "title": "Noodle Bar: Flo Slurps It Up",
+  "emoji": "🍜",
+  "premise": "Flo the flamingo slurps noodles from below. Hang them the way the story goes, and feed her the answer!",
+  "idea": "Two long noodles hang from a drying pole in bands of ten. The child hangs the loose one beside the first, to see what is between them, or clips it to the end, to have both. Then Flo the flamingo slurps the answer from below in tens and ones, and her neck grows with every bite. The unknown is the change, the start, the smaller or the bigger number, and 15 more shows up in a story that takes away and in one that adds.",
+  "author": "Claude (shell)",
+  "shell": "noodlebar",
+  "mistake": "wrong_math_for_the_story"
+}

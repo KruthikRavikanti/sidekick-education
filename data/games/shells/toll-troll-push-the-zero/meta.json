@@ -1,0 +1,10 @@
+{
+  "subskillId": "4.NF.C.7-2",
+  "title": "Toll Troll: Push the Zero",
+  "emoji": "👑",
+  "premise": "Zero is a round stone who loves to push. Find the place where the price fits the purse.",
+  "idea": "The sign says 0.4, but Frog has only 4 coppers. The child pushes a round stone 0 onto the sign. In front of the 4 it shoves the 4 from the silver place to the copper place, and four silvers shrink to four coppers: 0.04. After the 4 nothing changes: 0.40. A child who thinks zeros never matter puts it anywhere, and Frog cannot pay. Both prices are parts of the same gold coin, so they can be compared.",
+  "author": "Claude (shell)",
+  "shell": "tolltroll",
+  "mistake": "zeros_never_matter"
+}

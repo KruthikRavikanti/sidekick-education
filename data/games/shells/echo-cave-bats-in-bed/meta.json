@@ -1,0 +1,10 @@
+{
+  "subskillId": "4.OA.A.2-2",
+  "mistake": "wrong_math_for_the_story",
+  "title": "Echo Cave: Bats in Bed",
+  "emoji": "🌙",
+  "premise": "Bedtime in the cave! Hang beds for whole groups, or hooks for single bats. What does the story ask?",
+  "idea": "Luna has 7 bats and Bruno has 28. The same numbers can ask two things. The child decides what to hang: beds that hold a whole group like Luna's, or hooks for the single bats who are left when 7 of them cuddle up with Luna's. Then everybody goes to sleep for real. For how many times as many, 4 beds are just right, and 21 hooks leave 21 bats shivering all alone.",
+  "author": "Claude (shell)",
+  "shell": "echocave"
+}

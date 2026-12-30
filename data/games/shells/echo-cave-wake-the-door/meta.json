@@ -1,0 +1,10 @@
+{
+  "subskillId": "4.OA.A.2-1",
+  "mistake": "wrong_math_for_the_story",
+  "title": "Echo Cave: Wake the Door",
+  "emoji": "🦇",
+  "premise": "A grumpy stone door opens only for the right number of voices. Read, pick a tool, call the bats!",
+  "idea": "Luna has 6 bats and Bruno has 4 times as many, or 4 more, or 4 fewer. The child drags one of three tools into the cave: a horn that calls a whole group of 6 with every blow, a rope that lets in one bat, a lamp that sends one off. The tool is the math, and it is played out: 4 blows hang 4 full rows of 6 under Luna's row, while 4 pulls on the rope add only four bats, and the stone door cups its ear because it hears 10 voices and not 24.",
+  "author": "Claude (shell)",
+  "shell": "echocave"
+}
