@@ -106,3 +106,12 @@ def test_every_skill_is_still_asked_about():
 def test_find_my_spot_asks_about_the_topics_own_skills():
     """One answer stands for the whole topic there, so it has to be about that topic."""
     assert [q['id'] for q in BANK if q['use'] == 'spot' and bank.skills()[q['skill']]['topic'] != q['topic']] == []
+
+
+def test_not_sure_in_grade_7_asks_about_negative_numbers_and_equations():
+    """They are two of the biggest topics of the year, so ten right answers can't leave them out."""
+    order = list(bank.topics())
+    for grade, row in bank.spot_rows()['notSure'].items():
+        assert len(row) == len(set(row)) == 10 and row == sorted(row, key=order.index), grade
+    row = bank.spot_rows()['notSure']['7']
+    assert any(topic.startswith('7.NS.A.') for topic in row) and '7.EE.B.4' in row
