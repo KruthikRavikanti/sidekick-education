@@ -271,7 +271,8 @@ test("a waiting game stays hidden until a parent approves it, then the child pla
   expect((await context.request.get(`/api/games/parent/${family.kid.id}/history`)).status()).toBe(403);
   expect((await context.request.get("/api/games/review")).status()).toBe(403);
 
-  // The parent sees what was played. One game, even done well, does not move a skill: that takes two different days.
+  // The parent sees what was played. This tab would take the parent back to the review page it was on, so it starts fresh.
+  await page.evaluate(() => sessionStorage.clear());
   await enterParent(page, context);
   await page.getByRole("button", { name: "Games", exact: true }).click();
   const history = page.locator(".game-history");

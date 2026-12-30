@@ -177,6 +177,7 @@ def homework_examples(conn, kid_id, upload_id, subskill_id, limit=4, problem_id=
 
 # How many games the child's home screen offers at once. A short row, not a to-do list.
 PRACTICE_LIMIT = 3
+HALF_PLAYED_DAYS = 3   # how long a game left half played stays on the child's home when its skill is on track
 
 
 def _pool(conn, security, kid_id, active):
@@ -209,23 +210,30 @@ def practice(security, kid_id, active):
     """Up to three games to keep practicing, from earlier uploads, with no new upload needed.
 
     Skills that need support come first, then ones with a lone miss, the least practiced first, then the most recent work.
-    A skill that is on track drops off the list. The child is told the game, never the status.
+    A skill that is on track drops off the list, once a game left half played on it is finished. The child is told the game, never the status.
     """
     settings = GameSettings.from_env()
     if not settings.enabled:
         return dict(enabled=False, items=[])
     with security.db.transaction() as conn:
-        return dict(enabled=True, items=_practice_items(conn, security, kid_id, active, settings))
+        return dict(enabled=True, items=_practice_items(conn, security, kid_id, active, settings, half_played=True))
 
 
-def _practice_items(conn, security, kid_id, active, settings):
-    """Share the existing ranking within a caller's authorized transaction."""
+def _half_played(conn, kid_id, version, now):
+    """Whether the child left this very game half played in the last days. It stays on the row, so they can finish it."""
+    return conn.execute("SELECT 1 FROM game_runs WHERE kid_id=? AND game_version_id=? AND status='in_progress' AND started_at>=?",
+                        (kid_id, version['id'], now - HALF_PLAYED_DAYS * 24 * 3600)).fetchone() is not None
+
+
+def _practice_items(conn, security, kid_id, active, settings, half_played=False):
+    """Share the existing ranking within a caller's authorized transaction. `half_played`: also a game the child is in the
+    middle of, on a skill that has got on track since. The "next game" button always goes on to something new."""
     ranked = []
     for order, target in enumerate(_pool(conn, security, kid_id, active).values()):
         state = skill_state(conn, kid_id, target['subskill_id'])
-        if state['status'] == 'on_track':
-            continue
         version = _fresh(conn, kid_id, library.playable(conn, target['subskill_id'], settings.require_approval, settings.premade), settings)
+        if state['status'] == 'on_track' and not (half_played and version and _half_played(conn, kid_id, version, security.clock.now())):
+            continue
         if version:
             ranked.append(({'needs_support': 0, 'check_again': 1}.get(state['status'], 2), int(state.get('strong_plays') or 0), order, target, version))
     ranked.sort(key=lambda item: item[:3])
