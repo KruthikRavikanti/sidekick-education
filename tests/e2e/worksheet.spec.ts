@@ -437,6 +437,32 @@ test("the results wait until every answer is checked, then show final verdicts, 
   await assertNoHorizontalOverflow(page);
 });
 
+test("a page that is deleted while its answers are checked is said to be gone, not shown as unchecked", async ({ page }) => {
+  const fixture: Extraction = JSON.parse(await readFile(path.join(root, "fixtures/math.json"), "utf8"));
+  const result: Extraction = { ...fixture, source: "live" };
+  await page.route("**/api/extract", (route) => route.fulfill({
+    status: 200, headers: { "X-Sidekick-Upload-Id": "deleted-meanwhile" }, json: result }));
+  // Still being checked at first. After that the real server answers, and it has no such page.
+  await page.route("**/api/learning/kid/uploads/deleted-meanwhile", (route) => route.fulfill({
+    status: 200, json: { id: "deleted-meanwhile", state: "processing", stage: "analysis", working: true, answers: result.problems.map(() => null), extraction: result } }), { times: 1 });
+  const gone = page.getByRole("region", { name: "Upload work" }).getByRole("alert");
+  await readPage(page);
+  await expect(page.getByRole("heading", { name: "Checking your answers…", exact: true })).toBeVisible();
+  await expect(gone).toContainText("This page was removed.");
+  await expect(gone).toContainText("A grown-up may have deleted it. You can upload another page here.");
+  await expect(page.locator(".problem-tile")).toHaveCount(0);
+  await expect(page.getByText("Not checked")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Choose an image", exact: true })).toBeVisible();
+  await expect(page).toHaveURL(/\/kid\/homework$/);
+
+  // The same for a page that was closed while it waited, and opened again.
+  await page.route("**/api/learning/kid/uploads/deleted-later", (route) => route.fulfill({
+    status: 200, json: { id: "deleted-later", state: "processing", stage: "analysis", working: true, answers: [], extraction: result } }), { times: 2 });
+  await page.goto("/kid/homework?upload=deleted-later&wait=1");
+  await expect(gone).toContainText("This page was removed.");
+  await expect(page).toHaveURL(/\/kid\/homework$/);
+});
+
 type Card = "building" | "ready" | "none";
 // A page that has been read and checked, whose lesson and game are being made. Each card says what it is told to.
 async function pageBeingMade(page: Page) {

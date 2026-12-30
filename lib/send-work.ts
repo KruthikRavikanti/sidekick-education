@@ -140,7 +140,7 @@ export function resumeWork(key: string, signal: AbortSignal, onPagesRead: (pages
   return follow(key, signal, onPagesRead, null, null);
 }
 
-/** Wait until every answer on a page that was read is checked, or `limit` passes. */
+/** Wait until every answer on a page that was read is checked, or `limit` passes. `gone`: a parent deleted the page meanwhile. */
 export async function waitForChecks(id: string, signal: AbortSignal, limit: number) {
   const started = Date.now();
   let answers: UploadRecord["answers"];
@@ -151,8 +151,8 @@ export async function waitForChecks(id: string, signal: AbortSignal, limit: numb
     if (Array.isArray(record?.answers)) answers = record.answers;
     if (Array.isArray(record?.work)) work = record.work;
     if (look && look.response.status < 500 && (!look.response.ok || !stillWorking(record!)))
-      return { answers, work, done: true };
+      return { answers, work, done: true, gone: look.response.status === 404 };
     await pause(LOOK_MS, signal);
   }
-  return { answers, work, done: false };
+  return { answers, work, done: false, gone: false };
 }
