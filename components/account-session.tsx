@@ -40,6 +40,8 @@ interface SessionContextValue {
   ) => void;
   refresh: (lockParent?: boolean) => Promise<void>;
   toPicker: () => Promise<void>;
+  // Close parent mode wherever it is open, and ask for the PIN in this tab.
+  toPin: () => Promise<void>;
   chooseKid: (id: string) => Promise<void>;
   logout: () => Promise<void>;
   activity: () => void;
@@ -67,6 +69,25 @@ function following() {
   } catch {
     return false;
   }
+}
+// Tabs ask each other here whether one of them has parent mode open. Tabs from before an update do not listen.
+const parentChannel = "sidekick-parent";
+/** Whether another tab says it has parent mode open. A tab that is gone, or asleep on a phone, says nothing. */
+function parentInAnotherTab() {
+  if (typeof BroadcastChannel === "undefined") return Promise.resolve(false);
+  return new Promise<boolean>((resolve) => {
+    const ask = new BroadcastChannel(parentChannel);
+    const answer = (yes: boolean) => {
+      clearTimeout(timer);
+      ask.close();
+      resolve(yes);
+    };
+    const timer = setTimeout(() => answer(false), 400);
+    ask.onmessage = (event) => {
+      if (event.data === "here") answer(true);
+    };
+    ask.postMessage("anyone?");
+  });
 }
 function pausePrivateUI() {
   document.documentElement.setAttribute("data-session-paused", "true");
@@ -172,7 +193,13 @@ export function AccountSessionProvider({
         // A superseded check must never mutate the session after its caller left.
         if (ticket !== generation.current) return;
         const parent = next.mode === "parent" && !next.verificationRequired;
-        const lockedParent = mustLockParent && parent;
+        // A page that was just opened locks parent mode, so a refresh always asks for the PIN again. But a second tab,
+        // or a child refreshing theirs, must not throw the parent out of the tab they are using.
+        const lockedParent =
+          mustLockParent &&
+          parent &&
+          !(initializing.current && (await parentInAnotherTab()));
+        if (ticket !== generation.current) return;
         if (lockedParent)
           next = await api<SessionView>("/api/session/picker", {
             method: "POST",
@@ -267,6 +294,13 @@ export function AccountSessionProvider({
       channel.current = new BroadcastChannel("sidekick-session");
       channel.current.onmessage = changed;
     }
+    let open: BroadcastChannel | null = null;
+    if (typeof BroadcastChannel !== "undefined") {
+      open = new BroadcastChannel(parentChannel);
+      open.onmessage = (event) => {
+        if (event.data === "anyone?" && owner.current) open?.postMessage("here");
+      };
+    }
     const storage = (event: StorageEvent) => {
       if (event.key === storageKey) changed();
     };
@@ -323,6 +357,7 @@ export function AccountSessionProvider({
       clearInterval(poll);
       clearTimeout(retry.current);
       channel.current?.close();
+      open?.close();
       window.removeEventListener("storage", storage);
       window.removeEventListener("focus", check);
       window.removeEventListener("online", check);
@@ -377,7 +412,7 @@ export function AccountSessionProvider({
   // Leaving a page for the profiles or a child. Until Sidekick has said yes, the page stays as it was, so a tap with
   // no connection loses nothing and the page can say what happened.
   const change = useCallback(
-    async (path: string, page: string, body?: unknown) => {
+    async (path: string, page: string, body?: unknown, keep = false) => {
       switching.current = true;
       generation.current += 1;
       try {
@@ -387,8 +422,9 @@ export function AccountSessionProvider({
           signal: within(SWITCH_MS),
         });
         switching.current = false;
-        forgetPlace();
-        accept(next);
+        if (keep) keepPlace(null);
+        else forgetPlace();
+        accept(next, false, page);
         router.replace(page);
       } catch (error) {
         switching.current = false;
@@ -400,6 +436,10 @@ export function AccountSessionProvider({
   );
   const toPicker = useCallback(
     () => change("/api/session/picker", "/profiles"),
+    [change],
+  );
+  const toPin = useCallback(
+    () => change("/api/session/picker", "/parent/unlock", undefined, true),
     [change],
   );
   const chooseKid = useCallback(
@@ -445,6 +485,7 @@ export function AccountSessionProvider({
         accept,
         refresh: synchronize,
         toPicker,
+        toPin,
         chooseKid,
         logout,
         activity,
@@ -494,26 +535,34 @@ export function QuietPage({
 
 /** What every other tab shows while a parent is in parent mode in one of them. */
 function ParentElsewhere() {
-  const { toPicker } = useAccountSession();
+  const { toPicker, toPin } = useAccountSession();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  function leave(where: () => Promise<void>) {
+    setBusy(true);
+    setError(null);
+    void where()
+      .catch((caught) => setError(errorMessage(caught)))
+      .finally(() => setBusy(false));
+  }
   return (
     <QuietPage title="Parent mode is open in another tab.">
       <p>A grown-up is using Sidekick there right now.</p>
       <button
         className="button primary"
         disabled={busy}
-        onClick={() => {
-          setBusy(true);
-          setError(null);
-          void toPicker()
-            .catch((caught) => setError(errorMessage(caught)))
-            .finally(() => setBusy(false));
-        }}
+        onClick={() => leave(toPicker)}
       >
         Back to profiles
       </button>
-      <small>This closes parent mode in the other tab.</small>
+      <button
+        className="text-button"
+        disabled={busy}
+        onClick={() => leave(toPin)}
+      >
+        Parents: use this tab instead
+      </button>
+      <small>Either one closes parent mode in the other tab.</small>
       {error && (
         <p className="account-error" role="alert">
           {error}

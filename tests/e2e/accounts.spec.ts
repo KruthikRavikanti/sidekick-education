@@ -265,13 +265,19 @@ test("refresh, back navigation, and shared tabs clear parent access", async ({
     .getByRole("button", { name: "Enter parent mode", exact: true })
     .click();
   await expect(page.getByText("Parent mode", { exact: true })).toBeVisible();
+  // A second tab never gets in without the PIN, and does not throw the parent out of the first.
   const second = await context.newPage();
   await second.goto("/profiles");
+  await expect(second.getByRole("heading", { name: "Parent mode is open in another tab." })).toBeVisible();
+  await expect(page.getByText("Parent mode", { exact: true })).toBeVisible();
+  expect((await context.request.get("/api/parent/profiles")).status()).toBe(
+    200,
+  );
+  await second.getByRole("button", { name: "Back to profiles", exact: true }).click();
   await expect(page.getByText("Parent mode", { exact: true })).toHaveCount(0);
   expect((await context.request.get("/api/parent/profiles")).status()).toBe(
     403,
   );
-  await second.goto("/profiles");
   await expect(
     second.getByRole("heading", { name: "Who’s learning today?" }),
   ).toBeVisible();
@@ -492,6 +498,11 @@ for (const [where, address] of [["the PIN screen", "/parent/unlock"], ["the prof
     await expect(page.getByRole("heading", { name: "Alex’s work.", level: 1 })).toBeVisible();
     await expect(other.getByRole("heading", { name: "Parent mode is open in another tab." })).toBeVisible();
     context.off("request", count);
+    // The child refreshing their page changes nothing for the parent either.
+    await other.reload();
+    await expect(other.getByRole("heading", { name: "Parent mode is open in another tab." })).toBeVisible();
+    expect(parentData).toEqual([]);
+    await expect(page.getByRole("heading", { name: "Alex’s work.", level: 1 })).toBeVisible();
     // The way back is to the profiles, and it closes parent mode. The parent can pick up where they were.
     await other.getByRole("button", { name: "Back to profiles", exact: true }).click();
     await expect(other.getByRole("heading", { name: "Who’s learning today?" })).toBeVisible();
@@ -501,6 +512,13 @@ for (const [where, address] of [["the PIN screen", "/parent/unlock"], ["the prof
     await page.getByRole("button", { name: "Enter parent mode", exact: true }).click();
     await expect(page.getByRole("heading", { name: "Alex’s work.", level: 1 })).toBeVisible();
     await expect(page).toHaveURL(new RegExp(`view=work&child=${family.kid.id}$`));
+    // A parent who wants a page in this tab gets it here, after the PIN.
+    await other.goto(`/parent/dashboard?view=tests&child=${family.kid.id}`);
+    await other.getByRole("button", { name: "Parents: use this tab instead", exact: true }).click();
+    await other.getByLabel("Parent PIN", { exact: true }).fill(PIN);
+    await other.getByRole("button", { name: "Enter parent mode", exact: true }).click();
+    await expect(other.getByRole("heading", { name: "Practice tests", exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Parent mode is open in another tab." })).toBeVisible();
     await other.close();
   });
 
