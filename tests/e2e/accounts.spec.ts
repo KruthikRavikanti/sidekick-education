@@ -18,11 +18,7 @@ async function addChild(
   grade: string,
   avatar: string,
 ) {
-  // A family with no child yet is already there, and has no other page to pick.
-  await expect(page.getByRole("button", { name: "Family and settings", exact: true }).or(page.getByRole("heading", { name: "Room for your first learner." })).first()).toBeVisible();
-  const settings = page.getByRole("button", { name: "Family and settings", exact: true });
-  await expect(page.getByRole("button", { name: "Skill map", exact: true })).toHaveCount((await page.getByRole("group", { name: "Children" }).count()) ? 1 : 0);
-  if (await settings.count()) await settings.click();
+  // A family with no child yet starts here, and stays here after adding one.
   await page.getByRole("button", { name: "Add child", exact: true }).click();
   await page.getByLabel("First name or nickname").fill(name);
   await page.getByLabel("Grade", { exact: true }).selectOption(grade);
@@ -37,6 +33,8 @@ test("parent signs up, sets a PIN, adds two children, and explores real learning
   test.setTimeout(90_000);
   const email = `journey-${Date.now()}@example.com`;
   await page.goto("/signup");
+  // This button comes once the page is ready. A cold dev server can load the page a second time before that.
+  await expect(page.getByRole("button", { name: "Continue with Google", exact: true })).toBeVisible({ timeout: 45_000 });
   await page.getByLabel("Email", { exact: true }).fill(email);
   await page.getByLabel("Password", { exact: true }).fill(PASSWORD);
   await page

@@ -26,6 +26,9 @@ body:has(.portal)::before { background-size: 0 0, 170px 68px; }
   flex-direction: column;
   gap: 22px;
 }
+/* Its place is kept, and it shows once it is known which children there are. */
+.portal-side.is-loading { visibility: hidden; }
+.portal-side:empty { display: none; }
 .portal-label, .portal-eyebrow {
   margin: 0;
   font-size: 12px;
@@ -259,7 +262,6 @@ body:has(.portal)::before { background-size: 0 0, 170px 68px; }
 @media (max-width: 700px) {
   .portal { gap: 12px; }
   .portal-side { flex: 1 1 100%; flex-flow: row wrap; align-items: center; gap: 6px 2px; padding: 8px; border-radius: 24px; }
-  .portal-side:empty { display: none; }
   .portal-label { display: none; }
   .portal-children { order: 1; flex: 1 1 0; min-width: calc(100% - 52px); flex-flow: row nowrap; gap: 6px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; border-radius: 999px; }
   .portal-children::-webkit-scrollbar { display: none; }

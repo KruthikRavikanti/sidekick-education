@@ -1,6 +1,7 @@
 """Account/session primitives. All mutable security decisions use SQLite transactions."""
 import hashlib
 import hmac
+import math
 import secrets
 import sqlite3
 import time
@@ -109,7 +110,8 @@ class SecurityContext:
             connection.execute('INSERT INTO rate_limits VALUES (?,1,?) ON CONFLICT(key) DO UPDATE SET attempts=1,window_start=excluded.window_start', (key, now))
             return
         if row['attempts'] >= limit:
-            raise AccountError('rate_limited', 'Too many tries. Please wait five minutes and try again.', 429)
+            minutes = max(1, math.ceil((row['window_start'] + window - now) / 60))
+            raise AccountError('rate_limited', f"Too many tries. You can try again in {minutes} {'minute' if minutes == 1 else 'minutes'}.", 429)
         connection.execute('UPDATE rate_limits SET attempts=attempts+1 WHERE key=?', (key,))
 
     def session(self, request: Request) -> SessionRecord:

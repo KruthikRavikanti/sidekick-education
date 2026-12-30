@@ -36,13 +36,13 @@ def issue_token(connection, security, account, purpose):
 
 def token_account(connection, security, token, purpose):
     if not token.isascii():
-        raise AccountError('invalid_email_link', 'This link is invalid or expired. Request a new email.', 400)
+        raise AccountError('invalid_email_link', 'This link is too old or was already used. Ask for a new email.', 400)
     row = connection.execute('''SELECT t.*, a.password_auth_enabled, a.email AS current_email
         FROM account_email_tokens t JOIN accounts a ON a.id=t.account_id
         WHERE t.token_digest=? AND t.purpose=? AND t.consumed_at IS NULL AND t.expires_at>?''',
         (digest(token), purpose, security.clock.now())).fetchone()
     if not row or row['email'] != row['current_email']:
-        raise AccountError('invalid_email_link', 'This link is invalid or expired. Request a new email.', 400)
+        raise AccountError('invalid_email_link', 'This link is too old or was already used. Ask for a new email.', 400)
     return row
 
 
@@ -88,7 +88,7 @@ def reset_password(body: ResetRequest, request: Request):
     with security.db.transaction() as connection:
         row = token_account(connection, security, body.token, 'reset')
         if not row['password_auth_enabled']:
-            raise AccountError('invalid_email_link', 'This link is invalid or expired. Request a new email.', 400)
+            raise AccountError('invalid_email_link', 'This link is too old or was already used. Ask for a new email.', 400)
     encoded = security.hash_secret(body.newPassword)
     with security.db.transaction() as connection:
         row = token_account(connection, security, body.token, 'reset')
@@ -106,7 +106,7 @@ def email_status(request: Request):
     security = get_security(request)
     active = require_session(request)
     if active.mode == 'kid':
-        raise AccountError('parent_required', 'Switch to the parent profile to manage account email.', 403)
+        raise AccountError('parent_required', 'A parent can do this in parent mode.', 403)
     with security.db.transaction() as connection:
         security.assert_active(connection, active)
         account = connection.execute('SELECT email,email_verified_at FROM accounts WHERE id=?', (active.account_id,)).fetchone()
@@ -119,7 +119,7 @@ def resend_verification(request: Request, background_tasks: BackgroundTasks):
     security = get_security(request)
     active = require_session(request)
     if active.mode == 'kid':
-        raise AccountError('parent_required', 'Switch to the parent profile to manage account email.', 403)
+        raise AccountError('parent_required', 'A parent can do this in parent mode.', 403)
     _request_limit(request, security, 'email-verify-ip')
     sender = mail.sender_for(request, security)
     with security.db.transaction() as connection:

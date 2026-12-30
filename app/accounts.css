@@ -904,7 +904,12 @@ html[data-session-paused="true"] body {
   .account-header-actions {
     gap: 5px;
   }
+  .account-header-actions .text-button,
+  .parent-mode-label {
+    white-space: nowrap;
+  }
   .account-header-actions .text-button {
+    padding-left: 6px;
     font-size: 12px;
     padding-right: 0;
     gap: 5px;

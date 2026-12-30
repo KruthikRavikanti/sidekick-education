@@ -133,7 +133,8 @@ function PinContent() {
       }
     } catch (caught) {
       setError(errorMessage(caught));
-      setPin("");
+      // A wrong PIN is typed again. A new PIN stays while the password next to it is put right.
+      if (!setup && !reset) setPin("");
       const next = await api<PinGate>("/api/parent/gate").catch(() => null);
       if (next) showGate(next);
     } finally {

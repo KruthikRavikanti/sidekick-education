@@ -691,7 +691,7 @@ function ParentContent() {
     // The top bar is the one every child screen has, so the logo and Switch profile never move.
     <AccountShell kind="parent" tourSwitch={profiles.length > 0}>
       <div className="portal">
-        <aside className="portal-side">
+        <aside className={`portal-side${loaded ? "" : " is-loading"}`}>
           {profiles.length > 0 && (
             <div className="portal-children" role="group" aria-label="Children">
               <p className="portal-label" aria-hidden="true">Children</p>
