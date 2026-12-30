@@ -8,6 +8,7 @@ import { gamePage } from "@/lib/kid-links";
 import type { GameRun, GameSuggestionData } from "@/lib/game-types";
 import { useAccountSession } from "./account-session";
 import { FormError } from "./account-ui";
+import { useStartPuzzles } from "./practice/start";
 
 export type GameSuggestionState = GameSuggestionData["state"] | null;
 
@@ -17,6 +18,37 @@ type GameSuggestionProps = {
   initial?: GameSuggestionData | null;
   onStateChange?: (state: GameSuggestionState) => void;
 };
+
+function PuzzleSuggestion({ puzzles }: { puzzles: { topicId: string; topic: string } }) {
+  const { start, busy, dialog } = useStartPuzzles();
+  return (
+    <section className="game-suggestion" aria-label="Puzzles for this skill">
+      <span className="game-suggestion-art" aria-hidden="true">
+        🧩
+      </span>
+      <div className="game-suggestion-copy">
+        <p className="account-eyebrow">10 PUZZLES FOR THIS SKILL</p>
+        <h2>{puzzles.topic}</h2>
+        {dialog}
+        <div className="game-suggestion-actions">
+          <button className="button primary" disabled={busy} onClick={() => void start({ kind: "topic", topicId: puzzles.topicId })}>
+            {busy ? (
+              <>
+                <LoaderCircle className="spinner" size={20} aria-hidden="true" />
+                Opening…
+              </>
+            ) : (
+              <>
+                Start
+                <ArrowRight size={24} aria-hidden="true" />
+              </>
+            )}
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 function GameSuggestionContent({ uploadId, initial, onStateChange }: GameSuggestionProps) {
   const [suggestion, setSuggestion] = useState<GameSuggestionData | null>(initial ?? null);
@@ -184,24 +216,8 @@ function GameSuggestionContent({ uploadId, initial, onStateChange }: GameSuggest
         </div>
       </section>
     );
-  // A game was tried for this skill and did not pass its checks. Say so instead of showing nothing.
-  if (suggestion.reason === "build_failed")
-    return (
-      <section className="game-suggestion game-suggestion-soon" aria-label="No game this time">
-        <span className="game-suggestion-art" aria-hidden="true">
-          🧩
-        </span>
-        <div className="game-suggestion-copy">
-          <p className="account-eyebrow">NO GAME THIS TIME</p>
-          <h2>Sidekick tried to invent a game, and it was not good enough to show.</h2>
-          <p>Upload more work to try again.</p>
-          {suggestion.targetSkill ? (
-            <p className="game-suggestion-skill">{suggestion.targetSkill.name}</p>
-          ) : null}
-        </div>
-      </section>
-    );
-  return null;
+  // No game now or on its way: puzzles on the same skill are the next thing to do.
+  return suggestion.puzzles ? <PuzzleSuggestion puzzles={suggestion.puzzles} /> : null;
 }
 
 export function GameSuggestion({ uploadId, initial, onStateChange }: GameSuggestionProps) {

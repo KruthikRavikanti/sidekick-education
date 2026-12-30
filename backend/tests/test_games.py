@@ -13,6 +13,7 @@ from backend.games.pipeline import build_game
 from backend.games.robot import RobotUnavailable, failures, play, run_robot
 from backend.gap.catalog import seed_catalog
 from backend.gap.service import record_homework_evidence
+from backend.practice import bank
 from backend.tests.account_helpers import create_child, mutate, picker, select_child, setup_pin, signup, unlock
 
 EXAMPLES = {item['slug']: item for item in prompts.load_examples()}
@@ -668,7 +669,7 @@ def test_new_every_upload_mode_writes_a_new_game_for_each_upload(family, securit
     assert suggestion(first)['game']['id'] == shipped
 
 
-def test_new_every_upload_mode_says_when_a_build_failed_and_lets_the_next_upload_try(family, security_context, games_on, monkeypatch):
+def test_new_every_upload_mode_offers_puzzles_when_a_build_failed_and_lets_the_next_upload_try(family, security_context, games_on, monkeypatch):
     child, client = family
     for name, value in (('SIDEKICK_GAMES_AUTOGENERATE', 'true'), ('SIDEKICK_GAMES_REQUIRE_APPROVAL', 'false'), ('SIDEKICK_GAMES_NEW_EVERY_UPLOAD', 'true'),
                         ('VISION_API_KEY', 'k'), ('VISION_MODEL', 'm')):
@@ -678,15 +679,16 @@ def test_new_every_upload_mode_says_when_a_build_failed_and_lets_the_next_upload
     monkeypatch.setitem(main.app.state._state, 'game_adapter', FakeAdapter([draft()] * 4))
     monkeypatch.setitem(main.app.state._state, 'game_robot', lambda code, css: failing('fits_phone'))
     assert mutate(client, 'POST', '/api/games/kid/request', json={'uploadId': first}).json()['queued'] is True
-    # The build for this upload failed. The card is told, and it does not ask again for the same upload.
+    # The build for this upload failed. The child is offered puzzles on the skill, never told about it, and it is not asked for again.
     view = suggestion(first)
-    assert view['state'] == 'none' and view['reason'] == 'build_failed' and view['canRequest'] is False
+    assert view['state'] == 'none' and view['reason'] is None and view['canRequest'] is False
+    assert view['puzzles'] == {'topicId': '3.NF.A.1', 'topic': bank.topics()['3.NF.A.1']['name']}
     assert mutate(client, 'POST', '/api/games/kid/request', json={'uploadId': first}).json()['queued'] is False
     # New work on the same skill is not shut out by that failure.
     security_context.clock.advance(60)
     second = upload(security_context, child)
     view = suggestion(second)
-    assert view['reason'] is None and view['canRequest'] is True
+    assert view['puzzles'] is None and view['canRequest'] is True
     monkeypatch.setitem(main.app.state._state, 'game_adapter', FakeAdapter([draft()]))
     monkeypatch.setitem(main.app.state._state, 'game_robot', lambda code, css: PASSING)
     assert mutate(client, 'POST', '/api/games/kid/request', json={'uploadId': second}).json()['queued'] is True

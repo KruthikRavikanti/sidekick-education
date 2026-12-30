@@ -45,6 +45,10 @@ async def build_one(db, clock, job, adapter=None, robot=None):
         failure = {'code': str(error)[:60] or 'invalid'}
     with db.transaction() as conn:
         library.close_job(conn, job['id'], clock.now(), version_id=version_id, failure=failure)
+        # A game for a child's homework that was turned down gets one more try, from a new idea, while they wait.
+        again = library.second_try(conn, job, clock.now()) if failure and failure['code'] == 'not_verified' else None
+    # Labels only, so how often a build is turned down can be counted from the log.
+    print(f"game build skill={job['subskill_id']} result={'built' if version_id else (failure or {}).get('code')} homework={bool(job['homework_json'])} again={bool(again)}", flush=True)
     return version_id, failure
 
 

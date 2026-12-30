@@ -14,6 +14,7 @@ from backend.gap.catalog import seed_catalog, skill_menu, subskills_of
 from backend.gap.homework import persist_ingest, retrieve_candidates
 from backend.gap.homework_models import MappingDecision, TopicDecision
 from backend.models import Extraction
+from backend.practice import bank
 from backend.tests.account_helpers import create_child, mutate, select_child
 from backend.tests.test_games import FROG, PASSING, draft, review, store
 from backend.tests.test_gap_homework import FakeAdapter as HomeworkAdapter, field, homework_context, image_bytes, session  # noqa: F401  (fixture)
@@ -366,7 +367,9 @@ def test_with_the_fallback_off_an_upload_only_ever_gets_its_own_game(family, sec
     monkeypatch.setitem(main.app.state._state, 'game_robot', lambda code, css: failing('fits_phone'))
     assert request(client, first)['queued'] is True
     view = suggestion(client, first)
-    assert view['state'] == 'none' and view['game'] is None and view['reason'] == 'build_failed'
+    assert view['state'] == 'none' and view['game'] is None and view['reason'] is None
+    # Puzzles on the skill take its place, so there is always something to do next.
+    assert view['puzzles'] == {'topicId': '6.RP.A.3', 'topic': bank.topics()['6.RP.A.3']['name']}
     # The next upload's build passes: it gets the game written for it.
     security_context.clock.advance(60)
     second = page(security_context, child, problems)
@@ -386,6 +389,101 @@ def test_with_builds_used_up_a_skill_without_any_game_is_not_asked_for(family, s
     view = suggestion(client, other)
     assert view['state'] == 'none' and view['canRequest'] is False
     assert request(client, other) == {'queued': False, 'state': 'none'}   # not a 429 the card cannot show
+
+
+def test_a_homework_game_that_is_turned_down_is_tried_once_more_and_only_once(family, security_context, homework_games, monkeypatch, capsys):
+    from backend.tests.test_games import failing
+    child, client = family
+    writer, reports = Writer(), []
+    monkeypatch.setitem(main.app.state._state, 'game_adapter', writer)
+    # The first build never passes, the second does: the child just waits a little longer.
+    monkeypatch.setitem(main.app.state._state, 'game_robot', lambda code, css: reports.append(1) or (PASSING if len(reports) > first_runs[0] else failing('fits_phone')))
+    first_runs = [10 ** 6]
+    upload_id = page(security_context, child, [('6.RP.A.3-1', PROPORTION, '217.1')])
+    assert request(client, upload_id)['queued'] is True
+    with security_context.db.transaction() as conn:
+        assert [row[0] for row in conn.execute('SELECT status FROM game_jobs')] == ['failed', 'failed']   # two builds, not a loop
+    assert 'game build skill=6.RP.A.3-1 result=not_verified homework=True again=True' in capsys.readouterr().out
+    first_runs[0], reports[:] = len(reports) // 2, []
+    security_context.clock.advance(60 * 60 * 3)
+    second = page(security_context, child, [('6.RP.A.3-1', '29/9 = y/60', '193.3')])
+    assert request(client, second)['queued'] is True
+    assert suggestion(client, second)['state'] == 'ready' and suggestion(client, second)['forHomework'] is True
+
+
+def test_a_skill_without_puzzles_gets_its_stored_game_even_with_the_fallback_off(family, security_context, homework_games, monkeypatch):
+    from backend.tests.test_games import failing
+    monkeypatch.setenv('SIDEKICK_GAMES_FALLBACK', 'false')
+    child, client = family
+    shipped = store(security_context, status='approved', subskill='L.3.1-2', code=FROG + '\n// shipped')
+    monkeypatch.setitem(main.app.state._state, 'game_adapter', Writer())
+    monkeypatch.setitem(main.app.state._state, 'game_robot', lambda code, css: failing('fits_phone'))
+    security_context.clock.advance(60)
+    upload_id = page(security_context, child, [('L.3.1-2', 'One mouse, two ___.', 'mouses')])
+    assert request(client, upload_id)['queued'] is True
+    view = suggestion(client, upload_id)
+    assert view['state'] == 'ready' and view['game']['id'] == shipped and view['puzzles'] is None
+
+
+# ------------------------------------------------------------------ the game follows what the child needs
+
+SOUP = 'Maya shares 8 cups of soup equally into 5 bowls. Then she adds 1 1/4 cups to her bowl. How much soup is in her bowl?'
+ADDING = [('5.NF.A.1-3', f'1/{n} + 1/{n + 1} = ___', 'x') for n in range(2, 9)]
+FRACTION_TEST = {'math': ['5.NF.A.1-3', '5.NF.A.2-1']}
+
+
+def mark(security, child, upload_id, right=(), wrong=()):
+    from backend.gap.service import record_homework_evidence
+    with security.db.transaction() as conn:
+        rows = conn.execute('SELECT id,problem_order,mapping_json FROM homework_problems WHERE upload_id=?', (upload_id,)).fetchall()
+    for row in rows:
+        said = 'correct' if row['problem_order'] in right else 'incorrect' if row['problem_order'] in wrong else None
+        if said:
+            record_homework_evidence(security, child['id'], row['id'], json.loads(row['mapping_json'])['subskill_id'], said, True, .99, question='x', fingerprint=key())
+            with security.db.transaction() as conn:
+                conn.execute('UPDATE homework_problems SET grading_json=? WHERE id=?', (json.dumps({'correctness': said, 'source': 'model', 'confidence': .95, 'explanation': ''}), row['id']))
+
+
+def test_a_test_with_the_adding_right_and_the_sharing_wrong_gets_a_sharing_game(family, security_context, writer_on):
+    child, client = family
+    # Two sharing problems sorted under a skill the page is not "about", both missed, with every page topic right.
+    sharing = [('5.NF.B.3-2', '3 pies are shared by 4 friends. How much does each get?', '4/3'), ('5.NF.B.3-2', '5 yards of ribbon are cut into 8 equal parts. How long is each?', '8/5')]
+    upload_id = page(security_context, child, [*ADDING, *sharing], directions='', topics=FRACTION_TEST)
+    mark(security_context, child, upload_id, right=range(7), wrong=(7, 8))
+    assert suggestion(client, upload_id)['targetSkill']['id'] == '5.NF.B.3-2'
+    # With everything right, the game is still on the page's own topic.
+    upload_id = page(security_context, child, [*ADDING, *sharing], directions='', topics=FRACTION_TEST)
+    mark(security_context, child, upload_id, right=range(9))
+    assert suggestion(client, upload_id)['targetSkill']['id'] == '5.NF.A.1-3'
+    # One stray miss is not enough to pull the game away.
+    upload_id = page(security_context, child, [*ADDING, *sharing], directions='', topics=FRACTION_TEST)
+    mark(security_context, child, upload_id, right=range(8), wrong=(8,))
+    assert suggestion(client, upload_id)['targetSkill']['id'] == '5.NF.A.1-3'
+
+
+def test_a_known_mistake_decides_the_game_and_the_lesson_together(family, security_context, writer_on, monkeypatch):
+    from backend.lessons.service import need_for_upload
+    child, client = family
+    # The question is sorted under adding and subtracting. The child took 5 away where the problem shares.
+    upload_id = page(security_context, child, [*ADDING, ('5.NF.A.2-1', SOUP, '4 1/4')], directions='', topics=FRACTION_TEST)
+    mark(security_context, child, upload_id, right=range(7), wrong=(7,))
+    with security_context.db.transaction() as conn:   # the answer key kept while the page was checked
+        ref = conn.execute('SELECT id FROM homework_problems WHERE upload_id=? AND problem_order=7', (upload_id,)).fetchone()['id']
+        conn.execute('UPDATE homework_problems SET lesson_key_json=? WHERE id=?', (json.dumps({'pending': security_context.clock.now()}), ref))
+    # While it is still being worked out the card waits, because the mistake may turn out to be known.
+    assert suggestion(client, upload_id)['reason'] == 'analysis_pending'
+    with security_context.db.transaction() as conn:
+        conn.execute('UPDATE homework_problems SET lesson_key_json=? WHERE id=?',
+                     (json.dumps({'item': {'id': ref, 'answer': '2 17/20', 'check': '8 ÷ 5 + 1 1/4 = 2 17/20', 'slip': ''}, 'at': 0}), ref))
+        need = need_for_upload(conn, upload_id, security_context.clock.now())
+    view = suggestion(client, upload_id)
+    assert need['slip'] and view['targetSkill']['id'] == need['skillId'] == '5.NF.B.3-2'
+    # The game writer is told the question the mistake was made on, though it was sorted under another skill.
+    writer = Writer()
+    monkeypatch.setitem(main.app.state._state, 'game_adapter', writer)
+    monkeypatch.setitem(main.app.state._state, 'game_robot', lambda code, css: PASSING)
+    assert request(client, upload_id)['queued'] is True
+    assert writer.told[0]['homework']['questions'] == [SOUP]
 
 
 # ------------------------------------------------------------------ building toward the page

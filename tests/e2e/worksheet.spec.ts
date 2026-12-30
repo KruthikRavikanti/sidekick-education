@@ -730,14 +730,15 @@ test("a messy test page is shown with plain numbers and without the extra words 
   await assertNoHorizontalOverflow(page);
 });
 
-for (const state of ["building", "in_review", "build_failed"] as const) {
+for (const state of ["building", "in_review", "no_game"] as const) {
   test(`the results hero follows the ${state} game card while the page stays browsable`, async ({ page }) => {
     await page.route("**/api/games/kid/suggestion?*", (route) => route.fulfill({
       status: 200,
       json: {
         enabled: true,
-        state: state === "build_failed" ? "none" : state,
-        reason: state === "build_failed" ? "build_failed" : null,
+        state: state === "no_game" ? "none" : state,
+        reason: null,
+        puzzles: state === "no_game" ? { topicId: "4.NF.A.1", topic: "Equal fractions" } : null,
         forHomework: true,
         approval: false,
         targetSkill: { id: "4.NF.A.1-1", name: "Equivalent fractions", subject: "math" },
@@ -748,10 +749,16 @@ for (const state of ["building", "in_review", "build_failed"] as const) {
     }));
     await page.getByLabel("Choose work image", { exact: true }).setInputFiles(path.join(root, "fixtures/pages/math-worksheet.png"));
     await page.getByRole("button", { name: "Read my work", exact: true }).click();
-    const card = page.getByRole("region", { name: state === "build_failed" ? "No game this time" : "A game is on the way", exact: true });
+    const card = page.getByRole("region", { name: state === "no_game" ? "Puzzles for this skill" : "A game is on the way", exact: true });
     await expect(card).toBeVisible();
+    // With no game, there are puzzles to do instead, and nothing about a build that failed.
+    if (state === "no_game") {
+      await expect(card.getByRole("heading", { name: "Equal fractions", exact: true })).toBeVisible();
+      await expect(card.getByRole("button", { name: "Start", exact: true })).toBeEnabled();
+      await expect(page.getByText(/good enough|failed/i)).toHaveCount(0);
+    }
     await expect(page.locator(".kid-results-hero").getByText(
-      state !== "build_failed"
+      state !== "no_game"
         ? "Sidekick is making a game from your work. While you wait, peek at your page below."
         : "Here's your page, problem by problem.",
       { exact: true },

@@ -285,13 +285,13 @@ test("a waiting game stays hidden until a parent approves it, then the child pla
   await page.getByRole("button", { name: "Skill map", exact: true }).click();
   const area = page.getByRole("button", { name: /^Fractions/ });
   await expect(area).toHaveAttribute("aria-pressed", "true");
-  await expect(area).toContainText("1 to check again");
+  await expect(area).toContainText("1 on track");
   const skill = page.locator(".skill-map-panel .skill-card").first();
   await expect(skill.getByRole("heading", { name: "Know a/b is a copies of 1/b", exact: true })).toBeVisible();
-  await expect(skill.getByText("Check again", { exact: true })).toBeVisible();
+  await expect(skill.getByText("On track", { exact: true })).toBeVisible();
   await expect(skill.locator(".skill-story-played")).toHaveText(/Froggy's Bridge\. Got the last round on the first try\./);
-  // One game done well did not move the skill yet. It has to be shown on two different days, in games or newer work.
-  await expect(page.getByLabel("Skill picture").locator("dd")).toHaveText(["1", "0", /^\d+$/]);
+  // One wrong answer was only something to check again, and one game done well cleared it. A real gap takes two different days.
+  await expect(page.getByLabel("Skill picture").locator("dd")).toHaveText(["0", "1", /^\d+$/]);
   expect(pageErrors).toEqual([]);
 });
 

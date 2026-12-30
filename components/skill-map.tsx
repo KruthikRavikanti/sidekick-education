@@ -116,7 +116,7 @@ function reason(skill: LearningSkill, name: string) {
   if (skill.status !== "on_track") return null;
   const days = skill.closedGap ? (skill.shownDays ?? needed) : (skill.strongPlays ?? 0);
   if (skill.basis === "play") {
-    const play = `the last round was right on the first try, with no hints, in games on ${days} different days`;
+    const play = `the last round was right on the first try, with no hints, in ${days > 1 ? `games on ${days} different days` : "a game"}`;
     return skill.closedGap
       ? `Earlier work showed a gap. Since then, ${play}.`
       : `In play, ${play}.`;

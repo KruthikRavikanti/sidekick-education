@@ -237,6 +237,20 @@ def enqueue(conn, subskill_id, now, since=None, homework=None):
     return job_id
 
 
+def second_try(conn, job, now):
+    """Queue one more build after a homework game was turned down, unless that was already the second. Returns its id or None."""
+    if not job['homework_json']:
+        return None
+    before = conn.execute("""SELECT 1 FROM game_jobs WHERE subskill_id=? AND status='failed' AND id!=? AND homework_json=? AND updated_at>=?""",
+                          (job['subskill_id'], job['id'], job['homework_json'], now - JOB_LEASE_SECONDS * 4)).fetchone()
+    if before or open_job(conn, job['subskill_id'], now):
+        return None
+    job_id = uid()
+    conn.execute('INSERT INTO game_jobs(id,subskill_id,status,game_version_id,failure_json,lease_until,created_at,updated_at,homework_json) VALUES (?,?,?,?,?,?,?,?,?)',
+                 (job_id, job['subskill_id'], 'queued', None, None, None, now, now, job['homework_json']))
+    return job_id
+
+
 def claim_next(conn, now):
     row = conn.execute("SELECT * FROM game_jobs WHERE status='queued' ORDER BY created_at,id LIMIT 1").fetchone()
     if not row:
