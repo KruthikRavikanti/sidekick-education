@@ -19,7 +19,8 @@ from .config import LessonSettings
 
 ASK_AGAIN_SECONDS = 3   # how often to look again while an answer key that decides the game is still being worked out
 SHOWN_DAYS = 7          # how long a page a grown-up added stays on the child's home
-LOOK_SECONDS = 5 * 60   # how often a server without a separate worker looks for a lesson that was kept for today
+LOOK_SECONDS = 5 * 60   # how often a server without a separate worker looks for a lesson that waits to be made
+FIRST_LOOK_SECONDS = 5  # and how soon after it starts
 _TASKS = set()
 
 
@@ -83,11 +84,22 @@ def close_games(security, starting=False):
         _log(games_closed=closed)
 
 
+def release_lessons(security):
+    """Lessons that were still being made when the server stopped. A server without a separate worker has nobody else who could
+    be making them, so when it starts they are put back in line, and `tend` starts them again."""
+    with security.db.transaction() as conn:
+        stopped = library.release(conn)
+    if stopped:
+        _log(lessons_again=stopped)
+
+
 async def tend(security):
-    """Without a separate worker: make the lessons that were kept for a new day, also when no child is there to ask, and close
-    games that nobody is building any more."""
+    """Without a separate worker: make the lessons that wait, also when no child is there to ask (those a restart cut off, those
+    kept for a new day and those an outage stopped), and close games that nobody is building any more."""
+    wait = FIRST_LOOK_SECONDS
     while True:
-        await asyncio.sleep(LOOK_SECONDS)
+        await asyncio.sleep(wait)
+        wait = LOOK_SECONDS
         try:
             close_games(security)
             await jobs.drain(security.db, security.clock)

@@ -15,7 +15,12 @@ MAX_ATTEMPTS = 3
 TRIES_PER_LESSON = 2   # builds a family may start in a day for each lesson it may get, so pages that never work out cannot run up a bill
 WAITS = {'code': 'daily_limit'}   # on a queued build: today's lessons are used up, and this one is made as soon as a new day starts
 # What may be tried again. Anything else is a decision about the lesson itself, and trying again would most likely end the same way.
-TRANSIENT = {'provider_timeout', 'provider_unavailable', 'robot_unavailable', 'voice_unavailable', 'listener_unavailable', 'processing_failed', 'interrupted'}
+OUTAGES = {'provider_timeout', 'provider_unavailable', 'robot_unavailable', 'voice_unavailable', 'listener_unavailable'}
+TRANSIENT = OUTAGES | {'processing_failed', 'interrupted'}
+# After an outage the server tries again by itself: how long it waits after the first try and after the second, and for how long
+# it goes on. The second wait is long, so that an outage of an hour or two does not use up every try.
+OWN_RETRY_SECONDS = (RETRY_SECONDS, 2 * 3600)
+OWN_RETRY_DAY = 24 * 3600
 
 
 def uid():
@@ -70,6 +75,26 @@ def may_retry(job, now):
     return (decode(job['outcome_json'], {}) or {}).get('code') in TRANSIENT and now - job['updated_at'] >= RETRY_SECONDS
 
 
+def release(conn):
+    """Take every build that is still marked as running as stopped, so the next look puts it back in line (`job_for`). For a server
+    that makes lessons itself, when it starts: whatever was making them is gone. Returns how many there were."""
+    return conn.execute("UPDATE lesson_jobs SET lease_until=NULL WHERE status='running'").rowcount
+
+
+def _after_an_outage(conn, now):
+    """Put builds that an outage stopped back in line, without anyone asking, under the family's limits for the day."""
+    for job in conn.execute("SELECT * FROM lesson_jobs WHERE status='failed' AND created_at>=?", (now - OWN_RETRY_DAY,)).fetchall():
+        if not may_retry(job, now) or decode(job['outcome_json'], {}).get('code') not in OUTAGES:
+            continue
+        if now - job['updated_at'] >= OWN_RETRY_SECONDS[min(job['attempts'], len(OWN_RETRY_SECONDS)) - 1] and _family_left(conn, job, now) != 0:
+            conn.execute("UPDATE lesson_jobs SET status='queued',outcome_json=NULL,lease_until=NULL,updated_at=? WHERE id=?", (now, job['id']))
+
+
+def _family_left(conn, job, now):
+    family = conn.execute('SELECT account_id FROM kid_profiles WHERE id=?', (job['kid_id'],)).fetchone()['account_id']
+    return left_today(conn, family, now, practice=job['practice_test_id'] is not None)
+
+
 def is_waiting(job):
     """Whether this build is kept for the next day because the family's lessons for today are used up."""
     return bool(job) and job['status'] == 'queued' and job['outcome_json'] == encode(WAITS)
@@ -114,10 +139,10 @@ def record_none(conn, kid_id, upload_id, now, code):
 def claim_next(conn, now):
     for stale in conn.execute("SELECT upload_id,practice_test_id FROM lesson_jobs WHERE status='running' AND COALESCE(lease_until,0)<?", (now,)).fetchall():
         job_for(conn, stale['upload_id'], now, stale['practice_test_id'])
+    _after_an_outage(conn, now)
     for row in conn.execute("SELECT * FROM lesson_jobs WHERE status='queued' ORDER BY updated_at,id").fetchall():
         if is_waiting(row):
-            family = conn.execute('SELECT account_id FROM kid_profiles WHERE id=?', (row['kid_id'],)).fetchone()['account_id']
-            if left_today(conn, family, now, practice=row['practice_test_id'] is not None) == 0:
+            if _family_left(conn, row, now) == 0:
                 continue   # its day has not come yet
             conn.execute('UPDATE lesson_jobs SET outcome_json=NULL,created_at=? WHERE id=?', (now, row['id']))   # it counts on the day it is made
         conn.execute("UPDATE lesson_jobs SET status='running',attempts=attempts+1,lease_until=?,updated_at=? WHERE id=? AND status='queued'", (now + JOB_LEASE_SECONDS, now, row['id']))
