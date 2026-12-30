@@ -8,6 +8,7 @@ import json
 import os
 import warnings
 from pathlib import Path
+from types import SimpleNamespace
 
 from dotenv import load_dotenv
 from fastapi import BackgroundTasks, FastAPI, Request
@@ -150,9 +151,17 @@ async def lifespan(_app):
             from .lessons import smoke
             await smoke.run_and_log(option)
 
-    task = asyncio.create_task(startup()) if voice_check or check or tier_check or smoke_wanted else None
+    tasks = [asyncio.create_task(startup())] if voice_check or check or tier_check or smoke_wanted else []
+    try:   # a server without a separate worker also makes the lessons that were kept for the next day
+        if os.getenv("APP_ENV", "").strip().casefold() not in {"", "development", "test"}:
+            from .lessons import after_upload
+            security = get_security(SimpleNamespace(app=_app))
+            if after_upload.builds_here(security):
+                tasks.append(asyncio.create_task(after_upload.tend(security)))
+    except Exception as error:   # it must never stop the server
+        print(f"lessons for tomorrow: could not start ({type(error).__name__})", flush=True)
     yield
-    if task and not task.done():
+    for task in tasks:
         task.cancel()
 
 

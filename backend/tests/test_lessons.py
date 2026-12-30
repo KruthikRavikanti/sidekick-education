@@ -2035,6 +2035,58 @@ def test_a_page_a_grown_up_sent_gets_its_lesson_and_game_from_the_server_once(fa
     assert as_parent(client, child, path)['lesson']['watched'] is True
 
 
+def test_a_server_without_a_worker_makes_the_lesson_and_the_game_itself(family, security_context, lessons_on, monkeypatch, clock):
+    """How the live app runs: one server, no separate worker, and nobody at the child's page."""
+    from types import SimpleNamespace
+    from backend.games import jobs as game_jobs
+    child, _ = family
+    monkeypatch.setenv('SIDEKICK_PROCESSING_MODE', 'inline')
+    monkeypatch.setenv('SIDEKICK_GAMES_AUTOGENERATE', 'true')
+    for name in ('SIDEKICK_UPLOADS_PER_DAY', 'SIDEKICK_MODEL_CALLS_PER_DAY', 'SIDEKICK_GAME_BUILDS_PER_DAY', 'SIDEKICK_STORAGE_MB_PER_FAMILY', 'SIDEKICK_PENDING_UPLOADS_PER_FAMILY'):
+        monkeypatch.delenv(name, raising=False)   # as they are on a server
+    monkeypatch.setenv('SIDEKICK_GAMES_REQUIRE_APPROVAL', 'false')
+    lessons, games, real = [], [], jobs.drain
+
+    async def make_lessons(db, clock):
+        lessons.append(await real(db, clock, FakeAdapter([script(), script()]), voice.SilentVoice(), FakeRobot()))
+
+    async def make_games(db, clock):
+        games.append(1)
+    monkeypatch.setattr(jobs, 'drain', make_lessons)
+    monkeypatch.setattr(game_jobs, 'drain', make_games)
+
+    async def send(page_id):
+        after_upload.start(security_context, child['id'], page_id)
+        while after_upload._TASKS:   # one may start another
+            await asyncio.gather(*after_upload._TASKS)
+    monkeypatch.setattr(after_upload, 'ASK_AGAIN_SECONDS', .01)
+    # In development and in tests the child's page starts them, so nothing calls a real model by surprise.
+    first = sent_by(security_context, upload(security_context, child), 'parent')
+    run(send(first))
+    assert not lessons and not games
+    monkeypatch.setattr(security_context, 'settings', SimpleNamespace(**{**vars(security_context.settings), 'app_env': 'production'}))
+    run(send(sent_by(security_context, upload(security_context, child), 'parent')))
+    assert lessons == [2] and games == [1]   # the one that was waiting is made too
+    with security_context.db.transaction() as conn:
+        assert conn.execute('SELECT COUNT(*) FROM lessons').fetchone()[0] == 2
+
+    # A lesson kept for the next day is made on the next day, also when no child is there to ask.
+    monkeypatch.setenv('SIDEKICK_LESSON_BUILDS_PER_DAY', '2')
+    run(send(sent_by(security_context, upload(security_context, child), 'parent')))
+    monkeypatch.setattr(after_upload, 'LOOK_SECONDS', .01)
+
+    async def a_while():
+        task = asyncio.create_task(after_upload.tend(security_context))
+        await asyncio.sleep(.5)
+        task.cancel()
+    lessons.clear()
+    run(a_while())
+    assert lessons and not any(lessons)
+    clock.advance(DAY)
+    run(a_while())
+    assert sum(lessons) == 1
+
+
 def test_the_card_on_the_childs_home_is_only_for_a_grown_ups_page_and_never_stays_for_nothing(family, security_context, lessons_on, clock):
     child, client = family
     own = upload(security_context, child)

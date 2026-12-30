@@ -14,11 +14,12 @@ from dataclasses import dataclass
 from backend.gap.service import authorize
 from backend.processing import processing_mode
 
-from . import earlykey, library, service
+from . import earlykey, jobs, library, service
 from .config import LessonSettings
 
 ASK_AGAIN_SECONDS = 3   # how often to look again while an answer key that decides the game is still being worked out
 SHOWN_DAYS = 7          # how long a page a grown-up added stays on the child's home
+LOOK_SECONDS = 5 * 60   # how often a server without a separate worker looks for a lesson that was kept for today
 _TASKS = set()
 
 
@@ -47,6 +48,39 @@ class _Server:
         return {'mode': 'kid', 'active_kid_profile_id': session.active_kid_profile_id}
 
 
+def builds_here(security):
+    """Whether this server makes lessons and games itself, with no separate worker to do it. In development and in tests
+    the child's page starts them, with the stand-ins of that run."""
+    return processing_mode(security) != 'worker' and security.settings.app_env not in {'development', 'test'}
+
+
+def _later(work):
+    """Run this on the side. It is an extra: what goes wrong in it is logged as a label and stops nothing."""
+    async def run():
+        try:
+            await work
+        except Exception as error:   # its text is never logged
+            _log(background='stopped', error=type(error).__name__)
+    task = asyncio.get_running_loop().create_task(run())
+    _TASKS.add(task)
+    task.add_done_callback(_TASKS.discard)
+
+
+def _build(security, drain):
+    if builds_here(security):
+        _later(drain(security.db, security.clock))
+
+
+async def tend(security):
+    """Without a separate worker: make the lessons that were kept for a new day, also when no child is there to ask."""
+    while True:
+        await asyncio.sleep(LOOK_SECONDS)
+        try:
+            await jobs.drain(security.db, security.clock)
+        except Exception as error:   # the next look may work
+            _log(background='stopped', error=type(error).__name__)
+
+
 def _family(conn, kid_id):
     row = conn.execute('SELECT account_id,first_name FROM kid_profiles WHERE id=?', (kid_id,)).fetchone()
     return (row['account_id'], row['first_name']) if row else (None, None)
@@ -62,21 +96,21 @@ def start(security, kid_id, upload_id):
             if not account_id or not upload or upload['state'] != 'completed':
                 return
             lesson = service.ask_for_lesson(conn, kid_id, upload_id, account_id, security.clock.now())
+        if lesson['kick']:
+            _build(security, jobs.drain)
         if lesson['queued'] or lesson.get('reason') == 'daily_limit':
             _log(upload=upload_id[:8], lesson='queued' if lesson['queued'] else 'tomorrow')
     except Exception as error:   # its text is never logged
         _log(upload=str(upload_id)[:8], lesson='not_asked', error=type(error).__name__)
     try:
-        # Without the separate worker (development, tests) nothing here would build a queued game: the child's page asks then.
-        if processing_mode(security) != 'worker':
+        # In development and in tests nothing here would build a queued game: the child's page asks then.
+        if processing_mode(security) != 'worker' and not builds_here(security):
             return
         with security.db.transaction() as conn:
             account_id, _ = _family(conn, kid_id)
         child = _Child(account_id, kid_id)
         if _ask_for_game(security, child, upload_id):
-            task = asyncio.get_running_loop().create_task(_ask_again(security, child, upload_id))
-            _TASKS.add(task)
-            task.add_done_callback(_TASKS.discard)
+            _later(_ask_again(security, child, upload_id))
     except Exception as error:
         _log(upload=str(upload_id)[:8], game='not_asked', error=type(error).__name__)
 
@@ -90,6 +124,9 @@ def _ask_for_game(security, child, upload_id):
         return True
     if card.get('canRequest'):
         asked = games.request_build(server, child.active_kid_profile_id, upload_id, child)
+        if asked['queued']:
+            from backend.games import jobs as game_jobs
+            _build(security, game_jobs.drain)
         _log(upload=upload_id[:8], game=asked['state'])
     return False
 

@@ -218,6 +218,8 @@ A Railway project can run the same images without Caddy: Railway terminates TLS.
   `BACKEND_URL=http://api.railway.internal:8000` (used at build and at runtime).
 - One API replica only (SQLite). Set `SIDEKICK_PROCESSING_MODE=inline` so the API
   processes uploads itself; a separate worker cannot share the API's volume.
+  It then also makes the lesson and the game for a page a parent sent in, and every five minutes it looks for a lesson
+  that was kept for a new day (`backend/lessons/after_upload.py`).
 - Railway builds the last Dockerfile stage (`robot`), so the api image has Chromium for game builds and seeding.
   Load the shipped games from the api service's console with
   `nohup python -m backend.games seed --workers 1 > /var/lib/sidekick/seed.log 2>&1 &`. On a 1 GB plan, two workers
