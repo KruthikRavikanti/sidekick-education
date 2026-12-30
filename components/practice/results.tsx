@@ -110,7 +110,12 @@ function Results({ testId }: { testId: string }) {
           {data.learnNext ? <p>Learn next: {data.learnNext}</p> : null}
           {data.kind === "spot" && !data.learnNext ? <p>You know all of this!</p> : null}
         </div>
-        {lesson ? (
+        {lesson?.state === "tomorrow" ? (
+          <div className="px-result-block px-result-lesson" role="status">
+            <h2>Your next lesson will be ready tomorrow.</h2>
+          </div>
+        ) : null}
+        {lesson && lesson.state !== "tomorrow" ? (
           <div className="px-result-block px-result-lesson" role="status">
             <h2>
               {lesson.state === "ready"

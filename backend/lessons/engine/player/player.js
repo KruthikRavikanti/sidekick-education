@@ -12,7 +12,7 @@ const GROUP = { blocks: 'ones', counters: 'items', numberline: 'ticks', bars: 'b
 function grpOf(t, inst) { if (t && t.group) return t.group; if (GROUP[inst.type]) return GROUP[inst.type]; const e = inst.pi.querySelector('[data-tap]'); return e ? e.dataset.tap.split(':')[0] : 'items'; }
 const ZONES = { left: 'zL', right: 'zR', full: 'zF' };
 const CANCEL = { cancel: true };
-const S = { L: null, base: '', avail: 0, log: [], t0: 0, beat: 0, from: 0, asking: false, findOn: false, stepNow: 0, stepsDone: false, actN: 0, sw: 0, started: false, playing: false, ended: false, sound: !FAST, slow: false, token: 0, sayN: 0, turn: null, resolve: null, reject: null, clip: null, last: null, prompt: null, touched: false, scale: 1, instant: false, tricks: 0, plan: [] };
+const S = { L: null, base: '', avail: 0, log: [], t0: 0, beat: 0, from: 0, asking: false, findOn: false, stepNow: 0, stepsDone: false, actN: 0, sw: 0, started: false, playing: false, ended: false, sound: !FAST, muted: false, slow: false, token: 0, sayN: 0, turn: null, resolve: null, reject: null, clip: null, last: null, prompt: null, touched: false, scale: 1, instant: false, tricks: 0, plan: [] };
 window.__errors = [];
 const fail = (m) => { window.__errors.push(String(m)); if (window.console) console.error('[lesson] ' + m); };
 window.addEventListener('error', (e) => fail('script error: ' + e.message));
@@ -23,7 +23,7 @@ const rate = () => FAST ? 30 : S.slow ? .82 : 1;
 const audio = new Audio(); audio.preload = 'auto';
 let URLS = {}, AC = null;
 function tone(f, len, type, gain, when) {
-  try { if (!AC || FAST) return; const t = AC.currentTime + (when || 0), o = AC.createOscillator(), g = AC.createGain(); o.type = type || 'sine'; o.frequency.value = f; g.gain.setValueAtTime(gain || .08, t); g.gain.exponentialRampToValueAtTime(.0001, t + len); o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + len + .02); } catch (e) {}
+  try { if (!AC || FAST || S.muted) return; const t = AC.currentTime + (when || 0), o = AC.createOscillator(), g = AC.createGain(); o.type = type || 'sine'; o.frequency.value = f; g.gain.setValueAtTime(gain || .08, t); g.gain.exponentialRampToValueAtTime(.0001, t + len); o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + len + .02); } catch (e) {}
 }
 const sfx = { pop: () => tone(520, .09, 'triangle', .09), back: () => tone(360, .09, 'triangle', .07), bonk: () => tone(170, .18, 'triangle', .09), chime: () => { tone(660, .2, 'sine', .1); tone(880, .2, 'sine', .1, .13); tone(1320, .4, 'sine', .09, .26); }, slap: () => tone(240, .12, 'square', .04) };
 function silentClip() {
@@ -33,7 +33,27 @@ function silentClip() {
   return URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
 }
 function toast(msg) { $('toast').textContent = msg; $('toast').hidden = false; }
-function soundOff() { if (!S.sound) return; S.sound = false; try { audio.pause(); } catch (e) {} if (!FAST) toast('The sound did not start here, so the words are showing instead.'); }
+function showWords(on) { $('cc').setAttribute('aria-pressed', on); tg($('board'), 'nocc', !on); }
+/* The voice did not start on this device. The words carry the lesson, and a tap on Sound tries the voice again. */
+function soundOff() { if (!S.sound) return; S.sound = false; try { audio.pause(); } catch (e) {} showWords(true); drawSound(); if (!FAST) toast('The sound didn\u2019t start, so here are the words. Tap Sound to try again.'); }
+/* The kid's Sound button. Off silences the voice and the chimes and turns the words on. The voice keeps playing where
+   nobody hears it, so the lesson keeps its time, and it is there at the right word when the sound comes back on. */
+function drawSound() { $('snd').setAttribute('aria-pressed', !S.muted && (S.sound || !canVoice())); const sub = String((S.L || {}).sub || ''); $('psub').textContent = S.muted ? (sub.replace(/\s*turn (your|the) sound on\.?/i, '') + ' Sound is off, so the words will show.').trim() : sub; }
+function canVoice() { return !FAST && !!S.L && S.L.voiced !== false; }
+function setMuted(off) {
+  if (off && !S.muted) S.hadWords = $('cc').getAttribute('aria-pressed') === 'true';
+  if (off) showWords(true); else if (S.muted && S.hadWords === false) showWords(false);
+  S.muted = off; audio.muted = off; if (!off) $('toast').hidden = true;
+  if (!off && !S.sound && canVoice()) { S.sound = true; if (S.clip) playVoice(S.clip); }   // it had not started: this tap may be what the device was waiting for
+  drawSound();
+}
+/* Play a line's recording from where the line is now. */
+function playVoice(clip) {
+  if (FRAME && !URLS[clip.id]) return soundOff();
+  clip.seek = clip.pos > 0; audio.muted = S.muted; audio.src = URLS[clip.id] || (S.base + 'audio/' + clip.id + '.mp3'); audio.playbackRate = rate();
+  if (clip.seek) { const there = () => { if (S.clip !== clip || !clip.seek) return; try { audio.currentTime = clip.pos; } catch (e) {} clip.seek = false; }; if (audio.readyState > 0) there(); else audio.addEventListener('loadedmetadata', there, { once: true }); }
+  if (S.playing) { const p = audio.play(); if (p && p.catch) p.catch(() => { if (S.clip === clip) soundOff(); }); }
+}
 
 /* ---------- the board ---------- */
 /* A piece's drawing is cleaned before it reaches the page: anything that could run code, load a file or leave the
@@ -306,25 +326,26 @@ function drawMouth(who, v) {
   const t = $('tg' + k); t.setAttribute('visibility', open && h > 15 ? 'visible' : 'hidden'); t.setAttribute('cy', (126 + h * .7).toFixed(1)); t.setAttribute('ry', (h * .2).toFixed(1));
 }
 const level = (c, pos) => { const i = Math.floor(pos / .04); return !c.e || i < 0 || i >= c.e.length ? (c.e ? 0 : .5 + .4 * Math.sin(pos * 18)) : (+c.e[i]) / 9; };
-function say(id, tk) {
+/* Say a line. With `from`, start at that sentence: what the board does in the ones before it is done at once. */
+function say(id, tk, from) {
   return new Promise((res, rej) => {
     const c = S.L.clips[id]; if (!c) { fail('no voice clip called ' + id); return res(); }
     const my = ++S.sayN, todo = [];
     c.s.forEach((sen) => (sen.do || []).forEach((a) => todo.push({ at: sen.a + (a.when || 0) * (sen.b - sen.a), a })));
     todo.sort((p, q) => p.at - q.at);
     setSpeaker(c.who); S.last = id;
-    let part = 0; $('cap').textContent = c.s[0].t;
-    const clip = { id, pos: 0, restart: false }; S.clip = clip;
+    let part = from || 0; $('cap').textContent = c.s[part].t;
+    const clip = { id, pos: part ? c.s[part].a : 0, restart: false }; S.clip = clip;
     let ended = false, last = performance.now(), stuck = 0, lastPos = -1;
-    if (S.sound && FRAME && !URLS[id]) soundOff();
-    if (S.sound) { audio.src = URLS[id] || (S.base + 'audio/' + id + '.mp3'); audio.playbackRate = rate(); if (S.playing) { const p = audio.play(); if (p && p.catch) p.catch(() => { if (my === S.sayN) soundOff(); }); } }
+    if (S.sound) playVoice(clip);
     $('head').classList.add('talking');
     const tick = (now) => {
       if (my !== S.sayN) return tk !== S.token ? rej(CANCEL) : res();
       if (tk !== S.token) { try { audio.pause(); } catch (e) {} return rej(CANCEL); }
       const dt = Math.min(.1, (now - last) / 1000); last = now;
-      if (clip.restart) { clip.restart = false; clip.pos = 0; if (S.sound) { try { audio.currentTime = 0; if (S.playing) audio.play().catch(() => {}); } catch (e) {} } }
-      if (S.sound) { clip.pos = audio.currentTime; if (audio.ended || clip.pos >= c.d - .02) ended = true; if (S.playing) { if (clip.pos === lastPos) { stuck += dt; if (stuck > 2.5) soundOff(); } else stuck = 0; lastPos = clip.pos; } }
+      if (clip.restart) { clip.restart = false; clip.pos = 0; clip.seek = false; if (S.sound) { try { audio.currentTime = 0; if (S.playing) audio.play().catch(() => {}); } catch (e) {} } }
+      if (S.sound && clip.seek) { if (S.playing) { clip.pos += dt * rate(); stuck += dt; if (stuck > 2.5) soundOff(); if (clip.pos >= c.d) ended = true; } }
+      else if (S.sound) { clip.pos = audio.currentTime; if (audio.ended || clip.pos >= c.d - .02) ended = true; if (S.playing) { if (clip.pos === lastPos) { stuck += dt; if (stuck > 2.5) soundOff(); } else stuck = 0; lastPos = clip.pos; } }
       else if (S.playing) { clip.pos += dt * rate(); if (clip.pos >= c.d) ended = true; }
       const fire = []; while (todo.length && (ended || clip.pos >= todo[0].at)) fire.push(todo.shift().a);
       if (fire.length) act(fire);
@@ -353,7 +374,35 @@ function rightSet(t, inst) {
   if (t.match !== undefined) return [].concat(t.match).reduce((L, m) => L.concat(inst.P.find(inst.s, m)), []);
   return null;
 }
-function tapCount(t) { const i = INST[t.on]; return i ? i.P.picked(i.s, grpOf(t, i)).length : 0; }
+/* What was already picked when the turn began is the lesson's, not the kid's: rows it shaded, pieces it took away, a word from
+   an earlier turn. A kid is asked for something new, so only what they add is compared, beside the board as a whole. */
+const notIn = (a, b) => a.filter((v) => b.indexOf(v) < 0), samePicks = (a, b) => a.length === b.length && !notIn(a, b).length;
+function wanted(t, i) { const want = rightSet(t, i); return want && want.map(Number).filter((v, k, all) => all.indexOf(v) === k); }
+function pickedNow(t, i) { return i.P.picked(i.s, grpOf(t, i)).slice(); }
+function tapSpots(t, i) { const g = grpOf(t, i) + ':', out = []; i.pi.querySelectorAll('[data-tap^="' + g + '"]').forEach((e) => { const v = +e.dataset.tap.slice(g.length); if (out.indexOf(v) < 0) out.push(v); }); return out; }
+function beginTap(t) {
+  const i = INST[t.on]; if (t.type !== 'tap' || !i) return;
+  t._pre = pickedNow(t, i); t._all = false; t._need = t.count;
+  if (t.count) { const room = notIn(tapSpots(t, i), t._pre).length; if (room < t.count) { if (t._pre.length < t.count) t._all = true; else t._need = room; } }   // too few left to tap that many new ones: the count was meant for all of them together, or stops at what there is
+}
+function tapCount(t) { const i = INST[t.on]; if (!i) return 0; const now = pickedNow(t, i); return (t._all ? now : notIn(now, t._pre || [])).length; }
+function countText(t) { return Math.min(tapCount(t), t._need) + ' of ' + t._need; }
+/* The board once a tap turn is done, however the kid got there: what was picked before, and what the turn asks for. A turn that
+   asks for less than what was there (tap them off) ends with just that. */
+function tapGoal(t, i) {
+  const pre = t._pre || [], want = wanted(t, i), got = pickedNow(t, i);
+  if (want) return notIn(want, pre).length ? pre.concat(notIn(want, pre)) : want;
+  const goal = pre.concat(notIn(got, pre)), left = tapSpots(t, i), have = () => t._all ? goal.length : goal.length - pre.length;
+  left.forEach((v) => { if (have() < t._need && goal.indexOf(v) < 0) goal.push(v); });
+  return goal;
+}
+function setPicked(t, i, goal, must) {
+  const g = grpOf(t, i), was = JSON.stringify(i.s), now = () => i.P.picked(i.s, g), spots = tapSpots(t, i); goal = goal.filter((v) => spots.indexOf(v) >= 0 || now().indexOf(v) >= 0);
+  notIn(now(), goal).forEach((v) => i.P.tap(i.s, g, v)); notIn(goal, now()).forEach((v) => i.P.tap(i.s, g, v));
+  if (must && notIn(must, now()).length) { i.s = JSON.parse(was); notIn(now(), must).forEach((v) => i.P.tap(i.s, g, v)); notIn(must, now()).forEach((v) => i.P.tap(i.s, g, v)); }   // a piece that holds one pick at a time keeps the kid's
+  drawInst(i);
+}
+function tapDone(t, i) { setPicked(t, i, tapGoal(t, i), wanted(t, i) || notIn(pickedNow(t, i), t._pre || [])); layout(); }
 function cardHide() { $('card').className = 'card'; $('card').innerHTML = ''; document.querySelectorAll('.pc.tapon').forEach((e) => e.classList.remove('tapon')); }
 function lab(el, text) { const m = /^icon:(\w+)$/.exec(String(text)); if (m) { el.innerHTML = ICO(m[1], 44); el.setAttribute('aria-label', m[1]); el.classList.add('haspic'); } else el.textContent = text; return el; }
 function btn(cls, text, fn, label) { const b = document.createElement('button'); b.className = cls; b.textContent = text; if (label) b.setAttribute('aria-label', label); b.addEventListener('click', fn); return b; }
@@ -361,21 +410,48 @@ function cardShow(t) {
   const c = $('card'); c.innerHTML = ''; c.className = 'card on';
   const q = document.createElement('span'); q.className = 'q fk' + (t.type === 'sort' ? ' sr' : ''); q.textContent = t.ask || ''; c.appendChild(q);
   requestAnimationFrame(() => { if (q.scrollHeight > 58) q.classList.add('sm'); if (!q.classList.contains('sr') && (q.scrollWidth > q.clientWidth + 2 || q.scrollHeight > q.clientHeight + 3 || q.clientWidth < 104)) c.classList.add('tight'); });
-  if (t.type === 'choose') t.options.forEach((o) => { if (o.hear) { const h = btn('hear', '', () => { S.touched = true; sayExtra(o.hear); }, 'Hear it'); h.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="#f3ecdb"/><path d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke="#f3ecdb" stroke-width="2" stroke-linecap="round"/></svg>'; c.appendChild(h); } c.appendChild(lab(btn('ans', '', () => choose(o.id)), o.t)); });
+  if (t.type === 'choose') t.options.forEach((o) => { if (o.hear) { const h = btn('hear', '', () => { S.touched = true; sayExtra(o.hear); }, 'Hear it'); h.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="#f3ecdb"/><path d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke="#f3ecdb" stroke-width="2" stroke-linecap="round"/></svg>'; c.appendChild(h); } const b = lab(btn('ans', '', () => choose(o.id)), o.t); b.dataset.o = o.id; c.appendChild(b); });
   if (t.type === 'number') {
     if (t.tiles) { const w = document.createElement('span'); w.className = 'tiles2'; t.tiles.forEach((v) => { const b = btn('ntile fk', String(v), () => {}); b.dataset.v = v; wireTile(b); w.appendChild(b); }); c.appendChild(w); }
-    else { const out = document.createElement('span'); out.className = 'cnt fk'; out.id = 'typed'; out.textContent = '?'; c.appendChild(out); const pad = document.createElement('span'); pad.className = 'pad'; ('1234567890' + (t.keys || '')).split('').forEach((d) => pad.appendChild(btn('key fk', d, () => { t._typed = ((t._typed || '') + d).slice(0, 7); out.textContent = t._typed; }, 'Number ' + d))); pad.appendChild(btn('key fk wide', 'Clear', () => { t._typed = ''; out.textContent = '?'; })); c.appendChild(pad); c.appendChild(btn('ans dark', 'Check', () => submitNumber(t._typed || ''))); }
+    else { const out = document.createElement('span'); out.className = 'cnt fk'; out.id = 'typed'; out.textContent = '?'; c.appendChild(out); const pad = document.createElement('span'), right = String(t.right), keys = '1234567890' + (t.keys || ''); pad.className = 'pad'; keys.concat(right).split('').filter((d, k, all) => all.indexOf(d) === k).forEach((d) => { const b = btn('key fk' + (d === ' ' ? ' wide' : ''), d === ' ' ? 'Space' : d, () => { S.touched = true; t._typed = ((t._typed || '') + d).slice(0, Math.max(7, right.length)); out.textContent = t._typed; }, d === ' ' ? 'Space' : 'Number ' + d); b.dataset.d = d; pad.appendChild(b); }); /* a right answer is never a key short */ pad.appendChild(btn('key fk wide', 'Clear', () => { t._typed = ''; out.textContent = '?'; })); c.appendChild(pad); c.appendChild(btn('ans dark', 'Check', () => submitNumber(t._typed || ''))); }
   }
-  if (t.type === 'tap') { const i = INST[t.on]; if (i) i.el.classList.add('tapon'); if (t.count) { const n = document.createElement('span'); n.className = 'cnt fk'; n.id = 'cnt'; n.textContent = tapCount(t) + ' of ' + t.count; c.appendChild(n); } else c.appendChild(btn('ans dark', 'Check', checkTap)); }
-  if (t.type === 'order') { t._seq = []; const w = document.createElement('span'); w.className = 'tiles2'; t.items.forEach((v, i) => { const b = btn('ntile fk word', '', () => { if (t._seq.indexOf(i) >= 0) return; t._seq.push(i); b.dataset.n = t._seq.length; b.classList.add('used'); S.touched = true; sfx.pop(); if (t._seq.length === t.items.length) submitOrder(t._seq.slice()); }); lab(b, String(v)); w.appendChild(b); }); c.appendChild(w); }
+  if (t.type === 'tap') { const i = INST[t.on]; if (i) i.el.classList.add('tapon'); if (t.count) { const n = document.createElement('span'); n.className = 'cnt fk'; n.id = 'cnt'; n.textContent = countText(t); c.appendChild(n); } else c.appendChild(btn('ans dark', 'Check', checkTap)); }
+  if (t.type === 'order') { t._seq = []; const w = document.createElement('span'); w.className = 'tiles2'; t.items.forEach((v, i) => { const b = btn('ntile fk word', '', () => { if (t._seq.indexOf(i) >= 0) return; t._seq.push(i); b.dataset.n = t._seq.length; b.classList.add('used'); S.touched = true; sfx.pop(); if (t._seq.length === t.items.length) submitOrder(t._seq.slice()); }); b.dataset.i = i; lab(b, String(v)); w.appendChild(b); }); c.appendChild(w); }
   if (t.type === 'pick') { t._on = {}; const w = document.createElement('span'); w.className = 'tiles2'; t.options.forEach((o) => { const b = btn('ans tog', '', () => { S.touched = true; t._on[o.id] = !t._on[o.id]; b.classList.toggle('sel', !!t._on[o.id]); sfx.pop(); }); b.dataset.o = o.id; lab(b, o.t); w.appendChild(b); }); c.appendChild(w); c.appendChild(btn('ans dark', 'Check', checkPick)); }
   if (t.type === 'word') { const w = document.createElement('span'); w.className = 'tiles2'; t.tiles.forEach((v) => { const b = lab(btn('ntile fk word', '', () => {}), String(v)); b.dataset.v = v; wireTile(b); w.appendChild(b); }); c.appendChild(w); }
   if (t.type === 'sort') sortCard(t);
   if (t.type === 'match') { const i = INST[t.on]; if (i) i.el.classList.add('tapon'); const n = document.createElement('span'); n.className = 'cnt fk'; n.id = 'cnt'; n.textContent = matchCount(t) + ' of ' + Object.keys(t.right).length; c.appendChild(n); }
-  if (t.type === 'adjust') { const i = INST[t.on]; if (i && i.P.knobs) { const w = document.createElement('span'); w.className = 'tiles2'; i.P.knobs(i.s).forEach((k, ki) => { if (t.knobs && t.knobs.indexOf(ki) < 0) return; w.appendChild(btn('ans', k.t, () => { S.touched = true; i.P.knobs(i.s)[ki].f(); drawInst(i); layout(); sfx.pop(); })); }); c.appendChild(w); } c.appendChild(btn('ans dark', 'Check', checkAdjust)); }
+  if (t.type === 'adjust') { const i = INST[t.on]; if (i && i.P.knobs) { const w = document.createElement('span'); w.className = 'tiles2'; i.P.knobs(i.s).forEach((k, ki) => { if (t.knobs && t.knobs.indexOf(ki) < 0) return; const b = btn('ans', k.t, () => { S.touched = true; i.P.knobs(i.s)[ki].f(); drawInst(i); layout(); sfx.pop(); }); b.dataset.knob = ki; w.appendChild(b); }); c.appendChild(w); } c.appendChild(btn('ans dark', 'Check', checkAdjust)); }
   if (t.hint) c.appendChild(btn('hint', 'Hint', () => { S.touched = true; sayExtra(t.hint); }));
+  if ((t._tries || 0) >= HELP_AFTER) offerHelp(t);
   fitSort();   // measured again now that the Hint button is on the card
 }
+/* No turn keeps a kid for good. After a few misses, or a good while on one turn, the Hint button turns into Show me: the
+   answer goes up on the board and on the card, and the lesson goes on. */
+const HELP_AFTER = 3, HELP_WAIT = 60000;
+const mustAnswer = (t) => t.type !== 'choose' || !!t.must;   // a think-first question moves on with any answer
+function offerHelp(t) {
+  const c = $('card'); if (S.turn !== t || !mustAnswer(t) || t._shown || c.querySelector('.showme')) return;
+  const b = btn('hint showme', 'Show me', () => { showMe(t); }), h = c.querySelector('.hint'); if (h) h.replaceWith(b); else c.appendChild(b);
+  const q = c.querySelector('.q'); if (q && !q.classList.contains('sr') && (q.clientWidth < 104 || c.scrollWidth > c.clientWidth + 4)) c.classList.add('tight');
+  fitSort();
+}
+function stopTalking() { S.sayN++; S.clip = null; try { audio.pause(); } catch (e) {} $('head').classList.remove('talking'); mouthNow = 0; drawMouth('o', 0); drawMouth('l', 0); }
+async function showMe(t) {
+  if (S.turn !== t || t._shown) return; t._shown = true; S.touched = true; stopTalking(); setSpeaker('o');
+  const tk = S.token, c = $('card'); applyRight(t); sfx.pop();
+  const said = (v) => { const e = document.createElement('span'); e.className = 'ntile fk word now'; return lab(e, String(v)); }, name = (id) => { const o = t.options.filter((v) => String(v.id) === String(id))[0]; return o ? o.t : id; };
+  const show = t.type === 'choose' ? [name(t.right)] : t.type === 'number' || t.type === 'word' ? [t.right] : t.type === 'order' ? t.right.map((k) => t.items[k]) : t.type === 'pick' ? t.right.map(name) : [];
+  document.querySelectorAll('.pc.tapon').forEach((e) => e.classList.remove('tapon'));
+  c.innerHTML = ''; c.className = 'card on'; const q = document.createElement('span'); q.className = 'q fk'; q.textContent = show.length ? 'Here it is:' : 'Look at the board.'; c.appendChild(q);
+  if (show.length) { const w = document.createElement('span'); w.className = 'tiles2'; show.forEach((v) => w.appendChild(said(v))); c.appendChild(w); }
+  $('cap').textContent = 'Here it is. Let\u2019s keep going.';
+  try { await wait(2200, tk); } catch (e) { return; }   // the kid went to another part
+  if (S.turn === t) done(t.type === 'choose' ? t.right : true);
+}
+/* What a line says about the turn just done, without the praise at its start ("You did it all by yourself!") when the kid was
+   shown the answer: the sentence to start from, or -1 when all of it is praise. */
+function plainFrom(c) { let k = c.s.length; while (k > 0 && !/!|\byou/i.test(c.s[k - 1].t)) k--; return k < c.s.length ? k : -1; }
 function sortCard(t) {
   const inst = INST[t.on], c = $('card'); c.querySelectorAll('.sortui').forEach((e) => e.remove());
   const card = inst && inst.s.pool[0]; if (card === undefined) return done(true);
@@ -387,29 +463,39 @@ function sortCard(t) {
 }
 function fitSort() { const c = $('card'), w = c.querySelector('.sortui'); if (w && (c.scrollWidth > c.clientWidth + 4 || c.scrollHeight > c.clientHeight + 4)) w.classList.add('swrap'); }   // many or long box names: the card goes on its own row and the buttons get smaller
 function matchCount(t) { const i = INST[t.on]; return i ? Object.keys(i.s.links || {}).length : 0; }
-function matchTry(l, r) { const t = S.turn, i = t && INST[t.on]; if (!t || t.type !== 'match' || !i) return; if (String(t.right[l]) !== String(r)) return notYet(t); act([{ op: 'link', id: t.on, l: +l, r: +r }]); sfx.pop(); if ($('cnt')) $('cnt').textContent = matchCount(t) + ' of ' + Object.keys(t.right).length; if (matchCount(t) >= Object.keys(t.right).length) { const tk = S.token; setTimeout(() => { if (tk === S.token && S.turn === t) { sfx.chime(); done(true); } }, 500 / rate()); } }
-function checkPick() { const t = S.turn; if (!t || t.type !== 'pick') return; const got = Object.keys(t._on || {}).filter((k) => t._on[k]).sort(), want = t.right.map(String).sort(); if (got.join('|') === want.join('|')) { sfx.chime(); done(got); } else notYet(t); }
+function matchTry(l, r) { const t = S.turn, i = t && INST[t.on]; if (!t || t.type !== 'match' || !i) return; if (String(t.right[l]) !== String(r) && !(i.s.R && i.s.R[r] === i.s.R[t.right[l]] && Object.keys(i.s.links).every((k) => i.s.links[k] !== +r))) return notYet(t);   /* two partners that read the same are the same */ act([{ op: 'link', id: t.on, l: +l, r: +r }]); sfx.pop(); if ($('cnt')) $('cnt').textContent = matchCount(t) + ' of ' + Object.keys(t.right).length; if (matchCount(t) >= Object.keys(t.right).length) { const tk = S.token; setTimeout(() => { if (tk === S.token && S.turn === t) { sfx.chime(); done(true); } }, 500 / rate()); } }
+function checkPick() { const t = S.turn; if (!t || t.type !== 'pick') return; const got = Object.keys(t._on || {}).filter((k) => t._on[k]).sort(), want = t.right.map(String).sort(); if (got.join('|') === want.join('|')) { sfx.chime(); return done(got); } notYet(t); const extra = notIn(got, want); if (extra.length) setTimeout(() => { if (S.turn !== t || t._shown) return; extra.forEach((k) => { t._on[k] = false; }); $('card').querySelectorAll('.tog').forEach((b) => b.classList.toggle('sel', !!t._on[b.dataset.o])); sfx.back(); }, FAST ? 10 : 600); }   // as on a board: what does not belong hops off, what does stays on
 function checkAdjust() { const t = S.turn, i = t && INST[t.on]; if (!t || t.type !== 'adjust' || !i) return; if (String(i.P.value(i.s)) === String(t.right)) { sfx.chime(); done(true); } else notYet(t); }
-/* Find the knob presses that bring a piece to a value (used by the robot and when jumping to a later part). */
-function solveKnobs(inst, right) { const P = inst.P, want = String(right), val = (st) => String(P.value(st)); if (val(inst.s) === want) return true; const n = P.knobs(inst.s).length;
-  for (let a = 0; a < n; a++) for (let b = -1; b < n; b++) { if (b === a) continue; for (let i = 0; i <= 40; i++) { const st = JSON.parse(JSON.stringify(inst.s)), ks = P.knobs(st); for (let x = 0; x < i; x++) ks[a].f(); for (let j = 0; j <= (b < 0 ? 0 : 40); j++) { if (val(st) === want) { const real = P.knobs(inst.s); for (let x = 0; x < i; x++) real[a].f(); for (let y = 0; y < j; y++) real[b].f(); return true; } if (b >= 0) ks[b].f(); } } } return false; }
-function notYet(t) { S.touched = true; t._tries = (t._tries || 0) + 1; flash($('card'), 'shake', 420); sfx.bonk(); sayExtra(t.not_yet); }
+/* The knob presses that bring a piece to a value, as knob numbers, or null (used when jumping to a later part, by Show me and by
+   the robot). `only` keeps to the knobs a turn offers. */
+function knobPath(inst, right, only) {
+  const P = inst.P, want = String(right), val = (st) => String(P.value(st)), many = (k, n) => Array(n).fill(k); if (val(inst.s) === want) return [];
+  const all = P.knobs(inst.s).map((k, ki) => ki).filter((ki) => !only || only.indexOf(ki) >= 0);
+  for (const a of all) for (const b of [-1].concat(all)) { if (b === a) continue; for (let i = 0; i <= 40; i++) { const st = JSON.parse(JSON.stringify(inst.s)), ks = P.knobs(st); for (let x = 0; x < i; x++) ks[a].f(); for (let j = 0; j <= (b < 0 ? 0 : 40); j++) { if (val(st) === want) return many(a, i).concat(b < 0 ? [] : many(b, j)); if (b >= 0) ks[b].f(); } } }
+  return null;
+}
+function solveKnobs(inst, right) { const path = knobPath(inst, right); if (!path) return false; const real = inst.P.knobs(inst.s); path.forEach((k) => real[k].f()); return true; }
+function notYet(t) { if (t._shown) return; S.touched = true; t._tries = (t._tries || 0) + 1; flash($('card'), 'shake', 420); sfx.bonk(); sayExtra(t.not_yet); if (t._tries >= HELP_AFTER) offerHelp(t); }
 function done(v) { if (S.resolve) S.resolve(v); }
 function choose(id) { const t = S.turn; if (!t || t.type !== 'choose') return; if (t.must && id !== t.right) return notYet(t); sfx.pop(); done(id); }
 function submitNumber(v) {
   const t = S.turn; if (!t || (t.type !== 'number' && t.type !== 'word')) return false;
-  if (String(v).trim() !== String(t.right)) { t._typed = ''; if ($('typed')) $('typed').textContent = '?'; notYet(t); return false; }
+  const same = String(v).trim() === String(t.right) || (t.type === 'number' && !t.tiles && String(v).trim() !== '' && Number(v) === Number(t.right));   // typed 0.50 for 0.5
+  if (!same) { t._typed = ''; if ($('typed')) $('typed').textContent = '?'; notYet(t); return false; }
   if (t.into && INST[t.into.id]) { try { const i = INST[t.into.id]; i.P.fill(i.s, t.into.slot, t.right); drawInst(i); layout(); } catch (e) { fail('turn into: ' + e.message); } }
   sfx.chime(); done(v); return true;
 }
 function checkTap() {
   const t = S.turn, i = t && INST[t.on]; if (!t || t.type !== 'tap' || !i) return;
-  const want = (rightSet(t, i) || []).slice().sort((a, b) => a - b), got = i.P.picked(i.s, grpOf(t, i)).slice().sort((a, b) => a - b);
-  if (want.join() === got.join()) { sfx.chime(); done(got); } else notYet(t);
+  const want = wanted(t, i) || [], got = pickedNow(t, i), pre = t._pre || [], fresh = notIn(want, pre);
+  if (samePicks(got, want) || (fresh.length && samePicks(notIn(got, pre), fresh))) { tapDone(t, i); sfx.chime(); done(got); return; }
+  notYet(t); if (!fresh.length) return;
+  // What does not belong hops off again and what does stays on, so the next try starts from there. A kid never has to guess that their last try is still in the way.
+  setTimeout(() => { if (S.turn !== t || t._shown) return; const extra = notIn(pickedNow(t, i), pre.concat(want)); if (!extra.length) return; const g = grpOf(t, i); extra.forEach((v) => i.P.tap(i.s, g, v)); drawInst(i); layout(); sfx.back(); }, FAST ? 10 : 600);
 }
 function submitOrder(seq) {
   const t = S.turn; if (!t || t.type !== 'order') return;
-  if (seq.join() !== t.right.join()) { notYet(t); return setTimeout(() => { if (S.turn === t) cardShow(t); }, FAST ? 10 : 700); }
+  if (seq.map((k) => String(t.items[k])).join('|') !== t.right.map((k) => String(t.items[k])).join('|')) { /* two cards that read the same are the same */ notYet(t); return setTimeout(() => { if (S.turn === t && !t._shown) cardShow(t); }, FAST ? 10 : 700); }
   if (t.into) act([{ op: 'set', id: t.into.id, tiles: t.right.map((k) => t.items[k]) }]);
   sfx.chime(); done(seq);
 }
@@ -420,11 +506,11 @@ document.addEventListener('click', (e) => {
   if (pc && t && t.type === 'match' && pc.dataset.id === t.on) { const mi = INST[t.on], mb = el.dataset.tap.split(':'), mx = +mb[1]; S.touched = true; if (mb[0] === 'left') { if (mi.s.links[mx] !== undefined) return; mi.P.tap(mi.s, 'left', mx); drawInst(mi); layout(); sfx.pop(); return; } if (mi.s.sel === null || mi.s.sel === undefined) return; return matchTry(mi.s.sel, mx); }
   if (!pc || !t || t.type !== 'tap' || pc.dataset.id !== t.on) return;
   const inst = INST[t.on], bits = el.dataset.tap.split(':'), g = grpOf(t, inst), idx = +bits[1];
-  if (bits[0] !== g) return;
+  if (bits[0] !== g || t._shown) return;
   const on = inst.P.picked(inst.s, g).indexOf(idx) >= 0;
-  if (t.count && !on && tapCount(t) >= t.count) return;
+  if (t.count && !on && tapCount(t) >= t._need) return;
   S.touched = true; inst.P.tap(inst.s, g, idx); drawInst(inst); layout(); (on ? sfx.back : sfx.pop)();
-  if (t.count) { if ($('cnt')) $('cnt').textContent = tapCount(t) + ' of ' + t.count; if (tapCount(t) === t.count) { const tk = S.token; setTimeout(() => { if (tk === S.token && S.turn === t && tapCount(t) === t.count) done(true); }, 650 / rate()); } }
+  if (t.count) { if ($('cnt')) $('cnt').textContent = countText(t); if (tapCount(t) >= t._need) { const tk = S.token; setTimeout(() => { if (tk === S.token && S.turn === t && !t._shown && tapCount(t) >= t._need) { tapDone(t, inst); done(true); } }, 650 / rate()); } }
 });
 let drag = null;
 const cardScale = () => $('card').parentNode === $('scene') ? (S.scale || 1) : 1;   // how much the turn card is scaled: with the board, or not at all when it sits under it
@@ -444,10 +530,8 @@ function applyRight(t) {
     if (t.type === 'match' && INST[t.on]) { const i = INST[t.on]; Object.keys(t.right).forEach((l) => { i.s.links[l] = t.right[l]; }); i.s.sel = null; drawInst(i); }
     if (t.type === 'adjust' && INST[t.on]) { if (!solveKnobs(INST[t.on], t.right)) fail('adjust turn: the knobs cannot reach ' + t.right); drawInst(INST[t.on]); }
     if (t.type === 'tap' && INST[t.on]) {
-      const i = INST[t.on], g = grpOf(t, i), want = rightSet(t, i), cur = i.P.picked(i.s, g);
-      if (want) { cur.filter((v) => want.indexOf(v) < 0).forEach((v) => i.P.tap(i.s, g, v)); want.filter((v) => cur.indexOf(v) < 0).forEach((v) => i.P.tap(i.s, g, v)); }
-      else { const total = i.pi.querySelectorAll('[data-tap^="' + g + ':"]').length; for (let k = 0; k < total && i.P.picked(i.s, g).length < t.count; k++) if (i.P.picked(i.s, g).indexOf(k) < 0) i.P.tap(i.s, g, k); }
-      drawInst(i);
+      if (S.turn !== t) beginTap(t);   // jumping to a later part: this turn was never asked on this board
+      tapDone(t, INST[t.on]);
     }
     if (t.type === 'order' && t.into) act1({ op: 'set', id: t.into.id, tiles: t.right.map((k) => t.items[k]) });
     if (t.type === 'sort') Object.keys(t.right).forEach((card) => { if (INST[t.on].s.pool.indexOf(card) >= 0) act1({ op: 'drop', id: t.on, card, bin: t.right[card] }); });
@@ -457,19 +541,23 @@ function applyRight(t) {
 function ask(t, tk) {
   if (tk !== S.token) return Promise.reject(CANCEL);
   return new Promise((res, rej) => {
-    S.turn = t; S.turnN = (S.turnN || 0) + 1; S.prompt = S.last; S.touched = false; t._tries = 0; t._typed = '';
+    S.turn = t; S.turnN = (S.turnN || 0) + 1; S.prompt = S.last; S.touched = false; t._tries = 0; t._typed = ''; t._shown = false; beginTap(t);
     S.resolve = (v) => { S.turn = null; S.resolve = S.reject = null; cardHide(); res(v); };
     S.reject = rej; cardShow(t);
     if (!FAST) setTimeout(() => { if (tk === S.token && S.turn === t && !S.touched && !S.clip && S.playing) sayExtra('idle'); }, 11000);
+    if (!FAST) setTimeout(() => { if (tk === S.token) offerHelp(t); }, HELP_WAIT);
+    if (t.count && t.type === 'tap' && t._need < 1) wait(1200, tk).then(() => { if (S.turn === t) done(true); }).catch(() => {});   // nothing is left to tap
   });
 }
 async function doTurn(t, x) {
   const v = await x.ask(t);
-  S.log.push({ type: t.type, tries: t._tries || 0 });
+  S.log.push({ type: t.type, tries: t._shown ? Math.max(1, t._tries) : t._tries || 0 }); S.helped = !!t._shown;   // the last turn decides what the end card says
   act(t.then);
   await x.wait(450);
   const reply = t.type === 'choose' && t.reply && t.reply[v] ? t.reply[v] : t.after;
-  if (reply) await x.say(reply);
+  if (!reply) return;
+  if (!t._shown) return x.say(reply);
+  const c = S.L.clips[reply], from = c ? plainFrom(c) : -1; if (from >= 0) await x.say(reply, from); else actSaid(reply);
 }
 
 /* ---------- running a lesson ---------- */
@@ -493,11 +581,11 @@ function instantTo(n) {
 async function go(n) {
   const tk = ++S.token; S.sayN++; try { audio.pause(); } catch (e) {}
   if (S.reject) { const r = S.reject; S.resolve = S.reject = null; r(CANCEL); }
-  S.turn = null; S.ended = false; S.playing = true; S.clip = null; mouthNow = 0;
+  S.turn = null; S.ended = false; S.playing = true; S.clip = null; S.helped = false; mouthNow = 0;
   drawMouth('o', 0); drawMouth('l', 0); setSpeaker('o'); $('cap').textContent = ''; $('head').classList.remove('talking');
   instantTo(n);
   const quiet = (p) => { p.catch(() => {}); return p; };
-  const x = { say: (id) => quiet(say(id, tk)), wait: (ms) => quiet(wait(ms, tk)), ask: (t) => quiet(ask(t, tk)) };
+  const x = { say: (id, from) => quiet(say(id, tk, from)), wait: (ms) => quiet(wait(ms, tk)), ask: (t) => quiet(ask(t, tk)) };
   if (n === 0) { S.log = []; S.t0 = performance.now(); }
   if (n === 0 || n > afterIntro()) S.from = n;   // a skipped introduction still counts as watching from the start
   try { for (let i = n; i < S.L.parts.length; i++) { S.beat = i; S.sw = 0; await runPart(i, x, i === n); } S.ended = true; endCard(); post('finish', { result: { turns: S.log.slice(0, 40), ms: Math.round(performance.now() - S.t0), whole: S.from === 0 } }); }
@@ -506,13 +594,13 @@ async function go(n) {
 // The first part after the introduction (0 when the lesson has none: older lessons and the library).
 function afterIntro() { const P = (S.L && S.L.parts) || []; let i = 0; while (i < P.length && P[i].intro) i++; return i < P.length ? i : 0; }
 function skipIntro() { const n = afterIntro(); if (n && S.started && !S.ended && S.L.parts[S.beat] && S.L.parts[S.beat].intro) { post('event', { event: { kind: 'skip_intro' } }); go(n); } }
-function endCard() { const c = $('card'); c.innerHTML = ''; c.className = 'card on done'; const q = document.createElement('span'); q.className = 'q fk'; q.textContent = S.L.end || 'You did it!'; c.appendChild(q); c.appendChild(btn('ans', 'Watch again', () => go(0))); if (S.L.next) c.appendChild(btn('ans dark', S.L.next, () => { if (FRAME) post('next'); else toast('In the app, this button opens the matching game.'); })); }
+function endCard() { const shown = S.helped, c = $('card'); c.innerHTML = ''; c.className = 'card on done'; const q = document.createElement('span'); q.className = 'q fk'; q.textContent = shown ? 'All done! You stuck with it.' : S.L.end || 'You did it!'; c.appendChild(q); c.appendChild(btn('ans', 'Watch again', () => go(0))); if (S.L.next) c.appendChild(btn('ans dark', S.L.next, () => { if (FRAME) post('next'); else toast('In the app, this button opens the matching game.'); })); }
 function start(n) {
   if (S.started || !S.L) return; S.started = true; $('board').classList.add('started');
   try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { AC = null; }
   let begun = false; const begin = () => { if (begun) return; begun = true; post('event', { event: { kind: 'start' } }); go(n || 0); };   // the app brings the whole lesson into view
   if (!S.sound) return begin();
-  try { audio.src = silentClip(); const p = audio.play(); if (p && p.then) p.then(begin).catch(() => { S.sound = false; toast('The sound did not start here, so the words are showing instead.'); begin(); }); else begin(); } catch (e) { S.sound = false; begin(); }
+  try { audio.src = silentClip(); const p = audio.play(); if (p && p.then) p.then(begin).catch(() => { soundOff(); begin(); }); else begin(); } catch (e) { soundOff(); begin(); }
   setTimeout(() => { if (!begun) { soundOff(); begin(); } }, 5000);
 }
 
@@ -528,7 +616,8 @@ function setPlaying(on) { S.playing = on; if (S.sound && S.clip) { try { if (on)
 $('pp').addEventListener('click', () => { if (!S.L) return; if (!S.started) return start(0); if (S.ended) return go(0); if (S.turn) { S.touched = true; if (S.prompt) sayExtra(S.prompt); return; } setPlaying(!S.playing); });
 $('go').addEventListener('click', () => start(0));
 $('again').addEventListener('click', () => { if (!S.started) return; if (S.clip) S.clip.restart = true; else if (S.turn && S.last) sayExtra(S.last); });
-$('cc').addEventListener('click', () => { const on = $('cc').getAttribute('aria-pressed') !== 'true'; $('cc').setAttribute('aria-pressed', on); tg($('board'), 'nocc', !on); });
+$('cc').addEventListener('click', () => showWords($('cc').getAttribute('aria-pressed') !== 'true'));
+$('snd').addEventListener('click', () => { setMuted($('snd').getAttribute('aria-pressed') === 'true'); post('sound', { on: !S.muted }); });   // the app keeps the choice for the next lesson and for the puzzles
 $('slow').addEventListener('click', () => { S.slow = !S.slow; $('slow').setAttribute('aria-pressed', S.slow); try { audio.playbackRate = rate(); } catch (e) {} });
 $('skipintro').addEventListener('click', skipIntro);
 $('book').addEventListener('click', () => { const open = $('bookpanel').hidden; $('bookpanel').hidden = !open; $('book').setAttribute('aria-expanded', open); });
@@ -587,7 +676,14 @@ window.addEventListener('resize', fit);
 // What sits where the child's answer goes: their answer, or a "?" to work out when the page has none for this problem.
 function kidAnswer(source) { return source.kid_answer || (source.open ? '?' : ''); }
 
+/* No long dash in anything a child reads, also in a lesson written before the checker looked at these lines. */
+function noDash(L) {
+  const fix = (o, k) => { if (o && typeof o[k] === 'string') o[k] = o[k].replace(/\s*\u2014\s*/g, ', '); };
+  ['title', 'sub', 'trick', 'end'].forEach((k) => fix(L, k)); ['label', 'title'].forEach((k) => fix(L.source, k));
+  L.parts.forEach((p) => { fix(p, 'name'); p.steps.forEach((st) => { if (st.turn) { fix(st.turn, 'ask'); (st.turn.options || []).forEach((o) => fix(o, 't')); } }); });
+}
 function loadLesson(L, base) {
+  noDash(L);
   S.L = L; S.base = base; S.started = S.ended = false; S.token++; S.beat = 0; URLS = {};
   $('board').classList.remove('started'); $('ptitle').textContent = L.title || 'Lesson'; $('psub').textContent = L.sub || '';
   tg($('chip'), 'none', !L.source); tg(document.body, 'got', !!(L.source && L.source.right)); tg(document.body, 'from-start', !!(L.source && L.source.open)); if (L.source) { $('chiplab').textContent = L.source.label || ''; $('chipq').textContent = L.source.problem || ''; $('chipans').textContent = kidAnswer(L.source); $('sliplab').textContent = (L.source.title || '').toUpperCase(); $('slipq').textContent = L.source.problem || ''; $('slipans').textContent = kidAnswer(L.source); }
@@ -599,7 +695,7 @@ function loadLesson(L, base) {
   S.sound = !FAST && L.voiced !== false;
   if (S.sound && FRAME) URLS = FRAME.audio || {};   // in the app the sound comes inside the page
   else if (S.sound) Object.keys(L.clips).forEach((id) => { fetch(base + 'audio/' + id + '.mp3').then((r) => r.ok ? r.blob() : null).then((b) => { if (b) URLS[id] = URL.createObjectURL(b); }).catch(() => {}); });
-  resetBoard(); fit();
+  drawSound(); resetBoard(); fit();
 }
 async function openLesson(id) {
   $('hub').hidden = true; $('kitview').hidden = true; $('lessonview').hidden = false;
@@ -650,8 +746,32 @@ document.querySelectorAll('[data-home]').forEach((b) => b.addEventListener('clic
 
 /* ---------- the robot's door (used by the pipeline's check, not by kids) ---------- */
 window.__bot = {
-  info() { const t = S.turn; return { started: S.started, ended: S.ended, part: S.beat, turn: t ? { type: t.type, must: !!t.must, tries: t._tries || 0, n: S.turnN } : null, errors: window.__errors.slice(), pieces: Object.keys(INST) }; },
-  right() { const t = S.turn; if (!t) return; if (t.type === 'match') { applyRight(t); layout(); sfx.chime(); return done(true); } if (t.type === 'adjust') { applyRight(t); layout(); return checkAdjust(); } if (t.type === 'choose') return choose(t.right !== undefined ? t.right : t.options[0].id); if (t.type === 'number' || t.type === 'word') return submitNumber(t.right); if (t.type === 'pick') { t._on = {}; t.right.forEach((k) => { t._on[k] = true; }); return checkPick(); } if (t.type === 'order') return submitOrder(t.right.slice()); if (t.type === 'sort') { let n = 0; while (S.turn === t && INST[t.on].s.pool.length && n++ < 50) { const c = INST[t.on].s.pool[0]; submitSort(c, t.right[c]); } return; } if (t.type === 'tap') { applyRight(t); if (t.count) return done(true); return checkTap(); } },
+  info() { const t = S.turn; return { started: S.started, ended: S.ended, part: S.beat, turn: t ? { type: t.type, must: !!t.must, stops: mustAnswer(t), counts: !!t.count, tries: t._tries || 0, n: S.turnN } : null, errors: window.__errors.slice(), pieces: Object.keys(INST) }; },
+  /* Answer the way a child does: press what is on the screen, and on a board only ever tap more things on. Returns what stands
+     in a child's way, or '' (whether the turn then moved on is for the robot to see). */
+  right() {
+    const t = S.turn, c = $('card'), i = t && INST[t.on]; if (!t) return '';
+    const press = (e) => e.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true })), at = (q) => c.querySelector(q), by = (q, k, v) => Array.from(c.querySelectorAll(q)).filter((e) => e.dataset[k] === String(v))[0];
+    const check = () => { const b = Array.from(c.querySelectorAll('.ans.dark')).filter((e) => e.textContent === 'Check')[0]; if (!b) return 'there is no Check button'; press(b); return ''; };
+    if (t.type === 'choose') { const b = by('.ans', 'o', t.right !== undefined ? t.right : t.options[0].id); if (!b) return 'the right option is not on the card'; press(b); return ''; }
+    if (t.type === 'word' || (t.type === 'number' && t.tiles)) { const b = by('.ntile', 'v', t.right); if (!b) return 'the right tile (' + t.right + ') is not on the card'; press(b); return ''; }
+    if (t.type === 'number') { for (const d of String(t.right)) { const k = by('.key', 'd', d); if (!k) return 'the keypad has no "' + d + '" key, so ' + t.right + ' cannot be typed'; press(k); } return check(); }
+    if (t.type === 'pick') { for (const k of t.right) { const b = by('.tog', 'o', k); if (!b) return 'the right option "' + k + '" is not on the card'; if (!(t._on || {})[k]) press(b); } return check(); }
+    if (t.type === 'order') { for (const k of t.right) { const b = by('.ntile', 'i', k); if (!b) return 'card ' + k + ' of the right order is not on the card'; press(b); } return t.right.length === t.items.length ? '' : 'the right order leaves out some of the cards'; }
+    if (!i) return 'the piece it is about is not on the board';
+    if (t.type === 'sort') { let n = 0; while (S.turn === t && i.s.pool.length && n++ < 50) { const card = i.s.pool[0], b = c.querySelectorAll('.sortui .ans')[t.right[card]]; if (!b) return 'there is no box for the card "' + card + '"'; press(b); if (i.s.pool[0] === card && S.turn === t) return 'its right box does not take the card "' + card + '"'; } return ''; }
+    if (t.type === 'match') { for (const l of Object.keys(t.right)) { for (const q of ['left:' + l, 'right:' + t.right[l]]) { const e = i.pi.querySelector('[data-tap="' + q + '"]'); if (!e) return 'there is no card ' + q + ' to tap'; press(e); } } return ''; }
+    if (t.type === 'adjust') { const path = knobPath(i, t.right, t.knobs); if (!path) return 'its buttons cannot reach ' + t.right; for (const k of path) { const b = by('.ans', 'knob', k); if (!b) return 'a button it needs is not on the card'; press(b); } return check(); }
+    const g = grpOf(t, i), pre = t._pre, want = wanted(t, i), tap = (v) => { const e = i.pi.querySelector('[data-tap="' + g + ':' + v + '"]'); if (!e) return false; press(e); return true; };
+    if (t.count) { if (t._need < 1) return 'everything it could ask to tap is already picked before the child\u2019s turn'; let n = 0; while (S.turn === t && tapCount(t) < t._need && n++ < 200) { const v = notIn(tapSpots(t, i), pickedNow(t, i))[0]; if (v === undefined || !tap(v)) return 'there are not enough things to tap (' + countText(t) + ')'; } return ''; }
+    if (!want || !want.length) return 'nothing on the board fits what it asks to tap';
+    const fresh = notIn(want, pre); if (!fresh.length) return samePicks(want, pre) ? 'its answer is already picked before the child\u2019s turn' : 'it can only be done by tapping things off, which no child would guess';
+    for (const v of fresh) if (!tap(v)) return 'there is nothing on the board to tap for part of its answer (' + v + ')';
+    return check();
+  },
+  /* What helps a child who keeps missing: the Show me button. Presses it and says whether it was there. A turn that only
+     counts taps has no misses, so there the button comes with time, which the robot does not wait for. */
+  help() { const t = S.turn; if (t && t.type === 'tap' && t.count) offerHelp(t); const b = $('card').querySelector('.showme'); if (!b) return false; b.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true })); return true; },
   wrong() { const t = S.turn; if (!t) return; if (t.type === 'match') { const l = Object.keys(t.right)[0], n = INST[t.on].s.R.length; return matchTry(l, (+t.right[l] + 1) % n); } if (t.type === 'adjust') { const i = INST[t.on]; i.P.knobs(i.s)[0].f(); if (String(i.P.value(i.s)) === String(t.right)) i.P.knobs(i.s)[0].f(); drawInst(i); layout(); return checkAdjust(); } if (t.type === 'choose') { const o = t.options.filter((v) => v.id !== t.right)[0]; return o && choose(t.slip || o.id); } if (t.type === 'number') return submitNumber(t.slip !== undefined ? t.slip : Number(t.right) + 1); if (t.type === 'word') return submitNumber(t.tiles.filter((v) => String(v) !== String(t.right))[0]); if (t.type === 'pick') { t._on = {}; const o = t.options.filter((v) => t.right.map(String).indexOf(String(v.id)) < 0)[0]; t._on[o ? o.id : t.right[0]] = true; return checkPick(); } if (t.type === 'order') return submitOrder(t.right.slice().reverse()); if (t.type === 'sort') { const c = INST[t.on].s.pool[0]; return submitSort(c, (t.right[c] + 1) % INST[t.on].s.bins.length); } if (t.type === 'tap' && !t.count) { const i = INST[t.on], g = grpOf(t, i), want = rightSet(t, i) || []; const total = i.pi.querySelectorAll('[data-tap^="' + g + ':"]').length; for (let k = 0; k < total; k++) if (want.indexOf(k) < 0) { i.P.tap(i.s, g, k); break; } drawInst(i); layout(); return checkTap(); } },
   /* The smallest words on any piece, in real pixels on this screen. */
   smallest() { let m = 99; Object.values(INST).forEach((i) => { m = Math.min(m, smallText(i) * (S.scale || 1)); }); return Math.round(m * 10) / 10; },
@@ -666,12 +786,12 @@ window.__bot = {
       if (sl && q && q.textContent.trim() && (sl.offsetWidth > scn.clientWidth * .95 || q.scrollWidth > q.clientWidth + 1 || sl.offsetHeight > (narrow ? 420 : scn.clientHeight) * .9)) out.push('the problem on the big banner does not fit on the board: keep source.problem to the numbers and a few words'); }
     document.querySelectorAll('#segs .lb').forEach((e) => { if (e.scrollWidth > e.clientWidth + 1) out.push('the part name "' + e.textContent + '" is cut off: use a shorter name'); });
     return out; },
-  fits() { const out = []; Object.values(INST).forEach((i) => { out.push(...WORDFIT.out(i)); const a = i.pi.getBoundingClientRect(), b = $('scene').getBoundingClientRect(); if (a.left < b.left - 3 || a.right > b.right + 3 || a.top < b.top - 3 || a.bottom > b.bottom + 3) out.push(i.id + ' sticks out of the board'); if ((i.k || 1) < .5) out.push(i.id + ' (' + i.type + ') is drawn very small (' + (i.k || 0).toFixed(2) + '): give it more room, such as at full'); else { const m = smallText(i); if (m < 11) out.push(i.id + ' (' + i.type + ') has words too small to read (' + m.toFixed(1) + 'px): give it more room, such as at full'); } }); const c = $('card'), q = c.querySelector('.q'); if (c.scrollWidth > c.clientWidth + 4 || c.scrollHeight > c.clientHeight + 4) out.push('the turn card is too full'); if (q && !q.classList.contains('sr') && (q.scrollHeight > q.clientHeight + 3 || q.scrollWidth > q.clientWidth + 3)) out.push('the turn card text does not fit'); return out; }
+  fits() { const out = [], script = JSON.stringify(S.L); Object.values(INST).forEach((i) => { out.push(...WORDFIT.out(i)); const words = i.pi.textContent || '', odd = /\bNaN\b|\[object |\bInfinity\b/.exec(words) || (/undefined/.test(words) && !/undefined/.test(script) ? ['undefined'] : null); if (odd) out.push(i.id + ' (' + i.type + ') shows "' + odd[0].trim() + '", which means a setting or an action was left out or has the wrong form'); const a = i.pi.getBoundingClientRect(), b = $('scene').getBoundingClientRect(); if (a.left < b.left - 3 || a.right > b.right + 3 || a.top < b.top - 3 || a.bottom > b.bottom + 3) out.push(i.id + ' sticks out of the board'); if ((i.k || 1) < .5) out.push(i.id + ' (' + i.type + ') is drawn very small (' + (i.k || 0).toFixed(2) + '): give it more room, such as at full'); else { const m = smallText(i); if (m < 11) out.push(i.id + ' (' + i.type + ') has words too small to read (' + m.toFixed(1) + 'px): give it more room, such as at full'); } }); const c = $('card'), q = c.querySelector('.q'); if (c.scrollWidth > c.clientWidth + 4 || c.scrollHeight > c.clientHeight + 4) out.push('the turn card is too full'); if (q && !q.classList.contains('sr') && (q.scrollHeight > q.clientHeight + 3 || q.scrollWidth > q.clientWidth + 3)) out.push('the turn card text does not fit'); return out; }
 };
 requestAnimationFrame(ui);
 if (FRAME) {
   /* One lesson, handed over by the app. The page around it may say how tall the lesson can be. */
-  window.addEventListener('message', (e) => { const d = e.data; if (!d || d.sidekick !== FRAME.kit || e.source !== window.parent) return; if (d.type === 'fit' && isFinite(d.height)) { S.avail = Math.max(320, +d.height); fit(); } });
+  window.addEventListener('message', (e) => { const d = e.data; if (!d || d.sidekick !== FRAME.kit || e.source !== window.parent) return; if (d.type === 'fit' && isFinite(d.height)) { S.avail = Math.max(320, +d.height); fit(); } if (d.type === 'sound' && typeof d.on === 'boolean' && d.on === S.muted) setMuted(!d.on); });
   const L0 = FRAME.lesson; if (FRAME.next) L0.next = FRAME.next; else delete L0.next;
   loadLesson(L0, ''); post('ready'); setInterval(() => post('beat'), 1000);
   // The page around the lesson gives it exactly the height it needs, so say so whenever that changes (a turn card opening on a phone).

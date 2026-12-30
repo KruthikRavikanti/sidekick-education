@@ -140,6 +140,24 @@
   }
 }
 
+/* A page a grown-up added, on the child's home, while it is still being looked at: nothing to press yet. */
+.page-added-soon:hover {
+  transform: none;
+}
+/* What was made from an upload, on the parent's Work page. */
+.upload-made {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  font-size: 14px;
+  line-height: 1.45;
+  font-weight: 700;
+}
+
 /* The lesson's board is wider than a game, so its page is too. */
 .lesson-player {
   max-width: 1120px;

@@ -67,7 +67,7 @@ def start(security, kid_id, upload_id, problem_id, *, make=None):
 
 
 async def work(security, kid_id, upload_id, problem_id, *, make=adapter):
-    from . import findings
+    from . import findings, library
     from .config import PROMPT_VERSION
     try:
         settings = LessonSettings.from_env()
@@ -75,6 +75,9 @@ async def work(security, kid_id, upload_id, problem_id, *, make=adapter):
             row = conn.execute('SELECT * FROM homework_problems WHERE id=? AND kid_id=? AND upload_id=?', (problem_id, kid_id, upload_id)).fetchone()
             if not row or row['lesson_key_json']:
                 return
+            family = conn.execute('SELECT account_id FROM kid_profiles WHERE id=?', (kid_id,)).fetchone()['account_id']
+            if library.left_today(conn, family, security.clock.now()) == 0:
+                return   # today's lessons are used up: no lesson will use this key today, and one kept for tomorrow asks for its own
             private = findings.private_values(conn, kid_id)
             item = findings.item_from_row(conn, row, 1, private, settings.subjects)
             if not item or not item['ask']:

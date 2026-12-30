@@ -57,6 +57,7 @@ def split_sentences(text):
     return out
 
 MIXED = re.compile(r'(?<![\d./])(\d+) +(\d+)/(\d+)(?![\d./])')   # a mixed number written "2 3/4": a whole number, a space, a fraction
+FRACTION = re.compile(r'(?<![\d./])(\d+)/(\d+)(?![\d./])')   # a fraction written "1/2", with no spaces round the slash
 
 def round_half_up(x, places):
     """A Fraction rounded to this many decimal places the way school teaches it (5 goes up), as a Fraction."""
@@ -72,7 +73,8 @@ def check_fact(fact):
     decimal places as the number on the right shows, is that number. Nothing looser than that."""
     s = fact.replace('−', '-').replace('×', '*').replace('÷', ' / ').replace('≠', '!=').replace('≤', '<=').replace('≥', '>=')
     if not re.fullmatch(r"[0-9+\-*/(). <>=!≈]+", s): return 'not plain arithmetic'
-    s = MIXED.sub(r'(\1+\2/\3)', s)
+    # A fraction is one number: dividing by 1/2 is not dividing by 1 and then by 2.
+    s = FRACTION.sub(r'(\1/\2)', MIXED.sub(r'(\1+\2/\3)', s))
     m = re.split(r'(<=|>=|!=|=|<|>|≈)', s)
     if len(m) < 3 or len(m) % 2 == 0 or not all(x.strip() for x in m[::2]): return 'needs two sides joined by one of = < > <= >= != ≈'
     if '≈' in m[1::2] and (len(m) != 3 or not re.fullmatch(r'\s*-?\d+(\.\d+)?\s*', m[2])): return 'a rounded fact must end in one plain number, like "... ≈ 1.9"'
@@ -296,6 +298,41 @@ def _words_ok(text, label, errs):
     if '—' in text or '–' in text: errs.append(f'{label} has a dash: "{text}"')
     for bad in RULES['never_say']:
         if re.search(r'\b' + re.escape(bad) + r'\b', low): errs.append(f'{label} says "{bad}": "{text}"')
+
+
+# Text that was meant for a computer: a blank nobody filled in, or a value that is missing. A child never sees any of it.
+JUNK = re.compile(r'\$\{|\{\{|\}\}|\{[a-zA-Z_][\w.]*\}|\[object |\bNaN\b|^\s*(?:undefined|null|None)\s*$|</?[a-z]+\s*/?>|<[a-z]+\s+[a-z-]+=|\bTODO\b|\blorem ipsum\b')
+DOUBLED = re.compile(r'(?<!\.)\.\.(?!\.)|\?\.|!\.|,\.|,,|;;|!!|\?\?')
+
+
+def _tidy(text, label, errs):
+    if '—' in text or ' – ' in text: errs.append(f'{label} has a dash: "{text}"')
+    if JUNK.search(text): errs.append(f'{label} has text a child should never see: "{text}"')
+    if DOUBLED.search(text): errs.append(f'{label} has punctuation twice: "{text}"')
+
+
+def shown_errors(L):
+    """Every word a child reads that is not spoken: the title and the lines round the lesson, the turn cards, and what the
+    script writes on the pieces."""
+    errs, source = [], L.get('source') or {}
+    for name in ('title', 'sub', 'trick', 'end'):
+        if L.get(name): _tidy(str(L[name]), f'"{name}"', errs)
+    for name in ('label', 'title', 'problem'):
+        if source.get(name): _tidy(str(source[name]), f'"source.{name}"', errs)
+    def board(value, where):
+        if isinstance(value, str): _tidy(value, f'{where}: a word on the board', errs) if not value.startswith('icon:') else None
+        elif isinstance(value, dict): [board(v, where) for k, v in value.items() if k not in ('op', 'id', 'piece', 'at', 'when', 'part', 'style')]
+        elif isinstance(value, list): [board(v, where) for v in value]
+    for pi, part in enumerate(L.get('parts') or []):
+        where = f'part {pi + 1}'
+        _tidy(str(part.get('name') or ''), f'the name of {where}', errs)
+        for kind, item, _ in _events(L, part):
+            if kind == 'act': board(item, where)
+            elif kind == 'turn':
+                if item.get('ask'): _tidy(str(item['ask']), f'{where}: "ask"', errs)
+                for option in item.get('options') or []: board(option.get('t'), where)
+                for name in ('tiles', 'items'): board([v for v in item.get(name) or [] if isinstance(v, str)], where)
+    return list(dict.fromkeys(errs))
 
 
 def _turn_piece(t):

@@ -192,7 +192,7 @@ async def persist_ingest(security, kid_id: str, data: bytes, mime: str, *, extra
                 stored_bytes = len(data) + sum(len(page) for page in pages)
                 check_upload(connection, security, profile['account_id'], stored_bytes, reserve=True)
                 connection.execute("INSERT INTO homework_uploads(id,kid_id,content_hash,idempotency_key,file_ref,mime,pages_json,source,state,stage,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)", (upload_id,kid_id,digest,idempotency_key,references[0],mime,_json(references[1:]),source,"pending","extraction",now,now))
-                connection.execute('UPDATE homework_uploads SET stored_bytes=? WHERE id=?', (stored_bytes, upload_id))
+                connection.execute('UPDATE homework_uploads SET stored_bytes=?,sent_by=? WHERE id=?', (stored_bytes, getattr(expected_session, 'mode', None), upload_id))
             _note_request(connection,kid_id,upload_id,digest,idempotency_key,now)
         if existing:
             cleanup_references(security, references)
@@ -336,6 +336,8 @@ async def resume_upload(security, kid_id, upload_id, *, extractor, expected_sess
         if not isinstance(exc,ExtractionError):
             # Unexpected exceptions remain a generic recoverable processing failure.
             pass
+    from backend.lessons import after_upload
+    after_upload.start(security,kid_id,upload_id)   # once checked: its lesson and its game, whoever sent the page in
     return upload_view(security,kid_id,upload_id,expected_session=expected_session)
 
 

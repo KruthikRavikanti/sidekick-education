@@ -7,6 +7,7 @@ import { BookOpen, ChevronLeft, MessageCircle, Play, Users } from "lucide-react"
 import { AccountShell, Avatar } from "./account-ui";
 import { RequireMode, useAccountSession } from "./account-session";
 import { KeepPracticing, startNextGame } from "./keep-practicing";
+import { PageAdded } from "./page-added";
 import { PracticeCard, SentPuzzles, usePracticeHome } from "./practice/home";
 import { WorksheetReader } from "./worksheet-reader";
 import { finishTour } from "./tour";
@@ -68,6 +69,7 @@ function KidContent() {
       </section>
       <KeepPracticing />
       <div className="kid-actions">
+        <PageAdded />
         <SentPuzzles home={puzzles} />
         <Link
           className="kid-action-card homework-action"

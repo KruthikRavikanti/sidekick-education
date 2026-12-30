@@ -10,8 +10,9 @@ export type LessonCard = {
 export type LessonSuggestionData = {
   enabled: boolean;
   state: "off" | "none" | "building" | "ready";
-  // Set while the page is still being read, so the card knows to look again.
-  reason: "analysis_pending" | "analysis_failed" | null;
+  // Why there is no lesson now. "analysis_pending": the page is still being read, look again. "daily_limit": today's
+  // lessons are used up, and this page's is kept for tomorrow. "nothing_to_teach": this page needs none.
+  reason: "analysis_pending" | "analysis_failed" | "daily_limit" | "nothing_to_teach" | null;
   lesson: LessonCard | null;
   canRequest: boolean;
 };
@@ -46,6 +47,20 @@ export type LessonHistoryItem = LessonCard & {
   minutesWatched: number;
   turns: number;
   firstTry: number;
+};
+// How many new lessons the family has left today. `tomorrow`: one of this child's is kept for the next day.
+export type LessonsToday = { limit: number; made: number; left: number; tomorrow: boolean };
+// The page a grown-up sent in, on the child's home, while there is something in it to do or on its way.
+export type AddedPage = {
+  uploadId: string;
+  state: "lesson" | "game" | "making" | "tomorrow";
+  lesson: { id: string; title: string } | null;
+};
+// What was made from one upload, on the parent's Work page.
+export type MadeFromUpload = {
+  name: string;
+  lesson: { state: "ready" | "making" | "tomorrow" | "none"; id: string | null; title: string | null; watched: boolean };
+  game: { state: "ready" | "making" | "none"; title: string | null; played: boolean };
 };
 // One of a child's lessons, for a parent to watch.
 export type ParentLessonView = LessonCard & {

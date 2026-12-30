@@ -182,17 +182,20 @@
 .poster{position:absolute;inset:0;z-index:10;background:var(--forest);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;transition:opacity .4s}
 .started .poster{opacity:0;pointer-events:none}.poster h1{font-size:clamp(32px,5vw,54px);line-height:1;color:var(--cream)}.poster p{font-size:19px}
 .go{display:inline-flex;align-items:center;gap:12px;min-height:72px;padding:0 36px 0 30px;border-radius:999px;background:var(--sun);color:var(--forest);font-family:Fredoka,sans-serif;font-weight:600;font-size:28px}
-.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:12px;background:var(--sand);border-radius:28px;padding:10px 14px;margin-top:14px}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--sand);border-radius:28px;padding:10px 14px;margin-top:14px}
 .pp{flex:none;width:56px;height:56px;border-radius:50%;background:var(--forest);color:var(--sand);display:grid;place-items:center}
 .pp.turn{width:auto;padding:0 20px;border-radius:999px;background:var(--sun);color:var(--forest);font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;animation:beat 1.2s ease-in-out infinite}
-.segs{flex:1 1 380px;min-width:0;display:flex;gap:8px}
-.seg{flex:1;min-width:0;background:none;padding:6px 0;min-height:48px;display:flex;flex-direction:column;justify-content:center;gap:6px;text-align:left}
+.segs{flex:1 1 380px;min-width:0;display:flex;gap:8px;margin:0 4px}
+.seg{flex:1;min-width:0;background:none;padding:8px 0;min-height:48px;display:flex;flex-direction:column;justify-content:flex-start;gap:6px;text-align:left}
 .bar{display:block;height:12px;border-radius:999px;background:#ddd2b8;overflow:hidden}.bar i{display:block;height:100%;width:0;border-radius:999px;background:var(--forest)}.seg.done .bar i{background:#7f9a2f}
-.lb{font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb{font-size:14px;line-height:1.15;font-weight:800;overflow:hidden}
 .seg.kid .lb::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--orange);margin-right:6px}
-.tog{flex:none;min-height:44px;padding:0 16px;border-radius:999px;background:var(--cream);font-weight:800;font-size:15px}.tog[aria-pressed="true"]{background:var(--forest);color:var(--sand)}
+.tog{flex:none;min-height:44px;padding:0 14px;border-radius:999px;background:var(--cream);font-weight:800;font-size:15px}.tog[aria-pressed="true"]{background:var(--forest);color:var(--sand)}
 .toast{background:var(--forest);color:var(--sand);border-radius:16px;padding:10px 16px;font-size:15px}
-@media (max-width:560px){.wrap{padding:12px 12px 20px}.board{padding:16px 14px;border-radius:28px}.lb{font-size:11px;white-space:normal;line-height:1.15;text-overflow:clip}.head{width:72px;height:72px}.head svg{width:56px;height:56px}.again{width:48px;height:48px}}
+@media (max-width:560px){.wrap{padding:12px 12px 20px}.board{padding:16px 14px;border-radius:28px}.lb{font-size:11px}.head{width:72px;height:72px}.head svg{width:56px;height:56px}.again{width:48px;height:48px}
+/* on a phone the buttons share the first row with Play, and the parts of the lesson take the row under them */
+.segs{order:9;flex-basis:100%;margin:0}.ctl{padding:10px 12px;gap:8px 6px;justify-content:space-between}.tog{padding:0 10px;font-size:14px}.pp.turn{padding:0 9px;font-size:15px}}
+@media (max-width:372px){.tog{padding:0 8px;font-size:13px}.pp.turn{padding:0 8px;font-size:14px}}
 
 svg .new,.sq{transform-box:fill-box;transform-origin:center}
 .clock .dig{margin-top:10px}

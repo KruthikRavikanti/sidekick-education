@@ -4,12 +4,16 @@ import json
 import secrets
 import uuid
 
-from .config import PROMPT_VERSION
+from backend.gap.config import CONFIG
+
+from .config import PROMPT_VERSION, LessonSettings
 from .frame import FRAME_VERSION
 
 JOB_LEASE_SECONDS = 20 * 60   # a build that needs a new kit piece can take ten minutes; past this it is taken as stuck
 RETRY_SECONDS = 10 * 60     # after the model, the voice or the robot could not be reached at all
 MAX_ATTEMPTS = 3
+TRIES_PER_LESSON = 2   # builds a family may start in a day for each lesson it may get, so pages that never work out cannot run up a bill
+WAITS = {'code': 'daily_limit'}   # on a queued build: today's lessons are used up, and this one is made as soon as a new day starts
 # What may be tried again. Anything else is a decision about the lesson itself, and trying again would most likely end the same way.
 TRANSIENT = {'provider_timeout', 'provider_unavailable', 'robot_unavailable', 'voice_unavailable', 'listener_unavailable', 'processing_failed', 'interrupted'}
 
@@ -66,6 +70,27 @@ def may_retry(job, now):
     return (decode(job['outcome_json'], {}) or {}).get('code') in TRANSIENT and now - job['updated_at'] >= RETRY_SECONDS
 
 
+def is_waiting(job):
+    """Whether this build is kept for the next day because the family's lessons for today are used up."""
+    return bool(job) and job['status'] == 'queued' and job['outcome_json'] == encode(WAITS)
+
+
+def hold(conn, kid_id, upload_id, now, practice_test_id=None):
+    """Keep this upload's (or practice set's) lesson for the next day. A child has one lesson waiting at most, the latest one asked
+    for, so a long evening of pages does not use up the next day too. Returns the job id, or None when it may not be built."""
+    job = job_for(conn, upload_id, now, practice_test_id)
+    if is_waiting(job):
+        return job['id']
+    if job and not may_retry(job, now):
+        return None
+    conn.execute("DELETE FROM lesson_jobs WHERE kid_id=? AND status='queued' AND outcome_json=? AND attempts=0", (kid_id, encode(WAITS)))
+    conn.execute("UPDATE lesson_jobs SET status='failed',outcome_json=?,updated_at=? WHERE kid_id=? AND status='queued' AND outcome_json=?", (encode({'code': 'interrupted'}), now, kid_id, encode(WAITS)))
+    job_id = enqueue(conn, kid_id, upload_id, now, practice_test_id)
+    if job_id:
+        conn.execute('UPDATE lesson_jobs SET outcome_json=? WHERE id=?', (encode(WAITS), job_id))
+    return job_id
+
+
 def enqueue(conn, kid_id, upload_id, now, practice_test_id=None):
     """Queue this upload's (or practice set's) lesson build. Returns the job id, or None when there is nothing to queue."""
     job = job_for(conn, upload_id, now, practice_test_id)
@@ -89,11 +114,15 @@ def record_none(conn, kid_id, upload_id, now, code):
 def claim_next(conn, now):
     for stale in conn.execute("SELECT upload_id,practice_test_id FROM lesson_jobs WHERE status='running' AND COALESCE(lease_until,0)<?", (now,)).fetchall():
         job_for(conn, stale['upload_id'], now, stale['practice_test_id'])
-    row = conn.execute("SELECT * FROM lesson_jobs WHERE status='queued' ORDER BY updated_at,id LIMIT 1").fetchone()
-    if not row:
-        return None
-    conn.execute("UPDATE lesson_jobs SET status='running',attempts=attempts+1,lease_until=?,updated_at=? WHERE id=? AND status='queued'", (now + JOB_LEASE_SECONDS, now, row['id']))
-    return row
+    for row in conn.execute("SELECT * FROM lesson_jobs WHERE status='queued' ORDER BY updated_at,id").fetchall():
+        if is_waiting(row):
+            family = conn.execute('SELECT account_id FROM kid_profiles WHERE id=?', (row['kid_id'],)).fetchone()['account_id']
+            if left_today(conn, family, now, practice=row['practice_test_id'] is not None) == 0:
+                continue   # its day has not come yet
+            conn.execute('UPDATE lesson_jobs SET outcome_json=NULL,created_at=? WHERE id=?', (now, row['id']))   # it counts on the day it is made
+        conn.execute("UPDATE lesson_jobs SET status='running',attempts=attempts+1,lease_until=?,updated_at=? WHERE id=? AND status='queued'", (now + JOB_LEASE_SECONDS, now, row['id']))
+        return row
+    return None
 
 
 def close_job(conn, job_id, now, status, *, lesson_id=None, outcome=None):
@@ -146,9 +175,33 @@ def save_kit_request(conn, now, upload_id, subskill_id, request, practice_test_i
                  (uid(), upload_id, practice_test_id, subskill_id, encode(request), now))
 
 
-def builds_since(conn, account_id, since, practice=False):
-    """How many lesson builds this family has started since `since` (only those from practice puzzles, with `practice`).
-    A page with nothing to teach costs nothing and is not counted."""
-    rows = conn.execute("""SELECT j.status,j.outcome_json FROM lesson_jobs j JOIN kid_profiles k ON k.id=j.kid_id
-        WHERE k.account_id=? AND j.created_at>=?""" + (' AND j.practice_test_id IS NOT NULL' if practice else ''), (account_id, since)).fetchall()
-    return sum(1 for row in rows if not (row['status'] == 'none' and (decode(row['outcome_json'], {}) or {}).get('code') == 'nothing_to_teach'))
+def today(conn, account_id, now, practice=False):
+    """This family's lesson builds since midnight (only those from practice puzzles, with `practice`), as (used, tries).
+
+    `used` counts against the family's lessons for the day: those made or being made. A build that did not work out gives its
+    place back, and a page with nothing to teach never took one. `tries` counts every time a build was started."""
+    rows = conn.execute("""SELECT j.status,j.outcome_json,j.attempts,j.created_at FROM lesson_jobs j JOIN kid_profiles k ON k.id=j.kid_id
+        WHERE k.account_id=? AND j.created_at>=?""" + (' AND j.practice_test_id IS NOT NULL' if practice else ''), (account_id, now - 26 * 3600)).fetchall()
+    day, used, tries = CONFIG.date(now), 0, 0
+    for row in rows:
+        code = (decode(row['outcome_json'], {}) or {}).get('code')
+        if CONFIG.date(row['created_at']) != day or is_waiting(row) or (row['status'] == 'none' and code in {'nothing_to_teach', 'upload_gone'}):
+            continue
+        used += row['status'] in {'queued', 'running', 'done'}
+        tries += max(1, row['attempts'])
+    return used, tries
+
+
+def left_today(conn, account_id, now, practice=False):
+    """How many more lessons this family can get today, or None when there is no limit. Practice puzzles have a smaller
+    share of the same day's lessons (backend/practice/followup.py)."""
+    limit = LessonSettings.from_env().builds_per_day
+    left = None
+    if limit:
+        used, tries = today(conn, account_id, now)
+        left = 0 if tries >= limit * TRIES_PER_LESSON else max(0, limit - used)
+    if practice:
+        from backend.practice.followup import LESSONS_PER_DAY
+        share = max(0, LESSONS_PER_DAY - today(conn, account_id, now, practice=True)[0])
+        left = share if left is None else min(left, share)
+    return left
