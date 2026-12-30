@@ -7,6 +7,7 @@ import { api } from "@/lib/account-api";
 import { PRACTICE } from "@/lib/kid-links";
 import type { LessonSuggestionData } from "@/lib/lesson-types";
 import { useAccountSession } from "./account-session";
+import { soundOn } from "./practice/sound";
 
 type LessonSuggestionProps = {
   uploadId: string;
@@ -82,7 +83,9 @@ function LessonSuggestionContent({ uploadId, initial }: LessonSuggestionProps) {
           <h2>{suggestion.lesson.title}</h2>
           <p>
             About {suggestion.lesson.minutes}{" "}
-            {suggestion.lesson.minutes === 1 ? "minute" : "minutes"}. Turn your sound on.
+            {suggestion.lesson.minutes === 1 ? "minute" : "minutes"}.
+            {/* Not said to a child who turned the sound off: the words show then. */}
+            {soundOn() ? " Turn your sound on." : null}
           </p>
           <div className="lesson-suggestion-actions">
             <Link
