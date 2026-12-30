@@ -115,12 +115,10 @@ def test_needs_support_comes_first_then_least_practiced_then_newest_and_only_thr
     for skill in [FRACTIONS, *OTHERS]:
         store_for(security_context, skill)
     seen_only(security_context, child, OTHERS[2])           # oldest: seen, could not be graded
-    security_context.clock.advance(60)
-    upload(security_context, child, FRACTIONS)               # needs support
-    security_context.clock.advance(60)
-    upload(security_context, child, OTHERS[0])               # needs support
-    security_context.clock.advance(60)
-    upload(security_context, child, OTHERS[1])               # needs support, newest
+    for skill in (FRACTIONS, OTHERS[0], OTHERS[1]):          # need support, the last one newest
+        for _ in range(2):
+            security_context.clock.advance(30)
+            upload(security_context, child, skill)
     order = [item['targetSkill']['id'] for item in practice(client)['items']]
     assert order == [OTHERS[1], OTHERS[0], FRACTIONS]        # newest first; the seen-only skill waits for a place
 
@@ -141,6 +139,7 @@ def test_needs_support_comes_first_then_least_practiced_then_newest_and_only_thr
 
 def test_a_gap_closed_by_newer_work_leaves_the_list_and_switching_games_off_empties_it(family, security_context, games_on, monkeypatch):
     child, client = family
+    upload(security_context, child)
     upload(security_context, child)
     store(security_context, status='approved')
     assert len(practice(client)['items']) == 1

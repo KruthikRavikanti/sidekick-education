@@ -67,21 +67,22 @@ def outcome(test, rows):
 
 def events(conn, kid_id, subskill_id):
     """Answers from finished sets, as the skill rules read work: a set counts like one upload, on the day it was finished.
-    A question counts the first time it is answered, and "I haven't learned this yet" counts for nothing."""
-    return [dict(source='practice_test', eligible=True, correctness='correct' if row['result'] == 'right' else 'incorrect',
+    "I haven't learned this yet" is passed on as itself: it is never a wrong answer, and never nothing."""
+    said = dict(right='correct', wrong='incorrect')
+    return [dict(source='practice_test', eligible=True, correctness=said.get(row['result'], 'not_learned'),
                  fingerprint=f"practice:{row['question_id']}", group=f"practice:{row['test_id']}", created_at=row['finished_at'])
             for row in conn.execute("""SELECT a.question_id,a.result,a.test_id,t.finished_at FROM practice_answers a
-                JOIN practice_tests t ON t.id=a.test_id WHERE t.kid_id=? AND t.state='finished' AND a.skill_id=? AND a.result!='not_learned'
+                JOIN practice_tests t ON t.id=a.test_id WHERE t.kid_id=? AND t.state='finished' AND a.skill_id=?
                 ORDER BY t.finished_at,a.test_id,a.position""", (kid_id, subskill_id))]
 
 
 def evidence(conn, kid_id):
     """For the parent's skill map: every finished set that asked about a skill, newest first, by skill."""
     found = {}
-    for row in conn.execute("""SELECT a.skill_id,t.id,t.finished_at,SUM(a.result='right') AS got,COUNT(*) AS asked FROM practice_answers a
-            JOIN practice_tests t ON t.id=a.test_id WHERE t.kid_id=? AND t.state='finished' AND a.result!='not_learned'
+    for row in conn.execute("""SELECT a.skill_id,t.id,t.finished_at,SUM(a.result='right') AS got,COUNT(*) AS asked,SUM(a.result='not_learned') AS unlearned FROM practice_answers a
+            JOIN practice_tests t ON t.id=a.test_id WHERE t.kid_id=? AND t.state='finished'
             GROUP BY a.skill_id,t.id ORDER BY t.finished_at DESC,t.id""", (kid_id,)):
-        found.setdefault(row['skill_id'], []).append(dict(testId=row['id'], at=row['finished_at'], right=row['got'], asked=row['asked']))
+        found.setdefault(row['skill_id'], []).append(dict(testId=row['id'], at=row['finished_at'], right=row['got'], asked=row['asked'], notLearned=row['unlearned']))
     return found
 
 
@@ -228,9 +229,10 @@ def findings(conn, kid_id, test_id):
 # ------------------------------------------------------------------ checking again
 
 def try_again(conn, security, kid_id):
-    """The topic to try again: from the day after a finished set, while its focus skill still needs support. The newest one."""
+    """The topic to try again, from the day after a finished set: one whose skill needs support, newest first, and after
+    those one with a lone miss to check again."""
     from backend.gap.service import skill_state
-    today, seen = CONFIG.date(security.clock.now()), set()
+    today, seen, later = CONFIG.date(security.clock.now()), set(), None
     for test in conn.execute("SELECT * FROM practice_tests WHERE kid_id=? AND state='finished' AND focus_skill_id IS NOT NULL ORDER BY finished_at DESC,id LIMIT 60", (kid_id,)).fetchall():
         skill = test['focus_skill_id']
         if skill in seen or skill not in bank.skills():
@@ -240,6 +242,9 @@ def try_again(conn, security, kid_id):
             WHERE t.kid_id=? AND t.state='finished' AND a.skill_id=?""", (kid_id, skill)).fetchone()[0]
         if last is None or CONFIG.date(last) >= today:
             continue
-        if skill_state(conn, kid_id, skill)['status'] == 'needs_support':
-            return bank.topics()[bank.skills()[skill]['topic']]
-    return None
+        status, topic = skill_state(conn, kid_id, skill)['status'], bank.topics()[bank.skills()[skill]['topic']]
+        if status == 'needs_support':
+            return topic
+        if status == 'check_again':
+            later = later or topic
+    return later

@@ -349,9 +349,9 @@ def parent_test(security, kid_id, test_id, active):
             play = followup.game(conn, test)
             played = conn.execute("SELECT MAX(completed_at) FROM game_runs WHERE kid_id=? AND subskill_id=? AND status='completed' AND started_at>=?",
                                   (kid_id, play['skillId'], test['finished_at'])).fetchone()[0] if play else None
-            doing = dict(skills=[dict(id=skill, name=bank.skills()[skill]['name'], status=states[skill]) for skill in result['missed'] if skill == focus or states[skill] == 'needs_support'],
+            doing = dict(skills=[dict(id=skill, name=bank.skills()[skill]['name'], status=states[skill]) for skill in result['missed'] if skill == focus or states[skill] in ('needs_support', 'check_again', 'new_to_them')],
                          lesson=dict(state=made['state'], id=made['row']['id'] if made['row'] else None, watchedAt=watched) if made else None,
                          game=dict(title=play['title'], playedAt=played) if play else None,
-                         checkAgainAt=test['finished_at'] + followup.DAY if states[focus] == 'needs_support' else None)
+                         checkAgainAt=test['finished_at'] + followup.DAY if states[focus] in ('needs_support', 'check_again') else None)
         return dict(id=test_id, name=name, title=_title(test, True), kind=test['kind'], score=test['score'], total=SIZE, finishedAt=test['finished_at'],
                     sentByParent=bool(test['sent_by_parent']), topics=lines if test['kind'] != 'topic' else [], doing=doing, answers=_answer_rows(conn, test_id))

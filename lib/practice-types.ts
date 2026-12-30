@@ -89,7 +89,7 @@ export type ParentTest = {
   topics: { topic: string; right: number; asked: number }[];
   // Left out when nothing was missed.
   doing: {
-    skills: { id: string; name: string; status: "needs_support" | "on_track" | "unassessed" }[];
+    skills: { id: string; name: string; status: import("./learning-types").LearningStatus }[];
     lesson: { state: "building" | "ready" | "failed"; id: string | null; watchedAt: number | null } | null;
     game: { title: string; playedAt: number | null } | null;
     checkAgainAt: number | null;

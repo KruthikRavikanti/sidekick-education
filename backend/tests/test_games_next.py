@@ -103,7 +103,7 @@ def test_skips_on_track_work_and_uses_existing_gap_status(family, security_conte
     child, client = family
     for skill in MATH[:2]:
         store_for(security_context, skill)
-    add_upload(security_context, child, ['correct'], skill=MATH[0])
+    add_upload(security_context, child, ['correct', 'correct'], skill=MATH[0])
     with security_context.db.transaction() as conn:
         assert skill_state(conn, child['id'], MATH[0])['status'] == 'on_track'
         # A stale persisted projection cannot override the current reducer.
@@ -151,7 +151,7 @@ def test_returns_ready_false_when_nothing_qualifies(family, security_context, ga
             with security_context.db.transaction() as conn:
                 conn.execute('UPDATE catalog_subskills SET active=0 WHERE id=?', (MATH[0],))
         else:
-            add_upload(security_context, child, ['correct'], skill=MATH[0])
+            add_upload(security_context, child, ['correct', 'correct'], skill=MATH[0])
     assert picked(client) == {'ready': False}
     with security_context.db.transaction() as conn:
         assert conn.execute('SELECT COUNT(*) FROM game_runs').fetchone()[0] == 0

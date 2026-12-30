@@ -4,23 +4,19 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { KidProfile } from "@/lib/account-types";
 import type { GameHistoryItem } from "@/lib/game-types";
-import type { LearningSkill } from "@/lib/learning-types";
+import type { LearningSkill, LearningStatus } from "@/lib/learning-types";
 import { parentLesson } from "@/lib/parent-links";
 import { outcome } from "./game-history";
 import { testDay } from "./practice/parent-tests";
 
-export const learningLabels = {
-  unassessed: "Not enough evidence",
-  on_track: "On track",
-  needs_support: "Needs support",
-};
-
 // How one dot is drawn. A skill that showed up in uploaded work but could not be judged yet
 // ("seen") looks different from one that has not shown up at all.
-type Tone = "needs_support" | "on_track" | "seen" | "unseen";
-const TONES: Tone[] = ["needs_support", "on_track", "seen", "unseen"];
+type Tone = Exclude<LearningStatus, "unassessed"> | "seen" | "unseen";
+const TONES: Tone[] = ["needs_support", "check_again", "new_to_them", "on_track", "seen", "unseen"];
 const LEGEND: Record<Tone, string> = {
   needs_support: "Needs support",
+  check_again: "Check again",
+  new_to_them: "New to them",
   on_track: "On track",
   seen: "Seen, not enough to say yet",
   unseen: "Not seen yet",
@@ -51,24 +47,13 @@ function plural(count: number, one: string, many: string) {
   return `${count} ${count === 1 ? one : many}`;
 }
 
-function evidenceLine(value: unknown): string {
-  if (typeof value === "string") return value;
-  if (value && typeof value === "object") {
-    const row = value as Record<string, unknown>;
-    if (row.question)
-      return `${row.question}: ${row.correctness || "ungraded"}${row.eligible === false ? " (not used for assessment)" : ""}`;
-    const label = String(
-      row.name ||
-        row.subskill ||
-        row.explanation ||
-        row.reason ||
-        row.subskillId ||
-        row.subskill_id ||
-        "Learning observation",
-    );
-    return row.outcome ? `${label}: ${row.outcome}` : label;
-  }
-  return String(value ?? "");
+const ANSWERED: Record<string, string> = { correct: "Right", incorrect: "Not right" };
+
+/** One question from uploaded work and how it went. null when the page had no words to show for it. */
+function evidenceLine(value: unknown): { question: string; answer: string } | null {
+  const row = (value ?? {}) as { question?: unknown; correctness?: unknown };
+  if (typeof row.question !== "string" || !row.question.trim()) return null;
+  return { question: row.question.trim(), answer: ANSWERED[String(row.correctness)] ?? "Not checked" };
 }
 
 function buildAreas(skills: LearningSkill[]): Area[] {
@@ -85,7 +70,7 @@ function buildAreas(skills: LearningSkill[]): Area[] {
         name,
         subject: skill.subject,
         skills: [],
-        counts: { needs_support: 0, on_track: 0, seen: 0, unseen: 0 },
+        counts: { needs_support: 0, check_again: 0, new_to_them: 0, on_track: 0, seen: 0, unseen: 0 },
       };
       byKey.set(key, area);
     }
@@ -107,6 +92,8 @@ function areaNote(area: Area) {
     parts.push(
       `${area.counts.needs_support} ${area.counts.needs_support === 1 ? "needs" : "need"} support`,
     );
+  if (area.counts.check_again) parts.push(`${area.counts.check_again} to check again`);
+  if (area.counts.new_to_them) parts.push(`${area.counts.new_to_them} new to them`);
   if (area.counts.on_track) parts.push(`${area.counts.on_track} on track`);
   if (area.counts.seen) parts.push(`${area.counts.seen} seen`);
   return parts.join(" · ");
@@ -114,12 +101,16 @@ function areaNote(area: Area) {
 
 // Why a skill has its status when that is not plain from the uploaded evidence alone. A gap closes only
 // after the skill is shown on two different days, so a skill that needs support says how far along it is.
-function reason(skill: LearningSkill) {
+function reason(skill: LearningSkill, name: string) {
   const needed = skill.shownDaysNeeded ?? 2;
+  if (skill.status === "check_again")
+    return `${name} missed one of these. It could be a slip, so this isn’t marked as a gap. It clears as ${name} gets more of these right.`;
+  if (skill.status === "new_to_them")
+    return `${name} said “I haven’t learned this yet.” That’s okay. A short lesson or the tip below is a good first step.`;
   if (skill.status === "needs_support") {
     const shown = skill.shownDays ?? 0;
     return shown > 0
-      ? `Since the wrong answer, shown right on ${shown} of the ${needed} different days it takes to be back on track.`
+      ? `Shown right on ${shown} of the ${needed} different days it takes to be back on track.`
       : null;
   }
   if (skill.status !== "on_track") return null;
@@ -154,17 +145,18 @@ function SkillCard({
     (game) => game.targetSkill?.id === (skill.subskillId || skill.id),
   );
   const open = shown !== "unseen";
-  const why = reason(skill);
+  const why = reason(skill, name);
   const tests = skill.practiceTests ?? [];
   // The newest miss came from a practice test: say which one, instead of what an older page showed.
   const noticed = skill.practiceNoticed
-    ? `On a practice test on ${testDay(skill.practiceNoticed.at)}, ${name} got ${skill.practiceNoticed.right} of ${skill.practiceNoticed.asked} right.`
+    ? `On a practice test on ${testDay(skill.practiceNoticed.at)}, ${name} got ${skill.practiceNoticed.right} of ${skill.practiceNoticed.asked} right${skill.practiceNoticed.notLearned ? ` and said ${skill.practiceNoticed.notLearned} ${skill.practiceNoticed.notLearned === 1 ? "was" : "were"} new` : ""}.`
     : skill.observedPattern;
-  const based = tests.length + (skill.evidence?.length ?? 0);
+  const worked = (skill.evidence ?? []).map(evidenceLine).filter((line) => line !== null);
+  const based = tests.length + worked.length;
   return (
     <article className={`skill-card skill-card-${skill.status}`} data-skill={skill.id}>
       <span className={`skill-status skill-${skill.status}`}>
-        {shown === "seen" ? LEGEND.seen : learningLabels[skill.status]}
+        {LEGEND[shown]}
       </span>
       <h4>{skill.name}</h4>
       <code>{skill.commonCoreCode}</code>
@@ -175,7 +167,9 @@ function SkillCard({
               <h5>
                 {skill.status === "on_track"
                   ? "Why it is on track"
-                  : "On the way back"}
+                  : skill.status === "needs_support"
+                    ? "On the way back"
+                    : "What this means"}
               </h5>
               <p>{why}</p>
             </div>
@@ -231,11 +225,14 @@ function SkillCard({
                 <p key={test.testId}>
                   <button type="button" className="skill-test-link" onClick={() => onTest(test.testId)}>
                     Practice test, {testDay(test.at)}: {test.right} of {test.asked} right
+                    {test.notLearned ? `, ${test.notLearned} new to them` : ""}
                   </button>
                 </p>
               ))}
-              {(skill.evidence ?? []).map((event, index) => (
-                <p key={index}>{evidenceLine(event)}</p>
+              {worked.map((line, index) => (
+                <p key={index}>
+                  {line.question} <strong>{line.answer}</strong>
+                </p>
               ))}
             </details>
           )}
@@ -265,13 +262,13 @@ export function SkillMap({
 }) {
   const areas = useMemo(() => buildAreas(skills), [skills]);
   const totals = useMemo(() => {
-    const counts = { needs_support: 0, on_track: 0, unassessed: 0 };
+    const counts = { needs_support: 0, check_again: 0, new_to_them: 0, on_track: 0, unassessed: 0 };
     for (const skill of skills) counts[skill.status] += 1;
     return counts;
   }, [skills]);
   // Open on the area that has something to say, if any does.
   const first = useMemo(() => {
-    for (const wanted of ["needs_support", "on_track", "seen"] as const)
+    for (const wanted of ["needs_support", "check_again", "new_to_them", "on_track", "seen"] as const)
       for (const subject of SUBJECTS) {
         const found = areas.find(
           (area) => area.subject === subject.key && area.counts[wanted] > 0,
@@ -329,12 +326,24 @@ export function SkillMap({
             </dt>
             <dd>{totals.needs_support}</dd>
           </div>
+          {totals.check_again > 0 && (
+            <div className="portal-stat">
+              <dt>to check again</dt>
+              <dd>{totals.check_again}</dd>
+            </div>
+          )}
+          {totals.new_to_them > 0 && (
+            <div className="portal-stat">
+              <dt>new to them</dt>
+              <dd>{totals.new_to_them}</dd>
+            </div>
+          )}
           <div className="portal-stat portal-stat-track">
             <dt>on track</dt>
             <dd>{totals.on_track}</dd>
           </div>
           <div className="portal-stat">
-            <dt>not enough evidence yet</dt>
+            <dt>not enough to say yet</dt>
             <dd>{totals.unassessed}</dd>
           </div>
         </dl>

@@ -12,7 +12,7 @@ import { AnswerRow } from "./results";
 
 export const testDay = (value: number) => new Date(value * 1000).toLocaleDateString("en-US", { month: "short", day: "numeric" });
 
-const STATUS = { needs_support: "Needs support", on_track: "On track now", unassessed: "New to them" };
+const STATUS = { needs_support: "Needs support", check_again: "Check again", new_to_them: "New to them", on_track: "On track now", unassessed: "Not enough to say yet" };
 
 function OneTest({ kidId, testId, onBack, onSkill, onGames }: {
   kidId: string;
@@ -87,7 +87,7 @@ function OneTest({ kidId, testId, onBack, onSkill, onGames }: {
                     ) : null}
                     {doing.checkAgainAt ? (
                       <div>
-                        <dt>Check again</dt>
+                        <dt>Next try</dt>
                         <dd>From {testDay(doing.checkAgainAt)}</dd>
                       </div>
                     ) : null}

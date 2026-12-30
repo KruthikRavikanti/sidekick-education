@@ -141,35 +141,39 @@ The parent portal is built around a **skill map**: one dot for every skill in th
 
 | Page | What it shows |
 | --- | --- |
-| **Skill map** | The dots, a count of skills that need support, are on track, or have too little evidence, and a search by skill name or Common Core code. Picking an area lists its skills: what was noticed in the work, something to try at home, the game played for that skill, and the uploaded evidence. |
+| **Skill map** | The dots, a count of skills that need support, need checking again, are new to the child, are on track, or have too little to say yet, and a search by skill name or Common Core code. Picking an area lists its skills: what was noticed in the work, something to try at home, the game played for that skill, and the uploaded evidence. |
 | **Work** | Questions read, correct answers, and questions not graded yet, followed by the five newest uploads (older ones behind **Show older uploads**). **View work** opens an upload right under its row, with a one-line count of correct, not correct, and not checked answers, and **Hide work** folds it away. |
 | **Lessons** | Lessons made for the child, where each came from, and how it was watched. |
 | **Tests** | Send the child 10 practice puzzles on any unit, take them back, and read every finished practice test. See [Practice puzzles](#practice-puzzles). |
 | **Games** | Games finished and how the last round went. Reviewers also get a **Review games** link here and in the side panel. |
 | **Family and settings** | Child profiles, the parent PIN, the password, and log out. |
 
-The map draws a dot in one of four ways: needs support, on track, seen in uploaded work but not enough to say yet, and not seen yet. The first three come from the statuses below; the last two are both `unassessed`, told apart by whether any uploaded question pointed at the skill.
+The map draws a dot in one of six ways: needs support, check again, new to them, on track, seen but not enough to say yet, and not seen yet. The first four come from the statuses below; the last two are both `unassessed`, told apart by whether any uploaded question or practice puzzle pointed at the skill.
 
 ### How a skill's status moves
 
 | Status | Meaning |
 | --- | --- |
-| `unassessed` | There is not enough reliable student work evidence to summarize the skill. |
-| `on_track` | Uploaded work on the skill is right, or games on it were done well without hints. A skill that needed support gets here only after the skill is shown on two different days. |
-| `needs_support` | Uploaded work on the skill has a confidently graded, eligible incorrect response, and the skill has not yet been shown on two different days since. This is a student work observation, not a confirmed diagnostic result. |
+| `unassessed` | There is not enough reliable student work evidence to summarize the skill. One right answer alone is not enough. |
+| `on_track` | Two or more right answers since the latest miss, or games on it done well without hints. A skill that needed support gets here only after it is shown on two different days. |
+| `check_again` | One lone miss. It could be a slip, so it is not marked as a gap. More right answers, or one game done well, clear it. |
+| `new_to_them` | The child tapped "I haven't learned this yet" more often than they got it right. Never a wrong answer. |
+| `needs_support` | A pattern: two wrong answers together, or a wrong answer in two pages or sets running. This is a student work observation, not a confirmed diagnostic result. |
 
 The rules live in [`backend/gap/reducer.py`](backend/gap/reducer.py) and walk one timeline, oldest first:
 
-- **Uploaded work, one upload at a time.** An upload with an incorrect response marks the skill `needs_support`. With no gap open, one correct response is enough for `on_track`.
-- **Closing a gap takes repeated mastery.** After the latest incorrect work, the skill has to be shown on **two different days** (`success_days_to_close_gap`). A day counts when it has a game done well without hints or a later upload with at least two correct responses and none incorrect. One game done well, or one clean page, is never enough, however good: a game today and a clean page tomorrow close it, two games today do not. Correct answers on the same page as the incorrect one never count. The skill card shows the progress ("shown right on 1 of the 2 different days").
+- **Uploaded work, one upload at a time.** Two misses in an upload (`misses_for_support`), or one miss in two uploads running, mark the skill `needs_support`. A single miss is `check_again`. Fewer than one miss in five on the skill (`support_share`) is a slip on a long page, and the page counts as right work. With no gap open, two right answers since the latest miss (`correct_for_on_track`) are enough for `on_track`.
+- **Closing a gap takes repeated mastery.** After the work that marked it, the skill has to be shown on **two different days** (`success_days_to_close_gap`). A day counts when it has a game done well without hints or two right answers with no miss between them. One game done well, or one clean page, is never enough, however good: a game today and a clean page tomorrow close it, two games today do not. Correct answers on the same page as the incorrect ones never count. A lone slip along the way neither counts nor starts it over. The skill card shows the progress ("shown right on 1 of the 2 different days").
 - **Games done well without hints.** A finished game counts when its last, unaided round was solved on the first try with no hint in any unaided round (hints in the guided rounds are the game coaching and do not count against it). With no gap open, games done well on two different days show the skill `on_track`. Play never marks `needs_support`, and adds no evidence rows of its own.
-- **Newer incorrect work reopens a gap** and starts the count again, and play or work from before it stops counting.
-- **Practice puzzles count like uploads.** A finished set of 10 is one group, on the day it was finished: a miss marks the skill (`practice_errors_for_support`), and two right with none wrong is a day toward closing a gap. "I haven't learned this yet" counts for nothing.
-- The same question counts once, the first time it is seen, so sending the same page again changes nothing.
+- **A new pattern reopens a gap** and starts the count again, and play or work from before it stops counting.
+- **Practice puzzles count like uploads.** A finished set of 10 is one group, on the day it was finished. The bank has two to four sets for each topic, so a puzzle met again on a later day counts again.
+- The same homework question counts once, the first time it is seen, so sending the same page again changes nothing.
+
+These numbers were picked with simulated children answering the real question bank. A child who knows everything and slips on 1 question in 20 gets a false `needs_support` on 0.2 skills after five sets, down from 2.2 when one miss was enough, and a real gap is still marked after one topic set 9 times in 10 (the rest show `check_again`).
 
 The parent's skill card says why a skill is on track when that is not plain from the uploaded evidence (a gap that newer work closed, or play). Game results come from the child's browser. Requiring the unaided round, two different days, and letting newer uploaded work win is what keeps one lucky or tampered result from deciding a status.
 
-`backend/gap/config.json` contains the application timezone, the mapping confidence threshold, the number of incorrect responses in an upload needed for a support observation (`homework_errors_for_support`), the same for a finished set of practice puzzles (`practice_errors_for_support`), the correct responses a later upload needs to count as a day toward closing a gap (`correct_to_close_gap`), the different days a gap needs before it closes (`success_days_to_close_gap`), and the number of different days of strong play that show an untouched skill on track (`strong_plays_for_on_track`).
+`backend/gap/config.json` contains the application timezone, the mapping confidence threshold, and the numbers named above.
 
 A repeated upload of the same question does not create a second observation. Ungraded or unmapped outcomes remain available for review without affecting skill states. The dashboard includes the source student work and any observed error pattern, parent explanation, and home tip. It does not initiate diagnostic checks, prerequisite quizzes, practice sessions, or scheduled rechecks. Student work alone does not award mastery.
 
@@ -181,7 +185,7 @@ The earlier check, practice and adult-review workflow is gone, along with its ro
 
 A child with no homework to upload taps **Let's practice from our question bank** on their home, picks a grade and a topic, and gets 10 hands-on puzzles to drag, sort, match and build. It covers kindergarten to grade 7 math: 214 topics, 66 units and 10,188 questions. **Find my spot** asks 10 mixed puzzles and names the topic to learn next. A parent can send 10 puzzles on any unit from the **Tests** page. Kid screens say puzzles, never test or quiz, and never show right or wrong before the end.
 
-**It feeds what is already there.** A finished set counts for the child's skills like one upload (`backend/gap/reducer.py`). Each set has one **focus skill**, the one missed most: its game is offered on the results page and in Keep practicing, a guided lesson is made from a puzzle the child got wrong on it, and from the next day the home card says "Try {topic} again" until the skill no longer needs support.
+**It feeds what is already there.** A finished set counts for the child's skills like one upload (`backend/gap/reducer.py`). Each set has one **focus skill**, the one missed most: its game is offered on the results page and in Keep practicing, a guided lesson is made from a puzzle the child got wrong on it, and from the next day the home card says "Try {topic} again" until the skill no longer needs support (or, after those, needs checking again).
 
 **The question bank** is plain JSON in `backend/practice/data/`: one file for each topic and unit, read when it is needed, with nothing to import. `topics.json` has the grades, units and topics in teaching order, `find-my-spot.json` the topics to ask from each starting point, and `lesson-starters.json` plain problems a lesson can work out from the start. Question ids never change, and a finished set keeps its own copy of every question, so a wrong question can be fixed at any time or taken out of new sets with `"off": true`. The pictures are in `public/practice/pictures/`. `backend/tests/test_practice.py` checks every question in the bank.
 
@@ -216,7 +220,7 @@ The child sees a card with the game for that skill and taps **Play**. If the ski
 
 A child does not need a new upload to play again.
 
-- **On the home screen**, a **Keep practicing** row offers up to three games (`GET /api/games/kid/practice`). They come from the skills the child's earlier uploads reliably pointed at, by the same rules as above. Skills that need support come first, the least practiced first, then the most recent work. A skill that is on track drops off the row. Only games a child may be offered appear, so the approval rule still holds.
+- **On the home screen**, a **Keep practicing** row offers up to three games (`GET /api/games/kid/practice`). They come from the skills the child's earlier uploads reliably pointed at, by the same rules as above. Skills that need support come first, then ones to check again, the least practiced first, then the most recent work. A skill that is on track drops off the row. Only games a child may be offered appear, so the approval rule still holds.
 - **After a game**, "All done" leads to a next step: **Play again**, **Next game** (the first game on the row for a different skill, when there is one), or **Done for today**.
 - A game starts from a skill with `POST /api/games/kid/start` and `subskillId` in place of `uploadId`. The skill has to come from that child's own uploads. A game left half played is picked up again instead of starting a second one.
 - The child is shown the game and never a status. "Needs support" is a parent's word.

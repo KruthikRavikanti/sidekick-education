@@ -161,7 +161,7 @@ def _pool(conn, security, kid_id, active):
 def practice(security, kid_id, active):
     """Up to three games to keep practicing, from earlier uploads, with no new upload needed.
 
-    Skills that need support come first, the least practiced first, then the most recent work.
+    Skills that need support come first, then ones with a lone miss, the least practiced first, then the most recent work.
     A skill that is on track drops off the list. The child is told the game, never the status.
     """
     settings = GameSettings.from_env()
@@ -180,7 +180,7 @@ def _practice_items(conn, security, kid_id, active, settings):
             continue
         version = library.playable(conn, target['subskill_id'], settings.require_approval, settings.premade)
         if version:
-            ranked.append((0 if state['status'] == 'needs_support' else 1, int(state.get('strong_plays') or 0), order, target, version))
+            ranked.append(({'needs_support': 0, 'check_again': 1}.get(state['status'], 2), int(state.get('strong_plays') or 0), order, target, version))
     ranked.sort(key=lambda item: item[:3])
     return [dict(targetSkill=skill_view(target), game=game_view(version)) for *_, target, version in ranked[:PRACTICE_LIMIT]]
 
