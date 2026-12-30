@@ -213,7 +213,7 @@ async def http_error_handler(request, exc):
 
 def prepare_image(data: bytes, mime: str) -> bytes:
     if not data:
-        raise ExtractionError("empty_file", "This image is empty. Please choose another photo.", 400)
+        raise ExtractionError("empty_file", "This photo didn’t open. Please choose another one.", 400)
     if len(data) > max_upload_bytes():
         raise ExtractionError("file_too_large", f"This file is too large. Choose a file under {max_upload_bytes() // (1024 * 1024)} MB.", 413)
     if mime not in MIME_FORMATS:
@@ -238,7 +238,7 @@ def prepare_image(data: bytes, mime: str) -> bytes:
                 normalized.save(out, format="PNG")
                 return out.getvalue()
     except (UnidentifiedImageError, OSError, ValueError, SyntaxError, RuntimeError, EOFError, Image.DecompressionBombError, Image.DecompressionBombWarning):
-        raise ExtractionError("invalid_image", "We couldn't open this photo. Use a clear, single-page JPG, PNG, WebP, HEIC, or HEIF image (up to 24 megapixels).", 400) from None
+        raise ExtractionError("invalid_image", "This photo didn’t open. Try taking a new one.", 400) from None
 
 
 def fixture_mode() -> bool:

@@ -45,7 +45,7 @@ def private_root(security):
 
 def file_path(security, reference):
     if not re.fullmatch(r"[a-f0-9]{48}", str(reference)):
-        raise ExtractionError("invalid_file_reference", "That worksheet file was not found.", 404)
+        raise ExtractionError("invalid_file_reference", "We don’t have this file any more. Please upload it again.", 404)
     return private_root(security) / reference
 
 
@@ -63,7 +63,7 @@ def read_bytes(security, reference):
     try:
         return path.read_bytes()
     except FileNotFoundError:
-        raise ExtractionError("file_not_found", "That worksheet file was not found. Upload it again.", 404) from None
+        raise ExtractionError("file_not_found", "We don’t have this file any more. Please upload it again.", 404) from None
 
 
 def cleanup_references(security, references):
@@ -145,11 +145,11 @@ def _render_pdf_isolated(data,options,timeout,first_page=False):
     worker.start(); send.close()
     try:
         if not receive.poll(timeout):
-            raise ExtractionError("pdf_timeout","This PDF took too long to render. Try a smaller PDF or a photo.",422)
+            raise ExtractionError("pdf_timeout","This PDF took too long to open. Try a smaller one, or a photo.",422)
         try:
             status,result=receive.recv()
         except (EOFError,OSError):
-            raise ExtractionError("invalid_pdf","This PDF could not be rendered safely. Try a photo.",400) from None
+            raise ExtractionError("invalid_pdf","This PDF didn’t open. Try a photo of the page instead.",400) from None
         if status != "ok":
             raise ExtractionError(*result)
         return result
@@ -183,7 +183,7 @@ def _pdf_worker(connection,data,options,first_page=False):
     except ExtractionError as exc:
         connection.send(("error",(exc.code,exc.message,exc.status)))
     except BaseException:
-        connection.send(("error",("invalid_pdf","This PDF could not be rendered safely. Try a photo.",400)))
+        connection.send(("error",("invalid_pdf","This PDF didn’t open. Try a photo of the page instead.",400)))
     finally:
         connection.close()
 
@@ -209,15 +209,15 @@ def _render_pdf(data,page_limit,pixel_limit,total_limit):
                 pixels = int(width * scale + 1) * int(height * scale + 1)
                 total += pixels
                 if pixels > pixel_limit or total > total_limit:
-                    raise ExtractionError("pdf_pixel_limit", "This PDF has too much image detail. Upload fewer or smaller pages.", 413)
+                    raise ExtractionError("pdf_pixel_limit", "This PDF is too big. Send fewer pages at a time.", 413)
                 pixmap = page.get_pixmap(matrix=fitz.Matrix(scale, scale), alpha=False, colorspace=fitz.csRGB)
                 pages.append(pixmap.tobytes("png"))
                 if sum(len(value) for value in pages) > 128*1024*1024:
-                    raise ExtractionError("pdf_pixel_limit","This PDF renders too much image data. Upload fewer pages.",413)
+                    raise ExtractionError("pdf_pixel_limit","This PDF is too big. Send fewer pages at a time.",413)
     except ExtractionError:
         raise
     except Exception:
-        raise ExtractionError("invalid_pdf", "This PDF could not be opened. Try a photo or another PDF.", 400) from None
+        raise ExtractionError("invalid_pdf", "This PDF didn’t open. Try a photo of the page instead.", 400) from None
     return pages
 
 
@@ -243,7 +243,7 @@ def _render_pdf_preview(data,page_limit,long_side=1400):
     except ExtractionError:
         raise
     except Exception:
-        raise ExtractionError("invalid_pdf", "This PDF could not be opened. Try a photo or another PDF.", 400) from None
+        raise ExtractionError("invalid_pdf", "This PDF didn’t open. Try a photo of the page instead.", 400) from None
 
 
 def content_hash(data):

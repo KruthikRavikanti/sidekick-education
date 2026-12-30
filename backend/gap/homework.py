@@ -46,7 +46,7 @@ def _owned_upload(security, connection, kid_id, upload_id, expected_session=None
     assert_scope(security, connection, kid_id, expected_session)
     row = connection.execute("SELECT * FROM homework_uploads WHERE id=? AND kid_id=?", (upload_id, kid_id)).fetchone()
     if not row:
-        raise AccountError("not_found", "That worksheet was not found.", 404)
+        raise AccountError("not_found", "That page was not found.", 404)
     return row
 
 
@@ -162,7 +162,7 @@ def _note_request(connection,kid_id,upload_id,digest,key,now):
 async def persist_ingest(security, kid_id: str, data: bytes, mime: str, *, extractor: Callable, expected_session=None, adapter=None, source="live", filename=None, idempotency_key=None, prepared_image=None, raise_extraction_errors=False, defer_processing=False):
     """Validate/store once, then resume checkpoints. Ownership never follows a changed profile."""
     if idempotency_key is not None and (len(idempotency_key) > 120 or not idempotency_key.strip()):
-        raise AccountError("invalid_idempotency_key", "Use a shorter worksheet request key.", 400)
+        raise AccountError("invalid_idempotency_key", "Something got mixed up. Please choose your page again.", 400)
     digest = content_hash(data)
     with security.db.transaction() as connection:
         profile = assert_scope(security, connection, kid_id, expected_session)
@@ -170,7 +170,7 @@ async def persist_ingest(security, kid_id: str, data: bytes, mime: str, *, extra
         if existing and existing["content_hash"] != digest:
             raise AccountError("idempotency_conflict", "Something got mixed up. Please choose your page again.", 409)
         if existing and existing["mime"] != mime:
-            raise ExtractionError("invalid_image","The file contents do not match the selected file type.",400)
+            raise ExtractionError("invalid_image","This file didn’t open. Try another photo or PDF.",400)
         existing_id = existing["id"] if existing else None
         if existing_id:
             _note_request(connection,kid_id,existing_id,digest,idempotency_key,security.clock.now())
@@ -250,13 +250,13 @@ async def resume_upload(security, kid_id, upload_id, *, extractor, expected_sess
     with security.db.transaction() as connection:
         row = _owned_upload(security, connection, kid_id, upload_id, expected_session)
         if row["stage"] == "deleting":
-            raise AccountError("not_found","That worksheet is being deleted.",404)
+            raise AccountError("not_found","That page was deleted.",404)
         if row["state"] == "completed":
             completed = True
         else:
             completed = False
             if row["state"] == "processing" and row["lease_until"] and row["lease_until"] > security.clock.now():
-                raise AccountError("upload_busy", "This worksheet is already being read. Check it again shortly.", 409)
+                raise AccountError("upload_busy", "This page is already being read. Look again in a minute.", 409)
             connection.execute("UPDATE homework_uploads SET state='processing',lease_token=?,lease_until=?,retry_count=retry_count+?,error_code=NULL,updated_at=? WHERE id=?", (lease,security.clock.now()+600,1 if row["state"] == "failed" else 0,security.clock.now(),upload_id))
         references = [row["file_ref"], *json.loads(row["pages_json"])]
         source = row["source"]
@@ -360,7 +360,7 @@ def release_interrupted(security):
 def _check_lease(security,connection,kid_id,upload_id,lease,expected_session):
     row = _owned_upload(security,connection,kid_id,upload_id,expected_session)
     if row["lease_token"] != lease:
-        raise AccountError("upload_busy", "This worksheet is being read in another request.", 409)
+        raise AccountError("upload_busy", "This page is already being read. Look again in a minute.", 409)
     connection.execute("UPDATE homework_uploads SET lease_until=? WHERE id=?", (security.clock.now()+600,upload_id))
 
 
