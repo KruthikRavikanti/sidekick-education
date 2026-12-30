@@ -1,5 +1,8 @@
+import type { Metadata } from "next";
 import { LessonPlayer } from "@/components/lesson-player";
 import { requireAccount } from "@/lib/server-account";
+
+export const metadata: Metadata = { title: "Lesson" };
 
 export default async function LessonPage({
   params,
