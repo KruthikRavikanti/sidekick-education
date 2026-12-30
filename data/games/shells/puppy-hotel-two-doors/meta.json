@@ -1,0 +1,10 @@
+{
+  "subskillId": "K.OA.A.2-1",
+  "title": "Puppy Hotel: Two Doors",
+  "emoji": "🐶",
+  "premise": "Pups check in at the front door and go home by the back door. Who sleeps here tonight?",
+  "idea": "The story is a strip of pictures: six pups sleep here, three go home by car. The child opens the front door, and three pups run in, or the back door, and three run out. That choice is the math. Then the shutters close and the child lights one window for every pup in bed. In the morning light the story turns out as it was: butterflies sit in the beds nobody needed, or two eyes blink in a dark window. The same six and three come back in a story with the arrow the other way.",
+  "author": "Claude (shell)",
+  "shell": "puppyhotel",
+  "mistake": "wrong_math_for_the_story"
+}

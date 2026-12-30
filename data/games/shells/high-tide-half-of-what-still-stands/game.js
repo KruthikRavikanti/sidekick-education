@@ -20,7 +20,7 @@ Sidekick.game(Sidekick.shell({
     ] }
   ],
   spares: [
-    { tide: 12, eat: [2, 2], trap: 0 },
+    { tide: 16, eat: [2, 4], trap: 4 },
     { tide: 10, eat: [2, 5], trap: 3 },
     { small: 4, big: 10, eat: 2, hint: "How many blocks does the small wall have?" },
     { small: 6, big: 9, eat: 3, hint: "How many blocks does the small wall have?" },

@@ -113,7 +113,7 @@
             }
             s += owl(88, 48, 0.800, done ? (run && run.k > 0.9 ? 'wow' : 'look') : seen ? 'wow' : 'look', Math.min(5, specs)); if (done && X.solo) s += D.pic(X.pick(), 20, 38, 14, 'class="k-pop"'); V.set(s);
           },
-          point: function () { if (fix && !d.near) return [60, 116]; if ((X.teach < 1 && !X.help) || d.n === r.ans || (X.teach < 2 && !X.help && r.kind === 'fix')) return null; return walk ? [WX + WL * d.n / r.n + 3, WY + 16] : [place(r.n - d.n + (d.n < r.ans ? -0.500 : 0.500)) + 2, (d.near ? Y1 + 14.400 : Y2) + 9]; },
+          point: function () { if (fix && !d.near) return [60, 116]; if ((X.teach < 1 && !X.help) || d.n === r.ans || (X.teach < 2 && !X.help && r.kind === 'fix')) return null; return walk ? [WX + WL * d.n / r.n + 5, WY - 1] : [place(r.n - d.n + (d.n < r.ans ? -0.500 : 0.500)) + 2, (d.near ? Y1 + 14.400 : Y2) + 9]; },
           miss: function () { meet(false); }, win: function () { meet(true); }
         };
         // Hoover shines his light: the tails slide together (or the twins sit where they are)

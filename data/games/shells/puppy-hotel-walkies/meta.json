@@ -1,0 +1,10 @@
+{
+  "subskillId": "1.OA.A.1-1",
+  "title": "Puppy Hotel: Walkies!",
+  "emoji": "🐶",
+  "premise": "Time for a walk! Some pups come, some pups go home. Pull out a leash with a collar for each one.",
+  "idea": "Three small pictures tell what happens in the garden, with numbers to 20 and no words. The bone calls pups in, the ball sends them off. Then everybody waits in the kennel, and the child pulls out a leash with one collar for every pup, ten red ones and then blue ones. With the other math a duck and a frog end up in the collars, or pups run around without one.",
+  "author": "Claude (shell)",
+  "shell": "puppyhotel",
+  "mistake": "wrong_math_for_the_story"
+}

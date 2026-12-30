@@ -296,7 +296,7 @@
      "fractions"
     ]
    },
-   "piece": {
+   "pieces": {
     "does": "Pull out copies of one uneven piece until they match the whole blanket, and so name it.",
     "keys": [
      "pieces",
@@ -317,30 +317,7 @@
      "fractions"
     ]
    },
-   "share": {
-    "does": "Unroll the blanket, count the small shares in all pieces and turn the name tag of one share.",
-    "keys": [
-     "part",
-     "cubs",
-     "trap"
-    ],
-    "actions": [
-     "slide",
-     "write"
-    ],
-    "models": [
-     "bar-model",
-     "fraction-pieces"
-    ],
-    "topics": [
-     "fractions",
-     "division"
-    ],
-    "numbers": [
-     "fractions"
-    ]
-   },
-   "cubs": {
+   "tiny": {
     "does": "Tuck cubs into a piece until each share is as wide as the ribbon.",
     "keys": [
      "part",
@@ -375,6 +352,29 @@
     ],
     "models": [
      "bar-model"
+    ],
+    "topics": [
+     "fractions",
+     "division"
+    ],
+    "numbers": [
+     "fractions"
+    ]
+   },
+   "cubs": {
+    "does": "Unroll the blanket, count the small shares in all pieces and turn the name tag of one share.",
+    "keys": [
+     "part",
+     "cubs",
+     "trap"
+    ],
+    "actions": [
+     "slide",
+     "write"
+    ],
+    "models": [
+     "bar-model",
+     "fraction-pieces"
     ],
     "topics": [
      "fractions",
@@ -1512,8 +1512,7 @@
    "addition",
    "subtraction",
    "comparing",
-   "multiplication",
-   "length"
+   "multiplication"
   ],
   "numbers": [
    "fractions",
@@ -1597,10 +1596,10 @@
      "mixed-numbers"
     ]
    },
-   "gap": {
+   "beside": {
     "does": "How much longer? Hang two vines side by side and make them even.",
     "keys": [
-     "gap",
+     "beside",
      "ask"
     ],
     "actions": [
@@ -2080,8 +2079,8 @@
    "theme": true
   },
   "kinds": {
-   "rule": {
-    "does": "Push the pans to how the scale will stand for two fractions, then the bags open.",
+   "scales": {
+    "does": "Push the pans to how the scale will stand for one or two pairs of fractions, then the bags open.",
     "keys": [
      "scales"
     ],
@@ -2092,26 +2091,6 @@
     "models": [
      "scale-balance",
      "bar-model"
-    ],
-    "topics": [
-     "equivalent-fractions",
-     "comparing"
-    ],
-    "numbers": [
-     "fractions"
-    ]
-   },
-   "docket": {
-    "does": "Two scales at once, each with two fractions to compare.",
-    "keys": [
-     "scales"
-    ],
-    "actions": [
-     "balance",
-     "aim"
-    ],
-    "models": [
-     "scale-balance"
     ],
     "topics": [
      "equivalent-fractions",
@@ -2204,6 +2183,145 @@
     "numbers": [
      "fractions",
      "mixed-numbers"
+    ]
+   }
+  }
+ },
+ "puppyhotel": {
+  "name": "Puppy Hotel",
+  "oneLine": "A strip of small pictures shows pups who come or go; the child acts it out and makes the number that fits.",
+  "actions": [
+   "drag",
+   "tap-each",
+   "slide",
+   "add-one"
+  ],
+  "models": [
+   "counters",
+   "ten-frame",
+   "part-whole"
+  ],
+  "topics": [
+   "word-problems",
+   "addition",
+   "subtraction",
+   "counting"
+  ],
+  "numbers": [
+   "to-10",
+   "to-20"
+  ],
+  "places": [
+   "animals",
+   "home",
+   "night"
+  ],
+  "moods": [
+   "cozy",
+   "silly"
+  ],
+  "tone": "playful",
+  "heroes": [
+   "puppies",
+   "a bellhop puppy"
+  ],
+  "things": [
+   "hotel with ten windows",
+   "door",
+   "kennel",
+   "leash with collars",
+   "stretch limo",
+   "blanket",
+   "basket"
+  ],
+  "shows": "What happens in the story decides the math: pups who come are put together, pups who go are taken away.",
+  "bestFor": "choosing add or take away for children who can not read yet",
+  "notFor": "numbers over 20, two-step stories, comparing, an answer of 0",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": true
+  },
+  "kinds": {
+   "doors": {
+    "does": "Open the front door or the back door as the pictures show, then light a window for every pup in bed.",
+    "keys": [
+     "kind",
+     "a",
+     "b",
+     "way",
+     "by",
+     "trap"
+    ],
+    "actions": [
+     "tap-each"
+    ],
+    "models": [
+     "ten-frame",
+     "counters"
+    ],
+    "topics": [
+     "word-problems",
+     "addition",
+     "subtraction"
+    ],
+    "numbers": [
+     "to-10"
+    ]
+   },
+   "walk": {
+    "does": "Call pups in with a bone or send them off with a ball, then pull out a leash with one collar each.",
+    "keys": [
+     "kind",
+     "a",
+     "b",
+     "way",
+     "by",
+     "trap"
+    ],
+    "actions": [
+     "drag",
+     "slide",
+     "add-one"
+    ],
+    "models": [
+     "ten-frame",
+     "counters"
+    ],
+    "topics": [
+     "word-problems",
+     "addition",
+     "subtraction"
+    ],
+    "numbers": [
+     "to-20"
+    ]
+   },
+   "limo": {
+    "does": "A limo with a hidden number: cover the pups who did not ride or bring pups back, then stretch it to fit.",
+    "keys": [
+     "kind",
+     "story",
+     "lobby",
+     "other",
+     "trap"
+    ],
+    "actions": [
+     "drag",
+     "slide",
+     "add-one"
+    ],
+    "models": [
+     "counters",
+     "part-whole"
+    ],
+    "topics": [
+     "word-problems",
+     "addition",
+     "subtraction"
+    ],
+    "numbers": [
+     "to-20"
     ]
    }
   }
@@ -2336,10 +2454,11 @@
      "mixed-numbers"
     ]
    },
-   "feast": {
-    "does": "Hand out one liter jugs until every knight has the same and all the soup is gone.",
+   "gulp": {
+    "does": "The dragon drinks some liters first, then the knights share the rest equally.",
     "keys": [
      "feast",
+     "gulp",
      "ask"
     ],
     "actions": [
@@ -2352,6 +2471,7 @@
     ],
     "topics": [
      "word-problems",
+     "subtraction",
      "division",
      "fractions"
     ],
@@ -2361,7 +2481,7 @@
      "to-10"
     ]
    },
-   "left": {
+   "drinks": {
     "does": "Each knight drinks some whole liters. See how much soup stays on the shelf.",
     "keys": [
      "feast",
@@ -2383,11 +2503,10 @@
      "to-10"
     ]
    },
-   "gulp": {
-    "does": "The dragon drinks some liters first, then the knights share the rest equally.",
+   "feast": {
+    "does": "Hand out one liter jugs until every knight has the same and all the soup is gone.",
     "keys": [
      "feast",
-     "gulp",
      "ask"
     ],
     "actions": [
@@ -2400,7 +2519,6 @@
     ],
     "topics": [
      "word-problems",
-     "subtraction",
      "division",
      "fractions"
     ],
@@ -3129,27 +3247,7 @@
    "theme": true
   },
   "kinds": {
-   "paint": {
-    "does": "Brush rings dark on the second tail until as much of it is dark as on the first.",
-    "keys": [
-     "paint"
-    ],
-    "actions": [
-     "paint"
-    ],
-    "models": [
-     "bar-model",
-     "fraction-pieces"
-    ],
-    "topics": [
-     "equivalent-fractions",
-     "fractions"
-    ],
-    "numbers": [
-     "fractions"
-    ]
-   },
-   "fix": {
+   "did": {
     "does": "The second tail is painted already. Slide it up to the first and fix it or leave it.",
     "keys": [
      "paint",
@@ -3166,6 +3264,26 @@
     "topics": [
      "equivalent-fractions",
      "comparing"
+    ],
+    "numbers": [
+     "fractions"
+    ]
+   },
+   "paint": {
+    "does": "Brush rings dark on the second tail until as much of it is dark as on the first.",
+    "keys": [
+     "paint"
+    ],
+    "actions": [
+     "paint"
+    ],
+    "models": [
+     "bar-model",
+     "fraction-pieces"
+    ],
+    "topics": [
+     "equivalent-fractions",
+     "fractions"
     ],
     "numbers": [
      "fractions"
@@ -3341,6 +3459,121 @@
      "equivalent-fractions"
     ],
     "numbers": [
+     "fractions"
+    ]
+   }
+  }
+ },
+ "zippermonster": {
+  "name": "Zipper Monster",
+  "oneLine": "Cold monsters need zippers: one whose teeth meet the seams of both fractions, or one as long as two mixed numbers.",
+  "actions": [
+   "drag",
+   "match",
+   "slide",
+   "add-one"
+  ],
+  "models": [
+   "fraction-pieces",
+   "bar-model",
+   "number-line",
+   "part-whole"
+  ],
+  "topics": [
+   "fractions",
+   "equivalent-fractions",
+   "factors-multiples",
+   "addition"
+  ],
+  "numbers": [
+   "fractions",
+   "mixed-numbers"
+  ],
+  "places": [
+   "shop-market",
+   "snow",
+   "night"
+  ],
+  "moods": [
+   "silly",
+   "cozy"
+  ],
+  "tone": "playful",
+  "heroes": [
+   "furry monsters"
+  ],
+  "things": [
+   "coat with panels",
+   "zipper",
+   "button",
+   "sleeping bag",
+   "nightcap",
+   "spool"
+  ],
+  "shows": "Any number both bottoms go into fits, and two parts can make one more whole.",
+  "bestFor": "common denominators beyond the smallest, adding mixed numbers whose parts make a whole",
+  "notFor": "bottoms over 8 on a coat, over 36 teeth, subtraction, more than 5 wholes",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": true
+  },
+  "kinds": {
+   "coat": {
+    "does": "Hang a zipper into a coat with two kinds of panels; every seam needs a tooth. Then pull buttons to both fractions.",
+    "keys": [
+     "kind",
+     "left",
+     "right",
+     "sold",
+     "stock",
+     "ask",
+     "why"
+    ],
+    "actions": [
+     "drag",
+     "match",
+     "slide"
+    ],
+    "models": [
+     "fraction-pieces",
+     "number-line"
+    ],
+    "topics": [
+     "fractions",
+     "equivalent-fractions",
+     "factors-multiples"
+    ],
+    "numbers": [
+     "fractions"
+    ]
+   },
+   "bag": {
+    "does": "Tuck two monsters into one bag, cap to cap, and order a zipper in wholes and small bits that closes it.",
+    "keys": [
+     "kind",
+     "a",
+     "b",
+     "den",
+     "trap",
+     "ask",
+     "why"
+    ],
+    "actions": [
+     "drag",
+     "add-one"
+    ],
+    "models": [
+     "bar-model",
+     "fraction-pieces",
+     "part-whole"
+    ],
+    "topics": [
+     "fractions",
+     "addition"
+    ],
+    "numbers": [
+     "mixed-numbers",
      "fractions"
     ]
    }

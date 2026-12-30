@@ -1,0 +1,10 @@
+{
+  "subskillId": "1.OA.A.1-2",
+  "title": "Puppy Hotel: The Stretch Limo",
+  "emoji": "🐶",
+  "premise": "A long pink limo drives pups to the hotel. How many were in it? Stretch it until they all fit!",
+  "idea": "One picture hides a number: a pink limo with a question mark. Five pups were here, the limo came, now there are twelve. The child lays the blanket over the pups who never rode, or brings pups back in a basket, and then stretches the limo until every rider has a seat. Adding the two numbers makes a limo so long that cats move into the empty seats. In a story with the start hidden, the pups who went home rode too, so then they do belong together.",
+  "author": "Claude (shell)",
+  "shell": "puppyhotel",
+  "mistake": "wrong_math_for_the_story"
+}

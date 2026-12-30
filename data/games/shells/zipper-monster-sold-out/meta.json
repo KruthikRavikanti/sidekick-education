@@ -1,0 +1,10 @@
+{
+  "subskillId": "5.NF.A.1-1",
+  "title": "Zipper Monster: 12 Is Sold Out",
+  "emoji": "🧥",
+  "premise": "Monsters need warm coats, but the zipper everybody wants is sold out. Is there another one that fits?",
+  "idea": "The left half of a quilted coat has 3 panels, the right half has 4. A zipper closes only when a tooth meets every seam on both sides. 12 would do, but 12 is sold out. The child hangs another zipper in, or the board that says only 12 fits, and then the monster walks into the snow with an open coat. 24 meets every seam too, and the buttons at 2/3 and 1/4 sit at 16/24 and 6/24: the same spots with new names.",
+  "author": "Claude (shell)",
+  "shell": "zippermonster",
+  "mistake": "only_the_smallest_common_bottom"
+}
