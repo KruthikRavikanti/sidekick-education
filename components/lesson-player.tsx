@@ -12,6 +12,7 @@ import type { LessonView } from "@/lib/lesson-types";
 import { RequireMode } from "./account-session";
 import { AccountShell, FormError } from "./account-ui";
 import { GameFrame, type GameFrameMessage } from "./game-frame";
+import { useLessonSound } from "./lesson-sound";
 
 /**
  * One lesson, played in the same locked frame games use: scripts only, its own
@@ -31,6 +32,7 @@ function LessonContent({ lessonId, fromHome = false }: { lessonId: string; fromH
   // The skill of the game that goes with a lesson made from practice puzzles.
   const practiceSkill = useRef<string | null>(null);
   const router = useRouter();
+  useLessonSound(lesson?.frameVersion, lesson?.messageToken);
 
   useEffect(() => {
     const request = new AbortController();
