@@ -62,7 +62,8 @@ def start(security, kid_id, upload_id):
             if not account_id or not upload or upload['state'] != 'completed':
                 return
             lesson = service.ask_for_lesson(conn, kid_id, upload_id, account_id, security.clock.now())
-        _log(upload=upload_id[:8], lesson=lesson['state'], **({'reason': lesson['reason']} if lesson.get('reason') else {}))
+        if lesson['queued'] or lesson.get('reason') == 'daily_limit':
+            _log(upload=upload_id[:8], lesson='queued' if lesson['queued'] else 'tomorrow')
     except Exception as error:   # its text is never logged
         _log(upload=str(upload_id)[:8], lesson='not_asked', error=type(error).__name__)
     try:

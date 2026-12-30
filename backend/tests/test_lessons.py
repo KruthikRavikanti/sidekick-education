@@ -855,7 +855,8 @@ def lessons_on(monkeypatch):
     monkeypatch.setenv('SIDEKICK_LESSON_VOICE', 'silent')
     monkeypatch.setenv('VISION_API_KEY', 'test-key')
     monkeypatch.setenv('VISION_MODEL', 'test-model')
-    for name in ('LESSONS_MODEL', 'GAMES_MODEL', 'SIDEKICK_LESSONS_SUBJECTS', 'SIDEKICK_LESSON_BUILDS_PER_DAY', 'SIDEKICK_LESSONS_REVIEW', 'SIDEKICK_PROCESSING_MODE'):
+    for name in ('LESSONS_MODEL', 'GAMES_MODEL', 'SIDEKICK_LESSONS_SUBJECTS', 'SIDEKICK_LESSON_BUILDS_PER_DAY', 'SIDEKICK_LESSONS_REVIEW', 'SIDEKICK_PROCESSING_MODE',
+                 'DATABASE_URL', 'SIDEKICK_KIT_DIR'):   # a developer's own .env must not give these tests a kit folder to build pieces in
         monkeypatch.delenv(name, raising=False)
 
 
@@ -2156,3 +2157,32 @@ def test_stored_lessons_are_played_again_without_changing_anything(family, secur
     assert 'Alex' not in said and played == [('right', 'help')] * 2   # how a lesson looks is not what this is about
     with security_context.db.transaction() as conn:
         assert list(map(tuple, conn.execute('SELECT * FROM lessons'))) == before
+
+
+def test_the_server_asks_for_the_game_again_while_the_answer_key_is_being_worked_out(family, security_context, lessons_on, monkeypatch, capsys):
+    from backend.games import service as games
+    child, _ = family
+    monkeypatch.setenv('SIDEKICK_PROCESSING_MODE', 'worker')
+    monkeypatch.setattr(after_upload, 'ASK_AGAIN_SECONDS', .01)
+    looks, asked = [], []
+
+    def suggestion(security, kid_id, upload_id, active):
+        looks.append(active.mode)
+        return {'state': 'none', 'reason': 'analysis_pending' if len(looks) < 3 else None, 'canRequest': len(looks) >= 3}
+    monkeypatch.setattr(games, 'suggestion', suggestion)
+    monkeypatch.setattr(games, 'request_build', lambda *args: asked.append(args[2]) or {'queued': True, 'state': 'building'})
+    page_id = upload(security_context, child)
+
+    async def go():
+        after_upload.start(security_context, child['id'], page_id)
+        await asyncio.gather(*after_upload._TASKS)
+    run(go())
+    assert looks == ['kid'] * 3 and asked == [page_id]
+    # Whatever goes off here is never the page's trouble, and its text is not logged.
+    def broken(*args):
+        raise RuntimeError('secret words')
+    monkeypatch.setattr(games, 'suggestion', broken)
+    monkeypatch.setattr(service, 'ask_for_lesson', broken)
+    after_upload.start(security_context, child['id'], page_id)
+    said = capsys.readouterr().out
+    assert 'game=not_asked error=RuntimeError' in said and 'lesson=not_asked' in said and 'secret words' not in said

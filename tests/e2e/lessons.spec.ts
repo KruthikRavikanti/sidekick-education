@@ -308,6 +308,17 @@ async function lessonFrame(page: Page, id: string, side = "kid") {
   return frame!;
 }
 
+// Into the parent portal the way a parent gets there, and to one of its tabs.
+async function enterParent(page: Page, context: import("@playwright/test").BrowserContext, tab: string) {
+  await mutate(context.request, "/api/session/picker");
+  await page.goto("/profiles");
+  await page.getByRole("button", { name: /Parent.*PIN protected/ }).click();
+  await page.getByLabel("Parent PIN", { exact: true }).fill(PIN);
+  await page.getByRole("button", { name: "Enter parent mode", exact: true }).click();
+  await expect(page).toHaveURL(/\/parent\/dashboard$/);
+  await page.getByRole("button", { name: tab, exact: true }).click();
+}
+
 test("sound turned off in a lesson stays off for the next lesson and for puzzles", async ({ page, context }) => {
   test.setTimeout(120_000);
   const family = await createFamily(context);
@@ -328,6 +339,9 @@ test("sound turned off in a lesson stays off for the next lesson and for puzzles
   await expect(lesson.locator("#cc")).toHaveAttribute("aria-pressed", "true");
   await expect(lesson.locator("#cap")).toBeVisible();
   await expect.poll(setting).toBe("off");
+  // The page around the lesson makes room for all of it: the buttons under the board are never cut off.
+  await expect.poll(() => lesson.evaluate(() => document.querySelector(".ctl")!.getBoundingClientRect().bottom <= innerHeight)).toBe(true);
+  await page.waitForTimeout(500);
   await page.screenshot({ path: "/tmp/sidekick-screens/mobile-lesson-sound-off.png", fullPage: true });
 
   // The next time a lesson opens it is off from the start, and it says so.
@@ -376,10 +390,7 @@ test("a child who misses three times is shown the answer and the lesson goes on"
 test("a page a parent sends in waits for the child with its lesson, and the parent sees what was made", async ({ page, context }) => {
   test.setTimeout(180_000);
   const family = await createFamily(context);
-  await mutate(context.request, "/api/session/picker");
-  await mutate(context.request, "/api/parent/pin/verify", { pin: PIN });
-  await page.goto("/parent/dashboard");
-  await page.getByRole("button", { name: "Work", exact: true }).click();
+  await enterParent(page, context, "Work");
   const sent = page.waitForResponse((response) => response.url().endsWith(`/api/learning/parent/${family.kid.id}/uploads`) && response.request().method() === "POST");
   await page.getByLabel("Upload work", { exact: true }).setInputFiles(path.join(process.cwd(), "fixtures/pages/game-math-work.png"));
   const uploadId = (await (await sent).json()).id as string;
@@ -409,10 +420,7 @@ test("a page a parent sends in waits for the child with its lesson, and the pare
   await page.setViewportSize({ width: 375, height: 667 });
 
   // The parent's Work page says what was made, with a link to it.
-  await mutate(context.request, "/api/session/picker");
-  await mutate(context.request, "/api/parent/pin/verify", { pin: PIN });
-  await page.goto("/parent/dashboard");
-  await page.getByRole("button", { name: "Work", exact: true }).click();
+  await enterParent(page, context, "Work");
   const made = page.getByRole("list", { name: "Made for Alex", exact: true });
   await expect(made.getByRole("link", { name: "Lesson ready for Alex", exact: true })).toHaveAttribute("href", `/parent/lessons/${family.kid.id}/${stored.id}`);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -422,8 +430,6 @@ test("a page a parent sends in waits for the child with its lesson, and the pare
 test("the parent sees how many lessons are left today", async ({ page, context }) => {
   test.setTimeout(90_000);
   const family = await createFamily(context);
-  await mutate(context.request, "/api/session/picker");
-  await mutate(context.request, "/api/parent/pin/verify", { pin: PIN });
   let today: unknown = { limit: 5, made: 2, left: 3, tomorrow: false };
   await page.route(`**/api/lessons/parent/${family.kid.id}/history`, (route) => route.fulfill({ status: 200, json: { enabled: true, lessons: [], today } }));
   for (const [state, line] of [
@@ -433,7 +439,7 @@ test("the parent sees how many lessons are left today", async ({ page, context }
     [{ limit: 5, made: 1, left: 0, tomorrow: false }, "No new lessons left for today. More tomorrow."],
   ] as const) {
     today = state;
-    await page.goto(`/parent/dashboard?view=lessons&child=${family.kid.id}`);
+    await enterParent(page, context, "Lessons");
     await expect(page.getByText(line, { exact: true })).toBeVisible();
   }
   await page.screenshot({ path: "/tmp/sidekick-screens/mobile-parent-lessons-today.png", fullPage: true });
