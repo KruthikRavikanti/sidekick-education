@@ -444,3 +444,22 @@ test("the parent sees how many lessons are left today", async ({ page, context }
   }
   await page.screenshot({ path: "/tmp/sidekick-screens/mobile-parent-lessons-today.png", fullPage: true });
 });
+
+test("puzzles finished after today's lessons are used up say the next one comes tomorrow", async ({ page, context }) => {
+  await createFamily(context);
+  await page.route("**/api/practice/kid/tests/finished-set/results", (route) =>
+    route.fulfill({
+      status: 200,
+      json: {
+        id: "finished-set", kind: "topic", score: 4, total: 10, topic: "Equal groups", knows: [], learnNext: null,
+        lesson: { state: "tomorrow", topic: "Equal groups", id: null }, game: null,
+        more: { topicId: "3.OA.A.1", topic: "Equal groups", easier: false },
+      },
+    }),
+  );
+  await page.goto("/kid/practice/test/finished-set/done");
+  await expect(page.getByRole("heading", { name: "Your next lesson will be ready tomorrow.", exact: true })).toBeVisible();
+  await expect(page.getByText(/making you a lesson/i)).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Do 10 more", exact: true })).toBeVisible();   // something else to do
+  await page.screenshot({ path: "/tmp/sidekick-screens/mobile-practice-tomorrow.png", fullPage: true });
+});
