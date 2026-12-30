@@ -1,6 +1,8 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { test, expect, type BrowserContext, type Locator, type Page } from "@playwright/test";
+import type { LearningSkill } from "../../lib/learning-types";
+import { searchSkills } from "../../lib/skill-search";
 import { createFamily, mutate, PASSWORD, PIN } from "./helpers";
 
 // What families see when something goes wrong, and how parents find their way around.
@@ -523,6 +525,8 @@ test("a parent finds a skill in everyday words, and a search is never a dead end
     ["facts multiplication", "Know multiplication facts for 0, 1, 2, 5, 10"],
     ["fracton", "Identify the whole for a fraction"],
     ["main idea", "Determine the main idea"],
+    ["L.3.1b", "Form and use regular and irregular plural nouns"],
+    ["w.3.1a", "Introduce the topic, state an opinion, organize reasons"],
   ]) {
     await box.fill(words);
     await expect(panel.getByRole("heading", { name: skill, exact: true }), words).toBeVisible();
@@ -534,6 +538,23 @@ test("a parent finds a skill in everyday words, and a search is never a dead end
   await panel.getByRole("button", { name: "Fractions", exact: true }).click();
   await expect(panel.getByRole("heading", { name: "Fractions", exact: true })).toBeVisible();
   await expect(box).toHaveValue("");
+});
+
+test("every code printed on the map finds its own skills, in every grade and subject", async () => {
+  const rows: { subject: string; subskill: string; skill_id: string; ccss_substandard: string | null }[] =
+    JSON.parse(await readFile(path.join(process.cwd(), "data/sidekick_skill_map_v2.json"), "utf8"));
+  const skills = rows.map((row) => ({ name: row.subskill, subject: row.subject === "Math" ? "math" : "ela", commonCoreCode: row.ccss_substandard || row.skill_id }) as LearningSkill);
+  const codes = [...new Set(skills.map((skill) => skill.commonCoreCode))];
+  expect(codes).toEqual(expect.arrayContaining(["3.NF.A.1", "K.CC.B.4a", "L.3.1b", "W.7.1a", "RL.11-12.1", "A-REI.B.3", "GA-1-PAR.3.1"]));
+  for (const code of codes) {
+    const found = searchSkills(skills, code);
+    expect(found.exact && found.matches.some((skill) => skill.commonCoreCode === code), code).toBe(true);
+    expect(found.matches.filter((skill) => !skill.commonCoreCode.startsWith(code)), code).toEqual([]);
+  }
+  // The start of a code finds everything under it, small letters or not.
+  expect(searchSkills(skills, "f-le").matches.every((skill) => skill.commonCoreCode.startsWith("F-LE"))).toBe(true);
+  // Everyday words with a dash are still words.
+  expect(searchSkills(skills, "multi-digit").matches.length).toBeGreaterThan(0);
 });
 
 test("the biggest need is first in an area", async ({ page, context }) => {

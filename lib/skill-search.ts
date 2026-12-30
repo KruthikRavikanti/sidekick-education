@@ -145,8 +145,12 @@ export type SkillSearch = {
 /** Everything that fits what a parent typed, best first. There is always somewhere to go next. */
 export function searchSkills(skills: LearningSkill[], query: string): SkillSearch {
   const code = query.trim().toLowerCase();
-  if (/^[k\d]+\.[a-z]/.test(code)) {
-    const matches = skills.filter((skill) => skill.commonCoreCode.toLowerCase().includes(code));
+  // Every kind of code the map prints: 3.NF.A.1, K.CC.B.4a, W.7.1a, RL.11-12.1, A-REI.B.3, GA-1-PAR.3.1.
+  if (/^([k\d]+\.[a-z]|[a-z]+[.-][a-z\d])/.test(code)) {
+    const has = (fits: (printed: string) => boolean) => skills.filter((skill) => fits(skill.commonCoreCode.toLowerCase()));
+    // L.3.1 is also the end of RL.3.1 and SL.3.1, so codes that start with it win.
+    const starting = has((printed) => printed.startsWith(code));
+    const matches = starting.length ? starting : has((printed) => printed.includes(code));
     if (matches.length) return { matches, exact: true, areas: [] };
   }
   const text = skills.map((skill) => ({
