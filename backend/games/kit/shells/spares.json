@@ -23,7 +23,7 @@
   "constellation-the-star-lens": [{"kind": "lens", "a": 1, "b": 6}],
   "croc-canal-load-the-boat": [{"kind": "load", "a": 350, "sign": ">", "ask": "Her mouth is stuck at 350! Load your boat with less."}],
   "cuckoo-village-half-past": [{"set": "4:30", "start": "4:00", "step": 30, "trap": "5:00"}],
-  "dino-parade-berry-baskets": [{"berry": 68, "n": 3, "trap": ["69", "60", "61"]}],
+  "dino-parade-berry-baskets": [{"berry": 68, "n": 3, "trap": ["69", "160", "161"]}],
   "downhill-gates-in-the-fog": [{"kind": "fog", "gates": [[1, 2], [2, 4]], "x": 3, "trap": 5}],
   "downhill-the-lift-and-the-pole": [{"kind": "rate", "to": [4, 12], "given": true}],
   "drone-show-four-quarters": [{"sort": [[2, -3], [-5, 1], [4, 2]], "trap": [1, 1, 1]}],
