@@ -183,7 +183,7 @@
             else if (kind === 'rescale') t = d.w / d.h !== r.w / r.h ? 'The picture bends! Change both sides the same way.' : d.w > r.ans[0] ? 'Too big. It hangs over the edge.' : 'Too small. It does not fill the wall.';
             else if (kind === 'dilate') t = r.pts.length < 2 ? (Math.abs(d.p[0][0] * r.pts[0][1] - d.p[0][1] * r.pts[0][0]) > 1e-6 ? 'It missed! That spot is not on the beam.' : 'On the beam, but not ' + N(r.k) + ' times as far.') : 'Look, the shape changed. Multiply both numbers.';
             else if (kind === 'cover') t = r.answer === 'neither' ? 'Zoom it. One side always sticks out.' : d.tag === 'neither' ? 'Not so fast. Other size, same shape? Zoom it.' : !fits() ? 'Fit the light on the paint first.' : d.z === 1 ? 'You used no zoom. Same size too!' : 'You needed zoom, so the sizes differ.';
-            else { t = same(runAll(r.pts, d.cues).map(function (p) { return p; }), r.b) ? '' : d.cues.some(function (c) { return c[0] === 'zoom'; }) ? 'Close! The order and the numbers matter.' : 'Right spot, but the size is off. It needs a zoom.'; ms = 700 * d.cues.length; }
+            else { var zoomed = function (c) { return c[0] === 'zoom'; }; t = d.cues.some(zoomed) || !r.cues.some(zoomed) ? 'Not a match yet. The order and the numbers matter.' : 'The size is off. It needs a zoom.'; ms = 700 * d.cues.length; }
             X.say(t); if (kind === 'cover') { fx.shake(st, 0.8); d.tag = ''; return; }
             roll(X, ms, function (k) { if (me !== run) return false; play = { k: Math.max(0.01, k) }; X.draw(); }, function () { sound('no'); fx.shake(st, 0.9); fx.boom(st, 'smoke', 60, 56, { n: 12, colors: ['#8b93a1', '#59606c'] }); }); X.later(ms + 3800, function () { stop(); X.say(X.askFor()); });
           },
