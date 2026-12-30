@@ -463,3 +463,61 @@ test("puzzles finished after today's lessons are used up say the next one comes 
   await expect(page.getByRole("button", { name: "Do 10 more", exact: true })).toBeVisible();   // something else to do
   await page.screenshot({ path: "/tmp/sidekick-screens/mobile-practice-tomorrow.png", fullPage: true });
 });
+
+test("a lesson opens by looking back, its hints do something, and a step can start over", async ({ page, context }) => {
+  test.setTimeout(150_000);
+  const family = await createFamily(context);
+  await page.setViewportSize({ width: 390, height: 844 });
+  const uploadId = await uploadWork(page, "game-math-work.png");
+  const stored = await readAndStoreLesson(family.kid.id, uploadId);
+  await page.goto(`/kid/lessons/${stored.id}?from=home`);
+  const lesson = await lessonFrame(page, stored.id);
+
+  // Which problem it is, what the child said, and what went wrong, before anything plays.
+  await expect(lesson.locator("#look")).toBeVisible();
+  await expect(lesson.locator("#lookq")).toContainText("Area of a 5 by 3 rectangle");
+  await expect(lesson.locator("#looksaid")).toHaveText(/You said\s*16/);
+  await expect(lesson.locator("#lookwhat")).not.toBeEmpty();
+  await page.waitForTimeout(500);
+  expect(await lesson.evaluate(() => document.querySelector("#go")!.getBoundingClientRect().bottom <= document.querySelector("#board")!.getBoundingClientRect().bottom)).toBe(true);
+  await page.screenshot({ path: "/tmp/sidekick-screens/mobile-lesson-look-back.png", fullPage: true });
+
+  await lesson.locator("#go").click();
+  await expect(lesson.locator("#look")).toBeHidden();
+  await lesson.locator("#segs .seg.kid").nth(1).click();
+  const hint = lesson.locator("#card .hint"), over = lesson.locator("#over");
+  await expect(hint).toBeVisible({ timeout: 60_000 });
+  await expect(over).toBeVisible();
+  const turn = await lesson.locator("#card .q").innerText();
+  // The first press points or takes wrong answers away; the next ones do more, and Show me is always the last.
+  await hint.click();
+  await expect(lesson.locator(".litup, .gone2").first()).toBeVisible();
+  await page.screenshot({ path: "/tmp/sidekick-screens/mobile-lesson-hint.png", fullPage: true });
+  await over.click();
+  await expect(lesson.locator(".litup, .gone2")).toHaveCount(0);
+  await expect(hint).toHaveText("Hint");
+  await expect(lesson.locator("#card .q")).toHaveText(turn, { useInnerText: true });
+  // Which one was it again? The chip over the board says so at any time.
+  await lesson.locator("#chip").click();
+  await expect(lesson.locator("#whichsaid")).toHaveText("You said 16.");
+  await lesson.locator("#chip").click();
+  for (let press = 0; press < 4 && (await lesson.locator("#card .q").innerText().catch(() => "")) === turn; press += 1) {
+    await hint.click({ timeout: 5_000 }).catch(() => undefined);
+    await page.waitForTimeout(1_500);
+  }
+  await expect(lesson.locator("#card .q")).not.toHaveText(turn, { timeout: 30_000 });
+
+  for (const [width, height, name] of [[1280, 800, "laptop"], [844, 390, "sideways"], [667, 375, "small-sideways"]] as const) {
+    await page.setViewportSize({ width, height });
+    await page.reload();
+    const again = await lessonFrame(page, stored.id);
+    await expect(again.locator("#look")).toBeVisible();
+    await page.waitForTimeout(700);
+    await page.screenshot({ path: `/tmp/sidekick-screens/${name}-lesson-look-back.png`, fullPage: true });
+    await again.locator("#go").click();
+    await again.locator("#segs .seg.kid").nth(1).click();
+    await expect(again.locator("#card .hint")).toBeVisible({ timeout: 60_000 });
+    await page.waitForTimeout(700);
+    await page.screenshot({ path: `/tmp/sidekick-screens/${name}-lesson-turn.png` });
+  }
+});

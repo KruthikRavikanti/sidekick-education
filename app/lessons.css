@@ -177,22 +177,6 @@
     padding: 4px 8px 32px;
   }
 }
-.lesson-turn-tip {
-  display: none;
-  margin: 0 8px 10px;
-  padding: 8px 14px;
-  border-radius: 999px;
-  background: var(--sand);
-  color: var(--forest);
-  font-size: 13px;
-  font-weight: 800;
-  text-align: center;
-}
-@media (max-width: 559px) and (orientation: portrait) {
-  .lesson-turn-tip {
-    display: block;
-  }
-}
 
 /* ---------- lessons in the parent portal ---------- */
 .lesson-history-mark {
