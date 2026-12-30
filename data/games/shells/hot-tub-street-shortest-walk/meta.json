@@ -1,0 +1,10 @@
+{
+  "subskillId": "6.SP.A.2-1",
+  "title": "Hot Tub Street: Shortest Walk",
+  "emoji": "🛁",
+  "premise": "One hot tub, one frozen street, and everybody in a bathrobe. Park it where the walks are short.",
+  "idea": "The street is a dot plot of house numbers. The child parks a hot tub at the center, stretches a tent over the spread and lays a sled on the long tail. Halfway between the lowest and the highest number nobody lives, so everybody arrives as an ice cube. So the center is where the crowd is, not the midpoint of the ends.",
+  "author": "Claude (shell)",
+  "shell": "hottub",
+  "mistake": "center_halfway_between_ends"
+}

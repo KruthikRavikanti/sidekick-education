@@ -1,0 +1,138 @@
+{
+ "3.OA.A.1-1": [
+  {
+   "id": "adds_instead_of_groups",
+   "about": "Times means groups that are all the same",
+   "belief": "Thinks 5 × 7 means 5 and 7 more",
+   "from": "skill map",
+   "game": "garden-plots-rows-of",
+   "seenIn": "answer",
+   "comesFrom": "2.OA.C.4-2",
+   "comesFromWhy": "Equal groups have to be seen as adding the same number again and again.",
+   "examples": [
+    {
+     "problem": "5 × 7 = ?",
+     "child": "12",
+     "answer": "35",
+     "check": ""
+    },
+    {
+     "problem": "4 bags hold 6 apples each. How many apples?",
+     "child": "10",
+     "answer": "24",
+     "check": "4 × 6 = 24"
+    },
+    {
+     "problem": "There are 3 tables with 8 chairs at each table. How many chairs are there?",
+     "child": "11",
+     "answer": "24",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "counts_one_group_too_many",
+   "about": "The first group counts too",
+   "belief": "Reads 5 × 7 as one group of 7 and then 5 more groups of 7",
+   "from": "picked by hand",
+   "newWorld": "Copy Cat",
+   "seenIn": "answer",
+   "comesFrom": "2.OA.C.4-2",
+   "comesFromWhy": "7 + 7 + 7 is three sevens, although there are only two plus signs.",
+   "examples": [
+    {
+     "problem": "5 × 7 = ?",
+     "child": "42",
+     "answer": "35",
+     "check": ""
+    },
+    {
+     "problem": "4 bags hold 6 apples each. How many apples?",
+     "child": "30",
+     "answer": "24",
+     "check": "4 × 6 = 24"
+    },
+    {
+     "problem": "There are 3 tables with 8 chairs at each table. How many chairs are there?",
+     "child": "32",
+     "answer": "24",
+     "check": ""
+    },
+    {
+     "problem": "Write 3 × 5 as an addition sentence.",
+     "child": "5 + 5 + 5 + 5",
+     "answer": "5 + 5 + 5",
+     "check": ""
+    }
+   ]
+  }
+ ],
+ "3.OA.A.1-3": [
+  {
+   "id": "writes_plus_for_groups",
+   "about": "Equal groups are written with times",
+   "belief": "Adds the number of groups and the number in each",
+   "from": "skill map",
+   "game": "marching-band-the-big-sign",
+   "seenIn": "answer",
+   "comesFrom": "3.OA.A.1-1",
+   "comesFromWhy": "4 × 6 has to mean 4 groups of 6 before it can be written.",
+   "examples": [
+    {
+     "problem": "A picture shows 4 rows of 6 stars. Write a multiplication sentence.",
+     "child": "4 + 6 = 10",
+     "answer": "4 x 6 = 24",
+     "check": ""
+    },
+    {
+     "problem": "7 plates with 3 cookies each. Write a multiplication sentence.",
+     "child": "7 + 3 = 10",
+     "answer": "7 x 3 = 21",
+     "check": ""
+    },
+    {
+     "problem": "Write an equation for 5 groups of 2 frogs.",
+     "child": "5 + 2 = 7",
+     "answer": "5 × 2 = 10",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "groups_and_size_swapped",
+   "about": "First how many groups, then how many in each",
+   "belief": "Writes the two numbers in any order and does not know which one is the groups",
+   "from": "skill map",
+   "newWorld": "Copy Cat",
+   "seenIn": "answer",
+   "comesFrom": "3.OA.A.1-1",
+   "comesFromWhy": "5 × 7 has to be read as 5 groups of 7 first.",
+   "examples": [
+    {
+     "problem": "A picture shows 4 rows of 6 stars. Write a multiplication sentence.",
+     "child": "6 x 4 = 24",
+     "answer": "4 x 6 = 24",
+     "check": ""
+    },
+    {
+     "problem": "7 plates with 3 cookies each. Write a multiplication sentence.",
+     "child": "3 × 7 = 21",
+     "answer": "7 × 3 = 21",
+     "check": ""
+    },
+    {
+     "problem": "Write a multiplication equation for 5 groups of 2 frogs.",
+     "child": "2 x 5",
+     "answer": "5 x 2 = 10",
+     "check": ""
+    },
+    {
+     "problem": "There are 3 bags. Each bag has 8 marbles. Write a multiplication equation.",
+     "child": "8 × 3 = 24",
+     "answer": "3 × 8 = 24",
+     "check": ""
+    }
+   ]
+  }
+ ]
+}

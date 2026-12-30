@@ -1,0 +1,138 @@
+{
+ "6.SP.A.2-1": [
+  {
+   "id": "describes_only_the_highest",
+   "about": "Telling about all the numbers, not one",
+   "belief": "Describes a whole data set with its highest value only",
+   "from": "skill map",
+   "game": "track-meet-camera-crew",
+   "comesFrom": "6.SP.A.1-2",
+   "comesFromWhy": "Data are many different answers, so one of them cannot tell the story.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "Test scores: 70, 72, 75, 75, 78, 80, 98. Describe the center and spread.",
+     "child": "The highest is 98",
+     "answer": "Most are in the 70s, centered near 75, spread from 70 to 98",
+     "check": ""
+    },
+    {
+     "problem": "Minutes spent reading: 10, 12, 12, 15, 15, 20, 45. How would you describe this distribution?",
+     "child": "The most is 45",
+     "answer": "Most are between 10 and 20, with one far value",
+     "check": ""
+    },
+    {
+     "problem": "A class counted pets: 0, 1, 1, 1, 2, 2, 9. Describe the shape, center and spread of the data.",
+     "child": "9",
+     "answer": "Centered near 1, spread from 0 to 9, tail to the right",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "center_halfway_between_ends",
+   "about": "Finding the center of the crowd",
+   "belief": "Thinks the center is halfway between the lowest and the highest number",
+   "from": "picked by hand",
+   "newWorld": "Hot Tub Street",
+   "comesFrom": "",
+   "comesFromWhy": "The center of data is a new idea here: the middle of the people, not of the scale.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "Test scores: 70, 72, 75, 75, 78, 80, 98. Describe the center and spread.",
+     "child": "Centered near 84, spread from 70 to 98",
+     "answer": "Most are in the 70s, centered near 75, spread from 70 to 98",
+     "check": ""
+    },
+    {
+     "problem": "Ages at a party: 6, 6, 7, 7, 7, 8, 40. Around what age is the center?",
+     "child": "23",
+     "answer": "7",
+     "check": ""
+    },
+    {
+     "problem": "Bus ride times in minutes are 4, 21, 22, 22, 23, 24 and 26. About where is the center of the data?",
+     "child": "about 15 minutes",
+     "answer": "about 22 minutes",
+     "check": ""
+    },
+    {
+     "problem": "What is a typical number of goals? 1, 1, 2, 2, 2, 3, 12",
+     "child": "6.5",
+     "answer": "2",
+     "check": ""
+    }
+   ]
+  }
+ ],
+ "6.SP.A.2-2": [
+  {
+   "id": "says_there_is_no_outlier",
+   "about": "Noticing the value that stands far off",
+   "belief": "Skips a value that is far from the others or says there is no outlier",
+   "from": "skill map, Eedi 28113",
+   "game": "track-meet-spot-the-loner",
+   "comesFrom": "6.SP.A.2-1",
+   "comesFromWhy": "See how the whole set is spread first. Then a far value stands out.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "In 70, 72, 75, 75, 78, 80, 98, which value is an outlier?",
+     "child": "There is no outlier",
+     "answer": "98",
+     "check": ""
+    },
+    {
+     "problem": "Lap times: 12, 41, 42, 42, 44, 45, 46 seconds. Is there an outlier?",
+     "child": "No",
+     "answer": "Yes, 12",
+     "check": ""
+    },
+    {
+     "problem": "Name the outlier, if there is one: 3, 4, 4, 5, 6, 6, 21",
+     "child": "none",
+     "answer": "21",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "outlier_is_always_the_biggest",
+   "about": "Outliers can be small numbers too",
+   "belief": "Takes the biggest number for the outlier, even when its neighbors are close",
+   "from": "picked by hand",
+   "newWorld": "Hot Tub Street",
+   "comesFrom": "",
+   "comesFromWhy": "What makes an outlier is new here: it is far from the others, not big.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "Lap times: 12, 41, 42, 42, 44, 45, 46 seconds. Which value is the outlier?",
+     "child": "46",
+     "answer": "12",
+     "check": ""
+    },
+    {
+     "problem": "In 3, 15, 16, 16, 17, 18, 19, which number is an outlier?",
+     "child": "19, because it is the highest",
+     "answer": "3",
+     "check": ""
+    },
+    {
+     "problem": "Shoe sizes in a team are 1, 7, 7, 8, 8, 9 and 10. Is there an outlier? If so, name it.",
+     "child": "Yes, 10",
+     "answer": "Yes, 1",
+     "check": ""
+    },
+    {
+     "problem": "Quiz scores: 2, 3, 3, 4, 10, 16, 17, 17, 18. Find the outlier.",
+     "child": "18",
+     "answer": "10",
+     "check": ""
+    }
+   ]
+  }
+ ]
+}

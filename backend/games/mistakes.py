@@ -371,6 +371,9 @@ def _load_more():
 
 def _right(kid, answer):
     signs = re.sub(r'\s', '', f'{kid}{answer}')
+    turned = [re.findall(r'[<>]', str(side)) for side in (kid, answer)]
+    if all(turned) and turned[0] != turned[1] and re.sub(r'[<>\s]', '', str(kid)) == re.sub(r'[<>\s]', '', str(answer)):   # 0.4 > 0.478 is not 0.4 < 0.478
+        return False
     return bool(str(answer or '').strip()) and (str(kid).strip() == str(answer).strip() if not re.search(r'\w', signs) else intake.same(kid, answer))
 
 

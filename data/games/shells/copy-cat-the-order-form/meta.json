@@ -1,0 +1,10 @@
+{
+  "subskillId": "3.OA.A.1-3",
+  "title": "Copy Cat: The Order Form",
+  "emoji": "📝",
+  "premise": "The boss lost his sheets. Stamp the order form, and the copier makes exactly what you wrote!",
+  "idea": "Sheets hang on a line, 3 of them with 5 fish on each. The child thumps rubber stamps on the order form: 3 × 5 = 15. Then the copier obeys. A child who swaps the two numbers writes 5 × 3 = 15, and out come 5 sheets with only 3 fish: nobody has the right one and two are left over. One octopus on each of 6 sheets, or empty sheets (4 × 0), make the swap easy to see.",
+  "author": "Claude (shell)",
+  "shell": "copycat",
+  "mistake": "groups_and_size_swapped"
+}

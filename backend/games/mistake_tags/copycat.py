@@ -1,0 +1,45 @@
+"""Copy Cat: 5 × 7 as 5 groups of 7, and writing it for a picture. The groups and the size are read from the problem itself."""
+import re
+
+from backend.games.mistakes import rule
+
+_TIMES = r'[x×*·]'
+_HOLD = r'(?:holds?|have|has|with|of|gets?|carry|carries|contains?|that hold|that have|and each|full of)'
+
+
+def groups(w):
+    """(how many groups, how many in each) when the problem names just these two numbers and says which is which. Else None."""
+    text = re.sub(r'^\s*\d+[.)]\s+', '', w.text); numbers = re.findall(r'\d+', text)
+    if len(numbers) != 2 or re.search(r'[/.]\d|\+|÷|\d ?- ?\d', text):
+        return None
+    turned = re.search(r'\b(\d+) [a-z ]+? (?:in|on|at|for) each of (?:the )?(\d+)\b', text)
+    found = (re.search(rf'\b(\d+) ?{_TIMES} ?(\d+)\b', text) or re.search(rf'\b(\d+) (?:equal |full |small |big )?[a-z]+ {_HOLD} (\d+)\b', text)
+             or re.search(r'\b(\d+) [a-z ]+\b.*\b(?:each|every)(?: one)?(?: [a-z]+)? (?:has|holds|gets|have|with|contains) (\d+)\b', text))
+    if turned:
+        found = int(turned[2]), int(turned[1])
+    elif found:
+        found = int(found[1]), int(found[2])
+    if not found or 0 in found:
+        return None
+    return None if w.right is not None and w.right != found[0] * found[1] else found
+
+
+def _writes(w):
+    return bool(re.search(r'\bwrite\b|\bequation\b|\bsentence\b', w.text))
+
+
+@rule('adds_instead_of_groups')
+def _(w): q = groups(w); return bool(q) and not _writes(w) and w.k == sum(q) != q[0] * q[1]
+@rule('counts_one_group_too_many')
+def _(w):
+    q = groups(w)
+    if not q: return False
+    row = re.fullmatch(r'\d+(?: ?\+ ?\d+)+(?: ?= ?\d+)?', w.words.strip())
+    if row: return [int(x) for x in re.split(r'\+', w.words.split('=')[0])] == [q[1]] * (q[0] + 1)
+    return not _writes(w) and w.k == (q[0] + 1) * q[1]
+@rule('writes_plus_for_groups')
+def _(w): q, said = groups(w), re.fullmatch(r'(\d+) ?\+ ?(\d+)(?: ?= ?\d+)?', w.words.strip()); return bool(q and said and _writes(w)) and not re.search('addition', w.text) and q != (2, 2) and sorted((int(said[1]), int(said[2]))) == sorted(q)
+@rule('groups_and_size_swapped')
+def _(w):
+    q, said = groups(w), re.fullmatch(rf'(\d+) ?{_TIMES} ?(\d+)(?: ?= ?(\d+))?', w.words.strip())
+    return bool(q and said and _writes(w)) and not re.search(rf'\d ?{_TIMES} ?\d', w.text) and q[0] != q[1] and (int(said[1]), int(said[2])) == (q[1], q[0]) and (not said[3] or int(said[3]) == q[0] * q[1])

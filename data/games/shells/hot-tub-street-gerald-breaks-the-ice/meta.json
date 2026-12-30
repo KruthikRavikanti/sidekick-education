@@ -1,0 +1,10 @@
+{
+  "subskillId": "6.SP.A.2-2",
+  "title": "Hot Tub Street: Gerald Breaks the Ice",
+  "emoji": "🧊",
+  "premise": "The street floats on a lake. Send Gerald the narwhal up where nobody lives and see who drifts off.",
+  "idea": "The street of house numbers floats on a lake. The child steers a narwhal under the ice and rams it at every long empty stretch. Clusters stay together on one floe and an outlier drifts off alone, low, high or in the middle. Whoever breaks off the biggest number sees two neighbors holding hands across the crack.",
+  "author": "Claude (shell)",
+  "shell": "hottub",
+  "mistake": "outlier_is_always_the_biggest"
+}

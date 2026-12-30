@@ -1,0 +1,10 @@
+{
+  "subskillId": "3.OA.A.1-1",
+  "title": "Copy Cat: One More Sheet?",
+  "emoji": "📄",
+  "premise": "Copy Cat runs the office copier. Every slam of the lid makes one more sheet. Know when to stop!",
+  "idea": "One sheet with 4 mice hangs on the line. The boss wants 3 × 4. The child pulls down the lid of a copier, and every slam makes one more sheet with 4 mice. A child who thinks times 3 is 3 more slams three times, and there are 4 sheets for 3 helpers: the mice on the last one hop off the paper and run. Later the child stamps the first sheet, starts with 2 sheets on the line, or feeds one to the shredder because 1 × 8 is only one sheet.",
+  "author": "Claude (shell)",
+  "shell": "copycat",
+  "mistake": "counts_one_group_too_many"
+}

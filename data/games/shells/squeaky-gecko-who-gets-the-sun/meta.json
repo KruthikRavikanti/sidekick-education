@@ -1,0 +1,10 @@
+{
+  "subskillId": "5.NBT.A.3-2",
+  "title": "Squeaky Gecko: Who Gets the Sun?",
+  "emoji": "🌻",
+  "premise": "Gecko washes each window as much as its number says. Give everybody the room with their kind of light!",
+  "idea": "A sunroom seen from the inside. The number over each window says how much of it Gecko will wash. Bat wants the least light, Cat the middle, Sunflower the most, and the child carries them to their rooms before the washing starts. A child who thinks a short decimal is the bigger one puts Sunflower under 0.4 instead of 0.478: the light falls in, and she hangs her head while Bat gets a sunburn. Zeros then make all numbers equally long. Twins who want the same light move in under 0.3 and 0.300.",
+  "author": "Claude (shell)",
+  "shell": "squeakygecko",
+  "mistake": "thousandths_are_tiny"
+}

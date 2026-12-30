@@ -1,0 +1,174 @@
+{
+ "5.NBT.A.3-1": [
+  {
+   "id": "reads_decimal_as_whole",
+   "about": "The last word says how big the pieces are",
+   "belief": "Reads the digits after the point as a whole number, so 0.305 is three hundred five",
+   "from": "skill map",
+   "game": "agent-id-lab-tiny-print",
+   "seenIn": "answer",
+   "comesFrom": "4.NF.C.6-1",
+   "comesFromWhy": "The digits after the point have to be read as a fraction first.",
+   "examples": [
+    {
+     "problem": "Write 0.305 in words.",
+     "child": "three hundred five",
+     "answer": "three hundred five thousandths",
+     "check": ""
+    },
+    {
+     "problem": "How do you read 0.48? Write it in words.",
+     "child": "forty-eight",
+     "answer": "forty-eight hundredths",
+     "check": ""
+    },
+    {
+     "problem": "Write 62 thousandths as a decimal.",
+     "child": "62",
+     "answer": "0.062",
+     "check": ""
+    },
+    {
+     "problem": "Write 4.062 in words.",
+     "child": "four and sixty-two",
+     "answer": "four and sixty-two thousandths",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "expects_oneths",
+   "about": "The first place after the point is tenths",
+   "belief": "Expects a oneths place right after the point, like ones on the other side, so every place is named one off",
+   "from": "skill map, Eedi 18109",
+   "newWorld": "Squeaky Gecko",
+   "seenIn": "answer",
+   "comesFrom": "5.NBT.A.1-2",
+   "comesFromWhy": "The place right of the ones is one tenth of a one, not another kind of one.",
+   "examples": [
+    {
+     "problem": "Write 0.305 in words.",
+     "child": "three hundred five hundredths",
+     "answer": "three hundred five thousandths",
+     "check": ""
+    },
+    {
+     "problem": "Write forty-seven thousandths as a decimal.",
+     "child": "0.0047",
+     "answer": "0.047",
+     "check": ""
+    },
+    {
+     "problem": "What place is the 6 in 4.062?",
+     "child": "tenths",
+     "answer": "hundredths",
+     "check": ""
+    },
+    {
+     "problem": "What is the value of the 6 in 4.062?",
+     "child": "0.6",
+     "answer": "0.06",
+     "check": ""
+    },
+    {
+     "problem": "Write 4.062 in expanded form.",
+     "child": "4 + 0.6 + 0.02",
+     "answer": "4 + 0.06 + 0.002",
+     "check": ""
+    },
+    {
+     "problem": "Write 9 hundredths in standard form.",
+     "child": "0.009",
+     "answer": "0.09",
+     "check": ""
+    },
+    {
+     "problem": "Write 0.47 in word form.",
+     "child": "forty-seven tenths",
+     "answer": "forty-seven hundredths",
+     "check": ""
+    }
+   ]
+  }
+ ],
+ "5.NBT.A.3-2": [
+  {
+   "id": "longer_decimal_is_greater",
+   "about": "Compare place by place, not by length",
+   "belief": "Thinks the decimal with more digits is greater",
+   "from": "skill map",
+   "game": "luge-run-photo-finish",
+   "seenIn": "answer",
+   "comesFrom": "4.NF.C.7-1",
+   "comesFromWhy": "The same idea is needed with tenths and hundredths first.",
+   "examples": [
+    {
+     "problem": "Put <, >, or = : 0.45 __ 0.405",
+     "child": "<",
+     "answer": ">",
+     "check": ""
+    },
+    {
+     "problem": "Which is greater, 2.7 or 2.695?",
+     "child": "2.695",
+     "answer": "2.7",
+     "check": ""
+    },
+    {
+     "problem": "Order from least to greatest: 0.5, 0.49, 0.487",
+     "child": "0.5, 0.49, 0.487",
+     "answer": "0.487, 0.49, 0.5",
+     "check": ""
+    },
+    {
+     "problem": "Compare 0.6 and 0.600. Write <, > or =.",
+     "child": "<",
+     "answer": "=",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "thousandths_are_tiny",
+   "about": "More digits can add a little more",
+   "belief": "Thinks thousandths are tiny, so the decimal with fewer digits is always the greater one",
+   "from": "picked by hand",
+   "newWorld": "Squeaky Gecko",
+   "seenIn": "answer",
+   "comesFrom": "4.NF.C.5-1",
+   "comesFromWhy": "4 tenths has to be seen as 400 thousandths before the two can be compared.",
+   "examples": [
+    {
+     "problem": "Put <, >, or = : 0.4 __ 0.478",
+     "child": ">",
+     "answer": "<",
+     "check": ""
+    },
+    {
+     "problem": "Which is greater, 0.5 or 0.508?",
+     "child": "0.5",
+     "answer": "0.508",
+     "check": ""
+    },
+    {
+     "problem": "Which decimal is smaller: 1.6 or 1.625?",
+     "child": "1.625",
+     "answer": "1.6",
+     "check": ""
+    },
+    {
+     "problem": "Put in order from least to greatest: 0.7, 0.69, 0.704",
+     "child": "0.704, 0.69, 0.7",
+     "answer": "0.69, 0.7, 0.704",
+     "check": ""
+    },
+    {
+     "problem": "Compare 0.3 and 0.300.",
+     "child": ">",
+     "answer": "=",
+     "check": ""
+    }
+   ]
+  }
+ ]
+}

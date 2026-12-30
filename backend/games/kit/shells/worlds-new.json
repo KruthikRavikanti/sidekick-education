@@ -1009,6 +1009,103 @@
    }
   }
  },
+ "copycat": {
+  "name": "Copy Cat",
+  "oneLine": "A grumpy office cat runs a copier: every slam of the lid makes one more sheet with just as many mice.",
+  "actions": [
+   "swipe",
+   "add-one",
+   "write",
+   "tap-each"
+  ],
+  "models": [
+   "equal-groups",
+   "equation"
+  ],
+  "topics": [
+   "multiplication",
+   "word-problems"
+  ],
+  "numbers": [
+   "to-100"
+  ],
+  "places": [
+   "city",
+   "animals"
+  ],
+  "moods": [
+   "silly"
+  ],
+  "tone": "playful",
+  "heroes": [
+   "cat",
+   "office animals"
+  ],
+  "things": [
+   "copier",
+   "sheet",
+   "shredder",
+   "rubber stamp",
+   "order form",
+   "clothes line"
+  ],
+  "shows": "5 × 7 is 5 sheets in all with 7 on each, and 7 × 5 makes other sheets.",
+  "bestFor": "reading and writing multiplication as equal groups",
+  "notFor": "more than 8 groups or 9 in a group, division, arrays",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": true
+  },
+  "kinds": {
+   "copy": {
+    "does": "Slam the lid until the right number of equal sheets hangs there, or feed the shredder.",
+    "keys": [
+     "n",
+     "size",
+     "have",
+     "blank",
+     "what"
+    ],
+    "actions": [
+     "swipe",
+     "add-one"
+    ],
+    "models": [
+     "equal-groups"
+    ],
+    "topics": [
+     "multiplication",
+     "word-problems"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   },
+   "form": {
+    "does": "Thump number stamps on an order form that makes the sheets in the picture, like 4 × 6 = 24.",
+    "keys": [
+     "n",
+     "size",
+     "what"
+    ],
+    "actions": [
+     "write",
+     "drag"
+    ],
+    "models": [
+     "equal-groups",
+     "equation"
+    ],
+    "topics": [
+     "multiplication"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   }
+  }
+ },
  "echocave": {
   "name": "Echo Cave",
   "oneLine": "Pick a tool for the story: a horn calls whole groups of bats, a rope one, a lamp sends one off.",
@@ -1476,6 +1573,156 @@
     ],
     "numbers": [
      "fractions"
+    ]
+   }
+  }
+ },
+ "hottub": {
+  "name": "Hot Tub Street",
+  "oneLine": "Park one hot tub on a frozen street so nobody runs far in a bathrobe, or let a narwhal break the ice.",
+  "actions": [
+   "slide",
+   "steer",
+   "find",
+   "drag"
+  ],
+  "models": [
+   "dot-plot",
+   "number-line"
+  ],
+  "topics": [
+   "statistics",
+   "data-graphs"
+  ],
+  "numbers": [
+   "to-100"
+  ],
+  "places": [
+   "snow",
+   "mountain",
+   "night"
+  ],
+  "moods": [
+   "silly",
+   "wonder"
+  ],
+  "tone": "sleek",
+  "heroes": [
+   "Walt, who lives far from everybody",
+   "Gerald the narwhal",
+   "neighbors in bathrobes"
+  ],
+  "things": [
+   "hot tub",
+   "house",
+   "tent",
+   "sled",
+   "ice floe",
+   "window",
+   "list of numbers"
+  ],
+  "shows": "The center is the middle of the crowd, not of the street, and an outlier is far away, not big.",
+  "bestFor": "center, spread, shape, clusters and outliers of a small data set",
+  "notFor": "more than 10 values, decimals, ranges over 24, working out a mean",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": false
+  },
+  "kinds": {
+   "park": {
+    "does": "Slide the tub to the center. Everybody runs there, and who runs 5 houses freezes.",
+    "keys": [
+     "job",
+     "homes",
+     "axis",
+     "from",
+     "dark"
+    ],
+    "actions": [
+     "slide"
+    ],
+    "models": [
+     "dot-plot",
+     "number-line"
+    ],
+    "topics": [
+     "statistics"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   },
+   "tent": {
+    "does": "Park at the center, then pull a tent from the first house to the last for the spread.",
+    "keys": [
+     "job",
+     "homes",
+     "axis",
+     "from",
+     "dark"
+    ],
+    "actions": [
+     "slide"
+    ],
+    "models": [
+     "dot-plot",
+     "number-line"
+    ],
+    "topics": [
+     "statistics"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   },
+   "sled": {
+    "does": "Center and spread, then lay a sled on the long tail, which fetches the far neighbor.",
+    "keys": [
+     "job",
+     "homes",
+     "axis",
+     "from",
+     "dark"
+    ],
+    "actions": [
+     "slide",
+     "drag"
+    ],
+    "models": [
+     "dot-plot",
+     "number-line"
+    ],
+    "topics": [
+     "statistics"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   },
+   "split": {
+    "does": "Steer a narwhal under the ice and break it at long empty stretches: clusters stay, outliers float off.",
+    "keys": [
+     "job",
+     "homes",
+     "axis",
+     "from",
+     "dark"
+    ],
+    "actions": [
+     "steer",
+     "find"
+    ],
+    "models": [
+     "dot-plot",
+     "number-line"
+    ],
+    "topics": [
+     "statistics",
+     "data-graphs"
+    ],
+    "numbers": [
+     "to-100"
     ]
    }
   }
@@ -2882,6 +3129,149 @@
     ],
     "numbers": [
      "to-100"
+    ]
+   }
+  }
+ },
+ "squeakygecko": {
+  "name": "Squeaky Gecko",
+  "oneLine": "A gecko washes filthy windows by tenths, hundredths and thousandths, and uncovers very shy customers.",
+  "actions": [
+   "swipe",
+   "drag",
+   "slide",
+   "order"
+  ],
+  "models": [
+   "area-model",
+   "place-value"
+  ],
+  "topics": [
+   "decimals",
+   "place-value",
+   "comparing"
+  ],
+  "numbers": [
+   "decimals"
+  ],
+  "places": [
+   "city",
+   "home"
+  ],
+  "moods": [
+   "silly"
+  ],
+  "tone": "playful",
+  "heroes": [
+   "gecko",
+   "seal",
+   "bat",
+   "sunflower"
+  ],
+  "things": [
+   "window",
+   "squeegee",
+   "sponge",
+   "toothbrush",
+   "bucket",
+   "order slip",
+   "light beam"
+  ],
+  "shows": "A strip, a small square and a sliver of one window are a tenth, a hundredth and a thousandth.",
+  "bestFor": "reading, writing and comparing decimals to thousandths",
+  "notFor": "numbers over 9.999, adding decimals, rounding",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": false
+  },
+  "kinds": {
+   "wash": {
+    "does": "Pick a squeegee, sponge or toothbrush and rub the glass until just 0.04 or 2.063 windows are clean.",
+    "keys": [
+     "num",
+     "trap",
+     "who"
+    ],
+    "actions": [
+     "swipe"
+    ],
+    "models": [
+     "area-model",
+     "place-value"
+    ],
+    "topics": [
+     "decimals",
+     "place-value"
+    ],
+    "numbers": [
+     "decimals"
+    ]
+   },
+   "sign": {
+    "does": "Slide the digits along six hooks until they say forty-seven thousandths, then watch it washed.",
+    "keys": [
+     "num",
+     "trap",
+     "who"
+    ],
+    "actions": [
+     "slide",
+     "write"
+    ],
+    "models": [
+     "place-value",
+     "area-model"
+    ],
+    "topics": [
+     "decimals",
+     "place-value"
+    ],
+    "numbers": [
+     "decimals"
+    ]
+   },
+   "tool": {
+    "does": "0.35 is 35 of what? Give Gecko the one tool that makes 35 wipes clean 0.35 of the window.",
+    "keys": [
+     "num",
+     "trap",
+     "who"
+    ],
+    "actions": [
+     "drag",
+     "match"
+    ],
+    "models": [
+     "area-model",
+     "place-value"
+    ],
+    "topics": [
+     "decimals",
+     "place-value"
+    ],
+    "numbers": [
+     "decimals"
+    ]
+   },
+   "light": {
+    "does": "Carry Bat, Cat and Sunflower to rooms by the number on each window, then see the light fall in.",
+    "keys": [
+     "nums"
+    ],
+    "actions": [
+     "drag",
+     "order"
+    ],
+    "models": [
+     "area-model"
+    ],
+    "topics": [
+     "decimals",
+     "comparing"
+    ],
+    "numbers": [
+     "decimals"
     ]
    }
   }

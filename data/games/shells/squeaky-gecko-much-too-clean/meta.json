@@ -1,0 +1,10 @@
+{
+  "subskillId": "5.NBT.A.3-1",
+  "title": "Squeaky Gecko: Much Too Clean",
+  "emoji": "🧽",
+  "premise": "Gecko washes windows, and his customers are very shy. Clean just as much as they ask for!",
+  "idea": "One dirty window is the whole. A squeegee swipe cleans a tenth, a dab of the sponge a hundredth, a rub with the toothbrush a thousandth, all to scale and all wiped with the finger. Seal is in the tub and wants only 0.04 clean. A child who expects oneths after the point takes the 4 for tenths, wipes four wide strips, and Seal throws the soap. Then digits slide along hooks to match words like forty-seven thousandths, and 35 wipes need the right tool: with the squeegee they wash three and a half windows and flood the street.",
+  "author": "Claude (shell)",
+  "shell": "squeakygecko",
+  "mistake": "expects_oneths"
+}
