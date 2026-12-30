@@ -142,14 +142,27 @@ def _audit(conn, security, task, record_ref, outcome, *, model='', prompt_versio
 
 
 def remove_homework_evidence(security, kid_id, problem_ids, *, expected_session=None):
-    """Remove upload-linked observations while preserving independent history."""
+    """Remove upload-linked observations while preserving independent history. A question that was also sent in on another page
+    is still counted once, from the oldest of the pages that are left."""
     with security.db.transaction() as conn:
         authorize(security, conn, kid_id, expected_session, 'parent' if expected_session else None)
-        affected = set()
+        affected, questions = set(), set()
         for problem_id in problem_ids:
-            affected.update(row[0] for row in conn.execute("SELECT subskill_id FROM learning_evidence WHERE kid_id=? AND source='homework' AND source_ref=? AND subskill_id IS NOT NULL", (kid_id, problem_id)))
+            for row in conn.execute("SELECT subskill_id,fingerprint FROM learning_evidence WHERE kid_id=? AND source='homework' AND source_ref=?", (kid_id, problem_id)):
+                affected.add(row['subskill_id'])
+                questions.add(row['fingerprint'])
             conn.execute("DELETE FROM learning_evidence WHERE kid_id=? AND source='homework' AND source_ref=?", (kid_id, problem_id))
-        for subskill_id in affected:
+        for fingerprint in questions - {None}:
+            if conn.execute("SELECT 1 FROM learning_evidence WHERE kid_id=? AND fingerprint=? AND source='homework' AND eligible=1", (kid_id, fingerprint)).fetchone():
+                continue
+            # Held to the same rules as when it was recorded, but for the one that it was already counted.
+            copy = conn.execute("""SELECT e.id,e.subskill_id FROM learning_evidence e JOIN homework_problems p ON p.id=e.source_ref AND p.kid_id=e.kid_id
+                WHERE e.kid_id=? AND e.fingerprint=? AND e.source='homework' AND e.subskill_id IS NOT NULL AND e.correctness!='ungraded' AND e.confidence>=? AND p.teacher_conflict=0
+                ORDER BY e.id LIMIT 1""", (kid_id, fingerprint, CONFIG.mapping_confidence)).fetchone()
+            if copy:
+                conn.execute('UPDATE learning_evidence SET eligible=1 WHERE id=?', (copy['id'],))
+                affected.add(copy['subskill_id'])
+        for subskill_id in affected - {None}:
             _recompute(conn, kid_id, subskill_id, security.clock.now())
 
 

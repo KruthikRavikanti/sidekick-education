@@ -208,6 +208,25 @@ def test_parent_delete_removes_files_problems_evidence(homework_context,kid_clie
         assert conn.execute('SELECT COUNT(*) FROM learning_evidence').fetchone()[0] == 0
 
 
+def test_deleting_one_of_two_photos_of_a_page_keeps_what_the_other_shows(homework_context,kid_client):
+    security,kid_id,_=homework_context
+    page=extraction([problem('Compute 3 + 4.','8','1'),problem('Compute 5 + 6.','10','2')])
+    first,second=(ingest(homework_context,FakeAdapter(),data=image_bytes(label),extracted=page) for label in ('blurry','clear'))
+
+    def evidence():
+        with security.db.transaction() as conn:
+            rows=conn.execute("SELECT p.upload_id,e.eligible FROM learning_evidence e JOIN homework_problems p ON p.id=e.source_ref").fetchall()
+            states=[service._homework_state(conn,kid_id,row[0])['status'] for row in conn.execute('SELECT DISTINCT subskill_id FROM learning_evidence WHERE subskill_id IS NOT NULL')]
+        return {upload:[row['eligible'] for row in rows if row['upload_id'] == upload] for upload in {row['upload_id'] for row in rows}},states
+    from backend.gap import service
+    assert evidence() == ({first['id']:[1,1],second['id']:[0,0]},['needs_support'])   # two photos of a page count once
+    assert unlock(kid_client).status_code == 200
+    delete_upload(security,kid_id,first['id'],session(security))
+    assert evidence() == ({second['id']:[1,1]},['needs_support'])   # the gap is still there, and still counts once
+    delete_upload(security,kid_id,second['id'],session(security))
+    assert evidence() == ({},[])
+
+
 def test_private_text_redacted_and_header_masked(homework_context):
     adapter=FakeAdapter()
     extracted=extraction([problem('Alex: Compute 3 + 4. Email parent@example.com','8')])
