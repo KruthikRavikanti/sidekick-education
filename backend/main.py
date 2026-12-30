@@ -40,7 +40,11 @@ from .gap.homework import persist_ingest, resume_upload
 from .gap.storage import max_upload_bytes
 MAX_IMAGE_BYTES = 10 * 1024 * 1024
 MAX_BODY_BYTES = MAX_IMAGE_BYTES + 64 * 1024
-MAX_PIXELS = 24_000_000
+# The standard photo of a recent iPhone is 5712 by 4284, which is 24,470,208 pixels.
+MAX_PIXELS = 25_000_000
+# A photo above this is halved on the way in, so it needs no more memory than the photos below it. Half of it is still
+# about as much as the reader looks at.
+FULL_SIZE_PIXELS = 24_000_000
 Image.MAX_IMAGE_PIXELS = MAX_PIXELS
 register_heif_opener(thumbnails=False, depth_images=False, aux_images=False, decode_threads=2)
 MIME_FORMATS = {"image/jpeg": "JPEG", "image/png": "PNG", "image/webp": "WEBP",
@@ -229,10 +233,14 @@ def prepare_image(data: bytes, mime: str) -> bytes:
                     raise ValueError
                 image.verify()
             with Image.open(io.BytesIO(data)) as image:
+                if image.width * image.height > FULL_SIZE_PIXELS:
+                    image.draft("RGB", (image.width // 2, image.height // 2))   # a JPEG is opened at half its size; others are not
                 image.load()
                 # HEIF transformations may change dimensions during decoding.
                 if image.width * image.height > MAX_PIXELS or min(image.size) < 64:
                     raise ValueError
+                if image.width * image.height > FULL_SIZE_PIXELS:
+                    image = (image if image.mode == "RGB" else image.convert("RGB")).reduce(2)
                 normalized = ImageOps.exif_transpose(image).convert("RGB")
                 normalized.info.clear()
                 out = io.BytesIO()

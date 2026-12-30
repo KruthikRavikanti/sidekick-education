@@ -62,6 +62,49 @@ def test_heif_is_normalized_for_reader_but_original_stays_private(
     assert original.headers["cache-control"] == "no-store"
 
 
+def iphone_photo(fmt):
+    """The size a recent iPhone takes by default: 5712 by 4284. The left third is dark. A JPEG is stored on its side with a note
+    to turn it, as phones do; a HEIC is stored upright."""
+    photo = Image.new("RGB", (4284, 5712), "white")
+    photo.paste((30, 30, 30), (0, 0, 1428, 5712))
+    exif = Image.Exif()
+    exif[315] = "private camera metadata"
+    output = io.BytesIO()
+    if fmt == "JPEG":
+        exif[274] = 6
+        photo = photo.transpose(Image.Transpose.ROTATE_90)
+    photo.save(output, fmt, quality=80, exif=exif, **({} if fmt == "JPEG" else {"enc_params": {"preset": "ultrafast"}}))
+    return output.getvalue()
+
+
+@pytest.mark.parametrize("fmt,mime", [("JPEG", "image/jpeg"), ("HEIF", "image/heic")])
+def test_the_standard_iphone_photo_is_read_and_kept_as_it_was_sent(kid_client, monkeypatch, fmt, mime):
+    reader = AsyncMock(return_value=fixture_extraction())
+    monkeypatch.setattr(main, "extract_with_vision", reader)
+    data = iphone_photo(fmt)
+    response = kid_client.post("/api/extract", files={"file": ("photo", data, mime)})
+    assert response.status_code == 200, response.text
+    with Image.open(io.BytesIO(reader.await_args.args[0])) as page:
+        # Half as wide and half as high, the right way up.
+        assert page.format == "PNG" and page.mode == "RGB" and page.size == (2142, 2856)
+        assert max(page.getpixel((300, 1400))) < 60 and min(page.getpixel((1800, 1400))) > 220
+        assert not page.getexif()
+    original = kid_client.get(f"/api/learning/kid/uploads/{response.headers['X-Sidekick-Upload-Id']}/file")
+    assert original.content == data
+
+
+@pytest.mark.parametrize("mode,fmt,mime", [("RGB", "PNG", "image/png"), ("RGBA", "PNG", "image/png"), ("P", "PNG", "image/png"),
+                                           ("RGB", "WEBP", "image/webp"), ("L", "JPEG", "image/jpeg"), ("RGB", "JPEG", "image/jpeg")])
+def test_only_a_photo_above_the_full_size_is_halved(monkeypatch, mode, fmt, mime):
+    output = io.BytesIO()
+    Image.new(mode, (400, 300), 1 if mode == "P" else "white").save(output, fmt)
+    size = lambda: Image.open(io.BytesIO(main.prepare_image(output.getvalue(), mime))).size
+    monkeypatch.setattr(main, "FULL_SIZE_PIXELS", 400 * 300)
+    assert size() == (400, 300)
+    monkeypatch.setattr(main, "FULL_SIZE_PIXELS", 400 * 300 - 1)
+    assert size() == (200, 150)
+
+
 def test_parent_upload_accepts_heif(kid_client, heif_photo, monkeypatch):
     child_id = kid_client.get("/api/auth/session").json()["activeKidProfileId"]
     assert picker(kid_client).status_code == 200

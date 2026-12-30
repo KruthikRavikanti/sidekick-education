@@ -368,7 +368,7 @@ Before model image calls, EXIF metadata is stripped and the top 6% of each page 
 | `SIDEKICK_HEADER_REDACTION_FRACTION` | `0.06` | 0–0.2 of page height; zero disables masking |
 | `SIDEKICK_CHECK_ALL_WORK` | `true` | Every written math answer is checked against the child's work: the reader works the problem out, compares, and says how far the work got. `false` goes back to exact math only |
 
-The PDF renderer rejects encrypted/invalid/oversized files and caps rendered output at 128 MiB. Photos also pass the reader's JPEG/PNG/WebP/HEIC/HEIF integrity, single-frame, minimum 64-pixel dimension, and 24-megapixel checks. Both upload APIs use the configured size bound. Limits apply before provider calls. The renderer is a bounded local process, not a hardened isolation service.
+The PDF renderer rejects encrypted/invalid/oversized files and caps rendered output at 128 MiB. Photos also pass the reader's JPEG/PNG/WebP/HEIC/HEIF integrity, single-frame, minimum 64-pixel dimension, and 25-megapixel checks. A photo above 24 megapixels, such as the standard 5712 by 4284 photo of a recent iPhone, is halved on the way in, so it needs no more memory than a smaller one; the original is kept as it was sent. Both upload APIs use the configured size bound. Limits apply before provider calls. The renderer is a bounded local process, not a hardened isolation service.
 
 ## API and extraction contract
 
