@@ -348,6 +348,15 @@ async def resume_upload(security, kid_id, upload_id, *, extractor, expected_sess
     return upload_view(security,kid_id,upload_id,expected_session=expected_session)
 
 
+def release_interrupted(security):
+    """Pages that were still being read when the server stopped. A server without a separate worker has nobody to go on with
+    them, so when it starts they are marked as stopped, and the family is offered Try again instead of a page that is
+    "being read" for good. Returns how many there were."""
+    with security.db.transaction() as connection:
+        return connection.execute("""UPDATE homework_uploads SET state='failed',error_code='processing_failed',lease_token=NULL,lease_until=NULL,updated_at=?
+            WHERE stage!='deleting' AND (state='processing' OR (state='pending' AND source!='fixture'))""", (security.clock.now(),)).rowcount
+
+
 def _check_lease(security,connection,kid_id,upload_id,lease,expected_session):
     row = _owned_upload(security,connection,kid_id,upload_id,expected_session)
     if row["lease_token"] != lease:

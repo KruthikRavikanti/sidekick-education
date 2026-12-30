@@ -153,14 +153,18 @@ async def lifespan(_app):
             await smoke.run_and_log(option)
 
     tasks = [asyncio.create_task(startup())] if voice_check or check or tier_check or smoke_wanted else []
-    try:   # a server without a separate worker also makes the lessons that were kept for the next day
+    try:   # a server without a separate worker has a few things of its own to look after
         if os.getenv("APP_ENV", "").strip().casefold() not in {"", "development", "test"}:
             from .lessons import after_upload
             security = get_security(SimpleNamespace(app=_app))
             if after_upload.builds_here(security):
+                from .gap.homework import release_interrupted
+                stopped = release_interrupted(security)
+                if stopped:
+                    print(f"uploads stopped by a restart: {stopped}", flush=True)
                 tasks.append(asyncio.create_task(after_upload.tend(security)))
     except Exception as error:   # it must never stop the server
-        print(f"lessons for tomorrow: could not start ({type(error).__name__})", flush=True)
+        print(f"looking after uploads and lessons: could not start ({type(error).__name__})", flush=True)
     yield
     for task in tasks:
         task.cancel()

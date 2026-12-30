@@ -2240,3 +2240,27 @@ def test_the_server_asks_for_the_game_again_while_the_answer_key_is_being_worked
     after_upload.start(security_context, child['id'], page_id)
     said = capsys.readouterr().out
     assert 'game=not_asked error=RuntimeError' in said and 'lesson=not_asked' in said and 'secret words' not in said
+
+
+def test_a_page_cut_off_by_a_restart_offers_try_again_on_a_server_without_a_worker(family, security_context, lessons_on, monkeypatch):
+    from backend import main
+    child, client = family
+    cut_off, fine = upload(security_context, child, state='processing'), upload(security_context, child)
+    monkeypatch.setattr(after_upload, 'builds_here', lambda security: True)
+
+    async def start():
+        async with main.lifespan(main.app):
+            return any('tend' in str(task.get_coro()) for task in asyncio.all_tasks())
+    before = getattr(main.app.state, 'security', None)
+    main.app.state.security = security_context
+    try:
+        monkeypatch.setenv('APP_ENV', 'test')
+        assert run(start()) is False   # development and tests are left alone
+        assert client.get(f'/api/learning/kid/uploads/{cut_off}').json()['state'] == 'processing'
+        monkeypatch.setenv('APP_ENV', 'production')
+        assert run(start()) is True
+    finally:
+        main.app.state.security = before
+    page = client.get(f'/api/learning/kid/uploads/{cut_off}').json()
+    assert page['state'] == 'failed' and page['working'] is False and page['error']['canRetry'] is True and 'Try again' in page['error']['message']
+    assert client.get(f'/api/learning/kid/uploads/{fine}').json()['state'] == 'completed'
