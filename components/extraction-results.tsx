@@ -48,7 +48,18 @@ function Transcription({
 
 const CONTEXT: Record<SharedContext["type"], string> = { passage: "Passage", table: "Table", diagram: "Picture", other: "From the page" };
 
+/** A table from the page as rows of cells, or null when the text is not one. The reader writes a row as "Flour | 3/4 cup". */
+export function tableRows(text: string | null): string[][] | null {
+  const lines = (text ?? "").split("\n").map((line) => line.trim()).filter(Boolean);
+  if (lines.length < 2 || !lines.every((line) => line.includes("|"))) return null;
+  const rows = lines
+    .map((line) => line.replace(/^\||\|$/g, "").split("|").map((cell) => pageWords(cell)))
+    .filter((cells) => !cells.every((cell) => /^:?-*:?$/.test(cell)));
+  return rows.length > 1 && rows.every((cells) => cells.length === rows[0].length) ? rows : null;
+}
+
 function ContextCard({ context }: { context: SharedContext }) {
+  const rows = context.content.uncertain ? null : tableRows(context.content.text);
   return (
     <details className="context-card" id={`context-${context.id}`} open>
       <summary>
@@ -66,7 +77,20 @@ function ContextCard({ context }: { context: SharedContext }) {
         <ChevronDown size={18} aria-hidden="true" />
       </summary>
       <div className="context-content">
-        <Transcription value={context.content} />
+        {rows ? (
+          <table className="context-table">
+            <thead>
+              <tr>{rows[0].map((cell, i) => <th key={i} scope="col">{cell}</th>)}</tr>
+            </thead>
+            <tbody>
+              {rows.slice(1).map((cells, row) => (
+                <tr key={row}>{cells.map((cell, i) => <td key={i}>{cell}</td>)}</tr>
+              ))}
+            </tbody>
+          </table>
+        ) : (
+          <Transcription value={context.content} />
+        )}
       </div>
     </details>
   );

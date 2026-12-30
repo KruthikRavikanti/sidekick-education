@@ -615,6 +615,22 @@ img {
   line-height: 1.8;
   overflow-x: auto;
 }
+.context-table {
+  border-collapse: collapse;
+  font: inherit;
+}
+.context-table th,
+.context-table td {
+  padding: 6px 22px 6px 0;
+  text-align: left;
+  vertical-align: top;
+}
+.context-table th {
+  font-weight: 800;
+}
+.context-table tbody tr {
+  border-top: 1px solid rgb(5 74 41 / 16%);
+}
 .problem-list {
   display: flex;
   flex-direction: column;

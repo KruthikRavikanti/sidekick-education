@@ -340,9 +340,9 @@ test("fractions results let the child browse mistakes, steps, blanks, uncertaint
   ).toHaveCount(2);
   await expect(detail.getByText("Some of this was hard to read. What we could read is above.", { exact: true })).toBeVisible();
   await tiles.nth(3).click();
-  await expect(
-    detail.getByText("Ingredient | Amount", { exact: false }),
-  ).toBeVisible();
+  // A table on the page is a table here too.
+  await expect(detail.locator(".context-table th")).toHaveText(["Ingredient", "Amount"]);
+  await expect(detail.locator(".context-table td")).toHaveText(["Flour", "3/4 cup", "Sugar", "1/4 cup"]);
   await expect(detail.locator("#context-recipe-table summary")).toContainText("Recipe table");
   await expect(
     detail.getByText("Selected choice", { exact: true }),
