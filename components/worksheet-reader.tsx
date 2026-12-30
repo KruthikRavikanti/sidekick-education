@@ -17,7 +17,8 @@ import {
 } from "lucide-react";
 import type { Extraction } from "@/lib/extraction";
 import { ExtractionResults } from "./extraction-results";
-import { apiFetch, clearCSRF } from "@/lib/account-api";
+import { apiFetch, clearCSRF, errorMessage, FriendlyError, serverMessage } from "@/lib/account-api";
+import { ask, forgetReading, pause, readingKey, resumeWork, sendWork, stillWorking, waitForChecks } from "@/lib/send-work";
 import { useAccountSession } from "./account-session";
 import type { UploadRecord } from "@/lib/learning-types";
 import {
@@ -66,7 +67,7 @@ export function WorksheetReader({ initialUploadId }: { initialUploadId?: string 
   const [gameState, setGameState] = useState<GameSuggestionState>(null);
   // Opening the page for an upload that was already read (coming back from its lesson or game).
   // A page that was waiting for its lesson and game finds its upload in the address.
-  const [openId] = useState(() => initialUploadId ?? waitedUpload());
+  const [openId, setOpenId] = useState(() => initialUploadId ?? waitedUpload());
   const [reopening, setReopening] = useState(!!openId);
   const [limits, setLimits] = useState({ maxBytes: MAX_BYTES, maxPages: 6 });
   const uploadRef = useRef<HTMLInputElement>(null);
@@ -139,7 +140,7 @@ export function WorksheetReader({ initialUploadId }: { initialUploadId?: string 
     try {
       selected = normalizeUploadFile(next);
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : "Choose another photo.");
+      setError(errorMessage(caught));
       return;
     }
     setFile(selected);
@@ -181,16 +182,15 @@ export function WorksheetReader({ initialUploadId }: { initialUploadId?: string 
           return;
         }
         if (data?.error?.code === "csrf_failed") clearCSRF();
-        throw new Error(
-          data?.error?.message ||
-            `That ${noun} couldn’t be opened. Please choose it again.`,
+        throw new FriendlyError(
+          serverMessage(data, response.status, `That ${noun} couldn’t be opened. Please choose it again.`),
         );
       }
       const pages = Number(response.headers.get("X-Sidekick-Pages")) || null;
       const image = await response.blob();
       if (controller.signal.aborted || selectionRef.current !== selection) return;
       if (image.type !== "image/png" || image.size === 0)
-        throw new Error(`That ${noun} couldn’t be opened. Please choose it again.`);
+        throw new FriendlyError(`That ${noun} couldn’t be opened. Please choose it again.`);
       setPdfPages(isPDF ? pages : null);
       setPreviewBlob(image);
       setTimeout(() => {
@@ -207,9 +207,9 @@ export function WorksheetReader({ initialUploadId }: { initialUploadId?: string 
       setError(
         controller.signal.reason === "timeout"
           ? `Opening this ${noun} took too long. Choose it again or try another one.`
-          : caught instanceof Error && caught.message !== "Failed to fetch"
+          : caught instanceof FriendlyError
             ? caught.message
-            : `Sidekick couldn’t connect. Choose the ${noun} again to retry.`,
+            : `Sidekick couldn’t connect. Check your connection and choose the ${noun} again.`,
       );
     } finally {
       clearTimeout(timeout);
@@ -227,28 +227,38 @@ export function WorksheetReader({ initialUploadId }: { initialUploadId?: string 
     const controller = new AbortController();
     void (async () => {
       try {
-        const response = await apiFetch(`/api/learning/kid/uploads/${encodeURIComponent(openId)}`, {
-          signal: controller.signal,
-        });
-        const record = (await response.json().catch(() => null)) as UploadRecord | null;
+        let reply = await ask(`/api/learning/kid/uploads/${encodeURIComponent(openId)}`, controller.signal);
+        // A connection that dropped for a moment does not close the page.
+        for (let tries = 0; tries < 30 && (!reply || reply.response.status >= 500); tries++) {
+          await pause(2000, controller.signal);
+          reply = await ask(`/api/learning/kid/uploads/${encodeURIComponent(openId)}`, controller.signal);
+        }
+        const record = reply?.data as UploadRecord | null;
         if (controller.signal.aborted) return;
         const read = record?.extraction;
-        if (!response.ok || !read?.worksheet || !Array.isArray(read.problems) || !read.problems.length) {
+        if (!reply?.response.ok || !read?.worksheet || !Array.isArray(read.problems) || !read.problems.length) {
           showUploadAddress(null);
           return;
         }
-        checkedRef.current = record?.state === "completed" || record?.state === "failed";
+        checkedRef.current = !stillWorking(record!);
         setAnswers(Array.isArray(record?.answers) ? record.answers : undefined);
         setWork(Array.isArray(record?.work) ? record.work : undefined);
         if (waitedUpload() === openId) {
-          // The page was closed or refreshed while its lesson and game were being made: go back to waiting.
-          controllerRef.current = controller;
-          setStage("checking");
-          setPhase("reading");
-          setReopening(false);
-          const made = await waitForExtras(openId, controller.signal, setMaking);
-          if (controller.signal.aborted) return;
-          setExtras(made);
+          // The page was closed or refreshed while its answers were checked, or its lesson and game made: go back to
+          // waiting. A demo page has none of that to wait for.
+          if (read.source !== "fixture") {
+            controllerRef.current = controller;
+            setStage("checking");
+            setPhase("reading");
+            setReopening(false);
+            const checks = await waitForChecks(openId, controller.signal, CHECK_WAIT_MS);
+            if (checks.answers) setAnswers(checks.answers);
+            if (checks.work) setWork(checks.work);
+            checkedRef.current = checks.done;
+            const made = await waitForExtras(openId, controller.signal, setMaking);
+            if (controller.signal.aborted) return;
+            setExtras(made);
+          }
           showUploadAddress(openId);
         }
         setResult(read);
@@ -263,6 +273,33 @@ export function WorksheetReader({ initialUploadId }: { initialUploadId?: string 
     return () => controller.abort();
   }, [openId]);
 
+  // The phone closed this page, or it was refreshed, while work was being read. The server went on reading, so the
+  // child finds the same screen again and then their page. Nothing is sent a second time.
+  useEffect(() => {
+    const key = openId ? null : readingKey();
+    if (!key) return;
+    const controller = new AbortController();
+    controllerRef.current = controller;
+    setStage("reading");
+    setPhase("reading");
+    void resumeWork(key, controller.signal, setPagesRead)
+      .then((sent) => {
+        forgetReading();
+        if (sent?.id && sent.response.ok && !sent.failed) {
+          showUploadAddress(sent.id, true);
+          setOpenId(sent.id);
+          return;
+        }
+        if (sent?.failed) setError(sent.failed);
+        setPhase("upload");
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setPhase("upload");
+      });
+    return () => controller.abort();
+    // Once, when the page opens.
+  }, []);
+
   // Checking runs on the server after the page is read. Ask for the verdicts until every answer has one,
   // the work fails, or a few minutes pass; demo pages are never checked.
   useEffect(() => {
@@ -274,17 +311,15 @@ export function WorksheetReader({ initialUploadId }: { initialUploadId?: string 
     setChecking(true);
     async function poll() {
       try {
-        const response = await apiFetch(`/api/learning/kid/uploads/${uploadId}`, {
-          signal: controller.signal,
-        });
-        const record = (await response.json().catch(() => null)) as UploadRecord | null;
+        const look = await ask(`/api/learning/kid/uploads/${uploadId}`, controller.signal);
+        const record = look?.data as UploadRecord | null | undefined;
         if (controller.signal.aborted) return;
         if (Array.isArray(record?.answers)) setAnswers(record.answers);
         if (Array.isArray(record?.work)) setWork(record.work);
+        // A look that did not get through is no answer: look again.
+        const heard = !!look && look.response.status < 500;
         const finished =
-          !response.ok ||
-          record?.state === "completed" ||
-          record?.state === "failed" ||
+          (heard && (!look.response.ok || !stillWorking(record!))) ||
           Date.now() - started > 5 * 60_000;
         if (finished) setChecking(false);
         else
@@ -310,6 +345,7 @@ export function WorksheetReader({ initialUploadId }: { initialUploadId?: string 
   }
 
   function reset() {
+    forgetReading();
     showUploadAddress(null);
     selectionRef.current += 1;
     controllerRef.current?.abort();
@@ -356,57 +392,7 @@ export function WorksheetReader({ initialUploadId }: { initialUploadId?: string 
       isPDF ? 600000 : 240000,
     );
     try {
-      const body = new FormData();
-      body.append("file", file);
-      let response = await apiFetch(
-        isPDF ? "/api/learning/kid/uploads" : "/api/extract",
-        {
-          method: "POST",
-          body,
-          signal: controller.signal,
-        },
-      );
-      let data = await response.json().catch(() => null);
-      let savedId = response.headers.get("X-Sidekick-Upload-Id");
-      if (isPDF && response.ok && data?.id) {
-        savedId = data.id;
-        while (
-          !data.extraction &&
-          ["pending", "processing"].includes(data.state)
-        ) {
-          await new Promise<void>((resolve, reject) => {
-            const abort = () => {
-              clearTimeout(timer);
-              reject(new DOMException("Aborted", "AbortError"));
-            };
-            const timer = setTimeout(() => {
-              controller.signal.removeEventListener("abort", abort);
-              resolve();
-            }, 1500);
-            if (controller.signal.aborted) abort();
-            else
-              controller.signal.addEventListener("abort", abort, {
-                once: true,
-              });
-          });
-          response = await apiFetch(`/api/learning/kid/uploads/${savedId}`, {
-            signal: controller.signal,
-          });
-          data = await response.json().catch(() => null);
-          if (typeof data?.pagesRead === "number") setPagesRead(data.pagesRead);
-          if (!response.ok) break;
-        }
-        if (response.ok) {
-          const record = data as UploadRecord;
-          if (!record.extraction)
-            throw new Error(
-              typeof record.error === "object"
-                ? record.error?.message
-                : "The page couldn’t be read. Please retry.",
-            );
-          data = record.extraction;
-        }
-      }
+      const { response, data, id: savedId, failed } = await sendWork(file, controller.signal, setPagesRead);
       if (controller.signal.aborted || controllerRef.current !== controller)
         return;
       if (
@@ -422,21 +408,20 @@ export function WorksheetReader({ initialUploadId }: { initialUploadId?: string 
       // photo, show the error, and fetch a fresh token when they retry.
       if (response.status === 403 && data?.error?.code === "csrf_failed") {
         clearCSRF();
-        throw new Error(
-          "We couldn’t verify this upload. Tap Read my work again to retry.",
+        throw new FriendlyError(
+          "That didn’t go through. Tap Read my work again.",
         );
       }
-      if (!response.ok)
-        throw new Error(
-          data?.error?.message ||
-            "Sidekick’s reader couldn’t finish this upload. Please try again.",
+      if (!response.ok || failed !== undefined)
+        throw new FriendlyError(
+          failed || serverMessage(data, response.status, "Sidekick’s reader couldn’t finish this upload. Please try again."),
         );
       if (
         !data?.worksheet ||
         !Array.isArray(data.problems) ||
         !data.problems.length
       )
-        throw new Error(
+        throw new FriendlyError(
           "No problems could be read. Try a clearer photo with the whole page in view.",
         );
       // The page is read. Its answers are checked on the server next, and the results wait for that, so a child
@@ -447,30 +432,11 @@ export function WorksheetReader({ initialUploadId }: { initialUploadId?: string 
       let progress: UploadRecord["work"];
       if (savedId && (data as Extraction).source !== "fixture") {
         setStage("checking");
-        const started = Date.now();
         try {
-          while (Date.now() - started < CHECK_WAIT_MS) {
-            const check = await apiFetch(`/api/learning/kid/uploads/${savedId}`, { signal: controller.signal });
-            const record = (await check.json().catch(() => null)) as UploadRecord | null;
-            if (Array.isArray(record?.answers)) verdicts = record.answers;
-            if (Array.isArray(record?.work)) progress = record.work;
-            if (!check.ok || record?.state === "completed" || record?.state === "failed") {
-              checkedRef.current = true;
-              break;
-            }
-            await new Promise<void>((resolve, reject) => {
-              const abort = () => {
-                clearTimeout(timer);
-                reject(new DOMException("Aborted", "AbortError"));
-              };
-              const timer = setTimeout(() => {
-                controller.signal.removeEventListener("abort", abort);
-                resolve();
-              }, 1500);
-              if (controller.signal.aborted) abort();
-              else controller.signal.addEventListener("abort", abort, { once: true });
-            });
-          }
+          const checks = await waitForChecks(savedId, controller.signal, CHECK_WAIT_MS);
+          verdicts = checks.answers;
+          progress = checks.work;
+          checkedRef.current = checks.done;
         } catch {
           // A dropped connection while waiting does not lose the page that was read. Cancel is handled just below.
         }
@@ -497,13 +463,12 @@ export function WorksheetReader({ initialUploadId }: { initialUploadId?: string 
       setError(
         controller.signal.reason === "timeout"
           ? "Reading took too long. Please try again."
-          : caught instanceof Error && caught.message !== "Failed to fetch"
-            ? caught.message
-            : "Sidekick couldn’t connect. Check your connection and try again.",
+          : errorMessage(caught),
       );
       setPhase("upload");
     } finally {
       clearTimeout(timeout);
+      if (controllerRef.current === controller) forgetReading();
     }
   }
 
@@ -636,6 +601,7 @@ export function WorksheetReader({ initialUploadId }: { initialUploadId?: string 
                     className="text-button"
                     onClick={() => {
                       controllerRef.current?.abort();
+                      forgetReading();
                       showUploadAddress(null);
                       setPhase("upload");
                     }}

@@ -2,9 +2,11 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { api } from "@/lib/account-api";
+import { api, errorMessage } from "@/lib/account-api";
 import type { KidProfile } from "@/lib/account-types";
 import type { GameHistoryItem } from "@/lib/game-types";
+import { useAccountSession } from "./account-session";
+import { FormError } from "./account-ui";
 
 function day(value: number) {
   const date = new Date(value * 1000);
@@ -36,6 +38,8 @@ export function ParentGameHistory({
 }) {
   const [runs, setRuns] = useState<GameHistoryItem[] | null>(null);
   const [enabled, setEnabled] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const { reconnecting } = useAccountSession();
   const [review, setReview] = useState<{
     reviewer: boolean;
     waiting?: number;
@@ -52,8 +56,8 @@ export function ParentGameHistory({
         setRuns(result.runs);
         setEnabled(result.enabled);
       })
-      .catch(() => {
-        if (!request.signal.aborted) setRuns([]);
+      .catch((caught) => {
+        if (!request.signal.aborted) setError(errorMessage(caught));
       });
     void api<{ reviewer: boolean; waiting?: number; playground?: boolean }>(
       "/api/games/review/me",
@@ -66,9 +70,11 @@ export function ParentGameHistory({
       })
       .catch(() => undefined);
     return () => request.abort();
-  }, [kidId]);
+    // Without the list yet, look again once Sidekick is back.
+  }, [kidId, !runs && reconnecting]);
 
-  if (!runs) return null;
+  if (!runs)
+    return error ? <FormError message={error} /> : <p className="dashboard-loading" role="status">Gathering the little details…</p>;
   // Games can be switched off for a whole Sidekick. Say so plainly instead of leaving the tab empty.
   if (!enabled && runs.length === 0 && !review?.reviewer)
     return (
@@ -76,7 +82,7 @@ export function ParentGameHistory({
         <div className="section-heading">
           <div>
             <h2>Games played.</h2>
-            <p>Games are switched off on this Sidekick right now.</p>
+            <p>Games are switched off right now.</p>
           </div>
         </div>
       </section>

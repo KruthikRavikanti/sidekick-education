@@ -998,7 +998,7 @@ test("CSRF rejection keeps the photo and retries with a fresh token against the 
 
   await expect(
     page.getByRole("region", { name: "Upload work" }).getByRole("alert"),
-  ).toContainText(/could not be verified|couldn’t verify|Refresh/);
+  ).toContainText("That didn’t go through. Tap Read my work again.");
   await expect(
     page.getByRole("img", { name: "Preview of your selected work" }),
   ).toBeVisible();

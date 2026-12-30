@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { BookOpen, ChevronLeft, MessageCircle, Play, Users } from "lucide-react";
-import { AccountShell, Avatar } from "./account-ui";
+import { BookOpen, ChevronLeft, Play, Users } from "lucide-react";
+import { APIError, errorMessage } from "@/lib/account-api";
+import { AccountShell, Avatar, FormError, useSwitchProfile } from "./account-ui";
 import { RequireMode, useAccountSession } from "./account-session";
 import { KeepPracticing, startNextGame } from "./keep-practicing";
 import { PracticeCard, SentPuzzles, usePracticeHome } from "./practice/home";
@@ -43,9 +44,10 @@ function KidContent() {
       } else {
         setMessage("No new game yet. Snap a page and we'll make one!");
       }
-    } catch {
+    } catch (caught) {
+      // A child gets a kind line, not the server's reason. A lost connection says so.
       if (!signal.aborted)
-        setMessage("Something went wrong. Try again in a moment.");
+        setMessage(caught instanceof APIError ? "Something went wrong. Try again in a moment." : errorMessage(caught));
     } finally {
       if (!signal.aborted && !navigating) {
         inFlight.current = false;
@@ -87,18 +89,6 @@ function KidContent() {
         </Link>
         <PracticeCard home={puzzles} />
       </div>
-      <section className="kid-chat-placeholder">
-        <MessageCircle size={20} aria-hidden="true" />
-        <div>
-          <h2>Your learning chat is on its way.</h2>
-          <p>For now, start by uploading your work.</p>
-        </div>
-        <input
-          aria-label="Learning chat coming soon"
-          disabled
-          placeholder="Chat is coming soon"
-        />
-      </section>
       <section className="kid-steps" aria-labelledby="kid-steps-title">
         <h2 id="kid-steps-title">How it goes</h2>
         <ol>
@@ -120,7 +110,8 @@ export function KidHome() {
 }
 
 function HomeworkContent({ uploadId }: { uploadId?: string }) {
-  const { session, toPicker } = useAccountSession();
+  const { session } = useAccountSession();
+  const { go, busy, error } = useSwitchProfile();
   return (
     <>
       <nav className="kid-reader-toolbar" aria-label="Student work navigation">
@@ -128,14 +119,16 @@ function HomeworkContent({ uploadId }: { uploadId?: string }) {
           <ChevronLeft size={16} aria-hidden="true" />
           {session!.activeKid!.firstName}’s home
         </Link>
-        <button
-          className="text-button"
-          onClick={() => void toPicker().catch(() => {})}
-        >
+        <button className="text-button" disabled={busy} onClick={() => void go()}>
           <Users size={16} aria-hidden="true" />
           Switch profile
         </button>
       </nav>
+      {error && (
+        <div className="kid-reader-error">
+          <FormError message={error} />
+        </div>
+      )}
       <WorksheetReader key={session!.activeKidProfileId} initialUploadId={uploadId} />
     </>
   );
