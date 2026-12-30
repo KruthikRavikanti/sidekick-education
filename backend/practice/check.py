@@ -123,7 +123,8 @@ def plain(t):
     return re.sub(r'(\d*)\{([^{}|]+)\|([^{}|]+)\}', lambda m: (m[1] + ' ' if m[1] else '') + f'{m[2]}/{m[3]}', str(t)).replace('___', '?').replace('−', '-')
 
 def missed(q, answer):
-    return {k: plain(v) for k, v in _missed(q, answer).items()}
+    """One mark is enough where a card or a blank already ends in "?"."""
+    return {k: re.sub(r'\?[.?]+', '?', plain(v)) for k, v in _missed(q, answer).items()}
 
 def _missed(q, answer):
     e, s, right = q['element'], q['setup'], q['right']

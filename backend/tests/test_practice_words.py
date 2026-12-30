@@ -141,3 +141,23 @@ def test_a_row_with_no_pattern_has_nothing_that_repeats():
 
 def test_a_child_is_never_asked_to_choose_between_a_square_and_a_rectangle():
     assert [q['id'] for q in BANK if q['element'] == 'sort_bins' and {'Squares', 'Rectangles'} <= {place['text'] for place in q['setup']['bins']}] == []
+
+
+def test_a_miss_told_to_the_lesson_reads_cleanly():
+    """The words a lesson about a missed puzzle starts from, for a wrong answer to every sorting, tapping, matching and number puzzle."""
+    seen = 0
+    for q in everything():
+        right = q['right']
+        if q['element'] in ('sort_bins', 'match_pairs'):
+            card = next(iter(right))
+            wrong = {**right, card: next(item['id'] for item in q['setup'].get('bins') or q['setup']['right'] if item['id'] != right[card])}
+        elif q['element'] == 'tap_all':
+            wrong = right[:-1]
+        elif q['element'] == 'number_tiles':
+            wrong = ['999999'] * len(q['setup']['boxes'])
+        else:
+            continue
+        seen += 1
+        for text in check.missed(q, wrong).values():
+            assert text is not None and not re.search(r'\?[.?]|\.\.|,,|[{}_]|undefined|null', text), (q['id'], text)
+    assert seen > 3000

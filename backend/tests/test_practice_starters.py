@@ -108,7 +108,7 @@ def test_starters_read_like_plain_problems():
         problem = starter['problem']
         assert set(starter) <= {'problem', 'answer', 'check'}, starter
         assert len(problem) <= 120, (len(problem), problem)    # the lesson shows it whole above the board
-        assert problem == problem.strip() and '  ' not in problem and not re.search(r'[{}_—–]|\.\.\.|\?\?|\?\.$|undefined|null', problem), problem
+        assert problem == problem.strip() and '  ' not in problem and not re.search(r'[{}_—–]|\.\.|\?\?|\?\.|!\.|,\.|,,|;;|undefined|null', problem), problem
         assert check.plain(problem) == problem and check.plain(starter['answer']) == starter['answer'], problem
         assert not re.search(r'\b(?:in square foot|1/\d+s)\b', problem), problem
         assert problem not in seen, (skill, seen[problem], problem)
