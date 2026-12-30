@@ -1,0 +1,10 @@
+{
+  "subskillId": "3.NF.A.2-3",
+  "mistake": "whole_line_is_one",
+  "title": "Cable Car: Where Is 1?",
+  "emoji": "🚠",
+  "premise": "Betty the yeti runs the cable car. The line is long! Bring everybody to the right door.",
+  "idea": "A cable goes from 0 to 2 or 3 with a peak at every whole number. The child stretches a rubber ruler that is one whole, cut in fourths, and has to decide where the whole ends. Over the whole line the parts get too big, and with 5/4 the car rides off the end of the cable. From 0 to 1 the parts fit, and every turn of the wheel rides one of them, past 1 with a second ruler. In one round the child carries a snow pile to the valley where a rider will land at 7/4.",
+  "author": "Claude (shell)",
+  "shell": "cablecar"
+}

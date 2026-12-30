@@ -1,0 +1,10 @@
+{
+  "subskillId": "4.NF.A.2-3",
+  "title": "High Tide: Half of What Still Stands",
+  "emoji": "🌊",
+  "premise": "The sea is hungry, and it eats the crabs' wall in two bites. Show the crabs where they stay dry!",
+  "idea": "A wave eats 1/2 of a sand wall, the next one eats 1/2 of what still stands. The child plants a flag where the wall will end after each wave, and the crabs move in. Then the waves come: wall is still there where the child saw nothing left, and birds take the empty place.",
+  "mistake": "whole_shrank",
+  "author": "Claude (shell)",
+  "shell": "hightide"
+}

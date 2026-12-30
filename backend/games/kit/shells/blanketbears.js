@@ -188,15 +188,15 @@
   var sit = function (x, y, s, who, mood) { var c = CAST[who]; return P.at(x, y, s, D.oval(0, 0.6, 9, 1.300, 'rgba(20,10,8,.35)') + D.oval(0, -5.500, 7.600, 6.200, c[3]) + D.oval(-6.700, -6.500, 2.100, 3.400, c[1], 'transform="rotate(24 -6.700 -6.500)"') + D.oval(6.700, -6.500, 2.100, 3.400, c[1], 'transform="rotate(-24 6.700 -6.500)"') + D.oval(-3.800, -0.8, 2.900, 2.100, c[1]) + D.oval(3.800, -0.8, 2.900, 2.100, c[1]) + D.oval(-3.800, -0.8, 1.400, 1, c[2]) + D.oval(3.800, -0.8, 1.400, 1, c[2]) + head(0, -14, 1.250, who, mood)); };
   // the whole blanket: b flaps with a seam between them, the last one in gold. cuts: how many shares in every flap (0: none)
   var flaps = function (r, x0, W, y, h, from, cuts, pic) { var s = '', i, j, w = W / r.b; for (i = from; i < r.b; i++) { var end = i === r.b - 1, c = end ? '#ffd15c' : i % 2 ? '#8fc7ee' : '#7ab6e4', x = x0 + i * w; s += D.rect(x, y + 0.8, w, h, P.dark(c, 0.4), 1) + D.rect(x, y, w, h, c, 1) + D.line(x + 0.8, y + 1, x + w - 0.8, y + 1, 'rgba(255,255,255,.6)', 0.5) + (!end && w > 9 && pic ? D.pic(pic, x + w / 2, y + h * 0.5, Math.min(5.500, w * 0.4), 'opacity="' + (cuts ? '.35' : '.8') + '"') : ''); for (j = 1; j < (cuts || (end ? r.c : 1)); j++) s += D.line(x + w * j / r.c, y + 0.8, x + w * j / r.c, y + h - 0.6, '#fffaf0', 0.8, 'stroke-dasharray="1.300 .9"'); if (i > from) s += D.line(x, y, x, y + h, '#6b3a22', 0.7); } return s; };
-  var frac = function (a, b) { return '{' + a + '/' + b + '}'; };
+  var frac = function (a, b) { return '{' + a + '/' + b + '}'; }, part1 = function (n) { return n === 1 ? 'The whole blanket' : frac(1, n); };
   MODES.share = {
     read: function (o, no) { var b = o.part, c = o.cubs; if (!whole(b, 2, 9) || !whole(c, 2, 5) || b - c < 1 || b * c > 40 || o.trap !== b - c) no('needs `part` (2 to 9), `cubs` (2 to 5) and `trap` part - cubs, at least 1'); return { kind: 'share', b: b, c: c, ans: b * c, t: b - c }; },
     data: function (r) { return { n: r.b, open: 1 }; },
     say: function () { return 'Pull the blanket open. Then turn the tag to name one share.'; },
     ask: function (r) { return r.c + ' cubs share the last ' + frac(1, r.b) + ' of the blanket. Name one share.'; }, action: function () { return 'Sew the tag'; },
     win: function (r) { return frac(1, r.b) + ' ÷ ' + r.c + ' = ' + frac(1, r.ans) + '. It takes ' + r.ans + ' of these to make the blanket.'; },
-    why: function (r) { return frac(1, r.t) + ' is bigger than the whole ' + frac(1, r.b) + ' piece. A share must be smaller.'; },
-    tell: function (r, d) { return d.n === r.ans ? null : d.n < r.b ? frac(1, d.n) + ' is bigger than the whole ' + frac(1, r.b) + ' piece. A share must be smaller.' : 'Every ' + frac(1, r.b) + ' piece holds ' + r.c + ' shares. How many in all ' + r.b + ' pieces?'; },
+    why: function (r) { return part1(r.t) + ' is bigger than the whole ' + frac(1, r.b) + ' piece. A share must be smaller.'; },
+    tell: function (r, d) { return d.n === r.ans ? null : d.n < r.b ? part1(d.n) + ' is bigger than the whole ' + frac(1, r.b) + ' piece. A share must be smaller.' : 'Every ' + frac(1, r.b) + ' piece holds ' + r.c + ' shares. How many in all ' + r.b + ' pieces?'; },
     how: function (r) { return ['Pull the blanket open. Every piece holds ' + r.c + ' shares.', 'Count all the shares and turn the tag to that number.']; },
     lesson: function (r) { return ['The golden piece is ' + frac(1, r.b) + '. ' + r.c + ' cubs share it.', { at: r.b - 1, say: 'Each of the ' + r.b + ' pieces holds ' + r.c + ' shares.' }, { at: r.b, say: r.b + ' times ' + r.c + ' is ' + r.ans + '. So one share is ' + frac(1, r.ans) + '.' }]; },
     steps: function (r, slip) { var v = (slip ? r.t : r.ans) - r.b, o = []; if (v < 0) return [{ tap: 'less', times: -v }]; if (r.b > 1) o.push({ tap: 'pull', times: r.b - 1 }); if (v >= 5) o.push({ tap: 'five', times: Math.floor(v / 5) }); if (v % 5) o.push({ tap: 'more', times: v % 5 }); return o; },
@@ -222,7 +222,7 @@
           s += tagCard(50, 88.500, 0.92, 1, d.n, true); V.set(s);
         },
         point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved)) || d.n === r.ans) return null; return d.open < r.b ? [20, 117] : d.n > r.ans ? [46, 117] : r.ans - d.n >= 5 ? [91, 117] : [69, 117]; },
-        miss: function () { shown = true; if (d.n < r.b) { fx.shake(st, 1); X.say('Whoa! ' + frac(1, d.n) + ' is huge. The cubs only had ' + frac(1, r.b) + '!'); } else X.say(d.n < r.ans ? 'Still too big for one share.' : 'Too tiny! That only covers a nose.'); soon(X, 6200, function () { shown = false; }); },
+        miss: function () { shown = true; if (d.n < r.b) { fx.shake(st, 1); X.say('Whoa! ' + part1(d.n) + ' is huge. The cubs only had ' + frac(1, r.b) + '!'); } else X.say(d.n < r.ans ? 'Still too big for one share.' : 'Too tiny! That only covers a nose.'); soon(X, 6200, function () { shown = false; }); },
         win: function () { X.say(r.ans + ' little shares in the whole blanket. One is ' + frac(1, r.ans) + '!'); night(X); }
       };
     }

@@ -1,0 +1,10 @@
+{
+  "subskillId": "5.NF.B.7-3",
+  "title": "Squid Ink: Same Numbers, New Story",
+  "emoji": "🦑",
+  "premise": "The mail squid tells a story. Put the right ink on the desk and pick a tool. How much is it?",
+  "idea": "Which math is this? The numbers stay 3 and 1/4 while the story changes. The child puts the ink of the story on the desk, picks a pen, straws, a copier or a sponge, and works the amount out by hand. The ink then really does it: 1/4 bottle for 3 squids is no way to write 12 letters.",
+  "mistake": "divides_the_other_way",
+  "author": "Claude (shell)",
+  "shell": "squidink"
+}

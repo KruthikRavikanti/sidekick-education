@@ -1,0 +1,10 @@
+{
+  "subskillId": "3.OA.A.3-3",
+  "mistake": "wrong_math_for_the_story",
+  "title": "Space Donuts: One Long Order",
+  "emoji": "🍩",
+  "premise": "Zorp orders very long donuts. Lay more, pull, or slice. Then see if it fits the box!",
+  "idea": "One long donut lies on a ruler, and three things can be done to it: lay another whole one next to it, pull its end longer or shorter, or slice off equal pieces. The child does what the story says, and then a box comes down that is exactly as long as the right answer. For 9 donuts of 6 inches, one donut pulled 9 inches longer is only 15 inches and rattles in a box of 54, because the 9 counts donuts and not inches.",
+  "author": "Claude (shell)",
+  "shell": "spacedonuts"
+}

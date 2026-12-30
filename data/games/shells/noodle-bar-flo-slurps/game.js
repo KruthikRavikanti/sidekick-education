@@ -12,18 +12,18 @@ Sidekick.game(Sidekick.shell({
   rounds: [
     { kind: "flo", a: 45, b: 27, lay: "side", who: ["🦊"], trap: 72, ask: "45 shrimp! Flo ate some. Now there are 27. How many did Flo eat?", why: "Flo ate 72? The bar only had 45!" },
     { kind: "flo", a: 45, b: 27, lay: "end", who: ["🐻"], trap: 18, ask: "Flo ate 45 shrimp. Now there are 27. How many were there at first?", why: "Flo ate 45 of them. So there were more than 18!" },
-    { kind: "flo", a: 38, b: 15, lay: "side", who: ["🐼"], trap: 53, ask: "Fox has 38 eggs. That is 15 more than Bear. How many has Bear?", why: "Fox has more than Bear. So Bear can not have 53!" },
-    { kind: "flo", a: 38, b: 15, lay: "end", who: ["🐸"], trap: 23, ask: "Fox has 38 eggs. Bear has 15 more than Fox. How many has Bear?", why: "Bear has more than Fox. 23 is not more than 38!" },
+    { kind: "flo", a: 38, b: 15, lay: "side", who: ["🐼"], trap: 53, ask: "Fox has 38 eggs. That is 15 more than Bear. How many does Bear have?", why: "Fox has more than Bear. So Bear cannot have 53!" },
+    { kind: "flo", a: 38, b: 15, lay: "end", who: ["🐸"], trap: 23, ask: "Fox has 38 eggs. Bear has 15 more than Fox. How many does Bear have?", why: "Bear has more than Fox. 23 is not more than 38!" },
     { alt: [
       { kind: "flo", a: 26, b: 63, lay: "side", who: ["🐷"], trap: 89, ask: "There were 26 corns. More came. Now there are 63. How many came?", why: "89 came? Now there are only 63!" },
-      { kind: "flo", a: 71, b: 19, lay: "side", who: ["🐰"], trap: 90, ask: "Panda has 71 beans. That is 19 more than Frog. How many has Frog?", why: "Panda has more than Frog. So Frog can not have 90!" },
+      { kind: "flo", a: 71, b: 19, lay: "side", who: ["🐰"], trap: 90, ask: "Panda has 71 beans. That is 19 more than Frog. How many does Frog have?", why: "Panda has more than Frog. So Frog cannot have 90!" },
       { kind: "flo", a: 64, b: 29, lay: "side", who: ["🦆"], trap: 93, ask: "64 rolls! Flo ate some. Now there are 29. How many did Flo eat?", why: "Flo ate 93? There were only 64!" }
     ] }
   ],
   spares: [
     { kind: "flo", a: 56, b: 31, lay: "side", who: ["🦉"], trap: 87, ask: "56 eggs! Flo ate some. Now there are 31. How many did Flo eat?", why: "Flo ate 87? The bar only had 56!" },
-    { kind: "flo", a: 57, b: 28, lay: "side", who: ["🐧"], trap: 85, ask: "Pig has 57 shrimp. That is 28 more than Duck. How many has Duck?", why: "Pig has more than Duck. So Duck can not have 85!" },
+    { kind: "flo", a: 57, b: 28, lay: "side", who: ["🐧"], trap: 85, ask: "Pig has 57 shrimp. That is 28 more than Duck. How many does Duck have?", why: "Pig has more than Duck. So Duck cannot have 85!" },
     { kind: "flo", a: 34, b: 47, lay: "end", who: ["🐭"], trap: 13, ask: "Flo ate 34 eggs. Now there are 47. How many were there at first?", why: "47 are still there. So there were more than 13!" },
-    { kind: "flo", a: 46, b: 14, lay: "end", who: ["🐢"], trap: 32, ask: "Owl has 46 corns. Pig has 14 more than Owl. How many has Pig?", why: "Pig has more than Owl. 32 is not more than 46!" }
+    { kind: "flo", a: 46, b: 14, lay: "end", who: ["🐢"], trap: 32, ask: "Owl has 46 corns. Pig has 14 more than Owl. How many does Pig have?", why: "Pig has more than Owl. 32 is not more than 46!" }
   ],
 }));

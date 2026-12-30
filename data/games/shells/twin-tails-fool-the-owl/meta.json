@@ -1,0 +1,10 @@
+{
+  "subskillId": "3.NF.A.3-1",
+  "title": "Twin Tails: Fool the Owl",
+  "emoji": "🦝",
+  "premise": "Raccoon twins play hide and seek with a guard owl. If they match, the owl counts only one!",
+  "idea": "Two tails of the same length are cut in a different number of rings. The child brushes the second tail until as much of it is dark, then the owl shines a light and the tails slide together. With 2 of 4 rings on one tail, painting 2 of 8 looks alike in number but only half as much is dark, and the owl counts two raccoons. In some rounds the tail is painted already, and the child decides whether to change it: 2 of 6 is not 2 of 3, but 6 of 8 is 3 of 4. On the wall the twins stand at the same point between 0 and 1.",
+  "author": "Claude (shell)",
+  "shell": "twintails",
+  "mistake": "look_alike_is_equal"
+}

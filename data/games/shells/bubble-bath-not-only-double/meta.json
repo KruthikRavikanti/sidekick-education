@@ -1,0 +1,10 @@
+{
+  "subskillId": "4.NF.A.1-1",
+  "mistake": "only_doubles",
+  "title": "Bubble Bath: Not Only Double",
+  "emoji": "🫧",
+  "premise": "Hilda the hippo takes a bath. Every duck wants a bubble hat. Split the bubbles until there are just enough!",
+  "idea": "Two of 5 bubbles over the tub are purple, and 15 rubber ducks want one bubble each. The child pulls a wand through them: with 3 loops every bubble turns into 3, so 2/5 becomes 6/15 and the share of purple stays the same. Doubling makes 10 and then 20, never 15: 5 bubbles too many go up the hippo's nose. In other rounds the purple number is given, or only the purple bubbles are split and the clear ones have to follow.",
+  "author": "Claude (shell)",
+  "shell": "bubblebath"
+}

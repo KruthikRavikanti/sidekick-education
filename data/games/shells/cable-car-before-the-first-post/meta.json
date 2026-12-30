@@ -1,0 +1,10 @@
+{
+  "subskillId": "4.NF.C.6-2",
+  "mistake": "point_five_after_five",
+  "title": "Cable Car: Before the First Post",
+  "emoji": "🚏",
+  "premise": "The snow is folded up between the numbers. Pull a space open and look what is inside!",
+  "idea": "The line goes from 0 to 10, and every space between two numbers is folded up like an accordion. The child pulls one open and finds ten tenths inside, then puts the bus stop on the right one. Looking for 0.5 after the 5 leads to 5.5, where Betty the yeti is taking a bath. The house of 0.5 is in the very first space, halfway to 1. With 1.5 and 0.25 the number before the point decides which space to open.",
+  "author": "Claude (shell)",
+  "shell": "cablecar"
+}

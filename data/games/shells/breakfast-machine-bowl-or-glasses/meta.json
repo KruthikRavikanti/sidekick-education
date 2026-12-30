@@ -1,0 +1,10 @@
+{
+  "subskillId": "5.MD.B.2-2",
+  "mistake": "forgets_to_share",
+  "title": "Breakfast Machine: Bowl or Glasses?",
+  "emoji": "🥤",
+  "premise": "Pour every jug into the mixer. Then decide: one big bowl, or a glass for everybody?",
+  "idea": "Jugs of smoothie stand on a line plot, each over its amount. The child tips all of them into the mixer, so the total is seen. Then comes the choice: one big bowl under the tap, or a glass for everybody, and a line that says how high it will be. The same four jugs make 4 cups in the bowl and 1 cup in each glass. With the line still at the total, the first glass gets everything and the other friends get nothing.",
+  "author": "Claude (shell)",
+  "shell": "breakfastmachine"
+}

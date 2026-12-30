@@ -1,0 +1,10 @@
+{
+  "subskillId": "4.NF.B.3-4",
+  "title": "Monkey Vine: Tie It or Bite It",
+  "emoji": "🐵",
+  "premise": "Kiki wants to swing over the river. Read what happened to the vine, make it that long, and swing!",
+  "idea": "A vine hangs from a branch with a knot at every eighth of a meter. The child acts out the story on it: a spider ties one part on, a goat bites one part off, and Bo's vine can hang beside Kiki's to see how much longer hers is. Then Kiki swings. A child who adds in every story makes the vine longer when a parrot took a piece, and Kiki lands in the river next to a crocodile in a shower cap. The words longer and more come up in stories that add and in stories that take away.",
+  "author": "Claude (shell)",
+  "shell": "monkeyvine",
+  "mistake": "adds_in_every_story"
+}

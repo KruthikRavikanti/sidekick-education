@@ -1,0 +1,10 @@
+{
+  "subskillId": "4.OA.A.3-1",
+  "mistake": "wrong_math_for_the_story",
+  "title": "Breakfast Machine: Toast for Grandpa",
+  "emoji": "🍳",
+  "premise": "Build the machine the way the story goes. Then put the plate where the toast will land!",
+  "idea": "A story with two steps becomes a chain reaction. The child lays two of four parts into the machine, in the order of the story: 5 of these, 20 fall in, the cat eats 20. Then the child works out how many eggs will come out and slides the plate that many steps along the line. The machine runs, the toast flies, and Grandpa pops up where the story really ends. With 20 falling in and not eaten, the toast lands at 80, right in front of the cat, while Grandpa waits at 40.",
+  "author": "Claude (shell)",
+  "shell": "breakfastmachine"
+}

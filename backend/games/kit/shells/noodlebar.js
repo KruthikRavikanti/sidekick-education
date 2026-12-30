@@ -94,7 +94,7 @@
             s += D.rect(2, y, 96, 56, '#7a5a24', 2) + D.rect(2, y - 0.8, 96, 56, '#e9d08f', 2); for (var i = 0; i < 18; i++) s += D.line(2.6, y + 1.4 + i * 3.08, 97.4, y + 1.4 + i * 3.08, i % 2 ? '#c9a95c' : '#d9bd74', 0.5); s += D.line(10, y - 0.6, 10, y + 55, '#a8443f', 0.8, 'opacity=".5"') + D.line(90, y - 0.6, 90, y + 55, '#a8443f', 0.8, 'opacity=".5"');
             if (done) {   // the story, with what the child made in it
               s += P.at(x0, Y[0], 1, lane(t[0], u, W, r.top)) + P.at(x0, Y[1], 1, lane(t[1], u, W, r.top)); var L0 = t[0].reduce(function (q, p) { return q + p[0]; }, 0), L1 = t[1].reduce(function (q, p) { return q + p[0]; }, 0), e0 = x0 + L0 * u, e1 = x0 + L1 * u;
-              s += D.line(e0, Y[0] - 6, e0, Y[1] + 9, '#e63946', 0.8, 'stroke-dasharray="1.800 1.400"') + flag(x0 + 1.4, Y[0] - 3, r.lay === 'side' ? r.who[r.a >= r.b ? 0 : 1] : '', L0) + flag(x0 + 1.4, Y[1] - 3, '', r.lay === 'side' ? lo + ' + ' + d.n : d.n);
+              s += D.line(e0, Y[0] - 6, e0, Y[1] + 9, '#e63946', 0.8, 'stroke-dasharray="1.800 1.400"') + flag(x0 + 1.4, Y[0] - 3, r.lay === 'side' ? r.who[r.a >= r.b ? 0 : 1] : '', r.lay === 'side' || X.won() ? L0 : r.a + ' + ' + r.b) + flag(x0 + 1.4, Y[1] - 3, '', r.lay === 'side' ? lo + ' + ' + d.n : d.n);
               if (L1 > L0) s += D.pic('🦆', Math.min(92, e1 + 4), Y[1], 11, 'class="k-shake" style="animation-iteration-count:6"') + K.txt(50, Y[2] + 2, 'Way too long!', 5.6, '#a8443f'); else if (L1 < L0) s += ghost(e1, Y[1] - 4.2, e0 - e1, 8.4) + K.txt(50, Y[2] + 2, 'Not long enough!', 5.6, '#a8443f'); else s += pill(50, Y[2], r.lay === 'side' ? r.ans : r.a + ' + ' + r.b + ' = ' + r.ans, ANS);
               return s;
             }
@@ -104,7 +104,7 @@
               var gx = sx(), gy = sy(), e = gx + d.n * u, hi = x0 + Math.max(r.a, r.b) * u;
               if (d.lay === 'side' && help) s += D.line(hi, Y[0] - 6, hi, Y[1] + 6, '#ffffff', 0.7, 'stroke-dasharray="1.6 1.4"') + D.line(x0, Y[0] - 5, x0, Y[1] + 6, '#ffffff', 0.7, 'stroke-dasharray="1.6 1.4"');
               if (d.lay === 'end' && help) s += D.line(x0 + (r.a + r.b) * u, Y[0] - 6, x0 + (r.a + r.b) * u, Y[2] + 5, '#ffffff', 0.7, 'stroke-dasharray="1.6 1.4"');
-              s += P.at(gx, gy, 1, noodle(d.n, u, W, ANS, r.top, fresh)) + grip(Math.min(96, e + 1), gy); if (d.n) s += pill((gx + e) / 2, gy + 8.4, d.n, ANS); fresh = false;
+              s += P.at(gx, gy, 1, noodle(d.n, u, W, ANS, r.top, fresh)) + grip(Math.min(96, e + 1), gy); if (d.n) s += pill((gx + e) / 2, gy + (d.lay === 'end' ? -8.6 : 8.4), d.n, ANS); fresh = false;
             }
             return s;
           },
@@ -192,14 +192,14 @@
             var s = '', done = shown || X.won(), L = done ? r.ans : hold(), e = x0 + L * u, h = X.help || X.teach >= 1; s += chef(13, 45.6, 0.78, X.won() ? 'happy' : shown ? 'wow' : 'happy') + D.path('M57 44h37l3 -5v-5h-6v-4h-34z', '#3f7fbf', 'stroke="#25527f" stroke-width=".6"') + D.rect(58, 41, 31, 3, '#25527f', 0.6) + D.circ(65, 45, 2.8, '#22203a') + D.circ(89, 45, 2.8, '#22203a') + D.circ(65, 45, 1.1, '#cfd6ea') + D.circ(89, 45, 1.1, '#cfd6ea') + piles();
             if (!done) {
               if (d.lay === 'end') s += P.at(x0, Y, 1, noodle(r.a, u, W, EGG)) + P.at(x0 + r.a * u, Y, 1, noodle(r.b, u, W, GREEN)) + pill(x0 + (r.a + r.b / 2) * u, Y, r.b) + pill(x0 + r.a * u / 2, Y, r.a);
-              else if (d.lay === 'side') s += P.at(x0, Y, 1, noodle(r.a - r.b, u, W, EGG)) + P.at(e + 3, Y + 1, 1, '<g class="k-fall" opacity=".95">' + noodle(r.b, u, W * 0.9, '#c9b48a') + '</g>') + pill(e + 3 + r.b * u / 2, Y + 1, r.b) + D.pic(r.pal, Math.min(92, e + r.b * u + 6), Y - 5, 15, 'class="k-bob"') + D.line(e, Y - 7, e, Y + 7, '#ffffff', 0.7);
+              else if (d.lay === 'side') s += P.at(x0, Y, 1, noodle(r.a - r.b, u, W, EGG)) + P.at(e + 3, Y + 1, 1, '<g' + (d.n ? '' : ' class="k-fall"') + ' opacity=".95">' + noodle(r.b, u, W * 0.9, '#c9b48a') + '</g>') + pill(e + 3 + r.b * u / 2, Y + 1, r.b) + D.pic(r.pal, Math.min(92, e + r.b * u + 6), Y - 5, 15, 'class="k-bob"') + D.line(e, Y - 7, e, Y + 7, '#ffffff', 0.7);
               else s += P.at(x0, Y, 1, noodle(r.a, u, W, EGG)) + pill(x0 + r.a * u / 2, Y, r.a) + D.pic(r.pal, Math.min(92, e + 8), Y - 2, 14, 'class="k-bob"');
               if (d.lay && h) s += D.line(e, Y + 5, e, B + 9, '#ffffff', 0.7, 'stroke-dasharray="1.6 1.4"');
               if (d.lay) s += box(d.n) + (d.n ? pill(Math.max(12, Math.min(88, x0 + d.n * u / 2)), B - 0.4, d.n + ' ' + short, '#d9480f') : K.txt(16, B + 2, 'pull here', 4.4, '#ffffff', 'start')); else s += ghost(x0, B - 7, 90, 14) + K.txt(50, B + 2, 'box', 5, '#ffffff');
               return s;
             }
             // packed: the noodle of the story in the box of the child
-            var b = x0 + d.n * u; s += box(d.n, true) + P.at(x0, B - 1, 1, noodle(r.ans, u, W, d.lay === 'end' && r.lay === 'end' ? '#cfe36a' : EGG)) + pill(x0 + r.ans * u / 2, B - 1, r.ans + ' ' + short);
+            var b = x0 + d.n * u; s += box(d.n, true) + P.at(x0, B - 1, 1, noodle(r.ans, u, W, d.lay === 'end' && r.lay === 'end' ? '#cfe36a' : EGG)) + pill(x0 + r.ans * u / 2, B - 1, (X.won() ? r.ans : '?') + ' ' + short);
             if (d.n > r.ans) s += D.pic('🐈', Math.min(90, (e + b) / 2), B - 7, 17, 'class="k-bob"') + (b - e > 24 ? D.rect(e + 2, Y - 6, Math.min(b - e, 44) - 4, 9, '#fffaf0', 2) + K.txt(e + Math.min(b - e, 44) / 2, Y + 0.2, 'Room for me!', Math.min(5, (b - e) / 7), INK) : '') + pill(Math.min(86, x0 + d.n * u - 9), B + 11.4, 'box ' + d.n, '#d9480f');
             if (d.n < r.ans) s += D.path('M' + e + ' ' + (B - 1) + 'q6 -9 0 -12t-7 3', 'none', 'stroke="' + EGG + '" stroke-width="4"') + D.pic('🐔', Math.min(90, e + 5), B - 16, 11, 'class="k-shake" style="animation-iteration-count:6"') + pill(Math.max(12, b - 6), B + 11.4, 'box ' + d.n, '#d9480f');
             if (X.won()) s += P.ribbon(50, Y - 1, 44, r.a + (r.lay === 'side' ? ' − ' : ' + ') + r.b + ' = ' + r.ans, '#e8590c', 5.4);

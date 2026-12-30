@@ -1,0 +1,10 @@
+{
+  "subskillId": "4.NF.B.4-1",
+  "mistake": "every_mark_is_one_step",
+  "title": "Cable Car: One Turn",
+  "emoji": "🎡",
+  "premise": "One turn of the wheel moves the car by one fraction. The little posts want to trick you!",
+  "idea": "Every turn of the wheel moves the car by 1/4, but little posts stand at every eighth. The child puts the hut where the car will stop after 3 turns and then watches it ride: each hop goes over two posts, so 3 turns end at post 6, and a hut at post 3 is passed. In other rounds the hut stands already and the child winds the wheel. One turn for each post shoots the car off the end. So 3/4 is seen as 3 times 1/4, whatever other marks are there.",
+  "author": "Claude (shell)",
+  "shell": "cablecar"
+}

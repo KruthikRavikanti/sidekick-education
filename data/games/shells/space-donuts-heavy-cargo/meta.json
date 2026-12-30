@@ -1,0 +1,10 @@
+{
+  "subskillId": "3.MD.A.2-2",
+  "mistake": "wrong_math_for_the_story",
+  "title": "Space Donuts: Heavy Cargo",
+  "emoji": "🚀",
+  "premise": "Boxes and juice for the rockets! Big scale, seesaw or rockets: where does the story send them?",
+  "idea": "A box of 9 kilograms floats in. The child drags it to the place that fits the story: the big scale, where more goes in, the seesaw, where 1 kilogram donuts make two boxes level, or the rockets, which each get a full jug or share one. Then it is played out. Asked how much heavier 9 is than 4, the big scale says 13, which is both boxes together, while the seesaw is level after 5.",
+  "author": "Claude (shell)",
+  "shell": "spacedonuts"
+}

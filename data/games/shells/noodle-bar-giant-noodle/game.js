@@ -15,7 +15,7 @@ Sidekick.game(Sidekick.shell({
     { kind: "box", a: 52, b: 16, lay: "side", unit: "inches", pal: "🐭", trap: 68, ask: "Gold is 52 inches, 16 inches longer than green. How long is green?", why: "Gold is the longer one. So green can not be 68 inches!" },
     { kind: "box", a: 52, b: 16, lay: "end", unit: "inches", pal: "🐸", trap: 36, ask: "Gold is 52 inches long. Green is 16 inches longer. How long is green?", why: "Green is the longer one. 36 inches is too short!" },
     { alt: [
-      { kind: "box", a: 72, b: 25, lay: "side", unit: "feet", pal: "🐧", trap: 97, ask: "A 72 foot noodle! 25 feet lie on the street. How much hangs above?", why: "Some of the 72 feet lies on the street. 97 is too much!" },
+      { kind: "box", a: 72, b: 25, lay: "side", unit: "feet", pal: "🐧", trap: 97, ask: "A 72 foot noodle! 25 feet lie on the street. How much hangs above?", why: "Some of the 72 feet lie on the street. 97 is too much!" },
       { kind: "box", a: 58, b: 34, lay: "side", unit: "feet", pal: "🦆", trap: 92, ask: "Gold is 58 feet. Green is 34 feet. How much longer is gold?", why: "Gold is only 58 feet long. It can not be 92 feet longer!" },
       { kind: "box", a: 66, b: 28, lay: "side", unit: "inches", pal: "🐭", trap: 94, ask: "A 66 inch noodle! Mouse cuts off 28 inches for a bed. How long is it now?", why: "A piece came off. It can not be 94 inches now!" }
     ] }

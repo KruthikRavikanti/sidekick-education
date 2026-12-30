@@ -24,8 +24,8 @@ Sidekick.game(Sidekick.shell({
     { pull: 6, rivals: [2], trap: 1 },
     { pull: 8, rivals: [6], under: true, trap: 7 },
     { pull: 8, rivals: [3], under: true, trap: 4 },
-    { cut: 3, rivals: [6], trap: 8 },
-    { cut: 1, rivals: [4], trap: 6 },
+    { cut: 3, rivals: [6], trap: 8, tag: "bigger_bottom_is_bigger" },
+    { cut: 1, rivals: [4], trap: 6, tag: "bigger_bottom_is_bigger" },
     { pull: 8, rivals: [3, 2], trap: 1 },
     { pull: 6, rivals: [3, 2], trap: 1 }
   ],
