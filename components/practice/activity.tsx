@@ -6,12 +6,12 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { api, APIError, errorMessage } from "@/lib/account-api";
 import { practiceDone } from "@/lib/kid-links";
-import type { CardData, PracticePuzzle, PracticeQuestion } from "@/lib/practice-types";
+import type { PracticePuzzle, PracticeQuestion } from "@/lib/practice-types";
 import { RequireMode } from "../account-session";
 import { AccountShell } from "../account-ui";
 import { ELEMENTS } from "./boards";
 import { MathText, Picture, PictureTrouble } from "./math";
-import { canSpeak, pop, quiet, setSoundOn, soundOn, speak } from "./sound";
+import { canSpeak, cardLine, pop, quiet, setSoundOn, soundOn, speak } from "./sound";
 
 type Open = Extract<PracticePuzzle, { finished: false }>;
 const YOUNG = new Set(["K", "1", "2"]);
@@ -107,12 +107,9 @@ function Puzzle({ puzzle, onSaved, onGone }: { puzzle: Open; onSaved: (next: Pra
   const tell = useCallback((text: string) => setTold(text), []);
   const say = useCallback(
     (card: string) => {
-      if (!young || !soundOn() || !question.sayCards) return;
-      const cards: CardData[] = setup.left ? [...setup.left, ...setup.right] : (setup.cards ?? setup.pieces ?? []);
-      const index = cards.findIndex((item) => item.id === card);
-      if (index >= 0) speak(question.sayCards[index]);
+      if (young && soundOn()) speak(cardLine(question, card));
     },
-    [young, question.sayCards, setup],
+    [young, question],
   );
   const report = useCallback((picture: string, off: boolean) => {
     setBroken((list) => (off === list.includes(picture) ? list : off ? [...list, picture] : list.filter((item) => item !== picture)));

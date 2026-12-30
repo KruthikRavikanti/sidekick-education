@@ -249,7 +249,7 @@ export const sort_bins = element<Bins>({
             return (
               <Place key={bin.id} id={`bin:${bin.id}`} label={`in ${cardLabel(bin)}`} className={`px-bin px-bin-${index}`}>
                 <div className="px-bin-cards">{inside.map((card) => face(card, true))}</div>
-                <button type="button" className="px-bin-name" aria-label={`${cardLabel(bin)}, ${inside.length} inside`}>
+                <button type="button" className="px-bin-name" aria-label={`${cardLabel(bin)}, ${inside.length} inside`} onClick={() => say(bin.id)}>
                   <MathText text={bin.text ?? ""} />
                 </button>
               </Place>
