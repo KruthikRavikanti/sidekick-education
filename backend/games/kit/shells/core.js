@@ -183,7 +183,7 @@
   function midway(o) {
     var out = Object.assign({}, o), late = false; ['ask', 'say', 'story', 'win'].forEach(function (k) {
       if (typeof o[k] !== 'string') return; var t = o[k].replace(/^(?:Last (?:one: |ride! )|Closing time\. |The big finale! )/, '').replace(/^Last ([a-z]+)(?: of the (?:day|night)| on the shelf)?/, 'Next $1').replace(/\b([Oo])ne last\b/g, '$1ne more')
-        .replace(/\b([Tt])he (?:last|final) (one|two|three|song|dance|jump|track|star|train|scene|order|copy)\b/g, '$1he next $2'); out[k] = t.charAt(0).toUpperCase() + t.slice(1); if (/^(?:last|final)\b|\b(?:the|one) (?:last|final)\b|finale/i.test(t)) late = true; }); return late ? null : out;
+        .replace(/\b([Tt])he (?:last|final) (one|two|three|song|dance|jump|track|star|train|scene|order|copy)\b/g, '$1he next $2'); if (t !== o[k]) out[k] = t.charAt(0).toUpperCase() + t.slice(1); if (/^(?:last|final)\b|\b(?:the|one) (?:last|final)\b|finale/i.test(t)) late = true; }); return late ? null : out;
   }
   function deal(spec, kinds) {
     var all = spec.rounds, last = all.length - 1, end = all[last], alt = Array.isArray(end.alt) && end.alt.length ? end.alt : [end], mine = all.slice(0, last), init = root.__SK_INIT || {}, n = Math.max(0, Math.floor(+init.play) || 0), moved = [];
