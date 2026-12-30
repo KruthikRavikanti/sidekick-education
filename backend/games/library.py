@@ -261,6 +261,16 @@ def open_job(conn, subskill_id, now):
     return row
 
 
+def close_abandoned(conn, now, starting=False):
+    """Close the builds that nobody is working on any more. Only for a server that builds games itself, while it is building
+    none: when it starts (`starting`) that is every open one, and later one whose time is used up or that was left in line.
+    The children on that skill are offered another game or puzzles at once, and a page may ask for a new game after a few
+    minutes, like after any build that could not be finished. Returns how many there were."""
+    left = '' if starting else " AND (status='running' AND COALESCE(lease_until,0)<:now OR status='queued' AND updated_at<:now-:lease)"
+    return conn.execute(f"""UPDATE game_jobs SET status='failed',failure_json=:failure,lease_until=NULL,updated_at=:now
+        WHERE status IN ('queued','running'){left}""", dict(now=now, lease=JOB_LEASE_SECONDS, failure=encode({'code': 'interrupted'}))).rowcount
+
+
 def recently_failed(conn, subskill_id, now, since=None):
     """Whether the last build for this skill failed too recently to try again.
 

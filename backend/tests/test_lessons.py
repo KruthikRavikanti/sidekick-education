@@ -2247,6 +2247,12 @@ def test_a_page_cut_off_by_a_restart_offers_try_again_on_a_server_without_a_work
     child, client = family
     cut_off, fine = upload(security_context, child, state='processing'), upload(security_context, child)
     monkeypatch.setattr(after_upload, 'builds_here', lambda security: True)
+    with security_context.db.transaction() as conn:   # and a game that was being built
+        conn.execute("INSERT INTO game_jobs(id,subskill_id,status,lease_until,created_at,updated_at) VALUES('g1',?,'running',9e9,1,1)", (SKILL,))
+
+    def game():
+        with security_context.db.transaction() as conn:
+            return conn.execute('SELECT status FROM game_jobs').fetchone()[0]
 
     async def start():
         async with main.lifespan(main.app):
@@ -2256,9 +2262,9 @@ def test_a_page_cut_off_by_a_restart_offers_try_again_on_a_server_without_a_work
     try:
         monkeypatch.setenv('APP_ENV', 'test')
         assert run(start()) is False   # development and tests are left alone
-        assert client.get(f'/api/learning/kid/uploads/{cut_off}').json()['state'] == 'processing'
+        assert client.get(f'/api/learning/kid/uploads/{cut_off}').json()['state'] == 'processing' and game() == 'running'
         monkeypatch.setenv('APP_ENV', 'production')
-        assert run(start()) is True
+        assert run(start()) is True and game() == 'failed'
     finally:
         main.app.state.security = before
     page = client.get(f'/api/learning/kid/uploads/{cut_off}').json()
