@@ -29,6 +29,7 @@ load_dotenv(ROOT / "backend" / ".env")
 
 from .accounts.api import router as accounts_router, SessionSecurityMiddleware
 from .accounts.google import router as google_router
+from .accounts.pages import error_reply
 from .accounts.security import AccountError, require_kid_context, assert_kid_context, get_security, require_session
 from .gap.uploads import router as homework_router
 from .games.api import router as games_router
@@ -173,28 +174,28 @@ app.add_middleware(CORSMiddleware,
 
 
 @app.exception_handler(AccountError)
-async def account_error_handler(_request, exc):
-    return error_response(exc.code, exc.message, exc.status)
+async def account_error_handler(request, exc):
+    return error_reply(request, exc.code, exc.message, exc.status)
 
 
 @app.exception_handler(ExtractionError)
-async def extraction_error_handler(_request, exc):
-    return error_response(exc.code, exc.message, exc.status)
+async def extraction_error_handler(request, exc):
+    return error_reply(request, exc.code, exc.message, exc.status)
 
 
 @app.exception_handler(RequestValidationError)
 async def validation_error_handler(request, _exc):
     if request.url.path in IMAGE_UPLOAD_PATHS:
         return error_response("invalid_upload", "Choose one worksheet image and try again.", 400)
-    return error_response("invalid_request", "Check the information and try again.", 400)
+    return error_reply(request, "invalid_request", "Check the information and try again.", 400)
 
 
 @app.exception_handler(StarletteHTTPException)
 async def http_error_handler(request, exc):
     if request.url.path in IMAGE_UPLOAD_PATHS:
         return error_response("invalid_upload", "Choose one worksheet image and try again.", exc.status_code)
-    return error_response("not_found" if exc.status_code == 404 else "invalid_request",
-                          "This page could not be found." if exc.status_code == 404 else "The request could not be completed.", exc.status_code)
+    return error_reply(request, "not_found" if exc.status_code == 404 else "invalid_request",
+                       "This page could not be found." if exc.status_code == 404 else "The request could not be completed.", exc.status_code)
 
 
 def prepare_image(data: bytes, mime: str) -> bytes:

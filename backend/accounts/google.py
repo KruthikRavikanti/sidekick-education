@@ -10,10 +10,11 @@ from typing import Literal
 from urllib.parse import urlsplit
 
 from fastapi import APIRouter, Request, Response
-from fastapi.responses import HTMLResponse, RedirectResponse
+from fastapi.responses import RedirectResponse
 from starlette.concurrency import run_in_threadpool
 
 from .models import Model
+from .pages import friendly_page
 from .security import AccountError, digest, get_security, require_parent, require_session
 
 router = APIRouter(prefix='/api/auth')
@@ -270,8 +271,7 @@ async def callback(request: Request):
         code = exc.code if isinstance(exc, AccountError) and exc.code in allowed else 'failed'
         response = _redirect(settings, error_path + '?googleError=' + code)
         if isinstance(exc, AccountError) and exc.code == 'not_found':
-            response = HTMLResponse('<!doctype html><title>404 Not Found</title><h1>404 Not Found</h1>', status_code=404,
-                                    headers={'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer'})
+            response = friendly_page('Sidekick isn’t open to this account yet.', 'Try another email, or check back soon.', 404)
     if consumed:
         response.delete_cookie(_cookie_name(security), path='/', secure=security.settings.cookie_secure,
                                httponly=True, samesite='lax')

@@ -111,10 +111,12 @@ def test_account_level_pin_lockout_survives_new_login_and_clears_after_clock_win
     assert login(fresh).status_code == 200
     assert_error(unlock(fresh, "9999"), 429)
     assert_error(unlock(parent_client), 429)
-    locked = fresh.get("/api/parent/gate").json()["lockedUntil"]
-    assert locked > clock.now()
+    gate = fresh.get("/api/parent/gate").json()
+    assert gate["lockedUntil"] > clock.now() and gate["lockedSeconds"] == 300
+    assert_error(unlock(fresh), 429, "Too many wrong PINs. You can try again in 5 minutes.")
     clock.advance(299)
-    assert_error(unlock(fresh), 429)
+    assert fresh.get("/api/parent/gate").json()["lockedSeconds"] == 1
+    assert_error(unlock(fresh), 429, "Too many wrong PINs. You can try again in 1 minute.")
     clock.advance(2)
     assert unlock(fresh).status_code == 200
     assert picker(fresh).status_code == 200
@@ -224,6 +226,54 @@ def test_profile_validation_edit_and_six_profile_limit(parent_client):
     assert update.status_code == 200
     assert update.json()["firstName"] == "Nickname"
     assert update.json()["grade"] == "K"
+
+
+def test_one_add_child_form_sent_twice_adds_one_child(parent_client, client_factory):
+    def send(client, key, name="Mia", grade="2"):
+        return mutate(client, "POST", "/api/parent/profiles", json={"firstName": name, "grade": grade, "avatarKey": "owl", "requestKey": key})
+    first = send(parent_client, "form-one")
+    assert first.status_code == 201
+    # The reply got lost, the parent fixed the name, and tapped again.
+    again = send(parent_client, "form-one", name="Mia R", grade="3")
+    assert again.json() == {**first.json(), "firstName": "Mia R", "grade": "3"}
+    # Another form is another child, also with the same name.
+    assert send(parent_client, "form-two").json()["id"] != first.json()["id"]
+    assert sorted(kid["firstName"] for kid in parent_client.get("/api/profiles").json()["profiles"]) == ["Mia", "Mia R"]
+    clients = [clone(client_factory, parent_client) for _ in range(3)]
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        together = list(pool.map(lambda client: send(client, "form-three"), clients))
+    assert len({response.json()["id"] for response in together}) == 1
+    # The same key in another family is that family's own child.
+    other = client_factory()
+    signup(other, email="other@example.com"); setup_pin(other); unlock(other)
+    assert send(other, "form-one").json()["id"] != first.json()["id"]
+    assert len(parent_client.get("/api/profiles").json()["profiles"]) == 3
+    # The last place is filled, and a second try of that same form still answers with the child.
+    for number in range(2):
+        assert child(parent_client, name=f"Kid {number}")
+    assert send(parent_client, "form-six").status_code == 201 and send(parent_client, "form-six").status_code == 201
+    assert_error(send(parent_client, "form-seven"), 409)
+
+
+def test_a_locked_pin_still_lets_the_real_parent_in_with_the_password(parent_client):
+    picker(parent_client)
+    for _ in range(5):
+        unlock(parent_client, "9999")
+    assert_error(unlock(parent_client), 429)
+    saved = mutate(parent_client, "POST", "/api/parent/pin/reset", json={"password": PASSWORD, "pin": PIN, "confirmPin": PIN})
+    assert saved.status_code == 200 and parent_client.get("/api/parent/gate").json()["lockedSeconds"] is None
+    assert unlock(parent_client).status_code == 200
+
+
+def test_an_address_opened_in_the_browser_gets_a_page_and_the_app_gets_its_reply(raw_client):
+    browser = {"Accept": "text/html,application/xhtml+xml,*/*;q=0.8"}
+    for path, status, words in [("/api/parent/settings", 401, "Please log in to continue."), ("/api/nothing-here", 401, "Please log in to continue."), ("/api/learning/parent/x/uploads/y/file", 401, "Please log in")]:
+        page = raw_client.get(path, headers=browser)
+        assert page.status_code == status and page.headers["content-type"].startswith("text/html")
+        assert words in page.text and 'href="/"' in page.text and "unauthenticated" not in page.text and page.headers["cache-control"] == "no-store"
+        assert raw_client.get(path).json()["error"]["code"] == "unauthenticated"
+    # Inside a game or lesson frame, the page around it has the way back.
+    assert 'href="/"' not in raw_client.get("/api/parent/settings", headers={**browser, "Sec-Fetch-Dest": "iframe"}).text
 
 
 def test_profile_limit_is_atomic_under_concurrent_requests(parent_client, client_factory):

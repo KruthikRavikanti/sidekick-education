@@ -1,16 +1,42 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ChevronLeft, LockKeyhole, ShieldCheck } from "lucide-react";
+import { ChevronLeft, KeyRound, LockKeyhole, ShieldCheck } from "lucide-react";
 import { api, errorMessage } from "@/lib/account-api";
 import type { PinGate, SessionView } from "@/lib/account-types";
+import { forgetPlace, readPlace, type ParentPlace } from "@/lib/parent-place";
 import { RequireMode, useAccountSession } from "./account-session";
 import { AccountShell, FormError, FormSuccess } from "./account-ui";
 import { GoogleAuthButton, googleAuthError } from "./google-auth";
 
-function PinContent({ shown }: { shown: React.RefObject<boolean> }) {
-  const { session, accept } = useAccountSession();
+/** How long PIN entry stays closed, in plain words that count down by themselves. */
+function LockedNote({ until, onOpen }: { until: number; onOpen: () => void }) {
+  const [now, setNow] = useState(() => Date.now());
+  const left = Math.ceil((until - now) / 1000);
+  useEffect(() => {
+    const tick = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(tick);
+  }, []);
+  useEffect(() => {
+    if (left <= 0) onOpen();
+  }, [left <= 0, onOpen]);
+  const minutes = Math.ceil(left / 60);
+  const time = new Date(until).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+  return (
+    <div className="pin-locked" role="status">
+      <strong>Too many wrong PINs.</strong>
+      <p>
+        {left > 60
+          ? `You can try again in about ${minutes} minutes, at ${time}.`
+          : "You can try again in less than a minute."}
+      </p>
+    </div>
+  );
+}
+
+function PinContent() {
+  const { session, accept, notice, reconnecting } = useAccountSession();
   const router = useRouter();
   const [gate, setGate] = useState<PinGate | null>(null);
   const [reset, setReset] = useState(false);
@@ -20,6 +46,21 @@ function PinContent({ shown }: { shown: React.RefObject<boolean> }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
+  // When PIN entry opens again, by this device's clock.
+  const [lockedUntil, setLockedUntil] = useState<number | null>(null);
+  const [place, setPlace] = useState<ParentPlace | null>(null);
+  const showGate = useCallback((next: PinGate) => {
+    setGate(next);
+    setLockedUntil(next.lockedSeconds ? Date.now() + next.lockedSeconds * 1000 : null);
+  }, []);
+  const unlocked = useCallback(() => {
+    setLockedUntil(null);
+    setError(null);
+  }, []);
+  useEffect(() => {
+    // Read after the first paint: the server cannot know what this tab remembers.
+    setPlace(readPlace());
+  }, []);
   useEffect(() => {
     let active = true;
     const controller = new AbortController();
@@ -30,12 +71,6 @@ function PinContent({ shown }: { shown: React.RefObject<boolean> }) {
       setMessage("Google is connected. Enter your parent PIN to continue.");
     else if (params.get("google") === "verified")
       setMessage("Google account verified. Choose your new parent PIN.");
-    // This screen was already up when parent mode opened: the PIN was entered in another tab.
-    // Asking for it again here would lock that tab too.
-    if (session?.mode === "parent" && shown.current) {
-      router.replace("/parent/dashboard");
-      return;
-    }
     (async () => {
       if (session?.mode === "parent")
         accept(
@@ -48,8 +83,9 @@ function PinContent({ shown }: { shown: React.RefObject<boolean> }) {
         signal: controller.signal,
       });
       if (!active) return;
-      shown.current = true;
-      setGate(next);
+      showGate(next);
+      // What went wrong before (such as no connection) is over. What Google said is still news.
+      if (!params.get("googleError")) setError(null);
     })().catch((caught) => {
       if (active) setError(errorMessage(caught));
     });
@@ -57,7 +93,8 @@ function PinContent({ shown }: { shown: React.RefObject<boolean> }) {
       active = false;
       controller.abort();
     };
-  }, [accept]);
+    // Without a gate yet, look again once Sidekick is back.
+  }, [accept, showGate, !gate && reconnecting]);
 
   const setup = gate?.pinSetupRequired || false;
   const needsGoogle =
@@ -85,19 +122,33 @@ function PinContent({ shown }: { shown: React.RefObject<boolean> }) {
       setPin("");
       setConfirmPin("");
       setPassword("");
-      if (path === "verify") router.replace("/parent/dashboard");
-      else {
-        setGate(await api<PinGate>("/api/parent/gate"));
+      if (path === "verify") {
+        const back = readPlace()?.path ?? "/parent/dashboard";
+        forgetPlace();
+        router.replace(back);
+      } else {
         setReset(false);
         setMessage("PIN saved. Enter your new PIN to open parent mode.");
+        showGate(await api<PinGate>("/api/parent/gate"));
       }
     } catch (caught) {
       setError(errorMessage(caught));
+      setPin("");
       const next = await api<PinGate>("/api/parent/gate").catch(() => null);
-      if (next) setGate(next);
+      if (next) showGate(next);
     } finally {
       setBusy(false);
     }
+  }
+
+  const locked = !!gate && !setup && !reset && lockedUntil !== null;
+  const byGoogle = !!gate && !gate.hasPassword;
+  function openReset() {
+    setReset(true);
+    setError(null);
+    setMessage(null);
+    setPin("");
+    setConfirmPin("");
   }
 
   return (
@@ -120,18 +171,33 @@ function PinContent({ shown }: { shown: React.RefObject<boolean> }) {
         <p>
           {setup
             ? gate?.hasPassword
-              ? "First, confirm your account password. Then choose a 4–6 digit PIN."
-              : "Choose a 4–6 digit PIN to keep parent mode private."
+              ? "First, enter your account password. Then choose a 4 to 6 digit PIN."
+              : "Choose a 4 to 6 digit PIN to keep parent mode private."
             : reset
               ? gate?.hasPassword
-                ? "Confirm your account password and choose a replacement PIN."
-                : "Verify your Google account and choose a replacement PIN."
-              : "Enter your PIN to see your family’s learning journey."}
+                ? "Enter your account password, then choose a PIN. It can be the same one."
+                : "Check in with Google, then choose a PIN. It can be the same one."
+              : place?.away
+                ? "You were away for a while, so we locked this. Enter your PIN to pick up where you left off."
+                : place && place.path !== "/parent/dashboard"
+                  ? "Enter your PIN to pick up where you left off."
+                  : "Enter your PIN to see your family’s learning journey."}
         </p>
         {gate ? (
-          needsGoogle ? (
+          locked ? (
+            <div className="pin-wait">
+              <LockedNote until={lockedUntil} onOpen={unlocked} />
+              <p>
+                <b>Are you the parent?</b> You don’t have to wait.
+              </p>
+              <button type="button" className="button primary" onClick={openReset}>
+                {byGoogle ? "Use Google" : "Use my password"}
+                <KeyRound size={17} aria-hidden="true" />
+              </button>
+            </div>
+          ) : needsGoogle ? (
             <div className="google-pin-verification">
-              <p>Confirm your Google account before saving a new parent PIN.</p>
+              <p>This makes sure it’s really you. Then you can choose your PIN.</p>
               <GoogleAuthButton
                 intent="pin"
                 disabled={busy}
@@ -192,22 +258,14 @@ function PinContent({ shown }: { shown: React.RefObject<boolean> }) {
                     }
                   />
                   <p className="field-help">
-                    4–6 digits. Leading zeros are welcome.
+                    4 to 6 digits. It can start with 0.
                   </p>
                 </>
               )}
               <FormError message={error} />
-              <FormSuccess message={message} />
-              {gate.lockedUntil && gate.lockedUntil * 1000 > Date.now() && (
-                <p className="account-error" role="status">
-                  PIN entry is locked until{" "}
-                  {new Date(gate.lockedUntil * 1000).toLocaleTimeString([], {
-                    hour: "numeric",
-                    minute: "2-digit",
-                  })}
-                  .
-                </p>
-              )}
+              <FormSuccess
+                message={message ?? (notice?.page === "/parent/unlock" && !error ? notice.text : null)}
+              />
               <button className="button primary" disabled={busy}>
                 {busy
                   ? "One moment…"
@@ -223,17 +281,14 @@ function PinContent({ shown }: { shown: React.RefObject<boolean> }) {
         ) : error ? (
           <FormError message={error} />
         ) : (
-          <p role="status">Getting your parent gate ready…</p>
+          <p role="status">One moment…</p>
         )}
-        {gate && !setup && (
+        {gate && !setup && !locked && (
           <button
             className="text-button"
             onClick={() => {
+              openReset();
               setReset(!reset);
-              setError(null);
-              setMessage(null);
-              setPin("");
-              setConfirmPin("");
             }}
           >
             {reset ? (
@@ -252,11 +307,9 @@ function PinContent({ shown }: { shown: React.RefObject<boolean> }) {
 }
 
 export function ParentPinGate() {
-  // Outlives PinContent, which is taken down and put back while the session is checked.
-  const shown = useRef(false);
   return (
     <RequireMode>
-      <PinContent shown={shown} />
+      <PinContent />
     </RequireMode>
   );
 }
