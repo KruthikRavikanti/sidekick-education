@@ -115,3 +115,9 @@ def test_not_sure_in_grade_7_asks_about_negative_numbers_and_equations():
         assert len(row) == len(set(row)) == 10 and row == sorted(row, key=order.index), grade
     row = bank.spot_rows()['notSure']['7']
     assert any(topic.startswith('7.NS.A.') for topic in row) and '7.EE.B.4' in row
+
+
+def test_a_miss_never_points_at_another_grade():
+    """A skill of a neighboring topic is fine, but "Try ... again" must not send a child to another grade."""
+    topics, skills = bank.topics(), bank.skills()
+    assert [q['id'] for q in BANK if topics[q['topic']]['grade'] != topics[skills[q['skill']]['topic']]['grade']] == []
