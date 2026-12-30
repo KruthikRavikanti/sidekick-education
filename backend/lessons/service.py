@@ -4,6 +4,7 @@ A lesson belongs to one child and one upload, or one finished set of practice pu
 nothing else: it never moves a skill's status and creates no evidence about the child's work.
 """
 import hmac
+import logging
 import re
 import shutil
 import time
@@ -16,6 +17,8 @@ from . import earlykey, findings, library, need
 from .config import LessonSettings, model_configured
 from .engine import intake
 from .frame import build_document, frame_headers
+
+log = logging.getLogger(__name__)
 
 
 def _lesson_need(conn, lesson, script=None):
@@ -196,12 +199,25 @@ def lesson_view(security, kid_id, lesson_id, active):
                     messageToken=lesson['message_token'], frameVersion=lesson['frame_version'])
 
 
+def _script(conn, lesson):
+    """The lesson's script with the look back a child sees before it starts (lookback.py). Added when it is shown, so every
+    stored lesson has it. A lesson plays without it rather than not at all."""
+    from . import lookback
+    script = library.decode(lesson['lesson_json'])
+    try:
+        script['recap'] = lookback.recap(conn, lesson, script)
+    except Exception:
+        log.exception('No look back for lesson %s', lesson['id'])
+        script['recap'] = None
+    return script
+
+
 def lesson_frame(security, kid_id, lesson_id, active):
     """The locked document for one lesson: (html, headers). Everything it needs is inside it."""
     with security.db.transaction() as conn:
         lesson = _owned(conn, security, kid_id, lesson_id, active)
-        sound = library.audio(conn, lesson_id)
-    html, nonce = build_document(library.decode(lesson['lesson_json']), lesson['kit_js'], sound, token=lesson['message_token'], next_label='Keep going')
+        sound, script = library.audio(conn, lesson_id), _script(conn, lesson)
+    html, nonce = build_document(script, lesson['kit_js'], sound, token=lesson['message_token'], next_label='Keep going')
     return html, frame_headers(nonce)
 
 
@@ -296,8 +312,8 @@ def parent_frame(security, kid_id, lesson_id, active):
     watching is never kept as the child's watch."""
     with security.db.transaction() as conn:
         lesson = _parent_lesson(conn, security, kid_id, lesson_id, active)
-        sound = library.audio(conn, lesson_id)
-    html, nonce = build_document(library.decode(lesson['lesson_json']), lesson['kit_js'], sound)
+        sound, script = library.audio(conn, lesson_id), _script(conn, lesson)
+    html, nonce = build_document(script, lesson['kit_js'], sound)
     return html, frame_headers(nonce)
 
 

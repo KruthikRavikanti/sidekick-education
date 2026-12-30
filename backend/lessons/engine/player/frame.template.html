@@ -27,9 +27,10 @@ h1,h2,p{margin:0}
 
 <div class="top">
   <div class="topr">
-    <span class="chip none" id="chip"><span id="chiplab"></span><b><span id="chipq"></span> <i id="chipans"></i></b></span>
+    <button class="chip none" id="chip" aria-expanded="false" aria-controls="which" title="Which one was this?"><span id="chiplab"></span><b><span id="chipq"></span> <em id="chipsaid"></em> <i id="chipans"></i></b></button>
     <button class="chip bookbtn" id="book" aria-expanded="false" aria-controls="bookpanel">Trick book <b id="bookn">0</b></button>
   </div>
+  <div class="bookpanel which" id="which" hidden><small id="whichfrom"></small><span class="fk" id="whichq"></span><b id="whichsaid"></b></div>
   <div class="bookpanel" id="bookpanel" hidden><small>MY TRICKS</small><span class="fk" id="booktext">Your tricks will show up here.</span></div>
 </div>
 
@@ -43,7 +44,7 @@ h1,h2,p{margin:0}
     <div class="scene" id="scene">
       <div class="zone" id="zL"></div><div class="zone" id="zR"></div><div class="zone" id="zF"></div>
       <div class="card" id="card"></div>
-      <div class="slip fk" id="slip" aria-hidden="true"><small id="sliplab"></small><span class="q"><span id="slipq"></span> <b id="slipans"></b></span></div>
+      <div class="slip fk" id="slip" aria-hidden="true"><small id="sliplab"></small><span class="q"><span id="slipq"></span> <em id="slipsaid"></em> <b id="slipans"></b></span></div>
       <div class="sticker fk" id="sticker" aria-hidden="true"><small>TRICK</small><span id="sticktext"></span></div>
     </div>
   </div>
@@ -64,6 +65,7 @@ h1,h2,p{margin:0}
     </div>
     <p class="cap fk" id="cap" aria-live="polite"></p>
     <button class="skipintro" id="skipintro" aria-label="Skip the introduction" hidden>Skip intro<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5l7 7-7 7M13 5l7 7-7 7"/></svg></button>
+    <button class="skipintro over" id="over" hidden><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5"/></svg>Start over</button>
     <button class="again" id="again" aria-label="Say it again"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4zM17 9a4 4 0 0 1 0 6"/></svg></button>
   </div>
   <div class="poster" id="poster">
@@ -72,6 +74,16 @@ h1,h2,p{margin:0}
       <path d="M56 106q14-24 28 0M116 106q14-24 28 0" fill="none" stroke="#054a29" stroke-width="9" stroke-linecap="round"/>
       <path d="M70 126h60a30 30 0 0 1-60 0z" fill="#054a29"/><ellipse cx="100" cy="148" rx="14" ry="6" fill="#fde3d3"/>
     </svg>
+    <div class="look" id="look" hidden>
+      <p class="lookfrom" id="lookfrom"></p>
+      <p class="lookq fk" id="lookq"></p>
+      <img class="lookpic" id="lookpic" alt="" hidden>
+      <p class="lookchoices" id="lookchoices" hidden></p>
+      <p class="looksaid" id="looksaid"><span>You said</span> <b class="fk" id="lookans"></b></p>
+      <p class="looksteps" id="looksteps" hidden></p>
+      <p class="lookwhat" id="lookwhat"></p>
+      <button class="looksay" id="looksay" aria-label="Read it to me" hidden><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4zM17 9a4 4 0 0 1 0 6"/></svg></button>
+    </div>
     <h1 class="fk" id="ptitle">Lesson</h1>
     <p id="psub"></p>
     <button class="go" id="go"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l13-7.5a1 1 0 0 0 0-1.72l-13-7.5A1 1 0 0 0 7 4.5z"/></svg>Play lesson</button>

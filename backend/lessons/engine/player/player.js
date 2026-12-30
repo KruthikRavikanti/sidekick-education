@@ -69,13 +69,19 @@ function cleanDrawing(html, name) {
   return t.content;
 }
 let INST = {};
+/* What stands next to the problem, in the chip over the board and on the big banner: a number alone says nothing, so it says
+   whose it is. "?" (still to find) needs no word. */
+function drawSaid() {
+  const src = (S.L || {}).source || {}, fixed = $('chip').classList.contains('fixed'), mine = src.open || S.asking ? '' : 'You said';
+  $('chipsaid').textContent = fixed ? 'Answer' : mine; $('slipsaid').textContent = mine; $('whichsaid').textContent = src.open ? '' : 'You said ' + kidAnswer(src) + '.';
+}
 function drawInst(inst, first) {
   const pi = inst.pi;
   if (!inst.dirty) { const old = {}, had = new Set(); if (!first) pi.querySelectorAll('[data-k]').forEach((e) => { had.add(e.dataset.k); if (!S.instant) old[e.dataset.k] = e.getBoundingClientRect(); }); inst.dirty = { old, had, first: !!first }; }
   pi.style.width = inst.P.width(inst.s) + 'px';
   pi.replaceChildren(cleanDrawing(inst.P.draw(inst.s), inst.type));
   Object.keys(inst.marks).forEach((part) => pi.querySelectorAll('[data-part~="' + part + '"]').forEach((e) => e.classList.add('mk-' + inst.marks[part])));
-  WORDFIT.fit(pi);
+  WORDFIT.fit(pi); showMarks(inst);
 }
 /* Words that do not fit. A label sits on a box when a rect, circle or ellipse drawn before it in the same group holds its middle.
    WORDFIT.fit makes a label that spills out of its box fit, in this order: a little smaller (never under 80% of its size or 12px),
@@ -268,7 +274,7 @@ function act1(a, batch) {
     if (S.L.source) { $('slipans').textContent = S.asking ? '?' : kidAnswer(S.L.source); if (a.show === 'fixed') $('chipans').textContent = S.L.source.answer; else if (a.show !== 'pin') $('chipans').textContent = $('slipans').textContent; }
     const big = a.show === 'big' || a.show === 'ask';
     $('slip').className = 'slip fk ' + (big ? 'big' : '') + (S.asking ? ' asking' : ''); tg($('scene'), 'slipbig', big); fitSlip();   // pieces already up fade back behind the problem
-    tg($('chip'), 'has', a.show === 'pin' || a.show === 'fixed'); tg($('chip'), 'fixed', a.show === 'fixed'); tg($('chip'), 'asking', S.asking); return;
+    tg($('chip'), 'has', a.show === 'pin' || a.show === 'fixed'); tg($('chip'), 'fixed', a.show === 'fixed'); tg($('chip'), 'asking', S.asking); drawSaid(); return;
   }
   if (a.op === 'trick') {
     if (a.show === 'keep') { if (!S.instant) flySticker(); $('sticker').className = 'sticker fk kept'; S.tricks = 1; $('bookn').textContent = 1; $('booktext').textContent = S.L.trick || ''; tg($('scene'), 'dimmed', false); if (!S.instant) { flash($('book'), 'bump', 500); sfx.pop(); } }
@@ -314,6 +320,7 @@ function resetBoard() {
   document.querySelectorAll('.bit').forEach((n) => n.remove()); $('toast').hidden = true; cardHide();
   S.asking = false; S.findOn = false; S.stepNow = 0; S.stepsDone = false; drawPlan();
   if (S.L && S.L.source) { $('chipans').textContent = kidAnswer(S.L.source); $('slipans').textContent = kidAnswer(S.L.source); }
+  drawSaid();
 }
 
 /* ---------- voice, mouth and words ---------- */
@@ -408,8 +415,8 @@ function lab(el, text) { const m = /^icon:(\w+)$/.exec(String(text)); if (m) { e
 function btn(cls, text, fn, label) { const b = document.createElement('button'); b.className = cls; b.textContent = text; if (label) b.setAttribute('aria-label', label); b.addEventListener('click', fn); return b; }
 function cardShow(t) {
   const c = $('card'); c.innerHTML = ''; c.className = 'card on';
-  const q = document.createElement('span'); q.className = 'q fk' + (t.type === 'sort' ? ' sr' : ''); q.textContent = t.ask || ''; c.appendChild(q);
-  requestAnimationFrame(() => { if (q.scrollHeight > 58) q.classList.add('sm'); if (!q.classList.contains('sr') && (q.scrollWidth > q.clientWidth + 2 || q.scrollHeight > q.clientHeight + 3 || q.clientWidth < 104)) c.classList.add('tight'); });
+  const q = document.createElement('span'); q.className = 'q fk' + (t.type === 'sort' ? ' sr' : ''); q.textContent = t.ask || ''; c.appendChild(q); howLine(t, q);
+  requestAnimationFrame(() => fitCard(q, c));
   if (t.type === 'choose') t.options.forEach((o) => { if (o.hear) { const h = btn('hear', '', () => { S.touched = true; sayExtra(o.hear); }, 'Hear it'); h.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="#f3ecdb"/><path d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke="#f3ecdb" stroke-width="2" stroke-linecap="round"/></svg>'; c.appendChild(h); } const b = lab(btn('ans', '', () => choose(o.id)), o.t); b.dataset.o = o.id; c.appendChild(b); });
   if (t.type === 'number') {
     if (t.tiles) { const w = document.createElement('span'); w.className = 'tiles2'; t.tiles.forEach((v) => { const b = btn('ntile fk', String(v), () => {}); b.dataset.v = v; wireTile(b); w.appendChild(b); }); c.appendChild(w); }
@@ -421,25 +428,117 @@ function cardShow(t) {
   if (t.type === 'word') { const w = document.createElement('span'); w.className = 'tiles2'; t.tiles.forEach((v) => { const b = lab(btn('ntile fk word', '', () => {}), String(v)); b.dataset.v = v; wireTile(b); w.appendChild(b); }); c.appendChild(w); }
   if (t.type === 'sort') sortCard(t);
   if (t.type === 'match') { const i = INST[t.on]; if (i) i.el.classList.add('tapon'); const n = document.createElement('span'); n.className = 'cnt fk'; n.id = 'cnt'; n.textContent = matchCount(t) + ' of ' + Object.keys(t.right).length; c.appendChild(n); }
-  if (t.type === 'adjust') { const i = INST[t.on]; if (i && i.P.knobs) { const w = document.createElement('span'); w.className = 'tiles2'; i.P.knobs(i.s).forEach((k, ki) => { if (t.knobs && t.knobs.indexOf(ki) < 0) return; const b = btn('ans', k.t, () => { S.touched = true; i.P.knobs(i.s)[ki].f(); drawInst(i); layout(); sfx.pop(); }); b.dataset.knob = ki; w.appendChild(b); }); c.appendChild(w); } c.appendChild(btn('ans dark', 'Check', checkAdjust)); }
-  if (t.hint) c.appendChild(btn('hint', 'Hint', () => { S.touched = true; sayExtra(t.hint); }));
+  if (t.type === 'adjust') { const i = INST[t.on]; if (i && i.P.knobs) { const w = document.createElement('span'); w.className = 'tiles2'; i.P.knobs(i.s).forEach((k, ki) => { if (t.knobs && t.knobs.indexOf(ki) < 0) return; const b = btn('ans', k.t, () => { S.touched = true; i.P.knobs(i.s)[ki].f(); drawInst(i); layout(); sfx.pop(); if (t._help) aimKnob(t); }); b.dataset.knob = ki; w.appendChild(b); }); c.appendChild(w); } c.appendChild(btn('ans dark', 'Check', checkAdjust)); }
+  if (t.hint || mustAnswer(t)) c.appendChild(btn('hint', 'Hint', () => moreHelp(t)));
   if ((t._tries || 0) >= HELP_AFTER) offerHelp(t);
   fitSort();   // measured again now that the Hint button is on the card
 }
 /* No turn keeps a kid for good. After a few misses, or a good while on one turn, the Hint button turns into Show me: the
    answer goes up on the board and on the card, and the lesson goes on. */
 const HELP_AFTER = 3, HELP_WAIT = 60000;
-const mustAnswer = (t) => t.type !== 'choose' || !!t.must;   // a think-first question moves on with any answer
+function mustAnswer(t) { return t.type !== 'choose' || !!t.must; }   // a think-first question moves on with any answer
 function offerHelp(t) {
   const c = $('card'); if (S.turn !== t || !mustAnswer(t) || t._shown || c.querySelector('.showme')) return;
   const b = btn('hint showme', 'Show me', () => { showMe(t); }), h = c.querySelector('.hint'); if (h) h.replaceWith(b); else c.appendChild(b);
   const q = c.querySelector('.q'); if (q && !q.classList.contains('sr') && (q.clientWidth < 104 || c.scrollWidth > c.clientWidth + 4)) c.classList.add('tight');
   fitSort();
 }
+/* ---------- help on the board: hints that do something, and starting a turn over ---------- */
+/* Each press of the Hint button helps a little more. First the lesson's own hint, and the board shows where to look (or a few
+   answers that do not fit go away). Then one bit of the work is done together. Then the button is Show me. Nothing here counts
+   as a miss. t._mark is what is lit and what is faded on a piece; it is put back every time the piece is drawn again. */
+const HELP_SAYS = { point: 'Look at what lights up.', less: 'I took away some that don\u2019t fit.', one: 'I did one. Now you do the rest.', half: 'I got it started. Now you finish it.', over: 'Fresh start. You\u2019ve got this!', tapFirst: 'Tap on the board first. Then press Check.', pickFirst: 'Pick at least one first. Then press Check.', typeFirst: 'Tap the numbers first. Then press Check.' };
+function tell(text) { stopTalking(); setSpeaker('o'); $('cap').textContent = text; }
+const half = (list) => list.slice(0, Math.ceil(list.length / 2)), onCard = (q) => Array.from($('card').querySelectorAll(q)).filter((b) => !b.classList.contains('gone2'));
+const fade = (list) => list.forEach((b) => { b.classList.add('gone2'); b.classList.remove('sel', 'litup'); b.disabled = true; }), light = (list) => { $('card').querySelectorAll('.litup').forEach((b) => b.classList.remove('litup')); list.forEach((b) => b && b.classList.add('litup')); };
+function showMarks(inst) {
+  const t = S.turn, m = t && t._mark; if (!m || t.on !== inst.id) return;
+  const at = (k) => inst.pi.querySelectorAll('[data-tap="' + k + '"]'), g = m.g, on = t.type === 'tap' ? inst.P.picked(inst.s, g).map((v) => g + ':' + v) : [];
+  notIn(m.lit, on).forEach((k) => at(k).forEach((e) => e.classList.add('litup'))); m.dim.forEach((k) => at(k).forEach((e) => e.classList.add('gone2')));
+}
+/* What is still to do in this turn, as a list, so a hint can do the first one. */
+function left(t) {
+  const i = INST[t.on];
+  if (t.type === 'tap') return i ? notIn(tapGoal(t, i), pickedNow(t, i)) : [];
+  if (t.type === 'match') return i ? Object.keys(t.right).filter((l) => i.s.links[l] === undefined) : [];
+  if (t.type === 'sort') return i ? i.s.pool.slice() : [];
+  if (t.type === 'adjust') return i ? knobPath(i, t.right, t.knobs) || [] : [];
+  if (t.type === 'order') return t.right.slice((t._seq || []).length);
+  if (t.type === 'pick') return t.right.filter((k) => !(t._on || {})[k]);
+  if (t.type === 'number' && !t.tiles) return String(t.right).split('').slice((t._typed || '').length);
+  return wrongs(t);   // choose, word and number tiles: what is left are the answers that do not fit
+}
+function wrongs(t) { return t.type === 'choose' ? onCard('.ans[data-o]').filter((b) => b.dataset.o !== String(t.right)) : onCard('.ntile[data-v]').filter((b) => b.dataset.v !== String(t.right)); }
+function aimKnob(t) { const path = left(t); light([path.length ? onCard('.ans[data-knob="' + path[0] + '"]')[0] : onCard('.ans.dark')[0]]); }
+/* The first press: where to look. Says what the board did, or '' when the words of the hint are all there is. */
+function pointOut(t) {
+  const i = INST[t.on], c = $('card');
+  if (t.type === 'tap' && i) {
+    const g = grpOf(t, i), want = wanted(t, i), extra = want ? notIn(pickedNow(t, i), (t._pre || []).concat(want)) : []; if (extra.length) { extra.forEach((v) => i.P.tap(i.s, g, v)); }
+    const todo = left(t), rest = notIn(tapSpots(t, i), pickedNow(t, i)), off = want ? notIn(rest, todo) : [], key = (v) => g + ':' + v;
+    t._mark = { g, lit: off.length ? [] : (want ? todo : rest).map(key), dim: half(off).map(key) }; drawInst(i); layout();
+    return off.length ? 'less' : 'point';
+  }
+  if (t.type === 'match' && i) { const l = left(t)[0]; if (l === undefined) return ''; t._mark = { g: '', lit: ['left:' + l, 'right:' + t.right[l]], dim: [] }; drawInst(i); layout(); return 'point'; }
+  if (t.type === 'sort' && i) { light([c.querySelectorAll('.sortui .ans')[t.right[i.s.pool[0]]]]); return 'point'; }
+  if (t.type === 'adjust') { aimKnob(t); return 'point'; }
+  if (t.type === 'order') { again(t); light([onCard('.ntile[data-i="' + t.right[0] + '"]')[0]]); return 'point'; }
+  if (t.type === 'pick') { const off = onCard('.tog').filter((b) => t.right.map(String).indexOf(b.dataset.o) < 0); half(off).forEach((b) => { t._on[b.dataset.o] = false; }); fade(half(off)); return off.length ? 'less' : ''; }
+  if (t.type === 'number' && !t.tiles) { const off = onCard('.key[data-d]').filter((b) => String(t.right).indexOf(b.dataset.d) < 0); fade(half(off)); return off.length ? 'less' : ''; }
+  const off = wrongs(t); if (off.length > 1) fade(half(off)); return off.length > 1 ? 'less' : '';
+}
+/* The second press: one bit of the work, done where the child can see it. */
+function doOne(t) {
+  const i = INST[t.on], todo = left(t);
+  if (t.type === 'tap') { const g = grpOf(t, i); t._mark = { g, lit: todo.map((v) => g + ':' + v), dim: ((t._mark || {}).dim || []) }; drawInst(i); layout(); return handTo(i.pi.querySelector('[data-tap="' + g + ':' + todo[0] + '"]'), () => { if (S.turn !== t || t._shown || pickedNow(t, i).indexOf(todo[0]) >= 0) return; i.P.tap(i.s, g, todo[0]); drawInst(i); layout(); if ($('cnt')) $('cnt').textContent = countText(t); }), 'one'; }
+  if (t.type === 'match') { const l = todo[0]; act([{ op: 'link', id: t.on, l: +l, r: +t.right[l] }]); if ($('cnt')) $('cnt').textContent = matchCount(t) + ' of ' + Object.keys(t.right).length; const n = left(t)[0]; t._mark = n === undefined ? null : { g: '', lit: ['left:' + n, 'right:' + t.right[n]], dim: [] }; drawInst(i); layout(); sfx.pop(); return 'one'; }
+  if (t.type === 'sort') { act([{ op: 'drop', id: t.on, card: todo[0], bin: t.right[todo[0]] }]); sortCard(t); sfx.pop(); return 'one'; }
+  if (t.type === 'adjust') { const real = i.P.knobs(i.s); todo.slice(0, Math.max(1, Math.floor(todo.length / 2))).forEach((k) => real[k].f()); drawInst(i); layout(); sfx.pop(); aimKnob(t); return 'half'; }
+  if (t.type === 'order') { again(t); const b = onCard('.ntile[data-i="' + t.right[0] + '"]')[0]; handTo(b, () => { if (S.turn === t && !t._shown && b && !b.classList.contains('used')) b.click(); }); return 'one'; }
+  if (t.type === 'pick') { const b = onCard('.tog[data-o="' + todo[0] + '"]')[0]; handTo(b, () => { if (S.turn === t && !t._shown && b && !t._on[todo[0]]) b.click(); }); return 'one'; }
+  if (t.type === 'number' && !t.tiles) { t._typed = String(t.right).charAt(0); $('typed').textContent = t._typed; sfx.pop(); return 'half'; }
+  fade(wrongs(t).slice(1)); return 'less';
+}
+function moreHelp(t) {
+  if (S.turn !== t || t._shown) return; S.touched = true;
+  if (!mustAnswer(t)) return sayExtra(t.hint);
+  t._help = (t._help || 0) + 1;
+  if (t._help === 1) { const did = pointOut(t); if (t.hint && S.L.clips[t.hint]) sayExtra(t.hint); else if (did) tell(HELP_SAYS[did]); }
+  else if (t._help === 2 && left(t).length > 1) tell(HELP_SAYS[doOne(t)]);
+  else return showMe(t);
+  if (left(t).length < 2 || t._help > 1) return offerHelp(t);   // one thing left to do is the answer: from here the button shows it
+  const h = $('card').querySelector('.hint'); if (h) h.textContent = 'More help'; fitSort();
+}
+/* A little hand that goes to the place and taps it, so the child sees where and how. */
+function handTo(el, then) {
+  if (!el || FAST || S.instant) { then(); return; }
+  const b = $('board').getBoundingClientRect(), e = el.getBoundingClientRect(), h = document.createElement('div'), tk = S.token; h.className = 'tapper'; h.setAttribute('aria-hidden', 'true');
+  h.innerHTML = '<svg viewBox="0 0 24 24" width="46" height="46" fill="#fff9f0" stroke="#054a29" stroke-width="1.6" stroke-linejoin="round"><path d="M9 11V4.6a1.6 1.6 0 0 1 3.2 0V10l5 .9a2.3 2.3 0 0 1 1.9 2.6l-.7 4.6A3.4 3.4 0 0 1 15 21h-3.3a3.4 3.4 0 0 1-2.7-1.3l-3.6-4.7a1.5 1.5 0 0 1 2.2-2z"/></svg>';
+  h.style.left = (e.left + e.width / 2 - b.left - 18) + 'px'; h.style.top = (e.top + e.height / 2 - b.top - 6) + 'px'; $('board').appendChild(h);
+  setTimeout(() => { if (tk === S.token) { sfx.pop(); then(); } }, 650); setTimeout(() => h.remove(), 1250);
+}
+/* The cards of an "in order" turn, all back on the table. */
+function again(t) { if (t.type !== 'order') return; t._seq = []; onCard('.ntile').forEach((b) => { b.classList.remove('used'); delete b.dataset.n; }); }
+/* The board as it is when a turn begins, so the turn can start over: every piece, whatever the child did to it. */
+function keepStart(t) { t._start = {}; Object.keys(INST).forEach((id) => { t._start[id] = JSON.stringify(INST[id].s); }); }
+function startOver() {
+  const t = S.turn; if (!t || t._shown || !t._start) return; S.touched = true; stopTalking();
+  t._mark = null; t._help = 0; t._typed = '';
+  Object.keys(t._start).forEach((id) => { const i = INST[id]; if (i) { i.s = JSON.parse(t._start[id]); drawInst(i); } });
+  beginTap(t); cardShow(t); layout(); sfx.back(); if (S.prompt && S.L.clips[S.prompt]) sayExtra(S.prompt); else tell(HELP_SAYS.over);   // the question is said again too
+}
+/* What to do with the hands, under the question, when there is room for it. */
+const HOW = { tap: 'Tap on the board, then press Check.', number: 'Tap the numbers, then press Check.', word: 'Tap the one that fits.', order: 'Tap them in order.', pick: 'Tap every one that fits, then press Check.', match: 'Tap one, then tap its partner.', adjust: 'Use the buttons, then press Check.' };
+function howLine(t, q) {
+  const how = t.type === 'tap' && t.count ? 'Tap on the board.' : t.type === 'number' && t.tiles ? HOW.word : HOW[t.type]; if (!how) return;
+  const e = document.createElement('small'); e.className = 'how'; e.textContent = how; q.appendChild(e);
+  requestAnimationFrame(() => requestAnimationFrame(() => { const c = $('card'); if (e.isConnected && (q.classList.contains('sm') || c.classList.contains('tight') || q.scrollHeight > q.clientHeight + 1 || q.scrollWidth > q.clientWidth + 1)) { e.remove(); q.classList.remove('sm'); c.classList.remove('tight'); fitCard(q, c); } }));
+}
+function fitCard(q, c) { if (q.scrollHeight > 58) q.classList.add('sm'); if (!q.classList.contains('sr') && (q.scrollWidth > q.clientWidth + 2 || q.scrollHeight > q.clientHeight + 3 || q.clientWidth < 104)) c.classList.add('tight'); }
 function stopTalking() { S.sayN++; S.clip = null; try { audio.pause(); } catch (e) {} $('head').classList.remove('talking'); mouthNow = 0; drawMouth('o', 0); drawMouth('l', 0); }
 async function showMe(t) {
   if (S.turn !== t || t._shown) return; t._shown = true; S.touched = true; stopTalking(); setSpeaker('o');
-  const tk = S.token, c = $('card'); applyRight(t); sfx.pop();
+  t._mark = null; const tk = S.token, c = $('card'); applyRight(t); sfx.pop();
   const said = (v) => { const e = document.createElement('span'); e.className = 'ntile fk word now'; return lab(e, String(v)); }, name = (id) => { const o = t.options.filter((v) => String(v.id) === String(id))[0]; return o ? o.t : id; };
   const show = t.type === 'choose' ? [name(t.right)] : t.type === 'number' || t.type === 'word' ? [t.right] : t.type === 'order' ? t.right.map((k) => t.items[k]) : t.type === 'pick' ? t.right.map(name) : [];
   document.querySelectorAll('.pc.tapon').forEach((e) => e.classList.remove('tapon'));
@@ -464,7 +563,7 @@ function sortCard(t) {
 function fitSort() { const c = $('card'), w = c.querySelector('.sortui'); if (w && (c.scrollWidth > c.clientWidth + 4 || c.scrollHeight > c.clientHeight + 4)) w.classList.add('swrap'); }   // many or long box names: the card goes on its own row and the buttons get smaller
 function matchCount(t) { const i = INST[t.on]; return i ? Object.keys(i.s.links || {}).length : 0; }
 function matchTry(l, r) { const t = S.turn, i = t && INST[t.on]; if (!t || t.type !== 'match' || !i) return; if (String(t.right[l]) !== String(r) && !(i.s.R && i.s.R[r] === i.s.R[t.right[l]] && Object.keys(i.s.links).every((k) => i.s.links[k] !== +r))) return notYet(t);   /* two partners that read the same are the same */ act([{ op: 'link', id: t.on, l: +l, r: +r }]); sfx.pop(); if ($('cnt')) $('cnt').textContent = matchCount(t) + ' of ' + Object.keys(t.right).length; if (matchCount(t) >= Object.keys(t.right).length) { const tk = S.token; setTimeout(() => { if (tk === S.token && S.turn === t) { sfx.chime(); done(true); } }, 500 / rate()); } }
-function checkPick() { const t = S.turn; if (!t || t.type !== 'pick') return; const got = Object.keys(t._on || {}).filter((k) => t._on[k]).sort(), want = t.right.map(String).sort(); if (got.join('|') === want.join('|')) { sfx.chime(); return done(got); } notYet(t); const extra = notIn(got, want); if (extra.length) setTimeout(() => { if (S.turn !== t || t._shown) return; extra.forEach((k) => { t._on[k] = false; }); $('card').querySelectorAll('.tog').forEach((b) => b.classList.toggle('sel', !!t._on[b.dataset.o])); sfx.back(); }, FAST ? 10 : 600); }   // as on a board: what does not belong hops off, what does stays on
+function checkPick() { const t = S.turn; if (!t || t.type !== 'pick') return; const got = Object.keys(t._on || {}).filter((k) => t._on[k]).sort(), want = t.right.map(String).sort(); if (!got.length && want.length) return notStarted(HELP_SAYS.pickFirst); if (got.join('|') === want.join('|')) { sfx.chime(); return done(got); } notYet(t); const extra = notIn(got, want); if (extra.length) setTimeout(() => { if (S.turn !== t || t._shown) return; extra.forEach((k) => { t._on[k] = false; }); $('card').querySelectorAll('.tog').forEach((b) => b.classList.toggle('sel', !!t._on[b.dataset.o])); sfx.back(); }, FAST ? 10 : 600); }   // as on a board: what does not belong hops off, what does stays on
 function checkAdjust() { const t = S.turn, i = t && INST[t.on]; if (!t || t.type !== 'adjust' || !i) return; if (String(i.P.value(i.s)) === String(t.right)) { sfx.chime(); done(true); } else notYet(t); }
 /* The knob presses that bring a piece to a value, as knob numbers, or null (used when jumping to a later part, by Show me and by
    the robot). `only` keeps to the knobs a turn offers. */
@@ -475,11 +574,14 @@ function knobPath(inst, right, only) {
   return null;
 }
 function solveKnobs(inst, right) { const path = knobPath(inst, right); if (!path) return false; const real = inst.P.knobs(inst.s); path.forEach((k) => real[k].f()); return true; }
+/* Check was pressed before anything was done: say how, and leave the tries alone. */
+function notStarted(text) { const t = S.turn; S.touched = true; t._empty = (t._empty || 0) + 1; flash($('card'), 'shake', 420); tell(text); if (t._empty >= HELP_AFTER) offerHelp(t); }   // not a miss, but a child who keeps pressing Check is stuck too
 function notYet(t) { if (t._shown) return; S.touched = true; t._tries = (t._tries || 0) + 1; flash($('card'), 'shake', 420); sfx.bonk(); sayExtra(t.not_yet); if (t._tries >= HELP_AFTER) offerHelp(t); }
 function done(v) { if (S.resolve) S.resolve(v); }
 function choose(id) { const t = S.turn; if (!t || t.type !== 'choose') return; if (t.must && id !== t.right) return notYet(t); sfx.pop(); done(id); }
 function submitNumber(v) {
   const t = S.turn; if (!t || (t.type !== 'number' && t.type !== 'word')) return false;
+  if (t.type === 'number' && !t.tiles && String(v).trim() === '') { notStarted(HELP_SAYS.typeFirst); return false; }
   const same = String(v).trim() === String(t.right) || (t.type === 'number' && !t.tiles && String(v).trim() !== '' && Number(v) === Number(t.right));   // typed 0.50 for 0.5
   if (!same) { t._typed = ''; if ($('typed')) $('typed').textContent = '?'; notYet(t); return false; }
   if (t.into && INST[t.into.id]) { try { const i = INST[t.into.id]; i.P.fill(i.s, t.into.slot, t.right); drawInst(i); layout(); } catch (e) { fail('turn into: ' + e.message); } }
@@ -489,6 +591,7 @@ function checkTap() {
   const t = S.turn, i = t && INST[t.on]; if (!t || t.type !== 'tap' || !i) return;
   const want = wanted(t, i) || [], got = pickedNow(t, i), pre = t._pre || [], fresh = notIn(want, pre);
   if (samePicks(got, want) || (fresh.length && samePicks(notIn(got, pre), fresh))) { tapDone(t, i); sfx.chime(); done(got); return; }
+  if (fresh.length && samePicks(got, pre)) return notStarted(HELP_SAYS.tapFirst);
   notYet(t); if (!fresh.length) return;
   // What does not belong hops off again and what does stays on, so the next try starts from there. A kid never has to guess that their last try is still in the way.
   setTimeout(() => { if (S.turn !== t || t._shown) return; const extra = notIn(pickedNow(t, i), pre.concat(want)); if (!extra.length) return; const g = grpOf(t, i); extra.forEach((v) => i.P.tap(i.s, g, v)); drawInst(i); layout(); sfx.back(); }, FAST ? 10 : 600);
@@ -506,7 +609,7 @@ document.addEventListener('click', (e) => {
   if (pc && t && t.type === 'match' && pc.dataset.id === t.on) { const mi = INST[t.on], mb = el.dataset.tap.split(':'), mx = +mb[1]; S.touched = true; if (mb[0] === 'left') { if (mi.s.links[mx] !== undefined) return; mi.P.tap(mi.s, 'left', mx); drawInst(mi); layout(); sfx.pop(); return; } if (mi.s.sel === null || mi.s.sel === undefined) return; return matchTry(mi.s.sel, mx); }
   if (!pc || !t || t.type !== 'tap' || pc.dataset.id !== t.on) return;
   const inst = INST[t.on], bits = el.dataset.tap.split(':'), g = grpOf(t, inst), idx = +bits[1];
-  if (bits[0] !== g || t._shown) return;
+  if (bits[0] !== g || t._shown || (t._mark && t._mark.dim.indexOf(el.dataset.tap) >= 0)) return;
   const on = inst.P.picked(inst.s, g).indexOf(idx) >= 0;
   if (t.count && !on && tapCount(t) >= t._need) return;
   S.touched = true; inst.P.tap(inst.s, g, idx); drawInst(inst); layout(); (on ? sfx.back : sfx.pop)();
@@ -541,10 +644,10 @@ function applyRight(t) {
 function ask(t, tk) {
   if (tk !== S.token) return Promise.reject(CANCEL);
   return new Promise((res, rej) => {
-    S.turn = t; S.turnN = (S.turnN || 0) + 1; S.prompt = S.last; S.touched = false; t._tries = 0; t._typed = ''; t._shown = false; beginTap(t);
+    S.turn = t; S.turnN = (S.turnN || 0) + 1; S.prompt = S.last; S.touched = false; t._tries = t._empty = 0; t._typed = ''; t._shown = false; t._help = 0; t._mark = null; keepStart(t); beginTap(t);
     S.resolve = (v) => { S.turn = null; S.resolve = S.reject = null; cardHide(); res(v); };
     S.reject = rej; cardShow(t);
-    if (!FAST) setTimeout(() => { if (tk === S.token && S.turn === t && !S.touched && !S.clip && S.playing) sayExtra('idle'); }, 11000);
+    if (!FAST) setTimeout(() => { if (tk === S.token && S.turn === t && !S.touched && !S.clip && S.playing) { sayExtra('idle'); const h = $('card').querySelector('.hint'); if (h) h.classList.add('call'); } }, 11000);
     if (!FAST) setTimeout(() => { if (tk === S.token) offerHelp(t); }, HELP_WAIT);
     if (t.count && t.type === 'tap' && t._need < 1) wait(1200, tk).then(() => { if (S.turn === t) done(true); }).catch(() => {});   // nothing is left to tap
   });
@@ -596,7 +699,7 @@ function afterIntro() { const P = (S.L && S.L.parts) || []; let i = 0; while (i 
 function skipIntro() { const n = afterIntro(); if (n && S.started && !S.ended && S.L.parts[S.beat] && S.L.parts[S.beat].intro) { post('event', { event: { kind: 'skip_intro' } }); go(n); } }
 function endCard() { const shown = S.helped, c = $('card'); c.innerHTML = ''; c.className = 'card on done'; const q = document.createElement('span'); q.className = 'q fk'; q.textContent = shown ? 'All done! You stuck with it.' : S.L.end || 'You did it!'; c.appendChild(q); c.appendChild(btn('ans', 'Watch again', () => go(0))); if (S.L.next) c.appendChild(btn('ans dark', S.L.next, () => { if (FRAME) post('next'); else toast('In the app, this button opens the matching game.'); })); }
 function start(n) {
-  if (S.started || !S.L) return; S.started = true; $('board').classList.add('started');
+  if (S.started || !S.L) return; hushLook(); S.started = true; $('board').classList.add('started'); document.body.classList.remove('looking'); roomToLook();
   try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { AC = null; }
   let begun = false; const begin = () => { if (begun) return; begun = true; post('event', { event: { kind: 'start' } }); go(n || 0); };   // the app brings the whole lesson into view
   if (!S.sound) return begin();
@@ -620,7 +723,9 @@ $('cc').addEventListener('click', () => showWords($('cc').getAttribute('aria-pre
 $('snd').addEventListener('click', () => { setMuted($('snd').getAttribute('aria-pressed') === 'true'); post('sound', { on: !S.muted }); });   // the app keeps the choice for the next lesson and for the puzzles
 $('slow').addEventListener('click', () => { S.slow = !S.slow; $('slow').setAttribute('aria-pressed', S.slow); try { audio.playbackRate = rate(); } catch (e) {} });
 $('skipintro').addEventListener('click', skipIntro);
-$('book').addEventListener('click', () => { const open = $('bookpanel').hidden; $('bookpanel').hidden = !open; $('book').setAttribute('aria-expanded', open); });
+$('over').addEventListener('click', startOver);
+$('chip').addEventListener('click', () => { const open = $('which').hidden; $('which').hidden = !open; $('bookpanel').hidden = true; $('chip').setAttribute('aria-expanded', open); });
+$('book').addEventListener('click', () => { const open = $('bookpanel').hidden; $('bookpanel').hidden = !open; $('which').hidden = true; $('book').setAttribute('aria-expanded', open); });
 let uiLast = performance.now();
 function ui(now) {
   const dt = Math.min(.1, (now - uiLast) / 1000); uiLast = now;
@@ -628,6 +733,7 @@ function ui(now) {
   segs.forEach((el, i) => { const done = S.ended || i < S.beat, cur = !S.ended && i === S.beat && S.started; el.firstChild.firstChild.style.width = (done ? 100 : cur ? Math.min(96, S.sw / (S.plan[i] || 1) * 100) : 0) + '%'; tg(el, 'done', done); });
   const intro = !!(S.started && !S.ended && S.L && S.L.parts[S.beat] && S.L.parts[S.beat].intro);
   if ($('skipintro').hidden === intro) { $('skipintro').hidden = !intro; tg($('board'), 'inintro', intro); }
+  const mine = !!(S.turn && !S.turn._shown && mustAnswer(S.turn)); if ($('over').hidden === mine) $('over').hidden = !mine;
   const mode = !S.started ? 'play' : S.ended ? 'replay' : S.turn ? 'turn' : S.playing ? 'pause' : 'play';
   if (mode !== ppMode) { ppMode = mode; $('pp').innerHTML = ICON[mode]; $('pp').setAttribute('aria-label', LABEL[mode]); tg($('pp'), 'turn', mode === 'turn'); }
   requestAnimationFrame(ui);
@@ -650,7 +756,7 @@ function fitSlip() {
 }
 function fit() {
   if ($('lessonview').hidden) return;
-  fitSlip();
+  $('board').style.minHeight = ''; fitSlip();
   const narrow = $('board').clientWidth < 660, scene = $('scene'), box = $('box');
   tg($('board'), 'narrow', narrow);
   // The turn card: inside the board on a wide screen, under it at its real size on a narrow one.
@@ -664,7 +770,7 @@ function fit() {
     if (room() < scene.offsetHeight * s * .9) tg(document.body, 'short', true);   // a short window: trim the page around the board before shrinking the board
     const r = room(); if (r < scene.offsetHeight * s) { s = Math.max(.6, Math.min(s, r / scene.offsetHeight)); apply(); }
   }
-  layout();
+  layout(); roomToLook();
   post('resize', { height: Math.ceil(document.querySelector('.wrap').getBoundingClientRect().height) });
 }
 window.addEventListener('resize', fit);
@@ -682,11 +788,29 @@ function noDash(L) {
   ['title', 'sub', 'trick', 'end'].forEach((k) => fix(L, k)); ['label', 'title'].forEach((k) => fix(L.source, k));
   L.parts.forEach((p) => { fix(p, 'name'); p.steps.forEach((st) => { if (st.turn) { fix(st.turn, 'ask'); (st.turn.options || []).forEach((o) => fix(o, 't')); } }); });
 }
+/* Before the lesson plays, its start screen looks back: which problem this is, what the child said, and what went wrong
+   (lookback.py works it out). Without one, the start screen is the lesson's name and a friend. */
+function drawLook(L) {
+  const r = L.recap, on = !!(r && r.problem), put = (id, text) => { $(id).textContent = text || ''; $(id).hidden = !text; };
+  $('look').hidden = !on; tg($('poster'), 'back', on); tg(document.body, 'looking', on); if (!on) return;
+  put('lookfrom', [L.source.label, r.from].filter(Boolean).join(', ')); put('lookq', r.problem); tg($('lookq'), 'long', r.problem.length > 110);
+  $('lookpic').hidden = !r.picture; if (r.picture) $('lookpic').src = r.picture;
+  const c = $('lookchoices'); c.innerHTML = ''; c.hidden = !(r.choices || []).length; (r.choices || []).forEach((v) => { const e = document.createElement('span'); e.textContent = v; c.appendChild(e); });
+  $('looksaid').hidden = !r.said; $('lookans').textContent = r.said || ''; put('looksteps', (r.steps || []).length ? 'Your steps: ' + r.steps.join(', then ') : ''); put('lookwhat', r.what);
+  $('looksay').hidden = !window.speechSynthesis; roomToLook();
+}
+/* On a phone the look back can be taller than the board: until the lesson starts, the board grows to show all of it. */
+function roomToLook() { const p = $('poster'), b = $('board'); b.style.minHeight = ''; if (!S.started && p.classList.contains('back') && p.scrollHeight > b.clientHeight + 1) b.style.minHeight = p.scrollHeight + 'px'; }
+$('lookpic').addEventListener('load', roomToLook); if (document.fonts) document.fonts.ready.then(roomToLook);
+const hushLook = () => { try { window.speechSynthesis.cancel(); } catch (e) { /* no voice on this device */ } };
+$('looksay').addEventListener('click', () => { const r = S.L.recap; hushLook(); const u = new SpeechSynthesisUtterance([r.problem, r.said && 'You said ' + r.said + '.', r.what].filter(Boolean).join(' ')); u.rate = .92; window.speechSynthesis.speak(u); });
 function loadLesson(L, base) {
   noDash(L);
   S.L = L; S.base = base; S.started = S.ended = false; S.token++; S.beat = 0; URLS = {};
   $('board').classList.remove('started'); $('ptitle').textContent = L.title || 'Lesson'; $('psub').textContent = L.sub || '';
   tg($('chip'), 'none', !L.source); tg(document.body, 'got', !!(L.source && L.source.right)); tg(document.body, 'from-start', !!(L.source && L.source.open)); if (L.source) { $('chiplab').textContent = L.source.label || ''; $('chipq').textContent = L.source.problem || ''; $('chipans').textContent = kidAnswer(L.source); $('sliplab').textContent = (L.source.title || '').toUpperCase(); $('slipq').textContent = L.source.problem || ''; $('slipans').textContent = kidAnswer(L.source); }
+  if (L.source) { $('whichfrom').textContent = [L.source.label, (L.recap || {}).from].filter(Boolean).join(', '); $('whichq').textContent = L.source.problem || ''; } $('which').hidden = true;
+  drawLook(L);
   $('sticktext').textContent = L.trick || '';
   $('plan').hidden = !((L.source && L.source.find) || (Array.isArray(L.steps) && L.steps.length));   // its room is kept from the start, so the board never jumps
   $('segs').innerHTML = ''; segs = L.parts.map((p, i) => { const b = document.createElement('button'); b.className = 'seg' + (p.kid ? ' kid' : ''); b.innerHTML = '<span class="bar"><i></i></span><span class="lb"></span>'; b.lastChild.textContent = p.name; b.setAttribute('aria-label', 'Go to part ' + (i + 1) + ': ' + p.name); b.addEventListener('click', () => { if (!S.started) start(i); else go(i); }); $('segs').appendChild(b); return b; });
@@ -766,13 +890,13 @@ window.__bot = {
     if (t.count) { if (t._need < 1) return 'everything it could ask to tap is already picked before the child\u2019s turn'; let n = 0; while (S.turn === t && tapCount(t) < t._need && n++ < 200) { const v = notIn(tapSpots(t, i), pickedNow(t, i))[0]; if (v === undefined || !tap(v)) return 'there are not enough things to tap (' + countText(t) + ')'; } return ''; }
     if (!want || !want.length) return 'nothing on the board fits what it asks to tap';
     const fresh = notIn(want, pre); if (!fresh.length) return samePicks(want, pre) ? 'its answer is already picked before the child\u2019s turn' : 'it can only be done by tapping things off, which no child would guess';
-    for (const v of fresh) if (!tap(v)) return 'there is nothing on the board to tap for part of its answer (' + v + ')';
+    for (const v of notIn(fresh, pickedNow(t, i))) if (!tap(v)) return 'there is nothing on the board to tap for part of its answer (' + v + ')';
     return check();
   },
-  /* What helps a child who keeps missing: the Show me button. Presses it and says whether it was there. A turn that only
-     counts taps has no misses, so there the button comes with time, which the robot does not wait for. */
-  help() { const t = S.turn; if (t && t.type === 'tap' && t.count) offerHelp(t); const b = $('card').querySelector('.showme'); if (!b) return false; b.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true })); return true; },
-  wrong() { const t = S.turn; if (!t) return; if (t.type === 'match') { const l = Object.keys(t.right)[0], n = INST[t.on].s.R.length; return matchTry(l, (+t.right[l] + 1) % n); } if (t.type === 'adjust') { const i = INST[t.on]; i.P.knobs(i.s)[0].f(); if (String(i.P.value(i.s)) === String(t.right)) i.P.knobs(i.s)[0].f(); drawInst(i); layout(); return checkAdjust(); } if (t.type === 'choose') { const o = t.options.filter((v) => v.id !== t.right)[0]; return o && choose(t.slip || o.id); } if (t.type === 'number') return submitNumber(t.slip !== undefined ? t.slip : Number(t.right) + 1); if (t.type === 'word') return submitNumber(t.tiles.filter((v) => String(v) !== String(t.right))[0]); if (t.type === 'pick') { t._on = {}; const o = t.options.filter((v) => t.right.map(String).indexOf(String(v.id)) < 0)[0]; t._on[o ? o.id : t.right[0]] = true; return checkPick(); } if (t.type === 'order') return submitOrder(t.right.slice().reverse()); if (t.type === 'sort') { const c = INST[t.on].s.pool[0]; return submitSort(c, (t.right[c] + 1) % INST[t.on].s.bins.length); } if (t.type === 'tap' && !t.count) { const i = INST[t.on], g = grpOf(t, i), want = rightSet(t, i) || []; const total = i.pi.querySelectorAll('[data-tap^="' + g + ':"]').length; for (let k = 0; k < total; k++) if (want.indexOf(k) < 0) { i.P.tap(i.s, g, k); break; } drawInst(i); layout(); return checkTap(); } },
+  /* What helps a child who keeps missing: the Show me button, there after a few misses or a few presses of Hint. Presses it
+     and says whether it was there. */
+  help() { const t = S.turn; if (t && t.type === 'tap' && t.count) offerHelp(t); for (let k = 0; k < 3 && S.turn === t && !$('card').querySelector('.showme'); k++) { const h = $('card').querySelector('.hint'); if (h) h.click(); } const b = $('card').querySelector('.showme'); if (!b) return false; b.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true })); return true; },
+  wrong() { const t = S.turn; if (!t) return; if (t.type === 'match') { const l = Object.keys(t.right)[0], n = INST[t.on].s.R.length; return matchTry(l, (+t.right[l] + 1) % n); } if (t.type === 'adjust') { const i = INST[t.on]; i.P.knobs(i.s)[0].f(); if (String(i.P.value(i.s)) === String(t.right)) i.P.knobs(i.s)[0].f(); drawInst(i); layout(); return checkAdjust(); } if (t.type === 'choose') { const o = t.options.filter((v) => v.id !== t.right)[0]; return o && choose(t.slip || o.id); } if (t.type === 'number') return submitNumber(t.slip !== undefined ? t.slip : Number(t.right) + 1); if (t.type === 'word') return submitNumber(t.tiles.filter((v) => String(v) !== String(t.right))[0]); if (t.type === 'pick') { t._on = {}; const o = t.options.filter((v) => t.right.map(String).indexOf(String(v.id)) < 0)[0]; t._on[o ? o.id : t.right[0]] = true; return checkPick(); } if (t.type === 'order') return submitOrder(t.right.slice().reverse()); if (t.type === 'sort') { const c = INST[t.on].s.pool[0]; return submitSort(c, (t.right[c] + 1) % INST[t.on].s.bins.length); } if (t.type === 'tap' && !t.count) { const i = INST[t.on], g = grpOf(t, i), want = rightSet(t, i) || []; const total = i.pi.querySelectorAll('[data-tap^="' + g + ':"]').length; let k = 0; while (k < total && want.indexOf(k) >= 0) k++; const v = k < total ? k : notIn(want, t._pre || [])[0]; if (v !== undefined) i.P.tap(i.s, g, v); drawInst(i); layout(); return checkTap(); } },
   /* The smallest words on any piece, in real pixels on this screen. */
   smallest() { let m = 99; Object.values(INST).forEach((i) => { m = Math.min(m, smallText(i) * (S.scale || 1)); }); return Math.round(m * 10) / 10; },
   /* What a child could not see or reach: the board cut off, or the turn card under the friend who is talking. */

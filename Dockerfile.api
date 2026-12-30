@@ -16,6 +16,7 @@ RUN python -m pip install -r backend/requirements.lock
 COPY backend ./backend
 COPY data ./data
 COPY public/fonts ./public/fonts
+COPY public/practice/pictures ./public/practice/pictures
 COPY public/sidekick-mascot.svg ./public/sidekick-mascot.svg
 COPY deploy/container-entrypoint.sh /usr/local/bin/sidekick-entrypoint
 COPY deploy/backup.py ./deploy/backup.py
