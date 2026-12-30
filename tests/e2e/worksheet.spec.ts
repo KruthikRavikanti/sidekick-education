@@ -580,14 +580,14 @@ test("cancelling while the lesson and game are made goes back to the upload scre
 test("a checked answer shows how far the work got and marks the child's own steps, in kind words only", async ({ page }) => {
   const fixture: Extraction = JSON.parse(await readFile(path.join(root, "fixtures/math.json"), "utf8"));
   const text = (value: string | null) => ({ text: value, uncertain: false });
-  const written = (question: string, steps: string[], answer: string, id: string) => ({
+  const written = (question: string, steps: string[], answer: string | null, id: string) => ({
     ...fixture.problems[0],
     id,
     label: text(id),
     question: text(question),
     student_work: { steps: steps.map(text), final_answer: text(answer), selected_choice: text(null), status: "answered" as const },
   });
-  // A made-up page: two word problems worked in steps, and one answer Sidekick could not be sure about.
+  // A made-up page: two word problems worked in steps, one answer Sidekick could not be sure about, and two drawn ones.
   const result: Extraction = {
     ...fixture,
     source: "live",
@@ -605,6 +605,9 @@ test("a checked answer shows how far the work got and marks the child's own step
         "2",
       ),
       written("Explain how the model shows the problem.", ["It jumps back two times"], "It jumps back two times", "3"),
+      // Two answers drawn on the page: one the reader put into words, one only the check saw.
+      written("Shade 3/4 of the bar.", ["[shaded 2 of the 4 parts of the bar]"], null, "4"),
+      written("Circle the bigger group.", [], null, "5"),
     ],
   };
   await page.route("**/api/extract", (route) => route.fulfill({
@@ -618,8 +621,8 @@ test("a checked answer shows how far the work got and marks the child's own step
       id: "work-check",
       state: "completed",
       stage: "completed",
-      answers: ["incorrect", "correct", "ungraded"],
-      work: [{ reached: "some", steps: ["ok", "off"] }, { reached: "finished", steps: ["ok", "ok"] }, null],
+      answers: ["incorrect", "correct", "ungraded", "incorrect", "incorrect"],
+      work: [{ reached: "some", steps: ["ok", "off"] }, { reached: "finished", steps: ["ok", "ok"] }, null, null, null],
     },
   }));
   await page.route("**/api/games/kid/suggestion?*", (route) => route.fulfill({
@@ -629,7 +632,7 @@ test("a checked answer shows how far the work got and marks the child's own step
   await page.getByLabel("Choose work image", { exact: true }).setInputFiles(path.join(root, "fixtures/pages/math-worksheet.png"));
   await page.getByRole("button", { name: "Read my work", exact: true }).click();
   const tiles = page.locator(".problem-tile");
-  await expect(tiles).toHaveCount(3);
+  await expect(tiles).toHaveCount(5);
   const detail = page.locator(".problem-detail");
   // The first answer is not right: the step that works is ticked, the step to look at again is pointed out,
   // and the bar says the work got partway.
@@ -654,6 +657,13 @@ test("a checked answer shows how far the work got and marks the child's own step
   await expect(detail.getByText("Not checked", { exact: true })).toBeVisible();
   await expect(detail.locator(".step-mark")).toHaveCount(0);
   await expect(detail.locator(".work-progress")).toHaveCount(0);
+  // A verdict never stands beside words saying the answer could not be read.
+  for (const [tile, line] of [[3, "Your answer is in your steps above."], [4, "We checked this one on your page."]] as const) {
+    await tiles.nth(tile).click();
+    await expect(detail.getByText("Not correct", { exact: true })).toBeVisible();
+    await expect(detail.getByText(line, { exact: true })).toBeVisible();
+    await expect(detail.getByText(/couldn’t read/)).toHaveCount(0);
+  }
   // Nothing a child reads here uses the words Sidekick never says to a child.
   const words = (await page.locator("main").innerText()).toLowerCase();
   for (const banned of ["wrong", "incorrect", "fail", "behind", "gap", "grade level", "stupid", "dumb", "bad job", "easy"])

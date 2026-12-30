@@ -144,7 +144,7 @@ test("a parent sees how far the work on each answer got, where it went off, and 
   const base = `/api/learning/parent/${family.kid.id}/uploads`;
   const fixture = JSON.parse(await readFile(path.join(process.cwd(), "fixtures/math.json"), "utf8"));
   const text = (value: string | null) => ({ text: value, uncertain: false });
-  const written = (question: string, steps: string[], answer: string, id: string) => ({
+  const written = (question: string, steps: string[], answer: string | null, id: string) => ({
     ...fixture.problems[0],
     id,
     label: text(id),
@@ -161,7 +161,7 @@ test("a parent sees how far the work on each answer got, where it went off, and 
     state: "completed",
     stage: "completed",
     pageCount: 1,
-    problemCount: 3,
+    problemCount: 4,
     createdAt: 1765500000,
     extraction: {
       ...fixture,
@@ -170,13 +170,15 @@ test("a parent sees how far the work on each answer got, where it went off, and 
         written("Leo has 12 1/2 feet of ribbon. He uses 2 3/4 feet for a small bow and 4 3/8 feet for a large bow. How much ribbon is left for the wreath?", ["12 1/2 = 12 4/8", "12 4/8 - 4 3/8 = 8 1/8"], "8 1/8", "1"),
         written("1/2 + 1/4 =", ["2/4 + 1/4 = 3/4"], "3/4", "2"),
         written("3/10 + 4/5 =", ["3/10 + 8/10 = 11/10"], "1 1/10", "3"),
+        written("Circle the bigger group.", [], null, "4"),   // drawn on the page, so only the check saw it
       ],
     },
-    answers: ["incorrect", "correct", "ungraded"],
+    answers: ["incorrect", "correct", "ungraded", "incorrect"],
     problems: [
       { id: "a", grading: { correctness: "incorrect", source: "model", explanation: "Only the large bow was taken away.", work: reading("5 3/8", ["ok", "off"], "some", "Took away the large bow but not the small bow.") } },
       { id: "b", grading: { correctness: "correct", source: "deterministic", explanation: "Checked against the exact required response and representation.", work: reading("3/4", ["ok"], "finished", null) } },
       { id: "c", grading: { correctness: "ungraded", source: "none", explanation: "Two checks of this answer did not agree, so it is left for a grown-up to look at.", work: reading("11/10", ["ok"], "finished", null) } },
+      { id: "d", grading: { correctness: "incorrect", source: "model", explanation: "The smaller group is circled.", work: reading("The group of 8", [], "none", "Circled the smaller group.") } },
     ],
   };
   await page.route(`**${base}`, (route) =>
@@ -188,7 +190,7 @@ test("a parent sees how far the work on each answer got, where it went off, and 
   await page.getByRole("button", { name: "Work", exact: true }).click();
   await page.getByRole("button", { name: "View work", exact: true }).click();
   const cards = page.locator(".homework-details .problem-card");
-  await expect(cards).toHaveCount(3);
+  await expect(cards).toHaveCount(4);
   // Not correct, decided by working the problem out: the step that goes off is named, with how far the work got.
   await expect(cards.nth(0).getByText("Not correct", { exact: true })).toBeVisible();
   await expect(cards.nth(0).getByRole("img", { name: "This step works", exact: true })).toHaveCount(1);
@@ -206,6 +208,9 @@ test("a parent sees how far the work on each answer got, where it went off, and 
   await expect(cards.nth(2).locator(".work-progress")).toHaveCount(0);
   await expect(cards.nth(2).getByText("Sidekick wasn’t sure about this one, so it didn’t guess. Take a quick look at it together.", { exact: true })).toBeVisible();
   await expect(cards.nth(2).locator(".work-review-line", { hasText: "Sidekick’s answer" })).toContainText("11/10");
+  // A verdict never stands beside words saying the answer could not be read.
+  await expect(cards.nth(3).getByText("Not correct", { exact: true })).toBeVisible();
+  await expect(cards.nth(3).getByText("Sidekick checked this one on the page itself.", { exact: true })).toBeVisible();
   await mkdir("/tmp/sidekick-screens", { recursive: true });
   await page.locator(".homework-details").screenshot({ path: "/tmp/sidekick-screens/work-check-parent.png" });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

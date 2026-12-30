@@ -292,7 +292,7 @@ function ProblemCard({
               work.final_answer.text === null &&
               work.selected_choice.text === null && (
                 <p className="blank-note">
-                  There is an answer here, but we couldn’t read it.
+                  {graded ? "Sidekick checked this one on the page itself." : "There is an answer here, but we couldn’t read it."}
                 </p>
               )}
           </>
@@ -500,7 +500,13 @@ function KidProblemDetail({
         )}
         {!hasAnswer && !hasChoice && (
           <p className="blank-note">
-            {work.status === "blank" ? "No answer here yet." : "There’s an answer here, but we couldn’t read it."}
+            {work.status === "blank"
+              ? "No answer here yet."
+              : work.status === "answered" && work.steps.length > 0
+                ? "Your answer is in your steps above."
+                : graded
+                  ? "We checked this one on your page."
+                  : "There’s an answer here, but we couldn’t read it."}
           </p>
         )}
       </div>

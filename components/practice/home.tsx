@@ -50,7 +50,7 @@ export function PracticeCard({ home }: { home: PracticeHome | null }) {
         <button type="button" className="kid-action-card px-practice-card" disabled={busy} onClick={() => void start({ kind: "topic", topicId: card.topicId })}>
           {icon}
           <h2>Try {card.topic} again</h2>
-          <p>10 new puzzles.</p>
+          <p>10 puzzles.</p>
           <Arrow />
         </button>
         <Link className="px-quiet" href={PRACTICE} prefetch={false}>Pick something else</Link>
