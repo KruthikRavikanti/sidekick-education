@@ -171,7 +171,7 @@ may override it.
 **Round keys**: `say` (34 words at most), `win` (guided rounds), `hint` or `hints`, the pattern's content, and the known slip:
 `trap` (what a child with the misconception would do), `why` (what the game says when they do it) and `tag` (its name).
 `trap2`/`why2`/`tag2` and `trap3` add more. The solo round needs a `trap` and shows no `why`. `alt: [{...}, {...}]` picks one
-variant per play, so the solo round is fresh; each variant carries its own `trap`. Optional on any round: `q` (a note card),
+variant per play, and another one on a second play, so the solo round is fresh; each variant carries its own `trap`. Optional on any round: `q` (a note card),
 `pic` (a line of emoji), `read` (a passage, with `readTitle`; ` / ` breaks a line), `fig` (a still picture: a view with `v: []`),
 `cast: '🐸 🪷'` (a strip of characters; `''` for none).
 

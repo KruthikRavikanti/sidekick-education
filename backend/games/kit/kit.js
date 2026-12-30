@@ -843,13 +843,17 @@
     }
   };
 
-  var topRandom = rng(INIT.seed != null ? INIT.seed : 12345);
+  // `was` draws along with the seed of the child's first play of this game, so a later play knows what the first one got
+  var topDraw = rng(INIT.seed != null ? INIT.seed : 12345), PLAY = Math.max(0, Math.floor(+INIT.play) || 0), firstDraw = PLAY && INIT.first != null ? rng(INIT.first) : null, was = 0;
+  var topRandom = function () { var v = topDraw(); was = firstDraw ? firstDraw() : v; return v; };
   window.Sidekick = {
     version: KIT,
     // Seeded helpers for picking fresh numbers before the rounds are written down.
     rand: function () { return topRandom(); },
     int: function (a, b) { return a + Math.floor(topRandom() * (b - a + 1)); },
     pick: function (list) { return list[Math.floor(topRandom() * list.length)]; },
+    // the versions of a last round: any one on the first play, then the next ones in turn
+    deal: function (list) { topRandom(); return list[(Math.floor(was * list.length) + PLAY) % list.length]; },
     shuffle: function (list) { var a = list.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(topRandom() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; },
     game: function (def) {
       if (current) throw new Error('Sidekick.game() may only be called once');
