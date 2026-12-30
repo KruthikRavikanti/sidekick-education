@@ -227,8 +227,6 @@ export function HomeworkUploads({
             const grading = selected.problems?.[i]?.grading;
             return {
               correctness,
-              note: grading?.explanation,
-              teacherConflict: selected.problems?.[i]?.teacherConflict,
               // A parent sees the whole reading of the work, also when no verdict could be given.
               work: grading?.work
                 ? {

@@ -333,12 +333,12 @@ test("fractions results let the child browse mistakes, steps, blanks, uncertaint
   ).toBeVisible();
   await expect(detail.getByRole("listitem")).toContainText("3/");
   await expect(
-    detail.getByText("Unreadable text", { exact: true }),
+    detail.getByText("We couldn’t read this part", { exact: true }),
   ).toBeVisible();
   await expect(
-    detail.getByText("Partly unreadable", { exact: true }),
+    detail.getByText("Hard to see", { exact: true }),
   ).toHaveCount(2);
-  await expect(detail.getByText("Some writing couldn’t be read. Legible text is kept above.", { exact: true })).toBeVisible();
+  await expect(detail.getByText("Some of this was hard to read. What we could read is above.", { exact: true })).toBeVisible();
   await tiles.nth(3).click();
   await expect(
     detail.getByText("Ingredient | Amount", { exact: false }),
@@ -804,7 +804,7 @@ test("camera input reads ELA with passage, partial question, and selected answer
   ).toBeVisible();
   await expect(detail.getByRole("listitem")).toContainText("because she");
   await expect(
-    detail.getByText("Partly unreadable", { exact: true }),
+    detail.getByText("Hard to see", { exact: true }),
   ).toHaveCount(3);
   await tiles.nth(3).click();
   await expect(
@@ -1119,10 +1119,10 @@ test("provider failure keeps the photo and retry reaches the real backend", asyn
   ).toBeVisible();
   const contextSummary = page.locator("#context-seed-passage summary");
   await expect(
-    contextSummary.getByText("Shared passage", { exact: true }),
+    contextSummary.getByText("Passage", { exact: true }),
   ).toBeVisible();
   await expect(
-    contextSummary.getByText("Partly unreadable", { exact: true }),
+    contextSummary.getByText("Hard to see", { exact: true }),
   ).toBeVisible();
 });
 

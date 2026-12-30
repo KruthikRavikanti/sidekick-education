@@ -36,7 +36,7 @@ async function enterParent(page: Page) {
   await expect(page).toHaveURL(/\/parent\/dashboard$/);
 }
 
-test("one incorrect student work response suggests support without assigning a diagnostic or practice", async ({
+test("two incorrect student work responses suggest support without assigning a diagnostic or practice", async ({
   page,
   context,
 }) => {
@@ -57,8 +57,11 @@ test("one incorrect student work response suggests support without assigning a d
     .first();
   await expect(card.getByText("Needs support", { exact: true })).toBeVisible();
   await expect(card.getByText("Try at home", { exact: true })).toBeVisible();
-  await card.getByText("What this is based on (1)", { exact: true }).click();
-  await expect(card.locator(".gap-details p")).toHaveCount(1);
+  await card.getByText("What this is based on (2)", { exact: true }).click();
+  await expect(card.locator(".gap-details p")).toHaveCount(2);
+  await expect(card.locator(".gap-details p").first()).toHaveText("Synthetic visible word task 2 Not right");
+  // The note about how the mistake was matched is Sidekick's own. A parent never sees it.
+  await expect(page.getByText("One synthetic reading response shows where support may help.")).toHaveCount(0);
   // The map opens on the area that needs support and counts it in the banner.
   await page.getByRole("searchbox", { name: "Find a skill" }).fill("");
   await expect(
@@ -197,11 +200,11 @@ test("a parent sees how far the work on each answer got, where it went off, and 
   // Correct, decided by exact math.
   await expect(cards.nth(1).getByText("All the way to a right answer", { exact: true })).toBeVisible();
   await expect(cards.nth(1).getByText("Checked with exact math, then compared with the written steps.", { exact: true })).toBeVisible();
-  // The two checks disagreed: no verdict, no marks on the steps, the reason, and Sidekick's own answer to compare.
+  // No verdict: no marks on the steps, a plain line saying so, and Sidekick's own answer to compare.
   await expect(cards.nth(2).getByText("Not checked", { exact: true })).toBeVisible();
   await expect(cards.nth(2).locator(".step-mark")).toHaveCount(0);
   await expect(cards.nth(2).locator(".work-progress")).toHaveCount(0);
-  await expect(cards.nth(2).getByText("Two checks of this answer did not agree, so it is left for a grown-up to look at.", { exact: true })).toBeVisible();
+  await expect(cards.nth(2).getByText("Sidekick wasn’t sure about this one, so it didn’t guess. Take a quick look at it together.", { exact: true })).toBeVisible();
   await expect(cards.nth(2).locator(".work-review-line", { hasText: "Sidekick’s answer" })).toContainText("11/10");
   await mkdir("/tmp/sidekick-screens", { recursive: true });
   await page.locator(".homework-details").screenshot({ path: "/tmp/sidekick-screens/work-check-parent.png" });
@@ -236,16 +239,9 @@ test("parent uploads show saved processing progress, authorize the private origi
   // The work opens right under its own row, without the child's greeting, and folds away again.
   const entry = page.locator(".homework-entry").first();
   await expect(entry.locator(".homework-details .problem-card").first()).toBeVisible();
-  // The parent's compact results retain the full list and the original JSON export.
+  // The parent's compact results keep the full list.
   await expect(entry.locator(".homework-details .problem-card")).toHaveCount(4);
   await expect(entry.locator(".problem-tile")).toHaveCount(0);
-  const pendingDownload = page.waitForEvent("download");
-  await entry.getByRole("button", { name: "Download JSON", exact: true }).click();
-  const download = await pendingDownload;
-  expect(download.suggestedFilename()).toBe("sidekick-worksheet.json");
-  const downloaded = JSON.parse(await readFile((await download.path())!, "utf8"));
-  const fixture = JSON.parse(await readFile(path.join(process.cwd(), "fixtures/math.json"), "utf8"));
-  expect(downloaded).toEqual({ ...fixture, source: "fixture" });
   await expect(
     entry.getByRole("button", { name: "Hide work", exact: true }).first(),
   ).toHaveAttribute("aria-expanded", "true");

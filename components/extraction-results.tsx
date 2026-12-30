@@ -2,7 +2,6 @@
 
 import {
   AlertCircle,
-  ArrowDownToLine,
   Check,
   ChevronDown,
   ChevronUp,
@@ -20,24 +19,34 @@ import type {
 } from "@/lib/extraction";
 import type { StepMark, WorkReached } from "@/lib/learning-types";
 
+/** Words from the page, tidied for a family: a gap the reader marked is shown as a gap, and a drawing it described in
+ * square brackets says it is a drawing. */
+export function pageWords(text: string): string {
+  const drawn = /^\s*\[(?!unreadable\])([^[\]]+)\]\s*$/i.exec(text);
+  if (drawn) return `Drawing: ${drawn[1].trim()}`;
+  return text.replace(/\s*\[unreadable\]\s*/gi, " … ").replace(/\s+([.,;:?!])/g, "$1").trim();
+}
+
 function Transcription({
   value,
-  fallback = "Unreadable text",
+  fallback = "We couldn’t read this part",
 }: {
   value: TextField;
   fallback?: string;
 }) {
   return (
     <span className="transcription">
-      {value.text ?? <span className="unreadable">{fallback}</span>}
+      {value.text === null ? <span className="unreadable">{fallback}</span> : pageWords(value.text)}
       {value.uncertain && (
         <span className="uncertainty">
-          <AlertCircle size={12} aria-hidden="true" /> Partly unreadable
+          <AlertCircle size={12} aria-hidden="true" /> Hard to see
         </span>
       )}
     </span>
   );
 }
+
+const CONTEXT: Record<SharedContext["type"], string> = { passage: "Passage", table: "Table", diagram: "Picture", other: "From the page" };
 
 function ContextCard({ context }: { context: SharedContext }) {
   return (
@@ -48,10 +57,10 @@ function ContextCard({ context }: { context: SharedContext }) {
           {context.title.text !== null || context.title.uncertain ? (
             <Transcription
               value={context.title}
-              fallback={`Shared ${context.type}`}
+              fallback={CONTEXT[context.type]}
             />
           ) : (
-            `Shared ${context.type}`
+            CONTEXT[context.type]
           )}
         </span>
         <ChevronDown size={18} aria-hidden="true" />
@@ -78,9 +87,6 @@ export interface WorkSummary {
 // Sidekick's check of one answer. correctness is null while the check is still running.
 export interface AnswerCheck {
   correctness: "correct" | "incorrect" | "ungraded" | null;
-  // For a parent: why an answer could not be checked automatically.
-  note?: string;
-  teacherConflict?: boolean;
   work?: WorkSummary | null;
 }
 
@@ -136,7 +142,13 @@ function WorkProgress({ reached, kid = false }: { reached: WorkReached; kid?: bo
   );
 }
 
-function answerStatus(check: AnswerCheck | undefined, checking: boolean) {
+/** Whether the child's answer itself was hard to read. Such an answer is never marked wrong. */
+const answerInDoubt = (work: Problem["student_work"]) => work.final_answer.uncertain || work.selected_choice.uncertain;
+
+const HARD_TO_READ = { key: "unclear", label: "Hard to read", icon: null };
+
+function answerStatus(check: AnswerCheck | undefined, checking: boolean, inDoubt = false) {
+  if (check?.correctness === "ungraded" && inDoubt) return HARD_TO_READ;
   if (check?.correctness === "correct")
     return { key: "correct", label: "Correct", icon: <Check size={13} aria-hidden="true" /> };
   if (check?.correctness === "incorrect")
@@ -170,10 +182,10 @@ function ProblemCard({
   // Only a written answer gets a verdict; blank and unreadable work say so instead.
   const status =
     work.status === "answered"
-      ? answerStatus(check, checking)
+      ? answerStatus(check, checking, answerInDoubt(work))
       : work.status === "blank"
-        ? { key: "blank", label: "Blank response", icon: null }
-        : { key: "unclear", label: "Unclear response", icon: null };
+        ? { key: "blank", label: "Blank", icon: null }
+        : HARD_TO_READ;
   // Marks on the steps and how far the work got are shown only beside a verdict.
   const graded = check?.correctness === "correct" || check?.correctness === "incorrect";
   return (
@@ -200,7 +212,7 @@ function ProblemCard({
             const context = contexts.find((item) => item.id === ref);
             return (
               <a key={ref} href={`#context-${ref}`}>
-                See {context?.title.text || "shared context"} ↗
+                See {context?.title.text ? pageWords(context.title.text) : "the passage or picture"} ↗
               </a>
             );
           })}
@@ -219,12 +231,12 @@ function ProblemCard({
         </ul>
       )}
       <div className="student-work">
-        <p className="eyebrow">YOUR WORK</p>
+        <p className="eyebrow">THE WORK</p>
         {work.steps.length > 0 && (
           <WorkSteps steps={work.steps} marks={graded ? check?.work?.steps : undefined} />
         )}
         {work.status === "blank" ? (
-          <p className="blank-note">No written response visible.</p>
+          <p className="blank-note">Nothing written here.</p>
         ) : (
           <>
             {(work.final_answer.text !== null ||
@@ -248,7 +260,7 @@ function ProblemCard({
             {work.status === "unclear" && (
               <p className="unclear-note">
                 <AlertCircle size={16} aria-hidden="true" />
-                Some writing couldn’t be read. Legible text is kept above.
+                Some of this writing was hard to read. What we could read is above.
               </p>
             )}
             {work.status === "answered" &&
@@ -256,7 +268,7 @@ function ProblemCard({
               work.final_answer.text === null &&
               work.selected_choice.text === null && (
                 <p className="blank-note">
-                  A response is visible, but its text couldn’t be read.
+                  There is an answer here, but we couldn’t read it.
                 </p>
               )}
           </>
@@ -285,29 +297,16 @@ function ProblemCard({
             )}
           </div>
         )}
-        {work.status === "answered" &&
-          check?.correctness === "ungraded" &&
-          check.note && <p className="check-note">{check.note}</p>}
-        {check?.teacherConflict && (
-          <p className="teacher-suggestion">
-            A visible teacher mark disagrees with the automatic check. Please
-            review this problem; it is excluded from assessment evidence.
+        {work.status === "answered" && check?.correctness === "ungraded" && (
+          <p className="check-note">
+            {answerInDoubt(work)
+              ? "This answer was hard to read, so it wasn’t marked. A clearer photo helps."
+              : "Sidekick wasn’t sure about this one, so it didn’t guess. Take a quick look at it together."}
           </p>
         )}
       </div>
     </article>
   );
-}
-
-function downloadJSON(result: Extraction) {
-  const url = URL.createObjectURL(
-    new Blob([JSON.stringify(result, null, 2)], { type: "application/json" }),
-  );
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = "sidekick-worksheet.json";
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 // What the child sees above and on the problem tiles is trimmed to what helps them find their place on the page.
@@ -395,9 +394,8 @@ export function pageDirections(directions: TextField[], problems: Problem[]): Te
 function kidProblemStatus(problem: Problem, check: AnswerCheck | undefined, checking: boolean) {
   if (problem.student_work.status === "blank")
     return { key: "blank", label: "Blank", icon: null };
-  if (problem.student_work.status === "unclear")
-    return { key: "unclear", label: "Hard to read", icon: null };
-  return answerStatus(check, checking);
+  if (problem.student_work.status === "unclear") return HARD_TO_READ;
+  return answerStatus(check, checking, answerInDoubt(problem.student_work));
 }
 
 function KidProblemDetail({
@@ -442,7 +440,7 @@ function KidProblemDetail({
       {problem.context_refs.map((ref) => {
         const context = contexts.find((item) => item.id === ref);
         return context ? <ContextCard key={ref} context={context} /> : (
-          <p className="unclear-note" key={ref}>The shared context for this problem could not be read.</p>
+          <p className="unclear-note" key={ref}>We couldn’t read the passage or picture for this one.</p>
         );
       })}
       {problem.answer_choices.length > 0 && (
@@ -478,22 +476,19 @@ function KidProblemDetail({
         )}
         {!hasAnswer && !hasChoice && (
           <p className="blank-note">
-            {work.status === "blank" ? "No written response visible." : "A response is visible, but its text couldn’t be read."}
+            {work.status === "blank" ? "Nothing written here yet." : "There’s an answer here, but we couldn’t read it."}
           </p>
         )}
       </div>
       {work.status === "unclear" && (
         <p className="unclear-note">
           <AlertCircle size={16} aria-hidden="true" />
-          Some writing couldn’t be read. Legible text is kept above.
+          Some of this was hard to read. What we could read is above.
         </p>
       )}
-      {work.status === "answered" && check?.correctness === "ungraded" && check.note && (
-        <p className="check-note">{check.note}</p>
-      )}
-      {check?.teacherConflict && (
-        <p className="teacher-suggestion">
-          A visible teacher mark disagrees with the automatic check. Please review this problem; it is excluded from assessment evidence.
+      {work.status === "answered" && check?.correctness === "ungraded" && (
+        <p className="check-note">
+          {answerInDoubt(work) ? "We couldn’t read this answer well enough to check it." : "We weren’t sure about this one, so we didn’t guess."}
         </p>
       )}
     </article>
@@ -527,7 +522,7 @@ function KidResults({
     selection.page === result && selection.index >= 0 && selection.index < result.problems.length ? selection.index : order[0] ?? 0;
   const selected = result.problems[selectedIndex];
   const worksheet = result.worksheet;
-  const subject = { math: "Math", ela: "ELA", unknown: null }[worksheet.subject];
+  const subject = { math: "Math", ela: "Reading and writing", unknown: null }[worksheet.subject];
   const printedGrade = gradeLevel(worksheet.printed_grade.text);
   const hasGrade = !!printedGrade;
   const directions = pageDirections(worksheet.directions, result.problems);
@@ -567,7 +562,6 @@ function KidResults({
             {(subject || hasGrade) && (
               <p className="eyebrow kid-results-metadata">
                 {subject}
-                {subject && worksheet.subject_uncertain && " · uncertain"}
                 {subject && hasGrade && " · "}
                 {hasGrade && <><span>Grade </span><Transcription value={{ ...worksheet.printed_grade, text: printedGrade ?? null }} /></>}
               </p>
@@ -649,9 +643,10 @@ export function ExtractionResults({
   const verdicts =
     checks && checks.length === result.problems.length ? checks : undefined;
   const worksheet = result.worksheet;
-  const subject = { math: "Math", ela: "ELA", unknown: "Subject unknown" }[
+  const subject = { math: "Math", ela: "Reading and writing", unknown: null }[
     worksheet.subject
   ];
+  const grade = gradeLevel(worksheet.printed_grade.text);
   const parentLabels = tileLabels(result.problems);
   const unclear = result.problems.filter(
     (p) => p.student_work.status === "unclear",
@@ -669,30 +664,15 @@ export function ExtractionResults({
       )}
       <section className="worksheet-summary" aria-label="Work details">
         <div className="worksheet-tags">
-          <span className="subject-tag">
-            {subject}
-            {worksheet.subject_uncertain
-              ? " · uncertain"
-              : worksheet.subject !== "unknown"
-                ? " · detected"
-                : ""}
-          </span>
-          {(worksheet.printed_grade.text !== null ||
-            worksheet.printed_grade.uncertain) && (
-            <span className="grade-tag">
-              <Transcription
-                value={worksheet.printed_grade}
-                fallback="Grade unreadable"
-              />
-            </span>
-          )}
+          {subject && <span className="subject-tag">{subject}</span>}
+          {grade && <span className="grade-tag">{grade === "K" ? "Kindergarten" : `Grade ${grade}`}</span>}
         </div>
         <h2>
-          <Transcription value={worksheet.title} fallback="Untitled work" />
+          <Transcription value={worksheet.title} fallback="Schoolwork" />
         </h2>
         <p className="problem-count">
-          {result.problems.length} problems
-          {unclear > 0 && ` · ${unclear} with unclear writing`}
+          {result.problems.length} {result.problems.length === 1 ? "problem" : "problems"}
+          {unclear > 0 && ` · ${unclear} hard to read`}
         </p>
         {worksheet.directions.length > 0 && (
           <div className="directions">
@@ -729,10 +709,6 @@ export function ExtractionResults({
             <RotateCcw size={18} aria-hidden="true" />
           )}
           {resetLabel}
-        </button>
-        <button className="text-button" onClick={() => downloadJSON(result)}>
-          <ArrowDownToLine size={17} aria-hidden="true" />
-          Download JSON
         </button>
       </div>
     </div>

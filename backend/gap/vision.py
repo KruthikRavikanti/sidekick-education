@@ -45,25 +45,32 @@ Fill the fields in this order.
 Write own_answer the way a child would write it (3 1/8, 11/10, C). For a question with no single answer (explain, draw,
 show with a model), own_answer says in a few words what a complete answer has to say or show. When several choices are
 asked for, own_answer lists all of them.
-2. step_marks. Exactly one entry for each entry of student_work.steps, in the same order: ok when the step is right and
+2. one_answer. true when only one value or choice is right, however it is written. false when several different answers
+would be right: any number between two numbers, any multiple or equivalent fraction, an estimate, an example of the
+child's own, an explanation or a drawing. Then own_answer is only one of them, and the child's answer is judged by
+whether it does what the problem asks.
+3. seen_answer. The child's final answer as you see it: from the photo when one is attached, otherwise as it was read.
+Copy exactly what the child wrote, even when it is wrong. Null when you cannot read it.
+4. step_marks. Exactly one entry for each entry of student_work.steps, in the same order: ok when the step is right and
 follows from the step before; off when the step has a mistake or does not follow, and for each later step that only
 carries that mistake forward; unclear when it cannot be judged. No written steps gives an empty list.
-3. verdict. Compare the child's final answer with yours. Judge the final answer only: work that is missing or not
+5. verdict. Compare the child's final answer with yours. Judge the final answer only: work that is missing or not
 shown never makes a right answer incorrect.
 correct: the child's answer has the same value or meaning as yours. The same value written another way (an unsimplified
 fraction, a mixed number for an improper fraction, a decimal for a fraction) is correct unless the printed directions
 ask for one form. For an explanation, correct means the reason given is true and answers what was asked; spelling and
 grammar do not count. When a problem has several blanks, boxes or choices, every one must be right.
 incorrect: the child's answer is not right, or part of the answer itself is missing.
-cannot_tell: only when the child's answer cannot be read even on the photo, or the problem itself cannot be read.
+cannot_tell: only when the child's answer cannot be read even on the photo, when the problem itself cannot be read, or
+when this entry is only a heading or an instruction for its lettered parts and has no answer of its own.
 Never because the problem is a word problem, an explanation, a drawing or has several parts, and never because you are
 unsure: decide.
-4. reached. How far along a right path the child's work goes: finished when the verdict is correct; most when the method
+6. reached. How far along a right path the child's work goes: finished when the verdict is correct; most when the method
 is right and only the last step or the form of the answer is off; some when the work starts on a right path and then
 stops or goes off partway; start when only a first move is right; none when nothing written leads toward a right answer.
-5. slip. One short plain sentence for a parent naming the first place the work goes off or what is missing, such as
+7. slip. One short plain sentence for a parent naming the first place the work goes off or what is missing, such as
 "Added the denominators instead of finding a common one." Null when the verdict is correct.
-6. confidence, from 0 to 1, and explanation, one or two short plain sentences on why.
+8. confidence, from 0 to 1, and explanation, one or two short plain sentences on why.
 
 Ignore everything a teacher wrote on the paper (ticks, crosses, scores, points, corrections or comments, usually in a
 different pen): it is not the child's work and it is not your answer key. Write slip and explanation in kind, plain

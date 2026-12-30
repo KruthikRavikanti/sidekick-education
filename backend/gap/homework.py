@@ -461,11 +461,19 @@ def _tidy(review: WorkCheck, problem) -> WorkCheck:
 
 
 def _numbers(review: WorkCheck, problem):
-    """The reader's own answer and the child's answer as plain numbers, when both are (units aside)."""
+    """Three plain numbers, or None for each that is not one (units aside): the reader's own answer, the child's answer
+    as the page was first read, and the child's answer as the reader sees it on the page now."""
     work = problem.get("student_work", {})
     if work.get("selected_choice", {}).get("text"):
-        return None, None
-    return split_quantity(review.own_answer or "")[0], split_quantity(work.get("final_answer", {}).get("text") or "")[0]
+        return None, None, None
+    number = lambda text: split_quantity(text or "")[0]
+    return number(review.own_answer), number(work.get("final_answer", {}).get("text")), number(review.seen_answer)
+
+
+def _in_doubt(problem) -> bool:
+    """Whether the page reader was unsure of the child's answer itself."""
+    work = problem.get("student_work", {})
+    return any(work.get(key, {}).get("uncertain") for key in ("final_answer", "selected_choice"))
 
 
 def _asks_for_form(problem, context) -> bool:
@@ -485,23 +493,35 @@ def settle(exact: GradeDecision, review: WorkCheck, problem, context=None) -> Re
 
     The answer to compare with is exact math's when the problem is plain arithmetic that code can work out (it cannot
     slip), and otherwise the reader's own. Every answer that can be read gets Correct or Not correct. "Not checked"
-    is left only for an answer, or a problem, the reader could not read. When both answers are plain numbers the
-    numbers decide: a different number is never called right, and the same number is right unless the page asks for
-    one form of it. The verdict carries a short label of how it was reached, for the log."""
+    is left only for an answer, or a problem, the reader could not read. An answer that was hard to read is never called
+    wrong: it is only right or not checked.
+
+    When the problem has one right answer and both answers are plain numbers, the numbers decide: a different number is
+    never called right, and the same number is right unless the page asks for one form of it. A problem with many right
+    answers ("a number between 3 and 5") is left to the reader. The child's number is what is on the page: when the first
+    reading was unsure, the check's own look at the photo settles it, and when two sure readings disagree and the verdict
+    hangs on which one is right, nobody is told anything. The verdict carries a short label of how it was reached, for the log."""
     def result(grade, why):
         grade._why = f"{why} exact={exact.correctness} reading={review.verdict}"
         return grade
     if exact.correctness != "ungraded":
         return result(ReviewedGrade(**exact.model_dump(), work=_fit(review, exact.correctness)), "exact")
+    def unchecked(explanation, why):
+        return result(ReviewedGrade(correctness="ungraded", source="none", confidence=0.0, explanation=explanation, work=review), why)
     if review.verdict == "cannot_tell":
-        return result(ReviewedGrade(correctness="ungraded", source="none", confidence=0.0, explanation=review.explanation or "The answer could not be read.", work=review), "cannot_read")
-    verdict, how = review.verdict, "reading"
-    own, child = _numbers(review, problem)
-    if own is not None and child is not None:
+        return unchecked(review.explanation or "The answer could not be read.", "cannot_read")
+    verdict, how, doubt = review.verdict, "reading", _in_doubt(problem)
+    own, read, seen = _numbers(review, problem)
+    child = seen if doubt and seen is not None else read
+    if review.one_answer and own is not None and child is not None:
         if own != child and verdict == "correct":
+            if seen == own and not doubt:
+                return unchecked("This answer was read two different ways.", "readings_differ")
             verdict, how = "incorrect", "numbers_differ"
         elif own == child and verdict == "incorrect" and not _asks_for_form(problem, context):
             verdict, how = "correct", "numbers_match"
+    if doubt and verdict == "incorrect":
+        return unchecked("This answer was hard to read.", "hard_to_read")
     return result(ReviewedGrade(correctness=verdict, source="model", confidence=review.confidence, explanation=review.explanation or "Worked out and compared with the written answer.", work=_fit(review, verdict)), how)
 
 

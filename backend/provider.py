@@ -7,6 +7,7 @@ here and nowhere else.
 
 import dataclasses
 import os
+import re
 import sys
 from dataclasses import dataclass
 from urllib.parse import urlparse
@@ -211,6 +212,9 @@ A problem's label is the number printed beside it, such as 3, with no trailing p
 its problem's number followed by the subpart's printed letter, such as 3a for "3. (a)". When a problem has several
 parts with no printed letter (several sums under one number, several rows to fill in), label them in order 3a, 3b, 3c.
 Never put words from the question in a label. If no number is printed for a problem, use text=null.
+When a numbered item is only an instruction or a picture for its lettered parts, with nowhere of its own to answer, it
+is not a problem: give no entry for 14 when 14a to 14d hold the questions, and put its instruction at the start of each
+part's question.
 Teacher marks are not the student's work: ticks, crosses, scores, points, circled numbers and any correction or comment
 by a teacher (usually in a different pen) are left out of the steps and the answers.
 A problem's question holds everything printed for that problem that is needed to solve it: its instruction and
@@ -322,6 +326,45 @@ def repair_reading(page: dict) -> tuple[dict, list[str]]:
     return page, made
 
 
+STEM = re.compile(r"^(?:question|problem|number|no\.?|#)?\s*(\d+)\s*[.):]*$", re.I)
+PART = re.compile(r"^(?:question|problem|number|no\.?|#)?\s*(\d+)\s*[.):-]*\s*\(?([a-z]|[ivx]{2,4})\s*[.):]*$", re.I)
+
+
+def drop_headings(page: dict) -> int:
+    """Take out the entries that are only a heading for their lettered parts ("14. Order each set", then 14a to 14d), so
+    a child is never marked on a question that does not exist. The heading's words go to the start of each part.
+
+    An entry is a heading when at least two parts carry its number and it holds no answer of its own: nothing written, or
+    only what was copied from its parts. A numbered problem with its own answer stays, whatever follows it."""
+    written = lambda work: [text for text in ((field["text"] or "").strip() for field in [*work["steps"], work["final_answer"], work["selected_choice"]]) if text]
+    parts = {}
+    for problem in page["problems"]:
+        found = PART.match((problem["label"]["text"] or "").strip())
+        if found:
+            parts.setdefault(found.group(1), []).append(problem)
+    kept, dropped = [], 0
+    for problem in page["problems"]:
+        found = STEM.match((problem["label"]["text"] or "").strip())
+        mine = parts.get(found.group(1), []) if found else []
+        if len(mine) >= 2:
+            theirs = " ".join(text for part in mine for text in written(part["student_work"])).casefold()
+            work = problem["student_work"]
+            own = [text for text in written(work) if not all(piece.strip().casefold() in theirs for piece in re.split(r"[;\n]", text) if piece.strip())]
+            answered = work["final_answer"]["text"] is not None or work["selected_choice"]["text"] is not None
+            if not own or not answered:
+                heading = (problem["question"]["text"] or "").strip()
+                for part in mine:
+                    question = (part["question"]["text"] or "").strip()
+                    if heading and heading.casefold() not in question.casefold():
+                        part["question"]["text"] = f"{heading}\n{question}".strip()
+                    part["context_refs"] = list(dict.fromkeys([*problem["context_refs"], *part["context_refs"]]))
+                dropped += 1
+                continue
+        kept.append(problem)
+    page["problems"] = kept
+    return dropped
+
+
 READ_TRIES = 2
 
 
@@ -343,6 +386,9 @@ async def extract_with_vision(image: bytes) -> Extraction:
                 user="Transcribe this schoolwork page and all visible student work.", images=[image],
             )
             page, made = repair_reading(reading.model_dump())
+            headings = drop_headings(page)
+            if headings:
+                made.append("heading_with_parts")
             if made:
                 _log("page reading repaired: " + ",".join(sorted(set(made))))
             return Extraction.model_validate(page)

@@ -20,6 +20,11 @@ class WorkCheck(Decision):
     # these fields first, so its verdict rests on an answer it has already worked out.
     working: str = Field(max_length=700)
     own_answer: str | None = Field(max_length=300)
+    # False when several different answers would be right ("a number between 3 and 5", an estimate, an example).
+    # Then the child's number is not held against the reader's own. True for checks saved before this was asked.
+    one_answer: bool = True
+    # The child's final answer as the reader sees it on the page. None for checks saved before this was asked.
+    seen_answer: str | None = Field(default=None, max_length=300)
     # One mark for each written step, in the order the steps were read.
     step_marks: list[Literal["ok", "off", "unclear"]]
     verdict: Literal["correct", "incorrect", "cannot_tell"]
