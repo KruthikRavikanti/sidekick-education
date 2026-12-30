@@ -315,7 +315,7 @@ async function enterParent(page: Page, context: import("@playwright/test").Brows
   await page.getByRole("button", { name: /Parent.*PIN protected/ }).click();
   await page.getByLabel("Parent PIN", { exact: true }).fill(PIN);
   await page.getByRole("button", { name: "Enter parent mode", exact: true }).click();
-  await expect(page).toHaveURL(/\/parent\/dashboard$/);
+  await expect(page).toHaveURL(/\/parent\/dashboard(\?|$)/);
   await page.getByRole("button", { name: tab, exact: true }).click();
 }
 
