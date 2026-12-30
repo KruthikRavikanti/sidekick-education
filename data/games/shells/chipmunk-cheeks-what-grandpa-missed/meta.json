@@ -1,0 +1,10 @@
+{
+  "subskillId": "K.OA.A.2-3",
+  "title": "Chipmunk Cheeks: What Grandpa Missed",
+  "emoji": "👴",
+  "premise": "Grandpa fell asleep and missed the best part. Act the story out for him, then feed the babies!",
+  "idea": "While Grandpa sleeps, a small film shows a story: 5 nuts go into Nibs' cheeks, a feather tickles him and 2 fly out. Grandpa wakes up and wants to know. The child acts it out: puts 5 in, chooses what happened then (tickle some out, or a friend brings more), and pulls the blanket off one baby for everything that is in the cheeks now. A child who wakes 2 babies, for the 2 that flew out, sees one nut too many bonk Grandpa on the head.",
+  "author": "Claude (shell)",
+  "shell": "chipmunkcheeks",
+  "mistake": "says_the_number_that_moved"
+}

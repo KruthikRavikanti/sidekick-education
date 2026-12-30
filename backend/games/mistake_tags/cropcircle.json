@@ -1,0 +1,138 @@
+{
+ "8.G.A.1-1": [
+  {
+   "id": "a_move_changes_the_length",
+   "about": "Moving a shape keeps its lengths",
+   "belief": "Thinks a turn, a flip or a slide makes a segment longer or shorter",
+   "from": "skill map",
+   "game": "choreo-same-pole-new-spot",
+   "comesFrom": "",
+   "comesFromWhy": "That a move keeps every length is the new idea of this skill.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "A triangle is reflected. Do its side lengths change?",
+     "child": "Yes",
+     "answer": "No",
+     "check": ""
+    },
+    {
+     "problem": "A segment 5 cm long is rotated 90 degrees. How long is the image?",
+     "child": "It gets longer",
+     "answer": "5 cm",
+     "check": ""
+    },
+    {
+     "problem": "After a translation, is the image of a 7 cm segment the same length?",
+     "child": "No, it is different",
+     "answer": "Yes",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "adds_the_slide_to_the_length",
+   "about": "How far it moved is not how long it is",
+   "belief": "Adds the distance of the slide to the length of the segment",
+   "from": "picked by hand",
+   "newWorld": "Crop Circle Crew",
+   "comesFrom": "",
+   "comesFromWhy": "Length and distance moved are both counted in units, and only here they meet in one problem.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "A segment 5 cm long is translated 3 cm to the right. How long is the image?",
+     "child": "8 cm",
+     "answer": "5 cm",
+     "check": ""
+    },
+    {
+     "problem": "Side AB is 6 units long. The triangle slides 4 units down. What is the length of side A'B'?",
+     "child": "10",
+     "answer": "6 units",
+     "check": ""
+    },
+    {
+     "problem": "A line segment has a length of 12 inches. It is moved 5 inches left and then moved 2 inches up. How long is it now?",
+     "child": "19 inches",
+     "answer": "12 inches",
+     "check": ""
+    },
+    {
+     "problem": "A figure is shifted 9 units up. One side was 4 units long before. How long is that side after the move?",
+     "child": "13 units",
+     "answer": "4 units",
+     "check": ""
+    }
+   ]
+  }
+ ],
+ "8.G.A.1-2": [
+  {
+   "id": "a_move_changes_the_angle",
+   "about": "Moving a shape keeps its angles",
+   "belief": "Thinks a flip, a turn or a slide changes an angle, or makes it negative",
+   "from": "skill map",
+   "game": "choreo-fan-flip",
+   "comesFrom": "8.G.A.1-1",
+   "comesFromWhy": "Lengths stay the same in a move, and angles stay for the same reason.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "A 40-degree angle is reflected over a line. What is the measure of its image?",
+     "child": "-40",
+     "answer": "40 degrees",
+     "check": ""
+    },
+    {
+     "problem": "Does a translation change angle measures?",
+     "child": "Yes",
+     "answer": "No",
+     "check": ""
+    },
+    {
+     "problem": "Angle A is 65°. The triangle is flipped over the y-axis. Is angle A' the same size?",
+     "child": "No, it is smaller",
+     "answer": "Yes, 65°",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "adds_the_turn_to_the_angle",
+   "about": "How far it turned is not how wide it is",
+   "belief": "Adds the turn to the measure of the angle",
+   "from": "picked by hand",
+   "newWorld": "Crop Circle Crew",
+   "comesFrom": "8.G.A.1-1",
+   "comesFromWhy": "A move keeps lengths and angles. The turn only says how far the figure went.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "A 40-degree angle is rotated 90 degrees. What is the measure of its image?",
+     "child": "130 degrees",
+     "answer": "40 degrees",
+     "check": ""
+    },
+    {
+     "problem": "Angle B measures 55°. The triangle is rotated 90° clockwise. What is the measure of angle B'?",
+     "child": "145",
+     "answer": "55°",
+     "check": ""
+    },
+    {
+     "problem": "An angle of 30° is turned 180° about its vertex. How big is the angle now?",
+     "child": "210°",
+     "answer": "30°",
+     "check": ""
+    },
+    {
+     "problem": "Triangle ABC is rotated 60 degrees about point C. Angle A is 70 degrees. Find angle A'.",
+     "child": "130°",
+     "answer": "70 degrees",
+     "check": ""
+    }
+   ]
+  }
+ ]
+}

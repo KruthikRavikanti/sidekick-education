@@ -1,0 +1,10 @@
+{
+  "subskillId": "K.OA.A.2-2",
+  "title": "Chipmunk Cheeks: Stuck in the Roof",
+  "emoji": "🐿️",
+  "premise": "Nibs comes home with both cheeks full. Slide the hatch open just wide enough for all of him!",
+  "idea": "Nibs the chipmunk has 5 nuts in one cheek and 2 berries in the other, all in one row. The child slides a hatch in the snowy roof open, one space for every thing. A child who takes the smaller number away from the bigger one opens 3 spaces: the other four sit on the roof with red rings, and his bottom hangs in Grandpa's soup. Later the child picks one group up from the snow first, and a scarf hides the cheeks so that only the two numbers are left.",
+  "author": "Claude (shell)",
+  "shell": "chipmunkcheeks",
+  "mistake": "takes_away_to_put_together"
+}

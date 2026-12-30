@@ -1,0 +1,10 @@
+{
+  "subskillId": "1.G.A.3-1",
+  "title": "When Pigs Fly: A Brand New Cut",
+  "emoji": "🐷",
+  "premise": "Pigs jump with pieces of a picnic blanket. Cut it fair, and never the same way twice.",
+  "idea": "The child pulls two pins around the edge of a blanket. The string between them is the cut, and every pig jumps out of a plane with one share as its parachute. The more cloth, the slower a pig comes down, so equal shares land at the same time, also when they are triangles or lie sideways. The cuts that were made already hang on a line, so the child has to find another way. That shows that halves and fourths are about the same amount, not about one picture.",
+  "author": "Claude (shell)",
+  "shell": "pigsfly",
+  "mistake": "halves_only_one_way"
+}

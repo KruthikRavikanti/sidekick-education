@@ -1,0 +1,10 @@
+{
+  "subskillId": "1.G.A.3-3",
+  "title": "When Pigs Fly: As Slow as Bruno",
+  "emoji": "🐗",
+  "premise": "Bruno floats down like a feather. Patch a parachute with just as much cloth for Pip.",
+  "idea": "Bruno jumps with halves, Pip gets fourths of a blanket just as big, or the other way round. The child carries pieces to Pip until both have the same amount of cloth, and only then they come down side by side. Whoever gives Pip as many pieces as Bruno has sees Pip drop into the mud, or float away over the clouds. So a share of 4 is smaller than a share of 2, and it takes more of them to cover as much.",
+  "author": "Claude (shell)",
+  "shell": "pigsfly",
+  "mistake": "counts_pieces_not_size"
+}

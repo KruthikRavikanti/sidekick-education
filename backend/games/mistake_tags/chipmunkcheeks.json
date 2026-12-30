@@ -1,0 +1,138 @@
+{
+ "K.OA.A.2-2": [
+  {
+   "id": "answers_with_a_given_number",
+   "about": "Count both groups together",
+   "belief": "Says one of the numbers from the story, because that group is easy to see",
+   "from": "skill map",
+   "game": "story-stage-put-together",
+   "seenIn": "answer",
+   "comesFrom": "K.OA.A.1-1",
+   "comesFromWhy": "Putting two groups together with real things comes before a story about it.",
+   "examples": [
+    {
+     "problem": "2 red apples and 5 green apples are in a bag. How many apples in all?",
+     "child": "5",
+     "answer": "7",
+     "check": ""
+    },
+    {
+     "problem": "6 big dogs and 3 small dogs. How many dogs?",
+     "child": "6",
+     "answer": "9",
+     "check": "6 + 3 = 9"
+    },
+    {
+     "problem": "There are 4 blue fish and 1 yellow fish in the tank. How many fish are there?",
+     "child": "4 fish",
+     "answer": "5",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "takes_away_to_put_together",
+   "about": "Putting together makes one bigger group",
+   "belief": "Compares the two groups and takes the small one away from the big one",
+   "from": "skill map, Eedi 18546",
+   "newWorld": "Chipmunk Cheeks",
+   "seenIn": "answer",
+   "comesFrom": "K.OA.A.1-1",
+   "comesFromWhy": "Putting together and taking apart have to feel different in the hands first.",
+   "examples": [
+    {
+     "problem": "2 red apples and 5 green apples are in a bag. How many apples in all?",
+     "child": "3",
+     "answer": "7",
+     "check": ""
+    },
+    {
+     "problem": "Sam has 7 toy cars and 2 toy trucks. How many toys does Sam have?",
+     "child": "5",
+     "answer": "9",
+     "check": "7 + 2 = 9"
+    },
+    {
+     "problem": "There are 4 blue fish and 1 yellow fish in the tank. How many fish are there altogether?",
+     "child": "3 fish",
+     "answer": "5",
+     "check": ""
+    },
+    {
+     "problem": "8 girls and 2 boys are at the table. How many children?",
+     "child": "6",
+     "answer": "10",
+     "check": "8 + 2 = 10"
+    }
+   ]
+  }
+ ],
+ "K.OA.A.2-3": [
+  {
+   "id": "grabs_the_numbers",
+   "about": "Listen to what happens before you count",
+   "belief": "Adds any two numbers in a story, also when some went away",
+   "from": "skill map",
+   "game": "penguin-slide-tell-it-again",
+   "seenIn": "answer",
+   "comesFrom": "",
+   "comesFromWhy": "",
+   "examples": [
+    {
+     "problem": "Tell me what happened in this story, then solve: 9 ducks were in a pond. 4 swam away.",
+     "child": "13",
+     "answer": "5",
+     "check": ""
+    },
+    {
+     "problem": "There were 6 birds in a tree. 2 flew away. Tell the story. How many birds are left?",
+     "child": "8",
+     "answer": "4",
+     "check": "6 - 2 = 4"
+    },
+    {
+     "problem": "Mia had 7 grapes. She ate 3 of them. Retell the story and solve it.",
+     "child": "10",
+     "answer": "4",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "says_the_number_that_moved",
+   "about": "The answer is what is there at the end",
+   "belief": "Answers with the number that came or went, and does not go on to the end of the story",
+   "from": "picked by hand",
+   "newWorld": "Chipmunk Cheeks",
+   "seenIn": "answer",
+   "comesFrom": "K.OA.A.1-1",
+   "comesFromWhy": "Acting it out with things shows that the ones that left are not the ones that stay.",
+   "examples": [
+    {
+     "problem": "Tell me what happened in this story, then solve: 9 ducks were in a pond. 4 swam away.",
+     "child": "4",
+     "answer": "5",
+     "check": ""
+    },
+    {
+     "problem": "There were 6 birds in a tree. 2 flew away. Tell the story. How many birds are left?",
+     "child": "2 birds",
+     "answer": "4",
+     "check": "6 - 2 = 4"
+    },
+    {
+     "problem": "Retell and solve: 5 kids were playing. 3 more came.",
+     "child": "3",
+     "answer": "8",
+     "check": ""
+    },
+    {
+     "problem": "Mia had 8 grapes. She ate 3 of them. Retell the story and solve it.",
+     "child": "3",
+     "answer": "5",
+     "check": "8 - 3 = 5"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+  "subskillId": "8.G.A.1-1",
+  "title": "Crop Circle Crew: Stretch Limo",
+  "emoji": "🛸",
+  "premise": "Aliens press a plank through the wheat at night. Then it has to fit into their stretch limo.",
+  "idea": "The child pushes a plank through a wheat field by slides, turns and flips, and it flattens the wheat. The mark is as long as the plank and the slide together, but the plank is still the same. Then the child pulls a stretch limo saucer to the length of the plank. Whoever takes the mark leaves a free seat, and a cow gets in. Later only the mark is left, and the slide has to be taken away.",
+  "author": "Claude (shell)",
+  "shell": "cropcircle",
+  "mistake": "adds_the_slide_to_the_length"
+}

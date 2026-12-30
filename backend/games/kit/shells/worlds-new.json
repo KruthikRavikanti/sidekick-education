@@ -946,6 +946,107 @@
    }
   }
  },
+ "bubblewrap": {
+  "name": "Bubble Wrap Post",
+  "oneLine": "Animals mail themselves in bubble wrap: pop rows of ten to let them out, or wrap them with a two-digit number.",
+  "actions": [
+   "swipe",
+   "drag",
+   "find"
+  ],
+  "models": [
+   "equal-groups",
+   "place-value",
+   "hundred-grid"
+  ],
+  "topics": [
+   "counting",
+   "place-value",
+   "patterns"
+  ],
+  "numbers": [
+   "to-20",
+   "to-100"
+  ],
+  "places": [
+   "shop-market",
+   "animals",
+   "party"
+  ],
+  "moods": [
+   "silly",
+   "cozy"
+  ],
+  "tone": "playful",
+  "heroes": [
+   "animals who mail themselves",
+   "a sleepy koala postmaster"
+  ],
+  "things": [
+   "bubble wrap",
+   "parcel",
+   "wrapping machine",
+   "number tag",
+   "hook",
+   "line of numbers"
+  ],
+  "shows": "One row is ten pops, so thirty is three rows, and 14 is one strip of ten and 4 single bubbles.",
+  "bestFor": "counting by tens to 100 and the numbers from 10 to 20",
+  "notFor": "numbers over 100, tens with ones, the number 11, adding",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": false
+  },
+  "kinds": {
+   "pop": {
+    "does": "Sweep rows of ten bubbles until as many are popped as the label or the missing number says.",
+    "keys": [
+     "job",
+     "n",
+     "line",
+     "who"
+    ],
+    "actions": [
+     "swipe"
+    ],
+    "models": [
+     "hundred-grid",
+     "equal-groups"
+    ],
+    "topics": [
+     "counting",
+     "patterns"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   },
+   "tag": {
+    "does": "Hang the two digits of the missing number on a machine that wraps that many bubbles.",
+    "keys": [
+     "job",
+     "line",
+     "tiles",
+     "who"
+    ],
+    "actions": [
+     "drag",
+     "find"
+    ],
+    "models": [
+     "place-value"
+    ],
+    "topics": [
+     "counting",
+     "place-value"
+    ],
+    "numbers": [
+     "to-20"
+    ]
+   }
+  }
+ },
  "cablecar": {
   "name": "Cable Car",
   "oneLine": "A fruit gondola rides a number line over snowy peaks, and a yeti turns the wheel.",
@@ -1117,6 +1218,113 @@
    }
   }
  },
+ "chipmunkcheeks": {
+  "name": "Chipmunk Cheeks",
+  "oneLine": "A chipmunk with very full cheeks: slide the roof hatch as wide as both cheeks, or act a story out for sleepy Grandpa.",
+  "actions": [
+   "slide",
+   "add-one",
+   "tap-each",
+   "find"
+  ],
+  "models": [
+   "part-whole",
+   "counters"
+  ],
+  "topics": [
+   "addition",
+   "subtraction",
+   "word-problems",
+   "counting"
+  ],
+  "numbers": [
+   "to-10"
+  ],
+  "places": [
+   "snow",
+   "underground",
+   "animals"
+  ],
+  "moods": [
+   "silly",
+   "cozy"
+  ],
+  "tone": "playful",
+  "heroes": [
+   "chipmunk",
+   "Grandpa chipmunk",
+   "baby chipmunks"
+  ],
+  "things": [
+   "hatch",
+   "cheeks",
+   "nut",
+   "soup bowl",
+   "scarf",
+   "blanket",
+   "feather"
+  ],
+  "shows": "Two groups in a row make one longer whole, and a story ends with what is there now.",
+  "bestFor": "put-together stories and retelling come-and-go stories within 10",
+  "notFor": "totals over 10, two equal groups in the hatch, zero at the end",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": true
+  },
+  "kinds": {
+   "hatch": {
+    "does": "Slide a hatch open one space for everything in both cheeks, then he jumps: he fits, sticks, or brings snow.",
+    "keys": [
+     "a",
+     "b",
+     "of",
+     "pick",
+     "scarf"
+    ],
+    "actions": [
+     "slide",
+     "tap-each"
+    ],
+    "models": [
+     "part-whole",
+     "counters"
+    ],
+    "topics": [
+     "addition",
+     "word-problems",
+     "counting"
+    ],
+    "numbers": [
+     "to-10"
+    ]
+   },
+   "tell": {
+    "does": "Act a story out: put the first ones in, make some fly out or let more come, then wake a baby for each one now.",
+    "keys": [
+     "first",
+     "away",
+     "come",
+     "by"
+    ],
+    "actions": [
+     "add-one",
+     "slide"
+    ],
+    "models": [
+     "counters"
+    ],
+    "topics": [
+     "word-problems",
+     "subtraction",
+     "addition"
+    ],
+    "numbers": [
+     "to-10"
+    ]
+   }
+  }
+ },
  "copycat": {
   "name": "Copy Cat",
   "oneLine": "A grumpy office cat runs a copier: every slam of the lid makes one more sheet with just as many mice.",
@@ -1210,6 +1418,117 @@
     ],
     "numbers": [
      "to-100"
+    ]
+   }
+  }
+ },
+ "cropcircle": {
+  "name": "Crop Circle Crew",
+  "oneLine": "Aliens drag planks and spin on long legs through a wheat field; the mark grows, the thing itself never does.",
+  "actions": [
+   "slide",
+   "turn",
+   "flip",
+   "aim"
+  ],
+  "models": [
+   "transformation",
+   "angle",
+   "number-line"
+  ],
+  "topics": [
+   "transformations",
+   "angles",
+   "length"
+  ],
+  "numbers": [
+   "to-20",
+   "degrees",
+   "decimals"
+  ],
+  "places": [
+   "farm-garden",
+   "night"
+  ],
+  "moods": [
+   "silly",
+   "mystery"
+  ],
+  "tone": "sleek",
+  "heroes": [
+   "Zork the long legged alien",
+   "saucer pilot",
+   "cows with score cards"
+  ],
+  "things": [
+   "wheat field",
+   "plank",
+   "stretch limo saucer",
+   "trousers",
+   "cow",
+   "score card",
+   "barn"
+  ],
+  "shows": "The mark a move leaves is the thing and the move together, but the thing keeps its length and its angle.",
+  "bestFor": "rigid motions keep lengths and angle measures",
+  "notFor": "coordinates, proofs, lengths over 12, angles over 170 degrees or not in tens, dilations",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": true
+  },
+  "kinds": {
+   "plank": {
+    "does": "Push a plank by slides, turns and flips, then pull the limo exactly as long as the plank.",
+    "keys": [
+     "kind",
+     "len",
+     "at",
+     "up",
+     "moves",
+     "hide"
+    ],
+    "actions": [
+     "slide",
+     "turn"
+    ],
+    "models": [
+     "transformation",
+     "number-line"
+    ],
+    "topics": [
+     "transformations",
+     "length"
+    ],
+    "numbers": [
+     "to-20",
+     "decimals"
+    ]
+   },
+   "legs": {
+    "does": "Spin the alien on his heel, flip or slide him, then open his trousers to the angle of his step.",
+    "keys": [
+     "kind",
+     "deg",
+     "from",
+     "at",
+     "moves",
+     "hide"
+    ],
+    "actions": [
+     "turn",
+     "aim"
+    ],
+    "models": [
+     "transformation",
+     "angle"
+    ],
+    "topics": [
+     "transformations",
+     "angles"
+    ],
+    "numbers": [
+     "degrees"
     ]
    }
   }
@@ -3162,6 +3481,112 @@
    }
   }
  },
+ "pigsfly": {
+  "name": "When Pigs Fly",
+  "oneLine": "Pigs jump from a plane with shares of a picnic blanket, and equal shares of cloth land at the same time.",
+  "actions": [
+   "slide",
+   "turn",
+   "split",
+   "drag"
+  ],
+  "models": [
+   "flat-shape",
+   "fraction-pieces",
+   "area-model"
+  ],
+  "topics": [
+   "fractions",
+   "shapes",
+   "comparing",
+   "equivalent-fractions"
+  ],
+  "numbers": [
+   "to-10"
+  ],
+  "places": [
+   "sky",
+   "farm-garden"
+  ],
+  "moods": [
+   "silly",
+   "adventure"
+  ],
+  "tone": "playful",
+  "heroes": [
+   "Pip the flying pig",
+   "Bruno the boar",
+   "a chicken pilot"
+  ],
+  "things": [
+   "picnic blanket",
+   "parachute",
+   "plane",
+   "clothes line",
+   "pin",
+   "string",
+   "mud"
+  ],
+  "shows": "Equal shares may look different, and small shares need more pieces to cover as much.",
+  "bestFor": "halves and fourths of circles and rectangles as equal shares",
+  "notFor": "thirds, writing fractions, cuts into more than 4 shares",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": true
+  },
+  "kinds": {
+   "cut": {
+    "does": "Pull pins around the edge to cut 2 or 4 equal shares in a way that is not on the line yet.",
+    "keys": [
+     "cut",
+     "used",
+     "shape"
+    ],
+    "actions": [
+     "slide",
+     "turn",
+     "split"
+    ],
+    "models": [
+     "flat-shape",
+     "fraction-pieces"
+    ],
+    "topics": [
+     "fractions",
+     "shapes"
+    ],
+    "numbers": [
+     "to-10"
+    ]
+   },
+   "patch": {
+    "does": "Carry halves or fourths to Pip until there is just as much cloth as Bruno has.",
+    "keys": [
+     "patch",
+     "need",
+     "shape",
+     "way"
+    ],
+    "actions": [
+     "drag",
+     "add-one"
+    ],
+    "models": [
+     "fraction-pieces",
+     "area-model"
+    ],
+    "topics": [
+     "fractions",
+     "comparing",
+     "equivalent-fractions"
+    ],
+    "numbers": [
+     "to-10"
+    ]
+   }
+  }
+ },
  "puppyhotel": {
   "name": "Puppy Hotel",
   "oneLine": "A strip of small pictures shows pups who come or go; the child acts it out and makes the number that fits.",
@@ -3297,6 +3722,221 @@
     ],
     "numbers": [
      "to-20"
+    ]
+   }
+  }
+ },
+ "revolvingdoor": {
+  "name": "Revolving Door",
+  "oneLine": "Glass panes cross in a hotel's revolving door, and very wide guests or peacocks must fit their rooms before it turns.",
+  "actions": [
+   "turn",
+   "slide"
+  ],
+  "models": [
+   "angle",
+   "circle",
+   "equation",
+   "part-whole"
+  ],
+  "topics": [
+   "angles",
+   "equations",
+   "expressions"
+  ],
+  "numbers": [
+   "degrees",
+   "letters",
+   "to-1000"
+  ],
+  "places": [
+   "city",
+   "party"
+  ],
+  "moods": [
+   "silly",
+   "cool"
+  ],
+  "tone": "sleek",
+  "heroes": [
+   "the doorman",
+   "a guest in a ball gown",
+   "peacocks"
+  ],
+  "things": [
+   "revolving door",
+   "glass pane",
+   "ball gown",
+   "umbrella",
+   "accordion",
+   "pizza slice",
+   "peacock",
+   "sofa"
+  ],
+  "shows": "Rooms side by side share 180 or 90 degrees, rooms straight across an X are always the same size.",
+  "bestFor": "supplementary, complementary and vertical angles, and finding x from them",
+  "notFor": "parallel lines, triangles, angles under 15 or over 160 degrees, minus signs in expressions",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": true
+  },
+  "kinds": {
+   "next": {
+    "does": "Set your own room so the guest next door on one straight pane gets the degrees needed.",
+    "keys": [
+     "next",
+     "guest",
+     "turn"
+    ],
+    "actions": [
+     "turn"
+    ],
+    "models": [
+     "angle",
+     "part-whole"
+    ],
+    "topics": [
+     "angles"
+    ],
+    "numbers": [
+     "degrees"
+    ]
+   },
+   "both": {
+    "does": "One setting for two guests: next door, and straight across the X.",
+    "keys": [
+     "next",
+     "across",
+     "guest",
+     "guest2",
+     "turn"
+    ],
+    "actions": [
+     "turn"
+    ],
+    "models": [
+     "angle",
+     "part-whole"
+    ],
+    "topics": [
+     "angles"
+    ],
+    "numbers": [
+     "degrees"
+    ]
+   },
+   "square": {
+    "does": "Two rooms share a square corner. Swing the glass between them.",
+    "keys": [
+     "next",
+     "square",
+     "guest",
+     "turn"
+    ],
+    "actions": [
+     "turn"
+    ],
+    "models": [
+     "angle",
+     "part-whole"
+    ],
+    "topics": [
+     "angles"
+    ],
+    "numbers": [
+     "degrees"
+    ]
+   },
+   "sofa": {
+    "does": "Three rooms share one straight pane, and a sofa fills one of them.",
+    "keys": [
+     "next",
+     "sofa",
+     "guest",
+     "turn"
+    ],
+    "actions": [
+     "turn"
+    ],
+    "models": [
+     "angle",
+     "part-whole"
+    ],
+    "topics": [
+     "angles"
+    ],
+    "numbers": [
+     "degrees"
+    ]
+   },
+   "across": {
+    "does": "Open one feather to x so two tails straight across an X are equal and fill their rooms.",
+    "keys": [
+     "across",
+     "turn"
+    ],
+    "actions": [
+     "slide"
+    ],
+    "models": [
+     "angle",
+     "equation"
+    ],
+    "topics": [
+     "angles",
+     "equations",
+     "expressions"
+    ],
+    "numbers": [
+     "degrees",
+     "letters"
+    ]
+   },
+   "line": {
+    "does": "Open one feather to x so two tails side by side fill 180 degrees.",
+    "keys": [
+     "line",
+     "turn"
+    ],
+    "actions": [
+     "slide"
+    ],
+    "models": [
+     "angle",
+     "equation"
+    ],
+    "topics": [
+     "angles",
+     "equations",
+     "expressions"
+    ],
+    "numbers": [
+     "degrees",
+     "letters"
+    ]
+   },
+   "corner": {
+    "does": "Open one feather to x so two tails fill a square corner.",
+    "keys": [
+     "corner",
+     "turn"
+    ],
+    "actions": [
+     "slide"
+    ],
+    "models": [
+     "angle",
+     "equation"
+    ],
+    "topics": [
+     "angles",
+     "equations",
+     "expressions"
+    ],
+    "numbers": [
+     "degrees",
+     "letters"
     ]
    }
   }

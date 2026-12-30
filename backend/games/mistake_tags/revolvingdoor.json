@@ -1,0 +1,71 @@
+{
+  "7.G.B.5-1": [
+    {
+      "id": "supplementary_complementary_swap",
+      "about": "When two angles make 180 and when 90",
+      "belief": "Mixes up supplementary (together 180) and complementary (together 90)",
+      "from": "skill map",
+      "game": "laser-harp-angle-pairs",
+      "comesFrom": "",
+      "comesFromWhy": "The two new words, supplementary and complementary, are learned in this skill.",
+      "seenIn": "answer",
+      "examples": [
+        { "problem": "Two angles are supplementary. One is 65 degrees. What is the other?", "child": "25", "answer": "115", "check": "180 - 65 = 115" },
+        { "problem": "Two angles are complementary. One is 28 degrees. The other?", "child": "152°", "answer": "62", "check": "" },
+        { "problem": "Two angles make a straight line. One is 85°. What is the other?", "child": "5 degrees", "answer": "95 degrees", "check": "" },
+        { "problem": "Find the supplement of 128°.", "child": "38", "answer": "52", "check": "" }
+      ]
+    },
+    {
+      "id": "next_door_is_equal",
+      "about": "Angles side by side share, they do not match",
+      "belief": "Thinks two angles side by side are the same size, as if they were straight across from each other",
+      "from": "picked by hand",
+      "newWorld": "Revolving Door",
+      "comesFrom": "4.MD.C.7-1",
+      "comesFromWhy": "Two angles side by side are parts of one bigger angle, so they add up to it.",
+      "seenIn": "answer",
+      "examples": [
+        { "problem": "Two angles are supplementary. One is 65 degrees. What is the other?", "child": "65", "answer": "115", "check": "180 - 65 = 115" },
+        { "problem": "Two lines cross. One angle is 70°. How big is the angle next to it?", "child": "70°", "answer": "110°", "check": "" },
+        { "problem": "One angle is 55°. Together they make a right angle. Make the other one.", "child": "55", "answer": "35°", "check": "" },
+        { "problem": "Two angles add up to 90°. One is 65°. What is the other?", "child": "65 degrees", "answer": "25 degrees", "check": "" },
+        { "problem": "Angles A and B form a linear pair. Angle A measures 112 degrees. Find the measure of angle B.", "child": "112", "answer": "68", "check": "" }
+      ]
+    }
+  ],
+  "7.G.B.5-2": [
+    {
+      "id": "forgets_what_is_given",
+      "about": "Using what a right or matching angle tells you",
+      "belief": "Takes only the given number from 180 and forgets the right angle, or that two equal angles share what is left",
+      "from": "picked by hand",
+      "game": "corner-tear-special-triangles",
+      "comesFrom": "4.G.A.2-2",
+      "comesFromWhy": "The name right triangle already tells that one angle is 90 degrees.",
+      "seenIn": "answer",
+      "examples": [
+        { "problem": "A right triangle has an angle of 30°. How big is the third angle?", "child": "150", "answer": "60", "check": "180 - 90 - 30 = 60" },
+        { "problem": "One angle of a triangle is a right angle and another is 55 degrees. Find the last angle.", "child": "125 degrees", "answer": "35 degrees", "check": "" },
+        { "problem": "The top angle of an isosceles triangle is 40°. How big is each base angle?", "child": "140°", "answer": "70°", "check": "" }
+      ]
+    },
+    {
+      "id": "equal_and_together_swapped",
+      "about": "Deciding if two angles are equal or add up",
+      "belief": "Adds vertical angles to 180, or sets angles equal that should add up to 180 or 90",
+      "from": "skill map",
+      "newWorld": "Revolving Door",
+      "comesFrom": "7.G.B.5-1",
+      "comesFromWhy": "The angle facts say which equation fits: vertical angles are equal, angles on a line make 180.",
+      "seenIn": "answer",
+      "examples": [
+        { "problem": "Two vertical angles are 3x and 75 degrees. Find x.", "child": "35", "answer": "25", "check": "75 ÷ 3 = 25" },
+        { "problem": "Supplementary angles are 2x and x + 30. Find x.", "child": "x = 30", "answer": "50", "check": "" },
+        { "problem": "3x° and 105° make a straight line. Find x.", "child": "35", "answer": "3x + 105 = 180, so x = 25", "check": "" },
+        { "problem": "Two angles are complementary and measure (4x)° and (x + 15)°. What is the value of x?", "child": "5", "answer": "15", "check": "" },
+        { "problem": "Vertical angles measure 3x and 75 degrees. Write an equation you can use to find x.", "child": "3x + 75 = 180", "answer": "3x = 75", "check": "" }
+      ]
+    }
+  ]
+}

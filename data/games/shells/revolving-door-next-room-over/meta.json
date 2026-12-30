@@ -1,0 +1,10 @@
+{
+  "subskillId": "7.G.B.5-1",
+  "title": "Revolving Door: Next Room Over",
+  "emoji": "🛎️",
+  "premise": "You run the door of a grand hotel. Swing the glass so a very wide ball gown fits next door.",
+  "idea": "Two glass panes cross in a revolving door, so swinging one pane makes the room straight across grow by the same amount and squeezes the rooms next door. Only the child's own room shows its angle, and the guest is next door, so the child has to work out the partner angle: 180 on a straight pane, 90 in a square corner, equal straight across. Whoever thinks the neighbor is the same size turns 130 into 50, and the ball gown gets jammed in the glass.",
+  "author": "Claude (shell)",
+  "shell": "revolvingdoor",
+  "mistake": "next_door_is_equal"
+}

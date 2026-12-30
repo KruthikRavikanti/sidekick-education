@@ -1,0 +1,10 @@
+{
+  "subskillId": "8.G.A.1-2",
+  "title": "Crop Circle Crew: New Trousers",
+  "emoji": "👖",
+  "premise": "Zork spins through the wheat on his long legs. Then his new trousers must fit his step.",
+  "idea": "A long legged alien turns on his heel, flips and slides in a wheat field. Turning presses a fan into the wheat that is as wide as his step and his turn together, while his legs stay just as far apart. The child opens a pair of trousers to his real step. Trousers as wide as the mark catch the wind and he sails away. Later only the mark is left, and the turn has to be taken away.",
+  "author": "Claude (shell)",
+  "shell": "cropcircle",
+  "mistake": "adds_the_turn_to_the_angle"
+}

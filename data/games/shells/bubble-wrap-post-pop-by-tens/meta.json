@@ -1,0 +1,10 @@
+{
+  "subskillId": "K.CC.A.1-3",
+  "title": "Bubble Wrap Post: Pop by Tens",
+  "emoji": "📦",
+  "premise": "Somebody is stuck in the mail! Pop the bubbles, ten in a row, to help them out.",
+  "idea": "A guest is stuck in a parcel with ten rows of ten bubbles. The child sweeps a finger along a row, ten pops, and a flag says 10, 20, 30. Whoever takes thirty for thirteen pops one row and three bubbles, and only a bit of the guest shows. At the end the rest pops by itself and counts up to 100.",
+  "author": "Claude (shell)",
+  "shell": "bubblewrap",
+  "mistake": "teens_for_tens"
+}

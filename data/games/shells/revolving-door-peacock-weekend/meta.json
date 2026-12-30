@@ -1,0 +1,10 @@
+{
+  "subskillId": "7.G.B.5-2",
+  "title": "Revolving Door: Peacock Weekend",
+  "emoji": "🦚",
+  "premise": "The peacock convention has arrived. Open one feather just right and every tail fits its room.",
+  "idea": "Every room of the door holds a tail, and an expression is something you can see: 3x is three feathers that all open by the same x, and + 30 is a suitcase that takes 30 degrees. The child opens one feather to x and all the others copy it when the door turns. Straight across the tails must be equal, side by side they must fill 180 or 90 together. Adding where the rooms are equal sends feathers through the glass, setting equal where they share leaves a draft, and there go the feathers.",
+  "author": "Claude (shell)",
+  "shell": "revolvingdoor",
+  "mistake": "equal_and_together_swapped"
+}

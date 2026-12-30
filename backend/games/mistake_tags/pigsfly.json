@@ -1,0 +1,138 @@
+{
+ "1.G.A.3-1": [
+  {
+   "id": "two_pieces_are_always_halves",
+   "about": "Equal shares have to be the same size",
+   "belief": "Calls any 2 pieces halves, also when one is big and one is small",
+   "from": "skill map",
+   "game": "melon-ninja-fair-shares",
+   "comesFrom": "",
+   "comesFromWhy": "That shares have to be equal is the new idea of this skill.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "A rectangle is cut into 2 pieces, one big and one small. Is it cut in halves?",
+     "child": "Yes",
+     "answer": "No, halves must be equal",
+     "check": ""
+    },
+    {
+     "problem": "Look at the circle. The 4 pieces are not equal. Did Kim cut it into fourths?",
+     "child": "yes, there are 4",
+     "answer": "No",
+     "check": ""
+    },
+    {
+     "problem": "Sam cuts a pie into 2 unequal pieces. Does each friend get half?",
+     "child": "Yes",
+     "answer": "No",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "halves_only_one_way",
+   "about": "Finding more than one way to cut halves",
+   "belief": "Thinks only the cut straight down the middle makes halves, so slanted or sideways equal shares do not count",
+   "from": "picked by hand",
+   "newWorld": "When Pigs Fly",
+   "comesFrom": "",
+   "comesFromWhy": "Equal shares are new here: they are about the same amount, not about one picture.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "A square is cut from corner to corner into 2 equal shares. Is it cut in halves?",
+     "child": "No",
+     "answer": "Yes",
+     "check": ""
+    },
+    {
+     "problem": "Ben cuts his sandwich into 2 triangles of the same size. Is each triangle half of the sandwich?",
+     "child": "no, it is a triangle",
+     "answer": "Yes, the 2 shares are equal",
+     "check": ""
+    },
+    {
+     "problem": "Mia folds a paper so the 2 parts are equal. Can she make equal parts in another way?",
+     "child": "No",
+     "answer": "Yes",
+     "check": ""
+    },
+    {
+     "problem": "A flag is cut across into two equal parts. Is one part a half?",
+     "child": "not a half",
+     "answer": "Yes",
+     "check": ""
+    }
+   ]
+  }
+ ],
+ "1.G.A.3-3": [
+  {
+   "id": "more_shares_look_bigger",
+   "about": "More shares make every share smaller",
+   "belief": "Thinks a fourth is bigger than a half because 4 is more than 2",
+   "from": "skill map",
+   "game": "melon-ninja-more-shares-smaller-shares",
+   "comesFrom": "1.G.A.3-2",
+   "comesFromWhy": "The words half and fourth have to mean 1 of 2 and 1 of 4 equal shares first.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "Which is bigger: half of a cookie or a fourth of the same cookie?",
+     "child": "a fourth",
+     "answer": "Half",
+     "check": ""
+    },
+    {
+     "problem": "You cut a pie into 4 equal shares instead of 2. Are the shares bigger or smaller?",
+     "child": "Bigger",
+     "answer": "Smaller",
+     "check": ""
+    },
+    {
+     "problem": "Lou eats one half of a pizza. Ana eats one fourth of a pizza just as big. Who eats more?",
+     "child": "Ana",
+     "answer": "Lou",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "counts_pieces_not_size",
+   "about": "Looking at the size, not only counting pieces",
+   "belief": "Counts the pieces and not how big they are, so 2 fourths seem more than 1 half of the same thing",
+   "from": "picked by hand",
+   "newWorld": "When Pigs Fly",
+   "comesFrom": "1.G.A.3-2",
+   "comesFromWhy": "Who knows that 4 fourths and 2 halves both make the whole looks at the size of a piece.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "Tom eats 1 half of a pie. Zoe eats 2 fourths of a pie just as big. Who eats more?",
+     "child": "Zoe",
+     "answer": "They eat the same amount",
+     "check": ""
+    },
+    {
+     "problem": "Which is more: 2 halves of a cake or 4 fourths of the same cake?",
+     "child": "4 fourths",
+     "answer": "They are the same",
+     "check": ""
+    },
+    {
+     "problem": "Is one half of a cookie the same amount as two fourths of that cookie?",
+     "child": "No",
+     "answer": "Yes",
+     "check": ""
+    },
+    {
+     "problem": "Ivy has two quarters of an apple and Max has one half of an apple the same size. Who has more?",
+     "child": "Ivy has more",
+     "answer": "It is the same",
+     "check": ""
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+  "subskillId": "K.CC.A.1-1",
+  "title": "Bubble Wrap Post: Ten Goes First",
+  "emoji": "🎁",
+  "premise": "One number fell off the line. Hang it on the machine and it wraps that many bubbles.",
+  "idea": "One number is missing on the line from 1 to 20. The child hangs its two digits on a wrapping machine: the first hook makes strips of ten bubbles, the second makes single ones. 14 wraps a neat parcel. 41 makes a giant ball of 41 bubbles that rolls out of the door.",
+  "author": "Claude (shell)",
+  "shell": "bubblewrap",
+  "mistake": "teen_digits_swapped"
+}
