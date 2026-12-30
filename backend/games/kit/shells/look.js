@@ -494,9 +494,11 @@
     def.rounds.forEach(function (r, i) {
       var miss = r.onMiss;
       r.onMiss = function (stage, sk, info) {
-        if (miss) miss.call(r, stage, sk, info); var g = game(); if (!g || !g.lesson || g.teaching) return; if (g.record !== rec) { rec = g.record; n = 0; } n += 1; if (n < LESSON.after) return;
+        if (miss) miss.call(r, stage, sk, info); var g = game(); if (!g || !g.lesson || g.teaching) return; if (g.record !== rec) { rec = g.record; n = 0; } n += 1;
+        if (g.canStop && g.canStop()) { g.showMe = function () { start(g, i, r); }; g.hintButton.textContent = '🎬 Show me'; g.hintButton.hidden = false; }   // the last round, three tries in: Check, Show me or Finish
+        if (n < LESSON.after) return;
         var mine = g.record; clearTimeout(timer); if (r.phase !== 'solo') { g.showMe = function () { start(g, i, r); }; g.hintButton.textContent = '🎬 Show me'; }
-        var go = function () { if (g.record !== mine || mine.solved || mine.gaveUp || g.teaching || g.stage !== stage) return; if (down && Date.now() - down < 4000 / LESSON.speed) { timer = setTimeout(go, 400 / LESSON.speed); return; } start(g, i, r); }; timer = setTimeout(go, 3000 / LESSON.speed);
+        var go = function () { if (g.record !== mine || mine.solved || g.teaching || g.stage !== stage) return; if (down && Date.now() - down < 4000 / LESSON.speed) { timer = setTimeout(go, 400 / LESSON.speed); return; } start(g, i, r); }; timer = setTimeout(go, 3000 / LESSON.speed);
       };
     });
     // the first round opens with "Watch one first!": after the warm-up the hand plays one example and says what to do. Never when a robot plays.
@@ -504,9 +506,10 @@
     if (r0 && r0.phase !== 'solo') { if (r0.gated) r0.started = function () { intro(900); }; else { var set0 = r0.setup; r0.setup = function (stage, sk) { var out = set0.call(r0, stage, sk); intro(1500); return out; }; } }
     var start = function (g, i, r, first) {
       clearTimeout(timer); var demo = null, own = true, same = false, k;
-      if (def.demo) { try { demo = def.demo(i, first); dressUp(demo); same = !!demo.same; } catch (e) { demo = null; if (root.console) root.console.warn('lesson', e && e.message); } }
-      if (!demo) { own = false; for (k = i - 1; k >= 0 && !demo; k--) if (def.rounds[k].phase !== 'solo') demo = def.rounds[k]; for (k = i + 1; k < def.rounds.length && !demo; k++) if (def.rounds[k].phase !== 'solo') demo = def.rounds[k]; if (!demo) return; }
-      var T = g.lesson(demo, { back: 'Your turn!', keepHint: !first && r.phase !== 'solo', hintLabel: '🎬 Show me', onEnd: function () { if (r.phase !== 'solo') g.showMe = function () { start(g, i, r); }; } }); if (!T) return; n = 0; g.hintButton.hidden = true;
+      if (def.demo) { try { demo = def.demo(i, first); if (demo) { dressUp(demo); same = !!demo.same; } } catch (e) { demo = null; if (root.console) root.console.warn('lesson', e && e.message); } }
+      if (!demo && first) return;   // no puzzle that is only for showing: better no example than the answer to a round that is still to come
+      if (!demo) { own = false; for (k = i - 1; k >= 0 && !demo; k--) if (def.rounds[k].phase !== 'solo') demo = def.rounds[k]; if (!demo) { if (r.phase === 'solo') return; demo = r; same = true; } }
+      var T = g.lesson(demo, { back: 'Your turn!', keepHint: !first && (r.phase !== 'solo' || g.canStop()), hintLabel: '🎬 Show me', onEnd: function () { if (r.phase !== 'solo' || g.canStop()) g.showMe = function () { start(g, i, r); }; } }); if (!T) return; n = 0; g.hintButton.hidden = true;
       var ui = lessonUi(g, T), alive = function () { return g.teaching === T && g.stage === T.stage; }, pend = null, end0 = T.end; T.ui = ui;
       T.end = function () { ui.close(); pend = null; if (r.comeBack) r.comeBack(); tune('play'); end0(); sound('turn'); shout(g.wrap, 'Your turn!'); };
       ui.skip.addEventListener('click', function () { T.end(); });
@@ -560,10 +563,10 @@
 
   var make = S.shell, wrapShell = function (spec) {
     var def = make(spec), name = spec && spec.shell; if (!def || !Array.isArray(def.rounds) || !doc) return def; dress(name);
-    var faceOf = null;
+    var faceOf = null; if (!/\byou(?:’ve|'ve| have)? (?:did|made|got|helped|fixed|built|saved|won|found|finished|filled|fed|solved)\b|well done|great job|nice work|all done|hooray|\byay\b/i.test(def.outro || '')) def.idea = def.outro;   // the takeaway, for a last card that does not say "You did it!"
     var dressUp = function (r) { var setup = r.setup; if (typeof setup !== 'function') return; r.setup = function (stage, sk) { soloNow = r.phase === 'solo'; tune(r.demo ? 'watch' : 'play'); if (soloNow && !r.back) shout(stage.el.parentNode, 'Last one!'); try { frameStage(stage, name, r, r.phase === 'solo'); } catch (e) { if (root.console) root.console.warn('look', e && e.message); } var made = setup.call(r, stage, sk); try { hands(stage, name); } catch (e2) { if (root.console) root.console.warn('hands', e2 && e2.message); } return made; }; }; def.rounds.forEach(dressUp); LESSON.start = together(def, dressUp);
     // the first and last card get the world and its helper
-    var hostEl = doc.getElementById('sk-root'); if (hostEl && root.MutationObserver) new MutationObserver(function () { Array.prototype.forEach.call(hostEl.querySelectorAll('.sk-card'), function (c) { if (c.hidden || !c.querySelector('h1') || c.querySelector('.lk-cover')) return; faceOf = helper(HOSTS[name] || '🤖'); cover(c, name, c.previousSibling && c.previousSibling.previousSibling && faceOf ? faceOf.replace('data-m="idle"', 'data-m="yay"') : faceOf); if (/did it/.test(c.textContent)) sound('yes'); }); }).observe(hostEl, { childList: true, subtree: true });
+    var hostEl = doc.getElementById('sk-root'); if (hostEl && root.MutationObserver) new MutationObserver(function () { Array.prototype.forEach.call(hostEl.querySelectorAll('.sk-card'), function (c) { if (c.hidden || !c.querySelector('h1') || c.querySelector('.lk-cover')) return; faceOf = helper(HOSTS[name] || '🤖'); var won = /You did it!/.test(c.querySelector('h1').textContent); cover(c, name, won && faceOf ? faceOf.replace('data-m="idle"', 'data-m="yay"') : faceOf); if (won) sound('yes'); }); }).observe(hostEl, { childList: true, subtree: true });
     return def;
   };
   var HOSTS = { balloon: '🧑‍✈️', bank: '🐷', blanket: '🧸', blockzoo: '🧑‍🎨', burger: '🧒', bus: '🐦', candy: '🧑‍🍳', casefile: '🧔', choco: '🧑‍🍳', clinic: '🐶', clocktower: '🧑‍🍳', comic: '🧒', corners: '🦉', dayline: '🧒', deli: '🐻', dispatcher: '🧑‍✈️', dragon: '🧑‍🌾', drive: '🐰', duel: '🧑‍🏫', eggs: '🧑‍🌾', feelings: '🧑‍🚀', fence: '🧑‍🌾', frog: '🐸', frosting: '👩‍🍳', gallery: '🦊', garden: '🐇', giftwrap: '🧝', golf: '🐹', heist: '👷', hills: '🐐', hotel: '🧑‍🍳', jelly: '🐧', junk: '👩‍🚀', kitchen: '🐰', ladybug: '🦋', lemonade: '🧑‍🌾', lunchbox: '🧑‍🍳', machine: '👩‍🔬', mirror: '🧑‍🔧', mixer: '🧑‍🎨', movers: '👷', munch: '🧑‍🍳', news: '🧑‍🎤', oven: '🧑‍🍳', picnic: '🐿️', pitstop: '🧑‍🔧', pizza: '🧑‍🍳', ramp: '🧢', reader: '🧑‍🏫', recycle: '🦝', rescue: '🧑‍🚒', rocket: '🧑‍🚀', scale: '🦜', shapes: '🤖', shootout: '🐻', smoothie: '🐻', snail: '🦉', snip: '🧶', socks: '🦝', stage: '🦉', stickers: '🧑‍🎨', storybook: '🦉', tank: '🐬', tiny: '👵', towers: '🧒', toys: '🚪', train: '🧑‍✈️', vending: '🤖', vote: '🤖', wand: '🧔', wheel: '👩‍🔧', wordlab: '👩‍🔬', wordtrain: '🧑‍✈️', zap: '🤖', zip: '🧑‍🚒' };

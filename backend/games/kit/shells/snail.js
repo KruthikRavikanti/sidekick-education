@@ -116,14 +116,15 @@
       ready: function (r, d) { return !!d.moved && (r.path ? d.n > 0 : d.first >= 0 && (!r.ends || d.last >= 0)); },
       scene: function (X) { if (!X.demo) LIVE = X.memo; else if (LIVE) X.memo.kind = LIVE.kind; X.G.live = X.d; return path ? trail(X) : race(X); }
     };
-    // the last round's variant is chosen here, so a lesson can make a sister round this game never asks
-    var last = rounds.length - 1, used = rounds.slice(), alt = last >= 0 && rounds[last] && rounds[last].alt; if (Array.isArray(alt) && alt.length) { alt.forEach(function (x, j) { cfg.read(x, 'the last round, variant ' + (j + 1)); }); used[last] = S.pick(alt); }
-    var def = K.build('snail', Object.assign({}, spec, { rounds: used }), cfg), asked = rounds.concat(alt || []).map(function (q) { return String(q && (q.go || q.race)); });
+    // a lesson makes a sister round this game never asks
+    var last = rounds.length - 1, alt = last >= 0 && rounds[last] && rounds[last].alt;
+    var def = K.build('snail', Object.assign({}, spec, { rounds: rounds }), cfg), used = def.used, asked = rounds.concat(alt || []).map(function (q) { return String(q && (q.go || q.race)); });
     def.demo = function (i, easy) {
       var o = used[i], r = cfg.read(o, 'a lesson'), pick = function (l) { l = l.filter(function (v) { return asked.indexOf(String(v)) < 0; }); return l[i % 2 && l.length > 1 ? 1 : 0]; }, n = { hint: 'Look at the first digit after the point.' }, v;
       if (path) { v = pick(r.go % 10 === 0 ? [0.4, 0.2, 0.5, 0.9] : r.go < 10 ? [0.06, 0.02, 0.08] : [0.34, 0.23, 0.53, 0.16]); if (v) { n.go = v; n.trap = 1; if (o.show) n.show = o.show; } }
-      else { v = pick([[0.24, 0.6, 0.35, 0.08], [0.7, 0.07, 0.38, 0.41], [0.06, 0.55, 0.8, 0.62]]); if (v) { n.race = v.slice(0, easy ? 3 : r.vals.length); if (r.ends) n.ends = true; n.trap = Math.max.apply(null, n.race) === n.race[0] ? 2 : 1; } }
-      var D0 = K.build('snail', Object.assign({}, spec, { rounds: used.map(function () { return v ? n : o; }) }), cfg).demo(Math.min(i, last - 1), easy); D0.same = !v; return D0;
+      else { var best = rounds.concat(alt || []).map(function (q) { return Math.max.apply(null, q.race || [0]); }); v = pick([[0.24, 0.6, 0.35, 0.08], [0.7, 0.07, 0.38, 0.41], [0.06, 0.55, 0.8, 0.62], [0.04, 0.1, 0.08, 0.06]].filter(function (l) { return best.indexOf(Math.max.apply(null, l)) < 0; })); if (v) { n.race = v.slice(0, easy ? 3 : r.vals.length); if (r.ends) n.ends = true; n.trap = Math.max.apply(null, n.race) === n.race[0] ? 2 : 1; } }
+      if (!v && easy) return null;
+      var D0 = K.build('snail', Object.assign({}, spec, { rounds: used.map(function () { return v ? n : o; }), example: v ? n : o }), cfg).demo(Math.min(i, last - 1), easy); D0.same = !v; return D0;
     };
     return def;
   });

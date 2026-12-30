@@ -45,6 +45,11 @@ def _can_write(conn, security, active, settings):
     return allows(conn, security, active.account_id, 'game_builds', Limits.from_env(security).game_builds)
 
 
+def _fresh(conn, kid_id, version, settings, since=None):
+    """The game to give: one written for this very upload stays, any other makes room for one the child has not finished yet."""
+    return version if _for_homework(version, since) else library.fresh_for(conn, kid_id, version, settings.require_approval, settings.premade)
+
+
 def _page_skills(conn, upload_id):
     """The ids the page step said the whole page practices, any subject. Subskill ids, or whole skill ids for older uploads."""
     row = conn.execute('SELECT topic_json FROM homework_uploads WHERE id=?', (upload_id,)).fetchone()
@@ -178,7 +183,7 @@ def _practice_items(conn, security, kid_id, active, settings):
         state = skill_state(conn, kid_id, target['subskill_id'])
         if state['status'] == 'on_track':
             continue
-        version = library.playable(conn, target['subskill_id'], settings.require_approval, settings.premade)
+        version = _fresh(conn, kid_id, library.playable(conn, target['subskill_id'], settings.require_approval, settings.premade), settings)
         if version:
             ranked.append((0 if state['status'] == 'needs_support' else 1, int(state.get('strong_plays') or 0), order, target, version))
     ranked.sort(key=lambda item: item[:3])
@@ -195,6 +200,7 @@ def suggestion(security, kid_id, upload_id, active):
         return off
     with security.db.transaction() as conn:
         target, version, reason, since = _pick(conn, security, kid_id, upload_id, active, settings)
+        version = _fresh(conn, kid_id, version, settings, since)
         if not target:
             return {**off, 'enabled': True, 'state': 'none', 'reason': reason}
         now, skill = security.clock.now(), target['subskill_id']
@@ -290,9 +296,10 @@ def start(security, kid_id, body, active):
             target = _pool(conn, security, kid_id, active).get(body.subskillId)
             if not target:
                 raise AccountError('not_found', 'That game was not found.', 404)
-            version = library.playable(conn, body.subskillId, settings.require_approval, settings.premade)
+            version, since = library.playable(conn, body.subskillId, settings.require_approval, settings.premade), None
         else:
-            target, version, _, _ = _pick(conn, security, kid_id, body.uploadId, active, settings)
+            target, version, _, since = _pick(conn, security, kid_id, body.uploadId, active, settings)
+        version = _fresh(conn, kid_id, version, settings, since)
         if not target or not version:
             raise AccountError('no_game_ready', 'No game is ready for this skill yet.', 409)
         return _start_selected(conn, security, kid_id, target, version, body.idempotencyKey,
@@ -322,7 +329,7 @@ def next_game(security, kid_id, body, active):
         items = _practice_items(conn, security, kid_id, active, settings)
         if items:
             target = get_subskill(conn, items[0]['targetSkill']['id'])
-            version = library.playable(conn, target['subskill_id'], settings.require_approval, settings.premade)
+            version = _fresh(conn, kid_id, library.playable(conn, target['subskill_id'], settings.require_approval, settings.premade), settings)
             return _start_selected(conn, security, kid_id, target, version, request_key, resume=True)
 
         profile = security.owned_kid(conn, active.account_id, kid_id)
@@ -340,7 +347,7 @@ def next_game(security, kid_id, body, active):
                         continue
                     if skill_state(conn, kid_id, target['subskill_id'])['status'] == 'on_track':
                         continue
-                    version = library.playable(conn, target['subskill_id'], settings.require_approval, settings.premade)
+                    version = _fresh(conn, kid_id, library.playable(conn, target['subskill_id'], settings.require_approval, settings.premade), settings)
                     if version:
                         return _start_selected(conn, security, kid_id, target, version, request_key, resume=True)
         return dict(ready=False)
@@ -358,7 +365,10 @@ def run_frame(security, kid_id, run_id, active):
         version = conn.execute('SELECT * FROM game_versions WHERE id=?', (run['game_version_id'],)).fetchone()
         if version['status'] == 'retired':
             raise AccountError('game_retired', 'This game is no longer available.', 410)
-    html, nonce = build_document(version['code'], version['css'], seed=run['seed'], title=version['title'], kit_version=version['kit_version'], token=run['message_token'])
+        before = library.earlier_plays(conn, run)
+    # Played before? Then the game deals other puzzles this time.
+    html, nonce = build_document(version['code'], version['css'], seed=run['seed'], title=version['title'], kit_version=version['kit_version'], token=run['message_token'],
+                                 play=len(before), first_seed=before[0] if before else None)
     return html, frame_headers(nonce)
 
 

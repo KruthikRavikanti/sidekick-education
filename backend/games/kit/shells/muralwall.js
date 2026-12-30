@@ -223,7 +223,7 @@
     // a frame with one loose side comes only once in a game. Its example and its lesson get a twin with other numbers, so the child's own answer is never shown first
     def.demo = function (i, first) {
       var me = rounds[i]; if (!me || !me.third || rounds.slice(0, last).filter(function (o) { return o.third; }).length > 1) return demo(i, first);
-      return K.build('muralwall', Object.assign({}, spec, { rounds: [me, me.third[0] === 3 ? { third: [5, 12], trap: 14 } : { third: [3, 4], trap: 6 }, rounds[last]] }), cfg).demo(0, first);
+      var twin = me.third[0] === 3 ? { third: [5, 12], trap: 14 } : { third: [3, 4], trap: 6 }; return K.build('muralwall', Object.assign({}, spec, { rounds: [me, twin, rounds[last]], example: twin }), cfg).demo(0, first);
     };
     return def;
   });

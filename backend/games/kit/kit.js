@@ -602,9 +602,12 @@
     this.checkButton = h('button', 'sk-check', 'Check'); this.checkButton.type = 'button'; this.checkButton.setAttribute('data-sk-id', 'sk-check');
     this.hintButton = h('button', 'sk-hint', '💡 Hint'); this.hintButton.type = 'button'; this.hintButton.hidden = true; this.hintButton.setAttribute('data-sk-id', 'sk-hint');
     this.back = h('div', 'sk-back'); this.back.setAttribute('data-sk-id', 'sk-feedback');
-    bar.appendChild(this.checkButton); bar.appendChild(this.hintButton); bar.appendChild(this.back); this.play.appendChild(bar);
+    // on the last round, after three tries that did not win: a smaller way out beside Check, which keeps working
+    this.stopButton = h('button', 'sk-hint sk-stop', 'Finish'); this.stopButton.type = 'button'; this.stopButton.hidden = true; this.stopButton.setAttribute('data-sk-id', 'sk-stop');
+    bar.appendChild(this.checkButton); bar.appendChild(this.hintButton); bar.appendChild(this.stopButton); bar.appendChild(this.back); this.play.appendChild(bar);
     this.checkButton.addEventListener('click', function () { game.pressMain(); });
     this.hintButton.addEventListener('click', function () { game.hint(); });
+    this.stopButton.addEventListener('click', function () { if (game.failed || game.screen !== 'round' || game.teaching || !game.canStop() || game.record.solved) return; game.record.gaveUp = true; game.goto(game.index + 1); });
     this.final = h('div', 'sk-card'); this.final.hidden = true; root.appendChild(this.final);
     if (window.ResizeObserver) { var ro = new ResizeObserver(function () { post('resize', { height: Math.ceil(root.getBoundingClientRect().height) + 8 }); }); ro.observe(root); }
   };
@@ -617,6 +620,8 @@
     go.addEventListener('click', function () { game.start(); });
     this.intro.appendChild(art); this.intro.appendChild(title); if (def.premise) this.intro.appendChild(p); this.intro.appendChild(go);
   };
+  // the child may leave the last round without the answer once they have really tried
+  Game.prototype.canStop = function () { return !!this.record && this.record.phase === 'solo' && !this.record.solved && this.record.attempts >= 3; };
   Game.prototype.start = function () { if (this.failed || this.screen !== 'intro') return; this.intro.hidden = true; this.play.hidden = false; this.event('start', {}); this.goto(0); };
   Game.prototype.goto = function (index) {
     if (this.failed) return;
@@ -633,7 +638,7 @@
     this.mission.innerHTML = rich(round.say || '');
     this.feedback('', '');
     this.checkButton.textContent = round.action || 'Check'; this.checkButton.className = 'sk-check'; this.checkButton.hidden = !!round.autoCheck; this.checkButton.disabled = true;
-    this.hintButton.hidden = true; this.hintIndex = 0;
+    this.hintButton.hidden = true; this.stopButton.hidden = true; this.hintIndex = 0;
     var stage = this.stage = new Stage(this);
     stage.size(round.height || this.def.height || 70); stage.scene(round.scene || this.def.scene || '');
     this.wrap.textContent = ''; this.wrap.appendChild(stage.el);
@@ -654,7 +659,7 @@
   Game.prototype.pressMain = function () {
     if (this.failed || this.screen !== 'round') return;
     if (this.teaching) { if (this.teaching.done) this.teaching.end(); return; }
-    if (this.record.solved || this.record.gaveUp) return this.goto(this.index + 1);
+    if (this.record.solved) return this.goto(this.index + 1);
     this.check();
   };
   Game.prototype.check = function () {
@@ -670,8 +675,9 @@
     this.event('check', { index: this.index, ok: false, attempt: record.attempts, mistake: tag });
     restart(this.checkButton, 'sk-shake');
     if (round.phase === 'solo') {
-      this.feedback(record.attempts >= 3 ? 'Good trying. You can keep going or finish here.' : 'Not yet. Take another look and try again.', 'try');
-      if (record.attempts >= 3) { record.gaveUp = true; this.checkButton.textContent = 'Finish'; this.checkButton.className = 'sk-check next'; }
+      // Check stays: a right answer counts on any try. It is saved as solved, but not as solved on the first try.
+      this.feedback(this.canStop() ? 'Good trying. Fix it and try again, or finish here.' : 'Not yet. Take another look and try again.', 'try');
+      this.stopButton.hidden = !this.canStop();
     } else {
       this.feedback(say || 'Not yet. Look again and try something different.', 'try');
       if ((round.hints || []).length) this.hintButton.hidden = false;
@@ -681,7 +687,7 @@
   };
   Game.prototype.win = function () {
     var record = this.record, round = this.round, last = this.index === this.rounds.length - 1;
-    record.solved = true; record.gaveUp = false; this.stage.lock();
+    record.solved = true; this.stopButton.hidden = true; this.stage.lock();
     this.feedback(round.win || 'You got it!', 'good');
     this.hintButton.hidden = true;
     this.checkButton.hidden = false; this.checkButton.disabled = false; this.checkButton.textContent = last ? 'Finish' : 'Next'; this.checkButton.className = 'sk-check next';
@@ -701,15 +707,15 @@
   // Returns { stage, finish(label), end() }, or null when it is not a good moment. The shells use it (look.js, "Let's do one together").
   Game.prototype.lesson = function (demo, opts) {
     var game = this, home = this.round, record = this.record, stage, T; opts = opts || {};
-    if (this.failed || this.screen !== 'round' || this.teaching || record.solved || record.gaveUp) return null;
+    if (this.failed || this.screen !== 'round' || this.teaching || record.solved) return null;
     var fresh = function (round) { if (game.stage) game.stage.destroy(); game.round = round; stage = game.stage = new Stage(game); stage.size(round.height || game.def.height || 70); stage.scene(round.scene || game.def.scene || ''); game.wrap.textContent = ''; game.wrap.appendChild(stage.el); round.setup(stage, game.sk); stage.dirty = false; fit(); return stage; };
     T = this.teaching = { done: false, stage: null,
       finish: function (label) { T.done = true; game.checkButton.textContent = label || 'Now you try!'; game.checkButton.className = 'sk-check next'; game.checkButton.disabled = false; game.hintButton.hidden = true; },
-      end: function () { if (game.teaching !== T) return; game.teaching = null; game.record = record; try { fresh(home); } catch (error) { game.fail(error); return; } game.checkButton.textContent = home.action || 'Check'; game.checkButton.className = 'sk-check'; game.checkButton.disabled = true; game.hintButton.textContent = opts.hintLabel || '💡 Hint'; game.hintButton.hidden = !opts.keepHint; game.feedback(opts.back || 'Your turn!', 'tip'); game.event('lesson_end', { index: game.index }); if (opts.onEnd) opts.onEnd(); } };
+      end: function () { if (game.teaching !== T) return; game.teaching = null; game.record = record; try { fresh(home); } catch (error) { game.fail(error); return; } game.checkButton.textContent = home.action || 'Check'; game.checkButton.className = 'sk-check'; game.checkButton.disabled = true; game.hintButton.textContent = opts.hintLabel || '💡 Hint'; game.hintButton.hidden = !opts.keepHint; game.stopButton.hidden = !game.canStop(); game.feedback(opts.back || 'Your turn!', 'tip'); game.event('lesson_end', { index: game.index }); if (opts.onEnd) opts.onEnd(); } };
     this.record = { id: 'lesson', phase: 'guided', attempts: 1, hints: 0, solved: false, firstTry: null, mistakes: [] };
     record.lessons = (record.lessons || 0) + 1; this.event('lesson', { index: this.index, n: record.lessons });
     try { T.stage = fresh(demo); } catch (error) { this.teaching = null; this.record = record; this.fail(error); return null; }
-    this.checkButton.textContent = demo.action || 'Check'; this.checkButton.className = 'sk-check'; this.checkButton.disabled = true; this.hintButton.textContent = 'Skip'; this.hintButton.hidden = false; this.feedback('', '');
+    this.checkButton.textContent = demo.action || 'Check'; this.checkButton.className = 'sk-check'; this.checkButton.disabled = true; this.hintButton.textContent = 'Skip'; this.hintButton.hidden = false; this.stopButton.hidden = true; this.feedback('', '');
     return T;
   };
   Game.prototype.result = function () {
@@ -719,16 +725,20 @@
       solo: solo ? { solved: !!solo.solved, firstTry: solo.firstTry === true, attempts: Math.min(solo.attempts, 500), mistakes: tags(solo.mistakes) } : null,
       ms: Date.now() - this.startedAt };
   };
+  // The last card says what really happened: got it, got it after a few tries, or not this time.
   Game.prototype.finish = function () {
-    var game = this, def = this.def; this.screen = 'final';
+    var game = this, def = this.def, result = this.result(), solo = result.solo, got = !solo || solo.solved, stuck = got && !!solo && solo.attempts >= 3; this.screen = 'final';
     if (this.stage) { this.stage.destroy(); this.stage = null; }
     this.play.hidden = true; this.final.hidden = false; this.final.textContent = '';
-    var art = h('div', 'sk-art', def.finaleEmoji || '🎉'); var title = h('h1', '', 'You did it!'); var p = h('p'); p.innerHTML = rich(def.outro || 'You finished ' + (def.title || 'the game') + '.');
+    var art = h('div', 'sk-art', got ? def.finaleEmoji || '🎉' : '🌱'); var title = h('h1', '', got ? 'You did it!' : 'Good trying!'); var p = h('p');
+    // `idea` is the game's takeaway, kept apart from an outro that says the child won (look.js sets it)
+    p.innerHTML = got ? (stuck ? 'You kept trying, and you got it. ' : '') + rich(def.outro || 'You finished ' + (def.title || 'the game') + '.')
+      : 'That last one was tricky, and you kept at it.' + (def.idea ? ' Here is something to remember: ' + rich(def.idea) : ' Play again any time to give it another go.');
     var done = h('button', 'sk-check', 'All done'); done.type = 'button'; done.setAttribute('data-sk-id', 'sk-done');
     done.addEventListener('click', function () { post('done', {}); });
     this.final.appendChild(art); this.final.appendChild(title); this.final.appendChild(p); this.final.appendChild(done);
-    this.confetti();
-    post('finish', { result: this.result() });
+    if (got) this.confetti();
+    post('finish', { result: result });
     this.event('finish', {});
   };
   Game.prototype.confetti = function () {
