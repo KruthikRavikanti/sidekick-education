@@ -1,22 +1,22 @@
-// Free Throw Lab: Who Made It Up? Skill 7.SP.C.6-2. Real chance has streaks, because nothing is ever "due".
-// The known slip: thinking that a long streak cannot be luck.
+// Free Throw Lab: Who Made It Up? Skill 7.SP.C.6-2. Predict how often something happens from its chance. Real luck lands near the prediction, hardly ever right on it.
+// The known slip: thinking "it goes in or it does not" means half and half.
 Sidekick.game(Sidekick.shell({
   shell: "freethrow",
   title: "Free Throw Lab: Who Made It Up?",
   emoji: "🕵️",
-  premise: "The robots had to flip a coin 24 times. One was lazy and just typed a list. Catch the faker.",
-  outro: "Real luck makes streaks. A list without any is the one to doubt.",
-  hint: "Fakers switch back and forth all the time. Look for the sheet with no long streak.",
-  tag: "streaks_cannot_be_luck",
+  premise: "Every robot wrote down how often it scored. One stayed home and made its number up. Catch the faker.",
+  outro: "Chance times tries tells you what to expect. Real luck lands close to it.",
+  hint: "The chance tells how many crates to fill. Then look for the number that is far from yours.",
+  tag: "expects_half_and_half",
   rounds: [
-    { kind: "fake", sheets: ["101001111110000011010101", "011010101010010010101010"], names: ["Rusty", "Flip"] },
-    { kind: "fake", sheets: ["010101010101101001010100", "110111000010001100000001"], names: ["Bolt", "Clank"] },
-    { kind: "fake", sheets: ["111100110010000111110101", "100010000001110100110010", "001010100101101011010010"], names: ["Swish", "Rusty", "Flip"] },
-    { kind: "fake", sheets: ["001101010100000011100100", "101011001101101001010100", "110000111100010011100000"], names: ["Clank", "Bolt", "Swish"] },
+    { kind: "report", p: 0.3, of: 100, says: [27, 52], names: ["Rusty", "Flip"] },
+    { kind: "report", p: 0.8, of: 200, says: [166, 99, 155], names: ["Bolt", "Clank", "Swish"] },
+    { kind: "report", p: [1, 6], of: 300, what: "sixes", says: [56, 47, 148], names: ["Swish", "Rusty", "Flip"] },
+    { kind: "report", p: 0.6, of: 350, says: [168, 203, 216], names: ["Clank", "Bolt", "Swish"] },
     { alt: [
-      { kind: "fake", sheets: ["001011010101010010010101", "101100110001000000110000", "100000111001010101100011"], names: ["Flip", "Rusty", "Clank"] },
-      { kind: "fake", sheets: ["100000111001010101100011", "110111000010001100000001", "001001101001001010110101"], names: ["Bolt", "Flip", "Swish"] },
-      { kind: "fake", sheets: ["101001111110000011010101", "110101011001010100101010", "001101010100000011100100"], names: ["Rusty", "Clank", "Bolt"] }
+      { kind: "report", p: [2, 6], of: 600, what: "3s and 6s", says: [207, 312, 191], names: ["Flip", "Rusty", "Clank"] },
+      { kind: "report", p: 0.7, of: 400, says: [285, 274, 201], names: ["Bolt", "Flip", "Swish"] },
+      { kind: "report", p: 0.4, of: 250, says: [142, 95, 106], names: ["Rusty", "Clank", "Bolt"] }
     ] }
   ],
 }));

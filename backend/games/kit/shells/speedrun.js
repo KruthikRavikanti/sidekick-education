@@ -253,13 +253,15 @@
       action: 'Drive!', say: 'Set how many planks. They must reach the other side.',
       read: function (o, no) {
         var len = o.plank[0], q = o.unit[1], n = nice(len / q); if (!(len > 0) || !int(n, 2, 40)) no('needs `plank`: [length, unit] and `unit`: [name, how much of that length one plank is], coming out whole'); if (!int(o.trap, 1, 99) || o.trap === n) no('needs a `trap`, another number of planks'); if (!o.rule) no('needs a `rule`, such as "3 feet = 1 yard"');
-        return { len: len, u: o.plank[1], p: o.unit[0], q: q, n: n, trap: o.trap, rule: o.rule, w: o.words || [o.plank[1], o.unit[0]], ride: o.ride || 'couch', long: q > 1, kind: q > 1 ? 'long' : 'short' };
+        // inches to centimeters, or miles to kilometers: never a whole number either way, and never exact, so the game says "about"
+        var about = nice(q) % 1 !== 0 && nice(1 / q) % 1 !== 0;
+        return { len: len, u: o.plank[1], p: o.unit[0], q: q, n: n, trap: o.trap, rule: about ? o.rule.replace(' = ', ' is about ') : o.rule, w: o.words || [o.plank[1], o.unit[0]], ride: o.ride || 'couch', long: q > 1, about: about, kind: q > 1 ? 'long' : 'short' };
       },
       data: function () { return { n: 0 }; }, ask: function (r) { return 'The crack is ' + r.len + ' ' + r.w[0] + ' wide. How many ' + r.w[1] + ' of plank?'; },
       win: function (r) { return r.long ? r.len + ' ÷ ' + r.q + ' = ' + r.n + '. ' + r.w[1].charAt(0).toUpperCase() + r.w[1].slice(1) + ' are longer, so you need fewer.' : r.len + ' × ' + nice(1 / r.q) + ' = ' + r.n + '. ' + r.w[1].charAt(0).toUpperCase() + r.w[1].slice(1) + ' are shorter, so you need more.'; },
-      why: function (r) { return r.long ? 'You multiplied. One plank is ' + r.q + ' ' + r.w[0] + ' long, so fewer planks fit.' : 'You divided. One plank is shorter than 1 ' + r.u + ', so it takes more planks.'; },
+      why: function (r) { var slip = r.trap === Math.round(r.len * r.q); return r.long ? (slip ? 'You multiplied. ' : '') + 'One plank is ' + r.q + ' ' + r.w[0] + ' long, so fewer planks fit.' : (slip ? 'You divided. ' : '') + 'One plank is shorter than 1 ' + r.u + ', so it takes more planks.'; },
       how: function (r) { return ['The red ruler shows the crack: ' + r.len + ' ' + r.w[0] + '.', 'Planks come in ' + r.w[1] + '. Lay enough to reach the other side.']; },
-      lesson: function (r) { return r.long ? ['One plank covers ' + r.q + ' ' + r.w[0] + ' in one go.', 'How many ' + r.q + 's are in ' + r.len + '? ' + r.len + ' ÷ ' + r.q + ' = ' + r.n + '.', 'Longer planks, so fewer of them: ' + r.n + '.'] : ['Look at the rule: ' + r.rule + '.', 'So every 1 ' + r.u + ' needs ' + nice(1 / r.q) + ' planks.', r.len + ' × ' + nice(1 / r.q) + ' = ' + r.n + '. Shorter planks, so more of them.']; },
+      lesson: function (r) { return r.long ? ['One plank covers ' + r.q + ' ' + r.w[0] + ' in one go.', 'How many ' + r.q + 's are in ' + r.len + '? ' + r.len + ' ÷ ' + r.q + ' = ' + r.n + '.', 'Longer planks, so fewer of them: ' + r.n + '.'] : ['Look at the rule: ' + r.rule + '.', 'So every 1 ' + r.u + ' needs ' + (r.about ? 'about ' : '') + nice(1 / r.q) + ' planks.', r.len + ' × ' + nice(1 / r.q) + ' = ' + r.n + '. Shorter planks, so more of them.']; },
       steps: function (r, slip) { var v = slip ? r.trap : r.n, out = []; if (Math.floor(v / 10)) out.push({ tap: 'up10', times: Math.floor(v / 10) }); if (v % 10) out.push({ tap: 'up1', times: v % 10 }); return out; },
       check: function (r, d) { return d.n === r.n; }, trap: function (r, d) { return d.n === r.trap; }, ready: function (r, d) { return d.n > 0; },
       scene: function (X, V, C) {
@@ -284,14 +286,14 @@
             for (i = 0; i < n; i++) { var x = x0 + i * pw; if (x > 101) break; s += D.rect(x + 0.15, y - 1.600, pw - 0.3, 3, i % 2 ? '#d9954c' : '#c07a35', 0.6, i === n - 1 && !fx.calm ? 'class="k-pop"' : '') + (pw > 6 ? K.txt(x + pw / 2, y + 0.7, i + 1, 2.700, '#3b2208') : ''); }
             if (go && over && laid >= Math.ceil((102 - x0) / pw) - 1) s += tag(84, 60, '+' + over + ' more →', '#1d2230', 3.800);
             // the rule and the stack
-            s += card(3, 28, 57, 11) + K.txt(31.500, 35.300, r.rule, 4.600, '#1d2230') + card(63, 28, 34, 11, '#1b2130') + K.txt(80, 35.500, d.n + (d.n === 1 ? ' plank' : ' planks'), 4.800, '#ffb020');
+            s += card(3, 28, 57, 11) + K.txt(31.500, 35.300, r.rule, r.about ? 4.300 : 4.600, '#1d2230') + card(63, 28, 34, 11, '#1b2130') + K.txt(80, 35.500, d.n + (d.n === 1 ? ' plank' : ' planks'), 4.800, '#ffb020');
             if (!live && d.n) { var c = Math.min(d.n, 24); for (i = 0; i < c; i++) s += D.rect(4 + Math.floor(i / 12) * 9.500, 97 - (i % 12) * 2, 8.800, 1.700, i % 2 ? '#d9954c' : '#c07a35', 0.4); if (d.n > 24) s += K.txt(25.500, 97, '+' + (d.n - 24), 3.600, '#7a4a1c', 'start'); }
             s += D.pic('🦩', x1 - 10, 84.500, 11) + (splash ? D.pic('☂', x1 - 13, 77, 9, 'class="k-pop"') : ''); if (splash) s += D.pic('🫧', x0 + Math.min(r.len * u - 4, d.n * pw + 7), 90, 8, 'class="k-bob"') + D.pic('🛟', x0 + Math.min(r.len * u - 6, d.n * pw + 14), 90, 7, 'class="k-bob"');
             V.set(s); if (!go) C.set(body(false));
           },
           point: function () { if (go || !(X.teach >= 2 || (X.teach >= 1 && !d.moved)) || d.n === r.n) return null; var v = r.n - d.n; return [v >= 10 ? 88 : v > 0 ? 64 : v <= -10 ? 16 : 40, 116]; },
-          miss: function () { var c = nice(Number((d.n * r.q).toFixed(1))); X.say(d.n > r.n ? 'You built ' + c + ' ' + r.w[0] + ' of road. That reaches the next town.' : 'Splash. Your planks cover only ' + c + ' ' + r.w[0] + '.'); run(false); X.later(8000, function () { go = false; laid = 0; splash = false; C.set(body(false)); X.say(X.askFor()); }); },
-          win: function () { run(true); return 'Not one plank left over. The uncle salutes.'; }
+          miss: function () { var c = nice(Number((d.n * r.q).toFixed(1))), t = (r.about ? 'about ' : '') + c + ' ' + (c === 1 ? r.w[0].replace(/^feet$/, 'foot').replace(/inches$/, 'inch').replace(/s$/, '') : r.w[0]); X.say(d.n > r.n ? 'You built ' + t + ' of road. That reaches the next town.' : 'Splash. Your planks cover only ' + t + '.'); run(false); X.later(8000, function () { go = false; laid = 0; splash = false; C.set(body(false)); X.say(X.askFor()); }); },
+          win: function () { run(true); return r.about ? 'That reaches the other side. The uncle salutes.' : 'Not one plank left over. The uncle salutes.'; }
         };
       }
     },

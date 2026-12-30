@@ -638,7 +638,7 @@ A game that mixes patterns across its rounds is counted under each one.
 | `7.NS.A.1-3` Rewrite subtraction as adding the opposite | 7 | 🎈 Hot Air Balloon: Throw Out the Sandbags | Every door in this canyon has a number. Minus means take something off. What happens when you throw out a sandbag? |
 | `7.NS.A.1-3` Rewrite subtraction as adding the opposite | 7 | 🥨 Zero-G Hall: Cans Off | Someone strapped far too many thrusters on the snacks. Pull cans off until the claw can catch them. |
 | `7.NS.A.1-4` Find distance as absolute value of the difference | 7 | 🎬 Time Warp: How Far Apart | Two camera drones hover over the film set. Join them with a strip of film that is just long enough. |
-| `7.NS.A.1-5` Add and subtract rational numbers fluently | 7 | 🎈 Hot Air Balloon: Mixed Moves | Plus or minus, balloons or sandbags. Read both signs, then find the right door. |
+| `7.NS.A.1-5` Add and subtract rational numbers fluently | 7 | 🎈 Hot Air Balloon: Mixed Moves | Now every balloon and every sandbag counts for 0.5. Read both signs, then find the right door. |
 | `7.NS.A.2-1` Know the sign rules for multiplication | 7 | 🎞️ Time Warp: Roll It Backward | The drone flies left or right. The film runs forward or in reverse. Put the landing pad where it ends up. |
 | `7.NS.A.2-2` Divide integers and know the quotient is rational | 7 | 📽️ Time Warp: Find the Frame | We need the frame where the drone passed the star. Turn the wheel to find that second, before or after the start. |
 | `7.NS.A.2-3` Use properties to multiply and divide rational numbers | 7 | 📼 Time Warp: Flip the Whole Reel | A pie in the face, played backward! Grab the film and flip it over, every piece of it. |
@@ -672,7 +672,7 @@ A game that mixes patterns across its rounds is counted under each one.
 | `7.SP.C.5-2` Interpret near 0, near 1/2, near 1 | 7 | 🛸 Capsule Machine: Unlikely Is Not Never | Every machine needs a word: impossible, unlikely, even chance, likely or certain. Tag them, then run them. |
 | `7.SP.C.6-1` Estimate probability from long-run frequency | 7 | 🔎 Capsule Machine: Curtain Call | One of three machines hides under a curtain. Crank it, watch what falls out, and catch it. |
 | `7.SP.C.6-1` Estimate probability from long-run frequency | 7 | 🏀 Free Throw Lab: The Line Settles | How good is this robot, really? Run shot after shot until the jumpy line calms down. |
-| `7.SP.C.6-2` Predict frequencies from probabilities | 7 | 🕵️ Free Throw Lab: Who Made It Up? | The robots had to flip a coin 24 times. One was lazy and just typed a list. Catch the faker. |
+| `7.SP.C.6-2` Predict frequencies from probabilities | 7 | 🕵️ Free Throw Lab: Who Made It Up? | Every robot wrote down how often it scored. One stayed home and made its number up. Catch the faker. |
 | `7.SP.C.6-2` Predict frequencies from probabilities | 7 | 🤖 Free Throw Lab: No Shot Is Due | Predict hundreds of shots from one little wheel. Then face a losing streak and keep your cool. |
 | `7.SP.C.7-1` Build a uniform model (equally likely outcomes) | 7 | 🎡 Capsule Machine: Fair Slices | Turn a dome of capsules into a wheel. Every capsule gets one slice, and all slices are the same size. |
 | `7.SP.C.7-2` Build a model from observed frequencies | 7 | 👾 Capsule Machine: Mystery Twin | Somebody painted the dome black. You only know what came out. Build a twin that behaves the same. |
