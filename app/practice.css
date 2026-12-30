@@ -3,16 +3,16 @@
 .shell-kid .sr-only, .shell-parent .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 
 /* ---------- kid home ---------- */
-.kid-actions { display: grid; grid-auto-rows: minmax(0, auto); gap: 20px; align-content: start; }
-.kid-actions .kid-action-card { height: auto; min-height: 0; text-decoration: none; }
+.kid-actions { display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch; }
+.kid-actions > * { flex: 1 1 340px; min-width: 0; }
+.kid-actions .kid-action-card { box-sizing: border-box; height: auto; min-height: 0; text-decoration: none; }
 .kid-actions .kid-action-card h2 { max-width: 560px; font-size: clamp(32px, 3.7vw, 46px); line-height: 1.04; text-wrap: balance; }
 .kid-actions .kid-action-card p { margin: 0; line-height: 1.45; }
 .kid-actions .kid-action-card .kid-action-icon { margin-bottom: 4px; }
 .kid-actions .kid-action-card .kid-action-arrow { margin-top: 10px; }
-.kid-steps { align-self: start; }
 .kid-actions .px-practice-card { background: var(--sun); }
 .kid-actions .px-sent-card { background: var(--lime); min-height: 0; }
-.px-again { display: grid; gap: 8px; }
+.px-again { display: grid; grid-template-rows: 1fr auto; gap: 8px; }
 .px-again > button { width: 100%; text-align: left; font: inherit; cursor: pointer; }
 .px-again > .px-quiet { justify-self: start; margin-left: 12px; }
 
@@ -449,11 +449,13 @@
 .account-shell .px-grade-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0; font: 600 25px/1.2 Fredoka, sans-serif; }
 .account-shell .px-grade-pick select { width: auto; min-height: 48px; margin: 0; padding: 0 16px; border: 0; border-radius: 16px; background: #fff; color: var(--forest); font: 600 21px/1 Fredoka, sans-serif; }
 .px-full-note { padding: 12px 18px; border-radius: 16px; background: var(--sun); font-weight: 800; }
-.px-unit-list > li { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 16px 0; border-top: 2px solid var(--sand-deep); }
+.px-unit-list > li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding: 16px 0; border-top: 2px solid var(--sand-deep); }
 .px-unit-list h3 { margin: 0; font-size: 21px; }
 .px-unit-list p { margin-top: 4px; font-size: 15px; line-height: 1.4; }
 .px-unit-list .button.primary { width: auto; min-height: 50px; padding: 0 26px; font-size: 18px; flex: none; }
+.px-unit-list > li > div:first-child { flex: 1 1 180px; min-width: 0; }
 .px-sent { flex: none; font-weight: 800; }
+.px-unit-list > li > :is(.px-take-back, .account-error) { flex: 1 1 100%; max-width: none; margin: 0; }
 .px-sent button, .px-doing dd button, .skill-test-link { min-height: 32px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 800; text-align: inherit; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 .px-finished li { border-top: 2px solid var(--sand-deep); }
 .px-finished button { width: 100%; min-height: 72px; padding: 12px 0; display: flex; align-items: center; justify-content: space-between; gap: 18px; border: 0; background: none; color: var(--forest); font: inherit; text-align: left; cursor: pointer; }
