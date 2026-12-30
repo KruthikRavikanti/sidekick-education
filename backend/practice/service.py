@@ -139,7 +139,9 @@ def _question(test, plan, position):
     """The full question at one place in the set, answers and all. Never sent as it is."""
     if test['kind'] == 'spot':
         topic_id = plan['topics'][position - 1]
-        return bank.spot_question(topic_id, test['set_number'])
+        # A second look at a topic is a different puzzle: the one the other set would have asked.
+        second = topic_id in plan['topics'][:position - 1]
+        return bank.spot_question(topic_id, 3 - test['set_number'] if second else test['set_number'])
     found = bank.question(plan['questions'][position - 1])
     if found:
         return found
@@ -175,8 +177,17 @@ def puzzle(security, kid_id, test_id, active):
         return _puzzle(conn, test)
 
 
+def _after_miss(plan, position, result):
+    """What Find my spot asks after a miss: first another puzzle on the same topic, because anyone can slip, and only
+    then an easier topic. A child who says they haven't learned it is not asked twice. The set stays at 10."""
+    asked, waiting = plan['topics'][:position], plan['topics'][position:]
+    if result == 'wrong' and position < SIZE and asked.count(asked[-1]) == 1:
+        return dict(plan, topics=[*asked, asked[-1], *waiting[:-1]])
+    return _go_back(plan, position)
+
+
 def _go_back(plan, position):
-    """After a miss in Find my spot, the next puzzle comes from the topic to go back to. The set stays at 10."""
+    """The next puzzle comes from the topic to go back to."""
     if plan['back'] >= STEPS_BACK or position >= SIZE:
         return plan
     asked, waiting = plan['topics'][:position], plan['topics'][position:]
@@ -223,7 +234,7 @@ def answer(security, kid_id, test_id, body, active):
         conn.execute('INSERT INTO practice_answers VALUES (?,?,?,?,?,?,?,?,?)', (test_id, body.position, question['id'], encode(question), question['topic'], question['skill'],
                      None if kept is None else encode(kept), result, now))
         if test['kind'] == 'spot' and result != 'right':
-            plan = _go_back(plan, body.position)
+            plan = _after_miss(plan, body.position, result)
         conn.execute("UPDATE practice_tests SET plan_json=?,state='open',started_at=COALESCE(started_at,?) WHERE id=?", (encode(plan), now, test_id))
         queued = _finish(conn, security, active.account_id, kid_id, test_id, now) if body.position == SIZE else False
         return _puzzle(conn, _owned(conn, kid_id, test_id)), queued
@@ -261,6 +272,9 @@ def results(security, kid_id, test_id, active):
         if test['kind'] == 'topic':
             pick = topics_by_id[easier] if easier and test['score'] < 5 else topics_by_id[test['topic_id']]
             more = dict(topicId=pick['id'], topic=pick['name'], easier=pick['id'] != test['topic_id'])
+        elif test['kind'] == 'spot':
+            pick = followup.topic_to_practice(conn, kid_id, test)
+            more = dict(topicId=pick['id'], topic=pick['name'], easier=False) if pick else None
         return dict(id=test['id'], kind=test['kind'], score=test['score'], total=SIZE, topic=_title(test),
                     knows=[topics_by_id[topic]['name'] for topic in result.get('knows') or []],
                     learnNext=topics_by_id[result['learnNext']]['name'] if result.get('learnNext') else None,

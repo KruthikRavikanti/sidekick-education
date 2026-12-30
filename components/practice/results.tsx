@@ -17,6 +17,9 @@ import { useStartPuzzles } from "./start";
 const headline = (score: number) =>
   score >= 8 ? "You’ve got this!" : score >= 5 ? "Nice work! You’re getting there." : "Good try! Let’s build up to it.";
 
+/** Ends a sentence, unless the name it ends with already does: "How many times as many?" */
+const ended = (text: string) => (/[.?!]$/.test(text) ? text : `${text}.`);
+
 /** "Multiplying, Rounding and Area" */
 const listed = (names: string[]) =>
   names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
@@ -102,16 +105,17 @@ function Results({ testId }: { testId: string }) {
         {party ? <div className="px-confetti" aria-hidden="true">{Array.from({ length: 26 }, (_, index) => <i key={index} style={{ ["--n" as string]: index }} />)}</div> : null}
         <div className="px-result-hero">
           <h1>{headline(score)}</h1>
-          <p>{data.kind === "spot" ? `You got ${score} of ${data.total}.` : `You got ${score} of ${data.total} on ${data.topic}.`}</p>
+          <p>{data.kind === "spot" ? `You got ${score} of ${data.total}.` : ended(`You got ${score} of ${data.total} on ${data.topic}`)}</p>
           {data.knows.length ? <p>You know: {listed(data.knows)}</p> : null}
           {data.learnNext ? <p>Learn next: {data.learnNext}</p> : null}
+          {data.kind === "spot" && !data.learnNext ? <p>You know all of this!</p> : null}
         </div>
         {lesson ? (
           <div className="px-result-block px-result-lesson" role="status">
             <h2>
               {lesson.state === "ready"
-                ? `Your lesson on ${lesson.topic} is ready.`
-                : `We’re making you a lesson on ${lesson.topic}. It’ll be on your page soon.`}
+                ? `Your lesson is ready: ${lesson.topic}`
+                : "We’re making you a lesson. It’ll be here soon."}
             </h2>
             {lesson.state === "ready" && lesson.id ? <Link className="px-main" href={lessonPage(lesson.id)} prefetch={false}>Watch it</Link> : null}
           </div>
@@ -129,7 +133,7 @@ function Results({ testId }: { testId: string }) {
         <div className="px-result-links">
           {more ? (
             <button type="button" className={main === "more" ? "px-main" : "px-second"} disabled={busy} onClick={() => void start({ kind: "topic", topicId: more.topicId })}>
-              {more.easier ? `Try ${more.topic}` : "Do 10 more"}
+              {more.easier || data.kind === "spot" ? `Try ${more.topic}` : "Do 10 more"}
             </button>
           ) : null}
           <Link className="px-quiet" href={practiceAnswers(testId)} prefetch={false}>See my answers</Link>
@@ -154,8 +158,6 @@ export function AnswerRow({ row, said, notLearned, right }: { row: PracticeAnswe
     </li>
   );
 }
-const ended = (text: string) => (/[.?!]$/.test(text) ? text : `${text}.`);
-
 function Answers({ testId }: { testId: string }) {
   const { data, error } = useLoaded<{ answers: PracticeAnswer[] }>(`/api/practice/kid/tests/${encodeURIComponent(testId)}/answers`);
   return (

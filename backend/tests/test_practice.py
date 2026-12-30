@@ -286,7 +286,48 @@ def test_find_my_spot_steps_back_after_a_miss_and_stays_at_ten(family, security_
     assert plan['back'] <= 4 and len(plan['topics']) == len(set(plan['topics'])) == 10
     done = results(client, test_id)
     first_missed = min(plan['topics'], key=lambda topic: bank.topics()[topic]['order'])
-    assert done['score'] == 0 and done['knows'] == [] and done['learnNext'] == bank.topics()[first_missed]['name'] and done['more'] is None and done['topic'] == 'Find my spot'
+    assert done['score'] == 0 and done['knows'] == [] and done['learnNext'] == bank.topics()[first_missed]['name'] and done['more']['topicId'] == first_missed and done['topic'] == 'Find my spot'
+
+
+def spot(client, grade='3'):
+    return mutate(client, 'POST', '/api/practice/kid/tests', json={'kind': 'spot', 'grade': grade}).json()['id']
+
+
+def test_one_slip_in_find_my_spot_is_asked_about_again_and_changes_nothing(family, security_context):
+    child, client = family
+    test_id, row = spot(client), bank.spot_rows()['notSure']['3']
+    slipped = []
+
+    def one_slip(q):
+        if q['topic'] == row[1] and not slipped:
+            slipped.append(q['id'])
+            return 'wrong'
+        return 'right'
+    play(client, security_context, test_id, one_slip)
+    plan, done = topics_of(security_context, test_id), results(client, test_id)
+    assert plan == {'topics': [row[0], row[1], row[1], *row[2:9]], 'back': 0}
+    with security_context.db.transaction() as conn:
+        asked = [r[0] for r in conn.execute('SELECT question_id FROM practice_answers WHERE test_id=? ORDER BY position', (test_id,))]
+    assert len(set(asked)) == 10   # the second look is a different puzzle
+    # Nothing to go back to: the next topic is the one after the last, not the one with the slip.
+    assert done['score'] == 9 and done['learnNext'] == bank.next_topic(row[8])['name'] and bank.topics()[row[1]]['name'] not in done['knows']
+    picker(client); unlock(client)
+    marks = {skill['status'] for skill in client.get(f"/api/parent/dashboard/{child['id']}").json()['skills']}
+    assert 'needs_support' not in marks
+
+
+def test_two_misses_on_a_topic_step_back_and_a_miss_on_the_last_puzzle_names_that_topic(family, security_context):
+    _, client = family
+    test_id, row = spot(client), bank.spot_rows()['notSure']['3']
+    play(client, security_context, test_id, lambda q: 'wrong' if q['topic'] == row[4] else 'right')
+    plan = topics_of(security_context, test_id)
+    assert plan['topics'][4:7] == [row[4], row[4], bank.topics()[row[4]]['stepBack']] and plan['back'] == 1
+    assert results(client, test_id)['learnNext'] == bank.topics()[row[4]]['name']
+    grade, row = next((grade, row) for grade, row in bank.spot_rows()['notSure'].items() if bank.spot_question(row[9], 1)['element'] in WRONG)
+    again = spot(client, grade)
+    play(client, security_context, again, lambda q: 'wrong' if q['topic'] == row[9] else 'right')
+    done = results(client, again)
+    assert done['learnNext'] == bank.topics()[row[9]]['name'] == done['more']['topic']
 
 
 def test_going_back_moves_up_a_topic_that_is_waiting_and_skips_ones_already_asked():
@@ -309,8 +350,8 @@ def test_find_my_spot_with_nothing_missed_names_the_next_topic(family, security_
     done, last = results(client, test_id), bank.spot_rows()['notSure']['7'][-1]
     after = bank.next_topic(last)
     assert done['score'] == 10 and len(done['knows']) == 10 and done['learnNext'] == (after['name'] if after else None) and done['lesson'] is None
-    if not after:
-        assert done['game'] is None
+    # Even at the very end of the bank there is something to do next: a topic of the grade it did not ask about.
+    assert done['more']['topicId'] == after['id'] if after else bank.topics()[done['more']['topicId']]['grade'] == '7' and done['more']['topic'] not in done['knows']
     again = mutate(client, 'POST', '/api/practice/kid/tests', json={'kind': 'spot', 'grade': '7'}).json()['id']
     with security_context.db.transaction() as conn:
         assert [row[0] for row in conn.execute('SELECT set_number FROM practice_tests ORDER BY created_at,rowid')] == [1, 2] and again

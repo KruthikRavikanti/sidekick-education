@@ -35,16 +35,29 @@ def by_misses(rows):
     return sorted(count, key=lambda skill: (-count[skill], bank.skills()[skill]['order']))
 
 
+def _spot_topics(rows):
+    """What Find my spot says about each topic it asked: (known, to learn, unsure). A topic is only one to learn after a
+    second look: missed twice, or "I haven't learned this yet". One slip settles nothing."""
+    said = {}
+    for row in rows:
+        said.setdefault(row['topic_id'], []).append(row['result'])
+    learn = {topic for topic, how in said.items() if 'not_learned' in how or how.count('wrong') > 1}
+    known = {topic for topic, how in said.items() if set(how) == {'right'}}
+    return known, learn, set(said) - known - learn
+
+
 def outcome(test, rows):
     """What the ten answers say: {focus, missed, learnNext, knows}. `focus` is a skill id, or None at the very end of grade 7."""
     topics = bank.topics()
     missed = by_misses(rows)
     learn_next, knows = None, []
     if test['kind'] == 'spot':
-        off = {row['topic_id'] for row in rows if row['result'] != 'right'}
-        knows = sorted({row['topic_id'] for row in rows} - off, key=lambda topic: topics[topic]['order'])
-        if off:
-            learn_next = min(off, key=lambda topic: topics[topic]['order'])
+        known, learn, unsure = _spot_topics(rows)
+        knows = sorted(known, key=lambda topic: topics[topic]['order'])
+        if learn:
+            learn_next = min(learn, key=lambda topic: topics[topic]['order'])
+        elif rows[-1]['topic_id'] in unsure and [row['topic_id'] for row in rows].count(rows[-1]['topic_id']) == 1:
+            learn_next = rows[-1]['topic_id']   # the last puzzle was the first miss, with no room for a second look
         else:
             after = bank.next_topic(rows[-1]['topic_id'])
             learn_next = after['id'] if after else None
@@ -224,6 +237,18 @@ def findings(conn, kid_id, test_id):
         items.append(item(f'practice problem {index}', f'{test_id}:start{index}', check.plain(starter['problem']), '', check.plain(starter['answer']), [], True))
     return {'kid': {'grade': str(kid['grade']) if kid else ''}, 'page': {'title': 'Practice puzzles', 'subject': 'Math'}, 'items': items, 'private': private,
             'keys': {}, 'pending': {}, 'practice': True}
+
+
+def topic_to_practice(conn, kid_id, test):
+    """Ten puzzles to offer after Find my spot, so there is always something next: the topic to learn next, or once
+    everything asked was known, a topic of that grade the child has not practiced yet."""
+    topics, result = bank.topics(), decode(test['result_json'], {})
+    if result.get('learnNext') in topics:
+        return topics[result['learnNext']]
+    asked = {row['topic_id'] for row in answers(conn, test['id'])}
+    done = {row[0] for row in conn.execute("SELECT topic_id FROM practice_tests WHERE kid_id=? AND kind='topic' AND state='finished'", (kid_id,))}
+    mine = [topic for topic in topics.values() if topic['grade'] == test['grade']]
+    return next((topic for skip in (asked | done, done, set()) for topic in mine if topic['id'] not in skip), None)
 
 
 # ------------------------------------------------------------------ checking again

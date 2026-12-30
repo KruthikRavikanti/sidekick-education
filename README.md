@@ -183,7 +183,7 @@ The earlier check, practice and adult-review workflow is gone, along with its ro
 
 ## Practice puzzles
 
-A child with no homework to upload taps **Let's practice from our question bank** on their home, picks a grade and a topic, and gets 10 hands-on puzzles to drag, sort, match and build. It covers kindergarten to grade 7 math: 214 topics, 66 units and 10,188 questions. **Find my spot** asks 10 mixed puzzles and names the topic to learn next. A parent can send 10 puzzles on any unit from the **Tests** page. Kid screens say puzzles, never test or quiz, and never show right or wrong before the end.
+A child with no homework to upload taps **Let's practice from our question bank** on their home, picks a grade and a topic, and gets 10 hands-on puzzles to drag, sort, match and build. It covers kindergarten to grade 7 math: 214 topics, 66 units and 10,188 questions. **Find my spot** asks 10 mixed puzzles and names the topic to learn next. A miss is followed by a second puzzle on the same topic, and only two misses (or "I haven't learned this yet") step back to an easier one. A parent can send 10 puzzles on any unit from the **Tests** page. Kid screens say puzzles, never test or quiz, and never show right or wrong before the end.
 
 **It feeds what is already there.** A finished set counts for the child's skills like one upload (`backend/gap/reducer.py`). Each set has one **focus skill**, the one missed most: its game is offered on the results page and in Keep practicing, a guided lesson is made from a puzzle the child got wrong on it, and from the next day the home card says "Try {topic} again" until the skill no longer needs support (or, after those, needs checking again).
 
