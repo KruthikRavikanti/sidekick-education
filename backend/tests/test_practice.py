@@ -539,7 +539,7 @@ def test_a_parent_sends_a_unit_takes_it_back_and_sees_every_answer(family, secur
     assert parent(client, child, '?grade=K').json()['units'][0]['id'] == 'K-1' and parent(client, child, '?grade=9').status_code == 404
     sent = give(client, child, units[0]).json()['id']
     assert give(client, child, units[0]).json()['id'] == sent   # already waiting
-    assert parent(client, child).json()['units'][0]['sentTestId'] == sent
+    assert parent(client, child).json()['units'][0]['sentTestId'] == sent and [unit['answered'] for unit in parent(client, child).json()['units']] == [0] * len(units)
     for unit in units[1:5]:
         assert give(client, child, unit).status_code == 200
     full = give(client, child, 'K-1')
@@ -553,6 +553,13 @@ def test_a_parent_sends_a_unit_takes_it_back_and_sees_every_answer(family, secur
     assert client.get(f'/api/practice/kid/tests/{back}').json()['error'] == {'code': 'practice_taken_back', 'message': 'These puzzles were taken back.'}
     # The child's own puzzles and a parent's wait separately.
     begin(client)
+    # The parent can see how far a test is while the child is still at it.
+    half = cards['sent'][0]['id']
+    for position in (1, 2, 3):
+        assert mutate(client, 'POST', f'/api/practice/kid/tests/{half}/answers', json={'position': position, 'answer': None, 'notLearned': True}).status_code == 200
+    picker(client); unlock(client)
+    assert {unit['sentTestId']: unit['answered'] for unit in parent(client, child).json()['units'] if unit['sentTestId']}[half] == 3
+    select_child(client, child['id'])
     play(client, security_context, sent, lambda q: 'new' if q['order'] == 1 else 'right')
     done = results(client, sent)
     assert done['kind'] == 'unit' and done['score'] == 9 and done['more'] is None

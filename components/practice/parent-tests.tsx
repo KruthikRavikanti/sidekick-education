@@ -136,36 +136,66 @@ export function ParentPracticeTests({ kidId, test, onTest, onSkill, onGames }: {
 }) {
   const [data, setData] = useState<ParentTests | null>(null);
   const [grade, setGrade] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  // `unit`: the row the message is about. null is the page itself.
+  const [error, setError] = useState<{ unit: string | null; text: string } | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
+  // The unit whose test the child has started, while the parent decides about taking it back.
+  const [asking, setAsking] = useState<string | null>(null);
   const base = `/api/practice/parent/${encodeURIComponent(kidId)}/tests`;
 
   const load = useCallback(
     (signal?: AbortSignal) =>
       api<ParentTests>(`${base}${grade ? `?grade=${encodeURIComponent(grade)}` : ""}`, { signal }).then((next) => {
         if (!signal?.aborted) setData(next);
+        return next;
       }),
     [base, grade],
   );
   useEffect(() => {
     if (test) return;
     const request = new AbortController();
-    void load(request.signal).catch((caught) => {
-      if (!request.signal.aborted) setError(errorMessage(caught));
-    });
-    return () => request.abort();
+    const look = () =>
+      load(request.signal).then(
+        () => setError((now) => (now?.unit === null ? null : now)),
+        (caught) => {
+          if (!request.signal.aborted) setError((now) => now ?? { unit: null, text: errorMessage(caught) });
+        },
+      );
+    void look();
+    // A child may be answering right now, so how far they are keeps up by itself.
+    const timer = setInterval(() => {
+      if (document.visibilityState === "visible") void look();
+    }, 15000);
+    return () => {
+      request.abort();
+      clearInterval(timer);
+    };
   }, [load, test]);
 
-  async function act(unit: string, sent: string | null) {
+  async function act(unit: string, sent: string | null, sure = false) {
     if (busy) return;
     setBusy(unit);
     setError(null);
     try {
-      if (sent) await api(`${base}/${encodeURIComponent(sent)}/take-back`, { method: "POST" });
-      else await api(base, { method: "POST", body: { unitId: unit } });
+      if (!sent) await api(base, { method: "POST", body: { unitId: unit } });
+      else {
+        // Ask with the newest count: the child may have started since this page was opened.
+        const now = sure ? null : (await load()).units.find((item) => item.id === unit);
+        if (now && now.sentTestId !== sent) {
+          setBusy(null);   // finished meanwhile, and the list already says so
+          return;
+        }
+        if (now && now.answered > 0) {
+          setAsking(unit);
+          setBusy(null);
+          return;
+        }
+        await api(`${base}/${encodeURIComponent(sent)}/take-back`, { method: "POST" });
+      }
+      setAsking(null);
       await load();
     } catch (caught) {
-      setError(errorMessage(caught));
+      setError({ unit, text: errorMessage(caught) });
       await load().catch(() => undefined);   // the child may have just finished it
     }
     setBusy(null);
@@ -175,7 +205,7 @@ export function ParentPracticeTests({ kidId, test, onTest, onSkill, onGames }: {
   if (!data)
     return (
       <>
-        <FormError message={error} />
+        <FormError message={error?.text ?? null} />
         {error ? null : <p className="dashboard-loading" role="status">Gathering the little details…</p>}
       </>
     );
@@ -189,7 +219,6 @@ export function ParentPracticeTests({ kidId, test, onTest, onSkill, onGames }: {
           <p>Send {name} 10 puzzles on any unit.</p>
         </div>
       </section>
-      <FormError message={error} />
       <section className="px-panel">
         <label className="px-grade-pick">
           Units in{" "}
@@ -205,8 +234,8 @@ export function ParentPracticeTests({ kidId, test, onTest, onSkill, onGames }: {
                 <h3>{unit.name}</h3>
                 <p>{unit.topics.join(", ")}</p>
               </div>
-              {unit.sentTestId ? (
-                <span className="px-sent">Sent.{" "}
+              {unit.sentTestId && asking === unit.id ? null : unit.sentTestId ? (
+                <span className="px-sent">{unit.answered > 0 ? `${name} has done ${unit.answered} of 10.` : "Sent. Not started yet."}{" "}
                   <button type="button" disabled={busy !== null} aria-label={`Take back ${unit.name}`} onClick={() => void act(unit.id, unit.sentTestId)}>Take back</button>
                 </span>
               ) : (
@@ -214,6 +243,18 @@ export function ParentPracticeTests({ kidId, test, onTest, onSkill, onGames }: {
                   {busy === unit.id ? "Sending…" : "Send"}
                 </button>
               )}
+              {unit.sentTestId && asking === unit.id ? (
+                <div className="delete-confirmation px-take-back" role="alertdialog" aria-label={`Take back ${unit.name}`}>
+                  <p>{name} has already done {unit.answered} of 10. If you take it back, those answers won’t count. Take it back anyway?</p>
+                  <div className="form-actions">
+                    <button type="button" className="button danger" disabled={busy !== null} onClick={() => void act(unit.id, unit.sentTestId, true)}>
+                      {busy === unit.id ? "Taking it back…" : "Yes, take it back"}
+                    </button>
+                    <button type="button" className="text-button" disabled={busy !== null} onClick={() => setAsking(null)}>Let {name} finish</button>
+                  </div>
+                </div>
+              ) : null}
+              {error?.unit === unit.id ? <FormError message={error.text} /> : null}
             </li>
           ))}
         </ul>
