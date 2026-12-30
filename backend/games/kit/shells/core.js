@@ -108,7 +108,8 @@
   // the solo last round with { alt: [...] }, first-try streaks, and the finale.
   //   cfg: picks, pickKey, pickLabel, lines [pick line, play line], intro, playTaps, ear, host, hostLabel, bg, done,
   //        read(o, name, spec) -> r,  data(G) -> start state,  scene(X) -> { draw, point, miss, win, begin, picked },
-  //        say(G), ask(G), win(G), action(G), height(G), why(G), steps(G, slip), check(r, d), trap(r, d), ready(r, d), star(G, k)
+  //        say(G), ask(G), win(G), action(G), height(G), why(G), steps(G, slip), check(r, d), trap(r, d), ready(r, d), star(G, k), tell(G, d)
+  //   `why` is said whenever `trap` is true, so it must fit every stage that `trap` lets through. When it cannot, `tell` makes the line from what the child built.
   //   The state lives in X.d, a plain object kept on a hidden sprite, so check and trap read exactly what the scene wrote.
   var txt = function (x, y, s, size, fill, anchor, extra) { return '<text x="' + x + '" y="' + y + '" font-size="' + size + '" font-weight="700" text-anchor="' + (anchor || 'middle') + '" fill="' + (fill || (THEME ? THEME.ink : INK)) + '" font-family="' + (THEME ? 'Lexend,' : '') + 'Fredoka,sans-serif"' + (extra || '') + '>' + s + '</text>'; };
   // lay word chips out in rows: returns [{x, y, w}] for each word, centered rows between x0 and x1
@@ -309,6 +310,7 @@
           if (index === total - 1) X.sk.after(cfg.finale || 2200, function () { var n1 = tally.filter(function (v) { return v === true; }).length; X.say((cfg.done || 'All done!') + ' ' + n1 + ' of ' + total + ' first try.'); X.stage.burst(72, 6, ['🎉', '⭐', '✨']); X.sk.confetti(); });
         },
         onMiss: function () { if (!X || won) return; X.wave += 1; X.help = true; X.mark(false); sound('no'); X.feel('🤔'); X.host.shake(); if (hooks.miss) hooks.miss(); X.draw(); },
+        tell: function (stage) { var s = stage.get('state'); return cfg.tell && s ? cfg.tell(G, s.data) : null; },   // a line about what the child really built. It comes before `why`
         ready: function (stage) { var s = stage.get('state'); return !!(s && s.data.started && (cfg.ready ? cfg.ready(r, s.data) : s.data.moved)); }
       };
     };

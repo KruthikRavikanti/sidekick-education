@@ -67,7 +67,7 @@
             V.set(s); sign.set(d.n ? m + ' of ' + d.n : '0 tries', d.n ? side : '', 4.8);
           },
           point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null; return d.n < r.of ? [42, 114] : d.e > r.p ? [68, 114] : d.e < r.p ? [91, 114] : null; },
-          miss: function () { early = d.n < 100; X.say(d.n < 100 ? 'Only ' + d.n + ' tries? The line is still jumping around.' : d.e === 0.5 ? 'The line is not at a half. Look where it went flat.' : 'Close to the line, but not on it. ' + r.c[d.n] + ' ÷ ' + d.n + ' helps.'); fx.shake(st, 0.8); },
+          miss: function () { early = d.n < 100; X.say(d.n < 100 ? 'Only ' + d.n + ' tries? The line is still jumping around.' : d.e === 0.5 ? 'The line is not at a half. Look where it went flat.' : 'The line runs at another height. ' + r.c[d.n] + ' ÷ ' + d.n + ' helps.'); fx.shake(st, 0.8); },
           win: function () { fx.boom(st, 'spark', px(r.of * 0.8), yy(r.p), { n: 34, colors: [T.acc2, BALL, '#ffffff'] }); fx.punch(st, 60, yy(r.p), 1.08); X.say('Flat as the court. Trust the long run.'); }
         };
       }

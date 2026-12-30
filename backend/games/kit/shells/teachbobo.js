@@ -89,6 +89,8 @@
     room = ROOMS[spec.room] ? spec.room : 'nursery';
     // the first idea that he still has and that does not matter, and the first one that he lost and needs
     var extra = function (r, id) { return r.keys.filter(function (k) { return !(k in RULES[r.shape]) && id[k] !== null; })[0]; }, lost = function (r, id) { return r.keys.filter(function (k) { return k in RULES[r.shape] && id[k] === null; })[0]; };
+    // what he believes after eating these, and why that is not enough
+    var taught = function (r, fed) { var id = ideaOf(r, fed), l = lost(r, id), e = extra(r, id); return l ? 'One of those was not a ' + r.shape + '. Now he is mixed up!' : e ? 'All the ' + many(r.shape) + ' he saw ' + SAID(e, id[e], r.shape) + '. Show him a different one!' : null; };
     return K.build('teachbobo', spec, {
       picks: ['🎀', '🧢', '👑', '🎩', '🌼', '🦋'], pickKey: 'hats', pickLabel: 'Bobo wears this', lines: ['What does Bobo wear to school?', 'Tickle Bobo 3 times!'], intro: 'Pick something for Bobo to wear. Then tickle him!',
       host: '👾', hostLabel: 'Bobo', emoji: '👾', done: 'Bobo passed the whole school!', last: 'Last lesson. You are the teacher!', askSize: 4.500, cheerAt: [68, 58],
@@ -105,7 +107,8 @@
       ask: function (G) { var r = G.r, id = G.idea ? G.idea() : ideaOf(r, []), e = id && extra(r, id), l = id && lost(r, id); return G.solo ? 'Teach Bobo about ' + many(r.shape) + '!' : l ? 'Oh no. Now he is mixed up!' : e ? 'He thinks all ' + many(r.shape) + ' ' + SAID(e, id[e], r.shape) + '!' : 'Now he knows! Test him.'; },
       action: 'Test Bobo!',
       win: function (G) { var s = G.r.shape; return { triangle: 'A triangle has 3 straight sides and is closed. Color, size and turn do not matter!', square: 'A square has 4 sides, all the same. Color, size and turn do not matter!', rectangle: '4 sides and 4 square corners. So a square is a rectangle, too!', rhombus: '4 sides, all the same. So a square is a rhombus, too!', quadrilateral: 'A quadrilateral has 4 sides. Squares, kites and rectangles all do!' }[s]; },
-      why: function (G) { var r = G.r, id = ideaOf(r, r.trap), l = lost(r, id), e = extra(r, id); return l ? 'One of those was not a ' + r.shape + '. Now he is mixed up!' : 'All the ' + many(r.shape) + ' he saw ' + SAID(e, id[e], r.shape) + '. Show him a different one!'; },
+      tell: function (G, d) { return taught(G.r, d.fed); },
+      why: function (G) { return taught(G.r, G.r.trap); },
       how: function () { return ['Bobo is mixed up! Feed him one that looks different.', { at: 1, say: 'Pop! The gold ideas are the real rule.' }]; },
       lesson: function (G) { var r = G.r, id = ideaOf(r, []), all = r.keys.filter(function (k) { return !(k in RULES[r.shape]); }), a = ideaOf(r, r.feed.slice(0, 1)), gone = all.filter(function (k) { return a[k] === null; }), out = ['He saw just one. So he thinks they all ' + SAID(all[0], id[all[0]], r.shape) + '.', { at: 1, say: 'This one is a ' + r.shape + ', too. But ' + NOT(gone[0], id[gone[0]], r.shape) + (gone[1] ? ', and ' + NOT(gone[1], id[gone[1]], r.shape) : '') + '. Pop!' }]; if (r.feed.length > 1) out.push({ at: 2, say: 'Now only the real rule is left.' }); return out; },
       steps: function (G, slip) { return (slip ? G.r.trap : G.r.feed).map(function (i) { return { drag: 'card' + i, to: 'mouth' }; }); },

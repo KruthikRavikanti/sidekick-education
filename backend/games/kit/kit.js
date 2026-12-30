@@ -679,6 +679,8 @@
       this.feedback(this.canStop() ? 'Good trying. Fix it and try again, or finish here.' : 'Not yet. Take another look and try again.', 'try');
       this.stopButton.hidden = !this.canStop();
     } else {
+      // a reason must be about what this child made. `tell` looks at the stage; without a line from it, `say` is for the known slip only
+      if (typeof round.tell === 'function') { try { say = round.tell(stage, this.sk) || say; } catch (_) { /* a line must never break play */ } }
       this.feedback(say || 'Not yet. Look again and try something different.', 'try');
       if ((round.hints || []).length) this.hintButton.hidden = false;
     }

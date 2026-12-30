@@ -21,6 +21,8 @@
   } });
   var COL = ['#19c37d', '#ff8a3d', '#4d9dff', '#a77bf3', '#ff5d73', '#ffc928'], fmt = function (v) { return String(nice(v)); }, num = function (v) { return typeof v === 'number' && isFinite(v); };
   var cash = function (sg, v) { return sg === '$' ? '$' + (Math.abs(v % 1) > 1e-9 ? v.toFixed(2) : v) : fmt(v) + (sg || ''); };
+  // 10% alone is 0.1. It is 10% OF something that is not, so the lines about a slip always say of what: "10% of $12"
+  var share = function (r) { return r.W === 1 ? r.as : r.as + ' of ' + cash(r.sign, r.W); };
   // a battery lying down. fw: how wide the charge is. n: how many cells to mark
   var batt = function (x, y, w, h, fw, c, n, more) {
     var g = P.grad([P.light(c, 0.35), c, P.dark(c, 0.08)]), s = g.def + D.rect(x + w + 0.5, y + h * 0.3, 2.4, h * 0.4, INK, 0.9) + D.rect(x, y, w, h, '#ffffff', 2.2), i; s += D.rect(x + 1, y + 1, Math.max(0, Math.min(w, fw) - 2), h - 2, g.url, 1.5);
@@ -172,7 +174,7 @@
       is: function (o) { return num(o.base) && Array.isArray(o.of); },
       read: function (o, no) { var r = { base: o.base, W: o.unit || 1, of: o.of, as: o.as || o.of.join('/'), m: o.times || o.cut, cut: !!o.cut, off: !!o.off, sign: o.sign || '', step: o.step || 0.1, big: o.big || 1, trap: o.trap, end: o.end || '', each: o.each || (o.cut ? 'pieces' : 'times') }; r.ans = nice(r.W * r.of[0] / r.of[1]); if (!r.m || r.m > 6) no('needs `times` or `cut`, 1 to 6'); if (Math.abs(r.ans / r.step - Math.round(r.ans / r.step)) > 1e-6) no('the answer ' + r.ans + ' must be steps of `step`'); return r; },
       data: function () { return { n: 0, m: 1 }; }, say: function (r) { return 'Slide the converter to ' + r.as + '. Then set how many ' + r.each + '.'; }, action: 'Plug it in',
-      ask: function () { return 'Convert, then finish.'; }, win: function (r) { var t = nice(r.off ? r.base - r.ans : r.base + r.ans), o = JOBS.adapt.out(r, r.ans, r.m); return r.cut ? r.as + ' is ' + fmt(r.ans) + '. Then ' + fmt(t) + ' ÷ ' + r.m + ' = ' + fmt(o) + (/inch/.test(r.end) ? ' inches.' : /foot/.test(r.end) ? ' feet.' : '.') : r.as + ' of ' + cash(r.sign, r.base) + ' is ' + cash(r.sign, r.ans) + '. Then ' + r.m + ' × ' + cash(r.sign, t) + ' = ' + cash(r.sign, o) + '.'; }, why: function (r) { return r.as + ' is not ' + fmt(r.trap) + ' here. It is ' + r.of[0] + ' of ' + r.of[1] + ' equal parts of the strip.'; },
+      ask: function () { return 'Convert, then finish.'; }, win: function (r) { var t = nice(r.off ? r.base - r.ans : r.base + r.ans), o = JOBS.adapt.out(r, r.ans, r.m); return r.cut ? r.as + ' is ' + fmt(r.ans) + '. Then ' + fmt(t) + ' ÷ ' + r.m + ' = ' + fmt(o) + (/inch/.test(r.end) ? ' inches.' : /foot/.test(r.end) ? ' feet.' : '.') : r.as + ' of ' + cash(r.sign, r.base) + ' is ' + cash(r.sign, r.ans) + '. Then ' + r.m + ' × ' + cash(r.sign, t) + ' = ' + cash(r.sign, o) + '.'; }, why: function (r) { return share(r) + ' is not ' + cash(r.sign, r.trap) + '. It is ' + r.of[0] + ' of ' + r.of[1] + ' equal parts of the strip.'; },
       out: function (r, n, m) { var t = r.off ? r.base - n : r.base + n; return Math.round((r.cut ? t / m : t * m) * 1000) / 1000; },
       how: function (r) { return ['The strip is ' + cash(r.sign, r.W) + r.end + '. Slide to ' + r.as + ' of it.', { at: taps(r.ans, r.big, r.step, IDS).reduce(function (a, b) { return a + (b.times || 1); }, 0), say: r.as + ' is ' + cash(r.sign, r.ans) + '. Now ' + (r.cut ? 'cut it into ' + r.m + ' pieces.' : 'set ' + r.m + ' ' + r.each + '.') }]; },
       lesson: function (r) { var part = nice(r.W / r.of[1]), n = taps(r.ans, r.big, r.step, IDS).reduce(function (a, b) { return a + (b.times || 1); }, 0); return ['Cut the strip into ' + r.of[1] + ' equal parts. Each is ' + cash(r.sign, part) + '.', r.as + ' is ' + r.of[0] + ' of them: ' + cash(r.sign, r.ans) + '.', { at: n, say: 'That makes ' + cash(r.sign, nice(r.off ? r.base - r.ans : r.base + r.ans)) + '. Now ' + (r.cut ? 'cut it into ' + r.m + '.' : 'take it ' + r.m + ' times.') }]; },
@@ -196,7 +198,7 @@
             return s + big(94, 95, (r.cut ? 'each piece ' : 'total ') + (d.n ? cash(r.sign, out) : '?'), 6.4, INK, 'end');
           },
           point: function () { return d.n !== r.ans ? toward(nice(r.ans - d.n), r) : d.m < r.m ? [92, 74] : d.m > r.m ? [62, 74] : null; }, at: function () { return [50, 84]; }, seat: [10, 96],
-          miss: function () { return d.n === r.trap ? r.as + ' is not ' + cash(r.sign, r.trap) + ' here. Find ' + r.of[0] + ' of ' + r.of[1] + ' equal parts.' : d.n !== r.ans ? 'The converter is off. Find ' + r.as + ' on the strip.' : 'Good conversion! Now check how many ' + r.each + '.'; }
+          miss: function () { return d.n === r.trap ? share(r) + ' is not ' + cash(r.sign, r.trap) + '. Find ' + r.of[0] + ' of ' + r.of[1] + ' equal parts.' : d.n !== r.ans ? 'The converter is off. Find ' + r.as + ' on the strip.' : 'Good conversion! Now check how many ' + r.each + '.'; }
         };
       }
     }

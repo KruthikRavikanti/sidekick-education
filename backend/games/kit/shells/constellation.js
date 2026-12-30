@@ -280,7 +280,7 @@
             W.set(D.rect(15.4, 104, 17.6, 12, '#fffaf0', 3, 'stroke="' + XC + '" stroke-width="1"') + K.txt(24.2, 111.800, '× ' + d.m, 6.400, '#b96700') + K.txt(24.2, 121, 'times', 3.4, '#ffffff') + D.rect(67, 104, 17.6, 12, '#fffaf0', 3, 'stroke="#43c97e" stroke-width="1"') + K.txt(75.8, 111.800, '+ ' + d.p, 6.400, '#0c6b3d') + K.txt(75.8, 121, 'add', 3.4, '#ffffff'));
           },
           point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null; return d.p ? [63, 117] : d.m < r.k ? [CX(pull) + 5, Math.min(base + 2, topOf() + 9)] : d.m > r.k ? [11, 117] : null; },
-          miss: function () { look = true; X.say(d.m === 1 && d.p ? '+' + d.p + ' fits one beam. What about the others?' : 'Some towers do not match. Try another lens.'); X.later(5000, function () { look = false; X.say(X.askFor()); }); },
+          miss: function () { look = true; var fit = r.A.filter(function (a, i) { return a * d.m + d.p === r.B[i]; }).length; X.say(fit ? 'That lens fits ' + (fit === 1 ? 'one beam' : fit + ' beams') + '. What about the others?' : 'No tower matches yet. Try another lens.'); X.later(5000, function () { look = false; X.say(X.askFor()); }); },
           win: function () { X.say('Every beam fits. One rule for all!'); r.B.forEach(function (b, i) { X.sk.after(120 * i + 80, function () { fx.boom(st, 'spark', CX(i) + 1, base - b * u, { n: 14, colors: ['#ffe27a', '#ffffff'] }); }); }); }
         };
       }

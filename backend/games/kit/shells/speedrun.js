@@ -204,7 +204,7 @@
             V.set(s); if (!go) C.set('');
           },
           point: function () { if (go || !(X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null; return d.a !== r.v[0][1] ? [92, Y[0] + (d.a < r.v[0][1] ? 10 : 22)] : d.b !== r.v[1][1] ? [92, Y[1] + (d.b < r.v[1][1] ? 10 : 22)] : d.pick !== r.best ? [29, 116] : null; },
-          miss: function () { var cut = d.a === r.v[0][1] && d.b === r.v[1][1]; X.say(d.pick === r.best ? 'Maybe. Show the judges just 1 ' + r.w[0] + ' of each first.' : cut ? 'Look at the strip. ' + (r.min ? 'The shorter bar costs less.' : 'The longer bar goes further.') : 'You compared totals. Cut both down to 1 ' + r.w[0] + '.'); fx.shake(st, 0.8); X.later(6000, function () { X.say(X.askFor()); }); },
+          miss: function () { var cut = d.a === r.v[0][1] && d.b === r.v[1][1]; X.say(d.pick === r.best ? 'Maybe. Show the judges just 1 ' + r.w[0] + ' of each first.' : cut ? 'Look at the strip. ' + (r.min ? 'The shorter bar costs less.' : 'The longer bar goes further.') : 'Those are totals. Cut both down to 1 ' + r.w[0] + '.'); fx.shake(st, 0.8); X.later(6000, function () { X.say(X.askFor()); }); },
           win: function () { go = true; if (st.sprites.flag) st.sprites.flag.hide(); if (!r.min) drive(C, '<g transform="translate(0 0)">' + '</g>' + ride(r.rides[r.best === 'a' ? 0 : 1], 32, r.best === 'a' ? 88.500 : 96.700, 0.36, { driver: X.pick(), fire: true }), [[0, 0], [1, r.rate[r.best === 'a' ? 0 : 1] * u2 + 7]], 1500); fx.boom(st, 'star', 34, r.best === 'a' ? 32 : 56, { n: 26 }); return r.min ? 'Cheaper by the ' + r.w[0] + '. The uncle buys twelve.' : null; }
         };
       }
