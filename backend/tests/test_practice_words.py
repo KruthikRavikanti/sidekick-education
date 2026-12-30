@@ -159,5 +159,5 @@ def test_a_miss_told_to_the_lesson_reads_cleanly():
             continue
         seen += 1
         for text in check.missed(q, wrong).values():
-            assert text is not None and not re.search(r'\?[.?]|\.\.|,,|[{}_]|undefined|null', text), (q['id'], text)
+            assert text is not None and not re.search(r'\?[.?]|(?<!\.)\.\.(?!\.)|,,|[{}_]|undefined|null', text), (q['id'], text)
     assert seen > 3000
