@@ -216,6 +216,17 @@ async def http_error_handler(request, exc):
                        "This page could not be found." if exc.status_code == 404 else "The request could not be completed.", exc.status_code)
 
 
+# Said when a new photo from the same phone would be turned down in the same way. A screenshot of it opens.
+TOO_BIG_TO_OPEN = "This photo is too big to open. Take a screenshot of it, and upload the screenshot."
+
+
+def _check_size(image):
+    if image.width * image.height > MAX_PIXELS:
+        raise ExtractionError("invalid_image", TOO_BIG_TO_OPEN, 400)
+    if min(image.size) < 64:
+        raise ExtractionError("invalid_image", "This picture is too small to read. Choose a bigger one.", 400)
+
+
 def prepare_image(data: bytes, mime: str) -> bytes:
     if not data:
         raise ExtractionError("empty_file", "This photo didn’t open. Please choose another one.", 400)
@@ -229,16 +240,14 @@ def prepare_image(data: bytes, mime: str) -> bytes:
             with Image.open(io.BytesIO(data)) as image:
                 if image.format != MIME_FORMATS[mime] or getattr(image, "n_frames", 1) != 1:
                     raise ValueError
-                if image.width * image.height > MAX_PIXELS or min(image.size) < 64:
-                    raise ValueError
+                _check_size(image)
                 image.verify()
             with Image.open(io.BytesIO(data)) as image:
                 if image.width * image.height > FULL_SIZE_PIXELS:
                     image.draft("RGB", (image.width // 2, image.height // 2))   # a JPEG is opened at half its size; others are not
                 image.load()
                 # HEIF transformations may change dimensions during decoding.
-                if image.width * image.height > MAX_PIXELS or min(image.size) < 64:
-                    raise ValueError
+                _check_size(image)
                 if image.width * image.height > FULL_SIZE_PIXELS:
                     image = (image if image.mode == "RGB" else image.convert("RGB")).reduce(2)
                 normalized = ImageOps.exif_transpose(image).convert("RGB")
@@ -246,7 +255,9 @@ def prepare_image(data: bytes, mime: str) -> bytes:
                 out = io.BytesIO()
                 normalized.save(out, format="PNG")
                 return out.getvalue()
-    except (UnidentifiedImageError, OSError, ValueError, SyntaxError, RuntimeError, EOFError, Image.DecompressionBombError, Image.DecompressionBombWarning):
+    except (Image.DecompressionBombError, Image.DecompressionBombWarning):
+        raise ExtractionError("invalid_image", TOO_BIG_TO_OPEN, 400) from None
+    except (UnidentifiedImageError, OSError, ValueError, SyntaxError, RuntimeError, EOFError):
         raise ExtractionError("invalid_image", "This photo didn’t open. Try taking a new one.", 400) from None
 
 

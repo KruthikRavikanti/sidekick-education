@@ -244,6 +244,23 @@ def test_heif_rejects_bad_data_before_reader(kid_client, heif_photo, monkeypatch
     reader.assert_not_called()
 
 
+@pytest.mark.parametrize("path", ["/api/extract", "/api/images/preview"])
+def test_a_photo_that_cannot_be_used_says_what_would_help(kid_client, path):
+    def said(size, fmt="PNG", mime="image/png"):
+        output = io.BytesIO()
+        Image.new("1", size).save(output, fmt)
+        response = kid_client.post(path, files={"file": ("photo", output.getvalue(), mime)})
+        assert response.status_code == 400 and response.json()["error"]["code"] == "invalid_image"
+        return response.json()["error"]["message"]
+    # A new photo from the same phone would be just as big, so it is never told to take one.
+    for size in [(5712, 4400), (8064, 6048), (12000, 9000)]:
+        assert said(size) == "This photo is too big to open. Take a screenshot of it, and upload the screenshot."
+    assert said((40, 300)) == "This picture is too small to read. Choose a bigger one."
+    # One that is broken can be taken again.
+    broken = kid_client.post(path, files={"file": ("photo", b"not a photo", "image/png")})
+    assert broken.json()["error"]["message"] == "This photo didn’t open. Try taking a new one."
+
+
 def test_preview_bounds_chunked_body_before_multipart_parser(kid_client):
     response = kid_client.post("/api/images/preview", content=iter([b"x" * 600_000] * 20),
                                headers={"Content-Type": "multipart/form-data; boundary=sample"})
