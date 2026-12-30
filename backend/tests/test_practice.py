@@ -372,8 +372,9 @@ def test_a_miss_marks_the_skill_and_two_clean_days_close_it(family, security_con
     asked = sum(q['skill'] == SKILL for q in bank.practice_set(TOPIC, 1))
     assert skill['status'] == 'needs_support' and skill['basis'] == 'work'
     assert skill['practiceTests'] == [{'testId': first, 'at': clock.now(), 'right': 0, 'asked': asked, 'notLearned': 0}] and skill['practiceNoticed']['testId'] == first
-    others = {q['skill'] for q in bank.practice_set(TOPIC, 1)} - {SKILL}
-    assert all(skill_on_map(client, child, other)['status'] == 'on_track' for other in others)
+    others = [q['skill'] for q in bank.practice_set(TOPIC, 1) if q['skill'] != SKILL]
+    # One right answer is too little to call a skill on track.
+    assert others and all(skill_on_map(client, child, other)['status'] == ('on_track' if others.count(other) > 1 else 'unassessed') for other in others)
 
     select_child(client, child['id'])
     assert client.get('/api/practice/kid/home').json()['card'] == {'kind': 'start'}   # not on the same day
