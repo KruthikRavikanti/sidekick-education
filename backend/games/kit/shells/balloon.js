@@ -13,6 +13,8 @@
                                            that it does not move when the rope is let go: 5 sandbags. Two gusts, gust: [4, -7], have to be put together first.
                                            The trap is the height the load alone would give: here 8 (5 more balloons).
      trap: -2                              the height the known slip ends on
+     each: 0.5 (a game key)                every little balloon is +0.5, every sandbag −0.5, and the doors stand 0.5 apart. heat, bags, n, gust and trap are still
+                                           counted in things: heat: 3, bags: 5, op: '+', n: -5 shows as "−1 + (−2.5)"
 
    A miss plays out: the balloon knocks at the door it came to, and the one who lives there is in the bath. Every customer who got a parcel waves from the
    door for the rest of the game, and at the end the camera pulls back: the whole number line of doors is there. Teaching fades: round 1 says in words what
@@ -20,13 +22,13 @@
 
    Round keys: heat (little balloons) and bags (0 to 9 each: where the balloon starts), op ('+' or '−') and n (−9 to 9, not 0), or
                zero: true, or gust (one or two pushes from −9 to 9); trap; teach, ask, why, win, say, hint or hints, tag.
-   Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false), rounds (3 to 6), balloons (six emoji).
-   Keep every height from −10 to 10. To take sandbags out there must be enough of them in the basket. */
+   Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false), rounds (3 to 6), balloons (six emoji), each (0.5, 0.25, 0.2 or 0.1).
+   Keep every height from −10 to 10 doors. To take sandbags out there must be enough of them in the basket. */
 (function () {
   'use strict';
   var S = (typeof window !== 'undefined' ? window : globalThis).Sidekick; if (!S || !S.shell) return;
   var K = S.shell.kit, D = K.D, P = K.P, fx = K.fx, fail = K.fail, sound = K.sound;
-  var LV = 8, CX = 66, INK = '#2b1620', RED = '#d8432f', TEAL = '#0f7f86', GOLD = '#f6b73c', PLUM = '#6d2f45';   // LV: one door high
+  var LV = 8, CX = 66, EACH = 1, INK = '#2b1620', RED = '#d8432f', TEAL = '#0f7f86', GOLD = '#f6b73c', PLUM = '#6d2f45';   // LV: one door high
 
   K.look('balloon', { sound: 'pluck|-3', fx: 'thud', host: '🎈', sleek: { bg: ['#ffe4c4', '#ffb98f'], acc: RED, acc2: TEAL, light: true, pattern: 'none', crew: { skin: '#a9683f', hair: '#2a1a1c', style: 'cap', gear: 'glasses', top: '#f6b73c' } }, art: function (p) {
     var g = P.grad(['#2f8fa3', '#7cc8c4', '#ffe6b8', '#ffc58f', '#f59a72']), s = g.def + D.rect(0, 0, 100, p.T, g.url), i; s += P.glow(84, p.top + 34, 40, '#fff3c4', 0.85) + D.circ(84, p.top + 34, 7, '#fff6d8');
@@ -34,9 +36,12 @@
     return s;
   } });
 
+  // what one little balloon is worth, and so how far one door is from the next. show(3) is what the child reads: 3, or 1.5 when each is 0.5
+  var show = function (n) { var v = K.nice(Math.abs(n) * EACH); return (n < 0 ? '−' : '') + v; };
+
   /* ------------------------------------------------------------ the town: one door for every height, 0 is the street */
   var up = function (h) { return -h * LV; };
-  var plate = function (x, y, h, big) { var t = h < 0 ? '−' + -h : h; return D.rect(x - 5, y - 6.3, 10, 5.6, '#fff8ea', 1.2, 'stroke="' + (h > 0 ? TEAL : h < 0 ? '#a23a26' : '#b97a10') + '" stroke-width="' + (big ? 1.1 : 0.5) + '"') + K.txt(x, y - 1.9, t, 4.6, h > 0 ? '#0a5c62' : h < 0 ? '#8d2c1b' : '#8a5a08'); };
+  var plate = function (x, y, h, big) { var t = show(h); return D.rect(x - 5, y - 6.3, 10, 5.6, '#fff8ea', 1.2, 'stroke="' + (h > 0 ? TEAL : h < 0 ? '#a23a26' : '#b97a10') + '" stroke-width="' + (big ? 1.1 : 0.5) + '"') + K.txt(x, y - 1.9, t, t.length > 4 ? 3.8 : 4.6, h > 0 ? '#0a5c62' : h < 0 ? '#8d2c1b' : '#8a5a08'); };
   var door = function (y, h, open) {
     var c = h >= 0 ? ['#e2574c', '#1d8f94', '#f0a52b', '#5b7fc7'][(h * 3) % 4] : ['#8a4b2a', '#6f5a3a', '#7d3f3a'][-h % 3], a = 'M17.6 ' + (y - 0.1) + 'v-4.400a3.400 3.200 0 0 1 6.800 0v4.400z';
     return D.path(a, h >= 0 ? '#fffaf0' : '#d9b48c', 'stroke="' + (h >= 0 ? '#d8b98d' : '#5c2a26') + '" stroke-width="1"') + (open ? D.path('M18 ' + y + 'v-4.400a3 2.900 0 0 1 6 0v4.400z', '#ffe9a0') : D.path('M18.200 ' + y + 'v-4.300a2.800 2.700 0 0 1 5.600 0v4.300z', c) + D.circ(21, y - 4.4, 0.95, open ? '#ffe9a0' : '#cfe9ee') + D.circ(22.9, y - 2, 0.4, '#ffe08a'));
@@ -76,8 +81,8 @@
     return '<clipPath id="btenv"><path d="' + gore(1) + '"/></clipPath><radialGradient id="btshade" cx=".34" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#3a1030" stop-opacity=".42"/></radialGradient>' + hi.def
       + D.path(gore(1), c) + D.path(gore(0.78), w) + D.path(gore(0.54), c) + D.path(gore(0.26), w) + '<g clip-path="url(#btenv)">' + D.path('M-18 -15q18 7 36 0v-4.500q-18 7 -36 0z', GOLD) + D.path('M-18 -14.400q18 7 36 0M-18 -20q18 7 36 0', 'none', 'stroke="' + P.dark(c, 0.3) + '" stroke-width=".7"') + '</g>' + D.path(gore(1), 'url(#btshade)') + D.path('M-3.600 0h7.200l-.6 1.900h-6z', P.dark(c, 0.35));
   };
-  var little = function (x, y, r, c, tag) { return D.path('M' + x + ' ' + (y + r * 1.12) + 'l-' + r * 0.24 + ' ' + r * 0.32 + 'h' + r * 0.48 + 'z', P.dark(c, 0.2)) + D.oval(x, y, r * 0.93, r * 1.12, c) + D.oval(x + r * 0.2, y + r * 0.3, r * 0.62, r * 0.74, P.dark(c, 0.12), 'opacity=".5"') + D.oval(x - r * 0.34, y - r * 0.45, r * 0.24, r * 0.34, '#ffffff', 'opacity=".85"') + (tag ? K.txt(x, y + r * 0.42, '+1', r * 1.05, '#ffffff') : ''); };
-  var sack = function (x, y, s, tag) { return P.at(x, y, s, '<path d="M-1 -5.300q1 -.8 2 0l.5 1.500q2.700 1 2.900 4.600 .1 2.400 -1.600 2.600h-5.600q-1.700 -.2 -1.600 -2.600 .2 -3.600 2.900 -4.600z" fill="#c98f4e"/><path d="M.6 -3.700q3.700 .8 3.800 4.500 .1 2.400 -1.600 2.600h-2.600q3 -2.600 .4 -7.100z" fill="#8f5a2c" opacity=".45"/><path d="M-1.700 -3.700h3.400" stroke="#6b3a1c" stroke-width=".9" stroke-linecap="round"/><path d="M-3.300 .6q.4 -1.900 1.500 -2.700" stroke="#ffe3b5" stroke-width=".7" fill="none" stroke-linecap="round" opacity=".8"/>' + (tag ? K.txt(0, 2, '−1', 3.4, '#4a1c04') : '')); };
+  var little = function (x, y, r, c, tag) { return D.path('M' + x + ' ' + (y + r * 1.12) + 'l-' + r * 0.24 + ' ' + r * 0.32 + 'h' + r * 0.48 + 'z', P.dark(c, 0.2)) + D.oval(x, y, r * 0.93, r * 1.12, c) + D.oval(x + r * 0.2, y + r * 0.3, r * 0.62, r * 0.74, P.dark(c, 0.12), 'opacity=".5"') + D.oval(x - r * 0.34, y - r * 0.45, r * 0.24, r * 0.34, '#ffffff', 'opacity=".85"') + (tag ? K.txt(x, y + r * 0.42, '+' + show(1), r * (EACH === 1 ? 1.05 : 0.72), '#ffffff') : ''); };
+  var sack = function (x, y, s, tag) { return P.at(x, y, s, '<path d="M-1 -5.300q1 -.8 2 0l.5 1.500q2.700 1 2.900 4.600 .1 2.400 -1.600 2.600h-5.600q-1.700 -.2 -1.600 -2.600 .2 -3.600 2.900 -4.600z" fill="#c98f4e"/><path d="M.6 -3.700q3.700 .8 3.800 4.500 .1 2.400 -1.600 2.600h-2.600q3 -2.600 .4 -7.100z" fill="#8f5a2c" opacity=".45"/><path d="M-1.700 -3.700h3.400" stroke="#6b3a1c" stroke-width=".9" stroke-linecap="round"/><path d="M-3.300 .6q.4 -1.900 1.500 -2.700" stroke="#ffe3b5" stroke-width=".7" fill="none" stroke-linecap="round" opacity=".8"/>' + (tag ? K.txt(0, 2, show(-1), EACH === 1 ? 3.4 : 2.5, '#4a1c04') : '')); };
   var pilot = function (x, y, m, wave) { // stands in the basket, y is the rim
     var sk = '#a9683f', arm = m === 'yay' ? 'M-2.600 -3.600L-5 -8.400M2.600 -3.600L5 -8.400' : m === 'oh' ? 'M-2.600 -3.400L-4.200 -6.400M2.600 -3.400L4.200 -6.400' : 'M-2.600 -3.400L-3.900 -.4M2.600 -3.400L' + (wave ? '5 -7.600' : '3.900 -.4');
     return P.at(x, y, 1, D.path(arm, 'none', 'stroke="#f6b73c" stroke-width="1.700"') + D.path('M-3 1v-3q0 -2.600 3 -2.600t3 2.600v3z', '#f6b73c') + D.path('M2 -4.600q3 -1.200 4.800 .6 1.600 -.3 2.400 .8 -2.600 .9 -4 .1 -1.600 .4 -3.200 0z', RED) + D.rect(-2.500, -5.200, 5, 1.600, RED, 0.8) + D.oval(0, -7.700, 2.700, 2.900, sk) + D.path('M-2.900 -8q0 -3.300 2.900 -3.300t2.900 3.300q-2.900 -1 -5.800 0z', '#7a3b2a') + D.path('M-2.700 -9h5.400', 'none', 'stroke="#3a1a1a" stroke-width=".5"') + D.circ(-1.200, -9.300, 0.95, '#bfe9ee', 'stroke="#3a1a1a" stroke-width=".4"') + D.circ(1.200, -9.300, 0.95, '#bfe9ee', 'stroke="#3a1a1a" stroke-width=".4"')
@@ -94,8 +99,9 @@
   var lim = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
 
   S.shell.add('balloon', function (spec) {
-    var sgn = function (v) { return v < 0 ? '(−' + (-v) + ')' : String(v); }, neg = function (v) { return v < 0 ? '−' + (-v) : String(v); }, some = function (n, bag) { return n + (bag ? (n === 1 ? ' sandbag' : ' sandbags') : (n === 1 ? ' little balloon' : ' little balloons')); };
-    var push = function (v) { return (v > 0 ? 'up ' : 'down ') + Math.abs(v); }, load = function (G) { return CARGO[G.index % CARGO.length]; };
+    if (spec.each != null && [1, 0.5, 0.25, 0.2, 0.1].indexOf(spec.each) < 0) fail('balloon', '`each` is 0.5, 0.25, 0.2 or 0.1'); EACH = spec.each || 1;
+    var sgn = function (v) { return v < 0 ? '(' + show(v) + ')' : show(v); }, neg = show, worth = show(1), some = function (n, bag) { return n + (bag ? (n === 1 ? ' sandbag' : ' sandbags') : (n === 1 ? ' little balloon' : ' little balloons')); };
+    var push = function (v) { return (v > 0 ? 'up ' : 'down ') + show(Math.abs(v)); }, load = function (G) { return CARGO[G.index % CARGO.length]; };
     return K.build('balloon', spec, {
       picks: ['🎈', '🟣', '🟠', '🟢', '🔵', '🟡'], pickKey: 'balloons', pickLabel: 'Fly this balloon', lines: ['Pick your balloon!', 'Heat it up! Tap 3 times.'], intro: 'Pick a balloon. Heat it up!',
       hostLabel: 'The pilot', emoji: '🎈', done: 'Everything delivered!', last: 'Last parcel. It is a big one.', askSize: 4.1, height: 124, cheerAt: [66, 30], finale: 3600,
@@ -115,7 +121,7 @@
         return { kind: gust ? 'gust' + gust.length : o.zero ? 'zero' : key, heat: o.heat, bags: o.bags, from: from, zero: !!o.zero, gust: gust, sum: sum, op: o.op, n: o.n || 0, ans: ans, trap: o.trap, key: key, times: Math.abs(ans - from) };
       },
       data: function (G) { return { h: G.r.from, heat: G.r.heat, bags: G.r.bags }; },
-      say: function (G) { return G.r.gust ? 'Our customer is looking for a wallet. The wind must not move us. Load the opposite.' : G.r.zero ? 'Go back to 0, the street. You can only put things on.' : (/^bag/.test(G.r.key) ? 'A sandbag sinks us 1. A little balloon lifts us 1.' : 'A little balloon lifts us 1. A sandbag sinks us 1.') + ' Plus puts on. Minus takes off.'; },
+      say: function (G) { return G.r.gust ? 'Our customer is looking for a wallet. The wind must not move us. Load the opposite.' : G.r.zero ? 'Go back to 0, the street. You can only put things on.' : (/^bag/.test(G.r.key) ? 'A sandbag sinks us ' + worth + '. A little balloon lifts us ' + worth + '.' : 'A little balloon lifts us ' + worth + '. A sandbag sinks us ' + worth + '.') + ' Plus puts on. Minus takes off.'; },
       ask: function (G) {
         var r = G.r, how = { heatIn: 'Tie on ' + some(r.times), bagIn: 'Hang on ' + some(r.times, true), heatOut: 'Pull off ' + some(r.times), bagOut: 'Throw out ' + some(r.times, true) }[r.key];
         if (r.gust) return (r.gust.length > 1 ? 'Two gusts: ' + push(r.gust[0]) + ', then ' + push(r.gust[1]) + '.' : 'The wind will push us ' + push(r.sum) + '.') + (G.teach >= 2 ? ' ' + how + '!' : ' Stay\u00a0at\u00a0door\u00a0' + neg(r.from) + '!');
@@ -125,28 +131,28 @@
       // the example that opens the game: what to do, and what the parts are
       how: function (G) {
         var r = G.r, what = some(r.times, /bag/.test(r.key)), one = /bag/.test(r.key) ? 'sandbag' : 'little balloon', goes = r.ans > r.from ? 'lifts' : 'sinks'; what = what.charAt(0).toUpperCase() + what.slice(1);
-        if (r.gust) return ['The wind will push us ' + push(r.gust[0]) + '.', { at: 1, say: 'Each ' + one + ' pulls ' + (r.ans > r.from ? 'up' : 'down') + ' 1.' }];
-        if (r.zero) return ['A ' + one + ' ' + goes + ' us 1.', { at: 1, say: 'Stop at 0, the street.' }];
-        return [(r.op === '+' ? 'Plus puts on. ' : 'Minus takes off. ') + what + '.', { at: 1, say: r.op === '+' ? 'Each ' + one + ' ' + goes + ' us 1 door.' : (r.key === 'bagOut' ? 'Lighter! We go up 1 door.' : 'One less! We go down 1 door.') }];
+        if (r.gust) return ['The wind will push us ' + push(r.gust[0]) + '.', { at: 1, say: 'Each ' + one + ' pulls ' + (r.ans > r.from ? 'up' : 'down') + ' ' + worth + '.' }];
+        if (r.zero) return ['A ' + one + ' ' + goes + ' us ' + worth + '.', { at: 1, say: 'Stop at 0, the street.' }];
+        return [(r.op === '+' ? 'Plus puts on. ' : 'Minus takes off. ') + what + '.', { at: 1, say: r.op === '+' ? 'Each ' + one + ' ' + goes + ' us ' + (EACH === 1 ? '1 door.' : worth + '.') : r.key === 'bagOut' ? 'Lighter! We go up ' + (EACH === 1 ? '1 door.' : worth + '.') : 'One less! We go down ' + (EACH === 1 ? '1 door.' : worth + '.') }];
       },
       // what a tutor would say while the hand plays the same kind of round
       lesson: function (G) {
-        var r = G.r, n = r.times, rise = r.ans > r.from, bags = some(n, true), bal = some(n), end = { at: n, say: (rise ? 'Up ' : 'Down ') + n + ' from ' + neg(r.from) + ' is door ' + neg(r.ans) + '.' };
+        var r = G.r, k = r.times, n = show(k), rise = r.ans > r.from, bags = some(k, true), bal = some(k), end = { at: k, say: (rise ? 'Up ' : 'Down ') + n + ' from ' + neg(r.from) + ' is door ' + neg(r.ans) + '.' };
         if (r.gust) {
           var way = r.sum > 0 ? 'up' : 'down', back = r.sum > 0 ? 'down' : 'up', first = push(r.gust[0]), l = [];
           l.push(r.gust.length > 1 ? first.charAt(0).toUpperCase() + first.slice(1) + ', then ' + push(r.gust[1]) + '. Together: ' + way + ' ' + n + '.' : 'The wind goes ' + way + ' ' + n + '. We need ' + back + ' ' + n + ' to undo it.');
-          l.push({ at: 1, say: r.gust.length > 1 ? 'To undo it we need ' + back + ' ' + n + (r.sum > 0 ? ': sandbags.' : ': little balloons.') : (r.sum > 0 ? 'Each sandbag is 1 down.' : 'Each little balloon is 1 up.') });
-          l.push({ at: n, say: (r.sum > 0 ? n + ' up and ' + n + ' down' : n + ' down and ' + n + ' up') + ' make 0. We stay put!' }); return l;
+          l.push({ at: 1, say: r.gust.length > 1 ? 'To undo it we need ' + back + ' ' + n + (r.sum > 0 ? ': sandbags.' : ': little balloons.') : (r.sum > 0 ? 'Each sandbag is ' + worth + ' down.' : 'Each little balloon is ' + worth + ' up.') });
+          l.push({ at: k, say: (r.sum > 0 ? n + ' up and ' + n + ' down' : n + ' down and ' + n + ' up') + ' make 0. We stay put!' }); return l;
         }
-        if (r.zero) return ['We are ' + n + (rise ? ' under' : ' over') + ' the street. We need ' + (rise ? bal : bags) + '.', { at: n, say: neg(r.from) + ' and ' + (rise ? n : '−' + n) + ' are opposites. They make 0.' }];
-        if (r.key === 'bagIn') return ['Plus means put on. ' + sgn(r.n) + ' is ' + bags + '.', { at: 1, say: 'Sandbags are heavy. Each one sinks us 1.' }, end];
-        if (r.key === 'heatIn') return ['Plus means put on. ' + r.n + ' is ' + bal + '.', { at: 1, say: 'Each little balloon lifts us 1.' }, end];
-        if (r.key === 'bagOut') return ['Minus means take off. ' + sgn(r.n) + ' is ' + bags + '.', { at: 1, say: 'Lighter! Each bag we lose lifts us 1.' }, end];
-        return ['Minus means take off. ' + r.n + ' is ' + bal + '.', { at: 1, say: 'Each little balloon we lose sinks us 1.' }, end];
+        if (r.zero) return ['We are ' + n + (rise ? ' under' : ' over') + ' the street. We need ' + (rise ? bal : bags) + '.', { at: k, say: neg(r.from) + ' and ' + (rise ? n : '−' + n) + ' are opposites. They make 0.' }];
+        if (r.key === 'bagIn') return ['Plus means put on. ' + sgn(r.n) + ' is ' + bags + '.', { at: 1, say: 'Sandbags are heavy. Each one sinks us ' + worth + '.' }, end];
+        if (r.key === 'heatIn') return ['Plus means put on. ' + neg(r.n) + ' is ' + bal + '.', { at: 1, say: 'Each little balloon lifts us ' + worth + '.' }, end];
+        if (r.key === 'bagOut') return ['Minus means take off. ' + sgn(r.n) + ' is ' + bags + '.', { at: 1, say: 'Lighter! Each bag we lose lifts us ' + worth + '.' }, end];
+        return ['Minus means take off. ' + neg(r.n) + ' is ' + bal + '.', { at: 1, say: 'Each little balloon we lose sinks us ' + worth + '.' }, end];
       },
       win: function (G) {
         var r = G.r; if (r.gust) return 'Yes! ' + (r.gust.length > 1 ? r.gust.map(sgn).join(' + ') + ' = ' + neg(r.sum) + ', and ' : '') + neg(r.sum) + ' + ' + sgn(-r.sum) + ' = 0. We did not move.';
-        return r.zero ? 'Yes! ' + neg(r.from) + ' + ' + sgn(-r.from) + ' = 0.' : r.n < 0 ? 'Yes! ' + neg(r.from) + ' ' + r.op + ' ' + sgn(r.n) + ' is the same as ' + neg(r.from) + (r.op === '+' ? ' − ' : ' + ') + -r.n + '. It is ' + neg(r.ans) + '.' : 'Yes! ' + neg(r.from) + ' ' + r.op + ' ' + r.n + ' = ' + neg(r.ans) + '.';
+        return r.zero ? 'Yes! ' + neg(r.from) + ' + ' + sgn(-r.from) + ' = 0.' : r.n < 0 ? 'Yes! ' + neg(r.from) + ' ' + r.op + ' ' + sgn(r.n) + ' is the same as ' + neg(r.from) + (r.op === '+' ? ' − ' : ' + ') + neg(-r.n) + '. It is ' + neg(r.ans) + '.' : 'Yes! ' + neg(r.from) + ' ' + r.op + ' ' + neg(r.n) + ' = ' + neg(r.ans) + '.';
       },
       why: function (G) { var r = G.r; return r.gust ? (r.gust.length > 1 ? 'Put the two pushes together first. Then add the opposite: same size, other way.' : 'To undo a push, add its opposite: the same size, the other way.') : r.zero ? 'A number and its opposite make 0.' : r.key === 'bagOut' ? 'Taking away a negative is like adding. Throw out sandbags and you go UP.' : r.key === 'bagIn' ? 'Adding a negative takes you DOWN. Sandbags are heavy.' : r.key === 'heatOut' ? 'Taking away little balloons takes you DOWN.' : 'Adding little balloons takes you UP.'; },
       steps: function (G, slip) {
@@ -180,7 +186,7 @@
           if (d.h + dh > 10 || d.h + dh < -10 || (on ? n >= 18 : n < 1)) { sound('no'); X.say(on && n >= 18 ? 'The basket is full.' : dh > 0 ? 'That is as high as the town goes.' : 'Any lower and we are swimming.'); return; }
           if (bag) d.bags += on ? 1 : -1; else d.heat += on ? 1 : -1; d.h += dh; d.moved = d.h !== r.from; mood = r.gust ? 'idle' : dh > 0 ? 'yay' : 'oh'; sound(dh > 0 ? 'pop' : 'tick');
           if (!on) fling(bag, x, y); else { a = bag ? hook(d.bags - 1) : tie(d.heat - 1); fx.boom(st, 'spark', a[0], BY + a[1], { n: 7, colors: bag ? ['#ffe3b5', '#c98f4e'] : ['#ffffff', '#ffd9a8'] }); }
-          fx.note(st, 47, BY - 8, dh > 0 ? '+1' : '−1', dh > 0 ? '#ffffff' : '#ffe08a'); X.sk.after(20, function () { hop(r.gust ? (dh > 0 ? -1.2 : 1.2) : dh > 0 ? -3.4 : 3); });
+          fx.note(st, 47, BY - 8, dh > 0 ? '+' + worth : show(-1), dh > 0 ? '#ffffff' : '#ffe08a'); X.sk.after(20, function () { hop(r.gust ? (dh > 0 ? -1.2 : 1.2) : dh > 0 ? -3.4 : 3); });
         };
         // a sprite that lies in its place again after every drop
         var grab = function (id, z, w, h, label) {
@@ -194,7 +200,7 @@
         };
         st.zone({ id: 'sky', x: 0, y: 24, w: 100, h: 100, look: 'ghost', layout: 'free', label: 'Out in the open air', showLabel: false, accepts: 'load', z: 3, onDrop: function (sp) { drop(sp, 'sky'); } }).el.style.opacity = 0;
         st.zone({ id: 'basket', x: 47, y: 27, w: 52, h: BY - 2, look: 'ghost', layout: 'free', label: 'The balloon', showLabel: false, accepts: 'load', z: 3, onDrop: function (sp) { drop(sp, 'basket'); } }).el.style.opacity = 0;
-        var H = { bagIn: grab('bagIn', 12, 15, 14, 'A spare sandbag, −1. Drag it to the basket'), heatIn: grab('heatIn', 12, 15, 14, 'A spare little balloon, +1. Drag it to the basket'), bagOut: grab('bagOut', 13, 10, 11, 'A sandbag of ours, −1. Drag it over the side'), heatOut: grab('heatOut', 13, 10, 11, 'A little balloon of ours, +1. Pull it off') };
+        var H = { bagIn: grab('bagIn', 12, 15, 14, 'A spare sandbag, ' + show(-1) + '. Drag it to the basket'), heatIn: grab('heatIn', 12, 15, 14, 'A spare little balloon, +' + worth + '. Drag it to the basket'), bagOut: grab('bagOut', 13, 10, 11, 'A sandbag of ours, ' + show(-1) + '. Drag it over the side'), heatOut: grab('heatOut', 13, 10, 11, 'A little balloon of ours, +' + worth + '. Pull it off') };
 
         /* ---------- pictures */
         var tag = function (x, y, t, c) { return D.rect(x - 5.2, y - 3.4, 10.400, 6.400, '#fff8ea', 1.6, 'stroke="' + c + '" stroke-width=".8"') + K.txt(x, y + 1.500, t, 4.8, c); };
@@ -207,7 +213,7 @@
           // the basket: wicker, a leather rim
           s += D.path('M' + (CX - 11) + ' ' + (BY - 9.400) + 'h22l-1.600 9.400q-9.400 1.300 -18.800 0z', '#c0803f') + '<g stroke="#8a4f22" stroke-width=".55" fill="none" opacity=".75"><path d="M' + (CX - 10.6) + ' ' + (BY - 6.4) + 'q10.600 1.300 21.200 0M' + (CX - 10.2) + ' ' + (BY - 4.2) + 'q10.200 1.300 20.400 0M' + (CX - 9.8) + ' ' + (BY - 2) + 'q9.800 1.300 19.600 0"/>' + [-7, -3.5, 0, 3.5, 7].map(function (q) { return '<path d="M' + (CX + q) + ' ' + (BY - 9) + 'l' + -q * 0.1 + ' 9.500"/>'; }).join('') + '</g>' + D.path('M' + (CX + 4) + ' ' + (BY - 9.4) + 'h7l-1.600 9.400q-3 .5 -5.400 .6z', '#5c2a26', 'opacity=".25"') + D.rect(CX - 12, BY - 10.6, 24, 2.200, '#7a3b2a', 1.1) + D.rect(CX - 12, BY - 10.6, 24, 0.7, '#c98f6a', 0.35);
           if (X.step() === 2) { for (i = 0; i < Math.min(nb, 18); i++) { a = hook(i); if (i < 6) s += D.line(a[0], BY - 0.2, a[0], BY + a[1] - 4.6, '#5c2a26', 0.4); } for (i = 0; i < Math.min(nb - (live && canOff('bag') ? 1 : 0), 18); i++) { a = hook(i); s += sack(a[0], BY + a[1], 0.72); }
-            s += tag(CX + 19, BY - 5, nh ? '+' + nh : '0', '#c04a1c') + tag(CX + 19, BY + 6, nb ? '−' + nb : '0', '#7a3b14'); }
+            s += tag(CX + 19, BY - 5, nh ? '+' + show(nh) : '0', '#c04a1c') + tag(CX + 19, BY + 6, nb ? show(-nb) : '0', '#7a3b14'); }
           return '<g data-c="1" style="transform-origin:' + CX + 'px ' + (BY - 20) + 'px"><g class="k-bob">' + s + '</g></g>';
         };
         var canOff = function (what) { return only ? (what === 'bag' ? d.bags > r.bags : d.heat > r.heat) : what === 'bag' ? d.bags > 0 : d.heat > 0; };
@@ -218,10 +224,10 @@
           var s = '', marks = X.teach >= 1 || X.help || X.won() || shown, h, one = function (a, b, x, c, first) { var y1 = up(a) - 3, y2 = up(b) - 3; return D.path('M' + x + ' ' + y1 + 'Q' + (x + 6.5) + ' ' + (y1 + y2) / 2 + ' ' + (x + 0.6) + ' ' + y2, 'none', 'stroke="' + c + '" stroke-width="1.100"' + (first ? ' class="k-pop"' : '')) + D.poly([[x + 0.1, y2], [x + 3, y2 + (b > a ? 0.4 : -0.4)], [x + 1.8, y2 + (b > a ? 2.8 : -2.8)]], c); };
           var walk = function (a, b, x, c) { var q = b > a ? 1 : -1; for (h = a; h !== b; h += q) s += one(h, h + q, x, c, h + q === b); };
           if (r.gust) { if (!marks) return ''; var p = r.from; r.gust.forEach(function (g, i) { walk(p, p + g, 33.5 + i * 4.6, '#fff8ea'); p += g; }); var l = (shown ? shown.h0 : d.h) - r.from; if (l) walk(p, p + l, 33.5 + r.gust.length * 4.6, '#ffd23f'); return s; }
-          var n = shown ? shown.h : d.h; if (n === r.from) return ''; if (marks) { walk(r.from, n, 33.5, '#fff8ea'); if (scene !== 'home' && !X.won()) s += D.rect(40, up(n) + (n > r.from ? 1.4 : -11), 6.6, 5.400, '#fff8ea', 2.700) + K.txt(43.3, up(n) + (n > r.from ? 5.5 : -6.900), Math.abs(n - r.from), 4.2, n > r.from ? '#0a5c62' : '#8d2c1b'); } return s + D.rect(33.500, up(r.from) - 6.4, 11, 4.6, INK, 1.4, 'opacity=".78"') + K.txt(39, up(r.from) - 2.9, 'start', 3.4, '#fff8ea');
+          var n = shown ? shown.h : d.h; if (n === r.from) return ''; if (marks) { walk(r.from, n, 33.5, '#fff8ea'); if (scene !== 'home' && !X.won()) s += D.rect(40, up(n) + (n > r.from ? 1.4 : -11), 6.6, 5.400, '#fff8ea', 2.700) + K.txt(43.3, up(n) + (n > r.from ? 5.5 : -6.900), show(Math.abs(n - r.from)), 4.2, n > r.from ? '#0a5c62' : '#8d2c1b'); } return s + D.rect(33.500, up(r.from) - 6.4, 11, 4.6, INK, 1.4, 'opacity=".78"') + K.txt(39, up(r.from) - 2.9, 'start', 3.4, '#fff8ea');
         };
         var cloudy = function () { // the wind has a face and holds its breath
-          if (!r.gust || X.won() || loose !== false || !X.step()) return ''; var u = 0, dn = 0; return r.gust.map(function (g, i) { var y = g > 0 ? 95 - 14 * u++ : 34 + 14 * dn++, m = scene === 'blow' ? 'wow' : 'happy'; return '<g class="k-bob" style="animation-delay:' + i * -0.7 + 's">' + P.cloud(42, y + 1, 0.95, '#eef6fb') + P.face(40.4, y - 2.4, 0.78, m) + D.circ(38, y - 0.7, 0.8, '#ff9d8f', 'opacity=".6"') + D.circ(43, y - 0.7, 0.8, '#ff9d8f', 'opacity=".6"') + D.arrow(49.5, g > 0 ? y + 2 : y - 6, 49.5, g > 0 ? y - 6 : y + 2, TEAL, 1.2) + D.text(41, y + 6.6, 'wind ' + (g > 0 ? '+' : '−') + Math.abs(g), 4.2, '#0a5c62') + '</g>'; }).join('');
+          if (!r.gust || X.won() || loose !== false || !X.step()) return ''; var u = 0, dn = 0; return r.gust.map(function (g, i) { var y = g > 0 ? 95 - 14 * u++ : 34 + 14 * dn++, m = scene === 'blow' ? 'wow' : 'happy'; return '<g class="k-bob" style="animation-delay:' + i * -0.7 + 's">' + P.cloud(42, y + 1, 0.95, '#eef6fb') + P.face(40.4, y - 2.4, 0.78, m) + D.circ(38, y - 0.7, 0.8, '#ff9d8f', 'opacity=".6"') + D.circ(43, y - 0.7, 0.8, '#ff9d8f', 'opacity=".6"') + D.arrow(49.5, g > 0 ? y + 2 : y - 6, 49.5, g > 0 ? y - 6 : y + 2, TEAL, 1.2) + D.text(41, y + 6.6, 'wind ' + (g > 0 ? '+' : '−') + show(Math.abs(g)), 4.2, '#0a5c62') + '</g>'; }).join('');
         };
         var plankTo = function () { return D.poly([[31, BY - 0.3], [CX - 10, BY - 0.3], [CX - 10, BY + 1.2], [31, BY + 1.2]], '#b5773f', 'stroke="#5c2a26" stroke-width=".4"') + [36, 41, 46, 51].map(function (x) { return D.line(x, BY - 0.2, x, BY + 1.1, '#5c2a26', 0.4); }).join(''); };
         var deck = function () { // the supply shelf at the bottom: spare sandbags on the left, spare little balloons on the right

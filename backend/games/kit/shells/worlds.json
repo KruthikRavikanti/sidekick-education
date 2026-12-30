@@ -510,7 +510,8 @@
   ],
   "numbers": [
    "negatives",
-   "to-10"
+   "to-10",
+   "decimals"
   ],
   "places": [
    "sky",
@@ -535,9 +536,9 @@
    "wind cloud",
    "parcel"
   ],
-  "shows": "A little balloon is +1, a sandbag is −1: throwing out a −1 lifts the balloon just like adding a +1.",
+  "shows": "A little balloon is +1, a sandbag is −1: throwing out a −1 lifts the balloon just like adding a +1. With `each: 0.5` they are worth half as much, and the doors stand 0.5 apart.",
   "bestFor": "adding and subtracting negative numbers, and opposites that make 0",
-  "notFor": "heights outside −10 to 10, fractions, decimals, multiplying or dividing negatives",
+  "notFor": "heights outside −10 to 10 doors, fractions, decimals that are not steps of 0.5, 0.25, 0.2 or 0.1, multiplying or dividing negatives",
   "swap": {
    "numbers": true,
    "story": true,
@@ -567,7 +568,8 @@
     ],
     "numbers": [
      "negatives",
-     "to-10"
+     "to-10",
+     "decimals"
     ]
    },
    "zero": {
@@ -10265,8 +10267,7 @@
   "numbers": [
    "decimals",
    "to-100",
-   "to-1000",
-   "none"
+   "to-1000"
   ],
   "places": [
    "sports-field",
@@ -10292,7 +10293,7 @@
    "cup",
    "lever"
   ],
-  "shows": "After a few tries the share of makes jumps about, after hundreds it settles, and streaks are normal.",
+  "shows": "After a few tries the share of makes jumps about, after hundreds it settles close to the chance, and hardly ever right on it.",
   "bestFor": "long run chance, expected results, fair or fishy data, and designing simulations",
   "notFor": "exact sample spaces, tree diagrams, chances that are not steps of 0.05 or 0.1",
   "swap": {
@@ -10422,25 +10423,32 @@
      "decimals"
     ]
    },
-   "fake": {
-    "does": "Find the longest streak in two or three lists of 24 coin flips, then stamp the made-up one.",
+   "report": {
+    "does": "Two or three robots hand in how often they scored. Fill crates with the number to expect, chance times tries, then stamp the report that luck cannot explain. A die works too: p is [2, 6].",
     "keys": [
      "kind",
-     "sheets",
-     "names"
+     "p",
+     "of",
+     "says",
+     "names",
+     "what"
     ],
     "actions": [
+     "add-one",
+     "drag",
      "find"
     ],
     "models": [
-     "chance-model"
+     "chance-model",
+     "bar-model"
     ],
     "topics": [
      "probability",
-     "statistics"
+     "proportions"
     ],
     "numbers": [
-     "none"
+     "decimals",
+     "to-1000"
     ]
    }
   }
@@ -20298,11 +20306,11 @@
      "name",
      "vals",
      "trap",
-      "text"
+     "text"
     ],
     "actions": [
      "drag",
-      "swipe",
+     "swipe",
      "match"
     ],
     "models": [

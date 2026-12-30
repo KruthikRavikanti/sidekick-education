@@ -126,6 +126,7 @@
         if (r.kind === 'story') { if (slip && r.trap === 'cut') return [{ tap: 'cut' }].concat(r.start ? [{ tap: 'less', times: 2 * r.start - r.ans }] : [{ tap: 'more', times: r.ans }]); n = (slip ? r.trap : r.ans) - r.start; return [{ tap: n > 0 ? 'more' : 'less', times: Math.abs(n) }]; }
         return [{ tap: 'more', times: slip ? r.trap : r.ans }];
       },
+      tell: function (G, d) { var f = G.r.f; if (G.r.kind !== 'crown') return null; return f[0][1] * d.a === f[1][1] * d.b ? 'The pieces are the same size now. Who has more of them?' : f[0][0] * d.a === f[1][0] * d.b ? 'Both have the same number of pieces now. Whose pieces are bigger?' : null; },
       check: function (r, d) { return r.kind === 'crown' ? d.w === r.ans && (r.f[0][1] * d.a === r.f[1][1] * d.b || r.f[0][0] * d.a === r.f[1][0] * d.b) : r.kind === 'fair' ? d.s === 5 && d.w === r.ans : r.kind === 'story' ? d.n === r.ans * d.k : d.n === r.ans; },
       trap: function (r, d) { return r.kind === 'crown' ? d.w === r.trap : r.kind === 'fair' ? d.w === r.ans && d.s !== 5 : r.kind === 'story' ? (r.trap === 'cut' ? d.k === 2 && d.n === r.ans : d.k === 1 && d.n === r.trap) : d.n === r.trap; },
       ready: function (r, d) { return r.kind === 'crown' || r.kind === 'fair' ? d.w >= 0 : d.moved; },

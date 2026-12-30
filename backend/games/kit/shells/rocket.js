@@ -253,22 +253,19 @@
         ready: function (stage) { var g = stage.get('gauge'); return !!g && (fill ? g.data.v !== r.from : g.data.guess !== start); }
       };
     }
-    var used = [], last = rounds.length - 1, made = rounds.map(function (o, i) {
-      var solo = i === last, pick = solo && Array.isArray(o.alt) && o.alt.length ? S.pick(o.alt) : o;
-      if (solo && Array.isArray(o.alt)) o.alt.forEach(function (v, k) { read(v, 'the last round, variant ' + (k + 1)); });
-      used[i] = pick; return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
-    });
+    var last = rounds.length - 1; (rounds[last].alt || []).forEach(function (v, k) { read(v, 'the last round, variant ' + (k + 1)); });
+    var used = K.deal(spec, [function (o) { var r = read(o, 'a lesson'); return r.job + (r.from ? 'more' : '') + str(o.show); }, function (o) { return read(o, 'a lesson').job; }]).rounds, made = used.map(function (o, i) { return build(o, i, i === last, i === last ? 'the last round' : 'round ' + (i + 1)); });
     // a sister round for a lesson: the same job with other digits. A zero stays a zero and a full tank stays full, because that is the thing to learn
-    var demo = function (i) {
+    var demo = function (i, easy) {
       var o = used[i], r = read(o, 'a lesson'), n = { hints: ['Look at one tank at a time.'], show: o.show }, k, f, best = null, other = function (v) { return +split(v).map(function (d) { return d ? (d + 1) % 9 + 1 : 0; }).join(''); };
       var taken = function (v) { return used.concat(rounds, rounds[last].alt || []).some(function (q) { return (q.fill != null ? q.fill : q.read != null ? q.read : (q.boost || [])[0]) === v; }); }, trapFor = function (a, b) { return [a + 1, a - 1, a + 2].filter(function (t) { return t >= 0 && t <= MAX && t !== b; })[0]; };
       if (r.job === 'boost') { for (k = 0; k < 8 && best == null; k++) { f = r.from % unit(0) + (1 + (i * 3 + 2 + k) % 8) * unit(0); if (!taken(f) && f + r.change >= unit(0) && f + r.change <= MAX) best = f; } if (best != null) { n.boost = [best, r.change]; n.trap = trapFor(best + r.change, best); } }
       else if (r.job === 'read') { best = other(r.ans); for (k = 0; k < 6 && taken(best); k++) best = other(best); n.read = best; n.trap = trapFor(best, best); }
       else if (r.from) { best = r.from + 110; if (best + r.ans - r.from <= MAX) { n.from = best; n.fill = r.ans + 110; n.trap = trapFor(n.fill, best); } else best = null; }
       else { best = other(r.ans); for (k = 0; k < 6 && taken(best); k++) best = other(best); n.fill = best; n.trap = trapFor(best, 0); }
-      var D = build(best == null ? Object.assign({}, o, { say: '' }) : n, Math.min(i, last - 1), false, 'a lesson', true); D.same = best == null; return D;
+      if (best == null && easy) return null; var D = build(best == null ? Object.assign({}, o, { say: '' }) : n, Math.min(i, last - 1), false, 'a lesson', true); D.same = best == null; D.from = best == null ? o : n; return D;
     };
-    return { demo: demo, title: spec.title, emoji: spec.emoji || '🚀', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🏆', rounds: made };
+    return { used: used, demo: demo, title: spec.title, emoji: spec.emoji || '🚀', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🏆', rounds: made };
   }
   /* ------------------------------------------------------------------ the fuel yard
      When every round is about whole tens (`tens: 14`, or a `boost` of 10 to 90 either way), there are no pumps and no arrows. The rocket stands at a

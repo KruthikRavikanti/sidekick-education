@@ -182,7 +182,7 @@
               s += D.rect(10, 80, 80, 25.6, '#3d5a68', 4) + D.rect(10, 79, 80, 25.6, '#7f9fae', 4) + D.rect(13, 82, 74, 19.5, '#eaf6fa', 2.5) + P.gear(10.5, 102, 4, GOLD, 'class="k-spin"') + P.gear(89.5, 102, 4, GOLD, 'class="k-spin"') + pair(50 - shoeUp() / 2, 98, shoeUp(), d.i) + D.path('M' + (50 - shoeUp() / 2) + ' 100h' + shoeUp(), 'none', 'stroke="#e2574c" stroke-width=".7"') + (r.names ? sign(26, 80.6, 24, '1 ' + nm, WINE, 4.4) : '');
               return s; },
             place: function () {}, point: function () { return d.i < r.ans ? [78, 121] : d.i > r.ans ? [30, 121] : null; },
-            miss: function () { var up = r.ans > r.from; return r.names ? (up ? 'The number got smaller. Try a smaller unit!' : 'The number got bigger. Try a bigger unit!') : d.i === r.from ? 'That is the shoe you had!' : (r.fit[d.i] < r.goal ? 'Big shoes! Only ' + r.fit[d.i] + ' fit. Try smaller ones.' : 'Tiny shoes! ' + r.fit[d.i] + ' of them fit. Try bigger ones.'); }
+            miss: function () { var up = r.ans > r.from; return r.names ? (d.i === r.from ? 'That is the same unit as before!' : up ? 'The number got smaller. Try a smaller unit!' : 'The number got bigger. Try a bigger unit!') : d.i === r.from ? 'That is the shoe you had!' : (r.fit[d.i] < r.goal ? 'Big shoes! Only ' + r.fit[d.i] + ' fit. Try smaller ones.' : 'Tiny shoes! ' + r.fit[d.i] + ' of them fit. Try bigger ones.'); }
           };
         }
         /* ---------- an inch, a foot, a meter: made to size next to a child */

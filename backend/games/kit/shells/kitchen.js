@@ -117,13 +117,13 @@
     // one order sentence per dish
     var rounds = Array.isArray(spec.rounds) ? spec.rounds : [], per = function (o, i) { return o && o.ask && typeof o.ask === 'object' ? Object.assign({}, o, { ask: str(o.ask[menu[i % menu.length]]) }) : o; };
     rounds = rounds.map(function (o, i) { return o && Array.isArray(o.alt) ? Object.assign({}, o, { alt: o.alt.map(function (q) { return per(q, i); }) }) : per(o, i); });
-    var full = Object.assign({}, spec, { rounds: rounds }), def = K.build('kitchen', full, cfg), own = def.demo, last = rounds.length - 1, flat = rounds.slice(0, last).concat((rounds[last] || {}).alt || [rounds[last]]), key = function (a, b, n) { return a + '/' + b + '/' + n; };
+    var full = Object.assign({}, spec, { rounds: rounds }), def = K.build('kitchen', full, cfg), own = def.demo, last = rounds.length - 1; rounds = full.rounds; var flat = rounds.slice(0, last).concat((rounds[last] || {}).alt || [rounds[last]]), key = function (a, b, n) { return a + '/' + b + '/' + n; };
     var asked = flat.map(function (o) { return o && o.order ? key(o.order[0], o.order[1], o.parts) : ''; });
     // the order of a lesson: the same dish, other numbers that this game does not ask
     def.demo = function (i, easy) {
       var o = i < last ? rounds[i] : flat[flat.length - 1], many = !easy && o.order && o.order[0] > 1, list = !o.order || (o.parts / o.order[1]) % 1 ? [] : many ? [[2, 3, 6], [3, 4, 8], [2, 3, 9], [2, 5, 10], [2, 4, 8]] : [[1, 2, 6], [1, 3, 9], [1, 4, 8], [1, 2, 4], [1, 2, 10]];
       var v = list.filter(function (q) { return asked.indexOf(key(q[0], q[1], q[2])) < 0; })[0]; if (!v) { M.spot = i; return own(i, easy); }
-      var c = v[0] * v[2] / v[1], q = { order: [v[0], v[1]], parts: v[2], ans: c, trap: c === v[2] - 1 ? c - 1 : c + 1, spot: i, hint: 'Cover the same amount.' }; return K.build('kitchen', Object.assign({}, full, { rounds: [q, q, q], snacks: spec.snacks }), cfg).demo(0, easy);
+      var c = v[0] * v[2] / v[1], q = { order: [v[0], v[1]], parts: v[2], ans: c, trap: c === v[2] - 1 ? c - 1 : c + 1, spot: i, hint: 'Cover the same amount.' }; return K.build('kitchen', Object.assign({}, full, { rounds: [q, q, q], example: q, snacks: spec.snacks }), cfg).demo(0, easy);
     };
     return def;
   });

@@ -49,7 +49,7 @@ function GameContent({ runId, fromUpload }: { runId: string; fromUpload?: string
     if (!run || !signal || signal.aborted) return;
     if (message.type === "done") {
       // Offer the next step here. Which other game to suggest comes from the practice list;
-      // if that cannot be read, playing again and going home still work.
+      // if that cannot be read, playing one more and going home still work.
       let other: NextGame | null = null;
       try {
         const practice = await loadPractice(signal);
@@ -136,7 +136,7 @@ function GameContent({ runId, fromUpload }: { runId: string; fromUpload?: string
                     disabled={starting}
                     onClick={() => void playNext(run.targetSkill.id)}
                   >
-                    Play again
+                    Play one more
                   </button>
                   {next.other ? (
                     <button

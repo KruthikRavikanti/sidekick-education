@@ -92,7 +92,7 @@
     };
     var game = K.build('golf', spec, cfg), r0 = rounds0(spec);
     // the example before round 1 (and its lesson) is another hole of the same kind, so round 1 is still the child's own
-    if (r0) { var ex = K.build('golf', Object.assign({}, spec, { play: false, rounds: [spec.rounds[0], r0].concat(spec.rounds.slice(-1)) }), cfg), was = game.demo; game.demo = function (i, easy) { return i === 0 ? ex.demo(0, true) : was(i, easy); }; }
+    if (r0) { var ex = K.build('golf', Object.assign({}, spec, { play: false, rounds: [spec.rounds[0], r0].concat(spec.rounds.slice(-1)), example: r0 }), cfg), was = game.demo; game.demo = function (i, easy) { return i === 0 ? ex.demo(0, true) : was(i, easy); }; }
     return game;
   }
   var rounds0 = function (spec) { var o = spec.rounds && spec.rounds[0], a = o && (o.aim === 30 ? 60 : 30); return o && o.hole === 'hills' ? { aim: a, trap: 180 - a, hole: 'hills' } : null; };
@@ -221,7 +221,7 @@
     var rounds = Array.isArray(spec.rounds) ? spec.rounds : [];
     if (rounds.some(function (o) { return o.hole || (Array.isArray(o.alt) && o.alt.some(function (x) { return x.hole; })); })) return course(spec);
     if (rounds.length < 3 || rounds.length > 6) fail('golf', 'needs 3 to 6 rounds, got ' + rounds.length);
-    var total = rounds.length, tally = [], used = [], ball = 0;
+    var total = rounds.length, tally = [], ball = 0;
     var BALLS = ['#ffffff', '#ffd45c', '#ff8a5c', '#7fd3ff', '#c5a3ff', '#ff9ecb'];
     var five = function (v) { return typeof v === 'number' && v % 5 === 0; };
 
@@ -241,7 +241,7 @@
     }
     // demo: the same kind of round for the example that opens the game and for "Let's do one together". Nothing in it is counted
     function build(o, index, solo, name, demo) {
-      var r = read(o, name), onDone = null, onMissed = null, again = false, me = null; if (!demo) used[index] = o;
+      var r = read(o, name), onDone = null, onMissed = null, again = false, me = null;
       var teach = solo ? 0 : (o.teach == null ? (index === 0 ? 2 : index === 1 ? 1 : 0) : +o.teach);
       var gate0 = !demo && index === 0 && !solo && spec.play !== false, twoRows = index >= 2;
       var hints = solo ? [] : (Array.isArray(o.hints) ? o.hints : o.hint ? [o.hint] : Array.isArray(spec.hints) ? spec.hints : spec.hint ? [spec.hint] : []);
@@ -344,18 +344,13 @@
       };
       return me;
     }
-    var last = rounds.length - 1, made = rounds.map(function (o, i) {
-      var solo = i === last, pick = solo && Array.isArray(o.alt) && o.alt.length ? S.pick(o.alt) : o;
-      if (solo && Array.isArray(o.alt)) o.alt.forEach(function (x, k) { read(x, 'the last round, variant ' + (k + 1)); });
-      return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
-    });
+    var last = rounds.length - 1; (rounds[last].alt || []).forEach(function (x, k) { read(x, 'the last round, variant ' + (k + 1)); });
+    var T = K.deal(spec, [function (o) { return !!o.turn + '' + (o.aim > 90); }, function (o) { return '' + !!o.turn; }]), made = T.rounds.map(function (o, i) { return build(o, i, i === last, i === last ? 'the last round' : 'round ' + (i + 1)); });
     // a sister round for the lesson: the same kind of question, or else the round itself
     var sister = function (i, easy) {
-      var mine = used[i], pool = rounds.slice(0, i).reverse().concat((rounds[last].alt || []).filter(function (o) { return used.indexOf(o) < 0; }), rounds.slice(i + 1, last)); if (easy) pool = (rounds[last].alt || []).filter(function (o) { return used.indexOf(o) < 0; }).sort(function (a, b) { var w = function (o) { return o.turn ? o.turn[0] + o.turn[1] : Math.abs(o.aim - 70); }; return w(a) - w(b); }).concat(rounds.slice(i + 1, last), pool);   // the example at the start: a small one that the game will not ask
-      var by = function (f) { return pool.filter(function (o) { return f(o) === f(mine); })[0]; };
-      var o = by(function (o) { return !!o.turn + '' + (o.aim > 90); }) || by(function (o) { return !!o.turn; }) || mine, D = build(Object.assign({}, o, { teach: 2 }), Math.min(i, last - 1), false, 'a lesson', true); D.same = o === mine; return D;
+      return K.sister(T, i, easy, function (o, show) { return build(show ? Object.assign({}, o, { teach: 2 }) : o, Math.min(i, last - 1), false, 'a lesson', !!show); });
     };
-    return { demo: sister, title: spec.title, emoji: spec.emoji || '⛳', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '⛳', rounds: made };
+    return { used: T.rounds, demo: sister, title: spec.title, emoji: spec.emoji || '⛳', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '⛳', rounds: made };
   }
   S.shell.add('golf', golf);
 })();

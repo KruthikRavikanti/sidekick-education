@@ -56,7 +56,7 @@
   function shapes(spec) {
     var rounds = Array.isArray(spec.rounds) ? spec.rounds : [];
     if (rounds.length < 3 || rounds.length > 6) fail('shapes', 'needs 3 to 6 rounds, got ' + rounds.length);
-    var total = rounds.length, tally = [], used = [], band = 0, BANDS = ['#e2543f', '#f6b93b', '#3f93d2', '#3fb66b', '#8a5bd6', '#ff7eb6'];
+    var total = rounds.length, tally = [], band = 0, BANDS = ['#e2543f', '#f6b93b', '#3f93d2', '#3fb66b', '#8a5bd6', '#ff7eb6'];
     var pegsOk = function (list) { return Array.isArray(list) && list.length >= 3 && list.length <= 8 && list.every(function (p) { return Array.isArray(p) && p[0] % 1 === 0 && p[1] % 1 === 0 && p[0] >= 0 && p[0] < COLS && p[1] >= 0 && p[1] < ROWS; }) && new Set(list.map(String)).size === list.length; };
     var idOf = function (p) { return 'peg' + (p[1] * COLS + p[0] + 1); };
 
@@ -82,7 +82,7 @@
     }
     // demo: the same kind of round for the example that opens the game and for "Let's do one together". Nothing in it is counted
     function build(o, index, solo, name, demo) {
-      var r = read(o, name), w = r.want, onDone = null, onMissed = null, again = false, begun = false, me = null; if (!demo) used[index] = o;
+      var r = read(o, name), w = r.want, onDone = null, onMissed = null, again = false, begun = false, me = null;
       var teach = solo ? 0 : (o.teach == null ? (index === 0 ? 2 : index === 1 ? 1 : 0) : +o.teach);
       var gate0 = !demo && index === 0 && !solo && spec.play !== false;
       var hints = solo ? [] : (Array.isArray(o.hints) ? o.hints : o.hint ? [o.hint] : Array.isArray(spec.hints) ? spec.hints : spec.hint ? [spec.hint] : []);
@@ -188,18 +188,13 @@
       };
       return me;
     }
-    var last = rounds.length - 1, made = rounds.map(function (o, i) {
-      var solo = i === last, pick = solo && Array.isArray(o.alt) && o.alt.length ? S.pick(o.alt) : o;
-      if (solo && Array.isArray(o.alt)) o.alt.forEach(function (x, j) { read(x, 'the last round, variant ' + (j + 1)); });
-      return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
-    });
+    var last = rounds.length - 1; (rounds[last].alt || []).forEach(function (x, j) { read(x, 'the last round, variant ' + (j + 1)); });
+    var T = K.deal(spec, [function (o) { return JSON.stringify(o.want); }, function (o) { var w = o.want; return w.right + '' + !!w.equal + !!w.tilt; }]), made = T.rounds.map(function (o, i) { return build(o, i, i === last, i === last ? 'the last round' : 'round ' + (i + 1)); });
     // a sister round for the lesson: the same kind of question, or else the round itself
     var sister = function (i, easy) {
-      var mine = used[i], pool = rounds.slice(0, i).reverse().concat((rounds[last].alt || []).filter(function (o) { return used.indexOf(o) < 0; }), rounds.slice(i + 1, last)); if (easy) pool = rounds.slice(i + 1, last).concat(pool);
-      var by = function (f) { return pool.filter(function (o) { return f(o) === f(mine); })[0]; };
-      var o = by(function (o) { return JSON.stringify(o.want); }) || by(function (o) { var w = o.want; return w.right + '' + !!w.equal + !!w.tilt; }) || mine, D = build(Object.assign({}, o, { teach: 2 }), Math.min(i, last - 1), false, 'a lesson', true); D.same = o === mine; return D;
+      return K.sister(T, i, easy, function (o, show) { return build(show ? Object.assign({}, o, { teach: 2 }) : o, Math.min(i, last - 1), false, 'a lesson', !!show); });
     };
-    return { demo: sister, title: spec.title, emoji: spec.emoji || '🔷', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🐾', rounds: made };
+    return { used: T.rounds, demo: sister, title: spec.title, emoji: spec.emoji || '🔷', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🐾', rounds: made };
   }
   S.shell.add('shapes', shapes);
 })();

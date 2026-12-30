@@ -207,7 +207,7 @@
           },
           mood: function () { return mood; },
           point: function () { if (!X.started() || !(X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null; return d.b < r.want[0] ? [22, TY + 5] : d.k < r.want[1] ? [67, TY + 5] : d.c < r.want[2] ? [48, TY + 5] : d.b > r.want[0] || d.c > r.want[2] || d.k > r.want[1] ? [91, TY + 6] : null; },
-          miss: function () { look = true; mood = 'wow'; var v = r.want; X.say(v[1] > 1 && d.k === 1 ? 'Too much! ÷ makes it smaller.' : d.b < v[0] ? (d.c > v[2] ? 'Only crumbs more? The guest is still hungry!' : 'Not tall enough! Look at the order.') : d.b > v[0] ? 'Whoa, way too much food!' : 'So close! Look at the order again.'); if (d.b > v[0]) fx.shake(st, 1.4); X.later(5200, function () { look = false; mood = 'happy'; X.say(X.askFor()); }); },
+          miss: function () { look = true; mood = 'wow'; var v = r.want; X.say(v[1] > 1 && d.k === 1 ? 'Look for the ÷ in the order. It makes the food smaller.' : d.b < v[0] ? (d.c > v[2] ? 'Only crumbs more? The guest is still hungry!' : 'Not tall enough! Look at the order.') : d.b > v[0] ? 'Whoa, way too much food!' : 'So close! Look at the order again.'); if (d.b > v[0]) fx.shake(st, 1.4); X.later(5200, function () { look = false; mood = 'happy'; X.say(X.askFor()); }); },
           win: function () { mood = 'happy'; X.say('Same as the order, and nobody solved it!'); fx.boom(st, 'spark', 67, 70, { n: 34, colors: FOOD }); }
         };
       }

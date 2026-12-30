@@ -251,16 +251,12 @@
     }
 
     // a sister round for the opening example and for "Let's do one together": the same kind of problem with other numbers, full help, and nothing in it is counted
-    var used = [], sort = function (x) { return x.station; }, sister = function (i, easy) {
-      var me = used[i], list = rounds.slice(0, last), back = list.slice(0, i).reverse(), on = list.slice(i + 1), pool = easy ? on.concat(back) : back.concat((rounds[last].alt || []).filter(function (x) { return x !== me; }), on);
-      var best = pool.filter(function (x) { return sort(x) === sort(me); })[0], D = build(Object.assign({}, best || me, { teach: 2 }), Math.min(i, last - 1), false, 'a lesson', true); D.same = !best; return D;
+    var sister = function (i, easy) {
+      return K.sister(T, i, easy, function (o, show) { return build(show ? Object.assign({}, o, { teach: 2 }) : o, Math.min(i, last - 1), false, 'a lesson', !!show); });
     };
-    var last = rounds.length - 1, before, made = rounds.map(function (o, i) {
-      var solo = i === last, pick = solo && Array.isArray(o.alt) && o.alt.length ? S.pick(o.alt) : o;
-      if (solo && Array.isArray(o.alt)) o.alt.forEach(function (v, k) { shape(v, 'the last round, variant ' + (k + 1), true); });
-      used[i] = pick; return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
-    });
-    return { demo: sister, title: spec.title, emoji: spec.emoji || '🩺', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🏆', rounds: made };
+    var last = rounds.length - 1, before; (rounds[last].alt || []).forEach(function (v, k) { shape(v, 'the last round, variant ' + (k + 1), true); });
+    var T = K.deal(spec, [function (x) { return x.station; }]), made = T.rounds.map(function (o, i) { return build(o, i, i === last, i === last ? 'the last round' : 'round ' + (i + 1)); });
+    return { used: T.rounds, demo: sister, title: spec.title, emoji: spec.emoji || '🩺', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🏆', rounds: made };
   }
 
   S.shell.add('clinic', clinic);

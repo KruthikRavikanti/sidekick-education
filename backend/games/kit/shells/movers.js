@@ -106,6 +106,7 @@
         for (i = 0; i < r.cap; i++) out.push({ drag: 'box', to: 'rack' }); if (!slip) for (i = 0; i < r.fewer; i++) out.push({ drag: 'box', to: 'bench' }); if (r.loose) out.push({ tap: 'toy', times: G.demo ? Math.ceil(r.loose / 3) : r.loose }); return out;
       },
       check: function (r, d) { return r.job === 'count' ? d.at === 'zero' && d.l < 10 && !d.inn && +reads(d) === r.n : d.b * 10 + d.l === r.n; },
+      tell: function (G, d) { var r = G.r; return r.job !== 'count' ? null : d.l > 9 ? 'Ten or more are loose. Pack ten in a box first!' : 'Lay the ' + d.l + ' ON the zero. ' + d.b * 10 + ' and ' + d.l + ' is ' + r.n + '.'; },
       trap: function (r, d) { return r.job === 'count' ? d.at != null && +reads(d) !== r.n : d.b * 10 + d.l === r.trap; },
       ready: function (r, d) { return r.job === 'count' ? d.at != null : d.b + d.l > 0; },
       scene: function (X) {

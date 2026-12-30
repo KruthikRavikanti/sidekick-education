@@ -7,6 +7,9 @@
      kind: 'sim', p: 0.5, k: 2, day: 'day', what: 'rain both days'    build a simulation: hang up a wheel for every day, paint the chance on it, and pull the
                                                  lever: a longer pull runs more trials. Round 1 opens only the trials, round 2 the paint, round 3 the wheels, then
                                                  all of it (or say it yourself with set: ['wheel', 'spins'])                 trap: under 50 trials
+     kind: 'report', p: 0.3, of: 200, says: [57, 64, 118], names: ['Rusty', 'Flip', 'Bolt']     everybody took 200 shots and wrote down how many went in, and
+                                                 one of them made it up: fill crates with the number to expect, then stamp the report that luck cannot explain.
+                                                 p: [2, 6] with what: '3s and 6s' rolls a die instead        trap: 100, "it should be half"
      kind: 'fake', sheets: ['1101...', '0110...'], names: ['Rusty', 'Flip']     24 coin flips each, one list is made up: find the longest streaks, then stamp the made-up one   trap: the stamp on the longest streak
    Round keys: the kind and its numbers; teach, ask, why, win, say, hint, tag.
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), patches (six emoji), rounds (3 to 6). */
@@ -38,6 +41,8 @@
   // a list of makes and misses that ends exactly on made/of, and starts with a wild, tempting wobble
   var runs = function (made, of) { var p = made / of, g, i, best = null; for (g = 5; g < 3000 && !best; g++) { var r = rng(g * 131 + made), l = [], c = [0], t = 0, ok = true; for (i = 0; i < of; i++) l.push(i < made ? 1 : 0); for (i = of - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), x = l[i]; l[i] = l[j]; l[j] = x; } for (i = 0; i < of; i++) { t += l[i]; c.push(t); } if (Math.abs(c[10] / 10 - p) < 0.17 || Math.abs(c[10] / 10 - 0.5) > 0.21) ok = false; for (i = Math.round(of * 0.6); i <= of; i += 5) if (Math.abs(c[i] / i - p) > 0.035) ok = false; if (ok) best = c; } return best; };
 
+  var STAMP = '<div style="width:100%;height:100%;box-sizing:border-box;display:grid;place-items:center;border:.8cqw solid #ff4d4d;border-radius:1.6cqw;background:#fff4ec;color:#d92626;font:700 4.4cqw/1 Lexend,sans-serif;letter-spacing:.04em;transform:rotate(-4deg)">MADE UP</div>';
+
   var KIND = {
     // ---------------------------------------------------------------- the line settles
     settle: {
@@ -67,7 +72,7 @@
             V.set(s); sign.set(d.n ? m + ' of ' + d.n : '0 tries', d.n ? side : '', 4.8);
           },
           point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null; return d.n < r.of ? [42, 114] : d.e > r.p ? [68, 114] : d.e < r.p ? [91, 114] : null; },
-          miss: function () { early = d.n < 100; X.say(d.n < 100 ? 'Only ' + d.n + ' tries? The line is still jumping around.' : d.e === 0.5 ? 'The line is not at a half. Look where it went flat.' : 'Close to the line, but not on it. ' + r.c[d.n] + ' ÷ ' + d.n + ' helps.'); fx.shake(st, 0.8); },
+          miss: function () { early = d.n < 100; X.say(d.n < 100 ? 'Only ' + d.n + ' tries? The line is still jumping around.' : d.e === 0.5 ? 'The line is not at a half. Look where it went flat.' : 'The line runs at another height. ' + r.c[d.n] + ' ÷ ' + d.n + ' helps.'); fx.shake(st, 0.8); },
           win: function () { fx.boom(st, 'spark', px(r.of * 0.8), yy(r.p), { n: 34, colors: [T.acc2, BALL, '#ffffff'] }); fx.punch(st, 60, yy(r.p), 1.08); X.say('Flat as the court. Trust the long run.'); }
         };
       }
@@ -262,6 +267,59 @@
         };
       }
     },
+    // ---------------------------------------------------------------- what should it be, and who made it up?
+    report: {
+      read: function (o, n) {
+        var die = Array.isArray(o.p), N = die ? o.p[1] : 10, p = die ? o.p[0] / o.p[1] : o.p, a = nice(p * o.of), t = o.trap != null ? o.trap : o.of / 2, b = o.of / N, small = o.step || (b % 5 ? 1 : b / 5), says = o.says || [], sd = Math.sqrt(o.of * p * (1 - p)), off = says.map(function (v) { return Math.abs(v - a) / sd; }), fk = off.indexOf(Math.max.apply(null, off));
+        if (!(p > 0 && p < 1) || die && N !== 6 || !int(o.of) || !int(b) || !int(a) || !int(t) || t === a) fail('freethrow', n + ' needs `p` (0.3, or [2, 6] for a die) and `of`, with a whole answer that is not the slip'); if ((a % b) % small || (t % b) % small) fail('freethrow', n + ': the answer ' + a + ' must sit on steps of ' + small);
+        if (says.length < 2 || says.length > 3 || !says.every(int) || says.indexOf(a) >= 0 || off[fk] < 4 || off.some(function (v, i) { return i !== fk && v > 1.7; })) fail('freethrow', n + ' needs `says`, 2 or 3 numbers near ' + a + ' but not on it, and one that luck cannot explain');
+        return { p: p, die: die, sides: die ? o.p[0] : 0, N: N, of: o.of, ans: a, trap: t, b: b, small: small, says: says, fk: fk, names: o.names || ['Rusty', 'Flip', 'Bolt'], what: o.what || (die ? 'sixes' : 'went in') };
+      },
+      data: function () { return { v: 0, stamp: -1 }; }, action: 'Call them in', say: function (r) { return 'Fill in how many you expect. Then stamp the made-up report.'; },
+      chance: function (r) { return r.die ? r.sides + ' of the 6 sides' : String(r.p); },
+      ask: function (r) { return r.die ? 'Everybody rolled a die ' + r.of + ' times and counted ' + r.what + '. Who made it up?' : 'They all make ' + r.p + ' of their shots. Each took ' + r.of + '. Who made it up?'; },
+      check: function (r, d) { return d.v === r.ans && d.stamp === r.fk; }, trap: function (r, d) { return d.v === r.trap; }, ready: function (r, d) { return d.stamp >= 0; },
+      near: function (r) { return r.says.filter(function (v, i) { return i !== r.fk; }).join(' and '); },
+      win: function (r) { return (r.die ? r.sides + ' of ' + r.N + ' crates of ' + r.b + ' is ' : r.p + ' × ' + r.of + ' = ') + r.ans + '. ' + KIND.report.near(r) + (r.says.length > 2 ? ' are' : ' is') + ' close to that. ' + r.says[r.fk] + ' is not.'; },
+      why: function (r) { return 'Yes or no does not mean half and half. ' + (r.die ? 'Only ' + r.sides + ' of the 6 sides ' + (r.sides === 1 ? 'counts.' : 'count.') : 'They make ' + r.p + ' of their shots, so use that.'); },
+      fill: function (r, v) { var a = Math.floor(v / r.b), out = []; if (a) out.push({ tap: 'moreBig', times: a }); if (v % r.b) out.push({ tap: 'more', times: Math.round(v % r.b / r.small) }); return out; },
+      taps: function (r) { return Math.floor(r.ans / r.b) + Math.round(r.ans % r.b / r.small); },
+      steps: function (r, slip) { return KIND.report.fill(r, slip ? r.trap : r.ans).concat([{ drag: 'stamp', to: 'card' + r.fk }]); },
+      scene: function (X, V) {
+        var r = X.r, d = X.d, st = X.stage, m = r.says.length, W = (96 - (m - 1) * 1.5) / m, cx = function (i) { return 2 + i * (W + 1.5); }, x0 = 5, cw = 90 / r.N, hurt = -1;
+        var go = function (dv) { return function () { var v = nice(d.v + dv); if (v < 0 || v > r.of) { sound('no'); return; } d.v = v; d.moved = true; hurt = -1; sound(Math.abs(dv) === r.b ? 'pop' : 'tick'); }; };
+        X.key('lessBig', '− ' + r.b, 14, 21, false, r.b + ' less', go(-r.b), 4.2, 91, 10.6); X.key('less', '− ' + r.small, 38, 21, false, r.small + ' less', go(-r.small), 4.2, 91, 10.6); X.key('more', '+ ' + r.small, 62, 21, false, r.small + ' more', go(r.small), 4.2, 91, 10.6); X.key('moreBig', '+ ' + r.b, 86, 21, false, r.b + ' more', go(r.b), 4.2, 91, 10.6);
+        K.touch(st, { x: 2, y: 59, w: 96, h: 25, z: 8, on: function () { return X.started() && !X.won(); }, at: function () { return [x0 + d.v / r.b * cw, 77.6]; }, value: function () { return d.v; }, want: function (x) { return Math.max(0, Math.min(r.of, Math.round((x - x0) / cw * r.b / r.small) * r.small)); }, set: function (v) { d.v = v; d.moved = true; hurt = -1; sound('tick'); X.say(X.askFor()); X.draw(); st.changed(); } });
+        r.says.forEach(function (v, i) { st.zone({ id: 'card' + i, x: cx(i), y: 26.5, w: W, h: 24, look: 'ghost', layout: 'free', capacity: 1, showLabel: false, label: 'The report of ' + r.names[i], accepts: 'stamp', onDrop: function (sp) { d.stamp = i; d.moved = true; hurt = -1; sp.moveTo(cx(i) + W / 2, 45.4); sp.pop(); sound('chop'); fx.shake(st, 0.6); X.say(X.askFor()); X.draw(); } }); });
+        var desk = st.zone({ id: 'desk', x: 3, y: 100, w: 94, h: 13.6, look: 'ghost', layout: 'free', capacity: 1, showLabel: false, label: 'The stamp', accepts: 'stamp', onDrop: function (sp, z) { z._layout(); d.stamp = -1; X.draw(); } }); desk._layout = function () { desk.sprites.forEach(function (sp) { sp.moveTo(50, 107); }); };
+        X.g(st.sprite({ id: 'stamp', kind: 'stamp', drag: true, zone: 'desk', x: 50, y: 107, z: 15, w: 27, h: 9.6, label: 'The stamp: made up', html: STAMP }));
+        return {
+          draw: function () {
+            var s = '', i, j, show = X.teach >= 1 || X.help || X.won(), wood = P.grad(['#e0a565', '#a86a35']);
+            r.says.forEach(function (v, i) {
+              var x = cx(i), bad = hurt === i; s += D.rect(x, 26.5, W, 24, PANEL, 2.2, 'stroke="' + (bad ? T.warn : d.stamp === i ? '#ff4d4d' : 'rgba(255,255,255,.3)') + '" stroke-width="' + (bad || d.stamp === i ? 0.9 : 0.3) + '"') + K.txt(x + W / 2, 31, r.names[i], 3.5, T.soft);
+              s += '<g' + (bad ? ' class="k-shake"' : '') + '>' + P.robot(x + W * 0.24, 46.6, m === 2 ? 0.62 : 0.5, BOTS[(i + X.index) % 5], bad ? 'sad' : X.won() && i === r.fk ? 'wow' : 'happy') + '</g>' + K.txt(x + W * 0.66, 39.6, v, 7, X.won() && i !== r.fk ? MADE : '#ffffff') + (d.stamp === i ? '' : K.txt(x + W * 0.66, 45, r.die ? 'times' : 'went in', 3.2, T.soft));
+            });
+            s += D.rect(2, 52.2, 96, 32.4, PANEL, 2.4, 'stroke="rgba(255,255,255,.25)" stroke-width=".3"') + wood.def + K.txt(5, 57.4, 'I expect ' + (d.v ? 'about ' + d.v : '?') + ' of ' + r.of, 4.2, d.v ? '#ffffff' : T.soft, 'start') + K.txt(95, 57.2, 'chance: ' + (r.die ? r.sides + ' of 6' : r.p), 3.8, BALL, 'end');
+            for (i = 0; i < r.N; i++) {
+              var f = Math.max(0, Math.min(1, d.v / r.b - i)), x = x0 + i * cw, k = r.die ? 5 : 3, all = k * 3; s += D.rect(x + 0.4, 60, cw - 0.8, 13.4, 'rgba(255,255,255,.08)', 0.8, 'stroke="' + (X.teach >= 2 && i < r.ans / r.b - 0.01 ? BALL : 'rgba(255,255,255,.35)') + '" stroke-width=".5"');
+              for (j = 0; j < Math.round(f * all + (f > 0 && f < 0.06 ? 0.5 : 0)); j++) { var qx = x + 2 + (j % k) * ((cw - 4) / (k - 1)), qy = 71 - Math.floor(j / k) * 3.7; s += r.die ? die(qx, qy, 2.7, r.sides === 1 ? 6 : j % 2 ? 6 : 3) : D.circ(qx, qy, 1.35, BALL, 'stroke="#7a3208" stroke-width=".25"'); }
+              s += D.rect(x + 0.4, 73.4, cw - 0.8, 2.2, wood.url, 0.5) + (show ? K.txt(x + cw / 2, 82.6, r.b, 2.9, T.soft) : '');
+            }
+            s += show ? '' : (d.v ? K.txt(x0, 82.8, '0', 3.3, T.soft, 'start') : '') + K.txt(95, 82.8, r.of, 3.3, T.soft, 'end');
+            // where every report lands, once the child has seen them fail or won
+            if (hurt >= 0 || X.won()) r.says.forEach(function (v, i) { s += D.line(x0 + v / r.b * cw, 58.8, x0 + v / r.b * cw, 76, X.won() && i === r.fk ? '#ff4d4d' : MADE, 0.9, 'class="k-glow"'); });
+            V.set(s); X.go(d.stamp >= 0 || X.won() ? [50, 106.6, 64, 12] : null, 'Call them in');   // the stamp has left the desk: the button takes its place
+          },
+          point: function () { if (!(X.teach >= 2 || (X.teach >= 1 && !d.moved))) return null; if (d.v !== r.ans) { var far = Math.abs(d.v - r.ans) >= r.b, up = d.v < r.ans; return [up ? (far ? 90 : 66) : far ? 18 : 42, 97]; } return d.stamp !== r.fk ? [56, 114] : null; },
+          miss: function () {
+            if (!d.v) X.say('First fill the crates. How many do you expect?'); else if (d.v !== r.ans) X.say(d.v + ' of ' + r.of + '? Look at the chance again: ' + KIND.report.chance(r) + '.');
+            else { hurt = d.stamp; X.say(r.names[hurt] + ' is hurt. "' + r.says[hurt] + ' is close to ' + r.ans + '. Luck wobbles a bit!"'); } fx.shake(st, 0.8);
+          },
+          win: function () { fx.boom(st, 'smoke', cx(r.fk) + W / 2, 38, { n: 18 }); fx.punch(st, cx(r.fk) + W / 2, 38, 1.06); X.say(r.names[r.fk] + ' blushes. "I stayed home. ' + r.says[r.fk] + ' sounded nice."'); }
+        };
+      }
+    },
     // ---------------------------------------------------------------- real luck has streaks. Fakers are afraid of them
     fake: {
       read: function (o, n) {
@@ -283,7 +341,7 @@
           K.touch(st, { x: 18.6, y: by(i) - 5, w: 79, h: 10, z: 8, on: function () { return X.started() && !X.won(); }, value: function () { return d.sel[i]; }, want: function (x) { var k = Math.max(0, Math.min(23, Math.round((x - 20.6) / 3.24))), at = 0; q.runs.forEach(function (z) { if (k >= z[0]) at = z[0]; }); return at; }, set: function (v) { pick(i, v); X.say(X.askFor()); X.draw(); st.changed(); } });
         });
         var desk = st.zone({ id: 'desk', x: 3, y: 100, w: 94, h: 13.6, look: 'ghost', layout: 'free', capacity: 1, showLabel: false, label: 'The stamp', accepts: 'stamp', onDrop: function (sp, z) { z._layout(); d.stamp = -1; X.draw(); } }); desk._layout = function () { desk.sprites.forEach(function (sp) { sp.moveTo(50, 107); }); };
-        X.g(st.sprite({ id: 'stamp', kind: 'stamp', drag: true, zone: 'desk', x: 50, y: 107, z: 15, w: 30, h: 10.4, label: 'The stamp: made up', html: '<div style="width:100%;height:100%;box-sizing:border-box;display:grid;place-items:center;border:.8cqw solid #ff4d4d;border-radius:1.6cqw;background:#fff4ec;color:#d92626;font:700 4.4cqw/1 Lexend,sans-serif;letter-spacing:.04em;transform:rotate(-4deg)">MADE UP</div>' }));
+        X.g(st.sprite({ id: 'stamp', kind: 'stamp', drag: true, zone: 'desk', x: 50, y: 107, z: 15, w: 30, h: 10.4, label: 'The stamp: made up', html: STAMP }));
         return {
           draw: function () {
             if (!X.started()) { V.set(''); return; } var s = '', show = X.teach >= 1 || X.help || X.won();
@@ -308,6 +366,7 @@
     predict: function () { return ['Every crate holds a tenth of all the shots.', 'The wheel says how many crates to fill.']; },
     streak: function () { return ['The wheel shows the chance of every single shot.', 'Set the orange bar for the next one.']; },
     sort: function () { return ['Test the good one first. Each test drops a dot.', { at: 4, say: 'Now sort. Near the dots is fine, far off is fishy.' }]; },
+    report: function (r) { return [r.die ? 'Six sides, six crates. Each crate holds ' + r.b + ' rolls.' : 'Every crate holds a tenth of the shots.', { at: KIND.report.taps(r), say: 'That is what to expect. Now stamp the number that is far off.' }]; },
     fake: function (r) { var k = r.sheets.reduce(function (a, q) { var z = 0; while (q.near[z][1] !== q.max) z += 1; return a + z + 1; }, 0); return ['Tap the longest streak on every sheet.', { at: k, say: 'Now stamp the sheet that hardly has any.' }]; },
     sim: function (r, G) { var q = KIND.sim.open(G), a = q.spins ? r.k : 0, b = a + (q.wheel ? 1 : 0), out = []; if (q.spins) out.push('One wheel for every ' + r.day + '. That is one trial.'); if (q.wheel) out.push({ at: a, say: 'Paint the chance of one ' + r.day + ': ' + Math.round(r.p * 100) + '%.' });  return out.concat([{ at: b, say: 'A short pull is one trial: one spin for each ' + r.day + '.' }, { at: b + 1, say: 'A long pull is fifty. The needle calms down!' }]); }
   };
@@ -317,6 +376,7 @@
     predict: function (r) { var c = nice(r.p * 10); return ['The wheel says ' + r.p + '. That is ' + c + ' of every 10 shots.', 'Ten crates share ' + big(r.of) + ' shots: ' + r.b + ' in each.', 'Fill ' + c + ' crates: ' + c + ' × ' + r.b + ' = ' + r.ans + '.']; },
     streak: function (r) { return ['Look at the wheel. It still says ' + r.p + '.', 'The ball does not remember the last ' + r.last.length + ' shots.', 'So the next one has a chance of ' + r.p + ' again.']; },
     sort: function (r) { return ['Even a good one is not exactly ' + r.expect + ' every time.', { at: 4, say: 'It wobbles from ' + r.lo + ' to ' + r.hi + '. That is normal.' }, { at: 5, say: 'Near the pile is fine. Way outside is fishy.' }]; },
+    report: function (r) { var c = nice(r.ans / r.b); return [r.die ? 'The chance is ' + r.sides + ' of 6 sides. So fill ' + c + (c === 1 ? ' crate' : ' crates') + ' of 6.' : 'The chance is ' + r.p + '. That is ' + c + ' of every 10 shots.', { at: Math.min(1, KIND.report.taps(r) - 1), say: 'Each crate holds ' + r.b + '. ' + c + ' × ' + r.b + ' = ' + r.ans + '. That is what to expect.' }, { at: KIND.report.taps(r), say: 'Luck lands near ' + r.ans + ', not right on it. ' + r.says[r.fk] + ' is far away.' }]; },
     fake: function (r) { var k = r.sheets.reduce(function (a, q) { var z = 0; while (q.near[z][1] !== q.max) z += 1; return a + z + 1; }, 0); return ['Find the longest streak on every sheet.', 'Real coins do not take turns. They make streaks.', { at: k, say: 'One sheet has no streak over 2. Nobody is that neat by luck.' }]; },
     sim: function (r, G) { var q = KIND.sim.open(G), a = q.spins ? r.k : 0, b = a + (q.wheel ? 1 : 0), out = q.wheel && !q.spins ? [] : [{ at: 0, say: q.spins ? r.k + ' ' + KIND.sim.days(r) + ' in a row: ' + r.k + ' wheels make one trial.' : 'One spin for every ' + r.day + '. Blue on all ' + r.k + ' counts.' }]; if (q.wheel) out.push({ at: a, say: Math.round(r.p * 100) + '% is ' + nice(r.p * 10) + ' of the 10 parts. Paint those.' }); return out.concat([q.wheel || q.spins ? { at: b, say: 'Here is one trial. One says nothing yet.' } : { at: 1, say: 'That was one trial. One says nothing yet.' }, { at: b + (q.wheel || q.spins ? 1 : 2), say: 'Run fifty, and fifty more. Now the needle stays put.' }]); }
   };
@@ -325,7 +385,7 @@
     var of = function (G) { return KIND[G.r.kind]; };
     return K.build('freethrow', spec, {
       picks: ['👟', '🎧', '🔋', '🧲', '🛞', '📣'], pickKey: 'patches', pickLabel: 'Put this patch on the robot', lines: ['Pick a patch for your robot.', 'Tap the robot 3 times. Let it shoot!'], intro: 'Pick a patch for your robot. Then tap it 3 times.', emoji: '🏀', done: 'The lab is closed for tonight.', last: 'Last test. No help this time.', askSize: 3.9, cheerAt: [50, 48],
-      read: function (o, n) { if (!KIND[o.kind]) fail('freethrow', n + ' needs a `kind`: settle, predict, streak, sort, sim or fake'); var r = KIND[o.kind].read(o, n); r.kind = o.kind; return r; },
+      read: function (o, n) { if (!KIND[o.kind]) fail('freethrow', n + ' needs a `kind`: settle, predict, streak, sort, sim, report or fake'); var r = KIND[o.kind].read(o, n); r.kind = o.kind; return r; },
       data: function (G) { return of(G).data(G.r, G); }, say: function (G) { return of(G).say(G.r, G); }, ask: function (G) { return of(G).ask(G.r, G.o); }, action: function (G) { return of(G).action; }, win: function (G) { return of(G).win(G.r); }, why: function (G) { return of(G).why(G.r); }, steps: function (G, slip) { return of(G).steps(G.r, slip, G); },
       how: function (G) { return HOW[G.r.kind](G.r, G); },
       lesson: function (G) { return TEACH[G.r.kind](G.r, G); },

@@ -234,18 +234,13 @@
       };
     }
 
-    var last = rounds.length - 1, used = [], made = rounds.map(function (o, i) {
-      var solo = i === last, pick = solo && Array.isArray(o.alt) && o.alt.length ? S.pick(o.alt) : o;
-      if (solo && Array.isArray(o.alt)) o.alt.forEach(function (v, k) { shape(v, 'the last round, variant ' + (k + 1), true); });
-      used[i] = pick; return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
-    });
+    var last = rounds.length - 1; (rounds[last].alt || []).forEach(function (v, k) { shape(v, 'the last round, variant ' + (k + 1), true); });
+    var T = K.deal(spec, [function (x) { return x.station; }]), made = T.rounds.map(function (o, i) { return build(o, i, i === last, i === last ? 'the last round' : 'round ' + (i + 1)); });
     // lessons ("Watch one first!" and "Let's do one together"): the hand plays a sister round, an earlier one or one the child will not meet. Nothing in it is counted.
     var demo = function (i, easy) {
-      var open = rounds.slice(0, last), alts = (rounds[last].alt || []).filter(function (o) { return o !== used[last]; }), pool = easy ? open.slice(i + 1).concat(alts) : open.slice(0, i).reverse().concat(alts, open.slice(i + 1));
-      var o = pool.filter(function (x) { return x !== used[i] && x.station === used[i].station; })[0] || used[i], P = build(Object.assign({}, o, { teach: 2 }), Math.min(i, last - 1), false, 'an example', true);
-      P.same = o === used[i]; P.solution = function () { return P.talk(easy); }; return P;
+      var P = K.sister(T, i, easy, function (o, show) { return build(show ? Object.assign({}, o, { teach: 2 }) : o, Math.min(i, last - 1), false, 'an example', !!show); }); if (P) P.solution = function () { return P.talk(easy); }; return P;
     };
-    return { demo: demo, title: spec.title, emoji: spec.emoji || '🚂', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🏆', rounds: made };
+    return { used: T.rounds, demo: demo, title: spec.title, emoji: spec.emoji || '🚂', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🏆', rounds: made };
   }
 
   S.shell.add('train', train);

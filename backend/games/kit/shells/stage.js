@@ -98,13 +98,14 @@
       ready: function (r, d) { return r.acts ? !!d.moved : d.broom.length > 0; },
       scene: function (X) { if (!X.demo) LIVE = X.memo; else if (LIVE) X.memo.kind = LIVE.kind; X.G.live = X.d; X.p = function () { return pp(X.G); }; X.q = function () { return qq(X.G); }; return X.r.acts ? story(X) : dance(X); }
     };
-    // a lesson plays a sister round this game never asks, a short one when it opens the game. The variant of the last round is chosen here for that
-    var rounds = Array.isArray(spec.rounds) ? spec.rounds : [], last = rounds.length - 1, used = rounds.slice(), alt = last >= 0 && rounds[last] && rounds[last].alt; if (Array.isArray(alt) && alt.length) { alt.forEach(function (x, j) { cfg.read(x, 'the last round, variant ' + (j + 1)); }); used[last] = S.pick(alt); }
-    var def = K.build('stage', Object.assign({}, spec, { rounds: used }), cfg), asked = rounds.concat(alt || []).map(function (q) { return String(q && (q.acts || q.more)); });
+    // a lesson plays a sister round this game never asks, a short one when it opens the game.
+    var rounds = Array.isArray(spec.rounds) ? spec.rounds : [], last = rounds.length - 1, alt = last >= 0 && rounds[last] && rounds[last].alt;
+    var def = K.build('stage', Object.assign({}, spec, { rounds: rounds }), cfg), used = def.used, asked = rounds.concat(alt || []).map(function (q) { return String(q && (q.acts || q.more)); });
     def.demo = function (i, easy) {
       var o = used[i], r = cfg.read(o, 'a lesson'), sort = cfg.like(r), big = !easy && r.acts && r.top > 10, POOL = { 'in': big ? [[7, 4], [9, 5]] : [[2, 3], [4, 2]], out: big ? [[11, -4], [14, -5]] : [[5, -2], [6, -3]], 'in-out': easy ? [[3, 2, -1], [4, 2, -1]] : [[4, 5, -2], [7, 3, -2]], 'out-in': easy ? [[4, -1, 2], [5, -1, 2]] : [[8, -2, 5], [7, -3, 4]], 'out-out': [[9, -2, -3], [10, -3, -2]], 'in-in': [[3, 2, 4], [4, 3, 2]], dance: easy ? [[4, 3], [3, 2]] : [[5, 3], [6, 3]] };
       var v = r.lines ? null : (POOL[sort] || []).filter(function (l) { return asked.indexOf(String(l)) < 0; })[0], n = v ? (r.acts ? { acts: v, trap: v[0] + v[1] === v.reduce(function (a, b) { return a + b; }) ? Math.max(0, v[0] - v[1]) === v[0] + v[1] ? 0 : Math.max(0, v[0] - v[1]) : v[0] + v[1] } : { more: v, trap: v[0] + v[1] }) : o; if (v) n.hint = 'One part at a time.';
-      var D0 = K.build('stage', Object.assign({}, spec, { rounds: used.map(function () { return n; }) }), cfg).demo(Math.min(i, last - 1), easy); D0.same = !v; return D0;
+      if (!v && easy) return null;
+      var D0 = K.build('stage', Object.assign({}, spec, { rounds: used.map(function () { return n; }), example: n }), cfg).demo(Math.min(i, last - 1), easy); D0.same = !v; return D0;
     };
     return def;
   });

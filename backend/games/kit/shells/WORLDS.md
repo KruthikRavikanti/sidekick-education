@@ -2253,10 +2253,10 @@ Run a taco truck: move money left and right of zero, and estimate before anythin
 
 Robots shoot hoops at sunset, and the child runs hundreds of tries to find out what chance really does.
 
-- What it shows: After a few tries the share of makes jumps about, after hundreds it settles, and streaks are normal.
+- What it shows: After a few tries the share of makes jumps about, after hundreds it settles close to the chance, and hardly ever right on it.
 - Good for: long run chance, expected results, fair or fishy data, and designing simulations. Not for: exact sample spaces, tree diagrams, chances that are not steps of 0.05 or 0.1.
 - Hands: aim, slide, sort, find, add-one, build, paint, drag. The math as: chance-model, line-graph, dot-plot, number-line, bar-model.
-- Rounds: `settle` Run shots until the wobbling line goes flat, then lay the estimate on it. 100 to 400 tries. `predict` Fill crates, a tenth of the shots each, with the makes to expect in the long run. `streak` After a streak, set the chance of the very next shot. It has not changed. `sort` Test a good die or robot again and again, then sort four results: fine or fishy. `sim` Build a simulation with real parts: hang up a wheel for every day or shot, paint the chance on the rim, and pull a lever that runs 1, 10 or 50 trials. Three robots then quarrel or agree. `fake` Find the longest streak in two or three lists of 24 coin flips, then stamp the made-up one.
+- Rounds: `settle` Run shots until the wobbling line goes flat, then lay the estimate on it. 100 to 400 tries. `predict` Fill crates, a tenth of the shots each, with the makes to expect in the long run. `streak` After a streak, set the chance of the very next shot. It has not changed. `sort` Test a good die or robot again and again, then sort four results: fine or fishy. `sim` Build a simulation with real parts: hang up a wheel for every day or shot, paint the chance on the rim, and pull a lever that runs 1, 10 or 50 trials. Three robots then quarrel or agree. `report` Two or three robots hand in how often they scored. Fill crates with the number to expect, chance times tries, then stamp the report that luck cannot explain. A die works too: p is [2, 6].
 - Game: Free Throw Lab: Build the Experiment: Design simulations for compound events (`7.SP.C.8-3`)
 - Game: Free Throw Lab: Fine or Fishy: Compare theoretical and experimental results (`7.SP.C.7-3`)
 - Game: Free Throw Lab: No Shot Is Due: Predict frequencies from probabilities (`7.SP.C.6-2`)
@@ -2278,8 +2278,8 @@ Stretch a square of frosting to the radius, pour it on a round cookie, or lay sp
 
 Deliver parcels in a canyon town: tie on a little balloon and rise one door, throw out a sandbag and rise too.
 
-- What it shows: A little balloon is +1, a sandbag is −1: throwing out a −1 lifts the balloon just like adding a +1.
-- Good for: adding and subtracting negative numbers, and opposites that make 0. Not for: heights outside −10 to 10, fractions, decimals, multiplying or dividing negatives.
+- What it shows: A little balloon is +1, a sandbag is −1: throwing out a −1 lifts the balloon just like adding a +1. With `each: 0.5` they are worth half as much, and the doors stand 0.5 apart.
+- Good for: adding and subtracting negative numbers, and opposites that make 0. Not for: heights outside −10 to 10 doors, fractions, decimals that are not steps of 0.5, 0.25, 0.2 or 0.1, multiplying or dividing negatives.
 - Hands: drag, aim. The math as: number-line, counters.
 - Rounds: `op` Do a sum such as 2 − (−4) by hand: tie on little balloons or sandbags for plus, throw them off for minus, then knock. `zero` Bring the balloon back to 0, the street, by dragging the opposite on. Nothing can be taken off. `gust` One or two gusts will push the balloon. Hang the opposite on, let go of the rope and stay at the door.
 - Game: Hot Air Balloon: Cancel the Gust: Know opposites combine to 0 (`7.NS.A.1-1`)

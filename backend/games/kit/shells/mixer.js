@@ -119,7 +119,7 @@
       var o = i < TOTAL - 1 ? spec.rounds[i] : { recipe: [2, 3], make: { a: 4 } }, r = cfg.read(o, 'round ' + (i + 1)), list = r.pick ? [[[1, 2], [[3, 6], [2, 3], [4, 5]]], [[3, 1], [[5, 3], [6, 2], [4, 2]]]] : r.k < 1 ? [[[8, 6], 4], [[6, 4], 3]] : [[[1, 2], 2], [[3, 1], 6], [[1, 4], 2]];
       var v = list.filter(function (q) { return asked.indexOf(String(q[0])) < 0; })[0]; if (!v) return own(i, easy);
       var q = { recipe: v[0], wall: i, hint: 'Make whole batches.', quick: !!easy }; if (r.pick) q.pick = v[1]; else q.make = { a: v[1] };
-      return K.build('mixer', Object.assign({}, spec, { rounds: [q, q, q] }), cfg).demo(0, easy);
+      return K.build('mixer', Object.assign({}, spec, { rounds: [q, q, q], example: q }), cfg).demo(0, easy);
     };
     return def;
   });

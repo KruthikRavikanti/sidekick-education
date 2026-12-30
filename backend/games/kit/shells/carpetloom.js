@@ -196,7 +196,7 @@
             else if (r.kind === 'cut') t = 'Snip it first! Then count both parts.';
             else if (r.kind === 'ell') t = 'Sew the two carpets first!';
             else if (r.kind === 'four') { var over = d.p.some(function (v, i) { return v > r.want[i]; }), bare = d.p.some(function (v) { return !v; }); t = over ? 'What a tangle! That ball is too big.' : bare ? 'Whoosh! The wind blows through the holes!' : 'One piece ran out of yarn.'; if (!over) fly(x0 + W * u * 0.8); }
-            else { var vt = sum(d.t), vo = sum(d.o); t = vo !== r.one ? 'Check the × ' + r.bo + ' row again.' : vt < r.ten * 0.5 ? 'A huge hole! That is only ' + Math.round(vt / r.a) + ' rows, not ' + r.bt + '.' : vt > r.ten ? 'Too much yarn! The row is too big.' : 'Close! Check each number in the row.'; if (vt < r.ten * 0.5) fly(60); }
+            else { var vt = sum(d.t), vo = sum(d.o); t = vo !== r.one ? 'Check the × ' + r.bo + ' row again.' : vt < r.ten * 0.5 ? (vt && vt % r.a === 0 ? 'A huge hole! That is only ' + vt / r.a + (vt === r.a ? ' row' : ' rows') + ', not ' + r.bt + '.' : 'A huge hole! That row is much too small.') : vt > r.ten ? 'Too much yarn! The row is too big.' : 'Close! Check each number in the row.'; if (vt < r.ten * 0.5) fly(60); }
             fx.shake(st, 1); X.say(t); X.later(5200, function () { rest(); if (r.kind === 'ell' && d.s && d.a > H - r.q && d.b > W - r.p) { d.s = 0; X.memo.ph = 0; } X.say(X.askFor()); });
           },
           win: function () {

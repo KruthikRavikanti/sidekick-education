@@ -5,6 +5,7 @@ network. It is served with a Content-Security-Policy that includes `sandbox`, wh
 gives it an opaque origin: no cookies, no storage, no access to the Sidekick app.
 """
 import base64
+import hashlib
 import json
 import re
 import secrets
@@ -55,7 +56,27 @@ def shell_assets(code):
     if not borrows and not any(re.search(r'\bK\.(?:fx|P)\b', source[name]) for name in names):
         source.pop('pieces')   # effects and painted things, only for a shell that uses them
     fonts = _sleek_fonts() if any('sleek:' in source[name] for name in names) else ''
-    return '\n'.join([fonts, _shell_art(source, names, code), *source.values()])
+    spares = _spares().get(_digest(code), '[]')
+    return '\n'.join([fonts, _shell_art(source, names, code + spares), f'window.__SK_SPARES = {spares};', *source.values()])
+
+
+def _digest(code):
+    return hashlib.sha256(code.encode('utf-8')).hexdigest()
+
+
+@lru_cache(maxsize=1)
+def _spares():
+    """The spare puzzles in spares.json, as {digest of the game's source: puzzles as JSON}.
+
+    A spare is the opening example of a ready-made game whose own puzzles are all played by the child. It was written for
+    that one game, so it goes only to a game with exactly that source, never to one the model wrote with the same title.
+    """
+    path, found = KIT_DIR / 'shells' / 'spares.json', {}
+    for slug, puzzles in (json.loads(path.read_text(encoding='utf-8')) if path.is_file() else {}).items():
+        game = ROOT / 'data' / 'games' / 'shells' / slug / 'game.js'
+        if game.is_file():
+            found[_digest(game.read_text(encoding='utf-8'))] = json.dumps(puzzles, ensure_ascii=False)
+    return found
 
 
 _EMOJI = re.compile('[\U0001F000-\U0001FAFF\u2300-\u23FF\u2600-\u27BF\u2B00-\u2BFF](?:\uFE0F?\u200D[\U0001F000-\U0001FAFF\u2600-\u27BF])*')
@@ -105,8 +126,12 @@ def _inline_script(source):
     return re.sub(r'</(script)', r'<\\/\1', source, flags=re.I).replace('<!--', '<\\!--')
 
 
-def build_document(code, css='', *, seed=None, title='Sidekick game', kit_version=KIT_VERSION, nonce=None, token=None):
-    """Return (html, nonce). `code` and `css` must already have passed checks.static_issues."""
+def build_document(code, css='', *, seed=None, title='Sidekick game', kit_version=KIT_VERSION, nonce=None, token=None, play=0, first_seed=None):
+    """Return (html, nonce). `code` and `css` must already have passed checks.static_issues.
+
+    `play` counts the times this child finished this game before, and `first_seed` is the seed of the first of those runs.
+    A ready-made world deals its puzzles from them, so playing again is not the same rounds (core.js, `deal`).
+    """
     kit_css, kit_js = kit_assets(kit_version)
     extra = shell_assets(code)
     if extra:
@@ -119,7 +144,7 @@ def build_document(code, css='', *, seed=None, title='Sidekick game', kit_versio
     if '<' in (css or ''):
         # Markup has no place in a stylesheet, and '</style>' would let it out of its tag.
         raise ValueError('Invalid game stylesheet')
-    init = json.dumps({'seed': int(seed) if seed is not None else None, 'kit': kit_version})
+    init = json.dumps({'seed': int(seed) if seed is not None else None, 'kit': kit_version, 'play': int(play), 'first': int(first_seed) if first_seed is not None else None})
     safe_title = ''.join(ch for ch in str(title) if ch.isalnum() or ch in ' -:,!?\'')[:80]
     html = (
         '<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'

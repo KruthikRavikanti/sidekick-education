@@ -281,19 +281,17 @@
         ready: function (stage) { var d = stage.get('dial'); return !!(d && d.data.started && d.data.moved); }
       };
     }
-    var used = [], last = rounds.length - 1, made = rounds.map(function (o, i) {
-      var solo = i === last, pick = solo && Array.isArray(o.alt) && o.alt.length ? S.pick(o.alt) : o;
-      if (solo && Array.isArray(o.alt)) o.alt.forEach(function (v, k) { read(v, 'the last round, variant ' + (k + 1)); });
-      used[i] = pick; return build(pick, i, solo, solo ? 'the last round' : 'round ' + (i + 1));
-    });
+    var last = rounds.length - 1; (rounds[last].alt || []).forEach(function (v, k) { read(v, 'the last round, variant ' + (k + 1)); });
+    var sort = function (o) { var r = read(o, 'a lesson'); return r.on ? (r.a < 10 && r.ans > 10 ? 'on1' : r.a < 10 ? 'on0' : '') : (r.a > 10 && r.ans < 10 ? 'off1' : r.a <= 10 ? 'off0' : ''); };
+    var used = K.deal(spec, [function (o) { return sort(o) || null; }, function (o) { return o.on ? 'on' : 'off'; }]).rounds, made = used.map(function (o, i) { return build(o, i, i === last, i === last ? 'the last round' : 'round ' + (i + 1)); });
     // a sister round for a lesson: the same story (on or off, over the ten or not) with numbers this game does not ask
     var SIS = { on1: [[9, 3], [8, 4], [7, 4], [9, 2]], on0: [[4, 2], [2, 3], [5, 3]], off1: [[12, 4], [13, 6], [11, 4], [12, 3]], off0: [[6, 2], [7, 3], [4, 1], [8, 2]] };
-    var demo = function (i) {
-      var r = read(used[i], 'a lesson'), k = r.on ? (r.a < 10 && r.ans > 10 ? 'on1' : r.a < 10 ? 'on0' : '') : (r.a > 10 && r.ans < 10 ? 'off1' : r.a <= 10 ? 'off0' : ''), asked = used.concat(rounds[last].alt || []).map(function (o) { return String(o.on || o.off); });
+    var demo = function (i, easy) {
+      var r = read(used[i], 'a lesson'), k = sort(used[i]), asked = rounds.concat(rounds[last].alt || []).map(function (o) { return String(o.on || o.off); });
       var p = (SIS[k] || []).filter(function (q) { return asked.indexOf(String(q)) < 0; })[i % 2] || (SIS[k] || []).filter(function (q) { return asked.indexOf(String(q)) < 0; })[0], o = p ? { hints: ['Count who is on the bus.'], trap: p[0] === (r.on ? p[0] + p[1] : p[0] - p[1]) ? 1 : p[0] } : used[i]; if (p) o[r.on ? 'on' : 'off'] = p;
-      var D = build(o, Math.min(i, last - 1), false, 'a lesson', true); D.same = !p; return D;
+      if (!p && easy) return null; var D = build(o, Math.min(i, last - 1), false, 'a lesson', true); D.same = !p; D.from = o; return D;
     };
-    return { demo: demo, title: spec.title, emoji: spec.emoji || '🚌', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🚌', rounds: made };
+    return { used: used, demo: demo, title: spec.title, emoji: spec.emoji || '🚌', premise: spec.premise, outro: spec.outro, finaleEmoji: spec.finale || '🚌', rounds: made };
   }
   S.shell.add('bus', bus);
 })();
