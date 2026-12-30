@@ -700,6 +700,44 @@ test("tiles follow the page's own numbering: parts are lettered and pages scanne
   await assertNoHorizontalOverflow(page);
 });
 
+test("on a phone, tapping a number on a long page brings that problem onto the screen, and a short page stays put", async ({ page }) => {
+  const fixture: Extraction = JSON.parse(await readFile(path.join(root, "fixtures/math.json"), "utf8"));
+  const withProblems = (count: number): Extraction => ({
+    ...fixture,
+    source: "live",
+    worksheet: { ...fixture.worksheet, shared_context: [] },
+    problems: Array.from({ length: count }, (_, index) => ({
+      ...fixture.problems[0], id: `p-${index}`, context_refs: [], label: { text: String(index + 1), uncertain: false } })),
+  });
+  let count = 30;
+  await page.route("**/api/extract", (route) => route.fulfill({ status: 200, json: withProblems(count) }));
+  const detail = page.locator(".problem-detail");
+  const tile = (number: number) => page.getByRole("button", { name: new RegExp(`^Problem ${number},`) });
+  // Where a tap leaves the page: the tile is well on the screen first, as it is when a finger can reach it.
+  const tap = async (number: number) => {
+    await tile(number).evaluate((element) => element.scrollIntoView({ block: "center", behavior: "instant" }));
+    const before = await page.evaluate(() => window.scrollY);
+    await tile(number).tap();
+    await expect(detail.locator("h3")).toHaveText(`Problem ${number}`);
+    return before;
+  };
+  await readPage(page);
+  await expect(page.locator(".problem-tile")).toHaveCount(30);
+  for (const number of [2, 1, 30]) {
+    await tap(number);
+    await expect(detail.locator("h3")).toBeInViewport({ ratio: 1 });
+    await expect(detail.locator(".problem-question")).toBeInViewport({ ratio: 1 });
+  }
+  // With few problems the opened one is already there, so the page does not move under the finger.
+  await page.getByRole("button", { name: "Upload more work", exact: true }).click();
+  count = 6;
+  await readPage(page);
+  await expect(page.locator(".problem-tile")).toHaveCount(6);
+  const before = await tap(5);
+  await page.waitForTimeout(600);
+  expect(await page.evaluate(() => window.scrollY)).toBe(before);
+});
+
 test("a worksheet that numbers its sections over again is counted 1, 2, 3 in page order", async ({ page }) => {
   const fixture: Extraction = JSON.parse(await readFile(path.join(root, "fixtures/math.json"), "utf8"));
   const field = (text: string | null) => ({ text, uncertain: false });
