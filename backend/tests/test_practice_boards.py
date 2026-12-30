@@ -181,6 +181,16 @@ HAS = {   # what every one of a shape has
     'square': {'4 sides', 'A pair of parallel sides', '4 right angles', '4 equal sides'},
 }
 
+TRUE_OF = {   # words in the prompt: every card in the bank that is true of each card on the left, not only the one in the key
+    'always true': {
+        'Even + even': {'Even'}, 'Even + odd': {'Odd'}, 'Any number × 0': {'Always 0', 'Ends in 0', 'Ends in 0 or 5', 'Even'}, 'Any number × 1': {'Stays the same'},
+        'Any number × 5': {'Ends in 0 or 5'}, 'Any number × 10': {'Ends in 0', 'Ends in 0 or 5', 'Even'},
+    },
+    'best tool': {
+        'How tall is a door?': {'Yardstick', 'Measuring tape'}, 'How heavy is a melon?': {'Scale'}, 'How warm is it outside?': {'Thermometer'}, 'How long is a crayon?': {'Ruler'},
+    },
+}
+
 
 def amount(text, units):
     found = re.fullmatch(r'(\d+) (\w+)((?: and \d+ \w+)*)', text)
@@ -192,6 +202,9 @@ def goes_with(prompt, left, right):
     """Whether two cards belong together, or None when this test can't tell."""
     if left == right:
         return True
+    true = next((true for words, true in TRUE_OF.items() if words in prompt), None)
+    if true:
+        return right in true[left]
     if 'same family' in prompt:
         return sorted(numbers(left)) == sorted(numbers(right))
     if 'every one of them have' in prompt:
@@ -221,6 +234,7 @@ def test_a_match_has_only_one_way_to_be_right():
     assert off == [], off
     assert {'Match each fact to one from the same family.', 'What does every one of them have? Match each shape.', 'Match the ones that mean the same.',
             'Match the ones that are worth the same.', 'Match the ones that are the same length.'} <= met
+    assert all(any(words in prompt for prompt in met) for words in TRUE_OF)
 
 
 def test_no_unused_card_is_worth_the_same_as_the_right_one():
