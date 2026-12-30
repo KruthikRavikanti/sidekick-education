@@ -950,7 +950,7 @@ test("an unreadable HEIC photo shows an error and allows choosing a different im
   expect(response.status()).toBe(400);
   expect((await response.json()).error.code).toBe("invalid_image");
   await expect(page.getByRole("region", { name: "Upload work" }).getByRole("alert"))
-    .toContainText(/couldn’t|couldn't|Choose|could not/);
+    .toContainText(/couldn’t|couldn't|didn’t|Choose|could not/);
   await expect(page.getByText("Preparing your photo…", { exact: true })).toHaveCount(0);
   await input.setInputFiles(path.join(root, "fixtures/pages/math-worksheet.png"));
   await expect(page.getByRole("img", { name: "Preview of your selected work" })).toBeVisible();

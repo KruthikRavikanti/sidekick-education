@@ -88,6 +88,7 @@ type Found = { stop: Stop; title: string; box: Box; radius: number };
 type Place = { side: "below" | "right" | "corner"; top: number; left: number; arrow?: number };
 const EDGE = 12;
 const GAP = 20;
+const SETTLE_MS = 4000;
 
 function find(): { found: Found; element: HTMLElement } | null {
   for (const stop of STOPS) {
@@ -137,7 +138,7 @@ export function TourGuide() {
   const [found, setFound] = useState<Found | null>(null);
   const [place, setPlace] = useState<Place | null>(null);
   const card = useRef<HTMLDivElement>(null);
-  const seen = useRef<{ element: HTMLElement | null; stop?: string }>({ element: null });
+  const seen = useRef<{ element: HTMLElement | null; stop?: string; at: number }>({ element: null, at: 0 });
   const target = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -180,11 +181,11 @@ export function TourGuide() {
     const { offsetWidth, offsetHeight } = card.current;
     const next = placeFor(found, offsetWidth, offsetHeight);
     setPlace(next);
-    // Once for each stop, even when two share a box (make a PIN, then enter it).
-    if (seen.current.element !== target.current || seen.current.stop !== found.stop.target) {
-      seen.current = { element: target.current, stop: found.stop.target };
-      bringIntoView(found.box, next, offsetHeight);
-    }
+    // Once for each stop, even when two share a box (make a PIN, then enter it), and again while the page is still
+    // filling in around it and moves it. After that the page is the parent's to scroll.
+    if (seen.current.element !== target.current || seen.current.stop !== found.stop.target)
+      seen.current = { element: target.current, stop: found.stop.target, at: Date.now() };
+    if (Date.now() - seen.current.at < SETTLE_MS) bringIntoView(found.box, next, offsetHeight);
   }, [found]);
 
   if (!on || !found) return null;
