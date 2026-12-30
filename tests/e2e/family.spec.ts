@@ -128,8 +128,19 @@ for (const kind of ["lesson", "game"] as const)
     await page.waitForTimeout(6_000);
     await expect(button).toHaveText("2");
     await button.click();
+    // It is finished while there is no connection, and that still counts once there is one again.
+    let saved = 0;
+    await page.route(`${base}/finish`, (route) => {
+      saved += 1;
+      return route.fulfill({ json: { ok: true } });
+    });
+    await page.frames().find((one) => one.parentFrame())!.evaluate(() => parent.postMessage({ sidekick: "kit", token: "t", type: "finish", result: {} }, "*"));
+    await page.waitForTimeout(1_000);
+    expect(saved).toBe(0);
     await comeBack(page, context);
+    await expect.poll(() => saved).toBe(1);
     await expect(button).toHaveText("3");
+    await expect(page.locator(".account-error")).toHaveCount(0);
   });
 
 test("a page being read is picked up again after the connection drops or the page is closed", async ({ page, context }) => {
