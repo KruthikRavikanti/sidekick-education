@@ -139,7 +139,7 @@ def _existing_upload(connection,kid_id,digest,idempotency_key):
         request=connection.execute("SELECT upload_id,content_hash FROM homework_upload_requests WHERE kid_id=? AND request_key=?",(kid_id,idempotency_key)).fetchone()
         if request:
             if request["content_hash"] != digest:
-                raise AccountError("idempotency_conflict","That request key already belongs to another worksheet.",409)
+                raise AccountError("idempotency_conflict","Something got mixed up. Please choose your page again.",409)
             return connection.execute("SELECT * FROM homework_uploads WHERE id=? AND kid_id=?",(request["upload_id"],kid_id)).fetchone()
     return connection.execute("SELECT * FROM homework_uploads WHERE kid_id=? AND content_hash=?",(kid_id,digest)).fetchone()
 
@@ -161,7 +161,7 @@ async def persist_ingest(security, kid_id: str, data: bytes, mime: str, *, extra
         profile = assert_scope(security, connection, kid_id, expected_session)
         existing = _existing_upload(connection,kid_id,digest,idempotency_key)
         if existing and existing["content_hash"] != digest:
-            raise AccountError("idempotency_conflict", "That request key already belongs to another worksheet.", 409)
+            raise AccountError("idempotency_conflict", "Something got mixed up. Please choose your page again.", 409)
         if existing and existing["mime"] != mime:
             raise ExtractionError("invalid_image","The file contents do not match the selected file type.",400)
         existing_id = existing["id"] if existing else None
@@ -186,7 +186,7 @@ async def persist_ingest(security, kid_id: str, data: bytes, mime: str, *, extra
             existing = _existing_upload(connection,kid_id,digest,idempotency_key)
             if existing:
                 if existing["content_hash"] != digest:
-                    raise AccountError("idempotency_conflict", "That request key already belongs to another worksheet.", 409)
+                    raise AccountError("idempotency_conflict", "Something got mixed up. Please choose your page again.", 409)
                 upload_id = existing["id"]
             else:
                 stored_bytes = len(data) + sum(len(page) for page in pages)
@@ -223,7 +223,7 @@ async def _read_page(security,kid_id,upload_id,lease,expected_session,extractor,
     image_for_model = await run_in_threadpool(mask_header, png) if source == "live" else png
     extracted = await _extract(extractor, image_for_model)
     if not extracted["problems"]:
-        raise ExtractionError("unreadable_page", "We couldn't find readable problems. Retake the photo with the whole worksheet in focus.", 422)
+        raise ExtractionError("unreadable_page", "We couldn’t find any problems to read. Take the photo again with the whole page in view, in good light.", 422)
     with security.db.transaction() as connection:
         _check_lease(security,connection,kid_id,upload_id,lease,expected_session)
         connection.execute("INSERT INTO homework_pages(upload_id,page_number,extraction_json,teacher_marks_json) VALUES(?,?,?,?)", (upload_id,page_number,_json(extracted),None))

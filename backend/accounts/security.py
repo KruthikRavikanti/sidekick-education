@@ -176,11 +176,11 @@ class SecurityContext:
     def validate_csrf(self, request: Request):
         origin = request.headers.get('origin', '')
         if origin not in self.settings.trusted_origins or request.headers.get('sec-fetch-site') == 'cross-site':
-            raise AccountError('csrf_failed', 'This request could not be verified. Refresh the page and try again.', 403)
+            raise AccountError('csrf_failed', 'Something got out of step. Refresh the page and try again.', 403)
         token = request.headers.get('x-csrf-token', '')
         cookie = request.cookies.get(self.settings.csrf_cookie, '')
         if not token or len(token) > 200 or len(cookie) > 200 or not token.isascii() or not cookie.isascii() or not hmac.compare_digest(token, cookie):
-            raise AccountError('csrf_failed', 'This request could not be verified. Refresh the page and try again.', 403)
+            raise AccountError('csrf_failed', 'Something got out of step. Refresh the page and try again.', 403)
         session_digest = None
         session_cookie = request.cookies.get(self.settings.session_cookie)
         if session_cookie:
@@ -189,7 +189,7 @@ class SecurityContext:
         with self.db.transaction() as connection:
             row = connection.execute('SELECT * FROM csrf_tokens WHERE token_digest=? AND expires_at>?', (digest(token), self.clock.now())).fetchone()
         if not row or row['session_digest'] != session_digest:
-            raise AccountError('csrf_failed', 'This request could not be verified. Refresh the page and try again.', 403)
+            raise AccountError('csrf_failed', 'Something got out of step. Refresh the page and try again.', 403)
 
     def new_session(self, connection, account_id: str):
         token = secrets.token_urlsafe(32)
@@ -278,4 +278,4 @@ def require_kid_context(request: Request):
 def assert_kid_context(request: Request, kid_id: str, version: int):
     current_id, current_version = require_kid_context(request)
     if current_id != kid_id or current_version != version:
-        raise AccountError('profile_changed', 'Your profile changed. Choose a worksheet again.', 409)
+        raise AccountError('profile_changed', 'Your profile changed. Please choose your page again.', 409)

@@ -107,7 +107,7 @@ def _can_build(conn, security, active, settings):
 def _owned_upload(conn, kid_id, upload_id):
     upload = conn.execute('SELECT id,state FROM homework_uploads WHERE id=? AND kid_id=?', (upload_id, kid_id)).fetchone()
     if not upload:
-        raise AccountError('not_found', 'That student work was not found.', 404)
+        raise AccountError('not_found', 'That work is no longer here.', 404)
     return upload
 
 

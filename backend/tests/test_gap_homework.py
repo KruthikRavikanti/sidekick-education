@@ -575,7 +575,7 @@ class UnreadableReplies(FakeAdapter):
     def call(self,task,payload):
         super().call(task,payload)
         if self.calls[task] <= self.bad.get(task,0):
-            raise ExtractionError("invalid_extraction","The reading was incomplete. Please retry or take a clearer photo.")
+            raise ExtractionError("invalid_extraction","We couldn’t read all of that page. Try again, or take a clearer photo.")
 
 
 def mapped_skills(security,upload_id):

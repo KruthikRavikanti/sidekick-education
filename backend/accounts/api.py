@@ -39,7 +39,7 @@ class SessionSecurityMiddleware:
             if scope['method'] in {'POST', 'PUT', 'PATCH', 'DELETE'}:
                 security.validate_csrf(request)
             elif scope['path'] == '/api/auth/csrf' and request.headers.get('origin') and request.headers['origin'] not in security.settings.trusted_origins:
-                raise AccountError('csrf_failed', 'This request could not be verified. Refresh the page and try again.', 403)
+                raise AccountError('csrf_failed', 'Something got out of step. Refresh the page and try again.', 403)
             if scope['path'] not in PUBLIC and scope['method'] != 'OPTIONS':
                 active = require_session(request)
                 if scope['path'] not in UNVERIFIED_ALLOWED:
@@ -53,7 +53,7 @@ class SessionSecurityMiddleware:
                         return
                     body.extend(message.get('body', b''))
                     if len(body) > 65536:
-                        raise AccountError('request_too_large', 'This request is too large.', 413)
+                        raise AccountError('request_too_large', 'That file is too big. Choose a smaller one.', 413)
                     if not message.get('more_body', False):
                         break
                 delivered = False

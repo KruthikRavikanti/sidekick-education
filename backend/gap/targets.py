@@ -29,7 +29,7 @@ def candidates(conn, security, kid_id, upload_id, active, grade_of):
     authorize(security, conn, kid_id, active, 'kid')
     upload = conn.execute('SELECT * FROM homework_uploads WHERE id=? AND kid_id=?', (upload_id, kid_id)).fetchone()
     if not upload:
-        raise AccountError('not_found', 'That student work was not found.', 404)
+        raise AccountError('not_found', 'That work is no longer here.', 404)
     if upload['state'] != 'completed':
         return [], 'analysis_failed' if upload['state'] == 'failed' else 'analysis_pending'
     # A reliable skill match is enough to practice it, even where automatic grading

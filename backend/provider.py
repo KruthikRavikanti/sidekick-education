@@ -168,7 +168,7 @@ class VisionSettings:
             timeout = cls._timeout()
             base = CLAUDE_BASE_URL if provider == CLAUDE else cls._openai_base()
         except (ValueError, TypeError):
-            raise ExtractionError("configuration_error", "Worksheet reading is not configured correctly. Please try again later.", 503) from None
+            raise ExtractionError("configuration_error", "Sidekick can’t read work right now. Please try again in a little while.", 503) from None
         key = _setting("ANTHROPIC_API_KEY" if provider == CLAUDE else "VISION_API_KEY")
         model = model_for(job, provider)
         if not key or not model:
@@ -196,7 +196,7 @@ class VisionSettings:
         except ExtractionError:
             other = None
         if other is None or other.provider == CLAUDE:
-            raise ExtractionError("provider_unavailable", "Sidekick couldn't read the page right now. Please retry.", 503)
+            raise ExtractionError("provider_unavailable", "Sidekick couldn’t read the page just now. Please try again.", 503)
         return dataclasses.replace(other, timeout=self.timeout)
 
 
@@ -378,7 +378,7 @@ async def extract_with_vision(image: bytes) -> Extraction:
     contradictions is repaired, because one unusable page pauses the whole upload and a retry lands on the same page.
     What was repaired is logged as labels only, never a word from the page."""
     from .gap.vision import structured_call
-    unusable = ExtractionError("invalid_extraction", "The reading was incomplete. Please retry or take a clearer photo.")
+    unusable = ExtractionError("invalid_extraction", "We couldn’t read all of that page. Try again, or take a clearer photo.")
     for attempt in range(READ_TRIES):
         try:
             reading = await structured_call(

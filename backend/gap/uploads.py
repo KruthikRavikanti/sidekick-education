@@ -30,10 +30,10 @@ async def upload(request,kid_id=None,background=None):
     try:
         form = await request.form(max_files=1,max_fields=0,max_part_size=max_upload_bytes()+65536)
     except Exception:
-        raise ExtractionError("invalid_upload","Choose one worksheet photo or PDF and try again.",400) from None
+        raise ExtractionError("invalid_upload","Choose one photo or PDF and try again.",400) from None
     files = list(form.multi_items())
     if len(files) != 1 or files[0][0] != "file" or not isinstance(files[0][1],UploadFile):
-        raise ExtractionError("invalid_upload","Choose one worksheet photo or PDF and try again.",400)
+        raise ExtractionError("invalid_upload","Choose one photo or PDF and try again.",400)
     file = files[0][1]
     try:
         data = await file.read(max_upload_bytes()+1)

@@ -700,7 +700,7 @@ def test_a_build_the_model_could_not_start_may_try_again_soon(family, security_c
 
     class Unreachable(FakeAdapter):
         async def draft(self, subskill, examples, context=None):
-            raise ExtractionError('provider_timeout', 'Reading took too long. Please retry.', 504)
+            raise ExtractionError('provider_timeout', 'That took too long. Please try again.', 504)
 
     child, client = family
     upload_id = upload(security_context, child)

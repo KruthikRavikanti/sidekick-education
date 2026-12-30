@@ -168,17 +168,17 @@ async def structured_call(response_model: type[T], *, task: str, system: str, us
                                 tier_refused(f"status {response.status_code}")
                                 payload.pop("service_tier")
                                 continue
-                            raise ExtractionError("provider_unavailable", "Sidekick couldn't read the page right now. Please retry.", 503 if response.status_code == 429 or response.status_code >= 500 else 502)
+                            raise ExtractionError("provider_unavailable", "Sidekick couldn’t read the page just now. Please try again.", 503 if response.status_code == 429 or response.status_code >= 500 else 502)
                         received = bytearray()
                         async for chunk in response.aiter_bytes():
                             received.extend(chunk)
                             if len(received) > 2 * 1024 * 1024:
-                                raise ExtractionError("invalid_extraction", "The reading was incomplete. Please retry or take a clearer photo.")
+                                raise ExtractionError("invalid_extraction", "We couldn’t read all of that page. Try again, or take a clearer photo.")
                         chunks = received
     except httpx.TimeoutException:
-        raise ExtractionError("provider_timeout", "Reading took too long. Please retry.", 504) from None
+        raise ExtractionError("provider_timeout", "That took too long. Please try again.", 504) from None
     except httpx.RequestError:
-        raise ExtractionError("provider_unavailable", "Sidekick couldn't connect to the reader. Please retry.", 503) from None
+        raise ExtractionError("provider_unavailable", "Sidekick couldn’t read the page just now. Please try again.", 503) from None
     try:
         body = json.loads(chunks)
         choice = body["choices"][0]
@@ -187,7 +187,7 @@ async def structured_call(response_model: type[T], *, task: str, system: str, us
             raise ValueError
         return response_model.model_validate_json(message["content"])
     except (ValidationError, ValueError, KeyError, IndexError, TypeError):
-        raise ExtractionError("invalid_extraction", "The reading was incomplete. Please retry or take a clearer photo.") from None
+        raise ExtractionError("invalid_extraction", "We couldn’t read all of that page. Try again, or take a clearer photo.") from None
 
 
 async def tier_check():

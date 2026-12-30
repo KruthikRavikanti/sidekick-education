@@ -29,7 +29,7 @@ class Limits:
                     raise ValueError
                 return value
             except ValueError:
-                raise AccountError('usage_configuration_error', 'Processing limits are not configured correctly.', 503) from None
+                raise AccountError('usage_configuration_error', 'Sidekick can’t read work right now. Please try again in a little while.', 503) from None
 
         return cls(setting('SIDEKICK_UPLOADS_PER_DAY', 20, 10000),
                    setting('SIDEKICK_MODEL_CALLS_PER_DAY', 300, 100000),

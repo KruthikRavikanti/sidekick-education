@@ -990,7 +990,7 @@ test("CSRF rejection keeps the photo and retries with a fresh token against the 
         body: JSON.stringify({
           error: {
             code: "csrf_failed",
-            message: "This request could not be verified. Refresh the page and try again.",
+            message: "Something got out of step. Refresh the page and try again.",
           },
         }),
       });

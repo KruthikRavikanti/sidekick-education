@@ -108,7 +108,7 @@ def record_homework_evidence(security, kid_id, problem_id, subskill_id, correctn
     with security.db.transaction() as conn:
         authorize(security, conn, kid_id, expected_session)
         if expected_upload_id is not None and not conn.execute("SELECT 1 FROM homework_problems p JOIN homework_uploads u ON u.id=p.upload_id WHERE p.id=? AND p.upload_id=? AND u.kid_id=? AND u.state='processing'", (problem_id, expected_upload_id, kid_id)).fetchone():
-            raise AccountError('not_found', 'That worksheet is no longer available.', 404)
+            raise AccountError('not_found', 'That work is no longer here.', 404)
         if correctness not in ('correct', 'incorrect', 'ungraded'):
             raise ValueError('Invalid correctness')
         valid_subskill = conn.execute('SELECT id FROM catalog_subskills WHERE id=? AND active=1', (subskill_id,)).fetchone() if subskill_id else None

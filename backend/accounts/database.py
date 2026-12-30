@@ -36,9 +36,10 @@ class Database:
             connection.close()
 
     def assert_migrated(self):
+        # A family reads this one. For whoever runs the server: npm run db:migrate has not been run.
         if not self.path.is_file():
             from .security import AccountError
-            raise AccountError('database_not_ready', 'Run the one-time database migration before starting Sidekick: npm run db:migrate.', 503)
+            raise AccountError('database_not_ready', 'Sidekick is getting ready. Please try again in a minute.', 503)
         try:
             connection = self.connect()
             try:
@@ -51,7 +52,7 @@ class Database:
                 raise sqlite3.OperationalError()
         except sqlite3.OperationalError:
             from .security import AccountError
-            raise AccountError('database_not_ready', 'Run the one-time database migration before starting Sidekick: npm run db:migrate.', 503) from None
+            raise AccountError('database_not_ready', 'Sidekick is getting ready. Please try again in a minute.', 503) from None
 
     def migrate(self, directory=None):
         self.path.parent.mkdir(parents=True, exist_ok=True)
