@@ -1,0 +1,10 @@
+{
+  "subskillId": "3.NF.A.3-3",
+  "mistake": "three_as_three_thirds",
+  "title": "Mouse Moon: Whole Cheese, Please",
+  "emoji": "🧀",
+  "premise": "The moon is made of cheese! Every mouse wants a WHOLE one. Cut it, or do not cut it.",
+  "idea": "The child sets a cheese cutter and hands the pieces to the mice, so that every plate holds a whole cheese. Any cut works: 3/1, 6/2, 9/3. Three mice with one third each hold 3/3, and the picture puts their slices together: it is just one cheese, and they squabble over it.",
+  "author": "Claude (shell)",
+  "shell": "mousemoon"
+}

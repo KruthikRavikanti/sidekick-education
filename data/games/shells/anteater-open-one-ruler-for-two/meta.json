@@ -1,0 +1,10 @@
+{
+  "subskillId": "4.NF.A.2-1",
+  "title": "Anteater Open: One Ruler for Two",
+  "emoji": "📏",
+  "premise": "Two tongues, two kinds of parts. Find one ruler that reads them both. Then give out the medal!",
+  "idea": "Two tongues are cut in different parts. The child slides a ruler to more or fewer marks until both tongues end on a mark, reads both in the same parts, and only then hands a medal to the longer one. A medal for the judge who says nobody can tell comes straight back.",
+  "mistake": "cannot_change_the_bottom",
+  "author": "Claude (shell)",
+  "shell": "anteateropen"
+}

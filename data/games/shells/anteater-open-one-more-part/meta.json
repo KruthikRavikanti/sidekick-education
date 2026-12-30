@@ -1,0 +1,10 @@
+{
+  "subskillId": "3.NF.A.3-4",
+  "title": "Anteater Open: One Part Further",
+  "emoji": "👅",
+  "premise": "Everybody keeps the tongue rolled up and shows only a number. Pull yours out just far enough!",
+  "idea": "The rivals show only a fraction. The child pulls a tongue out part by part, one part further than the best rival (or one part less than Grandma). Then all tongues roll out to scale, so 2/8 falls short of 3/8 in front of the child.",
+  "mistake": "smaller_top_is_bigger",
+  "author": "Claude (shell)",
+  "shell": "anteateropen"
+}

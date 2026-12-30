@@ -1,0 +1,10 @@
+{
+  "subskillId": "5.NF.B.6-1",
+  "mistake": "mixed_number_as_times",
+  "title": "Mouse Moon: Fondue Night",
+  "emoji": "🫕",
+  "premise": "Fondue night on the moon! Melt the recipe, then pull the ladder to take the right part.",
+  "idea": "The child melts the whole recipe first: 2 cheeses and a half, not two halves. Then a ladder with equal steps is pulled up in the pot until it just reaches the top, so half of 2 1/2 can be read as 1 1/4. Two halves make a tiny pot, and the cracker hits the bottom.",
+  "author": "Claude (shell)",
+  "shell": "mousemoon"
+}

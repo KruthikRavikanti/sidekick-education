@@ -1,0 +1,10 @@
+{
+  "subskillId": "4.NF.A.2-2",
+  "mistake": "half_is_always_five",
+  "title": "Tippy Canoe: Just Over Half",
+  "emoji": "🛶",
+  "premise": "These otters love a splash! A canoe tips over when it is MORE than half full.",
+  "idea": "The child seats just enough otters to tip a canoe: 7 of 12, 4 of 7, 5 of 9. Exactly half only wobbles. Whoever thinks half is always 5 puts in 6 every time and gets a dry, bored crew in one canoe and a grumpy wet one in the next. In one round three canoes are loaded already and the child gives umbrellas to the cats beside the ones that will tip.",
+  "author": "Claude (shell)",
+  "shell": "tippycanoe"
+}

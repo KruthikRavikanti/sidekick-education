@@ -1,0 +1,10 @@
+{
+  "subskillId": "4.NF.B.3-3",
+  "mistake": "digits_run_together",
+  "title": "Mouse Moon: Crank It Out",
+  "emoji": "🐭",
+  "premise": "Turn the cheese machine! One click is one slice. One full turn is one whole cheese.",
+  "idea": "A crank with one click for every slice: one full turn is one whole cheese. So 2 3/5 is felt as two turns and three clicks, 13 fifths. Whoever runs the digits together cranks 23 slices and buries the mouse in cheese. Later the child cranks more on top, or turns back to take away, and sees the slices close into whole cheeses.",
+  "author": "Claude (shell)",
+  "shell": "mousemoon"
+}

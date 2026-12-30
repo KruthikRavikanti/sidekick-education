@@ -78,13 +78,15 @@
       say: function () { return 'Drag rooms onto the lot. Then pull the lamp chains!'; },
       ask: function (r) { return r.kind === 'copies' ? 'Each ticket lights {1/' + r.b + '} of the house. Use all ' + r.a + '!' : r.a === r.b ? 'Build a house with {' + r.a + '/' + r.b + '} of it lit up.' : 'Moon looks for a house that is {' + r.a + '/' + r.b + '} lit.'; },
       action: 'Good night!',
-      win: function (r) { return r.b + ' rooms, and ' + r.a + ' of them lit. That is {' + r.a + '/' + r.b + '}!'; },
+      win: function (r) { return r.a === r.b ? 'Every room is lit. {' + r.a + '/' + r.b + '} is the whole house!' : (r.kind === 'copies' ? r.a + ' of the ' : r.a + ' of every ') + r.b + ' rooms are lit. That is {' + r.a + '/' + r.b + '}!'; },
+      // a house of 8 rooms with 6 lit is 3/4 lit too. The tickets name their size, so there the number of rooms is fixed
+      same: function (r, d) { return r.kind === 'light' && d.n > r.b && d.n % r.b === 0 && d.lit.length * r.b === r.a * d.n; },
       why: function (r) { return r.a + ' lit and ' + r.b + ' dark make ' + (r.a + r.b) + ' rooms. The ' + r.b + ' means ALL the rooms.'; },
       how: function (r) { return ['The bottom number is all the rooms. Drag ' + r.b + '.', { at: r.b, say: 'The top number is the lit ones. Pull ' + r.a + (r.a === 1 ? ' chain.' : ' chains.') }]; },
       lesson: function (r) { return ['The bottom number, ' + r.b + ', counts every room.', { at: r.b, say: 'One room is {1/' + r.b + '} of the house now.' }, { at: r.b + r.a, say: r.a + ' of the ' + r.b + ' rooms are lit: {' + r.a + '/' + r.b + '}.' }]; },
       steps: function (r, slip) { var out = [{ tap: 'room', times: slip ? r.a + r.b : r.b }], i; for (i = 0; i < r.a; i++) out.push({ tap: 'r' + i }); return out; },
-      check: function (r, d) { return d.n === r.b && d.lit.length === r.a; }, trap: function (r, d) { return d.n === r.a + r.b && d.lit.length === r.a; }, ready: function (r, d) { return d.n > 0 && d.lit.length > 0; },
-      tell: function (r, d) { var a = d.lit.length; return a === r.a && d.n !== r.b && d.n !== r.a + r.b ? 'That is {' + a + '/' + d.n + '}. The bottom number counts ALL the rooms.' : d.n === r.b ? 'There are ' + r.b + ' rooms. Now light ' + r.a + ' of them.' : null; },
+      check: function (r, d) { return (d.n === r.b && d.lit.length === r.a) || JOBS.light.same(r, d); }, trap: function (r, d) { return d.n === r.a + r.b && d.lit.length === r.a; }, ready: function (r, d) { return d.n > 0 && d.lit.length > 0; },
+      tell: function (r, d) { var a = d.lit.length; return d.n === r.b ? 'There are ' + r.b + ' rooms. Now light ' + r.a + ' of them.' : a === r.a && d.n === r.a + r.b ? null : 'That is {' + a + '/' + d.n + '}. The bottom number counts ALL the rooms.'; },
       scene: function (X, V) {
         var r = X.r, d = X.d, st = X.stage, H = { x: 47, y: 99, w: r.cols > 3 ? 14.4 : 17.4, h: 14.2, cols: r.cols }, cap = r.cols * 4, wall = WALLS[['red', 'teal', 'amber', 'pink', 'blue'][X.index % 5]], roof = false, fresh = -1, hots = [], home = [84, 38], cool = false, i;
         X.memo.lane = X.memo.lane || [];
@@ -114,7 +116,7 @@
             X.memo.lane.forEach(function (o, j) { var h = { x: 9 + j * 14.6, y: 122, w: 3.5, h: 3.3, cols: o.cols }, k; for (k = 0; k < o.n; k++) { var t = spot(h, k); s += D.rect(t[0], t[1], 3.5, 3.3, o.wall[0]) + D.rect(t[0] + 0.5, t[1] + 0.5, 2.5, 2.2, o.lit.indexOf(k) >= 0 ? '#ffdf86' : '#202a5c', 0.3); } s += roofs(h, o.n, '#5a6fe0', ''); });
             V.set(s);
           },
-          point: function () { if (!(X.teach >= 1 || X.help)) return null; if (d.n < r.b) return [90, 92]; if (d.n > r.b) return [90, 117]; if (d.lit.length < r.a) { for (var i = 0; i < d.n; i++) if (d.lit.indexOf(i) < 0) { var q = spot(H, i); return [q[0] + H.w - 1, q[1] + 12]; } } if (d.lit.length > r.a) { var z = spot(H, d.lit[d.lit.length - 1]); return [z[0] + H.w - 1, z[1] + 12]; } return null; },
+          point: function () { if (!(X.teach >= 1 || X.help) || JOBS.light.same(r, d)) return null; if (d.n < r.b) return [90, 92]; if (d.n > r.b) return [90, 117]; if (d.lit.length < r.a) { for (var i = 0; i < d.n; i++) if (d.lit.indexOf(i) < 0) { var q = spot(H, i); return [q[0] + H.w - 1, q[1] + 12]; } } if (d.lit.length > r.a) { var z = spot(H, d.lit[d.lit.length - 1]); return [z[0] + H.w - 1, z[1] + 12]; } return null; },
           miss: function () {
             var a = d.lit.length, n = d.n, dark = a * r.b < r.a * n, pk = peak(H, n); roof = true; cool = true; fresh = -1; M.set({ html: face(dark ? 'oh' : 'cool'), w: 19, h: 19 }); M.moveTo(pk[0] + (dark ? 4 : 0), Math.max(33, pk[1] - (dark ? 6 : 9)));
             if (a === r.a * n / r.b && n !== r.b) X.say('So close! But the sign says ' + r.b + ' rooms.'); else if (dark) { X.later(520, function () { sound('chop'); fx.shake(st, 0.8); fx.boom(st, 'star', pk[0], pk[1] - 2, { n: 12 }); M.shake(); }); X.say('Bonk! Too dark. Moon hit the chimney.'); } else X.say('Too bright! Moon needs sunglasses.');
@@ -122,7 +124,7 @@
           },
           win: function () {
             var pk = peak(H, d.n); X.memo.lane.push({ n: d.n, lit: d.lit.slice(), cols: r.cols, wall: wall }); ['room', 'off'].forEach(function (id) { st.sprites[id].hide(); }); M.set({ html: face('yay'), w: 19, h: 19 }); M.moveTo(pk[0], Math.max(32, pk[1] - 6)); fx.boom(st, 'spark', H.x, 80, { n: 36, size: 1.2 });
-            X.say(['Perfect. Moon curls up on the roof.', 'Zzz. Moon even snores in fractions.', 'Good night, rooms. Good night, Moon.', 'Moon says: five stars. Obviously.', 'The whole lane is asleep!'][X.index % 5]);
+            X.say(JOBS.light.same(r, d) ? '{' + d.lit.length + '/' + d.n + '} is the same as {' + r.a + '/' + r.b + '}. Clever!' : ['Perfect. Moon curls up on the roof.', 'Zzz. Moon even snores in fractions.', 'Good night, rooms. Good night, Moon.', 'Moon says: five stars. Obviously.', 'The whole lane is asleep!'][X.index % 5]);
             X.sk.after(1100, function () { M.set({ html: face('sleep'), w: 19, h: 19 }); asleep = true; sound('tick'); if (X.index === X.total - 1) fx.finale(X, ['#ffe9a6', '#8aa4ff', '#ff8fa8']); });
             X.sk.after(1500, function () { fx.note(st, pk[0] + 10, Math.max(30, pk[1] - 12), 'z z z', '#dfe6ff'); });
           }
@@ -190,7 +192,11 @@
       scene: function (X) {
         var st = X.stage, V = K.view(X, 0, 26, 100, 98, 3, true), n = 0, big = function () { var lit = n >= 3; return '<svg viewBox="-3 -3 20 19" style="width:100%;height:100%;overflow:visible">' + (n ? D.oval(7, 7, 6 + n * 2.5, 6 + n * 2.5, '#ffd877', 'opacity="' + n * 0.12 + '"') : '') + D.rect(-1, -1, 16, 15, '#fffaf0', 1.4) + room(0, 0, 14, 13, { lit: lit, who: 1, mood: ['sleep', 'sad', 'wow', 'happy'][n] }) + D.line(7, 0, 7, 12, '#fffaf0', 0.35, 'opacity=".5"') + '</svg>'; };
         X.play({ html: big(), w: 56, h: 53, x: 50, y: 64, label: 'A sleepy window', hand: [64, 68], onTap: function (k, sp) { n = k; sp.set({ html: big(), w: 56, h: 53 }); if (k === 3) fx.boom(st, 'spark', 50, 60, { n: 30 }); } });
-        var H = JOBS[X.r.job].scene(X, V), draw = H.draw; H.draw = function () { if (X.started()) draw(); else V.set(''); }; H.begin = function () { X.draw(); }; return H;
+        var H = JOBS[X.r.job].scene(X, V), draw = H.draw; H.draw = function () {
+          if (X.started()) { draw(); return; } if (X.step()) { V.set(''); return; }
+          var h = { x: 50, y: 99, w: 17.4, h: 14.2, cols: 2 }, s = P.glow(50, 82, 34, '#ffd877', 0.35), i, q; for (i = 0; i < 4; i++) { q = spot(h, i); s += room(q[0], q[1], h.w, h.h, { lit: i === 2, who: i }); }   // a house for the thing that is picked now
+          q = peak(h, 4); V.set(s + roofs(h, 4, '#5a6fe0', '') + D.pic(X.pick(), q[0], q[1] - 4, 11));
+        }; H.begin = function () { X.draw(); }; return H;
       }
     });
   });

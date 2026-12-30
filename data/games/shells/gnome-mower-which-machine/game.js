@@ -4,9 +4,9 @@ Sidekick.game(Sidekick.shell({
   shell: "gnomemower",
   title: "Gnome Mower: Which Machine?",
   emoji: "🚜",
-  premise: "A mower, a rose cart and a digger. Read what the neighbor wants, pick a machine and drive it over the yard.",
+  premise: "Read what the neighbor wants and pick a machine. Load just enough for the job, then watch it drive!",
   outro: "All the grass inside is area: 5 rows of 8 is 40 square meters. The edge is only 26 meters.",
-  hint: "Where is the job? On all the grass, or only on the edge?",
+  hint: "Is the job on all the grass, or only on the edge? How many in one row, and how many rows?",
   tag: "around_instead_of_inside",
   rounds: [
     { kind: "yard", across: 8, down: 5, want: "mower", trap: "roses", who: "🐇", ask: "Rabbit wants to dance, but the grass is up to her ears!", oops: "Roses only cover the edge: 26. All 40 squares inside are still tall!" },

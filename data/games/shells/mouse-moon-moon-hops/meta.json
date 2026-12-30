@@ -1,0 +1,10 @@
+{
+  "subskillId": "4.NF.B.4-2",
+  "mistake": "times_as_a_mixed_number",
+  "title": "Mouse Moon: Moon Hops",
+  "emoji": "🚀",
+  "premise": "Pip hops across the moon. Every hop is just as long. Put the pillow where he lands!",
+  "idea": "The child slides a pillow along the miles to where Pip will land after 3 jumps of 2/5, then presses the button and watches him jump, drawn to scale. Someone who reads 3 x 2/5 as 3 2/5 puts the pillow far away, and Pip lands on his nose at 6/5.",
+  "author": "Claude (shell)",
+  "shell": "mousemoon"
+}

@@ -15,6 +15,7 @@ usual order stays. No model is called and nothing is guessed.
 about with "mistake" in its meta.json; the games from before December 30, 2026 are named in mistakes.json, so their own
 files did not change.
 """
+import importlib
 import json
 import re
 from collections import Counter
@@ -26,6 +27,7 @@ from pathlib import Path
 from backend.lessons.engine import intake
 
 FILE = Path(__file__).with_name('mistakes.json')
+MORE = Path(__file__).with_name('mistake_tags')   # one file for each newer world: <shell>.json with its tags, <shell>.py with the rules they need
 _AMOUNT = r'\d+ \d+/\d+|\d+/\d+|\d+\.\d+|\d+'
 _NO = re.compile(r"^(no|nope|not|false)\b|\bnot (?:possible|allowed)\b|\b(?:can't|cannot|can not)\b", re.I)
 _YES = re.compile(r'^(yes|yep|true)\b|\b(?:the )?same\b|\bequal\b', re.I)
@@ -34,7 +36,11 @@ _MORE, _LESS = re.compile(r'\b(more|greater|bigger|larger|over|above)\b|>', re.I
 
 @lru_cache(maxsize=1)
 def tags():
-    return json.loads(FILE.read_text(encoding='utf-8'))['skills']
+    found = {skill: list(items) for skill, items in json.loads(FILE.read_text(encoding='utf-8'))['skills'].items()}
+    for path in sorted(MORE.glob('*.json')):
+        for skill, items in json.loads(path.read_text(encoding='utf-8')).items():
+            found.setdefault(skill, []).extend(items)
+    return found
 
 
 class Work:
@@ -102,6 +108,7 @@ RULES = {}
 
 def rule(name):
     def keep(function):
+        assert name not in RULES, f'two rules are called {name}'
         RULES[name] = function
         return function
     return keep
@@ -356,6 +363,12 @@ def _(w): q = w.two('×'); return bool(q) and all(x.isdigit() for x in (q[0], q[
 def _(w): m = re.search(r'÷ ?(\d+)\s*$', re.split('[=≈]', w.check)[0].strip()); return bool(m and w.right is not None) and w.says(w.right * int(m[1]))
 
 
+def _load_more():
+    for path in sorted(MORE.glob('*.py')):
+        if path.stem != '__init__':
+            importlib.import_module(f'backend.games.mistake_tags.{path.stem}')
+
+
 def _right(kid, answer):
     signs = re.sub(r'\s', '', f'{kid}{answer}')
     return bool(str(answer or '').strip()) and (str(kid).strip() == str(answer).strip() if not re.search(r'\w', signs) else intake.same(kid, answer))
@@ -422,3 +435,6 @@ def world(skill, mistakes):
         if item:
             return {'shell': item.get('shell'), 'example': item['slug'], 'mistake': next(tag['about'] for tag in tags()[skill] if tag['id'] == name)}
     return None
+
+
+_load_more()

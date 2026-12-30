@@ -1,5 +1,5 @@
 {
- "about": "The mistakes behind each skill, and the finished game that is about each one. backend/games/mistakes.py reads them, and backend/tests/test_game_mistakes.py runs every example. `about` is safe to show a family, `belief` is for the team. `game` names a game from before December 30, 2026; a newer game names its mistake itself, with \"mistake\" in its meta.json. `seenIn: drawing` means a written answer can not show it.",
+ "about": "The mistakes behind each skill, and the finished game that is about each one. backend/games/mistakes.py reads them, and backend/tests/test_game_mistakes.py runs every example. `about` is safe to show a family, `belief` is for the team. `game` names a game from before December 30, 2026; a newer game names its mistake itself, with \"mistake\" in its meta.json. `seenIn: drawing` means a written answer can not show it. `comesFrom` is the earlier skill that is really missing, empty when it is this skill itself.",
  "skills": {
   "3.NF.A.1-1": [
    {
@@ -16,7 +16,9 @@
       "answer": "1/6",
       "check": ""
      }
-    ]
+    ],
+    "comesFrom": "2.G.A.3-2",
+    "comesFromWhy": "Halves, thirds and fourths say how many shares there are."
    },
    {
     "id": "parts_need_not_be_equal",
@@ -38,7 +40,9 @@
       "answer": "",
       "check": ""
      }
-    ]
+    ],
+    "comesFrom": "2.G.A.3-1",
+    "comesFromWhy": "Shares have to be equal before they get a name."
    }
   ],
   "3.NF.A.1-2": [
@@ -62,7 +66,9 @@
       "answer": "5/8",
       "check": ""
      }
-    ]
+    ],
+    "comesFrom": "3.NF.A.1-1",
+    "comesFromWhy": "The bottom number names the size of one part."
    },
    {
     "id": "three_and_four",
@@ -84,7 +90,9 @@
       "answer": "3 fourths",
       "check": ""
      }
-    ]
+    ],
+    "comesFrom": "3.NF.A.1-1",
+    "comesFromWhy": "The bottom number counts all the parts of one whole."
    }
   ],
   "3.NF.A.1-3": [
@@ -102,7 +110,9 @@
       "answer": "No, the wholes are different sizes",
       "check": ""
      }
-    ]
+    ],
+    "comesFrom": "",
+    "comesFromWhy": "The idea of this skill itself is missing."
    },
    {
     "id": "colored_parts_counted_twice",
@@ -124,7 +134,9 @@
       "answer": "2/5",
       "check": ""
      }
-    ]
+    ],
+    "comesFrom": "3.NF.A.1-2",
+    "comesFromWhy": "The colored parts belong to all the parts."
    }
   ],
   "3.NF.A.2-1": [
@@ -142,7 +154,9 @@
       "answer": "1/6",
       "check": ""
      }
-    ]
+    ],
+    "comesFrom": "2.MD.B.6-1",
+    "comesFromWhy": "On any number line the spaces count, not the marks."
    },
    {
     "id": "uneven_spaces",
@@ -150,7 +164,9 @@
     "belief": "Draws the first spaces tiny and the last one huge",
     "from": "picked by hand",
     "newWorld": "Wobble Bridge",
-    "seenIn": "drawing"
+    "seenIn": "drawing",
+    "comesFrom": "2.MD.B.6-1",
+    "comesFromWhy": "A number line needs even spaces."
    }
   ],
   "3.NF.A.2-2": [
@@ -168,7 +184,9 @@
       "answer": "3/4",
       "check": ""
      }
-    ]
+    ],
+    "comesFrom": "2.MD.B.6-2",
+    "comesFromWhy": "A jump starts at 0, and the start is not a jump."
    },
    {
     "id": "cuts_by_the_top_number",
@@ -184,7 +202,9 @@
       "answer": "4",
       "check": ""
      }
-    ]
+    ],
+    "comesFrom": "3.NF.A.2-1",
+    "comesFromWhy": "The bottom number says how many spaces there are."
    }
   ],
   "3.NF.A.2-3": [
@@ -202,7 +222,9 @@
       "answer": "Between 1 and 2",
       "check": ""
      }
-    ]
+    ],
+    "comesFrom": "3.NF.A.1-2",
+    "comesFromWhy": "A fraction counts unit parts, and counting can go on past the whole."
    },
    {
     "id": "whole_line_is_one",
@@ -224,7 +246,9 @@
       "answer": "3/2",
       "check": ""
      }
-    ]
+    ],
+    "comesFrom": "3.NF.A.1-3",
+    "comesFromWhy": "First find what 1 whole is."
    }
   ],
   "3.NF.A.3-1": [
@@ -248,7 +272,9 @@
       "answer": "Yes",
       "check": ""
      }
-    ]
+    ],
+    "comesFrom": "3.NF.A.1-1",
+    "comesFromWhy": "More parts in the whole means smaller parts."
    },
    {
     "id": "look_alike_is_equal",
@@ -270,7 +296,9 @@
       "answer": "No",
       "check": ""
      }
-    ]
+    ],
+    "comesFrom": "3.NF.A.1-1",
+    "comesFromWhy": "The size of a part depends on how many parts there are."
    }
   ],
   "3.NF.A.3-3": [
@@ -288,7 +316,9 @@
       "answer": "1",
       "check": ""
      }
-    ]
+    ],
+    "comesFrom": "2.G.A.3-3",
+    "comesFromWhy": "A full set of parts is one whole."
    },
    {
     "id": "three_as_three_thirds",
@@ -310,7 +340,9 @@
       "answer": "5/1",
       "check": ""
      }
-    ]
+    ],
+    "comesFrom": "2.G.A.3-3",
+    "comesFromWhy": "3 thirds make only one whole."
    }
   ],
   "3.NF.A.3-4": [
@@ -328,7 +360,9 @@
       "answer": "1/4",
       "check": ""
      }
-    ]
+    ],
+    "comesFrom": "1.G.A.3-3",
+    "comesFromWhy": "More shares means smaller shares."
    },
    {
     "id": "smaller_top_is_bigger",
@@ -344,7 +378,9 @@
       "answer": "5/8",
       "check": ""
      }
-    ]
+    ],
+    "comesFrom": "3.NF.A.1-2",
+    "comesFromWhy": "With parts of one size, more of them is more."
    }
   ],
   "4.NF.A.1-1": [
@@ -368,7 +404,9 @@
       "answer": "12",
       "check": ""
      }
-    ]
+    ],
+    "comesFrom": "3.NF.A.3-2",
+    "comesFromWhy": "Equal fractions come from cutting every part, and a model shows it."
    },
    {
     "id": "only_doubles",
@@ -396,7 +434,9 @@
       "answer": "6",
       "check": ""
      }
-    ]
+    ],
+    "comesFrom": "3.NF.A.3-2",
+    "comesFromWhy": "Parts can be cut into any number, not only two."
    }
   ],
   "4.NF.A.1-2": [
@@ -420,7 +460,9 @@
       "answer": "Yes",
       "check": ""
      }
-    ]
+    ],
+    "comesFrom": "3.NF.A.3-1",
+    "comesFromWhy": "Two names can stand for one size."
    },
    {
     "id": "smaller_pieces_is_less",
@@ -442,7 +484,9 @@
       "answer": "Yes",
       "check": ""
      }
-    ]
+    ],
+    "comesFrom": "3.NF.A.3-1",
+    "comesFromWhy": "Two names can stand for one size."
    }
   ],
   "4.NF.A.2-1": [
@@ -466,7 +510,9 @@
       "answer": "3/4",
       "check": ""
      }
-    ]
+    ],
+    "comesFrom": "3.NF.A.3-4",
+    "comesFromWhy": "Tops can be compared only when the parts are one size."
    },
    {
     "id": "cannot_change_the_bottom",
@@ -482,7 +528,9 @@
       "answer": "3/4",
       "check": ""
      }
-    ]
+    ],
+    "comesFrom": "4.NF.A.1-1",
+    "comesFromWhy": "A fraction can get a new bottom number and stay the same."
    }
   ],
   "4.NF.A.2-2": [
@@ -506,7 +554,9 @@
       "answer": "Less",
       "check": ""
      }
-    ]
+    ],
+    "comesFrom": "3.NF.A.3-2",
+    "comesFromWhy": "2/4, 3/6 and 4/8 are all a half."
    },
    {
     "id": "half_is_always_five",
@@ -534,7 +584,9 @@
       "answer": "Less",
       "check": ""
      }
-    ]
+    ],
+    "comesFrom": "3.NF.A.3-2",
+    "comesFromWhy": "Half depends on how many parts there are."
    }
   ],
   "4.NF.A.2-3": [
@@ -552,7 +604,9 @@
       "answer": "No, the wholes are different sizes",
       "check": ""
      }
-    ]
+    ],
+    "comesFrom": "3.NF.A.1-3",
+    "comesFromWhy": "A fraction is a part of its own whole."
    },
    {
     "id": "whole_shrank",
@@ -574,7 +628,9 @@
       "answer": "4/9",
       "check": "2/3 × 2/3 = 4/9"
      }
-    ]
+    ],
+    "comesFrom": "3.NF.A.1-3",
+    "comesFromWhy": "The second part has a new, smaller whole."
    }
   ],
   "4.NF.B.3-1": [
@@ -592,7 +648,9 @@
       "answer": "3/5",
       "check": ""
      }
-    ]
+    ],
+    "comesFrom": "3.NF.A.1-2",
+    "comesFromWhy": "A fraction counts parts of one size, and the size is not added."
    },
    {
     "id": "takes_away_but_adds_bottoms",
@@ -614,7 +672,9 @@
       "answer": "4/6",
       "check": ""
      }
-    ]
+    ],
+    "comesFrom": "3.NF.A.1-2",
+    "comesFromWhy": "Taking parts away does not change their size."
    }
   ],
   "4.NF.B.3-3": [
@@ -632,7 +692,9 @@
       "answer": "1 2/4",
       "check": ""
      }
-    ]
+    ],
+    "comesFrom": "2.NBT.B.7-2",
+    "comesFromWhy": "Breaking a whole into parts is the same idea as breaking a ten."
    },
    {
     "id": "digits_run_together",
@@ -654,7 +716,9 @@
       "answer": "13/5",
       "check": ""
      }
-    ]
+    ],
+    "comesFrom": "3.NF.A.2-3",
+    "comesFromWhy": "A fraction past 1 is wholes and parts."
    }
   ],
   "4.NF.B.3-4": [
@@ -672,7 +736,9 @@
       "answer": "7/8",
       "check": "3/8 + 4/8 = 7/8"
      }
-    ]
+    ],
+    "comesFrom": "4.NF.B.3-1",
+    "comesFromWhy": "Joining parts of one size keeps the size."
    },
    {
     "id": "adds_in_every_story",
@@ -688,7 +754,9 @@
       "answer": "3/6",
       "check": "5/6 - 2/6 = 3/6"
      }
-    ]
+    ],
+    "comesFrom": "2.OA.A.1-1",
+    "comesFromWhy": "What happens in the story decides plus or minus."
    }
   ],
   "4.NF.B.4-1": [
@@ -706,7 +774,9 @@
       "answer": "3",
       "check": ""
      }
-    ]
+    ],
+    "comesFrom": "3.NF.A.1-2",
+    "comesFromWhy": "The top counts, the bottom names the part."
    },
    {
     "id": "every_mark_is_one_step",
@@ -714,7 +784,9 @@
     "belief": "Counts every mark as one step, also when a step covers two marks",
     "from": "skill map, Eedi 18777",
     "newWorld": "Cable Car",
-    "seenIn": "drawing"
+    "seenIn": "drawing",
+    "comesFrom": "3.NF.A.2-2",
+    "comesFromWhy": "A step has the length of the unit fraction."
    }
   ],
   "4.NF.B.4-2": [
@@ -732,7 +804,9 @@
       "answer": "6/5",
       "check": ""
      }
-    ]
+    ],
+    "comesFrom": "4.NF.B.4-1",
+    "comesFromWhy": "More copies change how many, not how big."
    },
    {
     "id": "times_as_a_mixed_number",
@@ -754,7 +828,9 @@
       "answer": "12/8",
       "check": ""
      }
-    ]
+    ],
+    "comesFrom": "3.OA.A.1-1",
+    "comesFromWhy": "3 times something is 3 groups of it."
    }
   ],
   "4.NF.B.4-3": [
@@ -772,7 +848,9 @@
       "answer": "15/4",
       "check": "5 × 3/4 = 15/4"
      }
-    ]
+    ],
+    "comesFrom": "4.NF.B.4-1",
+    "comesFromWhy": "Everybody takes copies of a part."
    },
    {
     "id": "adds_in_every_story",
@@ -788,7 +866,9 @@
       "answer": "15/4",
       "check": "5 × 3/4 = 15/4"
      }
-    ]
+    ],
+    "comesFrom": "3.OA.A.3-1",
+    "comesFromWhy": "The same amount for everybody means equal groups."
    }
   ],
   "4.NF.C.5-1": [
@@ -806,7 +886,9 @@
       "answer": "30",
       "check": ""
      }
-    ]
+    ],
+    "comesFrom": "4.NF.A.1-1",
+    "comesFromWhy": "The top has to grow along with the bottom."
    },
    {
     "id": "thirty_is_more_than_three",
@@ -828,7 +910,9 @@
       "answer": "Yes",
       "check": ""
      }
-    ]
+    ],
+    "comesFrom": "4.NF.A.1-2",
+    "comesFromWhy": "More and smaller pieces can be the same amount."
    }
   ],
   "4.NF.C.6-1": [
@@ -846,7 +930,9 @@
       "answer": "0.07",
       "check": ""
      }
-    ]
+    ],
+    "comesFrom": "4.NF.C.5-1",
+    "comesFromWhy": "A tenth and a hundredth are different sizes."
    },
    {
     "id": "top_and_bottom_as_digits",
@@ -868,7 +954,9 @@
       "answer": "0.07",
       "check": ""
      }
-    ]
+    ],
+    "comesFrom": "4.NF.C.5-1",
+    "comesFromWhy": "The bottom number is the name of the place, not a digit."
    }
   ],
   "4.NF.C.6-2": [
@@ -886,7 +974,9 @@
       "answer": "0.3",
       "check": ""
      }
-    ]
+    ],
+    "comesFrom": "4.NF.C.6-1",
+    "comesFromWhy": "The first place is tenths, the second hundredths."
    },
    {
     "id": "point_five_after_five",
@@ -902,7 +992,9 @@
       "answer": "Halfway between 0 and 1",
       "check": ""
      }
-    ]
+    ],
+    "comesFrom": "4.NF.C.6-1",
+    "comesFromWhy": "0.5 is 5 tenths, which is less than 1."
    }
   ],
   "4.NF.C.7-1": [
@@ -920,7 +1012,9 @@
       "answer": "0.5",
       "check": ""
      }
-    ]
+    ],
+    "comesFrom": "4.NF.C.5-1",
+    "comesFromWhy": "Both have to be read in hundredths."
    },
    {
     "id": "shorter_is_bigger",
@@ -936,7 +1030,9 @@
       "answer": "0.45",
       "check": ""
      }
-    ]
+    ],
+    "comesFrom": "4.NF.C.5-1",
+    "comesFromWhy": "Both have to be read in hundredths."
    }
   ],
   "4.NF.C.7-2": [
@@ -954,7 +1050,9 @@
       "answer": "=",
       "check": ""
      }
-    ]
+    ],
+    "comesFrom": "4.NF.C.5-1",
+    "comesFromWhy": "4 tenths and 40 hundredths are the same."
    },
    {
     "id": "zeros_never_matter",
@@ -970,7 +1068,9 @@
       "answer": ">",
       "check": ""
      }
-    ]
+    ],
+    "comesFrom": "4.NF.C.6-1",
+    "comesFromWhy": "The zero shows that there are no tenths."
    }
   ],
   "5.NF.A.1-1": [
@@ -988,7 +1088,9 @@
       "answer": "8/12 and 3/12",
       "check": ""
      }
-    ]
+    ],
+    "comesFrom": "4.NF.A.1-1",
+    "comesFromWhy": "Top and bottom change together."
    },
    {
     "id": "only_the_smallest_common_bottom",
@@ -1004,7 +1106,9 @@
       "answer": "Yes",
       "check": ""
      }
-    ]
+    ],
+    "comesFrom": "4.NF.A.1-1",
+    "comesFromWhy": "A fraction has many equal names."
    }
   ],
   "5.NF.A.1-3": [
@@ -1022,7 +1126,9 @@
       "answer": "1 7/12",
       "check": ""
      }
-    ]
+    ],
+    "comesFrom": "4.NF.B.3-3",
+    "comesFromWhy": "Break a whole when there are too few parts."
    },
    {
     "id": "loses_the_new_whole",
@@ -1044,7 +1150,9 @@
       "answer": "4 1/4",
       "check": ""
      }
-    ]
+    ],
+    "comesFrom": "4.NF.B.3-3",
+    "comesFromWhy": "Enough parts make a new whole."
    }
   ],
   "5.NF.A.2-1": [
@@ -1062,7 +1170,9 @@
       "answer": "3/8",
       "check": "7/8 - 1/2 = 3/8"
      }
-    ]
+    ],
+    "comesFrom": "4.NF.B.3-4",
+    "comesFromWhy": "What happens in the story decides plus or minus."
    },
    {
     "id": "part_of_or_part_more",
@@ -1084,7 +1194,9 @@
       "answer": "13/12",
       "check": "3/4 + 1/3 = 13/12"
      }
-    ]
+    ],
+    "comesFrom": "3.NF.A.1-3",
+    "comesFromWhy": "1/3 of it needs a whole, 1/3 meter does not."
    }
   ],
   "5.NF.A.2-2": [
@@ -1102,7 +1214,9 @@
       "answer": "No",
       "check": ""
      }
-    ]
+    ],
+    "comesFrom": "4.NF.A.2-2",
+    "comesFromWhy": "Halves help to see how big a fraction is."
    },
    {
     "id": "rounds_everything_up",
@@ -1118,7 +1232,9 @@
       "answer": "Less",
       "check": ""
      }
-    ]
+    ],
+    "comesFrom": "4.NF.A.2-2",
+    "comesFromWhy": "Nearly 1 is still less than 1."
    }
   ],
   "5.NF.B.3-2": [
@@ -1136,7 +1252,9 @@
       "answer": "5/4",
       "check": "5 ÷ 4 = 5/4"
      }
-    ]
+    ],
+    "comesFrom": "5.NF.B.3-1",
+    "comesFromWhy": "What is left over can be shared too, as a fraction."
    },
    {
     "id": "shares_with_other_math",
@@ -1158,7 +1276,9 @@
       "answer": "2 17/20",
       "check": "8 ÷ 5 + 1 1/4 = 2 17/20"
      }
-    ]
+    ],
+    "comesFrom": "3.OA.A.2-1",
+    "comesFromWhy": "Sharing equally is what dividing means."
    }
   ],
   "5.NF.B.4-3": [
@@ -1176,7 +1296,9 @@
       "answer": "3/8",
       "check": "1/2 × 3/4 = 3/8"
      }
-    ]
+    ],
+    "comesFrom": "3.MD.C.7-1",
+    "comesFromWhy": "Area is side times side."
    },
    {
     "id": "gives_the_uncovered_part",
@@ -1192,7 +1314,9 @@
       "answer": "3/8",
       "check": "1/2 × 3/4 = 3/8"
      }
-    ]
+    ],
+    "comesFrom": "3.MD.C.6-1",
+    "comesFromWhy": "Area counts the squares that are covered."
    }
   ],
   "5.NF.B.5-1": [
@@ -1210,7 +1334,9 @@
       "answer": "Less",
       "check": ""
      }
-    ]
+    ],
+    "comesFrom": "5.NF.B.4-1",
+    "comesFromWhy": "A part of a number is less than the number."
    },
    {
     "id": "a_fraction_always_makes_smaller",
@@ -1226,7 +1352,9 @@
       "answer": "More",
       "check": ""
      }
-    ]
+    ],
+    "comesFrom": "3.NF.A.2-3",
+    "comesFromWhy": "A fraction can be more than 1."
    }
   ],
   "5.NF.B.5-2": [
@@ -1244,7 +1372,9 @@
       "answer": "Less than (4)",
       "check": ""
      }
-    ]
+    ],
+    "comesFrom": "5.NF.B.4-1",
+    "comesFromWhy": "A part of a number is less than the number."
    },
    {
     "id": "times_a_part_as_take_it_away",
@@ -1266,7 +1396,9 @@
       "answer": "3",
       "check": ""
      }
-    ]
+    ],
+    "comesFrom": "5.NF.B.4-1",
+    "comesFromWhy": "1/4 times 8 is the fourth itself, not what is left."
    }
   ],
   "5.NF.B.6-1": [
@@ -1284,7 +1416,9 @@
       "answer": "5/4",
       "check": "2 1/2 × 1/2 = 5/4"
      }
-    ]
+    ],
+    "comesFrom": "3.OA.B.5-3",
+    "comesFromWhy": "Every piece takes part: the wholes and the parts."
    },
    {
     "id": "mixed_number_as_times",
@@ -1300,7 +1434,9 @@
       "answer": "5/4",
       "check": "2 1/2 × 1/2 = 5/4"
      }
-    ]
+    ],
+    "comesFrom": "4.NF.B.3-3",
+    "comesFromWhy": "2 1/2 is 2 and 1/2, not 2 times 1/2."
    }
   ],
   "5.NF.B.6-2": [
@@ -1318,7 +1454,9 @@
       "answer": "1/2",
       "check": ""
      }
-    ]
+    ],
+    "comesFrom": "5.NF.B.4-1",
+    "comesFromWhy": "2/3 of 3/4 is a part of the 3/4."
    },
    {
     "id": "counts_every_colored_square",
@@ -1334,7 +1472,9 @@
       "answer": "1/2",
       "check": ""
      }
-    ]
+    ],
+    "comesFrom": "5.NF.B.4-2",
+    "comesFromWhy": "Only the squares in both parts count."
    }
   ],
   "5.NF.B.7-1": [
@@ -1358,7 +1498,9 @@
       "answer": "1/12",
       "check": ""
      }
-    ]
+    ],
+    "comesFrom": "3.OA.A.2-1",
+    "comesFromWhy": "Sharing makes each share smaller."
    },
    {
     "id": "takes_it_from_the_bottom",
@@ -1374,7 +1516,9 @@
       "answer": "1/10",
       "check": ""
      }
-    ]
+    ],
+    "comesFrom": "1.G.A.3-3",
+    "comesFromWhy": "More shares means smaller shares."
    }
   ],
   "5.NF.B.7-3": [
@@ -1392,7 +1536,9 @@
       "answer": "12",
       "check": "3 ÷ 1/4 = 12"
      }
-    ]
+    ],
+    "comesFrom": "3.OA.A.2-2",
+    "comesFromWhy": "How many fit is dividing."
    },
    {
     "id": "divides_the_other_way",
@@ -1414,7 +1560,9 @@
       "answer": "1/8",
       "check": "1/2 ÷ 4 = 1/8"
      }
-    ]
+    ],
+    "comesFrom": "3.OA.A.2-3",
+    "comesFromWhy": "What is shared comes first."
    }
   ],
   "K.OA.A.2-1": [
@@ -1432,7 +1580,9 @@
       "answer": "5",
       "check": "8 - 3 = 5"
      }
-    ]
+    ],
+    "comesFrom": "K.OA.A.1-1",
+    "comesFromWhy": "Acting it out shows more or fewer."
    }
   ],
   "1.OA.A.1-1": [
@@ -1450,7 +1600,9 @@
       "answer": "15",
       "check": "9 + 6 = 15"
      }
-    ]
+    ],
+    "comesFrom": "K.OA.A.2-3",
+    "comesFromWhy": "First tell what happens, then count."
    }
   ],
   "1.OA.A.1-2": [
@@ -1468,7 +1620,9 @@
       "answer": "7",
       "check": "12 - 5 = 7"
      }
-    ]
+    ],
+    "comesFrom": "K.OA.A.2-3",
+    "comesFromWhy": "First tell what happens, then see what is not known."
    }
   ],
   "1.OA.A.1-3": [
@@ -1486,7 +1640,9 @@
       "answer": "4",
       "check": "11 - 7 = 4"
      }
-    ]
+    ],
+    "comesFrom": "K.CC.C.6-1",
+    "comesFromWhy": "Matching one to one shows how many more."
    }
   ],
   "2.OA.A.1-1": [
@@ -1504,7 +1660,9 @@
       "answer": "18",
       "check": "45 - 27 = 18"
      }
-    ]
+    ],
+    "comesFrom": "1.OA.A.1-3",
+    "comesFromWhy": "More can also ask for the difference."
    }
   ],
   "2.MD.B.5-1": [
@@ -1522,7 +1680,9 @@
       "answer": "27",
       "check": "45 - 18 = 27"
      }
-    ]
+    ],
+    "comesFrom": "1.OA.A.1-1",
+    "comesFromWhy": "Cutting off makes it shorter."
    }
   ],
   "3.OA.A.3-3": [
@@ -1540,7 +1700,9 @@
       "answer": "54",
       "check": "6 × 9 = 54"
      }
-    ]
+    ],
+    "comesFrom": "3.OA.A.1-1",
+    "comesFromWhy": "The same length again and again means groups."
    }
   ],
   "3.MD.A.2-2": [
@@ -1558,7 +1720,9 @@
       "answer": "5",
       "check": "9 - 4 = 5"
      }
-    ]
+    ],
+    "comesFrom": "2.OA.A.1-1",
+    "comesFromWhy": "What the story asks decides the math."
    }
   ],
   "4.OA.A.2-1": [
@@ -1576,7 +1740,9 @@
       "answer": "24",
       "check": "6 × 4 = 24"
      }
-    ]
+    ],
+    "comesFrom": "4.OA.A.1-1",
+    "comesFromWhy": "4 times as many is 4 groups, not 4 more."
    }
   ],
   "4.OA.A.2-2": [
@@ -1594,7 +1760,9 @@
       "answer": "4",
       "check": "28 ÷ 7 = 4"
      }
-    ]
+    ],
+    "comesFrom": "3.OA.A.2-2",
+    "comesFromWhy": "How many times is how many groups fit."
    }
   ],
   "4.OA.A.3-1": [
@@ -1612,7 +1780,9 @@
       "answer": "75",
       "check": "15 × 8 - 45 = 75"
      }
-    ]
+    ],
+    "comesFrom": "3.OA.D.8-1",
+    "comesFromWhy": "Every step has its own operation."
    }
   ],
   "5.MD.B.2-2": [
@@ -1630,7 +1800,9 @@
       "answer": "1/2",
       "check": "(1/4 + 1/4 + 1/2 + 1) ÷ 4 = 1/2"
      }
-    ]
+    ],
+    "comesFrom": "3.OA.A.2-1",
+    "comesFromWhy": "Shared equally means dividing the total."
    }
   ],
   "3.OA.A.3-2": [
@@ -1648,7 +1820,9 @@
       "answer": "56",
       "check": "7 × 8 = 56"
      }
-    ]
+    ],
+    "comesFrom": "3.OA.A.1-2",
+    "comesFromWhy": "Rows of the same size are groups."
    }
   ],
   "3.MD.C.7-2": [
@@ -1666,7 +1840,9 @@
       "answer": "40",
       "check": "8 × 5 = 40"
      }
-    ]
+    ],
+    "comesFrom": "3.MD.C.6-1",
+    "comesFromWhy": "Area counts the squares inside."
    }
   ],
   "6.NS.A.1-3": [
@@ -1684,7 +1860,9 @@
       "answer": "8",
       "check": "6 ÷ 3/4 = 8"
      }
-    ]
+    ],
+    "comesFrom": "3.OA.A.2-2",
+    "comesFromWhy": "How many fit is dividing."
    },
    {
     "id": "divides_the_other_way",
@@ -1700,7 +1878,9 @@
       "answer": "8",
       "check": "6 ÷ 3/4 = 8"
      }
-    ]
+    ],
+    "comesFrom": "5.NF.B.7-3",
+    "comesFromWhy": "What is shared comes first."
    }
   ]
  }

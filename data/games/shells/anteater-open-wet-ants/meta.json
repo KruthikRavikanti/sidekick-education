@@ -1,0 +1,10 @@
+{
+  "subskillId": "4.NF.C.7-1",
+  "title": "Anteater Open: Wet Ants",
+  "emoji": "☂️",
+  "premise": "Slurp! A long wet tongue is on its way. Open an umbrella for every ant it will reach.",
+  "idea": "Ants wear decimals that say how far away they stand. The child opens umbrellas for those a tongue of 0.3 will reach. Then the ants walk to their places on the 0 to 1 line and the tongue rolls out: 0.45 stays dry, and an ant without an umbrella gets slobbered.",
+  "mistake": "shorter_is_bigger",
+  "author": "Claude (shell)",
+  "shell": "anteateropen"
+}

@@ -1,0 +1,1928 @@
+{
+ "anteateropen": {
+  "name": "Anteater Open",
+  "oneLine": "Anteaters hold a tongue contest, and every tongue unrolls exactly as long as its number says.",
+  "actions": [
+   "slide",
+   "measure",
+   "tap-each",
+   "drag"
+  ],
+  "models": [
+   "number-line",
+   "fraction-pieces",
+   "ruler",
+   "bar-model"
+  ],
+  "topics": [
+   "comparing",
+   "fractions",
+   "equivalent-fractions",
+   "decimals",
+   "length"
+  ],
+  "numbers": [
+   "fractions",
+   "decimals"
+  ],
+  "places": [
+   "sports-field",
+   "animals"
+  ],
+  "moods": [
+   "silly",
+   "adventure"
+  ],
+  "tone": "playful",
+  "heroes": [
+   "anteaters",
+   "ants",
+   "a parrot who is the judge"
+  ],
+  "things": [
+   "tongue",
+   "ruler",
+   "medal",
+   "umbrella",
+   "towel",
+   "number card",
+   "ant",
+   "lane"
+  ],
+  "shows": "Two numbers are two lengths: 5/8 reaches further than 3/8, and 0.45 further than 0.3.",
+  "bestFor": "comparing two fractions or two decimals under one",
+  "notFor": "numbers over 1, bottoms over 12, adding, decimals past hundredths",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": true
+  },
+  "kinds": {
+   "pull": {
+    "does": "Pull a tongue out part by part, one part further than one or two rivals, or one part less than Grandma.",
+    "keys": [
+     "pull",
+     "rivals",
+     "under",
+     "trap"
+    ],
+    "actions": [
+     "slide",
+     "add-one"
+    ],
+    "models": [
+     "fraction-pieces",
+     "number-line"
+    ],
+    "topics": [
+     "fractions",
+     "comparing"
+    ],
+    "numbers": [
+     "fractions"
+    ]
+   },
+   "cut": {
+    "does": "Keep the same number of parts and make them fatter or thinner until the tongue beats a rival.",
+    "keys": [
+     "cut",
+     "rivals",
+     "trap"
+    ],
+    "actions": [
+     "slide",
+     "split"
+    ],
+    "models": [
+     "fraction-pieces"
+    ],
+    "topics": [
+     "fractions",
+     "comparing"
+    ],
+    "numbers": [
+     "fractions"
+    ]
+   },
+   "ruler": {
+    "does": "Slide a ruler to more or fewer marks until it reads two tongues, then hang a medal on the longer one.",
+    "keys": [
+     "ruler"
+    ],
+    "actions": [
+     "slide",
+     "measure",
+     "drag"
+    ],
+    "models": [
+     "ruler",
+     "fraction-pieces"
+    ],
+    "topics": [
+     "equivalent-fractions",
+     "comparing",
+     "fractions"
+    ],
+    "numbers": [
+     "fractions"
+    ]
+   },
+   "stripes": {
+    "does": "Tap two tongues to split their stripes until both have the same number of them, then give the medal.",
+    "keys": [
+     "stripes"
+    ],
+    "actions": [
+     "split",
+     "drag"
+    ],
+    "models": [
+     "fraction-pieces"
+    ],
+    "topics": [
+     "equivalent-fractions",
+     "comparing",
+     "fractions"
+    ],
+    "numbers": [
+     "fractions"
+    ]
+   },
+   "hide": {
+    "does": "Open an umbrella for every ant whose decimal is within reach of the tongue.",
+    "keys": [
+     "hide",
+     "ants"
+    ],
+    "actions": [
+     "tap-each",
+     "sort"
+    ],
+    "models": [
+     "number-line",
+     "place-value"
+    ],
+    "topics": [
+     "decimals",
+     "comparing"
+    ],
+    "numbers": [
+     "decimals"
+    ]
+   },
+   "shower": {
+    "does": "Pull a tongue along hundredths so that it reaches some decimals and not the others.",
+    "keys": [
+     "shower",
+     "dry"
+    ],
+    "actions": [
+     "slide",
+     "aim"
+    ],
+    "models": [
+     "number-line",
+     "place-value"
+    ],
+    "topics": [
+     "decimals",
+     "comparing"
+    ],
+    "numbers": [
+     "decimals"
+    ]
+   }
+  }
+ },
+ "blanketbears": {
+  "name": "Blanket Bears",
+  "oneLine": "Sleepy bears share one long blanket: fold it fair by hand, or somebody gets cold toes.",
+  "actions": [
+   "split",
+   "slide",
+   "share"
+  ],
+  "models": [
+   "fraction-pieces",
+   "bar-model",
+   "part-whole",
+   "circle"
+  ],
+  "topics": [
+   "fractions",
+   "division",
+   "comparing"
+  ],
+  "numbers": [
+   "fractions",
+   "to-20"
+  ],
+  "places": [
+   "home",
+   "night",
+   "forest"
+  ],
+  "moods": [
+   "cozy",
+   "silly"
+  ],
+  "tone": "playful",
+  "heroes": [
+   "bears",
+   "cubs",
+   "a grandma bear in a nightcap"
+  ],
+  "things": [
+   "blanket",
+   "bed",
+   "clothespin",
+   "name tag",
+   "scissors",
+   "ribbon"
+  ],
+  "shows": "Parts only get a fraction name when they are equal, and a share of a share is smaller than the piece.",
+  "bestFor": "unit fractions as equal parts, unit fraction divided by a whole number",
+  "notFor": "parts over 6 when folding, non-unit fractions, adding fractions",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": true
+  },
+  "kinds": {
+   "fold": {
+    "does": "Press fold lines into a long blanket and slide them until every bear has the same size.",
+    "keys": [
+     "bears",
+     "patches",
+     "folds",
+     "trap"
+    ],
+    "actions": [
+     "split",
+     "slide"
+    ],
+    "models": [
+     "fraction-pieces",
+     "bar-model"
+    ],
+    "topics": [
+     "fractions"
+    ],
+    "numbers": [
+     "fractions"
+    ]
+   },
+   "round": {
+    "does": "Turn the fold lines round a round bed until all slices are the same size.",
+    "keys": [
+     "bears",
+     "patches",
+     "folds",
+     "trap",
+     "bed"
+    ],
+    "actions": [
+     "split",
+     "turn"
+    ],
+    "models": [
+     "fraction-pieces",
+     "circle"
+    ],
+    "topics": [
+     "fractions"
+    ],
+    "numbers": [
+     "fractions"
+    ]
+   },
+   "piece": {
+    "does": "Pull out copies of one uneven piece until they match the whole blanket, and so name it.",
+    "keys": [
+     "pieces",
+     "pip"
+    ],
+    "actions": [
+     "measure",
+     "slide"
+    ],
+    "models": [
+     "bar-model",
+     "part-whole"
+    ],
+    "topics": [
+     "fractions"
+    ],
+    "numbers": [
+     "fractions"
+    ]
+   },
+   "share": {
+    "does": "Unroll the blanket, count the small shares in all pieces and turn the name tag of one share.",
+    "keys": [
+     "part",
+     "cubs",
+     "trap"
+    ],
+    "actions": [
+     "slide",
+     "write"
+    ],
+    "models": [
+     "bar-model",
+     "fraction-pieces"
+    ],
+    "topics": [
+     "fractions",
+     "division"
+    ],
+    "numbers": [
+     "fractions"
+    ]
+   },
+   "cubs": {
+    "does": "Tuck cubs into a piece until each share is as wide as the ribbon.",
+    "keys": [
+     "part",
+     "tiny",
+     "trap"
+    ],
+    "actions": [
+     "share",
+     "drag"
+    ],
+    "models": [
+     "bar-model"
+    ],
+    "topics": [
+     "fractions",
+     "division"
+    ],
+    "numbers": [
+     "fractions"
+    ]
+   },
+   "cut": {
+    "does": "Slide the scissors to where the share of one cub ends.",
+    "keys": [
+     "part",
+     "cubs",
+     "cut"
+    ],
+    "actions": [
+     "split",
+     "slide"
+    ],
+    "models": [
+     "bar-model"
+    ],
+    "topics": [
+     "fractions",
+     "division"
+    ],
+    "numbers": [
+     "fractions"
+    ]
+   }
+  }
+ },
+ "echocave": {
+  "name": "Echo Cave",
+  "oneLine": "Pick a tool for the story: a horn calls whole groups of bats, a rope one, a lamp sends one off.",
+  "actions": [
+   "drag",
+   "add-one",
+   "group"
+  ],
+  "models": [
+   "equal-groups",
+   "array",
+   "counters"
+  ],
+  "topics": [
+   "word-problems",
+   "multiplication",
+   "division",
+   "comparing",
+   "addition",
+   "subtraction"
+  ],
+  "numbers": [
+   "to-100"
+  ],
+  "places": [
+   "underground",
+   "night",
+   "animals"
+  ],
+  "moods": [
+   "silly",
+   "mystery"
+  ],
+  "tone": "playful",
+  "heroes": [
+   "bats",
+   "a grumpy stone door"
+  ],
+  "things": [
+   "cave",
+   "horn",
+   "rope",
+   "lamp",
+   "hammock",
+   "hook",
+   "crystal"
+  ],
+  "shows": "Times as many brings whole groups again and again; more or fewer only changes a few single bats.",
+  "bestFor": "telling times as many from more, and how many times from how many more",
+  "notFor": "answers over 60, fractions, decimals, division with something left over",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": true
+  },
+  "kinds": {
+   "times": {
+    "does": "Blow the horn once for every whole group until the crowd is that many times as big.",
+    "keys": [
+     "bats",
+     "times",
+     "ask"
+    ],
+    "actions": [
+     "drag",
+     "group"
+    ],
+    "models": [
+     "equal-groups",
+     "array"
+    ],
+    "topics": [
+     "word-problems",
+     "multiplication",
+     "comparing"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   },
+   "more": {
+    "does": "Start with the same number of bats and pull the rope for each one more.",
+    "keys": [
+     "bats",
+     "more",
+     "ask"
+    ],
+    "actions": [
+     "drag",
+     "add-one"
+    ],
+    "models": [
+     "counters"
+    ],
+    "topics": [
+     "word-problems",
+     "addition",
+     "comparing"
+    ],
+    "numbers": [
+     "to-20"
+    ]
+   },
+   "less": {
+    "does": "Start with the same number of bats and send one off for each one fewer.",
+    "keys": [
+     "bats",
+     "less",
+     "ask"
+    ],
+    "actions": [
+     "drag",
+     "add-one"
+    ],
+    "models": [
+     "counters"
+    ],
+    "topics": [
+     "word-problems",
+     "subtraction",
+     "comparing"
+    ],
+    "numbers": [
+     "to-20"
+    ]
+   },
+   "beds": {
+    "does": "Hang one bed for every group as big as the small one, then let the big crowd go to sleep.",
+    "keys": [
+     "kind",
+     "small",
+     "big",
+     "ask"
+    ],
+    "actions": [
+     "drag",
+     "group"
+    ],
+    "models": [
+     "equal-groups"
+    ],
+    "topics": [
+     "word-problems",
+     "division",
+     "comparing"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   },
+   "hooks": {
+    "does": "Pull out one hook for every bat that has no partner in the small group.",
+    "keys": [
+     "kind",
+     "small",
+     "big",
+     "ask"
+    ],
+    "actions": [
+     "drag",
+     "slide"
+    ],
+    "models": [
+     "counters"
+    ],
+    "topics": [
+     "word-problems",
+     "subtraction",
+     "comparing"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   }
+  }
+ },
+ "gnomemower": {
+  "name": "Gnome Mower",
+  "oneLine": "A garden gnome on a tiny red mower does jobs for the neighbors on a lawn seen from above.",
+  "actions": [
+   "paint",
+   "build",
+   "steer",
+   "find"
+  ],
+  "models": [
+   "area-model",
+   "array",
+   "fraction-pieces"
+  ],
+  "topics": [
+   "area-perimeter",
+   "multiplication",
+   "fractions",
+   "word-problems",
+   "addition"
+  ],
+  "numbers": [
+   "fractions",
+   "to-100"
+  ],
+  "places": [
+   "farm-garden"
+  ],
+  "moods": [
+   "silly",
+   "builder"
+  ],
+  "tone": "playful",
+  "heroes": [
+   "gnome",
+   "neighbors who look over the hedge"
+  ],
+  "things": [
+   "mower",
+   "grass",
+   "hay",
+   "flower",
+   "bee",
+   "fence",
+   "vase",
+   "hedge"
+  ],
+  "shows": "Area is the part that is covered. The edge is something else, and two colors meet only in one corner.",
+  "bestFor": "area with whole or fraction sides, and inside or around",
+  "notFor": "more than 6 parts a side, rows over 9, shapes that are not rectangles",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": true
+  },
+  "kinds": {
+   "mow": {
+    "does": "Mow a patch with fraction sides, then set out one box of hay for every part that was mowed.",
+    "keys": [
+     "wide",
+     "long",
+     "trap"
+    ],
+    "actions": [
+     "paint",
+     "add-one"
+    ],
+    "models": [
+     "area-model",
+     "fraction-pieces"
+    ],
+    "topics": [
+     "area-perimeter",
+     "fractions",
+     "multiplication"
+    ],
+    "numbers": [
+     "fractions"
+    ]
+   },
+   "bloom": {
+    "does": "Mow some strips, water some across, then put bees on the parts that are both mowed and wet.",
+    "keys": [
+     "mow",
+     "water"
+    ],
+    "actions": [
+     "paint",
+     "tap-each"
+    ],
+    "models": [
+     "area-model",
+     "fraction-pieces"
+    ],
+    "topics": [
+     "fractions",
+     "multiplication"
+    ],
+    "numbers": [
+     "fractions"
+    ]
+   },
+   "rows": {
+    "does": "Read a story, pick rows, a fence or a vase, and stretch it out to the numbers in the story.",
+    "keys": [
+     "a",
+     "b",
+     "want",
+     "trap",
+     "ask",
+     "who",
+     "oops"
+    ],
+    "actions": [
+     "find",
+     "build"
+    ],
+    "models": [
+     "array",
+     "equal-groups"
+    ],
+    "topics": [
+     "word-problems",
+     "multiplication",
+     "area-perimeter",
+     "addition"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   },
+   "yard": {
+    "does": "Read a wish, pick a machine, load it in packs for the inside or the edge, then watch it drive.",
+    "keys": [
+     "across",
+     "down",
+     "want",
+     "trap",
+     "ask",
+     "who",
+     "oops"
+    ],
+    "actions": [
+     "find",
+     "build",
+     "aim"
+    ],
+    "models": [
+     "area-model",
+     "array",
+     "equal-groups"
+    ],
+    "topics": [
+     "word-problems",
+     "area-perimeter",
+     "multiplication",
+     "addition"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   }
+  }
+ },
+ "lightsoutlane": {
+  "name": "Lights Out Lane",
+  "oneLine": "A sleepy street at night: build a house room by room and light it, or pack milk for every room.",
+  "actions": [
+   "build",
+   "drag",
+   "tap-each"
+  ],
+  "models": [
+   "fraction-pieces",
+   "part-whole",
+   "counters"
+  ],
+  "topics": [
+   "fractions",
+   "counting"
+  ],
+  "numbers": [
+   "fractions",
+   "to-20"
+  ],
+  "places": [
+   "night",
+   "city",
+   "home"
+  ],
+  "moods": [
+   "cozy",
+   "silly"
+  ],
+  "tone": "playful",
+  "heroes": [
+   "the Moon in a nightcap",
+   "sleepy little monsters",
+   "a snail milkman",
+   "two cats"
+  ],
+  "things": [
+   "house",
+   "room",
+   "lamp chain",
+   "cookie",
+   "milk bottle",
+   "tray",
+   "roof"
+  ],
+  "shows": "The bottom number counts all the parts once, and the top number says how many of them are lit.",
+  "bestFor": "reading and building a fraction of a whole, and finding the whole",
+  "notFor": "more than 10 rooms, improper fractions, comparing, equal fractions, adding",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": true
+  },
+  "kinds": {
+   "light": {
+    "does": "Build as many rooms as the bottom number says, then light as many as the top number says.",
+    "keys": [
+     "light"
+    ],
+    "actions": [
+     "build",
+     "tap-each"
+    ],
+    "models": [
+     "fraction-pieces",
+     "part-whole"
+    ],
+    "topics": [
+     "fractions"
+    ],
+    "numbers": [
+     "fractions"
+    ]
+   },
+   "copies": {
+    "does": "The order is a stack of unit fraction tickets: build the house and light one room for each ticket.",
+    "keys": [
+     "copies"
+    ],
+    "actions": [
+     "build",
+     "tap-each"
+    ],
+    "models": [
+     "fraction-pieces"
+    ],
+    "topics": [
+     "fractions"
+    ],
+    "numbers": [
+     "fractions"
+    ]
+   },
+   "house": {
+    "does": "Pack a tray that is the fraction: cookies for awake rooms on top, one milk for every room below.",
+    "keys": [
+     "house",
+     "next",
+     "both"
+    ],
+    "actions": [
+     "drag",
+     "add-one"
+    ],
+    "models": [
+     "part-whole",
+     "counters"
+    ],
+    "topics": [
+     "fractions",
+     "counting"
+    ],
+    "numbers": [
+     "fractions",
+     "to-20"
+    ]
+   }
+  }
+ },
+ "mousemoon": {
+  "name": "Mouse Moon",
+  "oneLine": "The moon is cheese. Mice in space suits get whole cheeses, crank out slices, hop along miles and melt fondue.",
+  "actions": [
+   "share",
+   "turn",
+   "slide",
+   "pour"
+  ],
+  "models": [
+   "fraction-pieces",
+   "number-line",
+   "open-jumps",
+   "capacity"
+  ],
+  "topics": [
+   "fractions",
+   "equivalent-fractions",
+   "addition",
+   "subtraction",
+   "multiplication",
+   "word-problems"
+  ],
+  "numbers": [
+   "fractions",
+   "mixed-numbers"
+  ],
+  "places": [
+   "space",
+   "kitchen-food",
+   "animals"
+  ],
+  "moods": [
+   "silly",
+   "adventure"
+  ],
+  "tone": "playful",
+  "heroes": [
+   "Captain Crumb, a mouse in a space suit",
+   "Pip the hopping mouse"
+  ],
+  "things": [
+   "cheese",
+   "slice",
+   "crank",
+   "plate",
+   "pillow",
+   "pot",
+   "ladder"
+  ],
+  "shows": "Whole numbers and mixed numbers as equal slices of cheese, always drawn to scale.",
+  "bestFor": "mixed numbers, whole numbers as fractions, a number times a fraction",
+  "notFor": "unlike bottoms, bottoms over 8, more than 45 slices, dividing fractions",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": true
+  },
+  "kinds": {
+   "feed": {
+    "does": "Set a cheese cutter, then hand pieces to the mice until every plate holds one whole cheese.",
+    "keys": [
+     "feed",
+     "cut"
+    ],
+    "actions": [
+     "share",
+     "drag"
+    ],
+    "models": [
+     "fraction-pieces",
+     "equal-groups"
+    ],
+    "topics": [
+     "fractions",
+     "equivalent-fractions"
+    ],
+    "numbers": [
+     "fractions",
+     "to-10"
+    ]
+   },
+   "crank": {
+    "does": "Turn a crank: one click is one slice, one turn a whole cheese. Make, add or take away mixed numbers.",
+    "keys": [
+     "crank",
+     "more",
+     "less"
+    ],
+    "actions": [
+     "turn",
+     "add-one"
+    ],
+    "models": [
+     "fraction-pieces"
+    ],
+    "topics": [
+     "fractions",
+     "addition",
+     "subtraction"
+    ],
+    "numbers": [
+     "mixed-numbers",
+     "fractions"
+    ]
+   },
+   "hop": {
+    "does": "Slide a pillow to where a mouse lands after equal jumps of a fraction of a mile, then watch him jump.",
+    "keys": [
+     "hop"
+    ],
+    "actions": [
+     "slide",
+     "aim"
+    ],
+    "models": [
+     "number-line",
+     "open-jumps"
+    ],
+    "topics": [
+     "fractions",
+     "multiplication"
+    ],
+    "numbers": [
+     "fractions",
+     "mixed-numbers"
+    ]
+   },
+   "pot": {
+    "does": "Melt a mixed number of cheeses in a pot, then stretch a ladder of equal steps to find a fraction of it.",
+    "keys": [
+     "pot",
+     "of",
+     "words"
+    ],
+    "actions": [
+     "pour",
+     "measure"
+    ],
+    "models": [
+     "capacity",
+     "fraction-pieces"
+    ],
+    "topics": [
+     "fractions",
+     "multiplication",
+     "word-problems"
+    ],
+    "numbers": [
+     "mixed-numbers",
+     "fractions"
+    ]
+   }
+  }
+ },
+ "noodlebar": {
+  "name": "Noodle Bar",
+  "oneLine": "Two noodles as long as the numbers in a story: lay them end to end or side by side, then make the answer.",
+  "actions": [
+   "drag",
+   "slide",
+   "add-one"
+  ],
+  "models": [
+   "bar-model",
+   "part-whole",
+   "ruler"
+  ],
+  "topics": [
+   "word-problems",
+   "addition",
+   "subtraction",
+   "comparing",
+   "length"
+  ],
+  "numbers": [
+   "to-20",
+   "to-100"
+  ],
+  "places": [
+   "kitchen-food",
+   "city",
+   "animals"
+  ],
+  "moods": [
+   "silly",
+   "cozy"
+  ],
+  "tone": "playful",
+  "heroes": [
+   "an octopus chef",
+   "a flamingo with a growing neck"
+  ],
+  "things": [
+   "noodle",
+   "bamboo mat",
+   "drying pole",
+   "scissors",
+   "dough",
+   "box",
+   "truck"
+  ],
+  "shows": "Together means end to end; how many more means side by side, and the bit between them is the answer.",
+  "bestFor": "choosing add or subtract in one-step stories, compare stories, lengths",
+  "notFor": "sums over 100, two-step stories, fractions, two equal numbers",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": true
+  },
+  "kinds": {
+   "mat": {
+    "does": "Drag a loose noodle next to the first or to its end on a bamboo mat, then pull out the answer.",
+    "keys": [
+     "kind",
+     "a",
+     "b",
+     "lay",
+     "who",
+     "top",
+     "flagB",
+     "trap",
+     "ask",
+     "why"
+    ],
+    "actions": [
+     "drag",
+     "slide"
+    ],
+    "models": [
+     "bar-model",
+     "counters",
+     "part-whole"
+    ],
+    "topics": [
+     "word-problems",
+     "comparing",
+     "addition",
+     "subtraction"
+    ],
+    "numbers": [
+     "to-20"
+    ]
+   },
+   "flo": {
+    "does": "Hang a noodle beside another or clip it to the end; a flamingo slurps up the answer in tens and ones.",
+    "keys": [
+     "kind",
+     "a",
+     "b",
+     "lay",
+     "who",
+     "trap",
+     "ask",
+     "why"
+    ],
+    "actions": [
+     "drag",
+     "add-one"
+    ],
+    "models": [
+     "bar-model",
+     "part-whole",
+     "place-value"
+    ],
+    "topics": [
+     "word-problems",
+     "addition",
+     "subtraction",
+     "comparing"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   },
+   "box": {
+    "does": "Cut a giant noodle with scissors or stick dough on, then pull out a box as long as it is now.",
+    "keys": [
+     "kind",
+     "a",
+     "b",
+     "lay",
+     "unit",
+     "pal",
+     "trap",
+     "ask",
+     "why"
+    ],
+    "actions": [
+     "drag",
+     "slide",
+     "add-one"
+    ],
+    "models": [
+     "bar-model",
+     "ruler",
+     "place-value"
+    ],
+    "topics": [
+     "length",
+     "word-problems",
+     "addition",
+     "subtraction"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   }
+  }
+ },
+ "pigeoncourt": {
+  "name": "Pigeon Court",
+  "oneLine": "A rooftop court of pigeons: weigh bread, fill seed jars, and drop the birds that cannot be right.",
+  "actions": [
+   "balance",
+   "aim",
+   "pour",
+   "find"
+  ],
+  "models": [
+   "scale-balance",
+   "fraction-pieces",
+   "bar-model",
+   "capacity"
+  ],
+  "topics": [
+   "equivalent-fractions",
+   "fractions",
+   "comparing",
+   "rounding-estimating",
+   "addition"
+  ],
+  "numbers": [
+   "fractions",
+   "mixed-numbers"
+  ],
+  "places": [
+   "city",
+   "animals"
+  ],
+  "moods": [
+   "silly"
+  ],
+  "tone": "playful",
+  "heroes": [
+   "pigeons",
+   "a judge in a wig"
+  ],
+  "things": [
+   "scale",
+   "bread",
+   "seed jar",
+   "trapdoor",
+   "perch",
+   "paper bag"
+  ],
+  "shows": "Smaller pieces can still be the same amount, and two jars that are not full stay under two.",
+  "bestFor": "equal fractions, comparing fractions, checking whether a fraction sum can be true",
+  "notFor": "fractions over 1 as parts, bottom numbers over 12, exact adding practice",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": true
+  },
+  "kinds": {
+   "rule": {
+    "does": "Push the pans to how the scale will stand for two fractions, then the bags open.",
+    "keys": [
+     "scales"
+    ],
+    "actions": [
+     "balance",
+     "aim"
+    ],
+    "models": [
+     "scale-balance",
+     "bar-model"
+    ],
+    "topics": [
+     "equivalent-fractions",
+     "comparing"
+    ],
+    "numbers": [
+     "fractions"
+    ]
+   },
+   "docket": {
+    "does": "Two scales at once, each with two fractions to compare.",
+    "keys": [
+     "scales"
+    ],
+    "actions": [
+     "balance",
+     "aim"
+    ],
+    "models": [
+     "scale-balance"
+    ],
+    "topics": [
+     "equivalent-fractions",
+     "comparing"
+    ],
+    "numbers": [
+     "fractions"
+    ]
+   },
+   "match": {
+    "does": "Lay small pieces until they are just as much bread as the big pieces.",
+    "keys": [
+     "match",
+     "by",
+     "trap"
+    ],
+    "actions": [
+     "build",
+     "drag"
+    ],
+    "models": [
+     "fraction-pieces",
+     "bar-model"
+    ],
+    "topics": [
+     "equivalent-fractions"
+    ],
+    "numbers": [
+     "fractions"
+    ]
+   },
+   "tube": {
+    "does": "Put a perch where the seeds of two jars will end in a tall glass.",
+    "keys": [
+     "tube"
+    ],
+    "actions": [
+     "aim",
+     "slide"
+    ],
+    "models": [
+     "capacity",
+     "number-line"
+    ],
+    "topics": [
+     "fractions",
+     "rounding-estimating",
+     "addition"
+    ],
+    "numbers": [
+     "fractions"
+    ]
+   },
+   "jars": {
+    "does": "Fill two jars by hand to their fractions and see what is missing.",
+    "keys": [
+     "jars"
+    ],
+    "actions": [
+     "pour"
+    ],
+    "models": [
+     "capacity"
+    ],
+    "topics": [
+     "fractions",
+     "rounding-estimating"
+    ],
+    "numbers": [
+     "fractions"
+    ]
+   },
+   "doors": {
+    "does": "Open the trapdoor under every bird whose sum cannot be right.",
+    "keys": [
+     "doors",
+     "claims"
+    ],
+    "actions": [
+     "find"
+    ],
+    "models": [
+     "capacity"
+    ],
+    "topics": [
+     "rounding-estimating",
+     "addition",
+     "fractions"
+    ],
+    "numbers": [
+     "fractions",
+     "mixed-numbers"
+    ]
+   }
+  }
+ },
+ "soupdragon": {
+  "name": "Soup Dragon",
+  "oneLine": "A dragon cooks for knights: one big pot, the same scoop again, or fair bowls. The story decides.",
+  "actions": [
+   "drag",
+   "pour",
+   "share",
+   "find"
+  ],
+  "models": [
+   "capacity",
+   "equal-groups",
+   "bar-model"
+  ],
+  "topics": [
+   "word-problems",
+   "fractions",
+   "multiplication",
+   "division",
+   "addition",
+   "subtraction"
+  ],
+  "numbers": [
+   "fractions",
+   "mixed-numbers",
+   "to-10"
+  ],
+  "places": [
+   "kitchen-food",
+   "castle-magic"
+  ],
+  "moods": [
+   "silly",
+   "cozy"
+  ],
+  "tone": "playful",
+  "heroes": [
+   "a dragon in a chef's hat",
+   "knights"
+  ],
+  "things": [
+   "soup pot",
+   "ladle",
+   "jug",
+   "glass",
+   "knight",
+   "dragon"
+  ],
+  "shows": "Putting together, copying the same amount and sharing fairly look different, even with the same numbers.",
+  "bestFor": "choosing the operation in fraction stories, sharing equally as dividing",
+  "notFor": "more than 6 knights, over 7 liters, bottoms over 6, taking away a fraction",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": true
+  },
+  "kinds": {
+   "each": {
+    "does": "Each knight gets the same fraction of a liter: take the copy scoop once for every knight.",
+    "keys": [
+     "each",
+     "ask"
+    ],
+    "actions": [
+     "drag",
+     "pour"
+    ],
+    "models": [
+     "capacity",
+     "equal-groups"
+    ],
+    "topics": [
+     "word-problems",
+     "multiplication",
+     "fractions"
+    ],
+    "numbers": [
+     "fractions",
+     "mixed-numbers"
+    ]
+   },
+   "mix": {
+    "does": "Whole liters and a part of a liter go together in the big pot.",
+    "keys": [
+     "mix",
+     "ask"
+    ],
+    "actions": [
+     "drag",
+     "pour"
+    ],
+    "models": [
+     "capacity"
+    ],
+    "topics": [
+     "word-problems",
+     "addition",
+     "fractions"
+    ],
+    "numbers": [
+     "fractions",
+     "mixed-numbers"
+    ]
+   },
+   "share": {
+    "does": "Take the fair bowls and pour every liter, so all knights get the same part.",
+    "keys": [
+     "share",
+     "ask"
+    ],
+    "actions": [
+     "drag",
+     "share"
+    ],
+    "models": [
+     "capacity",
+     "equal-groups"
+    ],
+    "topics": [
+     "word-problems",
+     "division",
+     "fractions"
+    ],
+    "numbers": [
+     "fractions",
+     "mixed-numbers"
+    ]
+   },
+   "feast": {
+    "does": "Hand out one liter jugs until every knight has the same and all the soup is gone.",
+    "keys": [
+     "feast",
+     "ask"
+    ],
+    "actions": [
+     "drag",
+     "share"
+    ],
+    "models": [
+     "capacity",
+     "equal-groups"
+    ],
+    "topics": [
+     "word-problems",
+     "division",
+     "fractions"
+    ],
+    "numbers": [
+     "fractions",
+     "mixed-numbers",
+     "to-10"
+    ]
+   },
+   "left": {
+    "does": "Each knight drinks some whole liters. See how much soup stays on the shelf.",
+    "keys": [
+     "feast",
+     "drinks",
+     "ask"
+    ],
+    "actions": [
+     "drag"
+    ],
+    "models": [
+     "capacity",
+     "equal-groups"
+    ],
+    "topics": [
+     "word-problems",
+     "subtraction"
+    ],
+    "numbers": [
+     "to-10"
+    ]
+   },
+   "gulp": {
+    "does": "The dragon drinks some liters first, then the knights share the rest equally.",
+    "keys": [
+     "feast",
+     "gulp",
+     "ask"
+    ],
+    "actions": [
+     "drag",
+     "share"
+    ],
+    "models": [
+     "capacity",
+     "equal-groups"
+    ],
+    "topics": [
+     "word-problems",
+     "subtraction",
+     "division",
+     "fractions"
+    ],
+    "numbers": [
+     "fractions",
+     "mixed-numbers",
+     "to-10"
+    ]
+   }
+  }
+ },
+ "tippycanoe": {
+  "name": "Tippy Canoe",
+  "oneLine": "Otters fill the seats of a canoe that tips over as soon as it is more than half full.",
+  "actions": [
+   "slide",
+   "aim",
+   "drag"
+  ],
+  "models": [
+   "fraction-pieces",
+   "part-whole"
+  ],
+  "topics": [
+   "fractions",
+   "comparing"
+  ],
+  "numbers": [
+   "fractions",
+   "to-20"
+  ],
+  "places": [
+   "river-pond",
+   "animals"
+  ],
+  "moods": [
+   "silly",
+   "fast"
+  ],
+  "tone": "playful",
+  "heroes": [
+   "otters in swim caps",
+   "cats who hate water"
+  ],
+  "things": [
+   "canoe",
+   "seat",
+   "umbrella",
+   "pier",
+   "river"
+  ],
+  "shows": "Half of the bottom number decides whether a fraction is more or less than one half.",
+  "bestFor": "comparing fractions with one half",
+  "notFor": "more than 18 seats, 10 or 11 seats, other benchmarks than one half, adding",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": true
+  },
+  "kinds": {
+   "seats": {
+    "does": "Seat just enough otters so that the canoe is more than half full and tips.",
+    "keys": [
+     "seats"
+    ],
+    "actions": [
+     "slide",
+     "aim"
+    ],
+    "models": [
+     "fraction-pieces",
+     "part-whole"
+    ],
+    "topics": [
+     "fractions",
+     "comparing"
+    ],
+    "numbers": [
+     "fractions",
+     "to-20"
+    ]
+   },
+   "canoes": {
+    "does": "Three canoes are partly full. Bring an umbrella to the cat beside each one that will tip.",
+    "keys": [
+     "canoes"
+    ],
+    "actions": [
+     "drag",
+     "find"
+    ],
+    "models": [
+     "fraction-pieces"
+    ],
+    "topics": [
+     "fractions",
+     "comparing"
+    ],
+    "numbers": [
+     "fractions"
+    ]
+   }
+  }
+ },
+ "tolltroll": {
+  "name": "Toll Troll",
+  "oneLine": "A mossy troll guards a bridge and takes gold, silver and copper coins, each ten times bigger than the next.",
+  "actions": [
+   "balance",
+   "swap",
+   "write",
+   "drag"
+  ],
+  "models": [
+   "scale-balance",
+   "money",
+   "place-value"
+  ],
+  "topics": [
+   "decimals",
+   "fractions",
+   "equivalent-fractions",
+   "place-value",
+   "comparing",
+   "money"
+  ],
+  "numbers": [
+   "decimals",
+   "fractions"
+  ],
+  "places": [
+   "river-pond",
+   "castle-magic"
+  ],
+  "moods": [
+   "silly",
+   "adventure"
+  ],
+  "tone": "playful",
+  "heroes": [
+   "troll",
+   "animals who want to cross"
+  ],
+  "things": [
+   "coin",
+   "bridge",
+   "basket",
+   "cart",
+   "stone wheel",
+   "purse",
+   "sign"
+  ],
+  "shows": "A silver is as big as ten coppers and a gold as ten silvers, so every digit has its size.",
+  "bestFor": "tenths and hundredths, as fractions and as decimals",
+  "notFor": "thousandths, adding decimals, prices over 9 gold coins",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": true
+  },
+  "kinds": {
+   "pour": {
+    "does": "Drop coins in a basket until the bridge on the troll's head is level: 3 silvers, 30 coppers.",
+    "keys": [
+     "tenths",
+     "coppers",
+     "start",
+     "trap",
+     "who"
+    ],
+    "actions": [
+     "balance",
+     "swap"
+    ],
+    "models": [
+     "scale-balance",
+     "money"
+    ],
+    "topics": [
+     "equivalent-fractions",
+     "fractions"
+    ],
+    "numbers": [
+     "fractions"
+    ]
+   },
+   "tag": {
+    "does": "Spin three stone wheels to write a toll like 7/100 as a decimal, and watch the real coins drop.",
+    "keys": [
+     "num",
+     "den",
+     "trap",
+     "who"
+    ],
+    "actions": [
+     "write"
+    ],
+    "models": [
+     "place-value",
+     "money"
+    ],
+    "topics": [
+     "decimals",
+     "fractions",
+     "place-value"
+    ],
+    "numbers": [
+     "decimals",
+     "fractions"
+    ]
+   },
+   "zero": {
+    "does": "Push a stone zero to its place, so that the price on the sign fits the coins in the purse.",
+    "keys": [
+     "digits",
+     "want",
+     "trap",
+     "loose",
+     "who"
+    ],
+    "actions": [
+     "drag",
+     "order"
+    ],
+    "models": [
+     "place-value",
+     "money"
+    ],
+    "topics": [
+     "decimals",
+     "place-value",
+     "comparing"
+    ],
+    "numbers": [
+     "decimals"
+    ]
+   }
+  }
+ },
+ "wobblebridge": {
+  "name": "Wobble Bridge",
+  "oneLine": "Flamingos hold up a rope bridge from 0 to 1. A wide space sags until the goat gets wet.",
+  "actions": [
+   "drag",
+   "split",
+   "slide"
+  ],
+  "models": [
+   "number-line",
+   "fraction-pieces"
+  ],
+  "topics": [
+   "fractions",
+   "equivalent-fractions"
+  ],
+  "numbers": [
+   "fractions"
+  ],
+  "places": [
+   "river-pond",
+   "animals"
+  ],
+  "moods": [
+   "silly",
+   "calm"
+  ],
+  "tone": "playful",
+  "heroes": [
+   "goats",
+   "flamingos",
+   "a grumpy crocodile"
+  ],
+  "things": [
+   "bridge",
+   "flamingo",
+   "goat",
+   "carrot",
+   "lamp",
+   "river"
+  ],
+  "shows": "Only same-size spaces from 0 to 1 are unit fractions. The bottom number says how many spaces.",
+  "bestFor": "splitting 0 to 1 evenly, and marking a fraction by its bottom number",
+  "notFor": "fractions of 1 or more, bottoms over 8, sevenths by hand, decimals",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": true
+  },
+  "kinds": {
+   "snack": {
+    "does": "Make even spaces by hand, then lay the carrot at the unit fraction, one space from 0.",
+    "keys": [
+     "parts",
+     "snack"
+    ],
+    "actions": [
+     "drag",
+     "split"
+    ],
+    "models": [
+     "number-line"
+    ],
+    "topics": [
+     "fractions"
+    ],
+    "numbers": [
+     "fractions"
+    ]
+   },
+   "asleep": {
+    "does": "Some flamingos sleep at the right places. Put the others in the middle of the wide spaces.",
+    "keys": [
+     "parts",
+     "asleep",
+     "snack"
+    ],
+    "actions": [
+     "drag",
+     "split"
+    ],
+    "models": [
+     "number-line"
+    ],
+    "topics": [
+     "fractions"
+    ],
+    "numbers": [
+     "fractions"
+    ]
+   },
+   "squeezed": {
+    "does": "All flamingos stand crowded near 0. Spread them until every space is the same.",
+    "keys": [
+     "parts",
+     "squeezed"
+    ],
+    "actions": [
+     "drag",
+     "split"
+    ],
+    "models": [
+     "number-line"
+    ],
+    "topics": [
+     "fractions"
+    ],
+    "numbers": [
+     "fractions"
+    ]
+   },
+   "parts": {
+    "does": "Carry flamingos under the bridge by hand and make this many even spaces.",
+    "keys": [
+     "parts"
+    ],
+    "actions": [
+     "drag",
+     "split"
+    ],
+    "models": [
+     "number-line"
+    ],
+    "topics": [
+     "fractions"
+    ],
+    "numbers": [
+     "fractions"
+    ]
+   },
+   "lamp": {
+    "does": "Pull the captain to choose how many even spaces, then hang the lamp at a fraction.",
+    "keys": [
+     "lamp",
+     "start",
+     "who"
+    ],
+    "actions": [
+     "slide",
+     "drag"
+    ],
+    "models": [
+     "number-line"
+    ],
+    "topics": [
+     "fractions",
+     "equivalent-fractions"
+    ],
+    "numbers": [
+     "fractions"
+    ]
+   }
+  }
+ }
+}
