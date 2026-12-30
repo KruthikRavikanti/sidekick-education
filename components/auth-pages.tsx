@@ -13,8 +13,6 @@ import { RecoveryEmailPage } from "./email-account-pages";
 import { clearTour } from "./tour";
 
 export function AuthPage({ signup = false }: { signup?: boolean }) {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [googleAvailable, setGoogleAvailable] = useState(false);
@@ -44,8 +42,13 @@ export function AuthPage({ signup = false }: { signup?: boolean }) {
       .catch(() => undefined);
     return () => controller.abort();
   }, [checking]);
-  async function submit(event: React.FormEvent) {
+  async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    // Read from the form itself: on a slow phone a parent can start typing before the page is ready, and what they
+    // typed must not be wiped when it is.
+    const typed = new FormData(event.currentTarget);
+    const email = String(typed.get("email") ?? "");
+    const password = String(typed.get("password") ?? "");
     setBusy(true);
     setError(null);
     try {
@@ -109,8 +112,7 @@ export function AuthPage({ signup = false }: { signup?: boolean }) {
               autoComplete="email"
               required
               maxLength={254}
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              name="email"
             />
             <label htmlFor="account-password">Password</label>
             <input
@@ -119,12 +121,11 @@ export function AuthPage({ signup = false }: { signup?: boolean }) {
               autoComplete={signup ? "new-password" : "current-password"}
               required
               maxLength={128}
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
+              name="password"
             />
             {signup && (
               <p className="field-help">
-                Use a long, unique password. You’ll create a separate PIN for
+                Use at least 12 characters. You’ll make a separate PIN for
                 parent mode.
               </p>
             )}
