@@ -518,6 +518,28 @@ test("a lesson that is not coming leaves the row, and the results open with the 
   await expect(page.locator(".lesson-suggestion")).toHaveCount(0);
 });
 
+test("when today's lessons are used up the child hears so, with something else to do", async ({ page }) => {
+  const { cards, game } = await pageBeingMade(page);
+  cards.game = "ready";
+  let held = false;
+  await page.route("**/api/lessons/kid/request", (route) => {
+    held = true;
+    return route.fulfill({ status: 200, json: { queued: false, state: "none", reason: "daily_limit" } });
+  });
+  await page.route("**/api/lessons/kid/suggestion?*", (route) => route.fulfill({ status: 200, json: {
+    enabled: true, state: "none", reason: held ? "daily_limit" : null, lesson: null, canRequest: !held } }));
+  await readPage(page);
+  await expect(page.getByRole("heading", { name: game.title, exact: true })).toBeVisible();
+  const card = page.getByRole("region", { name: "Your next lesson", exact: true });
+  await expect(card.getByRole("heading", { name: "Your next lesson will be ready tomorrow.", exact: true })).toBeVisible({ timeout: 1 });
+  await expect(card.getByRole("link", { name: "Pick puzzles", exact: true })).toHaveAttribute("href", "/kid/practice");
+  await expect(page.getByText(/limit|daily_limit/i)).toHaveCount(0);
+  await assertNoHorizontalOverflow(page);
+  await page.screenshot({ path: path.join(screenshots, "lessons-used-up.png"), fullPage: true });
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.screenshot({ path: path.join(screenshots, "lessons-used-up-laptop.png"), fullPage: true });
+});
+
 test("a lesson that never finishes does not keep the child waiting for good", async ({ page }) => {
   await page.clock.install();
   const { cards, game } = await pageBeingMade(page);

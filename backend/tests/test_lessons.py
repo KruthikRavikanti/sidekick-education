@@ -421,19 +421,10 @@ def test_every_piece_takes_a_childs_taps_with_something_picked_before(tmp_path):
     # The real player and every kit piece: new taps, the whole board, untap and tap again, counts, and Show me.
     lesson = checked()
     html, _ = frame.build_document(lesson, assemble.bundle())
-    import re
-    page_file = tmp_path / 'kit.html'
-    page_file.write_text(re.sub(r'<meta http-equiv="Content-Security-Policy"[^>]*>', '', html), encoding='utf-8')
-    if not lesson_robot.available():
-        pytest.skip('Node.js is not available here')
     # The pieces that can start with something picked, and a few of each other kind. SIDEKICK_LESSONS_VERIFY_ALL=1 plays all of them.
     few = ['bars', 'pie', 'grid', 'blocks', 'counters', 'pictures', 'checklist', 'fractionwall', 'meter', 'pricetags', 'soundboxes', 'text', 'coins', 'numberline', 'roundhill', 'share']
-    done = subprocess.run(['node', str(Path(__file__).with_name('lesson_taps.mjs')), str(page_file), *([] if __import__('os').environ.get('SIDEKICK_LESSONS_VERIFY_ALL') else few)],
-                          cwd=str(frame.ROOT), capture_output=True, text=True, timeout=600)
-    if done.returncode and 'Executable doesn' in done.stderr:
-        pytest.skip('no browser here')
-    assert done.returncode == 0, done.stderr[-600:]
-    out = json.loads(done.stdout)
+    every = __import__('os').environ.get('SIDEKICK_LESSONS_VERIFY_ALL')
+    out = in_browser('lesson_taps.mjs', open_page(html, tmp_path / 'kit.html'), *([] if every else few), timeout=600)
     assert out['off'] == [] and out['errors'] == [] and out['tried']['groups'] >= 16
 
 
@@ -2096,3 +2087,72 @@ def test_another_familys_page_is_never_shown_or_started(family, security_context
     unlock(other)
     sibling = create_child(other, name='Sam').json()
     assert other.get(path).status_code == 404 and other.get(f"/api/lessons/parent/{sibling['id']}/made/{page_id}").status_code == 404
+
+
+# ------------------------------------------------------------------ the Sound button in the lesson bar
+
+def in_browser(script_name, page_file, *args, timeout=300):
+    """Run one of the browser scripts beside this file on a built lesson page, or skip where there is no Node or no browser."""
+    if not lesson_robot.available():
+        pytest.skip('Node.js is not available here')
+    done = subprocess.run(['node', str(Path(__file__).with_name(script_name)), str(page_file), *args], cwd=str(frame.ROOT), capture_output=True, text=True, timeout=timeout)
+    if done.returncode and 'Executable doesn' in done.stderr:
+        pytest.skip('no browser here')
+    assert done.returncode == 0, done.stderr[-800:]
+    return json.loads(done.stdout)
+
+
+def open_page(html, file):
+    """A built lesson page without its own policy tag, so a test script can look inside it."""
+    import re
+    file.write_text(re.sub(r'<meta http-equiv="Content-Security-Policy"[^>]*>', '', html), encoding='utf-8')
+    return file
+
+
+def test_sound_off_silences_a_lesson_shows_the_words_and_keeps_its_time(tmp_path):
+    lesson = checked()
+    sound = run(voice.voice_lesson(lesson, ToneVoice()))
+    lesson['voiced'] = True
+    html, _ = frame.build_document(lesson, frame.kit_bundle(lesson), sound)
+    for seen in in_browser('lesson_sound.mjs', open_page(html, tmp_path / 'voiced.html')):
+        on, off, later, mid, back = (seen[name] for name in ('on', 'off', 'later', 'mid', 'back'))
+        assert seen['errors'] == [] and seen['box']['height'] >= 44 and seen['box']['x'] >= 0, seen['name']
+        assert on['playing'] and not on['muted'] and on['button'] == 'true' and on['chimes'] == 3 and on['words'] == 'false'
+        # Off: no voice, no chimes, the words are up, the app is told, and the line keeps its place in time.
+        assert off['muted'] and off['button'] == 'false' and off['chimes'] == 0 and off['words'] == 'true' and off['shown'] == 'visible' and off['cap'] and later['sent'] == [False]
+        assert later['pos'] > off['pos'] or later['clip'] != off['clip']
+        assert mid['muted'] and mid['clip'] != off['clip']
+        # On again in the middle of a line: heard from there, and the words go back to how the child had them.
+        assert not back['muted'] and back['playing'] and back['clip'] == mid['clip'] and back['pos'] >= mid['pos'] and back['words'] == 'false' and seen['silent']['sent'] == [False, True] and back['chimes'] == 3
+        # A device that never let the voice start: the words carry the lesson, in plain words, and a tap on Sound tries again.
+        assert seen['lost']['sound'] is False and seen['lost']['button'] == 'false' and seen['lost']['words'] == 'true' and 'Tap Sound to try again' in seen['lost']['toast']
+        assert seen['silent']['pos'] > seen['lost']['pos'] and seen['again']['sound'] and seen['again']['playing'] and seen['again']['toastHidden']
+        # Yesterday's choice comes with the page.
+        assert seen['told']['muted'] and seen['told']['button'] == 'false' and seen['told']['sub'].endswith('Sound is off, so the words will show.') and 'Turn your sound on' not in seen['told']['sub']
+
+
+def test_stored_lessons_are_played_again_without_changing_anything(family, security_context, lessons_on, monkeypatch, capsys, clock):
+    from types import SimpleNamespace
+    from backend.lessons import __main__ as tools
+    child, client = family
+    stand_ins(FakeAdapter([script(), script()]))
+    for _ in range(2):
+        ask(client, upload(security_context, child))
+        clock.advance(1)
+    with security_context.db.transaction() as conn:
+        newest, older = (row['id'] for row in conn.execute('SELECT id FROM lessons ORDER BY created_at DESC'))
+        before = list(map(tuple, conn.execute('SELECT * FROM lessons')))
+    played = []
+
+    def play(html, nonce, *, modes=None):
+        played.append(modes)
+        off = [{'name': 'right_path_plays', 'ok': False, 'detail': 'turn 2 (tap): a child cannot finish it: there is nothing to tap'}] if len(played) == 1 else [{'name': 'help_path_fits', 'ok': False, 'detail': 'small words'}]
+        return {'passed': False, 'checks': off, 'runs': []}
+    monkeypatch.setattr(tools, '_security', lambda: security_context)
+    monkeypatch.setattr(lesson_robot, 'play', play)
+    assert tools._recheck(SimpleNamespace(only=None, limit=0, all=False)) == 1
+    said = capsys.readouterr().out
+    assert f'STUCK 1/2 {newest}' in said and 'a child cannot finish it' in said and f'ok    2/2 {older}' in said and '1 that a child cannot finish' in said
+    assert 'Alex' not in said and played == [('right', 'help')] * 2   # how a lesson looks is not what this is about
+    with security_context.db.transaction() as conn:
+        assert list(map(tuple, conn.execute('SELECT * FROM lessons'))) == before

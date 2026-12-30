@@ -295,3 +295,146 @@ test("a parent sees each lesson made for their child, how it was watched, and ca
   await expect(page.getByLabel("Lessons so far").locator("dd")).toHaveText(["1", "1"]);
   await expect(list.getByText("Watched to the end · every turn on the first try · about 1 min", { exact: true })).toBeVisible();
 });
+
+async function lessonFrame(page: Page, id: string, side = "kid") {
+  let frame: Frame | undefined;
+  await expect
+    .poll(() => {
+      frame = page.frames().find((item) => item.url().includes(`/api/lessons/${side}/`) && item.url().includes(`${id}/frame`));
+      return Boolean(frame);
+    })
+    .toBe(true);
+  await expect(frame!.locator("#ptitle")).not.toHaveText("Lesson");
+  return frame!;
+}
+
+test("sound turned off in a lesson stays off for the next lesson and for puzzles", async ({ page, context }) => {
+  test.setTimeout(120_000);
+  const family = await createFamily(context);
+  const uploadId = await uploadWork(page, "game-math-work.png");
+  const stored = await readAndStoreLesson(family.kid.id, uploadId);
+  const setting = () => page.evaluate(() => localStorage.getItem("sidekick-puzzle-sound"));
+
+  await page.goto(`/kid/lessons/${stored.id}`);
+  let lesson = await lessonFrame(page, stored.id);
+  const sound = lesson.locator("#snd");
+  await expect(sound).toHaveAttribute("aria-pressed", "true");
+  await lesson.locator("#cc").click();
+  await expect(lesson.locator("#cc")).toHaveAttribute("aria-pressed", "false");
+  await lesson.locator("#go").click();
+  await sound.click();
+  await expect(sound).toHaveAttribute("aria-pressed", "false");
+  // The words come up, so the lesson can still be followed.
+  await expect(lesson.locator("#cc")).toHaveAttribute("aria-pressed", "true");
+  await expect(lesson.locator("#cap")).toBeVisible();
+  await expect.poll(setting).toBe("off");
+  await page.screenshot({ path: "/tmp/sidekick-screens/mobile-lesson-sound-off.png", fullPage: true });
+
+  // The next time a lesson opens it is off from the start, and it says so.
+  await page.reload();
+  lesson = await lessonFrame(page, stored.id);
+  await expect(lesson.locator("#snd")).toHaveAttribute("aria-pressed", "false");
+  await expect(lesson.locator("#psub")).toContainText("Sound is off, so the words will show.");
+  await lesson.locator("#snd").click();
+  await expect.poll(setting).toBe("on");
+  // Turned off in the puzzles, it is off here too, also on a laptop.
+  await page.evaluate(() => localStorage.setItem("sidekick-puzzle-sound", "off"));
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.reload();
+  lesson = await lessonFrame(page, stored.id);
+  await expect(lesson.locator("#snd")).toHaveAttribute("aria-pressed", "false");
+  await page.screenshot({ path: "/tmp/sidekick-screens/laptop-lesson-sound-off.png", fullPage: true });
+});
+
+test("a child who misses three times is shown the answer and the lesson goes on", async ({ page, context }) => {
+  test.setTimeout(150_000);
+  const family = await createFamily(context);
+  const uploadId = await uploadWork(page, "game-math-work.png");
+  const stored = await readAndStoreLesson(family.kid.id, uploadId);
+  await page.goto(`/kid/lessons/${stored.id}`);
+  const lesson = await lessonFrame(page, stored.id);
+  await lesson.locator("#go").click();
+  await lesson.locator("#segs .seg").last().click();
+  const miss = lesson.locator('#card button.ntile[data-v="16"]');
+  await expect(miss).toBeVisible({ timeout: 60_000 });
+  const show = lesson.getByRole("button", { name: "Show me", exact: true });
+  for (let tries = 0; tries < 3; tries++) {
+    await expect(show).toHaveCount(0);
+    await miss.click();
+    await page.waitForTimeout(500);
+  }
+  await expect(show).toBeVisible();
+  await page.screenshot({ path: "/tmp/sidekick-screens/mobile-lesson-show-me.png", fullPage: true });
+  await show.click();
+  await expect(lesson.locator("#card")).toContainText("Here it is:");
+  await expect(lesson.locator("#card")).toContainText("15");
+  // The lesson ends in a way that is true: the child stuck with it.
+  await expect(lesson.locator("#card")).toContainText("All done! You stuck with it.", { timeout: 60_000 });
+  await page.screenshot({ path: "/tmp/sidekick-screens/mobile-lesson-shown-end.png", fullPage: true });
+});
+
+test("a page a parent sends in waits for the child with its lesson, and the parent sees what was made", async ({ page, context }) => {
+  test.setTimeout(180_000);
+  const family = await createFamily(context);
+  await mutate(context.request, "/api/session/picker");
+  await mutate(context.request, "/api/parent/pin/verify", { pin: PIN });
+  await page.goto("/parent/dashboard");
+  await page.getByRole("button", { name: "Work", exact: true }).click();
+  const sent = page.waitForResponse((response) => response.url().endsWith(`/api/learning/parent/${family.kid.id}/uploads`) && response.request().method() === "POST");
+  await page.getByLabel("Upload work", { exact: true }).setInputFiles(path.join(process.cwd(), "fixtures/pages/game-math-work.png"));
+  const uploadId = (await (await sent).json()).id as string;
+  // Wait for the page to be read (its checking is done by the fixture below).
+  await expect
+    .poll(async () => Boolean((await (await context.request.get(`/api/learning/parent/${family.kid.id}/uploads/${uploadId}`)).json()).extraction), { timeout: 30_000 })
+    .toBe(true);
+
+  // The child already hears about it while it is being looked at.
+  await mutate(context.request, "/api/session/kid", { profileId: family.kid.id });
+  await page.goto("/kid");
+  await expect(page.getByRole("heading", { name: "Your grown-up added a page", exact: true })).toBeVisible();
+  await expect(page.getByText("We’re looking at it now.", { exact: true })).toBeVisible();
+  await page.screenshot({ path: "/tmp/sidekick-screens/mobile-home-added-soon.png", fullPage: true });
+  const stored = await readAndStoreLesson(family.kid.id, uploadId);
+
+  // Nobody reloads anything: the lesson shows up on the card, once.
+  const card = page.getByRole("link", { name: /Your grown-up added a page/ });
+  await expect(card).toContainText(`Here’s a lesson from it: ${stored.title}`, { timeout: 30_000 });
+  await page.reload();
+  await expect(card).toBeVisible();
+  await expect(page.getByText(stored.title)).toHaveCount(1);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.screenshot({ path: "/tmp/sidekick-screens/mobile-home-added.png", fullPage: true });
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.screenshot({ path: "/tmp/sidekick-screens/laptop-home-added.png", fullPage: true });
+  await page.setViewportSize({ width: 375, height: 667 });
+
+  // The parent's Work page says what was made, with a link to it.
+  await mutate(context.request, "/api/session/picker");
+  await mutate(context.request, "/api/parent/pin/verify", { pin: PIN });
+  await page.goto("/parent/dashboard");
+  await page.getByRole("button", { name: "Work", exact: true }).click();
+  const made = page.getByRole("list", { name: "Made for Alex", exact: true });
+  await expect(made.getByRole("link", { name: "Lesson ready for Alex", exact: true })).toHaveAttribute("href", `/parent/lessons/${family.kid.id}/${stored.id}`);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.screenshot({ path: "/tmp/sidekick-screens/mobile-parent-made.png", fullPage: true });
+});
+
+test("the parent sees how many lessons are left today", async ({ page, context }) => {
+  test.setTimeout(90_000);
+  const family = await createFamily(context);
+  await mutate(context.request, "/api/session/picker");
+  await mutate(context.request, "/api/parent/pin/verify", { pin: PIN });
+  let today: unknown = { limit: 5, made: 2, left: 3, tomorrow: false };
+  await page.route(`**/api/lessons/parent/${family.kid.id}/history`, (route) => route.fulfill({ status: 200, json: { enabled: true, lessons: [], today } }));
+  for (const [state, line] of [
+    [today, "3 of 5 new lessons left for your family today."],
+    [{ limit: 5, made: 5, left: 0, tomorrow: true }, "5 of 5 lessons made for your family today. Alex’s next one will be ready tomorrow."],
+    [{ limit: 5, made: 5, left: 0, tomorrow: false }, "5 of 5 lessons made for your family today. More tomorrow."],
+    [{ limit: 5, made: 1, left: 0, tomorrow: false }, "No new lessons left for today. More tomorrow."],
+  ] as const) {
+    today = state;
+    await page.goto(`/parent/dashboard?view=lessons&child=${family.kid.id}`);
+    await expect(page.getByText(line, { exact: true })).toBeVisible();
+  }
+  await page.screenshot({ path: "/tmp/sidekick-screens/mobile-parent-lessons-today.png", fullPage: true });
+});
