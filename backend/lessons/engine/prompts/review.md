@@ -5,11 +5,12 @@ You are given the brief, the finished script, and screenshots of every kid turn 
 Ask yourself each question below. Write a note only for a question whose answer is no: its number, and one line saying where and what to change ("part 3: ...").
 
 Questions 1, 2 and 10 decide whether this lesson can reach a child at all. Be strict on them: any doubt is a note.
-Questions 3 to 9, 11 and 12 are polish. Write a note only when the change would clearly help this child, never for a matter of taste or wording you would merely prefer.
+Question 3 decides it too when "slip.confirmed_by_code" in the brief names a mistake: code found that this mistake gives exactly the answer the child wrote, so the lesson has to be about it.
+The rest (questions 4 to 9, 11 and 12, and question 3 when no mistake is confirmed) are polish. Write a note only when the change would clearly help this child, never for a matter of taste or wording you would merely prefer.
 
 1. Is everything the lesson says true? Check each spoken claim, especially the trick. A trick that is only sometimes true is a no.
 2. For reading and writing lessons there is no arithmetic to re-work. Is the answer key right?
-3. Does the lesson address the slip in the brief, or just re-teach the skill from the start?
+3. Does this lesson, and its trick, teach the mistake in the brief ("slip"; "need.label" says it in a child's words), or do they re-teach the skill or a step the child already does right? Read the trick by itself: a child who keeps only the trick should have the one thing they needed. For a child who took away where the problem shares, a trick about adding fractions is a no.
 4. With the sound off and captions hidden, would the board alone show the idea?
 5. Does the first kid turn let the child try before anything is explained?
 6. Does the child do the key move with their own hands at least once?

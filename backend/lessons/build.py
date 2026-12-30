@@ -5,8 +5,9 @@ Nothing a model writes is trusted until code has checked it:
   - the script must pass the lesson checker (every fact, every turn's proof, every piece and action)
   - a robot plays the built page twice in a real browser, once the right way and once slipping first
   - a second model reads the finished lesson, with pictures of it, for what code cannot judge. Only something
-    untrue, a wrong answer key or a discouraging word stops a lesson; polish notes get one rewrite, and a rewrite
-    that comes back worse leaves the lesson as it was before it
+    untrue, a wrong answer key, a discouraging word or (when code knows the child's mistake) a lesson or trick about
+    something else stops a lesson; polish notes get one rewrite, and a rewrite that comes back worse leaves the lesson
+    as it was before it
   - every spoken line is listened back to and compared with its script
 A lesson that fails any of these is not shown. The child's page then simply has no lesson card.
 
@@ -23,10 +24,10 @@ from pathlib import Path
 
 from backend.games.robot import RobotUnavailable
 
-from . import findings as page, newpiece
+from . import findings as page, need, newpiece
 from .config import FRESH_STARTS, MAX_ENTRY_ROUNDS, MAX_FIXES, MAX_REPAIRS, MAX_REWRITES
 from .engine import checks, intake
-from .engine.kit import catalog
+from .engine.kit import catalog, coverage
 from .frame import kit_bundle
 from .robot import failures, run_robot
 from .voice import VoiceError, listen_back, voice_lesson
@@ -87,6 +88,10 @@ def prepare(script, brief):
             if isinstance(part, dict) and part.get('name') == 'Your page':
                 part['name'] = 'Your puzzle'
     lesson['source'] = source
+    if brief.get('need'):
+        lesson['need'] = brief['need']   # what the lesson is about, for its card: the mistake when it is known (need.py)
+    else:
+        lesson.pop('need', None)
     facts = [str(fact) for fact in lesson.get('facts') or [] if isinstance(fact, (str, int, float))]
     if brief['item'].get('check') and brief['item']['check'] not in facts:
         facts.insert(0, brief['item']['check'])
@@ -186,6 +191,15 @@ async def build_lesson(found, adapter, voice, *, robot=run_robot, review=True, l
     brief.pop('kid', None)   # the grade is in the skill; nothing else about the child is needed
     if found.get('practice'):
         brief['practice'] = PRACTICE_NOTE + (PRACTICE_START if brief.get('mode') == 'from_start' else '')
+    about = need.of_brief(brief)
+    if about:
+        brief['need'] = about
+        if about['skillId'] != brief['skill']['subskill_id']:
+            # The mistake belongs to another skill than the question: its pieces are offered first, beside the question's own.
+            ready, _ = coverage.suggest(intake.skill_rows()[about['skillId']])
+            pieces = list(dict.fromkeys([*ready, *brief['pieces']['suggested']]))[:6]
+            brief['pieces']['suggested'] = {name: catalog.PIECES[name]['what'] for name in pieces}
+            kit_md = catalog.kit_md(['write'] + pieces)
     result.brief = brief
     shown = ['write'] + list(brief['pieces']['suggested'])
 
@@ -311,9 +325,10 @@ async def build_lesson(found, adapter, voice, *, robot=run_robot, review=True, l
                         voicing = speak(lesson)
                         verdict = await adapter.review(brief, script, _shots(folder))
                         result.model_calls += 1
-                        must, polish = verdict.must_fix(), verdict.polish()
+                        mistake_known = bool(brief['slip']['confirmed_by_code'])
+                        must, polish = verdict.must_fix(mistake_known), verdict.polish(mistake_known)
                         if must:
-                            # Untrue, a wrong answer key, or discouraging: this never reaches a child.
+                            # Untrue, a wrong answer key, discouraging, or beside the child's known mistake: this never reaches a child.
                             stage, problems = 'review', ['must fix: ' + item for item in must]
                         elif polish and good_enough is None and rewrites + fixes < max_rewrites:   # polish gets a rewrite only while none has been spent
                             stage, problems = 'polish', ['polish: ' + item for item in polish]
