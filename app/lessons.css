@@ -144,6 +144,9 @@
 .page-added-soon:hover {
   transform: none;
 }
+.page-added-whole {
+  white-space: nowrap;
+}
 /* What was made from an upload, on the parent's Work page. */
 .upload-made {
   list-style: none;

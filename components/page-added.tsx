@@ -31,7 +31,11 @@ export function PageAdded() {
     };
   }, []);
   if (!added) return null;
-  const heading = <h2>Your grown-up added a page</h2>;
+  const heading = (
+    <h2>
+      Your <span className="page-added-whole">grown-up</span> added a page
+    </h2>
+  );
   if (added.state === "making")
     return (
       <div className="kid-action-card px-sent-card page-added-soon" role="status">
