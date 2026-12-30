@@ -194,6 +194,194 @@
    }
   }
  },
+ "balloonzoo": {
+  "name": "Balloon Zoo",
+  "oneLine": "Balloon animals and a pump: get the roof, hoop or bed ready first, then pop, or it fits.",
+  "actions": [
+   "aim",
+   "slide",
+   "order",
+   "tap-each"
+  ],
+  "models": [
+   "bar-model",
+   "fraction-pieces",
+   "equal-groups",
+   "number-line"
+  ],
+  "topics": [
+   "fractions",
+   "multiplication",
+   "comparing"
+  ],
+  "numbers": [
+   "fractions",
+   "to-100"
+  ],
+  "places": [
+   "fair-circus",
+   "animals"
+  ],
+  "moods": [
+   "silly",
+   "wonder"
+  ],
+  "tone": "playful",
+  "heroes": [
+   "balloon animals",
+   "a balloon bear",
+   "a mouse"
+  ],
+  "things": [
+   "pump",
+   "balloon",
+   "roof",
+   "hoop",
+   "gate",
+   "bed"
+  ],
+  "shows": "Times more than 1 grows, times less than 1 shrinks, and times a part means that part stays.",
+  "bestFor": "scaling by a fraction, a fraction of a whole number",
+  "notFor": "answers that are not whole numbers, one half, more than 20 things",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": true
+  },
+  "kinds": {
+   "roof": {
+    "does": "Slide the roof to where an animal will just fit after times 5/4.",
+    "keys": [
+     "roof"
+    ],
+    "actions": [
+     "aim",
+     "slide"
+    ],
+    "models": [
+     "fraction-pieces"
+    ],
+    "topics": [
+     "fractions",
+     "multiplication"
+    ],
+    "numbers": [
+     "fractions"
+    ]
+   },
+   "snake": {
+    "does": "Slide a hoop to where the nose of a snake will be after times 3/2.",
+    "keys": [
+     "snake",
+     "by"
+    ],
+    "actions": [
+     "aim",
+     "slide"
+    ],
+    "models": [
+     "number-line",
+     "bar-model"
+    ],
+    "topics": [
+     "fractions",
+     "multiplication"
+    ],
+    "numbers": [
+     "fractions",
+     "to-100"
+    ]
+   },
+   "parade": {
+    "does": "Lead pups of one size to gates, small to big, before each is pumped by its own fraction.",
+    "keys": [
+     "parade",
+     "trap"
+    ],
+    "actions": [
+     "order",
+     "drag"
+    ],
+    "models": [
+     "fraction-pieces"
+    ],
+    "topics": [
+     "fractions",
+     "multiplication",
+     "comparing"
+    ],
+    "numbers": [
+     "fractions"
+    ]
+   },
+   "dog": {
+    "does": "Push the tail in until the balloon dog is a fraction times as long.",
+    "keys": [
+     "dog",
+     "by"
+    ],
+    "actions": [
+     "slide"
+    ],
+    "models": [
+     "bar-model",
+     "equal-groups"
+    ],
+    "topics": [
+     "fractions",
+     "multiplication"
+    ],
+    "numbers": [
+     "fractions",
+     "to-20"
+    ]
+   },
+   "bunch": {
+    "does": "Let balloons fly away until a fraction times as many hold the mouse.",
+    "keys": [
+     "bunch",
+     "by"
+    ],
+    "actions": [
+     "tap-each"
+    ],
+    "models": [
+     "equal-groups",
+     "counters"
+    ],
+    "topics": [
+     "fractions",
+     "multiplication"
+    ],
+    "numbers": [
+     "fractions",
+     "to-20"
+    ]
+   },
+   "tall": {
+    "does": "Press an elephant down until it is a fraction times as tall.",
+    "keys": [
+     "tall",
+     "by"
+    ],
+    "actions": [
+     "slide"
+    ],
+    "models": [
+     "ruler",
+     "bar-model"
+    ],
+    "topics": [
+     "fractions",
+     "multiplication"
+    ],
+    "numbers": [
+     "fractions",
+     "to-20"
+    ]
+   }
+  }
+ },
  "blanketbears": {
   "name": "Blanket Bears",
   "oneLine": "Sleepy bears share one long blanket: fold it fair by hand, or somebody gets cold toes.",
@@ -446,8 +634,8 @@
    "theme": true
   },
   "kinds": {
-   "copycat": {
-    "does": "Copy the box a number of times, then the cat eats some.",
+   "parts": {
+    "does": "Lay two of four parts into the machine in the order of the story, then slide the plate to the number that comes out.",
     "keys": [
      "start",
      "parts",
@@ -467,118 +655,12 @@
     "topics": [
      "word-problems",
      "multiplication",
-     "subtraction"
-    ],
-    "numbers": [
-     "to-1000"
-    ]
-   },
-   "copycats": {
-    "does": "Copy the box a number of times, then several cats eat the same number each.",
-    "keys": [
-     "start",
-     "parts",
-     "extra",
-     "trap",
-     "ask"
-    ],
-    "actions": [
-     "build",
-     "order",
-     "slide"
-    ],
-    "models": [
-     "function-machine",
-     "number-line"
-    ],
-    "topics": [
-     "word-problems",
-     "multiplication",
-     "subtraction"
-    ],
-    "numbers": [
-     "to-1000"
-    ]
-   },
-   "splitdrop": {
-    "does": "Share the eggs over plates, then some more fall onto one.",
-    "keys": [
-     "start",
-     "parts",
-     "extra",
-     "trap",
-     "ask"
-    ],
-    "actions": [
-     "build",
-     "order",
-     "slide"
-    ],
-    "models": [
-     "function-machine",
-     "number-line"
-    ],
-    "topics": [
-     "word-problems",
      "division",
-     "addition"
-    ],
-    "numbers": [
-     "to-1000"
-    ]
-   },
-   "dropcopy": {
-    "does": "Some more fall in first, then all of it is copied.",
-    "keys": [
-     "start",
-     "parts",
-     "extra",
-     "trap",
-     "ask"
-    ],
-    "actions": [
-     "build",
-     "order",
-     "slide"
-    ],
-    "models": [
-     "function-machine",
-     "number-line"
-    ],
-    "topics": [
-     "word-problems",
      "addition",
-     "multiplication"
+     "subtraction"
     ],
     "numbers": [
      "to-1000"
-    ]
-   },
-   "share": {
-    "does": "Pour every jug of a line plot together, then set how full each glass gets.",
-    "keys": [
-     "jugs",
-     "glasses",
-     "ask"
-    ],
-    "actions": [
-     "pour",
-     "share",
-     "slide"
-    ],
-    "models": [
-     "dot-plot",
-     "capacity"
-    ],
-    "topics": [
-     "word-problems",
-     "fractions",
-     "data-graphs",
-     "division"
-    ],
-    "numbers": [
-     "fractions",
-     "mixed-numbers"
     ]
    },
    "all": {
@@ -601,6 +683,33 @@
      "fractions",
      "data-graphs",
      "addition"
+    ],
+    "numbers": [
+     "fractions",
+     "mixed-numbers"
+    ]
+   },
+   "jugs": {
+    "does": "Pour every jug of a line plot together, then set how full each glass gets.",
+    "keys": [
+     "jugs",
+     "glasses",
+     "ask"
+    ],
+    "actions": [
+     "pour",
+     "share",
+     "slide"
+    ],
+    "models": [
+     "dot-plot",
+     "capacity"
+    ],
+    "topics": [
+     "word-problems",
+     "fractions",
+     "data-graphs",
+     "division"
     ],
     "numbers": [
      "fractions",

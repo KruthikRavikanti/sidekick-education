@@ -1,0 +1,10 @@
+{
+  "subskillId": "5.NF.B.5-2",
+  "title": "Balloon Zoo: Let the Air Out",
+  "emoji": "🐘",
+  "premise": "The balloon animals are too big for bed. Let air out until each one is just right!",
+  "idea": "A balloon dog of 10 puffs must be 1/5 times as long. The child pushes the tail in and lets out puff after puff until only 1/5 is still there. A child who lets just 1/5 go stops at 8 puffs, and the dog hangs far out of its bed. Then balloons fly away until a mouse floats to its window, and an elephant is pressed down until it fits its door: times a part means that part stays.",
+  "mistake": "times_a_part_as_take_it_away",
+  "author": "Claude (shell)",
+  "shell": "balloonzoo"
+}
