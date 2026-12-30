@@ -1,6 +1,7 @@
 """Account/session primitives. All mutable security decisions use SQLite transactions."""
 import hashlib
 import hmac
+import math
 import secrets
 import sqlite3
 import time
@@ -89,7 +90,7 @@ class SecurityContext:
             now = self.clock.now()
             connection.execute('''INSERT INTO blocked_logins(email,method,first_at,last_at) VALUES (?,?,?,?)
                 ON CONFLICT(email,method) DO UPDATE SET attempts=attempts+1,last_at=excluded.last_at''', (email, method, now, now))
-        raise AccountError('not_found', '404 Not Found', 404)
+        raise AccountError('not_found', 'Sidekick isn’t open to this email yet. Try another email, or check back soon.', 404)
 
     def validate_password(self, value: str):
         if self.settings.password_policy == 'dev':
@@ -109,7 +110,8 @@ class SecurityContext:
             connection.execute('INSERT INTO rate_limits VALUES (?,1,?) ON CONFLICT(key) DO UPDATE SET attempts=1,window_start=excluded.window_start', (key, now))
             return
         if row['attempts'] >= limit:
-            raise AccountError('rate_limited', 'Too many attempts. Please try again in five minutes.', 429)
+            minutes = max(1, math.ceil((row['window_start'] + window - now) / 60))
+            raise AccountError('rate_limited', f"Too many tries. You can try again in {minutes} {'minute' if minutes == 1 else 'minutes'}.", 429)
         connection.execute('UPDATE rate_limits SET attempts=attempts+1 WHERE key=?', (key,))
 
     def session(self, request: Request) -> SessionRecord:

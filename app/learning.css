@@ -84,6 +84,12 @@
   color: var(--muted);
   margin-top: 6px;
 }
+/* Why an upload stopped and what to do about it, on its own row. */
+.homework-entry > article .homework-problem {
+  color: #743912;
+  font-weight: 700;
+  line-height: 1.5;
+}
 .homework-details {
   background: white;
   border: 1px solid var(--border);

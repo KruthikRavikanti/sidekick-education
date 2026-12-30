@@ -22,10 +22,10 @@ async function googleResponse(page: Page, code: string | null) {
   });
 }
 
-async function unlockParent(page: Page, pin = PIN) {
+async function unlockParent(page: Page, pin = PIN, where = /\/parent\/dashboard$/) {
   await page.getByLabel("Parent PIN", { exact: true }).fill(pin);
   await page.getByRole("button", { name: "Enter parent mode", exact: true }).click();
-  await expect(page).toHaveURL(/\/parent\/dashboard$/);
+  await expect(page).toHaveURL(where);
   await expect(page.getByText("Parent mode", { exact: true })).toBeVisible();
 }
 
@@ -49,7 +49,7 @@ test("a Google parent creates a family and verifies Google again before resettin
   await expect(page.getByRole("heading", { name: "Create your parent PIN." })).toBeVisible();
   await savePin(page);
   await unlockParent(page);
-  await page.getByRole("button", { name: "Family and settings", exact: true }).click();
+  // A family with no child yet starts in Family and settings.
   await expect(page.getByText("Google is connected.", { exact: false })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Change your password" })).toHaveCount(0);
 
@@ -109,8 +109,8 @@ test("an existing family links Google explicitly and keeps its children on futur
   await expect(page).toHaveURL(/\/parent\/unlock\?google=linked$/);
   await expect(page.getByText("Google is connected. Enter your parent PIN to continue.")).toBeVisible();
   expect((await context.request.get("/api/parent/settings")).status()).toBe(403);
-  await unlockParent(page);
-  await page.getByRole("button", { name: "Family and settings", exact: true }).click();
+  // The PIN leads back to the page the parent connected Google from.
+  await unlockParent(page, PIN, new RegExp(`view=family&child=${child.id}$`));
   await expect(page.getByText("Google is connected.", { exact: false })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Change your password" })).toBeVisible();
   await page.getByRole("button", { name: "Log out", exact: true }).click();

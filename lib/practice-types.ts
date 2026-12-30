@@ -67,7 +67,7 @@ export type ParentTests = {
   grades: { key: string; label: string }[];
   waiting: number;
   mostWaiting: number;
-  units: { id: string; name: string; topics: string[]; sentTestId: string | null }[];
+  units: { id: string; name: string; topics: string[]; sentTestId: string | null; answered: number }[];
   finished: {
     id: string;
     title: string;

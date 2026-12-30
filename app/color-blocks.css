@@ -36,10 +36,11 @@ h1, h2, h3 { font-family: Fredoka, Nunito, sans-serif; }
 /* The form card is forest: light text, white fields and a sun button, so the button still stands out. */
 .auth-card, .pin-card { background: var(--forest); color: var(--cream); }
 :is(.auth-card, .pin-card) :is(h1, h2, label, legend, a, .text-button) { color: var(--cream); }
-:is(.auth-card, .pin-card) > p:not(.account-eyebrow), :is(.auth-card, .pin-card) :is(.field-help, .auth-switch) { color: var(--on-forest); }
+:is(.auth-card, .pin-card) > p:not(.account-eyebrow, .account-error, .account-success), :is(.auth-card, .pin-card) :is(.field-help, .auth-switch) { color: var(--on-forest); }
 :is(.auth-card, .pin-card) .account-eyebrow { color: var(--lime); }
 :is(.auth-card, .pin-card) .account-section-icon { border: 0; }
-:is(.auth-card, .pin-card) .button.primary, :is(.auth-card, .pin-card) .button.primary * { background: var(--sun); color: var(--forest); }
+:is(.auth-card, .pin-card) .button.primary { background: var(--sun); }
+:is(.auth-card, .pin-card) .button.primary, :is(.auth-card, .pin-card) .button.primary * { color: var(--forest); }
 :is(.auth-card, .pin-card) .button.primary:hover:not(:disabled) { background: #ffe08a; }
 :is(.auth-card, .pin-card) .text-button:hover { background: var(--forest-soft); }
 .account-shell :is(.auth-card, .pin-card) input:focus { border-color: var(--sun); }
@@ -48,7 +49,8 @@ h1, h2, h3 { font-family: Fredoka, Nunito, sans-serif; }
 /* ---------- who is learning ---------- */
 .picker-intro { background: var(--sun); border-radius: var(--block-radius); padding: 44px 32px; margin: 4px 0 20px; max-width: none; }
 .picker-intro h1 { font-size: clamp(44px, 6.5vw, 84px); line-height: 1; letter-spacing: -1px; margin: 10px 0; }
-.picker-intro p { color: var(--forest); font-weight: 700; font-size: 19px; }
+.picker-intro > p:last-child { color: var(--forest); font-weight: 700; font-size: 19px; }
+.picker-intro .account-eyebrow { font-size: 13px; }
 .profile-grid { max-width: none; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
 .profile-tile { border: 0; box-shadow: none; border-radius: var(--block-radius); min-height: 264px; font-family: Fredoka, Nunito, sans-serif; font-size: 30px; transition: transform 0.15s; }
 .profile-tile:nth-child(4n + 1) { background: var(--orange); }
@@ -63,8 +65,8 @@ h1, h2, h3 { font-family: Fredoka, Nunito, sans-serif; }
 .profile-tile span, .profile-tile small { color: var(--forest); }
 
 /* ---------- kid home ---------- */
-.shell-kid .account-main:has(> .kid-welcome) { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr; gap: 20px; align-content: start; }
-.kid-welcome { grid-column: 1 / -1; position: relative; overflow: hidden; margin: 0; padding: 44px 48px; background: var(--sun); border-radius: var(--block-radius); text-align: left; min-height: 300px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+.shell-kid .account-main:has(> .kid-welcome) { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-content: start; }
+.kid-welcome { position: relative; overflow: hidden; margin: 0; padding: 44px 48px; background: var(--sun); border-radius: var(--block-radius); text-align: left; min-height: 300px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
 .kid-welcome::after { content: ""; position: absolute; right: 44px; bottom: -26px; width: 330px; height: 238px; background: url("/sidekick-mascot.svg") center / contain no-repeat; pointer-events: none; }
 .kid-welcome .kid-avatar { margin: 0 0 12px; background: var(--cream); border: 0; box-shadow: none; }
 .kid-welcome h1 { font-size: clamp(56px, 8vw, 104px); line-height: 0.95; letter-spacing: -1.5px; margin: 8px 0 12px; }
@@ -73,9 +75,10 @@ h1, h2, h3 { font-family: Fredoka, Nunito, sans-serif; }
 .kid-next:hover:not(:disabled) { transform: translateY(-3px); }
 .kid-next:disabled { opacity: .75; cursor: progress; }
 .kid-welcome p.kid-next-status { color: var(--forest); font-weight: 700; font-size: 18px; margin-top: 12px; }
-.kid-actions { grid-column: 1; grid-row: 2 / span 2; max-width: none; margin: 0; }
+/* What the child can do, side by side while there is room. A row that is not full stretches, so there is never a hole. */
+.kid-actions { max-width: none; margin: 0; }
 /* Keep practicing: games from earlier uploads, right under the welcome panel. It is only on the page when there is something to play. */
-.kid-practice { grid-column: 1 / -1; background: var(--sand); border-radius: var(--block-radius); padding: 28px 32px; }
+.kid-practice { background: var(--sand); border-radius: var(--block-radius); padding: 28px 32px; }
 .kid-practice-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin-bottom: 16px; }
 .kid-practice-heading h2 { font-size: 28px; margin: 0; }
 .kid-practice-heading p { margin: 0; font-weight: 700; color: var(--forest); }
@@ -90,24 +93,15 @@ a.kid-practice-card { text-decoration: none; }
 .kid-practice-words strong { font: 600 20px/1.15 Fredoka, Nunito, sans-serif; }
 .kid-practice-words span { font-size: 15px; line-height: 1.35; }
 .kid-practice-go { flex: 0 0 auto; background: var(--forest); color: var(--cream); font-weight: 800; padding: 10px 18px; border-radius: 999px; }
-@media (min-width: 761px) {
-  .shell-kid .account-main:has(> .kid-practice) { grid-template-rows: auto auto auto 1fr; }
-  .shell-kid .account-main:has(> .kid-practice) .kid-actions { grid-row: 3 / span 2; }
-}
 .kid-action-card { height: 100%; min-height: 320px; display: flex; flex-direction: column; gap: 12px; padding: 40px 44px; background: var(--orange); border: 0; box-shadow: none; border-radius: var(--block-radius); color: var(--forest); }
 .kid-action-card:hover { transform: translateY(-4px); box-shadow: none; }
 .kid-action-card h2 { font-size: clamp(40px, 4.6vw, 56px); line-height: 1; margin: 6px 0 0; }
 .kid-action-card p { font-size: 20px; font-weight: 700; color: var(--forest); max-width: 420px; }
 .kid-action-card .kid-action-icon { background: var(--cream); border: 0; }
 .kid-action-card .kid-action-arrow { position: static; margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; justify-content: center; width: 64px; height: 64px; border-radius: 50%; background: var(--forest); color: var(--cream); font-size: 28px; }
-.kid-chat-placeholder { grid-column: 2; max-width: none; margin: 0; padding: 32px 36px; background: var(--forest); border: 0; border-radius: var(--block-radius); color: var(--cream); }
-.kid-chat-placeholder h2 { color: var(--cream); font-size: 28px; line-height: 1.1; }
-.kid-chat-placeholder p, .kid-chat-placeholder svg { color: var(--on-forest); }
-section.kid-chat-placeholder input[disabled] { width: 100%; min-height: 50px; padding: 0 20px; border: 0; border-radius: 999px; background: var(--forest-soft); color: var(--on-forest); }
-section.kid-chat-placeholder input[disabled]::placeholder { color: var(--on-forest); opacity: 1; }
-.kid-steps { grid-column: 2; padding: 28px 36px; background: var(--lime); border-radius: var(--block-radius); }
+.kid-steps { padding: 28px 36px; background: var(--lime); border-radius: var(--block-radius); }
 .kid-steps h2 { font-size: 24px; margin: 0 0 14px; }
-.kid-steps ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; counter-reset: step; }
+.kid-steps ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 40px; counter-reset: step; }
 .kid-steps li { display: flex; align-items: center; gap: 12px; font-size: 18px; font-weight: 800; counter-increment: step; }
 .kid-steps li::before { content: counter(step); flex: 0 0 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--forest); color: var(--cream); font-family: Fredoka, Nunito, sans-serif; font-size: 17px; }
 
@@ -123,7 +117,10 @@ section.kid-chat-placeholder input[disabled]::placeholder { color: var(--on-fore
 .upload-card :is(p, small, .file-types, .file-caption, .reading-caption, .preview-toolbar > span) { color: var(--on-forest); }
 .upload-card :is(.upload-dropzone, .pdf-preview) :is(h2, h3, strong) { color: var(--forest); }
 .upload-card :is(.upload-dropzone, .pdf-preview) :is(p, small) { color: var(--muted); }
-.upload-card .button.primary, .upload-card .button.primary * { background: var(--sun); color: var(--forest); }
+/* A message has its own light box on the forest card, so its words keep the box's own dark color. */
+.upload-card .error-message :is(strong, p) { color: inherit; }
+.upload-card .button.primary { background: var(--sun); }
+.upload-card .button.primary, .upload-card .button.primary * { color: var(--forest); }
 .upload-card .button.primary:hover:not(:disabled) { background: #ffe08a; }
 .upload-card .text-button:hover { background: var(--forest-soft); }
 .upload-card .card-topline { border-bottom: 0; }
@@ -350,7 +347,7 @@ body::after {
   background-position: 0 0, right 18px bottom 50px, 0 0, 0 0;
   background-size: 100% 100%, 150px auto, 100% 100%, 100% 100%;
 }
-body:has(.auth-layout, .picker-intro, .pin-card, .narrow-card, .kid-welcome, .main-upload, .main-results)::after { display: block; }
+body:has(.auth-layout, .picker-intro, .pin-card, .narrow-card, .kid-welcome, .main-upload, .main-results, .quiet-page)::after { display: block; }
 /* On those screens the page ends with room for the scene. */
 body:has(.auth-layout, .picker-intro, .pin-card, .narrow-card, .kid-welcome, .main-upload, .main-results) :is(.account-shell, .app-shell) { padding-bottom: 198px; }
 /* The few words that sit on the bare page get a cream backing, so they stay readable if a hill is behind them. */
@@ -373,8 +370,8 @@ body:has(.auth-layout, .picker-intro, .pin-card, .narrow-card, .kid-welcome, .ma
     background-size: 100% 100%, 92px auto, 100% 100%, 100% 100%;
   }
   body:has(.auth-layout, .picker-intro, .pin-card, .narrow-card, .kid-welcome, .main-upload, .main-results) :is(.account-shell, .app-shell) { padding-bottom: 144px; }
-  .shell-kid .account-main:has(> .kid-welcome) { grid-template-columns: minmax(0, 1fr); }
-  .kid-actions, .kid-chat-placeholder, .kid-steps { grid-column: 1; grid-row: auto; }
+  .kid-steps { padding: 24px 26px; }
+  .kid-steps ol { flex-direction: column; }
   .kid-practice { padding: 22px 20px; }
   .kid-practice-card { flex-wrap: wrap; }
   .kid-practice-go { flex: 1 1 100%; text-align: center; }

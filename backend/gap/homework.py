@@ -19,6 +19,7 @@ from backend.usage import check_upload, metered_upload
 from .grading import grade_homework, language_task_supported, split_quantity, ungraded
 from .homework_models import GradeDecision, MappingDecision, ReviewedGrade, SignatureDecision, WorkCheck
 from .storage import check_picture, cleanup_references, content_hash, mask_header, prepare_pages, read_bytes, save_bytes
+from .upload_status import upload_status
 from .vision import PROMPT_VERSION, VisionAdapter, redact
 
 
@@ -115,13 +116,19 @@ def _work(problem) -> dict | None:
     return {"reached": work.get("reached"), "steps": work.get("step_marks") or []}
 
 
+def _job_status(connection, upload_id):
+    """Where the background reader is with this upload, when there is one: queued, running, done or failed."""
+    job = connection.execute("SELECT status FROM processing_jobs WHERE upload_id=?", (upload_id,)).fetchone()
+    return job["status"] if job else None
+
+
 def upload_view(security, kid_id, upload_id, *, expected_session=None, include_analysis=True):
     with security.db.transaction() as connection:
         row = _owned_upload(security, connection, kid_id, upload_id, expected_session)
         problems = connection.execute("SELECT * FROM homework_problems WHERE upload_id=? AND kid_id=? ORDER BY page_number,problem_order", (upload_id, kid_id)).fetchall()
         # How many pages have been read so far, for the "Page 3 of 6" on the reading screen.
         pages_read = connection.execute("SELECT COUNT(*) FROM homework_pages WHERE upload_id=?", (upload_id,)).fetchone()[0]
-        result = {"id": row["id"], "state": row["state"], "stage": row["stage"], "pageCount": len(json.loads(row["pages_json"])), "pagesRead": pages_read, "problemCount": len(problems), "retryCount": row["retry_count"], "createdAt": row["created_at"], "updatedAt": row["updated_at"], "error": {"code": row["error_code"], "message": "Processing paused. Retry this worksheet to continue."} if row["error_code"] else None, "extraction": json.loads(row["extraction_json"]) if row["extraction_json"] else None, "answers": [_answer(problem) for problem in problems], "work": [_work(problem) for problem in problems]}
+        result = {"id": row["id"], "state": row["state"], "stage": row["stage"], "pageCount": len(json.loads(row["pages_json"])), "pagesRead": pages_read, "problemCount": len(problems), "retryCount": row["retry_count"], "createdAt": row["created_at"], "updatedAt": row["updated_at"], **upload_status(row, _job_status(connection, upload_id)), "extraction": json.loads(row["extraction_json"]) if row["extraction_json"] else None, "answers": [_answer(problem) for problem in problems], "work": [_work(problem) for problem in problems]}
         if include_analysis:
             result["problems"] = [{"id": problem["id"], "page": problem["page_number"], "order": problem["problem_order"], "extracted": json.loads(problem["extraction_json"]), "context": json.loads(problem["context_json"]), "teacherMarks": json.loads(problem["teacher_marks_json"]), "teacherConflict": bool(problem["teacher_conflict"]), "grading": json.loads(problem["grading_json"]) if problem["grading_json"] else None, "mapping": json.loads(problem["mapping_json"]) if problem["mapping_json"] else None, "signature": json.loads(problem["signature_json"]) if problem["signature_json"] else None} for problem in problems]
     return result
@@ -130,8 +137,8 @@ def upload_view(security, kid_id, upload_id, *, expected_session=None, include_a
 def list_uploads(security, kid_id, expected_session=None):
     with security.db.transaction() as connection:
         assert_scope(security, connection, kid_id, expected_session)
-        rows = connection.execute("SELECT id,state,stage,created_at,updated_at,extraction_json,pages_json FROM homework_uploads WHERE kid_id=? ORDER BY created_at DESC,id DESC LIMIT 100", (kid_id,)).fetchall()
-        return [{"id": row["id"], "state": row["state"], "stage": row["stage"], "createdAt": row["created_at"], "updatedAt": row["updated_at"], "pageCount": len(json.loads(row["pages_json"])), "title": json.loads(row["extraction_json"])["worksheet"]["title"]["text"] if row["extraction_json"] else None} for row in rows]
+        rows = connection.execute("SELECT id,state,stage,source,error_code,created_at,updated_at,extraction_json,pages_json FROM homework_uploads WHERE kid_id=? ORDER BY created_at DESC,id DESC LIMIT 100", (kid_id,)).fetchall()
+        return [{"id": row["id"], "state": row["state"], "stage": row["stage"], "createdAt": row["created_at"], "updatedAt": row["updated_at"], "pageCount": len(json.loads(row["pages_json"])), "title": json.loads(row["extraction_json"])["worksheet"]["title"]["text"] if row["extraction_json"] else None, **upload_status(row, _job_status(connection, row["id"]))} for row in rows]
 
 
 def _existing_upload(connection,kid_id,digest,idempotency_key):

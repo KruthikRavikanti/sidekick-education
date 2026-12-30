@@ -2,7 +2,8 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import type { SessionView } from "./account-types";
 
-export async function serverSession(): Promise<SessionView | null> {
+/** The session, null when nobody is signed in, or undefined when the server could not be asked. */
+export async function serverSession(): Promise<SessionView | null | undefined> {
   const cookie = (await cookies()).toString();
   if (!cookie) return null;
   try {
@@ -13,14 +14,18 @@ export async function serverSession(): Promise<SessionView | null> {
         cache: "no-store",
       },
     );
-    return response.ok ? await response.json() : null;
+    if (response.ok) return await response.json();
+    return response.status === 401 ? null : undefined;
   } catch {
-    return null;
+    return undefined;
   }
 }
 
 export async function requireAccount(mode?: SessionView["mode"]) {
   const session = await serverSession();
+  // A server that is restarting has not signed anyone out. The page opens, and its own check (RequireMode) keeps
+  // trying and then shows it, or sends the family to the right place. Nothing private is in the page itself.
+  if (session === undefined) return;
   if (!session) redirect("/login");
   if (session.verificationRequired) redirect("/verify-email");
   if (mode === "parent" && session.mode !== "parent")
@@ -29,5 +34,4 @@ export async function requireAccount(mode?: SessionView["mode"]) {
     redirect("/profiles");
   if (mode === "picker" && session.mode !== "picker")
     redirect(session.mode === "kid" ? "/kid" : "/parent/dashboard");
-  return session;
 }

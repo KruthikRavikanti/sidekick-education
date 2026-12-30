@@ -39,6 +39,24 @@ export function Avatar({
   );
 }
 
+/** Switch profile, wherever it is on the page: it waits, and it says so when it could not be done. */
+export function useSwitchProfile() {
+  const { toPicker } = useAccountSession();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  async function go() {
+    setBusy(true);
+    setError(null);
+    try {
+      await toPicker();
+    } catch (caught) {
+      setError(errorMessage(caught));
+    }
+    setBusy(false);
+  }
+  return { go, busy, error };
+}
+
 export function AccountShell({
   children,
   kind = "account",
@@ -50,8 +68,7 @@ export function AccountShell({
   backHref?: string;
   tourSwitch?: boolean; // the quick tour stops at Switch profile here
 }) {
-  const { toPicker } = useAccountSession();
-  const [error, setError] = useState<string | null>(null);
+  const { go, busy, error } = useSwitchProfile();
   return (
     <div className={`account-shell shell-${kind}`}>
       <header className="account-header">
@@ -74,11 +91,8 @@ export function AccountShell({
             <button
               className="text-button"
               data-tour={tourSwitch ? "switch" : undefined}
-              onClick={() =>
-                void toPicker().catch((caught) =>
-                  setError(errorMessage(caught)),
-                )
-              }
+              disabled={busy}
+              onClick={() => void go()}
             >
               <Users size={16} aria-hidden="true" />
               Switch profile
@@ -101,7 +115,8 @@ export function AccountShell({
 }
 
 export function FormError({ message }: { message: string | null }) {
-  return message ? (
+  // Only a sentence is ever shown, whatever a caller hands over.
+  return message && typeof message === "string" ? (
     <p className="account-error" role="alert">
       {message}
     </p>

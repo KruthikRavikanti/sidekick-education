@@ -1,5 +1,8 @@
+import type { Metadata } from "next";
 import { GamePlayer } from "@/components/game-player";
 import { requireAccount } from "@/lib/server-account";
+
+export const metadata: Metadata = { title: "Game" };
 
 export default async function GamePage({
   params,

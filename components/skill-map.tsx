@@ -6,6 +6,7 @@ import type { KidProfile } from "@/lib/account-types";
 import type { GameHistoryItem } from "@/lib/game-types";
 import type { LearningSkill, LearningStatus } from "@/lib/learning-types";
 import { parentLesson } from "@/lib/parent-links";
+import { byNeed, searchSkills } from "@/lib/skill-search";
 import { outcome } from "./game-history";
 import { testDay } from "./practice/parent-tests";
 
@@ -79,7 +80,12 @@ function buildAreas(skills: LearningSkill[]): Area[] {
   }
   const areas = [...byKey.values()];
   for (const area of areas)
-    area.skills.sort((a, b) => TONES.indexOf(tone(a)) - TONES.indexOf(tone(b)));
+    area.skills.sort(
+      (a, b) =>
+        TONES.indexOf(tone(a)) - TONES.indexOf(tone(b)) ||
+        // The biggest need comes first.
+        (tone(a) === "needs_support" ? byNeed(a, b) : 0),
+    );
   // Biggest areas first, so the map keeps the same shape from visit to visit.
   return areas.sort(
     (a, b) => b.skills.length - a.skills.length || a.name.localeCompare(b.name),
@@ -297,12 +303,9 @@ export function SkillMap({
   const pickedKey =
     chosen && areas.some((area) => area.key === chosen) ? chosen : first;
   const picked = areas.find((area) => area.key === pickedKey) || null;
-  const search = query.trim().toLowerCase();
-  const matches = search
-    ? skills.filter((skill) =>
-        `${skill.name} ${skill.commonCoreCode}`.toLowerCase().includes(search),
-      )
-    : [];
+  const search = query.trim();
+  const found = useMemo(() => (search ? searchSkills(skills, search) : null), [skills, search]);
+  const matches = found?.matches ?? [];
   const name = profile.firstName;
 
   return (
@@ -349,7 +352,7 @@ export function SkillMap({
         </dl>
       </section>
 
-      <div className="skill-map-body">
+      <div className={`skill-map-body${search ? " is-searching" : ""}`}>
         <div className="skill-map-areas">
           <label className="learning-filter">
             Find a skill
@@ -357,7 +360,7 @@ export function SkillMap({
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Skill name or Common Core code"
+              placeholder="Try times tables or telling time"
             />
           </label>
           {SUBJECTS.map((subject) => {
@@ -409,10 +412,29 @@ export function SkillMap({
             <>
               <p className="portal-eyebrow">Search</p>
               <h3>
-                {plural(matches.length, "skill", "skills")} matching “
-                {query.trim()}”
+                {!matches.length
+                  ? `Nothing called “${search}” here.`
+                  : found?.exact
+                    ? `${plural(matches.length, "skill", "skills")} for “${search}”`
+                    : `Closest to “${search}”`}
               </h3>
-              {matches.length === 0 && <p>No matching skills yet.</p>}
+              {matches.length === 0 && (
+                <>
+                  <p>It may be in another grade, or have another name. These areas are a good place to look:</p>
+                  <div className="skill-search-areas">
+                    {(found?.areas ?? []).map((area) => (
+                      <button
+                        type="button"
+                        key={area}
+                        className="button secondary"
+                        onClick={() => pick(areas.find((item) => item.name === area)!.key)}
+                      >
+                        {area}
+                      </button>
+                    ))}
+                  </div>
+                </>
+              )}
               <div className="skill-list">
                 {matches.slice(0, 30).map((skill) => (
                   <SkillCard key={skill.id} skill={skill} games={games} kidId={kidId} name={name} onTest={onTest} />

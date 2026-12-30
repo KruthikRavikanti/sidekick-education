@@ -313,7 +313,7 @@ def parent_tests(security, kid_id, active, grade=None):
         waiting = {row['unit_id']: row['id'] for row in conn.execute("SELECT id,unit_id FROM practice_tests WHERE kid_id=? AND sent_by_parent=1 AND state IN ('waiting','open')", (kid_id,))}
         finished = conn.execute("SELECT * FROM practice_tests WHERE kid_id=? AND state='finished' ORDER BY finished_at DESC,id LIMIT 60", (kid_id,)).fetchall()
         return dict(name=kid['first_name'], grade=picked, grades=[dict(key=g['key'], label=g['label']) for g in bank.grades()], waiting=len(waiting), mostWaiting=SENT_WAITING,
-                    units=[dict(id=unit['id'], name=unit['name'], topics=[topic['teacherName'] for topic in unit['topics']], sentTestId=waiting.get(unit['id'])) for unit in found['units']],
+                    units=[dict(id=unit['id'], name=unit['name'], topics=[topic['teacherName'] for topic in unit['topics']], sentTestId=waiting.get(unit['id']), answered=_answered(conn, waiting[unit['id']]) if unit['id'] in waiting else 0) for unit in found['units']],
                     finished=[dict(id=row['id'], title=_title(row, True), score=row['score'], total=SIZE, finishedAt=row['finished_at'], sentByParent=bool(row['sent_by_parent'])) for row in finished])
 
 

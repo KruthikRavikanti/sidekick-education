@@ -5,6 +5,7 @@ import { LoaderCircle } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { api, errorMessage } from "@/lib/account-api";
+import { keepTrying } from "@/lib/keep-trying";
 import { gamePage, practiceDone, uploadPage } from "@/lib/kid-links";
 import type { GameRun, GameSuggestionData } from "@/lib/game-types";
 import type { PracticeResults } from "@/lib/practice-types";
@@ -58,15 +59,16 @@ function LessonContent({ lessonId, fromHome = false }: { lessonId: string; fromH
     if (message.type === "finish") {
       // Kept for the family's history. Watching again is its own record. The
       // lesson goes on whether or not this is saved, so a failure is not shown.
-      void api(`/api/lessons/kid/${encodeURIComponent(lesson.id)}/finish`, {
-        method: "POST",
-        body: {
-          token: lesson.messageToken,
-          key: crypto.randomUUID(),
-          result: message.result,
-        },
+      // One key for every try, so a watch is counted once.
+      const body = {
+        token: lesson.messageToken,
+        key: crypto.randomUUID(),
+        result: message.result,
+      };
+      void keepTrying(
+        () => api(`/api/lessons/kid/${encodeURIComponent(lesson.id)}/finish`, { method: "POST", body, signal }),
         signal,
-      }).catch(() => undefined);
+      ).catch(() => undefined);
       return;
     }
     if (message.type !== "next") return;

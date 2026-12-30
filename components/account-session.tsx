@@ -14,18 +14,29 @@ import {
   APIError,
   clearCSRF,
   clearPrivateRequests,
+  errorMessage,
 } from "@/lib/account-api";
 import type { SessionView } from "@/lib/account-types";
+import { forgetPlace, insideParent, keepPlace } from "@/lib/parent-place";
 
 interface SessionContextValue {
   session: SessionView | null;
+  // True while a check that may change the page is running. A page already on screen stays there, hidden.
   checking: boolean;
+  // Sidekick could not be reached and there is no page to keep: the first load, or parent mode that has to lock.
   connectionError: boolean;
+  // A background check could not get through. The page stays as it is while Sidekick tries again.
+  reconnecting: boolean;
+  // Parent mode is open in another tab of this browser. It opens only in the tab where the PIN was entered.
+  elsewhere: boolean;
+  // One sentence for the page this tab goes to next, such as "Your new PIN is saved."
+  notice: { page: string; text: string } | null;
   destination: string | null;
   accept: (
     session: SessionView | null,
     rotateCSRF?: boolean,
     destination?: string,
+    notice?: string,
   ) => void;
   refresh: (lockParent?: boolean) => Promise<void>;
   toPicker: () => Promise<void>;
@@ -45,19 +56,13 @@ function sessionDestination(session: SessionView | null) {
   return session.mode === "kid" ? "/kid" : "/profiles";
 }
 const storageKey = "sidekick-session-change";
-// Set in a tab that is about to follow another tab into parent mode. If that takes a full page load
-// (the tab is from before an update), the new page must not lock the parent mode it came to join.
+// A tab opened before an update still follows another tab into parent mode, with a full page load that leaves this
+// mark. The new page must not lock the parent mode it came to join: that threw the parent out a moment after the PIN.
 const followKey = "sidekick-follow-parent";
-function follow(yes: boolean) {
-  try {
-    if (yes) sessionStorage.setItem(followKey, String(Date.now()));
-    else sessionStorage.removeItem(followKey);
-  } catch {}
-}
 function following() {
   try {
     const since = Date.now() - Number(sessionStorage.getItem(followKey) ?? NaN);
-    follow(false);
+    sessionStorage.removeItem(followKey);
     return since >= 0 && since < 10000;
   } catch {
     return false;
@@ -66,6 +71,13 @@ function following() {
 function pausePrivateUI() {
   document.documentElement.setAttribute("data-session-paused", "true");
 }
+// A check that hears nothing for this long counts as not getting through.
+const CHECK_MS = 10_000;
+const SWITCH_MS = 20_000;
+const within = (ms: number) =>
+  typeof AbortSignal.timeout === "function" ? AbortSignal.timeout(ms) : undefined;
+// How soon to try again after a check that did not get through, then after the next one, and so on.
+const RETRY_MS = [1500, 3000, 5000, 10_000];
 
 export function AccountSessionProvider({
   children,
@@ -75,134 +87,216 @@ export function AccountSessionProvider({
   const [session, setSession] = useState<SessionView | null>(null);
   const [checking, setChecking] = useState(true);
   const [connectionError, setConnectionError] = useState(false);
+  const [reconnecting, setReconnecting] = useState(false);
+  const [waiting, setWaiting] = useState(false);
+  const [elsewhere, setElsewhere] = useState(false);
+  const [notice, setNotice] = useState<SessionContextValue["notice"]>(null);
   const [destination, setDestination] = useState<string | null>(null);
+  // Counts finished checks, so the page is shown again after each one, also when nothing changed.
+  const [settled, setSettled] = useState(0);
   const sessionRef = useRef<SessionView | null>(null);
   const channel = useRef<BroadcastChannel | null>(null);
   const generation = useRef(0);
   const initializing = useRef(true);
   const followed = useRef<boolean | null>(null);
   const lastInteraction = useRef(0);
+  // Parent mode was opened with the PIN in this tab.
+  const owner = useRef(false);
+  // Parent mode has to lock, and no check has got through to do it yet.
+  const lockPending = useRef(false);
+  const switching = useRef(false);
+  const failures = useRef(0);
+  const retry = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const router = useRouter();
 
+  const tellTabs = useCallback(() => {
+    // Only a nonce leaves this tab. Account, profile and learning data stay in memory.
+    channel.current?.postMessage("changed");
+    try {
+      localStorage.setItem(storageKey, `${Date.now()}:${Math.random()}`);
+    } catch {}
+  }, []);
+  const connected = useCallback(() => {
+    clearTimeout(retry.current);
+    failures.current = 0;
+    setReconnecting(false);
+    setWaiting(false);
+    setConnectionError(false);
+  }, []);
+
   const accept = useCallback(
-    (next: SessionView | null, rotateCSRF = false, target?: string) => {
+    (
+      next: SessionView | null,
+      rotateCSRF = false,
+      target?: string,
+      words?: string,
+    ) => {
       generation.current += 1;
       initializing.current = false;
+      lockPending.current = false;
+      owner.current = next?.mode === "parent";
       clearPrivateRequests();
       if (rotateCSRF) clearCSRF();
+      if (!next) forgetPlace();
       sessionRef.current = next;
       setSession(next);
+      setElsewhere(false);
       setChecking(false);
-      setConnectionError(false);
+      connected();
       setDestination(target || sessionDestination(next));
-      // Only a nonce leaves this tab. Account, profile and learning data stay in memory.
-      channel.current?.postMessage("changed");
-      try {
-        localStorage.setItem(storageKey, `${Date.now()}:${Math.random()}`);
-      } catch {}
+      setNotice(target && words ? { page: target, text: words } : null);
+      tellTabs();
     },
-    [],
+    [connected, tellTabs],
   );
 
   const synchronize = useCallback(
-    async (lockParent = false, blocking = true, external = false) => {
+    async (lockParent = false, blocking = true) => {
+      // This tab is changing the session itself, and will say what it changed to.
+      if (switching.current) return;
+      clearTimeout(retry.current);
       const ticket = ++generation.current;
-      const mustLockParent = lockParent || initializing.current;
+      const known = sessionRef.current;
+      // Kept until a check gets through, so a check that takes over from this one still locks.
+      if (lockParent) lockPending.current = true;
+      const mustLockParent = initializing.current || lockPending.current;
       if (blocking) {
+        // Hidden, not taken down: when nothing changed, everything on the page is still there.
         pausePrivateUI();
-        clearPrivateRequests();
         setChecking(true);
       }
       try {
-        let next = await api<SessionView>("/api/auth/session");
+        let next = await api<SessionView>("/api/auth/session", {
+          signal: known ? within(CHECK_MS) : undefined,
+        });
         // A superseded check must never mutate the session after its caller left.
         if (ticket !== generation.current) return;
-        const lockedParent =
-          mustLockParent && next.mode === "parent" && !next.verificationRequired;
+        const parent = next.mode === "parent" && !next.verificationRequired;
+        const lockedParent = mustLockParent && parent;
         if (lockedParent)
           next = await api<SessionView>("/api/session/picker", {
             method: "POST",
           });
         if (ticket !== generation.current) return;
         initializing.current = false;
-        if (external) follow(next.mode === "parent");
-        if (fingerprint(sessionRef.current) !== fingerprint(next)) {
+        lockPending.current = false;
+        connected();
+        if (parent && !lockedParent && !owner.current) {
+          // The PIN was entered in another tab. A child may be at this one, so it never turns into the parent's pages,
+          // and it leaves parent mode alone: locking it here would throw the parent out of the other tab.
+          clearPrivateRequests();
+          setElsewhere(true);
+          setChecking(false);
+          return;
+        }
+        if (next.mode !== "parent") {
+          // Parent mode ended without the parent asking this tab to leave it, so the PIN page can bring them back.
+          if (owner.current || lockedParent)
+            keepPlace(known?.mode === "parent" ? known.parentExpiresAt : null);
+          owner.current = false;
+        }
+        if (fingerprint(known) !== fingerprint(next)) {
           clearPrivateRequests();
           setDestination(
             next.verificationRequired
               ? "/verify-email"
               : lockedParent ||
-                  (!external &&
-                    sessionRef.current?.mode === "parent" &&
-                    next.mode === "picker")
+                  (known?.mode === "parent" && next.mode === "picker")
                 ? "/parent/unlock"
                 : sessionDestination(next),
           );
         }
         sessionRef.current = next;
         setSession(next);
+        setElsewhere(false);
         setChecking(false);
-        setConnectionError(false);
-        if (lockedParent) {
-          channel.current?.postMessage("changed");
-          try {
-            localStorage.setItem(storageKey, `${Date.now()}:${Math.random()}`);
-          } catch {}
-        }
+        if (lockedParent) tellTabs();
       } catch (error) {
         if (ticket !== generation.current) return;
         if (error instanceof APIError && error.status === 401) {
           initializing.current = false;
+          lockPending.current = false;
+          owner.current = false;
           // Already signed out: nothing private is in flight, and a background
           // check (window focus or the poll) must not cancel a sign-in the
           // person just started, such as Continue with Google.
-          if (sessionRef.current !== null) {
+          if (known !== null) {
             clearPrivateRequests();
             clearCSRF();
           }
+          forgetPlace();
           sessionRef.current = null;
           setSession(null);
+          setElsewhere(false);
           setChecking(false);
-          setConnectionError(false);
-        } else if (!(error instanceof Error && error.name === "AbortError")) {
+          connected();
+          return;
+        }
+        // The check did not get through. That says nothing about who is signed in, so what is on the page stays, and
+        // Sidekick keeps trying. Only parent mode that has to lock is taken off the screen, connection or not.
+        const mustHide =
+          known?.mode === "parent" &&
+          (mustLockParent ||
+            (known.parentExpiresAt ?? 0) * 1000 <= Date.now());
+        if (mustHide) {
+          if (owner.current) keepPlace(known.parentExpiresAt);
           clearPrivateRequests();
           setSession(null);
-          setChecking(false);
-          setConnectionError(true);
         }
+        setChecking(false);
+        setConnectionError(!known || mustHide);
+        setReconnecting(true);
+        const wait =
+          RETRY_MS[Math.min(failures.current, RETRY_MS.length - 1)];
+        failures.current += 1;
+        retry.current = setTimeout(() => void synchronize(false, false), wait);
+      } finally {
+        if (ticket === generation.current) setSettled((count) => count + 1);
       }
     },
-    [],
+    [connected, tellTabs],
   );
 
   useEffect(() => {
+    // Another tab changed something. The page stays hidden until this one knows what.
+    const changed = () => {
+      clearCSRF();
+      void synchronize();
+    };
     if (typeof BroadcastChannel !== "undefined") {
       channel.current = new BroadcastChannel("sidekick-session");
-      channel.current.onmessage = () => {
-        clearCSRF();
-        void synchronize(false, true, true);
-      };
+      channel.current.onmessage = changed;
     }
     const storage = (event: StorageEvent) => {
-      if (event.key === storageKey) {
-        clearCSRF();
-        void synchronize(false, true, true);
-      }
+      if (event.key === storageKey) changed();
     };
-    const focus = () => {
+    const check = () => {
       // A native camera/file picker also restores focus. Keep that child's
       // preview unless the server reports an actual session/profile change.
       if (document.visibilityState === "visible")
         void synchronize(false, false);
     };
     const back = () => {
-      void synchronize(true);
+      if (sessionRef.current?.mode !== "parent")
+        void synchronize(false, false);
+      else if (insideParent(window.location.pathname))
+        // Back and forward move freely inside parent mode.
+        void synchronize(false, false);
+      else {
+        // Leaving parent mode locks it.
+        forgetPlace();
+        owner.current = false;
+        void synchronize(true);
+      }
     };
     const show = (event: PageTransitionEvent) => {
       if (event.persisted) void synchronize(true);
     };
     const hide = () => {
+      if (sessionRef.current?.mode === "parent" && owner.current)
+        keepPlace(sessionRef.current.parentExpiresAt);
       generation.current += 1;
+      clearTimeout(retry.current);
       pausePrivateUI();
       clearPrivateRequests();
     };
@@ -210,8 +304,10 @@ export function AccountSessionProvider({
       void synchronize(false);
     };
     window.addEventListener("storage", storage);
-    window.addEventListener("focus", focus);
-    document.addEventListener("visibilitychange", focus);
+    window.addEventListener("focus", check);
+    window.addEventListener("online", check);
+    window.addEventListener("offline", check);
+    document.addEventListener("visibilitychange", check);
     window.addEventListener("popstate", back);
     window.addEventListener("pageshow", show);
     window.addEventListener("pagehide", hide);
@@ -220,18 +316,18 @@ export function AccountSessionProvider({
     followed.current ??= following();
     if (followed.current) initializing.current = false;
     void synchronize(!followed.current);
-    const poll = setInterval(() => {
-      if (document.visibilityState === "visible")
-        void synchronize(false, false);
-    }, 15000);
+    const poll = setInterval(check, 15000);
     return () => {
       generation.current += 1;
       clearPrivateRequests();
       clearInterval(poll);
+      clearTimeout(retry.current);
       channel.current?.close();
       window.removeEventListener("storage", storage);
-      window.removeEventListener("focus", focus);
-      document.removeEventListener("visibilitychange", focus);
+      window.removeEventListener("focus", check);
+      window.removeEventListener("online", check);
+      window.removeEventListener("offline", check);
+      document.removeEventListener("visibilitychange", check);
       window.removeEventListener("popstate", back);
       window.removeEventListener("pageshow", show);
       window.removeEventListener("pagehide", hide);
@@ -243,7 +339,28 @@ export function AccountSessionProvider({
     // Remove the history-cache mask only after the checked session has rendered.
     if (!checking)
       document.documentElement.removeAttribute("data-session-paused");
-  }, [checking, session, connectionError]);
+  }, [checking, session, connectionError, elsewhere, settled]);
+
+  useEffect(() => {
+    if (!reconnecting) return;
+    // A link followed now would leave Sidekick for the browser's own "no internet" page, and lose what is on this one.
+    const stay = (event: MouseEvent) => {
+      const link = (event.target as Element | null)?.closest?.("a[href]");
+      if (
+        !(link instanceof HTMLAnchorElement) ||
+        link.origin !== window.location.origin ||
+        link.target === "_blank" ||
+        event.metaKey ||
+        event.ctrlKey
+      )
+        return;
+      event.preventDefault();
+      event.stopPropagation();
+      setWaiting(true);
+    };
+    document.addEventListener("click", stay, true);
+    return () => document.removeEventListener("click", stay, true);
+  }, [reconnecting]);
 
   useEffect(() => {
     if (session?.mode !== "parent" || !session.parentExpiresAt) return;
@@ -257,35 +374,37 @@ export function AccountSessionProvider({
     return () => clearTimeout(timeout);
   }, [session?.mode, session?.parentExpiresAt, synchronize]);
 
-  const toPicker = useCallback(async () => {
-    setChecking(true);
-    clearPrivateRequests();
-    try {
-      accept(await api<SessionView>("/api/session/picker", { method: "POST" }));
-      router.replace("/profiles");
-    } catch (error) {
-      setChecking(false);
-      throw error;
-    }
-  }, [accept, router]);
-  const chooseKid = useCallback(
-    async (id: string) => {
-      setChecking(true);
-      clearPrivateRequests();
+  // Leaving a page for the profiles or a child. Until Sidekick has said yes, the page stays as it was, so a tap with
+  // no connection loses nothing and the page can say what happened.
+  const change = useCallback(
+    async (path: string, page: string, body?: unknown) => {
+      switching.current = true;
+      generation.current += 1;
       try {
-        accept(
-          await api<SessionView>("/api/session/kid", {
-            method: "POST",
-            body: { profileId: id },
-          }),
-        );
-        router.replace("/kid");
+        const next = await api<SessionView>(path, {
+          method: "POST",
+          body,
+          signal: within(SWITCH_MS),
+        });
+        switching.current = false;
+        forgetPlace();
+        accept(next);
+        router.replace(page);
       } catch (error) {
-        setChecking(false);
+        switching.current = false;
+        void synchronize(false, false);
         throw error;
       }
     },
-    [accept, router],
+    [accept, router, synchronize],
+  );
+  const toPicker = useCallback(
+    () => change("/api/session/picker", "/profiles"),
+    [change],
+  );
+  const chooseKid = useCallback(
+    (id: string) => change("/api/session/kid", "/kid", { profileId: id }),
+    [change],
   );
   const logout = useCallback(async () => {
     await api("/api/auth/logout", { method: "POST" });
@@ -319,6 +438,9 @@ export function AccountSessionProvider({
         session,
         checking,
         connectionError,
+        reconnecting,
+        elsewhere,
+        notice,
         destination,
         accept,
         refresh: synchronize,
@@ -329,6 +451,12 @@ export function AccountSessionProvider({
       }}
     >
       {children}
+      {reconnecting && (waiting || (session && !connectionError)) && (
+        <p className="reconnecting" role="status">
+          <span aria-hidden="true" />
+          {waiting ? "Still reconnecting. Try that again in a moment." : "Reconnecting…"}
+        </p>
+      )}
     </SessionContext.Provider>
   );
 }
@@ -347,6 +475,54 @@ export function SessionLoading() {
   );
 }
 
+/** One calm message in place of a page, in the same look as the rest. */
+export function QuietPage({
+  title,
+  children,
+}: {
+  title: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <main className="quiet-page">
+      <img src="/sidekick-mascot.svg" width="150" height="108" alt="" />
+      <h1>{title}</h1>
+      {children}
+    </main>
+  );
+}
+
+/** What every other tab shows while a parent is in parent mode in one of them. */
+function ParentElsewhere() {
+  const { toPicker } = useAccountSession();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  return (
+    <QuietPage title="Parent mode is open in another tab.">
+      <p>A grown-up is using Sidekick there right now.</p>
+      <button
+        className="button primary"
+        disabled={busy}
+        onClick={() => {
+          setBusy(true);
+          setError(null);
+          void toPicker()
+            .catch((caught) => setError(errorMessage(caught)))
+            .finally(() => setBusy(false));
+        }}
+      >
+        Back to profiles
+      </button>
+      <small>This closes parent mode in the other tab.</small>
+      {error && (
+        <p className="account-error" role="alert">
+          {error}
+        </p>
+      )}
+    </QuietPage>
+  );
+}
+
 export function RequireMode({
   mode,
   children,
@@ -354,30 +530,52 @@ export function RequireMode({
   mode?: SessionView["mode"];
   children: React.ReactNode;
 }) {
-  const { session, checking, connectionError, destination, refresh } =
-    useAccountSession();
+  const {
+    session,
+    checking,
+    connectionError,
+    elsewhere,
+    destination,
+    refresh,
+    activity,
+  } = useAccountSession();
   const router = useRouter();
+  const fits =
+    !!session &&
+    !session.verificationRequired &&
+    (!mode || session.mode === mode);
   useEffect(() => {
-    if (checking || connectionError) return;
+    if (checking || connectionError || elsewhere) return;
     if (!session) router.replace("/login");
     else if (session.verificationRequired) router.replace("/verify-email");
     else if (mode && session.mode !== mode)
       router.replace(destination || sessionDestination(session));
-    else if (mode === "parent") follow(false); // arrived without a page load
-  }, [checking, connectionError, session, mode, router, destination]);
+  }, [checking, connectionError, elsewhere, session, mode, router, destination]);
+  useEffect(() => {
+    if (mode !== "parent" || !fits) return;
+    // Reading counts as being here: scrolling with a wheel or a finger, not only taps, clicks and keys.
+    const kinds = ["pointerdown", "keydown", "wheel", "touchmove"];
+    const here = (event: Event) => {
+      if (event.isTrusted) activity();
+    };
+    for (const kind of kinds)
+      window.addEventListener(kind, here, { capture: true, passive: true });
+    return () => {
+      for (const kind of kinds)
+        window.removeEventListener(kind, here, { capture: true });
+    };
+  }, [mode, fits, activity]);
   if (connectionError)
     return (
-      <div className="account-loading">
-        <p>Sidekick couldn’t connect.</p>
+      <QuietPage title="Sidekick couldn’t connect.">
+        <p>Check your internet. This page comes back by itself.</p>
         <button className="button primary" onClick={() => void refresh(false)}>
           Try again
         </button>
-      </div>
+      </QuietPage>
     );
-  if (
-    checking || !session || session.verificationRequired ||
-    (mode && session.mode !== mode)
-  )
-    return <SessionLoading />;
+  if (elsewhere) return <ParentElsewhere />;
+  // While a check runs, a page that still fits stays where it is, hidden, so nothing on it is lost.
+  if (!fits) return <SessionLoading />;
   return <>{children}</>;
 }

@@ -1,12 +1,12 @@
 """FastAPI routes for account-owned profiles and session-scoped parent access."""
+import math
 import sqlite3
 import uuid
 from fastapi import APIRouter, BackgroundTasks, Request, Response
-from fastapi.responses import JSONResponse
 
 from .models import (
     ChangePin, ChooseKid, Credentials, CsrfView,
-    GateView, KidInput, KidView, OkView, PasswordChange, PickerKid, PickerView,
+    GateView, KidInput, KidView, NewKid, OkView, PasswordChange, PickerKid, PickerView,
     Pin, ProfilesView, SessionView, SettingsView, SetupPin,
 )
 from backend.gap.models import ParentDashboardView
@@ -14,6 +14,7 @@ from backend.gap.service import parent_dashboard
 from .security import AccountError, digest, get_security, kid_view, require_kid, require_parent, require_session
 from .email_api import router as email_router, issue_token
 from . import mail
+from .pages import error_reply
 
 router = APIRouter(prefix='/api')
 router.include_router(email_router)
@@ -66,7 +67,7 @@ class SessionSecurityMiddleware:
                     return await original_receive()
                 receive = receive_body
         except AccountError as exc:
-            return await JSONResponse({'error': {'code': exc.code, 'message': exc.message}}, status_code=exc.status, headers={'Cache-Control': 'no-store'})(scope, receive, send)
+            return await error_reply(request, exc.code, exc.message, exc.status)(scope, receive, send)
 
         async def no_store(message):
             if message['type'] == 'http.response.start':
@@ -228,8 +229,9 @@ def parent_gate(request: Request):
     locked = account['pin_locked_until']
     from .google import GOOGLE_PROOF_SECONDS
     fresh = active.mode != 'kid' and verified is not None and 0 <= security.clock.now() - verified < GOOGLE_PROOF_SECONDS
+    left = math.ceil(locked - security.clock.now()) if locked and locked > security.clock.now() else None
     return GateView(pinSetupRequired=account['parent_pin_hash'] is None,
-                    lockedUntil=locked if locked and locked > security.clock.now() else None,
+                    lockedUntil=locked if left else None, lockedSeconds=left,
                     hasPassword=bool(account['password_auth_enabled']), googleConnected=bool(google), googleReauthRequired=not fresh)
 
 
@@ -277,20 +279,25 @@ def reset_pin(body: SetupPin, request: Request):
     return replace_pin(body, request, False)
 
 
+def pin_locked(seconds):
+    minutes = max(1, math.ceil(seconds / 60))
+    return AccountError('pin_locked', f"Too many wrong PINs. You can try again in {minutes} {'minute' if minutes == 1 else 'minutes'}.", 429)
+
+
 def verify_account_pin(security, connection, account_id, pin):
     account = connection.execute('SELECT * FROM accounts WHERE id=?', (account_id,)).fetchone()
     now = security.clock.now()
     if account['parent_pin_hash'] is None:
         return AccountError('pin_not_set', 'Set up a parent PIN first.', 409)
     if account['pin_locked_until'] and account['pin_locked_until'] > now:
-        return AccountError('pin_locked', 'Too many incorrect PINs. Try again in five minutes.', 429)
+        return pin_locked(account['pin_locked_until'] - now)
     if security.verify_secret(account['parent_pin_hash'], pin):
         connection.execute('UPDATE accounts SET failed_pin_attempts=0,pin_locked_until=NULL WHERE id=?', (account_id,))
         return None
     failures = 1 if account['pin_locked_until'] else account['failed_pin_attempts'] + 1
     locked_until = now + security.settings.pin_lock_seconds if failures >= 5 else None
     connection.execute('UPDATE accounts SET failed_pin_attempts=?,pin_locked_until=? WHERE id=?', (failures, locked_until, account_id))
-    return AccountError('pin_locked' if locked_until else 'invalid_pin', 'Too many incorrect PINs. Try again in five minutes.' if locked_until else 'That PIN is incorrect.', 429 if locked_until else 401)
+    return pin_locked(security.settings.pin_lock_seconds) if locked_until else AccountError('invalid_pin', 'That PIN is incorrect.', 401)
 
 
 @router.post('/parent/pin/verify', response_model=SessionView)
@@ -362,14 +369,18 @@ def parent_profiles(request: Request):
 
 
 @router.post('/parent/profiles', response_model=KidView, status_code=201)
-def create_profile(body: KidInput, request: Request):
+def create_profile(body: NewKid, request: Request):
     security = get_security(request)
     active = require_parent(request)
+    # The same form always makes the same id, so a second try after a lost reply finds the child it already added.
+    profile_id = digest(f'{active.account_id}:{body.requestKey}')[:32] if body.requestKey else uuid.uuid4().hex
     with security.db.transaction() as connection:
         security.assert_active(connection, active, 'parent')
+        if connection.execute('SELECT 1 FROM kid_profiles WHERE id=? AND account_id=?', (profile_id, active.account_id)).fetchone():
+            connection.execute('UPDATE kid_profiles SET first_name=?,grade=?,avatar_key=? WHERE id=?', (body.firstName, body.grade, body.avatarKey, profile_id))
+            return kid_view(security.owned_kid(connection, active.account_id, profile_id))
         if connection.execute('SELECT COUNT(*) FROM kid_profiles WHERE account_id=?', (active.account_id,)).fetchone()[0] >= 6:
             raise AccountError('profile_limit', 'You can add up to six child profiles.', 409)
-        profile_id = uuid.uuid4().hex
         connection.execute('INSERT INTO kid_profiles VALUES (?,?,?,?,?,?)', (profile_id, active.account_id, body.firstName, body.grade, body.avatarKey, security.clock.now()))
         profile = security.owned_kid(connection, active.account_id, profile_id)
     return kid_view(profile)

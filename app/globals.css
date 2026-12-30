@@ -298,7 +298,7 @@ img {
   margin-top: 8px;
 }
 .file-types {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   margin-top: 4px;
 }
@@ -342,10 +342,10 @@ img {
   margin-top: 2px;
 }
 .error-message strong {
-  font-size: 13px;
+  font-size: 16px;
 }
 .error-message p {
-  font-size: 12px;
+  font-size: 15px;
   margin-top: 3px;
   line-height: 1.6;
 }

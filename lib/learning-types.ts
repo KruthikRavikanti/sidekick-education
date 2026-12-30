@@ -45,7 +45,10 @@ export interface UploadRecord {
   pageCount?: number;
   pages?: number;
   problemCount?: number;
-  error?: string | { code: string; message: string } | null;
+  // Reading or checking is still going on, or Sidekick is about to try again by itself.
+  working?: boolean;
+  // Why it stopped and what to do. canRetry: reading the same file again could help.
+  error?: { code: string; message: string; canRetry?: boolean } | null;
   extraction?: import("./extraction").Extraction | null;
   // Whether each answer was right, in page order: null while the check is still running.
   answers?: ("correct" | "incorrect" | "ungraded" | null)[];
@@ -74,4 +77,7 @@ export interface UploadRecord {
     signature?: unknown;
   }[];
   createdAt?: number;
+  updatedAt?: number;
+  // The page's printed title, in the list, once it has been read.
+  title?: string | null;
 }

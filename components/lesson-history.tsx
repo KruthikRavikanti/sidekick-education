@@ -3,10 +3,12 @@
 import Link from "next/link";
 import { Play } from "lucide-react";
 import { useEffect, useState } from "react";
-import { api } from "@/lib/account-api";
+import { api, errorMessage } from "@/lib/account-api";
 import type { KidProfile } from "@/lib/account-types";
 import type { LessonHistoryItem, LessonsToday } from "@/lib/lesson-types";
 import { parentLesson } from "@/lib/parent-links";
+import { useAccountSession } from "./account-session";
+import { FormError } from "./account-ui";
 import { testDay } from "./practice/parent-tests";
 
 function day(value: number) {
@@ -52,6 +54,8 @@ export function ParentLessonHistory({
   const [lessons, setLessons] = useState<LessonHistoryItem[] | null>(null);
   const [enabled, setEnabled] = useState(false);
   const [today, setToday] = useState<LessonsToday | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const { reconnecting } = useAccountSession();
   useEffect(() => {
     const request = new AbortController();
     void api<{ enabled: boolean; lessons: LessonHistoryItem[]; today?: LessonsToday | null }>(
@@ -64,13 +68,15 @@ export function ParentLessonHistory({
         setEnabled(result.enabled);
         setToday(result.today ?? null);
       })
-      .catch(() => {
-        if (!request.signal.aborted) setLessons([]);
+      .catch((caught) => {
+        if (!request.signal.aborted) setError(errorMessage(caught));
       });
     return () => request.abort();
-  }, [kidId]);
+    // Without the list yet, look again once Sidekick is back.
+  }, [kidId, !lessons && reconnecting]);
 
-  if (!lessons) return null;
+  if (!lessons)
+    return error ? <FormError message={error} /> : <p className="dashboard-loading" role="status">Gathering the little details…</p>;
   // Lessons can be switched off for a whole Sidekick. Say so plainly instead of leaving the tab empty.
   if (!enabled && lessons.length === 0)
     return (
@@ -78,7 +84,7 @@ export function ParentLessonHistory({
         <div className="section-heading">
           <div>
             <h2>Lessons.</h2>
-            <p>Lessons are switched off on this Sidekick right now.</p>
+            <p>Lessons are switched off right now.</p>
           </div>
         </div>
       </section>

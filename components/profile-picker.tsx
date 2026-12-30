@@ -5,12 +5,12 @@ import { useRouter } from "next/navigation";
 import { LockKeyhole, Plus, ShieldCheck } from "lucide-react";
 import { api, errorMessage } from "@/lib/account-api";
 import type { PickerProfile } from "@/lib/account-types";
-import { AccountShell, Avatar, FormError, LogoutButton } from "./account-ui";
+import { AccountShell, Avatar, FormError, FormSuccess, LogoutButton } from "./account-ui";
 import { RequireMode, useAccountSession } from "./account-session";
 import { startTour, useTourOn } from "./tour";
 
 function PickerContent() {
-  const { session, chooseKid } = useAccountSession();
+  const { session, chooseKid, notice, reconnecting } = useAccountSession();
   const touring = useTourOn();
   const [profiles, setProfiles] = useState<PickerProfile[]>([]);
   const [loaded, setLoaded] = useState(false);
@@ -28,6 +28,7 @@ function PickerContent() {
         if (active) {
           setProfiles(data.profiles);
           setLoaded(true);
+          setError(null);
           // Only a new family (no child yet) gets the quick tour.
           if (!data.profiles.length) startTour();
         }
@@ -39,7 +40,8 @@ function PickerContent() {
       active = false;
       controller.abort();
     };
-  }, [session?.mode, session?.version]);
+    // Without the profiles yet, look again once Sidekick is back.
+  }, [session?.mode, session?.version, !loaded && reconnecting]);
   async function pick(id: string) {
     setBusy(true);
     setError(null);
@@ -57,6 +59,7 @@ function PickerContent() {
         <h1>Who’s learning today?</h1>
         <p>Pick a profile and take the next little step.</p>
       </section>
+      <FormSuccess message={notice?.page === "/profiles" ? notice.text : null} />
       <FormError message={error} />
       <div className="profile-grid">
         {profiles.map((profile, index) => (

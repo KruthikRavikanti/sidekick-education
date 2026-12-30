@@ -26,6 +26,9 @@ body:has(.portal)::before { background-size: 0 0, 170px 68px; }
   flex-direction: column;
   gap: 22px;
 }
+/* Its place is kept, and it shows once it is known which children there are. */
+.portal-side.is-loading { visibility: hidden; }
+.portal-side:empty { display: none; }
 .portal-label, .portal-eyebrow {
   margin: 0;
   font-size: 12px;
@@ -67,6 +70,7 @@ body:has(.portal)::before { background-size: 0 0, 170px 68px; }
   border-radius: 18px;
   cursor: pointer;
 }
+.portal-nav button svg { display: none; }
 .portal-nav button:hover:not(.selected) { background: var(--sand-deep); }
 .portal-nav button.selected { background: var(--sun); }
 .portal-review {
@@ -200,6 +204,8 @@ body:has(.portal)::before { background-size: 0 0, 170px 68px; }
 .skill-map-panel h3 { margin: 0; font-size: 30px; line-height: 1.08; }
 .skill-map-panel > p:not(.portal-eyebrow) { margin: 0; line-height: 1.5; }
 .skill-map-panel > .button { align-self: flex-start; margin-top: 4px; }
+.skill-search-areas { display: flex; flex-wrap: wrap; gap: 10px; }
+.skill-search-areas .button { width: auto; min-height: 46px; font-size: 15px; }
 .skill-list { display: flex; flex-direction: column; gap: 10px; }
 .skill-list:empty { display: none; }
 .skill-map-panel .skill-card { background: var(--cream); border-radius: 22px; padding: 18px; }
@@ -245,7 +251,68 @@ body:has(.portal)::before { background-size: 0 0, 170px 68px; }
   .portal-stat dd { font-size: 42px; }
   .portal-main > .dashboard-section { padding: 24px 20px; }
   .skill-map-panel { padding: 22px; scroll-margin-top: 12px; }
+  /* What a search found sits right under the box it was typed in, not under the whole map. */
+  .is-searching :is(.skill-map-subject, .skill-legend) { display: none; }
+  .is-searching .skill-map-areas, .is-searching .skill-map-panel { flex: 1 1 100%; }
   .skill-area-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .skill-area { padding: 16px; border-radius: 22px; }
   .skill-area-name { font-size: 17px; }
 }
+
+/* ---------- a phone: the menu is two short rows, and the page starts right under it ----------
+   Row one is the children, with the gear for Family and settings at its end. Row two is the pages. Nothing wraps
+   onto a third row: more children than fit slide sideways. */
+@media (max-width: 700px) {
+  .portal { gap: 12px; }
+  .portal-side { flex: 1 1 100%; flex-flow: row wrap; align-items: center; gap: 6px 2px; padding: 8px; border-radius: 24px; }
+  .portal-label { display: none; }
+  .portal-children { order: 1; flex: 1 1 0; min-width: calc(100% - 52px); flex-flow: row nowrap; gap: 6px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; border-radius: 999px; }
+  .portal-children::-webkit-scrollbar { display: none; }
+  .portal-child { flex: none; gap: 8px; min-height: 46px; max-width: 200px; padding: 4px 16px 4px 5px; font-size: 15px; line-height: 1.15; }
+  .portal-child > span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .portal-child small { font-size: 11px; }
+  .portal-child .kid-avatar { width: 36px; height: 36px; font-size: 21px; }
+  .portal-nav { display: contents; }
+  .portal-nav button { order: 3; flex: 1 1 auto; min-height: 44px; padding: 0 6px; background: transparent; font-size: 15px; text-align: center; white-space: nowrap; }
+  .portal-nav .portal-nav-family { order: 2; flex: 0 0 46px; min-height: 46px; margin-left: auto; padding: 0; display: grid; place-items: center; background: var(--cream); border-radius: 50%; }
+  .portal-nav .portal-nav-family.selected { background: var(--sun); }
+  .portal-nav .portal-nav-family svg { display: block; }
+  .portal-nav .portal-nav-family span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  /* For the Sidekick team only, and the Games page has the same link. */
+  .portal-review { display: none; }
+
+  .portal-main { gap: 12px; flex-basis: 100%; }
+  .portal-hero { padding: 16px 18px 18px; gap: 12px; border-radius: 24px; }
+  .portal-hero > div:first-child { flex-basis: 100%; }
+  .portal-eyebrow { font-size: 11px; }
+  .portal-hero h1 { margin-top: 4px; font-size: 27px; line-height: 1.1; letter-spacing: 0; }
+  .portal-hero p:not(.portal-eyebrow) { margin-top: 6px; font-size: 14px; line-height: 1.4; }
+  .portal-stats { flex: 1 1 100%; flex-wrap: nowrap; gap: 14px; }
+  .portal-stat { flex: 1 1 0; min-width: 0; justify-content: flex-end; }
+  .portal-stat dd { font-size: 28px; }
+  .portal-stat dt { margin-top: 2px; font-size: 12.5px; }
+  .portal-main > .dashboard-section { padding: 18px 16px; border-radius: 24px; }
+  .portal-main > .dashboard-section .section-heading { align-items: center; gap: 10px; margin-bottom: 14px; }
+  .portal-main > .dashboard-section .section-heading > div:first-child { flex: 1 1 0; min-width: 0; overflow-wrap: anywhere; }
+  .portal-main > .dashboard-section .section-heading h2 { font-size: 24px; }
+  .portal-main > .dashboard-section .section-heading p { font-size: 13px; line-height: 1.4; margin-top: 4px; }
+  .portal-main .section-heading .button { min-height: 44px; padding: 8px 16px; font-size: 14px; }
+  .portal-main .homework-history { margin: 0; }
+  .portal-main .homework-history .text-button { font-size: 14px; }
+  .skill-map, .skill-map-body { gap: 12px; }
+  .skill-map-areas { flex-basis: 100%; gap: 10px; }
+  .skill-map-areas .learning-filter input { min-height: 46px; margin-top: 4px; }
+  .skill-map-subject h2 { font-size: 21px; margin: 2px 0 8px; }
+  .skill-area { gap: 9px; padding: 14px; }
+  .skill-dots { gap: 5px; }
+  .skill-dot { width: 12px; height: 12px; }
+}
+
+/* ---------- a child's row: its form and its delete question open inside it ---------- */
+.managed-profile { flex-wrap: wrap; }
+.managed-profile > :is(.child-editor, .delete-confirmation) { flex: 1 1 100%; max-width: none; margin: 4px 0 0 !important; box-sizing: border-box; scroll-margin: 16px; }
+.portal-main .managed-profile .child-editor { background: var(--sand); }
+.managed-profile .icon-button { width: 44px; height: 44px; }
+.managed-profile .icon-button[aria-expanded="true"] { background: var(--sun); }
+.portal-main .managed-profile > div > p, .portal-main .settings-form > p { font-size: 14px; line-height: 1.5; }
+.portal-main .delete-confirmation p { font-size: 15px; line-height: 1.5; }

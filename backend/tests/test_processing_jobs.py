@@ -405,3 +405,76 @@ def test_a_superseded_game_writer_cannot_save_a_version(pending, clock):
         assert conn.execute('SELECT COUNT(*) FROM game_versions').fetchone()[0] == 0
         queued = conn.execute('SELECT status,attempts FROM processing_jobs WHERE game_job_id=?', (game_id,)).fetchone()
         assert queued['status'] == 'running' and queued['attempts'] == 2
+
+
+def seen(security, active, upload):
+    """What the family's list says about one upload, which is the same as its own page says."""
+    from backend.gap.homework import list_uploads, upload_view
+    row = next(item for item in list_uploads(security, active.active_kid_profile_id, active) if item['id'] == upload['id'])
+    page = upload_view(security, active.active_kid_profile_id, upload['id'], expected_session=active)
+    assert row['working'] == page['working'] and row['error'] == page['error']
+    return row
+
+
+def test_a_family_reads_what_happened_and_is_not_asked_to_fix_our_side(pending, clock, monkeypatch):
+    monkeypatch.setenv('SIDEKICK_JOB_MAX_ATTEMPTS', '2')
+    security, active, upload, _ = pending
+    queue(pending)
+    assert seen(security, active, upload)['working'] is True
+
+    async def down(_image):
+        raise ExtractionError('provider_unavailable', 'Provider body must never reach a family.', 503)
+
+    async def blurry(_image):
+        raise ExtractionError('unreadable_page', 'internal', 422)
+
+    asyncio.run(processing.run_once(security, extractor=down, adapter=FakeAdapter()))
+    row = seen(security, active, upload)
+    # Another try is on its way, so there is nothing for the parent to do and the page keeps looking.
+    assert row['working'] is True and row['error']['canRetry'] is False and 'you don’t need to do anything' in row['error']['message']
+    clock.advance(3600)
+    asyncio.run(processing.run_once(security, extractor=down, adapter=FakeAdapter()))
+    row = seen(security, active, upload)
+    assert row['working'] is False and row['error']['canRetry'] is True and 'on our end' in row['error']['message'] and 'Provider body' not in row['error']['message']
+    processing.enqueue_upload(security, active.active_kid_profile_id, upload['id'], expected_session=active, retry=True)
+    assert seen(security, active, upload)['working'] is True
+    asyncio.run(processing.run_once(security, extractor=blurry, adapter=FakeAdapter()))
+    row = seen(security, active, upload)
+    # The same blurry photo would only be blurry again.
+    assert row['working'] is False and row['error']['canRetry'] is False and 'Take a new photo in bright light' in row['error']['message']
+
+
+def test_every_code_an_upload_can_stop_with_has_words_for_a_family():
+    from backend.gap.upload_status import upload_status
+    codes = ['unreadable_page', 'invalid_image', 'empty_file', 'invalid_pdf', 'pdf_timeout', 'encrypted_pdf', 'pdf_page_limit', 'pdf_pixel_limit', 'file_too_large',
+             'unsupported_file', 'file_not_found', 'invalid_extraction', 'daily_usage_limit', 'provider_timeout', 'provider_unavailable', 'provider_not_configured',
+             'configuration_error', 'processing_failed', 'retry_exhausted', 'something_new', None]
+    said = {}
+    for code in codes:
+        for read in (None, '{}'):
+            told = upload_status({'state': 'failed', 'stage': 'extraction', 'source': 'live', 'error_code': code, 'extraction_json': read})
+            words = told['error']['message']
+            assert told['working'] is False and words.endswith('.') and not any(bad in words.lower() for bad in ('error', 'failed', 'invalid', 'worksheet', '_', '{'))
+            said[code, read] = words
+    assert said['unreadable_page', None] != said['provider_unavailable', None] != said['invalid_image', None]
+    assert said['provider_unavailable', '{}'].startswith('We read this page')
+
+
+def test_a_phone_that_lost_its_connection_finds_the_page_it_sent(kid_client, security_context, monkeypatch):
+    monkeypatch.setenv('SIDEKICK_PROCESSING_MODE', 'worker')
+    seed_catalog(security_context.db)
+    sent = mutate(kid_client, 'POST', '/api/learning/kid/uploads', files={'file': ('page.png', image_bytes('sent once'), 'image/png')}, headers={'Idempotency-Key': 'phone-key'})
+    assert sent.status_code == 200, sent.text
+    found = kid_client.get('/api/learning/kid/uploads/sent/phone-key').json()
+    assert found['id'] == sent.json()['id'] and found['working'] is True and 'problems' not in found
+    missing = kid_client.get('/api/learning/kid/uploads/sent/never-arrived')
+    assert missing.status_code == 404 and missing.json()['error']['message'] == 'That page has not arrived yet.'
+
+    async def down(_image):
+        raise ExtractionError('provider_not_configured', 'internal', 503)
+
+    asyncio.run(processing.run_once(security_context, extractor=down, adapter=FakeAdapter()))
+    assert kid_client.get('/api/learning/kid/uploads/sent/phone-key').json()['error']['canRetry'] is True
+    # Tapping Read my work on the same page again is another try.
+    again = mutate(kid_client, 'POST', '/api/learning/kid/uploads', files={'file': ('page.png', image_bytes('sent once'), 'image/png')}, headers={'Idempotency-Key': 'second-tap'}).json()
+    assert again['id'] == found['id'] and again['working'] is True
