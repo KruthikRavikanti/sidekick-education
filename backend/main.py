@@ -37,7 +37,7 @@ from .games.api import router as games_router
 from .lessons.api import router as lessons_router
 from .practice.api import router as practice_router
 from .gap.homework import persist_ingest, resume_upload
-from .gap.storage import max_upload_bytes
+from .gap.storage import OPENING, max_upload_bytes
 MAX_IMAGE_BYTES = 10 * 1024 * 1024
 MAX_BODY_BYTES = MAX_IMAGE_BYTES + 64 * 1024
 # The standard photo of a recent iPhone is 5712 by 4284, which is 24,470,208 pixels.
@@ -235,7 +235,7 @@ def prepare_image(data: bytes, mime: str) -> bytes:
     if mime not in MIME_FORMATS:
         raise ExtractionError("unsupported_file", "Choose a JPG, PNG, WebP, HEIC, or HEIF photo.", 415)
     try:
-        with warnings.catch_warnings():
+        with OPENING, warnings.catch_warnings():
             warnings.simplefilter("error", Image.DecompressionBombWarning)
             with Image.open(io.BytesIO(data)) as image:
                 if image.format != MIME_FORMATS[mime] or getattr(image, "n_frames", 1) != 1:

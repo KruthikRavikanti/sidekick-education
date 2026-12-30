@@ -1,15 +1,18 @@
 """Real HEIF decoding, temporary previews, and private-original upload boundaries."""
 
 import io
+import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from unittest.mock import AsyncMock
 
 import pytest
 from PIL import Image
 
-from backend import main
-from backend.gap import uploads
+from backend import claude, main
+from backend.gap import storage, uploads
 from backend.models import Extraction
+from backend.provider import ExtractionError
 from backend.tests.account_helpers import mutate, picker
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -103,6 +106,31 @@ def test_only_a_photo_above_the_full_size_is_halved(monkeypatch, mode, fmt, mime
     assert size() == (400, 300)
     monkeypatch.setattr(main, "FULL_SIZE_PIXELS", 400 * 300 - 1)
     assert size() == (200, 150)
+
+
+def test_photos_sent_at_the_same_moment_are_opened_one_at_a_time(monkeypatch):
+    output = io.BytesIO()
+    Image.effect_noise((3000, 400), 40).convert("RGB").save(output, "PNG")
+    photo, now, most = output.getvalue(), [], []
+    load = Image.Image.load
+
+    def slow_load(image):
+        now.append(1)
+        most.append(len(now))
+        time.sleep(.01)
+        now.pop()
+        return load(image)
+
+    monkeypatch.setattr(Image.Image, "load", slow_load)
+    steps = [lambda: main.prepare_image(photo, "image/png"), lambda: storage.mask_header(photo),
+             lambda: storage.check_picture(photo), lambda: claude.picture(photo)[1]]
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        assert all(done.result() for done in [pool.submit(step) for step in steps * 2])
+    assert max(most) == 1
+    # One that cannot be opened does not hold up the next.
+    with pytest.raises(ExtractionError):
+        main.prepare_image(b"not a photo", "image/png")
+    assert not storage.OPENING.locked()
 
 
 def test_parent_upload_accepts_heif(kid_client, heif_photo, monkeypatch):
