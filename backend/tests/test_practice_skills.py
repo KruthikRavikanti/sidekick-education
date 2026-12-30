@@ -76,7 +76,8 @@ def test_the_puzzles_two_checkers_called_wrong_stay_fixed():
     '3.NBT.A.2-2': '3.NBT.A.2_spot1',
     '3.OA.A.3-1': '3.OA.A.3_set1_q07',
     '4.MD.A.2-1': '4.MD.A.2_set2_q08 4.MD.A.2_set2_q10 4.MD.A.2_set3_q08',
-    '4.MD.C.5-2': '4.MD.C.6_set3_q04 4.MD.C.6_spot2',
+    '4.MD.C.5-2': '4.MD.C.6_set3_q04',
+        '4.MD.C.6-1': '4.MD.C.6_spot2',   # given a question that does use a protractor
     '4.NBT.B.4-1': '4.NBT.B.4_set2_q10',
     '4.NF.C.7-1': '4.NF.C.7_set1_q09 4.NF.C.7_set4_q07',
     '5.NF.B.3-2': '5.MD.B.2_set3_q08',
@@ -100,3 +101,8 @@ def test_the_puzzles_two_checkers_called_wrong_stay_fixed():
 def test_every_skill_is_still_asked_about():
     asked = Counter(q['skill'] for q in BANK)
     assert min(asked[skill] for skill in bank.skills()) >= 3
+
+
+def test_find_my_spot_asks_about_the_topics_own_skills():
+    """One answer stands for the whole topic there, so it has to be about that topic."""
+    assert [q['id'] for q in BANK if q['use'] == 'spot' and bank.skills()[q['skill']]['topic'] != q['topic']] == []
