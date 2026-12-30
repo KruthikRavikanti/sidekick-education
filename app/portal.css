@@ -114,7 +114,7 @@ body:has(.portal)::before { background-size: 0 0, 170px 68px; }
 .portal-hero-sun { background: var(--sun); }
 .portal-main a.button { text-decoration: none; }
 .portal-stats { display: flex; flex-wrap: wrap; gap: 26px; margin: 0; }
-.portal-stat { display: flex; flex-direction: column-reverse; }
+.portal-stat { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
 .portal-stat dd { margin: 0; font: 600 52px/1 Fredoka, Nunito, sans-serif; }
 .portal-stat dt { font-weight: 700; font-size: 15px; line-height: 1.25; max-width: 130px; margin-top: 4px; }
 
