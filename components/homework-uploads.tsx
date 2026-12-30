@@ -5,6 +5,7 @@ import type { UploadRecord } from "@/lib/learning-types";
 import { normalizeUploadFile, WORK_ACCEPT } from "@/lib/upload-files";
 import { FormError } from "./account-ui";
 import { ExtractionResults } from "./extraction-results";
+import { UploadMade } from "./upload-made";
 
 const STATES: Record<string, string> = {
   completed: "read",
@@ -307,6 +308,7 @@ export function HomeworkUploads({
                   <p>
                     {pageCount(item)} · {STATES[item.state] ?? item.state}
                   </p>
+                  <UploadMade kidId={kidId} uploadId={item.id} read={item.state === "completed"} />
                 </div>
                 <button
                   className="text-button"

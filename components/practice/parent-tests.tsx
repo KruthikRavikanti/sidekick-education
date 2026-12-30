@@ -67,7 +67,7 @@ function OneTest({ kidId, testId, onBack, onSkill, onGames }: {
                 <dd><button type="button" onClick={() => onSkill(skill.id)}>{skill.name}</button></dd>
                 {index === 0 ? (
                   <dl>
-                    {doing.lesson ? (
+                    {doing.lesson && doing.lesson.state !== "failed" ? (
                       <div>
                         <dt>Lesson</dt>
                         <dd>
@@ -75,7 +75,7 @@ function OneTest({ kidId, testId, onBack, onSkill, onGames }: {
                             <Link href={parentLesson(kidId, doing.lesson.id)} prefetch={false}>
                               {doing.lesson.watchedAt ? `Watched ${testDay(doing.lesson.watchedAt)}` : "Ready"}
                             </Link>
-                          ) : doing.lesson.state === "building" ? "Being made" : "We couldn’t make one"}
+                          ) : doing.lesson.state === "building" ? "Being made" : "Ready tomorrow"}
                         </dd>
                       </div>
                     ) : null}

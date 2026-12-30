@@ -10,7 +10,8 @@ from backend.gap.config import CONFIG
 
 from . import bank, check
 
-# A lesson costs model calls and a voice, so practice gets at most this many a day, inside the family's own daily limit.
+# A lesson costs model calls and a voice, so practice gets at most this many a day, inside the family's own daily limit
+# (backend/lessons/library.py counts both).
 LESSONS_PER_DAY = 2
 DAY = 24 * 3600
 
@@ -148,7 +149,6 @@ def _in_the_making(conn, kid_id, skill_id):
 def plan_lesson(conn, security, account_id, kid_id, test_id, missed):
     """Decide the lesson for a set that was just finished. Returns what to keep on the set, and queues a build if one is needed."""
     from backend.lessons import library
-    from backend.lessons.config import LessonSettings
     skill = lesson_skill(missed)
     if not skill or not lessons_on(making=True):
         return {}
@@ -158,18 +158,19 @@ def plan_lesson(conn, security, account_id, kid_id, test_id, missed):
     other = _in_the_making(conn, kid_id, skill)
     if other:
         return dict(lessonSkill=skill, lessonFrom=other)
-    now, settings = security.clock.now(), LessonSettings.from_env()
-    if settings.builds_per_day and library.builds_since(conn, account_id, now - DAY) >= settings.builds_per_day:
-        return {}
-    if library.builds_since(conn, account_id, now - DAY, practice=True) >= LESSONS_PER_DAY:
-        return {}
-    library.enqueue(conn, kid_id, None, now, practice_test_id=test_id)
+    now = security.clock.now()
+    if library.left_today(conn, account_id, now, practice=True) == 0:
+        # Today's lessons are used up: this one is kept and made when the next day starts (`lesson` says "tomorrow" until then).
+        library.hold(conn, kid_id, None, now, practice_test_id=test_id)
+    else:
+        library.enqueue(conn, kid_id, None, now, practice_test_id=test_id)
     return dict(lessonSkill=skill)
 
 
 def lesson(conn, security, test, retry=False, _again=True):
     """Where this set's lesson stands: None when none was planned, or {state, skill, topic, row}.
-    `state` is building, ready or failed, and `row` is the lesson once there is one. With `retry`, a build that only
+    `state` is building, ready, tomorrow (today's lessons are used up, and this one is kept for the next day) or failed, and
+    `row` is the lesson once there is one. With `retry`, a build that only
     failed because the model or the voice could not be reached is put back in line."""
     from backend.lessons import library
     result = decode(test['result_json'], {})
@@ -182,9 +183,21 @@ def lesson(conn, security, test, retry=False, _again=True):
         row = library.owned_lesson(conn, test['kid_id'], result['lessonId'])
     if row:
         return {**view, 'state': 'ready', 'row': row}
-    job = library.job_for(conn, None, security.clock.now(), practice_test_id=test['id'])
-    if retry and library.may_retry(job, security.clock.now()) and library.enqueue(conn, test['kid_id'], None, security.clock.now(), practice_test_id=test['id']):
+    now = security.clock.now()
+
+    def full():
+        family = conn.execute('SELECT account_id FROM kid_profiles WHERE id=?', (test['kid_id'],)).fetchone()['account_id']
+        return library.left_today(conn, family, now, practice=True) == 0
+
+    job = library.job_for(conn, None, now, practice_test_id=test['id'])
+    if retry and library.may_retry(job, now):
+        if full():
+            library.hold(conn, test['kid_id'], None, now, practice_test_id=test['id'])
+            return {**view, 'state': 'tomorrow'}
+        library.enqueue(conn, test['kid_id'], None, now, practice_test_id=test['id'])
         return {**view, 'state': 'building', 'queued': True}
+    if library.is_waiting(job) and full():
+        return {**view, 'state': 'tomorrow'}
     if job and job['status'] in {'queued', 'running'}:
         return {**view, 'state': 'building', 'queued': job['status'] == 'queued'}
     if result.get('lessonFrom') and _again:

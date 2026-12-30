@@ -106,7 +106,12 @@ function Results({ testId }: { testId: string }) {
           {data.knows.length ? <p>You know: {listed(data.knows)}</p> : null}
           {data.learnNext ? <p>Learn next: {data.learnNext}</p> : null}
         </div>
-        {lesson ? (
+        {lesson?.state === "tomorrow" ? (
+          <div className="px-result-block px-result-lesson" role="status">
+            <h2>Your next lesson will be ready tomorrow.</h2>
+          </div>
+        ) : null}
+        {lesson && lesson.state !== "tomorrow" ? (
           <div className="px-result-block px-result-lesson" role="status">
             <h2>
               {lesson.state === "ready"

@@ -494,19 +494,26 @@ def test_practice_gets_two_lessons_a_day_inside_the_familys_five(family, securit
         with security_context.db.transaction() as conn:
             row = conn.execute("SELECT id FROM lesson_jobs WHERE status='queued'").fetchone()
             if row:
-                library.close_job(conn, row['id'], clock.now(), 'failed', outcome={'code': 'not_verified'})
+                library.close_job(conn, row['id'], clock.now(), 'done', outcome={'code': 'built'})
             return conn.execute('SELECT COUNT(*) FROM lesson_jobs').fetchone()[0] == number
 
     for number, topic in enumerate((TOPIC, '3.NBT.A.2', '3.NBT.A.3'), 1):
         test_id = begin(client, topic)
         play(client, security_context, test_id, lambda q: 'new')
-        state = results(client, test_id)['lesson']
-        assert (state is not None) == (number <= 2), topic
-        assert finish_one(min(number, 2))
-    clock.advance(DAY + 1)
-    test_id = begin(client, '3.NBT.A.3')
-    play(client, security_context, test_id, lambda q: 'new')
+        # The third one is kept for the next day, and the child is told so instead of hearing nothing.
+        lesson = results(client, test_id)['lesson']
+        assert lesson['state'] == ('building' if number <= 2 else 'tomorrow') and lesson['id'] is None and lesson['topic'], topic
+        if number <= 2:
+            assert finish_one(number)
+    with security_context.db.transaction() as conn:
+        assert library.claim_next(conn, clock.now()) is None
+    picker(client); unlock(client)
+    assert client.get(f"/api/practice/parent/{child['id']}/tests/{test_id}").json()['doing']['lesson'] == {'state': 'tomorrow', 'id': None, 'watchedAt': None}
+    select_child(client, child['id'])
+    clock.advance(DAY)
     assert results(client, test_id)['lesson']['state'] == 'building'
+    with security_context.db.transaction() as conn:
+        assert library.claim_next(conn, clock.now())['practice_test_id'] == test_id
 
 
 def test_with_lessons_off_nothing_mentions_one(family, security_context):

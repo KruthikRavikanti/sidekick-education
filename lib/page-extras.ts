@@ -45,13 +45,15 @@ async function follow<T extends LessonSuggestionData | GameSuggestionData>(
       coming = card.state === "building" || card.reason === "analysis_pending";
       if (card.canRequest && !asked) {
         // Ask once for it to be made, as its card on the results page would.
-        const { state } = await api<{ state: string }>(`/api/${kind}/kid/request`, {
+        const { state, reason } = await api<{ state: string; reason?: string }>(`/api/${kind}/kid/request`, {
           method: "POST",
           body: { uploadId },
           signal,
         });
         asked = true;
         coming = state === "building" || state === "ready";
+        // Why not, when there is a reason to tell: its card says so from the first moment.
+        if (reason) card = { ...card, reason, canRequest: false } as T;
       }
       misses = 0;
     } catch (caught) {
