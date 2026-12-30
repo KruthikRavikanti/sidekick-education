@@ -127,7 +127,7 @@ function Results({ testId }: { testId: string }) {
         ) : null}
         {game ? (
           <div className="px-result-block px-result-game">
-            <h2>Play a game on {game.topic}</h2>
+            <h2>Play a game: {game.topic}</h2>
             <button type="button" className={main === "game" ? "px-main" : "px-second"} disabled={starting} onClick={() => void play(game.skillId)}>
               {starting ? "Starting…" : "Play"}
             </button>
