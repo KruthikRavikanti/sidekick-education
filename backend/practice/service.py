@@ -63,11 +63,11 @@ def home(security, kid_id, active):
         grade = conn.execute('SELECT grade FROM kid_profiles WHERE id=?', (kid_id,)).fetchone()['grade']
         sent = [dict(id=row['id'], unit=_title(row), left=SIZE - _answered(conn, row['id'])) for row in conn.execute(
             "SELECT * FROM practice_tests WHERE kid_id=? AND sent_by_parent=1 AND state IN ('waiting','open') ORDER BY created_at DESC,rowid DESC", (kid_id,)).fetchall()]
-        if grade not in bank.GRADES:
-            return dict(card=None, sent=sent)   # no questions for grades 8 to 12 yet
         unfinished = _open(conn, kid_id)
         if unfinished:
             return dict(card=dict(kind='resume', testId=unfinished['id'], topic=_title(unfinished), left=SIZE - _answered(conn, unfinished['id'])), sent=sent)
+        if grade not in bank.GRADES:
+            return dict(card=None, sent=sent)   # no questions for grades 8 to 12 yet, but half done ones can be finished
         again = followup.try_again(conn, security, kid_id)
         if again:
             return dict(card=dict(kind='again', topicId=again['id'], topic=again['name']), sent=sent)
