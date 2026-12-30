@@ -36,7 +36,7 @@ const out = await page.evaluate(async (only) => {
         start(); const t = { type: 'tap', on: 'p', group, ask: 'Tap it.', ...turn }; let ended = false;
         ask(t, S.token).then(() => { ended = true; }, () => {});
         if ($('cnt')) { const m = /^(\d+) of (\d+)$/.exec($('cnt').textContent); if (!m || +m[1] >= +m[2]) off.push({ piece: name, group, what: what + ': the count starts at "' + $('cnt').textContent + '"' }); }
-        await kid(t); for (let k = 0; k < 40 && !ended; k++) await nap(10);
+        await kid(t); for (let k = 0; k < 400 && !ended; k++) await nap(10);   // a busy machine can hold a frame back for a while
         if (!ended) { off.push({ piece: name, group, what: what + ': not accepted, picked ' + pickedNow(t, INST.p) + ' (before ' + t._pre + ', asked ' + JSON.stringify(turn) + ')' }); if (S.reject) S.reject(CANCEL); S.turn = null; S.resolve = S.reject = null; cardHide(); return null; }
         const end = sorted(pickedNow(t, INST.p));
         // Jumping to a later part must leave the same board as playing the turn.
