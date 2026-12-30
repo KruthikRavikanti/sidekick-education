@@ -189,6 +189,18 @@ TRUE_OF = {   # words in the prompt: every card in the bank that is true of each
     'best tool': {
         'How tall is a door?': {'Yardstick', 'Measuring tape'}, 'How heavy is a melon?': {'Scale'}, 'How warm is it outside?': {'Thermometer'}, 'How long is a crayon?': {'Ruler'},
     },
+    'shape to its name': {   # a square is a rectangle too, so only "its best name" can ask for one of the two
+        'square': {'Square', 'Rectangle'}, 'rectangle': {'Rectangle'}, 'circle': {'Circle'}, 'triangle': {'Triangle'}, 'hexagon': {'Hexagon'},
+    },
+    'shape is the slice': {
+        'Cube, sliced level': {'Square', 'Rectangle'}, 'Long box, sliced lengthwise': {'Rectangle'}, 'Hexagon prism, sliced level': {'Hexagon'},
+        'Cone, straight down through the tip': {'Triangle'}, 'Sphere, sliced anywhere': {'Circle'},
+    },
+    'What does 0 mean': {
+        'Height': {'Right at sea level', 'The ground floor'}, 'Floors in a building': {'The ground floor'}, 'Points in a game': {'You haven’t scored'},
+        'Temperature in Celsius': {'Water freezes'}, 'Football yards on a play': {'They ended where they started'}, 'Bank balance': {'No money, and you owe nothing'},
+    },
+    'word it asks about': {'How tall is it?': {'Height', 'Length'}, 'How heavy is it?': {'Weight'}, 'How much does it hold?': {'How full it can get'}},
 }
 
 
@@ -204,7 +216,8 @@ def goes_with(prompt, left, right):
         return True
     true = next((true for words, true in TRUE_OF.items() if words in prompt), None)
     if true:
-        return right in true[left]
+        shape = re.match(r'(?:Green|Orange|Yellow) (\w+)', left)
+        return right in true[shape[1] if shape else left]
     if 'same family' in prompt:
         return sorted(numbers(left)) == sorted(numbers(right))
     if 'every one of them have' in prompt:
@@ -222,6 +235,8 @@ def test_a_match_has_only_one_way_to_be_right():
     met, off = set(), []
     for q in of('match_pairs'):
         left, right = ({card['id']: card.get('text') or '' for card in q['setup'][side]} for side in ('left', 'right'))
+        if 'shape to its name' in q['prompt']:
+            left = {card['id']: card['pictureNote'] for card in q['setup']['left']}
         words = [text for text in right.values() if text]
         assert len(set(words)) == len(words), (q['id'], 'two cards on the right say the same')
         fits = {(a, b): goes_with(q['prompt'], left[a], right[b]) for a in left for b in right if left[a] and right[b]}
