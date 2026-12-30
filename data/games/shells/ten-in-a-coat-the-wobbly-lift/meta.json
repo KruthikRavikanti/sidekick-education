@@ -1,0 +1,10 @@
+{
+  "subskillId": "1.NBT.B.2-2",
+  "title": "Ten in a Coat: The Wobbly Lift",
+  "emoji": "🧁",
+  "premise": "The lift goes up with exactly enough meerkats. Ten of them hide in the coat. Lure in the rest!",
+  "idea": "The sign at the lift says 15. A tall guest stands in it, and he is ten meerkats in a coat. The child pulls a cupcake on a string, and little ones hop in after it, one by one, and out again. A child who counts the ten again lures in 15 more: 25 meerkats, and the lift bounces down into the cellar. With 5 it rises to the next floor. Sometimes too many little ones are in already and some have to go out.",
+  "author": "Claude (shell)",
+  "shell": "tencoat",
+  "mistake": "counts_the_ten_again"
+}

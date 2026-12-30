@@ -1,4 +1,112 @@
 {
+ "aislenine": {
+  "name": "Aisle Nine",
+  "oneLine": "Two night clerks in socks race through a closed supermarket, and one short way must end where the long note ends.",
+  "actions": [
+   "slide",
+   "turn",
+   "swipe",
+   "tap-each"
+  ],
+  "models": [
+   "number-line",
+   "expression-tiles",
+   "open-jumps"
+  ],
+  "topics": [
+   "expressions",
+   "negative-numbers",
+   "order-of-operations"
+  ],
+  "numbers": [
+   "letters",
+   "negatives",
+   "fractions",
+   "to-20"
+  ],
+  "places": [
+   "shop-market",
+   "night"
+  ],
+  "moods": [
+   "silly",
+   "fast"
+  ],
+  "tone": "sleek",
+  "heroes": [
+   "Bev, the night manager",
+   "Otis, the clerk in socks"
+  ],
+  "things": [
+   "bungee",
+   "waxed floor",
+   "boots",
+   "print drum",
+   "mop",
+   "can tower",
+   "footprint",
+   "shopping aisle"
+  ],
+  "shows": "A letter is a slide of unknown length, a number is plain steps, and equal expressions end on the same spot.",
+  "bestFor": "combining like terms and expanding brackets with a negative number",
+  "notFor": "factoring, two letters, equations, more than 6 slides or 14 steps",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": true
+  },
+  "kinds": {
+   "route": {
+    "does": "Hook a bungee for all the slides and walk boots for all the steps, so Otis lands where Bev does.",
+    "keys": [
+     "route",
+     "x"
+    ],
+    "actions": [
+     "slide"
+    ],
+    "models": [
+     "number-line",
+     "expression-tiles"
+    ],
+    "topics": [
+     "expressions",
+     "negative-numbers"
+    ],
+    "numbers": [
+     "letters",
+     "negatives",
+     "fractions"
+    ]
+   },
+   "drum": {
+    "does": "Walk the plain steps, roll a drum that prints the whole brackets each turn, then mop up opposite steps.",
+    "keys": [
+     "drum",
+     "x"
+    ],
+    "actions": [
+     "turn",
+     "slide",
+     "swipe"
+    ],
+    "models": [
+     "expression-tiles",
+     "number-line"
+    ],
+    "topics": [
+     "expressions",
+     "negative-numbers",
+     "order-of-operations"
+    ],
+    "numbers": [
+     "letters",
+     "negatives",
+     "to-20"
+    ]
+   }
+  }
+ },
  "anteateropen": {
   "name": "Anteater Open",
   "oneLine": "Anteaters hold a tongue contest, and every tongue unrolls exactly as long as its number says.",
@@ -1278,6 +1386,113 @@
     ],
     "numbers": [
      "to-100"
+    ]
+   }
+  }
+ },
+ "fleamarket": {
+  "name": "Flea Market",
+  "oneLine": "Fleas run a market in the fur of a sleeping dog: whistle for enough tiny movers, or knit socks for cold tails.",
+  "actions": [
+   "add-one",
+   "swipe",
+   "slide",
+   "measure"
+  ],
+  "models": [
+   "equal-groups",
+   "table",
+   "ruler",
+   "place-value"
+  ],
+  "topics": [
+   "unit-conversion",
+   "multiplication",
+   "length",
+   "weight-capacity"
+  ],
+  "numbers": [
+   "to-1000",
+   "large"
+  ],
+  "places": [
+   "shop-market",
+   "snow"
+  ],
+  "moods": [
+   "silly"
+  ],
+  "tone": "playful",
+  "heroes": [
+   "flea",
+   "granny flea",
+   "big sleeping dog"
+  ],
+  "things": [
+   "whistle",
+   "broom",
+   "sausage",
+   "cheese",
+   "sock",
+   "dog tail",
+   "market stall"
+  ],
+  "shows": "A small unit is tiny, so it takes 100 or 1,000 of them for each big one.",
+  "bestFor": "bigger units into smaller ones, and conversion tables with jumps",
+  "notFor": "small units into bigger ones, more than 9 big units, decimals of a unit",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": true
+  },
+  "kinds": {
+   "haul": {
+    "does": "Blow a whistle for ten times as many fleas until they can carry the sausage, the cheese or the leash.",
+    "keys": [
+     "n",
+     "what",
+     "from"
+    ],
+    "actions": [
+     "add-one",
+     "swipe"
+    ],
+    "models": [
+     "equal-groups",
+     "place-value"
+    ],
+    "topics": [
+     "unit-conversion",
+     "length",
+     "weight-capacity"
+    ],
+    "numbers": [
+     "to-1000",
+     "large"
+    ]
+   },
+   "socks": {
+    "does": "Fill a table: pull a sock or a string of sausages out as long as the number on the left says.",
+    "keys": [
+     "left",
+     "unit",
+     "give"
+    ],
+    "actions": [
+     "slide",
+     "measure"
+    ],
+    "models": [
+     "table",
+     "ruler",
+     "equal-groups"
+    ],
+    "topics": [
+     "unit-conversion",
+     "multiplication"
+    ],
+    "numbers": [
+     "to-1000"
     ]
    }
   }
@@ -3465,6 +3680,103 @@
    }
   }
  },
+ "tencoat": {
+  "name": "Ten in a Coat",
+  "oneLine": "Ten meerkats on each other's shoulders in one long coat are one tall guest at a cafe for giraffes.",
+  "actions": [
+   "tap-each",
+   "group",
+   "swipe",
+   "slide"
+  ],
+  "models": [
+   "place-value",
+   "counters",
+   "part-whole"
+  ],
+  "topics": [
+   "place-value",
+   "counting"
+  ],
+  "numbers": [
+   "to-20",
+   "to-100"
+  ],
+  "places": [
+   "city",
+   "kitchen-food"
+  ],
+  "moods": [
+   "silly"
+  ],
+  "tone": "playful",
+  "heroes": [
+   "meerkat",
+   "giraffe waiter",
+   "tall guest"
+  ],
+  "things": [
+   "coat",
+   "hat",
+   "cake",
+   "cupcake",
+   "lift",
+   "table"
+  ],
+  "shows": "Ten ones climb into one coat and turn into one ten, and the ten still holds ten.",
+  "bestFor": "ten ones as one ten, and teens as a ten and some ones",
+  "notFor": "numbers over 34, adding or taking away tens",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": true
+  },
+  "kinds": {
+   "coat": {
+    "does": "Sweep meerkats into coats of ten, then give each full coat one big cake and each little one a cupcake.",
+    "keys": [
+     "n",
+     "coats"
+    ],
+    "actions": [
+     "tap-each",
+     "group"
+    ],
+    "models": [
+     "place-value",
+     "counters"
+    ],
+    "topics": [
+     "place-value",
+     "counting"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   },
+   "lift": {
+    "does": "Pull a cupcake so little meerkats follow into a lift, until they and the coat of ten make 15.",
+    "keys": [
+     "n",
+     "have"
+    ],
+    "actions": [
+     "slide",
+     "add-one"
+    ],
+    "models": [
+     "part-whole",
+     "place-value"
+    ],
+    "topics": [
+     "place-value"
+    ],
+    "numbers": [
+     "to-20"
+    ]
+   }
+  }
+ },
  "tippycanoe": {
   "name": "Tippy Canoe",
   "oneLine": "Otters fill the seats of a canoe that tips over as soon as it is more than half full.",
@@ -3805,6 +4117,164 @@
     ],
     "numbers": [
      "fractions"
+    ]
+   }
+  }
+ },
+ "volcanocake": {
+  "name": "Volcano Birthday",
+  "oneLine": "Nana Lava, a very old volcano, turns as old as the candles that burn on cakes of 100, loaves of 10 and cupcakes of 1.",
+  "actions": [
+   "swipe",
+   "drag",
+   "slide",
+   "write"
+  ],
+  "models": [
+   "place-value",
+   "hundred-grid",
+   "equal-groups"
+  ],
+  "topics": [
+   "place-value",
+   "counting"
+  ],
+  "numbers": [
+   "to-1000",
+   "to-100"
+  ],
+  "places": [
+   "beach",
+   "party",
+   "mountain"
+  ],
+  "moods": [
+   "silly",
+   "cozy"
+  ],
+  "tone": "playful",
+  "heroes": [
+   "volcano",
+   "crab",
+   "turtle",
+   "parrot"
+  ],
+  "things": [
+   "candle",
+   "big cake",
+   "loaf",
+   "cupcake",
+   "box of ten",
+   "wax digit",
+   "cake server",
+   "propeller cap"
+  ],
+  "shows": "A digit is worth its count of hundreds, tens or ones, and ten rows of ten fill one hundred.",
+  "bestFor": "the value of a digit to 999, ten tens as one hundred",
+  "notFor": "numbers over 999, adding or taking away, decimals, more than 20 tens",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": true
+  },
+  "kinds": {
+   "light": {
+    "does": "Sweep a spark over cakes until as many candles burn as one or two digits are worth.",
+    "keys": [
+     "n",
+     "w"
+    ],
+    "actions": [
+     "swipe",
+     "add-one"
+    ],
+    "models": [
+     "place-value"
+    ],
+    "topics": [
+     "place-value"
+    ],
+    "numbers": [
+     "to-1000"
+    ]
+   },
+   "blow": {
+    "does": "One digit went out. Sweep out just the candles it was worth.",
+    "keys": [
+     "n",
+     "w"
+    ],
+    "actions": [
+     "swipe"
+    ],
+    "models": [
+     "place-value"
+    ],
+    "topics": [
+     "place-value"
+    ],
+    "numbers": [
+     "to-1000"
+    ]
+   },
+   "place": {
+    "does": "Drag three digits onto stands so that two of them are worth what is asked.",
+    "keys": [
+     "digits",
+     "want"
+    ],
+    "actions": [
+     "drag",
+     "order"
+    ],
+    "models": [
+     "place-value"
+    ],
+    "topics": [
+     "place-value"
+    ],
+    "numbers": [
+     "to-1000"
+    ]
+   },
+   "order": {
+    "does": "Write how many boxes of ten make an amount like 140, then the boxes fill the cake row by row.",
+    "keys": [
+     "n"
+    ],
+    "actions": [
+     "write",
+     "drag"
+    ],
+    "models": [
+     "hundred-grid",
+     "place-value"
+    ],
+    "topics": [
+     "place-value"
+    ],
+    "numbers": [
+     "to-1000"
+    ]
+   },
+   "cut": {
+    "does": "Slide a cake server along 11 to 19 boxes of ten: which ones are the hundred, and what stays?",
+    "keys": [
+     "n"
+    ],
+    "actions": [
+     "slide",
+     "group"
+    ],
+    "models": [
+     "place-value",
+     "hundred-grid"
+    ],
+    "topics": [
+     "place-value"
+    ],
+    "numbers": [
+     "to-1000"
     ]
    }
   }

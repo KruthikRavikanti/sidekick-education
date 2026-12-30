@@ -1,0 +1,10 @@
+{
+  "subskillId": "1.NBT.B.2-1",
+  "title": "Ten in a Coat: Cafe Giraffe",
+  "emoji": "🎂",
+  "premise": "Cafe Giraffe is for tall guests only. Ten meerkats in one long coat make 1 tall guest!",
+  "idea": "The child sweeps meerkats up into a trench coat. At ten the coat buttons up, and there stands one tall gentleman. Then the child sets the table: a big cake for every tall guest, a cupcake for every little one. A child who says ten ones are ten tens orders ten big cakes for one coat: they all land on him and ten meerkats tumble out. 23 ones end as 2 big cakes and 3 cupcakes, 2 tens and 3 ones.",
+  "author": "Claude (shell)",
+  "shell": "tencoat",
+  "mistake": "calls_ten_ones_ten_tens"
+}

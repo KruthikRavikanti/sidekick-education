@@ -1,0 +1,10 @@
+{
+  "subskillId": "2.NBT.A.1-1",
+  "title": "Volcano Birthday: How Many Boxes?",
+  "emoji": "🎂",
+  "premise": "Nana Lava turns 100! Candles come in boxes of ten. Order just enough boxes.",
+  "idea": "The cake has ten rows of ten holes, and one box holds ten candles. The child drags wax digits onto the order: how many boxes for 100 candles? A child who thinks that 100 tens make a hundred orders 100, and 100 boxes rain down and bury the party. With 10 boxes every box fills one row, and the tenth row makes the hundred. In between 14 boxes arrive and the child slides a cake server along them: ten are the hundred, four tens stay.",
+  "author": "Claude (shell)",
+  "shell": "volcanocake",
+  "mistake": "counts_ones_not_tens"
+}

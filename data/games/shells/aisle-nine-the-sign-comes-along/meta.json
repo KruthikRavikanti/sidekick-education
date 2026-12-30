@@ -1,0 +1,10 @@
+{
+  "subskillId": "7.EE.A.1-1",
+  "title": "Aisle Nine: The Sign Comes Along",
+  "emoji": "🧦",
+  "premise": "Two clerks, clean socks, a fresh waxed floor. Give Otis one short way to where Bev ends up.",
+  "idea": "Every term is a move on a waxed supermarket floor: x is a sock slide of unknown length, 1 is a plain step, and the sign says ahead or back. Bev does all the moves; the child hooks a bungee for all the slides and walks boots for all the steps, so Otis gets there in one go. If a minus stays on its place while the terms are sorted, Otis lands somewhere else and hugs a tower of cans. The race runs on two floors, so the short way must fit any x.",
+  "author": "Claude (shell)",
+  "shell": "aislenine",
+  "mistake": "sign_stays_in_its_place"
+}

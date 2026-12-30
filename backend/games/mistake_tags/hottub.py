@@ -58,4 +58,7 @@ def _(w):
 @rule('outlier_is_always_the_biggest')
 def _(w):
     s = _data(w)
-    return bool(s) and 'outlier' in w.text and not re.search(r'\bnot an? outlier|\bwithout\b|\bremove', w.text) and s[-1] not in _far(s) and s[-1] - s[-2] < max(b - a for a, b in zip(s, s[1:])) and w.says(s[-1])
+    if not s or 'outlier' not in w.text or re.search(r'\bnot an? outlier|\bwithout\b|\bremove', w.text) or s[-1] in _far(s): return False
+    steps = [b - a for a, b in zip(s, s[1:])]
+    # its neighbor is close: nearer than others are, or no farther than the usual step
+    return (steps[-1] < max(steps) or steps[-1] <= sorted(steps)[len(steps) // 2]) and w.says(s[-1])

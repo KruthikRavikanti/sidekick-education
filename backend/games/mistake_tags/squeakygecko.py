@@ -53,7 +53,7 @@ def _(w):
     if len(found) == 1 and re.search(r'\bwords?\b|\bread\b|\bname\b|\bsay\b', w.text) and not re.search(_PLACE, w.words):
         front, back = split(found[0]); said = w.words.split(' and ')
         return (_whole(said[-1]) == int(back) and len(back) > 1 or _whole(w.words) == int(back)) and (len(said) == 1 or _whole(said[0]) == front)
-    q = None if found else spoken(w.text)
+    q = None if found or len(re.findall(_PLACE, w.text)) != 1 else spoken(w.text)   # two places named: another kind of question
     return bool(q) and q[2] > 0 and q[0] == 0 and w.k == q[1] and q[1] > 0
 
 
@@ -75,7 +75,7 @@ def _(w):
             slip = ([Fraction(front)] if front else []) + [Fraction(int(x), 10 ** i) for i, x in enumerate(back) if x != '0']
             return '/' not in w.words and parts == slip
         return False
-    q = None if found else spoken(w.text)
+    q = None if found or len(re.findall(_PLACE, w.text)) != 1 else spoken(w.text)   # two places named: another kind of question
     return bool(q) and q[1] > 0 and q[2] > 0 and w.k == q[0] + Fraction(q[1], 10 ** (q[2] + 1))
 
 

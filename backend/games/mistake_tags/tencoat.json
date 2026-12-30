@@ -1,0 +1,138 @@
+{
+ "1.NBT.B.2-1": [
+  {
+   "id": "loses_an_opened_ten",
+   "about": "An opened ten turns into ten ones",
+   "belief": "Takes one ten away but does not count its ten ones with the others",
+   "from": "skill map",
+   "game": "moving-day-same-toys-fewer-boxes",
+   "seenIn": "answer",
+   "comesFrom": "K.NBT.A.1-2",
+   "comesFromWhy": "12 ones have to be seen as ten ones and 2 more.",
+   "examples": [
+    {
+     "problem": "52 is 4 tens and how many ones?",
+     "child": "2",
+     "answer": "12",
+     "check": ""
+    },
+    {
+     "problem": "36 = 2 tens and __ ones",
+     "child": "6",
+     "answer": "16",
+     "check": ""
+    },
+    {
+     "problem": "Trade one ten for ones. 45 is 3 tens and how many ones?",
+     "child": "5",
+     "answer": "15",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "calls_ten_ones_ten_tens",
+   "about": "Ten ones make one ten",
+   "belief": "Counts every one in the bundle as a ten: 10 ones are ten tens",
+   "from": "skill map",
+   "newWorld": "Ten in a Coat",
+   "seenIn": "answer",
+   "comesFrom": "K.NBT.A.1-1",
+   "comesFromWhy": "A full ten frame has to be seen as one thing first.",
+   "examples": [
+    {
+     "problem": "You have 10 ones cubes. How many tens can you make?",
+     "child": "10",
+     "answer": "1 ten",
+     "check": ""
+    },
+    {
+     "problem": "You have 23 ones. How many tens can you bundle, and how many are left?",
+     "child": "20 tens and 3 left",
+     "answer": "2 tens and 3 left",
+     "check": ""
+    },
+    {
+     "problem": "30 ones = __ tens",
+     "child": "30",
+     "answer": "3",
+     "check": ""
+    },
+    {
+     "problem": "You have 31 blocks. You make groups of ten. How many tens, and how many are left over?",
+     "child": "31 tens",
+     "answer": "3 tens and 1 left over",
+     "check": ""
+    }
+   ]
+  }
+ ],
+ "1.NBT.B.2-2": [
+  {
+   "id": "one_in_a_teen_is_just_one",
+   "about": "The 1 in 15 is a ten",
+   "belief": "Thinks the 1 in 15 means one",
+   "from": "skill map",
+   "game": "firefly-night-digit-lights",
+   "seenIn": "answer",
+   "comesFrom": "K.NBT.A.1-2",
+   "comesFromWhy": "15 has to be seen as ten and 5 before its digits mean anything.",
+   "examples": [
+    {
+     "problem": "What does the 1 in 15 mean?",
+     "child": "one",
+     "answer": "1 ten",
+     "check": ""
+    },
+    {
+     "problem": "How much is the 1 in 14 worth?",
+     "child": "1",
+     "answer": "10",
+     "check": ""
+    },
+    {
+     "problem": "What is the value of the 1 in 18?",
+     "child": "1 one",
+     "answer": "10",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "counts_the_ten_again",
+   "about": "The ten is part of the number already",
+   "belief": "Counts the ten a second time: 15 is 1 ten and 15 ones",
+   "from": "picked by hand",
+   "newWorld": "Ten in a Coat",
+   "seenIn": "answer",
+   "comesFrom": "1.NBT.B.2-1",
+   "comesFromWhy": "The one ten has to stand for ten of the ones.",
+   "examples": [
+    {
+     "problem": "15 is 1 ten and how many ones?",
+     "child": "15",
+     "answer": "5",
+     "check": ""
+    },
+    {
+     "problem": "18 = 1 ten and __ ones",
+     "child": "18",
+     "answer": "8",
+     "check": ""
+    },
+    {
+     "problem": "Fill in the blank: 13 = 10 + __",
+     "child": "13",
+     "answer": "3",
+     "check": ""
+    },
+    {
+     "problem": "How many ones are left if you make 1 ten out of 17 ones?",
+     "child": "17",
+     "answer": "7",
+     "check": ""
+    }
+   ]
+  }
+ ]
+}

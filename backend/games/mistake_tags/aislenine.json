@@ -1,0 +1,162 @@
+{
+ "7.EE.A.1-1": [
+  {
+   "id": "combined_unlike_terms",
+   "about": "Only adding terms of the same kind",
+   "belief": "Adds letters and plain numbers together as if they were the same kind of thing",
+   "from": "skill map, Eedi 28669",
+   "game": "neon-tiles-shorter-signs",
+   "comesFrom": "6.EE.A.3-2",
+   "comesFromWhy": "Like terms with whole numbers come first: y + y + y is 3y, and a plain 2 stays a 2.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "Simplify 3x + 5 - x + 2.",
+     "child": "9x",
+     "answer": "2x + 7",
+     "check": "3x + 5 - x + 2 = 2x + 7"
+    },
+    {
+     "problem": "Combine like terms: 4n + 6 + 3n",
+     "child": "13n",
+     "answer": "7n + 6",
+     "check": ""
+    },
+    {
+     "problem": "Write an equivalent expression with as few terms as possible. 6y + 2 - 4y + 5",
+     "child": "4y + 5",
+     "answer": "2y + 7",
+     "check": ""
+    },
+    {
+     "problem": "Simplify 1/2 a + 3 + 3/2 a.",
+     "child": "5a",
+     "answer": "2a + 3",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "sign_stays_in_its_place",
+   "about": "Moving a term together with its sign",
+   "belief": "Sorts the terms but leaves every plus and minus where it was, so a term loses its own sign",
+   "from": "picked by hand",
+   "newWorld": "Aisle Nine",
+   "comesFrom": "7.NS.A.1-3",
+   "comesFromWhy": "Taking away x is adding the opposite of x, so the minus is part of the term.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "Simplify 3x + 5 - x + 2.",
+     "child": "4x - 3",
+     "answer": "2x + 7",
+     "check": "3x + 5 - x + 2 = 2x + 7"
+    },
+    {
+     "problem": "Combine like terms: 6n + 4 - 2n + 1",
+     "child": "8n - 3",
+     "answer": "4n + 5",
+     "check": ""
+    },
+    {
+     "problem": "Write 8 - 3y + 6y + 1 with as few terms as possible.",
+     "child": "9y + 7",
+     "answer": "3y + 9",
+     "check": ""
+    },
+    {
+     "problem": "Which expression is equivalent to 5/2 a + 1 - 1/2 a + 6?",
+     "child": "3a + 5",
+     "answer": "2a + 7",
+     "check": ""
+    },
+    {
+     "problem": "Simplify: 2.5x + 9 - 1.5x + 3",
+     "child": "4x - 6",
+     "answer": "x + 12",
+     "check": ""
+    }
+   ]
+  }
+ ],
+ "7.EE.A.1-2": [
+  {
+   "id": "dropped_sign_when_distributing",
+   "about": "A minus changes every sign in the brackets",
+   "belief": "Takes the minus to the first term in the brackets and keeps the old sign of the second",
+   "from": "skill map",
+   "game": "neon-tiles-flip-the-box",
+   "comesFrom": "",
+   "comesFromWhy": "Multiplying brackets by a negative number is the new idea here.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "Expand and simplify 3 - 2(3x - 4).",
+     "child": "-6x - 5",
+     "answer": "-6x + 11",
+     "check": "3 - 2(3x - 4) = -6x + 11"
+    },
+    {
+     "problem": "Simplify 5 - (2x + 3).",
+     "child": "8 - 2x",
+     "answer": "2 - 2x",
+     "check": ""
+    },
+    {
+     "problem": "Use the distributive property, then combine: 7 - 3(n + 2)",
+     "child": "-3n + 13",
+     "answer": "-3n + 1",
+     "check": ""
+    },
+    {
+     "problem": "Write 10 - 4(y - 1) without brackets.",
+     "child": "-4y + 6",
+     "answer": "-4y + 14",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "joins_before_the_brackets",
+   "about": "Multiply the brackets first, then add in front",
+   "belief": "Joins the number in front with the number at the brackets before multiplying, so 5 - 2(x + 3) becomes 3(x + 3)",
+   "from": "picked by hand",
+   "newWorld": "Aisle Nine",
+   "comesFrom": "6.EE.A.2-4",
+   "comesFromWhy": "Order of operations: the number at the brackets multiplies before anything is added or taken away.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "Expand and simplify 5 - 2(x + 3).",
+     "child": "3x + 9",
+     "answer": "-2x - 1",
+     "check": "5 - 2(x + 3) = -2x - 1"
+    },
+    {
+     "problem": "Simplify 5 - (2x + 3).",
+     "child": "8x + 12",
+     "answer": "2 - 2x",
+     "check": ""
+    },
+    {
+     "problem": "Write 10 - 4(y - 1) without brackets.",
+     "child": "6y - 6",
+     "answer": "-4y + 14",
+     "check": ""
+    },
+    {
+     "problem": "Which expression is equivalent to 8 + 2(n + 5)?",
+     "child": "10(n + 5)",
+     "answer": "2n + 18",
+     "check": ""
+    },
+    {
+     "problem": "Simplify: 2 - 6(3a - 1)",
+     "child": "-12a + 4",
+     "answer": "-18a + 8",
+     "check": ""
+    }
+   ]
+  }
+ ]
+}

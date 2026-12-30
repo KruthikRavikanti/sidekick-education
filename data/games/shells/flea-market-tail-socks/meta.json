@@ -1,0 +1,10 @@
+{
+  "subskillId": "4.MD.A.1-3",
+  "title": "Flea Market: Tail Socks",
+  "emoji": "🧦",
+  "premise": "It is a cold day, and Granny Flea knits socks for tails. Read each row before you pull!",
+  "idea": "The rows of a conversion table are dogs: the left side says how many feet long the tail is, the right side how many inches of sock it needs. The child pulls each sock out of Granny Flea's knitting, 12 inches for every foot, and all socks lie under each other to scale. The left side jumps from 2 to 4. A child who only adds one more 12 makes a sock for 3 feet, and a cold blue tail pokes out. Yards, pounds and tables that start at 2 follow.",
+  "author": "Claude (shell)",
+  "shell": "fleamarket",
+  "mistake": "misses_the_jump_in_the_table"
+}

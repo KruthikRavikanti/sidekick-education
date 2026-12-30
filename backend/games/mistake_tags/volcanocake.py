@@ -1,0 +1,43 @@
+"""Volcano Birthday: what a digit in a 3-digit number is worth, and ten tens as one hundred. All numbers come from the problem itself."""
+import re
+
+from backend.games.mistakes import rule
+
+_PLACE = {'hundreds': 100, 'tens': 10, 'ones': 1}
+
+
+def digit(w):
+    """(the digit, what its place is worth) that a problem about one 3-digit number asks for. None when it does not say which digit, or the digit is there twice."""
+    text = re.sub(r'^\s*\d+[.)]\s+', '', w.text); numbers = re.findall(r'(?<![\d.,/])\d{3}(?![\d/]|[.,]\d)', text)
+    if len(set(numbers)) != 1 or not re.search(r'\b(?:worth|value|stands? for)\b', text) or re.search(r'expanded|how many times', text):
+        return None
+    n = numbers[0]; single = set(re.findall(r'(?<![\d.,/])\d(?![\d/]|[.,]\d)', text)); named = re.findall(r'\b(hundreds|tens|ones) (?:place|digit)', text)
+    if len(single) == 1 and not named:
+        d = single.pop()
+        return (int(d), 10 ** (2 - n.index(d))) if n.count(d) == 1 and d != '0' else None
+    if len(named) == 1 and not single:
+        d = int(n[2 - len(str(_PLACE[named[0]])) + 1])
+        return (d, _PLACE[named[0]]) if d else None
+    return None
+
+
+def tens_asked(w):
+    """The amount when the problem asks how many tens it is: `How many tens are in 200?`, `130 = ___ tens`. Else None."""
+    text = re.sub(r'\b(?:one|1|a) hundred\b', '100', re.sub(r'^\s*\d+[.)]\s+', '', w.text)); text = re.sub(r'\b(?:of|with|holds?) (?:ten|10)\b', 'of ten', text)
+    numbers = [int(x) for x in re.findall(r'(?<![\d.,/])\d+(?![\d/]|[.,]\d)', text)]
+    if len(numbers) != 1 or numbers[0] < 100 or numbers[0] % 10 or re.search(r'left|more|fewer|hundreds|ones\b', text):
+        return None
+    asks = re.search(r'\bhow many (?:groups of )?tens\b', text) or re.search(r'=\s*_*\s*tens\b|_+ tens\b', text) or (re.search(r'\bof ten\b', text) and re.search(r'\bhow many (?:packs|boxes|bags|bundles|groups|rods|stacks|strips|rows)\b', text))
+    return numbers[0] if asks else None
+
+
+@rule('digit_worth_its_face')
+def _(w): q = digit(w); return bool(q) and q[1] > 1 and w.says(q[0])
+@rule('digit_one_place_off')
+def _(w): q = digit(w); return bool(q) and w.says(q[0] * q[1] * 10, q[0] * q[1] // 10 if q[1] == 100 else None)
+@rule('does_not_trade_ten_tens')
+def _(w):
+    have = re.search(r'\b(1[0-9]|[2-9]\d) tens\b', w.text)
+    return bool(have and re.search(r'\bhundreds?\b', w.text)) and bool(re.fullmatch(rf'(?:(?:0|no|zero) hundreds?,? ?(?:and )?)?{have[1]} tens?(?: left)?', w.words.strip()))
+@rule('counts_ones_not_tens')
+def _(w): n = tens_asked(w); return n is not None and w.says(n)

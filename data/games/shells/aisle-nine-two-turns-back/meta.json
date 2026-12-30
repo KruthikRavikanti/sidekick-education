@@ -1,0 +1,10 @@
+{
+  "subskillId": "7.EE.A.1-2",
+  "title": "Aisle Nine: Two Turns Back",
+  "emoji": "🧹",
+  "premise": "Bev has a drum that prints a whole dance on the floor. Roll it back too often and Otis leaves town.",
+  "idea": "The brackets are wrapped around a print drum, so every turn stamps all of their slides and steps, and rolling back stamps them backward. The plain number in front is walked in boots, one print for each step. Then a mop wipes out steps that undo each other, and what is left on the floor is the expanded form. Whoever joins the front number to the turns prints far too many copies, and Otis slides out of the door.",
+  "author": "Claude (shell)",
+  "shell": "aislenine",
+  "mistake": "joins_before_the_brackets"
+}

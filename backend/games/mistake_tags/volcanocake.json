@@ -1,0 +1,138 @@
+{
+ "2.NBT.A.1-3": [
+  {
+   "id": "digit_worth_its_face",
+   "about": "The place says how much a digit is worth",
+   "belief": "Thinks a digit is always worth just itself, so the 4 in 482 is 4",
+   "from": "skill map",
+   "game": "rocket-fuel-same-digits-new-places",
+   "seenIn": "answer",
+   "comesFrom": "1.NBT.B.2-4",
+   "comesFromWhy": "The 3 in 37 has to be 30 before the 4 in 482 can be 400.",
+   "examples": [
+    {
+     "problem": "In 482, what is the 4 worth?",
+     "child": "4",
+     "answer": "400",
+     "check": ""
+    },
+    {
+     "problem": "What is the value of the 5 in 759?",
+     "child": "5",
+     "answer": "50",
+     "check": ""
+    },
+    {
+     "problem": "Write the value of the digit in the hundreds place of 638.",
+     "child": "6",
+     "answer": "600",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "digit_one_place_off",
+   "about": "Hundreds, tens and ones each have their own place",
+   "belief": "Reads the places one off, often with the first digit as tens like in a two-digit number, so the 4 in 482 is 40",
+   "from": "picked by hand",
+   "newWorld": "Volcano Birthday",
+   "seenIn": "answer",
+   "comesFrom": "1.NBT.B.2-4",
+   "comesFromWhy": "In a two-digit number the first digit is tens. With a third digit it moves on to hundreds.",
+   "examples": [
+    {
+     "problem": "In 482, what is the 4 worth?",
+     "child": "40",
+     "answer": "400",
+     "check": ""
+    },
+    {
+     "problem": "What is the value of the 5 in 759?",
+     "child": "500",
+     "answer": "50",
+     "check": ""
+    },
+    {
+     "problem": "Look at the number 316. The digit 3 stands for how much?",
+     "child": "30",
+     "answer": "300",
+     "check": ""
+    },
+    {
+     "problem": "Write the value of the digit in the tens place of 638.",
+     "child": "300",
+     "answer": "30",
+     "check": ""
+    }
+   ]
+  }
+ ],
+ "2.NBT.A.1-1": [
+  {
+   "id": "does_not_trade_ten_tens",
+   "about": "Ten tens can be traded for one hundred",
+   "belief": "Leaves 14 tens as 14 tens and makes no hundred of them",
+   "from": "skill map",
+   "game": "rocket-fuel-ten-tens",
+   "seenIn": "answer",
+   "comesFrom": "1.NBT.B.2-1",
+   "comesFromWhy": "Ten ones make one ten first. Ten tens make one hundred in just the same way.",
+   "examples": [
+    {
+     "problem": "You have 14 tens. How many hundreds can you make, and how many tens are left?",
+     "child": "0 hundreds and 14 tens",
+     "answer": "1 hundred and 4 tens",
+     "check": ""
+    },
+    {
+     "problem": "Regroup 17 tens into hundreds and tens.",
+     "child": "17 tens",
+     "answer": "1 hundred 7 tens",
+     "check": ""
+    },
+    {
+     "problem": "12 tens = ___ hundreds ___ tens",
+     "child": "0 hundreds 12 tens",
+     "answer": "1 hundred 2 tens",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "counts_ones_not_tens",
+   "about": "A hundred is ten tens",
+   "belief": "Says 100 tens make a hundred, because the ones are counted and not the tens",
+   "from": "skill map",
+   "newWorld": "Volcano Birthday",
+   "seenIn": "answer",
+   "comesFrom": "1.NBT.B.2-3",
+   "comesFromWhy": "50 is 5 tens and not 50 tens. That comes before 100 is 10 tens.",
+   "examples": [
+    {
+     "problem": "How many tens make one hundred?",
+     "child": "100",
+     "answer": "10",
+     "check": ""
+    },
+    {
+     "problem": "How many tens are in 200?",
+     "child": "200",
+     "answer": "20",
+     "check": ""
+    },
+    {
+     "problem": "130 = ___ tens",
+     "child": "130",
+     "answer": "13",
+     "check": ""
+    },
+    {
+     "problem": "Pencils come in packs of ten. How many packs make 100 pencils?",
+     "child": "100 packs",
+     "answer": "10 packs",
+     "check": ""
+    }
+   ]
+  }
+ ]
+}

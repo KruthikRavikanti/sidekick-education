@@ -1,0 +1,10 @@
+{
+  "subskillId": "4.MD.A.1-1",
+  "title": "Flea Market: Tiny Movers",
+  "emoji": "🌭",
+  "premise": "Fleas run a market on a sleeping dog. One flea carries only a tiny bit. How many must come?",
+  "idea": "A sausage 3 meters long lies on the counter, and one flea holds 1 centimeter of it. Every blow of the whistle brings ten times as many fleas, one heap for each meter, and the broom sends them home. A child who thinks a smaller unit means a smaller number sweeps down to 0.03 of a flea: one empty shoe in front of a giant sausage. 30 fleas lift just the tip. 300 carry it all away, and then come cheese in grams, lemonade in milliliters and a leash 7 kilometers long.",
+  "author": "Claude (shell)",
+  "shell": "fleamarket",
+  "mistake": "smaller_unit_smaller_number"
+}

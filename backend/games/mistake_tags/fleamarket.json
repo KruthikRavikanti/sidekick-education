@@ -1,0 +1,174 @@
+{
+ "4.MD.A.1-1": [
+  {
+   "id": "wrong_power_of_ten",
+   "about": "100 centimeters in a meter, 1,000 grams in a kilogram",
+   "belief": "Knows that metric units go by tens, but takes 10, 100 or 1,000 by feel, so 5 kilograms is 500 grams",
+   "from": "picked by hand",
+   "game": "wizard-kitchen-zap-it-small",
+   "seenIn": "answer",
+   "comesFrom": "",
+   "comesFromWhy": "Which number goes with which pair of units is learned right here.",
+   "examples": [
+    {
+     "problem": "3 meters = ? centimeters",
+     "child": "3,000",
+     "answer": "300",
+     "check": "3 × 100 = 300"
+    },
+    {
+     "problem": "5 kilograms = ? grams",
+     "child": "500",
+     "answer": "5,000",
+     "check": "5 × 1,000 = 5,000"
+    },
+    {
+     "problem": "How many milliliters are in 2 liters?",
+     "child": "200",
+     "answer": "2,000",
+     "check": ""
+    },
+    {
+     "problem": "Convert: 4 km = ____ m",
+     "child": "400 m",
+     "answer": "4,000 m",
+     "check": ""
+    },
+    {
+     "problem": "A rope is 6 m long. How long is it in cm?",
+     "child": "60",
+     "answer": "600",
+     "check": "6 × 100 = 600"
+    }
+   ]
+  },
+  {
+   "id": "smaller_unit_smaller_number",
+   "about": "A smaller unit takes more of them",
+   "belief": "Thinks a smaller unit must give a smaller number, so divides: 3 meters is 0.03 centimeters",
+   "from": "skill map",
+   "newWorld": "Flea Market",
+   "seenIn": "answer",
+   "comesFrom": "2.MD.A.2-2",
+   "comesFromWhy": "Why a smaller unit gives a bigger number is grade 2 work with a ruler.",
+   "examples": [
+    {
+     "problem": "3 meters = ? centimeters",
+     "child": "0.03",
+     "answer": "300",
+     "check": "3 × 100 = 300"
+    },
+    {
+     "problem": "3 m = __ cm",
+     "child": "3/100",
+     "answer": "300",
+     "check": ""
+    },
+    {
+     "problem": "5 kilograms = ? grams",
+     "child": "0.005",
+     "answer": "5,000",
+     "check": "5 × 1,000 = 5,000"
+    },
+    {
+     "problem": "How many milliliters are in 2 liters?",
+     "child": "0.002",
+     "answer": "2,000",
+     "check": ""
+    },
+    {
+     "problem": "A path is 7 kilometers long. How many meters is that?",
+     "child": "7/1000",
+     "answer": "7,000",
+     "check": ""
+    },
+    {
+     "problem": "Convert 400 meters to centimeters.",
+     "child": "4",
+     "answer": "40,000",
+     "check": "400 × 100 = 40,000"
+    }
+   ]
+  }
+ ],
+ "4.MD.A.1-3": [
+  {
+   "id": "adds_one_each_time",
+   "about": "Each new foot brings 12 more inches",
+   "belief": "Counts up by one on both sides of the table, so 1 foot is 12 inches and 2 feet are 13",
+   "from": "skill map",
+   "game": "wizard-kitchen-the-recipe-scroll",
+   "seenIn": "answer",
+   "comesFrom": "4.MD.A.1-2",
+   "comesFromWhy": "Every single foot has to mean 12 inches first.",
+   "examples": [
+    {
+     "problem": "Finish the table. Feet: 1, 2, 3. Inches: 12, __, __",
+     "child": "13 and 14",
+     "answer": "24 and 36",
+     "check": ""
+    },
+    {
+     "problem": "Pounds: 1, 2, 3. Ounces: 16, __, __",
+     "child": "17, 18",
+     "answer": "32 and 48",
+     "check": ""
+    },
+    {
+     "problem": "Complete the table. Meters: 1, 2, 3, 4. Centimeters: 100, 200, __, __",
+     "child": "201, 202",
+     "answer": "300, 400",
+     "check": ""
+    },
+    {
+     "problem": "1 gallon = 4 quarts, 2 gallons = 8 quarts, 3 gallons = ? quarts",
+     "child": "9",
+     "answer": "12",
+     "check": "3 × 4 = 12"
+    }
+   ]
+  },
+  {
+   "id": "misses_the_jump_in_the_table",
+   "about": "Read across each row before you fill it",
+   "belief": "Adds one more 12 in every new row, also where the left side jumps from 2 to 5",
+   "from": "picked by hand",
+   "newWorld": "Flea Market",
+   "seenIn": "answer",
+   "comesFrom": "3.OA.A.1-1",
+   "comesFromWhy": "A row means so many groups of 12, not one step more than the row above.",
+   "examples": [
+    {
+     "problem": "Finish the table. Feet: 1, 2, 5. Inches: 12, 24, __",
+     "child": "36",
+     "answer": "60",
+     "check": "5 × 12 = 60"
+    },
+    {
+     "problem": "Complete the table. Yards: 1, 3, 5. Feet: 3, __, __",
+     "child": "6, 9",
+     "answer": "9, 15",
+     "check": ""
+    },
+    {
+     "problem": "Fill in the missing numbers. Pounds: 2, 3, 6; Ounces: 32, 48, ?",
+     "child": "64 ounces",
+     "answer": "96 ounces",
+     "check": "6 × 16 = 96"
+    },
+    {
+     "problem": "1 week = 7 days, 2 weeks = 14 days, 4 weeks = ? days",
+     "child": "21",
+     "answer": "28",
+     "check": "4 × 7 = 28"
+    },
+    {
+     "problem": "Kilometers: 1, 2, 4, 7. Meters: 1,000, 2,000, __, __",
+     "child": "3,000 and 4,000",
+     "answer": "4,000 and 7,000",
+     "check": ""
+    }
+   ]
+  }
+ ]
+}
