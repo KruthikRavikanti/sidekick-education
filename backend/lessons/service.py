@@ -4,22 +4,86 @@ A lesson belongs to one child and one upload, or one finished set of practice pu
 nothing else: it never moves a skill's status and creates no evidence about the child's work.
 """
 import hmac
+import re
 import shutil
+import time
 
 from backend.accounts.security import AccountError
 from backend.gap.catalog import get_subskill
 from backend.gap.service import authorize
 
-from . import findings, library
+from . import earlykey, findings, library, need
 from .config import LessonSettings, model_configured
+from .engine import intake
 from .frame import build_document, frame_headers
 
 DAY = 24 * 3600
 
 
+def _lesson_need(conn, lesson, script=None):
+    """What a stored lesson is about: {skillId, label, slip}, or None when it was not built on something the child missed.
+    Kept with the lesson when it is built; worked out again here, from what is stored, for a lesson from before that."""
+    script = script if script is not None else library.decode(lesson['lesson_json'], {}) or {}
+    kept, source = script.get('need'), script.get('source') or {}
+    if isinstance(kept, dict) and kept.get('skillId') and kept.get('label'):
+        return {name: kept.get(name) for name in ('skillId', 'label', 'slip')}
+    row = intake.skill_rows().get(lesson['subskill_id'])
+    if not row or source.get('right') or source.get('open'):
+        return None
+    problem, answer = str(source.get('problem') or ''), str(source.get('answer') or '')
+    stored = conn.execute('SELECT extraction_json FROM homework_problems WHERE id=? AND kid_id=?', (lesson['problem_id'], lesson['kid_id'])).fetchone()
+    if stored:   # the question as it was read, not as the lesson shortened it
+        problem = str((((library.decode(stored['extraction_json'], {}) or {}).get('question') or {}).get('text')) or problem)
+    check = next((str(fact) for fact in script.get('facts') or [] if re.search('[=≈]', str(fact)) and re.split('[=≈]', str(fact))[-1].strip() == answer), '')
+    return need.describe(row, need.slips_in(problem, source.get('kid_answer') or '', answer, check), problem, check)
+
+
+def need_for_upload(conn, upload_id, now=None):
+    """The one need this upload shows, decided the same way its lesson is, or None when nothing on it was missed.
+
+    {skillId, label, slip, problemId, settled}. `skillId` and `label` are the mistake's when code knows it ("Sharing equally,
+    not taking away"), else the question's own skill; `slip` is the mistake in a grown-up's words, or None. `problemId` is
+    the stored problem it was seen on (its evidence stays on that problem's own skill). `settled` is False for the moment
+    an answer key is still being worked out: ask again shortly, since the mistake may still turn out to be known.
+    Reads what is stored: no model call. Once the upload has its lesson, the answer is that lesson's."""
+    upload = conn.execute('SELECT id,kid_id,state FROM homework_uploads WHERE id=?', (upload_id,)).fetchone()
+    if not upload:
+        return None
+    kid_id, settings = upload['kid_id'], LessonSettings.from_env()
+    lesson = library.lesson_for(conn, kid_id, upload_id)
+    if lesson:
+        about = _lesson_need(conn, lesson)
+        return {**about, 'problemId': lesson['problem_id'], 'settled': True} if about else None
+    found = findings.page_findings(conn, kid_id, upload_id, settings.subjects) if upload['state'] == 'completed' else None
+    asked = [item for item in found['items'] if item['ask']] if found else []
+    if not asked:
+        return None
+    now, asked_refs = time.time() if now is None else now, {item['ref'] for item in asked}
+    settled = not any(ref in asked_refs and now - at < earlykey.PENDING_SECONDS for ref, at in found['pending'].items())
+    keyless = [dict(item) for item in asked if item['ref'] not in found['keys']]
+    # The lesson's own pick, from the answer keys kept while the page was checked (earlykey.py).
+    findings.apply_key(found, [entry for ref, entry in found['keys'].items() if ref in asked_refs])
+    picked = intake.brief(findings.engine_findings(found))['target']
+    if picked:
+        return {**need.of_brief(picked), 'problemId': picked['item']['ref'], 'settled': settled}
+    # No key yet (or none could be made): the same order the lesson picks in, with what the question alone can show.
+    rows, best = intake.skill_rows(), None
+    for item in (entry for entry in keyless if entry['subskill_id'] in rows):
+        slips = need.slips_in(item['problem'], item['kid_answer'])
+        same = sum(1 for other in keyless if other['subskill_id'].rsplit('-', 1)[0] == item['subskill_id'].rsplit('-', 1)[0])
+        score = (3 if slips else 0) + same
+        if best is None or score > best[0]:
+            best = (score, item, slips)
+    if best is None:
+        return None   # every key says the child's answer holds up: nothing here to follow
+    _, item, slips = best
+    return {**need.describe(rows[item['subskill_id']], slips, item['problem']), 'problemId': item['ref'], 'settled': settled}
+
+
 def _card(conn, lesson):
     subskill = get_subskill(conn, lesson['subskill_id'])
     script = library.decode(lesson['lesson_json'], {}) or {}
+    about = _lesson_need(conn, lesson, script)
     # How long the lesson runs when every turn goes well: the lines that are always spoken, and a few seconds for each turn.
     clips, seconds = script.get('clips') or {}, 0.0
     for part in script.get('parts') or []:
@@ -30,7 +94,7 @@ def _card(conn, lesson):
                 seconds += 8 + float((clips.get(step['turn'].get('after')) or {}).get('d') or 0)
             elif 'wait' in step:
                 seconds += float(step['wait'] or 0) / 1000
-    return dict(id=lesson['id'], title=lesson['title'], skill=subskill['subskill'] if subskill else None,
+    return dict(id=lesson['id'], title=lesson['title'], skill=about['label'] if about and about['slip'] else subskill['subskill'] if subskill else None,
                 problem=str((script.get('source') or {}).get('label') or '')[:80], minutes=max(1, round(seconds / 60)))
 
 

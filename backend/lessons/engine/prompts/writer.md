@@ -24,6 +24,7 @@ What a good lesson does
 - Words on the board stay few. A caption under a piece is at most 30 characters and is only for naming what the picture just showed.
 - The same thing keeps the same word all the way through. A new word gets a picture the first time it is said.
 - One trick, short enough to remember, true in general and not only for this problem.
+- When "slip.confirmed_by_code" names a mistake, that mistake is what the lesson is for, and "need.label" says it in a child's words. The first kid turn, the step taught most carefully and the trick are all about it, even when the skill's name says something else. A step the child already does right gets one short line, and is never the trick.
 - About three minutes: 7 parts, 3 kid turns, 18 to 28 spoken lines. Unhurried: say one thing, let the board show it, then go on.
 
 The introduction (part 1)

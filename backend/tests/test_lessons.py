@@ -12,9 +12,9 @@ import pytest
 from backend import main
 from backend.games.robot import RobotUnavailable
 from backend.gap.catalog import seed_catalog
-from backend.lessons import build, findings, frame, jobs, library, robot as lesson_robot, service, smoke, voice, writer
+from backend.lessons import build, findings, frame, jobs, library, need, robot as lesson_robot, service, smoke, voice, writer
 from backend.lessons.engine import checks, intake
-from backend.lessons.engine.kit import assemble, catalog
+from backend.lessons.engine.kit import assemble, catalog, coverage
 from backend.lessons.writer import KeyItem, LessonKey, LessonReview, ReviewNote
 from backend.provider import ExtractionError
 from backend.tests.account_helpers import create_child, mutate, picker, select_child, setup_pin, signup, unlock
@@ -1712,3 +1712,114 @@ def test_a_lesson_taken_one_step_further_is_marked_so_for_the_parent(family, sec
     picker(client); unlock(client)
     entry = client.get(f"/api/lessons/parent/{child['id']}/history").json()['lessons'][0]
     assert entry['fromRightAnswer'] is True
+
+
+# ------------------------------------------------------------------ what the lesson is about (backend/lessons/need.py)
+
+SOUP = ('Soup is shared equally: 8 pounds among 5 shelters. Then each shelter gets 1 1/4 pounds more. How much does each shelter have?', '4 1/4')
+SOUP_KEY = '8 ÷ 5 + 1 1/4 = 2 17/20'
+ADDING = '5.NF.A.2-1'    # "Solve add and subtract fraction word problems", what the question is sorted under
+SHARING = '5.NF.B.3-2'   # "Solve sharing problems with fraction answers", what the child needs
+
+
+def test_every_mistake_code_knows_has_words_a_child_can_read():
+    source = Path(intake.__file__).read_text(encoding='utf-8')
+    import re
+    slips = set(re.findall(r"\(?'([a-z]+(?:_[a-z]+)+)', f?'([a-z][^']+)'", source)) - {('', '')}
+    slips = {(name, words) for name, words in slips if ' ' in words}
+    assert len(slips) > 40
+    for name, words in sorted(slips):
+        label = need.label_for((name, words), 'How much does each one get?')
+        assert label and 5 < len(label) <= 40 and label[0].isupper() and not label.endswith('.'), (name, words, label)
+        for bad in [*catalog.RULES['never_say'], '—', '–', '_', '{', 'instead']:
+            assert bad not in label.lower(), label
+    # An operation swapped for another in a word problem, whichever two they are.
+    for used in intake.SIGN.values():
+        for needed in intake.SIGN.values():
+            if used != needed:
+                assert need.label_for((f'{used[0]}_instead', f'{used[0]} where the problem needs {needed[1]} (worked 8 - 5)'), '')
+    assert need.label_for(('subtracted_instead', 'subtracted where the problem needs dividing (x)'), 'How many bags of 5 can they fill?') == 'Dividing, not taking away'
+    halves = need.slips_in('1/2 + 1/4 =', '2/6')[0], need.slips_in('1/5 + 2/5 =', '3/10')[0]
+    assert need.label_for(halves[0], '1/2 + 1/4 =') == 'Make the pieces the same size first' and need.label_for(halves[1], '1/5 + 2/5 =') == 'Count the pieces, keep their size'
+
+
+def test_a_known_mistake_names_the_need_and_an_unknown_one_leaves_the_question_skill():
+    rows = intake.skill_rows()
+    slips = need.slips_in(*SOUP, '2 17/20', SOUP_KEY)
+    told = need.describe(rows[ADDING], slips, SOUP[0], SOUP_KEY)
+    assert told['label'] == 'Sharing equally, not taking away' and told['skillId'] == SHARING and told['slip'].startswith('subtracted where the problem needs dividing')
+    # A child who shares right but adds wrong is told about that instead, and an unknown mistake changes nothing.
+    assert need.describe(rows[ADDING], [], SOUP[0], SOUP_KEY) == {'skillId': ADDING, 'label': rows[ADDING]['subskill'], 'slip': None}
+    # A question already sorted under the operation it needed keeps its own skill.
+    whole = need.slips_in('24 stickers are shared by 4 friends. How many does each get?', '20', '6', '24 ÷ 4 = 6')
+    assert need.describe(rows['3.OA.A.3-1'], whole, '24 stickers are shared by 4 friends.', '24 ÷ 4 = 6')['skillId'] == '3.OA.A.3-1'
+    assert need.describe(rows['2.OA.A.1-1'], whole, '24 stickers are shared by 4 friends.', '24 ÷ 4 = 6')['skillId'] == '3.OA.A.2-1'
+    for skill in ('5.NF.B.7-3', '6.NS.A.1-3', '5.NBT.B.7-3', '5.NF.B.3-2', '3.OA.A.2-1', '3.OA.A.2-2', '5.NF.B.6-1', '5.NBT.B.7-2', '3.OA.A.3-1'):
+        assert skill in rows
+
+
+def test_a_lesson_beside_the_known_mistake_is_sent_back_and_one_with_no_known_mistake_is_not():
+    # 16 for a 5 by 3 rectangle is its edge, so code knows the mistake, and question 3 stops the lesson.
+    off = 'part 6: the trick is about counting, not about the space inside'
+    result, adapter = make(adapter=FakeAdapter([script(), script()], [must(off, question=3)]))
+    assert result.ok and adapter.calls == ['key', 'write', 'review', 'repair:review', 'review'] and adapter.told == [['must fix: ' + off]]
+    assert result.lesson['need'] == {'skillId': SKILL, 'label': 'The space inside, not the edge', 'slip': result.brief['slip']['confirmed_by_code'][0]}
+    assert adapter.sent[1]['brief']['need']['label'] == 'The space inside, not the edge'
+    # 14 is no mistake code knows: the same note is only polish, as before.
+    unknown = page(item('4', 'Area of a 5 by 3 rectangle =', '14', 'not right'))
+    result, adapter = make(unknown, adapter=FakeAdapter([script(), script()], [must(off, question=3)]))
+    assert result.ok and adapter.calls == ['key', 'write', 'review', 'repair:polish', 'review'] and result.lesson['need']['slip'] is None
+    # A lesson that starts from a right answer is about no mistake at all.
+    result, _ = make(page(item('5', 'Area of a 5 by 3 rectangle =', '15', 'right')), when_all_right=True)
+    assert result.ok and 'need' not in result.lesson
+
+
+def test_a_mistake_about_another_skill_brings_that_skills_pieces_to_the_writer():
+    found = page(item('3', *SOUP, 'not right', skill=ADDING))
+    result, adapter = make(found, adapter=FakeAdapter(answer='2 17/20', check=SOUP_KEY))
+    brief = adapter.sent[1]['brief']
+    assert brief['need'] == {'skillId': SHARING, 'label': 'Sharing equally, not taking away', 'slip': brief['slip']['confirmed_by_code'][0]}
+    first = coverage.suggest(intake.skill_rows()[SHARING])[0]
+    assert list(brief['pieces']['suggested'])[:len(first)] == first and brief['skill']['subskill_id'] == ADDING
+
+
+def keep_key(security, upload_id, answer, check, problem=0):
+    """Keep an answer key on one problem of an upload, as the background worker does while the page is checked."""
+    with security.db.transaction() as conn:
+        ref = conn.execute('SELECT id FROM homework_problems WHERE upload_id=? ORDER BY problem_order LIMIT 1 OFFSET ?', (upload_id, problem)).fetchone()['id']
+        conn.execute('UPDATE homework_problems SET lesson_key_json=? WHERE id=?', (json.dumps({'item': {'id': ref, 'answer': answer, 'check': check, 'slip': ''}, 'at': 0}), ref))
+    return ref
+
+
+def test_the_one_need_of_an_upload_follows_the_mistake_before_and_after_its_lesson(family, security_context, lessons_on, clock):
+    child, client = family
+
+    def asked(upload_id):
+        with security_context.db.transaction() as conn:
+            return service.need_for_upload(conn, upload_id, clock.now())
+
+    upload_id = upload(security_context, child, [('1/2 + 1/4 =', '3/4', 'correct', '5.NF.A.1-1'), (*SOUP, 'incorrect', ADDING)])
+    # Before any answer key: the missed question, and nothing known about why yet.
+    before = asked(upload_id)
+    assert before['skillId'] == ADDING and before['slip'] is None and before['settled'] is True
+    with security_context.db.transaction() as conn:
+        conn.execute('UPDATE homework_problems SET lesson_key_json=? WHERE id=?', (json.dumps({'pending': clock.now()}), before['problemId']))
+    assert asked(upload_id)['settled'] is False   # a key is on its way: the mistake may still turn out to be known
+    ref = keep_key(security_context, upload_id, '2 17/20', SOUP_KEY, problem=1)
+    known = asked(upload_id)
+    assert known == {'skillId': SHARING, 'label': 'Sharing equally, not taking away', 'slip': known['slip'], 'problemId': ref, 'settled': True}
+    # The lesson says the same thing on its card, and the evidence stays on the question's own skill.
+    stand_ins(FakeAdapter(answer='2 17/20', check=SOUP_KEY))
+    ask(client, upload_id)
+    assert suggestion(client, upload_id)['lesson']['skill'] == 'Sharing equally, not taking away' and asked(upload_id) == known
+    with security_context.db.transaction() as conn:
+        stored = conn.execute('SELECT * FROM lessons').fetchone()
+        assert stored['subskill_id'] == ADDING
+        # A lesson stored before lessons kept their need is read the same way, from the problem it was made for.
+        old = json.loads(stored['lesson_json'])
+        old.pop('need')
+        conn.execute('UPDATE lessons SET lesson_json=?', (json.dumps(old),))
+    assert asked(upload_id) == known and suggestion(client, upload_id)['lesson']['skill'] == 'Sharing equally, not taking away'
+    # Nothing missed, not read yet, or not there at all: no need to follow.
+    assert asked(upload(security_context, child, [('Area of a 2 by 4 rectangle =', '8', 'correct', SKILL)])) is None
+    assert asked(upload(security_context, child, state='processing')) is None and asked('not-an-upload') is None
