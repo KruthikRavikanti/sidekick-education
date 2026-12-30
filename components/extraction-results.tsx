@@ -476,7 +476,7 @@ function KidProblemDetail({
         )}
         {!hasAnswer && !hasChoice && (
           <p className="blank-note">
-            {work.status === "blank" ? "Nothing written here yet." : "There’s an answer here, but we couldn’t read it."}
+            {work.status === "blank" ? "No answer here yet." : "There’s an answer here, but we couldn’t read it."}
           </p>
         )}
       </div>

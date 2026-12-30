@@ -787,7 +787,7 @@ test("camera input reads ELA with passage, partial question, and selected answer
   await expect(
     page.getByRole("heading", { name: "Nice work, Alex." }),
   ).toBeVisible();
-  await expect(page.getByText("ELA · Grade 3", { exact: true })).toBeVisible();
+  await expect(page.getByText("Reading and writing · Grade 3", { exact: true })).toBeVisible();
   await expect(
     page.getByText("It was the first warm morning of spring.", {
       exact: false,
@@ -1265,10 +1265,10 @@ test("cancelled extraction cannot replace a later upload", async ({
   await expect(
     page.getByRole("heading", { name: "Nice work, Alex." }),
   ).toBeVisible();
-  await expect(page.getByText("ELA · Grade 3", { exact: true })).toBeVisible();
+  await expect(page.getByText("Reading and writing · Grade 3", { exact: true })).toBeVisible();
   releaseOldResponse();
   await pendingOldFinished;
-  await expect(page.getByText("ELA · Grade 3", { exact: true })).toBeVisible();
+  await expect(page.getByText("Reading and writing · Grade 3", { exact: true })).toBeVisible();
   await expect(page.getByText("Math · Grade 4", { exact: true })).toHaveCount(
     0,
   );

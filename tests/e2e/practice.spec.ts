@@ -141,9 +141,9 @@ test("a child with nothing to upload practices, and what they miss reaches the p
   await expect(page.getByRole("heading", { name: "What Sidekick is doing about it", exact: true })).toBeVisible();
   await expect(page.locator(".px-answered")).toHaveCount(10);
   await page.locator(".px-doing dd button").first().click();
-  const skill = page.locator(".skill-card-needs_support").first();
+  const skill = page.locator(".skill-card-check_again, .skill-card-new_to_them").first();
   await expect(skill).toContainText("Alex got");
-  await skill.getByRole("button", { name: /^Practice test, .*: \d of \d right$/ }).click();
+  await skill.getByRole("button", { name: /^Practice test, .*: \d of \d right(, \d new to them)?$/ }).click();
   await expect(page.getByRole("heading", { name: /^Alex got 5 of 10 on / })).toBeVisible();
 });
 

@@ -219,7 +219,7 @@ function SkillCard({
             </p>
           )}
           {based > 0 && (
-            <details className="gap-details" open={tests.length > 0 && skill.status === "needs_support"}>
+            <details className="gap-details" open={tests.length > 0 && skill.status !== "on_track" && skill.status !== "unassessed"}>
               <summary>What this is based on ({based})</summary>
               {tests.map((test) => (
                 <p key={test.testId}>
