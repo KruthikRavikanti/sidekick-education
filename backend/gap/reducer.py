@@ -30,6 +30,12 @@ def _under_support_line(group, config):
     return group['incorrect'] > 0 and group['incorrect'] >= config.support_share * (group['incorrect'] + group['correct'])
 
 
+def _mostly_new(group, config):
+    """True when the child said "I haven't learned this yet" to enough of a set to mean the skill is new to them."""
+    asked = group['correct'] + group['incorrect'] + group['not_learned']
+    return group['not_learned'] > 0 and group['not_learned'] >= config.new_share * asked
+
+
 def reduce_state(current, events, completed_assignments=None,
                  config: LearningConfig = CONFIG, now: float = 0, plays=()):
     """Work out one skill's status from uploaded work and from play. Nothing is scheduled.
@@ -40,8 +46,10 @@ def reduce_state(current, events, completed_assignments=None,
     - **check_again** is a lone wrong answer. It clears with the next right work, or with one game done well;
     - **on_track** takes `correct_for_on_track` right answers since the latest wrong one. One right answer alone is
       not enough to say;
-    - **new_to_them** is a child saying "I haven't learned this yet" more often than they got it right. It is never a
-      wrong answer.
+    - **new_to_them** is a child saying "I haven't learned this yet" to a third or more of a set's puzzles on the skill
+      (`new_share`). It is never a wrong answer, and never proof that they know it: such a set shows nothing on track and
+      closes no gap. On a skill already on track, one lone tap changes nothing. A second one does, unless
+      `correct_for_on_track` right answers came in between.
     A page with one slip among many right answers (see `support_share`) counts as right work.
 
     Closing a gap takes repeated mastery, never one good sitting. After the latest wrong work that marked it, the skill
@@ -93,27 +101,30 @@ def reduce_state(current, events, completed_assignments=None,
     # Since the work that marked a gap: each day that showed the skill, and what showed it ('work', 'play').
     shown = {}
     missed_last = False   # the page or set before this one was missed too
+    tapped_last = False   # a skill on track got a lone "I haven't learned this yet", and nothing has shown it since
     right_since = 0       # right answers since the latest miss, or since the last day that counted
     for _, kind, _, item in sorted(timeline, key=lambda value: value[:3]):
         day = item.get('day') or config.date(float(item['at']))
         if kind == 0:
             missed = _under_support_line(item, config)
             if missed and (item['incorrect'] >= config.misses_for_support or missed_last):
-                status, basis, closed, right_since = 'needs_support', 'work', False, 0
+                status, basis, closed, right_since, tapped_last = 'needs_support', 'work', False, 0, False
                 days.clear()
                 shown.clear()
+            elif _mostly_new(item, config):
+                right_since = 0
+                if status == 'on_track' and item['not_learned'] == 1 and not missed and not tapped_last:
+                    tapped_last = True   # a child who has shown the skill and skips one puzzle has still shown it
+                elif status != 'needs_support':
+                    status, basis, closed, tapped_last = 'new_to_them', 'work', False, False
+                    days.clear()
             elif missed:
+                tapped_last = False
                 right_since = item['correct']
                 if status == 'needs_support':
                     right_since = 0
                 else:
                     status, basis, closed = 'check_again', 'work', False
-                    days.clear()
-            elif item['not_learned'] > item['correct'] and not (status == 'on_track' and item['not_learned'] == 1):
-                # A child who has shown the skill and skips one puzzle has still shown it.
-                right_since = 0
-                if status != 'needs_support':
-                    status, basis, closed = 'new_to_them', 'work', False
                     days.clear()
             elif item['correct']:
                 right_since += item['correct']
@@ -121,8 +132,10 @@ def reduce_state(current, events, completed_assignments=None,
                     if right_since >= config.correct_to_close_gap:
                         shown.setdefault(day, set()).add('work')
                         right_since = 0
-                elif status == 'on_track' or right_since >= config.correct_for_on_track:
-                    status, basis = 'on_track', 'work'
+                elif right_since >= config.correct_for_on_track:
+                    status, basis, tapped_last = 'on_track', 'work', False
+                elif status == 'on_track':
+                    basis = 'work'
             if item['correct'] or item['incorrect']:
                 missed_last = missed
         else:

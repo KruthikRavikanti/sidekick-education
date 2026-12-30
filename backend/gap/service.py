@@ -235,6 +235,7 @@ def parent_dashboard(security, account_id, kid_id, *, expected_session=None):
                                area=area_for(raw, row['id'], row['subject']),
                                basis=state.get('basis'), closedGap=bool(state.get('closed_gap')), strongPlays=int(state.get('strong_plays') or 0),
                                shownDays=int(state.get('shown_days') or 0), shownDaysNeeded=CONFIG.success_days_to_close_gap,
+                               missed=state['incorrect_count'], gotRight=state['correct_count'],
                                parentExplanation=raw.get('parent_explain'), observedPattern=pattern, homeTip=raw.get('home_tip'), evidence=evidence,
                                practiceTests=sets[:10], practiceNoticed=noticed, lessons=lessons.get(row['id'], [])))
         priority = {'needs_support': 0, 'check_again': 1, 'new_to_them': 2, 'on_track': 3, 'unassessed': 4}

@@ -1,7 +1,7 @@
 """Practice puzzles: the bank is sound, answers are checked on the server, and a finished set feeds the skill map, one lesson and one game."""
 import json
 from fractions import Fraction
-from itertools import permutations
+from itertools import cycle, permutations
 
 import pytest
 
@@ -423,6 +423,20 @@ def test_not_learned_yet_shows_on_the_map_as_new_to_them_and_still_picks_the_foc
         assert [(one['right'], one['asked'], one['notLearned']) for one in skill['practiceTests']] == [(0, asked, asked)]
     seen = client.get(f"/api/practice/parent/{child['id']}/tests/{test_id}").json()
     assert seen['doing']['skills'][0]['status'] == 'new_to_them' and seen['doing']['checkAgainAt'] is None
+
+
+def test_saying_half_are_new_leaves_a_real_gap_open(family, security_context, clock):
+    child, client = family
+    play(client, security_context, begin(client), miss())
+
+    for _ in range(3):
+        clock.advance(DAY)
+        assert client.get('/api/practice/kid/home').json()['card']['kind'] == 'again'
+        turns = cycle(['right', 'new'])
+        play(client, security_context, begin(client), lambda q: next(turns) if q['skill'] == SKILL else 'right')
+    picker(client); unlock(client)
+    skill = skill_on_map(client, child)
+    assert skill['status'] == 'needs_support' and skill['closedGap'] is False and skill['shownDays'] == 0
 
 
 def test_one_miss_is_checked_again_and_brings_the_topic_back_the_next_day(family, security_context, clock):

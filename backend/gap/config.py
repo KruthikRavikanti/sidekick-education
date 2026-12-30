@@ -14,6 +14,8 @@ class LearningConfig:
     misses_for_support: int = 2
     # The part of a page's answers on a skill that has to be wrong before a miss is more than a slip.
     support_share: float = .2
+    # The part of a set's puzzles on a skill that a child says they haven't learned yet before it reads "new to them".
+    new_share: float = .33
     # Right answers since the latest miss that show a skill on track. One alone is not enough to say.
     correct_for_on_track: int = 2
     # Right answers, with no miss between them, that make a day count toward closing a gap.
