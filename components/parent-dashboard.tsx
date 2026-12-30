@@ -1,12 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   Check,
   KeyRound,
   Pencil,
   Plus,
+  Settings,
   ShieldCheck,
   Trash2,
   Users,
@@ -22,6 +24,7 @@ import type {
   SessionView,
 } from "@/lib/account-types";
 import type { GameHistoryItem } from "@/lib/game-types";
+import { keepPlace } from "@/lib/parent-place";
 import { RequireMode, useAccountSession } from "./account-session";
 import { HomeworkUploads } from "./homework-uploads";
 import { ParentGameHistory } from "./game-history";
@@ -36,6 +39,68 @@ import {
   FormError,
   LogoutButton,
 } from "./account-ui";
+
+/** What a tap just opened is always on the screen, also on a phone where it is longer than what was there. */
+function useBroughtIntoView<T extends HTMLElement>() {
+  const box = useRef<T>(null);
+  useEffect(() => {
+    box.current?.scrollIntoView({ block: "nearest" });
+  }, []);
+  return box;
+}
+
+function DeleteChild({
+  profile,
+  onDeleted,
+  onCancel,
+}: {
+  profile: KidProfile;
+  onDeleted: () => Promise<void>;
+  onCancel: () => void;
+}) {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const box = useBroughtIntoView<HTMLDivElement>();
+  async function remove() {
+    setBusy(true);
+    setError(null);
+    try {
+      await api(`/api/parent/profiles/${profile.id}`, { method: "DELETE" });
+      await onDeleted();
+      onCancel();
+    } catch (caught) {
+      setError(errorMessage(caught));
+      setBusy(false);
+    }
+  }
+  return (
+    <div
+      ref={box}
+      className="delete-confirmation"
+      role="alertdialog"
+      aria-labelledby="delete-child-title"
+    >
+      <h3 id="delete-child-title">Delete {profile.firstName}’s profile?</h3>
+      <p>
+        This deletes everything Sidekick has for {profile.firstName}: homework,
+        lessons, games, practice tests and the skill map. You can’t undo this.
+      </p>
+      <FormError message={error} />
+      <div className="form-actions">
+        <button
+          className="button danger"
+          onClick={() => void remove()}
+          disabled={busy}
+        >
+          {busy ? "Deleting…" : "Yes, delete it all"}
+        </button>
+        <button className="text-button" onClick={onCancel} disabled={busy}>
+          Keep {profile.firstName}
+        </button>
+      </div>
+    </div>
+  );
+}
 
 function ChildEditor({
   profile,
@@ -55,6 +120,9 @@ function ChildEditor({
   );
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // One key for this form. If the reply to Add child gets lost and it is tapped again, it is still the same child.
+  const [requestKey] = useState(() => crypto.randomUUID());
+  const form = useBroughtIntoView<HTMLFormElement>();
   async function submit(event: React.FormEvent) {
     event.preventDefault();
     setBusy(true);
@@ -64,7 +132,12 @@ function ChildEditor({
         `/api/parent/profiles${profile ? `/${profile.id}` : ""}`,
         {
           method: profile ? "PATCH" : "POST",
-          body: { firstName: firstName.trim(), grade, avatarKey },
+          body: {
+            firstName: firstName.trim(),
+            grade,
+            avatarKey,
+            ...(profile ? {} : { requestKey }),
+          },
         },
       );
       await onSaved(child.id);
@@ -76,7 +149,7 @@ function ChildEditor({
     }
   }
   return (
-    <form className="child-editor" data-tour={first ? "child-form" : undefined} onSubmit={submit}>
+    <form ref={form} className="child-editor" data-tour={first ? "child-form" : undefined} onSubmit={submit}>
       <h3>
         {profile
           ? `Edit ${profile.firstName}’s profile`
@@ -152,56 +225,40 @@ function ProfileManagement({
   profiles: KidProfile[];
   reload: (id?: string) => Promise<void>;
 }) {
-  const [editor, setEditor] = useState<KidProfile | "new" | null>(null);
-  const [deleting, setDeleting] = useState<KidProfile | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
-  async function remove() {
-    if (!deleting) return;
-    setBusy(true);
-    setError(null);
-    try {
-      await api(`/api/parent/profiles/${deleting.id}`, { method: "DELETE" });
-      setDeleting(null);
-      await reload();
-    } catch (caught) {
-      setError(errorMessage(caught));
-    } finally {
-      setBusy(false);
-    }
-  }
+  // One thing is open at a time: a new child, or the form or the delete question inside one child's own row.
+  const [open, setOpen] = useState<{ kind: "new" | "edit" | "delete"; id?: string } | null>(null);
+  const toggle = (kind: "edit" | "delete", id: string) =>
+    setOpen(open?.kind === kind && open.id === id ? null : { kind, id });
   return (
     <section className="dashboard-section">
       <div className="section-heading">
         <div>
           <h2>Your little learners</h2>
           <p>
-            {profiles.length} of 6 profiles · First names or nicknames only.
+            {profiles.length} of 6 profiles. First names or nicknames only.
           </p>
         </div>
-        {!editor && (
+        {open?.kind !== "new" && (
           <button
             className="button secondary"
             data-tour={profiles.length ? undefined : "add-child"}
             disabled={profiles.length >= 6}
-            onClick={() => setEditor("new")}
+            onClick={() => setOpen({ kind: "new" })}
           >
             <Plus size={16} aria-hidden="true" />
             Add child
           </button>
         )}
       </div>
-      <FormError message={error} />
-      {editor && (
+      {open?.kind === "new" && (
         <ChildEditor
-          key={editor === "new" ? "new" : editor.id}
-          profile={editor === "new" ? null : editor}
+          profile={null}
           first={profiles.length === 0}
           onSaved={reload}
-          onCancel={() => setEditor(null)}
+          onCancel={() => setOpen(null)}
         />
       )}
-      {profiles.length === 0 && !editor && (
+      {profiles.length === 0 && !open && (
         <div className="dashboard-empty">
           <Users size={30} aria-hidden="true" />
           <h3>Room for your first learner.</h3>
@@ -223,57 +280,43 @@ function ProfileManagement({
             <button
               className="icon-button"
               aria-label={`Edit ${profile.firstName}`}
-              onClick={() => setEditor(profile)}
+              aria-expanded={open?.kind === "edit" && open.id === profile.id}
+              onClick={() => toggle("edit", profile.id)}
             >
               <Pencil size={15} />
             </button>
             <button
               className="icon-button"
               aria-label={`Delete ${profile.firstName}`}
-              onClick={() => setDeleting(profile)}
+              aria-expanded={open?.kind === "delete" && open.id === profile.id}
+              onClick={() => toggle("delete", profile.id)}
             >
               <Trash2 size={15} />
             </button>
+            {open?.id === profile.id && open.kind === "edit" && (
+              <ChildEditor
+                profile={profile}
+                first={false}
+                onSaved={reload}
+                onCancel={() => setOpen(null)}
+              />
+            )}
+            {open?.id === profile.id && open.kind === "delete" && (
+              <DeleteChild
+                profile={profile}
+                onDeleted={reload}
+                onCancel={() => setOpen(null)}
+              />
+            )}
           </article>
         ))}
       </div>
-      {deleting && (
-        <div
-          className="delete-confirmation"
-          role="alertdialog"
-          aria-labelledby="delete-child-title"
-        >
-          <h3 id="delete-child-title">
-            Delete {deleting.firstName}’s profile?
-          </h3>
-          <p>
-            This removes the profile and closes sessions using it. You can’t
-            undo this.
-          </p>
-          <div className="form-actions">
-            <button
-              className="button danger"
-              onClick={() => void remove()}
-              disabled={busy}
-            >
-              {busy ? "Deleting…" : "Confirm delete"}
-            </button>
-            <button
-              className="text-button"
-              onClick={() => setDeleting(null)}
-              disabled={busy}
-            >
-              Cancel
-            </button>
-          </div>
-        </div>
-      )}
     </section>
   );
 }
 
 function ParentSettings() {
-  const { accept } = useAccountSession();
+  const { accept, reconnecting } = useAccountSession();
   const [settings, setSettings] = useState<ParentSettingsView | null>(null);
   const [currentPin, setCurrentPin] = useState("");
   const [pin, setPin] = useState("");
@@ -282,46 +325,55 @@ function ParentSettings() {
   const [newPassword, setNewPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // Each form says what went wrong right above its own button.
+  const [pinError, setPinError] = useState<string | null>(null);
+  const [passwordError, setPasswordError] = useState<string | null>(null);
   useEffect(() => {
     const controller = new AbortController();
     api<ParentSettingsView>("/api/parent/settings", {
       signal: controller.signal,
     })
       .then((data) => {
-        if (!controller.signal.aborted) setSettings(data);
+        if (controller.signal.aborted) return;
+        setSettings(data);
+        setError(null);
       })
       .catch((caught) => {
         if (!controller.signal.aborted) setError(errorMessage(caught));
       });
     return () => controller.abort();
-  }, []);
+    // Without the settings yet, look again once Sidekick is back.
+  }, [!settings && reconnecting]);
   async function changePin(event: React.FormEvent) {
     event.preventDefault();
     setBusy(true);
-    setError(null);
+    setPinError(null);
     if (pin !== confirmPin) {
-      setError("The PINs don’t match.");
+      setPinError("The new PINs don’t match.");
       setBusy(false);
       return;
     }
     try {
+      const next = await api<SessionView>("/api/parent/pin/change", {
+        method: "POST",
+        body: { currentPin, pin, confirmPin },
+      });
+      keepPlace(null);
       accept(
-        await api<SessionView>("/api/parent/pin/change", {
-          method: "POST",
-          body: { currentPin, pin, confirmPin },
-        }),
+        next,
         false,
         "/parent/unlock",
+        "Your new PIN is saved. Enter it to open parent mode.",
       );
     } catch (caught) {
-      setError(errorMessage(caught));
+      setPinError(errorMessage(caught));
       setBusy(false);
     }
   }
   async function changePassword(event: React.FormEvent) {
     event.preventDefault();
     setBusy(true);
-    setError(null);
+    setPasswordError(null);
     try {
       accept(
         await api<SessionView>("/api/auth/password", {
@@ -330,9 +382,10 @@ function ParentSettings() {
         }),
         true,
         "/profiles",
+        "Your new password is saved.",
       );
     } catch (caught) {
-      setError(errorMessage(caught));
+      setPasswordError(errorMessage(caught));
       setBusy(false);
     }
   }
@@ -346,7 +399,7 @@ function ParentSettings() {
         <LogoutButton />
       </div>
       <FormError message={error} />
-      {settings && (
+      {settings && (settings.googleConnected || settings.googleAvailable) && (
         <div className="settings-form google-account-settings">
           <h3>Google sign-in</h3>
           {settings.googleConnected ? (
@@ -356,7 +409,7 @@ function ParentSettings() {
               {!settings.hasPassword &&
                 " Your parent PIN still protects parent mode."}
             </p>
-          ) : settings.googleAvailable ? (
+          ) : (
             <>
               <p>Connect Google to sign in to this same account next time.</p>
               <GoogleAuthButton
@@ -368,8 +421,6 @@ function ParentSettings() {
                 Connect Google
               </GoogleAuthButton>
             </>
-          ) : (
-            <p>Google sign-in is not configured for this Sidekick installation.</p>
           )}
         </div>
       )}
@@ -379,7 +430,7 @@ function ParentSettings() {
             <KeyRound size={19} aria-hidden="true" />
             Change your PIN
           </h3>
-          <p>A new PIN locks parent mode on every session.</p>
+          <p>You’ll enter the new PIN next, on every device.</p>
           <label htmlFor="current-pin">Current PIN</label>
           <input
             id="current-pin"
@@ -419,6 +470,7 @@ function ParentSettings() {
             value={confirmPin}
             onChange={(e) => setConfirmPin(e.target.value.replace(/\D/g, ""))}
           />
+          <FormError message={pinError} />
           <button className="button primary" disabled={busy}>
             Change PIN
           </button>
@@ -429,7 +481,7 @@ function ParentSettings() {
               <ShieldCheck size={19} aria-hidden="true" />
               Change your password
             </h3>
-            <p>This signs out other sessions and returns you to the picker.</p>
+            <p>This signs you out on your other devices.</p>
             <label htmlFor="current-password">Current password</label>
             <input
               id="current-password"
@@ -450,6 +502,7 @@ function ParentSettings() {
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
             />
+            <FormError message={passwordError} />
             <button className="button primary" disabled={busy}>
               Change password
             </button>
@@ -489,8 +542,8 @@ function WorkSummary({ data }: { data: DashboardData }) {
         </p>
         <h1>{name}’s work.</h1>
         <p>
-          Each distinct question is counted once. Blank or unclear responses
-          stay ungraded and never count for or against a skill.
+          Each question counts once. Blank or hard to read answers never count
+          for or against a skill.
         </p>
       </div>
       <dl className="portal-stats" aria-label="Uploaded work so far">
@@ -505,14 +558,36 @@ function WorkSummary({ data }: { data: DashboardData }) {
   );
 }
 
-function ParentContent({ initialView, initialChild, initialTest }: { initialView?: View; initialChild?: string; initialTest?: string }) {
-  const { session, accept, activity } = useAccountSession();
+function ParentContent() {
+  const { session, accept, reconnecting } = useAccountSession();
   const [profiles, setProfiles] = useState<KidProfile[]>([]);
-  const [selected, setSelected] = useState("");
-  const [view, setView] = useState<View>(initialView ?? "map");
-  // The practice test that is open on the Tests page, and the skill to open the map on.
-  const [test, setTest] = useState<string | null>(initialTest ?? null);
-  const [focus, setFocus] = useState<string | null>(null);
+  // Where the parent is lives in the address (ids only, never a name): the page, the child, an open practice test, and
+  // the skill the map opens on. So Back goes to where they just were, and the PIN page can bring them back after a lock.
+  const address = useSearchParams();
+  const view = views.find((item) => item.key === address.get("view"))?.key ?? "map";
+  const child = address.get("child");
+  const selected = (profiles.find((p) => p.id === child) ?? profiles[0])?.id ?? "";
+  const test = view === "tests" ? address.get("test") : null;
+  const focus = view === "map" ? address.get("skill") : null;
+  const here = useRef({ view, child: selected, test, focus });
+  useEffect(() => {
+    here.current = { view, child: selected, test, focus };
+  });
+  const go = useCallback(
+    (to: { view: View; child?: string; test?: string | null; skill?: string }, replace = false) => {
+      const query = new URLSearchParams({ view: to.view });
+      if (to.child) query.set("child", to.child);
+      if (to.test) query.set("test", to.test);
+      if (to.skill) query.set("skill", to.skill);
+      const next = `/parent/dashboard?${query}`;
+      const now = here.current;
+      // Already here: no second entry for Back to stop at.
+      if (now.view === to.view && now.child === to.child && now.test === (to.test ?? null) && now.focus === (to.skill ?? null)) return;
+      window.history[replace ? "replaceState" : "pushState"](null, "", next);
+      if (!replace) window.scrollTo({ top: 0, behavior: "instant" });
+    },
+    [],
+  );
   const [data, setData] = useState<DashboardData | null>(null);
   const [games, setGames] = useState<GameHistoryItem[]>([]);
   const [review, setReview] = useState<{
@@ -522,18 +597,15 @@ function ParentContent({ initialView, initialChild, initialTest }: { initialView
   const [stamp, setStamp] = useState(0);
   const [loaded, setLoaded] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const reload = useCallback(async (id?: string) => {
-    const next = await api<{ profiles: KidProfile[] }>("/api/parent/profiles");
-    setProfiles(next.profiles);
-    setSelected(
-      (previous) =>
-        id ||
-        (next.profiles.some((p) => p.id === previous)
-          ? previous
-          : next.profiles[0]?.id || ""),
-    );
-    setLoaded(true);
-  }, []);
+  const reload = useCallback(
+    async (id?: string) => {
+      const next = await api<{ profiles: KidProfile[] }>("/api/parent/profiles");
+      setProfiles(next.profiles);
+      if (id) go({ view: "family", child: id }, true);
+      setLoaded(true);
+    },
+    [go],
+  );
   const refresh = useCallback(() => setStamp((value) => value + 1), []);
   useEffect(() => {
     let active = true;
@@ -544,14 +616,8 @@ function ParentContent({ initialView, initialChild, initialTest }: { initialView
       .then((next) => {
         if (active) {
           setProfiles(next.profiles);
-          // Coming back from a lesson opens the same child again.
-          setSelected(
-            next.profiles.some((p) => p.id === initialChild)
-              ? initialChild!
-              : next.profiles[0]?.id || "",
-          );
-          if (!next.profiles.length) setView("family");
           setLoaded(true);
+          setError(null);
         }
       })
       .catch((caught) => {
@@ -569,8 +635,8 @@ function ParentContent({ initialView, initialChild, initialTest }: { initialView
       active = false;
       controller.abort();
     };
-    // Read once, when the portal opens: later choices are the parent's own.
-  }, [session?.version]);
+    // Read when the portal opens, and again once Sidekick is back if that did not work.
+  }, [session?.version, !loaded && reconnecting]);
   // Read the child's picture again whenever the child or the page changes, and after an upload changes.
   useEffect(() => {
     setData(null);
@@ -584,7 +650,9 @@ function ParentContent({ initialView, initialChild, initialTest }: { initialView
       signal: controller.signal,
     })
       .then((next) => {
-        if (active) setData(next);
+        if (!active) return;
+        setData(next);
+        setError(null);
       })
       .catch((caught) => {
         if (active) setError(errorMessage(caught));
@@ -593,7 +661,7 @@ function ParentContent({ initialView, initialChild, initialTest }: { initialView
       active = false;
       controller.abort();
     };
-  }, [selected, view, stamp, session?.version]);
+  }, [selected, view, stamp, session?.version, !data && reconnecting]);
   useEffect(() => {
     setGames([]);
     if (!selected || view !== "map") return;
@@ -610,11 +678,10 @@ function ParentContent({ initialView, initialChild, initialTest }: { initialView
     return () => controller.abort();
   }, [selected, view, session?.version]);
   const shown: View = loaded && profiles.length === 0 ? "family" : view;
-  const openTest = useCallback((id: string | null) => {
-    setTest(id);
-    setView("tests");
-    window.scrollTo({ top: 0 });
-  }, []);
+  const openTest = useCallback(
+    (id: string | null) => go({ view: "tests", child: selected, test: id }),
+    [go, selected],
+  );
   const loading = !error && (
     <p className="dashboard-loading" role="status">
       Gathering the little details…
@@ -623,30 +690,18 @@ function ParentContent({ initialView, initialChild, initialTest }: { initialView
   return (
     // The top bar is the one every child screen has, so the logo and Switch profile never move.
     <AccountShell kind="parent" tourSwitch={profiles.length > 0}>
-      <div
-        className="portal"
-        onPointerDown={(event) => {
-          if (event.isTrusted) activity();
-        }}
-        onKeyDown={(event) => {
-          if (event.isTrusted) activity();
-        }}
-      >
+      <div className="portal">
         <aside className="portal-side">
           {profiles.length > 0 && (
             <div className="portal-children" role="group" aria-label="Children">
-              <p className="portal-label">Children</p>
+              <p className="portal-label" aria-hidden="true">Children</p>
               {profiles.map((profile) => (
                 <button
                   type="button"
                   key={profile.id}
                   className="portal-child"
                   aria-pressed={profile.id === selected}
-                  onClick={() => {
-                    setSelected(profile.id);
-                    setTest(null);
-                    setFocus(null);
-                  }}
+                  onClick={() => go({ view: shown, child: profile.id })}
                 >
                   <span aria-hidden="true">
                     <Avatar avatar={profile.avatarKey} size="small" />
@@ -659,23 +714,21 @@ function ParentContent({ initialView, initialChild, initialTest }: { initialView
               ))}
             </div>
           )}
-          <nav className="portal-nav" aria-label="Parent portal">
+          {/* Before the first child there is only one page, so there is nothing to choose from. */}
+          {(!loaded || profiles.length > 0) && <nav className="portal-nav" aria-label="Parent portal">
             {views.map((item) => (
               <button
                 type="button"
                 key={item.key}
-                className={shown === item.key ? "selected" : ""}
+                className={`portal-nav-${item.key}${shown === item.key ? " selected" : ""}`}
                 aria-current={shown === item.key ? "page" : undefined}
-                onClick={() => {
-                  setView(item.key);
-                  setTest(null);
-                  setFocus(null);
-                }}
+                onClick={() => go({ view: item.key, child: selected })}
               >
-                {item.label}
+                {item.key === "family" && <Settings size={22} aria-hidden="true" />}
+                <span>{item.label}</span>
               </button>
             ))}
-          </nav>
+          </nav>}
           {review?.reviewer && (
             <Link
               className="portal-review"
@@ -728,11 +781,8 @@ function ParentContent({ initialView, initialChild, initialTest }: { initialView
                 kidId={selected}
                 test={test}
                 onTest={openTest}
-                onSkill={(id) => {
-                  setFocus(id);
-                  setView("map");
-                }}
-                onGames={() => setView("games")}
+                onSkill={(id) => go({ view: "map", child: selected, skill: id })}
+                onGames={() => go({ view: "games", child: selected })}
               />
             ) : null
           ) : shown === "work" ? (
@@ -755,7 +805,7 @@ function ParentContent({ initialView, initialChild, initialTest }: { initialView
               profile={data.profile}
               skills={data.skills}
               games={games}
-              onUpload={() => setView("work")}
+              onUpload={() => go({ view: "work", child: selected })}
             />
           ) : (
             loading
@@ -766,10 +816,10 @@ function ParentContent({ initialView, initialChild, initialTest }: { initialView
   );
 }
 
-export function ParentDashboard({ initialView, initialChild, initialTest }: { initialView?: View; initialChild?: string; initialTest?: string } = {}) {
+export function ParentDashboard() {
   return (
     <RequireMode mode="parent">
-      <ParentContent initialView={initialView} initialChild={initialChild} initialTest={initialTest} />
+      <ParentContent />
     </RequireMode>
   );
 }
