@@ -1,6 +1,6 @@
 KIT.piece('hundredths', {
   spec: { what: 'A square cut into a hundred small squares, shaded a column at a time. A full column is one tenth. There can be two squares for amounts past one.', use: 'Decimals as tenths and hundredths, 0.3 and 0.30 are the same, comparing decimals, percent as out of a hundred, adding decimals.', params: { n: 'how many hundredths are shaded (0 to 200)', wholes: '1 (default) or 2 squares', label: 'decimal | fraction | percent | none' }, ops: { shade: 'n: shade exactly n hundredths', add: 'n: shade n more (a negative number unshades)', label: 'as: decimal | fraction | percent | none', lines: 'show: false hides the small squares so only the ten columns show' }, knobs: 'one more tenth, one more hundredth, one less tenth, one less hundredth; the value is the decimal', parts: 'w<index>, label', sample: { params: { n: 30, label: 'decimal' }, ops: [{ op: 'add', n: 5 }, { op: 'label', as: 'fraction' }, { op: 'label', as: 'percent' }, { op: 'lines', show: false }, { op: 'shade', n: 60 }] }, group: 'Fractions, decimals, percent', version: 1 },
-  init(p) { const wholes = p.wholes === 2 ? 2 : 1; return { n: lim(p.n || 0, 0, wholes * 100), wholes, lab: p.label || 'none', lines: true }; },
+  init(p) { const wholes = p.wholes === 2 ? 2 : 1; return { n: fits(p.n || 0, 0, wholes * 100, 'hundredths: n'), wholes, lab: p.label || 'none', lines: true }; },
   width(s) { return s.wholes * 222 + 8; },
   value(s) { return (s.n / 100).toFixed(2).replace(/0$/, '').replace(/\.0$/, '') || '0'; },
   draw(s) { const u = 21; let h = '';

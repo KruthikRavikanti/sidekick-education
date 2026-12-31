@@ -5,7 +5,7 @@ KIT.piece('proportion', {
     ops: { cross: 'show: draw the cross', products: 'show: write the cross products as an equation and work out the known one (needs exactly one unknown)', solve: 'show: divide to find the unknown; the piece does the division and rounds if it has to', scale: 'text: optional. Leave it out and the piece works the factor out itself (2 to 8 is × 4); show: false takes it away', fill: 'slot (a | b | c | d), value' },
     taps: 'numbers (0 top left, 1 bottom left, 2 top right, 3 bottom right)', slots: 'a, b, c, d', parts: 'a, b, c, d, cross, products, answer',
     sample: { params: { a: 3, b: 4, c: 'x', d: 20, names: ['cups', 'people'] }, ops: [{ op: 'scale' }, { op: 'cross' }, { op: 'products' }, { op: 'solve' }, { op: 'fill', slot: 'c', value: 15 }] }, group: 'Fractions, decimals, percent' },
-  init(p) { const t = (v, d) => String(v === undefined ? d : v); return { v: { a: t(p.a, 1), b: t(p.b, 2), c: t(p.c, '?'), d: t(p.d, 4) }, names: (p.names || ['', '']).map(String), cross: false, scale: '', got: {}, prod: false, solved: false, pk: {}, places: lim(p.places === undefined ? 1 : +p.places, 0, 4) }; },
+  init(p) { const t = (v, d) => String(v === undefined ? d : v); return { v: { a: t(p.a, 1), b: t(p.b, 2), c: t(p.c, '?'), d: t(p.d, 4) }, names: (p.names || ['', '']).map(String), cross: false, scale: '', got: {}, prod: false, solved: false, pk: {}, places: fits(p.places === undefined ? 1 : +p.places, 0, 4, 'proportion: places') }; },
   /* the number in a corner as an exact fraction, or null when that corner is the unknown */
   q(s, k) { const v = String(s.v[k]).trim(); return /^\d*\.?\d+$/.test(v) ? RAT.of(v) : null; },
   /* whole digits m with p decimal places, written out without floating point */

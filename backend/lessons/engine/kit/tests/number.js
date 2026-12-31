@@ -70,3 +70,33 @@ r = run('change', { price: 3.65, paid: 5 }, [{ op: 'all' }, { op: 'total' }]); h
 r = run('receipt', { items: [{ t: 'Pizza', price: 12.5 }, { t: 'Juice', price: 2.25, qty: 2 }] }, [{ op: 'subtotal' }, { op: 'discount', pct: 10 }, { op: 'tax', pct: 8 }, { op: 'tip', pct: 20 }, { op: 'total' }]);
 has('receipt subtotal', r, '$17.00'); has('receipt discount', r, '− $1.70'); has('receipt tax', r, '+ $1.22'); has('receipt tip', r, '+ $3.06'); has('receipt total', r, '$19.58');
 r = run('receipt', { items: [{ t: 'Shoes', price: 59.99 }], tax: 8.25 }, [{ op: 'total' }]); has('receipt 8.25% tax', r, '+ $4.95'); has('receipt total 2', r, '$64.94');
+// countboard
+r = run('countboard', { n: 8, icon: 'coin' }, [{ op: 'count', n: 3 }]); ok('countboard counts in order', r.s.order.join() === '0,1,2', r.s.order); has('countboard writes numbers', r, '1 2 3');
+r = run('countboard', { n: 6 }, [{ op: 'count', n: 6 }, { op: 'arrange', layout: 'scatter' }]); ok('countboard arrange keeps every thing, takes marks', r.s.items.length === 6 && r.s.order.length === 0, r.s.order);
+r = run('countboard', { n: 14, layout: 'circle', start: true }); has('countboard start flag', r, 'START'); ok('countboard circle places all', P.countboard.place(r.s).at.length === 14);
+r = run('countboard', { n: 10, layout: 'scatter' }); ok('countboard scatter places all apart', (() => { const a = P.countboard.place(r.s).at; for (let i = 0; i < a.length; i++) for (let j = i + 1; j < a.length; j++) if (Math.abs(a[i][0] - a[j][0]) < 44 && Math.abs(a[i][1] - a[j][1]) < 44) return false; return true; })());
+r = run('countboard', { n: 5 }); P.countboard.tap(r.s, 'items', 3); P.countboard.tap(r.s, 'items', 1); ok('countboard taps number in tap order', P.countboard.picked(r.s).join() === '1,3' && r.s.order.join() === '3,1', r.s.order); P.countboard.tap(r.s, 'items', 3); ok('countboard second tap unmarks', P.countboard.picked(r.s).join() === '1');
+r = run('countboard', { n: 15 }, [{ op: 'count', n: 2 }, { op: 'take', n: 7 }, { op: 'total', show: true }]); has('countboard total', r, '8'); ok('countboard take', r.s.items.length === 8);
+refuses('countboard more than 20', () => run('countboard', { n: 21 }));
+refuses('countboard count past the end', () => run('countboard', { n: 3 }, [{ op: 'count', n: 4 }]));
+r = run('countboard', { n: 9, layout: 'scatter' }, [{ op: 'count', n: 9 }]); ok('countboard scatter counts top to bottom', (() => { const at = P.countboard.place(r.s).at; const ys = r.s.order.map((k) => at[r.s.items.findIndex((it) => it.k === k)][1]); return ys.every((y, i) => i === 0 || Math.round(y / 40) >= Math.round(ys[i - 1] / 40)); })());
+// matchrows
+r = run('matchrows', { rows: [{ n: 5, icon: 'ball', wide: true, big: true, label: 'Row A' }, { n: 7, icon: 'ball', label: 'Row B' }] }, [{ op: 'pair' }, { op: 'extra' }]); ok('matchrows pairs five', r.s.pairs === 5 && (r.html.match(/<line /g) || []).length === 5); ok('matchrows rings two extra', (r.html.match(/mri mrx/g) || []).length === 2);
+ok('matchrows wide row reaches further', P.matchrows.left(r.s, 0, 4) > P.matchrows.left(r.s, 1, 6));
+r = run('matchrows', { rows: [{ n: 4 }, { n: 4 }] }, [{ op: 'pair', n: 2 }, { op: 'pair', n: 5 }, { op: 'extra' }, { op: 'count' }]); ok('matchrows same has no extra', r.s.pairs === 4 && (r.html.match(/mri mrx/g) || []).length === 0); has('matchrows counts', r, '4');
+r = run('matchrows', { rows: [{ n: 3, wide: true }, { n: 6 }] }, [{ op: 'line' }]); ok('matchrows lined up stack', P.matchrows.left(r.s, 0, 2) === P.matchrows.left(r.s, 1, 2));
+r = run('matchrows', { rows: [{ n: 3 }, { n: 6 }] }); P.matchrows.tap(r.s, 'r1', 4); P.matchrows.tap(r.s, 'r1', 3); ok('matchrows taps per row', P.matchrows.picked(r.s, 'r1').join() === '3,4' && P.matchrows.picked(r.s, 'r0').length === 0);
+refuses('matchrows 13 in a row', () => run('matchrows', { rows: [{ n: 13 }, { n: 2 }] }));
+r = run('pictures', { groups: [{ n: 1, icon: 'door' }], big: true }); ok('pictures big draws 84 px', r.html.indexOf('width="84"') >= 0 && P.pictures.width(r.s) > P.pictures.width(P.pictures.init({ groups: [{ n: 1, icon: 'door' }] })));
+// pictures: one group big
+r = run('pictures', { groups: [{ n: 3, icon: 'cat', big: true }, { n: 6, icon: 'dog' }], per: 3 }); ok('pictures one big group', /width:88px/.test(r.html) && r.s.groups[1].big === false);
+// pictures as a picture graph
+r = run('pictures', { groups: [{ n: 4, icon: 'apple', label: 'apples' }, { n: 2, icon: 'banana', label: 'bananas' }], per: 1, graph: true }); ok('pictures graph lines up from the bottom', /class="pics bot"/.test(r.html));
+// write: empty blanks
+r = run('write', { lines: ['Where is my hat [a]'], empty: true }); ok('write empty blank has no ?', !/data-slot="a">\?</.test(r.html));
+r = run('write', { lines: ['3 + [a] = 5'] }); ok('write blank shows ? by default', /data-slot="a">\?</.test(r.html));
+r = run('hundredchart', { from: 91, to: 120, big: true }); ok('hundredchart big', /class="hc big"/.test(r.html) && P.hundredchart.width(r.s) === 580);
+// blockspair
+r = run('blockspair', { left: 39, right: 51 }); ok('blockspair rods', (r.html.match(/height="13.5"/g) || []).length === 80); ok('blockspair ones', (r.html.match(/height="17"/g) || []).length === 10); has('blockspair numbers', r, '39');
+r = run('blockspair', { left: 47, right: 74 }, [{ op: 'sign', to: '<' }]); ok('blockspair sign', /data-part="sign"/.test(r.html));
+refuses('blockspair range', () => run('blockspair', { left: 120, right: 4 }));

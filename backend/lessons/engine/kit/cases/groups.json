@@ -1,0 +1,4 @@
+{"piece": "groups", "cases": [
+ {"name": "12 groups are too many to draw", "params": {"groups": 12, "each": 3}, "refused": true},
+ {"name": "ten groups", "params": {"groups": 10, "each": 3, "sentence": "times"}, "has": ["10 × 3 = 30"]}
+]}

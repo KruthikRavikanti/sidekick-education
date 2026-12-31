@@ -1,0 +1,6 @@
+{"piece": "equation", "cases": [
+ {"name": "a negative turns the sign", "params": {"left": "-2x", "right": "8", "sign": ">"}, "ops": [{"op": "both", "text": "÷ (−2)"}, {"op": "step", "left": "x", "right": "−4", "sign": "<"}], "has": ["x < −4"]},
+ {"name": "the old sign after a negative is refused", "params": {"left": "-2x", "right": "8", "sign": ">"}, "ops": [{"op": "both", "text": "÷ -2"}, {"op": "step", "left": "x", "right": "-4"}], "refused": true},
+ {"name": "an equation has no sign to turn", "params": {"left": "-2x", "right": "8"}, "ops": [{"op": "both", "text": "÷ (-2)"}, {"op": "step", "left": "x", "right": "-4"}], "has": ["= -4"]},
+ {"name": "taking away keeps the sign", "params": {"left": "x + 3", "right": "8", "sign": ">"}, "ops": [{"op": "both", "text": "− 3"}, {"op": "step", "left": "x", "right": "5"}], "has": ["> 5"]}
+]}

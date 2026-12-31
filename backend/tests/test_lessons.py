@@ -2374,3 +2374,24 @@ def test_a_page_cut_off_by_a_restart_offers_try_again_on_a_server_without_a_work
     page = client.get(f'/api/learning/kid/uploads/{cut_off}').json()
     assert page['state'] == 'failed' and page['working'] is False and page['error']['canRetry'] is True and 'Try again' in page['error']['message']
     assert client.get(f'/api/learning/kid/uploads/{fine}').json()['state'] == 'completed'
+
+
+def test_a_keyword_ends_with_its_word_and_the_picks_name_real_pieces():
+    def first(words):
+        return coverage.suggest({'subject': 'Math', 'subskill': words, 'subskill_id': 'none'})[0][0]
+    assert first('Find the center of the data') != 'coins' and first('Count cents and dollars') == 'coins'
+    assert first('Order rational numbers') != 'doubleline' and first('Write a ratio') == 'doubleline'
+    assert first('Solve 5x - 3 = 2x + 9 for the variable') == 'equation'
+    assert not {piece for picks in coverage.PICKS.values() for piece in picks} - set(coverage.BUILT)
+    assert coverage.PICKS['8.EE.C.7-2'] == ['equation'] and 'countboard' in coverage.PICKS['K.CC.B.5-1']
+
+
+def test_behind_is_allowed_only_as_a_position_word():
+    lesson = checks.normalise(copy.deepcopy(SHIPPED['area-inside']))
+
+    def says(line):
+        changed = copy.deepcopy(lesson)
+        changed['parts'][0]['steps'].append({'say': line})
+        return [error for error in checks.validate(checks.normalise(changed))[0] if 'behind' in error]
+    assert says('The cat hides behind the box.') == [] and says('Now it is behind it.') == []
+    assert says('You are behind.') and says('Behind means at the back.') and says('Nobody is behind on this.')

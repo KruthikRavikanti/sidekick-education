@@ -1,1314 +1,728 @@
 {
- "about": "Pieces picked by hand for skills where the keyword rules in coverage.py chose badly. Kindergarten to grade 5, math and reading, was read through in full on Dec 11, 2026 (795 skills); a few later-grade skills are here too. A pick wins over the keyword rules. Every other skill still gets a keyword estimate.",
+ "about": "Pieces picked for skills where the keyword rules in coverage.py chose badly. A pick wins over the keyword rules. Kindergarten to grade 5, math and reading, was read through in full by hand on Dec 11, 2026. The other math skills, grade 6 to high school too, follow the lesson library (branch library/lessons, Dec 16, 2026): the first pieces are the ones the finished, checked lesson on that skill uses. Every other skill still gets a keyword estimate.",
  "picks": {
-  "1.G.A.2-1": [
-   "patternblocks",
-   "polygon",
-   "geoboard"
-  ],
-  "1.G.A.2-2": [
-   "solid",
-   "flatsolid",
-   "net"
-  ],
-  "1.MD.C.4-2": [
-   "tally",
-   "graph",
-   "bins",
-   "counters"
-  ],
-  "1.NBT.A.1-1": [
-   "hundredchart",
-   "numberpath",
-   "numberline"
-  ],
-  "1.NBT.A.1-2": [
-   "hundredchart",
-   "numberwords",
-   "blocks"
-  ],
-  "1.NBT.A.1-3": [
-   "counters",
-   "blocks",
-   "hundredchart"
-  ],
-  "1.NBT.C.4-2": [
-   "blocks",
-   "hundredchart",
-   "strategy",
-   "numberline"
-  ],
-  "1.NBT.C.4-3": [
-   "blocks",
-   "counters",
-   "column",
-   "strategy"
-  ],
-  "1.NBT.C.4-4": [
-   "blocks",
-   "strategy",
-   "numberline"
-  ],
-  "1.NBT.C.5-1": [
-   "hundredchart",
-   "blocks",
-   "numberline"
-  ],
-  "1.NBT.C.5-2": [
-   "hundredchart",
-   "blocks",
-   "numberline"
-  ],
-  "1.NBT.C.6-1": [
-   "blocks",
-   "hundredchart",
-   "numberline"
-  ],
-  "1.OA.A.1-3": [
-   "tape",
-   "towers",
-   "counters",
-   "numberline"
-  ],
-  "1.OA.A.1-4": [
-   "bond",
-   "tape",
-   "counters",
-   "balance"
-  ],
-  "1.OA.A.2-2": [
-   "strategy",
-   "counters",
-   "bond",
-   "beads"
-  ],
-  "1.OA.B.3-1": [
-   "properties",
-   "counters",
-   "bond",
-   "numberline"
-  ],
-  "1.OA.B.4-1": [
-   "factfamily",
-   "bond",
-   "numberline",
-   "counters"
-  ],
-  "1.OA.C.5-1": [
-   "numberpath",
-   "numberline",
-   "counters",
-   "hands"
-  ],
-  "1.OA.C.5-2": [
-   "numberpath",
-   "numberline",
-   "counters",
-   "hands"
-  ],
-  "1.OA.D.7-1": [
-   "balance",
-   "counters",
-   "bond"
-  ],
-  "1.OA.D.7-2": [
-   "balance",
-   "counters",
-   "bond"
-  ],
-  "1.OA.D.7-3": [
-   "balance",
-   "counters",
-   "bond"
-  ],
-  "2.G.A.1-2": [
-   "polygon",
-   "geoboard",
-   "solid"
-  ],
-  "2.G.A.2-1": [
-   "grid",
-   "shape",
-   "geoboard"
-  ],
-  "2.G.A.2-2": [
-   "grid",
-   "shape",
-   "counters"
-  ],
-  "2.MD.B.6-1": [
-   "numberline",
-   "ruler",
-   "numberpath"
-  ],
-  "2.MD.B.6-2": [
-   "numberline",
-   "strategy",
-   "numberpath"
-  ],
-  "2.MD.D.10-2": [
-   "graph",
-   "pictograph",
-   "tape",
-   "tally"
-  ],
-  "2.NBT.A.2-1": [
-   "numberline",
-   "blocks",
-   "abacus"
-  ],
-  "2.NBT.A.2-2": [
-   "hundredchart",
-   "numberline",
-   "blocks",
-   "pattern"
-  ],
-  "2.NBT.B.6-2": [
-   "strategy",
-   "properties",
-   "blocks"
-  ],
-  "2.NBT.B.7-2": [
-   "blocks",
-   "column",
-   "pvchart",
-   "abacus"
-  ],
-  "2.NBT.B.7-3": [
-   "blocks",
-   "numberline",
-   "strategy",
-   "column"
-  ],
-  "2.OA.A.1-1": [
-   "tape",
-   "wordproblem",
-   "bond",
-   "numberline"
-  ],
-  "2.OA.A.1-2": [
-   "wordproblem",
-   "tape",
-   "numberline",
-   "strategy"
-  ],
-  "2.OA.A.1-3": [
-   "tape",
-   "wordproblem",
-   "bond"
-  ],
-  "2.OA.A.1-4": [
-   "tape",
-   "bond",
-   "balance",
-   "wordproblem"
-  ],
-  "2.OA.B.2-1": [
-   "strategy",
-   "beads",
-   "counters",
-   "bond"
-  ],
-  "2.OA.C.4-1": [
-   "grid",
-   "groups",
-   "counters"
-  ],
-  "2.OA.C.4-2": [
-   "grid",
-   "groups",
-   "counters"
-  ],
-  "3.G.A.1-2": [
-   "polygon",
-   "quadfamily",
-   "geoboard"
-  ],
-  "3.MD.A.1-3": [
-   "elapsed",
-   "numberline",
-   "clock"
-  ],
-  "3.MD.A.2-1": [
-   "beaker",
-   "scale",
-   "benchmark",
-   "estimate"
-  ],
-  "3.MD.A.2-2": [
-   "beaker",
-   "scale",
-   "tape",
-   "wordproblem"
-  ],
-  "3.MD.B.3-3": [
-   "graph",
-   "pictograph",
-   "tape"
-  ],
-  "3.MD.B.4-1": [
-   "ruler",
-   "dotplot",
-   "numberline"
-  ],
-  "3.MD.C.7-3": [
-   "areamodel",
-   "grid",
-   "rectparts"
-  ],
-  "3.MD.C.7-4": [
-   "rectparts",
-   "shape",
-   "areacut"
-  ],
-  "3.NBT.A.1-1": [
-   "roundhill",
-   "numberline",
-   "pvchart"
-  ],
-  "3.NBT.A.3-1": [
-   "blocks",
-   "pvshift",
-   "groups",
-   "grid"
-  ],
-  "3.NBT.A.3-2": [
-   "blocks",
-   "pvshift",
-   "groups",
-   "grid"
-  ],
-  "3.NF.A.2-1": [
-   "numberline",
-   "bars",
-   "fractionwall"
-  ],
-  "3.NF.A.2-2": [
-   "numberline",
-   "bars",
-   "fractionwall"
-  ],
-  "3.NF.A.2-3": [
-   "numberline",
-   "mixed",
-   "bars"
-  ],
-  "3.NF.A.3-4": [
-   "bars",
-   "fractionwall",
-   "comparesign",
-   "numberline"
-  ],
-  "3.OA.A.2-1": [
-   "share",
-   "groups",
-   "grid"
-  ],
-  "3.OA.A.2-2": [
-   "groups",
-   "share",
-   "grid",
-   "numberline"
-  ],
-  "3.OA.A.3-1": [
-   "groups",
-   "tape",
-   "wordproblem",
-   "grid"
-  ],
-  "3.OA.A.3-2": [
-   "grid",
-   "shape",
-   "wordproblem"
-  ],
-  "3.OA.A.3-3": [
-   "tape",
-   "ruler",
-   "wordproblem",
-   "numberline"
-  ],
-  "3.OA.A.3-4": [
-   "tape",
-   "groups",
-   "wordproblem",
-   "factfamily"
-  ],
-  "3.OA.A.4-1": [
-   "factfamily",
-   "grid",
-   "timestable",
-   "groups"
-  ],
-  "3.OA.A.4-2": [
-   "factfamily",
-   "share",
-   "grid",
-   "timestable"
-  ],
-  "3.OA.B.5-3": [
-   "grid",
-   "areamodel",
-   "properties"
-  ],
-  "3.OA.B.6-1": [
-   "factfamily",
-   "share",
-   "grid",
-   "timestable"
-  ],
-  "3.OA.C.7-2": [
-   "grid",
-   "timestable",
-   "groups",
-   "strategy"
-  ],
-  "3.OA.C.7-3": [
-   "timestable",
-   "grid",
-   "groups"
-  ],
-  "3.OA.C.7-4": [
-   "factfamily",
-   "timestable",
-   "share"
-  ],
-  "3.OA.D.8-1": [
-   "wordproblem",
-   "tape",
-   "strategy"
-  ],
-  "3.OA.D.8-2": [
-   "tape",
-   "wordproblem",
-   "balance",
-   "equation"
-  ],
-  "3.OA.D.8-3": [
-   "estimate",
-   "roundhill",
-   "strategy"
-  ],
-  "3.OA.D.9-1": [
-   "timestable",
-   "hundredchart",
-   "pattern"
-  ],
-  "3.OA.D.9-2": [
-   "alwaysnever",
-   "timestable",
-   "oddeven",
-   "pattern"
-  ],
-  "4.G.A.2-1": [
-   "polygon",
-   "lines",
-   "quadfamily",
-   "bins"
-  ],
-  "4.G.A.2-2": [
-   "triangle",
-   "angle",
-   "polygon",
-   "bins"
-  ],
-  "4.MD.A.1-2": [
-   "unitchain",
-   "gallon",
-   "ruler",
-   "table"
-  ],
-  "4.MD.A.1-3": [
-   "unitchain",
-   "unitsteps",
-   "table",
-   "doubleline"
-  ],
-  "4.MD.A.2-1": [
-   "wordproblem",
-   "tape",
-   "doubleline",
-   "table"
-  ],
-  "4.MD.A.2-3": [
-   "numberline",
-   "ruler",
-   "doubleline"
-  ],
-  "4.MD.C.5-2": [
-   "angle",
-   "turn",
-   "circle"
-  ],
-  "4.MD.C.5-3": [
-   "angle",
-   "turn",
-   "circle"
-  ],
-  "4.NBT.A.1-1": [
-   "pvshift",
-   "pvchart",
-   "blocks"
-  ],
-  "4.NBT.A.1-2": [
-   "pvshift",
-   "pvchart",
-   "blocks"
-  ],
-  "4.NBT.B.5-1": [
-   "areamodel",
-   "partials",
-   "column",
-   "blocks"
-  ],
-  "4.NBT.B.6-2": [
-   "areamodel",
-   "longdiv",
-   "share"
-  ],
-  "4.NF.A.1-1": [
-   "fracscale",
-   "fractionwall",
-   "bars"
-  ],
-  "4.NF.A.2-2": [
-   "numberline",
-   "bars",
-   "fractionwall",
-   "comparesign"
-  ],
-  "4.OA.A.1-1": [
-   "tape",
-   "groups",
-   "grid"
-  ],
-  "4.OA.A.1-2": [
-   "tape",
-   "groups",
-   "balance"
-  ],
-  "4.OA.A.2-1": [
-   "tape",
-   "groups",
-   "wordproblem"
-  ],
-  "4.OA.A.2-2": [
-   "tape",
-   "share",
-   "wordproblem"
-  ],
-  "4.OA.A.2-3": [
-   "tape",
-   "numberline",
-   "wordproblem"
-  ],
-  "4.OA.A.3-1": [
-   "wordproblem",
-   "tape",
-   "strategy",
-   "estimate"
-  ],
-  "4.OA.B.4-1": [
-   "factorpairs",
-   "grid",
-   "factortree"
-  ],
-  "4.OA.B.4-2": [
-   "factorpairs",
-   "hundredchart",
-   "timestable",
-   "divisible"
-  ],
-  "4.OA.B.4-3": [
-   "sieve",
-   "factorpairs",
-   "grid",
-   "factortree"
-  ],
-  "4.OA.C.5-1": [
-   "pattern",
-   "sequence",
-   "machine",
-   "table"
-  ],
-  "5.G.A.2-1": [
-   "coordgrid",
-   "quadrants",
-   "table"
-  ],
-  "5.G.B.3-2": [
-   "quadfamily",
-   "polygon",
-   "nested"
-  ],
-  "5.MD.A.1-2": [
-   "unitchain",
-   "gallon",
-   "table"
-  ],
-  "5.MD.B.2-2": [
-   "dotplot",
-   "table",
-   "fracadd"
-  ],
-  "5.NBT.A.1-1": [
-   "pvshift",
-   "pvchart",
-   "hundredths"
-  ],
-  "5.NBT.A.1-2": [
-   "pvshift",
-   "pvchart",
-   "hundredths"
-  ],
-  "5.NBT.A.4-1": [
-   "zoomline",
-   "roundhill",
-   "numberline"
-  ],
-  "5.NBT.B.7-2": [
-   "grid",
-   "hundredths",
-   "areamodel",
-   "pvshift"
-  ],
-  "5.NBT.B.7-4": [
-   "hundredths",
-   "grid",
-   "areamodel",
-   "strategy"
-  ],
-  "5.NF.A.2-2": [
-   "numberline",
-   "bars",
-   "fractionwall"
-  ],
-  "5.NF.B.3-1": [
-   "share",
-   "bars",
-   "numberline"
-  ],
-  "5.NF.B.3-2": [
-   "share",
-   "bars",
-   "tape"
-  ],
-  "5.NF.B.4-3": [
-   "fracarea",
-   "areamodel",
-   "grid"
-  ],
-  "5.OA.A.2-1": [
-   "simplify",
-   "tree",
-   "exprparts"
-  ],
-  "5.OA.A.2-2": [
-   "simplify",
-   "tree",
-   "tape"
-  ],
-  "7.RP.A.3-2": [
-   "percentbar",
-   "receipt",
-   "interest",
-   "proportion"
-  ],
-  "8.G.A.5-1": [
-   "triangle",
-   "angle",
-   "polyangles"
-  ],
-  "G-GPE.A.1-1": [
-   "circleeq",
-   "circle",
-   "distance"
-  ],
-  "G-GPE.A.1-2": [
-   "circleeq",
-   "completesquare",
-   "circle"
-  ],
-  "GA-1-PAR.3.2-2": [
-   "hundredchart",
-   "numberline",
-   "pattern",
-   "numberpath"
-  ],
-  "GA-2-GSR.7.2-1": [
-   "mirror",
-   "polygon",
-   "patternblocks"
-  ],
-  "GA-2-PAR.4.1-1": [
-   "pattern",
-   "numberline",
-   "hundredchart",
-   "sequence"
-  ],
-  "GA-3-PAR.3.4-1": [
-   "balance",
-   "grid",
-   "counters"
-  ],
-  "GA-K-PAR.6.1-2": [
-   "pattern",
-   "pictures",
-   "polygon"
-  ],
-  "GA-K-PAR.6.2-1": [
-   "timeline",
-   "clock",
-   "calendar"
-  ],
-  "K.CC.A.1-1": [
-   "numberpath",
-   "counters",
-   "hundredchart",
-   "hands"
-  ],
-  "K.CC.A.1-3": [
-   "hundredchart",
-   "blocks",
-   "numberpath"
-  ],
-  "K.CC.A.3-1": [
-   "numberpath",
-   "counters",
-   "numberwords",
-   "hands"
-  ],
-  "K.CC.A.3-2": [
-   "numberpath",
-   "counters",
-   "numberwords",
-   "hands"
-  ],
-  "K.CC.A.3-3": [
-   "counters",
-   "pairs",
-   "dice",
-   "hands"
-  ],
-  "K.CC.B.5-1": [
-   "counters",
-   "pictures",
-   "numberpath"
-  ],
-  "K.CC.B.5-2": [
-   "counters",
-   "pictures",
-   "numberpath"
-  ],
-  "K.CC.C.6-1": [
-   "counters",
-   "towers",
-   "comparesign"
-  ],
-  "K.CC.C.6-2": [
-   "counters",
-   "towers",
-   "comparesign"
-  ],
-  "K.CC.C.6-3": [
-   "counters",
-   "towers",
-   "comparesign"
-  ],
-  "K.CC.C.7-1": [
-   "numberpath",
-   "numberline",
-   "comparesign",
-   "towers"
-  ],
-  "K.CC.C.7-2": [
-   "counters",
-   "towers",
-   "comparesign"
-  ],
-  "K.G.B.6-1": [
-   "patternblocks",
-   "polygon",
-   "geoboard"
-  ],
-  "K.G.B.6-2": [
-   "patternblocks",
-   "polygon",
-   "geoboard"
-  ],
-  "K.MD.A.1-1": [
-   "lengths",
-   "scale",
-   "towers",
-   "bins"
-  ],
-  "K.MD.A.1-2": [
-   "lengths",
-   "scale",
-   "towers",
-   "bins"
-  ],
-  "K.MD.B.3-1": [
-   "bins",
-   "pictures",
-   "tally"
-  ],
-  "K.MD.B.3-2": [
-   "tally",
-   "bins",
-   "graph",
-   "counters"
-  ],
-  "K.MD.B.3-3": [
-   "tally",
-   "bins",
-   "graph",
-   "counters"
-  ],
-  "K.NBT.A.1-1": [
-   "counters",
-   "towers",
-   "blocks"
-  ],
-  "K.NBT.A.1-2": [
-   "bond",
-   "counters",
-   "towers",
-   "expanded"
-  ],
-  "K.NBT.A.1-3": [
-   "counters",
-   "towers",
-   "blocks"
-  ],
-  "K.OA.A.1-3": [
-   "counters",
-   "bond",
-   "numberpath",
-   "hands"
-  ],
-  "K.OA.A.3-3": [
-   "bond",
-   "counters",
-   "hands"
-  ],
-  "K.OA.A.4-1": [
-   "counters",
-   "beads",
-   "bond",
-   "hands"
-  ],
-  "K.OA.A.4-2": [
-   "counters",
-   "beads",
-   "bond",
-   "hands"
-  ],
-  "K.OA.A.5-1": [
-   "hands",
-   "counters",
-   "bond",
-   "dice"
-  ],
-  "L.1.1-3": [
-   "agreement",
-   "verbforms",
-   "text"
-  ],
-  "L.1.1-7": [
-   "combine",
-   "wordjobs",
-   "transitions"
-  ],
-  "L.1.2-1": [
-   "proofread",
-   "nounkinds",
-   "text"
-  ],
-  "L.1.5-1": [
-   "bins",
-   "wordcard",
-   "pairs"
-  ],
-  "L.1.5-2": [
-   "frayer",
-   "wordcard",
-   "bins"
-  ],
-  "L.1.5-3": [
-   "web",
-   "wordcard",
-   "picturerow"
-  ],
-  "L.1.6-1": [
-   "combine",
-   "wordcard",
-   "text"
-  ],
-  "L.2.2-1": [
-   "proofread",
-   "nounkinds",
-   "text"
-  ],
-  "L.2.2-5": [
-   "dictionary",
-   "abcorder",
-   "spellchange"
-  ],
-  "L.2.4-5": [
-   "dictionary",
-   "abcorder",
-   "contents"
-  ],
-  "L.2.5-1": [
-   "web",
-   "wordcard",
-   "frayer"
-  ],
-  "L.2.6-1": [
-   "wordcard",
-   "shades",
-   "text"
-  ],
-  "L.3.2-1": [
-   "proofread",
-   "text",
-   "book"
-  ],
-  "L.3.2-6": [
-   "dictionary",
-   "abcorder",
-   "spellchange"
-  ],
-  "L.3.5-2": [
-   "web",
-   "wordcard",
-   "frayer"
-  ],
-  "L.4.2-1": [
-   "proofread",
-   "nounkinds",
-   "text"
-  ],
-  "L.4.3-2": [
-   "sentencekinds",
-   "commas",
-   "proofread"
-  ],
-  "L.4.4-3": [
-   "dictionary",
-   "wordcard",
-   "abcorder"
-  ],
-  "L.5.1-5": [
-   "parallel",
-   "combine",
-   "wordjobs"
-  ],
-  "L.5.2-4": [
-   "proofread",
-   "citation",
-   "text"
-  ],
-  "L.5.3-2": [
-   "register",
-   "twotexts",
-   "bubbles"
-  ],
-  "L.5.4-1": [
-   "contextclue",
-   "wordcard",
-   "dictionary"
-  ],
-  "L.5.4-3": [
-   "dictionary",
-   "wordcard",
-   "abcorder"
-  ],
-  "L.K.1-4": [
-   "fivew",
-   "sentencekinds",
-   "evidence"
-  ],
-  "L.K.1-5": [
-   "scene",
-   "wordjobs",
-   "phrases"
-  ],
-  "L.K.2-1": [
-   "sentencecheck",
-   "proofread",
-   "text"
-  ],
-  "L.K.4-1": [
-   "multimeaning",
-   "wordcard",
-   "picturerow"
-  ],
-  "L.K.5-1": [
-   "bins",
-   "picturerow",
-   "pairs"
-  ],
-  "L.K.5-3": [
-   "web",
-   "wordcard",
-   "picturerow"
-  ],
-  "L.K.5-4": [
-   "shades",
-   "wordcard",
-   "pairs"
-  ],
-  "L.K.6-1": [
-   "wordcard",
-   "text",
-   "frayer"
-  ],
-  "RF.1.1-1": [
-   "sentencecheck",
-   "proofread",
-   "text"
-  ],
-  "RF.1.2-1": [
-   "vowelsound",
-   "soundboxes",
-   "bins"
-  ],
-  "RF.1.3-2": [
-   "blend",
-   "soundboxes",
-   "tiles"
-  ],
-  "RF.1.3-7": [
-   "flashcard",
-   "soundspell",
-   "wordcard"
-  ],
-  "RF.1.4-3": [
-   "fixup",
-   "contextclue",
-   "text"
-  ],
-  "RF.2.3-1": [
-   "vowelsound",
-   "soundboxes",
-   "bins"
-  ],
-  "RF.2.3-6": [
-   "flashcard",
-   "soundspell",
-   "wordcard"
-  ],
-  "RF.2.4-3": [
-   "fixup",
-   "contextclue",
-   "text"
-  ],
-  "RF.3.3-3": [
-   "syllables",
-   "syllabletypes",
-   "wordparts"
-  ],
-  "RF.3.3-4": [
-   "flashcard",
-   "soundspell",
-   "wordcard"
-  ],
-  "RF.3.4-2": [
-   "scoops",
-   "poem",
-   "text"
-  ],
-  "RF.3.4-3": [
-   "fixup",
-   "contextclue",
-   "text"
-  ],
-  "RF.4.4-3": [
-   "fixup",
-   "contextclue",
-   "text"
-  ],
-  "RF.5.4-3": [
-   "fixup",
-   "contextclue",
-   "text"
-  ],
-  "RF.K.2-2": [
-   "syllables",
-   "picturerow",
-   "soundboxes"
-  ],
-  "RF.K.3-2": [
-   "vowelsound",
-   "soundboxes",
-   "wordfamily"
-  ],
-  "RF.K.3-3": [
-   "flashcard",
-   "wordcard",
-   "tiles"
-  ],
-  "RF.K.3-4": [
-   "abcorder",
-   "wordladder",
-   "tiles"
-  ],
-  "RI.1.3-1": [
-   "causeeffect",
-   "flow",
-   "tchart"
-  ],
-  "RI.3.2-2": [
-   "ideatrack",
-   "web",
-   "evidence"
-  ],
-  "RI.3.5-1": [
-   "webpage",
-   "newspaper",
-   "contents"
-  ],
-  "RI.4.2-1": [
-   "ideatrack",
-   "web",
-   "evidence"
-  ],
-  "RI.4.7-1": [
-   "diagram",
-   "timeline",
-   "graph"
-  ],
-  "RI.5.3-1": [
-   "causeeffect",
-   "flow",
-   "timeline"
-  ],
-  "RI.6.9-1": [
-   "accounts",
-   "twotexts",
-   "venn"
-  ],
-  "RI.7.9-1": [
-   "twotexts",
-   "accounts",
-   "authorpurpose"
-  ],
-  "RI.K.3-1": [
-   "causeeffect",
-   "flow",
-   "tchart"
-  ],
-  "RL.1.2-1": [
-   "storyorder",
-   "storymap",
-   "panels"
-  ],
-  "RL.1.3-1": [
-   "storymap",
-   "charactermap",
-   "panels"
-  ],
-  "RL.1.4-1": [
-   "senses",
-   "faces",
-   "text"
-  ],
-  "RL.2.2-1": [
-   "storymap",
-   "storyorder",
-   "theme"
-  ],
-  "RL.2.4-1": [
-   "poem",
-   "wordfamily",
-   "syllables"
-  ],
-  "RL.3.2-1": [
-   "storymap",
-   "storyorder",
-   "theme"
-  ],
-  "RL.3.2-2": [
-   "theme",
-   "evidence",
-   "passage"
-  ],
-  "RL.3.5-2": [
-   "storymap",
-   "plotmountain",
-   "poem"
-  ],
-  "RL.3.7-1": [
-   "page",
-   "panels",
-   "faces"
-  ],
-  "RL.3.9-1": [
-   "twotexts",
-   "theme",
-   "venn"
-  ],
-  "RL.4.3-1": [
-   "charactermap",
-   "storymap",
-   "evidence"
-  ],
-  "RL.4.4-1": [
-   "allusion",
-   "contextclue",
-   "wordcard"
-  ],
-  "RL.4.5-1": [
-   "genres",
-   "poemforms",
-   "script"
-  ],
-  "RL.4.5-2": [
-   "poemforms",
-   "poem",
-   "script"
-  ],
-  "RL.4.6-1": [
-   "pointofview",
-   "twotexts",
-   "venn"
-  ],
-  "RL.4.7-1": [
-   "adaptation",
-   "twoversions",
-   "panels"
-  ],
-  "RL.4.9-1": [
-   "twotexts",
-   "theme",
-   "venn"
-  ],
-  "RL.5.2-1": [
-   "theme",
-   "changearc",
-   "charactermap"
-  ],
-  "RL.5.4-1": [
-   "figuretypes",
-   "figure",
-   "contextclue"
-  ],
-  "RL.5.7-1": [
-   "panels",
-   "page",
-   "adaptation"
-  ],
-  "RL.5.9-1": [
-   "twotexts",
-   "genres",
-   "theme"
-  ],
-  "RL.K.2-1": [
-   "storyorder",
-   "storymap",
-   "panels"
-  ],
-  "RL.K.5-1": [
-   "genres",
-   "poem",
-   "book"
-  ],
-  "S-ID.A.2-2": [
-   "boxplot",
-   "doublebar",
-   "dotplot"
-  ],
-  "W.1.2-2": [
-   "endings",
-   "paragraph",
-   "essay"
-  ],
-  "W.1.3-2": [
-   "transitions",
-   "panels",
-   "storyorder"
-  ],
-  "W.1.3-3": [
-   "endings",
-   "storymap",
-   "panels"
-  ],
-  "W.1.6-1": [
-   "keyboard",
-   "email",
-   "webpage"
-  ],
-  "W.2.3-3": [
-   "transitions",
-   "endings",
-   "panels"
-  ],
-  "W.2.6-1": [
-   "keyboard",
-   "email",
-   "webpage"
-  ],
-  "W.3.3-1": [
-   "leads",
-   "storymap",
-   "panels"
-  ],
-  "W.3.3-3": [
-   "transitions",
-   "storyorder",
-   "panels"
-  ],
-  "W.3.3-4": [
-   "endings",
-   "storymap",
-   "panels"
-  ],
-  "W.4.3-1": [
-   "leads",
-   "storymap",
-   "panels"
-  ],
-  "W.5.1-3": [
-   "transitions",
-   "combine",
-   "clauses"
-  ],
-  "W.5.3-1": [
-   "leads",
-   "storymap",
-   "panels"
-  ],
-  "W.5.3-2": [
-   "dialogue",
-   "showtell",
-   "bubbles"
-  ],
-  "W.8.6-1": [
-   "keyboard",
-   "webpage",
-   "citation"
-  ],
-  "W.K.2-1": [
-   "web",
-   "paragraph",
-   "panels"
-  ],
-  "W.K.3-1": [
-   "panels",
-   "storyorder",
-   "storymap"
-  ],
-  "W.K.6-1": [
-   "keyboard",
-   "email",
-   "webpage"
-  ],
-  "6.RP.A.3-3": [
-   "proportion",
-   "doubleline",
-   "ratiounits",
-   "table"
-  ]
+  "1.G.A.1-2": ["sticks"],
+  "1.G.A.2-1": ["patternblocks", "polygon", "geoboard"],
+  "1.G.A.2-2": ["solid", "flatsolid", "net", "solidstack"],
+  "1.G.A.3-1": ["geoboard", "pie"],
+  "1.G.A.3-2": ["pie", "bars", "patternblocks", "share"],
+  "1.G.A.3-3": ["pictures", "pie", "bars"],
+  "1.MD.A.1-2": ["lengths", "ruler", "towers", "numberline"],
+  "1.MD.A.2-1": ["unitline"],
+  "1.MD.A.2-2": ["unitline"],
+  "1.MD.A.2-3": ["unitline"],
+  "1.MD.C.4-1": ["bins", "graph", "tally", "table"],
+  "1.MD.C.4-2": ["tally", "graph", "bins", "counters", "pictures"],
+  "1.MD.C.4-3": ["matchrows"],
+  "1.NBT.A.1-1": ["hundredchart", "numberpath", "numberline"],
+  "1.NBT.A.1-2": ["hundredchart", "numberwords", "blocks", "expanded"],
+  "1.NBT.A.1-3": ["counters", "blocks", "hundredchart"],
+  "1.NBT.B.2-1": ["blocks", "pvchart", "abacus", "column", "expanded"],
+  "1.NBT.B.2-2": ["expanded", "blocks", "pvchart", "abacus", "column"],
+  "1.NBT.B.2-3": ["blocks", "pvchart", "abacus", "column", "expanded"],
+  "1.NBT.B.2-4": ["expanded", "blocks", "pvchart"],
+  "1.NBT.B.3-1": ["blockspair"],
+  "1.NBT.C.4-1": ["blocks", "column", "pvchart", "abacus", "expanded"],
+  "1.NBT.C.4-2": ["blocks", "hundredchart", "strategy", "numberline", "column"],
+  "1.NBT.C.4-3": ["blocks", "counters", "column", "strategy"],
+  "1.NBT.C.4-4": ["blocks", "strategy", "numberline"],
+  "1.NBT.C.5-1": ["hundredchart", "blocks", "numberline"],
+  "1.NBT.C.5-2": ["hundredchart", "blocks", "numberline"],
+  "1.NBT.C.6-1": ["blocks", "hundredchart", "numberline"],
+  "1.NBT.C.6-2": ["blocks", "pvchart", "abacus", "column", "expanded"],
+  "1.OA.A.1-1": ["pictures", "tape", "counters", "bond", "numberline"],
+  "1.OA.A.1-2": ["tape", "numberpath", "counters", "bond", "numberline"],
+  "1.OA.A.1-3": ["tape", "towers", "counters", "numberline", "matchrows"],
+  "1.OA.A.1-4": ["bond", "tape", "counters", "balance"],
+  "1.OA.A.2-1": ["pictures", "counters", "bond", "numberline", "numberpath"],
+  "1.OA.A.2-2": ["strategy", "counters", "bond", "beads", "towers"],
+  "1.OA.B.3-1": ["properties", "counters", "bond", "numberline", "tape"],
+  "1.OA.B.3-2": ["towers"],
+  "1.OA.B.3-3": ["countboard"],
+  "1.OA.B.4-1": ["factfamily", "bond", "numberline", "counters", "tape", "numberpath"],
+  "1.OA.B.4-2": ["tape"],
+  "1.OA.C.5-1": ["numberpath", "numberline", "counters", "hands"],
+  "1.OA.C.5-2": ["numberpath", "numberline", "counters", "hands"],
+  "1.OA.C.6-1": ["counters", "bond", "numberline", "numberpath", "tape"],
+  "1.OA.C.6-2": ["counters"],
+  "1.OA.C.6-3": ["matchrows"],
+  "1.OA.C.6-4": ["numberpath", "counters", "bond", "numberline", "tape"],
+  "1.OA.D.7-1": ["balance", "counters", "bond"],
+  "1.OA.D.7-2": ["balance", "counters", "bond"],
+  "1.OA.D.7-3": ["balance", "counters", "bond"],
+  "1.OA.D.8-1": ["balance", "numberpath"],
+  "1.OA.D.8-2": ["tape", "counters", "bond", "numberline", "numberpath"],
+  "2.G.A.1-1": ["polygon", "nested", "bins"],
+  "2.G.A.1-2": ["polygon", "geoboard", "solid", "solidstack"],
+  "2.G.A.2-1": ["grid", "shape", "geoboard"],
+  "2.G.A.2-2": ["grid", "shape", "counters"],
+  "2.G.A.3-1": ["pie", "bars", "patternblocks", "share"],
+  "2.G.A.3-4": ["geoboard"],
+  "2.MD.A.1-1": ["lengths", "ruler", "towers", "numberline"],
+  "2.MD.A.2-1": ["doubleline"],
+  "2.MD.A.2-2": ["benchmark", "unitline", "doubleline"],
+  "2.MD.A.3-2": ["benchmark", "ruler"],
+  "2.MD.A.4-1": ["lengths", "ruler", "towers", "numberline"],
+  "2.MD.A.4-2": ["lengths", "ruler", "towers", "numberline"],
+  "2.MD.B.5-1": ["wordproblem", "numberline", "ruler", "lengths", "towers"],
+  "2.MD.B.5-2": ["numberline", "ruler", "lengths", "towers", "wordproblem"],
+  "2.MD.B.6-1": ["numberline", "ruler", "numberpath"],
+  "2.MD.B.6-2": ["numberline", "strategy", "numberpath"],
+  "2.MD.C.7-2": ["clock", "panels", "numberline", "timeline"],
+  "2.MD.D.10-1": ["graph", "pictograph", "tally"],
+  "2.MD.D.10-2": ["graph", "pictograph", "tape", "tally"],
+  "2.MD.D.9-1": ["lengths", "ruler", "towers", "numberline"],
+  "2.NBT.A.1-1": ["pvchart", "blocks", "abacus", "column", "expanded"],
+  "2.NBT.A.1-2": ["blocks", "pvchart", "abacus", "column", "expanded"],
+  "2.NBT.A.1-4": ["pvchart", "blocks", "abacus", "column", "expanded"],
+  "2.NBT.A.2-1": ["numberline", "blocks", "abacus"],
+  "2.NBT.A.2-2": ["hundredchart", "numberline", "blocks", "pattern"],
+  "2.NBT.A.3-1": ["expanded", "pvchart", "numberwords"],
+  "2.NBT.A.4-1": ["comparesign", "numberline", "blocks", "pvchart"],
+  "2.NBT.B.5-1": ["column", "blocks", "pvchart", "abacus", "expanded"],
+  "2.NBT.B.5-2": ["column", "blocks", "pvchart", "abacus", "expanded"],
+  "2.NBT.B.5-3": ["column", "counters", "bond", "numberline", "numberpath"],
+  "2.NBT.B.6-1": ["blocks", "pvchart", "abacus", "column", "expanded"],
+  "2.NBT.B.6-2": ["strategy", "properties", "blocks"],
+  "2.NBT.B.7-1": ["column", "blocks", "pvchart", "abacus", "expanded"],
+  "2.NBT.B.7-2": ["blocks", "column", "pvchart", "abacus"],
+  "2.NBT.B.7-3": ["blocks", "numberline", "strategy", "column", "pvchart"],
+  "2.NBT.B.8-1": ["blocks", "pvchart", "abacus", "column", "expanded"],
+  "2.NBT.B.8-2": ["blocks", "pvchart", "abacus", "column", "expanded"],
+  "2.NBT.B.9-1": ["strategy", "blocks"],
+  "2.OA.A.1-1": ["tape", "wordproblem", "bond", "numberline"],
+  "2.OA.A.1-2": ["wordproblem", "tape", "numberline", "strategy"],
+  "2.OA.A.1-3": ["tape", "wordproblem", "bond"],
+  "2.OA.A.1-4": ["tape", "bond", "balance", "wordproblem"],
+  "2.OA.B.2-1": ["strategy", "beads", "counters", "bond"],
+  "2.OA.C.4-1": ["grid", "groups", "counters"],
+  "2.OA.C.4-2": ["grid", "groups", "counters"],
+  "3.G.A.1-1": ["polygon", "quadfamily", "venn"],
+  "3.G.A.1-2": ["polygon", "quadfamily", "geoboard"],
+  "3.G.A.2-1": ["geoboard"],
+  "3.G.A.2-2": ["pie", "patternblocks", "bars", "fractionwall", "numberline"],
+  "3.MD.A.1-3": ["elapsed", "numberline", "clock"],
+  "3.MD.A.2-1": ["beaker", "scale", "benchmark", "estimate"],
+  "3.MD.A.2-2": ["beaker", "scale", "tape", "wordproblem"],
+  "3.MD.B.3-3": ["graph", "pictograph", "tape"],
+  "3.MD.B.4-1": ["ruler", "dotplot", "numberline"],
+  "3.MD.B.4-2": ["bars", "dotplot"],
+  "3.MD.C.5-2": ["cover"],
+  "3.MD.C.7-1": ["grid", "shape", "areamodel", "partials", "rectparts"],
+  "3.MD.C.7-2": ["wordproblem", "shape", "grid", "areamodel", "partials"],
+  "3.MD.C.7-3": ["areamodel", "grid", "rectparts"],
+  "3.MD.C.7-4": ["rectparts", "shape", "areacut"],
+  "3.MD.D.8-2": ["polygon", "tape"],
+  "3.MD.D.8-3": ["rectparts", "shape", "perimeter"],
+  "3.NBT.A.1-1": ["roundhill", "numberline", "pvchart"],
+  "3.NBT.A.1-3": ["numberline", "roundhill", "pvchart"],
+  "3.NBT.A.2-1": ["column", "pvchart", "blocks", "abacus", "expanded"],
+  "3.NBT.A.2-2": ["column", "pvchart", "blocks", "abacus", "expanded"],
+  "3.NBT.A.2-3": ["column", "counters", "bond", "numberline", "numberpath"],
+  "3.NBT.A.3-1": ["blocks", "pvshift", "groups", "grid"],
+  "3.NBT.A.3-2": ["blocks", "pvshift", "groups", "grid", "pvchart"],
+  "3.NF.A.1-1": ["pie", "bars", "fractionwall", "numberline", "comparesign"],
+  "3.NF.A.1-3": ["tape"],
+  "3.NF.A.2-1": ["numberline", "bars", "fractionwall"],
+  "3.NF.A.2-2": ["numberline", "bars", "fractionwall"],
+  "3.NF.A.2-3": ["numberline", "mixed", "bars"],
+  "3.NF.A.3-1": ["fractionwall", "fracscale", "bars"],
+  "3.NF.A.3-4": ["bars", "fractionwall", "comparesign", "numberline"],
+  "3.OA.A.1-2": ["counters", "groups", "grid"],
+  "3.OA.A.1-3": ["counters", "grid", "groups", "timestable", "factfamily"],
+  "3.OA.A.2-1": ["share", "groups", "grid"],
+  "3.OA.A.2-2": ["groups", "share", "grid", "numberline", "pictures"],
+  "3.OA.A.3-1": ["groups", "tape", "wordproblem", "grid"],
+  "3.OA.A.3-2": ["grid", "shape", "wordproblem"],
+  "3.OA.A.3-3": ["tape", "ruler", "wordproblem", "numberline"],
+  "3.OA.A.3-4": ["tape", "groups", "wordproblem", "factfamily"],
+  "3.OA.A.4-1": ["factfamily", "grid", "timestable", "groups"],
+  "3.OA.A.4-2": ["factfamily", "share", "grid", "timestable", "groups"],
+  "3.OA.B.5-1": ["grid", "properties", "areamodel"],
+  "3.OA.B.5-3": ["grid", "areamodel", "properties"],
+  "3.OA.B.6-1": ["factfamily", "share", "grid", "timestable"],
+  "3.OA.B.6-2": ["factfamily", "share", "grid", "counters"],
+  "3.OA.C.7-1": ["counters", "hundredchart", "groups", "grid", "timestable"],
+  "3.OA.C.7-2": ["grid", "timestable", "groups", "strategy"],
+  "3.OA.C.7-3": ["timestable", "grid", "groups"],
+  "3.OA.C.7-4": ["factfamily", "timestable", "share"],
+  "3.OA.D.8-1": ["wordproblem", "tape", "strategy"],
+  "3.OA.D.8-2": ["tape", "wordproblem", "balance", "equation"],
+  "3.OA.D.8-3": ["estimate", "roundhill", "strategy"],
+  "3.OA.D.9-1": ["timestable", "hundredchart", "pattern"],
+  "3.OA.D.9-2": ["alwaysnever", "timestable", "oddeven", "pattern", "groups"],
+  "4.G.A.1-1": ["linekinds"],
+  "4.G.A.1-3": ["coordgrid", "lines"],
+  "4.G.A.2-1": ["polygon", "lines", "quadfamily", "bins", "coordgrid"],
+  "4.G.A.2-2": ["triangle", "angle", "polygon", "bins"],
+  "4.G.A.3-1": ["symlines"],
+  "4.G.A.3-2": ["symlines"],
+  "4.MD.A.1-1": ["doubleline", "unitsteps", "unitchain", "table"],
+  "4.MD.A.1-2": ["unitchain", "gallon", "ruler", "table"],
+  "4.MD.A.1-3": ["unitchain", "unitsteps", "table", "doubleline"],
+  "4.MD.A.2-1": ["wordproblem", "tape", "doubleline", "table"],
+  "4.MD.A.2-2": ["tape"],
+  "4.MD.A.2-3": ["numberline", "ruler", "doubleline", "elapsed"],
+  "4.MD.A.3-1": ["grid", "perimeter"],
+  "4.MD.A.3-2": ["grid"],
+  "4.MD.C.5-1": ["anglecompare"],
+  "4.MD.C.5-2": ["angle", "turn", "circle"],
+  "4.MD.C.5-3": ["angle", "turn", "circle"],
+  "4.NBT.A.1-1": ["pvshift", "pvchart", "blocks"],
+  "4.NBT.A.1-2": ["pvshift", "pvchart", "blocks"],
+  "4.NBT.B.4-1": ["column", "blocks", "pvchart", "abacus", "expanded"],
+  "4.NBT.B.4-2": ["column", "blocks", "pvchart", "abacus", "expanded"],
+  "4.NBT.B.5-1": ["areamodel", "partials", "column", "blocks"],
+  "4.NBT.B.5-2": ["areamodel", "shape", "grid", "partials", "rectparts"],
+  "4.NBT.B.5-3": ["partials", "areamodel", "shape", "grid", "rectparts"],
+  "4.NBT.B.6-2": ["areamodel", "longdiv", "share", "partials"],
+  "4.NF.A.1-1": ["fracscale", "fractionwall", "bars"],
+  "4.NF.A.2-1": ["comparesign", "bars"],
+  "4.NF.A.2-2": ["numberline", "bars", "fractionwall", "comparesign"],
+  "4.NF.A.2-3": ["pie", "bars", "fractionwall", "numberline", "comparesign"],
+  "4.NF.B.3-1": ["bars", "fracadd", "numberline", "fractionwall"],
+  "4.NF.B.3-2": ["numberline", "fracadd", "bars", "fractionwall"],
+  "4.NF.B.3-4": ["numberline", "bars", "pie", "fractionwall", "comparesign"],
+  "4.NF.B.4-2": ["bars", "mixed", "fracset", "fracarea"],
+  "4.NF.B.4-3": ["mixed"],
+  "4.NF.C.5-1": ["fracscale", "hundredths"],
+  "4.NF.C.5-2": ["hundredths", "zoomline", "pvshift", "numberline", "pvchart"],
+  "4.NF.C.6-1": ["hundredths", "pvchart", "zoomline", "pvshift", "numberline"],
+  "4.NF.C.6-2": ["numberline", "zoomline", "hundredths", "pvshift", "pvchart"],
+  "4.NF.C.7-1": ["comparesign", "hundredths", "zoomline", "pvshift", "numberline"],
+  "4.NF.C.7-2": ["pie", "comparesign", "bars", "fractionwall", "numberline"],
+  "4.OA.A.1-1": ["tape", "groups", "grid"],
+  "4.OA.A.1-2": ["tape", "groups", "balance"],
+  "4.OA.A.2-1": ["tape", "groups", "wordproblem"],
+  "4.OA.A.2-2": ["tape", "share", "wordproblem"],
+  "4.OA.A.2-3": ["tape", "numberline", "wordproblem"],
+  "4.OA.A.3-1": ["wordproblem", "tape", "strategy", "estimate"],
+  "4.OA.B.4-1": ["factorpairs", "grid", "factortree"],
+  "4.OA.B.4-2": ["factorpairs", "hundredchart", "timestable", "divisible"],
+  "4.OA.B.4-3": ["sieve", "factorpairs", "grid", "factortree"],
+  "4.OA.C.5-1": ["pattern", "sequence", "machine", "table", "numberline"],
+  "4.OA.C.5-2": ["sequence", "hundredchart", "pattern", "machine", "table"],
+  "4.OA.C.5-3": ["machine", "pattern", "sequence", "table", "hundredchart"],
+  "5.G.A.2-1": ["coordgrid", "quadrants", "table"],
+  "5.G.B.3-2": ["quadfamily", "polygon", "nested"],
+  "5.G.B.4-2": ["nested"],
+  "5.MD.A.1-2": ["unitchain", "gallon", "table", "doubleline"],
+  "5.MD.B.2-2": ["dotplot", "table", "fracadd", "bars"],
+  "5.MD.C.5-1": ["solid", "formula", "net", "slice"],
+  "5.MD.C.5-2": ["solid", "formula", "net", "slice"],
+  "5.MD.C.5-3": ["twobox"],
+  "5.NBT.A.1-1": ["pvshift", "pvchart", "hundredths", "expanded"],
+  "5.NBT.A.1-2": ["pvshift", "pvchart", "hundredths"],
+  "5.NBT.A.2-2": ["pvshift", "hundredths", "zoomline", "numberline", "pvchart"],
+  "5.NBT.A.2-3": ["powers", "pvshift", "pvchart"],
+  "5.NBT.A.3-1": ["expanded"],
+  "5.NBT.A.3-2": ["comparesign", "hundredths", "zoomline", "pvshift", "numberline"],
+  "5.NBT.A.4-1": ["zoomline", "roundhill", "numberline"],
+  "5.NBT.A.4-2": ["zoomline", "hundredths", "pvshift", "numberline", "pvchart"],
+  "5.NBT.B.6-2": ["areamodel", "shape", "grid", "partials", "rectparts"],
+  "5.NBT.B.7-1": ["partials"],
+  "5.NBT.B.7-2": ["grid", "hundredths", "areamodel", "pvshift", "fracarea"],
+  "5.NBT.B.7-3": ["numberline", "hundredths", "zoomline", "pvshift", "pvchart"],
+  "5.NBT.B.7-4": ["hundredths", "grid", "areamodel", "strategy", "fracarea"],
+  "5.NF.A.2-2": ["numberline", "bars", "fractionwall"],
+  "5.NF.B.3-1": ["share", "bars", "numberline"],
+  "5.NF.B.3-2": ["share", "bars", "tape"],
+  "5.NF.B.4-3": ["fracarea", "areamodel", "grid"],
+  "5.NF.B.5-1": ["tape"],
+  "5.NF.B.5-2": ["comparesign", "fracset"],
+  "5.NF.B.6-2": ["fracarea"],
+  "5.NF.B.7-1": ["bars", "fracdivide", "numberline"],
+  "5.OA.A.1-2": ["simplify", "formula", "equation"],
+  "5.OA.A.2-1": ["simplify", "tree", "exprparts", "tape"],
+  "5.OA.A.2-2": ["simplify", "tree", "tape"],
+  "5.OA.B.3-2": ["coordgrid", "ratioplot", "doubleline", "table"],
+  "6.EE.A.1-1": ["powers"],
+  "6.EE.A.1-2": ["simplify", "powers"],
+  "6.EE.A.2-1": ["wordmath"],
+  "6.EE.A.3-1": ["distribute"],
+  "6.EE.A.4-2": ["distribute"],
+  "6.EE.B.5-1": ["checksolution"],
+  "6.EE.B.5-2": ["checksolution"],
+  "6.EE.B.6-2": ["machine"],
+  "6.EE.B.7-1": ["balance", "equation", "algebratiles", "formula", "tape"],
+  "6.EE.B.7-2": ["tape", "equation", "balance", "algebratiles", "formula"],
+  "6.EE.B.7-3": ["tape", "equation", "counters", "bond", "numberline"],
+  "6.EE.B.8-1": ["pairs"],
+  "6.EE.B.8-2": ["numberline", "checksolution", "equation"],
+  "6.EE.C.9-1": ["machine"],
+  "6.EE.C.9-3": ["coordgrid"],
+  "6.G.A.1-1": ["areacut"],
+  "6.G.A.1-2": ["coordgrid", "areacut"],
+  "6.G.A.1-3": ["coordgrid", "areacut"],
+  "6.G.A.2-2": ["formula"],
+  "6.G.A.3-1": ["coordgrid", "parabola", "quadbox"],
+  "6.G.A.3-2": ["coordgrid", "distance", "righttriangle"],
+  "6.G.A.4-1": ["cubenet", "net"],
+  "6.G.A.4-2": ["solid", "net", "formula"],
+  "6.NS.A.1-1": ["fracdivide"],
+  "6.NS.A.1-3": ["fracdivide"],
+  "6.NS.B.2-2": ["partials"],
+  "6.NS.B.3-1": ["partials"],
+  "6.NS.B.3-2": ["partials"],
+  "6.NS.B.3-3": ["longdiv"],
+  "6.NS.B.4-3": ["commonfactors", "distribute", "sieve", "factortree"],
+  "6.NS.C.5-1": ["thermometer", "numberline"],
+  "6.NS.C.5-2": ["thermometer", "numberline", "zeropairs", "nested", "wordproblem"],
+  "6.NS.C.6-1": ["absvalue"],
+  "6.NS.C.6-3": ["numberline"],
+  "6.NS.C.7-1": ["comparesign", "numberline"],
+  "6.NS.C.7-2": ["thermometer"],
+  "6.NS.C.7-4": ["numberline", "absvalue", "zeropairs"],
+  "6.NS.C.8-1": ["coordgrid", "quadrants", "unitcircle"],
+  "6.NS.C.8-2": ["coordgrid", "distance", "righttriangle"],
+  "6.RP.A.1-1": ["pictures"],
+  "6.RP.A.1-2": ["pictures"],
+  "6.RP.A.1-3": ["tape", "doubleline", "proportion", "table", "journey"],
+  "6.RP.A.2-1": ["doubleline", "journey", "table"],
+  "6.RP.A.2-2": ["tape", "doubleline", "proportion", "table", "journey"],
+  "6.RP.A.3-2": ["coordgrid", "ratioplot", "doubleline", "table"],
+  "6.RP.A.3-3": ["proportion", "doubleline", "ratiounits", "table"],
+  "6.RP.A.3-5": ["doubleline", "percentbar", "hundredths", "proportion"],
+  "6.SP.A.1-2": ["dotplot", "statquestion", "datacards"],
+  "6.SP.A.2-1": ["datacards"],
+  "6.SP.A.2-2": ["datacards", "dotplot", "boxplot", "histogram"],
+  "6.SP.A.3-1": ["towers", "datacards"],
+  "6.SP.A.3-2": ["datacards", "dotplot", "boxplot", "histogram"],
+  "6.SP.A.3-3": ["towers", "datacards", "dotplot", "deviation"],
+  "6.SP.B.4-1": ["datacards", "dotplot"],
+  "6.SP.B.4-3": ["datacards", "boxplot", "dotplot"],
+  "6.SP.B.5-1": ["datacards", "pictures"],
+  "6.SP.B.5-2": ["datacards"],
+  "6.SP.B.5-3": ["datacards", "deviation", "dotplot"],
+  "6.SP.B.5-4": ["datacards", "dotplot"],
+  "7.EE.A.1-1": ["liketerms", "exprparts", "algebratiles"],
+  "7.EE.A.1-2": ["distribute"],
+  "7.EE.A.1-3": ["commonfactors", "distribute", "sieve", "factorpairs", "factortree"],
+  "7.EE.A.2-1": ["liketerms"],
+  "7.EE.A.2-2": ["distribute", "liketerms"],
+  "7.EE.B.4-1": ["equation", "balance", "algebratiles", "formula", "tape"],
+  "7.EE.B.4-2": ["equation"],
+  "7.EE.B.4-3": ["equation", "balance", "algebratiles", "formula", "tape"],
+  "7.EE.B.4-4": ["numberline"],
+  "7.G.A.1-1": ["doubleline"],
+  "7.G.A.2-1": ["trianglecheck"],
+  "7.G.A.2-2": ["triangle", "trianglecheck", "polygon", "geoboard", "bins"],
+  "7.G.A.3-1": ["slice", "solid", "net", "formula"],
+  "7.G.A.3-2": ["slice"],
+  "7.G.B.4-3": ["circlewedges", "circlemeasure"],
+  "7.G.B.5-2": ["anglepair", "equation"],
+  "7.G.B.6-1": ["compositearea"],
+  "7.G.B.6-2": ["prismbase"],
+  "7.G.B.6-3": ["solid", "net", "formula"],
+  "7.NS.A.1-2": ["numberline"],
+  "7.NS.A.1-4": ["numberline", "absvalue", "zeropairs"],
+  "7.NS.A.1-5": ["numberline"],
+  "7.NS.A.2-1": ["signs"],
+  "7.NS.A.2-4": ["repeating"],
+  "7.NS.A.3-1": ["numberline", "thermometer"],
+  "7.NS.A.3-2": ["numberline", "estimate", "roundhill"],
+  "7.RP.A.1-1": ["doubleline", "journey", "table"],
+  "7.RP.A.1-2": ["doubleline", "journey", "table", "wordproblem"],
+  "7.RP.A.2-1": ["coordgrid"],
+  "7.RP.A.2-4": ["coordgrid"],
+  "7.RP.A.3-2": ["percentbar", "receipt", "interest", "proportion"],
+  "7.SP.A.1-1": ["sample"],
+  "7.SP.A.2-1": ["proportion"],
+  "7.SP.A.2-2": ["sample", "dotplot"],
+  "7.SP.B.3-1": ["twodots"],
+  "7.SP.B.3-2": ["twodots"],
+  "7.SP.B.4-1": ["twodots"],
+  "7.SP.B.4-2": ["twodots"],
+  "7.SP.C.5-1": ["chanceline", "spinner", "bag", "outcomes", "probtree"],
+  "7.SP.C.5-2": ["chanceline", "spinner", "bag", "outcomes", "probtree"],
+  "7.SP.C.6-2": ["trials"],
+  "7.SP.C.7-1": ["dice", "spinner", "bag", "chanceline", "outcomes"],
+  "7.SP.C.7-2": ["spinner"],
+  "7.SP.C.7-3": ["graph", "trials"],
+  "7.SP.C.8-1": ["outcomes", "chanceline", "spinner", "bag", "probtree"],
+  "7.SP.C.8-2": ["tree", "outcomes", "chanceline", "spinner", "bag"],
+  "8.EE.A.1-1": ["powerrule"],
+  "8.EE.A.1-2": ["powerladder"],
+  "8.EE.A.2-1": ["powers"],
+  "8.EE.A.2-2": ["radical", "solid", "zoomline", "numberline"],
+  "8.EE.A.3-2": ["comparesign"],
+  "8.EE.B.5-1": ["coordgrid", "slope", "table"],
+  "8.EE.B.6-1": ["coordgrid", "slope", "table"],
+  "8.EE.B.6-2": ["coordgrid", "slope", "table"],
+  "8.EE.B.6-3": ["coordgrid", "slope", "table"],
+  "8.EE.C.7-2": ["equation"],
+  "8.EE.C.7-3": ["equation", "liketerms", "algebratiles"],
+  "8.EE.C.7-4": ["equation"],
+  "8.EE.C.8-1": ["system"],
+  "8.F.A.1-1": ["mapping", "functiontest", "machine"],
+  "8.F.A.1-2": ["functiontest"],
+  "8.F.A.3-1": ["coordgrid", "slope", "table"],
+  "8.F.B.4-1": ["coordgrid", "slope", "table"],
+  "8.G.A.1-2": ["angle", "transform"],
+  "8.G.A.1-3": ["linepair"],
+  "8.G.A.2-2": ["transform"],
+  "8.G.A.3-1": ["coordgrid", "transform", "mirror"],
+  "8.G.A.4-1": ["transform", "similar", "coordgrid", "mirror"],
+  "8.G.A.4-2": ["similar"],
+  "8.G.A.5-1": ["triangle", "angle", "polyangles"],
+  "8.G.A.5-2": ["transversal"],
+  "8.G.A.5-3": ["triangle", "coordgrid", "mirror", "similar"],
+  "8.G.B.6-1": ["righttriangle", "pythproof", "trisides", "coordgrid", "formula"],
+  "8.G.B.6-2": ["trisides"],
+  "8.G.B.7-2": ["boxdiagonal", "righttriangle"],
+  "8.G.B.8-1": ["distance", "coordgrid"],
+  "8.G.B.8-2": ["distance", "coordgrid"],
+  "8.G.C.9-1": ["roundsolid"],
+  "8.G.C.9-2": ["roundsolid"],
+  "8.G.C.9-3": ["roundsolid"],
+  "8.NS.A.1-1": ["numbersets", "zoomline"],
+  "8.NS.A.1-2": ["repeatfrac"],
+  "8.NS.A.2-2": ["numberline", "numbersets", "nested"],
+  "8.SP.A.1-1": ["coordgrid", "scatter", "table"],
+  "8.SP.A.1-2": ["scatter"],
+  "8.SP.A.2-1": ["coordgrid"],
+  "8.SP.A.2-2": ["coordgrid", "scatter", "table"],
+  "8.SP.A.3-1": ["formula", "coordgrid"],
+  "8.SP.A.3-2": ["coordgrid", "slope", "table", "wordproblem"],
+  "8.SP.A.4-2": ["twoway"],
+  "A-APR.A.1-1": ["distribute", "liketerms"],
+  "A-APR.A.1-2": ["quadbox", "areamodel", "algebratiles"],
+  "A-APR.B.2-1": ["polydivide"],
+  "A-APR.B.2-2": ["polydivide"],
+  "A-APR.B.3-1": ["coordgrid"],
+  "A-APR.B.3-2": ["coordgrid", "parabola", "quadbox"],
+  "A-APR.C.4-1": ["diffsquares"],
+  "A-APR.D.6-2": ["polydivide"],
+  "A-CED.A.1-1": ["equation", "numberline", "coordgrid"],
+  "A-CED.A.3-1": ["coordgrid", "numberline", "equation"],
+  "A-CED.A.3-2": ["coordgrid"],
+  "A-CED.A.4-1": ["equation"],
+  "A-REI.A.1-1": ["equation", "proof", "stepcheck"],
+  "A-REI.A.2-1": ["equation"],
+  "A-REI.A.2-2": ["coordgrid", "equation"],
+  "A-REI.B.3-1": ["equation"],
+  "A-REI.B.3-2": ["equation", "numberline", "coordgrid"],
+  "A-REI.B.4-1": ["completesquare", "equation", "parabola", "algebratiles"],
+  "A-REI.B.4-2": ["equation", "numberline"],
+  "A-REI.B.4-3": ["equation", "quadbox"],
+  "A-REI.C.5-1": ["equation"],
+  "A-REI.C.6-2": ["system", "linepair", "coordgrid"],
+  "A-REI.C.7-1": ["coordgrid", "system", "equation"],
+  "A-REI.C.7-2": ["coordgrid"],
+  "A-REI.C.8-1": ["matrix"],
+  "A-REI.C.9-1": ["matrixmath"],
+  "A-REI.D.10-1": ["coordgrid"],
+  "A-REI.D.11-1": ["coordgrid"],
+  "A-REI.D.12-2": ["halfplane"],
+  "A-REI.D.12-3": ["coordgrid", "system", "equation"],
+  "A-SSE.A.2-1": ["diffsquares"],
+  "A-SSE.A.2-2": ["quadbox"],
+  "A-SSE.B.3-1": ["parabola", "quadbox"],
+  "A-SSE.B.4-1": ["sequence"],
+  "A-SSE.B.4-2": ["sequence"],
+  "F-BF.A.1-3": ["machine", "coordgrid", "mapping", "table", "shiftgraph"],
+  "F-BF.B.3-2": ["coordgrid", "shiftgraph", "parabola"],
+  "F-BF.B.3-3": ["coordgrid"],
+  "F-BF.B.4-1": ["machine"],
+  "F-BF.B.4-3": ["mapping", "coordgrid", "machine", "table", "shiftgraph"],
+  "F-BF.B.5-1": ["logform"],
+  "F-IF.A.1-1": ["mapping", "functiontest", "machine"],
+  "F-IF.A.2-1": ["machine"],
+  "F-IF.A.3-1": ["mapping", "functiontest", "machine"],
+  "F-IF.B.4-1": ["parabola"],
+  "F-IF.B.4-2": ["coordgrid", "mirror", "polygon"],
+  "F-IF.B.5-1": ["coordgrid", "graphread", "journey", "wordproblem"],
+  "F-IF.B.6-2": ["coordgrid"],
+  "F-IF.C.7-1": ["parabola", "shiftgraph", "coordgrid", "quadbox"],
+  "F-IF.C.7-2": ["piecewise", "shiftgraph", "coordgrid", "graph"],
+  "F-IF.C.7-3": ["coordgrid"],
+  "F-IF.C.7-4": ["coordgrid"],
+  "F-IF.C.7-5": ["coordgrid", "growth", "table"],
+  "F-IF.C.8-1": ["quadbox", "completesquare", "parabola"],
+  "F-IF.C.8-2": ["coordgrid", "growth", "table"],
+  "F-IF.C.9-1": ["parabola", "coordgrid"],
+  "F-LE.A.1-1": ["sequence"],
+  "F-LE.A.1-2": ["coordgrid"],
+  "F-LE.A.1-3": ["growth"],
+  "F-LE.A.2-1": ["coordgrid", "growth", "table"],
+  "F-LE.A.3-1": ["coordgrid", "growth", "table"],
+  "F-LE.A.4-1": ["coordgrid", "equation", "logform", "powers"],
+  "F-LE.A.4-2": ["logform"],
+  "F-LE.B.5-1": ["exprparts"],
+  "F-TF.A.2-2": ["quadrants", "unitcircle", "coordgrid"],
+  "F-TF.A.3-1": ["unitcircle"],
+  "F-TF.A.3-2": ["unitcircle"],
+  "F-TF.A.4-1": ["unitcircle", "trigratio", "righttriangle", "wave"],
+  "F-TF.B.5-1": ["coordgrid", "wave", "unitcircle"],
+  "F-TF.B.6-1": ["coordgrid"],
+  "F-TF.B.7-1": ["unitcircle", "trigratio", "righttriangle", "wave", "wordproblem"],
+  "F-TF.C.8-1": ["unitcircle"],
+  "G-C.A.2-1": ["circle"],
+  "G-C.A.2-2": ["circle"],
+  "G-C.A.2-3": ["circle"],
+  "G-C.A.3-1": ["tricenters"],
+  "G-C.A.3-2": ["circle"],
+  "G-C.A.4-1": ["circle"],
+  "G-C.B.5-1": ["circle", "radians", "unitcircle"],
+  "G-CO.A.1-1": ["circle", "lines"],
+  "G-CO.A.2-1": ["transform"],
+  "G-CO.A.3-1": ["symlines", "turn"],
+  "G-CO.A.5-1": ["transform"],
+  "G-CO.A.5-2": ["transform"],
+  "G-CO.B.6-2": ["transform", "polygon", "coordgrid", "mirror"],
+  "G-CO.B.8-1": ["congruent", "similar"],
+  "G-CO.C.10-1": ["triangle", "proof", "angle", "lines"],
+  "G-CO.C.10-2": ["coordgrid"],
+  "G-CO.C.11-1": ["coordgrid", "quadfamily", "congruent", "triangle"],
+  "G-CO.C.11-2": ["coordgrid"],
+  "G-CO.C.9-1": ["anglepair", "proof", "equation", "angle", "lines"],
+  "G-CO.C.9-2": ["transversal", "equation"],
+  "G-CO.D.12-1": ["construct"],
+  "G-CO.D.12-2": ["construct"],
+  "G-CO.D.13-1": ["construct"],
+  "G-GMD.A.1-1": ["circlewedges"],
+  "G-GMD.A.1-2": ["coordgrid", "roundsolid"],
+  "G-GMD.A.2-1": ["roundsolid"],
+  "G-GMD.A.3-1": ["solid", "roundsolid", "net", "formula", "slice"],
+  "G-GMD.B.4-2": ["revolve"],
+  "G-GPE.A.1-1": ["circleeq", "circle", "distance"],
+  "G-GPE.A.1-2": ["circleeq", "completesquare", "circle"],
+  "G-GPE.A.2-1": ["coordgrid", "parabola", "quadbox"],
+  "G-GPE.A.3-1": ["coordgrid"],
+  "G-GPE.B.4-1": ["coordgrid", "circleeq", "distance", "righttriangle"],
+  "G-GPE.B.5-1": ["coordgrid", "slope", "table"],
+  "G-GPE.B.5-2": ["coordgrid", "slope", "table"],
+  "G-GPE.B.5-3": ["coordgrid", "equation"],
+  "G-GPE.B.6-1": ["coordgrid"],
+  "G-GPE.B.7-1": ["coordgrid", "distance", "righttriangle"],
+  "G-GPE.B.7-2": ["coordgrid"],
+  "G-MG.A.1-1": ["bins", "roundsolid", "polygon", "geoboard", "triangle"],
+  "G-MG.A.2-1": ["tape"],
+  "G-MG.A.3-1": ["coordgrid"],
+  "G-SRT.A.1-1": ["coordgrid", "transform", "mirror"],
+  "G-SRT.A.1-2": ["coordgrid", "similar", "proportion"],
+  "G-SRT.A.2-1": ["similar", "coordgrid", "mirror", "triangle"],
+  "G-SRT.A.2-2": ["similar", "coordgrid", "mirror", "triangle"],
+  "G-SRT.B.4-1": ["sidesplit", "proportion"],
+  "G-SRT.B.4-2": ["altitude"],
+  "G-SRT.B.5-1": ["shadows", "proportion", "similar"],
+  "G-SRT.B.5-2": ["congruent", "proof", "triangle", "lines"],
+  "G-SRT.C.6-1": ["similar", "trigratio"],
+  "G-SRT.C.7-1": ["trigratio"],
+  "G-SRT.C.8-3": ["shadows", "trigratio"],
+  "G-SRT.D.10-1": ["triangle"],
+  "G-SRT.D.11-1": ["triangle"],
+  "G-SRT.D.11-2": ["triangle"],
+  "G-SRT.D.9-1": ["triangle"],
+  "GA-1-PAR.3.2-1": ["sequence", "pattern", "machine", "table", "hundredchart"],
+  "GA-1-PAR.3.2-2": ["hundredchart", "numberline", "pattern", "numberpath"],
+  "GA-2-GSR.7.2-1": ["mirror", "polygon", "patternblocks"],
+  "GA-2-PAR.4.1-1": ["pattern", "numberline", "hundredchart", "sequence"],
+  "GA-3-GSR.6.1-1": ["polygon", "lines"],
+  "GA-3-GSR.6.1-2": ["polygon", "angle"],
+  "GA-3-GSR.6.3-1": ["symlines"],
+  "GA-3-NR.1.1-1": ["pvchart", "expanded", "blocks"],
+  "GA-3-NR.1.1-2": ["comparesign", "numberline", "blocks", "pvchart"],
+  "GA-3-PAR.3.4-1": ["balance", "grid", "counters"],
+  "GA-K-MDR.7.3-1": ["pictures"],
+  "GA-K-PAR.6.1-2": ["pattern", "pictures", "polygon"],
+  "GA-K-PAR.6.2-1": ["timeline", "clock", "calendar", "weekdays"],
+  "K.CC.A.1-1": ["numberpath", "counters", "hundredchart", "hands"],
+  "K.CC.A.1-2": ["hundredchart", "blocks", "counters", "numberpath", "pictures"],
+  "K.CC.A.1-3": ["hundredchart", "blocks", "numberpath"],
+  "K.CC.A.2-1": ["numberpath", "counters", "pictures", "hundredchart", "hands"],
+  "K.CC.A.2-2": ["hundredchart", "counters", "numberpath", "pictures", "hands"],
+  "K.CC.A.3-1": ["numberpath", "counters", "numberwords", "hands", "tiles", "blocks"],
+  "K.CC.A.3-2": ["numberpath", "counters", "numberwords", "hands", "blocks"],
+  "K.CC.A.3-3": ["counters", "pairs", "dice", "hands", "pictures"],
+  "K.CC.B.4-1": ["pictures", "counters", "numberpath", "hundredchart", "hands"],
+  "K.CC.B.4-2": ["pictures", "counters", "numberpath", "hundredchart", "hands"],
+  "K.CC.B.4-3": ["countboard"],
+  "K.CC.B.4-4": ["countboard", "numberpath"],
+  "K.CC.B.5-1": ["counters", "pictures", "numberpath", "countboard"],
+  "K.CC.B.5-2": ["counters", "pictures", "numberpath", "countboard"],
+  "K.CC.B.5-3": ["countboard"],
+  "K.CC.C.6-1": ["counters", "towers", "comparesign", "matchrows"],
+  "K.CC.C.6-2": ["counters", "towers", "comparesign", "matchrows"],
+  "K.CC.C.6-3": ["counters", "towers", "comparesign", "matchrows"],
+  "K.CC.C.7-1": ["numberpath", "numberline", "comparesign", "towers"],
+  "K.CC.C.7-2": ["counters", "towers", "comparesign", "tiles", "beads"],
+  "K.G.A.1-1": ["pictures", "pairs"],
+  "K.G.A.3-1": ["pictures", "flatsolid"],
+  "K.G.A.3-2": ["pictures", "pairs"],
+  "K.G.B.4-1": ["sticks", "geoboard"],
+  "K.G.B.5-1": ["sticks"],
+  "K.G.B.5-2": ["sticks"],
+  "K.G.B.6-1": ["patternblocks", "polygon", "geoboard"],
+  "K.G.B.6-2": ["patternblocks", "polygon", "geoboard"],
+  "K.MD.A.1-1": ["lengths", "scale", "towers", "bins", "weighpans"],
+  "K.MD.A.1-2": ["lengths", "scale", "towers", "bins", "pictures", "weighpans"],
+  "K.MD.A.2-2": ["weighpans"],
+  "K.MD.A.2-3": ["lengths", "weighpans", "towers", "ruler"],
+  "K.MD.B.3-1": ["bins", "pictures", "tally"],
+  "K.MD.B.3-2": ["tally", "bins", "graph", "counters", "countboard"],
+  "K.MD.B.3-3": ["tally", "bins", "graph", "counters", "pictures", "towers"],
+  "K.NBT.A.1-1": ["counters", "towers", "blocks"],
+  "K.NBT.A.1-2": ["bond", "counters", "towers", "expanded"],
+  "K.NBT.A.1-3": ["counters", "towers", "blocks"],
+  "K.OA.A.1-1": ["hands", "pictures"],
+  "K.OA.A.1-2": ["pictures", "counters", "bond", "numberline", "numberpath"],
+  "K.OA.A.1-3": ["counters", "bond", "numberpath", "hands"],
+  "K.OA.A.2-1": ["pictures", "counters", "bond", "numberline", "numberpath"],
+  "K.OA.A.2-2": ["pictures", "counters", "bond", "numberline", "numberpath"],
+  "K.OA.A.2-3": ["pictures", "counters", "bond", "numberline", "numberpath"],
+  "K.OA.A.3-1": ["bond", "counters", "numberline", "numberpath", "tape"],
+  "K.OA.A.3-2": ["bond", "counters", "numberline", "numberpath", "tape"],
+  "K.OA.A.3-3": ["bond", "counters", "hands"],
+  "K.OA.A.4-1": ["counters", "beads", "bond", "hands"],
+  "K.OA.A.4-2": ["counters", "beads", "bond", "hands"],
+  "K.OA.A.5-1": ["hands", "counters", "bond", "dice"],
+  "K.OA.A.5-2": ["numberpath", "counters", "bond", "numberline", "tape"],
+  "L.1.1-3": ["agreement", "verbforms", "text"],
+  "L.1.1-7": ["combine", "wordjobs", "transitions"],
+  "L.1.2-1": ["proofread", "nounkinds", "text"],
+  "L.1.5-1": ["bins", "wordcard", "pairs"],
+  "L.1.5-2": ["frayer", "wordcard", "bins"],
+  "L.1.5-3": ["web", "wordcard", "picturerow"],
+  "L.1.6-1": ["combine", "wordcard", "text"],
+  "L.2.2-1": ["proofread", "nounkinds", "text"],
+  "L.2.2-5": ["dictionary", "abcorder", "spellchange"],
+  "L.2.4-5": ["dictionary", "abcorder", "contents"],
+  "L.2.5-1": ["web", "wordcard", "frayer"],
+  "L.2.6-1": ["wordcard", "shades", "text"],
+  "L.3.2-1": ["proofread", "text", "book"],
+  "L.3.2-6": ["dictionary", "abcorder", "spellchange"],
+  "L.3.5-2": ["web", "wordcard", "frayer"],
+  "L.4.2-1": ["proofread", "nounkinds", "text"],
+  "L.4.3-2": ["sentencekinds", "commas", "proofread"],
+  "L.4.4-3": ["dictionary", "wordcard", "abcorder"],
+  "L.5.1-5": ["parallel", "combine", "wordjobs"],
+  "L.5.2-4": ["proofread", "citation", "text"],
+  "L.5.3-2": ["register", "twotexts", "bubbles"],
+  "L.5.4-1": ["contextclue", "wordcard", "dictionary"],
+  "L.5.4-3": ["dictionary", "wordcard", "abcorder"],
+  "L.K.1-4": ["fivew", "sentencekinds", "evidence"],
+  "L.K.1-5": ["scene", "wordjobs", "phrases"],
+  "L.K.2-1": ["sentencecheck", "proofread", "text"],
+  "L.K.4-1": ["multimeaning", "wordcard", "picturerow"],
+  "L.K.5-1": ["bins", "picturerow", "pairs"],
+  "L.K.5-3": ["web", "wordcard", "picturerow"],
+  "L.K.5-4": ["shades", "wordcard", "pairs"],
+  "L.K.6-1": ["wordcard", "text", "frayer"],
+  "N-CN.A.2-2": ["areamodel"],
+  "N-CN.B.4-2": ["complexplane"],
+  "N-CN.B.5-2": ["complexplane"],
+  "N-CN.C.7-1": ["coordgrid", "quadformula"],
+  "N-CN.C.7-2": ["coordgrid"],
+  "N-CN.C.8-1": ["parabola"],
+  "N-CN.C.9-1": ["coordgrid", "vector", "complexplane"],
+  "N-Q.A.1-2": ["graph"],
+  "N-RN.A.1-1": ["powers"],
+  "N-RN.B.3-3": ["radical"],
+  "N-VM.A.1-1": ["coordgrid", "vector"],
+  "N-VM.A.2-1": ["coordgrid"],
+  "N-VM.B.4-2": ["vector"],
+  "N-VM.C.10-2": ["determinant"],
+  "N-VM.C.11-1": ["matrixmath"],
+  "N-VM.C.12-1": ["coordgrid", "determinant"],
+  "N-VM.C.6-1": ["matrix"],
+  "N-VM.C.7-1": ["matrixmath"],
+  "N-VM.C.8-2": ["matrixmath"],
+  "N-VM.C.9-1": ["matrixmath"],
+  "RF.1.1-1": ["sentencecheck", "proofread", "text"],
+  "RF.1.2-1": ["vowelsound", "soundboxes", "bins"],
+  "RF.1.3-2": ["blend", "soundboxes", "tiles"],
+  "RF.1.3-7": ["flashcard", "soundspell", "wordcard"],
+  "RF.1.4-3": ["fixup", "contextclue", "text"],
+  "RF.2.3-1": ["vowelsound", "soundboxes", "bins"],
+  "RF.2.3-6": ["flashcard", "soundspell", "wordcard"],
+  "RF.2.4-3": ["fixup", "contextclue", "text"],
+  "RF.3.3-3": ["syllables", "syllabletypes", "wordparts"],
+  "RF.3.3-4": ["flashcard", "soundspell", "wordcard"],
+  "RF.3.4-2": ["scoops", "poem", "text"],
+  "RF.3.4-3": ["fixup", "contextclue", "text"],
+  "RF.4.4-3": ["fixup", "contextclue", "text"],
+  "RF.5.4-3": ["fixup", "contextclue", "text"],
+  "RF.K.2-2": ["syllables", "picturerow", "soundboxes"],
+  "RF.K.3-2": ["vowelsound", "soundboxes", "wordfamily"],
+  "RF.K.3-3": ["flashcard", "wordcard", "tiles"],
+  "RF.K.3-4": ["abcorder", "wordladder", "tiles"],
+  "RI.1.3-1": ["causeeffect", "flow", "tchart"],
+  "RI.3.2-2": ["ideatrack", "web", "evidence"],
+  "RI.3.5-1": ["webpage", "newspaper", "contents"],
+  "RI.4.2-1": ["ideatrack", "web", "evidence"],
+  "RI.4.7-1": ["diagram", "timeline", "graph"],
+  "RI.5.3-1": ["causeeffect", "flow", "timeline"],
+  "RI.6.9-1": ["accounts", "twotexts", "venn"],
+  "RI.7.9-1": ["twotexts", "accounts", "authorpurpose"],
+  "RI.K.3-1": ["causeeffect", "flow", "tchart"],
+  "RL.1.2-1": ["storyorder", "storymap", "panels"],
+  "RL.1.3-1": ["storymap", "charactermap", "panels"],
+  "RL.1.4-1": ["senses", "faces", "text"],
+  "RL.2.2-1": ["storymap", "storyorder", "theme"],
+  "RL.2.4-1": ["poem", "wordfamily", "syllables"],
+  "RL.3.2-1": ["storymap", "storyorder", "theme"],
+  "RL.3.2-2": ["theme", "evidence", "passage"],
+  "RL.3.5-2": ["storymap", "plotmountain", "poem"],
+  "RL.3.7-1": ["page", "panels", "faces"],
+  "RL.3.9-1": ["twotexts", "theme", "venn"],
+  "RL.4.3-1": ["charactermap", "storymap", "evidence"],
+  "RL.4.4-1": ["allusion", "contextclue", "wordcard"],
+  "RL.4.5-1": ["genres", "poemforms", "script"],
+  "RL.4.5-2": ["poemforms", "poem", "script"],
+  "RL.4.6-1": ["pointofview", "twotexts", "venn"],
+  "RL.4.7-1": ["adaptation", "twoversions", "panels"],
+  "RL.4.9-1": ["twotexts", "theme", "venn"],
+  "RL.5.2-1": ["theme", "changearc", "charactermap"],
+  "RL.5.4-1": ["figuretypes", "figure", "contextclue"],
+  "RL.5.7-1": ["panels", "page", "adaptation"],
+  "RL.5.9-1": ["twotexts", "genres", "theme"],
+  "RL.K.2-1": ["storyorder", "storymap", "panels"],
+  "RL.K.5-1": ["genres", "poem", "book"],
+  "S-CP.A.1-1": ["venn"],
+  "S-CP.A.2-1": ["twoway"],
+  "S-CP.B.6-1": ["twoway"],
+  "S-CP.B.7-1": ["twoway"],
+  "S-CP.B.8-1": ["bag", "probtree"],
+  "S-IC.A.1-1": ["sample"],
+  "S-IC.B.3-1": ["bins", "graph", "tally", "table"],
+  "S-IC.B.3-2": ["bins"],
+  "S-IC.B.4-1": ["sample"],
+  "S-IC.B.4-2": ["numberline"],
+  "S-IC.B.5-1": ["histogram"],
+  "S-ID.A.1-1": ["datacards", "histogram", "boxplot"],
+  "S-ID.A.2-2": ["boxplot", "doublebar", "dotplot", "twodots"],
+  "S-ID.A.3-1": ["twodots", "dotplot"],
+  "S-ID.A.3-2": ["datacards"],
+  "S-ID.A.4-1": ["histogram", "bell", "dotplot"],
+  "S-ID.A.4-2": ["bell"],
+  "S-ID.B.5-1": ["twoway", "datakinds", "graph"],
+  "S-ID.B.6-1": ["scatter"],
+  "S-ID.B.6-2": ["coordgrid", "scatter", "table"],
+  "S-ID.B.6-3": ["coordgrid", "scatter"],
+  "S-ID.C.7-1": ["coordgrid", "exprparts", "slope", "table", "wordproblem"],
+  "S-ID.C.8-1": ["scatter"],
+  "S-MD.A.1-1": ["outcomes", "graph", "chanceline", "spinner", "bag"],
+  "S-MD.A.3-1": ["probtree", "expectedvalue", "chanceline", "spinner", "bag"],
+  "S-MD.A.4-1": ["graph", "expectedvalue"],
+  "S-MD.B.6-1": ["chanceline", "spinner", "bag", "outcomes", "probtree"],
+  "S-MD.B.7-1": ["twoway"],
+  "W.1.2-2": ["endings", "paragraph", "essay"],
+  "W.1.3-2": ["transitions", "panels", "storyorder"],
+  "W.1.3-3": ["endings", "storymap", "panels"],
+  "W.1.6-1": ["keyboard", "email", "webpage"],
+  "W.2.3-3": ["transitions", "endings", "panels"],
+  "W.2.6-1": ["keyboard", "email", "webpage"],
+  "W.3.3-1": ["leads", "storymap", "panels"],
+  "W.3.3-3": ["transitions", "storyorder", "panels"],
+  "W.3.3-4": ["endings", "storymap", "panels"],
+  "W.4.3-1": ["leads", "storymap", "panels"],
+  "W.5.1-3": ["transitions", "combine", "clauses"],
+  "W.5.3-1": ["leads", "storymap", "panels"],
+  "W.5.3-2": ["dialogue", "showtell", "bubbles"],
+  "W.8.6-1": ["keyboard", "webpage", "citation"],
+  "W.K.2-1": ["web", "paragraph", "panels"],
+  "W.K.3-1": ["panels", "storyorder", "storymap"],
+  "W.K.6-1": ["keyboard", "email", "webpage"]
  }
 }

@@ -22,6 +22,14 @@ ONES = 'zero one two three four five six seven eight nine ten eleven twelve thir
 TENS = {w: (i + 2) * 10 for i, w in enumerate('twenty thirty forty fifty sixty seventy eighty ninety'.split())}
 WORDNUM = {w: i for i, w in enumerate(ONES)}
 
+# A banned word that is also a position word ("behind the box") may be said in that sense only: followed by the thing
+# it is behind. "You are behind" and every other use stay banned.
+PLACE_WORD = {'behind': r'(?!\s+(?:the|a|an|it|him|her|them|that|this|me|you|us)\b)'}
+
+# A whole number written with comma groups, like 52,807 or 1,000,000: one number, not 52 and 807.
+GROUPED = re.compile(r'(?<![\d.,])\d{1,3}(?:,\d{3})+(?![\d,]|\.\d)')
+def ungroup(text): return GROUPED.sub(lambda m: m.group().replace(',', ''), text)
+
 def spoken_numbers(text):
     """Whole numbers named in a sentence, from digits or words ('forty-seven', 'one hundred six').
     'one ten' is two numbers, not eleven."""
@@ -30,7 +38,7 @@ def spoken_numbers(text):
         nonlocal cur, last
         if cur is not None: out.append(cur)
         cur, last = None, None
-    for w in re.findall(r"[a-z]+|\d+", text.lower().replace('-', ' ')):
+    for w in re.findall(r"[a-z]+|\d+", ungroup(text.lower()).replace('-', ' ')):
         if w.isdigit(): push(); out.append(int(w))
         elif w in TENS:
             if last == 'hundred': cur += TENS[w]
@@ -71,7 +79,7 @@ def check_fact(fact):
     with ÷ or with spaces round the slash ("8 / 5"). A chain is allowed ("5/8 < 7/10 < 13/12"): every link must hold.
     A rounded answer is written with ≈: "37 × 0.4 ÷ 8 ≈ 1.9" holds when the left side, rounded to as many
     decimal places as the number on the right shows, is that number. Nothing looser than that."""
-    s = fact.replace('−', '-').replace('×', '*').replace('÷', ' / ').replace('≠', '!=').replace('≤', '<=').replace('≥', '>=')
+    s = ungroup(fact).replace('−', '-').replace('×', '*').replace('÷', ' / ').replace('≠', '!=').replace('≤', '<=').replace('≥', '>=')
     if not re.fullmatch(r"[0-9+\-*/(). <>=!≈]+", s): return 'not plain arithmetic'
     # A fraction is one number: dividing by 1/2 is not dividing by 1 and then by 2.
     s = FRACTION.sub(r'(\1/\2)', MIXED.sub(r'(\1+\2/\3)', s))
@@ -121,7 +129,7 @@ def validate(L):
     def nums_in(o):
         if isinstance(o, bool): return
         if isinstance(o, (int, float)): supported.add(int(o))
-        elif isinstance(o, str): supported.update(int(x) for x in re.findall(r'\d+', o))
+        elif isinstance(o, str): supported.update(int(x) for x in re.findall(r'\d+', o) + re.findall(r'\d+', ungroup(o)))
         elif isinstance(o, dict): [nums_in(v) for v in o.values()]
         elif isinstance(o, list): [nums_in(v) for v in o]
     def action(a, where):
@@ -152,7 +160,7 @@ def validate(L):
                 cap = str(a.get('text') or '')
                 if len(cap) > 30: errs.append(f'{where}: caption is {len(cap)} characters; keep it to 30')
                 for bad in RULES['never_say']:
-                    if re.search(r'\b' + re.escape(bad) + r'\b', cap.lower()): errs.append(f'{where}: caption says "{bad}"')
+                    if re.search(r'\b' + re.escape(bad) + r'\b' + PLACE_WORD.get(bad, ''), cap.lower()): errs.append(f'{where}: caption says "{bad}"')
             elif op != 'mark' and op not in PIECES[ids[a['id']]]['ops']: errs.append(f'{where}: the {ids[a["id"]]} piece has no action "{op}"')
     def speech(cid, where):
         c = L['clips'][cid]
@@ -163,7 +171,7 @@ def validate(L):
             if not t.strip(): errs.append(f'{where}: empty sentence')
             if '—' in t or '–' in t: errs.append(f'{where}: dash in "{t}"')
             for bad in RULES['never_say']:
-                if re.search(r'\b' + re.escape(bad) + r'\b', low): errs.append(f'{where}: says "{bad}" in "{t}"')
+                if re.search(r'\b' + re.escape(bad) + r'\b' + PLACE_WORD.get(bad, ''), low): errs.append(f'{where}: says "{bad}" in "{t}"')
             words = len(t.split())
             if words > 22: errs.append(f'{where}: sentence of {words} words: "{t}"')
             elif words > 18: warns.append(f'{where}: long sentence ({words} words): "{t}"')
