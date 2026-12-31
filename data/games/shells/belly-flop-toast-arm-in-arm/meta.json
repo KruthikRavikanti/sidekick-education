@@ -1,0 +1,10 @@
+{
+  "subskillId": "1.G.A.2-1",
+  "title": "Belly Flop Toast: Arm in Arm",
+  "emoji": "🍞",
+  "premise": "Toast always lands on its butter side. Make the butter just the shape the divers make together!",
+  "idea": "Slices of toast jump off a toaster arm in arm and land as one shape. The child pulls a pat of butter by its corner into that new shape before they jump, or sees the butter and sends the slices that cover it. Two squares for a big square leave butter over, and the divers skid across it into the cocoa. So joining shapes makes a new shape, and two squares are a long rectangle.",
+  "author": "Claude (shell)",
+  "shell": "toastdivers",
+  "mistake": "two_make_a_bigger_same"
+}

@@ -1,0 +1,68 @@
+{
+  "4.OA.C.5-1": [
+    {
+      "id": "rule_used_once",
+      "about": "Using the rule again on every new number",
+      "belief": "Uses the rule for the first step only and then counts on by ones",
+      "from": "skill map",
+      "game": "stair-castle-follow-the-rule",
+      "comesFrom": "",
+      "comesFromWhy": "Using one rule again and again is the new idea of this skill.",
+      "seenIn": "answer",
+      "examples": [
+        { "problem": "Rule: start at 3, add 4. Write the next four numbers.", "child": "7, 8, 9, 10", "answer": "7, 11, 15, 19", "check": "" },
+        { "problem": "Start at 2 and keep multiplying by 3. Write the first four numbers.", "child": "2, 6, 7, 8", "answer": "2, 6, 18, 54", "check": "" },
+        { "problem": "A pattern starts at 19. The rule is add 4. What are the next three numbers?", "child": "23, 24, 25", "answer": "23, 27, 31", "check": "" }
+      ]
+    },
+    {
+      "id": "times_rule_used_as_plus",
+      "about": "Times 3 is not the same as 3 more",
+      "belief": "Reads a rule like multiply by 3 as add 3 each time",
+      "from": "skill map, Eedi 24488",
+      "newWorld": "Nesting Grannies",
+      "comesFrom": "4.OA.A.2-3",
+      "comesFromWhy": "Three times as many means three for every one, not three more.",
+      "seenIn": "answer",
+      "examples": [
+        { "problem": "Rule: start at 2, multiply by 3. Write the next three numbers.", "child": "5, 8, 11", "answer": "6, 18, 54", "check": "" },
+        { "problem": "Start at 5 and keep multiplying by 2. Fill in the pattern.", "child": "5, 7, 9, 11", "answer": "5, 10, 20, 40", "check": "" },
+        { "problem": "The first number is 1 and the rule is × 4. What is the 3rd number?", "child": "9", "answer": "16", "check": "" },
+        { "problem": "A pattern starts with 3. Each number is multiplied by the same rule: times 5. What are the next two numbers?", "child": "8 and 13", "answer": "15 and 75", "check": "" }
+      ]
+    }
+  ],
+  "4.OA.C.5-3": [
+    {
+      "id": "adds_where_it_multiplies",
+      "about": "Finding out if a rule adds or multiplies",
+      "belief": "Adds the same amount on every line of a table where the rule multiplies",
+      "from": "picked by hand",
+      "game": "mystery-machine-crack-the-rule",
+      "comesFrom": "4.OA.A.2-3",
+      "comesFromWhy": "Three times as many is different from three more.",
+      "seenIn": "answer",
+      "examples": [
+        { "problem": "Rule: output = input x 3. If the input is 7, what is the output?", "child": "10", "answer": "21", "check": "7 × 3 = 21" },
+        { "problem": "Rule: multiply by 4. The input is 6. What is the output?", "child": "10", "answer": "24", "check": "" },
+        { "problem": "A machine turns numbers around: 2 → 6, 3 → 9, 5 → ?", "child": "11", "answer": "15", "check": "" }
+      ]
+    },
+    {
+      "id": "input_output_swapped",
+      "about": "In or out: which way does the rule go?",
+      "belief": "Mixes up input and output, so the rule runs forward where it should go backward",
+      "from": "skill map",
+      "newWorld": "Nesting Grannies",
+      "comesFrom": "3.OA.B.6-1",
+      "comesFromWhy": "Going from out to in asks which number times 4 makes 36.",
+      "seenIn": "answer",
+      "examples": [
+        { "problem": "Rule: multiply by 4. The output is 36. What was the input?", "child": "144", "answer": "9", "check": "36 ÷ 4 = 9" },
+        { "problem": "The rule is × 3. 24 comes out. What went in?", "child": "72", "answer": "8", "check": "" },
+        { "problem": "Rule: output = input + 5. If the output is 12, what is the input?", "child": "17", "answer": "7", "check": "" },
+        { "problem": "Rule: output = input x 3. If the input is 9, what is the output?", "child": "3", "answer": "27", "check": "" }
+      ]
+    }
+  ]
+}

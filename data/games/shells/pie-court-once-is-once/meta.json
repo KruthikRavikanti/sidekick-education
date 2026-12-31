@@ -1,0 +1,10 @@
+{
+  "subskillId": "8.F.B.4-2",
+  "title": "Pie Court: Once Is Once",
+  "emoji": "🥧",
+  "premise": "Tiny crimes get custard pies here. Load the pie wheel so every story gets its rule.",
+  "idea": "A tiny court gives out custard pies: some right away, and some again for every friend who was told the ending. The child rubs the one-time pies onto the accused by hand and loads the others on the rim of a crank wheel that turns once for every x, or puts sponges there that wipe pies off. The rule y = mx + b writes itself from where the pies are. With the one-time pies on the wheel too, the first turn still fits, and then the accused vanishes under a mountain.",
+  "author": "Claude (shell)",
+  "shell": "piecourt",
+  "mistake": "one_time_amount_every_time"
+}

@@ -1,0 +1,10 @@
+{
+  "subskillId": "8.F.B.4-3",
+  "title": "Pie Court: Before the First One",
+  "emoji": "🧽",
+  "premise": "The judge has a rule, and nobody knows what it means. Fill the pie tubes and roll the crime again.",
+  "idea": "The rule is given and the child shows what its numbers mean. Four glass tubes hang over 0, 1, 2 and 3 friends told, and the child pulls pies or sponges up in each. Then the accused rolls by on a trolley and gets what waits there. If the start waits at the first friend, he rolls past 0 clean and smug while the rule already says 6, and he stays short all the way.",
+  "author": "Claude (shell)",
+  "shell": "piecourt",
+  "mistake": "start_is_the_first_one"
+}

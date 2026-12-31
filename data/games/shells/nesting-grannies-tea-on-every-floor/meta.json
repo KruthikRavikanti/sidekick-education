@@ -1,0 +1,10 @@
+{
+  "subskillId": "4.OA.C.5-1",
+  "title": "Nesting Grannies: Tea on Every Floor",
+  "emoji": "👵",
+  "premise": "Pop a granny open and more grannies hop out. Get the tea tables ready on every floor!",
+  "idea": "The rule × 3 lives inside the grannies: each one pops open and 3 smaller ones hop out, floor after floor. Before they pop, the child pulls out a tea table on each floor, one seat for every granny who will come, all drawn to one scale. So 2, 6, 18 is seen as a crowd that grows faster and faster. Whoever adds 3 instead sets 5 and 8 seats, and the grannies without a seat sit down on the mailman.",
+  "author": "Claude (shell)",
+  "shell": "nestinggrannies",
+  "mistake": "times_rule_used_as_plus"
+}

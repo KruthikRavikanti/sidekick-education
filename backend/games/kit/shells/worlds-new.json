@@ -1327,6 +1327,108 @@
    }
   }
  },
+ "cloudcourt": {
+  "name": "Cloud on Probation",
+  "oneLine": "A grumpy rain cloud does community service: set the rain for one glass, or photograph exactly one week of his bad deeds.",
+  "actions": [
+   "slide",
+   "measure",
+   "add-one"
+  ],
+  "models": [
+   "capacity",
+   "double-line",
+   "equal-groups"
+  ],
+  "topics": [
+   "ratios-rates",
+   "division",
+   "decimals"
+  ],
+  "numbers": [
+   "to-100",
+   "decimals"
+  ],
+  "places": [
+   "city",
+   "sky"
+  ],
+  "moods": [
+   "silly",
+   "cool"
+  ],
+  "tone": "sleek",
+  "heroes": [
+   "rain cloud",
+   "Judge Sunny",
+   "probation officer"
+  ],
+  "things": [
+   "glass",
+   "cactus",
+   "camera frame",
+   "film strip",
+   "photo",
+   "vest"
+  ],
+  "shows": "A unit rate is what one gets when all get the same, and per names the one.",
+  "bestFor": "unit rates and rate language with per and for each",
+  "notFor": "more than 9 ones, thirds or other endless decimals, unit prices with cents",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": true
+  },
+  "kinds": {
+   "rain": {
+    "does": "Squeeze a cloud until the glass for one is right, then he pours the same for all until he is empty.",
+    "keys": [
+     "a",
+     "b",
+     "one"
+    ],
+    "actions": [
+     "slide",
+     "measure"
+    ],
+    "models": [
+     "capacity",
+     "equal-groups"
+    ],
+    "topics": [
+     "ratios-rates",
+     "division",
+     "decimals"
+    ],
+    "numbers": [
+     "to-100",
+     "decimals"
+    ]
+   },
+   "photo": {
+    "does": "Pull a camera frame over a strip until it holds exactly one of the thing after per.",
+    "keys": [
+     "a",
+     "b",
+     "of",
+     "per"
+    ],
+    "actions": [
+     "slide"
+    ],
+    "models": [
+     "double-line"
+    ],
+    "topics": [
+     "ratios-rates",
+     "division"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   }
+  }
+ },
  "copycat": {
   "name": "Copy Cat",
   "oneLine": "A grumpy office cat runs a copier: every slam of the lid makes one more sheet with just as many mice.",
@@ -1825,6 +1927,116 @@
     ],
     "numbers": [
      "to-100"
+    ]
+   }
+  }
+ },
+ "flamingotaxi": {
+  "name": "Flamingo Taxi",
+  "oneLine": "Two flamingos, each as tall as its side of the equation, carry a lazy frog king on the two poles of an equals sign.",
+  "actions": [
+   "drag",
+   "build",
+   "slide",
+   "find"
+  ],
+  "models": [
+   "equation",
+   "scale-balance",
+   "bar-model"
+  ],
+  "topics": [
+   "word-problems",
+   "equations",
+   "rounding-estimating",
+   "multiplication",
+   "addition",
+   "subtraction"
+  ],
+  "numbers": [
+   "to-100",
+   "to-1000",
+   "letters"
+  ],
+  "places": [
+   "river-pond",
+   "castle-magic"
+  ],
+  "moods": [
+   "silly"
+  ],
+  "tone": "playful",
+  "heroes": [
+   "flamingo with a taxi cap",
+   "frog king"
+  ],
+  "things": [
+   "flamingo",
+   "royal chair",
+   "poles",
+   "soup bowl",
+   "palace",
+   "wooden sign",
+   "lily pad"
+  ],
+  "shows": "An = is two level poles: they only stay level when both sides are the same amount.",
+  "bestFor": "one equation for a two-step story, the meaning of =, checking with an estimate",
+  "notFor": "steps over 60 in a line, sums over 1,000, brackets, fractions, decimals",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": true
+  },
+  "kinds": {
+   "line": {
+    "does": "Hang the signs of a two-step story in one line, with one = before the letter.",
+    "keys": [
+     "first",
+     "op",
+     "letter",
+     "ask"
+    ],
+    "actions": [
+     "drag",
+     "build"
+    ],
+    "models": [
+     "equation",
+     "scale-balance"
+    ],
+    "topics": [
+     "word-problems",
+     "equations"
+    ],
+    "numbers": [
+     "to-100",
+     "letters"
+    ]
+   },
+   "about": {
+    "does": "Pull up to an easy guess, then seat a frog in every taxi whose answer is near it.",
+    "keys": [
+     "sum",
+     "easy",
+     "about",
+     "step",
+     "max",
+     "claims",
+     "ask"
+    ],
+    "actions": [
+     "slide",
+     "find"
+    ],
+    "models": [
+     "bar-model"
+    ],
+    "topics": [
+     "rounding-estimating",
+     "word-problems"
+    ],
+    "numbers": [
+     "to-1000"
     ]
    }
   }
@@ -2433,7 +2645,7 @@
  },
  "hipposleepover": {
   "name": "Hippo Sleepover",
-  "oneLine": "Hippos drawn to scale: ten little ones hop into a big yawn and sleep in a belly that they fill to the last corner.",
+  "oneLine": "Hippos drawn to scale: ten little ones hop into a big yawn and fill the belly to the last corner.",
   "actions": [
    "slide",
    "swipe",
@@ -2488,6 +2700,7 @@
    "pull": {
     "does": "Pull one or two hippos up or push them down, ten times a step, until the story is true.",
     "keys": [
+     "kind",
      "big",
      "small",
      "digits",
@@ -2514,6 +2727,7 @@
    "fill": {
     "does": "Flick little hippos or rafts of ten into the yawn until they weigh as much as the big one.",
     "keys": [
+     "kind",
      "big",
      "kid"
     ],
@@ -2537,6 +2751,7 @@
    "boats": {
     "does": "Pull boats in on a rope until they can carry all the hippos, ten boats for 6,000 and 600.",
     "keys": [
+     "kind",
      "big",
      "kid"
     ],
@@ -3301,6 +3516,159 @@
    }
   }
  },
+ "nestinggrannies": {
+  "name": "Nesting Grannies",
+  "oneLine": "Grannies pop open like nesting dolls and the same number hops out of each, so everybody needs a seat at tea.",
+  "actions": [
+   "slide",
+   "swipe",
+   "group"
+  ],
+  "models": [
+   "pattern",
+   "equal-groups",
+   "function-machine",
+   "table"
+  ],
+  "topics": [
+   "patterns",
+   "multiplication",
+   "division",
+   "functions"
+  ],
+  "numbers": [
+   "to-100",
+   "to-20"
+  ],
+  "places": [
+   "home",
+   "party"
+  ],
+  "moods": [
+   "silly",
+   "cozy"
+  ],
+  "tone": "playful",
+  "heroes": [
+   "nesting doll grannies",
+   "the mailman",
+   "a cat"
+  ],
+  "things": [
+   "granny",
+   "tea table",
+   "cup",
+   "attic",
+   "house",
+   "door",
+   "mailman"
+  ],
+  "shows": "A times rule happens to every single one, and going from out to in runs it backward.",
+  "bestFor": "patterns that multiply, and in and out tables with a times rule",
+  "notFor": "rules that add or take away, two-step rules, terms over 60",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": true
+  },
+  "kinds": {
+   "floors": {
+    "does": "Pull a tea table on every floor to the next number of the pattern, before the grannies pop.",
+    "keys": [
+     "start",
+     "times",
+     "terms"
+    ],
+    "actions": [
+     "slide"
+    ],
+    "models": [
+     "pattern",
+     "equal-groups"
+    ],
+    "topics": [
+     "patterns",
+     "multiplication"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   },
+   "out": {
+    "does": "A number is given under out. Pack the little grannies up again to find how many went in.",
+    "keys": [
+     "table",
+     "show",
+     "out"
+    ],
+    "actions": [
+     "swipe",
+     "group"
+    ],
+    "models": [
+     "function-machine",
+     "table",
+     "equal-groups"
+    ],
+    "topics": [
+     "division",
+     "functions"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   },
+   "in": {
+    "does": "A number is given under in. Pop every granny to find how many come out.",
+    "keys": [
+     "table",
+     "show",
+     "in"
+    ],
+    "actions": [
+     "swipe"
+    ],
+    "models": [
+     "function-machine",
+     "table",
+     "equal-groups"
+    ],
+    "topics": [
+     "multiplication",
+     "functions"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   },
+   "both": {
+    "does": "Two open lines in one table: pop one crowd and pack up the other.",
+    "keys": [
+     "table",
+     "show",
+     "in",
+     "out"
+    ],
+    "actions": [
+     "swipe",
+     "group"
+    ],
+    "models": [
+     "function-machine",
+     "table",
+     "equal-groups"
+    ],
+    "topics": [
+     "multiplication",
+     "division",
+     "functions"
+    ],
+    "numbers": [
+     "to-100"
+    ]
+   }
+  }
+ },
  "noodlebar": {
   "name": "Noodle Bar",
   "oneLine": "Two noodles as long as the numbers in a story lie end to end or side by side to make the answer.",
@@ -3452,6 +3820,127 @@
     ],
     "numbers": [
      "to-100"
+    ]
+   }
+  }
+ },
+ "piecourt": {
+  "name": "Pie Court",
+  "oneLine": "A tiny court gives custard pies for tiny crimes: some once by hand, some on every turn of a crank wheel.",
+  "actions": [
+   "paint",
+   "build",
+   "slide"
+  ],
+  "models": [
+   "function-machine",
+   "equation",
+   "table"
+  ],
+  "topics": [
+   "functions",
+   "linear-relationships",
+   "expressions",
+   "word-problems",
+   "ratios-rates"
+  ],
+  "numbers": [
+   "to-20",
+   "negatives"
+  ],
+  "places": [
+   "city",
+   "fair-circus"
+  ],
+  "moods": [
+   "silly",
+   "cool"
+  ],
+  "tone": "sleek",
+  "heroes": [
+   "Judge Souffle with a tall chef's hat",
+   "Gary who spoils movies",
+   "Lou the pie pipe plumber"
+  ],
+  "things": [
+   "custard pie",
+   "crank wheel",
+   "sponge",
+   "glass tube",
+   "magnet",
+   "coin",
+   "trolley"
+  ],
+  "shows": "The number alone comes once, before anything is counted. The number with x comes again for every one.",
+  "bestFor": "writing y = mx + b from a story, saying what both numbers mean",
+  "notFor": "starts over 12, rates over 6, fractions, graphs, two points or a table given",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": true
+  },
+  "kinds": {
+   "wheel": {
+    "does": "Read a story, rub the one-time pies on the accused, load the wheel with what comes for every x, then watch three turns.",
+    "keys": [
+     "kind",
+     "who",
+     "b",
+     "m",
+     "x",
+     "ask",
+     "thing"
+    ],
+    "actions": [
+     "paint",
+     "build"
+    ],
+    "models": [
+     "function-machine",
+     "equation",
+     "table"
+    ],
+    "topics": [
+     "functions",
+     "linear-relationships",
+     "word-problems"
+    ],
+    "numbers": [
+     "to-20",
+     "negatives"
+    ]
+   },
+   "replay": {
+    "does": "Read a rule, pull up what its numbers mean in the tubes at 0, 1, 2 and 3, then roll the accused by.",
+    "keys": [
+     "kind",
+     "who",
+     "b",
+     "m",
+     "x",
+     "pic",
+     "ask",
+     "start",
+     "each",
+     "rule",
+     "thing"
+    ],
+    "actions": [
+     "slide",
+     "build"
+    ],
+    "models": [
+     "equation",
+     "timeline"
+    ],
+    "topics": [
+     "functions",
+     "linear-relationships",
+     "expressions"
+    ],
+    "numbers": [
+     "to-20",
+     "negatives"
     ]
    }
   }
@@ -3727,7 +4216,7 @@
  },
  "premierepanic": {
   "name": "Premiere Panic",
-  "oneLine": "A film premiere with one round rug: cut it into a runway for a star who never looks down, and paint round floors gold.",
+  "oneLine": "A film premiere with one round rug: cut it into a runway for a star who never looks down.",
   "actions": [
    "slide",
    "build",
@@ -3783,6 +4272,7 @@
    "carpet": {
     "does": "Park the limo where the runway of wedges will end, and set the ropes to its width.",
     "keys": [
+     "kind",
      "r",
      "wide",
      "pi"
@@ -3808,6 +4298,7 @@
    "trim": {
     "does": "Pull out gold trim for the whole rim of a rug that lies there as a runway.",
     "keys": [
+     "kind",
      "r",
      "pi"
     ],
@@ -3830,6 +4321,7 @@
    "floor": {
     "does": "Drag out a pallet of paint cans, 3.14 square meters each, for a round floor.",
     "keys": [
+     "kind",
      "across",
      "r"
     ],
@@ -3853,6 +4345,7 @@
    "edge": {
     "does": "Drag out a pallet of light tape, 3.14 m on a roll, for the rim of a round stage.",
     "keys": [
+     "kind",
      "across",
      "r"
     ],
@@ -5906,6 +6399,120 @@
    }
   }
  },
+ "toastdivers": {
+  "name": "Belly Flop Toast",
+  "oneLine": "Slices of toast dive arm in arm onto butter that must be just the shape they make together.",
+  "actions": [
+   "slide",
+   "build",
+   "find",
+   "stack"
+  ],
+  "models": [
+   "flat-shape",
+   "solid",
+   "part-whole"
+  ],
+  "topics": [
+   "shapes",
+   "vocabulary"
+  ],
+  "numbers": [
+   "to-10"
+  ],
+  "places": [
+   "kitchen-food",
+   "home"
+  ],
+  "moods": [
+   "silly",
+   "adventure"
+  ],
+  "tone": "playful",
+  "heroes": [
+   "Toby the toast",
+   "slices of toast with goggles",
+   "eggs in egg cups"
+  ],
+  "things": [
+   "toaster",
+   "butter",
+   "cocoa mug",
+   "dough",
+   "turning table",
+   "photo",
+   "egg cup"
+  ],
+  "shows": "Shapes that join make a new shape, and a solid is more than what its front looks like.",
+  "bestFor": "putting flat shapes together and naming the solids in a tower",
+  "notFor": "spheres, more than 3 slices to pull for, towers over 3 solids, area in numbers",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": true
+  },
+  "kinds": {
+   "pull": {
+    "does": "Pull a pat of butter into the shape that 2 or 3 slices make together, then they jump.",
+    "keys": [
+     "pull"
+    ],
+    "actions": [
+     "slide"
+    ],
+    "models": [
+     "flat-shape",
+     "part-whole"
+    ],
+    "topics": [
+     "shapes"
+    ],
+    "numbers": [
+     "to-10"
+    ]
+   },
+   "team": {
+    "does": "Pick slices that cover a square, rectangle or circle of butter when they jump together.",
+    "keys": [
+     "team",
+     "tray"
+    ],
+    "actions": [
+     "find",
+     "build"
+    ],
+    "models": [
+     "flat-shape",
+     "part-whole"
+    ],
+    "topics": [
+     "shapes"
+    ],
+    "numbers": [
+     "to-10"
+    ]
+   },
+   "tower": {
+    "does": "Cut flat dough and pull it up into a cone, cylinder, cube or box to build a named tower.",
+    "keys": [
+     "tower"
+    ],
+    "actions": [
+     "build",
+     "stack"
+    ],
+    "models": [
+     "solid"
+    ],
+    "topics": [
+     "shapes"
+    ],
+    "numbers": [
+     "to-10"
+    ]
+   }
+  }
+ },
  "tolltroll": {
   "name": "Toll Troll",
   "oneLine": "A mossy troll guards a bridge and takes gold, silver and copper coins, each ten times bigger than the next.",
@@ -6159,7 +6766,7 @@
  },
  "volcanocake": {
   "name": "Volcano Birthday",
-  "oneLine": "Nana Lava, a very old volcano, turns as old as the candles that burn on cakes of 100, loaves of 10 and cupcakes of 1.",
+  "oneLine": "Nana Lava, a very old volcano, turns as old as the candles on cakes of 100, loaves of 10 and cupcakes.",
   "actions": [
    "swipe",
    "drag",

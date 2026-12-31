@@ -1,0 +1,144 @@
+{
+ "1.G.A.2-1": [
+  {
+   "id": "does_not_see_smaller_shapes",
+   "about": "Seeing the small shapes inside a big one",
+   "belief": "Sees one big shape and nothing inside it",
+   "from": "skill map",
+   "game": "shadow-puppets-shapes-inside-shapes",
+   "seenIn": "answer",
+   "comesFrom": "K.G.B.6-2",
+   "comesFromWhy": "Filling an outline with small shapes shows that a big shape has parts.",
+   "examples": [
+    {
+     "problem": "How many small squares make this rectangle?",
+     "child": "1",
+     "answer": "2",
+     "check": ""
+    },
+    {
+     "problem": "How many triangles are inside this square?",
+     "child": "0",
+     "answer": "2",
+     "check": ""
+    },
+    {
+     "problem": "How many smaller triangles do you see in this shape?",
+     "child": "just 1",
+     "answer": "4",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "two_make_a_bigger_same",
+   "about": "Shapes that join can make a new shape",
+   "belief": "Two of a shape make the same shape, only bigger: two squares are a big square",
+   "from": "picked by hand",
+   "newWorld": "Belly Flop Toast",
+   "seenIn": "answer",
+   "comesFrom": "K.G.B.6-1",
+   "comesFromWhy": "Two shapes have to be seen as one new shape first.",
+   "examples": [
+    {
+     "problem": "Two squares are put side by side. What new shape do they make?",
+     "child": "a bigger square",
+     "answer": "A rectangle",
+     "check": ""
+    },
+    {
+     "problem": "Join 3 squares in a row. What shape do you get?",
+     "child": "square",
+     "answer": "rectangle",
+     "check": ""
+    },
+    {
+     "problem": "Two half circles go together. What shape do they make?",
+     "child": "a big half circle",
+     "answer": "Circle",
+     "check": ""
+    },
+    {
+     "problem": "What shape can you make with 2 squares?",
+     "child": "It makes a big square.",
+     "answer": "a rectangle",
+     "check": ""
+    }
+   ]
+  }
+ ],
+ "1.G.A.2-2": [
+  {
+   "id": "a_tower_has_no_parts",
+   "about": "Naming the solid shapes in a tower",
+   "belief": "A tower is just a tower and is not made of other shapes",
+   "from": "skill map",
+   "game": "shadow-puppets-hidden-blocks",
+   "seenIn": "answer",
+   "comesFrom": "1.G.A.2-1",
+   "comesFromWhy": "Finding small shapes in a flat picture comes before finding solids in a tower.",
+   "examples": [
+    {
+     "problem": "A cone sits on top of a cylinder. Name the two solid shapes used.",
+     "child": "a tower",
+     "answer": "Cone and cylinder",
+     "check": ""
+    },
+    {
+     "problem": "Which solids is this castle made of?",
+     "child": "just a castle",
+     "answer": "cube and cone",
+     "check": ""
+    },
+    {
+     "problem": "What 3D shapes do you see in the rocket?",
+     "child": "rocket",
+     "answer": "cylinder and cone",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "flat_names_for_solids",
+   "about": "Solid shapes have their own names",
+   "belief": "A solid is called by what its front looks like: a cone is a triangle",
+   "from": "skill map, another skill",
+   "newWorld": "Belly Flop Toast",
+   "seenIn": "answer",
+   "comesFrom": "K.G.A.3-2",
+   "comesFromWhy": "The names cone, cylinder and cube have to be there first.",
+   "examples": [
+    {
+     "problem": "A cone sits on top of a cylinder. Name the two solid shapes used.",
+     "child": "triangle and rectangle",
+     "answer": "Cone and cylinder",
+     "check": ""
+    },
+    {
+     "problem": "An ice cream cone with a ball on top is made of which solids?",
+     "child": "a triangle and a circle",
+     "answer": "A cone and a sphere",
+     "check": ""
+    },
+    {
+     "problem": "Two cubes stacked make what kind of shape?",
+     "child": "a rectangle",
+     "answer": "A rectangular prism (a box shape)",
+     "check": ""
+    },
+    {
+     "problem": "A cone sits on a can. Which solid is the can?",
+     "child": "a circle",
+     "answer": "Cylinder",
+     "check": ""
+    },
+    {
+     "problem": "Which solids is the castle tower made of?",
+     "child": "square and cone",
+     "answer": "Cube and cone",
+     "check": ""
+    }
+   ]
+  }
+ ]
+}

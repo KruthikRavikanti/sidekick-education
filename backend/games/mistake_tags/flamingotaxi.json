@@ -1,0 +1,132 @@
+{
+ "3.OA.D.8-2": [
+  {
+   "id": "writes_only_the_first_step",
+   "about": "Writing the whole story, not only the first step",
+   "belief": "Writes an equation for the first step and stops: 4 × 6 = 24",
+   "from": "skill map",
+   "game": "story-mole-one-long-line",
+   "seenIn": "answer",
+   "comesFrom": "3.OA.D.8-1",
+   "comesFromWhy": "First a child has to see that the story has two steps.",
+   "examples": [
+    {
+     "problem": "Write one equation with a letter for: 4 packs of 6 pencils, give away 5.",
+     "child": "4 x 6 = 24",
+     "answer": "4 x 6 - 5 = p",
+     "check": ""
+    },
+    {
+     "problem": "Equation for: 50 dollars, buy 3 books at 9 dollars each.",
+     "child": "3 x 9 = m",
+     "answer": "50 - 3 x 9 = m",
+     "check": ""
+    },
+    {
+     "problem": "Tom has 5 bags of 8 marbles. He finds 7 more. Write one equation with m for all his marbles.",
+     "child": "5 × 8 = 40",
+     "answer": "5 × 8 + 7 = m",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "runs_on_with_equals",
+   "about": "The = says: the same on both sides",
+   "belief": "Uses = for \"and then\", so the steps run on: 4 × 6 = 24 − 5 = 19",
+   "from": "picked by hand",
+   "newWorld": "Flamingo Taxi",
+   "seenIn": "answer",
+   "comesFrom": "1.OA.D.7-1",
+   "comesFromWhy": "The = has to mean the same amount as, not here comes the answer.",
+   "examples": [
+    {
+     "problem": "Write one equation with a letter for: 4 packs of 6 pencils, give away 5.",
+     "child": "4 x 6 = 24 - 5 = p",
+     "answer": "4 x 6 - 5 = p",
+     "check": ""
+    },
+    {
+     "problem": "Equation for: 50 dollars, buy 3 books at 9 dollars each.",
+     "child": "3 × 9 = 27 − 50 = m",
+     "answer": "50 - 3 x 9 = m",
+     "check": ""
+    },
+    {
+     "problem": "Tom has 5 bags of 8 marbles. He finds 7 more. Write one equation with m for all his marbles.",
+     "child": "5 × 8 = 40 + 7 = 47",
+     "answer": "5 × 8 + 7 = m",
+     "check": ""
+    },
+    {
+     "problem": "27 red and 13 blue balloons. 12 fly away. Write an equation with b for the balloons that stay.",
+     "child": "27 + 13 = 40 - 12",
+     "answer": "27 + 13 - 12 = b",
+     "check": ""
+    }
+   ]
+  }
+ ],
+ "3.OA.D.8-3": [
+  {
+   "id": "never_checks_the_answer",
+   "about": "Checking an answer with easy numbers",
+   "belief": "Takes any answer as fine and does not estimate: 800 for 198 + 305",
+   "from": "skill map",
+   "game": "ballpark-loud-lou",
+   "seenIn": "answer",
+   "comesFrom": "3.NBT.A.1-2",
+   "comesFromWhy": "The closest hundred makes the easy numbers for a check.",
+   "examples": [
+    {
+     "problem": "Sam says 198 + 305 is about 800. Is that reasonable? Estimate.",
+     "child": "Yes",
+     "answer": "No, about 200 + 300 = 500",
+     "check": ""
+    },
+    {
+     "problem": "Is 70 for \"6 packs of 4 plus 7\" reasonable?",
+     "child": "yes it is",
+     "answer": "No, 24 + 7 = 31",
+     "check": ""
+    },
+    {
+     "problem": "Mia says 602 - 198 = 804. Is her answer reasonable?",
+     "child": "Yes",
+     "answer": "No, about 600 - 200 = 400",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "answer_must_match_the_estimate",
+   "about": "Near the guess is good enough",
+   "belief": "Thinks a right answer has to be the estimate itself, so 503 is not reasonable because the guess was 500",
+   "from": "picked by hand",
+   "newWorld": "Flamingo Taxi",
+   "seenIn": "answer",
+   "comesFrom": "3.NBT.A.1-2",
+   "comesFromWhy": "A rounded number is near the real one, not the same as it.",
+   "examples": [
+    {
+     "problem": "Sam says 198 + 305 = 503. Is that reasonable? Estimate.",
+     "child": "No, it should be 500",
+     "answer": "Yes, 200 + 300 = 500, and 503 is close",
+     "check": ""
+    },
+    {
+     "problem": "Is 19 for \"4 packs of 6 minus 5\" reasonable?",
+     "child": "No",
+     "answer": "Yes, 24 - 5",
+     "check": ""
+    },
+    {
+     "problem": "Lea works out 602 - 198 = 404. Use an estimate. Is her answer reasonable?",
+     "child": "No, because 600 - 200 = 400",
+     "answer": "Yes, about 400",
+     "check": ""
+    }
+   ]
+  }
+ ]
+}

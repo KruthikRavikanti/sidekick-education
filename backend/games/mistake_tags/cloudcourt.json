@@ -1,0 +1,144 @@
+{
+ "6.RP.A.2-1": [
+  {
+   "id": "rate_turned_around",
+   "about": "Divide by the number of the thing after per",
+   "belief": "Divides the two numbers in any order, so the answer says pounds per dollar",
+   "from": "skill map, Eedi 26908",
+   "game": "speedrun-one-second-flat",
+   "seenIn": "answer",
+   "comesFrom": "5.NF.B.3-1",
+   "comesFromWhy": "12 ÷ 4 and 4 ÷ 12 have to be two different things first.",
+   "examples": [
+    {
+     "problem": "12 dollars buys 4 pounds of apples. What is the cost per pound?",
+     "child": "1/3",
+     "answer": "3 dollars",
+     "check": ""
+    },
+    {
+     "problem": "12 dollars buys 4 pounds of apples. What is the cost per pound?",
+     "child": "0.33",
+     "answer": "3",
+     "check": ""
+    },
+    {
+     "problem": "A car goes 150 miles in 3 hours. Miles per hour?",
+     "child": "0.02",
+     "answer": "50",
+     "check": ""
+    },
+    {
+     "problem": "Find the unit rate: 20 pages in 5 minutes.",
+     "child": "1/4",
+     "answer": "4 pages per minute",
+     "check": "20 ÷ 5 = 4"
+    }
+   ]
+  },
+  {
+   "id": "subtracts_for_the_unit_rate",
+   "about": "A unit rate shares equally, so it divides",
+   "belief": "Takes the smaller number away from the bigger one to find the amount for one",
+   "from": "skill map, Eedi 26909",
+   "newWorld": "Cloud on Probation",
+   "seenIn": "answer",
+   "comesFrom": "3.OA.A.2-1",
+   "comesFromWhy": "Per one means shared into equal parts, and that is what division does.",
+   "examples": [
+    {
+     "problem": "12 dollars buys 4 pounds of apples. What is the cost per pound?",
+     "child": "8 dollars",
+     "answer": "3 dollars",
+     "check": ""
+    },
+    {
+     "problem": "A car goes 150 miles in 3 hours. Miles per hour?",
+     "child": "147",
+     "answer": "50",
+     "check": ""
+    },
+    {
+     "problem": "10 liters of water fill 4 tanks. How many liters per tank?",
+     "child": "6",
+     "answer": "2.5",
+     "check": "10 ÷ 4 = 2.5"
+    },
+    {
+     "problem": "Find the unit rate: 20 pages in 5 minutes.",
+     "child": "15",
+     "answer": "4 pages per minute",
+     "check": "20 ÷ 5 = 4"
+    }
+   ]
+  }
+ ],
+ "6.RP.A.2-2": [
+  {
+   "id": "rate_turned_around",
+   "about": "The thing after per is the one",
+   "belief": "Mixes up which of the two things is the one, so cups per batch is read as batches per cup",
+   "from": "skill map, Eedi 26908",
+   "game": "speedrun-pit-talk",
+   "seenIn": "answer",
+   "comesFrom": "6.RP.A.2-1",
+   "comesFromWhy": "The amount for one has to be found before it can be said.",
+   "examples": [
+    {
+     "problem": "6 cups of flour make 2 batches. Finish: ___ cups per batch.",
+     "child": "1/3",
+     "answer": "3",
+     "check": ""
+    },
+    {
+     "problem": "40 pages in 5 days is how many pages per day?",
+     "child": "0.125",
+     "answer": "8",
+     "check": ""
+    },
+    {
+     "problem": "There are 24 pencils for 8 students. How many pencils for each student?",
+     "child": "1/3 of a pencil",
+     "answer": "3",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "whole_amount_for_one",
+   "about": "Per means for just one",
+   "belief": "Reads per batch as the amount for all the batches together",
+   "from": "skill map",
+   "newWorld": "Cloud on Probation",
+   "seenIn": "answer",
+   "comesFrom": "6.RP.A.2-1",
+   "comesFromWhy": "The amount for one has to be found before it can be said.",
+   "examples": [
+    {
+     "problem": "6 cups of flour make 2 batches. Finish: ___ cups per batch.",
+     "child": "6",
+     "answer": "3",
+     "check": ""
+    },
+    {
+     "problem": "40 pages in 5 days is how many pages per day?",
+     "child": "40 pages",
+     "answer": "8",
+     "check": ""
+    },
+    {
+     "problem": "There are 24 pencils for 8 students. How many pencils for each student?",
+     "child": "24",
+     "answer": "3",
+     "check": ""
+    },
+    {
+     "problem": "In 3 hours a printer prints 90 posters. Complete the sentence: ___ posters per hour.",
+     "child": "90 posters per hour",
+     "answer": "30",
+     "check": ""
+    }
+   ]
+  }
+ ]
+}

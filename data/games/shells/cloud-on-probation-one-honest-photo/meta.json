@@ -1,0 +1,10 @@
+{
+  "subskillId": "6.RP.A.2-2",
+  "title": "Cloud on Probation: One Honest Photo",
+  "emoji": "📸",
+  "premise": "Nim is in court. Take the photo that makes his statement true, or he confesses to far too much.",
+  "idea": "A strip shows what Nim did: 6 ruined picnics in 2 weeks. The child pulls a camera frame over it until it holds exactly one week, and the photo fills in the sentence: 3 picnics per week. A child who puts the whole strip in the photo makes him say 6 picnics per week, and the judge works it out: every week 6 makes 12. Later the marks for the one are gone, and the thing after per is named first.",
+  "author": "Claude (shell)",
+  "shell": "cloudcourt",
+  "mistake": "whole_amount_for_one"
+}

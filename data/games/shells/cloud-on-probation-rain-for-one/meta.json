@@ -1,0 +1,10 @@
+{
+  "subskillId": "6.RP.A.2-1",
+  "title": "Cloud on Probation: Rain for One",
+  "emoji": "🌧️",
+  "premise": "Nim the cloud owes the city some fair rain. Set the amount for one, and he gives everybody the same.",
+  "idea": "Nim holds 12 liters for 4 cacti. The child squeezes him until the glass for ONE cactus is right, then he drifts over all four and pours the same amount each time. 3 liters each uses him up exactly. A child who subtracts sets 12 − 4 = 8: the first cactus needs a snorkel, the second gets the last 4 and two dry out. One round is rain per hour, one gives less than a liter each.",
+  "author": "Claude (shell)",
+  "shell": "cloudcourt",
+  "mistake": "subtracts_for_the_unit_rate"
+}

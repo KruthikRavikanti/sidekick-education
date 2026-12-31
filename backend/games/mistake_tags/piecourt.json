@@ -1,0 +1,144 @@
+{
+ "8.F.B.4-2": [
+  {
+   "id": "swaps_start_and_rate",
+   "about": "The start stands alone, the change goes with x",
+   "belief": "Puts the starting amount with x and lets the change stand alone",
+   "from": "skill map",
+   "game": "growth-check-film-the-story",
+   "comesFrom": "8.EE.B.6-3",
+   "comesFromWhy": "In y = mx + b the m is the slope and the b is the start. That has to be clear first.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "A plumber charges 40 dollars to come plus 25 dollars per hour. Write a function for the cost.",
+     "child": "y = 40x + 25",
+     "answer": "y = 25x + 40",
+     "check": ""
+    },
+    {
+     "problem": "A plant is 3 cm tall and grows 2 cm each week. Write a rule for its height h after w weeks.",
+     "child": "h = 3w + 2",
+     "answer": "h = 2w + 3",
+     "check": ""
+    },
+    {
+     "problem": "A gym costs $15 to join and $9 a class. Write an equation for the total cost C of n classes.",
+     "child": "C = 9 + 15n",
+     "answer": "C = 9n + 15",
+     "check": ""
+    },
+    {
+     "problem": "A tank holds 60 liters and loses 4 liters every minute. Write y as a function of x.",
+     "child": "y = 60x - 4",
+     "answer": "y = 60 - 4x",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "one_time_amount_every_time",
+   "about": "What comes once is not counted again for every x",
+   "belief": "Adds the one-time amount and the rate, then takes that many again for every x",
+   "from": "picked by hand",
+   "newWorld": "Pie Court",
+   "comesFrom": "7.RP.A.2-1",
+   "comesFromWhy": "The child treats every steady change as proportional, so everything gets multiplied by x.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "A plumber charges 40 dollars to come plus 25 dollars per hour. Write a function for the cost.",
+     "child": "y = 65x",
+     "answer": "y = 25x + 40",
+     "check": ""
+    },
+    {
+     "problem": "Bowling costs $3 for shoes and $5 a game. Write an equation for the cost c of g games.",
+     "child": "c = 8g",
+     "answer": "c = 5g + 3",
+     "check": ""
+    },
+    {
+     "problem": "Maya has 12 stickers. She gets 4 more every day. Which function gives her stickers s after d days?",
+     "child": "s = 12d + 4d",
+     "answer": "s = 12 + 4d",
+     "check": ""
+    },
+    {
+     "problem": "A taxi ride is $2.50 to get in and $1.50 for each mile. Write f(x) for x miles.",
+     "child": "f(x) = 4x",
+     "answer": "f(x) = 1.5x + 2.5",
+     "check": ""
+    }
+   ]
+  }
+ ],
+ "8.F.B.4-3": [
+  {
+   "id": "numbers_without_meaning",
+   "about": "Saying what each number means in the story",
+   "belief": "Names the numbers slope and intercept and thinks that explains them",
+   "from": "skill map",
+   "game": "growth-check-caption-this",
+   "comesFrom": "6.EE.C.9-1",
+   "comesFromWhy": "First comes knowing what x and y count in the story, and which one depends on the other.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "In y = 25x + 40 for the plumber, what do 25 and 40 mean?",
+     "child": "25 is the slope and 40 is the y-intercept",
+     "answer": "25 dollars per hour; 40 dollars to show up",
+     "check": ""
+    },
+    {
+     "problem": "In y = 20 - 2x, what does -2 mean?",
+     "child": "It is the slope",
+     "answer": "The candle gets 2 cm shorter each hour",
+     "check": ""
+    },
+    {
+     "problem": "The height of a plant is h = 3w + 5 after w weeks. Explain the 3 in this situation.",
+     "child": "3 is the rate of change",
+     "answer": "The plant grows 3 cm every week",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "start_is_the_first_one",
+   "about": "The number alone is there before the first one",
+   "belief": "Thinks the starting amount is what the first hour or the first item gives",
+   "from": "picked by hand",
+   "newWorld": "Pie Court",
+   "comesFrom": "7.RP.A.2-4",
+   "comesFromWhy": "The child has to know what the point at x = 0 says, and that it is not the point at x = 1.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "In y = 25x + 40 for the plumber, what do 25 and 40 mean?",
+     "child": "40 dollars for the first hour, 25 dollars for every hour after that",
+     "answer": "25 dollars per hour; 40 dollars to show up",
+     "check": ""
+    },
+    {
+     "problem": "A gym costs y = 15x + 30 dollars for x months. What does the 30 mean?",
+     "child": "It is what the first month costs",
+     "answer": "30 dollars to join, before any month",
+     "check": ""
+    },
+    {
+     "problem": "The height of a plant is y = 3x + 8 cm after x weeks. What does 8 tell you?",
+     "child": "It is 8 cm tall after 1 week",
+     "answer": "It was 8 cm tall at the start",
+     "check": ""
+    },
+    {
+     "problem": "A candle has height y = 20 - 2x after x hours. Explain 20 and -2.",
+     "child": "20 cm in the first hour; it burns 2 cm each hour",
+     "answer": "20 cm tall at the start; 2 cm shorter each hour",
+     "check": ""
+    }
+   ]
+  }
+ ]
+}

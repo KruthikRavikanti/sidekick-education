@@ -1,0 +1,10 @@
+{
+  "subskillId": "1.G.A.2-2",
+  "title": "Belly Flop Toast: Rise, Tower!",
+  "emoji": "🥐",
+  "premise": "The divers need a new tower. Cut flat dough, pull it up into solids, and let the table turn!",
+  "idea": "The child sees a photo of a tower and hears the names of its solids. Flat dough is cut with a circle, square, triangle or rectangle and pulled up, with a flat top or to a tip. Whoever takes a triangle for a cone builds a tower that looks right in the photo. Then the table turns, the corners come around and the tower tips over. So a solid shape is more than what its front looks like, and a tower is made of solids that can be named.",
+  "author": "Claude (shell)",
+  "shell": "toastdivers",
+  "mistake": "flat_names_for_solids"
+}

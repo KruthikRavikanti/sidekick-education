@@ -1,0 +1,10 @@
+{
+  "subskillId": "3.OA.D.8-3",
+  "title": "Flamingo Taxi: Near Is Good Enough",
+  "emoji": "🐸",
+  "premise": "Guess with easy numbers. Then seat a frog in every taxi that will only wobble.",
+  "idea": "Three flamingo taxis, one guess. The child makes 198 + 305 easy, 200 + 300, and pulls the front flamingos up to about 500. At the other end of each taxi stands somebody with an answer: 803, 503, 500. A frog gets into every taxi that will only wobble. 503 is not 500, but it is near, so it could be right. Whoever waits for exactly 500 leaves a good taxi empty, and it calls: And me? A frog on 803 slides down the poles and splashes into the lagoon.",
+  "author": "Claude (shell)",
+  "shell": "flamingotaxi",
+  "mistake": "answer_must_match_the_estimate"
+}

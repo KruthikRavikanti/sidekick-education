@@ -1,0 +1,10 @@
+{
+  "subskillId": "3.OA.D.8-2",
+  "title": "Flamingo Taxi: One Equals Sign",
+  "emoji": "🦩",
+  "premise": "Two flamingos carry the Frog King and his soup. Write the story in one line, or he slides off!",
+  "idea": "The two poles of a royal chair are an equals sign, and a flamingo stands at each end, exactly as tall as its side of the equation. The child hangs the signs of a two-step story in one line: 3 × 8 − 6 = c. Whoever writes = after every step gets 3 × 8 = 24 − 6 = c: one bird is 24 tall and the next one 18, the poles tip, and the king slides into the lagoon with the soup bowl on his head. With one = both birds are 18 tall and not one drop is spilled.",
+  "author": "Claude (shell)",
+  "shell": "flamingotaxi",
+  "mistake": "runs_on_with_equals"
+}

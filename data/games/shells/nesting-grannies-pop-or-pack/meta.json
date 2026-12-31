@@ -1,0 +1,10 @@
+{
+  "subskillId": "4.OA.C.5-3",
+  "title": "Nesting Grannies: Pop or Pack",
+  "emoji": "🫖",
+  "premise": "Big grannies go in, little grannies come out. Someone lost numbers from the guest list!",
+  "idea": "The rule × 3 is a house where every granny who goes in pops into 3 smaller ones who come out. A number under in still has to pop, a number under out has popped already, so the child chooses to pop the crowd open or to pack it up again and then does it by hand, granny by granny. Whoever mixes up in and out pops the 12 who came out, writes 36 under in, and the house bursts with 108 grannies.",
+  "author": "Claude (shell)",
+  "shell": "nestinggrannies",
+  "mistake": "input_output_swapped"
+}
