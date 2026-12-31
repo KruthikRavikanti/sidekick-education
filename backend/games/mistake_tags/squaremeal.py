@@ -82,5 +82,5 @@ def _(w):
     a, b, c = q
     said = w.words.replace(',', '')
     shown = [Fraction(x) for x in re.findall(_N, re.sub(_SQ, '', said))]
-    if re.search(_SQ, said): return shown[:3] == [a, b, c] or shown[:3] == [b, a, c]
+    if re.search(_SQ, said): return shown[:3] in ([a, b, c], [b, a, c]) or a * a + b * b in shown
     return a * a + b * b in shown or [a * a, b * b] == shown[:2]

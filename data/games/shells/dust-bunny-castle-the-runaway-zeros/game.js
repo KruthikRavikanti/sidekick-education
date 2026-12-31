@@ -5,7 +5,7 @@ Sidekick.game(Sidekick.shell({
   place: "yard",
   title: "Dust Bunny Castle: The Runaway Zeros",
   emoji: "🏰",
-  premise: "The Count's printer cannot stop printing zeros. Make an estimate, then cut the paper where it makes sense!",
+  premise: "The Count's printer cannot stop printing. Make an estimate, then cut the paper where it makes sense!",
   outro: "6 × 5 = 30. Then come all three zeros of 600 and 50: 30,000.",
   hint: "Multiply the front digits. Then add every zero of both round numbers.",
   tag: "zero_of_the_product_used_up",

@@ -22,9 +22,9 @@ Sidekick.game(Sidekick.shell({
   spares: [
     { kind: "stretch", x: [1, 2, 5], y: [4, 8, 20] },
     { kind: "stretch", x: [4, 5, 8], y: [10, 12.5, 20] },
-    { kind: "stretch", x: [1, 2, 6], y: [6, 7, 11], tag: "first_pair_speaks_for_all" },
+    { kind: "stretch", x: [1, 2, 4], y: [5, 6, 8], tag: "first_pair_speaks_for_all" },
     { kind: "stretch", x: [2, 3, 5], y: [4, 5, 7], tag: "first_pair_speaks_for_all" },
-    { kind: "stretch", x: [1, 2, 5], y: [5, 8, 17], as: "graph", tag: "first_pair_speaks_for_all" },
-    { kind: "stretch", x: [2, 4, 7], y: [8, 12, 18], as: "graph", tag: "first_pair_speaks_for_all" }
+    { kind: "stretch", x: [1, 2, 4], y: [5, 8, 14], as: "graph", tag: "first_pair_speaks_for_all" },
+    { kind: "stretch", x: [2, 3, 5], y: [8, 10, 14], as: "graph", tag: "first_pair_speaks_for_all" }
   ]
 }));

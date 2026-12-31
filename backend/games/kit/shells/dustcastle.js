@@ -3,8 +3,8 @@
      kind: 'zap', a: 36, b: 24            24 of them: first the row for 4, then the row for 20. What makes a ten rides on to the next column and comes late, hair already on end.
      kind: 'zap', a: 247, b: 36, give: true    the Count has done the first row, the child does the second
                                           Late ones belong on the rug, AFTER the zap: 2 × 4 and 2 more. Under the dome they are copied as well: (2 + 2) × 4. That trap makes itself.
-     kind: 'rooms', a: 612, b: 48         an estimate. Pull the castle 6 (hundreds) wide and 5 (tens) high, one window is 100 × 10 bunnies. A broken printer adds zeros without end to the real
-                                          product: cut the paper where the number fits 30 windows. The trap (the 0 of 30 is taken for one of the zeros, 3,000) makes itself.
+     kind: 'rooms', a: 612, b: 48         an estimate. Pull the castle 6 (hundreds) wide and 5 (tens) high, one window is 100 × 10 bunnies. A broken printer prints the real product and
+                                          then goes on with nonsense digits (never plain zeros, they would show where to cut): cut the paper where the number fits 30 windows. The trap (the 0 of 30 is taken for one of the zeros, 3,000) makes itself.
    For 'rooms' the two front digits must make 10, 20, 30 or 40, and rounding must not change how many digits the product has.
    Round keys: kind, a, b, give; teach, ask, why, win, say, hint or hints, tag.
    Game keys:  title, emoji, premise, outro, hint or hints, tag, play (false: no warm-up), snacks (six emoji), place ('lab' or 'yard'), rounds (3 to 6). */
@@ -154,7 +154,7 @@
   var rooms = {
     read: function (o, no) {
       if (!int(o.a, 12, 9999) || !int(o.b, 12, 99)) no('needs `a` (12 to 9999) and `b` (12 to 99)'); var A = lead(o.a), B = lead(o.b), est = A.up * A.p * B.up * B.p, v = o.a * o.b, len = String(v).length; if (A.up > 9 || B.up > 9) no('must not round up to a longer number'); if (A.up * B.up % 10) no('needs front digits that make 10, 20, 30 or 40'); if (String(est).length !== len) no('needs a product with as many digits as the estimate');
-      return { kind: 'rooms', a: o.a, b: o.b, A: A, B: B, est: est, v: v, len: len, cell: A.p * B.p, tape: (String(v) + '00000000').slice(0, 8), sort: 'rooms' };
+      return { kind: 'rooms', a: o.a, b: o.b, A: A, B: B, est: est, v: v, len: len, cell: A.p * B.p, tape: (String(v) + String(v * v * 7 + 13579).slice(1)).slice(0, 8), sort: 'rooms' };
     },
     data: function () { return { w: 1, h: 1, up: false, cut: 0 }; }, action: 'Snip!',
     num: function (r, d) { return d.cut ? +r.tape.slice(0, d.cut) : 0; },

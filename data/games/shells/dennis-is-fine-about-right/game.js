@@ -22,7 +22,7 @@ Sidekick.game(Sidekick.shell({
   spares: [
     { job: "mats", d: 9.3, h: 0.3, slip: 31 },
     { job: "mats", d: 6.4, h: 0.2, slip: 3.2 },
-    { job: "ladder", d: 11.2, h: 0.4, slip: -28 },
+    { job: "ladder", d: 11.6, h: 0.4, slip: -29 },
     { job: "ladder", d: 15.3, h: 0.3, slip: 51 },
     { job: "part", d: 18.5, h: 0.2, slip: 37 },
     { job: "part", d: 21.5, h: 0.4, slip: 8.6 }

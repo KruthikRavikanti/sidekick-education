@@ -133,7 +133,7 @@
     height: 122, action: 'Try the box!',
     read: function (o, no) {
       var r = { make: o.make, angle: o.angle, size: o.size, model: o.model || null }; if (['acute', 'right', 'obtuse', 'wider', 'same'].indexOf(o.make) < 0) no('needs `make`: acute, right, obtuse, wider or same'); if (!int(o.angle, 15, 165) || o.angle % 5) no('needs `angle` from 15 to 165, in steps of 5'); if (!int(o.size, 12, 40) || o.size % 4) no('needs `size` from 12 to 40, in steps of 4');
-      if (o.make === 'wider' || o.make === 'same') { if (!r.model || !int(r.model.angle, 15, 150) || r.model.angle % 5 || !int(r.model.size, 24, 32)) no('needs `model`: { angle, size 24 to 32 }'); if (r.model.angle <= o.angle) no('needs a model that is wider than the start'); }
+      if (o.make === 'wider' || o.make === 'same') { if (!r.model || !int(r.model.angle, 15, 150) || r.model.angle % 5 || !int(r.model.size, 24, 32)) no('needs `model`: { angle, size 24 to 32 }'); if (r.model.angle <= o.angle + 5) no('needs a model that is more than 5 degrees wider than the start'); }
       r.goal = o.make === 'acute' ? 60 : o.make === 'right' ? 90 : o.make === 'obtuse' ? 120 : o.make === 'same' ? r.model.angle : r.model.angle + 10; r.cap = r.model ? 32 : 40; if (o.size > r.cap) no('has dogs that are too long'); if (kindOf(o.angle) === o.make) no('starts with the answer'); r.big = o.size >= 32; return r;   // long dogs at the start: then the slip makes them shorter
     },
     like: function (r) { return 'corner' + (r.model ? 'two' : ''); }, data: function (r) { return { a: r.angle, len: r.size }; },
@@ -145,10 +145,10 @@
     how: function (r) { return ['Pull a tail around, and the angle opens or closes.', 'Then the square box shows what kind of angle it is.']; },
     lesson: function (r) { return ['The angle is how far the dogs open. How long they are does not matter.', { at: 2, say: r.model ? 'Look at the colored fans. They show how wide each angle is.' : 'The square box is a right angle. Smaller is acute, wider is obtuse.' }]; },
     steps: function (r, slip) { if (slip) return [{ tap: r.big ? 'shorter' : 'longer', times: r.big ? 4 : 3 }]; var n = (r.goal - r.angle) / 5, out = [], id = n > 0 ? 'open' : 'close'; n = Math.abs(n); while (n > 0) { out.push({ tap: id, times: Math.min(20, n) }); n -= 20; } return out; },
-    check: function (r, d) { return r.make === 'wider' ? d.a > r.model.angle : r.make === 'same' ? Math.abs(d.a - r.model.angle) <= 0 : kindOf(d.a) === r.make; },
+    check: function (r, d) { return r.make === 'wider' ? d.a > r.model.angle : r.make === 'same' ? Math.abs(d.a - r.model.angle) <= 5 : kindOf(d.a) === r.make; },
     trap: function (r, d) { return d.a === r.angle && d.len !== r.size; }, ready: function (r, d) { return d.moved; },
     scene: function (X) {
-      var r = X.r, d = X.d, st = X.stage, V = K.view(X, 0, 24, 100, 84, 3), show = null, stop = null, VX = r.model ? 56 : 50, VY = r.model ? 98 : 92, MX = 42, MY = 60, grab = null;
+      var r = X.r, d = X.d, st = X.stage, V = K.view(X, 0, 24, 100, 84, 3), show = null, stop = null, VX = r.model ? 56 : 50, VY = r.model ? 98 : 92, MX = 42, MY = 60, grab = null, grab0 = { a: 0, far: 0 };
       var arm = function (x, y, a, len, n, s, o) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ') rotate(' + (-a) + ')' + (a > 2 ? ' scale(1 -1)' : '') + '">' + dog(n, 1.500, len / s, o) + '</g>'; };
       var fan = function (x, y, a, q, c) { return D.path('M' + x + ' ' + y + 'L' + (x + q) + ' ' + y + 'A' + q + ' ' + q + ' 0 0 0 ' + (x + q * Math.cos(rad(a))).toFixed(2) + ' ' + (y - q * Math.sin(rad(a))).toFixed(2) + 'Z', c, 'opacity=".8" stroke="#ffffff" stroke-width=".6"'); };
       var pair = function (x, y, a, len, s, c, mood) { var up = 3.900 * s, dx = up * (1 / Math.tan(rad(Math.max(20, a)) / 2)); return fan(x, y, a, r.model ? 11 : 13, c) + '<g transform="translate(0 ' + up.toFixed(2) + ')">' + arm(x, y, 0, len, 0, s, mood) + '</g>' + '<g transform="translate(' + (-up * Math.sin(rad(a))).toFixed(2) + ' ' + (-up * Math.cos(rad(a))).toFixed(2) + ')">' + arm(x, y, a, len, 1, s, mood) + '</g>' + D.circ(x, y, 1.200, '#ffffff', 'stroke="' + INK + '" stroke-width=".6"'); };
@@ -172,13 +172,13 @@
       [['close', '↻ Close', -5, 'Close the angle a little'], ['open', '↺ Open', 5, 'Open the angle a little']].forEach(function (q, i) { X.key(q[0], q[1], 13 + i * 24.700, 23.500, false, q[3], function () { home(); sound(turn(d.a + q[2]) ? 'tick' : 'no'); }, 4.200, 114); });
       [['shorter', 'Shorter', -4, 'Shorter dogs'], ['longer', 'Longer', 4, 'Longer dogs']].forEach(function (q, i) { X.key(q[0], q[1], 62.400 + i * 24.700, 23.500, false, q[3], function () { home(); if (grow(d.len + q[2])) { sound('pop'); if (q[2] > 0) sound('whoosh'); } else sound('no'); }, 4.200, 114); });
       K.touch(st, { x: 0, y: r.model ? 70 : 30, w: 100, h: r.model ? 37 : 77, z: 8, on: function () { return X.started() && !X.won(); },
-        start: function (p) { home(); X.wave += 1; var c = tail(), f = [VX + d.len + 2, VY + 3]; grab = Math.hypot(c[0] - p[0], c[1] - p[1]) < 10 ? 'top' : Math.hypot(f[0] - p[0], f[1] - p[1]) < 9 ? 'low' : null; if (!grab) K.nope(st, p[0], p[1]); else sound('pop'); X.say(X.askFor()); X.draw(); },
+        start: function (p) { home(); X.wave += 1; var c = tail(), f = [VX + d.len + 2, VY + 3]; grab = Math.hypot(c[0] - p[0], c[1] - p[1]) < 10 ? 'top' : Math.hypot(f[0] - p[0], f[1] - p[1]) < 9 ? 'low' : null; grab0 = { a: d.a, far: Math.hypot(p[0] - VX, p[1] - VY) }; if (!grab) K.nope(st, p[0], p[1]); else sound('pop'); X.say(X.askFor()); X.draw(); },
         value: function () { return d.a * 100 + d.len; },
-        want: function (x, y) { if (!grab) return null; var dx = x - VX, dy = VY - y, len = Math.max(12, Math.min(r.cap, Math.round((Math.hypot(dx, dy) - 3) / 4) * 4)); if (grab === 'low') return d.a * 100 + len; var a = Math.atan2(Math.max(0, dy), dx) * 180 / Math.PI - 4; a = Math.max(15, Math.min(165, Math.round(a / 5) * 5)); return a * 100 + len; },
+        want: function (x, y) { if (!grab) return null; var dx = x - VX, dy = VY - y, len = Math.max(12, Math.min(r.cap, Math.round((Math.hypot(dx, dy) - 3) / 4) * 4)); if (grab === 'low') return d.a * 100 + len; var far0 = Math.hypot(dx, dy), a = Math.atan2(Math.max(0, dy), dx) * 180 / Math.PI - Math.asin(Math.min(0.4, 3.300 / Math.max(1, far0))) * 180 / Math.PI; if (Math.abs(a - grab0.a) < 9 && Math.abs(far0 - grab0.far) > 4) a = grab0.a; /* pulled straight out: only longer, not wider */ a = Math.max(15, Math.min(165, Math.round(a / 5) * 5)); return a * 100 + len; },
         set: function (v) { d.a = Math.floor(v / 100); d.len = v % 100; d.moved = true; sound('tick'); X.draw(); st.changed(); } });
       warm(X);
       var tryBox = function (good) {
-        home(); show = { k: 0, end: false, bonk: false }; sound('whoosh'); stop = tween(X, 900, function (k) { show.k = 1 - (1 - k) * (1 - k); paint(); }, function () {
+        home(); if (good && r.make === 'same') d.a = r.model.angle; /* close enough by eye: he shuffles into place */ show = { k: 0, end: false, bonk: false }; sound('whoosh'); stop = tween(X, 900, function (k) { show.k = 1 - (1 - k) * (1 - k); paint(); }, function () {
           show.end = true; if (!r.model && d.a < 90) { sound('chop'); show.bonk = !good; fx.boom(st, 'star', VX + B / Math.tan(rad(d.a)), VY - B, { n: 9, size: 0.8 }); if (!good) fx.shake(st, 0.5); } else sound('ding'); paint();
           if (good) { sound('yes'); X.say({ acute: 'No room for a box. Just right for pizza!', right: 'Snug! A square corner for a square box.', obtuse: 'Box in, mouse in. Good night!', wider: 'So tiny, and so wide!', same: 'One fan fits on the other. Same angle!' }[r.make]); X.sk.after(900, function () { party(X); }); }
           else { sound('no'); X.say(CORNER.trap(r, d) ? (r.big ? 'Short dogs now. And the angle? Still the same!' : 'What long dogs! And the angle? Still the same!') : r.model ? 'Look at the two fans.' : d.a < 90 ? 'Bonk! The box does not fit in.' : d.a === 90 ? 'The box fits just right.' : 'The box fits, with room to spare.'); }
@@ -197,7 +197,7 @@
       read: function (o, name) { var no = function (t) { fail('endlessotto', name + ' ' + t); }; if (!KIND[o.kind]) no('needs `kind`: dogs or corner'); var r = KIND[o.kind].read(o, no); r.kind = o.kind; return r; },
       height: of('height'), data: function (G) { return kd(G.r).data(G.r); }, say: of('say'), ask: of('ask'), action: of('action'), win: of('win'), why: of('why'), how: of('how'), lesson: of('lesson'),
       tell: function (G, d) { return kd(G.r).tell(G.r, d); }, steps: function (G, slip) { return kd(G.r).steps(G.r, slip); }, check: function (r, d) { return kd(r).check(r, d); }, trap: function (r, d) { return kd(r).trap(r, d); }, ready: function (r, d) { return kd(r).ready(r, d); },
-      scene: function (X) { return kd(X.r).scene(X); }
+      scene: function (X) { var H = kd(X.r).scene(X), V0 = K.view(X, 0, 24, 100, 90, 3, true), draw = H.draw; H.draw = function () { V0.set(X.step() === 0 ? D.oval(50, 76, 38, 1.800, '#2f6b2a', 'opacity=".25"') + P.at(50, 66, 1.450, dog(0, -22, 22, { wag: true })) : ''); draw(); }; return H; }
     });
   });
 })();

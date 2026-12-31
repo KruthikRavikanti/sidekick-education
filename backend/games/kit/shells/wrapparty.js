@@ -265,7 +265,7 @@
       say: of('say'), ask: of('ask'), action: of('action'), why: of('why'), how: of('how'), lesson: of('lesson'), win: of('win'), tell: function (G, d) { return KIND[G.r.kind].tell(G.r, d); }, steps: function (G, slip) { return KIND[G.r.kind].steps(G.r, slip); },
       check: function (r, d) { return KIND[r.kind].check(r, d); }, trap: function (r, d) { return KIND[r.kind].trap(r, d); }, ready: function (r, d) { return KIND[r.kind].ready(r, d); },
       scene: function (X) {
-        var toy = function (k, a) { return '<svg viewBox="-24 -66 48 70" style="width:100%;height:100%;overflow:visible">' + mimi(0, 0, 1, k * 10, { hat: X.pick(), turn: a || 0, mood: k === 3 ? 'yay' : '' }) + '</svg>'; };
+        var toy = function (k, a) { return '<svg viewBox="-24 -66 48 70" style="width:100%;height:100%;overflow:visible;pointer-events:none">' + mimi(0, 0, 1, k * 10, { hat: X.pick(), turn: a || 0, mood: k === 3 ? 'yay' : '' }) + '</svg>'; };
         X.play({ html: toy(0), w: 46, h: 67, x: 50, y: 66, label: 'Spin Mimi', hand: [56, 74], onTap: function (k, sp) { tween(X, 420, function (q) { sp.set({ html: toy(k - 1 + q, q * 6.2832), w: 46, h: 67 }); }); fx.boom(X.stage, 'dust', 50, 92, { n: 14, colors: ['#fff8e4', '#f3e3bd'] }); sound('toot'); } });
         var V0 = K.view(X, 0, 24, 100, 98, 2, true), V = K.view(X, 0, 24, 100, 98, 3), sc = KIND[X.r.kind].scene(X, V), draw = sc.draw;
         sc.draw = function () { V0.set(X.step() === 0 ? mimi(50, 96, 1.100, 30, {}) + cat(76, 97, 0.700, '') + moth(22, 97, 0.700, '') : ''); draw(); };

@@ -238,7 +238,7 @@
     win: function (r) { var q = gets(r); return 'Two full rooms! ' + q[0] + ' and ' + q[1] + ' make ' + r.ans + ' squares.'; },
     tell: function (r, d) { return d.a + d.b === r.t ? null : 'Look at one room at a time. How wide is it, and how high?'; },
     how: function () { return ['The wall makes two rooms. Now both are easy boxes.', { at: 1, say: 'Pull each cat up. One square of cat for each square of room.' }]; },
-    lesson: function (r) { var p = plan(r, 'v'), a = size(p.a), b = size(p.b); return ['The wall cuts it into two boxes.', { at: 1, say: 'First room: ' + a.h + ' rows of ' + a.w + ' are ' + a.h * a.w + '.' }, { at: 1 + Math.floor(a.h * a.w / 5) + a.h * a.w % 5, say: 'Second room: only ' + b.h + ' rows of ' + b.w + '. That is ' + b.h * b.w + '.' }]; },
+    lesson: function (r) { var p = plan(r, 'v'), a = size(p.a), b = size(p.b); return ['The wall cuts it into two boxes.', { at: 1, say: 'First room: ' + a.h + ' rows of ' + a.w + ' are ' + a.h * a.w + '.' }, { at: 1 + Math.floor(a.h * a.w / 5) + a.h * a.w % 5, say: 'Second room: ' + b.h + ' rows of ' + b.w + '. That is ' + b.h * b.w + '.' }]; },
     steps: function (r, slip) { var q = gets(r, slip); return [{ tap: 'cutv' }].concat(taps(PAIR[0], q[0]), taps(PAIR[1], q[1])); },
     ready: function (r, d) { return !!d.wall && d.a > 0 && d.b > 0; },
     scene: function (X, V) {
