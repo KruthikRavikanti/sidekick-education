@@ -1,0 +1,10 @@
+{
+  "subskillId": "K.G.B.4-2",
+  "title": "Prickle Park: Almost Twins",
+  "emoji": "🎀",
+  "premise": "Two shapes with just as many sides. But one row of porcupines does not fit both. Look closely!",
+  "idea": "A square has rolled over his row of four short porcupines and is happy. Now a rectangle itches. He has four sides too, so the same row looks right, but two of his sides are long. The child lays short and long porcupines until every side has one that fits, and both shapes roll together. With the friend's row his long sides still itch and he scoots over the lawn: the same number of sides, and still a different shape.",
+  "mistake": "same_number_so_same_shape",
+  "author": "Claude (shell)",
+  "shell": "pricklepark"
+}

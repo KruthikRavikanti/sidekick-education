@@ -1,0 +1,132 @@
+{
+ "K.G.B.4-1": [
+  {
+   "id": "counts_one_twice",
+   "about": "Every side and corner is counted once",
+   "belief": "Goes around the shape and counts the first side or corner again: a triangle has 4",
+   "from": "skill map",
+   "game": "camp-sticks-toast-every-corner",
+   "comesFrom": "K.CC.B.4-1",
+   "comesFromWhy": "Going around once is touching each thing one time, with one number each.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "How many sides does a triangle have?",
+     "child": "4",
+     "answer": "3",
+     "check": ""
+    },
+    {
+     "problem": "How many corners does a rectangle have?",
+     "child": "5",
+     "answer": "4",
+     "check": ""
+    },
+    {
+     "problem": "Look at the square. Count the sides.",
+     "child": "5 sides",
+     "answer": "4",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "leaves_one_side_out",
+   "about": "The side at the bottom counts too",
+   "belief": "Leaves one side or corner out, most often the one the shape sits on: a square has 3",
+   "from": "picked by hand",
+   "newWorld": "Prickle Park",
+   "comesFrom": "K.CC.B.4-1",
+   "comesFromWhy": "Each thing gets touched and gets a number, and none is passed over.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "How many sides does a triangle have?",
+     "child": "2",
+     "answer": "3",
+     "check": ""
+    },
+    {
+     "problem": "How many corners does a rectangle have?",
+     "child": "3",
+     "answer": "4",
+     "check": ""
+    },
+    {
+     "problem": "Look at the square. Count the sides.",
+     "child": "3 sides",
+     "answer": "4",
+     "check": ""
+    },
+    {
+     "problem": "A triangle has __ corners.",
+     "child": "2",
+     "answer": "3",
+     "check": ""
+    }
+   ]
+  }
+ ],
+ "K.G.B.4-2": [
+  {
+   "id": "compares_color_or_size",
+   "about": "Sides and corners tell about a shape",
+   "belief": "Tells about the color or how big it is, not about the sides and corners",
+   "from": "skill map",
+   "game": "shape-safari-binoculars",
+   "comesFrom": "K.G.A.2-1",
+   "comesFromWhy": "A shape keeps its name when it is small, big, red or blue.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "Tell one way a square and a triangle are different.",
+     "child": "The square is red",
+     "answer": "Different number of sides or corners (4 and 3)",
+     "check": ""
+    },
+    {
+     "problem": "Tell one way a square and a rectangle are alike.",
+     "child": "they are both blue",
+     "answer": "Both have 4 sides and 4 corners",
+     "check": ""
+    },
+    {
+     "problem": "How is a circle different from a square?",
+     "child": "The circle is bigger",
+     "answer": "A circle has no corners",
+     "check": ""
+    }
+   ]
+  },
+  {
+   "id": "same_number_so_same_shape",
+   "about": "Look how long the sides are too",
+   "belief": "Counts the sides, finds the same number and stops there: a square and a rectangle are just the same",
+   "from": "picked by hand",
+   "newWorld": "Prickle Park",
+   "comesFrom": "K.MD.A.2-1",
+   "comesFromWhy": "Seeing that some sides are longer needs comparing two lengths.",
+   "seenIn": "answer",
+   "examples": [
+    {
+     "problem": "Tell one way a square and a rectangle are different.",
+     "child": "They are not different, both have 4 sides",
+     "answer": "A rectangle can have 2 long sides and 2 short sides",
+     "check": ""
+    },
+    {
+     "problem": "How is a rectangle different from a square?",
+     "child": "They both have 4 corners",
+     "answer": "The square has 4 sides the same length",
+     "check": ""
+    },
+    {
+     "problem": "What is different about a square and a rectangle?",
+     "child": "nothing",
+     "answer": "The sides of the square are all the same length",
+     "check": ""
+    }
+   ]
+  }
+ ]
+}

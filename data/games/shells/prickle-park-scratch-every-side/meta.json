@@ -1,0 +1,10 @@
+{
+  "subskillId": "K.G.B.4-1",
+  "title": "Prickle Park: Scratch Every Side",
+  "emoji": "🦔",
+  "premise": "Fuzzy shapes itch on every side. Lay a row of porcupines and let them roll over it. Aaah!",
+  "idea": "A fuzzy square itches on every side. The child strokes the grass and porcupines pop up in a row, then he tumbles over them and every side comes down once. Leave out the side he sits on and he scoots across the lawn on his itchy bottom, so the child sees that the bottom is a side too. In the corner rounds every corner pops one balloon, and a corner that was left out gets him stuck.",
+  "mistake": "leaves_one_side_out",
+  "author": "Claude (shell)",
+  "shell": "pricklepark"
+}

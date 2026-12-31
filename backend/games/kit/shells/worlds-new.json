@@ -4367,6 +4367,121 @@
    }
   }
  },
+ "pricklepark": {
+  "name": "Prickle Park",
+  "oneLine": "Fuzzy shapes itch, so they tumble over a row of porcupines or balloons, one for every side or corner.",
+  "actions": [
+   "slide",
+   "drag",
+   "tap-each",
+   "match"
+  ],
+  "models": [
+   "flat-shape",
+   "counters"
+  ],
+  "topics": [
+   "shapes",
+   "counting",
+   "sorting"
+  ],
+  "numbers": [
+   "to-10"
+  ],
+  "places": [
+   "farm-garden",
+   "animals"
+  ],
+  "moods": [
+   "silly"
+  ],
+  "tone": "playful",
+  "heroes": [
+   "fuzzy shape",
+   "porcupine"
+  ],
+  "things": [
+   "porcupine",
+   "balloon",
+   "hat",
+   "hedge",
+   "lawn",
+   "lamp"
+  ],
+  "shows": "When a shape tumbles once around, every side comes down once, also the one he sat on.",
+  "bestFor": "counting sides and corners, and telling two shapes apart by their sides",
+  "notFor": "circles, curved sides, more than 6 sides, solid shapes",
+  "swap": {
+   "numbers": true,
+   "story": true,
+   "theme": true
+  },
+  "kinds": {
+   "sides": {
+    "does": "Pull out one porcupine for each side, then the shape tumbles over them and gets scratched.",
+    "keys": [
+     "shape"
+    ],
+    "actions": [
+     "slide",
+     "tap-each"
+    ],
+    "models": [
+     "flat-shape",
+     "counters"
+    ],
+    "topics": [
+     "shapes",
+     "counting"
+    ],
+    "numbers": [
+     "to-10"
+    ]
+   },
+   "corners": {
+    "does": "Pull out one balloon for each corner, then every corner pops one as the shape tumbles.",
+    "keys": [
+     "shape"
+    ],
+    "actions": [
+     "slide",
+     "tap-each"
+    ],
+    "models": [
+     "flat-shape",
+     "counters"
+    ],
+    "topics": [
+     "shapes",
+     "counting"
+    ],
+    "numbers": [
+     "to-10"
+    ]
+   },
+   "twin": {
+    "does": "A friend has his row. Lay short and long porcupines so that each side of the other shape has one that fits.",
+    "keys": [
+     "friend",
+     "shape"
+    ],
+    "actions": [
+     "drag",
+     "match"
+    ],
+    "models": [
+     "flat-shape"
+    ],
+    "topics": [
+     "shapes",
+     "sorting"
+    ],
+    "numbers": [
+     "to-10"
+    ]
+   }
+  }
+ },
  "puppyhotel": {
   "name": "Puppy Hotel",
   "oneLine": "A strip of small pictures shows pups who come or go; the child acts it out and makes the number that fits.",
