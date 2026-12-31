@@ -2,12 +2,15 @@
 import asyncio
 import json
 import os
+import shutil
+import subprocess
 import uuid
 
 import pytest
 
 from backend import main
 from backend.games import checks, frame, library, prompts, service
+from backend.games.frame import build_document
 from backend.games.models import GameDraft, GameReview
 from backend.games.pipeline import build_game
 from backend.games.robot import RobotUnavailable, failures, play, run_robot
@@ -846,7 +849,7 @@ def test_after_five_tries_an_older_game_shows_how_step_by_step(tmp_path):
     for slug in ('factor-or-multiple', 'cube-builder', 'germ-lab'):
         html, _ = build_document(LIBRARY[slug]['code'], LIBRARY[slug]['css'], seed=7)
         (tmp_path / f'{slug}.html').write_text(html, encoding='utf-8')
-    done = subprocess.run(['node', 'scripts/game-show-how.mjs', str(tmp_path)], cwd=str(ROOT), capture_output=True, text=True, timeout=240)
+    done = subprocess.run(['node', 'scripts/game-show-how.mjs', str(tmp_path)], cwd=str(prompts.ROOT), capture_output=True, text=True, timeout=240)
     if done.returncode != 0 and 'Executable doesn' in done.stderr:
         pytest.skip('no browser here')
     assert done.returncode == 0, done.stderr[-800:]
