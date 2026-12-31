@@ -437,6 +437,32 @@ test("the results wait until every answer is checked, then show final verdicts, 
   await assertNoHorizontalOverflow(page);
 });
 
+test("a page that is deleted while its answers are checked is said to be gone, not shown as unchecked", async ({ page }) => {
+  const fixture: Extraction = JSON.parse(await readFile(path.join(root, "fixtures/math.json"), "utf8"));
+  const result: Extraction = { ...fixture, source: "live" };
+  await page.route("**/api/extract", (route) => route.fulfill({
+    status: 200, headers: { "X-Sidekick-Upload-Id": "deleted-meanwhile" }, json: result }));
+  // Still being checked at first. After that the real server answers, and it has no such page.
+  await page.route("**/api/learning/kid/uploads/deleted-meanwhile", (route) => route.fulfill({
+    status: 200, json: { id: "deleted-meanwhile", state: "processing", stage: "analysis", working: true, answers: result.problems.map(() => null), extraction: result } }), { times: 1 });
+  const gone = page.getByRole("region", { name: "Upload work" }).getByRole("alert");
+  await readPage(page);
+  await expect(page.getByRole("heading", { name: "Checking your answers…", exact: true })).toBeVisible();
+  await expect(gone).toContainText("This page was removed.");
+  await expect(gone).toContainText("A grown-up may have deleted it. You can upload another page here.");
+  await expect(page.locator(".problem-tile")).toHaveCount(0);
+  await expect(page.getByText("Not checked")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Choose an image", exact: true })).toBeVisible();
+  await expect(page).toHaveURL(/\/kid\/homework$/);
+
+  // The same for a page that was closed while it waited, and opened again.
+  await page.route("**/api/learning/kid/uploads/deleted-later", (route) => route.fulfill({
+    status: 200, json: { id: "deleted-later", state: "processing", stage: "analysis", working: true, answers: [], extraction: result } }), { times: 2 });
+  await page.goto("/kid/homework?upload=deleted-later&wait=1");
+  await expect(gone).toContainText("This page was removed.");
+  await expect(page).toHaveURL(/\/kid\/homework$/);
+});
+
 type Card = "building" | "ready" | "none";
 // A page that has been read and checked, whose lesson and game are being made. Each card says what it is told to.
 async function pageBeingMade(page: Page) {
@@ -580,14 +606,14 @@ test("cancelling while the lesson and game are made goes back to the upload scre
 test("a checked answer shows how far the work got and marks the child's own steps, in kind words only", async ({ page }) => {
   const fixture: Extraction = JSON.parse(await readFile(path.join(root, "fixtures/math.json"), "utf8"));
   const text = (value: string | null) => ({ text: value, uncertain: false });
-  const written = (question: string, steps: string[], answer: string, id: string) => ({
+  const written = (question: string, steps: string[], answer: string | null, id: string) => ({
     ...fixture.problems[0],
     id,
     label: text(id),
     question: text(question),
     student_work: { steps: steps.map(text), final_answer: text(answer), selected_choice: text(null), status: "answered" as const },
   });
-  // A made-up page: two word problems worked in steps, and one answer Sidekick could not be sure about.
+  // A made-up page: two word problems worked in steps, one answer Sidekick could not be sure about, and two drawn ones.
   const result: Extraction = {
     ...fixture,
     source: "live",
@@ -605,6 +631,9 @@ test("a checked answer shows how far the work got and marks the child's own step
         "2",
       ),
       written("Explain how the model shows the problem.", ["It jumps back two times"], "It jumps back two times", "3"),
+      // Two answers drawn on the page: one the reader put into words, one only the check saw.
+      written("Shade 3/4 of the bar.", ["[shaded 2 of the 4 parts of the bar]"], null, "4"),
+      written("Circle the bigger group.", [], null, "5"),
     ],
   };
   await page.route("**/api/extract", (route) => route.fulfill({
@@ -618,8 +647,8 @@ test("a checked answer shows how far the work got and marks the child's own step
       id: "work-check",
       state: "completed",
       stage: "completed",
-      answers: ["incorrect", "correct", "ungraded"],
-      work: [{ reached: "some", steps: ["ok", "off"] }, { reached: "finished", steps: ["ok", "ok"] }, null],
+      answers: ["incorrect", "correct", "ungraded", "incorrect", "incorrect"],
+      work: [{ reached: "some", steps: ["ok", "off"] }, { reached: "finished", steps: ["ok", "ok"] }, null, null, null],
     },
   }));
   await page.route("**/api/games/kid/suggestion?*", (route) => route.fulfill({
@@ -629,7 +658,7 @@ test("a checked answer shows how far the work got and marks the child's own step
   await page.getByLabel("Choose work image", { exact: true }).setInputFiles(path.join(root, "fixtures/pages/math-worksheet.png"));
   await page.getByRole("button", { name: "Read my work", exact: true }).click();
   const tiles = page.locator(".problem-tile");
-  await expect(tiles).toHaveCount(3);
+  await expect(tiles).toHaveCount(5);
   const detail = page.locator(".problem-detail");
   // The first answer is not right: the step that works is ticked, the step to look at again is pointed out,
   // and the bar says the work got partway.
@@ -654,6 +683,13 @@ test("a checked answer shows how far the work got and marks the child's own step
   await expect(detail.getByText("Not checked", { exact: true })).toBeVisible();
   await expect(detail.locator(".step-mark")).toHaveCount(0);
   await expect(detail.locator(".work-progress")).toHaveCount(0);
+  // A verdict never stands beside words saying the answer could not be read.
+  for (const [tile, line] of [[3, "Your answer is in your steps above."], [4, "We checked this one on your page."]] as const) {
+    await tiles.nth(tile).click();
+    await expect(detail.getByText("Not correct", { exact: true })).toBeVisible();
+    await expect(detail.getByText(line, { exact: true })).toBeVisible();
+    await expect(detail.getByText(/couldn’t read/)).toHaveCount(0);
+  }
   // Nothing a child reads here uses the words Sidekick never says to a child.
   const words = (await page.locator("main").innerText()).toLowerCase();
   for (const banned of ["wrong", "incorrect", "fail", "behind", "gap", "grade level", "stupid", "dumb", "bad job", "easy"])
@@ -688,6 +724,44 @@ test("tiles follow the page's own numbering: parts are lettered and pages scanne
   await expect(page.locator(".problem-detail h3")).toHaveText("Problem 3");
   await expect(tiles.nth(4)).toHaveAttribute("aria-pressed", "true");
   await assertNoHorizontalOverflow(page);
+});
+
+test("on a phone, tapping a number on a long page brings that problem onto the screen, and a short page stays put", async ({ page }) => {
+  const fixture: Extraction = JSON.parse(await readFile(path.join(root, "fixtures/math.json"), "utf8"));
+  const withProblems = (count: number): Extraction => ({
+    ...fixture,
+    source: "live",
+    worksheet: { ...fixture.worksheet, shared_context: [] },
+    problems: Array.from({ length: count }, (_, index) => ({
+      ...fixture.problems[0], id: `p-${index}`, context_refs: [], label: { text: String(index + 1), uncertain: false } })),
+  });
+  let count = 30;
+  await page.route("**/api/extract", (route) => route.fulfill({ status: 200, json: withProblems(count) }));
+  const detail = page.locator(".problem-detail");
+  const tile = (number: number) => page.getByRole("button", { name: new RegExp(`^Problem ${number},`) });
+  // Where a tap leaves the page: the tile is well on the screen first, as it is when a finger can reach it.
+  const tap = async (number: number) => {
+    await tile(number).evaluate((element) => element.scrollIntoView({ block: "center", behavior: "instant" }));
+    const before = await page.evaluate(() => window.scrollY);
+    await tile(number).tap();
+    await expect(detail.locator("h3")).toHaveText(`Problem ${number}`);
+    return before;
+  };
+  await readPage(page);
+  await expect(page.locator(".problem-tile")).toHaveCount(30);
+  for (const number of [2, 1, 30]) {
+    await tap(number);
+    await expect(detail.locator("h3")).toBeInViewport({ ratio: 1 });
+    await expect(detail.locator(".problem-question")).toBeInViewport({ ratio: 1 });
+  }
+  // With few problems the opened one is already there, so the page does not move under the finger.
+  await page.getByRole("button", { name: "Upload more work", exact: true }).click();
+  count = 6;
+  await readPage(page);
+  await expect(page.locator(".problem-tile")).toHaveCount(6);
+  const before = await tap(5);
+  await page.waitForTimeout(600);
+  expect(await page.evaluate(() => window.scrollY)).toBe(before);
 });
 
 test("a worksheet that numbers its sections over again is counted 1, 2, 3 in page order", async ({ page }) => {

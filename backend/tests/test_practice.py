@@ -266,6 +266,22 @@ def test_older_children_have_no_practice_card(family, security_context):
     assert client.get('/api/practice/kid/home').json() == {'card': None, 'sent': []}
 
 
+def test_a_child_who_moves_to_grade_8_can_still_finish_the_puzzles_left_half_done(family, security_context):
+    child, client = family
+    test_id = begin(client)
+    send_answer(client, test_id, 1, notLearned=True)
+    with security_context.db.transaction() as conn:
+        conn.execute("UPDATE kid_profiles SET grade='8' WHERE id=?", (child['id'],))
+    # The way back is on their home, and "Finish these first, or start this one?" gets its two buttons from it.
+    resume = {'kind': 'resume', 'testId': test_id, 'topic': bank.topics()[TOPIC]['name'], 'left': 9}
+    assert client.get('/api/practice/kid/home').json()['card'] == resume
+    other = mutate(client, 'POST', '/api/practice/kid/tests', json={'kind': 'topic', 'topicId': '3.NF.A.1'})
+    assert other.status_code == 409 and other.json()['error']['code'] == 'practice_unfinished'
+    play(client, security_context, test_id)
+    # Finished: the home of an older child has no practice card, as before.
+    assert client.get('/api/practice/kid/home').json()['card'] is None
+
+
 # ------------------------------------------------------------------ Find my spot
 
 def topics_of(security, test_id):

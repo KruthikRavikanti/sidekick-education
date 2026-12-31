@@ -136,9 +136,10 @@ def picture(data):
     to IMAGE_EDGE anyway, so shrinking it here loses nothing it would have seen.
     """
     from PIL import Image
+    from .gap.storage import OPENING
     kind = _kind(data)
     try:
-        with Image.open(io.BytesIO(data)) as image:
+        with OPENING, Image.open(io.BytesIO(data)) as image:
             if kind and max(image.size) <= IMAGE_EDGE and len(data) <= IMAGE_BYTES:
                 return kind, data
             image = image.convert("RGB")

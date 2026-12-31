@@ -52,6 +52,11 @@ async def build_one(db, clock, job, adapter=None, robot=None):
     return version_id, failure
 
 
+def building():
+    """Whether this process is working through queued builds right now."""
+    return _drain_lock.locked()
+
+
 async def drain(db, clock, adapter=None, robot=None, limit=20):
     """Work through queued builds. Safe to call often: only one drain runs at a time."""
     if _drain_lock.locked():

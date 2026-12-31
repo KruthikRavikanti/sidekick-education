@@ -292,7 +292,7 @@ function ProblemCard({
               work.final_answer.text === null &&
               work.selected_choice.text === null && (
                 <p className="blank-note">
-                  There is an answer here, but we couldn’t read it.
+                  {graded ? "Sidekick checked this one on the page itself." : "There is an answer here, but we couldn’t read it."}
                 </p>
               )}
           </>
@@ -500,7 +500,13 @@ function KidProblemDetail({
         )}
         {!hasAnswer && !hasChoice && (
           <p className="blank-note">
-            {work.status === "blank" ? "No answer here yet." : "There’s an answer here, but we couldn’t read it."}
+            {work.status === "blank"
+              ? "No answer here yet."
+              : work.status === "answered" && work.steps.length > 0
+                ? "Your answer is in your steps above."
+                : graded
+                  ? "We checked this one on your page."
+                  : "There’s an answer here, but we couldn’t read it."}
           </p>
         )}
       </div>
@@ -545,6 +551,16 @@ function KidResults({
   const selectedIndex =
     selection.page === result && selection.index >= 0 && selection.index < result.problems.length ? selection.index : order[0] ?? 0;
   const selected = result.problems[selectedIndex];
+  // On a phone a page with many problems opens the tapped one below the screen, as if the tap did nothing. Bring it up then.
+  function openProblem(index: number) {
+    setSelection({ page: result, index });
+    requestAnimationFrame(() => {
+      const detail = document.getElementById("problem-detail");
+      if (!detail || detail.getBoundingClientRect().top < window.innerHeight - 240) return;
+      const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      detail.scrollIntoView({ block: "nearest", behavior: still ? "instant" : "smooth" });
+    });
+  }
   const worksheet = result.worksheet;
   const subject = { math: "Math", ela: "Reading and writing", unknown: null }[worksheet.subject];
   const printedGrade = gradeLevel(worksheet.printed_grade.text);
@@ -611,7 +627,7 @@ function KidResults({
               aria-pressed={selectedIndex === i}
               aria-label={`Problem ${labels[i]}, ${statuses[i].label}`}
               aria-controls="problem-detail"
-              onClick={() => setSelection({ page: result, index: i })}
+              onClick={() => openProblem(i)}
             >
               <span className="problem-tile-number">{labels[i]}</span>
               <span className="problem-tile-status">{statuses[i].icon}{statuses[i].label}</span>

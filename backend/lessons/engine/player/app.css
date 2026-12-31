@@ -5,6 +5,8 @@
 .chip.none{display:none}.chip>b{display:none;font-family:Fredoka,sans-serif;font-weight:600;font-size:18px}
 .chip.has>b{display:inline;animation:pop .45s cubic-bezier(.3,1.5,.5,1)}
 #chipans{font-style:normal;background:var(--orange);border-radius:8px;padding:0 8px}.chip.fixed #chipans{background:var(--lime)}#chipans,#slipans{white-space:nowrap}
+.chip em,.slip .q em{font-style:normal;font-family:Nunito,sans-serif;font-weight:800;font-size:.72em;opacity:.8}button.chip{border:0;cursor:pointer;text-align:left}
+.bookpanel.which{left:0;right:auto;background:var(--cream);outline:3px solid var(--sand);width:min(420px,90vw);z-index:41}.which small{letter-spacing:0;font-size:14px}.which b{font-size:17px}
 .bookbtn b{display:inline-grid!important;place-items:center;min-width:26px;height:26px;border-radius:50%;background:var(--forest);color:var(--sand);font-size:14px}
 .bookbtn.bump{animation:bump .5s}@keyframes bump{40%{transform:scale(1.25) rotate(-4deg);background:var(--lime)}}
 .bookpanel{position:absolute;right:0;top:52px;z-index:20;width:min(320px,90vw);background:var(--lime);border-radius:24px;padding:18px 20px;display:flex;flex-direction:column;gap:6px}
@@ -146,6 +148,16 @@
 .card .sortui.swrap{flex-wrap:wrap;gap:4px 5px;align-content:center;min-width:0;max-height:80px}.card .sortui.swrap .ntile.now{flex:0 0 100%;display:block;height:30px;line-height:30px;font-size:17px;border-radius:10px;min-width:0;padding:0 10px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.card .sortui.swrap .ans{min-height:34px;font-size:15px;padding:0 9px}
 .card.tight{gap:6px;padding:0 12px}.card.tight .q,.card.tight .q.sm{font-size:17px;line-height:1.12}.card.tight .ans{padding:0 11px;font-size:16px;min-height:46px}.card.tight .tiles2{gap:5px}.card.tight .hint{padding:0 10px}
 .hint{flex:none;min-height:52px;padding:0 18px;border-radius:999px;background:var(--orange);font-family:Fredoka,sans-serif;font-weight:600;font-size:18px}
+.card .how{display:block;margin-top:3px;font:700 14.5px/1.15 Nunito,sans-serif}
+/* what a hint lights up, and what it takes away */
+.litup{animation:litup 1.1s ease-in-out infinite;position:relative;z-index:3}@keyframes litup{0%,100%{box-shadow:0 0 0 3px var(--sun)}50%{box-shadow:0 0 0 7px var(--sun)}}
+.card .litup{animation-name:litcard}@keyframes litcard{0%,100%{box-shadow:0 0 0 3px var(--forest)}50%{box-shadow:0 0 0 6px var(--forest)}}
+svg .litup{stroke:var(--sun);animation-name:litsvg}@keyframes litsvg{0%,100%{stroke-width:3}50%{stroke-width:7}}
+.gone2{opacity:.22!important;pointer-events:none;animation:none!important}
+.hint.call{animation:beat 1.2s ease-in-out infinite}
+.tapper{position:absolute;z-index:40;pointer-events:none;animation:tapper 1.2s ease-in-out both}@keyframes tapper{0%{opacity:0;transform:translate(70px,60px)}45%{opacity:1;transform:none}55%{transform:scale(.8)}65%{transform:none}100%{opacity:0;transform:none}}
+.skipintro.over{background:var(--forest2);color:var(--sand);padding:0 20px 0 16px}
+.narrow .talk{flex-wrap:wrap}.narrow .skipintro.over{position:static;order:9;margin:0 auto;min-height:44px;font-size:16px;padding:0 18px 0 14px}
 .cnt{flex:none;font-size:28px;background:var(--cream);border-radius:16px;padding:6px 16px;min-width:64px;text-align:center}
 .tiles2{display:flex;gap:8px;flex:none;align-items:center}
 .ntile{min-width:58px;height:58px;border-radius:16px;background:var(--cream);font-size:34px;touch-action:none;position:relative;z-index:6;padding:0 10px}
@@ -179,8 +191,19 @@
 .scene .zone{transition:opacity .4s}.scene.slipbig .zone{opacity:.12}
 .slip.asking .q b,#chip.asking:not(.fixed) #chipans{background:var(--sun)}
 .again{flex:none;width:56px;height:56px;border-radius:50%;background:var(--forest2);color:var(--sand);display:grid;place-items:center}
-.poster{position:absolute;inset:0;z-index:10;background:var(--forest);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;transition:opacity .4s}
-.started .poster{opacity:0;pointer-events:none}.poster h1{font-size:clamp(32px,5vw,54px);line-height:1;color:var(--cream)}.poster p{font-size:19px}
+.poster{position:absolute;inset:0;z-index:10;background:var(--forest);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;transition:opacity .4s,visibility 0s}
+.started .poster{opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}.poster h1{font-size:clamp(32px,5vw,54px);line-height:1;color:var(--cream)}.poster p{font-size:19px}
+/* Looking back before the lesson: the problem, what the child said, and what went wrong. */
+.looking #chip{display:none}
+.poster.back{justify-content:safe center;gap:16px;padding:16px;overflow-y:auto}.poster.back>svg{display:none}.poster.back h1{font-size:clamp(20px,2.4vw,28px)}.poster.back #psub{font-size:16px;margin-top:-10px}
+.look{position:relative;width:min(720px,100%);background:var(--cream);color:var(--forest);border-radius:28px;padding:18px 26px 20px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.poster .look p{font-size:18px;line-height:1.3}.poster .look .lookfrom{font-size:15px;font-weight:800;padding-right:56px}.poster .look .lookq{font-size:clamp(20px,2.5vw,28px);line-height:1.2;padding-right:44px}.poster .look .lookq.long{font-size:20px}
+.lookpic{display:block;max-width:100%;max-height:min(170px,22vh);background:#fff;border-radius:16px;padding:6px 10px}
+.poster .look .lookchoices{display:flex;flex-wrap:wrap;gap:6px}.lookchoices span{background:var(--sand);border-radius:999px;padding:4px 14px;font-size:16px}
+.poster .look .looksaid{font-weight:800;display:flex;flex-wrap:wrap;align-items:center;gap:8px}.looksaid b{background:var(--orange);border-radius:14px;padding:3px 14px;font-size:22px;line-height:1.25}.got .looksaid b{background:var(--lime)}
+.poster .look .lookwhat{font-size:19px;font-weight:800}
+.looksay{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;background:var(--sand);display:grid;place-items:center}
+.poster.back .go{min-height:60px;font-size:24px}.narrow .poster.back{padding:10px 10px 16px;gap:10px}.narrow .look{padding:14px 16px 16px;gap:8px;border-radius:22px}.narrow .poster .look .lookwhat,.narrow .poster .look p{font-size:16px}.narrow .poster .look .lookfrom{font-size:14px}.narrow .poster .look .lookq{font-size:20px;padding-right:0}.narrow .poster .look .lookq.long{font-size:17px}
 .go{display:inline-flex;align-items:center;gap:12px;min-height:72px;padding:0 36px 0 30px;border-radius:999px;background:var(--sun);color:var(--forest);font-family:Fredoka,sans-serif;font-weight:600;font-size:28px}
 .ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--sand);border-radius:28px;padding:10px 14px;margin-top:14px}
 .pp{flex:none;width:56px;height:56px;border-radius:50%;background:var(--forest);color:var(--sand);display:grid;place-items:center}

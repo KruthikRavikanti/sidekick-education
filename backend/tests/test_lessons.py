@@ -430,6 +430,18 @@ def test_every_piece_takes_a_childs_taps_with_something_picked_before(tmp_path):
     assert out['off'] == [] and out['errors'] == [] and out['tried']['groups'] >= 16
 
 
+def test_every_press_of_hint_does_something_and_a_turn_can_start_over(tmp_path):
+    # The real player, pressed the way a stuck child presses it. SIDEKICK_LESSONS_VERIFY_ALL=1 plays every shipped lesson.
+    few = ['area-inside', 'clock-fives', 'main-idea', 'verb-match']
+    every = __import__('os').environ.get('SIDEKICK_LESSONS_VERIFY_ALL')
+    pages = []
+    for name in sorted(SHIPPED) if every else few:
+        lesson = checked(SHIPPED[name])
+        html, _ = frame.build_document(lesson, frame.kit_bundle(lesson), next_label='Keep going')
+        pages.append(str(open_page(html, tmp_path / f'{name}.html')))
+    assert in_browser('lesson_hints.mjs', *pages, timeout=900) == []
+
+
 def ribbon(bars=None):
     """A ribbon word problem drawn as a bar, like a real one where "Small 2 3/4" came out as "mall 2 3/" on a narrow piece."""
     bars = bars or [{'label': 'Ribbon', 'segs': [{'w': 2.75, 't': 'Small 2 3/4', 'color': 'orange'}, {'w': 4.375, 't': 'Large 4 3/8', 'color': 'sun'}, {'w': 5.375, 't': '?'}], 'total': '12 1/2'}]
@@ -2247,6 +2259,12 @@ def test_a_page_cut_off_by_a_restart_offers_try_again_on_a_server_without_a_work
     child, client = family
     cut_off, fine = upload(security_context, child, state='processing'), upload(security_context, child)
     monkeypatch.setattr(after_upload, 'builds_here', lambda security: True)
+    with security_context.db.transaction() as conn:   # and a game that was being built
+        conn.execute("INSERT INTO game_jobs(id,subskill_id,status,lease_until,created_at,updated_at) VALUES('g1',?,'running',9e9,1,1)", (SKILL,))
+
+    def game():
+        with security_context.db.transaction() as conn:
+            return conn.execute('SELECT status FROM game_jobs').fetchone()[0]
 
     async def start():
         async with main.lifespan(main.app):
@@ -2256,9 +2274,9 @@ def test_a_page_cut_off_by_a_restart_offers_try_again_on_a_server_without_a_work
     try:
         monkeypatch.setenv('APP_ENV', 'test')
         assert run(start()) is False   # development and tests are left alone
-        assert client.get(f'/api/learning/kid/uploads/{cut_off}').json()['state'] == 'processing'
+        assert client.get(f'/api/learning/kid/uploads/{cut_off}').json()['state'] == 'processing' and game() == 'running'
         monkeypatch.setenv('APP_ENV', 'production')
-        assert run(start()) is True
+        assert run(start()) is True and game() == 'failed'
     finally:
         main.app.state.security = before
     page = client.get(f'/api/learning/kid/uploads/{cut_off}').json()

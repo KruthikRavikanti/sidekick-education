@@ -181,7 +181,7 @@ a.kid-practice-card { text-decoration: none; }
 .results-kid .problem-tile-blank[aria-pressed="true"] { outline-color: var(--sand); }
 .results-kid .problem-tile:focus-visible { outline: 3px solid var(--forest); outline-offset: 3px; }
 .results-kid .problem-tile-legend { margin: 18px 0 22px; font-size: 13px; font-weight: 800; color: var(--forest); line-height: 1.7; }
-.results-kid .problem-detail { border-radius: 28px; padding: 28px; background: #fff; color: var(--night); }
+.results-kid .problem-detail { scroll-margin: 16px; border-radius: 28px; padding: 28px; background: #fff; color: var(--night); }
 .results-kid .problem-detail-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
 .results-kid .problem-detail h3 { font-size: 27px; line-height: 1.2; margin: 0; color: var(--forest); }
 .results-kid .problem-detail .status { font-size: 12px; padding: 7px 12px; }

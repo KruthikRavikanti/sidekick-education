@@ -185,19 +185,15 @@ function LessonContent({ lessonId, fromHome = false }: { lessonId: string; fromH
               </div>
             </div>
           ) : (
-            <>
-              {/* Shown only on a phone held upright, where the lesson's pictures are small. */}
-              <p className="lesson-turn-tip">Turn your phone sideways for a bigger picture.</p>
-              <GameFrame
-                key={attempt}
-                src={`/api/lessons/kid/${encodeURIComponent(lesson.id)}/frame`}
-                title={lesson.title}
-                kit={lesson.frameVersion}
-                token={lesson.messageToken}
-                onMessage={(message) => void onMessage(message)}
-                onStopped={(reason) => setStopped(reason)}
-              />
-            </>
+            <GameFrame
+              key={attempt}
+              src={`/api/lessons/kid/${encodeURIComponent(lesson.id)}/frame`}
+              title={lesson.title}
+              kit={lesson.frameVersion}
+              token={lesson.messageToken}
+              onMessage={(message) => void onMessage(message)}
+              onStopped={(reason) => setStopped(reason)}
+            />
           )
         ) : null}
         <FormError message={error} />

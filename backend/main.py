@@ -37,10 +37,14 @@ from .games.api import router as games_router
 from .lessons.api import router as lessons_router
 from .practice.api import router as practice_router
 from .gap.homework import persist_ingest, resume_upload
-from .gap.storage import max_upload_bytes
+from .gap.storage import OPENING, max_upload_bytes
 MAX_IMAGE_BYTES = 10 * 1024 * 1024
 MAX_BODY_BYTES = MAX_IMAGE_BYTES + 64 * 1024
-MAX_PIXELS = 24_000_000
+# The standard photo of a recent iPhone is 5712 by 4284, which is 24,470,208 pixels.
+MAX_PIXELS = 25_000_000
+# A photo above this is halved on the way in, so it needs no more memory than the photos below it. Half of it is still
+# about as much as the reader looks at.
+FULL_SIZE_PIXELS = 24_000_000
 Image.MAX_IMAGE_PIXELS = MAX_PIXELS
 register_heif_opener(thumbnails=False, depth_images=False, aux_images=False, decode_threads=2)
 MIME_FORMATS = {"image/jpeg": "JPEG", "image/png": "PNG", "image/webp": "WEBP",
@@ -162,6 +166,7 @@ async def lifespan(_app):
                 stopped = release_interrupted(security)
                 if stopped:
                     print(f"uploads stopped by a restart: {stopped}", flush=True)
+                after_upload.close_games(security, starting=True)
                 tasks.append(asyncio.create_task(after_upload.tend(security)))
     except Exception as error:   # it must never stop the server
         print(f"looking after uploads and lessons: could not start ({type(error).__name__})", flush=True)
@@ -211,6 +216,17 @@ async def http_error_handler(request, exc):
                        "This page could not be found." if exc.status_code == 404 else "The request could not be completed.", exc.status_code)
 
 
+# Said when a new photo from the same phone would be turned down in the same way. A screenshot of it opens.
+TOO_BIG_TO_OPEN = "This photo is too big to open. Take a screenshot of it, and upload the screenshot."
+
+
+def _check_size(image):
+    if image.width * image.height > MAX_PIXELS:
+        raise ExtractionError("invalid_image", TOO_BIG_TO_OPEN, 400)
+    if min(image.size) < 64:
+        raise ExtractionError("invalid_image", "This picture is too small to read. Choose a bigger one.", 400)
+
+
 def prepare_image(data: bytes, mime: str) -> bytes:
     if not data:
         raise ExtractionError("empty_file", "This photo didn’t open. Please choose another one.", 400)
@@ -219,25 +235,29 @@ def prepare_image(data: bytes, mime: str) -> bytes:
     if mime not in MIME_FORMATS:
         raise ExtractionError("unsupported_file", "Choose a JPG, PNG, WebP, HEIC, or HEIF photo.", 415)
     try:
-        with warnings.catch_warnings():
+        with OPENING, warnings.catch_warnings():
             warnings.simplefilter("error", Image.DecompressionBombWarning)
             with Image.open(io.BytesIO(data)) as image:
                 if image.format != MIME_FORMATS[mime] or getattr(image, "n_frames", 1) != 1:
                     raise ValueError
-                if image.width * image.height > MAX_PIXELS or min(image.size) < 64:
-                    raise ValueError
+                _check_size(image)
                 image.verify()
             with Image.open(io.BytesIO(data)) as image:
+                if image.width * image.height > FULL_SIZE_PIXELS:
+                    image.draft("RGB", (image.width // 2, image.height // 2))   # a JPEG is opened at half its size; others are not
                 image.load()
                 # HEIF transformations may change dimensions during decoding.
-                if image.width * image.height > MAX_PIXELS or min(image.size) < 64:
-                    raise ValueError
+                _check_size(image)
+                if image.width * image.height > FULL_SIZE_PIXELS:
+                    image = (image if image.mode == "RGB" else image.convert("RGB")).reduce(2)
                 normalized = ImageOps.exif_transpose(image).convert("RGB")
                 normalized.info.clear()
                 out = io.BytesIO()
                 normalized.save(out, format="PNG")
                 return out.getvalue()
-    except (UnidentifiedImageError, OSError, ValueError, SyntaxError, RuntimeError, EOFError, Image.DecompressionBombError, Image.DecompressionBombWarning):
+    except (Image.DecompressionBombError, Image.DecompressionBombWarning):
+        raise ExtractionError("invalid_image", TOO_BIG_TO_OPEN, 400) from None
+    except (UnidentifiedImageError, OSError, ValueError, SyntaxError, RuntimeError, EOFError):
         raise ExtractionError("invalid_image", "This photo didn’t open. Try taking a new one.", 400) from None
 
 

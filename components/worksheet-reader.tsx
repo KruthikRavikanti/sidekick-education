@@ -36,6 +36,7 @@ const MAX_BYTES = 10 * 1024 * 1024;
 type Phase = "upload" | "reading" | "results";
 // How long the results wait for every answer to be checked before the page is shown anyway.
 const CHECK_WAIT_MS = 4 * 60_000;
+const REMOVED = "A grown-up may have deleted it. You can upload another page here.";
 
 export function WorksheetReader({ initialUploadId }: { initialUploadId?: string } = {}) {
   const { session, refresh } = useAccountSession();
@@ -252,6 +253,10 @@ export function WorksheetReader({ initialUploadId }: { initialUploadId?: string 
             setPhase("reading");
             setReopening(false);
             const checks = await waitForChecks(openId, controller.signal, CHECK_WAIT_MS);
+            if (checks.gone) {
+              removed();
+              return;
+            }
             if (checks.answers) setAnswers(checks.answers);
             if (checks.work) setWork(checks.work);
             checkedRef.current = checks.done;
@@ -314,6 +319,10 @@ export function WorksheetReader({ initialUploadId }: { initialUploadId?: string 
         const look = await ask(`/api/learning/kid/uploads/${uploadId}`, controller.signal);
         const record = look?.data as UploadRecord | null | undefined;
         if (controller.signal.aborted) return;
+        if (look?.response.status === 404) {
+          removed();
+          return;
+        }
         if (Array.isArray(record?.answers)) setAnswers(record.answers);
         if (Array.isArray(record?.work)) setWork(record.work);
         // A look that did not get through is no answer: look again.
@@ -371,6 +380,12 @@ export function WorksheetReader({ initialUploadId }: { initialUploadId?: string 
     if (cameraRef.current) cameraRef.current.value = "";
     window.scrollTo({ top: 0, behavior: "instant" });
     setTimeout(() => headingRef.current?.focus(), 0);
+  }
+
+  // The page was deleted while its answers were being checked: there is nothing left to show.
+  function removed() {
+    reset();
+    setError(REMOVED);
   }
 
   async function readWorksheet() {
@@ -434,6 +449,10 @@ export function WorksheetReader({ initialUploadId }: { initialUploadId?: string 
         setStage("checking");
         try {
           const checks = await waitForChecks(savedId, controller.signal, CHECK_WAIT_MS);
+          if (checks.gone && controllerRef.current === controller) {
+            removed();
+            return;
+          }
           verdicts = checks.answers;
           progress = checks.work;
           checkedRef.current = checks.done;
@@ -708,7 +727,7 @@ export function WorksheetReader({ initialUploadId }: { initialUploadId?: string 
                     <div className="error-message" role="alert">
                       <TriangleAlert size={19} aria-hidden="true" />
                       <div>
-                        <strong>Let’s try that again.</strong>
+                        <strong>{error === REMOVED ? "This page was removed." : "Let’s try that again."}</strong>
                         <p>{error}</p>
                       </div>
                     </div>

@@ -206,6 +206,13 @@ def _pool(conn, security, kid_id, active):
     return found
 
 
+def _played(conn, kid_id, subskill_id):
+    """A skill whose game this child has finished, so "Play one more" works too after a game their grade gave them."""
+    finished = conn.execute("SELECT 1 FROM game_runs WHERE kid_id=? AND subskill_id=? AND status='completed'", (kid_id, subskill_id)).fetchone()
+    target = get_subskill(conn, subskill_id) if finished else None
+    return target if target and target['active'] else None
+
+
 def practice(security, kid_id, active):
     """Up to three games to keep practicing, from earlier uploads, with no new upload needed.
 
@@ -348,8 +355,9 @@ def start(security, kid_id, body, active):
         if earlier:
             return _run_view(conn, conn.execute('SELECT * FROM game_runs WHERE id=?', (earlier['run_id'],)).fetchone())
         if body.subskillId:
-            # Straight from the practice list or "play again": the skill must come from this child's own uploads or practice puzzles.
-            target = _pool(conn, security, kid_id, active).get(body.subskillId)
+            # Straight from the practice list or "play again": the skill must come from this child's own uploads, practice
+            # puzzles or finished games.
+            target = _pool(conn, security, kid_id, active).get(body.subskillId) or _played(conn, kid_id, body.subskillId)
             if not target:
                 raise AccountError('not_found', 'That game was not found.', 404)
             version, since = library.playable(conn, body.subskillId, settings.require_approval, settings.premade), None

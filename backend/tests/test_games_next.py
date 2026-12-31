@@ -185,6 +185,23 @@ def test_grade_run_resumes_and_finishes_through_existing_status_and_parent_histo
     assert sum(item['status'] == 'completed' and item['solo'] == GOOD_RESULT['solo'] for item in history) == 2
 
 
+def test_play_one_more_works_after_a_game_the_childs_grade_gave_them(family, security_context, games_on):
+    child, client = family
+    store_for(security_context, MATH[0])
+    store_for(security_context, MATH[1])
+    first = picked(client)   # no uploads and no puzzles yet
+    assert start(client, MATH[0]).status_code == 404   # not finished: nothing to play again
+    finish(client, first)
+    again = start(client, MATH[0])
+    assert again.status_code == 200 and again.json()['id'] != first['id'] and again.json()['targetSkill']['id'] == MATH[0]
+    assert start(client, MATH[1]).status_code == 404   # a game they have never played is still not theirs to pick
+    # Finished by one child is not finished by another.
+    picker(client); unlock(client)
+    sibling = create_child(client, name='Maya', grade='3', avatar='owl').json()
+    picker(client); select_child(client, sibling['id'])
+    assert start(client, MATH[0]).status_code == 404
+
+
 def test_next_and_start_request_keys_cannot_bypass_upload_derived_pool(family, security_context, games_on):
     child, client = family
     store_for(security_context, MATH[0])

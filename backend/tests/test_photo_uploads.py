@@ -1,15 +1,18 @@
 """Real HEIF decoding, temporary previews, and private-original upload boundaries."""
 
 import io
+import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from unittest.mock import AsyncMock
 
 import pytest
 from PIL import Image
 
-from backend import main
-from backend.gap import uploads
+from backend import claude, main
+from backend.gap import storage, uploads
 from backend.models import Extraction
+from backend.provider import ExtractionError
 from backend.tests.account_helpers import mutate, picker
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -60,6 +63,74 @@ def test_heif_is_normalized_for_reader_but_original_stays_private(
     assert original.content == heif_photo
     assert original.headers["content-type"] == mime
     assert original.headers["cache-control"] == "no-store"
+
+
+def iphone_photo(fmt):
+    """The size a recent iPhone takes by default: 5712 by 4284. The left third is dark. A JPEG is stored on its side with a note
+    to turn it, as phones do; a HEIC is stored upright."""
+    photo = Image.new("RGB", (4284, 5712), "white")
+    photo.paste((30, 30, 30), (0, 0, 1428, 5712))
+    exif = Image.Exif()
+    exif[315] = "private camera metadata"
+    output = io.BytesIO()
+    if fmt == "JPEG":
+        exif[274] = 6
+        photo = photo.transpose(Image.Transpose.ROTATE_90)
+    photo.save(output, fmt, quality=80, exif=exif, **({} if fmt == "JPEG" else {"enc_params": {"preset": "ultrafast"}}))
+    return output.getvalue()
+
+
+@pytest.mark.parametrize("fmt,mime", [("JPEG", "image/jpeg"), ("HEIF", "image/heic")])
+def test_the_standard_iphone_photo_is_read_and_kept_as_it_was_sent(kid_client, monkeypatch, fmt, mime):
+    reader = AsyncMock(return_value=fixture_extraction())
+    monkeypatch.setattr(main, "extract_with_vision", reader)
+    data = iphone_photo(fmt)
+    response = kid_client.post("/api/extract", files={"file": ("photo", data, mime)})
+    assert response.status_code == 200, response.text
+    with Image.open(io.BytesIO(reader.await_args.args[0])) as page:
+        # Half as wide and half as high, the right way up.
+        assert page.format == "PNG" and page.mode == "RGB" and page.size == (2142, 2856)
+        assert max(page.getpixel((300, 1400))) < 60 and min(page.getpixel((1800, 1400))) > 220
+        assert not page.getexif()
+    original = kid_client.get(f"/api/learning/kid/uploads/{response.headers['X-Sidekick-Upload-Id']}/file")
+    assert original.content == data
+
+
+@pytest.mark.parametrize("mode,fmt,mime", [("RGB", "PNG", "image/png"), ("RGBA", "PNG", "image/png"), ("P", "PNG", "image/png"),
+                                           ("RGB", "WEBP", "image/webp"), ("L", "JPEG", "image/jpeg"), ("RGB", "JPEG", "image/jpeg")])
+def test_only_a_photo_above_the_full_size_is_halved(monkeypatch, mode, fmt, mime):
+    output = io.BytesIO()
+    Image.new(mode, (400, 300), 1 if mode == "P" else "white").save(output, fmt)
+    size = lambda: Image.open(io.BytesIO(main.prepare_image(output.getvalue(), mime))).size
+    monkeypatch.setattr(main, "FULL_SIZE_PIXELS", 400 * 300)
+    assert size() == (400, 300)
+    monkeypatch.setattr(main, "FULL_SIZE_PIXELS", 400 * 300 - 1)
+    assert size() == (200, 150)
+
+
+def test_photos_sent_at_the_same_moment_are_opened_one_at_a_time(monkeypatch):
+    output = io.BytesIO()
+    Image.effect_noise((3000, 400), 40).convert("RGB").save(output, "PNG")
+    photo, now, most = output.getvalue(), [], []
+    load = Image.Image.load
+
+    def slow_load(image):
+        now.append(1)
+        most.append(len(now))
+        time.sleep(.01)
+        now.pop()
+        return load(image)
+
+    monkeypatch.setattr(Image.Image, "load", slow_load)
+    steps = [lambda: main.prepare_image(photo, "image/png"), lambda: storage.mask_header(photo),
+             lambda: storage.check_picture(photo), lambda: claude.picture(photo)[1]]
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        assert all(done.result() for done in [pool.submit(step) for step in steps * 2])
+    assert max(most) == 1
+    # One that cannot be opened does not hold up the next.
+    with pytest.raises(ExtractionError):
+        main.prepare_image(b"not a photo", "image/png")
+    assert not storage.OPENING.locked()
 
 
 def test_parent_upload_accepts_heif(kid_client, heif_photo, monkeypatch):
@@ -199,6 +270,23 @@ def test_heif_rejects_bad_data_before_reader(kid_client, heif_photo, monkeypatch
     assert response.json()["error"]["code"] == "invalid_image"
     assert "private unreadable HEIC contents" not in response.text
     reader.assert_not_called()
+
+
+@pytest.mark.parametrize("path", ["/api/extract", "/api/images/preview"])
+def test_a_photo_that_cannot_be_used_says_what_would_help(kid_client, path):
+    def said(size, fmt="PNG", mime="image/png"):
+        output = io.BytesIO()
+        Image.new("1", size).save(output, fmt)
+        response = kid_client.post(path, files={"file": ("photo", output.getvalue(), mime)})
+        assert response.status_code == 400 and response.json()["error"]["code"] == "invalid_image"
+        return response.json()["error"]["message"]
+    # A new photo from the same phone would be just as big, so it is never told to take one.
+    for size in [(5712, 4400), (8064, 6048), (12000, 9000)]:
+        assert said(size) == "This photo is too big to open. Take a screenshot of it, and upload the screenshot."
+    assert said((40, 300)) == "This picture is too small to read. Choose a bigger one."
+    # One that is broken can be taken again.
+    broken = kid_client.post(path, files={"file": ("photo", b"not a photo", "image/png")})
+    assert broken.json()["error"]["message"] == "This photo didn’t open. Try taking a new one."
 
 
 def test_preview_bounds_chunked_body_before_multipart_parser(kid_client):

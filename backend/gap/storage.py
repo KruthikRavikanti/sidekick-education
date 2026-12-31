@@ -7,10 +7,16 @@ import sys
 import os
 import re
 import secrets
+import threading
 from pathlib import Path
 
 from PIL import Image, ImageDraw
 from backend.provider import ExtractionError
+
+
+# A phone photo takes 100 to 300 MB of memory while it is open, and the server is small. So the server opens one at a time,
+# however many families send theirs at the same moment; the others wait a second or two. Always taken in a worker thread.
+OPENING = threading.Lock()
 
 
 def setting_int(name, default, lower, upper):
@@ -88,7 +94,7 @@ def mask_header(png):
         raise ExtractionError("configuration_error", "Sidekick can’t read work right now. Please try again in a little while.", 503) from None
     if fraction == 0:
         return png
-    with Image.open(io.BytesIO(png)) as image:
+    with OPENING, Image.open(io.BytesIO(png)) as image:
         image = image.convert("RGB")
         ImageDraw.Draw(image).rectangle((0, 0, image.width, round(image.height * fraction)), fill="white")
         output = io.BytesIO()
@@ -99,7 +105,7 @@ def mask_header(png):
 def check_picture(png, long_side=1600):
     """A smaller JPEG copy of a page for checking answers against it. Checking sends the page once for each problem,
     and a full-size PNG of a photo is several megabytes; this is a few hundred kilobytes and still easy to read."""
-    with Image.open(io.BytesIO(png)) as image:
+    with OPENING, Image.open(io.BytesIO(png)) as image:
         image = image.convert("RGB")
         image.thumbnail((long_side, long_side))
         output = io.BytesIO()
