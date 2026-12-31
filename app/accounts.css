@@ -129,8 +129,7 @@ html[data-session-paused="true"] body {
   background: white;
   color: var(--night);
   font:
-    600 15px Nunito,
-    sans-serif;
+    600 15px var(--text);
   border: 1.5px solid #d2d9c8;
   border-radius: 11px;
 }
@@ -238,7 +237,7 @@ html[data-session-paused="true"] body {
   border-radius: 12px;
   background: white;
   color: #1f1f1f;
-  font: 700 14px Nunito, sans-serif;
+  font: 700 14px var(--text);
   cursor: pointer;
 }
 .google-auth-button svg {
@@ -342,7 +341,7 @@ html[data-session-paused="true"] body {
   border-color: var(--forest);
 }
 .profile-tile > span:not(.kid-avatar):not(.parent-avatar) {
-  font-family: Fredoka, sans-serif;
+  font-family: var(--display);
   font-size: 26px;
   overflow-wrap: anywhere;
   max-width: 100%;
@@ -616,8 +615,7 @@ html[data-session-paused="true"] body {
 .skill-card code {
   color: var(--muted);
   font:
-    600 10px Nunito,
-    sans-serif;
+    600 10px var(--text);
   overflow-wrap: anywhere;
 }
 .dashboard-loading {
@@ -812,16 +810,6 @@ html[data-session-paused="true"] body {
 }
 .kid-action-card:hover {
   transform: translateY(-3px);
-}
-.kid-action-icon {
-  display: grid;
-  place-items: center;
-  height: 57px;
-  width: 57px;
-  background: var(--lime);
-  border: 1.5px solid var(--forest);
-  border-radius: 18px;
-  margin-bottom: 24px;
 }
 .kid-action-card h2 {
   font-size: 28px;
@@ -1153,12 +1141,6 @@ html[data-session-paused="true"] body {
   .kid-action-card {
     padding: 26px;
     border-radius: 22px;
-  }
-  .kid-action-icon {
-    width: 51px;
-    height: 51px;
-    border-radius: 16px;
-    margin-bottom: 22px;
   }
   .kid-action-card h2 {
     font-size: 28px;

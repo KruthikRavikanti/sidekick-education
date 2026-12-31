@@ -117,11 +117,6 @@ test("child uploads remain available and nothing offers the old practice questio
   await page.goto("/kid");
   await expect(page.getByRole("link", { name: /Upload work/ })).toBeVisible();
   await expect(
-    page.getByText("Snap a photo of your math or reading homework.", {
-      exact: true,
-    }),
-  ).toBeVisible();
-  await expect(
     page.getByRole("heading", { name: "Practice my skills", exact: true }),
   ).toHaveCount(0);
   await expect(page.getByRole("link", { name: /Upload work/ })).toBeVisible();

@@ -3,13 +3,14 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { BookOpen, ChevronLeft, Play, Users } from "lucide-react";
+import { Camera, ChevronLeft, Play } from "lucide-react";
 import { APIError, errorMessage } from "@/lib/account-api";
-import { AccountShell, Avatar, FormError, useSwitchProfile } from "./account-ui";
+import { AccountShell, FormError, TopBar, useSwitchProfile } from "./account-ui";
 import { RequireMode, useAccountSession } from "./account-session";
 import { KeepPracticing, startNextGame } from "./keep-practicing";
 import { PageAdded } from "./page-added";
 import { PracticeCard, SentPuzzles, usePracticeHome } from "./practice/home";
+import { PieceFace, PieceShape, useNarrow } from "./puzzle-piece";
 import { WorksheetReader } from "./worksheet-reader";
 import { finishTour } from "./tour";
 
@@ -18,6 +19,8 @@ function KidContent() {
   const child = session!.activeKid!;
   const router = useRouter();
   const puzzles = usePracticeHome();
+  const narrow = useNarrow();
+  const young = ["K", "1", "2"].includes(child.grade);
   const [finding, setFinding] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const controller = useRef<AbortController | null>(null);
@@ -60,19 +63,19 @@ function KidContent() {
   return (
     <AccountShell kind="kid">
       <section className="kid-welcome">
-        <Avatar avatar={child.avatarKey} size="large" />
         <h1>Hey, {child.firstName}!</h1>
-        <p>What do you want to do today?</p>
         <button className="kid-next" type="button" disabled={finding} onClick={() => void playNext()}>
-          <Play size={26} aria-hidden="true" fill="currentColor" />
+          <Play size={20} aria-hidden="true" fill="currentColor" />
           {finding ? "Finding your game…" : "Play my next game"}
         </button>
         {message ? <p className="kid-next-status" role="status">{message}</p> : null}
       </section>
-      <KeepPracticing />
-      <div className="kid-actions">
+      <div className="kid-notes">
         <PageAdded />
         <SentPuzzles home={puzzles} />
+      </div>
+      {/* The two big things to do are two puzzle pieces that fit together. */}
+      <div className="kid-actions">
         <Link
           className="kid-action-card homework-action"
           data-tour="upload"
@@ -80,25 +83,25 @@ function KidContent() {
           prefetch={false}
           onClick={finishTour}
         >
-          <span className="kid-action-icon">
-            <BookOpen size={29} aria-hidden="true" />
+          <PieceShape shade="orange" edges={narrow ? [0, 0, 1, 0] : [1, 1, 0, 0]} knob={narrow ? 50 : 62} />
+          <span className="kid-action-title">
+            <PieceFace who="orange" />
+            <h2>Upload work</h2>
           </span>
-          <h2>Upload work</h2>
-          <p>Snap a photo of your math or reading homework.</p>
-          <span className="kid-action-arrow" aria-hidden="true">
-            ↗
+          <span className="kid-action-sheet lined-paper">
+            <span className="handwriting" aria-hidden="true">
+              <span>{young ? "2 + 3 = 5" : "7 × 8 = 56"}</span>
+              <span>{young ? "4 + 1 =" : "6 × 9 ="}</span>
+            </span>
+            <span className="kid-action-go">
+              <Camera size={20} aria-hidden="true" />
+              Take a photo
+            </span>
           </span>
         </Link>
-        <PracticeCard home={puzzles} />
+        <PracticeCard home={puzzles} young={young} narrow={narrow} />
       </div>
-      <section className="kid-steps" aria-labelledby="kid-steps-title">
-        <h2 id="kid-steps-title">How it goes</h2>
-        <ol>
-          <li>Snap your page</li>
-          <li>See what Sidekick found</li>
-          <li>Play a game made for you</li>
-        </ol>
-      </section>
+      <KeepPracticing />
     </AccountShell>
   );
 }
@@ -115,24 +118,26 @@ function HomeworkContent({ uploadId }: { uploadId?: string }) {
   const { session } = useAccountSession();
   const { go, busy, error } = useSwitchProfile();
   return (
-    <>
-      <nav className="kid-reader-toolbar" aria-label="Student work navigation">
-        <Link href="/kid" prefetch={false}>
-          <ChevronLeft size={16} aria-hidden="true" />
-          {session!.activeKid!.firstName}’s home
-        </Link>
-        <button className="text-button" disabled={busy} onClick={() => void go()}>
-          <Users size={16} aria-hidden="true" />
-          Switch profile
-        </button>
-      </nav>
-      {error && (
-        <div className="kid-reader-error">
-          <FormError message={error} />
-        </div>
-      )}
-      <WorksheetReader key={session!.activeKidProfileId} initialUploadId={uploadId} />
-    </>
+    <WorksheetReader
+      key={session!.activeKidProfileId}
+      initialUploadId={uploadId}
+      header={
+        <>
+          <TopBar kind="kid" home="/" switcher={{ go, busy }} />
+          <nav className="kid-reader-toolbar" aria-label="Student work navigation">
+            <Link className="account-back" href="/kid" prefetch={false}>
+              <ChevronLeft size={16} aria-hidden="true" />
+              {session!.activeKid!.firstName}’s home
+            </Link>
+          </nav>
+          {error && (
+            <div className="kid-reader-error">
+              <FormError message={error} />
+            </div>
+          )}
+        </>
+      }
+    />
   );
 }
 export function KidHomework({ uploadId }: { uploadId?: string }) {

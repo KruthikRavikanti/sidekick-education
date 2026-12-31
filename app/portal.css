@@ -11,9 +11,6 @@
   align-items: flex-start;
   gap: 20px;
 }
-/* The cloud by the top bar stays, as on every other screen. The one on the left would sit behind
-   the side panel, which is the same color, so it is left out here. */
-body:has(.portal)::before { background-size: 0 0, 170px 68px; }
 
 /* ---------- the side panel ---------- */
 .portal-side {
@@ -64,7 +61,7 @@ body:has(.portal)::before { background-size: 0 0, 170px 68px; }
   background: transparent;
   color: var(--forest);
   text-align: left;
-  font: 600 18px Fredoka, Nunito, sans-serif;
+  font: 600 18px var(--display);
   min-height: 48px;
   padding: 10px 18px;
   border-radius: 18px;
@@ -115,7 +112,7 @@ body:has(.portal)::before { background-size: 0 0, 170px 68px; }
 .portal-main a.button { text-decoration: none; }
 .portal-stats { display: flex; flex-wrap: wrap; gap: 26px; margin: 0; }
 .portal-stat { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
-.portal-stat dd { margin: 0; font: 600 52px/1 Fredoka, Nunito, sans-serif; }
+.portal-stat dd { margin: 0; font: 600 52px/1 var(--display); }
 .portal-stat dt { font-weight: 700; font-size: 15px; line-height: 1.25; max-width: 130px; margin-top: 4px; }
 
 /* Sections on the Work, Games and Family pages sit in their own block. */
@@ -140,10 +137,6 @@ body:has(.portal)::before { background-size: 0 0, 170px 68px; }
 /* ---------- the skill map ---------- */
 .skill-map { display: flex; flex-direction: column; gap: 20px; }
 .skill-map-body { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 20px; }
-.skill-map-areas { flex: 3 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
-.skill-map-areas .learning-filter { margin: 0; max-width: none; font-size: 14px; }
-.skill-map-areas .learning-filter input { border-radius: 999px; padding: 12px 18px; min-height: 48px; }
-.skill-map-subject h2 { font-size: 24px; margin: 6px 0 12px; }
 .skill-area-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 12px; }
 .skill-area {
   min-width: 0;
@@ -163,7 +156,7 @@ body:has(.portal)::before { background-size: 0 0, 170px 68px; }
 .skill-area:hover { box-shadow: inset 0 0 0 2px var(--forest); }
 .skill-area-needs { background: var(--orange-tint); box-shadow: none; }
 .skill-area[aria-pressed="true"] { box-shadow: inset 0 0 0 4px var(--forest); }
-.skill-area-name { font: 600 19px/1.15 Fredoka, Nunito, sans-serif; }
+.skill-area-name { font: 600 19px/1.15 var(--display); }
 .skill-dots { display: flex; flex-wrap: wrap; gap: 6px; }
 .skill-dot {
   flex: none;
@@ -219,7 +212,7 @@ body:has(.portal)::before { background-size: 0 0, 170px 68px; }
 .skill-story-block { background: var(--cream); border-radius: 18px; padding: 14px 16px; }
 .skill-story-block h5 {
   margin: 0 0 4px;
-  font: 800 12px Nunito, sans-serif;
+  font: 800 12px var(--text);
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -237,7 +230,7 @@ body:has(.portal)::before { background-size: 0 0, 170px 68px; }
 .skill-rest summary { font-weight: 800; cursor: pointer; min-height: 44px; display: flex; align-items: center; }
 .skill-rest ul { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .skill-rest li { background: var(--cream); border-radius: 14px; padding: 10px 14px; line-height: 1.35; }
-.skill-rest code { display: block; margin-top: 2px; color: var(--muted); font: 600 12px Nunito, sans-serif; }
+.skill-rest code { display: block; margin-top: 2px; color: var(--muted); font: 600 12px var(--text); }
 
 /* ---------- narrow screens: the side panel becomes a strip on top ---------- */
 @media (max-width: 860px) {
@@ -253,7 +246,7 @@ body:has(.portal)::before { background-size: 0 0, 170px 68px; }
   .skill-map-panel { padding: 22px; scroll-margin-top: 12px; }
   /* What a search found sits right under the box it was typed in, not under the whole map. */
   .is-searching :is(.skill-map-subject, .skill-legend) { display: none; }
-  .is-searching .skill-map-areas, .is-searching .skill-map-panel { flex: 1 1 100%; }
+  .is-searching .skill-map-panel { flex: 1 1 100%; }
   .skill-area-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .skill-area { padding: 16px; border-radius: 22px; }
   .skill-area-name { font-size: 17px; }
@@ -300,9 +293,6 @@ body:has(.portal)::before { background-size: 0 0, 170px 68px; }
   .portal-main .homework-history { margin: 0; }
   .portal-main .homework-history .text-button { font-size: 14px; }
   .skill-map, .skill-map-body { gap: 12px; }
-  .skill-map-areas { flex-basis: 100%; gap: 10px; }
-  .skill-map-areas .learning-filter input { min-height: 46px; margin-top: 4px; }
-  .skill-map-subject h2 { font-size: 21px; margin: 2px 0 8px; }
   .skill-area { gap: 9px; padding: 14px; }
   .skill-dots { gap: 5px; }
   .skill-dot { width: 12px; height: 12px; }

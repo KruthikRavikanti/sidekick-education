@@ -121,12 +121,6 @@ function GameContent({ runId, fromUpload }: { runId: string; fromUpload?: string
         {run ? (
           <>
             <div className="game-title">
-              <p className="account-eyebrow">
-                {run.targetSkill.subject === "math"
-                  ? "MATH"
-                  : "READING & WORDS"}{" "}
-                · A SIDEKICK GAME
-              </p>
               <h1>{run.game.title}</h1>
               <p>{run.targetSkill.name}</p>
             </div>

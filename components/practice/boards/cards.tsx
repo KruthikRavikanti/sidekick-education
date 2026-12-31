@@ -1,6 +1,7 @@
 "use client";
 
 import type { CardData } from "@/lib/practice-types";
+import { PieceShape } from "../../puzzle-piece";
 import { DragBoard, Piece, Place } from "../drag";
 import { Art, Drawn, DrawnRow, MathText, plainText } from "../math";
 import { CardFace, cardLabel, cardSize, element, emptyHoles, filledHoles, FOREST, HoleBoard, type Holes, ORANGE, range } from "./shared";
@@ -41,14 +42,16 @@ export const match_pairs = element<Pairs>({
         <div className="px-pairs-left">
           {left.map((card, index) => {
             const mate = partner(card.id);
-            const color = mate ? { background: TINTS[index % TINTS.length] } : undefined;
+            const color = mate ? { ["--piece" as string]: TINTS[index % TINTS.length] } : undefined;
             return (
               <Place key={card.id} id={`L:${card.id}`} label={`with ${cardLabel(card)}`} className={`px-pair${mate ? " px-joined" : ""}`}>
                 <Piece id={`L:${card.id}`} label={mate ? `${cardLabel(card)}, matched with ${cardLabel(mate)}` : cardLabel(card)} className="px-card px-puzzle-left" style={color}>
+                  <PieceShape edges={[0, 1, 0, 0]} knob={26} radius={14} />
                   <CardFace card={card} />
                 </Piece>
                 {mate ? (
                   <Piece id={`R:${mate.id}`} label={`${cardLabel(mate)}, matched with ${cardLabel(card)}`} className="px-card px-puzzle-right px-in" style={color}>
+                    <PieceShape edges={[0, 0, 0, -1]} knob={26} radius={14} />
                     <CardFace card={mate} />
                   </Piece>
                 ) : null}
@@ -61,6 +64,7 @@ export const match_pairs = element<Pairs>({
             used.has(card.id) ? null : (
               <Place key={card.id} id={`R:${card.id}`} label={`with ${cardLabel(card)}`} className="px-pair">
                 <Piece id={`R:${card.id}`} label={cardLabel(card)} className="px-card px-puzzle-right">
+                  <PieceShape edges={[0, 0, 0, -1]} knob={26} radius={14} />
                   <CardFace card={card} />
                 </Piece>
               </Place>

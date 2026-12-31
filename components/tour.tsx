@@ -153,7 +153,8 @@ export function TourGuide() {
       frame = requestAnimationFrame(() => {
         const next = find();
         target.current = next?.element ?? null;
-        const now = JSON.stringify(next?.found ?? null) + window.innerWidth + window.innerHeight;
+        // The page's own height counts too: when the rest of a page comes in, there is room to scroll that was not there before.
+        const now = JSON.stringify(next?.found ?? null) + [window.innerWidth, window.innerHeight, document.documentElement.scrollHeight];
         if (now === last) return;
         last = now;
         setFound(next?.found ?? null);
@@ -185,7 +186,11 @@ export function TourGuide() {
     // filling in around it and moves it. After that the page is the parent's to scroll.
     if (seen.current.element !== target.current || seen.current.stop !== found.stop.target)
       seen.current = { element: target.current, stop: found.stop.target, at: Date.now() };
-    if (Date.now() - seen.current.at < SETTLE_MS) bringIntoView(found.box, next, offsetHeight);
+    if (Date.now() - seen.current.at >= SETTLE_MS) return;
+    bringIntoView(found.box, next, offsetHeight);
+    // A form that opens scrolls itself into view too, and the two can cross. Look once more when both have come to rest.
+    const again = window.setTimeout(() => bringIntoView(found.box, next, offsetHeight), 700);
+    return () => window.clearTimeout(again);
   }, [found]);
 
   if (!on || !found) return null;

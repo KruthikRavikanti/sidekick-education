@@ -161,7 +161,6 @@ function PinContent() {
         <div className="account-section-icon">
           <ShieldCheck size={26} aria-hidden="true" />
         </div>
-        <p className="account-eyebrow">A SPACE JUST FOR PARENTS</p>
         <h1>
           {setup
             ? "Create your parent PIN."

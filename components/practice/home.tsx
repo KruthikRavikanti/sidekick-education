@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Puzzle } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { api } from "@/lib/account-api";
 import { PRACTICE, practiceTest } from "@/lib/kid-links";
 import type { PracticeHome } from "@/lib/practice-types";
+import { PieceFace, PieceShape } from "../puzzle-piece";
 import { useStartPuzzles } from "./start";
 
-const Arrow = () => <span className="kid-action-arrow" aria-hidden="true">↗</span>;
+const Arrow = () => <span className="kid-action-arrow" aria-hidden="true"><ArrowRight size={22} /></span>;
 
 /** What to do with puzzles, on the child's home. Without it the page still works, so a failed load shows nothing. */
 export function usePracticeHome() {
@@ -37,31 +38,44 @@ export function SentPuzzles({ home }: { home: PracticeHome | null }) {
   ));
 }
 
-/** The practice card, right under Upload work. */
-export function PracticeCard({ home }: { home: PracticeHome | null }) {
+/** The practice piece. It fits into Upload work: beside it, or under it on a phone. */
+export function PracticeCard({ home, young, narrow }: { home: PracticeHome | null; young: boolean; narrow: boolean }) {
   const { start, busy, dialog } = useStartPuzzles();
   const card = home?.card;
   if (!card) return null;
-  const icon = <span className="kid-action-icon"><Puzzle size={29} aria-hidden="true" /></span>;
+  const piece = (title: string, topic: string | null, line: string | null, go: string) => (
+    <>
+      <PieceShape shade="lime" edges={narrow ? [-1, 0, 0, 0] : [0, 0, 1, -1]} knob={narrow ? 50 : 62} />
+      <span className="kid-action-title">
+        <PieceFace who="lime" />
+        <h2>{title}</h2>
+      </span>
+      <span className="kid-action-sheet">
+        {topic ? <span className="kid-action-topic"><strong>{topic}</strong> <span>{line}</span></span> : (
+          <span className="sample-pair" aria-hidden="true">
+            <span><PieceShape edges={[0, 1, 0, 0]} knob={20} radius={9} />{young ? "2 + 3" : "12 ÷ 6"}</span>
+            <span><PieceShape edges={[0, 0, 0, -1]} knob={20} radius={9} />{young ? "5" : "6 × ? = 12"}</span>
+          </span>
+        )}
+        <span className="kid-action-go">{go}</span>
+      </span>
+    </>
+  );
   if (card.kind === "again")
     return (
       <div className="px-again">
         {dialog}
         <button type="button" className="kid-action-card px-practice-card" disabled={busy} onClick={() => void start({ kind: "topic", topicId: card.topicId })}>
-          {icon}
-          <h2>Try {card.topic} again</h2>
-          <p>10 puzzles.</p>
-          <Arrow />
+          {piece("Try again", card.topic, "10 puzzles", "Start")}
         </button>
         <Link className="px-quiet" href={PRACTICE} prefetch={false}>Pick something else</Link>
       </div>
     );
   return (
     <Link className="kid-action-card px-practice-card" href={card.kind === "resume" ? practiceTest(card.testId) : PRACTICE} prefetch={false}>
-      {icon}
-      <h2>{card.kind === "resume" ? `Keep going: ${card.topic}` : "Let’s practice from our question bank"}</h2>
-      <p>{card.kind === "resume" ? `${card.left} ${card.left === 1 ? "puzzle" : "puzzles"} left.` : "Pick a grade and a topic. 10 quick puzzles."}</p>
-      <Arrow />
+      {card.kind === "resume"
+        ? piece("Keep going", card.topic, `${card.left} ${card.left === 1 ? "puzzle" : "puzzles"} left`, "Go")
+        : piece("Practice", null, null, "Pick a topic")}
     </Link>
   );
 }

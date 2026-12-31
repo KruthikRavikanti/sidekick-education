@@ -68,7 +68,6 @@ export function AuthPage({ signup = false }: { signup?: boolean }) {
     <AccountShell>
       <div className="auth-layout">
         <div className="auth-story">
-          <p className="account-eyebrow">LITTLE STEPS. BIG POSSIBILITIES.</p>
           <h1>
             A sidekick for them.
             <br />

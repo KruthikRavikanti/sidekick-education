@@ -1,18 +1,30 @@
+/* The website's three typefaces (sidekickedu.com). A weight range that stops at medium or semibold is on purpose: a rule
+   that asks for more gets the heaviest weight of the look, never a fake bold. */
 @font-face {
-  font-family: Fredoka;
-  src: url("/fonts/fredoka-latin.woff2") format("woff2");
-  font-weight: 300 700;
+  font-family: "Funnel Display";
+  src: url("/fonts/funnel-display-latin.woff2") format("woff2");
+  font-weight: 300 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: Nunito;
-  src: url("/fonts/nunito-latin.woff2") format("woff2");
-  font-weight: 200 1000;
+  font-family: "Funnel Sans";
+  src: url("/fonts/funnel-sans-latin.woff2") format("woff2");
+  font-weight: 300 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Patrick Hand";
+  src: url("/fonts/patrick-hand-latin.woff2") format("woff2");
+  font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 :root {
+  --display: "Funnel Display", "Funnel Sans", system-ui, sans-serif; /* headings, buttons, numbers */
+  --text: "Funnel Sans", system-ui, sans-serif; /* everything else */
+  --hand: "Patrick Hand", "Comic Sans MS", cursive; /* only what a child wrote */
   --forest: #054a29;
   --lime: #b7ce63;
   --orange: #f79256;
@@ -34,7 +46,7 @@ body {
   margin: 0;
   background: var(--cream);
   color: var(--forest);
-  font-family: Nunito, system-ui, sans-serif;
+  font-family: var(--text);
   font-size: 16px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
@@ -78,7 +90,7 @@ p {
 h1,
 h2,
 h3 {
-  font-family: Fredoka, Nunito, sans-serif;
+  font-family: var(--display);
   font-weight: 500;
   line-height: 1.15;
 }
@@ -89,24 +101,6 @@ img {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-}
-.site-header {
-  max-width: 1140px;
-  width: calc(100% - 80px);
-  margin: auto;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  min-height: 112px;
-  border-bottom: 1px solid var(--border);
-}
-.site-header > a {
-  display: flex;
-}
-.site-header img {
-  width: 164px;
-  height: 49px;
-  object-fit: contain;
 }
 .header-note {
   display: flex;
@@ -167,40 +161,6 @@ img {
   margin: 0 auto 18px;
   padding-top: 12px;
 }
-.paper {
-  position: relative;
-  transform: rotate(-8deg);
-  background: var(--cream);
-  width: 94px;
-  height: 119px;
-  border: 2px solid var(--forest);
-  border-radius: 9px;
-  margin-left: 22px;
-  box-shadow: 5px 5px 0 #dfe8bb;
-  padding: 17px 14px;
-}
-.paper > span {
-  display: block;
-  width: 100%;
-  height: 3px;
-  background: #a9b5a2;
-  margin-bottom: 9px;
-  border-radius: 3px;
-}
-.paper > span:nth-child(2) {
-  width: 65%;
-}
-.paper > span:last-child {
-  width: 75%;
-}
-.paper-equation {
-  font-family: Fredoka, sans-serif;
-  font-size: 22px;
-  text-align: left;
-  color: var(--forest);
-  margin: 8px -1px 9px;
-  white-space: nowrap;
-}
 .camera-bubble {
   position: absolute;
   right: 3px;
@@ -213,13 +173,6 @@ img {
   background: var(--orange);
   border: 2px solid var(--forest);
   transform: rotate(8deg);
-}
-.illustration-spark {
-  color: var(--forest);
-  position: absolute;
-  right: 0;
-  top: 1px;
-  font-size: 26px;
 }
 .upload-dropzone h2 {
   font-size: 26px;
@@ -270,12 +223,6 @@ img {
 .button.primary:active {
   transform: translateY(2px);
   box-shadow: 0 1px 0 #032e1a;
-}
-.upload-actions > .button > svg:last-child {
-  margin-left: auto;
-}
-.upload-actions > .button > svg:first-child:not(:last-child) {
-  margin-right: auto;
 }
 .text-button {
   display: inline-flex;
@@ -650,7 +597,7 @@ img {
   padding: 19px 23px 13px;
 }
 .problem-heading h3 {
-  font-family: Nunito, sans-serif;
+  font-family: var(--text);
   display: flex;
   align-items: center;
   gap: 7px;
@@ -719,8 +666,7 @@ img {
   background: #fff0dd;
   color: #7a4018;
   font:
-    800 10px Nunito,
-    sans-serif;
+    800 10px var(--text);
   border-radius: 5px;
   padding: 3px 6px;
   margin: 3px 0 3px 8px;
@@ -849,25 +795,12 @@ img {
   .main-upload {
     padding: 56px 30px 24px;
   }
-  .site-header {
-    width: calc(100% - 60px);
-    min-height: 94px;
-  }
   .upload-actions {
     padding-right: 22px;
     padding-left: 22px;
   }
 }
 @media (max-width: 700px) {
-  .site-header {
-    min-height: 83px;
-    width: calc(100% - 40px);
-    gap: 10px;
-  }
-  .site-header img {
-    width: 140px;
-    height: 42px;
-  }
   .header-note {
     font-size: 10px;
     gap: 5px;

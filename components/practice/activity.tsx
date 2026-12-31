@@ -9,6 +9,7 @@ import { practiceDone } from "@/lib/kid-links";
 import type { PracticePuzzle, PracticeQuestion } from "@/lib/practice-types";
 import { RequireMode } from "../account-session";
 import { AccountShell } from "../account-ui";
+import { PieceStrip } from "../puzzle-piece";
 import { ELEMENTS } from "./boards";
 import { MathText, Picture, PictureTrouble } from "./math";
 import { canSpeak, cardLine, pop, quiet, setSoundOn, soundOn, speak } from "./sound";
@@ -19,17 +20,16 @@ const kept = (id: string, position: number) => `sidekick-puzzle:${id}:${position
 /** Set when the tenth puzzle goes in, so the results page can celebrate once. */
 export const celebrate = (id: string) => `sidekick-puzzle-done:${id}`;
 
-/** Ten stones and the mascot. It hops on after every answer, right or wrong, and never says how it is going. */
+/** Ten pieces that fit together, one for each puzzle. One fills in after every answer, right or wrong: it never says
+    how it is going. */
 function Path({ position, total }: { position: number; total: number }) {
   return (
-    <div className="px-path" role="img" aria-label="Your path of puzzles" style={{ ["--at" as string]: (position - 1) / (total - 1) }}>
-      {Array.from({ length: total }, (_, index) => (
-        <i key={index} className={index < position - 1 ? "px-stone px-past" : index === position - 1 ? "px-stone px-now" : "px-stone"}>
-          {index === total - 1 ? <img src="/practice/art/flag.webp" alt="" /> : null}
-        </i>
-      ))}
-      <img key={position} className="px-hopper" src="/sidekick-mascot.svg" alt="" />
-    </div>
+    <PieceStrip
+      total={total}
+      done={position - 1}
+      label="Your path of puzzles"
+      className={(index) => (index < position - 1 ? "px-stone px-past" : index === position - 1 ? "px-stone px-now" : "px-stone")}
+    />
   );
 }
 
@@ -153,7 +153,6 @@ function Puzzle({ puzzle, onSaved, onGone }: { puzzle: Open; onSaved: (next: Pra
   const { Board } = element;
   return (
     <section className={`px-activity${young ? " px-young" : ""}`} aria-label="Puzzle">
-      <Path position={position} total={total} />
       <h1 ref={heading} tabIndex={-1} className="px-question"><MathText text={question.prompt} /></h1>
       <PictureTrouble.Provider value={report}>
         <QuestionPicture key={`picture${round}`} question={question} />
@@ -237,10 +236,12 @@ function ActivityContent({ testId }: { testId: string }) {
 
   const open = puzzle && !puzzle.finished ? puzzle : null;
   return (
-    <AccountShell kind="kid">
-      <div className="px-top">
+    <AccountShell
+      kind="kid"
+      bar={<>
         <Link href="/kid" prefetch={false} className="px-leave">Save and leave</Link>
-        <span>
+        {open ? <Path position={open.position} total={open.total} /> : null}
+        <span className="px-top-sound">
           <button
             type="button"
             className="px-quiet"
@@ -257,7 +258,8 @@ function ActivityContent({ testId }: { testId: string }) {
             <button type="button" className="px-read" onClick={() => speak(open.question.say)}>Read it to me</button>
           ) : null}
         </span>
-      </div>
+      </>}
+    >
       {gone || error ? (
         <div className="px-trouble" role="alert">
           <p>{gone ?? error}</p>

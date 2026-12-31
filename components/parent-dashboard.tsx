@@ -688,10 +688,13 @@ function ParentContent() {
     </p>
   );
   return (
-    // The top bar is the one every child screen has, so the logo and Switch profile never move.
-    <AccountShell kind="parent" tourSwitch={profiles.length > 0}>
-      <div className="portal">
-        <aside className={`portal-side${loaded ? "" : " is-loading"}`}>
+    // The top bar is the one every child screen has, so the logo and Switch profile never move. The children and the
+    // parent's pages are its second row.
+    <AccountShell
+      kind="parent"
+      tourSwitch={profiles.length > 0}
+      nav={
+        <div className={`portal-side${loaded ? "" : " is-loading"}`}>
           {profiles.length > 0 && (
             <div className="portal-children" role="group" aria-label="Children">
               <p className="portal-label" aria-hidden="true">Children</p>
@@ -743,7 +746,10 @@ function ParentContent() {
               </small>
             </Link>
           )}
-        </aside>
+        </div>
+      }
+    >
+      <div className="portal">
         <div className="portal-main">
           <FormError message={error} />
           {shown === "family" ? (

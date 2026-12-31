@@ -9,6 +9,8 @@ import type { PracticeGrades, PracticeTopics } from "@/lib/practice-types";
 import { RequireMode } from "../account-session";
 import { AccountShell, FormError } from "../account-ui";
 import { MathText } from "./math";
+import { wallEdges } from "@/lib/piece";
+import { PieceShape, useNarrow } from "../puzzle-piece";
 import { useStartPuzzles } from "./start";
 
 export function useLoaded<T>(path: string) {
@@ -45,7 +47,9 @@ export function BackLink({ href, children }: { href: string; children: React.Rea
   );
 }
 
+/** The grades are a small wall of pieces, four in a row or two on a phone. */
 function Grades() {
+  const narrow = useNarrow();
   const { data, error } = useLoaded<PracticeGrades>("/api/practice/kid/topics");
   return (
     <AccountShell kind="kid">
@@ -55,8 +59,9 @@ function Grades() {
         <FormError message={error} />
         {data ? (
           <nav className="px-grades" aria-label="Grades">
-            {data.grades.map((grade) => (
+            {data.grades.map((grade, index) => (
               <Link key={grade.key} href={practiceGrade(grade.key)} prefetch={false} className={grade.key === data.yourGrade ? "px-yours" : undefined} aria-label={`${grade.label}${grade.key === data.yourGrade ? ", your grade" : ""}`}>
+                <PieceShape edges={wallEdges(index, data.grades.length, narrow ? 2 : 4)} knob={narrow ? 40 : 52} radius={16} />
                 <b>{grade.key}</b>
                 {grade.key === data.yourGrade ? <span>Your grade</span> : null}
               </Link>
